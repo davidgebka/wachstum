@@ -117,6 +117,20 @@ const KRONE = kat('KRONE', {
   etagen: { art: 'polster', orte: [[0.96, 1.25], [0.52, 0.95]], flach: 0.4, profil: [[0, 0.85], [0.3, 1], [0.7, 0.78]] }, // Ume: flache Etagen
   schalen: { art: 'polster', orte: [[0.95, 1.35]], flach: 0.62, profil: [[0, 0.9], [0.25, 1], [0.6, 0.86], [0.88, 0.5]] } // Feige: wenige breite Schirme
 });
+// Staude (Banane): n Blattfahnen aus einem Punkt, dazu ein hängender Fruchtstand. Liefert dasselbe wie kroneKoerper: Geometrie (Seite, Licht) und Punkte
+const blattKrone = (F, stem, r, rnd) => {
+  const pos = [[], []], nor = [[], []], N = F.n || 9, n = new THREE.Vector3(), u = new THREE.Vector3(), mid = stem + r * 0.25, s = r * 1.25;
+  const tri = (a, b, c) => { n.copy(b).sub(a).cross(u.copy(c).sub(a)).normalize(); if (n.y < 0) { const q = b; b = c; c = q; n.negate(); } [[a, b, c, 1], [a, c, b, -1]].forEach(([p, q, w, v]) => { const g = v > 0 && n.y > 0.55 ? 1 : 0; [p, q, w].forEach((e) => { pos[g].push(e.x / s, (e.y - mid) / s, e.z / s); nor[g].push(n.x * v, n.y * v, n.z * v); }); }); };
+  for (let i = 0; i < N; i++) {
+    const a = i * 2.4 + rnd() * 0.3, jung = i / (N - 1), L = r * (1.15 - 0.3 * jung) * (0.92 + 0.16 * rnd()), hoch = r * (0.25 + 0.85 * jung), b = r * 0.2, sx = Math.sin(a), cz = Math.cos(a), M = 6, R = [];
+    for (let j = 0; j <= M; j++) { const f = j / M, aus = L * (0.08 + 0.92 * f) * (1 - 0.45 * jung), y = stem - 0.05 + hoch * Math.sin(f * 2.1) - L * 0.42 * f * f * (1 - 0.7 * jung), w = b * Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + f * 0.95)), 0.55) * (j ? 1 : 0.15) * (j % 2 ? 0.94 : 1.05); R.push([1, 0, -1].map((k) => new THREE.Vector3(sx * aus + cz * w * k, y - Math.abs(k) * w * 0.35, cz * aus - sx * w * k))); }
+    for (let j = 0; j < M; j++) for (let k = 0; k < 2; k++) { tri(R[j][k], R[j][k + 1], R[j + 1][k]); tri(R[j][k + 1], R[j + 1][k + 1], R[j + 1][k]); }
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos[0].concat(pos[1]), 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor[0].concat(nor[1]), 3)); geo.addGroup(0, pos[0].length / 3, 0); geo.addGroup(pos[0].length / 3, pos[1].length / 3, 1);
+  // Fruchtstand: Hände rund um einen hängenden Stiel, die Blüte ganz unten
+  let q = 0; const bx = r * 0.3, by = stem + r * 0.02, punkt = (v0, v1) => { if (v1 > 0.9) return [(bx + (rnd() - 0.5) * 0.09) / s, (by - r * 0.52 + (rnd() - 0.5) * 0.12 - mid) / s, (bx + (rnd() - 0.5) * 0.09) / s]; const i = q++, a = i * 0.9, e = Math.floor(i / 7); return [(bx + Math.cos(a) * (0.1 - e * 0.008)) / s, (by - 0.02 - e * 0.075 - mid) / s, (bx + Math.sin(a) * (0.1 - e * 0.008)) / s]; };
+  return { geo, s, mid, punkt };
+};
 const kroneRnd = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 // Körper aus Ringen: breite(φ) = Radius nach Richtung, unten/oben = Höhen. Liefert Geometrie (Maßstab 1, zwei Gruppen: Seite, Licht) und Punkte für Blüten und Früchte.
 const kroneKoerper = (F, breite, yb, yt, rnd, N) => {

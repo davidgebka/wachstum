@@ -35,6 +35,14 @@ const NATIV_PUP = (() => {
     water: 'rgba(110,180,225,0.82)',
   });
 
+  // Lopapeysa: gestrickte Bänder rund um die Schultern, auf jedem Oberteil außer Regenzeug und Badesachen
+  const PASSETOP = { tee: 1, hemd: 1, pulli: 1, jacke: 1 };
+  const rundpasse = (g, P, cx, ty, w) => {
+    const bogen = (y, dick, farbe) => { g.strokeStyle = farbe; g.lineWidth = dick; g.beginPath(); g.moveTo(cx - w, ty + y - 5); g.quadraticCurveTo(cx, ty + y + 5, cx + w, ty + y - 5); g.stroke(); }, auf = (x, y) => ty + y + 0 - 5 * (x / w) * (x / w);
+    bogen(13, 13, P.cream); bogen(6.2, 1.6, P.ink); bogen(20, 1.6, P.ink);
+    for (let i = -4; i <= 4; i++) { const x = i * w / 4.2; g.fillStyle = P.ink; g.beginPath(); g.moveTo(cx + x - 2.4, auf(x, 9)); g.lineTo(cx + x + 2.4, auf(x, 9)); g.lineTo(cx + x, auf(x, 13)); g.closePath(); g.fill(); g.fillStyle = P.red; g.beginPath(); g.moveTo(cx + x - 2.4, auf(x, 18)); g.lineTo(cx + x + 2.4, auf(x, 18)); g.lineTo(cx + x, auf(x, 14)); g.closePath(); g.fill(); }
+  };
+
   // Löst Spiel-CHR-Objekt (Indizes oder Schlüssel) in saubere Darstellungswerte auf
   const resolveCfg = (ch, pose, f, back, blink, ex) => {
     const P = inkPal();
@@ -820,6 +828,7 @@ const NATIV_PUP = (() => {
       }
       g.closePath(); g.fillStyle = c.topCol; g.fill();
       g.save(); g.clip();
+      if (c.pattern === 'passe' && PASSETOP[c.top]) rundpasse(g, P, cx + 1, ty, 18);
       if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4; y < by + 3; y += 8.2) g.fillRect(cx - 26, y, 52, 3.5); }
       else if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let x = cx - 22; x < cx + 22; x += 10) g.fillRect(x, ty, 3.5, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 26, y, 52, 3.5); }
       g.restore();
@@ -955,6 +964,7 @@ const NATIV_PUP = (() => {
       }
       g.closePath(); g.fillStyle = c.topCol; g.fill();
       g.save(); g.clip();
+      if (c.pattern === 'passe' && PASSETOP[c.top]) rundpasse(g, P, cx, ty, 24);
       if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4.5; y < by + 3; y += 8.0) g.fillRect(cx - 35, y, 70, 3.5); }
       else if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.32)'; for (let x = cx - 28; x < cx + 28; x += 10) g.fillRect(x, ty, 3.6, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 35, y, 70, 3.6); }
       g.restore();

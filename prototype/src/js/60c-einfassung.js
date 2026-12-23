@@ -54,6 +54,11 @@ const EINFASSUNG = kat('EINFASSUNG', {
     for (let u = 0; u < L;) { const l0 = 0.36 + 0.28 * r(), l = Math.min(l0, L - u), h = 0.055; if (l > 0.08) put(edgeBox, Math.floor(r() * mats.length), u + l / 2, (r() - 0.5) * 0.015, y0 + h / 2 - 0.004, l - 0.006, h, EDGEW * 1.04, (r() - 0.5) * 0.03); u += l0; }
     return mats;
   } },
+  lavawall: { n: 'Lavasteine mit Moos', tief: 1, bau: ({ L, r, put }) => { // lose Reihe aus Lavabrocken, oben Moos
+    const brocken = new THREE.DodecahedronGeometry(0.5, 0), mats = [lam(TOPF.kohle), lam(TOPF.schiefer), lam(TOPF.oliv)];
+    for (let u = 0.1; u < L - 0.1;) { const l = 0.34 + 0.3 * r(), h = 0.26 + 0.2 * r(); put(brocken, r() < 0.62 ? 0 : 1, u + l / 2, (r() - 0.5) * 0.1, h * 0.36, l * 1.15, h, EDGEW * (0.8 + 0.25 * r()), r() * 0.8, r() * 0.5); if (r() < 0.45) put(brocken, 2, u + l / 2, 0, h * 0.72, l * 0.8, h * 0.4, EDGEW * 0.62, r() * 3); u += l * 0.92; }
+    return mats;
+  } },
   jaegerzaun: { n: 'Jägerzaun', bau: ({ g, L, ux, uz, nx, nz, ang, items, M, Q, E, P, S, put }) => {
     // Klassischer deutscher Jägerzaun (Scherenzaun): Holzpfosten, zwei Querriegel und gekreuzte Diagonal-Latten
     const mats = [lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz)];
@@ -198,8 +203,26 @@ const buildHouse = () => {
 // Bauarten der Häuser. bau zeichnet in houseG: Fassade bei z = 0 zum Garten hin, x längs, in Bastelgröße
 const HAUSBILD = kat('HAUSBILD', {
   bauernhaus: { n: 'Bauernhaus (Tōhoku)', bau: (h) => hausBauernhaus(h) },
-  einfach: { n: 'Schlichtes Haus mit Satteldach', bau: (h) => hausEinfach(h) }
+  einfach: { n: 'Schlichtes Haus mit Satteldach', bau: (h) => hausEinfach(h) },
+  wellblech: { n: 'Haus aus Wellblech (bárujárnshús)', bau: (h) => hausWellblech(h) }
 });
+// Island: senkrechtes Wellblech, steiles rotes Dach, weiße Fensterrahmen, Dachgaube; am Giebel der Anschluss für das heiße Wasser
+const hausWellblech = (h) => {
+  const c = Object.assign({ wall: TOPF.schnee, rille: TOPF.sand, roof: TOPF.zinnober, frame: TOPF.schnee, glass: TOPF.schieferblau, stone: TOPF.schiefer, rohr: TOPF.schiefer, tuer: TOPF.schieferblau }, h.col || {}), w = h.w, d = h.d, T = bauTeile(houseG), H = 1.3, f = 1.05, a = Math.atan2(f, d / 2 + 0.12), l = Math.hypot(f, d / 2 + 0.12) + 0.04, zm = -0.03 - d / 2, y0 = 0.2;
+  T.kasten(w + 0.06, y0, d + 0.06, c.stone, 0, y0 / 2, zm); T.kasten(w, H, d, c.wall, 0, y0 + H / 2, zm);
+  for (let x = -w / 2 + 0.08; x < w / 2; x += 0.13) T.kasten(0.035, H, 0.025, c.rille, x, y0 + H / 2, -0.02); for (let z = -d + 0.08; z < 0; z += 0.13) [-1, 1].forEach((s) => T.kasten(0.025, H, 0.035, c.rille, s * w / 2, y0 + H / 2, z - 0.03));
+  const giebel = (br, ho, tief) => new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-br / 2, 0), new THREE.Vector2(br / 2, 0), new THREE.Vector2(0, ho)]), { depth: tief, bevelEnabled: false });
+  [-1, 1].forEach((s) => { const G = giebel(d, f - 0.08, 0.06); G.rotateY(Math.PI / 2); T.geo(G, c.wall, s * (w / 2 - 0.03) - 0.03, y0 + H, zm); T.kasten(w + 0.22, 0.05, l, c.roof, 0, y0 + H + f / 2, zm + s * (d / 4 + 0.06), s * a); });
+  for (let x = -w / 2; x <= w / 2 + 0.01; x += 0.22) T.kasten(0.03, 0.03, l, c.roof + '|0.85', x, y0 + H + f / 2 + 0.03, zm + d / 4 + 0.06, a);
+  T.kasten(w + 0.24, 0.07, 0.1, c.frame, 0, y0 + H + f + 0.02, zm);
+  const glas = (b, ho, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(b, ho, 0.03), lam(c.glass)); m.position.set(x, y, z); m.userData.winGlow = 1; houseG.add(m); };
+  const gb = 0.8, gy = y0 + H + 0.12, gz = zm + d / 2 - 0.05; T.kasten(gb, 0.52, 0.6, c.wall, 0, gy + 0.2, gz - 0.3); T.geo(giebel(gb, 0.34, 0.6), c.wall, 0, gy + 0.46, gz - 0.6); [-1, 1].forEach((s) => T.kasten(0.58, 0.045, 0.72, c.roof, s * 0.22, gy + 0.62, gz - 0.28, 0, 0, -s * 0.705)); T.kasten(0.42, 0.46, 0.04, c.frame, 0, gy + 0.26, gz + 0.01); glas(0.34, 0.38, 0, gy + 0.26, gz + 0.025);
+  T.kasten(0.5, 0.98, 0.05, c.frame, 0, y0 + 0.49, 0); T.kasten(0.4, 0.9, 0.06, c.tuer, 0, y0 + 0.47, 0.005);
+  const n = Math.max(1, Math.floor((w / 2 - 0.4) / 0.9)); [-1, 1].forEach((s) => { for (let i = 0; i < n; i++) { const x = s * (0.78 + i * 0.9); T.kasten(0.5, 0.6, 0.05, c.frame, x, 0.95, -0.005); glas(0.4, 0.5, x, 0.95, 0.02); T.kasten(0.03, 0.5, 0.05, c.frame, x, 0.95, 0.02); } });
+  T.rund(0.05, 0.05, 0.5, 8, c.rohr, w / 2 - 0.3, y0 + H + f, zm - 0.1); // Kamin des Warmwasseranschlusses
+  T.fertig();
+  houseSnow = new THREE.Group(); [-1, 1].forEach((s) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, 0.05, l), lam(TOPF.schnee)); m.position.set(0, y0 + H + f / 2 + 0.05, zm + s * (d / 4 + 0.06)); m.rotation.x = s * a; houseSnow.add(m); }); houseSnow.visible = false; houseG.add(houseSnow);
+};
 const hausEinfach = (h) => {
   const c = Object.assign({ wall: TOPF.papier, roof: TOPF.terrakotta, frame: TOPF.holz, glass: TOPF.schieferblau, stone: TOPF.schiefer }, h.col || {}), w = h.w, d = h.d, T = bauTeile(houseG), H = 1.45, f = 0.8, a = Math.atan2(f, d / 2 + 0.15), l = Math.hypot(f, d / 2 + 0.15) + 0.05, zm = -0.03 - d / 2;
   T.kasten(w + 0.08, 0.16, d + 0.08, c.stone, 0, 0.08, zm); T.kasten(w, H, d, c.wall, 0, 0.16 + H / 2, zm);
@@ -433,8 +456,8 @@ const RAUMH = 3.4;
 const GLASW = { regen: null, schnee: null }, glasNass = [], glasWeiss = [];
 const glasBild = (art) => {
   if (GLASW[art]) return GLASW[art]; const c = document.createElement('canvas'), N = 256; c.width = c.height = N; const g = c.getContext('2d'); let z = art === 'regen' ? 11 : 23; const R = () => { z = (z * 16807) % 2147483647; return z / 2147483647; };
-  g.fillStyle = art === 'regen' ? STYLE.c('regen') : TOPF.schnee;
-  if (art === 'regen') for (let i = 0; i < 46; i++) { const x = R() * N, y = R() * N, l = 8 + R() * 46, b = 0.9 + R() * 1.3; [0, -N].forEach((o) => { g.globalAlpha = 0.32; g.fillRect(x, y + o, b, l); g.globalAlpha = 0.85; g.beginPath(); g.arc(x + b / 2, y + o + l, b * 1.35, 0, 7); g.fill(); }); }
+  g.fillStyle = TOPF.schnee;
+  if (art === 'regen') for (let i = 0; i < 46; i++) { const x = R() * N, y = R() * N, l = 8 + R() * 46, b = 0.9 + R() * 1.3; [0, -N].forEach((o) => { g.globalAlpha = 0.3; g.fillRect(x, y + o, b, l); g.globalAlpha = 0.7; g.beginPath(); g.arc(x + b / 2, y + o + l, b * 1.35, 0, 7); g.fill(); }); }
   else for (let i = 0; i < 420; i++) { const x = R() * N, tief = R() * R(), y = N - tief * N * 0.42, r = 4 + 13 * (1 - tief) * R(); g.globalAlpha = 0.5 * (1 - tief * 0.8); [0, -N, N].forEach((o) => { g.beginPath(); g.arc(x + o, y, r, 0, 7); g.fill(); }); }
   g.globalAlpha = 1; const T = new THREE.CanvasTexture(c); T.wrapS = THREE.RepeatWrapping; T.wrapT = art === 'regen' ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; return (GLASW[art] = T);
 };
@@ -456,6 +479,7 @@ const raumBau = () => {
     hofBodenC = new THREE.Color(TOPF[H.boden || 'oliv']); hofBodenM.color.copy(hofBodenC); const m = new THREE.Mesh(new THREE.PlaneGeometry(L.w, H.d - 0.1), hofBodenM); m.rotation.x = -Math.PI / 2; m.position.set(0, 0.012, z1 + H.d / 2); m.receiveShadow = true; gelG.add(m);
   }
   if (THAUS && landDef() && landFertig() && landDef().seite === 'O') { const a = L.w / 2 - landDef().m, dz = 0.7; [[z0, zm - dz], [zm + dz, z1]].forEach(([p, q]) => { T.kasten(0.1, 0.2, q - p, TOPF.schiefer, a, 0.1, (p + q) / 2); T.stab([a, 0, p === z0 ? q : p], [a, RAUMH, p === z0 ? q : p], 0.03, c); }); T.stab([a, RAUMH, z0], [a, RAUMH, z1], 0.03, c); } // Wand zum kühlen Haus
+  T.kasten(2 * x, 0.04, tief, TOPF.schiefer, 0, -0.024, zm); // Bodenplatte bis in die Ecken
   T.fertig();
   const glas = () => new THREE.MeshBasicMaterial({ color: TOPF.papier, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }), sch = (w, h, px, py, pz, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glas()); m.position.set(px, py, pz); m.rotation.set(rx, ry, 0); gelG.add(m); };
   glasNass.length = glasWeiss.length = 0; // Dach: je Seite eine Fläche mit der Unterkante an der Traufe

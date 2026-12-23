@@ -94,7 +94,7 @@ const GOALS = (typeof REG !== 'undefined' && Array.isArray(REG.goals) && REG.goa
 // für alle Regionen: Ziele, die erst in späteren Jahren reifen (geprüft beim Jahreswechsel und bei der Ernte)
 GOALS.push(['bunt', 'Bunter Korb', 'Zehn verschiedene Sorten Ernte in einem Jahr gesammelt', 'garten'], ['besser', 'Besser als letztes Jahr', 'In einem Jahr mehr geerntet als im Jahr davor', 'garten'], ['jahr4', 'Alter Hase', 'Drei ganze Gartenjahre abgeschlossen', 'garten']);
 // Ziele, für die in dieser Region etwas fehlt, gibt es nicht (28a-gibt.js); dieselbe Tabelle prüft die Pakete (check-regions.js)
-const ZIELBRAUCHT = { tonne: 'speicher', tonne2: 'speicher', katze: 'katzen', baum: 'baeume', schnitt: 'baeume', duenn: 'baeume', obst1: 'baeume', veredelt: 'baeume', familie: 'baeume', mauerbiene: 'baeume', hecke: 'hecken' };
+const ZIELBRAUCHT = { tonne: 'speicher', tonne2: 'speicher', katze: 'katzen', baum: 'baeume', schnitt: 'baeume', duenn: 'baeume', obst1: 'baeume', veredelt: 'baeume', familie: 'baeume', mauerbiene: 'baeume', hecke: 'hecken', igel0: 'igel', igel: 'igel', winterfest: 'igel' };
 for (let i = GOALS.length - 1; i >= 0; i--) { const g = ZIELBRAUCHT[GOALS[i][0]]; if (g && !GIBT[g]) GOALS.splice(i, 1); }
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1] + (Object.keys(HATGOAL).some((h) => HATGOAL[h] === id) ? ' · neuer Hut für die Figur' : '')); save(); };
 // Samentüten: jede Kultur, deren Ernte einmal begonnen hat
@@ -176,7 +176,7 @@ const newYear = (quiet) => {
   treesNewYear(); ukJahr(); formJahr(y);
   if (SIM.cap[366] < TANK) GARD.crack = GARD.crack || y; else delete GARD.crack; // gerissene Tonne bleibt gerissen, bis sie geflickt ist
   if (GIBT.kompost) st.heap0 = [y + 1, Math.round(SIM.heap.raw[366]), Math.round(SIM.heap.mat[366]), +SIM.heap.braun[366].toFixed(2), +SIM.heap.feucht[366].toFixed(2)];
-  if (hogHome()) st.hedgehog = true;
+  if (GIBT.igel && hogHome()) st.hedgehog = true;
   st.pick = st.pick.filter((p) => p.y >= y - 1);
   nutzAlle().forEach((o) => { if (nutzC[o.k]) Object.assign(o, nutzC[o.k]); }); // 28n-nutztiere.js: Stand der Tiere zum Jahreswechsel
   ACTS = ACTS.filter((e) => !(NUTZACT.includes(e.t) && e.t !== 'nfrei' && e.t !== 'nputz' && (e.y || Y0) < y)); // alte Stallrunden braucht keiner mehr, die Summen stehen in st.yrs

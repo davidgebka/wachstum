@@ -9,6 +9,12 @@
 // Wetterdienstes vorliegen, ersetzen sie tx, tn, pr und rd (ERA5 überschätzt Sommerregen in Genua und unterschätzt Stadtnächte
 // in Tokio). Die Quelle steht je Standort. Sturmwahrscheinlichkeit: grobe Schätzung nach den Taifun-Häufigkeiten der JMA.
 const KLIMA = {
+  // Isländischer Wetterdienst, Reykjavík 1991–2020 (docs/regionen/island.txt); ET0 nach Makkink aus der Strahlung geschätzt, storm geschätzt
+  reykjavik: { tx: [3.2, 3.3, 4.2, 6.9, 10.1, 13.0, 14.9, 14.1, 11.4, 7.6, 4.7, 3.3], tn: [-1.7, -1.9, -1.3, 1.0, 4.0, 7.2, 9.1, 8.6, 6.2, 2.7, -0.1, -1.6], pr: [87, 91, 81, 59, 53, 43, 50, 65, 87, 80, 87, 95], rd: [15, 15, 14, 12, 11, 9, 10, 12, 15, 13, 14, 15], et: [0.05, 0.3, 0.7, 1.4, 2.1, 2.5, 2.4, 1.9, 1.1, 0.4, 0.1, 0.02], rh: [78, 77, 76, 74, 75, 78, 80, 82, 79, 78, 78, 78] },
+  // Hveragerði: Temperatur nahe an Reykjavík, durch die Berge deutlich nasser; Regen und Tage geschätzt nach Eyrarbakki und Umgebung
+  hveragerdi: { tx: [2.7, 2.9, 4.0, 7.0, 10.4, 13.2, 15.0, 14.3, 11.3, 7.2, 4.2, 2.8], tn: [-2.9, -2.9, -2.2, 0.4, 3.5, 6.9, 8.8, 8.0, 5.2, 1.7, -1.1, -2.7], pr: [145, 135, 130, 100, 90, 80, 85, 115, 140, 145, 140, 150], rd: [17, 16, 16, 14, 13, 12, 13, 14, 17, 17, 16, 17], et: [0.05, 0.3, 0.7, 1.4, 2.1, 2.5, 2.4, 1.9, 1.1, 0.4, 0.1, 0.02], rh: [81, 80, 79, 77, 77, 80, 82, 84, 82, 81, 81, 81] },
+  // Akureyri im Norden: trockener, kältere Winter. Belegt sind Jahr (7,8/1,4 °C, 574 mm) und Januar; die übrigen Monate sind daraus geschätzt
+  akureyri: { tx: [2.7, 2.7, 3.5, 6.5, 10.2, 13.7, 15.2, 14.6, 11.0, 6.8, 3.9, 2.7], tn: [-3.5, -3.7, -3.1, -0.6, 2.7, 6.2, 8.1, 7.6, 4.6, 1.0, -1.7, -3.4], pr: [60, 55, 51, 35, 24, 26, 35, 42, 55, 68, 58, 65], rd: [12, 11, 11, 8, 6, 6, 8, 9, 10, 13, 12, 13], et: [0.05, 0.25, 0.7, 1.4, 2.2, 2.7, 2.6, 1.9, 1.0, 0.35, 0.08, 0.02], rh: [83, 82, 81, 77, 73, 74, 77, 79, 80, 82, 83, 83] },
   // ERA5, nur zum Abgleich der Kurve (R3-Test)
   ulm: { tx: [3.7, 4.9, 9.9, 14.6, 17.6, 21.5, 23.7, 23.8, 19.3, 14.1, 8.2, 5.1], tn: [-2.2, -3.1, 0.2, 4.0, 7.9, 12.1, 13.9, 14.0, 10.1, 6.2, 1.8, -0.7], pr: [74, 49, 46, 53, 87, 92, 86, 85, 65, 65, 56, 63], rd: [14.1, 9.4, 9.6, 9.9, 14.6, 14.7, 13.2, 12.8, 11.6, 11.4, 10.2, 13.2], et: [0.55, 0.93, 1.72, 2.72, 3.22, 3.77, 4.04, 3.49, 2.35, 1.3, 0.66, 0.51], rh: [84, 79, 74, 70, 72, 73, 69, 72, 77, 83, 87, 86] },
   // Wetterdienst (Hong Kong Observatory nach italienischen Messungen, über de.wikipedia „Genua“); ET0 und Feuchte ERA5

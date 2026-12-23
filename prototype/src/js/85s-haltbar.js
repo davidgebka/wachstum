@@ -1,6 +1,6 @@
 // ---------- Haltbar machen: Vorrat für den Winter (28f-haltbar.js) ----------
 const HALTTXT = {
-  trocken: { knopf: 'Trocknen', auf: () => 'zum Trocknen ' + (REG.haltbar.ort === 'sonne' ? 'in die Sonne gelegt' : 'aufgehängt'), jetzt: 'trocknet jetzt.', fertig: 'Fertig getrocknet: ', dauer: (n) => 'etwa ' + n + ' gute Tage', stand: ['noch frisch', 'schrumpelt schon', 'fast fertig'] },
+  trocken: { knopf: 'Trocknen', auf: () => 'zum Trocknen ' + (REG.haltbar.ort === 'sonne' ? 'in die Sonne gelegt' : REG.haltbar.ort === 'glas' ? 'über das Heizrohr gehängt' : 'aufgehängt'), jetzt: 'trocknet jetzt.', fertig: 'Fertig getrocknet: ', dauer: (n) => 'etwa ' + n + ' gute Tage', stand: ['noch frisch', 'schrumpelt schon', 'fast fertig'] },
   gaer: { knopf: 'Ansetzen', auf: () => 'im Steintopf angesetzt', jetzt: 'gärt jetzt im Steintopf.', fertig: 'Fertig vergoren: ', dauer: (n) => 'etwa ' + n + ' Tage', stand: ['blubbert kräftig', 'gärt ruhig weiter', 'fast fertig'] },
   glas: { knopf: 'Einkochen', auf: () => 'eingekocht', jetzt: 'kühlt jetzt ab.', fertig: 'Eingekocht: ', dauer: () => 'bis morgen abgekühlt', stand: ['kühlt ab', 'kühlt ab', 'kühlt ab'] },
   erde: { knopf: 'Eingraben', auf: () => 'in die heiße Erde gestellt', jetzt: 'backt jetzt einen Tag lang in der heißen Erde.', fertig: 'Aus der heißen Erde: ', dauer: () => 'backt einen Tag', stand: ['backt langsam', 'backt langsam', 'fast fertig'] }
@@ -65,7 +65,7 @@ const haltTickBild = () => {
       [-1, 1].forEach((a) => T.stab([x + a * 0.36, y(-0.26), z - 0.26], [x + a * 0.36, y(0.26), z + 0.26], 0.022, holz)); for (let i = 0; i < 9; i++) { const q = -0.25 + i * 0.0625; T.stab([x - 0.38, y(q), z + q], [x + 0.38, y(q), z + q], 0.009, STYLE.topf.stroh); }
       for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const q = -0.2 + j * 0.13, px = x - 0.3 + i * 0.12; if (s.form === 'bund') { if (j % 2 === 0) T.kasten(0.05 * g, 0.03, 0.2, c, px, y(q) + 0.03, z + q + 0.06); } else T.rund(0.045 * g, 0.05 * g, 0.022, 7, c, px, y(q) + 0.02, z + q); }
     } else for (let i = 0; i < 5; i++) { // Schnüre mit Früchten oder Streifen
-      const x = S.w * 0.05 + n * 1.0 + i * 0.17, z = S.d / 2 + (amHaus() ? -0.2 : 0.12), y0 = S.h - 0.1, l = 0.95; T.stab([x, y0, z], [x, y0 - l, z], 0.005, STYLE.topf.stroh);
+      const x = S.w * 0.05 + n * 1.0 + i * 0.17, z = S.d / 2 + (amHaus() ? -0.2 : 0.12), glas = REG.haltbar.ort === 'glas', y0 = glas ? 1.75 : S.h - 0.1, l = 0.95; if (glas && !i) { const xa = x - 0.12, xe = x + 0.8; [xa, xe].forEach((a) => T.stab([a, 0, z], [a, y0 + 0.02, z], 0.018, STYLE.topf.schiefer)); T.stab([xa, y0, z], [xe, y0, z], 0.014, STYLE.topf.schiefer); } T.stab([x, y0, z], [x, y0 - l, z], 0.005, STYLE.topf.stroh);
       for (let j = 0; j < (s.form === 'streifen' ? 8 : 6); j++) { const y = y0 - 0.12 - j * (s.form === 'streifen' ? 0.105 : 0.15); if (s.form === 'ring') T.geo(new THREE.TorusGeometry(0.045 * g, 0.018, 5, 9), c, x, y, z, 0, (j % 2 ? 0.5 : -0.4), 0); else if (s.form === 'streifen') T.kasten(0.085 * g, 0.07, 0.03, c, x, y, z); else if (s.form === 'bund') T.kasten(0.1 * g, 0.11, 0.05, c, x, y, z); else T.geo(new THREE.IcosahedronGeometry(0.052 * g, 1), c, x, y, z); }
     }
   }

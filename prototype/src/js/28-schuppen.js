@@ -58,7 +58,7 @@ const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
 const nearShed = (x, z, m) => { const [hw, hd] = shedHalb(); return Math.abs(x - GARD.shed.x) < hw + m && Math.abs(z - GARD.shed.z) < hd + m; };
 const shedDim = (k) => { k = k || kitOf(); if (stilOf(k) === 'kiste') return KISTE; if (stilOf(k) !== 'engawa') return SHEDSIZE[k.size] || SHEDSIZE.mittel; const E = ENGAWA[k.size] || ENGAWA.mittel, max = GARD.lawn.d - oberes() - 1.6; return E.w <= max ? E : { ...E, w: max }; };
 // Auffangfläche × Abflussbeiwert in m²: so viele Liter je Millimeter Regen laufen in die Tonne
-const roofCatch = (k) => { k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
+const roofCatch = (k) => { if (GEL.innen) return GARD.lawn.w * (GARD.lawn.d - (GEL.hof ? GEL.hof.d : 0)) * 0.45; /* Rinne an einer Dachseite des Glashauses */ k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
 // Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen
 // Strom je Region (F6): 'solar' vom Dach mit Akku, 'netz' fester Anschluss am Haus, 'ohne' gar kein Strom
 const stromArt = () => (!regCan('power') ? 'ohne' : regF('strom') || 'solar');

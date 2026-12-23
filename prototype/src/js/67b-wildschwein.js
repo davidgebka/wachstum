@@ -36,8 +36,17 @@ const drawSaru = (g, p, f) => {
     fL(g, C.dunkel, 5, [[30, 52], [22, 46]]); fE(g, 60, 55, 33, 17, C.fell); fE(g, 60, 64, 24, 7, C.hell); kopf(97, 42);
   }
 };
+// Maus: klein, huscht dicht am Boden, knabbert aufrecht
+const drawMaus = (g, p, f) => {
+  const F = STYLE.topf, frisst = p === 'dig', y = frisst ? f * 2 : 0, l = p === 'walk' && f % 2 ? 4 : 0;
+  g.strokeStyle = F.altrosa; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(34, 84); g.quadraticCurveTo(14, 90 - l, 6, 74 + l); g.stroke();
+  [[46, -l], [82, l]].forEach(([x, o]) => fL(g, F.altrosa, 4, [[x, 84], [x + o + 4, 91]]));
+  fE(g, 58, 74, 27 + l, 16, F.bronze); fE(g, 60, 82, 20, 8, F.sand); fE(g, 88, 70 + y, 14, 11, F.bronze); fP(g, F.bronze, [[94, 62 + y], [110, 73 + y], [94, 80 + y]]);
+  fE(g, 80, 58 + y, 8, 8.5, F.bronze); fE(g, 81, 58.5 + y, 5, 5.6, F.altrosa); fE(g, 94, 68 + y, 2.2, 2.4, F.tinte); fE(g, 110, 73 + y, 2.2, 2, F.altrosa);
+  if (frisst) { fL(g, F.altrosa, 3, [[92, 82], [106, 80 + y]]); fE(g, 111, 80 + y, 5.5, 5, F.zinnober); }
+};
 // w, h: Bildgröße in m; v: Gang beim Kommen und Gehen; hupf: Sprunghöhe
-const WILDBILD = { cinghiale: { z: drawBoar, w: 1.15, h: 0.86, v: 0.9 }, kaninchen: { z: drawKaninchen, w: 0.5, h: 0.375, v: 1.15, hupf: 0.06 }, saru: { z: drawSaru, w: 0.86, h: 0.645, v: 1, trupp: [[-0.62, 0.3, 0.8], [0.5, 0.42, 0.62]] } }; // trupp: weitere Tiere [dx, dz, Größe]
+const WILDBILD = { cinghiale: { z: drawBoar, w: 1.15, h: 0.86, v: 0.9 }, kaninchen: { z: drawKaninchen, w: 0.5, h: 0.375, v: 1.15, hupf: 0.06 }, saru: { z: drawSaru, w: 0.86, h: 0.645, v: 1, trupp: [[-0.62, 0.3, 0.8], [0.5, 0.42, 0.62]] }, maus: { z: drawMaus, w: 0.24, h: 0.18, v: 1.5 } }; // trupp: weitere Tiere [dx, dz, Größe]
 const wildBild = () => WILDBILD[REG.wild && REG.wild.k] || WILDBILD.cinghiale;
 const BOAR = { m: mkFlat(wildBild().w, wildBild().h), x: 0, z: 0, st: 'off', path: [], walk: 0, t0: 0, key: '', v: null, tex: {} };
 BOAR.trupp = (wildBild().trupp || []).map(([x, z, g]) => ({ m: mkFlat(wildBild().w * g, wildBild().h * g), x, z })); const truppWeg = () => BOAR.trupp.forEach((q) => { q.m.visible = false; });
@@ -75,13 +84,13 @@ const animBoar = (t, dt) => {
 };
 // Zaun an den offenen Seiten, im Norden steht Haus oder Mauer. Wildschwein: Kastanienpfosten mit drei Drähten, der unterste dicht am Boden.
 // Kaninchen: niedriges, engmaschiges Drahtgeflecht. Makaken: hohe Pfosten mit fünf Stromlitzen und gelben Isolatoren.
-const ZAUNART = kat('ZAUNART', { cinghiale: { h: 0.95, d: [0.12, 0.42, 0.78] }, kaninchen: { h: 0.62, d: [0.05, 0.6], netz: true }, saru: { h: 1.35, d: [0.15, 0.4, 0.68, 0.98, 1.28], iso: true } });
+const ZAUNART = kat('ZAUNART', { cinghiale: { h: 0.95, d: [0.12, 0.42, 0.78] }, kaninchen: { h: 0.62, d: [0.05, 0.6], netz: true }, saru: { h: 1.35, d: [0.15, 0.4, 0.68, 0.98, 1.28], iso: true }, maus: { h: 0.3, d: [0.03, 0.28], netz: true } });
 const zaunNetz = (L, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(L, h), zaunNetzM), uv = m.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * L / 0.24, uv.getY(i) * h / 0.24); return m; };
 const zaunNetzM = new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.strokeStyle = STYLE.topf.schiefer; g.lineWidth = 3; for (let i = 0; i <= 64; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 64); g.moveTo(0, i); g.lineTo(64, i); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })(), transparent: true, side: THREE.DoubleSide, depthWrite: false });
 const zaunG = new THREE.Group(); scene.add(zaunG); let zaunK = '';
 const zaunTick = () => {
   const key = GARD.zaun ? [LAWN.w, LAWN.d, st.roots, t3Tiefe()].join() : ''; if (key === zaunK) return; zaunK = key; zaunG.children.slice().forEach((m) => { zaunG.remove(m); m.geometry.dispose(); }); if (!key || st.roots) return;
-  const tr = terrasse(), x0 = LAWN.x - LAWN.w / 2 - 0.12, x1 = LAWN.x + LAWN.w / 2 + 0.12, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2 + 0.12, Z = ZAUNART[REG.wild && REG.wild.k] || ZAUNART.cinghiale, H = Z.h, iso = lam(STYLE.topf.ocker), holz = lam(STYLE.topf.holz), draht = lam(STYLE.topf.schiefer);
+  const tr = terrasse(), x0 = LAWN.x - LAWN.w / 2 - 0.12, x1 = LAWN.x + LAWN.w / 2 + 0.12, z0 = LAWN.z - LAWN.d / 2, z1 = GEL.hof ? hofZ() - 0.14 : LAWN.z + LAWN.d / 2 + 0.12, Z = ZAUNART[REG.wild && REG.wild.k] || ZAUNART.cinghiale, H = Z.h, iso = lam(STYLE.topf.ocker), holz = lam(STYLE.topf.holz), draht = lam(STYLE.topf.schiefer);
   const strecke = (ax, az, bx, bz, y) => { const L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L / 1.6)), a = Math.atan2(bx - ax, bz - az);
     for (let i = 0; i <= n; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.034, H + 0.1, 6), holz); m.position.set(ax + (bx - ax) * i / n, y + H / 2 - 0.05, az + (bz - az) * i / n); m.castShadow = true; zaunG.add(m);
       if (Z.iso) Z.d.forEach((h) => { const q = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.035, 0.07), iso); q.position.set(m.position.x, y + h, m.position.z); zaunG.add(q); }); }

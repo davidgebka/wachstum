@@ -20,8 +20,8 @@ const bauenItems = () => {
       GIBT.hecken && (GARD.hedges || []).length < 4 ? ['Hecke pflanzen', 'Windschutz, Lebensraum und Laub für den Igel', run(() => hedgeDialog())] : null,
       !GARD.pond ? ['Teich anlegen', 'Frösche, Libellen und kühles Mikroklima', run(() => pondDialog())] : null,
       !GARD.bath ? ['Wasserschale aufstellen', 'Tränke für Vögel und Insekten', run(() => bathPlaceStart())] : null,
-      !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => CMD.pile())] : null,
-      !GARD.nest ? ['Nistkasten aufhängen', 'Für Meisen gegen Raupen und Blattläuse', run(() => (GARD.ups && GARD.ups.bench && OBJRUN.craftNest && !GARD.build ? OBJRUN.craftNest() : CMD.nest()))] : null,
+      GIBT.igel && !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => CMD.pile())] : null,
+      !GARD.nest ? ['Nistkasten aufhängen', 'Für ' + rolePl('laus') + ' gegen Raupen und Blattläuse', run(() => (GARD.ups && GARD.ups.bench && OBJRUN.craftNest && !GARD.build ? OBJRUN.craftNest() : CMD.nest()))] : null,
       !GARD.feeder ? ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => CMD.feeder())] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => CMD.feed())] : null),
       !GARD.scare ? ['Vogelscheuche aufstellen', 'Schützt reife Erdbeeren vor Vögeln', run(() => (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) && OBJRUN.craftScare && !GARD.build ? OBJRUN.craftScare() : scarePlaceStart()))] : null
     ].filter(Boolean)],

@@ -906,6 +906,93 @@ const katFarben = (gruppe, T, l) => {
   for (const k of Object.keys(NEU)) for (const [ort, v] of Object.entries(NEU[k].farben || {})) { const [g, u] = ort.split('.'); if (g !== gruppe) continue; const Z = u ? (T[u] = T[u] || {}) : T; Z[k] = l(v); }
   return T;
 };
+// ---------- Neues aus Island: Kulturen, Bananenstaude, Vögel, Klänge, Kleidung, Pause (Aufbau: 00-katalog.js) ----------
+// Tage gelten für das Normaljahr im Freien; unter Glas rechnet 29t-treibhaus.js Wärme und Licht um. Zahlen, wo nicht anders genannt: geschätzt.
+const isObst = (o) => o.fr && (o.fr === 'r' ? 'pepper' : 'pepperG');
+// Chili (eldpipar): kleiner und verzweigter als Paprika, spitze Schoten, die nach oben oder unten hängen
+NEU['é'] = { PLAN: [{ n: 'Chili', a: 145, m: 232, e: 296, hw: [228, 296], s0: 0.45, s1: 1.1, root: [15, 45], bio: 'jungpflanze' }], NM2: 'Chili', YLD: 0.25, LD: 1, FAM: 'Nachtschatten', KC: 1, BT: 11, SLUG: 0.3, FROSTK: 1, APH: 0.5, ZEHR: 3, PRE: 75, PIK: 1, HARDEN: 1, HFRUCHT: 1, POLLGLAS: 0.25, HYDRO: 1, WISHK: true, ORDALL: true,
+  REL: [['braucht viel Licht und warme Nächte', 'belegt'], ['wer öfter pflückt, bekommt mehr neue Blüten', 'plausibel']], HARV: 'Chilischoten mit Stiel abschneiden',
+  farben: { 'pflanzen.kultur': '@R' }, PFLBUCH: { l: 'Capsicum annuum, C. chinense', h: 'Mittel- und Südamerika', t: 'Die Schärfe sitzt vor allem in den hellen Scheidewänden, nicht in den Samen. Nach dem Schneiden Hände waschen und nicht in die Augen fassen.' },
+  SHAPES: (o) => { const m = mk(); m.S('stem', 'M0 0C1 -8 -1 -16 0 -22M0 -11L-8 -22M0 -13L9 -23', 1.5); [[-8, -22, -150], [9, -23, -30], [0, -22, -90], [-5, -15, -170], [6, -17, -10], [-3, -26, -120], [4, -27, -60], [0, -9, -20], [-11, -26, -100], [11, -27, -80]].forEach(([x, y, a], i) => m.L(i % 2 ? 'leaf' : 'leaf2', x, y, a, 7.5, 3.6)); if (o.fl) [[-6, -20], [5, -22]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2, 5))); if (o.fr) [[-9, -17, 100], [-4, -13, 80], [3, -18, 95], [8, -15, 85], [11, -20, 75]].forEach(([x, y, a]) => m.F(isObst(o), leafD(x, y, a, 8, 1.7))); return m.s; },
+  TOPV: (o) => { const m = mk(); for (let q = 0; q < 10; q++) { const e = pol(q * 36, q % 2 ? 4 : 1); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 36, 9, 4); } if (o.fr) [[-6, 3, 20], [5, -5, 200], [2, 6, 80], [-3, -7, 300]].forEach(([x, y, a]) => m.F(isObst(o), leafD(x, y, a, 7, 1.7))); return m.s; } };
+// Steckrübe (rófa): die Alltagsrübe Islands
+NEU['ó'] = { PLAN: [{ n: 'Steckrübe', a: 135, m: 245, e: 320, s0: 0.4, s1: 1.2, root: [6, 55], bio: 'dikot' }], NM2: 'Steckrüben', YLD: 0.55, LD: 0.6, FAM: 'Kohl', KC: 1, BT: 4, SLUG: 0.4, FROSTK: 0.05, APH: 0.4, ZEHR: 2, HEAT: 27, SOWN: 1, EMERGE: 7, WISHK: true, ORDALL: true,
+  REL: [['mag es kühl, im warmen Haus wird sie holzig', 'plausibel'], ['Kohlhernie: 4 Jahre Pause für Kohl', 'belegt']], HARV: 'Steckrüben ziehen, wenn sie faustgroß sind',
+  farben: { 'pflanzen.kultur': '@Wein.l' }, PFLBUCH: { l: 'Brassica napus subsp. rapifera', h: 'Nordeuropa', t: 'In Island Zutat der Kjötsúpa, der Lammsuppe. Sie enthält viel Vitamin C und hieß deshalb Zitrone des Nordens. Kühl gelagert hält sie den ganzen Winter.' },
+  SHAPES: () => { const m = mk(); [[-140, 15], [-118, 20], [-95, 22], [-75, 21], [-52, 18], [-35, 14]].forEach(([a, l], i) => { const e = pol(a, 5); m.S('leaf4', 'M0 -4l' + P(e[0] * 1.4, e[1] * 1.4), 1.3); m.F(i % 2 ? 'leaf4' : 'leaf', leafD(e[0], -4 + e[1], a, l, 6.5)); }); m.F('bulb2', ell(0, 0, 7, 5.6)); m.F('beet', 'M-6.9 -1a7 5.4 0 0 1 13.8 0q-6.9 2.4 -13.8 0Z'); return m.s; },
+  TOPV: () => { const m = mk(); for (let q = 0; q < 7; q++) m.F(q % 2 ? 'leaf4' : 'leaf', leafD(0, 0, q * 51, 13, 6)); m.F('beet', circ(0, 0, 4.4)); m.F('bulb2', circ(0, 0, 1.6)); return m.s; } };
+// Grünkohl (grænkál)
+NEU['á'] = { PLAN: [{ n: 'Grünkohl', a: 130, m: 205, e: 340, hw: [205, 340], s0: 0.5, s1: 1.5, root: [10, 55], bio: 'dikot' }], NM2: 'Grünkohl', YLD: 0.5, LD: 0.5, FAM: 'Kohl', KC: 1.05, BT: 4, SLUG: 0.6, FROSTK: 0, APH: 0.7, ZEHR: 3, HEAT: 30, PRE: 35, PIK: 1, HYDRO: 1, WISHK: true, ORDALL: true,
+  REL: [['untere Blätter zuerst ernten, oben wächst er weiter', 'belegt'], ['Kohlhernie: 4 Jahre Pause für Kohl', 'belegt']], HARV: 'Grünkohl von unten her blattweise ernten',
+  farben: { 'pflanzen.kultur': '@Teal' }, PFLBUCH: { l: 'Brassica oleracea var. sabellica', h: 'Mittelmeerraum', t: 'Eine der ältesten Kohlformen. Kälte lässt mehr Zucker in den Blättern, deshalb schmeckt er im Winter milder.' },
+  SHAPES: () => { const m = mk(); m.S('stem', 'M0 0V-22', 2.4); [[-165, 15, -8], [-15, 15, -8], [-145, 17, -13], [-35, 17, -13], [-125, 16, -18], [-55, 16, -18], [-105, 13, -21], [-75, 13, -21]].forEach(([a, l, y], i) => { const e = pol(a, l * 0.75), f = pol(a, l * 0.4); m.S('leaf3', 'M0 ' + y + 'l' + P(e[0], e[1]), 0.9); m.F(i % 2 ? 'leaf4' : 'leaf2', petals(e[0], y + e[1], 5.4, 7)); m.F(i % 2 ? 'leaf2' : 'leaf4', petals(f[0], y + f[1], 4.2, 7)); }); return m.s; },
+  TOPV: () => { const m = mk(); for (let q = 0; q < 8; q++) { const e = pol(q * 45, 9), f = pol(q * 45 + 20, 4.5); m.S('leaf3', 'M0 0L' + P(e[0], e[1]), 0.9); m.F(q % 2 ? 'leaf4' : 'leaf2', petals(e[0], e[1], 5.6, 7)); m.F('leaf', petals(f[0], f[1], 3.4, 7)); } return m.s; } };
+// Wasabi: mag Schatten, Kühle und nasse Füße; die Stange braucht mehr als ein Jahr
+NEU['ú'] = { PLAN: [{ n: 'Wasabi', a: 1, m: 262, e: 366, hw: [262, 360], s0: 0.6, s1: 1.3, root: [12, 30], bio: 'dikot' }], NM2: 'Wasabi', YLD: 0.2, LD: 0.25, FAM: 'Kohl', KC: 1.1, BT: 5, SLUG: 0.7, FROSTK: 0.3, APH: 0.5, ZEHR: 2, HEAT: 21, PEREN: 1, YOUNGNEXT: 1, PERBL: [80, 110], HYDRO: 1, KFEUCHT: 1, WISHK: true, ORDALL: true,
+  REL: [['braucht wenig Licht und gleichmäßig nasse, kühle Wurzeln', 'belegt'], ['über 20 °C kümmert er: am besten ins kühle Haus', 'plausibel']], HARV: 'Wasabi ausgraben, die Stange abschneiden, Ableger wieder einpflanzen',
+  farben: { 'pflanzen.kultur': '@LaubL' }, PFLBUCH: { l: 'Eutrema japonicum', h: 'Japan', t: 'Wächst wild an kühlen Bergbächen. In Ostisland wird er seit einigen Jahren im Gewächshaus angebaut. Die Schärfe entsteht erst beim Reiben und verfliegt nach einer Viertelstunde.' },
+  SHAPES: (o) => { const m = mk(); m.F('leaf3', 'M-3 1L-2.2 -8H2.2L3 1Z'); [[-150, 17], [-120, 22], [-92, 25], [-62, 22], [-30, 17]].forEach(([a, l], i) => { const e = pol(a, l); m.S('leaf3', 'M0 -7Q' + P(e[0] * 0.3, -7 + e[1] * 0.8) + ' ' + P(e[0], -7 + e[1]), 1.3); const x = e[0], y = -7 + e[1]; m.F(i % 2 ? 'leaf' : 'shoot', 'M' + P(x, y + 3) + 'C' + P(x - 9, y + 5) + ' ' + P(x - 9, y - 5) + ' ' + P(x, y - 6) + 'C' + P(x + 9, y - 5) + ' ' + P(x + 9, y + 5) + ' ' + P(x, y + 3) + 'Z'); }); if (o.fl) [[-3, -30], [3, -33]].forEach(([x, y]) => { m.S('leaf3', 'M0 -8L' + P(x, y), 0.8); [0, 3, 6].forEach((q) => m.F('flowerW', petals(x, y + q, 2, 4))); }); return m.s; },
+  TOPV: (o) => { const m = mk(); for (let q = 0; q < 6; q++) { const e = pol(q * 60 + 15, 9); m.S('leaf3', 'M0 0L' + P(e[0], e[1]), 1); m.F(q % 2 ? 'leaf' : 'shoot', circ(e[0], e[1], 6)); } if (o.fl) m.F('flowerW', petals(0, 0, 3, 4)); return m.s; } };
+// Rose (rós): Schnittblume, unter Lampen blüht sie fast das ganze Jahr
+NEU['ö'] = { PLAN: [{ n: 'Rose', a: 1, m: 140, e: 366, hw: [140, 340], s0: 0.8, s1: 1.8, root: [25, 70], bio: 'dikot' }], NM2: 'Rosen', NOHARV: 1, LD: 0.9, FAM: 'Rosen', KC: 0.95, BT: 6, SLUG: 0.1, FROSTK: 0.05, APH: 0.9, ZEHR: 3, HEAT: 34, PEREN: 1, PERBL: [130, 330], WISHK: true, ORDALL: true,
+  REL: [['Blattläuse mögen junge Rosentriebe besonders', 'belegt'], ['verblühte Stiele abschneiden, dann treibt sie neu', 'belegt']],
+  farben: { 'pflanzen.kultur': '@BlueteRosa' }, PFLBUCH: { l: 'Rosa', h: 'Nordhalbkugel', t: 'Schnittblumen füllen einen guten Teil der isländischen Glashäuser. Fast alle Betriebe geben ihnen im Winter künstliches Licht.' },
+  SHAPES: (o) => { const m = mk(); [[-9, -34], [-3, -42], [4, -38], [10, -31]].forEach(([x, y], j) => { m.S('stem', 'M' + P(x * 0.2, 0) + 'Q' + P(x * 0.4, y * 0.5) + ' ' + P(x, y), 1.3); [0.35, 0.55, 0.75].forEach((f, i) => { const sd = (i + j) % 2 ? 1 : -1; m.L(i % 2 ? 'leaf' : 'leaf2', x * f, y * f, sd > 0 ? -25 : -155, 7.5, 4); }); if (o.fl) { m.F('berry', circ(x, y - 1, 4.2)); m.F('radish', petals(x, y - 1, 4.6, 5)); m.F('berry', circ(x, y - 1.6, 1.8)); } else m.L('shoot', x, y, -90, 5, 2.6); }); return m.s; },
+  TOPV: (o) => { const m = mk(); for (let q = 0; q < 9; q++) { const e = pol(q * 40, 5); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 40, 8, 4.5); } if (o.fl) [[-6, -4], [5, -6], [6, 5], [-4, 6]].forEach(([x, y]) => { m.F('radish', petals(x, y, 4.6, 5)); m.F('berry', circ(x, y, 1.9)); }); return m.s; } };
+// Banane (banani): eine Riesenstaude, kein Baum; im Spiel steht sie an einem Baumplatz. Krone aus Blattfahnen (KRONE art 'blatt', 60-szene.js)
+NEU.banane = { OBST: { krone: 'banane', n: 'Banane', baum: 'Bananenstaude', pl: 'Bananen', k: 'Ba', bloom: 150, chill: 0, triebAb: 60, frostMin: 2, evergreen: true, staude: 'Eine Staude schneidet man nicht: Nach der Ernte ersetzt ein Kindel den alten Trieb', leafCol: TOPF.blattgruen, fruitS: 0.045, fruitSy: 2.1, ykg: 3.2, sizeK: 0.15, scab: null, mon: null, wick: null, wf: 0, neigh: 1, cut: 'ernte', kc: 1.1 },
+  OSORT: [{ id: 'cavendish', n: 'Zwerg-Cavendish', bl: 0, pl: 3, sf: 1, sc: 0.05, alt: 0.4, m: 0.11, h: 150, hl: 40, lager: 'reift im Haus nach', note: 'Bleibt mit zwei Metern niedrig genug fürs Glashaus. Die Früchte entstehen ohne Bestäubung' }, { id: 'rot', n: 'Dacca (rote Banane)', bl: 8, pl: 3, sf: 1, sc: 0.05, alt: 0.6, m: 0.13, h: 165, hl: 35, lager: 'reift im Haus nach', note: 'Rötliche Schale, süß und cremig, wächst langsamer' }],
+  OUL: [{ id: 'kindel', n: 'eigener Wurzelstock', w: 'schwach', H: 2.3, R: 1.0, vig: 0.7, cap: 110, ff: 2, stem: 1.0, root: 0.8, form: 'Staude', note: 'Nach der Ernte stirbt der Trieb ab, ein Kindel aus dem Wurzelstock übernimmt' }],
+  KRONE: { art: 'blatt', n: 9 }, LAUSK: 0.2, farben: { obst: { col: '@FruchtGelb', unripe: '@FruchtGruen', blos: '@Wein' } }, PFLBUCH: { l: 'Musa acuminata', h: 'Südostasien', t: 'Seit den 1940er Jahren wachsen in Island Bananen im geheizten Glashaus. Botanisch ist sie eine Staude: Der Stamm besteht nur aus eingerollten Blättern.' } };
+// Vögel, die es noch nicht gab. Größe w = Bildbreite in m, Farben als Rollen der Palette
+const isVogel = (x, f) => ({ BIRDX: x, farben: { 'getier.voegel': f } });
+NEU.rotdrossel = isVogel({ n: 'Rotdrossel', w: 0.21 }, { body: '@B', back: '@B', belly: '@C.l', breast: '@Or.d', head: '@B', beak: '@Y.d', eye: '@C.l', tail: '@B.d' });
+NEU.birkenzeisig = isVogel({ n: 'Birkenzeisig', bk: 'dick', w: 0.13 }, { body: '@B.l', back: '@B', belly: '@C.l', breast: '@R.l', head: '@B.l', cap: '@R', beak: '@Y', tail: '@B.d' });
+NEU.schneeammer = isVogel({ n: 'Schneeammer', bk: 'dick', w: 0.17, round: 1 }, { body: '@Weiss', back: '@B.l', belly: '@Weiss', head: '@C.l', cap: '@HolzL', beak: '@Y.d', wing: '@K.l', bar: '@Weiss', tail: '@K.l' });
+NEU.kolkrabe = isVogel({ n: 'Kolkrabe', bk: 'lang', w: 0.56, tl: 1.2 }, { body: '@K', back: '@K', belly: '@K', head: '@K', beak: '@K.d', wing: '@K.d', tail: '@K.d' });
+NEU.goldregen = isVogel({ n: 'Goldregenpfeifer', w: 0.27, round: 1 }, { body: '@K.l', back: '@Y.d', belly: '@K.l', head: '@Y.d', face: '@K.l', eye: '@Weiss', beak: '@K', leg: '@K', tail: '@HolzL' });
+NEU.regenbrach = isVogel({ n: 'Regenbrachvogel', bk: 'lang', w: 0.4, slim: 1 }, { body: '@B.l', back: '@B', belly: '@C', head: '@B.l', cap: '@B.d', eye: '@C.l', beak: '@K', leg: '@Metall.d', tail: '@B' });
+NEU.bekassine = isVogel({ n: 'Bekassine', bk: 'lang', w: 0.27, round: 1 }, { body: '@B', back: '@B.d', belly: '@C.l', head: '@B', cap: '@K.l', eye: '@Y.l', beak: '@HolzL', tail: '@Or.d' });
+NEU.austernfischer = isVogel({ n: 'Austernfischer', bk: 'lang', w: 0.42 }, { body: '@K', back: '@K', belly: '@Weiss', head: '@K', beak: '@Or', leg: '@P', wing: '@K', bar: '@Weiss', tail: '@K' });
+NEU.kuestensee = isVogel({ n: 'Küstenseeschwalbe', bk: 'lang', tl: 1.6, w: 0.36, slim: 1 }, { body: '@Metall', back: '@Metall', belly: '@Weiss', head: '@Weiss', cap: '@K', beak: '@R', wing: '@Metall', leg: '@R', tail: '@Weiss' });
+NEU.lachmoewe = isVogel({ n: 'Lachmöwe', bk: 'lang', w: 0.38, slim: 1 }, { body: '@Weiss', back: '@Metall', belly: '@Weiss', head: '@B.d', beak: '@R.d', wing: '@Metall', leg: '@R.d', tail: '@Weiss' });
+NEU.bachstelze = isVogel({ n: 'Bachstelze', w: 0.18, tl: 1.4 }, { body: '@Metall', back: '@Metall', belly: '@Weiss', head: '@Weiss', cap: '@K', neck: '@K', beak: '@K', tail: '@K' });
+NEU.steinschm = isVogel({ n: 'Steinschmätzer', w: 0.16 }, { body: '@Metall.d', back: '@Metall.d', belly: '@C.l', breast: '@HolzL', head: '@Metall.d', mask: '@K', beak: '@K', wing: '@K.l', tail: '@Weiss' });
+NEU.wiesenpieper = isVogel({ n: 'Wiesenpieper', w: 0.15 }, { body: '@Oliv', back: '@Oliv.d', belly: '@C.l', head: '@Oliv', beak: '@HolzL', leg: '@P', tail: '@Oliv.d' });
+NEU.goldhaehn = isVogel({ n: 'Wintergoldhähnchen', w: 0.1, round: 1, tl: 0.8 }, { body: '@Oliv.l', back: '@Oliv', belly: '@C', head: '@Oliv.l', cap: '@Y', beak: '@K', bar: '@C.l', tail: '@Oliv.d' });
+NEU.graugans = isVogel({ n: 'Graugans', bk: 'dick', w: 0.75 }, { body: '@SteinD', back: '@SteinD', belly: '@Stein.l', head: '@SteinD', beak: '@Or', leg: '@P', tail: '@Weiss' });
+NEU.singschwan = isVogel({ n: 'Singschwan', bk: 'lang', w: 1.0 }, { body: '@Weiss', back: '@Weiss', belly: '@Weiss', head: '@Weiss', beak: '@Y', leg: '@K', tail: '@Weiss' });
+NEU.merlin = isVogel({ n: 'Merlin', w: 0.28, tl: 1.2 }, { body: '@Metall.d', back: '@Metall.d', belly: '@HolzL', breast: '@Or.d', head: '@Metall.d', beak: '@K', leg: '@Y', tail: '@Metall.d' });
+NEU.rotschenkel = isVogel({ n: 'Rotschenkel', bk: 'lang', w: 0.27 }, { body: '@B', back: '@B', belly: '@C.l', head: '@B', beak: '@R', leg: '@R', tail: '@Weiss' });
+// Stimmen
+NEU.rotdrossel.CALLK = (t) => { const f = 3300 + Math.random() * 300; for (let q = 0; q < 5; q++) tone(t + q * 0.14, f - q * 260, f - q * 300, 0.12, 0.022); for (let q = 0; q < 8; q++) tone(t + 0.85 + q * 0.045, 4200 + Math.random() * 1500, 4600, 0.035, 0.009); };
+NEU.goldregen.CALLK = (t) => { tone(t, 2150, 2050, 0.34, 0.024, 'sine', 0.05); tone(t + 0.42, 1850, 1780, 0.5, 0.02, 'sine', 0.06); };
+NEU.regenbrach.CALLK = (t) => { for (let q = 0; q < 7; q++) tone(t + q * 0.11, 2300, 2200, 0.08, 0.02, 'sine', 0.01); };
+NEU.bekassine.CALLK = (t) => { for (let q = 0; q < 14; q++) tone(t + q * 0.075, 300 + q * 7, 270 + q * 7, 0.06, 0.02 * Math.min(1, q / 5, (14 - q) / 4), 'triangle', 0.02); }; // Meckern: der Luftstrom durch die Schwanzfedern
+NEU.kolkrabe.CALLK = (t) => { [0, 0.36].forEach((o) => { noise(t + o, 0.24, 'bandpass', 560, 5, 0.022, 0.02); tone(t + o, 260, 210, 0.22, 0.018, 'sawtooth', 0.02); }); };
+NEU.schneeammer.CALLK = (t) => { for (let q = 0; q < 6; q++) tone(t + q * 0.08, 3600 + (q % 3) * 500, 3900 + (q % 2) * 400, 0.07, 0.014); };
+NEU.kuestensee.CALLK = (t) => { [0, 0.3].forEach((o) => { tone(t + o, 2900, 2100, 0.2, 0.016, 'triangle', 0.01); noise(t + o, 0.16, 'bandpass', 2600, 4, 0.01, 0.01); }); };
+NEU.lachmoewe.CALLK = (t) => { [0, 0.26, 0.5].forEach((o) => tone(t + o, 1300, 900, 0.2, 0.014, 'sawtooth', 0.03)); };
+// Umgebung: Scheiben klirren leise bei einem kleinen Beben, heißes Wasser gluckert in den Rohren, Dampf zischt
+NEU.klirren = { AMBK: () => { const t = AC.currentTime + 0.05; noise(t, 1.5, 'lowpass', 90, 1, 0.05, 0.3); for (let q = 0; q < 9; q++) { const u = t + 0.25 + q * 0.11 + Math.random() * 0.05, f = 3100 + Math.random() * 1700; tone(u, f, f, 0.16, 0.009 * (1 - q / 12), 'sine', 0.003); } } };
+NEU.rohre = { AMBK: () => { const t = AC.currentTime + 0.05, n = 3 + Math.floor(Math.random() * 4); for (let q = 0; q < n; q++) tone(t + q * (0.13 + Math.random() * 0.1), 170 + Math.random() * 90, 260 + Math.random() * 120, 0.09, 0.03, 'sine', 0.01); if (Math.random() < 0.4) tone(t + 1.1, 1500, 1480, 0.05, 0.012, 'square', 0.002); } };
+NEU.dampf = { AMBK: () => { noise(AC.currentTime + 0.05, 2.2, 'highpass', 3200, 0.6, 0.008, 0.7); } };
+// Langspil mit leichtem futuristischem Einschlag: gestrichene Bordunsaite, gezupfte Melodie, darüber eine ferne, schwebende Glocke
+const isTon = (f, t, typ, a, v, dur, lp, det) => { const o = AC.createOscillator(), g = AC.createGain(), b = AC.createBiquadFilter(); o.type = typ; o.frequency.value = f; if (det) o.detune.value = det; b.type = 'lowpass'; b.frequency.value = lp; env(g, t, a, v, dur); o.connect(b); b.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + a + dur + 0.1); return b; };
+NEU.langspil = { MUSV: { chord: 'quartal',
+  pad: (notes, t, dur, bass) => { notes.forEach((m, i) => [-5, 5].forEach((c) => { const b = isTon(mtof(m), t, 'sawtooth', dur * 0.35, 0.012 / (1 + i * 0.3), dur * 0.6, 520, c); b.frequency.linearRampToValueAtTime(1150, t + dur * 0.5); b.frequency.linearRampToValueAtTime(480, t + dur); })); if (bass) isTon(mtof(bass), t, 'triangle', 0.3, 0.05, dur * 0.8, 400); },
+  pluck: (m, t, v) => { isTon(mtof(m), t, 'sawtooth', 0.006, v * 0.42, 1.1, 1900); isTon(mtof(m) * 2, t, 'sine', 0.004, v * 0.2, 0.7, 4000, 6); },
+  bell: (m, t, v) => { [1, 2.01, 3.5].forEach((r, i) => isTon(mtof(m) * r, t, 'sine', 0.02 + i * 0.05, v * [0.8, 0.3, 0.12][i], 3.2 - i * 0.6, 6000, i * 4)); } } };
+// Kaffee aus der Thermoskanne, Skyr mit Beeren, Rúgbrauð mit Butter, Kleina
+const isT = (k) => TOPF[k];
+NEU.kaffee = { RASTDRAW: (g, x, y) => { fP(g, isT('schieferblau'), [[x - 4.4, y - 8], [x + 4.4, y - 8], [x + 4, y], [x - 4, y]]); fE(g, x, y - 8, 4.4, 1.5, isT('dunkelholz')); fL(g, isT('schieferblau'), 1.4, [[x + 4.4, y - 6.5], [x + 7, y - 5], [x + 4.2, y - 2.6]]); } };
+NEU.skyr = { RASTDRAW: (g, x, y) => { fP(g, isT('schieferblau'), [[x - 7, y - 3], [x + 7, y - 3], [x + 4, y + 4], [x - 4, y + 4]]); fE(g, x, y - 3, 7, 2.6, isT('schnee')); [[-2.4, -3.6], [1, -4.2], [3, -2.8]].forEach(([a, b]) => fE(g, x + a, y + b, 1.3, 1.2, isT('indigo'))); } };
+NEU.rugbraud = { RASTDRAW: (g, x, y) => { fP(g, isT('dunkelholz'), [[x - 7, y - 3], [x + 5, y - 4], [x + 7, y + 2], [x - 5, y + 3.4]]); fP(g, isT('creme'), [[x - 5.4, y - 2.8], [x + 4.4, y - 3.6], [x + 5.8, y + 0.4], [x - 4.4, y + 1.6]]); } };
+NEU.kleina = { RASTDRAW: (g, x, y) => { fP(g, isT('bronze'), [[x - 7, y], [x, y - 4.4], [x + 7, y], [x, y + 4.4]]); fL(g, isT('stroh'), 1.6, [[x - 3.6, y + 1], [x, y - 1.6], [x + 3.6, y + 1]]); } };
+// Zapfstelle, leichtes Werkzeug aus Aluminium, Vogelscheuche im alten Pulli
+NEU.heisswasser = { BRUNNENART: { bau: (g, m1, m2) => { dkBox(g, 0.5, 0.06, 0.5, m1, 0, 0.03, 0); dkCyl(g, 0.07, 0.07, 0.95, 10, m1, 0, 0.5, 0); dkCyl(g, 0.085, 0.085, 0.06, 10, m2, 0, 1, 0); dkBox(g, 0.05, 0.05, 0.24, m1, 0, 0.78, 0.14); dkBox(g, 0.045, 0.1, 0.045, m1, 0, 0.73, 0.25); dkBox(g, 0.2, 0.03, 0.03, m2, 0, 0.86, 0.12); } } };
+NEU.leicht = { WERKZEUG: { holz: TOPF.schieferblau, holzD: TOPF.schiefer, stahl: TOPF.sand, zinken: TOPF.sand, kanne: TOPF.zinnober, kanneRand: TOPF.schnee, kanneHenkel: TOPF.schnee, schlauch: TOPF.schieferblau, duese: TOPF.zinnober, blatt: 28, zinke: 12, vlies: TOPF.schnee, vliesOben: TOPF.schnee, kasten: TOPF.schnee, kastenDach: TOPF.zinnober, schirm: TOPF.ocker, schirmHell: TOPF.stroh, maeher: TOPF.zinnober } };
+NEU.peysa = { SCHEUCHE: { form: 'mantel', krempe: 26, schal: TOPF.schnee } };
 // ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
 // Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
 // (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
@@ -2553,7 +2640,7 @@ const PUP_KAT = (() => {
     tee: 'Shirt', hemd: 'Hemd', pulli: 'Pullover', jacke: 'Hemdjacke', regen: 'Regenjacke', winter: 'Wintermantel',
     weste: 'Weste', strick: 'Strickjacke', arbeit: 'Arbeitsjacke', mantel: 'Mantel', walk: 'Walkjacke', leinen: 'Leinenhemd', hanten: 'Hanten',
     normal: 'schlicht', wach: 'wach', sanft: 'sanft', markant: 'markant', reif: 'Lachfalten', voll: 'voll',
-    uni: 'uni', streifen: 'Streifen', karo: 'Karo',
+    uni: 'uni', streifen: 'Streifen', karo: 'Karo', passe: 'Lopapeysa',
     hose: 'Hose', latz: 'Latzhose', shorts: 'Shorts', rock: 'Rock',
     stiefel: 'Stiefel', sandale: 'Sandalen', gummi: 'Gummistiefel',
     keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch', guertel: 'Gürtel', oberlippe: 'Oberlippe', kinn: 'Kinn', wangen: 'Wangen', ohne: 'ohne', badeanzug: 'Badeanzug', bade: 'Badehose',
@@ -2585,7 +2672,7 @@ const PUP_KAT = (() => {
       walk: { n: 'Walkjacke', long: true, saum: 6, band: 'hell', taschen: 2, unlock: 'over:walk' }, leinen: { n: 'Leinenhemd', long: true, saum: 9, kragen: true, leicht: true, unlock: 'over:leinen' },
       hanten: { n: 'Hanten', long: true, saum: 12, band: 'breit', weit: true, unlock: 'over:hanten' } }),
     face: mk({ normal: { n: 'schlicht' }, wach: { n: 'wach' }, sanft: { n: 'sanft' }, markant: { n: 'markant' }, reif: { n: 'Lachfalten' }, voll: { n: 'voll' } }),
-    pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' } }),
+    pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' }, passe: { n: 'Lopapeysa', unlock: 'pattern:passe' } }),
     bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, rock: { n: 'Rock', bare: true }, bade: { n: 'Badehose', bare: true } }),
     boots: mk({ stiefel: { n: 'Stiefel' }, sandale: { n: 'Sandalen' }, gummi: { n: 'Gummistiefel' } }),
     extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, halstuch: { n: 'Halstuch' }, seidentuch: { n: 'Seidentuch', unlock: 'extra:seidentuch' }, guertel: { n: 'Gürtel' } }),
@@ -2634,6 +2721,14 @@ const NATIV_PUP = (() => {
     brass: TOPF.ocker,
     water: 'rgba(110,180,225,0.82)',
   });
+
+  // Lopapeysa: gestrickte Bänder rund um die Schultern, auf jedem Oberteil außer Regenzeug und Badesachen
+  const PASSETOP = { tee: 1, hemd: 1, pulli: 1, jacke: 1 };
+  const rundpasse = (g, P, cx, ty, w) => {
+    const bogen = (y, dick, farbe) => { g.strokeStyle = farbe; g.lineWidth = dick; g.beginPath(); g.moveTo(cx - w, ty + y - 5); g.quadraticCurveTo(cx, ty + y + 5, cx + w, ty + y - 5); g.stroke(); }, auf = (x, y) => ty + y + 0 - 5 * (x / w) * (x / w);
+    bogen(13, 13, P.cream); bogen(6.2, 1.6, P.ink); bogen(20, 1.6, P.ink);
+    for (let i = -4; i <= 4; i++) { const x = i * w / 4.2; g.fillStyle = P.ink; g.beginPath(); g.moveTo(cx + x - 2.4, auf(x, 9)); g.lineTo(cx + x + 2.4, auf(x, 9)); g.lineTo(cx + x, auf(x, 13)); g.closePath(); g.fill(); g.fillStyle = P.red; g.beginPath(); g.moveTo(cx + x - 2.4, auf(x, 18)); g.lineTo(cx + x + 2.4, auf(x, 18)); g.lineTo(cx + x, auf(x, 14)); g.closePath(); g.fill(); }
+  };
 
   // Löst Spiel-CHR-Objekt (Indizes oder Schlüssel) in saubere Darstellungswerte auf
   const resolveCfg = (ch, pose, f, back, blink, ex) => {
@@ -3420,6 +3515,7 @@ const NATIV_PUP = (() => {
       }
       g.closePath(); g.fillStyle = c.topCol; g.fill();
       g.save(); g.clip();
+      if (c.pattern === 'passe' && PASSETOP[c.top]) rundpasse(g, P, cx + 1, ty, 18);
       if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4; y < by + 3; y += 8.2) g.fillRect(cx - 26, y, 52, 3.5); }
       else if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let x = cx - 22; x < cx + 22; x += 10) g.fillRect(x, ty, 3.5, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 26, y, 52, 3.5); }
       g.restore();
@@ -3555,6 +3651,7 @@ const NATIV_PUP = (() => {
       }
       g.closePath(); g.fillStyle = c.topCol; g.fill();
       g.save(); g.clip();
+      if (c.pattern === 'passe' && PASSETOP[c.top]) rundpasse(g, P, cx, ty, 24);
       if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4.5; y < by + 3; y += 8.0) g.fillRect(cx - 35, y, 70, 3.5); }
       else if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.32)'; for (let x = cx - 28; x < cx + 28; x += 10) g.fillRect(x, ty, 3.6, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 35, y, 70, 3.6); }
       g.restore();
@@ -4554,7 +4651,7 @@ const unlockReg = (id, def) => {
 // Kleidung & Deko-Sonderstücke (offen erweiterbar durch Regionen über unlockReg)
 // Stücke mit Heimat: dort von Anfang an frei (REG.frei im Paket), überall sonst ab dem zweiten Jahr
 const heimatReg = (id, cat, label) => { unlockReg(id, { cat, label, defaultFree: false, year: 2, heimat: true }); Object.defineProperty(UNLOCKS[id], 'hint', { get: () => { const R = Object.values(REGIONS).find((r) => r.frei && r.frei.was.includes(id)); return (R ? R.frei.n + ' oder ' : 'ab ') + 'Jahr 2'; } }); };
-[['hat:sugegasa', 'Sugegasa (Reishut)'], ['over:walk', 'Walkjacke'], ['over:leinen', 'Leinenhemd'], ['over:hanten', 'Hanten (Steppjacke)']].forEach(([id, n]) => heimatReg(id, 'kleid', n));
+[['hat:sugegasa', 'Sugegasa (Reishut)'], ['over:walk', 'Walkjacke'], ['over:leinen', 'Leinenhemd'], ['over:hanten', 'Hanten (Steppjacke)'], ['pattern:passe', 'Lopapeysa (Rundpasse)']].forEach(([id, n]) => heimatReg(id, 'kleid', n));
 heimatReg('pet:schildkroete', 'tier', 'Landschildkröte');
 unlockReg('deko:dusche', { cat: 'deko', label: 'Außendusche', hint: 'Ab Jahr 2 oder nach „Zehn Kilo“', defaultFree: false, year: 2, goal: 'kg10' });
 unlockReg('deko:metalltisch', { cat: 'deko', label: 'Metalltisch', hint: 'Nach der ersten Ernte', defaultFree: false, goal: 'ernte1' });
@@ -4641,6 +4738,391 @@ const goalCat = (g) => {
 const regMon = (on, v, off) => Array.from({ length: 12 }, (_, m) => (on.includes(m + 1) ? v : off || 0));
 const regYr = (s, w) => regMon([1, 2, 3, 11, 12], w, s); // Sommerwert s, Winterwert w (November bis März)
 const REGIONS = {}, REGDEF = {};
+// ---------- Regionen-Paket Island (Hveragerði, um 2030; Steckbrief und Quellen: docs/regionen/island.txt) ----------
+// Ein beheiztes Glashaus am Wohnhaus: heißes Wasser aus der Erde, Pflanzenlampen im dunklen Winter, Hummeln statt Bienen, Hydroponik und ein
+// Roboterarm. Davor ein Hof im Freien mit heißem Topf, Hühnern und Schafen. Die Mechanik steht in 29t-, 85t2- und 85t3-treibhaus*.js.
+REGDEF.is = (S) => ({
+  ...S, wip: true, ownLook: true, n: 'Island', gardenName: 'Gróðurhúsið', loc0: 'hveragerdi', startTag: 3,
+  treibhaus: { waerme: { einheiten: 6, start: [3, 1, 1] }, lampen: { stunden: 36, stufe: 2 }, licht: [1, 3, 8, 15, 21, 23, 21, 17, 10, 5, 1, 0], ausfall: true, rinne: true, arm: true, topf: true },
+  trees: ['banane', 'feige', 'zitrone', 'apfel'],
+  crops: ['T', 'U', 'I', 'é', 'R', 'S', 'b', 'ó', 'á', 'P', 'C', 'ú', 'ö', 'D', 'N', 'F', 'K', 'E', 'A', 'V', 'Z', 'L', 'B', 'Y', 'W', 'e', 'X', 'J', 'c', 't', 'm', 'M', 'h', 'j', 'q'],
+  tanks: ['ibc', 'fass'], // Regenwasser vom Glasdach
+  komposte: ['wurm', 'bokashi', 'thermo'], // Bauarten, die drinnen nicht stören
+  huelle: { kasten: { n: 'Anzuchtkasten (sólreitur)', farbe: 'papier' }, tunnel: { farbe: 'schiefer' }, haus: { n: 'Glashaus (gróðurhús)', form: 'glas', farbe: 'papier', sockel: 'schiefer', t: 'Beheizt mit Wasser aus der Erde, im Winter mit Pflanzenlampen.' } },
+  wald: {}, hedges: [],
+  grund: { rasen: 'Drinnen liegen Beete und Wege. Das Gras im Hof halten die Schafe kurz.', hecken: 'Hier wächst alles unter Glas, eine Hecke braucht es nicht.', igel: 'In Island gibt es keine Igel.', huette: 'Das Werkzeug liegt in der Kiste neben der Haustür.' },
+  rankhilfen: ['spalier', 'bambus'],
+  labels: { tank: 'Regentank', tankPl: 'Regentanks', tankCrack: ' Der Tank hat einen Riss.', tank2Add: 'Zweiten Tank aufstellen', tank2Del: 'Zweiten Tank abbauen' },
+  // Startgarten: Mittelgang von der Haustür im Westen nach Osten, vier Beete, Banane und Feige am Ostende, südlich die Tür zum Hof
+  g0: () => ({
+    name: 'Gróðurhúsið', loc: 'hveragerdi', lawn: { w: 14, d: 11.2 },
+    trees: [Object.assign(banane0(), { x: 5.3, z: -4.1 }), Object.assign(feigeis0(), { x: 5.4, z: 0.4 })],
+    shed: { x: -6.1, z: -4.9, kit: { size: 'klein', wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.schnee, roof: TOPF.zinnober, door: TOPF.schieferblau, frame: TOPF.schnee }, solar: 0 } },
+    heap: { x: -6.2, z: 1 }, tankAt: { x: -6.2, z: 0.1 },
+    paths: [[0, -1.8, 13.6, 0.8], [-4.8, 0.4, 0.7, 3.6]],
+    beds: [
+      { id: 'I', name: 'Tómatar & basilíka', x: -2.5, z: -3.6, type: 'boden', border: 'holz', h: 0.2, wc: 58, n0: 9, minr: 0.08, rows: ['T.b.T.b.', '..b...b.', 'b.T.b.T.', '..b...b.'] },
+      { id: 'II', name: 'Salat & kryddjurtir', x: 1.5, z: -3.6, type: 'boden', border: 'holz', h: 0.2, wc: 56, n0: 8, minr: 0.08, rows: ['SS.SS.cc', 'SS.SS.cc', 'JJ.DD.mm', 'JJ.DD.mm'] },
+      { id: 'III', name: 'Rófur & kartöflur', x: -2.5, z: 0.1, type: 'boden', border: 'holz', h: 0.2, wc: 60, n0: 9, minr: 0.08, rows: ['P.P.óó.á', '....óó..', 'P.P.CC.á', '....CC..'] },
+      { id: 'IV', name: 'Jarðarber & eldpipar', x: 1.5, z: 0.1, type: 'boden', border: 'holz', h: 0.2, wc: 56, n0: 9, minr: 0.08, rows: ['RR.RR.é.', 'RR.RR...', '......é.', 'ú.ú.....'] }
+    ],
+    deko: [{ id: 'dk_is1', k: 'holzbank', x: -6.2, z: -3.3, r: 1 }, { id: 'dk_is2', k: 'metalltisch', x: -5.4, z: -3.3, r: 0 }]
+  }),
+  // Unter Glas geht fast das ganze Jahr alles; wie schnell es wächst, entscheiden Wärme und Licht (29t-treibhaus.js)
+  win: { ...Object.fromEntries('T U I é S b ó á P C D N F K E A V Z L B Y W e X J M'.split(' ').map((k) => [k, [1, 330]])), ...Object.fromEntries('R ú ö c t m h j q'.split(' ').map((k) => [k, [1, 330]])) },
+  // Gäste aus anderen Gärten (28g-gaeste.js)
+  gaeste: {
+    f: [1, 300], H: [1, 300], Q: [1, 200], X: [1, 300], G: [1, 300], d: [1, 300], y: [1, 200], i: [1, 300], n: [1, 300], g: [1, 320], r: [1, 300], s: [1, 300], o: [1, 300], a: 'Wird für das Glashaus zu groß', p: 'Wird für das Glashaus zu groß', u: 'Wird höher als das Glashaus', l: 'Wird für das Glashaus zu hoch',
+    olive: 1, yuzu: 1, birne: 'Wird für das Glashaus zu groß', kirsche: 'Braucht einen kalten Winter', zwetschge: 'Braucht einen kalten Winter', kaki: 'Wird für das Glashaus zu groß', ume: 'Braucht einen kalten Winter'
+  },
+  // Nachbarskatzen: Namen geläufig, das Wesen ist erfunden
+  cats: [
+    { id: 'brandur', n: 'Brandur', fell: 'getigert', ch: 'verschmust', dig: 0.7, p: 38, t: 'Brandur ist der klassische Name für einen getigerten Kater. Er wartet jeden Morgen an der Glastür.' },
+    { id: 'skuggi', n: 'Skuggi', fell: 'schwarz', ch: 'scheu', dig: 0.6, p: 22, t: 'Skuggi heißt Schatten. Er huscht am Heizrohr entlang und ist gleich wieder weg.' },
+    { id: 'snaelda', n: 'Snælda', fell: 'dreifarbig', ch: 'neugierig', dig: 1, p: 22, t: 'Snælda schaut dem Roboterarm stundenlang bei der Arbeit zu.' },
+    { id: 'doppa', n: 'Doppa', fell: 'grau', ch: 'Jägerin', dig: 0.8, p: 18, t: 'Doppa kontrolliert jede Nacht den Sockel nach Mäusen.' }
+  ],
+  pets: {
+    arten: ['katze', 'hund'], start: [{ sp: 'katze', n: 'Keli', fur: 'grau' }],
+    def: { katze: { n: 'Keli', fur: 'grau' }, hund: { n: 'Snati', fur: 'braun', ears: 'steh' } },
+    names: { katze: ['Keli', 'Písl', 'Loppa', 'Mosi', 'Gosi', 'Perla'], hund: ['Snati', 'Tryggur', 'Kátur', 'Perla', 'Skotta', 'Lappi'] }
+  },
+  names: { figur: ['Guðrún', 'Sigríður', 'Sólveig', 'Ásta', 'Hildur', 'Birna', 'Katrín', 'Þóra', 'Jón', 'Einar', 'Gunnar', 'Sigurjón', 'Ólafur', 'Halldór', 'Blær', 'Kári'] },
+  schneemann: { kugeln: 2 },
+  gesten: [{ k: 'look', p: 0.9 }, { k: 'notiz', p: 0.7, ort: 'beet' }, { k: 'werkzeug', p: 0.7 }, { k: 'stretch', p: 0.5 }, { k: 'phone', p: 0.4 }, { k: 'ferne', p: 0.7 }, { k: 'buch', p: 0.6, von: 15, bis: 24 }],
+  strom: 'netz', can: { lawn: false, power: true, tap: true },
+  water: {
+    quellen: [
+      { k: 'tonne', n: 'Regentank', art: 'regen', kap: [1000, 2000], foerder: 'selbst', t: 'Sammelt den Regen vom Glasdach. Davon gibt es hier reichlich.' },
+      { k: 'hahn', n: 'Wasserhahn', art: 'leitung', kap: null, foerder: 'selbst', t: 'Kaltes Wasser aus der Leitung, ohne Chlor und fast unbegrenzt.' }
+    ],
+    geraete: [
+      { k: 'kanne', n: 'Gießkanne', foerder: 'hand', eff: 1, quellen: ['tonne', 'hahn'] },
+      { k: 'pumpe', n: 'Pumpe am Regentank', foerder: 'strom', eff: 1, quellen: ['tonne'] },
+      { k: 'schlauch', n: 'Gartenschlauch', foerder: 'selbst', eff: 1, quellen: ['hahn'] },
+      { k: 'tropf', n: 'Tropfschlauch', foerder: 'strom', eff: 0.78, quellen: ['tonne', 'hahn'] }
+    ]
+  },
+  unkraut: { stark: 0.7, arten: [
+    { n: 'Vogelmiere (haugarfi)', form: 'teppich', c: 'blattgruen', von: 1, bis: 366, t: 'Das häufigste Unkraut in isländischen Beeten. Junge Triebe schmecken im Salat.' },
+    { n: 'Einjähriges Rispengras (varpasveifgras)', form: 'gras', c: 'maigruen', von: 1, bis: 366, t: 'Keimt auch bei wenig Licht und blüht schon wenige Zentimeter hoch.' },
+    { n: 'Sauerampfer (túnsúra)', form: 'kraut', c: 'oliv', von: 100, bis: 280, t: 'Kommt mit den Schuhen aus dem Hof herein. Kinder kauen die sauren Blätter.' }
+  ] },
+  fauna: {
+    bestaeuber: { k: 'hummel', n: 'Erdhummel (húshumla)', pl: 'Hummeln', a: 'Eine', d: 'Die', t: 'Eine Erdhummel aus dem Kasten. Sie rüttelt den Pollen aus den Tomatenblüten, das kann keine Honigbiene.' },
+    nuetzling: { k: 'schlupfwespe', n: 'Schlupfwespe', pl: 'Schlupfwespen', a: 'Eine', d: 'Die', t: 'Kaum zwei Millimeter groß. Sie legt ihre Eier in Blattläuse und Weiße Fliegen.' }
+  },
+  wild: { k: 'maus', n: 'Waldmaus (hagamús)', t: 'Sucht im Herbst und Winter die Wärme und nascht an Erdbeeren, Salat und Rüben.' },
+  // Vögel sieht man im Hof und auf der Dachkante; Häufigkeit geschätzt nach Verbreitung und Zugzeit
+  birds: [
+    { k: 'rotdrossel', n: 'Rotdrossel (skógarþröstur)', ro: ['wurm', 'beere'], pl: 'Rotdrosseln', p: [0.45, 0.45, 0.65, 0.92, 0.95, 0.95, 0.92, 0.9, 0.85, 0.8, 0.55, 0.45], wo: 'boden', fh: 1, pt: 1, t: 'Der häufigste Gartenvogel Islands. Zieht im März ein und singt dann aus jeder Birke.' },
+    { k: 'birkenzeisig', n: 'Birkenzeisig (auðnutittlingur)', pl: 'Birkenzeisige', p: regYr(0.65, 0.75), wo: 'sitz', fh: 1, pt: 1, t: 'Klein, mit roter Kappe. Hängt kopfüber in den Birken und kommt im Winter ans Futter.' },
+    { k: 'star', n: 'Star (stari)', ro: ['laus', 'beere'], pl: 'Stare', p: regYr(0.75, 0.8), wo: 'boden', fh: 1, pt: 1, t: 'Brütet erst seit den 1940er Jahren in Island, heute zieht er gern in Nistkästen ein.' },
+    { k: 'amsel', n: 'Amsel (svartþröstur)', p: regYr(0.6, 0.65), wo: 'boden', fh: 1, pt: 1, t: 'Brütet seit etwa 2000 in den Gärten im Südwesten.' },
+    { k: 'schneeammer', n: 'Schneeammer (snjótittlingur)', p: [0.9, 0.9, 0.75, 0.4, 0.25, 0.2, 0.2, 0.2, 0.3, 0.55, 0.8, 0.9], wo: 'boden', fh: 1, pt: 1, wg: 1, t: 'Im Winter kommt sie in Schwärmen ans Haus. Körner streuen hat Tradition.' },
+    { k: 'kolkrabe', n: 'Kolkrabe (hrafn)', p: regYr(0.5, 0.75), wo: 'sitz', pt: 1, t: 'Klug und frech. Viele Höfe haben ihr eigenes Rabenpaar, das im Winter vorbeischaut.' },
+    { k: 'goldregen', n: 'Goldregenpfeifer (lóa)', p: regMon([3, 4, 5, 6, 7, 8, 9, 10], 0.55, 0), wo: 'boden', pt: 2, t: 'Der Frühlingsbote: Wenn die erste Lóa gesehen wird, steht es in den Nachrichten.' },
+    { k: 'regenbrach', n: 'Regenbrachvogel (spói)', p: regMon([5, 6, 7, 8], 0.4, 0), wo: 'boden', pt: 2, t: 'Sein langer Triller heißt vellandi. Man sagt, dann ist der letzte Frost vorbei.' },
+    { k: 'bekassine', n: 'Bekassine (hrossagaukur)', p: regMon([4, 5, 6, 7, 8, 9], 0.42, 0.04), wo: 'boden', pt: 2, t: 'Im Flug meckert sie mit den Schwanzfedern. Früher las man daraus, wie das Jahr wird.' },
+    { k: 'rotschenkel', n: 'Rotschenkel (stelkur)', p: regMon([4, 5, 6, 7, 8, 9], 0.35, 0.05), wo: 'boden', pt: 2, t: 'Steht auf jedem Zaunpfahl und warnt laut vor jedem Besucher.' },
+    { k: 'austernfischer', n: 'Austernfischer (tjaldur)', p: regMon([3, 4, 5, 6, 7, 8, 9], 0.38, 0.08), wo: 'boden', pt: 2, t: 'Brütet gern auf Kiesdächern und stochert auf Rasenflächen nach Würmern.' },
+    { k: 'bachstelze', n: 'Bachstelze (maríuerla)', p: regMon([4, 5, 6, 7, 8, 9], 0.6, 0), wo: 'boden', pt: 1, t: 'Wippt über den Hof und nistet unter dem Vordach. Sie überwintert in Westafrika.' },
+    { k: 'steinschm', n: 'Steinschmätzer (steindepill)', p: regMon([4, 5, 6, 7, 8, 9], 0.35, 0), wo: 'boden', pt: 2, t: 'Mag Lava und Steinmauern. Beim Auffliegen blitzt der weiße Bürzel.' },
+    { k: 'wiesenpieper', n: 'Wiesenpieper (þúfutittlingur)', p: regMon([4, 5, 6, 7, 8, 9], 0.45, 0), wo: 'boden', pt: 1, t: 'Der häufigste Singvogel der offenen Landschaft.' },
+    { k: 'scricciolo', n: 'Zaunkönig (músarrindill)', p: regYr(0.3, 0.42), wo: 'sitz', pt: 2, t: 'Der isländische Zaunkönig ist größer und dunkler als der bei uns. Sein Name heißt Mäusebruder.' },
+    { k: 'goldhaehn', n: 'Wintergoldhähnchen (glókollur)', p: regYr(0.28, 0.35), wo: 'sitz', pt: 3, t: 'Lebt erst seit den 1990er Jahren in Island, in den angepflanzten Fichten.' },
+    { k: 'kuestensee', n: 'Küstenseeschwalbe (kría)', p: regMon([5, 6, 7, 8], 0.4, 0), wo: 'sitz', pt: 2, t: 'Fliegt jedes Jahr bis in die Antarktis und zurück. Am Nest greift sie jeden an.' },
+    { k: 'lachmoewe', n: 'Lachmöwe (hettumáfur)', p: regMon([3, 4, 5, 6, 7, 8, 9], 0.45, 0.12), wo: 'sitz', pt: 1, t: 'Folgt im Frühling dem Traktor und wartet auf dem Dachfirst auf Reste.' },
+    { k: 'graugans', n: 'Graugans (grágæs)', p: regMon([4, 5, 6, 7, 8, 9, 10], 0.28, 0.03), wo: 'boden', pt: 2, t: 'Weidet auf den Wiesen am Fluss, im Herbst in großen Trupps.' },
+    { k: 'singschwan', n: 'Singschwan (álft)', p: regYr(0.12, 0.18), wo: 'boden', pt: 3, t: 'Der größte Vogel hier. Manche bleiben im Winter an warmen Quellen.' },
+    { k: 'merlin', n: 'Merlin (smyrill)', p: regYr(0.16, 0.2), wo: 'sitz', pt: 3, t: 'Der kleinste Falke Islands jagt Pieper und Drosseln dicht über dem Boden.' },
+    { k: 'bergfink', n: 'Bergfink (fjallafinka)', p: regMon([10, 11, 12, 1, 2, 3], 0.18, 0), wo: 'boden', fh: 1, pt: 3, wg: 1, t: 'Seltener Gast, den Herbststürme von Skandinavien herübertragen.' },
+    { k: 'taube', n: 'Ringeltaube (hringdúfa)', p: regYr(0.14, 0.08), wo: 'boden', pt: 3, t: 'Brütet nur vereinzelt in alten Gärten im Süden.' }
+  ],
+  start: { w: [13, 15], d: [10.8, 11.6], beete: [3, 4], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: false },
+  nutz: {
+    huhn: { rasse: 'Isländische Landhühner (landnámshænur)', t: 'Kamen im 9. Jahrhundert mit den Siedlern und blieben fast unverändert. Bunt, klug und auch im Winter gern draußen.', farben: [['bronze', 'ocker', 'schnee', 'tinte'], ['schnee', 'schiefer', 'sand'], ['kohle', 'bronze', 'tinte']], ei: 'schnee', stall: 'holz', zaun: 'draht', feind: 'ein Nerz', namen: ['Gulla', 'Rúna', 'Skella', 'Lóa', 'Fjóla', 'Dúlla', 'Krumma', 'Sóley'], leg: 0.85 },
+    schaf: { rasse: 'Isländische Schafe', t: 'Seit der Besiedlung nicht eingekreuzt. Die Wolle hat zwei Schichten: außen Regen abweisend, innen weich. Daraus wird der Lopapeysa.', horn: 1, zaun: 'weide', farben: [['schnee', 'sand'], ['schiefer', 'kohle'], ['dunkelholz', 'tinte']], namen: ['Frosti', 'Birta', 'Grána', 'Móra', 'Hvítur', 'Flekka'] },
+    ziege: { rasse: 'Isländische Ziegen (geitur)', t: 'Eine der seltensten Rassen Europas, um 1960 gab es weniger als hundert. Unter dem langen Haar wächst feine Kaschmirwolle.', zaun: 'draht', milch: 0.8, farben: [['schnee', 'schiefer'], ['bronze', 'tinte'], ['kohle', 'schnee']], namen: ['Ronja', 'Aska', 'Stjarna', 'Blóma', 'Huppa', 'Casanova'] }
+  },
+  erweiterung: {
+    n: 'Kühles Haus', t: 'Östlich am Glashaus liegt bemooste Lava. Wer sie abträgt, kann einen zweiten, kühleren Raum anbauen: gut für Wasabi, Rüben, Kohl und Salat, die es nicht so warm mögen.', seite: 'O', m: 5, bild: 'lavafeld',
+    schritte: [['any', 3, 'Moos abheben und versetzen'], ['any', 5, 'Lavabrocken wegräumen'], ['frost', 4, 'Sockel mauern, Heizrohr legen'], ['dry', 4, 'Rahmen stellen und verglasen']]
+  },
+  shedStyle: 'kiste',
+  shed: { wall: ['holz'], roof: ['pult'], cover: ['holz'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.schnee], roof: [TOPF.zinnober], door: [TOPF.schieferblau], frame: [TOPF.schnee] }, kit: { wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.schnee, roof: TOPF.zinnober, door: TOPF.schieferblau, frame: TOPF.schnee } } },
+  view: { az: 145 },
+  edge: { S: 'lavawall' },
+  house: { bild: 'wellblech', seite: 'W', w: 3.9, d: 1.8 },
+  gelaende: { innen: 'haus', hof: { d: 3.2, tuer: 2.2, topf: 4.7, boden: 'oliv' } },
+  style: 'papier',
+  // Farben: Basalt, Schnee, Moos, das rote Blechdach und das rosa Licht der Pflanzenlampen
+  farben: {
+    liste: ['papier', 'tinte', 'schiefer', 'schieferblau', 'schnee', 'kirschbluete', 'zinnober', 'ocker', 'oliv', 'maigruen', 'holz', 'sand'],
+    horizont: 'schieferblau',
+    abstrakt: { farben: ['papier', 'tinte', 'schieferblau', 'zinnober', 'kirschbluete', 'oliv'], rasen: 'oliv', horizont: 'papier' },
+    ui: { ton: 'schieferblau', akzent: 'zinnober', gut: 'oliv', gold: 'ocker', wasser: 'schieferblau' },
+    kleid: { top: ['schieferblau', 'schnee', 'schiefer', 'zinnober', 'oliv', 'holz'], pantsC: ['tinte', 'schieferblau', 'schiefer', 'holz', 'oliv', 'papier'], boots: ['schieferblau', 'tinte', 'ocker', 'zinnober', 'oliv', 'holz'] }
+  },
+  ground: { soil: [TOPF.dunkelholz, TOPF.dunkelholz], path: TOPF.sand, lawn: { win: TOPF.schiefer, spr: TOPF.schiefer, sum: TOPF.schiefer, dry: TOPF.schiefer, aut: TOPF.schiefer, side: TOPF.oliv } },
+  scene: {
+    sky: [TOPF.schnee, TOPF.schieferblau], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.schieferblau, TOPF.kohle], haze: TOPF.schnee,
+    hills: [
+      { d: 'M0 176 L120 128 L180 142 L300 92 L390 134 L500 108 L640 150 L760 96 L860 138 L1000 110 L1000 300 L0 300 Z', fill: TOPF.schieferblau, eve: TOPF.kohle, win: TOPF.schnee, rain: TOPF.schiefer },
+      { d: 'M0 206 Q160 170 330 190 L430 176 L560 196 Q760 164 1000 186 L1000 300 L0 300 Z', fill: TOPF.oliv, eve: TOPF.kohle, win: TOPF.schnee, rain: TOPF.schiefer },
+      { d: 'M0 236 L90 226 L170 234 L280 220 L400 232 L540 222 L700 234 L840 220 L1000 230 L1000 300 L0 300 Z', fill: TOPF.kohle, eve: TOPF.tinte, win: TOPF.schiefer, rain: TOPF.kohle }
+    ]
+  },
+  props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.zinnober, TOPF.schiefer], scareHats: [TOPF.ocker, TOPF.schiefer] },
+  era: '2030', well: 'heisswasser', werkzeug: 'leicht', scheuche: 'peysa',
+  frei: { n: 'Island', was: ['pattern:passe'] },
+  deko: {
+    plastikstuhl: { n: 'Klappstuhl', c: TOPF.schnee, c2: TOPF.schiefer },
+    monobloc: { n: 'Gartenstuhl', c: TOPF.schnee, c2: TOPF.sand },
+    holzbank: { form: 'flach', n: 'Bank aus Treibholz', c: TOPF.sand, c2: TOPF.schiefer },
+    metalltisch: { n: 'Kaffeetisch', c: TOPF.schnee, c2: TOPF.schiefer },
+    dusche: { n: 'Dusche am heißen Topf', c: TOPF.schiefer, c2: TOPF.schieferblau },
+    regal: { n: 'Anzuchtregal', c: TOPF.schnee, c2: TOPF.schiefer },
+    brunnen: { n: 'Zapfstelle für heißes Wasser', c: TOPF.schiefer, c2: TOPF.zinnober },
+    kuebel: { n: 'Kübel aus Blech', c: TOPF.schiefer, c2: TOPF.schieferblau }
+  },
+  anker: [{ k: 'glas', max: 7 }, { k: 'pfosten', max: 7 }],
+  chr: {
+    hats: ['muetze', 'woll', 'kappe', 'kapuze'], regen: { farbe: 'ocker', schnitt: 'knebel', stiefel: 'schieferblau' },
+    def: { top: 0, topArt: 'pulli', pattern: 'passe', pants: 'hose', pantsC: 0, boots: 0, bootArt: 'gummi', hat: 'muetze', extra: 'keins' }
+  },
+  intro: [
+    ['Willkommen in Hveragerði', 'Draußen ist es dunkel und kalt, drinnen wächst der Salat. Das heiße Wasser für dein Glashaus kommt aus der Erde.'],
+    ['Wärme und Licht', 'An der Wand hängt eine Anzeige. Dort verteilst du Wärme und Lampenstunden, wenn du magst. Sonst macht es deine Figur.'],
+    ['Der Hof', 'Durch die Glastür geht es hinaus: Dort steht der heiße Topf, und es ist Platz für Hühner und Schafe.']
+  ],
+  pause: {
+    n: 'Kaffeepause', kopf: 'Kaffee trinken', ort: ['bank', 'stuhl', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['schwelle', 'bank'], regen: ['bank', 'werkbank', 'schwelle'], schatten: 30, dauer: [22, 44],
+    essen: ['rugbraud', 'skyr', 'kleina'], trinken: ['kaffee'],
+    sprueche: ['Einn bolli af kaffi bjargar deginum.', 'Brauðið er enn volgt.', 'Fáum okkur smá skyr.', 'Það er gott að vera inni núna.', 'Kaffi og kleina, meira þarf ekki.', 'Hlustaðu á regnið á glerinu.']
+  },
+  // Rúgbrauð backt einen Tag in der heißen Erde (art 'erde', 28f-haltbar.js). Mengen und Tage geschätzt
+  haltbar: { ort: 'glas', n: 'Vorräte', t: 'Brot aus der heißen Erde, Gläser und getrocknete Schoten.', sachen: [
+    { id: 'rugbraud', n: 'Rúgbrauð', t: 'Roggenteig im Topf, einen Tag lang in der heißen Erde vergraben. Dunkel, süßlich und saftig.', kg: 1.5, tage: 1, von: 1, bis: 366, art: 'erde', c: 'dunkelholz', form: 'kugel', say: 'Á morgun er brauðið tilbúið.' },
+    { id: 'rabarbarasulta', n: 'Rhabarbermarmelade (rabarbarasulta)', t: 'Rhabarber und Zucker, lange eingekocht. Gehört zu Lamm und in den Kuchen.', k: 'h', kg: 1, tage: 1, von: 60, bis: 300, art: 'glas', c: 'zinnober', form: 'kugel', say: 'Sultan er alveg eins og hjá ömmu.' },
+    { id: 'gurkur', n: 'Eingelegte Gurken (súrar gúrkur)', t: 'Mit Dill in Salzlake.', k: 'U', kg: 1, tage: 10, von: 1, bis: 366, art: 'gaer', c: 'oliv', form: 'streifen', say: 'Nú mega gúrkurnar bíða.' },
+    { id: 'eldpipar_t', n: 'Getrocknete Chilis (þurrkaður eldpipar)', t: 'An der Schnur über dem Heizrohr.', k: 'é', kg: 0.1, tage: 7, von: 1, bis: 366, c: 'zinnober', form: 'bund', say: 'Þetta verður sterkt!' }
+  ] },
+  recipes: [
+    ['tomatsupa', 'Tomatensuppe (tómatsúpa)', { T: 0.8, b: 0.03 }],
+    ['kjotsupa', 'Lammsuppe mit Rüben (kjötsúpa)', { ó: 0.35, P: 0.3, C: 0.2 }],
+    ['rofustappa', 'Rübenstampf (rófustappa)', { ó: 0.8 }],
+    ['plokk', 'Fischpfanne mit Kartoffeln (plokkfiskur)', { P: 0.5, Z: 0.15 }],
+    ['graenkal', 'Grünkohl aus der Pfanne', { á: 0.35 }],
+    ['jardarber', 'Erdbeeren mit Skyr', { R: 0.3 }],
+    ['agurkusalat', 'Gurkensalat mit Dill', { U: 0.6, X: 0.03 }],
+    ['wasabi', 'Saibling mit frischem Wasabi', { ú: 0.05 }],
+    ['pylsa', 'Pylsa mit allem', { Z: 0.1, U: 0.15 }],
+    ['bananabraud', 'Bananenbrot (bananabrauð)', { Ba: 0.8 }],
+    ['fikjur', 'Feigen auf Rúgbrauð', { Fi: 0.3, 'h:rugbraud': 1 }],
+    ['hjonabands', 'Hjónabandssæla, der Eheglück-Kuchen', { 'h:rabarbarasulta': 1 }],
+    ['braudsupa', 'Brotsuppe (brauðsúpa)', { 'h:rugbraud': 1 }],
+    ['chilisosa', 'Scharfe Tomatensoße', { T: 0.7, é: 0.03 }],
+    ['eggjasalat', 'Eiersalat auf Rúgbrauð', { 'n:ei': 3, c: 0.02 }],
+    ['kartoflur', 'Kartoffeln in Karamell (brúnaðar kartöflur)', { P: 0.7 }],
+    ['raudkal', 'Rote Bete vom Blech', { V: 0.6, t: 0.01 }]
+  ],
+  bloomMsg: {
+    T: 'Tómatarnir eru farnir að blómstra!', R: 'Hvít blóm á jarðarberjunum.', U: 'Gul blóm á gúrkunum!', é: 'Litla eldpiparblómið er komið.',
+    ú: 'Wasabi-ið blómstrar, það er sjaldgæft!', ö: 'Fyrsta rósin er sprungin út!', c: 'Graslaukurinn er með fjólubláa kolla.', M: 'Morgunfrúin er vöknuð.'
+  },
+  goals: [
+    ['plan', 'Erste Beete', 'Ein Beet im Glashaus neu belegt'],
+    ['folge', 'Ohne Pause', 'Eine Folgekultur nach der Ernte angehängt'],
+    ['ernte1', 'Grün im Dunkeln', 'Das erste Gemüse ist reif'],
+    ['korbT', 'Tomaten-Korb', 'Tomaten selbst geerntet'],
+    ['tomate', 'Rot im Schnee', 'Die erste Tomate ist reif'],
+    ['kg10', 'Zehn Kilo', '10 kg in einer Saison'],
+    ['bienen', 'Hummelweide', 'Sechs Felder blühen gleichzeitig'],
+    ['gh_hummel', 'Neue Mitbewohner', 'Einen Hummelkasten aufgestellt'],
+    ['gh_rinne', 'Wurzeln im Wasser', 'Ein Beet auf Hydroponik umgebaut'],
+    ['gh_arm', 'Helfende Hand', 'Einen Roboterarm gebaut'],
+    ['gh_topf', 'Heißer Topf', 'Im heißen Topf im Hof gebadet'],
+    ['gh_brot', 'Brot aus der Erde', 'Ein Rúgbrauð ausgegraben'],
+    ['katze', 'Heizrohr-Freunde', 'Eine Nachbarskatze gestreichelt'],
+    ['fleiss', 'Fleißig', 'Vierzig Arbeiten im Glashaus erledigt'],
+    ['rezept1', 'Isländische Küche', 'Genug für ein Rezept geerntet'],
+    ['rezepte', 'Kochbuch', 'Fünf Rezepte freigeschaltet'],
+    ['baum', 'Tropen im Norden', 'Eine Banane oder einen anderen Obstbaum gepflanzt'],
+    ['obst1', 'Eigene Banane', 'Das erste Obst ist reif'],
+    ['vogel5', 'Fernglas', 'Fünf Vogelarten in einem Jahr gesehen'],
+    ['vogel12', 'Vogelkundler', 'Zwölf Vogelarten in einem Jahr gesehen'],
+    ['samen', 'Samenbank', 'Samen von acht Kulturen gesammelt'],
+    ['jahr2', 'Zweites Jahr', 'Ein ganzes Jahr im Glashaus abgeschlossen']
+  ],
+  chapters: [
+    ['Dunkle Zeit', ['plan', 'gh_topf', 'katze', 'gh_brot', 'ernte1']],
+    ['Das Licht kommt', ['gh_hummel', 'folge', 'rezept1', 'bienen', 'baum']],
+    ['Helle Nächte', ['tomate', 'korbT', 'gh_rinne', 'vogel5', 'fleiss', 'kg10']],
+    ['Herbststürme', ['gh_arm', 'rezepte', 'obst1', 'vogel12', 'samen', 'jahr2']]
+  ],
+  amb: [{ k: 'rohre', von: 1, bis: 366, p: 1.4 }, { k: 'dampf', von: 1, bis: 366, p: 0.9 }, { k: 'klirren', von: 1, bis: 366, p: 0.12 }, { k: 'moewe', von: 90, bis: 260, p: 0.5 }],
+  // Lydische Leiter und leere Quinten wie im alten Zwiegesang (tvísöngur)
+  music: { voice: 'langspil', scale: [0, 2, 4, 6, 7, 9, 11], penta: [0, 2, 4, 7, 9], progs: [[0, 4, 0, 1], [0, 1, 4, 0], [0, 5, 1, 4], [0, 4, 5, 0]], rootOff: -5, bpmScale: 0.8, densScale: 0.68 },
+  birdCalls: [
+    { k: 'rotdrossel', von: 75, bis: 215, p: 2 }, { k: 'goldregen', von: 85, bis: 250, p: 1 }, { k: 'bekassine', von: 105, bis: 200, p: 0.9 }, { k: 'regenbrach', von: 125, bis: 215, p: 0.7 },
+    { k: 'kuestensee', von: 135, bis: 225, p: 0.5 }, { k: 'schneeammer', p: 0.5 }, { k: 'kolkrabe', p: 0.7 }, { k: 'lachmoewe', von: 70, bis: 260, p: 0.4 }
+  ],
+  // Isländische Sprechblasen. Ohne gebeugte Eigenschaftswörter für die Figur selbst, damit sie zu allen passen
+  say: {
+    nt_weide: ['Sjáið þið, nýtt gras!', 'Jæja, flytjum girðinguna.'],
+    nt_schur: ['Kyrr núna, þetta er alveg að verða búið.', 'Hvílík ull!'],
+    nt_wolle: ['Mjúkt og hlýtt.', 'Úr þessu verður lopapeysa.'],
+    nt_kaese: ['Þetta verður góður ostur.', 'Hræra, sigta og salta.'],
+    nt_lock: ['Komdu hingað, prakkarinn þinn!', 'Út úr beðinu, hér er matur.'],
+    nt_raupe: ['Velkomnar, litlu lirfur.', 'Svona litlar og svona svangar.'],
+    nt_laub: ['Þurr lauf, þetta dugar í nokkra daga.'],
+    nt_kokon: ['Einn þráður, næstum kílómetri á lengd.', 'Sjáðu hvernig hann glitrar!'],
+    nt_seide: ['Silki úr eigin garði!', 'Létt eins og ekki neitt.'],
+    nt_fuehr: ['Allar í röð, komið þið!', 'Nú leitum við að sniglum.'],
+    nt_raum: ['Hér er meira pláss.', 'Ein hæð í viðbót.'],
+    nt_honig: ['Mmm, þvílík lykt!', 'Eins og fljótandi gull.', 'Bara ein skeið til að smakka.'],
+    nt_milben: ['Þetta er ykkur fyrir bestu.', 'Nú getur veturinn komið.'],
+    nt_futter: ['Gjörið svo vel, sykurvatn fyrir veturinn.', 'Drekkið þið nú vel.'],
+    nt_schwarm: ['Náði ykkur!', 'Róleg, hér er nýtt heimili.'],
+    nt_schwarm_weg: ['Hæ, hvert eruð þið að fara?', 'Bíðið þið aðeins!'],
+    nt_bau: ['Hér kemur húsið.', 'Fyrst staurarnir, svo þakið.', 'Þetta verður notalegt.'],
+    nt_da: ['Velkomin heim!', 'Jæja, hvernig líst ykkur á?', 'Loksins eruð þið komin.'],
+    nt_runde: ['Þá eru öll orðin södd.', 'Ferskt vatn og nóg að borða.', 'Verði ykkur að góðu.'],
+    nt_ei: ['Sjáðu, enn þá volgt.', 'Duglegar hænur í dag.', 'Takk fyrir mig.'],
+    nt_streicheln: ['{x}, hvað segir þú gott?', 'Elsku {x}.', 'Svona, svona, {x}.'],
+    nt_frei: ['Út með ykkur, finnið sniglana!', 'Skemmtið ykkur, en látið kálið vera.'],
+    nt_rein: ['Jæja, öll inn aftur.', 'Göngutúrinn er búinn.'],
+    nt_putz: ['Hér megið þið róta að vild.', 'Takk fyrir hjálpina með jörðina.'],
+    nt_husch: ['Uss, út úr beðinu!', 'Nei, þetta er kvöldmaturinn minn!'],
+    nt_fuchs: ['Æ, lúgan var opin í nótt.', 'Eru öll heil? Guði sé lof.'],
+    nt_zaun: ['Nú er beðið í friði.', 'Girðingin er komin upp.'],
+    cover: ['Góða nótt, litla beð.', 'Hlý sæng fyrir jörðina.', 'Svona, nú getur þú hvílt þig.'],
+    empty: ['Best að tæma áður en frýs.', 'Þá springur ekkert í vetur.', 'Sjáumst í vor.'],
+    mend: ['Sprungan er farin.', 'Eins og nýtt!', 'Nú lekur ekkert.'],
+    poop: ['Nei, þetta er ekki kattasandur!', 'Hanska á, þá er þetta ekkert mál.', 'Ekki í moltuna, takk.'],
+    net: ['Netið er komið á.', 'Berin eru handa okkur.', 'Vel strekkt, þá festist enginn.'],
+    twigs: ['Fínn felustaður.', 'Hér má allt vera svolítið villt.', 'Einhver flytur örugglega inn.'],
+    nest: ['Skyldi einhver flytja inn?', 'Lítið hús með góðu útsýni.', 'Nú bíðum við eftir vorinu.'],
+    water: ['Nú vökvum við hægt og rólega.', 'Drekktu bara, nóg er af vatninu.', 'Alveg niður að rótum.'],
+    spray: ['Burt með ykkur, blaðlýs!', 'Smá sturta fyrir laufin.', 'Líka undir blöðin.'],
+    comp: ['Svart gull.', 'Ormarnir hafa unnið vel.', 'Verði ykkur að góðu, plöntur.'],
+    leaf: ['Þetta lauf má fara.', 'Nú loftar betur um.', 'Miklu snyrtilegra svona.'],
+    braun: ['Smá þurrefni út í.', 'Þá hverfur lyktin.', 'Blanda vel saman.'],
+    kwasser: ['Moltan er of þurr.', 'Smá sopi fyrir ormana.', 'Rök eins og svampur, þannig á hún að vera.'],
+    weed: ['Haugarfinn gefst aldrei upp.', 'Með rót og öllu.', 'Þetta fer beint í salatið.'],
+    slug: ['Þarna ertu, snigill!', 'Út með þig, í kuldann.', 'Ekki í salatið mitt.'],
+    tie: ['Smá stuðningur.', 'Nú stendur þú bein og fín.', 'Ekki of fast.'],
+    fleece: ['Teppi yfir nóttina.', 'Það kólnar í kvöld.', 'Svona, nú er hlýtt.'],
+    turn: ['Hræra vel í þessu.', 'Úff, þetta tekur á.', 'Loft í moltuna!'],
+    roof: ['Þakið er komið á.', 'Nú helst laufið þurrt.', 'Rigndu bara, okkur er sama.'],
+    cut: ['Smá klipping.', 'Nú kemst ljósið að.', 'Snyrtilegt og fínt.'],
+    plant: ['Lítil fræ, stórir draumar.', 'Vaxið þið nú vel.', 'Velkomin í hlýjuna.'],
+    clear: ['Takk fyrir allt.', 'Nú er pláss fyrir eitthvað nýtt.', 'Jæja, þessu er lokið.'],
+    pile: ['Laufhrúga handa litlu dýrunum.', 'Hér er skjól í vetur.', 'Þetta fær að liggja.'],
+    done: ['Þá er þetta komið.', 'Vel gert!', 'Nú á ég skilið kaffi.'],
+    pre: ['Fyrst í litla potta.', 'Undir lampann með ykkur.', 'Bráðum kíkja þau upp.'],
+    Tcut: ['Nú kemst ljósið inn í krónuna.', 'Ein grein í einu.', 'Tréð þakkar fyrir sig.'],
+    Tthin: ['Færri ávextir, en stærri.', 'Fyrirgefðu, litla fíkja.', 'Þetta er best fyrir tréð.'],
+    TwaterT: ['Stór sopi fyrir stórt tré.', 'Alveg niður í rætur.', 'Drekktu í ró og næði.'],
+    Tdisc: ['Hreint í kringum stofninn.', 'Ekkert gras hér, takk.', 'Nú andar moldin.'],
+    Tstuetz: ['Stoð undir greinina.', 'Nú má blása.'],
+    Tsturmobst: ['Þetta má enn þá borða.', 'Tínum upp það sem datt.'],
+    TnetT: ['Net yfir tréð.', 'Ávextirnir eru handa okkur.', 'Engir gestir hér í dag.'],
+    TmulchT: ['Teppi yfir ræturnar.', 'Svona helst rakinn.', 'Moldin verður mjúk undir þessu.'],
+    TfleeceT: ['Teppi yfir blómin.', 'Kuldinn fær þau ekki.', 'Sofðu rótt, tré.'],
+    Tband: ['Belti um stofninn.', 'Hér stoppa skordýrin.', 'Smá vörn.'],
+    Tleim: ['Límhringur á stofninn.', 'Maurar komast ekki lengra.', 'Passa sig, þetta klístrast.'],
+    Tfall: ['Tínum upp af gólfinu.', 'Ekkert fer til spillis.', 'Þá er hreint undir trénu.'],
+    Trake: ['Laufin saman í hrúgu.', 'Þetta skrjáfar svo fallega.', 'Sópað og fínt.'],
+    Tmumien: ['Gamlir ávextir burt.', 'Þá verður næsta ár betra.', 'Þetta má fara.'],
+    Tmonilia: ['Sjúka greinin fer strax.', 'Áður en það breiðist út.', 'Láttu þér batna, tré.'],
+    Tgraft: ['Vonandi grær þetta.', 'Tvö tré verða eitt.', 'Vefja varlega.'],
+    Treiser: ['Fallegur kvistur!', 'Þessi fer á annað tré.', 'Geyma vel og kalt.'],
+    tool_leiter: ['Ég næ í stigann.'], tool_spaten: ['Hvar er skóflan?'], tool_gabel: ['Ég næ í gaffalinn.'], tool_rechen: ['Hrífan er í kistunni.'], tool_vlies: ['Ég sæki dúkinn.'],
+    tool_kasten: ['Ég sæki kassann.'], tool_schlauch: ['Slangan er við vegginn.'], tool_kanne: ['Fyllum könnuna.'], tool_schirm: ['Regnhlíf? Í þessum vindi?'], tool_maeher: ['Kindurnar slá betur.'],
+    pick: ['Sjáðu þessa fallegu uppskeru!', 'Beint í körfuna.', 'Þetta verður góður kvöldmatur.'],
+    pet_own: ['{x}, elskan mín.', 'Liggur þú við rörið, {x}?', '{x}, svona mjúkt skinn!'],
+    pet_dog: ['{x}, duglegur hundur!', 'Komdu, {x}!', '{x}, viltu klór á bak við eyrað?'],
+    build_go: ['Höldum áfram að byggja.', 'Hamar, naglar, af stað!', 'Eitt skref í einu.'],
+    build_wait: ['Ekki í þessu veðri.', 'Bíðum aðeins, þetta reddast.', 'Kaffi fyrst, svo sjáum við til.'],
+    build_weiter: ['Áfram með smjörið!', 'Þetta er alveg að koma.', 'Bráðum er þetta búið.'],
+    build_done: ['Komið! Lítur vel út.', 'Þetta stendur af sér storminn.', 'Jæja, þetta reddaðist.'],
+    vorh: ['Nú kom góð hugmynd.', 'Hér mætti gera eitthvað fallegt.', 'Byrjum bara.'],
+    vorh_frage: ['Má ég stinga upp á einu?', 'Hvað finnst þér um þetta?', 'Hér væri hægt að byggja.'],
+    rute: ['Gömlu greinarnar burt.', 'Klipp! Næsta ár koma ber.', 'Nú loftar um runnann.'],
+    gh_waerme: ['Aðeins meiri hita hér.', 'Rörið er orðið hlýtt og gott.', 'Vatnið kemur beint úr jörðinni.'],
+    gh_licht: ['Best að kveikja á ljósunum.', 'Hér er alltaf sumar.', 'Bleikt ljós í myrkrinu.'],
+    gh_hummel: ['Velkomnar, hunangsflugur!', 'Opnum varlega.', 'Nú suðar aftur í húsinu.'],
+    gh_pinsel: ['Eitt blóm í einu.', 'Ég er fluga í dag.', 'Varlega með penslinum.'],
+    gh_naehr: ['Ný næring í vatnið.', 'Meira handa rótunum.', 'Dælan malar eins og köttur.'],
+    gh_arm: ['Ætlar þú að hjálpa mér?', 'Þessi verður aldrei þreyttur.', 'Góður, vélmenni!'],
+    gh_aus: ['Æ, rafmagnið er farið.', 'Þá kveikjum við á kertum.', 'Heita vatnið rennur samt.'],
+    gh_topf: ['Ahh, heiti potturinn!', 'Hér er gott að vera.', 'Snjór á nefinu, hiti á tánum.'],
+    form_bau: ['Byrjum á því stóra.', 'Lag fyrir lag.', 'Þetta verður sérstakt beð.'],
+    jauche: ['Oj, þvílík lykt! En plönturnar elska þetta.', 'Halda fyrir nefið og hella.', 'Vel þynnt, annars brennur allt.'],
+    wald_pflanz: ['Einn daginn verður þetta skógur.', 'Vaxtu hægt og vel.', 'Hvað gerir þú ef þú villist í íslenskum skógi? Stendur upp.'],
+    huelle_bau: ['Hlýtt hús í hlýju húsi.', 'Fyrst að mæla.', 'Nú getum við sáð fyrr.'],
+    hauf: ['Þarf að lofta aðeins út.', 'Úff, heitt hér inni.', 'Smá ferskt loft.'],
+    hzu: ['Lokum, svo hitinn fari ekki.', 'Það er farið að kólna.', 'Aftur hlýtt og notalegt.'],
+    pet: ['Halló, litla vinkona.', 'Svona mjúkt.', 'Komdu fljótt aftur.'],
+    th_gen: ['Þetta reddast.', 'Jæja.', 'Það er gott að vera hér.'],
+    th_rain: ['Rigningin hljómar svo notalega á glerinu.', 'Lárétt rigning í dag.', 'Úti rignir, inni vex.'],
+    th_hot: ['Gætum okkar á hitanum í dag.', 'Tuttugu stig, þvílík hitabylgja!', 'Smá skuggi væri góður.'],
+    th_cold: ['Úff, hvað það blæs úti.', 'Gluggaveður í dag.', 'Hér inni er hlýtt, sem betur fer.'],
+    th_spr: ['Lóan er komin!', 'Dagarnir lengjast.', 'Gleðilegt sumar, þótt enn snjói.'],
+    th_sum: ['Ótrúlega bjart svona seint að kvöldi.', 'Sólin sest varla.', 'Hver þarf að sofa í júní?'],
+    th_aut: ['Það er farið að dimma aftur.', 'Haustið kemur alltaf með látum.', 'Berin eru orðin blá í móanum.'],
+    th_win: ['Það er bara myrkur úti ennþá.', 'Loksins hætti að snjóa.', 'Kannski sjást norðurljósin í kvöld.'],
+    th_cat: ['Halló kisa, komstu í hitann?', 'Þessi köttur á húsið, ekki ég.', 'Þú mátt sitja hér hjá rörinu.'],
+    th_bee: ['Hunangsflugurnar vinna vel í dag.', 'Suð, suð, suð.', 'Takk fyrir hjálpina, litla fluga.'],
+    th_bird: ['Heyrðu, þröstur á þakinu!', 'Hver syngur þarna úti?', 'Krummi er kominn í heimsókn.'],
+    th_mor: ['Góðan daginn, gróðurhús.', 'Kaffi, svo garðurinn.', 'Dögg á öllum rúðum.'],
+    th_eve: ['Takk fyrir daginn.', 'Kvöldið er svo rólegt hér.', 'Nú slökkvum við bráðum.'],
+    th_tall: ['Vá, hvað þú hefur stækkað!', 'Bráðum nær þetta upp í þak.', 'Ljósið gerir kraftaverk.'],
+    th_wet: ['Blautt, en það þornar.', 'Föt til skiptis, alltaf.', 'Rörið þurrkar sokkana.'],
+    th_phone: ['Hvað segir Veðurstofan?', 'Best að skrifa þetta hjá sér.', 'Gul viðvörun, auðvitað.'],
+    th_mowed: ['Vel gert, kindur.', 'Snöggt og fínt gras.', 'Lyktar eins og sumar.'],
+    th_watch: ['Horfum bara aðeins.', 'Þetta er besti staðurinn.', 'Allt vex, alveg af sjálfu sér.'],
+    rast_ende: ['Jæja, áfram með þetta!', 'Kaffið var gott.', 'Aftur í moldina.'],
+    rast_durst: ['Æ, það þarf að vökva!', 'Vatnið fyrst, svo meira kaffi.'],
+    feed: ['Matur handa snjótittlingunum.', 'Gjörið svo vel, litlu fuglar.', 'Það er langt til vors.'],
+    scare: ['Þú passar beðin fyrir mig.', 'Glæsileg peysa!', 'Hræddu nú þrestina svolítið.'],
+    deko: ['Mjög notalegt.', 'Hér vil ég sitja.', 'Nú vantar bara kaffi.'],
+    pond: ['Lítil tjörn, mikið líf.', 'Himinninn speglast í vatninu.', 'Alveg slétt í dag.'],
+    rinse: ['Skolum þetta aðeins.', 'Hreint og fínt.', 'Moldin fer af.'],
+    boar_schaden: ['Mús! Þetta eru jarðarberin mín!', 'Hver hefur verið að narta hér?'],
+    boar_weg: ['Músin sneri við.', 'Engar mýs í dag.'],
+    boar_zaun: ['Nú kemst engin mús inn.', 'Þétt og gott.'],
+    dig_corner: ['Hér mátt þú grafa eins og þú vilt.', 'Gaman hjá þér!', 'Bara ekki í beðin.'],
+    bath: ['Bað handa fuglunum.', 'Lítill heitur pottur fyrir þresti.', 'Hreint vatn á hverjum degi.'],
+    bath_move: ['Hér er betri staður.', 'Nú sjá þeir köttinn í tíma.', 'Svona er þetta fínt.'],
+    jacke_an: ['Jakkann á, það er blautt úti.', 'Hettuna upp!', 'Ekkert vont veður, bara röng föt.'],
+    jacke_kalt: ['Brr, hvar er úlpan?', 'Lopapeysan er ekki nóg í dag.', 'Vettlinga líka.'],
+    jacke_aus: ['Ahh, hlýjan. Af með jakkann.', 'Hér þarf enga úlpu.', 'Hengjum þetta við rörið.'],
+    schneemann: ['Búum til snjókarl!', 'Fyrst stór kúla.', 'Þessi snjór er alveg mátulegur.'],
+    schneemann_da: ['Komið! Halló, snjókarl.', 'Þú passar pottinn.'],
+    schneeball: ['Burt með þig!', 'Þetta var bara til að hræða þig.'],
+    dusche: ['Úff, kalt!', 'Fyrst sturta, svo potturinn.'],
+    baden: ['Kalt, en hressandi.', 'Smá sundsprettur.'],
+    abkuehl: ['Kalt vatn í andlitið.', 'Ahh, miklu betra.'],
+    follow_next: ['Næst á dagskrá: {x}.'], free_spot: ['Hér er enn þá laust pláss.'], comp_empty: ['Moltan er búin. Meira í haust.'], no_free_bed: ['Allt fullt í augnablikinu.'],
+    poop_clean: ['Oj, tökum þetta upp. Ekki í moltuna.'], hedge_plant: ['Skjól fyrir vindinum.'], hedge_cut: ['Bein og fín.'], craft_scare: ['Tvö prik og gömul lopapeysa.'],
+    craft_nest: ['Passleg stærð fyrir lítinn fugl.'], fish_feed: ['Bara smávegis, takk.']
+  },
+  treeSay: { banane: 'Bananatréð ', feige: 'Fíkjutréð ', zitrone: 'Sítrónutréð ', apfel: 'Eplatréð ', birne: 'Perutréð ', kirsche: 'Kirsuberjatréð ', zwetschge: 'Plómutréð ', olive: 'Ólífutréð ', kaki: 'Kakítréð ', yuzu: 'Yuzutréð ', ume: 'Úmetréð ' },
+  treeMoodLine: { dry: 'er þyrst.', cold: 'finnur fyrir kuldanum.', bloom: 'er í blóma!', heavy: 'ber of marga ávexti.', sick: 'er lasið.', ripe: 'er með þroskaða ávexti!', dense: 'er orðið of þétt.' },
+  beetDe: { 'Tómatar & basilíka': 'Tomaten & Basilikum', 'Salat & kryddjurtir': 'Salat & Kräuter', 'Rófur & kartöflur': 'Rüben & Kartoffeln', 'Jarðarber & eldpipar': 'Erdbeeren & Chili' },
+  bedSay: 'Beðið „{x}“ ',
+  moodLine: { dry: 'er þyrst.', hungry: 'vantar næringu.', sick: 'er lasið.', aphid: 'er með blaðlús.', cold: 'skelfur af kulda.', hurt: 'hefur verið nartað í.', pee: 'lyktar af hundi.', ripe: 'er tilbúið til uppskeru!' },
+  listSep: ' og ',
+  cropNames: {
+    T: 'tómatar', U: 'gúrkur', I: 'paprika', é: 'eldpipar', R: 'jarðarber', S: 'salat', b: 'basilíka', ó: 'rófur', á: 'grænkál', P: 'kartöflur', C: 'gulrætur', ú: 'wasabi', ö: 'rósir', D: 'radísur', N: 'spínat', F: 'lambasalat',
+    K: 'hnúðkál', E: 'endívur', A: 'blaðbeðja', V: 'rauðrófur', Z: 'laukur', L: 'blaðlaukur', B: 'baunir', Y: 'kúrbítur', W: 'melónur', e: 'eggaldin', X: 'dill', J: 'steinselja', c: 'graslaukur', t: 'timjan', m: 'mynta', M: 'morgunfrú',
+    h: 'rabarbari', j: 'rifsber', q: 'hindber', f: 'fennika', H: 'ertur', Q: 'grasker', G: 'hunangsjurt', d: 'daikon', y: 'edamame', i: 'shiso', n: 'negi', g: 'komatsuna', r: 'rósmarín', s: 'salvía', o: 'óreganó', a: 'ætiþistlar', p: 'fíkjukaktus', u: 'jarðskokkar', l: 'maís',
+    banane: 'bananar', feige: 'fíkjur', zitrone: 'sítrónur', apfel: 'epli', birne: 'perur', kirsche: 'kirsuber', zwetschge: 'plómur', olive: 'ólífur', kaki: 'kakí', yuzu: 'yuzu', ume: 'úme'
+  }
+});
 // ---------- Regionen-Paket Japan / Tōhoku (Etappe 6 — voll lokalisiert nach docs/regionen/tohoku.txt) ----------
 // Katei saien (家庭菜園, inspiriert von Little Forest) in den Bergen von Tōhoku (Morioka/Sendai/Yamagata):
 // schneereicher Winter, Regenzeit (Tsuyu), Kaki/Yuzu/Ume, Daikon/Edamame/Shiso/Negi/Komatsuna,
@@ -6465,6 +6947,27 @@ const yuzu0 = () => ({
     { az: 140, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'kitou', bud: 0 }
   ] }
 });
+// Island: Bananenstaude (Zwerg-Cavendish) und eine junge Feige im Glashaus
+const banane0 = () => ({
+  id: 'O1', art: 'banane', v: 'cavendish', ul: 'kindel', x: 5.5, z: -4.2, py: 2027,
+  s: { age: 3, stim: 0, inoc: 0, pop: 0.1, mon: 0, G: [
+    { az: 0, a: 8, L: 0.7, d: 0.7, ws: 0, fw: 2, v: 'cavendish', bud: 1.0 },
+    { az: 70, a: 42, L: 0.55, d: 0.7, ws: 0, fw: 2, v: 'cavendish', bud: 1.0 },
+    { az: 195, a: 44, L: 0.55, d: 0.7, ws: 0, fw: 2, v: 'cavendish', bud: 1.0 },
+    { az: 300, a: 40, L: 0.55, d: 0.7, ws: 0, fw: 2, v: 'cavendish', bud: 1.0 },
+    { az: 150, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'cavendish', bud: 0 }
+  ] }
+});
+const feigeis0 = () => ({
+  id: 'O2', art: 'feige', v: 'dottato', ul: 'wurzel', x: 5.6, z: 0.6, py: 2025,
+  s: { age: 5, stim: 0, inoc: 0, pop: 0.1, mon: 0, G: [
+    { az: 0, a: 10, L: 0.9, d: 0.75, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
+    { az: 60, a: 44, L: 0.6, d: 0.75, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
+    { az: 190, a: 42, L: 0.65, d: 0.75, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
+    { az: 300, a: 40, L: 0.6, d: 0.75, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
+    { az: 150, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'dottato', bud: 0 }
+  ] }
+});
 // geladene Bäume prüfen: bekannte Art, Sorte und Unterlage, Zahlen begrenzt, höchstens 6 Bäume
 const sanTrees = (g) => {
   if (!Array.isArray(g.trees)) g.trees = g.tree ? (g.tree.on === false ? [] : [Object.assign(tree0(), { x: g.tree.x, z: g.tree.z })]) : [tree0()];
@@ -6543,7 +7046,7 @@ const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
 const nearShed = (x, z, m) => { const [hw, hd] = shedHalb(); return Math.abs(x - GARD.shed.x) < hw + m && Math.abs(z - GARD.shed.z) < hd + m; };
 const shedDim = (k) => { k = k || kitOf(); if (stilOf(k) === 'kiste') return KISTE; if (stilOf(k) !== 'engawa') return SHEDSIZE[k.size] || SHEDSIZE.mittel; const E = ENGAWA[k.size] || ENGAWA.mittel, max = GARD.lawn.d - oberes() - 1.6; return E.w <= max ? E : { ...E, w: max }; };
 // Auffangfläche × Abflussbeiwert in m²: so viele Liter je Millimeter Regen laufen in die Tonne
-const roofCatch = (k) => { k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
+const roofCatch = (k) => { if (GEL.innen) return GARD.lawn.w * (GARD.lawn.d - (GEL.hof ? GEL.hof.d : 0)) * 0.45; /* Rinne an einer Dachseite des Glashauses */ k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
 // Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen
 // Strom je Region (F6): 'solar' vom Dach mit Akku, 'netz' fester Anschluss am Haus, 'ohne' gar kein Strom
 const stromArt = () => (!regCan('power') ? 'ohne' : regF('strom') || 'solar');
@@ -6658,6 +7161,7 @@ const buildDays = (steps) => steps.reduce((s, x) => s + x[1], 0);
 const GIBT = {
   huette: regF('shedStyle') !== 'kiste', speicher: regF('tanks').length > 0, kompost: regF('komposte').length > 0, baeume: REG.trees.length > 0,
   hecken: !Array.isArray(REG.hedges) || REG.hedges.length > 0, katzen: !REG.cats || REG.cats.length > 0, tiere: !(REG.pets && Array.isArray(REG.pets.arten)) || REG.pets.arten.length > 0,
+  igel: !REG.fauna || !!REG.fauna.schnecke, // Schneckenfresser, der im Laubhaufen überwintert
   rasen: regCan('lawn'), strom: regCan('power'), hahn: regCan('tap')
 };
 GIBT.wasser = GIBT.speicher || GIBT.hahn; // ohne beides leben die Beete vom Regen allein, gegossen wird nicht
@@ -6882,6 +7386,7 @@ const haltZeit = (s, d) => (s.von <= s.bis ? d >= s.von && d <= s.bis : d >= s.v
 const haltTag = (s, rain, tmax) => {
   if (s.art === 'glas' || s.art === 'erde') return 1; if (s.art === 'gaer') return tmax < 8 ? 0.5 : 1; // im kalten Schuppen gärt es langsamer
   if (REG.haltbar.ort === 'sonne') return rain >= 1 ? -0.7 : Math.max(0.1, Math.min(1.1, (tmax - 10) / 15)) * (rain > 0.2 ? 0.4 : 1);
+  if (REG.haltbar.ort === 'glas') return 1; // drinnen am Heizrohr
   return (rain >= 5 ? 0.3 : rain >= 1 ? 0.6 : 1) * (s.kalt && tmax > 18 ? 0.3 : 1);
 };
 const sanHalt = (s) => {
@@ -7728,7 +8233,7 @@ const wurf = (S, zahl) => {
   let q = (zahl * 7919 + 13) % 2147483646 + 1; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }; for (let i = 0; i < 4; i++) r();
   const zw = (a, b) => a + (b - a) * r(), ganz = (a) => Math.round(zw(a[0] - 0.49, a[1] + 0.49)), r2 = (n) => Math.round(n * 20) / 20;
   const g = JSON.parse(JSON.stringify(REG.g0 ? REG.g0(G00) : G00())), W0 = g.lawn.w, D0 = g.lawn.d, W = Math.round(zw(S.w[0], S.w[1]) * 2) / 2, D = Math.round(zw(S.d[0], S.d[1]) * 2) / 2;
-  const v = GEL.veranda, bach = GEL.bach, T = GEL.terrasse, n = -0.2 - D / 2, s = -0.2 + D / 2, xa = -W / 2 + westRand(), xe = W / 2, kante = T ? n + T.d : null, bm = bach ? xe - OST0 : 0, wb = S.weg, ab = S.abstand;
+  const v = GEL.veranda, bach = GEL.bach, T = GEL.terrasse, n = -0.2 - D / 2, s = -0.2 + D / 2 - (GEL.hof ? GEL.hof.d + 0.1 : 0), xa = -W / 2 + westRand(), xe = W / 2, kante = T ? n + T.d : null, bm = bach ? xe - OST0 : 0, wb = S.weg, ab = S.abstand;
   const fest = [], hit = (a, m) => fest.some((f) => a[0] < f[1] + m && a[1] > f[0] - m && a[2] < f[3] + m && a[3] > f[2] - m), box = (x, z, hw, hd) => [x - hw, x + hw, z - hd, z + hd];
   const drin = (b, m) => b[0] >= xa + m && b[1] <= xe - m && b[2] >= n + m && b[3] <= s - m;
   // Platz suchen: bis zu 80 Würfe im Bereich, der beste nach wert (kleiner ist besser)
@@ -7770,8 +8275,8 @@ const wurf = (S, zahl) => {
     if (o.y > 0) { if (v && !(T && o.z < -0.2 - D0 / 2 + T.d)) o.x = r2(o.x + (W0 - W) / 2); else o.z = r2(o.z + (D0 - D) / 2); return true; }
     const p = such([xa + 1, xe - 1, (T ? kante + 0.8 : n + 0.8), s - 0.8], 0.95, 0.6, 0.35, (x, z) => Math.abs(z - wegz)); if (!p) return false; o.x = p[0]; o.z = p[1]; fest.push(box(p[0], p[1], 0.85, 0.45)); return true;
   });
-  // Ein Fleck für das erste Gehege bleibt frei (Etappe N), sonst neu würfeln
-  if (!such([xa + 1.2, xe - 1.2, (T ? kante + 0.2 : n) + 1.1, s - 1.1], 1.15, 1.05, 0.12)) return null;
+  // Ein Fleck für das erste Gehege bleibt frei (Etappe N), sonst neu würfeln; mit Hof liegt er immer dort
+  if (!GEL.hof && !such([xa + 1.2, xe - 1.2, (T ? kante + 0.2 : n) + 1.1, s - 1.1], 1.15, 1.05, 0.12)) return null;
   return Object.assign(g, { mass: MASS });
 };
 // Neuer Garten für einen neuen Start; mit festem Testgarten oder ohne Regeln der feste Startgarten
@@ -8110,6 +8615,12 @@ const genTasks = () => {
 // Wetterdienstes vorliegen, ersetzen sie tx, tn, pr und rd (ERA5 überschätzt Sommerregen in Genua und unterschätzt Stadtnächte
 // in Tokio). Die Quelle steht je Standort. Sturmwahrscheinlichkeit: grobe Schätzung nach den Taifun-Häufigkeiten der JMA.
 const KLIMA = {
+  // Isländischer Wetterdienst, Reykjavík 1991–2020 (docs/regionen/island.txt); ET0 nach Makkink aus der Strahlung geschätzt, storm geschätzt
+  reykjavik: { tx: [3.2, 3.3, 4.2, 6.9, 10.1, 13.0, 14.9, 14.1, 11.4, 7.6, 4.7, 3.3], tn: [-1.7, -1.9, -1.3, 1.0, 4.0, 7.2, 9.1, 8.6, 6.2, 2.7, -0.1, -1.6], pr: [87, 91, 81, 59, 53, 43, 50, 65, 87, 80, 87, 95], rd: [15, 15, 14, 12, 11, 9, 10, 12, 15, 13, 14, 15], et: [0.05, 0.3, 0.7, 1.4, 2.1, 2.5, 2.4, 1.9, 1.1, 0.4, 0.1, 0.02], rh: [78, 77, 76, 74, 75, 78, 80, 82, 79, 78, 78, 78] },
+  // Hveragerði: Temperatur nahe an Reykjavík, durch die Berge deutlich nasser; Regen und Tage geschätzt nach Eyrarbakki und Umgebung
+  hveragerdi: { tx: [2.7, 2.9, 4.0, 7.0, 10.4, 13.2, 15.0, 14.3, 11.3, 7.2, 4.2, 2.8], tn: [-2.9, -2.9, -2.2, 0.4, 3.5, 6.9, 8.8, 8.0, 5.2, 1.7, -1.1, -2.7], pr: [145, 135, 130, 100, 90, 80, 85, 115, 140, 145, 140, 150], rd: [17, 16, 16, 14, 13, 12, 13, 14, 17, 17, 16, 17], et: [0.05, 0.3, 0.7, 1.4, 2.1, 2.5, 2.4, 1.9, 1.1, 0.4, 0.1, 0.02], rh: [81, 80, 79, 77, 77, 80, 82, 84, 82, 81, 81, 81] },
+  // Akureyri im Norden: trockener, kältere Winter. Belegt sind Jahr (7,8/1,4 °C, 574 mm) und Januar; die übrigen Monate sind daraus geschätzt
+  akureyri: { tx: [2.7, 2.7, 3.5, 6.5, 10.2, 13.7, 15.2, 14.6, 11.0, 6.8, 3.9, 2.7], tn: [-3.5, -3.7, -3.1, -0.6, 2.7, 6.2, 8.1, 7.6, 4.6, 1.0, -1.7, -3.4], pr: [60, 55, 51, 35, 24, 26, 35, 42, 55, 68, 58, 65], rd: [12, 11, 11, 8, 6, 6, 8, 9, 10, 13, 12, 13], et: [0.05, 0.25, 0.7, 1.4, 2.2, 2.7, 2.6, 1.9, 1.0, 0.35, 0.08, 0.02], rh: [83, 82, 81, 77, 73, 74, 77, 79, 80, 82, 83, 83] },
   // ERA5, nur zum Abgleich der Kurve (R3-Test)
   ulm: { tx: [3.7, 4.9, 9.9, 14.6, 17.6, 21.5, 23.7, 23.8, 19.3, 14.1, 8.2, 5.1], tn: [-2.2, -3.1, 0.2, 4.0, 7.9, 12.1, 13.9, 14.0, 10.1, 6.2, 1.8, -0.7], pr: [74, 49, 46, 53, 87, 92, 86, 85, 65, 65, 56, 63], rd: [14.1, 9.4, 9.6, 9.9, 14.6, 14.7, 13.2, 12.8, 11.6, 11.4, 10.2, 13.2], et: [0.55, 0.93, 1.72, 2.72, 3.22, 3.77, 4.04, 3.49, 2.35, 1.3, 0.66, 0.51], rh: [84, 79, 74, 70, 72, 73, 69, 72, 77, 83, 87, 86] },
   // Wetterdienst (Hong Kong Observatory nach italienischen Messungen, über de.wikipedia „Genua“); ET0 und Feuchte ERA5
@@ -8221,7 +8732,10 @@ const LOCS = {
   // Feste Einzelorte je Region (nur hinten angehängt, um bestehende RNG-Indizes nicht zu verschieben)
   buchbach: { n: 'Buchbach', lat: 48.32, lon: 12.28, r: 1.08, t: 0.1, reg: 'sued', pvm: [1.18, 2.02, 2.97, 3.92, 4.15, 4.52, 4.44, 4.02, 3.31, 2.24, 1.32, 1.06] },
   castellaro: { n: 'Castellaro', lat: 43.86, lon: 7.87, reg: 'lig', clim: KLIMA.sanremo, pvm: [2.08, 2.82, 3.76, 4.52, 5.06, 5.46, 5.6, 5.14, 4.17, 3.1, 2.2, 1.88] },
-  komori: { n: 'Komori (Ōshū)', lat: 39.14, lon: 141.15, reg: 'jp', tz: 9, clim: KLIMA.morioka, pvm: [2.42, 3.12, 4.0, 4.45, 4.52, 3.82, 3.52, 3.76, 3.16, 2.78, 2.26, 2.02] }
+  komori: { n: 'Komori (Ōshū)', lat: 39.14, lon: 141.15, reg: 'jp', tz: 9, clim: KLIMA.morioka, pvm: [2.42, 3.12, 4.0, 4.45, 4.52, 3.82, 3.52, 3.76, 3.16, 2.78, 2.26, 2.02] },
+  hveragerdi: { n: 'Hveragerði', lat: 64.0, lon: -21.19, reg: 'is', tz: 0, clim: KLIMA.hveragerdi, pvm: [0.12, 0.75, 2.05, 3.35, 4.05, 4.0, 3.85, 3.2, 2.25, 1.15, 0.28, 0.04] },
+  reykjavik: { n: 'Reykjavík', lat: 64.13, lon: -21.9, reg: 'is', tz: 0, clim: KLIMA.reykjavik, pvm: [0.13, 0.82, 2.2, 3.55, 4.25, 4.2, 4.05, 3.4, 2.4, 1.25, 0.3, 0.05] },
+  akureyri: { n: 'Akureyri', lat: 65.68, lon: -18.1, reg: 'is', tz: 0, clim: KLIMA.akureyri, pvm: [0.05, 0.65, 2.1, 3.6, 4.2, 4.15, 3.75, 3.05, 2.1, 0.95, 0.15, 0.01] }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
@@ -8771,7 +9285,10 @@ const WILDART = kat('WILDART', {
     warn: 'Kaninchenspuren am Rand: Zaun bauen, bevor es an Salat und Möhren geht', war: 'gefressen', why: 'vom Kaninchen angefressen' },
   saru: { zeit: [[160, 215, 0.5], [235, 275, 0.5], [294, 332, 0.8]], mag: ['d', 'y', 'P', 'Q', 'C', 'B', 'T', 'U', 'e', 'I'], s: 0.5, nb: 0.2, n: 2, obst: 0.25,
     zaun: 'Elektrozaun', steht: 'Der Zaun steht unter Strom. Makaken kommen nicht mehr in den Garten.', haelt: 'Der Zaun steht: Makaken kommen nicht an Obst und Gemüse.', hilft: 'Über einen gewöhnlichen Zaun klettern sie. Strom hält sie ab, ein Netz schützt den einzelnen Obstbaum, ein Hund verscheucht sie in gut der Hälfte der Fälle.',
-    warn: 'Makaken in der Nähe: Netz über reifes Obst oder Elektrozaun bauen', war: 'Gemüse geholt', why: 'von Makaken herausgerissen' }
+    warn: 'Makaken in der Nähe: Netz über reifes Obst oder Elektrozaun bauen', war: 'Gemüse geholt', why: 'von Makaken herausgerissen' },
+  maus: { zeit: [[1, 60, 0.6], [100, 150, 0.35], [255, 300, 0.7], [305, 360, 0.7]], mag: ['R', 'H', 'S', 'F', 'C', 'V', 'ó', 'l', 'P'], s: 0.3, nb: 0.12, n: 2, beet: true, katze: true,
+    zaun: 'Mausgitter', steht: 'Das Gitter am Sockel ist dicht. Mäuse kommen nicht mehr ins Glashaus.', haelt: 'Das Gitter am Sockel hält: Mäuse kommen nicht ins Glashaus.', hilft: 'Ein feines Gitter rund um den Sockel hält sie sicher ab. Eine eigene Katze vertreibt sie in gut der Hälfte der Nächte, für ein einzelnes Beet reicht der Beetzaun.',
+    warn: 'Mäusekot am Sockel: Gitter anbringen, bevor es an Erdbeeren und Rüben geht', war: 'angenagt', why: 'von einer Maus angenagt' }
 });
 const wildArt = () => (REG.wild ? WILDART[REG.wild.k] || WILDART.cinghiale : null);
 // Kaninchen und Makaken kamen mit v0.47 dazu: Sie zählen erst ab dem Tag, an dem ein Garten sie kennenlernt, dazu ein paar Tage Ruhe (GARD.wildAb).
@@ -8786,8 +9303,9 @@ const boarDays = () => {
     WX._boar = wildArt().zeit.map(([a, b, p]) => ({ on: r() < p, d: a + Math.floor(r() * (b - a)), pick: r(), hund: r() })).filter((e) => e.on); }
   return ab ? WX._boar.filter((e) => st.year > ab.y || (st.year === ab.y && e.d >= ab.d + WILDRUHE)) : WX._boar;
 };
+const wildWache = () => (wildArt() && wildArt().katze ? (GARD.pets || []).some((p) => p.sp === 'katze') : dogOn()); // Mäuse vertreibt die eigene Katze, alle anderen der Hund
 // wer den Gast an diesem Tag abhält: 'zaun', 'hund' oder ''
-const wildHalt = (e) => { const z = GARD.zaun; return z && (z.y < st.year || (z.y === st.year && z.d <= e.d)) ? 'zaun' : dogOn() && e.hund < BOARHUND ? 'hund' : ''; };
+const wildHalt = (e) => { const z = GARD.zaun; return z && (z.y < st.year || (z.y === st.year && z.d <= e.d)) ? 'zaun' : wildWache() && e.hund < BOARHUND ? 'hund' : ''; };
 const boarVisits = () => { const A = wildArt(), sucht = (c, d) => { const p = phaseOf(c, d); return !!p && !hDicht(c.b, d) && !(A.beet && c.b.schutz) && (!A.mag || (A.mag.includes(p.k) && d >= p.a + (EMERGE[p.k] || 0))); }; return boarDays().map((e) => {
   const ab = wildHalt(e), cand = ab ? [] : cells.filter((c) => sucht(c, e.d)); if (!cand.length) return { d: e.d, ab, dig: [] };
   const c = cand[Math.floor(e.pick * cand.length)], neb = c.nb.filter(([o, w]) => w < 1.2 && sucht(o, e.d)).slice(0, A.n).map(([o]) => o);
@@ -9241,6 +9759,7 @@ const treeProject = (t, years, care) => {
 const treesNewYear = () => { treesRun(true); GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (r) t.s = JSON.parse(JSON.stringify(r.end)); }); tKey = ''; };
 // Vorschläge für den Schnitt, nach Dringlichkeit; jede Zeile: [Art, Gruppe, Grund]
 const pruneSuggest = (t, d) => {
+  if (OBST[t.art].staude) return [];
   const G = groupsAt(t, d), ul = ulOf(t.art, t.ul), out = [], wsT = Math.round(G.reduce((a, g) => a + g.ws, 0));
   if (G[4] && G[4].L > 0.3) out.push(['comp', 4, 'Ein steiler Trieb macht der Mitte Konkurrenz: die Krone wird dicht und hoch']);
   if (wsT >= 1) out.push(['ws', -1, wsT + ' Wasserschoss' + (wsT > 1 ? 'e' : '') + ' im Baum']);
@@ -9257,6 +9776,7 @@ const pruneSuggest = (t, d) => {
 };
 // Schnittzeit je Art und Jahreszeit
 const cutOk = (t, k, d) => {
+  if (OBST[t.art].staude) return OBST[t.art].staude;
   const r = TSIM[t.id], bb = r ? r.bb : 90, sp = OBST[t.art], hEnd = r ? Math.max(...r.grp.map((q) => q.hw[1])) : 210;
   if (k === 'bind') return d >= seas('bindenVon') && d <= seas('bindenBis') ? '' : mj('Binden geht von April bis August, wenn die Äste biegsam sind');
   if (sp.cut === 'ernte') return d >= hEnd - 5 && d <= hEnd + 45 ? '' : (k === 'ws' && d >= seas('sauerSchnittVon') && d <= seas('baumSommerBis') ? '' : 'Sauerkirschen schneidet man direkt nach der Ernte: dann heilen die Wunden schnell, Monilia und Bleiglanz haben es schwer');
@@ -9628,7 +10148,7 @@ const CHR = {
   topArt: ['tee', 'hemd', 'pulli', 'jacke', 'ohne', 'badeanzug'],
   over: PUP_KAT.over.list(), overC: kleidFarben('top', CHRC.top), // zweite Schicht über dem Oberteil
   face: PUP_KAT.face.list(),
-  pattern: ['uni', 'streifen', 'karo'],
+  pattern: PUP_KAT.pattern.list(),
   pants: ['hose', 'latz', 'shorts', 'rock', 'bade'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
   boots: kleidFarben('boots', CHRC.boots),
   bootArt: ['stiefel', 'sandale', 'gummi'],
@@ -10812,6 +11332,20 @@ const KRONE = kat('KRONE', {
   etagen: { art: 'polster', orte: [[0.96, 1.25], [0.52, 0.95]], flach: 0.4, profil: [[0, 0.85], [0.3, 1], [0.7, 0.78]] }, // Ume: flache Etagen
   schalen: { art: 'polster', orte: [[0.95, 1.35]], flach: 0.62, profil: [[0, 0.9], [0.25, 1], [0.6, 0.86], [0.88, 0.5]] } // Feige: wenige breite Schirme
 });
+// Staude (Banane): n Blattfahnen aus einem Punkt, dazu ein hängender Fruchtstand. Liefert dasselbe wie kroneKoerper: Geometrie (Seite, Licht) und Punkte
+const blattKrone = (F, stem, r, rnd) => {
+  const pos = [[], []], nor = [[], []], N = F.n || 9, n = new THREE.Vector3(), u = new THREE.Vector3(), mid = stem + r * 0.25, s = r * 1.25;
+  const tri = (a, b, c) => { n.copy(b).sub(a).cross(u.copy(c).sub(a)).normalize(); if (n.y < 0) { const q = b; b = c; c = q; n.negate(); } [[a, b, c, 1], [a, c, b, -1]].forEach(([p, q, w, v]) => { const g = v > 0 && n.y > 0.55 ? 1 : 0; [p, q, w].forEach((e) => { pos[g].push(e.x / s, (e.y - mid) / s, e.z / s); nor[g].push(n.x * v, n.y * v, n.z * v); }); }); };
+  for (let i = 0; i < N; i++) {
+    const a = i * 2.4 + rnd() * 0.3, jung = i / (N - 1), L = r * (1.15 - 0.3 * jung) * (0.92 + 0.16 * rnd()), hoch = r * (0.25 + 0.85 * jung), b = r * 0.2, sx = Math.sin(a), cz = Math.cos(a), M = 6, R = [];
+    for (let j = 0; j <= M; j++) { const f = j / M, aus = L * (0.08 + 0.92 * f) * (1 - 0.45 * jung), y = stem - 0.05 + hoch * Math.sin(f * 2.1) - L * 0.42 * f * f * (1 - 0.7 * jung), w = b * Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + f * 0.95)), 0.55) * (j ? 1 : 0.15) * (j % 2 ? 0.94 : 1.05); R.push([1, 0, -1].map((k) => new THREE.Vector3(sx * aus + cz * w * k, y - Math.abs(k) * w * 0.35, cz * aus - sx * w * k))); }
+    for (let j = 0; j < M; j++) for (let k = 0; k < 2; k++) { tri(R[j][k], R[j][k + 1], R[j + 1][k]); tri(R[j][k + 1], R[j + 1][k + 1], R[j + 1][k]); }
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos[0].concat(pos[1]), 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor[0].concat(nor[1]), 3)); geo.addGroup(0, pos[0].length / 3, 0); geo.addGroup(pos[0].length / 3, pos[1].length / 3, 1);
+  // Fruchtstand: Hände rund um einen hängenden Stiel, die Blüte ganz unten
+  let q = 0; const bx = r * 0.3, by = stem + r * 0.02, punkt = (v0, v1) => { if (v1 > 0.9) return [(bx + (rnd() - 0.5) * 0.09) / s, (by - r * 0.52 + (rnd() - 0.5) * 0.12 - mid) / s, (bx + (rnd() - 0.5) * 0.09) / s]; const i = q++, a = i * 0.9, e = Math.floor(i / 7); return [(bx + Math.cos(a) * (0.1 - e * 0.008)) / s, (by - 0.02 - e * 0.075 - mid) / s, (bx + Math.sin(a) * (0.1 - e * 0.008)) / s]; };
+  return { geo, s, mid, punkt };
+};
 const kroneRnd = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 // Körper aus Ringen: breite(φ) = Radius nach Richtung, unten/oben = Höhen. Liefert Geometrie (Maßstab 1, zwei Gruppen: Seite, Licht) und Punkte für Blüten und Früchte.
 const kroneKoerper = (F, breite, yb, yt, rnd, N) => {
@@ -11071,6 +11605,7 @@ const kroneBauen = (T, t, G, stem) => {
   // Astspitzen: Ort, Reichweite und wie dicht das Laub dort sitzt (Schnitt und Auslichten machen es schmaler)
   const A = G.map((g) => { if (g.L <= 0.03) return null; const d = gDir(g); return { d, L: g.L, a: Math.atan2(d.x, d.z), re: Math.hypot(d.x, d.z) * g.L, y: stem + d.y * g.L, sz: (0.16 + 0.2 * Math.min(1.6, g.d)) * Math.min(1, 0.45 + g.L / 1.4) }; }).filter(Boolean);
   if (!A.length) return;
+  if (F.art === 'blatt') { kroneMesh(T, blattKrone(F, stem, Math.max(...A.map((q) => q.L)) * 0.75 + 0.45, rnd), 0, 0, 14, rnd); return; }
   if (F.art === 'polster') { A.forEach((q, i) => F.orte.forEach(([f, k], j) => { if (j && q.L < 0.5) return; const r = q.sz * k * 1.12, cy = stem + q.d.y * q.L * f, K = kroneKoerper(F, () => r, cy - r * F.flach, cy + r * F.flach, rnd, 9); kroneMesh(T, K, q.d.x * q.L * f, q.d.z * q.L * f, j ? 12 : 22, rnd); })); return; }
   const mitte = Math.max(...A.map((q) => q.re + q.sz)), breit = (a) => { let r = mitte * 0.5; A.forEach((q) => { r = Math.max(r, q.re * Math.pow(Math.max(0, Math.cos(a - q.a)), 0.6) + q.sz * 0.95); }); return r * (F.breit || 1); };
   let yt = Math.max(...A.map((q) => q.y + q.sz * 0.85)), yb = Math.min(...A.map((q) => q.y - q.sz * 0.75), stem + 0.45); yb = Math.max(yb, stem * 0.86); const h = yt - yb; yt += h * (F.hoch || 0); yb = Math.max(0.22, yb - Math.min(h * (F.tief || 0), stem * 0.4));
@@ -11095,13 +11630,14 @@ const buildTree3 = (t, G) => {
   if (T.geos) T.geos.forEach((g) => g.dispose()); if (T.blosI) T.blosI.dispose(); if (T.fruitI) T.fruitI.dispose();
   T.balls = []; T.fruits = []; T.ws = []; T.geos = []; T.segs = [[0, 0, 0, 0, stem + 0.12, 0, rT, rT * 0.55, 'b']]; // Segmente für die Papierkarten (54c): Anfang, Ende, Radien, Art
   seed = 97 + (+t.id.slice(1)) * 13;
+  const staude = OBST[t.art].staude; T.barkM.color.set(staude ? TOPF.oliv : OBSTK.rinde);
   G.forEach((g, i) => {
-    if (g.L <= 0.03) return; const dir = gDir(g), r = Math.max(0.012, rT * (i === 0 ? 0.7 : i === 4 ? 0.45 : 0.55) * Math.min(1, 0.4 + g.L));
+    if (g.L <= 0.03 || staude) return; const dir = gDir(g), r = Math.max(0.012, rT * (i === 0 ? 0.7 : i === 4 ? 0.45 : 0.55) * Math.min(1, 0.4 + g.L));
     T.g.add(stick(T.barkM, base, dir, g.L, r)); T.segs.push([base.x, base.y, base.z, base.x + dir.x * g.L, base.y + dir.y * g.L, base.z + dir.z * g.L, r, r * 0.45, 'b']);
     for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const wd = new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), wl = 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, w = stick(T.wsM, p, wd, wl, 0.012); T.g.add(w); T.ws.push(w); wd.normalize(); T.segs.push([p.x, p.y, p.z, p.x + wd.x * wl, p.y + wd.y * wl, p.z + wd.z * wl, 0.012, 0.006, 'w']); }
   });
   // Seitenäste, Fruchtholz, Triebe nach innen und die Wunden der Schnitte (58-astwerk.js), je ein Netz
-  { const S = astwerk(t, G, tag).filter((q) => ['seite', 'innen', 'alt', 'spiess'].includes(q.art)), von = new THREE.Vector3(), rw = new THREE.Vector3();
+  { const S = (staude ? [] : astwerk(t, G, tag)).filter((q) => ['seite', 'innen', 'alt', 'spiess'].includes(q.art)), von = new THREE.Vector3(), rw = new THREE.Vector3();
     if (S.length) { const m = new THREE.InstancedMesh(unitCyl, T.barkM, S.length); S.forEach((q, i) => { von.set(...q.a); rw.set(...q.b).sub(von); const l = rw.length(); m.setMatrixAt(i, bM.compose(von, bQ.setFromUnitVectors(UP, rw.normalize()), bS.set(q.r, l, q.r))); T.segs.push([...q.a, ...q.b, q.r, q.r * 0.6, 's']); }); m.frustumCulled = false; m.userData.zweige = S.length; T.g.add(m); }
     if (W.length) { const m = new THREE.InstancedMesh(unitFruit, lam(STYLE.topf.stroh), W.length); bQ.identity(); W.forEach((q, i) => m.setMatrixAt(i, bM.compose(von.set(...q.p), bQ, bS.setScalar(q.r * 1.5)))); m.frustumCulled = false; m.userData.wunden = W.length; T.g.add(m); T.wunden = m; } else T.wunden = null; }
   kroneBauen(T, t, G, stem);
@@ -11674,6 +12210,11 @@ const EINFASSUNG = kat('EINFASSUNG', {
     for (let u = 0; u < L;) { const l0 = 0.36 + 0.28 * r(), l = Math.min(l0, L - u), h = 0.055; if (l > 0.08) put(edgeBox, Math.floor(r() * mats.length), u + l / 2, (r() - 0.5) * 0.015, y0 + h / 2 - 0.004, l - 0.006, h, EDGEW * 1.04, (r() - 0.5) * 0.03); u += l0; }
     return mats;
   } },
+  lavawall: { n: 'Lavasteine mit Moos', tief: 1, bau: ({ L, r, put }) => { // lose Reihe aus Lavabrocken, oben Moos
+    const brocken = new THREE.DodecahedronGeometry(0.5, 0), mats = [lam(TOPF.kohle), lam(TOPF.schiefer), lam(TOPF.oliv)];
+    for (let u = 0.1; u < L - 0.1;) { const l = 0.34 + 0.3 * r(), h = 0.26 + 0.2 * r(); put(brocken, r() < 0.62 ? 0 : 1, u + l / 2, (r() - 0.5) * 0.1, h * 0.36, l * 1.15, h, EDGEW * (0.8 + 0.25 * r()), r() * 0.8, r() * 0.5); if (r() < 0.45) put(brocken, 2, u + l / 2, 0, h * 0.72, l * 0.8, h * 0.4, EDGEW * 0.62, r() * 3); u += l * 0.92; }
+    return mats;
+  } },
   jaegerzaun: { n: 'Jägerzaun', bau: ({ g, L, ux, uz, nx, nz, ang, items, M, Q, E, P, S, put }) => {
     // Klassischer deutscher Jägerzaun (Scherenzaun): Holzpfosten, zwei Querriegel und gekreuzte Diagonal-Latten
     const mats = [lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz)];
@@ -11818,8 +12359,26 @@ const buildHouse = () => {
 // Bauarten der Häuser. bau zeichnet in houseG: Fassade bei z = 0 zum Garten hin, x längs, in Bastelgröße
 const HAUSBILD = kat('HAUSBILD', {
   bauernhaus: { n: 'Bauernhaus (Tōhoku)', bau: (h) => hausBauernhaus(h) },
-  einfach: { n: 'Schlichtes Haus mit Satteldach', bau: (h) => hausEinfach(h) }
+  einfach: { n: 'Schlichtes Haus mit Satteldach', bau: (h) => hausEinfach(h) },
+  wellblech: { n: 'Haus aus Wellblech (bárujárnshús)', bau: (h) => hausWellblech(h) }
 });
+// Island: senkrechtes Wellblech, steiles rotes Dach, weiße Fensterrahmen, Dachgaube; am Giebel der Anschluss für das heiße Wasser
+const hausWellblech = (h) => {
+  const c = Object.assign({ wall: TOPF.schnee, rille: TOPF.sand, roof: TOPF.zinnober, frame: TOPF.schnee, glass: TOPF.schieferblau, stone: TOPF.schiefer, rohr: TOPF.schiefer, tuer: TOPF.schieferblau }, h.col || {}), w = h.w, d = h.d, T = bauTeile(houseG), H = 1.3, f = 1.05, a = Math.atan2(f, d / 2 + 0.12), l = Math.hypot(f, d / 2 + 0.12) + 0.04, zm = -0.03 - d / 2, y0 = 0.2;
+  T.kasten(w + 0.06, y0, d + 0.06, c.stone, 0, y0 / 2, zm); T.kasten(w, H, d, c.wall, 0, y0 + H / 2, zm);
+  for (let x = -w / 2 + 0.08; x < w / 2; x += 0.13) T.kasten(0.035, H, 0.025, c.rille, x, y0 + H / 2, -0.02); for (let z = -d + 0.08; z < 0; z += 0.13) [-1, 1].forEach((s) => T.kasten(0.025, H, 0.035, c.rille, s * w / 2, y0 + H / 2, z - 0.03));
+  const giebel = (br, ho, tief) => new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-br / 2, 0), new THREE.Vector2(br / 2, 0), new THREE.Vector2(0, ho)]), { depth: tief, bevelEnabled: false });
+  [-1, 1].forEach((s) => { const G = giebel(d, f - 0.08, 0.06); G.rotateY(Math.PI / 2); T.geo(G, c.wall, s * (w / 2 - 0.03) - 0.03, y0 + H, zm); T.kasten(w + 0.22, 0.05, l, c.roof, 0, y0 + H + f / 2, zm + s * (d / 4 + 0.06), s * a); });
+  for (let x = -w / 2; x <= w / 2 + 0.01; x += 0.22) T.kasten(0.03, 0.03, l, c.roof + '|0.85', x, y0 + H + f / 2 + 0.03, zm + d / 4 + 0.06, a);
+  T.kasten(w + 0.24, 0.07, 0.1, c.frame, 0, y0 + H + f + 0.02, zm);
+  const glas = (b, ho, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(b, ho, 0.03), lam(c.glass)); m.position.set(x, y, z); m.userData.winGlow = 1; houseG.add(m); };
+  const gb = 0.8, gy = y0 + H + 0.12, gz = zm + d / 2 - 0.05; T.kasten(gb, 0.52, 0.6, c.wall, 0, gy + 0.2, gz - 0.3); T.geo(giebel(gb, 0.34, 0.6), c.wall, 0, gy + 0.46, gz - 0.6); [-1, 1].forEach((s) => T.kasten(0.58, 0.045, 0.72, c.roof, s * 0.22, gy + 0.62, gz - 0.28, 0, 0, -s * 0.705)); T.kasten(0.42, 0.46, 0.04, c.frame, 0, gy + 0.26, gz + 0.01); glas(0.34, 0.38, 0, gy + 0.26, gz + 0.025);
+  T.kasten(0.5, 0.98, 0.05, c.frame, 0, y0 + 0.49, 0); T.kasten(0.4, 0.9, 0.06, c.tuer, 0, y0 + 0.47, 0.005);
+  const n = Math.max(1, Math.floor((w / 2 - 0.4) / 0.9)); [-1, 1].forEach((s) => { for (let i = 0; i < n; i++) { const x = s * (0.78 + i * 0.9); T.kasten(0.5, 0.6, 0.05, c.frame, x, 0.95, -0.005); glas(0.4, 0.5, x, 0.95, 0.02); T.kasten(0.03, 0.5, 0.05, c.frame, x, 0.95, 0.02); } });
+  T.rund(0.05, 0.05, 0.5, 8, c.rohr, w / 2 - 0.3, y0 + H + f, zm - 0.1); // Kamin des Warmwasseranschlusses
+  T.fertig();
+  houseSnow = new THREE.Group(); [-1, 1].forEach((s) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, 0.05, l), lam(TOPF.schnee)); m.position.set(0, y0 + H + f / 2 + 0.05, zm + s * (d / 4 + 0.06)); m.rotation.x = s * a; houseSnow.add(m); }); houseSnow.visible = false; houseG.add(houseSnow);
+};
 const hausEinfach = (h) => {
   const c = Object.assign({ wall: TOPF.papier, roof: TOPF.terrakotta, frame: TOPF.holz, glass: TOPF.schieferblau, stone: TOPF.schiefer }, h.col || {}), w = h.w, d = h.d, T = bauTeile(houseG), H = 1.45, f = 0.8, a = Math.atan2(f, d / 2 + 0.15), l = Math.hypot(f, d / 2 + 0.15) + 0.05, zm = -0.03 - d / 2;
   T.kasten(w + 0.08, 0.16, d + 0.08, c.stone, 0, 0.08, zm); T.kasten(w, H, d, c.wall, 0, 0.16 + H / 2, zm);
@@ -12053,8 +12612,8 @@ const RAUMH = 3.4;
 const GLASW = { regen: null, schnee: null }, glasNass = [], glasWeiss = [];
 const glasBild = (art) => {
   if (GLASW[art]) return GLASW[art]; const c = document.createElement('canvas'), N = 256; c.width = c.height = N; const g = c.getContext('2d'); let z = art === 'regen' ? 11 : 23; const R = () => { z = (z * 16807) % 2147483647; return z / 2147483647; };
-  g.fillStyle = art === 'regen' ? STYLE.c('regen') : TOPF.schnee;
-  if (art === 'regen') for (let i = 0; i < 46; i++) { const x = R() * N, y = R() * N, l = 8 + R() * 46, b = 0.9 + R() * 1.3; [0, -N].forEach((o) => { g.globalAlpha = 0.32; g.fillRect(x, y + o, b, l); g.globalAlpha = 0.85; g.beginPath(); g.arc(x + b / 2, y + o + l, b * 1.35, 0, 7); g.fill(); }); }
+  g.fillStyle = TOPF.schnee;
+  if (art === 'regen') for (let i = 0; i < 46; i++) { const x = R() * N, y = R() * N, l = 8 + R() * 46, b = 0.9 + R() * 1.3; [0, -N].forEach((o) => { g.globalAlpha = 0.3; g.fillRect(x, y + o, b, l); g.globalAlpha = 0.7; g.beginPath(); g.arc(x + b / 2, y + o + l, b * 1.35, 0, 7); g.fill(); }); }
   else for (let i = 0; i < 420; i++) { const x = R() * N, tief = R() * R(), y = N - tief * N * 0.42, r = 4 + 13 * (1 - tief) * R(); g.globalAlpha = 0.5 * (1 - tief * 0.8); [0, -N, N].forEach((o) => { g.beginPath(); g.arc(x + o, y, r, 0, 7); g.fill(); }); }
   g.globalAlpha = 1; const T = new THREE.CanvasTexture(c); T.wrapS = THREE.RepeatWrapping; T.wrapT = art === 'regen' ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; return (GLASW[art] = T);
 };
@@ -12076,6 +12635,7 @@ const raumBau = () => {
     hofBodenC = new THREE.Color(TOPF[H.boden || 'oliv']); hofBodenM.color.copy(hofBodenC); const m = new THREE.Mesh(new THREE.PlaneGeometry(L.w, H.d - 0.1), hofBodenM); m.rotation.x = -Math.PI / 2; m.position.set(0, 0.012, z1 + H.d / 2); m.receiveShadow = true; gelG.add(m);
   }
   if (THAUS && landDef() && landFertig() && landDef().seite === 'O') { const a = L.w / 2 - landDef().m, dz = 0.7; [[z0, zm - dz], [zm + dz, z1]].forEach(([p, q]) => { T.kasten(0.1, 0.2, q - p, TOPF.schiefer, a, 0.1, (p + q) / 2); T.stab([a, 0, p === z0 ? q : p], [a, RAUMH, p === z0 ? q : p], 0.03, c); }); T.stab([a, RAUMH, z0], [a, RAUMH, z1], 0.03, c); } // Wand zum kühlen Haus
+  T.kasten(2 * x, 0.04, tief, TOPF.schiefer, 0, -0.024, zm); // Bodenplatte bis in die Ecken
   T.fertig();
   const glas = () => new THREE.MeshBasicMaterial({ color: TOPF.papier, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }), sch = (w, h, px, py, pz, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glas()); m.position.set(px, py, pz); m.rotation.set(rx, ry, 0); gelG.add(m); };
   glasNass.length = glasWeiss.length = 0; // Dach: je Seite eine Fläche mit der Unterkante an der Traufe
@@ -13601,10 +14161,10 @@ const showFlat = (m, x, y, z, tex) => {
   m.position.set(x, y, z); m.rotation.set(0, Math.atan2(cd.x, cd.z), 0); m.scale.set((m.userData.face || 1) * m.userData.w, m.userData.h * k, 1); m.visible = true;
 };
 let fSeed = 7; const frnd = () => { fSeed = (fSeed * 16807) % 2147483647; return fSeed / 2147483647; };
-const freeSpot = (avoid, minD, near) => {
+const freeSpot = (avoid, minD, near, geht) => {
   buildGrid(); let best = null;
   for (let q = 0; q < 40; q++) {
-    const i = Math.floor(frnd() * GRID.free.length); if (!GRID.free[i]) continue; const [x, z] = gPos(i);
+    const i = Math.floor(frnd() * GRID.free.length); if (!GRID.free[i]) continue; const [x, z] = gPos(i); if (geht && !geht(x, z)) continue;
     if (near && Math.hypot(x - near[0], z - near[1]) > near[2]) continue;
     if ((avoid || []).every(([ax, az]) => Math.hypot(x - ax, z - az) > (minD || 0))) { best = [x, z]; break; }
   }
@@ -13734,6 +14294,7 @@ const perchPick = (B) => {
 };
 const perchGo = (B, t, wait) => { const q = perchFor(B); flyTo(B, t, q[0], q[1], q[2], (tt) => { B.st = 'perch'; B.at = q[3]; B.next = tt + wait(); }); };
 const perches = () => {
+  if (GEL.hof) { const z = hofZ(), T = topfOrt(), w = GARD.lawn.w; return [-0.4, -0.15, 0.12, 0.36].map((f) => [LAWN.x + f * w, RAUMH + 0.04, z]).concat(T ? [[T.x + T.r * 0.9, 0.56, T.z + 0.1], [T.x - T.r * 0.8, 0.56, T.z + 0.3]] : []); } // unter Glas bleiben die Vögel draußen: Dachkante und Topfrand
   const TM = tankMass(), kh = GIBT.kompost ? KOMPART[kompArtK()].h : 0;
   const o = [[BARREL.x + (TM.offen ? TM.hw - 0.06 : 0.12), TM.h + 0.01, BARREL.z], [shedW(0, 0.15)[0], SHED.top, shedW(0, 0.15)[1]], [GARD.heap.x - 0.36, kh, GARD.heap.z - 0.4], [GARD.heap.x + 0.36, kh, GARD.heap.z - 0.4]].filter((p, i) => (i ? i < 2 || GIBT.kompost : GIBT.speicher));
   BEDS.forEach((b) => o.push([b.x + b.w * 0.3, b.h + 0.02, b.z + b.d / 2 + 0.035], [b.x - b.w * 0.35, b.h + 0.02, b.z - b.d / 2 - 0.035]));
@@ -13754,9 +14315,9 @@ const flyTo = (B, t, x, y, z, then) => {
   for (const [h, s] of FLYWEG) { F.h = h; F.s = s; const n = flyHits(F); if (n < best[0]) best = [n, h, s]; if (!n) break; }
   [, F.h, F.s] = best; F.dur = Math.max(500, (Math.hypot(x - B.x, y - B.y, z - B.z) + F.h - 0.4 + Math.abs(F.s) * 0.6) / 1.9 * 1000); B.fl = F; B.st = 'fly';
 };
-const landSpot = (B, near) => { const s = freeSpot(threats().map(([x, z]) => [x, z]), B.k === 'rotk' ? 0.3 : 1.1, near); return s; };
+const landSpot = (B, near) => { const s = freeSpot(threats().map(([x, z]) => [x, z]), B.k === 'rotk' ? 0.3 : 1.1, near, GEL.innen ? (x, z) => !drinnen(x, z) : null); return s; };
 const birdActive = (B, d, dd) => {
-  if (st.roots || eveOn) return false; // abends schlafen die Vögel
+  if (st.roots || eveOn || (GEL.innen && !GEL.hof)) return false; // abends schlafen die Vögel
   if (B.guest != null) {
     const k = guestsOf(d)[B.guest]; if (!k) return false;
     if (k !== B.k) { B.k = k; B.m.userData.w = BIRD[k].w; B.m.userData.h = BIRD[k].w * 40 / 48; B.st = 'off'; B.fl = null; B.hop = null; }
@@ -13949,7 +14510,7 @@ const tapList = () => {
   BIRDS.forEach((B) => { if (B.m.visible) o.push([B.m, 0.06, Math.max(0.12, BIRD[B.k].w * 0.6), () => sawBird(B.k, birdLine(B))]); });
   SWAL.forEach((S) => { if (S.m.visible) o.push([S.m, 0.05, 0.14, () => sawBird(S.k, S.k !== 'rauchschw' ? birdOf(S.k).t : swalLow(dd) ? 'Schwalben fliegen tief: Morgen regnet es. Die Insekten, die sie jagen, fliegen vor Regen niedrig.' : 'Schwalben jagen hoch oben Mücken. Das Wetter bleibt schön.')]); });
   if (feeder.visible) o.push([feeder, 0.05, 0.25, () => feederTap(d)]);
-  HUM.forEach((m) => { if (m.visible) o.push([m, 0.03, 0.06, () => 'Eine Hummel. Sie fliegt schon ab etwa 8 °C und bestäubt Kürbis, Tomaten und Erdbeeren.']); });
+  HUM.forEach((m) => { if (m.visible) o.push([m, 0.03, 0.06, () => (REG.fauna && REG.fauna.bestaeuber ? REG.fauna.bestaeuber.t : 'Eine Hummel. Sie fliegt schon ab etwa 8 °C und bestäubt Kürbis, Tomaten und Erdbeeren.')]); });
   BEES.forEach((m) => { if (m.visible) o.push([m, 0.0, 0.06, () => 'Eine Honigbiene. Sie fliegt ab gut 12 °C und bestäubt, was blüht.']); });
   BFL.forEach((m) => { if (m.visible) o.push([m, 0.04, 0.08, () => (m.userData.kind === 'kohl' ? 'Ein Kohlweißling. Er legt seine Eier an Kohl und Kohlrabi; Meisen fressen die Raupen.' : m.userData.kind === 'pfau' ? 'Ein Tagpfauenauge. Seine Raupen leben an Brennnesseln, die Falter trinken Nektar.' : 'Ein Zitronenfalter, einer der ersten Schmetterlinge im Jahr.')]); });
   LADY.forEach((m) => { if (m.visible) o.push([m, 0.0, 0.05, () => 'Ein Marienkäfer. Er und seine Larven fressen Blattläuse, Dutzende am Tag.']); });
@@ -14487,8 +15048,17 @@ const drawSaru = (g, p, f) => {
     fL(g, C.dunkel, 5, [[30, 52], [22, 46]]); fE(g, 60, 55, 33, 17, C.fell); fE(g, 60, 64, 24, 7, C.hell); kopf(97, 42);
   }
 };
+// Maus: klein, huscht dicht am Boden, knabbert aufrecht
+const drawMaus = (g, p, f) => {
+  const F = STYLE.topf, frisst = p === 'dig', y = frisst ? f * 2 : 0, l = p === 'walk' && f % 2 ? 4 : 0;
+  g.strokeStyle = F.altrosa; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(34, 84); g.quadraticCurveTo(14, 90 - l, 6, 74 + l); g.stroke();
+  [[46, -l], [82, l]].forEach(([x, o]) => fL(g, F.altrosa, 4, [[x, 84], [x + o + 4, 91]]));
+  fE(g, 58, 74, 27 + l, 16, F.bronze); fE(g, 60, 82, 20, 8, F.sand); fE(g, 88, 70 + y, 14, 11, F.bronze); fP(g, F.bronze, [[94, 62 + y], [110, 73 + y], [94, 80 + y]]);
+  fE(g, 80, 58 + y, 8, 8.5, F.bronze); fE(g, 81, 58.5 + y, 5, 5.6, F.altrosa); fE(g, 94, 68 + y, 2.2, 2.4, F.tinte); fE(g, 110, 73 + y, 2.2, 2, F.altrosa);
+  if (frisst) { fL(g, F.altrosa, 3, [[92, 82], [106, 80 + y]]); fE(g, 111, 80 + y, 5.5, 5, F.zinnober); }
+};
 // w, h: Bildgröße in m; v: Gang beim Kommen und Gehen; hupf: Sprunghöhe
-const WILDBILD = { cinghiale: { z: drawBoar, w: 1.15, h: 0.86, v: 0.9 }, kaninchen: { z: drawKaninchen, w: 0.5, h: 0.375, v: 1.15, hupf: 0.06 }, saru: { z: drawSaru, w: 0.86, h: 0.645, v: 1, trupp: [[-0.62, 0.3, 0.8], [0.5, 0.42, 0.62]] } }; // trupp: weitere Tiere [dx, dz, Größe]
+const WILDBILD = { cinghiale: { z: drawBoar, w: 1.15, h: 0.86, v: 0.9 }, kaninchen: { z: drawKaninchen, w: 0.5, h: 0.375, v: 1.15, hupf: 0.06 }, saru: { z: drawSaru, w: 0.86, h: 0.645, v: 1, trupp: [[-0.62, 0.3, 0.8], [0.5, 0.42, 0.62]] }, maus: { z: drawMaus, w: 0.24, h: 0.18, v: 1.5 } }; // trupp: weitere Tiere [dx, dz, Größe]
 const wildBild = () => WILDBILD[REG.wild && REG.wild.k] || WILDBILD.cinghiale;
 const BOAR = { m: mkFlat(wildBild().w, wildBild().h), x: 0, z: 0, st: 'off', path: [], walk: 0, t0: 0, key: '', v: null, tex: {} };
 BOAR.trupp = (wildBild().trupp || []).map(([x, z, g]) => ({ m: mkFlat(wildBild().w * g, wildBild().h * g), x, z })); const truppWeg = () => BOAR.trupp.forEach((q) => { q.m.visible = false; });
@@ -14526,13 +15096,13 @@ const animBoar = (t, dt) => {
 };
 // Zaun an den offenen Seiten, im Norden steht Haus oder Mauer. Wildschwein: Kastanienpfosten mit drei Drähten, der unterste dicht am Boden.
 // Kaninchen: niedriges, engmaschiges Drahtgeflecht. Makaken: hohe Pfosten mit fünf Stromlitzen und gelben Isolatoren.
-const ZAUNART = kat('ZAUNART', { cinghiale: { h: 0.95, d: [0.12, 0.42, 0.78] }, kaninchen: { h: 0.62, d: [0.05, 0.6], netz: true }, saru: { h: 1.35, d: [0.15, 0.4, 0.68, 0.98, 1.28], iso: true } });
+const ZAUNART = kat('ZAUNART', { cinghiale: { h: 0.95, d: [0.12, 0.42, 0.78] }, kaninchen: { h: 0.62, d: [0.05, 0.6], netz: true }, saru: { h: 1.35, d: [0.15, 0.4, 0.68, 0.98, 1.28], iso: true }, maus: { h: 0.3, d: [0.03, 0.28], netz: true } });
 const zaunNetz = (L, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(L, h), zaunNetzM), uv = m.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * L / 0.24, uv.getY(i) * h / 0.24); return m; };
 const zaunNetzM = new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.strokeStyle = STYLE.topf.schiefer; g.lineWidth = 3; for (let i = 0; i <= 64; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 64); g.moveTo(0, i); g.lineTo(64, i); g.stroke(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })(), transparent: true, side: THREE.DoubleSide, depthWrite: false });
 const zaunG = new THREE.Group(); scene.add(zaunG); let zaunK = '';
 const zaunTick = () => {
   const key = GARD.zaun ? [LAWN.w, LAWN.d, st.roots, t3Tiefe()].join() : ''; if (key === zaunK) return; zaunK = key; zaunG.children.slice().forEach((m) => { zaunG.remove(m); m.geometry.dispose(); }); if (!key || st.roots) return;
-  const tr = terrasse(), x0 = LAWN.x - LAWN.w / 2 - 0.12, x1 = LAWN.x + LAWN.w / 2 + 0.12, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2 + 0.12, Z = ZAUNART[REG.wild && REG.wild.k] || ZAUNART.cinghiale, H = Z.h, iso = lam(STYLE.topf.ocker), holz = lam(STYLE.topf.holz), draht = lam(STYLE.topf.schiefer);
+  const tr = terrasse(), x0 = LAWN.x - LAWN.w / 2 - 0.12, x1 = LAWN.x + LAWN.w / 2 + 0.12, z0 = LAWN.z - LAWN.d / 2, z1 = GEL.hof ? hofZ() - 0.14 : LAWN.z + LAWN.d / 2 + 0.12, Z = ZAUNART[REG.wild && REG.wild.k] || ZAUNART.cinghiale, H = Z.h, iso = lam(STYLE.topf.ocker), holz = lam(STYLE.topf.holz), draht = lam(STYLE.topf.schiefer);
   const strecke = (ax, az, bx, bz, y) => { const L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L / 1.6)), a = Math.atan2(bx - ax, bz - az);
     for (let i = 0; i <= n; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.034, H + 0.1, 6), holz); m.position.set(ax + (bx - ax) * i / n, y + H / 2 - 0.05, az + (bz - az) * i / n); m.castShadow = true; zaunG.add(m);
       if (Z.iso) Z.d.forEach((h) => { const q = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.035, 0.07), iso); q.position.set(m.position.x, y + h, m.position.z); zaunG.add(q); }); }
@@ -15836,7 +16406,7 @@ const healthCard = (d) => {
   h += '<div class="meter"><span>Schnecken</span><i><u style="width:' + Math.min(100, sp / 3.5 * 100) + '%;background:' + hCol(Math.min(0.9, sp / 4)) + '"></u></i><em>' + (sp > 2.4 ? 'viele' : sp > 1.2 ? 'einige' : 'wenige') + '</em></div>';
   if (blight.length) h += '<div class="note" style="margin:0"><strong>Krautfäule</strong> an ' + blight.length + ' Pflanzen (' + [...new Set(blight.map((c) => nmK(phaseOf(c, d) ? phaseOf(c, d).k : c.ch)))].join(', ') + '). Pilzsporen keimen bei nassen Blättern und 15–25 °C.' + ok('belegt') + '</div>';
   h += '<div class="note" style="margin:0">' + (st.hedgehog ? fauna('schnecke').a + ' ' + fauna('schnecke').n + ' wohnt ' + (hogHome() || { t: 'im Garten' }).t + ' und frisst nachts Schnecken.' + ok('plausibel') : GARD.pile ? 'Der Laubhaufen liegt bereit. Vielleicht zieht im Frühjahr ' + fauna('schnecke').a.toLowerCase() + ' ' + fauna('schnecke').n + ' ein.' : hogHedge() ? 'Unter der Wildhecke liegt genug Laub: Vielleicht überwintert dort bald ' + fauna('schnecke').a.toLowerCase() + ' ' + fauna('schnecke').n + '.' : 'Eine Wildhecke oder ein Laubhaufen in einer ruhigen Ecke lädt ' + fauna('schnecke').pl + ' ein, die Schnecken fressen.') + '</div>';
-  if (!GARD.pile) h += '<button class="btn ghost" data-act="pile">Laubhaufen anlegen</button>';
+  if (GIBT.igel && !GARD.pile) h += '<button class="btn ghost" data-act="pile">Laubhaufen anlegen</button>';
   return h + '</div>';
 };
 // Winterfest: was im Herbst für den Winter zu tun ist, abgehakt aus Garten und Eingriffen
@@ -15858,7 +16428,7 @@ const faunaCard = (d) => {
   let h = '<div class="water"><b>Tiere im Garten</b>';
   if (GIBT.katzen) h += '<div class="note" style="margin:0"><strong>Nachbarskatze</strong> · ' + (cv ? 'ist heute zu Besuch. ' : '') + (digs.length ? 'Hat dieses Jahr ' + digs.length + '-mal in offener Erde gescharrt' + (poo.length ? (poo.length > 1 ? ', ' + poo.length + ' Haufen liegen noch' : ', ein Haufen liegt noch') : '') + '. ' : '') + 'Frische Saat und abgeerntete Felder ohne Mulch sind ihr Katzenklo; Zweige zwischen den Reihen halten sie fern. Katzenkot gehört nicht ans Gemüse (Toxoplasmose).' + ok('plausibel') + '</div>';
   h += '<div class="note" style="margin:0"><strong>' + rolePl('laus') + '</strong> · ' + (titsOn() ? (d >= seas('brutVon') && d <= seas('brutBis') ? 'Ein Paar füttert gerade Junge im Nistkasten, auch mit Blattläusen und Raupen.' : 'Wohnen im Nistkasten, im Frühjahr brüten sie.') : GARD.nest ? 'Der Nistkasten hängt. ' + rolePl('laus') + mj(' suchen im März und April nach Höhlen, im nächsten Frühjahr ziehen sie ein.') : 'Ein Nistkasten am Baum lädt ' + rolePl('laus') + ' ein. Ihre Jungen fressen viele Raupen und Blattläuse.') + ok('plausibel') + '</div>';
-  if (REG.wild) { const v = (SIM.boar || []).filter((e) => e.d <= d).pop(); h += '<div class="note" style="margin:0"><strong>' + REG.wild.n + '</strong> · ' + (GARD.zaun ? wildArt().haelt : (v ? 'Zuletzt am ' + fmt(v.d) + ': ' + (v.ab ? 'Der Hund war schneller. ' : v.dig.length ? 'In ' + beetQ(v.dig[0].b) + ' ' + wildArt().war + '. ' : 'Nur vorbeigeschaut. ') : REG.wild.t + ' ') + wildArt().hilft) + ok('plausibel') + '</div>'; }
+  if (REG.wild) { const v = (SIM.boar || []).filter((e) => e.d <= d).pop(); h += '<div class="note" style="margin:0"><strong>' + REG.wild.n + '</strong> · ' + (GARD.zaun ? wildArt().haelt : (v ? 'Zuletzt am ' + fmt(v.d) + ': ' + (v.ab ? (wildArt().katze ? 'Die Katze war schneller. ' : 'Der Hund war schneller. ') : v.dig.length ? 'In ' + beetQ(v.dig[0].b) + ' ' + wildArt().war + '. ' : 'Nur vorbeigeschaut. ') : REG.wild.t + ' ') + wildArt().hilft) + ok('plausibel') + '</div>'; }
   h += '<div class="note" style="margin:0"><strong>Bienen und Hummeln</strong> · bestäuben Kürbis und Erdbeeren. Hummeln fliegen schon ab etwa 8 °C, Honigbienen ab gut 12 °C.' + ok('belegt') + '</div>';
   { const n = vbYear(st.year).length, gs = guestsOf(Math.floor(d)).map((k) => birdOf(k).n);
     h += '<div class="note" style="margin:0"><strong>Vögel</strong> · ' + n + ' von ' + REG.birds.length + ' Arten dieses Jahr im Vogelbuch, ' + vbPts(st.year) + ' Punkte. ' + (gs.length ? 'Heute zu Gast: ' + gs.join(', ') + '. ' : '')
@@ -15955,7 +16525,7 @@ const nTasks = (d) => {
   BEDS.forEach((b) => { const h = b.huelle && hTask(b, Math.floor(d)); if (h) out.push(Object.assign({ b: b.n }, h)); });
   out.push(...thTasks(Math.floor(d)));
   { const af = autumnFrost(); if (af - d >= 0 && af - d <= frostHorizon(d) && cells.some((c) => { const p = phaseOf(c, d); return p && p.frost === af && YLD[p.k]; })) out.push({ b: -1, t: 'Erster Frost um den ' + fmt(af) + ': Tomaten, Kürbis und Bohnen vorher ernten', n: true }); }
-  if (!GARD.pile && d >= seas('harkeVon') && d <= seas('laubhaufenBis')) out.push({ b: -1, t: 'Laub nicht wegräumen: Laubhaufen für den Igel anlegen', n: false });
+  if (GIBT.igel && !GARD.pile && d >= seas('harkeVon') && d <= seas('laubhaufenBis')) out.push({ b: -1, t: 'Laub nicht wegräumen: Laubhaufen für den Igel anlegen', n: false });
   // Winterfest: Regentonne vor dem Frost leeren, gerissene flicken, leere Beete abdecken
   { const frost = [0, 1, 2, 3, 4, 5, 6, 7].some((q) => d + q <= 366 && WX.tmin[d + q] <= -5);
     if (GIBT.speicher && d >= seas('tonneVon') && !actsOf('empty', 'tonne', st.year).length && SIM.cap[dd] >= TANK && SIM.tank[dd] > 0.3 * TANK) out.push({ b: -1, t: 'Regentonne vor dem ersten starken Frost leeren: voll friert sie auf und reißt', n: frost, act: 'empty' });
@@ -17201,7 +17771,7 @@ const chrEdit = (first) => {
     const box = $('#chrOptsBox'); if (!box) return;
     if (tab === 'hund') { box.innerHTML = petOpts(); petBind(box, opts); $('#chrHint').textContent = ''; return; }
     const rows = CHRTAB.find((x) => x[0] === tab)[2];
-    const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : k === 'over' ? chrOverNow() : CHRM[k] ? CHRM[k].alle() : CHR[k]);
+    const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : k === 'over' ? chrOverNow() : k === 'pattern' ? CHR.pattern.filter((v) => { const u = PUP_KAT.pattern.get(v).unlock; return !u || isFrei(u); }) : CHRM[k] ? CHRM[k].alle() : CHR[k]);
     box.innerHTML = rows.map(([k, kind, crop, ord]) => {
       const list = itemsOf(k);
       return '<div class="chrRow"><span>' + CHRL[k] + '</span><div class="chrOpts">' + (ord || list.map((v, i) => i)).map((i) => {
@@ -18866,6 +19436,7 @@ const ankerListe = () => {
     if (k === 'baum') GARD.trees.forEach((t) => add(k, t.id, OBST[t.art].baum || OBST[t.art].n, V(t.x, Math.max(1.2, ulOf(t.art, t.ul).stem + 0.2), t.z), max));
     if (k === 'pergola' && REG.pergola) { const g = REG.pergola, z = -0.2 - L.d / 2 + g.zN; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b], i) => add(k, i, 'Pergola', V(g.x + a * (g.w / 2 - 0.06), (g.y || 0) + g.h, z + b * (g.d / 2 - 0.06)), max)); }
     if (k === 'mauer' && (GEL.mauer || {}).N === 'hang') [-0.4, -0.2, 0, 0.2].forEach((f, i) => add(k, i, 'Mauer', V(f * L.w, (GEL.terrasse ? GEL.terrasse.y : 0) + 1.22, -0.2 - L.d / 2 + 0.08), max));
+    if (k === 'glas' && GEL.innen) { const x = L.w / 2, z0 = -0.2 - L.d / 2, z1 = GEL.hof ? hofZ() : -0.2 + L.d / 2; [-1, -0.4, 0.4, 1].forEach((a, i) => [z0, z1].forEach((z, j) => add(k, i * 2 + j, 'Glashaus', V(a * x, RAUMH, z), max))); } // an der Traufe
     if (k === 'pfosten') [[-1, 1], [0, 1], [1, 1], [1, 0], [-1, 0]].forEach(([a, b], i) => {
       const x = a * (L.w / 2 - 0.45), z = -0.2 + b * (L.d / 2 - 0.45), nah = (o, r) => Math.hypot(o.x - x, o.z - z) < r;
       if (nearShed(x, z, 0.3) || BEDS.some((q) => Math.abs(q.x - x) < q.w / 2 + 0.2 && Math.abs(q.z - z) < q.d / 2 + 0.2) || GARD.trees.some((t) => nah(t, 0.7)) || extraBlocked(x, z, 0.2)) return;
@@ -19154,7 +19725,7 @@ const shedPlaceStart = () => {
 };
 OBJRUN.shedMove = () => shedPlaceStart();
 OBJRUN.craftScare = () => { CMD.craft('scare'); toast('An der Werkbank entsteht eine Vogelscheuche: zwei Tage, unter dem Dachüberstand bei jedem Wetter.'); if (isCozy()) figDo(shedSpot(), 'kneel', sayV('craft_scare') || 'Ein Kreuz aus Latten, dann alte Kleider drüber.'); };
-OBJRUN.craftNest = () => { CMD.craft('nest'); toast('An der Werkbank entsteht ein Nistkasten für Meisen: zwei Tage. Fertig hängt er am Obstbaum.'); if (isCozy()) figDo(shedSpot(), 'kneel', sayV('craft_nest') || 'Flugloch 28 mm, dann passt keine Spatzenfamilie rein.'); };
+OBJRUN.craftNest = () => { CMD.craft('nest'); toast('An der Werkbank entsteht ein Nistkasten für ' + rolePl('laus') + ': zwei Tage. Fertig hängt er am Obstbaum.'); if (isCozy()) figDo(shedSpot(), 'kneel', sayV('craft_nest') || 'Flugloch 28 mm, dann passt keine Spatzenfamilie rein.'); };
 // ---------- Tutorial mit Freischalten (docs/archiv/roadmap-bis-v0.45.md, D4) ----------
 // Der einzige Einstieg (B4): „Garten übernehmen“ (bepflanzt, Mitte Mai) und „Selbst anlegen“ (leer, Ende März) sind zwei Startpunkte desselben Tutorials.
 // Stufe Gärtnern, neues Spiel: jeder Schritt erklärt kurz, schaltet eine Kennung frei (12b-kennung.js) und wartet,
@@ -19315,8 +19886,8 @@ const bauenItems = () => {
       GIBT.hecken && (GARD.hedges || []).length < 4 ? ['Hecke pflanzen', 'Windschutz, Lebensraum und Laub für den Igel', run(() => hedgeDialog())] : null,
       !GARD.pond ? ['Teich anlegen', 'Frösche, Libellen und kühles Mikroklima', run(() => pondDialog())] : null,
       !GARD.bath ? ['Wasserschale aufstellen', 'Tränke für Vögel und Insekten', run(() => bathPlaceStart())] : null,
-      !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => CMD.pile())] : null,
-      !GARD.nest ? ['Nistkasten aufhängen', 'Für Meisen gegen Raupen und Blattläuse', run(() => (GARD.ups && GARD.ups.bench && OBJRUN.craftNest && !GARD.build ? OBJRUN.craftNest() : CMD.nest()))] : null,
+      GIBT.igel && !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => CMD.pile())] : null,
+      !GARD.nest ? ['Nistkasten aufhängen', 'Für ' + rolePl('laus') + ' gegen Raupen und Blattläuse', run(() => (GARD.ups && GARD.ups.bench && OBJRUN.craftNest && !GARD.build ? OBJRUN.craftNest() : CMD.nest()))] : null,
       !GARD.feeder ? ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => CMD.feeder())] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => CMD.feed())] : null),
       !GARD.scare ? ['Vogelscheuche aufstellen', 'Schützt reife Erdbeeren vor Vögeln', run(() => (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) && OBJRUN.craftScare && !GARD.build ? OBJRUN.craftScare() : scarePlaceStart()))] : null
     ].filter(Boolean)],
@@ -20154,8 +20725,8 @@ const landDialog = () => {
 ACT.land = () => landDialog();
 OBJRUN.land = () => landDialog();
 // ---- Bild des Streifens: Dickicht, Stümpfe, rohe Erde, bereites Land. Zu sehen, sobald der erste Abschnitt begonnen hat, bis das Land dazugehört ----
-// Bewuchs des wilden Streifens (REG.erweiterung.bild): halm = Gras statt Büschen, tupf = Beeren oder Blüten darin
-const LANDBILD = kat('LANDBILD', { brombeeren: { tupf: TOPF.tinte }, macchia: { tupf: TOPF.ocker }, bambusgras: { halm: 1 } });
+// Bewuchs des wilden Streifens (REG.erweiterung.bild): halm = Gras statt Büschen, lava = bemooste Lavabrocken, tupf = Beeren oder Blüten darin
+const LANDBILD = kat('LANDBILD', { brombeeren: { tupf: TOPF.tinte }, macchia: { tupf: TOPF.ocker }, bambusgras: { halm: 1 }, lavafeld: { lava: 1 } });
 const landG = new THREE.Group(); scene.add(landG); let landK = '';
 const landTick = () => {
   const E = landDef(), n = landStand(), da = E && !landFertig() && !st.roots && (n > 0 || (GARD.build && GARD.build.k === 'land')), key = da ? [n, GARD.lawn.w, GARD.lawn.d, REGK].join('|') : '';
@@ -20165,7 +20736,8 @@ const landTick = () => {
   T.kasten(w, y + 0.14, d, n < 2 ? F.oliv : F.lehm, cx, (y - 0.14) / 2 - 0.004, cz);
   const wo = () => [cx + (r() - 0.5) * (w - 0.7), cz + (r() - 0.5) * (d - 0.7)], viel = Math.round(w * d / 48 * 70);
   if (n === 0) for (let i = 0; i < viel; i++) { const [x, z] = wo(), h = 0.3 + r() * 0.45, c = [F.waldgruen, F.blattgruen, F.oliv][i % 3];
-    if (B.halm) for (let k = 0; k < 3; k++) T.geo(new THREE.ConeGeometry(0.05, h * 1.5, 4), c, x + (r() - 0.5) * 0.3, y + h * 0.7, z + (r() - 0.5) * 0.3, (r() - 0.5) * 0.4, r() * 3, (r() - 0.5) * 0.4);
+    if (B.lava) { T.geo(new THREE.DodecahedronGeometry(h * 0.5, 0), [F.kohle, F.schiefer, F.kohle][i % 3], x, y + h * 0.18, z, r() * 3, r() * 3, 0); if (i % 2) { const g = new THREE.IcosahedronGeometry(h * 0.42, 0); g.scale(1.2, 0.4, 1.1); T.geo(g, i % 3 ? F.oliv : F.maigruen, x, y + h * 0.52, z, 0, r() * 3, 0); } }
+    else if (B.halm) for (let k = 0; k < 3; k++) T.geo(new THREE.ConeGeometry(0.05, h * 1.5, 4), c, x + (r() - 0.5) * 0.3, y + h * 0.7, z + (r() - 0.5) * 0.3, (r() - 0.5) * 0.4, r() * 3, (r() - 0.5) * 0.4);
     else { const g = new THREE.IcosahedronGeometry(h * 0.62, 0); g.scale(1.25, 0.8, 1); T.geo(g, c, x, y + h * 0.4, z, r(), r() * 3, 0); if (i % 4 === 0) T.geo(new THREE.IcosahedronGeometry(0.06, 0), B.tupf || F.ocker, x + 0.12, y + h * 0.85, z + 0.12, 0, 0, 0); } }
   if (n === 1) for (let i = 0; i < viel * 0.6; i++) { const [x, z] = wo(), h = 0.06 + r() * 0.12; T.geo(new THREE.CylinderGeometry(0.03, 0.06, h, 6), i % 3 ? F.holz : F.schiefer, x, y + h / 2, z, (r() - 0.5) * 0.3, 0, (r() - 0.5) * 0.3); }
   if (n <= 2 && n > 0) for (let i = 0; i < 3; i++) { const [x, z] = wo(); for (let k = 0; k < 9; k++) T.geo(new THREE.DodecahedronGeometry(0.1 + r() * 0.09, 0), !hang ? (n === 1 ? F.waldgruen : F.holz) : F.sand, x + (r() - 0.5) * 0.7, y + 0.08 + (k > 5 ? 0.16 : 0), z + (r() - 0.5) * 0.6, r(), r(), r()); } // Haufen: Schnittgut, Wurzeln, Steine
@@ -20225,7 +20797,7 @@ const rankDialog = (b) => {
 ACT.rank = () => rankDialog(cells[st.sel].b);
 // ---------- Haltbar machen: Vorrat für den Winter (28f-haltbar.js) ----------
 const HALTTXT = {
-  trocken: { knopf: 'Trocknen', auf: () => 'zum Trocknen ' + (REG.haltbar.ort === 'sonne' ? 'in die Sonne gelegt' : 'aufgehängt'), jetzt: 'trocknet jetzt.', fertig: 'Fertig getrocknet: ', dauer: (n) => 'etwa ' + n + ' gute Tage', stand: ['noch frisch', 'schrumpelt schon', 'fast fertig'] },
+  trocken: { knopf: 'Trocknen', auf: () => 'zum Trocknen ' + (REG.haltbar.ort === 'sonne' ? 'in die Sonne gelegt' : REG.haltbar.ort === 'glas' ? 'über das Heizrohr gehängt' : 'aufgehängt'), jetzt: 'trocknet jetzt.', fertig: 'Fertig getrocknet: ', dauer: (n) => 'etwa ' + n + ' gute Tage', stand: ['noch frisch', 'schrumpelt schon', 'fast fertig'] },
   gaer: { knopf: 'Ansetzen', auf: () => 'im Steintopf angesetzt', jetzt: 'gärt jetzt im Steintopf.', fertig: 'Fertig vergoren: ', dauer: (n) => 'etwa ' + n + ' Tage', stand: ['blubbert kräftig', 'gärt ruhig weiter', 'fast fertig'] },
   glas: { knopf: 'Einkochen', auf: () => 'eingekocht', jetzt: 'kühlt jetzt ab.', fertig: 'Eingekocht: ', dauer: () => 'bis morgen abgekühlt', stand: ['kühlt ab', 'kühlt ab', 'kühlt ab'] },
   erde: { knopf: 'Eingraben', auf: () => 'in die heiße Erde gestellt', jetzt: 'backt jetzt einen Tag lang in der heißen Erde.', fertig: 'Aus der heißen Erde: ', dauer: () => 'backt einen Tag', stand: ['backt langsam', 'backt langsam', 'fast fertig'] }
@@ -20290,7 +20862,7 @@ const haltTickBild = () => {
       [-1, 1].forEach((a) => T.stab([x + a * 0.36, y(-0.26), z - 0.26], [x + a * 0.36, y(0.26), z + 0.26], 0.022, holz)); for (let i = 0; i < 9; i++) { const q = -0.25 + i * 0.0625; T.stab([x - 0.38, y(q), z + q], [x + 0.38, y(q), z + q], 0.009, STYLE.topf.stroh); }
       for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const q = -0.2 + j * 0.13, px = x - 0.3 + i * 0.12; if (s.form === 'bund') { if (j % 2 === 0) T.kasten(0.05 * g, 0.03, 0.2, c, px, y(q) + 0.03, z + q + 0.06); } else T.rund(0.045 * g, 0.05 * g, 0.022, 7, c, px, y(q) + 0.02, z + q); }
     } else for (let i = 0; i < 5; i++) { // Schnüre mit Früchten oder Streifen
-      const x = S.w * 0.05 + n * 1.0 + i * 0.17, z = S.d / 2 + (amHaus() ? -0.2 : 0.12), y0 = S.h - 0.1, l = 0.95; T.stab([x, y0, z], [x, y0 - l, z], 0.005, STYLE.topf.stroh);
+      const x = S.w * 0.05 + n * 1.0 + i * 0.17, z = S.d / 2 + (amHaus() ? -0.2 : 0.12), glas = REG.haltbar.ort === 'glas', y0 = glas ? 1.75 : S.h - 0.1, l = 0.95; if (glas && !i) { const xa = x - 0.12, xe = x + 0.8; [xa, xe].forEach((a) => T.stab([a, 0, z], [a, y0 + 0.02, z], 0.018, STYLE.topf.schiefer)); T.stab([xa, y0, z], [xe, y0, z], 0.014, STYLE.topf.schiefer); } T.stab([x, y0, z], [x, y0 - l, z], 0.005, STYLE.topf.stroh);
       for (let j = 0; j < (s.form === 'streifen' ? 8 : 6); j++) { const y = y0 - 0.12 - j * (s.form === 'streifen' ? 0.105 : 0.15); if (s.form === 'ring') T.geo(new THREE.TorusGeometry(0.045 * g, 0.018, 5, 9), c, x, y, z, 0, (j % 2 ? 0.5 : -0.4), 0); else if (s.form === 'streifen') T.kasten(0.085 * g, 0.07, 0.03, c, x, y, z); else if (s.form === 'bund') T.kasten(0.1 * g, 0.11, 0.05, c, x, y, z); else T.geo(new THREE.IcosahedronGeometry(0.052 * g, 1), c, x, y, z); }
     }
   }
@@ -20577,7 +21149,7 @@ const nutzTun = (t) => { if (t.act === 'nrunde') { nutzRundeZeigen(); return; } 
 // ---- Platz wählen (84c-platz.js): Das Gehege liegt schon als Vorschlag da, ziehen verschiebt es, die Griffe an den Ecken ändern die Größe ----
 const nutzFrei = (k, x, z, b, t, self) => {
   const hw = b / 2, hd = t / 2, baum = (q) => NUTZ[k].baumOk && q[0] === 'c' && GARD.trees.some((w) => w.x === q[1] && w.z === q[2]), bl = blockers().filter((q) => !(self && q[0] === 'r' && Math.abs(q[1] - self.x) < 1e-6 && Math.abs(q[2] - self.z) < 1e-6) && !baum(q));
-  for (let i = 0; i <= 6; i++) for (let j = 0; j <= 6; j++) { const px = x - hw + b * i / 6, pz = z - hd + t * j / 6; if (!inLawn(px, pz, 0.08) || !nurUnten(px, pz, 0.12) || onPath(px, pz)) return false; }
+  for (let i = 0; i <= 6; i++) for (let j = 0; j <= 6; j++) { const px = x - hw + b * i / 6, pz = z - hd + t * j / 6; if (!inLawn(px, pz, 0.08) || (GEL.hof && z - hd < hofZ() + 0.12) || !nurUnten(px, pz, 0.12) || onPath(px, pz)) return false; }
   if (bl.some(([q, bx, bz, a, c]) => (q === 'r' ? Math.abs(x - bx) < hw + a + 0.08 && Math.abs(z - bz) < hd + c + 0.08 : Math.hypot(Math.max(0, Math.abs(x - bx) - hw), Math.max(0, Math.abs(z - bz) - hd)) < a + 0.1))) return false;
   return !NUTZ[k].platzOk || NUTZ[k].platzOk(x, z, b, t);
 };
@@ -21362,7 +21934,7 @@ const GOALS = (typeof REG !== 'undefined' && Array.isArray(REG.goals) && REG.goa
 // für alle Regionen: Ziele, die erst in späteren Jahren reifen (geprüft beim Jahreswechsel und bei der Ernte)
 GOALS.push(['bunt', 'Bunter Korb', 'Zehn verschiedene Sorten Ernte in einem Jahr gesammelt', 'garten'], ['besser', 'Besser als letztes Jahr', 'In einem Jahr mehr geerntet als im Jahr davor', 'garten'], ['jahr4', 'Alter Hase', 'Drei ganze Gartenjahre abgeschlossen', 'garten']);
 // Ziele, für die in dieser Region etwas fehlt, gibt es nicht (28a-gibt.js); dieselbe Tabelle prüft die Pakete (check-regions.js)
-const ZIELBRAUCHT = { tonne: 'speicher', tonne2: 'speicher', katze: 'katzen', baum: 'baeume', schnitt: 'baeume', duenn: 'baeume', obst1: 'baeume', veredelt: 'baeume', familie: 'baeume', mauerbiene: 'baeume', hecke: 'hecken' };
+const ZIELBRAUCHT = { tonne: 'speicher', tonne2: 'speicher', katze: 'katzen', baum: 'baeume', schnitt: 'baeume', duenn: 'baeume', obst1: 'baeume', veredelt: 'baeume', familie: 'baeume', mauerbiene: 'baeume', hecke: 'hecken', igel0: 'igel', igel: 'igel', winterfest: 'igel' };
 for (let i = GOALS.length - 1; i >= 0; i--) { const g = ZIELBRAUCHT[GOALS[i][0]]; if (g && !GIBT[g]) GOALS.splice(i, 1); }
 const goal = (id) => { if (st.goals[id]) return; const g = GOALS.find((x) => x[0] === id); if (!g) return; st.goals[id] = [st.year, Math.floor(st.day)]; toast('Ziel erreicht: ' + g[1] + (Object.keys(HATGOAL).some((h) => HATGOAL[h] === id) ? ' · neuer Hut für die Figur' : '')); save(); };
 // Samentüten: jede Kultur, deren Ernte einmal begonnen hat
@@ -21444,7 +22016,7 @@ const newYear = (quiet) => {
   treesNewYear(); ukJahr(); formJahr(y);
   if (SIM.cap[366] < TANK) GARD.crack = GARD.crack || y; else delete GARD.crack; // gerissene Tonne bleibt gerissen, bis sie geflickt ist
   if (GIBT.kompost) st.heap0 = [y + 1, Math.round(SIM.heap.raw[366]), Math.round(SIM.heap.mat[366]), +SIM.heap.braun[366].toFixed(2), +SIM.heap.feucht[366].toFixed(2)];
-  if (hogHome()) st.hedgehog = true;
+  if (GIBT.igel && hogHome()) st.hedgehog = true;
   st.pick = st.pick.filter((p) => p.y >= y - 1);
   nutzAlle().forEach((o) => { if (nutzC[o.k]) Object.assign(o, nutzC[o.k]); }); // 28n-nutztiere.js: Stand der Tiere zum Jahreswechsel
   ACTS = ACTS.filter((e) => !(NUTZACT.includes(e.t) && e.t !== 'nfrei' && e.t !== 'nputz' && (e.y || Y0) < y)); // alte Stallrunden braucht keiner mehr, die Summen stehen in st.yrs

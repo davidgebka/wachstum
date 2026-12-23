@@ -12,6 +12,7 @@ const haltZeit = (s, d) => (s.von <= s.bis ? d >= s.von && d <= s.bis : d >= s.v
 const haltTag = (s, rain, tmax) => {
   if (s.art === 'glas' || s.art === 'erde') return 1; if (s.art === 'gaer') return tmax < 8 ? 0.5 : 1; // im kalten Schuppen gärt es langsamer
   if (REG.haltbar.ort === 'sonne') return rain >= 1 ? -0.7 : Math.max(0.1, Math.min(1.1, (tmax - 10) / 15)) * (rain > 0.2 ? 0.4 : 1);
+  if (REG.haltbar.ort === 'glas') return 1; // drinnen am Heizrohr
   return (rain >= 5 ? 0.3 : rain >= 1 ? 0.6 : 1) * (s.kalt && tmax > 18 ? 0.3 : 1);
 };
 const sanHalt = (s) => {

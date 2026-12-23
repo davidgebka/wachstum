@@ -12,7 +12,7 @@ const CHR = {
   topArt: ['tee', 'hemd', 'pulli', 'jacke', 'ohne', 'badeanzug'],
   over: PUP_KAT.over.list(), overC: kleidFarben('top', CHRC.top), // zweite Schicht über dem Oberteil
   face: PUP_KAT.face.list(),
-  pattern: ['uni', 'streifen', 'karo'],
+  pattern: PUP_KAT.pattern.list(),
   pants: ['hose', 'latz', 'shorts', 'rock', 'bade'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
   boots: kleidFarben('boots', CHRC.boots),
   bootArt: ['stiefel', 'sandale', 'gummi'],

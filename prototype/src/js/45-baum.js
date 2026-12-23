@@ -298,6 +298,7 @@ const treeProject = (t, years, care) => {
 const treesNewYear = () => { treesRun(true); GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (r) t.s = JSON.parse(JSON.stringify(r.end)); }); tKey = ''; };
 // Vorschläge für den Schnitt, nach Dringlichkeit; jede Zeile: [Art, Gruppe, Grund]
 const pruneSuggest = (t, d) => {
+  if (OBST[t.art].staude) return [];
   const G = groupsAt(t, d), ul = ulOf(t.art, t.ul), out = [], wsT = Math.round(G.reduce((a, g) => a + g.ws, 0));
   if (G[4] && G[4].L > 0.3) out.push(['comp', 4, 'Ein steiler Trieb macht der Mitte Konkurrenz: die Krone wird dicht und hoch']);
   if (wsT >= 1) out.push(['ws', -1, wsT + ' Wasserschoss' + (wsT > 1 ? 'e' : '') + ' im Baum']);
@@ -314,6 +315,7 @@ const pruneSuggest = (t, d) => {
 };
 // Schnittzeit je Art und Jahreszeit
 const cutOk = (t, k, d) => {
+  if (OBST[t.art].staude) return OBST[t.art].staude;
   const r = TSIM[t.id], bb = r ? r.bb : 90, sp = OBST[t.art], hEnd = r ? Math.max(...r.grp.map((q) => q.hw[1])) : 210;
   if (k === 'bind') return d >= seas('bindenVon') && d <= seas('bindenBis') ? '' : mj('Binden geht von April bis August, wenn die Äste biegsam sind');
   if (sp.cut === 'ernte') return d >= hEnd - 5 && d <= hEnd + 45 ? '' : (k === 'ws' && d >= seas('sauerSchnittVon') && d <= seas('baumSommerBis') ? '' : 'Sauerkirschen schneidet man direkt nach der Ernte: dann heilen die Wunden schnell, Monilia und Bleiglanz haben es schwer');

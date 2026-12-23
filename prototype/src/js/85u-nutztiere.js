@@ -67,7 +67,7 @@ const nutzTun = (t) => { if (t.act === 'nrunde') { nutzRundeZeigen(); return; } 
 // ---- Platz wählen (84c-platz.js): Das Gehege liegt schon als Vorschlag da, ziehen verschiebt es, die Griffe an den Ecken ändern die Größe ----
 const nutzFrei = (k, x, z, b, t, self) => {
   const hw = b / 2, hd = t / 2, baum = (q) => NUTZ[k].baumOk && q[0] === 'c' && GARD.trees.some((w) => w.x === q[1] && w.z === q[2]), bl = blockers().filter((q) => !(self && q[0] === 'r' && Math.abs(q[1] - self.x) < 1e-6 && Math.abs(q[2] - self.z) < 1e-6) && !baum(q));
-  for (let i = 0; i <= 6; i++) for (let j = 0; j <= 6; j++) { const px = x - hw + b * i / 6, pz = z - hd + t * j / 6; if (!inLawn(px, pz, 0.08) || !nurUnten(px, pz, 0.12) || onPath(px, pz)) return false; }
+  for (let i = 0; i <= 6; i++) for (let j = 0; j <= 6; j++) { const px = x - hw + b * i / 6, pz = z - hd + t * j / 6; if (!inLawn(px, pz, 0.08) || (GEL.hof && z - hd < hofZ() + 0.12) || !nurUnten(px, pz, 0.12) || onPath(px, pz)) return false; }
   if (bl.some(([q, bx, bz, a, c]) => (q === 'r' ? Math.abs(x - bx) < hw + a + 0.08 && Math.abs(z - bz) < hd + c + 0.08 : Math.hypot(Math.max(0, Math.abs(x - bx) - hw), Math.max(0, Math.abs(z - bz) - hd)) < a + 0.1))) return false;
   return !NUTZ[k].platzOk || NUTZ[k].platzOk(x, z, b, t);
 };

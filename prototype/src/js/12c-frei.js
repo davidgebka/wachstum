@@ -10,7 +10,7 @@ const unlockReg = (id, def) => {
 // Kleidung & Deko-Sonderstücke (offen erweiterbar durch Regionen über unlockReg)
 // Stücke mit Heimat: dort von Anfang an frei (REG.frei im Paket), überall sonst ab dem zweiten Jahr
 const heimatReg = (id, cat, label) => { unlockReg(id, { cat, label, defaultFree: false, year: 2, heimat: true }); Object.defineProperty(UNLOCKS[id], 'hint', { get: () => { const R = Object.values(REGIONS).find((r) => r.frei && r.frei.was.includes(id)); return (R ? R.frei.n + ' oder ' : 'ab ') + 'Jahr 2'; } }); };
-[['hat:sugegasa', 'Sugegasa (Reishut)'], ['over:walk', 'Walkjacke'], ['over:leinen', 'Leinenhemd'], ['over:hanten', 'Hanten (Steppjacke)']].forEach(([id, n]) => heimatReg(id, 'kleid', n));
+[['hat:sugegasa', 'Sugegasa (Reishut)'], ['over:walk', 'Walkjacke'], ['over:leinen', 'Leinenhemd'], ['over:hanten', 'Hanten (Steppjacke)'], ['pattern:passe', 'Lopapeysa (Rundpasse)']].forEach(([id, n]) => heimatReg(id, 'kleid', n));
 heimatReg('pet:schildkroete', 'tier', 'Landschildkröte');
 unlockReg('deko:dusche', { cat: 'deko', label: 'Außendusche', hint: 'Ab Jahr 2 oder nach „Zehn Kilo“', defaultFree: false, year: 2, goal: 'kg10' });
 unlockReg('deko:metalltisch', { cat: 'deko', label: 'Metalltisch', hint: 'Nach der ersten Ernte', defaultFree: false, goal: 'ernte1' });

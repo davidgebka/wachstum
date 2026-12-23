@@ -302,10 +302,10 @@ const showFlat = (m, x, y, z, tex) => {
   m.position.set(x, y, z); m.rotation.set(0, Math.atan2(cd.x, cd.z), 0); m.scale.set((m.userData.face || 1) * m.userData.w, m.userData.h * k, 1); m.visible = true;
 };
 let fSeed = 7; const frnd = () => { fSeed = (fSeed * 16807) % 2147483647; return fSeed / 2147483647; };
-const freeSpot = (avoid, minD, near) => {
+const freeSpot = (avoid, minD, near, geht) => {
   buildGrid(); let best = null;
   for (let q = 0; q < 40; q++) {
-    const i = Math.floor(frnd() * GRID.free.length); if (!GRID.free[i]) continue; const [x, z] = gPos(i);
+    const i = Math.floor(frnd() * GRID.free.length); if (!GRID.free[i]) continue; const [x, z] = gPos(i); if (geht && !geht(x, z)) continue;
     if (near && Math.hypot(x - near[0], z - near[1]) > near[2]) continue;
     if ((avoid || []).every(([ax, az]) => Math.hypot(x - ax, z - az) > (minD || 0))) { best = [x, z]; break; }
   }
@@ -435,6 +435,7 @@ const perchPick = (B) => {
 };
 const perchGo = (B, t, wait) => { const q = perchFor(B); flyTo(B, t, q[0], q[1], q[2], (tt) => { B.st = 'perch'; B.at = q[3]; B.next = tt + wait(); }); };
 const perches = () => {
+  if (GEL.hof) { const z = hofZ(), T = topfOrt(), w = GARD.lawn.w; return [-0.4, -0.15, 0.12, 0.36].map((f) => [LAWN.x + f * w, RAUMH + 0.04, z]).concat(T ? [[T.x + T.r * 0.9, 0.56, T.z + 0.1], [T.x - T.r * 0.8, 0.56, T.z + 0.3]] : []); } // unter Glas bleiben die Vögel draußen: Dachkante und Topfrand
   const TM = tankMass(), kh = GIBT.kompost ? KOMPART[kompArtK()].h : 0;
   const o = [[BARREL.x + (TM.offen ? TM.hw - 0.06 : 0.12), TM.h + 0.01, BARREL.z], [shedW(0, 0.15)[0], SHED.top, shedW(0, 0.15)[1]], [GARD.heap.x - 0.36, kh, GARD.heap.z - 0.4], [GARD.heap.x + 0.36, kh, GARD.heap.z - 0.4]].filter((p, i) => (i ? i < 2 || GIBT.kompost : GIBT.speicher));
   BEDS.forEach((b) => o.push([b.x + b.w * 0.3, b.h + 0.02, b.z + b.d / 2 + 0.035], [b.x - b.w * 0.35, b.h + 0.02, b.z - b.d / 2 - 0.035]));
@@ -455,9 +456,9 @@ const flyTo = (B, t, x, y, z, then) => {
   for (const [h, s] of FLYWEG) { F.h = h; F.s = s; const n = flyHits(F); if (n < best[0]) best = [n, h, s]; if (!n) break; }
   [, F.h, F.s] = best; F.dur = Math.max(500, (Math.hypot(x - B.x, y - B.y, z - B.z) + F.h - 0.4 + Math.abs(F.s) * 0.6) / 1.9 * 1000); B.fl = F; B.st = 'fly';
 };
-const landSpot = (B, near) => { const s = freeSpot(threats().map(([x, z]) => [x, z]), B.k === 'rotk' ? 0.3 : 1.1, near); return s; };
+const landSpot = (B, near) => { const s = freeSpot(threats().map(([x, z]) => [x, z]), B.k === 'rotk' ? 0.3 : 1.1, near, GEL.innen ? (x, z) => !drinnen(x, z) : null); return s; };
 const birdActive = (B, d, dd) => {
-  if (st.roots || eveOn) return false; // abends schlafen die Vögel
+  if (st.roots || eveOn || (GEL.innen && !GEL.hof)) return false; // abends schlafen die Vögel
   if (B.guest != null) {
     const k = guestsOf(d)[B.guest]; if (!k) return false;
     if (k !== B.k) { B.k = k; B.m.userData.w = BIRD[k].w; B.m.userData.h = BIRD[k].w * 40 / 48; B.st = 'off'; B.fl = null; B.hop = null; }
@@ -650,7 +651,7 @@ const tapList = () => {
   BIRDS.forEach((B) => { if (B.m.visible) o.push([B.m, 0.06, Math.max(0.12, BIRD[B.k].w * 0.6), () => sawBird(B.k, birdLine(B))]); });
   SWAL.forEach((S) => { if (S.m.visible) o.push([S.m, 0.05, 0.14, () => sawBird(S.k, S.k !== 'rauchschw' ? birdOf(S.k).t : swalLow(dd) ? 'Schwalben fliegen tief: Morgen regnet es. Die Insekten, die sie jagen, fliegen vor Regen niedrig.' : 'Schwalben jagen hoch oben Mücken. Das Wetter bleibt schön.')]); });
   if (feeder.visible) o.push([feeder, 0.05, 0.25, () => feederTap(d)]);
-  HUM.forEach((m) => { if (m.visible) o.push([m, 0.03, 0.06, () => 'Eine Hummel. Sie fliegt schon ab etwa 8 °C und bestäubt Kürbis, Tomaten und Erdbeeren.']); });
+  HUM.forEach((m) => { if (m.visible) o.push([m, 0.03, 0.06, () => (REG.fauna && REG.fauna.bestaeuber ? REG.fauna.bestaeuber.t : 'Eine Hummel. Sie fliegt schon ab etwa 8 °C und bestäubt Kürbis, Tomaten und Erdbeeren.')]); });
   BEES.forEach((m) => { if (m.visible) o.push([m, 0.0, 0.06, () => 'Eine Honigbiene. Sie fliegt ab gut 12 °C und bestäubt, was blüht.']); });
   BFL.forEach((m) => { if (m.visible) o.push([m, 0.04, 0.08, () => (m.userData.kind === 'kohl' ? 'Ein Kohlweißling. Er legt seine Eier an Kohl und Kohlrabi; Meisen fressen die Raupen.' : m.userData.kind === 'pfau' ? 'Ein Tagpfauenauge. Seine Raupen leben an Brennnesseln, die Falter trinken Nektar.' : 'Ein Zitronenfalter, einer der ersten Schmetterlinge im Jahr.')]); });
   LADY.forEach((m) => { if (m.visible) o.push([m, 0.0, 0.05, () => 'Ein Marienkäfer. Er und seine Larven fressen Blattläuse, Dutzende am Tag.']); });

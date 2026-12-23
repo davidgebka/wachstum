@@ -179,6 +179,27 @@ const yuzu0 = () => ({
     { az: 140, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'kitou', bud: 0 }
   ] }
 });
+// Island: Bananenstaude (Zwerg-Cavendish) und eine junge Feige im Glashaus
+const banane0 = () => ({
+  id: 'O1', art: 'banane', v: 'cavendish', ul: 'kindel', x: 5.5, z: -4.2, py: 2027,
+  s: { age: 3, stim: 0, inoc: 0, pop: 0.1, mon: 0, G: [
+    { az: 0, a: 8, L: 0.7, d: 0.7, ws: 0, fw: 2, v: 'cavendish', bud: 1.0 },
+    { az: 70, a: 42, L: 0.55, d: 0.7, ws: 0, fw: 2, v: 'cavendish', bud: 1.0 },
+    { az: 195, a: 44, L: 0.55, d: 0.7, ws: 0, fw: 2, v: 'cavendish', bud: 1.0 },
+    { az: 300, a: 40, L: 0.55, d: 0.7, ws: 0, fw: 2, v: 'cavendish', bud: 1.0 },
+    { az: 150, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'cavendish', bud: 0 }
+  ] }
+});
+const feigeis0 = () => ({
+  id: 'O2', art: 'feige', v: 'dottato', ul: 'wurzel', x: 5.6, z: 0.6, py: 2025,
+  s: { age: 5, stim: 0, inoc: 0, pop: 0.1, mon: 0, G: [
+    { az: 0, a: 10, L: 0.9, d: 0.75, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
+    { az: 60, a: 44, L: 0.6, d: 0.75, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
+    { az: 190, a: 42, L: 0.65, d: 0.75, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
+    { az: 300, a: 40, L: 0.6, d: 0.75, ws: 0, fw: 3, v: 'dottato', bud: 1.0 },
+    { az: 150, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'dottato', bud: 0 }
+  ] }
+});
 // geladene Bäume prüfen: bekannte Art, Sorte und Unterlage, Zahlen begrenzt, höchstens 6 Bäume
 const sanTrees = (g) => {
   if (!Array.isArray(g.trees)) g.trees = g.tree ? (g.tree.on === false ? [] : [Object.assign(tree0(), { x: g.tree.x, z: g.tree.z })]) : [tree0()];

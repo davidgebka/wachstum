@@ -72,7 +72,10 @@ const WILDART = kat('WILDART', {
     warn: 'Kaninchenspuren am Rand: Zaun bauen, bevor es an Salat und Möhren geht', war: 'gefressen', why: 'vom Kaninchen angefressen' },
   saru: { zeit: [[160, 215, 0.5], [235, 275, 0.5], [294, 332, 0.8]], mag: ['d', 'y', 'P', 'Q', 'C', 'B', 'T', 'U', 'e', 'I'], s: 0.5, nb: 0.2, n: 2, obst: 0.25,
     zaun: 'Elektrozaun', steht: 'Der Zaun steht unter Strom. Makaken kommen nicht mehr in den Garten.', haelt: 'Der Zaun steht: Makaken kommen nicht an Obst und Gemüse.', hilft: 'Über einen gewöhnlichen Zaun klettern sie. Strom hält sie ab, ein Netz schützt den einzelnen Obstbaum, ein Hund verscheucht sie in gut der Hälfte der Fälle.',
-    warn: 'Makaken in der Nähe: Netz über reifes Obst oder Elektrozaun bauen', war: 'Gemüse geholt', why: 'von Makaken herausgerissen' }
+    warn: 'Makaken in der Nähe: Netz über reifes Obst oder Elektrozaun bauen', war: 'Gemüse geholt', why: 'von Makaken herausgerissen' },
+  maus: { zeit: [[1, 60, 0.6], [100, 150, 0.35], [255, 300, 0.7], [305, 360, 0.7]], mag: ['R', 'H', 'S', 'F', 'C', 'V', 'ó', 'l', 'P'], s: 0.3, nb: 0.12, n: 2, beet: true, katze: true,
+    zaun: 'Mausgitter', steht: 'Das Gitter am Sockel ist dicht. Mäuse kommen nicht mehr ins Glashaus.', haelt: 'Das Gitter am Sockel hält: Mäuse kommen nicht ins Glashaus.', hilft: 'Ein feines Gitter rund um den Sockel hält sie sicher ab. Eine eigene Katze vertreibt sie in gut der Hälfte der Nächte, für ein einzelnes Beet reicht der Beetzaun.',
+    warn: 'Mäusekot am Sockel: Gitter anbringen, bevor es an Erdbeeren und Rüben geht', war: 'angenagt', why: 'von einer Maus angenagt' }
 });
 const wildArt = () => (REG.wild ? WILDART[REG.wild.k] || WILDART.cinghiale : null);
 // Kaninchen und Makaken kamen mit v0.47 dazu: Sie zählen erst ab dem Tag, an dem ein Garten sie kennenlernt, dazu ein paar Tage Ruhe (GARD.wildAb).
@@ -87,8 +90,9 @@ const boarDays = () => {
     WX._boar = wildArt().zeit.map(([a, b, p]) => ({ on: r() < p, d: a + Math.floor(r() * (b - a)), pick: r(), hund: r() })).filter((e) => e.on); }
   return ab ? WX._boar.filter((e) => st.year > ab.y || (st.year === ab.y && e.d >= ab.d + WILDRUHE)) : WX._boar;
 };
+const wildWache = () => (wildArt() && wildArt().katze ? (GARD.pets || []).some((p) => p.sp === 'katze') : dogOn()); // Mäuse vertreibt die eigene Katze, alle anderen der Hund
 // wer den Gast an diesem Tag abhält: 'zaun', 'hund' oder ''
-const wildHalt = (e) => { const z = GARD.zaun; return z && (z.y < st.year || (z.y === st.year && z.d <= e.d)) ? 'zaun' : dogOn() && e.hund < BOARHUND ? 'hund' : ''; };
+const wildHalt = (e) => { const z = GARD.zaun; return z && (z.y < st.year || (z.y === st.year && z.d <= e.d)) ? 'zaun' : wildWache() && e.hund < BOARHUND ? 'hund' : ''; };
 const boarVisits = () => { const A = wildArt(), sucht = (c, d) => { const p = phaseOf(c, d); return !!p && !hDicht(c.b, d) && !(A.beet && c.b.schutz) && (!A.mag || (A.mag.includes(p.k) && d >= p.a + (EMERGE[p.k] || 0))); }; return boarDays().map((e) => {
   const ab = wildHalt(e), cand = ab ? [] : cells.filter((c) => sucht(c, e.d)); if (!cand.length) return { d: e.d, ab, dig: [] };
   const c = cand[Math.floor(e.pick * cand.length)], neb = c.nb.filter(([o, w]) => w < 1.2 && sucht(o, e.d)).slice(0, A.n).map(([o]) => o);

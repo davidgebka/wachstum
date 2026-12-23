@@ -132,6 +132,7 @@ const kroneBauen = (T, t, G, stem) => {
   // Astspitzen: Ort, Reichweite und wie dicht das Laub dort sitzt (Schnitt und Auslichten machen es schmaler)
   const A = G.map((g) => { if (g.L <= 0.03) return null; const d = gDir(g); return { d, L: g.L, a: Math.atan2(d.x, d.z), re: Math.hypot(d.x, d.z) * g.L, y: stem + d.y * g.L, sz: (0.16 + 0.2 * Math.min(1.6, g.d)) * Math.min(1, 0.45 + g.L / 1.4) }; }).filter(Boolean);
   if (!A.length) return;
+  if (F.art === 'blatt') { kroneMesh(T, blattKrone(F, stem, Math.max(...A.map((q) => q.L)) * 0.75 + 0.45, rnd), 0, 0, 14, rnd); return; }
   if (F.art === 'polster') { A.forEach((q, i) => F.orte.forEach(([f, k], j) => { if (j && q.L < 0.5) return; const r = q.sz * k * 1.12, cy = stem + q.d.y * q.L * f, K = kroneKoerper(F, () => r, cy - r * F.flach, cy + r * F.flach, rnd, 9); kroneMesh(T, K, q.d.x * q.L * f, q.d.z * q.L * f, j ? 12 : 22, rnd); })); return; }
   const mitte = Math.max(...A.map((q) => q.re + q.sz)), breit = (a) => { let r = mitte * 0.5; A.forEach((q) => { r = Math.max(r, q.re * Math.pow(Math.max(0, Math.cos(a - q.a)), 0.6) + q.sz * 0.95); }); return r * (F.breit || 1); };
   let yt = Math.max(...A.map((q) => q.y + q.sz * 0.85)), yb = Math.min(...A.map((q) => q.y - q.sz * 0.75), stem + 0.45); yb = Math.max(yb, stem * 0.86); const h = yt - yb; yt += h * (F.hoch || 0); yb = Math.max(0.22, yb - Math.min(h * (F.tief || 0), stem * 0.4));
@@ -156,13 +157,14 @@ const buildTree3 = (t, G) => {
   if (T.geos) T.geos.forEach((g) => g.dispose()); if (T.blosI) T.blosI.dispose(); if (T.fruitI) T.fruitI.dispose();
   T.balls = []; T.fruits = []; T.ws = []; T.geos = []; T.segs = [[0, 0, 0, 0, stem + 0.12, 0, rT, rT * 0.55, 'b']]; // Segmente für die Papierkarten (54c): Anfang, Ende, Radien, Art
   seed = 97 + (+t.id.slice(1)) * 13;
+  const staude = OBST[t.art].staude; T.barkM.color.set(staude ? TOPF.oliv : OBSTK.rinde);
   G.forEach((g, i) => {
-    if (g.L <= 0.03) return; const dir = gDir(g), r = Math.max(0.012, rT * (i === 0 ? 0.7 : i === 4 ? 0.45 : 0.55) * Math.min(1, 0.4 + g.L));
+    if (g.L <= 0.03 || staude) return; const dir = gDir(g), r = Math.max(0.012, rT * (i === 0 ? 0.7 : i === 4 ? 0.45 : 0.55) * Math.min(1, 0.4 + g.L));
     T.g.add(stick(T.barkM, base, dir, g.L, r)); T.segs.push([base.x, base.y, base.z, base.x + dir.x * g.L, base.y + dir.y * g.L, base.z + dir.z * g.L, r, r * 0.45, 'b']);
     for (let k = 0; k < Math.min(Math.round(g.ws), 4); k++) { const p = base.clone().add(dir.clone().multiplyScalar(g.L * (0.35 + 0.15 * k))); const wd = new THREE.Vector3((rnd() - 0.5) * 0.15, 1, (rnd() - 0.5) * 0.15), wl = 0.32 + 0.1 * (k % 2) + 0.04 * g.ws, w = stick(T.wsM, p, wd, wl, 0.012); T.g.add(w); T.ws.push(w); wd.normalize(); T.segs.push([p.x, p.y, p.z, p.x + wd.x * wl, p.y + wd.y * wl, p.z + wd.z * wl, 0.012, 0.006, 'w']); }
   });
   // Seitenäste, Fruchtholz, Triebe nach innen und die Wunden der Schnitte (58-astwerk.js), je ein Netz
-  { const S = astwerk(t, G, tag).filter((q) => ['seite', 'innen', 'alt', 'spiess'].includes(q.art)), von = new THREE.Vector3(), rw = new THREE.Vector3();
+  { const S = (staude ? [] : astwerk(t, G, tag)).filter((q) => ['seite', 'innen', 'alt', 'spiess'].includes(q.art)), von = new THREE.Vector3(), rw = new THREE.Vector3();
     if (S.length) { const m = new THREE.InstancedMesh(unitCyl, T.barkM, S.length); S.forEach((q, i) => { von.set(...q.a); rw.set(...q.b).sub(von); const l = rw.length(); m.setMatrixAt(i, bM.compose(von, bQ.setFromUnitVectors(UP, rw.normalize()), bS.set(q.r, l, q.r))); T.segs.push([...q.a, ...q.b, q.r, q.r * 0.6, 's']); }); m.frustumCulled = false; m.userData.zweige = S.length; T.g.add(m); }
     if (W.length) { const m = new THREE.InstancedMesh(unitFruit, lam(STYLE.topf.stroh), W.length); bQ.identity(); W.forEach((q, i) => m.setMatrixAt(i, bM.compose(von.set(...q.p), bQ, bS.setScalar(q.r * 1.5)))); m.frustumCulled = false; m.userData.wunden = W.length; T.g.add(m); T.wunden = m; } else T.wunden = null; }
   kroneBauen(T, t, G, stem);
