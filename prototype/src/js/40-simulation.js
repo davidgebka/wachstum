@@ -19,7 +19,8 @@ const KC = kat('KC', { W: 1.0, T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0
 const SLUG = kat('SLUG', { W: 0.7, S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3, U: 0.8, Y: 0.6, D: 0.4, N: 0.6, J: 0.5, X: 0.3, A: 0.5, H: 0.3, V: 0.3, I: 0.4, c: 0.1, t: 0, s: 0.1, m: 0.2, a: 0.3, f: 0.4, e: 0.2, r: 0, o: 0, d: 0.4, y: 0.5, i: 0.4, n: 0.15, g: 0.75, h: 0.3, u: 0.3, j: 0, q: 0.1, l: 0.5 });
 // Arbeiten für den Winter, die nur Regentonne und Übergang ins nächste Jahr betreffen (siehe unten)
 const WINTER_ACTS = ['cover', 'empty', 'mend'];
-const NSTART = 75, CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
+const NSTART = REG.startTag || 75, // unter Glas mit Heizung und Lampen beginnt die Rechnung im Januar
+  CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
 // Sprenkler nässt die Blätter: Krautfäule-Druck (Schwelle 1,7) an Sprenklertagen um 0,45 höher, Ausbreitung 0,012 statt 0,004 am Tag (Größenordnung, noch zu prüfen)
 const SPRKP = 0.45, SPRSEV = 0.012;
 // Fassungsvermögen: eine Tonne, mit dem Ausbau zwei verbundene (GARD.tank2); wird bei jeder Rechnung neu gesetzt
@@ -109,7 +110,7 @@ const rotOf = (c, k, y) => {
   return [1, ''];
 };
 // Licht: relative Sonnenstunden je Feld und Tag, je Beet zwischengespeichert
-const LDAYS = []; for (let d = 65; d <= 365; d += 10) LDAYS.push(d);
+const LDAYS = []; for (let d = NSTART < 65 ? 5 : 65; d <= 365; d += 10) LDAYS.push(d);
 const sunCache = {};
 const sunSamples = (d) => {
   const key = d + '|' + LAT; if (sunCache[key]) return sunCache[key];
@@ -182,6 +183,7 @@ const WARMLIEB = 7, waermeF = (r, warm) => cl01(warm ? (r - 0.6) / 0.4 : (r - 0.
 const waermeSoll = (a, z, b) => { let s = 0; for (let d = a; d < Math.min(366, z); d++) s += Math.max(0, tRef(d) - b); return s; };
 const waermeIst = (a, z, b, hk) => { let s = 0; for (let d = a; d < Math.min(366, z); d++) s += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 + (hk && d >= hk.von ? hk.gm[d] : 0) - b); return s; };
 const reife = (p, hk) => {
+  if (hk && hk.th) return 1;
   const b = BT[p.k] || 5, warm = b >= WARMLIEB, dauer = isPerennial(p.k), h = p.hw0; if (dauer && (!h || h[0] > 366)) return 1;
   const a = dauer ? 60 : Math.floor(p.a), soll = waermeSoll(a, dauer ? h[1] : warm ? (h ? (h[0] + h[1]) / 2 : (p.m0 + Math.min(p.e0, p.m0 + 40)) / 2) : p.m0, b);
   return soll > 0 ? waermeF(waermeIst(a, dauer ? h[1] : p.eP, b, hk) / soll, warm) : 1;
@@ -192,6 +194,7 @@ const pheno = (c) => {
   c.plan.forEach((p) => {
     if (isPerennial(p.k) && climNow() && !(p._wx === WX && p._h === hs)) { p.wq = reife(p, hk); p._wx = WX; p._h = hs; }
     if (p.m0 == null || isPerennial(p.k) || (p._wx === WX && p._a === p.a && (p._h || '') === hs)) return;
+    if (hk && hk.th) { thReife(p, hk); p.eP = p.e; p.hwP = p.hw ? p.hw.slice() : null; p._wx = WX; p._a = p.a; p._h = hs; return; }
     const b = BT[p.k] || 5, a = p.a;
     const reach = (x0) => { if (x0 >= 366) return 366; let need = 0; for (let d = a; d < x0; d++) need += Math.max(0, tRef(d) - b); let got = 0, d = a; while (d < 366 && got < need) { got += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 + (hk && d >= hk.von ? hk.gm[d] : 0) - b); d++; } const L = x0 - a, wide = !!climNow(); return Math.round(Math.max(a + (wide ? 0.4 : 0.6) * L, Math.min(wide && b >= WARMLIEB ? 366 : a + (wide ? 2 : 1.6) * L, d, 366))); }; // mit Monatswerten weiter, für heiße und kühle Gegenden (R4)
     p.m = reach(p.m0); const dm2 = p.m - p.m0;
@@ -275,13 +278,13 @@ const runSim = (o) => {
   TACTS.forEach((e) => { if (e.t === 'waterT' && e.y === y) twat[e.d] = (twat[e.d] || 0) + 100; });
   ACTS.forEach((e) => { if (e.t === 'kwasser' && (e.y || Y0) === y) twat[e.d] = (twat[e.d] || 0) + KP.wasserL; });
   const LT = new Map(); beds.forEach((b) => bedLight(b, o.lightPart && o.lightPart.b === b ? o.lightPart : null).forEach((a, q) => LT.set(b.cells[q], a)));
-  const pa = list.map((c) => c.plan.map((p) => ({ w: 0, s: 0, sn: 0, sw: 0, l: 0, lw: 0, h: 0, hw: 0, rot: rotOf(c, p.k, y)[0] })));
+  const pa = list.map((c) => c.plan.map((p) => { const v = p.vor ? Math.min(1, p.vor / thDauer(p).m) : 0; return { w: v, s: v * (p.vq || 1), sn: v, sw: v, l: v, lw: v, h: 0, hw: 0, rot: rotOf(c, p.k, y)[0] }; })), heute = Math.floor(st.day); // vor: aus dem Vorjahr weitergewachsen
   const vs = new Float32Array(n), vw = new Float32Array(n);
   let ns, nst, ws, wst, ls, hs, sd, vig, tankA, capA, tapA, fromA, kpA, spA;
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
   if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); capA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
   const cmp = {}, gml = {}, gmUntil = {}, wat = {}, leaf = {}, slug = {}, flc = {}, spr = {}, tie = {}, jaet = {}, jau = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y || HEAPACT.includes(e.t) || (NUTZACT.includes(e.t) && e.t !== 'nputz') || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || e.t === 'fishfeed' || e.t === 'hedgecut' || e.t === 'bathfill' || HACTS.includes(e.t) || e.t === 'rute' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'jauche' ? jau : e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'tie' ? tie : e.t === 'spray' ? spr : e.t === 'weed' || e.t === 'nputz' ? jaet : slug; (m[e.d] = m[e.d] || []).push(e); });
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y || HEAPACT.includes(e.t) || (NUTZACT.includes(e.t) && e.t !== 'nputz') || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || e.t === 'fishfeed' || e.t === 'hedgecut' || e.t === 'bathfill' || HACTS.includes(e.t) || THACTS.includes(e.t) || e.t === 'rute' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'jauche' ? jau : e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'tie' ? tie : e.t === 'spray' ? spr : e.t === 'weed' || e.t === 'nputz' ? jaet : slug; (m[e.d] = m[e.d] || []).push(e); });
   const fleeceOn = {}, tieOn = {};
   // Regentonne im Winter: geleert (Fallrohr umgelegt) bleibt sie bis Jahresende leer. Steht sie in einer strengen Frostnacht
   // (unter −7 °C) noch mehr als halb voll, friert sie auf und reißt; gerissen hält sie nur noch 40 %, bis sie geflickt ist.
@@ -341,7 +344,7 @@ const runSim = (o) => {
     (gml[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (!b) return; gmUntil[b.id] = d + 28; const per = Math.min(2, (e.l || 10) / Math.max(1, b.cells.length)); b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += per; }); });
     (slug[d] || []).forEach((e) => { slugOff[e.b] = d; }); (flc[d] || []).forEach((e) => { fleeceOn[e.b] = d; }); (tie[d] || []).forEach((e) => { tieOn[e.b] = d; });
     beds.forEach((b) => { const K = b._hk; b._hs = K && d >= K.von ? K.s[d] : -1; b._hd = b._hs === 0 || b._hs === 1; }); // _hs: 0 zu, 1 gelüftet, 2 abgedeckt, −1 keine Hülle; _hd: Dach darüber
-    for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045; pool[q] -= rel; N[q] += (list[q].b.minr + list[q].fn) * tf + rel; W[q] += list[q].b._hd ? 0 : rain * list[q].fr; }
+    for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045, hb = list[q].b._hk; pool[q] -= rel; N[q] += (list[q].b.minr + list[q].fn) * (hb && hb.th ? 0.45 + 0.15 * hb.bo[d] : tf) + rel; W[q] += list[q].b._hd ? 0 : rain * list[q].fr; }
     (jau[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) N[q] += JAUCHE[e.k === 'b' ? 'b' : 'n'].stick; }); }); // Jauche (28j-form.js): wirkt sofort
     const W2 = W.slice(); for (let q = 0; q < n; q++) { const a = NB1[q], k = a.length; if (!k) continue; let s = 0; for (let t = 0; t < k; t++) s += W2[a[t]]; W[q] += 0.18 * (s / k - W2[q]); }
     (wat[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b && beds.includes(b)) give(b, e.mm || 10); });
@@ -383,8 +386,8 @@ const runSim = (o) => {
     }
     beds.forEach((b, bi) => { const lf = leaf[d] && leaf[d].some((e) => e.b === b.id); b._kp = kp * (hosts[bi][0] && hosts[bi][1] ? 1.35 : 1) + (b._spr ? SPRKP : 0); b._lf = lf; b._jt = !!jaet[d] && jaet[d].some((e) => e.b === b.id); });
     list.forEach((c, q) => {
-      const b = c.b, cap = c.wc, pi = phaseIdx(c, d), et0 = (b.y0 > 0 ? etTag * HANGET : etTag) * (b._hd ? (b._hs ? 0.8 : 0.65) : 1);
-      const mu = c.mulch || gmUntil[b.id] >= d;
+      const b = c.b, cap = c.wc, pi = phaseIdx(c, d), KT = b._hk && b._hk.th ? b._hk : null, et0 = KT ? KT.et[d] : (b.y0 > 0 ? etTag * HANGET : etTag) * (b._hd ? (b._hs ? 0.8 : 0.65) : 1);
+      const mu = c.mulch || gmUntil[b.id] >= d; if (KT && KT.rinne) thRinneTag(b, d, heute, W, N, q, cap);
       if (pi < 0) { ukGeh(q, b, d, 0, mu); const ev = et0 * (mu ? 0.15 : 0.35) * Math.min(1, W[q] / (0.5 * cap)); W[q] = Math.max(0, W[q] - ev); sev[q] = 0; return; }
       const p = c.plan[pi], k = p.k, g = SS(p.a, p.m, d), uw = ukGeh(q, b, d, g, mu);
       if (d === p.a) { dmg[q] = 0; sev[q] = 0; vs[q] = 0; vw[q] = 0; }
@@ -398,7 +401,7 @@ const runSim = (o) => {
         if (capN > 0) { N[q] -= take * N[q] / capN; for (let t = 0; t < nbq.length; t++) { const r = nbq[t][0]; N[r] -= take * spr / nbq[t][1] * N[r] / capN; } }
         sN = LEGUM[k] ? 1 : take / dd;
       }
-      const rl = LT.get(c)[d] * (b._hd ? 0.9 : 1), sL = lightStress(k, rl) * (1 - UK.licht * uw * (1 - g)); // Unkraut überwächst vor allem junge Pflanzen
+      const rl = LT.get(c)[d] * (b._hd ? 0.9 : 1), sL = lightStress(k, rl) * (1 - UK.licht * uw * (1 - g)) * (KT ? thGuete(KT, k, d) : 1); // Unkraut überwächst vor allem junge Pflanzen
       // Krautfäule
       if ((k === 'T' || k === 'P') && d >= SE.krautfaeuleVon) {
         const kpe = b._kp * (b._hd ? (b._hs ? 0.25 : 0.6) : k === 'T' && b.roof ? 0.25 : 1), dach = b._hd || (k === 'T' && b.roof); // zu und ungelüftet schlägt sich Wasser an den Blättern nieder
@@ -425,7 +428,8 @@ const runSim = (o) => {
       if (!dry) { nst[q][d] = sN; wst[q][d] = sw; ls[q][d] = sL; hs[q][d] = sev[q]; sd[q][d] = dmg[q]; }
       const A = pa[q][pi];
       if (d < p.m + 10) { const w = gr + 0.002; if (APH[k]) A.ap = (A.ap || 0) + w * APH[k] * apN[bix.get(b)]; A.w += w; A.s += w * sN * sw; A.sn += w * sN; A.sw += w * sw; A.l += w * sL; A.lw += w; vs[q] += w * sN * sw * sL; vw[q] += w; }
-      if (POLL[k] && pollWin(p, d)) { A.pw = (A.pw || 0) + 1; A.po = (A.po || 0) + (1 - Math.exp(-3 * polA * (b._hd ? (b._hs ? 0.8 : 0.15) : 1))) * (1 - NIGHTP * mothLoss(d)); }
+      if (KT && pollAnteil(b, k)) { if (pollGlasWin(p, d)) { A.pw = (A.pw || 0) + 1; A.po = (A.po || 0) + thPoll(b, d, heute); } }
+      else if (POLL[k] && pollWin(p, d)) { A.pw = (A.pw || 0) + 1; A.po = (A.po || 0) + (1 - Math.exp(-3 * polA * (b._hd ? (b._hs ? 0.8 : 0.15) : 1))) * (1 - NIGHTP * mothLoss(d)); }
       const [h0, h1] = p.hw || [p.m, p.e]; if (d >= h0 && d <= h1) { A.h += 1 - (k === 'P' ? 0.45 : 0.85) * sev[q]; A.hw++; }
       A.est = 1 - 0.9 * dmg[q];
       if (!dry) vig[q][d] = vw[q] > 0 ? (vs[q] / vw[q]) * (1 - 0.6 * dmg[q]) : 1;
@@ -442,7 +446,7 @@ const runSim = (o) => {
   const yf = pa.map((arr, q) => arr.map((A, i) => {
     if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
     A.room = roomOf(list[q], list[q].plan[i]); A.sp = Math.pow(Math.min(1, A.room), 0.6); // enger gepflanzt: weniger je Pflanze, etwas mehr je m²
-    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * herkRot(list[q].plan[i], A.rot) * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * (list[q].plan[i].wq == null ? 1 : list[q].plan[i].wq) * dauerF(list[q].plan[i]) * waldHemm(list[q], list[q].plan[i]) * formErtrag(list[q], list[q].plan[i]) * maisF(list[q], list[q].plan[i]) * jaucheF(list[q], list[q].plan[i]) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i])) * (A.he = hErtrag(list[q].b, list[q].plan[i]));
+    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * herkRot(list[q].plan[i], A.rot) * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * (list[q].plan[i].wq == null ? 1 : list[q].plan[i].wq) * dauerF(list[q].plan[i]) * waldHemm(list[q], list[q].plan[i]) * formErtrag(list[q], list[q].plan[i]) * maisF(list[q], list[q].plan[i]) * jaucheF(list[q], list[q].plan[i]) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = A.pw ? 1 - pollAnteil(list[q].b, list[q].plan[i].k) * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i])) * (A.he = hErtrag(list[q].b, list[q].plan[i]));
   }));
   if (dry) { yf.pa = pa; return yf; }
   list.forEach((c, q) => {

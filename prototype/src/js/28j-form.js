@@ -11,8 +11,12 @@ const FORM = kat('FORM', {
     schritte: [['frost', 1, 'Schotter auffüllen'], ['frost', 2, 'Steine setzen'], ['any', 1, 'Erde einfüllen']] },
   keyhole: { n: 'Schlüssellochbeet', dat: 'einem Schlüssellochbeet', nx: 6, nz: 6, min: 4, max: 8, lang: 4, gerade: true, beleg: 'plausibel',
     t: 'In der Mitte steht ein Korb für Küchenabfälle. Von dort sickern Wasser und Nährstoffe ins Beet. Hilfsorganisationen bauen solche Beete vor allem in Afrika, wo Wasser knapp ist.',
-    schritte: [['any', 1, 'Korb flechten'], ['frost', 2, 'Steine setzen'], ['any', 1, 'Erde einfüllen']] }
+    schritte: [['any', 1, 'Korb flechten'], ['frost', 2, 'Steine setzen'], ['any', 1, 'Erde einfüllen']] },
+  rinne: { n: 'Hydroponik', dat: 'Hydroponik', nx: 8, nz: 3, min: 2, max: 4, lang: 4, haus: 'rinne', beleg: 'plausibel',
+    t: 'Rinnen mit Nährlösung statt Erde, eine Pumpe hält sie in Bewegung. Salat, Kräuter und Erdbeeren wachsen schneller und brauchen wenig Wasser. Alle zwei Wochen muss Lösung nachgefüllt werden, und ohne Strom trocknen die Wurzeln schnell.',
+    schritte: [['any', 1, 'Gestell aufbauen'], ['any', 1, 'Rinnen und Pumpe anschließen'], ['any', 1, 'Nährlösung ansetzen']] }
 });
+const formFrei = (k) => !FORM[k].haus || !!(THAUS && THAUS[FORM[k].haus]); // haus: nur im beheizten Glashaus (29t-treibhaus.js)
 const HUEGELH = [0.5, 0.42, 0.35, 0.29, 0.24, 0.2], HUEGELN = [0.065, 0.055, 0.035, 0.022, 0.012, 0.006]; // Höhe in m und Stickstoff je Jahr seit dem Bau; danach ist es ein normales Beet
 const sanForm = (f) => (f && FORM[f.k] ? { k: f.k, y: Math.round(Math.max(2000, Math.min(2200, +f.y || 2026))), d: Math.round(Math.max(1, Math.min(366, +f.d || 1))) } : null);
 const formAlter = (b, y) => Math.max(0, y - b.form.y);
@@ -33,6 +37,7 @@ const formFelder = (b) => {
   if (!b.form) return; let y = b.form.y; try { y = st.year; } catch (e) { /* beim ersten Aufbau gibt es den Spielstand noch nicht, runSim rechnet nach */ }
   const a = formAlter(b, y), k = b.form.k, R = k === 'spirale' ? spiralRang(b.nx, b.nz) : null; b.formSig = k + (k === 'huegel' ? Math.min(6, a) : '');
   b.cells.forEach((c, q) => {
+    if (k === 'rinne') { c.dh = 0; c.wc = 24; return; }
     if (R) { c.ft = R[q]; c.dh = 0.6 * c.ft; c.wc = b.wc * (1.12 - 0.55 * c.ft); return; }
     c.dh = formDh(b, c.x - b.x, c.z - b.z, a);
     if (k === 'huegel') { const o = c.dh / HUEGELH[Math.min(5, a)], jung = Math.max(0, 1 - a / 6); c.wc = b.wc * (1 - 0.22 * o * jung); c.fn = HUEGELN[a] || 0; c.fr = 1 - 0.2 * o * jung; } else { const w = Math.hypot(c.x - b.x, c.z - b.z); c.wc = b.wc * 1.1; c.fn = 0.05 * Math.max(0.15, 1.15 - w); }
@@ -40,10 +45,10 @@ const formFelder = (b) => {
 };
 const formFrueh = (b) => (b.form && b.form.k === 'huegel' ? [14, 14, 7, 7][formAlter(b, st.year)] || 0 : 0); // Tage früher säen: der Kern ist innen 5 bis 8 Grad wärmer
 const formWarm = (b) => (b.form && b.form.k === 'huegel' ? [1, 1, 0.5][formAlter(b, st.year)] || 0 : 0); // Grad in Frostnächten dicht über dem Boden (geschätzt)
-const formPasst = (nx, nz, k) => { const F = FORM[k], a = Math.min(nx, nz), l = Math.max(nx, nz); return a >= F.min && a <= F.max && l >= F.lang && (k === 'huegel' || l <= F.max) && (!F.gerade || (nx % 2 === 0 && nz % 2 === 0)); };
+const formPasst = (nx, nz, k) => { if (!formFrei(k)) return false; const F = FORM[k], a = Math.min(nx, nz), l = Math.max(nx, nz); return a >= F.min && a <= F.max && l >= F.lang && (k === 'huegel' || l <= F.max) && (!F.gerade || (nx % 2 === 0 && nz % 2 === 0)); };
 // Kräuter in der Spirale: Wer es trocken mag, gehört nach oben. Unten in der Feuchte wächst er weicher und schwächer.
 const KTROCKEN = kat('KTROCKEN', { t: 1, s: 1, r: 1, o: 1 }), KFEUCHT = kat('KFEUCHT', { m: 1, c: 1, J: 1, b: 1, i: 1, X: 1 });
-const formErtrag = (c, p) => (!c.b.form || c.b.form.k !== 'spirale' ? 1 : KTROCKEN[p.k] ? 0.85 + 0.25 * Math.min(1, c.ft / 0.6) : KFEUCHT[p.k] ? 1.08 - 0.13 * c.ft : 1);
+const formErtrag = (c, p) => (c.b.form && c.b.form.k === 'rinne' ? (HYDRO[p.k] ? 1.05 : 0.35) : !c.b.form || c.b.form.k !== 'spirale' ? 1 : KTROCKEN[p.k] ? 0.85 + 0.25 * Math.min(1, c.ft / 0.6) : KFEUCHT[p.k] ? 1.08 - 0.13 * c.ft : 1);
 // Nach sechs Jahren ist der Hügel zusammengesackt: Er wird ein normales Beet mit gutem Boden
 const formJahr = (y) => BEDS.forEach((b) => {
   if (!b.form || b.form.k !== 'huegel' || formAlter(b, y + 1) < 6) return; b.form = null; delete b.spec.form; b.formSig = ''; b.spec.minr = Math.min(0.09, b.minr + 0.008); b.minr = b.spec.minr; b.cells.forEach((c) => { c.dh = 0; c.wc = b.wc; c.fn = 0; c.fr = 1; });

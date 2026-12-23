@@ -6245,14 +6245,14 @@ const fixOverlap = (pl) => { pl.sort((x, y) => x.a - y.a); for (let i = 0; i + 1
 // Große Pflanzen mit eigenem Platzbedarf (SPC, 40-simulation.js) haben keinen Abstand: eine Pflanze füllt ihr Feld.
 const ABST = { eng: { n: 1.15, w: 1.08, y: 1.12, kr: 1.15, t: 'mehr Ertrag, wenn Kompost, Wasser und Schneckenschutz mithalten' }, weit: { n: 0.85, w: 0.93, y: 0.86, kr: 0.87, t: 'weniger Ertrag, dafür genügsam und luftig' } };
 const abOf = (p, f) => (p.ab && ABST[p.ab] ? ABST[p.ab][f] : 1) * herkOf(p, f === 'n' ? 'n2' : f); // Abstand und Herkunft (28k)
-const packPlan = (pl) => pl.map((p) => (p.hk ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y || null, p.ug || 0, p.hk] : p.y ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y, p.ug || 0] : p.ab ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab] : p.v ? [p.k, p.a, p.stop != null ? p.stop : null, p.v] : p.stop != null ? [p.k, p.a, p.stop] : [p.k, p.a]));
-const unpackPlan = (a) => fixOverlap((a || []).map(([k, d, stop, v, ab, y, ug, hk]) => mkPhase(k, d, stop != null || v || ab || y || hk ? Object.assign({ stop: stop != null ? stop : undefined, v: v || undefined }, ABST[ab] ? { ab } : {}, y ? { y, ug: ug || 0 } : {}, HERK[hk] ? { hk } : {}) : null)).filter(Boolean));
+const packPlan = (pl) => pl.map((p) => (p.vor ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y || null, p.ug || 0, p.hk || null, p.vor, p.vq || 1] : p.hk ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y || null, p.ug || 0, p.hk] : p.y ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y, p.ug || 0] : p.ab ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab] : p.v ? [p.k, p.a, p.stop != null ? p.stop : null, p.v] : p.stop != null ? [p.k, p.a, p.stop] : [p.k, p.a]));
+const unpackPlan = (a) => fixOverlap((a || []).map(([k, d, stop, v, ab, y, ug, hk, vor, vq]) => mkPhase(k, d, stop != null || v || ab || y || hk || vor ? Object.assign({ stop: stop != null ? stop : undefined, v: v || undefined }, ABST[ab] ? { ab } : {}, y ? { y, ug: ug || 0 } : {}, HERK[hk] ? { hk } : {}, vor > 0 && d < 1 ? { vor: +vor, vq: cl01(+vq || 1) } : {}) : null)).filter(Boolean));
 // Entwicklungstag: welcher Tag im Normaljahr dem Stand der Pflanze entspricht (für Bild und Stadium)
 const devDay = (p, d) => { const t = CROP[p.k]; if (!t || p.m0 == null || p.m === Math.min(366, t.m + (p.sh || 0))) return d - (p.sh || 0); if (d < p.m) return t.a + (d - p.a) * (t.m - t.a) / Math.max(1, p.m - p.a); return t.m + (d - p.m); };
 const endOf = (p) => (p.stop != null ? p.stop : p.e);
 // Anteil der Saisonernte bis Tag d: linear über das Erntefenster, endet mit der Pflanzung.
 // Endet das Fenster vor seinem Beginn (Frost vor der Reife), wird am Frosttag alles auf einmal geerntet.
-const harvFrac = (p, d) => { const [h0, h1] = p.hw || [p.m, p.e]; if (h1 <= h0) return d >= h1 && endOf(p) >= h1 ? 1 : 0; return cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)); };
+const harvFrac = (p, d) => { const [h0, h1] = p.hw || [p.m, p.e]; if (h1 <= h0) return d >= h1 && endOf(p) >= h1 ? 1 : 0; const f = cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)); return p.schon ? p.schon + (1 - p.schon) * f : f; }; // schon: im Vorjahr geerntet (29t-treibhaus.js)
 const phaseOf = (c, d) => { for (const p of c.plan) if (d >= p.a && d < endOf(p)) return p; return null; };
 const phaseIdx = (c, d) => c.plan.findIndex((p) => d >= p.a && d < endOf(p));
 // Hauptkultur eines Felds: die mit dem größten Ertrag, sonst die erste
@@ -6579,24 +6579,26 @@ const UPS = {
   hahn: { n: 'Wasserhahn (Wasseranschluss)', t: 'Ein Hahn an der Schuppenwand mit Leitungswasser ohne Ende. Der Gartenschlauch hängt daran: Gießen ist nicht mehr an die Tonne gebunden. Leitungswasser wird getrennt vom Regenwasser gezählt.', steps: [['frost', 1, 'Leitung legen'], ['any', 1, 'Hahn anschließen']] },
   sprinkler: { n: 'Sprenkler', t: 'Gießt durstige Beete von selbst von oben, am Wasserhahn oder aus der Tonne (mit Pumpe und Strom). Er verliert durch Verdunstung und Wind mehr Wasser als die Kanne und der Tropfschlauch und macht die Blätter nass: Die Krautfäule bei Tomate und Kartoffel kommt an Sprenklertagen etwas leichter.', steps: [['any', 1, 'Sprenkler aufstellen']] },
   gefaelle: { n: 'Tropfschlauch mit Gefälle', t: 'Gießt durstige Beete von selbst, ganz ohne Strom: Das Wasser läuft bergab, von der oberen Terrasse durch dünne Schläuche an die Wurzeln. Es verdunstet weniger, deshalb reicht etwa ein Fünftel weniger Wasser als von oben gegossen.', steps: [['any', 2, 'Schläuche verlegen']] },
-  tank500: { n: 'Große Regentonne (500 l)', t: 'Mehr Vorrat für trockene Wochen. Sie füllt sich aber nur so schnell, wie das Dach Regen liefert.', steps: [['any', 1, 'Tonne tauschen']] }
+  tank500: { n: 'Große Regentonne (500 l)', t: 'Mehr Vorrat für trockene Wochen. Sie füllt sich aber nur so schnell, wie das Dach Regen liefert.', steps: [['any', 1, 'Tonne tauschen']] },
+  schirm: { n: 'Wärmeschirm', t: 'Ein dünnes Tuch, das sich abends unter dem Glasdach zuzieht. Weniger Wärme geht verloren: Das spart eine Einheit heißes Wasser am Tag.', haus: true, steps: [['any', 2, 'Drähte spannen'], ['any', 1, 'Tuch einhängen']] },
+  stromkreis: { n: 'Zweiter Stromkreis', t: 'Eine eigene Leitung nur für die Pflanzenlampen: 24 Lampenstunden mehr am Tag für alle Beete zusammen.', haus: true, steps: [['any', 1, 'Leitung ziehen'], ['any', 1, 'Lampen anschließen']] }
 };
 const CRAFT = {
   scare: { n: 'Vogelscheuche', steps: [['any', 1, 'Kreuz aus Latten'], ['any', 1, 'Alte Kleider und Hut']] },
   nest: { n: 'Nistkasten', steps: [['any', 1, 'Bretter zuschneiden'], ['any', 1, 'Zusammenbauen, Flugloch 28 mm']] }
 };
 // Welche Ausbauten es in der Region gibt: ohne Strom keine Pumpe und kein Sprenkler, dafür der Tropfschlauch mit Gefälle; der Hahn braucht eine Leitung
-const upFrei = (k) => ((k === 'bench' || k === 'tools') && !GIBT.huette ? false : (k === 'tank500' || k === 'pump' || k === 'gefaelle') && !GIBT.speicher ? false : k === 'gefaelle' ? stromArt() === 'ohne' : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' : k === 'hahn' ? regCan('tap') : true);
+const upFrei = (k) => (UPS[k].haus ? !!THAUS : (k === 'bench' || k === 'tools') && !GIBT.huette ? false : (k === 'tank500' || k === 'pump' || k === 'gefaelle') && !GIBT.speicher ? false : k === 'gefaelle' ? stromArt() === 'ohne' : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' : k === 'hahn' ? regCan('tap') : true);
 // Licht an der Werkbank: ohne Strom brennt die Petroleumlampe
 const werkLicht = (d) => stromArt() === 'ohne' || powOk('lamp', d);
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
 const sanUps = (u) => { const o = {}; if (u && typeof u === 'object') Object.keys(UPS).forEach((k) => { if (u[k]) o[k] = true; }); return o; };
 const sanBuild = (b) => {
-  if (!b || typeof b !== 'object' || !['kit', 'up', 'craft', 'land', 'stall', 'huelle', 'form'].includes(b.k)) return null;
+  if (!b || typeof b !== 'object' || !['kit', 'up', 'craft', 'land', 'stall', 'huelle', 'form', 'arm'].includes(b.k)) return null;
   const steps = (Array.isArray(b.steps) ? b.steps : []).slice(0, 8).filter((s) => Array.isArray(s) && BRULE[s[0]] != null).map((s) => [s[0], Math.max(1, Math.min(10, Math.round(+s[1] || 1))), String(s[2] || '').replace(/[<>"'`]/g, '').slice(0, 30)]);
   if (!steps.length) return null;
   const o = { k: b.k, y: Math.round(fin(b.y, 2000, 2200, 2026)), d: Math.round(fin(b.d, 1, 366, 1)), steps };
-  if (b.k === 'form') { if (!FORM[b.art] || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; } else if (b.k === 'huelle') { if (!(HUELLE[b.art] || b.art === 'auto') || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; o.s = [0, 1, 2, 3].includes(b.s) ? b.s : 0; } else if (b.k === 'stall') { o.nutz = sanNutzEins(b.nutz); if (!o.nutz) return null; } else if (b.k === 'land') { if (!REG.erweiterung) return null; } else if (b.k === 'kit') o.kit = sanKit(b.kit); else if (b.k === 'craft') { if (!CRAFT[b.item]) return null; o.item = b.item; } else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
+  if (b.k === 'arm') { if (!THAUS || !THAUS.arm || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.bed = b.bed; } else if (b.k === 'form') { if (!FORM[b.art] || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; } else if (b.k === 'huelle') { if (!(HUELLE[b.art] || b.art === 'auto') || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; o.s = [0, 1, 2, 3].includes(b.s) ? b.s : 0; } else if (b.k === 'stall') { o.nutz = sanNutzEins(b.nutz); if (!o.nutz) return null; } else if (b.k === 'land') { if (!REG.erweiterung) return null; } else if (b.k === 'kit') o.kit = sanKit(b.kit); else if (b.k === 'craft') { if (!CRAFT[b.item]) return null; o.item = b.item; } else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
   return o;
 };
 // Arbeitsschritte, um vom alten zum neuen Schuppen zu kommen
@@ -6903,7 +6905,7 @@ const HUELLE = kat('HUELLE', {
 });
 const HAUTO = { n: 'Automatischer Fensteröffner', t: 'Ein Zylinder mit Wachs: Es dehnt sich in der Wärme aus und drückt das Fenster auf, ganz ohne Strom. Danach lüftet es sich von selbst.', schritte: [['any', 1, 'Fensteröffner anschrauben']] };
 // Liegt der ganze Garten unter Glas (gelaende.innen), gilt dieses Klima für jedes Beet; gelüftet wird von selbst, abbauen geht nicht
-const hRaum = () => (GEL.innen ? { k: GEL.innen, y: 2000, d: 1, s: 0, auto: 1, raum: 1 } : null);
+const hRaum = (s) => (GEL.innen && (!s || drinnen(s.x, s.z)) ? { k: GEL.innen, y: 2000, d: 1, s: 0, auto: 1, raum: 1 } : null);
 const HACTS = ['hauf', 'hzu'], HTOTEN = 38; // ab so viel Grad drinnen nimmt jede Pflanze Schaden
 const HFRUCHT = kat('HFRUCHT', { T: 1, I: 1, U: 1, Y: 1, W: 1, Q: 1, B: 1, b: 1, e: 1 }); // trägt länger, wenn der Frost später kommt
 const hName = (k) => (REG.huelle && REG.huelle[k] && REG.huelle[k].n) || HUELLE[k].n;
@@ -6922,7 +6924,7 @@ const hRegel = (b, d) => {
 };
 // Klima eines Beets über das Jahr, je Stand einmal gerechnet: von (erster Tag), s (0 zu, 1 offen, 2 abgedeckt), tx, tn; frost: erster Herbstfrost drinnen
 const hKlima = (b) => {
-  const h = b.huelle; if (!h || h.y > st.year) return null;
+  const h = b.huelle; if (!h || h.y > st.year) return null; if (THAUS && h.raum) return thKlima(b); // beheizt: 29t-treibhaus.js
   const heute = h.auto ? 0 : Math.floor(st.day), key = [h.k, h.y, h.d, h.auto, st.year, heute, h.auto ? '' : ACTS.filter((e) => e.b === b.id && HACTS.includes(e.t)).map((e) => e.t + e.d + '/' + e.y).join()].join('|');
   if (b._hk && b._hkey === key && b._hwx === WX) return b._hk;
   const H = HUELLE[h.k], von = h.y < st.year ? 1 : h.d, s = new Uint8Array(368), tx = new Float32Array(368), tn = new Float32Array(368), gm = new Float32Array(368);
@@ -6941,9 +6943,9 @@ const hAn = (b, d) => { const K = b.huelle ? hKlima(b) : null; return K && d >= 
 const hDicht = (b, d) => { const K = hAn(b, Math.floor(d)); return !!K && K.s[dI(d)] < 2; };
 const hNacht = (b, d) => { const K = hAn(b, Math.floor(d)); return K ? K.tn[dI(d)] - WX.tmin[dI(d)] : 0; };
 // Saat- und Pflanzfenster in diesem Beet; vor dem Beginn der Rechnung (Mitte März) wird nicht gepflanzt
-const winIn = (x, b) => { const w = WIN[x], h = b && b.huelle; const f = b && b.form ? formFrueh(b) : 0; if (!w || (!h && !f) || isPerennial(x)) return w; const H = h ? HUELLE[h.k] : { frueh: 0, spaet: 0 }; return [Math.max(Math.min(w[0], NSTART), w[0] - H.frueh - f), Math.min(330, w[1] + H.spaet)]; };
+const winIn = (x, b) => { const w = WIN[x], h = b && b.huelle && !(THAUS && b.huelle.raum) ? b.huelle : null; const f = b && b.form ? formFrueh(b) : 0; if (!w || (!h && !f) || isPerennial(x)) return w; const H = h ? HUELLE[h.k] : { frueh: 0, spaet: 0 }; return [Math.max(Math.min(w[0], NSTART), w[0] - H.frueh - f), Math.min(330, w[1] + H.spaet)]; };
 // Mehrertrag durch die längere Ernte: Wurzel aus dem Verhältnis der Erntezeiten, höchstens ein Drittel mehr
-const hErtrag = (b, p) => { if (!b._hk || !HFRUCHT[p.k] || !p.hw || !p.hw0 || p.a < b._hk.von - 30) return 1; const aus = Math.max(7, p.hw0[1] - p.hw0[0]), drin = Math.max(0, p.hw[1] - p.hw[0]); return Math.max(1, Math.min(1.33, Math.sqrt(drin / aus))); };
+const hErtrag = (b, p) => { if (b._hk && b._hk.th) return HFRUCHT[p.k] ? 1.25 : 1; if (!b._hk || !HFRUCHT[p.k] || !p.hw || !p.hw0 || p.a < b._hk.von - 30) return 1; const aus = Math.max(7, p.hw0[1] - p.hw0[0]), drin = Math.max(0, p.hw[1] - p.hw[0]); return Math.max(1, Math.min(1.33, Math.sqrt(drin / aus))); };
 // Hitze unter Glas zusätzlich zur Hitze draußen: Blüten fallen ab der Schwelle der Kultur, ab 38 °C verbrennt alles
 const hHitze = (K, k, p, d) => { if (K.s[d] === 2 || d < p.a + 5) return 0; const t = K.tx[d], H = HEAT[k]; return (H && t > H ? Math.max(0, 0.025 * Math.min(2, (t - H) / 2) - heatDmg(k, p, d)) * (K.s[d] ? 0.3 : 1) : 0) + (K.s[d] === 0 && t > HTOTEN ? 0.05 * Math.min(2, (t - HTOTEN) / 4) : 0); };
 // ---- Aufgaben ----
@@ -7084,8 +7086,12 @@ const FORM = kat('FORM', {
     schritte: [['frost', 1, 'Schotter auffüllen'], ['frost', 2, 'Steine setzen'], ['any', 1, 'Erde einfüllen']] },
   keyhole: { n: 'Schlüssellochbeet', dat: 'einem Schlüssellochbeet', nx: 6, nz: 6, min: 4, max: 8, lang: 4, gerade: true, beleg: 'plausibel',
     t: 'In der Mitte steht ein Korb für Küchenabfälle. Von dort sickern Wasser und Nährstoffe ins Beet. Hilfsorganisationen bauen solche Beete vor allem in Afrika, wo Wasser knapp ist.',
-    schritte: [['any', 1, 'Korb flechten'], ['frost', 2, 'Steine setzen'], ['any', 1, 'Erde einfüllen']] }
+    schritte: [['any', 1, 'Korb flechten'], ['frost', 2, 'Steine setzen'], ['any', 1, 'Erde einfüllen']] },
+  rinne: { n: 'Hydroponik', dat: 'Hydroponik', nx: 8, nz: 3, min: 2, max: 4, lang: 4, haus: 'rinne', beleg: 'plausibel',
+    t: 'Rinnen mit Nährlösung statt Erde, eine Pumpe hält sie in Bewegung. Salat, Kräuter und Erdbeeren wachsen schneller und brauchen wenig Wasser. Alle zwei Wochen muss Lösung nachgefüllt werden, und ohne Strom trocknen die Wurzeln schnell.',
+    schritte: [['any', 1, 'Gestell aufbauen'], ['any', 1, 'Rinnen und Pumpe anschließen'], ['any', 1, 'Nährlösung ansetzen']] }
 });
+const formFrei = (k) => !FORM[k].haus || !!(THAUS && THAUS[FORM[k].haus]); // haus: nur im beheizten Glashaus (29t-treibhaus.js)
 const HUEGELH = [0.5, 0.42, 0.35, 0.29, 0.24, 0.2], HUEGELN = [0.065, 0.055, 0.035, 0.022, 0.012, 0.006]; // Höhe in m und Stickstoff je Jahr seit dem Bau; danach ist es ein normales Beet
 const sanForm = (f) => (f && FORM[f.k] ? { k: f.k, y: Math.round(Math.max(2000, Math.min(2200, +f.y || 2026))), d: Math.round(Math.max(1, Math.min(366, +f.d || 1))) } : null);
 const formAlter = (b, y) => Math.max(0, y - b.form.y);
@@ -7106,6 +7112,7 @@ const formFelder = (b) => {
   if (!b.form) return; let y = b.form.y; try { y = st.year; } catch (e) { /* beim ersten Aufbau gibt es den Spielstand noch nicht, runSim rechnet nach */ }
   const a = formAlter(b, y), k = b.form.k, R = k === 'spirale' ? spiralRang(b.nx, b.nz) : null; b.formSig = k + (k === 'huegel' ? Math.min(6, a) : '');
   b.cells.forEach((c, q) => {
+    if (k === 'rinne') { c.dh = 0; c.wc = 24; return; }
     if (R) { c.ft = R[q]; c.dh = 0.6 * c.ft; c.wc = b.wc * (1.12 - 0.55 * c.ft); return; }
     c.dh = formDh(b, c.x - b.x, c.z - b.z, a);
     if (k === 'huegel') { const o = c.dh / HUEGELH[Math.min(5, a)], jung = Math.max(0, 1 - a / 6); c.wc = b.wc * (1 - 0.22 * o * jung); c.fn = HUEGELN[a] || 0; c.fr = 1 - 0.2 * o * jung; } else { const w = Math.hypot(c.x - b.x, c.z - b.z); c.wc = b.wc * 1.1; c.fn = 0.05 * Math.max(0.15, 1.15 - w); }
@@ -7113,10 +7120,10 @@ const formFelder = (b) => {
 };
 const formFrueh = (b) => (b.form && b.form.k === 'huegel' ? [14, 14, 7, 7][formAlter(b, st.year)] || 0 : 0); // Tage früher säen: der Kern ist innen 5 bis 8 Grad wärmer
 const formWarm = (b) => (b.form && b.form.k === 'huegel' ? [1, 1, 0.5][formAlter(b, st.year)] || 0 : 0); // Grad in Frostnächten dicht über dem Boden (geschätzt)
-const formPasst = (nx, nz, k) => { const F = FORM[k], a = Math.min(nx, nz), l = Math.max(nx, nz); return a >= F.min && a <= F.max && l >= F.lang && (k === 'huegel' || l <= F.max) && (!F.gerade || (nx % 2 === 0 && nz % 2 === 0)); };
+const formPasst = (nx, nz, k) => { if (!formFrei(k)) return false; const F = FORM[k], a = Math.min(nx, nz), l = Math.max(nx, nz); return a >= F.min && a <= F.max && l >= F.lang && (k === 'huegel' || l <= F.max) && (!F.gerade || (nx % 2 === 0 && nz % 2 === 0)); };
 // Kräuter in der Spirale: Wer es trocken mag, gehört nach oben. Unten in der Feuchte wächst er weicher und schwächer.
 const KTROCKEN = kat('KTROCKEN', { t: 1, s: 1, r: 1, o: 1 }), KFEUCHT = kat('KFEUCHT', { m: 1, c: 1, J: 1, b: 1, i: 1, X: 1 });
-const formErtrag = (c, p) => (!c.b.form || c.b.form.k !== 'spirale' ? 1 : KTROCKEN[p.k] ? 0.85 + 0.25 * Math.min(1, c.ft / 0.6) : KFEUCHT[p.k] ? 1.08 - 0.13 * c.ft : 1);
+const formErtrag = (c, p) => (c.b.form && c.b.form.k === 'rinne' ? (HYDRO[p.k] ? 1.05 : 0.35) : !c.b.form || c.b.form.k !== 'spirale' ? 1 : KTROCKEN[p.k] ? 0.85 + 0.25 * Math.min(1, c.ft / 0.6) : KFEUCHT[p.k] ? 1.08 - 0.13 * c.ft : 1);
 // Nach sechs Jahren ist der Hügel zusammengesackt: Er wird ein normales Beet mit gutem Boden
 const formJahr = (y) => BEDS.forEach((b) => {
   if (!b.form || b.form.k !== 'huegel' || formAlter(b, y + 1) < 6) return; b.form = null; delete b.spec.form; b.formSig = ''; b.spec.minr = Math.min(0.09, b.minr + 0.008); b.minr = b.spec.minr; b.cells.forEach((c) => { c.dh = 0; c.wc = b.wc; c.fn = 0; c.fr = 1; });
@@ -7495,7 +7502,8 @@ const vorhSchieb = (dx, dz) => { const V = GARD.vorh; if (V) [V.now, V.frage].co
 //   mauer: { N, W, O, S }               Mauer je Seite (Katalog MAUERART in 60c-einfassung.js)
 //   veranda: { y, d }                   Veranda am Westrand vor dem Haus, sie ersetzt den Schuppen (shedStyle 'engawa')
 //   bach: { ost }                       Bach von Nord nach Süd mit Brücke; ost: Abstand vom Ostrand im neuen Garten
-//   innen: Bauart aus HUELLE            der ganze Garten liegt unter Glas (hRaum in 28h-huelle.js)
+//   innen: Bauart aus HUELLE            der Garten liegt unter Glas (hRaum in 28h-huelle.js), beheizt mit REG.treibhaus (29t-treibhaus.js)
+//   hof: Tiefe in m                     Streifen im Freien am Südrand, außerhalb des Glases
 // Das Wohnhaus steht in REG.house, die Einfassung in REG.edge, das Land zum Erweitern in REG.erweiterung.
 // Hier steht, wie hoch der Boden an einer Stelle liegt (terraceY), was die Figur nicht betreten kann (gelSperre), wo Beete stehen dürfen
 // (gRect, gelBeet) und wie Gärten aus älteren Versionen umgebaut werden (umbauF5).
@@ -7568,7 +7576,7 @@ const nurUnten = (x, z, m) => { const r = gRect(), tr = terrasse(); return x - m
 // Beet (halbe Maße hw, hd) von der Mauerkante, der Treppe und dem Bach wegschieben, dorthin, wo es näher und Platz ist
 const vonBach = (o, hw) => { const m = bachMitte(), r = BACHZ + hw; if (GEL.bach && Math.abs(o.x - m) < r) o.x = o.x > m && m + r + hw <= GARD.lawn.w / 2 ? m + r : m - r; return o; };
 const vonMauer = (o, hw, hd) => {
-  const tr = terrasse(); if (!tr) return vonBach(o, hw);
+  const tr = terrasse(); if (!tr) return vonWand(vonBach(o, hw), hd);
   if (o.z >= tr.zEdge) vonBach(o, hw); const oben = o.z < tr.zEdge, stufe = Math.abs(o.x - tr.stX) < tr.stW / 2 + 0.08 + hw;
   if (tr.t3 && o.z < tr.z0) o.z = Math.min(o.z, tr.z0 - hd - (stufe ? 0.55 : 0.2));
   else if (oben) { o.z = Math.min(o.z, tr.zEdge - hd - (stufe ? 0.55 : 0.2)); if (tr.t3) o.z = Math.max(o.z, tr.z0 + hd + 0.2); } else o.z = Math.max(o.z, tr.zEdge + hd + (stufe ? 0.95 : 0.2));
@@ -7750,6 +7758,107 @@ const wurf = (S, zahl) => {
 };
 // Neuer Garten für einen neuen Start; mit festem Testgarten oder ohne Regeln der feste Startgarten
 const neuerGarten = (zahl) => (window.__testGarten ? G0() : wuerfeln(zahl != null ? zahl : Math.floor(Math.random() * 1e6)) || G0());
+// ---------- Beheiztes Glashaus (REG.treibhaus): Wärme und Licht einteilen ----------
+// Nur in Regionen, deren Garten unter Glas liegt (gelaende.innen) und die REG.treibhaus angeben:
+//   waerme:  { einheiten, start: [Luft, Boden, Topf] }   heißes Wasser am Tag, verteilt in ganzen Einheiten
+//   lampen:  { stunden, stufe }                          Lampenstunden am Tag für alle Beete zusammen, Stufe neuer Beete
+//   licht:   [12 Monatswerte]                            Licht unter Glas ohne Lampen in mol je m² und Tag
+//   ausfall: true                                        seltener Stromausfall bei Wintersturm
+//   rinne, arm, topf: true                               Hydroponik, Roboterarm, heißer Topf
+// Was eingestellt ist, steht als Eingriff in ACTS (thw Wärme, thl Lampe) und gilt, bis der nächste kommt, auch über den Jahreswechsel.
+// Alles regelt sich in den Grenzen selbst: Ventile halten höchstens Wunschtemperatur, Lampen brennen nur, wenn Sonne fehlt.
+// Zu wenig Wärme oder Licht bremst das Wachstum und kostet Ertrag, erfrieren kann drinnen nichts. Zahlen und Schätzungen: docs/modell.md, Glashaus.
+const THAUS = (GEL.innen && REG.treibhaus) || null;
+const THACTS = ['thw', 'thl', 'hummel', 'pinsel', 'naehr'];
+const THW = { grad: 4, tag: 22, nacht: 17, kuehlTag: 15, kuehlNacht: 9, frostfrei: 4, max: [4, 2, 2], n: ['Luft', 'Boden', 'Heißer Topf'] };
+const THL = { max: [0, 6, 12, 18], n: ['aus', 'wenig', 'mittel', 'viel'], mol: 0.72 }; // mol je Stunde: Lampe mit etwa 200 µmol je m² und Sekunde
+const HUMMELT = 70, PINSELT = 5, NAEHRT = 14; // Tage, die ein Hummelkasten, ein Durchgang mit dem Pinsel und eine Füllung Nährlösung reichen
+// Hof im Freien vor dem Glas (gelaende.hof, Tiefe in m am Südrand)
+const hofZ = () => -0.2 + GARD.lawn.d / 2 - (GEL.hof || 0);
+const drinnen = (x, z) => !!GEL.innen && (!GEL.hof || z < hofZ());
+// Ein Beet steht ganz drinnen oder ganz draußen: aus der Wand herausschieben, dorthin, wo es näher ist
+const vonWand = (o, hd) => { if (GEL.innen && GEL.hof) { const w = hofZ(), m = hd + 0.15; if (Math.abs(o.z - w) < m) o.z = o.z < w || 2 * m > GEL.hof ? w - m : w + m; } return o; };
+// Neues Land wird in einem beheizten Garten zum kühlen Glashaus
+const thKuehl = (b) => { const E = THAUS && landDef(); if (!E || !landFertig()) return false; const L = GARD.lawn; return E.seite === 'O' ? b.x > L.w / 2 - E.m : E.seite === 'W' ? b.x < E.m - L.w / 2 : E.seite === 'N' ? b.z < -0.2 - L.d / 2 + E.m : false; };
+// Zuletzt eingestellt: der jüngste Eingriff bis zum Tag d
+const thZuletzt = (t, bid, d, y) => { let r = null, z = -1; ACTS.forEach((e) => { const q = (e.y || Y0) * 400 + e.d; if (e.t === t && e.b === bid && q <= y * 400 + d && q >= z) { r = e; z = q; } }); return r; };
+const thWaermeAt = (d, y) => { const e = THAUS && thZuletzt('thw', 'haus', d, y || st.year); if (!e) return THAUS.waerme.start.slice(); return [Math.floor(e.l / 100) % 10, Math.floor(e.l / 10) % 10, e.l % 10].map((v, i) => Math.min(THW.max[i], v)); };
+const thLampeAt = (b, d, y) => { const e = thZuletzt('thl', b.id, d, y || st.year); return e ? Math.min(3, e.l) : THAUS.lampen.stufe; };
+const thEinheiten = () => THAUS.waerme.einheiten + (GARD.ups && GARD.ups.schirm ? 1 : 0);
+const thStunden = () => THAUS.lampen.stunden + (GARD.ups && GARD.ups.stromkreis ? 24 : 0);
+// Stromausfall: einzelne Sturmtage im Winterhalbjahr, je Jahr und Ort fest; angesagt zwei Tage vorher (thWarnung)
+const thAusfaelle = () => {
+  if (WX._aus) return WX._aus; const v = new Uint8Array(370); let s = (st.year * 53 + Object.keys(LOCS).indexOf(GARD.loc) * 11 + 5) % 2147483646 + 1, letzt = -40; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
+  if (THAUS && THAUS.ausfall) for (let d = 1; d <= 366; d++) { const a = r(), b = r(); const w = Math.cos(2 * Math.PI * (d - 15) / 365) * (LAT < 0 ? -1 : 1); if (w > 0.1 && WX.rain[d] >= 7 && a < 0.14 && d - letzt > 25) { v[d] = 1; if (b < 0.35) v[d + 1] = 1; letzt = d; } }
+  return (WX._aus = v);
+};
+const thAus = (d) => !!THAUS && !!thAusfaelle()[Math.max(1, Math.min(366, Math.floor(d)))];
+const thWarnung = (d) => { if (!THAUS) return 0; for (let q = Math.floor(d) + 1; q <= Math.min(366, d + 2); q++) if (thAus(q) && !thAus(q - 1)) return q; return 0; };
+// Licht, das eine Kultur am Tag braucht: 20 mol für volle Sonne, etwa 10 für Salat (Größenordnung aus Beratungsblättern, siehe modell.md)
+const thSoll = (k) => 6 + 14 * (LD[k] || 0.6);
+const thSonne = (d) => monVal(THAUS.licht, d) * (WX.rain[d] >= 4 ? 0.7 : WX.rain[d] >= 1 ? 0.9 : 1.15);
+// Wie lange eine Pflanzung ungefähr steht: nur dafür, ob die Lampe über dem Beet überhaupt gebraucht wird
+const thSteht = (p) => { const t = CROP[p.k]; return isPerennial(p.k) ? 999 : p.stop != null ? p.stop : p.a + (t.e - t.a) * 1.4 + (HFRUCHT[p.k] ? 60 : 0); };
+// Lampenstunden je Beet und Tag. Reichen die Stunden nicht für alle, bekommt jedes Beet denselben Anteil von dem, was es wollte
+let thLc = { key: '', wx: null, std: null };
+const thHaus = () => BEDS.filter((b) => b.huelle && b.huelle.raum);
+const thKey = () => st.year + '|' + GARD.loc + '|' + JSON.stringify([GARD.ups || 0, GARD.land && GARD.land.n]) + ACTS.filter((e) => e.t === 'thw' || e.t === 'thl').map((e) => e.t + e.b + e.y + '.' + e.d + '.' + e.l).join() + thHaus().map((b) => b.id + (b.arm ? 'a' : '') + (b.form ? b.form.k : '') + (thKuehl(b) ? 'k' : '') + b.cells.map((c) => c.plan.map((p) => p.k + p.a + '/' + (p.stop || '')).join()).join(';')).join('|');
+const thLicht = () => {
+  const key = thKey(); if (thLc.key === key && thLc.wx === WX) return thLc;
+  const L = thHaus(), std = {}, sum = new Float32Array(368); L.forEach((b) => {
+    const a = std[b.id] = new Float32Array(368), soll = new Float32Array(368); b.cells.forEach((c) => c.plan.forEach((p) => { const s = thSoll(p.k); for (let d = Math.max(1, p.a); d <= Math.min(366, thSteht(p)); d++) if (soll[d] < s) soll[d] = s; }));
+    const E = ACTS.filter((e) => e.t === 'thl' && e.b === b.id && e.y === st.year).sort((p, q) => p.d - q.d); let stufe = thLampeAt(b, 366, st.year - 1);
+    for (let d = 1; d <= 366; d++) { while (E.length && E[0].d <= d) stufe = Math.min(3, E.shift().l); a[d] = soll[d] && !thAus(d) ? Math.min(THL.max[stufe], Math.max(0, (soll[d] - thSonne(d)) / THL.mol)) : 0; sum[d] += a[d]; }
+  });
+  const ganz = Math.max(4, thStunden() - 2 * L.filter((b) => b.arm).length), will = sum.slice(); for (let d = 1; d <= 366; d++) if (sum[d] > ganz) { const f = ganz / sum[d]; L.forEach((b) => { std[b.id][d] *= f; }); sum[d] = ganz; }
+  return (thLc = { key, wx: WX, std, sum, will, ganz });
+};
+// Klima eines Beets im beheizten Haus, in derselben Form wie hKlima (28h-huelle.js); dazu Licht (mol), Lampe (std), Boden und Verdunstung (et)
+const thKlima = (b) => {
+  const LI = thLicht(); if (b._hk && b._hkey === LI.key && b._hwx === WX) return b._hk;
+  const F = () => new Float32Array(368), K = { k: b.huelle.k, th: 1, von: 1, s: new Uint8Array(368), tx: F(), tn: F(), gm: F(), mol: F(), bo: F(), et: F(), std: LI.std[b.id] || F(), kuehl: thKuehl(b), rinne: !!b.form && b.form.k === 'rinne', frost: 367, sig: 'th' + strHash(LI.key) };
+  const E = ACTS.filter((e) => e.t === 'thw' && e.y === st.year).sort((p, q) => p.d - q.d); let w = thWaermeAt(366, st.year - 1);
+  for (let d = 1; d <= 366; d++) {
+    while (E.length && E[0].d <= d) w = thWaermeAt(E.shift().d);
+    const g = w[0] * THW.grad * (K.kuehl ? 0.5 : 1), nat = thSonne(d), warm = WX.tmax[d] + 10 * nat / 23, tag = K.kuehl ? THW.kuehlTag : THW.tag, nacht = K.kuehl ? THW.kuehlNacht : THW.nacht;
+    K.tx[d] = Math.max(Math.min(tag, warm + g), Math.min(warm, Math.max(24, WX.tmax[d] + 3))); K.tn[d] = Math.max(THW.frostfrei, WX.tmin[d] + 3, Math.min(nacht, WX.tmin[d] + 3 + g));
+    K.gm[d] = (K.tx[d] + K.tn[d] - WX.tmax[d] - WX.tmin[d]) / 2; K.s[d] = warm > 24 ? 1 : 0; K.mol[d] = nat + K.std[d] * THL.mol; K.bo[d] = K.kuehl ? 0 : w[1]; K.et[d] = 0.4 + 0.11 * K.mol[d];
+  }
+  b._hkey = LI.key; b._hwx = WX; return (b._hk = K);
+};
+const strHash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+// Wie warm und hell es für eine Kultur ist: 1 = genau richtig
+const thWarm = (K, k, d) => { const b = BT[k] || 5; return Math.max(0.05, Math.min(1.1, ((K.tx[d] + K.tn[d]) / 2 - b) / (b >= WARMLIEB ? 11 : 10))); };
+const thHell = (K, k, d) => Math.min(1, K.mol[d] / thSoll(k));
+// Wachstum am Tag d als Anteil eines Tages bei gutem Licht und guter Wärme. Warmer Boden hilft vor allem, wenn es draußen kalt ist
+const thTempo = (K, k, d) => thWarm(K, k, d) * Math.max(0.12, Math.pow(thHell(K, k, d), 0.8)) * (1 + 0.06 * K.bo[d] * (WX.tmax[d] < 10 ? 1 : 0.4)) * (K.rinne ? 1.3 : 1);
+const thGuete = (K, k, d) => (1 - 0.5 * (1 - thHell(K, k, d))) * (1 - 0.4 * (1 - Math.min(1, thWarm(K, k, d))));
+// Reife im beheizten Haus: Die Dauer der Vorlage wird mit thTempo abgelaufen. Was am Jahresende noch steht, wächst weiter (thUebertrag):
+// Dann ist p.a negativ, p.vor der Fortschritt in Tagen der Vorlage und p.vq die Güte bis dahin.
+const thDauer = (p) => { const t = CROP[p.k], vr = varOf(p.k, p.v), v = vr ? vr.d : 0, l = HFRUCHT[p.k] ? 60 : 0, h = t.hw || null; return { m: t.m - t.a + v, h0: (h ? h[0] : t.m) - t.a + v, h1: (h ? h[1] : Math.max(t.m + 3, t.e)) - t.a + v + l, e: Math.max(t.m + 3, t.e) - t.a + v + l }; };
+const thReife = (p, K) => {
+  const D = thDauer(p), G = new Float32Array(368); let got = p.a < 1 ? p.vor || 0 : 0; const d0 = Math.max(1, p.a), v0 = got; for (let d = 1; d <= 367; d++) { G[d] = got; if (d >= d0 && d <= 366) got += thTempo(K, p.k, d); }
+  let m = 0; for (let d = Math.max(d0, 337); d <= 366; d++) m += thTempo(K, p.k, d); const lt = Math.max(0.15, m / Math.max(1, 367 - Math.max(d0, 337)));
+  const reach = (x) => { if (x == null) return null; if (x <= v0 && p.a < 1) return Math.round(p.a + (1 - p.a) * x / Math.max(1, v0)); for (let d = d0; d <= 367; d++) if (G[d] >= x) return d; return Math.round(367 + (x - G[367]) / lt); };
+  p.m = Math.max(p.a + 1, reach(D.m)); p.eU = Math.max(p.m + 3, reach(D.e)); p.e = Math.min(366, p.eU); p.hw = [reach(D.h0), Math.max(reach(D.h1), reach(D.h0) + 1)]; p.schon = 0;
+  if (p.hw[0] < 1) { p.schon = cl01((v0 - D.h0) / Math.max(1, D.h1 - D.h0)); p.hw[0] = 1; p.hw[1] = Math.max(2, p.hw[1]); }
+  p.stand = G[366]; p.frost = null; p.wq = 1;
+};
+const thUebertrag = (c) => { // Pflanzung, die über den Jahreswechsel stehen bleibt: für den neuen Plan, sonst null
+  if (!THAUS || !c.b._hk || !c.b._hk.th) return null; const i = phaseIdx(c, 365), p = c.plan[i]; if (!p || isPerennial(p.k) || p.stop != null || !(p.eU > 366)) return null; const q = c.ys && c.ys[i];
+  return { p: mkPhase(p.k, p.a - 365, Object.assign({ vor: Math.round(p.stand * 10) / 10, vq: q ? Math.round(q.nw * q.l * 100) / 100 : 1 }, p.v ? { v: p.v } : {}, p.ab ? { ab: p.ab } : {}, p.hk ? { hk: p.hk } : {})), bis: p.eU - 365 };
+};
+// ---- Bestäuben ---- Unter Glas fliegt nichts von selbst: Hummelkasten oder Pinsel. Fruchtgemüse, das draußen der Wind schüttelt, zählt hier mit
+const POLLGLAS = kat('POLLGLAS', { T: 0.4, I: 0.25, e: 0.35 });
+const pollAnteil = (b, k) => POLL[k] || (b._hk && b._hk.th && POLLGLAS[k]) || 0;
+const pollGlasWin = (p, d) => (POLL[p.k] ? pollWin(p, d) : d >= p.a + 0.35 * (p.m - p.a) && d < (p.hw ? p.hw[1] - 25 : p.m));
+const hummelBis = (d) => { const e = thZuletzt('hummel', 'haus', d, st.year); return e ? ((e.y || Y0) - st.year) * 365 + e.d + HUMMELT : -1; };
+const thPoll = (b, d, heute) => (d > heute || hummelBis(d) >= d ? 0.95 : actsOf('pinsel', b.id, st.year).some((e) => e.d <= d && d - e.d < PINSELT) ? 0.8 : 0.12);
+const thBlueht = (b, d) => b.cells.some((c) => { const p = phaseOf(c, d); return p && pollAnteil(b, p.k) > 0 && pollGlasWin(p, d); });
+// ---- Nährlösung ---- Die Rinne ist immer nass und satt, solange die Pumpe läuft und nachgefüllt wird; künftig gilt als nachgefüllt
+const HYDRO = kat('HYDRO', { S: 1, N: 1, b: 1, J: 1, X: 1, c: 1, E: 1, A: 1, R: 1, F: 1, i: 1, g: 1, d: 1, m: 1 });
+const naehrBis = (b, d) => { const e = thZuletzt('naehr', b.id, d, st.year); const v = e ? ((e.y || Y0) - st.year) * 365 + e.d : b.form ? (b.form.y - st.year) * 365 + b.form.d : 0; return v + NAEHRT; };
+const thRinneTag = (b, d, heute, W, N, q, cap) => { if (thAus(d)) { W[q] = Math.max(0, W[q] - 0.4 * cap); return; } W[q] = cap; N[q] = d > heute || naehrBis(b, d) >= d ? Math.max(N[q], 12) : N[q] * 0.7; }; // ohne Erde ist der Vorrat in wenigen Tagen verbraucht
 // ---------- Garten und Beete ----------
 // Der Garten ist ein Datensatz (GARD): Rasenfläche, Standort, Obstbäume, Schuppen, Kompost und Beete mit ihren Feldern.
 // Daraus entstehen BEDS und cells; Bearbeiten ändert GARD und baut neu.
@@ -7881,9 +7990,9 @@ const sanGard = () => {
     if (seen[id]) id = ROMAN.find((r) => !seen[r]); seen[id] = 1;
     const o = { id, name: cleanTxt(b.name, 30) || 'Beet', x: fin(b.x, -16, 16, 0), z: fin(b.z, -16, 16, 0), type: SOIL[b.type] ? b.type : 'boden', h: fin(b.h, 0.05, 0.9, 0.15) };
     ['wc', 'n0', 'minr'].forEach((k) => { if (b[k] != null) o[k] = fin(b[k], 0.01, 100, undefined); });
-    if (b.roof) o.roof = true; if (b.collar) o.collar = true; if (b.twigs) o.twigs = true; if (b.net) o.net = true; if (b.schutz) o.schutz = true; { const rk = sanRank(b.rank); if (rk) o.rank = rk; const hu = sanHuelle(b.huelle); if (hu) o.huelle = hu; const fo = sanForm(b.form); if (fo) o.form = fo; }
+    if (b.roof) o.roof = true; if (b.collar) o.collar = true; if (b.twigs) o.twigs = true; if (b.net) o.net = true; if (b.schutz) o.schutz = true; { const rk = sanRank(b.rank); if (rk) o.rank = rk; const hu = sanHuelle(b.huelle); if (hu) o.huelle = hu; const fo = sanForm(b.form); if (fo) o.form = fo; if (THAUS && THAUS.arm && b.arm) o.arm = 1; }
     if (Array.isArray(b.rows) && b.rows.length && b.rows.every((r) => typeof r === 'string' && r.length)) o.rows = b.rows.slice(0, 24).map((r) => r.slice(0, 24));
-    if (Array.isArray(b.cells)) { o.nx = Math.round(fin(b.nx, 1, 24, 4)); o.nz = Math.round(fin(b.nz, 1, 24, 4)); o.cells = b.cells.slice(0, o.nx * o.nz).map((c) => (Array.isArray(c) ? [typeof c[0] === 'string' ? c[0].slice(0, 1) : '.', c[1] ? 1 : 0, Array.isArray(c[2]) ? c[2].filter((p) => Array.isArray(p) && CROP[p[0]] && Number.isFinite(+p[1])).map((p) => { const s2 = p[2] != null && Number.isFinite(+p[2]) ? +p[2] : null, v = varOf(p[0], p[3]) ? p[3] : null; if (sanHerk(p[0], p[7])) return [p[0], +p[1], s2, v, Object.hasOwn(ABST, p[4]) ? p[4] : null, null, 0, p[7]]; if (Number.isFinite(p[5]) || (typeof p[4] === 'string' && Object.hasOwn(ABST, p[4]))) return [p[0], +p[1], s2, v, Object.hasOwn(ABST, p[4]) ? p[4] : null].concat(Number.isFinite(p[5]) ? [Math.round(fin(p[5], 2000, 2200, Y0)), Math.round(fin(p[6], 0, 2, 0))] : []); return v ? [p[0], +p[1], s2, v] : s2 != null ? [p[0], +p[1], s2] : [p[0], +p[1]]; }) : [], Array.isArray(c[3]) ? c[3].map((v) => (v == null ? null : fin(v, 1, 366, null))) : 0] : ['.', 0, [], 0])); }
+    if (Array.isArray(b.cells)) { o.nx = Math.round(fin(b.nx, 1, 24, 4)); o.nz = Math.round(fin(b.nz, 1, 24, 4)); o.cells = b.cells.slice(0, o.nx * o.nz).map((c) => (Array.isArray(c) ? [typeof c[0] === 'string' ? c[0].slice(0, 1) : '.', c[1] ? 1 : 0, Array.isArray(c[2]) ? c[2].filter((p) => Array.isArray(p) && CROP[p[0]] && Number.isFinite(+p[1])).map((p) => { const s2 = p[2] != null && Number.isFinite(+p[2]) ? +p[2] : null, v = varOf(p[0], p[3]) ? p[3] : null; if (+p[8] > 0 && +p[1] < 1) return [p[0], fin(p[1], -900, 0, 0), s2, v, Object.hasOwn(ABST, p[4]) ? p[4] : null, null, 0, sanHerk(p[0], p[7]) ? p[7] : null, fin(p[8], 0, 900, 0), fin(p[9], 0.01, 1, 1)]; if (sanHerk(p[0], p[7])) return [p[0], +p[1], s2, v, Object.hasOwn(ABST, p[4]) ? p[4] : null, null, 0, p[7]]; if (Number.isFinite(p[5]) || (typeof p[4] === 'string' && Object.hasOwn(ABST, p[4]))) return [p[0], +p[1], s2, v, Object.hasOwn(ABST, p[4]) ? p[4] : null].concat(Number.isFinite(p[5]) ? [Math.round(fin(p[5], 2000, 2200, Y0)), Math.round(fin(p[6], 0, 2, 0))] : []); return v ? [p[0], +p[1], s2, v] : s2 != null ? [p[0], +p[1], s2] : [p[0], +p[1]]; }) : [], Array.isArray(c[3]) ? c[3].map((v) => (v == null ? null : fin(v, 1, 366, null))) : 0] : ['.', 0, [], 0])); }
     if (!o.rows && !o.cells) { o.nx = 4; o.nz = 3; o.cells = []; }
     return o;
   });
@@ -7897,7 +8006,7 @@ const buildModel = () => {
   GARD.beds.forEach((s, n) => {
     const sp = SOIL[s.type] || SOIL.boden;
     const nx = s.nx || s.rows[0].length, nz = s.nz || s.rows.length;
-    const b = { id: s.id, title: s.name, name: s.name || 'Beet ' + s.id, x: s.x, z: s.z, h: s.h != null ? s.h : sp.h, y0: 0, hh: 0, type: s.type, wc: s.wc || sp.wc, n0: s.n0 || sp.n0, minr: s.minr || sp.minr, roof: !!s.roof, collar: !!s.collar, twigs: !!s.twigs, net: !!s.net, schutz: !!s.schutz, rank: s.rank || null, huelle: s.huelle || hRaum(), form: s.form || null, n, nx, nz, w: nx * CELL, d: nz * CELL, cells: [], spec: s };
+    const b = { id: s.id, title: s.name, name: s.name || 'Beet ' + s.id, x: s.x, z: s.z, h: s.h != null ? s.h : sp.h, y0: 0, hh: 0, type: s.type, wc: s.wc || sp.wc, n0: s.n0 || sp.n0, minr: s.minr || sp.minr, roof: !!s.roof, collar: !!s.collar, twigs: !!s.twigs, net: !!s.net, schutz: !!s.schutz, rank: s.rank || null, huelle: hRaum(s) || s.huelle || null, arm: s.arm || null, form: s.form || null, n, nx, nz, w: nx * CELL, d: nz * CELL, cells: [], spec: s };
     b.y0 = terraceY(b.x, b.z); b.hh = b.h; b.h += b.y0; // y0: Boden unter dem Beet, hh: Höhe des Beetes, h: Oberkante der Erde in der Welt
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
       const q = j * nx + i, sv = s.cells && s.cells[q];
@@ -8051,7 +8160,8 @@ const KC = kat('KC', { W: 1.0, T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0
 const SLUG = kat('SLUG', { W: 0.7, S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3, U: 0.8, Y: 0.6, D: 0.4, N: 0.6, J: 0.5, X: 0.3, A: 0.5, H: 0.3, V: 0.3, I: 0.4, c: 0.1, t: 0, s: 0.1, m: 0.2, a: 0.3, f: 0.4, e: 0.2, r: 0, o: 0, d: 0.4, y: 0.5, i: 0.4, n: 0.15, g: 0.75, h: 0.3, u: 0.3, j: 0, q: 0.1, l: 0.5 });
 // Arbeiten für den Winter, die nur Regentonne und Übergang ins nächste Jahr betreffen (siehe unten)
 const WINTER_ACTS = ['cover', 'empty', 'mend'];
-const NSTART = 75, CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
+const NSTART = REG.startTag || 75, // unter Glas mit Heizung und Lampen beginnt die Rechnung im Januar
+  CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
 // Sprenkler nässt die Blätter: Krautfäule-Druck (Schwelle 1,7) an Sprenklertagen um 0,45 höher, Ausbreitung 0,012 statt 0,004 am Tag (Größenordnung, noch zu prüfen)
 const SPRKP = 0.45, SPRSEV = 0.012;
 // Fassungsvermögen: eine Tonne, mit dem Ausbau zwei verbundene (GARD.tank2); wird bei jeder Rechnung neu gesetzt
@@ -8141,7 +8251,7 @@ const rotOf = (c, k, y) => {
   return [1, ''];
 };
 // Licht: relative Sonnenstunden je Feld und Tag, je Beet zwischengespeichert
-const LDAYS = []; for (let d = 65; d <= 365; d += 10) LDAYS.push(d);
+const LDAYS = []; for (let d = NSTART < 65 ? 5 : 65; d <= 365; d += 10) LDAYS.push(d);
 const sunCache = {};
 const sunSamples = (d) => {
   const key = d + '|' + LAT; if (sunCache[key]) return sunCache[key];
@@ -8214,6 +8324,7 @@ const WARMLIEB = 7, waermeF = (r, warm) => cl01(warm ? (r - 0.6) / 0.4 : (r - 0.
 const waermeSoll = (a, z, b) => { let s = 0; for (let d = a; d < Math.min(366, z); d++) s += Math.max(0, tRef(d) - b); return s; };
 const waermeIst = (a, z, b, hk) => { let s = 0; for (let d = a; d < Math.min(366, z); d++) s += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 + (hk && d >= hk.von ? hk.gm[d] : 0) - b); return s; };
 const reife = (p, hk) => {
+  if (hk && hk.th) return 1;
   const b = BT[p.k] || 5, warm = b >= WARMLIEB, dauer = isPerennial(p.k), h = p.hw0; if (dauer && (!h || h[0] > 366)) return 1;
   const a = dauer ? 60 : Math.floor(p.a), soll = waermeSoll(a, dauer ? h[1] : warm ? (h ? (h[0] + h[1]) / 2 : (p.m0 + Math.min(p.e0, p.m0 + 40)) / 2) : p.m0, b);
   return soll > 0 ? waermeF(waermeIst(a, dauer ? h[1] : p.eP, b, hk) / soll, warm) : 1;
@@ -8224,6 +8335,7 @@ const pheno = (c) => {
   c.plan.forEach((p) => {
     if (isPerennial(p.k) && climNow() && !(p._wx === WX && p._h === hs)) { p.wq = reife(p, hk); p._wx = WX; p._h = hs; }
     if (p.m0 == null || isPerennial(p.k) || (p._wx === WX && p._a === p.a && (p._h || '') === hs)) return;
+    if (hk && hk.th) { thReife(p, hk); p.eP = p.e; p.hwP = p.hw ? p.hw.slice() : null; p._wx = WX; p._a = p.a; p._h = hs; return; }
     const b = BT[p.k] || 5, a = p.a;
     const reach = (x0) => { if (x0 >= 366) return 366; let need = 0; for (let d = a; d < x0; d++) need += Math.max(0, tRef(d) - b); let got = 0, d = a; while (d < 366 && got < need) { got += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 + (hk && d >= hk.von ? hk.gm[d] : 0) - b); d++; } const L = x0 - a, wide = !!climNow(); return Math.round(Math.max(a + (wide ? 0.4 : 0.6) * L, Math.min(wide && b >= WARMLIEB ? 366 : a + (wide ? 2 : 1.6) * L, d, 366))); }; // mit Monatswerten weiter, für heiße und kühle Gegenden (R4)
     p.m = reach(p.m0); const dm2 = p.m - p.m0;
@@ -8307,13 +8419,13 @@ const runSim = (o) => {
   TACTS.forEach((e) => { if (e.t === 'waterT' && e.y === y) twat[e.d] = (twat[e.d] || 0) + 100; });
   ACTS.forEach((e) => { if (e.t === 'kwasser' && (e.y || Y0) === y) twat[e.d] = (twat[e.d] || 0) + KP.wasserL; });
   const LT = new Map(); beds.forEach((b) => bedLight(b, o.lightPart && o.lightPart.b === b ? o.lightPart : null).forEach((a, q) => LT.set(b.cells[q], a)));
-  const pa = list.map((c) => c.plan.map((p) => ({ w: 0, s: 0, sn: 0, sw: 0, l: 0, lw: 0, h: 0, hw: 0, rot: rotOf(c, p.k, y)[0] })));
+  const pa = list.map((c) => c.plan.map((p) => { const v = p.vor ? Math.min(1, p.vor / thDauer(p).m) : 0; return { w: v, s: v * (p.vq || 1), sn: v, sw: v, l: v, lw: v, h: 0, hw: 0, rot: rotOf(c, p.k, y)[0] }; })), heute = Math.floor(st.day); // vor: aus dem Vorjahr weitergewachsen
   const vs = new Float32Array(n), vw = new Float32Array(n);
   let ns, nst, ws, wst, ls, hs, sd, vig, tankA, capA, tapA, fromA, kpA, spA;
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
   if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); capA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
   const cmp = {}, gml = {}, gmUntil = {}, wat = {}, leaf = {}, slug = {}, flc = {}, spr = {}, tie = {}, jaet = {}, jau = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y || HEAPACT.includes(e.t) || (NUTZACT.includes(e.t) && e.t !== 'nputz') || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || e.t === 'fishfeed' || e.t === 'hedgecut' || e.t === 'bathfill' || HACTS.includes(e.t) || e.t === 'rute' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'jauche' ? jau : e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'tie' ? tie : e.t === 'spray' ? spr : e.t === 'weed' || e.t === 'nputz' ? jaet : slug; (m[e.d] = m[e.d] || []).push(e); });
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y || HEAPACT.includes(e.t) || (NUTZACT.includes(e.t) && e.t !== 'nputz') || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || e.t === 'fishfeed' || e.t === 'hedgecut' || e.t === 'bathfill' || HACTS.includes(e.t) || THACTS.includes(e.t) || e.t === 'rute' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'jauche' ? jau : e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'tie' ? tie : e.t === 'spray' ? spr : e.t === 'weed' || e.t === 'nputz' ? jaet : slug; (m[e.d] = m[e.d] || []).push(e); });
   const fleeceOn = {}, tieOn = {};
   // Regentonne im Winter: geleert (Fallrohr umgelegt) bleibt sie bis Jahresende leer. Steht sie in einer strengen Frostnacht
   // (unter −7 °C) noch mehr als halb voll, friert sie auf und reißt; gerissen hält sie nur noch 40 %, bis sie geflickt ist.
@@ -8373,7 +8485,7 @@ const runSim = (o) => {
     (gml[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (!b) return; gmUntil[b.id] = d + 28; const per = Math.min(2, (e.l || 10) / Math.max(1, b.cells.length)); b.cells.forEach((c) => { const q = idx.get(c); if (q != null) pool[q] += per; }); });
     (slug[d] || []).forEach((e) => { slugOff[e.b] = d; }); (flc[d] || []).forEach((e) => { fleeceOn[e.b] = d; }); (tie[d] || []).forEach((e) => { tieOn[e.b] = d; });
     beds.forEach((b) => { const K = b._hk; b._hs = K && d >= K.von ? K.s[d] : -1; b._hd = b._hs === 0 || b._hs === 1; }); // _hs: 0 zu, 1 gelüftet, 2 abgedeckt, −1 keine Hülle; _hd: Dach darüber
-    for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045; pool[q] -= rel; N[q] += (list[q].b.minr + list[q].fn) * tf + rel; W[q] += list[q].b._hd ? 0 : rain * list[q].fr; }
+    for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045, hb = list[q].b._hk; pool[q] -= rel; N[q] += (list[q].b.minr + list[q].fn) * (hb && hb.th ? 0.45 + 0.15 * hb.bo[d] : tf) + rel; W[q] += list[q].b._hd ? 0 : rain * list[q].fr; }
     (jau[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) N[q] += JAUCHE[e.k === 'b' ? 'b' : 'n'].stick; }); }); // Jauche (28j-form.js): wirkt sofort
     const W2 = W.slice(); for (let q = 0; q < n; q++) { const a = NB1[q], k = a.length; if (!k) continue; let s = 0; for (let t = 0; t < k; t++) s += W2[a[t]]; W[q] += 0.18 * (s / k - W2[q]); }
     (wat[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b && beds.includes(b)) give(b, e.mm || 10); });
@@ -8415,8 +8527,8 @@ const runSim = (o) => {
     }
     beds.forEach((b, bi) => { const lf = leaf[d] && leaf[d].some((e) => e.b === b.id); b._kp = kp * (hosts[bi][0] && hosts[bi][1] ? 1.35 : 1) + (b._spr ? SPRKP : 0); b._lf = lf; b._jt = !!jaet[d] && jaet[d].some((e) => e.b === b.id); });
     list.forEach((c, q) => {
-      const b = c.b, cap = c.wc, pi = phaseIdx(c, d), et0 = (b.y0 > 0 ? etTag * HANGET : etTag) * (b._hd ? (b._hs ? 0.8 : 0.65) : 1);
-      const mu = c.mulch || gmUntil[b.id] >= d;
+      const b = c.b, cap = c.wc, pi = phaseIdx(c, d), KT = b._hk && b._hk.th ? b._hk : null, et0 = KT ? KT.et[d] : (b.y0 > 0 ? etTag * HANGET : etTag) * (b._hd ? (b._hs ? 0.8 : 0.65) : 1);
+      const mu = c.mulch || gmUntil[b.id] >= d; if (KT && KT.rinne) thRinneTag(b, d, heute, W, N, q, cap);
       if (pi < 0) { ukGeh(q, b, d, 0, mu); const ev = et0 * (mu ? 0.15 : 0.35) * Math.min(1, W[q] / (0.5 * cap)); W[q] = Math.max(0, W[q] - ev); sev[q] = 0; return; }
       const p = c.plan[pi], k = p.k, g = SS(p.a, p.m, d), uw = ukGeh(q, b, d, g, mu);
       if (d === p.a) { dmg[q] = 0; sev[q] = 0; vs[q] = 0; vw[q] = 0; }
@@ -8430,7 +8542,7 @@ const runSim = (o) => {
         if (capN > 0) { N[q] -= take * N[q] / capN; for (let t = 0; t < nbq.length; t++) { const r = nbq[t][0]; N[r] -= take * spr / nbq[t][1] * N[r] / capN; } }
         sN = LEGUM[k] ? 1 : take / dd;
       }
-      const rl = LT.get(c)[d] * (b._hd ? 0.9 : 1), sL = lightStress(k, rl) * (1 - UK.licht * uw * (1 - g)); // Unkraut überwächst vor allem junge Pflanzen
+      const rl = LT.get(c)[d] * (b._hd ? 0.9 : 1), sL = lightStress(k, rl) * (1 - UK.licht * uw * (1 - g)) * (KT ? thGuete(KT, k, d) : 1); // Unkraut überwächst vor allem junge Pflanzen
       // Krautfäule
       if ((k === 'T' || k === 'P') && d >= SE.krautfaeuleVon) {
         const kpe = b._kp * (b._hd ? (b._hs ? 0.25 : 0.6) : k === 'T' && b.roof ? 0.25 : 1), dach = b._hd || (k === 'T' && b.roof); // zu und ungelüftet schlägt sich Wasser an den Blättern nieder
@@ -8457,7 +8569,8 @@ const runSim = (o) => {
       if (!dry) { nst[q][d] = sN; wst[q][d] = sw; ls[q][d] = sL; hs[q][d] = sev[q]; sd[q][d] = dmg[q]; }
       const A = pa[q][pi];
       if (d < p.m + 10) { const w = gr + 0.002; if (APH[k]) A.ap = (A.ap || 0) + w * APH[k] * apN[bix.get(b)]; A.w += w; A.s += w * sN * sw; A.sn += w * sN; A.sw += w * sw; A.l += w * sL; A.lw += w; vs[q] += w * sN * sw * sL; vw[q] += w; }
-      if (POLL[k] && pollWin(p, d)) { A.pw = (A.pw || 0) + 1; A.po = (A.po || 0) + (1 - Math.exp(-3 * polA * (b._hd ? (b._hs ? 0.8 : 0.15) : 1))) * (1 - NIGHTP * mothLoss(d)); }
+      if (KT && pollAnteil(b, k)) { if (pollGlasWin(p, d)) { A.pw = (A.pw || 0) + 1; A.po = (A.po || 0) + thPoll(b, d, heute); } }
+      else if (POLL[k] && pollWin(p, d)) { A.pw = (A.pw || 0) + 1; A.po = (A.po || 0) + (1 - Math.exp(-3 * polA * (b._hd ? (b._hs ? 0.8 : 0.15) : 1))) * (1 - NIGHTP * mothLoss(d)); }
       const [h0, h1] = p.hw || [p.m, p.e]; if (d >= h0 && d <= h1) { A.h += 1 - (k === 'P' ? 0.45 : 0.85) * sev[q]; A.hw++; }
       A.est = 1 - 0.9 * dmg[q];
       if (!dry) vig[q][d] = vw[q] > 0 ? (vs[q] / vw[q]) * (1 - 0.6 * dmg[q]) : 1;
@@ -8474,7 +8587,7 @@ const runSim = (o) => {
   const yf = pa.map((arr, q) => arr.map((A, i) => {
     if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
     A.room = roomOf(list[q], list[q].plan[i]); A.sp = Math.pow(Math.min(1, A.room), 0.6); // enger gepflanzt: weniger je Pflanze, etwas mehr je m²
-    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * herkRot(list[q].plan[i], A.rot) * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * (list[q].plan[i].wq == null ? 1 : list[q].plan[i].wq) * dauerF(list[q].plan[i]) * waldHemm(list[q], list[q].plan[i]) * formErtrag(list[q], list[q].plan[i]) * maisF(list[q], list[q].plan[i]) * jaucheF(list[q], list[q].plan[i]) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = POLL[list[q].plan[i].k] && A.pw ? 1 - POLL[list[q].plan[i].k] * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i])) * (A.he = hErtrag(list[q].b, list[q].plan[i]));
+    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * herkRot(list[q].plan[i], A.rot) * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * (list[q].plan[i].wq == null ? 1 : list[q].plan[i].wq) * dauerF(list[q].plan[i]) * waldHemm(list[q], list[q].plan[i]) * formErtrag(list[q], list[q].plan[i]) * maisF(list[q], list[q].plan[i]) * jaucheF(list[q], list[q].plan[i]) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = A.pw ? 1 - pollAnteil(list[q].b, list[q].plan[i].k) * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i])) * (A.he = hErtrag(list[q].b, list[q].plan[i]));
   }));
   if (dry) { yf.pa = pa; return yf; }
   list.forEach((c, q) => {
@@ -9573,7 +9686,7 @@ const loadSaved = () => {
 const sanData = () => {
   if (GARD && typeof GARD === 'object' && (!LOCS[GARD.loc] || LOCS[GARD.loc].reg !== REGK)) GARD.loc = REG.loc0; // unbekannter Standort oder aus einer anderen Region (Import, alter Stand)
   const okB = (b) => typeof b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b);
-  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['weed', 'braun', 'kwasser', 'comp', 'water', 'leaf', 'slug', 'fleece', 'tie', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend', 'grass', 'gmulch', 'shoo', 'rinse', 'fishfeed', 'hedgecut', 'bathfill', 'rute', 'jauche'].concat(NUTZACT, HACTS).includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined, l: e.l != null ? Math.round(fin(e.l, 0, 999, 0)) : undefined, k: e.t === 'jauche' ? (e.k === 'b' ? 'b' : 'n') : undefined }));
+  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['weed', 'braun', 'kwasser', 'comp', 'water', 'leaf', 'slug', 'fleece', 'tie', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend', 'grass', 'gmulch', 'shoo', 'rinse', 'fishfeed', 'hedgecut', 'bathfill', 'rute', 'jauche'].concat(NUTZACT, HACTS, THACTS).includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined, l: e.l != null ? Math.round(fin(e.l, 0, 999, 0)) : undefined, k: e.t === 'jauche' ? (e.k === 'b' ? 'b' : 'n') : undefined }));
   // Eingriffe an Obstbäumen: bekannte Art, Baum, Tag, Astgruppe, Schnitt- oder Veredlungsart, Sorte
   TACTS = (Array.isArray(TACTS) ? TACTS : []).filter((e) => e && TACT_T.includes(e.t) && typeof e.tr === 'string' && /^(O[0-9]{1,3}|boerse)$/.test(e.tr) && Number.isFinite(+e.d)).map((e) => { const o = { t: e.t, tr: e.tr, d: Math.round(fin(e.d, 1, 366, 1)), y: Math.round(fin(e.y, 2000, 2200, Y0)) }; if (e.g != null) o.g = Math.round(fin(e.g, -1, 4, -1)); if (typeof e.k === 'string' && (CUTK[e.k] || GRAFTM[e.k])) o.k = e.k; if (typeof e.v === 'string' && sortArt(e.v)) o.v = e.v; return o; }).filter((e) => (e.t !== 'cut' || e.k) && (e.t !== 'graft' || (e.k && e.v && e.g >= 0)) && (e.t !== 'reiser' || e.v)).slice(-600);
   JOUR = (Array.isArray(JOUR) ? JOUR : []).filter((j) => j && ['harvest', 'work', 'note'].includes(j.t) && Number.isFinite(+j.d)).map((j) => ({ t: j.t, d: Math.round(fin(j.d, 1, 366, 1)), y: Math.round(fin(j.y, 2000, 2200, Y0)), b: okB(j.b) ? j.b : undefined, k: CROP[j.k] ? j.k : undefined, kg: j.kg != null ? fin(j.kg, 0, 1000, 0) : undefined, txt: j.txt != null ? String(j.txt).slice(0, 300) : undefined, pic: JPIC.test(j.pic || '') && j.pic.length < 40000 ? j.pic : undefined })).filter((j) => j.t !== 'harvest' || j.k);
@@ -20581,7 +20694,7 @@ const formBauOrt = (B) => { const b = BEDS.find((q) => q.id === B.bed); return b
 const formBauFertig = (B) => {
   const b = BEDS.find((q) => q.id === B.bed); if (!b) return; packGarden();
   if ((b.huelle && !b.huelle.raum) || !formPasst(b.nx, b.nz, B.art)) { toast(FORM[B.art].n + ' passt nicht mehr auf ' + beetQ(b) + '.'); return; }
-  CMD.form(b.id, { k: B.art, y: st.year, d: today() }); toast(FORM[B.art].n + ' ist fertig. ' + ({ huegel: 'In den ersten zwei Jahren gedeihen darauf Starkzehrer wie Kürbis, Tomaten und Kohl.', spirale: 'Oben mögen es Thymian und Rosmarin, unten Minze und Schnittlauch.', keyhole: 'Küchenabfälle kommen jetzt auch in den Korb.' })[B.art], null, null, 8000); if (isCozy()) say(sayV('build_done'), 3200);
+  CMD.form(b.id, { k: B.art, y: st.year, d: today() }); toast(FORM[B.art].n + ' ist fertig. ' + ({ huegel: 'In den ersten zwei Jahren gedeihen darauf Starkzehrer wie Kürbis, Tomaten und Kohl.', spirale: 'Oben mögen es Thymian und Rosmarin, unten Minze und Schnittlauch.', keyhole: 'Küchenabfälle kommen jetzt auch in den Korb.', rinne: 'Salat, Kräuter und Erdbeeren sind hier richtig.' })[B.art], null, null, 8000); if (isCozy()) say(sayV('build_done'), 3200);
 };
 // Form setzen oder wegnehmen (null); ein Beet mit Form ist immer ein Bodenbeet
 CMD.form = (id, f) => { packGarden(); const s = specOf(id); if (!s) return false; if (f) { s.form = sanForm(f); s.type = 'boden'; s.h = 0.1; delete s.rank; delete s.roof; } else delete s.form; applyGarden(false); save(); return true; };
@@ -20593,7 +20706,7 @@ CMD.formBau = (k, id, x, z) => {
 };
 const bedLeer = (b, d) => !b.cells.some((c) => c.plan.some((p) => endOf(p) > d));
 // Warum die Form auf diesem Beet nicht geht, sonst leer
-const formNein = (b, k) => (b.form ? 'Das Beet hat schon eine Form.' : b.huelle && !b.huelle.raum ? 'Über dem Beet steht ' + hName(b.huelle.k) + '.' : !formPasst(b.nx, b.nz, k) ? 'Braucht ' + (k === 'huegel' ? 'mindestens 1,5 × 0,9 m und höchstens 1,8 m Breite' : k === 'spirale' ? '1,2 bis 1,8 m in Breite und Tiefe' : '1,2 bis 2,4 m und eine gerade Zahl von Feldern') + '.' : !bedLeer(b, today()) ? 'Erst muss das Beet leer sein.' : '');
+const formNein = (b, k) => (b.form ? 'Das Beet hat schon eine Form.' : b.huelle && !b.huelle.raum ? 'Über dem Beet steht ' + hName(b.huelle.k) + '.' : !formPasst(b.nx, b.nz, k) ? 'Braucht ' + (k === 'huegel' ? 'mindestens 1,5 × 0,9 m und höchstens 1,8 m Breite' : k === 'spirale' ? '1,2 bis 1,8 m in Breite und Tiefe' : k === 'rinne' ? 'mindestens 1,2 × 0,6 m und höchstens 1,2 m Breite' : '1,2 bis 2,4 m und eine gerade Zahl von Feldern') + '.' : !bedLeer(b, today()) ? 'Erst muss das Beet leer sein.' : '');
 const formPlaceStart = (k) => {
   if (GARD.beds.length >= MAXBEDS) { toast('Mehr als ' + MAXBEDS + ' Beete gehen nicht. Entferne eins oder baue auf einem leeren Beet.'); return; }
   if (st.lvl !== 'garden') goGarden(); objClose(); buildGrid(); packGarden(); const F = FORM[k], A = pzFuer({ spec: { id: '' }, nx: F.nx, nz: F.nz }), w = F.nx * CELL / 2, d = F.nz * CELL / 2;
@@ -20608,7 +20721,7 @@ const formPlaceStart = (k) => {
 const formLos = (k, b, p) => { const id = CMD.formBau(k, b && b.id, p && p.x, p && p.z); if (!id) return; const eta = buildEta(GARD.build); toast('Der Platz ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(formBauOrt(GARD.build), 'kneel', sayV('form_bau'), heart); renderPanel(); };
 // Eine Karte je Bauart; b: für dieses Beet, sonst neues Beet mit Platzwahl
 const formDialog = (b) => {
-  if (b && b.form) { formInfo(b); return; } const ks = Object.keys(FORM), B = GARD.build, d = today(), bild = artBilder(ks, (G, k) => G.add(formModell(k))), drei = b ? !!dreiPlan(b, d) && bedLeer(b, d) : BEDS.some((q) => dreiPlan(q, d) && bedLeer(q, d));
+  if (b && b.form) { formInfo(b); return; } const ks = Object.keys(FORM).filter((k) => formFrei(k) && (!b || !FORM[k].haus || (b.huelle && b.huelle.raum))), B = GARD.build, d = today(), bild = artBilder(ks, (G, k) => G.add(formModell(k))), drei = b ? !!dreiPlan(b, d) && bedLeer(b, d) : BEDS.some((q) => dreiPlan(q, d) && bedLeer(q, d));
   modal('<div class="kicker">' + (b ? beetN(b) : 'Beete & Boden') + '</div><h2 id="dlgT">Permakultur-Beete</h2><div class="note">' + (b ? 'Auf diesem Beet bauen. Es muss leer sein und die richtige Größe haben.' : 'Du suchst einen freien Platz aus, gebaut wird in ein paar Tagen.') + '</div>' + (B ? '<div class="note"><b>Es läuft schon eine Baustelle.</b> ' + esc(buildLine(B)) + '</div>' : '') + '<div class="dekoGrid">'
     + ks.map((k) => { const F = FORM[k], nein = b ? formNein(b, k) : ''; return '<div class="dekoCard artCard">' + (bild[k] ? '<img src="' + bild[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + F.n + '</b><small>' + F.t + ' ' + buildDays(F.schritte) + ' Arbeitstage.' + (nein ? ' ' + esc(nein) : '') + '</small>' + ok(F.beleg) + '</div><button class="btn" data-fo="' + k + '"' + (B || nein ? ' disabled' : '') + '>' + (b ? 'Bauen' : 'Platz wählen') + '</button></div>'; }).join('')
     + '<div class="dekoCard artCard"><div><b>Drei Schwestern</b><small>Mais, Stangenbohnen und Kürbis in einem Beet: Die Bohne klettert am Mais, der Kürbis deckt den Boden zu. Eine Pflanzung aus Mittelamerika.' + (drei ? '' : mj(' Geht auf einem leeren Beet ab 1,2 × 0,9 m, gesät wird im Mai.')) + '</small>' + ok('belegt') + '</div><button class="btn" data-fo="drei"' + (drei ? '' : ' disabled') + '>' + (b ? 'Einplanen' : 'Beet wählen') + '</button></div></div>',
@@ -21064,6 +21177,7 @@ const newYear = (quiet) => {
     } finally { ACTS = keepA; TACTS = keepT; runSim(); }
     st.yrs[y].eff = eff; st.yrs[y].n = mine.filter((e) => !e.l || e.t !== 'nrunde').length + mineT.length;
   }
+  const ueb = new Map(); cells.forEach((c) => { const u = thUebertrag(c); if (u) ueb.set(c, u); });
   cells.forEach((c) => {
     const key = cellKey(c), fams = [...new Set(c.plan.map((p) => FAM[p.k]).filter(Boolean))];
     HIST[key] = (HIST[key] || []).filter((e) => e[0] > y - 5).concat([[y, fams.join(',')]]);
@@ -21073,6 +21187,7 @@ const newYear = (quiet) => {
     const yR = c.plan.find((p) => isPerennial(p.k) && p.a > 1 && p.stop == null);
     const ow = !yR ? c.plan.find((p) => !isPerennial(p.k) && p.stop == null && (p.winter || (CROP[p.k] && CROP[p.k].winter)) && p.a > 240 && endOf(p) > 350) : null;
     if (yR) c.plan = [mkPhase(yR.k, 1, dauerNeu(yR, c.b, y, quiet))];
+    else if (ueb.has(c)) { const u = ueb.get(c); c.plan = fixOverlap([u.p].concat(c.plan.filter((p) => p.a > Math.max(1, u.bis)).map((p) => mkPhase(p.k, p.a, Object.assign({}, p.v ? { v: p.v } : {}, p.ab ? { ab: p.ab } : {}, p.hk ? { hk: p.hk } : {}))))); } // wächst im beheizten Haus einfach weiter
     else if (ow) c.plan = [mkPhase(ow.k, 1, Object.assign({ winter: true, owFrom: ow.a }, ow.v ? { v: ow.v } : {}))];
     else c.plan = fixOverlap(c.plan.map((p) => (isPerennial(p.k) ? mkPhase(p.k, 1, dauerNeu(p, c.b, y, quiet)) : mkPhase(p.k, p.a, Object.assign(p.n !== CROP[p.k].n && !/nächstes/.test(p.n) ? { n: p.n } : {}, p.stop != null ? { stop: p.stop } : {}, p.v ? { v: p.v } : {}, p.ab ? { ab: p.ab } : {}, p.hk ? { hk: p.hk } : {})))));
   });
@@ -21096,7 +21211,7 @@ const swapPairs = () => { const out = []; BEDS.forEach((a, i) => BEDS.forEach((b
 const rotConflicts = () => { const out = []; BEDS.forEach((b) => { const f = new Set(); b.cells.forEach((c) => c.plan.forEach((p) => { const r = rotOf(c, p.k, st.year); if (r[1]) f.add(nmK(p.k)); })); if (f.size) out.push([b, [...f]]); }); return out; };
 // zwei Beete tauschen (aus dem Jahresrückblick)
 const swapBeds = (a, b) => { pushUndo(); packGarden(); const A = specOf(a), B = specOf(b), t = A.cells; A.cells = B.cells; B.cells = t; applyGarden(false); dlg.close(); toast('Beet ' + a + ' und ' + b + ' getauscht'); };
-const EFFN = { water: 'das Gießen', comp: 'der Kompost', slug: 'das Schneckensammeln', leaf: 'das Blätterabzupfen', spray: 'das Läuseabspritzen', fleece: 'das Vlies', tie: 'das Anbinden', turn: 'das Kompostumsetzen', braun: 'das Braune im Kompost', kwasser: 'das Wasser im Kompost', weed: 'das Jäten', jauche: 'die Jauche', T: 'die Baumpflege' };
+const EFFN = { water: 'das Gießen', comp: 'der Kompost', slug: 'das Schneckensammeln', leaf: 'das Blätterabzupfen', spray: 'das Läuseabspritzen', fleece: 'das Vlies', tie: 'das Anbinden', turn: 'das Kompostumsetzen', braun: 'das Braune im Kompost', kwasser: 'das Wasser im Kompost', weed: 'das Jäten', jauche: 'die Jauche', thl: 'das Pflanzenlicht', thw: 'die Wärme', hummel: 'der Hummelkasten', pinsel: 'das Bestäuben', naehr: 'die Nährlösung', T: 'die Baumpflege' };
 // Wirkung der eigenen Arbeit: Vergleich mit derselben Rechnung ohne die Eingriffe des Jahres
 const effLine = (r, plain) => {
   if (!r || r.kg0 == null) return '';

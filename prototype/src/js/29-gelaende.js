@@ -4,7 +4,8 @@
 //   mauer: { N, W, O, S }               Mauer je Seite (Katalog MAUERART in 60c-einfassung.js)
 //   veranda: { y, d }                   Veranda am Westrand vor dem Haus, sie ersetzt den Schuppen (shedStyle 'engawa')
 //   bach: { ost }                       Bach von Nord nach Süd mit Brücke; ost: Abstand vom Ostrand im neuen Garten
-//   innen: Bauart aus HUELLE            der ganze Garten liegt unter Glas (hRaum in 28h-huelle.js)
+//   innen: Bauart aus HUELLE            der Garten liegt unter Glas (hRaum in 28h-huelle.js), beheizt mit REG.treibhaus (29t-treibhaus.js)
+//   hof: Tiefe in m                     Streifen im Freien am Südrand, außerhalb des Glases
 // Das Wohnhaus steht in REG.house, die Einfassung in REG.edge, das Land zum Erweitern in REG.erweiterung.
 // Hier steht, wie hoch der Boden an einer Stelle liegt (terraceY), was die Figur nicht betreten kann (gelSperre), wo Beete stehen dürfen
 // (gRect, gelBeet) und wie Gärten aus älteren Versionen umgebaut werden (umbauF5).
@@ -77,7 +78,7 @@ const nurUnten = (x, z, m) => { const r = gRect(), tr = terrasse(); return x - m
 // Beet (halbe Maße hw, hd) von der Mauerkante, der Treppe und dem Bach wegschieben, dorthin, wo es näher und Platz ist
 const vonBach = (o, hw) => { const m = bachMitte(), r = BACHZ + hw; if (GEL.bach && Math.abs(o.x - m) < r) o.x = o.x > m && m + r + hw <= GARD.lawn.w / 2 ? m + r : m - r; return o; };
 const vonMauer = (o, hw, hd) => {
-  const tr = terrasse(); if (!tr) return vonBach(o, hw);
+  const tr = terrasse(); if (!tr) return vonWand(vonBach(o, hw), hd);
   if (o.z >= tr.zEdge) vonBach(o, hw); const oben = o.z < tr.zEdge, stufe = Math.abs(o.x - tr.stX) < tr.stW / 2 + 0.08 + hw;
   if (tr.t3 && o.z < tr.z0) o.z = Math.min(o.z, tr.z0 - hd - (stufe ? 0.55 : 0.2));
   else if (oben) { o.z = Math.min(o.z, tr.zEdge - hd - (stufe ? 0.55 : 0.2)); if (tr.t3) o.z = Math.max(o.z, tr.z0 + hd + 0.2); } else o.z = Math.max(o.z, tr.zEdge + hd + (stufe ? 0.95 : 0.2));

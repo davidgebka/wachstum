@@ -18,7 +18,7 @@ const HUELLE = kat('HUELLE', {
 });
 const HAUTO = { n: 'Automatischer Fensteröffner', t: 'Ein Zylinder mit Wachs: Es dehnt sich in der Wärme aus und drückt das Fenster auf, ganz ohne Strom. Danach lüftet es sich von selbst.', schritte: [['any', 1, 'Fensteröffner anschrauben']] };
 // Liegt der ganze Garten unter Glas (gelaende.innen), gilt dieses Klima für jedes Beet; gelüftet wird von selbst, abbauen geht nicht
-const hRaum = () => (GEL.innen ? { k: GEL.innen, y: 2000, d: 1, s: 0, auto: 1, raum: 1 } : null);
+const hRaum = (s) => (GEL.innen && (!s || drinnen(s.x, s.z)) ? { k: GEL.innen, y: 2000, d: 1, s: 0, auto: 1, raum: 1 } : null);
 const HACTS = ['hauf', 'hzu'], HTOTEN = 38; // ab so viel Grad drinnen nimmt jede Pflanze Schaden
 const HFRUCHT = kat('HFRUCHT', { T: 1, I: 1, U: 1, Y: 1, W: 1, Q: 1, B: 1, b: 1, e: 1 }); // trägt länger, wenn der Frost später kommt
 const hName = (k) => (REG.huelle && REG.huelle[k] && REG.huelle[k].n) || HUELLE[k].n;
@@ -37,7 +37,7 @@ const hRegel = (b, d) => {
 };
 // Klima eines Beets über das Jahr, je Stand einmal gerechnet: von (erster Tag), s (0 zu, 1 offen, 2 abgedeckt), tx, tn; frost: erster Herbstfrost drinnen
 const hKlima = (b) => {
-  const h = b.huelle; if (!h || h.y > st.year) return null;
+  const h = b.huelle; if (!h || h.y > st.year) return null; if (THAUS && h.raum) return thKlima(b); // beheizt: 29t-treibhaus.js
   const heute = h.auto ? 0 : Math.floor(st.day), key = [h.k, h.y, h.d, h.auto, st.year, heute, h.auto ? '' : ACTS.filter((e) => e.b === b.id && HACTS.includes(e.t)).map((e) => e.t + e.d + '/' + e.y).join()].join('|');
   if (b._hk && b._hkey === key && b._hwx === WX) return b._hk;
   const H = HUELLE[h.k], von = h.y < st.year ? 1 : h.d, s = new Uint8Array(368), tx = new Float32Array(368), tn = new Float32Array(368), gm = new Float32Array(368);
@@ -56,9 +56,9 @@ const hAn = (b, d) => { const K = b.huelle ? hKlima(b) : null; return K && d >= 
 const hDicht = (b, d) => { const K = hAn(b, Math.floor(d)); return !!K && K.s[dI(d)] < 2; };
 const hNacht = (b, d) => { const K = hAn(b, Math.floor(d)); return K ? K.tn[dI(d)] - WX.tmin[dI(d)] : 0; };
 // Saat- und Pflanzfenster in diesem Beet; vor dem Beginn der Rechnung (Mitte März) wird nicht gepflanzt
-const winIn = (x, b) => { const w = WIN[x], h = b && b.huelle; const f = b && b.form ? formFrueh(b) : 0; if (!w || (!h && !f) || isPerennial(x)) return w; const H = h ? HUELLE[h.k] : { frueh: 0, spaet: 0 }; return [Math.max(Math.min(w[0], NSTART), w[0] - H.frueh - f), Math.min(330, w[1] + H.spaet)]; };
+const winIn = (x, b) => { const w = WIN[x], h = b && b.huelle && !(THAUS && b.huelle.raum) ? b.huelle : null; const f = b && b.form ? formFrueh(b) : 0; if (!w || (!h && !f) || isPerennial(x)) return w; const H = h ? HUELLE[h.k] : { frueh: 0, spaet: 0 }; return [Math.max(Math.min(w[0], NSTART), w[0] - H.frueh - f), Math.min(330, w[1] + H.spaet)]; };
 // Mehrertrag durch die längere Ernte: Wurzel aus dem Verhältnis der Erntezeiten, höchstens ein Drittel mehr
-const hErtrag = (b, p) => { if (!b._hk || !HFRUCHT[p.k] || !p.hw || !p.hw0 || p.a < b._hk.von - 30) return 1; const aus = Math.max(7, p.hw0[1] - p.hw0[0]), drin = Math.max(0, p.hw[1] - p.hw[0]); return Math.max(1, Math.min(1.33, Math.sqrt(drin / aus))); };
+const hErtrag = (b, p) => { if (b._hk && b._hk.th) return HFRUCHT[p.k] ? 1.25 : 1; if (!b._hk || !HFRUCHT[p.k] || !p.hw || !p.hw0 || p.a < b._hk.von - 30) return 1; const aus = Math.max(7, p.hw0[1] - p.hw0[0]), drin = Math.max(0, p.hw[1] - p.hw[0]); return Math.max(1, Math.min(1.33, Math.sqrt(drin / aus))); };
 // Hitze unter Glas zusätzlich zur Hitze draußen: Blüten fallen ab der Schwelle der Kultur, ab 38 °C verbrennt alles
 const hHitze = (K, k, p, d) => { if (K.s[d] === 2 || d < p.a + 5) return 0; const t = K.tx[d], H = HEAT[k]; return (H && t > H ? Math.max(0, 0.025 * Math.min(2, (t - H) / 2) - heatDmg(k, p, d)) * (K.s[d] ? 0.3 : 1) : 0) + (K.s[d] === 0 && t > HTOTEN ? 0.05 * Math.min(2, (t - HTOTEN) / 4) : 0); };
 // ---- Aufgaben ----
