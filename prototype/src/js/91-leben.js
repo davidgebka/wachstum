@@ -1,7 +1,7 @@
 // ---------- Leben im Garten: Gesten im Stand, Regenkleidung, Gedanken, Kamera folgt, Zuschauen ----------
 // Alles reine Darstellung; nur im Zuschau-Modus erledigt die Figur Aufgaben, und zwar über dieselben Wege (czRun → CMD) wie ein Knopfdruck.
 // Regen: an manchen Tagen holt die Figur den Schirm, an anderen zieht sie die Regenjacke an; bei Kälte trägt sie die Jacke ohnehin
-const rainWear = () => { if (!isCozy()) return ''; const d = Math.floor(st.day); if (wxNow.rain) return (d * 7919) % 5 < 3 ? 'schirm' : 'jacke'; return wxNow.snow || WX.tmax[dI(d)] < 4 ? 'jacke' : ''; };
+const rainWear = () => { if (!isCozy() || GEL.innen) return ''; const d = Math.floor(st.day); if (wxNow.rain) return (d * 7919) % 5 < 3 ? 'schirm' : 'jacke'; return wxNow.snow || WX.tmax[dI(d)] < 4 ? 'jacke' : ''; };
 SAYS.jacke_an = ['Ich zieh mir die Regenjacke an.', 'Kapuze auf, los geht es.', 'Regenjacke, wo bist du?', 'Mit Jacke ist Regen gar nicht schlimm.', 'Schnell die Jacke holen.', 'Gegen Regen hilft nur die gelbe Jacke.'];
 SAYS.jacke_kalt = ['Brr, ich hol mir die Jacke.', 'Ohne Jacke ist es zu frisch.', 'Jacke an, dann geht es.', 'Kalte Finger, warme Jacke.', 'Erst mal was Warmes anziehen.', 'Heute bleibt die Jacke an.'];
 SAYS.jacke_aus = ['Die Jacke kann wieder in den Schuppen.', 'Ah, es ist wieder angenehm.', 'Jacke aus, Ärmel hoch.', 'So, das war genug Regen.', 'Wieder trocken, schön.', 'Die Sonne kommt raus.'];

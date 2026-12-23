@@ -58,6 +58,7 @@ Der **Steckbrief** steht als erster Abschnitt im Dossier. Er enthält: Idee in z
 | **Pflanzen** | Lieblingspflanzen, die nicht fehlen dürfen; Auswahl, wenn mehr passt, als Platz ist |
 | **Tiere** | Welches Haustier wartet beim ersten Besuch, welche Gäste und Störenfriede, welche Nutztiere? |
 | **Figur und Pause** | Kleidung zur Auswahl, Essen und Trinken, typische Handbewegungen |
+| **Hitze und Winter** | Was macht die Figur hier zum Vergnügen: Schneemann (aus wie vielen Kugeln?), baden, duschen, etwas Eigenes? Was tut sie, wenn es das hier nicht gibt? |
 | **Sprache und Klang** | Dialekt oder Hochsprache, Ton der Sprüche, Musikrichtung, Geräusche |
 | **Küche und Jahr** | Rezepte, Haltbarmachen, Feste und Höhepunkte im Jahr |
 | **Farben** | Leitfarben aus dem Farbtopf; braucht es neue Töne? (Die Palette verantwortet David.) |
@@ -79,7 +80,7 @@ Fehlt eine Quelle oder ein Zugang, wird geschätzt, markiert und weitergearbeite
 
 ## Phase 3: Mechanik
 - Erst die Regel ohne Region formulieren („Boden in Ebenen“, „Klima unter Dach“), dann als Feld ins Schema, dann rechnen, dann zeichnen. Der Kern fragt nie nach dem Namen einer Region.
-- Vorhandenes nutzen: Klima unter Glas (`28h-huelle.js`), Wasserquellen (`REG.water`), Ebenen und Wasserlauf (`29-gelaende.js`), wilde Gäste (`WILDART`), Haltbarmachen (`REG.haltbar`).
+- Vorhandenes nutzen: Klima unter Glas (`28h-huelle.js`), Wasserquellen (`REG.water`), Ebenen und Wasserlauf (`29-gelaende.js`), wilde Gäste (`WILDART`), Haltbarmachen (`REG.haltbar`), Winter und Wasser (`91d-winter-wasser.js`: Schneemann, Wintergast, Dusche, Bach, Regenspeicher). Garten unter Glas: `gelaende.innen`; `wxNow` gilt drinnen, `wxNow.aus` draußen, Regen und Schnee sieht man auf den Scheiben (`glasTick`).
 - Jede Mechanik braucht alles davon: Wirkung in der Rechnung, Bild im Garten, Handgriff mit Aufgabe, Verhalten in allen vier Stufen (die Figur kann es beim Zuschauen allein, in Mithilfe schlägt sie es vor), Erklärung, Eintrag im Gartenbuch, Speichern und Laden, einen Rechentest.
 - Zahlen, Quellen und Schätzungen nach `docs/modell.md`.
 
@@ -131,10 +132,12 @@ Das ist der Schritt, der bei Ligurien und Japan gefehlt hat; deshalb musste dort
 - Rechner 1366 × 820, Handy hoch 393 × 760 und quer 800 × 360, Tablet.
 - Startblick; vier Zeiten im Jahr; Mittag, Abend, Nacht; Regen und das besondere Wetter der Region; alle vier Himmelsrichtungen; nah und fern.
 - Haus, Hütte, Kompost, Speicher, alle Möbel, Vogelscheuche, Hecken und Bäume einzeln und nah.
-- Figur vorn, seitlich, hinten; Regenkleidung; Pause an jedem Sitzplatz; jedes Haustier und jeder wilde Gast.
+- Figur vorn, seitlich, hinten; Regenkleidung; Badesachen; Pause an jedem Sitzplatz; jedes Haustier und jeder wilde Gast.
+- Schneemann, Wintergast und jede Abkühlung, die es hier gibt.
+- Beet, Baum, Hütte und Möbel verschoben und gedreht, auch am Rand, an der Mauer und unter dem Dach.
 - Figur anpassen, Hütte umbauen, Weltkarte, Gartenbuch, Samentüten, „Darstellung“ im abstrakten Modus.
 
-**Durchspielen.** Ein ganzes Jahr in „Gärtnern“ und eins beim Zuschauen, dazu Neuladen mitten im Bau, Landerweiterung, Wechsel in eine andere Region und zurück.
+**Durchspielen.** Ein ganzes Jahr in „Gärtnern“ und eins beim Zuschauen, dazu das Tutorial von Anfang bis Ende, Neuladen mitten im Bau, Landerweiterung, Wechsel in eine andere Region und zurück.
 
 **Rechnen.** Ernte je Quadratmeter, Wasser, Reifezeiten und Schäden mit dem Dossier vergleichen. Unmögliches darf nicht gelingen (Oliven im Schnee), Übliches muss gelingen.
 
@@ -169,4 +172,7 @@ Alle sind bei Ligurien oder Japan vorgekommen und wurden später von Hand behobe
 | Zitrone blühte im Januar | Reife- und Blühzeiten gegen das Dossier halten |
 | Rot stand überall für Rot, auch ohne Rot in der Palette | Oberfläche nur über Rollen, `farben.ui` am Bild prüfen |
 | Nur am Handy oder nur am Rechner geprüft | immer beides |
+| Möbel ragten über Kanten und durchs Dach, der Tisch passte nicht vor die Bank | echte Umrisse, jedes Möbel an Kante, Wand und Dach stellen |
+| Topfbäume blieben im Winter grün, auf dem durchsichtigen Dach lag kein Schnee | jedes Ding in allen vier Jahreszeiten ansehen, auch Töpfe und Dächer |
+| Schneemann und wilder Gast erschienen in einem Garten unter Glas | bei jeder Funktion fragen: Was passiert drinnen, auf Terrassen, ohne Winter? |
 | Neue Funktionen fehlten in einer Region | Neues ist erst fertig, wenn alle Regionen einen eigenen Wert haben |

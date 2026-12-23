@@ -91,9 +91,9 @@ const MUSV = kat('MUSV', {
 });
 // Wetter- & Tageszeit-Einfluss auf die Musik (Regen, Schnee, Wind/Sturm, Hitze, Frost, Abend/Nacht)
 const musEnv = () => {
-  const rain = Math.max(0, Math.min(1, (typeof wxNow !== 'undefined' && wxNow.rain) || 0));
-  const snow = Math.max(0, Math.min(1, (typeof wxNow !== 'undefined' && wxNow.snow) || 0));
-  const cover = Math.max(0, Math.min(1, (typeof wxNow !== 'undefined' && wxNow.cover) || 0));
+  const rain = Math.max(0, Math.min(1, (typeof wxNow !== 'undefined' && wxNow.aus.rain) || 0));
+  const snow = Math.max(0, Math.min(1, (typeof wxNow !== 'undefined' && wxNow.aus.snow) || 0));
+  const cover = Math.max(0, Math.min(1, (typeof wxNow !== 'undefined' && wxNow.aus.cover) || 0));
   const eve = Math.max(0, Math.min(1, typeof eveK !== 'undefined' ? eveK : 0));
   const q = typeof dI === 'function' ? dI(Math.floor(st.day)) : 0;
   const tmax = typeof WX !== 'undefined' && WX && WX.tmax ? (WX.tmax[q] ?? 18) : 18;

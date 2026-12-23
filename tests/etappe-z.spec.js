@@ -29,6 +29,15 @@ test('Schneemann bleibt gespeichert, der Wintergast frisst nichts', async () => 
   }
 });
 
+test('Unter Glas: Schnee und Regen bleiben draußen und auf den Scheiben, kein Schneemann, kein Wintergast, keine Regenjacke', async () => {
+  const r = await rechner({ region: 'prpolar', pruef: true }).evaluate(() => {
+    const E = window.__E, st = window.__st, n = { schnee: 0, regen: 0, drinnen: 0, dach: 0, nass: 0 }; E('glasTick')(0);
+    for (let d = 1; d <= 365; d++) { st.day = d; E('updWeather')(d); E('glasTick')(0); const W = E('wxNow'); if (W.aus.cover > 0.12) n.schnee++; if (W.aus.rain) n.regen++; if (W.rain || W.snow || W.cover || E('winterGast')(d) || E('spassMenue()').some((q) => q[0] === 'schneemann') || E('wearOf')(d).w) n.drinnen++; if (W.aus.cover > 0.12 && E('glasWeiss').every((m) => m.visible)) n.dach++; if (W.aus.rain && E('glasNass').every((m) => m.visible)) n.nass++; }
+    return n;
+  });
+  expect(r.schnee).toBeGreaterThan(20); expect(r).toMatchObject({ drinnen: 0, dach: r.schnee, nass: r.regen });
+});
+
 test('Im Browser: Merkmal in „Planen“ wählt die Pflanze, „Zentrieren“ bleibt beim Zuschauen stehen, Schneemann wird gebaut', async ({ page }) => {
   const errors = await open(page), tx = (f) => page.evaluate((s) => window.__api.tx(new Function('o', 'return ' + s)), f);
   await page.evaluate(() => { window.__st.day = 100; window.__api.focusCell(2); });

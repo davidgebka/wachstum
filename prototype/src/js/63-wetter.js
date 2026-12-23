@@ -5,7 +5,9 @@ const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ colo
 const snowPos = new Float32Array(NDROP * 3), snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
 const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: STYLE.c('flocke'), size: 4.4, sizeAttenuation: false, transparent: true, opacity: 0.96, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
 const DROPS = []; { let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let q = 0; q < NDROP; q++) DROPS.push({ u: r(), v: r(), y: r() * 3, p: r() }); }
-const wxNow = { rain: 0, snow: 0, cover: 0, n: 0 };
+// rain, snow, cover gelten im Garten; aus: dasselbe draußen. Beides ist nur in einem Garten unter Glas verschieden (GEL.innen):
+// Dort fällt nichts herein, Licht, Hügel, Klang und Scheiben (glasTick) richten sich trotzdem nach draußen.
+const wxNow = { rain: 0, snow: 0, cover: 0, n: 0, aus: { rain: 0, snow: 0, cover: 0 } };
 schneeLiegt = () => !st.roots && wxNow.cover > 0.12;
 // Schneedecke: Schnee fällt bei Höchstwerten unter 2 °C, taut ab 3 °C mit etwa 4 mm Wasser je Grad und Tag
 const snowCover = (d) => { let c = 0; for (let q = Math.max(1, d - 40); q <= d; q++) { const tx = WX.tmax[q]; if (tx < 2 && WX.rain[q] > 0.3) c += WX.rain[q]; else if (tx > 3) c = Math.max(0, c - 4 * (tx - 3)); } return Math.min(1, c / 12); };
@@ -14,11 +16,12 @@ const LAWNC = { win: new THREE.Color(GRD.lawn.win || STYLE.c('rasenWinter')), sp
 const updWeather = (d) => {
   const dd = dI(d), r = WX.rain[dd], tx = WX.tmax[dd];
   wxNow.snow = tx < 2 && r > 0.3 ? Math.min(1, r / 6) : 0; wxNow.rain = !wxNow.snow && r >= 1 ? Math.min(1, r / 12) : 0; wxNow.cover = snowCover(dd);
+  wxNow.aus = { rain: wxNow.rain, snow: wxNow.snow, cover: wxNow.cover }; if (GEL.innen) wxNow.rain = wxNow.snow = wxNow.cover = 0;
   let r14 = 0, e14 = 0; for (let q = Math.max(1, dd - 13); q <= dd; q++) { r14 += WX.rain[q]; e14 += WX.et0[q]; }
   const drought = cl01((e14 - r14 - 25) / 35), u = (a, b) => SS(a, b, dd);
   const S = SEAS(); tmpC.copy(LAWNC.win).lerp(LAWNC.spr, u(S.rasenGruenVon, S.rasenGruenBis)); if (dd > S.rasenSommerVon) tmpC.lerp(LAWNC.sum, u(S.rasenSommerVon, S.rasenSommerBis)); if (dd > S.rasenSommerVon && dd < S.rasenTrockenBis) tmpC.lerp(LAWNC.dry, drought * 0.85); if (dd > S.rasenHerbstVon) tmpC.lerp(LAWNC.aut, u(S.rasenHerbstVon, S.rasenHerbstBis)); if (dd > S.rasenWinterVon) tmpC.lerp(LAWNC.win, u(S.rasenWinterVon, S.rasenWinterBis));
   tmpC.lerp(WHITE, wxNow.cover * 0.9); lawnMats[0].color.copy(tmpC); lawnMats[1].color.copy(SIDEC).lerp(WHITE, wxNow.cover * 0.3);
-  const solo = st.roots; rainL.visible = !!wxNow.rain && !solo && !GEL.innen; snowP.visible = !!wxNow.snow && !solo && !GEL.innen; // unter Glas fällt nichts
+  const solo = st.roots; rainL.visible = !!wxNow.rain && !solo; snowP.visible = !!wxNow.snow && !solo;
   wxNow.n = Math.round(NDROP * Math.max(wxNow.rain, wxNow.snow * 0.8) + (wxNow.rain || wxNow.snow ? 60 : 0)); wxNow.n = Math.min(NDROP, wxNow.n);
   rainGeo.setDrawRange(0, wxNow.n * 2); snowGeo.setDrawRange(0, wxNow.n);
   if (SIM && SIM.beck) gelG.traverse((m) => { if (m.userData.vasca) m.visible = SIM.beck[dd] > 15; });
@@ -27,6 +30,7 @@ const updWeather = (d) => {
   else if (SIM && SIM.heap) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd], v = r + m; heapMound.visible = v > 20; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, v / 900)), 1); heapMound.material.color.set(STYLE.c('kompostRohNeu')).lerp(tmpC.set(STYLE.c('kompostReif')), cl01(m / Math.max(1, v) * 1.6)); }
 };
 const animWeather = (t, dt) => {
+  glasTick(t);
   if (!rainL.visible && !snowP.visible) return;
   const g = st.lvl === 'garden', bx = g ? LAWN.x : BEDS[st.bed].x, bz = g ? LAWN.z : BEDS[st.bed].z, w = g ? LAWN.w : 3, dp = g ? LAWN.d : 2.4, top = g ? 3.2 : 1.8;
   const n = wxNow.n, rain = rainL.visible;

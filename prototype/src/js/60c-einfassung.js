@@ -429,12 +429,32 @@ const buildGelaende = () => {
 };
 // Glasdach über dem ganzen Garten (gelaende.innen): Rahmen und First über den Beeten, die Scheiben fast unsichtbar, damit der Blick frei bleibt
 const RAUMH = 3.4;
+// Wetter auf dem Glas (nur Bild): Regen perlt und läuft in Bahnen herab, Schnee liegt an Traufe und Sprossen und lässt in der Mitte frei
+const GLASW = { regen: null, schnee: null }, glasNass = [], glasWeiss = [];
+const glasBild = (art) => {
+  if (GLASW[art]) return GLASW[art]; const c = document.createElement('canvas'), N = 256; c.width = c.height = N; const g = c.getContext('2d'); let z = art === 'regen' ? 11 : 23; const R = () => { z = (z * 16807) % 2147483647; return z / 2147483647; };
+  g.fillStyle = art === 'regen' ? STYLE.c('regen') : TOPF.schnee;
+  if (art === 'regen') for (let i = 0; i < 46; i++) { const x = R() * N, y = R() * N, l = 8 + R() * 46, b = 0.9 + R() * 1.3; [0, -N].forEach((o) => { g.globalAlpha = 0.32; g.fillRect(x, y + o, b, l); g.globalAlpha = 0.85; g.beginPath(); g.arc(x + b / 2, y + o + l, b * 1.35, 0, 7); g.fill(); }); }
+  else for (let i = 0; i < 420; i++) { const x = R() * N, tief = R() * R(), y = N - tief * N * 0.42, r = 4 + 13 * (1 - tief) * R(); g.globalAlpha = 0.5 * (1 - tief * 0.8); [0, -N, N].forEach((o) => { g.beginPath(); g.arc(x + o, y, r, 0, 7); g.fill(); }); }
+  g.globalAlpha = 1; const T = new THREE.CanvasTexture(c); T.wrapS = THREE.RepeatWrapping; T.wrapT = art === 'regen' ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; return (GLASW[art] = T);
+};
+const glasTick = (t) => {
+  if (!GEL.innen || !glasNass.length) return; const A = wxNow.aus, zu = st.roots ? 0 : 1, r = A.rain * zu, s = Math.max(A.cover, A.snow * 0.35) * zu;
+  glasNass.forEach((m) => { m.visible = r > 0; m.material.opacity = 0.35 + 0.4 * r; }); glasWeiss.forEach((m) => { m.visible = s > 0.05; m.material.opacity = Math.min(0.8, 0.25 + 0.6 * s); });
+  if (r && !REDUCE) GLASW.regen.offset.y = (t / 5200) % 1;
+};
 const raumBau = () => {
   const L = GARD.lawn, x = L.w / 2 + 0.06, z0 = -0.2 - L.d / 2 - 0.06, z1 = -0.2 + L.d / 2 + 0.06, F = RAUMH + L.d * 0.16, T = bauTeile(gelG), n = Math.max(2, Math.round(L.w / 2.4)), c = TOPF.papier;
   T.kasten(2 * x + 0.16, 0.24, 0.16, TOPF.schiefer, 0, 0.12, z0); T.kasten(2 * x + 0.16, 0.24, 0.16, TOPF.schiefer, 0, 0.12, z1); [-x, x].forEach((a) => T.kasten(0.16, 0.24, z1 - z0, TOPF.schiefer, a, 0.12, -0.2));
   for (let i = 0; i <= n; i++) { const a = -x + 2 * x * i / n; [z0, z1].forEach((z) => { T.stab([a, 0, z], [a, RAUMH, z], 0.03, c); T.stab([a, RAUMH, z], [a, F, -0.2], 0.026, c); }); }
   [z0, z1].forEach((z) => T.stab([-x, RAUMH, z], [x, RAUMH, z], 0.035, c)); T.stab([-x, F, -0.2], [x, F, -0.2], 0.035, c); T.fertig();
   const glas = () => new THREE.MeshBasicMaterial({ color: TOPF.papier, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }), sch = (w, h, px, py, pz, rx, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glas()); m.position.set(px, py, pz); m.rotation.set(rx, ry, 0); gelG.add(m); };
+  glasNass.length = glasWeiss.length = 0; // Dach: je Seite eine Fläche mit der Unterkante an der Traufe
+  const lage = (art, w, h, setze) => { const T = glasBild(art), q = new THREE.PlaneGeometry(w, h), uv = q.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / (art === 'regen' ? 2.4 : h), uv.getY(i) * (art === 'regen' ? h / 2.4 : 1));
+    const m = new THREE.Mesh(q, new THREE.MeshBasicMaterial({ map: T, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide })); m.visible = false; m.renderOrder = 6; setze(m); gelG.add(m); (art === 'regen' ? glasNass : glasWeiss).push(m); };
+  const halb = (z1 - z0) / 2, lang = Math.hypot(halb, F - RAUMH), neig = Math.atan2(halb, F - RAUMH);
+  [1, -1].forEach((s) => ['regen', 'schnee'].forEach((art) => lage(art, 2 * x, lang, (m) => { m.rotation.order = 'YXZ'; m.position.set(0, (RAUMH + F) / 2 + 0.02, -0.2 + s * halb / 2); m.rotation.set(-neig, s > 0 ? 0 : Math.PI, 0); })));
+  [z0, z1].forEach((z) => lage('regen', 2 * x, RAUMH, (m) => m.position.set(0, RAUMH / 2, z))); [-x, x].forEach((a) => lage('regen', z1 - z0, RAUMH, (m) => { m.position.set(a, RAUMH / 2, -0.2); m.rotation.y = Math.PI / 2; }));
   [z0, z1].forEach((z) => sch(2 * x, RAUMH, 0, RAUMH / 2, z, 0, 0)); [-x, x].forEach((a) => sch(z1 - z0, RAUMH, a, RAUMH / 2, -0.2, 0, Math.PI / 2));
 };
 buildHouse();

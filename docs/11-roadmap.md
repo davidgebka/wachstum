@@ -14,7 +14,7 @@
 | **X** | [Erste Stunde](#etappe-x--erste-stunde-) (X1–X11): Einstieg für neue Spieler | ✅ 23.12. (`v0.53` bis `v0.56`) |
 | **Y** | [Offen für jede Region](#etappe-y--offen-für-jede-region) | ✅ 23.12. (`v0.57`) |
 | **Z** | [Aus dem Spieltest](#etappe-z--aus-dem-spieltest) (Z1–Z5) | ✅ 23.12. (`v0.58`) |
-| **7** | Island (Gewächshaus, 2030) | als Nächstes, erst auf Davids Go |
+| **7** | Island (Gewächshaus, 2030) | **läuft seit 23.12.**, Stand im [Dossier](regionen/island.txt) |
 | **8** | New York, Community Garden (1970er) | danach |
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
 | **10 ff.** | Kenia; in Klammern Kerala, Xochimilco, Aotearoa | später |
@@ -162,14 +162,13 @@ Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELW
 - **Klima unter Dach:** Temperatur aus Erdwärme und Lüften, Frost nur bei Ausfall, Luftfeuchte als eigener Wert.
 - **Licht:** im Winter Pflanzenlampen mit Strom, im Sommer schattieren.
 - **Kein Regen:** Gießen ist Pflicht, Wasser aus Hahn oder Regenrinne, Umlaufsystem. Bestäubung mit Hummelkasten oder von Hand.
-- **Draußen** Wetter, Schnee, Polarlicht und Mitternachtssonne durch Glas; das wirkt nur indirekt.
+- **Draußen** Wetter, Schnee, Polarlicht und Mitternachtssonne durch Glas; das wirkt nur indirekt. Regen und Schnee kommen nie herein, man sieht sie auf den Scheiben (✅ 23.12., gilt für jeden Garten unter Glas).
 - **Pause:** Kaffee drinnen am Glashaustisch, noch zu recherchieren.
 - Im Dossier fehlen viele Anbaudaten, siehe `regionen/README.md`.
 
 ### Vorher zu klären
 - **New York:** eigenes Klimapaket oder Szenario auf einer Brachfläche?
 - **Levante:** Standort (an-Nabk oder Homs), Niederschlagsreihe, Schriftbild der Inschriften, Umfang der Liturgie, Quellen nacharbeiten. Sprechblasen Arabisch, Inschriften Syrisch.
-- **Tropen und Südhalbkugel:** Der Jahreszeiten-Kalender (`47-jahreszeiten.js`) kennt nur Winter und Sommer. Er braucht Beginn und Ende der Regenzeit und darf nicht voraussetzen, dass der 1. Januar im Winter liegt (Etappe Y, Y2).
 
 ### Was jede Region mitbringt
 Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustiere und Besuchstiere mit Namen, Nutztiere, Startgarten und Sprechblasen in der Landessprache. Jede Region wird einzeln veröffentlicht. Dazu kommen ihre **beliebtesten Pflanzen** (I14, Ziel insgesamt etwa 100; die drei vorhandenen Regionen in Teilen nachziehen) und **eigene Schädlinge** statt überall derselben Rollen (I16).

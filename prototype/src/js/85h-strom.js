@@ -186,13 +186,13 @@ const eveTick = (t, dt) => {
   hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveK);
   eveSky.style.opacity = eveK.toFixed(3);
   jahrTick(st.day, sunL.userData.hoch != null ? sunL.userData.hoch : 1);
-  if (REGEN_SCHLEIER) rainWash.style.opacity = (wxNow.rain * 0.72 * (1 - eveK)).toFixed(3);
+  if (REGEN_SCHLEIER) rainWash.style.opacity = (wxNow.aus.rain * 0.72 * (1 - eveK)).toFixed(3);
   if (typeof bgHillPaths !== 'undefined' && bgHillPaths.length) {
-    const hk = eveK.toFixed(2) + '|' + wxNow.cover.toFixed(2) + '|' + wxNow.rain.toFixed(2);
+    const hk = eveK.toFixed(2) + '|' + wxNow.aus.cover.toFixed(2) + '|' + wxNow.aus.rain.toFixed(2);
     if (hk !== hillLastK) {
       hillLastK = hk;
       bgHillPaths.forEach((p, i) => {
-        hillTmp.copy(hillDay[i]).lerp(hillRain[i], wxNow.rain * 0.75).lerp(hillWin[i], wxNow.cover * 0.85).lerp(hillEve[i], eveK);
+        hillTmp.copy(hillDay[i]).lerp(hillRain[i], wxNow.aus.rain * 0.75).lerp(hillWin[i], wxNow.aus.cover * 0.85).lerp(hillEve[i], eveK);
         p.setAttribute('fill', '#' + hillTmp.getHexString());
       });
     }

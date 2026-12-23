@@ -142,8 +142,8 @@ STYLE.nachAn = function (R, nc) {
 STYLE.nachTick = function (hemi, sunL, ref) {
   const U = this.nachU; if (!U) return;
   U.uSonne.value.copy(sunL.position).normalize(); U.uBrettOff.value.copy(U.uSonne.value).multiplyScalar(0.12).y += 0.05;
-  const rain = typeof wxNow !== 'undefined' ? (wxNow.rain || 0) : 0;
-  const snow = typeof wxNow !== 'undefined' ? (wxNow.snow || 0) : 0;
+  const rain = typeof wxNow !== 'undefined' ? (wxNow.aus.rain || 0) : 0;
+  const snow = typeof wxNow !== 'undefined' ? (wxNow.aus.snow || 0) : 0;
   U.uWetterSh.value = Math.max(0.15, 1 - rain * 0.78 - snow * 0.35);
   const hc = hemi.color, sc = sunL.color, h = hemi.intensity, s = sunL.intensity;
   const r = Math.min(1.2, (hc.r * h + sc.r * s) / ref), g = Math.min(1.2, (hc.g * h + sc.g * s) / ref), b = Math.min(1.2, (hc.b * h + sc.b * s) / ref);
