@@ -1,6 +1,6 @@
 # 11 – Roadmap (Gesamtplan & aktueller Stand)
 
-**Stand: 22. Dezember 2026** · **`v0.41`** (Etappe F fertig bis auf F7.8, die neue Palette, die getrennt entsteht; F0: acht Fehler aus der Sammlung vom 22.12.; davor Etappe 6 – Japan/Tōhoku).
+**Stand: 23. Dezember 2026** · **`v0.45`** (Etappen F, N und M fertig; offen aus F nur F7.8, die neue Palette, die getrennt entsteht).
 
 > **Kurzüberblick – wo stehen wir gerade?**
 > - **✅ Fertig (`v0.19`–`v0.21`):** Süddeutschland in der Hybrid-Optik, Review-Wellen 1–4, Etappe 3c (Bézier-Gärtnerin & Papier-Puppen-Tiere), **Etappe 4** (D3 Weltkarte & „Meine Gärten“, R8 Freischaltung & Naturbuch, A3 Deko-Katalog) und **B1-Grundlagen** (R4b, R4c, endliche Zisterne).
@@ -11,7 +11,7 @@
 > - **✅ Etappe N – sechs Nutztiere (`v0.42`, 23.12.)**: Hühner, Bienen, Laufenten, Schafe, Ziegen, Seidenraupen, siehe eigener Abschnitt.
 > - **✅ Etappe M, Schritt M1 (`v0.44`, 23.12.)**: Beim Zuschauen baut und stellt die Figur selbst um (Sitzplätze, Beete, Regenspeicher, Kompost), mit Grund, Anhalten und Zurücknehmen (`28v-vorhaben.js`, `91c-vorhaben.js`).
 > - **✅ Etappe M, Schritte M2 und M3 (`v0.45`, 23.12.)**: In Mithilfe schlägt die Figur vor (Ja, Später, Nein). Neue Vorhaben: Wasserschale, Nistkasten, Teich, Hecke, Bienen, Hühner, Laufenten, neues Land. Bericht beim Wechsel aus dem Zuschauen.
-> - **⏭️ Als Nächstes (wartet auf Davids Go):** **Island (Etappe 7)** → New York → Levante.
+> - **⏭️ Als Nächstes, vor den neuen Regionen (beschlossen 23.12.):** **Etappe P – Projekt aufräumen**, dann **Etappe U – UI-Prüfung und Verbesserungen**, siehe eigener Abschnitt. Erst danach **Island (Etappe 7)** → New York → Levante.
 
 Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. `09`, `10`, `12` und `13` bleiben als Nachschlagewerk für Details, Quellen und Reviews.
 
@@ -35,7 +35,10 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 | **6** | ✅ Erledigt | **Japan (Tōhoku)** als volles Paket, dazu regionale Musik/Vogelrufe, UI v2, Bug-Batch 1 & 2, basis20-Palette | Umgesetzt als **`v0.26`–`v0.28`** (21.12.) |
 | **F** | ✅ `v0.41` bis auf F7.8 (Palette) | **Fundament & Sammlung** (37 Punkte vom 22.12. und Runde 2): F0 Bugs ✅ (`v0.29`) → F0b Bugs Runde 2 ✅ (`v0.30`) → F1 Regelwerk ✅ (`v0.31`) → F2 Maßstab/Raster ✅ (`v0.32`) → F3 Palette ✅ (`v0.33`) → F4 Kataloge ✅ (`v0.36`) → F5 Ligurien/Japan ✅ (`v0.37`) → F6 Mechanik-Tiefe ✅ (`v0.38`, `v0.39`) → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E25** |
 | **N** | ✅ `v0.42` | **Sechs Nutztiere:** Hühner und Bienen überall, Laufenten (Süddeutschland, Japan), Schafe (Süddeutschland), Ziegen (Ligurien), Seidenraupen (Japan) | Abschnitt „Nutztiere“ |
-| **7** | ⏳ Offen (nach F) | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
+| **M** | ✅ `v0.45` | **Stufen mit Sinn:** Zuschauen baut selbst, Mithilfe schlägt vor, Bericht beim Wechsel | Abschnitt D5 |
+| **P** | ⏭️ Als Nächstes | **Projekt aufräumen:** alte Roadmaps, Aufträge, Entwürfe, Bilder, Werkzeuge, Zweige | Abschnitt „Vor den neuen Regionen“ |
+| **U** | ⏳ nach P | **UI-Prüfung und Verbesserungen:** alle Bildschirme und Stufen, Handy und Rechner | Abschnitt „Vor den neuen Regionen“ |
+| **7** | ⏳ Offen (nach P und U) | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
 | **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
 | **9** | ⏳ Offen | **Levante, Klostergarten** (Mittelalter) | Syrisch-orthodoxes Kloster; Dossier vorhanden (`docs/regionen/levante.txt`) |
 | **10 ff.** | ⏳ Später | Kenia; optional Kerala, Xochimilco (Chinampas); Frühbeet/Gewächshaus, Saatgutformen | Kalender nach Regenzeit, Mehrschichtigkeit |
@@ -55,7 +58,40 @@ Die Simulation einer Region (Klima, Kulturen, Tiere) hängt nicht am Stil. Sie k
 
 ---
 
-## Etappe F – Fundament & Sammlung (⏭️ als Nächstes, beschlossen 22.12.)
+## Vor den neuen Regionen: Etappen P und U (beschlossen 23.12.)
+
+### Etappe P – Projekt aufräumen
+**Ziel:** Wer das Projekt öffnet, findet eine gültige Roadmap, eine Handvoll aktueller Dokumente und nichts, was in die Irre führt. Am Spiel ändert sich nichts.
+
+- **P1 Bestandsliste:** jede Datei außerhalb des Spielcodes bekommt einen Vorschlag: behalten, zusammenführen, archivieren oder löschen, mit Grund und Verweisen darauf. **David gibt die Liste frei, vorher wird nichts gelöscht.**
+- **P2 Roadmap:** `09-roadmap.md` ist abgelöst. Aus `11-roadmap.md` (rund 700 Zeilen) kommen die erledigten Etappen in ein Archiv; übrig bleiben Stand, nächste Schritte und gültige Entscheidungen (E-Nummern bleiben auffindbar).
+- **P3 Dokumente:** `01`–`08`, `10`, `10b`, `12`, `13` und `docs/auftraege/` auf Gültigkeit prüfen; was noch gilt, in wenige aktuelle Dokumente übernehmen. README und AGENTS.md verweisen danach nur auf Gültiges. Die Dossiers in `docs/regionen/` bleiben, sie sind die Grundlage der nächsten Regionen.
+- **P4 Bilder und Entwürfe:** `docs/stil/` (34 MB, davon 142 Bilder und Entwürfe in `c1`, `c1-eigen`, `c1-varianten`) und `tests/stil/` (27 MB) sichten. Vorher klären, was Prüfungen oder die Palettenarbeit noch brauchen. Die Git-Historie wird nicht umgeschrieben.
+- **P5 Code und Werkzeuge:** ungenutzte Funktionen, Stile und Hilfsskripte finden. Jede Entfernung mit den üblichen Prüfungen; `vergleich-sued.json`, die Reihenfolge von `LOCS` und die Farbwerte bleiben unberührt.
+- **P6 Zweige auf GitHub:** 13 alte Zweige neben Curie und dem Arbeitszweig. Zwei enthalten nichts Eigenes, elf haben eigene Commits (21 bis 127) und werden erst durchgesehen. Gelöscht wird nur nach Freigabe.
+
+**Fertig, wenn:** kein Verweis ins Leere zeigt, alle Prüfungen grün sind und nur noch eine Roadmap gilt.
+
+### Etappe U – UI-Prüfung und Verbesserungen
+**Ziel:** Die Oberfläche wirkt wie aus einem Guss und ist ohne Erklärung verständlich, zuerst am Handy.
+
+- **U1 Bestandsaufnahme:** alle Bildschirme, Fenster, Karten, Meldungen und Platzierhilfen in allen vier Stufen und drei Regionen, Handy hoch und quer und Rechner, mit Bildern. Auch volle Zustände: mehrere Meldungen zugleich, lange Texte, volle Gärten.
+- **U2 Prüfen** nach diesen Fragen, die alle aus Davids Rückmeldungen stammen:
+  - **Rangfolge:** Was ist jetzt wichtig? Liegt nie etwas übereinander, das zugleich gelesen werden muss?
+  - **Formen:** Gleiches sieht gleich aus. Nur Knöpfe sehen aus wie Knöpfe, Beschriftungen nicht.
+  - **Ein Weg:** keine doppelten Knöpfe oder Namen, keine zwei „⋯“ auf einem Bild.
+  - **Fester Platz:** Stufenwahl und Ortswechsel sind immer am selben Ort; Statuszeilen und Texte verschieben den Garten nicht.
+  - **Schließen:** Was nur informiert, geht mit einem Tipp daneben zu.
+  - **Platzieren:** freie und gesperrte Flächen sind schattiert, Griffe zum Ändern der Größe sind sichtbar, überall gleich.
+  - **Ton:** keine harten schwarzen Kästen, saubere Ränder und Zeilenumbrüche.
+- **U3 Befundliste** mit Bildern und Vorschlägen, nach Wirkung geordnet. **David wählt aus, bevor gebaut wird.**
+- **U4 Umsetzen** in Paketen, gemeinsame Bausteine statt Einzelkorrekturen, Bilder vorher und nachher; Regeln in `docs/stil/meldungen.md` nachziehen.
+
+**Nicht dabei:** Farbwerte und Palettensystem, die David getrennt überarbeitet (F7.8). Farbprobleme werden nur notiert.
+
+---
+
+## Etappe F – Fundament & Sammlung (✅ bis auf F7.8, beschlossen 22.12.)
 
 > Grundlage: Sammlung von 37 Bugs und Verbesserungen vom 22.12. Viele zeigen, dass Maßstab, Palette, die Grenze zwischen global und regional sowie die Kataloge noch nicht für viele Regionen tragen. Deshalb gilt **E20: erst das Fundament, dann neue Regionen**. Island, New York und Levante entstehen danach direkt auf dem neuen Fundament. Die Nummern `#n` verweisen auf die Sammlung, `R2-x.y` auf die **Runde 2** (`docs/auftraege/runde-2-spezifikation.txt`). Doppeltes ist zusammengelegt, jeder Punkt steht an genau einer Stelle (Tabelle am Ende des Abschnitts).
 
