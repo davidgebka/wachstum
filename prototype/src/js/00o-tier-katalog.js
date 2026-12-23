@@ -158,7 +158,6 @@ const NATIV_TIER = (() => {
 
   // Kopf nach Spezies, Stimmung & Extras (funktioniert für Hund, Katze & künftige Arten)
   let BAND = null; // Halsband (R2-2.1): Farbe für das Tier, das gerade gezeichnet wird
-  let HEADC = null; // Kopffarbe, wenn sie vom Fell abweicht (schwarz-weiß: schwarzer Kopf)
   const drawHead = (g, spec, opts) => {
     const { x, y, fur, dark, light, earCol, innerCol, ink, noseCol, tongueCol, cheekCol, glanzCol, ears, mood, isCat, spots, mask, rot } = opts;
     const headP = p2d(TIER_FORMEN.head[spec.head] || TIER_FORMEN.head.dog);
@@ -174,7 +173,7 @@ const NATIV_TIER = (() => {
     drawEar(g, ears, earUp ? -6 : -7, earUp ? -9 : -5, dk(earCol, 0.14), dk(innerCol, 0.1), earUp ? -0.24 : 0.28);
 
     // Kopf-Außenkontur (flaches Papier ohne Rand)
-    g.fillStyle = HEADC || fur;
+    g.fillStyle = fur;
     g.fill(headP);
 
     // Gesichtsfleck / Maske / Tigerstreifen auf der Stirn
@@ -251,7 +250,7 @@ const NATIV_TIER = (() => {
 
   // Gemeinsamer Vierbeiner-Zeichner für Hund, Katze und künftige regionale Arten
   const drawQuadruped = (g, cfg) => {
-    BAND = cfg.band || null; HEADC = cfg.headCol || null;
+    BAND = cfg.band || null;
     const spec = TIER_KAT.species.get(cfg.species) || TIER_KAT.species.get('dog');
     const isCat = !!cfg.isCat;
     const pose = cfg.pose || 'walk';
@@ -418,8 +417,7 @@ const NATIV_TIER = (() => {
 
   // Öffentliche Drop-in-Signaturen
   const drawDog = (g, o, pose, f) => {
-    const fell = (typeof DOGFUR !== 'undefined' && DOGFUR[o && o.fur]) || ['#a87447', '#6c4424', '#f2dfc0', null];
-    const [fur, dark, light, spots] = fell;
+    const [fur, dark, light, spots] = (typeof DOGFUR !== 'undefined' && DOGFUR[o && o.fur]) || ['#a87447', '#6c4424', '#f2dfc0', null];
     const hc = (typeof HAUSC !== 'undefined' && HAUSC) || {};
     drawQuadruped(g, {
       species: (o && o.species) || 'dog',
@@ -441,7 +439,6 @@ const NATIV_TIER = (() => {
       cheekCol: 'rgba(218,125,120,0.45)',
       glanzCol: hc.hundGlanz || '#ffffff',
       crumbCol: hc.hundKruemel || dk(roleCol('E', '#6e5034'), 0.1),
-      headCol: fell[5] || null,
     });
   };
 

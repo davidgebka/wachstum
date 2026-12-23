@@ -167,7 +167,7 @@ Object.assign(STYLE.stile.papier, {
     herz: '@R.l',
   },
   haustiere: {
-    hundFell: { braun: ['@B', '@B.d', '@Bh'], schwarz: ['@K', '@K', '@Grau.d'], hell: ['@HolzL', '@Holz', '@C.l'], gefleckt: ['@C.l', '@C.d', '@Weiss', ['@K.l', '@Y.d']], schwarzweiss: ['@C.l', '@K', '@C.l', ['@C.l', '@K'], 'linear-gradient(135deg,#2b2725 50%,#f6f3ec 50%)', '@K'] },
+    hundFell: { braun: ['@B', '@B.d', '@Bh'], schwarz: ['@K', '@K', '@Grau.d'], hell: ['@HolzL', '@Holz', '@C.l'], gefleckt: ['@C.l', '@C.d', '@Weiss', ['@K.l', '@Y.d']], schwarzweiss: ['@K', '@K', '@C.l', ['@C.l', '@C.l'], 'linear-gradient(135deg,#2b2725 50%,#f6f3ec 50%)'] },
     katzeFell: { weiss: '@C.l', getigert: '@Or', grau: '@Metall.d', schwarz: '@K.d', dreifarbig: '@Y.l' },
     katzeWeiss: { fur: '@C.l', dark: '@C.d', light: '@Weiss', pink: '@P', eye: '@Oliv', ink: '@B.d', stripe: false },
     hundTinte: '@K',
