@@ -294,7 +294,7 @@ dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 @media (max-width:600px){.chrEd{grid-template-columns:minmax(0,1fr)}#chrPrev{width:160px;height:192px}}
 #bubble{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 10px));background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:14px;padding:8px 12px;max-width:230px;display:flex;align-items:center;gap:8px;box-shadow:3px 3px 0 var(--sh);z-index:2}
 #bubble[hidden]{display:none}#bubble{pointer-events:none;user-select:none;-webkit-user-select:none}#bubble button{pointer-events:auto}
-.critTip{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 8px));width:max-content;max-width:260px;background:var(--panel);color:var(--ink);border-radius:10px;padding:7px 11px;font-weight:700;font-size:12.5px;line-height:1.35;box-shadow:3px 3px 0 var(--sh);z-index:4;pointer-events:none;border:1.5px solid var(--frame)}
+.critTip{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 8px));width:max-content;max-width:260px;background:var(--tg);color:var(--ink);border-radius:10px;padding:7px 11px;font-weight:700;font-size:12.5px;line-height:1.35;box-shadow:3px 3px 0 var(--sh);z-index:4;pointer-events:none;border:1.5px solid var(--frame)}
 .critTip[hidden]{display:none}
 #bubble::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--frame);border-bottom:0}
 #bubble.below{transform:translate(-50%,10px)}#bubble.below::after{bottom:auto;top:-8px;border:8px solid transparent;border-bottom-color:var(--frame);border-top:0}
@@ -579,7 +579,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 .dekoIco{width:46px;height:46px;border-radius:12px;background:var(--soft);border:1.5px solid var(--line);display:grid;place-items:center;flex-shrink:0}.dekoIco svg{width:32px;height:32px}
 .artCard img{border-radius:10px;background:var(--soft);flex-shrink:0}.dekoCard .btn{flex-shrink:0;padding:0 12px;height:34px;font-size:12.5px}
 .dekoPlaced{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#tipp{position:fixed;inset:auto;margin:0;max-width:min(270px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;line-height:1.35;pointer-events:none;box-shadow:2px 2px 0 var(--sh)}#tipp.fest{background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);font-weight:600;font-size:13px;padding:10px 12px;box-shadow:3px 3px 0 var(--sh)}
+#tipp{position:fixed;inset:auto;margin:0;max-width:min(270px,calc(100vw - 16px));background:var(--tg);color:var(--ink);border:1.5px solid var(--frame);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;line-height:1.35;pointer-events:none;box-shadow:2px 2px 0 var(--sh)}#tipp.fest{background:var(--panel);color:var(--ink);border:1.5px solid var(--frame);font-weight:600;font-size:13px;padding:10px 12px;box-shadow:3px 3px 0 var(--sh)}
 #schnell{display:none}body.cozy #schnell{display:flex;position:absolute;left:12px;bottom:76px;gap:8px;z-index:2}#schnell button{width:54px;height:54px;border-radius:16px;border:1.5px solid var(--frame);background:var(--panel);display:grid;place-items:center;padding:0;box-shadow:2px 3px 0 var(--sh)}#schnell svg{width:34px;height:34px}body.watch #schnell{display:none!important}
 #zentr{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:4;height:44px;border-radius:22px;border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:13px;padding:0 16px 0 12px;display:flex;align-items:center;gap:7px;box-shadow:2px 2px 0 var(--sh)}#zentr[hidden]{display:none}body.sheetOn #zentr,body.sheetOn #schnell{display:none!important}
 @media (max-width:820px) and (max-aspect-ratio:5/4){body.cozy #schnell{bottom:88px}#schnell button{width:48px;height:48px}#schnell svg{width:30px;height:30px}}
@@ -703,7 +703,7 @@ body.platzwahl .bedLbl{display:none!important}#stage{user-select:none;-webkit-us
 .bedLbl{transition:opacity .25s}.bedLbl.leise{opacity:.12}
 body.watch .bedLbl.still{opacity:0}
 /* Beetnamen sind Schildchen am Stab, keine Knöpfe: eckig, ohne Rahmen und Schatten; die Tippfläche bleibt groß */
-.bedLbl{background:none;border:0;box-shadow:none;border-radius:0;height:44px;padding:0 9px 12px;font-size:12px;font-weight:700;isolation:isolate}
+.bedLbl{touch-action:none;background:none;border:0;box-shadow:none;border-radius:0;height:44px;padding:0 9px 12px;font-size:12px;font-weight:700;isolation:isolate}
 .bedLbl::before{content:"";position:absolute;inset:7px 0 13px;z-index:-1;border-radius:3px;background:color-mix(in srgb,var(--panel) 90%,transparent)}
 .bedLbl::after{content:"";position:absolute;left:50%;bottom:0;width:3px;height:13px;margin-left:-1.5px;z-index:-1;background:color-mix(in srgb,var(--ink) 62%,transparent)}
 .bedLbl.drop{background:none}.bedLbl.drop::before{background:var(--wa)}
@@ -20031,6 +20031,15 @@ aside.dataset.tab = st.sideTab;
 const hots = [...document.querySelectorAll('.hot')];
 hots.forEach((b) => { b.onclick = () => { const c = cells[st.sel]; c.cut[+b.dataset.i] = Math.floor(st.day); cutVer++; refresh(true); scheduleThumbs(); save(); goal('geiz'); }; });
 const lblBox = $('#bedLbls');
+// Ziehen, das auf einem Beetschild beginnt, bewegt den Garten wie überall sonst; ein Tipp öffnet weiter das Beet
+let lblZug = null;
+lblBox.addEventListener('pointerdown', (e) => { lblZug = e.button === 0 && e.isPrimary ? { id: e.pointerId, x: e.clientX, y: e.clientY, e } : null; });
+addEventListener('pointermove', (e) => {
+  if (!lblZug || e.pointerId !== lblZug.id || !e.isTrusted) return; if (!e.buttons) { lblZug = null; return; } if (Math.hypot(e.clientX - lblZug.x, e.clientY - lblZug.y) < 6) return;
+  const z = lblZug; lblZug = null; canvas.dispatchEvent(new PointerEvent('pointerdown', { pointerId: z.id, pointerType: e.pointerType, isPrimary: true, button: 0, buttons: 1, clientX: z.x, clientY: z.y, shiftKey: e.shiftKey, bubbles: true }));
+  canvas.dispatchEvent(new PointerEvent('pointermove', { pointerId: z.id, pointerType: e.pointerType, isPrimary: true, buttons: 1, clientX: e.clientX, clientY: e.clientY, bubbles: true })); if (!canvas.hasPointerCapture(z.id)) canvas.setPointerCapture(z.id);
+});
+['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => { lblZug = null; }));
 // Beschriftungen neu, sobald sich die Beete ändern (Löschen, Hinzufügen, Umbenennen)
 let lbls = [];
 const buildLbls = () => {
@@ -20163,7 +20172,7 @@ const following = () => isCozy() && !eveOn && !!st.follow && !folgeP;
 const followTick = (t, dt) => {
   if (!following() || st.lvl !== 'garden' || anim || ptrs.size || drag || paintS || tourI >= 0) return;
   // steht die Figur am Rand, bleibt trotzdem der Garten im Bild
-  const zx = Math.max(-LAWN.w / 2 + 3, Math.min(LAWN.w / 2 - 3, FIG.x * 0.75)), zz = Math.max(-LAWN.d / 2 + 2, Math.min(LAWN.d / 2 - 2, FIG.z * 0.75));
+  const zx = Math.max(-LAWN.w / 2 + 2.2, Math.min(LAWN.w / 2 - 2.2, FIG.x)), zz = Math.max(-LAWN.d / 2 + 1.5, Math.min(LAWN.d / 2 - 1.5, FIG.z));
   const k = Math.min(1, dt * 2.2), dx = zx - st.tx, dz = zz - st.tz; if (Math.abs(dx) + Math.abs(dz) < 0.004) return;
   st.tx += dx * k; st.tz += dz * k; applyCam();
 };

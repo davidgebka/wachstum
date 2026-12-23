@@ -50,7 +50,7 @@ test('Karten sperren nichts und gehen von selbst zu, außer man liest darin; Rü
   const errors = await open(page), auf = (ms, lesen) => page.evaluate(([m, l]) => window.__api.tx((o) => { o.karte('<h2>Test</h2><p>Text</p>', null, () => { window.__zu = (window.__zu || 0) + 1; }, m); const k = document.querySelector('#away'); if (l) k.dispatchEvent(new PointerEvent('pointerenter')); return k.open && !k.matches(':modal'); }), [ms, lesen]); // Zustand im selben Schritt lesen: langsame Rechner sehen die kurze Karte sonst nie
   expect(await auf(300)).toBe(true); await expect(page.locator('#away')).toBeHidden(); await expect.poll(() => page.evaluate(() => window.__zu)).toBe(1);
   expect(await auf(700, true)).toBe(true); await page.waitForTimeout(1100); await expect(page.locator('#away')).toBeVisible();
-  await page.click('#infoBtn'); await expect(page.locator('#dlg')).toBeVisible(); await page.click('#dlg .dlgX'); await page.click('#away .dlgX'); await expect(page.locator('#away')).toBeHidden();
+  await page.click('#infoBtn'); await expect(page.locator('#dlg')).toBeVisible(); await page.click('#dlg .dlgX'); /* der Tipp daneben schließt die Karte (v0.43) */ await expect(page.locator('#away')).toBeHidden();
   await page.evaluate(() => { window.__api.tx((o) => { o.GARD.deko = [{ id: 'b1', k: 'holzbank', x: 3, z: 3, r: 0 }]; }); window.__api.open('deko'); });
   await page.click('[data-dkdel=b1]'); expect(await page.evaluate(() => window.__api.tx((o) => (o.GARD.deko || []).length))).toBe(0);
   await page.click('#toast button'); expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.deko.length))).toBe(1); expect(errors).toEqual([]);

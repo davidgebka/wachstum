@@ -154,6 +154,15 @@ aside.dataset.tab = st.sideTab;
 const hots = [...document.querySelectorAll('.hot')];
 hots.forEach((b) => { b.onclick = () => { const c = cells[st.sel]; c.cut[+b.dataset.i] = Math.floor(st.day); cutVer++; refresh(true); scheduleThumbs(); save(); goal('geiz'); }; });
 const lblBox = $('#bedLbls');
+// Ziehen, das auf einem Beetschild beginnt, bewegt den Garten wie überall sonst; ein Tipp öffnet weiter das Beet
+let lblZug = null;
+lblBox.addEventListener('pointerdown', (e) => { lblZug = e.button === 0 && e.isPrimary ? { id: e.pointerId, x: e.clientX, y: e.clientY, e } : null; });
+addEventListener('pointermove', (e) => {
+  if (!lblZug || e.pointerId !== lblZug.id || !e.isTrusted) return; if (!e.buttons) { lblZug = null; return; } if (Math.hypot(e.clientX - lblZug.x, e.clientY - lblZug.y) < 6) return;
+  const z = lblZug; lblZug = null; canvas.dispatchEvent(new PointerEvent('pointerdown', { pointerId: z.id, pointerType: e.pointerType, isPrimary: true, button: 0, buttons: 1, clientX: z.x, clientY: z.y, shiftKey: e.shiftKey, bubbles: true }));
+  canvas.dispatchEvent(new PointerEvent('pointermove', { pointerId: z.id, pointerType: e.pointerType, isPrimary: true, buttons: 1, clientX: e.clientX, clientY: e.clientY, bubbles: true })); if (!canvas.hasPointerCapture(z.id)) canvas.setPointerCapture(z.id);
+});
+['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => { lblZug = null; }));
 // Beschriftungen neu, sobald sich die Beete ändern (Löschen, Hinzufügen, Umbenennen)
 let lbls = [];
 const buildLbls = () => {

@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.43",
-    "generatedAt": "2026-12-23T07:22:53.732Z",
+    "generatedAt": "2026-12-23T07:36:38.992Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -2376,7 +2376,7 @@
       "ground": {
         "soil": [
           "#543222",
-          "#8c5432"
+          "#543222"
         ],
         "path": "#9a9690",
         "lawn": {

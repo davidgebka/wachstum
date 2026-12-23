@@ -1,6 +1,6 @@
 # Meldungen und Fenster
 
-Alle Meldungen, Leisten und Hinweise sind heller Papiergrund (`--panel`) mit Rand und Schatten wie die Knöpfe, nie schwarze Kästen; Schwarz (`--ink`) markiert nur, was ausgewählt ist.
+Alle Meldungen, Leisten und Hinweise sind heller Papiergrund (`--panel`) mit Rand und Schatten wie die Knöpfe, nie schwarze Kästen. Hinweise und Tiererklärungen sind zartgrün (`--tg`), damit sie nicht wie die Sprechblase der Figur aussehen; Schwarz (`--ink`) markiert nur, was ausgewählt ist.
 
 Drei Formen, mehr gibt es nicht. Grundsatz: Was von selbst kommt, sperrt nie den Garten.
 

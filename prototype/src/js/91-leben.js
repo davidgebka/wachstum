@@ -76,7 +76,7 @@ const following = () => isCozy() && !eveOn && !!st.follow && !folgeP;
 const followTick = (t, dt) => {
   if (!following() || st.lvl !== 'garden' || anim || ptrs.size || drag || paintS || tourI >= 0) return;
   // steht die Figur am Rand, bleibt trotzdem der Garten im Bild
-  const zx = Math.max(-LAWN.w / 2 + 3, Math.min(LAWN.w / 2 - 3, FIG.x * 0.75)), zz = Math.max(-LAWN.d / 2 + 2, Math.min(LAWN.d / 2 - 2, FIG.z * 0.75));
+  const zx = Math.max(-LAWN.w / 2 + 2.2, Math.min(LAWN.w / 2 - 2.2, FIG.x)), zz = Math.max(-LAWN.d / 2 + 1.5, Math.min(LAWN.d / 2 - 1.5, FIG.z));
   const k = Math.min(1, dt * 2.2), dx = zx - st.tx, dz = zz - st.tz; if (Math.abs(dx) + Math.abs(dz) < 0.004) return;
   st.tx += dx * k; st.tz += dz * k; applyCam();
 };

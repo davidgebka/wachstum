@@ -151,8 +151,8 @@ test('#32 „Während du weg warst“ sperrt nichts: Garten und Leiste bleiben b
   await expect(page.locator('.sideTabs [data-st=garten]')).toHaveAttribute('aria-selected', 'true');
   await page.click('.tempo [data-s="0.05"]');
   expect(await page.evaluate(() => window.__st.speed)).toBe(0.05);
-  await expect(page.locator('#away')).toBeVisible();
-  await page.keyboard.press('Escape');
+  await expect(page.locator('#away')).toBeHidden(); // der Tipp daneben hat den Bericht zugleich geschlossen (v0.43)
+  await zeigen(); await page.keyboard.press('Escape');
   await expect(page.locator('#away')).toBeHidden();
   await zeigen(); await page.click('#away [data-x=close]');
   await expect(page.locator('#away')).toBeHidden();
