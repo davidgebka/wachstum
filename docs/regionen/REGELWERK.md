@@ -158,6 +158,15 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | `listSep` | außer Süd | Wort für „und“ in Aufzählungen |
 | `bloomMsg` | außer Süd | Meldungen zur ersten Blüte |
 | `haltbar` | freiwillig | Ernte trocknen (`28f-haltbar.js`): `ort` offen in der Sonne oder unter dem Dach, `sachen` mit Kultur, Menge, Trockentagen und Jahreszeit. Fehlt das Feld, gibt es keine Verarbeitung. In Rezepten heißt Getrocknetes `h:id` |
+
+### Tiere
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `nutz` | freiwillig | Nutztiere (`28n-nutztiere.js`): welche Arten es hier gibt, mit Rasse, Farben, Bauweise und Namen. Eine Art, die fehlt, gibt es in der Region nicht. In Rezepten heißen ihre Waren `n:id` |
+
+### Sprache und Ziele
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
 | `recipes` | außer Süd | Regionale Rezepte |
 | `goals` | außer Süd | Ziele, mit den Hut-Zielen `korbT`, `folge`, `fleiss` |
 | `chapters` | außer Süd | Kapitel aus gültigen Ziel-Kennungen; Pflicht, sobald es `goals` gibt |

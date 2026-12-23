@@ -49,6 +49,7 @@ const awayReport = (d0, d1, got) => {
   const hv = Object.entries(byCrop).sort((a, b) => b[1] - a[1]);
   row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="' + UIC.weiss + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14l-2 9H7z"/><path d="M9 10l3-5 3 5"/></svg>', UIC.ernteRot, hv.length ? 'Geerntet: ' + hv.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') + '.' : 'Nichts reif geworden.');
   if (got && Object.keys(got).length) row(basketSVG(UIC.weiss).replace('width="30" height="26"', 'width="18" height="16"'), UIC.nachbarin, 'Deine Nachbarin hat für dich geerntet, was sonst verdorben wäre: ' + Object.entries(got).map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') + '. Es liegt im Vorratskorb.');
+  if (got && nutzAlle().length) row(basketSVG(UIC.weiss).replace('width="30" height="26"', 'width="18" height="16"'), UIC.nachbarin, 'Um deine Tiere hat sie sich auch gekümmert. ' + (nutzZeile() ? 'Im Vorrat dieses Jahr: ' + Object.keys(NWARE).filter((id) => nutzVon(NWARE[id].art) && nutzVorrat(id) > 0).map(nutzMenge).join(', ') + '.' : ''));
   const w0 = SIM.tap[dI(d0)] + SIM.from[dI(d0)], w1 = SIM.tap[dI(d1)] + SIM.from[dI(d1)], f = SIM.from[dI(d1)] - SIM.from[dI(d0)];
   row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="' + UIC.weiss + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/></svg>', UIC.wasserZeile, (w1 - w0 > 0.5 ? (autoWater ? 'Automatisch gegossen: ' : 'Gegossen: ') + Math.round(w1 - w0) + ' l: ' + Math.round(f) + ' l Regenwasser aus der Tonne, ' + Math.round(w1 - w0 - f) + ' l ' + zweitW() + '.' : 'Nicht gegossen.') + ' Tonne jetzt ' + Math.round(SIM.tank[dI(d1)]) + ' l.');
   const ev = []; BEDS.forEach((b) => { const seen = {}; b.cells.forEach((c) => c.plan.forEach((p) => { const nm = nmK(p.k); if (seen[nm + p.a]) return; seen[nm + p.a] = 1; if (p.a > d0 && p.a <= d1) ev.push([p.a, nm + ' gesetzt']); if (p.hw && p.hw[0] > d0 && p.hw[0] <= d1) ev.push([p.hw[0], nm + ' erntereif']); if (p.e > d0 && p.e <= d1) ev.push([p.e, nm + ' abgeräumt']); })); });
@@ -65,6 +66,7 @@ const awayReport = (d0, d1, got) => {
 // Dann kommt der Bericht von selbst und geht auch von selbst wieder; wer „Rückblick“ tippt, schließt ihn selbst.
 const showAway = (d0, nb) => {
   const d1 = Math.floor(st.day); if (d1 - Math.floor(d0) < 1) return;
+  if (nb && nutzFuell(Math.floor(d0) + 1, d1)) { runSim(); refresh(true); }
   karte(awayReport(d0, d1, nb && isCozy() ? nbPick(Math.floor(d0), d1) : null), null, () => { st.seen = Math.floor(st.day); save(); }, nb ? 45000 : 0);
 };
 $('#doAway').onclick = () => { if (st.seen > st.day) st.seen = Math.max(NSTART, Math.floor(st.day) - 7); showAway(Math.min(st.seen, Math.floor(st.day) - 7)); };

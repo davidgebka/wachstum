@@ -31,6 +31,8 @@ try {
 
 // 2. Kern-Tabellen laden
 const SAYS = eval('({' + read('64-sprueche.js').match(/const SAYS = \{([\s\S]*?)\n\};/)[1] + '})');
+// Waren der Nutztiere: Kennung → Tierart (28n1 bis 28n6)
+const WARE = Object.fromEntries(fs.readdirSync(JS_DIR).filter((f) => /^28n\d/.test(f)).flatMap((f) => [...read(f).matchAll(/^NWARE\.(\w+) = \{[^\n]*?art: '(\w+)'/gm)].map((m) => [m[1], m[2]])));
 const sayKeys = Object.keys(SAYS).filter((k) => k !== 'rast');
 
 const ambBlock = read('92-klang.js').match(/const AMBK = \{([\s\S]*?)\n\};/)[1];
@@ -177,7 +179,7 @@ for (const [k, R] of Object.entries(REGIONS)) {
     if (!Array.isArray(R.recipes) || R.recipes.length < 6) bad(`${k}: fewer than 6 regional recipes`);
     else {
       R.recipes.forEach(([id, , ing]) => Object.keys(ing).forEach((ck) => {
-        if (!cropKeys.has(ck) && !(R.haltbar && R.haltbar.sachen.some((s) => 'h:' + s.id === ck))) bad(`${k}: recipe '${id}' uses unknown crop '${ck}'`);
+        if (!cropKeys.has(ck) && !(R.haltbar && R.haltbar.sachen.some((s) => 'h:' + s.id === ck)) && !(ck.startsWith('n:') && R.nutz && R.nutz[WARE[ck.slice(2)]])) bad(`${k}: recipe '${id}' uses unknown crop '${ck}'`);
       }));
       ok(`${k}: ${R.recipes.length} recipes valid`);
     }

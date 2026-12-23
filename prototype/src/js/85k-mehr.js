@@ -42,6 +42,7 @@ const bauenItems = () => {
       !GARD.feeder ? ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => CMD.feeder())] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => CMD.feed())] : null),
       !GARD.scare ? ['Vogelscheuche aufstellen', 'Schützt reife Erdbeeren vor Vögeln', run(() => (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) && OBJRUN.craftScare && !GARD.build ? OBJRUN.craftScare() : scarePlaceStart()))] : null
     ].filter(Boolean)],
+    nutzArten().length ? ['Nutztiere', nutzItems(run)] : null,
     [SHN().n + (regCan('power') ? ' & Strom' : ''), [
       [GARD.build ? 'Baustelle ansehen' : SHN().n + ' gestalten', GARD.build ? buildLine(GARD.build) : 'Dach, Farbe, Fenster und Stil anpassen', run(() => shedKitDialog())],
       GARD.build ? ['Baustelle abbrechen', 'Laufendes Bauvorhaben beenden', run(() => CMD.buildStop())] : null,
@@ -57,7 +58,7 @@ const bauenItems = () => {
       dekoList().length ? ['Aufgestelltes ansehen', dekoList().length + ' von ' + DEKO_MAX + ' Teilen stehen im Garten, hier auch abbauen', run(() => dekoDialog())] : null,
       hasLawn() && !FIG.mow ? [WTXT().tun, WTXT().info, run(() => { startMow(); })] : null
     ].filter(Boolean))]
-  ];
+  ].filter(Boolean);
 };
 // Ein flacher Katalog (R2-4.5): alles in einer Liste, oben Suche und Schnellfilter. gruppe: gleich mit diesem Filter öffnen
 ACT.bauen = (gruppe) => {

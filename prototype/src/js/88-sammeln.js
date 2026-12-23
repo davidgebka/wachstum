@@ -106,6 +106,8 @@ const newYear = (quiet) => {
   const y = st.year, hk = harvestByK(cells, 1, 366), tot = Object.values(hk).reduce((s, v) => s + v, 0);
   let rain = 0; for (let d = 1; d <= 366; d++) rain += WX.rain[d];
   st.yrs[y] = { kg: +tot.toFixed(1), by: Object.fromEntries(Object.entries(hk).map(([k, v]) => [k, +v.toFixed(1)])), tap: Math.round(SIM.tap[366]), from: Math.round(SIM.from[366]), rain: Math.round(rain), loc: GARD.loc };
+  { const N = {}; st.day = 366; Object.keys(NWARE).forEach((id) => { const n = nutzVorrat(id); if (n > 0.005) N[id] = Math.round(n * 100) / 100; }); if (Object.keys(N).length) st.yrs[y].nutz = N; }
+  const nutzC = {}; if (SIM.nutz) nutzAlle().forEach((o) => { if (NUTZ[o.k].jahr1 && SIM.nutz[o.k]) nutzC[o.k] = NUTZ[o.k].jahr1(o, SIM.nutz[o.k]); });
   // Was die eigenen Handgriffe gebracht haben: dieselbe Rechnung einmal ohne die Eingriffe dieses Jahres (nur lesen, danach wieder wie vorher)
   // Je Art des Handgriffs noch einmal ohne genau diese, damit der Rückblick sagt, was am meisten gebracht hat
   const mine = ACTS.filter((e) => (e.y || Y0) === y), mineT = TACTS.filter((e) => e.y === y && e.t !== 'reiser');
@@ -121,7 +123,7 @@ const newYear = (quiet) => {
         eff[t] = [+(tot - sum(h)).toFixed(2), bk, +bd.toFixed(2)];
       });
     } finally { ACTS = keepA; TACTS = keepT; runSim(); }
-    st.yrs[y].eff = eff; st.yrs[y].n = mine.length + mineT.length;
+    st.yrs[y].eff = eff; st.yrs[y].n = mine.filter((e) => !e.l || e.t !== 'nrunde').length + mineT.length;
   }
   cells.forEach((c) => {
     const key = cellKey(c), fams = [...new Set(c.plan.map((p) => FAM[p.k]).filter(Boolean))];
@@ -142,6 +144,8 @@ const newYear = (quiet) => {
   if (SIM.heap) st.heap0 = [y + 1, Math.round(SIM.heap.raw[366]), Math.round(SIM.heap.mat[366]), +SIM.heap.braun[366].toFixed(2), +SIM.heap.feucht[366].toFixed(2)];
   if (hogHome()) st.hedgehog = true;
   st.pick = st.pick.filter((p) => p.y >= y - 1);
+  nutzAlle().forEach((o) => { if (nutzC[o.k]) Object.assign(o, nutzC[o.k]); }); // 28n-nutztiere.js: Stand der Tiere zum Jahreswechsel
+  ACTS = ACTS.filter((e) => !(NUTZACT.includes(e.t) && e.t !== 'nfrei' && e.t !== 'nputz' && (e.y || Y0) < y)); // alte Stallrunden braucht keiner mehr, die Summen stehen in st.yrs
   st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
   undoStack.length = 0; // Rückgängig über den Jahreswechsel würde Bäume und Boden ins alte Jahr zurücksetzen
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); save();
@@ -176,6 +180,7 @@ const czYearDlg = (y) => {
   if (w && w.k.length) h += '<div class="note">Deine Wünsche: ' + w.got.length + ' von ' + w.k.length + ' erfüllt' + (w.got.length ? ' (' + w.got.map(nmK).join(', ') + ')' : '') + '.</div>';
   h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || UIC.kulturStandard) + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg</small></div>').join('') + '</div><div class="note">Selbst geerntet: <b>' + kg(mine) + ' kg</b>. Der Garten hat ' + kg(r.kg) + ' kg getragen.</div>'
     : '<div class="note">Diesmal ist nichts im Korb gelandet. Der Garten hat ' + kg(r.kg) + ' kg getragen. Nächstes Jahr: reife Beete mit „Ernten“ einsammeln.</div>';
+  if (r.nutz) h += '<div class="note">Von deinen Tieren: <b>' + nutzJahrText(r) + '</b>.</div>';
   h += effLine(r);
   if (gs.length) h += '<h3>Erreicht</h3><ul class="czQ done">' + gs.map(([id, t, ds]) => '<li><i></i><div><b>' + t + '</b><span>' + ds + (Object.values(HATGOAL).includes(id) ? ' · neuer Hut' : '') + '</span></div></li>').join('') + '</ul>';
   h += '<h3>Fürs neue Jahr</h3>';
@@ -183,6 +188,7 @@ const czYearDlg = (y) => {
   else h += '<div class="note">Ein paar Pflanzen möchten umziehen, weil ihre Familie letztes Jahr schon dort stand: ' + conf.map(([b, f]) => 'Beet ' + b.id + ' (' + f.join(', ') + ')').join('; ') + '.</div>' + (sp ? '<div class="btnrow"><button class="btn" data-swap="' + sp[0].id + '|' + sp[1].id + '">Beet ' + sp[0].id + ' und ' + sp[1].id + ' tauschen</button></div>' : '<div class="note">Im Beet über „Säen und pflanzen“ kannst du einzelne Felder neu belegen.</div>');
   modal(h, (el) => { el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); swapBeds(a, b); }; }); });
 };
+const nutzJahrText = (r) => Object.keys(r.nutz || {}).filter((id) => NWARE[id]).map((id) => esc(NWARE[id].z(+r.nutz[id] || 0))).join(', ');
 const showYear = (y) => {
   if (isCozy()) { czYearDlg(y); return; }
   const r = st.yrs[y], best = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3), conf = rotConflicts();
@@ -190,6 +196,7 @@ const showYear = (y) => {
   h += '<div class="row"><i style="background:' + UIC.ernteRot + '">kg</i><div>Geerntet: <strong>' + kg(r.kg) + ' kg</strong>' + (best.length ? ', vor allem ' + best.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') : '') + '.</div></div>';
   h += '<div class="row"><i style="background:' + UIC.wasser + '">l</i><div>' + r.rain + ' mm Regen. Gegossen ' + (r.tap + r.from) + ' l: ' + r.from + ' l Regenwasser aus der Tonne, ' + r.tap + ' l ' + zweitW() + '.</div></div>';
   if (r.kg0 != null) h += '<div class="row"><i style="background:' + UIC.ertragMit + '">♥</i><div>' + effLine(r, true) + '</div></div>';
+  if (r.nutz) h += '<div class="row"><i style="background:' + UIC.korbBraun + '">♥</i><div>Von deinen Tieren: ' + nutzJahrText(r) + '.</div></div>';
   if (st.hedgehog) h += '<div class="row"><i style="background:' + UIC.stamm + '">♥</i><div>' + fauna('schnecke').a + ' ' + fauna('schnecke').n + ' hat ' + (hogHome() || { t: 'im Laubhaufen' }).t + ' überwintert.</div></div>';
   h += '</div><h3>Fruchtfolge für ' + st.year + '</h3>';
   if (!conf.length) { h += '<div class="note">Keine Konflikte: Jede Kultur steht auf einem Feld, auf dem ihre Familie lange genug pausiert hat.</div>'; goal('folgefrei'); }

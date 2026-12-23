@@ -13,6 +13,10 @@ unlockReg('hat:sugegasa', { cat: 'kleid', label: 'Sugegasa (Reishut)', hint: 'T�
 unlockReg('pet:schildkroete', { cat: 'tier', label: 'Landschildkröte', hint: 'Ligurien oder Jahr 2', defaultFree: false, year: 2, region: 'lig' });
 unlockReg('deko:dusche', { cat: 'deko', label: 'Außendusche', hint: 'Ab Jahr 2 oder nach „Zehn Kilo“', defaultFree: false, year: 2, goal: 'kg10' });
 unlockReg('deko:metalltisch', { cat: 'deko', label: 'Metalltisch', hint: 'Nach der ersten Ernte', defaultFree: false, goal: 'ernte1' });
+// aus eigener Wolle und Seide (28n4-schafe.js, 28n6-seide.js)
+unlockReg('hat:woll', { cat: 'kleid', label: 'Wollmütze', hint: 'Aus eigener Schafwolle stricken', defaultFree: false, goal: 'nt_muetze' });
+unlockReg('extra:seidentuch', { cat: 'kleid', label: 'Seidentuch', hint: 'Aus eigener Seide weben', defaultFree: false, goal: 'nt_schal' });
+unlockReg('deko:seidenlaterne', { cat: 'deko', label: 'Seidenlaterne', hint: 'Aus eigener Seide bauen', defaultFree: false, goal: 'nt_laterne' });
 unlockReg('deko:holzbank', { cat: 'deko', label: 'Holzbank', hint: 'Standard im Garten', defaultFree: true });
 unlockReg('deko:plastikstuhl', { cat: 'deko', label: 'Plastikstuhl', hint: 'Standard im Garten', defaultFree: true });
 

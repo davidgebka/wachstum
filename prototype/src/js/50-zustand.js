@@ -17,13 +17,13 @@ const CHR = {
   boots: kleidFarben('boots', CHRC.boots),
   bootArt: ['stiefel', 'sandale', 'gummi'],
   hat: ['keiner', 'stroh', 'muetze', 'sonne', 'kranz', 'kappe', 'basecap', 'basken', 'fischer'],
-  extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'guertel']
+  extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'seidentuch', 'guertel']
 };
 // besondere Hüte: kommen mit erreichten Zielen, sonst ohne Wirkung
 const HATGOAL = { sonne: 'korbT', kranz: 'folge', kappe: 'fleiss' };
 const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 3, hairC: 2, beard: 'keiner', glasses: 'keine', top: 1, topArt: 'tee', over: 'keins', overC: 2, face: 'normal', pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins', wetter: true };
 const chrHatsNow = () => {
-  const base = CHR.hat.slice(), rH = typeof REG !== 'undefined' && REG && REG.chr && Array.isArray(REG.chr.hats) ? REG.chr.hats : [];
+  const base = CHR.hat.concat(isFrei('hat:woll') ? ['woll'] : []), rH = typeof REG !== 'undefined' && REG && REG.chr && Array.isArray(REG.chr.hats) ? REG.chr.hats : [];
   rH.forEach((h) => { if (!base.includes(h)) base.push(h); });
   return base;
 };
@@ -37,7 +37,7 @@ const sanChr = (o) => {
   r.name = typeof o.name === 'string' ? cleanTxt(o.name, 18).trim() || CHR0.name : CHR0.name;
   ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots'].forEach((k) => { r[k] = idx(k, o[k]); });
   ['pants', 'pattern', 'extra', 'beard', 'glasses', 'topArt', 'bootArt', 'over', 'face'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
-  r.hat = chrHatsNow().includes(o.hat) ? o.hat : CHR0.hat;
+  r.hat = (o.hat === 'woll' || chrHatsNow().includes(o.hat)) ? o.hat : CHR0.hat;
   r.wetter = o.wetter !== false; // Kleidung nach Wetter
   if (o.own) r.own = true;
   return r;
@@ -92,7 +92,7 @@ const loadSaved = () => {
 const sanData = () => {
   if (GARD && typeof GARD === 'object' && (!LOCS[GARD.loc] || LOCS[GARD.loc].reg !== REGK)) GARD.loc = REG.loc0; // unbekannter Standort oder aus einer anderen Region (Import, alter Stand)
   const okB = (b) => typeof b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(b);
-  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['weed', 'braun', 'kwasser', 'comp', 'water', 'leaf', 'slug', 'fleece', 'tie', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend', 'grass', 'gmulch', 'shoo', 'rinse', 'fishfeed', 'hedgecut', 'bathfill'].includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined, l: e.l != null ? Math.round(fin(e.l, 0, 999, 0)) : undefined }));
+  ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['weed', 'braun', 'kwasser', 'comp', 'water', 'leaf', 'slug', 'fleece', 'tie', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend', 'grass', 'gmulch', 'shoo', 'rinse', 'fishfeed', 'hedgecut', 'bathfill'].concat(NUTZACT).includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined, l: e.l != null ? Math.round(fin(e.l, 0, 999, 0)) : undefined }));
   // Eingriffe an Obstbäumen: bekannte Art, Baum, Tag, Astgruppe, Schnitt- oder Veredlungsart, Sorte
   TACTS = (Array.isArray(TACTS) ? TACTS : []).filter((e) => e && TACT_T.includes(e.t) && typeof e.tr === 'string' && /^(O[0-9]{1,3}|boerse)$/.test(e.tr) && Number.isFinite(+e.d)).map((e) => { const o = { t: e.t, tr: e.tr, d: Math.round(fin(e.d, 1, 366, 1)), y: Math.round(fin(e.y, 2000, 2200, Y0)) }; if (e.g != null) o.g = Math.round(fin(e.g, -1, 4, -1)); if (typeof e.k === 'string' && (CUTK[e.k] || GRAFTM[e.k])) o.k = e.k; if (typeof e.v === 'string' && sortArt(e.v)) o.v = e.v; return o; }).filter((e) => (e.t !== 'cut' || e.k) && (e.t !== 'graft' || (e.k && e.v && e.g >= 0)) && (e.t !== 'reiser' || e.v)).slice(-600);
   JOUR = (Array.isArray(JOUR) ? JOUR : []).filter((j) => j && ['harvest', 'work', 'note'].includes(j.t) && Number.isFinite(+j.d)).map((j) => ({ t: j.t, d: Math.round(fin(j.d, 1, 366, 1)), y: Math.round(fin(j.y, 2000, 2200, Y0)), b: okB(j.b) ? j.b : undefined, k: CROP[j.k] ? j.k : undefined, kg: j.kg != null ? fin(j.kg, 0, 1000, 0) : undefined, txt: j.txt != null ? String(j.txt).slice(0, 300) : undefined })).filter((j) => j.t !== 'harvest' || j.k);

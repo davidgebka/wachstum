@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.41",
-    "generatedAt": "2026-12-22T23:51:53.399Z",
+    "version": "0.42",
+    "generatedAt": "2026-12-23T00:35:02.506Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -448,6 +448,135 @@
         "abstand": 0.6,
         "weg": 0.7,
         "suedfrei": true
+      },
+      "nutz": {
+        "ente": {
+          "rasse": "Indische Laufenten",
+          "t": "Aufrecht wie Flaschen und immer zusammen unterwegs. Bei uns sind sie die bekanntesten Schneckenjäger im Garten.",
+          "stall": "haus",
+          "zaun": "steck",
+          "leg": 1,
+          "farben": [
+            [
+              "schnee",
+              "schnee"
+            ],
+            [
+              "stroh",
+              "bronze"
+            ],
+            [
+              "dunkelholz",
+              "waldgruen",
+              "oliv"
+            ]
+          ],
+          "namen": [
+            "Paula",
+            "Emil",
+            "Trude",
+            "Wackel",
+            "Otto",
+            "Mimi"
+          ]
+        },
+        "biene": {
+          "rasse": "Carnica-Bienen",
+          "t": "Die Kärntner Biene ist in Süddeutschland zu Hause: sanft, früh im Jahr stark und sparsam im Winter.",
+          "kasten": "magazin",
+          "fleiss": 1,
+          "kraft": 1,
+          "schwarm": [
+            0.35,
+            0.85
+          ],
+          "milben": 1,
+          "tracht": [
+            [
+              98,
+              135,
+              1
+            ],
+            [
+              136,
+              160,
+              0.5
+            ],
+            [
+              165,
+              200,
+              0.85
+            ],
+            [
+              201,
+              245,
+              0.22
+            ]
+          ],
+          "ernte": [
+            [
+              140,
+              175
+            ],
+            [
+              190,
+              222
+            ]
+          ]
+        },
+        "schaf": {
+          "rasse": "Ouessant-Schafe",
+          "t": "Die kleinste Schafrasse Europas, kaum kniehoch und leicht genug für einen Garten. Zwei Tiere halten die Wiese kurz.",
+          "horn": 1,
+          "zaun": "weide",
+          "farben": [
+            [
+              "dunkelholz",
+              "tinte"
+            ],
+            [
+              "sand",
+              "bronze"
+            ],
+            [
+              "kohle",
+              "tinte"
+            ]
+          ],
+          "namen": [
+            "Liesel",
+            "Flöckle",
+            "Bruno",
+            "Rosa",
+            "Moritz",
+            "Wolke"
+          ]
+        },
+        "huhn": {
+          "rasse": "Sundheimer Hühner",
+          "t": "Eine alte Rasse aus Baden: weiß mit schwarzem Hals und Schwanz, ruhig und zutraulich. Die Eier sind hellbraun.",
+          "farben": [
+            [
+              "schnee",
+              "tinte",
+              "altrosa"
+            ]
+          ],
+          "ei": "sand",
+          "stall": "holz",
+          "zaun": "draht",
+          "feind": "ein Marder",
+          "namen": [
+            "Berta",
+            "Frieda",
+            "Hilde",
+            "Lotte",
+            "Elfriede",
+            "Gerda",
+            "Trude",
+            "Paula"
+          ]
+        }
       },
       "erweiterung": {
         "n": "Nachbarstreifen",
@@ -1972,6 +2101,108 @@
         "weg": 0.7,
         "suedfrei": true
       },
+      "nutz": {
+        "ente": {
+          "rasse": "Aigamo (合鴨)",
+          "t": "Enten helfen in Japan seit Jahrhunderten im Reisfeld. Bei dir suchen sie Schnecken zwischen den Beeten und baden im Bach.",
+          "stall": "brett",
+          "zaun": "bambus",
+          "leg": 0.9,
+          "farben": [
+            [
+              "bronze",
+              "waldgruen"
+            ],
+            [
+              "lehm",
+              "bronze"
+            ],
+            [
+              "schnee",
+              "schnee"
+            ]
+          ],
+          "namen": [
+            "Kamo",
+            "Sora",
+            "Yuki",
+            "Mame",
+            "Nami",
+            "Gin"
+          ]
+        },
+        "biene": {
+          "rasse": "Japanische Honigbiene (日本蜜蜂)",
+          "t": "Die heimische Biene ist kleiner und dunkler. In Tōhoku lebt sie nahe ihrer Nordgrenze. Sie wohnt in gestapelten Kästen (重箱), gibt nur wenig Honig und wird mit Milben selbst fertig.",
+          "kasten": "juubako",
+          "fleiss": 0.54,
+          "kraft": 0.62,
+          "schwarm": [
+            0.5,
+            0.9
+          ],
+          "milben": 0,
+          "tracht": [
+            [
+              112,
+              140,
+              0.9
+            ],
+            [
+              148,
+              176,
+              0.85
+            ],
+            [
+              177,
+              235,
+              0.35
+            ],
+            [
+              250,
+              290,
+              0.5
+            ]
+          ],
+          "ernte": [
+            [
+              262,
+              292
+            ]
+          ]
+        },
+        "seide": {
+          "rasse": "Seidenraupen (お蚕さま)",
+          "t": "O-kaiko-sama, „ehrwürdige Raupen“: Auf vielen Höfen in Tōhoku lebten sie bis in die 80er unter dem Dach. Nachts hört man sie fressen, es klingt wie Regen."
+        },
+        "huhn": {
+          "rasse": "Hinai-Hühner (比内鶏)",
+          "t": "Das Hinai-Huhn stammt aus Akita im Norden von Tōhoku: rotbraun mit schwarzem Schwanz und robust im Winter. Es legt etwas weniger als andere Rassen.",
+          "farben": [
+            [
+              "bronze",
+              "terrakotta",
+              "ocker",
+              "tinte"
+            ]
+          ],
+          "ei": "lehm",
+          "stall": "brett",
+          "zaun": "bambus",
+          "feind": "ein Marderhund",
+          "namen": [
+            "Hana",
+            "Kiku",
+            "Ume",
+            "Fuku",
+            "Momo",
+            "Haru",
+            "Koto",
+            "Suzu"
+          ],
+          "leg": 0.85
+        }
+      },
       "erweiterung": {
         "n": "Land jenseits des Bachs",
         "t": "Hinter dem Ufer beginnt dichtes Bambusgras (Sasa). Die Brücke steht schon. Wer die Wurzeln gründlich ausgräbt, gewinnt dort Platz für Beete und Bäume.",
@@ -2389,6 +2620,119 @@
         }
       ],
       "say": {
+        "nt_weide": [
+          "ほら、新しい草だよ。",
+          "さあ、小屋ごとお引っ越し。"
+        ],
+        "nt_schur": [
+          "じっとしてて、すぐ軽くなるよ。",
+          "ふわふわの毛だ！"
+        ],
+        "nt_wolle": [
+          "あったかいね。",
+          "自分の羊の毛だよ！"
+        ],
+        "nt_kaese": [
+          "おいしくなりそう。",
+          "混ぜて、水を切って、塩をして。"
+        ],
+        "nt_lock": [
+          "こっちへおいで、いたずらっ子！",
+          "畑から出て、ごはんだよ。"
+        ],
+        "nt_raupe": [
+          "ようこそ、お蚕さま。",
+          "こんなに小さいのに、よく食べるね。"
+        ],
+        "nt_laub": [
+          "乾いた葉っぱ、これで何日かもつよ。"
+        ],
+        "nt_kokon": [
+          "一本の糸が、一キロ近くもあるんだって。",
+          "きれいに光ってる！"
+        ],
+        "nt_seide": [
+          "自分で育てた絹だ！",
+          "軽くて、なめらか。"
+        ],
+        "nt_fuehr": [
+          "みんな、一列でついておいで！",
+          "さあ、なめくじ探しだよ。"
+        ],
+        "nt_raum": [
+          "箱を継ぎ足したよ。",
+          "これで広くなったね。"
+        ],
+        "nt_honig": [
+          "ああ、いい香り。",
+          "まるで金色だ。",
+          "ひとさじ味見しよう。"
+        ],
+        "nt_milben": [
+          "みんなのためだよ。",
+          "これで冬も安心。"
+        ],
+        "nt_futter": [
+          "冬の蓄えに砂糖水をどうぞ。",
+          "たくさんお飲み。"
+        ],
+        "nt_schwarm": [
+          "つかまえた！",
+          "落ち着いて、新しい家をあげるよ。"
+        ],
+        "nt_schwarm_weg": [
+          "おーい、どこへ行くの？",
+          "待って、待って！"
+        ],
+        "nt_bau": [
+          "ここに小屋を建てよう。",
+          "まず柱、それから屋根。",
+          "いい住まいになりそうだ。"
+        ],
+        "nt_da": [
+          "うちの畑へようこそ！",
+          "どう、気に入った？",
+          "やっと来てくれたね。"
+        ],
+        "nt_runde": [
+          "よし、みんなお腹いっぱい。",
+          "新しい水と、ごはんだよ。",
+          "たくさんお食べ。"
+        ],
+        "nt_ei": [
+          "わあ、まだ温かい。",
+          "今日もたくさん産んだね。",
+          "ありがとう、いただきます。"
+        ],
+        "nt_streicheln": [
+          "{x}、元気？",
+          "{x}、いい子だね。",
+          "よしよし、{x}。"
+        ],
+        "nt_frei": [
+          "さあ、ナメクジを探しておいで。",
+          "行っておいで。菜っ葉はだめだよ。"
+        ],
+        "nt_rein": [
+          "さあ、みんなお入り。",
+          "今日のお散歩はおしまい。"
+        ],
+        "nt_putz": [
+          "ここは好きなだけ掘っていいよ。",
+          "きれいにしておくれ。"
+        ],
+        "nt_husch": [
+          "しっしっ、畑から出て！",
+          "こら、それは野菜だよ！"
+        ],
+        "nt_fuchs": [
+          "しまった、戸が開いていた。",
+          "みんな無事？よかった。"
+        ],
+        "nt_zaun": [
+          "これでもう掘られない。",
+          "囲いができた。"
+        ],
         "cover": [
           "落ち葉のお布団、あったかそう。",
           "冬の間、土を守ってね。",
@@ -3660,6 +4004,22 @@
           {
             "h:hoshigaki": 1
           }
+        ],
+        [
+          "tamagoyaki",
+          "Tamagoyaki mit Negi (卵焼き)",
+          {
+            "n:ei": 3,
+            "n": 0.1
+          }
+        ],
+        [
+          "hachimitsu",
+          "Daikon in Honig (大根はちみつ)",
+          {
+            "d": 0.3,
+            "n:honig": 0.2
+          }
         ]
       ],
       "bloomMsg": {
@@ -4518,6 +4878,117 @@
         "weg": 0.7,
         "suedfrei": true
       },
+      "nutz": {
+        "biene": {
+          "rasse": "Ligustica-Bienen",
+          "t": "Die Italienische Biene heißt nach Ligurien: hellgelb, ruhig und besonders fleißig. Im trockenen Sommer findet sie wenig, dafür blüht im Herbst der Erdbeerbaum.",
+          "kasten": "bunt",
+          "fleiss": 1.12,
+          "kraft": 1.05,
+          "schwarm": [
+            0.3,
+            0.8
+          ],
+          "milben": 1,
+          "frueh": 15,
+          "tracht": [
+            [
+              60,
+              105,
+              0.6
+            ],
+            [
+              112,
+              150,
+              1
+            ],
+            [
+              152,
+              184,
+              0.8
+            ],
+            [
+              185,
+              270,
+              0.12
+            ],
+            [
+              280,
+              330,
+              0.4
+            ]
+          ],
+          "ernte": [
+            [
+              135,
+              165
+            ],
+            [
+              186,
+              222
+            ]
+          ]
+        },
+        "ziege": {
+          "rasse": "Capra ligure",
+          "t": "Klettert auf jede Mauer und frisst, was sonst keiner will. Früher standen auf fast jeder Terrasse ein paar Ziegen.",
+          "zaun": "rohr",
+          "milch": 1,
+          "farben": [
+            [
+              "bronze",
+              "papier"
+            ],
+            [
+              "schnee",
+              "sand"
+            ],
+            [
+              "dunkelholz",
+              "lehm"
+            ]
+          ],
+          "namen": [
+            "Bianca",
+            "Stella",
+            "Nocciola",
+            "Gina",
+            "Perla",
+            "Luna"
+          ]
+        },
+        "huhn": {
+          "rasse": "Livorneser Hühner",
+          "t": "Die Livornese kommt aus der Toskana gleich nebenan: leicht, flink und fleißig. Sie legt weiße Eier und fliegt gern einmal über den Zaun.",
+          "farben": [
+            [
+              "schnee",
+              "schnee",
+              "ocker"
+            ],
+            [
+              "bronze",
+              "ocker",
+              "ocker",
+              "tinte"
+            ]
+          ],
+          "ei": "schnee",
+          "stall": "stein",
+          "zaun": "rohr",
+          "feind": "ein Fuchs",
+          "namen": [
+            "Gina",
+            "Carlotta",
+            "Pina",
+            "Bianca",
+            "Rosetta",
+            "Nella",
+            "Lella",
+            "Teresa"
+          ]
+        }
+      },
       "erweiterung": {
         "n": "Dritte Terrasse",
         "t": "Über der Nordmauer lag früher noch eine Fascia. Die Macchia hat sie überwachsen, die Mauer ist längst eingestürzt. Stein für Stein lässt sie sich zurückholen.",
@@ -4937,6 +5408,119 @@
         }
       ],
       "say": {
+        "nt_weide": [
+          "Ecco, erba fresca.",
+          "Si va avanti, viene anche il carro."
+        ],
+        "nt_schur": [
+          "Ferme, fra poco sarete più leggere.",
+          "Che lana morbida!"
+        ],
+        "nt_wolle": [
+          "Bella calda e ruvida.",
+          "Con la mia lana!"
+        ],
+        "nt_kaese": [
+          "Verrà buono.",
+          "Mescolare, scolare, salare."
+        ],
+        "nt_lock": [
+          "Vieni qui, birichina!",
+          "Fuori dall'orto, c'è l'avena."
+        ],
+        "nt_raupe": [
+          "Benvenuti, piccolini.",
+          "Così piccoli e così affamati."
+        ],
+        "nt_laub": [
+          "Raccolte asciutte, bastano per qualche giorno."
+        ],
+        "nt_kokon": [
+          "Un filo lungo quasi un chilometro.",
+          "Come brilla!"
+        ],
+        "nt_seide": [
+          "Con la mia seta!",
+          "Leggera e liscia."
+        ],
+        "nt_fuehr": [
+          "Tutte in fila, dietro a me!",
+          "Forza, a caccia di lumache!"
+        ],
+        "nt_raum": [
+          "Più spazio per voi.",
+          "Adesso può arrivare il miele."
+        ],
+        "nt_honig": [
+          "Mmh, che profumo!",
+          "Oro liquido.",
+          "Un cucchiaino lo assaggio io."
+        ],
+        "nt_milben": [
+          "È per il vostro bene.",
+          "Contro la varroa, così passate bene l'inverno."
+        ],
+        "nt_futter": [
+          "Sciroppo per l'inverno.",
+          "Bevete pure."
+        ],
+        "nt_schwarm": [
+          "Vi ho prese!",
+          "Tranquille, avrete una casa nuova."
+        ],
+        "nt_schwarm_weg": [
+          "Ferme, dove andate?",
+          "Ehi, aspettate!"
+        ],
+        "nt_bau": [
+          "Qui ci va il ricovero.",
+          "Prima i pali, poi il resto.",
+          "Sarà una bella casetta."
+        ],
+        "nt_da": [
+          "Benvenuti nell'orto!",
+          "Allora, vi piace qui?",
+          "Eccovi, finalmente!"
+        ],
+        "nt_runde": [
+          "Ecco, tutti sazi.",
+          "Acqua fresca e mangime.",
+          "Buon appetito a tutti!"
+        ],
+        "nt_ei": [
+          "Oh, ancora caldo!",
+          "Che bel nido pieno.",
+          "Grazie, signore mie!"
+        ],
+        "nt_streicheln": [
+          "Allora, {x}?",
+          "Brava, {x}.",
+          "Ciao {x}, tutto bene?"
+        ],
+        "nt_frei": [
+          "Fuori tutte, le lumache vi aspettano!",
+          "Andate, ma lasciatemi l'insalata."
+        ],
+        "nt_rein": [
+          "Tutte dentro, su.",
+          "Per oggi basta passeggiate."
+        ],
+        "nt_putz": [
+          "Qui potete razzolare quanto volete.",
+          "Pulite bene, mi raccomando."
+        ],
+        "nt_husch": [
+          "Sciò, sciò, fuori dall'aiuola!",
+          "Ehi, quella è la mia verdura!"
+        ],
+        "nt_fuchs": [
+          "Accidenti, lo sportello era aperto.",
+          "Ci siete tutte? Meno male."
+        ],
+        "nt_zaun": [
+          "Ecco, qui non razzola più nessuno.",
+          "La rete è a posto."
+        ],
         "cover": [
           "Una bella coperta di foglie per la terra.",
           "Così la terra resta protetta.",
@@ -6166,6 +6750,39 @@
           "Fichi secchi e noci",
           {
             "h:fichi": 1
+          }
+        ],
+        [
+          "frittata",
+          "Frittata di zucchine",
+          {
+            "n:ei": 4,
+            "Y": 0.4,
+            "b": 0.02
+          }
+        ],
+        [
+          "caprino",
+          "Caprino mit Basilikum",
+          {
+            "b": 0.02,
+            "n:kaese": 0.2
+          }
+        ],
+        [
+          "insalata_caprino",
+          "Insalata mit reifem Ziegenkäse",
+          {
+            "S": 0.2,
+            "n:reif": 0.15
+          }
+        ],
+        [
+          "fragole_miele",
+          "Fragole al miele",
+          {
+            "R": 0.3,
+            "n:honig": 0.1
           }
         ]
       ],
@@ -12639,6 +13256,33 @@
       "dig_corner",
       "bath",
       "bath_move",
+      "nt_bau",
+      "nt_da",
+      "nt_runde",
+      "nt_ei",
+      "nt_streicheln",
+      "nt_frei",
+      "nt_rein",
+      "nt_putz",
+      "nt_husch",
+      "nt_fuchs",
+      "nt_zaun",
+      "nt_weide",
+      "nt_schur",
+      "nt_wolle",
+      "nt_kaese",
+      "nt_lock",
+      "nt_raupe",
+      "nt_laub",
+      "nt_kokon",
+      "nt_seide",
+      "nt_fuehr",
+      "nt_raum",
+      "nt_honig",
+      "nt_milben",
+      "nt_futter",
+      "nt_schwarm",
+      "nt_schwarm_weg",
       "th_watch"
     ],
     "saysDefault": {
@@ -13464,6 +14108,119 @@
         "Hier sehen sie die Katze kommen.",
         "Guter Platz für die Wasserschale."
       ],
+      "nt_bau": [
+        "Hier kommt der Stall hin.",
+        "Erst die Pfosten, dann der Rest.",
+        "Das wird ein schönes Zuhause."
+      ],
+      "nt_da": [
+        "Willkommen im Garten!",
+        "Na, gefällt es euch hier?",
+        "Da seid ihr ja endlich!"
+      ],
+      "nt_runde": [
+        "So, alle satt.",
+        "Frisches Wasser, frisches Futter.",
+        "Guten Appetit zusammen!"
+      ],
+      "nt_ei": [
+        "Oh, noch warm!",
+        "Ein schönes Nest voll.",
+        "Danke, meine Damen!"
+      ],
+      "nt_streicheln": [
+        "Na, {x}?",
+        "{x}, du bist eine Gute.",
+        "Hallo {x}, alles klar?"
+      ],
+      "nt_frei": [
+        "Raus mit euch, die Schnecken warten!",
+        "Lauft, aber lasst mir den Salat."
+      ],
+      "nt_rein": [
+        "Alle wieder rein, bitte.",
+        "Für heute ist Schluss mit Freilauf."
+      ],
+      "nt_putz": [
+        "Hier dürft ihr scharren, so viel ihr wollt.",
+        "Räumt ruhig gründlich auf."
+      ],
+      "nt_husch": [
+        "Husch, husch, raus aus dem Beet!",
+        "He, das ist mein Gemüse!"
+      ],
+      "nt_fuchs": [
+        "Ach je, die Klappe stand offen.",
+        "Alle noch da? Zum Glück."
+      ],
+      "nt_zaun": [
+        "So, hier scharrt niemand mehr.",
+        "Der Zaun steht."
+      ],
+      "nt_weide": [
+        "So, frisches Gras.",
+        "Weiter geht's, der Karren kommt mit."
+      ],
+      "nt_schur": [
+        "Stillhalten, gleich seid ihr leichter.",
+        "So eine weiche Wolle!"
+      ],
+      "nt_wolle": [
+        "Schön warm und kratzig.",
+        "Aus eigener Wolle!"
+      ],
+      "nt_kaese": [
+        "Der wird gut.",
+        "Rühren, abtropfen, salzen."
+      ],
+      "nt_lock": [
+        "Komm her, du Ausreißer!",
+        "Raus aus dem Beet, es gibt Hafer."
+      ],
+      "nt_raupe": [
+        "Willkommen, ihr Winzlinge.",
+        "So klein, und so hungrig."
+      ],
+      "nt_laub": [
+        "Trocken gepflückt, das reicht ein paar Tage."
+      ],
+      "nt_kokon": [
+        "Ein Faden, fast einen Kilometer lang.",
+        "Wie das glänzt!"
+      ],
+      "nt_seide": [
+        "Aus eigener Seide!",
+        "Ganz leicht und glatt."
+      ],
+      "nt_fuehr": [
+        "Mir nach, im Gänsemarsch!",
+        "Auf geht's, Schnecken suchen!"
+      ],
+      "nt_raum": [
+        "Mehr Platz für euch.",
+        "Jetzt kann der Honig kommen."
+      ],
+      "nt_honig": [
+        "Mmh, wie das duftet!",
+        "Flüssiges Gold.",
+        "Einen Löffel darf ich probieren."
+      ],
+      "nt_milben": [
+        "Das ist zu eurem Besten.",
+        "Gegen die Milben, dann wird der Winter gut."
+      ],
+      "nt_futter": [
+        "Zuckerwasser für den Winter.",
+        "Trinkt euch satt."
+      ],
+      "nt_schwarm": [
+        "Hab ich euch!",
+        "Ganz ruhig, ihr bekommt ein neues Haus."
+      ],
+      "nt_schwarm_weg": [
+        "Halt, wo wollt ihr hin?",
+        "He, wartet doch!"
+      ],
       "th_watch": [
         "Gut, dann mach ich mal.",
         "Ich kümmere mich um alles.",
@@ -13644,7 +14401,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "87/87 (Quelle: 64-sprueche.js)"
+          "detail": "114/114 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -13760,7 +14517,7 @@
           "id": "recipes",
           "label": "recipes (≥6)",
           "status": "ok",
-          "detail": "13 Rezepte"
+          "detail": "15 Rezepte"
         },
         {
           "id": "goals",
@@ -13772,7 +14529,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "87/87"
+          "detail": "114/114"
         }
       ]
     },
@@ -13888,7 +14645,7 @@
           "id": "recipes",
           "label": "recipes (≥6)",
           "status": "ok",
-          "detail": "13 Rezepte"
+          "detail": "17 Rezepte"
         },
         {
           "id": "goals",
@@ -13900,7 +14657,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "87/87"
+          "detail": "114/114"
         }
       ]
     }

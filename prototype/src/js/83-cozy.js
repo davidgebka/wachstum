@@ -86,6 +86,7 @@ const czTasksAll = (d) => {
   const out = openTasks(d).filter((t) => !t.h && !(t.tr && !t.act && /pflücken/.test(t.t)) && !(t.act === 'comp' && BEDS[t.b] && heapLeft(d) < compNeed(BEDS[t.b]))).map(czTaskOf);
   GARD.trees.forEach((tr) => { const r = ripeTree(tr, d); if (r.length) out.push({ key: 'pickT|' + tr.id, tr: tr.id, b: -1, act: 'harvestT', ks: [r[0][0]], icon: 'ripe', btn: 'Ernten', w: 8, sig: 'T|' + tr.id + '|harvest', line: OBST[tr.art].baum + ': ' + nmK(r[0][0]) + ' sind reif' }); });
   BEDS.forEach((b) => { const r = ripeIn(b, d); if (r.length) out.push({ key: 'pick|' + b.id + '|' + r.map(([k]) => k).join(''), b: b.n, act: 'harvest', ks: r.map(([k]) => k), icon: 'ripe', btn: 'Ernten', w: 8, sig: b.n + '|harvest|' + r.map(([k]) => k).join(''), line: 'Beet ' + b.id + ': ' + (r.length > 2 ? nmK(r[0][0]) + ', ' + nmK(r[1][0]) + ' und mehr' : listK(r.map(([k]) => nmK(k)))) + (r.length > 1 ? ' sind' : ' ist') + ' reif' }); });
+  out.push(...nutzTasks(d));
   return out.sort((a, b) => b.w - a.w);
 };
 const czTasks = (d) => czTasksAll(d).slice(0, czLimit());
@@ -147,7 +148,7 @@ const czGarden = (d) => {
   if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG(UIC.akzent) + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
   // Tutorial, erster Schritt: die Beete stehen oben, nicht unter den Aufgabenkarten
   if (st.tut != null && st.tut.i === 0) h = h.replace('<h3>Aufgaben heute</h3>', bedsH + '<h3>Aufgaben heute</h3>');
-  h += czQuests();
+  h += czQuests() + nutzQuests();
   return h;
 };
 // Vorratskorb: nur, was selbst eingesammelt wurde
@@ -155,9 +156,9 @@ const czPantry = (d) => {
   const hk = {}; st.pick.forEach((p) => { if (p.y === st.year) hk[p.k] = (hk[p.k] || 0) + p.kg; });
   const ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]);
   let h = '<h3>Vorratskorb</h3>';
-  if (!ks.length) return h + '<div class="note">Noch leer. Reifes Gemüse sammelst du mit „Ernten“ ein.</div>';
+  if (!ks.length) return h + '<div class="note">Noch leer. Reifes Gemüse sammelst du mit „Ernten“ ein.</div>' + nutzZeile();
   return h + '<div class="czPantry">' + ks.map((k) => { const n = Math.max(1, Math.round(hk[k] / 2)); return '<div><span>' + basketSVG(COL[k] || UIC.kulturStandard) + (n > 1 ? '<em>×' + n + '</em>' : '') + '</span><b>' + nmK(k) + '</b>' + (st.lupe ? '<small>' + kg(hk[k]) + ' kg</small>' : '') + '</div>'; }).join('') + '</div>'
-    + glasZeile() + haltHinweis()
+    + glasZeile() + nutzZeile() + haltHinweis()
     + (st.lupe ? '<div class="note">Selbst geerntet: ' + kg(pickedKg()) + ' kg. Der Garten hat bis heute ' + kg(Object.values(harvestByK(cells, NSTART, d)).reduce((s, v) => s + v, 0)) + ' kg getragen.</div>' : '');
 };
 const czBed = (c, d) => {
@@ -186,6 +187,7 @@ const czBed = (c, d) => {
   if (catPoops(fd).some((e) => e.b === b.id)) acts += btn('poop', 'Haufen wegräumen', UIC.erde);
   { const catHere = SIM.cat && SIM.cat.some((e) => e.b === b.id && e.d <= fd && fd - e.d < 30), seed = b.cells.some((q) => { const pp = phaseOf(q, d); return pp && SOWN[pp.k] && fd - pp.a < CATSEED; });
     if (b.twigs || catHere || seed) { if (catHere && !b.twigs) need.add('twigs'); acts += btn('twigs', 'Zweige stecken', UIC.zweige, b.twigs, false, b.twigs ? '' : 'gegen die Katze'); } }
+  if (nutzVon('huhn') || nutzVon('ziege')) acts += btn('schutz', b.schutz ? 'Beetzaun steht' : 'Beetzaun', UIC.netz, b.schutz, false, b.schutz ? '' : 'gegen ' + (nutzVon('huhn') ? 'Hühner' : 'Ziegen'));
   if (b.net || b.cells.some((q) => q.plan.some((pp) => BIRDL[pp.k] && fd >= pp.m - 30 && fd <= endOf(pp)))) acts += btn('net', b.net ? 'Netz liegt' : 'Vogelnetz', UIC.netz, b.net, false, b.net ? '' : 'gegen Amseln');
   if (rankPasst(b, d)) { if (rankFehlt(b, d)) need.add('rank'); acts += btn('rank', b.rank ? 'Rankhilfe steht' : 'Rankhilfe', UIC.erde, false, false, b.rank ? rankStand(b) : 'mehr Ertrag'); }
   if (SIM.sp[dd] > 1.2) acts += btn('slug', 'Schnecken sammeln', UIC.schnecke);
@@ -260,6 +262,7 @@ const pickSay = (kg0, ks) => sayV('pick', (st.lupe ? kg(kg0) + ' kg ' : '') + li
 const czHarvestBed = (b) => czPickShow(b);
 const czRun = (t) => {
   const b = t.b >= 0 ? BEDS[t.b] : t.bs ? bedById(t.bs[0]) : null, bid = t.bs ? t.bs.join(',') : b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'empty' || t.act === 'mend' ? { x: BARREL.x - 0.2, z: BARREL.z + tankMass().hd + 0.47 } : HEAPACT.includes(t.act) ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : null;
+  if (NUTZACT.includes(t.act)) { nutzTun(t); return; }
   if (t.act === 'harvest') { czHarvestBed(b); return; }
   if (t.act === 'harvestT') { const tt = treeById(t.tr); if (tt) czPickShow(tt); return; }
   if (treeTask(t)) { const was = st.done[t.key] != null, tt = treeById(t.tr), ta = t.act.split(':')[1]; CMD.task(t.key, t.t, '', t.act, t.tr); if (!was) figDo(tt ? treeSpot(tt) : null, ta === 'waterT' ? 'water' : 'kneel', TLINE[ta] || sayV('done'), heart, 'T' + ta); return; }
@@ -274,7 +277,7 @@ const czRun = (t) => {
   if (!was) figDo(spot, POSE[t.act] || 'kneel', LINE[t.act] || (t.pre ? sayV('pre') : /säen|pflanzen|legen|stecken/.test(t.t) ? sayV('plant') : sayV('done')), FX[t.act] || heart, t.act || (/säen|pflanzen|legen|stecken/.test(t.t || '') ? 'plant' : undefined));
 };
 ACT.czDo = (el) => { const t = czTasks(Math.floor(st.day)).find((x) => x.key === el.dataset.k); if (t) czRun(t); };
-const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'rank') { rankDialog(c.b); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'net') CMD.net(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs) && (t !== 'net' || c.b.net)) figDo(c, POSE[t], LINE[t], FX[t], t); };
+const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'rank') { rankDialog(c.b); return; } if (t === 'schutz') { CMD.schutz(c.b.n); if (c.b.schutz) figDo(c, 'kneel', sayV('nt_zaun'), heart); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'net') CMD.net(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs) && (t !== 'net' || c.b.net)) figDo(c, POSE[t], LINE[t], FX[t], t); };
 ACT.czAct = (el) => czCare(el.dataset.t);
 ACT.czHarvest = () => czHarvestBed(cells[st.sel].b);
 ACT.czSel = (el) => { st.sel = +el.dataset.k; czPick = false; refresh(true); };
@@ -300,7 +303,7 @@ const popFx = (x, z, html, h) => {
 let czSkip = null;
 const czSigs = (d) => new Set(czTasks(d).map((t) => t.sig));
 // dringend: was ohne Hilfe in den nächsten Tagen Schaden nimmt oder verdirbt; alles andere wird gesammelt
-const URGENT = ['harvest', 'water', 'fleece', 'leaf', 'slug', 'spray'];
+const URGENT = ['nschwarm', 'harvest', 'water', 'fleece', 'leaf', 'slug', 'spray'];
 // Ernte drängt nur beim ersten Reifwerden (Erntezeit!) und kurz bevor sie verloren geht; dazwischen sammelt sie sich
 const harvFirst = (t) => { const id = t.tr || (BEDS[t.b] && BEDS[t.b].id); return (t.ks || []).some((k) => !st.pick.some((p) => p.y === st.year && p.b === id && p.k === k)); };
 const harvLast = (t, d) => { if (t.tr) { const r = TSIM[t.tr]; return !r || !r.grp.length || d + 3 >= Math.max(...r.grp.map((q) => q.hw[1])) + 5; } const b = BEDS[t.b]; return !b || (t.ks || []).some((k) => !b.cells.some((c) => c.plan.some((p) => p.k === k && endOf(p) + 5 > d + 3))); };
@@ -376,7 +379,7 @@ const updModeSeg = () => { const sf = stufeOf(); document.body.classList.toggle(
 // ---------- Charakter-Editor ----------
 // Aussehen und Name: gespeichert, ohne jede Wirkung auf die Simulation; Kategorien & Stücke offen aus PUP_KAT / REG.chr (E18)
 const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', over: 'Darüber', overC: 'Farbe darüber', face: 'Gesicht', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Accessoire' };
-const CHRN = Object.assign({ kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang', scheitel: 'Scheitel', pony: 'Pony', pferdeschwanz: 'Zopf hoch', sonne: 'Sonnenhut', sonnenbrille: 'Sonne', kranz: 'Kranz', kappe: 'Kappe', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut', hose: 'Hose', latz: 'Latzhose', stroh: 'Strohhut', muetze: 'Mütze', keiner: 'keiner', uni: 'uni', streifen: 'Streifen', karo: 'Karo', jacke: 'Hemdjacke', keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch' }, typeof PUP_KAT !== 'undefined' ? PUP_KAT.labels : {});
+const CHRN = Object.assign({ kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang', scheitel: 'Scheitel', pony: 'Pony', pferdeschwanz: 'Zopf hoch', sonne: 'Sonnenhut', sonnenbrille: 'Sonne', kranz: 'Kranz', kappe: 'Kappe', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut', hose: 'Hose', latz: 'Latzhose', stroh: 'Strohhut', muetze: 'Mütze', woll: 'Wollmütze', seidentuch: 'Seidentuch', keiner: 'keiner', uni: 'uni', streifen: 'Streifen', karo: 'Karo', jacke: 'Hemdjacke', keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch' }, typeof PUP_KAT !== 'undefined' ? PUP_KAT.labels : {});
 // Ausschnitte für die kleinen Bilder: Kopf, Körper oder Accessoire (Kopf bis Gürtel)
 // Ausschnitte der Auswahlbilder (Figur 200 × 240): Kopf, Oberteil, Beine, Schuhe
 const CHR_TOP = [58, 92, 84, 68], CHR_LEG = [45, 124, 110, 89], CHR_FEET = [66, 184, 68, 55], CHR_OVER = [46, 92, 108, 88], CHR_FACE = [76, 69, 48, 39];
@@ -426,7 +429,7 @@ const chrEdit = (first) => {
     const box = $('#chrOptsBox'); if (!box) return;
     if (tab === 'hund') { box.innerHTML = petOpts(); petBind(box, opts); $('#chrHint').textContent = ''; return; }
     const rows = CHRTAB.find((x) => x[0] === tab)[2];
-    const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : k === 'over' ? chrOverNow() : CHR[k]);
+    const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : k === 'over' ? chrOverNow() : k === 'extra' ? CHR.extra.filter((v) => v !== 'seidentuch' || isFrei('extra:seidentuch')) : CHR[k]);
     box.innerHTML = rows.map(([k, kind, crop, ord]) => {
       const list = itemsOf(k);
       return '<div class="chrRow"><span>' + CHRL[k] + '</span><div class="chrOpts">' + (ord || list.map((v, i) => i)).map((i) => {

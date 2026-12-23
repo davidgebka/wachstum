@@ -180,8 +180,8 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
       ell(cx, yb - 4, 30 * k, 24, FIGC.sonneHut, Math.PI, Math.PI * 2);
       g.fillStyle = FIGC.sonneBand; g.fillRect(cx - 30 * k, yb - 12, 60 * k, 8);
       circ(cx + 22 * k, yb - 10, 6.5, FIGC.sonneMohn); circ(cx + 22 * k, yb - 10, 2.4, FIGC.sonneMitte); circ(cx + 14 * k, yb - 7, 4.5, FIGC.sonneWeiss);
-    } else if (hat === 'muetze') {
-      const mc = CHR.top[(ch.top + 2) % CHR.top.length], y0 = hy - 6;
+    } else if (hat === 'muetze' || hat === 'woll') {
+      const mc = hat === 'woll' ? FT.schieferblau : CHR.top[(ch.top + 2) % CHR.top.length], y0 = hy - 6;
       g.fillStyle = mc; g.beginPath(); g.moveTo(cx - (hr + 3) * k, y0); g.bezierCurveTo(cx - (hr + 3) * k, y0 - 52, cx + (hr + 3) * k, y0 - 52, cx + (hr + 3) * k, y0); g.fill();
       g.fillStyle = shade(mc, 0.88); g.beginPath(); g.moveTo(cx + 8, y0 - 36); g.bezierCurveTo(cx + 26 * k, y0 - 32, cx + (hr + 3) * k, y0 - 16, cx + (hr + 3) * k, y0); g.lineTo(cx + 16, y0); g.fill();
       rr(cx - (hr + 5) * k, y0 - 8, 2 * (hr + 5) * k, 15, 7, shade(mc, 0.8));
@@ -297,7 +297,7 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   // Hals
   rr(cx - 8, hy + 26, 16, 12, 5, shade(skin, 0.86));
   if (cold) { const sc = SCARFC[ch.top % SCARFC.length]; rr(cx - 23, ty - 9, 46, 14, 7, sc); if (!back) { rr(cx + 5, ty - 1, 11, 30, 4, shade(sc, 0.9)); g.fillStyle = shade(sc, 1.2); g.fillRect(cx + 5, ty + 18, 11, 3); g.fillRect(cx + 5, ty + 23, 11, 3); } }
-  else if (ch.extra === 'halstuch') { g.fillStyle = FIGC.halstuch; g.beginPath(); g.moveTo(cx - 17, ty - 2); g.lineTo(cx + 17, ty - 2); g.lineTo(cx + 4, ty + 16); g.closePath(); g.fill(); circ(cx + 2, ty + 1, 2, FIGC.halstuchPunkt); circ(cx - 8, ty + 2, 2, FIGC.halstuchPunkt); }
+  else if (ch.extra === 'halstuch' || ch.extra === 'seidentuch') { g.fillStyle = ch.extra === 'seidentuch' ? FT.kirschbluete : FIGC.halstuch; g.beginPath(); g.moveTo(cx - 17, ty - 2); g.lineTo(cx + 17, ty - 2); g.lineTo(cx + 4, ty + 16); g.closePath(); g.fill(); circ(cx + 2, ty + 1, 2, FIGC.halstuchPunkt); circ(cx - 8, ty + 2, 2, FIGC.halstuchPunkt); }
   // Arm vorn, Werkzeug
   const hand = arm(1, angs[1][0], angs[1][1]);
   if (dig || rake) { workTool(g, pose, f, handB, hand, ex.tool, by); if (stepLeg) stepLeg(); }
@@ -309,7 +309,7 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
   if (pose === 'basket') { const yb = ty + 52; g.strokeStyle = FIGC.korbHenkel; g.lineWidth = 4; g.beginPath(); g.arc(cx, yb, 20, Math.PI, 0); g.stroke(); circ(cx - 10, yb - 2, 7, FIGC.korbApfel); circ(cx + 6, yb - 4, 7, FIGC.korbBirne); rr(cx - 26, yb, 52, 26, 8, FIGC.korb); g.fillStyle = FIGC.korbBand; g.fillRect(cx - 26, yb + 9, 52, 3); g.fillRect(cx - 26, yb + 17, 52, 3); }
   // Kopf
   hatBack();
-  const earsVisible = !back && hs !== 'lang' && hs !== 'bob' && hs !== 'locken' && hat !== 'muetze' && hat !== 'kapuze';
+  const earsVisible = !back && hs !== 'lang' && hs !== 'bob' && hs !== 'locken' && hat !== 'muetze' && hat !== 'woll' && hat !== 'kapuze';
   if (earsVisible) [-1, 1].forEach((s) => { circ(cx + s * (hr - 1), hy + 6, 7.5, shade(skin, 0.92)); circ(cx + s * (hr - 1), hy + 6, 3.5, shade(skin, 0.8)); });
   circ(cx, hy, hr, skin);
   if (!back) {
@@ -359,7 +359,7 @@ const wearOf = (d) => { const dd = dI(d), tx = WX.tmax[dd], r = WX.rain[dd];
 const dressFor = (ch, w, wet) => {
   if (!w && !wet) return ch;
   const o = Object.assign({}, ch, { wear: w, feet: wet ? 'gummi' : w === 'heiss' ? 'sandale' : '' });
-  if (w === 'regen') o.hat = 'kapuze'; else if (w === 'kalt' || w === 'schnee') o.hat = 'muetze'; else if (w === 'heiss' && o.hat === 'muetze') o.hat = 'stroh';
+  if (w === 'regen') o.hat = 'kapuze'; else if (w === 'kalt' || w === 'schnee') o.hat = o.hat === 'woll' ? 'woll' : 'muetze'; else if (w === 'heiss' && (o.hat === 'muetze' || o.hat === 'woll')) o.hat = 'stroh';
   return o;
 };
 const chrWorn = () => { const ch = chrNow(); if (ch.wetter === false) return ch; const x = wearOf(st.day); return dressFor(ch, x.w, x.wet); };
@@ -485,6 +485,7 @@ const blockers = () => {
   if (GARD.heap2) out.push(['r', GARD.heap2.x, GARD.heap2.z, 0.58, 0.58]);
   if (GARD.pile) out.push(['c', GARD.heap.x + 0.75, GARD.heap.z + 0.05, 0.34]);
   if (GARD.pond) { const [w, d] = pondWD(); out.push(['r', GARD.pond.x, GARD.pond.z, w / 2 + 0.08, d / 2 + 0.08]); }
+  nutzStellen().forEach((o) => out.push(['r', o.x, o.z, o.b / 2 + 0.12, o.t / 2 + 0.12]));
   if (GARD.scare) out.push(['c', GARD.scare.x, GARD.scare.z, 0.2]);
   if (GARD.bath) out.push(['c', GARD.bath.x, GARD.bath.z, 0.2]);
   out.push(...gelFest());

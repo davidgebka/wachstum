@@ -228,6 +228,7 @@ const POLL = { W: 0.35, Q: 0.4, R: 0.2, U: 0.25, Y: 0.35 }; // Anteil des Ertrag
 const BLOOMW = { Q: [185, 238], W: [180, 225], U: [172, 250], Y: [168, 262], X: [185, 225] };
 const bloomX = (p, d) => { const w = BLOOMW[p.k]; if (!w) return false; const x = devDay(p, d); return x >= w[0] && x < w[1]; };
 const pollWin = (p, d) => (BLOOMW[p.k] && p.k !== 'X' ? bloomX(p, d) : p.k === 'R' ? d >= seas('erdbBlueteVon') && d < seas('erdbBlueteBis') : false);
+const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (BLOOMW[p.k] && bloomX(p, d)) || (p.k === 'R' && x >= 115 && x < 152) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194) || (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'H' && x > 150 && x < 172) || (p.k === 'I' && x > 185 && x < 250); };
 const flyDay = (d) => (WX.rain[d] >= 4 ? 0.15 : cl01((WX.tmax[d] - 8) / 8));
 // ---------- Komposthaufen ----------
 // Liter Erntereste je Pflanze, Küchenabfälle (~220 l im Jahr), Herbstlaub vom Apfelbaum. Rotte je nach Temperatur (Q10 = 2),
@@ -258,7 +259,7 @@ const runSim = (o) => {
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
   if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); capA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
   const cmp = {}, gml = {}, gmUntil = {}, wat = {}, leaf = {}, slug = {}, flc = {}, spr = {}, tie = {}, jaet = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y || HEAPACT.includes(e.t) || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || e.t === 'fishfeed' || e.t === 'hedgecut' || e.t === 'bathfill' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'tie' ? tie : e.t === 'spray' ? spr : e.t === 'weed' ? jaet : slug; (m[e.d] = m[e.d] || []).push(e); });
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y || HEAPACT.includes(e.t) || (NUTZACT.includes(e.t) && e.t !== 'nputz') || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || e.t === 'fishfeed' || e.t === 'hedgecut' || e.t === 'bathfill' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'tie' ? tie : e.t === 'spray' ? spr : e.t === 'weed' || e.t === 'nputz' ? jaet : slug; (m[e.d] = m[e.d] || []).push(e); });
   const fleeceOn = {}, tieOn = {};
   // Regentonne im Winter: geleert (Fallrohr umgelegt) bleibt sie bis Jahresende leer. Steht sie in einer strengen Frostnacht
   // (unter −7 °C) noch mehr als halb voll, friert sie auf und reißt; gerissen hält sie nur noch 40 %, bis sie geflickt ist.
@@ -284,6 +285,7 @@ const runSim = (o) => {
   };
   const hosts = beds.map((b) => [b.cells.some((c) => c.plan.some((p) => p.k === 'T')), b.cells.some((c) => c.plan.some((p) => p.k === 'P'))]);
   const slugOff = {}, digs = catDigs(), dug = new Set(digs.map((e) => e.k + '|' + e.d)), ddigs = dogDigs(), ddug = new Set(ddigs.map((e) => e.k + '|' + e.d)), tits = titsOn();
+  const NW = nutzWirk(); // Nutztiere (28n-nutztiere.js), ohne Tiere null
   const boars = boarVisits(), bdug = new Map(boars.flatMap((v) => v.dig.map((e) => [e.k + '|' + e.d, e.s])));
   const warm = new Map(BEDS.map((b) => [b, mauerWarm(b)])), sickZu = new Map(beds.map((b) => [b, sickerZiel(b)])); // Terrassen (29-gelaende.js)
   const dmarks = dogMarks(), dmark = new Map(dmarks.map((e) => [e.k + '|' + e.d, e]));
@@ -300,7 +302,7 @@ const runSim = (o) => {
     const u = uk[q] - UK.neu; if (u <= 0) return 0; W[q] = Math.max(0, W[q] - WX.et0[d] * UK.wasser * u * Math.min(1, W[q] / (0.5 * b.wc))); N[q] -= N[q] * UK.stick * u; return u;
   };
   for (let d = NSTART; d <= 366; d++) {
-    if (d < SE.insektVon || d > SE.insektBis) polA = 0.6 * flyDay(d);
+    if (d < SE.insektVon || d > SE.insektBis) polA = 0.6 * flyDay(d) * (NW && NW.po ? NW.po(d) : 1);
     const tf = Math.max(0, Math.sin(2 * Math.PI * (d - 100) / 365)), rain = WX.rain[d], et0 = WX.et0[d], etTag = et0, tx = WX.tmax[d];
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
@@ -341,7 +343,7 @@ const runSim = (o) => {
     });
     // Blattläuse und Nützlinge je Beet: warm und trocken vermehren sich die Läuse, Starkregen spült sie ab; Nützlinge folgen mit Verzug und brauchen Blüten
     if (d >= SE.laeuseVon && d <= SE.laeuseBis) {
-      let fl = 0; cells.forEach((c) => { const p = phaseOf(c, d); if (p && insectary(p, d)) fl++; }); polA = (0.6 + 0.4 * Math.min(1, fl / 3)) * flyDay(d); fl = Math.min(1, fl / 6);
+      let fl = 0; cells.forEach((c) => { const p = phaseOf(c, d); if (p && insectary(p, d)) fl++; }); polA = (0.6 + 0.4 * Math.min(1, fl / 3)) * flyDay(d) * (NW && NW.po ? NW.po(d) : 1); fl = Math.min(1, fl / 6);
       const tit = tits && d >= SE.brutVon && d <= SE.brutBis ? 0.07 : 0;
       const rAp = d < SE.laeuseWachsVon || d > SE.laeuseWachsBis ? -0.06 : rain >= 8 ? -0.3 : tx >= 17 && tx <= 29 && rain < 2 ? 0.17 : tx < 13 ? -0.05 : 0.05;
       beds.forEach((b, bi) => {
@@ -386,11 +388,12 @@ const runSim = (o) => {
       if (WX.storm && WX.storm[d] && !WX.storm[d - 1] && STORMK[k] && age0(p, d) >= 14) dmg[q] = Math.min(1, dmg[q] + (0.15 + 0.2 * Math.min(1, age0(p, d) / 70)) * (tieOn[b.id] != null && d - tieOn[b.id] < 5 ? 0.2 : 1) * (1 - 0.4 * rankW(b, p)));
       // Schnecken an Jungpflanzen
       const age = d - p.a;
-      if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * abOf(p, 'kr') * (1 - prot) * (1 - pondSlug(d)) * (VK.has(p) ? 0.7 : 1) * (gmUntil[b.id] >= d ? 1.3 : 1)); } // unter Grasmulch verstecken sich Schnecken
+      if (age >= 0 && age < 28 && SLUG[k]) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * SLUG[k] * abOf(p, 'kr') * (1 - prot) * (1 - pondSlug(d)) * (VK.has(p) ? 0.7 : 1) * (gmUntil[b.id] >= d ? 1.3 : 1) * (NW ? NW.slug(b, d) : 1)); } // unter Grasmulch verstecken sich Schnecken
       // die Katze hat die frische Saat aufgescharrt
       if (SOWN[k] && age < CATSEED && dug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.3);
       if (ddug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.4); // der Hund gräbt die Pflanze halb aus
       if (bdug.size) dmg[q] = Math.min(1, dmg[q] + (bdug.get(c.k + '|' + d) || 0));
+      if (NW && NW.dmg.size) dmg[q] = Math.min(1, dmg[q] + (NW.dmg.get(c.k + '|' + d) || 0));
       const mk1 = dmark.get(c.k + '|' + d); if (mk1) { const rin = (WX.rain[d] >= 5 || WX.rain[Math.min(366, d + 1)] >= 5) ? 'Regen' : (wat[d] || []).concat(wat[d + 1] || []).some((e) => e.b === b.id) ? 'abgespült' : ''; mk1.rin = rin; if (!rin) dmg[q] = Math.min(1, dmg[q] + 0.12); }
       if (!dry) { nst[q][d] = sN; wst[q][d] = sw; ls[q][d] = sL; hs[q][d] = sev[q]; sd[q][d] = dmg[q]; }
       const A = pa[q][pi];
@@ -424,7 +427,8 @@ const runSim = (o) => {
   });
   if (o.bed == null) {
     for (let d = 0; d < NSTART; d++) { tankA[d] = Math.min(160, capAt(NSTART)); capA[d] = capAt(NSTART); }
-    SIM = { beck: BK ? beckA : null, spr: sprB, tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, boar: boars, dog: ddigs, mark: dmarks, pond: pondSim() };
+    const NS = NW ? nutzSim() : null; if (SIM) SIM.nutz = NS;
+    SIM = { nutz: NS, nutzEv: NW ? NW.ev : null, beck: BK ? beckA : null, spr: sprB, tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, boar: boars, dog: ddigs, mark: dmarks, pond: pondSim() };
   }
   simVer++;
   return yf;

@@ -9,9 +9,10 @@ CMD.buildStop = () => { delete GARD.build; buildKey = ''; resim(); };
 CMD.ups = (u) => { const o = sanUps(u); if (Object.keys(o).length) GARD.ups = o; else delete GARD.ups; placeProps(); resim(); };
 // Schlauch am Wasserhahn: 'hahn' (Standard, Leitungswasser) oder 'tonne' (erst die Tonne leeren)
 CMD.hose = (v) => { if (v === 'tonne' && hahnOn()) GARD.hose = 'tonne'; else delete GARD.hose; resim(); };
-const buildName = (B) => (B.k === 'land' ? landDef().n :B.k === 'kit' ? 'Umbau ' + SHN().am : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
+const buildName = (B) => (B.k === 'stall' ? NUTZ[B.nutz.k].bau || 'Stall für ' + NUTZ[B.nutz.k].n : B.k === 'land' ? landDef().n : B.k === 'kit' ? 'Umbau ' + SHN().am : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
 const buildFinish = () => {
   const B = GARD.build; if (!B) return; delete GARD.build;
+  if (B.k === 'stall') { buildKey = ''; nutzEinzug(B.nutz); return; }
   if (B.k === 'land') { buildKey = ''; landSchritt(); if (isCozy()) say(sayV('build_done'), 3200); return; }
   if (B.k === 'craft') { const t = B.item === 'nest' ? 'Der Nistkasten ist fertig und hängt am Baum.' : 'Die Vogelscheuche ist fertig. Unter „Bauen“ kannst du sie aufstellen.'; if (B.item === 'nest') CMD.nest(); else { GARD.made = { scare: true }; resim(); } toast(t); if (isCozy()) say(sayV('build_done'), 3200); buildKey = ''; return; }
   if (B.k === 'kit') GARD.shed.kit = B.kit;
@@ -30,7 +31,7 @@ const buildTick = () => {
   const d = today();
   if (isCozy() && st.speed > 0 && st.speed < 1 && d !== buildWorkD && d > GARD.build.d && !FIG.queue && !FIG.act && !FIG.path.length) {
     buildWorkD = d;
-    figDo(GARD.build.k === 'land' ? landPlatz() : shedSpot(), 'kneel', sayV(r.wait ? 'build_wait' : 'build_go'));
+    figDo(GARD.build.k === 'stall' ? nTor(GARD.build.nutz) : GARD.build.k === 'land' ? landPlatz() : shedSpot(), 'kneel', sayV(r.wait ? 'build_wait' : 'build_go'));
   }
 };
 // Text für Menü und Baukasten
@@ -66,7 +67,7 @@ const visTick = () => {
     const wb = bankAn(buildG), bx = 0, bz = 0, by = 0.37;
     if (B.item === 'nest') { gAdd(wb, new THREE.BoxGeometry(0.09, 0.11, 0.08), woodM, bx, by + 0.055, bz + 0.05); gAdd(wb, new THREE.BoxGeometry(0.1, 0.012, 0.1), woodD, bx, by + 0.006, bz - 0.12); }
     else { gAdd(wb, new THREE.BoxGeometry(0.03, 0.02, 0.46), woodM, bx, by + 0.01, bz); gAdd(wb, new THREE.BoxGeometry(0.22, 0.02, 0.03), woodM, bx, by + 0.03, bz + 0.12); gAdd(wb, new THREE.BoxGeometry(0.1, 0.04, 0.1), lam(BAUC.nistBrett), bx, by + 0.02, bz - 0.18); }
-  } else if (B && B.k !== 'land') {
+  } else if (B && B.k !== 'land' && B.k !== 'stall') {
     // Bretter und Ziegel vor der linken Ecke
     const st0 = an(buildG, -W / 2 - 0.3, D / 2 + 0.75, [2.4, 2, 2.4]), px = 0, pz = 0;
     for (let i = 0; i < 4; i++) gAdd(st0, new THREE.BoxGeometry(0.5, 0.03, 0.09), i % 2 ? woodD : woodM, px, 0.02 + i * 0.032, pz + (i % 2) * 0.01, 0.12 * (i % 3 - 1));

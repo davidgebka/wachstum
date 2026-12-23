@@ -155,7 +155,7 @@ const ripeTree = (t, d) => {
 };
 const ripeOf = (x, d) => (x.cells ? ripeIn(x, d) : ripeTree(x, d));
 // Arbeiten zählen: Eingriffe, Ernten und abgehakte Aufgaben dieses Jahres
-const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year).length + new Set(ownPicks().filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).filter((k) => k.slice(0, 5) === st.year + '|').length;
+const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year && !(e.t === 'nrunde' && e.l)).length + new Set(ownPicks().filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).filter((k) => k.slice(0, 5) === st.year + '|').length;
 const workGoal = () => { if (workCount() >= 40) goal('fleiss'); };
 // day und nb: Ernte der Nachbarin an einem vergangenen Tag, während niemand da war
 CMD.harvest = (bedId, k, day, nb) => {

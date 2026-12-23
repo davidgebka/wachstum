@@ -36,6 +36,11 @@ const DEKO_KAT = {
       jp: { n: 'Gartentisch', c: TOPF.holz, c2: TOPF.dunkelholz }
     }
   },
+  seidenlaterne: {
+    n: 'Seidenlaterne', desc: 'Aus eigener Seide gebaut, leuchtet abends warm.',
+    unlock: 'deko:seidenlaterne', r: 0.25, s: 1.2,
+    var: { sued: { n: 'Seidenlaterne', c: TOPF.schnee, c2: TOPF.dunkelholz } }
+  },
   dusche: {
     n: 'Außendusche', desc: 'Erfrischung nach heißer Gartenarbeit.',
     unlock: 'deko:dusche', r: 0.5, s: 1.55,
@@ -150,6 +155,9 @@ const buildDekoMesh = (o) => {
     dkCyl(g, 0.24, 0.26, 0.035, 8, m2, 0, 0.02, 0);
     // kleine Tasse als Detail
     dkCyl(g, 0.04, 0.035, 0.07, 8, dkMat(TOPF.papier), 0.1, 0.58, 0.08);
+  } else if (o.k === 'seidenlaterne') { // Bambuspfahl mit Laterne, der Schirm leuchtet von selbst
+    dkCyl(g, 0.022, 0.026, 1.1, 7, m2, 0, 0.55, 0); dkBox(g, 0.34, 0.025, 0.025, m2, 0.13, 1.08, 0); dkCyl(g, 0.006, 0.006, 0.08, 4, m2, 0.26, 1.04, 0);
+    dkCyl(g, 0.115, 0.115, 0.2, 12, new THREE.MeshLambertMaterial({ color: TOPF.schnee, emissive: TOPF.ocker, emissiveIntensity: 0.35 }), 0.26, 0.88, 0); [0.77, 0.99].forEach((y) => dkCyl(g, 0.08, 0.08, 0.025, 12, m2, 0.26, y, 0)); [0.83, 0.88, 0.93].forEach((y) => dkCyl(g, 0.118, 0.118, 0.006, 12, m2, 0.26, y, 0));
   } else if (o.k === 'dusche') {
     dkBox(g, 0.54, 0.05, 0.54, m2, 0, 0.025, 0);
     dkCyl(g, 0.035, 0.04, 1.38, 8, m1, 0, 0.71, -0.18);

@@ -12,7 +12,6 @@ const hog = new THREE.Sprite(new THREE.SpriteMaterial({ map: hogT, transparent: 
 const pile = new THREE.Group(); propsG.add(pile);
 [[0, 0, 0.32, TIERC.laubhaufen[0]], [0.18, 0.05, 0.2, TIERC.laubhaufen[1]], [-0.15, -0.08, 0.22, TIERC.laubhaufen[2]], [0.05, -0.16, 0.18, TIERC.laubhaufen[3]]].forEach(([x, z, r, col]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 9, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhongMaterial({ color: col, flatShading: true, shininess: 0 })); m.scale.y = 0.7; m.position.set(x, 0, z); pile.add(m); });
 let flowers = [];
-const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (BLOOMW[p.k] && bloomX(p, d)) || (p.k === 'R' && x >= 115 && x < 152) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194) || (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'H' && x > 150 && x < 172) || (p.k === 'I' && x > 185 && x < 250); };
 const updCritters = (d) => {
   pile.visible = !!GARD.pile; pile.position.set(GARD.heap.x + 0.75, 0, GARD.heap.z + 0.05);
   flowers = cells.filter((c) => c.show && c.look && blooms(c, d));

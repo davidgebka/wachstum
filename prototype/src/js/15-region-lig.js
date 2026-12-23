@@ -86,6 +86,11 @@ REGDEF.lig = (S) => ({
   // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#d45c2a), grüne Fensterläden
   start: { w: [13.5, 16], d: [9, 10], beete: [2, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true }, // Startgarten würfeln (29c-wuerfeln.js)
   // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
+  nutz: {
+    biene: { rasse: 'Ligustica-Bienen', t: 'Die Italienische Biene heißt nach Ligurien: hellgelb, ruhig und besonders fleißig. Im trockenen Sommer findet sie wenig, dafür blüht im Herbst der Erdbeerbaum.', kasten: 'bunt', fleiss: 1.12, kraft: 1.05, schwarm: [0.3, 0.8], milben: 1, frueh: 15, tracht: [[60, 105, 0.6], [112, 150, 1], [152, 184, 0.8], [185, 270, 0.12], [280, 330, 0.4]], ernte: [[135, 165], [186, 222]] },
+    ziege: { rasse: 'Capra ligure', t: 'Klettert auf jede Mauer und frisst, was sonst keiner will. Früher standen auf fast jeder Terrasse ein paar Ziegen.', zaun: 'rohr', milch: 1, farben: [['bronze', 'papier'], ['schnee', 'sand'], ['dunkelholz', 'lehm']], namen: ['Bianca', 'Stella', 'Nocciola', 'Gina', 'Perla', 'Luna'] },
+    huhn: { rasse: 'Livorneser Hühner', t: 'Die Livornese kommt aus der Toskana gleich nebenan: leicht, flink und fleißig. Sie legt weiße Eier und fliegt gern einmal über den Zaun.', farben: [['schnee', 'schnee', 'ocker'], ['bronze', 'ocker', 'ocker', 'tinte']], ei: 'schnee', stall: 'stein', zaun: 'rohr', feind: 'ein Fuchs', namen: ['Gina', 'Carlotta', 'Pina', 'Bianca', 'Rosetta', 'Nella', 'Lella', 'Teresa'] }
+  },
   erweiterung: {
     n: 'Dritte Terrasse', t: 'Über der Nordmauer lag früher noch eine Fascia. Die Macchia hat sie überwachsen, die Mauer ist längst eingestürzt. Stein für Stein lässt sie sich zurückholen.', seite: 'N', m: 4, bild: 'macchia',
     schritte: [['any', 3, 'Macchia roden'], ['any', 3, 'Steine sammeln'], ['frost', 7, 'Trockenmauer aufsetzen'], ['dry', 3, 'Hang abtragen, Erde füllen']]
@@ -254,7 +259,11 @@ REGDEF.lig = (S) => ({
     ['fragole', 'Fragole al limone', { R: 0.3 }],
     ['pasta_secchi', 'Pasta coi pomodori secchi', { 'h:pomodori': 1 }],
     ['focaccia_s', 'Focaccia con pomodori secchi e origano', { 'h:pomodori': 1, 'h:origano': 1 }],
-    ['fichi_noci', 'Fichi secchi e noci', { 'h:fichi': 1 }]
+    ['fichi_noci', 'Fichi secchi e noci', { 'h:fichi': 1 }],
+    ['frittata', 'Frittata di zucchine', { 'n:ei': 4, Y: 0.4, b: 0.02 }],
+    ['caprino', 'Caprino mit Basilikum', { b: 0.02, 'n:kaese': 0.2 }],
+    ['insalata_caprino', 'Insalata mit reifem Ziegenkäse', { S: 0.2, 'n:reif': 0.15 }],
+    ['fragole_miele', 'Fragole al miele', { R: 0.3, 'n:honig': 0.1 }]
   ],
   bloomMsg: {
     b: 'Il basilico è pronto per il pesto!',
@@ -314,6 +323,34 @@ REGDEF.lig = (S) => ({
   ],
   // Vollständige, geprüfte italienische Sprechblasen (E7 / E9 — alle 75 SAYS-Schlüssel, null Deutsch-Rückfälle!)
   say: {
+    // Nutztiere
+    nt_weide: ['Ecco, erba fresca.', 'Si va avanti, viene anche il carro.'],
+    nt_schur: ['Ferme, fra poco sarete più leggere.', 'Che lana morbida!'],
+    nt_wolle: ['Bella calda e ruvida.', 'Con la mia lana!'],
+    nt_kaese: ['Verrà buono.', 'Mescolare, scolare, salare.'],
+    nt_lock: ['Vieni qui, birichina!', 'Fuori dall\'orto, c\'è l\'avena.'],
+    nt_raupe: ['Benvenuti, piccolini.', 'Così piccoli e così affamati.'],
+    nt_laub: ['Raccolte asciutte, bastano per qualche giorno.'],
+    nt_kokon: ['Un filo lungo quasi un chilometro.', 'Come brilla!'],
+    nt_seide: ['Con la mia seta!', 'Leggera e liscia.'],
+    nt_fuehr: ['Tutte in fila, dietro a me!', 'Forza, a caccia di lumache!'],
+    nt_raum: ['Più spazio per voi.', 'Adesso può arrivare il miele.'],
+    nt_honig: ['Mmh, che profumo!', 'Oro liquido.', 'Un cucchiaino lo assaggio io.'],
+    nt_milben: ['È per il vostro bene.', 'Contro la varroa, così passate bene l\'inverno.'],
+    nt_futter: ['Sciroppo per l\'inverno.', 'Bevete pure.'],
+    nt_schwarm: ['Vi ho prese!', 'Tranquille, avrete una casa nuova.'],
+    nt_schwarm_weg: ['Ferme, dove andate?', 'Ehi, aspettate!'],
+    nt_bau: ['Qui ci va il ricovero.', 'Prima i pali, poi il resto.', 'Sarà una bella casetta.'],
+    nt_da: ['Benvenuti nell\'orto!', 'Allora, vi piace qui?', 'Eccovi, finalmente!'],
+    nt_runde: ['Ecco, tutti sazi.', 'Acqua fresca e mangime.', 'Buon appetito a tutti!'],
+    nt_ei: ['Oh, ancora caldo!', 'Che bel nido pieno.', 'Grazie, signore mie!'],
+    nt_streicheln: ['Allora, {x}?', 'Brava, {x}.', 'Ciao {x}, tutto bene?'],
+    nt_frei: ['Fuori tutte, le lumache vi aspettano!', 'Andate, ma lasciatemi l\'insalata.'],
+    nt_rein: ['Tutte dentro, su.', 'Per oggi basta passeggiate.'],
+    nt_putz: ['Qui potete razzolare quanto volete.', 'Pulite bene, mi raccomando.'],
+    nt_husch: ['Sciò, sciò, fuori dall\'aiuola!', 'Ehi, quella è la mia verdura!'],
+    nt_fuchs: ['Accidenti, lo sportello era aperto.', 'Ci siete tutte? Meno male.'],
+    nt_zaun: ['Ecco, qui non razzola più nessuno.', 'La rete è a posto.'],
     // Arbeit im Beet
     cover: ['Una bella coperta di foglie per la terra.', 'Così la terra resta protetta.', 'Riposa bene, orto mio.'],
     empty: ['Svuotiamo la cisterna prima del gelo.', 'Vuota non si spacca con la tramontana.', 'Arrivederci alla primavera, acqua.'],

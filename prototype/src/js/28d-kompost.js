@@ -24,6 +24,7 @@ const heapSim = () => {
     const b = e.t === 'weed' || e.t === 'comp' ? BEDS.find((x) => x.id === e.b) : null; if (!b) return;
     if (e.t === 'weed') gr[e.d] += 2.5 * b.w * b.d * ukBeet(b, e.d - 1); else use[e.d] = (use[e.d] || 0) + 3 * b.w * b.d;
   });
+  if (nutzAlle().length) nutzMist(gr, br);
   let raw = h0[1], mat = h0[2], brn = raw * (h0[3] != null ? h0[3] : KP.start[2]), fe = h0[4] != null ? h0[4] : KP.start[3], lu = A.luft, buy = 0;
   for (let d = 1; d <= 366; d++) {
     const a = akt[d] || {}, zuG = KP.kueche + gr[d], zuB = br[d] + (a.braun ? KP.braunL : 0);

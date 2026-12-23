@@ -136,6 +136,12 @@ REGDEF.jp = (S) => ({
   // Seit Etappe F5 gibt es keinen freistehenden Schuppen: die Veranda am Haus übernimmt seine Aufgaben (wall: Holz der Dielen, frame: Pfosten, win: Geländer)
   start: { w: [20, 23], d: [9, 10], beete: [2, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true }, // Startgarten würfeln (29c-wuerfeln.js)
   // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
+  nutz: {
+    ente: { rasse: 'Aigamo (合鴨)', t: 'Enten helfen in Japan seit Jahrhunderten im Reisfeld. Bei dir suchen sie Schnecken zwischen den Beeten und baden im Bach.', stall: 'brett', zaun: 'bambus', leg: 0.9, farben: [['bronze', 'waldgruen'], ['lehm', 'bronze'], ['schnee', 'schnee']], namen: ['Kamo', 'Sora', 'Yuki', 'Mame', 'Nami', 'Gin'] },
+    biene: { rasse: 'Japanische Honigbiene (日本蜜蜂)', t: 'Die heimische Biene ist kleiner und dunkler. In Tōhoku lebt sie nahe ihrer Nordgrenze. Sie wohnt in gestapelten Kästen (重箱), gibt nur wenig Honig und wird mit Milben selbst fertig.', kasten: 'juubako', fleiss: 0.54, kraft: 0.62, schwarm: [0.5, 0.9], milben: 0, tracht: [[112, 140, 0.9], [148, 176, 0.85], [177, 235, 0.35], [250, 290, 0.5]], ernte: [[262, 292]] },
+    seide: { rasse: 'Seidenraupen (お蚕さま)', t: 'O-kaiko-sama, „ehrwürdige Raupen“: Auf vielen Höfen in Tōhoku lebten sie bis in die 80er unter dem Dach. Nachts hört man sie fressen, es klingt wie Regen.' },
+    huhn: { rasse: 'Hinai-Hühner (比内鶏)', t: 'Das Hinai-Huhn stammt aus Akita im Norden von Tōhoku: rotbraun mit schwarzem Schwanz und robust im Winter. Es legt etwas weniger als andere Rassen.', farben: [['bronze', 'terrakotta', 'ocker', 'tinte']], ei: 'lehm', stall: 'brett', zaun: 'bambus', feind: 'ein Marderhund', namen: ['Hana', 'Kiku', 'Ume', 'Fuku', 'Momo', 'Haru', 'Koto', 'Suzu'], leg: 0.85 }
+  },
   erweiterung: {
     n: 'Land jenseits des Bachs', t: 'Hinter dem Ufer beginnt dichtes Bambusgras (Sasa). Die Brücke steht schon. Wer die Wurzeln gründlich ausgräbt, gewinnt dort Platz für Beete und Bäume.', seite: 'O', m: 7, bild: 'bambusgras',
     schritte: [['any', 3, 'Bambusgras mähen'], ['frost', 5, 'Wurzelgeflecht ausgraben'], ['frost', 3, 'Boden lockern und ebnen'], ['any', 2, 'Zaun versetzen']]
@@ -240,7 +246,9 @@ REGDEF.jp = (S) => ({
     ['daikon_p', 'Daikon-Pickles (たくあん)', { d: 0.6, y: 0.1 }],
     ['kiriboshi_n', 'Geschmorter Kiriboshi-Daikon (煮物)', { 'h:kiriboshi': 1 }],
     ['ume_onigiri', 'Onigiri mit Umeboshi', { 'h:umeboshi': 1 }],
-    ['kaki_cha', 'Hoshigaki zum Grüntee', { 'h:hoshigaki': 1 }]
+    ['kaki_cha', 'Hoshigaki zum Grüntee', { 'h:hoshigaki': 1 }],
+    ['tamagoyaki', 'Tamagoyaki mit Negi (卵焼き)', { 'n:ei': 3, n: 0.1 }],
+    ['hachimitsu', 'Daikon in Honig (大根はちみつ)', { d: 0.3, 'n:honig': 0.2 }]
   ],
   bloomMsg: {
     d: '大根の葉が元気いっぱい！',
@@ -299,6 +307,34 @@ REGDEF.jp = (S) => ({
   ],
   // Vollständige japanische Sprechblasen (E7 / E9 — alle 76 SAYS-Schlüssel, mit Iwate-ben-Akzenten)
   say: {
+    // Nutztiere
+    nt_weide: ['ほら、新しい草だよ。', 'さあ、小屋ごとお引っ越し。'],
+    nt_schur: ['じっとしてて、すぐ軽くなるよ。', 'ふわふわの毛だ！'],
+    nt_wolle: ['あったかいね。', '自分の羊の毛だよ！'],
+    nt_kaese: ['おいしくなりそう。', '混ぜて、水を切って、塩をして。'],
+    nt_lock: ['こっちへおいで、いたずらっ子！', '畑から出て、ごはんだよ。'],
+    nt_raupe: ['ようこそ、お蚕さま。', 'こんなに小さいのに、よく食べるね。'],
+    nt_laub: ['乾いた葉っぱ、これで何日かもつよ。'],
+    nt_kokon: ['一本の糸が、一キロ近くもあるんだって。', 'きれいに光ってる！'],
+    nt_seide: ['自分で育てた絹だ！', '軽くて、なめらか。'],
+    nt_fuehr: ['みんな、一列でついておいで！', 'さあ、なめくじ探しだよ。'],
+    nt_raum: ['箱を継ぎ足したよ。', 'これで広くなったね。'],
+    nt_honig: ['ああ、いい香り。', 'まるで金色だ。', 'ひとさじ味見しよう。'],
+    nt_milben: ['みんなのためだよ。', 'これで冬も安心。'],
+    nt_futter: ['冬の蓄えに砂糖水をどうぞ。', 'たくさんお飲み。'],
+    nt_schwarm: ['つかまえた！', '落ち着いて、新しい家をあげるよ。'],
+    nt_schwarm_weg: ['おーい、どこへ行くの？', '待って、待って！'],
+    nt_bau: ['ここに小屋を建てよう。', 'まず柱、それから屋根。', 'いい住まいになりそうだ。'],
+    nt_da: ['うちの畑へようこそ！', 'どう、気に入った？', 'やっと来てくれたね。'],
+    nt_runde: ['よし、みんなお腹いっぱい。', '新しい水と、ごはんだよ。', 'たくさんお食べ。'],
+    nt_ei: ['わあ、まだ温かい。', '今日もたくさん産んだね。', 'ありがとう、いただきます。'],
+    nt_streicheln: ['{x}、元気？', '{x}、いい子だね。', 'よしよし、{x}。'],
+    nt_frei: ['さあ、ナメクジを探しておいで。', '行っておいで。菜っ葉はだめだよ。'],
+    nt_rein: ['さあ、みんなお入り。', '今日のお散歩はおしまい。'],
+    nt_putz: ['ここは好きなだけ掘っていいよ。', 'きれいにしておくれ。'],
+    nt_husch: ['しっしっ、畑から出て！', 'こら、それは野菜だよ！'],
+    nt_fuchs: ['しまった、戸が開いていた。', 'みんな無事？よかった。'],
+    nt_zaun: ['これでもう掘られない。', '囲いができた。'],
     cover: ['落ち葉のお布団、あったかそう。', '冬の間、土を守ってね。', 'おやすみ、畑さん。'],
     empty: ['凍る前に水を抜いておこう。', 'これで割れずに春を待てる。', 'また春にお願いね。'],
     mend: ['ひびを直したよ。これで安心！', 'もう水は漏れないね。', 'よし、ちゃんと直った。'],

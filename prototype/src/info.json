@@ -1,15 +1,29 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.41",
-  "datum": "2026-12-22",
+  "version": "0.42",
+  "datum": "2026-12-23",
   "neu": [
-    "Planen im Beet geht jetzt in drei Schritten: 1 Fläche, 2 Was, 3 Wann. Die Knöpfe oben zeigen, was gewählt ist, und bringen dich zurück.",
-    "Mehrere Felder auf einmal: im Beetplan darüberwischen oder „Reihe“ und „Ganzes Beet“ wählen.",
-    "Bei jeder Kultur stehen kleine Kästchen für Fruchtfolge, Licht, Wasser und Nachbarn. Grün passt, Gelb geht, Rot lieber nicht; ein Tipp öffnet die Erklärung. Das Passende steht oben.",
-    "Die Zeitleiste zeigt gute Saatzeit, Wachstum und Ernte. Du ziehst den Termin, siehst den erwarteten Ertrag und was dafür abgeräumt wird, und hängst gleich eine Nachkultur an.",
-    "Gießen, Jäten, Kompost und mehr lassen sich für später eintragen: einmal, jede Woche oder bei Bedarf. Im Kalender des Gartenbuchs stehen sie als Punkte."
+    "Nutztiere ziehen ein: Unter „Bauen & Gestalten“ wählst du eine Art, suchst den Platz aus und baust den Stall. Zwei Arten passen in einen Garten, mit dem neuen Land eine dritte.",
+    "Hühner gibt es in allen drei Regionen. Sie legen je nach Tageslicht, düngen den Kompost, räumen abgeerntete Beete auf und suchen im Freilauf Schnecken. Junge Beete schützt ein Zaun.",
+    "Bienen gibt es ebenfalls überall: mehr Früchte an Obstbäumen, Kürbis und Erdbeeren, dazu Honig, je nachdem, was blüht. Im Mai und Juni kann ein Schwarm ausziehen, den du einfangen kannst. In Japan lebt die heimische Biene in gestapelten Kästen.",
+    "Laufenten in Süddeutschland und Japan, ab dem zweiten Jahr: Du führst den Trupp in ein Beet, danach ist dort fast zwei Wochen Ruhe vor Schnecken. Sie baden im Teich oder im Bach.",
+    "Schafe in Süddeutschland als Sommergäste: Sie mähen die Wiese, der Zaun zieht mit einem Tipp um, und aus der Wolle wird ein Schneckenring oder eine Mütze.",
+    "Ziegen in Ligurien: Milch, frischer und gereifter Käse, schnellere Arbeit an der dritten Terrasse, und ab und zu ein Ausreißer im Artischockenbeet.",
+    "Seidenraupen in Japan: vier Wochen Maulbeerlaub pflücken, dann Kokons abhaspeln, für ein Seidentuch oder eine Laterne.",
+    "Alle Tiere zusammen brauchen höchstens eine Stallrunde am Tag. In „Mithilfe“ und „Zuschauen“ macht sie deine Figur, und wenn du weg bist, die Nachbarin. Keinem Tier passiert etwas."
   ],
   "frueher": [
+    {
+      "version": "0.41",
+      "datum": "2026-12-22",
+      "neu": [
+        "Planen im Beet geht jetzt in drei Schritten: 1 Fläche, 2 Was, 3 Wann. Die Knöpfe oben zeigen, was gewählt ist, und bringen dich zurück.",
+        "Mehrere Felder auf einmal: im Beetplan darüberwischen oder „Reihe“ und „Ganzes Beet“ wählen.",
+        "Bei jeder Kultur stehen kleine Kästchen für Fruchtfolge, Licht, Wasser und Nachbarn. Grün passt, Gelb geht, Rot lieber nicht; ein Tipp öffnet die Erklärung. Das Passende steht oben.",
+        "Die Zeitleiste zeigt gute Saatzeit, Wachstum und Ernte. Du ziehst den Termin, siehst den erwarteten Ertrag und was dafür abgeräumt wird, und hängst gleich eine Nachkultur an.",
+        "Gießen, Jäten, Kompost und mehr lassen sich für später eintragen: einmal, jede Woche oder bei Bedarf. Im Kalender des Gartenbuchs stehen sie als Punkte."
+      ]
+    },
     {
       "version": "0.40.2",
       "datum": "2026-12-22",
@@ -374,6 +388,6 @@
   ],
   "geplant": [
     "Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).",
-    "Bienen und Hühner als Nächstes nach dieser Runde, später Laufenten und vielleicht Ziege oder Schaf; Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
+    "Frühbeet und Gewächshaus; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
   ]
 }

@@ -160,7 +160,7 @@ const treeYear = (t, o) => {
     if (d >= bMain && d <= bMain + 120) { wsF += wsd; wsFn++; }
     // Fruchtansatz nach der Blüte, Junifruchtfall, Ausdünnen
     if (d === bMain + 8) {
-      const fly = Math.min(1, (flyDays / Math.max(1, bloomDays)) * 1.6), pw = Math.min(1, 0.3 + 0.7 * fly + (GARD.hotel ? 0.08 : 0));
+      const fly = Math.min(1, (flyDays / Math.max(1, bloomDays)) * 1.6), pw = Math.min(1, 0.3 + 0.7 * fly + (GARD.hotel ? 0.08 : 0) + (bieneDa() ? BIENE.obst : 0));
       R.fly = flyDays; R.bloomDays = bloomDays; R.pw = pw;
       G.forEach((g, i) => { monD[i] = sp.mon === 'bluete' ? Math.min(0.7, mDays * 0.06 * sorts[i].sc * s0.mon) : 0; fp[i] = g.bud * surv[i] * 1.5 * pol[i] * pw * chillPen * (1 - monD[i]); F[i] = fp[i]; });
       R.pol = pol.map((p) => p * pw);
@@ -214,7 +214,7 @@ const treeYear = (t, o) => {
     const mf = Math.max(0.6, Math.min(1.25, 1 / (1 + sp.sizeK * (Lr - 0.8)))) * (0.7 + 0.3 * wf) * (0.88 + 0.12 * li), Sf = Math.min(0.9, 1.1 * S[i]);
     const h0 = Math.min(345, B[i] + v.h), h1 = Math.min(360, h0 + v.hl), bird = birdTree(t, ev, h0, h1);
     const usable = (1 - 0.45 * Sf) * (1 - 0.8 * W2) * (1 - monF) * (1 - bird) * (1 - 0.35 * lausM), kgv = capB * sh * Lr * mf * usable;
-    return { v: v.id, sh, fp: fp[i], F: Lr, Leff: Leff[i], mf, Sf, surv: surv[i], pol: R.pol ? R.pol[i] : 0, mon: monD[i], kg: kgv, n: Math.round(capB * sh * Lr / v.m), hw: [h0, h1], usable, bird };
+    return { v: v.id, sh, fp: fp[i], F: Lr, Leff: Leff[i], mf, Sf, surv: surv[i], pol: R.pol ? R.pol[i] : 0, mon: monD[i], kg: rindeOffen(t) ? kgv * SCHAF.rinde : kgv, n: Math.round(capB * sh * Lr / v.m), hw: [h0, h1], usable, bird };
   });
   R.kg = R.grp.reduce((a, q) => a + q.kg, 0); R.wick = W2; R.monF = monF; R.lightIn = li; R.wf = wf; R.thinned = thinned; R.band = band; R.lausM = lausM; R.lausMax = lausMax; R.ants = antDays; R.leim = leimOnEv(ev, o.prevEv, 366) || leimOnEv(ev, o.prevEv, 1);
   R.Sleaf = S.reduce((a, v, i) => a + v * grpW(G[i], i), 0) / wsum;
@@ -244,7 +244,7 @@ const donorsOf = (y, wx, wxp) => {
   return out;
 };
 const treesRun = (force) => {
-  const y = st.year, key = JSON.stringify([GARD.trees, TACTS.filter((e) => e.y >= y - 1), y, GARD.loc, GARD.hotel, GARD.nest, WX.real, WX.realTo, WX.fcTo]);
+  const y = st.year, key = JSON.stringify([GARD.trees, TACTS.filter((e) => e.y >= y - 1), y, GARD.loc, GARD.hotel, GARD.nest, WX.real, WX.realTo, WX.fcTo, bieneDa(), GARD.trees.map(rindeOffen)]);
   if (!force && key === tKey) return TSIM; tKey = key;
   const wxp = wxYear(y - 1, GARD.loc), donors = donorsOf(y, WX, wxp);
   TSIM = {}; GARD.trees.forEach((t) => { TSIM[t.id] = treeYear(t, { y, wx: WX, wxp, ev: tactsOf(t.id, y), prevEv: tactsOf(t.id, y - 1), donors }); });

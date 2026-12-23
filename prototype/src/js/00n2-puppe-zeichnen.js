@@ -46,7 +46,7 @@ const NATIV_PUP = (() => {
     const glasses = ch.glasses && ch.glasses !== 'keine' ? ch.glasses : (ch.extra === 'brille' ? 'rund' : 'keine');
     const freckles = ch.extra === 'sommersprossen' || !!ch.freckles;
     const belt = ch.extra === 'guertel' || !!ch.belt;
-    const neckScarf = ch.extra === 'halstuch';
+    const neckScarf = ch.extra === 'halstuch' ? P.terracotta : ch.extra === 'seidentuch' ? FT.kirschbluete : '';
     const pattern = ch.pattern || 'uni';
     let bottom = ch.pants || 'latz';
     let bottomCol = pickIdx(CHR.pantsC, ch.pantsC, P.green);
@@ -146,10 +146,10 @@ const NATIV_PUP = (() => {
   // Kappe: Kuppel mit Rand, der hinten tief in den Nacken reicht (tl, tr: wie weit links und rechts unter die Stirnlinie y0)
   const kuppel = (g, x, y0, r, tl, tr) => { g.beginPath(); g.moveTo(x - r + tl * 0.12, y0 + tl); g.lineTo(x - r, y0); g.arc(x, y0, r, Math.PI, 0); g.lineTo(x + r - tr * 0.12, y0 + tr); g.quadraticCurveTo(x, y0 + (tl + tr) / 2 + (tl && tr ? 4 : 0), x - r + tl * 0.12, y0 + tl); g.closePath(); g.fill(); };
   // Um wie viel ein Hut tiefer sitzt als seine Zeichnung; das Haar wird auf derselben Höhe abgeschnitten
-  const hutTief = (c) => { const h = c.hat, a = c.angle, hinten = a === 'b' || a === 'qb'; return h === 'kapuze' || h === 'kranz' ? 0 : h === 'kappe' || h === 'basecap' ? 1.5 : h === 'muetze' || h === 'basken' ? (hinten ? 7 : a === 's' ? 3 : 1) : hinten ? 4 : 0; };
+  const hutTief = (c) => { const h = c.hat, a = c.angle, hinten = a === 'b' || a === 'qb'; return h === 'kapuze' || h === 'kranz' ? 0 : h === 'kappe' || h === 'basecap' ? 1.5 : h === 'muetze' || h === 'woll' || h === 'basken' ? (hinten ? 7 : a === 's' ? 3 : 1) : hinten ? 4 : 0; };
   const drawHat = (g, cx, hy, c) => {
     const hat = c.hat; if (!hat || hat === 'keiner') return;
-    const kahl = c.hair === 'glatze', eng = hat === 'kappe' || hat === 'basecap' || hat === 'muetze' || hat === 'basken', a = c.angle;
+    const kahl = c.hair === 'glatze', eng = hat === 'kappe' || hat === 'basecap' || hat === 'muetze' || hat === 'woll' || hat === 'basken', a = c.angle;
     // Sitz: von hinten verdeckt ein Hut mehr vom Kopf als von vorn; ohne Haare darunter sitzt er enger. Kapuze und Kranz haben ihre eigene Lage.
     if (hat === 'kapuze' || hat === 'kranz') { hatForm(g, cx, hy, c); return; }
     const tief = hutTief(c);
@@ -192,8 +192,8 @@ const NATIV_PUP = (() => {
         const vx = isSide ? cx + 19 : isQ ? cx + 12 : cx + 3;
         g.fillStyle = dk(col, 0.28); g.beginPath(); g.ellipse(vx, y0, isSide ? 15 : 22, 4.5, isSide ? 0.08 : 0.04, 0, Math.PI * 2); g.fill();
       }
-    } else if (hat === 'muetze') {
-      const col = P.terracotta, y0 = hy - 12.5, r = isSide ? 23.5 : 25;
+    } else if (hat === 'muetze' || hat === 'woll') {
+      const col = hat === 'woll' ? FT.schieferblau : P.terracotta, y0 = hy - 12.5, r = isSide ? 23.5 : 25;
       g.fillStyle = col; g.beginPath(); g.arc(cx + sx, y0, r, Math.PI, 0); g.closePath(); g.fill();
       g.fillStyle = P.cream; g.beginPath(); g.arc(cx + sx + (isSide ? -3 : 0), y0 - r - 2.5, 6.8, 0, Math.PI * 2); g.fill();
       g.fillStyle = dk(col, 0.14); rrect(g, cx - r - 1.5 + sx, y0 - 5, (r + 1.5) * 2, 10.5, 4.5); g.fill();
@@ -816,7 +816,7 @@ const NATIV_PUP = (() => {
         g.fillStyle = topL; g.strokeStyle = topD; g.lineWidth = 1.0; rrect(g, cx + 1, by - 18, 11, 10, 2); g.fill(); g.stroke();
       }
       else if (c.top === 'winter') { g.fillStyle = P.cheek; rrect(g, cx - 16, ty - 3, 34, 13, 6); g.fill(); g.fillStyle = dk(P.cheek, 0.14); rrect(g, cx + 5, ty + 7, 9, 26, 3); g.fill(); }
-      if (c.neckScarf && c.top !== 'winter') { g.fillStyle = P.terracotta; rrect(g, cx - 15, ty - 2, 30, 9.5, 4.5); g.fill(); }
+      if (c.neckScarf && c.top !== 'winter') { g.fillStyle = c.neckScarf; rrect(g, cx - 15, ty - 2, 30, 9.5, 4.5); g.fill(); }
       g.restore();
       if (c.bottom === 'latz' && c.top !== 'regen' && c.top !== 'winter') {
         g.fillStyle = c.bottomCol; rrect(g, cx - 7, by - 28, 23, 30, 4.5); g.fill();
@@ -974,7 +974,7 @@ const NATIV_PUP = (() => {
         g.fillStyle = dk(P.cheek, 0.14); rrect(g, cx + (isBack ? -10 : 5), ty + 8, 11, 28, 3); g.fill();
       }
       if (c.neckScarf && c.top !== 'winter') {
-        g.fillStyle = P.terracotta; rrect(g, cx - 18, ty - 2, 36, 9.5, 4.5); g.fill();
+        g.fillStyle = c.neckScarf; rrect(g, cx - 18, ty - 2, 36, 9.5, 4.5); g.fill();
         if (!isBack) { g.beginPath(); g.moveTo(cx - 3, ty + 6); g.lineTo(cx + 6, ty + 18); g.lineTo(cx - 7, ty + 15); g.closePath(); g.fill(); }
       }
       g.restore();

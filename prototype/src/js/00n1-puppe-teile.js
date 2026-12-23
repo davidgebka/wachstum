@@ -27,6 +27,7 @@ const PUP_KAT = (() => {
       keiner: { n: 'keiner', full: false, origin: 'Grundausstattung' },
       stroh: { n: 'Strohhut', full: true, origin: 'Süddeutschland' },
       muetze: { n: 'Mütze', full: true, origin: 'Grundausstattung' },
+      woll: { n: 'Wollmütze', full: true, origin: 'Eigene Schafwolle', unlock: 'hat:woll' },
       sonne: { n: 'Sonnenhut', full: true, origin: 'Ziel / Sommer' },
       kranz: { n: 'Kranz', full: false, origin: 'Ziel / Blüte' },
       kappe: { n: 'Kappe', full: true, origin: 'Grundausstattung' },
@@ -47,7 +48,7 @@ const PUP_KAT = (() => {
     pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' } }),
     bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, rock: { n: 'Rock', bare: true } }),
     boots: mk({ stiefel: { n: 'Stiefel' }, sandale: { n: 'Sandalen' }, gummi: { n: 'Gummistiefel' } }),
-    extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, halstuch: { n: 'Halstuch' }, guertel: { n: 'Werkzeuggürtel' } }),
+    extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, halstuch: { n: 'Halstuch' }, seidentuch: { n: 'Seidentuch', unlock: 'extra:seidentuch' }, guertel: { n: 'Werkzeuggürtel' } }),
     label: (k) => labels[k] || k,
     // Aktive Optionen einer Kategorie für eine Region (offen erweiterbar über REG.chr[k])
     forRegion(cat, reg) {

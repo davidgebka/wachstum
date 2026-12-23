@@ -7,7 +7,8 @@
 > - **✅ Fertig (`v0.22`–`v0.25`, Etappe 5):** **Ligurien (`Liguria`)** voll lokalisiert, eigener Startgarten, Flora/Fauna, Zisterne, Pergola, Mokka-Pause.
 > - **✅ Fertig (`v0.26`–`v0.28`, Etappe 6):** regionale Musik & Vogelrufe, **Japan/Tōhoku (`東北`)** live (Morioka/Sendai/Yamagata, Kaki/Yuzu/Ume, 100 % japanische Sprechblasen); danach UI-Reorganisation v2, Bug-Batch 1 & 2, basis20-Palette.
 > - **✅ Etappe F – Fundament & Sammlung (22.12.)**, siehe eigener Abschnitt unten (**E20–E25**). F0 und F0b sind erledigt, F1 (`v0.31`), F2 (`v0.32`), F3 (`v0.33`) F4 (`v0.34` bis `v0.36`), F5 (`v0.37`) und F6 (`v0.38`, `v0.39`) ebenfalls. **F7** (`v0.40`, `v0.41`) ist fertig, nur die Abnahme der UI-Farben folgt mit der neuen Palette.
-> - **⏭️ Als Nächstes:** **Etappe N: sechs Nutztiere** (am 22.12. freigegeben) → danach **Island (Etappe 7)** → New York → Levante.
+> - **✅ Etappe N – sechs Nutztiere (`v0.42`, 23.12.)**: Hühner, Bienen, Laufenten, Schafe, Ziegen, Seidenraupen, siehe eigener Abschnitt.
+> - **⏭️ Als Nächstes:** **Island (Etappe 7)** → New York → Levante.
 
 Diese Roadmap löst `09-roadmap.md` als Arbeitsplan ab. `09`, `10`, `12` und `13` bleiben als Nachschlagewerk für Details, Quellen und Reviews.
 
@@ -30,11 +31,11 @@ Grundsatz (**E6**): **erst Fixes, dann Tutorial, dann Stil, dann Weltkarte, dann
 | **5** | ✅ Erledigt | **Ligurien** als volles Paket (inkl. B1 R4b/R4c/Zisterne, Imperia, italienische Sprechblasen, Mokka-Pause, 9 Rezepte, Deko) | Umgesetzt als **`v0.22`–`v0.25`** (21.12., auf Weltkarte spielbar) |
 | **6** | ✅ Erledigt | **Japan (Tōhoku)** als volles Paket, dazu regionale Musik/Vogelrufe, UI v2, Bug-Batch 1 & 2, basis20-Palette | Umgesetzt als **`v0.26`–`v0.28`** (21.12.) |
 | **F** | ✅ `v0.41` bis auf F7.8 (Palette) | **Fundament & Sammlung** (37 Punkte vom 22.12. und Runde 2): F0 Bugs ✅ (`v0.29`) → F0b Bugs Runde 2 ✅ (`v0.30`) → F1 Regelwerk ✅ (`v0.31`) → F2 Maßstab/Raster ✅ (`v0.32`) → F3 Palette ✅ (`v0.33`) → F4 Kataloge ✅ (`v0.36`) → F5 Ligurien/Japan ✅ (`v0.37`) → F6 Mechanik-Tiefe ✅ (`v0.38`, `v0.39`) → F7 UI-Runde | Abschnitt „Etappe F“ unten, Entscheidungen **E20–E25** |
-| **N1** | ⏳ Offen (nach F, vor Island) | **Nutztiere, Teil 1:** Hühner und Imkerei in Süddeutschland, Ligurien und Japan | Abschnitt „Nutztiere und Imkerei“; Reihenfolge am 22.12. entschieden |
+| **N** | ✅ `v0.42` | **Sechs Nutztiere:** Hühner und Bienen überall, Laufenten (Süddeutschland, Japan), Schafe (Süddeutschland), Ziegen (Ligurien), Seidenraupen (Japan) | Abschnitt „Nutztiere“ |
 | **7** | ⏳ Offen (nach F) | **Island** (Innenraum / Gewächshaus) → Veröffentlichung | Neue Technik: Klima unter Dach, Erdwärme, Kunstlicht |
 | **8** | ⏳ Offen | **New York, Community Garden** (1970er) | Form (Szenario vs. Region) vor Start klären |
 | **9** | ⏳ Offen | **Levante, Klostergarten** (Mittelalter) | Syrisch-orthodoxes Kloster; Dossier vorhanden (`docs/regionen/levante.txt`) |
-| **10 ff.** | ⏳ Später | Kenia; optional Kerala, Xochimilco (Chinampas); Nutztiere Teil 2 (**N2**: Laufenten, Ziege, Schaf), Frühbeet/Gewächshaus, Saatgutformen | Kalender nach Regenzeit, Mehrschichtigkeit |
+| **10 ff.** | ⏳ Später | Kenia; optional Kerala, Xochimilco (Chinampas); Frühbeet/Gewächshaus, Saatgutformen | Kalender nach Regenzeit, Mehrschichtigkeit |
 
 ---
 
@@ -66,7 +67,7 @@ flowchart LR
   F1 --> F6["F6 Mechanik-Tiefe"]
   F5 --> F7["F7 UI-Runde"]
   F6 --> F7
-  F7 --> N1["N1 Hühner & Bienen"]
+  F7 --> N1["N Sechs Nutztiere ✅"]
   N1 --> E7["Etappe 7 Island"]
 ```
 
@@ -512,21 +513,19 @@ Ein Szenario ist mehr als ein Reskin. Das Paket bekommt die Art `drinnen`:
 - **Schichten** (Kerala): Bäume über Beeten gibt es schon (Baumschatten). Neu sind mehrere Ebenen und Kletterpflanzen am Baum (Pfeffer).
 - **Innenhof** (Levante): Mauern auf allen Seiten, Schatten aus dem Sonnenstand, Zisterne als Wasservorrat (aus B1).
 
-### Nutztiere und Imkerei (N1, N2; ergänzt am 22.12.)
-Grundlage ist Phase 10 aus `09`: Jedes Tier hat eine Wirkung im Modell, mit Quelle. Arten und Rassen kommen aus dem Regionspaket.
+### Nutztiere (Etappe N) ✅ erledigt als `v0.42` (23.12.)
+Grundlage ist Phase 10 aus `09`. Rahmen in `28n-nutztiere.js` (Modell), `67c-nutztiere.js` (Bild) und `85u-nutztiere.js` (Bauen, Runde, Menüs); jede Art hat dazu eigene Dateien mit derselben Nummer (1 Hühner, 2 Bienen, 3 Enten, 4 und 5 Schafe und Ziegen, 6 Seide). Rasse, Farben und Kennzahlen stehen im Paket (`REG.nutz`); fehlt eine Art dort, gibt es sie in der Region nicht (z. B. Aotearoa um 1700: keine Honigbienen).
 
-| Teil | Inhalt | Braucht vorher |
+| Art | Region | Kern |
 |---|---|---|
-| **N1 Hühner** | Stall und Auslauf, Futter, Eier, Mist für den Kompost. Fressen Schnecken, scharren aber auch Jungpflanzen aus | F6: Kompost-System (34b), größeres Grundstück (17) |
-| **N1 Imkerei** | Bienenstock als Bau mit freier Flugbahn; Bestäubung im Garten, Honigernte, Winterfutter, Schwarmzeit, Varroa. Der Ertrag hängt an den Blühpausen. Die Bestäubung nach Wetter gibt es schon (`40-simulation.js`), neu ist das eigene Volk. Wildbienen und Nisthilfe behalten ihren Wert | F6: Ernteverarbeitung (16) für Honig |
-| **N2** | Laufenten (brauchen Wasser), Ziege oder Schaf (Wiese statt Mähen, Unterstand) | F6: Rasen (29b), Wasser (18); dann mit den Regionen, zu denen sie passen |
+| Hühner | alle | Eier nach Tageslicht, Mist, Freilauf gegen Schnecken, Beet aufräumen, Zaun ums Beet |
+| Bienen | alle | Volk, Tracht aus Landschaft und Garten, Honig, Bestäubung, Schwarm, Milben, Füttern |
+| Laufenten (ab Jahr 2) | sued, jp | in Beete führen, brauchen Teich oder Bach, zertreten nasse Beete |
+| Schafe (ab Jahr 2) | sued | Mai bis Oktober, Weide umstecken, Schur, Wollring, Mütze, Rindenschutz |
+| Ziegen (ab Jahr 2) | lig | Milch, Käse, Reife, schneller roden, Ausreißer |
+| Seidenraupen (ab Jahr 2) | jp | 28 Tage Laub, trockener Vorrat, Kokons, Tuch, Laterne |
 
-**Reihenfolge (entschieden 22.12.): N1 nach F und vor Island, N2 später mit den Regionen.** Gründe:
-- Das Regelwerk bekommt die Felder für Nutztiere, bevor weitere Regionen entstehen. Sonst muss jede neue Region später nachgerüstet werden (gleicher Gedanke wie E20).
-- Drei verschiedene Regionen reichen, um die Mechanik zu prüfen.
-- Manche Regionen schließen Tiere aus: In Aotearoa um 1700 gibt es keine Honigbienen (`docs/regionen/aotearoa.txt`). Das Feld muss also auch „keine“ kennen.
-- Vor F6 lohnt es sich nicht: Kompost, Grundstück und Verarbeitung würden doppelt gebaut.
-- Nachteil: Island kommt eine Veröffentlichung später.
+**Regeln:** Kein Tier stirbt. Höchstens eine Stallrunde am Tag für alle. Zwei Arten je Garten, die dritte mit dem neuen Land. Ohne Tiere rechnet der Garten unverändert (`tests/vergleich-sued.json`). Neue Handgriffe gehören in `NUTZACT`. Geschätzt sind Mistmengen, Wirkung auf Schnecken und Schäden; die übrigen Richtwerte stehen am Kopf der Dateien.
 
 ### Später
 - **Saatgut, Jungpflanze, veredelte Pflanze** (aus `09`, „Für später“).
