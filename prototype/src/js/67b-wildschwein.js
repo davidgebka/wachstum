@@ -54,15 +54,16 @@ const updBoar = (d) => {
 };
 // Auftritt am Tag des Besuchs: kommt vom Südrand, wühlt und trottet wieder davon. Am Zaun oder vor dem Hund dreht es um.
 const animBoar = (t, dt) => {
-  const d = Math.floor(st.day), v = SIM && SIM.boar ? SIM.boar.find((q) => q.d === d) : null, B = BOAR, id = v ? st.year * 400 + d : 0;
+  const d = Math.floor(st.day), v = SIM && SIM.boar ? SIM.boar.find((q) => q.d === d) || winterGast(d) : null, B = BOAR, id = v ? st.year * 400 + d : 0;
   if (!v || st.roots || !isCozy() || st.speed >= 0.9) { B.st = 'off'; B.m.visible = false; truppWeg(); return; }
   if (B.st === 'off' && B.v !== id) {
-    const baum = !v.ab && GARD.trees.find((q) => TSIM[q.id] && TSIM[q.id].affe.some((a) => a.d === d)), c = baum ? { x: baum.x + 0.45, z: baum.z + 0.2 } : v.dig[0] && cells[v.dig[0].k]; if (!c && !v.ab) { B.v = id; return; }
+    const baum = !v.ab && GARD.trees.find((q) => TSIM[q.id] && TSIM[q.id].affe.some((a) => a.d === d)), c = v.schnee ? (() => { const b = BEDS[d % BEDS.length]; return b && { x: b.x, z: b.z + b.d / 2 + 0.25 }; })() : baum ? { x: baum.x + 0.45, z: baum.z + 0.2 } : v.dig[0] && cells[v.dig[0].k]; if (!c && !v.ab) { B.v = id; return; }
     B.v = id; const sx = c ? c.x : LAWN.x + LAWN.w * 0.2; B.x = sx; B.z = LAWN.z + LAWN.d / 2 - 0.1;
     if (v.ab) { B.z += 1; B.st = 'steh'; } else { pcatGo(B, c.x, c.z + 0.2); B.st = 'hin'; }
-    B.t0 = t; if (t > sayUntil && !dlg.open) say(sayV(v.ab ? 'boar_weg' : 'boar_schaden'), 3600);
+    B.t0 = t; if (!v.schnee && t > sayUntil && !dlg.open) say(sayV(v.ab ? 'boar_weg' : 'boar_schaden'), 3600);
   }
   if (B.st === 'off') { B.m.visible = false; truppWeg(); return; }
+  if (v.schnee && ['hin', 'dig'].includes(B.st) && wirfBall(t)) { B.st = 'flieh'; B.t0 = t; }
   let p = 'walk', f = Math.floor(B.walk / 0.09) % 4;
   if (B.st === 'hin') { if (!pcatStep(B, dt, wildBild().v)) { B.st = 'dig'; B.t0 = t; } }
   else if (B.st === 'dig') { p = 'dig'; f = REDUCE ? 0 : Math.floor(t / 260) % 2; if (t - B.t0 > 6000) { pcatGo(B, B.x, LAWN.z + LAWN.d / 2 - 0.1); B.st = 'weg'; } }

@@ -368,7 +368,7 @@ const dressFor = (ch, w, wet) => {
   if (w === 'regen') o.hat = 'kapuze'; else if (w === 'kalt' || w === 'schnee') o.hat = o.hat === 'woll' ? 'woll' : 'muetze'; else if (w === 'heiss' && (o.hat === 'muetze' || o.hat === 'woll')) o.hat = 'stroh';
   return o;
 };
-const chrWorn = () => { const ch = chrNow(); if (ch.wetter === false) return ch; const x = wearOf(st.day); return dressFor(ch, x.w, x.wet); };
+const chrWorn = () => { const ch = chrNow(); if (FIG.bade) return badeKleid(ch); if (ch.wetter === false) return ch; const x = wearOf(st.day); return dressFor(ch, x.w, x.wet); };
 const texChr = (pose, f, back, blink, ex) => {
   const key = JSON.stringify(chrWorn()); if (key !== chrKey) { Object.values(chrTex).forEach((t) => t.dispose()); chrTex = {}; chrKey = key; }
   const k = pose + f + (back ? 'b' : 'f') + (ex && ex.angle || '') + (blink ? 'z' : '') + (ex && ex.jacket ? 'j' : '') + (ex && ex.hold || '') + (ex && ex.tool || '') + (ex && ex.rast || '') + (ex && ex.boden ? 'u' : ''); if (chrTex[k]) return chrTex[k];
@@ -478,7 +478,7 @@ const camFollow = () => {
 const GRID = { s: 0.1, nx: 0, nz: 0, x0: 0, z0: 0, free: null, key: '' };
 
 const blockers = () => {
-  const out = [];
+  const out = []; if (smDa()) out.push(['c', st.sm.x, st.sm.z, 0.34]);
   const TM = tankMass(), [thw, thd] = tankHalb(), tk = (B) => (TM.rund ? ['c', B.x, B.z, TM.hw + 0.16] : ['r', B.x, B.z, thw + 0.17, thd + 0.11]);
   BEDS.forEach((b) => out.push(['r', b.x, b.z, b.w / 2 + 0.18, b.d / 2 + 0.18], ...hBlock(b)));
   GARD.trees.concat(waldListe()).forEach((t) => out.push(['c', t.x, t.z, 0.32])); // Stämme
@@ -569,6 +569,7 @@ const startWork = (q, t) => {
     FIG.look = { x: tr.x, z: tr.z }; FIG.act = { pose: 'climb', until: t + CLIMBT[3], t0: t }; return;
   }
   FIG.act = { pose: p, until: t + (q.ms || (p === 'dig' ? 3200 : p === 'rake' ? 2800 : 2200)), t0: t, what: q.what }; if (q.fx) popFx(FIG.x, FIG.z, q.fx);
+  if (q.tun) q.tun(t); // Schneemann, Duschen, Baden (91d-winter-wasser.js)
   if (q.rast) rastSat(t); // Pause: Platz erreicht (91b-rast.js)
 };
 // Bild auf der Leiter: [Haltung, Bild, Höhe der Füße]
@@ -625,7 +626,7 @@ const figTick = (t, dt) => {
   // nichts zu tun: ab und zu durch den Garten schlendern und bei einer Pflanze stehen bleiben
   if (moving || FIG.act || FIG.queue) FIG.idle = t; else if (!FIG.idle) FIG.idle = t;
   if (!moving && !FIG.act && !FIG.queue) lifeFig(t); // Regen, Mähen, kleine Gesten im Stand (91-leben.js)
-  if (!moving && !FIG.act && !FIG.queue && !FIG.ia && rastAuto(t)) { /* Pause statt Spaziergang */ }
+  if (!moving && !FIG.act && !FIG.queue && !FIG.ia && (spassAuto(t) || rastAuto(t))) { /* Pause statt Spaziergang */ }
   else if (st.lvl === 'garden' && !moving && !FIG.act && !FIG.queue && !FIG.ia && !FIG.mow && t - FIG.idle > 9000 + (FIG.x * 997 % 1) * 6000 && tourI < 0 && !dlg.open) { FIG.idle = t; const grow = cells.filter((c) => phaseOf(c, st.day)), c = grow.length ? grow[Math.floor(Math.random() * grow.length)] : null; if (c && figToCell(c)) FIG.slow = true; }
   // reife Pflanze vor sich: ab und zu etwas in den Korb
   if (!moving && !FIG.act && FIG.look && FIG.look.plan && t > FIG.ripeT) { FIG.ripeT = t + 6500; if (moodOf(FIG.look, st.day).k === 'ripe') { FIG.act = { pose: 'basket', until: t + 1700 }; } }
@@ -646,7 +647,7 @@ const figTick = (t, dt) => {
   chr.scale.set(FIG.face * sc * CW / CH, breathe * sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
   const gy = terraceY(FIG.x, FIG.z);
-  if (lift && FIG.climb) { const [lx, lz] = onLadder(FIG.climb, lift); chr.position.set(lx + cd.x * 0.08, terraceY(lx, lz) + 0.004 + lift, lz + cd.z * 0.08); } else chr.position.set(FIG.x, gy + 0.004, FIG.z);
+  if (lift && FIG.climb) { const [lx, lz] = onLadder(FIG.climb, lift); chr.position.set(lx + cd.x * 0.08, terraceY(lx, lz) + 0.004 + lift, lz + cd.z * 0.08); } else chr.position.set(FIG.x, gy + 0.004 + (FIG.tief || 0), FIG.z);
   // Auf Bank oder Stuhl: auf Sitzhöhe; ein Stück auf der Sichtlinie zur Kamera (von vorn) oder von ihr weg (von hinten).
   // Das ändert das Bild nicht (Parallelprojektion), verhindert aber, dass Sitz und Lehne durch die Figur schneiden.
   if (FIG.seat && pose === 'sit') { const s = FIG.seat, v = s.fx * cd.x + s.fz * cd.z > 0 ? 0.9 : -0.5, h = Math.min(1, (t - (s.t0 || (s.t0 = t))) / 420), hop = REDUCE ? 0 : (1 - h) * (1 - h) * 0.16; chr.position.set(FIG.x + cd.x * v, gy + s.y + hop + cd.y * v, FIG.z + cd.z * v); }

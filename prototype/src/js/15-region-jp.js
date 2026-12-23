@@ -91,6 +91,7 @@ REGDEF.jp = (S) => ({
   // Namensliste der Figur: Tōhoku der 1980er (Etappe F4)
   names: { figur: ['Hanako', 'Yoshiko', 'Kazuko', 'Fumi', 'Sachiko', 'Keiko', 'Naoko', 'Chie', 'Kenji', 'Shigeru', 'Takeshi', 'Isamu', 'Minoru', 'Satoshi', 'Makoto', 'Haru'] },
   // Leerlauf-Gesten: kein Handy; Gartenbuch führen, Werkzeug pflegen, zu den Bergen schauen
+  schneemann: { kugeln: 2 }, // Yukidaruma: zwei Kugeln
   gesten: [{ k: 'notiz', p: 1, ort: 'beet' }, { k: 'notiz', p: 0.4 }, { k: 'werkzeug', p: 0.9 }, { k: 'look', p: 0.8 }, { k: 'ferne', p: 0.7, wetter: 'trocken' }, { k: 'stretch', p: 0.5 }, { k: 'buch', p: 0.5, von: 15, bis: 24 }],
   // Wildtiere (Tōhoku: Kröten/Igel-Helfer gegen Schnecken in der Tsuyu, Sommer-Zikaden)
   strom: 'netz', // Hausanschluss (1980er): Strom ist immer da, Solarmodule gibt es noch nicht
@@ -459,6 +460,12 @@ REGDEF.jp = (S) => ({
     bath_move: ['ここならもっと落ち着けるかな。', 'いい場所が見つかった。', '木陰で涼しいね。'],
     th_watch: ['風が気持ちいいな。', 'ゆっくり眺めていよう。', '静かな時間だね。'],
     jacke_an: ['カッパを着ていこう。', 'フードをかぶって、よし！', '雨具があれば平気だね。'],
+    schneemann: ['雪だるまを作ろう！', 'まずは大きな玉をころころ。', 'この雪なら、いい雪だるまができるぞ。'],
+    schneemann_da: ['よし、できた！', '畑の見張り、頼んだよ。'],
+    schneeball: ['こら、あっちへお行き！', 'おどかしただけだよ。'],
+    dusche: ['あー、気持ちいい！', 'ひゃっ、冷たい！'],
+    baden: ['川の水は冷たくて最高だなぁ。', '夏はこれに限るね。'],
+    abkuehl: ['冷たい水で顔をひと洗い。', 'ふう、生き返る。'],
     jacke_kalt: ['さむっ、上着を取ってこよう。', '今日は冷えるなぁ。', 'あったかい上着にしよう。'],
     jacke_aus: ['上着は納戸にしまおう。', 'あぁ、暖かくなってきた。', '晴れて気持ちいい！'],
     rast_durst: ['あっ、水をあげなきゃ！', 'お水が待ってる、行ってくるね。'],

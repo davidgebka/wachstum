@@ -43,7 +43,7 @@ const objDef = (k) => {
     const crk = regLbl('tankCrack', ' Die Tonne hat einen Frostriss.');
     const t2a = eig ? regLbl('tank2Add', 'Zweite Tonne aufstellen') : 'Zweiten Speicher aufstellen', t2d = eig ? regLbl('tank2Del', 'Zweite Tonne abbauen') : 'Zweiten Speicher abbauen';
     return { t: GARD.tank2 ? nm2 : nm1, i: tankWord(d)[0].toUpperCase() + tankWord(d).slice(1) + ': ' + v + ' von ' + cap + ' l.' + (GARD.crack ? crk : ''),
-      a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, AT.frei ? ['tankWeg', 'Umsetzen', true] : ['tank2', GARD.tank2 ? t2d : t2a, true], ['tankArt', 'Anderer Regenspeicher', true]].filter(Boolean) };
+      a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, cz && heissJetzt(20) && WASSER.tonne() ? ['kuehl', 'Kurz abkühlen', true] : null, AT.frei ? ['tankWeg', 'Umsetzen', true] : ['tank2', GARD.tank2 ? t2d : t2a, true], ['tankArt', 'Anderer Regenspeicher', true]].filter(Boolean) };
   }
   if (k === 'shed') {
     const grp = (lbl, items) => { const f = items.filter(Boolean); return f.length ? [['_h', lbl]].concat(f) : []; };

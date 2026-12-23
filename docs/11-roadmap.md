@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 23. Dezember 2026, `v0.57`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 23. Dezember 2026, `v0.58`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -13,8 +13,8 @@
 | **W** | [Garten erweitern](#etappe-w--garten-erweitern) (I9–I13) | ✅ 23.12. (`v0.48` bis `v0.52`) |
 | **X** | [Erste Stunde](#etappe-x--erste-stunde-) (X1–X11): Einstieg für neue Spieler | ✅ 23.12. (`v0.53` bis `v0.56`) |
 | **Y** | [Offen für jede Region](#etappe-y--offen-für-jede-region) | ✅ 23.12. (`v0.57`) |
-| **Z** | [Aus dem Spieltest](#etappe-z--aus-dem-spieltest) (Z1–Z5) | wartet auf Davids Go |
-| **7** | Island (Gewächshaus, 2030) | nach Z, erst auf Davids Go |
+| **Z** | [Aus dem Spieltest](#etappe-z--aus-dem-spieltest) (Z1–Z5) | ✅ 23.12. (`v0.58`) |
+| **7** | Island (Gewächshaus, 2030) | als Nächstes, erst auf Davids Go |
 | **8** | New York, Community Garden (1970er) | danach |
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
 | **10 ff.** | Kenia; in Klammern Kerala, Xochimilco, Aotearoa | später |
@@ -68,35 +68,35 @@ Vier Pakete, in dieser Reihenfolge, jedes einzeln veröffentlicht.
 **Entschieden (23.12.):** Der Rundgang überlässt in „Gärtnern“ Ernten und Säen dem Spieler (E30). Unter dem Namen in der Landessprache steht auf der Weltkarte klein der deutsche (E31).
 
 ## Etappe Z – Aus dem Spieltest
-29 Punkte aus Davids Spieltest vom 23.12., im Code von `v0.57` nachgesehen. Die Zahl in Klammern ist die Nummer aus der Liste. Fünf Pakete, in dieser Reihenfolge, jedes einzeln veröffentlicht.
+29 Punkte aus Davids Spieltest vom 23.12., im Code von `v0.57` nachgesehen. Die Zahl in Klammern ist die Nummer aus der Liste. Fünf Pakete, auf Davids Wunsch in einem Zug gebaut und zusammen als `v0.58` veröffentlicht.
 
 | Nr. | Was | Befund | Umfang |
 |---|---|---|---|
-| **Z1** | **Fehler** | | mittel |
+| ✅ **Z1** | **Fehler** | | mittel |
 | | Mähen macht dort weiter, wo es aufgehört hat (9) | Jeder Start plant alle Bahnen neu, auch über kurzes Gras | |
 | | Schnee bleibt auf dem Dach, wenn die Hütte durchsichtig wird (12) | Schnee und Ziegel werden einzeln durchsichtig, die Ziegel scheinen durch | |
 | | Streben der Doppeltür umdrehen (13) | Falsch herum: Sie setzen unten in der Mitte an statt am Scharnier. Die einfache Tür stimmt | |
 | | Baumschnitt: gleiche Aufgaben am selben Baum zusammenfassen (20) | Zwei Äste, zwei Aufgaben; die kurze Zeile lässt den Ast weg, deshalb sehen sie gleich aus | |
 | | Sitzt die Figur auf dem Möbel, steht sie beim Umsetzen zuerst auf (21) | wie beschrieben | |
 | | Bäumchen im Kübel folgt der Jahreszeit und seiner Art (19) | Trägt das ganze Jahr Laub und Früchte | |
-| **Z2** | **Stellen, drehen, verschieben** | | groß |
+| ✅ **Z2** | **Stellen, drehen, verschieben** | | groß |
 | | Beete und Bäume im Garten antippen und umsetzen wie Möbel (6, 7) | Geht heute nur versteckt unter „Beete & Gartengröße bearbeiten“; Bäume ohne Obst haben „Umsetzen“ schon | |
 | | Neues Beet: Platz zuerst wählen (8) | Landet immer in der Mitte | |
 | | Drehen schon in der Vorschau (15) | Geht erst nach dem Aufstellen | |
 | | Schuppen drehen (5) | Die Tür zeigt immer nach Süden. Schatten, Dachwasser und Module müssen mitdrehen | |
 | | Echte Umrisse statt Kreise: Tisch vor die Bank, nichts ragt über den Rand oder ins Dach (16, 17, 22) | Bank und Tisch brauchen 1,25 m Abstand. Zum Rand gelten für jedes Möbel 35 cm, die Bank reicht aber 80 cm weit | |
-| **Z3** | **Figur anpassen** | | groß |
+| ✅ **Z3** | **Figur anpassen** | | groß |
 | | Mehrere Accessoires zugleich, Bart aus Teilen: Oberlippe, Kinn, Wangen (14) | Es gibt je ein Feld; alte Figuren müssen gleich aussehen | |
 | | Sommersprossen in den Reiter „Kopf“ (28), Reiter „Kopf“ zeigt den Kopf groß (27) | Sprossen stehen bei den Accessoires | |
 | | Ohne Oberteil und in Badesachen (25) | „Darüber“ lässt sich schon weglassen, das Oberteil nicht | |
 | | Katze: Bild statt Farbpunkt (26) | Jeder Punkt wechselt Farbe und Muster zugleich, zwei Punkte sind fast gleich gelb | |
 | | „Gürtel“ statt „Werkzeuggürtel“ (1), Hinweis „Wird von selbst gespeichert“ (3) | gespeichert wird schon jetzt sofort | |
-| **Z4** | **Oberfläche** | | klein |
+| ✅ **Z4** | **Oberfläche** | | klein |
 | | Fenster zeigen, dass es unten weitergeht (2) | Kein Zeichen vorhanden | |
-| | Die ganze Pflanzenkarte wählt die Pflanze (18) | zuerst nachstellen, im Code nicht eindeutig gefunden | |
-| | „Zentrieren“ am Rechner fest in die Ecke (23) | Schwebt unten in der Mitte und erscheint nur, wenn die Kamera der Figur nicht folgt | |
-| | Schuppen im Tutorial gestalten (4) | zuerst nachstellen; geht es dort nicht, sagt das Spiel, wann | |
-| **Z5** | **Winter und Wasser** | | groß |
+| | Die ganze Pflanzenkarte wählt die Pflanze (18) | In „Planen“ öffnete ein Tipp auf ein Merkmal nur dessen Erklärung | |
+| | „Zentrieren“ am Rechner fest in die Ecke (23) | Schwebte in der Mitte; eigene Einfälle der Figur zählten als Auftrag und nahmen ihn weg | |
+| | Schuppen im Tutorial gestalten (4) | War mit dem Wasserhahn gesperrt; jetzt ist nur noch der Ausbau bis zum Ende des Tutorials zu | |
+| ✅ **Z5** | **Winter und Wasser** | | groß |
 | | Die Figur baut bei Schnee einen Schneemann (10) | neu | |
 | | Schneebälle verscheuchen wilde Gäste, ohne ihnen zu schaden (11) | neu; betrifft Kaninchen, Wildschwein und Makaken | |
 | | Duschen, im Bach baden, an der Tonne abkühlen, der Hund auch von selbst (24) | neu, braucht die Badesachen aus Z3 | |

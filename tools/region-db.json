@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.57",
-    "generatedAt": "2026-12-23T17:53:21.524Z",
+    "version": "0.58",
+    "generatedAt": "2026-12-23T19:03:35.254Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -3453,6 +3453,31 @@
           "フードをかぶって、よし！",
           "雨具があれば平気だね。"
         ],
+        "schneemann": [
+          "雪だるまを作ろう！",
+          "まずは大きな玉をころころ。",
+          "この雪なら、いい雪だるまができるぞ。"
+        ],
+        "schneemann_da": [
+          "よし、できた！",
+          "畑の見張り、頼んだよ。"
+        ],
+        "schneeball": [
+          "こら、あっちへお行き！",
+          "おどかしただけだよ。"
+        ],
+        "dusche": [
+          "あー、気持ちいい！",
+          "ひゃっ、冷たい！"
+        ],
+        "baden": [
+          "川の水は冷たくて最高だなぁ。",
+          "夏はこれに限るね。"
+        ],
+        "abkuehl": [
+          "冷たい水で顔をひと洗い。",
+          "ふう、生き返る。"
+        ],
         "jacke_kalt": [
           "さむっ、上着を取ってこよう。",
           "今日は冷えるなぁ。",
@@ -4226,6 +4251,9 @@
       ],
       "wip": false,
       "ownLook": true,
+      "schneemann": {
+        "kugeln": 2
+      },
       "strom": "netz",
       "house": {
         "bild": "bauernhaus",
@@ -6394,6 +6422,32 @@
           "Metto la giacca impermeabile.",
           "Cappuccio su, andiamo.",
           "Con la giacca la pioggia non fa paura."
+        ],
+        "schneemann": [
+          "La neve tiene, facciamo un pupazzo!",
+          "Prima una bella palla grossa.",
+          "Con questa neve non si può resistere."
+        ],
+        "schneemann_da": [
+          "Guarda che bel pupazzo!",
+          "Ecco fatto! Ora fa la guardia all'orto."
+        ],
+        "schneeball": [
+          "Sciò, qui non c'è niente!",
+          "Era solo per spaventarti."
+        ],
+        "dusche": [
+          "Ah, che bellezza!",
+          "Brr, è gelata!",
+          "Dopo il lavoro ci voleva proprio."
+        ],
+        "baden": [
+          "Che meraviglia, l'acqua fresca!",
+          "Così si sopporta l'estate."
+        ],
+        "abkuehl": [
+          "Un po' d'acqua fresca in faccia.",
+          "Uff, ci voleva."
         ],
         "jacke_kalt": [
           "Brr, vado a prendere la giacca.",
@@ -14174,7 +14228,13 @@
       "th_watch",
       "jacke_an",
       "jacke_kalt",
-      "jacke_aus"
+      "jacke_aus",
+      "schneemann",
+      "schneemann_da",
+      "schneeball",
+      "dusche",
+      "baden",
+      "abkuehl"
     ],
     "saysDefault": {
       "cover": [
@@ -15200,6 +15260,36 @@
         "So, das war genug Regen.",
         "Wieder trocken, schön.",
         "Die Sonne kommt raus."
+      ],
+      "schneemann": [
+        "Der Schnee klebt, das wird ein Schneemann!",
+        "Erst mal eine große Kugel rollen.",
+        "Bei dem Schnee muss einer gebaut werden."
+      ],
+      "schneemann_da": [
+        "Na, der kann sich sehen lassen.",
+        "Fertig! Er passt jetzt auf die Beete auf.",
+        "Eine Möhre hatte ich noch übrig."
+      ],
+      "schneeball": [
+        "Husch, hier gibt es nichts!",
+        "Der war nur zum Erschrecken.",
+        "Knapp daneben, so war es gedacht."
+      ],
+      "dusche": [
+        "Ah, das tut gut!",
+        "Huh, ist das kalt!",
+        "Nach der Arbeit gibt es nichts Besseres."
+      ],
+      "baden": [
+        "Herrlich, das kühle Wasser!",
+        "Einmal bis zu den Knien, mindestens.",
+        "So lässt sich der Sommer aushalten."
+      ],
+      "abkuehl": [
+        "Einmal kaltes Wasser ins Gesicht.",
+        "Puh, das war nötig.",
+        "Regenwasser kühlt am besten."
       ]
     },
     "paperPalette": {
@@ -15374,7 +15464,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "129/129 (Quelle: 64-sprueche.js)"
+          "detail": "135/135 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -15502,7 +15592,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "129/129"
+          "detail": "135/135"
         }
       ]
     },
@@ -15630,7 +15720,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "129/129"
+          "detail": "135/135"
         }
       ]
     }

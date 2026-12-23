@@ -182,6 +182,6 @@ CMD.rastEnd = () => rastEnd(performance.now());
 OBJX.push({
   k: 'fig', mesh: () => (isCozy() && chr.visible ? (PUPPE.an && !PUPPE.fehler ? PUPPE.grp : chr) : null),
   def: () => ({ t: chrNow().name || 'Gärtnerin', i: RAST.on ? (REG.pause.n || 'Pause') + ': Die Figur ruht sich aus. Jeder neue Auftrag beendet die Pause.' : 'Gärtnern macht hungrig. Wenn nichts zu tun ist, setzt sie sich auch von selbst ab und zu hin.',
-    a: [['chr', 'Aussehen ändern', true], RAST.on ? ['rastEnd', 'Weiter geht’s', true] : ['rast', REG.pause.kopf || 'Pause machen', true]] }),
-  run: (a) => { objClose(); if (a === 'chr') chrEdit(false); else if (a === 'rast') { if (!CMD.rast()) toast('Gerade ist keine Pause möglich.'); } else CMD.rastEnd(); }
+    a: [['chr', 'Aussehen ändern', true], RAST.on ? ['rastEnd', 'Weiter geht’s', true] : ['rast', REG.pause.kopf || 'Pause machen', true]].concat(RAST.on ? [] : spassMenue()) }),
+  run: (a) => { objClose(); if (a === 'chr') chrEdit(false); else if (a === 'schneemann' || WASSER[a]) { if (!CMD.spass(a)) toast('Gerade ist dafür kein Platz frei.'); } else if (a === 'rast') { if (!CMD.rast()) toast('Gerade ist keine Pause möglich.'); } else CMD.rastEnd(); }
 });
