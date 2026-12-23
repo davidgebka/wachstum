@@ -23,7 +23,7 @@ const grassApply = (w, l, h0) => {
   // frisches Gras ist nass und dicht: mehr als etwa ein Viertel des Haufens auf einmal fault statt zu rotten. Der Rest bleibt im Rasen.
   const lim = Math.max(15, Math.round(0.25 * (SIM && SIM.heap ? SIM.heap.raw[dI(d)] : 60)));
   if (w === 'heap') { const k = Math.min(l, lim); CMD.act('grass', 'heap', { l: k }); txt = k + ' l ' + WTXT().gut + ' auf dem Kompost' + (l > k ? '; mehr auf einmal würde faulen, der Rest (' + (l - k) + ' l) bleibt ' + (kraut() ? 'liegen' : 'im Rasen') + '.' : '. Dünn verteilt und mit Laub gemischt rottet er gut.'); if (isCozy()) figDo(heapSpot(), 'kneel', sayV('done'), heart, 'comp'); }
-  if (w === 'bed') { CMD.act('gmulch', o.bed.id, { l }); txt = (kraut() ? 'Kräutermulch' : 'Grasmulch') + ' auf Beet ' + o.bed.id + ': hält etwa vier Wochen Feuchte im Boden und gibt Stickstoff ab. Schnecken mögen es drunter feucht.'; if (isCozy()) figDo(bedSpot(o.bed), 'kneel', sayV('done'), heart, 'comp'); }
+  if (w === 'bed') { CMD.act('gmulch', o.bed.id, { l }); txt = (kraut() ? 'Kräutermulch' : 'Grasmulch') + ' auf ' + beetQ(o.bed.id) + ': hält etwa vier Wochen Feuchte im Boden und gibt Stickstoff ab. Schnecken mögen es drunter feucht.'; if (isCozy()) figDo(bedSpot(o.bed), 'kneel', sayV('done'), heart, 'comp'); }
   if (w === 'tree') { CMD.tact('mulchT', o.tree.id, {}); txt = 'Die Baumscheibe am ' + OBST[o.tree.art].baum + ' ist gemulcht: weniger Konkurrenz durch Gras, mehr Wasser für den Baum.'; if (isCozy()) figDo(treeSpot(o.tree), 'kneel', sayV('done'), heart, 'comp'); }
   if (w === 'lawn') { CMD.act('grass', 'lawn', { l }); grassLawn = [absDay(), Math.min(1, l / 30)]; MEAD.ovDirty = true; txt = kraut() ? 'Liegen gelassen: Die Samen fallen aus, die Halme schützen den Boden vor der Sonne.' : h0 > 0.7 ? 'Liegen gelassen. Lange Halme verfilzen und lassen den Rasen vergilben: beim nächsten Mal früher mähen.' : 'Liegen gelassen: Mulchmähen gibt dem Rasen die Nährstoffe zurück.'; }
   toast(txt); renderPanel();
@@ -39,13 +39,13 @@ const grassDone = (h0) => {
   const btn = (w, t, s) => '<button data-gw="' + w + '"' + (w === best ? ' class="best"' : '') + '><b>' + t + '</b><span>' + s + '</span></button>';
   modal('<div class="kicker">' + WTXT().nach + '</div><h2 id="dlgT">' + l + ' l ' + WTXT().gut + ': wohin damit?</h2><div class="tourPick grassPick">'
     + btn('heap', 'Auf den Kompost', 'Rohmaterial für die Rotte, viel Stickstoff. Dünn verteilen.')
-    + (o.bed ? btn('bed', 'Als Mulch auf Beet ' + o.bed.id, 'Beet ' + o.bed.id + ' ist am trockensten. Hält vier Wochen Feuchte, gibt Stickstoff.') : '')
+    + (o.bed ? btn('bed', 'Als Mulch auf ' + beetQ(o.bed.id), beetQ(o.bed.id) + ' ist am trockensten. Hält vier Wochen Feuchte, gibt Stickstoff.') : '')
     + (o.tree ? btn('tree', 'Auf die Baumscheibe', OBST[o.tree.art].baum + ': weniger Gras am Stamm, mehr Wasser für den Baum.') : '')
     + btn('lawn', 'Liegen lassen', kraut() ? 'Samen für nächstes Jahr, Schatten für den Boden.' : h0 > 0.7 ? 'Die Wiese war hoch: lange Halme verfilzen.' : 'Kurzer Schnitt düngt den Rasen.')
     + '</div><label class="grassMem"><input type="checkbox" id="grassMem"> Merken, nicht mehr fragen</label><div class="note grassCd" id="grassCd" role="timer"></div>', (el) => {
     // Countdown: ohne Antwort gilt die beste Wahl. Wer „Merken“ antippt, überlegt noch: dann wartet der Dialog.
     let left = GRASSCD; const cd = el.querySelector('#grassCd');
-    const show = () => { cd.textContent = 'Ohne Antwort in ' + left + ' s: ' + (best === 'bed' ? 'als Mulch auf Beet ' + o.bed.id : GRASSW[best]) + '.'; };
+    const show = () => { cd.textContent = 'Ohne Antwort in ' + left + ' s: ' + (best === 'bed' ? 'als Mulch auf ' + beetQ(o.bed.id) : GRASSW[best]) + '.'; };
     const stop = () => { clearInterval(tm); cd.textContent = ''; };
     const tm = setInterval(() => { if (!dlg.open || !cd.isConnected) { clearInterval(tm); return; } if (document.hidden) return; left--; if (left > 0) { show(); return; } stop(); dlg.close(); grassApply(best, l, h0); }, 1000);
     show(); el.querySelector('#grassMem').onchange = stop;

@@ -102,12 +102,13 @@ const pondPlaceStart = (size, kind) => {
   } };
   holdTime(); tpBuild(); tpBar();
 };
+const TEICHGR = { klein: 'klein', mittel: 'mittel', gross: 'groß' };
 const pondDialog = () => {
   let kind = GARD.pond ? GARD.pond.kind : 'natur', size = GARD.pond ? GARD.pond.size : 'mittel';
   const draw = (el) => {
     el.querySelector('#pondOpts').innerHTML = '<div class="pondKinds">' + [['natur', 'Naturteich', 'Ohne Fische. Grasfrösche und Bergmolche ziehen im Frühjahr ein und fressen Nacktschnecken, Libellen kommen dazu.'], ['fisch', 'Fischteich', 'Goldfische, die man sieht und füttern kann. Sie fressen aber Laich und Kaulquappen: Frösche bleiben aus. Zu viel Futter macht das Wasser grün.']]
       .map(([k, n, tx]) => '<button data-pk="' + k + '" aria-pressed="' + (kind === k) + '"><b>' + n + '</b><span>' + tx + '</span></button>').join('') + '</div>'
-      + '<div class="chrRow"><span>Größe</span><div class="chrOpts">' + Object.entries(POND).map(([k, [w, d]]) => '<button class="chipb" data-ps="' + k + '" aria-pressed="' + (size === k) + '">' + k + ' · ' + m1(w) + ' × ' + m1(d) + ' m</button>').join('') + '</div></div>';
+      + '<div class="chrRow"><span>Größe</span><div class="chrOpts">' + Object.entries(POND).map(([k, [w, d]]) => '<button class="chipb" data-ps="' + k + '" aria-pressed="' + (size === k) + '">' + TEICHGR[k] + ' · ' + m1(w) + ' × ' + m1(d) + ' m</button>').join('') + '</div></div>';
     el.querySelectorAll('[data-pk]').forEach((b) => { b.onclick = () => { kind = b.dataset.pk; draw(el); }; });
     el.querySelectorAll('[data-ps]').forEach((b) => { b.onclick = () => { size = b.dataset.ps; draw(el); }; });
   };

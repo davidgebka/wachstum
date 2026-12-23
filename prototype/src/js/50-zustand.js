@@ -48,6 +48,7 @@ const AWAYCZ = 7;
 S0.az = (REG.view && REG.view.az) || 45; // Startkamera je Region (REG.view): freie Sicht auf den Garten, nicht über Haus oder Schuppen
 const st = Object.assign({}, S0, HOT.st || {});
 setCalendar(st.realCal);
+const JPIC = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/; // Bild im Tagebuch, von der Szene aufgenommen
 let JOUR = (HOT.jour || []).slice();
 // Speichern zwischen Besuchen (falls der Browser es erlaubt)
 const SKEY = gardKey(REGK); // Garten der aktiven Region (12-profil.js)
@@ -95,7 +96,7 @@ const sanData = () => {
   ACTS = (Array.isArray(ACTS) ? ACTS : []).filter((e) => e && ['weed', 'braun', 'kwasser', 'comp', 'water', 'leaf', 'slug', 'fleece', 'tie', 'spray', 'turn', 'poop', 'cover', 'empty', 'mend', 'grass', 'gmulch', 'shoo', 'rinse', 'fishfeed', 'hedgecut', 'bathfill'].concat(NUTZACT).includes(e.t) && okB(e.b) && Number.isFinite(+e.d)).map((e) => ({ t: e.t, b: e.b, d: +e.d, y: Math.round(fin(e.y, 2000, 2200, Y0)), mm: e.mm != null ? fin(e.mm, 1, 60, 10) : undefined, l: e.l != null ? Math.round(fin(e.l, 0, 999, 0)) : undefined }));
   // Eingriffe an Obstbäumen: bekannte Art, Baum, Tag, Astgruppe, Schnitt- oder Veredlungsart, Sorte
   TACTS = (Array.isArray(TACTS) ? TACTS : []).filter((e) => e && TACT_T.includes(e.t) && typeof e.tr === 'string' && /^(O[0-9]{1,3}|boerse)$/.test(e.tr) && Number.isFinite(+e.d)).map((e) => { const o = { t: e.t, tr: e.tr, d: Math.round(fin(e.d, 1, 366, 1)), y: Math.round(fin(e.y, 2000, 2200, Y0)) }; if (e.g != null) o.g = Math.round(fin(e.g, -1, 4, -1)); if (typeof e.k === 'string' && (CUTK[e.k] || GRAFTM[e.k])) o.k = e.k; if (typeof e.v === 'string' && sortArt(e.v)) o.v = e.v; return o; }).filter((e) => (e.t !== 'cut' || e.k) && (e.t !== 'graft' || (e.k && e.v && e.g >= 0)) && (e.t !== 'reiser' || e.v)).slice(-600);
-  JOUR = (Array.isArray(JOUR) ? JOUR : []).filter((j) => j && ['harvest', 'work', 'note'].includes(j.t) && Number.isFinite(+j.d)).map((j) => ({ t: j.t, d: Math.round(fin(j.d, 1, 366, 1)), y: Math.round(fin(j.y, 2000, 2200, Y0)), b: okB(j.b) ? j.b : undefined, k: CROP[j.k] ? j.k : undefined, kg: j.kg != null ? fin(j.kg, 0, 1000, 0) : undefined, txt: j.txt != null ? String(j.txt).slice(0, 300) : undefined })).filter((j) => j.t !== 'harvest' || j.k);
+  JOUR = (Array.isArray(JOUR) ? JOUR : []).filter((j) => j && ['harvest', 'work', 'note'].includes(j.t) && Number.isFinite(+j.d)).map((j) => ({ t: j.t, d: Math.round(fin(j.d, 1, 366, 1)), y: Math.round(fin(j.y, 2000, 2200, Y0)), b: okB(j.b) ? j.b : undefined, k: CROP[j.k] ? j.k : undefined, kg: j.kg != null ? fin(j.kg, 0, 1000, 0) : undefined, txt: j.txt != null ? String(j.txt).slice(0, 300) : undefined, pic: JPIC.test(j.pic || '') && j.pic.length < 40000 ? j.pic : undefined })).filter((j) => j.t !== 'harvest' || j.k);
   const C2 = {}, H2 = {}, okK = (k) => /^[A-Za-z0-9]{1,5}:\d{1,2},\d{1,2}$/.test(k);
   if (CARRY && typeof CARRY === 'object') Object.entries(CARRY).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) C2[k] = [Math.round(fin(v[0], 2000, 2200, Y0)), fin(v[1], 0, 300, 0)].concat(v[2] ? [1] : []); });
   if (HIST && typeof HIST === 'object') Object.entries(HIST).forEach(([k, v]) => { if (okK(k) && Array.isArray(v)) H2[k] = v.filter(Array.isArray).slice(-6).map((e) => [Math.round(fin(e[0], 2000, 2200, Y0)), cleanTxt(e[1], 80)]); });

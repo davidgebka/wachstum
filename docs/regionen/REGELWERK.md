@@ -155,6 +155,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Das Schema dazu ste
 | `treeMoodLine` | außer Süd | Zustand eines Baums als Satzende |
 | `treeSay` | außer Süd | Baum als Satzanfang, je Art aus `trees` |
 | `bedSay` | außer Süd | Beet als Satzanfang |
+| `beetDe` | außer Süd | Deutsche Bedeutung der Beetnamen aus `g0`: steht klein auf dem Schild und in den deutschen Aufgaben |
 | `listSep` | außer Süd | Wort für „und“ in Aufzählungen |
 | `bloomMsg` | außer Süd | Meldungen zur ersten Blüte |
 | `haltbar` | freiwillig | Ernte trocknen (`28f-haltbar.js`): `ort` offen in der Sonne oder unter dem Dach, `sachen` mit Kultur, Menge, Trockentagen und Jahreszeit. Fehlt das Feld, gibt es keine Verarbeitung. In Rezepten heißt Getrocknetes `h:id` |

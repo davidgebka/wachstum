@@ -7,7 +7,7 @@ const mausName = (h) => {
   if (h.k === 'baum') { const t = treeById(h.ref); return t ? treeName(t) : ''; }
   if (h.k === 'tier') return '';
   const c = h.ref; if (st.lvl === 'garden') return ''; // das Beetschild steht schon da
-  if (c.b.n !== st.bed) return c.b.name;
+  if (c.b.n !== st.bed) return beetN(c.b);
   const p = phaseOf(c, st.day); return p ? nmK(p.k) : '';
 };
 let mausT = 0, mausXY = null;

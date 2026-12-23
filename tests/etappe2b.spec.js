@@ -1,6 +1,6 @@
 // Etappe 2b, Interface-Review Teil 2, direkte Korrekturen A1 bis A5 (docs/stil/meldungen.md)
 const { test, expect } = require('@playwright/test');
-const { open, reiter, ansicht, bauen, rueckgaengig } = require('./helpers');
+const { open, reiter, ansicht, stufe, bauen, rueckgaengig } = require('./helpers');
 const { rechner } = require('./rechnen');
 
 const frisch = (page) => page.addInitScript(() => { if (sessionStorage.getItem('e2neu')) return; sessionStorage.setItem('e2neu', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } });
@@ -259,17 +259,14 @@ test.describe('Teil 3a B5 Dialoge', () => {
 });
 
 test.describe('Teil 3a C3, C4 am Rechner', () => {
-  test('Pausen-Pille ist klein und verdeckt die Gartenmitte nicht', async ({ page }) => {
+  test('Tag, Wetter und Pause stehen am Rechner nur einmal, der Reiter „Zeit“ nur in Planen', async ({ page }) => {
     await gaertnern(page);
     await page.evaluate(() => { window.__st.speed = 0; });
-    await expect(page.locator('#pausePill')).toBeVisible();
-    const p = await rect(page, '#pausePill'), s = await rect(page, '#stage');
-    expect(p.h).toBeLessThanOrEqual(34);
-    expect(p.b).toBeGreaterThan(s.b - 60); // am unteren Rand
-    const mitte = { x: s.x + s.w * 0.25, y: s.y + s.h * 0.2, r: s.x + s.w * 0.75, b: s.y + s.h * 0.8 };
-    expect(schneidet(p, mitte)).toBe(false);
-    await page.click('#pausePill');
-    expect(await page.evaluate(() => window.__st.speed)).toBeGreaterThan(0);
+    await expect(page.locator('#pausePill')).toBeHidden(); await expect(page.locator('.tempo [data-s="0"]:visible')).toHaveCount(1);
+    await expect(page.locator('.czDay')).toBeVisible(); await expect(page.locator('#dateLine .dZ:visible')).toHaveCount(0); await expect(page.locator('#dateLine')).toBeVisible();
+    await expect(page.locator('#tTime')).toBeHidden();
+    await stufe(page, 'plan'); await page.locator('#tTime').click(); await expect(page.locator('#wheel')).toBeVisible();
+    await stufe(page, 'cozy'); await expect(page.locator('#tHeute')).toHaveAttribute('aria-selected', 'true'); await expect(page.locator('#secPlant')).toBeVisible();
   });
   test('Beetpanel: Handgriffe in höchstens zwei Reihen, Würfel über den Beetbeschriftungen, Zellenraster erreichbar', async ({ page }) => {
     await gaertnern(page);

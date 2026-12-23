@@ -14,7 +14,7 @@ const wurfPlan = (g) => {
 };
 const wurfDialog = () => {
   WURF = wuerfeln(Math.floor(Math.random() * 1e6));
-  modal('<div class="kicker">Neu anfangen</div><h2 id="dlgT">Dein neuer Garten</h2><div id="wurfPlan"></div><div class="note bNow">Wenn du neu anfängst, gehen Garten, Pläne, Tagebuch und Jahre in dieser Region verloren.</div><div class="btnrow"><button class="btn ghost" data-w="neu">Neu würfeln</button><button class="btn" data-w="los">Alles löschen und hier anfangen</button></div>', (el) => {
+  modal('<div class="kicker">Neu anfangen</div><h2 id="dlgT">Dein neuer Garten</h2><div id="wurfPlan"></div><div class="note bNow">Wenn du neu anfängst, gehen Garten, Pläne, Tagebuch und Jahre in dieser Region verloren.</div><div class="btnrow"><button class="btn ghost" data-w="neu">Neu würfeln</button><button class="btn weg" data-w="los">Alles löschen und hier anfangen</button></div>', (el) => {
     const zeig = () => { el.querySelector('#wurfPlan').innerHTML = WURF ? wurfPlan(WURF) : '<div class="note">Der feste Startgarten dieser Region.</div>'; }; zeig();
     el.querySelector('[data-w=neu]').onclick = () => { WURF = wuerfeln(Math.floor(Math.random() * 1e6)); zeig(); };
     el.querySelector('[data-w=los]').onclick = () => { dlgClose = null; dlg.close(); ACT.reset({ dataset: { sure: 1 } }); toast('Ein neuer Garten. Viel Freude!'); };

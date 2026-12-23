@@ -15,7 +15,7 @@ const plS = () => {
   if (!P.ks.includes(st.sel) || P.ks.some((k) => !cells[k] || cells[k].b !== c.b)) P.ks = plFeld(c, P.wie);
   return P;
 };
-const plOrt = (P, b) => { const n = P.ks.length; return 'Beet ' + b.id + ', ' + (n === b.cells.length ? 'ganz' : n + (n === 1 ? ' Feld' : ' Felder')); };
+const plOrt = (P, b) => { const n = P.ks.length; return beetN(b) + ', ' + (n === b.cells.length ? 'ganz' : n + (n === 1 ? ' Feld' : ' Felder')); };
 // Neuer Plan für ein Feld: x ab Tag a. Was dann noch wächst, wird abgeräumt; was erst nach der neuen Kultur beginnt, bleibt.
 const planAb = (c, x, a, o) => {
   const out = []; c.plan.forEach((p) => { if (endOf(p) <= a) out.push(p); else if (p.a < a) out.push(Object.assign({}, p, { stop: a })); });
@@ -65,7 +65,7 @@ const plAuf = (P, id, t, inhalt) => '<details class="plD" data-auf="' + id + '"'
 // ---------- Schritt 1: Fläche ----------
 const plGitter = (c, P, d) => {
   const b = c.b, quer = b.nz > b.nx, nx = quer ? b.nz : b.nx, L = b.cells.slice().sort((p, q) => (quer ? p.i - q.i || p.j - q.j : p.j - q.j || p.i - q.i));
-  return '<div class="plG' + (nx > 6 ? ' eng' : '') + '" role="grid" aria-label="Felder von Beet ' + b.id + '" aria-multiselectable="true" style="grid-template-columns:repeat(' + nx + ',minmax(0,1fr))">' + L.map((o) => {
+  return '<div class="plG' + (nx > 6 ? ' eng' : '') + '" role="grid" aria-label="Felder von ' + beetQ(b.id) + '" aria-multiselectable="true" style="grid-template-columns:repeat(' + nx + ',minmax(0,1fr))">' + L.map((o) => {
     const p = phaseOf(o, d), n = p ? nmK(p.k) : o.mulch ? 'Mulch' : 'frei', nxt = p ? null : o.plan.find((q) => q.a > d), f = p ? COL[p.k] || UIC.kulturKurz : '';
     return '<i role="gridcell" tabindex="0" data-act="plCell" data-k="' + o.k + '" aria-selected="' + P.ks.includes(o.k) + '" class="' + (p ? '' : 'f') + '"' + (f ? ' style="--k:' + f + '"' : '') + ' aria-label="Reihe ' + (o.j + 1) + ', Platz ' + (o.i + 1) + ': ' + n + (nxt ? ', geplant ' + nmK(nxt.k) : '') + '" title="' + n + (nxt ? ', ab ' + fmt(nxt.a) + ' ' + nmK(nxt.k) : '') + '"><span>' + (nx > 6 ? n.slice(0, 3) : n) + '</span></i>';
   }).join('') + '</div>';
@@ -109,12 +109,12 @@ const plWerte = (c, P, d) => {
 const plSchritt1 = (c, P, d) => {
   const b = c.b, p = phaseOf(c, d), i = c.plan.indexOf(p), name = p ? p.n : (c.mulch ? 'Mulch' : 'Freies Feld');
   let h = plGitter(c, P, d);
-  h += '<div class="seg" role="group" aria-label="Wie viel wählen">' + PLWIE.map(([k, n]) => '<button data-act="plWie" data-w="' + k + '" aria-pressed="' + (P.wie === k) + '">' + n + '</button>').join('') + '</div><div class="note">Antippen oder darüberwischen.</div><div><div class="kicker">Beet ' + b.id + ' · Reihe ' + (c.j + 1) + ' · Platz ' + (c.i + 1) + '</div><h2>' + name + '</h2><div class="stage">' + stageText(c, d) + '</div></div>';
+  h += '<div class="seg" role="group" aria-label="Wie viel wählen">' + PLWIE.map(([k, n]) => '<button data-act="plWie" data-w="' + k + '" aria-pressed="' + (P.wie === k) + '">' + n + '</button>').join('') + '</div><div class="note">Antippen oder darüberwischen.</div><div><div class="kicker">' + beetN(b) + ' · Reihe ' + (c.j + 1) + ' · Platz ' + (c.i + 1) + '</div><h2>' + name + '</h2><div class="stage">' + stageText(c, d) + '</div></div>';
   h += '<div class="btnrow"><button class="btn ghost" data-act="close">' + (st.close ? 'Zurück zum Beet' : 'Nahansicht') + '</button><button class="btn ghost" data-act="jadd">Ernte eintragen</button></div>';
   h += plStand(c, P, d) + plWerte(c, P, d) + plVorher(c, P, d);
   h += plKarte(P, 'plan', 'Eingeplant', c.plan.length ? '' : 'noch nichts', c.plan.length ? planSVG(c, d) + '<div class="plist">' + plGeplant(c, d) + '</div>' + (p ? abstRow(c, i) : '') : '');
   if (undoStack.length) h += '<div class="btnrow"><button class="btn ghost" data-act="undo">Rückgängig</button></div>';
-  return h + harvestCard(b.cells, 'Beet ' + b.id) + plFuss('<button class="btn" data-act="plGeh" data-s="2">Weiter: Was soll hier passieren?</button>');
+  return h + harvestCard(b.cells, beetQ(b.id)) + plFuss('<button class="btn" data-act="plGeh" data-s="2">Weiter: Was soll hier passieren?</button>');
 };
 
 // ---------- Schritt 2: Was ----------
@@ -198,7 +198,7 @@ const plTage = (b, P) => {
 const plMassWann = (c, P, d) => {
   const M = PLMASS[P.m], b = c.b; if (P.a == null || P.a < d) P.a = d;
   const T = plTage(b, P), leer = P.m === 'comp' && heapLeft(P.a) < compNeed(b), da = T.filter((q) => hasAct(P.m, b.id, q)).length;
-  let h = '<h2>' + M.n + '</h2><div class="note">Gilt für das ganze Beet ' + b.id + '.</div>';
+  let h = '<h2>' + M.n + '</h2><div class="note">Gilt für das ganze ' + beetQ(b.id) + '.</div>';
   if (M.w) h += '<div class="seg" role="group" aria-label="Wie oft">' + [['einmal', 'Einmal'], ['woche', 'Jede Woche'], ['bedarf', 'Bei Bedarf']].map(([k, n]) => '<button data-act="plR" data-r="' + k + '" aria-pressed="' + (P.r === k) + '">' + n + '</button>').join('') + '</div>';
   h += '<input type="range" id="plR" class="plR" min="60" max="366" value="' + P.a + '" aria-label="Termin" aria-valuetext="' + fmt(P.a) + '"><label class="plDat">' + (P.r === 'einmal' ? 'Datum' : 'Ab') + ' <input type="date" id="plDatum" min="' + plIso(d) + '" max="' + plIso(365) + '" value="' + plIso(P.a) + '"></label>';
   h += plKarte(P, 'mt', T.length === 1 ? 'Ein Termin' : T.length ? T.length + ' Termine' : 'Kein Termin nötig', T.length > 1 ? 'bis ' + fmt(T[T.length - 1]) : '', T.length ? '<div class="plZ">' + T.map((q) => '<span class="plC n">' + fmt(q) + '</span>').join('') + '</div>' : '');
@@ -236,7 +236,7 @@ ACT.plGo = (el) => {
   const P = plS(), c = cells[st.sel], b = c.b, n = P.ks.length;
   if (P.art === 'mass') {
     const T = plTage(b, P), neu = CMD.termine(P.m, b.id, T); if (!neu) return;
-    const m = P.m; Object.assign(P, { s: 1, m: null, a: null }); plOben(); undoToast(PLMASS[m].n + ' für Beet ' + b.id + ' eingeplant: ' + (neu === 1 ? fmt(T[0]) : neu + ' Termine')); return;
+    const m = P.m; Object.assign(P, { s: 1, m: null, a: null }); plOben(); undoToast(PLMASS[m].n + ' für ' + beetQ(b.id) + ' eingeplant: ' + (neu === 1 ? fmt(T[0]) : neu + ' Termine')); return;
   }
   const x = P.x, a = P.a, o = plOpt(P), ph = x === '.' ? null : mkPhase(x, a, o), folge = !!P.ab;
   if (!CMD.planen(P.ks, x, a, o)) return; if (folge) goal('folge');

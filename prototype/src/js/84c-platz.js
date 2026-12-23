@@ -39,7 +39,12 @@ const pzZeichne = (liste, rect) => {
   pzG.visible = true;
 };
 // Beginn der Platzwahl: einmal rechnen, dann bleibt die Schattierung stehen
-const pzStart = () => { const tp = treePlace, A = tp && pzArt(tp); tp.liste = A ? pzListe(A.frei) : null; if (A) pzZeichne(tp.liste, A.rect); if (tp.gen && tp.gen.start) tp.pick = tp.gen.start(tp.liste); };
+const pzStart = () => { const tp = treePlace, A = tp && pzArt(tp); tp.liste = A ? pzListe(A.frei) : null; if (A) pzZeichne(tp.liste, A.rect); if (tp.gen && tp.gen.start) tp.pick = tp.gen.start(tp.liste); else if (!tp.pick && tp.liste) tp.pick = pzVorschlag(tp.liste, A); };
+// Vorschlag: ein Platz ohne Schatten auf Beete, nah an der Gartenmitte, aber mit etwas Luft zum Rand des Erlaubten. Danach reicht ein Tipp auf den Knopf.
+const pzVorschlag = (L, A) => {
+  if (!L.length) return null; const m = L.map((p) => ({ p, w: Math.hypot(p.x, p.z - LAWN.z) + (p.shade && p.shade.length ? 100 : 0) - Math.min(3, L.filter((q) => Math.abs(q.x - p.x) < 0.3 && Math.abs(q.z - p.z) < 0.3).length * 0.33) })).sort((a, b) => a.w - b.w)[0].p;
+  return (treePlace.gen ? treePlace.gen.spotAt : A.frei)(m.x, m.z) || m;
+};
 // Platz am Punkt oder der nächste erlaubte daneben: Wer in die grüne Fläche tippt, bekommt immer einen Platz
 const pzNahe = (x, z, halt) => { // halt: beim Verschieben bleibt die Größe, notfalls bleibt es liegen
   const tp = treePlace, A = pzArt(tp), am = tp.gen ? tp.gen.spotAt : A.frei, s = am(x, z, halt); if (s || !tp.liste || (halt && tp.gen && tp.gen.zieh)) return s;

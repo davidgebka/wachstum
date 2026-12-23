@@ -79,3 +79,14 @@ test('Vorhaben überstehen Speichern und Laden; kaputte Angaben fallen weg', asy
   const s = await page.neuLaden(() => {}).evaluate(() => { const V = window.__api.vorh().stand(); return [V.frage.k, V.log.map((e) => e.k + e.u)]; });
   expect(s).toEqual(['schale', ['teich1']]);
 });
+
+test('Gebautes steht mit einem kleinen Bild im Tagebuch, das den Spielstand übersteht; nur die letzten acht bleiben', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' });
+  await page.evaluate(() => { for (let i = 0; i < 9; i++) window.__api.tx((o) => o.jourBau('Test ' + i, { x: 0, z: 0 })); });
+  await expect.poll(() => page.evaluate(() => window.__api.tx((o) => o.jour().filter((j) => j.pic).map((j) => j.txt).join()))).toBe('Test 1,Test 2,Test 3,Test 4,Test 5,Test 6,Test 7,Test 8');
+  expect(await page.evaluate(() => window.__api.tx((o) => Math.max(...o.jour().map((j) => (j.pic || '').length))))).toBeLessThan(40000);
+  await page.reload(); await page.waitForFunction(() => window.__api);
+  await page.evaluate(() => window.__api.tx((o) => o.jourOeffnen())); await expect(page.locator('.jlist img')).toHaveCount(8);
+  await expect.poll(() => page.evaluate(() => document.querySelector('.jlist img').naturalWidth)).toBe(248);
+  expect(errors).toEqual([]);
+});

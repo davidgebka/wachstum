@@ -1,13 +1,13 @@
 # Roadmap
 
-**Stand: 23. Dezember 2026, `v0.45.1`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 23. Dezember 2026, `v0.46`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
 | | Etappe | Stand |
 |---|---|---|
 | **P** | Projekt aufräumen | ✅ 23.12. |
-| **U** | UI-Prüfung und Verbesserungen, dazu I6 und I7 | **läuft:** Befundliste fertig, David wählt aus |
+| **U** | UI-Prüfung und Verbesserungen, dazu I6 und I7 | ✅ 23.12. |
 | **V** | [Kleine Ergänzungen](#etappe-v--kleine-ergänzungen) (I1–I5) | nach U, vor Island |
 | **F7.8** | Farben der Oberfläche abnehmen | wartet auf die neue Palette, die David getrennt entwirft |
 | **7** | Island (Gewächshaus, 2030) | nach V, erst auf Davids Go |
@@ -16,36 +16,8 @@
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
 | **10 ff.** | Kenia; in Klammern Kerala, Xochimilco, Aotearoa | später |
 
-## Etappe U – UI-Prüfung und Verbesserungen
-**Ziel:** Die Oberfläche wirkt wie aus einem Guss und ist ohne Erklärung verständlich, zuerst am Handy.
-
-- **U1 Bestandsaufnahme:** alle Bildschirme, Fenster, Karten, Meldungen und Platzierhilfen in allen vier Stufen und drei Regionen, Handy hoch und quer und Rechner, mit Bildern. Auch volle Zustände: mehrere Meldungen zugleich, lange Texte, volle Gärten.
-- **U2 Prüfen** nach diesen Fragen, die alle aus Davids Rückmeldungen stammen:
-  - **Rangfolge:** Was ist jetzt wichtig? Liegt nie etwas übereinander, das zugleich gelesen werden muss?
-  - **Formen:** Gleiches sieht gleich aus. Nur Knöpfe sehen aus wie Knöpfe, Beschriftungen nicht.
-  - **Ein Weg:** keine doppelten Knöpfe oder Namen, keine zwei „⋯“ auf einem Bild.
-  - **Fester Platz:** Stufenwahl und Ortswechsel sind immer am selben Ort; Statuszeilen und Texte verschieben den Garten nicht.
-  - **Schließen:** Was nur informiert, geht mit einem Tipp daneben zu.
-  - **Platzieren:** freie und gesperrte Flächen sind schattiert, Griffe zum Ändern der Größe sind sichtbar, überall gleich.
-  - **Ton:** keine harten schwarzen Kästen, saubere Ränder und Zeilenumbrüche.
-- **U3 Befundliste** mit Bildern und Vorschlägen, nach Wirkung geordnet. **David wählt aus, bevor gebaut wird.**
-  - **Stand 23.12.:** U1 und U2 sind fertig: Handy, Tablet, Rechner in zwei Größen samt Maus und Tastatur, dazu der externe Bericht zur Oberfläche (Branch `claude/kind-rubin-yqjpi6`, Stand vor v0.43, gegen v0.45.1 geprüft). 33 Befunde in sechs Paketen, empfohlene Reihenfolge 1, 2, 6, 3, 4, 5. **Vorgabe von David:** Die Oberfläche hängt an der Palette, Rot ist nicht überall Rot. Regeln nennen deshalb nur Aufgaben (Hauptknopf, Löschen, dringend, ausgewählt, Fokus), nie Farben; jede Region ordnet den Aufgaben ihre Farben zu. Noch ist nichts ausgewählt oder gebaut:
-
-  | Paket | Befunde |
-  |---|---|
-  | **1 Nichts verdeckt etwas** | 1.1 Meldung liegt nach einer Karte über Titel und „×“ eines Menüs · 1.2 Willkommenskarte, Tutorial und Figur-Hinweis zugleich beim ersten Besuch einer Region · 1.3 Tutorial erklärt das Wetter, während es ausgeblendet ist · 1.4 Meldungen an Rechner und Tablet über Zeit- und Ansichtsknöpfen · 1.5 Bericht quer oben abgeschnitten · 1.6 Sprechblase am Rand auf ein Wort je Zeile gequetscht, Beetschilder unter Schnellknöpfen |
-  | **2 Planen am Handy** | 2.1 quer liegen Ansichten, Zeitstreifen, Würfel und Legende übereinander · 2.2 hoch nur 179 von 1073 px sichtbar, Beetplan abgeschnitten · 2.3 Tempo unter „Zeit“ nicht zu sehen · 2.4 Aufgaben als rote Liste statt als Karten · 2.5 Beettitel ohne Grund, zwei Wege zurück |
-  | **3 Gleiches sieht gleich aus** | 3.1 die Akzentfarbe der Region hat zu viele Aufgaben, der Hauptknopf wandert (Vorschlag: höchstens ein gefüllter Hauptknopf je Ansicht; Löschen und „dringend“ werden eigene Aufgaben mit eigener Farbe, dazu immer Wort oder Symbol) · 3.2 erster Listeneintrag wirkt immer ausgewählt · 3.3 fünf Formen für „ausgewählt“ (Vorschlag: überall dieselbe Aufgabenfarbe, heute die Tinte der Region) · 3.4 „Gesperrt“ sieht aus wie ein Knopf und füllt ganze Fenster (Vorschlag: ans Ende, eine Zeile „Ab Jahr 2: …“) · 3.5 Platzwahl nur bei Tieren mit Vorschlag, Lichterkette ohne klare Punkte · 3.6 zwei Kamerabedienungen, drei „×“ · 3.7 zu viele Schriftgrößen, Ecken, Schatten und Knopfarten (Vorschlag: feste Maße mit automatischer Prüfung) · 3.8 einzelne feste Farbwerte in `shell.html` statt Palette (Vorschlag: umstellen, die Prüfung meldet neue) |
-  | **4 Ein Name, ein Ort** | 4.1 „Beet I“ und „Gemüsebeet“ für dasselbe Beet, japanische und italienische Namen ohne Deutsch · 4.2 Stufenwahl springt bei „Zuschauen“ (Rechner, quer), Menüknopf fehlt dort · 4.3 Text „Oben rechts“ stimmt am Handy nicht · 4.4 am Rechner Datum und Pause doppelt, Reiter „Zeit“ fast leer |
-  | **5 Kleine Korrekturen** | 5.1 Schalter der Stromkarte in Japan abgeschnitten · 5.2 „Choose File“ beim Export · 5.3 Fruchtfolge und Säleiste abgeschnitten · 5.4 Tippflächen unter 44 px quer und beim Abhaken, „gross“, nicht mehr erreichbares Fenster „Mehr im Garten“ · 5.5 Endivie, Feldsalat, Phacelia ohne Farbe in der Legende, `--muted` nicht definiert, „Obstbaum pflanzen“ kann gequetscht werden, Hautfarben 34 px |
-  | **6 Am Rechner zu Hause** | 6.1 „Ganzer Garten“ zeigt nur 75 bis 85 % · 6.2 Knöpfe und Garten reagieren nicht auf die Maus · 6.3 keine Tasten für Pause, Drehen, Zoom, Stufen · 6.4 Fenster bleiben 520 px schmal, Weltkarte klein · 6.5 Karten liegen über Beeten und Knöpfen statt in der Seitenleiste |
-
-- **Dazu, eingeplant am 23.12.:**
-  - **I6** **Kurzer Einstieg je Region:** drei Schritte zu dem, was hier anders ist (Wasserknappheit, Regenzeit und Schnee)
-  - **I7** **Bild im Tagebuch**, wenn die Figur etwas gebaut hat
-- **U4 Umsetzen** in Paketen, gemeinsame Bausteine statt Einzelkorrekturen, Bilder vorher und nachher; `tests/ui-audit.py` benutzen oder ersetzen; Regeln in `docs/stil/meldungen.md` nachziehen.
-
-**Nicht dabei:** Farbwerte und Palettensystem, die David getrennt überarbeitet (F7.8). Farbprobleme werden nur notiert.
+## Etappe U – UI-Prüfung und Verbesserungen ✅
+Fertig mit `v0.46`: 33 Befunde in sechs Paketen (nichts verdeckt etwas, Planen am Handy, Rechner mit Maus und Tasten, gleiche Formen, ein Name je Beet, kleine Korrekturen), dazu I6 (Einstieg je Region) und I7 (Bild im Tagebuch). Es gilt [docs/stil/oberflaeche.md](stil/oberflaeche.md): Regeln nennen Aufgaben statt Farben, jede Region ordnet ihnen ihre Palette zu, `tests/check-regions.js` prüft das.
 
 ## Etappe V – Kleine Ergänzungen
 

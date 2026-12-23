@@ -1,27 +1,3 @@
-// ---------- Mehr im Garten: Handgriffe aus Planen, die auch in Gärtnern gehen (Interface-Review B3) ----------
-// Die Stufen unterscheiden sich in Tiefe, nicht in Handgriffen: Tagebuch, Fruchtfolge, Garten bearbeiten und Vogelbuch
-// stehen in Gärtnern hinter „Mehr“ in der Gartenkarte. Die Dialoge sind dieselben wie in Planen.
-const MEHR = [
-  ['Bauen & Garten', [
-    ['bauen', 'Bauen & Gestalten', 'Beete, Bäume, Teich, Hecke, ' + SHN().n + ' und Deko'],
-    ['welt', 'Weltkarte & Gärten', 'Alle Regionen und deine gespeicherten Gärten'],
-    ['gedit', 'Garten bearbeiten', amHaus() ? 'Beete, Bäume und Teich ändern' : 'Beete, Bäume, Schuppen und Teich ändern']
-  ]],
-  ['Bücher & Planung', [
-    ['nbuch', 'Gartenbuch', 'Pflanzen, Tiere, Rezepte, Kalender, Karte und Freunde'],
-    ['jour', 'Tagebuch', 'Ernte und Arbeit eintragen'],
-    ['rot', 'Fruchtfolge', 'Was nächstes Jahr in welches Beet kommt'],
-    ['shop', 'Einkaufsliste', 'Saatgut und Bedarf für die Saison'],
-    ['export', 'Exportieren', 'Druckansicht, CSV und Kalender']
-  ]],
-  ['Figur & System', [
-    ['chrEdit', 'Figur anpassen', 'Aussehen, Kleidung und Name der Gärtnerin'],
-    ['darst', 'Darstellung', 'Farbpalette und Technik'],
-    ['sysMenu', 'Einstellungen & Info', 'Klang, Gießen, Wetter, Tour und Version']
-  ]]
-];
-ACT.czMehr = () => modal('<h2 id="dlgT">Mehr im Garten</h2>' + MEHR.map(([g, items]) => '<div class="mehrGrp">' + g + '</div><div class="tourPick mehr">' + items.map(([a, t, s]) => '<button data-m="' + a + '"><b>' + t + '</b><span>' + s + '</span></button>').join('') + '</div>').join(''),
-  (el) => el.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { const a = b.dataset.m; dlgClose = null; dlg.close(); ACT[a](); }; }));
 // Einheitlicher Bauen-Hub (Phase 2): alles, was man im Garten baut, pflanzt oder aufstellt, an einem Ort
 const bauenItems = () => {
   const cz = isCozy(), d = Math.floor(st.day);
@@ -65,10 +41,10 @@ ACT.bauen = (gruppe) => {
   const secs = bauenItems(), G = secs.map((x) => x[0]); let fil = G.includes(gruppe) ? gruppe : '', such = '';
   const h = '<h2 id="dlgT">Bauen & Gestalten</h2><input type="text" enterkeyhint="search" id="bauSuch" placeholder="Suchen, zum Beispiel Bank" aria-label="Im Katalog suchen"><div class="bauFil" role="group" aria-label="Filter">' + [''].concat(G).map((g) => '<button class="chipb" data-bf="' + esc(g) + '">' + (g ? esc(g) : 'Alles') + '</button>').join('') + '</div>'
     + secs.map(([g, items], gi) => '<section data-g="' + esc(g) + '"><div class="mehrGrp">' + esc(g) + '</div><div class="tourPick">'
-      + items.map(([t, s, , zu, ico], ii) => '<button data-bg="' + gi + '" data-bi="' + ii + '"' + (zu ? ' disabled' : '') + (ico ? ' class="mitIco"' : '') + '>' + (ico ? '<i>' + ico + '</i>' : '') + '<b>' + esc(t) + '</b><span>' + esc(s) + '</span></button>').join('') + '</div></section>').join('') + '<div class="note" id="bauLeer" hidden>Nichts gefunden.</div>';
+      + items.map(([t, s, , zu, ico], ii) => '<button data-bg="' + gi + '" data-bi="' + ii + '"' + (zu ? ' disabled data-sperr="' + esc(s.replace('Gesperrt: ', '')) + '"' : '') + (ico ? ' class="mitIco"' : '') + '>' + (ico ? '<i>' + ico + '</i>' : '') + '<b>' + esc(t) + '</b><span>' + esc(s) + '</span></button>').join('') + '</div></section>').join('') + '<div class="note" id="bauLeer" hidden>Nichts gefunden.</div>';
   modal(h, (el) => {
     const zeig = () => {
-      let n = 0; el.querySelectorAll('section').forEach((s) => { let m = 0; s.querySelectorAll('[data-bg]').forEach((b) => { const an = (!fil || s.dataset.g === fil) && (!such || (s.dataset.g + ' ' + b.textContent).toLowerCase().includes(such)); b.hidden = !an; if (an) m++; }); s.hidden = !m; n += m; });
+      let n = 0; el.querySelectorAll('section').forEach((s) => { let m = 0; s.querySelectorAll('[data-bg]').forEach((b) => { const an = (!fil || s.dataset.g === fil) && (!such || (s.dataset.g + ' ' + b.textContent).toLowerCase().includes(such)); b.hidden = !an; if (an) m++; }); s.querySelectorAll('.sperr').forEach((p) => { p.hidden = !!such && !p.textContent.toLowerCase().includes(such); if (!p.hidden && (!fil || s.dataset.g === fil)) m++; }); s.hidden = !m; n += m; });
       el.querySelector('#bauLeer').hidden = n > 0; el.querySelectorAll('[data-bf]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.bf === fil));
     };
     el.querySelector('#bauSuch').oninput = (e) => { such = e.target.value.trim().toLowerCase(); if (such) fil = ''; zeig(); };

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.45.1",
-    "generatedAt": "2026-12-23T10:14:52.098Z",
+    "version": "0.46",
+    "generatedAt": "2026-12-23T10:37:20.982Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -4213,6 +4213,10 @@
         "ume": "梅の木、",
         "apfel": "りんごの木、"
       },
+      "beetDe": {
+        "大根 & 小松菜": "Rettich & Senfspinat",
+        "枝豆 & 紫蘇": "Edamame & Shiso"
+      },
       "bedSay": "{x}の畑、",
       "treeMoodLine": {
         "dry": "のどがかわいてる。",
@@ -7009,7 +7013,12 @@
         "zitrone": "Il limone",
         "birne": "Il pero"
       },
-      "bedSay": "L'aiuola {x}",
+      "beetDe": {
+        "Basilico & Pomodori": "Basilikum & Tomaten",
+        "Carciofi & Zucchini": "Artischocken & Zucchini",
+        "Erbe & Carciofi": "Kräuter & Artischocken"
+      },
+      "bedSay": "L'aiuola «{x}»",
       "treeMoodLine": {
         "dry": "ha sete.",
         "cold": "ha freddo in fiore.",
@@ -10110,8 +10119,8 @@
         "plan": [],
         "rel": [],
         "colors": {
-          "classic": null,
-          "paper": null
+          "classic": "#8b74c1",
+          "paper": "#8e6bb5"
         },
         "regions": [
           "sued"
@@ -10129,8 +10138,8 @@
         "plan": [],
         "rel": [],
         "colors": {
-          "classic": null,
-          "paper": null
+          "classic": "#7cb342",
+          "paper": "#8fc255"
         },
         "regions": [
           "sued",
@@ -10149,8 +10158,8 @@
         "plan": [],
         "rel": [],
         "colors": {
-          "classic": null,
-          "paper": null
+          "classic": "#2f9e6e",
+          "paper": "#6e9f62"
         },
         "regions": [
           "sued"

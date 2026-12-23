@@ -124,7 +124,7 @@ const nutzInfo = (k) => {
 const nutzDialog = () => {
   const A = nutzArten(), n = nutzAlle().length;
   modal('<div class="kicker">' + esc(REG.n) + ' · ' + n + ' von ' + nutzMax() + ' Arten</div><h2 id="dlgT">Nutztiere</h2><div class="note">' + (A.length ? 'Du baust den Stall, dann ziehen die Tiere ein. Alle zusammen brauchen höchstens eine Stallrunde am Tag. Keinem Tier passiert etwas, wenn du einmal nicht kommst: Es gibt nur weniger.' : 'In dieser Region gibt es keine Nutztiere.') + '</div><div class="dekoGrid">'
-    + A.map((k) => { const o = nutzVon(k), w = nutzWarum(k); return '<div class="dekoCard artCard' + (w && !o ? ' lock' : '') + '">' + nutzBild(k, 84) + '<div><b>' + esc(NUTZ[k].n) + '</b><small>' + esc(o ? (NMENU[k].lage(o, today())) : NUTZ[k].kurz + (w ? ' · ' + w : '')) + '</small></div><button class="btn' + (o ? ' ghost' : '') + '" data-nt="' + k + '">' + (o ? 'Ansehen' : 'Mehr dazu') + '</button></div>'; }).join('') + '</div>',
+    + A.map((k) => { const o = nutzVon(k), w = nutzWarum(k); return '<div class="dekoCard artCard' + (w && !o ? ' lock"' + (/^ab Jahr/.test(w) ? ' data-sperr="' + esc(w[0].toUpperCase() + w.slice(1)) + '"' : '') : '"') + '>' + nutzBild(k, 84) + '<div><b>' + esc(NUTZ[k].n) + '</b><small>' + esc(o ? (NMENU[k].lage(o, today())) : NUTZ[k].kurz + (w ? ' · ' + w : '')) + '</small></div><button class="btn' + (o ? ' ghost' : '') + '" data-nt="' + k + '">' + (o ? 'Ansehen' : 'Mehr dazu') + '</button></div>'; }).join('') + '</div>',
   (el) => { nutzMale(el); el.querySelectorAll('[data-nt]').forEach((b) => { b.onclick = () => (nutzVon(b.dataset.nt) ? nutzHerdeDialog(b.dataset.nt) : nutzInfo(b.dataset.nt)); }); });
 };
 ACT.nutz = () => nutzDialog();
@@ -137,7 +137,7 @@ const nutzHerdeDialog = (k) => {
   h += '<div class="btnrow nKn">' + M.knoepfe(o, d).filter(Boolean).map(([a, t, an]) => '<button class="btn ghost" data-na="' + a + '"' + (an ? '' : ' disabled') + '>' + esc(t) + '</button>').join('') + '</div>';
   if (o.tiere) h += '<h3>' + o.tiere.length + ' von ' + S.platz(o) + ' Plätzen</h3>' + o.tiere.map((a, i) => { const alt = st.year - a.y; return '<label class="nTier">' + nutzBild(k + ':' + a.f, 56) + '<input type="text" maxlength="18" value="' + esc(a.n) + '" data-nn="' + i + '" aria-label="Name"><small>' + (alt < 1 ? 'dieses Jahr eingezogen' : alt === 1 ? 'seit einem Jahr da' : 'seit ' + alt + ' Jahren da') + '</small>' + (o.tiere.length > S.zahl[0] ? '<button class="mini" data-nx="' + i + '" aria-label="' + esc(a.n) + ' abgeben">Abgeben</button>' : '') + '</label>'; }).join('') + (o.tiere.length < Math.min(S.platz(o), S.zahl[1]) ? '<div class="btnrow"><button class="btn ghost" data-np="1">' + esc(S.dazu || S.ein + ' dazuholen') + '</button></div>' : '');
   if (M.herde) h += M.herde(o, d);
-  h += '<div class="btnrow"><button class="btn ghost" data-nm="1">' + esc(S.bau || 'Gehege') + ' versetzen' + (S.mass[0] !== S.mass[2] ? ' oder ändern' : '') + '</button><button class="btn ghost" data-nw="1">Abschaffen</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-nm="1">' + esc(S.bau || 'Gehege') + ' versetzen' + (S.mass[0] !== S.mass[2] ? ' oder ändern' : '') + '</button><button class="btn weg" data-nw="1">Abschaffen</button></div>';
   modal(h, (el) => {
     nutzMale(el);
     el.querySelectorAll('[data-na]').forEach((b) => { b.onclick = () => { dlgClose = null; dlg.close(); M.tun(b.dataset.na, nutzVon(k)); renderPanel(); }; });

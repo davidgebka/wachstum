@@ -362,7 +362,7 @@ const dekoDialog = () => {
   h += '<div class="dekoGrid">';
   Object.keys(DEKO_KAT).forEach((k) => {
     const v = dekoVar(k), ok = dekoFree(v), count = list.filter((o) => o.k === k).length;
-    h += '<div class="dekoCard' + (ok ? '' : ' lock') + '"><span class="dekoIco">' + dekoIcon(k, v.c, v.c2) + '</span><div><b>' + esc(v.n) + '</b><small>' + esc(v.desc) + (ok ? (count ? ' · ' + count + ' im Garten' : '') : ' · Gesperrt: ' + esc(unlockHint(v.unlock))) + '</small></div>'
+    h += '<div class="dekoCard' + (ok ? '"' : ' lock" data-sperr="' + esc(unlockHint(v.unlock)) + '"') + '><span class="dekoIco">' + dekoIcon(k, v.c, v.c2) + '</span><div><b>' + esc(v.n) + '</b><small>' + esc(v.desc) + (ok ? (count ? ' · ' + count + ' im Garten' : '') : ' · Gesperrt: ' + esc(unlockHint(v.unlock))) + '</small></div>'
       + '<button class="btn' + (ok ? '' : ' ghost') + '" data-dk="' + k + '"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Aufstellen' : 'Gesperrt') + '</button></div>';
   });
   h += '</div>';

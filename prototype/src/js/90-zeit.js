@@ -55,7 +55,7 @@ const awayReport = (d0, d1, got) => {
   const ev = []; BEDS.forEach((b) => { const seen = {}; b.cells.forEach((c) => c.plan.forEach((p) => { const nm = nmK(p.k); if (seen[nm + p.a]) return; seen[nm + p.a] = 1; if (p.a > d0 && p.a <= d1) ev.push([p.a, nm + ' gesetzt']); if (p.hw && p.hw[0] > d0 && p.hw[0] <= d1) ev.push([p.hw[0], nm + ' erntereif']); if (p.e > d0 && p.e <= d1) ev.push([p.e, nm + ' abgeräumt']); })); });
   const evU = [...new Map(ev.sort((a, b) => a[0] - b[0]).map((e) => [e[1], e])).values()].slice(0, 5);
   if (evU.length) row('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="' + UIC.weiss + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>', UIC.wachsGruen, evU.map(([q, t]) => fmt(q) + ': ' + t).join(' · '));
-  const prob = []; BEDS.forEach((b) => b.cells.forEach((c) => { const p = phaseOf(c, d1); if (!p || !YLD[p.k]) return; let sn = 1, sw = 1; for (let q = d0 + 1; q <= d1; q++) { sn = Math.min(sn, stressAt(c, q, 1)); sw = Math.min(sw, wstressAt(c, q, 1)); } const nm = nmK(p.k); if (p.k !== 'B' && sn < 0.6) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Stickstoff knapp'); if (c.hs[d1] > 0.1) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Krautfäule'); if (c.sd[d1] > 0.3) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): Schneckenfraß'); if (sw < 0.5) prob.push(nm + ' (' + b.name.split(' · ')[0] + '): zu trocken'); }));
+  const prob = []; BEDS.forEach((b) => b.cells.forEach((c) => { const p = phaseOf(c, d1); if (!p || !YLD[p.k]) return; let sn = 1, sw = 1; for (let q = d0 + 1; q <= d1; q++) { sn = Math.min(sn, stressAt(c, q, 1)); sw = Math.min(sw, wstressAt(c, q, 1)); } const nm = nmK(p.k); if (p.k !== 'B' && sn < 0.6) prob.push(nm + ' (' + beetN(b) + '): Stickstoff knapp'); if (c.hs[d1] > 0.1) prob.push(nm + ' (' + beetN(b) + '): Krautfäule'); if (c.sd[d1] > 0.3) prob.push(nm + ' (' + beetN(b) + '): Schneckenfraß'); if (sw < 0.5) prob.push(nm + ' (' + beetN(b) + '): zu trocken'); }));
   const probU = [...new Set(prob)].slice(0, 4);
   if (probU.length) row('!', UIC.warnung, '<span class="warn">' + probU.join('<br>') + '</span>');
   const tk = openTasks(d1);
@@ -138,8 +138,10 @@ const updTabBadge = () => {
   const pk = typeof pickedKg === 'function' ? Math.round(pickedKg()) : 0;
   el.textContent = isCozy() ? (n || pk ? String(n + (pk ? 0 : 0) || '') : '') : (Object.keys(st.goals || {}).length ? String(Object.keys(st.goals).length) : '');
 };
+// Am Rechner stehen Jahresleiste und Tempo beim Spielen immer unten in der Seitenleiste; den Reiter „Zeit“ gibt es dort nur in Planen (Jahresrad)
+const zeitUnten = () => breit() && isCozy();
 const tab = (t) => {
-  const k = t === 'plant' ? 'heute' : t === 'time' ? 'zeit' : SIDE_TABS.includes(t) ? t : 'heute';
+  const k = zeitUnten() && (t === 'time' || t === 'zeit') ? 'heute' : t === 'plant' ? 'heute' : t === 'time' ? 'zeit' : SIDE_TABS.includes(t) ? t : 'heute';
   st.sideTab = k;
   aside.dataset.tab = k;
   document.querySelectorAll('.sideTabs [data-st]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.st === k)));
@@ -149,7 +151,7 @@ const tab = (t) => {
   updTabBadge();
 };
 document.querySelectorAll('.sideTabs [data-st]').forEach((b) => { b.onclick = () => tab(b.dataset.st); });
-if (!SIDE_TABS.includes(st.sideTab)) st.sideTab = 'heute';
+if (!SIDE_TABS.includes(st.sideTab) || (zeitUnten() && st.sideTab === 'zeit')) st.sideTab = 'heute';
 aside.dataset.tab = st.sideTab;
 // ---------- Overlays ----------
 const hots = [...document.querySelectorAll('.hot')];
@@ -167,7 +169,7 @@ addEventListener('pointermove', (e) => {
 // Beschriftungen neu, sobald sich die Beete ändern (Löschen, Hinzufügen, Umbenennen)
 let lbls = [];
 const buildLbls = () => {
-  lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '">' + (b.title ? esc(b.title) : 'Beet ' + esc(b.id)) + '</button>').join('');
+  lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '">' + (beetDe(b.title) ? esc(b.title) + '<small>' + beetDe(b.title) + '</small>' : beetN(b)) + '</button>').join('');
   lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => focusBed(+el.dataset.bed); });
 };
 buildLbls();

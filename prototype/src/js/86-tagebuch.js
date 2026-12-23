@@ -1,11 +1,24 @@
 // ---------- Gartentagebuch und Export ----------
+// Hat die Figur etwas gebaut, steht es im Tagebuch, mit einem kleinen Bild der Stelle. Nur die letzten acht Bilder bleiben, damit der Spielstand klein ist.
+const JBILDER = 8;
+const gartenBild = (x, z, weite) => {
+  const k = document.createElement('canvas'); k.width = TW; k.height = TH; const g = k.getContext('2d'), img = g.createImageData(TW, TH), bg = new THREE.Color(getComputedStyle(stageEl).backgroundColor);
+  setOrtho(tcam, TW, TH, TW / weite, new THREE.Vector3(x, terraceY(x, z) + 0.5, z), st.az, Math.min(st.el, 60)); // dieselbe Richtung wie im Bild, sonst stehen Pflanzen schräg
+  R.setRenderTarget(rt); R.setClearColor(bg, 1); R.clear(); R.render(scene, tcam); R.readRenderTargetPixels(rt, 0, 0, TW, TH, tbuf); R.setRenderTarget(null);
+  for (let y = 0; y < TH; y++) img.data.set(tbuf.subarray((TH - 1 - y) * TW * 4, (TH - y) * TW * 4), y * TW * 4);
+  g.putImageData(img, 0, 0); return k.toDataURL('image/jpeg', 0.8);
+};
+const jourBau = (txt, ort) => {
+  const e = { t: 'work', y: st.year, d: Math.floor(st.day), b: null, txt: txt.trim().slice(0, 140) }; JOUR.push(e);
+  if (ort && ort.x != null) setTimeout(() => { try { const s = gartenBild(ort.x, ort.z, ort.w || 6); if (!JPIC.test(s) || !JOUR.includes(e)) return; e.pic = s; JOUR.filter((j) => j.pic).slice(0, -JBILDER).forEach((j) => { delete j.pic; }); save(); } catch (q) { /* ohne Bild geht es auch */ } }, 700);
+};
 const JT = { harvest: 'Ernte', work: 'Arbeit', note: 'Notiz' };
 const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).flatMap((c) => c.plan.filter((p) => YLD[p.k]).map((p) => p.k)))];
 const jForm = (type, bid, k) => {
   const d = Math.floor(st.day), crops = jCrops(bid);
   let h = '<div class="jform" data-type="' + type + '"><div class="seg" role="group" aria-label="Art des Eintrags">' + Object.entries(JT).map(([t, n]) => '<button data-jt="' + t + '" aria-pressed="' + (t === type) + '">' + n + '</button>').join('') + '</div>';
   h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1" aria-label="Einen Tag früher">−</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + st.year + '</b><button class="mini" data-jd="1" aria-label="Einen Tag später">+</button></div>';
-  h += '<label class="fld"><span>Beet</span><select id="jBed"><option value="">ganzer Garten</option>' + BEDS.map((b) => '<option value="' + b.id + '"' + (b.id === bid ? ' selected' : '') + '>' + esc(b.name) + '</option>').join('') + '</select></label>';
+  h += '<label class="fld"><span>Beet</span><select id="jBed"><option value="">ganzer Garten</option>' + BEDS.map((b) => '<option value="' + b.id + '"' + (b.id === bid ? ' selected' : '') + '>' + beetN(b) + '</option>').join('') + '</select></label>';
   h += '<div class="jh"' + (type === 'harvest' ? '' : ' hidden') + '><label class="fld"><span>Kultur</span><select id="jK">' + crops.map((x) => '<option value="' + x + '"' + (x === k ? ' selected' : '') + '>' + nmK(x) + '</option>').join('') + '</select></label><label class="fld"><span>Menge in kg</span><input id="jKg" type="number" inputmode="decimal" min="0" max="500" step="0.05" value="0.5"></label></div>';
   h += '<label class="fld"><span>Notiz (freiwillig)</span><input id="jTxt" maxlength="140" placeholder="z. B. erste reife Tomate, Hagel, gemulcht"></label>';
   return h + '<div class="note" data-x="jmsg" role="status"></div><button class="btn" data-x="jsave">Eintragen</button></div>';
@@ -26,13 +39,13 @@ const bindJForm = (el, after) => {
 ACT.jadd = () => { const c = cells[st.sel], p = phaseOf(c, st.day); modal('<h2 id="dlgT">Ernte eintragen</h2><div class="note">Was du wirklich geerntet hast. Die Erntekurve zeigt es neben der Prognose.</div>' + jForm('harvest', c.b.id, p && YLD[p.k] ? p.k : null), (el) => bindJForm(el, () => dlg.close())); };
 const jourHTML = () => {
   const y = st.year, ents = JOUR.map((j, i) => [j, i]).filter(([j]) => j.y === y).sort((a, b) => b[0].d - a[0].d);
-  const acts = ACTS.filter((e) => (e.y || Y0) === y).map((e) => ({ d: e.d, txt: { comp: 'Kompost gegeben', water: 'Gegossen 10 l/m²', leaf: 'Kranke Blätter entfernt', slug: 'Schnecken abgesammelt', fleece: 'Vlies aufgelegt', tie: 'Angebunden wegen Sturm', spray: 'Blattläuse abgespritzt', turn: 'Komposthaufen umgesetzt', poop: 'Katzenhaufen weggeräumt', weed: 'Unkraut gejätet', braun: 'Braunes unter den Kompost gemischt', kwasser: 'Komposthaufen gegossen' }[e.t] + (HEAPACT.includes(e.t) ? '' : ' · Beet ' + e.b) }));
+  const acts = ACTS.filter((e) => (e.y || Y0) === y).map((e) => ({ d: e.d, txt: { comp: 'Kompost gegeben', water: 'Gegossen 10 l/m²', leaf: 'Kranke Blätter entfernt', slug: 'Schnecken abgesammelt', fleece: 'Vlies aufgelegt', tie: 'Angebunden wegen Sturm', spray: 'Blattläuse abgespritzt', turn: 'Komposthaufen umgesetzt', poop: 'Katzenhaufen weggeräumt', weed: 'Unkraut gejätet', braun: 'Braunes unter den Kompost gemischt', kwasser: 'Komposthaufen gegossen', cover: 'Mit Laub abgedeckt', gmulch: 'Mit Schnittgut gemulcht' }[e.t], b: HEAPACT.includes(e.t) ? '' : ' · ' + beetQ(e.b) })).filter((e) => e.txt);
   const d = Math.floor(st.day), hk = harvestByK(cells, NSTART, d), jk = {}; JOUR.filter((j) => j.y === y && j.t === 'harvest').forEach((j) => { jk[j.k] = (jk[j.k] || 0) + (+j.kg || 0); });
   const ks = [...new Set(Object.keys(hk).concat(Object.keys(jk)))];
   let h = '<div class="kicker">Gartenjahr ' + y + '</div><h2 id="dlgT">Tagebuch</h2>';
   if (ks.length) h += '<table class="cmp"><caption>Ernte bis ' + fmt(d) + ': Modell und eingetragen</caption><thead><tr><th>Kultur</th><th>Modell</th><th>Tagebuch</th></tr></thead><tbody>' + ks.map((k) => '<tr><td>' + nmK(k) + '</td><td>' + kg(hk[k] || 0) + ' kg</td><td>' + (jk[k] ? kg(jk[k]) + ' kg' : '–') + '</td></tr>').join('') + '</tbody></table>';
   h += jForm('harvest', null, null);
-  const all = ents.map(([j, i]) => ({ d: j.d, html: '<b>' + JT[j.t] + (j.t === 'harvest' ? ': ' + nmK(j.k) + ' ' + kg(+j.kg) + ' kg' : '') + '</b>' + (j.b ? ' · Beet ' + esc(j.b) : '') + (j.txt ? '<span>' + esc(j.txt) + '</span>' : ''), i })).concat(acts.map((a) => ({ d: a.d, html: '<b>' + a.txt + '</b><span>aus dem Spiel</span>' })));
+  const all = ents.map(([j, i]) => ({ d: j.d, html: '<b>' + JT[j.t] + (j.t === 'harvest' ? ': ' + nmK(j.k) + ' ' + kg(+j.kg) + ' kg' : '') + '</b>' + (j.b ? ' · ' + beetQ(j.b) : '') + (j.txt ? '<span>' + esc(j.txt) + '</span>' : '') + (j.pic ? '<img src="' + j.pic + '" width="248" height="150" alt="Bild vom fertigen Bau">' : ''), i })).concat(acts.map((a) => ({ d: a.d, html: '<b>' + a.txt + '</b>' + a.b + '<span>aus dem Spiel</span>' })));
   all.sort((a, b) => b.d - a.d);
   h += '<h3>Einträge</h3>' + (all.length ? '<ul class="jlist">' + all.map((e) => '<li><em>' + fmt(e.d) + '</em><div>' + e.html + '</div>' + (e.i != null ? '<button class="mini" data-jdel="' + e.i + '" aria-label="Eintrag löschen">×</button>' : '') + '</li>').join('') + '</ul>' : '<div class="note">Noch keine Einträge.</div>');
   return h;
@@ -47,17 +60,17 @@ const download = async (filename, data, type) => {
 };
 const isoDay = (y, d) => { const [dd, m] = dm(Math.min(365, d)), t = new Date(Date.UTC(y, m, dd + Math.max(0, Math.floor(d) - 365))); return t.toISOString().slice(0, 10).replace(/-/g, ''); };
 const csvQ = (v) => '"' + String(v).replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""') + '"';
-const planCSV = () => { const rows = [['Beet', 'Reihe', 'Platz', 'Kultur', 'Sorte', 'Gesät/gepflanzt', 'Ernte ab', 'Ende', 'Ertrag erwartet (kg)']]; cells.forEach((c) => c.plan.forEach((p, pi) => { const [h0] = p.hw || [p.m]; rows.push(['Beet ' + c.b.id, c.j + 1, c.i + 1, nmK(p.k), p.n, fmt(p.a), YLD[p.k] ? fmt(h0) : '', fmt(endOf(p)), YLD[p.k] ? (YLD[p.k] * c.yf[pi]).toFixed(2).replace('.', ',') : '']); })); return '﻿' + rows.map((r) => r.map(csvQ).join(';')).join('\r\n'); };
+const planCSV = () => { const rows = [['Beet', 'Reihe', 'Platz', 'Kultur', 'Sorte', 'Gesät/gepflanzt', 'Ernte ab', 'Ende', 'Ertrag erwartet (kg)']]; cells.forEach((c) => c.plan.forEach((p, pi) => { const [h0] = p.hw || [p.m]; rows.push([beetN(c.b), c.j + 1, c.i + 1, nmK(p.k), p.n, fmt(p.a), YLD[p.k] ? fmt(h0) : '', fmt(endOf(p)), YLD[p.k] ? (YLD[p.k] * c.yf[pi]).toFixed(2).replace('.', ',') : '']); })); return '﻿' + rows.map((r) => r.map(csvQ).join(';')).join('\r\n'); };
 const jourCSV = () => '﻿' + [['Jahr', 'Tag', 'Art', 'Beet', 'Kultur', 'kg', 'Notiz']].concat(JOUR.map((j) => [j.y, fmt(j.d), JT[j.t], j.b || '', j.k ? nmK(j.k) : '', j.kg != null ? String(j.kg).replace('.', ',') : '', j.txt || ''])).map((r) => r.map(csvQ).join(';')).join('\r\n');
 const tasksICS = () => {
   const y = st.year, L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wachstum//Gartenplan//DE', 'CALSCALE:GREGORIAN'];
-  genTasks().forEach((t, i) => { const a = Math.max(1, Math.round(t.a)), e = Math.max(a + 1, Math.min(366, Math.round(t.e) + 1)); L.push('BEGIN:VEVENT', 'UID:wachstum-' + y + '-' + i + '@garten', 'DTSTAMP:' + isoDay(y, 1) + 'T000000Z', 'DTSTART;VALUE=DATE:' + isoDay(y, a), 'DTEND;VALUE=DATE:' + isoDay(y, e), 'SUMMARY:' + t.t.replace(/[,;]/g, ' ') + (t.b >= 0 && BEDS[t.b] ? ' (Beet ' + BEDS[t.b].id + ')' : ''), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Garten: ' + t.t.replace(/[,;]/g, ' '), 'TRIGGER:PT8H', 'END:VALARM', 'END:VEVENT'); });
+  genTasks().forEach((t, i) => { const a = Math.max(1, Math.round(t.a)), e = Math.max(a + 1, Math.min(366, Math.round(t.e) + 1)); L.push('BEGIN:VEVENT', 'UID:wachstum-' + y + '-' + i + '@garten', 'DTSTAMP:' + isoDay(y, 1) + 'T000000Z', 'DTSTART;VALUE=DATE:' + isoDay(y, a), 'DTEND;VALUE=DATE:' + isoDay(y, e), 'SUMMARY:' + t.t.replace(/[,;]/g, ' ') + (t.b >= 0 && BEDS[t.b] ? ' (' + beetN(BEDS[t.b]) + ')' : ''), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Garten: ' + t.t.replace(/[,;]/g, ' '), 'TRIGGER:PT8H', 'END:VALARM', 'END:VEVENT'); });
   return L.concat(['END:VCALENDAR']).join('\r\n');
 };
 const printPlan = () => {
   const y = st.year; let h = '<h1>' + esc(GARD.name || 'Unser Garten') + ' · Pflanzplan ' + y + '</h1><p>' + locNow().n + ' · ' + BEDS.length + ' Beete · ' + AREA.toFixed(1).replace('.', ',') + ' m² · Raster 30 cm</p>';
   BEDS.forEach((b) => {
-    h += '<h2>' + esc(b.name) + ' <small>' + m1(b.w) + ' × ' + m1(b.d) + ' m, ' + SOIL[b.type].lbl + '</small></h2><table class="pg">';
+    h += '<h2>' + beetN(b) + ' <small>' + m1(b.w) + ' × ' + m1(b.d) + ' m, ' + SOIL[b.type].lbl + '</small></h2><table class="pg">';
     for (let j = 0; j < b.nz; j++) { h += '<tr>'; for (let i = 0; i < b.nx; i++) { const c = b.cells[j * b.nx + i]; h += '<td style="background:' + (c.plan.length ? COL[mainK(c)] || UIC.tagebuchGrau : UIC.tagebuchLeer) + '">' + c.plan.map((p) => nmK(p.k).slice(0, 4)).join(' › ') + '</td>'; } h += '</tr>'; }
     h += '</table>'; if (!b.cells.some((c) => c.plan.length)) { h += '<p>Noch nichts geplant.</p>'; return; }
     h += '<table class="pl"><tr><th>Kultur</th><th>Felder</th><th>Säen/Pflanzen</th><th>Ernte</th><th>Erwartet</th></tr>';
@@ -66,7 +79,7 @@ const printPlan = () => {
     h += '</table>';
   });
   { const L = shopList(); if (L.length) h += '<h2>Einkaufsliste</h2><table class="pl"><tr><th>Kultur</th><th>Was</th><th>Menge</th><th>ab</th></tr>' + L.map((r) => '<tr><td>' + esc(r.nm) + '</td><td>' + r.what + '</td><td>' + r.qty + '</td><td>' + fmt(r.by) + '</td></tr>').join('') + '</table>'; }
-  h += '<h2>Aufgaben nach Monat</h2>'; MONL.forEach((mn, m) => { const a = fromM(m), e = m === 11 ? 365 : fromM(m + 1) - 1, ts = genTasks().filter((t) => t.a <= e && t.e >= a).sort((x, y) => Math.max(x.a, a) - Math.max(y.a, a)); if (ts.length) h += '<h3>' + mn + '</h3><ul>' + ts.map((t) => '<li>' + (t.a < a ? 'laufend' : fmt(Math.max(t.a, 1))) + ': ' + t.t + (t.b >= 0 && BEDS[t.b] ? ' (Beet ' + BEDS[t.b].id + ')' : '') + '</li>').join('') + '</ul>'; });
+  h += '<h2>Aufgaben nach Monat</h2>'; MONL.forEach((mn, m) => { const a = fromM(m), e = m === 11 ? 365 : fromM(m + 1) - 1, ts = genTasks().filter((t) => t.a <= e && t.e >= a).sort((x, y) => Math.max(x.a, a) - Math.max(y.a, a)); if (ts.length) h += '<h3>' + mn + '</h3><ul>' + ts.map((t) => '<li>' + (t.a < a ? 'laufend' : fmt(Math.max(t.a, 1))) + ': ' + t.t + (t.b >= 0 && BEDS[t.b] ? ' (' + beetN(BEDS[t.b]) + ')' : '') + '</li>').join('') + '</ul>'; });
   $('#print').innerHTML = h; document.body.classList.add('printing'); setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printing'), 400); }, 60);
 };
 // Spielstand aus Datei (oder Zustand vor dem Import) vollständig übernehmen
@@ -84,9 +97,10 @@ const loadState = (o) => {
 ACT.export = () => {
   const items = [['shop', 'Einkaufsliste', 'Samen, Jungpflanzen und Pflanzgut nach Plan und Pflanzabstand'], ['print', 'Pflanzplan drucken', 'Beetplan mit Kulturen, Terminen und Aufgaben nach Monat, auch als PDF speicherbar'], ['csv', 'Pflanzplan als Tabelle', 'CSV für Excel, LibreOffice oder Numbers'], ['ics', 'Aufgaben als Kalender', 'ICS-Datei mit allen Gartenaufgaben ' + st.year], ['jcsv', 'Tagebuch als Tabelle', JOUR.length + ' Einträge'], ['json', 'Spielstand sichern', 'Alles als Datei, zum Umziehen auf ein anderes Gerät']];
   let h = '<h2 id="dlgT">Exportieren</h2><div class="exp">' + items.map(([k, t, ds]) => '<button class="act" data-exp="' + k + '"><p><strong>' + t + '</strong><br>' + ds + '</p></button>').join('') + '</div>';
-  h += '<label class="fld"><span>Spielstand laden</span><input id="loadF" type="file" accept=".json,application/json"></label><div class="note" id="expMsg"></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-lade>Spielstand laden …</button><input id="loadF" type="file" accept=".json,application/json" hidden></div><div class="note" id="expMsg"></div>';
   modal(h, (el) => {
     const msg = (t) => { const m = el.querySelector('#expMsg'); if (m) m.textContent = t; };
+    el.querySelector('[data-lade]').onclick = () => el.querySelector('#loadF').click();
     el.querySelectorAll('[data-exp]').forEach((b) => { b.onclick = async () => {
       const k = b.dataset.exp, nm = (GARD.name || 'garten').toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-');
       if (k === 'print') { dlg.close(); printPlan(); return; }

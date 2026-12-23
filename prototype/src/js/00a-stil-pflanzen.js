@@ -17,7 +17,7 @@ Object.assign(STYLE.stile.klassisch, {
     // Schatten innerhalb der Formen
     formSchatten: 'rgba(20,40,20,0.13)',
     // Farbe je Kultur (Kurven, Legenden, Pflanzenkarten)
-    kultur: { T: '#e0603f', W: '#d4a23e', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e', U: '#6fa83a', Y: '#3f8a4a', D: '#d8456a', N: '#2f6b3a', J: '#4f9a3e', X: '#b8c43a', A: '#c9503c', H: '#7cb342', V: '#8e1f45', I: '#d63c2a', c: '#9b6fc4', t: '#8f86a8', s: '#7f9e8a', m: '#2f9e6e', a: '#7b8c6b', f: '#9ec488', e: '#5e3568', r: '#5b7a6b', o: '#8a9a5b', p: '#6f9458', d: '#e2dfd6', y: '#7ca84a', i: '#8e4570', n: '#5e9670', g: '#3d7c3f' },
+    kultur: { T: '#e0603f', W: '#d4a23e', b: '#2f7d57', M: '#e8902c', B: '#4f9a6a', K: '#8b74c1', C: '#ec7f2f', Z: '#d4a23e', S: '#86b84e', P: '#a8875a', Q: '#d9761f', R: '#d8434f', L: '#4f9c8e', U: '#6fa83a', Y: '#3f8a4a', D: '#d8456a', N: '#2f6b3a', J: '#4f9a3e', X: '#b8c43a', A: '#c9503c', H: '#7cb342', V: '#8e1f45', I: '#d63c2a', c: '#9b6fc4', t: '#8f86a8', s: '#7f9e8a', m: '#2f9e6e', a: '#7b8c6b', f: '#9ec488', e: '#5e3568', r: '#5b7a6b', o: '#8a9a5b', p: '#6f9458', d: '#e2dfd6', y: '#7ca84a', i: '#8e4570', n: '#5e9670', g: '#3d7c3f', E: '#7cb342', F: '#2f9e6e', G: '#8b74c1' },
     // Farbverläufe der Beetkarten: Stickstoff (nA bis nC), Wasser (wA bis wC), Gesundheit (hLeer, hA bis hC)
     nA: '#f3ead2', nB: '#8fbf8a', nC: '#2f6e5e', wA: '#efe1c6', wB: '#9cc4d8', wC: '#2d6d9c', hLeer: '#cfe0b8', hA: '#e8d58a', hB: '#d08a3c', hC: '#7a3b22',
   },

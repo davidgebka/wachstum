@@ -233,6 +233,23 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   if (!P.fehler.length) console.log(`  OK  Farbtopf: ${P.anzahl} Farben, keine festen Topffarben außerhalb`);
 }
 
+// Oberfläche (docs/stil/oberflaeche.md): Regeln nennen Rollen und Maße beim Namen, keine Farbwerte und keine eigenen Größen
+{
+  const html = fs.readFileSync(path.join(JS_DIR, '..', 'shell.html'), 'utf8'), roh = html.slice(html.indexOf('<style>') + 7, html.indexOf('</style>')), js = fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js')).map(read).join('\n');
+  const druck = roh.replace(/@media print\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/, ''), css = druck.replace(/\/\*[\s\S]*?\*\//g, '').replace(/:root[^{]*\{[^}]*\}/g, '').replace(/url\("[^"]*"\)/g, '');
+  let n = 0; const mangel = (r, was) => { n++; bad(`shell.html: ${was}: ${r.trim().slice(0, 130)}`); };
+  for (const [r, sel, b] of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+    if (!/#eveSky|stage\.eve/.test(sel) && /#[0-9a-f]{3,8}\b/i.test(b.replace(/mask-image:[^;]*/g, ''))) mangel(r, 'fester Farbwert statt Rolle');
+    for (const [, px] of b.matchAll(/font-size:\s*([\d.]+)px/g)) if (+px > 0 && +px < 27) mangel(r, 'Schriftgröße statt --s-…');
+    if (/border-radius:[^;]*\dpx/.test(b)) mangel(r, 'Ecke statt --e-…');
+    if (/font-weight:\s*(?!400|600|800)\d/.test(b)) mangel(r, 'Schriftstärke nur 400, 600, 800');
+    if (/var\(--acc(-ink)?\)/.test(b)) mangel(r, 'Akzent nur über eine Rolle (--haupt, --weg, --eilt, --fokus)');
+  }
+  const da = new Set([...(roh + js).matchAll(/(--[a-z][\w-]*)['"]?\s*[:,]/g)].map((m) => m[1]).concat([...html.matchAll(/style="(--[\w-]+)/g)].map((m) => m[1])));
+  for (const v of new Set([...css.matchAll(/var\((--[\w-]+)\)/g)].map((m) => m[1]))) if (!da.has(v)) mangel(v, 'Variable gibt es nicht');
+  if (!n) ok('Oberfläche: Rollen und Maße beim Namen');
+}
+
 if (fail.length) {
   console.error(`\nFAILED (${fail.length} issue(s))`);
   process.exit(1);

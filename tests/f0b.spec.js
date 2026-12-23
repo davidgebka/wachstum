@@ -146,8 +146,10 @@ for (const [reg, wort] of [['lig', /tesoro|dormito|fusa/], ['jp', /[\u3040-\u30f
   const page = rechner({ region: reg });
   const r = await page.evaluate(() => window.__api.tx((o) => ({
     katze: o.sayV('pet_own', 'Mia'), bau: ['build_go', 'build_wait', 'build_done'].map((k) => o.sayV(k)),
-    aufg: o.taskSay({ b: 0, icon: 'dry', line: 'Beet I gießen' }), baum: o.GARD.trees.map((t) => o.taskSay({ b: -1, tr: t.id, icon: 'sick', line: 'Laub rechen' })), fremd: o.taskSay({ b: -1, icon: 'ok', line: 'Futterhaus nachfüllen' })
+    name: [o.GARD.beds[0].name, o.beetQ('I')], aufg: o.taskSay({ b: 0, icon: 'dry', line: 'Beet I gießen' }), baum: o.GARD.trees.map((t) => o.taskSay({ b: -1, tr: t.id, icon: 'sick', line: 'Laub rechen' })), fremd: o.taskSay({ b: -1, icon: 'ok', line: 'Futterhaus nachfüllen' })
   })));
+  // Schild, Aufgabe und Figur meinen dasselbe Beet: die Figur in ihrer Sprache, die Aufgabe auf Deutsch
+  expect(r.aufg).toContain(r.name[0]); expect(r.name[1]).toMatch(reg === 'lig' ? /^Beet „Basilikum & Tomaten“$/ : /^Beet „Rettich & Senfspinat“$/);
   expect(r.katze).toContain('Mia'); expect(r.katze).toMatch(wort); expect(r.fremd).toBe('');
   for (const s of [...r.bau, r.aufg, ...r.baum]) { expect(s.length).toBeGreaterThan(3); expect(s).not.toMatch(/Beet|Laub|gießen|Schuppen|Baum\b/); }
 });

@@ -141,7 +141,7 @@ const renderTree = (t, d) => {
   const ev = TACTS.filter((e) => e.y === st.year && (e.tr === t.id || (e.tr === 'boerse' && sortArt(e.v) === t.art))).sort((a, b) => a.d - b.d);
   if (ev.length) h += '<h3>Eingriffe ' + st.year + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="mini" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">×</button></li>').join('') + '</ul>';
   h += '<h3>Sorte und Unterlage</h3><div class="note"><b>' + esc(v.n) + '</b>: ' + esc(v.note) + (v.lager ? ' Lager: ' + esc(v.lager) + '.' : '') + '<br><b>' + esc(ul.n) + '</b>: ' + esc(ul.note) + ' Erste Früchte nach etwa ' + ul.ff + ' Jahren.' + ok('Überlieferung') + '</div>';
-  h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn ghost" data-act="tDel">' + (tDel ? 'Wirklich roden?' : 'Baum roden') + '</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn weg" data-act="tDel">' + (tDel ? 'Wirklich roden?' : 'Baum roden') + '</button></div>';
   return h;
 };
 const pollBox = (t, r) => {
@@ -162,7 +162,7 @@ const graftBox = (t, d, G) => {
   h += '<label class="fld"><span>Methode</span><select data-act="tGk">' + Object.keys(GRAFTM).map((k) => '<option value="' + k + '"' + (k === tGk ? ' selected' : '') + '>' + GRAFTM[k][0] + '</option>').join('') + '</select></label></div>';
   let why = treeCan('graft', t.id, { g: tGrp, v: tGv, k: tGk }, q); const gw = graftWin(tGk, r.bb); if (why === GRAFTM[tGk][0] + ': ' + GRAFTM[tGk][2]) why = 'Jetzt nicht: ' + GRAFTM[tGk][0] + ' geht dieses Jahr vom ' + fmt(gw[0]) + ' bis ' + fmt(gw[1]);
   h += '<div class="note">Auf ' + (gs ? grpName(gs, tGrp) : 'den gewählten Ast') + ' (im Bild antippen). ' + esc(GRAFTM[tGk][2]) + '. Wächst in etwa ' + Math.round(GRAFTM[tGk][1] * 100) + ' % der Fälle an.' + ok('belegt') + (why ? '<br><b>' + esc(why) + '.</b>' : '') + '</div>';
-  h += '<div class="btnrow"><button class="btn" data-act="tGraft"' + (why ? ' disabled' : '') + '>Veredeln</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="tGraft"' + (why ? ' disabled' : '') + '>Veredeln</button></div>';
   // Edelreiser: vom eigenen Baum oder von der Reiserbörse
   const own = [...new Set(t.s.G.filter((g) => g.L > 0.2).map((g) => g.v))];
   if (!tBv || !sorts.some((x) => x.id === tBv)) tBv = (sorts.find((x) => !own.includes(x.id)) || sorts[0]).id;

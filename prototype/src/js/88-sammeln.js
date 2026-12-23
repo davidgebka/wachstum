@@ -2,6 +2,11 @@
 const dlg = $('#dlg');
 let dlgClose = null;
 // eine Form für alle Dialoge: Titel oben, „×“ rechts oben, Inhalt, Handlung unten rechts; Esc und Tipp auf den Hintergrund schließen
+// Noch Gesperrtes (data-sperr="Ab Jahr 2") steht nicht als blasse Karte in der Auswahl, sondern am Ende in einer Zeile mit Namen
+const sperrZeile = (root) => {
+  const G = new Map(); root.querySelectorAll('[data-sperr]').forEach((e) => { const k = e.parentElement, h = e.dataset.sperr; if (!G.has(k)) G.set(k, {}); (G.get(k)[h] = G.get(k)[h] || []).push(e.querySelector('b').textContent); e.remove(); });
+  G.forEach((L, k) => Object.keys(L).reverse().forEach((h) => { const p = document.createElement('p'); p.className = 'sperr'; p.innerHTML = '<b>' + esc(h) + ':</b> ' + esc(L[h].join(', ')); k.after(p); }));
+};
 const dlgHead = (root) => {
   const h = root.querySelector('h2'), x = '<button class="dlgX" data-x="close" aria-label="Schließen">×</button>';
   if (!h) { root.insertAdjacentHTML('afterbegin', '<div class="dlgHead">' + x + '</div>'); return; }
@@ -11,7 +16,7 @@ const dlgHead = (root) => {
 // Das Signal „close“ kommt erst nach dem Schließen an. Öffnet sich gleich das nächste Fenster, wird das alte hier fertig aufgeräumt,
 // und das verspätete Signal gilt nicht mehr (sonst hielt es zum Beispiel die Vorschau der Figur an).
 const dlgZu = () => { const f = dlgClose; dlgClose = null; if (f) f(); };
-const modal = (html, bind, onClose) => { if (!dlg.open) dlgZu(); dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
+const modal = (html, bind, onClose) => { if (!dlg.open) dlgZu(); dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); sperrZeile($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
 // Karte: meldet sich von selbst, steht neben dem Garten und sperrt nichts (docs/stil/meldungen.md).
 // ms: schließt sich nach dieser Zeit allein, außer jemand liest gerade darin (Maus darüber, angetippt oder mit Tab angesteuert)
@@ -48,7 +53,7 @@ const toastLage = () => {
   const oben = mq.matches && !dlg.open, B = dlg.open ? null : stageEl.getBoundingClientRect(); el.classList.toggle('oben', oben);
   el.style.left = B ? Math.round(B.left + B.width / 2) + 'px' : ''; el.style.maxWidth = B ? Math.round(Math.min(B.width - 32, 560)) + 'px' : ''; // mittig über dem Garten, nie über der Seitenleiste
   if (oben) { el.style.bottom = ''; el.style.top = Math.round(Math.max(56, ...['#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#away', '.chips'].map(unten)) + 10) + 'px'; return; }
-  el.style.top = ''; let bot = 0; ['#brushBar', '#placeBar', '#strip', '#legBar', '#sunBar', '#schnell'].forEach((s) => { const b = $(s); if (b && (s !== '#schnell' || stageEl.clientWidth < 860) && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
+  const co = $('#coach').getBoundingClientRect(), eng = co.height > 1 && innerHeight < 500; el.style.top = ''; let bot = 0; /* Handy quer: unter der Einführung bleibt nur der untere Rand */ ['#brushBar', '#placeBar', '#strip', '#legBar', '#sunBar', '#schnell'].forEach((s) => { const b = $(s); if (b && (s !== '#schnell' || (stageEl.clientWidth < 860 && !eng)) && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
   el.style.bottom = bot ? bot + 'px' : '';
 };
 const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach
@@ -200,7 +205,7 @@ const czYearDlg = (y) => {
   if (gs.length) h += '<h3>Erreicht</h3><ul class="czQ done">' + gs.map(([id, t, ds]) => '<li><i></i><div><b>' + t + '</b><span>' + ds + (Object.values(HATGOAL).includes(id) ? ' · neuer Hut' : '') + '</span></div></li>').join('') + '</ul>';
   h += '<h3>Fürs neue Jahr</h3>';
   if (!conf.length) { h += '<div class="note">Alle Pflanzen stehen gut: Jede kommt auf einen Platz, an dem ihre Familie lange genug Pause hatte.</div>'; goal('folgefrei'); }
-  else h += '<div class="note">Ein paar Pflanzen möchten umziehen, weil ihre Familie letztes Jahr schon dort stand: ' + conf.map(([b, f]) => 'Beet ' + b.id + ' (' + f.join(', ') + ')').join('; ') + '.</div>' + (sp ? '<div class="btnrow"><button class="btn" data-swap="' + sp[0].id + '|' + sp[1].id + '">Beet ' + sp[0].id + ' und ' + sp[1].id + ' tauschen</button></div>' : '<div class="note">Im Beet über „Säen und pflanzen“ kannst du einzelne Felder neu belegen.</div>');
+  else h += '<div class="note">Ein paar Pflanzen möchten umziehen, weil ihre Familie letztes Jahr schon dort stand: ' + conf.map(([b, f]) => beetQ(b.id) + ' (' + f.join(', ') + ')').join('; ') + '.</div>' + (sp ? '<div class="btnrow"><button class="btn" data-swap="' + sp[0].id + '|' + sp[1].id + '">' + beetN(sp[0]) + ' und ' + beetN(sp[1]) + ' tauschen</button></div>' : '<div class="note">Im Beet über „Säen und pflanzen“ kannst du einzelne Felder neu belegen.</div>');
   modal(h, (el) => { el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); swapBeds(a, b); }; }); });
 };
 const nutzJahrText = (r) => Object.keys(r.nutz || {}).filter((id) => NWARE[id]).map((id) => esc(NWARE[id].z(+r.nutz[id] || 0))).join(', ');
@@ -216,8 +221,8 @@ const showYear = (y) => {
   h += '</div><h3>Fruchtfolge für ' + st.year + '</h3>';
   if (!conf.length) { h += '<div class="note">Keine Konflikte: Jede Kultur steht auf einem Feld, auf dem ihre Familie lange genug pausiert hat.</div>'; goal('folgefrei'); }
   else {
-    h += '<div class="note">Der Plan wiederholt sich. Dabei steht dieselbe Familie wieder am selben Platz: ' + conf.map(([b, f]) => 'Beet ' + b.id + ' (' + f.join(', ') + ')').join('; ') + '. Das kostet Ertrag durch bodenbürtige Krankheiten.' + ok('belegt') + '</div>';
-    const sp = swapPairs(); if (sp.length) h += '<div class="btnrow">' + sp.map(([a, b, n0, n1]) => '<button class="btn ghost" data-swap="' + a.id + '|' + b.id + '">Beet ' + a.id + ' und ' + b.id + ' tauschen (' + n0 + ' → ' + n1 + ' Konflikte)</button>').join('') + '</div>';
+    h += '<div class="note">Der Plan wiederholt sich. Dabei steht dieselbe Familie wieder am selben Platz: ' + conf.map(([b, f]) => beetQ(b.id) + ' (' + f.join(', ') + ')').join('; ') + '. Das kostet Ertrag durch bodenbürtige Krankheiten.' + ok('belegt') + '</div>';
+    const sp = swapPairs(); if (sp.length) h += '<div class="btnrow">' + sp.map(([a, b, n0, n1]) => '<button class="btn ghost" data-swap="' + a.id + '|' + b.id + '">' + beetN(a) + ' und ' + beetN(b) + ' tauschen (' + n0 + ' → ' + n1 + ' Konflikte)</button>').join('') + '</div>';
     h += '<div class="btnrow"><button class="btn" data-x="rotA">Fruchtfolge-Assistent</button></div><div class="note">Oder in einem Beet einzelne Felder neu belegen.</div>';
   }
   modal(h, (el) => { const ra = el.querySelector('[data-x=rotA]'); if (ra) ra.onclick = () => ACT.rot(); el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); swapBeds(a, b); }; }); });

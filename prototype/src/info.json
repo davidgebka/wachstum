@@ -1,12 +1,25 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.45.1",
+  "version": "0.46",
   "datum": "2026-12-23",
   "neu": [
-    "„Figur anpassen“ zeigt die Figur wieder, auch wenn man es über das Menü öffnet.",
-    "Meldungen verschwinden nicht mehr hinter einem Fenster, das direkt aus einem anderen aufgeht."
+    "Aufgeräumte Oberfläche: Knöpfe, Auswahl und Schrift sehen überall gleich aus, in den Farben deiner Region. Was erst später geht, steht in einer Zeile am Ende.",
+    "Beete heißen überall so wie auf ihrem Schild. In Japan und Ligurien steht die deutsche Bedeutung klein darunter.",
+    "Neu in einer Region? Drei kurze Schritte zeigen, was dort anders ist.",
+    "Planen am Handy: mehr Platz für den Beetplan, Aufgaben als Karten, Tempo ganz oben unter „Zeit“.",
+    "Am Rechner: Der ganze Garten passt ins Bild, Fenster sind breiter, die Maus zeigt Namen. Tasten: Leertaste für Pause, Pfeile drehen, + und − zoomen, 1 bis 4 für die Stufen.",
+    "Beim Aufstellen liegt schon ein guter Platz als Vorschlag bereit.",
+    "Hat deine Figur etwas gebaut, steht es mit einem kleinen Bild im Tagebuch."
   ],
   "frueher": [
+    {
+      "version": "0.45.1",
+      "datum": "2026-12-23",
+      "neu": [
+        "„Figur anpassen“ zeigt die Figur wieder, auch wenn man es über das Menü öffnet.",
+        "Meldungen verschwinden nicht mehr hinter einem Fenster, das direkt aus einem anderen aufgeht."
+      ]
+    },
     {
       "version": "0.45",
       "datum": "2026-12-23",

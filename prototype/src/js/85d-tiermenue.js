@@ -6,7 +6,7 @@ OBJX.push({
   k: 'cat', mesh: () => CAT.m,
   def: () => {
     const c = catNow(), d = today(), dug = SIM && SIM.cat ? SIM.cat.find((e) => e.d === d) : null;
-    return { t: c.n + ' · ' + c.fell + ', ' + c.ch, i: c.t + (dug && CAT.dug === d ? ' Heute hat sie in Beet ' + dug.b + ' gescharrt.' : dug ? ' Sie hat ein Auge auf die frische Saat in Beet ' + dug.b + ' geworfen.' : ''),
+    return { t: c.n + ' · ' + c.fell + ', ' + c.ch, i: c.t + (dug && CAT.dug === d ? ' Heute hat sie in ' + beetQ(dug.b) + ' gescharrt.' : dug ? ' Sie hat ein Auge auf die frische Saat in ' + beetQ(dug.b) + ' geworfen.' : ''),
       a: [['cpet', 'Streicheln', true], ['ccall', 'Rufen', true], ['cshoo', 'Verscheuchen', true]] };
   },
   run: (a) => {
@@ -31,7 +31,7 @@ OBJX.push({
   k: 'dog', mesh: () => DOG.m,
   def: () => {
     const o = GARD.dog, d = today(), hole = SIM && SIM.dog ? SIM.dog.find((e) => e.d <= d && d - e.d < 10) : null, fresh = dogFresh(d), mk = SIM && SIM.mark ? SIM.mark.find((e) => d - e.d <= 1 && d >= e.d && !actsOf('water', e.b, st.year).some((w) => w.d >= e.d)) : null;
-    return { t: o.n, i: (hole ? 'Hat in Beet ' + hole.b + ' ein Loch gebuddelt. ' : '') + (fresh ? 'Im Rasen ist ein frischer Fleck: gleich nachgießen, dann wird er nicht gelb. ' : '') + (mk ? 'Hat in Beet ' + mk.b + ' eine Pflanze markiert: abspülen, sonst werden die Spitzen braun. ' : '') + (GARD.dogCorner ? 'Gräbt in seiner Buddelecke.' : 'Ohne Buddelecke gräbt er ab und zu im Beet.'),
+    return { t: o.n, i: (hole ? 'Hat in ' + beetQ(hole.b) + ' ein Loch gebuddelt. ' : '') + (fresh ? 'Im Rasen ist ein frischer Fleck: gleich nachgießen, dann wird er nicht gelb. ' : '') + (mk ? 'Hat in ' + beetQ(mk.b) + ' eine Pflanze markiert: abspülen, sonst werden die Spitzen braun. ' : '') + (GARD.dogCorner ? 'Gräbt in seiner Buddelecke.' : 'Ohne Buddelecke gräbt er ab und zu im Beet.'),
       a: [['dpet', 'Streicheln', true], ['dcall', 'Rufen', true], fresh ? ['drinse', 'Fleck nachgießen', true] : null, mk ? ['dwash', 'Pflanze abspülen', true] : null, !GARD.dogCorner ? ['dcorner', 'Buddelecke anlegen', true] : null].filter(Boolean) };
   },
   run: (a) => {
@@ -54,7 +54,7 @@ OBJX.push({
   k: 'pcat' + i, mesh: () => (PCAT[i] ? PCAT[i].m : null),
   def: () => {
     const p = ownCats()[i], d = today(), dug = SIM && SIM.cat ? SIM.cat.find((e) => e.own === i + 1 && e.d === d) : null; if (!p) return null;
-    return { t: p.n + ' · eigene Katze', i: p.n + ' wohnt hier, streift herum und sonnt sich. Nachbarskatzen kommen dadurch etwas seltener.' + (dug ? ' Heute hat sie in Beet ' + dug.b + ' gescharrt.' : ''), a: [['ppet', 'Streicheln', true], ['pcall', 'Rufen', true]] };
+    return { t: p.n + ' · eigene Katze', i: p.n + ' wohnt hier, streift herum und sonnt sich. Nachbarskatzen kommen dadurch etwas seltener.' + (dug ? ' Heute hat sie in ' + beetQ(dug.b) + ' gescharrt.' : ''), a: [['ppet', 'Streicheln', true], ['pcall', 'Rufen', true]] };
   },
   run: (a) => { objClose(); if (a === 'ppet') { petOwnCat(i); toast('Prrr.'); } if (a === 'pcall') { callOwnCat(i); toast(ownCats()[i].n + ' kommt angelaufen.'); } }
 }));

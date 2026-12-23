@@ -55,7 +55,7 @@ const tpBar = () => {
   if (treePlace.scare) { const cov = p ? scareCovers(p.x, p.z) : []; placeText(!p ? 'Vogelscheuche: Platz im Rasen antippen' : cov.length ? 'Schützt ' + cov.join(', ') : 'Im Kreis sind keine Erdbeeren oder Kirschen'); $('#placeGo').textContent = 'Hier aufstellen'; $('#placeGo').hidden = !p; return; }
   $('#placeGo').textContent = 'Hier pflanzen';
   const nm = OBST[treePlace.art].baum;
-  placeText(p ? (p.shade.length ? 'Schatten auf Beet ' + p.shade.join(', ') : 'Kein Schatten auf Beete') : nm + ': Platz antippen');
+  placeText(p ? (p.shade.length ? 'Schatten auf ' + beetQs(p.shade) : 'Kein Schatten auf Beete') : nm + ': Platz antippen');
   $('#placeGo').hidden = !p;
 };
 const treePlaceStart = (art, v, ul) => {

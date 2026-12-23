@@ -114,7 +114,7 @@ const updScare = () => {
   }
 };
 // was im Schutzkreis liegt: Beete mit Erdbeeren, Kirschbäume
-const scareCovers = (x, z) => BEDS.filter((b) => b.cells.some((c) => c.plan.some((p) => BIRDL[p.k])) && b.cells.some((c) => Math.hypot(c.x - x, c.z - z) <= SCARER)).map((b) => 'Beet ' + b.id)
+const scareCovers = (x, z) => BEDS.filter((b) => b.cells.some((c) => c.plan.some((p) => BIRDL[p.k])) && b.cells.some((c) => Math.hypot(c.x - x, c.z - z) <= SCARER)).map((b) => beetQ(b.id))
   .concat(GARD.trees.filter((t) => BIRDTREE[t.art] && Math.hypot(t.x - x, t.z - z) <= SCARER).map((t) => OBST[t.art].baum));
 const scareSpotAt = (x, z) => { buildGrid(); const q = gIdx(x, z); if (q < 0 || !GRID.free[q] || !inLawn(x, z, 0.3)) return null; if (nearShed(x, z, 0.4) || (amHaus() && !nurUnten(x, z, 0.1)) || GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < 0.6)) return null; return { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; };
 const scarePlaceStart = () => { if (st.lvl !== 'garden') goGarden(); treePlace = { scare: true, pick: null }; holdTime(); tpBuild(); tpBar(); };

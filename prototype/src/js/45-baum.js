@@ -291,7 +291,7 @@ const pruneSuggest = (t, d) => {
   G.forEach((g, i) => {
     if (!(i > 0 && i < 4 && g.L > 0.3)) return; const a = g.a * Math.PI / 180, az = g.az * Math.PI / 180, hx = g.L * Math.sin(a), tx = t.x + Math.sin(az) * hx, tz = t.z - Math.cos(az) * hx;
     const over = BEDS.find((b) => Math.abs(tx - b.x) < b.w / 2 + 0.1 && Math.abs(tz - b.z) < b.d / 2 + 0.1);
-    if (over) out.push(['ableit', i, grpName(g, i) + ' ragt über Beet ' + over.id + ' und nimmt ihm Licht']);
+    if (over) out.push(['ableit', i, grpName(g, i) + ' ragt über ' + beetQ(over) + ' und nimmt ihm Licht']);
     else if (hx > ul.R * 0.9) out.push(['ableit', i, grpName(g, i) + ' wird für die Unterlage zu lang']);
   });
   G.forEach((g, i) => { if (i > 0 && i < 4 && g.L > 0.2 && g.a < 45 && t.s.age < 8) out.push(['bind', i, grpName(g, i) + ' steht steil (' + Math.round(g.a) + '°): wächst stark und blüht wenig']); });

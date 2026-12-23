@@ -70,7 +70,7 @@ const momentsOf = (d) => {
   BEDS.forEach((b) => b.cells.forEach((c) => {
     const p = phaseOf(c, d); if (!p || seen.has(b.id + p.k)) return;
     const up = SOWN[p.k] ? EMERGE[p.k] || 8 : 10;
-    if (!isPerennial(p.k) && d - p.a === up) { seen.add(b.id + p.k); out.push('Beet ' + b.id + ': ' + nmK(p.k) + (SOWN[p.k] ? ' ist aufgelaufen.' : ' ist gut angewachsen.')); return; }
+    if (!isPerennial(p.k) && d - p.a === up) { seen.add(b.id + p.k); out.push(beetN(b) + ': ' + nmK(p.k) + (SOWN[p.k] ? ' ist aufgelaufen.' : ' ist gut angewachsen.')); return; }
     if (MOMBLOOM[p.k] && /Blüte/.test(stageText(c, d)) && !/Blüte/.test(stageText(c, d - 1))) { seen.add(b.id + p.k); out.push(MOMBLOOM[p.k]); }
   }));
   GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (r && Math.round(r.bloom) === d) out.push('Der ' + OBST[t.art].baum + ' blüht!'); });
@@ -98,7 +98,7 @@ const toolMark = () => toolsEl.querySelectorAll('button').forEach((b) => b.setAt
 const toolUse = (t, b) => {
   const d = today();
   if (!b) { toast(t === 'water' ? 'Zieh die Gießkanne auf ein Beet.' : 'Zieh den Kompost auf ein Beet.'); return false; }
-  if (hasAct(t, b.id, d)) { toast(t === 'water' ? 'Beet ' + b.id + ' ist heute schon gegossen.' : 'In Beet ' + b.id + ' liegt schon frischer Kompost.'); return false; }
+  if (hasAct(t, b.id, d)) { toast(t === 'water' ? beetQ(b.id) + ' ist heute schon gegossen.' : 'In ' + beetQ(b.id) + ' liegt schon frischer Kompost.'); return false; }
   if (t === 'comp' && heapLeft(d) < compNeed(b)) { say(sayV('comp_empty') || 'Der Komposthaufen ist leer. Im Herbst gibt es neuen.'); return false; }
   CMD.act(t, b.id); figDo(bedSpot(b), POSE[t], LINE[t], FX[t], t); return true;
 };

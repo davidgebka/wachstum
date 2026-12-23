@@ -17,6 +17,10 @@ const UIVARS = (() => {
     const H = hell ? [horizontFarbe()].concat(STYLE.ueberdruck.jahr.map((j) => mi(horizontFarbe(), j[1], j[2]))) : [mi(horizontFarbe(), '#14121a', 0.82)]; // Schrift direkt auf dem Hintergrund der Szene
     o['mute-s'] = lesbar(mi(o.ink, H[0], 0.25), H, 4.5); o['acc-s'] = lesbar(akz, H, 4.5);
     o.gold = gold; o['on-gold'] = kontrast(gold, ink) >= 4.5 ? ink : weiss; o.frame = hell ? mi(ink, '#000000', 0) : mi(panel, pap, 0.3);
+    // Rollen, die eine Region umlegen will (farben.ui.haupt, weg, eilt, wahl, fokus); ohne Angabe gelten die Rückfallwerte in shell.html
+    if (U.haupt) { const h = f(U.haupt, 'R'); o.haupt = lesbar(h, [weiss], 4.5); o['haupt-text'] = lesbar(h, A, 4.5); }
+    ['weg', 'eilt', 'fokus'].forEach((r) => { if (U[r]) o[r] = lesbar(f(U[r], 'R'), A, r === 'fokus' ? 3 : 4.5); });
+    if (U.wahl) { o.wahl = lesbar(f(U.wahl, 'K'), A, 4.5); o['on-wahl'] = kontrast(o.wahl, pap) >= 4.5 ? pap : ink; }
     return o;
   };
   const H = seite(true), D = seite(false), el = document.documentElement;

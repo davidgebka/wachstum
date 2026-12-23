@@ -84,10 +84,9 @@ test('Nach den Samentüten läuft die Zeit weiter; eine eigene Pause bleibt', as
   await page.click('[data-act=czPick]');
   await page.waitForTimeout(100);
   expect(await speed(page)).toBe(0);
-  await expect(page.locator('#pausePill')).toBeVisible();
-  await page.click('#pausePill');
+  await expect(page.locator('.tempo [data-s="0"]:visible')).toHaveAttribute('aria-pressed', 'true');
+  await page.click('.tempo [data-s="0.05"]:visible');
   expect(await speed(page)).toBe(0.05);
-  await expect(page.locator('#pausePill')).toBeHidden();
   expect(errors).toEqual([]);
 });
 
@@ -152,7 +151,8 @@ test('Baum pflanzen: Obstart wählen, freie Plätze sehen, Platz antippen, Schat
   await page.click('#dlg [data-art=kirsche]');
   await page.click('#treeGo');
   await expect(page.locator('#placeBar')).toBeVisible();
-  await expect(page.locator('#placeGo')).toBeHidden();
+  // ein Platz ohne Schatten auf Beete ist schon vorgeschlagen
+  await expect(page.locator('#placeGo')).toBeVisible(); await expect(page.locator('#placeT')).toContainText('Kein Schatten');
   const spots = await page.evaluate(() => window.__api.treeSpots());
   expect(spots.length).toBeGreaterThan(3);
   // die Zeit steht, solange man den Platz sucht

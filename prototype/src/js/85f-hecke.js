@@ -89,7 +89,7 @@ const hedgeShadeEst = (side, kind) => {
 };
 const hedgeSideTxt = (s, kind) => {
   const e = hedgeShadeEst(s, kind), when = s === 'W' ? 'abends' : s === 'O' ? 'morgens' : s === 'N' ? 'früh und spät, wenn die Sonne im Norden steht,' : 'den ganzen Tag über';
-  return e.n ? 'Bei ' + m1(HEDGE[kind].cut) + ' m Höhe verlieren ' + e.n + ' Felder (Beet ' + e.beds.join(', ') + ') im Juni ' + when + ' eine Stunde Sonne oder mehr.' : s === 'N' ? 'Ihr Schatten fällt nach Norden aus dem Garten: Die Beete bleiben in der Sonne.' : 'Die Beete bleiben in der Sonne, sie stehen weit genug weg.';
+  return e.n ? 'Bei ' + m1(HEDGE[kind].cut) + ' m Höhe verlieren ' + e.n + ' Felder (' + beetQs(e.beds) + ') im Juni ' + when + ' eine Stunde Sonne oder mehr.' : s === 'N' ? 'Ihr Schatten fällt nach Norden aus dem Garten: Die Beete bleiben in der Sonne.' : 'Die Beete bleiben in der Sonne, sie stehen weit genug weg.';
 };
 const hedgeDialog = (side0) => {
   const free = ['N', 'W', 'O', 'S'].filter((s) => !hedgeOf(s));

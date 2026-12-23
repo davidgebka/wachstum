@@ -32,7 +32,6 @@ Vor einem neuen Test: Prüft schon einer dasselbe Gebiet? Dann dort ergänzen.
 
 - `vergleich-sued.json`: Vergleichsstand Süddeutschland. Er bleibt gleich. Neu schreiben (`VERGLEICH_NEU=1`) nur bei einer beabsichtigten Datenänderung, deren Wirkung im Commit einzeln nachgewiesen ist.
 - `klima-mittel.json`: Monatsmittel, an denen das Klima gemessen wird. `testgarten.json`: der feste Garten der Tests. `garten-v36.json`: alter Spielstand.
-- `ui-audit.py`: sucht zu kleine und verdeckte Knöpfe, läuft nicht in der Reihe (für Etappe U).
 
 ## Hinweise
 

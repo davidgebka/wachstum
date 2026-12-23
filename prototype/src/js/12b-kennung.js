@@ -20,7 +20,6 @@ const KENN = {
   wuenschen: { n: 'Wünschen', el: ['[data-act=czWish]', '[data-act=czWishGo]'], ziel: ['[data-act=czWish]'] },
   jahr: { n: 'Jahr abschließen', el: ['[data-act=czYear]'], ziel: ['[data-act=czYear]'] },
   werkzeug: { n: 'Werkzeuge', el: ['#czTools button'], ziel: ['#czTools button'] },
-  mehr: { n: 'Mehr im Garten', el: ['[data-act=czMehr]'], ziel: ['[data-act=czMehr]'] },
   // übrige Aufgabenkarten (Schnecken, Blätter, Vlies, Netz, Futterhaus, Rasen …) und Karten ohne eigene Handlung
   pflege: { n: 'Pflege', el: ['.czGo[data-a=slug]', '.czGo[data-a=leaf]', '.czGo[data-a=spray]', '.czGo[data-a=fleece]', '.czGo[data-a=tie]', '.czGo[data-a=poop]', '.czGo[data-a=cover]', '.czGo[data-a=empty]', '.czGo[data-a=mend]', '.czGo[data-a=pile]', '.czGo[data-a=nest]', '.czGo[data-a=feed]', '.czGo[data-a=feeder]', '.czGo[data-a=""]', '[data-act=czMow]'], ziel: ['.czGo[data-a=slug]'] },
   wasser: { n: 'Wasserhahn und Sprenkler', el: ['[data-o=shedKit]', '[data-o=shedUps]', '[data-act=shedKit]'], ziel: ['[data-o=shedKit]'] }

@@ -69,7 +69,7 @@ const VORH = {
       if (d > 70 && d < 310) return null;
       const o = BEDS.filter((b) => beetLeer(b.id, d) && !b.rank && !b.roof).map((b) => ({ b, s: vorhSonne(b.x, b.z, b.hh + 0.1) })).filter((q) => q.s < 0.5).sort((a, b) => a.s - b.s)[0]; if (!o) return null;
       packGarden(); const p = vorhBeste(vorhListe(vorhBeetFrei(o.b.spec)), (c) => vorhSonne(c.x, c.z, 0.3) - 0.03 * Math.hypot(c.x - o.b.x, c.z - o.b.z));
-      return p && vorhSonne(p.x, p.z, 0.3) > o.s + 0.25 ? { x: p.x, z: p.z, id: o.b.id, g: (o.b.title || 'Beet ' + o.b.id) + ' liegt im Schatten und ist gerade leer.' } : null;
+      return p && vorhSonne(p.x, p.z, 0.3) > o.s + 0.25 ? { x: p.x, z: p.z, id: o.b.id, g: beetN(o.b) + ' liegt im Schatten und ist gerade leer.' } : null;
     },
     ok: (v) => { const s = vorhSpec(v.id); return !!s && beetLeer(v.id, today()) && !!vorhBeetFrei(s)(v.x, v.z); },
     tu: (v) => { const s = vorhSpec(v.id), r = { ox: s.x, oz: s.z }; beetSetz(v.id, v.x, v.z); return r; },
@@ -139,7 +139,7 @@ const vorhFertig = () => {
   const V = vorhV(), v = V.now, D = VORH[v.k]; V.now = null; vorhPause(VORHRUHE); buildGrid();
   if (!D.ok(v)) { vorhPause(3); vorhZeig(); save(); return false; } // inzwischen steht dort etwas anderes
   const e = Object.assign({ k: v.k, x: v.x, z: v.z, id: v.id, y: st.year, d: today() }, D.tu(v) || {}); if (e.id == null) delete e.id; if (st.watch) e.u = 1;
-  const W = vorhV(); W.log.push(e); W.log = W.log.slice(-VORHLOG); JOUR.push({ t: 'work', y: e.y, d: e.d, b: null, txt: (chrNow().name + ': ' + vorhN(e) + '. ' + (v.g || '')).slice(0, 140) });
+  const W = vorhV(); W.log.push(e); W.log = W.log.slice(-VORHLOG); jourBau(chrNow().name + ': ' + vorhN(e) + '. ' + (v.g || ''), e);
   vorhZeig(); save(); return true;
 };
 CMD.vorhHalt = () => { const V = vorhV(); if (!V.now) return; V.nein[V.now.k] = st.year; V.now = null; vorhPause(VORHRUHE); vorhZeig(); save(); };

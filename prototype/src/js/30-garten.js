@@ -76,6 +76,13 @@ const BEDS = [], cells = [];
 let AREA = 0, planVer = 0;
 const nmK = (k) => (k.slice(0, 2) === 'n:' ? (NWARE[k.slice(2)] || { n: k }).n : k.slice(0, 2) === 'h:' ? (haltDef(k.slice(2)) || { n: k }).n : CROP[k] ? CROP[k].n.split(' ‚')[0] : NM2[k] || k);
 // geladene oder importierte Daten prüfen: nur erwartete Formen, Namen ohne Markup
+// Ein Beet heißt überall so wie auf seinem Schild. beetN: der Name allein (bei Namen in anderer Sprache die deutsche Bedeutung aus dem Paket, sie steht klein mit auf dem Schild),
+// beetQ: im Satz, Beet „Gemüsebeet“; die Nummer nur noch, wenn ein Name fehlt oder doppelt ist
+const beetDe = (t) => (REG.beetDe || {})[t] || '';
+const beetVon = (b) => (b && b.id ? b : BEDS.find((q) => q.id === b)) || { id: b };
+const beetN = (x) => { const b = beetVon(x), t = String(b.title || '').replace(/[<>"]/g, ''); return !t ? 'Beet ' + b.id : (beetDe(b.title) || t) + (BEDS.some((q) => q !== b && q.title === b.title) ? ' ' + b.id : ''); };
+const beetQ = (x) => { const b = beetVon(x); return b.title ? 'Beet „' + beetN(b) + '“' : 'Beet ' + b.id; };
+const beetQs = (L) => L.map((x) => beetQ(x)).map((s, i) => (i ? s.replace(/^Beet (?=„)/, '') : s)).join(', ');
 const cleanTxt = (v, n) => String(v == null ? '' : v).replace(/[<>"'`]/g, '').slice(0, n);
 const fin = (v, a, b, def) => (Number.isFinite(+v) ? Math.max(a, Math.min(b, +v)) : def);
 const sanGard = () => {
@@ -134,7 +141,7 @@ const buildModel = () => {
   GARD.beds.forEach((s, n) => {
     const sp = SOIL[s.type] || SOIL.boden;
     const nx = s.nx || s.rows[0].length, nz = s.nz || s.rows.length;
-    const b = { id: s.id, title: s.name, name: 'Beet ' + s.id + ' · ' + s.name, x: s.x, z: s.z, h: s.h != null ? s.h : sp.h, y0: 0, hh: 0, type: s.type, wc: s.wc || sp.wc, n0: s.n0 || sp.n0, minr: s.minr || sp.minr, roof: !!s.roof, collar: !!s.collar, twigs: !!s.twigs, net: !!s.net, schutz: !!s.schutz, rank: s.rank || null, n, nx, nz, w: nx * CELL, d: nz * CELL, cells: [], spec: s };
+    const b = { id: s.id, title: s.name, name: s.name || 'Beet ' + s.id, x: s.x, z: s.z, h: s.h != null ? s.h : sp.h, y0: 0, hh: 0, type: s.type, wc: s.wc || sp.wc, n0: s.n0 || sp.n0, minr: s.minr || sp.minr, roof: !!s.roof, collar: !!s.collar, twigs: !!s.twigs, net: !!s.net, schutz: !!s.schutz, rank: s.rank || null, n, nx, nz, w: nx * CELL, d: nz * CELL, cells: [], spec: s };
     b.y0 = terraceY(b.x, b.z); b.hh = b.h; b.h += b.y0; // y0: Boden unter dem Beet, hh: Höhe des Beetes, h: Oberkante der Erde in der Welt
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
       const q = j * nx + i, sv = s.cells && s.cells[q];

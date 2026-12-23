@@ -88,7 +88,7 @@ test('R2-1.1/1.2/4.6 Editor zeigt Gesichter und zweite Schicht, jedes Stück sie
   await page.click('#dlg [data-x=close]');
   await page.evaluate(() => window.__api.open('power'));
   await page.click('[data-pw=ort]');
-  await expect(page.locator('#placeT')).toHaveText('Lichterkette: ersten Punkt antippen');
+  await expect(page.locator('#placeT')).toHaveText(/ bis .*, \d,\d m$/); await expect(page.locator('#placeGo')).toBeVisible(); // ein passendes Paar ist vorgeschlagen, ein Tipp beginnt neu
   const tipp = async (id) => { const wo = () => page.evaluate((i) => { const a = window.__api.tx((o) => o.ankerListe().find((x) => x.id === i)); return window.__api.xyOf(a.p.x, a.p.z, a.p.y); }, id); let v = await wo(); await expect.poll(async () => { const n = await wo(), d = Math.hypot(n.x - v.x, n.y - v.y); v = n; return d; }, { intervals: [250] }).toBeLessThan(0.5); await page.mouse.click(v.x, v.y); };
   await tipp('pfosten:0'); await expect(page.locator('#placeT')).toHaveText('Zweiten Punkt antippen'); await expect(page.locator('#placeGo')).toBeHidden();
   await tipp('pfosten:1'); await expect(page.locator('#placeT')).toHaveText(/^Pfosten bis Pfosten, \d,\d m$/);

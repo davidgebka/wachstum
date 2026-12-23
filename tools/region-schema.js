@@ -39,7 +39,7 @@ const GESTEN = ['look', 'scrape', 'stretch', 'phone', 'buch', 'notiz', 'werkzeug
 const TOPF = Object.keys(vm.runInNewContext(read('00-farbtopf.js') + '\nTOPF'));
 const topf = eins(...TOPF);
 const farben = (v) => {
-  const e = obj({ liste: eindeutig(liste(topf, 8)), 'rollen?': werte(topf), horizont: topf, ui: obj({ ton: topf, akzent: topf, gut: topf, gold: topf, wasser: topf }),
+  const e = obj({ liste: eindeutig(liste(topf, 8)), 'rollen?': werte(topf), horizont: topf, ui: obj({ ton: topf, akzent: topf, gut: topf, gold: topf, wasser: topf, 'haupt?': topf, 'weg?': topf, 'eilt?': topf, 'wahl?': topf, 'fokus?': topf }),
     abstrakt: obj({ farben: eindeutig(liste(topf, 4)), rasen: topf, horizont: topf, 'rollen?': werte(topf) }), kleid: obj({ top: eindeutig(liste(topf, 6)), pantsC: eindeutig(liste(topf, 6)), boots: eindeutig(liste(topf, 6)) }) })(v);
   if (e) return e; if (v.liste.length > 12) return 'liste: höchstens 12 Farben';
   const fremd = [v.horizont, ...Object.values(v.rollen || {}), ...Object.values(v.ui), ...v.abstrakt.farben, ...Object.values(v.kleid).flat()].find((n) => !v.liste.includes(n)); if (fremd) return `${fremd} steht nicht in liste`;
@@ -119,7 +119,8 @@ const SCHEMA = {
   moodLine: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: werte(P.text), t: 'Zustand eines Beets als Satzende' },
   treeMoodLine: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: werte(P.text), t: 'Zustand eines Baums als Satzende' },
   treeSay: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: werte(P.text), t: 'Baum als Satzanfang, je Art aus `trees`' },
-  bedSay: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: (v) => (/\{x\}/.test(v) ? '' : '{x} für die Beetnummer fehlt'), t: 'Beet als Satzanfang' },
+  bedSay: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: (v) => (/\{x\}/.test(v) ? '' : '{x} für den Beetnamen fehlt'), t: 'Beet als Satzanfang' },
+  beetDe: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: werte(P.text), t: 'Deutsche Bedeutung der Beetnamen aus `g0`: steht klein auf dem Schild und in den deutschen Aufgaben' },
   listSep: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: (v) => (typeof v === 'string' ? '' : 'Text erwartet'), t: 'Wort für „und“ in Aufzählungen' },
   bloomMsg: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: werte(P.text), t: 'Meldungen zur ersten Blüte' },
   haltbar: { g: 'Sprache und Ziele', pf: 'frei', f: obj({ ort: eins('sonne', 'dach'), n: P.text, t: P.text, sachen: liste(obj({ id: P.text, n: P.text, t: P.text, k: P.text, kg: zahl(0.01, 10), tage: zahl(1, 60), von: TAG, bis: TAG, 'kalt?': zahl(0, 1), c: topf, form: eins('scheibe', 'bund', 'kugel', 'streifen'), say: P.text }), 1) }), t: 'Ernte trocknen (`28f-haltbar.js`): `ort` offen in der Sonne oder unter dem Dach, `sachen` mit Kultur, Menge, Trockentagen und Jahreszeit. Fehlt das Feld, gibt es keine Verarbeitung. In Rezepten heißt Getrocknetes `h:id`' },
