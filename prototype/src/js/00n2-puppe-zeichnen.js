@@ -816,7 +816,6 @@ const NATIV_PUP = (() => {
         g.fillStyle = topL; g.strokeStyle = topD; g.lineWidth = 1.0; rrect(g, cx + 1, by - 18, 11, 10, 2); g.fill(); g.stroke();
       }
       else if (c.top === 'winter') { g.fillStyle = P.cheek; rrect(g, cx - 16, ty - 3, 34, 13, 6); g.fill(); g.fillStyle = dk(P.cheek, 0.14); rrect(g, cx + 5, ty + 7, 9, 26, 3); g.fill(); }
-      if (c.neckScarf && c.top !== 'winter') { g.fillStyle = c.neckScarf; rrect(g, cx - 15, ty - 2, 30, 9.5, 4.5); g.fill(); }
       g.restore();
       if (c.bottom === 'latz' && c.top !== 'regen' && c.top !== 'winter') {
         g.fillStyle = c.bottomCol; rrect(g, cx - 7, by - 28, 23, 30, 4.5); g.fill();
@@ -828,6 +827,7 @@ const NATIV_PUP = (() => {
       // Sanfter kurzer Hals
       g.fillStyle = c.skin;
       g.beginPath(); g.moveTo(cx - 6, hy + 16); g.lineTo(cx + 6, hy + 16); g.quadraticCurveTo(cx + 7, ty + 2, cx + 9, ty + 3); g.quadraticCurveTo(cx, ty + 8, cx - 8, ty + 3); g.quadraticCurveTo(cx - 7, ty + 2, cx - 6, hy + 16); g.closePath(); g.fill();
+      if (c.neckScarf && c.top !== 'winter') { g.fillStyle = c.neckScarf; rrect(g, cx - 15, ty - 2, 30, 9.5, 4.5); g.fill(); }
     } else {
       // Vorn / 3/4 / Hinten: Arme
       const coatPad = (c.top === 'regen' || c.top === 'winter') ? 3.5 : 0;
@@ -973,10 +973,6 @@ const NATIV_PUP = (() => {
         g.fillStyle = P.cheek; rrect(g, cx - 21, ty - 3, 42, 14, 6.5); g.fill();
         g.fillStyle = dk(P.cheek, 0.14); rrect(g, cx + (isBack ? -10 : 5), ty + 8, 11, 28, 3); g.fill();
       }
-      if (c.neckScarf && c.top !== 'winter') {
-        g.fillStyle = c.neckScarf; rrect(g, cx - 18, ty - 2, 36, 9.5, 4.5); g.fill();
-        if (!isBack) { g.beginPath(); g.moveTo(cx - 3, ty + 6); g.lineTo(cx + 6, ty + 18); g.lineTo(cx - 7, ty + 15); g.closePath(); g.fill(); }
-      }
       g.restore();
 
       // Sauber sitzende Kurzärmel (schneiden nicht über den Körper; Muster folgt dem Armwinkel)
@@ -1019,6 +1015,10 @@ const NATIV_PUP = (() => {
       g.quadraticCurveTo(nxNeck + 7, ty + 1, nxNeck + 11.5, ty + 1.5);
       g.quadraticCurveTo(nxNeck, ty + 9.2, nxNeck - 11.5, ty + 1.5);
       g.quadraticCurveTo(nxNeck - 7, ty + 1, nxNeck - 6.5, hy + 16); g.closePath(); g.fill();
+      if (c.neckScarf && c.top !== 'winter') {
+        g.fillStyle = c.neckScarf; rrect(g, cx - 18, ty - 2, 36, 9.5, 4.5); g.fill();
+        if (!isBack) { g.beginPath(); g.moveTo(cx - 3, ty + 6); g.lineTo(cx + 6, ty + 18); g.lineTo(cx - 7, ty + 15); g.closePath(); g.fill(); }
+      }
     }
 
     if (isBack) drawGriff(g, c, cx, ty);

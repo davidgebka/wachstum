@@ -3318,7 +3318,6 @@ const NATIV_PUP = (() => {
         g.fillStyle = topL; g.strokeStyle = topD; g.lineWidth = 1.0; rrect(g, cx + 1, by - 18, 11, 10, 2); g.fill(); g.stroke();
       }
       else if (c.top === 'winter') { g.fillStyle = P.cheek; rrect(g, cx - 16, ty - 3, 34, 13, 6); g.fill(); g.fillStyle = dk(P.cheek, 0.14); rrect(g, cx + 5, ty + 7, 9, 26, 3); g.fill(); }
-      if (c.neckScarf && c.top !== 'winter') { g.fillStyle = c.neckScarf; rrect(g, cx - 15, ty - 2, 30, 9.5, 4.5); g.fill(); }
       g.restore();
       if (c.bottom === 'latz' && c.top !== 'regen' && c.top !== 'winter') {
         g.fillStyle = c.bottomCol; rrect(g, cx - 7, by - 28, 23, 30, 4.5); g.fill();
@@ -3330,6 +3329,7 @@ const NATIV_PUP = (() => {
       // Sanfter kurzer Hals
       g.fillStyle = c.skin;
       g.beginPath(); g.moveTo(cx - 6, hy + 16); g.lineTo(cx + 6, hy + 16); g.quadraticCurveTo(cx + 7, ty + 2, cx + 9, ty + 3); g.quadraticCurveTo(cx, ty + 8, cx - 8, ty + 3); g.quadraticCurveTo(cx - 7, ty + 2, cx - 6, hy + 16); g.closePath(); g.fill();
+      if (c.neckScarf && c.top !== 'winter') { g.fillStyle = c.neckScarf; rrect(g, cx - 15, ty - 2, 30, 9.5, 4.5); g.fill(); }
     } else {
       // Vorn / 3/4 / Hinten: Arme
       const coatPad = (c.top === 'regen' || c.top === 'winter') ? 3.5 : 0;
@@ -3475,10 +3475,6 @@ const NATIV_PUP = (() => {
         g.fillStyle = P.cheek; rrect(g, cx - 21, ty - 3, 42, 14, 6.5); g.fill();
         g.fillStyle = dk(P.cheek, 0.14); rrect(g, cx + (isBack ? -10 : 5), ty + 8, 11, 28, 3); g.fill();
       }
-      if (c.neckScarf && c.top !== 'winter') {
-        g.fillStyle = c.neckScarf; rrect(g, cx - 18, ty - 2, 36, 9.5, 4.5); g.fill();
-        if (!isBack) { g.beginPath(); g.moveTo(cx - 3, ty + 6); g.lineTo(cx + 6, ty + 18); g.lineTo(cx - 7, ty + 15); g.closePath(); g.fill(); }
-      }
       g.restore();
 
       // Sauber sitzende Kurzärmel (schneiden nicht über den Körper; Muster folgt dem Armwinkel)
@@ -3521,6 +3517,10 @@ const NATIV_PUP = (() => {
       g.quadraticCurveTo(nxNeck + 7, ty + 1, nxNeck + 11.5, ty + 1.5);
       g.quadraticCurveTo(nxNeck, ty + 9.2, nxNeck - 11.5, ty + 1.5);
       g.quadraticCurveTo(nxNeck - 7, ty + 1, nxNeck - 6.5, hy + 16); g.closePath(); g.fill();
+      if (c.neckScarf && c.top !== 'winter') {
+        g.fillStyle = c.neckScarf; rrect(g, cx - 18, ty - 2, 36, 9.5, 4.5); g.fill();
+        if (!isBack) { g.beginPath(); g.moveTo(cx - 3, ty + 6); g.lineTo(cx + 6, ty + 18); g.lineTo(cx - 7, ty + 15); g.closePath(); g.fill(); }
+      }
     }
 
     if (isBack) drawGriff(g, c, cx, ty);
@@ -7148,6 +7148,8 @@ const wurf = (S, zahl) => {
     if (o.y > 0) { if (h) o.x = r2(o.x + (W0 - W) / 2); else o.z = r2(o.z + (D0 - D) / 2); return true; }
     const p = such([xa + 1, xe - 1, (lig ? kante + 0.8 : n + 0.8), s - 0.8], 0.95, 0.6, 0.35, (x, z) => Math.abs(z - wegz)); if (!p) return false; o.x = p[0]; o.z = p[1]; fest.push(box(p[0], p[1], 0.85, 0.45)); return true;
   });
+  // Ein Fleck für das erste Gehege bleibt frei (Etappe N), sonst neu würfeln
+  if (!such([xa + 1.2, xe - 1.2, (lig ? kante + 0.2 : n) + 1.1, s - 1.1], 1.15, 1.05, 0.12)) return null;
   return Object.assign(g, { mass: MASS });
 };
 // Neuer Garten für einen neuen Start; mit festem Testgarten oder ohne Regeln der feste Startgarten

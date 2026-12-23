@@ -110,6 +110,15 @@ test('Neu laden und Jahreswechsel: jede Art in jeder Region kommt gut ins nächs
     }
   }
 });
+test('Gewürfelte Startgärten lassen Platz für das erste Gehege', async () => {
+  for (const [region, arten] of [['sued', ['schaf']], ['lig', ['huhn', 'ziege']], ['jp', ['huhn', 'ente']]]) {
+    const p = rechner({ region }); await p.evaluate(() => { window.__api.save(); });
+    for (const z of [37, 777, 1147]) {
+      const g = JSON.parse(await p.evaluate((z) => window.__api.tx((o) => JSON.stringify(o.wuerfeln(z))), z)), q = p.neuLaden((s) => { const G = s.beds ? s : Object.values(s).find((x) => x && x.beds && x.lawn); Object.assign(G, g, { nutz: [] }); });
+      const r = await q.evaluate((A) => window.__api.tx((o) => [o.GARD.lawn.w, o.GARD.beds[0].x, A.filter((k) => !o.nutzFindet(k))]), arten); expect(r, region + ' ' + z).toEqual([g.lawn.w, g.beds[0].x, []]);
+    }
+  }
+});
 // Jeder Knopf jeder Art einmal gedrückt, dazu Aufgaben, Menü und Fenster
 for (const [region, arten] of [['sued', ['biene', 'ente', 'schaf']], ['lig', ['ziege', 'biene']], ['jp', ['seide', 'ente']]]) test('Knöpfe und Aufgaben ohne Fehler: ' + region, async ({ page }) => {
   const err = await open(page, { startgarten: true, before: async (q) => { if (region !== 'sued') await q.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); }, region); } });

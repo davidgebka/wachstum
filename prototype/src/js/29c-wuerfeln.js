@@ -52,6 +52,8 @@ const wurf = (S, zahl) => {
     if (o.y > 0) { if (h) o.x = r2(o.x + (W0 - W) / 2); else o.z = r2(o.z + (D0 - D) / 2); return true; }
     const p = such([xa + 1, xe - 1, (lig ? kante + 0.8 : n + 0.8), s - 0.8], 0.95, 0.6, 0.35, (x, z) => Math.abs(z - wegz)); if (!p) return false; o.x = p[0]; o.z = p[1]; fest.push(box(p[0], p[1], 0.85, 0.45)); return true;
   });
+  // Ein Fleck für das erste Gehege bleibt frei (Etappe N), sonst neu würfeln
+  if (!such([xa + 1.2, xe - 1.2, (lig ? kante + 0.2 : n) + 1.1, s - 1.1], 1.15, 1.05, 0.12)) return null;
   return Object.assign(g, { mass: MASS });
 };
 // Neuer Garten für einen neuen Start; mit festem Testgarten oder ohne Regeln der feste Startgarten
