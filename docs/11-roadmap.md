@@ -16,7 +16,7 @@
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
 | **10 ff.** | Kenia; in Klammern Kerala, Xochimilco, Aotearoa | später |
 
-**Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), vorgeschlagen am 23.12. auf Davids Wunsch, wartet auf sein Go. Danach entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
+**Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben. Y1, Y6, Y3 und Y4 laufen neben Etappe X, Y5 und Y2 danach ([Regeln](#zwei-agenten-zugleich)). Danach entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
 
 ## Etappe U – UI-Prüfung und Verbesserungen ✅
 Fertig mit `v0.46`: 33 Befunde in sechs Paketen (nichts verdeckt etwas, Planen am Handy, Rechner mit Maus und Tasten, gleiche Formen, ein Name je Beet, kleine Korrekturen), dazu I6 (Einstieg je Region) und I7 (Bild im Tagebuch). Es gilt [docs/stil/oberflaeche.md](stil/oberflaeche.md): Regeln nennen Aufgaben statt Farben, jede Region ordnet ihnen ihre Palette zu, `tests/check-regions.js` prüft das.
@@ -66,7 +66,7 @@ Grundlage ist ein Versuch vom 23.12.: vier ausgedachte Regionen (Tropen, Südhal
 | **Y5** | **Nichts ist selbstverständlich:** Rasen, Bäume, Hütte, Kompost, Speicher, Katzen, Strom und Hahn dürfen fehlen. Das Paket nennt dann den Grund, Handgriffe, Ziele und Tutorial richten sich danach | Ohne Nachbarskatzen, Kompost oder Regenspeicher stürzt das Spiel beim Start ab; das Schema verlangt Bäume, Hecken und Haustiere | mittel |
 | **Y6** | **Kataloge ohne Grenze:** Kulturen bekommen Schlüssel aus einem größeren Vorrat; eine neue Pflanze, Hecke oder Rasse steht an einer Stelle, Listen zum Prüfen gespeicherter Gärten lesen den Katalog | Jede Kultur ist ein Buchstabe, 46 von 52 sind vergeben. Eine Region bringt fünf bis sechs neue mit, Ziel sind etwa 100 Pflanzen (I14) | mittel |
 
-**Reihenfolge:** Y1, dann Y6, Y3, Y4, Y5, zuletzt Y2, weil nur Y2 Zahlen ändert. Jedes Paket wird einzeln veröffentlicht.
+**Reihenfolge:** Y1, dann Y6, Y3, Y4, Y5, zuletzt Y2, weil nur Y2 Zahlen ändert. Y5 und Y2 warten auf das Ende von Etappe X, weil beide dieselben Stellen umbauen (Ziele, Aufgaben, Tutorial, Jahreslauf). Jedes Paket wird einzeln veröffentlicht.
 
 **Regeln:** Bis auf Y2 bleiben Bild und Rechnung der drei Regionen gleich, geprüft mit Vergleichsbildern und gespeicherten Gärten. `tests/vergleich-sued.json` bleibt in der ganzen Etappe unverändert. Ändert Y2 etwas in Ligurien oder Japan, steht die Wirkung im Commit.
 
@@ -160,3 +160,13 @@ Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustie
 - Zwei Testläufe zugleich nur mit eigenem Port (`PW_PORT`) und eigener Arbeitskopie.
 - Texte, Tiernamen und Dekor kommen aus dem Regionspaket, Farben aus dem Farbtopf.
 - Dokumente bleiben wenige: Roadmap, `modell.md`, `stil/`, `regionen/`. Aufträge und Entwürfe gehören nicht dauerhaft ins Projekt.
+
+### Zwei Agenten zugleich
+Gilt, solange Etappe X und Etappe Y nebeneinander laufen.
+
+- **Eigener Zweig:** Jeder arbeitet nur auf seinem. Den Zweig des anderen liest man, ändert ihn aber nicht.
+- **Zuständig:** X hat Tutorial, Aufgaben, Ziele, Rundgang, Jahreswechsel, Leisten und Fenster (`78-`, `83-`, `85-spass`, `85j-`, `85z-`, `88-`, `90-`, `95-`, `shell.html`). Y hat Pakete, Kataloge, Gelände, Bauten, Möbel, Kleidung, Klima und die Werkzeuge. Muss man in das Gebiet des anderen, dann so klein wie möglich und im Commit genannt.
+- **Vor dem Veröffentlichen:** `claude/vigilant-curie-2dicyl` holen und in den eigenen Zweig übernehmen (Merge, kein Rebase, kein Force-Push), neu bauen, alle Prüfungen und die volle Testreihe laufen lassen, dann erst nach Curie. Ist Curie inzwischen weiter, von vorn.
+- **Gebaute Dateien** (`prototype/index.html`, `artifact.html`, `sw.js`, `tools/region-db.json`, `tools/region-inspector.html`) nie von Hand zusammenführen: eine Fassung nehmen und neu erzeugen.
+- **Versionsnummer:** Wer als Zweiter veröffentlicht, nimmt die nächste freie. In `info.json` bleiben beide Einträge.
+- **Neue Tests je Region** laufen über `REGIONEN` aus `tests/pruefregionen.js` (kommt mit Y1), nicht über eine feste Liste. Neuer Code fragt nie nach dem Namen einer Region, sondern nach einem Feld im Paket.
