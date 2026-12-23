@@ -54,7 +54,7 @@ Der **Steckbrief** steht als erster Abschnitt im Dossier. Er enthält: Idee in z
 | **Eigene Mechanik** | Was ist die Hauptsache, wie viel Mühe macht sie, was passiert bei Fehlern, was kommt als Zweites dazu? |
 | **Ort und Grundriss** | Standort, zwei oder drei Skizzen: Haus, Wasser, Gelände, Beete, Blickrichtung, wohin der Garten wächst |
 | **Bauten** | Form von Haus und Hütte, Einfassung, Speicher, Kompost, Sitzplatz; was ist zu groß, zu dunkel, zu sehr Postkarte? |
-| **Was fehlt hier** | Rasen, Strom, Wasserhahn, Schuppen, Obstbäume, Nutztiere, und was tritt an ihre Stelle? |
+| **Was fehlt hier** | Rasen, Strom, Wasserhahn, Hütte, Speicher, Kompost, Bäume, Hecken, Katzen, Haustiere, Nutztiere: Alles darf fehlen. Warum (ein Satz für `grund`), und was tritt an seine Stelle? |
 | **Pflanzen** | Lieblingspflanzen, die nicht fehlen dürfen; Auswahl, wenn mehr passt, als Platz ist |
 | **Tiere** | Welches Haustier wartet beim ersten Besuch, welche Gäste und Störenfriede, welche Nutztiere? |
 | **Figur und Pause** | Kleidung zur Auswahl, Essen und Trinken, typische Handbewegungen |

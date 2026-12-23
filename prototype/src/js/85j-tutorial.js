@@ -33,7 +33,7 @@ const TUTS = {
 };
 // Zwei Wege: Im bepflanzten Garten wird bald geerntet. Wer selbst anlegt, sät erst weiter; die erste Ernte erklärt später eine Karte (85z-einmal.js).
 const TUTWEG = { take: ['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost', 'wuenschen', 'schluss'], fresh: ['saeen', 'wetter', 'giessen', 'saat2', 'rast', 'kompost', 'wuenschen', 'schluss'] };
-const tutWeg = (v) => TUTWEG[v === 'fresh' ? 'fresh' : 'take'].map((id) => TUTS[id]);
+const tutWeg = (v) => TUTWEG[v === 'fresh' ? 'fresh' : 'take'].filter((id) => (id !== 'kompost' || GIBT.kompost) && (id !== 'giessen' || GIBT.wasser)).map((id) => TUTS[id]);
 const tutS = () => (st.tut == null ? null : tutWeg(st.tut.v)[st.tut.i]);
 // Stand bei Schritt i: alle Kennungen bis dahin sind frei
 const tutAt = (i, v) => Object.assign({ i, fr: [...new Set(tutWeg(v).slice(0, i + 1).flatMap((s) => [s.k].concat(s.auch || [])))] }, v === 'fresh' ? { v } : {});

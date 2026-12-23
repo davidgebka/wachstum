@@ -10,12 +10,12 @@ const bauenItems = () => {
       ['Jauche', GARD.jauche ? jaucheZeile(d) : 'Flüssiger Dünger aus Brennnesseln oder Beinwell', run(() => jaucheDialog())],
       ['Zonen im Garten', 'Was nah an der Tür liegen sollte und was weiter weg', run(() => zonenDialog())],
       landDef() ? ['Grundstück erweitern', landDef().n + ': ' + landZeile(), run(() => landDialog())] : null,
-      [GARD.tank2 ? 'Zweite Regentonne abbauen' : 'Zweite Regentonne aufstellen', 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Die zweite Tonne steht.' : 'Die zweite Tonne ist abgebaut.'); })]
+      GIBT.speicher && [GARD.tank2 ? 'Zweite Regentonne abbauen' : 'Zweite Regentonne aufstellen', 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Die zweite Tonne steht.' : 'Die zweite Tonne ist abgebaut.'); })]
     ].filter(Boolean)],
     ['Bäume & Natur', [
-      GARD.trees.length < 6 ? ['Obstbaum pflanzen', GARD.trees.length + ' von 6 Bäumen · ' + (treePlantTime(d) ? 'jetzt ist Pflanzzeit' : 'Standort frei wählen'), run(() => treeChoose())] : null,
+      GARD.trees.length < 6 && baumArten().length ? ['Obstbaum pflanzen', GARD.trees.length + ' von 6 Bäumen · ' + (treePlantTime(d) ? 'jetzt ist Pflanzzeit' : 'Standort frei wählen'), run(() => treeChoose())] : null,
       waldArten().length ? ['Baum ohne Obst pflanzen', waldListe().length ? waldListe().length + ' von ' + WALDMAX + ' Bäumen' : 'Schatten, Laub und Tiere: ' + waldArten().slice(0, 3).map(waldName).join(', '), run(() => waldDialog())] : null,
-      (GARD.hedges || []).length < 4 ? ['Hecke pflanzen', 'Windschutz, Lebensraum und Laub für den Igel', run(() => hedgeDialog())] : null,
+      GIBT.hecken && (GARD.hedges || []).length < 4 ? ['Hecke pflanzen', 'Windschutz, Lebensraum und Laub für den Igel', run(() => hedgeDialog())] : null,
       !GARD.pond ? ['Teich anlegen', 'Frösche, Libellen und kühles Mikroklima', run(() => pondDialog())] : null,
       !GARD.bath ? ['Wasserschale aufstellen', 'Tränke für Vögel und Insekten', run(() => bathPlaceStart())] : null,
       !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => CMD.pile())] : null,
@@ -25,10 +25,10 @@ const bauenItems = () => {
     ].filter(Boolean)],
     nutzArten().length ? ['Nutztiere', nutzItems(run)] : null,
     [SHN().n + (regCan('power') ? ' & Strom' : ''), [
-      [GARD.build ? 'Baustelle ansehen' : SHN().n + ' gestalten', GARD.build ? buildLine(GARD.build) : 'Dach, Farbe, Fenster und Stil anpassen', run(() => shedKitDialog())],
+      GIBT.huette && [GARD.build ? 'Baustelle ansehen' : SHN().n + ' gestalten', GARD.build ? buildLine(GARD.build) : 'Dach, Farbe, Fenster und Stil anpassen', run(() => shedKitDialog())],
       GARD.build ? ['Baustelle abbrechen', 'Laufendes Bauvorhaben beenden', run(() => CMD.buildStop())] : null,
-      [SHN().n + ' ausbauen', 'Werkbank, Dachrinne und Erweiterungen', run(() => shedKitDialog('ausbau'))],
-      !GARD.build && !amHaus() ? ['Schuppen umsetzen', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,
+      GIBT.huette && [SHN().n + ' ausbauen', 'Werkbank, Dachrinne und Erweiterungen', run(() => shedKitDialog('ausbau'))],
+      !GARD.build && !amHaus() ? [SHN().n + ' umsetzen', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,
       regCan('power') && [netz() ? 'Hausstrom' : solarN() ? 'Strom und Akku' : 'Strom vom Dach', netz() ? 'Verbraucher ein- und ausschalten' : 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
       ['Abend ansehen', stromDa() ? 'Licht ' + SHN().am + ' bei Dämmerung zeigen' : 'Den Garten in der Dämmerung zeigen', run(() => eveSet(true))]
     ].filter(Boolean)],
@@ -38,7 +38,8 @@ const bauenItems = () => {
     }).concat([
       dekoList().length ? ['Aufgestelltes ansehen', dekoList().length + ' von ' + DEKO_MAX + ' Teilen stehen im Garten, hier auch abbauen', run(() => dekoDialog())] : null,
       hasLawn() && !FIG.mow ? [WTXT().tun, WTXT().info, run(() => { startMow(); })] : null
-    ].filter(Boolean))]
+    ].filter(Boolean))],
+    fehltHier().length ? ['Gibt es hier nicht', fehltHier().map(([n, t]) => [n, 'Gesperrt: ' + t, () => {}, true])] : null
   ].filter(Boolean);
 };
 // Ein flacher Katalog (R2-4.5): alles in einer Liste, oben Suche und Schnellfilter. gruppe: gleich mit diesem Filter öffnen
@@ -71,7 +72,7 @@ ACT.sysMenu = () => {
     + '<div class="sysSliders"><label class="fld"><span>Lautstärke Musik</span><input type="range" id="smVolM" min="0" max="1" step="0.05" value="' + (st.vol ? st.vol.m : 0.6) + '"></label>'
     + '<label class="fld"><span>Lautstärke Geräusche</span><input type="range" id="smVolS" min="0" max="1" step="0.05" value="' + (st.vol ? st.vol.s : 0.6) + '"></label></div>'
     + '<div class="mehrGrp">Einstellungen</div><div class="tourPick">'
-    + '<button data-sm="autoW"><b>' + (autoWater ? 'Regner gießt automatisch' : 'Ich gieße selbst') + '</b><span>Tippen zum Umschalten</span></button>'
+    + (!GIBT.wasser ? '' : '<button data-sm="autoW"><b>' + (autoWater ? 'Regner gießt automatisch' : 'Ich gieße selbst') + '</b><span>Tippen zum Umschalten</span></button>')
     + '<button data-sm="realwx"><b>Echtes Wetter laden</b><span>Wetterdaten und 7-Tage-Vorhersage für ' + esc(locNow().n) + '</span></button>'
     + '<button data-sm="realCal"><b>Echter Kalender ' + (st.realCal ? '(an)' : '(aus)') + '</b><span>Das Gartenjahr folgt dem heutigen Datum</span></button>'
     + '</div>'

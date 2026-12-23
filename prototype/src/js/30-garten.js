@@ -185,7 +185,7 @@ const evOfBed = (b) => {
 let taskCache = null;
 const genTasks = () => {
   if (taskCache && taskCache.v === planVer) return taskCache.t;
-  const out = [{ a: 128, e: 135, b: -1, t: 'Eisheiligen: Vlies für die Nacht bereitlegen' }, { a: 70, e: 100, b: -1, t: 'Komposthaufen umsetzen: lockert, bringt Luft, die Rotte geht schneller', act: 'turn', heap: 1 }], seen = {};
+  const out = [{ a: 128, e: 135, b: -1, t: 'Eisheiligen: Vlies für die Nacht bereitlegen' }, { a: 70, e: 100, b: -1, t: 'Komposthaufen umsetzen: lockert, bringt Luft, die Rotte geht schneller', act: 'turn', heap: 1 }].filter((t) => !t.heap || GIBT.kompost), seen = {};
   const add = (t) => { const id = t.b + t.t + Math.round(t.a / 5); if (seen[id]) return; seen[id] = 1; out.push(t); };
   BEDS.forEach((b) => b.cells.forEach((c) => c.plan.forEach((p, pi) => {
     const nm = nmK(p.k), anc = { a: p.a, m: p.m, null: 0 };

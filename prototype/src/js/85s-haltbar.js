@@ -29,6 +29,7 @@ const haltTick = () => {
 };
 const haltStand = (e) => { const s = haltDef(e.id), f = Math.max(0, Math.min(1, e.p / s.tage)); return haltT(s).stand[f < 0.35 ? 0 : f < 0.75 ? 1 : 2]; };
 const haltDialog = () => {
+  if (!REG.haltbar) return;
   const H = REG.haltbar, d = Math.floor(st.day), an = st.darre || [];
   modal('<div class="kicker">Vorrat</div><h2 id="dlgT">' + esc(H.n) + '</h2><div class="note">' + esc(H.t) + '</div>'
     + an.map((e) => { const s = haltDef(e.id); return '<div class="act"><p><b>' + esc(s.n) + '</b><br>' + haltStand(e) + (e.s ? ', seit ' + e.s + (e.s === 1 ? ' Tag' : ' Tagen') : ', seit heute') + '</p></div>'; }).join('')

@@ -211,7 +211,7 @@ function extractDatabase() {
     add('schema', 'Schema (REGELWERK.md)', sc.err.length ? 'err' : 'ok', sc.err.join('; ') || (sc.offen.length ? 'offen: ' + sc.offen.join(', ') : 'vollständig'));
     add('ownLook', 'ownLook', (k === 'sued' || R.ownLook) ? 'ok' : 'err', String(!!R.ownLook));
     add('gardenName', 'gardenName', R.gardenName ? 'ok' : 'err', R.gardenName || 'fehlt');
-    add('trees', 'trees', (R.trees || []).length >= 2 ? 'ok' : 'err', (R.trees || []).join(', ') || 'fehlt');
+    add('trees', 'trees', (R.trees || []).length !== 1 && R.trees ? 'ok' : 'err', (R.trees || []).join(', ') || 'fehlt');
     const missingWin = (R.crops || []).filter((c) => !R.win || !R.win[c]);
     add('crops', 'crops + win', (R.crops || []).length >= 10 && !missingWin.length ? 'ok' : 'err',
       `${(R.crops || []).length} Kulturen` + (missingWin.length ? ` (win fehlt: ${missingWin.join(',')})` : ''));
@@ -221,7 +221,7 @@ function extractDatabase() {
     add('birds', 'birds (≥15 + Sprites + Rollen)', (R.birds || []).length >= 15 && !badBirds.length && hasLaus && hasWurm ? 'ok' : 'err',
       `${(R.birds || []).length} Arten` + (badBirds.length ? ` (fehlerhaft: ${badBirds.map((b) => b.k).join(',')})` : '') + (!hasLaus ? ' [keine laus]' : '') + (!hasWurm ? ' [keine wurm]' : ''));
     const badCats = (R.cats || []).filter((c) => !catClassic[c.id] || !catPaper[c.id]);
-    add('cats', 'cats (classic + paper)', !badCats.length && (R.cats || []).length > 0 ? 'ok' : 'err',
+    add('cats', 'cats (classic + paper)', !badCats.length && R.cats ? 'ok' : 'err',
       `${(R.cats || []).length} Katzen` + (badCats.length ? ` (fehlt: ${badCats.map((c) => c.id).join(',')})` : ''));
     add('fauna', 'fauna.schnecke', R.fauna && R.fauna.schnecke ? 'ok' : 'err', Object.keys(R.fauna || {}).join(', ') || 'fehlt');
     const pIcons = [...((R.pause && R.pause.essen) || []), ...((R.pause && R.pause.trinken) || [])];

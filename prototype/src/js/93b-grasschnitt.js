@@ -13,12 +13,13 @@ const grassBed = (d) => {
   return best;
 };
 const grassTree = (d) => GARD.trees.find((t) => !treeCan('mulchT', t.id, {}, d)) || null;
-const grassOpts = (d) => { const b = grassBed(d), t = grassTree(d); return { heap: true, bed: b, tree: t, lawn: true }; };
+const grassOpts = (d) => { const b = grassBed(d), t = grassTree(d); return { heap: GIBT.kompost, bed: b, tree: t, lawn: true }; };
 let grassLawn = null; // [Tag absolut, Stärke]: feines Schnittgut liegt ein paar Tage sichtbar im Rasen
 const grassApply = (w, l, h0) => {
   const d = today(), o = grassOpts(d); let txt = '';
   if (w === 'bed' && !o.bed) w = o.tree ? 'tree' : 'heap';
   if (w === 'tree' && !o.tree) w = o.bed ? 'bed' : 'heap';
+  if (w === 'heap' && !o.heap) w = 'lawn';
   pushUndo();
   // frisches Gras ist nass und dicht: mehr als etwa ein Viertel des Haufens auf einmal fault statt zu rotten. Der Rest bleibt im Rasen.
   const lim = Math.max(15, Math.round(0.25 * (SIM && SIM.heap ? SIM.heap.raw[dI(d)] : 60)));
@@ -29,7 +30,7 @@ const grassApply = (w, l, h0) => {
   toast(txt); renderPanel();
 };
 // Beste Wahl ohne Nachfragen: trockenstes Beet, sonst Baumscheibe, sonst Kompost
-const grassBest = (o) => (o.bed ? 'bed' : o.tree ? 'tree' : 'heap');
+const grassBest = (o) => (o.bed ? 'bed' : o.tree ? 'tree' : o.heap ? 'heap' : 'lawn');
 const GRASSCD = 12; // Sekunden, bis die beste Wahl von allein gilt
 // am Ende des Mähens (91-leben.js und Schnellmähen in 93-wiese.js)
 const grassDone = (h0) => {
@@ -38,7 +39,7 @@ const grassDone = (h0) => {
   const d = today(), o = grassOpts(d), best = grassBest(o); holdTime();
   const btn = (w, t, s) => '<button data-gw="' + w + '"' + (w === best ? ' class="best"' : '') + '><b>' + t + '</b><span>' + s + '</span></button>';
   modal('<div class="kicker">' + WTXT().nach + '</div><h2 id="dlgT">' + l + ' l ' + WTXT().gut + ': wohin damit?</h2><div class="tourPick grassPick">'
-    + btn('heap', 'Auf den Kompost', 'Rohmaterial für die Rotte, viel Stickstoff. Dünn verteilen.')
+    + (!o.heap ? '' : btn('heap', 'Auf den Kompost', 'Rohmaterial für die Rotte, viel Stickstoff. Dünn verteilen.'))
     + (o.bed ? btn('bed', 'Als Mulch auf ' + beetQ(o.bed.id), beetQ(o.bed.id) + ' ist am trockensten. Hält vier Wochen Feuchte, gibt Stickstoff.') : '')
     + (o.tree ? btn('tree', 'Auf die Baumscheibe', OBST[o.tree.art].baum + ': weniger Gras am Stamm, mehr Wasser für den Baum.') : '')
     + btn('lawn', 'Liegen lassen', kraut() ? 'Samen für nächstes Jahr, Schatten für den Boden.' : h0 > 0.7 ? 'Die Wiese war hoch: lange Halme verfilzen.' : 'Kurzer Schnitt düngt den Rasen.')

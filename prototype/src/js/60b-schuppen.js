@@ -58,8 +58,16 @@ const engawaBuild = (G, kit, S) => {
   if (kit.win === 'gross') { const gr = [-W / 2 + 0.05].concat(stufe.slice().sort((a, c) => a - c).flatMap((s) => [s - 0.55, s + 0.55]), [W / 2 - 0.05]); for (let i = 0; i < gr.length; i += 2) if (gr[i + 1] - gr[i] > 0.25) gel(gr[i], fz - 0.08, gr[i + 1], fz - 0.08); }
   T.fertig(); G.userData.top = yW + 0.1; G.userData.solar = solar; return { W, D, H: yE, top: yW + 0.1 };
 };
+// Werkzeugkiste: Bretter, Beschläge, leicht schräger Deckel
+const kisteBuild = (G) => {
+  const { w: W, d: D, h: H } = KISTE, T = bauTeile(G), holz = FT.holz, dunkel = FT.dunkelholz;
+  T.kasten(W, H - 0.1, D, holz, 0, 0.05 + (H - 0.1) / 2, 0); for (let i = 1; i < 4; i++) T.kasten(W + 0.012, 0.014, D + 0.012, holz + '|0.72', 0, 0.05 + i * (H - 0.1) / 4, 0);
+  [-1, 1].forEach((s) => { T.kasten(0.07, H - 0.04, D + 0.03, dunkel, s * (W / 2 - 0.12), H / 2, 0); T.kasten(0.12, 0.06, D * 0.9, dunkel, s * W * 0.36, 0.03, 0); });
+  T.kasten(W + 0.1, 0.05, D + 0.1, holz + '|1.1', 0, H, 0, 0.06); T.kasten(0.12, 0.12, 0.03, FT.schiefer, 0, H - 0.09, D / 2 + 0.02);
+  T.fertig(); G.userData.top = H + 0.04; G.userData.solar = []; return { W, D, H, top: H + 0.04 };
+};
 const shedBuild = (G, kit, fein) => {
-  teileWeg(G); G.scale.setScalar(fein || 1); if (stilOf(kit) === 'engawa') return engawaBuild(G, kit, shedDim(kit));
+  teileWeg(G); G.scale.setScalar(fein || 1); if (stilOf(kit) === 'engawa') return engawaBuild(G, kit, shedDim(kit)); if (stilOf(kit) === 'kiste') return kisteBuild(G);
   const S = shedDim(kit), W = S.w, D = S.d, H = S.h, stil = stilOf(kit), T = bauTeile(G), solar = [], fz = D / 2;
   const rust = stil === 'rustico', naya = stil === 'naya', holzTon = FT.bronze;
   const hx = (c) => (typeof c === 'number' ? '#' + c.toString(16).padStart(6, '0') : c), wand = kit.col.wall || hx({ holz: SHBC.wandHolz, blech: SHBC.wandBlech, stein: SHBC.wandPutz }[kit.wall]), dach = kit.col.roof || SHEDCOVER[kit.cover].c, rahmen = kit.col.frame, tuer = kit.col.door;

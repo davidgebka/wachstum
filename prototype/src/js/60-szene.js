@@ -208,7 +208,7 @@ const treeLook3 = (t, d) => {
 const heap = new THREE.Group(), heap2 = new THREE.Group(), heapMoundG = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
 const heapTeil = (G, farbe) => { const body = new THREE.Group(), halt = new THREE.Group(), m = new THREE.Mesh(heapMoundG, new THREE.MeshLambertMaterial({ color: STYLE.c(farbe) })); halt.add(m); G.add(body); G.add(halt); propsG.add(G); G.userData.teil = { body, halt }; return m; };
 const heapMound = heapTeil(heap, 'kompostRoh'), heapMound2 = heapTeil(heap2, 'kompostReif');
-const heapBau = () => { const art = kompArtK(); if (heap.userData.art === art) return false; heap.userData.art = art; [heap, heap2].forEach((G) => { const { body, halt } = G.userData.teil, m = kompostModell(body, art); halt.position.y = m.y; halt.visible = m.r > 0; halt.scale.setScalar(m.r || 0.01); }); return true; };
+const heapBau = () => { const art = kompArtK(); heap.visible = GIBT.kompost; if (!art || heap.userData.art === art) return false; heap.userData.art = art; [heap, heap2].forEach((G) => { const { body, halt } = G.userData.teil, m = kompostModell(body, art); halt.position.y = m.y; halt.visible = m.r > 0; halt.scale.setScalar(m.r || 0.01); }); return true; };
 // Drehung des Schuppens in Grad um die Hochachse (GARD.shed.rot, Standard 0); Befestigungspunkte: shedPt in 60b-schuppen.js
 const shedAngle = () => ((GARD.shed && GARD.shed.rot) || 0) * Math.PI / 180;
 const SHED = { x: GARD.shed.x, z: GARD.shed.z, w: 3, d: 2.4, h: 2.07, top: 2.9 }, BARREL = { x: GARD.shed.x + 2.15, z: GARD.shed.z + 0.3 };
@@ -225,7 +225,7 @@ const crackM = new THREE.Group(); { const m = new THREE.LineBasicMaterial({ colo
 crackM.visible = false; barrel.add(crackM);
 const hose2 = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 8), lam(SZC.fassSchlauch)); hose2.rotation.x = Math.PI / 2; propsG.add(hose2);
 const BARREL2 = { x: 0, z: 0 };
-const tankBau = () => { const M = tankMass(), key = M.k + M.h; if (barrel.userData.art === key) return false; barrel.userData.art = key; tankModell(barrelB, M.k); tankModell(barrelB2, M.k); crackM.scale.set(M.hw * 1.01, M.h, M.hd * 1.01); return true; };
+const tankBau = () => { barrel.visible = GIBT.speicher; if (!GIBT.speicher) return false; const M = tankMass(), key = M.k + M.h; if (barrel.userData.art === key) return false; barrel.userData.art = key; tankModell(barrelB, M.k); tankModell(barrelB2, M.k); crackM.scale.set(M.hw * 1.01, M.h, M.hd * 1.01); return true; };
 // Füllstand zeigen, wo man ihn sieht (IBC, Schauglas, offener Ring)
 const tankStand = (f) => [barrelB, barrelB2].forEach((G) => { if (G.userData.stand) G.userData.stand(f); });
 // ---------- Beete ----------
@@ -420,7 +420,7 @@ const placeProps = () => {
   shedG.position.set(SHED.x, 0, SHED.z); shedG.rotation.y = shedAngle(); barrel.position.set(BARREL.x, 0, BARREL.z);
   BARREL2.x = zwei[0]; BARREL2.z = zwei[1]; barrel2.visible = hose2.visible = paar; barrel2.position.set(BARREL2.x, 0, BARREL2.z);
   { const [hx, hz] = shedW(SHED.w / 2 + Tk.off + Tk.hw * 0.75, 0.3 - ab / 2); hose2.position.set(hx, 0.12, hz); hose2.rotation.z = shedAngle(); } hose2.scale.y = ab * 0.8; FADERS[2].r = Math.max(0.55, Tk.hw);
-  FADERS[2].c.set(BARREL.x, Tk.h / 2, BARREL.z); if (amHaus()) { FADERS[3].c.set(SHED.x + 0.3, 2.2, SHED.z); FADERS[3].r = SHED.w / 2; } else FADERS[3].c.set(SHED.x, 1.3, SHED.z); hotelM.visible = !!GARD.hotel; { const [hx, hz] = amHaus() ? shedW(-SHED.w / 2 + 1.15, -SHED.d / 2 + 0.1) : shedW(0.18 * SHED.w, SHED.d / 2 + 0.08); hotelM.position.set(hx, SHED.h - 0.5, hz); hotelM.rotation.y = shedAngle(); }
+  FADERS[2].c.set(BARREL.x, Tk.h / 2, BARREL.z); if (amHaus()) { FADERS[3].c.set(SHED.x + 0.3, 2.2, SHED.z); FADERS[3].r = SHED.w / 2; } else FADERS[3].c.set(SHED.x, 1.3, SHED.z); hotelM.visible = !!GARD.hotel; { const [hx, hz] = amHaus() ? shedW(-SHED.w / 2 + 1.15, -SHED.d / 2 + 0.1) : shedW(0.18 * SHED.w, SHED.d / 2 + 0.08); hotelM.position.set(hx, GIBT.huette ? SHED.h - 0.5 : SHED.h + 0.17, hz); hotelM.rotation.y = shedAngle(); }
 };
 // Garten neu aufbauen (nach Bearbeiten, Laden, Zurücksetzen)
 const rebuildScene = () => { buildGround(); placeProps(); buildBedMeshes(); buildCellMeshes(); };

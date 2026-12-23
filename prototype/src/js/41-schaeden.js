@@ -6,7 +6,7 @@
 // wie gern sie scharrt, wie sie auf Streicheln, Rufen und Verscheuchen reagiert. Der getigerte Willy kommt am häufigsten.
 // Die Liste kommt aus dem Regionen-Paket (REG.cats); ohne Eintrag besucht nur Willy den Garten.
 const CATS = REG.cats || [{ id: 'willy', n: 'Willy', fell: 'getigert', ch: 'verschmust', dig: 1, p: 100, t: 'Willy ist verschmust. Er lässt sich gern kraulen und kommt, wenn man ihn ruft.' }];
-const catWho = (d) => { const h = ((Math.floor(d) * 2654435761 + st.year * 97) >>> 0) % 100; let s = 0; return CATS.find((c) => (s += c.p) > h) || CATS[0]; };
+const catWho = (d) => { const h = ((Math.floor(d) * 2654435761 + st.year * 97) >>> 0) % 100; let s = 0; return CATS.find((c) => (s += c.p) > h) || CATS[0]; }; // nur an Besuchstagen gefragt (catDays), ohne Katzen gibt es keine
 
 // Hund: gehört zum eigenen Haushalt (GARD.dog, im Charaktermenü). Katzen meiden Gärten mit Hund: sie scharren seltener.
 // Er gräbt etwa alle drei Wochen ein Loch, zwischen April und September; mit einer Buddelecke (GARD.dogCorner) gräbt er

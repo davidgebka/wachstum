@@ -7,7 +7,7 @@ const MOODS = {
   bloom: ['blüht', UIC.stimmungBluete], heavy: ['trägt schwer', UIC.stimmungSchwer], dense: ['zu dicht', UIC.stimmungDicht], weeds: ['überwuchert', UIC.stimmungDicht], rest: ['ruht', UIC.stimmungRuht]
 };
 // was hilft: kurze Hinweise; traurig schaut nur, wem man gerade helfen kann
-const TIP = { dry: 'Gießen hilft.', hungry: 'Kompost hilft.', sick: 'Kranke Blätter abzupfen.', weeds: 'Jäten hilft, Mulch beugt vor.', aphid: 'Läuse abspritzen.', cold: 'Vlies auflegen.', hurt: 'Schnecken absammeln.', pee: 'Gleich mit der Gießkanne abspülen.', ripe: 'Ernten!', tight: 'Nächstes Mal mit mehr Abstand pflanzen.', heal: 'Erholt sich von allein.', young: 'Wächst gerade an.', cared: 'Das tut gut.' };
+const TIP = { dry: GIBT.wasser ? 'Gießen hilft.' : 'Hier hilft nur Regen; Mulch hält die Feuchte im Boden.', hungry: GIBT.kompost ? 'Kompost hilft.' : 'Jauche hilft.', sick: 'Kranke Blätter abzupfen.', weeds: 'Jäten hilft, Mulch beugt vor.', aphid: 'Läuse abspritzen.', cold: 'Vlies auflegen.', hurt: 'Schnecken absammeln.', pee: 'Gleich mit der Gießkanne abspülen.', ripe: 'Ernten!', tight: 'Nächstes Mal mit mehr Abstand pflanzen.', heal: 'Erholt sich von allein.', young: 'Wächst gerade an.', cared: 'Das tut gut.' };
 const SADM = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt', 'pee', 'weeds', 'ripe'];
 const MOODACT = { dry: 'water', hungry: 'comp', sick: 'leaf', aphid: 'spray', cold: 'fleece', hurt: 'slug', pee: 'water', weeds: 'weed', ripe: 'harvest' };
 const recent = (t, b, d, n) => actsOf(t, b.id, st.year).some((e) => e.d <= d && e.d > d - n);
@@ -101,9 +101,9 @@ const czHead = (d) => {
 // Vorräte des Gartens: Regentonne und reifer Kompost aus dem Modell
 const heapLeft = (d) => (SIM.heap ? SIM.heap.mat[dI(d)] : 0);
 const compNeed = (b) => 3 * b.w * b.d;
-const tankWord = (d) => { const v = SIM.tank[dI(d)] / TANK; return v > 0.75 ? 'voll' : v > 0.4 ? 'halb voll' : v > 0.08 ? 'fast leer' : 'leer'; };
+const tankWord = (d) => { const v = TANK ? SIM.tank[dI(d)] / TANK : 0; return v > 0.75 ? 'voll' : v > 0.4 ? 'halb voll' : v > 0.08 ? 'fast leer' : 'leer'; };
 const heapWord = (d) => { const n = Math.floor(heapLeft(d) / (BEDS.reduce((s, b) => s + compNeed(b), 0) / BEDS.length)); return n >= 6 ? 'reichlich' : n >= 2 ? 'reicht für ' + n + ' Beete' : n === 1 ? 'reicht für ein Beet' : 'aufgebraucht'; };
-const czStores = (d) => '<div class="czStores"><span><i class="ico tank"></i>Regentonne ' + tankWord(d) + (st.lupe ? ' (' + Math.round(SIM.tank[dI(d)]) + ' l)' : '') + '</span><span><i class="ico heap"></i>Kompost ' + heapWord(d) + (st.lupe ? ' (' + Math.round(heapLeft(d)) + ' l)' : '') + '</span></div>';
+const czStores = (d) => (!GIBT.speicher && !GIBT.kompost ? '' : '<div class="czStores">' + (!GIBT.speicher ? '' : '<span><i class="ico tank"></i>Regentonne ' + tankWord(d) + (st.lupe ? ' (' + Math.round(SIM.tank[dI(d)]) + ' l)' : '') + '</span>') + (!GIBT.kompost ? '' : '<span><i class="ico heap"></i>Kompost ' + heapWord(d) + (st.lupe ? ' (' + Math.round(heapLeft(d)) + ' l)' : '') + '</span>') + '</div>');
 const czGarden = (d) => {
   if (st.brush) { st.brush = null; updBrushBar(); } // zurück im Garten: die Samentüte kommt wieder in die Tasche
   const tb = st.sideTab || 'heute';
@@ -130,7 +130,7 @@ const czGarden = (d) => {
   if (tb === 'garten') {
     h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, Hecke, ' + SHN().n + ' & Deko</small></span><span>›</span></button>';
     h += bedsH + czStores(d);
-    if (!GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="' + UIC.tonneIcon + '"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="' + UIC.tonneIconHell + '"/><path d="M6 10.5h12M6 16h12" stroke="' + UIC.tonneIconStrich + '" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
+    if (GIBT.speicher && !GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="' + UIC.tonneIcon + '"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="' + UIC.tonneIconHell + '"/><path d="M6 10.5h12M6 16h12" stroke="' + UIC.tonneIconStrich + '" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
     h += czTreeCards(d) + czTreePlantCard(d) + waldKarten(d);
     return h;
   }
@@ -181,8 +181,8 @@ const czBed = (c, d) => {
   const grow = b.cells.some((q) => phaseOf(q, d)), hasT = b.cells.some((q) => phaseOf(q, d) && phaseOf(q, d).k === 'T'), sick = b.cells.some((q) => q.hs[dd] > 0.02 && phaseOf(q, d));
   const watered = hasAct('water', b.id, fd), comp = hasAct('comp', b.id, fd), hl = heapLeft(d), cn = compNeed(b);
   let acts = '';
-  if (grow) acts += btn('water', watered ? 'Gegossen' : 'Gießen', UIC.wasser, watered, false, watered ? '' : SIM.tank[dd] > 10 && !hoseTap() ? 'aus der Regentonne' : regCan('tap') ? bachQ() && !hoseTap() ? 'aus dem Bach' : 'Leitungswasser' : 'Speicher ist leer');
-  acts += btn('comp', comp ? 'Kompost liegt' : 'Düngen', UIC.erde, comp, !comp && hl < cn, comp ? '' : hl < cn ? 'Haufen ist leer' : Math.floor(hl / cn) >= 6 ? 'aus dem Haufen' : 'reicht noch für ' + Math.floor(hl / cn) + '×');
+  if (grow && GIBT.wasser) acts += btn('water', watered ? 'Gegossen' : 'Gießen', UIC.wasser, watered, false, watered ? '' : SIM.tank[dd] > 10 && !hoseTap() ? 'aus der Regentonne' : regCan('tap') ? bachQ() && !hoseTap() ? 'aus dem Bach' : 'Leitungswasser' : 'Speicher ist leer');
+  if (GIBT.kompost) acts += btn('comp', comp ? 'Kompost liegt' : 'Düngen', UIC.erde, comp, !comp && hl < cn, comp ? '' : hl < cn ? 'Haufen ist leer' : Math.floor(hl / cn) >= 6 ? 'aus dem Haufen' : 'reicht noch für ' + Math.floor(hl / cn) + '×');
   if (grow && jaucheIn(fd) === 0 && !ACTS.some((e) => e.t === 'jauche' && e.b === b.id && (e.y || Y0) === st.year && fd - e.d < 14)) acts += btn('jauche', 'Jauche gießen', UIC.erde, false, false, 'für ' + (GARD.jauche.rest === 1 ? 'ein Beet' : GARD.jauche.rest + ' Beete'));
   { const u = ukBeet(b, d), w = hasAct('weed', b.id, fd); if (u > 0.12 || w) { if (ukTask(b, d)) need.add('weed'); acts += btn('weed', w ? 'Gejätet' : 'Jäten', UIC.kulturKurz, w, false, w ? '' : 'Bewuchs ' + pct(u)); } }
   if (ruteTask(b, fd)) { need.add('rute'); acts += btn('rute', 'Beeren schneiden', UIC.erde, false, false, 'alte Triebe raus'); }

@@ -185,6 +185,7 @@ REGDEF.lig = (S) => ({
   waterCap: 1200,
   roofCatch: 0.8,
   can: { lawn: false, power: false, tap: false }, // kein Rasen, kein Wasserhahn; die Terrasse liegt außerhalb des Dorfs, in den 1990ern ohne Strom
+  grund: { rasen: 'Auf den trockenen Terrassen wachsen Wildkräuter statt Rasen.', strom: 'Die Terrasse liegt außerhalb des Dorfs, bis hierher reicht keine Leitung.', hahn: 'Es gibt keinen Wasseranschluss. Gegossen wird aus der Zisterne.' },
   water: {
     quellen: [
       { k: 'tonne', n: 'Zisterne (Cisterna)', art: 'regen', kap: [1200, 1800], foerder: 'selbst', t: 'Unterirdische Steinterrassen-Zisterne. Sammelt 80 % des Regens vom Ziegeldach; im trockenen Sommer begrenzt.' },

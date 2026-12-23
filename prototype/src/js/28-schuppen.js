@@ -39,7 +39,9 @@ const sanKit = (k) => {
 };
 // Bauarten (Etappe F4): jede Region hat ihre eigene (REG.shedStyle), die anderen gibt es ab dem zweiten Gartenjahr. kit.stil steht nur im Garten, wenn er abweicht.
 // haus: gehört fest zum Haus der Region (Japan, Etappe F5) und lässt sich weder tauschen noch in andere Regionen mitnehmen.
-const SHEDSTIL = kat('SHEDSTIL', { gartenhaus: { n: 'Gartenhaus' }, rustico: { n: 'Rustico' }, naya: { n: 'Naya (Bauernschuppen)' }, engawa: { n: 'Veranda (Engawa)', haus: true } });
+const SHEDSTIL = kat('SHEDSTIL', { gartenhaus: { n: 'Gartenhaus' }, rustico: { n: 'Rustico' }, naya: { n: 'Naya (Bauernschuppen)' }, engawa: { n: 'Veranda (Engawa)', haus: true }, kiste: { n: 'Werkzeugkiste', haus: true } });
+// Region ohne Hütte (Etappe Y5): eine Kiste für das Werkzeug, ohne Dach, also ohne Regenwasser, Module und Werkbank
+const KISTE = { n: 'Kiste', w: 1.1, d: 0.55, h: 0.55, real: '1,1 × 0,55 m', area: 0 };
 // Veranda: Länge, Tiefe, Höhe der Dachkante; area: Veranda- und Hausdach, die am selben Fallrohr hängen (Amamizu)
 const ENGAWA = {
   klein: { n: 'kurz', w: 4, d: 2.2, h: 2.25, real: '4 × 2,2 m', area: 10 },
@@ -54,13 +56,13 @@ const stilFrei = (k) => k === regF('shedStyle') || isFrei('stil:' + k);
 const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
 // Liegt der Punkt höchstens m Meter neben der Grundfläche des Schuppens?
 const nearShed = (x, z, m) => { const [hw, hd] = shedHalb(); return Math.abs(x - GARD.shed.x) < hw + m && Math.abs(z - GARD.shed.z) < hd + m; };
-const shedDim = (k) => { k = k || kitOf(); if (stilOf(k) !== 'engawa') return SHEDSIZE[k.size] || SHEDSIZE.mittel; const E = ENGAWA[k.size] || ENGAWA.mittel, max = GARD.lawn.d - oberes() - 1.6; return E.w <= max ? E : { ...E, w: max }; };
+const shedDim = (k) => { k = k || kitOf(); if (stilOf(k) === 'kiste') return KISTE; if (stilOf(k) !== 'engawa') return SHEDSIZE[k.size] || SHEDSIZE.mittel; const E = ENGAWA[k.size] || ENGAWA.mittel, max = GARD.lawn.d - oberes() - 1.6; return E.w <= max ? E : { ...E, w: max }; };
 // Auffangfläche × Abflussbeiwert in m²: so viele Liter je Millimeter Regen laufen in die Tonne
 const roofCatch = (k) => { k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
 // Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen
 // Strom je Region (F6): 'solar' vom Dach mit Akku, 'netz' fester Anschluss am Haus, 'ohne' gar kein Strom
 const stromArt = () => (!regCan('power') ? 'ohne' : regF('strom') || 'solar');
-const solarMax = (k) => (stromArt() !== 'solar' ? 0 : ({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
+const solarMax = (k) => (stromArt() !== 'solar' || !GIBT.huette ? 0 : ({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
 
 // ---------- Strom (Roadmap Phase 6.5): Verbraucher und Einstellungen, das Modell steht in 46-strom.js ----------
 // Verbraucher: Bedarf in kWh am Tag, aufgeteilt in Tag und Abend
@@ -115,7 +117,7 @@ const CRAFT = {
   nest: { n: 'Nistkasten', steps: [['any', 1, 'Bretter zuschneiden'], ['any', 1, 'Zusammenbauen, Flugloch 28 mm']] }
 };
 // Welche Ausbauten es in der Region gibt: ohne Strom keine Pumpe und kein Sprenkler, dafür der Tropfschlauch mit Gefälle; der Hahn braucht eine Leitung
-const upFrei = (k) => (k === 'gefaelle' ? stromArt() === 'ohne' : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' : k === 'hahn' ? regCan('tap') : true);
+const upFrei = (k) => ((k === 'bench' || k === 'tools') && !GIBT.huette ? false : (k === 'tank500' || k === 'pump' || k === 'gefaelle') && !GIBT.speicher ? false : k === 'gefaelle' ? stromArt() === 'ohne' : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' : k === 'hahn' ? regCan('tap') : true);
 // Licht an der Werkbank: ohne Strom brennt die Petroleumlampe
 const werkLicht = (d) => stromArt() === 'ohne' || powOk('lamp', d);
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };

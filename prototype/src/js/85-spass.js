@@ -85,7 +85,7 @@ const czMoments = (d) => {
 // nach dem Vorspulen: was unterwegs Schönes passiert ist
 const momTell = (m) => { if (m && m.length) setTimeout(() => czSkip || toast('Inzwischen: ' + m.slice(0, 3).join(' ') + (m.length > 3 ? ' Und noch mehr.' : '')), 600); };
 const czWaterNew = (d) => {
-  if (st.wAsk || !autoWater || st.tut != null || dlg.open || d <= NSTART + 1 || !SIM) return;
+  if (st.wAsk || !GIBT.wasser || !autoWater || st.tut != null || dlg.open || d <= NSTART + 1 || !SIM) return;
   const a = dI(d), b = dI(d - 1);
   if (st.watch) return; // beim Zuschauen entscheidet die Figur: die Frage kommt, wenn man selbst gärtnert
   if (SIM.tap[a] + SIM.from[a] - SIM.tap[b] - SIM.from[b] > 0.5) { st.wAsk = 1; save(); holdTime(); czWaterAsk(true); }
@@ -94,6 +94,7 @@ const czWaterNew = (d) => {
 // ---------- Werkzeuge im Garten: Gießkanne und Kompost auf ein Beet ziehen oder antippen ----------
 let toolArm = null, toolDrag = null;
 const toolsEl = $('#czTools'), ghost = $('#toolGhost');
+if (!GIBT.kompost) toolsEl.querySelectorAll('[data-tool=comp]').forEach((b) => b.remove()); if (!GIBT.wasser) toolsEl.querySelectorAll('[data-tool=water]').forEach((b) => b.remove());
 const toolMark = () => toolsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tool === toolArm));
 const toolUse = (t, b) => {
   const d = today();

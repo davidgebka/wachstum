@@ -24,24 +24,27 @@ const KOMPART = kat('KOMPART', {
 });
 Object.entries(TANKART).forEach(([k, A]) => unlockReg('tank:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
 Object.entries(KOMPART).forEach(([k, A]) => unlockReg('komp:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
-const tankFrei = (k) => regF('tanks').includes(k) || isFrei('tank:' + k), kompFrei = (k) => regF('komposte').includes(k) || isFrei('komp:' + k);
-const tankArtK = () => (TANKART[GARD.tankArt] ? GARD.tankArt : regF('tanks')[0]);
-const kompArtK = () => (KOMPART[GARD.kompArt] ? GARD.kompArt : regF('komposte')[0]);
+const tankFrei = (k) => GIBT.speicher && (regF('tanks').includes(k) || isFrei('tank:' + k)), kompFrei = (k) => GIBT.kompost && (regF('komposte').includes(k) || isFrei('komp:' + k));
+const TANKOHNE = { n: '', t: '', hw: 0, hd: 0, h: 0, kap: 0 }; // Region ohne Regenspeicher (28a-gibt.js)
+const tankArtK = () => (TANKART[GARD.tankArt] ? GARD.tankArt : regF('tanks')[0] || '');
+const kompArtK = () => (KOMPART[GARD.kompArt] ? GARD.kompArt : regF('komposte')[0] || '');
 // Maße des Speichers, der gerade steht; off = Abstand der Mitte von der Schuppenwand. Nur Tonne, Fass und Zisterne wachsen mit dem Ausbau „500 l“.
 const tankMass = (art) => {
-  const k = art || tankArtK(), A = TANKART[k], big = !A.kap && !!(GARD.ups && GARD.ups.tank500), f = big ? 1.22 : 1;
+  const k = art || tankArtK(), A = TANKART[k] || TANKOHNE, big = !A.kap && !!(GARD.ups && GARD.ups.tank500), f = big ? 1.22 : 1;
   return Object.assign({}, A, { k, hw: A.hw * f, hd: A.hd * f, h: A.h * (big ? 1.18 : 1), off: A.kap ? A.hw + 0.35 : (k === 'zisterne' ? 0.75 : 0.65) + (big ? 0.07 : 0) });
 };
 // So weit reicht der Speicher an der Ostwand über den Schuppen hinaus (für Platzprüfungen)
-const tankRaum = (art) => { const M = tankMass(art); return Math.max(GARD.ups && GARD.ups.tank500 ? 1.15 : 1.05, M.kap && !M.frei ? M.off + M.hw + 0.1 : 0); };
+const tankRaum = (art) => { if (!GIBT.speicher) return 0.15; const M = tankMass(art); return Math.max(GARD.ups && GARD.ups.tank500 ? 1.15 : 1.05, M.kap && !M.frei ? M.off + M.hw + 0.1 : 0); };
 // Fassungsvermögen: zwei verbundene Speicher zählen zusammen
 const tankKap = () => {
+  if (!GIBT.speicher) return 0;
   const A = TANKART[tankArtK()], reg = REG && Number.isFinite(REG.waterCap) ? REG.waterCap : null;
   if (A.kap) return A.kap * (GARD.tank2 && !A.frei ? 2 : 1);
   return (reg != null ? reg : GARD.ups && GARD.ups.tank500 ? 500 : TANK1) + (GARD.tank2 ? (reg != null ? Math.round(reg * 0.5) : TANK1) : 0);
 };
 // Beim Laden: unbekannte Arten fallen weg, ein freier Speicher braucht einen Platz
 const sanSpeicher = (g) => {
+  if (!GIBT.kompost) { delete g.kompArt; delete g.heap2; } if (!GIBT.speicher) { ['tankArt', 'tankAt', 'tank2', 'crack'].forEach((k) => delete g[k]); if (GIBT.kompost && !KOMPART[g.kompArt]) delete g.kompArt; return; }
   if (!TANKART[g.tankArt] || g.tankArt === regF('tanks')[0]) delete g.tankArt;
   if (!KOMPART[g.kompArt] || g.kompArt === regF('komposte')[0]) delete g.kompArt;
   const A = TANKART[g.tankArt || regF('tanks')[0]], p = g.tankAt;

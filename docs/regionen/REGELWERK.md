@@ -60,16 +60,17 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `can` | ja, darf erben | Schalter: `lawn` Rasen und Mähen, `power` Strom (woher: `strom`), `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)` |
+| `grund` | freiwillig | Warum es etwas hier nicht gibt, je ein deutscher Satz; Pflicht für alles, was fehlt (`rasen`, `strom`, `hahn`, `huette`, `kompost`, `speicher`, `baeume`, `hecken`, `katzen`, `tiere`). Steht im Spiel unter „Bauen“ |
 | `erweiterung` | ja, eigener Wert | Neues Land ab dem zweiten Gartenjahr: Seite, Breite in Metern und vier Arbeitsabschnitte (`29b-land.js`) |
 | `strom` | freiwillig | Woher der Strom kommt: `solar` Module auf dem Dach mit Akku (Standard), `netz` fester Anschluss am Haus. Gar keinen Strom gibt es mit `can.power: false`. Abfrage nur über `stromArt()` |
 | `water` | ja, darf erben | Wasserquellen und Gießgeräte mit Wirkungsgrad; `art: bach` ersetzt das Leitungswasser als zweite Quelle, `becken` (Liter, offene m²) ist ein Überlaufbecken oberhalb des Speichers |
-| `tanks` | ja, darf erben | Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2 |
+| `tanks` | ja, darf erben | Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2. `[]` = hier gibt es keinen |
 
 ### Bauten
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `rankhilfen` | ja, darf erben | Rankhilfen von Anfang an (Katalog `RANKART`); alle anderen ab Jahr 2 |
-| `komposte` | ja, darf erben | Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2 |
+| `komposte` | ja, darf erben | Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2. `[]` = hier gibt es keinen |
 
 ### Pflanzen
 | Feld | Pflicht | Bedeutung |
@@ -94,12 +95,12 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 ### Pflanzen
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
-| `trees` | ja, eigener Wert | Obstarten aus `OBST` |
+| `trees` | ja, eigener Wert | Obstarten aus `OBST`, mindestens zwei oder `[]` = hier wächst kein Baum |
 | `crops` | ja, eigener Wert | Kulturen aus `PLAN` |
 | `gaeste` | ja, eigener Wert | Pflanzen anderer Regionen (`28g-gaeste.js`): Saatfenster, 1 für Obstbäume, oder ein Satz, warum sie hier nicht gedeihen. Jede fremde Pflanze braucht einen Eintrag |
 | `win` | ja, eigener Wert | Saat- und Pflanzfenster je Kultur (Tag im Jahr) |
 | `cropNames` | freiwillig | Namen der Kulturen in der Landessprache, für Sprechblasen |
-| `hedges` | ja, eigener Wert | Hecken zur Wahl |
+| `hedges` | ja, eigener Wert | Hecken zur Wahl; `[]` = hier wächst keine |
 
 ### Tiere
 | Feld | Pflicht | Bedeutung |
@@ -117,7 +118,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 ### Tiere
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
-| `cats` | ja, eigener Wert | Nachbarskatzen, die zu Besuch kommen |
+| `cats` | ja, eigener Wert | Nachbarskatzen, die zu Besuch kommen; `[]` = keine |
 | `pets` | ja, eigener Wert | Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere |
 
 ### Figur
@@ -133,7 +134,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `shed` | ja, eigener Wert | Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit` |
-| `shedStyle` | ja, eigener Wert | Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen |
+| `shedStyle` | ja, eigener Wert | Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen, `kiste` heißt: keine Hütte, nur eine Werkzeugkiste |
 | `wiese` | freiwillig | `kraeuter` = Trockenwiese mit Wildkräutern statt Rasen (`93-wiese.js`), wird einmal im Jahr mit der Sense gemäht |
 | `house` | freiwillig | Wohnhaus am Gartenrand: Bauart (Katalog `HAUSBILD`), Seite, Länge und Tiefe in Bastelgröße (× 1,75 m), Farben. Fehlt das Feld, steht dort keins |
 | `gelaende` | freiwillig | Bausteine des Geländes, frei kombinierbar: `terrasse` (obere Ebene im Norden mit Treppe), `mauer` je Seite (Katalog `MAUERART`), `veranda` am Haus im Westen (ersetzt den Schuppen), `bach` mit Brücke, `innen` (ganzer Garten unter Glas, Klima aus `HUELLE`). Fehlt das Feld, ist der Garten eben. Aufbau und Folgen: `29-gelaende.js` |

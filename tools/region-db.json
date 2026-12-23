@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.56",
-    "generatedAt": "2026-12-23T16:50:08.871Z",
+    "generatedAt": "2026-12-23T17:22:30.377Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -7145,6 +7145,11 @@
       },
       "waterCap": 1200,
       "roofCatch": 0.8,
+      "grund": {
+        "rasen": "Auf den trockenen Terrassen wachsen Wildkräuter statt Rasen.",
+        "strom": "Die Terrasse liegt außerhalb des Dorfs, bis hierher reicht keine Leitung.",
+        "hahn": "Es gibt keinen Wasseranschluss. Gegossen wird aus der Zisterne."
+      },
       "wiese": "kraeuter",
       "recipes": [
         [

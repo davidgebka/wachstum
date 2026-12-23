@@ -93,6 +93,7 @@ const hedgeSideTxt = (s, kind) => {
   return e.n ? 'Bei ' + m1(HEDGE[kind].cut) + ' m Höhe verlieren ' + e.n + ' Felder (' + beetQs(e.beds) + ') im Juni ' + when + ' eine Stunde Sonne oder mehr.' : s === 'N' ? 'Ihr Schatten fällt nach Norden aus dem Garten: Die Beete bleiben in der Sonne.' : 'Die Beete bleiben in der Sonne, sie stehen weit genug weg.';
 };
 const hedgeDialog = (side0) => {
+  if (!GIBT.hecken) return;
   const free = ['N', 'W', 'O', 'S'].filter((s) => !hedgeOf(s));
   let kind = 'wild', side = side0 && free.includes(side0) ? side0 : free[0];
   if (!side) { toast('An allen Seiten wächst schon eine Hecke.'); return; }

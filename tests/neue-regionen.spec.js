@@ -71,10 +71,24 @@ test('Bekannte Lücken: Klima und Jahreslauf (Y2)', async () => {
   expect(da).toEqual(['Polarkreis: Tomaten reifen im Freien', 'Polarkreis: Oliven reifen', 'Südhalbkugel: Tomaten reifen im Winter']);
 });
 
-test('Bekannte Lücken: was heute nicht fehlen darf (Y5)', async () => {
+// prleer hat nichts davon: Hütte, Regenspeicher, Kompost, Bäume, Hecken, Katzen, Haustiere, Rasen, Strom, Hahn (Y5)
+test('Nichts ist selbstverständlich: Was fehlt, bietet das Spiel nicht an und nennt den Grund (Y5)', async () => {
+  const r = await rechner({ region: 'prleer' }).evaluate(() => window.__api.tx((o) => {
+    const s = window.__st, E = window.__E; s.day = 200; o.neuRechnen(); o.refresh(true);
+    const bau = E('bauenItems()'), alle = bau.flatMap((g) => g[1].filter(Boolean)), hier = bau.find((g) => g[0] === 'Gibt es hier nicht');
+    return { gruende: hier[1].map((q) => q[1]), zu: hier[1].every((q) => q[3]), angebot: alle.filter((q) => !q[3]).map((q) => q[0]).join('|'), ziele: E('GOALS.filter(([k]) => ZIELBRAUCHT[k] && !GIBT[ZIELBRAUCHT[k]]).length'), tut: E("tutWeg('take').concat(tutWeg('fresh')).map((q) => q.k)"),
+      aufgaben: Array.from({ length: 73 }, (_, i) => E('nTasks(' + (1 + 5 * i) + ')')).flat().map((t) => t.t).filter((t) => /Kompost|Tonne|Gießen|Katze|Obstbaum/.test(t)), voll: E('SIM.cat.length + SIM.tank.reduce((a, b) => a + b, 0) + heapLeft(200)'), kiste: E('SHN().n'), sperre: E('blockers().length') };
+  }));
+  expect(r.gruende).toHaveLength(10); expect(r.gruende).toContain('Gesperrt: Kein Kompost.'); expect(r.zu).toBe(true);
+  expect(r.angebot).not.toMatch(/Kompost|speicher|tonne|baum|Hecke|Schuppen|ausbauen/i); expect(r).toMatchObject({ ziele: 0, aufgaben: [], voll: 0, kiste: 'Werkzeugkiste' });
+  expect(r.tut).not.toContain('kompost'); expect(r.tut).not.toContain('giessen'); expect(r.tut.length).toBeGreaterThan(3);
+});
+
+// Jedes darf auch einzeln fehlen, in einer Region, die sonst alles hat
+test('Einzeln weggelassen: Speicher, Kompost, Katzen, Hütte, Bäume, Tiere (Y5)', async () => {
   const da = [];
-  for (const f of ['cats: []', 'komposte: []', 'tanks: []', 'haltbar: undefined', 'trees: []', 'hedges: []', 'pets: { arten: [], start: [], def: {}, names: {} }']) try {
-    await rechner({ region: 'prleer', felder: { prleer: f } }).evaluate(() => window.__api.tx((o) => { window.__st.day = 200; o.neuRechnen(); o.refresh(true); o.haltDialog(); }));
-  } catch (e) { da.push(f); }
-  expect(da).toEqual(['cats: []', 'komposte: []', 'tanks: []', 'haltbar: undefined']);
+  for (const f of ["tanks: []", "komposte: []", "cats: []", "shedStyle: 'kiste', tanks: ['ring']", "trees: []", "hedges: []", "haltbar: undefined", "pets: { arten: [], start: [], def: {}, names: {} }"]) try {
+    await rechner({ region: 'prsued', felder: { prsued: f } }).evaluate(() => window.__api.tx((o) => { for (const d of [15, 105, 200, 300]) { window.__st.day = d; o.neuRechnen(); o.refresh(true); window.__api.urgent(); } window.__E('perches(); blockers(); bauenItems()'); for (const q of ['kompostDialog', 'tankDialog', 'haltDialog', 'naturBuch']) o[q](); }));
+  } catch (e) { da.push(f + ': ' + e.message); }
+  expect(da).toEqual([]);
 });

@@ -157,4 +157,4 @@ const shedVorn = () => { const S = shedDim(), [x, z] = amHaus() ? shedW(-S.w / 2
 const rostLok = (n) => { const S = shedDim(); return [S.w * 0.24 + n * 0.86, S.d / 2 + 0.75]; }; // Platz des n-ten Trockenrosts vor der Hütte
 const werkbankLok = () => { const S = shedDim(); return amHaus() ? [S.w / 2 - 1.05, -S.d / 2 + 0.42] : [-S.w / 2 - 0.42, 0]; };
 const bodenY = () => (amHaus() ? GEL.veranda.y : 0);
-const SHN = () => (amHaus() ? { n: 'Veranda', am: 'an der Veranda', dach: 'Verandadach' } : { n: 'Schuppen', am: 'am Schuppen', dach: 'Schuppendach' });
+const SHN = () => (amHaus() ? { n: 'Veranda', am: 'an der Veranda', dach: 'Verandadach' } : GIBT.huette ? { n: 'Schuppen', am: 'am Schuppen', dach: 'Schuppendach' } : { n: 'Werkzeugkiste', am: 'an der Werkzeugkiste', dach: 'Werkzeugkiste' });

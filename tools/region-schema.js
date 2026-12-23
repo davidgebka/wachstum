@@ -31,7 +31,9 @@ const obj = (felder, offen) => (v) => {
   const fremd = offen ? [] : Object.keys(v).filter((k) => !(k in felder) && !(k + '?' in felder)); return fremd.length ? `unbekanntes Feld ${fremd.join(', ')}` : '';
 };
 // Kataloge aus dem gebauten Spiel, damit Schema und Katalog nicht auseinanderlaufen
-const { keys } = require('./kern');
+const { keys, wert } = require('./kern');
+const OFFEN = wert('Object.keys(TANKART).filter((k) => TANKART[k].offen)'); // Regenbecken, die sich ohne Dach füllen
+const ZIELBRAUCHT = wert('ZIELBRAUCHT'); // Ziel → was es dafür geben muss (88-sammeln.js)
 const TIERE = keys('PETSP'); // Haustierarten mit Zeichnung (PETSP, 16-haustiere.js)
 const NAMEN = eindeutig(liste(P.text, 3));
 const GESTEN = ['look', 'scrape', 'stretch', 'phone', 'buch', 'notiz', 'werkzeug', 'ferne']; // Leerlauf-Gesten mit Zeichnung (00n2-puppe-zeichnen.js)
@@ -50,6 +52,12 @@ const tier = (v) => obj({ sp: eins(...TIERE), n: P.text }, true)(v);
 
 // ---- Felder. pf: 'alle' (jedes Paket, auch wip) | 'live' (spielbar) | 'frei' (freiwillig); eigen: spielbare Regionen außer
 // Süddeutschland brauchen einen eigenen Wert, geerbt gilt nicht; ab: Etappe, die das Feld füllt, bis dahin nur ein Hinweis ----
+// Was fehlen darf (Etappe Y5) und woran man es im Paket erkennt; für alles Fehlende steht in `grund` ein Satz
+const FEHLT = {
+  rasen: (R) => R.can && !R.can.lawn, strom: (R) => R.can && !R.can.power, hahn: (R) => R.can && !R.can.tap, huette: (R) => R.shedStyle === 'kiste',
+  kompost: (R) => leer(R.komposte), speicher: (R) => leer(R.tanks), baeume: (R) => leer(R.trees), hecken: (R) => leer(R.hedges), katzen: (R) => leer(R.cats), tiere: (R) => R.pets && leer(R.pets.arten)
+};
+const leer = (v) => Array.isArray(v) && !v.length;
 const SCHEMA = {
   // Rahmen
   n: { g: 'Rahmen', pf: 'alle', eigen: 1, f: P.text, t: 'Name der Region' },
@@ -60,12 +68,13 @@ const SCHEMA = {
   intro: { g: 'Rahmen', pf: 'live', eigen: 1, f: (v) => (Array.isArray(v) && v.every((q) => Array.isArray(q) && q.length === 2) ? '' : 'Liste [Titel, Text] erwartet'), t: 'Einstieg beim ersten Besuch: drei Schritte [Titel, Text], was hier anders ist' },
   // Schalter und Profile
   can: { g: 'Schalter', pf: 'live', f: obj({ lawn: P.ja, power: P.ja, tap: P.ja }), t: 'Schalter: `lawn` Rasen und Mähen, `power` Strom (woher: `strom`), `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)`' },
+  grund: { g: 'Schalter', pf: 'frei', eigen: 1, f: obj(Object.fromEntries(Object.keys(FEHLT).map((k) => [k + '?', P.text]))), t: 'Warum es etwas hier nicht gibt, je ein deutscher Satz; Pflicht für alles, was fehlt (`rasen`, `strom`, `hahn`, `huette`, `kompost`, `speicher`, `baeume`, `hecken`, `katzen`, `tiere`). Steht im Spiel unter „Bauen“' },
   erweiterung: { g: 'Schalter', pf: 'live', eigen: 1, f: obj({ n: P.text, t: P.text, seite: eins('O', 'N', 'S', 'W'), m: zahl(2, 10), bild: eins(...keys('LANDBILD')), schritte: (v) => (Array.isArray(v) && v.length === 4 && v.every((s) => Array.isArray(s) && ['any', 'frost', 'dry'].includes(s[0]) && s[1] >= 1 && s[1] <= 10 && typeof s[2] === 'string' && s[2].length <= 30) ? '' : 'vier Abschnitte [Regel, Tage, Name] erwartet') }), t: 'Neues Land ab dem zweiten Gartenjahr: Seite, Breite in Metern und vier Arbeitsabschnitte (`29b-land.js`)' },
   strom: { g: 'Schalter', pf: 'frei', f: eins('solar', 'netz'), t: 'Woher der Strom kommt: `solar` Module auf dem Dach mit Akku (Standard), `netz` fester Anschluss am Haus. Gar keinen Strom gibt es mit `can.power: false`. Abfrage nur über `stromArt()`' },
   water: { g: 'Schalter', pf: 'live', f: obj({ quellen: liste(obj({ k: P.text, n: P.text, art: eins('regen', 'leitung', 'bach'), foerder: eins('selbst', 'keine'), t: P.text }, true), 1), geraete: liste(obj({ k: P.text, n: P.text, foerder: eins('hand', 'strom', 'selbst'), eff: zahl(0.3, 2), quellen: liste(P.text, 1) }, true), 1) }), t: 'Wasserquellen und Gießgeräte mit Wirkungsgrad; `art: bach` ersetzt das Leitungswasser als zweite Quelle, `becken` (Liter, offene m²) ist ein Überlaufbecken oberhalb des Speichers' },
-  tanks: { g: 'Schalter', pf: 'live', f: eindeutig(liste(eins(...keys('TANKART')), 1)), t: 'Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2' },
+  tanks: { g: 'Schalter', pf: 'live', f: eindeutig(liste(eins(...keys('TANKART')))), t: 'Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2. `[]` = hier gibt es keinen' },
   rankhilfen: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...keys('RANKART')), 1)), t: 'Rankhilfen von Anfang an (Katalog `RANKART`); alle anderen ab Jahr 2' },
-  komposte: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...keys('KOMPART')), 1)), t: 'Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2' },
+  komposte: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...keys('KOMPART')))), t: 'Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2. `[]` = hier gibt es keinen' },
   wald: { g: 'Pflanzen', pf: 'live', eigen: 1, f: werte(obj({ 'n?': P.text, 't?': P.text })), t: 'Bäume ohne Obst zur Wahl, Schlüssel aus `WALD` (`45b-wald.js`), dazu freiwillig eigener Name und Satz' },
   huelle: { g: 'Bauten', pf: 'live', eigen: 1, f: obj(Object.fromEntries(['kasten', 'tunnel', 'haus'].map((k) => [k, obj({ 'n?': P.text, 't?': P.text, 'form?': eins('glas', 'rohr'), farbe: topf, 'sockel?': topf })]))), t: 'Frühbeet, Folientunnel und Gewächshaus (`28h-huelle.js`): Farbe des Rahmens, dazu freiwillig eigener Name, Satz, `form` des Hauses (`glas` oder `rohr` mit Folie) und Farbe des Sockels' },
   waterCap: { g: 'Schalter', pf: 'frei', f: zahl(50, 20000), t: 'Fassungsvermögen des Speichers in Litern, sonst nach Ausbau' },
@@ -75,20 +84,20 @@ const SCHEMA = {
   veraltet: { g: 'Schalter', pf: 'frei', f: P.fn, t: 'Sehr alte Spielstände erkennen, die neu beginnen müssen: `(Garten) => ja/nein`' },
   start: { g: 'Schalter', pf: 'live', f: obj({ w: spanne(4, 24), d: spanne(4, 20), beete: spanne(1, 8), baeume: spanne(0, 6), abstand: zahl(0.2, 2), weg: zahl(0.3, 1.5), suedfrei: P.ja }), t: 'Regeln für erzeugte Startgärten: Spannen für Breite, Tiefe, Zahl der Beete und Bäume, Mindestabstand, Wegbreite, `suedfrei` = nichts Hohes südlich der Beete' },
   // Pflanzen
-  trees: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text, 2)), t: 'Obstarten aus `OBST`' },
+  trees: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text)), t: 'Obstarten aus `OBST`, mindestens zwei oder `[]` = hier wächst kein Baum' },
   crops: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text, 10)), t: 'Kulturen aus `PLAN`' },
   gaeste: { g: 'Pflanzen', pf: 'live', eigen: 1, f: werte((v) => (v === 1 || (typeof v === 'string' && v.trim()) ? '' : spanne(1, 366)(v))), t: 'Pflanzen anderer Regionen (`28g-gaeste.js`): Saatfenster, 1 für Obstbäume, oder ein Satz, warum sie hier nicht gedeihen. Jede fremde Pflanze braucht einen Eintrag' },
   win: { g: 'Pflanzen', pf: 'live', eigen: 1, f: werte(liste(TAG, 2)), t: 'Saat- und Pflanzfenster je Kultur (Tag im Jahr)' },
   cropNames: { g: 'Pflanzen', pf: 'frei', f: werte(P.text), t: 'Namen der Kulturen in der Landessprache, für Sprechblasen' },
-  hedges: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text, 1)), t: 'Hecken zur Wahl' },
+  hedges: { g: 'Pflanzen', pf: 'live', eigen: 1, f: eindeutig(liste(P.text)), t: 'Hecken zur Wahl; `[]` = hier wächst keine' },
   // Tiere
   birds: { g: 'Tiere', pf: 'alle', f: liste(obj({ k: P.text, n: P.text, p: liste(zahl(0, 1), 12), wo: eins('boden', 'sitz', 'stamm', 'luft'), pt: zahl(1, 3), t: P.text }, true), 15), t: 'Mindestens 15 Vogelarten mit Monatskurve und Rollen `wurm`, `laus`, `beere`' },
   birdCalls: { g: 'Tiere', pf: 'live', eigen: 1, f: liste((c) => P.text(typeof c === 'string' ? c : c.k), 4), t: 'Vogelstimmen aus `CALLK`' },
   fauna: { g: 'Tiere', pf: 'live', eigen: 1, f: werte(obj({ k: P.text, n: P.text, t: P.text }, true)), t: 'Wildtiere nach Rolle (`schnecke`, `mauer`, `laut` …)' },
   wild: { g: 'Tiere', pf: 'frei', eigen: 1, f: obj({ k: P.text, n: P.text, t: P.text }), t: 'Wilder Gast mit Hunger: `k` = cinghiale, kaninchen oder saru (`WILDART` in `41-schaeden.js`, Bild `67b-wildschwein.js`); fehlt das Feld, kommt keiner' },
   unkraut: { g: 'Pflanzen', pf: 'live', eigen: 1, f: obj({ stark: zahl(0.3, 2), arten: liste(obj({ n: P.text, form: eins('teppich', 'kraut', 'gras', 'schaft'), c: topf, von: TAG, bis: TAG, t: P.text }), 2) }), t: 'Unkraut in den Beeten (`28c-unkraut.js`): `stark` = Wuchs gegenüber Süddeutschland, `arten` mit Wuchsform, Farbe und Jahreszeit' },
-  cats: { g: 'Tiere', pf: 'live', eigen: 1, f: liste(obj({ id: P.text, n: P.text, fell: P.text, ch: P.text, dig: zahl(0, 3), p: zahl(1, 100), t: P.text }), 1), t: 'Nachbarskatzen, die zu Besuch kommen' },
-  pets: { g: 'Tiere', pf: 'live', eigen: 1, f: obj({ arten: eindeutig(liste(eins(...TIERE), 1)), start: liste(tier), def: werte((v) => (v && P.text(v.n) === '' ? '' : 'n fehlt')), names: werte(NAMEN), 'besuch?': eindeutig(liste(eins(...TIERE))) }), t: 'Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere' },
+  cats: { g: 'Tiere', pf: 'live', eigen: 1, f: liste(obj({ id: P.text, n: P.text, fell: P.text, ch: P.text, dig: zahl(0, 3), p: zahl(1, 100), t: P.text })), t: 'Nachbarskatzen, die zu Besuch kommen; `[]` = keine' },
+  pets: { g: 'Tiere', pf: 'live', eigen: 1, f: obj({ arten: eindeutig(liste(eins(...TIERE))), start: liste(tier), def: werte((v) => (v && P.text(v.n) === '' ? '' : 'n fehlt')), names: werte(NAMEN), 'besuch?': eindeutig(liste(eins(...TIERE))) }), t: 'Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere' },
   // Figur
   frei: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ n: P.text, was: eindeutig(liste(eins(...keys('UNLOCKS')))) }), t: 'Kleider und Tiere, die hier zu Hause sind: von Anfang an frei, in anderen Regionen ab Jahr 2 (`UNLOCKS` mit `heimat`); `n` = Ort im Hinweis' },
   chr: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ hats: liste(P.text), regen: obj({ farbe: topf, schnitt: eins('knebel', 'wachs', 'anzug'), stiefel: topf }), 'def?': werte(() => '') }), t: 'Kopfbedeckungen, Regenkleidung `regen` (Farbe, Schnitt, Stiefel) und Standardkleidung `def`' },
@@ -97,7 +106,7 @@ const SCHEMA = {
   pause: { g: 'Figur', pf: 'live', eigen: 1, f: obj({ n: P.text, kopf: P.text, ort: liste(P.text, 1), heiss: liste(P.text, 1), regen: liste(P.text, 1), schatten: zahl(10, 45), dauer: spanne(5, 300), essen: liste(P.text, 1), trinken: liste(P.text, 1), sprueche: liste(P.text, 3) }), t: 'Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche' },
   // Bauten und Ausstattung
   shed: { g: 'Bauten', pf: 'live', eigen: 1, f: obj({ wall: liste(P.text, 1), roof: liste(P.text, 1), cover: liste(P.text, 1), door: liste(P.text, 1), win: liste(P.text, 1), col: werte(liste((c) => (c === null ? '' : P.farbe(c)), 1)), 'kit?': (v) => P.text(v.wall) }), t: 'Baukasten der Hütte: erlaubte Teile, Farben, Startbau `kit`' },
-  shedStyle: { g: 'Bauten', pf: 'live', eigen: 1, f: eins(...keys('SHEDSTIL')), t: 'Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen' },
+  shedStyle: { g: 'Bauten', pf: 'live', eigen: 1, f: eins(...keys('SHEDSTIL')), t: 'Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen, `kiste` heißt: keine Hütte, nur eine Werkzeugkiste' },
   wiese: { g: 'Bauten', pf: 'frei', eigen: 1, f: eins('kraeuter'), t: '`kraeuter` = Trockenwiese mit Wildkräutern statt Rasen (`93-wiese.js`), wird einmal im Jahr mit der Sense gemäht' },
   house: { g: 'Bauten', pf: 'frei', eigen: 1, f: obj({ bild: eins(...keys('HAUSBILD')), seite: eins('W', 'N', 'O'), w: zahl(2, 7), d: zahl(1, 3), 'col?': werte(P.farbe) }), t: 'Wohnhaus am Gartenrand: Bauart (Katalog `HAUSBILD`), Seite, Länge und Tiefe in Bastelgröße (× 1,75 m), Farben. Fehlt das Feld, steht dort keins' },
   gelaende: { g: 'Bauten', pf: 'frei', eigen: 1, f: obj({ 'terrasse?': obj({ y: zahl(0.1, 0.8), d: zahl(2, 6), 'becken?': P.ja, 'toepfe?': P.ja }), 'mauer?': obj({ 'N?': eins(...keys('MAUERART')), 'O?': eins(...keys('MAUERART')), 'S?': eins(...keys('MAUERART')), 'W?': eins(...keys('MAUERART')) }), 'veranda?': obj({ y: zahl(0.1, 0.6), d: zahl(2.2, 2.2) }), 'bach?': obj({ ost: zahl(3, 8) }), 'innen?': eins(...keys('HUELLE')) }), t: 'Bausteine des Geländes, frei kombinierbar: `terrasse` (obere Ebene im Norden mit Treppe), `mauer` je Seite (Katalog `MAUERART`), `veranda` am Haus im Westen (ersetzt den Schuppen), `bach` mit Brücke, `innen` (ganzer Garten unter Glas, Klima aus `HUELLE`). Fehlt das Feld, ist der Garten eben. Aufbau und Folgen: `29-gelaende.js`' },
@@ -165,6 +174,17 @@ const checkRegion = (k, R, S) => {
   if (R.can && R.can.power === false && R.g0 && ((R.g0().shed || {}).kit || {}).solar) err.push('can.power ist false, aber der Startschuppen hat Solarmodule');
   if (R.pets) for (const a of R.pets.arten || []) for (const t of ['def', 'names']) if (!(R.pets[t] || {})[a]) err.push(`pets.${t}.${a}: fehlt`);
   if (Array.isArray(R.gesten) && R.era !== 'contemporary' && R.gesten.some((g) => g.k === 'phone')) err.push('gesten: Handy nur in der Gegenwart (E10)');
+  for (const [f, fehlt] of Object.entries(FEHLT)) { const g = (R.grund || {})[f];
+    if (fehlt(R) && !g) err.push(`grund.${f}: fehlt hier, das Paket muss sagen, warum`);
+    if (!fehlt(R) && g) err.push(`grund.${f}: steht da, obwohl es das hier gibt`); }
+  if (Array.isArray(R.trees) && R.trees.length === 1) err.push('trees: mindestens 2 oder keiner');
+  if (FEHLT.huette(R)) {
+    if ((R.can || {}).power && (R.strom || 'solar') === 'solar') err.push("shedStyle 'kiste': ohne Dach keine Solarmodule, also strom: 'netz' oder can.power: false");
+    if (Array.isArray(R.anker) && R.anker.some((a) => a.k === 'dach')) err.push("anker: dach ohne Hütte (shedStyle 'kiste')");
+    if ((R.haltbar || {}).ort === 'dach') err.push("haltbar.ort: dach ohne Hütte (shedStyle 'kiste')");
+    if ((R.tanks || []).some((t) => !OFFEN.includes(t))) err.push("tanks: ohne Hütte (shedStyle 'kiste') gibt es kein Regendach, nur offene Becken füllen sich");
+  }
+  for (const g of R.goals || []) if (ZIELBRAUCHT[g[0]] && FEHLT[ZIELBRAUCHT[g[0]]](R)) err.push(`goals: ${g[0]} braucht ${ZIELBRAUCHT[g[0]]}, das es hier nicht gibt`);
   const G = R.gelaende || {}, H = R.house;
   if (G.veranda && !(H && H.seite === 'W')) err.push("gelaende.veranda: braucht ein Haus auf der Westseite (house.seite: 'W')");
   if (!!G.veranda !== (R.shedStyle === 'engawa')) err.push("gelaende.veranda und shedStyle 'engawa' gehören zusammen");

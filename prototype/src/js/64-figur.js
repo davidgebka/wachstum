@@ -387,7 +387,7 @@ const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr); i
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
 const BIGT = { pond: 'spaten', cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
-const toolSpot = (k) => (k === 'kanne' || k === 'schlauch' ? { x: BARREL.x - 0.05, z: BARREL.z + tankMass().hd + 0.47 } : shedVorn());
+const toolSpot = (k) => (GIBT.speicher && (k === 'kanne' || k === 'schlauch') ? { x: BARREL.x - 0.05, z: BARREL.z + tankMass().hd + 0.47 } : shedVorn());
 const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
@@ -485,8 +485,8 @@ const blockers = () => {
   out.push(
     ...(amHaus() ? [['r', ...shedW(-SHED.w / 2 + 0.45, -SHED.d / 2 + 0.35), 0.4, 0.45]] : [['r', SHED.x, SHED.z, SHED.w / 2 + 0.2, SHED.d / 2 + 0.2]]), // Veranda: nur der Schrank versperrt den Weg
     ...(GARD.ups && GARD.ups.bench ? [['r', ...shedW(...werkbankLok()), 0.45, 0.8]] : []),
-    tk(BARREL), ...(GARD.tank2 ? [tk(BARREL2)] : []),
-    ['r', GARD.heap.x, GARD.heap.z, 0.58, 0.58]
+    ...(GIBT.speicher ? [tk(BARREL)] : []), ...(GARD.tank2 ? [tk(BARREL2)] : []),
+    ...(GIBT.kompost ? [['r', GARD.heap.x, GARD.heap.z, 0.58, 0.58]] : [])
   );
   if (GARD.heap2) out.push(['r', GARD.heap2.x, GARD.heap2.z, 0.58, 0.58]);
   if (GARD.pile) out.push(['c', GARD.heap.x + 0.75, GARD.heap.z + 0.05, 0.34]);

@@ -21,11 +21,13 @@ const artKarten = (kat, akt, frei, bilder, zusatz, geht) => '<div class="dekoGri
   return '<div class="dekoCard artCard' + (ok ? '">' : ' lock" data-sperr="Ab Jahr 2">') + (bilder[k] ? '<img src="' + bilder[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + esc(A.n) + '</b><small>' + esc(A.t) + zusatz(k, A) + (ok ? (platz ? '' : ' · Daneben ist dafür kein Platz.') : ' · Gesperrt: Ab Jahr 2') + '</small></div><button class="btn' + (da ? ' ghost' : '') + '" data-art="' + k + '"' + (da || !ok || !platz ? ' disabled' : '') + '>' + (da ? 'Steht da' : ok ? 'Aufstellen' : 'Gesperrt') + '</button></div>'; }).join('') + '</div>';
 const artKap = (k) => { const A = TANKART[k]; return A.kap || (REG.waterCap || (GARD.ups && GARD.ups.tank500 ? 500 : TANK1)); };
 const tankDialog = () => {
+  if (!GIBT.speicher) return;
   const b = artBilder(Object.keys(TANKART), (G, k) => tankModell(G, k));
   modal('<div class="kicker">Regenwasser</div><h2 id="dlgT">Regenspeicher wählen</h2><div class="note">Was drin ist, zieht mit um, soweit es passt. Größer heißt mehr Vorrat, aber es füllt sich nur so schnell, wie das Dach Regen liefert.</div>' + artKarten(TANKART, tankArtK(), tankFrei, b, (k) => ' · ' + artKap(k) + ' l', tankPasst),
     (el) => el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { const k = q.dataset.art; dlgClose = null; dlg.close(); if (TANKART[k].frei) { tankPlaceStart(k); return; } CMD.tankArt(k); undoToast(TANKART[k].n + ' steht ' + SHN().am + '.'); }; }));
 };
 const kompostDialog = () => {
+  if (!GIBT.kompost) return;
   const b = artBilder(Object.keys(KOMPART), (G, k) => kompostModell(G, k));
   modal('<div class="kicker">Kompost</div><h2 id="dlgT">Kompost gestalten</h2><div class="note">Jede Bauart hält Luft, Regen und Wärme anders.</div>' + artKarten(KOMPART, kompArtK(), kompFrei, b, (k) => ' ' + KPART[k].t, () => true),
     (el) => el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { const k = q.dataset.art; dlgClose = null; dlg.close(); CMD.kompArt(k); undoToast(KOMPART[k].n + ' steht im Garten.'); }; }));

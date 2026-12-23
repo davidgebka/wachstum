@@ -15,6 +15,7 @@ const KPART = {
 const HEAPACT = ['turn', 'braun', 'kwasser'];
 const heapActs = (y) => { const o = {}; ACTS.forEach((e) => { if (HEAPACT.includes(e.t) && (e.y || Y0) === y) (o[e.d] = o[e.d] || {})[e.t] = 1; }); return o; };
 const heapSim = () => {
+  if (!GIBT.kompost) { const L = () => new Float32Array(368); return { raw: L(), mat: L(), buy: 0 }; }
   const h0 = st.heap0 && st.heap0[0] === st.year ? st.heap0 : [st.year].concat(KP.start), F = () => new Float32Array(368), R = F(), M = F(), S = F(), W = F(), L = F(), T = F(), gr = F(), br = F(), use = {}, akt = heapActs(st.year), A = KPART[kompArtK()];
   GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const k = 110 * Math.pow(r.geo.R[250] / 1.1, 2); for (let d = 251; d <= 366; d++) br[d] += k * Math.max(0, r.leaf[d - 1] - r.leaf[d]); }); // Herbstlaub
   const zaeh = F(); let zae = 0; if (waldListe().length) for (let d = 1; d <= 366; d++) { const [a, z] = waldStreu(d); br[d] += a; zaeh[d] = z; } // Laub von Eiche und Walnuss, Nadeln: rottet langsam
@@ -66,5 +67,5 @@ const heapWerte = (d) => { const H = SIM.heap, q = dI(d); return !H || !H.temp ?
 const heapNeu = (t, d) => !ACTS.some((e) => e.t === t && (e.y || Y0) === st.year && d - e.d >= 0 && d - e.d < (t === 'turn' ? KP.umAbstand : 3));
 const HEAPTXT = { turn: ['Umsetzen', 'Umgesetzt: Der Haufen bekommt Luft und wird wieder warm.'], braun: ['Braunes untermischen', KP.braunL + ' l Häcksel, Stroh und Karton untergemischt: Das saugt Nässe auf und nimmt den Geruch.'], kwasser: ['Haufen gießen', 'Zwei Kannen Wasser auf den Haufen: Jetzt arbeitet er weiter.'] };
 // eine Aufgabe, wenn der Haufen Hilfe braucht (das Umsetzen im März steht schon im Kalender)
-const heapTask = (d) => { const s = heapStand(d), im = d >= 70 && d <= 100; return s[2] && heapNeu(s[2], d) && ['faul', 'nass', 'trocken'].includes(s[0]) && !(im && s[2] === 'turn') ? { b: -1, act: s[2], t: 'Kompost: ' + s[1], n: false } : null; };
+const heapTask = (d) => { if (!GIBT.kompost) return null; const s = heapStand(d), im = d >= 70 && d <= 100; return s[2] && heapNeu(s[2], d) && ['faul', 'nass', 'trocken'].includes(s[0]) && !(im && s[2] === 'turn') ? { b: -1, act: s[2], t: 'Kompost: ' + s[1], n: false } : null; };
 const heapTun = (t) => { const d = Math.floor(st.day); if (!heapNeu(t, d)) return; CMD.heapAct(t); if (isCozy()) figDo(heapSpot(), t === 'kwasser' ? 'water' : 'kneel', LINE[t] || sayV('done'), t === 'kwasser' ? drop : heart, t); toast(HEAPTXT[t][1]); renderPanel(); };

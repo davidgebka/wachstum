@@ -29,7 +29,7 @@ const beetLeer = (id, d) => { const b = BEDS.find((q) => q.id === id); return !!
 const VORH = {
   wasser: {
     n: 'Zweiter Regenspeicher', tage: 1, fertig: 'Ein zweiter Regenspeicher steht.',
-    such: (d) => { const t = dryDays(dI(d)); return !GARD.tank2 && !tankMass().frei && t >= 10 ? { x: BARREL.x, z: BARREL.z, g: 'Der Regenspeicher war dieses Jahr schon ' + t + ' Tage leer.' } : null; },
+    such: (d) => { if (!GIBT.speicher) return null; const t = dryDays(dI(d)); return !GARD.tank2 && !tankMass().frei && t >= 10 ? { x: BARREL.x, z: BARREL.z, g: 'Der Regenspeicher war dieses Jahr schon ' + t + ' Tage leer.' } : null; },
     ok: () => !GARD.tank2 && !tankMass().frei, tu: () => { GARD.tank2 = true; placeProps(); buildGrid(); resim(); }, weg: () => { delete GARD.tank2; placeProps(); buildGrid(); resim(); return true; }
   },
   tonne500: {
@@ -78,7 +78,7 @@ const VORH = {
   kompost: {
     n: 'Kompost näher ans Beet', tage: 2, fertig: 'Der Kompost liegt jetzt näher an den Beeten.',
     such: (d) => {
-      if (WX.tmin[dI(d)] < 0) return null; const weit = (x, z) => GARD.beds.reduce((s, b) => s + Math.hypot(b.x - x, b.z - z), 0) / GARD.beds.length, w0 = weit(GARD.heap.x, GARD.heap.z); if (w0 < 4) return null;
+      if (WX.tmin[dI(d)] < 0 || !GIBT.kompost) return null; const weit = (x, z) => GARD.beds.reduce((s, b) => s + Math.hypot(b.x - x, b.z - z), 0) / GARD.beds.length, w0 = weit(GARD.heap.x, GARD.heap.z); if (w0 < 4) return null;
       const A = pzFuer('heap'), p = vorhBeste(vorhListe((x, z) => (kompostFrei(A, x, z) ? { x, z } : null)), (c) => -weit(c.x, c.z)); return p && weit(p.x, p.z) < 0.65 * w0 ? { x: p.x, z: p.z, g: 'Der Weg vom Kompost zu den Beeten ist im Schnitt ' + w0.toFixed(0) + ' Meter lang.' } : null;
     },
     ok: (v) => kompostFrei(pzFuer('heap'), v.x, v.z), tu: (v) => { const r = { ox: GARD.heap.x, oz: GARD.heap.z }; GARD.heap.x = v.x; GARD.heap.z = v.z; applyGarden(false); return r; },
@@ -120,7 +120,7 @@ Object.assign(VORH, {
   },
   hecke: {
     n: 'Hecke pflanzen', tage: 3, fertig: 'Die junge Hecke ist gepflanzt.',
-    such: (d) => { if ((GARD.hedges || []).length || (d > 85 && d < 280)) return null; const k = (REG.hedges || ['wild'])[0], s = ['N', 'O', 'W'].find((q) => q !== hausSeite() && !(landDef() && !landFertig() && landDef().seite === q) && !hedgeShadeEst(q, k).n) /* nicht vors Haus, nicht vor den Blick (Süden) und nicht dorthin, wo noch Land dazukommt */; return s ? Object.assign({ id: s, g: 'Im ' + HSIDE[s] + ' ist der Rand frei: Dort nimmt sie den Beeten keine Sonne und gibt Vögeln Schutz.' }, heckOrt(s)) : null; },
+    such: (d) => { if (!GIBT.hecken || (GARD.hedges || []).length || (d > 85 && d < 280)) return null; const k = (REG.hedges || ['wild'])[0], s = ['N', 'O', 'W'].find((q) => q !== hausSeite() && !(landDef() && !landFertig() && landDef().seite === q) && !hedgeShadeEst(q, k).n) /* nicht vors Haus, nicht vor den Blick (Süden) und nicht dorthin, wo noch Land dazukommt */; return s ? Object.assign({ id: s, g: 'Im ' + HSIDE[s] + ' ist der Rand frei: Dort nimmt sie den Beeten keine Sonne und gibt Vögeln Schutz.' }, heckOrt(s)) : null; },
     ok: (v) => !!HSIDE[v.id] && !hedgeOf(v.id), tu: (v) => { CMD.hedge(v.id, (REG.hedges || ['wild'])[0]); hedgeK = ''; }, weg: (e) => { if (!hedgeOf(e.id)) return false; CMD.hedge(e.id, null); hedgeK = ''; return true; }
   },
   tier: {

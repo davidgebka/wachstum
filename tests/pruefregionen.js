@@ -26,8 +26,9 @@ const PAKET = {
   prsued: LAND('S', 'bambusgras') + ", house: { bild: 'bauernhaus', seite: 'N', w: 4, d: 1.5 }, gelaende: { bach: { ost: 3.5 }, mauer: { W: 'hang', O: 'klippe', S: 'hang' } }, shedStyle: 'naya', edge: {}",
   // alles unter Glas, Haus im Osten, Land im Westen
   prpolar: LAND('W', 'brombeeren') + ", house: { bild: 'einfach', seite: 'O', w: 4, d: 1.5 }, gelaende: { innen: 'haus' }, shedStyle: 'gartenhaus', edge: { N: 'trockenmauer' }, can: { lawn: false, power: true, tap: true }",
-  // fast nichts vorhanden: ein kleines Beet, sonst alles leer, was heute schon leer sein darf
-  prleer: `house: undefined, gelaende: undefined, edge: {}, shedStyle: 'gartenhaus', can: { lawn: false, power: false, tap: false }, trees: [], hedges: [], anker: [], fauna: {}, wald: {}, nutz: {}, wild: undefined, erweiterung: undefined, unkraut: undefined,
+  // fast nichts vorhanden: ein kleines Beet und eine Werkzeugkiste, sonst ist alles leer (Etappe Y5)
+  prleer: `house: undefined, gelaende: undefined, edge: {}, shedStyle: 'kiste', tanks: [], komposte: [], cats: [], haltbar: undefined, can: { lawn: false, power: false, tap: false }, trees: [], hedges: [], anker: [],
+    grund: { rasen: 'Kein Rasen.', strom: 'Kein Strom.', hahn: 'Kein Hahn.', huette: 'Keine Hütte.', kompost: 'Kein Kompost.', speicher: 'Kein Speicher.', baeume: 'Keine Bäume.', hecken: 'Keine Hecken.', katzen: 'Keine Katzen.', tiere: 'Keine Haustiere.' }, fauna: {}, wald: {}, nutz: {}, wild: undefined, erweiterung: undefined, unkraut: undefined,
     rankhilfen: [], huelle: {}, gesten: [], birdCalls: [], amb: [], music: undefined, recipes: [], goals: [], chapters: [], pets: { arten: [], start: [], def: {}, names: {} }, deko: {}, pergola: undefined, chr: { hats: [], regen: S.chr.regen },
     g0: () => ({ name: 'leer', loc: 'prleer', lawn: { w: 8, d: 6 }, trees: [], beds: [{ id: 'I', name: 'x', x: 0, z: 0, type: 'boden', h: 0.14, wc: 60, n0: 9, minr: 0.06, rows: ['TTTT'] }], paths: [], heap: { x: 3, z: 2 }, shed: { x: -3, z: -2 } })`
 };

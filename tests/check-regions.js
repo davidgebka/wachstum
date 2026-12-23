@@ -78,7 +78,7 @@ for (const [k, R] of Object.entries(REGIONS)) {
   if (R.wip) continue; // Strenge Vollständigkeitsprüfung nur für spielbare Regionen
 
   if (!R.gardenName) bad(`${k}: missing gardenName`);
-  if (!Array.isArray(R.trees) || R.trees.length < 2) bad(`${k}: missing/too few trees`);
+  if (!Array.isArray(R.trees) || R.trees.length === 1) bad(`${k}: missing/too few trees`);
   else R.trees.forEach((t) => { if (!obstKeys.has(t)) bad(`${k}: unknown tree '${t}'`); });
 
   if (!Array.isArray(R.crops) || R.crops.length < 10) bad(`${k}: missing/too few crops`);

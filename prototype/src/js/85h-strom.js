@@ -107,7 +107,7 @@ let lightsKey = '';
 const LMAX = 9, LMIN = 1.2, PFOSTENH = 2.3;
 const ankerListe = () => {
   const out = [], add = (k, id, n, p, max) => out.push({ k, id: k + ':' + id, n, p, max: max || LMAX }), L = GARD.lawn, V = (x, y, z) => new THREE.Vector3(x, y, z);
-  (REG.anker || [{ k: 'dach' }]).forEach(({ k, max }) => {
+  (REG.anker || [{ k: 'dach' }]).filter((a) => GIBT.huette || a.k !== 'dach').forEach(({ k, max }) => {
     if (k === 'dach') ['kl', 'kr', 'hl', 'hr'].forEach((q) => add(k, q, SHN().dach, shedPt(q), max));
     if (k === 'baum') GARD.trees.forEach((t) => add(k, t.id, OBST[t.art].baum || OBST[t.art].n, V(t.x, Math.max(1.2, ulOf(t.art, t.ul).stem + 0.2), t.z), max));
     if (k === 'pergola' && REG.pergola) { const g = REG.pergola, z = -0.2 - L.d / 2 + g.zN; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b], i) => add(k, i, 'Pergola', V(g.x + a * (g.w / 2 - 0.06), (g.y || 0) + g.h, z + b * (g.d / 2 - 0.06)), max)); }
@@ -125,6 +125,7 @@ const ankerWeit = (a, b) => a.p.distanceTo(b.p), ankerOk = (a, b) => a.id !== b.
 const lightsAnker = (L) => {
   const E = lightEnds(L), all = ankerListe(), kb = { k: 'dach', id: 'dach:kb', n: SHN().dach, p: shedPt('kb') }, find = (id) => (id === 'dach:kb' ? kb : all.find((x) => x.id === id));
   let a = find(E.a), b = E.b === 'baum' && a ? all.filter((x) => x.k === 'baum').sort((p, q) => ankerWeit(a, p) - ankerWeit(a, q))[0] : find(E.b);
+  if (!GIBT.huette && (!a || !b || a === b || a === kb || b === kb)) { a = null; for (const p of all) { b = all.find((q) => ankerOk(p, q)); if (b) { a = p; break; } } }
   if (!a || !b || a === b) { a = { k: 'dach', n: SHN().dach, p: shedPt('kl') }; b = { k: 'dach', n: SHN().dach, p: shedPt('kr') }; }
   return [a, b];
 };

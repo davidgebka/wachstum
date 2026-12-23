@@ -86,6 +86,7 @@ const treePlaceGo = () => {
 // Obstart und Sorte; in Planen zusätzlich die Unterlage. Gärtnern nimmt die Unterlage nach der Regel czUl (schwächste ab 3 m). Danach die Platzwahl.
 const czUl = (k) => OUL[k].slice().sort((a, b) => a.H - b.H).find((u) => u.H >= 3) || OUL[k][0];
 const treeChoose = () => {
+  if (!baumArten().length) return;
   if (GARD.trees.length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
   const cz = isCozy();
   const draw = (focus) => {
@@ -113,6 +114,6 @@ const treeChoose = () => {
 const treePlantTime = (d) => (d >= seas('pflanzHerbstVon') && d <= seas('pflanzHerbstBis')) || (d >= seas('pflanzFruehVon') && d <= seas('pflanzFruehBis'));
 ACT.czTreeShop = () => treeChoose();
 ACT.addTree = () => treeChoose();
-const czTreePlantCard = (d) => (GARD.trees.length >= 6 ? '' : treePlantTime(d)
+const czTreePlantCard = (d) => (GARD.trees.length >= 6 || !baumArten().length ? '' : treePlantTime(d)
   ? '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="11" y="12" width="2.4" height="9" rx="1" fill="' + UIC.iconStamm + '"/><circle cx="12" cy="9" r="6.5" fill="' + UIC.iconLaub + '"/><circle cx="9.5" cy="8" r="1.2" fill="' + UIC.iconApfel + '"/><circle cx="14.5" cy="10.5" r="1.2" fill="' + UIC.iconApfel + '"/></svg></span><p>Pflanzzeit für Obstbäume<small>Einen Baum aussuchen und den Platz im Garten wählen</small></p><button class="czGo" data-act="czTreeShop">Baum pflanzen</button></div>'
   : '<button class="btn ghost czTreeAdd" data-act="czTreeShop">Obstbaum pflanzen</button>');
