@@ -35,7 +35,7 @@ Dazu kommt, was David aus den [offenen Ideen](#offene-ideen--zu-entscheiden) aus
 
 ## Offene Ideen – zu entscheiden
 
-Aus den alten Roadmaps, Reviews und dem Zweig `serene-pasteur` gesammelt und gegen das Spiel geprüft: Nichts davon gibt es schon. **Nichts hier ist eingeplant, bevor David es auswählt.** Der Vorschlag in der letzten Spalte ist nur eine Empfehlung.
+Aus den alten Roadmaps, Reviews und dem Zweig `serene-pasteur` gesammelt und gegen das Spiel geprüft: Nichts davon gibt es schon. **Nichts hier ist eingeplant, bevor David es auswählt.** Der Vorschlag in der letzten Spalte ist nur eine Empfehlung. I11 und I12 stehen ausführlich [hier](archiv/ideen-permakultur-und-baeume.md).
 
 ### Klein, passt vor Island
 
