@@ -125,3 +125,17 @@ test('Handy: Stufen-Umschalter mit vier Stufen und Tutorial-Hinweis passen', asy
   expect(await page.evaluate(() => [window.__api.stufe(), window.__api.tut().tut])).toEqual(['plan', null]);
   expect(errors).toEqual([]);
 });
+
+test('Handy (X11): die erste Aufgabe ist ganz zu sehen, die Knöpfe stehen in einer Reihe, „Zeit“ zeigt, was ansteht', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' });
+  await page.evaluate(() => { window.__st.chrAuto = 0; window.__st.speed = 0; });
+  await reiter(page, 'heute'); await page.waitForTimeout(600);
+  const [panel, karte] = [await page.locator('#secPlant').boundingBox(), await page.locator('#secPlant .czCard').first().boundingBox()];
+  expect(karte.y + karte.height).toBeLessThanOrEqual(panel.y + panel.height + 1);
+  const ys = await page.evaluate(() => [...document.querySelectorAll('#schnell button,#czTools button')].map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width)]; }));
+  expect(new Set(ys.map((y) => y[0])).size).toBe(1); ys.forEach((y) => expect(y[1]).toBeGreaterThanOrEqual(44));
+  await reiter(page, 'zeit'); await expect(page.locator('#zeitAnst')).toBeVisible();
+  const tempo = await page.locator('.tempo').boundingBox(), leiste = await page.locator('#secTime').boundingBox(); expect(tempo.y + tempo.height).toBeLessThanOrEqual(leiste.y + leiste.height);
+  await page.click('#zeitAnst'); await expect(page.locator('.sideTabs [data-st=heute]')).toHaveAttribute('aria-selected', 'true');
+  expect(errors).toEqual([]);
+});

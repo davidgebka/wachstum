@@ -5,19 +5,19 @@
 // el: alle Bedienelemente, die gesperrt werden, solange die Kennung fehlt. ziel: worauf das Tutorial zeigt (sonst el).
 // Freigeschaltete Kennungen stehen im Profil (st.tut = { i, fr }). st.tut === null heißt: alles frei (alter Spielstand, Überspringen, Stufe Planen).
 const KENN = {
-  saeen: { n: 'Säen', el: ['[data-act=czPick]', '[data-act=czPlant]', '.czGo[data-a=follow]'], ziel: ['#seedSheet .pk', '#secPlant [data-act=czPick]', '.czBed', '.czBeds'] },
-  giessen: { n: 'Gießen', el: ['.czAct[data-t=water]', '.czGo[data-a=water]', '[data-o=water]', '[data-act=czWaterMode]'], ziel: ['.czAct[data-t=water]', '.czBed'] },
+  saeen: { n: 'Säen', el: ['[data-act=czPick]', '[data-act=czPlant]', '.czGo[data-a=follow]'], ziel: ['#seedSheet .pk:not([data-ab])', '#seedSheet .czMore', '#secPlant [data-act=czPick]:not([data-nach])', '.czCell[aria-label^="frei"]', '#secPlant [data-act=czClear]', '.czBed', '.czBeds'] },
   wetter: { n: 'Wetter', el: ['.czDay > div > span'], ziel: ['.czDay'] },
+  giessen: { n: 'Gießen', el: ['.czAct[data-t=water]', '.czGo[data-a=water]', '[data-o=water]', '[data-act=czWaterMode]'], ziel: ['.czAct[data-t=water]', '.czBed'] },
   rast: { n: 'Pause', el: ['[data-o=rast]'], ziel: ['[data-o=rast]'] },
   ernten: { n: 'Ernten', el: ['[data-act=czHarvest]', '.czGo[data-a^=harvest]'], ziel: ['[data-act=czHarvest]', '.czGo[data-a^=harvest]'] },
   kompost: { n: 'Kompost', el: ['.czAct[data-t=comp]', '.czGo[data-a=comp]', '.czGo[data-a=turn]', '[data-o=comp]', '[data-o=turn]'], ziel: ['.czAct[data-t=comp]', '.czGo[data-a=comp]', '.czGo[data-a=turn]', '.czBed'] },
-  baeume: { n: 'Bäume', el: ['[data-act=czTreeShop]', '[data-act=addTree]', '[data-o=tree]', '.czGo[data-a^="T:"]:not([data-a="T:hotel"])', '.czGo[data-a=cut]'], ziel: ['[data-act=czTreeShop]'] },
+  wuenschen: { n: 'Wünschen', el: ['[data-act=czWish]', '[data-act=czWishGo]'], ziel: ['[data-act=czWish]'] },
   planen: { n: 'Planen', el: ['[data-kenn=planen]'], ziel: ['[data-kenn=planen]'] },
   // Spätere Freischaltungen ohne eigenen Schritt: frei, sobald das Tutorial zu Ende ist
+  baeume: { n: 'Bäume', el: ['[data-act=czTreeShop]', '[data-act=addTree]', '[data-o=tree]', '.czGo[data-a^="T:"]:not([data-a="T:hotel"])', '.czGo[data-a=cut]'], ziel: ['[data-act=czTreeShop]'] },
   zuschauen: { n: 'Zuschauen', el: ['[data-kenn=zuschauen]'], ziel: ['[data-kenn=zuschauen]'] },
   nisthilfe: { n: 'Nisthilfe', el: ['.czGo[data-a="T:hotel"]', '[data-act=tStruct][data-k=hotel]'], ziel: ['.czGo[data-a="T:hotel"]'] },
   rundgang: { n: 'Rundgang', el: ['[data-act=czRund]'], ziel: ['[data-act=czRund]'] },
-  wuenschen: { n: 'Wünschen', el: ['[data-act=czWish]', '[data-act=czWishGo]'], ziel: ['[data-act=czWish]'] },
   jahr: { n: 'Jahr abschließen', el: ['[data-act=czYear]'], ziel: ['[data-act=czYear]'] },
   werkzeug: { n: 'Werkzeuge', el: ['#czTools button'], ziel: ['#czTools button'] },
   // übrige Aufgabenkarten (Schnecken, Blätter, Vlies, Netz, Futterhaus, Rasen …) und Karten ohne eigene Handlung

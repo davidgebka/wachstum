@@ -293,10 +293,10 @@ REGDEF.lig = (S) => ({
   goals: [
     ['plan', 'Erste Terrassenpläne', 'Ein Beet auf der fascia neu belegt'],
     ['folge', 'Nachkultur', 'Eine Folgekultur nach der Ernte angehängt'],
-    ['ernte1', 'Erste Ernte', 'Das erste Gemüse vom Orto ist reif'],
+    ['ernte1', 'Erntereif', 'Das erste Gemüse vom Orto ist reif'],
     ['korbT', 'Pomodori-Korb', 'Tomaten selbst geerntet'],
-    ['tomate', 'Rot und reif', 'Die erste Tomate geerntet'],
-    ['kg10', 'Zehn Kilo', '10 kg in einer Saison geerntet'],
+    ['tomate', 'Rot und reif', 'Die erste Tomate ist reif'],
+    ['kg10', 'Zehn Kilo', '10 kg in einer Saison'],
     ['tonne', 'Zisternen-Haushalt', 'Das Beet aus der Zisterne versorgt'],
     ['tonne2', 'Zweite Zisterne', 'Eine zweite Zisterne angelegt'],
     ['bienen', 'Macchia-Blüte', 'Sechs Felder blühen gleichzeitig'],
@@ -306,10 +306,10 @@ REGDEF.lig = (S) => ({
     ['rezept1', 'Ligurische Küche', 'Genug für ein regionales Rezept geerntet'],
     ['rezepte', 'Cucina ligure', 'Fünf ligurische Rezepte freigeschaltet'],
     ['baum', 'Terrassenbaum', 'Einen Oliven-, Feigen- oder Zitronenbaum gepflanzt'],
-    ['obst1', 'Eigene Ernte', 'Die ersten Oliven, Feigen oder Zitronen geerntet'],
+    ['obst1', 'Eigenes Obst', 'Die ersten Oliven, Feigen oder Zitronen sind reif'],
     ['vogel5', 'Küstenvögel', 'Fünf ligurische Vogelarten in einem Jahr gesehen'],
     ['vogel12', 'Ornithologe', 'Zwölf Vogelarten in einem Jahr gesehen'],
-    ['samen', 'Saatgut-Archiv', 'Acht Samentüten gesammelt'],
+    ['samen', 'Saatgut-Archiv', 'Samen von acht Kulturen gesammelt'],
     ['jahr2', 'Zweites Jahr', 'Ein ganzes Mittelmeerjahr abgeschlossen']
   ],
   chapters: [

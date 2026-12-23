@@ -78,7 +78,9 @@ test('Rundgang erledigt die kleinen Pflichten auf einmal, Entscheidungen bleiben
   await page.click('.czRund');
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => window.__api.rg().length)).toBe(0);
-  expect(await page.evaluate(() => window.__st.pick.length)).toBeGreaterThan(k0);
+  // seit Etappe X (E30) bleibt das Ernten in „Gärtnern“ beim Spieler: Der Korb ist wie vorher, die reifen Beete stehen weiter auf der Liste
+  expect(await page.evaluate(() => window.__st.pick.length)).toBe(k0);
+  await expect(page.locator('[data-act=czDo][data-a=harvest]').first()).toBeVisible();
   expect(await page.evaluate(() => window.__api.tx((o) => o.TACTS.length))).toBeGreaterThan(a0);
   // Schnitt am Baum ist eine Entscheidung und bleibt stehen
   expect(await page.evaluate(() => window.__api.tx((o) => o.TACTS.filter((e) => e.t === 'cut' && e.y === window.__st.year && e.d === 175).length))).toBe(0);
@@ -114,7 +116,8 @@ test('Schöne Momente: Aufgehen und Blühen kommen als gute Nachricht', async ({
   // Obstbäume blühen
   const bl = await page.evaluate(() => window.__api.tx((o) => Math.round(o.TSIM[o.GARD.trees[0].id].bloom)));
   expect((await page.evaluate((d) => window.__api.moments(d), bl)).join(' ')).toContain('blüht');
-  // beim Vorspulen werden sie gesammelt und danach erzählt
+  // beim Vorspulen werden sie gesammelt und danach erzählt (ohne die Halte zur Säzeit im ersten Jahr, Etappe X: sonst steht die Zeit schon vor dem Aufgehen)
+  await page.evaluate(() => { window.__st.t0 = null; });
   await page.evaluate((d) => { window.__st.day = d + 3; }, d);
   await page.waitForTimeout(200);
   await page.click('.tempo [data-skip="1"]', { modifiers: ['Shift'] });

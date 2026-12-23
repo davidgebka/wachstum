@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 23. Dezember 2026, `v0.48`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 23. Dezember 2026, `v0.56`.** Spielbar sind Süddeutschland, Ligurien und Japan (Tōhoku). Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -11,7 +11,8 @@
 | **V** | [Kleine Ergänzungen](#etappe-v--kleine-ergänzungen-) (I1–I5), dazu das Kaninchen | ✅ 23.12. |
 | **F7.8** | Farben der Oberfläche abnehmen | wartet auf die neue Palette, die David getrennt entwirft |
 | **W** | [Garten erweitern](#etappe-w--garten-erweitern) (I9–I13) | ✅ 23.12. (`v0.48` bis `v0.52`) |
-| **7** | Island (Gewächshaus, 2030) | danach, erst auf Davids Go |
+| **X** | [Erste Stunde](#etappe-x--erste-stunde-) (X1–X11): Einstieg für neue Spieler | ✅ 23.12. (`v0.53` bis `v0.56`) |
+| **7** | Island (Gewächshaus, 2030) | nach X, erst auf Davids Go |
 | **8** | New York, Community Garden (1970er) | danach |
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
 | **10 ff.** | Kenia; in Klammern Kerala, Xochimilco, Aotearoa | später |
@@ -34,6 +35,35 @@ In dieser Reihenfolge. I11 und I12 stehen ausführlich [hier](archiv/ideen-perma
 | **I11** | ✅ **Bäume ohne Obst:** Linde, Birke, Eiche, Walnuss, Kiefer; Fächerahorn und Rotkiefer in Japan, Pinie, Zypresse und Steineiche in Ligurien (`v0.50`, `docs/modell.md`, 2) | groß |
 | **I12** | ✅ **Permakultur:** Hügelbeet, Kräuterspirale, Schlüssellochbeet, Zuckermais und „drei Schwestern“, Jauchen, Totholzhecke, Zonenplan (`v0.51`, `docs/modell.md`, 2) | groß |
 | **I13** | ✅ **Samen, Jungpflanze oder veredelt:** Auswahl im Beet und beim Planen, mit Vergleich von Preis, Arbeit, Risiko und Robustheit (`v0.52`, `docs/modell.md`, 2) | mittel |
+
+## Etappe X – Erste Stunde ✅
+Grundlage ist die Nutzerprüfung vom 23.12.: `v0.50` mit leerem Speicher als neuer Spieler gespielt, am Rechner bis ins zweite Jahr, am Handy das ganze Tutorial. Ergebnis: Der Garten zieht sofort hinein, die Einführung nicht. Sie erklärt Knöpfe, aber nicht, worum es geht, passt nicht zur Jahreszeit und verschweigt das Beste.
+
+**Ziel:** Wer neu ist, weiß nach zehn Minuten, worum es geht, hat wirklich etwas gesät und weiß, dass es mehr als einen Garten gibt.
+
+Vier Pakete, in dieser Reihenfolge, jedes einzeln veröffentlicht.
+
+| Nr. | Was | Warum | Umfang |
+|---|---|---|---|
+| | **Paket 1: Das Tutorial stimmt** | | |
+| **X1** | ✅ (`v0.53`) **Wirklich säen:** Der Zeiger wählt nur Tüten, die heute gesät werden können. Eine Vormerkung („ab 20. Apr“) sagt, dass sie eine ist, und zählt nicht als gesät | In 2 von 20 Starts war die markierte Tüte nur vormerkbar. Das Beet blieb leer, trotzdem kam „Gießen“ | klein |
+| **X2** | ✅ (`v0.53`) **Erst Wetter, dann Gießen:** „Wetter lesen“ kommt vor „Gießen“, gegossen wird an einem trockenen Tag, und man sieht der Figur dabei zu. Auch die Pause liegt nicht im Regen. Am Wetter selbst ändert sich nichts | „Garten übernehmen“ beginnt am 21. Mai bei Regen | mittel |
+| **X3** | ✅ (`v0.53`) **„Selbst anlegen“ begleitet das Frühjahr:** nach der ersten Saat weitere Beete säen; „Ernten“ kommt erst, wenn etwas reif ist. Der Starttext nennt die Erdbeeren in Beet II | Bis zur ersten Ernte musste man vom 21. März bis 10. Juni vorspulen, die Säzeit war vorbei | mittel |
+| **X4** | ✅ (`v0.53`) **Weiter und beenden:** jeder Schritt hat „Weiter“, „Überspringen“ heißt „Tutorial beenden“. Die Figur ist beim Pausen-Schritt markiert und am Handy leicht zu treffen, der Text wird nicht abgeschnitten | „Überspringen“ beendet alles und ist in fünf von acht Schritten der einzige Ausweg | klein |
+| **X5** | ✅ (`v0.53`) **Wunschgemüse statt Obstbaum** als Schritt 7 | Im Juni pflanzt man keinen Baum, das Spiel sagt es selbst. Ein Wunsch passt immer und gibt ein eigenes Ziel | klein |
+| | **Paket 2: Worum es geht und was es gibt** | | |
+| **X6** | ✅ (`v0.54`) **Anfang und Schluss:** Begrüßung mit einem Satz zu Ziel und Jahreslauf, dass man nicht verlieren kann und dass von selbst gespeichert wird. Die Uhr steht, solange die Startfragen offen sind. Das Tutorial endet in „Gärtnern“ statt in „Planen“ | Vorbild ist der kurze Einstieg in Japan | mittel |
+| **X7** | ✅ (`v0.54`) **Schätze einmal zeigen,** jeweils im passenden Moment: Vogelbuch beim ersten Vogel, Rezepte und Weltkarte nach der ersten Ernte, Ton und Nutztiere später. Höchstens ein Hinweis auf einmal (`docs/stil/meldungen.md`) | Vogelbuch nach einem Jahr 0 von 25; Japan und Ligurien nur durch Zufall gefunden | mittel |
+| **X8** | ✅ (`v0.54`) **Ziele führen weiter:** antippen zeigt, wie man sie erreicht, und springt dorthin. „Erste Ernte“ heißt so, dass „reif“ und „geerntet“ nicht verwechselt werden | Ziele sehen aus wie Karten, tun aber nichts | mittel |
+| | **Paket 3: Verstehen und finden** | | |
+| **X9** | ✅ (`v0.55`) **Zeichen und Wörter:** Sterne auf der Tüte erklären, Warnung und Rezepttipp verschieden zeigen, „Was danach?“, „Samentüte“ (Säen und Sammeln) und „Prognose“ klarer benennen, das „?“ auch bei Fachwörtern in den Zielen. Die Lupe bekommt ein Zeichen, das nicht nach Suche aussieht. Antippen von Ort und Gartenname führt dahin, wo man sie erwartet, auch zum Umbenennen | Neun Dinge gesucht, sechs lagen woanders | mittel |
+| | **Paket 4: Das Jahr und das Handy** | | |
+| **X10** | ✅ (`v0.56`) **Ein Jahr ohne Lücken:** Vorspulen meldet nichts Veraltetes, Reifes geht nicht hinter „Ziel erreicht“ unter. Der Rundgang mäht mit. Der Jahresrückblick hat „Weiter ins neue Jahr“ als Hauptknopf, der Beettausch steht daneben | „Äpfel sind reif“ am 12. Januar; „Die Wiese ist hoch“ blieb von Juni bis Februar stehen | mittel |
+| **X11** | ✅ (`v0.56`) **Mehr Garten am Handy:** Leiste, Tutorialkasten und runde Knöpfe nehmen weniger Platz, die erste Aufgabe ist ganz zu sehen, im Reiter „Zeit“ auch, was gerade ansteht | Vom Garten blieb ein schmaler Streifen | groß |
+
+**Zum Schluss:** Zwei oder drei Menschen, die das Spiel nicht kennen, spielen zehn Minuten, David schaut still zu. Die Prüfung oben hat Claude gespielt, das ersetzt echte Neulinge nicht. Was dabei auffällt, kommt vor Island dran.
+
+**Entschieden (23.12.):** Der Rundgang überlässt in „Gärtnern“ Ernten und Säen dem Spieler (E30). Unter dem Namen in der Landessprache steht auf der Weltkarte klein der deutsche (E31).
 
 ## Später oder nur bei Bedarf
 Von David am 23.12. so eingeordnet, noch ohne Termin.
@@ -138,6 +168,9 @@ Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustie
 | **E26** | Beim Zuschauen (23.12.) | **Volle Autonomie:** Die Figur darf alles umstellen, auch was David selbst gebaut hat. Gefällt oder abgerissen wird nicht, jedes Vorhaben lässt sich zurücknehmen. |
 | **E27** | Aufräumen (23.12.) | Bestandsliste ganz freigegeben. Alte Ideen kommen nur auf Davids Auswahl in den Plan. |
 | **E28** | Alte Ideen (23.12.) | Wie empfohlen eingeplant: I6 und I7 in Etappe U, I1–I5 als Etappe V vor Island, I9–I13 als Etappe W nach Island, I14 und I16 mit jeder Region. I19, I23 und I24 verworfen. Später am 23.12. umgestellt: Etappe W kommt vor Island, das Gewächshaus zuerst. |
+| **E29** | Einstieg vor Island (23.12.) | Aus der Nutzerprüfung wird **Etappe X (Erste Stunde)**, sie kommt vor Island. |
+| **E30** | Rundgang (23.12.) | In „Gärtnern“ bleiben **Ernten und Säen beim Spieler**, das Übrige macht der Rundgang, auch das Mähen. |
+| **E31** | Namen auf der Weltkarte (23.12.) | Ergänzt E8: Unter dem Namen in der Landessprache steht **klein der deutsche**. |
 
 ## Was fertig ist
 
@@ -153,6 +186,8 @@ Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustie
 | M | `v0.44`, `v0.45` | Zuschauen baut selbst, Mithilfe schlägt vor, Bericht beim Wechsel |
 | U | `v0.46` | aufgeräumte Oberfläche am Handy und am Rechner |
 | V | `v0.47` | wilde Gäste, Sturm am Obstbaum, Haltbar machen, zwei Vögel |
+| W | `v0.48`–`v0.52` | Gewächshaus, Beeren, Bäume ohne Obst, Permakultur, Jungpflanzen und Veredeln |
+| X | `v0.53`–`v0.56` | Tutorial, Begrüßung, Ziele mit Weg, einmalige Hinweise, klarere Zeichen, Rundgang, mehr Garten am Handy |
 
 ## Arbeitsweise
 - Gearbeitet wird auf einem `claude/…`-Zweig. Veröffentlicht wird durch Übernahme nach `claude/vigilant-curie-2dicyl`, dem Hauptzweig; dort muss das Spiel immer laufen.

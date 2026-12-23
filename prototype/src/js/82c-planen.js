@@ -78,7 +78,7 @@ const plGeplant = (c, d) => c.plan.map((p, i) => {
     + '<button class="mini" data-act="shift" data-i="' + i + '" data-dl="-7" aria-label="Eine Woche früher"' + (can(-7) ? '' : ' disabled') + '>−7</button><button class="mini" data-act="shift" data-i="' + i + '" data-dl="7" aria-label="Eine Woche später"' + (can(7) ? '' : ' disabled') + '>+7</button>'
     + '<button class="mini" data-act="unplant" data-i="' + i + '" aria-label="' + (run ? 'Jetzt abräumen' : 'Entfernen') + '"' + (done ? ' disabled' : '') + '>' + (run ? 'ab' : '×') + '</button></div>';
 }).join('');
-const plSorten = (k, v) => [{ id: '', n: CROP[k].n }].concat(VAR[k]).map((q) => '<option value="' + q.id + '"' + ((v || '') === q.id ? ' selected' : '') + (q.id && !st.seeds[k] ? ' disabled' : '') + '>' + q.n.replace(/^[^‚]*‚|‘$/g, '') + (q.id && !st.seeds[k] ? ' (Samentüte fehlt)' : '') + '</option>').join('');
+const plSorten = (k, v) => [{ id: '', n: CROP[k].n }].concat(VAR[k]).map((q) => '<option value="' + q.id + '"' + ((v || '') === q.id ? ' selected' : '') + (q.id && !st.seeds[k] ? ' disabled' : '') + '>' + q.n.replace(/^[^‚]*‚|‘$/g, '') + (q.id && !st.seeds[k] ? ' (Samen fehlen)' : '') + '</option>').join('');
 const plVorher = (c, P, d) => {
   const alt = c.plan.filter((p) => endOf(p) <= d).map((p) => nmK(p.k) + ' bis ' + fmt(endOf(p))), H = (HIST[cellKey(c)] || []).filter((e) => e[0] < st.year).sort((p, q) => q[0] - p[0]).slice(0, 3);
   if (!alt.length && !H.length) return plKarte(P, 'vor', 'Vorher hier', 'noch nichts', '');

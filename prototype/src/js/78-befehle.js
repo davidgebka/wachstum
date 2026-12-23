@@ -4,6 +4,8 @@
 // so rechnet die Simulation in beiden Modi mit genau denselben Eingaben.
 const today = () => Math.floor(st.day);
 const hasAct = (t, b, d) => ACTS.some((e) => e.t === t && e.b === b && e.d === d && (e.y || Y0) === st.year);
+// Zuletzt gesät: n zählt, was wirklich in die Erde kam, b ist das Beet, ab der Tag, wenn nur vorgemerkt wurde
+const SAAT = { n: 0, b: 0, ab: 0 };
 const CMD = {
   // Eingriff an einem Beet: comp, water, leaf, slug, fleece, spray, poop (Katzenhaufen wegräumen)
   act(t, bedId, extra) { const d = today(); if (!hasAct(t, bedId, d)) ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}, extra || {})); resim(); workGoal(); },
@@ -62,7 +64,7 @@ const CMD = {
   // Tomate ausgeizen
   cut(k) { const c = cells[k]; [0, 1, 2].forEach((q) => { if (c.look.mask[q] > 0) c.cut[q] = today(); }); cutVer++; refresh(true); scheduleThumbs(); save(); goal('geiz'); },
   // Feld neu belegen (ab heute oder ganze Saison)
-  plant(k, x, mode) { const c = cells[k], m = mode || edMode(), pl = c && newPlanFor(c, x, m, today()); if (!pl) return false; pushUndo(); herkSetz(pl, c.plan, today()); setPlan(c, pl, x, m); afterPlan(); goal('plan'); return true; },
+  plant(k, x, mode) { const c = cells[k], m = mode || edMode(), pl = c && newPlanFor(c, x, m, today()); if (!pl) return false; const neu = pl.find((p) => !c.plan.includes(p) && p.k === x); pushUndo(); herkSetz(pl, c.plan, today()); setPlan(c, pl, x, m); afterPlan(); goal('plan'); SAAT.ab = neu && neu.a > today() + 2 ? neu.a : 0; if (neu && !SAAT.ab) { SAAT.n++; SAAT.b = c.b.n; } return true; },
   // Folgekultur anhängen
   follow(k, x) { const c = cells[k], pl = c && followFor(c, x, today()); if (!pl) return false; pushUndo(); c.plan = herkSetz(pl, c.plan, today()); c.ch = mainK(c); afterPlan(); goal('folge'); return true; },
   shift(k, i, dl) { const c = cells[k], p = c.plan[i]; if (!p || isPerennial(p.k)) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a + dl, { n: p.n, v: p.v, ab: p.ab, hk: p.hk, stop: p.stop != null ? p.stop + dl : undefined }); fixOverlap(c.plan); afterPlan(); },

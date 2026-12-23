@@ -23,13 +23,23 @@ test('Garten übernehmen: bepflanzt im Mai, Tutorial mit angepasstem ersten Schr
   expect(await page.evaluate(() => [Math.floor(window.__st.day), window.__st.tut.i, window.__st.tut.v || null])).toEqual([141, 0, null]);
   await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 8');
   await expect(page.locator('#coach')).toContainText('Ein Feld bepflanzen');
-  // ein Feld abräumen zählt als „vorbereitet“ und bringt das Tutorial weiter
+  // Etappe X (X1): Abräumen allein genügt nicht mehr, es muss wirklich etwas in die Erde
   await reiter(page, 'garten');
   await page.locator('.czBed').first().click();
   await page.locator('.czCell').first().click();
   await page.click('[data-act=czClear]');
+  await page.click('[data-act=czPick]');
+  // zuerst stehen die Tüten, die heute gesät werden können, und auf eine davon zeigt das Tutorial
+  await expect(page.locator('.pk').first()).not.toHaveAttribute('data-ab', '1');
+  await expect(page.locator('.pk.kennZeig')).toHaveCount(1); await expect(page.locator('.pk.kennZeig')).not.toHaveAttribute('data-ab', '1');
+  // eine Vormerkung sagt, dass sie eine ist, und zählt nicht
+  await page.click('[data-act=czAll]'); await expect(page.locator('.pk[data-ab]').first()).toContainText('vormerken, ab');
+  await page.locator('.pk[data-ab]').first().click();
+  await expect(page.locator('#toast')).toContainText('ist vorgemerkt');
+  await page.waitForTimeout(1200); expect(await page.evaluate(() => window.__st.tut.i)).toBe(0);
+  await page.click('[data-act=czPick]'); await page.locator('.pk.kennZeig').click();
   await page.waitForFunction(() => window.__st.tut && window.__st.tut.i === 1);
-  await expect(page.locator('#coach')).toContainText('Gießen');
+  await expect(page.locator('#coach')).toContainText('Wetter lesen');
   // Überspringen: alles frei, in den ersten zwei Wochen drei Aufgaben
   await page.click('#coachX');
   await expect(page.locator('#coach')).toBeHidden();
@@ -53,8 +63,14 @@ test('Selbst anlegen: leere Beete Ende März, Säen bringt das Tutorial weiter',
   await page.click('[data-act=czPick]');
   await page.locator('.pk').first().click();
   await page.waitForFunction(() => window.__st.tut && window.__st.tut.i === 1);
-  await expect(page.locator('#coach')).toContainText('Gießen');
+  await expect(page.locator('#coach')).toContainText('Wetter lesen');
   expect(await page.evaluate(() => Object.keys(window.__st.goals))).toContain('plan');
+  // Etappe X (X3): nach dem Tutorial zeigt eine Karte die leeren Felder, Vorspulen hält zur nächsten Säzeit an, nicht erst zur Ernte
+  await page.click('#coachX'); await reiter(page, 'heute');
+  await expect(page.locator('.czCard.wish', { hasText: 'Felder frei' })).toBeVisible();
+  await page.evaluate(() => { window.__st.wAsk = 1; document.querySelector('.tempo [data-skip]').click(); });
+  await expect.poll(() => page.evaluate(() => window.__st.speed), { timeout: 30000 }).toBe(0);
+  expect(await page.evaluate(() => window.__st.day)).toBeLessThan(120);
   expect(errors).toEqual([]);
 });
 

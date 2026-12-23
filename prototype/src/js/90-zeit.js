@@ -19,7 +19,7 @@ const drawWheel = () => {
 const updWheel = () => {
   const a = ang(mFrac(st.day)) * Math.PI / 180;
   const L = $('#handL'), C = $('#handC'); L.setAttribute('x1', r1(Math.cos(a) * 26)); L.setAttribute('y1', r1(Math.sin(a) * 26)); L.setAttribute('x2', r1(Math.cos(a) * 104)); L.setAttribute('y2', r1(Math.sin(a) * 104)); C.setAttribute('cx', r1(Math.cos(a) * 104)); C.setAttribute('cy', r1(Math.sin(a) * 104));
-  const d = Math.floor(st.day), [dd, m] = dm(d), rel = st.year !== NOWY ? 'Jahr ' + st.year : d === TODAY ? 'heute' : d > TODAY ? 'Prognose' : 'Rückblick';
+  const d = Math.floor(st.day), [dd, m] = dm(d), rel = st.year !== NOWY ? 'Jahr ' + st.year : d === TODAY ? 'heute' : d > TODAY ? 'Vorschau' : 'Rückblick';
   $('#wD').textContent = dd + '. ' + MON[m]; $('#wS').textContent = rel;
   wheel.setAttribute('aria-valuenow', d); wheel.setAttribute('aria-valuetext', dd + '. ' + MONL[m]);
   updDate(); updStrip(); updCzTime();
@@ -122,7 +122,7 @@ const layoutBars = () => {
   $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = (onStage ? strip.offsetHeight + 24 : mq.matches ? 30 : 24) + 'px';
   const chipsBot = !isCozy() && window.innerWidth <= 600;
   // Der Text oben schwebt nur über dem Garten: fester Rand statt gemessener Texthöhe, sonst rutscht der Garten mit Wetter und Datum
-  vp.t = mq.matches ? (document.body.classList.contains('guiding') ? 176 : 124) : 96; vp.b = onStage ? strip.offsetHeight + 12 : chipsBot ? 74 : mq.matches ? 18 : 0;
+  vp.t = mq.matches ? (document.body.classList.contains('guiding') ? 134 : 124) : 96; vp.b = onStage ? strip.offsetHeight + 12 : chipsBot ? 74 : mq.matches ? 18 : 0;
   applyCam();
 };
 const kopfEl = document.querySelector('.asHead');

@@ -114,7 +114,12 @@ aside{background:var(--panel);border-left:1.5px solid var(--frame);display:flex;
 #coach span{display:block;font-size:var(--s-klein);font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
 #coach b{display:block;font-size:var(--s-gross);margin-top:2px}
 #coach p{margin:4px 0 8px;font-size:var(--s-text);line-height:1.35;font-weight:600}
-#coach .coachB{display:flex;gap:6px;flex-wrap:wrap}
+#coach .coachB{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#coach #coachX{border-color:transparent;background:none;color:var(--mute);padding:0 6px;text-decoration:underline;text-underline-offset:3px}
+.tourFrage{display:block;margin:12px 0 6px;color:var(--ink);font-size:var(--s-gross)}
+#coachX i{font-style:normal}#coachX i+i{display:none}
+#figZeig{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;padding:0;border:3px solid var(--fokus);border-radius:var(--e-rund);background:transparent;animation:coachP 1.4s ease-in-out infinite;z-index:5}
+#figZeig[hidden]{display:none}
 #coach button{height:32px;padding:0 12px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:var(--s-neben)}
 @keyframes coachP{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fokus) 60%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
 .kennZeig{animation:coachP 1.4s ease-in-out infinite;outline:2px solid var(--fokus);outline-offset:1px}
@@ -138,7 +143,9 @@ body.cozy #czVogel{display:flex;align-items:center;gap:4px;position:absolute;rig
 .czWhy{flex:none;width:32px;height:32px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);font-weight:800;font-size:var(--s-gross);color:var(--mute);padding:0}
 .czWhy[aria-expanded=true]{background:var(--wahl);color:var(--on-wahl);border-color:var(--ink)}
 .czCard small.czNew{color:var(--mute);font-size:var(--s-klein);line-height:1.3}.czNew b{color:var(--mute)}
-.pkR{font-size:var(--s-klein);color:var(--eilt);font-weight:800}
+.pkR{font-size:var(--s-klein);color:var(--ink);font-weight:600}.pkR svg,.pkB svg{vertical-align:-2px;margin-right:3px}.pkLeg{margin:0 0 6px}.pkLeg .stars{vertical-align:-3px}
+.czQ .zielWie.wort{color:var(--mute)}.gdOrt{margin:10px 0 0}
+.top #dateLine .ortT{pointer-events:auto;cursor:pointer}
 .czQ li.yes i{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 .czQ li.yes b{color:var(--mute)}
 .rcps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -205,6 +212,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czQ i{width:20px;height:20px;border-radius:var(--e-rund);border:2px dashed var(--mute);flex:none}
 .czQ.done i{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 .czPantry.big{margin:4px 0}
+.czQ li[data-ziel]{cursor:pointer}.czQ li[data-ziel]>div{flex:1}.czQ li[data-ziel]::after{content:"";width:7px;height:7px;margin:0 4px;flex:none;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.czQ li[data-ziel]:has([aria-expanded=true])::after{transform:rotate(-135deg)}.czQ .zielB{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.czQ .zielWie{margin:6px 0 0;font-size:var(--s-neben);font-weight:600;line-height:1.4}.czQ .btn{margin-top:8px}
 .czQ b{display:block;font-size:var(--s-text)}.czQ span{font-size:var(--s-neben);color:var(--mute);font-weight:600}
 .czBack{display:flex;align-items:center;gap:10px}.czBack .btn{height:38px;padding:0 12px}.czBack b{font-size:var(--s-gross)}
 .czPlant{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:var(--e-fenster);padding:12px}
@@ -362,7 +370,7 @@ dialog#dlg::backdrop{background:rgba(24,20,28,.45)}
 #dlg .in{padding:20px 22px;display:flex;flex-direction:column;gap:12px;max-height:84vh;overflow:auto}
 #dlg h2{font-size:var(--s-kopf);margin:0}.dlgHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.dlgHead:has(h2){min-height:36px}.dlgX{flex:none;margin:-4px -8px 0 auto;width:40px;height:40px;border-radius:var(--e-rund);border:0;background:transparent;font-size:var(--s-kopf);line-height:1;font-weight:600;color:var(--mute)}.dlgX:hover{background:var(--soft)}#dlg .in>.btn,#away .in>.btn{align-self:flex-end}#dlg h3{margin:4px 0 0;font-size:var(--s-gross)}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
-.btnrow .btn{flex:1 1 auto}
+.btnrow .btn{flex:1 1 auto}.btn[data-swap]{white-space:normal;height:auto;min-height:44px;padding-block:8px}
 h4{margin:2px 0 -2px;font-size:var(--s-text);font-weight:800}
 .meter{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:var(--s-neben)}
 .meter i{height:8px;border-radius:var(--e-rund);background:var(--line);overflow:hidden;display:block}.meter u{display:block;height:100%;border-radius:var(--e-klein)}
@@ -394,11 +402,6 @@ h4{margin:2px 0 -2px;font-size:var(--s-text);font-weight:800}
 .seed{--c:var(--ok);border-radius:var(--e-karte);padding:8px 9px 9px;background:linear-gradient(180deg,var(--c) 0 8px,var(--soft) 8px);display:flex;flex-direction:column;gap:2px;padding-top:14px;min-height:70px}
 .seed .vnote{color:var(--ok)}.seed b{font-size:var(--s-neben)}.seed span{font-size:var(--s-klein);color:var(--mute);font-weight:600;line-height:1.3}
 .seed.no{background:repeating-linear-gradient(135deg,var(--soft) 0 6px,transparent 6px 12px);border:1.5px dashed var(--line);color:var(--mute)}
-.goals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.goals li{display:flex;gap:10px;align-items:flex-start;font-size:var(--s-text)}
-.goals li i{flex:none;width:26px;height:26px;border-radius:var(--e-rund);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:var(--on-haupt)}
-.goals li.yes i{background:var(--ok);border-color:var(--ok)}
-.goals li div{display:flex;flex-direction:column}.goals li span{font-size:var(--s-klein);color:var(--mute)}
 .jform{display:flex;flex-direction:column;gap:8px;background:var(--soft);border-radius:var(--e-karte);padding:10px}
 .jform .fld input,.jform .fld select{background:var(--panel)}
 table.cmp{border-collapse:collapse;width:100%;font-size:var(--s-text)}
@@ -474,8 +477,8 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
  #bubble{max-width:190px;padding:6px 8px 6px 10px;border-radius:var(--e-karte)}#bubble p{font-size:var(--s-neben)}#bubble button{height:44px;padding:0 11px;font-size:var(--s-neben)}
  body.cozy .top{right:160px}
  body.cozy #czTools,body.cozy #czKorb{bottom:30px}body.cozy #czVogel{bottom:84px}#czTools button{width:48px;height:48px}#czTools button svg{width:30px;height:30px}body.cozy #czKorb{height:46px}
- #coach{max-width:none;width:calc(100vw - 32px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:7px 10px;border-radius:var(--e-karte)}#coach span{grid-column:1;font-size:var(--s-klein)}#coach b{grid-column:1;font-size:var(--s-text);margin:0}#coach p{grid-column:1/3;font-size:var(--s-klein);margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#coach .coachB{grid-column:2;grid-row:1/3;flex-direction:column}#coach button{grid-column:2;grid-row:1/3;height:30px;padding:0 10px;font-size:var(--s-klein)}
- body.guiding .top{right:16px;top:64px;z-index:6}body.cozy.guiding .top{right:62px}body.cozy.guiding #coach{width:calc(100vw - 78px)}body.guiding:not(.gwetter) #dateLine,body.guiding #title{display:none}
+ #coach{max-width:none;width:calc(100vw - 32px);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:7px 10px;border-radius:var(--e-karte)}#coach span{grid-column:1;font-size:var(--s-klein)}#coach b{grid-column:1;font-size:var(--s-text);margin:0}#coach p{grid-column:1/3;font-size:var(--s-klein);margin:3px 0 0}#coach .coachB{grid-column:2;grid-row:1/3;flex-flow:row-reverse nowrap;gap:2px}#coachX i:not(:last-child){display:none}#coachX i+i{display:inline}#coach button{height:30px;padding:0 10px;font-size:var(--s-klein)}
+ body.guiding .top{right:16px;top:64px;z-index:6}body.cozy.guiding .top{right:16px;top:10px}body.cozy.guiding #czNav,body.guiding :is(#schnell,#czTools) .gesperrt{display:none}body.guiding:not(.gwetter) #dateLine,body.guiding #title{display:none}
  aside[data-tab=plant] #secTime,aside[data-tab=time] #secPlant{display:none}
  #secTime{border-top:0;overflow:auto;flex:1;min-height:0}
  #secTime>*{flex-shrink:0}
@@ -531,7 +534,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
 @media (max-width:700px){.wkInfoPop,.wkMinePop{position:static;width:auto;max-height:none;margin-top:8px}.wkTop{flex-wrap:wrap;align-items:center}.wkPopX{min-width:44px;min-height:44px;top:0;right:2px}}
 .wkPal{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:var(--e-rund);border:1px solid var(--line);background:rgba(255,255,255,.4)}
 .wkPal i{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.18)}
-.wkPin{cursor:pointer;outline:none}.wkPin .wkLbl{font-size:var(--s-kopf);font-weight:600}.wkPin.dim .wkLbl{opacity:.76;font-weight:600}.wkPin.play .wkLbl{font-weight:800}.wkPin.sel .wkLbl{font-size:27px;font-weight:800}
+.wkPin{cursor:pointer;outline:none}.wkPin .wkLbl{font-size:var(--s-kopf);font-weight:600}.wkPin.dim .wkLbl{opacity:.76;font-weight:600}.wkPin.play .wkLbl{font-weight:800}.wkPin.sel .wkLbl{font-size:27px;font-weight:800}.wkPin .wkDe{font-size:var(--s-titel);font-weight:600;opacity:.8}.wkCard b small{font-size:var(--s-neben);font-weight:600;color:var(--mute)}
 .wkPin:focus-visible circle:last-of-type{stroke-width:6px}
 .wkEra{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:var(--s-klein);color:var(--mute);margin-top:3px}
 .wkBadge,.wkTag{font-style:normal;font-size:var(--s-klein);font-weight:600;padding:3px 9px;border-radius:var(--e-rund);white-space:nowrap;border:1px solid var(--line)}
@@ -666,6 +669,15 @@ body.watch #czNav2{right:calc(var(--pw) + 12px)}
  #objMenu .omHead,#objMenu p,#objMenu .omSec,#objMenu .need{grid-column:1/-1}#objMenu .omHead{padding:12px 0 2px}#objMenu .omHead b{font-size:var(--s-titel)}#objMenu p{font-size:var(--s-text)}#objMenu .omX{width:44px;height:44px;border-radius:var(--e-rund)}#objMenu .omB{border-radius:var(--e-rund);line-height:1.2}
  body.menue #schnell,body.menue #zentr,body.menue #bubble,body.menue #czTools,body.menue #pausePill,body.platzwahl #zentr{display:none!important}
  #zentr{left:auto;right:12px;bottom:14px;transform:none;width:54px;height:54px;border-radius:var(--e-rund);padding:0;justify-content:center;font-size:0;gap:0}#zentr svg{width:24px;height:24px}
+ /* X11: mehr Garten. Griff und Reiter rücken zusammen, Knöpfe in einer Reihe, Rundgang neben der Überschrift, die erste Aufgabe ist ganz zu sehen */
+ #sheetTog{margin-bottom:-18px}#sheetTog .grip{margin-top:-18px}.sideTabs{position:relative;z-index:1}body.sheetMin #sheetTog{margin-bottom:0}body.sheetMin #sheetTog .grip{margin-top:0}
+ body.cozy:not(.imBeet) aside{height:calc(42vh - 58px)}
+ #czTools button,#schnell button{width:44px;height:44px}#czTools button svg,#schnell svg{width:27px;height:27px}body.cozy #schnell{bottom:28px;gap:6px}body.cozy #czTools{bottom:28px;gap:6px}body.cozy:not(.imBeet) #czTools{left:112px}
+ body.cozy #pausePill{left:auto;right:12px;bottom:28px;transform:none}#zentr{bottom:84px}
+ .czKopf{display:flex;align-items:center;justify-content:space-between;gap:8px}.czKopf .czRund{width:auto;margin:0;padding:4px 14px 4px 8px;min-height:44px}.czKopf .czRund small{display:none}
+ body:not(.sheetFull) .czCard .czNew{display:none}
+ .czBed.kennZeig{order:-1}
+ #zeitAnst{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:8px 0;padding:6px 12px;border:1.5px solid var(--line);border-radius:var(--e-karte);background:var(--soft);color:var(--ink);font:inherit;font-size:var(--s-text);font-weight:600;text-align:left}#zeitAnst span{flex:1}#zeitAnst small{display:block;font-size:var(--s-klein);color:var(--mute)}#zeitAnst[hidden]{display:none}
  .czTreeAdd{min-height:44px}
  .dekoCard{flex-wrap:wrap;row-gap:8px}.dekoCard>div{flex:1 1 55%}.dekoCard>.btn{margin-left:auto}
 }
@@ -739,8 +751,8 @@ input[type=range]{accent-color:var(--ok)}
 <button id="backG" hidden>‹ Garten</button>
 <h1 id="title">Unser Garten</h1>
 <div class="sub" id="dateLine"></div>
-<button id="weltBtn" aria-label="Weltkarte & Gärten" title="Weltkarte & Gärten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span id="ortN"></span><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
-<div id="badge">Prognose</div>
+<button id="weltBtn" aria-label="Name, Ort und Weltkarte" title="Name, Ort und Weltkarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span id="ortN"></span><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div id="badge">Vorschau</div>
 <div id="coach" hidden aria-live="polite"></div>
 <div class="chips">
 <button class="chip" id="mRoots" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9M12 12c-3 2-4 5-4 9M12 12c3 2 4 5 4 9M12 14v7"/></svg>Wurzeln</button>
@@ -759,6 +771,7 @@ input[type=range]{accent-color:var(--ok)}
 <div id="czNav"><button id="czL" aria-label="Um 90 Grad nach links drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 1 7"/><path d="M4 4v5h5"/></svg></button><button id="czHome" aria-label="Ganzer Garten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg></button><button id="czR" aria-label="Um 90 Grad nach rechts drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0-1 7"/><path d="M20 4v5h-5"/></svg></button><button id="czViewTog" aria-expanded="false" aria-label="Ansicht, Folgen, Klang und Abend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <div id="czNav2"><button id="vTop" class="nurPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.500"/><path d="M12 9v6M9 12h6"/></svg>Von oben</button><button id="vIso" class="nurPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4.500v7L12 20l-8-4.500v-7z"/><path d="M4 8.500l8 4.500 8-4.500M12 13v7"/></svg>Schräg</button><button id="snap" class="nurPlan" aria-pressed="true" aria-label="Einrasten an 45-Grad-Schritten und Draufsicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 7h4M14 7h4"/></svg>Einrasten</button><button id="czFollow" class="nurSpiel" aria-pressed="false" aria-label="Kamera folgt der Figur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Folgen</span></button><button id="czEve" class="nurSpiel" aria-pressed="false" aria-label="Abend im Garten ansehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Abend</span></button><button id="czSnd" aria-pressed="false" aria-expanded="false" aria-label="Musik und Geräusche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Klang</span></button><div id="czSndPop" hidden><label class="sndRow"><input type="checkbox" id="sndMusic"><b>Musik</b></label><input type="range" id="volM" min="0" max="1" step="0.05" aria-label="Lautstärke Musik"><label class="sndRow"><input type="checkbox" id="sndAmb"><b>Geräusche</b><small>Vögel, Katze, Hummeln, Arbeit</small></label><input type="range" id="volS" min="0" max="1" step="0.05" aria-label="Lautstärke Geräusche"></div></div>
 <div id="tag"></div>
+<button id="figZeig" hidden aria-label="Deine Figur antippen"></button>
 <div id="bubble" hidden aria-live="polite"></div>
 <div id="czTools" role="group" aria-label="Werkzeuge: auf ein Beet ziehen oder antippen und dann ein Beet wählen"><button data-tool="water" aria-pressed="false" aria-label="Gießkanne: ein Beet gießen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13h14v11a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#5f8790"/><path d="M19.5 16.5l7.5-6.5 1.6 1.6-7.4 8.4z" fill="#4f7780"/><path d="M9 13a4 4 0 0 1 8 0" stroke="#3f5f68" stroke-width="2" fill="none"/><path d="M28.5 8.5l2.2-1.2M29 11.4l2.4.4M27 6.6l1-2.2" stroke="#3f7fae" stroke-width="1.6" stroke-linecap="round"/></svg></button><button data-tool="comp" aria-pressed="false" aria-label="Kompost: ein Beet düngen"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2.500 27c2-8 6.500-12 12-12s10 4 12 12z" fill="#5a4026"/><path d="M8 23.500l2.500-1.500M13 19l2.800.8M17 24l2.500-1.700M11.500 25.500h2" stroke="#a5763a" stroke-width="1.700" stroke-linecap="round"/><path d="M15 17.500c-1.800-.4-2.800-1.600-2.800-3.400 1.900.2 2.900 1.400 2.800 3.400z" fill="#4f8a3a"/><path d="M27.500 3.500L21.500 14" stroke="#a5763a" stroke-width="2.200" stroke-linecap="round"/><path d="M18.300 12.200l6.300 3.600M18.300 12.200l-3 5.200M21.500 14l-3 5.200M24.600 15.800l-3 5.200" stroke="#4b5a61" stroke-width="1.700" stroke-linecap="round"/></svg></button></div>
 <div id="schnell" role="group" aria-label="Schnellzugriff"><button data-act="nbuch" aria-label="Gartenbuch"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8c-3-2.4-7-3-11-2.6V25c4-.4 8 .2 11 2.6 3-2.4 7-3 11-2.6V5.4C23 5 19 5.600 16 8z" fill="#fbf6e6" stroke="#5a4026" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8v19.500" stroke="#5a4026" stroke-width="1.6"/><path d="M21.500 20v-5" stroke="#4f8a3a" stroke-width="1.700" stroke-linecap="round"/><path d="M21.500 16c0-3 1.500-4.500 4-4.500 0 3-1.500 4.500-4 4.500zM21.500 17.500c0-2.200-1.200-3.500-3.200-3.500 0 2.200 1.200 3.500 3.200 3.500z" fill="#4f8a3a"/><path d="M8 11h5M8 14.500h5M8 18h5" stroke="#b79a72" stroke-width="1.400" stroke-linecap="round"/></svg></button><button data-act="chrEdit" aria-label="Figur ändern"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 28c0-6 4.300-9 10-9s10 3 10 9z" fill="#5f8790"/><circle cx="16" cy="14" r="5.600" fill="#e8b98f"/><path d="M5.500 11.500h21c0 1.600-4.700 2.500-10.500 2.500S5.500 13.100 5.500 11.500z" fill="#d9a72a"/><path d="M10.500 11c.4-5 2.400-7 5.500-7s5.100 2 5.500 7z" fill="#e9c04a"/><path d="M10.600 10h10.800" stroke="#c8443a" stroke-width="1.800"/></svg></button></div>
@@ -787,6 +800,7 @@ input[type=range]{accent-color:var(--ok)}
 <div class="sideTabs" role="tablist" aria-label="Bereiche"><button role="tab" id="tHeute" data-st="heute" aria-selected="true">Heute</button><button role="tab" id="tGarten" data-st="garten" aria-selected="false">Garten</button><button role="tab" id="tBuecher" data-st="buecher" aria-selected="false">Bücher<span class="tabN" id="tBuecherN"></span></button><button role="tab" id="tTime" data-st="zeit" aria-selected="false">Zeit</button></div>
 <section class="sec" id="secPlant"></section>
 <section class="sec" id="secTime">
+<button id="zeitAnst" hidden></button>
 <div id="czTime"></div>
 <button id="wheelTog" aria-expanded="true" aria-controls="wheel" aria-label="Jahresrad einklappen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="wheelRow">
