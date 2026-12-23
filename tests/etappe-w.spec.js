@@ -62,3 +62,37 @@ test('I11 Im Bild: Baum aussuchen, Platz bestätigen, antippen, wieder ausgraben
   await page.evaluate(() => window.__api.tx((o) => o.waldInfo(o.waldListe()[0]))); await expect(page.locator('[data-wx="um"]')).toBeVisible(); await page.locator('[data-wx="weg"]').click();
   expect(await page.evaluate(() => window.__api.tx((o) => o.waldListe().length))).toBe(0);
 });
+
+test('I12 Beetformen: der Hügel düngt und wärmt anfangs, sackt zusammen und wird ein normales Beet; Spirale oben trocken; Korb und Stand überstehen das Laden', async () => {
+  const s = rechner({}), r = await s.evaluate(() => window.__api.tx((o) => {
+    const st = window.__st, y = st.year, b = o.BEDS[0], C = (...a) => window.__api.cmd(...a), out = {}; b.cells.forEach((q) => { q.plan = []; }); const c = b.cells[(b.nz >> 1) * b.nx + (b.nx >> 1)]; c.plan = o.unpackPlan([['T', 140]]);
+    const mess = (f) => { b.form = b.spec.form = f; b.cells.forEach((q) => { q.dh = 0; q.wc = b.wc; q.fn = 0; q.fr = 1; }); o.neuRechnen(); return { n: c.ys[0].n, h: +c.dh.toFixed(2), wc: c.wc / b.wc, w: o.winIn('T', b)[0], fr: o.formFrueh(b) }; };
+    out.ohne = mess(null); out.neu = mess({ k: 'huegel', y, d: 1 }); out.alt = mess({ k: 'huegel', y: y - 5, d: 1 }); o.formJahr(y); out.weg = [b.form, b.spec.form === undefined];
+    const R = o.spiralRang(5, 5); out.sp = [R[20], R[12], new Set(R).size]; b.form = { k: 'spirale', y, d: 1 }; const E = (k, ft) => o.formErtrag({ b, ft }, { k }); out.kr = [E('t', 1) > E('t', 0), E('m', 0) > E('m', 1), E('T', 1)]; b.form = null;
+    out.pass = [o.formPasst(8, 5, 'huegel'), o.formPasst(8, 7, 'huegel'), o.formPasst(5, 5, 'spirale'), o.formPasst(5, 5, 'keyhole'), o.formPasst(6, 6, 'keyhole')];
+    b.cells.forEach((q) => { q.plan = []; }); o.GARD.beds.length; const id = C('formBau', 'spirale', null, 0, 0); out.bau = [!!id, o.GARD.build && o.GARD.build.k]; window.__api.save(); return Object.assign(out, { id }); }));
+  expect(r.neu.n).toBeGreaterThanOrEqual(r.ohne.n); expect(r.neu.h).toBeGreaterThan(r.alt.h); expect(r.neu.wc).toBeLessThan(1); expect(r.neu.w).toBeLessThan(r.ohne.w); expect(r.alt.fr).toBe(0); expect(r.weg).toEqual([null, true]);
+  expect(r.sp).toEqual([0, 1, 25]); expect(r.kr).toEqual([true, true, 1]); expect(r.pass).toEqual([true, false, true, false, true]); expect(r.bau).toEqual([true, 'form']);
+  const s2 = s.neuLaden(); expect(await s2.evaluate((id) => window.__api.tx((o) => { const a = o.GARD.build && o.GARD.build.k; o.buildFinish(); window.__api.save(); const b = o.BEDS.find((q) => q.id === id); return [a, b.form && b.form.k]; }), r.id)).toEqual(['form', 'spirale']);
+  expect(await s2.neuLaden().evaluate((id) => window.__api.tx((o) => o.BEDS.find((q) => q.id === id).form.k), r.id)).toBe('spirale');
+});
+
+test('I12 Drei Schwestern, Mais, Jauche und Totholz: die Bohne klettert am Mais, einzelner Mais bleibt lückig, Jauche gärt zwei Wochen, die Hecke sackt', async () => {
+  const s = rechner({}), r = await s.evaluate(() => window.__api.tx((o) => {
+    const st = window.__st, b = o.BEDS.find((q) => q.nx >= 4 && q.nz >= 3), C = (...a) => window.__api.cmd(...a), out = {}; b.cells.forEach((q) => { q.plan = []; }); st.day = 100;
+    out.an = C('drei', b.id); const P = b.cells.flatMap((c) => c.plan); out.ks = [...new Set(P.map((p) => p.k))].sort().join(''); o.neuRechnen(); const bo = P.filter((p) => p.k === 'B'); out.rank = bo.filter((p) => o.rankW(b, p) > 0.7).length / bo.length;
+    const m = b.cells.find((c) => c.plan.some((p) => p.k === 'l')); out.mais = o.maisF(m, m.plan[0]); b.cells.forEach((c) => { if (c !== m) c.plan = []; }); out.allein = o.maisF(m, m.plan[0]);
+    b.cells.forEach((q) => { q.plan = []; }); const c = b.cells[0]; c.plan = o.unpackPlan([['T', 140]]); st.day = 160; out.zart = [o.jaucheZart(b, 160)]; C('jauche', 'n'); out.zu = [o.jaucheIn(160), C('jaucheAuf', b.id)]; st.day = 174; out.auf = [C('jaucheAuf', b.id), C('jaucheAuf', b.id), o.GARD.jauche.rest, o.ACTS.filter((e) => e.t === 'jauche').length];
+    c.plan = o.unpackPlan([['B', 140]]); out.zart.push(o.jaucheZart(b, 170)); const H = { s: 'W', k: 'tot', y: st.year - 3, d: 300 }; o.GARD.hedges = [H]; out.h = [o.hedgeH(Object.assign({}, H, { y: st.year }), st.year, 320), o.hedgeH(H, st.year, 200)]; out.igel = (o.hogHome() || {}).t; window.__api.save(); return out; }));
+  expect(r.an).toBe(true); expect(r.ks).toBe('BQl'); expect(r.rank).toBeGreaterThan(0.6); expect(r.mais).toBeGreaterThan(0.8); expect(r.allein).toBe(0.5);
+  expect(r.zart).toEqual([0, 0.04]); expect(r.zu).toEqual([14, false]); expect(r.auf).toEqual(['n', false, 5, 1]); expect(r.h[0]).toBeCloseTo(1.1); expect(r.h[1]).toBeCloseTo(0.68); expect(r.igel).toContain('Totholz');
+  expect(await s.neuLaden().evaluate(() => window.__api.tx((o) => [o.GARD.jauche.rest, o.GARD.hedges.map((H) => H.k)]))).toEqual([5, ['tot']]);
+});
+
+test('I12 Im Bild: Spirale aussuchen, Platz bestätigen, fertig bauen, wieder abbauen; Zonen öffnen', async ({ page }) => {
+  await open(page); await page.evaluate(() => window.__api.tx((o) => o.formDialog())); await page.locator('[data-fo="spirale"]').click(); await page.locator('#placeGo').click();
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.build && o.GARD.build.k))).toBe('form');
+  await page.evaluate(() => window.__api.tx((o) => { o.buildFinish(); o.formInfo(o.BEDS.find((b) => b.form)); })); await page.locator('[data-fx="weg"]').click();
+  expect(await page.evaluate(() => window.__api.tx((o) => o.BEDS.some((b) => b.form)))).toBe(false);
+  await page.evaluate(() => window.__api.tx((o) => o.zonenDialog())); await expect(page.locator('.zonPlan')).toBeVisible();
+});

@@ -54,7 +54,7 @@ const hAn = (b, d) => { const K = b.huelle ? hKlima(b) : null; return K && d >= 
 const hDicht = (b, d) => { const K = hAn(b, Math.floor(d)); return !!K && K.s[dI(d)] < 2; };
 const hNacht = (b, d) => { const K = hAn(b, Math.floor(d)); return K ? K.tn[dI(d)] - WX.tmin[dI(d)] : 0; };
 // Saat- und Pflanzfenster in diesem Beet; vor dem Beginn der Rechnung (Mitte März) wird nicht gepflanzt
-const winIn = (x, b) => { const w = WIN[x], h = b && b.huelle; if (!w || !h || isPerennial(x)) return w; const H = HUELLE[h.k]; return [Math.max(Math.min(w[0], NSTART), w[0] - H.frueh), Math.min(330, w[1] + H.spaet)]; };
+const winIn = (x, b) => { const w = WIN[x], h = b && b.huelle; const f = b && b.form ? formFrueh(b) : 0; if (!w || (!h && !f) || isPerennial(x)) return w; const H = h ? HUELLE[h.k] : { frueh: 0, spaet: 0 }; return [Math.max(Math.min(w[0], NSTART), w[0] - H.frueh - f), Math.min(330, w[1] + H.spaet)]; };
 // Mehrertrag durch die längere Ernte: Wurzel aus dem Verhältnis der Erntezeiten, höchstens ein Drittel mehr
 const hErtrag = (b, p) => { if (!b._hk || !HFRUCHT[p.k] || !p.hw || !p.hw0 || p.a < b._hk.von - 30) return 1; const aus = Math.max(7, p.hw0[1] - p.hw0[0]), drin = Math.max(0, p.hw[1] - p.hw[0]); return Math.max(1, Math.min(1.33, Math.sqrt(drin / aus))); };
 // Hitze unter Glas zusätzlich zur Hitze draußen: Blüten fallen ab der Schwelle der Kultur, ab 38 °C verbrennt alles
@@ -82,7 +82,7 @@ const hTuer = (b, m, s, weit) => [b.x + HSEITE[s][0] * (b.w / 2 + m + weit), b.z
 // bis zu 1,2 m rücken: { s, x, z, weg: Meter }
 const HRUECK = (() => { const L = []; for (let i = -12; i <= 12; i++) for (let j = -12; j <= 12; j++) { const w = Math.hypot(i, j) / 10; if (w && w <= 1.2) L.push([i / 10, j / 10, w]); } return L.sort((p, q) => p[2] - q[2]); })();
 const hPasst = (b, k) => {
-  const H = HUELLE[k]; if (Math.min(b.nx, b.nz) > H.max) return { nein: 'Das Beet ist zu breit, höchstens ' + m1(H.max * CELL) + ' m.' };
+  const H = HUELLE[k]; if (b.form) return { nein: 'Über ' + FORM[b.form.k].dat + ' passt das nicht.' }; if (Math.min(b.nx, b.nz) > H.max) return { nein: 'Das Beet ist zu breit, höchstens ' + m1(H.max * CELL) + ' m.' };
   if (k === 'kasten' && b.rank) return { nein: 'Die Rankhilfe ist zu hoch für ein Frühbeet.' };
   const bl = blockers().filter((q) => !(q[0] === 'r' && Math.abs(q[1] - b.x) < 1e-6 && Math.abs(q[2] - b.z) < 1e-6) && q[5] !== b.id), p = hPlatz(b, k, b.x, b.z, bl);
   if (!p.nein || k === 'kasten') return p;

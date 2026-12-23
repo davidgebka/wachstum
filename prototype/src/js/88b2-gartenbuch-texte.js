@@ -56,7 +56,8 @@ const PFLBUCH = {
   zitrone: { l: 'Citrus × limon', h: 'Asien', t: 'Trägt oft Blüten und Früchte gleichzeitig. Schon wenige Grad Frost schaden ihr.' },
   kaki: { l: 'Diospyros kaki', h: 'Ostasien', t: 'Herbe Sorten ziehen den Mund zusammen, bis sie ganz weich oder getrocknet sind. Die Früchte hängen noch, wenn das Laub gefallen ist.' },
   yuzu: { l: 'Citrus × junos', h: 'China', t: 'Verträgt mehr Kälte als die meisten Zitrusarten. Verwendet werden vor allem Schale und Saft. In Japan badet man zur Wintersonnenwende mit den Früchten.' },
-  ume: { l: 'Prunus mume', h: 'China', t: 'Blüht schon im Spätwinter, oft bei Schnee. Die Früchte isst man nicht roh, sondern eingelegt oder als Sirup.' }
+  ume: { l: 'Prunus mume', h: 'China', t: 'Blüht schon im Spätwinter, oft bei Schnee. Die Früchte isst man nicht roh, sondern eingelegt oder als Sirup.' }, 
+  l: { l: 'Zea mays convar. saccharata', h: 'Mexiko', t: 'Oben sitzen die männlichen Blüten, die Kolben sind die weiblichen. Jeder Faden führt zu einem Korn: Bleibt er unbestäubt, fehlt dort das Korn.' }
 };
 const TIERBUCH = [
   ['Regenwurm', 'Zieht Laub in den Boden und verwandelt es in Krümel, die Wasser und Nährstoffe halten. Seine Gänge lüften die Erde. Unter Mulch fühlt er sich am wohlsten.'],

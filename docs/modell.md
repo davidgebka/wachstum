@@ -86,6 +86,18 @@ Linde, Birke, Eiche, Walnuss und Kiefer in Süddeutschland, Fächerahorn, Rotkie
 - **Tiere:** Die Linde zählt im Juni und Juli als Bienentracht. Eichen und andere Bäume mit Nüssen oder Zapfen locken Eichelhäher und Eichhörnchen, hohe Bäume den Buntspecht. Die Häufigkeiten sind geschätzt.
 - **Umsetzen** geht in den ersten drei Jahren, Fällen großer Bäume nur von Oktober bis Februar (Brutzeit).
 
+### Permakultur (`28j-form.js`)
+Ein Beet kann eine Form haben (`form` im Beet). Daraus bekommt jedes Feld Höhe, Wasserspeicher, zusätzlichen Stickstoff und einen Anteil am Regen. Beete ohne Form rechnen wie vorher.
+
+- **Hügelbeet:** anfangs 50 cm hoch, nach fünf Jahren 20 cm, danach ein normales Beet mit etwas besserem Boden. Belegt sind Wärme und Nährstoffe aus der Rotte, das Zusammensacken, die Lebensdauer von etwa sechs Jahren, der höhere Wasserbedarf und die Reihenfolge Starkzehrer, Mittelzehrer, Schwachzehrer. Geschätzt sind die Zahlen: 14 Tage früher säen in den ersten zwei Jahren, 7 in den nächsten zwei, bis 1 °C Schutz in Frostnächten, bis 20 % weniger Regen und 22 % weniger Wasserspeicher auf dem Kamm.
+- **Kräuterspirale:** oben trocken, unten feucht (belegt). Der Wasserspeicher fällt von 112 % am Fuß auf 57 % in der Mitte. Mediterrane Kräuter bringen unten bis 15 % weniger, Minze und Schnittlauch oben bis 5 % weniger als normal (geschätzt).
+- **Schlüssellochbeet:** Ein Korb in der Mitte nimmt gut die Hälfte der Küchenabfälle, die dann im Kompost fehlen. Nah am Korb ist der Stickstoff am höchsten. Bauweise belegt, Wirkung geschätzt. Echte Schlüssellochbeete sind rund und haben eine Einbuchtung, im Spiel folgt das Beet dem Raster.
+- **Zuckermais:** Der Wind bestäubt. Mit weniger als vier Maispflanzen im Umkreis von einem Meter bleiben die Kolben lückig, einzeln zur Hälfte (Richtung belegt, Stärke geschätzt).
+- **Drei Schwestern:** Mais, 16 Tage später Stangenbohnen, dazu Kürbis an zwei Ecken. Die Bohne nutzt den Mais als Stütze (85 % einer Rankhilfe, geschätzt). Mehr rechnet das Spiel dafür nicht: Versuche finden mehr Ertrag je Fläche für die Mischung im Ganzen, nicht für jede Pflanze.
+- **Jauche:** 1 kg auf 10 l, zwei Wochen, 1 : 10 verdünnt (belegt). Der Stickstoff je Gabe ist geschätzt. Brennnesseljauche macht Schwachzehrer anfälliger für Blattläuse. Beinwelljauche gibt Fruchtgemüse 2 % je Gabe, höchstens 6 % (Überlieferung).
+- **Totholzhecke:** steht sofort 1,10 m hoch und sackt 14 cm im Jahr (geschätzt). Äste nachlegen geht von Oktober bis Februar. Igel, Vögel und Marienkäfer nutzen sie sofort.
+- **Zonen:** Der Plan zeigt den Abstand zur Tür (bis 4 m, bis 8 m, weiter). Er rät nur und ändert keinen Ertrag (Überlieferung).
+
 ## 3. Wetter
 
 - Neun Orte in Süddeutschland und Umgebung rechnen mit einer eigenen Jahreskurve, alle anderen mit Monatswerten 1991–2020 (`39-klima.js`, geprüft gegen `tests/klima-mittel.json`).
@@ -241,6 +253,15 @@ Im Winter (NABU, Stunde der Wintervögel, Ergebnistabelle mit 102 440 Gärten, J
 - Walnuss: Uni Kassel, https://agroforst-info.de/wp-content/uploads/2025/11/P2.10_Grass_Textor_Uni_Kassel.pdf; University of Wisconsin (Schwarznuss), https://hort.extension.wisc.edu/articles/landscaping-in-spite-of-black-walnuts/
 - Nadeln und Boden: https://www.gartenjournal.net/boden-ansaeuern, https://www.promessedefleurs.ie/gardening-tips/the-blog/pine-needles-and-soil-acidity-a-myth-debunked/
 - Wuchs: https://www.gartenjournal.net/walnussbaum-wachstum-pro-jahr; Stadt Brandenburg, https://stadt-brandenburg.de/fileadmin/pdf/29/B%C3%BCrgerwald/Steckbriefe_B%C3%A4ume_f%C3%BCr_Baumpatenschaft_2025.pdf
+
+**Permakultur**
+- Hügelbeet: https://www.obi.at/magazin/garten/beet/huegelbeet-anlegen, https://www.greencity.de/wp-content/uploads/01_Hügelbeete.pdf, https://utopia.de/ratgeber/huegelbeet-so-legst-du-es-an
+- Kräuterspirale: https://www.gartenjournal.net/kraeuterspirale-anlegen, https://utopia.de/ratgeber/kraeuterspirale-bauen-und-bepflanzen-darauf-musst-du-achten_75697/, https://www.obi.at/magazin/garten/beet/kraeuterschnecke-bauen
+- Schlüssellochbeet: https://de.wikipedia.org/wiki/Schl%C3%BCssellochgarten, https://www.selbst.de/schlussellochgarten-keyhole-beet-anlegen-47725.html
+- Mais: https://utopia.de/ratgeber/zuckermais-anbauen-standort-zeitpunkt-und-ernte, https://www.gartenjournal.net/zuckermais-pflanzen, https://www.gartenjournal.net/zuckermais-ernte
+- Drei Schwestern: https://mdpi.com/2077-0472/15/16/1737, https://pmc.ncbi.nlm.nih.gov/articles/PMC7881131, https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2023.1115490/full
+- Jauche: https://www.greencity.de/wp-content/uploads/02_Pflanzenjauchen.pdf, https://www.verbraucherzentrale.nrw/node/13643
+- Totholz: https://www.nabu.de/aktiv-werden/naturnah-gaertnern/gartenelemente/kraterbeet/aus-totholz-wird-neues-leben, https://utopia.de/ratgeber/benjeshecke-richtig-anlegen-und-schichten_197276/
 
 **Gartenbau allgemein**
 - Krug, Liebig, Stützel (2002): *Gemüseproduktion*. Heistinger, Arche Noah (2010): *Handbuch Bio-Gemüse*. Meier (2018): *BBCH-Monografie*, JKI.

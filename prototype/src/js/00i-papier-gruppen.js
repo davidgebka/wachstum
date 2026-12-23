@@ -30,7 +30,7 @@ Object.assign(STYLE.stile.papier, {
     mangelUrin: { leaf3: '@Holz', leaf4: '@B.l' },
     faeule: { leaf: '@Oliv.d', leaf2: '@Oliv.d', leaf3: '@Oliv.l', leaf4: '@Oliv.d', stem: '@Oliv.d' },
     formSchatten: '@K/0.13',
-    kultur: { T: '@R.l', W: '@Y.l', b: '@G.d', M: '@Y', B: '@G.l', K: '@Li', C: '@Or', Z: '@LaubHerbst1', S: '@Gf', P: '@B.l', Q: '@Or.d', R: '@R.d', L: '@Teal', U: '@LaubL', Y: '@Laub', D: '@Wein.l', N: '@Laub.d', J: '@G', X: '@Oliv', A: '@LaubHerbst2', H: '@LaubJung', V: '@Wein', I: '@R', c: '@Li.d', t: '@Li.l', s: '@Teal.l', m: '@Laub.l', a: '@Teal.l', f: '@Gf', e: '@Wein', r: '@Teal', o: '@Oliv', p: '@G.l', d: '@Stein.l', y: '@LaubL', i: '@Wein', n: '@Teal', g: '@G', E: '@LaubJung', F: '@Laub.l', G: '@Li', h: '@R.l', u: '@Y', j: '@R.d', q: '@Wein.l' },
+    kultur: { T: '@R.l', W: '@Y.l', b: '@G.d', M: '@Y', B: '@G.l', K: '@Li', C: '@Or', Z: '@LaubHerbst1', S: '@Gf', P: '@B.l', Q: '@Or.d', R: '@R.d', L: '@Teal', U: '@LaubL', Y: '@Laub', D: '@Wein.l', N: '@Laub.d', J: '@G', X: '@Oliv', A: '@LaubHerbst2', H: '@LaubJung', V: '@Wein', I: '@R', c: '@Li.d', t: '@Li.l', s: '@Teal.l', m: '@Laub.l', a: '@Teal.l', f: '@Gf', e: '@Wein', r: '@Teal', o: '@Oliv', p: '@G.l', d: '@Stein.l', y: '@LaubL', i: '@Wein', n: '@Teal', g: '@G', E: '@LaubJung', F: '@Laub.l', G: '@Li', h: '@R.l', u: '@Y', j: '@R.d', q: '@Wein.l', l: '@Y.l' },
     nA: '@C.l',
     nB: '@Laub.l',
     nC: '@Teal',

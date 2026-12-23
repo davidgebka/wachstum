@@ -6,6 +6,9 @@ const bauenItems = () => {
     ['Beete & Boden', [
       ['Beete & Gartengröße bearbeiten', 'Beete anlegen, Größe, Bodenart, Gartenmaß', run(() => ACT.gedit())],
       ['Frühbeet, Folientunnel, Gewächshaus', 'Früher säen, trockene Blätter, länger ernten', run(() => hDialog())],
+      ['Permakultur-Beete', 'Hügelbeet, Kräuterspirale, Schlüssellochbeet, drei Schwestern', run(() => formDialog())],
+      ['Jauche', GARD.jauche ? jaucheZeile(d) : 'Flüssiger Dünger aus Brennnesseln oder Beinwell', run(() => jaucheDialog())],
+      ['Zonen im Garten', 'Was nah an der Tür liegen sollte und was weiter weg', run(() => zonenDialog())],
       landDef() ? ['Grundstück erweitern', landDef().n + ': ' + landZeile(), run(() => landDialog())] : null,
       [GARD.tank2 ? 'Zweite Regentonne abbauen' : 'Zweite Regentonne aufstellen', 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Die zweite Tonne steht.' : 'Die zweite Tonne ist abgebaut.'); })]
     ].filter(Boolean)],

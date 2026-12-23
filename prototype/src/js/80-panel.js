@@ -119,7 +119,7 @@ const bedById = (id) => BEDS.find((b) => b.id === id);
 // Ertrag erklären: welche Faktoren kosten wie viel
 const yieldWhy = (c, pi) => {
   const y = c.ys && c.ys[pi]; if (!y) return '';
-  const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schäden durch Schnecken, Frost und Tiere', y.s], ['Fruchtfolge', y.r], [c.plan[pi] && c.plan[pi].ug ? 'junger oder ungeschnittener Stock' : 'der Stock ist noch jung', y.al == null ? 1 : y.al], ['Walnuss in der Nähe', y.wa == null ? 1 : y.wa], ['Platz', y.p == null ? 1 : y.p], ['Blattläuse', y.a == null ? 1 : y.a], ['Bestäubung', y.po == null ? 1 : y.po], ['Vögel', y.bi == null ? 1 : y.bi]].filter(([, v]) => v < 0.985);
+  const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schäden durch Schnecken, Frost und Tiere', y.s], ['Fruchtfolge', y.r], [c.plan[pi] && c.plan[pi].ug ? 'junger oder ungeschnittener Stock' : 'der Stock ist noch jung', y.al == null ? 1 : y.al], ['Walnuss in der Nähe', y.wa == null ? 1 : y.wa], ['falscher Platz in der Kräuterspirale', y.fo == null ? 1 : y.fo], ['zu wenig Mais daneben für den Wind', y.ma == null ? 1 : y.ma], ['Platz', y.p == null ? 1 : y.p], ['Blattläuse', y.a == null ? 1 : y.a], ['Bestäubung', y.po == null ? 1 : y.po], ['Vögel', y.bi == null ? 1 : y.bi]].filter(([, v]) => v < 0.985);
   const ab = c.plan[pi] && c.plan[pi].ab, av = ab ? Math.round((ABST[ab].y - 1) * 100) : 0;
   return (parts.length ? parts.map(([n, v]) => n + ' −' + Math.round((1 - v) * 100) + ' %').join(', ') : 'nichts bremst') + (ab ? ', ' + ab + ' gepflanzt ' + (av > 0 ? '+' : '−') + Math.abs(av) + ' %' : '') + (y.he > 1.005 ? ', längere Ernte unter Glas und Folie +' + Math.round((y.he - 1) * 100) + ' %' : '');
 };
@@ -258,7 +258,7 @@ const nNote = (c, d, p) => {
   const rt = rotOf(c, k, st.year); if (rt[1]) t += ' <span style="color:var(--eilt)">' + rt[1] + '.</span>';
   return t ? '<div class="note">' + t + '</div>' : '';
 };
-const treeShades = (c, d) => { const sun = sunSamples(Math.round(d / 10) * 10 || 70); return treeAt(d).some(([x, z, cyT, r]) => r > 0 && sun.some(([, , sx, sy, sz]) => { const cx = x - c.x, cy = cyT - c.b.h, cz = z - c.z, t = cx * sx + cy * sy + cz * sz; return t > 0 && cx * cx + cy * cy + cz * cz - t * t < r * r; })); };
+const treeShades = (c, d) => { const sun = sunSamples(Math.round(d / 10) * 10 || 70); return treeAt(d).some(([x, z, cyT, r]) => r > 0 && sun.some(([, , sx, sy, sz]) => { const cx = x - c.x, cy = cyT - c.h, cz = z - c.z, t = cx * sx + cy * sy + cz * sz; return t > 0 && cx * cx + cy * cy + cz * cz - t * t < r * r; })); };
 const actRow = (title, txt, act, btn, col, pressed) => '<div class="act" style="background:var(--soft)"><p><strong>' + title + '</strong> · ' + txt + '</p><button class="btn' + (pressed != null ? ' tog' : '') + '" data-act="' + act + '"' + (col ? ' style="background:' + col + '"' : '') + (pressed != null ? ' aria-pressed="' + pressed + '"' : '') + '>' + btn + '</button></div>';
 // Frost in den nächsten Nächten, wenn junge empfindliche Pflanzen im Beet stehen (mit echtem Wetter nur so weit, wie der Wetterbericht reicht)
 const frostHorizon = (d) => (WX.real ? Math.max(0, Math.min(10, (WX.fcTo || WX.realTo) - d)) : 10);
@@ -270,7 +270,7 @@ const tieOnAt = (b, d) => actsOf('tie', b.id, st.year).some((e) => d >= e.d && d
 // Maßnahme in einer kurzen Zeile: Name und Knopf, die Erklärung zum Aufklappen; „Termin“ führt zu Schritt 3 (82c-planen.js)
 const massRow = (P, title, txt, act, btn, col, pressed) => '<div class="act plM"><div><strong>' + title + '</strong>' + plAuf(P, 'm' + act, 'Was bringt das?', '<div class="note">' + txt + '</div>') + '</div>' + (PLMASS[act] ? '<button class="mini" data-act="plM" data-m="' + act + '">Termin</button>' : '') + '<button class="btn' + (pressed != null ? ' tog' : '') + '" data-act="' + act + '"' + (col ? ' style="background:' + col + '"' : '') + (pressed != null ? ' aria-pressed="' + pressed + '"' : '') + '>' + btn + '</button></div>';
 const actionsBox = (b, d, P) => {
-  const nm = { comp: 'Kompost', water: 'Gießen', leaf: 'Blätter entfernt', slug: 'Schnecken gesammelt', fleece: 'Vlies', tie: 'Angebunden', spray: 'Blattläuse abgespritzt', rute: 'Beeren geschnitten', hauf: 'Gelüftet', hzu: 'Zugemacht', turn: 'Kompost umgesetzt', poop: 'Katzenhaufen weg', weed: 'Gejätet' };
+  const nm = { comp: 'Kompost', water: 'Gießen', leaf: 'Blätter entfernt', slug: 'Schnecken gesammelt', fleece: 'Vlies', tie: 'Angebunden', spray: 'Blattläuse abgespritzt', rute: 'Beeren geschnitten', jauche: 'Jauche gegossen', hauf: 'Gelüftet', hzu: 'Zugemacht', turn: 'Kompost umgesetzt', poop: 'Katzenhaufen weg', weed: 'Gejätet' };
   const lst = ACTS.filter((e) => e.b === b.id && (e.y || Y0) === st.year).sort((x, y) => x.d - y.d);
   const when = d === tod() ? 'heute' : 'am ' + fmt(d), lit = Math.round(10 * b.w * b.d);
   const hasT = b.cells.some((c) => c.plan.some((p) => p.k === 'T')), sick = b.cells.some((c) => c.hs[dI(d)] > 0.02 && phaseOf(c, d) && phaseOf(c, d).k === 'T');
@@ -281,6 +281,8 @@ const actionsBox = (b, d, P) => {
   h += massRow(P, 'Kompost geben', 'Etwa 3 l/m² (' + Math.round(3 * b.w * b.d) + ' l vom Haufen, dort ' + (SIM.heap ? Math.round(SIM.heap.mat[dI(d)]) : 0) + ' l reif), in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', hasAct('comp', b.id, d) ? 'Kompost liegt' : heapLeft(d) < compNeed(b) ? 'Haufen ist leer' : 'Düngen', null, hasAct('comp', b.id, d));
   h += massRow(P, 'Gießen', '10 l/m², für dieses Beet ' + lit + ' l. ' + (hoseTap() ? 'Der Schlauch hängt am Wasserhahn: Leitungswasser.' : 'Erst aus der Regentonne, dann ' + (regCan('tap') ? zweitW() : 'nichts mehr: Wenn sie leer ist, ist sie leer') + '.'), 'water', hasAct('water', b.id, d) ? 'Gegossen' : 'Gießen', UIC.wasser, hasAct('water', b.id, d));
   if (ukZeit(d) || ukBeet(b, d) > 0.12) h += massRow(P, 'Jäten', ukSatz(b, d) + 'Es nimmt Wasser und Stickstoff und überwächst vor allem junge Pflanzen.' + ok('belegt'), 'weed', hasAct('weed', b.id, d) ? 'Gejätet' : 'Jäten', UIC.kulturKurz, hasAct('weed', b.id, d));
+  if (b.form) h += massRow(P, FORM[b.form.k].n, formZeile(b), 'form', 'Ansehen', UIC.erde);
+  if (!b.form && bedLeer(b, d)) h += massRow(P, 'Beetform', 'Hügelbeet, Kräuterspirale, Schlüssellochbeet oder die drei Schwestern auf diesem leeren Beet.', 'form', 'Aussuchen', UIC.erde);
   h += massRow(P, b.huelle ? hName(b.huelle.k) : 'Unter Glas und Folie', b.huelle ? hLage(b, d) : 'Frühbeet, Folientunnel oder Gewächshaus: früher säen, länger ernten, trockene Blätter. Dafür gießen und lüften.' + ok('belegt'), 'huelle', b.huelle ? 'Ansehen' : 'Aussuchen', UIC.dach);
   if (hasT && (b.roof || !b.huelle)) h += massRow(P, 'Regendach über den Tomaten', 'Hält die Blätter trocken, Krautfäule bricht viel seltener aus.' + ok('belegt'), 'roof', b.roof ? 'Dach steht' : 'Aufstellen', null, b.roof);
   if (sick) h += massRow(P, 'Kranke Blätter abzupfen', 'Bremst die Ausbreitung der Krautfäule, heilt aber nicht.' + ok('plausibel'), 'leaf', 'Abzupfen', UIC.erde);

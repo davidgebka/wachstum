@@ -1,5 +1,5 @@
 // ---------- Jahresrad ----------
-const wheel = $('#wheel'), ORDALL = ['T', 'U', 'b', 'J', 'X', 'M', 'B', 'K', 'D', 'E', 'C', 'Z', 'S', 'N', 'F', 'P', 'Q', 'Y', 'W', 'R', 'L', 'G', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm', 'a', 'f', 'e', 'r', 'o', 'd', 'y', 'i', 'n', 'g', 'h', 'u', 'j', 'q'];
+const wheel = $('#wheel'), ORDALL = ['T', 'U', 'b', 'J', 'X', 'M', 'B', 'K', 'D', 'E', 'C', 'Z', 'S', 'N', 'F', 'P', 'Q', 'Y', 'W', 'R', 'L', 'G', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm', 'a', 'f', 'e', 'r', 'o', 'd', 'y', 'i', 'n', 'g', 'h', 'u', 'j', 'q', 'l'];
 const ang = (mf) => mf * 30 - 90;
 const evList = () => (st.lvl === 'garden' ? EVG : evOfBed(BEDS[st.bed]));
 const drawWheel = () => {
@@ -211,7 +211,7 @@ const placeOverlay = () => {
   });
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();
   if (garden || !lk || !c.spr.visible) { tag.style.display = 'none'; hots.forEach((b) => { b.style.display = 'none'; }); return; }
-  const [sx, sy] = proj(c.x, c.b.h, c.z), hpx = c.spr.scale.y * p;
+  const [sx, sy] = proj(c.x, c.h, c.z), hpx = c.spr.scale.y * p;
   const ty = sy - hpx * (lk.k === 'T' ? 76 / 88 : 0.86) - 8; tag.style.display = ty - 30 < vp.t ? 'none' : 'block'; tag.style.left = sx + 'px'; tag.style.top = ty + 'px';
   const ph = phaseOf(c, st.day); tag.textContent = ph ? nmK(ph.k) : '';
   const show = lk.k === 'T' && p > 480 && st.el < 60;

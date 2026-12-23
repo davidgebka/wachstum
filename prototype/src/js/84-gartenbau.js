@@ -18,6 +18,7 @@ const gardenEditor = () => {
   h += zaunHtml() + '<h3>Beete</h3>';
   BEDS.forEach((b) => {
     h += '<div class="bedEd' + (gs === b.id ? ' sel' : '') + '"><div class="bh"><b>' + b.id + '</b><input data-bid="' + b.id + '" class="bName" maxlength="30" value="' + esc(b.title) + '" aria-label="Name von ' + beetQ(b.id) + '"><button class="mini" data-act="delBed" data-id="' + b.id + '" aria-label="' + beetQ(b.id) + ' entfernen">×</button></div>';
+    if (b.form) { h += '<div class="note" style="margin:0">' + formZeile(b) + '</div><div class="btnrow"><button class="btn ghost" data-act="formInfo" data-id="' + b.id + '">Ansehen</button></div></div>'; return; }
     h += '<div class="seg" role="group" aria-label="Art"><button data-act="bedType" data-id="' + b.id + '" data-v="hoch" aria-pressed="' + (b.type === 'hoch') + '">Hochbeet</button><button data-act="bedType" data-id="' + b.id + '" data-v="boden" aria-pressed="' + (b.type === 'boden') + '">Bodenbeet</button></div>';
     h += stepper('Breite', 'bedW', m1(b.w), 'm', b.id) + stepper('Tiefe', 'bedD', m1(b.d), 'm', b.id) + (b.type === 'hoch' ? stepper('Höhe', 'bedH', Math.round(b.hh * 100), 'cm', b.id) : '');
     h += '<div class="note" style="margin:0">' + SOIL[b.type].note + '.' + (hangText(b) ? ' ' + hangText(b) : '') + '</div></div>';
@@ -125,7 +126,7 @@ const moveThing = (dr, x, z) => {
   const b = dr.w, s = b.spec, ox = s.x, oz = s.z; s.x = x; s.z = z; s.nx = b.nx; s.nz = b.nz; clampBed(s);
   if (bedBlocked(s, s)) { s.x = ox; s.z = oz; return; }
   const dx = s.x - ox, dz = s.z - oz; if (!dx && !dz) return; const dy = terraceY(s.x, s.z) - b.y0; b.y0 += dy; b.h += dy; // über die Terrassenkante hinweg
-  [b.box, b.top, b.rootBox, b.collarRing, b.roofM].forEach((o) => { o.position.x += dx; o.position.y += dy; o.position.z += dz; });
+  [b.box, b.top, b.rootBox, b.collarRing, b.roofM, b.formM].forEach((o) => { o.position.x += dx; o.position.y += dy; o.position.z += dz; });
   b.cells.forEach((c) => [c.spr, c.topm, c.blob, c.stake].forEach((o) => { o.position.x += dx; o.position.y += dy; o.position.z += dz; }));
   b.x = s.x; b.z = s.z;
 };

@@ -35,7 +35,7 @@ const objDef = (k) => {
   if (k === 'heap' || k === 'heap2') {
     const raw = SIM.heap ? Math.round(SIM.heap.raw[q]) : 0, mat = Math.round(heapLeft(d));
     return { t: 'Komposthaufen', i: 'Reifer Kompost: ' + heapWord(d) + ' (' + mat + ' l). Noch in der Rotte: ' + raw + ' l. ' + heapStand(d)[1] + (cz && !st.lupe ? '' : ' ' + heapWerte(d) + '.'),
-      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0] : null, ].concat(HEAPACT.map((t) => (heapNeu(t, d) && !objTasks(k, d).some((x) => x.act === t) ? [t, HEAPTXT[t][0] + (heapStand(d)[2] === t ? ' (hilft jetzt)' : ''), true] : null))).concat(typeof grassActs === 'function' ? grassActs(k) : []).concat([['kompArt', 'Kompost gestalten', true]]).filter(Boolean) };
+      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0] : null, ].concat(HEAPACT.map((t) => (heapNeu(t, d) && !objTasks(k, d).some((x) => x.act === t) ? [t, HEAPTXT[t][0] + (heapStand(d)[2] === t ? ' (hilft jetzt)' : ''), true] : null))).concat(typeof grassActs === 'function' ? grassActs(k) : []).concat([['jauche', GARD.jauche ? 'Jauche ansehen' : 'Jauche ansetzen', true], ['kompArt', 'Kompost gestalten', true]]).filter(Boolean) };
   }
   if (k === 'tonne') {
     const v = Math.round(SIM.tank[q]), cap = Math.round(SIM.cap ? SIM.cap[q] : TANK);

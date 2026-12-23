@@ -30,7 +30,7 @@ const ukBild = (d, solo) => {
     UKPLATZ.forEach(([ax, az], i) => {
       const r = (k) => { const v = Math.sin((c.k * 7.31 + i * 3.7 + k) * 12.9898) * 43758.5453; return v - Math.floor(v); };
       const g = Math.min(1, (u - i * 0.12) / 0.5); if (g <= 0.05) return;
-      je[Math.floor(r(1) * arten.length)].push([c.x + (ax + 0.14 * (r(2) - 0.5)) * s0, c.b.h, c.z + (az + 0.14 * (r(3) - 0.5)) * s0, (0.05 + 0.1 * Math.sqrt(g)) * (0.8 + 0.4 * r(4)), r(5) * 6.3]);
+      je[Math.floor(r(1) * arten.length)].push([c.x + (ax + 0.14 * (r(2) - 0.5)) * s0, c.h, c.z + (az + 0.14 * (r(3) - 0.5)) * s0, (0.05 + 0.1 * Math.sqrt(g)) * (0.8 + 0.4 * r(4)), r(5) * 6.3]);
     });
   });
   arten.forEach((a, n) => {

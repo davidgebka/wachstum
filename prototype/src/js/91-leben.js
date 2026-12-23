@@ -107,7 +107,7 @@ const watchSaat = (d) => {
   return null;
 };
 // Mithilfe (Instandhaltung): sie gießt, düngt und pflegt, sobald man ein paar Sekunden nichts tut. Säen, ernten und schneiden bleiben bei dir. Zum Bauen und Umstellen macht sie Vorschläge (91c-vorhaben.js).
-const HILFT = /^(nrunde|nhusch|nraum|nmilben|nfutter|nschwarm|nfuehr|nweide|nschur|nrinde|nlock|nkaese|nlaub|nkokon|weed|water|comp|leaf|slug|fleece|tie|spray|turn|braun|kwasser|poop|cover|rute|hauf|hzu|empty|mend|feed|T:(waterT|fleeceT|band|fall|rake|mumien|leim))(:|$)/;
+const HILFT = /^(nrunde|nhusch|nraum|nmilben|nfutter|nschwarm|nfuehr|nweide|nschur|nrinde|nlock|nkaese|nlaub|nkokon|weed|water|comp|leaf|slug|fleece|tie|spray|turn|braun|kwasser|poop|cover|rute|jauche|hauf|hzu|empty|mend|feed|T:(waterT|fleeceT|band|fall|rake|mumien|leim))(:|$)/;
 let hilfT = 0, tippT = 0; const hTried = new Set(); let hTag = -1;
 ['pointerdown', 'keydown', 'wheel'].forEach((n) => addEventListener(n, () => { tippT = performance.now(); }, { capture: true, passive: true }));
 const hilfTick = (t) => {

@@ -1,6 +1,6 @@
 // ---------- Rankhilfe wählen (28e-ranken.js) ----------
 const rankPl = (b, d) => b.cells.flatMap((c) => c.plan.filter((p) => endOf(p) > d && (klettert(p) || (VAR[p.k] || []).some((v) => v.rk != null))));
-const rankPasst = (b, d) => !!b.rank || rankPl(b, d).length > 0;
+const rankPasst = (b, d) => !b.form && !!b.rank || !b.form && rankPl(b, d).length > 0;
 // Klettersorte ohne Gerüst, die in den nächsten Wochen hochwill: die einzige Lage, in der die Rankhilfe wirklich fehlt
 const rankFehlt = (b, d) => rankPl(b, d).some((p) => p.rk != null && p.a <= d && d < p.m && rankW(b, p) < 0.3);
 const rankName = (k) => (k === 'B' ? 'Stangenbohne' : k === 'Y' ? 'Trompetenzucchini' : nmK(k));

@@ -33,7 +33,7 @@ const animCritters = (t) => {
     const wob = Math.sin(t * 0.011 + i) * 0.035, hop = Math.sin(e * Math.PI) * 0.35;
     b.position.set(f0.x + (f1.x - f0.x) * e + wob, y0 + (y1 - y0) * e + hop + Math.sin(t * 0.017 + i * 2) * 0.02, f0.z + (f1.z - f0.z) * e + Math.cos(t * 0.013 + i) * 0.035);
   });
-  LADY.forEach((s) => { if (!s.visible || !s.userData.c) return; const c = s.userData.c, ph = s.userData.ph, h = heightOf(c.look); s.position.set(c.x + Math.sin(t * 0.0004 + ph) * 0.06, c.b.h + h * (0.45 + 0.25 * Math.sin(t * 0.0003 + ph * 2)), c.z + Math.cos(t * 0.0005 + ph) * 0.06); });
+  LADY.forEach((s) => { if (!s.visible || !s.userData.c) return; const c = s.userData.c, ph = s.userData.ph, h = heightOf(c.look); s.position.set(c.x + Math.sin(t * 0.0004 + ph) * 0.06, c.h + h * (0.45 + 0.25 * Math.sin(t * 0.0003 + ph * 2)), c.z + Math.cos(t * 0.0005 + ph) * 0.06); });
   if (hog.visible) {
     // bleibt stehen und schaut, wenn die Figur nah ist
     const dtH = hogLast ? t - hogLast : 0; hogLast = t; if ((chr.visible && Math.hypot(hog.position.x - FIG.x, hog.position.z - FIG.z) < 0.55) || t < hogBall) { hogOff += dtH; } t -= hogOff;

@@ -20,8 +20,8 @@ const bachTick = (t) => { bachBuild(); if (!BACHW.length) return; const z0 = LAW
 const schneeG = new THREE.Group(); scene.add(schneeG); const schneeM = new THREE.MeshLambertMaterial({ color: STYLE.topf.schnee, transparent: true, opacity: 0, depthWrite: false }); let schneeK = '';
 const schneeTick = () => {
   const c = st.roots ? 0 : wxNow.cover, an = c > 0.12; shedBody.children.forEach((m) => { if (m.userData.schnee) m.visible = an; }); schneeG.visible = an; if (!an) return; schneeM.opacity = Math.min(0.92, 0.25 + 0.75 * c);
-  const key = JSON.stringify([LAWN.w, LAWN.d, BEDS.map((b) => [b.x, b.z, b.w, b.d, b.h, !!b.roof || !!b.huelle]), gelKey()]); if (key === schneeK) return; schneeK = key; schneeG.children.slice().forEach((m) => { schneeG.remove(m); m.geometry.dispose(); });
+  const key = JSON.stringify([LAWN.w, LAWN.d, BEDS.map((b) => [b.x, b.z, b.w, b.d, b.h, !!b.roof || !!b.huelle, b.formSig || 0]), gelKey()]); if (key === schneeK) return; schneeK = key; schneeG.children.slice().forEach((m) => { schneeG.remove(m); m.geometry.dispose(); });
   const flaeche = (x, y, z, w, d) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), schneeM); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = 1; schneeG.add(m); };
-  BEDS.forEach((b) => { if (!b.roof && !b.huelle) flaeche(b.x, b.h + 0.012, b.z, b.w - 0.04, b.d - 0.04); });
+  BEDS.forEach((b) => { if (b.roof || b.huelle) return; if (b.form) { const m = new THREE.Mesh(b.top.geometry.clone(), schneeM); m.rotation.x = -Math.PI / 2; m.position.set(b.x, b.h + 0.014, b.z); m.renderOrder = 1; schneeG.add(m); return; } flaeche(b.x, b.h + 0.012, b.z, b.w - 0.04, b.d - 0.04); });
   PATHR.forEach((p) => { flaeche(p.x, terraceY(p.x, p.z) + 0.026, p.z, p.w + 0.04, p.d + 0.04); schneeG.children[schneeG.children.length - 1].rotation.z = -p.a * Math.PI / 180; });
 };

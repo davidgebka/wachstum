@@ -65,7 +65,7 @@ const focusCell = (k) => {
   if (isCozy()) return focusBed(cells[k].b.n, k); // Cozy kennt nur Garten und Beet
   const c = cells[k], h = Math.max(0.25, heightOf(c.look)), was = st.bed;
   st.sel = k; st.bed = c.b.n; st.lvl = 'plant'; setClose(true);
-  animTo({ tx: c.x, ty: c.b.h + h * 0.55, tz: c.z, ppm: Math.min(vp.h * 0.7 / (h + 0.15), 2400), el: Math.min(st.el, 22) }, 650);
+  animTo({ tx: c.x, ty: c.h + h * 0.55, tz: c.z, ppm: Math.min(vp.h * 0.7 / (h + 0.15), 2400), el: Math.min(st.el, 22) }, 650);
   if (was !== st.bed) { drawWheel(); updWheel(); scheduleThumbs(); }
   refresh(true);
 };

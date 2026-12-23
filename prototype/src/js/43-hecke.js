@@ -25,6 +25,8 @@ const HEDGE = {
   zypresse: { n: 'Zypressenhecke', h0: 1.0, rate: 0.5, max: 4.0, cut: 2.4, leaf: [1, 365], winter: 1,
     t: 'Hoher, schlanker Windschutz gegen die Tramontana, typisch für ligurische Hänge.' }
 };
+HEDGE.tot = { n: 'Totholzhecke (Benjeshecke)', h0: 1.1, rate: 0, max: 1.1, cut: 1.1, leaf: [367, 367], winter: 1, tot: 1,
+  t: 'Äste und Zweige zwischen zwei Reihen Pfählen. Igel, Zaunkönig, Kröten und Wildbienen finden darin sofort Platz. Sie sackt jedes Jahr ein Stück zusammen, dann legst du Äste nach.' };
 const HSIDE = { N: 'Norden', W: 'Westen', O: 'Osten', S: 'Süden' }, HNORM = { N: [0, -1], S: [0, 1], W: [-1, 0], O: [1, 0] };
 // Strecke einer Hecke: Mitte des Pflanzstreifens 0,3 m außerhalb des Rasens; Rasen ist um (0, −0,2) zentriert
 const hedgeSeg = (s) => {
@@ -41,6 +43,7 @@ const hedgeCuts = (H, y) => ACTS.filter((e) => e.t === 'hedgecut' && e.b === 'h'
 const hedgeH = (H, y, d) => {
   if (y < H.y || (y === H.y && d < H.d)) return 0;
   const K = HEDGE[H.k] || HEDGE.wild; let h = K.h0;
+  if (K.tot) { for (let yy = H.y; yy <= y; yy++) { if (yy > H.y) h = Math.max(0.4, h - 0.14); if (hedgeCuts(H, yy).some((c) => yy < y || c <= d)) h = K.h0; } return h; }
   for (let yy = H.y; yy <= y; yy++) {
     const end = yy === y ? d : 366; let last = yy === H.y ? hedgeGrow(H.d) : 0;
     hedgeCuts(H, yy).filter((c) => c <= end && (yy > H.y || c >= H.d)).forEach((c) => { h = Math.min(K.max, h + K.rate * Math.max(0, hedgeGrow(c) - last)); h = Math.min(h, K.cut); last = hedgeGrow(c); });
@@ -52,7 +55,7 @@ const hedgeH = (H, y, d) => {
 const hedgeLeaf = (H, d) => { const K = HEDGE[H.k] || HEDGE.wild; return d >= K.leaf[0] && d <= K.leaf[1] ? 1 : K.winter; };
 const hedgeOf = (s) => (GARD.hedges || []).find((H) => H.s === s) || null;
 // Wann darf geschnitten werden? Formhecken ab Johanni (24. Juni) bis Ende Februar, Wildhecken nur Oktober bis Februar
-const hedgeCutOk = (H, d) => (H.k === 'wild' ? d >= seas('heckeWildVon') || d < seas('heckeSchnittBis') : d >= seas('heckeSchnittVon') || d < seas('heckeSchnittBis'));
+const hedgeCutOk = (H, d) => (H.k === 'wild' || H.k === 'tot' ? d >= seas('heckeWildVon') || d < seas('heckeSchnittBis') : d >= seas('heckeSchnittVon') || d < seas('heckeSchnittBis'));
 const hedgeNest = (d) => d >= seas('heckeBrutVon') && d < seas('heckeBrutBis'); // Brutzeit in Hecken: März bis Ende Juni
 // Schattenwürfe für das Lichtmodell: je Lichttag die Strecken mit Höhe (kahle Hecken werfen kaum Schatten)
 const hedgeAt = (y, d, extra) => (GARD.hedges || []).concat(extra || []).map((H) => { const g = hedgeSeg(H.s); return [g.ax, g.az, g.bx, g.bz, H.fix != null ? H.fix : hedgeH(H, y, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)]; }).filter((q) => q[4] > 0.1);
@@ -71,13 +74,13 @@ const shedWalls = (px, pz) => { const s = GARD.shed; if (!s) return [];
   const S = shedDim(), cx = px != null ? px : s.x, cz = pz != null ? pz : s.z, x0 = cx - S.w / 2, x1 = cx + S.w / 2, z0 = cz - S.d / 2, z1 = cz + S.d / 2, h = S.h + 0.45; return [[x0, z0, x1, z0, h], [x0, z1, x1, z1, h], [x0, z0, x0, z1, h], [x1, z0, x1, z1, h]]; };
 const shadeAt = (y, d) => hedgeAt(y, d).concat(shedWalls());
 // Igel: überwintert im Laubhaufen oder im Laub unter einer Wildhecke, die mindestens ein Jahr steht und 1 m hoch ist (Laub am Boden)
-const hogHedge = () => (GARD.hedges || []).find((H) => H.k === 'wild' && st.year > H.y && hedgeH(H, st.year, 180) >= 1) || null;
-const hogHome = () => { if (GARD.pile) return { k: 'pile', x: GARD.heap.x + 0.75, z: GARD.heap.z + 0.05, t: 'im Laubhaufen' }; const H = hogHedge(); if (!H) return null; const g = hedgeSeg(H.s), L = GARD.lawn, mx = (g.ax + g.bx) / 2, mz = (g.az + g.bz) / 2; return { k: 'hedge', x: mx + (g.dir === 'z' ? (mx < 0 ? 0.75 : -0.75) : 0), z: mz + (g.dir === 'x' ? (mz < -0.2 ? 0.75 : -0.75) : 0), t: 'unter der Wildhecke' }; };
+const hogHedge = () => (GARD.hedges || []).find((H) => H.k === 'tot') || (GARD.hedges || []).find((H) => H.k === 'wild' && st.year > H.y && hedgeH(H, st.year, 180) >= 1) || null;
+const hogHome = () => { if (GARD.pile) return { k: 'pile', x: GARD.heap.x + 0.75, z: GARD.heap.z + 0.05, t: 'im Laubhaufen' }; const H = hogHedge(); if (!H) return null; const g = hedgeSeg(H.s), L = GARD.lawn, mx = (g.ax + g.bx) / 2, mz = (g.az + g.bz) / 2; return { k: 'hedge', x: mx + (g.dir === 'z' ? (mx < 0 ? 0.75 : -0.75) : 0), z: mz + (g.dir === 'x' ? (mz < -0.2 ? 0.75 : -0.75) : 0), t: H.k === 'tot' ? 'unter der Totholzhecke' : 'unter der Wildhecke' }; };
 const hedgeSig = () => (GARD.shed ? 'S' + GARD.shed.x + ',' + GARD.shed.z + shedDim().w + '|' : '') + (GARD.hedges || []).map((H) => H.s + H.k + ':' + LDAYS.map((d) => (hedgeH(H, st.year, d) * (hedgeLeaf(H, d) > 0.4 ? 1 : 0)).toFixed(1)).join(',')).join(';');
 // Vögel: Hecken bieten Nistplätze, Beeren im Herbst ziehen Drosseln, Stare, Gimpel und Grasmücken an
 const HEDGEBIRD = ['moench', 'gimpel', 'gruenfink', 'rotk', 'buchfink', 'stieglitz'], BERRYBIRD = REG.birds.filter((b) => hasRole(b, 'beere')).map((b) => b.k);
 const hedgeBirds = (k, d) => {
-  let f = 1; (GARD.hedges || []).forEach((H) => { const h = hedgeH(H, st.year, d); if (h < 1) return; const K = HEDGE[H.k];
+  let f = 1; (GARD.hedges || []).forEach((H) => { const h = hedgeH(H, st.year, d); if (h < (H.k === 'tot' ? 0.6 : 1)) return; const K = HEDGE[H.k];
     if (HEDGEBIRD.includes(k)) f = Math.max(f, 1.5);
     if (K.berry && d >= K.berry[0] && d <= K.berry[1] && BERRYBIRD.includes(k)) f = Math.max(f, 2); });
   return f;

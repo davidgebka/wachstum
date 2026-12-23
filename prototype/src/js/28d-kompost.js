@@ -28,7 +28,7 @@ const heapSim = () => {
   if (nutzAlle().length) nutzMist(gr, br);
   let raw = h0[1], mat = h0[2], brn = raw * (h0[3] != null ? h0[3] : KP.start[2]), fe = h0[4] != null ? h0[4] : KP.start[3], lu = A.luft, buy = 0;
   for (let d = 1; d <= 366; d++) {
-    const a = akt[d] || {}, zuG = KP.kueche + gr[d], zuB = br[d] + (a.braun ? KP.braunL : 0);
+    const a = akt[d] || {}, zuG = KP.kueche * kuecheRest() + gr[d], zuB = br[d] + (a.braun ? KP.braunL : 0);
     fe = (fe * raw + 0.8 * zuG + 0.2 * zuB) / (raw + zuG + zuB); raw += zuG + zuB; brn += zuB; zae += zaeh[d];
     // Wasser: 0,64 m² Grundfläche, der Haufen fasst etwa die Hälfte seines Volumens; was darüber ist, läuft unten ab
     const fas = 0.5 * raw + 30; fe += (0.64 * (WX.rain[d] * A.regen - WX.et0[d] * (A.regen > 0.3 ? 0.55 : 0.3) * Math.min(1, fe * 1.4)) + (a.kwasser ? KP.wasserL : 0)) / fas;

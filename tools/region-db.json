@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.50",
-    "generatedAt": "2026-12-23T13:24:09.923Z",
+    "version": "0.51",
+    "generatedAt": "2026-12-23T13:42:44.468Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -54,7 +54,8 @@
         "h",
         "u",
         "j",
-        "q"
+        "q",
+        "l"
       ],
       "tanks": [
         "tonne",
@@ -275,6 +276,10 @@
         "q": [
           70,
           120
+        ],
+        "l": [
+          125,
+          162
         ]
       },
       "cats": [
@@ -861,7 +866,8 @@
       "hedges": [
         "wild",
         "hainbuche",
-        "liguster"
+        "liguster",
+        "tot"
       ],
       "well": "pumpe",
       "deko": {
@@ -1851,7 +1857,8 @@
         "h",
         "u",
         "j",
-        "q"
+        "q",
+        "l"
       ],
       "tanks": [
         "fass",
@@ -2089,6 +2096,10 @@
         "q": [
           90,
           130
+        ],
+        "l": [
+          130,
+          170
         ],
         "d": [
           215,
@@ -2668,7 +2679,8 @@
       "hedges": [
         "kamelie",
         "tee",
-        "azalee"
+        "azalee",
+        "tot"
       ],
       "well": "ido",
       "deko": {
@@ -3229,6 +3241,16 @@
           "古い枝を切って、風を通そう。",
           "ちょきん。来年は若い枝が実をつけるよ。",
           "これで株がすっきりしたね。"
+        ],
+        "form_bau": [
+          "まずは大きいものから。",
+          "一段ずつ、ていねいに。",
+          "ちょっと特別な畑になるよ。"
+        ],
+        "jauche": [
+          "うわっ、くさい。でも野菜は大よろこび。",
+          "鼻をつまんで、えいっ。",
+          "十倍にうすめないと、強すぎるんだ。"
         ],
         "wald_pflanz": [
           "大きくなるのが楽しみだなあ。",
@@ -4541,6 +4563,7 @@
         "D": "ラディッシュ",
         "N": "ほうれん草",
         "J": "パセリ",
+        "l": "とうもろこし",
         "u": "菊芋",
         "j": "カシス",
         "q": "ラズベリー",
@@ -4734,7 +4757,8 @@
         "s",
         "m",
         "u",
-        "q"
+        "q",
+        "l"
       ],
       "tanks": [
         "zisterne",
@@ -4975,6 +4999,10 @@
         "q": [
           40,
           100
+        ],
+        "l": [
+          100,
+          175
         ],
         "a": [
           1,
@@ -5570,7 +5598,8 @@
       "hedges": [
         "rosmarin",
         "oleander",
-        "zypresse"
+        "zypresse",
+        "tot"
       ],
       "well": "pozzo",
       "deko": {
@@ -6147,6 +6176,16 @@
           "Via i rami vecchi, dentro la luce.",
           "Zac! L'anno prossimo fruttano i giovani.",
           "Così la pianta respira."
+        ],
+        "form_bau": [
+          "Prima il grosso, poi il fine.",
+          "Uno strato alla volta.",
+          "Sarà un'aiuola speciale."
+        ],
+        "jauche": [
+          "Che puzza! Ma alle piante piace.",
+          "Naso tappato e via.",
+          "Uno a dieci, se no è troppo forte."
         ],
         "wald_pflanz": [
           "Questo albero resterà più a lungo di me.",
@@ -7428,6 +7467,7 @@
         "K": "cavolo rapa",
         "X": "aneto",
         "V": "barbabietole",
+        "l": "mais",
         "u": "topinambur",
         "q": "lamponi",
         "h": "rabarbaro",
@@ -10205,6 +10245,58 @@
         "colors": {
           "classic": "#c9486a",
           "paper": "#aa5774"
+        },
+        "regions": [
+          "sued",
+          "jp",
+          "lig"
+        ]
+      },
+      "l": {
+        "k": "l",
+        "name": "Mais",
+        "family": "Süßgräser",
+        "yieldKg": 0.25,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Zuckermais",
+            "a": 132,
+            "m": 226,
+            "e": 262,
+            "hw": [
+              220,
+              246
+            ],
+            "s0": 0.35,
+            "s1": 2,
+            "root": [
+              12,
+              80
+            ],
+            "bio": "monokot"
+          }
+        ],
+        "rel": [
+          [
+            "im Block säen, mindestens drei Reihen: Der Wind bestäubt ihn",
+            "belegt"
+          ],
+          [
+            "Stangenbohnen klettern an ihm hoch, Kürbis deckt den Boden zu: die drei Schwestern",
+            "belegt"
+          ],
+          [
+            "Starkzehrer: vorher Kompost geben",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "#e3b53c",
+          "paper": "#eec262"
         },
         "regions": [
           "sued",
@@ -13964,6 +14056,8 @@
       "build_go",
       "build_wait",
       "rute",
+      "form_bau",
+      "jauche",
       "wald_pflanz",
       "huelle_bau",
       "hauf",
@@ -14619,6 +14713,16 @@
         "Schnipp. Nächstes Jahr tragen die jungen.",
         "So bleibt der Strauch luftig."
       ],
+      "form_bau": [
+        "Erst das Grobe, dann das Feine.",
+        "Schicht für Schicht.",
+        "Das wird ein besonderes Beet."
+      ],
+      "jauche": [
+        "Puh, das riecht. Den Pflanzen schmeckt’s.",
+        "Nase zu und durch.",
+        "Eins zu zehn, sonst wird es zu stark."
+      ],
       "wald_pflanz": [
         "Der wird noch stehen, wenn ich alt bin.",
         "Klein bist du. Das ändert sich.",
@@ -15129,7 +15233,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "34 Kulturen"
+          "detail": "35 Kulturen"
         },
         {
           "id": "birds",
@@ -15195,7 +15299,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "124/124 (Quelle: 64-sprueche.js)"
+          "detail": "126/126 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -15233,7 +15337,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "31 Kulturen"
+          "detail": "32 Kulturen"
         },
         {
           "id": "birds",
@@ -15323,7 +15427,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "124/124"
+          "detail": "126/126"
         }
       ]
     },
@@ -15361,7 +15465,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "30 Kulturen"
+          "detail": "31 Kulturen"
         },
         {
           "id": "birds",
@@ -15451,7 +15555,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "124/124"
+          "detail": "126/126"
         }
       ]
     }

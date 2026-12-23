@@ -85,6 +85,7 @@ const beetQ = (x) => { const b = beetVon(x); return b.title ? 'Beet „' + beetN
 const beetQs = (L) => L.map((x) => beetQ(x)).map((s, i) => (i ? s.replace(/^Beet (?=„)/, '') : s)).join(', ');
 const cleanTxt = (v, n) => String(v == null ? '' : v).replace(/[<>"'`]/g, '').slice(0, n);
 const fin = (v, a, b, def) => (Number.isFinite(+v) ? Math.max(a, Math.min(b, +v)) : def);
+const HECKEN = ['wild', 'hainbuche', 'liguster', 'tot', 'kamelie', 'tee', 'azalee', 'rosmarin', 'oleander', 'zypresse']; // Arten aus 43-hecke.js
 const sanGard = () => {
   const g = GARD && typeof GARD === 'object' ? GARD : G0(), d = G0();
   g.name = g.name != null ? cleanTxt(g.name, 40) : (typeof REG !== 'undefined' && REG.gardenName ? REG.gardenName : undefined);
@@ -109,11 +110,12 @@ const sanGard = () => {
   sanPetsGard(g);
   // Teich (42-teich.js): Lage, Größe, Art und seit wann
   { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -16, 16, 0), z: fin(p.z, -16, 16, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
-  { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: ['wild', 'hainbuche', 'liguster'].includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
+  { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: HECKEN.includes(H.k) ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
   if (jpHof() && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
   if (g.zaun && typeof g.zaun === 'object') g.zaun = { y: Math.round(fin(g.zaun.y, 2000, 2200, 2026)), d: Math.round(fin(g.zaun.d, 1, 366, 1)) }; else delete g.zaun; // Zaun gegen wilde Gäste (67b-wildschwein.js)
   if (g.wildAb && typeof g.wildAb === 'object') g.wildAb = { y: Math.round(fin(g.wildAb.y, 2000, 2200, 2026)), d: Math.round(fin(g.wildAb.d, 1, 366, 1)) }; else delete g.wildAb; // seit wann Kaninchen oder Makaken kommen (41-schaeden.js)
   if (g.wald) { g.wald = sanWald(g.wald); if (!g.wald.length) delete g.wald; } // Bäume ohne Obst (45b-wald.js)
+  if (g.jauche) { g.jauche = sanJauche(g.jauche); if (!g.jauche) delete g.jauche; } // 28j-form.js
   if (g.power) g.power = sanPower(g.power); umbauStrom(g, kit0);
   g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -16, 16, 0), z: fin(g.bath.z, -16, 16, 0) } : null;
   g.dogCorner = g.dog && g.dogCorner && typeof g.dogCorner === 'object' ? { x: fin(g.dogCorner.x, -16, 16, 0), z: fin(g.dogCorner.z, -16, 16, 0) } : null;
@@ -127,7 +129,7 @@ const sanGard = () => {
     if (seen[id]) id = ROMAN.find((r) => !seen[r]); seen[id] = 1;
     const o = { id, name: cleanTxt(b.name, 30) || 'Beet', x: fin(b.x, -16, 16, 0), z: fin(b.z, -16, 16, 0), type: SOIL[b.type] ? b.type : 'boden', h: fin(b.h, 0.05, 0.9, 0.15) };
     ['wc', 'n0', 'minr'].forEach((k) => { if (b[k] != null) o[k] = fin(b[k], 0.01, 100, undefined); });
-    if (b.roof) o.roof = true; if (b.collar) o.collar = true; if (b.twigs) o.twigs = true; if (b.net) o.net = true; if (b.schutz) o.schutz = true; { const rk = sanRank(b.rank); if (rk) o.rank = rk; const hu = sanHuelle(b.huelle); if (hu) o.huelle = hu; }
+    if (b.roof) o.roof = true; if (b.collar) o.collar = true; if (b.twigs) o.twigs = true; if (b.net) o.net = true; if (b.schutz) o.schutz = true; { const rk = sanRank(b.rank); if (rk) o.rank = rk; const hu = sanHuelle(b.huelle); if (hu) o.huelle = hu; const fo = sanForm(b.form); if (fo) o.form = fo; }
     if (Array.isArray(b.rows) && b.rows.length && b.rows.every((r) => typeof r === 'string' && r.length)) o.rows = b.rows.slice(0, 24).map((r) => r.slice(0, 24));
     if (Array.isArray(b.cells)) { o.nx = Math.round(fin(b.nx, 1, 24, 4)); o.nz = Math.round(fin(b.nz, 1, 24, 4)); o.cells = b.cells.slice(0, o.nx * o.nz).map((c) => (Array.isArray(c) ? [typeof c[0] === 'string' ? c[0].slice(0, 1) : '.', c[1] ? 1 : 0, Array.isArray(c[2]) ? c[2].filter((p) => Array.isArray(p) && CROP[p[0]] && Number.isFinite(+p[1])).map((p) => { const s2 = p[2] != null && Number.isFinite(+p[2]) ? +p[2] : null, v = varOf(p[0], p[3]) ? p[3] : null; if (Number.isFinite(p[5]) || (typeof p[4] === 'string' && Object.hasOwn(ABST, p[4]))) return [p[0], +p[1], s2, v, Object.hasOwn(ABST, p[4]) ? p[4] : null].concat(Number.isFinite(p[5]) ? [Math.round(fin(p[5], 2000, 2200, Y0)), Math.round(fin(p[6], 0, 2, 0))] : []); return v ? [p[0], +p[1], s2, v] : s2 != null ? [p[0], +p[1], s2] : [p[0], +p[1]]; }) : [], Array.isArray(c[3]) ? c[3].map((v) => (v == null ? null : fin(v, 1, 366, null))) : 0] : ['.', 0, [], 0])); }
     if (!o.rows && !o.cells) { o.nx = 4; o.nz = 3; o.cells = []; }
@@ -143,17 +145,17 @@ const buildModel = () => {
   GARD.beds.forEach((s, n) => {
     const sp = SOIL[s.type] || SOIL.boden;
     const nx = s.nx || s.rows[0].length, nz = s.nz || s.rows.length;
-    const b = { id: s.id, title: s.name, name: s.name || 'Beet ' + s.id, x: s.x, z: s.z, h: s.h != null ? s.h : sp.h, y0: 0, hh: 0, type: s.type, wc: s.wc || sp.wc, n0: s.n0 || sp.n0, minr: s.minr || sp.minr, roof: !!s.roof, collar: !!s.collar, twigs: !!s.twigs, net: !!s.net, schutz: !!s.schutz, rank: s.rank || null, huelle: s.huelle || null, n, nx, nz, w: nx * CELL, d: nz * CELL, cells: [], spec: s };
+    const b = { id: s.id, title: s.name, name: s.name || 'Beet ' + s.id, x: s.x, z: s.z, h: s.h != null ? s.h : sp.h, y0: 0, hh: 0, type: s.type, wc: s.wc || sp.wc, n0: s.n0 || sp.n0, minr: s.minr || sp.minr, roof: !!s.roof, collar: !!s.collar, twigs: !!s.twigs, net: !!s.net, schutz: !!s.schutz, rank: s.rank || null, huelle: s.huelle || null, form: s.form || null, n, nx, nz, w: nx * CELL, d: nz * CELL, cells: [], spec: s };
     b.y0 = terraceY(b.x, b.z); b.hh = b.h; b.h += b.y0; // y0: Boden unter dem Beet, hh: Höhe des Beetes, h: Oberkante der Erde in der Welt
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
       const q = j * nx + i, sv = s.cells && s.cells[q];
       const ch = sv ? sv[0] : (s.rows && s.rows[j] && s.rows[j][i]) || '.';
-      const c = { b, i, j, ch, cut: [null, null, null], x: b.x + (i - (nx - 1) / 2) * CELL, z: b.z + ((nz - 1) / 2 - j) * CELL, k: cells.length, mulch: sv ? !!sv[1] : ch === '.' || ch === 'R' };
+      const c = { b, i, j, ch, cut: [null, null, null], x: b.x + (i - (nx - 1) / 2) * CELL, z: b.z + ((nz - 1) / 2 - j) * CELL, k: cells.length, mulch: sv ? !!sv[1] : ch === '.' || ch === 'R', dh: 0, wc: b.wc, fn: 0, fr: 1, get h() { return this.b.h + this.dh; } };
       c.plan = sv ? unpackPlan(sv[2]) : defPlan(ch);
       if (sv && sv[3]) c.cut = sv[3];
       cells.push(c); b.cells.push(c);
     }
-    BEDS.push(b);
+    formFelder(b); BEDS.push(b);
   });
   cells.forEach((c) => { c.nb = []; c.b.cells.forEach((o) => { const di = Math.abs(o.i - c.i), dj = Math.abs(o.j - c.j); if (o !== c && di <= 1 && dj <= 1) c.nb.push([o, di && dj ? 1.41 : 1]); }); });
   AREA = BEDS.reduce((s, b) => s + b.w * b.d, 0);

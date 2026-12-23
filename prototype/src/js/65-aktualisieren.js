@@ -40,7 +40,7 @@ const refresh = (force, quiet, keepPanel) => {
       if (!lk || !c.show || s.el <= 0.02 || h < 0.06) { c.shadow.visible = false; return; }
       const L = Math.min(4, h / Math.tan(s.el)), r0 = 0.06 + 0.05 * lk.wx, r1 = 0.08 + 0.07 * lk.wx, px = -dz, pz = dx;
       const q = (a, b) => new THREE.Vector2(c.x + dx * a + px * b, -(c.z + dz * a + pz * b));
-      c.shadow.geometry.dispose(); c.shadow.geometry = new THREE.ShapeGeometry(new THREE.Shape([q(0, r0), q(L, r1), q(L + r1 * 0.8, 0), q(L, -r1), q(0, -r0), q(-r0 * 0.7, 0)])); c.shadow.rotation.x = -Math.PI / 2; c.shadow.position.y = c.b.h + 0.003; c.shadow.visible = true;
+      c.shadow.geometry.dispose(); c.shadow.geometry = new THREE.ShapeGeometry(new THREE.Shape([q(0, r0), q(L, r1), q(L + r1 * 0.8, 0), q(L, -r1), q(0, -r0), q(-r0 * 0.7, 0)])); c.shadow.rotation.x = -Math.PI / 2; c.shadow.position.y = c.h + 0.003; c.shadow.visible = true;
     });
     // Baumschatten auf dem Rasen
     treeNow.forEach((tr) => {
@@ -65,21 +65,21 @@ const refresh = (force, quiet, keepPanel) => {
       for (let h = 4.5; h <= 21.75; h += 0.25) {
         const q = sunAt(d, h); if (q.el < 0.09) continue;
         const ex = -Math.sin(q.az), ez = Math.cos(q.az), sv = sunVec(q);
-        if (treeBlocks(c.x, c.b.h, c.z, sv.x, sv.y, sv.z) || (HSn.length && hedgeHit(HSn, c.x, c.b.h, c.z, sv.x, sv.y, sv.z))) continue;
+        if (treeBlocks(c.x, c.h, c.z, sv.x, sv.y, sv.z) || (HSn.length && hedgeHit(HSn, c.x, c.h, c.z, sv.x, sv.y, sv.z))) continue;
         const sh = c.b.cells.some((o) => { if (o === c || !o.look) return false; const hh = heightOf(o.look); if (hh < 0.2) return false; const L = hh / Math.tan(q.el), vx = c.x - o.x, vz = c.z - o.z, al = vx * ex + vz * ez, pe = Math.abs(vx * ez - vz * ex); return al > 0 && al < L + 0.05 && pe < 0.06 + 0.06 * o.look.wx; });
         if (!sh) n += 0.25;
       }
       return n;
     });
-    shadeNow = cells.map((c) => s.el > 0.02 && (treeBlocks(c.x, c.b.h, c.z, v.x, v.y, v.z) || (HSn.length > 0 && hedgeHit(HSn, c.x, c.b.h, c.z, v.x, v.y, v.z))));
+    shadeNow = cells.map((c) => s.el > 0.02 && (treeBlocks(c.x, c.h, c.z, v.x, v.y, v.z) || (HSn.length > 0 && hedgeHit(HSn, c.x, c.h, c.z, v.x, v.y, v.z))));
   } else { wallShadow.visible = false; cells.forEach((c) => { c.shadow.visible = false; }); Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); sunHours = null; shadeNow = null; }
   BEDS.forEach((b) => drawSoil(b, big));
   if (solo) drawRoots(solo, d);
-  BEDS.forEach((b) => { const vis = !solo || b === solo; b.box.visible = vis && !solo; b.top.visible = vis; b.rootBox.visible = b === solo; b.roofM.visible = b.roof && !solo; b.collarRing.visible = b.collar && !solo; });
+  BEDS.forEach((b) => { const vis = !solo || b === solo; b.box.visible = vis && !solo; b.top.visible = vis; b.rootBox.visible = b === solo; b.formM.visible = vis && !solo; b.roofM.visible = b.roof && !solo; b.collarRing.visible = b.collar && !solo; });
   updCritters(d); updFauna(d); updWeather(d); updStates(d, solo);
   groundG.visible = propsG.visible = !solo;
-  const sc = cells[st.sel]; selRing.position.set(sc.x, sc.b.h + 0.006, sc.z); selRing.visible = !quiet && sc.show;
+  const sc = cells[st.sel]; selRing.position.set(sc.x, sc.h + 0.006, sc.z); selRing.visible = !quiet && sc.show;
   { const p = phaseOf(sc, Math.floor(d)), pi = p ? sc.plan.indexOf(p) : -1, y = pi >= 0 && sc.ys && sc.ys[pi]; spaceRing.visible = !quiet && sc.show && st.lvl !== 'garden' && !!p && !!SPC[p.k];
-    if (spaceRing.visible) { const r = Math.sqrt(SPC[p.k] * CELL * CELL / Math.PI); spaceRing.scale.set(r, r, 1); spaceRing.position.set(sc.x, sc.b.h + 0.008, sc.z); spaceRing.material.color.set(y && y.room < 0.85 ? SZAC.ringEng : SZAC.ringGut); } }
+    if (spaceRing.visible) { const r = Math.sqrt(SPC[p.k] * CELL * CELL / Math.PI); spaceRing.scale.set(r, r, 1); spaceRing.position.set(sc.x, sc.h + 0.008, sc.z); spaceRing.material.color.set(y && y.room < 0.85 ? SZAC.ringEng : SZAC.ringGut); } }
   if (!quiet && !keepPanel) { renderPanel(); updTitle(); }
 };

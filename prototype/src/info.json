@@ -1,14 +1,25 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.50",
+ "version": "0.51",
  "datum": "2026-12-23",
  "neu": [
-  "Bäume ohne Obst: Linde, Birke, Eiche, Walnuss und Kiefer, in Japan Fächerahorn und Rotkiefer, in Ligurien Pinie, Zypresse und Steineiche. Du findest sie unter „Bäume & Natur“.",
-  "Sie wachsen Jahr für Jahr, werfen Schatten, trinken mit und liefern Herbstlaub. Eichenlaub, Walnusslaub und Nadeln rotten langsam.",
-  "Vor dem Pflanzen siehst du, wie groß die Krone in zehn Jahren ist und welche Beete sie beschattet. Umsetzen geht nur in den ersten drei Jahren.",
-  "An großen Bäumen mit Eicheln, Nüssen oder Zapfen turnt manchmal ein Eichhörnchen."
+  "Permakultur-Beete: Hügelbeet, Kräuterspirale und Schlüssellochbeet, auf freiem Platz oder auf einem leeren Beet. Du findest sie unter „Beete & Boden“.",
+  "Der Hügel wärmt und düngt in den ersten Jahren, sackt zusammen und wird nach sechs Jahren ein normales Beet.",
+  "Neu im Beet: Zuckermais. Zusammen mit Stangenbohnen und Kürbis werden daraus die drei Schwestern.",
+  "Jauche aus Brennnesseln oder Beinwell ansetzen, eine Totholzhecke aufschichten und im Zonenplan sehen, was nah an der Tür liegen sollte.",
+  "Behoben: Hecken aus Japan und Ligurien wurden nach dem Laden zur Wildhecke."
  ],
  "frueher": [
+  {
+   "version": "0.50",
+   "datum": "2026-12-23",
+   "neu": [
+    "Bäume ohne Obst: Linde, Birke, Eiche, Walnuss und Kiefer, in Japan Fächerahorn und Rotkiefer, in Ligurien Pinie, Zypresse und Steineiche. Du findest sie unter „Bäume & Natur“.",
+    "Sie wachsen Jahr für Jahr, werfen Schatten, trinken mit und liefern Herbstlaub. Eichenlaub, Walnusslaub und Nadeln rotten langsam.",
+    "Vor dem Pflanzen siehst du, wie groß die Krone in zehn Jahren ist und welche Beete sie beschattet. Umsetzen geht nur in den ersten drei Jahren.",
+    "An großen Bäumen mit Eicheln, Nüssen oder Zapfen turnt manchmal ein Eichhörnchen."
+   ]
+  },
   {
    "version": "0.49",
    "datum": "2026-12-23",
@@ -499,6 +510,6 @@
  ],
  "geplant": [
   "Neue Regionen, eine nach der anderen: Island mit Erdwärme-Gewächshaus, New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai).",
-  "Hügelbeete und Kräuterspirale; Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
+  "Samen, Jungpflanzen oder veredelte Pflanzen kaufen."
  ]
 }

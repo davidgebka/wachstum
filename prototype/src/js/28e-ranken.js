@@ -17,7 +17,7 @@ const sanRank = (r) => (r && RANKART[r.k] ? { k: r.k, y: Math.round(Math.max(200
 const klettert = (p) => !!p && (p.rk != null || !!RANKPLUS[p.k]);
 // Wie gut die Rankhilfe des Beets dieser Pflanzung hilft (0 bis 1). Wer sie spät aufstellt, hat weniger davon: Die Pflanze liegt dann schon.
 const rankW = (b, p) => {
-  const r = b.rank; if (!r || !klettert(p)) return 0; const w = RANKART[r.k].wirk[p.k] || 0; if (!w || r.y > st.year) return 0;
+  const r = b.rank; if (!klettert(p)) return 0; const am = maisStuetze(b, p); if (am) return am; if (!r) return 0; const w = RANKART[r.k].wirk[p.k] || 0; if (!w || r.y > st.year) return 0;
   if (r.y < st.year) return w; const a = p.a + 30, m = Math.max(a + 1, p.m); return w * Math.max(0, Math.min(1, (m - r.d) / (m - a)));
 };
 const rankErtrag = (b, p) => { if (!klettert(p)) return 1; const w = rankW(b, p); return p.rk != null ? p.rk + (1 - p.rk) * w : 1 + RANKPLUS[p.k] * w; };

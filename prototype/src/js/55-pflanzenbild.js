@@ -14,7 +14,7 @@ const lookOf = (c, d) => {
   return lk;
 };
 // E19: vereinfachte, aber biologisch stimmige Keim- & Jugendstadien (Monokotyle, Dikotyle, Knolle, Jungpflanze, Staude; offen überschreibbar je Kultur via p.bio / CROP[k].bio, E18)
-const PFL_BIO = { Z: 'monokot', L: 'monokot', n: 'monokot', c: 'stauden', P: 'knolle', R: 'stauden', t: 'stauden', s: 'stauden', m: 'stauden', a: 'stauden', r: 'stauden', o: 'stauden', p: 'stauden', T: 'jungpflanze', I: 'jungpflanze', U: 'jungpflanze', W: 'jungpflanze', Y: 'jungpflanze', b: 'jungpflanze', e: 'jungpflanze', h: 'stauden', u: 'stauden', j: 'stauden', q: 'stauden' };
+const PFL_BIO = { Z: 'monokot', L: 'monokot', n: 'monokot', c: 'stauden', P: 'knolle', R: 'stauden', t: 'stauden', s: 'stauden', m: 'stauden', a: 'stauden', r: 'stauden', o: 'stauden', p: 'stauden', T: 'jungpflanze', I: 'jungpflanze', U: 'jungpflanze', W: 'jungpflanze', Y: 'jungpflanze', b: 'jungpflanze', e: 'jungpflanze', h: 'stauden', u: 'stauden', j: 'stauden', q: 'stauden', l: 'monokot' };
 const BIO_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].moellardStil);
 const lookOf0 = (c, d) => {
   const p = phaseOf(c, d); if (!p) return null;
@@ -44,6 +44,7 @@ const lookOf0 = (c, d) => {
   if (k === 'U' || k === 'Y' || k === 'W') { const w = BLOOMW[k], fl = d >= w[0] && d < w[1], fr = d >= CROP[k].m - 8 ? 1 : 0; return { key: k + (fl ? 'f' : '') + fr, k, p, sc, wx: k === 'U' ? 1 + (sc - 1) * 0.5 : sc, o: { fl, fr } }; }
   if (k === 'X') { const w = BLOOMW.X, fl = d >= w[0] - 6, sd = d >= w[1]; return { key: 'X' + (fl ? 'f' : '') + (sd ? 's' : ''), k, p, sc, wx: sc, o: { fl, sd } }; }
   if (DAUERTEXT[k]) return dauerLook(p, d0, sc);
+  if (k === 'l') { const fl = d0 >= p.m - 32, fr = d0 >= p.m - 18, sen = d0 >= p.m + 24; return { key: 'l' + (fl ? 'f' : '') + (fr ? 'k' : '') + (sen ? 's' : ''), k, p, sc, wx: 1 + (sc - 1) * 0.45, o: { fl, fr }, ov: sen ? OVER.Py : null }; }
   if (PERBL[k]) { const w = PERBL[k], fl = d0 >= w[0] && d0 < w[1], dorm = d0 < 80 || d0 > 315; return { key: k + (fl ? 'f' : '') + (dorm ? 'd' : ''), k, p, sc: dorm ? sc * 0.55 : sc, wx: dorm ? sc * 0.55 : sc, o: { fl, dorm } }; }
   if (k === 'H') { const fl = d >= 150 && d < 172, pd = d >= 160; return { key: 'H' + (fl ? 'f' : '') + (pd ? 'p' : ''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fl, pd } }; }
   if (k === 'I') { const fr = d < 195 ? '' : d < 228 ? 'g' : 'r'; return { key: 'I' + fr, k, p, sc, wx: sc, o: { fr } }; }
@@ -153,7 +154,7 @@ const SHAPES = {
   T: (o) => B.T(o), b: () => B.b(), M: () => B.M(), B: () => B.B(), B2: () => B.B2({}), B2p: () => B.B2({ pods: true }), K: () => B.K(), C: () => B.C(), Z: () => B.Z(), S: () => B.S(), E: () => B.S(), F: () => B.S(), G: () => B.G(),
   P: (o) => { const s = B.P(); return o.fl ? s : s.filter((q) => q.r !== 'flowerW'); }, Q: (o) => SH2.Q(o), R: (o) => SH2.R(o), L: () => SH2.L()
 };
-Object.assign(SHAPES, SH3, SHDAUER, {
+Object.assign(SHAPES, SH3, SHDAUER, SHMAIS, {
   // E19: Biologische Keim- und Jugendstadien (ohne weiße Kante, kräftige Siebdruck-Silhouetten)
   keimD: () => { const m = mk(); m.S('stem', 'M0 0C-1 -6 0 -10 0 -13', 1.8); m.L('shoot', 0, -12, -148, 8.5, 4.4); m.L('leaf3', 0, -12, -32, 8.5, 4.4); return m.s; },
   jungD: () => { const m = mk(); m.S('stem', 'M0 0C-1 -8 0 -13 0 -19', 2); m.L('leaf3', 0, -11, -152, 7.5, 3.8); m.L('leaf3', 0, -11, -28, 7.5, 3.8); m.L('leaf', 0, -18, -126, 11, 5.8); m.L('leaf2', 0, -18, -54, 11, 5.8); return m.s; },
@@ -199,7 +200,7 @@ const TOPV = {
   jungM: () => { const m = mk(); [0, 120, 240].forEach((a, i) => { const e = pol(a, 10); m.S(i ? 'leaf' : 'shoot', 'M0 0L' + P(e[0], e[1]), 2.2); }); return m.s; },
   jungK: () => { const m = mk(); [0, 90, 180, 270].forEach((a, i) => m.L(i % 2 ? 'leaf' : 'leaf2', 0, 0, a, 9.5, 5.2)); m.F('shoot', circ(0, 0, 2.4)); return m.s; },
 };
-Object.assign(TOPV, TOP3, TOP4, TOPDAUER);
+Object.assign(TOPV, TOP3, TOP4, TOPDAUER, TOPMAIS);
 TOPV.E = TOPV.S; TOPV.F = TOPV.S; TOPV.B2p = () => TOPV.B2({ pods: true });
 TOPV.Sb = () => { const s = TOPV.S().slice(); const m = mk(); [[-3, -2], [3, -1], [0, 3]].forEach(([x, y]) => m.F('flower', petals(x, y, 2.6, 5))); return s.concat(m.s); };
 TOPV.Db = () => { const s = TOP3.D().slice(); const m = mk(); [[-3, -3], [4, -1], [0, 4]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.2, 4))); return s.concat(m.s); };
@@ -214,7 +215,7 @@ TOPV.y = () => { const m = mk(); for (let q = 0; q < 6; q++) m.L(q % 2 ? 'leaf' 
 TOPV.i = () => { const m = mk(); for (let q = 0; q < 6; q++) m.L(q % 2 ? 'beetV' : 'beet', 0, 0, q * 60, 11, 6.2); return m.s; };
 TOPV.n = () => { const m = mk(); [[15, 18, 'leek'], [195, 17, 'leek2'], [-18, 15, 'leek2'], [165, 16, 'leek']].forEach(([a, l, r]) => { const e = pol(a, l); m.S(r, 'M0 0L' + P(e[0], e[1]), 3.2); }); m.F('leekW', circ(0, 0, 3)); return m.s; };
 TOPV.g = () => { const m = mk(); for (let q = 0; q < 6; q++) m.L(q % 2 ? 'spin' : 'spin2', 0, 0, q * 60 + 12, 13, 6.2); return m.s; };
-const VBH = [-20, -64, 40, 68], VBU = [-24, -82, 48, 88], VBY = [-34, -32, 68, 36], VBX = [-16, -40, 32, 44], VBTOPX = { U: [-26, -16, 52, 32], Y: [-32, -32, 64, 64] }, VBT = [-34, -82, 68, 88], VBO = [-22, -40, 44, 44], VBQ = [-36, -34, 72, 38], VBTOP = [-28, -28, 56, 56], VBTOPQ = [-34, -34, 68, 68], VBDAUER = { h: [-34, -46, 68, 50], u: VBU, j: [-30, -66, 60, 70], q: [-20, -84, 40, 90] };
+const VBH = [-20, -64, 40, 68], VBU = [-24, -82, 48, 88], VBY = [-34, -32, 68, 36], VBX = [-16, -40, 32, 44], VBTOPX = { U: [-26, -16, 52, 32], Y: [-32, -32, 64, 64] }, VBT = [-34, -82, 68, 88], VBO = [-22, -40, 44, 44], VBQ = [-36, -34, 72, 38], VBTOP = [-28, -28, 56, 56], VBTOPQ = [-34, -34, 68, 68], VBDAUER = { h: [-34, -46, 68, 50], u: VBU, j: [-30, -66, 60, 70], q: [-20, -84, 40, 90], l: VBU };
 // Melone am Boden: Ranken und Blätter wie der Kürbis, kleinere, helle Früchte
 SHAPES.W = (o) => { const m = mk(); m.s = SHAPES.Q({ fl: false, fr: '' }).slice(); if (o.fl) [[-6, -12], [15, -9]].forEach(([x, y]) => m.F('flower', petals(x, y, 3, 5))); if (o.fr) [[-13, 0], [12, 1]].forEach(([x, y]) => { m.F('melone', ell(x, y - 1, 5.4, 4.8)); m.S('leaf3', 'M' + P(x - 2, y - 5) + 'q-1.6 4 0 8M' + P(x + 2, y - 5) + 'q1.6 4 0 8', 0.6); }); return m.s; };
 TOPV.W = (o) => { const m = mk(); m.s = TOPV.Q({ fl: false, fr: '' }).slice(); if (o.fr) [[-10, 7], [9, -8]].forEach(([x, y]) => m.F('melone', circ(x, y, 5))); return m.s; };

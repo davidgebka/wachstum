@@ -1,6 +1,5 @@
 // ---------- Fruchtfolge-Assistent ----------
 // Nährstoffbedarf: 3 Starkzehrer, 2 Mittelzehrer, 1 Schwachzehrer (Einteilung wie in Anbauratgebern), 0 Gründüngung
-const ZEHR = { W: 3, T: 3, Q: 3, P: 3, L: 3, K: 2, C: 2, Z: 2, S: 2, E: 2, b: 2, B: 1, F: 1, M: 1, G: 0, U: 3, Y: 3, D: 1, N: 2, J: 2, X: 1, A: 2, H: 1, V: 2, I: 3, c: 1, t: 0, s: 1, m: 1 };
 const ZN = ['Gründüngung', 'Schwachzehrer', 'Mittelzehrer', 'Starkzehrer'];
 const FAMZ = { Nachtschatten: 3, Kürbis: 3, Lauch: 3, Kohl: 2, Doldenblütler: 2, Korbblütler: 2, Lippenblütler: 2, 'Hülsenfrüchte': 1, Baldrian: 1, Phacelia: 0 };
 // im Kreis: Stark → Mittel → Schwach → Stark (Kompost nach den Schwachzehrern)

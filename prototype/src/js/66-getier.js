@@ -483,7 +483,7 @@ const animBird = (B, t, dt, d, dd) => {
     else if (u >= 1) { const f = B.fl.then; B.fl = null; B.st = 'ground'; B.t0 = t; B.next = t + 400; if (f) f(t); }
   } else if (B.k === KL && titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) {
     // Brutzeit: Nistkasten → Pflanze → Nistkasten, im Kasten kurz verschwinden
-    if (B.st === 'inbox') { B.m.visible = false; if (t > B.next) { [B.x, B.y, B.z] = [NEST.x, NEST.y, NEST.z]; const gc = cells.filter((c) => c.show && c.look && heightOf(c.look) > 0.1); const c = gc.length ? gc[Math.floor(frnd() * gc.length)] : null; if (c) flyTo(B, t, c.x + (frnd() - 0.5) * 0.1, c.b.h + heightOf(c.look) * 0.85, c.z + (frnd() - 0.5) * 0.1, (tt) => { B.st = 'forage'; B.t0 = tt; B.next = tt + 1800 + frnd() * 1800; }); } return; }
+    if (B.st === 'inbox') { B.m.visible = false; if (t > B.next) { [B.x, B.y, B.z] = [NEST.x, NEST.y, NEST.z]; const gc = cells.filter((c) => c.show && c.look && heightOf(c.look) > 0.1); const c = gc.length ? gc[Math.floor(frnd() * gc.length)] : null; if (c) flyTo(B, t, c.x + (frnd() - 0.5) * 0.1, c.h + heightOf(c.look) * 0.85, c.z + (frnd() - 0.5) * 0.1, (tt) => { B.st = 'forage'; B.t0 = tt; B.next = tt + 1800 + frnd() * 1800; }); } return; }
     if (B.st === 'forage') { tex = 'peck' + (Math.floor(t / 260) % 2); if (t > B.next || catNear(B.x, B.z, 0.7)) flyTo(B, t, NEST.x, NEST.y, NEST.z, (tt) => { B.st = 'inbox'; B.next = tt + 1200 + frnd() * 1500; }); }
     else if (B.st !== 'fly') { B.st = 'inbox'; B.next = t + frnd() * 2500; }
   } else if (B.st === 'perch') {
@@ -583,13 +583,13 @@ const animGround = (t) => {
   SLUGM.forEach((m, i) => {
     const s = slugAt[i]; if (!s) { m.visible = false; return; }
     const a = t * 0.00012 + s.ph, x = s.c.x + Math.cos(a) * 0.09, z = s.c.z + Math.sin(a * 0.7) * 0.09; faceTo(m, -Math.sin(a), Math.cos(a * 0.7) * 0.7);
-    m.userData.cell = s.c; showFlat(m, x, s.c.b.h + 0.002, z, slugT[Math.floor(t / 900 + i) % 2]);
+    m.userData.cell = s.c; showFlat(m, x, s.c.h + 0.002, z, slugT[Math.floor(t / 900 + i) % 2]);
   });
   WORMM.forEach((m, i) => {
     const w = wormAt[i]; if (!w) { m.visible = false; return; }
     const cyc = (t / 7000 + w.ph) % 1; if (cyc > 0.8) { m.visible = false; return; } // gräbt sich kurz ein
     const j = Math.floor(t / 7000 + w.ph), x = w.c.x + Math.sin(j * 2.7 + i) * 0.1, z = w.c.z + Math.cos(j * 1.9 + i) * 0.1;
-    m.userData.face = j % 2 ? 1 : -1; m.userData.cell = w.c; showFlat(m, x, w.c.b.h + 0.002, z, wormT[Math.floor(t / 420 + i) % 2]);
+    m.userData.face = j % 2 ? 1 : -1; m.userData.cell = w.c; showFlat(m, x, w.c.h + 0.002, z, wormT[Math.floor(t / 420 + i) % 2]);
   });
 };
 
@@ -604,7 +604,7 @@ const updFauna = (d) => {
   crackM.visible = SIM.cap[dI(d)] < TANK; tankStand(Math.min(1, SIM.tank[dI(d)] / TANK)); // Tonne: gerissen, leer
   const ps = st.roots ? [] : catPoops(d);
   poopM.forEach((m, i) => { const e = ps[i]; if (!e) { m.visible = false; m.userData.e = null; return; } const c = cells[e.k]; m.userData.e = e; m.userData.cell = c; m.userData.face = e.d % 2 ? 1 : -1; m.userData.x = c.x + ((e.d * 7) % 5 - 2) * 0.025; m.userData.z = c.z + ((e.d * 3) % 5 - 2) * 0.02; });
-  twigG.visible = !st.roots; updDog(d); updBoar(d); sturmTick(d); zaunTick(); landTick(); haltTickBild(); schneeTick(); huelleBild(d, st.roots);
+  twigG.visible = !st.roots; updDog(d); updBoar(d); sturmTick(d); zaunTick(); landTick(); haltTickBild(); schneeTick(); formTick(); huelleBild(d, st.roots);
 };
 let faunaErr = 0;
 const animFauna = (t, dt) => {
@@ -617,7 +617,7 @@ const animFauna = (t, dt) => {
   BIRDS.forEach((B) => animBird(B, t, dt, d, dd));
   animSwal(t, d, dd); animInsects(t, d, dd); animGround(t);
   // Katzenhaufen: der von heute erst, wenn die Katze fertig gescharrt hat
-  poopM.forEach((m) => { const e = m.userData.e; if (!e) return; const c = m.userData.cell; if (e.d === d && CAT.dug !== d && CAT.day === d && CAT.m.visible) { m.visible = false; return; } showFlat(m, m.userData.x, c.b.h + 0.002, m.userData.z); });
+  poopM.forEach((m) => { const e = m.userData.e; if (!e) return; const c = m.userData.cell; if (e.d === d && CAT.dug !== d && CAT.day === d && CAT.m.visible) { m.visible = false; return; } showFlat(m, m.userData.x, c.h + 0.002, m.userData.z); });
   if (hog.visible) { const ball = t < hogBall; if ((hog.material.map === ballT) !== ball) { hog.material.map = ball ? ballT : hogTex; hog.material.needsUpdate = true; if (ball) hog.scale.y = 0.21; } }
   updTip(t); ktStep(t);
 };

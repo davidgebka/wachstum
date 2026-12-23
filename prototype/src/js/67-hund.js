@@ -78,7 +78,7 @@ let dogKey = '';
 const updDog = (d) => {
   const holes = SIM && SIM.dog ? SIM.dog.filter((e) => e.d <= d && d - e.d < 10) : [], key = holes.map((e) => e.k).join() + '|' + JSON.stringify(GARD.dogCorner || 0) + st.roots;
   if (key === dogKey) return; dogKey = key; dogG.children.slice().forEach((m) => dogG.remove(m)); if (st.roots) return;
-  holes.forEach((e) => { const c = cells[e.k]; if (!c) return; const m = new THREE.Mesh(STG.disc, holeM); m.scale.set(0.09, 0.07, 1); m.rotation.x = -Math.PI / 2; m.position.set(c.x + 0.04, c.b.h + 0.006, c.z); m.userData.hole = e.k; dogG.add(m); });
+  holes.forEach((e) => { const c = cells[e.k]; if (!c) return; const m = new THREE.Mesh(STG.disc, holeM); m.scale.set(0.09, 0.07, 1); m.rotation.x = -Math.PI / 2; m.position.set(c.x + 0.04, c.h + 0.006, c.z); m.userData.hole = e.k; dogG.add(m); });
   if (GARD.dogCorner) { const m = new THREE.Mesh(STG.disc, sandM); m.scale.set(0.42, 0.42, 1); m.rotation.x = -Math.PI / 2; m.position.set(GARD.dogCorner.x, 0.01, GARD.dogCorner.z); m.userData.corner = 1; dogG.add(m); }
 };
 const peeX = (e) => { const r = gRect(); return r.x0 + 0.6 + e.x * ((amHaus() ? bachMitte() - BACHZ : r.x1) - r.x0 - 1.2); };
