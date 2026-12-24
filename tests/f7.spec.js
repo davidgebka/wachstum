@@ -39,12 +39,12 @@ test('Hinweise: Maus zeigt nach kurzer Zeit, was ein Zeichen tut; Schnellzugriff
   expect(errors).toEqual([]);
 });
 
-test('Aufgabenkarte: ein Tipp irgendwo auf die Karte erledigt sie, das Verb steht nicht doppelt da', async ({ page }) => {
+test('Aufgabenkarte: ein Tipp irgendwo auf die Karte erledigt sie, der Knopf zeigt ein Zeichen und nennt sein Verb', async ({ page }) => {
   const errors = await open(page); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__st.day = 160; window.__api.render(); });
   const karte = page.locator('.czCard:has(.czGo:not(.pickb))').first(), key = await karte.locator('.czGo').getAttribute('data-k');
   const r = await karte.boundingBox(); await page.mouse.click(r.x + 6, r.y + r.height / 2); expect(await page.evaluate((k) => window.__st.done[k] != null, key)).toBe(true);
-  const doppelt = await page.evaluate(() => [...document.querySelectorAll('.czCard:has(.czGo[data-k])')].filter((c) => c.querySelector('p').textContent.toLowerCase().includes(c.querySelector('.czGo').textContent.toLowerCase()) && !c.querySelector('.leise')).length);
-  expect(doppelt).toBe(0); expect(errors).toEqual([]);
+  const ohne = await page.evaluate(() => [...document.querySelectorAll('.czCard .czGo')].filter((b) => b.textContent.trim() || !b.querySelector('svg') || !b.getAttribute('aria-label')).length);
+  expect(ohne).toBe(0); expect(errors).toEqual([]);
 });
 
 test('Karten sperren nichts und gehen von selbst zu, außer man liest darin; Rückgängig im Fenster ist anklickbar', async ({ page }) => {

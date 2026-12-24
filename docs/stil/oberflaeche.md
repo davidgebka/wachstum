@@ -41,7 +41,7 @@ Knöpfe, Reiter und kurze Felder sind gefüllt mit `--wahl`. Karten mit Bild ode
 | Löschen | `.btn.weg` | entfernt etwas |
 | Leise | `.btn.leise` | Text zum Antippen |
 | Rund | | nur ein Zeichen, mit deutschem `aria-label` |
-| Aufgabenleiste am Handy | `#kurz .czGo` | nur ein Zeichen aus `TUNZ` (`92a-handy.js`), das Wort als `aria-label` und bei langem Drücken; neue Verben dort eintragen |
+| Aufgabe | `.czGo` (`tunKnopf`) | in Leiste und Schublade gleich: nur ein Zeichen aus `TUNZ` (`12e-zeichen.js`), das Wort als `aria-label` und bei langem Drücken; neue Verben dort eintragen |
 
 Mit dem Finger ist jedes Ziel mindestens 44 px groß.
 

@@ -305,9 +305,9 @@ const wishDue = (d) => { const w = wishOn(); return w ? w.k.filter((k) => !wPlan
 const wishCard = (d) => {
   if (d > seas('fuehrungBis')) return '';
   const w = wishOn();
-  if (!w) return '<div class="czCard wish"><span class="czIco">' + basketSVG(UIC.wunschKorb) + '</span><p>Was möchtest du dieses Jahr ernten?<small>Such dir bis zu drei Wunschgemüse aus. Ich erinnere dich, wenn Säzeit ist.</small></p><button class="czGo" data-act="czWish">Wünschen</button></div>';
+  if (!w) return '<div class="czCard wish"><span class="czIco">' + basketSVG(UIC.wunschKorb) + '</span><p>Was möchtest du dieses Jahr ernten?<small>Such dir bis zu drei Wunschgemüse aus. Ich erinnere dich, wenn Säzeit ist.</small></p>' + tunKnopf('Wünschen', 'data-act="czWish"') + '</div>';
   const due = wishDue(d)[0];
-  return due ? '<div class="czCard wish"><span class="czIco">' + moodSVG('young', 34) + '</span><p>Dein Wunsch: ' + esc(nmK(due)) + '<small>Jetzt ist ' + (SOWN[due] ? 'Säzeit' : 'Pflanzzeit') + '. Ich suche dir ein gutes freies Feld.</small></p><button class="czGo" data-act="czWishGo" data-ch="' + due + '">' + (SOWN[due] ? 'Säen' : 'Pflanzen') + '</button></div>' : '';
+  return due ? '<div class="czCard wish"><span class="czIco">' + moodSVG('young', 34) + '</span><p>Dein Wunsch: ' + esc(nmK(due)) + '<small>Jetzt ist ' + (SOWN[due] ? 'Säzeit' : 'Pflanzzeit') + '. Ich suche dir ein gutes freies Feld.</small></p>' + tunKnopf(SOWN[due] ? 'Säen' : 'Pflanzen', 'data-act="czWishGo" data-ch="' + due + '"') + '</div>' : '';
 };
 const wishLine = () => { const w = wishOn(); return w && w.k.length ? '<div class="note czWishL">Deine Wünsche: ' + w.k.map((k) => esc(nmK(k)) + (w.got.includes(k) ? ' ✓' : '')).join(', ') + '</div>' : ''; };
 ACT.czWish = () => {
@@ -330,7 +330,7 @@ const saatJetzt = (d) => WISHK.filter((k) => WIN[k] && CROP[k] && d >= WIN[k][0]
 const saatKarte = (d) => {
   const fd = Math.floor(d); if (!selbstJahr() || (st.tut != null && !st.tut.fr.includes('wuenschen')) || fd > seas('fuehrungBis') || wishDue(fd).length) return '';
   const n = leereFelder(fd), L = n >= 3 ? saatJetzt(fd) : []; if (!L.length) return '';
-  return '<div class="czCard wish"><span class="czIco">' + moodSVG('young', 34) + '</span><p>Noch ' + n + ' Felder frei<small>Jetzt passen ' + esc(listK(L.slice(0, 3).map(nmK))) + '.</small></p><button class="czGo" data-act="czWishGo" data-ch="' + L[0] + '">Säen</button></div>';
+  return '<div class="czCard wish"><span class="czIco">' + moodSVG('young', 34) + '</span><p>Noch ' + n + ' Felder frei<small>Jetzt passen ' + esc(listK(L.slice(0, 3).map(nmK))) + '.</small></p>' + tunKnopf('Säen', 'data-act="czWishGo" data-ch="' + L[0] + '"') + '</div>';
 };
 let saatHaltD = 0;
 const saatHalt = (d) => {

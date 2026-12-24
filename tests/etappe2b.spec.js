@@ -89,7 +89,7 @@ test('A3, B2, C1 Wörter: Nisthilfe, Versetzen, Vesper machen, Verben auf den Ka
   // Aufgabenkarten tragen das Verb statt „Machen“ oder „Gut“
   await page.evaluate(() => { window.__st.day = 150; window.__api.goGarden(); }); await page.waitForTimeout(800);
   await reiter(page, 'heute');
-  const t = await page.locator('.czCard .czGo').allInnerTexts();
+  const t = await page.locator('.czCard .czGo').evaluateAll((L) => L.map((b) => b.getAttribute('aria-label')));
   expect(t.length).toBeGreaterThan(0);
   for (const x of t) expect(['Machen', 'Gut', ''], x).not.toContain(x.trim());
   await expect(page.locator('#secPlant')).toContainText('Aufgaben heute');
