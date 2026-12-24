@@ -25,7 +25,8 @@
 | **S2c** | Aussehen: durchscheinend, ohne Rand und Schatten, Papierkanten | ✅ 24.12. (`v0.71`) |
 | **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | ✅ 24.12. (`v0.72`) |
 | **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; in allen fünf Gärten | ✅ New York (`v0.73`), Süddeutschland (`v0.74`), Ligurien (`v0.75`), Tōhoku (`v0.76`), Südisland (`v0.77`) |
-| **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach S4, einzeln, auf Davids Startzeichen |
+| **T** | [Aus dem dritten Spieltest](#etappe-t--aus-dem-dritten-spieltest) (54–73): Fehler, Jahre und Weltkarte, Figur, Tiere und Roboter, Musik | Vorschlag vom 25.12., wartet auf Davids Startzeichen |
+| **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
 
@@ -135,6 +136,35 @@ Grundlage sind 46 Punkte aus dem Spieltest am Handy (`v0.66`/`v0.67`, 24.12.) un
 **Entschieden (E35):** kein Geld, kein Verlust bei Mangel, andere Gärten stehen still (16).
 
 **Einzeln, später:** mehrere Teiche (8), Klettern auf der Leiter (11), Rauchen (23), Hund beim Planen (33), Hund wie auf Davids Foto (N8), Erntebehälter je Region (N10).
+
+## Etappe T – Aus dem dritten Spieltest
+Grundlage sind die Punkte 54 bis 73 in [spieletest-3.md](spieletest-3.md) (Handy, `v0.73` bis `v0.77`). Vier Pakete, jedes einzeln geprüft und veröffentlicht. **Vorschlag, noch nicht freigegeben.**
+
+**T1, Was kaputt ist (`v0.78`):**
+- Knöpfe in Fenstern wirken wieder: ein gemeinsamer Klick-Empfänger für alle Fenster, dazu ein Test, der jeden Knopf in jedem Fenster antippt (65).
+- „Beete & Gartengröße bearbeiten“ zeigt am Handy den Editor, schaltet nie unbemerkt aus und endet mit „Fertig“; dasselbe im Fenster „Dein Garten“ (67).
+- Alle vier Modi sagen gleich kurz, wie sie heißen und was sie tun; die neue Meldung ersetzt die alte (68).
+- „96 Tage voraus“ erscheint nur, wenn man wirklich vorausschaut (69).
+- New York: Passanten schauen, wohin sie gehen (61); die Frau sitzt auf der Haube statt darin (63); beim Tisch steht nur, was fehlt (66); erst die Einführung, dann Vorschläge und Fenster (64).
+- Startseite: Link zum Spiel, alle fünf Gärten (55).
+
+**T2, Jahre und Weltkarte (`v0.79`):**
+- Jede Region beginnt am Anfang ihres Jahrzehnts, die Weltkarte und die Gartenliste zeigen das laufende Jahr (60). Mit dabei: Zeitkatalog nach „war es technisch möglich?“ durchsehen, Regel 5 im Regelwerk, Texte und Dossiers mit Jahreszahlen, Test für alte Spielstände.
+- Weltkarte am Handy auf einem Bildschirm: ohne Legende (58), ohne „bald“, beim Antippen steht „geplant“ (57); bei „Meine Gärten“ wird die Karte ein schmaler Streifen und nur die Liste scrollt (59); seitlich ohne Ende (56, zuletzt, weil am heikelsten mit dem Zoom).
+
+**T3, Figur, Tiere und Roboter (`v0.80`):**
+- Unter der Vorschau eine Zeile aus Zeichen: Ansicht, Wetter, Würfeln, Rückgängig. Beim Umschalten erscheint kurz das Wort (54).
+- „Tiere und Roboter“ als eigener Eintrag im Menü, mit Vorschau des gewählten Tiers oder Roboters (72).
+- Vier Formen für den Helfer: heutiger Helfer, Roboterhund, Geländewagen, Drohne. Nur das Aussehen ist verschieden, die Form lässt sich jederzeit wechseln (73).
+- New York: Man sieht die Schubkarre, wenn Schutt wegkommt (62).
+
+**T4, Musik (`v0.81`):** erst alle Regionen gleich laut, mit einer Prüfung dafür (70). Dann Hörproben je Region zum Anhören und Auswählen, erst nach Davids Wahl kommt etwas ins Spiel (71). Die Hörproben können schon während T2 und T3 entstehen.
+
+**Entschieden (E36):** Startjahre: Süddeutschland 2020, Ligurien 1990, Tōhoku 1980, New York 1970, Südisland 2030, Levante 1010, Waikato 1660, Xochimilco 1490, Kerala 1930, Kenia 2070. Angefangene Gärten springen in der Anzeige mit. Maßstab für Dinge ist, ob es sie technisch geben konnte, nicht der Handel. Für die Anden war kein Jahr genannt, Vorschlag 800.
+
+**Entschieden (E37):** Man hat immer nur einen Roboter; alle Formen können dasselbe und nutzen dieselben sechs Farben.
+
+**Offen, Fragen an David:** Mähroboter auch mit mehreren Formen? Was stört an der Musik, weiter im Browser erzeugt oder Aufnahmen? Führt die kurze Adresse direkt ins Spiel?
 
 ## Später oder nur bei Bedarf
 Von David am 23.12. so eingeordnet, noch ohne Termin.
