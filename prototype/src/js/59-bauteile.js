@@ -58,6 +58,10 @@ const tankModell = (G, art) => {
     for (let i = -3; i <= 3; i++) T.kasten(0.02, h * 0.86, 0.05, FT.holz, hw + 0.005, 0.06 + h * 0.45, i * hd / 3.4); // Holzleisten auf der Schauseite
     T.rund(0.018, 0.018, 0.08, 8, FT.ocker, 0, 0.2, hd + 0.03, Math.PI / 2);
     const w = wasser(new THREE.BoxGeometry(0.03, 1, 0.035)); w.position.set(hw * 0.4, 0, hd + 0.012); T.kasten(0.05, h * 0.8, 0.012, FT.schnee, hw * 0.4, 0.1 + h * 0.4, hd + 0.004); stand = (f) => { const v = Math.max(0.001, f * h * 0.78); w.scale.y = v; w.position.y = 0.11 + v / 2; }; // Schauglas
+  } else if (M.k === 'oelfass') { // zwei Stahlfässer mit Sicken, dahinter das Fallrohr
+    const r = hd * 0.96, WS = []; [-1, 1].forEach((s) => { const x = s * hw * 0.5, c = s < 0 ? FT.schieferblau : FT.zinnober; T.geo(new THREE.CylinderGeometry(r, r, h, 20, 1, true), c, x, h / 2, 0); T.rund(r * 0.97, r * 0.97, 0.03, 20, FT.dunkelholz, x, 0.03, 0); [0.02, 0.34, 0.66, 0.99].forEach((v) => T.geo(new THREE.TorusGeometry(r, 0.014, 6, 20), c + '|0.85', x, h * v, 0, Math.PI / 2)); T.rund(r * 0.94, r * 0.94, 0.02, 20, FT.kohle, x, h * 0.3, 0); const w = wasser(new THREE.CylinderGeometry(r * 0.95, r * 0.95, 0.02, 20)); w.position.x = x; WS.push(w); });
+    T.stab([0, 3.3, -hd - 0.02], [0, 1.15, -hd - 0.02], 0.045, FT.schiefer, 8); T.stab([0, 1.17, -hd - 0.02], [-hw * 0.4, 0.95, 0], 0.045, FT.schiefer, 8);
+    stand = (f) => WS.forEach((w) => { w.visible = f > 0.01; w.position.y = 0.05 + f * (h - 0.13); });
   } else { // ring: zwei Betonringe übereinander, offen
     const n = 28; [0, 1].forEach((q) => { const y0 = q * h / 2, H = h / 2; for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * Math.PI * 2, b = 2 * Math.PI / n; T.kasten(b * (hw - 0.05) * 1.03, H - 0.012, 0.1, q ? FT.sand : FT.sand + '|0.93', Math.sin(a) * (hw - 0.05), y0 + H / 2, Math.cos(a) * (hw - 0.05), 0, a, 0); } });
     T.rund(hw - 0.09, hw - 0.09, 0.03, 28, FT.schiefer + '|0.6', 0, 0.015, 0);

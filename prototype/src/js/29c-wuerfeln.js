@@ -27,7 +27,9 @@ const wurf = (S, zahl) => {
     wegz = r2(g.shed.z + K.d / 2 + 0.75 + r() * 0.2); fest.push([g.shed.x - K.w / 2 - 0.45, g.shed.x + K.w / 2 + 1.25, g.shed.z - K.d / 2 - 0.2, g.shed.z + K.d / 2 + 0.45]);
   }
   // Wege: der Hauptweg quer durch den Garten, dazu ein Stich zur Treppe der Terrasse
-  const we = bach ? xe - 0.3 : xe - zw(0.6, 1.6), wa = v ? -W / 2 + v.d : -W / 2 + zw(0.6, 1.6); // über die Brücke bis ans andere Ufer
+  // Schutt bleibt an der Ostseite liegen: Dieser Streifen ist noch kein Garten
+  const sg = g.schutt ? r2(xe - W0 / 2 + Math.min(...g.schutt.map((o) => o.x)) - 0.9) : xe; if (g.schutt) { g.schutt.forEach((o) => { o.x = r2(o.x + (W - W0) / 2); o.z = r2(-0.2 + (o.z + 0.2) * D / D0); }); fest.push([sg, xe, n, s]); }
+  const we = bach ? xe - 0.3 : Math.min(sg + 0.2, xe - zw(0.6, 1.6)), wa = v ? -W / 2 + v.d : -W / 2 + zw(0.6, 1.6); // über die Brücke bis ans andere Ufer
   g.paths = [[r2((wa + we) / 2), wegz, r2(we - wa), wb]]; fest.push([wa, we, wegz - wb / 2, wegz + wb / 2]);
   if (T) { const z0 = kante + TERR.tief - 0.05, l = wegz - wb / 2 - z0; g.paths.push([-0.15, r2(z0 + l / 2), 0.95, r2(l)]); fest.push([-0.15 - TERR.st / 2 - 0.15, -0.15 + TERR.st / 2 + 0.15, kante - 0.6, wegz]); }
   // Beete: nah am Hauptweg, die Pflanzungen aus dem Startgarten (manchmal gespiegelt), was darüber hinausgeht, ist ein leeres Beet

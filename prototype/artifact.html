@@ -4648,10 +4648,17 @@ const OBSTZEIT = {
   kaki: [HANDEL, HANDEL, 1870, 0], yuzu: [HANDEL, HANDEL, HANDEL, 0], ume: [HANDEL, HANDEL, HANDEL, 0], banane: [1850, 1945, 1850, 1870]
 };
 const WALDZEIT = { linde: [0, 1900, 0, HANDEL], birke: [0, 0, 0, 0], eiche: [0, HANDEL, 0, 0], walnuss: [0, HANDEL, 0, 1700], kiefer: [0, 1900, 0, 0], ahorn: [1850, HANDEL, 1850, 0], pinie: [1850, HANDEL, 0, HANDEL], zypresse: [1850, HANDEL, 0, HANDEL], steineiche: [1850, HANDEL, 0, HANDEL] };
+// Nordamerika meint die Ostküste. Heimisch: Mais, Bohne, Kürbis, Topinambur, Erdbeere; das Übliche aus Europa kam mit den Siedlern ab 1625 (gerundet, geschätzt).
+const NAZEIT = {
+  kult: { heimisch: 'BQulR', siedler: 'bMKCZSLUDNJXAHVctsmhjqWréóáEöa', T: 1800, P: 1720, I: 1800, Y: 1920, e: 1800, o: 1900, f: 1800, G: 1900, handel: 'Fpdyingú' },
+  obst: { apfel: 1625, birne: 1630, kirsche: 1630, zwetschge: 1630, feige: 1900, olive: HANDEL, zitrone: HANDEL, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: HANDEL },
+  wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL },
+  nutz: { huhn: 1625, biene: 1640, ente: 1625, schaf: 1625, ziege: 1625, seide: HANDEL }
+};
 const zeitSpalten = (pre, T) => Object.fromEntries(Object.entries(T).map(([k, a]) => [pre + k, Object.fromEntries(['mitteleuropa', 'nordeuropa', 'mittelmeer', 'ostasien'].map((w, i) => [w, a[i]]))]));
 const ZEIT = Object.assign({
   // Regenspeicher, Kompost, Rankhilfen
-  'tank:tonne': 0, 'tank:fass': 0, 'tank:zisterne': 0, 'tank:ibc': 1980, 'tank:amamizu': { ostasien: 1985, alle: 2000 }, 'tank:ring': 1920,
+  'tank:tonne': 0, 'tank:fass': 0, 'tank:zisterne': 0, 'tank:ibc': 1980, 'tank:amamizu': { ostasien: 1985, alle: 2000 }, 'tank:ring': 1920, 'tank:oelfass': 1905,
   'komp:latten': 0, 'komp:draht': 1870, 'komp:thermo': 1980, 'komp:miete': 0, 'komp:bokashi': { ostasien: 1982, alle: 2000 }, 'komp:wurm': 1982,
   'rank:bambus': { ostasien: 0, alle: 1850 }, 'rank:canne': { mittelmeer: 0, alle: 1950 }, 'rank:spalier': 0, 'rank:pyramide': 0, 'rank:spirale': 1960,
   // Schuppen: Bauart, Wand, Dach
@@ -4674,6 +4681,8 @@ const ZEIT = Object.assign({
   // Roboter: 1995 kam der erste Mähroboter in den Handel; der Helfer auf Rollen ist nahe Zukunft
   'robo:maeher': 1995, 'robo:helfer': 2028
 }, zeitSpalten('kult:', PFLZEIT), zeitSpalten('obst:', OBSTZEIT), zeitSpalten('wald:', WALDZEIT));
+{ const na = (id, j) => { if (ZEIT[id] && typeof ZEIT[id] === 'object') ZEIT[id].nordamerika = j; }, { heimisch, siedler, handel, ...K } = NAZEIT.kult; [[heimisch, 0], [siedler, 1625], [handel, HANDEL]].forEach(([L, j]) => L.split('').forEach((k) => na('kult:' + k, j)));
+  Object.entries({ kult: K, obst: NAZEIT.obst, wald: NAZEIT.wald, nutz: NAZEIT.nutz }).forEach(([p, T]) => Object.entries(T).forEach(([k, j]) => na(p + ':' + k, j))); }
 // Gab es das in dieser Region? Ohne Eintrag gilt ja: Dann fehlt er im Katalog, und die Prüfung meldet es
 const gabEs = (id, R = REG) => { const z = ZEIT[id], j = Number.isFinite(R.jahr) ? R.jahr : 2026; if (z === undefined) return true; const v = typeof z === 'number' ? z : z[R.welt] != null ? z[R.welt] : z.alle; return v != null && j >= v; };
 const zeitListe = (pre, ks) => ks.filter((k) => gabEs(pre + k)); // Schlüssel eines Katalogs, die es hier gibt
@@ -6263,6 +6272,67 @@ REGDEF.lig = (S) => ({
     kirsche: 'ciliegie', zwetschge: 'prugne', kaki: 'cachi', yuzu: 'yuzu', ume: 'ume'
   }
 });
+// ---------- Regionen-Paket New York (Lower East Side, 1973; Steckbrief und Quellen: docs/regionen/newyork.txt) ----------
+// Eine Baulücke zwischen Brandmauern: Schutt räumen, Hochbeete aus Fundstücken bauen, Hydrant statt Wasserhahn, Leute am Zaun.
+// Im Bau: Was hier noch fehlt, kommt aus dem Paket Süddeutschland (S).
+const HAUSZEILE = (y, tief, z) => { // Dächer von Mietshäusern mit Wassertürmen als Silhouette, von links nach rechts
+  let q = z, x = 0, d = 'M0 300 L0 ' + y; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+  while (x < 1000) { const w = 46 + Math.round(r() * 60), h = Math.round(y - r() * tief), e = Math.min(1000, x + w); d += ` L${x} ${h} L${e} ${h}`;
+    if (w > 62 && r() < 0.55 && e < 990) { const m = x + 24; d = d.replace(new RegExp(` L${e} ${h}$`), ` L${m - 8} ${h} L${m - 7} ${h - 9} L${m - 10} ${h - 9} L${m - 10} ${h - 23} L${m} ${h - 31} L${m + 10} ${h - 23} L${m + 10} ${h - 9} L${m + 7} ${h - 9} L${m + 8} ${h} L${e} ${h}`); }
+    x = e; }
+  return d + ' L1000 300 Z';
+};
+REGDEF.nyc = (S) => ({
+  ...S, wip: true, ownLook: true, n: 'New York', gardenName: 'The Lot', loc0: 'lowereast', jahr: 1973, welt: 'nordamerika', robo: {},
+  can: { lawn: false, power: false, tap: false },
+  water: {
+    quellen: [
+      { k: 'tonne', n: 'Ölfässer am Fallrohr', art: 'regen', kap: [400, 400], foerder: 'selbst', t: 'Zwei Fässer unter dem Fallrohr vom Nachbarhaus.' },
+      { k: 'hydrant', n: 'Hydrant am Gehweg', art: 'hydrant', kap: null, foerder: 'keine', t: 'Mit dem großen Schlüssel aufdrehen und Kannen füllen.' }
+    ],
+    geraete: [{ k: 'kanne', n: 'Gießkanne', foerder: 'hand', eff: 1, quellen: ['tonne', 'hydrant'] }]
+  },
+  anker: [{ k: 'pfosten', max: 7 }, { k: 'baum', max: 7 }],
+  gesten: [{ k: 'look', p: 1 }, { k: 'stretch', p: 0.7 }, { k: 'werkzeug', p: 0.7 }, { k: 'scrape', p: 0.4 }],
+  haltbar: { ...S.haltbar, ort: 'sonne' },
+  grund: { huette: 'Das Werkzeug liegt in der Kiste an der Mauer. Eine Hütte muss erst gebaut werden.', rasen: 'Der Boden ist festgetreten und voller Ziegelbrocken.', strom: 'Das Haus, das hier stand, ist weg, und mit ihm die Leitung.', hahn: 'Auf dem Grundstück gibt es keinen Anschluss. Wasser kommt aus dem Hydranten.' },
+  g0: () => ({
+    name: 'The Lot', loc: 'lowereast', lawn: { w: 12, d: 10 },
+    trees: [Object.assign(tree0(), { x: -0.1, z: -3.9 })],
+    shed: { x: -5.1, z: -4.6, kit: { size: 'klein', wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.meer, door: TOPF.ocker, frame: TOPF.schnee }, solar: 0 } },
+    heap: { x: -5.3, z: -2.9 }, tankAt: { x: -3.7, z: -4.6 },
+    paths: [[-2.9, 1.1, 0.8, 7.2], [-0.4, -2.2, 5.8, 0.7]],
+    beds: [
+      { id: 'I', name: 'Tomatoes & basil', x: -4.5, z: 0, type: 'hoch', h: 0.36, wc: 58, n0: 9, minr: 0.08, rows: ['T.b.T', '..b..', 'b.T.b', '..b..', 'T.b.T', '..b..'] },
+      { id: 'II', name: 'Peppers & beans', x: -1.1, z: 0, type: 'hoch', h: 0.36, wc: 56, n0: 8, minr: 0.08, rows: ['I..I..I', '.......', 'BB.BB.B', 'BB.BB.B'] }
+    ],
+    schutt: [[2.2, -4.3, 3], [3.5, -3.6, 2], [4.9, -4.2, 3], [2.8, -2.3, 2], [4.3, -1.7, 3], [5.2, -0.6, 2], [3, -0.3, 1], [4.4, 1, 3], [2.6, 1.9, 2], [5.1, 2.7, 2], [3.7, 3.6, 1]].map(([x, z, n]) => ({ x, z, n })),
+    deko: [{ id: 'dk_ny1', k: 'plastikstuhl', x: -1.1, z: 2.3, r: 2 }, { id: 'dk_ny2', k: 'kuebel', x: -5.4, z: 3.9, r: 0 }]
+  }),
+  shedStyle: 'kiste',
+  shed: { wall: ['holz'], roof: ['pult'], cover: ['holz'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.meer], roof: [TOPF.meer], door: [TOPF.ocker], frame: [TOPF.schnee] }, kit: { wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.meer, door: TOPF.ocker, frame: TOPF.schnee } } },
+  tanks: ['oelfass'], komposte: ['latten'],
+  start: { w: [12, 13], d: [9.5, 10.5], beete: [2, 2], baeume: [1, 1], abstand: 0.6, weg: 0.7, suedfrei: true },
+  view: { az: 135 }, edge: { S: 'maschendraht' },
+  gelaende: { mauer: { N: 'brand', W: 'brand' }, strasse: { gehweg: 2.3, fahrbahn: 1.7, hydrant: 9.4, tor: 3.1 } },
+  farben: {
+    liste: ['papier', 'tinte', 'schiefer', 'terrakotta', 'holz', 'lehm', 'ocker', 'zinnober', 'meer', 'waldgruen', 'maigruen', 'schieferblau'],
+    horizont: 'meer',
+    abstrakt: { farben: ['papier', 'tinte', 'terrakotta', 'ocker', 'meer', 'waldgruen'], rasen: 'papier', horizont: 'papier' },
+    ui: { ton: 'meer', akzent: 'zinnober', gut: 'waldgruen', gold: 'ocker', wasser: 'schieferblau' },
+    kleid: { top: ['ocker', 'zinnober', 'meer', 'papier', 'terrakotta', 'waldgruen'], pantsC: ['schieferblau', 'holz', 'tinte', 'terrakotta', 'lehm', 'waldgruen'], boots: ['holz', 'tinte', 'zinnober', 'papier', 'ocker', 'schieferblau'] }
+  },
+  ground: { soil: [TOPF.holz, TOPF.holz], path: TOPF.sand, lawn: { win: TOPF.lehm, spr: TOPF.lehm, sum: TOPF.lehm, dry: TOPF.lehm, aut: TOPF.lehm, side: TOPF.holz } },
+  scene: {
+    sky: [TOPF.papier, TOPF.schieferblau], hemi: [TOPF.papier, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.terrakotta, TOPF.kohle], haze: TOPF.papier,
+    hills: [
+      { d: HAUSZEILE(150, 74, 19), fill: TOPF.meer, eve: TOPF.schieferblau, win: TOPF.schiefer, rain: TOPF.schiefer },
+      { d: HAUSZEILE(190, 48, 5), fill: TOPF.terrakotta, eve: TOPF.holz, win: TOPF.holz, rain: TOPF.holz },
+      { d: HAUSZEILE(230, 30, 41), fill: TOPF.holz, eve: TOPF.tinte, win: TOPF.tinte, rain: TOPF.tinte }
+    ]
+  },
+  props: { dielen: [TOPF.lehm, TOPF.holz, TOPF.sand], wallStones: [TOPF.terrakotta, TOPF.holz, TOPF.schiefer], barrel: TOPF.schieferblau, scareCoats: [TOPF.meer, TOPF.zinnober, TOPF.ocker], scareHats: [TOPF.ocker, TOPF.zinnober] }
+});
 // ---------- Regionen-Paket Süddeutschland ----------
 // Saatfenster und Vögel. Das Klima kommt weiter aus dem Standort (LOCS), bis R3 Monatswerte ins Paket bringt.
 //
@@ -7302,7 +7372,9 @@ const TANKART = kat('TANKART', {
   zisterne: { n: 'Gemauerte Zisterne', t: 'Der Schacht reicht tief in die Terrasse, oben ist nur der gemauerte Kopf mit Deckel zu sehen.', hw: 0.41, hd: 0.41, h: 0.91 },
   ibc: { n: 'IBC-Container', t: 'Kunststofftank im Gitterkorb, gebraucht vom Hof. Du siehst, wie voll er ist.', hw: 0.6, hd: 0.5, h: 1.16, kap: 1000 },
   amamizu: { n: 'Schmaler Wandtank (Amamizu)', t: 'Flach an der Wand, direkt am Fallrohr. Passt in enge Ecken.', hw: 0.2, hd: 0.36, h: 1.25, kap: 200 },
-  ring: { n: 'Betonring-Zisterne', t: 'Offener Ring, zwei Meter breit, steht frei im Garten. Im Hochsommer verdunstet ein Teil.', hw: 1, hd: 1, h: 0.85, rund: 1, kap: 1800, offen: 2.5, frei: 1 }
+  ring: { n: 'Betonring-Zisterne', t: 'Offener Ring, zwei Meter breit, steht frei im Garten. Im Hochsommer verdunstet ein Teil.', hw: 1, hd: 1, h: 0.85, rund: 1, kap: 1800, offen: 2.5, frei: 1 },
+  // offen: Fläche in m², von der Regen hineinläuft; dunst: offene Wasserfläche, wenn sie kleiner ist
+  oelfass: { n: 'Ölfässer am Fallrohr', t: 'Zwei ausgewaschene Fässer, oben offen. Ein Fallrohr leitet den Regen von einem Stück Nachbardach hinein.', hw: 0.6, hd: 0.3, h: 0.88, kap: 400, offen: 14, dunst: 0.5, frei: 1 }
 });
 const KOMPART = kat('KOMPART', {
   latten: { n: 'Lattensilo', t: 'Vier Pfosten und Holzlatten mit Luft dazwischen.', h: 0.8 },
@@ -8204,6 +8276,7 @@ const vorhSchieb = (dx, dz) => { const V = GARD.vorh; if (V) [V.now, V.frage].co
 //   bach: { ost }                       Bach von Nord nach Süd mit Brücke; ost: Abstand vom Ostrand im neuen Garten
 //   innen: Bauart aus HUELLE            der Garten liegt unter Glas (hRaum in 28h-huelle.js), beheizt mit REG.treibhaus (29t-treibhaus.js)
 //   hof: { d, tuer, topf, boden }       Streifen im Freien am Südrand, außerhalb des Glases (29t-treibhaus.js)
+//   strasse: { gehweg, fahrbahn, hydrant, tor }  Bürgersteig und Straße außerhalb des Südrands mit Passanten (29s-, 67s-strasse.js)
 // Das Wohnhaus steht in REG.house, die Einfassung in REG.edge, das Land zum Erweitern in REG.erweiterung.
 // Hier steht, wie hoch der Boden an einer Stelle liegt (terraceY), was die Figur nicht betreten kann (gelSperre), wo Beete stehen dürfen
 // (gRect, gelBeet) und wie Gärten aus älteren Versionen umgebaut werden (umbauF5).
@@ -8340,7 +8413,7 @@ const HOUSEM = 1.75, HAUSH = 4; // Bastelgröße in Meter, Höhe für den Schatt
 const hausSeite = () => (REG.house ? REG.house.seite : null);
 // Schatten des Hauses im Lichtmodell: eine Wand am Gartenrand [x0, z0, x1, z1, Höhe]
 const hausWand = () => {
-  const h = REG.house; if (!h) return []; const r2 = (v) => Math.round(v * 100) / 100, l = h.w * HOUSEM / 2 - 0.1, x = GARD.lawn.w / 2, z = -0.2 - GARD.lawn.d / 2;
+  const h = REG.house; if (!h) return brandWand(); const r2 = (v) => Math.round(v * 100) / 100, l = h.w * HOUSEM / 2 - 0.1, x = GARD.lawn.w / 2, z = -0.2 - GARD.lawn.d / 2;
   return h.seite === 'N' ? [[r2(-l), z, r2(l), z, HAUSH + (GEL.terrasse ? GEL.terrasse.y : 0)]] : [[h.seite === 'O' ? x : -x, r2(-0.2 - l), h.seite === 'O' ? x : -x, r2(-0.2 + l), HAUSH]];
 };
 
@@ -8427,7 +8500,9 @@ const wurf = (S, zahl) => {
     wegz = r2(g.shed.z + K.d / 2 + 0.75 + r() * 0.2); fest.push([g.shed.x - K.w / 2 - 0.45, g.shed.x + K.w / 2 + 1.25, g.shed.z - K.d / 2 - 0.2, g.shed.z + K.d / 2 + 0.45]);
   }
   // Wege: der Hauptweg quer durch den Garten, dazu ein Stich zur Treppe der Terrasse
-  const we = bach ? xe - 0.3 : xe - zw(0.6, 1.6), wa = v ? -W / 2 + v.d : -W / 2 + zw(0.6, 1.6); // über die Brücke bis ans andere Ufer
+  // Schutt bleibt an der Ostseite liegen: Dieser Streifen ist noch kein Garten
+  const sg = g.schutt ? r2(xe - W0 / 2 + Math.min(...g.schutt.map((o) => o.x)) - 0.9) : xe; if (g.schutt) { g.schutt.forEach((o) => { o.x = r2(o.x + (W - W0) / 2); o.z = r2(-0.2 + (o.z + 0.2) * D / D0); }); fest.push([sg, xe, n, s]); }
+  const we = bach ? xe - 0.3 : Math.min(sg + 0.2, xe - zw(0.6, 1.6)), wa = v ? -W / 2 + v.d : -W / 2 + zw(0.6, 1.6); // über die Brücke bis ans andere Ufer
   g.paths = [[r2((wa + we) / 2), wegz, r2(we - wa), wb]]; fest.push([wa, we, wegz - wb / 2, wegz + wb / 2]);
   if (T) { const z0 = kante + TERR.tief - 0.05, l = wegz - wb / 2 - z0; g.paths.push([-0.15, r2(z0 + l / 2), 0.95, r2(l)]); fest.push([-0.15 - TERR.st / 2 - 0.15, -0.15 + TERR.st / 2 + 0.15, kante - 0.6, wegz]); }
   // Beete: nah am Hauptweg, die Pflanzungen aus dem Startgarten (manchmal gespiegelt), was darüber hinausgeht, ist ein leeres Beet
@@ -8459,6 +8534,19 @@ const wurf = (S, zahl) => {
 };
 // Neuer Garten für einen neuen Start; mit festem Testgarten oder ohne Regeln der feste Startgarten
 const neuerGarten = (zahl) => (window.__testGarten ? G0() : wuerfeln(zahl != null ? zahl : Math.floor(Math.random() * 1e6)) || G0());
+// ---------- Straße vor dem Garten und Brandmauern (gelaende.strasse, gelaende.mauer: 'brand') ----------
+// Eine Baulücke liegt zwischen Häusern: hohe Mauern auf einigen Seiten, vorn ein Zaun mit Tor, davor Bürgersteig und Fahrbahn. Gepflanzt wird
+// nur diesseits des Zauns; die Straße liegt außerhalb des Grundstücks und wandert mit dem Südrand mit. Bild und Passanten: 67s-strasse.js.
+const STR = GEL.strasse || null; // { gehweg, fahrbahn: Breiten in m, hydrant, tor: Meter vom Westrand }
+const strZ = () => -0.2 + GARD.lawn.d / 2 + EDGEOFFS; // Innenkante des Bürgersteigs
+const EDGEOFFS = 0.55; // so breit ist der Streifen unter dem Zaun
+const strX = (k) => STR[k] - GARD.lawn.w / 2;
+// Schatten der Brandmauern im Lichtmodell, wie das Haus eine Wand am Rand
+const BRANDH = 3.6;
+const brandWand = () => {
+  const r2 = (v) => Math.round(v * 100) / 100, x = GARD.lawn.w / 2, z0 = -0.2 - GARD.lawn.d / 2, z1 = -0.2 + GARD.lawn.d / 2;
+  return Object.entries(GEL.mauer || {}).filter(([, k]) => k === 'brand').map(([s]) => (s === 'N' ? [r2(-x), r2(z0), r2(x), r2(z0), BRANDH] : s === 'W' ? [r2(-x), r2(z0), r2(-x), r2(z1), BRANDH] : [r2(x), r2(z0), r2(x), r2(z1), BRANDH]));
+};
 // ---------- Beheiztes Glashaus (REG.treibhaus): Wärme und Licht einteilen ----------
 // Nur in Regionen, deren Garten unter Glas liegt (gelaende.innen) und die REG.treibhaus angeben:
 //   waerme:  { einheiten, start: [Luft, Boden, Topf] }   heißes Wasser am Tag, verteilt in ganzen Einheiten
@@ -8802,6 +8890,10 @@ const genTasks = () => {
 // in Tokio). Die Quelle steht je Standort. Sturmwahrscheinlichkeit: grobe Schätzung nach den Taifun-Häufigkeiten der JMA.
 const KLIMA = {
   // Isländischer Wetterdienst, Reykjavík 1991–2020 (docs/regionen/island.txt); ET0 nach Makkink aus der Strahlung geschätzt, storm geschätzt
+  // New York: Normalwerte 1991–2020 (Central Park, LaGuardia, JFK; National Weather Service), ET0 aus ERA5, Feuchte geschätzt; rd aus Tagen ab 0,25 mm geschätzt
+  centralpark: { tx: [4.2, 5.7, 9.9, 16.6, 21.9, 26.5, 29.4, 28.5, 24.6, 18.1, 12.2, 6.8], tn: [-2.3, -1.4, 2.1, 7.5, 12.8, 18.0, 21.2, 20.5, 16.8, 10.8, 5.6, 1.0], pr: [92, 81, 109, 104, 101, 115, 117, 116, 109, 111, 91, 111], rd: [8, 7, 8, 8, 8, 8, 8, 7, 6, 7, 7, 8], et: [0.97, 1.32, 1.97, 2.94, 3.68, 4.41, 4.68, 4.05, 3.14, 2.14, 1.4, 0.97], rh: [62, 60, 59, 55, 63, 65, 64, 66, 68, 66, 65, 64] },
+  laguardia: { tx: [4.6, 5.9, 9.9, 16.3, 22.1, 27.3, 30.2, 29.2, 25.1, 18.9, 12.8, 7.4], tn: [-1.9, -1.2, 2.3, 7.8, 13.2, 18.7, 22.2, 21.7, 18.0, 11.8, 6.2, 1.5], pr: [83, 74, 102, 98, 91, 102, 109, 112, 99, 97, 80, 104], rd: [8, 7, 8, 8, 8, 8, 7, 7, 6, 7, 7, 8], et: [1.0, 1.35, 2.0, 3.0, 3.75, 4.5, 4.8, 4.15, 3.2, 2.2, 1.45, 1.0], rh: [61, 59, 58, 55, 62, 64, 63, 65, 67, 65, 64, 63] },
+  jfk: { tx: [4.2, 5.4, 9.3, 14.9, 20.2, 25.6, 28.7, 27.9, 24.3, 18.2, 12.1, 6.9], tn: [-3.2, -2.6, 0.9, 6.1, 11.4, 16.9, 20.4, 19.9, 16.1, 9.9, 4.3, 0.0], pr: [82, 70, 100, 90, 93, 98, 98, 104, 91, 94, 78, 101], rd: [8, 7, 8, 8, 8, 7, 7, 7, 6, 7, 7, 8], et: [0.98, 1.3, 1.92, 2.8, 3.5, 4.25, 4.55, 4.0, 3.12, 2.15, 1.4, 0.98], rh: [65, 64, 63, 63, 69, 71, 71, 71, 71, 68, 67, 66] },
   reykjavik: { tx: [3.2, 3.3, 4.2, 6.9, 10.1, 13.0, 14.9, 14.1, 11.4, 7.6, 4.7, 3.3], tn: [-1.7, -1.9, -1.3, 1.0, 4.0, 7.2, 9.1, 8.6, 6.2, 2.7, -0.1, -1.6], pr: [87, 91, 81, 59, 53, 43, 50, 65, 87, 80, 87, 95], rd: [15, 15, 14, 12, 11, 9, 10, 12, 15, 13, 14, 15], et: [0.05, 0.3, 0.7, 1.4, 2.1, 2.5, 2.4, 1.9, 1.1, 0.4, 0.1, 0.02], rh: [78, 77, 76, 74, 75, 78, 80, 82, 79, 78, 78, 78] },
   // Hveragerði: Temperatur nahe an Reykjavík, durch die Berge deutlich nasser; Regen und Tage geschätzt nach Eyrarbakki und Umgebung
   hveragerdi: { tx: [2.7, 2.9, 4.0, 7.0, 10.4, 13.2, 15.0, 14.3, 11.3, 7.2, 4.2, 2.8], tn: [-2.9, -2.9, -2.2, 0.4, 3.5, 6.9, 8.8, 8.0, 5.2, 1.7, -1.1, -2.7], pr: [145, 135, 130, 100, 90, 80, 85, 115, 140, 145, 140, 150], rd: [17, 16, 16, 14, 13, 12, 13, 14, 17, 17, 16, 17], et: [0.05, 0.3, 0.7, 1.4, 2.1, 2.5, 2.4, 1.9, 1.1, 0.4, 0.1, 0.02], rh: [81, 80, 79, 77, 77, 80, 82, 84, 82, 81, 81, 81] },
@@ -8921,7 +9013,10 @@ const LOCS = {
   komori: { n: 'Komori', lat: 39.14, lon: 141.15, reg: 'jp', tz: 9, clim: KLIMA.morioka, pvm: [2.42, 3.12, 4.0, 4.45, 4.52, 3.82, 3.52, 3.76, 3.16, 2.78, 2.26, 2.02] },
   hveragerdi: { n: 'Hveragerði', lat: 64.0, lon: -21.19, reg: 'is', tz: 0, clim: KLIMA.hveragerdi, pvm: [0.12, 0.75, 2.05, 3.35, 4.05, 4.0, 3.85, 3.2, 2.25, 1.15, 0.28, 0.04] },
   reykjavik: { n: 'Reykjavík', lat: 64.13, lon: -21.9, reg: 'is', tz: 0, clim: KLIMA.reykjavik, pvm: [0.13, 0.82, 2.2, 3.55, 4.25, 4.2, 4.05, 3.4, 2.4, 1.25, 0.3, 0.05] },
-  akureyri: { n: 'Akureyri', lat: 65.68, lon: -18.1, reg: 'is', tz: 0, clim: KLIMA.akureyri, pvm: [0.05, 0.65, 2.1, 3.6, 4.2, 4.15, 3.75, 3.05, 2.1, 0.95, 0.15, 0.01] }
+  akureyri: { n: 'Akureyri', lat: 65.68, lon: -18.1, reg: 'is', tz: 0, clim: KLIMA.akureyri, pvm: [0.05, 0.65, 2.1, 3.6, 4.2, 4.15, 3.75, 3.05, 2.1, 0.95, 0.15, 0.01] },
+  lowereast: { n: 'Lower East Side', lat: 40.72, lon: -73.99, reg: 'nyc', tz: -5, clim: KLIMA.centralpark, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] }, // pvm geschätzt
+  astoria: { n: 'Astoria', lat: 40.77, lon: -73.92, reg: 'nyc', tz: -5, clim: KLIMA.laguardia, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] },
+  jamaicabay: { n: 'Jamaica Bay', lat: 40.64, lon: -73.83, reg: 'nyc', tz: -5, clim: KLIMA.jfk, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
@@ -9165,7 +9260,7 @@ const runSim = (o) => {
   const tEmpty = Math.min(999, ...actsOf('empty', 'tonne', y).map((e) => e.d)), mends = actsOf('mend', 'tonne', y).map((e) => e.d);
   let crackD = GARD.crack != null && GARD.crack < y ? 0 : 999, crackNew = null;
   const capAt = (d) => (crackD <= d && !mends.some((m) => m >= crackD && m <= d) ? TANK - 0.6 * TANK1 : TANK); // gerissen hält eine Tonne nur noch 40 %
-  const offenM = tankMass().offen || 0; // offener Speicher: Regen fällt direkt hinein, die Wasserfläche verdunstet mit der Referenzverdunstung
+  const offenM = tankMass().offen || 0, dunstM = tankMass().dunst; // offener Speicher: Regen fällt direkt hinein, die Wasserfläche verdunstet mit der Referenzverdunstung
   let tank = Math.min(160, capAt(NSTART)), tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const BQ = beckenQ(), BK = BQ && BQ.becken, beckA = new Float32Array(368); let beck = 0;
   const noTap = typeof regCan !== 'undefined' && !regCan('tap');
@@ -9205,7 +9300,7 @@ const runSim = (o) => {
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
     kp = kp * 0.5 + (hutton && d >= SE.huttonVon ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= SE.schneckenNassVon && d <= SE.schneckenNassBis ? 1 : 0);
-    if (offenM && d < tEmpty) tank = Math.max(0, tank + (rain - et0) * offenM);
+    if (offenM && d < tEmpty) tank = Math.max(0, tank + (dunstM == null ? (rain - et0) * offenM : rain * offenM - et0 * dunstM));
     { const zu = rain * (regRoof != null ? roofCatch() * regRoof : roofCatch()), voll = capAt(d);
       if (BK && d < tEmpty) { beck = Math.max(0, Math.min(BK.kap, beck + (rain - et0) * BK.offen + Math.max(0, tank + zu - voll))); }
       if (d >= tEmpty) tank = 0; else tank = Math.min(voll, tank + zu);
@@ -10207,9 +10302,9 @@ const NIGHTP = 0.1; // Anteil nachtaktiver Insekten an der Bestäubung von Kürb
 // Rückfallwerte, wenn ein Paket kein water hat; Begründung der Werte (FAO) steht in 15-region-sued.js.
 const WEFF0 = { kanne: 1, tropf: 0.78, sprenkler: 1.17 };
 const waterEff = (k) => { const g = REG.water && REG.water.geraete && REG.water.geraete.find((x) => x.k === k); return g && g.eff != null ? g.eff : WEFF0[k]; };
-// Zweite Quelle, wenn der Speicher leer ist: Leitungswasser, in Japan der Bach (gleiche Menge, aus der Kanne geschöpft)
-const bachQ = () => ((REG.water || {}).quellen || []).some((q) => q.art === 'bach');
-const zweitW = () => (bachQ() && !hoseTap() ? 'Bachwasser' : 'Leitungswasser');
+// Zweite Quelle, wenn der Speicher leer ist: Leitungswasser, ein Bach oder ein Hydrant vor dem Garten (gleiche Menge, aus der Kanne geschöpft)
+const wasserQ = (art) => ((REG.water || {}).quellen || []).some((q) => q.art === art), bachQ = () => wasserQ('bach') || wasserQ('hydrant');
+const zweitW = () => (bachQ() && !hoseTap() ? (wasserQ('bach') ? 'Bachwasser' : 'Hydrantenwasser') : 'Leitungswasser');
 // Offenes Becken (Ligurien, die Vasca an der oberen Mauer): nimmt den Überlauf der Zisterne und Regen auf und läuft bergab in sie zurück, sobald dort Platz ist
 const beckenQ = () => ((REG.water || {}).quellen || []).find((q) => q.becken) || null;
 const hahnOn = () => !!(GARD.ups && GARD.ups.hahn);
@@ -11467,6 +11562,10 @@ const tankModell = (G, art) => {
     for (let i = -3; i <= 3; i++) T.kasten(0.02, h * 0.86, 0.05, FT.holz, hw + 0.005, 0.06 + h * 0.45, i * hd / 3.4); // Holzleisten auf der Schauseite
     T.rund(0.018, 0.018, 0.08, 8, FT.ocker, 0, 0.2, hd + 0.03, Math.PI / 2);
     const w = wasser(new THREE.BoxGeometry(0.03, 1, 0.035)); w.position.set(hw * 0.4, 0, hd + 0.012); T.kasten(0.05, h * 0.8, 0.012, FT.schnee, hw * 0.4, 0.1 + h * 0.4, hd + 0.004); stand = (f) => { const v = Math.max(0.001, f * h * 0.78); w.scale.y = v; w.position.y = 0.11 + v / 2; }; // Schauglas
+  } else if (M.k === 'oelfass') { // zwei Stahlfässer mit Sicken, dahinter das Fallrohr
+    const r = hd * 0.96, WS = []; [-1, 1].forEach((s) => { const x = s * hw * 0.5, c = s < 0 ? FT.schieferblau : FT.zinnober; T.geo(new THREE.CylinderGeometry(r, r, h, 20, 1, true), c, x, h / 2, 0); T.rund(r * 0.97, r * 0.97, 0.03, 20, FT.dunkelholz, x, 0.03, 0); [0.02, 0.34, 0.66, 0.99].forEach((v) => T.geo(new THREE.TorusGeometry(r, 0.014, 6, 20), c + '|0.85', x, h * v, 0, Math.PI / 2)); T.rund(r * 0.94, r * 0.94, 0.02, 20, FT.kohle, x, h * 0.3, 0); const w = wasser(new THREE.CylinderGeometry(r * 0.95, r * 0.95, 0.02, 20)); w.position.x = x; WS.push(w); });
+    T.stab([0, 3.3, -hd - 0.02], [0, 1.15, -hd - 0.02], 0.045, FT.schiefer, 8); T.stab([0, 1.17, -hd - 0.02], [-hw * 0.4, 0.95, 0], 0.045, FT.schiefer, 8);
+    stand = (f) => WS.forEach((w) => { w.visible = f > 0.01; w.position.y = 0.05 + f * (h - 0.13); });
   } else { // ring: zwei Betonringe übereinander, offen
     const n = 28; [0, 1].forEach((q) => { const y0 = q * h / 2, H = h / 2; for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * Math.PI * 2, b = 2 * Math.PI / n; T.kasten(b * (hw - 0.05) * 1.03, H - 0.012, 0.1, q ? FT.sand : FT.sand + '|0.93', Math.sin(a) * (hw - 0.05), y0 + H / 2, Math.cos(a) * (hw - 0.05), 0, a, 0); } });
     T.rund(hw - 0.09, hw - 0.09, 0.03, 28, FT.schiefer + '|0.6', 0, 0.015, 0);
@@ -12383,6 +12482,34 @@ const waldZeigen = (d) => waldListe().flatMap((t) => {
 });
 // Modell für das Auswahlfenster
 const waldModell = (k) => { const m = () => new THREE.MeshPhongMaterial({ flatShading: true, shininess: 0, specular: SZC.ohneGlanz }), T = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.rinde), crownM: m(), lightM: m(), blosM: lam(OBSTK.rinde) }; waldBau(T, { id: 'W5', k }, 6); waldLook(T, k, 200); T.g.scale.setScalar(0.2); return T.g; };
+// ---------- Bild der Brandmauern (MAUERART brand, Schatten: 29s-strasse.js) ----------
+// Sie stehen außen am Rand. Liegt eine zwischen Kamera und Garten, bleibt nur ihr Sockel stehen, damit der Blick frei ist.
+const BRANDS = {}; // Seite -> Gruppe
+const ziegelBild = (() => { let T = null; return () => {
+  if (T) return T; const c = document.createElement('canvas'), W = 512, H = 512, g0 = [c.width = W, c.height = H], g = c.getContext('2d'), r = zufall(91), F = [TOPF.terrakotta, TOPF.holz, TOPF.terrakotta, TOPF.bronze];
+  g.fillStyle = TOPF.holz; g.fillRect(0, 0, g0[0], g0[1]); g.globalAlpha = 0.5; g.fillStyle = TOPF.terrakotta; g.fillRect(0, 0, W, H);
+  const rh = H / 24, bw = W / 10; for (let y = 0; y < 24; y++) for (let x = -1; x < 11; x++) { const n = r(); g.globalAlpha = 0.16 + 0.22 * n; g.fillStyle = F[Math.floor(r() * 4)]; g.fillRect(x * bw + (y % 2 ? bw / 2 : 0) + 1.5, y * rh + 1.5, bw - 3, rh - 3); }
+  g.globalAlpha = 1; T = new THREE.CanvasTexture(c); T.wrapS = T.wrapT = THREE.RepeatWrapping; return T; }; })();
+const ziegelM = (l, h) => { const t = ziegelBild().clone(); t.needsUpdate = true; t.repeat.set(l / 2.4, h / 2); return new THREE.MeshLambertMaterial({ map: t }); };
+const brandmauer = (s) => {
+  const L = GARD.lawn, quer = s !== 'N', l = quer ? L.d + 0.5 : L.w + 1.1, H = BRANDH, d = 0.5, G = new THREE.Group(), Z = new THREE.Group(), T = bauTeile(Z);
+  // Koordinaten der Gruppe: x längs, +z zum Garten
+  G.position.set(quer ? (s === 'W' ? -1 : 1) * (L.w / 2 + 0.05 + d / 2) : 0, 0, quer ? -0.2 + 0.25 : -0.2 - L.d / 2 - 0.05 - d / 2); G.rotation.y = { N: 0, W: Math.PI / 2, O: -Math.PI / 2 }[s];
+  const seite = lam(TOPF.holz), wand = new THREE.Mesh(new THREE.BoxGeometry(l, H + 0.46, d), [ziegelM(d, H), ziegelM(d, H), seite, seite, ziegelM(l, H), seite]); wand.position.y = H / 2 - 0.23; wand.receiveShadow = true; G.add(wand);
+  const krone = new THREE.Mesh(new THREE.BoxGeometry(l + 0.06, 0.12, d + 0.14), lam(TOPF.schiefer)); krone.position.y = H + 0.06; G.add(krone, Z); G.userData.zier = Z;
+  // heller Putzrest vom abgerissenen Haus: Abdruck der Decken und ein zugemauertes Fenster je Feld
+  const f = d / 2 + 0.012; [1.25, 2.55].forEach((y) => T.kasten(l * 0.98, 0.09, 0.03, TOPF.lehm, 0, y, f));
+  const n = Math.max(2, Math.round(l / 3.4)); for (let i = 0; i < n; i++) { const x = -l / 2 + l * (i + 0.5) / n, hoch = s === 'N' ? 1.62 : 1.7; T.kasten(0.86, 0.1, 0.12, TOPF.lehm, x, hoch, f + 0.03); T.kasten(0.7, 0.72, 0.02, i % 2 ? TOPF.schiefer : TOPF.holz, x, hoch + 0.42, f); T.kasten(0.86, 0.1, 0.06, TOPF.lehm, x, hoch + 0.82, f + 0.01); }
+  if (s === 'N') feuerleiter(T, l * 0.27, f);
+  T.fertig(); BRANDS[s] = G; gelG.add(G);
+};
+// Feuerleiter: zwei Absätze mit Geländer, dazwischen eine schräge Leiter
+const feuerleiter = (T, x, z) => {
+  const c = TOPF.tinte, w = 1.7, t = 0.55; [1.42, 2.72].forEach((y) => { T.kasten(w, 0.04, t, c, x, y, z + t / 2); [-w / 2, 0, w / 2].forEach((a) => T.kasten(0.03, 0.5, 0.03, c, x + a, y + 0.25, z + t)); T.kasten(w, 0.03, 0.03, c, x, y + 0.5, z + t); T.kasten(w, 0.02, 0.02, c, x, y + 0.27, z + t); [-w / 2, w / 2].forEach((a) => T.kasten(0.03, 0.03, t, c, x + a, y + 0.5, z + t / 2)); });
+  [-0.12, 0.12].forEach((o) => { T.stab([x - 0.5, 1.44, z + 0.3 + o], [x + 0.45, 2.72, z + 0.3 + o], 0.016, c, 5); T.stab([x - 0.6 + o, 0.62, z + t], [x - 0.6 + o, 1.44, z + t], 0.016, c, 5); }); for (let i = 1; i < 7; i++) T.kasten(0.12, 0.018, 0.24, c, x - 0.5 + 0.95 * i / 7, 1.44 + 1.28 * i / 7, z + 0.3);
+  for (let i = 0; i < 4; i++) T.kasten(0.24, 0.018, 0.02, c, x - 0.6, 0.7 + i * 0.2, z + t);
+};
+const brandTick = () => { const cd = camDir(st.az, st.el); Object.entries(BRANDS).forEach(([s, G]) => { const v = HNORM[s][0] * cd.x + HNORM[s][1] * cd.z > 0.05; const y = v ? 0.09 : 1; if (G.scale.y !== y) { G.scale.y = y; G.userData.zier.visible = !v; } }); };
 // ---------- Einfassung, Mauern und Haus: was am Rand des Gartens steht ----------
 // REG.edge nennt je Seite, was am Gartenrand steht: { N: 'jaegerzaun' }, Bauarten in EINFASSUNG; eine Seite ohne Eintrag bleibt offen.
 // Die Einfassung läuft außen um den Rasen auf einem Erdstreifen, wie die Hecken (43-hecke.js). Auf einer Seite mit Hecke oder Haus
@@ -12442,6 +12569,13 @@ const EINFASSUNG = kat('EINFASSUNG', {
   lavawall: { n: 'Lavasteine mit Moos', tief: 1, bau: ({ L, r, put }) => { // lose Reihe aus Lavabrocken, oben Moos
     const brocken = new THREE.DodecahedronGeometry(0.5, 0), mats = [lam(TOPF.kohle), lam(TOPF.schiefer), lam(TOPF.oliv)];
     for (let u = 0.1; u < L - 0.1;) { const l = 0.34 + 0.3 * r(), h = 0.26 + 0.2 * r(); put(brocken, r() < 0.62 ? 0 : 1, u + l / 2, (r() - 0.5) * 0.1, h * 0.36, l * 1.15, h, EDGEW * (0.8 + 0.25 * r()), r() * 0.8, r() * 0.5); if (r() < 0.45) put(brocken, 2, u + l / 2, 0, h * 0.72, l * 0.8, h * 0.4, EDGEW * 0.62, r() * 3); u += l * 0.92; }
+    return mats;
+  } },
+  maschendraht: { n: 'Maschendrahtzaun mit Tor', bau: ({ g, L, ux, uz, nx, nz, ang, items, M, Q, E, P, S, put }) => { // Rohrpfosten, gekreuzter Draht; vor einer Straße bleibt das Tor offen
+    const mats = [lam(TOPF.schiefer), lam(TOPF.schiefer), lam(TOPF.schiefer)], h = 1.15, tor = STR && g.dir === 'x' ? strX('tor') - g.ax : -9, frei = (u) => Math.abs(u - tor) < 0.55, n = Math.max(2, Math.round(L / 1.9));
+    const pf = Array.from({ length: n + 1 }, (_, i) => L * i / n).filter((u) => Math.abs(u - tor) > 0.8).concat(tor > 0 ? [tor - 0.55, tor + 0.55] : []); pf.forEach((u) => put(edgeCyl, 0, u, 0, h / 2, 0.026, h, 0.026));
+    const st0 = tor > 0 ? [[0, tor - 0.55], [tor + 0.55, L]] : [[0, L]]; st0.forEach(([a, b]) => put(edgeBox, 0, (a + b) / 2, 0, h - 0.02, b - a, 0.035, 0.035));
+    const sp = 0.16; for (let u = sp / 2; u < L; u += sp) if (!frei(u - 0.3) && !frei(u + 0.3) && !frei(u)) [0.62, -0.62].forEach((a, k) => { P.set(g.ax + ux * u, h * 0.5, g.az + uz * u); Q.setFromEuler(E.set(0, ang, a, 'YXZ')); S.set(0.011, h * 1.2, 0.011); items.push([edgeBox, M.clone().compose(P, Q, S), 1 + k]); });
     return mats;
   } },
   jaegerzaun: { n: 'Jägerzaun', bau: ({ g, L, ux, uz, nx, nz, ang, items, M, Q, E, P, S, put }) => {
@@ -12683,7 +12817,7 @@ const hausBauernhaus = (h) => {
 };
 // ---- Terrasse, Mauern und Glasdach (REG.gelaende) ----
 // Mauern je Seite. hang: hohe Trockenmauer, die einen Hang zurückhält; klippe: der Garten endet an einer Kante, Mauer nach unten mit niedriger Brüstung
-const MAUERART = kat('MAUERART', { hang: { n: 'Hangmauer', aussen: -1 }, klippe: { n: 'Mauer am Abhang', aussen: 1 } });
+const MAUERART = kat('MAUERART', { hang: { n: 'Hangmauer', aussen: -1 }, klippe: { n: 'Mauer am Abhang', aussen: 1 }, brand: { n: 'Brandmauer aus Backstein', aussen: 0 } });
 const gelG = new THREE.Group(); scene.add(gelG);
 const buildGelaende = () => {
   const h = GEL.terrasse, W = GEL.mauer || {}; if (GEL.innen) raumBau(); if (!h && !Object.keys(W).length) return;
@@ -12812,7 +12946,7 @@ const buildGelaende = () => {
   if (W.S === 'klippe') klippe(gelG, lw, z1 + 0.04);
   // Alle anderen Seiten: dieselben Mauern in einer gedrehten Gruppe, Hang nach außen, Schürze nach außen
   Object.keys(W).forEach((s) => {
-    const A = MAUERART[W[s]]; if (!A || (s === 'N' && W[s] === 'hang') || (s === 'S' && W[s] === 'klippe')) return; const quer = s === 'W' || s === 'O', l = quer ? ld : lw, G = new THREE.Group();
+    const A = MAUERART[W[s]]; if (A && !A.aussen) { brandmauer(s); return; } if (!A || (s === 'N' && W[s] === 'hang') || (s === 'S' && W[s] === 'klippe')) return; const quer = s === 'W' || s === 'O', l = quer ? ld : lw, G = new THREE.Group();
     G.position.set(0, 0, -0.2); G.rotation.y = { S: 0, O: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 }[s] + (A.aussen < 0 ? Math.PI : 0); gelG.add(G);
     const r = (quer ? lw : ld) / 2; if (A.aussen < 0) hang(G, l, 0, -r - 0.18); else klippe(G, l, r + 0.04);
   });
@@ -14745,7 +14879,7 @@ const animFauna = (t, dt) => {
   faunaG.visible = !st.roots;
   const d = Math.floor(st.day), dd = dI(d);
   if (isCozy() && FIG.act && FIG.act.pose === 'kneel') robinT = t + 7000; // das Rotkehlchen kommt, wenn jemand in der Erde arbeitet
-  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animRobo(t, dt); animEich(t, dt); animBoar(t, dt); bachTick(t); animRast(t, dt); animSpass(t); animNutz(t, dt);
+  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animRobo(t, dt); animEich(t, dt); animBoar(t, dt); animStrasse(t, dt); bachTick(t); animRast(t, dt); animSpass(t); animNutz(t, dt);
   BIRDS.forEach((B) => animBird(B, t, dt, d, dd));
   animSwal(t, d, dd); animInsects(t, d, dd); animGround(t);
   // Katzenhaufen: der von heute erst, wenn die Katze fertig gescharrt hat
@@ -15816,6 +15950,63 @@ const animRobo = (t, dt) => {
 };
 // Platz für die Katze: nur auf dem wachen Helfer
 const roboSitz = () => { const o = roboVon('helfer'); return o && RB.G && RB.G.visible && isCozy() && roboWach(Math.floor(st.day)) ? [RB.x, RB.z] : null; };
+// ---------- Bild der Baulücke: Bürgersteig, Hydrant, Passanten, Schutt (29s-strasse.js) ----------
+// Passanten sind gewürfelte Figuren mit derselben Zeichnung wie die eigene. Sie gehen über den Bürgersteig, bleiben manchmal am Zaun stehen und schauen.
+// ---- Bürgersteig und Fahrbahn ----
+const strG = new THREE.Group(); scene.add(strG); let strK = '';
+const strBau = () => {
+  const L = GARD.lawn, key = [L.w, L.d, st.roots].join(); if (key === strK) return; strK = key; while (strG.children.length) { const m = strG.children.pop(); m.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); } if (st.roots) return;
+  const T = bauTeile(strG), z0 = strZ(), l = L.w + 1.1, B = STR.gehweg, F = STR.fahrbahn, y = -0.02;
+  T.kasten(l, 0.4, B, TOPF.sand, 0, y - 0.2, z0 + B / 2); const n = Math.round(l / 1.5); for (let i = 1; i < n; i++) T.kasten(0.025, 0.004, B, TOPF.schiefer, -l / 2 + l * i / n, y + 0.001, z0 + B / 2); T.kasten(l, 0.004, 0.025, TOPF.schiefer, 0, y + 0.001, z0 + B / 2);
+  T.kasten(l, 0.44, 0.16, TOPF.schiefer, 0, y - 0.2, z0 + B + 0.08); T.kasten(l, 0.3, F, TOPF.kohle, 0, y - 0.27, z0 + B + 0.16 + F / 2); T.kasten(l, 0.004, 0.07, TOPF.ocker, 0, y - 0.118, z0 + B + 0.16 + F - 0.22);
+  // Gully, Bordsteinabsenkung, Hydrant
+  const hx = strX('hydrant'), hz = z0 + B - 0.32; T.kasten(0.6, 0.01, 0.26, TOPF.tinte, hx + 1.4, y - 0.116, z0 + B + 0.34);
+  T.rund(0.13, 0.16, 0.08, 12, TOPF.kohle, hx, y + 0.04, hz); T.rund(0.105, 0.115, 0.46, 12, TOPF.zinnober, hx, y + 0.3, hz); T.rund(0.135, 0.135, 0.05, 12, TOPF.zinnober, hx, y + 0.52, hz); T.geo(new THREE.SphereGeometry(0.11, 12, 6, 0, 6.3, 0, 1.6), TOPF.zinnober, hx, y + 0.54, hz); T.rund(0.03, 0.03, 0.07, 6, TOPF.schnee, hx, y + 0.67, hz);
+  [[0, 1], [1, 0], [-1, 0]].forEach(([a, b]) => T.rund(0.05, 0.05, 0.1, 10, TOPF.schnee, hx + a * 0.13, y + 0.38, hz + b * 0.13, b ? Math.PI / 2 : 0, 0, a ? Math.PI / 2 : 0));
+  // Laterne
+  const lx = -L.w / 2 + 0.9; T.rund(0.045, 0.07, 3.4, 8, TOPF.waldgruen, lx, 1.7, hz); T.stab([lx, 3.35, hz], [lx, 3.62, hz - 0.7], 0.03, TOPF.waldgruen, 6); T.kasten(0.16, 0.08, 0.34, TOPF.waldgruen, lx, 3.6, hz - 0.8);
+  T.fertig();
+};
+
+// ---- Passanten ----
+const PASSANT = { max: 3, L: [], next: 0 };
+const passantTex = (p, pose, f, ang) => { const k = pose + f + ang; if (p.tex[k]) return p.tex[k]; const t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, p.ch, pose, f, false, false, { angle: ang }); }); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return (p.tex[k] = t); };
+const passantWeg = (p) => { p.da = false; p.m.visible = false; Object.values(p.tex).forEach((t) => t.dispose()); p.tex = {}; };
+// Leute aus der Stadt, keine Gärtner: Schuhe statt Gummistiefel, selten ein Hut, bei Regen und Kälte wie die eigene Figur angezogen
+const passantChr = (r) => {
+  const c = sanChr(chrRandom('')), w = wearOf(st.day); Object.assign(c, { wetter: true, bootArt: 'stiefel', hat: r() < 0.2 ? 'basecap' : 'keiner', extra: 'keins' }); if (c.pants === 'latz') c.pants = 'hose';
+  return dressFor(c, w.w, w.wet);
+};
+const passantNeu = (t) => {
+  let p = PASSANT.L.find((q) => !q.da); if (!p) { if (PASSANT.L.length >= PASSANT.max) return null; p = { m: mkFlat(1, 1), tex: {} }; PASSANT.L.push(p); }
+  const r = Math.random, kind = r() < 0.22, s = r() < 0.5 ? 1 : -1, W = GARD.lawn.w / 2 + 0.4; p.ch = passantChr(r);
+  Object.assign(p, { da: true, s, x: -s * W, z: strZ() + 0.45 + r() * (STR.gehweg - 1.15), v: (0.7 + 0.5 * r()) * (kind ? 1.15 : 1), h: kind ? 0.68 + 0.1 * r() : 0.94 + 0.12 * r(), walk: 0, st: 'geh', halt: r() < 0.35 ? (r() - 0.5) * W * 1.3 : null, t0: t }); return p;
+};
+const animStrasse = (t, dt) => {
+  schuttTick(); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick();
+  const an = !st.roots && !eveL, voll = wxNow && wxNow.rain > 0.6 ? 1 : PASSANT.max;
+  if (an && t > PASSANT.next) { if (PASSANT.L.filter((p) => p.da).length < voll) passantNeu(t); PASSANT.next = t + 2500 + Math.random() * 6500; }
+  const cd = camDir(st.az, st.el), rx = -cd.z; // Bildrichtung rechts in Weltkoordinaten (x-Anteil)
+  PASSANT.L.forEach((p) => {
+    if (!p.da) return; if (st.roots) { passantWeg(p); return; }
+    let pose = 'walk', f = Math.floor(p.walk / 0.17) % 4, ang = 's', flip = p.s * rx > 0 ? 1 : -1;
+    if (p.st === 'geh') { p.x += p.s * p.v * dt; p.walk += p.v * dt; if (p.halt != null && (p.x - p.halt) * p.s > 0) { p.st = 'schau'; p.t0 = t; p.halt = null; } if (Math.abs(p.x) > GARD.lawn.w / 2 + 0.5) { passantWeg(p); return; } }
+    else { pose = 'idle'; f = Math.floor(t / 520) % 2; ang = 'q'; if (t - p.t0 > 5200) p.st = 'geh'; }
+    const tex = passantTex(p, pose, f, ang), h = CHRH * p.h; p.m.userData.w = h * CW / CH; p.m.userData.h = h; p.m.userData.face = flip; showFlat(p.m, p.x, -0.016, p.z, tex);
+  });
+};
+
+// ---- Schutt: Haufen aus Ziegeln, Brocken und Brettern (GARD.schutt: { x, z, n }, n = Karren, die noch darin stecken) ----
+const schuttG = new THREE.Group(); scene.add(schuttG); let schuttK = '';
+const schuttHaufen = (T, o, r) => {
+  const R0 = 0.42 + 0.1 * o.n; T.geo(new THREE.SphereGeometry(1, 9, 5, 0, 6.3, 0, 1.57).scale(R0, 0.12 + 0.05 * o.n, R0 * 0.8), TOPF.bronze, o.x, -0.01, o.z, 0, r() * 3, 0);
+  for (let i = 0; i < 7 + o.n * 6; i++) { const a = r() * 6.3, d = Math.sqrt(r()) * R0 * 1.12, y = Math.max(0.03, (0.14 + 0.055 * o.n) * (1 - (d / R0) ** 2)); const k = r(); if (k < 0.72) T.kasten(0.2, 0.065, 0.095, k < 0.5 ? TOPF.terrakotta : TOPF.holz, o.x + Math.cos(a) * d, y, o.z + Math.sin(a) * d * 0.8, (r() - 0.5) * 0.7, r() * 6, (r() - 0.5) * 0.7); else T.geo(new THREE.DodecahedronGeometry(0.06 + 0.06 * r(), 0), TOPF.schiefer, o.x + Math.cos(a) * d, y, o.z + Math.sin(a) * d * 0.8, r() * 3, r() * 3, 0); }
+  if (o.n > 1) for (let i = 0; i < o.n - 1; i++) T.kasten(0.9 + r() * 0.4, 0.035, 0.12, i % 2 ? TOPF.meer : TOPF.lehm, o.x + (r() - 0.5) * 0.4, 0.2 + 0.05 * i + 0.02 * o.n, o.z + (r() - 0.5) * 0.4, 0, r() * 3, 0.16 + 0.2 * r());
+};
+const schuttTick = () => {
+  const L = GARD.schutt || [], key = st.roots + JSON.stringify(L); if (key === schuttK) return; schuttK = key; while (schuttG.children.length) schuttG.children.pop().geometry.dispose(); if (st.roots || !L.length) return;
+  const T = bauTeile(schuttG); L.forEach((o) => schuttHaufen(T, o, zufall(Math.round(Math.abs(o.x * 371 + o.z * 917)) + 13))); T.fertig();
+};
 // ---------- Zustände sichtbar machen: was das Modell rechnet, soll man auch im Bild sehen ----------
 // Vlies über Beeten (5 Tage ab dem Auflegen), Vlies über der Baumkrone in der Blüte, Raupen- und Leimring am Stamm,
 // frischer Kompost auf dem Beet. Nasser und trockener Boden färbt drawSoil (60-szene.js) über soilMood.
@@ -16124,7 +16315,7 @@ const homeView = (az, el, ganz) => {
   const a = (az != null ? az : st.az) * Math.PI / 180, e = Math.max(12, Math.min(89, el != null ? el : st.el)) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), se = Math.sin(e), ce = Math.cos(e);
   const uv = (x, y, z) => [-ca * x - sa * z, y * ce + (ca * z - sa * x) * se];
   if (ganz == null) ganz = breit();
-  const E = ganz ? [-1, 1].flatMap((i) => [-1, 1].map((j) => uv(LAWN.x + i * LAWN.w / 2, 0, LAWN.z + j * LAWN.d / 2))).concat(waldListe().map((t) => uv(t.x, 0.9 * waldH(t.k, waldAlt(t, st.day)), t.z))) : [];
+  const E = ganz ? [-1, 1].flatMap((i) => [-1, 1].map((j) => uv(LAWN.x + i * LAWN.w / 2, 0, LAWN.z + j * LAWN.d / 2))).concat(waldListe().map((t) => uv(t.x, 0.9 * waldH(t.k, waldAlt(t, st.day)), t.z))).concat(STR ? [-1, 1].map((i) => uv(LAWN.x + i * LAWN.w / 2, 0, strZ() + STR.gehweg)) : []) : [];
   const P = E.concat(BEDS.flatMap((b) => [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [uv(b.x + i * b.w / 2, 0, b.z + j * b.d / 2), uv(b.x + i * b.w / 2, 1, b.z + j * b.d / 2)]))).concat([uv(SHED.x, 0, SHED.z), uv(SHED.x, SHED.top, SHED.z)]));
   const us = P.map((p) => p[0]), vs = P.map((p) => p[1]), u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
   const f = fitGarden(), r = ganz ? 0.6 : 2.2, p = Math.min(vp.w / (u1 - u0 + r), hEff() / (v1 - v0 + r)), ppm = ganz ? p : Math.max(f, Math.min(f * 2, p));

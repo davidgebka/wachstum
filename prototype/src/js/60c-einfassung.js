@@ -59,6 +59,13 @@ const EINFASSUNG = kat('EINFASSUNG', {
     for (let u = 0.1; u < L - 0.1;) { const l = 0.34 + 0.3 * r(), h = 0.26 + 0.2 * r(); put(brocken, r() < 0.62 ? 0 : 1, u + l / 2, (r() - 0.5) * 0.1, h * 0.36, l * 1.15, h, EDGEW * (0.8 + 0.25 * r()), r() * 0.8, r() * 0.5); if (r() < 0.45) put(brocken, 2, u + l / 2, 0, h * 0.72, l * 0.8, h * 0.4, EDGEW * 0.62, r() * 3); u += l * 0.92; }
     return mats;
   } },
+  maschendraht: { n: 'Maschendrahtzaun mit Tor', bau: ({ g, L, ux, uz, nx, nz, ang, items, M, Q, E, P, S, put }) => { // Rohrpfosten, gekreuzter Draht; vor einer Straße bleibt das Tor offen
+    const mats = [lam(TOPF.schiefer), lam(TOPF.schiefer), lam(TOPF.schiefer)], h = 1.15, tor = STR && g.dir === 'x' ? strX('tor') - g.ax : -9, frei = (u) => Math.abs(u - tor) < 0.55, n = Math.max(2, Math.round(L / 1.9));
+    const pf = Array.from({ length: n + 1 }, (_, i) => L * i / n).filter((u) => Math.abs(u - tor) > 0.8).concat(tor > 0 ? [tor - 0.55, tor + 0.55] : []); pf.forEach((u) => put(edgeCyl, 0, u, 0, h / 2, 0.026, h, 0.026));
+    const st0 = tor > 0 ? [[0, tor - 0.55], [tor + 0.55, L]] : [[0, L]]; st0.forEach(([a, b]) => put(edgeBox, 0, (a + b) / 2, 0, h - 0.02, b - a, 0.035, 0.035));
+    const sp = 0.16; for (let u = sp / 2; u < L; u += sp) if (!frei(u - 0.3) && !frei(u + 0.3) && !frei(u)) [0.62, -0.62].forEach((a, k) => { P.set(g.ax + ux * u, h * 0.5, g.az + uz * u); Q.setFromEuler(E.set(0, ang, a, 'YXZ')); S.set(0.011, h * 1.2, 0.011); items.push([edgeBox, M.clone().compose(P, Q, S), 1 + k]); });
+    return mats;
+  } },
   jaegerzaun: { n: 'Jägerzaun', bau: ({ g, L, ux, uz, nx, nz, ang, items, M, Q, E, P, S, put }) => {
     // Klassischer deutscher Jägerzaun (Scherenzaun): Holzpfosten, zwei Querriegel und gekreuzte Diagonal-Latten
     const mats = [lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz), lam(TOPF.holz)];
@@ -298,7 +305,7 @@ const hausBauernhaus = (h) => {
 };
 // ---- Terrasse, Mauern und Glasdach (REG.gelaende) ----
 // Mauern je Seite. hang: hohe Trockenmauer, die einen Hang zurückhält; klippe: der Garten endet an einer Kante, Mauer nach unten mit niedriger Brüstung
-const MAUERART = kat('MAUERART', { hang: { n: 'Hangmauer', aussen: -1 }, klippe: { n: 'Mauer am Abhang', aussen: 1 } });
+const MAUERART = kat('MAUERART', { hang: { n: 'Hangmauer', aussen: -1 }, klippe: { n: 'Mauer am Abhang', aussen: 1 }, brand: { n: 'Brandmauer aus Backstein', aussen: 0 } });
 const gelG = new THREE.Group(); scene.add(gelG);
 const buildGelaende = () => {
   const h = GEL.terrasse, W = GEL.mauer || {}; if (GEL.innen) raumBau(); if (!h && !Object.keys(W).length) return;
@@ -427,7 +434,7 @@ const buildGelaende = () => {
   if (W.S === 'klippe') klippe(gelG, lw, z1 + 0.04);
   // Alle anderen Seiten: dieselben Mauern in einer gedrehten Gruppe, Hang nach außen, Schürze nach außen
   Object.keys(W).forEach((s) => {
-    const A = MAUERART[W[s]]; if (!A || (s === 'N' && W[s] === 'hang') || (s === 'S' && W[s] === 'klippe')) return; const quer = s === 'W' || s === 'O', l = quer ? ld : lw, G = new THREE.Group();
+    const A = MAUERART[W[s]]; if (A && !A.aussen) { brandmauer(s); return; } if (!A || (s === 'N' && W[s] === 'hang') || (s === 'S' && W[s] === 'klippe')) return; const quer = s === 'W' || s === 'O', l = quer ? ld : lw, G = new THREE.Group();
     G.position.set(0, 0, -0.2); G.rotation.y = { S: 0, O: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 }[s] + (A.aussen < 0 ? Math.PI : 0); gelG.add(G);
     const r = (quer ? lw : ld) / 2; if (A.aussen < 0) hang(G, l, 0, -r - 0.18); else klippe(G, l, r + 0.04);
   });

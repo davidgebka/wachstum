@@ -1,0 +1,57 @@
+// ---------- Bild der Baulücke: Bürgersteig, Hydrant, Passanten, Schutt (29s-strasse.js) ----------
+// Passanten sind gewürfelte Figuren mit derselben Zeichnung wie die eigene. Sie gehen über den Bürgersteig, bleiben manchmal am Zaun stehen und schauen.
+// ---- Bürgersteig und Fahrbahn ----
+const strG = new THREE.Group(); scene.add(strG); let strK = '';
+const strBau = () => {
+  const L = GARD.lawn, key = [L.w, L.d, st.roots].join(); if (key === strK) return; strK = key; while (strG.children.length) { const m = strG.children.pop(); m.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); } if (st.roots) return;
+  const T = bauTeile(strG), z0 = strZ(), l = L.w + 1.1, B = STR.gehweg, F = STR.fahrbahn, y = -0.02;
+  T.kasten(l, 0.4, B, TOPF.sand, 0, y - 0.2, z0 + B / 2); const n = Math.round(l / 1.5); for (let i = 1; i < n; i++) T.kasten(0.025, 0.004, B, TOPF.schiefer, -l / 2 + l * i / n, y + 0.001, z0 + B / 2); T.kasten(l, 0.004, 0.025, TOPF.schiefer, 0, y + 0.001, z0 + B / 2);
+  T.kasten(l, 0.44, 0.16, TOPF.schiefer, 0, y - 0.2, z0 + B + 0.08); T.kasten(l, 0.3, F, TOPF.kohle, 0, y - 0.27, z0 + B + 0.16 + F / 2); T.kasten(l, 0.004, 0.07, TOPF.ocker, 0, y - 0.118, z0 + B + 0.16 + F - 0.22);
+  // Gully, Bordsteinabsenkung, Hydrant
+  const hx = strX('hydrant'), hz = z0 + B - 0.32; T.kasten(0.6, 0.01, 0.26, TOPF.tinte, hx + 1.4, y - 0.116, z0 + B + 0.34);
+  T.rund(0.13, 0.16, 0.08, 12, TOPF.kohle, hx, y + 0.04, hz); T.rund(0.105, 0.115, 0.46, 12, TOPF.zinnober, hx, y + 0.3, hz); T.rund(0.135, 0.135, 0.05, 12, TOPF.zinnober, hx, y + 0.52, hz); T.geo(new THREE.SphereGeometry(0.11, 12, 6, 0, 6.3, 0, 1.6), TOPF.zinnober, hx, y + 0.54, hz); T.rund(0.03, 0.03, 0.07, 6, TOPF.schnee, hx, y + 0.67, hz);
+  [[0, 1], [1, 0], [-1, 0]].forEach(([a, b]) => T.rund(0.05, 0.05, 0.1, 10, TOPF.schnee, hx + a * 0.13, y + 0.38, hz + b * 0.13, b ? Math.PI / 2 : 0, 0, a ? Math.PI / 2 : 0));
+  // Laterne
+  const lx = -L.w / 2 + 0.9; T.rund(0.045, 0.07, 3.4, 8, TOPF.waldgruen, lx, 1.7, hz); T.stab([lx, 3.35, hz], [lx, 3.62, hz - 0.7], 0.03, TOPF.waldgruen, 6); T.kasten(0.16, 0.08, 0.34, TOPF.waldgruen, lx, 3.6, hz - 0.8);
+  T.fertig();
+};
+
+// ---- Passanten ----
+const PASSANT = { max: 3, L: [], next: 0 };
+const passantTex = (p, pose, f, ang) => { const k = pose + f + ang; if (p.tex[k]) return p.tex[k]; const t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, p.ch, pose, f, false, false, { angle: ang }); }); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return (p.tex[k] = t); };
+const passantWeg = (p) => { p.da = false; p.m.visible = false; Object.values(p.tex).forEach((t) => t.dispose()); p.tex = {}; };
+// Leute aus der Stadt, keine Gärtner: Schuhe statt Gummistiefel, selten ein Hut, bei Regen und Kälte wie die eigene Figur angezogen
+const passantChr = (r) => {
+  const c = sanChr(chrRandom('')), w = wearOf(st.day); Object.assign(c, { wetter: true, bootArt: 'stiefel', hat: r() < 0.2 ? 'basecap' : 'keiner', extra: 'keins' }); if (c.pants === 'latz') c.pants = 'hose';
+  return dressFor(c, w.w, w.wet);
+};
+const passantNeu = (t) => {
+  let p = PASSANT.L.find((q) => !q.da); if (!p) { if (PASSANT.L.length >= PASSANT.max) return null; p = { m: mkFlat(1, 1), tex: {} }; PASSANT.L.push(p); }
+  const r = Math.random, kind = r() < 0.22, s = r() < 0.5 ? 1 : -1, W = GARD.lawn.w / 2 + 0.4; p.ch = passantChr(r);
+  Object.assign(p, { da: true, s, x: -s * W, z: strZ() + 0.45 + r() * (STR.gehweg - 1.15), v: (0.7 + 0.5 * r()) * (kind ? 1.15 : 1), h: kind ? 0.68 + 0.1 * r() : 0.94 + 0.12 * r(), walk: 0, st: 'geh', halt: r() < 0.35 ? (r() - 0.5) * W * 1.3 : null, t0: t }); return p;
+};
+const animStrasse = (t, dt) => {
+  schuttTick(); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick();
+  const an = !st.roots && !eveL, voll = wxNow && wxNow.rain > 0.6 ? 1 : PASSANT.max;
+  if (an && t > PASSANT.next) { if (PASSANT.L.filter((p) => p.da).length < voll) passantNeu(t); PASSANT.next = t + 2500 + Math.random() * 6500; }
+  const cd = camDir(st.az, st.el), rx = -cd.z; // Bildrichtung rechts in Weltkoordinaten (x-Anteil)
+  PASSANT.L.forEach((p) => {
+    if (!p.da) return; if (st.roots) { passantWeg(p); return; }
+    let pose = 'walk', f = Math.floor(p.walk / 0.17) % 4, ang = 's', flip = p.s * rx > 0 ? 1 : -1;
+    if (p.st === 'geh') { p.x += p.s * p.v * dt; p.walk += p.v * dt; if (p.halt != null && (p.x - p.halt) * p.s > 0) { p.st = 'schau'; p.t0 = t; p.halt = null; } if (Math.abs(p.x) > GARD.lawn.w / 2 + 0.5) { passantWeg(p); return; } }
+    else { pose = 'idle'; f = Math.floor(t / 520) % 2; ang = 'q'; if (t - p.t0 > 5200) p.st = 'geh'; }
+    const tex = passantTex(p, pose, f, ang), h = CHRH * p.h; p.m.userData.w = h * CW / CH; p.m.userData.h = h; p.m.userData.face = flip; showFlat(p.m, p.x, -0.016, p.z, tex);
+  });
+};
+
+// ---- Schutt: Haufen aus Ziegeln, Brocken und Brettern (GARD.schutt: { x, z, n }, n = Karren, die noch darin stecken) ----
+const schuttG = new THREE.Group(); scene.add(schuttG); let schuttK = '';
+const schuttHaufen = (T, o, r) => {
+  const R0 = 0.42 + 0.1 * o.n; T.geo(new THREE.SphereGeometry(1, 9, 5, 0, 6.3, 0, 1.57).scale(R0, 0.12 + 0.05 * o.n, R0 * 0.8), TOPF.bronze, o.x, -0.01, o.z, 0, r() * 3, 0);
+  for (let i = 0; i < 7 + o.n * 6; i++) { const a = r() * 6.3, d = Math.sqrt(r()) * R0 * 1.12, y = Math.max(0.03, (0.14 + 0.055 * o.n) * (1 - (d / R0) ** 2)); const k = r(); if (k < 0.72) T.kasten(0.2, 0.065, 0.095, k < 0.5 ? TOPF.terrakotta : TOPF.holz, o.x + Math.cos(a) * d, y, o.z + Math.sin(a) * d * 0.8, (r() - 0.5) * 0.7, r() * 6, (r() - 0.5) * 0.7); else T.geo(new THREE.DodecahedronGeometry(0.06 + 0.06 * r(), 0), TOPF.schiefer, o.x + Math.cos(a) * d, y, o.z + Math.sin(a) * d * 0.8, r() * 3, r() * 3, 0); }
+  if (o.n > 1) for (let i = 0; i < o.n - 1; i++) T.kasten(0.9 + r() * 0.4, 0.035, 0.12, i % 2 ? TOPF.meer : TOPF.lehm, o.x + (r() - 0.5) * 0.4, 0.2 + 0.05 * i + 0.02 * o.n, o.z + (r() - 0.5) * 0.4, 0, r() * 3, 0.16 + 0.2 * r());
+};
+const schuttTick = () => {
+  const L = GARD.schutt || [], key = st.roots + JSON.stringify(L); if (key === schuttK) return; schuttK = key; while (schuttG.children.length) schuttG.children.pop().geometry.dispose(); if (st.roots || !L.length) return;
+  const T = bauTeile(schuttG); L.forEach((o) => schuttHaufen(T, o, zufall(Math.round(Math.abs(o.x * 371 + o.z * 917)) + 13))); T.fertig();
+};

@@ -12,7 +12,9 @@ const TANKART = kat('TANKART', {
   zisterne: { n: 'Gemauerte Zisterne', t: 'Der Schacht reicht tief in die Terrasse, oben ist nur der gemauerte Kopf mit Deckel zu sehen.', hw: 0.41, hd: 0.41, h: 0.91 },
   ibc: { n: 'IBC-Container', t: 'Kunststofftank im Gitterkorb, gebraucht vom Hof. Du siehst, wie voll er ist.', hw: 0.6, hd: 0.5, h: 1.16, kap: 1000 },
   amamizu: { n: 'Schmaler Wandtank (Amamizu)', t: 'Flach an der Wand, direkt am Fallrohr. Passt in enge Ecken.', hw: 0.2, hd: 0.36, h: 1.25, kap: 200 },
-  ring: { n: 'Betonring-Zisterne', t: 'Offener Ring, zwei Meter breit, steht frei im Garten. Im Hochsommer verdunstet ein Teil.', hw: 1, hd: 1, h: 0.85, rund: 1, kap: 1800, offen: 2.5, frei: 1 }
+  ring: { n: 'Betonring-Zisterne', t: 'Offener Ring, zwei Meter breit, steht frei im Garten. Im Hochsommer verdunstet ein Teil.', hw: 1, hd: 1, h: 0.85, rund: 1, kap: 1800, offen: 2.5, frei: 1 },
+  // offen: Fläche in m², von der Regen hineinläuft; dunst: offene Wasserfläche, wenn sie kleiner ist
+  oelfass: { n: 'Ölfässer am Fallrohr', t: 'Zwei ausgewaschene Fässer, oben offen. Ein Fallrohr leitet den Regen von einem Stück Nachbardach hinein.', hw: 0.6, hd: 0.3, h: 0.88, kap: 400, offen: 14, dunst: 0.5, frei: 1 }
 });
 const KOMPART = kat('KOMPART', {
   latten: { n: 'Lattensilo', t: 'Vier Pfosten und Holzlatten mit Luft dazwischen.', h: 0.8 },

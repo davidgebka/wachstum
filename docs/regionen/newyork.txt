@@ -1,15 +1,20 @@
-STECKBRIEF (Entwurf, 24.12.2026)
-Kürzel: nyc. Stand: Phase 1 fertig, Fragerunde bei David. Alles Folgende ist Vorschlag, bis die Antworten da sind.
-Idee: Eine Baulücke in Manhattans Lower East Side, Ende der 1970er. Aus Schutt wird Beet für Beet ein Garten, und mit jedem Beet kommen mehr Nachbarn.
+STECKBRIEF (24.12.2026)
+Kürzel: nyc. Stand: Phase 1 und 2 fertig, Antworten eingetragen. Phase 2b: erstes Bild im Spiel (Paket `nyc`, im Bau), Bild bei David. Als Nächstes die Mechanik.
+Idee: Eine Baulücke in Manhattans Lower East Side, im Jahr 1973, noch ohne Erlaubnis der Stadt. Aus Schutt wird Beet für Beet ein Garten, und mit jedem Beet kommen mehr Nachbarn.
 Orte: Central Park (Start, steht für Manhattan), dazu LaGuardia und JFK (beide Queens).
-Grundriss: drei Entwürfe zur Wahl. A Baulücke mit zwei Brandmauern, B Eckgrundstück, C langes Handtuch. Rund 12 × 10 m, vorn Gehweg mit Zaun, Tor und Hydrant. Wächst auf das Nachbargrundstück. Empfehlung A.
+Grundriss: Baulücke mit zwei Brandmauern hinten, rund 12 × 10 m. Vorn Zaun mit Tor, davor ein lebendiger Bürgersteig: Leute gehen vorbei, bleiben stehen, grüßen (David). Dort steht der Hydrant. Wächst auf das Nachbargrundstück.
 Gibt es hier nicht: Rasen, Wasserhahn, Schuppen, Hecke zu Beginn, Solarstrom, Handy, Roboter. An die Stelle treten festgetretener Boden, Hydrant und Regenfass, Werkzeugkiste und später eine Casita, Maschendraht, ein Verlängerungskabel vom Nachbarn.
 Eigene Mechanik: 1. Schutt räumen und Boden aufbauen. Das Grundstück liegt voller Ziegel und Müll. Feld für Feld wird geräumt; Ziegel und Bretter daraus sind das Baumaterial für Hochbeete. Diese füllt man mit gelieferter Erde und Pferdemist. Im alten Boden wächst alles schlechter, und Blatt- und Wurzelgemüse taugt dort nicht zum Essen (Blei). 2. Nachbarn: Wer Ernte verschenkt, bekommt Pflanzen, Material und Hilfe zurück.
 Folge bei Fehlern: weniger Ernte oder Ernte, die nicht zählt. Niemand wird krank.
 Bauteile und was man damit tut: Hydrant (öffnen, Fass und Kannen füllen, bei Hitze darunter abkühlen) · Schutthaufen (räumen, gibt Ziegel und Bretter) · Hochbeet (bauen, füllen) · Brandmauer (Spalier, Wandbild, Wärme und Schatten) · Zaun mit Tor (Nachbarn kommen, Ranken) · Casita (bauen, Pause, Schatten, Werkzeug, Dach füllt das Fass) · Grillfass und Tisch (Nachbarschaftsfest).
 Übliche Texte, die nicht gelten: Rasen mähen, Grasschnitt, Schuppen, Frost am Bach, Eisheilige.
 Gartenkultur: Garten als Treffpunkt und Selbsthilfe („Wenn ihr es nicht tut, tun wir es“) → Nachbarn, Tor, Fest. Samenbomben über den Zaun → Handgriff für wilde Flächen. Jede Nachbarin bringt Pflanzen und Bräuche ihrer Herkunft mit → neue Kulturen mit Geschichte. Schön ist, was bunt und selbst gemacht ist → Fundstücke, Wandbild, bemalte Casita.
-Entscheidungen: offen, siehe Fragerunde vom 24.12.2026.
+Entscheidungen (David, 24.12.2026; nicht genannte Fragen nach Empfehlung):
+1 Jahr 1973, ganz am Anfang und ohne Erlaubnis (David, abweichend). 2 Baulücke mit zwei Mauern, dazu ein Bürgersteig, auf dem zufällige Leute laufen, lebendig (David). 3 Ein Drittel ist geräumt, zwei Beete tragen schon. 4 Karte „New York“, Garten „The Lot“.
+6 Hauptsache Schutt und Boden, Nachbarn als Zweites. 7 Im alten Boden taugen Blatt- und Wurzelgemüse nicht zum Essen, Hochbeete lösen das. 8 Fünf feste Nachbarn mit Namen, jeder mit Pflanze und Wunsch. 9 Hydrant aufdrehen und Fässer füllen, dazu Regen vom Dach. 10 Samenbomben über den Zaun. 11 Pachtvertrag als Ziel, der Garten ist nie in Gefahr (belegt ab 1974). 12 Nachbargrundstück als Erweiterung.
+13 Erst Werkzeugkiste, später eine Casita zum Selberbauen. 14 Backstein mit Feuerleiter, Spalier und Wandbild zum Selbstgestalten. 15 Verlängerungskabel vom Nachbarn für Lichterkette und Radio.
+16 Neu: Blattkohl, Okra, Süßkartoffel, Sonnenblume, Langer Koriander, Pfirsich, eingepackte Feige. 17 Katze aus der Bodega (David). 18 Hennen, Bienen, Taubenschlag. 19 Hörnchen und ab und zu eine Ratte. 20 Abkühlen unter dem Hydranten, Schneemann aus drei Kugeln. 21 Schlaghosen, Afro, Stirnband, Latzhose, Basecap.
+22 Warmer Funk und Soul mit Congas. 23 Englisch, einzelne Nachbarn mit spanischen Einwürfen. 24 Leerstand und Müll ja, keine Drogen, Gewalt oder Obdachlosigkeit; Liz Christy nur im Gartenbuch; keine Zwillingstürme.
 
 NACHGEFORSCHT AM 24.12.2026
 

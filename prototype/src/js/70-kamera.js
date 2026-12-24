@@ -12,7 +12,7 @@ const homeView = (az, el, ganz) => {
   const a = (az != null ? az : st.az) * Math.PI / 180, e = Math.max(12, Math.min(89, el != null ? el : st.el)) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), se = Math.sin(e), ce = Math.cos(e);
   const uv = (x, y, z) => [-ca * x - sa * z, y * ce + (ca * z - sa * x) * se];
   if (ganz == null) ganz = breit();
-  const E = ganz ? [-1, 1].flatMap((i) => [-1, 1].map((j) => uv(LAWN.x + i * LAWN.w / 2, 0, LAWN.z + j * LAWN.d / 2))).concat(waldListe().map((t) => uv(t.x, 0.9 * waldH(t.k, waldAlt(t, st.day)), t.z))) : [];
+  const E = ganz ? [-1, 1].flatMap((i) => [-1, 1].map((j) => uv(LAWN.x + i * LAWN.w / 2, 0, LAWN.z + j * LAWN.d / 2))).concat(waldListe().map((t) => uv(t.x, 0.9 * waldH(t.k, waldAlt(t, st.day)), t.z))).concat(STR ? [-1, 1].map((i) => uv(LAWN.x + i * LAWN.w / 2, 0, strZ() + STR.gehweg)) : []) : [];
   const P = E.concat(BEDS.flatMap((b) => [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [uv(b.x + i * b.w / 2, 0, b.z + j * b.d / 2), uv(b.x + i * b.w / 2, 1, b.z + j * b.d / 2)]))).concat([uv(SHED.x, 0, SHED.z), uv(SHED.x, SHED.top, SHED.z)]));
   const us = P.map((p) => p[0]), vs = P.map((p) => p[1]), u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
   const f = fitGarden(), r = ganz ? 0.6 : 2.2, p = Math.min(vp.w / (u1 - u0 + r), hEff() / (v1 - v0 + r)), ppm = ganz ? p : Math.max(f, Math.min(f * 2, p));

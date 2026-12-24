@@ -51,7 +51,10 @@ const LOCS = {
   komori: { n: 'Komori', lat: 39.14, lon: 141.15, reg: 'jp', tz: 9, clim: KLIMA.morioka, pvm: [2.42, 3.12, 4.0, 4.45, 4.52, 3.82, 3.52, 3.76, 3.16, 2.78, 2.26, 2.02] },
   hveragerdi: { n: 'Hveragerði', lat: 64.0, lon: -21.19, reg: 'is', tz: 0, clim: KLIMA.hveragerdi, pvm: [0.12, 0.75, 2.05, 3.35, 4.05, 4.0, 3.85, 3.2, 2.25, 1.15, 0.28, 0.04] },
   reykjavik: { n: 'Reykjavík', lat: 64.13, lon: -21.9, reg: 'is', tz: 0, clim: KLIMA.reykjavik, pvm: [0.13, 0.82, 2.2, 3.55, 4.25, 4.2, 4.05, 3.4, 2.4, 1.25, 0.3, 0.05] },
-  akureyri: { n: 'Akureyri', lat: 65.68, lon: -18.1, reg: 'is', tz: 0, clim: KLIMA.akureyri, pvm: [0.05, 0.65, 2.1, 3.6, 4.2, 4.15, 3.75, 3.05, 2.1, 0.95, 0.15, 0.01] }
+  akureyri: { n: 'Akureyri', lat: 65.68, lon: -18.1, reg: 'is', tz: 0, clim: KLIMA.akureyri, pvm: [0.05, 0.65, 2.1, 3.6, 4.2, 4.15, 3.75, 3.05, 2.1, 0.95, 0.15, 0.01] },
+  lowereast: { n: 'Lower East Side', lat: 40.72, lon: -73.99, reg: 'nyc', tz: -5, clim: KLIMA.centralpark, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] }, // pvm geschätzt
+  astoria: { n: 'Astoria', lat: 40.77, lon: -73.92, reg: 'nyc', tz: -5, clim: KLIMA.laguardia, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] },
+  jamaicabay: { n: 'Jamaica Bay', lat: 40.64, lon: -73.83, reg: 'nyc', tz: -5, clim: KLIMA.jfk, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
@@ -295,7 +298,7 @@ const runSim = (o) => {
   const tEmpty = Math.min(999, ...actsOf('empty', 'tonne', y).map((e) => e.d)), mends = actsOf('mend', 'tonne', y).map((e) => e.d);
   let crackD = GARD.crack != null && GARD.crack < y ? 0 : 999, crackNew = null;
   const capAt = (d) => (crackD <= d && !mends.some((m) => m >= crackD && m <= d) ? TANK - 0.6 * TANK1 : TANK); // gerissen hält eine Tonne nur noch 40 %
-  const offenM = tankMass().offen || 0; // offener Speicher: Regen fällt direkt hinein, die Wasserfläche verdunstet mit der Referenzverdunstung
+  const offenM = tankMass().offen || 0, dunstM = tankMass().dunst; // offener Speicher: Regen fällt direkt hinein, die Wasserfläche verdunstet mit der Referenzverdunstung
   let tank = Math.min(160, capAt(NSTART)), tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const BQ = beckenQ(), BK = BQ && BQ.becken, beckA = new Float32Array(368); let beck = 0;
   const noTap = typeof regCan !== 'undefined' && !regCan('tap');
@@ -335,7 +338,7 @@ const runSim = (o) => {
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
     kp = kp * 0.5 + (hutton && d >= SE.huttonVon ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= SE.schneckenNassVon && d <= SE.schneckenNassBis ? 1 : 0);
-    if (offenM && d < tEmpty) tank = Math.max(0, tank + (rain - et0) * offenM);
+    if (offenM && d < tEmpty) tank = Math.max(0, tank + (dunstM == null ? (rain - et0) * offenM : rain * offenM - et0 * dunstM));
     { const zu = rain * (regRoof != null ? roofCatch() * regRoof : roofCatch()), voll = capAt(d);
       if (BK && d < tEmpty) { beck = Math.max(0, Math.min(BK.kap, beck + (rain - et0) * BK.offen + Math.max(0, tank + zu - voll))); }
       if (d >= tEmpty) tank = 0; else tank = Math.min(voll, tank + zu);

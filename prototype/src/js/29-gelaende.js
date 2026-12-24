@@ -6,6 +6,7 @@
 //   bach: { ost }                       Bach von Nord nach Süd mit Brücke; ost: Abstand vom Ostrand im neuen Garten
 //   innen: Bauart aus HUELLE            der Garten liegt unter Glas (hRaum in 28h-huelle.js), beheizt mit REG.treibhaus (29t-treibhaus.js)
 //   hof: { d, tuer, topf, boden }       Streifen im Freien am Südrand, außerhalb des Glases (29t-treibhaus.js)
+//   strasse: { gehweg, fahrbahn, hydrant, tor }  Bürgersteig und Straße außerhalb des Südrands mit Passanten (29s-, 67s-strasse.js)
 // Das Wohnhaus steht in REG.house, die Einfassung in REG.edge, das Land zum Erweitern in REG.erweiterung.
 // Hier steht, wie hoch der Boden an einer Stelle liegt (terraceY), was die Figur nicht betreten kann (gelSperre), wo Beete stehen dürfen
 // (gRect, gelBeet) und wie Gärten aus älteren Versionen umgebaut werden (umbauF5).
@@ -142,7 +143,7 @@ const HOUSEM = 1.75, HAUSH = 4; // Bastelgröße in Meter, Höhe für den Schatt
 const hausSeite = () => (REG.house ? REG.house.seite : null);
 // Schatten des Hauses im Lichtmodell: eine Wand am Gartenrand [x0, z0, x1, z1, Höhe]
 const hausWand = () => {
-  const h = REG.house; if (!h) return []; const r2 = (v) => Math.round(v * 100) / 100, l = h.w * HOUSEM / 2 - 0.1, x = GARD.lawn.w / 2, z = -0.2 - GARD.lawn.d / 2;
+  const h = REG.house; if (!h) return brandWand(); const r2 = (v) => Math.round(v * 100) / 100, l = h.w * HOUSEM / 2 - 0.1, x = GARD.lawn.w / 2, z = -0.2 - GARD.lawn.d / 2;
   return h.seite === 'N' ? [[r2(-l), z, r2(l), z, HAUSH + (GEL.terrasse ? GEL.terrasse.y : 0)]] : [[h.seite === 'O' ? x : -x, r2(-0.2 - l), h.seite === 'O' ? x : -x, r2(-0.2 + l), HAUSH]];
 };
 

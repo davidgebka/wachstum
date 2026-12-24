@@ -1,13 +1,14 @@
 {
   "meta": {
     "version": "0.64",
-    "generatedAt": "2026-12-24T10:03:59.323Z",
+    "generatedAt": "2026-12-24T10:48:55.550Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
       "is",
       "jp",
-      "lig"
+      "lig",
+      "nyc"
     ]
   },
   "regions": {
@@ -11255,6 +11256,1980 @@
         ]
       },
       "_file": "prototype/src/js/15-region-lig.js"
+    },
+    "nyc": {
+      "n": "New York",
+      "gardenName": "The Lot",
+      "loc0": "lowereast",
+      "trees": [
+        "apfel",
+        "birne",
+        "kirsche",
+        "zwetschge"
+      ],
+      "crops": [
+        "T",
+        "b",
+        "M",
+        "B",
+        "K",
+        "C",
+        "Z",
+        "S",
+        "P",
+        "Q",
+        "R",
+        "L",
+        "E",
+        "F",
+        "G",
+        "U",
+        "Y",
+        "W",
+        "D",
+        "N",
+        "J",
+        "X",
+        "A",
+        "H",
+        "V",
+        "I",
+        "c",
+        "t",
+        "s",
+        "m",
+        "h",
+        "u",
+        "j",
+        "q",
+        "l"
+      ],
+      "tanks": [
+        "oelfass"
+      ],
+      "komposte": [
+        "latten"
+      ],
+      "wald": {
+        "linde": {},
+        "birke": {},
+        "eiche": {},
+        "walnuss": {},
+        "kiefer": {}
+      },
+      "huelle": {
+        "kasten": {
+          "farbe": "holz"
+        },
+        "tunnel": {
+          "farbe": "schiefer"
+        },
+        "haus": {
+          "form": "glas",
+          "farbe": "waldgruen",
+          "sockel": "schiefer"
+        }
+      },
+      "rankhilfen": [
+        "spirale",
+        "pyramide"
+      ],
+      "labels": {
+        "tank": "Regentonne",
+        "tankPl": "Regentonnen",
+        "tankCrack": " Die Tonne hat einen Frostriss.",
+        "tank2Add": "Zweite Tonne aufstellen",
+        "tank2Del": "Zweite Tonne abbauen"
+      },
+      "gaeste": {
+        "e": [
+          142,
+          165
+        ],
+        "f": [
+          165,
+          200
+        ],
+        "o": [
+          1,
+          1
+        ],
+        "a": "Friert in kalten Wintern ab",
+        "r": "Friert in kalten Wintern ab",
+        "p": "Verträgt Winternässe und Dauerfrost nicht",
+        "d": [
+          205,
+          232
+        ],
+        "y": [
+          132,
+          165
+        ],
+        "i": [
+          132,
+          175
+        ],
+        "n": [
+          85,
+          150
+        ],
+        "g": [
+          80,
+          255
+        ],
+        "é": [
+          140,
+          165
+        ],
+        "ó": [
+          130,
+          180
+        ],
+        "á": [
+          130,
+          200
+        ],
+        "ú": "Die Sommer sind zu heiß und trocken",
+        "ö": [
+          1,
+          1
+        ],
+        "banane": "Erfriert im Winter",
+        "feige": 1,
+        "ume": 1,
+        "olive": "Erfriert bei strengem Frost",
+        "zitrone": "Erfriert schon bei leichtem Frost",
+        "kaki": "Der Herbst ist zu kurz, die Früchte reifen nicht",
+        "yuzu": "Erfriert bei strengem Frost"
+      },
+      "win": {
+        "W": [
+          140,
+          162
+        ],
+        "T": [
+          130,
+          165
+        ],
+        "b": [
+          135,
+          175
+        ],
+        "M": [
+          90,
+          165
+        ],
+        "B": [
+          125,
+          190
+        ],
+        "G": [
+          90,
+          250
+        ],
+        "K": [
+          85,
+          210
+        ],
+        "E": [
+          160,
+          205
+        ],
+        "C": [
+          80,
+          165
+        ],
+        "Z": [
+          70,
+          110
+        ],
+        "S": [
+          75,
+          235
+        ],
+        "F": [
+          215,
+          270
+        ],
+        "P": [
+          95,
+          135
+        ],
+        "Q": [
+          130,
+          160
+        ],
+        "R": [
+          1,
+          1
+        ],
+        "L": [
+          110,
+          170
+        ],
+        "U": [
+          135,
+          165
+        ],
+        "Y": [
+          130,
+          165
+        ],
+        "D": [
+          70,
+          245
+        ],
+        "N": [
+          70,
+          110
+        ],
+        "J": [
+          80,
+          190
+        ],
+        "X": [
+          95,
+          200
+        ],
+        "A": [
+          100,
+          175
+        ],
+        "H": [
+          75,
+          130
+        ],
+        "V": [
+          110,
+          170
+        ],
+        "I": [
+          140,
+          165
+        ],
+        "c": [
+          90,
+          260
+        ],
+        "t": [
+          100,
+          250
+        ],
+        "s": [
+          100,
+          250
+        ],
+        "m": [
+          90,
+          260
+        ],
+        "h": [
+          80,
+          115
+        ],
+        "u": [
+          75,
+          120
+        ],
+        "j": [
+          70,
+          115
+        ],
+        "q": [
+          70,
+          120
+        ],
+        "l": [
+          125,
+          162
+        ]
+      },
+      "cats": [
+        {
+          "id": "willy",
+          "n": "Willy",
+          "fell": "getigert",
+          "ch": "verschmust",
+          "dig": 1,
+          "p": 40,
+          "t": "Willy ist verschmust. Er lässt sich gern kraulen und kommt, wenn man ihn ruft."
+        },
+        {
+          "id": "luna",
+          "n": "Luna",
+          "fell": "grau",
+          "ch": "Jägerin",
+          "dig": 0.8,
+          "p": 25,
+          "t": "Luna ist eine Jägerin. Sie lauert den Vögeln auf, die fliegen aber rechtzeitig weg. Streicheln mag sie nur kurz."
+        },
+        {
+          "id": "bo",
+          "n": "Bo",
+          "fell": "schwarz",
+          "ch": "scheu",
+          "dig": 0.6,
+          "p": 20,
+          "t": "Bo ist scheu. Kommt die Figur zu nah, verschwindet er unter der Hecke."
+        },
+        {
+          "id": "nala",
+          "n": "Nala",
+          "fell": "dreifarbig",
+          "ch": "neugierig",
+          "dig": 1.3,
+          "p": 15,
+          "t": "Nala ist neugierig und verspielt. Frisch gesäte Erde findet sie besonders spannend."
+        }
+      ],
+      "pets": {
+        "arten": [
+          "hund",
+          "katze"
+        ],
+        "start": [
+          {
+            "sp": "hund",
+            "n": "Wolle",
+            "fur": "schwarzweiss",
+            "ears": "schlapp"
+          }
+        ],
+        "def": {
+          "hund": {
+            "n": "Wolle",
+            "fur": "schwarzweiss",
+            "ears": "schlapp"
+          },
+          "katze": {
+            "n": "Minka",
+            "fur": "weiss"
+          },
+          "schildkroete": {
+            "n": "Schorsch",
+            "panzer": "oliv"
+          }
+        },
+        "names": {
+          "hund": [
+            "Wolle",
+            "Fiete",
+            "Bello",
+            "Emma",
+            "Balu",
+            "Rudi"
+          ],
+          "katze": [
+            "Minka",
+            "Findus",
+            "Mohrle",
+            "Mimi",
+            "Peterle",
+            "Socke"
+          ],
+          "schildkroete": [
+            "Schorsch",
+            "Frieda",
+            "Gustl",
+            "Trudi",
+            "Anton"
+          ]
+        }
+      },
+      "names": {
+        "figur": [
+          "Gertrud",
+          "Hannelore",
+          "Rosi",
+          "Erika",
+          "Lena",
+          "Mira",
+          "Aylin",
+          "Paula",
+          "Karl",
+          "Eugen",
+          "Jonas",
+          "Emre",
+          "Matthis",
+          "Toni",
+          "Kim",
+          "Luca"
+        ]
+      },
+      "gesten": [
+        {
+          "k": "look",
+          "p": 1
+        },
+        {
+          "k": "stretch",
+          "p": 0.7
+        },
+        {
+          "k": "werkzeug",
+          "p": 0.7
+        },
+        {
+          "k": "scrape",
+          "p": 0.4
+        }
+      ],
+      "unkraut": {
+        "stark": 1,
+        "arten": [
+          {
+            "n": "Vogelmiere",
+            "form": "teppich",
+            "c": "blattgruen",
+            "von": 1,
+            "bis": 170,
+            "t": "Keimt schon bei Kälte und deckt den Boden schnell. Essbar, schmeckt nach jungem Mais."
+          },
+          {
+            "n": "Giersch",
+            "form": "kraut",
+            "c": "waldgruen",
+            "von": 95,
+            "bis": 300,
+            "t": "Kommt aus kleinen Wurzelstücken wieder. Junge Blätter schmecken wie Petersilie."
+          },
+          {
+            "n": "Franzosenkraut",
+            "form": "kraut",
+            "c": "blattgruen",
+            "von": 150,
+            "bis": 295,
+            "t": "Mag lockeren, gut gedüngten Gemüseboden und stirbt beim ersten Frost."
+          },
+          {
+            "n": "Vogelmiere",
+            "form": "teppich",
+            "c": "blattgruen",
+            "von": 296,
+            "bis": 366,
+            "t": "Keimt im Herbst noch einmal."
+          }
+        ]
+      },
+      "fauna": {
+        "schnecke": {
+          "k": "igel",
+          "n": "Igel",
+          "pl": "Igel",
+          "a": "Ein",
+          "d": "Der",
+          "t": "Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er."
+        }
+      },
+      "start": {
+        "w": [
+          12,
+          13
+        ],
+        "d": [
+          9.5,
+          10.5
+        ],
+        "beete": [
+          2,
+          2
+        ],
+        "baeume": [
+          1,
+          1
+        ],
+        "abstand": 0.6,
+        "weg": 0.7,
+        "suedfrei": true
+      },
+      "momente": [
+        [
+          105,
+          "Aussaat im Freien"
+        ],
+        [
+          136,
+          "Eisheiligen vorbei"
+        ],
+        [
+          175,
+          "Johannistag"
+        ],
+        [
+          210,
+          "Haupternte"
+        ],
+        [
+          265,
+          "Kürbisse und Äpfel"
+        ],
+        [
+          315,
+          "Martinstag"
+        ]
+      ],
+      "robo": {},
+      "nutz": {
+        "ente": {
+          "rasse": "Indische Laufenten",
+          "t": "Aufrecht wie Flaschen und immer zusammen unterwegs. Bei uns sind sie die bekanntesten Schneckenjäger im Garten.",
+          "stall": "haus",
+          "zaun": "steck",
+          "leg": 1,
+          "farben": [
+            [
+              "schnee",
+              "schnee"
+            ],
+            [
+              "stroh",
+              "bronze"
+            ],
+            [
+              "dunkelholz",
+              "waldgruen",
+              "oliv"
+            ]
+          ],
+          "namen": [
+            "Paula",
+            "Emil",
+            "Trude",
+            "Wackel",
+            "Otto",
+            "Mimi"
+          ]
+        },
+        "biene": {
+          "rasse": "Carnica-Bienen",
+          "t": "Die Kärntner Biene ist in Süddeutschland zu Hause: sanft, früh im Jahr stark und sparsam im Winter.",
+          "kasten": "magazin",
+          "fleiss": 1,
+          "kraft": 1,
+          "schwarm": [
+            0.35,
+            0.85
+          ],
+          "milben": 1,
+          "tracht": [
+            [
+              98,
+              135,
+              1
+            ],
+            [
+              136,
+              160,
+              0.5
+            ],
+            [
+              165,
+              200,
+              0.85
+            ],
+            [
+              201,
+              245,
+              0.22
+            ]
+          ],
+          "ernte": [
+            [
+              140,
+              175
+            ],
+            [
+              190,
+              222
+            ]
+          ]
+        },
+        "schaf": {
+          "rasse": "Ouessant-Schafe",
+          "t": "Die kleinste Schafrasse Europas, kaum kniehoch und leicht genug für einen Garten. Zwei Tiere halten die Wiese kurz.",
+          "horn": 1,
+          "zaun": "weide",
+          "farben": [
+            [
+              "dunkelholz",
+              "tinte"
+            ],
+            [
+              "sand",
+              "bronze"
+            ],
+            [
+              "kohle",
+              "tinte"
+            ]
+          ],
+          "namen": [
+            "Liesel",
+            "Flöckle",
+            "Bruno",
+            "Rosa",
+            "Moritz",
+            "Wolke"
+          ]
+        },
+        "huhn": {
+          "rasse": "Sundheimer Hühner",
+          "t": "Eine alte Rasse aus Baden: weiß mit schwarzem Hals und Schwanz, ruhig und zutraulich. Die Eier sind hellbraun.",
+          "farben": [
+            [
+              "schnee",
+              "tinte",
+              "altrosa"
+            ]
+          ],
+          "ei": "sand",
+          "stall": "holz",
+          "zaun": "draht",
+          "feind": "ein Marder",
+          "namen": [
+            "Berta",
+            "Frieda",
+            "Hilde",
+            "Lotte",
+            "Elfriede",
+            "Gerda",
+            "Trude",
+            "Paula"
+          ]
+        }
+      },
+      "erweiterung": {
+        "n": "Nachbarstreifen",
+        "t": "Der Streifen im Osten liegt seit Jahren brach. Die Nachbarn geben ihn gern her, aber die Brombeeren haben ihn fest im Griff.",
+        "seite": "O",
+        "m": 6,
+        "bild": "brombeeren",
+        "schritte": [
+          [
+            "any",
+            3,
+            "Brombeeren roden"
+          ],
+          [
+            "frost",
+            4,
+            "Wurzeln ausgraben"
+          ],
+          [
+            "frost",
+            3,
+            "Boden lockern und ebnen"
+          ],
+          [
+            "frost",
+            2,
+            "Rasen ansäen"
+          ]
+        ]
+      },
+      "shedStyle": "kiste",
+      "shed": {
+        "wall": [
+          "holz"
+        ],
+        "roof": [
+          "pult"
+        ],
+        "cover": [
+          "holz"
+        ],
+        "door": [
+          "einfach"
+        ],
+        "win": [
+          "kein"
+        ],
+        "col": {
+          "wall": [
+            "#6fb0b5"
+          ],
+          "roof": [
+            "#6fb0b5"
+          ],
+          "door": [
+            "#f4c030"
+          ],
+          "frame": [
+            "#e8ecee"
+          ]
+        },
+        "kit": {
+          "wall": "holz",
+          "roof": "pult",
+          "cover": "holz",
+          "door": "einfach",
+          "win": "kein",
+          "col": {
+            "wall": "#6fb0b5",
+            "roof": "#6fb0b5",
+            "door": "#f4c030",
+            "frame": "#e8ecee"
+          }
+        }
+      },
+      "can": {
+        "lawn": false,
+        "power": false,
+        "tap": false
+      },
+      "view": {
+        "az": 135
+      },
+      "edge": {
+        "S": "maschendraht"
+      },
+      "style": "papier",
+      "farben": {
+        "liste": [
+          "papier",
+          "tinte",
+          "schiefer",
+          "terrakotta",
+          "holz",
+          "lehm",
+          "ocker",
+          "zinnober",
+          "meer",
+          "waldgruen",
+          "maigruen",
+          "schieferblau"
+        ],
+        "horizont": "meer",
+        "abstrakt": {
+          "farben": [
+            "papier",
+            "tinte",
+            "terrakotta",
+            "ocker",
+            "meer",
+            "waldgruen"
+          ],
+          "rasen": "papier",
+          "horizont": "papier"
+        },
+        "ui": {
+          "ton": "meer",
+          "akzent": "zinnober",
+          "gut": "waldgruen",
+          "gold": "ocker",
+          "wasser": "schieferblau"
+        },
+        "kleid": {
+          "top": [
+            "ocker",
+            "zinnober",
+            "meer",
+            "papier",
+            "terrakotta",
+            "waldgruen"
+          ],
+          "pantsC": [
+            "schieferblau",
+            "holz",
+            "tinte",
+            "terrakotta",
+            "lehm",
+            "waldgruen"
+          ],
+          "boots": [
+            "holz",
+            "tinte",
+            "zinnober",
+            "papier",
+            "ocker",
+            "schieferblau"
+          ]
+        }
+      },
+      "ground": {
+        "soil": [
+          "#8c5432",
+          "#8c5432"
+        ],
+        "path": "#d9ccb0",
+        "lawn": {
+          "win": "#dba074",
+          "spr": "#dba074",
+          "sum": "#dba074",
+          "dry": "#dba074",
+          "aut": "#dba074",
+          "side": "#8c5432"
+        }
+      },
+      "scene": {
+        "sky": [
+          "#f5ebd2",
+          "#3d6597"
+        ],
+        "hemi": [
+          "#f5ebd2",
+          "#9a9690"
+        ],
+        "sun": "#f5ebd2",
+        "hill": [
+          "#d45c2a",
+          "#2b2422"
+        ],
+        "haze": "#f5ebd2",
+        "hills": [
+          {
+            "d": "M0 300 L0 150 L0 113 L46 113 L46 97 L62 97 L63 88 L60 88 L60 74 L70 66 L80 74 L80 88 L77 88 L78 97 L113 97 L113 84 L169 84 L169 83 L269 83 L269 86 L332 86 L332 149 L348 149 L349 140 L346 140 L346 126 L356 118 L366 126 L366 140 L363 140 L364 149 L417 149 L417 139 L433 139 L434 130 L431 130 L431 116 L441 108 L451 116 L451 130 L448 130 L449 139 L508 139 L508 81 L570 81 L570 136 L619 136 L619 144 L635 144 L636 135 L633 135 L633 121 L643 113 L653 121 L653 135 L650 135 L651 144 L706 144 L706 119 L797 119 L797 128 L813 128 L814 119 L811 119 L811 105 L821 97 L831 105 L831 119 L828 119 L829 128 L862 128 L862 83 L967 83 L967 149 L1000 149 L1000 300 Z",
+            "fill": "#6fb0b5",
+            "eve": "#3d6597",
+            "win": "#9a9690",
+            "rain": "#9a9690"
+          },
+          {
+            "d": "M0 300 L0 190 L0 158 L46 158 L46 176 L139 176 L139 179 L191 179 L191 171 L261 171 L261 161 L277 161 L278 152 L275 152 L275 138 L285 130 L295 138 L295 152 L292 152 L293 161 L362 161 L362 177 L418 177 L418 173 L434 173 L435 164 L432 164 L432 150 L442 142 L452 150 L452 164 L449 164 L450 173 L503 173 L503 174 L519 174 L520 165 L517 165 L517 151 L527 143 L537 151 L537 165 L534 165 L535 174 L604 174 L604 145 L676 145 L676 160 L736 160 L736 177 L752 177 L753 168 L750 168 L750 154 L760 146 L770 154 L770 168 L767 168 L768 177 L810 177 L810 164 L886 164 L886 179 L951 179 L951 182 L1000 182 L1000 300 Z",
+            "fill": "#d45c2a",
+            "eve": "#8c5432",
+            "win": "#8c5432",
+            "rain": "#8c5432"
+          },
+          {
+            "d": "M0 300 L0 230 L0 218 L46 218 L46 206 L151 206 L151 202 L256 202 L256 220 L353 220 L353 228 L369 228 L370 219 L367 219 L367 205 L377 197 L387 205 L387 219 L384 219 L385 228 L417 228 L417 208 L475 208 L475 221 L552 221 L552 226 L568 226 L569 217 L566 217 L566 203 L576 195 L586 203 L586 217 L583 217 L584 226 L642 226 L642 226 L697 226 L697 212 L785 212 L785 228 L880 228 L880 222 L945 222 L945 225 L1000 225 L1000 300 Z",
+            "fill": "#8c5432",
+            "eve": "#1c1716",
+            "win": "#1c1716",
+            "rain": "#1c1716"
+          }
+        ]
+      },
+      "props": {
+        "dielen": [
+          "#dba074",
+          "#8c5432",
+          "#d9ccb0"
+        ],
+        "wallStones": [
+          "#d45c2a",
+          "#8c5432",
+          "#9a9690"
+        ],
+        "barrel": "#3d6597",
+        "scareCoats": [
+          "#6fb0b5",
+          "#eb3626",
+          "#f4c030"
+        ],
+        "scareHats": [
+          "#f4c030",
+          "#eb3626"
+        ]
+      },
+      "jahr": 1973,
+      "welt": "nordamerika",
+      "monobloc": true,
+      "hedges": [
+        "wild",
+        "hainbuche",
+        "liguster",
+        "tot"
+      ],
+      "well": "pumpe",
+      "werkzeug": "stahl",
+      "scheuche": "stroh",
+      "frei": {
+        "n": "Süddeutschland",
+        "was": [
+          "over:walk"
+        ]
+      },
+      "deko": {
+        "plastikstuhl": {
+          "n": "Gartenstuhl",
+          "c": "#e8ecee",
+          "c2": "#d9ccb0"
+        },
+        "monobloc": {
+          "n": "Weißer Monobloc",
+          "c": "#e8ecee",
+          "c2": "#d9ccb0"
+        },
+        "holzbank": {
+          "n": "Holzbank",
+          "c": "#b8784e",
+          "c2": "#8c5432"
+        },
+        "metalltisch": {
+          "n": "Metalltisch",
+          "c": "#9a9690",
+          "c2": "#3d6597"
+        },
+        "dusche": {
+          "n": "Außendusche",
+          "c": "#dba074",
+          "c2": "#3d6597"
+        },
+        "regal": {
+          "n": "Stahl-Holz-Regal",
+          "c": "#9a9690",
+          "c2": "#b8784e"
+        },
+        "brunnen": {
+          "n": "Schwengelpumpe",
+          "c": "#543222",
+          "c2": "#9a9690"
+        }
+      },
+      "chr": {
+        "hats": [],
+        "regen": {
+          "farbe": "ocker",
+          "schnitt": "knebel",
+          "stiefel": "ocker"
+        }
+      },
+      "anker": [
+        {
+          "k": "pfosten",
+          "max": 7
+        },
+        {
+          "k": "baum",
+          "max": 7
+        }
+      ],
+      "amb": [
+        {
+          "k": "glocke",
+          "von": 1,
+          "bis": 366,
+          "p": 0.45
+        },
+        {
+          "k": "grille",
+          "von": 155,
+          "bis": 260,
+          "p": 1.4
+        }
+      ],
+      "music": {
+        "voice": "classic",
+        "scale": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11
+        ],
+        "penta": [
+          0,
+          2,
+          4,
+          7,
+          9
+        ],
+        "progs": [
+          [
+            0,
+            4,
+            5,
+            3
+          ],
+          [
+            0,
+            5,
+            3,
+            4
+          ],
+          [
+            5,
+            3,
+            0,
+            4
+          ],
+          [
+            0,
+            3,
+            0,
+            4
+          ],
+          [
+            3,
+            0,
+            4,
+            5
+          ]
+        ],
+        "rootOff": 0,
+        "bpmScale": 1,
+        "densScale": 1
+      },
+      "birdCalls": [
+        {
+          "k": "chirp",
+          "p": 2
+        },
+        {
+          "k": "trill",
+          "p": 1
+        },
+        {
+          "k": "amsel",
+          "p": 1
+        },
+        {
+          "k": "meise",
+          "p": 2
+        },
+        {
+          "k": "rotk",
+          "p": 1
+        },
+        {
+          "k": "kuckuck",
+          "von": "kuckuckVon",
+          "bis": "kuckuckBis",
+          "p": 0.6
+        }
+      ],
+      "say": {},
+      "water": {
+        "quellen": [
+          {
+            "k": "tonne",
+            "n": "Ölfässer am Fallrohr",
+            "art": "regen",
+            "kap": [
+              400,
+              400
+            ],
+            "foerder": "selbst",
+            "t": "Zwei Fässer unter dem Fallrohr vom Nachbarhaus."
+          },
+          {
+            "k": "hydrant",
+            "n": "Hydrant am Gehweg",
+            "art": "hydrant",
+            "kap": null,
+            "foerder": "keine",
+            "t": "Mit dem großen Schlüssel aufdrehen und Kannen füllen."
+          }
+        ],
+        "geraete": [
+          {
+            "k": "kanne",
+            "n": "Gießkanne",
+            "foerder": "hand",
+            "eff": 1,
+            "quellen": [
+              "tonne",
+              "hydrant"
+            ]
+          }
+        ]
+      },
+      "intro": [],
+      "pause": {
+        "n": "Vesper",
+        "kopf": "Vesper machen",
+        "ort": [
+          "werkbank",
+          "schwelle",
+          "rasenrand",
+          "mauer",
+          "bank",
+          "stuhl"
+        ],
+        "heiss": [
+          "baum",
+          "werkbank",
+          "schwelle"
+        ],
+        "regen": [
+          "werkbank",
+          "schwelle"
+        ],
+        "schatten": 25,
+        "dauer": [
+          26,
+          48
+        ],
+        "essen": [
+          "brot",
+          "radi",
+          "brezel",
+          "speck",
+          "kaese"
+        ],
+        "trinken": [
+          "most",
+          "apfelsaft"
+        ],
+        "sprueche": [
+          "Zeit für ein Vesper, ha jo.",
+          "Brot, Käs und Most, mehr brauchts nicht.",
+          "Ein Radi, ein Stück Speck, so lässt sich's leben.",
+          "Ich setz mich kurz hin und schau den Pflanzen beim Wachsen zu.",
+          "Die Brezel ist noch warm. Das passt.",
+          "Erst hocke, dann schaffe.",
+          "Ein Schluck Apfelsaft, dann geht's weiter.",
+          "So ein Vesper schmeckt im Garten am besten.",
+          "Pause muss sein, die Beete laufen nicht davon.",
+          "Mei, ist das schön hier. Jetzt erst mal Brotzeit."
+        ]
+      },
+      "haltbar": {
+        "ort": "sonne",
+        "n": "Haltbar machen",
+        "t": "Schnüre unter dem Dachrand, Steintopf und Einmachgläser. So reicht die Ernte bis in den Winter.",
+        "sachen": [
+          {
+            "id": "apfelringe",
+            "n": "Apfelringe",
+            "t": "In Ringe geschnitten, auf die Schnur gefädelt.",
+            "k": "Ap",
+            "kg": 1.2,
+            "tage": 6,
+            "von": 225,
+            "bis": 340,
+            "c": "creme",
+            "form": "ring",
+            "say": "Apfelringe auf die Schnur, wie bei der Oma."
+          },
+          {
+            "id": "hutzeln",
+            "n": "Hutzeln",
+            "t": "Getrocknete Birnen fürs Hutzelbrot.",
+            "k": "Bi",
+            "kg": 1.2,
+            "tage": 9,
+            "von": 225,
+            "bis": 330,
+            "c": "bronze",
+            "form": "kugel",
+            "say": "Des gibt a guts Hutzelbrot."
+          },
+          {
+            "id": "kohlrabikraut",
+            "n": "Kohlrabikraut",
+            "t": "Fein gehobelt, gesalzen und gestampft. Gärt wie Sauerkraut.",
+            "k": "K",
+            "kg": 1,
+            "tage": 21,
+            "von": 140,
+            "bis": 335,
+            "art": "gaer",
+            "c": "papier",
+            "form": "streifen",
+            "say": "Fest stampfen, bis der Saft drübersteht."
+          },
+          {
+            "id": "salzgurken",
+            "n": "Salzgurken",
+            "t": "Mit Dill in der Salzlake.",
+            "k": "U",
+            "kg": 1,
+            "tage": 10,
+            "von": 180,
+            "bis": 285,
+            "art": "gaer",
+            "c": "oliv",
+            "form": "streifen",
+            "say": "Ab in die Lake mit euch."
+          },
+          {
+            "id": "zwetschgenglas",
+            "n": "Eingemachte Zwetschgen",
+            "t": "Mit etwas Zimt im Glas.",
+            "k": "Zw",
+            "kg": 1,
+            "tage": 1,
+            "von": 200,
+            "bis": 300,
+            "art": "glas",
+            "c": "indigo",
+            "form": "kugel",
+            "say": "Deckel zu, der Winter kann kommen."
+          },
+          {
+            "id": "tomatenglas",
+            "n": "Tomatensoße im Glas",
+            "t": "Eingekocht, bis der Löffel stehen bleibt.",
+            "k": "T",
+            "kg": 1.5,
+            "tage": 1,
+            "von": 195,
+            "bis": 300,
+            "art": "glas",
+            "c": "zinnober",
+            "form": "kugel",
+            "say": "Rühren, rühren, bloß nicht anbrennen."
+          }
+        ]
+      },
+      "wild": {
+        "k": "kaninchen",
+        "n": "Wildkaninchen",
+        "t": "Kommt in der Dämmerung und frisst am liebsten Salat, Möhrengrün, Kohlrabi, Bohnen und Petersilie."
+      },
+      "birds": [
+        {
+          "k": "spatz",
+          "n": "Haussperling",
+          "p": [
+            0.8,
+            0.8,
+            0.8,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.8,
+            0.8
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Der Haussperling lebt gesellig in Gruppen und nistet unter Dachziegeln. Er badet gern im Staub."
+        },
+        {
+          "k": "amsel",
+          "n": "Amsel",
+          "ro": [
+            "wurm",
+            "beere"
+          ],
+          "pl": "Amseln",
+          "p": [
+            0.9,
+            0.9,
+            0.9,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.9,
+            0.9
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Die Amsel sucht im Rasen nach Würmern und Larven. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen."
+        },
+        {
+          "k": "meise",
+          "n": "Kohlmeise",
+          "ro": [
+            "laus"
+          ],
+          "pl": "Meisen",
+          "p": [
+            0.95,
+            0.95,
+            0.95,
+            0.85,
+            0.85,
+            0.85,
+            0.85,
+            0.85,
+            0.85,
+            0.85,
+            0.95,
+            0.95
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 1,
+          "t": "Die Kohlmeise frisst Raupen und Blattläuse. Mit einem Nistkasten bleibt sie zum Brüten und füttert ihre Jungen viele hundert Mal am Tag."
+        },
+        {
+          "k": "star",
+          "n": "Star",
+          "ro": [
+            "beere"
+          ],
+          "pl": "Stare",
+          "p": [
+            0.12,
+            0.12,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.12,
+            0.12
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Der Star glänzt grün und violett und ahmt andere Vögel nach, sogar Handyklingeln. Im Spätsommer mag er Kirschen und Trauben."
+        },
+        {
+          "k": "blaumeise",
+          "n": "Blaumeise",
+          "p": [
+            0.85,
+            0.85,
+            0.85,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.85,
+            0.85
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 1,
+          "t": "Die Blaumeise ist kleiner als die Kohlmeise und turnt kopfüber an dünnen Zweigen nach Läusen."
+        },
+        {
+          "k": "feldsp",
+          "n": "Feldsperling",
+          "p": [
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Der Feldsperling hat eine braune Kappe und einen schwarzen Fleck auf der Wange. Er brütet gern in Nistkästen."
+        },
+        {
+          "k": "elster",
+          "n": "Elster",
+          "p": [
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Die Elster baut hoch im Baum ein überdachtes Nest aus Zweigen. Sie ist schlau und neugierig."
+        },
+        {
+          "k": "segler",
+          "n": "Mauersegler",
+          "p": [
+            0,
+            0,
+            0,
+            0,
+            0.35,
+            0.35,
+            0.35,
+            0.15,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wo": "luft",
+          "pt": 1,
+          "t": "Der Mauersegler verbringt fast sein ganzes Leben in der Luft, er frisst und schläft sogar im Flug. Er ist nur von Mai bis Anfang August hier."
+        },
+        {
+          "k": "taube",
+          "n": "Ringeltaube",
+          "p": [
+            0.35,
+            0.35,
+            0.35,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.35,
+            0.35
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Die Ringeltaube ist die größte Taube bei uns, mit weißem Fleck am Hals. Junge Kohlblätter frisst sie besonders gern."
+        },
+        {
+          "k": "kraehe",
+          "n": "Rabenkrähe",
+          "p": [
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "wo": "boden",
+          "pt": 2,
+          "t": "Die Rabenkrähe ist ganz schwarz und sehr klug. Sie sucht im Rasen nach Larven und Würmern."
+        },
+        {
+          "k": "buchfink",
+          "n": "Buchfink",
+          "p": [
+            0.35,
+            0.35,
+            0.35,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.35,
+            0.35
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Der Buchfink hat zwei weiße Flügelbinden, das Männchen eine rötliche Brust. Sein Lied endet mit einem Schnörkel."
+        },
+        {
+          "k": "gruenfink",
+          "n": "Grünfink",
+          "p": [
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 2,
+          "t": "Der Grünfink knackt mit seinem kräftigen Schnabel gern Sonnenblumenkerne am Futterhaus."
+        },
+        {
+          "k": "rotschw",
+          "n": "Hausrotschwanz",
+          "p": [
+            0,
+            0,
+            0.12,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.12,
+            0,
+            0
+          ],
+          "wo": "sitz",
+          "pt": 2,
+          "t": "Der Hausrotschwanz zittert mit dem roten Schwanz und singt schon in der Morgendämmerung. Im Winter zieht er in den Süden."
+        },
+        {
+          "k": "mehlschw",
+          "n": "Mehlschwalbe",
+          "p": [
+            0,
+            0,
+            0,
+            0,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.15,
+            0,
+            0,
+            0
+          ],
+          "wo": "luft",
+          "pt": 2,
+          "t": "Die Mehlschwalbe hat einen weißen Bürzel und klebt ihr Nest aus Lehm außen unter den Dachvorsprung."
+        },
+        {
+          "k": "rotk",
+          "n": "Rotkehlchen",
+          "p": [
+            0.6,
+            0.6,
+            0.6,
+            0.56,
+            0.56,
+            0.56,
+            0.56,
+            0.56,
+            0.56,
+            0.56,
+            0.6,
+            0.6
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Das Rotkehlchen kommt gern, wenn jemand gräbt: Dann springen Würmer und Käfer heraus."
+        },
+        {
+          "k": "rauchschw",
+          "n": "Rauchschwalbe",
+          "p": [
+            0,
+            0,
+            0,
+            0.12,
+            0.15,
+            0.15,
+            0.15,
+            0.15,
+            0.12,
+            0,
+            0,
+            0
+          ],
+          "wo": "luft",
+          "pt": 2,
+          "t": "Die Rauchschwalbe hat eine rote Kehle und lange Schwanzspieße. Vor Regen jagt sie tief, weil die Insekten dann niedrig fliegen."
+        },
+        {
+          "k": "stieglitz",
+          "n": "Stieglitz",
+          "p": [
+            0.25,
+            0.25,
+            0.25,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.25,
+            0.25
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 2,
+          "t": "Der Stieglitz oder Distelfink hat ein rotes Gesicht und gelbe Flügelbinden. Er pickt Samen aus Disteln und verblühten Sonnenblumen."
+        },
+        {
+          "k": "moench",
+          "n": "Mönchsgrasmücke",
+          "ro": [
+            "beere"
+          ],
+          "p": [
+            0,
+            0,
+            0,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.1,
+            0,
+            0
+          ],
+          "wo": "sitz",
+          "pt": 2,
+          "t": "Die Mönchsgrasmücke trägt eine Kappe, schwarz beim Männchen, braun beim Weibchen. Im Spätsommer frisst sie Holunder und andere Beeren."
+        },
+        {
+          "k": "kleiber",
+          "n": "Kleiber",
+          "p": [
+            0.4,
+            0.4,
+            0.4,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.4,
+            0.4
+          ],
+          "wo": "stamm",
+          "fh": 1,
+          "pt": 2,
+          "t": "Der Kleiber klettert als einziger Vogel bei uns auch kopfüber den Stamm hinunter."
+        },
+        {
+          "k": "specht",
+          "n": "Buntspecht",
+          "p": [
+            0.35,
+            0.35,
+            0.35,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.35,
+            0.35
+          ],
+          "wo": "stamm",
+          "fh": 1,
+          "pt": 2,
+          "t": "Der Buntspecht trommelt im Frühjahr auf Äste, um sein Revier zu zeigen. Am Futterhaus mag er Meisenknödel und Nüsse."
+        },
+        {
+          "k": "gimpel",
+          "n": "Gimpel",
+          "ro": [
+            "beere"
+          ],
+          "p": [
+            0.2,
+            0.2,
+            0.2,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.2,
+            0.2
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 3,
+          "wg": 1,
+          "t": "Der Gimpel oder Dompfaff ist rund, mit schwarzer Kappe und rosaroter Brust. Im Winter kommt er öfter in die Gärten."
+        },
+        {
+          "k": "bergfink",
+          "n": "Bergfink",
+          "p": [
+            0.12,
+            0.12,
+            0.12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.12,
+            0.12
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 3,
+          "wg": 1,
+          "t": "Der Bergfink brütet in Skandinavien und kommt nur im Winter zu uns, manchmal in großen Schwärmen."
+        },
+        {
+          "k": "zeisig",
+          "n": "Erlenzeisig",
+          "p": [
+            0.12,
+            0.12,
+            0.12,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.12,
+            0.12,
+            0.12
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 3,
+          "wg": 1,
+          "t": "Der Erlenzeisig ist ein kleiner gelbgrüner Fink. Im Winter turnt er an Erlen und Birken nach Samen."
+        },
+        {
+          "k": "haeher",
+          "n": "Eichelhäher",
+          "p": [
+            0.25,
+            0.25,
+            0.25,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.25,
+            0.25
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 2,
+          "t": "Der Eichelhäher warnt mit lautem Rätschen vor Katze und Habicht. Im Herbst versteckt er Eicheln im Boden. Die vergessenen keimen, so pflanzt er ganze Wälder."
+        },
+        {
+          "k": "tuerkent",
+          "n": "Türkentaube",
+          "p": [
+            0.16,
+            0.16,
+            0.16,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.16,
+            0.16
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 2,
+          "t": "Die Türkentaube ist zierlicher als die Ringeltaube, sandfarben, mit schwarzem Halbring im Nacken. Erst Mitte des 20. Jahrhunderts kam sie zu uns, ihr Ruf klingt wie „gu-guu-gu“."
+        }
+      ],
+      "wip": true,
+      "ownLook": true,
+      "grund": {
+        "huette": "Das Werkzeug liegt in der Kiste an der Mauer. Eine Hütte muss erst gebaut werden.",
+        "rasen": "Der Boden ist festgetreten und voller Ziegelbrocken.",
+        "strom": "Das Haus, das hier stand, ist weg, und mit ihm die Leitung.",
+        "hahn": "Auf dem Grundstück gibt es keinen Anschluss. Wasser kommt aus dem Hydranten."
+      },
+      "gelaende": {
+        "mauer": {
+          "N": "brand",
+          "W": "brand"
+        },
+        "strasse": {
+          "gehweg": 2.3,
+          "fahrbahn": 1.7,
+          "hydrant": 9.4,
+          "tor": 3.1
+        }
+      },
+      "_g0": {
+        "name": "The Lot",
+        "loc": "lowereast",
+        "lawn": {
+          "w": 12,
+          "d": 10
+        },
+        "trees": [
+          {
+            "id": "O1",
+            "art": "apfel",
+            "v": "boskoop",
+            "ul": "mm106",
+            "s": {
+              "age": 12,
+              "G": []
+            },
+            "x": -0.1,
+            "z": -3.9
+          }
+        ],
+        "shed": {
+          "x": -5.1,
+          "z": -4.6,
+          "kit": {
+            "size": "klein",
+            "wall": "holz",
+            "roof": "pult",
+            "cover": "holz",
+            "door": "einfach",
+            "win": "kein",
+            "col": {
+              "wall": "#6fb0b5",
+              "roof": "#6fb0b5",
+              "door": "#f4c030",
+              "frame": "#e8ecee"
+            },
+            "solar": 0
+          }
+        },
+        "heap": {
+          "x": -5.3,
+          "z": -2.9
+        },
+        "tankAt": {
+          "x": -3.7,
+          "z": -4.6
+        },
+        "paths": [
+          [
+            -2.9,
+            1.1,
+            0.8,
+            7.2
+          ],
+          [
+            -0.4,
+            -2.2,
+            5.8,
+            0.7
+          ]
+        ],
+        "beds": [
+          {
+            "id": "I",
+            "name": "Tomatoes & basil",
+            "x": -4.5,
+            "z": 0,
+            "type": "hoch",
+            "h": 0.36,
+            "wc": 58,
+            "n0": 9,
+            "minr": 0.08,
+            "rows": [
+              "T.b.T",
+              "..b..",
+              "b.T.b",
+              "..b..",
+              "T.b.T",
+              "..b.."
+            ]
+          },
+          {
+            "id": "II",
+            "name": "Peppers & beans",
+            "x": -1.1,
+            "z": 0,
+            "type": "hoch",
+            "h": 0.36,
+            "wc": 56,
+            "n0": 8,
+            "minr": 0.08,
+            "rows": [
+              "I..I..I",
+              ".......",
+              "BB.BB.B",
+              "BB.BB.B"
+            ]
+          }
+        ],
+        "schutt": [
+          {
+            "x": 2.2,
+            "z": -4.3,
+            "n": 3
+          },
+          {
+            "x": 3.5,
+            "z": -3.6,
+            "n": 2
+          },
+          {
+            "x": 4.9,
+            "z": -4.2,
+            "n": 3
+          },
+          {
+            "x": 2.8,
+            "z": -2.3,
+            "n": 2
+          },
+          {
+            "x": 4.3,
+            "z": -1.7,
+            "n": 3
+          },
+          {
+            "x": 5.2,
+            "z": -0.6,
+            "n": 2
+          },
+          {
+            "x": 3,
+            "z": -0.3,
+            "n": 1
+          },
+          {
+            "x": 4.4,
+            "z": 1,
+            "n": 3
+          },
+          {
+            "x": 2.6,
+            "z": 1.9,
+            "n": 2
+          },
+          {
+            "x": 5.1,
+            "z": 2.7,
+            "n": 2
+          },
+          {
+            "x": 3.7,
+            "z": 3.6,
+            "n": 1
+          }
+        ],
+        "deko": [
+          {
+            "id": "dk_ny1",
+            "k": "plastikstuhl",
+            "x": -1.1,
+            "z": 2.3,
+            "r": 2
+          },
+          {
+            "id": "dk_ny2",
+            "k": "kuebel",
+            "x": -5.4,
+            "z": 3.9,
+            "r": 0
+          }
+        ]
+      },
+      "_file": "prototype/src/js/15-region-nyc.js"
     }
   },
   "assets": {
@@ -11454,7 +13429,8 @@
         "regions": [
           "sued",
           "is",
-          "jp"
+          "jp",
+          "nyc"
         ]
       },
       "birne": {
@@ -11568,7 +13544,8 @@
         },
         "regions": [
           "sued",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "kirsche": {
@@ -11664,7 +13641,8 @@
           }
         },
         "regions": [
-          "sued"
+          "sued",
+          "nyc"
         ]
       },
       "zwetschge": {
@@ -11760,7 +13738,8 @@
           }
         },
         "regions": [
-          "sued"
+          "sued",
+          "nyc"
         ]
       },
       "olive": {
@@ -12471,7 +14450,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "b": {
@@ -12516,7 +14496,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "M": {
@@ -12557,7 +14538,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "B": {
@@ -12616,7 +14598,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "G": {
@@ -12635,7 +14618,8 @@
           "paper": "#8e6bb5"
         },
         "regions": [
-          "sued"
+          "sued",
+          "nyc"
         ]
       },
       "K": {
@@ -12693,7 +14677,8 @@
         "regions": [
           "sued",
           "is",
-          "jp"
+          "jp",
+          "nyc"
         ]
       },
       "E": {
@@ -12714,7 +14699,8 @@
         "regions": [
           "sued",
           "is",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "C": {
@@ -12759,7 +14745,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "Z": {
@@ -12800,7 +14787,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "S": {
@@ -12868,7 +14856,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "F": {
@@ -12888,7 +14877,8 @@
         },
         "regions": [
           "sued",
-          "is"
+          "is",
+          "nyc"
         ]
       },
       "P": {
@@ -12954,7 +14944,8 @@
         "regions": [
           "sued",
           "is",
-          "jp"
+          "jp",
+          "nyc"
         ]
       },
       "Q": {
@@ -13001,7 +14992,8 @@
         },
         "regions": [
           "sued",
-          "jp"
+          "jp",
+          "nyc"
         ]
       },
       "R": {
@@ -13054,7 +15046,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "L": {
@@ -13102,7 +15095,8 @@
         "regions": [
           "sued",
           "is",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "U": {
@@ -13155,7 +15149,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "Y": {
@@ -13208,7 +15203,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "W": {
@@ -13261,7 +15257,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "D": {
@@ -13310,7 +15307,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "N": {
@@ -13355,7 +15353,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "J": {
@@ -13400,7 +15399,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "X": {
@@ -13443,7 +15443,8 @@
         },
         "regions": [
           "sued",
-          "is"
+          "is",
+          "nyc"
         ]
       },
       "A": {
@@ -13496,7 +15497,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "H": {
@@ -13548,7 +15550,8 @@
         "regions": [
           "sued",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "V": {
@@ -13595,7 +15598,8 @@
         },
         "regions": [
           "sued",
-          "is"
+          "is",
+          "nyc"
         ]
       },
       "I": {
@@ -13644,7 +15648,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "c": {
@@ -13696,7 +15701,8 @@
         "regions": [
           "sued",
           "is",
-          "jp"
+          "jp",
+          "nyc"
         ]
       },
       "t": {
@@ -13748,7 +15754,8 @@
         "regions": [
           "sued",
           "is",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "s": {
@@ -13795,7 +15802,8 @@
         },
         "regions": [
           "sued",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "m": {
@@ -13848,7 +15856,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "h": {
@@ -13900,7 +15909,8 @@
         "regions": [
           "sued",
           "is",
-          "jp"
+          "jp",
+          "nyc"
         ]
       },
       "u": {
@@ -13952,7 +15962,8 @@
         "regions": [
           "sued",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "j": {
@@ -14000,7 +16011,8 @@
         "regions": [
           "sued",
           "is",
-          "jp"
+          "jp",
+          "nyc"
         ]
       },
       "q": {
@@ -14049,7 +16061,8 @@
           "sued",
           "is",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "l": {
@@ -14101,7 +16114,8 @@
         "regions": [
           "sued",
           "jp",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "a": {
@@ -14904,6 +16918,30 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
+          },
+          "nyc": {
+            "p": [
+              0.9,
+              0.9,
+              0.9,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.9,
+              0.9
+            ],
+            "ro": [
+              "wurm",
+              "beere"
+            ],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -15156,6 +17194,27 @@
             "fh": true,
             "wg": true,
             "wo": "boden"
+          },
+          "nyc": {
+            "p": [
+              0.12,
+              0.12,
+              0.12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.12,
+              0.12
+            ],
+            "ro": [],
+            "pt": 3,
+            "fh": true,
+            "wg": true,
+            "wo": "boden"
           }
         }
       },
@@ -15306,6 +17365,27 @@
             "fh": true,
             "wg": false,
             "wo": "sitz"
+          },
+          "nyc": {
+            "p": [
+              0.85,
+              0.85,
+              0.85,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.85,
+              0.85
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -15343,6 +17423,27 @@
         },
         "inRegions": {
           "sued": {
+            "p": [
+              0.35,
+              0.35,
+              0.35,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.35,
+              0.35
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          },
+          "nyc": {
             "p": [
               0.35,
               0.35,
@@ -15456,6 +17557,27 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
+          },
+          "nyc": {
+            "p": [
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -15531,6 +17653,27 @@
               0.95,
               0.92,
               0.92
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          },
+          "nyc": {
+            "p": [
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45
             ],
             "ro": [],
             "pt": 1,
@@ -15667,6 +17810,29 @@
               "beere"
             ],
             "pt": 2,
+            "fh": true,
+            "wg": true,
+            "wo": "sitz"
+          },
+          "nyc": {
+            "p": [
+              0.2,
+              0.2,
+              0.2,
+              0.05,
+              0.05,
+              0.05,
+              0.05,
+              0.05,
+              0.05,
+              0.05,
+              0.2,
+              0.2
+            ],
+            "ro": [
+              "beere"
+            ],
+            "pt": 3,
             "fh": true,
             "wg": true,
             "wo": "sitz"
@@ -15976,6 +18142,27 @@
             "fh": true,
             "wg": false,
             "wo": "sitz"
+          },
+          "nyc": {
+            "p": [
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -16017,6 +18204,27 @@
         },
         "inRegions": {
           "sued": {
+            "p": [
+              0.25,
+              0.25,
+              0.25,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.25,
+              0.25
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          },
+          "nyc": {
             "p": [
               0.25,
               0.25,
@@ -16410,6 +18618,27 @@
             "fh": true,
             "wg": false,
             "wo": "stamm"
+          },
+          "nyc": {
+            "p": [
+              0.4,
+              0.4,
+              0.4,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.4,
+              0.4
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "stamm"
           }
         }
       },
@@ -16493,6 +18722,27 @@
         },
         "inRegions": {
           "sued": {
+            "p": [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          },
+          "nyc": {
             "p": [
               0.4,
               0.4,
@@ -16673,6 +18923,27 @@
             "fh": false,
             "wg": false,
             "wo": "luft"
+          },
+          "nyc": {
+            "p": [
+              0,
+              0,
+              0,
+              0,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.15,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "luft"
           }
         }
       },
@@ -16767,6 +19038,29 @@
               0.85,
               0.9,
               0.9
+            ],
+            "ro": [
+              "laus"
+            ],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
+          },
+          "nyc": {
+            "p": [
+              0.95,
+              0.95,
+              0.95,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.95,
+              0.95
             ],
             "ro": [
               "laus"
@@ -16954,6 +19248,29 @@
               0.7,
               0.55,
               0.55
+            ],
+            "ro": [
+              "beere"
+            ],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          },
+          "nyc": {
+            "p": [
+              0,
+              0,
+              0,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.1,
+              0,
+              0
             ],
             "ro": [
               "beere"
@@ -17256,6 +19573,27 @@
             "fh": false,
             "wg": false,
             "wo": "luft"
+          },
+          "nyc": {
+            "p": [
+              0,
+              0,
+              0,
+              0.12,
+              0.15,
+              0.15,
+              0.15,
+              0.15,
+              0.12,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "luft"
           }
         }
       },
@@ -17459,6 +19797,27 @@
             "fh": true,
             "wg": true,
             "wo": "boden"
+          },
+          "nyc": {
+            "p": [
+              0.6,
+              0.6,
+              0.6,
+              0.56,
+              0.56,
+              0.56,
+              0.56,
+              0.56,
+              0.56,
+              0.56,
+              0.6,
+              0.6
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -17580,6 +19939,27 @@
               0.45,
               0.65,
               0.65
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          },
+          "nyc": {
+            "p": [
+              0,
+              0,
+              0.12,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.12,
+              0,
+              0
             ],
             "ro": [],
             "pt": 2,
@@ -17814,6 +20194,27 @@
             "fh": false,
             "wg": false,
             "wo": "luft"
+          },
+          "nyc": {
+            "p": [
+              0,
+              0,
+              0,
+              0,
+              0.35,
+              0.35,
+              0.35,
+              0.15,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "luft"
           }
         }
       },
@@ -17903,6 +20304,27 @@
         },
         "inRegions": {
           "sued": {
+            "p": [
+              0.8,
+              0.8,
+              0.8,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.8,
+              0.8
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          },
+          "nyc": {
             "p": [
               0.8,
               0.8,
@@ -18024,6 +20446,27 @@
             "fh": true,
             "wg": false,
             "wo": "stamm"
+          },
+          "nyc": {
+            "p": [
+              0.35,
+              0.35,
+              0.35,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.35,
+              0.35
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "stamm"
           }
         }
       },
@@ -18117,6 +20560,29 @@
               0.55,
               0.72,
               0.72
+            ],
+            "ro": [
+              "beere"
+            ],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          },
+          "nyc": {
+            "p": [
+              0.12,
+              0.12,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.12,
+              0.12
             ],
             "ro": [
               "beere"
@@ -18256,6 +20722,27 @@
             "fh": true,
             "wg": false,
             "wo": "sitz"
+          },
+          "nyc": {
+            "p": [
+              0.25,
+              0.25,
+              0.25,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.25,
+              0.25
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -18375,6 +20862,27 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
+          },
+          "nyc": {
+            "p": [
+              0.35,
+              0.35,
+              0.35,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.35,
+              0.35
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -18410,6 +20918,27 @@
         },
         "inRegions": {
           "sued": {
+            "p": [
+              0.16,
+              0.16,
+              0.16,
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              0.16,
+              0.16
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          },
+          "nyc": {
             "p": [
               0.16,
               0.16,
@@ -18647,6 +21176,27 @@
             "fh": true,
             "wg": true,
             "wo": "sitz"
+          },
+          "nyc": {
+            "p": [
+              0.12,
+              0.12,
+              0.12,
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.12,
+              0.12,
+              0.12
+            ],
+            "ro": [],
+            "pt": 3,
+            "fh": true,
+            "wg": true,
+            "wo": "sitz"
           }
         }
       }
@@ -18675,7 +21225,8 @@
           }
         },
         "regions": [
-          "sued"
+          "sued",
+          "nyc"
         ]
       },
       "brandur": {
@@ -18821,7 +21372,8 @@
           }
         },
         "regions": [
-          "sued"
+          "sued",
+          "nyc"
         ]
       },
       "moka": {
@@ -18917,7 +21469,8 @@
           }
         },
         "regions": [
-          "sued"
+          "sued",
+          "nyc"
         ]
       },
       "oliva": {
@@ -19073,7 +21626,8 @@
           }
         },
         "regions": [
-          "sued"
+          "sued",
+          "nyc"
         ]
       }
     },
@@ -20947,6 +23501,134 @@
           "label": "SAYS 100%",
           "status": "ok",
           "detail": "145/145"
+        }
+      ]
+    },
+    "nyc": {
+      "okCount": 16,
+      "errCount": 0,
+      "total": 20,
+      "pct": 80,
+      "items": [
+        {
+          "id": "schema",
+          "label": "Schema (REGELWERK.md)",
+          "status": "ok",
+          "detail": "offen: intro: von Süddeutschland geerbt, braucht einen eigenen Wert, erweiterung: von Süddeutschland geerbt, braucht einen eigenen Wert, wald: von Süddeutschland geerbt, braucht einen eigenen Wert, huelle: von Süddeutschland geerbt, braucht einen eigenen Wert, trees: von Süddeutschland geerbt, braucht einen eigenen Wert, crops: von Süddeutschland geerbt, braucht einen eigenen Wert, gaeste: von Süddeutschland geerbt, braucht einen eigenen Wert, win: von Süddeutschland geerbt, braucht einen eigenen Wert, hedges: von Süddeutschland geerbt, braucht einen eigenen Wert, birdCalls: von Süddeutschland geerbt, braucht einen eigenen Wert, fauna: von Süddeutschland geerbt, braucht einen eigenen Wert, wild: von Süddeutschland geerbt, braucht einen eigenen Wert, unkraut: von Süddeutschland geerbt, braucht einen eigenen Wert, cats: von Süddeutschland geerbt, braucht einen eigenen Wert, pets: von Süddeutschland geerbt, braucht einen eigenen Wert, frei: von Süddeutschland geerbt, braucht einen eigenen Wert, chr: von Süddeutschland geerbt, braucht einen eigenen Wert, names: von Süddeutschland geerbt, braucht einen eigenen Wert, pause: von Süddeutschland geerbt, braucht einen eigenen Wert, labels: von Süddeutschland geerbt, braucht einen eigenen Wert, well: von Süddeutschland geerbt, braucht einen eigenen Wert, werkzeug: von Süddeutschland geerbt, braucht einen eigenen Wert, scheuche: von Süddeutschland geerbt, braucht einen eigenen Wert, deko: von Süddeutschland geerbt, braucht einen eigenen Wert, amb: von Süddeutschland geerbt, braucht einen eigenen Wert, music: von Süddeutschland geerbt, braucht einen eigenen Wert, say: von Süddeutschland geerbt, braucht einen eigenen Wert, moodLine: fehlt, treeMoodLine: fehlt, treeSay: fehlt, bedSay: fehlt, beetDe: fehlt, listSep: fehlt, bloomMsg: fehlt, momente: von Süddeutschland geerbt, braucht einen eigenen Wert, recipes: fehlt, goals: fehlt, chapters: fehlt"
+        },
+        {
+          "id": "ownLook",
+          "label": "ownLook",
+          "status": "ok",
+          "detail": "true"
+        },
+        {
+          "id": "gardenName",
+          "label": "gardenName",
+          "status": "ok",
+          "detail": "The Lot"
+        },
+        {
+          "id": "trees",
+          "label": "trees",
+          "status": "ok",
+          "detail": "apfel, birne, kirsche, zwetschge"
+        },
+        {
+          "id": "crops",
+          "label": "crops + win",
+          "status": "ok",
+          "detail": "35 Kulturen"
+        },
+        {
+          "id": "birds",
+          "label": "birds (≥15 + Sprites + Rollen)",
+          "status": "ok",
+          "detail": "25 Arten"
+        },
+        {
+          "id": "cats",
+          "label": "cats (classic + paper)",
+          "status": "ok",
+          "detail": "4 Katzen"
+        },
+        {
+          "id": "fauna",
+          "label": "fauna.schnecke",
+          "status": "ok",
+          "detail": "schnecke"
+        },
+        {
+          "id": "pause",
+          "label": "pause (RASTDRAW)",
+          "status": "ok",
+          "detail": "brot, radi, brezel, speck, kaese, most, apfelsaft"
+        },
+        {
+          "id": "amb",
+          "label": "amb (AMBK)",
+          "status": "ok",
+          "detail": "glocke, grille"
+        },
+        {
+          "id": "music",
+          "label": "music (MUSV)",
+          "status": "ok",
+          "detail": "classic (0,2,4,7,9)"
+        },
+        {
+          "id": "birdCalls",
+          "label": "birdCalls (CALLK)",
+          "status": "ok",
+          "detail": "6 Rufe"
+        },
+        {
+          "id": "tanks",
+          "label": "tanks + labels",
+          "status": "ok",
+          "detail": "oelfass / Regentonne"
+        },
+        {
+          "id": "edge",
+          "label": "edge / pergola",
+          "status": "ok",
+          "detail": "S: maschendraht"
+        },
+        {
+          "id": "intro",
+          "label": "intro",
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "g0",
+          "label": "g0() Startgarten",
+          "status": "ok",
+          "detail": "1 Bäume, 2 Beete, 2 Deko"
+        },
+        {
+          "id": "chrDef",
+          "label": "chr.def Outfit",
+          "status": "warn",
+          "detail": "fehlt"
+        },
+        {
+          "id": "recipes",
+          "label": "recipes (≥6)",
+          "status": "warn",
+          "detail": "0 Rezepte"
+        },
+        {
+          "id": "goals",
+          "label": "goals + chapters",
+          "status": "warn",
+          "detail": "0 Ziele, 0 Kapitel (fehlt: korbT,folge,fleiss)"
+        },
+        {
+          "id": "say",
+          "label": "SAYS 100%",
+          "status": "warn",
+          "detail": "0/145 (fehlt: cover,empty,mend,poop,net,twigs…)"
         }
       ]
     }

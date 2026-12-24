@@ -23,10 +23,17 @@ const OBSTZEIT = {
   kaki: [HANDEL, HANDEL, 1870, 0], yuzu: [HANDEL, HANDEL, HANDEL, 0], ume: [HANDEL, HANDEL, HANDEL, 0], banane: [1850, 1945, 1850, 1870]
 };
 const WALDZEIT = { linde: [0, 1900, 0, HANDEL], birke: [0, 0, 0, 0], eiche: [0, HANDEL, 0, 0], walnuss: [0, HANDEL, 0, 1700], kiefer: [0, 1900, 0, 0], ahorn: [1850, HANDEL, 1850, 0], pinie: [1850, HANDEL, 0, HANDEL], zypresse: [1850, HANDEL, 0, HANDEL], steineiche: [1850, HANDEL, 0, HANDEL] };
+// Nordamerika meint die Ostküste. Heimisch: Mais, Bohne, Kürbis, Topinambur, Erdbeere; das Übliche aus Europa kam mit den Siedlern ab 1625 (gerundet, geschätzt).
+const NAZEIT = {
+  kult: { heimisch: 'BQulR', siedler: 'bMKCZSLUDNJXAHVctsmhjqWréóáEöa', T: 1800, P: 1720, I: 1800, Y: 1920, e: 1800, o: 1900, f: 1800, G: 1900, handel: 'Fpdyingú' },
+  obst: { apfel: 1625, birne: 1630, kirsche: 1630, zwetschge: 1630, feige: 1900, olive: HANDEL, zitrone: HANDEL, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: HANDEL },
+  wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL },
+  nutz: { huhn: 1625, biene: 1640, ente: 1625, schaf: 1625, ziege: 1625, seide: HANDEL }
+};
 const zeitSpalten = (pre, T) => Object.fromEntries(Object.entries(T).map(([k, a]) => [pre + k, Object.fromEntries(['mitteleuropa', 'nordeuropa', 'mittelmeer', 'ostasien'].map((w, i) => [w, a[i]]))]));
 const ZEIT = Object.assign({
   // Regenspeicher, Kompost, Rankhilfen
-  'tank:tonne': 0, 'tank:fass': 0, 'tank:zisterne': 0, 'tank:ibc': 1980, 'tank:amamizu': { ostasien: 1985, alle: 2000 }, 'tank:ring': 1920,
+  'tank:tonne': 0, 'tank:fass': 0, 'tank:zisterne': 0, 'tank:ibc': 1980, 'tank:amamizu': { ostasien: 1985, alle: 2000 }, 'tank:ring': 1920, 'tank:oelfass': 1905,
   'komp:latten': 0, 'komp:draht': 1870, 'komp:thermo': 1980, 'komp:miete': 0, 'komp:bokashi': { ostasien: 1982, alle: 2000 }, 'komp:wurm': 1982,
   'rank:bambus': { ostasien: 0, alle: 1850 }, 'rank:canne': { mittelmeer: 0, alle: 1950 }, 'rank:spalier': 0, 'rank:pyramide': 0, 'rank:spirale': 1960,
   // Schuppen: Bauart, Wand, Dach
@@ -49,6 +56,8 @@ const ZEIT = Object.assign({
   // Roboter: 1995 kam der erste Mähroboter in den Handel; der Helfer auf Rollen ist nahe Zukunft
   'robo:maeher': 1995, 'robo:helfer': 2028
 }, zeitSpalten('kult:', PFLZEIT), zeitSpalten('obst:', OBSTZEIT), zeitSpalten('wald:', WALDZEIT));
+{ const na = (id, j) => { if (ZEIT[id] && typeof ZEIT[id] === 'object') ZEIT[id].nordamerika = j; }, { heimisch, siedler, handel, ...K } = NAZEIT.kult; [[heimisch, 0], [siedler, 1625], [handel, HANDEL]].forEach(([L, j]) => L.split('').forEach((k) => na('kult:' + k, j)));
+  Object.entries({ kult: K, obst: NAZEIT.obst, wald: NAZEIT.wald, nutz: NAZEIT.nutz }).forEach(([p, T]) => Object.entries(T).forEach(([k, j]) => na(p + ':' + k, j))); }
 // Gab es das in dieser Region? Ohne Eintrag gilt ja: Dann fehlt er im Katalog, und die Prüfung meldet es
 const gabEs = (id, R = REG) => { const z = ZEIT[id], j = Number.isFinite(R.jahr) ? R.jahr : 2026; if (z === undefined) return true; const v = typeof z === 'number' ? z : z[R.welt] != null ? z[R.welt] : z.alle; return v != null && j >= v; };
 const zeitListe = (pre, ks) => ks.filter((k) => gabEs(pre + k)); // Schlüssel eines Katalogs, die es hier gibt
