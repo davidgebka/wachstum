@@ -46,7 +46,7 @@ const LOCS = {
   sendai: { n: 'Sendai', lat: 38.26, lon: 140.89, reg: 'jp', tz: 9, clim: KLIMA.sendai, pvm: [2.85, 3.35, 4.05, 4.42, 4.4, 3.65, 3.45, 3.78, 3.18, 2.85, 2.48, 2.38] },
   yamagata: { n: 'Yamagata', lat: 38.25, lon: 140.35, reg: 'jp', tz: 9, clim: KLIMA.yamagata, pvm: [2.1, 2.85, 3.9, 4.52, 4.68, 4.05, 3.8, 4.02, 3.22, 2.72, 2.05, 1.75] },
   // Feste Einzelorte je Region (nur hinten angehängt, um bestehende RNG-Indizes nicht zu verschieben)
-  buchbach: { n: 'Buchbach', lat: 48.32, lon: 12.28, r: 1.08, t: 0.1, reg: 'sued', pvm: [1.18, 2.02, 2.97, 3.92, 4.15, 4.52, 4.44, 4.02, 3.31, 2.24, 1.32, 1.06] },
+  biberach: { n: 'Biberach', lat: 48.1, lon: 9.79, r: 1.1, t: 0.1, reg: 'sued', pvm: [1.16, 1.99, 3.02, 3.96, 4.13, 4.55, 4.47, 3.98, 3.33, 2.21, 1.31, 1.01] },
   castellaro: { n: 'Castellaro', lat: 43.86, lon: 7.87, reg: 'lig', clim: KLIMA.sanremo, pvm: [2.08, 2.82, 3.76, 4.52, 5.06, 5.46, 5.6, 5.14, 4.17, 3.1, 2.2, 1.88] },
   komori: { n: 'Komori', lat: 39.14, lon: 141.15, reg: 'jp', tz: 9, clim: KLIMA.morioka, pvm: [2.42, 3.12, 4.0, 4.45, 4.52, 3.82, 3.52, 3.76, 3.16, 2.78, 2.26, 2.02] },
   hveragerdi: { n: 'Hveragerði', lat: 64.0, lon: -21.19, reg: 'is', tz: 0, clim: KLIMA.hveragerdi, pvm: [0.12, 0.75, 2.05, 3.35, 4.05, 4.0, 3.85, 3.2, 2.25, 1.15, 0.28, 0.04] },

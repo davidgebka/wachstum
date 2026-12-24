@@ -28,7 +28,7 @@ REGDEF.nyc = (S) => ({
   // Gäste aus anderen Gärten (28g-gaeste.js). Fenster geschätzt
   gaeste: {
     F: [235, 275], G: [85, 240], K: [80, 215], X: [90, 205], c: [85, 262], h: 'Verträgt die heißen Sommer schlecht', j: 'Verträgt die heißen Sommer schlecht', u: [70, 118], f: [175, 212], r: 'Friert in kalten Wintern ab', a: 'Friert in kalten Wintern ab', p: 'Verträgt Winternässe und Dauerfrost nicht',
-    d: [210, 240], y: [125, 172], i: [115, 175], ó: [160, 195], á: [85, 212], ú: 'Die Sommer sind zu heiß', ö: [1, 1],
+    ü: [200, 228], d: [210, 240], y: [125, 172], i: [115, 175], ó: [160, 195], á: [85, 212], ú: 'Die Sommer sind zu heiß', ö: [1, 1],
     olive: 'Erfriert bei strengem Frost', zitrone: 'Erfriert schon bei leichtem Frost', kaki: 1, yuzu: 'Erfriert bei strengem Frost', ume: 1, banane: 'Erfriert im Winter'
   },
   trees: ['pfirsich', 'maulbeere', 'feige', 'apfel', 'birne', 'kirsche', 'zwetschge'],
@@ -497,7 +497,7 @@ REGDEF.nyc = (S) => ({
   moodLine: { dry: 'is thirsty.', hungry: 'needs some food.', sick: 'looks sick.', aphid: 'has aphids.', cold: 'is freezing.', hurt: 'got nibbled on.', pee: 'smells like dog.', ripe: 'is ready to pick!' },
   listSep: ' and ',
   cropNames: {
-    T: 'tomatoes', I: 'peppers', é: 'hot peppers', ò: 'collards', è: 'okra', ì: 'sweet potatoes', ù: 'recao', B: 'beans', l: 'corn', Q: 'pumpkin', U: 'cucumbers', Y: 'zucchini', e: 'eggplant', W: 'melons', S: 'lettuce', E: 'endive', g: 'komatsuna', n: 'scallions',
+    T: 'tomatoes', I: 'peppers', é: 'hot peppers', ü: 'napa cabbage', ò: 'collards', è: 'okra', ì: 'sweet potatoes', ù: 'recao', B: 'beans', l: 'corn', Q: 'pumpkin', U: 'cucumbers', Y: 'zucchini', e: 'eggplant', W: 'melons', S: 'lettuce', E: 'endive', g: 'komatsuna', n: 'scallions',
     C: 'carrots', Z: 'onions', L: 'leeks', P: 'potatoes', V: 'beets', A: 'chard', H: 'peas', D: 'radishes', N: 'spinach', R: 'strawberries', q: 'raspberries', b: 'basil', J: 'parsley', o: 'oregano', t: 'thyme', s: 'sage', m: 'mint', ñ: 'sunflowers', ź: 'zinnias', ĉ: 'cosmos', M: 'marigolds',
     F: 'corn salad', G: 'phacelia', K: 'kohlrabi', X: 'dill', c: 'chives', h: 'rhubarb', j: 'currants', u: 'sunchokes', f: 'fennel', r: 'rosemary', a: 'artichokes', p: 'prickly pear', d: 'daikon', y: 'edamame', i: 'shiso', ó: 'rutabaga', á: 'kale', ú: 'wasabi', ö: 'roses',
     pfirsich: 'peaches', maulbeere: 'mulberries', feige: 'figs', apfel: 'apples', birne: 'pears', kirsche: 'cherries', zwetschge: 'plums', olive: 'olives', zitrone: 'lemons', kaki: 'persimmons', yuzu: 'yuzu', ume: 'ume', banane: 'bananas'

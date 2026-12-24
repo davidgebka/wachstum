@@ -52,7 +52,7 @@ test('Region: aktiv aus dem Profil, unbekannte Region fällt auf Süddeutschland
   const page = rechner({ region: 'xx' });
   const r = await page.evaluate(() => window.__api.region());
   expect(r.k).toBe('sued');
-  expect(r.locs).toEqual(['ulm', 'hamburg', 'berlin', 'koeln', 'freiburg', 'muenchen', 'leipzig', 'wien', 'zuerich', 'buchbach']);
+  expect(r.locs).toEqual(['ulm', 'hamburg', 'berlin', 'koeln', 'freiburg', 'muenchen', 'leipzig', 'wien', 'zuerich', 'biberach']);
   expect(await page.evaluate(() => window.__api.switchRegion('xx'))).toBe(false);
   expect(await page.evaluate(() => window.__api.switchRegion('sued'))).toBe(false);
   // gespeichert wird unter Süddeutschland, im alten Schlüssel

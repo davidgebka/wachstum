@@ -58,8 +58,9 @@ const zielen = () => {
   const arten = ['biene', 'ente', 'ziege', 'schaf', 'seide', 'huhn', 'taube'].filter((k) => A.includes(k)), warten = arten.splice(nutzMax()); arten.forEach(hof);
   if (GIBT.baeume !== false) REG.trees.concat(REG.trees).slice(0, 2).forEach((a) => { const p = plaetze((x, z) => treeSpotAt(x, z, a)); if (p) CMD.plantTree(a, null, null, p.x, p.z); });
   if (GIBT.speicher) CMD.tank2(); if (GIBT.igel) CMD.pile(); CMD.nest(); CMD.feeder(); CMD.structure('hotel'); CMD.bedMove(BEDS[0].id, BEDS[0].x, BEDS[0].z);
-  const saat = (d) => { const hab = yearPick(true); cells.forEach((c) => { if (!czFree(c, d)) return; const steht = {}; cells.forEach((q) => q.plan.forEach((p) => { if (endOf(p) > d) steht[p.k] = 1; }));
-    const viel = (k) => (nbListe().length && cells.filter((q) => q.plan.some((p) => p.k === k)).length < 7 && (nbListe().some((q) => !nbSt(q.id).f && q.mag.includes(k)) || RCP.some((r) => !st.rcp[r[0]] && r[2][k])) ? 1 : 0); // mit Nachbarn: mehr von dem, was sie mögen und was in den Rezepten steht
+  const saat = (d, y) => { const hab = yearPick(true); if (vorratAn() && y && d >= 204 && d < 216) cells.forEach((c, i) => { if (i % 3) c.plan = []; }); // für den Winter: zwei Drittel der Felder für Rettich und Chinakohl räumen
+    cells.forEach((c) => { if (!czFree(c, d)) return; const steht = {}; cells.forEach((q) => q.plan.forEach((p) => { if (endOf(p) > d) steht[p.k] = 1; }));
+    const viel = (k) => (vorratAn() && d > 150 && cells.filter((q) => q.plan.some((p) => p.k === k && endOf(p) > d)).length < cells.length / 3 && REG.haltbar.sachen.some((s) => s.mahl && s.k === k && s.von > 260) ? 1 : nbListe().length && cells.filter((q) => q.plan.some((p) => p.k === k)).length < 7 && (nbListe().some((q) => !nbSt(q.id).f && q.mag.includes(k)) || RCP.some((r) => !st.rcp[r[0]] && r[2][k])) ? 1 : 0); // mit Nachbarn: mehr von dem, was sie mögen und was in den Rezepten steht
     const K = REG.crops.filter((k) => CROP[k] && d >= WIN[k][0] && d <= WIN[k][1] && !(isPerennial(k) && steht[k])).sort((a, b) => viel(b) - viel(a) || (hab[a] || steht[a] ? 1 : 0) - (hab[b] || steht[b] ? 1 : 0) || (YLD[b] || 0) - (YLD[a] || 0)), k = K.find((x) => newPlanFor(c, x, 'now', d)); if (k) { c.plan = newPlanFor(c, k, 'now', d); c.ch = mainK(c); goal('plan'); } }); planVer++; runSim(); };
   const einmal = (d) => { // was nur einmal nötig ist
     if (will('geiz')) { const c = cells.find((q) => { const p = phaseOf(q, d); return p && p.k === 'T' && q.look && q.look.mask && q.look.mask.some((m) => m > 0); }); if (c) CMD.cut(c.k); }
@@ -72,28 +73,29 @@ const zielen = () => {
   };
   // Baulücke: räumen, schenken, was der Korb hergibt, mit dem Material bauen, Wand bemalen
   const block = (d) => {
-    while (CMD.schutt()); nbTag(d); const w = nbWunsch(); if (w) CMD.schenken(w.q.id); if (will('hydrant')) CMD.hydrant(); if (will('bombe')) CMD.bombe(); if (tischDa() && d % 3 === 0) tischSelbst(); if (GARD.build) return; if (CMD.tisch()) { fertig(); return; }
+    while (CMD.schutt()); nbTag(d); const w = nbWunsch(); if (w) CMD.schenken(w.q.id); if (will('hydrant')) CMD.hydrant(); if (will('bombe')) CMD.bombe(); if (GARD.build) return; if (CMD.tisch()) { fertig(); return; }
     if (will('hochbeet')) { while (BEDS.length < 4 && plaetze((x, z) => (pzFuer({ id: '?', spec: neuesBeet(), nx: 6, nz: 3 }).frei(x, z) ? CMD.bedNew(x, z, 6, 3) || 1 : null))); const b = BEDS.find((q) => altBoden(q) && !hochNein(q)); if (b && CMD.hochBau(b.id)) fertig(); }
     if (will('casita') && gabEs('deko:casita') && !schuttRest()) { const p = plaetze((x, z) => dekoSpotAt(x, z, 'casita', 0)); if (p && CMD.dekoBau('casita', p.x, p.z, 0)) fertig(); }
     if (will('wandbild') && wandDa() && CMD.wandbild(WANDSTD)) fertig();
   };
-  // Alte Sorten: säen, Samenträger stehen lassen, ernten, verschenken, zur Saatgutbörse gehen
-  const dorf = (d) => { st.watch = true; samTag(d); st.watch = false; for (let i = 0; i < 6; i++) { const T = samTasks(d); if (!T.length) break; T.forEach((t) => vonSelbst(() => samTun(t))); } };
+  // Zweck der Ernte (28ta-zweck.js), in jeder Region gleich: der Tag läuft, dann wird erledigt, was als Aufgabe ansteht
+  const zweck = (d) => { st.watch = sortenAn(); zweckTag(d); st.watch = false; for (let i = 0; i < 6; i++) { const T = zweckTasks(d); if (!T.length) break; T.forEach((t) => vonSelbst(() => zweckTun(t))); } if (GARD.build && GARD.build.k === 'platz') fertig(); };
   for (let y = 0; y < 2; y++) {
     if (y) warten.forEach((k) => { st.day = 60; const alt = nutzAlle().find((o) => o.k !== 'biene' && NZIEL.every((z) => z[3] !== o.k || da(z[0]))); if (alt) CMD.nutzWeg(alt.k); hof(k); });
     st.wish = { y: st.year, k: REG.crops.slice(), got: [] };
     for (let d = y ? 1 : 61; d <= 365; d++) {
       if (!GOALS.some((g) => will(g[0]) && !['jahr2', 'jahr4', 'besser', 'folgefrei', 'wetter', 'tagebuch'].includes(g[0]))) break; // alles geschafft
-      st.day = d; nutzTag(d, false); thTag(d); if (nbListe().length) block(d); if (sortenAn()) dorf(d); haltTick(); nutzTasks(d).forEach((t) => { if (t.act === 'nrunde') nutzRunde(true); else if (!(t.act === 'nraum' && will('nt_schwarm')) && !(t.act === 'nweide' && da('nt_weide'))) nutzTun(t); }); // ohne Honigraum schwärmen sie eher
+      st.day = d; nutzTag(d, false); thTag(d); if (nbListe().length) block(d); zweck(d); haltTick(); nutzTasks(d).forEach((t) => { if (t.act === 'nrunde') nutzRunde(true); else if (!(t.act === 'nraum' && will('nt_schwarm')) && !(t.act === 'nweide' && da('nt_weide'))) nutzTun(t); }); // ohne Honigraum schwärmen sie eher
       nutzAlle().forEach((o) => { const M = NMENU[o.k]; if (M.knoepfe) M.knoepfe(o, d).forEach((q) => { if (q && q[2] !== false && (['nstrick', 'nschal', 'nlampe', 'nkaese'].includes(q[0]) || (q[0] === 'nweide' && d % 9 === 0 && !da('nt_weide')))) M.tun(q[0], o); }); });
       if (nutzVon('ente') && !da('nt_schneck') && d > 100 && !entenBeet(d)) { const b = BEDS.find((q) => !entenWarum(q, d)); if (b) entenFuehr(b); }
       if (d % 6) continue; REG.birds.forEach((b) => { if (b.p[Math.min(11, Math.floor(mFrac(d)))] >= 0.1) sawBird(b.k, ''); }); // hier zählt nur, ob die Arten zusammen reichen
       BEDS.concat(GARD.trees).forEach((b) => { if (ripeOf(b, d).length) czPickShow(b); });
-      if (REG.haltbar) REG.haltbar.sachen.forEach((s) => CMD.trocknen(s.id)); einmal(d); if (d % 12 === 0) { if (y || d > 170) saat(d); openTasks(d).filter((t) => t.act).slice(0, 2).forEach((t) => CMD.task(t.key, t.line || t.t || '', BEDS[t.b] ? BEDS[t.b].id : undefined, t.act, t.tr)); }
+      if (REG.haltbar && !vorratAn()) REG.haltbar.sachen.forEach((s) => CMD.trocknen(s.id)); einmal(d); if (d % 12 === 0) { if (y || d > 170) saat(d, y); openTasks(d).filter((t) => t.act).slice(0, 2).forEach((t) => CMD.task(t.key, t.line || t.t || '', BEDS[t.b] ? BEDS[t.b].id : undefined, t.act, t.tr)); }
       checkDaily(d);
     }
     newYear(true);
   }
+  if (vorratAn()) for (let d = 1; d <= REG.vorrat.bis; d++) { st.day = d; zweck(d); haltTick(); } // der zweite Winter endet erst im Frühjahr
   newYear(true); newYear(true); cells.forEach((c) => { c.plan = []; }); showYear(st.year - 1);
   return { offen: GOALS.map((g) => g[0]).filter((g) => !da(g)), wo, kg: Object.values(st.yrs).map((r) => r.kg) };
 };

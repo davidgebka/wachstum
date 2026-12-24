@@ -13,7 +13,7 @@ const NEUES = {
   tonne2: { s: 1, n: 'Mehr Regenwasser', x: 'Ein zweiter Behälter fängt doppelt so viel auf', da: () => GIBT.speicher, el: ['[data-o=tank2]', '[data-act=tank2]', '[data-t2]'], ziel: ['tonne2'], vorh: ['wasser'], hab: () => !!GARD.tank2, f: () => ACT.bauen('Beete & Boden') },
   planen: { s: 2, n: 'Der Modus „Planen“', x: 'Beetplan, erwartete Ernte und alle Zahlen', el: ['[data-kenn=planen]'], ziel: ['pinsel', 'tagebuch', 'abhaken'], f: () => setStufe('plan') },
   glas: { s: 2, n: 'Frühbeet und Gewächshaus', x: 'Früher säen, länger ernten', da: () => !THAUS, vorh: ['glas'], f: () => ACT.bauen('Beete & Boden') },
-  halt: { s: 2, n: 'Haltbar machen', x: 'Aus der Ernte wird ein Wintervorrat', da: () => !!REG.haltbar, eigen: () => !!THAUS, el: ['[data-act=trocknen]', '[data-o=trocknen]'], f: () => haltDialog() },
+  halt: { s: 2, n: 'Haltbar machen', x: 'Aus der Ernte wird ein Wintervorrat', da: () => !!REG.haltbar, eigen: () => !!THAUS || !!REG.vorrat, el: ['[data-act=trocknen]', '[data-o=trocknen]'], f: () => haltDialog() },
   teich: { s: 2, n: 'Ein Teich', x: 'Für Frösche und Libellen', vorh: ['teich'], f: () => ACT.bauen('Bäume & Natur') },
   arten: { s: 2, n: 'Andere Bauarten', x: 'Regenspeicher, Kompost, Rankhilfen und Kleidung aus anderen Gegenden', el: ['[data-o=tankArt]', '[data-act=tankArt]', '[data-ta]', '[data-o=kompArt]'], f: () => ACT.bauen('Beete & Boden') },
   ausbau: { s: 2, n: 'Werkbank und Ausbauten', x: 'Wasserhahn, Dachrinne, Werkbank', da: () => GIBT.huette, el: ['[data-o=shedUps]', '[data-v=ausbau]', '[data-o=wasserRat]', '[data-act=wasserRat]'], vorh: ['tonne500'], f: () => shedKitDialog('ausbau') },

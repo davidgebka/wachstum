@@ -51,7 +51,7 @@ const landTick = () => {
   if (n === 2) for (let i = 0; i < viel * 0.4; i++) { const [x, z] = wo(), g = new THREE.IcosahedronGeometry(0.1 + r() * 0.12, 0); g.scale(1.4, 0.35, 1); T.geo(g, F.lehm + (i % 2 ? '|0.82' : '|1.12'), x, y + 0.01, z, 0, r() * 3, 0); } // aufgegrabene Schollen
   if (n === 3) {
     for (let v = -d / 2 + 0.3; v < d / 2; v += 0.32) T.kasten(w - 0.5, 0.05, 0.12, (F.lehm || F.holz) + '|0.82', cx, y + 0.012, cz + v); // geharkte Reihen
-    if (hang) for (let k = 0; k < 4; k++) for (let x = -w / 2; x < w / 2; x += 0.5) T.kasten(0.47, 0.26, 0.34, k % 2 ? F.sand : F.papier, x + 0.25, y + 0.13 + k * 0.27, cz - d / 2 + 0.2); // neue Trockenmauer am Hang
+    if (hang && !REG.mauern) for (let k = 0; k < 4; k++) for (let x = -w / 2; x < w / 2; x += 0.5) T.kasten(0.47, 0.26, 0.34, k % 2 ? F.sand : F.papier, x + 0.25, y + 0.13 + k * 0.27, cz - d / 2 + 0.2); // neue Trockenmauer am Hang
   }
   T.fertig();
 };

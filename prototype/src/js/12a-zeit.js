@@ -18,7 +18,7 @@ const PFLZEIT = {
   u: [1650, 1900, 1620, 1870], j: [1500, 1800, 1800, 1870], q: [1500, 1850, 1500, 1870], l: [1550, HANDEL, 1500, 1600], a: [1550, HANDEL, 1450, 1870], f: [1700, HANDEL, 1600, 1870], e: [1600, 1924, 1300, 800],
   r: [0, 1924, 0, 1870], o: [0, 1900, 0, 1870], p: [HANDEL, HANDEL, 1550, HANDEL], d: [HANDEL, HANDEL, HANDEL, 0], y: [1900, HANDEL, HANDEL, 0], i: [HANDEL, HANDEL, HANDEL, 0], n: [HANDEL, HANDEL, HANDEL, 0],
   g: [HANDEL, HANDEL, HANDEL, 0], 'é': [1550, 1924, 1550, 1650], 'ó': [1650, 1850, 1850, 1870], 'á': [0, 1800, 0, 1870], 'ú': [HANDEL, HANDEL, HANDEL, 0], 'ö': [0, 1900, 0, 0],
-  'ò': [1700, 1950, 0, HANDEL], 'è': [HANDEL, HANDEL, 1500, 1870], 'ì': [HANDEL, HANDEL, 1550, 1605], 'ñ': [1570, 1900, 1550, 1670], 'ù': [HANDEL, HANDEL, HANDEL, HANDEL], 'ź': [1800, 1920, 1800, 1860], 'ĉ': [1800, 1920, 1800, 1879]
+  'ò': [1700, 1950, 0, HANDEL], 'è': [HANDEL, HANDEL, 1500, 1870], 'ì': [HANDEL, HANDEL, 1550, 1605], 'ñ': [1570, 1900, 1550, 1670], 'ù': [HANDEL, HANDEL, HANDEL, HANDEL], 'ź': [1800, 1920, 1800, 1860], 'ĉ': [1800, 1920, 1800, 1879], 'ü': [1910, HANDEL, 1950, 1875]
 };
 const OBSTZEIT = {
   apfel: [0, 1900, 0, 1871], birne: [0, 1900, 0, 0], kirsche: [0, 1900, 0, 1871], zwetschge: [0, 1900, 0, 1871], olive: [HANDEL, HANDEL, 0, 1908], feige: [0, 1924, 0, 1650], zitrone: [1650, 1924, 1000, 1870],
@@ -27,7 +27,7 @@ const OBSTZEIT = {
 const WALDZEIT = { linde: [0, 1900, 0, HANDEL], birke: [0, 0, 0, 0], eiche: [0, HANDEL, 0, 0], walnuss: [0, HANDEL, 0, 1700], kiefer: [0, 1900, 0, 0], ahorn: [1850, HANDEL, 1850, 0], pinie: [1850, HANDEL, 0, HANDEL], zypresse: [1850, HANDEL, 0, HANDEL], steineiche: [1850, HANDEL, 0, HANDEL], goetterbaum: [1780, HANDEL, 1760, 0], gleditschie: [1700, HANDEL, 1720, HANDEL] };
 // Nordamerika meint die Ostküste. Heimisch: Mais, Bohne, Kürbis, Topinambur, Erdbeere; das Übliche aus Europa kam mit den Siedlern ab 1625 (gerundet, geschätzt).
 const NAZEIT = {
-  kult: { heimisch: 'BQulRñ', siedler: 'bMKCZSLUDNJXAHVctsmhjqWréóáEöaòźĉ', è: 1720, ì: 1650, ù: 1950, T: 1800, P: 1720, I: 1800, Y: 1920, e: 1800, o: 1900, f: 1800, G: 1900, handel: 'Fpdyingú' },
+  kult: { heimisch: 'BQulRñ', siedler: 'bMKCZSLUDNJXAHVctsmhjqWréóáEöaòźĉ', è: 1720, ì: 1650, ù: 1950, T: 1800, P: 1720, I: 1800, Y: 1920, e: 1800, o: 1900, f: 1800, G: 1900, ü: 1880, handel: 'Fpdyingú' },
   obst: { apfel: 1625, birne: 1630, kirsche: 1630, zwetschge: 1630, feige: 1900, olive: HANDEL, zitrone: HANDEL, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: HANDEL, pfirsich: 1625, maulbeere: 1625 },
   wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: 1784, gleditschie: 0 },
   nutz: { huhn: 1625, biene: 1640, ente: 1625, schaf: 1625, ziege: 1625, seide: HANDEL, taube: 1625 }

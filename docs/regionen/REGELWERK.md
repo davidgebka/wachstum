@@ -37,7 +37,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 15. **Weltkarte (E8):** Alle geplanten Regionen stehen darauf, benannt in der Landessprache; anklickbar erst, wenn gebaut.
 16. **Jede neue Funktion** bekommt in jeder spielbaren Region einen eigenen, passenden Wert, bevor sie erscheint.
 
-17. **Zweck der Ernte (E35):** Jeder Garten hat ein **Ziel**, ein **Maß** dafür und eine **Grenze**, die man überwinden kann (New York: den Block satt machen, Teller im Jahr, Platz und Gäste am Tisch; Süddeutschland: alte Sorten weitergeben, Gärten im Dorf, Platz und Mischung). Ein Zweck trägt sich in `ZWECK` ein (`28ta-zweck.js`), der übrige Code fragt nur dort. Sachangaben sind belegt, Quellen in `modell.md`. Kein Geld. Fehlt etwas, geht es langsamer, nie geht etwas verloren.
+17. **Zweck der Ernte (E35):** Jeder Garten hat ein **Ziel**, ein **Maß** dafür und eine **Grenze**, die man überwinden kann (New York: den Block satt machen, Teller im Jahr, Platz und Gäste am Tisch; Süddeutschland: alte Sorten weitergeben, Gärten im Ort, Platz und Mischung; Ligurien: verfallene Terrassen retten, Meter Mauer, Steine und Helfer). Ein Zweck trägt sich in `ZWECK` ein (`28ta-zweck.js`), der übrige Code fragt nur dort. Sachangaben sind belegt, Quellen in `modell.md`. Kein Geld. Fehlt etwas, geht es langsamer, nie geht etwas verloren.
 
 **Gärtner-Stufen:** Was einen Ort ausmacht (Schutt, Glashaus, seine Technik), ist dort nie gesperrt (`eigen` in `NEUES`, `12d-stufen.js`). Jedes Paket braucht genug Ziele, die ohne höhere Stufe gehen; `tests/stufen.spec.js` prüft das für jede Region.
 
@@ -96,7 +96,9 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `tisch` | freiwillig | Tisch am Zaun (`28u-tisch.js`): Zweck der Ernte, Stufen nach Tellern im Jahr. Braucht eine Straße und `kueche` |
-| `sorten` | freiwillig | Alte Sorten weitergeben als Zweck der Ernte (`28x-sorten.js`): `liste` mit belegter Herkunft (`her`) und Geschichte (`t`), Quellen in `docs/modell.md`; `d`, `y`, `bl`, `rk` wie in `VAR`; `gaerten` im Dorf, was sie suchen (`mag`) und welche Sorte sie zurückgeben (`gibt`); `stufen` [Gärten, wer die Sorten dann kennt, ein Satz] |
+| `vorrat` | freiwillig | Mit eigenem Vorrat durch den Winter als Zweck der Ernte (`28y-vorrat.js`): `von`, `bis` erster und letzter Wintertag, `stufen` [Tage, bis wohin das reicht, ein Satz], `platz` Ausbau je Art. Braucht `haltbar` mit `mahl` |
+| `mauern` | freiwillig | Verfallene Trockenmauern mit Helfern wieder aufbauen als Zweck der Ernte (`28w-mauern.js`): `stufen` [Meter, was dann wieder steht, ein Satz]. Braucht einen Hang im Norden (`gelaende.mauer.N`) |
+| `sorten` | freiwillig | Alte Sorten weitergeben als Zweck der Ernte (`28x-sorten.js`): `liste` mit belegter Herkunft (`her`) und Geschichte (`t`), Quellen in `docs/modell.md`; `d`, `y`, `bl`, `rk` wie in `VAR`; `gaerten` im Ort, was sie suchen (`mag`) und welche Sorte sie zurückgeben (`gibt`); `stufen` [Gärten, wer die Sorten dann kennt, ein Satz] |
 | `kueche` | freiwillig | Rezepte zum Nachkochen zu Hause, je Kennung aus `recipes` Zutaten und Schritte für vier Personen |
 
 ### Figur
@@ -235,7 +237,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `bloomMsg` | außer Süd | Meldungen zur ersten Blüte |
 | `momente` | ja, eigener Wert | Anlässe im Zeitstreifen (Planen): sechs Augenblicke, an denen man das Jahr hier erkennt, `[Gartentag, Name]`, nach Tagen geordnet, Name höchstens 24 Zeichen |
 | `feste` | freiwillig | Festtage (`88c-feste.js`): Gartentag, Name, ein deutscher Satz, Spruch der Figur; `bild: block` baut an dem Tag Tisch und Wimpel auf der Straße auf (`67t-blockfest.js`) |
-| `haltbar` | freiwillig | Ernte haltbar machen (`28f-haltbar.js`): `ort` offen in der Sonne, unter dem Dach oder im Glashaus (`glas`), `sachen` mit Kultur, Menge, Tagen und Jahreszeit, `art` trocken (Standard), gaer (Steintopf) oder glas (einkochen). Fehlt das Feld, gibt es keine Verarbeitung. In Rezepten heißt Getrocknetes `h:id` |
+| `haltbar` | freiwillig | Ernte haltbar machen (`28f-haltbar.js`): `ort` offen in der Sonne, unter dem Dach oder im Glashaus (`glas`), `sachen` mit Kultur, Menge, Tagen und Jahreszeit, `art` trocken (Standard), gaer (Steintopf), glas (einkochen) oder schnee (eingegraben), `mahl` Wintertage je Portion (`vorrat`). Fehlt das Feld, gibt es keine Verarbeitung. In Rezepten heißt Getrocknetes `h:id` |
 
 ### Tiere
 | Feld | Pflicht | Bedeutung |

@@ -6,7 +6,7 @@
 REGDEF.jp = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Tōhoku', sorten: undefined, gardenName: '東北の畑', loc0: 'komori',
   trees: ['kaki', 'yuzu', 'ume', 'apfel'],
-  crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'U', 'Y', 'W', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm', 'h', 'u', 'j', 'q', 'l'],
+  crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'ü', 'U', 'Y', 'W', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm', 'h', 'u', 'j', 'q', 'l'],
   tanks: ['fass', 'amamizu'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['miete', 'bokashi', 'latten'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
@@ -73,7 +73,7 @@ REGDEF.jp = (S) => ({
     Z: [90, 130], S: [95, 240], P: [110, 150], Q: [138, 170], R: [1, 1], U: [138, 172],
     Y: [138, 172], D: [95, 250], N: [95, 255], J: [110, 210], A: [115, 210], H: [95, 145],
     I: [142, 170], c: [100, 260], m: [105, 260],
-    d: [215, 260], y: [130, 175], i: [125, 175], n: [110, 165], g: [88, 265],
+    d: [215, 260], ü: [195, 235], y: [130, 175], i: [125, 175], n: [110, 165], g: [88, 265],
     h: [95, 125], u: [95, 135], j: [90, 125], q: [90, 130], l: [130, 170]
   },
   // Nachbarschaftskatzen (docs/regionen/tohoku.txt Abschnitt 7.4/7.5)
@@ -254,13 +254,26 @@ REGDEF.jp = (S) => ({
   // Tōhoku-Küche (10 Rezepte, inkl. d Daikon, y Edamame, i Shiso, n Negi, g Komatsuna)
   // Haltbar machen (28f-haltbar.js): Trocknen an Schnüren unter dem Verandadach (docs/regionen/tohoku.txt). Mengen und Tage geschätzt.
   haltbar: { ort: 'dach', n: 'Auf der Veranda trocknen', t: 'An Schnüren unter dem Vordach. Der Regen kommt nicht heran, feuchte Luft bremst.', sachen: [
-    { id: 'umeboshi', n: 'Umeboshi (梅干し)', t: 'Gesalzene Ume, ein paar Tage an der Luft.', k: 'Um', kg: 0.8, tage: 5, von: 165, bis: 240, c: 'altrosa', form: 'kugel', say: '梅干し、すっぱいぞ！' },
+    { id: 'umeboshi', n: 'Umeboshi (梅干し)', t: 'Gesalzene Ume, ein paar Tage an der Luft.', k: 'Um', kg: 0.8, tage: 5, von: 165, bis: 240, c: 'altrosa', form: 'kugel', mahl: 4, say: '梅干し、すっぱいぞ！' },
     { id: 'yukari', n: 'Shiso-Blätter (ゆかり)', t: 'Rote Blätter für Yukari-Streuwürze.', k: 'i', kg: 0.08, tage: 5, von: 170, bis: 280, c: 'indigo', form: 'bund', say: 'しそのいい香り。' },
-    { id: 'hoshigaki', n: 'Hoshigaki (干し柿)', t: 'Geschälte Kaki, bis der Zucker weiß ausblüht. Braucht kühle Luft.', k: 'Ka', kg: 1.5, tage: 28, von: 285, bis: 350, kalt: 1, c: 'terrakotta', form: 'kugel', say: '柿の皮をむいて、軒先へ。' },
-    { id: 'kiriboshi', n: 'Kiriboshi-Daikon (切り干し大根)', t: 'Rettich in Streifen, getrocknet im Winterwind.', k: 'd', kg: 0.8, tage: 9, von: 295, bis: 60, kalt: 1, c: 'papier', form: 'streifen', say: '大根は細く切って、風にまかせる。' }
+    { id: 'hoshigaki', n: 'Hoshigaki (干し柿)', t: 'Geschälte Kaki, bis der Zucker weiß ausblüht. Braucht kühle Luft.', k: 'Ka', kg: 1.5, tage: 28, von: 285, bis: 350, kalt: 1, c: 'terrakotta', form: 'kugel', mahl: 7, say: '柿の皮をむいて、軒先へ。' },
+    { id: 'kiriboshi', n: 'Kiriboshi-Daikon (切り干し大根)', t: 'Rettich in Streifen, getrocknet im Winterwind.', k: 'd', kg: 0.8, tage: 9, von: 295, bis: 60, kalt: 1, c: 'papier', form: 'streifen', mahl: 6, say: '大根は細く切って、風にまかせる。' },
+    { id: 'takuan', n: 'Takuan (たくあん)', t: 'Ganze Rettiche mit Salz und Reiskleie im Fass.', k: 'd', kg: 1.2, tage: 20, von: 280, bis: 365, art: 'gaer', c: 'ocker', form: 'streifen', mahl: 8, say: '大根をぎゅうぎゅう詰めて、重しをのせる。' },
+    { id: 'hakusai', n: 'Hakusai-zuke (白菜漬け)', t: 'Chinakohl in Schichten mit Salz und etwas Chili.', k: 'ü', kg: 1, tage: 10, von: 270, bis: 365, art: 'gaer', c: 'papier', form: 'streifen', mahl: 9, say: '白菜を塩でもんで、樽へ。' },
+    { id: 'kyuri', n: 'Gurken im Salz (きゅうりの塩漬け)', t: 'Sommergurken mit viel Salz, im Winter gewässert.', k: 'U', kg: 0.8, tage: 12, von: 180, bis: 280, art: 'gaer', c: 'oliv', form: 'streifen', mahl: 4, say: 'きゅうりを塩に漬けておこう。' },
+    { id: 'yukidaikon', n: 'Rettich unterm Schnee (雪下大根)', t: 'In Stroh gewickelt und eingegraben. In der Kälte wird er süß.', k: 'd', kg: 1, tage: 14, von: 325, bis: 365, art: 'schnee', c: 'papier', form: 'streifen', mahl: 8, say: '雪の下は、天然の冷蔵庫だ。' },
+    { id: 'yukihakusai', n: 'Chinakohl unterm Schnee (雪下白菜)', t: 'Ganze Köpfe unter Stroh und Schnee.', k: 'ü', kg: 1, tage: 14, von: 325, bis: 365, art: 'schnee', c: 'maigruen', form: 'kugel', mahl: 9, say: '白菜も雪の下で甘くなる。' }
   ] },
+  // Durch den Schneewinter (28y-vorrat.js): Zweck der Ernte. stufen: [Wintertage mit eigenem Essen, bis wohin das reicht, ein Satz]
+  vorrat: {
+    n: 'Durch den Schneewinter', t: 'Vier Monate liegt Schnee, im Beet wächst nichts. Was du trocknest, einlegst und im Schnee lagerst, isst das Haus den Winter über.', von: 335, bis: 90,
+    stufen: [[21, 'bis zur Wintersonnenwende', 'Zu Tōji steht Eigenes auf dem Tisch.'], [65, 'bis Setsubun', 'Die Bohnen fliegen, die Fässer sind noch nicht leer.'], [93, 'bis zum Puppenfest', 'Hinamatsuri mit eigenem Rettich.'], [121, 'bis zur Schneeschmelze', 'Vom ersten bis zum letzten Schnee aus dem eigenen Garten.']],
+    platz: { trocken: ['Zweite Stangenreihe', 'Zwei Schnüre mehr unter dem Vordach.'], gaer: ['Größere Fässer', 'Zwei Fässer mehr an der Wand.'], schnee: ['Größeres Schneelager', 'Zwei Hügel mehr neben der Hütte.'] },
+    say: ['冬ごもりの支度だ。', 'これで冬もこわくない。', '軒先がにぎやかになったな。', '漬物は冬のごちそう。']
+  },
   recipes: [
     ['imoni', 'Imoni (芋煮)', { P: 0.45, n: 0.25, C: 0.2 }],
+    ['hakusai_nabe', 'Chinakohl-Eintopf (白菜鍋)', { ü: 0.8, n: 0.2 }],
     ['yukishita', 'Yukishita-Daikon-Suppe', { d: 0.8, C: 0.25 }],
     ['edamame', 'Salz-Edamame', { y: 0.35 }],
     ['shiso_s', 'Shiso-Sirup (赤紫蘇)', { i: 0.25 }],
@@ -284,12 +297,16 @@ REGDEF.jp = (S) => ({
     i: '紫蘇のいい香り！',
     n: '長ねぎがぐんぐん伸びてる。',
     g: '小松菜が食べごろだね。',
+    ü: '白菜がしっかり巻いてきた。',
     T: 'トマトの花が咲いたよ。',
     Q: 'かぼちゃの黄色い花！',
     R: 'いちごの白い花だ。'
   },
   // Regionale Ziele (behält HATGOAL-IDs korbT, folge, fleiss)
   goals: [
+    ['winter1', 'Erstes Glas', 'Ein Wintertag mit Essen vom eigenen Vorrat'],
+    ['winter60', 'Gut durch den Januar', '60 Wintertage mit eigenem Essen in einem Winter'],
+    ['winter4', 'Bis zur Schneeschmelze', 'Den ganzen Winter vom eigenen Vorrat gegessen'],
     ['plan', 'Erste Beete', 'Ein Beet in Tōhoku neu belegt'],
     ['folge', 'Nachkultur', 'Eine Folgekultur nach der Ernte angehängt'],
     ['ernte1', 'Erntereif', 'Das erste Gemüse ist reif'],
@@ -315,7 +332,7 @@ REGDEF.jp = (S) => ({
     ['Frühling', ['plan', 'ernte1', 'katze', 'baum', 'bienen']],
     ['Sommer', ['korbT', 'tomate', 'tonne', 'rezept1', 'fleiss']],
     ['Herbst', ['folge', 'igel0', 'rezepte', 'obst1', 'kg10']],
-    ['Winter', ['tonne2', 'vogel5', 'vogel12', 'samen', 'jahr2']]
+    ['Winter', ['winter1', 'winter60', 'winter4', 'tonne2', 'vogel5', 'vogel12', 'samen', 'jahr2']]
   ],
   // Zikaden und Frösche im Sommer, ein Windspiel
   amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],
@@ -506,7 +523,7 @@ REGDEF.jp = (S) => ({
   moodLine: { dry: 'お水がほしいみたい。', hungry: 'お腹がすいてるかも。', sick: '元気がなさそう。', aphid: 'アブラムシがいるよ。', cold: '寒そうにしてる。', hurt: 'ナメクジにかじられてる。', pee: 'わんちゃんのにおいがする。', ripe: '食べごろだよ！' },
   listSep: 'と',
   cropNames: {
-    ò: 'コラード', è: 'オクラ', ì: 'さつまいも', ñ: 'ひまわり', ù: 'ロングコリアンダー', ź: '百日草', ĉ: 'コスモス', pfirsich: '桃', maulbeere: '桑の実',
+    ü: '白菜', ò: 'コラード', è: 'オクラ', ì: 'さつまいも', ñ: 'ひまわり', ù: 'ロングコリアンダー', ź: '百日草', ĉ: 'コスモス', pfirsich: '桃', maulbeere: '桑の実',
     é: '唐辛子', ó: 'ルタバガ', á: 'ケール', ú: 'わさび', ö: 'ばら', banane: 'バナナ', T: 'トマト', b: 'バジル', d: '大根', y: '枝豆', i: 'しそ', n: 'ねぎ', g: '小松菜',
     U: 'きゅうり', Y: 'ズッキーニ', W: 'メロン', I: 'ピーマン', Q: 'かぼちゃ', P: 'じゃがいも',
     C: 'にんじん', Z: 'たまねぎ', S: 'レタス', B: 'いんげん', K: 'コールラビ', R: 'いちご',

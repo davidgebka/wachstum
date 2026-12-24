@@ -8,17 +8,17 @@ const rcpTeller = (id) => Math.max(4, Math.round(Object.entries(rcpVon(id)[2]).r
 const mengeTxt = (k, q) => (k.slice(0, 2) === 'n:' || k.slice(0, 2) === 'h:' ? Math.floor(q) + ' ' + nmK(k) : nbKg(q) + ' ' + nmK(k));
 const rcpFehlt = (id) => Object.entries(rcpVon(id)[2]).filter(([k, q]) => vorratVon(k) < q - 0.001).map(([k, q]) => mengeTxt(k, q - (k[1] === ':' ? Math.floor(vorratVon(k)) : vorratVon(k))));
 // Warum geht es gerade nicht? Leer heißt: Es geht. gast: Der erste Teller geht an einen Nachbarn
-const kochNein = (id, gast) => { if (!tischDa()) return 'Zum Kochen braucht es erst einen Tisch.'; if (!st.rcp[id]) return 'Dieses Rezept kennst du noch nicht.'; const f = rcpFehlt(id); return f.length ? 'Es fehlt: ' + listK(f) + '.' : tischFrei() < rcpTeller(id) - (gast ? 1 : 0) ? 'Auf dem Tisch ist kein Platz mehr dafür.' : ''; };
-const tischDazu = (k, n) => { const L = GARD.tisch.L, e = L.find((x) => x[0] === k); if (e) e[1] += n; else L.push([k, n]); };
+const kochNein = (id, gast) => { if (!tafel()) return 'Zum Kochen braucht es erst einen Tisch.'; if (!st.rcp[id]) return 'Dieses Rezept kennst du noch nicht.'; const f = rcpFehlt(id); return f.length ? 'Es fehlt: ' + listK(f) + '.' : tischFrei() < rcpTeller(id) - (gast ? 1 : 0) ? 'Dafür ist gerade kein Platz mehr.' : ''; };
+const tischDazu = (k, n) => { const L = tafel().L, e = L.find((x) => x[0] === k); if (e) e[1] += n; else L.push([k, n]); };
 CMD.kochen = (id, gast) => {
   if (!rcpVon(id) || kochNein(id, gast)) return 0; Object.entries(rcpVon(id)[2]).forEach(([k, q]) => verbrauch(k, q)); const n = rcpTeller(id); tischDazu('r:' + id, n - (gast ? 1 : 0));
   GARD.koch = Object.assign({}, GARD.koch); GARD.koch[id] = (GARD.koch[id] || 0) + 1; goal('topf1'); if (Object.keys(GARD.koch).length >= 8) goal('koch8');
   JOUR.push({ t: 'work', d: today(), y: st.year, txt: 'Gekocht: ' + rcpName(id) + ', ' + n + ' Teller' }); save(); return n;
 };
 // Roh dazustellen: ein Kilo oder was da ist. Kräuter und Gewürze machen allein niemanden satt
-const rohPortion = (k) => { if (!tischDa()) return 0; if (k.slice(0, 2) === 'h:') return Math.min(2, tischFrei()); return Math.min(4, tischFrei(), Math.floor((vorratVon(k) + 0.001) / (k.slice(0, 2) === 'n:' ? 2 : TELLERKG))); };
+const rohPortion = (k) => { if (!tafel()) return 0; if (k.slice(0, 2) === 'h:') return Math.min(2, tischFrei()); return Math.min(4, tischFrei(), Math.floor((vorratVon(k) + 0.001) / (k.slice(0, 2) === 'n:' ? 2 : TELLERKG))); };
 const rohListe = () => Object.keys(yearPick(true)).concat(Object.keys(NWARE).filter((i) => i === 'ei').map((i) => 'n:' + i), Object.keys(st.glas || {}).filter((i) => haltDef(i)).map((i) => 'h:' + i)).filter((k) => essbar(k) && !WUERZE[k] && (k.slice(0, 2) === 'n:' ? vorratVon(k) >= 2 : k.slice(0, 2) === 'h:' ? vorratVon(k) >= 1 : vorratVon(k) >= TELLERKG - 0.001));
-CMD.auftischen = (k) => { const n = tischDa() && rohListe().includes(k) ? rohPortion(k) : 0; if (n < 1) return 0; verbrauch(k, k.slice(0, 2) === 'h:' ? 1 : k.slice(0, 2) === 'n:' ? n * 2 : n * TELLERKG); tischDazu(k, n); save(); return n; };
+CMD.auftischen = (k) => { const n = tafel() && rohListe().includes(k) ? rohPortion(k) : 0; if (n < 1) return 0; verbrauch(k, k.slice(0, 2) === 'h:' ? 1 : k.slice(0, 2) === 'n:' ? n * 2 : n * TELLERKG); tischDazu(k, n); save(); return n; };
 // ---- Bauen ----
 const tischX = () => strX('tor') + (strX('tor') < 0 ? 1.7 : -1.7);
 const tischOrt = () => ({ x: tischX(), z: GARD.lawn.d / 2 - 0.65, look: { x: tischX(), z: strZ() + 0.45 } });
@@ -29,8 +29,8 @@ const tischFertig = (B) => { tischSetz(B.s); toast(B.s > 1 ? 'Jetzt passen ' + T
 const tischBauen = () => { if (!CMD.tisch()) return; const eta = buildEta(GARD.build); toast('Die Bretter liegen bereit.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(tischOrt(), 'kneel', sayV('build_go'), heart); renderPanel(); };
 // ---- Jeder gelebte Tag: Leute essen, reihum von allem; die Teller zählen, und wer satt ist, hilft ----
 const tischTag = (d) => {
-  if (!tischDa()) return; const T = GARD.tisch; if (!T.L.length) return; let n = Math.min(tischLeute(d), tischVoll()); if (n < 1) return; const vor = blockStufe(), gab = n;
-  for (let i = 0; n > 0 && T.L.length; i++) { const e = T.L[(i + d) % T.L.length]; e[1]--; n--; if (e[1] < 1) T.L = T.L.filter((x) => x !== e); }
+  if (!tischDa()) return; const T = GARD.tisch; if (!T.L.length) return; const n = Math.min(tischLeute(d), tischVoll()); if (n < 1) return; const vor = blockStufe(), gab = n;
+  T.L = tafelIss(T.L, n, d);
   T.j[st.year] = tellerJahr() + gab; T.r += gab; if (T.r >= HANDTELLER) { T.r -= HANDTELLER; if (T.h < HANDMAX) { T.h++; if (st.speed < 1 && !st.watch) toast('Am Tisch fragt jemand, ob du Hilfe brauchst.', () => tischDialog(), 'Ansehen', 8000); } }
   const S = REG.tisch.stufen; if (tellerJahr() >= S[1][0]) goal('satt2'); if (tellerJahr() >= S[S.length - 1][0]) goal('satt4');
   const s = blockStufe(); if (s > vor) { const E = S[s - 1]; JOUR.push({ t: 'note', y: st.year, d, txt: 'Der Garten versorgt jetzt ' + E[1] + '. ' + E[2] }); toast('Dein Garten versorgt jetzt ' + E[1] + '.', () => tischDialog(), 'Ansehen', 9000); }
@@ -52,9 +52,13 @@ const nbFehlt = (w) => (istKoch(w.k) ? kochNein(w.k.slice(2), true) : 'Im Korb: 
 // ---- Aufgabe und Zuschauen ----
 const kochbar = () => RCP.filter(([id]) => st.rcp[id] && !kochNein(id)).map(([id]) => id);
 const tischTasks = (d) => { if (!tischDa() || tischVoll() >= tischLeute(d) || !(kochbar().length || rohListe().length)) return []; return [{ key: 'decken|' + st.year + '|' + d, b: -1, act: 'decken', icon: 'bloom', btn: 'Decken', w: 1.4, sig: 'decken', line: tischVoll() ? 'Der Tisch am Zaun wird leer: wieder decken' : 'Den Tisch am Zaun decken' }]; };
-const tischSelbst = () => { // beim Zuschauen: erst kochen, was am seltensten dran war, sonst das, wovon am meisten da ist
-  const n0 = tischVoll(); for (let i = 0; i < 3 && tischVoll() < 2 * tischLeute(today()); i++) { const id = kochbar().sort((a, b) => ((GARD.koch || {})[a] || 0) - ((GARD.koch || {})[b] || 0))[0], k = rohListe().sort((a, b) => vorratVon(b) - vorratVon(a))[0]; if (!(id ? CMD.kochen(id) : k && CMD.auftischen(k))) break; }
-  const G = TISCHG[GARD.tisch.s + 1]; if (GARD.tisch.h > (G ? G.h : 0)) CMD.hand(HAND.karren[2]() ? 'karren' : HAND.beete[2]() ? 'beete' : 'mat'); if (tischVoll() > n0) tischGeste(); };
+// beim Zuschauen: erst kochen, was am seltensten dran war, sonst das, wovon am meisten da ist
+const tafelFuell = (ziel) => {
+  const n0 = tischVoll(); for (let i = 0; i < 3 && tischVoll() < ziel; i++) { const id = kochbar().sort((a, b) => ((GARD.koch || {})[a] || 0) - ((GARD.koch || {})[b] || 0))[0], k = rohListe().sort((a, b) => vorratVon(b) - vorratVon(a))[0]; if (!(id ? CMD.kochen(id) : k && CMD.auftischen(k))) break; }
+  return tischVoll() > n0;
+};
+const tischSelbst = () => {
+  const neu = tafelFuell(2 * tischLeute(today())), G = TISCHG[GARD.tisch.s + 1]; if (GARD.tisch.h > (G ? G.h : 0)) CMD.hand(HAND.karren[2]() ? 'karren' : HAND.beete[2]() ? 'beete' : 'mat'); if (neu) tischGeste(); };
 const tischGeste = () => { if (isCozy()) figDo(tischOrt(), 'basket', wahl(REG.tisch.decken), heart); };
 const tischTun = () => { if (selbst) tischSelbst(); else tischDialog(); };
 // ---- Fenster ----
@@ -64,19 +68,27 @@ const tischZeile = () => { if (!tischDa()) return ''; const T = TISCHT(); return
 const tischNm = (k) => (istKoch(k) ? rcpName(k.slice(2)) : nmK(k)), tellerTxt = (n) => n + ' Teller';
 const zeileB = (n, t, attr, knopf, zu) => '<div class="act"><p><b>' + esc(n) + '</b><br>' + esc(t) + '</p><button class="btn" ' + attr + (zu ? ' disabled' : '') + '>' + knopf + '</button></div>';
 const tischBauK = () => { const s = tischDa() ? GARD.tisch.s + 1 : 1, G = TISCHG[s]; if (!G) return ''; const B = GARD.build && GARD.build.k === 'tisch', nein = B ? buildLine(GARD.build) : tischBauNein(s); return '<h3>' + (s > 1 ? 'Größerer Tisch' : 'Bauen') + '</h3>' + zeileB(G.n, 'Platz für ' + G.voll + ' Teller. Kostet ' + (G.mat.z ? matTxt(G.mat) : G.mat.b + ' Bretter') + (G.h ? ' und ' + (G.h === 1 ? 'eine helfende Hand' : G.h + ' helfende Hände') : '') + '. ' + (nein || 'Vorrat: ' + matTxt(matVon()) + '.'), 'data-tb="1"', 'Bauen', !!nein); };
+// Was steht, was sich kochen und was sich frisch dazulegen lässt: gleich am Tisch am Zaun und im Vesperkorb
+const tafelTeil = (kopf, wer) => {
+  const L = tafel().L, an = RCP.filter(([id]) => st.rcp[id]), kann = an.filter(([id]) => !kochNein(id)), nicht = an.filter(([id]) => rcpFehlt(id).length), eng = an.length - kann.length - nicht.length, roh = rohListe().sort((a, b) => vorratVon(b) - vorratVon(a));
+  return '<h3>' + kopf + ': ' + tischVoll() + ' von ' + tafelGross() + ' Tellern</h3>' + (L.length ? '<div class="best">' + L.map(([k, n]) => '<div><b>' + n + '</b><small>' + esc(tischNm(k)) + '</small></div>').join('') + '</div>' : '')
+    + '<h3>Kochen</h3>' + (an.length ? kann.map(([id, nm, z]) => zeileB(nm, Object.entries(z).map(([k, q]) => mengeTxt(k, q)).join(', ') + '. Ergibt ' + tellerTxt(rcpTeller(id)) + '.', 'data-tk="' + id + '"', 'Kochen')).join('') + (eng ? '<div class="note">' + (eng === 1 ? 'Für ein weiteres Gericht' : 'Für ' + eng + ' weitere Gerichte') + ' hast du alles da, aber es ist gerade zu voll.</div>' : '') + (nicht.length ? '<details class="tischD"' + (kann.length ? '' : ' open') + '><summary>Dafür fehlt noch etwas (' + nicht.length + ')</summary>' + nicht.map(([id, nm]) => '<div class="act"><p><b>' + esc(nm) + '</b><br>' + esc(kochNein(id)) + '</p></div>').join('') + '</details>' : '') : '<div class="note">Rezepte kommen mit deiner Ernte. Gekocht reicht sie doppelt so weit.</div>')
+    + '<h3>Frisch dazustellen</h3>' + (roh.length ? roh.map((k) => { const n = rohPortion(k); return zeileB(nmK(k), 'Im Korb: ' + mengeTxt(k, vorratVon(k)).replace(' ' + nmK(k), '') + '. ' + (n ? 'Gibt ' + tellerTxt(n) + '.' : wer + ' ist voll.'), 'data-tr="' + esc(k) + '"', 'Dazu', !n); }).join('') : '<div class="note">Im Korb liegt gerade nichts, was satt macht.</div>');
+};
+const tafelKnoepfe = (el, nach) => {
+  el.querySelectorAll('[data-tk]').forEach((b) => { b.onclick = () => { const n = CMD.kochen(b.dataset.tk); nach(n, rcpName(b.dataset.tk) + ': ' + tellerTxt(n) + ' sind fertig.'); }; });
+  el.querySelectorAll('[data-tr]').forEach((b) => { b.onclick = () => nach(CMD.auftischen(b.dataset.tr)); });
+};
 const tischDialog = () => {
-  if (!tischAn()) return; const da = tischDa(), T = da && TISCHT(), d = Math.floor(st.day), an = da ? RCP.filter(([id]) => st.rcp[id]) : [], kann = da ? an.filter(([id]) => !kochNein(id)) : [], nicht = an.filter(([id]) => rcpFehlt(id).length), eng = an.length - kann.length - nicht.length, roh = da ? rohListe().sort((a, b) => vorratVon(b) - vorratVon(a)) : [], sc = dlg.open && $('#dlgIn').querySelector('[data-tischd]') ? dlg.scrollTop + $('#dlgIn').scrollTop : 0;
+  if (!tischAn()) return; const da = tischDa(), T = da && TISCHT(), d = Math.floor(st.day), sc = dlg.open && $('#dlgIn').querySelector('[data-tischd]') ? dlg.scrollTop + $('#dlgIn').scrollTop : 0;
   modal('<div class="kicker" data-tischd="1">Am Zaun</div><h2 id="dlgT">' + esc(REG.tisch.n) + '</h2><div class="note">' + esc(REG.tisch.t) + '</div>'
     + (!da ? tischBauK() : '<div class="stufZ steht"><span><b>' + esc(T.kopf) + '</b><small>' + esc(T.rest) + '</small></span><i class="stufB"><i style="width:' + Math.round(T.p * 100) + '%"></i></i></div>'
-      + '<h3>Auf dem Tisch: ' + tischVoll() + ' von ' + tischG().voll + ' Tellern</h3>' + (GARD.tisch.L.length ? '<div class="best">' + GARD.tisch.L.map(([k, n]) => '<div><b>' + n + '</b><small>' + esc(tischNm(k)) + '</small></div>').join('') + '</div>' : '')
       + '<div class="note">Heute kommen etwa ' + tischLeute(d) + ' Leute. Mehr werden es mit jedem verschiedenen Gericht und jedem beschenkten Nachbarn.</div>'
-      + '<h3>Kochen</h3>' + (an.length ? kann.map(([id, nm, z]) => zeileB(nm, Object.entries(z).map(([k, q]) => mengeTxt(k, q)).join(', ') + '. Ergibt ' + tellerTxt(rcpTeller(id)) + '.', 'data-tk="' + id + '"', 'Kochen')).join('') + (eng ? '<div class="note">' + (eng === 1 ? 'Für ein weiteres Gericht' : 'Für ' + eng + ' weitere Gerichte') + ' hast du alles da, aber der Tisch ist gerade zu voll.</div>' : '') + (nicht.length ? '<details class="tischD"' + (kann.length ? '' : ' open') + '><summary>Dafür fehlt noch etwas (' + nicht.length + ')</summary>' + nicht.map(([id, nm]) => '<div class="act"><p><b>' + esc(nm) + '</b><br>' + esc(kochNein(id)) + '</p></div>').join('') + '</details>' : '') : '<div class="note">Rezepte kommen mit deiner Ernte. Gekocht reicht sie doppelt so weit.</div>')
-      + '<h3>Frisch dazustellen</h3>' + (roh.length ? roh.map((k) => { const n = rohPortion(k); return zeileB(nmK(k), 'Im Korb: ' + mengeTxt(k, vorratVon(k)).replace(' ' + nmK(k), '') + '. ' + (n ? 'Gibt ' + tellerTxt(n) + '.' : 'Der Tisch ist voll.'), 'data-tr="' + esc(k) + '"', 'Dazu', !n); }).join('') : '<div class="note">Im Korb liegt gerade nichts, was satt macht.</div>')
+      + tafelTeil('Auf dem Tisch', 'Der Tisch')
       + '<h3>Helfende Hände: ' + GARD.tisch.h + '</h3><div class="note">Wer satt ist, packt mit an. Noch ' + (HANDTELLER - GARD.tisch.r) + ' Teller bis zur nächsten Hand.</div>' + (GARD.tisch.h ? Object.entries(HAND).filter(([, H]) => H[2]()).map(([k, H]) => zeileB(H[0], H[1], 'data-th="' + k + '"', 'Bitten')).join('') : '')
       + tischBauK()) + '<div class="btnrow"><button class="btn ghost" data-act="coll" data-swap>Vorratskorb und Rezepte</button></div>',
   (el) => { const nach = (r, txt) => { if (!r) return; tischGeste(); tischDialog(); if (txt) toast(txt); renderPanel(); };
-    el.querySelectorAll('[data-tk]').forEach((b) => { b.onclick = () => { const n = CMD.kochen(b.dataset.tk); nach(n, rcpName(b.dataset.tk) + ': ' + tellerTxt(n) + ' stehen auf dem Tisch.'); }; });
-    el.querySelectorAll('[data-tr]').forEach((b) => { b.onclick = () => nach(CMD.auftischen(b.dataset.tr)); });
+    tafelKnoepfe(el, nach);
     el.querySelectorAll('[data-th]').forEach((b) => { b.onclick = () => { const r = CMD.hand(b.dataset.th); nach(r, r); }; });
     const tb = el.querySelector('[data-tb]'); if (tb) tb.onclick = () => { zuDlg(); tischBauen(); }; });
   if (sc) { dlg.scrollTop = sc; $('#dlgIn').scrollTop = sc; }

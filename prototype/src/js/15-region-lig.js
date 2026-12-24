@@ -63,7 +63,7 @@ REGDEF.lig = (S) => ({
     h: 'Mag keine heißen Sommer und braucht Winterkälte', j: 'Braucht kalte Winter, damit sie blüht',
     d: [225, 290], y: [105, 170], i: [100, 180], n: [60, 165], g: [50, 300],
     é: [95, 165], ó: [190, 240], á: [180, 250], ú: 'Die Sommer sind zu heiß und trocken', ö: [1, 1], banane: 'Trägt hier nur unter Glas',
-    ò: [200, 270], è: [115, 180], ì: [120, 170], ñ: [80, 180], ù: [115, 170], ź: [100, 185], ĉ: [90, 185], pfirsich: 1, maulbeere: 1,
+    ü: [215, 250], ò: [200, 270], è: [115, 180], ì: [120, 170], ñ: [80, 180], ù: [115, 170], ź: [100, 185], ĉ: [90, 185], pfirsich: 1, maulbeere: 1,
     zwetschge: 1, kaki: 1, yuzu: 1, ume: 1, apfel: 1, kirsche: 1
   },
   win: { W: [110, 170],
@@ -299,7 +299,18 @@ REGDEF.lig = (S) => ({
     o: 'L\'origano profuma tutta la fascia.'
   },
   // Regionale Ziele (ersetzt Süddeutschland-Ziele; behält HATGOAL-IDs korbT, folge, fleiss)
+  // Die Mauern am Hang (28w-mauern.js): Zweck der Ernte. stufen: [Meter, was dann wieder steht, ein Satz]
+  mauern: {
+    n: 'Die Mauern am Hang', t: 'Über deinem Garten liegen vier alte Terrassen. Ihre Leute sind weggezogen, die Mauern sind eingefallen. Samstags kommen Nachbarn und bauen mit, wenn es eine gute Vesper gibt.',
+    stufen: [[15, 'deine dritte Terrasse', 'Die Mauer über dem Garten hält wieder. Jetzt fehlt dort nur noch Erde.'], [50, 'die Oliventerrasse', 'Die alten Oliven tragen wieder. Mit eigenem Öl kommen zwei Helfer mehr.'], [100, 'die Weinterrasse', 'Zur Vesper gibt es jetzt eigenen Wein, und wieder kommen zwei mehr.'], [160, 'die Zitronenterrasse', 'Der ganze Hang ist gerettet, Mauer für Mauer.']],
+    say: ['Sasso su sasso, senza cemento.', 'Questa pietra va giusto qui.', 'Il muro respira, l’acqua passa.', 'Piano piano, il muro torna su.'],
+    richten: ['La merenda è pronta!', 'Chi lavora, mangia bene.', 'Sabato siamo in tanti!']
+  },
   goals: [
+    ['mauer1', 'Stein auf Stein', 'Mit Helfern den ersten Meter Mauer gebaut'],
+    ['terr1', 'Gerettete Terrasse', '15 m Trockenmauer stehen wieder'],
+    ['helfer8', 'Alle packen an', 'Acht Helfer an einem Samstag'],
+    ['terr4', 'Der ganze Hang', '160 m Trockenmauer stehen wieder'],
     ['plan', 'Erste Terrassenpläne', 'Ein Beet auf der fascia neu belegt'],
     ['folge', 'Nachkultur', 'Eine Folgekultur nach der Ernte angehängt'],
     ['ernte1', 'Erntereif', 'Das erste Gemüse vom Orto ist reif'],
@@ -322,10 +333,10 @@ REGDEF.lig = (S) => ({
     ['jahr2', 'Zweites Jahr', 'Ein ganzes Mittelmeerjahr abgeschlossen']
   ],
   chapters: [
-    ['Frühling', ['plan', 'ernte1', 'katze', 'baum', 'bienen']],
-    ['Sommer', ['korbT', 'tomate', 'tonne', 'rezept1', 'fleiss']],
-    ['Herbst', ['folge', 'igel0', 'rezepte', 'obst1', 'kg10']],
-    ['Winter', ['tonne2', 'vogel5', 'vogel12', 'samen', 'jahr2']]
+    ['Frühling', ['plan', 'ernte1', 'mauer1', 'katze', 'baum', 'bienen']],
+    ['Sommer', ['terr1', 'korbT', 'tomate', 'tonne', 'rezept1', 'fleiss']],
+    ['Herbst', ['folge', 'igel0', 'rezepte', 'obst1', 'kg10', 'helfer8']],
+    ['Winter', ['tonne2', 'vogel5', 'vogel12', 'samen', 'jahr2', 'terr4']]
   ],
   // Möwen vom Meer, im Sommer Zikaden, Kirchenglocken
   amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }],
@@ -521,7 +532,7 @@ REGDEF.lig = (S) => ({
   moodLine: { dry: 'ha sete.', hungry: 'ha fame.', sick: 'sembra malata.', aphid: 'ha gli afidi.', cold: 'ha freddo.', hurt: 'rosicchiata dalle lumache.', pee: 'sa di cane.', ripe: 'è matura!' },
   listSep: ' e ',
   cropNames: {
-    ò: 'cavolo collard', è: 'gombo', ì: 'patate dolci', ñ: 'girasoli', ù: 'coriandolo lungo', ź: 'zinnie', ĉ: 'cosmee', pfirsich: 'pesche', maulbeere: 'more di gelso',
+    ü: 'cavolo cinese', ò: 'cavolo collard', è: 'gombo', ì: 'patate dolci', ñ: 'girasoli', ù: 'coriandolo lungo', ź: 'zinnie', ĉ: 'cosmee', pfirsich: 'pesche', maulbeere: 'more di gelso',
     T: 'pomodori', b: 'basilico', a: 'carciofi', f: 'finocchi', e: 'melanzane', r: 'rosmarino',
     o: 'origano', p: 'fico d\'India', Y: 'zucchine', W: 'meloni', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',
     A: 'bietole', S: 'insalata', E: 'indivia', C: 'carote', Z: 'cipolle', L: 'porri',

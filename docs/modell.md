@@ -115,11 +115,11 @@ Alle Zahlen sind Spielwerte. 250 g rohe Ernte sind ein Teller, gekocht reicht di
 
 ### Alte Sorten weitergeben (`28x-sorten.js`)
 
-Zweck der Ernte in Süddeutschland. Maß: Gärten im Dorf (12), in denen eigene Sorten wachsen. Grenze: Platz, Mischung und die eigene Ernte.
+Zweck der Ernte in Süddeutschland. Maß: Gärten im Ort (12), in denen eigene Sorten wachsen. Grenze: Platz, Mischung und die eigene Ernte.
 
 - **Belegt:** Herkunft und Geschichte jeder Sorte (Tabelle). Zwiebel, Mangold und Kohlrabi blühen erst im zweiten Jahr. Bohne, Erbse, Salat und Tomate bestäuben sich meist selbst, rund 3 m Abstand reichen; Zwiebel, Mangold, Kohlrabi und Radieschen sind Fremdbestäuber, dort trägt am besten nur eine Sorte im Jahr Samen. In echt braucht es mehrere hundert Meter zu fremden Beständen, das rechnet das Spiel nicht.
 - **Spielwerte (geschätzt):** Wer Samen stehen lässt, verliert dort 40 % der weiteren Ernte (`SAMTEIL`). Tage bis zur Samenreife (`SAMREIF`), ein bis drei Tütchen je Feld, bei Mischung die Hälfte. Reifezeit, Ertrag und Anfälligkeit je Sorte (`d`, `y`, `bl`) sind aus den Beschreibungen abgeleitet, nicht gemessen.
-- **Vereinfacht:** Das Winterhäuptchen sät man eigentlich im September und erntet im April; im Spiel wächst es wie anderer Salat ab dem Frühjahr. Die Schwabenbohne ist eine Feuerbohne, zählt aber als Bohne. Das Dorf und seine Gärten sind erfunden.
+- **Vereinfacht:** Das Winterhäuptchen sät man eigentlich im September und erntet im April; im Spiel wächst es wie anderer Salat ab dem Frühjahr. Die Schwabenbohne ist eine Feuerbohne, zählt aber als Bohne. Die zwölf Gärten sind erfunden.
 
 | Sorte | Woher | Quelle |
 |---|---|---|
@@ -130,6 +130,14 @@ Zweck der Ernte in Süddeutschland. Maß: Gärten im Dorf (12), in denen eigene 
 | Altöttinger Großkopfada, Krimberger Erbse, Würzburger Riesen | bayerische Lokalsorten, wenig überliefert | genbaenkle.de |
 
 Samenbau: alte-gemuesesorten-erhalten.de.
+
+### Die Mauern am Hang (`28w-mauern.js`)
+
+Zweck der Ernte in Ligurien. Maß: Meter Trockenmauer, die wieder stehen. Grenze: Steine und Helfer.
+
+- **Belegt:** Zwölf Freiwillige bauen 4 bis 6 m Trockenmauer am Tag, Anfänger allein 0,5 bis 1 m (conservationhandbooks.com, lowimpact.org), daher 0,4 m je Helfer. Rund eine Tonne Stein je Meter. Angaben für freistehende Mauern, für Stützmauern am Hang fand sich keine eigene Zahl. In den Cinque Terre halbierte sich die Einwohnerzahl seit 1921, viele Terrassen verfielen; Freiwillige und der Park bauen sie wieder auf (parconazionale5terre.it, atlasobscura.com). Nur aus Suchergebnissen, nicht am Volltext geprüft.
+- **Spielwerte (geschätzt):** ein Teller Vesper je Helfer, wie viele kommen (`mauerLeute`), zwei Tonnen je Steinfuhre, alle drei Tage. Über 3 mm Regen wird verschoben.
+- **Vereinfacht:** 15 m Mauer sind die eigene dritte Terrasse. Das kürzt die Baustelle „Grundstück erweitern“ bis auf die Erde ab.
 
 ### Glashaus (`29t-treibhaus.js`)
 Gilt nur für Regionen mit `gelaende.innen` und `treibhaus`, bisher Island.
@@ -250,6 +258,10 @@ Anteil der Gärten mit der Art in einer Zählstunde. Ein Monat im Garten sieht m
 | Türkentaube | 19 % | 22 % | | | |
 
 Im Winter (NABU, Stunde der Wintervögel, Ergebnistabelle mit 102 440 Gärten, Jahr dort nicht genannt): Eichelhäher 19,6 %, Modell 25 %; Türkentaube 13,4 %, Modell 16 %.
+
+### Biberach (Startort Süddeutschland, seit `v0.75`, vorher Buchbach)
+
+Mittel 1991–2020 des Deutschen Wetterdienstes (opendata.dwd.de): Warthausen-Birkenhard (599 m, 3 km entfernt) 8,5 °C und 858 mm, Biberach-Bergerhausen (604 m) 888 mm, Laupheim (539 m) 8,9 °C; Ulm-Mähringen als Bezug 8,6 °C und 792 mm. Für die Stadt auf etwa 530 m folgen `r` 1,1 und `t` 0,1, fast wie vorher in Buchbach (1,08 und 0,1). Solarwerte: Mittel aus Ulm, München und Zürich, weil PVGIS nicht erreichbar war (geschätzt).
 
 ### Solarstrom (PVGIS 5.3)
 

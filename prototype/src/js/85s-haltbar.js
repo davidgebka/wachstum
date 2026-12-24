@@ -1,9 +1,10 @@
 // ---------- Haltbar machen: Vorrat für den Winter (28f-haltbar.js) ----------
 const HALTTXT = {
-  trocken: { knopf: 'Trocknen', auf: () => 'zum Trocknen ' + (REG.haltbar.ort === 'sonne' ? 'in die Sonne gelegt' : REG.haltbar.ort === 'glas' ? 'über das Heizrohr gehängt' : 'aufgehängt'), jetzt: 'trocknet jetzt.', fertig: 'Fertig getrocknet: ', dauer: (n) => 'etwa ' + n + ' gute Tage', stand: ['noch frisch', 'schrumpelt schon', 'fast fertig'] },
-  gaer: { knopf: 'Ansetzen', auf: () => 'im Steintopf angesetzt', jetzt: 'gärt jetzt im Steintopf.', fertig: 'Fertig vergoren: ', dauer: (n) => 'etwa ' + n + ' Tage', stand: ['blubbert kräftig', 'gärt ruhig weiter', 'fast fertig'] },
-  glas: { knopf: 'Einkochen', auf: () => 'eingekocht', jetzt: 'kühlt jetzt ab.', fertig: 'Eingekocht: ', dauer: () => 'bis morgen abgekühlt', stand: ['kühlt ab', 'kühlt ab', 'kühlt ab'] },
-  erde: { knopf: 'Eingraben', auf: () => 'in die heiße Erde gestellt', jetzt: 'backt jetzt einen Tag lang in der heißen Erde.', fertig: 'Aus der heißen Erde: ', dauer: () => 'backt einen Tag', stand: ['backt langsam', 'backt langsam', 'fast fertig'] }
+  schnee: { knopf: 'Eingraben', tun: 'unter den Schnee legen', auf: () => 'unter Stroh und Schnee eingegraben', jetzt: 'liegt jetzt unter dem Schnee.', fertig: 'Süß geworden unter dem Schnee: ', dauer: (n) => 'etwa ' + n + ' kalte Tage', stand: ['liegt frisch im Stroh', 'wird langsam süßer', 'fast fertig'] },
+  trocken: { tun: 'zum Trocknen aufhängen', knopf: 'Trocknen', auf: () => 'zum Trocknen ' + (REG.haltbar.ort === 'sonne' ? 'in die Sonne gelegt' : REG.haltbar.ort === 'glas' ? 'über das Heizrohr gehängt' : 'aufgehängt'), jetzt: 'trocknet jetzt.', fertig: 'Fertig getrocknet: ', dauer: (n) => 'etwa ' + n + ' gute Tage', stand: ['noch frisch', 'schrumpelt schon', 'fast fertig'] },
+  gaer: { tun: 'im Fass ansetzen', knopf: 'Ansetzen', auf: () => 'im Steintopf angesetzt', jetzt: 'gärt jetzt im Steintopf.', fertig: 'Fertig vergoren: ', dauer: (n) => 'etwa ' + n + ' Tage', stand: ['blubbert kräftig', 'gärt ruhig weiter', 'fast fertig'] },
+  glas: { tun: 'einkochen', knopf: 'Einkochen', auf: () => 'eingekocht', jetzt: 'kühlt jetzt ab.', fertig: 'Eingekocht: ', dauer: () => 'bis morgen abgekühlt', stand: ['kühlt ab', 'kühlt ab', 'kühlt ab'] },
+  erde: { tun: 'eingraben', knopf: 'Eingraben', auf: () => 'in die heiße Erde gestellt', jetzt: 'backt jetzt einen Tag lang in der heißen Erde.', fertig: 'Aus der heißen Erde: ', dauer: () => 'backt einen Tag', stand: ['backt langsam', 'backt langsam', 'fast fertig'] }
 };
 const haltT = (s) => HALTTXT[haltArt(s)];
 const haltDa = (k) => { const v = st.verbr && st.verbr.y === st.year ? st.verbr.k[k] || 0 : 0; return Math.max(0, (yearPick(true)[k] || 0) - v); };
@@ -32,12 +33,12 @@ const haltStand = (e) => { const s = haltDef(e.id), f = Math.max(0, Math.min(1, 
 const haltDialog = () => {
   if (!REG.haltbar) return;
   const H = REG.haltbar, d = Math.floor(st.day), an = st.darre || [];
-  modal('<div class="kicker">Vorrat</div><h2 id="dlgT">' + esc(H.n) + '</h2><div class="note">' + esc(H.t) + '</div>'
+  modal('<div class="kicker">Vorrat</div><h2 id="dlgT">' + esc(H.n) + '</h2>' + (vorratAn() ? vorratKopf() : '') + '<div class="note">' + esc(H.t) + '</div>'
     + an.map((e) => { const s = haltDef(e.id); return '<div class="act"><p><b>' + esc(s.n) + '</b><br>' + haltStand(e) + (e.s ? ', seit ' + e.s + (e.s === 1 ? ' Tag' : ' Tagen') : ', seit heute') + '. ' + haltT(s).dauer(s.tage).replace(/^./, (c) => c.toUpperCase()) + '.' + '</p></div>'; }).join('')
-    + '<div class="dekoGrid">' + H.sachen.map((s) => { const w = haltWarum(s, d), n = st.glas[s.id] || 0; return '<div class="dekoCard artCard' + '"><div><b>' + esc(s.n) + '</b><small>' + esc(s.t) + ' ' + (s.k ? kg(s.kg) + ' kg ' + nmK(s.k) + ', ' + haltT(s).dauer(s.tage) : haltT(s).dauer(s.tage).replace(/^./, (c) => c.toUpperCase())) + '.' + (n ? ' Im Vorrat: ' + n + (n > 1 ? ' Portionen.' : ' Portion.') : '')+ '</small>' + (w ? '<div class="haltW">' + esc(w) + '</div>' : '') + '</div><button class="btn" data-halt="' + s.id + '"' + (w ? ' aria-disabled="true"' : '') + '>' + haltT(s).knopf + '</button></div>'; }).join('') + '</div>',
-    (el) => el.querySelectorAll('[data-halt]').forEach((q) => { q.onclick = () => { const s = haltDef(q.dataset.halt), w = haltWarum(s, today());
+    + '<div class="dekoGrid">' + H.sachen.map((s) => { const w = haltWarum(s, d), n = st.glas[s.id] || 0; return '<div class="dekoCard artCard' + '"><div><b>' + esc(s.n) + '</b><small>' + esc(s.t) + ' ' + (s.k ? kg(s.kg) + ' kg ' + nmK(s.k) + ', ' + haltT(s).dauer(s.tage) : haltT(s).dauer(s.tage).replace(/^./, (c) => c.toUpperCase())) + (s.mahl && vorratAn() ? ', reicht ' + s.mahl + ' Wintertage' : '') + '.' + (n ? ' Im Vorrat: ' + n + (n > 1 ? ' Portionen.' : ' Portion.') : '')+ '</small>' + (w ? '<div class="haltW">' + esc(w) + '</div>' : '') + '</div><button class="btn" data-halt="' + s.id + '"' + (w ? ' aria-disabled="true"' : '') + '>' + haltT(s).knopf + '</button></div>'; }).join('') + '</div>' + (vorratAn() ? platzTeil() : ''),
+    (el) => { if (vorratAn()) platzKnoepfe(el); el.querySelectorAll('[data-halt]').forEach((q) => { q.onclick = () => { const s = haltDef(q.dataset.halt), w = haltWarum(s, today());
       if (w) { const z = q.closest('.dekoCard').querySelector('.haltW'); z.classList.remove('hin'); void z.offsetWidth; z.classList.add('hin'); z.setAttribute('role', 'status'); return; } // Grund aufleuchten lassen
-      if (!CMD.trocknen(s.id)) return; haltDialog(); figDo(s.art === 'erde' && brotOrt() ? { x: brotOrt().x, z: brotOrt().z + 0.5 } : shedVorn(), s.art === 'erde' ? 'kneel' : 'basket', s.say, heart); toast(s.n + ': ' + haltT(s).jetzt); renderPanel(); }; }));
+      if (!CMD.trocknen(s.id)) return; haltDialog(); figDo(s.art === 'erde' && brotOrt() ? { x: brotOrt().x, z: brotOrt().z + 0.5 } : shedVorn(), s.art === 'erde' ? 'kneel' : 'basket', s.say, heart); toast(s.n + ': ' + haltT(s).jetzt); renderPanel(); }; }); });
 };
 const haltActs = () => (REG.haltbar ? [['trocknen', REG.haltbar.n, true]] : []);
 OBJRUN.trocknen = ACT.trocknen = () => haltDialog();
@@ -54,8 +55,10 @@ const haltTickBild = () => {
   const nr = {}; D.forEach((e) => {
     const A = haltArt(haltDef(e.id)), n = nr[A] = (nr[A] || 0) + 1, i0 = n - 1;
     if (A === 'erde') return; // liegt unter dem Deckel im Hof (85t3-treibhaus-bild.js)
+    if (A === 'schnee') { // Hügel aus Schnee und Stroh neben der Hütte, ein Bambusstab zeigt die Stelle
+      const x = -S.w / 2 - 0.55 - Math.floor(i0 / 3) * 0.75, z = S.d / 2 - 0.3 - (i0 % 3) * 0.7, h = new THREE.IcosahedronGeometry(0.36, 1); h.scale(1, 0.62, 0.9); T.geo(h, STYLE.topf.schnee, x, 0.05, z); T.rund(0.3, 0.4, 0.09, 10, STYLE.topf.stroh, x, 0.05, z); T.stab([x + 0.1, 0, z], [x + 0.14, 0.72, z], 0.014, STYLE.topf.oliv); return; }
     if (A === 'gaer') { // Steintopf mit Deckel und Stein darauf, neben der Tür an der Wand
-      const x = -S.w * 0.34 + i0 * 0.42, z = S.d / 2 + 0.24, k = STYLE.topf.schiefer, b = STYLE.topf.schieferblau; T.rund(0.15, 0.13, 0.32, 12, k, x, 0.16, z); T.rund(0.153, 0.151, 0.03, 12, b, x, 0.24, z); T.rund(0.165, 0.165, 0.035, 12, STYLE.topf.holz, x, 0.335, z); T.geo(new THREE.DodecahedronGeometry(0.06, 0), k, x, 0.39, z); return; }
+      const x = -S.w * 0.34 + (i0 % 2) * 0.42, z = S.d / 2 + 0.24 + Math.floor(i0 / 2) * 0.38, k = STYLE.topf.schiefer, b = STYLE.topf.schieferblau; T.rund(0.15, 0.13, 0.32, 12, k, x, 0.16, z); T.rund(0.153, 0.151, 0.03, 12, b, x, 0.24, z); T.rund(0.165, 0.165, 0.035, 12, STYLE.topf.holz, x, 0.335, z); T.geo(new THREE.DodecahedronGeometry(0.06, 0), k, x, 0.39, z); return; }
     if (A === 'glas') { // Gläser kühlen auf einer Kiste ab
       const x = -S.w * 0.34 + 0.95 + i0 * 0.52, z = S.d / 2 + 0.26; T.kasten(0.46, 0.26, 0.28, STYLE.topf.holz, x, 0.13, z); for (let i = 0; i < 4; i++) { const gx = x - 0.12 + (i % 2) * 0.24, gz = z - 0.06 + (i > 1 ? 0.12 : 0); T.rund(0.045, 0.045, 0.1, 9, STYLE.topf[haltDef(e.id).c], gx, 0.31, gz); T.rund(0.047, 0.047, 0.018, 9, STYLE.topf.zinnober, gx, 0.369, gz); } return; }
     haltTrocken(e, i0); });
@@ -67,7 +70,7 @@ const haltTickBild = () => {
       [-1, 1].forEach((a) => T.stab([x + a * 0.36, y(-0.26), z - 0.26], [x + a * 0.36, y(0.26), z + 0.26], 0.022, holz)); for (let i = 0; i < 9; i++) { const q = -0.25 + i * 0.0625; T.stab([x - 0.38, y(q), z + q], [x + 0.38, y(q), z + q], 0.009, STYLE.topf.stroh); }
       for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const q = -0.2 + j * 0.13, px = x - 0.3 + i * 0.12; if (s.form === 'bund') { if (j % 2 === 0) T.kasten(0.05 * g, 0.03, 0.2, c, px, y(q) + 0.03, z + q + 0.06); } else T.rund(0.045 * g, 0.05 * g, 0.022, 7, c, px, y(q) + 0.02, z + q); }
     } else for (let i = 0; i < 5; i++) { // Schnüre mit Früchten oder Streifen
-      const x = S.w * 0.05 + n * 1.0 + i * 0.17, z = S.d / 2 + (amHaus() ? -0.2 : 0.12), glas = REG.haltbar.ort === 'glas', y0 = glas ? 1.75 : S.h - 0.1, l = 0.95; if (glas && !i) { const xa = x - 0.12, xe = x + 0.8; [xa, xe].forEach((a) => T.stab([a, 0, z], [a, y0 + 0.02, z], 0.018, STYLE.topf.schiefer)); T.stab([xa, y0, z], [xe, y0, z], 0.014, STYLE.topf.schiefer); } T.stab([x, y0, z], [x, y0 - l, z], 0.005, STYLE.topf.stroh);
+      const x = S.w * 0.05 + (n % 2) * 1.0 + i * 0.17, z = S.d / 2 + (amHaus() ? -0.2 : 0.12) + Math.floor(n / 2) * 0.17, glas = REG.haltbar.ort === 'glas', y0 = glas ? 1.75 : S.h - 0.1, l = 0.95; if (glas && !i) { const xa = x - 0.12, xe = x + 0.8; [xa, xe].forEach((a) => T.stab([a, 0, z], [a, y0 + 0.02, z], 0.018, STYLE.topf.schiefer)); T.stab([xa, y0, z], [xe, y0, z], 0.014, STYLE.topf.schiefer); } T.stab([x, y0, z], [x, y0 - l, z], 0.005, STYLE.topf.stroh);
       for (let j = 0; j < (s.form === 'streifen' ? 8 : 6); j++) { const y = y0 - 0.12 - j * (s.form === 'streifen' ? 0.105 : 0.15); if (s.form === 'ring') T.geo(new THREE.TorusGeometry(0.045 * g, 0.018, 5, 9), c, x, y, z, 0, (j % 2 ? 0.5 : -0.4), 0); else if (s.form === 'streifen') T.kasten(0.085 * g, 0.07, 0.03, c, x, y, z); else if (s.form === 'bund') T.kasten(0.1 * g, 0.11, 0.05, c, x, y, z); else T.geo(new THREE.IcosahedronGeometry(0.052 * g, 1), c, x, y, z); }
     }
   }

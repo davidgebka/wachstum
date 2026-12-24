@@ -1,7 +1,7 @@
 // ---------- Alte Sorten weitergeben (Roadmap S4, Süddeutschland): Regeln und Stand; Bedienung in 85z7-sorten.js, Bild in 67x-sorten.js ----------
 // REG.sorten = { n, t, stufen, liste: [{ id, k: Kultur, n, d, y, bl, rk, s1, kurz, her, t }], start: [id], gaerten: [{ id, n, mag: [Kultur], gibt: id }], say, … }.
 // Ablauf: Sorte säen → die schönsten Pflanzen eines Felds stehen lassen (Samenträger, kostet SAMTEIL der restlichen Ernte) → Samen ernten → Tütchen weitergeben.
-// Ein Tütchen je Sorte bleibt immer im eigenen Kasten, eine Sorte geht also nie verloren. Maß: Gärten im Dorf, in denen eigene Sorten wachsen.
+// Ein Tütchen je Sorte bleibt immer im eigenen Kasten, eine Sorte geht also nie verloren. Maß: Gärten im Ort, in denen eigene Sorten wachsen.
 // Grenze: Platz und Mischung. Steht zu nah eine andere Sorte derselben Kultur, ist die Hälfte der Samen gemischt. Zweijährige Kulturen blühen erst im nächsten Sommer.
 // GARD.sorten = { p: { id: Tütchen }, w: [[id, Tütchen, Jahr der Reife]] im Keller, g: { Garten: [id] }, h: [Jahr, 'Feld:Tag' …] schon geerntet, m: Jahr der letzten Saatgutbörse, k: Tag der letzten Abholung }.
 const SAMNAH = 3, SAMFREMD = 'ZAKD', SAMKELLER = 215, SAMHOL = 7; // Meter Abstand bei Selbstbestäubern; Kulturen, die sich überall kreuzen; Tag, an dem Zweijährige reifen; Tage zwischen zwei Abholungen am Kasten

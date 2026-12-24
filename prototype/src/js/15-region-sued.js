@@ -13,7 +13,7 @@
 // Rasen nach Würmern), beere (pickt Beeren und Kirschen; Mönchsgrasmücke und Gimpel auch an der Hecke), kohl (frisst Kohlblätter),
 // nektar (trinkt Nektar). In Süddeutschland haben kohl und nektar niemand. pl: Mehrzahl für Sätze („Nistkasten für Meisen“)
 REGIONS.sued = {
-  n: 'Süddeutschland', gardenName: 'Mein Stückle', loc0: 'buchbach',
+  n: 'Süddeutschland', gardenName: 'Mein Stückle', loc0: 'biberach',
   trees: ['apfel', 'birne', 'kirsche', 'zwetschge'],
   crops: ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'W', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm', 'h', 'u', 'j', 'q', 'l'],
   tanks: ['tonne', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
@@ -37,7 +37,7 @@ REGIONS.sued = {
     e: [142, 165], f: [165, 200], o: [1, 1], a: 'Friert in kalten Wintern ab', r: 'Friert in kalten Wintern ab', p: 'Verträgt Winternässe und Dauerfrost nicht',
     d: [205, 232], y: [132, 165], i: [132, 175], n: [85, 150], g: [80, 255],
     é: [140, 165], ó: [130, 180], á: [130, 200], ú: 'Die Sommer sind zu heiß und trocken', ö: [1, 1], banane: 'Erfriert im Winter',
-    ò: [110, 205], è: 'Die Sommer sind meist zu kühl', ì: [140, 160], ñ: [105, 165], ù: [140, 160], ź: [125, 170], ĉ: [105, 170], pfirsich: 1, maulbeere: 1,
+    ü: [195, 218], ò: [110, 205], è: 'Die Sommer sind meist zu kühl', ì: [140, 160], ñ: [105, 165], ù: [140, 160], ź: [125, 170], ĉ: [105, 170], pfirsich: 1, maulbeere: 1,
     feige: 1, ume: 1, olive: 'Erfriert bei strengem Frost', zitrone: 'Erfriert schon bei leichtem Frost', kaki: 'Der Herbst ist zu kurz, die Früchte reifen nicht', yuzu: 'Erfriert bei strengem Frost'
   },
   win: { W: [140, 162], T: [130, 165], b: [135, 175], M: [90, 165], B: [125, 190], G: [90, 250], K: [85, 210], E: [160, 205], C: [80, 165], Z: [70, 110], S: [75, 235], F: [215, 270], P: [95, 135], Q: [130, 160], R: [1, 1], L: [110, 170], U: [135, 165], Y: [130, 165], D: [70, 245], N: [70, 110], J: [80, 190], X: [95, 200], A: [100, 175], H: [75, 130], V: [110, 170], I: [140, 165], c: [90, 260], t: [100, 250], s: [100, 250], m: [90, 260], h: [80, 115], u: [75, 120], j: [70, 115], q: [70, 120], l: [125, 162] },
@@ -223,10 +223,10 @@ REGIONS.sued = {
   },
   // Alte Sorten weitergeben (28x-sorten.js): Zweck der Ernte. Herkunft und Geschichten belegt, Quellen je Sorte in docs/modell.md; d, y, bl sind geschätzt
   sorten: {
-    n: 'Alte Sorten', t: 'Viele alte Gemüsesorten gibt es nur noch, weil Leute sie im Garten weiterziehen. Lass die schönsten Pflanzen für Samen stehen und gib Tütchen im Dorf weiter.',
+    n: 'Alte Sorten', t: 'Viele alte Gemüsesorten gibt es nur noch, weil Leute sie im Garten weiterziehen. Lass die schönsten Pflanzen für Samen stehen und gib Tütchen im Ort weiter.',
     start: ['hocker', 'hecker'],
-    stufen: [[2, 'die Nachbarschaft', 'Zwei Gärten säen mit.'], [6, 'das halbe Dorf', 'Beim Bäcker redet man über Bohnen.'], [9, 'fast das ganze Dorf', 'Kaum ein Zaun ohne deine Sorten.'], [12, 'das ganze Dorf', 'Jetzt geht so schnell keine mehr verloren.']],
-    say: ['Die schönste bleibt stehen, die gibt Samen.', 'Ein Tütle für dich, ein Tütle fürs Dorf.', 'So hat das die Oma auch gemacht.', 'Was in vielen Gärten wächst, geht nicht verloren.', 'Erst trocknen lassen, dann ins Tütle.'],
+    stufen: [[2, 'die Nachbarschaft', 'Zwei Gärten säen mit.'], [6, 'das halbe Städtle', 'Beim Bäcker redet man über Bohnen.'], [9, 'fast das ganze Städtle', 'Kaum ein Zaun ohne deine Sorten.'], [12, 'das ganze Städtle', 'Jetzt geht so schnell keine mehr verloren.']],
+    say: ['Die schönste bleibt stehen, die gibt Samen.', 'Ein Tütle für dich, ein Tütle fürs Städtle.', 'So hat das die Oma auch gemacht.', 'Was in vielen Gärten wächst, geht nicht verloren.', 'Erst trocknen lassen, dann ins Tütle.'],
     liste: [
       { id: 'hocker', k: 'B', n: 'Bunte Hockerbohne', d: 4, y: 0.9, kurz: 'niedrig, zum Auskernen', her: 'Mähringen, Stockach und Mössingen', t: 'Über 70 Jahre in einer Familie weitergegeben. Eine bunte Mischung aus sechs Varianten, 25 bis 40 cm hoch und ohne Stange. Gegessen werden die Kerne.' },
       { id: 'einbohne', k: 'B', n: 'Rote Einbohne', d: 2, y: 0.85, kurz: 'niedrig, die Kerne kommen zu Spätzle', her: 'Auenwald bei Backnang', t: 'Eine Buschbohne aus Familienbesitz. Ihre Kerne gehörten zu „Bohnen und Spätzle“. Seit 2026 liegt sie auch in der Genbank.' },
@@ -250,7 +250,7 @@ REGIONS.sued = {
       { id: 'pfarr', n: 'Pfarrgarten', mag: ['B', 'S', 'Z'], gibt: 'winter' }, { id: 'schul', n: 'Schulgarten', mag: ['T', 'D', 'H', 'K'], gibt: 'wuerz' }, { id: 'kita', n: 'Kindergarten', mag: ['T', 'H'], gibt: 'krimberg' },
       { id: 'hirsch', n: 'Gasthof Hirsch', mag: ['B', 'P', 'Z'], gibt: 'hoernla' }, { id: 'bach', n: 'Bauernhaus am Bach', mag: ['B', 'S'], gibt: 'schaefer' }, { id: 'heim', n: 'Seniorenheim', mag: ['B', 'T', 'S'], gibt: 'langenau' },
       { id: 'bahn', n: 'Kleingärten am Bahndamm', mag: ['T', 'K', 'D'], gibt: 'ochs' }, { id: 'back', n: 'Backhaus', mag: ['Z', 'P', 'B'], gibt: 'soefling' }, { id: 'muehle', n: 'Alte Mühle', mag: ['A', 'Z', 'S'], gibt: 'hoeri' },
-      { id: 'siedl', n: 'Gemeinschaftsgarten', mag: ['A', 'D', 'S'], gibt: 'sennfeld' }, { id: 'wein', n: 'Weinberghäusle', mag: ['K', 'S', 'H'], gibt: 'ulmer' }, { id: 'obst', n: 'Hofladen', mag: ['P', 'A', 'B'], gibt: 'schwaben' }
+      { id: 'siedl', n: 'Gemeinschaftsgarten', mag: ['A', 'D', 'S'], gibt: 'sennfeld' }, { id: 'wein', n: 'Gartenhäusle am Berg', mag: ['K', 'S', 'H'], gibt: 'ulmer' }, { id: 'obst', n: 'Hofladen', mag: ['P', 'A', 'B'], gibt: 'schwaben' }
     ]
   },
   // Haltbar machen (28f-haltbar.js, I3). Weißkohl wächst im Spiel nicht, gehobelter Kohlrabi gärt genauso zu Kraut. Mengen und Tage geschätzt.

@@ -9,7 +9,7 @@ test('Jede Region hat höchstens einen Zweck, und er bringt alles mit, was der R
     expect(r[0], region).toBeLessThan(2); expect(r.slice(1), region).toEqual([true, true]);
   }
 });
-test('Alte Sorten: Samen stehen lassen kostet Ernte, reift, übersteht das Speichern und macht das Dorf reicher', async () => {
+test('Alte Sorten: Samen stehen lassen kostet Ernte, reift, übersteht das Speichern und macht den Ort reicher', async () => {
   const p = rechner({ region: 'sued' }), J = (x) => p.jetzt((s) => JSON.parse(window.__E('JSON.stringify(' + s + ') || "null"')), x), E = (x) => p.jetzt((s) => { window.__E(s); }, x);
   E("st.tut = null; st.day = 136; autoWater = true; BEDS.forEach((b) => b.cells.forEach((c) => { c.plan = []; c.ch = '.'; })); planVer++; runSim()");
   expect(J("[sortenWahl('B').map((v) => v.id), sortenWahl('Z').length, sorteFrei('Z', 'hoeri')]")).toEqual([['k', 'hocker'], 0, false]); // nur, was im Samenkasten liegt
@@ -35,7 +35,26 @@ test('Alte Sorten: kaputter Spielstand wird bereinigt, andere Regionen kennen si
   expect(await J('sued', "GARD.sorten = { p: { hocker: 'x', quatsch: 3 }, g: { pfarr: ['hocker', 'nix'], weg: ['hocker'] }, w: [['hoeri', 2, 2026], ['nix', 1, 1]] }; sanGard(); return JSON.stringify([GARD.sorten.p, GARD.sorten.g, GARD.sorten.w]);")).toEqual([{ hocker: 1, hecker: 1 }, { pfarr: ['hocker'] }, [['hoeri', 2, 2026]]]);
   expect(await J('lig', "GARD.sorten = { p: {} }; sanGard(); return JSON.stringify([!!GARD.sorten, (VAR.Z || []).length, gabEs('deko:samenkasten')]);")).toEqual([false, 0, false]);
 });
-test('Alte Sorten: jede hat Herkunft und Geschichte, und jeder Garten im Dorf lässt sich beschenken', async () => {
+test('Alte Sorten: jede hat Herkunft und Geschichte, und jeder Garten im Ort lässt sich beschenken', async () => {
   const r = await rechner({ region: 'sued' }).evaluate(() => window.__E("[REG.sorten.liste.filter((s) => !s.her || s.t.length < 40).length, REG.sorten.gaerten.filter((q) => q.mag.some((k) => !REG.sorten.liste.some((s) => s.k === k))).length, REG.sorten.liste.every((s) => REG.crops.includes(s.k))]"));
   expect(r).toEqual([0, 0, true]);
+});
+test('Mauern am Hang: Vesper bringt Helfer, Steine begrenzen, Regen verschiebt, ohne Vesper geht nichts verloren', async () => {
+  const p = rechner({ region: 'lig' }), J = (x) => p.jetzt((s) => JSON.parse(window.__E('JSON.stringify(' + s + ') || "null"')), x), E = (x) => p.jetzt((s) => { window.__E(s); }, x);
+  E("st.tut = null; window.__sa = [...Array(300).keys()].slice(100).find((d) => samstag(d)); st.day = window.__sa; WX.rain.fill(0)");
+  E('mauerTag(window.__sa)'); expect(J('[mauerV().m, mauerV().s]')).toEqual([0, 4]); // leerer Korb: nichts passiert
+  E("mauerV().L = [['T', 3], ['Y', 3]]"); expect(J('mauerHelfer()')).toBe(4); E('mauerTag(window.__sa + 1)'); expect(J('mauerV().m')).toBe(0); // nur samstags
+  E('WX.rain[dI(window.__sa)] = 20; mauerTag(window.__sa)'); expect(J('[mauerV().m, mauerV().auf]')).toEqual([0, 1]);
+  E('mauerTag(window.__sa + 1)'); expect(J('[mauerV().m, mauerV().s, tafelN(mauerV().L), mauerV().auf]')).toEqual([1.6, 2.4, 2, 0]); // am nächsten trockenen Tag
+  E("mauerV().s = 0; mauerTag(window.__sa + 7)"); expect(J('[mauerV().m, mauerV().s]')).toEqual([1.6, 1]); // ohne Stein sammeln sie welchen
+  expect(J('[CMD.steine(200), CMD.steine(201), CMD.steine(203), mauerV().s]')).toEqual([true, false, true, 5]);
+  E("mauerV().m = 14.8; mauerV().L = [['T', 9]]; mauerTag(window.__sa + 14)"); expect(J('[landStand(), mauerStufe().i]')).toEqual([3, 1]); // die eigene dritte Terrasse: nur noch Erde
+  E("GARD.mauer = { m: 'x', s: 999, L: [['nix', 3], ['T', 99]], v: -2 }; sanGard()"); expect(J('mauerV()')).toEqual({ m: 0, s: 12, L: [['T', 24]], v: 0, auf: 0, c: 0, z: [0, 0] });
+});
+test('Vesperkorb: kochen reicht doppelt so weit wie Rohes, und in anderen Gärten ohne Tafel geht es nicht', async () => {
+  const f = (region) => rechner({ region }).evaluate(() => window.__E("(() => { const r = RCP[0]; st.rcp[r[0]] = 1; return JSON.stringify([!!tafel(), kochNein(r[0]).slice(0, 10), CMD.kochen(r[0]), rohPortion('T')]); })()"));
+  expect(JSON.parse(await f('jp'))).toEqual([false, 'Zum Kochen', 0, 0]);
+  const p = rechner({ region: 'lig' }), J = (x) => p.jetzt((s) => JSON.parse(window.__E(s)), x);
+  const r = J("(() => { st.tut = null; st.day = 230; cells[0].plan = [mkPhase('T', 120)]; cells[1].plan = [mkPhase('Y', 120)]; cells[2].plan = [mkPhase('b', 120)]; planVer++; runSim(); BEDS.forEach((b) => czPickShow(b)); st.rcp.zucchine = 1; const a = vorratVon('Y'), n = CMD.kochen('zucchine'); return JSON.stringify([a >= 1, n, rcpTeller('zucchine'), +(a - vorratVon('Y')).toFixed(2), tafelN(mauerV().L)]); })()");
+  expect(r).toEqual([true, 8, 8, 1, 8]);
 });
