@@ -19,7 +19,11 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 3. **Neue Felder zuerst ins Schema.** Unbekannte Felder sind ein Fehler, so fallen Tippfehler auf. Danach `node tools/region-schema.js --doc`.
 4. **Sprache:** Oberfläche, Menüs und Tooltips sind deutsch. Alles, was die Figur sagt, kommt aus `say`, `moodLine`, `treeMoodLine`, `treeSay`, `bedSay` und `pause.sprueche` und ist in der Landessprache.
 5. **Zeit (E10, E33):** Ort **und** Zeit bestimmen, was es gibt, und zwar bei allem: Pflanzen und Sorten, Tiere, Geräte, Baustoffe, Möbel, Kleidung, Rezepte, Musik, Sprüche, Handgriffe. Keine Tomaten im Mittelalter der Alten Welt, keine Folie vor dem Kunststoff, keine Solarmodule in den 1980ern.
-   - Was nicht in die Zeit passt, erscheint dort **gar nicht**, auch nicht gesperrt oder als Freischaltung aus einer anderen Region.
+   - **Immer Ort und Jahr zusammen.** Jede Region hat ein Jahr und eine Weltgegend, jedes zeitgebundene Ding ein „gibt es ab“ **je Weltgegend**, nicht eine Zahl für die ganze Welt. Um 1500 gab es Tomaten in Mexiko, aber nicht in der Levante.
+   - **Fehlt der Eintrag** für die Weltgegend, gilt das Ding dort als „gab es nicht“, und die Prüfung meldet die Lücke. Technik darf eine Zahl für alle haben, mit Ausnahmen je Weltgegend.
+   - **Der einzelne Garten geht vor:** Auch was es in der Gegend gab, kann im Garten fehlen (Ligurien: kein Strom auf der Terrasse). Das regeln die Schalter des Pakets (`can`, `strom`).
+   - **„Gab es“ heißt nicht „war üblich“.** Die Regel schließt nur das Unmögliche aus; was typisch ist, entscheidet das Dossier. Jahreszahlen brauchen eine Quelle.
+   - Was nicht in Zeit und Ort passt, erscheint dort **gar nicht**, auch nicht gesperrt oder als Freischaltung aus einer anderen Region.
    - **Ausnahme Spaß:** Reine Zugaben ohne Einfluss auf Ernte und Ziele (etwa ein Kleidungsstück) dürfen aus der Zeit fallen, wenn der Spieler sie selbst wählt. Sie gehören nie zum Start, und die Figur nimmt sie nicht von allein.
 6. **Farben:** `ownLook: true` und das Feld `farben`: 8 bis 12 Namen aus dem globalen Farbtopf `STYLE.topf`, überlappend mit anderen Regionen, aber mit eigenem Hintergrund und eigenen Leitfarben. Feste Farbwerte im Paket kommen nur aus dem Topf. Die Wahl in „Darstellung“ geht trotzdem vor.
 7. **Süddeutschland ist die Basis.** Seine Werte ändern sich nicht nebenbei (`tests/vergleich-sued.json`). `LOCS` wird nie umsortiert.
