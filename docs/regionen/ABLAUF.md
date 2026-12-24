@@ -117,7 +117,7 @@ Der Rest hat noch eigene Stellen:
 | **Pause** | `RASTDRAW` in `91b-rast.js`; `64-figur.js` für das, was die Figur in der Hand hält |
 | **Gelände, Mauern, Bach, Glasdach** | im Paket `gelaende`, Bausteine frei kombinierbar (Aufbau: `29-gelaende.js`); neue Mauer in `MAUERART` (`60c-einfassung.js`) |
 | **Haus, Einfassung, neues Land** | im Paket `house`, `edge`, `erweiterung`; neue Formen in `HAUSBILD`, `EINFASSUNG` (`60c-`), `LANDBILD` (`85p-land.js`). Ein Haus ist genau ein Eintrag mit eigener Zeichnung, `einfach` ist nur der Platzhalter |
-| **Klang** | `92-klang.js` (`AMBK`, `CALLK`, `MUSV`) |
+| **Klang** | `92-klang.js` (`AMBK`, `CALLK`, `MUSV`). Eine Stimme bekommt immer einen einzelnen Ton: `pad(ton, zeit, dauer, laut)`, `pluck(ton, zeit, laut, abklingen)`, `bell(ton, zeit, laut)`. „Klang“ in `probespiel.spec.js` spielt alles einmal ab; danach im Browser anhören, ob es so laut ist wie die anderen Regionen |
 | **Kürzel der Region** | zwei bis acht Kleinbuchstaben; ein längeres lädt still Süddeutschland |
 | **Standort** | `39-klima.js`, `LOCS` in `40-simulation.js` **nur hinten anhängen**, Weltkarte `85n-`. Außerhalb Mitteleuropas mit `tz` (Stunden vor UTC); Klima und `pvm` von Januar bis Dezember |
 | **Gartenjahr** | Südhalbkugel: `jahrAb: 7`. Alle Tageszahlen im Paket sind dann Tage ab dem 1. Juli. Ohne Winter rechnet das Spiel Regen- und Trockenzeit aus dem Klima; Brauch und Regeln (Futterhaus, Abdecken, Heckenschnitt) setzt `seas`, ebenso `sommerEnde`, wenn der Sommer in milden Gegenden zu lang wirkt |

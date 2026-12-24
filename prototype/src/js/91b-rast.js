@@ -1,6 +1,6 @@
 // ---------- Pause (A5, Etappe 1b): die Figur setzt sich hin und macht Rast ----------
 // Reine Darstellung und Verhalten: Simulation und Vergleichsstand bleiben unberührt. Im Code heißt die Figuren-Pause durchgehend rast
-// (die Zeit-Pause heißt pauseTick und #pausePill in 83-cozy.js, st.speed === 0); das Paketfeld heißt pause wie in der Roadmap.
+// (die angehaltene Zeit ist st.speed === 0, Knopf #tempoBtn in 83-cozy.js); das Paketfeld heißt pause wie in der Roadmap.
 // Mechanik für alle Regionen gleich, Inhalt aus REG.pause (Vesper in 15-region-sued.js): Orte, Essen, Trinken, Dauer, Sprüche.
 // Ablauf: Platz suchen (rastSpot) → hingehen (FIG.queue mit rast) → sitzen (FIG.act, Haltung sit in 64-figur.js) → aufstehen.
 // Beendet wird sie sofort durch einen Befehl (jeder neue Weg, jede Arbeit, Mähen), Gewitter oder neuen dringenden Gießbedarf (rastGuard).

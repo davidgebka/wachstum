@@ -51,4 +51,5 @@ Schriftstärken: 400, 600, 800. Ausnahmen sind nur der Druck, Schrift in gezeich
 ## Ein Name, ein Ort
 
 - Ein Beet heißt überall wie auf seinem Schild: `beetN(b)` als Name, `beetQ(b)` im Satz („Beet „Gemüsebeet““). Namen in der Landessprache tragen eine kleine deutsche Bedeutung (`beetDe` im Paket); die deutschen Aufgaben benutzen sie. Die Figur sagt den Namen in ihrer Sprache.
+- Oben links steht der Gartenname (Weltkarte) in einer Reihe mit den runden Knöpfen, darunter Tempo-Knopf und Wetter. Der Tempo-Knopf (`#tempoBtn`) zeigt, was gerade gilt, und geht Pause, Spielen, Schnell durch. Es gibt ihn nur, wo die Tempoleiste der Seitenleiste nicht ständig zu sehen ist: am Handy und beim Zuschauen.
 - Am Rechner stehen Tag, Wetter und Pause nur in der Seitenleiste. Den Reiter „Zeit“ gibt es dort nur in Planen.

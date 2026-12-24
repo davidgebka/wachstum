@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 24. Dezember 2026, `v0.61`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku und Südisland. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 24. Dezember 2026, `v0.62`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku und Südisland. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 

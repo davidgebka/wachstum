@@ -9,7 +9,7 @@ const loop = (now) => {
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
   if (st.speed > 0 && !wDrag && tourI < 0) { st.day += st.speed * dt; if (st.day >= 366) { st.day = 1; holdTime(); newYear(); } }
   if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; const vorTag = lastDay; lastDay = Math.floor(st.day); updWheel(); if (tourI < 0) nutzTag(lastDay, first || vorTag > lastDay); if (st.speed > 0 && !first && tourI < 0) { ukNeuerTag(lastDay); hNeuerTag(lastDay); thTag(lastDay); haltTick(); checkDaily(lastDay); if (st.speed < 2) festTag(lastDay); if (isCozy()) czDay(lastDay); else if (czSkip) czSkipDay(lastDay); } }
-  if (holdSp != null) holdCheck(); pauseTick(); updScare(); updGriffe(); if (typeof updDeko === 'function') updDeko(); if (objAt) { if ((st.lvl !== 'garden' && !(objAt.k === 'fig' && isCozy())) || st.gedit) objClose(); else objPlace(); }
+  if (holdSp != null) holdCheck(); tempoZeig(); updScare(); updGriffe(); if (typeof updDeko === 'function') updDeko(); if (objAt) { if ((st.lvl !== 'garden' && !(objAt.k === 'fig' && isCozy())) || st.gedit) objClose(); else objPlace(); }
   refresh(); try { czFrame(); } catch (e) { if (!czErr++) console.error(e); }
   if (now - lastSave > 5000) { lastSave = now; save(); }
   if (st.realCal && now - lastCal > 30000) { lastCal = now; syncCal(false); }
@@ -47,7 +47,7 @@ $('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wh
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && n2.classList.contains('open')) ansicht(false); });
   if (typeof updTabBadge === 'function') updTabBadge();
 }
-$('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#placeGo').onclick = () => treePlaceGo(); $('#placeOff').onclick = () => treePlaceEnd(); $('#placeDreh').onclick = () => pzDreh(); $('#brushRow').onclick = () => czRow(); $('#brushAll').onclick = () => czBedAll(); $('#pausePill').onclick = () => setSpeed(st.realCal ? REALSPEED : 0.05); updBrushBar();
+$('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#placeGo').onclick = () => treePlaceGo(); $('#placeOff').onclick = () => treePlaceEnd(); $('#placeDreh').onclick = () => pzDreh(); $('#brushRow').onclick = () => czRow(); $('#brushAll').onclick = () => czBedAll(); updBrushBar();
 czTempoMark();
 requestAnimationFrame(loop);
 if (gardReset) { save(); setTimeout(() => toast('Neuer Standardgarten: dein Garten wurde einmalig auf die neue Vorlage gesetzt. Tagebuch, Ziele und Figur bleiben.'), 600); }

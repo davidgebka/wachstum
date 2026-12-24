@@ -70,3 +70,13 @@ test('Rangfolge: Menü deckt die Schublade ab, Meldung steht oben, feste Knöpfe
   await expect.poll(async () => { const t = await r('#toast'); return t.y > n.y + n.height && t.y + t.height < m.y; }).toBe(true);
   await page.tap('#objMenu .omX'); await expect(page.locator('#schnell')).toBeVisible(); expect(errors).toEqual([]);
 });
+test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo und Wetter; der Tempo-Knopf geht Pause, Spielen, Schnell durch', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox(), tempo = () => page.evaluate(() => window.__st.speed), b = page.locator('#tempoBtn');
+  const n = await r('#weltBtn'), h = await r('#czHome'), t = await r('#tempoBtn'), w = await r('#dateLine');
+  expect(Math.abs(n.y + n.height / 2 - h.y - h.height / 2)).toBeLessThan(2); expect(n.x + n.width).toBeLessThan(h.x); expect(t.y).toBeGreaterThanOrEqual(n.y + n.height); expect(w.x).toBeGreaterThan(t.x + t.width);
+  await expect(b).toHaveClass('steht'); const war = [];
+  for (let q = 0; q < 3; q++) { await b.tap(); war.push(await tempo()); } expect(war).toEqual([0.05, 1, 0]);
+  // auch beim Zuschauen bleibt die Zeit stehen, wenn man sie anhält
+  await page.click('#modeSeg [data-m=watch]'); await expect.poll(tempo).toBe(0.05); await b.tap(); await b.tap(); await page.waitForTimeout(4000); expect(await tempo()).toBe(0);
+  await page.click('#czViewTog'); const az = () => page.evaluate(() => window.__st.az), a = await az(); await page.tap('#vLinks'); await expect.poll(az).not.toBe(a); expect(errors).toEqual([]);
+});

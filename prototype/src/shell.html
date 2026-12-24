@@ -230,7 +230,6 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czAct.need{background:color-mix(in srgb,var(--c) 16%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent);animation:needP 1.6s ease-in-out infinite}
 .czAct:disabled{opacity:.5;border-style:dashed}
 @keyframes needP{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 12%,transparent)}}
-@media (max-width:420px){#pausePill{padding:0;background:transparent;border:0;box-shadow:none}#pausePill span{display:none}#pausePill b{height:44px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);padding:0 14px;box-shadow:var(--sch-1)}}
 @media (prefers-reduced-motion:reduce){.czAct.need{animation:none}}
 .czRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .czPlan{display:flex;flex-wrap:wrap;gap:6px}.czPlan span{background:var(--soft);border-radius:var(--e-karte);padding:2px 4px 2px 10px;font-weight:600;font-size:var(--s-neben);display:inline-flex;align-items:center}
@@ -434,8 +433,7 @@ body.cozy #brushBar{bottom:92px}
 #seedSheet{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));max-height:min(56%,430px);overflow:auto;z-index:6;background:var(--panel);border:2px solid var(--frame);border-radius:var(--e-karte);box-shadow:var(--sch-3);padding:4px 14px 14px;overscroll-behavior:contain}#seedSheet[hidden]{display:none}#seedSheet .pks{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.ssHead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--panel);z-index:1;padding-top:8px}.ssHead h3{margin:4px 0 8px}.ssHead h3 small{display:block;font-size:var(--s-klein);font-weight:600;color:var(--mute);text-transform:none;letter-spacing:0}.ssX{width:36px;height:36px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);font-size:var(--s-titel);font-weight:600;flex:none}body.sheetOn #czTools,body.sheetOn #czKorb,body.sheetOn #czVogel{visibility:hidden}
 #objMenu{position:absolute;left:0;top:0;z-index:6;width:min(268px,calc(100% - 16px));max-height:min(65vh,460px);overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1.5px solid var(--frame);border-radius:var(--e-karte);padding:0 10px 10px;box-shadow:var(--sch-2);display:flex;flex-direction:column;gap:6px}#objMenu[hidden]{display:none}#objMenu p{margin:0;font-size:var(--s-neben);font-weight:600;color:var(--mute);line-height:1.35}.omHead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--panel);padding:8px 0 4px;z-index:1}.omHead b{font-size:var(--s-gross)}.omSec{font-size:var(--s-klein);font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:6px 0 -2px}.omX{width:30px;height:30px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);font-size:var(--s-gross);font-weight:600}.omB{min-height:38px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);font-weight:800;font-size:var(--s-neben);text-align:left;padding:4px 14px;flex:none}.omB.need{background:var(--haupt);border-color:var(--haupt);color:var(--on-haupt)}.omB[disabled]{opacity:.45}
 .mehrGrp{font-size:var(--s-klein);font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:10px 0 2px}.mehrGrp:first-child{margin-top:0}
-body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill,body.watch #objMenu,body.watch #seedSheet{display:none!important}
-#pausePill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;height:30px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:var(--s-klein);padding:0 4px 0 11px;display:flex;align-items:center;gap:6px;box-shadow:var(--sch-1);opacity:.96}#pausePill[hidden]{display:none}#pausePill b{background:var(--bg);color:var(--ink);border-radius:var(--e-rund);height:22px;display:flex;align-items:center;padding:0 9px;font-size:var(--s-klein)}
+body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #objMenu,body.watch #seedSheet{display:none!important}
 #print{display:none}
 @media print{
  body.printing{overflow:visible;height:auto;background:#fff;color:#000}
@@ -456,7 +454,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
  .czGo,.czBig,.czBack .btn,.btn,.czWhy{min-height:44px}
  aside:not([data-tab=zeit]) #secTime{display:none!important}aside[data-tab=zeit] #secPlant{display:none!important}aside[data-tab=zeit] #secTime{flex:1;overflow:auto}
  .czHead,body.cozy.imBeet .top #title,body.cozy.imBeet .top .sub,body.cozy.imBeet:not(.guiding) .czBack [data-act=garden]{display:none}
- #coach{max-width:340px}body:has(#coach:not([hidden])) :is(#czTools,#schnell,#pausePill,#bubble){visibility:hidden}#dlg .in{max-height:calc(100vh - 40px)}aside>#away .in{max-height:52vh}aside>#away h2{font-size:var(--s-gross)}
+ #coach{max-width:340px}body:has(#coach:not([hidden])) :is(#czTools,#schnell,#bubble){visibility:hidden}#dlg .in{max-height:calc(100vh - 40px)}aside>#away .in{max-height:52vh}aside>#away h2{font-size:var(--s-gross)}
  .top,body.cozy .top{right:218px}body.watch .top{right:calc(var(--pw) + 218px)}.grDat,.dP{display:none}.dZ{display:block}#cubeBox{display:none}
  /* Ansichten stehen hinter dem Auge; sichtbar bleibt nur, was eingeschaltet ist */
  body.imBeet:not(.cozy) .sideTabs{display:none}
@@ -472,7 +470,6 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
  #sheetTog .grip{width:46px;height:5px;border-radius:var(--e-rund);background:color-mix(in srgb,var(--mute) 45%,transparent)}
  #sheetTog .sheetLbl{display:none;align-items:center;gap:6px}#sheetTog .sheetLbl svg{width:16px;height:16px}
  body:not(.sheetFull) .czHead{display:none}body.sheetFull aside{height:auto;max-height:56vh}body.sheetMin aside{height:auto}body.sheetMin aside>:not(#sheetTog){display:none!important}
- #pausePill{height:44px;border-radius:var(--e-rund);bottom:30px;padding:0 5px 0 12px;font-size:var(--s-neben)}#pausePill b{height:34px;border-radius:var(--e-rund);padding:0 12px}
  body.sheetMin #sheetTog{height:46px;flex-direction:column;gap:4px;padding-bottom:env(safe-area-inset-bottom)}body.sheetMin #sheetTog .sheetLbl{display:flex}
  #bubble{max-width:190px;padding:6px 8px 6px 10px;border-radius:var(--e-karte)}#bubble p{font-size:var(--s-neben)}#bubble button{height:44px;padding:0 11px;font-size:var(--s-neben)}
  body.cozy .top{right:160px}
@@ -510,8 +507,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #pausePill
  .tick{width:44px;height:44px;margin:-11px;border:0;background:none!important}.tick::before{inset:11px;border:2px solid var(--line);border-radius:var(--e-klein);background:var(--panel)}.tick[aria-pressed=true]::before{background:var(--ok);border-color:var(--ok)}.tick[aria-pressed=true]::after{left:19px;top:14px}
 }
 @media (max-width:600px){body:not(.cozy) .top{bottom:28px}body:not(.cozy) .chips{position:absolute;left:-4px;right:-206px;top:auto;bottom:0;width:auto;max-width:none;margin:0;padding:0 26px 2px 0;z-index:2}body:not(.cozy) #sunBar,body:not(.cozy) #legBar,body:not(.cozy) #brushBar{bottom:80px!important}}
-@media (max-width:420px){#pausePill{padding:0;background:transparent;border:0;box-shadow:none}#pausePill span{display:none}#pausePill b{height:44px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--ink);color:var(--bg);padding:0 14px;box-shadow:var(--sch-1)}}
-@media (max-width:380px){body.cozy #pausePill{bottom:30px}body.cozy #pausePill b{padding:0 10px;font-size:var(--s-klein)}body.cozy #czTools{gap:6px}body.cozy #czTools button{width:44px;height:44px}body.cozy #czVogel{bottom:84px}body.cozy #czKorb{padding:0 10px 0 8px;font-size:var(--s-neben);gap:4px}}
+@media (max-width:380px){body.cozy #czTools{gap:6px}body.cozy #czTools button{width:44px;height:44px}body.cozy #czVogel{bottom:84px}body.cozy #czKorb{padding:0 10px 0 8px;font-size:var(--s-neben);gap:4px}}
 /* Etappe 4: D3 Weltkarte, A3 Deko-Katalog, R8 Naturbuch */
 .wkWrap{display:flex;flex-direction:column;gap:6px}
 .wkTop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-right:44px}
@@ -670,13 +666,13 @@ body.watch #czNav2{right:calc(var(--pw) + 12px)}
  /* Rangfolge am Handy: Garten · feste Knöpfe · genau eins vorn (Menü, Platzwahl, Samentüten) · Meldungen oben */
  #objMenu{position:fixed;left:0;right:0;top:auto;width:auto;z-index:8;border-width:1.5px 0 0;border-radius:var(--e-fenster) var(--e-fenster) 0 0;box-shadow:none;padding:0 14px 14px;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:8px}
  #objMenu .omHead,#objMenu p,#objMenu .omSec,#objMenu .need{grid-column:1/-1}#objMenu .omHead{padding:12px 0 2px}#objMenu .omHead b{font-size:var(--s-titel)}#objMenu p{font-size:var(--s-text)}#objMenu .omX{width:44px;height:44px;border-radius:var(--e-rund)}#objMenu .omB{border-radius:var(--e-rund);line-height:1.2}
- body.menue #schnell,body.menue #zentr,body.menue #bubble,body.menue #czTools,body.menue #pausePill,body.platzwahl #zentr{display:none!important}
+ body.menue #schnell,body.menue #zentr,body.menue #bubble,body.menue #czTools,body.platzwahl #zentr{display:none!important}
  #zentr{left:auto;right:12px;bottom:14px;transform:none;width:54px;height:54px;border-radius:var(--e-rund);padding:0;justify-content:center;font-size:0;gap:0}#zentr svg{width:24px;height:24px}
  /* X11: mehr Garten. Griff und Reiter rücken zusammen, Knöpfe in einer Reihe, Rundgang neben der Überschrift, die erste Aufgabe ist ganz zu sehen */
  #sheetTog{margin-bottom:-18px}#sheetTog .grip{margin-top:-18px}.sideTabs{position:relative;z-index:1}body.sheetMin #sheetTog{margin-bottom:0}body.sheetMin #sheetTog .grip{margin-top:0}
  body.cozy:not(.imBeet):not(.sheetMin):not(.sheetFull) aside{height:calc(42vh - 58px)}
  #czTools button,#schnell button{width:44px;height:44px}#czTools button svg,#schnell svg{width:27px;height:27px}body.cozy #schnell{bottom:28px;gap:6px}body.cozy #czTools{bottom:28px;gap:6px}body.cozy:not(.imBeet) #czTools{left:112px}
- body.cozy #pausePill{left:auto;right:12px;bottom:28px;transform:none}#zentr{bottom:84px}
+ #zentr{bottom:84px}
  .czKopf{display:flex;align-items:center;justify-content:space-between;gap:8px}.czKopf .czRund{width:auto;margin:0;padding:4px 14px 4px 8px;min-height:44px}.czKopf .czRund small{display:none}
  body:not(.sheetFull) .czCard .czNew{display:none}
  .czBed.kennZeig{order:-1}
@@ -698,10 +694,19 @@ body.watch .bedLbl.still{opacity:0}
 /* Karte offen: Meldungen decken sie nicht zu */
 /* Karte in der Seitenleiste: steht im Fluss über den Aufgaben */
 aside>dialog#away[open]{position:relative;inset:auto;flex:none;width:auto;max-width:none;margin:12px 14px 2px;box-shadow:var(--sch-2)}aside>#away .in{max-height:min(46vh,420px);padding:14px 16px}
-/* Ort: Knopf unter dem Gartennamen, in jeder Stufe an derselben Stelle; öffnet die Weltkarte */
+/* Ort: Name des Gartens, in einer Reihe mit den runden Knöpfen und in jeder Stufe an derselben Stelle; öffnet die Weltkarte */
 #weltBtn{pointer-events:auto;height:44px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);font-weight:800;font-size:var(--s-gross);padding:0 12px 0 10px;display:inline-flex;align-items:center;gap:8px;box-shadow:var(--sch-1);max-width:min(420px,calc(100vw - 32px));white-space:nowrap;position:relative}
 #weltBtn svg{width:19px;height:19px;flex:none}#weltBtn span{overflow:hidden;text-overflow:ellipsis}#weltBtn .pf{width:14px;height:14px;opacity:.6}#weltBtn::after{content:"";position:absolute;inset:-4px 0}
 body:not(.imGarten) #weltBtn,body.guiding #weltBtn{display:none}body.imGarten #title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Zweite Zeile links oben: Tempo und Wetter. Am Rechner steht das Tempo in der Seitenleiste; den Knopf gibt es dort nur beim Zuschauen, wo sie fehlt */
+#wetterZ{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%}#wetterZ #dateLine{min-width:0}
+#tempoBtn{display:none;pointer-events:auto;flex:none;width:44px;height:44px;padding:0;place-items:center;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);color:var(--ink);box-shadow:var(--sch-1)}
+#tempoBtn svg{width:20px;height:20px}#tempoBtn.steht{background:var(--wahl);color:var(--on-wahl)}#vLinks{display:none!important}
+@media not all and (min-width:900px) and (min-height:501px){#tempoBtn{display:grid}}
+body.watch #tempoBtn{display:grid}
+body.guiding #tempoBtn,body.platzwahl #tempoBtn,#stage.eve #tempoBtn{display:none}
+@media (max-width:820px) and (max-aspect-ratio:5/4){#czL{display:none!important}#czNav2 #vLinks{display:flex!important}#weltBtn{height:46px;max-width:calc(100vw - 184px)}#wetterZ{max-width:calc(100vw - 32px)}}
+@media (max-width:380px){#weltBtn .pf{display:none}}
 /* Runde Knöpfe im Garten: alle in einer Form */
 #schnell button{border-radius:var(--e-rund)}
 input[type=range]{accent-color:var(--ok)}
@@ -728,7 +733,7 @@ input[type=range]{accent-color:var(--ok)}
 #dlg .in>.btnrow:last-child:has(.btn:not(.ghost,.weg)),#dlg .in>.btn:last-child:not(.ghost){position:sticky;bottom:0;z-index:2}
 #dlg .in>.btnrow:last-child:has(.btn:not(.ghost,.weg)){bottom:-20px;margin-bottom:-20px;padding:10px 0 16px;background:var(--panel)}
 /* Am Rechner steht alles einmal: beim Spielen Tag und Wetter, Jahresleiste und Pause in der Seitenleiste, oben links nur der Ort */
-@media (min-width:900px) and (min-height:501px){body.cozy:not(.watch) #dateLine :is(.dZ,.dP),body.cozy #tTime{display:none}body.cozy .sideTabs{grid-template-columns:repeat(3,minmax(0,1fr))}#pausePill{display:none!important}}
+@media (min-width:900px) and (min-height:501px){body.cozy:not(.watch) #dateLine :is(.dZ,.dP),body.cozy #tTime{display:none}body.cozy .sideTabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Beetschild mit kleiner deutscher Bedeutung unter dem Namen in der Landessprache */
 .bedLbl:has(small){height:58px;flex-direction:column;justify-content:center;gap:0;line-height:1.2}.bedLbl small{display:block;margin:0}
 #czMain>.btn,.czTreeAdd,#secPlant>.btn{flex:none}
@@ -753,8 +758,8 @@ input[type=range]{accent-color:var(--ok)}
 <div class="top">
 <button id="backG" hidden>‹ Garten</button>
 <h1 id="title">Unser Garten</h1>
-<div class="sub" id="dateLine"></div>
 <button id="weltBtn" aria-label="Name, Ort und Weltkarte" title="Name, Ort und Weltkarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span id="ortN"></span><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div id="wetterZ"><button id="tempoBtn" aria-label="Tempo"></button><div class="sub" id="dateLine"></div></div>
 <div id="badge">Vorschau</div>
 <div id="coach" hidden aria-live="polite"></div>
 <div class="chips">
@@ -772,7 +777,7 @@ input[type=range]{accent-color:var(--ok)}
 <div id="angle">45° · 30°</div>
 </div>
 <div id="czNav"><button id="czL" aria-label="Um 90 Grad nach links drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 1 7"/><path d="M4 4v5h5"/></svg></button><button id="czHome" aria-label="Ganzer Garten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg></button><button id="czR" aria-label="Um 90 Grad nach rechts drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 1 0-1 7"/><path d="M20 4v5h-5"/></svg></button><button id="czViewTog" aria-expanded="false" aria-label="Ansicht, Folgen, Klang und Abend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-<div id="czNav2"><button id="vTop" class="nurPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.500"/><path d="M12 9v6M9 12h6"/></svg>Von oben</button><button id="vIso" class="nurPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4.500v7L12 20l-8-4.500v-7z"/><path d="M4 8.500l8 4.500 8-4.500M12 13v7"/></svg>Schräg</button><button id="snap" class="nurPlan" aria-pressed="true" aria-label="Einrasten an 45-Grad-Schritten und Draufsicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 7h4M14 7h4"/></svg>Einrasten</button><button id="czFollow" class="nurSpiel" aria-pressed="false" aria-label="Kamera folgt der Figur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Folgen</span></button><button id="czEve" class="nurSpiel" aria-pressed="false" aria-label="Abend im Garten ansehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Abend</span></button><button id="czSnd" aria-pressed="false" aria-expanded="false" aria-label="Musik und Geräusche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Klang</span></button><div id="czSndPop" hidden><label class="sndRow"><input type="checkbox" id="sndMusic"><b>Musik</b></label><input type="range" id="volM" min="0" max="1" step="0.05" aria-label="Lautstärke Musik"><label class="sndRow"><input type="checkbox" id="sndAmb"><b>Geräusche</b><small>Vögel, Katze, Hummeln, Arbeit</small></label><input type="range" id="volS" min="0" max="1" step="0.05" aria-label="Lautstärke Geräusche"></div></div>
+<div id="czNav2"><button id="vLinks" aria-label="Um 90 Grad nach links drehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 1 1 1 7"/><path d="M4 4v5h5"/></svg>Nach links</button><button id="vTop" class="nurPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.500"/><path d="M12 9v6M9 12h6"/></svg>Von oben</button><button id="vIso" class="nurPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 4.500v7L12 20l-8-4.500v-7z"/><path d="M4 8.500l8 4.500 8-4.500M12 13v7"/></svg>Schräg</button><button id="snap" class="nurPlan" aria-pressed="true" aria-label="Einrasten an 45-Grad-Schritten und Draufsicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 7h4M14 7h4"/></svg>Einrasten</button><button id="czFollow" class="nurSpiel" aria-pressed="false" aria-label="Kamera folgt der Figur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Folgen</span></button><button id="czEve" class="nurSpiel" aria-pressed="false" aria-label="Abend im Garten ansehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Abend</span></button><button id="czSnd" aria-pressed="false" aria-expanded="false" aria-label="Musik und Geräusche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Klang</span></button><div id="czSndPop" hidden><label class="sndRow"><input type="checkbox" id="sndMusic"><b>Musik</b></label><input type="range" id="volM" min="0" max="1" step="0.05" aria-label="Lautstärke Musik"><label class="sndRow"><input type="checkbox" id="sndAmb"><b>Geräusche</b><small>Vögel, Katze, Hummeln, Arbeit</small></label><input type="range" id="volS" min="0" max="1" step="0.05" aria-label="Lautstärke Geräusche"></div></div>
 <div id="tag"></div>
 <button id="figZeig" hidden aria-label="Deine Figur antippen"></button>
 <div id="bubble" hidden aria-live="polite"></div>
@@ -792,7 +797,6 @@ input[type=range]{accent-color:var(--ok)}
 <div id="objMenu" hidden role="dialog" aria-label="Was tun?"></div>
 <div id="seedSheet" hidden role="dialog" aria-label="Samentüten"></div>
 <div id="vorhPill" role="status" hidden></div>
-<button id="pausePill" hidden aria-label="Die Zeit steht. Weiter spielen"><span>Pausiert</span> <b>Weiter ▶</b></button>
 <div id="placeBar" class="bar2"><span id="placeT"></span><button id="placeDreh" hidden>Drehen</button><button id="placeGo" hidden>Hier pflanzen</button><button id="placeOff">Abbrechen</button></div>
 <div id="brushBar"><span id="brushT"></span><button id="brushRow">Ganze Reihe</button><button id="brushAll">Alle freien</button><button id="brushOff">Fertig</button></div>
 <div id="nogl">Dieser Browser zeigt kein WebGL. Der Prototyp braucht es für die 3D-Ansicht.</div>

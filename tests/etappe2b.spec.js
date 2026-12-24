@@ -265,7 +265,7 @@ test.describe('Teil 3a C3, C4 am Rechner', () => {
   test('Tag, Wetter und Pause stehen am Rechner nur einmal, der Reiter „Zeit“ nur in Planen', async ({ page }) => {
     await gaertnern(page);
     await page.evaluate(() => { window.__st.speed = 0; });
-    await expect(page.locator('#pausePill')).toBeHidden(); await expect(page.locator('.tempo [data-s="0"]:visible')).toHaveCount(1);
+    await expect(page.locator('#tempoBtn')).toBeHidden(); await expect(page.locator('.tempo [data-s="0"]:visible')).toHaveCount(1);
     await expect(page.locator('.czDay')).toBeVisible(); await expect(page.locator('#dateLine .dZ:visible')).toHaveCount(0); await expect(page.locator('#dateLine')).toBeVisible();
     await expect(page.locator('#tTime')).toBeHidden();
     await stufe(page, 'plan'); await page.locator('#tTime').click(); await expect(page.locator('#wheel')).toBeVisible();

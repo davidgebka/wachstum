@@ -72,8 +72,8 @@ NEU.dampf = { AMBK: () => { noise(AC.currentTime + 0.05, 2.2, 'highpass', 3200, 
 // Langspil mit leichtem futuristischem Einschlag: gestrichene Bordunsaite, gezupfte Melodie, darüber eine ferne, schwebende Glocke
 const isTon = (f, t, typ, a, v, dur, lp, det) => { const o = AC.createOscillator(), g = AC.createGain(), b = AC.createBiquadFilter(); o.type = typ; o.frequency.value = f; if (det) o.detune.value = det; b.type = 'lowpass'; b.frequency.value = lp; env(g, t, a, v, dur); o.connect(b); b.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + a + dur + 0.1); return b; };
 NEU.langspil = { MUSV: { chord: 'quartal',
-  pad: (notes, t, dur, bass) => { notes.forEach((m, i) => [-5, 5].forEach((c) => { const b = isTon(mtof(m), t, 'sawtooth', dur * 0.35, 0.012 / (1 + i * 0.3), dur * 0.6, 520, c); b.frequency.linearRampToValueAtTime(1150, t + dur * 0.5); b.frequency.linearRampToValueAtTime(480, t + dur); })); if (bass) isTon(mtof(bass), t, 'triangle', 0.3, 0.05, dur * 0.8, 400); },
-  pluck: (m, t, v) => { isTon(mtof(m), t, 'sawtooth', 0.006, v * 0.42, 1.1, 1900); isTon(mtof(m) * 2, t, 'sine', 0.004, v * 0.2, 0.7, 4000, 6); },
+  pad: (m, t, dur, v) => [-5, 5].forEach((c) => { const b = isTon(mtof(m), t, 'sawtooth', dur * 0.3, v * 1.3, dur * 0.85, 520, c); b.frequency.setValueAtTime(520, t); b.frequency.linearRampToValueAtTime(1150, t + dur * 0.5); b.frequency.linearRampToValueAtTime(480, t + dur); }),
+  pluck: (m, t, v, dec) => { t = Math.max(t, AC.currentTime); isTon(mtof(m), t, 'sawtooth', 0.006, v * 1.15, dec || 1.3, 1900); isTon(mtof(m) * 2, t, 'sine', 0.004, v * 0.4, 0.7, 4000, 6); },
   bell: (m, t, v) => { [1, 2.01, 3.5].forEach((r, i) => isTon(mtof(m) * r, t, 'sine', 0.02 + i * 0.05, v * [0.8, 0.3, 0.12][i], 3.2 - i * 0.6, 6000, i * 4)); } } };
 // Kaffee aus der Thermoskanne, Skyr mit Beeren, Rúgbrauð mit Butter, Kleina
 const isT = (k) => TOPF[k];

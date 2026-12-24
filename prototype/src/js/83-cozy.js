@@ -361,16 +361,21 @@ czTimeEl.innerHTML = '<svg id="czBar" viewBox="0 0 300 54" role="slider" aria-la
   + '<g id="czBands">' + czBands() + '</g>'
   + MON.map((_, i) => monG(MON, i)).map((t, i) => '<text x="' + czX(fromM(i + 0.5)).toFixed(1) + '" y="49" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" opacity=".45">' + t[0] + '</text>').join('')
   + '<rect x="6" y="22" width="288" height="14" rx="7" fill="none" stroke="currentColor" stroke-opacity=".15"/><g id="czMark"><circle r="10" cy="29" fill="' + UIC.weiss + '" stroke="' + UIC.akzent + '" stroke-width="3"/><circle r="3.5" cy="29" fill="' + UIC.akzent + '"/></g></svg>';
-const czTempoMark = () => document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skip ? !!czSkip : !czSkip && +x.dataset.s === st.speed));
+// Ein Knopf für das Tempo (Handy): Pause, Spielen, Schnell und wieder von vorn. Er zeigt, was gerade gilt; hält ein Fenster die Zeit an, bleibt das gewählte Tempo stehen.
+const TEMPO = [['Pause', '<path d="M8 5v14M16 5v14"/>'], ['Spielen', '<path d="M8 5l11 7-11 7z" fill="currentColor"/>'], ['Schnell', '<path d="M4 6l8 6-8 6zM12 6l8 6-8 6z" fill="currentColor"/>']];
+const tempoN = () => { const s = holdSp == null ? st.speed : holdSp; return czSkip || s >= 1 ? 2 : s > 0 ? 1 : 0; };
+let tempoWar = -1;
+const tempoZeig = () => { const n = tempoN(), b = $('#tempoBtn'); if (n === tempoWar) return; tempoWar = n;
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TEMPO[n][1] + '</svg>';
+  b.classList.toggle('steht', !n); b.setAttribute('aria-label', 'Tempo: ' + TEMPO[n][0] + '. Antippen für ' + TEMPO[(n + 1) % 3][0]); };
+$('#tempoBtn').onclick = () => { const n = (tempoN() + 1) % 3; if (czSkip) czSkipStop(); holdSp = null; setSpeed([0, st.realCal ? REALSPEED : 0.05, 1][n]); };
+const czTempoMark = () => { document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skip ? !!czSkip : !czSkip && +x.dataset.s === st.speed)); tempoZeig(); };
 // Zeit für einen Dialog anhalten (Samentüten, Gießfrage, Jahresbilanz): Ist man fertig, läuft sie im Tempo von vorher weiter.
 // Wer selbst ein Tempo wählt, hebt das Anhalten auf.
 let holdSp = null;
 const holdTime = () => { if (holdSp == null) holdSp = czSkip ? czSkip.sp0 || 0 : st.speed; czSkip = null; setSpeed(0); holdSp = holdSp || 0; };
 const holdBusy = () => (karteEl.open && !!karteEl.querySelector('[data-w]')) || czPick || treePlace || (st.brush && isCozy() && st.lvl !== 'garden') || dlg.open || tourI >= 0 || (typeof eveOn !== 'undefined' && eveOn);
 const holdCheck = () => { if (holdSp == null || holdBusy()) return; const s = holdSp; holdSp = null; if (st.speed === 0 && s > 0) setSpeed(s); };
-// sichtbarer Hinweis, wenn die Zeit steht und kein Dialog der Grund ist
-let pauseOn = null;
-const pauseTick = () => { const on = isCozy() && st.speed === 0 && holdSp == null && !czSkip && !dlg.open && st.tut == null && tourI < 0 && !st.watch; if (on === pauseOn) return; pauseOn = on; $('#pausePill').hidden = !on; };
 const setSpeed = (s) => { if (s > 0) holdSp = null; st.speed = s; czTempoMark(); };
 const updCzTime = () => { const d = st.day; if (SEAS() !== czBandsFor) $('#czBands').innerHTML = czBands(); $('#czMark').setAttribute('transform', 'translate(' + czX(d).toFixed(1) + ',0)'); $('#czBar').setAttribute('aria-valuenow', Math.floor(d)); $('#czBar').setAttribute('aria-valuetext', fmt(d)); czTempoMark(); };
 const czSet = (e) => { const r = $('#czBar').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 300; st.day = Math.max(1, Math.min(365, Math.round((x - 6) / 288 * 365 + 1))); updWheel(); refresh(); };
@@ -396,7 +401,7 @@ const cozyEnter = () => {
   if (!st.chr) { st.chr = sanChr(chrRandom(null, true)); st.chrAuto = 1; save(); }
 };
 const cozyLeave = () => { layoutBars(); cubeSize(); scheduleThumbs(120); toastLage(); };
-$('#czL').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
+$('#czL').onclick = $('#vLinks').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
 $('#czHome').onclick = () => goGarden(true);
 document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
 const updModeSeg = () => { const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
@@ -550,7 +555,7 @@ const bubbleTick = (t) => {
   const passt = fy + bh + 24 < vp.h, below = sy - bh - 10 < oben && passt; if (!below && sy - bh - 10 < 60) { bubble.hidden = true; return; }
   // feste Knöpfe bleiben frei: daneben rücken, und wo kein Platz ist, schweigt sie
   const y0 = below ? fy + 10 : sy - bh - 10, S = stageEl.getBoundingClientRect(); let lo = 8, hi = vp.w - 8;
-  [['#schnell'], ['#czTools'], ['#zentr', 1], ['#pausePill', 1]].forEach(([q, n]) => { const r = $(q).getBoundingClientRect(); if (r.width < 1 || y0 + bh < r.top - S.top - 4 || y0 > r.bottom - S.top + 4) return; if (n) hi = Math.min(hi, r.left - S.left - 8); else lo = Math.max(lo, r.right - S.left + 8); });
+  [['#schnell'], ['#czTools'], ['#zentr', 1]].forEach(([q, n]) => { const r = $(q).getBoundingClientRect(); if (r.width < 1 || y0 + bh < r.top - S.top - 4 || y0 > r.bottom - S.top + 4) return; if (n) hi = Math.min(hi, r.left - S.left - 8); else lo = Math.max(lo, r.right - S.left + 8); });
   if (hi - lo < bw) { bubble.hidden = true; return; }
   const bx = Math.max(lo + bw / 2, Math.min(hi - bw / 2, sx)); bubble.classList.toggle('below', below);
   bubble.style.left = bx + 'px'; bubble.style.top = (below ? fy + 10 : sy) + 'px'; bubble.style.setProperty('--ax', Math.max(14 - bw / 2, Math.min(bw / 2 - 14, sx - bx)) + 'px');

@@ -31,3 +31,18 @@ test('Mehr Wasser: angeboten wird nur, was es in der Region gibt und was dort hi
   for (const region of REGIONEN) expect([region, alle[region].frei, alle[region].danach, alle[region].frueh]).toEqual([region, true, [], []]);
   expect(alle.lig.k).toContain('gefaelle'); expect(alle.lig.k).not.toContain('tank500'); expect(alle.sued.k).toContain('tank500');
 });
+test('Klang: jede Region spielt Musik, und jede Stimme und jedes Geräusch kommt ohne Fehler heraus', async () => {
+  for (const region of REGIONEN) {
+    const r = await imSpiel(neu(region), () => {
+      // ein Tonwerk ohne Ton: zählt, was erklingt, und merkt sich ungültige Werte
+      const o = { toene: 0, falsch: 0 }, zahl = (...a) => { if (!a.every(Number.isFinite)) o.falsch++; };
+      const regler = () => ({ value: 0, setValueAtTime: zahl, linearRampToValueAtTime: zahl, exponentialRampToValueAtTime: (v, t) => { zahl(v, t); if (v === 0) o.falsch++; }, setTargetAtTime: zahl, cancelScheduledValues: zahl });
+      const teil = () => ({ connect() {}, start(t) { if (t !== undefined) zahl(t); o.toene++; }, stop: zahl, frequency: regler(), detune: regler(), gain: regler(), Q: regler() });
+      AC = { currentTime: 1, state: 'running', createOscillator: teil, createGain: teil, createBiquadFilter: teil, createBufferSource: teil }; AMB = MUSIN = teil(); NOISE = {};
+      const an = (f) => { const n = o.toene; f(); return o.toene > n; };
+      o.musik = an(() => { for (let q = 0; q < 128; q++) musStep(1 + q / 4); }); an(() => MUSV[regMusic().voice].bell(80, 1, 0.02));
+      o.stumm = [...(REG.birdCalls || []).filter((e) => !an(() => CALLK[e.k](1))), ...(REG.amb || []).filter((e) => !an(AMBK[e.k]))].map((e) => e.k); return o;
+    });
+    expect({ region, musik: r.musik, falsch: r.falsch, stumm: r.stumm }).toEqual({ region, musik: true, falsch: 0, stumm: [] });
+  }
+});

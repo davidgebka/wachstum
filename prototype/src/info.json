@@ -1,17 +1,27 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.61",
+ "version": "0.62",
  "datum": "2026-12-24",
  "neu": [
-  "Neu: „Mehr Wasser“. Ist die Tonne oft leer oder gießt du viel von Hand, zeigen Garten und Beet gleich, welcher Ausbau hilft. Du kannst ihn dort auch bauen.",
-  "Ligurien: Salat, Spinat und Radieschen tragen jetzt auch, wenn du sie schon im Januar säst. Der Garten rechnet dort nun ab Ende Januar.",
-  "Wer viel früher sät als üblich, wartet entsprechend länger auf die Ernte.",
-  "Hydroponik: Das automatische Gießen lässt sie in Ruhe und spült die Nährlösung nicht mehr aus.",
-  "Im Zeitstreifen stehen in jeder Region eigene Anlässe, zum Beispiel San Giovanni und die Weinlese in Ligurien oder Obon und der erste Schnee in Tōhoku.",
-  "Tōhoku: „Stark in den Frühling“ ist jetzt auch mit den kleineren Völkern der Japanischen Honigbiene zu schaffen.",
-  "In Ligurien wird keine große Regentonne mehr angeboten, die dort nichts gebracht hätte."
+  "Island hat jetzt Musik. Vorher blieb es dort still.",
+  "Neuer Tempo-Knopf oben links: Einmal tippen wechselt zwischen Pause, Spielen und Schnell. Am Rechner gibt es ihn beim Zuschauen.",
+  "Hältst du die Zeit beim Zuschauen an, bleibt sie stehen, bis du weiterspielst.",
+  "Am Handy steht der Gartenname mit der Weltkarte jetzt in einer Reihe mit den runden Knöpfen, Tag und Wetter darunter. „Nach links drehen“ findest du hinter dem Auge."
  ],
  "frueher": [
+  {
+   "version": "0.61",
+   "datum": "2026-12-24",
+   "neu": [
+    "Neu: „Mehr Wasser“. Ist die Tonne oft leer oder gießt du viel von Hand, zeigen Garten und Beet gleich, welcher Ausbau hilft. Du kannst ihn dort auch bauen.",
+    "Ligurien: Salat, Spinat und Radieschen tragen jetzt auch, wenn du sie schon im Januar säst. Der Garten rechnet dort nun ab Ende Januar.",
+    "Wer viel früher sät als üblich, wartet entsprechend länger auf die Ernte.",
+    "Hydroponik: Das automatische Gießen lässt sie in Ruhe und spült die Nährlösung nicht mehr aus.",
+    "Im Zeitstreifen stehen in jeder Region eigene Anlässe, zum Beispiel San Giovanni und die Weinlese in Ligurien oder Obon und der erste Schnee in Tōhoku.",
+    "Tōhoku: „Stark in den Frühling“ ist jetzt auch mit den kleineren Völkern der Japanischen Honigbiene zu schaffen.",
+    "In Ligurien wird keine große Regentonne mehr angeboten, die dort nichts gebracht hätte."
+   ]
+  },
   {
    "version": "0.60",
    "datum": "2026-12-23",

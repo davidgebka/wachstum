@@ -66,7 +66,6 @@ test('Nach den Samentüten läuft die Zeit weiter; eine eigene Pause bleibt', as
   // Tüten öffnen hält an, Zuklappen lässt weiterlaufen
   await page.click('[data-act=czPick]');
   expect(await speed(page)).toBe(0);
-  await expect(page.locator('#pausePill')).toBeHidden();
   await page.click('[data-act=czPick]');
   await page.waitForTimeout(100);
   expect(await speed(page)).toBe(0.05);

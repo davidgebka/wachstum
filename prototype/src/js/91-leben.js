@@ -84,7 +84,7 @@ const followZoom = () => { if (st.lvl === 'garden') animTo({ tx: FIG.x, ty: 0.15
 // Zuschauen: die Figur erledigt, was ansteht, mäht die Wiese, wenn sie hoch ist, und die Zeit läuft weiter
 let watchT = 0, watchD = -1; const wTried = new Set();
 const watchTick = (t) => {
-  if (!isCozy() || !st.watch || dlg.open || tourI >= 0 || st.tut != null || czSkip) return;
+  if (!isCozy() || !st.watch || dlg.open || tourI >= 0 || st.tut != null || czSkip || (st.speed === 0 && holdSp == null)) return; // wer die Zeit anhält, will Ruhe
   if (FIG.path.length || FIG.act || FIG.queue || FIG.mow || t < watchT) return;
   watchT = t + 3200 + Math.random() * 2400;
   const d = today(); if (d !== watchD) { watchD = d; wTried.clear(); }
@@ -93,7 +93,6 @@ const watchTick = (t) => {
   if (!wTried.has('saat')) { wTried.add('saat'); if (watchSaat(d)) { renderPanel(); return; } }
   if (vorhTick(d)) { renderPanel(); return; }
   if (meadowAvg() > MOWH + 0.08 && !wTried.has('mow')) { wTried.add('mow'); startMow(); renderPanel(); return; }
-  if (st.speed === 0) setSpeed(0.05);
 };
 // Eigener Antrieb. Zuschauen (volle Autonomie): pflegt, erntet, mäht und sät leere Felder mit dem, was dort am besten passt. Umstellen und bauen: 91c-vorhaben.js. Gefällt und abgerissen wird nie von allein.
 const vonSelbst = (fn) => { selbst = true; try { return fn(); } finally { selbst = false; } };

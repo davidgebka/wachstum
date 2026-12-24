@@ -31,7 +31,7 @@ document.addEventListener('keydown', (e) => {
   const druck = (s) => { const b = document.querySelector(s); if (b) b.click(); };
   if (e.key === ' ') {
     if (perTab && t.closest && t.closest('button,summary,a,[role=button],[tabindex]')) return; // mit Tab angesteuert: die Leertaste drückt den Knopf
-    if (st.watch) return; if (st.speed > 0) { tempoVor = st.speed === 1 ? '1' : '0.05'; druck('.tempo [data-s="0"]'); } else druck('.tempo [data-s="' + tempoVor + '"]');
+    if (st.speed > 0) { tempoVor = st.speed === 1 ? '1' : '0.05'; druck('.tempo [data-s="0"]'); } else druck('.tempo [data-s="' + tempoVor + '"]');
   } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (t.closest && t.closest('[role=tab]')) return; druck(e.key === 'ArrowLeft' ? '#czL' : '#czR'); }
   else if (e.key === '+' || e.key === '=') tastZoom(1.25);
   else if (e.key === '-') tastZoom(0.8);
