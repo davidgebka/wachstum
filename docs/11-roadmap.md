@@ -17,8 +17,9 @@
 | **7** | Island (Gewächshaus, 2030) | ✅ 23.12. (`v0.59`) |
 | **7a** | Gelernt aus Island, für alle Regionen: eine Beetregel, Probespieler, Wasser-Ausbauten am Ort des Problems, zwei Sperren in den Prüfungen | ✅ 24.12. (`v0.61`) |
 | **7b** | Zweiter Spieltest Südisland: eigene Farben, Dunkelheit im Jahreslauf, Türen, Blick in den Schuppen, Badesachen zur Wahl | ✅ 24.12. (`v0.63`) |
-| **8** | New York, Community Garden (1970er) | als Nächstes |
-| **9** | Levante, Klostergarten (Mittelalter) | danach |
+| **R** | [Roboter](#etappe-r--roboter): Mähroboter in Süddeutschland, rollender Helfer auf Südisland | als Nächstes |
+| **8** | New York, Community Garden (1970er) | danach |
+| **9** | Levante, Klostergarten (Mittelalter) | später |
 | **10 ff.** | Kenia; in Klammern Kerala, Xochimilco, Aotearoa | später |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
@@ -173,6 +174,17 @@ Glashaus in Hveragerði im Jahr 2030, mit heißem Wasser aus der Erde, rosa Lamp
 ### Was jede Region mitbringt
 Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustiere und Besuchstiere mit Namen, Nutztiere, Startgarten und Sprechblasen in der Landessprache. Jede Region wird einzeln veröffentlicht. Dazu kommen ihre **beliebtesten Pflanzen** (I14, Ziel insgesamt etwa 100; die drei vorhandenen Regionen in Teilen nachziehen) und **eigene Schädlinge** statt überall derselben Rollen (I16).
 
+## Etappe R – Roboter
+Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System, zwei Geräte, je eine Veröffentlichung.
+
+| Nr. | Was | Umfang |
+|---|---|---|
+| **R1** | **Grundlage:** neues Paketfeld für erlaubte Roboter, Ladestation zum Bauen und Umsetzen, Verbraucher in der Stromkarte, Fahren um Beete, Bäume und Möbel. Ohne Strom steht er still | mittel |
+| **R2** | **Mähroboter (Süddeutschland):** hält den Rasen kurz. Dafür kein Schnittgut für Kompost und Mulch und weniger Blüten für Bienen. Fährt nur tagsüber (Igel), Wildblumenecken lassen sich aussparen | mittel |
+| **R3** | **Helfer auf Rollen (Südisland):** wird zusammengebaut und steht bei den Haustieren, mit Name, Farbe und Eigenheiten. Folgt der Figur, trägt den Erntekorb, meldet reife und durstige Beete, gießt höchstens eins am Tag. Er ersetzt den Roboterarm nicht | groß |
+
+**Regel:** Jede Region legt fest, welche Roboter es gibt. Ohne Eintrag taucht die Möglichkeit nirgends auf, auch später nicht als Freischaltung aus anderen Regionen. Ligurien (1990er), Tōhoku (1980er) und alle Regionen der Vergangenheit haben keine.
+
 ## Entscheidungen
 
 | | Frage | Entscheidung |
@@ -208,6 +220,7 @@ Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustie
 | **E29** | Einstieg vor Island (23.12.) | Aus der Nutzerprüfung wird **Etappe X (Erste Stunde)**, sie kommt vor Island. |
 | **E30** | Rundgang (23.12.) | In „Gärtnern“ bleiben **Ernten und Säen beim Spieler**, das Übrige macht der Rundgang, auch das Mähen. |
 | **E31** | Namen auf der Weltkarte (23.12.) | Ergänzt E8: Zuerst stand unter dem Namen in der Landessprache klein der deutsche. Seit v0.60 einheitlich: Jeder Garten heißt nach seiner **Region**, nie nur nach Land oder Stadt. **Auf der Karte steht nur der Name in der Landessprache, ohne Übersetzung**; deutsch Region und Land („Ligurien, Italien“) nennen erst Infokarte und Listen. `check-regions.js` prüft, dass Karte und Paket denselben Namen haben. |
+| **E32** | Roboter (24.12.) | Eigene **Etappe R vor New York**, Mähroboter zuerst. Nur in Regionen, deren Zeit sie hergibt. |
 
 ## Was fertig ist
 
