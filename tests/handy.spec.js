@@ -110,7 +110,7 @@ test('Unten fünf Zeichen: ein Tipp öffnet das Blatt, derselbe oder ein Tipp in
   // Zeichen ohne Text, aber mit Namen für Vorleseprogramme
   const nav = await page.evaluate(() => [...document.querySelectorAll('.sideTabs button')].map((b) => { const r = b.getBoundingClientRect(), t = [...b.querySelectorAll('span')]; return [b.getAttribute('aria-label'), r.width >= 44 && r.height >= 44, t.every((q) => !q.offsetWidth)]; }));
   expect(nav).toEqual(['Aufgaben', 'Garten', 'Bauen und gestalten', 'Bücher', 'Zeit'].map((n) => [n, true, true]));
-  await expect(blatt).toBeHidden(); await expect(karte.locator('.czGo')).toBeVisible();
+  await expect(blatt).toBeHidden(); await expect(karte.locator('.czGo')).toBeVisible(); await expect(karte.locator('.czGo svg')).toBeVisible(); await expect(karte.locator('.czGo')).toHaveAttribute('aria-label', /^[A-ZÄÖÜ]/);
   await page.tap('#tHeute'); await expect(blatt).toBeVisible(); await expect(karte).toBeHidden(); await page.tap('#tHeute'); await expect(blatt).toBeHidden();
   await page.tap('#tGarten'); await expect(page.locator('#secPlant .czBed').first()).toBeVisible(); await page.touchscreen.tap(12, 330); await expect(blatt).toBeHidden();
   await page.tap('#tBauen'); await expect(page.locator('#dlgT')).toHaveText('Bauen & Gestalten'); await page.keyboard.press('Escape');
