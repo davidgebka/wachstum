@@ -58,7 +58,7 @@ const zielen = () => {
   const arten = ['biene', 'ente', 'ziege', 'schaf', 'seide', 'huhn', 'taube'].filter((k) => A.includes(k)), warten = arten.splice(nutzMax()); arten.forEach(hof);
   if (GIBT.baeume !== false) REG.trees.concat(REG.trees).slice(0, 2).forEach((a) => { const p = plaetze((x, z) => treeSpotAt(x, z, a)); if (p) CMD.plantTree(a, null, null, p.x, p.z); });
   if (GIBT.speicher) CMD.tank2(); if (GIBT.igel) CMD.pile(); CMD.nest(); CMD.feeder(); CMD.structure('hotel'); CMD.bedMove(BEDS[0].id, BEDS[0].x, BEDS[0].z);
-  const saat = (d, y) => { const hab = yearPick(true); if (vorratAn() && y && d >= 204 && d < 216 || kistenAn() && d >= 264 && d < 276) cells.forEach((c, i) => { if (i % 3) c.plan = []; }); // für den Winter: zwei Drittel der Felder für Rettich und Chinakohl oder für schnelles Grün räumen
+  const saat = (d, y) => { const hab = yearPick(true); if (vorratAn() && y === 1 && d >= 204 && d < 216 || kistenAn() && d >= 264 && d < 276) cells.forEach((c, i) => { if (i % 3) c.plan = []; }); // für den Winter: zwei Drittel der Felder für Rettich und Chinakohl oder für schnelles Grün räumen
     cells.forEach((c) => { if (!czFree(c, d)) return; const steht = {}; cells.forEach((q) => q.plan.forEach((p) => { if (endOf(p) > d) steht[p.k] = 1; }));
     const viel = (k) => (kistenAn() && dunkel(st.year, Math.min(365, d + 50)) != null && YLD[k] < 0.6 && YLD[k] / nbMenge(k) >= 0.8 && CROP[k].m - CROP[k].a <= 50 ? 1 : vorratAn() && d > 150 && cells.filter((q) => q.plan.some((p) => p.k === k && endOf(p) > d)).length < cells.length / 3 && REG.haltbar.sachen.some((s) => s.mahl && s.k === k && s.von > 260) ? 1 : nbListe().length && cells.filter((q) => q.plan.some((p) => p.k === k)).length < 7 && (nbListe().some((q) => !nbSt(q.id).f && q.mag.includes(k)) || RCP.some((r) => !st.rcp[r[0]] && r[2][k])) ? 1 : 0); // mit Nachbarn: mehr von dem, was sie mögen und was in den Rezepten steht
     const K = REG.crops.filter((k) => CROP[k] && d >= WIN[k][0] && d <= WIN[k][1] && !(isPerennial(k) && steht[k])).sort((a, b) => viel(b) - viel(a) || (hab[a] || steht[a] ? 1 : 0) - (hab[b] || steht[b] ? 1 : 0) || (YLD[b] || 0) - (YLD[a] || 0)), k = K.find((x) => newPlanFor(c, x, 'now', d)); if (k) { c.plan = newPlanFor(c, k, 'now', d); c.ch = mainK(c); goal('plan'); } }); planVer++; runSim(); };
@@ -80,8 +80,8 @@ const zielen = () => {
   };
   // Zweck der Ernte (28ta-zweck.js), in jeder Region gleich: der Tag läuft, dann wird erledigt, was als Aufgabe ansteht
   const zweck = (d) => { st.watch = sortenAn(); zweckTag(d); st.watch = false; for (let i = 0; i < 6; i++) { const T = zweckTasks(d); if (!T.length) break; T.forEach((t) => vonSelbst(() => zweckTun(t))); } if (GARD.build && GARD.build.k === 'platz') fertig(); };
-  for (let y = 0; y < 2; y++) {
-    if (y) warten.forEach((k) => { st.day = 60; const alt = nutzAlle().find((o) => o.k !== 'biene' && NZIEL.every((z) => z[3] !== o.k || da(z[0]))); if (alt) CMD.nutzWeg(alt.k); hof(k); });
+  for (let y = 0; y < (vorratAn() ? 3 : 2); y++) { // Schneewinter: der zweite endet erst im dritten Jahr, das wieder normal bepflanzt wird
+    if (y === 1) warten.forEach((k) => { st.day = 60; const alt = nutzAlle().find((o) => o.k !== 'biene' && NZIEL.every((z) => z[3] !== o.k || da(z[0]))); if (alt) CMD.nutzWeg(alt.k); hof(k); });
     st.wish = { y: st.year, k: REG.crops.slice(), got: [] };
     for (let d = y ? 1 : 61; d <= 365; d++) {
       if (!GOALS.some((g) => will(g[0]) && !['jahr2', 'jahr4', 'besser', 'folgefrei', 'wetter', 'tagebuch'].includes(g[0]))) break; // alles geschafft
@@ -95,7 +95,6 @@ const zielen = () => {
     }
     newYear(true);
   }
-  if (vorratAn()) for (let d = 1; d <= REG.vorrat.bis; d++) { st.day = d; zweck(d); haltTick(); } // der zweite Winter endet erst im Frühjahr
   newYear(true); newYear(true); cells.forEach((c) => { c.plan = []; }); showYear(st.year - 1);
   return { offen: GOALS.map((g) => g[0]).filter((g) => !da(g)), wo, kg: Object.values(st.yrs).map((r) => r.kg) };
 };

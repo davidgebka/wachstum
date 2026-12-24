@@ -13,7 +13,7 @@ for (const region of REGIONEN) {
     const r = await imSpiel(neu(region), saeen); expect(r.fehl).toEqual([]);
   });
   test(region + ': jedes Ziel ist zu schaffen', async () => {
-    test.setTimeout(120000); const r = await imSpiel(neu(region), zielen); expect(r.wo).toEqual([]);
+    test.setTimeout(240000); const r = await imSpiel(neu(region), zielen); expect(r.wo).toEqual([]);
     expect(r.offen.filter((g) => !['wetter', 'tagebuch'].includes(g))).toEqual([]); // die beiden brauchen das Netz und ein Formular
   });
 }
