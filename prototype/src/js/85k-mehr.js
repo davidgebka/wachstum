@@ -35,7 +35,7 @@ const bauenItems = () => {
       regCan('power') && [netz() ? (THAUS ? 'Strom' : 'Hausstrom') : solarN() ? 'Strom und Akku' : 'Strom vom Dach', netz() ? 'Verbraucher ein- und ausschalten' : 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
       ['Abend ansehen', stromDa() ? 'Licht ' + SHN().am + ' bei Dämmerung zeigen' : 'Den Garten in der Dämmerung zeigen', run(() => eveSet(true))]
     ].filter(Boolean)],
-    ['Möbel & Deko', Object.keys(DEKO_KAT).map((k) => {
+    ['Möbel & Deko', zeitListe('deko:', Object.keys(DEKO_KAT)).map((k) => {
       const v = dekoVar(k), ok = dekoFree(v), n = dekoList().filter((o) => o.k === k).length;
       return [v.n, ok ? v.desc + (n ? ' · ' + n + ' im Garten' : '') : 'Gesperrt: ' + unlockHint(v.unlock), run(() => dekoPlaceStart(k)), !ok, dekoIcon(k, v.c, v.c2)];
     }).concat([

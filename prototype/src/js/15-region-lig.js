@@ -151,7 +151,7 @@ REGDEF.lig = (S) => ({
     scareCoats: [TOPF.terrakotta, TOPF.creme, TOPF.waldgruen, TOPF.schieferblau],
     scareHats: [TOPF.stroh, TOPF.bronze, TOPF.dunkelholz]
   },
-  era: '1990s',
+  jahr: 1995, welt: 'mittelmeer',
   monobloc: true,
   hedges: ['rosmarin', 'oleander', 'zypresse', 'tot'],
   well: 'pozzo',

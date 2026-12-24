@@ -23,7 +23,7 @@ const PAKET = {
   // Terrasse, darunter Veranda und Bach; Haus und Land wie sonst nirgends zusammen
   prtropen: LAND('N', 'macchia') + ", house: { bild: 'einfach', seite: 'W', w: 4.8, d: 1.7 }, gelaende: { terrasse: { y: 0.5, d: 2.6 }, veranda: { y: 0.4, d: 2.2 }, bach: { ost: 4 } }, shedStyle: 'engawa', edge: { S: 'bambus', O: 'jaegerzaun' }, crops: ['ä', ...REGDEF.jp(S).crops], trees: ['pruefbaum', ...REGDEF.jp(S).trees], hedges: ['pruefhecke', 'tot'], birds: [{ ...REGDEF.jp(S).birds[0], k: 'pruefvogel', n: 'Prüfvogel' }, ...REGDEF.jp(S).birds], win: { ...REGDEF.jp(S).win, ä: [100, 160] }, cropNames: { ...REGDEF.jp(S).cropNames, ä: 'ä' }, treeSay: { ...REGDEF.jp(S).treeSay, pruefbaum: 'ä' }",
   // Haus im Norden, Bach, Schuppen im Garten, Mauern an drei Seiten, Land im Süden
-  prsued: LAND('S', 'bambusgras') + ", jahrAb: 7, house: { bild: 'bauernhaus', seite: 'N', w: 4, d: 1.5 }, gelaende: { bach: { ost: 3.5 }, mauer: { W: 'hang', O: 'klippe', S: 'hang' } }, shedStyle: 'naya', edge: {}",
+  prsued: LAND('S', 'bambusgras') + ", jahrAb: 7, jahr: 2026, house: { bild: 'bauernhaus', seite: 'N', w: 4, d: 1.5 }, gelaende: { bach: { ost: 3.5 }, mauer: { W: 'hang', O: 'klippe', S: 'hang' } }, shedStyle: 'naya', edge: {}",
   // alles unter Glas, Haus im Osten, Land im Westen
   prpolar: LAND('W', 'brombeeren') + ", house: { bild: 'einfach', seite: 'O', w: 4, d: 1.5 }, gelaende: { innen: 'haus' }, shedStyle: 'gartenhaus', edge: { N: 'trockenmauer' }, can: { lawn: false, power: true, tap: true }",
   // fast nichts vorhanden: ein kleines Beet und eine Werkzeugkiste, sonst ist alles leer (Etappe Y5)

@@ -132,7 +132,7 @@ REGIONS.sued = {
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
   props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.waldgruen, TOPF.terrakotta, TOPF.holz], scareHats: [TOPF.creme, TOPF.dunkelholz, TOPF.waldgruen] },
-  era: 'contemporary',
+  jahr: 2026, welt: 'mitteleuropa',
   monobloc: true,
   hedges: ['wild', 'hainbuche', 'liguster', 'tot'],
   well: 'pumpe',

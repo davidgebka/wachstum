@@ -234,7 +234,22 @@ Im Winter (NABU, Stunde der Wintervögel, Ergebnistabelle mit 102 440 Gärten, J
 - **Stickstoff:** Basilikum 80, Ringelblume 60, Schnittlauch 80, Thymian 40, Salbei 60, Pfefferminze 100, Rosmarin 45, Oregano 55, Melone 120, Edamame 80, Shiso 85, Negi 155, Komatsuna 110, Rhabarber 170, Topinambur 110, Johannisbeere 80, Himbeere 80. Gefunden sind nur Düngeversuche (Basilikum 104–200, Oregano 80–120 kg N/ha als beste Gabe, Thymian reagiert kaum), das ist keine Aufnahme. Werte für Kräuter stehen in LfL Bayern, Basisdaten, Tabelle 9d.
 - **Vögel:** Winterwerte der übrigen Arten und Werte je Bundesland.
 
+### Zeit: was es wann und wo gab (`ZEIT` in `12a-zeit.js`)
+
+Jede Region hat ein Jahr und eine Weltgegend (`jahr`, `welt` im Paket): Süddeutschland 2026, Ligurien 1995, Tōhoku 1985, Südisland 2030. Gerechnet wird überall gleich, nur die Jahreszahl in der Anzeige ist verschoben; mit echtem Kalender gilt das echte Jahr. Die Jahre im Katalog heißen „spätestens“: Sie sperren nur, was es sicher noch nicht gab, und sagen nicht, dass etwas üblich war.
+
+- **Belegt:** Tomate in Europa 1544, Mais, Bohne, Kürbis und Chili nach 1492; Kartoffel in Japan 1598, Zwiebel dort 1871, Tomate als Zierpflanze im 17. Jahrhundert, viele westliche Gemüse ab 1868; erstes Gewächshaus mit Erdwärme in Island 1924; Wurmkiste 1982, Monobloc 1972, Kräuterspirale 1978, Schlüssellochbeet Mitte der 1990er im südlichen Afrika, kleine Regenspeicher in Tokio ab 1982, 1 000-Liter-Container Ende der 1970er, erster Mähroboter im Handel 1995.
+- **Geschätzt:** alle übrigen Jahre, vor allem Kleidung, Möbel, Zierbäume, Nordeuropa außer Glas, und das Hügelbeet. Der Helfer auf Rollen (2028) ist erfunden.
+- **Annahme:** Ab 1970 gab es fremdes Saatgut im Versand, auch wo die Pflanze keine Tradition hat (`HANDEL`).
+- **Ausnahme:** Kleidung aus einer anderen Zeit bleibt wählbar. Die Figur zieht sie nie von allein an.
+
 ## 7. Quellen
+
+**Zeit**
+- Tomate in Europa: https://pmc.ncbi.nlm.nih.gov/articles/PMC8772448/; Kolumbianischer Austausch: https://www.worldhistory.org/Columbian_Exchange/
+- Tomate in Japan: https://www.ishs.org/ishs-article/100_10; Kartoffel und Zwiebel in Japan: The Japan Times (22.4.2017), Slow Food „Sapporo Onion“
+- Gewächshäuser in Island: https://www.on.is; Schlüssellochbeet: FAO und Wikipedia „Keyhole garden“; Regenspeicher in Sumida: ICLEI
+- IBC: https://www.werit.eu; Mähroboter seit 1995: https://www.husqvarna.com
 
 **Wachstum und Wasser**
 - Allen, Pereira, Raes, Smith (1998): *Crop evapotranspiration*, FAO Irrigation and Drainage Paper 56. https://www.fao.org/3/X0490E/X0490E00.HTM

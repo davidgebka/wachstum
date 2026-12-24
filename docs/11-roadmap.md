@@ -179,7 +179,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 
 | Nr. | Was | Umfang |
 |---|---|---|
-| **R0** | **Zeit im Katalog (E33):** Jede Region bekommt ein Jahr als Zahl und eine Weltgegend, zeitgebundene Einträge im Katalog (Pflanzen, Tiere, Geräte, Baustoffe, Möbel, Kleidung) ein „gibt es ab“ je Weltgegend; Technik darf eine Zahl für alle haben. Das Spiel blendet Unpassendes aus, `check-regions.js` meldet Verstöße und fehlende Einträge. Jahreszahlen mit Quelle. Dabei die vier fertigen Regionen durchsehen | mittel |
+| **R0** ✅ | **Zeit im Katalog (E33):** Jede Region bekommt ein Jahr als Zahl und eine Weltgegend, zeitgebundene Einträge im Katalog (Pflanzen, Tiere, Geräte, Baustoffe, Möbel, Kleidung) ein „gibt es ab“ je Weltgegend; Technik darf eine Zahl für alle haben. Das Spiel blendet Unpassendes aus, `check-regions.js` meldet Verstöße und fehlende Einträge. Jahreszahlen mit Quelle. Dabei die vier fertigen Regionen durchsehen | mittel |
 | **R1** | **Grundlage:** Ladestation zum Bauen und Umsetzen, Verbraucher in der Stromkarte, Fahren um Beete, Bäume und Möbel. Ohne Strom steht er still | mittel |
 | **R2** | **Mähroboter (Süddeutschland):** hält den Rasen kurz. Dafür kein Schnittgut für Kompost und Mulch und weniger Blüten für Bienen. Fährt nur tagsüber (Igel), Wildblumenecken lassen sich aussparen | mittel |
 | **R3** | **Helfer auf Rollen (Südisland):** wird zusammengebaut und steht bei den Haustieren, mit Name, Farbe und Eigenheiten. Folgt der Figur, trägt den Erntekorb, meldet reife und durstige Beete, gießt höchstens eins am Tag. Er ersetzt den Roboterarm nicht | groß |

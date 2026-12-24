@@ -2,7 +2,7 @@
 // Echte Mercator-Projektion (Natural Earth 1:50m Küsten + 1:110m Landesgrenzen, eingebettet für Offline-Nutzung).
 // Die Karte nutzt exakt 5 Farben aus der Palette der aktuell ausgewählten Region und färbt sich beim Klick live um.
 const WELT_REG = [
-  { k: 'sued', local: 'Süddeutschland', de: 'Süddeutschland', land: 'Deutschland', era: '2020', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Vier Jahreszeiten, Apfelbaum, Holzschuppen und eine Vesper dazwischen.' },
+  { k: 'sued', local: 'Süddeutschland', de: 'Süddeutschland', land: 'Deutschland', era: '2020er', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Vier Jahreszeiten, Apfelbaum, Holzschuppen und eine Vesper dazwischen.' },
   { k: 'lig', local: 'Liguria', de: 'Ligurien', land: 'Italien', era: '1990er', status: 'gebaut', lat: 44.4, lon: 8.9, lx: 750, ly: 318, al: 'end', note: 'Steinterrassen (fasce), Trockenmauern, Mokka-Pause, 1.200-l-Zisterne und knapper Sommerregen.' },
   { k: 'jp', local: '東北', de: 'Tōhoku', land: 'Japan', era: '1980er', status: 'gebaut', lat: 39.7, lon: 141.1, lx: 1372, ly: 280, al: 'end', note: 'Bergdorf-Garten mit Bambuszaun, Kaki/Yuzu/Ume, Tsuyu-Regenzeit, Schneewinter und Onigiri-Tee-Pause.' },
   { k: 'is', local: 'Suðurland', de: 'Südisland', land: 'Island', era: '2030', status: 'gebaut', lat: 64.1, lon: -21.9, lx: 656, ly: 118, al: 'end', pal: ['#d9e5ec', '#7c96a8', '#e8e6e0', '#485058', '#c46f3b'], note: 'Gewächshaus mit Erdwärme, Lüftung und Pflanzenlicht im dunklen Winter.' },

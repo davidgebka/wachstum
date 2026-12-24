@@ -19,7 +19,7 @@ test('Schema findet Tippfehler, geerbte Pflichtfelder, falsche Werte und Widersp
   expect(err({ roofCatch: 8 })).toContain('roofCatch: Zahl von 0 bis 1');
   expect(err({ can: { lawn: false, power: true, wasser: true, tap: true } })).toContain('unbekanntes Feld wasser');
   expect(err({ water: S.water })).toContain('can.tap ist false');
-  expect(err({ gesten: [{ k: 'phone' }, { k: 'look' }] })).toContain('Handy nur in der Gegenwart');
+  expect(err({ gesten: [{ k: 'phone' }, { k: 'look' }] })).toContain('geste:phone gab es in mittelmeer erst ab 2005');
   expect(err({ names: { figur: ['A', 'B', 'A'] } })).toContain('doppelt');
   // im Bau: offene Felder sind nur ein Hinweis
   const wip = schema.checkRegion('neu', Object.assign({}, S, { wip: true, ownLook: true, n: 'Neu', loc0: 'neu' }), S);

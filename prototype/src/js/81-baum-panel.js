@@ -181,7 +181,7 @@ const projBox = (t) => {
   const [a, b] = tProj, W = 300, H = 120, mk = Math.max(1, ...a.map((x) => x.kg), ...b.map((x) => x.kg)), X = (i) => 26 + i * (W - 36) / 9, Y = (v) => 12 + (1 - v / mk) * (H - 34);
   const line = (p, col, dash) => '<polyline fill="none" stroke="' + col + '" stroke-width="2.4"' + (dash ? ' stroke-dasharray="5 4"' : '') + ' points="' + p.map((x, i) => X(i).toFixed(1) + ',' + Y(x.kg).toFixed(1)).join(' ') + '"/>';
   let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="treeSvg" role="img" aria-label="Ertrag der nächsten zehn Jahre">' + line(a, UIC.ertragOhne, true) + line(b, UIC.ertragMit);
-  a.forEach((x, i) => { if (i % 3 === 0) h += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="currentColor" opacity=".6">' + x.y + '</text>'; });
+  a.forEach((x, i) => { if (i % 3 === 0) h += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="currentColor" opacity=".6">' + jahrZ(x.y) + '</text>'; });
   h += '<text x="4" y="' + (Y(mk) + 4).toFixed(1) + '" font-size="9" fill="currentColor" opacity=".6">' + kg(mk) + ' kg</text></svg>';
   const sum = (p) => p.reduce((s, x) => s + x.kg, 0);
   h += '<div class="note"><b style="color:' + UIC.ertragMit + '">Mit Erhaltungsschnitt und Ausdünnen</b>: ' + kg(sum(b)) + ' kg in zehn Jahren, nach zehn Jahren ' + m1t(b[9].H) + ' m hoch. <b style="color:' + UIC.ertragOhne + '">Ohne Schnitt</b>: ' + kg(sum(a)) + ' kg, ' + m1t(a[9].H) + ' m hoch, die Krone verdichtet und trägt im Wechsel. Wetter aus dem Klimamodell.' + ok('Modell') + '</div>';

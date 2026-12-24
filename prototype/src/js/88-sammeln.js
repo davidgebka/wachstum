@@ -211,7 +211,7 @@ const czYearDlg = (y) => {
   const r = st.yrs[y], hk = {}; st.pick.forEach((p) => { if (p.y === y) hk[p.k] = (hk[p.k] || 0) + p.kg; });
   const ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]), mine = ks.reduce((s, k) => s + hk[k], 0);
   const gs = GOALS.filter(([id]) => st.goals[id] && st.goals[id][0] === y), conf = rotConflicts(), sp = swapPairs().sort((a, b) => a[3] - b[3])[0];
-  let h = '<div class="kicker">Gartenjahr ' + y + '</div><h2 id="dlgT">Das Jahr ist um</h2>';
+  let h = '<div class="kicker">Gartenjahr ' + jahrT(y) + '</div><h2 id="dlgT">Das Jahr ist um</h2>';
   const w = st.wish && st.wish.y === y ? st.wish : null;
   if (w && w.k.length) h += '<div class="note">Deine Wünsche: ' + w.got.length + ' von ' + w.k.length + ' erfüllt' + (w.got.length ? ' (' + w.got.map(nmK).join(', ') + ')' : '') + '.</div>';
   h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || UIC.kulturStandard) + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg</small></div>').join('') + '</div><div class="note">Selbst geerntet: <b>' + kg(mine) + ' kg</b>. Der Garten hat ' + kg(r.kg) + ' kg getragen.</div>'
@@ -229,7 +229,7 @@ const nutzJahrText = (r) => Object.keys(r.nutz || {}).filter((id) => NWARE[id]).
 const showYear = (y) => {
   if (isCozy()) { czYearDlg(y); return; }
   const r = st.yrs[y], best = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3), conf = rotConflicts();
-  let h = '<div class="kicker">Gartenjahr ' + y + ' · ' + (LOCS[r.loc] || locNow()).n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
+  let h = '<div class="kicker">Gartenjahr ' + jahrT(y) + ' · ' + (LOCS[r.loc] || locNow()).n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
   h += '<div class="row"><i style="background:' + UIC.ernteRot + '">kg</i><div>Geerntet: <strong>' + kg(r.kg) + ' kg</strong>' + (best.length ? ', vor allem ' + best.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') : '') + '.</div></div>';
   h += '<div class="row"><i style="background:' + UIC.wasser + '">l</i><div>' + r.rain + ' mm Regen. ' + (r.tap + r.from > 0 ? 'Gegossen ' + (r.tap + r.from) + ' l: ' + r.from + ' l Regenwasser aus der Tonne, ' + r.tap + ' l ' + zweitW() + '.' : 'Gießen war nicht nötig.') + '</div></div>';
   if (r.kg0 != null) h += '<div class="row"><i style="background:' + UIC.ertragMit + '">♥</i><div>' + effLine(r, true) + '</div></div>';

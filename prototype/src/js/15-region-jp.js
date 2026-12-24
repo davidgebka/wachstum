@@ -202,7 +202,7 @@ REGDEF.jp = (S) => ({
     ],
   },
   props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.kohle, TOPF.schieferblau, TOPF.bronze], scareHats: [TOPF.stroh, TOPF.schieferblau] },
-  era: '1980s',
+  jahr: 1985, welt: 'ostasien',
   monobloc: true,
   hedges: ['kamelie', 'tee', 'azalee', 'tot'],
   well: 'ido',

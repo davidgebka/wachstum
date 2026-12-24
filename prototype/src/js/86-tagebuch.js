@@ -17,7 +17,7 @@ const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).
 const jForm = (type, bid, k) => {
   const d = Math.floor(st.day), crops = jCrops(bid);
   let h = '<div class="jform" data-type="' + type + '"><div class="seg" role="group" aria-label="Art des Eintrags">' + Object.entries(JT).map(([t, n]) => '<button data-jt="' + t + '" aria-pressed="' + (t === type) + '">' + n + '</button>').join('') + '</div>';
-  h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1" aria-label="Einen Tag früher">−</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + jahrVon(st.year, dm(d)[1]) + '</b><button class="mini" data-jd="1" aria-label="Einen Tag später">+</button></div>';
+  h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1" aria-label="Einen Tag früher">−</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + jahrZ(jahrVon(st.year, dm(d)[1])) + '</b><button class="mini" data-jd="1" aria-label="Einen Tag später">+</button></div>';
   h += '<label class="fld"><span>Beet</span><select id="jBed"><option value="">ganzer Garten</option>' + BEDS.map((b) => '<option value="' + b.id + '"' + (b.id === bid ? ' selected' : '') + '>' + beetN(b) + '</option>').join('') + '</select></label>';
   h += '<div class="jh"' + (type === 'harvest' ? '' : ' hidden') + '><label class="fld"><span>Kultur</span><select id="jK">' + crops.map((x) => '<option value="' + x + '"' + (x === k ? ' selected' : '') + '>' + nmK(x) + '</option>').join('') + '</select></label><label class="fld"><span>Menge in kg</span><input id="jKg" type="number" inputmode="decimal" min="0" max="500" step="0.05" value="0.5"></label></div>';
   h += '<label class="fld"><span>Notiz (freiwillig)</span><input id="jTxt" maxlength="140" placeholder="z. B. erste reife Tomate, Hagel, gemulcht"></label>';
@@ -27,7 +27,7 @@ const bindJForm = (el, after) => {
   const f = el.querySelector('.jform'); if (!f) return;
   f.querySelectorAll('[data-jt]').forEach((b) => { b.onclick = () => { f.dataset.type = b.dataset.jt; f.querySelectorAll('[data-jt]').forEach((x) => x.setAttribute('aria-pressed', x === b)); f.querySelector('.jh').hidden = b.dataset.jt !== 'harvest'; }; });
   const jb = f.querySelector('#jBed'), jk = f.querySelector('#jK'); if (jb && jk) jb.onchange = () => { const v = jk.value; jk.innerHTML = jCrops(jb.value).map((x) => '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + nmK(x) + '</option>').join(''); };
-  f.querySelectorAll('[data-jd]').forEach((b) => { b.onclick = () => { const e = $('#jDay'), d = Math.max(1, Math.min(365, +e.dataset.d + +b.dataset.jd)); e.dataset.d = d; e.textContent = fmt(d) + ' ' + jahrVon(st.year, dm(d)[1]); }; });
+  f.querySelectorAll('[data-jd]').forEach((b) => { b.onclick = () => { const e = $('#jDay'), d = Math.max(1, Math.min(365, +e.dataset.d + +b.dataset.jd)); e.dataset.d = d; e.textContent = fmt(d) + ' ' + jahrZ(jahrVon(st.year, dm(d)[1])); }; });
   f.querySelector('[data-x="jsave"]').onclick = () => {
     const t = f.dataset.type, e = { t, y: st.year, d: +$('#jDay').dataset.d, b: $('#jBed').value || null, txt: $('#jTxt').value.trim().slice(0, 140) };
     const say = (m) => { f.querySelector('[data-x="jmsg"]').textContent = m; };
@@ -42,7 +42,7 @@ const jourHTML = () => {
   const acts = ACTS.filter((e) => (e.y || Y0) === y).map((e) => ({ d: e.d, txt: { comp: 'Kompost gegeben', water: 'Gegossen 10 l/m²', leaf: 'Kranke Blätter entfernt', slug: 'Schnecken abgesammelt', fleece: 'Vlies aufgelegt', tie: 'Angebunden wegen Sturm', spray: 'Blattläuse abgespritzt', turn: 'Komposthaufen umgesetzt', poop: 'Katzenhaufen weggeräumt', weed: 'Unkraut gejätet', braun: 'Braunes unter den Kompost gemischt', kwasser: 'Komposthaufen gegossen', cover: 'Mit Laub abgedeckt', gmulch: 'Mit Schnittgut gemulcht' }[e.t], b: HEAPACT.includes(e.t) ? '' : ' · ' + beetQ(e.b) })).filter((e) => e.txt);
   const d = Math.floor(st.day), hk = harvestByK(cells, NSTART, d), jk = {}; JOUR.filter((j) => j.y === y && j.t === 'harvest').forEach((j) => { jk[j.k] = (jk[j.k] || 0) + (+j.kg || 0); });
   const ks = [...new Set(Object.keys(hk).concat(Object.keys(jk)))];
-  let h = '<div class="kicker">Gartenjahr ' + y + '</div><h2 id="dlgT">Tagebuch</h2>';
+  let h = '<div class="kicker">Gartenjahr ' + jahrT(y) + '</div><h2 id="dlgT">Tagebuch</h2>';
   if (ks.length) h += '<table class="cmp"><caption>Ernte bis ' + fmt(d) + ': Modell und eingetragen</caption><thead><tr><th>Kultur</th><th>Modell</th><th>Tagebuch</th></tr></thead><tbody>' + ks.map((k) => '<tr><td>' + nmK(k) + '</td><td>' + kg(hk[k] || 0) + ' kg</td><td>' + (jk[k] ? kg(jk[k]) + ' kg' : '–') + '</td></tr>').join('') + '</tbody></table>';
   h += jForm('harvest', null, null);
   const all = ents.map(([j, i]) => ({ d: j.d, html: '<b>' + JT[j.t] + (j.t === 'harvest' ? ': ' + nmK(j.k) + ' ' + kg(+j.kg) + ' kg' : '') + '</b>' + (j.b ? ' · ' + beetQ(j.b) : '') + (j.txt ? '<span>' + esc(j.txt) + '</span>' : '') + (j.pic ? '<img src="' + j.pic + '" width="248" height="150" alt="Bild vom fertigen Bau">' : ''), i })).concat(acts.map((a) => ({ d: a.d, html: '<b>' + a.txt + '</b>' + a.b + '<span>aus dem Spiel</span>' })));

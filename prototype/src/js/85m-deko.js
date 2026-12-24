@@ -232,7 +232,7 @@ const dekoSpotAt = (x, z, k, r) => {
   }
   return { x, z };
 };
-const dekoFree = (v) => !v.unlock || isFrei(v.unlock);
+const dekoFree = (v) => gabEs('deko:' + v.k) && (!v.unlock || isFrei(v.unlock));
 const dekoIcon = (k, c, c2) => {
   const s = 'fill="' + esc(c) + '" stroke="' + esc(c2 || c) + '" stroke-width="1.6" stroke-linejoin="round"';
   if (k === 'plastikstuhl' || k === 'monobloc') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="6" width="16" height="12" rx="3" ' + s + '/><rect x="8" y="18" width="20" height="4" rx="1.5" ' + s + '/><path d="M10 22l-1 9M26 22l1 9M12 18v-6M24 18v-6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -355,7 +355,7 @@ const dekoDialog = () => {
   let h = '<div class="kicker">' + (typeof REG !== 'undefined' ? REG.n : 'Garten') + ' · ' + list.length + ' von ' + DEKO_MAX + ' aufgestellt</div><h2 id="dlgT">Gartenausstattung</h2>';
   h += '<div class="note">Stelle Pflanzkübel, Brunnen, Sitzplätze oder Tische frei im Garten auf. Pflanzkübel nehmen kleine Obstbäume auf, und am Brunnen kannst du Wasser schöpfen.</div>';
   h += '<div class="dekoGrid">';
-  Object.keys(DEKO_KAT).forEach((k) => {
+  zeitListe('deko:', Object.keys(DEKO_KAT)).forEach((k) => {
     const v = dekoVar(k), ok = dekoFree(v), count = list.filter((o) => o.k === k).length;
     h += '<div class="dekoCard' + (ok ? '"' : ' lock" data-sperr="' + esc(unlockHint(v.unlock)) + '"') + '><span class="dekoIco">' + dekoIcon(k, v.c, v.c2) + '</span><div><b>' + esc(v.n) + '</b><small>' + esc(v.desc) + (ok ? (count ? ' · ' + count + ' im Garten' : '') : ' · Gesperrt: ' + esc(unlockHint(v.unlock))) + '</small></div>'
       + '<button class="btn' + (ok ? '' : ' ghost') + '" data-dk="' + k + '"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Aufstellen' : 'Gesperrt') + '</button></div>';

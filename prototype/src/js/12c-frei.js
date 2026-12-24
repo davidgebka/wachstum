@@ -34,6 +34,7 @@ const unlockMet = (rule) => {
   return false;
 };
 const isFrei = (id) => {
+  if (!gabEs(id)) return false; // gab es hier und damals nicht (12a-zeit.js)
   const rule = UNLOCKS[id];
   if (!rule) return true;
   return unlockMet(rule);

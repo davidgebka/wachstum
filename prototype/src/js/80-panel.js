@@ -44,7 +44,7 @@ const updDate = () => {
   const size = st.lvl === 'garden' ? BEDS.length + ' Beete, ' + AREA.toFixed(1).replace('.', ',') + ' m²' : (b.w.toFixed(1) + ' × ' + b.d.toFixed(1)).replace(/\./g, ',') + ' m, ' + bedArt(b);
   const r = WX.rain[dI(d)], tx = WX.tmax[dI(d)], tn = WX.tmin[dI(d)], wx = fmtDeg(tx) + ' °C' + (tn < 0.5 ? '<span class="grDat"> / Nacht ' + fmtDeg(tn) + ' °C</span>' : '') + ', ' + (r >= 0.5 ? wxWord(r, tx) + ' ' + r.toFixed(0) + ' mm' : 'trocken') + (THAUS ? '<span class="grDat"> · drinnen ' + fmtDeg(thDrinnen(dI(d))[0]) + ' °C</span>' : '');
   // am Handy genau zwei Zeilen (Tag, Wetter), damit nichts springt, wenn sich das Wetter ändert
-  $('#dateLine').innerHTML = '<span class="dZ">' + wdOf(st.year, d) + ' ' + dd + '. ' + (mq.matches && MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + jahrVon(st.year, m) + '</span><span class="dP"> · </span><span class="dZ">' + wx + '</span><span class="grDat"><span class="dP"> · </span>' + (st.lvl === 'garden' ? '<span class="ortT">' + esc(locNow().n.replace(/ \(.*/, '')) + '</span> · ' : '') + size + '</span>';
+  $('#dateLine').innerHTML = '<span class="dZ">' + wdOf(st.year, d) + ' ' + dd + '. ' + (mq.matches && MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + jahrZ(jahrVon(st.year, m)) + '</span><span class="dP"> · </span><span class="dZ">' + wx + '</span><span class="grDat"><span class="dP"> · </span>' + (st.lvl === 'garden' ? '<span class="ortT">' + esc(locNow().n.replace(/ \(.*/, '')) + '</span> · ' : '') + size + '</span>';
   const bd = $('#badge'), t = tod(); bd.style.display = d === t ? 'none' : 'block';
   bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + jahrT(st.year) : st.year < NOWY ? 'Rückblick · ' + jahrT(st.year) : d > t ? 'Vorschau · ' + (d - t) + (d - t === 1 ? ' Tag' : ' Tage') + ' voraus' : 'Rückblick · vor ' + (t - d) + (t - d === 1 ? ' Tag' : ' Tagen');
 };
@@ -139,7 +139,7 @@ const planBooksHtml = (d) => {
   const sOpen = typeof sillNow === 'function' ? sillNow(d).length : 0;
   return '<h3>Sammlung & Planung</h3><div class="bookGrid">'
     + '<button class="bookCard" data-act="nbuch"><b>Gartenbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
-    + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span><em>' + jn + ' Einträge ' + st.year + '</em></button>'
+    + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span><em>' + jn + ' Einträge ' + jahrT(st.year) + '</em></button>'
     + '<button class="bookCard" data-act="rot"><b>Fruchtfolge</b><span>Plan fürs nächste Jahr</span></button>'
     + '<button class="bookCard" data-act="shop"><b>Einkaufsliste</b><span>Saatgut & Bedarf</span></button>'
     + '<button class="bookCard" data-act="sill"><b>Fensterbank</b><span>Vorkultur in Töpfen</span><em>' + (sOpen ? sOpen + ' aktiv' : 'Ansehen') + '</em></button>'

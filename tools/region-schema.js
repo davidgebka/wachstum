@@ -38,6 +38,7 @@ const OFFEN = wert('Object.keys(TANKART).filter((k) => TANKART[k].offen)'); // R
 const KALENDER = keys('SEASDEF'), ORTE = wert('Object.entries(LOCS).map(([k, l]) => ({ k, reg: l.reg, lat: l.lat, lon: l.lon, tz: l.tz }))');
 const ZIELBRAUCHT = wert('ZIELBRAUCHT'); // Ziel → was es dafür geben muss (88-sammeln.js)
 const TIERE = keys('PETSP'); // Haustierarten mit Zeichnung (PETSP, 16-haustiere.js)
+const ZEIT = wert('ZEIT'), ZEITKAT = [['kult:', 'CROP'], ['obst:', 'OBST'], ['wald:', 'WALD'], ['tank:', 'TANKART'], ['komp:', 'KOMPART'], ['rank:', 'RANKART'], ['stil:', 'SHEDSTIL'], ['huelle:', 'HUELLE'], ['form:', 'FORM'], ['up:', 'UPS'], ['deko:', 'DEKO_KAT'], ['pet:', 'PETSP'], ['nutz:', 'NUTZ']].map(([p, t]) => [p, keys(t)]); // was es wann wo gab (12a-zeit.js)
 const NAMEN = eindeutig(liste(P.text, 3));
 const GESTEN = ['look', 'scrape', 'stretch', 'phone', 'buch', 'notiz', 'werkzeug', 'ferne']; // Leerlauf-Gesten mit Zeichnung (00n2-puppe-zeichnen.js)
 // Farbtopf (00-farbtopf.js): Pakete nennen Farben beim Namen
@@ -71,7 +72,8 @@ const SCHEMA = {
   treibhaus: { g: 'Rahmen', pf: 'frei', eigen: 1, f: obj({ waerme: obj({ einheiten: zahl(3, 8), start: liste(zahl(0, 4), 3) }), 'leuchten?': P.ja, lampen: obj({ stunden: zahl(8, 80), stufe: zahl(0, 3) }), licht: liste(zahl(0, 60), 12), 'anbau?': werte(liste((v) => (Array.isArray(v) ? (v.length === 2 && v[0] < 1 && v[1] > 0 && v[1] < 1.5 ? '' : '[Tag vor dem Jahr, Anteil] erwartet') : zahl(1, 340)(v)), 1)), 'ausfall?': P.ja, 'rinne?': P.ja, 'arm?': P.ja, 'topf?': P.ja }), t: 'Beheiztes Glashaus (`29t-treibhaus.js`, braucht `gelaende.innen`): `waerme` = Einheiten heißes Wasser am Tag und Anfangsverteilung auf Luft, Boden und heißen Topf, `lampen` = Lampenstunden am Tag für alle Beete und Stufe neuer Beete, `licht` = Licht unter Glas in mol je m² und Tag je Monat; `anbau` = Pflanztage je Kultur im Startgarten, auch vor Jahresbeginn; `ausfall`, `rinne`, `arm`, `topf` schalten Stromausfall, Hydroponik, Roboterarm und heißen Topf frei' },
   jahrAb: { g: 'Rahmen', pf: 'frei', eigen: 1, f: zahl(1, 12), t: 'Monat, in dem das Gartenjahr beginnt: 1 (Standard) oder 7 auf der Südhalbkugel. Alle Tageszahlen im Paket sind Gartentage ab diesem Monat (mit 7 ist Tag 1 der 1. Juli, also Winter); Zwölferlisten (Klima, `pvm`, Vögel `p`) stehen immer von Januar bis Dezember' },
   seas: { g: 'Rahmen', pf: 'frei', eigen: 1, f: obj(Object.fromEntries(KALENDER.map((k) => [k + '?', zahl(0, 367)]))), t: 'Eigene Termine im Kalender (Namen aus `SEASDEF`, `47-jahreszeiten.js`), vor allem Brauch und Regeln. `regenVon` und `regenBis` ersetzen die aus dem Klima gerechnete Regenzeit; `eisVon: 0, eisBis: 0` streicht die Eisheiligen' },
-  era: { g: 'Rahmen', pf: 'live', f: P.text, t: 'Zeit, in der der Garten spielt (E10); steuert Geräte und Gesten' },
+  jahr: { g: 'Rahmen', pf: 'live', eigen: 1, f: zahl(-3000, 2100), t: 'Jahr, in dem der Garten beginnt (E10, E33): steht in der Datumszeile und entscheidet mit `welt`, was es hier gibt (`ZEIT` in `12a-zeit.js`)' },
+  welt: { g: 'Rahmen', pf: 'live', eigen: 1, f: eins(...wert('WELTGEGEND')), t: 'Weltgegend für „gibt es ab“ (`WELTGEGEND` in `12a-zeit.js`). Eine neue Weltgegend braucht erst Einträge im Katalog; der Validator nennt die Lücken' },
   intro: { g: 'Rahmen', pf: 'live', eigen: 1, f: (v) => (Array.isArray(v) && v.every((q) => Array.isArray(q) && q.length === 2) ? '' : 'Liste [Titel, Text] erwartet'), t: 'Einstieg beim ersten Besuch: drei Schritte [Titel, Text], was hier anders ist' },
   // Schalter und Profile
   can: { g: 'Schalter', pf: 'live', f: obj({ lawn: P.ja, power: P.ja, tap: P.ja }), t: 'Schalter: `lawn` Rasen und Mähen, `power` Strom (woher: `strom`), `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)`' },
@@ -183,7 +185,14 @@ const checkRegion = (k, R, S) => {
   if (R.can && R.can.tap === false && ((R.water || {}).quellen || []).some((q) => q.art === 'leitung')) err.push('can.tap ist false, aber water.quellen enthält eine Leitung');
   if (R.can && R.can.power === false && R.g0 && ((R.g0().shed || {}).kit || {}).solar) err.push('can.power ist false, aber der Startschuppen hat Solarmodule');
   if (R.pets) for (const a of R.pets.arten || []) for (const t of ['def', 'names']) if (!(R.pets[t] || {})[a]) err.push(`pets.${t}.${a}: fehlt`);
-  if (Array.isArray(R.gesten) && !(R.era === 'contemporary' || +R.era >= 2005) && R.gesten.some((g) => g.k === 'phone')) err.push('gesten: Handy nur in der Gegenwart (E10)');
+  // Ort und Zeit (E33): Was das Paket nennt, muss es dort schon gegeben haben; Dinge aus den Katalogen brauchen einen Eintrag für diese Weltgegend
+  const def = (R.chr || {}).def || {}, gab = (id) => { const z = ZEIT[id], v = typeof z === 'number' ? z : (z || {})[R.welt] != null ? z[R.welt] : (z || {}).alle; return v == null ? null : R.jahr >= v ? '' : v; };
+  const zeit = (pre, L, frei) => (L || []).forEach((k) => { const v = gab(pre + k); if (v === null) { if (!frei) err.push(`Zeit: ${pre}${k} hat in ZEIT (12a-zeit.js) keinen Eintrag für ${R.welt}`); } else if (v) err.push(`Zeit: ${pre}${k} gab es in ${R.welt} erst ab ${v}, der Garten spielt ${R.jahr}`); });
+  if (R.welt) { zeit('kult:', R.crops); zeit('obst:', R.trees); zeit('wald:', Object.keys(R.wald || {})); zeit('tank:', R.tanks); zeit('komp:', R.komposte); zeit('rank:', R.rankhilfen); zeit('stil:', [R.shedStyle]); zeit('pet:', (R.pets || {}).arten); zeit('nutz:', Object.keys(R.nutz || {}));
+    zeit('geste:', (R.gesten || []).map((g) => g.k), 1); zeit('robo:', Object.keys(R.robo || {}));
+    for (const k of ['hat', 'topArt', 'pants', 'bootArt', 'glasses', 'over', 'pattern']) if (def[k]) zeit(k + ':', [def[k]], 1);
+    // was über Kataloge in jede Region kommt: die Weltgegend muss bekannt sein, auch wenn es das hier noch nicht gibt
+    for (const [pre, T] of ZEITKAT) for (const n of T) if (gab(pre + n) === null) err.push(`Zeit: ${pre}${n} hat in ZEIT (12a-zeit.js) keinen Eintrag für ${R.welt}`); }
   for (const [f, fehlt] of Object.entries(FEHLT)) { const g = (R.grund || {})[f];
     if (fehlt(R) && !g) err.push(`grund.${f}: fehlt hier, das Paket muss sagen, warum`);
     if (!fehlt(R) && g) err.push(`grund.${f}: steht da, obwohl es das hier gibt`); }

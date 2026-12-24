@@ -132,7 +132,7 @@ OBJRUN.nutz = () => nutzDialog();
 const nutzJahr = (id) => Object.keys(st.yrs || {}).filter((y) => st.yrs[y].nutz && st.yrs[y].nutz[id]).slice(-3).map((y) => y + ': ' + NWARE[id].z(st.yrs[y].nutz[id])).join(' · ');
 const nutzHerdeDialog = (k) => {
   const o = nutzVon(k); if (!o) { nutzDialog(); return; } const S = NUTZ[k], D = nutzDef(k), M = NMENU[k], d = today(), W = Object.keys(NWARE).filter((id) => NWARE[id].art === k), neu = () => nutzHerdeDialog(k);
-  let h = '<div class="kicker">' + esc(S.n) + ' · seit ' + fmt(o.d) + ' ' + o.y + '</div><h2 id="dlgT">' + esc(D.rasse || S.n) + '</h2><div class="note">' + esc(M.lage(o, d)) + '</div>';
+  let h = '<div class="kicker">' + esc(S.n) + ' · seit ' + fmt(o.d) + ' ' + jahrZ(o.y) + '</div><h2 id="dlgT">' + esc(D.rasse || S.n) + '</h2><div class="note">' + esc(M.lage(o, d)) + '</div>';
   h += W.map((id) => { const l = nutzLiegt(id), j = nutzJahr(id); return '<div class="act"><p><b>' + esc(NWARE[id].n) + '</b><br>' + (NWARE[id].rest ? 'Im Vorrat: ' : 'Dieses Jahr geholt: ') + esc(nutzMenge(id)) + (l > 0 ? '. Es wartet noch: ' + esc(NWARE[id].z(l)) : '') + (j ? '.<br>' + esc(j) : '') + '</p></div>'; }).join('');
   if (!S.ohneRunde) { const da = hasAct('nrunde', 'alle', d), w = W.some((id) => nutzLiegt(id) > 0); h += '<div class="btnrow"><button class="btn' + (da ? ' ghost' : '') + '" data-nr="1"' + (da ? ' disabled' : '') + '>' + (da ? 'Heute schon versorgt' : w ? 'Versorgen und einsammeln' : 'Stallrunde machen') + '</button></div>'; }
   h += '<div class="btnrow nKn">' + M.knoepfe(o, d).filter(Boolean).map(([a, t, an]) => '<button class="btn ghost" data-na="' + a + '"' + (an ? '' : ' disabled') + '>' + esc(t) + '</button>').join('') + '</div>';

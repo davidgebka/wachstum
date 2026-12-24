@@ -62,7 +62,7 @@ const roofCatch = (k) => { if (GEL.innen) return GARD.lawn.w * (GARD.lawn.d - (G
 // Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen
 // Strom je Region (F6): 'solar' vom Dach mit Akku, 'netz' fester Anschluss am Haus, 'ohne' gar kein Strom
 const stromArt = () => (!regCan('power') ? 'ohne' : regF('strom') || 'solar');
-const solarMax = (k) => (stromArt() !== 'solar' || !GIBT.huette ? 0 : ({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
+const solarMax = (k) => (stromArt() !== 'solar' || !gabEs('solar') || !GIBT.huette ? 0 : ({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
 
 // ---------- Strom (Roadmap Phase 6.5): Verbraucher und Einstellungen, das Modell steht in 46-strom.js ----------
 // Verbraucher: Bedarf in kWh am Tag, aufgeteilt in Tag und Abend
@@ -119,7 +119,7 @@ const CRAFT = {
   nest: { n: 'Nistkasten', steps: [['any', 1, 'Bretter zuschneiden'], ['any', 1, 'Zusammenbauen, Flugloch 28 mm']] }
 };
 // Welche Ausbauten es in der Region gibt: ohne Strom keine Pumpe und kein Sprenkler, dafür der Tropfschlauch mit Gefälle; der Hahn braucht eine Leitung
-const upFrei = (k) => (UPS[k].haus ? !!THAUS : (k === 'bench' || k === 'tools') && !GIBT.huette ? false : (k === 'tank500' || k === 'pump' || k === 'gefaelle') && !GIBT.speicher ? false : k === 'tank500' ? !tankMass().kap && !Number.isFinite(REG.waterCap) : k === 'gefaelle' ? stromArt() === 'ohne' : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' : k === 'hahn' ? regCan('tap') : true);
+const upFrei = (k) => gabEs('up:' + k) && (UPS[k].haus ? !!THAUS : (k === 'bench' || k === 'tools') && !GIBT.huette ? false : (k === 'tank500' || k === 'pump' || k === 'gefaelle') && !GIBT.speicher ? false : k === 'tank500' ? !tankMass().kap && !Number.isFinite(REG.waterCap) : k === 'gefaelle' ? stromArt() === 'ohne' : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' : k === 'hahn' ? regCan('tap') : true);
 // Licht an der Werkbank: ohne Strom brennt die Petroleumlampe
 const werkLicht = (d) => stromArt() === 'ohne' || powOk('lamp', d);
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };

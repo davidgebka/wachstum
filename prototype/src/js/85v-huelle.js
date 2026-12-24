@@ -24,7 +24,7 @@ const hLage = (b, d) => { const K = hAn(b, d), q = dI(d); if (!K) return ''; con
 const hVorher = (b, k) => { const p = b ? hPasst(b, k) : null; return p && p.nein ? p.nein : ''; };
 const hDialog = (b) => {
   if (b && b.huelle) { hInfo(b); return; }
-  const B = GARD.build, ks = Object.keys(HUELLE), bild = artBilder(ks, (G, k) => G.add(huelleModell(k, { w: 1.8, d: k === 'kasten' ? 0.9 : 1.2, hb: 0.05, s: 0, tuer: k === 'haus' ? 2 : 0 })));
+  const B = GARD.build, ks = zeitListe('huelle:', Object.keys(HUELLE)), bild = artBilder(ks, (G, k) => G.add(huelleModell(k, { w: 1.8, d: k === 'kasten' ? 0.9 : 1.2, hb: 0.05, s: 0, tuer: k === 'haus' ? 2 : 0 })));
   modal('<div class="kicker">' + (b ? beetN(b) : 'Beete & Boden') + '</div><h2 id="dlgT">Unter Glas und Folie</h2><div class="note">Drinnen ist es wärmer: früher säen, länger ernten, und die Blätter bleiben trocken. Dafür kommt kein Regen hinein, und an warmen Tagen musst du lüften.</div>' + (B ? '<div class="note"><b>Es läuft schon eine Baustelle.</b> ' + esc(buildLine(B)) + '</div>' : '') + '<div class="dekoGrid">'
     + ks.map((k) => { const nein = hVorher(b, k); return '<div class="dekoCard artCard">' + (bild[k] ? '<img src="' + bild[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + esc(hName(k)) + '</b><small>' + esc(hSatz(k)) + ' · ' + buildDays(hSchritte(k)) + ' Arbeitstage' + (nein ? ' · ' + esc(nein) : '') + '</small></div><button class="btn" data-hu="' + k + '"' + (B || nein ? ' disabled' : '') + '>' + (b ? 'Bauen' : 'Platz wählen') + '</button></div>'; }).join('') + '</div>',
   (el) => el.querySelectorAll('[data-hu]').forEach((q) => { q.onclick = () => { dlgClose = null; dlg.close(); if (b) hBaut(b, q.dataset.hu); else hPlaceStart(q.dataset.hu); }; }));

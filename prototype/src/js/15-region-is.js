@@ -138,7 +138,7 @@ REGDEF.is = (S) => ({
     ]
   },
   props: { dielen: [TOPF.holz, TOPF.sand, TOPF.holz], wallStones: [TOPF.sand, TOPF.sand, TOPF.schnee], barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.zinnober, TOPF.schiefer], scareHats: [TOPF.ocker, TOPF.schiefer] },
-  era: '2030', well: 'heisswasser', werkzeug: 'leicht', scheuche: 'peysa',
+  jahr: 2030, welt: 'nordeuropa', well: 'heisswasser', werkzeug: 'leicht', scheuche: 'peysa',
   momente: [[40, 'Das Licht kommt zurück'], [113, 'Erster Sommertag'], [172, 'Mittsommer'], [225, 'Haupternte'], [283, 'Die Lampen gehen an'], [355, 'Kürzester Tag']],
   feste: [
     { d: 22, n: 'Þorrablót', t: 'Ende Januar beginnt der alte Wintermonat Þorri. Man isst zusammen, was der Herbst haltbar gemacht hat.', say: 'Er til rúgbrauð?' },

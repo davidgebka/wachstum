@@ -6,7 +6,7 @@ const gastFehlt = (r, k, V) => { // '' = mitnehmbar
   const g = (REG.gaeste || {})[k]; if (typeof g === 'string') return g; if (!gastPasst(k)) return 'Passt nicht ins Klima hier'; if (PROFILE.unlocks.allFree) return '';
   if (!V.da) return 'Der andere Garten hat noch nicht begonnen'; return CROP[k] ? (V.samen[k] ? '' : 'Dort erst einmal ernten') : V.baum.has(k) ? '' : 'Dort erst einen Baum pflanzen';
 };
-const gastListe = (r) => { const R = REGIONS[r]; return (R.crops || []).filter((k) => CROP[k] && !REG.crops.includes(k)).concat((R.trees || []).filter((k) => OBST[k] && !REG.trees.includes(k))); };
+const gastListe = (r) => { const R = REGIONS[r]; return (R.crops || []).filter((k) => CROP[k] && !REG.crops.includes(k) && gabEs('kult:' + k)).concat((R.trees || []).filter((k) => OBST[k] && !REG.trees.includes(k) && gabEs('obst:' + k))); };
 CMD.mitnehmen = (r, k) => {
   if (!REGIONS[r] || r === REGK || !gastListe(r).includes(k) || st.mit[k] || gastFehlt(r, k, gastVorrat(r))) return false;
   st.mit[k] = r; gastEinrichten(k); if (CROP[k]) { if (!CANDS.includes(k)) CANDS.splice(CANDS.length - 1, 0, k); }

@@ -21,7 +21,7 @@ const FORM = kat('FORM', {
     t: 'Rinnen mit Nährlösung statt Erde, eine Pumpe hält sie in Bewegung. Salat, Kräuter und Erdbeeren wachsen schneller und brauchen wenig Wasser. Alle zwei Wochen muss Lösung nachgefüllt werden, und ohne Strom trocknen die Wurzeln schnell.',
     schritte: [['any', 1, 'Gestell aufbauen'], ['any', 1, 'Rinnen und Pumpe anschließen'], ['any', 1, 'Nährlösung ansetzen']] }
 });
-const formFrei = (k) => !FORM[k].haus || !!(THAUS && THAUS[FORM[k].haus]); // haus: nur im beheizten Glashaus (29t-treibhaus.js)
+const formFrei = (k) => gabEs('form:' + k) && (!FORM[k].haus || !!(THAUS && THAUS[FORM[k].haus])); // haus: nur im beheizten Glashaus (29t-treibhaus.js)
 // Handgriffe, die ein Beet mit Erde voraussetzen; alles andere (ernten, Vlies, anbinden, Läuse abspritzen) geht überall
 const BEDTUN = { water: 'gießen', comp: 'Kompost geben', weed: 'jäten', slug: 'Schnecken', collar: 'Schneckenkragen', twigs: 'Zweige stecken', jauche: 'Jauche', cover: 'abdecken', gmulch: 'Grasmulch', nputz: 'Hühner', nfuehr: 'Laufenten', nwolle: 'Wollring' };
 const bedFeld = (b, f) => { if (!b) return undefined; const F = b.form && FORM[b.form.k]; return F && F[f] !== undefined ? F[f] : (SOIL[b.type] || {})[f]; };

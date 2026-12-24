@@ -1,0 +1,56 @@
+// ---------- Was es wann und wo gab (Etappe R, E33) ----------
+// Regel (docs/regionen/REGELWERK.md, 5): Ort und Jahr zählen zusammen. Jede Region nennt REG.jahr und REG.welt, der Katalog ein „gibt es ab“:
+//   eine Zahl = überall ab diesem Jahr (Technik) · { gegend: Jahr, …, alle: Jahr } = je Weltgegend, alle = überall sonst · 0 = seit alter Zeit
+// Fehlt die Weltgegend, gab es das Ding dort nicht; tests/check-regions.js meldet die Lücke für jede spielbare Region.
+// Was es nicht gab, taucht in keiner Auswahl auf. Was schon im Garten steht (alter Spielstand), bleibt stehen.
+// Kleidung ist die Ausnahme: Sie bleibt wählbar, aber niemand trägt sie dort von allein (zeitKleid).
+// Quellen und was davon geschätzt ist: docs/modell.md, „Zeit“. Jahre heißen „spätestens“: Sie sperren nur das Unmögliche.
+const WELTGEGEND = ['mitteleuropa', 'nordeuropa', 'mittelmeer', 'levante', 'ostasien', 'nordamerika', 'mesoamerika', 'ostafrika', 'suedasien', 'ozeanien'];
+const HANDEL = 1970; // ab hier gab es fremdes Saatgut im Versand, auch ohne eigene Anbautradition (Annahme)
+// Pflanzen: Mitteleuropa, Nordeuropa, Mittelmeer, Ostasien. Nordeuropa meint den hohen Norden: vieles erst mit den ersten beheizten Gewächshäusern (1924).
+// Weitere Weltgegenden kommen dazu, wenn dort eine Region entsteht.
+const PFLZEIT = {
+  T: [1550, 1924, 1544, 1670], b: [0, 1924, 0, 1700], M: [0, 1850, 0, 1870], B: [1550, 1924, 1550, 1650], G: [1850, 1900, 1900, HANDEL], K: [1550, 1900, 1550, 1870], E: [1550, 1924, 0, 1870],
+  C: [0, 1800, 0, 1650], Z: [0, 1850, 0, 1871], S: [0, 1850, 0, 1870], F: [0, 1900, 0, HANDEL], P: [1650, 1760, 1600, 1598], Q: [1550, 1924, 1550, 1600], R: [1780, 1924, 1780, 1870], L: [0, 1850, 0, 1870],
+  U: [1550, 1924, 0, 0], Y: [HANDEL, HANDEL, 1901, HANDEL], W: [1600, 1924, 0, 0], D: [1550, 1850, 0, 1870], N: [1300, 1900, 1200, 1650], J: [0, 1850, 0, 1870], X: [0, 1850, 0, 1870], A: [0, 1900, 0, 1700],
+  H: [0, 1850, 0, 1870], V: [0, 1850, 0, 1870], I: [1550, 1924, 1550, 1650], c: [0, 1800, 0, 1870], t: [0, 0, 0, 1870], s: [0, 1850, 0, 1870], m: [1750, 1850, 1750, 1870], h: [1800, 1850, 1850, 1870],
+  u: [1650, 1900, 1620, 1870], j: [1500, 1800, 1800, 1870], q: [1500, 1850, 1500, 1870], l: [1550, HANDEL, 1500, 1600], a: [1550, HANDEL, 1450, 1870], f: [1700, HANDEL, 1600, 1870], e: [1600, 1924, 1300, 800],
+  r: [0, 1924, 0, 1870], o: [0, 1900, 0, 1870], p: [HANDEL, HANDEL, 1550, HANDEL], d: [HANDEL, HANDEL, HANDEL, 0], y: [1900, HANDEL, HANDEL, 0], i: [HANDEL, HANDEL, HANDEL, 0], n: [HANDEL, HANDEL, HANDEL, 0],
+  g: [HANDEL, HANDEL, HANDEL, 0], 'é': [1550, 1924, 1550, 1650], 'ó': [1650, 1850, 1850, 1870], 'á': [0, 1800, 0, 1870], 'ú': [HANDEL, HANDEL, HANDEL, 0], 'ö': [0, 1900, 0, 0]
+};
+const OBSTZEIT = {
+  apfel: [0, 1900, 0, 1871], birne: [0, 1900, 0, 0], kirsche: [0, 1900, 0, 1871], zwetschge: [0, 1900, 0, 1871], olive: [HANDEL, HANDEL, 0, 1908], feige: [0, 1924, 0, 1650], zitrone: [1650, 1924, 1000, 1870],
+  kaki: [HANDEL, HANDEL, 1870, 0], yuzu: [HANDEL, HANDEL, HANDEL, 0], ume: [HANDEL, HANDEL, HANDEL, 0], banane: [1850, 1945, 1850, 1870]
+};
+const WALDZEIT = { linde: [0, 1900, 0, HANDEL], birke: [0, 0, 0, 0], eiche: [0, HANDEL, 0, 0], walnuss: [0, HANDEL, 0, 1700], kiefer: [0, 1900, 0, 0], ahorn: [1850, HANDEL, 1850, 0], pinie: [1850, HANDEL, 0, HANDEL], zypresse: [1850, HANDEL, 0, HANDEL], steineiche: [1850, HANDEL, 0, HANDEL] };
+const zeitSpalten = (pre, T) => Object.fromEntries(Object.entries(T).map(([k, a]) => [pre + k, Object.fromEntries(['mitteleuropa', 'nordeuropa', 'mittelmeer', 'ostasien'].map((w, i) => [w, a[i]]))]));
+const ZEIT = Object.assign({
+  // Regenspeicher, Kompost, Rankhilfen
+  'tank:tonne': 0, 'tank:fass': 0, 'tank:zisterne': 0, 'tank:ibc': 1980, 'tank:amamizu': { ostasien: 1985, alle: 2000 }, 'tank:ring': 1920,
+  'komp:latten': 0, 'komp:draht': 1870, 'komp:thermo': 1980, 'komp:miete': 0, 'komp:bokashi': { ostasien: 1982, alle: 2000 }, 'komp:wurm': 1982,
+  'rank:bambus': { ostasien: 0, alle: 1850 }, 'rank:canne': { mittelmeer: 0, alle: 1950 }, 'rank:spalier': 0, 'rank:pyramide': 0, 'rank:spirale': 1960,
+  // Schuppen: Bauart, Wand, Dach
+  'stil:gartenhaus': 0, 'stil:rustico': 0, 'stil:naya': 0, 'stil:engawa': 0, 'stil:kiste': 0,
+  // unter Glas und Folie, Beetformen
+  'huelle:kasten': { mitteleuropa: 1600, nordeuropa: 1850, mittelmeer: 1600, alle: 1850 }, 'huelle:tunnel': 1955, 'huelle:haus': 1850, 'huelle:auto': 1960,
+  'form:huegel': 1965, 'form:spirale': 1978, 'form:keyhole': { ostafrika: 1995, alle: 2005 }, 'form:rinne': 1970,
+  // Ausbauten mit Technik
+  'up:bench': 0, 'up:tools': 0, 'up:pump': 1950, 'up:hahn': 1880, 'up:sprinkler': 1900, 'up:gefaelle': 1965, 'up:tank500': 0, 'up:schirm': 1970, 'up:stromkreis': 1900, solar: 1995,
+  // Möbel
+  'deko:plastikstuhl': 1960, 'deko:holzbank': 0, 'deko:gelbebank': 0, 'deko:metalltisch': 1850, 'deko:seidenlaterne': { ostasien: 0, alle: 1870 }, 'deko:dusche': 1900, 'deko:monobloc': 1972, 'deko:regal': 1900, 'deko:brunnen': 0, 'deko:kuebel': 0,
+  // Tiere
+  'pet:hund': 0, 'pet:katze': 0, 'pet:schildkroete': { mittelmeer: 0, levante: 0, alle: 1850 },
+  'nutz:huhn': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 0 }, 'nutz:biene': { mitteleuropa: 0, nordeuropa: 1930, mittelmeer: 0, ostasien: 0 }, 'nutz:ente': { mitteleuropa: 1950, nordeuropa: 1950, mittelmeer: 1950, ostasien: 0 },
+  'nutz:schaf': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:ziege': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:seide': { mitteleuropa: 1750, nordeuropa: HANDEL, mittelmeer: 1200, ostasien: 0 },
+  // Leerlauf und Kleidung; was hier nicht steht (Hemd, Rock, Strohhut …), ist alt
+  'geste:phone': 2005,
+  'hat:kappe': 1850, 'hat:basecap': 1950, 'hat:basken': 1850, 'hat:fischer': 1900, 'hat:sugegasa': { ostasien: 0, alle: 1950 }, 'topArt:tee': 1920, 'topArt:pulli': 1890, 'topArt:badeanzug': 1900, 'pants:latz': 1890, 'pants:shorts': 1930,
+  'bootArt:gummi': 1855, 'glasses:rund': 1300, 'glasses:eckig': 1900, 'glasses:sonnenbrille': 1930, 'over:hanten': { ostasien: 1700, alle: 1950 }, 'pattern:passe': { nordeuropa: 1950, alle: 1960 },
+  // Roboter: 1995 kam der erste Mähroboter in den Handel; der Helfer auf Rollen ist nahe Zukunft
+  'robo:maeher': 1995, 'robo:helfer': 2028
+}, zeitSpalten('kult:', PFLZEIT), zeitSpalten('obst:', OBSTZEIT), zeitSpalten('wald:', WALDZEIT));
+// Gab es das in dieser Region? Ohne Eintrag gilt ja: Dann fehlt er im Katalog, und die Prüfung meldet es
+const gabEs = (id, R = REG) => { const z = ZEIT[id], j = Number.isFinite(R.jahr) ? R.jahr : 2026; if (z === undefined) return true; const v = typeof z === 'number' ? z : z[R.welt] != null ? z[R.welt] : z.alle; return v != null && j >= v; };
+const zeitListe = (pre, ks) => ks.filter((k) => gabEs(pre + k)); // Schlüssel eines Katalogs, die es hier gibt
+const zeitKat = (pre, K) => Object.fromEntries(Object.entries(K).filter(([k]) => gabEs(pre + k)));
+const zeitKleid = (k, L) => L.filter((v) => gabEs(k + ':' + v)); // was die Figur von allein anzieht (Würfel, erste Figur)

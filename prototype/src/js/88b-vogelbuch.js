@@ -38,7 +38,7 @@ const drawVb = (cv, k, seen) => {
 };
 const birdBook = () => {
   const y = st.year, list = REG.birds, seen = vbYear(y);
-  let h = '<div class="kicker">' + REG.n + ' · ' + seen.length + ' von ' + list.length + ' Arten in ' + y + ' · ' + vbPts(y) + ' Punkte</div><h2 id="dlgT">Vogelbuch</h2>';
+  let h = '<div class="kicker">' + REG.n + ' · ' + seen.length + ' von ' + list.length + ' Arten in ' + jahrT(y) + ' · ' + vbPts(y) + ' Punkte</div><h2 id="dlgT">Vogelbuch</h2>';
   h += '<div class="note">Tippe Vögel im Garten an, um sie einzutragen. Jede Art zählt einmal im Jahr, seltene bringen mehr Punkte. '
     + (GARD.feeder ? mj('Ein volles Futterhaus lockt von November bis März Finken, Meisen und Wintergäste an.') : 'Mit einem Futterhaus kommen im Winter mehr Arten.') + '</div>';
   h += '<div class="vbGrid">' + list.map((b) => {

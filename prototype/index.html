@@ -4592,12 +4592,14 @@ let TODAY = 141, NOWY = 2026;
 let MVOR = 0; // so viele Monate beginnt das Gartenjahr nach dem Januar; setzt 15-region.js
 const tagInJahr = (m, d) => { for (let i = 0, q = m; i < 12; i++, q = (q + 11) % 12) { if (q === MVOR % 12) return d; d += MD[(q + 11) % 12]; } return d; }; // Monat 0–11 und Tag → Tag im Gartenjahr
 const jahrVon = (y, m) => (m < MVOR ? y + 1 : y); // Kalenderjahr zu Gartenjahr und Monat
-const jahrT = (y) => (MVOR ? y + '/' + String((y + 1) % 100).padStart(2, '0') : '' + y);
+let ZVOR = 0, ECHTKAL = false; // Zeit der Region: Das Spiel rechnet überall ab 2026, gezeigt wird ab REG.jahr (15-region.js); mit echtem Kalender gilt das echte Jahr
+const jahrZ = (y) => (ECHTKAL ? y : y + ZVOR); // Jahr, wie es im Garten heißt
+const jahrT = (y0, y = jahrZ(y0)) => (MVOR ? y + '/' + String((y + 1) % 100).padStart(2, '0') : '' + y);
 const dreh12 = (a, n = MVOR) => (n && Array.isArray(a) && a.length === 12 ? a.slice(n).concat(a.slice(0, n)) : a); // Januar … Dezember → ab Beginn des Gartenjahrs
 const realNow = () => { const n = new Date(), m = n.getMonth(); return [n.getFullYear() - (m < MVOR ? 1 : 0), Math.min(365, tagInJahr(m, m === 1 ? Math.min(28, n.getDate()) : n.getDate()))]; };
-const setCalendar = (real) => { if (real) [NOWY, TODAY] = realNow(); else { NOWY = 2026; TODAY = 141; } };
+const setCalendar = (real) => { ECHTKAL = !!real; if (real) [NOWY, TODAY] = realNow(); else { NOWY = 2026; TODAY = 141; } };
 const WDN = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-const wdOf = (y, d) => { const [dd, m] = dm(d); return WDN[new Date(jahrVon(y, m), m, dd).getDay()]; }; // Tag im Jahr ohne Schalttag
+const wdOf = (y, d) => { const [dd, m] = dm(d); return WDN[new Date(jahrZ(jahrVon(y, m)), m, dd).getDay()]; }; // Tag im Jahr ohne Schalttag
 const MON = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 const MONL = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
@@ -4625,6 +4627,62 @@ const PROFILE = (() => {
   return { reg: p && typeof p.reg === 'string' && /^[a-z]{2,8}$/.test(p.reg) ? p.reg : 'sued', st: p && p.st && typeof p.st === 'object' && !Array.isArray(p.st) ? p.st : null, unlocks: u };
 })();
 const gardKey = (r) => (r === 'sued' ? 'wachstum-prototyp-v1' : 'wachstum-garten-' + r);
+// ---------- Was es wann und wo gab (Etappe R, E33) ----------
+// Regel (docs/regionen/REGELWERK.md, 5): Ort und Jahr zählen zusammen. Jede Region nennt REG.jahr und REG.welt, der Katalog ein „gibt es ab“:
+//   eine Zahl = überall ab diesem Jahr (Technik) · { gegend: Jahr, …, alle: Jahr } = je Weltgegend, alle = überall sonst · 0 = seit alter Zeit
+// Fehlt die Weltgegend, gab es das Ding dort nicht; tests/check-regions.js meldet die Lücke für jede spielbare Region.
+// Was es nicht gab, taucht in keiner Auswahl auf. Was schon im Garten steht (alter Spielstand), bleibt stehen.
+// Kleidung ist die Ausnahme: Sie bleibt wählbar, aber niemand trägt sie dort von allein (zeitKleid).
+// Quellen und was davon geschätzt ist: docs/modell.md, „Zeit“. Jahre heißen „spätestens“: Sie sperren nur das Unmögliche.
+const WELTGEGEND = ['mitteleuropa', 'nordeuropa', 'mittelmeer', 'levante', 'ostasien', 'nordamerika', 'mesoamerika', 'ostafrika', 'suedasien', 'ozeanien'];
+const HANDEL = 1970; // ab hier gab es fremdes Saatgut im Versand, auch ohne eigene Anbautradition (Annahme)
+// Pflanzen: Mitteleuropa, Nordeuropa, Mittelmeer, Ostasien. Nordeuropa meint den hohen Norden: vieles erst mit den ersten beheizten Gewächshäusern (1924).
+// Weitere Weltgegenden kommen dazu, wenn dort eine Region entsteht.
+const PFLZEIT = {
+  T: [1550, 1924, 1544, 1670], b: [0, 1924, 0, 1700], M: [0, 1850, 0, 1870], B: [1550, 1924, 1550, 1650], G: [1850, 1900, 1900, HANDEL], K: [1550, 1900, 1550, 1870], E: [1550, 1924, 0, 1870],
+  C: [0, 1800, 0, 1650], Z: [0, 1850, 0, 1871], S: [0, 1850, 0, 1870], F: [0, 1900, 0, HANDEL], P: [1650, 1760, 1600, 1598], Q: [1550, 1924, 1550, 1600], R: [1780, 1924, 1780, 1870], L: [0, 1850, 0, 1870],
+  U: [1550, 1924, 0, 0], Y: [HANDEL, HANDEL, 1901, HANDEL], W: [1600, 1924, 0, 0], D: [1550, 1850, 0, 1870], N: [1300, 1900, 1200, 1650], J: [0, 1850, 0, 1870], X: [0, 1850, 0, 1870], A: [0, 1900, 0, 1700],
+  H: [0, 1850, 0, 1870], V: [0, 1850, 0, 1870], I: [1550, 1924, 1550, 1650], c: [0, 1800, 0, 1870], t: [0, 0, 0, 1870], s: [0, 1850, 0, 1870], m: [1750, 1850, 1750, 1870], h: [1800, 1850, 1850, 1870],
+  u: [1650, 1900, 1620, 1870], j: [1500, 1800, 1800, 1870], q: [1500, 1850, 1500, 1870], l: [1550, HANDEL, 1500, 1600], a: [1550, HANDEL, 1450, 1870], f: [1700, HANDEL, 1600, 1870], e: [1600, 1924, 1300, 800],
+  r: [0, 1924, 0, 1870], o: [0, 1900, 0, 1870], p: [HANDEL, HANDEL, 1550, HANDEL], d: [HANDEL, HANDEL, HANDEL, 0], y: [1900, HANDEL, HANDEL, 0], i: [HANDEL, HANDEL, HANDEL, 0], n: [HANDEL, HANDEL, HANDEL, 0],
+  g: [HANDEL, HANDEL, HANDEL, 0], 'é': [1550, 1924, 1550, 1650], 'ó': [1650, 1850, 1850, 1870], 'á': [0, 1800, 0, 1870], 'ú': [HANDEL, HANDEL, HANDEL, 0], 'ö': [0, 1900, 0, 0]
+};
+const OBSTZEIT = {
+  apfel: [0, 1900, 0, 1871], birne: [0, 1900, 0, 0], kirsche: [0, 1900, 0, 1871], zwetschge: [0, 1900, 0, 1871], olive: [HANDEL, HANDEL, 0, 1908], feige: [0, 1924, 0, 1650], zitrone: [1650, 1924, 1000, 1870],
+  kaki: [HANDEL, HANDEL, 1870, 0], yuzu: [HANDEL, HANDEL, HANDEL, 0], ume: [HANDEL, HANDEL, HANDEL, 0], banane: [1850, 1945, 1850, 1870]
+};
+const WALDZEIT = { linde: [0, 1900, 0, HANDEL], birke: [0, 0, 0, 0], eiche: [0, HANDEL, 0, 0], walnuss: [0, HANDEL, 0, 1700], kiefer: [0, 1900, 0, 0], ahorn: [1850, HANDEL, 1850, 0], pinie: [1850, HANDEL, 0, HANDEL], zypresse: [1850, HANDEL, 0, HANDEL], steineiche: [1850, HANDEL, 0, HANDEL] };
+const zeitSpalten = (pre, T) => Object.fromEntries(Object.entries(T).map(([k, a]) => [pre + k, Object.fromEntries(['mitteleuropa', 'nordeuropa', 'mittelmeer', 'ostasien'].map((w, i) => [w, a[i]]))]));
+const ZEIT = Object.assign({
+  // Regenspeicher, Kompost, Rankhilfen
+  'tank:tonne': 0, 'tank:fass': 0, 'tank:zisterne': 0, 'tank:ibc': 1980, 'tank:amamizu': { ostasien: 1985, alle: 2000 }, 'tank:ring': 1920,
+  'komp:latten': 0, 'komp:draht': 1870, 'komp:thermo': 1980, 'komp:miete': 0, 'komp:bokashi': { ostasien: 1982, alle: 2000 }, 'komp:wurm': 1982,
+  'rank:bambus': { ostasien: 0, alle: 1850 }, 'rank:canne': { mittelmeer: 0, alle: 1950 }, 'rank:spalier': 0, 'rank:pyramide': 0, 'rank:spirale': 1960,
+  // Schuppen: Bauart, Wand, Dach
+  'stil:gartenhaus': 0, 'stil:rustico': 0, 'stil:naya': 0, 'stil:engawa': 0, 'stil:kiste': 0,
+  // unter Glas und Folie, Beetformen
+  'huelle:kasten': { mitteleuropa: 1600, nordeuropa: 1850, mittelmeer: 1600, alle: 1850 }, 'huelle:tunnel': 1955, 'huelle:haus': 1850, 'huelle:auto': 1960,
+  'form:huegel': 1965, 'form:spirale': 1978, 'form:keyhole': { ostafrika: 1995, alle: 2005 }, 'form:rinne': 1970,
+  // Ausbauten mit Technik
+  'up:bench': 0, 'up:tools': 0, 'up:pump': 1950, 'up:hahn': 1880, 'up:sprinkler': 1900, 'up:gefaelle': 1965, 'up:tank500': 0, 'up:schirm': 1970, 'up:stromkreis': 1900, solar: 1995,
+  // Möbel
+  'deko:plastikstuhl': 1960, 'deko:holzbank': 0, 'deko:gelbebank': 0, 'deko:metalltisch': 1850, 'deko:seidenlaterne': { ostasien: 0, alle: 1870 }, 'deko:dusche': 1900, 'deko:monobloc': 1972, 'deko:regal': 1900, 'deko:brunnen': 0, 'deko:kuebel': 0,
+  // Tiere
+  'pet:hund': 0, 'pet:katze': 0, 'pet:schildkroete': { mittelmeer: 0, levante: 0, alle: 1850 },
+  'nutz:huhn': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 0 }, 'nutz:biene': { mitteleuropa: 0, nordeuropa: 1930, mittelmeer: 0, ostasien: 0 }, 'nutz:ente': { mitteleuropa: 1950, nordeuropa: 1950, mittelmeer: 1950, ostasien: 0 },
+  'nutz:schaf': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:ziege': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:seide': { mitteleuropa: 1750, nordeuropa: HANDEL, mittelmeer: 1200, ostasien: 0 },
+  // Leerlauf und Kleidung; was hier nicht steht (Hemd, Rock, Strohhut …), ist alt
+  'geste:phone': 2005,
+  'hat:kappe': 1850, 'hat:basecap': 1950, 'hat:basken': 1850, 'hat:fischer': 1900, 'hat:sugegasa': { ostasien: 0, alle: 1950 }, 'topArt:tee': 1920, 'topArt:pulli': 1890, 'topArt:badeanzug': 1900, 'pants:latz': 1890, 'pants:shorts': 1930,
+  'bootArt:gummi': 1855, 'glasses:rund': 1300, 'glasses:eckig': 1900, 'glasses:sonnenbrille': 1930, 'over:hanten': { ostasien: 1700, alle: 1950 }, 'pattern:passe': { nordeuropa: 1950, alle: 1960 },
+  // Roboter: 1995 kam der erste Mähroboter in den Handel; der Helfer auf Rollen ist nahe Zukunft
+  'robo:maeher': 1995, 'robo:helfer': 2028
+}, zeitSpalten('kult:', PFLZEIT), zeitSpalten('obst:', OBSTZEIT), zeitSpalten('wald:', WALDZEIT));
+// Gab es das in dieser Region? Ohne Eintrag gilt ja: Dann fehlt er im Katalog, und die Prüfung meldet es
+const gabEs = (id, R = REG) => { const z = ZEIT[id], j = Number.isFinite(R.jahr) ? R.jahr : 2026; if (z === undefined) return true; const v = typeof z === 'number' ? z : z[R.welt] != null ? z[R.welt] : z.alle; return v != null && j >= v; };
+const zeitListe = (pre, ks) => ks.filter((k) => gabEs(pre + k)); // Schlüssel eines Katalogs, die es hier gibt
+const zeitKat = (pre, K) => Object.fromEntries(Object.entries(K).filter(([k]) => gabEs(pre + k)));
+const zeitKleid = (k, L) => L.filter((v) => gabEs(k + ':' + v)); // was die Figur von allein anzieht (Würfel, erste Figur)
 // ---------- Kennungen: jede Funktion, die das Tutorial einführt, hat eine Kennung (docs/archiv/roadmap-bis-v0.45.md, D4) ----------
 // Das Tutorial zeigt nie auf feste Knöpfe, sondern auf Kennungen. Dieses Verzeichnis ordnet jeder Kennung ihre Bedienelemente zu.
 // Wird ein Knopf verlegt (Interface-Review), ändert sich nur der Selektor hier; Tutorial und Sperre folgen von allein.
@@ -4709,6 +4767,7 @@ const unlockMet = (rule) => {
   return false;
 };
 const isFrei = (id) => {
+  if (!gabEs(id)) return false; // gab es hier und damals nicht (12a-zeit.js)
   const rule = UNLOCKS[id];
   if (!rule) return true;
   return unlockMet(rule);
@@ -4915,7 +4974,7 @@ REGDEF.is = (S) => ({
     ]
   },
   props: { dielen: [TOPF.holz, TOPF.sand, TOPF.holz], wallStones: [TOPF.sand, TOPF.sand, TOPF.schnee], barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.zinnober, TOPF.schiefer], scareHats: [TOPF.ocker, TOPF.schiefer] },
-  era: '2030', well: 'heisswasser', werkzeug: 'leicht', scheuche: 'peysa',
+  jahr: 2030, welt: 'nordeuropa', well: 'heisswasser', werkzeug: 'leicht', scheuche: 'peysa',
   momente: [[40, 'Das Licht kommt zurück'], [113, 'Erster Sommertag'], [172, 'Mittsommer'], [225, 'Haupternte'], [283, 'Die Lampen gehen an'], [355, 'Kürzester Tag']],
   feste: [
     { d: 22, n: 'Þorrablót', t: 'Ende Januar beginnt der alte Wintermonat Þorri. Man isst zusammen, was der Herbst haltbar gemacht hat.', say: 'Er til rúgbrauð?' },
@@ -5377,7 +5436,7 @@ REGDEF.jp = (S) => ({
     ],
   },
   props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.kohle, TOPF.schieferblau, TOPF.bronze], scareHats: [TOPF.stroh, TOPF.schieferblau] },
-  era: '1980s',
+  jahr: 1985, welt: 'ostasien',
   monobloc: true,
   hedges: ['kamelie', 'tee', 'azalee', 'tot'],
   well: 'ido',
@@ -5832,7 +5891,7 @@ REGDEF.lig = (S) => ({
     scareCoats: [TOPF.terrakotta, TOPF.creme, TOPF.waldgruen, TOPF.schieferblau],
     scareHats: [TOPF.stroh, TOPF.bronze, TOPF.dunkelholz]
   },
-  era: '1990s',
+  jahr: 1995, welt: 'mittelmeer',
   monobloc: true,
   hedges: ['rosmarin', 'oleander', 'zypresse', 'tot'],
   well: 'pozzo',
@@ -6335,7 +6394,7 @@ REGIONS.sued = {
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
   props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.waldgruen, TOPF.terrakotta, TOPF.holz], scareHats: [TOPF.creme, TOPF.dunkelholz, TOPF.waldgruen] },
-  era: 'contemporary',
+  jahr: 2026, welt: 'mitteleuropa',
   monobloc: true,
   hedges: ['wild', 'hainbuche', 'liguster', 'tot'],
   well: 'pumpe',
@@ -6466,7 +6525,7 @@ REGIONS.sued = {
 Object.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });
 // Aus dem Profil; eine unbekannte Region (älterer oder fremder Stand) fällt auf Süddeutschland zurück.
 const REGK = REGIONS[PROFILE.reg] ? PROFILE.reg : 'sued', REG = REGIONS[REGK];
-MVOR = (REG.jahrAb || 1) - 1; if (MVOR) REG.birds = REG.birds.map((b) => Object.assign({}, b, { p: dreh12(b.p) })); // Gartenjahr der Region (10-datum.js)
+ZVOR = (REG.jahr || 2026) - 2026; MVOR = (REG.jahrAb || 1) - 1; if (MVOR) REG.birds = REG.birds.map((b) => Object.assign({}, b, { p: dreh12(b.p) })); // Gartenjahr der Region (10-datum.js)
 // R7: fehlt ein Feld im Paket, gilt das von Süddeutschland
 const regLocs = () => Object.keys(LOCS).filter((k) => LOCS[k].reg === REGK); // Standorte dieser Region
 const regCan = (k) => !REG.can || REG.can[k] !== false; // Schalter der Region: lawn, power, tap (REGELWERK.md)
@@ -7107,7 +7166,7 @@ const roofCatch = (k) => { if (GEL.innen) return GARD.lawn.w * (GARD.lawn.d - (G
 // Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen
 // Strom je Region (F6): 'solar' vom Dach mit Akku, 'netz' fester Anschluss am Haus, 'ohne' gar kein Strom
 const stromArt = () => (!regCan('power') ? 'ohne' : regF('strom') || 'solar');
-const solarMax = (k) => (stromArt() !== 'solar' || !GIBT.huette ? 0 : ({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
+const solarMax = (k) => (stromArt() !== 'solar' || !gabEs('solar') || !GIBT.huette ? 0 : ({ klein: 2, mittel: 3, gross: 4 })[(k && k.size) || 'mittel'] || 3);
 
 // ---------- Strom (Roadmap Phase 6.5): Verbraucher und Einstellungen, das Modell steht in 46-strom.js ----------
 // Verbraucher: Bedarf in kWh am Tag, aufgeteilt in Tag und Abend
@@ -7164,7 +7223,7 @@ const CRAFT = {
   nest: { n: 'Nistkasten', steps: [['any', 1, 'Bretter zuschneiden'], ['any', 1, 'Zusammenbauen, Flugloch 28 mm']] }
 };
 // Welche Ausbauten es in der Region gibt: ohne Strom keine Pumpe und kein Sprenkler, dafür der Tropfschlauch mit Gefälle; der Hahn braucht eine Leitung
-const upFrei = (k) => (UPS[k].haus ? !!THAUS : (k === 'bench' || k === 'tools') && !GIBT.huette ? false : (k === 'tank500' || k === 'pump' || k === 'gefaelle') && !GIBT.speicher ? false : k === 'tank500' ? !tankMass().kap && !Number.isFinite(REG.waterCap) : k === 'gefaelle' ? stromArt() === 'ohne' : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' : k === 'hahn' ? regCan('tap') : true);
+const upFrei = (k) => gabEs('up:' + k) && (UPS[k].haus ? !!THAUS : (k === 'bench' || k === 'tools') && !GIBT.huette ? false : (k === 'tank500' || k === 'pump' || k === 'gefaelle') && !GIBT.speicher ? false : k === 'tank500' ? !tankMass().kap && !Number.isFinite(REG.waterCap) : k === 'gefaelle' ? stromArt() === 'ohne' : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' : k === 'hahn' ? regCan('tap') : true);
 // Licht an der Werkbank: ohne Strom brennt die Petroleumlampe
 const werkLicht = (d) => stromArt() === 'ohne' || powOk('lamp', d);
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
@@ -7676,7 +7735,7 @@ const FORM = kat('FORM', {
     t: 'Rinnen mit Nährlösung statt Erde, eine Pumpe hält sie in Bewegung. Salat, Kräuter und Erdbeeren wachsen schneller und brauchen wenig Wasser. Alle zwei Wochen muss Lösung nachgefüllt werden, und ohne Strom trocknen die Wurzeln schnell.',
     schritte: [['any', 1, 'Gestell aufbauen'], ['any', 1, 'Rinnen und Pumpe anschließen'], ['any', 1, 'Nährlösung ansetzen']] }
 });
-const formFrei = (k) => !FORM[k].haus || !!(THAUS && THAUS[FORM[k].haus]); // haus: nur im beheizten Glashaus (29t-treibhaus.js)
+const formFrei = (k) => gabEs('form:' + k) && (!FORM[k].haus || !!(THAUS && THAUS[FORM[k].haus])); // haus: nur im beheizten Glashaus (29t-treibhaus.js)
 // Handgriffe, die ein Beet mit Erde voraussetzen; alles andere (ernten, Vlies, anbinden, Läuse abspritzen) geht überall
 const BEDTUN = { water: 'gießen', comp: 'Kompost geben', weed: 'jäten', slug: 'Schnecken', collar: 'Schneckenkragen', twigs: 'Zweige stecken', jauche: 'Jauche', cover: 'abdecken', gmulch: 'Grasmulch', nputz: 'Hühner', nfuehr: 'Laufenten', nwolle: 'Wollring' };
 const bedFeld = (b, f) => { if (!b) return undefined; const F = b.form && FORM[b.form.k]; return F && F[f] !== undefined ? F[f] : (SOIL[b.type] || {})[f]; };
@@ -16407,7 +16466,7 @@ const updDate = () => {
   const size = st.lvl === 'garden' ? BEDS.length + ' Beete, ' + AREA.toFixed(1).replace('.', ',') + ' m²' : (b.w.toFixed(1) + ' × ' + b.d.toFixed(1)).replace(/\./g, ',') + ' m, ' + bedArt(b);
   const r = WX.rain[dI(d)], tx = WX.tmax[dI(d)], tn = WX.tmin[dI(d)], wx = fmtDeg(tx) + ' °C' + (tn < 0.5 ? '<span class="grDat"> / Nacht ' + fmtDeg(tn) + ' °C</span>' : '') + ', ' + (r >= 0.5 ? wxWord(r, tx) + ' ' + r.toFixed(0) + ' mm' : 'trocken') + (THAUS ? '<span class="grDat"> · drinnen ' + fmtDeg(thDrinnen(dI(d))[0]) + ' °C</span>' : '');
   // am Handy genau zwei Zeilen (Tag, Wetter), damit nichts springt, wenn sich das Wetter ändert
-  $('#dateLine').innerHTML = '<span class="dZ">' + wdOf(st.year, d) + ' ' + dd + '. ' + (mq.matches && MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + jahrVon(st.year, m) + '</span><span class="dP"> · </span><span class="dZ">' + wx + '</span><span class="grDat"><span class="dP"> · </span>' + (st.lvl === 'garden' ? '<span class="ortT">' + esc(locNow().n.replace(/ \(.*/, '')) + '</span> · ' : '') + size + '</span>';
+  $('#dateLine').innerHTML = '<span class="dZ">' + wdOf(st.year, d) + ' ' + dd + '. ' + (mq.matches && MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + jahrZ(jahrVon(st.year, m)) + '</span><span class="dP"> · </span><span class="dZ">' + wx + '</span><span class="grDat"><span class="dP"> · </span>' + (st.lvl === 'garden' ? '<span class="ortT">' + esc(locNow().n.replace(/ \(.*/, '')) + '</span> · ' : '') + size + '</span>';
   const bd = $('#badge'), t = tod(); bd.style.display = d === t ? 'none' : 'block';
   bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + jahrT(st.year) : st.year < NOWY ? 'Rückblick · ' + jahrT(st.year) : d > t ? 'Vorschau · ' + (d - t) + (d - t === 1 ? ' Tag' : ' Tage') + ' voraus' : 'Rückblick · vor ' + (t - d) + (t - d === 1 ? ' Tag' : ' Tagen');
 };
@@ -16502,7 +16561,7 @@ const planBooksHtml = (d) => {
   const sOpen = typeof sillNow === 'function' ? sillNow(d).length : 0;
   return '<h3>Sammlung & Planung</h3><div class="bookGrid">'
     + '<button class="bookCard" data-act="nbuch"><b>Gartenbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
-    + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span><em>' + jn + ' Einträge ' + st.year + '</em></button>'
+    + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span><em>' + jn + ' Einträge ' + jahrT(st.year) + '</em></button>'
     + '<button class="bookCard" data-act="rot"><b>Fruchtfolge</b><span>Plan fürs nächste Jahr</span></button>'
     + '<button class="bookCard" data-act="shop"><b>Einkaufsliste</b><span>Saatgut & Bedarf</span></button>'
     + '<button class="bookCard" data-act="sill"><b>Fensterbank</b><span>Vorkultur in Töpfen</span><em>' + (sOpen ? sOpen + ' aktiv' : 'Ansehen') + '</em></button>'
@@ -16952,7 +17011,7 @@ const projBox = (t) => {
   const [a, b] = tProj, W = 300, H = 120, mk = Math.max(1, ...a.map((x) => x.kg), ...b.map((x) => x.kg)), X = (i) => 26 + i * (W - 36) / 9, Y = (v) => 12 + (1 - v / mk) * (H - 34);
   const line = (p, col, dash) => '<polyline fill="none" stroke="' + col + '" stroke-width="2.4"' + (dash ? ' stroke-dasharray="5 4"' : '') + ' points="' + p.map((x, i) => X(i).toFixed(1) + ',' + Y(x.kg).toFixed(1)).join(' ') + '"/>';
   let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="treeSvg" role="img" aria-label="Ertrag der nächsten zehn Jahre">' + line(a, UIC.ertragOhne, true) + line(b, UIC.ertragMit);
-  a.forEach((x, i) => { if (i % 3 === 0) h += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="currentColor" opacity=".6">' + x.y + '</text>'; });
+  a.forEach((x, i) => { if (i % 3 === 0) h += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="currentColor" opacity=".6">' + jahrZ(x.y) + '</text>'; });
   h += '<text x="4" y="' + (Y(mk) + 4).toFixed(1) + '" font-size="9" fill="currentColor" opacity=".6">' + kg(mk) + ' kg</text></svg>';
   const sum = (p) => p.reduce((s, x) => s + x.kg, 0);
   h += '<div class="note"><b style="color:' + UIC.ertragMit + '">Mit Erhaltungsschnitt und Ausdünnen</b>: ' + kg(sum(b)) + ' kg in zehn Jahren, nach zehn Jahren ' + m1t(b[9].H) + ' m hoch. <b style="color:' + UIC.ertragOhne + '">Ohne Schnitt</b>: ' + kg(sum(a)) + ' kg, ' + m1t(a[9].H) + ' m hoch, die Krone verdichtet und trägt im Wechsel. Wetter aus dem Klimamodell.' + ok('Modell') + '</div>';
@@ -17388,7 +17447,7 @@ const plSchritt3 = (c, P, d) => {
   return h + plFuss('<button class="btn" data-act="plGo">Einplanen</button>' + (n ? '<button class="btn ghost" data-act="plGo" data-n="1">Einplanen und Nachkultur wählen</button>' : ''), n);
 };
 // Tag im Gartenjahr ↔ Datumsfeld des Browsers (wie dm)
-const plIso = (q) => { const [dd, m] = dm(Math.min(365, q)); return jahrVon(st.year, m) + '-' + String(m + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0'); };
+const plIso = (q) => { const [dd, m] = dm(Math.min(365, q)); return jahrZ(jahrVon(st.year, m)) + '-' + String(m + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0'); };
 const plVonIso = (s) => { for (let q = 1; q <= 365; q++) if (plIso(q) === s) return q; return null; };
 
 // Maßnahmen: einmal, jede Woche oder bei Bedarf
@@ -18429,7 +18488,7 @@ const MOEBS = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 // ---------- Figur: zufällig zum Start, anpassen später ----------
 const chrRandom = (name, keepDef) => {
   const pick = (a) => a[Math.floor(Math.random() * a.length)], rnd = (k) => Math.floor(Math.random() * CHR[k].length);
-  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), beard: pick(['keiner', 'keiner', 'keiner', ...CHR.beard]), glasses: pick(['keine', 'keine', 'keine', ...CHR.glasses]), top: rnd('top'), topArt: pick(['tee', 'hemd', 'pulli', 'jacke']), over: pick(['keins', 'keins', ...chrOverNow()]), overC: rnd('overC'), face: pick(CHR.face), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(['hose', 'latz', 'shorts', 'rock']), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(CHR.hat.filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'keins', 'halstuch', 'guertel']), ...(Math.random() < 0.2 ? { freckles: true } : {}) };
+  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), beard: pick(['keiner', 'keiner', 'keiner', ...CHR.beard]), glasses: pick(['keine', 'keine', 'keine', ...zeitKleid('glasses', CHR.glasses)]), top: rnd('top'), topArt: pick(zeitKleid('topArt', ['tee', 'hemd', 'pulli', 'jacke'])), over: pick(['keins', 'keins', ...zeitKleid('over', chrOverNow())]), overC: rnd('overC'), face: pick(CHR.face), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(zeitKleid('pants', ['hose', 'latz', 'shorts', 'rock'])), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(zeitKleid('hat', CHR.hat).filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'keins', 'halstuch', 'guertel']), ...(Math.random() < 0.2 ? { freckles: true } : {}) };
   overKontrast(o);
   if (keepDef && typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def) Object.assign(o, { over: 'keins' }, REG.chr.def);
   return o;
@@ -19442,7 +19501,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
   const opts = (el) => {
     const box = el.querySelector('#kitOpts'); let h = '';
     if (tab === 'form' && amHaus()) h = row('Länge', 'size', Object.entries(ENGAWA).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist das Grundstück zu kurz' : '']));
-    else if (tab === 'form') h = row('Bauart', 'stil', Object.entries(SHEDSTIL).filter(([, A]) => !A.haus).filter(([k]) => stilFrei(k)).map(([k, A]) => [k, A.n])) + (() => { const z = Object.entries(SHEDSTIL).filter(([k, A]) => !A.haus && !stilFrei(k)).map(([, A]) => A.n); return z.length ? '<p class="sperr"><b>Ab Jahr 2:</b> ' + esc(z.join(', ')) + '</p>' : ''; })() + row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL).filter(([k]) => shedOk('wall').includes(k))) + row('Dachform', 'roof', Object.entries(SHEDROOF).filter(([k]) => shedOk('roof').includes(k)));
+    else if (tab === 'form') h = row('Bauart', 'stil', Object.entries(SHEDSTIL).filter(([, A]) => !A.haus).filter(([k]) => stilFrei(k)).map(([k, A]) => [k, A.n])) + (() => { const z = Object.entries(SHEDSTIL).filter(([k, A]) => !A.haus && !stilFrei(k) && gabEs('stil:' + k)).map(([, A]) => A.n); return z.length ? '<p class="sperr"><b>Ab Jahr 2:</b> ' + esc(z.join(', ')) + '</p>' : ''; })() + row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL).filter(([k]) => shedOk('wall').includes(k))) + row('Dachform', 'roof', Object.entries(SHEDROOF).filter(([k]) => shedOk('roof').includes(k)));
     if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).filter(([k]) => shedOk('cover').includes(k)).map(([k, C]) => [k, C.n])) + (stromArt() !== 'solar' ? '' : row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine'])));
     if (tab === 'tuer') h = row('Tür', 'door', (amHaus() ? [['einfach', 'Papiertüren (Shōji)'], ['doppel', 'Holzläden (Amado)']] : [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']]).filter(([k]) => shedOk('door').includes(k))) + row(amHaus() ? 'Geländer' : 'Fenster', 'win', (amHaus() ? [['kein', 'Kein Geländer'], ['klein', 'An den Seiten'], ['gross', 'Rundum']] : [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']]).filter(([k]) => shedOk('win').includes(k)));
     if (tab === 'farbe') h = cols(amHaus() ? 'Holz' : 'Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols(amHaus() ? 'Pfosten' : 'Fensterrahmen', 'frame');
@@ -20089,7 +20148,7 @@ const bauenItems = () => {
       regCan('power') && [netz() ? (THAUS ? 'Strom' : 'Hausstrom') : solarN() ? 'Strom und Akku' : 'Strom vom Dach', netz() ? 'Verbraucher ein- und ausschalten' : 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
       ['Abend ansehen', stromDa() ? 'Licht ' + SHN().am + ' bei Dämmerung zeigen' : 'Den Garten in der Dämmerung zeigen', run(() => eveSet(true))]
     ].filter(Boolean)],
-    ['Möbel & Deko', Object.keys(DEKO_KAT).map((k) => {
+    ['Möbel & Deko', zeitListe('deko:', Object.keys(DEKO_KAT)).map((k) => {
       const v = dekoVar(k), ok = dekoFree(v), n = dekoList().filter((o) => o.k === k).length;
       return [v.n, ok ? v.desc + (n ? ' · ' + n + ' im Garten' : '') : 'Gesperrt: ' + unlockHint(v.unlock), run(() => dekoPlaceStart(k)), !ok, dekoIcon(k, v.c, v.c2)];
     }).concat([
@@ -20477,7 +20536,7 @@ const dekoSpotAt = (x, z, k, r) => {
   }
   return { x, z };
 };
-const dekoFree = (v) => !v.unlock || isFrei(v.unlock);
+const dekoFree = (v) => gabEs('deko:' + v.k) && (!v.unlock || isFrei(v.unlock));
 const dekoIcon = (k, c, c2) => {
   const s = 'fill="' + esc(c) + '" stroke="' + esc(c2 || c) + '" stroke-width="1.6" stroke-linejoin="round"';
   if (k === 'plastikstuhl' || k === 'monobloc') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="6" width="16" height="12" rx="3" ' + s + '/><rect x="8" y="18" width="20" height="4" rx="1.5" ' + s + '/><path d="M10 22l-1 9M26 22l1 9M12 18v-6M24 18v-6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -20600,7 +20659,7 @@ const dekoDialog = () => {
   let h = '<div class="kicker">' + (typeof REG !== 'undefined' ? REG.n : 'Garten') + ' · ' + list.length + ' von ' + DEKO_MAX + ' aufgestellt</div><h2 id="dlgT">Gartenausstattung</h2>';
   h += '<div class="note">Stelle Pflanzkübel, Brunnen, Sitzplätze oder Tische frei im Garten auf. Pflanzkübel nehmen kleine Obstbäume auf, und am Brunnen kannst du Wasser schöpfen.</div>';
   h += '<div class="dekoGrid">';
-  Object.keys(DEKO_KAT).forEach((k) => {
+  zeitListe('deko:', Object.keys(DEKO_KAT)).forEach((k) => {
     const v = dekoVar(k), ok = dekoFree(v), count = list.filter((o) => o.k === k).length;
     h += '<div class="dekoCard' + (ok ? '"' : ' lock" data-sperr="' + esc(unlockHint(v.unlock)) + '"') + '><span class="dekoIco">' + dekoIcon(k, v.c, v.c2) + '</span><div><b>' + esc(v.n) + '</b><small>' + esc(v.desc) + (ok ? (count ? ' · ' + count + ' im Garten' : '') : ' · Gesperrt: ' + esc(unlockHint(v.unlock))) + '</small></div>'
       + '<button class="btn' + (ok ? '' : ' ghost') + '" data-dk="' + k + '"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Aufstellen' : 'Gesperrt') + '</button></div>';
@@ -20623,7 +20682,7 @@ OBJRUN.deko = () => dekoDialog();
 // Echte Mercator-Projektion (Natural Earth 1:50m Küsten + 1:110m Landesgrenzen, eingebettet für Offline-Nutzung).
 // Die Karte nutzt exakt 5 Farben aus der Palette der aktuell ausgewählten Region und färbt sich beim Klick live um.
 const WELT_REG = [
-  { k: 'sued', local: 'Süddeutschland', de: 'Süddeutschland', land: 'Deutschland', era: '2020', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Vier Jahreszeiten, Apfelbaum, Holzschuppen und eine Vesper dazwischen.' },
+  { k: 'sued', local: 'Süddeutschland', de: 'Süddeutschland', land: 'Deutschland', era: '2020er', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', note: 'Vier Jahreszeiten, Apfelbaum, Holzschuppen und eine Vesper dazwischen.' },
   { k: 'lig', local: 'Liguria', de: 'Ligurien', land: 'Italien', era: '1990er', status: 'gebaut', lat: 44.4, lon: 8.9, lx: 750, ly: 318, al: 'end', note: 'Steinterrassen (fasce), Trockenmauern, Mokka-Pause, 1.200-l-Zisterne und knapper Sommerregen.' },
   { k: 'jp', local: '東北', de: 'Tōhoku', land: 'Japan', era: '1980er', status: 'gebaut', lat: 39.7, lon: 141.1, lx: 1372, ly: 280, al: 'end', note: 'Bergdorf-Garten mit Bambuszaun, Kaki/Yuzu/Ume, Tsuyu-Regenzeit, Schneewinter und Onigiri-Tee-Pause.' },
   { k: 'is', local: 'Suðurland', de: 'Südisland', land: 'Island', era: '2030', status: 'gebaut', lat: 64.1, lon: -21.9, lx: 656, ly: 118, al: 'end', pal: ['#d9e5ec', '#7c96a8', '#e8e6e0', '#485058', '#c46f3b'], note: 'Gewächshaus mit Erdwärme, Lüftung und Pflanzenlicht im dunklen Winter.' },
@@ -20853,14 +20912,14 @@ const artKarten = (kat, akt, frei, bilder, zusatz, geht) => '<div class="dekoGri
 const artKap = (k) => { const A = TANKART[k]; return A.kap || (REG.waterCap || (GARD.ups && GARD.ups.tank500 ? 500 : TANK1)); };
 const tankDialog = () => {
   if (!GIBT.speicher) return;
-  const b = artBilder(Object.keys(TANKART), (G, k) => tankModell(G, k));
-  modal('<div class="kicker">Regenwasser</div><h2 id="dlgT">Regenspeicher wählen</h2><div class="note">Was drin ist, zieht mit um, soweit es passt. Größer heißt mehr Vorrat, aber es füllt sich nur so schnell, wie das Dach Regen liefert.</div>' + artKarten(TANKART, tankArtK(), tankFrei, b, (k) => ' · ' + artKap(k) + ' l', tankPasst),
+  const b = artBilder(zeitListe('tank:', Object.keys(TANKART)), (G, k) => tankModell(G, k));
+  modal('<div class="kicker">Regenwasser</div><h2 id="dlgT">Regenspeicher wählen</h2><div class="note">Was drin ist, zieht mit um, soweit es passt. Größer heißt mehr Vorrat, aber es füllt sich nur so schnell, wie das Dach Regen liefert.</div>' + artKarten(zeitKat('tank:', TANKART), tankArtK(), tankFrei, b, (k) => ' · ' + artKap(k) + ' l', tankPasst),
     (el) => el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { const k = q.dataset.art; dlgClose = null; dlg.close(); if (TANKART[k].frei) { tankPlaceStart(k); return; } CMD.tankArt(k); undoToast(TANKART[k].n + ' steht ' + SHN().am + '.'); }; }));
 };
 const kompostDialog = () => {
   if (!GIBT.kompost) return;
-  const b = artBilder(Object.keys(KOMPART), (G, k) => kompostModell(G, k));
-  modal('<div class="kicker">Kompost</div><h2 id="dlgT">Kompost gestalten</h2><div class="note">Jede Bauart hält Luft, Regen und Wärme anders.</div>' + artKarten(KOMPART, kompArtK(), kompFrei, b, (k) => ' ' + KPART[k].t, () => true),
+  const b = artBilder(zeitListe('komp:', Object.keys(KOMPART)), (G, k) => kompostModell(G, k));
+  modal('<div class="kicker">Kompost</div><h2 id="dlgT">Kompost gestalten</h2><div class="note">Jede Bauart hält Luft, Regen und Wärme anders.</div>' + artKarten(zeitKat('komp:', KOMPART), kompArtK(), kompFrei, b, (k) => ' ' + KPART[k].t, () => true),
     (el) => el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { const k = q.dataset.art; dlgClose = null; dlg.close(); CMD.kompArt(k); undoToast(KOMPART[k].n + ' steht im Garten.'); }; }));
 };
 // Freier Speicher: Platz antippen. Der ganze Kreis muss begehbarer Rasen auf der unteren Ebene sein.
@@ -21000,12 +21059,12 @@ const rankSatz = (b, d) => { const ks = [...new Set(rankPl(b, d).filter(klettert
 // Junge oder geplante Pflanzung zur Klettersorte machen und zurück
 const rankSorten = (b, d) => Object.keys(VAR).map((k) => { const v = VAR[k].find((x) => x.rk != null); if (!v) return null; const P = []; b.cells.forEach((c) => c.plan.forEach((p, i) => { if (p.k === k && p.a > d - 21 && endOf(p) > d) P.push([c, i, p]); })); return P.length ? { k, v, P, an: P.every(([, , p]) => p.v === v.id) } : null; }).filter(Boolean);
 const rankDialog = (b) => {
-  const d = Math.floor(st.day), F = [0, 1].flatMap((j) => [0, 1, 2].map((i) => [(i - 1) * CELL, (0.5 - j) * CELL, i, j])), bilder = artBilder(Object.keys(RANKART), (G, k) => { G.add(rankNetz(k, F, CELL)); const h = new THREE.Mesh(new THREE.BoxGeometry(CELL * 3, k === 'pyramide' ? 2 : 1.75, CELL * 2)); h.position.y = 0.9; h.material.visible = false; G.add(h); });
+  const d = Math.floor(st.day), F = [0, 1].flatMap((j) => [0, 1, 2].map((i) => [(i - 1) * CELL, (0.5 - j) * CELL, i, j])), bilder = artBilder(zeitListe('rank:', Object.keys(RANKART)), (G, k) => { G.add(rankNetz(k, F, CELL)); const h = new THREE.Mesh(new THREE.BoxGeometry(CELL * 3, k === 'pyramide' ? 2 : 1.75, CELL * 2)); h.position.y = 0.9; h.material.visible = false; G.add(h); });
   const ks = [...new Set(rankPl(b, d).filter(klettert).map((p) => p.k))], sorten = rankSorten(b, d);
   const wirkt = (k) => { const g = ks.filter((q) => (RANKART[k].wirk[q] || 0) >= 0.6); return ks.length ? g.length ? ' Passt zu ' + listK(g.map(rankName)) + '.' : ' Bringt den Pflanzen in diesem Beet wenig.' : ''; };
   modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">Rankhilfe wählen</h2><div class="note">' + rankSatz(b, d) + ' Früh aufgestellt hilft sie am meisten.</div>'
     + sorten.map((s) => '<div class="act"><p><b>' + esc(s.v.n) + '</b><br>' + esc(s.v.note) + '</p><button class="btn ghost" data-sorte="' + s.k + '">' + (s.an ? 'Wieder ' + nmK(s.k) : 'Diese Sorte nehmen') + '</button></div>').join('')
-    + artKarten(RANKART, b.rank ? b.rank.k : '', rankFrei, bilder, wirkt, () => true) + (b.rank ? '<div class="btnrow"><button class="btn weg" data-rweg="1">Rankhilfe abbauen</button></div>' : ''),
+    + artKarten(zeitKat('rank:', RANKART), b.rank ? b.rank.k : '', rankFrei, bilder, wirkt, () => true) + (b.rank ? '<div class="btnrow"><button class="btn weg" data-rweg="1">Rankhilfe abbauen</button></div>' : ''),
     (el) => {
       const zu = () => { dlgClose = null; dlg.close(); };
       el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { zu(); if (CMD.rank(b.n, q.dataset.art)) { figDo(bedSpot(BEDS[b.n]), 'kneel', LINE.tie, heart, 'tie'); undoToast(RANKART[q.dataset.art].n + ' steht in ' + beetQ(b) + '.'); renderPanel(); } }; });
@@ -21095,7 +21154,7 @@ const gastFehlt = (r, k, V) => { // '' = mitnehmbar
   const g = (REG.gaeste || {})[k]; if (typeof g === 'string') return g; if (!gastPasst(k)) return 'Passt nicht ins Klima hier'; if (PROFILE.unlocks.allFree) return '';
   if (!V.da) return 'Der andere Garten hat noch nicht begonnen'; return CROP[k] ? (V.samen[k] ? '' : 'Dort erst einmal ernten') : V.baum.has(k) ? '' : 'Dort erst einen Baum pflanzen';
 };
-const gastListe = (r) => { const R = REGIONS[r]; return (R.crops || []).filter((k) => CROP[k] && !REG.crops.includes(k)).concat((R.trees || []).filter((k) => OBST[k] && !REG.trees.includes(k))); };
+const gastListe = (r) => { const R = REGIONS[r]; return (R.crops || []).filter((k) => CROP[k] && !REG.crops.includes(k) && gabEs('kult:' + k)).concat((R.trees || []).filter((k) => OBST[k] && !REG.trees.includes(k) && gabEs('obst:' + k))); };
 CMD.mitnehmen = (r, k) => {
   if (!REGIONS[r] || r === REGK || !gastListe(r).includes(k) || st.mit[k] || gastFehlt(r, k, gastVorrat(r))) return false;
   st.mit[k] = r; gastEinrichten(k); if (CROP[k]) { if (!CANDS.includes(k)) CANDS.splice(CANDS.length - 1, 0, k); }
@@ -21439,7 +21498,7 @@ OBJRUN.nutz = () => nutzDialog();
 const nutzJahr = (id) => Object.keys(st.yrs || {}).filter((y) => st.yrs[y].nutz && st.yrs[y].nutz[id]).slice(-3).map((y) => y + ': ' + NWARE[id].z(st.yrs[y].nutz[id])).join(' · ');
 const nutzHerdeDialog = (k) => {
   const o = nutzVon(k); if (!o) { nutzDialog(); return; } const S = NUTZ[k], D = nutzDef(k), M = NMENU[k], d = today(), W = Object.keys(NWARE).filter((id) => NWARE[id].art === k), neu = () => nutzHerdeDialog(k);
-  let h = '<div class="kicker">' + esc(S.n) + ' · seit ' + fmt(o.d) + ' ' + o.y + '</div><h2 id="dlgT">' + esc(D.rasse || S.n) + '</h2><div class="note">' + esc(M.lage(o, d)) + '</div>';
+  let h = '<div class="kicker">' + esc(S.n) + ' · seit ' + fmt(o.d) + ' ' + jahrZ(o.y) + '</div><h2 id="dlgT">' + esc(D.rasse || S.n) + '</h2><div class="note">' + esc(M.lage(o, d)) + '</div>';
   h += W.map((id) => { const l = nutzLiegt(id), j = nutzJahr(id); return '<div class="act"><p><b>' + esc(NWARE[id].n) + '</b><br>' + (NWARE[id].rest ? 'Im Vorrat: ' : 'Dieses Jahr geholt: ') + esc(nutzMenge(id)) + (l > 0 ? '. Es wartet noch: ' + esc(NWARE[id].z(l)) : '') + (j ? '.<br>' + esc(j) : '') + '</p></div>'; }).join('');
   if (!S.ohneRunde) { const da = hasAct('nrunde', 'alle', d), w = W.some((id) => nutzLiegt(id) > 0); h += '<div class="btnrow"><button class="btn' + (da ? ' ghost' : '') + '" data-nr="1"' + (da ? ' disabled' : '') + '>' + (da ? 'Heute schon versorgt' : w ? 'Versorgen und einsammeln' : 'Stallrunde machen') + '</button></div>'; }
   h += '<div class="btnrow nKn">' + M.knoepfe(o, d).filter(Boolean).map(([a, t, an]) => '<button class="btn ghost" data-na="' + a + '"' + (an ? '' : ' disabled') + '>' + esc(t) + '</button>').join('') + '</div>';
@@ -21654,7 +21713,7 @@ const hLage = (b, d) => { const K = hAn(b, d), q = dI(d); if (!K) return ''; con
 const hVorher = (b, k) => { const p = b ? hPasst(b, k) : null; return p && p.nein ? p.nein : ''; };
 const hDialog = (b) => {
   if (b && b.huelle) { hInfo(b); return; }
-  const B = GARD.build, ks = Object.keys(HUELLE), bild = artBilder(ks, (G, k) => G.add(huelleModell(k, { w: 1.8, d: k === 'kasten' ? 0.9 : 1.2, hb: 0.05, s: 0, tuer: k === 'haus' ? 2 : 0 })));
+  const B = GARD.build, ks = zeitListe('huelle:', Object.keys(HUELLE)), bild = artBilder(ks, (G, k) => G.add(huelleModell(k, { w: 1.8, d: k === 'kasten' ? 0.9 : 1.2, hb: 0.05, s: 0, tuer: k === 'haus' ? 2 : 0 })));
   modal('<div class="kicker">' + (b ? beetN(b) : 'Beete & Boden') + '</div><h2 id="dlgT">Unter Glas und Folie</h2><div class="note">Drinnen ist es wärmer: früher säen, länger ernten, und die Blätter bleiben trocken. Dafür kommt kein Regen hinein, und an warmen Tagen musst du lüften.</div>' + (B ? '<div class="note"><b>Es läuft schon eine Baustelle.</b> ' + esc(buildLine(B)) + '</div>' : '') + '<div class="dekoGrid">'
     + ks.map((k) => { const nein = hVorher(b, k); return '<div class="dekoCard artCard">' + (bild[k] ? '<img src="' + bild[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + esc(hName(k)) + '</b><small>' + esc(hSatz(k)) + ' · ' + buildDays(hSchritte(k)) + ' Arbeitstage' + (nein ? ' · ' + esc(nein) : '') + '</small></div><button class="btn" data-hu="' + k + '"' + (B || nein ? ' disabled' : '') + '>' + (b ? 'Bauen' : 'Platz wählen') + '</button></div>'; }).join('') + '</div>',
   (el) => el.querySelectorAll('[data-hu]').forEach((q) => { q.onclick = () => { dlgClose = null; dlg.close(); if (b) hBaut(b, q.dataset.hu); else hPlaceStart(q.dataset.hu); }; }));
@@ -21907,7 +21966,7 @@ const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).
 const jForm = (type, bid, k) => {
   const d = Math.floor(st.day), crops = jCrops(bid);
   let h = '<div class="jform" data-type="' + type + '"><div class="seg" role="group" aria-label="Art des Eintrags">' + Object.entries(JT).map(([t, n]) => '<button data-jt="' + t + '" aria-pressed="' + (t === type) + '">' + n + '</button>').join('') + '</div>';
-  h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1" aria-label="Einen Tag früher">−</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + jahrVon(st.year, dm(d)[1]) + '</b><button class="mini" data-jd="1" aria-label="Einen Tag später">+</button></div>';
+  h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1" aria-label="Einen Tag früher">−</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + jahrZ(jahrVon(st.year, dm(d)[1])) + '</b><button class="mini" data-jd="1" aria-label="Einen Tag später">+</button></div>';
   h += '<label class="fld"><span>Beet</span><select id="jBed"><option value="">ganzer Garten</option>' + BEDS.map((b) => '<option value="' + b.id + '"' + (b.id === bid ? ' selected' : '') + '>' + beetN(b) + '</option>').join('') + '</select></label>';
   h += '<div class="jh"' + (type === 'harvest' ? '' : ' hidden') + '><label class="fld"><span>Kultur</span><select id="jK">' + crops.map((x) => '<option value="' + x + '"' + (x === k ? ' selected' : '') + '>' + nmK(x) + '</option>').join('') + '</select></label><label class="fld"><span>Menge in kg</span><input id="jKg" type="number" inputmode="decimal" min="0" max="500" step="0.05" value="0.5"></label></div>';
   h += '<label class="fld"><span>Notiz (freiwillig)</span><input id="jTxt" maxlength="140" placeholder="z. B. erste reife Tomate, Hagel, gemulcht"></label>';
@@ -21917,7 +21976,7 @@ const bindJForm = (el, after) => {
   const f = el.querySelector('.jform'); if (!f) return;
   f.querySelectorAll('[data-jt]').forEach((b) => { b.onclick = () => { f.dataset.type = b.dataset.jt; f.querySelectorAll('[data-jt]').forEach((x) => x.setAttribute('aria-pressed', x === b)); f.querySelector('.jh').hidden = b.dataset.jt !== 'harvest'; }; });
   const jb = f.querySelector('#jBed'), jk = f.querySelector('#jK'); if (jb && jk) jb.onchange = () => { const v = jk.value; jk.innerHTML = jCrops(jb.value).map((x) => '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + nmK(x) + '</option>').join(''); };
-  f.querySelectorAll('[data-jd]').forEach((b) => { b.onclick = () => { const e = $('#jDay'), d = Math.max(1, Math.min(365, +e.dataset.d + +b.dataset.jd)); e.dataset.d = d; e.textContent = fmt(d) + ' ' + jahrVon(st.year, dm(d)[1]); }; });
+  f.querySelectorAll('[data-jd]').forEach((b) => { b.onclick = () => { const e = $('#jDay'), d = Math.max(1, Math.min(365, +e.dataset.d + +b.dataset.jd)); e.dataset.d = d; e.textContent = fmt(d) + ' ' + jahrZ(jahrVon(st.year, dm(d)[1])); }; });
   f.querySelector('[data-x="jsave"]').onclick = () => {
     const t = f.dataset.type, e = { t, y: st.year, d: +$('#jDay').dataset.d, b: $('#jBed').value || null, txt: $('#jTxt').value.trim().slice(0, 140) };
     const say = (m) => { f.querySelector('[data-x="jmsg"]').textContent = m; };
@@ -21932,7 +21991,7 @@ const jourHTML = () => {
   const acts = ACTS.filter((e) => (e.y || Y0) === y).map((e) => ({ d: e.d, txt: { comp: 'Kompost gegeben', water: 'Gegossen 10 l/m²', leaf: 'Kranke Blätter entfernt', slug: 'Schnecken abgesammelt', fleece: 'Vlies aufgelegt', tie: 'Angebunden wegen Sturm', spray: 'Blattläuse abgespritzt', turn: 'Komposthaufen umgesetzt', poop: 'Katzenhaufen weggeräumt', weed: 'Unkraut gejätet', braun: 'Braunes unter den Kompost gemischt', kwasser: 'Komposthaufen gegossen', cover: 'Mit Laub abgedeckt', gmulch: 'Mit Schnittgut gemulcht' }[e.t], b: HEAPACT.includes(e.t) ? '' : ' · ' + beetQ(e.b) })).filter((e) => e.txt);
   const d = Math.floor(st.day), hk = harvestByK(cells, NSTART, d), jk = {}; JOUR.filter((j) => j.y === y && j.t === 'harvest').forEach((j) => { jk[j.k] = (jk[j.k] || 0) + (+j.kg || 0); });
   const ks = [...new Set(Object.keys(hk).concat(Object.keys(jk)))];
-  let h = '<div class="kicker">Gartenjahr ' + y + '</div><h2 id="dlgT">Tagebuch</h2>';
+  let h = '<div class="kicker">Gartenjahr ' + jahrT(y) + '</div><h2 id="dlgT">Tagebuch</h2>';
   if (ks.length) h += '<table class="cmp"><caption>Ernte bis ' + fmt(d) + ': Modell und eingetragen</caption><thead><tr><th>Kultur</th><th>Modell</th><th>Tagebuch</th></tr></thead><tbody>' + ks.map((k) => '<tr><td>' + nmK(k) + '</td><td>' + kg(hk[k] || 0) + ' kg</td><td>' + (jk[k] ? kg(jk[k]) + ' kg' : '–') + '</td></tr>').join('') + '</tbody></table>';
   h += jForm('harvest', null, null);
   const all = ents.map(([j, i]) => ({ d: j.d, html: '<b>' + JT[j.t] + (j.t === 'harvest' ? ': ' + nmK(j.k) + ' ' + kg(+j.kg) + ' kg' : '') + '</b>' + (j.b ? ' · ' + beetQ(j.b) : '') + (j.txt ? '<span>' + esc(j.txt) + '</span>' : '') + (j.pic ? '<img src="' + j.pic + '" width="248" height="150" alt="Bild vom fertigen Bau">' : ''), i })).concat(acts.map((a) => ({ d: a.d, html: '<b>' + a.txt + '</b>' + a.b + '<span>aus dem Spiel</span>' })));
@@ -22282,7 +22341,7 @@ const czYearDlg = (y) => {
   const r = st.yrs[y], hk = {}; st.pick.forEach((p) => { if (p.y === y) hk[p.k] = (hk[p.k] || 0) + p.kg; });
   const ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]), mine = ks.reduce((s, k) => s + hk[k], 0);
   const gs = GOALS.filter(([id]) => st.goals[id] && st.goals[id][0] === y), conf = rotConflicts(), sp = swapPairs().sort((a, b) => a[3] - b[3])[0];
-  let h = '<div class="kicker">Gartenjahr ' + y + '</div><h2 id="dlgT">Das Jahr ist um</h2>';
+  let h = '<div class="kicker">Gartenjahr ' + jahrT(y) + '</div><h2 id="dlgT">Das Jahr ist um</h2>';
   const w = st.wish && st.wish.y === y ? st.wish : null;
   if (w && w.k.length) h += '<div class="note">Deine Wünsche: ' + w.got.length + ' von ' + w.k.length + ' erfüllt' + (w.got.length ? ' (' + w.got.map(nmK).join(', ') + ')' : '') + '.</div>';
   h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || UIC.kulturStandard) + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg</small></div>').join('') + '</div><div class="note">Selbst geerntet: <b>' + kg(mine) + ' kg</b>. Der Garten hat ' + kg(r.kg) + ' kg getragen.</div>'
@@ -22300,7 +22359,7 @@ const nutzJahrText = (r) => Object.keys(r.nutz || {}).filter((id) => NWARE[id]).
 const showYear = (y) => {
   if (isCozy()) { czYearDlg(y); return; }
   const r = st.yrs[y], best = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3), conf = rotConflicts();
-  let h = '<div class="kicker">Gartenjahr ' + y + ' · ' + (LOCS[r.loc] || locNow()).n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
+  let h = '<div class="kicker">Gartenjahr ' + jahrT(y) + ' · ' + (LOCS[r.loc] || locNow()).n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
   h += '<div class="row"><i style="background:' + UIC.ernteRot + '">kg</i><div>Geerntet: <strong>' + kg(r.kg) + ' kg</strong>' + (best.length ? ', vor allem ' + best.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') : '') + '.</div></div>';
   h += '<div class="row"><i style="background:' + UIC.wasser + '">l</i><div>' + r.rain + ' mm Regen. ' + (r.tap + r.from > 0 ? 'Gegossen ' + (r.tap + r.from) + ' l: ' + r.from + ' l Regenwasser aus der Tonne, ' + r.tap + ' l ' + zweitW() + '.' : 'Gießen war nicht nötig.') + '</div></div>';
   if (r.kg0 != null) h += '<div class="row"><i style="background:' + UIC.ertragMit + '">♥</i><div>' + effLine(r, true) + '</div></div>';
@@ -22355,7 +22414,7 @@ const drawVb = (cv, k, seen) => {
 };
 const birdBook = () => {
   const y = st.year, list = REG.birds, seen = vbYear(y);
-  let h = '<div class="kicker">' + REG.n + ' · ' + seen.length + ' von ' + list.length + ' Arten in ' + y + ' · ' + vbPts(y) + ' Punkte</div><h2 id="dlgT">Vogelbuch</h2>';
+  let h = '<div class="kicker">' + REG.n + ' · ' + seen.length + ' von ' + list.length + ' Arten in ' + jahrT(y) + ' · ' + vbPts(y) + ' Punkte</div><h2 id="dlgT">Vogelbuch</h2>';
   h += '<div class="note">Tippe Vögel im Garten an, um sie einzutragen. Jede Art zählt einmal im Jahr, seltene bringen mehr Punkte. '
     + (GARD.feeder ? mj('Ein volles Futterhaus lockt von November bis März Finken, Meisen und Wintergäste an.') : 'Mit einem Futterhaus kommen im Winter mehr Arten.') + '</div>';
   h += '<div class="vbGrid">' + list.map((b) => {
@@ -22479,7 +22538,7 @@ const nbPflanzen = (k) => {
 };
 const nbTiere = () => {
   const y = st.year, list = REG.birds, seen = vbYear(y);
-  return '<h3>Vögel</h3><div class="note"><b>' + seen.length + ' von ' + list.length + '</b> Arten in ' + y + ' · ' + vbPts(y) + (vbPts(y) === 1 ? ' Punkt' : ' Punkte') + '. Tippe Vögel im Garten an, um sie einzutragen.</div><div class="vbGrid">' + list.map((b) => {
+  return '<h3>Vögel</h3><div class="note"><b>' + seen.length + ' von ' + list.length + '</b> Arten in ' + jahrT(y) + ' · ' + vbPts(y) + (vbPts(y) === 1 ? ' Punkt' : ' Punkte') + '. Tippe Vögel im Garten an, um sie einzutragen.</div><div class="vbGrid">' + list.map((b) => {
     const e = st.vb[b.k] || [], ey = e.find((q) => q[0] === y), ever = e.length > 0;
     return '<div class="vb' + (ey ? ' yes' : '') + '"><canvas width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas><b>' + (ever ? b.n : '?') + '</b><small>' + (ey ? 'gesehen am ' + fmt(ey[1]) : ever ? 'zuletzt ' + e[e.length - 1][0] : birdMonths(b)) + ' · ' + b.pt + ' P.' + (b.wg ? ' · Wintergast' : '') + '</small>' + (ever && b.t ? '<p>' + esc(b.t) + '</p>' : '') + '</div>';
   }).join('') + '</div>' + (nutzArten().length ? '<h3>Nutztiere</h3><div class="nbListe">' + nutzArten().map((k) => '<div><b>' + esc(nutzDef(k).rasse || NUTZ[k].n) + (nutzVon(k) ? ' · im Garten' : '') + '</b><span>' + esc(nutzDef(k).t + ' ' + NUTZ[k].regeln.map((r) => r[1]).join(' ')) + '</span></div>').join('') + '</div><div class="btnrow"><button class="btn ghost" data-act="nutz">Nutztiere ansehen</button></div>' : '') + '<h3>Kleine Tiere</h3><div class="nbListe">' + (REG.wild ? [[REG.wild.n, REG.wild.t]] : []).concat(TIERBUCH).map(([n, t]) => '<div><b>' + esc(n) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div>';
@@ -22507,7 +22566,7 @@ const nbKarte = () => {
   return '<div class="nbWelt">' + weltMapSVG(REGK, weltPalette(REGK)) + '</div><h3>Deine Gärten</h3><div class="nbListe">' + m.map((r) => { const g = weltGardenMeta(r.k); return '<button data-nbw="' + r.k + '"><b>' + esc(r.local) + ' <small>' + esc(weltDe(r)) + '</small></b><span>' + (g.active ? 'Hier bist du gerade, Jahr ' + g.year : g.saved ? 'Jahr ' + g.year + (g.beds ? ', ' + g.beds + ' Beete' : '') : 'Noch nicht begonnen') + '</span></button>'; }).join('') + '</div>';
 };
 const nbFreunde = () => {
-  figSync(); return '<div class="note">Alle Figuren, die hier schon gegärtnert haben. Mit „Weiterspielen“ übernimmt sie den Garten.</div><div class="nbFig">' + st.figs.map((f) => { const da = f.id === st.figId; return '<div class="nbFr' + (da ? ' yes' : '') + '"><canvas width="' + CW + '" height="' + CH + '" data-fig="' + f.id + '" aria-hidden="true"></canvas><b>' + esc(f.c.name) + '</b><small>' + esc(REGIONS[f.r].n) + ', seit ' + f.y + '</small>' + (da ? '<button class="btn ghost" data-act="chrEdit">Aussehen</button>' : '<button class="btn" data-nbf="' + f.id + '">Weiterspielen</button><button class="btn weg" data-nbx="' + f.id + '">Entfernen</button>') + '</div>'; }).join('') + '</div>'
+  figSync(); return '<div class="note">Alle Figuren, die hier schon gegärtnert haben. Mit „Weiterspielen“ übernimmt sie den Garten.</div><div class="nbFig">' + st.figs.map((f) => { const da = f.id === st.figId; return '<div class="nbFr' + (da ? ' yes' : '') + '"><canvas width="' + CW + '" height="' + CH + '" data-fig="' + f.id + '" aria-hidden="true"></canvas><b>' + esc(f.c.name) + '</b><small>' + esc(REGIONS[f.r].n) + ', seit ' + (f.y + (ECHTKAL ? 0 : (REGIONS[f.r].jahr || 2026) - 2026)) + '</small>' + (da ? '<button class="btn ghost" data-act="chrEdit">Aussehen</button>' : '<button class="btn" data-nbf="' + f.id + '">Weiterspielen</button><button class="btn weg" data-nbx="' + f.id + '">Entfernen</button>') + '</div>'; }).join('') + '</div>'
     + (st.figs.length < FIGMAX ? '<div class="btnrow"><button class="btn" data-nbneu>Neue Figur</button></div>' : '<div class="note">Das Buch ist voll.</div>');
 };
 const figWechsel = (id) => { figSync(); const f = st.figs.find((x) => x.id === id); if (!f || id === st.figId) return false; st.figId = id; st.chr = sanChr(f.c); st.chrAuto = 0; save(); return true; };
@@ -22679,16 +22738,16 @@ ACT.rot = () => {
   let h = '<div class="kicker">Fruchtfolge · ' + (thisY ? 'Plan für ' + R.y : 'Vorschlag für ' + R.y) + '</div><h2 id="dlgT">Fruchtfolge-Assistent</h2>';
   h += '<div class="note">Starkzehrer, dann Mittelzehrer, dann Schwachzehrer; danach Kompost und wieder von vorn. Dabei bleibt jede Familie so lange vom Feld weg, wie es Krankheiten im Boden verlangen (Kohl 4 Jahre, Nachtschatten 3, …).' + ok('belegt') + '</div>';
   if (!R.rows.length) { modal(h + '<div class="note">Kein Beet zum Drehen: mehrjährige Beete bleiben stehen.</div>'); return; }
-  h += '<div class="rotW" tabindex="0" role="region" aria-label="Fruchtfolge der nächsten vier Jahre"><table class="shop rot"><thead><tr><th>Beet</th>' + R.rows[0].yrs.map((e) => '<th>' + e.y + '</th>').join('') + '</tr></thead><tbody>';
+  h += '<div class="rotW" tabindex="0" role="region" aria-label="Fruchtfolge der nächsten vier Jahre"><table class="shop rot"><thead><tr><th>Beet</th>' + R.rows[0].yrs.map((e) => '<th>' + jahrT(e.y) + '</th>').join('') + '</tr></thead><tbody>';
   R.rows.forEach((r) => { h += '<tr><td><b>' + beetN(r.b) + '</b></td>' + r.yrs.map((e) => '<td data-y="' + e.y + '"><b>' + (ZN[e.z] || '–') + '</b><br>' + e.ks.map((k) => '<i style="background:' + (COL[k] || UIC.kulturStandard) + '"></i>' + nmK(k)).join('<br>') + (e.n ? '<br><span class="rbad">Pause fehlt: ' + e.bad.join(', ') + '</span>' : '') + (e.from !== r.b.id ? '<br><span class="jl">Plan von ' + beetQ(e.from) + '</span>' : '') + '</td>').join('') + '</tr>'; });
   h += '</tbody></table></div>';
   const moves = Object.entries(R.map).filter(([a, b]) => a !== b), n1 = R.rows.reduce((s, r) => s + r.yrs[0].n, 0);
   if (R.fixed.length) h += '<div class="note">Bleiben stehen (mehrjährig): ' + R.fixed.map((b) => beetQ(b.id)).join(', ') + '.</div>';
   if (!moves.length) h += '<div class="note">Der Plan passt so: kein Tausch nötig.</div>';
-  else if (thisY) h += '<div class="note">Mit diesem Tausch ' + R.now + ' → ' + n1 + ' Konflikte.</div><div class="btnrow"><button class="btn" data-x="rotgo">Für ' + R.y + ' übernehmen</button></div>';
-  else h += '<div class="note">Zum Jahreswechsel werden die Pläne so verschoben (' + n1 + ' Konflikte im nächsten Jahr). Pflanztermine bleiben gleich.</div><div class="btnrow"><button class="btn" data-x="rotgo" aria-pressed="' + !!st.rotNext + '">' + (st.rotNext ? 'Vorgemerkt ✓' : 'Für ' + R.y + ' vormerken') + '</button>' + (st.rotNext ? '<button class="btn ghost" data-x="rotno">Nicht drehen</button>' : '') + '</div>';
+  else if (thisY) h += '<div class="note">Mit diesem Tausch ' + R.now + ' → ' + n1 + ' Konflikte.</div><div class="btnrow"><button class="btn" data-x="rotgo">Für ' + jahrT(R.y) + ' übernehmen</button></div>';
+  else h += '<div class="note">Zum Jahreswechsel werden die Pläne so verschoben (' + n1 + ' Konflikte im nächsten Jahr). Pflanztermine bleiben gleich.</div><div class="btnrow"><button class="btn" data-x="rotgo" aria-pressed="' + !!st.rotNext + '">' + (st.rotNext ? 'Vorgemerkt ✓' : 'Für ' + jahrT(R.y) + ' vormerken') + '</button>' + (st.rotNext ? '<button class="btn ghost" data-x="rotno">Nicht drehen</button>' : '') + '</div>';
   modal(h, (el) => {
-    const go = el.querySelector('[data-x=rotgo]'); if (go) go.onclick = () => { if (thisY) { pushUndo(); applyRot(R.map); planVer++; packGarden(); applyGarden(false); dlg.close(); toast('Fruchtfolge für ' + R.y + ' übernommen'); } else { st.rotNext = R.map; save(); ACT.rot(); } };
+    const go = el.querySelector('[data-x=rotgo]'); if (go) go.onclick = () => { if (thisY) { pushUndo(); applyRot(R.map); planVer++; packGarden(); applyGarden(false); dlg.close(); toast('Fruchtfolge für ' + jahrT(R.y) + ' übernommen'); } else { st.rotNext = R.map; save(); ACT.rot(); } };
     const no = el.querySelector('[data-x=rotno]'); if (no) no.onclick = () => { st.rotNext = null; save(); ACT.rot(); };
   });
 };

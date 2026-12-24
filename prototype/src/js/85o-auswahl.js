@@ -22,14 +22,14 @@ const artKarten = (kat, akt, frei, bilder, zusatz, geht) => '<div class="dekoGri
 const artKap = (k) => { const A = TANKART[k]; return A.kap || (REG.waterCap || (GARD.ups && GARD.ups.tank500 ? 500 : TANK1)); };
 const tankDialog = () => {
   if (!GIBT.speicher) return;
-  const b = artBilder(Object.keys(TANKART), (G, k) => tankModell(G, k));
-  modal('<div class="kicker">Regenwasser</div><h2 id="dlgT">Regenspeicher wählen</h2><div class="note">Was drin ist, zieht mit um, soweit es passt. Größer heißt mehr Vorrat, aber es füllt sich nur so schnell, wie das Dach Regen liefert.</div>' + artKarten(TANKART, tankArtK(), tankFrei, b, (k) => ' · ' + artKap(k) + ' l', tankPasst),
+  const b = artBilder(zeitListe('tank:', Object.keys(TANKART)), (G, k) => tankModell(G, k));
+  modal('<div class="kicker">Regenwasser</div><h2 id="dlgT">Regenspeicher wählen</h2><div class="note">Was drin ist, zieht mit um, soweit es passt. Größer heißt mehr Vorrat, aber es füllt sich nur so schnell, wie das Dach Regen liefert.</div>' + artKarten(zeitKat('tank:', TANKART), tankArtK(), tankFrei, b, (k) => ' · ' + artKap(k) + ' l', tankPasst),
     (el) => el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { const k = q.dataset.art; dlgClose = null; dlg.close(); if (TANKART[k].frei) { tankPlaceStart(k); return; } CMD.tankArt(k); undoToast(TANKART[k].n + ' steht ' + SHN().am + '.'); }; }));
 };
 const kompostDialog = () => {
   if (!GIBT.kompost) return;
-  const b = artBilder(Object.keys(KOMPART), (G, k) => kompostModell(G, k));
-  modal('<div class="kicker">Kompost</div><h2 id="dlgT">Kompost gestalten</h2><div class="note">Jede Bauart hält Luft, Regen und Wärme anders.</div>' + artKarten(KOMPART, kompArtK(), kompFrei, b, (k) => ' ' + KPART[k].t, () => true),
+  const b = artBilder(zeitListe('komp:', Object.keys(KOMPART)), (G, k) => kompostModell(G, k));
+  modal('<div class="kicker">Kompost</div><h2 id="dlgT">Kompost gestalten</h2><div class="note">Jede Bauart hält Luft, Regen und Wärme anders.</div>' + artKarten(zeitKat('komp:', KOMPART), kompArtK(), kompFrei, b, (k) => ' ' + KPART[k].t, () => true),
     (el) => el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { const k = q.dataset.art; dlgClose = null; dlg.close(); CMD.kompArt(k); undoToast(KOMPART[k].n + ' steht im Garten.'); }; }));
 };
 // Freier Speicher: Platz antippen. Der ganze Kreis muss begehbarer Rasen auf der unteren Ebene sein.
