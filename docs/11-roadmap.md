@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 24. Dezember 2026, `v0.63`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku und Südisland. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 24. Dezember 2026, `v0.64`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku und Südisland. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -17,10 +17,9 @@
 | **7** | Island (Gewächshaus, 2030) | ✅ 23.12. (`v0.59`) |
 | **7a** | Gelernt aus Island, für alle Regionen: eine Beetregel, Probespieler, Wasser-Ausbauten am Ort des Problems, zwei Sperren in den Prüfungen | ✅ 24.12. (`v0.61`) |
 | **7b** | Zweiter Spieltest Südisland: eigene Farben, Dunkelheit im Jahreslauf, Türen, Blick in den Schuppen, Badesachen zur Wahl | ✅ 24.12. (`v0.63`) |
-| **R** | [Roboter](#etappe-r--roboter): Mähroboter in Süddeutschland, rollender Helfer auf Südisland | als Nächstes |
-| **8** | New York, Community Garden (1970er) | danach |
-| **9** | Levante, Klostergarten (Mittelalter) | später |
-| **10 ff.** | Kenia; in Klammern Kerala, Xochimilco, Aotearoa | später |
+| **R** | [Roboter](#etappe-r--roboter): Mähroboter in Süddeutschland, rollender Helfer auf Südisland | ✅ 24.12. (`v0.64`) |
+| **8** | New York, Community Garden (1970er) | als Nächstes |
+| **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | danach, einzeln |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
 
@@ -118,7 +117,6 @@ Von David am 23.12. so eingeordnet, noch ohne Termin.
 | **I20** | **Eigener Malstil je Region**, etwa Holzschnitt in Japan, Aquarell in Ligurien | erst nach der neuen Palette |
 | **I21** | **Regionswechsel ohne Neuladen** der Seite | später |
 | **I22** | **Leistung am Handy:** Pflanzen früher vereinfachen, Tafeln nur in einer Auflösung | nur bei Rucklern |
-| **I25** | **Weitere Regionen:** Alpenraum, Brasilien, Kanada, Costa Rica, Andenraum, Wüstenrand | nach Etappe 10; Norddeutschland entfällt (E4) |
 | **I26** | **Stützen auf der Streuobstwiese:** In Süddeutschland stützt man schwer tragende Apfel- und Birnbäume, damit kein Ast bricht. Heute gibt es Stützen nur in Japan vor einem Taifun (Idee David, 23.12.) | nächste Runde mit neuen Funktionen |
 
 **Verworfen:** Phosphor und Kalium (I19), Übersetzung der Sprechblasen (I23, widerspricht E7), Süddeutschland auf Monatswerte (I24).
@@ -154,12 +152,15 @@ Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELW
 | Reihenfolge | Region | Zeit | Spielgefühl und neue Technik |
 |---|---|---|---|
 | 7 | **Island**, Gróðurhús ✅ | 2030 | man spielt drinnen; Klima unter Dach, Erdwärme, Kunstlicht |
-| 8 | **New York**, Community Garden | 1970er | Brachfläche, Kisten, Hydrant |
-| 9 | **Levante**, syrisch-orthodoxer Klostergarten | Mittelalter | Mauern auf allen Seiten, Zisterne, Kräuter und Obst |
-| 10 ff. | **Kenia**, Shamba | offen | Trocken- und Regenzeit, Wassertanks, Sackgärten |
-| offen | **Kerala** | offen | Schichten: Palme, Banane, Pfeffer, Gemüse |
-| offen | **Xochimilco**, Chinampas | um 1500 | Inselbeete im Kanal, Schlammdüngung |
-| offen | **Aotearoa**, Māra Kai | um 1700 | Südhalbkugel, Steinmulch, Lagergrube, Mondkalender |
+| 8 | **New York**, Community Garden | 1970er | Brachfläche, Kisten, Hydrant; Schutt räumen, Boden aufbauen, mit Nachbarn teilen und tauschen. Das Klima ähnelt Süddeutschland und trägt das Spiel nicht allein |
+| 9 | **Xochimilco**, Chinampas | um 1500 | Inselbeete im Kanal, Schlamm als Dünger, fast kein Gießen |
+| 10 | **Levante**, syrisch-orthodoxer Klostergarten | Mittelalter | Hochtal mit kaltem Winter und wenig Regen; Wasser aus dem Kanal nur an bestimmten Tagen, damit es kein zweites Ligurien wird |
+| 11 | **Kenia** | 2075 | Solarpunk, in Kenia verwurzelt: zwei Regenzeiten, Solardächer über den Beeten (Strom und Schatten gegen Licht), Pflanztürme, Wasser aus Nebel und Sand, Teilen mit der Nachbarschaft |
+| 12 | **Kerala** | 1930er | Stockwerke: Palme, Banane, Pfeffer, Gemüse |
+| 13 | **Anden** | offen | Hochbeete zwischen Wassergräben gegen Nachtfrost, viele Kartoffelsorten, gefriergetrocknete Vorräte |
+| 14 | **Aotearoa**, Māra Kai | um 1700 | Südhalbkugel, Steinmulch, Lagergrube, Mondkalender |
+
+Mit den Anden sind es elf Regionen, dabei soll es bleiben (E34). Die Mechaniken sind Ideen und werden vor jedem Bau nachgeforscht.
 
 ### Island (Etappe 7) ✅
 
@@ -168,6 +169,8 @@ Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELW
 Glashaus in Hveragerði im Jahr 2030, mit heißem Wasser aus der Erde, rosa Lampen, Hummelkasten, Hydroponik, Roboterarm, heißem Topf im Hof und dem kühlen Haus als Erweiterung. Entscheidungen und Stand im [Dossier](regionen/island.txt), Zahlen in [modell.md](modell.md) („Glashaus“). Offen: Luftfeuchte und Schattieren (nur, wenn das Spiel davon besser wird), Quellen für die Schätzungen.
 
 ### Vorher zu klären
+- **Kenia:** Leitbild ist „Africanfuturism“ (Nnedi Okorafor): Die Zukunft wächst aus dem, was es dort gibt (heimisches Gemüse, Hirse, Lehmbau, Stoffe, Swahili und Kikuyu, Baumpflanz-Bewegung), kein Fantasie-Afrika. Draußen, gemeinschaftlich und sonnig, damit es sich von Südisland unterscheidet. Erfundene Technik wird als erfunden gekennzeichnet. Frage an David: heutiges Klima (E11) oder ein heißeres 2075?
+- **Anden:** Ort, Zeit, Name in der Landessprache; danach kommt die Region auf die Weltkarte (E8). Ein Dossier fehlt, ebenso für New York, Kenia und Kerala.
 - **New York:** eigenes Klimapaket oder Szenario auf einer Brachfläche?
 - **Levante:** Standort (an-Nabk oder Homs), Niederschlagsreihe, Schriftbild der Inschriften, Umfang der Liturgie, Quellen nacharbeiten. Sprechblasen Arabisch, Inschriften Syrisch.
 
@@ -223,6 +226,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | **E31** | Namen auf der Weltkarte (23.12.) | Ergänzt E8: Zuerst stand unter dem Namen in der Landessprache klein der deutsche. Seit v0.60 einheitlich: Jeder Garten heißt nach seiner **Region**, nie nur nach Land oder Stadt. **Auf der Karte steht nur der Name in der Landessprache, ohne Übersetzung**; deutsch Region und Land („Ligurien, Italien“) nennen erst Infokarte und Listen. `check-regions.js` prüft, dass Karte und Paket denselben Namen haben. |
 | **E32** | Roboter (24.12.) | Eigene **Etappe R vor New York**, Mähroboter zuerst. Nur in Regionen, deren Zeit sie hergibt. |
 | **E33** | Zeit bei allem (24.12.) | Erweitert E10: Ort und Zeit einer Region gelten für **alles**, was dort vorkommt; „gibt es ab“ zählt je Weltgegend ([Regelwerk](regionen/REGELWERK.md), Regel 5). Keine Anachronismen, außer bei Spaß-Zugaben, die der Spieler selbst wählt und die nichts an Ernte und Zielen ändern. |
+| **E34** | Regionen und Reihenfolge (24.12.) | New York → Xochimilco → Levante → Kenia → Kerala → Anden → Aotearoa. **Kenia spielt 2075**, Kerala in den 1930ern, die **Anden** kommen neu dazu. Alpenraum, Kanada, Brasilien, Costa Rica und Wüstenrand entfallen: zu nah an vorhandenen oder geplanten Regionen. |
 
 ## Was fertig ist
 
