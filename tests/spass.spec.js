@@ -99,9 +99,8 @@ test('Gießkanne auf ein Beet ziehen wirkt wie Gießen in der Planung', async ({
     if (mode === 'cozy') {
       await cozy(page, { day: 180 });
       await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(700);
-      const can = await page.locator('#czTools [data-tool=water]').boundingBox(), to = await page.evaluate(() => window.__api.bedXY(0));
-      await page.mouse.move(can.x + can.width / 2, can.y + can.height / 2); await page.mouse.down();
-      await page.mouse.move(to.x, to.y, { steps: 12 }); await page.mouse.up();
+      await page.evaluate(() => window.__api.objOpen('tonne')); await page.click('#objMenu [data-o=water]');
+      const to = await page.evaluate(() => window.__api.bedXY(0)); await page.mouse.click(to.x, to.y);
       await page.waitForTimeout(200);
     } else await page.evaluate(() => { window.__st.day = 180; window.__api.cmd('act', 'water', 'I'); });
     res.push(await page.evaluate(() => ({ data: window.__api.modelData(), hash: window.__api.simHash() })));
@@ -113,17 +112,17 @@ test('Gießkanne auf ein Beet ziehen wirkt wie Gießen in der Planung', async ({
   expect(res[0].hash).toBe(res[1].hash);
 });
 
-test('Werkzeug antippen, dann Beet antippen: Kompost', async ({ page }) => {
+test('Am Komposthaufen „auf ein Beet“ wählen, dann Beet antippen', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 150 });
   await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(700);
-  await page.click('#czTools [data-tool=comp]');
-  await expect(page.locator('#czTools [data-tool=comp]')).toHaveAttribute('aria-pressed', 'true');
+  await page.evaluate(() => window.__api.objOpen('heap')); await page.click('#objMenu [data-o=comp]');
+  await expect(page.locator('#placeBar')).toBeVisible();
   const to = await page.evaluate(() => window.__api.bedXY(2));
   await page.mouse.click(to.x, to.y);
   await page.waitForTimeout(200);
   expect(JSON.parse(await page.evaluate(() => window.__api.modelData())).acts.some((a) => a.t === 'comp' && a.b === 'III')).toBeTruthy();
-  await expect(page.locator('#czTools [data-tool=comp]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#placeBar')).toBeHidden();
   expect(errors).toEqual([]);
 });
 
@@ -231,7 +230,7 @@ test('Große Werkzeuge holt die Figur aus dem Schuppen, Kleinzeug trägt sie am 
   const h0 = await page.evaluate(() => window.__api.simHash());
   // Kompost braucht den Spaten: erst zum Schuppen
   await page.evaluate(() => window.__api.cmd('act', 'comp', 'III'));
-  await page.click('#czTools [data-tool=comp]');
+  await page.evaluate(() => window.__api.objOpen('heap')); await page.click('#objMenu [data-o=comp]');
   const to = await page.evaluate(() => window.__api.bedXY(0)); await page.mouse.click(to.x, to.y);
   const shed = await page.evaluate(() => window.__api.tx((o) => ({ x: o.GARD.shed.x - 0.18 * o.SHED.w, z: o.GARD.shed.z + o.SHED.d / 2 + 0.6 })));
   const end = await page.evaluate(() => window.__fig().end);

@@ -1,20 +1,32 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.68",
+ "version": "0.69",
  "datum": "2026-12-24",
  "neu": [
-  "Handy: Zuschauen, Mithilfe, Gärtnern und Planen wechselst du jetzt mit einem Knopf oben neben dem Tempo. Er gilt kurz nach dem letzten Tipp.",
-  "Heranzoomen ändert nur noch die Ansicht. In ein Beet kommst du nur durch Antippen.",
-  "Gießen und Düngen: Beete, die du wählen kannst, bleiben kräftig, alles andere verblasst. Ein Tipp daneben bricht nichts ab.",
-  "Nach dem Zuschauen läuft die Kamera nicht mehr ungefragt mit. Ist die Figur nicht im Bild, zeigt ein Pfeil am Rand zu ihr.",
-  "Beete ohne Namen heißen nach dem, was darin wächst. Umbenennen geht direkt am Beet mit einem Tipp auf den Namen.",
-  "Handy: Sprechblasen stehen oben statt über den Beeten, und Beetschilder verschwinden nach ein paar Sekunden von selbst.",
-  "Ein Tipp auf den Gartennamen zeigt deine Gärten, „Öffnen“ wechselt sofort dorthin. Die Weltkarte lässt sich mit zwei Fingern vergrößern.",
-  "Haltbar machen: Du siehst, was gerade läuft und wie lange es dauert, und warum etwas noch nicht geht.",
-  "Bänke neben einem Beet lassen sich antippen und dürfen direkt an die Hauswand. Bei Schnee macht die Figur auf der Bank Pause. Die Gelbe Bank heißt jetzt Buchbank.",
-  "Figur: Hinterkopf und Haare unter Hüten sind repariert, und die Vorschau bleibt beim Anpassen am Handy im Bild."
+  "Handy: Der Garten hat jetzt fast den ganzen Bildschirm. Unten liegen nur noch fünf Zeichen: Aufgaben, Garten, Bauen, Bücher und Zeit. Halte eines gedrückt, und sein Name erscheint.",
+  "Handy: Über den Zeichen steht die nächste Aufgabe, ein Tipp auf den Knopf erledigt sie. An einem Beet oder Baum stehen dort die wichtigsten Handgriffe, „Mehr“ zeigt alles.",
+  "Handy: Ein Tipp in den Garten oder noch einmal auf das Zeichen schließt das Blatt.",
+  "„Heute“ heißt jetzt „Aufgaben“.",
+  "Der Knopf für Zuschauen, Mithilfe, Gärtnern und Planen zeigt am Handy Zeichen, so wie der Tempo-Knopf daneben.",
+  "Gießkanne und Kompost haben keinen eigenen Knopf mehr. Du gießt und düngst direkt am Beet, über die Aufgaben oder mit einem Tipp auf Tonne oder Komposthaufen."
  ],
  "frueher": [
+  {
+   "version": "0.68",
+   "datum": "2026-12-24",
+   "neu": [
+    "Handy: Zuschauen, Mithilfe, Gärtnern und Planen wechselst du jetzt mit einem Knopf oben neben dem Tempo. Er gilt kurz nach dem letzten Tipp.",
+    "Heranzoomen ändert nur noch die Ansicht. In ein Beet kommst du nur durch Antippen.",
+    "Gießen und Düngen: Beete, die du wählen kannst, bleiben kräftig, alles andere verblasst. Ein Tipp daneben bricht nichts ab.",
+    "Nach dem Zuschauen läuft die Kamera nicht mehr ungefragt mit. Ist die Figur nicht im Bild, zeigt ein Pfeil am Rand zu ihr.",
+    "Beete ohne Namen heißen nach dem, was darin wächst. Umbenennen geht direkt am Beet mit einem Tipp auf den Namen.",
+    "Handy: Sprechblasen stehen oben statt über den Beeten, und Beetschilder verschwinden nach ein paar Sekunden von selbst.",
+    "Ein Tipp auf den Gartennamen zeigt deine Gärten, „Öffnen“ wechselt sofort dorthin. Die Weltkarte lässt sich mit zwei Fingern vergrößern.",
+    "Haltbar machen: Du siehst, was gerade läuft und wie lange es dauert, und warum etwas noch nicht geht.",
+    "Bänke neben einem Beet lassen sich antippen und dürfen direkt an die Hauswand. Bei Schnee macht die Figur auf der Bank Pause. Die Gelbe Bank heißt jetzt Buchbank.",
+    "Figur: Hinterkopf und Haare unter Hüten sind repariert, und die Vorschau bleibt beim Anpassen am Handy im Bild."
+   ]
+  },
   {
    "version": "0.67",
    "datum": "2026-12-24",

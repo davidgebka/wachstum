@@ -116,13 +116,14 @@ const makeThumbs = () => {
 };
 const mq = matchMedia('(max-width:820px) and (max-aspect-ratio:5/4)');
 const quer = matchMedia('(max-height:500px) and (min-aspect-ratio:5/4)'); // Handy im Querformat
+let blattB = 0; // Handy: Was unten vom Garten verdeckt ist (92a-handy.js)
 const layoutBars = () => {
   const onStage = strip.parentElement === stageEl && st.strip && !isCozy();
   strip.style.display = isCozy() ? 'none' : st.strip || mq.matches || quer.matches ? 'flex' : 'none';
-  $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = (onStage ? strip.offsetHeight + 24 : mq.matches ? 30 : 24) + 'px';
+  $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = mq.matches ? 'calc(var(--blatt) + 12px)' : (onStage ? strip.offsetHeight + 24 : 24) + 'px';
   const chipsBot = !isCozy() && window.innerWidth <= 600;
   // Der Text oben schwebt nur über dem Garten: fester Rand statt gemessener Texthöhe, sonst rutscht der Garten mit Wetter und Datum
-  vp.t = mq.matches ? (document.body.classList.contains('guiding') ? 134 : 124) : 96; vp.b = onStage ? strip.offsetHeight + 12 : chipsBot ? 74 : mq.matches ? 18 : 0;
+  vp.t = mq.matches ? (document.body.classList.contains('guiding') ? 134 : 124) : 96; vp.zb = mq.matches ? blattB + (chipsBot ? 56 : 12) : onStage ? strip.offsetHeight + 12 : chipsBot ? 74 : 0; if (!mq.matches || window.__testBild || vp.b === 0) vp.b = vp.zb; // am Handy gleitet es hinterher (kurzTick)
   applyCam();
 };
 const kopfEl = document.querySelector('.asHead'); // am Handy leer und ausgeblendet: Stufe und Menü stehen oben (#modeBtn, #czNav)
@@ -131,6 +132,7 @@ mq.addEventListener('change', placeStrip); quer.addEventListener('change', place
 $('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribute('aria-pressed', st.strip); layoutBars(); if (st.strip) scheduleThumbs(50); };
 // 4-Tab-Seitenleiste (Desktop & Handy): Heute · Garten · Bücher · Zeit
 const aside = document.querySelector('aside');
+const reiterEl = document.querySelector('.sideTabs');
 const SIDE_TABS = ['heute', 'garten', 'buecher', 'zeit'];
 const updTabBadge = () => {
   const el = $('#tBuecherN'); if (!el) return;
@@ -150,7 +152,7 @@ const tab = (t) => {
   if (typeof updCzTime === 'function') updCzTime();
   updTabBadge();
 };
-document.querySelectorAll('.sideTabs [data-st]').forEach((b) => { b.onclick = () => tab(b.dataset.st); });
+document.querySelectorAll('.sideTabs [data-st]').forEach((b) => { b.onclick = () => (mq.matches ? navTipp(b.dataset.st) : tab(b.dataset.st)); });
 if (!SIDE_TABS.includes(st.sideTab) || (zeitUnten() && st.sideTab === 'zeit')) st.sideTab = 'heute';
 aside.dataset.tab = st.sideTab;
 // ---------- Overlays ----------
@@ -171,7 +173,7 @@ let lbls = [];
 let lblVer = ''; // Namen folgen der Bepflanzung
 const buildLbls = () => { lblVer = planVer + '|' + Math.floor(st.day);
   lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '">' + (beetDe(b.title) ? esc(b.title) + '<small>' + beetDe(b.title) + '</small>' : beetN(b)) + '</button>').join('');
-  lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => { if (!toolTap({ b: BEDS[+el.dataset.bed] })) focusBed(+el.dataset.bed); }; });
+  lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => { if (toolTap({ b: BEDS[+el.dataset.bed] })) return; if (blattAuf() && st.lvl === 'garden') setSheet(SH_MIN); focusBed(+el.dataset.bed); }; });
 };
 buildLbls();
 const NODE = [[-18, -1], [-27, 1], [-36, -1]];
@@ -181,7 +183,7 @@ const placeOverlay = () => {
   lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; el.classList.toggle('dim', !!(b && b.sdim)); });
   const garden = st.lvl === 'garden' && !st.roots;
   const stR = stageEl.getBoundingClientRect();
-  const avoid = [...document.querySelectorAll('.top > :not(.chips)'), ...['#cubeBox', '#czNav', '#czNav2', '#schnell', '#zentr'].map((s) => document.querySelector(s))].map((e) => { if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
+  const avoid = [...document.querySelectorAll('.top > :not(.chips)'), ...['#cubeBox', '#czNav', '#czNav2', '#schnell', '#zentr', '#kurz'].map((s) => document.querySelector(s))].map((e) => { if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
   { const ch = document.querySelector('.chips'); if (ch && getComputedStyle(ch).display !== 'none') { const r = ch.getBoundingClientRect(); if (r.width > 1 && r.height > 1) avoid.push({ l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 }); } }
   const placed = [];
   lbls.forEach((el, n) => {
@@ -209,7 +211,7 @@ const placeOverlay = () => {
     el.style.left = r1(cx) + 'px'; el.style.top = r1(top) + 'px';
     { const l = cx - w / 2, o = top - h, F = chr.visible && isCozy() ? proj(FIG.x, CHRH / 2, FIG.z) : null, B = bubble.hidden ? null : [parseFloat(bubble.style.left) || 0, parseFloat(bubble.style.top) || 0, bubble.offsetWidth, bubble.offsetHeight, bubble.classList.contains('below')], by = B && (B[4] ? B[1] : B[1] - B[3] - 10);
       el.classList.toggle('leise', !!((B && l < B[0] + B[2] / 2 && l + w > B[0] - B[2] / 2 && o < by + B[3] && top > by) || (F && st.watch && F[0] > l && F[0] < l + w && F[1] > o && F[1] < top)));
-      el.classList.toggle('still', !toolArm && (st.watch || (isCozy() && mq.matches)) && performance.now() - tippT > 6000); }
+      el.classList.toggle('still', !toolArm && st.tut == null && (st.watch || (isCozy() && mq.matches)) && performance.now() - tippT > 6000); }
   });
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();
   if (garden || !lk || !c.spr.visible) { tag.style.display = 'none'; hots.forEach((b) => { b.style.display = 'none'; }); return; }

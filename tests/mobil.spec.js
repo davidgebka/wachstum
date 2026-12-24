@@ -29,10 +29,10 @@ test('Handy im Cozy-Modus: Panel, Jahreszeiten, Figuren-Editor passen', async ({
   await page.waitForSelector('#away [data-w=self]');
   expect((await page.locator('#away').boundingBox()).width).toBeLessThanOrEqual(page.viewportSize().width);
   await page.click('#away [data-w=self]');
-  // Werkzeuge, Korb und Anleitung passen neben die Bühne
-  for (const s of ['#czTools', '.sideTabs']) { const b = await page.locator(s).boundingBox(); expect(b.x + b.width).toBeLessThanOrEqual(page.viewportSize().width); }
+  // Navigation, Korb und Anleitung passen ins Bild
+  for (const s of ['.sideTabs']) { const b = await page.locator(s).boundingBox(); expect(b.x + b.width).toBeLessThanOrEqual(page.viewportSize().width); }
   await expect(page.locator('#czNav')).toBeVisible();
-  await expect(page.locator('.czCards, .czCalm').first()).toBeVisible();
+  await reiter(page, 'heute'); await expect(page.locator('.czCards, .czCalm').first()).toBeVisible();
   const wide = await page.evaluate(() => document.querySelector('#secPlant').scrollWidth - document.querySelector('#secPlant').clientWidth);
   expect(wide).toBeLessThanOrEqual(1);
   await page.locator('#tTime').click();
@@ -51,8 +51,7 @@ test('Handy: Säen ohne Scrollen, Samentüten und Leiste im Bild', async ({ page
   const f = await page.evaluate(() => window.__api.tx((o) => { const d = Math.floor(window.__st.day); const c = o.cells.find((c) => !o.phaseOf(c, d)); return { k: c.k, b: c.b.n }; }));
   await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
   await page.waitForTimeout(500);
-  await page.locator('[data-act=czPick]').scrollIntoViewIfNeeded();
-  await page.click('[data-act=czPick]');
+  await page.click('#kurz [data-act=czPick]');
   const vp = page.viewportSize();
   const inView = async (sel) => { const b = await page.locator(sel).first().boundingBox(); return b && b.y >= 0 && b.y + b.height <= vp.height && b.x >= 0 && b.x + b.width <= vp.width + 1; };
   expect(await inView('#seedSheet .pk')).toBe(true);
@@ -63,40 +62,13 @@ test('Handy: Säen ohne Scrollen, Samentüten und Leiste im Bild', async ({ page
   expect(errors).toEqual([]);
 });
 
-test('Handy: untere Leiste wegklappen zum Zuschauen, bleibt gespeichert, Beet antippen holt sie zurück', async ({ page }) => {
-  const errors = await open(page);
-  const stageH = () => page.evaluate(() => document.querySelector('#stage').getBoundingClientRect().height);
-  const h0 = await stageH();
-  await expect(page.locator('#sheetTog')).toBeVisible();
-  await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'true');
-  // das Blatt startet halb; nach unten wischen klappt es ganz ein
-  const g = await page.locator('#sheetTog').boundingBox();
-  await page.mouse.move(g.x + g.width / 2, g.y + 8); await page.mouse.down(); await page.mouse.move(g.x + g.width / 2, g.y + 80, { steps: 4 }); await page.mouse.up();
-  await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('#modeBtn')).toBeVisible(); // die Stufenwahl bleibt auch bei zugeklappter Leiste (v0.43)
-  await expect(page.locator('#secPlant')).toBeHidden();
-  await expect(page.locator('#sheetTog')).toContainText('Leiste zeigen');
-  await page.waitForTimeout(300);
-  expect(await stageH()).toBeGreaterThan(h0 + 150); // der Garten bekommt den Platz
-  // die Zeit läuft weiter
+test('Handy: das Blatt lässt sich mit dem Griff ziehen, die Zeit läuft dabei weiter', async ({ page }) => {
+  const errors = await open(page), griff = page.locator('#sheetTog'), wisch = async (dy) => { const g = await griff.boundingBox(); await page.mouse.move(g.x + g.width / 2, g.y + 12); await page.mouse.down(); await page.mouse.move(g.x + g.width / 2, g.y + 12 + dy, { steps: 4 }); await page.mouse.up(); };
+  await expect(griff).toBeHidden(); await reiter(page, 'garten'); await expect(griff).toHaveAttribute('data-sheet', 'half');
+  await wisch(-70); await expect(griff).toHaveAttribute('data-sheet', 'full'); await wisch(70); await expect(griff).toHaveAttribute('data-sheet', 'half');
+  await wisch(70); await expect(page.locator('#secPlant')).toBeHidden(); await expect(page.locator('#modeBtn')).toBeVisible();
   await page.evaluate(() => { window.__st.speed = 1; }); const d0 = await page.evaluate(() => window.__st.day);
-  await page.waitForTimeout(600); expect(await page.evaluate(() => window.__st.day)).toBeGreaterThan(d0);
-  await page.evaluate(() => { window.__st.speed = 0; });
-  // nach dem Neuladen bleibt sie eingeklappt
-  await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(500);
-  await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('#secPlant')).toBeHidden();
-  // nach oben wischen klappt aus, nach unten wieder ein
-  const b = await page.locator('#sheetTog').boundingBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2;
-  await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(cx, cy - 60, { steps: 4 }); await page.mouse.up();
-  await expect(page.locator('#secPlant')).toBeVisible();
-  const b2 = await page.locator('#sheetTog').boundingBox();
-  await page.mouse.move(b2.x + b2.width / 2, b2.y + 8); await page.mouse.down(); await page.mouse.move(b2.x + b2.width / 2, b2.y + 80, { steps: 4 }); await page.mouse.up();
-  await expect(page.locator('#secPlant')).toBeHidden();
-  // ein Beet antippen heißt: etwas tun wollen, die Leiste geht auf
-  await page.evaluate(() => window.__api.focus(0, 0));
-  await expect(page.locator('#modeBtn')).toBeVisible();
-  await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'true');
+  await expect.poll(() => page.evaluate(() => window.__st.day)).toBeGreaterThan(d0);
   expect(errors).toEqual([]);
 });
 
@@ -108,7 +80,7 @@ test('Handy: Modus-Knopf und Tutorial-Hinweis passen', async ({ page }) => {
   await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=fresh]');
   await page.waitForTimeout(500);
   const w = page.viewportSize().width;
-  const r = await page.locator('#modeBtn').boundingBox(); expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(w); expect(r.height).toBeGreaterThanOrEqual(44); await expect(page.locator('#modeBtn')).toContainText('Gärtnern'); await expect(page.locator('#infoBtn')).toBeVisible(); // Menü bleibt auch in der Einführung erreichbar
+  const r = await page.locator('#modeBtn').boundingBox(); expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(w); expect(r.height).toBeGreaterThanOrEqual(44); await expect(page.locator('#modeBtn')).toHaveAttribute('aria-label', /Gärtnern/); await expect(page.locator('#infoBtn')).toBeVisible(); // Menü bleibt auch in der Einführung erreichbar
   await page.screenshot({ path: sp + 'e2-umschalter-handy.png' });
   // gesperrt: ein Tipp auf „Planen“ tut nichts und sagt, woran es liegt
   await page.locator('#modeBtn').click({ force: true });
@@ -123,13 +95,13 @@ test('Handy: Modus-Knopf und Tutorial-Hinweis passen', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('Handy (X11): die erste Aufgabe ist ganz zu sehen, die Knöpfe stehen in einer Reihe, „Zeit“ zeigt, was ansteht', async ({ page }) => {
+test('Handy (X11): die erste Aufgabe ist ganz zu sehen, die Zeichen stehen in einer Reihe, „Zeit“ zeigt, was ansteht', async ({ page }) => {
   const errors = await open(page, { stufe: 'cozy' });
   await page.evaluate(() => { window.__st.chrAuto = 0; window.__st.speed = 0; });
   await reiter(page, 'heute'); await page.waitForTimeout(600);
   const [panel, karte] = [await page.locator('#secPlant').boundingBox(), await page.locator('#secPlant .czCard').first().boundingBox()];
   expect(karte.y + karte.height).toBeLessThanOrEqual(panel.y + panel.height + 1);
-  const ys = await page.evaluate(() => [...document.querySelectorAll('#schnell button,#czTools button')].map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width)]; }));
+  const ys = await page.evaluate(() => [...document.querySelectorAll('.sideTabs button')].map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width)]; }));
   expect(new Set(ys.map((y) => y[0])).size).toBe(1); ys.forEach((y) => expect(y[1]).toBeGreaterThanOrEqual(44));
   await reiter(page, 'zeit'); await expect(page.locator('#zeitAnst')).toBeVisible();
   const tempo = await page.locator('.tempo').boundingBox(), leiste = await page.locator('#secTime').boundingBox(); expect(tempo.y + tempo.height).toBeLessThanOrEqual(leiste.y + leiste.height);

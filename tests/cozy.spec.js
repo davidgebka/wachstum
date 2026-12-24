@@ -177,7 +177,7 @@ test('Gesicht und Aufgabe passen zusammen, Kompost zeigt sofort Wirkung', async 
   const card = page.locator('.czCard', { hasText: 'Hunger' }).first();
   await expect(card).toBeVisible();
   const txt = await card.innerText(), bed = await page.evaluate((t) => window.__api.tx((o) => o.BEDS.find((b) => t.includes(o.beetN(b))).n), txt); // die Aufgabe nennt das Beet wie sein Schild
-  await reiter(page, 'garten'); // Beete mit Gesichtern stehen im Reiter „Garten“, die Aufgaben in „Heute“
+  await reiter(page, 'garten'); // Beete mit Gesichtern stehen im Reiter „Garten“, die Aufgaben in „Aufgaben“
   const moods = () => page.evaluate((id) => document.querySelector('.czBed[data-bed="' + id + '"]').querySelectorAll('svg.mood'), bed);
   const labels = async () => page.evaluate((id) => [...document.querySelector('.czBed[data-bed="' + id + '"]').querySelectorAll('svg.mood')].map((s) => s.getAttribute('aria-label')), bed);
   expect(await labels()).toContain('hungrig');

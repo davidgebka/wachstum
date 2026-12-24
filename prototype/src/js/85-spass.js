@@ -92,11 +92,8 @@ const czWaterNew = (d) => {
   if (!st.hilf && SIM.tap[a] + SIM.from[a] - SIM.tap[b] - SIM.from[b] > 0.5) { st.wAsk = 1; save(); holdTime(); czWaterAsk(true); }
 };
 
-// ---------- Werkzeuge im Garten: Gießkanne und Kompost auf ein Beet ziehen oder antippen ----------
-let toolArm = null, toolDrag = null;
-const toolsEl = $('#czTools'), ghost = $('#toolGhost');
-if (!GIBT.kompost) toolsEl.querySelectorAll('[data-tool=comp]').forEach((b) => b.remove()); if (!GIBT.wasser) toolsEl.querySelectorAll('[data-tool=water]').forEach((b) => b.remove());
-const toolMark = () => toolsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tool === toolArm));
+// ---------- Gießkanne und Kompost: an Tonne oder Haufen gewählt, dann ein Beet antippen ----------
+let toolArm = null;
 const toolUse = (t, b) => {
   const d = today();
   if (!b) { toast('Das war kein Beet.'); return false; }
@@ -108,29 +105,11 @@ const toolUse = (t, b) => {
 // Beet wählen (Spieletest 2, Punkt 53): Was geht, bleibt kräftig, alles andere verblasst (selTarget). Ein Tipp daneben ändert nichts, beendet wird mit „Abbrechen“.
 const toolGeht = (t, b) => bedKann(b, t) && !hasAct(t, b.id, today()) && !(t === 'comp' && heapLeft(today()) < compNeed(b));
 const toolSetz = (t) => {
-  if (t && !BEDS.some((b) => toolGeht(t, b))) { toolArm = null; toolMark(); if (BEDS.length === 1) toolUse(t, BEDS[0]); else if (t === 'comp' && heapLeft(today()) < Math.min(...BEDS.map(compNeed))) toolUse(t, BEDS.find((b) => bedKann(b, t)) || BEDS[0]); else toast(t === 'water' ? 'Alle Beete sind heute schon gegossen.' : 'In allen Beeten liegt schon frischer Kompost.'); return; }
+  if (t && !BEDS.some((b) => toolGeht(t, b))) { toolArm = null; if (BEDS.length === 1) toolUse(t, BEDS[0]); else if (t === 'comp' && heapLeft(today()) < Math.min(...BEDS.map(compNeed))) toolUse(t, BEDS.find((b) => bedKann(b, t)) || BEDS[0]); else toast(t === 'water' ? 'Alle Beete sind heute schon gegossen.' : 'In allen Beeten liegt schon frischer Kompost.'); return; }
   if (t && treePlace) treePlaceEnd(); if (t && st.lvl !== 'garden') goGarden();
-  toolArm = t || null; toolMark(); document.body.classList.toggle('beetwahl', !!toolArm); const el = $('#placeBar'); if (!treePlace) el.style.display = toolArm ? 'flex' : 'none';
+  toolArm = t || null; document.body.classList.toggle('beetwahl', !!toolArm); const el = $('#placeBar'); if (!treePlace) el.style.display = toolArm ? 'flex' : 'none';
   if (toolArm) { $('#placeDreh').hidden = $('#placeGo').hidden = true; $('#placeT').textContent = t === 'water' ? 'Welches Beet soll Wasser bekommen?' : 'Welches Beet bekommt Kompost?'; bubble.hidden = true; } applyCam();
 };
-const toolBedAt = (cx, cy) => { const r = stageEl.getBoundingClientRect(), c = pick(cx - r.left, cy - r.top); return c ? c.b : null; };
-const toolHL = (b) => lbls.forEach((el, n) => el.classList.toggle('drop', !!b && b.n === n));
-toolsEl.querySelectorAll('button').forEach((bt) => {
-  bt.addEventListener('pointerdown', (e) => { e.preventDefault(); bt.setPointerCapture(e.pointerId); toolDrag = { t: bt.dataset.tool, id: e.pointerId, x0: e.clientX, y0: e.clientY, moved: false }; });
-  bt.addEventListener('pointermove', (e) => {
-    if (!toolDrag || e.pointerId !== toolDrag.id) return;
-    if (!toolDrag.moved && Math.hypot(e.clientX - toolDrag.x0, e.clientY - toolDrag.y0) > 8) { toolDrag.moved = true; ghost.innerHTML = bt.innerHTML; ghost.hidden = false; if (toolArm) toolSetz(null); }
-    if (toolDrag.moved) { ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px'; toolHL(toolBedAt(e.clientX, e.clientY)); }
-  });
-  const end = (e) => {
-    if (!toolDrag || e.pointerId !== toolDrag.id) return; const td = toolDrag; toolDrag = null; ghost.hidden = true; toolHL(null);
-    if (tipLangBis === Infinity) return; // langes Drücken zeigt nur, was das Werkzeug ist
-    if (td.moved) { if (e.type === 'pointerup') toolUse(td.t, toolBedAt(e.clientX, e.clientY)); return; }
-    toolSetz(toolArm === td.t ? null : td.t);
-  };
-  bt.addEventListener('pointerup', end); bt.addEventListener('pointercancel', end);
-  bt.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); const b = st.lvl !== 'garden' ? BEDS[st.bed] : null; if (b) toolUse(bt.dataset.tool, b); else toolSetz(bt.dataset.tool); });
-});
 $('#schnell').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act](); });
 // Antippen im Garten mit gewähltem Werkzeug (aus der Kamera-Eingabe)
 const toolTap = (c) => { if (!toolArm) return false; const t = toolArm; if (c && toolUse(t, c.b)) toolSetz(null); return true; };

@@ -3,7 +3,7 @@
 const ZIELHIN = {
   beet: ['Zum Beet', () => { const b = BEDS.find((x) => freiesFeld(x)) || BEDS[0]; if (b) focusBed(b.n); }],
   heute: ['Zu den Aufgaben', () => { if (st.lvl !== 'garden') goGarden(); tab('heute'); $('#secPlant').scrollTop = 0; }],
-  garten: ['In den Garten', () => { goGarden(); if (mq.matches) $('#sheetTog').click(); }],
+  garten: ['In den Garten', () => { goGarden(); if (mq.matches) { tab('garten'); setSheet(SH_HALF); } }],
   natur: ['Zu „Bauen“', () => ACT.bauen('Bäume & Natur')], boden: ['Zu „Bauen“', () => ACT.bauen('Beete & Boden')], tiere: ['Zu den Nutztieren', () => (nutzAlle().length ? ACT.nutz() : ACT.bauen('Nutztiere'))],
   rezepte: ['Zu den Rezepten', () => czColl()], tueten: ['Zur Samensammlung', () => collAll()], vogel: ['Ins Vogelbuch', () => birdBook()], wunsch: ['Wünschen', () => ACT.czWish()],
   glas: ['Zu „Bauen“', () => ACT.bauen('Glashaus')], vorrat: ['Zu den Vorräten', () => haltDialog()]
@@ -30,7 +30,7 @@ const ZIELWEG = {
   rezept1: ['Rezepte kommen mit deiner Ernte. Welche Zutaten sie brauchen, steht dabei.', 'rezepte'], rezepte: ['Rezepte kommen mit deiner Ernte. Welche Zutaten noch fehlen, steht dabei.', 'rezepte'],
   baum: ['Unter „Bauen“ suchst du Sorte und Platz aus. Am besten im Herbst oder im zeitigen Frühjahr.', 'natur'], schnitt: [ZW_BAUM, 'garten'], duenn: ['Trägt ein Baum zu viel, steht im Frühsommer das Ausdünnen bei den Aufgaben.', 'heute'],
   obst1: ['Ein Obstbaum trägt, wenn er alt genug ist und seine Blüte keinen Frost bekommt.', 'garten'], veredelt: [ZW_BAUM, 'garten'], familie: ['Veredle einen Baum mit Reisern anderer Sorten.', 'garten'], mauerbiene: ['Im Frühjahr steht die Nisthilfe bei den Aufgaben.', 'heute'],
-  futterhaus: ['Das Futterhaus findest du unter „Bauen“.', 'natur'], winterfest: ['Im Herbst zeigt eine Karte unter „Heute“, was noch fehlt.', 'heute'],
+  futterhaus: ['Das Futterhaus findest du unter „Bauen“.', 'natur'], winterfest: ['Im Herbst zeigt eine Karte unter „Aufgaben“, was noch fehlt.', 'heute'],
   vogel5: [ZW_VOGEL, 'vogel'], vogel12: [ZW_VOGEL, 'vogel'], vogel25: [ZW_VOGEL, 'vogel'], wintergast: [ZW_VOGEL, 'vogel'],
   gh_hummel: ['Unter Glas bestäubt niemand von selbst. Den Hummelkasten findest du unter „Bauen“, und wenn etwas blüht, auch bei den Aufgaben.', 'glas'],
   gh_rinne: ['Such unter „Bauen“ einen Platz für die Hydroponik aus. Nach drei Arbeitstagen steht sie.', 'glas'], gh_arm: ['Den Roboterarm baust du unter „Bauen“ an ein Beet. Das dauert vier Arbeitstage.', 'glas'],

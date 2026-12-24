@@ -19,7 +19,6 @@ const KENN = {
   nisthilfe: { n: 'Nisthilfe', el: ['.czGo[data-a="T:hotel"]', '[data-act=tStruct][data-k=hotel]'], ziel: ['.czGo[data-a="T:hotel"]'] },
   rundgang: { n: 'Rundgang', el: ['[data-act=czRund]'], ziel: ['[data-act=czRund]'] },
   jahr: { n: 'Jahr abschließen', el: ['[data-act=czYear]'], ziel: ['[data-act=czYear]'] },
-  werkzeug: { n: 'Werkzeuge', el: ['#czTools button'], ziel: ['#czTools button'] },
   // übrige Aufgabenkarten (Schnecken, Blätter, Vlies, Netz, Futterhaus, Rasen …) und Karten ohne eigene Handlung
   pflege: { n: 'Pflege', el: ['.czGo[data-a=slug]', '.czGo[data-a=leaf]', '.czGo[data-a=spray]', '.czGo[data-a=fleece]', '.czGo[data-a=tie]', '.czGo[data-a=poop]', '.czGo[data-a=cover]', '.czGo[data-a=empty]', '.czGo[data-a=mend]', '.czGo[data-a=pile]', '.czGo[data-a=nest]', '.czGo[data-a=feed]', '.czGo[data-a=feeder]', '.czGo[data-a=""]', '[data-act=czMow]'], ziel: ['.czGo[data-a=slug]'] },
   wasser: { n: 'Wasserhahn und Sprenkler', el: ['[data-o=shedUps]', '[data-v=ausbau]'], ziel: ['[data-o=shedUps]'] } // Gestalten ist von Anfang an frei, nur der Ausbau kommt später

@@ -1,0 +1,51 @@
+// ---------- Handy: Zeichen unten, das Blatt erst auf Tippen, dazu eine Karte (S2, v0.69) ----------
+// Unten liegt nur die Navigation. Darüber steht im Garten die nächste Aufgabe, an einem Beet oder Baum das Wichtigste zum Tun.
+// Alles Weitere öffnet das Blatt (die Seitenleiste, 69-leiste-info.js). Die Knöpfe der Karte sind dieselben wie im Blatt, mit derselben Wirkung.
+const kurzEl = $('#kurz');
+const navTipp = (k) => {
+  if (blattAuf() && st.sideTab === k && !nahDran()) { setSheet(SH_MIN); return; }
+  if (nahDran()) goGarden();
+  tab(k); setSheet(SH_HALF); $('#secPlant').scrollTop = $('#secTime').scrollTop = 0;
+};
+const kurzGarten = () => {
+  if (st.tut != null && !['ernten', 'kompost'].includes(tutS().k)) return ''; // im Tutorial nur, wenn es gerade darum geht
+  const T = czTasks(Math.floor(st.day)), V = st.hilf && GARD.vorh && GARD.vorh.frage, n = T.length + (V ? 1 : 0); if (!n) return '';
+  const t = T[0], knopf = V ? '<button class="czGo" data-act="kurzAuf">Ansehen</button>' : '<button class="czGo" data-act="czDo" data-a="' + esc(t.act || '') + '" data-k="' + esc(t.key) + '">' + t.btn + '</button>';
+  return '<div class="kzA"><button class="kzT" data-act="kurzAuf">' + moodSVG(V ? 'ok' : t.icon, 30) + '<span>' + esc(V ? figN() + ' schlägt vor: ' + vorhN(V) : t.line) + '</span></button>' + knopf + (n > 1 ? '<button class="kzN" data-act="kurzAuf" aria-label="Alle ' + n + ' Aufgaben zeigen">+' + (n - 1) + '</button>' : '') + '</div>';
+};
+const kurzNah = () => {
+  const tr = st.lvl === 'garden' ? treeSel() : null, c = cells[st.sel], d = st.day, p = !tr && phaseOf(c, d), m = !tr && moodOf(c, d);
+  const da = (q) => [...document.querySelectorAll('#secPlant ' + q)].filter((b) => !b.disabled), ernte = da('.czBig.pickb'), saat = p || tr ? [] : da('[data-act=czPick]');
+  const pflege = da('.czAct').sort((a, b) => b.classList.contains('need') - a.classList.contains('need')).slice(0, 3);
+  const text = tr ? '' : p ? nmK(p.k) + ': ' + MOODS[m.k][0] : 'freies Feld';
+  return '<div class="kzH">' + (tr ? '' : moodSVG(m.k, 34)) + '<p><b>' + esc(tr ? treeName(tr) : beetN(c.b)) + '</b>' + (text ? '<small>' + esc(text) + '</small>' : '') + '</p><button class="kzM" data-act="kurzAuf" aria-label="' + (tr ? 'Alles zum Baum' : 'Alles zum Beet') + '">Mehr ›</button></div>'
+    + [...ernte.slice(0, 1), ...saat.slice(0, 1)].map((b) => b.outerHTML).join('') + (pflege.length ? '<div class="kzR">' + pflege.map((b) => b.outerHTML).join('') + '</div>' : '');
+};
+let kurzWar = '';
+const kurzZeig = () => {
+  const an = mq.matches && isCozy() && !st.watch && st.sheetMin === SH_MIN && !st.gedit && !czPick && !toolArm && !treePlace && !objAt && !eveOn && tourI < 0 && introI < 0;
+  const h = !an ? '' : nahDran() ? kurzNah() : kurzGarten();
+  if (h !== kurzWar) { kurzWar = h; kurzEl.innerHTML = h; kurzEl.hidden = !h; if (st.tut != null) kennApply(); }
+  blattMess();
+};
+ACT.kurzAuf = () => { if (!nahDran()) tab('heute'); setSheet(SH_HALF); };
+kurzEl.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && ACT[b.dataset.act]) { ACT[b.dataset.act](b); kurzZeig(); } });
+$('#tBauen').onclick = () => { setSheet(SH_MIN); ACT.bauen(); };
+// Wie viel unten verdeckt ist: Der Garten reicht unter Navigation und Blatt, die Kamera zentriert auf den freien Teil.
+// Ob im Garten gerade eine Karte steht, ändert nichts, sonst rutschte das Bild bei jeder erledigten Aufgabe.
+const blattMess = () => {
+  const a = mq.matches ? aside.offsetHeight : 0, k = kurzEl.hidden ? 0 : kurzEl.offsetHeight + 8, S = document.body.style;
+  S.setProperty('--blatt', a + 'px'); S.setProperty('--kurz', k + 'px');
+  const z = !mq.matches ? 0 : nahDran() || blattAuf() ? a + k : a ? reiterEl.offsetHeight + 62 : 0; if (Math.abs(z - blattB) < 2) return;
+  blattB = z; layoutBars();
+  if (mq.matches && st.lvl === 'bed') { const b = BEDS[st.bed]; if (b) animTo({ tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b) }, 350); }
+};
+const blattRO = new ResizeObserver(() => blattMess()); blattRO.observe(aside); blattRO.observe(kurzEl);
+let kurzT = 0;
+const kurzTick = (t) => {
+  if (!mq.matches) return;
+  if (Math.abs(vp.zb - vp.b) > 0.5) { vp.b += (vp.zb - vp.b) * (window.__testBild || REDUCE ? 1 : 0.22); applyCam(); }
+  if (t > kurzT) { kurzT = t + 200; kurzZeig(); }
+};
+if (mq.matches) setSheet(SH_MIN, true); // jeder Besuch beginnt mit dem Garten
+mq.addEventListener('change', () => { setSheet(mq.matches ? SH_MIN : SH_HALF, true); kurzZeig(); });

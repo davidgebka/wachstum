@@ -169,7 +169,7 @@ const vorhTick = (d) => {
   if (vorhFertig()) vorhHin(v, 'build_done'); return true;
 };
 // Mithilfe: vorschlagen statt anfangen. Der Platz ist schon abgesteckt, damit man sieht, worum es geht
-const vorhFrag = (v) => { vorhV().frage = v; vorhZeig(); save(); renderPanel(); vorhHin(v, 'vorh_frage'); toast(figN() + ' schlägt vor: ' + vorhN(v) + '.', () => { if (st.lvl !== 'garden') goGarden(); sheetOpen(); const b = document.querySelector('.sideTabs [data-st=heute]'); if (b) b.click(); }, 'Ansehen', 8000); };
+const vorhFrag = (v) => { vorhV().frage = v; vorhZeig(); save(); renderPanel(); vorhHin(v, 'vorh_frage'); toast(figN() + ' schlägt vor: ' + vorhN(v) + '.', () => { if (st.lvl !== 'garden') goGarden(); sheetOpen(); tab('heute'); }, 'Ansehen', 8000); };
 CMD.vorhAntwort = (a) => { // 'ja' | 'spaeter' | 'nein'
   const V = vorhV(), v = V.frage; if (!v) return false; V.frage = null; packGarden(); buildGrid();
   if (a === 'ja') { if (!VORH[v.k].ok(v)) { vorhPause(3); vorhZeig(); save(); return false; } v.y = st.year; v.d = today(); vorhTag = tagNr(st.year, today()); vorhStart(v); if (isCozy()) vorhHin(v, 'vorh'); return true; }
@@ -185,7 +185,7 @@ const vorhZeig = () => {
   const [w, t] = vorhMass(v), y = terraceY(v.x, v.z), box = (a, b, c, m, x, h, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(a, b, c), lam(m)); o.position.set(x, y + h, z); o.castShadow = true; vorhG.add(o); };
   [-1, 1].forEach((a) => { [-1, 1].forEach((b) => box(0.05, 0.34, 0.05, TOPF.holz, v.x + a * w / 2, 0.17, v.z + b * t / 2)); box(w, 0.022, 0.022, TOPF.creme, v.x, 0.27, v.z + a * t / 2); box(0.022, 0.022, t, TOPF.creme, v.x + a * w / 2, 0.27, v.z); });
 };
-// ---- Anzeige: beim Zuschauen ein Schild über dem Garten (die Leiste ist dann weg), sonst die letzte Änderung als Karte unter „Heute“ ----
+// ---- Anzeige: beim Zuschauen ein Schild über dem Garten (die Leiste ist dann weg), sonst die letzte Änderung als Karte unter „Aufgaben“ ----
 const vorhNeu = (tage) => { const V = GARD.vorh, e = V && V.log[V.log.length - 1]; return e && tagNr(st.year, st.day) - tagNr(e.y, e.d) < tage ? e : null; };
 const vorhKarte = () => {
   if (st.watch) return ''; const V = GARD.vorh || {}, q = st.hilf && V.frage, v = V.now, e = vorhNeu(60);

@@ -30,7 +30,7 @@ test('Gartenbuch: alle Reiter, Steckbrief, Plan im Kalender, Figur wechseln', as
 
 test('Hinweise: Maus zeigt nach kurzer Zeit, was ein Zeichen tut; Schnellzugriff öffnet Buch und Figur; „?“ klappt eine Erklärung auf und zu', async ({ page }) => {
   const errors = await open(page), tipp = page.locator('#tipp'); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__st.day = 150; window.__api.render(); });
-  await page.hover('#czTools [data-tool=comp]'); await expect(tipp).toBeVisible(); await expect(tipp).toHaveText('Kompost: ein Beet düngen');
+  await page.hover('#czR'); await expect(tipp).toBeVisible(); await expect(tipp).toHaveText('Um 90 Grad nach rechts drehen (Taste →)');
   await page.mouse.move(640, 5); await expect(tipp).toBeHidden();
   await page.click('#schnell [data-act=nbuch]'); await expect(page.locator('#dlgT')).toHaveText('Gartenbuch'); await page.hover('.dlgX'); await expect(tipp).toHaveText('Schließen'); await page.click('.dlgX');
   await page.click('#schnell [data-act=chrEdit]'); await expect(page.locator('#dlgT')).toHaveText('Figur anpassen'); await page.keyboard.press('Escape');
@@ -96,9 +96,9 @@ test.describe('Handy', () => {
   test.use({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true });
   test('Langes Drücken erklärt den Knopf, statt ihn auszulösen; ein kurzer Tipp wirkt wie immer', async ({ page }) => {
     const errors = await open(page); await page.evaluate(() => window.__api.uiMode('cozy'));
-    const b = await page.locator('#schnell [data-act=nbuch]').boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2, c = await page.context().newCDPSession(page);
-    await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await expect(page.locator('#tipp')).toHaveText('Gartenbuch'); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await page.waitForTimeout(500); await expect(page.locator('#dlg')).toBeHidden(); await page.touchscreen.tap(x, y); await expect(page.locator('#dlgT')).toHaveText('Gartenbuch'); expect(errors).toEqual([]);
+    const b = await page.locator('#tBauen').boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2, c = await page.context().newCDPSession(page);
+    await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await expect(page.locator('#tipp')).toHaveText('Bauen und gestalten'); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(500); await expect(page.locator('#dlg')).toBeHidden(); await page.touchscreen.tap(x, y); await expect(page.locator('#dlgT')).toHaveText('Bauen & Gestalten'); expect(errors).toEqual([]);
   });
 });
 
@@ -119,7 +119,7 @@ test('Antippen im Garten drückt keinen Knopf in dem Menü, das sich darunter ö
   await open(page); await page.evaluate(() => window.__api.uiMode('cozy'));
   // Wie beim Objektmenü: beim Loslassen erscheint unter dem Finger ein Knopf. Ohne echte Bank, weil sonst manchmal ein Tier davor sitzt und zu Recht den Tipp bekommt.
   await page.evaluate(() => { window.__klick = 0; const b = document.createElement('button'); b.style.cssText = 'position:fixed;inset:0;z-index:99999'; b.hidden = true; b.id = 'probe'; b.onclick = () => { window.__klick++; }; document.body.append(b);
-    const st = document.createElement('style'); st.textContent = '#probe[hidden]{display:none}#bedLbls,#bubble,#czTools,#schnell{display:none!important}'; document.head.append(st);
+    const st = document.createElement('style'); st.textContent = '#probe[hidden]{display:none}#bedLbls,#bubble,#kurz,#schnell{display:none!important}'; document.head.append(st);
     document.querySelector('#gl').addEventListener('pointerup', () => { b.hidden = false; }); });
   await page.touchscreen.tap(200, 200); await expect(page.locator('#probe')).toBeVisible(); await page.waitForTimeout(400); expect(await page.evaluate(() => window.__klick)).toBe(0);
   await page.touchscreen.tap(200, 200); await expect.poll(() => page.evaluate(() => window.__klick)).toBe(1); // ein neuer Tipp auf den Knopf wirkt

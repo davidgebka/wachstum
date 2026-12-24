@@ -136,7 +136,7 @@ const czGarden = (d) => {
     h += czTreeCards(d) + czTreePlantCard(d) + waldKarten(d);
     return h;
   }
-  // Tab „Heute“ (Standard)
+  // Tab „Aufgaben“ (Standard)
   const ts = czTasks(d);
   h += '<div class="czKopf"><h3>Aufgaben heute</h3>';
   const rg = rgList(d).length + (rgMaeht() ? 1 : 0);
@@ -411,9 +411,9 @@ $('#czL').onclick = $('#vLinks').onclick = () => cozyRot(-1); $('#czR').onclick 
 $('#czHome').onclick = () => goGarden(true);
 document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
 // Handy: ein Knopf, der reihum durch die Stufen geht (Spieletest 2, Punkt 13). Umgeschaltet wird erst nach einer kurzen Pause, damit man an „Planen“ vorbeikommt, ohne es auszulösen
-const STUFEN = [['watch', 'Zuschauen'], ['hilf', 'Mithilfe'], ['cozy', 'Gärtnern'], ['plan', 'Planen']], MODEWART = 1100; let modeWahl = null, modeT = 0;
+const STUFEN = [['watch', 'Zuschauen', '<circle cx="6.500" cy="16" r="4"/><circle cx="17.500" cy="16" r="4"/><path d="M2.800 14.500L5.500 5.500h3.500l1.500 9.500M21.200 14.500l-2.700-9H15l-1.500 9.500M9.500 9.500h5"/>'], ['hilf', 'Mithilfe', '<circle cx="8.500" cy="8" r="3"/><circle cx="16.500" cy="9" r="2.400"/><path d="M3 19.500c0-4 2.400-6 5.500-6s5.500 2 5.500 6M16.500 14c2.700 0 4.500 1.700 4.500 5"/>'], ['cozy', 'Gärtnern', '<path d="M7 10.500h9V20H7zM16 15.500l5-6M19 7.500l3 3M7 12.500c-4 0-4 5.500 0 5.500M8.500 10.500c0-5 6-5 6 0"/>'], ['plan', 'Planen', '<path d="M4 4h16v16H4zM4 10h9M13 4v16M13 15h7"/>']], MODEWART = 1100; let modeWahl = null, modeT = 0;
 const modeZeig = () => { const k = modeWahl || stufeOf(), n = STUFEN.findIndex((q) => q[0] === k), b = $('#modeBtn'); b.classList.toggle('wartet', !!modeWahl);
-  b.innerHTML = '<i aria-hidden="true">' + STUFEN.map((q, i) => '<u' + (i === n ? ' class="an"' : '') + '></u>').join('') + '</i>' + STUFEN[n][1]; b.setAttribute('aria-label', 'Stufe: ' + STUFEN[n][1] + '. Antippen für die nächste'); };
+  if (b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STUFEN[n][2] + '</svg>'; } b.setAttribute('aria-label', 'Stufe: ' + STUFEN[n][1] + '. Antippen für die nächste'); };
 $('#modeBtn').onclick = () => { let n = STUFEN.findIndex((q) => q[0] === (modeWahl || stufeOf())); const alt = n, zu = (i) => !frei(i < 2 ? 'zuschauen' : i === 3 ? 'planen' : ''); do n = (n + 1) % 4; while (n !== alt && n !== 2 && zu(n)); if (n === alt) { toast('Zuschauen, Mithilfe und Planen: Das kommt im Tutorial.'); return; } modeWahl = STUFEN[n][0]; modeZeig(); clearTimeout(modeT); modeT = setTimeout(() => { const k = modeWahl; modeWahl = null; setStufe(k); modeZeig(); }, MODEWART); };
 const updModeSeg = () => { modeZeig(); const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------
@@ -553,7 +553,7 @@ const bubbleTick = (t) => {
   if (key !== bubKey) { bubKey = key; bubTxt = '';
     const trS = st.lvl === 'garden' ? treeSel() : null;
     if (trS) { const m = treeMood(trS, d); const tl = (REG.treeMoodLine && REG.treeMoodLine[m.k]) || TMOODLINE[m.k]; if (tl) bubTxt = ((REG.treeSay && REG.treeSay[trS.art]) || treeShort(trS)) + ' ' + tl; }
-    else if (st.lvl === 'garden') { const tk = czTasks(d)[0]; if (tk) bubTxt = taskSay(tk); }
+    else if (st.lvl === 'garden') { const tk = !mq.matches && czTasks(d)[0]; /* am Handy steht sie schon als Karte unten */ if (tk) bubTxt = taskSay(tk); }
     else { const c = cells[st.sel], p = phaseOf(c, d), m = moodOf(c, d);
       if (p && MOODLINE[m.k]) bubTxt = nmSay(p.k) + ' ' + ((REG.moodLine && REG.moodLine[m.k]) || MOODLINE[m.k]);
       else if (!p && !czPick && !c.plan.some((q) => q.a > d)) bubTxt = sayV('free_spot') || 'Hier ist noch Platz.'; } }
@@ -571,7 +571,7 @@ const bubbleTick = (t) => {
   const passt = fy + bh + 24 < vp.h, below = sy - bh - 10 < oben && passt; if (!below && sy - bh - 10 < 60) { bubble.hidden = true; return; }
   // feste Knöpfe bleiben frei: daneben rücken, und wo kein Platz ist, schweigt sie
   const y0 = below ? fy + 10 : sy - bh - 10, S = stageEl.getBoundingClientRect(); let lo = 8, hi = vp.w - 8;
-  [['#schnell'], ['#czTools'], ['#zentr', 1]].forEach(([q, n]) => { const r = $(q).getBoundingClientRect(); if (r.width < 1 || y0 + bh < r.top - S.top - 4 || y0 > r.bottom - S.top + 4) return; if (n) hi = Math.min(hi, r.left - S.left - 8); else lo = Math.max(lo, r.right - S.left + 8); });
+  [['#schnell'], ['#zentr', 1]].forEach(([q, n]) => { const r = $(q).getBoundingClientRect(); if (r.width < 1 || y0 + bh < r.top - S.top - 4 || y0 > r.bottom - S.top + 4) return; if (n) hi = Math.min(hi, r.left - S.left - 8); else lo = Math.max(lo, r.right - S.left + 8); });
   if (hi - lo < bw) { bubble.hidden = true; return; }
   const bx = Math.max(lo + bw / 2, Math.min(hi - bw / 2, sx)); bubble.classList.toggle('below', below);
   bubble.style.left = bx + 'px'; bubble.style.top = (below ? fy + 10 : sy) + 'px'; bubble.style.setProperty('--ax', Math.max(14 - bw / 2, Math.min(bw / 2 - 14, sx - bx)) + 'px');

@@ -1,7 +1,7 @@
 // ---------- Kamera ----------
 const SZKC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 const vp = { w: 1, h: 1, t: 0, b: 0 };
-const hEff = () => Math.max(120, vp.h - 0.6 * (vp.t + vp.b));
+const hEff = () => Math.max(120, vp.h - 0.6 * (vp.t + (vp.zb == null ? vp.b : vp.zb)));
 const fitBed = (b) => Math.min(vp.w / (Math.max(1.8, b.w) + 0.9), hEff() / (Math.max(1, b.d) + 1.1)); // kleine Beete nicht größer als das übliche
 const fitGarden = () => Math.min(vp.w / (LAWN.w + 0.8), hEff() / (LAWN.d + 0.7));
 // Startansicht: am Rechner das ganze Grundstück; auf kleinen Bildschirmen füllen Beete und Schuppen das Bild, und der freie Rasen darf über den Rand laufen
@@ -48,13 +48,14 @@ const firstPlant = (b) => (b.cells.find((c) => c.ch === 'T') || b.cells.find((c)
 const setClose = (on) => { st.close = on; $('#mClose').setAttribute('aria-pressed', on); };
 const focusBed = (n, k) => {
   const b = BEDS[n], changed = st.bed !== n || st.lvl === 'garden';
-  st.bed = n; st.lvl = 'bed'; setClose(false); st.tsel = null; sheetOpen();
+  st.bed = n; st.lvl = 'bed'; setClose(false); st.tsel = null; sheetNah();
   if (k != null && cells[k].b === b) st.sel = k; else if (cells[st.sel].b !== b || tutSaet()) { const f = tutSaet() && freiesFeld(b); st.sel = f ? f.k : firstPlant(b); }
   animTo({ tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b), el: st.el > 75 ? st.el : Math.max(20, st.el) }, 650);
   if (changed) { drawWheel(); updWheel(); scheduleThumbs(); }
   refresh(true);
 };
 const goGarden = (ganz) => {
+  if (blattAuf() && (ganz === true || nahDran())) setSheet(SH_MIN);
   st.tsel = null;
   if (st.roots) setMode('roots', false);
   st.lvl = 'garden'; setClose(false);
@@ -170,6 +171,8 @@ const endPtr = (e) => {
       if (isCozy() && toolTap(pick(e.offsetX, e.offsetY))) { lastTap = now; return; }
       // eine Regel: der vorderste genaue Treffer gewinnt (hitAt)
       const h = hitAt(e.offsetX, e.offsetY), c = h && (h.k === 'pflanze' || h.k === 'beet') ? h.ref : null;
+      // Handy: Ein Tipp neben das offene Blatt schließt es; trifft er etwas, geht es damit weiter
+      if (blattAuf() && !st.gedit && !st.brush && !czPick && (st.lvl === 'garden' || (isCozy() && !h))) { setSheet(SH_MIN); if (!h) { lastTap = now; return; } }
       if (h && h.k === 'tier') { const txt = h.ref[3](); if (txt) showTip(h.ref[0], txt); lastTap = now; return; }
       // Cozy: reife Pflanze antippen erntet
       if (isCozy() && c && czTapRipe(c)) { lastTap = now; return; }

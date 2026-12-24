@@ -184,7 +184,7 @@ const renderGarden = (d) => {
     h += '<div class="note">Ziehen dreht und kippt, Mausrad oder zwei Finger zoomen. Ein Beet antippen geht hinein.</div>';
     return h;
   }
-  // Tab „Heute“ (Standard): Aufgaben + Wetterbericht + Jahresabschluss
+  // Tab „Aufgaben“ (Standard): Aufgaben + Wetterbericht + Jahresabschluss
   const tasks = tasksAt(d);
   h += '<h3>Aufgaben diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><span class="czIco">' + moodSVG(czTaskOf(t).icon, 30) + '</span><div><span>' + t.t + '</span><small>' + (t.n && !t.done ? '<b class="eilt">eilt</b> · ' : '') + esc(aufgWo(t)) + (t.e != null && t.e < 366 && t.e >= d ? ' · bis ' + fmt(t.e) : '') + '</small></div><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.bs ? t.bs.join(',') : t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-tr="' + (t.tr || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
   // Dieselben Handgriffe wie in Gärtnern (B3): die Stufen unterscheiden sich in der Tiefe, nicht darin, was geht

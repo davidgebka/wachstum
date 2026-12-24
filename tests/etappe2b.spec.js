@@ -136,11 +136,8 @@ test.describe('A5 Tutorial', () => {
     test.setTimeout(90000);
     await mitAnleitung(page);
     const g = await page.evaluate(() => window.__api.tut().gesperrt);
-    for (const k of ['nisthilfe', 'rundgang', 'werkzeug', 'wuenschen', 'baeume']) expect(g, k).toContain(k);
-    // Gießen: im leeren Garten nur als Gießkanne in der Werkzeugleiste, dort bis zu seinem Schritt gesperrt
-    await expect(page.locator('#czTools [data-tool=water]')).toHaveClass(/gesperrt/);
+    for (const k of ['nisthilfe', 'rundgang', 'wuenschen', 'baeume']) expect(g, k).toContain(k);
     expect(await page.locator('.czCard .czGo[data-a="T:hotel"]').first().getAttribute('class')).toContain('gesperrt');
-    expect(await page.locator('#czTools button').first().getAttribute('class')).toContain('gesperrt');
     expect(await page.locator('[data-act=czRund]').getAttribute('class')).toContain('gesperrt');
     await page.evaluate(() => document.querySelector('[data-act=czRund]').click());
     await expect(page.locator('#toast')).toContainText('Das kommt im Tutorial: Rundgang');
@@ -298,22 +295,21 @@ test.describe('Teil 3a C3, C4 am Rechner', () => {
 for (const [w, h] of [[390, 664], [360, 640]]) {
   test.describe('Teil 3a Handy ' + w + '×' + h, () => {
     test.use({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
-    test('B7: das Blatt startet halb, die Szene hat mindestens 55 % der Höhe, Griff öffnet ganz, Zustand bleibt; A4: Chips, Würfel und Meldung überdecken nichts', async ({ page }) => {
+    test('B7: jeder Besuch beginnt mit dem Garten, das Blatt öffnet halb, Griff öffnet ganz; A4: Chips, Würfel und Meldung überdecken nichts', async ({ page }) => {
       await open(page);
-      const st = await rect(page, '#stage'), a = await rect(page, 'aside');
-      expect(st.h / h).toBeGreaterThanOrEqual(0.55);
-      expect(a.h / h).toBeLessThanOrEqual(0.45);
-      expect(await page.evaluate(() => window.__st.sheetMin)).toBe(0);
+      expect((await rect(page, 'aside')).h).toBeLessThanOrEqual(70); await expect(page.locator('#secPlant')).toBeHidden(); // nur die Navigation
+      await reiter(page, 'garten'); const a = await rect(page, 'aside');
+      expect(a.h / h).toBeLessThanOrEqual(0.53);
       await expect(page.locator('#sheetTog')).toHaveAttribute('data-sheet', 'half');
       // Aufgaben (Auswahl) bleiben sichtbar
       expect(await page.evaluate(() => { const r = document.querySelector('#secPlant').getBoundingClientRect(); return r.height; })).toBeGreaterThan(60);
       await page.click('#sheetTog');
       await expect(page.locator('#sheetTog')).toHaveAttribute('data-sheet', 'full');
       expect((await rect(page, 'aside')).h).toBeGreaterThan(a.h + 30);
-      await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(600);
-      await expect(page.locator('#sheetTog')).toHaveAttribute('data-sheet', 'full');
       await page.click('#sheetTog');
       await expect(page.locator('#sheetTog')).toHaveAttribute('data-sheet', 'half');
+      await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(600);
+      await expect(page.locator('#secPlant')).toBeHidden();
       // A4 Planen: Chipreihe scrollt, Kameraknöpfe liegen neben Titel und Chips
       await page.evaluate(() => window.__api.focus(0));
       await page.waitForTimeout(600);

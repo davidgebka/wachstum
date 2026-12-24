@@ -23,7 +23,8 @@ const open = async (page, opt = {}) => {
   return errors;
 };
 // Oberfläche v2 (21.12.): Bereiche der Seitenleiste, Menüs und Ansicht. Tests gehen denselben Weg wie die Spielenden.
-const reiter = (page, k) => page.click('.sideTabs [data-st=' + k + ']'); // heute, garten, buecher, zeit
+// heute, garten, buecher, zeit; am Handy schließt ein zweiter Tipp das Blatt, deshalb nur tippen, wenn der Bereich noch nicht offen ist
+const reiter = async (page, k) => { if (!(await page.evaluate((q) => document.querySelector('#sheetTog').offsetParent && window.__st.sheetMin !== 1 && window.__st.lvl === 'garden' && document.querySelector('.sideTabs [data-st=' + q + ']').getAttribute('aria-selected') === 'true', k))) await page.click('.sideTabs [data-st=' + k + ']'); };
 const menue = async (page, k) => { await page.click('#infoBtn'); await page.click('#dlg [data-sm=' + k + ']'); }; // „⋯“: chrEdit, darst, autoW, info …
 const bauen = async (page, titel) => { await reiter(page, 'garten'); await page.click('#secPlant [data-act=bauen]'); await page.locator('#dlg .tourPick button', { has: page.locator('b', { hasText: titel }) }).first().click(); };
 const ansicht = async (page) => { if (!(await page.locator('#czNav2').isVisible())) await page.click('#czViewTog'); }; // Folgen, Klang, Abend

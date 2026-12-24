@@ -9,7 +9,7 @@ test('Handy: der Modus-Knopf schaltet durch die vier Stufen, gilt nach kurzer Pa
   const start = await ort();
   for (const zu of [0, 1]) for (const m of ['watch', 'hilf', 'cozy', 'plan']) {
     await page.tap('#modeBtn'); await expect.poll(jetzt).toBe(m);
-    if (zu && m === 'cozy') { const g = await page.locator('#sheetTog').boundingBox(); await page.mouse.move(g.x + 150, g.y + 10); await page.mouse.down(); await page.mouse.move(g.x + 150, g.y + 90); await page.mouse.up(); await expect(page.locator('body')).toHaveClass(/sheetMin/); await expect.poll(() => page.evaluate(() => document.querySelector('aside').offsetHeight)).toBeLessThan(60); /* kein leerer Rest unter dem Griff */ }
+    if (zu && m === 'cozy') await page.tap('#tHeute'); // auch mit offenem Blatt
     expect(await ort(), m + zu).toEqual(start);
   }
   // zweimal schnell: die übersprungene Stufe wird nie eingeschaltet
@@ -35,13 +35,13 @@ test('Karte: ein Tipp daneben schließt eine Information, eine Frage bleibt steh
 test('Tutorial: auch eine mehrjährige Pflanze zählt als gesät, danach zeigt es auf „Gießen“', async ({ page }) => {
   const errors = await open(page, { keepTour: true });
   await page.locator('#tour [data-m=cozy]').tap(); await page.locator('#tour button').first().tap();
-  await page.locator('.czBed.kennZeig').tap(); await page.locator('[data-act=czPick].kennZeig').tap();
+  await page.locator('.bedLbl.kennZeig').tap(); await page.locator('[data-act=czPick].kennZeig').tap();
   if (!(await page.locator('.pk[data-ch=t]').count())) await page.locator('#seedSheet button', { hasText: 'Alle' }).tap();
   await page.locator('.pk[data-ch=t]').first().tap(); // Thymian
   // Etappe X (X2): erst darf man der Figur zusehen, dann kommt das Wetter und danach das Gießen an einem trockenen Tag
   await expect(page.locator('#coach')).toContainText('2 von 8', { timeout: 20000 }); await page.locator('#coachOk').tap();
   await expect(page.locator('#coach')).toContainText('3 von 8', { timeout: 60000 });
-  await page.locator('.czBed.kennZeig').tap(); await expect(page.locator('.czAct[data-t=water]')).toHaveClass(/kennZeig/);
+  await page.locator('.bedLbl.kennZeig').tap(); await expect(page.locator('#secPlant .czAct[data-t=water]')).toHaveClass(/kennZeig/);
   expect(errors).toEqual([]);
 });
 
@@ -70,9 +70,9 @@ test('Rangfolge: Menü deckt die Schublade ab, Meldung steht oben, feste Knöpfe
   await expect(page.locator('#objMenu')).toBeVisible(); await expect(page.locator('#toast')).toHaveClass(/on/);
   const m = await r('#objMenu'), a = await r('aside'), n = await r('#weltBtn');
   expect(m.y).toBeLessThanOrEqual(a.y + 2); expect(Math.abs(m.y + m.height - page.viewportSize().height)).toBeLessThan(3); expect([m.x, m.width]).toEqual([0, 393]);
-  for (const s of ['#schnell', '#bubble', '#zentr', '#away']) await expect(page.locator(s)).toBeHidden();
+  for (const s of ['#kurz', '#bubble', '#zentr', '#away']) await expect(page.locator(s)).toBeHidden();
   await expect.poll(async () => { const t = await r('#toast'); return t.y > n.y + n.height && t.y + t.height < m.y; }).toBe(true);
-  await page.tap('#objMenu .omX'); await expect(page.locator('#schnell')).toBeVisible(); await expect(page.locator('#away')).toBeVisible(); expect(errors).toEqual([]);
+  await page.tap('#objMenu .omX'); await expect(page.locator('.sideTabs')).toBeVisible(); await expect(page.locator('#away')).toBeVisible(); expect(errors).toEqual([]);
 });
 test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo und Wetter; der Tempo-Knopf geht Pause, Spielen, Schnell durch', async ({ page }) => {
   const errors = await open(page, { stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox(), tempo = () => page.evaluate(() => window.__st.speed), b = page.locator('#tempoBtn');
@@ -90,7 +90,7 @@ test('Beet wählen, Zoomen, Pfeil zur Figur, Bank am Beet, Name aus der Bepflanz
   const errors = await open(page, { stufe: 'cozy' });
   const st = () => page.evaluate(() => [window.__st.lvl, document.body.classList.contains('beetwahl')]);
   // Werkzeug: Tipp daneben ändert nichts, „Abbrechen“ beendet
-  await page.tap('#czTools [data-tool=water]'); await expect(page.locator('#placeBar')).toBeVisible(); await page.waitForTimeout(700);
+  await page.evaluate(() => window.__api.objOpen('tonne')); await page.tap('#objMenu [data-o=water]'); await expect(page.locator('#placeBar')).toBeVisible(); await page.waitForTimeout(700);
   await page.touchscreen.tap(12, 330); expect(await st()).toEqual(['garden', true]); await page.tap('#placeOff'); await expect(page.locator('#placeBar')).toBeHidden(); expect(await st()).toEqual(['garden', false]);
   // ganz nah heranzoomen bleibt im Garten; dabei verschwindet die Figur, der Pfeil holt sie ohne Folgen zurück
   await page.evaluate(() => { const c = document.querySelector('canvas'); for (let i = 0; i < 12; i++) c.dispatchEvent(new WheelEvent('wheel', { deltaY: -300, bubbles: true, cancelable: true })); }); await page.waitForTimeout(400); expect((await st())[0]).toBe('garden');
@@ -100,5 +100,23 @@ test('Beet wählen, Zoomen, Pfeil zur Figur, Bank am Beet, Name aus der Bepflanz
   const bank = await page.evaluate(() => window.__api.tx((o) => { const G = o.GARD, b = G.beds[0]; for (let r = 0; r < 4; r++) for (let x = b.x - 1.5; x <= b.x + 1.5; x += 0.25) for (let z = b.z + 0.6; z <= b.z + 2; z += 0.1) if (window.__api.cmd('dekoAdd', 'holzbank', x, z, r)) return G.deko[G.deko.length - 1]; return null; }));
   const treffer = () => page.evaluate((d) => window.__api.tx((o) => { const [px, py] = o.proj(d.x, 0.42, d.z), h = o.hitAt(px, py); return h && [h.k, h.ref === d.id]; }), bank);
   await expect.poll(treffer).toEqual(['deko', true]);
+  expect(errors).toEqual([]);
+});
+
+// Neue Aufteilung (v0.69)
+test('Unten fünf Zeichen: ein Tipp öffnet das Blatt, derselbe oder ein Tipp in den Garten schließt es; Karte mit der nächsten Aufgabe, am Beet mit den Handgriffen', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' }), blatt = page.locator('#secPlant'), karte = page.locator('#kurz');
+  await page.evaluate(() => { window.__st.day = 180; window.__st.chrAuto = 0; window.__api.render(); });
+  // Zeichen ohne Text, aber mit Namen für Vorleseprogramme
+  const nav = await page.evaluate(() => [...document.querySelectorAll('.sideTabs button')].map((b) => { const r = b.getBoundingClientRect(), t = [...b.querySelectorAll('span')]; return [b.getAttribute('aria-label'), r.width >= 44 && r.height >= 44, t.every((q) => !q.offsetWidth)]; }));
+  expect(nav).toEqual(['Aufgaben', 'Garten', 'Bauen und gestalten', 'Bücher', 'Zeit'].map((n) => [n, true, true]));
+  await expect(blatt).toBeHidden(); await expect(karte.locator('.czGo')).toBeVisible();
+  await page.tap('#tHeute'); await expect(blatt).toBeVisible(); await expect(karte).toBeHidden(); await page.tap('#tHeute'); await expect(blatt).toBeHidden();
+  await page.tap('#tGarten'); await expect(page.locator('#secPlant .czBed').first()).toBeVisible(); await page.touchscreen.tap(12, 330); await expect(blatt).toBeHidden();
+  await page.tap('#tBauen'); await expect(page.locator('#dlgT')).toHaveText('Bauen & Gestalten'); await page.keyboard.press('Escape');
+  // am Beet: Name, Handgriffe, „Mehr“ öffnet alles; „Aufgaben“ führt zurück in den Garten
+  await page.evaluate(() => window.__api.focus(0)); await expect(karte.locator('.kzH b')).toBeVisible(); await expect(blatt).toBeHidden();
+  const da = await karte.locator('.czAct').count(); expect(da).toBeGreaterThan(0); expect(da).toBeLessThanOrEqual(3);
+  await karte.locator('.kzM').tap(); await expect(blatt).toBeVisible(); await page.tap('#tHeute'); expect(await page.evaluate(() => window.__st.lvl)).toBe('garden'); await expect(page.locator('#secPlant .czCard').first()).toBeVisible();
   expect(errors).toEqual([]);
 });

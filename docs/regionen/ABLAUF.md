@@ -204,7 +204,7 @@ Alle sind bei Ligurien, Japan, Island oder New York vorgekommen und wurden spät
 | New York: Beetkanten waren im Paket angegeben, aber nie zu sehen (Ligurien auch) | jedes Feld des Startgartens nach Speichern und Laden im Bild suchen |
 | New York: Rasenregner, Schuppentür und Nisthilfe in einer Baulücke von 1973 | feste Texte im Kern mit der Zeit- und Ortsbrille lesen, Wörter über `labels` ersetzen |
 | New York: Kapitel hingen an Jahreszeiten, die Geschichte begann in der Mitte | bei einer Geschichte `kapitelFolge` setzen |
-| New York: Wunsch der Nachbarn stand nur in einer Meldung, die gleich überschrieben wurde | was offen ist, steht auch unter „Heute“ |
+| New York: Wunsch der Nachbarn stand nur in einer Meldung, die gleich überschrieben wurde | was offen ist, steht auch unter „Aufgaben“ |
 | New York: alle Passanten im selben gelben Regenmantel | wo mehrere Leute im Bild sind, alle Wetterlagen ansehen, auch Regen und Schnee |
 | New York: Star als Nützling, dort ist er eine eingeschleppte Plage | Rolle jedes Tiers für dieses Land prüfen, nicht aus Europa übernehmen |
 | New York: Beim Zuschauen blieb der Schutt liegen, je schneller die Zeit lief | eine Jahreshälfte „Zuschauen“ und „Mithilfe“ auf „Schnell“ laufen lassen und den Garten danach ansehen |

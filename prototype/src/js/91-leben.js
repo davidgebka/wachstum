@@ -136,8 +136,8 @@ const navBtns = () => {
 $('#czFollow').onclick = () => { if (folgeP && st.follow) folgeAn(); else { st.follow = !st.follow; folgeP = false; folgeBild(); } if (st.follow) followZoom(); navBtns(); save(); };
 // Wo ist die Figur? Liegt sie außerhalb des Bildes, zeigt am Rand ein Pfeil zu ihr (Spieletest 2, Punkt 37)
 let pfeilT = 0;
-const pfeilTick = (t) => { if (t < pfeilT) return; pfeilT = t + 150; const el = $('#figPfeil'), an = isCozy() && chr.visible && st.lvl === 'garden' && !anim && !following() && !drinnen(FIG.x, FIG.z) && tourI < 0; if (!an) { el.hidden = true; return; }
-  const [x, y] = proj(FIG.x, CHRH / 2, FIG.z), o = mq.matches ? 116 : 70, u = vp.h - (mq.matches ? 90 : 30); if (x > 6 && x < vp.w - 6 && y > 20 && y < vp.h - 6) { el.hidden = true; return; }
+const pfeilTick = (t) => { if (t < pfeilT) return; pfeilT = t + 150; const el = $('#figPfeil'), an = isCozy() && chr.visible && !nahDran() && !blattAuf() && !anim && !following() && !drinnen(FIG.x, FIG.z) && tourI < 0; if (!an) { el.hidden = true; return; }
+  const [x, y] = proj(FIG.x, CHRH / 2, FIG.z), o = mq.matches ? 116 : 70, u = vp.h - (mq.matches ? vp.zb + 8 : 30); if (x > 6 && x < vp.w - 6 && y > 20 && y < vp.h - (mq.matches ? vp.zb - 40 : 6)) { el.hidden = true; return; }
   const px = Math.max(30, Math.min(vp.w - 30, x)), py = Math.max(o + 22, Math.min(u - 22, y)); el.hidden = false; el.style.transform = 'translate(' + r1(px - 22) + 'px,' + r1(py - 22) + 'px)'; el.firstElementChild.style.transform = 'rotate(' + Math.round(Math.atan2(y - py, x - px) * 180 / Math.PI) + 'deg)'; };
 $('#figPfeil').onclick = () => animTo({ tx: FIG.x, ty: 0.15, tz: FIG.z }, 500);
 $('#zentr').onclick = () => { folgeAn(); if (st.lvl !== 'garden') goGarden(); followZoom(); };

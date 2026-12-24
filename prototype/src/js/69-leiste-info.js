@@ -15,6 +15,10 @@ const setSheet = (v, keep) => {
 };
 // wer etwas tun will (Beet, Baum, Tour), braucht mindestens die halbe Leiste
 const sheetOpen = () => { if (st.sheetMin === SH_MIN) setSheet(SH_HALF); };
+const blattAuf = () => mq.matches && st.sheetMin !== SH_MIN; // am Handy: Das Blatt ist offen
+const nahDran = () => st.lvl !== 'garden' || !!treeSel(); // an einem Beet, einer Pflanze oder einem Baum
+// Beet oder Baum angetippt: Am Handy genügt beim Gärtnern die Karte (92a-handy.js); im Tutorial und in Planen braucht man gleich alles
+const sheetNah = () => { if (!mq.matches || !isCozy() || st.tut != null) sheetOpen(); };
 {
   // Antippen: halb oder eingeklappt wird ganz, ganz wird halb; Wischen nach oben zeigt mehr, nach unten weniger
   let y0 = null, swiped = false;

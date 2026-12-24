@@ -31,7 +31,7 @@ const tourShow = () => {
     }
     const bx = $('#tourBox'), bw = Math.min(innerHeight < 500 ? 640 : 380, innerWidth - 24); bx.style.width = bw + 'px'; bx.style.left = (innerWidth - bw) / 2 + 'px'; bx.style.top = Math.max(12, innerHeight / 2 - bx.offsetHeight / 2) + 'px'; $('#tourX button').focus(); return;
   }
-  const [sel, t, txt, tb] = TL[tourI]; if (tb && mq.matches) tab(tb);
+  const [sel, t, txt, tb] = TL[tourI]; if (mq.matches) { if (tb) tab(tb); setSheet(tb && sel !== '#modeSeg' ? SH_HALF : SH_MIN); }
   const el = sel === '#modeSeg' && mq.matches ? $('#modeBtn') : $(sel) && $(sel).offsetHeight ? $(sel) : $('#czViewTog'), r = el ? el.getBoundingClientRect() : { left: 20, top: 20, width: 100, height: 60 };
   ov.hidden = false; const hole = $('#tourHole'); hole.style.left = (r.left - 6) + 'px'; hole.style.top = (r.top - 6) + 'px'; hole.style.width = (r.width + 12) + 'px'; hole.style.height = (r.height + 12) + 'px';
   $('#tourT').textContent = t; $('#tourX').textContent = txt; $('#tourN').textContent = (tourI + 1) + ' von ' + TL.length; $('#tourNext').textContent = tourI === TL.length - 1 ? 'Los geht’s' : 'Weiter';
@@ -43,14 +43,14 @@ const tourShow = () => {
 // Beim ersten Start steht hinter der Frage schon der ruhige Cozy-Garten; „Überspringen“ lässt alles wie vorher
 let tourPrev = null;
 const tourStart = (ask) => {
-  tourAsk = ask === true; tourI = 0; sheetOpen();
+  tourAsk = ask === true; tourI = 0;
   if (tourAsk) { tourPrev = { m: st.mode, cam: { az: st.az, el: st.el, ppm: st.ppm, tx: st.tx, ty: st.ty, tz: st.tz } }; if (!isCozy()) setUiMode('cozy'); }
   tourShow();
 };
 const tourEnd = () => {
   const asked = tourAsk; tourI = -1; tourAsk = false; $('#tourNext').hidden = false; tourShow(); st.tour = 1;
   // wer die Frage überspringt, landet in „Gärtnern“: Das steht schon dahinter und ist der einfachste Anfang
-  if (asked) einmalMerken('neu'); tourPrev = null; save(); if (mq.matches) tab('plant');
+  if (asked) einmalMerken('neu'); tourPrev = null; save(); if (mq.matches) { tab('plant'); setSheet(SH_MIN); }
 };
 $('#tourNext').onclick = () => { tourI++; if (tourI >= tourList().length) tourEnd(); else tourShow(); };
 $('#tourSkip').onclick = tourEnd;
