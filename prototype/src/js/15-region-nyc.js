@@ -118,27 +118,39 @@ REGDEF.nyc = (S) => ({
   pacht: { kurz: 'ein Dollar im Monat.', t: 'Die Stadt New York verpachtet das Grundstück an die Gärtnerinnen und Gärtner vom Block, für einen Dollar im Monat. Alle Nachbarn haben unterschrieben. Der erste solche Vertrag ging 1974 an einen Garten an der Ecke Bowery und Houston Street.' },
   schutt: { karre: [20, 2], tag: 3 },
   nachbarn: [
-    { id: 'rosa', n: 'Doña Rosa', wer: 'Großmutter im Haus dahinter, an der Feuerleiter', fenster: 'oma', ab: 0, mag: ['ù', 'é', 'I', 'T'], t: 'Sie ist in Ponce auf Puerto Rico aufgewachsen und kocht für das halbe Haus. Auf ihrer Feuerleiter stehen Töpfe mit Kräutern.',
+    { id: 'rosa', n: 'Doña Rosa', wer: 'Großmutter im Haus dahinter, an der Feuerleiter', fenster: 'oma', ab: 0, isst: ['sofrito', 'habichuelas', 'frittata'], mag: ['ù', 'é', 'I', 'T'], t: 'Sie ist in Ponce auf Puerto Rico aufgewachsen und kocht für das halbe Haus. Auf ihrer Feuerleiter stehen Töpfe mit Kräutern.',
       dank: [{ art: 'samen', k: 'ù' }, { art: 'mat', z: 20, b: 6 }, { art: 'kabel' }],
       say: { gruss: ['Hola, mi amor! Looking good down there.', 'My mother had a garden like this in Ponce.', 'Eat something, you are too thin!'], wunsch: ['Ay, what I would give for a good sofrito tonight.', 'You got something fresh for my pot, mi amor?'], danke: ['Ay, bendito! Now that is a pepper!', 'You come up later, I save you a plate.'] },
       chr: { skin: 3, hair: 4, hairC: 5, glasses: 'rund', topArt: 'hemd', top: 1, pants: 'rock', pantsC: 3 } },
-    { id: 'earl', n: 'Mr. Earl', wer: 'Rentner aus dem Erdgeschoss, früher Farmer in South Carolina', ab: 0, mag: ['ò', 'è', 'B', 'ì'], t: 'Er kam 1946 mit dem Zug aus South Carolina und weiß mehr über Bohnen als jedes Buch.',
+    { id: 'earl', n: 'Mr. Earl', wer: 'Rentner aus dem Erdgeschoss, früher Farmer in South Carolina', ab: 0, isst: ['greens', 'succotash', 'yams', 'cobbler'], mag: ['ò', 'è', 'B', 'ì'], t: 'Er kam 1946 mit dem Zug aus South Carolina und weiß mehr über Bohnen als jedes Buch.',
       dank: [{ art: 'karren', n: 2 }, { art: 'samen', k: 'ò' }, { art: 'mat', z: 40, b: 4 }],
       say: { gruss: ['Afternoon. That soil needs more manure.', 'Back home we planted by the moon.', 'You keep at it now, hear?'], wunsch: ['Been a long time since I had greens from a garden.', 'A mess of beans would do me fine.'], danke: ['Well, I will be. Tastes like home.', 'Much obliged. I will bring my shovel.'] },
       chr: { skin: 5, hair: 0, hairC: 5, beard: 'schnurrbart', topArt: 'hemd', top: 3, pants: 'latz', pantsC: 0 } },
-    { id: 'denise', n: 'Denise', wer: 'Studiert abends am City College, wohnt gegenüber', ab: 3, mag: ['S', 'E', 'R', 'U'], t: 'Tagsüber arbeitet Denise in der Bücherei, abends sitzt sie im Seminar. Von ihr stammt das Schild am Zaun.',
+    { id: 'denise', n: 'Denise', wer: 'Studiert abends am City College, wohnt gegenüber', ab: 3, isst: ['blt', 'gurkensalat', 'okra'], mag: ['S', 'E', 'R', 'U'], t: 'Tagsüber arbeitet Denise in der Bücherei, abends sitzt sie im Seminar. Von ihr stammt das Schild am Zaun.',
       dank: [{ art: 'mat', z: 10, b: 8 }, { art: 'karren', n: 3 }, { art: 'mat', z: 30, b: 8 }],
       say: { gruss: ['Right on! This block needed some green.', 'I am telling everybody about this place.', 'You know this whole lot was a dump last year?'], wunsch: ['Save me something for a salad, will you?', 'I got a lunch box and nothing to put in it.'], danke: ['Far out! Fresh from Houston Street.', 'You are beautiful. See you Saturday!'] },
       chr: { skin: 4, hair: 10, hairC: 0, topArt: 'tee', top: 0, pants: 'schlag', pantsC: 3, extra: 'keins' } },
-    { id: 'manny', n: 'Manny', wer: 'Elf Jahre, immer mit dem Rad unterwegs', klein: true, ab: 3, mag: ['R', 'l', 'T'], t: 'Manny kennt jede Baulücke zwischen hier und dem Fluss. Gemüse mag er nur, wenn er es selbst pflücken darf.',
+    { id: 'manny', n: 'Manny', wer: 'Elf Jahre, immer mit dem Rad unterwegs', klein: true, ab: 3, isst: ['maiskolben', 'shortcake', 'piepie'], mag: ['R', 'l', 'T'], t: 'Manny kennt jede Baulücke zwischen hier und dem Fluss. Gemüse mag er nur, wenn er es selbst pflücken darf.',
       dank: [{ art: 'mat', z: 15, b: 3 }, { art: 'karren', n: 2 }, { art: 'mat', z: 25, b: 10 }],
       say: { gruss: ['Hey! Can I dig something?', 'Is that a real worm? Cool!', 'Mira, my bike has a new seat!'], wunsch: ['You got any of the red ones?', 'I am so hungry I could eat a vegetable.'], danke: ['Wow, thanks! It is still warm from the sun!', 'I found you some bricks!'] },
       chr: { skin: 3, hair: 0, hairC: 0, topArt: 'tee', top: 1, pattern: 'streifen', pants: 'shorts', pantsC: 0 } },
-    { id: 'wong', n: 'Mrs. Wong', wer: 'Näht in einer Werkstatt an der Canal Street', ab: 4, mag: ['U', 'g', 'n'], t: 'Mrs. Wong zieht auf dem Fensterbrett Frühlingszwiebeln in Konservendosen. Sie sagt wenig und sieht alles.',
+    { id: 'wong', n: 'Mrs. Wong', wer: 'Näht in einer Werkstatt an der Canal Street', ab: 4, isst: ['wongsuppe', 'gurkensalat'], mag: ['U', 'g', 'n'], t: 'Mrs. Wong zieht auf dem Fensterbrett Frühlingszwiebeln in Konservendosen. Sie sagt wenig und sieht alles.',
       dank: [{ art: 'samen', k: 'g' }, { art: 'mat', z: 20, b: 8 }, { art: 'karren', n: 4 }],
       say: { gruss: ['Good morning. Too close, those plants.', 'Water in the morning, not at noon.', 'Very nice. Very nice.'], wunsch: ['Cucumber ready soon? I can wait.', 'My soup needs something green.'], danke: ['Thank you. Very fresh. Very good.', 'Next time I bring you soup.'] },
       chr: { skin: 1, hair: 5, hairC: 0, topArt: 'hemd', top: 2, pants: 'hose', pantsC: 2 } }
   ],
+  // Der Tisch am Zaun (28u-tisch.js): Zweck der Ernte. stufen: [Teller in einem Jahr, wen der Garten dann versorgt, ein Satz]
+  tisch: {
+    n: 'Tisch am Zaun', schild: 'FREE FOOD', t: 'Was der Garten übrig hat, steht hier für alle. Es kostet nichts, und niemand muss etwas zurückgeben. Die meisten tun es trotzdem.',
+    stufen: [
+      [30, 'die Vordertreppe', 'Wer abends auf den Stufen sitzt, bekommt einen Teller ab.'],
+      [110, 'das ganze Haus', 'Vom Erdgeschoss bis unters Dach kennt jeder den Tisch.'],
+      [230, 'die Straßenseite', 'Die Leute kommen mit eigenen Schüsseln und bleiben zum Reden.'],
+      [400, 'den ganzen Block', 'An deinem Zaun isst der ganze Block, von Avenue zu Avenue.']
+    ],
+    say: ['This is free? For real?', 'Who made this? It is so good!', 'Save some for my kids, will you?', 'Smells like my mother’s kitchen.', 'I will bring the dish back tomorrow.', 'You need a hand with that garden?', 'Better than the diner, I swear.', 'Can I take one for my neighbor?'],
+    decken: ['Come and get it!', 'Dinner is on the garden.', 'Take a plate, there is plenty.', 'Fresh from the lot!', 'Eat while it is hot, folks.']
+  },
   passanten: ['Hey there!', 'What are you all growing?', 'Looking good!', 'Right on!', 'You got tomatoes yet?', 'Never saw that on this block before.', 'Some weather, huh?', 'Can you dig it?', 'My grandmother grew those.', 'Keep on keeping on!'],
   altboden: { ertrag: 0.7, stoff: 'Blei', t: 'Im alten Boden stecken Blei und Mörtel vom abgerissenen Haus: Alles trägt weniger, und Blatt- und Wurzelgemüse taugt nicht zum Essen.' },
   tanks: ['oelfass'], komposte: ['latten'],
@@ -193,7 +205,7 @@ REGDEF.nyc = (S) => ({
   intro: [
     ['Willkommen auf der Lower East Side', 'New York, 1973. Wo ein Haus stand, liegt jetzt Schutt. Ein paar Leute haben schon Platz für zwei Beete geschaffen. Gefragt hat niemand, aber es beschwert sich auch keiner.'],
     ['Aus Schutt wird Garten', 'Tippe auf einen Schutthaufen, um ihn wegzukarren. Darin stecken Ziegel und Bretter für neue Hochbeete. In der alten Erde steckt Blei: Salat und Wurzeln gehören ins Hochbeet.'],
-    ['Der Block schaut zu', 'Am Zaun bleiben Leute stehen. Fünf Nachbarn haben Wünsche und helfen gern zurück. Wasser kommt vom Hydranten am Gehweg.']
+    ['Der Block schaut zu', 'Am Zaun bleiben Leute stehen. Bau aus Brettern einen Tisch: Was du darauf stellst, isst der Block, und wer satt ist, packt mit an. Wasser kommt vom Hydranten am Gehweg.']
   ],
   pause: {
     n: 'Pause auf der Bank', kopf: 'Etwas Kaltes trinken', ort: ['bank', 'stuhl', 'casita', 'schwelle', 'mauer'], heiss: ['casita', 'schwelle', 'bank'], regen: ['casita', 'schwelle'], schatten: 26, dauer: [20, 42],
@@ -228,6 +240,45 @@ REGDEF.nyc = (S) => ({
     ['frittata', 'Eier mit Paprika im Brötchen', { 'n:ei': 2, I: 0.2 }],
     ['pastrami', 'Pastrami-Sandwich mit saurer Gurke', { 'h:gurkenfass': 1 }]
   ],
+  // Zum Nachkochen zu Hause, für vier Personen: [Zutaten, Schritte]. Gängige Hausrezepte in üblichen Mengen, nicht die Mengen des Spiels
+  kueche: {
+    sofrito: [['2 grüne Paprika', '1 große Zwiebel', '6 Knoblauchzehen', '1 großes Bund Koriandergrün, dazu Culantro, wenn du welches findest', '4 kleine milde Paprika (ají dulce) oder eine halbe rote Paprika', '3 EL Öl'],
+      ['Alles waschen, putzen und grob schneiden.', 'Mit dem Öl im Mixer zu einer groben Paste mixen, sie darf stückig bleiben.', 'Für ein Gericht 3 bis 4 EL davon fünf Minuten in Öl anbraten, dann kommen Bohnen, Reis oder Fleisch dazu.', 'Der Rest hält im Glas im Kühlschrank etwa fünf Tage, in Eiswürfelformen eingefroren mehrere Monate.']],
+    greens: [['1 kg Blattkohl, ersatzweise Grünkohl', '1 Zwiebel', '2 Knoblauchzehen', '200 g geräuchertes Fleisch, etwa Putenkeule, oder 1 TL Räucherpaprika', '1 l Brühe', '1 EL Apfelessig', '1 Prise Zucker, Salz, Chiliflocken'],
+      ['Kohl gründlich waschen, dicke Rippen herausschneiden, die Blätter in Streifen schneiden.', 'Zwiebel in Öl glasig braten, Knoblauch und Fleisch kurz mitbraten, Brühe dazugeben.', 'Kohl nach und nach zugeben und bei kleiner Hitze 60 bis 90 Minuten schmoren, bis er weich ist.', 'Mit Essig, Zucker, Salz und Chili abschmecken. Die Brühe gehört dazu, am besten mit Maisbrot.']],
+    gumbo: [['300 g Okra', '400 g Tomaten', '1 Zwiebel, 1 grüne Paprika, 2 Stangen Sellerie', '3 Knoblauchzehen', '300 g geräucherte Wurst', '60 ml Öl und 60 g Mehl', '1 l Brühe', '1 Lorbeerblatt, Thymian, Cayennepfeffer', 'Reis dazu'],
+      ['Öl und Mehl im schweren Topf bei mittlerer Hitze unter ständigem Rühren braun rösten, etwa 20 Minuten. Vorsicht, die Masse ist sehr heiß.', 'Zwiebel, Paprika und Sellerie würfeln und fünf Minuten mitbraten, dann den Knoblauch.', 'Brühe langsam einrühren, Tomaten, Wurst und Gewürze dazu, 30 Minuten köcheln.', 'Okra in Scheiben schneiden und weitere 20 Minuten mitkochen. Mit Reis servieren.']],
+    okra: [['500 g kleine Okraschoten', '120 g Maisgrieß', '60 g Mehl', '1 Ei und 100 ml Buttermilch', '1 TL Salz, Pfeffer, etwas Cayennepfeffer', 'Öl zum Braten'],
+      ['Okra waschen, sehr gut trocknen und in fingerdicke Scheiben schneiden.', 'Ei mit Buttermilch verrühren, die Scheiben hineingeben und abtropfen lassen.', 'Maisgrieß, Mehl und Gewürze mischen und die Scheiben darin wenden.', 'In einer Pfanne mit fingerhoch heißem Öl in Portionen goldbraun braten, auf Küchenpapier abtropfen lassen.']],
+    yams: [['1 kg Süßkartoffeln', '60 g Butter', '80 g brauner Zucker', '1 TL Zimt, etwas Muskat', 'Saft einer halben Orange', '1 Prise Salz'],
+      ['Ofen auf 190 Grad vorheizen. Süßkartoffeln schälen und in daumendicke Scheiben schneiden.', 'In eine flache Form schichten.', 'Butter mit Zucker, Gewürzen, Orangensaft und Salz schmelzen und darübergießen.', 'Abgedeckt 30 Minuten backen, dann offen weitere 25 Minuten. Zwischendurch mit dem Sirup begießen.']],
+    piepie: [['Mürbeteig für eine Form von 24 cm', '600 g Süßkartoffeln', '100 g weiche Butter', '150 g Zucker', '2 Eier', '120 ml Milch', '1 TL Vanille, Zimt, etwas Muskat'],
+      ['Süßkartoffeln mit Schale weich kochen oder backen, pellen und glatt zerdrücken.', 'Mit Butter, Zucker, Eiern, Milch und Gewürzen cremig rühren.', 'Form mit Teig auslegen und die Creme einfüllen.', 'Bei 180 Grad etwa 55 Minuten backen, bis die Mitte nur noch leicht wackelt. Ganz auskühlen lassen.']],
+    habichuelas: [['250 g getrocknete rote Bohnen oder 2 Dosen', '4 EL Sofrito', '200 g Kürbis oder Kartoffeln in Würfeln', '150 ml passierte Tomaten', '1 Lorbeerblatt, Oregano, Salz', '300 g Reis'],
+      ['Getrocknete Bohnen über Nacht einweichen, das Wasser abgießen und in frischem Wasser weich kochen. Mindestens zehn Minuten sprudelnd, roh sind sie giftig.', 'Sofrito in Öl fünf Minuten anbraten, Tomaten und Gewürze dazugeben.', 'Bohnen mit etwas Kochwasser und den Kürbis zugeben und 25 Minuten köcheln, bis es sämig ist.', 'Reis kochen und dazu servieren.']],
+    succotash: [['4 Maiskolben', '300 g Limabohnen oder dicke Bohnen, frisch oder gefroren', '200 g Tomaten', '1 Zwiebel', '40 g Butter', 'Salz, Pfeffer, etwas Basilikum'],
+      ['Körner von den Kolben schneiden.', 'Bohnen in Salzwasser weich kochen und abgießen.', 'Zwiebel in Butter glasig braten, Mais zugeben und fünf Minuten braten.', 'Bohnen und gewürfelte Tomaten unterheben, fünf Minuten ziehen lassen und würzen.']],
+    maiskolben: [['4 Maiskolben mit Hüllblättern', '50 g weiche Butter', 'Salz, Chilipulver', '1 Limette'],
+      ['Hüllblätter zurückziehen, die Fäden entfernen und die Blätter wieder darüberlegen.', 'Kolben 15 Minuten in kaltes Wasser legen, damit die Blätter nicht verbrennen.', 'Auf dem Rost bei mittlerer Hitze rundum 15 bis 20 Minuten garen.', 'Mit Butter, Salz, Chili und Limette essen.']],
+    cobbler: [['1 kg reife Pfirsiche', '150 g Zucker', '1 EL Speisestärke, Saft einer halben Zitrone', '150 g Mehl', '2 TL Backpulver, 1 Prise Salz', '60 g kalte Butter', '100 ml Milch'],
+      ['Ofen auf 190 Grad vorheizen. Pfirsiche schälen, in Spalten schneiden und mit 100 g Zucker, Stärke und Zitrone in eine Form geben.', 'Mehl, restlichen Zucker, Backpulver und Salz mischen, die Butter hineinreiben.', 'Milch kurz unterrühren und den Teig in Klecksen auf die Früchte setzen.', '40 Minuten goldbraun backen. Warm essen, gern mit Vanilleeis.']],
+    maulbeerpie: [['Mürbeteig für Boden und Deckel, 24 cm', '700 g Maulbeeren, ersatzweise Brombeeren', '120 g Zucker', '3 EL Speisestärke', 'Saft einer Zitrone'],
+      ['Ofen auf 200 Grad vorheizen. Beeren waschen, abtropfen lassen und die Stiele abzupfen.', 'Mit Zucker, Stärke und Zitrone mischen.', 'In die ausgelegte Form füllen, den Teigdeckel auflegen, den Rand andrücken und oben einschneiden.', '20 Minuten backen, dann bei 175 Grad weitere 35 Minuten, bis der Saft dick blubbert. Auskühlen lassen, damit er fest wird.']],
+    wongsuppe: [['400 g Pak Choi oder Senfkohl', '4 Frühlingszwiebeln', '1 daumengroßes Stück Ingwer', '1,2 l Hühner- oder Gemüsebrühe', '200 g Tofu', '1 EL Sojasoße, 1 TL Sesamöl, weißer Pfeffer'],
+      ['Kohl waschen und in Streifen schneiden, Stiele und Blätter getrennt.', 'Brühe mit Ingwerscheiben zehn Minuten ziehen lassen.', 'Stiele zwei Minuten mitkochen, dann Blätter und Tofuwürfel eine Minute.', 'Mit Sojasoße, Sesamöl und Pfeffer würzen und mit Frühlingszwiebeln bestreuen.']],
+    gurkensalat: [['2 Salatgurken', '1 TL Salz', '2 Knoblauchzehen', '2 EL Reisessig', '1 EL Sojasoße', '1 TL Zucker, 1 TL Sesamöl', 'Chiliflocken nach Geschmack'],
+      ['Gurken mit der flachen Messerklinge andrücken, bis sie aufplatzen, dann in Stücke brechen.', 'Mit Salz mischen, 15 Minuten stehen lassen und das Wasser abgießen.', 'Knoblauch fein hacken und mit Essig, Sojasoße, Zucker, Öl und Chili verrühren.', 'Über die Gurken geben und gleich essen.']],
+    blt: [['8 Scheiben Toastbrot', '12 Scheiben Frühstücksspeck', '2 große Tomaten', '4 Salatblätter', '4 EL Mayonnaise', 'Salz und Pfeffer'],
+      ['Speck in der Pfanne langsam knusprig braten und abtropfen lassen.', 'Brot toasten und mit Mayonnaise bestreichen.', 'Tomaten in Scheiben schneiden, salzen und pfeffern.', 'Mit Salat, Tomaten und Speck belegen, zuklappen und schräg durchschneiden.']],
+    parmigiana: [['2 Auberginen', '2 Eier', '100 g Mehl, 150 g Semmelbrösel', '700 ml Tomatensoße', '250 g Mozzarella', '60 g Parmesan', 'Basilikum, Salz, Öl'],
+      ['Auberginen in fingerdicke Scheiben schneiden, salzen, nach 20 Minuten trocken tupfen.', 'In Mehl, verquirltem Ei und Bröseln wenden und in Öl goldbraun braten.', 'Mit Tomatensoße, Mozzarella, Basilikum und Parmesan in eine Form schichten.', 'Bei 200 Grad 25 Minuten backen und zehn Minuten ruhen lassen.']],
+    shortcake: [['500 g Erdbeeren', '80 g Zucker', '250 g Mehl', '1 EL Backpulver, 1 Prise Salz', '80 g kalte Butter', '150 ml Milch', '200 ml Schlagsahne'],
+      ['Erdbeeren in Scheiben schneiden und mit der Hälfte des Zuckers 30 Minuten ziehen lassen.', 'Mehl, übrigen Zucker, Backpulver und Salz mischen, Butter hineinreiben und die Milch kurz unterkneten.', 'Teig zwei Finger dick drücken, sechs Kreise ausstechen und bei 210 Grad etwa 14 Minuten backen.', 'Aufschneiden und mit Erdbeeren und geschlagener Sahne füllen.']],
+    frittata: [['6 Eier', '2 Paprika', '1 Zwiebel', '4 Brötchen', '2 EL Olivenöl', 'Salz und Pfeffer'],
+      ['Paprika und Zwiebel in Streifen schneiden und in Öl 15 Minuten weich braten.', 'Eier verquirlen, würzen und darübergießen.', 'Unter Rühren stocken lassen, bis nichts mehr flüssig ist.', 'In die aufgeschnittenen Brötchen füllen.']],
+    pastrami: [['8 Scheiben Roggenbrot', '400 g Pastrami, dünn geschnitten', '4 EL Senf', '4 saure Gurken'],
+      ['Pastrami in einer Pfanne mit einem Schuss Wasser zugedeckt drei Minuten dämpfen.', 'Brot dick mit Senf bestreichen.', 'Das warme Fleisch hoch auf vier Scheiben stapeln und zuklappen.', 'Mit den sauren Gurken daneben servieren.']]
+  },
   bloomMsg: { T: 'First tomato blossoms!', I: 'The peppers are in bloom.', è: 'Look at that okra flower. Pretty as a hibiscus.', ñ: 'The sunflowers are open! You can see them from the bus.', ź: 'Zinnias, every color there is.', ĉ: 'The cosmos are dancing.', R: 'Little white flowers on the strawberries.', U: 'Yellow flowers on the cucumbers.', B: 'The beans are blooming.', l: 'The corn has tassels.' },
   goals: [
     ['schutt1', 'Erste Karre', 'Einen Schutthaufen weggeräumt'],
@@ -254,14 +305,19 @@ REGDEF.nyc = (S) => ({
     ['wandbild', 'Farbe an die Wand', 'Die Brandwand mit den Nachbarn bemalt'],
     ['casita', 'Unser Häuschen', 'Eine Casita aus Fundholz gebaut'],
     ['pacht', 'Ein Dollar im Monat', 'Einen Pachtvertrag von der Stadt bekommen: Schutt weg, vier Beete, vier beschenkte Nachbarn'],
+    ['tisch', 'Für alle gedeckt', 'Einen Tisch am Zaun gebaut'],
+    ['topf1', 'Der erste Topf', 'Aus der eigenen Ernte gekocht'],
+    ['satt2', 'Das ganze Haus isst mit', '110 Teller in einem Jahr am Zaun verteilt'],
+    ['satt4', 'Der Block wird satt', '400 Teller in einem Jahr am Zaun verteilt'],
+    ['koch8', 'Die Küche des Blocks', 'Acht verschiedene Rezepte gekocht'],
     ['jahr2', 'Zweites Jahr', 'Ein ganzes Jahr auf dem Grundstück geschafft']
   ],
   kapitelFolge: true,
   chapters: [
     ['Schutt und Ideen', ['schutt1', 'plan', 'nachbar1', 'hydrant', 'katze']],
-    ['Heißer Sommer', ['hochbeet', 'ernte1', 'bombe', 'tomate', 'rezept1']],
-    ['Der Block hilft mit', ['folge', 'bienen', 'kg10', 'schuttweg', 'nachbarn', 'wandbild']],
-    ['Wir bleiben', ['rezepte', 'obst1', 'vogel12', 'casita', 'pacht', 'jahr2']]
+    ['Heißer Sommer', ['hochbeet', 'ernte1', 'tisch', 'tomate', 'topf1']],
+    ['Der Block hilft mit', ['satt2', 'bombe', 'folge', 'schuttweg', 'nachbarn', 'wandbild']],
+    ['Wir bleiben', ['satt4', 'rezepte', 'obst1', 'casita', 'pacht', 'jahr2']]
   ],
   amb: [{ k: 'verkehr', von: 1, bis: 366, p: 1.4 }, { k: 'hochbahn', von: 1, bis: 366, p: 0.5 }, { k: 'fensterradio', von: 100, bis: 290, p: 0.4 }, { k: 'eiswagen', von: 135, bis: 265, p: 0.25 }, { k: 'zikade', von: 190, bis: 255, p: 0.5 }],
   // Dorisch mit Septakkorden, E-Piano, Bass und Congas (Stimme rhodes in 00-neu-nyc.js)

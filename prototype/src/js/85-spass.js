@@ -256,7 +256,7 @@ const czColl = () => {
   let h = '<div class="kicker">' + kg(pickedKg()) + ' kg im Korb · ' + nr + ' von ' + RCP.length + ' Rezepten</div><h2 id="dlgT">Vorratskorb und Rezepte</h2>';
   h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || UIC.kulturStandard) + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg' + (st.rec[k] ? ' · Rekord ' + kg(st.rec[k]) + ' kg' : '') + '</small></div>').join('') + '</div>' : '<div class="note">Noch leer. Tippe im Garten auf eine reife Pflanze oder nimm „Ernten“.</div>';
   h += glasZeile() + nutzZeile() + haltHinweis();
-  h += '<h3>Rezepte</h3><div class="rcps">' + RCP.map(([id, nm, z]) => { const ok = !!st.rcp[id]; return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + (zutatDa(own, k, q) || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('') + '</span></div>'; }).join('') + '</div>';
+  h += '<h3>Rezepte</h3><div class="rcps">' + RCP.map((r) => rcpKarte(own, r)).join('') + '</div>';
   h += '<div class="note">Rezepte kommen mit der eigenen Ernte eines Jahres. Fehlt eine Zutat, steht das an der Samentüte.</div>';
   CZCH.forEach(([nm, rawIds]) => { const ids = rawIds.filter((id) => !!czGoal(id)); if (ids.length) h += '<h3>' + nm + '</h3><ul class="czQ ch">' + ids.map(czGoalLi).join('') + '</ul>'; });
   h += nutzQuests();
@@ -281,7 +281,7 @@ const nbPick = (d0, d1) => {
 // Ausgelassen wird, was eine Entscheidung braucht: säen, Bäume schneiden oder veredeln, reine Hinweise.
 // Mit Figur (Gärtnern, Mithilfe) bleiben auch Ernten und geplante Saaten beim Spieler (E30); dafür mäht der Rundgang die hohe Wiese mit.
 const rgIcon = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19c3-1 4-5 7-5s3 3 7 2" stroke="' + UIC.ertragMit + '" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="1 3.4"/><circle cx="5" cy="19" r="2.4" fill="' + UIC.ertragMit + '"/><path d="M19 4l1.6 3.4L24 8l-2.6 2.4.7 3.6L19 12.3 15.9 14l.7-3.6L14 8l3.4-.6z" fill="' + UIC.stern + '"/></svg>';
-const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && !t.gut && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)) && !(isCozy() && (/^harvest/.test(t.act || '') || t.saat)));
+const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && t.act !== 'decken' && !t.gut && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)) && !(isCozy() && (/^harvest/.test(t.act || '') || t.saat)));
 const rgMaeht = () => isCozy() && !!mowCard();
 let rgQ = [], rgMow = false;
 ACT.czRund = () => {

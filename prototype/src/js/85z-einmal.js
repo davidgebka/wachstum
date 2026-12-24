@@ -15,6 +15,8 @@ const EINMAL = [
     k: 'Besuch im Garten', t: 'Ein Vogel ist da', x: 'Tippe ihn an, dann kommt er ins Vogelbuch. Seltene Arten bringen mehr Punkte.', b: 'Ins Vogelbuch', f: () => birdBook() },
   { id: 'rezepte', nie: () => Object.keys(st.rcp).length > 1, wann: () => ownPicks().length > 0,
     k: 'Aus deiner Ernte', t: 'Was wird daraus?', x: 'Deine Ernte liegt im Vorratskorb. Mit den passenden Zutaten kommen nach und nach Rezepte aus der Gegend dazu.', b: 'Rezepte ansehen', f: () => czColl() },
+  { id: 'tisch', nie: () => !tischAn() || !!tischDa(), wann: () => ownPicks().length > 0 && !tischBauNein(1),
+    k: 'Wofür die Ernte?', t: 'Ein Tisch am Zaun', x: 'Du hast genug Bretter für einen Tisch. Was du darauf stellst, isst der Block, und wer satt ist, hilft dir im Garten.', b: 'Ansehen', f: () => tischDialog() },
   { id: 'welt', nie: () => stufenAn() || WELT_REG.some((r) => r.k !== REGK && weltGardenMeta(r.k).saved), wann: (d) => ownPicks().length > 0 && seitNeu(d) >= 21,
     k: 'Weltkarte', t: 'Es gibt mehr als einen Garten', x: () => 'In ' + listK(WELT_REG.filter((r) => r.k !== REGK && weltPlayable(r)).map((r) => r.de)) + ' wartet je ein eigener Garten, mit anderem Klima, anderen Pflanzen und Festen. Dieser hier bleibt, wie er ist.', b: 'Karte ansehen', f: () => weltDialog() },
   { id: 'klang', nie: () => !!st.sound || !!st.music, wann: (d) => seitNeu(d) >= 35,

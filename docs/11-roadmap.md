@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 24. Dezember 2026, `v0.68`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 24. Dezember 2026, `v0.73`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -24,7 +24,7 @@
 | **S2b** | Zuschauen, Fenster, Meldungen, Ansichten in Worten, Bestand, Haus-Knopf, Erfolgszeichen | ✅ 24.12. (`v0.70`) |
 | **S2c** | Aussehen: durchscheinend, ohne Rand und Schatten, Papierkanten | ✅ 24.12. (`v0.71`) |
 | **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | ✅ 24.12. (`v0.72`) |
-| **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; zuerst nur in New York | als Nächstes, nach Davids Entscheidungen |
+| **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; zuerst nur in New York | ✅ New York 24.12. (`v0.73`), andere Gärten auf Davids Startzeichen |
 | **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach S4, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
@@ -124,9 +124,9 @@ Grundlage sind 46 Punkte aus dem Spieltest am Handy (`v0.66`/`v0.67`, 24.12.) un
 
 **S3 ✅ (`v0.72`), Gärtner-Stufen (26–28, dazu Davids Idee vom 24.12.):** Neugierig → Hobbygärtner → Beetkenner → Selbstversorger → Gartenmeister, ab 4, 9, 15 und 22 Zielen aus allen Gärten; jedes neue Gartenjahr hebt mindestens eine Stufe. Die Tabelle steht in `12d-stufen.js`. Alte Spielstände behalten alles, das Menü schaltet um. Planen kommt mit „Beetkenner“, also spätestens im zweiten Jahr, oder auf Wunsch sofort.
 
-**S4, Zweck der Ernte (29, 43–46):** verschenken und kochen, Nachkochbares zu den Rezepten, je Garten ein Ziel mit eigenem Maß und eigener Grenze.
+**S4 ✅ für New York (`v0.73`), Zweck der Ernte (29, 43–46):** Ein Tisch am Zaun, an dem der Block isst. Maß sind die Teller im Jahr, Grenze sind Platz auf dem Tisch und Leute, die davon wissen. Kochen reicht doppelt so weit wie Rohes, wer satt ist, hilft im Garten. Alle 18 Rezepte gibt es zum Nachkochen. Zahlen in [modell.md](modell.md). Die anderen Gärten bekommen je ein eigenes Ziel mit eigenem Maß und eigener Grenze, sobald David New York gespielt hat.
 
-**Vor S2 und S4 zu entscheiden:** Kein Geld, auch nicht auf Island (Vorschlag: Strom als Maß)? Mangel ohne Verlust? Andere Gärten stehen still, solange man weg ist (16)?
+**Entschieden (E35):** kein Geld, kein Verlust bei Mangel, andere Gärten stehen still (16).
 
 **Einzeln, später:** mehrere Teiche (8), Klettern auf der Leiter (11), Rauchen (23), Hund beim Planen (33), Hund wie auf Davids Foto (N8), Erntebehälter je Region (N10).
 
@@ -255,6 +255,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | **E32** | Roboter (24.12.) | Eigene **Etappe R vor New York**, Mähroboter zuerst. Nur in Regionen, deren Zeit sie hergibt. |
 | **E33** | Zeit bei allem (24.12.) | Erweitert E10: Ort und Zeit einer Region gelten für **alles**, was dort vorkommt; „gibt es ab“ zählt je Weltgegend ([Regelwerk](regionen/REGELWERK.md), Regel 5). Keine Anachronismen, außer bei Spaß-Zugaben, die der Spieler selbst wählt und die nichts an Ernte und Zielen ändern. |
 | **E34** | Regionen und Reihenfolge (24.12.) | New York → Xochimilco → Levante → Kenia → Kerala → Anden → Aotearoa. **Kenia spielt 2075**, Kerala in den 1930ern, die **Anden** kommen neu dazu und spielen **um 800**, als älteste Region. Alpenraum, Kanada, Brasilien, Costa Rica und Wüstenrand entfallen: zu nah an vorhandenen oder geplanten Regionen. |
+| **E35** | Zweck der Ernte (24.12.) | **Kein Geld**, auch nicht auf Island; dort ist Strom das Maß. **Kein Verlust bei Mangel:** Fehlt etwas, geht es nur langsamer. **Andere Gärten stehen still**, solange man nicht dort ist. Jeder Garten hat ein Ziel, ein Maß dafür und eine Grenze, die man überwinden kann. |
 
 ## Was fertig ist
 

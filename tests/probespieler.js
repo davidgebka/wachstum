@@ -72,7 +72,7 @@ const zielen = () => {
   };
   // Baulücke: räumen, schenken, was der Korb hergibt, mit dem Material bauen, Wand bemalen
   const block = (d) => {
-    while (CMD.schutt()); nbTag(d); const w = nbWunsch(); if (w) CMD.schenken(w.q.id); if (will('hydrant')) CMD.hydrant(); if (will('bombe')) CMD.bombe(); if (GARD.build) return;
+    while (CMD.schutt()); nbTag(d); const w = nbWunsch(); if (w) CMD.schenken(w.q.id); if (will('hydrant')) CMD.hydrant(); if (will('bombe')) CMD.bombe(); if (tischDa() && d % 3 === 0) tischSelbst(); if (GARD.build) return; if (CMD.tisch()) { fertig(); return; }
     if (will('hochbeet')) { while (BEDS.length < 4 && plaetze((x, z) => (pzFuer({ id: '?', spec: neuesBeet(), nx: 6, nz: 3 }).frei(x, z) ? CMD.bedNew(x, z, 6, 3) || 1 : null))); const b = BEDS.find((q) => altBoden(q) && !hochNein(q)); if (b && CMD.hochBau(b.id)) fertig(); }
     if (will('casita') && gabEs('deko:casita') && !schuttRest()) { const p = plaetze((x, z) => dekoSpotAt(x, z, 'casita', 0)); if (p && CMD.dekoBau('casita', p.x, p.z, 0)) fertig(); }
     if (will('wandbild') && wandDa() && CMD.wandbild(WANDSTD)) fertig();

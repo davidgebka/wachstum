@@ -6,7 +6,7 @@ const ZIELHIN = {
   garten: ['In den Garten', () => { goGarden(); if (mq.matches) { tab('garten'); setSheet(SH_HALF); } }],
   natur: ['Zu „Bauen“', () => ACT.bauen('Bäume & Natur')], boden: ['Zu „Bauen“', () => ACT.bauen('Beete & Boden')], tiere: ['Zu den Nutztieren', () => (nutzAlle().length ? ACT.nutz() : ACT.bauen('Nutztiere'))],
   rezepte: ['Zu den Rezepten', () => czColl()], tueten: ['Zur Samensammlung', () => collAll()], vogel: ['Ins Vogelbuch', () => birdBook()], wunsch: ['Wünschen', () => ACT.czWish()],
-  glas: ['Zu „Bauen“', () => ACT.bauen('Glashaus')], vorrat: ['Zu den Vorräten', () => haltDialog()]
+  glas: ['Zu „Bauen“', () => ACT.bauen('Glashaus')], tisch: ['Zum Tisch', () => tischDialog()], vorrat: ['Zu den Vorräten', () => haltDialog()]
 };
 const ZW_BAUM = 'Tippe auf einen Obstbaum. Dort stehen Schneiden, Veredeln und was gerade ansteht.', ZW_VOGEL = 'Tippe Vögel im Garten an, dann kommen sie ins Vogelbuch. Ein Futterhaus lockt im Winter mehr an.', ZW_ZEIT = 'Das kommt von selbst, wenn das Gartenjahr zu Ende geht.';
 const ZIELWEG = {
@@ -37,6 +37,7 @@ const ZIELWEG = {
   gh_topf: ['Tippe im Hof auf den heißen Topf und dann auf „Baden“. Er braucht mindestens eine Einheit heißes Wasser.', 'garten'], gh_brot: ['Grab den Teig in die heiße Erde ein, am nächsten Tag ist das Brot fertig. Zutaten brauchst du dafür nicht.', 'vorrat'],
   nachbar1: ['Steht jemand mit einem Wunsch am Zaun, ernte das Gewünschte und tippe auf „Schenken“.', 'heute'], nachbarn: ['Mit jedem Beet kommen mehr Leute ans Tor. Unter „Bücher“ steht, wer sich was wünscht.', 'heute'], hydrant: ['Tippe auf den Hydranten am Gehweg und dann auf „Fässer füllen“.', 'garten'], bombe: ['Im Frühling und im Herbst findest du sie unter „Bauen“. Du brauchst eigene Samen.', 'natur'],
   wandbild: ['Beschenke einen Nachbarn. Danach findest du es unter „Bauen“.', 'natur'], casita: ['Ist der ganze Schutt weg, steht sie unter „Bauen“ bei den Sachen zum Aufstellen. Sie braucht 40 Ziegel und 14 Bretter.', 'natur'], pacht: ['Räum den ganzen Schutt weg, leg vier Beete an und beschenke vier Nachbarn. Dann kommt Post.', 'garten'],
+  tisch: ['Räum Schutt, bis du vier Bretter hast. Dann steht der Tisch unter „Bauen“.', 'tisch'], topf1: ['Am Tisch am Zaun kannst du kochen, sobald die Zutaten für ein Rezept im Korb liegen.', 'tisch'], satt2: ['Je mehr Verschiedenes auf dem Tisch steht, desto mehr Leute kommen. Gekocht reicht deine Ernte doppelt so weit.', 'tisch'], satt4: ['Dafür braucht es mehr Beete, einen großen Tisch und viele Freunde am Zaun.', 'tisch'], koch8: ['Unter „Rezepte“ steht, was du schon kochen kannst und was noch fehlt.', 'rezepte'],
   schutt1: ['Tippe im Garten auf einen Haufen Schutt.', 'garten'], schuttweg: ['Jeder Haufen braucht mehrere Karren. Beim Zuschauen und in Mithilfe räumt die Figur mit.', 'garten'], hochbeet: ['Leg ein Beet an, räum Schutt für das Material und tippe im Beet auf „Hochbeet“.', 'beet'],
   bunt: ['Bau viele verschiedene Kulturen an und ernte jede mindestens einmal.', 'beet'], besser: ['Der Rückblick am Jahresende zeigt, was am meisten gebracht hat.', 'beet']
 };

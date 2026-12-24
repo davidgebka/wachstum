@@ -105,6 +105,14 @@ Kulturen mit Vorkultur merken sich, woher die Pflanze kommt (`hk`). Ohne Angabe,
 - **Jungpflanze:** kommt sofort ins Beet, ohne Fensterbank. Aus dem Gewächshaus ist sie Sonne und Wind nicht gewöhnt (belegt). Im Spiel kostet das 4 % Ertrag, und Schnecken schaden 15 % mehr (geschätzt).
 - **Veredelt** (Tomate, Paprika, Aubergine, Gurke, Melone): 12 % mehr Ertrag, 60 % der Fruchtfolge-Einbuße fallen weg, dafür 12 % mehr Nährstoffe und 5 % mehr Wasser. Eine Auswertung von 159 Arbeiten zu Tomaten fand im Mittel 37 % mehr Ertrag, in 65 % der Fälle aber keinen gesicherten Unterschied. Deshalb rechnet das Spiel vorsichtig; die Zahlen sind geschätzt.
 
+### Tisch am Zaun (`28u-tisch.js`)
+Alle Zahlen sind Spielwerte. 250 g rohe Ernte sind ein Teller, gekocht reicht dieselbe Menge doppelt so weit, ein Gericht gibt mindestens vier. Kochen und Auftischen verbraucht die Ernte wie das Haltbarmachen (`st.verbr`).
+
+- **Leute am Tag:** zwei, dazu jeder beschenkte Nachbar und jedes verschiedene Gericht, höchstens vier. Bei mehr als 6 mm Regen halb so viele.
+- **Tisch:** 14, 24 oder 40 Teller. Eine Hand hilft nach je 25 gegessenen Tellern.
+- **Stufen:** 30, 110, 230 und 400 Teller im Jahr. Durchgespielt: Zwei Beete mit wenigen Sorten schaffen etwa 135, vier bunt bepflanzte etwa 525.
+- **Andere Gärten** stehen beim Wechseln still. Wer nur die Seite schließt, findet wie bisher bis zu sieben Tage später weiter.
+
 ### Glashaus (`29t-treibhaus.js`)
 Gilt nur für Regionen mit `gelaende.innen` und `treibhaus`, bisher Island.
 

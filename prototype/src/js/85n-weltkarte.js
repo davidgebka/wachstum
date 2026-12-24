@@ -139,7 +139,7 @@ const gartenListe = (selK) => {
     return '<button class="wkCard' + (hier ? ' is-act' : '') + (r.k === selK ? ' sel' : '') + (play ? '' : ' dim') + '" ' + (hier ? 'aria-current="true" ' : '') + (play && !hier ? 'data-geh' : 'data-wk') + '="' + r.k + '"><div><b>' + esc(r.local) + ' <small>' + esc(weltDe(r)) + '</small></b><span>' + esc(sub) + '</span></div><em class="wkTag ' + r.status + '">' + (hier ? 'Du bist hier' : !play ? 'Bald' : m.saved ? 'Öffnen' : 'Anfangen') + '</em></button>'; };
   const L = WELT_REG.filter((r) => weltPlayable(r) || weltGardenMeta(r.k).saved), alt = L.filter((r) => weltGardenMeta(r.k).saved), neu = L.filter((r) => !alt.includes(r));
   alt.sort((a, b) => (b.k === REGK) - (a.k === REGK));
-  return '<h3 class="wkH">Deine Gärten</h3><div class="wkList">' + alt.map(karte).join('') + '</div>' + (neu.length ? '<h3 class="wkH">Neue Orte</h3><div class="wkList">' + neu.map(karte).join('') + '</div>' : '');
+  return '<h3 class="wkH">Deine Gärten</h3>' + (alt.length > 1 ? '<div class="note">Wo du nicht bist, steht die Zeit still. Dort wartet alles auf dich.</div>' : '') + '<div class="wkList">' + alt.map(karte).join('') + '</div>' + (neu.length ? '<h3 class="wkH">Neue Orte</h3><div class="wkList">' + neu.map(karte).join('') + '</div>' : '');
 };
 const gartenGeh = (el) => el.querySelectorAll('[data-geh]').forEach((b) => { b.onclick = () => switchRegion(b.dataset.geh); });
 // Karte mit zwei Fingern vergrößern: nur die Karte, nicht die ganze Seite (Punkt 35). Die Stelle zwischen den Fingern bleibt stehen

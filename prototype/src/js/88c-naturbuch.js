@@ -73,12 +73,7 @@ const nbBody = (tab, x) => {
     const own = typeof yearPick === 'function' ? yearPick(true) : {};
     const nr = Object.keys(st.rcp).length;
     return '<div class="note">' + esc(REG.n) + ': <b>' + nr + ' von ' + RCP.length + '</b> Rezepten freigeschaltet. Rezepte entstehen durch deine eigene Ernte eines Jahres.</div>'
-      + '<div class="rcps">' + RCP.map(([id, nm, z]) => {
-        const ok = !!st.rcp[id];
-        return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>'
-          + Object.entries(z).map(([k, q]) => '<em class="' + (zutatDa(own, k, q) || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('')
-          + '</span></div>';
-      }).join('') + '</div>';
+      + '<div class="rcps">' + RCP.map((r) => rcpKarte(own, r)).join('') + '</div>';
   }
   // Ziele nach Art gegliedert (R8): Können / Garten / Region
   const doneTot = Object.keys(st.goals).length;

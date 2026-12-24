@@ -27,6 +27,11 @@ const beetSetz = (id, x, z) => { packGarden(); const s = vorhSpec(id); if (!s) r
 const beetLeer = (id, d) => { const b = BEDS.find((q) => q.id === id); return !!b && b.cells.every((c) => czFree(c, d)); };
 // n: Name, tage: Arbeitstage, such(d) → { x, z, g: Grund, id } oder null, ok(v): geht es am letzten Tag noch? tu(v) → altes für das Zurücknehmen, weg(e) → ob es ging
 const VORH = {
+  tisch: {
+    n: 'Tisch am Zaun', tage: 1, fertig: 'Am Zaun steht jetzt ein Tisch für alle.',
+    such: () => { const s = tischDa() ? GARD.tisch.s + 1 : 1; return tischAn() && !tischBauNein(s) ? { x: tischOrt().x, z: tischOrt().z, g: s > 1 ? 'Am Tisch wird der Platz knapp.' : 'Die Ernte reicht für mehr als einen.' } : null; },
+    ok: () => !tischBauNein(tischDa() ? GARD.tisch.s + 1 : 1), tu: () => { const s = tischDa() ? GARD.tisch.s + 1 : 1; matMinus(TISCHG[s].mat); if (tischDa()) GARD.tisch.h -= TISCHG[s].h; tischSetz(s); return {}; }, weg: () => { if (!tischDa() || GARD.tisch.L.length || GARD.tisch.s > 1) return false; matMinus(TISCHG[1].mat, -1); delete GARD.tisch; return true; }
+  },
   wasser: {
     n: 'Zweiter Regenspeicher', tage: 1, fertig: 'Ein zweiter Regenspeicher steht.',
     such: (d) => { if (!GIBT.speicher) return null; const t = dryDays(dI(d)); return !GARD.tank2 && !tankMass().frei && t >= 10 ? { x: BARREL.x, z: BARREL.z, g: 'Der Regenspeicher war dieses Jahr schon ' + t + ' Tage leer.' } : null; },

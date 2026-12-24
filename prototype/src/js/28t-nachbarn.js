@@ -13,7 +13,7 @@ const nbDa = (q) => GARD.beds.length >= (q.ab || 0) || nbSt(q.id).f > 0;
 const nbWunsch = () => { const q = nbListe().find((x) => nbSt(x.id).w); return q ? Object.assign({ q }, nbSt(q.id).w) : null; };
 const sanNb = (s) => {
   const v = s.nb, o = {}; if (v && typeof v === 'object') nbListe().forEach((q) => { const e = v[q.id]; if (!e || typeof e !== 'object') return; const w = e.w;
-    o[q.id] = { f: Math.round(fin(e.f, 0, 999, 0)), l: fin(e.l, 0, 1e6, 0), w: w && CROP[w.k] && +w.kg > 0 ? { k: w.k, kg: fin(w.kg, 0.05, 9, 0.3), y: Math.round(fin(w.y, 2000, 2200, s.year)), d: Math.round(fin(w.d, 1, 366, 1)) } : null }; });
+    o[q.id] = { f: Math.round(fin(e.f, 0, 999, 0)), l: fin(e.l, 0, 1e6, 0), w: w && typeof w.k === 'string' && (CROP[w.k] || (w.k.slice(0, 2) === 'r:' && REG.tisch && essbar(w.k))) && +w.kg > 0 ? { k: w.k, kg: fin(w.kg, 0.05, 9, 0.3), y: Math.round(fin(w.y, 2000, 2200, s.year)), d: Math.round(fin(w.d, 1, 366, 1)) } : null }; });
   if (Object.keys(o).length) s.nb = o; else delete s.nb;
 };
 // Was der Nachbar sich wünschen kann: seine Lieblinge, soweit sie gerade tragen oder in den nächsten zwei Wochen reif werden

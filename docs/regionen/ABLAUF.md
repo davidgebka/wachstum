@@ -42,7 +42,7 @@ Nach jeder Phase ein Commit auf dem Arbeitszweig und eine Zeile „Stand“ im S
 - Jede Quelle kommt ins Dossier, Schätzungen heißen „geschätzt“ und stehen später in `docs/modell.md`.
 
 ## Phase 2: Steckbrief und Fragerunde
-Der **Steckbrief** steht als erster Abschnitt im Dossier. Er enthält: Idee in zwei Sätzen · Ort, Zeit, Standorte · Grundriss des Startgartens mit Maßen · was es hier **nicht** gibt und was an seine Stelle tritt · die eigene Mechanik mit Regeln und Folgen · zu jedem Bauteil ein Satz, was man damit tut (fehlt er, fällt das Teil weg) · was von den üblichen Aufgaben und Texten hier **nicht** gilt · Pflanzen, Bäume, Tiere (neu/vorhanden) · Gartenkultur (zwei bis vier Punkte aus Phase 1, je mit dem Ort im Spiel) · Pause, Klang, Farben · Entscheidungen · Stand.
+Der **Steckbrief** steht als erster Abschnitt im Dossier. Er enthält: Idee in zwei Sätzen · Ort, Zeit, Standorte · Grundriss des Startgartens mit Maßen · was es hier **nicht** gibt und was an seine Stelle tritt · die eigene Mechanik mit Regeln und Folgen · Zweck der Ernte: Ziel, Maß und Grenze (Regel 17) · zu jedem Bauteil ein Satz, was man damit tut (fehlt er, fällt das Teil weg) · was von den üblichen Aufgaben und Texten hier **nicht** gilt · Pflanzen, Bäume, Tiere (neu/vorhanden) · Gartenkultur (zwei bis vier Punkte aus Phase 1, je mit dem Ort im Spiel) · Pause, Klang, Farben · Entscheidungen · Stand.
 
 **Eine Fragerunde, ganz am Anfang, so viele Fragen wie nützlich.** David beantwortet lieber zwanzig gute Fragen vorher als eine mitten im Bau. Damit später keine offen bleibt, den Entwurf vorher einmal ganz durchdenken: jedes Feld des Schemas, jeden Katalog und jeden Punkt der Selbstabnahme.
 

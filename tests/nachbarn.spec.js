@@ -58,3 +58,26 @@ test('Zuschauen bei „Schnell“: Handgriffe des Tages gebündelt, sonst bleibt
     o.langsam = lauf(0.05); o.schnell = lauf(1); return o; });
   expect(r.langsam).toBe(0); expect(r.schnell).toBeGreaterThan(2);
 });
+test('Tisch am Zaun: bauen, kochen verbraucht die Ernte, der Block isst, wer satt ist, hilft; ein leerer Tisch kostet nichts', async () => {
+  const r = await rechner({ region: 'nyc' }).evaluate(() => { const E = window.__E, o = {}, J = (x) => JSON.parse(E('JSON.stringify(' + x + ')'));
+    E("st.day = 215; st.tut = null; st.pick = []; st.rcp = {}; st.nb = undefined; delete GARD.build; GARD.mat = { z: 0, b: 0 }"); o.ohne = J("[CMD.tisch(), CMD.kochen('gumbo'), CMD.auftischen('T'), tischTasks(215).length, tischZeile()]");
+    E('GARD.mat = { z: 20, b: 20 }; CMD.tisch(); buildFinish()'); o.steht = J("[!!GARD.tisch, GARD.mat.b, !!st.goals.tisch, tischTasks(215).length]"); E('tischTag(215)'); o.leer = J('GARD.tisch');
+    E("[['è', 1], ['T', 2], ['I', 1], ['Z', 1]].forEach(([k, kg]) => st.pick.push({ y: st.year, d: 215, b: 'I', k, kg })); rcpCheck()"); o.koch = J("[CMD.kochen('gumbo'), CMD.kochen('gumbo'), CMD.kochen('greens')]"); // der zweite Topf passt nicht mehr darauf, für den Kohl fehlt alles
+    o.korb = J("[haltDa('T'), haltDa('è')].map((v) => Math.round(v * 100) / 100)"); o.roh = J("[CMD.auftischen('T'), +haltDa('T').toFixed(2)]"); E('WX.rain[215] = 0'); o.leute = J('[tischLeute(215), tischVoll()]');
+    E('tischTag(215)'); o.nach = J('[tellerJahr(), tischVoll()]'); E('GARD.tisch.r = HANDTELLER - 1; WX.rain[216] = 0; tischTag(216)'); const s = E('schuttRest()'); o.hand = J("[GARD.tisch.h, CMD.hand('karren') !== '', GARD.tisch.h, CMD.hand('karren')]"); o.weg = s - E('schuttRest()');
+    E("st.nb = { earl: { f: 0, l: 0, w: { k: 'r:okra', kg: 1, y: st.year, d: 217 } } }; GARD.tisch.L = []; st.rcp.okra = 1"); o.wunsch = J("[nbTasks(217)[0].btn, nbTasks(217)[0].line, CMD.schenken('earl').f, tischVoll(), GARD.koch]");
+    E("GARD.tisch = { s: 1, L: [['T', 99], ['quatsch', 2], ['r:gibtsnicht', 1]], j: { 2026: 5, x: 1 }, h: 'viele' }; GARD.koch = { gumbo: 2, weg: 1 }; sanGard()"); o.san = J('[GARD.tisch, GARD.koch]'); return o; });
+  expect(r.ohne).toEqual([false, 0, 0, 0, '']); expect(r.steht).toEqual([true, 16, true, 0]); expect(r.leer).toEqual({ s: 1, L: [], j: {}, h: 0, r: 0 });
+  expect(r.koch).toEqual([8, 0, 0]); expect(r.korb).toEqual([1.6, 0.7]); expect(r.roh).toEqual([4, 0.6]); expect(r.leute).toEqual([4, 12]); expect(r.nach).toEqual([4, 8]); // zwei kommen immer, zwei wegen der Abwechslung
+  expect(r.hand).toEqual([1, true, 0, '']); expect(r.weg).toBe(3); expect(r.wunsch).toEqual(['Kochen', 'Mr. Earl hätte gern einen Teller Gebratene Okra', 1, 3, { gumbo: 1, okra: 1 }]);
+  expect(r.san).toEqual([{ s: 1, L: [['T', 14]], j: { 2026: 5 }, h: 0, r: 0 }, { gumbo: 2 }]);
+  const s = await rechner({ region: 'sued' }).evaluate(() => { const E = window.__E; E("GARD.tisch = { s: 1 }; sanGard()"); return [E('tischAn()'), E('GARD.tisch === undefined'), E('CMD.tisch()'), E('tischZeile()'), E("bauenItems().flat(2).some((x) => /Tisch am Zaun/.test(x))")]; }); expect(s).toEqual([false, true, false, '', false]);
+});
+test('Jedes Rezept hat etwas zum Nachkochen, und Lieblingsgerichte der Nachbarn gibt es wirklich', async () => {
+  const r = await rechner({ region: 'nyc' }).evaluate(() => JSON.parse(window.__E('JSON.stringify({ alle: RCP.map((q) => q[0]), da: Object.keys(REG.kueche), isst: nbListe().flatMap((q) => q.isst) })')));
+  expect(r.da.sort()).toEqual([...r.alle].sort()); r.isst.forEach((id) => expect(r.alle).toContain(id));
+});
+test('Andere Gärten stehen still: Nach einem Ausflug geht es dort weiter, wo man aufgehört hat', async () => {
+  const lauf = async (weg) => { const p = rechner({ region: 'nyc' }); await p.evaluate((w) => { const E = window.__E; E("st.day = 150.5; st.tut = null; st.speed = 0.05; REGNEXT = " + (w ? "'sued'" : 'null') + "; save(); (() => { const p = JSON.parse(store.getItem(PKEY)); p.reg = 'nyc'; store.setItem(PKEY, JSON.stringify(p)); })()"); }, weg); const q = p.neuLaden((g) => { g.t -= 3 * 864e5; }); return q.evaluate(() => window.__E('Math.floor(st.day)')); };
+  expect(await lauf(true)).toBe(150); expect(await lauf(false)).toBeGreaterThan(150);
+});

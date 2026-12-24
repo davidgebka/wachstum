@@ -74,7 +74,7 @@ const HOT = window.claude?.hot?.data || {};
 let GARD = HOT.gard ? JSON.parse(JSON.stringify(HOT.gard)) : neuerGarten();
 const BEDS = [], cells = [];
 let AREA = 0, planVer = 0;
-const nmK = (k) => (k.slice(0, 2) === 'n:' ? (NWARE[k.slice(2)] || { n: k }).n : k.slice(0, 2) === 'h:' ? (haltDef(k.slice(2)) || { n: k }).n : CROP[k] ? CROP[k].n.split(' ‚')[0] : NM2[k] || k);
+const nmK = (k) => (k.slice(0, 2) === 'n:' ? (NWARE[k.slice(2)] || { n: k }).n : k.slice(0, 2) === 'h:' ? (haltDef(k.slice(2)) || { n: k }).n : k.slice(0, 2) === 'r:' ? ((REG.recipes || []).find((r) => r[0] === k.slice(2)) || ['', k])[1] : CROP[k] ? CROP[k].n.split(' ‚')[0] : NM2[k] || k);
 // geladene oder importierte Daten prüfen: nur erwartete Formen, Namen ohne Markup
 // Ein Beet heißt überall so wie auf seinem Schild. beetN: der Name allein (bei Namen in anderer Sprache die deutsche Bedeutung aus dem Paket, sie steht klein mit auf dem Schild),
 // beetQ: im Satz, Beet „Gemüsebeet“; die Nummer nur noch, wenn ein Name fehlt oder doppelt ist
@@ -108,6 +108,7 @@ const sanGard = () => {
   { const r = sanRobo(g.robo); if (r) g.robo = r; else delete g.robo; } // 28r-roboter.js
   sanSchutt(g); // 28s-schutt.js
   { const w = sanWand(g.wandbild); if (w) g.wandbild = w; else delete g.wandbild; } // 85z5-wandbild.js
+  sanTisch(g); // 28u-tisch.js
   if (g.pacht) g.pacht = true; else delete g.pacht;
   sanBomben(g); if (g.kabel) g.kabel = true; else delete g.kabel; // 28t-nachbarn.js
   sanVorh(g); // 28v-vorhaben.js

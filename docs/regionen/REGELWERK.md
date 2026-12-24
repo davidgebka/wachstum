@@ -37,6 +37,8 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 15. **Weltkarte (E8):** Alle geplanten Regionen stehen darauf, benannt in der Landessprache; anklickbar erst, wenn gebaut.
 16. **Jede neue Funktion** bekommt in jeder spielbaren Region einen eigenen, passenden Wert, bevor sie erscheint.
 
+17. **Zweck der Ernte (E35):** Jeder Garten hat ein **Ziel**, ein **Maß** dafür und eine **Grenze**, die man überwinden kann (New York: den Block satt machen, Teller im Jahr, Platz und Gäste am Tisch). Kein Geld. Fehlt etwas, geht es langsamer, nie geht etwas verloren.
+
 **Gärtner-Stufen:** Was einen Ort ausmacht (Schutt, Glashaus, seine Technik), ist dort nie gesperrt (`eigen` in `NEUES`, `12d-stufen.js`). Jedes Paket braucht genug Ziele, die ohne höhere Stufe gehen; `tests/stufen.spec.js` prüft das für jede Region.
 
 ### Startgärten (`g0`, gewürfelt nach `start`)
@@ -89,6 +91,16 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `nachbarn` | freiwillig | Feste Nachbarn (`28t-nachbarn.js`): wer sie sind, ab wie vielen Beeten sie kommen, was sie sich wünschen, was sie nach 1, 3 und 6 Geschenken mitbringen, was sie in der Landessprache sagen |
+
+### Sprache und Ziele
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `tisch` | freiwillig | Tisch am Zaun (`28u-tisch.js`): Zweck der Ernte, Stufen nach Tellern im Jahr. Braucht eine Straße und `kueche` |
+| `kueche` | freiwillig | Rezepte zum Nachkochen zu Hause, je Kennung aus `recipes` Zutaten und Schritte für vier Personen |
+
+### Figur
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
 | `passanten` | freiwillig | Was Leute auf dem Bürgersteig sagen, in der Landessprache |
 
 ### Bauten
