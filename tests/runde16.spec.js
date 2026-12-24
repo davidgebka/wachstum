@@ -178,9 +178,9 @@ test('Igel überwintert unter einer gewachsenen Wildhecke', async () => {
   expect(r[2]).toBe('hedge'); expect(r[3]).toMatch(/Wildhecke/);
 });
 
-// Angepasst an das Tutorial (Interface-Review): Die alte Anleitung (st.guide) gibt es nicht mehr. Die Absicht bleibt: Der Knopf
-// „Zuschauen“ ist auch während der ersten Schritte zu sehen; ein Tipp darauf beendet das Tutorial aber nicht ungewollt.
-test('Zuschauen ist auch während der ersten Schritte zu sehen; Antippen beendet das Tutorial nicht', async ({ page }) => {
+// Seit v0.72 zeigt das Tutorial nur, was gerade gebraucht wird: „Zuschauen“ kommt danach. Die Absicht bleibt: Niemand verlässt das
+// Tutorial ungewollt, auch nicht über die Taste 1; nach dem Tutorial ist der Knopf da.
+test('Zuschauen kommt nach dem Tutorial; auch die Taste 1 beendet es nicht ungewollt', async ({ page }) => {
   await page.addInitScript(() => { if (sessionStorage.getItem('r16neu')) return; sessionStorage.setItem('r16neu', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } });
   const errors = await open(page, { keepTour: true });
   await page.waitForSelector('.tourPick [data-m=cozy]');
@@ -189,10 +189,10 @@ test('Zuschauen ist auch während der ersten Schritte zu sehen; Antippen beendet
   await page.waitForTimeout(300);
   await page.evaluate(() => { window.__st.wAsk = 1; });
   await expect(page.locator('#coach')).toBeVisible();
-  await expect(page.locator('#modeSeg [data-m=watch]')).toBeVisible();
-  await page.click('#modeSeg [data-m=watch]', { force: true });
-  await expect(page.locator('#toast')).toContainText('kommt im Tutorial');
+  await expect(page.locator('#modeSeg [data-m=watch]')).toBeHidden();
+  await page.keyboard.press('1');
   expect(await page.evaluate(() => [window.__st.tut != null, window.__st.watch])).toEqual([true, false]);
   await expect(page.locator('#coach')).toBeVisible();
+  await page.click('#coachX'); await expect(page.locator('#modeSeg [data-m=watch]')).toBeVisible();
   expect(errors).toEqual([]);
 });
