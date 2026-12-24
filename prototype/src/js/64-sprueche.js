@@ -65,6 +65,8 @@ const SAYS = {
   build_go: ['Weiter geht’s am Schuppen.', 'Schritt für Schritt wird das was.', 'Hammer, Nägel, los geht’s.'],
   build_wait: ['Bei dem Wetter warte ich lieber.', 'Heute ruht die Baustelle.', 'Erst muss das Wetter passen.'],
   rute: ['Alte Triebe raus, Licht rein.', 'Schnipp. Nächstes Jahr tragen die jungen.', 'So bleibt der Strauch luftig.'],
+  schutt: ['Wieder eine Karre weniger.', 'Der Ziegel hier ist noch gut.', 'Darunter ist ja Erde!'],
+  schutt_weg: ['Das war der letzte Schutt.', 'So viel Platz auf einmal!'],
   form_bau: ['Erst das Grobe, dann das Feine.', 'Schicht für Schicht.', 'Das wird ein besonderes Beet.'],
   jauche: ['Puh, das riecht. Den Pflanzen schmeckt’s.', 'Nase zu und durch.', 'Eins zu zehn, sonst wird es zu stark.'],
   wald_pflanz: ['Der wird noch stehen, wenn ich alt bin.', 'Klein bist du. Das ändert sich.', 'Einen Baum pflanzen heißt warten können.'],

@@ -37,6 +37,8 @@ REGDEF.nyc = (S) => ({
   }),
   shedStyle: 'kiste',
   shed: { wall: ['holz'], roof: ['pult'], cover: ['holz'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.meer], roof: [TOPF.meer], door: [TOPF.ocker], frame: [TOPF.schnee] }, kit: { wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.meer, door: TOPF.ocker, frame: TOPF.schnee } } },
+  schutt: { karre: [20, 2], tag: 3 },
+  altboden: { ertrag: 0.7, stoff: 'Blei', t: 'Im alten Boden stecken Blei und Mörtel vom abgerissenen Haus: Alles trägt weniger, und Blatt- und Wurzelgemüse taugt nicht zum Essen.' },
   tanks: ['oelfass'], komposte: ['latten'],
   start: { w: [12, 13], d: [9.5, 10.5], beete: [2, 2], baeume: [1, 1], abstand: 0.6, weg: 0.7, suedfrei: true },
   view: { az: 135 }, edge: { S: 'maschendraht' },

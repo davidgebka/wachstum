@@ -335,6 +335,8 @@ REGDEF.is = (S) => ({
     robo_neu: ['Velkominn í garðinn!', 'Jæja, rúllaðu af stað.', 'Svolítið valtur, en þetta gengur.'],
     robo_hallo: ['Vel gert, vinur.', 'Jæja, fullhlaðinn?', 'Þú ert nú meiri dugnaðarforkurinn.'],
     gh_topf: ['Ahh, heiti potturinn!', 'Hér er gott að vera.', 'Snjór á nefinu, hiti á tánum.'],
+    schutt: ['Einum hjólbörum færra.', 'Þessi steinn er enn góður.', 'Það er mold þarna undir!'],
+    schutt_weg: ['Þá er allt ruslið farið.', 'Þvílíkt pláss!'],
     form_bau: ['Byrjum á því stóra.', 'Lag fyrir lag.', 'Þetta verður sérstakt beð.'],
     jauche: ['Oj, þvílík lykt! En plönturnar elska þetta.', 'Halda fyrir nefið og hella.', 'Vel þynnt, annars brennur allt.'],
     wald_pflanz: ['Einn daginn verður þetta skógur.', 'Vaxtu hægt og vel.', 'Hvað gerir þú ef þú villist í íslenskum skógi? Stendur upp.'],

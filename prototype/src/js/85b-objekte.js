@@ -24,7 +24,7 @@ const sichtbar = (q) => { for (; q; q = q.parent) if (!q.visible) return false; 
 const rayHit = (rc, o) => { for (const h of rc.intersectObject(o, true)) { const m = h.object.material; if (!sichtbar(h.object)) continue; if (!h.uv || !m || Array.isArray(m) || !m.map || !(m.transparent || m.alphaTest > 0) || alphaAt(m, h.uv) >= Math.max(0.157, m.alphaTest || 0)) return h; } return null; };
 const objPick = (sx, sy, ohneTiere) => {
   const ndc = new THREE.Vector2(sx / vp.w * 2 - 1, -(sy / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
-  let best = null; objCands().forEach(([o, k]) => { if (ohneTiere && /^(cat|dog|pcat)/.test(k)) return; const h = rayHit(rc, o); if (h && (!best || h.distance < best.d)) best = { d: h.distance, k, o }; });
+  let best = null; objCands().forEach(([o, k]) => { if (ohneTiere && /^(cat|dog|pcat)/.test(k)) return; const h = rayHit(rc, o); if (h && (!best || h.distance < best.d)) best = { d: h.distance, k, o: k === 'schutt' ? schuttWahl(h.point) : o }; });
   return best;
 };
 // Aufgaben, die gerade zu diesem Objekt gehören (Umsetzen, Tonne leeren, Riss flicken)

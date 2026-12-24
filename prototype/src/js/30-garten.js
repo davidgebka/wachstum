@@ -102,6 +102,7 @@ const sanGard = () => {
   if (g.tank2) g.tank2 = true; else delete g.tank2;
   sanNutz(g); // 28n-nutztiere.js
   { const r = sanRobo(g.robo); if (r) g.robo = r; else delete g.robo; } // 28r-roboter.js
+  sanSchutt(g); // 28s-schutt.js
   sanVorh(g); // 28v-vorhaben.js
   sanUnkraut(g); // 28c-unkraut.js
   sanSpeicher(g); // Bauart von Regenspeicher und Kompost

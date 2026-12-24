@@ -452,13 +452,13 @@ const runSim = (o) => {
   const yf = pa.map((arr, q) => arr.map((A, i) => {
     if (!(A.w > 0)) return 0; // nie gewachsen (z. B. von einer anderen Pflanzung verdeckt)
     A.room = roomOf(list[q], list[q].plan[i]); A.sp = Math.pow(Math.min(1, A.room), 0.6); // enger gepflanzt: weniger je Pflanze, etwas mehr je m²
-    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * herkRot(list[q].plan[i], A.rot) * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * (list[q].plan[i].wq == null ? 1 : list[q].plan[i].wq) * dauerF(list[q].plan[i]) * waldHemm(list[q], list[q].plan[i]) * formErtrag(list[q], list[q].plan[i]) * maisF(list[q], list[q].plan[i]) * jaucheF(list[q], list[q].plan[i]) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = A.pw ? 1 - pollAnteil(list[q].b, list[q].plan[i].k) * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i])) * (A.he = hErtrag(list[q].b, list[q].plan[i]));
+    return (0.15 + 0.85 * A.s / A.w) * (A.l / A.lw) * (A.hw ? A.h / A.hw : 1) * (A.est != null ? A.est : 1) * herkRot(list[q].plan[i], A.rot) * A.sp * abOf(list[q].plan[i], 'y') * (list[q].plan[i].vy || 1) * (list[q].plan[i].wq == null ? 1 : list[q].plan[i].wq) * dauerF(list[q].plan[i]) * waldHemm(list[q], list[q].plan[i]) * formErtrag(list[q], list[q].plan[i]) * maisF(list[q], list[q].plan[i]) * altF(list[q].b, list[q].plan[i].k) * jaucheF(list[q], list[q].plan[i]) * (A.rk = rankErtrag(list[q].b, list[q].plan[i])) * (A.af = 1 - 0.45 * Math.min(1, (A.ap || 0) / A.w)) * (A.pf = A.pw ? 1 - pollAnteil(list[q].b, list[q].plan[i].k) * (1 - A.po / A.pw) : 1) * (A.bf = 1 - birdBed(list[q], list[q].plan[i])) * (A.he = hErtrag(list[q].b, list[q].plan[i]));
   }));
   if (dry) { yf.pa = pa; return yf; }
   list.forEach((c, q) => {
     for (let d = 0; d < NSTART; d++) { ns[q][d] = ns[q][NSTART]; ws[q][d] = ws[q][NSTART]; }
     Object.assign(c, { ns: ns[q], nst: nst[q], ws: ws[q], wst: wst[q], ls: ls[q], hs: hs[q], sd: sd[q], us: us[q], vig: vig[q], rl: LT.get(c), yf: yf[q] });
-    c.ys = pa[q].map((A, i) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf, wk: c.plan[i].wq ?? 1, rk: A.rk, he: A.he, al: dauerF(c.plan[i]), wa: waldHemm(c, c.plan[i]), fo: formErtrag(c, c.plan[i]), ma: maisF(c, c.plan[i]) } : null));
+    c.ys = pa[q].map((A, i) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf, wk: c.plan[i].wq ?? 1, rk: A.rk, he: A.he, al: dauerF(c.plan[i]), wa: waldHemm(c, c.plan[i]), fo: formErtrag(c, c.plan[i]), ma: maisF(c, c.plan[i]), bo: altF(c.b, c.plan[i].k) } : null));
   });
   if (!dry) beds.forEach((b, bi) => { b._ap = apS[bi]; b._ld = ldS[bi];
   });

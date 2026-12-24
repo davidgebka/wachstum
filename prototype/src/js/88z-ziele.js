@@ -35,6 +35,7 @@ const ZIELWEG = {
   gh_hummel: ['Unter Glas bestäubt niemand von selbst. Den Hummelkasten findest du unter „Bauen“, und wenn etwas blüht, auch bei den Aufgaben.', 'glas'],
   gh_rinne: ['Such unter „Bauen“ einen Platz für die Hydroponik aus. Nach drei Arbeitstagen steht sie.', 'glas'], gh_arm: ['Den Roboterarm baust du unter „Bauen“ an ein Beet. Das dauert vier Arbeitstage.', 'glas'],
   gh_topf: ['Tippe im Hof auf den heißen Topf und dann auf „Baden“. Er braucht mindestens eine Einheit heißes Wasser.', 'garten'], gh_brot: ['Grab den Teig in die heiße Erde ein, am nächsten Tag ist das Brot fertig. Zutaten brauchst du dafür nicht.', 'vorrat'],
+  schutt1: ['Tippe im Garten auf einen Haufen Schutt.', 'garten'], schuttweg: ['Jeder Haufen braucht mehrere Karren. Beim Zuschauen und in Mithilfe räumt die Figur mit.', 'garten'], hochbeet: ['Leg ein Beet an, räum Schutt für das Material und tippe im Beet auf „Hochbeet“.', 'beet'],
   bunt: ['Bau viele verschiedene Kulturen an und ernte jede mindestens einmal.', 'beet'], besser: ['Der Rückblick am Jahresende zeigt, was am meisten gebracht hat.', 'beet']
 };
 const zielWeg = (id) => ZIELWEG[id] || (NZIELE.includes(id) ? ['Nutztiere bekommst du unter „Bauen“. Was sie brauchen, steht bei ihnen im Stall.', 'tiere'] : null);

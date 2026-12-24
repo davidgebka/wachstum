@@ -88,7 +88,7 @@ const czTasksAll = (d) => {
   const out = openTasks(d).filter((t) => !t.h && !(t.tr && !t.act && /pflücken/.test(t.t)) && !(t.act === 'comp' && BEDS[t.b] && heapLeft(d) < compNeed(BEDS[t.b]))).map(czTaskOf);
   GARD.trees.forEach((tr) => { const r = ripeTree(tr, d); if (r.length) out.push({ key: 'pickT|' + tr.id, tr: tr.id, b: -1, act: 'harvestT', ks: [r[0][0]], icon: 'ripe', btn: 'Ernten', w: 8, sig: 'T|' + tr.id + '|harvest', line: OBST[tr.art].baum + ': ' + nmK(r[0][0]) + ' sind reif' }); });
   BEDS.forEach((b) => { const r = ripeIn(b, d); if (r.length) out.push({ key: 'pick|' + b.id + '|' + r.map(([k]) => k).join(''), b: b.n, act: 'harvest', ks: r.map(([k]) => k), icon: 'ripe', btn: 'Ernten', w: 8, sig: b.n + '|harvest|' + r.map(([k]) => k).join(''), line: beetN(b) + ': ' + (r.length > 2 ? nmK(r[0][0]) + ', ' + nmK(r[1][0]) + ' und mehr' : listK(r.map(([k]) => nmK(k)))) + (r.length > 1 ? ' sind' : ' ist') + ' reif' }); });
-  out.push(...nutzTasks(d));
+  out.push(...nutzTasks(d), ...schuttTasks(d));
   return out.sort((a, b) => b.w - a.w);
 };
 const czTasks = (d) => czTasksAll(d).slice(0, czLimit());
@@ -104,7 +104,7 @@ const heapLeft = (d) => (SIM.heap ? SIM.heap.mat[dI(d)] : 0);
 const compNeed = (b) => 3 * b.w * b.d;
 const tankWord = (d) => { const v = TANK ? SIM.tank[dI(d)] / TANK : 0; return v > 0.75 ? 'voll' : v > 0.4 ? 'halb voll' : v > 0.08 ? 'fast leer' : 'leer'; };
 const heapWord = (d) => { const n = Math.floor(heapLeft(d) / (BEDS.reduce((s, b) => s + compNeed(b), 0) / BEDS.length)); return n >= 6 ? 'reichlich' : n >= 2 ? 'reicht für ' + n + ' Beete' : n === 1 ? 'reicht für ein Beet' : 'aufgebraucht'; };
-const czStores = (d) => (!GIBT.speicher && !GIBT.kompost ? '' : '<div class="czStores">' + (!GIBT.speicher ? '' : '<span><i class="ico tank"></i>Regentonne ' + tankWord(d) + (st.lupe ? ' (' + Math.round(SIM.tank[dI(d)]) + ' l)' : '') + '</span>') + (!GIBT.kompost ? '' : '<span><i class="ico heap"></i>Kompost ' + heapWord(d) + (st.lupe ? ' (' + Math.round(heapLeft(d)) + ' l)' : '') + '</span>') + '</div>');
+const czStores = (d) => (!GIBT.speicher && !GIBT.kompost ? '' : '<div class="czStores">' + (!GIBT.speicher ? '' : '<span><i class="ico tank"></i>Regentonne ' + tankWord(d) + (st.lupe ? ' (' + Math.round(SIM.tank[dI(d)]) + ' l)' : '') + '</span>') + (!GIBT.kompost ? '' : '<span><i class="ico heap"></i>Kompost ' + heapWord(d) + (st.lupe ? ' (' + Math.round(heapLeft(d)) + ' l)' : '') + '</span>') + schuttZeile() + '</div>');
 const czGarden = (d) => {
   if (st.brush) { st.brush = null; updBrushBar(); } // zurück im Garten: die Samentüte kommt wieder in die Tasche
   const tb = st.sideTab || 'heute';
@@ -190,6 +190,7 @@ const czBed = (c, d) => {
   if (b.form) acts += btn('form', FORM[b.form.k].n, UIC.erde, false, false, 'ansehen');
   if (b.huelle && !b.huelle.raum) { const K = hAn(b, fd), zu = hRegel(b, fd) === 'zu'; if (need.has('hauf') || need.has('hzu')) acts += btn('hluft', zu ? 'Lüften' : 'Zumachen', UIC.vlies, false, false, zu ? 'ist zu' : 'wird gelüftet').replace('czAct"', 'czAct need"'); else acts += btn('huelle', hKurz(b.huelle.k), UIC.dach, false, false, K ? (K.s[dd] ? 'offen, ' : 'zu, ') + hGrad(K.tx[dd]) : ''); }
   acts += thKnoepfe(b, fd, need, btn);
+  if (altBoden(b)) acts += btn('hochbau', 'Hochbeet', UIC.erde, false, false, GARD.build && GARD.build.bed === b.id ? 'im Bau' : 'bauen');
   if (stormAhead(b, d) || tieOnAt(b, d)) acts += btn('tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', UIC.vlies, tieOnAt(b, d));
   if (frostAhead(b, d) || fleeceOnAt(b, d)) acts += btn('fleece', fleeceOnAt(b, d) ? 'Vlies liegt' : 'Vlies auflegen', UIC.vlies, fleeceOnAt(b, d));
   if (sick) acts += btn('leaf', 'Blätter abzupfen', UIC.erde);
@@ -222,10 +223,10 @@ const PKW = pkIco('M12 4L2.5 20h19zM12 10v4.5M12 17.4v.01'), PKR = pkIco('M4 10h
 const czPacket = (x, e, act, extra) => {
   if (!e || e.late) return '';
   const ok = e.good.length && !e.bad.length && !e.rot, warn = e.bad.length || e.rot;
-  return '<button class="pk" data-act="' + act + '" data-ch="' + x + '"' + (/ab /.test(extra) ? ' data-ab="1"' : '') + ' style="--c:' + (COL[x] || UIC.kulturStandard) + '"><i></i><b>' + nmK(x) + '</b>' + (YLD[x] ? starSVG(starsN(e.own)) : '<span class="pkN">' + (x === 'G' ? 'Gründüngung' : x === 'M' ? 'Blüten' : 'Beere') + '</span>') + (extra ? '<span class="pkN">' + extra + '</span>' : '') + (warn ? '<span class="pkB">' + PKW + (e.rot ? 'stand hier zuletzt' : 'mag ' + e.bad[0][0] + ' nicht') + '</span>' : ok ? '<span class="pkG">mag die Nachbarn</span>' : '') + (SPC[x] ? '<span class="pkN">braucht ' + SPC[x] + ' Felder</span>' : '') + pkFrost(x) + (rcpHint(x) ? '<span class="pkR">' + PKR + rcpHint(x) + '</span>' : '') + (st.lupe && e.own != null ? '<small>' + pct(e.own) + ' vom möglichen Ertrag</small>' : '') + '</button>';
+  return '<button class="pk" data-act="' + act + '" data-ch="' + x + '"' + (/ab /.test(extra) ? ' data-ab="1"' : '') + ' style="--c:' + (COL[x] || UIC.kulturStandard) + '"><i></i><b>' + nmK(x) + '</b>' + (YLD[x] ? starSVG(starsN(e.own)) : '<span class="pkN">' + (x === 'G' ? 'Gründüngung' : x === 'M' ? 'Blüten' : 'Beere') + '</span>') + (extra ? '<span class="pkN">' + extra + '</span>' : '') + (e.alt === 0 ? '<span class="pkB">' + PKW + 'hier nicht essbar</span>' : '') + (warn ? '<span class="pkB">' + PKW + (e.rot ? 'stand hier zuletzt' : 'mag ' + e.bad[0][0] + ' nicht') + '</span>' : ok ? '<span class="pkG">mag die Nachbarn</span>' : '') + (SPC[x] ? '<span class="pkN">braucht ' + SPC[x] + ' Felder</span>' : '') + pkFrost(x) + (rcpHint(x) ? '<span class="pkR">' + PKR + rcpHint(x) + '</span>' : '') + (st.lupe && e.own != null ? '<small>' + pct(e.own) + ' vom möglichen Ertrag</small>' : '') + '</button>';
 };
 // Reihenfolge der Tüten: erst was gut passt und viel trägt, Warnungen zuletzt
-const pkScore = (x, e) => (e.bad.length || e.rot ? -2 : 0) + (e.own != null ? e.own * 3 : 1.2) + (e.good.length ? 0.4 : 0) - (SPC[x] ? 0.6 : 0);
+const pkScore = (x, e) => (e.bad.length || e.rot || e.alt === 0 ? -2 : 0) + (e.own != null ? e.own * 3 : 1.2) + (e.good.length ? 0.4 : 0) - (SPC[x] ? 0.6 : 0);
 const czSeeds = (c, d) => {
   const p = phaseOf(c, d), fut = c.plan.filter((q) => q.a > d), fd = Math.floor(d);
   let h = '';
@@ -275,6 +276,7 @@ const czHarvestBed = (b) => czPickShow(b);
 const czRun = (t) => {
   const b = t.b >= 0 ? BEDS[t.b] : t.bs ? bedById(t.bs[0]) : null, bid = t.bs ? t.bs.join(',') : b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'empty' || t.act === 'mend' ? tankVor() : HEAPACT.includes(t.act) ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : t.act === 'hummel' ? thOrt(t) : null;
   if (NUTZACT.includes(t.act)) { nutzTun(t); return; }
+  if (t.act === 'schutt') { schuttTun(); return; }
   if (t.act === 'thw' || t.act === 'thl') { if (!selbst) { thDialog(); return; } thRegeln(Math.floor(st.day)); figDo(thOrt(t), POSE[t.act], LINE[t.act], heart, t.act); return; }
   if (t.act === 'harvest') { czHarvestBed(b); return; }
   if (t.act === 'harvestT') { const tt = treeById(t.tr); if (tt) czPickShow(tt); return; }
@@ -290,7 +292,7 @@ const czRun = (t) => {
   if (!was) figDo(spot, POSE[t.act] || 'kneel', LINE[t.act] || (t.pre ? sayV('pre') : /säen|pflanzen|legen|stecken/.test(t.t) ? sayV('plant') : sayV('done')), FX[t.act] || heart, t.act || (/säen|pflanzen|legen|stecken/.test(t.t || '') ? 'plant' : undefined));
 };
 ACT.czDo = (el) => { const t = czTasks(Math.floor(st.day)).find((x) => x.key === el.dataset.k); if (t) czRun(t); };
-const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'thlicht') { thDialog(); return; } if (t === 'armbau') { armDialog(c.b); return; } if (t === 'rank') { rankDialog(c.b); return; } if (t === 'huelle') { hInfo(c.b); return; } if (t === 'form') { formInfo(c.b); return; } if (t === 'jauche') { jaucheGiessen(c.b); return; } if (t === 'hluft') { hLuftZeigen(c.b); renderPanel(); return; } if (t === 'schutz') { CMD.schutz(c.b.n); if (c.b.schutz) figDo(c, 'kneel', sayV('nt_zaun'), heart); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'net') CMD.net(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs) && (t !== 'net' || c.b.net)) figDo(c, POSE[t], LINE[t], FX[t], t); };
+const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'thlicht') { thDialog(); return; } if (t === 'hochbau') { hochDialog(c.b); return; } if (t === 'armbau') { armDialog(c.b); return; } if (t === 'rank') { rankDialog(c.b); return; } if (t === 'huelle') { hInfo(c.b); return; } if (t === 'form') { formInfo(c.b); return; } if (t === 'jauche') { jaucheGiessen(c.b); return; } if (t === 'hluft') { hLuftZeigen(c.b); renderPanel(); return; } if (t === 'schutz') { CMD.schutz(c.b.n); if (c.b.schutz) figDo(c, 'kneel', sayV('nt_zaun'), heart); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'net') CMD.net(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs) && (t !== 'net' || c.b.net)) figDo(c, POSE[t], LINE[t], FX[t], t); };
 ACT.czAct = (el) => czCare(el.dataset.t);
 ACT.czHarvest = () => czHarvestBed(cells[st.sel].b);
 ACT.czSel = (el) => { st.sel = +el.dataset.k; czPick = false; refresh(true); const s = $('#secPlant'); if (s.scrollTop > 40) s.scrollTop = 0; }; // was mit dem Feld geht, steht oben

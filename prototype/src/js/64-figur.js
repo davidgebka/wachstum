@@ -386,7 +386,7 @@ const chrM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, s
 const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr); if (PUP_AN) chrM.visible = false; else STYLE.brett(chr, { schatten: true });
 // ---------- Große Werkzeuge: holt die Figur aus dem Schuppen (die Gießkanne an der Regentonne) ----------
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
-const BIGT = { pond: 'spaten', cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
+const BIGT = { schutt: 'spaten', pond: 'spaten', cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
 const toolSpot = (k) => (GIBT.speicher && (k === 'kanne' || k === 'schlauch') ? tankVor() : shedVorn());
 const drawTool = (g, k, m) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
@@ -495,6 +495,7 @@ const blockers = () => {
   if (GARD.scare) out.push(['c', GARD.scare.x, GARD.scare.z, 0.2]);
   if (GARD.bath) out.push(['c', GARD.bath.x, GARD.bath.z, 0.2]);
   out.push(...gelFest());
+  schuttListe().forEach((o) => out.push(['c', o.x, o.z, schuttR(o)]));
   if (GARD.robo) out.push(['c', GARD.robo.x, GARD.robo.z, 0.3]); // Ladestation
   if (REG.haltbar && REG.haltbar.ort === 'sonne') (st.darre || []).forEach((e, n) => out.push(['c', ...shedW(...rostLok(n)), 0.42])); // Trockenrost (85s-haltbar.js)
   if (Array.isArray(GARD.deko) && typeof DEKO_KAT !== 'undefined') GARD.deko.forEach((dk) => {

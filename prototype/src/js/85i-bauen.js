@@ -4,15 +4,16 @@ const BAUC = STYLE.g('bauten'); // Farben der Bauteile im Stil-Paket (00d-stil-b
 CMD.build = (o) => { GARD.build = sanBuild(Object.assign({}, o, { y: st.year, d: today() })); if (!GARD.build) delete GARD.build; buildKey = ''; resim(); };
 // an der Werkbank bauen: nur mit Werkbank und ohne andere Baustelle
 CMD.craft = (item) => { if (!CRAFT[item] || !(GARD.ups && GARD.ups.bench) || GARD.build) return; CMD.build({ k: 'craft', item, steps: CRAFT[item].steps }); };
-CMD.buildStop = () => { delete GARD.build; buildKey = ''; resim(); };
+CMD.buildStop = () => { if (GARD.build && GARD.build.mat) matMinus(GARD.build.mat, -1); /* das Material kommt zurück */ delete GARD.build; buildKey = ''; resim(); };
 // Ausbau sofort (Editor, Tests): ohne Baustelle
 CMD.ups = (u) => { const o = sanUps(u); if (Object.keys(o).length) GARD.ups = o; else delete GARD.ups; placeProps(); resim(); };
 // Schlauch am Wasserhahn: 'hahn' (Standard, Leitungswasser) oder 'tonne' (erst die Tonne leeren)
 CMD.hose = (v) => { if (v === 'tonne' && hahnOn()) GARD.hose = 'tonne'; else delete GARD.hose; resim(); };
-const buildName = (B) => (B.k === 'robo' ? ROBO[B.robo.k].n : B.k === 'arm' ? armBauName(B) : B.k === 'form' ? formBauName(B) : B.k === 'huelle' ? hBauName(B) : B.k === 'stall' ? NUTZ[B.nutz.k].bau || 'Stall für ' + NUTZ[B.nutz.k].n : B.k === 'land' ? landDef().n : B.k === 'kit' ? 'Umbau ' + SHN().am : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
+const buildName = (B) => (B.k === 'hoch' ? hochBauName(B) : B.k === 'robo' ? ROBO[B.robo.k].n : B.k === 'arm' ? armBauName(B) : B.k === 'form' ? formBauName(B) : B.k === 'huelle' ? hBauName(B) : B.k === 'stall' ? NUTZ[B.nutz.k].bau || 'Stall für ' + NUTZ[B.nutz.k].n : B.k === 'land' ? landDef().n : B.k === 'kit' ? 'Umbau ' + SHN().am : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
 const buildFinish = () => {
   const B = GARD.build; if (!B) return; const was = buildName(B); delete GARD.build;
-  if (B.k !== 'up' || B.on) jourBau(chrNow().name + ' hat gebaut: ' + was + '.', B.k === 'robo' ? B.robo : B.k === 'arm' ? armBauOrt(B) : B.k === 'form' ? formBauOrt(B) : B.k === 'huelle' ? hBauOrt(B) : B.k === 'stall' ? B.nutz : B.k === 'land' ? { x: LAWN.x, z: LAWN.z, w: LAWN.w * 0.8 } : GARD.shed);
+  if (B.k !== 'up' || B.on) jourBau(chrNow().name + ' hat gebaut: ' + was + '.', B.k === 'hoch' ? hochBauOrt(B) : B.k === 'robo' ? B.robo : B.k === 'arm' ? armBauOrt(B) : B.k === 'form' ? formBauOrt(B) : B.k === 'huelle' ? hBauOrt(B) : B.k === 'stall' ? B.nutz : B.k === 'land' ? { x: LAWN.x, z: LAWN.z, w: LAWN.w * 0.8 } : GARD.shed);
+  if (B.k === 'hoch') { buildKey = ''; hochFertig(B); return; }
   if (B.k === 'robo') { buildKey = ''; roboFertig(B.robo); return; }
   if (B.k === 'arm') { buildKey = ''; armBauFertig(B); return; }
   if (B.k === 'form') { buildKey = ''; formBauFertig(B); return; }
@@ -36,7 +37,7 @@ const buildTick = () => {
   const d = today();
   if (isCozy() && st.speed > 0 && st.speed < 1 && d !== buildWorkD && d > GARD.build.d && !FIG.queue && !FIG.act && !FIG.path.length) {
     buildWorkD = d;
-    figDo(GARD.build.k === 'robo' ? { x: GARD.build.robo.x, z: GARD.build.robo.z + 0.5 } : GARD.build.k === 'arm' ? armBauOrt(GARD.build) : GARD.build.k === 'form' ? formBauOrt(GARD.build) : GARD.build.k === 'huelle' ? hBauOrt(GARD.build) : GARD.build.k === 'stall' ? nTor(GARD.build.nutz) : GARD.build.k === 'land' ? landPlatz() : shedSpot(), 'kneel', sayV(r.wait ? 'build_wait' : GARD.build.k === 'form' ? 'form_bau' : GARD.build.k === 'huelle' ? 'huelle_bau' : 'build_go'));
+    figDo(GARD.build.k === 'hoch' ? hochBauOrt(GARD.build) : GARD.build.k === 'robo' ? { x: GARD.build.robo.x, z: GARD.build.robo.z + 0.5 } : GARD.build.k === 'arm' ? armBauOrt(GARD.build) : GARD.build.k === 'form' ? formBauOrt(GARD.build) : GARD.build.k === 'huelle' ? hBauOrt(GARD.build) : GARD.build.k === 'stall' ? nTor(GARD.build.nutz) : GARD.build.k === 'land' ? landPlatz() : shedSpot(), 'kneel', sayV(r.wait ? 'build_wait' : GARD.build.k === 'form' ? 'form_bau' : GARD.build.k === 'huelle' ? 'huelle_bau' : 'build_go'));
   }
 };
 // Text für Menü und Baukasten
@@ -72,7 +73,7 @@ const visTick = () => {
     const wb = bankAn(buildG), bx = 0, bz = 0, by = 0.37;
     if (B.item === 'nest') { gAdd(wb, new THREE.BoxGeometry(0.09, 0.11, 0.08), woodM, bx, by + 0.055, bz + 0.05); gAdd(wb, new THREE.BoxGeometry(0.1, 0.012, 0.1), woodD, bx, by + 0.006, bz - 0.12); }
     else { gAdd(wb, new THREE.BoxGeometry(0.03, 0.02, 0.46), woodM, bx, by + 0.01, bz); gAdd(wb, new THREE.BoxGeometry(0.22, 0.02, 0.03), woodM, bx, by + 0.03, bz + 0.12); gAdd(wb, new THREE.BoxGeometry(0.1, 0.04, 0.1), lam(BAUC.nistBrett), bx, by + 0.02, bz - 0.18); }
-  } else if (B && B.k !== 'land' && B.k !== 'stall' && B.k !== 'form' && B.k !== 'huelle' && B.k !== 'arm' && B.k !== 'robo') {
+  } else if (B && B.k !== 'land' && B.k !== 'stall' && B.k !== 'form' && B.k !== 'huelle' && B.k !== 'arm' && B.k !== 'robo' && B.k !== 'hoch') {
     // Bretter und Ziegel vor der linken Ecke
     const st0 = an(buildG, -W / 2 - 0.3, D / 2 + 0.75, [2.4, 2, 2.4]), px = 0, pz = 0;
     for (let i = 0; i < 4; i++) gAdd(st0, new THREE.BoxGeometry(0.5, 0.03, 0.09), i % 2 ? woodD : woodM, px, 0.02 + i * 0.032, pz + (i % 2) * 0.01, 0.12 * (i % 3 - 1));

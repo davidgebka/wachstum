@@ -445,6 +445,8 @@ REGDEF.lig = (S) => ({
     robo_neu: ['Benvenuto nell\'orto!', 'Allora, parti pure.', 'Traballa ancora un po\', ma va.'],
     robo_hallo: ['Bravo, piccolo.', 'Allora, tutto carico?', 'Sei proprio un gran lavoratore.'],
     gh_topf: ['Ah, che bel bagno caldo!', 'Io resto qui ancora un po\'.', 'Solo il naso ha freddo.'],
+    schutt: ['Una carriola in meno.', 'Questo mattone è ancora buono.', 'Sotto c\'è la terra!'],
+    schutt_weg: ['Era l\'ultimo mucchio.', 'Quanto spazio, adesso!'],
     form_bau: ['Prima il grosso, poi il fine.', 'Uno strato alla volta.', 'Sarà un\'aiuola speciale.'],
     jauche: ['Che puzza! Ma alle piante piace.', 'Naso tappato e via.', 'Uno a dieci, se no è troppo forte.'],
     wald_pflanz: ['Questo albero resterà più a lungo di me.', 'Sei piccolo, ma crescerai.', 'Chi pianta un albero sa aspettare.'],

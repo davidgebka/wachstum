@@ -14,7 +14,7 @@ const bedPlaceStart = (id) => {
     text: (p) => (p ? nm + (s ? ' hierher umsetzen?' : ', ' + m1t(nx * CELL) + ' × ' + m1t(nz * CELL) + ' m. Die Größe änderst du danach.') : nm + ': freien Platz antippen'),
     go: s ? 'Hierher umsetzen' : 'Hier anlegen', no: 'Dort passt das Beet nicht hin: Es braucht Abstand zu Beeten, Bäumen und Wegen.',
     done: (p) => {
-      if (s) { CMD.bedMove(id, p.x, p.z); undoToast(nm + ' umgesetzt'); } else { const neu = CMD.bedNew(p.x, p.z, nx, nz); if (!neu) return; st.gsel = neu; undoToast('Neues Beet angelegt'); }
+      if (s) { CMD.bedMove(id, p.x, p.z); undoToast(nm + ' umgesetzt'); } else { const neu = CMD.bedNew(p.x, p.z, nx, nz); if (!neu) return; st.gsel = neu; undoToast('Neues Beet angelegt' + (REG.altboden ? '. Es liegt im alten Boden: für Tomaten und Bohnen gut, für Salat und Wurzeln erst als Hochbeet' : '')); }
       if (isCozy()) figDo({ x: p.x, z: p.z + nz * CELL / 2 + 0.4 }, 'kneel', sayV('deko'), heart); renderPanel();
     }
   } };

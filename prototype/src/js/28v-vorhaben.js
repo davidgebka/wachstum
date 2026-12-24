@@ -2,7 +2,7 @@
 // GARD.vorh = { now: { k, x, z, id, g, y, d, n } | null, frage: wie now, log: [{ k, x, z, ox, oz, id, y, d }], nein: { k: Jahr }, ruhe: Tagnummer }
 // frage: Vorschlag in „Mithilfe“, wartet auf Ja, Später oder Nein; u: beim Zuschauen entstanden, noch nicht im Bericht gezeigt
 // now: Platz, Grund, Beginn und gearbeitete Tage n; log: fertig, mit dem alten Platz (ox, oz) zum Zurücknehmen; nein: angehalten oder zurückgenommen, dieses Jahr nicht noch einmal
-const VORHK = ['bank', 'sitz', 'wasser', 'tonne500', 'beet', 'beetUm', 'kompost', 'schale', 'nest', 'teich', 'hecke', 'tier', 'land', 'glas'], VORHLOG = 12;
+const VORHK = ['bank', 'sitz', 'wasser', 'tonne500', 'beet', 'beetUm', 'kompost', 'schale', 'nest', 'teich', 'hecke', 'tier', 'land', 'glas', 'hoch'], VORHLOG = 12;
 const tagNr = (y, d) => y * 365 + Math.floor(d);
 const sanVorh = (g) => {
   const V = g.vorh; if (!V || typeof V !== 'object') { delete g.vorh; return; }

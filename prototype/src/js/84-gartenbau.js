@@ -19,7 +19,7 @@ const gardenEditor = () => {
   BEDS.forEach((b) => {
     h += '<div class="bedEd' + (gs === b.id ? ' sel' : '') + '"><div class="bh"><b>' + b.id + '</b><input data-bid="' + b.id + '" class="bName" maxlength="30" value="' + esc(b.title) + '" aria-label="Name von ' + beetQ(b.id) + '"><button class="mini" data-act="delBed" data-id="' + b.id + '" aria-label="' + beetQ(b.id) + ' entfernen">×</button></div>';
     if (b.form) { h += '<div class="note" style="margin:0">' + formZeile(b) + '</div><div class="btnrow"><button class="btn ghost" data-act="formInfo" data-id="' + b.id + '">Ansehen</button></div></div>'; return; }
-    h += '<div class="seg" role="group" aria-label="Art"><button data-act="bedType" data-id="' + b.id + '" data-v="hoch" aria-pressed="' + (b.type === 'hoch') + '">Hochbeet</button><button data-act="bedType" data-id="' + b.id + '" data-v="boden" aria-pressed="' + (b.type === 'boden') + '">Bodenbeet</button></div>';
+    if (REG.altboden) h += altBoden(b) ? '<div class="btnrow"><button class="btn ghost" data-act="hochbau" data-id="' + b.id + '">Hochbeet bauen</button></div>' : ''; else h += '<div class="seg" role="group" aria-label="Art"><button data-act="bedType" data-id="' + b.id + '" data-v="hoch" aria-pressed="' + (b.type === 'hoch') + '">Hochbeet</button><button data-act="bedType" data-id="' + b.id + '" data-v="boden" aria-pressed="' + (b.type === 'boden') + '">Bodenbeet</button></div>';
     h += stepper('Breite', 'bedW', m1(b.w), 'm', b.id) + stepper('Tiefe', 'bedD', m1(b.d), 'm', b.id) + (b.type === 'hoch' ? stepper('Höhe', 'bedH', Math.round(b.hh * 100), 'cm', b.id) : '');
     h += '<div class="note" style="margin:0">' + SOIL[b.type].note + '.' + (hangText(b) ? ' ' + hangText(b) : '') + '</div><div class="btnrow"><button class="btn ghost" data-act="bedMove" data-id="' + b.id + '">Umsetzen</button></div></div>';
   });
@@ -63,8 +63,14 @@ const syncCal = (jump) => {
   if (jump && st.year === NOWY && TODAY > Math.floor(st.day)) { st.day = TODAY; if (TODAY - Math.floor(from) >= 2) setTimeout(() => showAway(from, true), 50); }
   drawWheel(); updWheel(); refresh(true); scheduleThumbs(); return true;
 };
-ACT.bedW = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, (s.nx || s.rows[0].length) + +el.dataset.dl, s.nz || s.rows.length); });
-ACT.bedD = (el) => gchange(() => { const s = specOf(el.dataset.id); resizeBed(el.dataset.id, s.nx || s.rows[0].length, (s.nz || s.rows.length) + +el.dataset.dl); });
+// Größer wird ein Hochbeet im alten Boden nur mit dem Material für die längere Kante
+const bedGroesse = (el, dx, dz) => {
+  packGarden(); const s = specOf(el.dataset.id); if (!s) return;
+  if (REG.altboden && s.type === 'hoch' && !s.form && dx + dz > 0) { const a = hochPreis(s.nx, s.nz), n = hochPreis(s.nx + dx, s.nz + dz), P = { z: n.z - a.z, b: n.b - a.b }; if (!hochReicht(P)) { toast('Dafür fehlt Material: ' + matTxt(P) + '. Räum erst Schutt.'); return; } matMinus(P); }
+  gchange(() => resizeBed(el.dataset.id, s.nx + dx, s.nz + dz));
+};
+ACT.bedW = (el) => bedGroesse(el, +el.dataset.dl, 0);
+ACT.bedD = (el) => bedGroesse(el, 0, +el.dataset.dl);
 ACT.bedH = (el) => gchange(() => { const s = specOf(el.dataset.id); s.h = Math.max(0.2, Math.min(0.9, (s.h || 0.4) + 0.05 * +el.dataset.dl)); });
 ACT.bedType = (el) => gchange(() => { const s = specOf(el.dataset.id); s.type = el.dataset.v; delete s.wc; delete s.n0; delete s.minr; s.h = SOIL[s.type].h; });
 ACT.delBed = (el) => {
@@ -109,6 +115,7 @@ const bedBlocked = (s, self) => {
   if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + 0.15 + hRand(o) && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + 0.15 + hRand(o))) return true;
   if (GARD.trees.concat(waldListe()).some((t) => Math.abs(t.x - s.x) < w + 0.3 && Math.abs(t.z - s.z) < d + 0.3)) return true;
   { const [hw, hd] = shedHalb(); if (!amHaus() && Math.abs(GARD.shed.x - s.x) < w + hw + 0.25 && Math.abs(GARD.shed.z - s.z) < d + hd + 0.25) return true; }
+  if (schuttListe().some((o) => Math.abs(o.x - s.x) < w + schuttR(o) && Math.abs(o.z - s.z) < d + schuttR(o))) return true;
   if (!gelBeet(s.x, s.z, w, d) || (m > 0.1 && [[-1, -1], [1, -1], [-1, 1], [1, 1]].some(([a, b]) => !inLawn(s.x + a * w, s.z + b * d, 0)))) return true;
   return false;
 };

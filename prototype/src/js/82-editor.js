@@ -32,7 +32,7 @@ const evalPlan = (c, plan, x) => {
   const qi = c.b.cells.indexOf(c); let np = -1; plan.forEach((p, i) => { if (p.k === x && !orig.includes(p) && p.stop == null && np < 0) np = i; });
   const good = [], bad = []; [...new Set(c.nb.map(([o]) => mainK(o)))].forEach((y) => { const r = compat(x, y); if (!r) return; (r[0] > 0 ? good : bad).push([nmK(y), r[1], r[2]]); });
   const A = np >= 0 ? yf.pa[qi][np] : null, da = A && A.w > 0; // Licht und Wasser über die Zeit im Beet (Planen, 82c)
-  return { l: da ? A.l / A.lw : null, w: da ? A.sw / A.w : null, own: YLD[x] && np >= 0 ? yf[qi][np] : null, nb: nn ? dn / nn : 0, good, bad, rot: rotOf(c, x, st.year)[1] };
+  return { l: da ? A.l / A.lw : null, w: da ? A.sw / A.w : null, own: YLD[x] && np >= 0 ? yf[qi][np] : null, alt: altF(c.b, x), nb: nn ? dn / nn : 0, good, bad, rot: rotOf(c, x, st.year)[1] };
 };
 const evalCands = (c, d, mode) => {
   const key = c.k + '|' + simVer + '|' + planVer + '|' + mode + '|' + (mode === 'now' ? d : 0);
