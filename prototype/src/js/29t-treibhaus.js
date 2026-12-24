@@ -34,7 +34,7 @@ const thZuletzt = (t, bid, d, y) => { let r = null, z = -1; ACTS.forEach((e) => 
 const thWaermeAt = (d, y) => { const e = THAUS && thZuletzt('thw', 'haus', d, y || st.year); if (!e) return THAUS.waerme.start.slice(); return [Math.floor(e.l / 100) % 10, Math.floor(e.l / 10) % 10, e.l % 10].map((v, i) => Math.min(THW.max[i], v)); };
 const thLampeAt = (b, d, y) => { const e = thZuletzt('thl', b.id, d, y || st.year); return e ? Math.min(3, e.l) : THAUS.lampen.stufe; };
 const thEinheiten = () => THAUS.waerme.einheiten + (GARD.ups && GARD.ups.schirm ? 1 : 0);
-const thStunden = () => THAUS.lampen.stunden + (GARD.ups && GARD.ups.stromkreis ? 24 : 0);
+const thStunden = () => THAUS.lampen.stunden + (GARD.ups && GARD.ups.stromkreis ? 24 : 0) + kistenPlus();
 // Stromausfall: einzelne Sturmtage im Winterhalbjahr, je Jahr und Ort fest; angesagt zwei Tage vorher (thWarnung)
 const thAusfaelle = () => {
   if (WX._aus) return WX._aus; const v = new Uint8Array(370); let s = (st.year * 53 + Object.keys(LOCS).indexOf(GARD.loc) * 11 + 5) % 2147483646 + 1, letzt = -40; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
@@ -51,7 +51,7 @@ const thSteht = (p) => { const t = CROP[p.k]; return isPerennial(p.k) ? 999 : p.
 // Lampenstunden je Beet und Tag. Reichen die Stunden nicht für alle, bekommt jedes Beet denselben Anteil von dem, was es wollte
 let thLc = { key: '', wx: null, std: null };
 const thHaus = () => BEDS.filter((b) => b.huelle && b.huelle.raum);
-const thKey = () => st.year + '|' + GARD.loc + '|' + JSON.stringify([GARD.ups || 0, GARD.land && GARD.land.n]) + ACTS.filter((e) => e.t === 'thw' || e.t === 'thl').map((e) => e.t + e.b + e.y + '.' + e.d + '.' + e.l).join() + thHaus().map((b) => b.id + (b.arm ? 'a' : '') + (b.form ? b.form.k : '') + (thKuehl(b) ? 'k' : '') + b.cells.map((c) => c.plan.map((p) => p.k + p.a + '/' + (p.stop || '')).join()).join(';')).join('|');
+const thKey = () => st.year + '|' + GARD.loc + '|' + JSON.stringify([thStunden(), GARD.ups || 0, GARD.land && GARD.land.n]) + ACTS.filter((e) => e.t === 'thw' || e.t === 'thl').map((e) => e.t + e.b + e.y + '.' + e.d + '.' + e.l).join() + thHaus().map((b) => b.id + (b.arm ? 'a' : '') + (b.form ? b.form.k : '') + (thKuehl(b) ? 'k' : '') + b.cells.map((c) => c.plan.map((p) => p.k + p.a + '/' + (p.stop || '')).join()).join(';')).join('|');
 const thLicht = () => {
   const key = thKey(); if (thLc.key === key && thLc.wx === WX) return thLc;
   const L = thHaus(), std = {}, sum = new Float32Array(368); L.forEach((b) => {

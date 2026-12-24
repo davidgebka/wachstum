@@ -17,6 +17,8 @@ const EINMAL = [
     k: 'Aus deiner Ernte', t: 'Was wird daraus?', x: 'Deine Ernte liegt im Vorratskorb. Mit den passenden Zutaten kommen nach und nach Rezepte aus der Gegend dazu.', b: 'Rezepte ansehen', f: () => czColl() },
   { id: 'tisch', nie: () => !tischAn() || !!tischDa(), wann: () => ownPicks().length > 0 && !tischBauNein(1),
     k: 'Wofür die Ernte?', t: 'Ein Tisch am Zaun', x: 'Du hast genug Bretter für einen Tisch. Was du darauf stellst, isst der Block, und wer satt ist, hilft dir im Garten.', b: 'Ansehen', f: () => tischDialog() },
+  { id: 'kisten', nie: () => !kistenAn() || kistenV().n > 0, wann: (d) => st.lvl === 'garden' && dunkel(st.year, d) != null,
+    k: 'Wofür die Ernte?', t: 'Frisches in der dunklen Zeit', x: () => 'Draußen ist es dunkel, und Grünes kommt nur mit dem Schiff. Was unter deinen Lampen reift, geht jetzt in Kisten in den Ort.', b: 'Ansehen', f: () => kistenDialog() },
   { id: 'winter', nie: () => !vorratAn() || vorratTage() > 0, wann: (d) => st.lvl === 'garden' && d > 180 && rohListe().length > 0,
     k: 'Wofür die Ernte?', t: 'Der Schnee kommt', x: () => 'Vier Monate liegt hier Schnee. Trockne und leg ein, was der Garten hergibt, dann isst das Haus den Winter über davon.', b: 'Ansehen', f: () => haltDialog() },
   { id: 'mauern', nie: () => !mauernAn() || mauerV().v > 0, wann: () => st.lvl === 'garden' && rohListe().length > 0,

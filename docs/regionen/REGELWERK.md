@@ -37,7 +37,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 15. **Weltkarte (E8):** Alle geplanten Regionen stehen darauf, benannt in der Landessprache; anklickbar erst, wenn gebaut.
 16. **Jede neue Funktion** bekommt in jeder spielbaren Region einen eigenen, passenden Wert, bevor sie erscheint.
 
-17. **Zweck der Ernte (E35):** Jeder Garten hat ein **Ziel**, ein **Maß** dafür und eine **Grenze**, die man überwinden kann (New York: den Block satt machen, Teller im Jahr, Platz und Gäste am Tisch; Süddeutschland: alte Sorten weitergeben, Gärten im Ort, Platz und Mischung; Ligurien: verfallene Terrassen retten, Meter Mauer, Steine und Helfer). Ein Zweck trägt sich in `ZWECK` ein (`28ta-zweck.js`), der übrige Code fragt nur dort. Sachangaben sind belegt, Quellen in `modell.md`. Kein Geld. Fehlt etwas, geht es langsamer, nie geht etwas verloren.
+17. **Zweck der Ernte (E35):** Jeder Garten hat ein **Ziel**, ein **Maß** dafür und eine **Grenze**, die man überwinden kann (New York: den Block satt machen, Teller im Jahr, Platz und Gäste am Tisch; Süddeutschland: alte Sorten weitergeben, Gärten im Ort, Platz und Mischung; Ligurien: verfallene Terrassen retten, Meter Mauer, Steine und Helfer; Tōhoku: mit eigenem Essen durch den Winter, Wintertage, Platz für Vorrat; Südisland: frische Kisten in der dunklen Zeit, Kisten je 100 kWh, Lampenstunden). Ein Zweck trägt sich in `ZWECK` ein (`28ta-zweck.js`), der übrige Code fragt nur dort. Sachangaben sind belegt, Quellen in `modell.md`. Kein Geld. Fehlt etwas, geht es langsamer, nie geht etwas verloren.
 
 **Gärtner-Stufen:** Was einen Ort ausmacht (Schutt, Glashaus, seine Technik), ist dort nie gesperrt (`eigen` in `NEUES`, `12d-stufen.js`). Jedes Paket braucht genug Ziele, die ohne höhere Stufe gehen; `tests/stufen.spec.js` prüft das für jede Region.
 
@@ -96,6 +96,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `tisch` | freiwillig | Tisch am Zaun (`28u-tisch.js`): Zweck der Ernte, Stufen nach Tellern im Jahr. Braucht eine Straße und `kueche` |
+| `kisten` | freiwillig | Frische Kisten in der dunklen Zeit als Zweck der Ernte (`28z-kisten.js`): `von`, `bis` erster und letzter Tag, `stufen` [Kisten in einem Winter, wen das versorgt, ein Satz], `spar` Marken in Kisten je 100 kWh, jede bringt mehr Lampenstunden. Braucht `treibhaus` |
 | `vorrat` | freiwillig | Mit eigenem Vorrat durch den Winter als Zweck der Ernte (`28y-vorrat.js`): `von`, `bis` erster und letzter Wintertag, `stufen` [Tage, bis wohin das reicht, ein Satz], `platz` Ausbau je Art. Braucht `haltbar` mit `mahl` |
 | `mauern` | freiwillig | Verfallene Trockenmauern mit Helfern wieder aufbauen als Zweck der Ernte (`28w-mauern.js`): `stufen` [Meter, was dann wieder steht, ein Satz]. Braucht einen Hang im Norden (`gelaende.mauer.N`) |
 | `sorten` | freiwillig | Alte Sorten weitergeben als Zweck der Ernte (`28x-sorten.js`): `liste` mit belegter Herkunft (`her`) und Geschichte (`t`), Quellen in `docs/modell.md`; `d`, `y`, `bl`, `rk` wie in `VAR`; `gaerten` im Ort, was sie suchen (`mag`) und welche Sorte sie zurückgeben (`gibt`); `stufen` [Gärten, wer die Sorten dann kennt, ein Satz] |

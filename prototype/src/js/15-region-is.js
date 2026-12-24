@@ -3,6 +3,13 @@
 // Roboterarm. Davor ein Hof im Freien mit heißem Topf, Hühnern und Schafen. Die Mechanik steht in 29t-, 85t2- und 85t3-treibhaus*.js.
 REGDEF.is = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Südisland', sorten: undefined, gardenName: 'Gróðurhúsið', loc0: 'hveragerdi', startTag: 3,
+  // Frisches in der dunklen Zeit (28z-kisten.js): Zweck der Ernte. stufen: [Kisten in einem Winter, wen das versorgt, ein Satz], spar: Kisten je 100 kWh
+  kisten: {
+    n: 'Die grüne Kiste', ort: 'den Ort', t: 'Im Winter kommt die Sonne kaum über die Berge. Was jetzt unter den Lampen reift, geht frisch in Kisten in den Ort.', von: 305, bis: 59,
+    stufen: [[10, 'das Café im Schwimmbad', 'Zur Suppe gibt es frische Kräuter.'], [30, 'die Schule', 'In der Mensa steht Salat aus der Nachbarschaft.'], [60, 'das Altenheim', 'Jeden Tag etwas Grünes auf dem Teller, mitten im Januar.'], [100, 'den ganzen Ort', 'Niemand muss auf das Schiff mit dem Gemüse warten.']],
+    spar: [6, 12, 18],
+    say: ['Ferskt grænmeti í bæinn!', 'Salat í janúar, algjör lúxus.', 'Kassinn ilmar eins og sumarið.', 'Eitthvað grænt handa öllum!']
+  },
   treibhaus: { leuchten: true, waerme: { einheiten: 6, start: [3, 1, 1] }, lampen: { stunden: 36, stufe: 2 }, licht: [1, 3, 8, 15, 21, 23, 21, 17, 10, 5, 1, 0],
     anbau: { T: [[-75, 0.7], 170], b: [[-25, 0.4], 100, 230], S: [[-30, 0.5], 60, 135, 215, 300], J: [[-60, 0.7], 160], D: [[-15, 0.4], 45, 100, 170, 240, 305], P: [[-40, 0.4], 150], ó: [[-70, 0.8], 130], á: [[-80, 0.8], 190], C: [[-50, 0.5], 140], é: [[-90, 0.7]] }, ausfall: true, rinne: true, arm: true, topf: true },
   trees: ['banane', 'feige', 'zitrone', 'apfel'],
@@ -207,6 +214,10 @@ REGDEF.is = (S) => ({
     ú: 'Wasabi-ið blómstrar, það er sjaldgæft!', ö: 'Fyrsta rósin er sprungin út!', c: 'Graslaukurinn er með fjólubláa kolla.', M: 'Morgunfrúin er vöknuð.'
   },
   goals: [
+    ['kiste1', 'Die grüne Kiste', 'In der dunklen Zeit eine frische Kiste gepackt'],
+    ['kiste30', 'Salat im Januar', '30 frische Kisten in einem Winter'],
+    ['spar1', 'Jede Kilowattstunde', 'Sparsam genug für mehr Lampenstunden'],
+    ['kiste4', 'Grüner Winter', 'Den ganzen Ort in der dunklen Zeit versorgt'],
     ['plan', 'Erste Beete', 'Ein Beet im Glashaus neu belegt'],
     ['folge', 'Ohne Pause', 'Eine Folgekultur nach der Ernte angehängt'],
     ['ernte1', 'Grün unter Glas', 'Das erste Gemüse ist reif'],
@@ -234,7 +245,7 @@ REGDEF.is = (S) => ({
     ['Das Licht kommt', ['plan', 'gh_topf', 'katze', 'gh_brot', 'ernte1']],
     ['Helle Nächte', ['gh_hummel', 'folge', 'rezept1', 'bienen', 'baum']],
     ['Herbststürme', ['tomate', 'korbT', 'gh_rinne', 'vogel5', 'fleiss', 'kg10']],
-    ['Dunkle Zeit', ['gh_arm', 'rezepte', 'obst1', 'vogel12', 'samen', 'jahr2']]
+    ['Dunkle Zeit', ['kiste1', 'kiste30', 'spar1', 'kiste4', 'gh_arm', 'rezepte', 'obst1', 'vogel12', 'samen', 'jahr2']]
   ],
   amb: [{ k: 'rohre', von: 1, bis: 366, p: 1.4 }, { k: 'dampf', von: 1, bis: 366, p: 0.9 }, { k: 'klirren', von: 1, bis: 366, p: 0.12 }, { k: 'moewe', von: 90, bis: 260, p: 0.5 }],
   // Lydische Leiter und leere Quinten wie im alten Zwiegesang (tvísöngur)

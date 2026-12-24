@@ -139,6 +139,22 @@ Zweck der Ernte in Ligurien. Maß: Meter Trockenmauer, die wieder stehen. Grenze
 - **Spielwerte (geschätzt):** ein Teller Vesper je Helfer, wie viele kommen (`mauerLeute`), zwei Tonnen je Steinfuhre, alle drei Tage. Über 3 mm Regen wird verschoben.
 - **Vereinfacht:** 15 m Mauer sind die eigene dritte Terrasse. Das kürzt die Baustelle „Grundstück erweitern“ bis auf die Erde ab.
 
+### Durch den Schneewinter (`28y-vorrat.js`)
+Gilt nur für Tōhoku. Der Winter zählt 121 Tage, vom 1. Dezember bis 31. März; eine lange Schneedecke liegt dort ab Ende November (Dossier, JMA Shinjō).
+
+- **Belegt:** Rettich, Kohl und Möhren lagerten im Schneeland in Stroh unter dem Schnee, knapp über dem Gefrierpunkt (MLIT, Texte zu Tokamachi; Dossier: 0 bis 2 °C). Nishiwaga in Iwate legt ganze Rettiche mit Salz im Holzfass ein.
+- **Geschätzt:** Mengen je Ladung, Dauer und wie viele Wintertage eine Portion reicht (4 bis 9). Gemeint ist die eigene Beilage auf dem Tisch, nicht die ganze Ernährung.
+- **Spielregeln:** Zwei Plätze je Art, jeder Ausbau bringt zwei dazu, höchstens zwei Ausbauten. Eingegrabenes wird nur unter 6 °C richtig süß. Reicht der Vorrat nicht, gibt es Gekauftes.
+- **Chinakohl:** Saat Mitte Juli bis Ende August, Ernte ab Ende Oktober, 1,4 kg je Feld (geschätzt, auf 60 × 45 cm).
+
+### Die grüne Kiste (`28z-kisten.js`)
+Gilt nur für Südisland, vom 1. November bis 28. Februar.
+
+- **Strom:** 200 µmol je m² und s bei 3 µmol je Joule (gute LED-Lampen, Annahme für 2030) sind 0,067 kW je m² Beet. Mit 36 Lampenstunden am Tag sind das rund 6,6 kWh am Tag und 760 kWh in der dunklen Zeit.
+- **Kiste:** je Kultur eine übliche Menge, 1 kg Tomaten, 300 g Salat oder 100 g Kräuter (Spielregel, wie bei den Nachbarn in New York), höchstens 7 Tage alt.
+- **Gemessen:** ein ganzes Haus voll einer Kultur bringt je 100 kWh etwa 20 Kisten Salat oder Spinat, 12 Grünkohl, 11 Radieschen, 10 Petersilie, 2 Tomaten.
+- **Sparmarken:** 6, 12 und 18 Kisten je 100 kWh am Ende des Winters bringen je 8 Lampenstunden am Tag, ab 8 Kisten.
+
 ### Glashaus (`29t-treibhaus.js`)
 Gilt nur für Regionen mit `gelaende.innen` und `treibhaus`, bisher Island.
 

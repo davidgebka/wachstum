@@ -58,9 +58,9 @@ const zielen = () => {
   const arten = ['biene', 'ente', 'ziege', 'schaf', 'seide', 'huhn', 'taube'].filter((k) => A.includes(k)), warten = arten.splice(nutzMax()); arten.forEach(hof);
   if (GIBT.baeume !== false) REG.trees.concat(REG.trees).slice(0, 2).forEach((a) => { const p = plaetze((x, z) => treeSpotAt(x, z, a)); if (p) CMD.plantTree(a, null, null, p.x, p.z); });
   if (GIBT.speicher) CMD.tank2(); if (GIBT.igel) CMD.pile(); CMD.nest(); CMD.feeder(); CMD.structure('hotel'); CMD.bedMove(BEDS[0].id, BEDS[0].x, BEDS[0].z);
-  const saat = (d, y) => { const hab = yearPick(true); if (vorratAn() && y && d >= 204 && d < 216) cells.forEach((c, i) => { if (i % 3) c.plan = []; }); // für den Winter: zwei Drittel der Felder für Rettich und Chinakohl räumen
+  const saat = (d, y) => { const hab = yearPick(true); if (vorratAn() && y && d >= 204 && d < 216 || kistenAn() && d >= 264 && d < 276) cells.forEach((c, i) => { if (i % 3) c.plan = []; }); // für den Winter: zwei Drittel der Felder für Rettich und Chinakohl oder für schnelles Grün räumen
     cells.forEach((c) => { if (!czFree(c, d)) return; const steht = {}; cells.forEach((q) => q.plan.forEach((p) => { if (endOf(p) > d) steht[p.k] = 1; }));
-    const viel = (k) => (vorratAn() && d > 150 && cells.filter((q) => q.plan.some((p) => p.k === k && endOf(p) > d)).length < cells.length / 3 && REG.haltbar.sachen.some((s) => s.mahl && s.k === k && s.von > 260) ? 1 : nbListe().length && cells.filter((q) => q.plan.some((p) => p.k === k)).length < 7 && (nbListe().some((q) => !nbSt(q.id).f && q.mag.includes(k)) || RCP.some((r) => !st.rcp[r[0]] && r[2][k])) ? 1 : 0); // mit Nachbarn: mehr von dem, was sie mögen und was in den Rezepten steht
+    const viel = (k) => (kistenAn() && dunkel(st.year, Math.min(365, d + 50)) != null && YLD[k] < 0.6 && YLD[k] / nbMenge(k) >= 0.8 && CROP[k].m - CROP[k].a <= 50 ? 1 : vorratAn() && d > 150 && cells.filter((q) => q.plan.some((p) => p.k === k && endOf(p) > d)).length < cells.length / 3 && REG.haltbar.sachen.some((s) => s.mahl && s.k === k && s.von > 260) ? 1 : nbListe().length && cells.filter((q) => q.plan.some((p) => p.k === k)).length < 7 && (nbListe().some((q) => !nbSt(q.id).f && q.mag.includes(k)) || RCP.some((r) => !st.rcp[r[0]] && r[2][k])) ? 1 : 0); // mit Nachbarn: mehr von dem, was sie mögen und was in den Rezepten steht
     const K = REG.crops.filter((k) => CROP[k] && d >= WIN[k][0] && d <= WIN[k][1] && !(isPerennial(k) && steht[k])).sort((a, b) => viel(b) - viel(a) || (hab[a] || steht[a] ? 1 : 0) - (hab[b] || steht[b] ? 1 : 0) || (YLD[b] || 0) - (YLD[a] || 0)), k = K.find((x) => newPlanFor(c, x, 'now', d)); if (k) { c.plan = newPlanFor(c, k, 'now', d); c.ch = mainK(c); goal('plan'); } }); planVer++; runSim(); };
   const einmal = (d) => { // was nur einmal nötig ist
     if (will('geiz')) { const c = cells.find((q) => { const p = phaseOf(q, d); return p && p.k === 'T' && q.look && q.look.mask && q.look.mask.some((m) => m > 0); }); if (c) CMD.cut(c.k); }
@@ -90,8 +90,8 @@ const zielen = () => {
       if (nutzVon('ente') && !da('nt_schneck') && d > 100 && !entenBeet(d)) { const b = BEDS.find((q) => !entenWarum(q, d)); if (b) entenFuehr(b); }
       if (d % 6) continue; REG.birds.forEach((b) => { if (b.p[Math.min(11, Math.floor(mFrac(d)))] >= 0.1) sawBird(b.k, ''); }); // hier zählt nur, ob die Arten zusammen reichen
       BEDS.concat(GARD.trees).forEach((b) => { if (ripeOf(b, d).length) czPickShow(b); });
-      if (REG.haltbar && !vorratAn()) REG.haltbar.sachen.forEach((s) => CMD.trocknen(s.id)); einmal(d); if (d % 12 === 0) { if (y || d > 170) saat(d, y); openTasks(d).filter((t) => t.act).slice(0, 2).forEach((t) => CMD.task(t.key, t.line || t.t || '', BEDS[t.b] ? BEDS[t.b].id : undefined, t.act, t.tr)); }
-      checkDaily(d);
+      if (REG.haltbar && !vorratAn()) REG.haltbar.sachen.forEach((s) => CMD.trocknen(s.id)); einmal(d); if (d % 12 === 0) { if (y || d > 170) saat(d, y); openTasks(d).filter((t) => t.act && !['thl', 'thw'].includes(t.act)).slice(0, 2).forEach((t) => CMD.task(t.key, t.line || t.t || '', BEDS[t.b] ? BEDS[t.b].id : undefined, t.act, t.tr)); }
+      if (kistenAn()) thRegeln(d); checkDaily(d);
     }
     newYear(true);
   }

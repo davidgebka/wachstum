@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 24. Dezember 2026, `v0.75`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 24. Dezember 2026, `v0.77`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -24,7 +24,7 @@
 | **S2b** | Zuschauen, Fenster, Meldungen, Ansichten in Worten, Bestand, Haus-Knopf, Erfolgszeichen | ✅ 24.12. (`v0.70`) |
 | **S2c** | Aussehen: durchscheinend, ohne Rand und Schatten, Papierkanten | ✅ 24.12. (`v0.71`) |
 | **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | ✅ 24.12. (`v0.72`) |
-| **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; zuerst nur in New York | ✅ New York (`v0.73`), Süddeutschland (`v0.74`), Ligurien (`v0.75`); es folgen Tōhoku, Südisland |
+| **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; in allen fünf Gärten | ✅ New York (`v0.73`), Süddeutschland (`v0.74`), Ligurien (`v0.75`), Tōhoku (`v0.76`), Südisland (`v0.77`) |
 | **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach S4, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
@@ -129,8 +129,8 @@ Grundlage sind 46 Punkte aus dem Spieltest am Handy (`v0.66`/`v0.67`, 24.12.) un
 **S4 in den anderen Gärten (Wahl David, 24.12.):**
 - **Süddeutschland ✅ (`v0.74`), Sorten weitergeben:** 17 belegte alte Sorten; Samenträger kosten Ernte, Tütchen gehen an zwölf Gärten im Ort, die eigene Sorten zurückgeben. Maß: Gärten im Ort. Grenze: Platz und Mischung.
 - **Ligurien ✅ (`v0.75`), Die Terrassen retten:** Trockenmauern mit Helfern wieder aufbauen, die Ernte wird ihr Vesper. Maß: Meter Mauer. Grenze: Steine und Helfer.
-- **Tōhoku, Durch den Schneewinter:** trocknen, einlegen, im Schnee lagern. Maß: Wintertage mit eigenem Essen. Grenze: Platz und trockene Tage.
-- **Südisland, Frisches in der dunklen Zeit:** Maß: frische Kisten je Kilowattstunde. Grenze: Strom und heißes Wasser.
+- **Tōhoku ✅ (`v0.76`), Durch den Schneewinter:** trocknen, einlegen, im Schnee lagern. Maß: Wintertage mit eigenem Essen (von 121). Grenze: Platz unter dem Vordach, Fässer und Schneelager, jeweils zweimal ausbaubar. Chinakohl als neue Kultur.
+- **Südisland ✅ (`v0.77`), Die grüne Kiste:** von November bis Februar frische Kisten für den Ort. Maß: Kisten je 100 kWh. Grenze: Lampenstunden; wer sparsam ist, bekommt mehr.
 
 **Entschieden (E35):** kein Geld, kein Verlust bei Mangel, andere Gärten stehen still (16).
 

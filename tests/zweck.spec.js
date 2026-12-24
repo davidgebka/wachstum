@@ -58,3 +58,24 @@ test('Vesperkorb: kochen reicht doppelt so weit wie Rohes, und in anderen Gärte
   const r = J("(() => { st.tut = null; st.day = 230; cells[0].plan = [mkPhase('T', 120)]; cells[1].plan = [mkPhase('Y', 120)]; cells[2].plan = [mkPhase('b', 120)]; planVer++; runSim(); BEDS.forEach((b) => czPickShow(b)); st.rcp.zucchine = 1; const a = vorratVon('Y'), n = CMD.kochen('zucchine'); return JSON.stringify([a >= 1, n, rcpTeller('zucchine'), +(a - vorratVon('Y')).toFixed(2), tafelN(mauerV().L)]); })()");
   expect(r).toEqual([true, 8, 8, 1, 8]);
 });
+test('Schneewinter: jeden Wintertag eine Portion, Platz begrenzt und lässt sich ausbauen, ein leerer Vorrat kostet nichts', async () => {
+  const p = rechner({ region: 'jp' }), J = (x) => p.jetzt((s) => JSON.parse(window.__E('JSON.stringify(' + s + ') || "null"')), x), E = (x) => p.jetzt((s) => { window.__E(s); }, x);
+  E("st.tut = null; st.day = 330; st.glas = { hoshigaki: 1, takuan: 1 }"); expect(J('vorratTage()')).toBe(15);
+  E('vorratTag(330)'); expect(J('vorratV().n')).toBe(0); // vor dem ersten Wintertag bleibt alles im Vorrat
+  E('for (let d = 335; d <= 352; d++) vorratTag(d)'); expect(J('[vorratV().n, vorratV().b, vorratTage(), Object.keys(st.glas).length]')).toEqual([15, 15, 0, 0]);
+  E("st.year++; st.glas = { takuan: 1 }; vorratTag(3)"); expect(J('vorratV().n')).toBe(16); // derselbe Winter geht im neuen Jahr weiter
+  E('vorratTag(340)'); expect(J('[vorratV().n, vorratV().b]')).toEqual([1, 16]);
+  E("st.day = 340; st.darre = [0, 1].map(() => ({ id: 'takuan', p: 0, y: st.year, d: 340, s: 0 }))"); expect(J("[haltVoll(haltDef('takuan')), haltVoll(haltDef('hoshigaki')), CMD.platz('gaer'), GARD.build.k]")).toEqual([true, false, true, 'platz']);
+  E('buildFinish()'); expect(J("[haltVoll(haltDef('takuan')), haltMax('gaer')]")).toEqual([false, 4]);
+  E("GARD.vorrat = { w: 'x', n: 999, o: 'nix', p: { gaer: 9, quatsch: 1 } }; sanGard()"); expect(J('GARD.vorrat')).toEqual({ w: 0, n: 121, b: 121, o: '', r: 0, p: { gaer: 2 } });
+  expect(rechner({ region: 'sued' }).jetzt(() => window.__E('haltMax("glas")'))).toBe(2); // in anderen Gärten bleibt alles, wie es war
+});
+test('Grüne Kiste: nur Frisches aus der dunklen Zeit, der Strom zählt mit, Sparen bringt Lampenstunden', async () => {
+  const p = rechner({ region: 'is' }), J = (x) => p.jetzt((s) => JSON.parse(window.__E('JSON.stringify(' + s + ') || "null"')), x), E = (x) => p.jetzt((s) => { window.__E(s); }, x);
+  E("st.tut = null; const korb = (d, k, kg) => st.pick.push({ k, kg, d, y: st.year, b: BEDS[0].id }); window.__korb = korb; st.day = 200; korb(200, 'T', 3)"); expect(J('CMD.kisten()')).toBe(0); // im Sommer nicht
+  E("st.day = 320; window.__korb(300, 'T', 3); window.__korb(310, 'S', 3); window.__korb(318, 'S', 0.6); window.__korb(319, 'T', 0.5)"); expect(J('[kistenFrei(320), CMD.kisten(), CMD.kisten(), kistenV().n]')).toEqual([2, 2, 0, 2]); // zu Altes zählt nicht, nichts zählt doppelt
+  E("window.__korb(320, 'b', 0.05)"); expect(J('kistenFrei(320)')).toBe(1); // Reste und Kräuter füllen zusammen auf
+  E('kistenTag(320)'); const e = J('kistenV().e'); expect(e).toBeGreaterThan(3); expect(e).toBeLessThan(9);
+  const h = J('thStunden()'); E("st.year++; Object.assign(GARD.kisten, { n: 60, e: 400 }); st.day = 59; kistenTag(59)"); expect(J('[kistenV().z, thStunden() - ' + h + ', st.goals.spar1 != null]')).toEqual([2, 16, true]);
+  E("GARD.kisten = { n: 'x', z: 99, h: [1] }; sanGard()"); expect(J('[GARD.kisten.n, GARD.kisten.z, GARD.kisten.h]')).toEqual([0, 3, null]);
+});

@@ -125,7 +125,7 @@ const sanData = () => {
   if (st.mode !== 'cozy') st.watch = st.hilf = false; st.hilf = !!st.hilf && !st.watch;
   st.tut = sanTut(st.tut);
   // selbst Geerntetes im Cozy-Modus: nur Darstellung und Ziele, keine Wirkung auf die Rechnung
-  st.pick = (Array.isArray(st.pick) ? st.pick : []).filter((p) => p && (CROP[p.k] || Object.values(OBST).some((o) => o.k === p.k)) && typeof p.b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(p.b)).slice(-600).map((p) => ({ y: Math.round(fin(p.y, 2000, 2200, Y0)), d: Math.round(fin(p.d, 1, 366, 1)), b: p.b, k: p.k, kg: fin(p.kg, 0, 200, 0), nb: p.nb ? 1 : undefined }));
+  st.pick = (Array.isArray(st.pick) ? st.pick : []).filter((p) => p && (CROP[p.k] || Object.values(OBST).some((o) => o.k === p.k)) && typeof p.b === 'string' && /^[A-Za-z0-9]{1,5}$/.test(p.b)).slice(-600).map((p) => ({ y: Math.round(fin(p.y, 2000, 2200, Y0)), d: Math.round(fin(p.d, 1, 366, 1)), b: p.b, k: p.k, kg: fin(p.kg, 0, 200, 0), nb: p.nb ? 1 : undefined, x: +p.x > 0 ? fin(p.x, 0, 200, 0) : undefined }));
   // Einstieg und Sammeln im Cozy-Modus: nur Darstellung
   sanFigs(st); // Freundschaftsbuch (28h-figuren.js)
   sanNb(st); // Nachbarn (28t-nachbarn.js)

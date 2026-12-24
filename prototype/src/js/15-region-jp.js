@@ -253,7 +253,7 @@ REGDEF.jp = (S) => ({
   },
   // Tōhoku-Küche (10 Rezepte, inkl. d Daikon, y Edamame, i Shiso, n Negi, g Komatsuna)
   // Haltbar machen (28f-haltbar.js): Trocknen an Schnüren unter dem Verandadach (docs/regionen/tohoku.txt). Mengen und Tage geschätzt.
-  haltbar: { ort: 'dach', n: 'Auf der Veranda trocknen', t: 'An Schnüren unter dem Vordach. Der Regen kommt nicht heran, feuchte Luft bremst.', sachen: [
+  haltbar: { ort: 'dach', n: 'Vorrat für den Winter', t: 'Trocknen an Schnüren unter dem Vordach, einlegen im Fass, eingraben im Schnee. Feuchte Luft bremst das Trocknen.', sachen: [
     { id: 'umeboshi', n: 'Umeboshi (梅干し)', t: 'Gesalzene Ume, ein paar Tage an der Luft.', k: 'Um', kg: 0.8, tage: 5, von: 165, bis: 240, c: 'altrosa', form: 'kugel', mahl: 4, say: '梅干し、すっぱいぞ！' },
     { id: 'yukari', n: 'Shiso-Blätter (ゆかり)', t: 'Rote Blätter für Yukari-Streuwürze.', k: 'i', kg: 0.08, tage: 5, von: 170, bis: 280, c: 'indigo', form: 'bund', say: 'しそのいい香り。' },
     { id: 'hoshigaki', n: 'Hoshigaki (干し柿)', t: 'Geschälte Kaki, bis der Zucker weiß ausblüht. Braucht kühle Luft.', k: 'Ka', kg: 1.5, tage: 28, von: 285, bis: 350, kalt: 1, c: 'terrakotta', form: 'kugel', mahl: 7, say: '柿の皮をむいて、軒先へ。' },
@@ -304,7 +304,7 @@ REGDEF.jp = (S) => ({
   },
   // Regionale Ziele (behält HATGOAL-IDs korbT, folge, fleiss)
   goals: [
-    ['winter1', 'Erstes Glas', 'Ein Wintertag mit Essen vom eigenen Vorrat'],
+    ['winter1', 'Selbst eingelegt', 'Ein Wintertag mit Essen vom eigenen Vorrat'],
     ['winter60', 'Gut durch den Januar', '60 Wintertage mit eigenem Essen in einem Winter'],
     ['winter4', 'Bis zur Schneeschmelze', 'Den ganzen Winter vom eigenen Vorrat gegessen'],
     ['plan', 'Erste Beete', 'Ein Beet in Tōhoku neu belegt'],

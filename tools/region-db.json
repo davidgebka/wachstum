@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.74",
-    "generatedAt": "2026-12-24T22:22:11.805Z",
+    "version": "0.77",
+    "generatedAt": "2026-12-24T22:52:37.749Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -15,7 +15,7 @@
     "sued": {
       "n": "Süddeutschland",
       "gardenName": "Mein Stückle",
-      "loc0": "buchbach",
+      "loc0": "biberach",
       "trees": [
         "apfel",
         "birne",
@@ -153,6 +153,10 @@
           1
         ],
         "banane": "Erfriert im Winter",
+        "ü": [
+          195,
+          218
+        ],
         "ò": [
           110,
           205
@@ -1247,7 +1251,7 @@
       },
       "sorten": {
         "n": "Alte Sorten",
-        "t": "Viele alte Gemüsesorten gibt es nur noch, weil Leute sie im Garten weiterziehen. Lass die schönsten Pflanzen für Samen stehen und gib Tütchen im Dorf weiter.",
+        "t": "Viele alte Gemüsesorten gibt es nur noch, weil Leute sie im Garten weiterziehen. Lass die schönsten Pflanzen für Samen stehen und gib Tütchen im Ort weiter.",
         "start": [
           "hocker",
           "hecker"
@@ -1260,23 +1264,23 @@
           ],
           [
             6,
-            "das halbe Dorf",
+            "das halbe Städtle",
             "Beim Bäcker redet man über Bohnen."
           ],
           [
             9,
-            "fast das ganze Dorf",
+            "fast das ganze Städtle",
             "Kaum ein Zaun ohne deine Sorten."
           ],
           [
             12,
-            "das ganze Dorf",
+            "das ganze Städtle",
             "Jetzt geht so schnell keine mehr verloren."
           ]
         ],
         "say": [
           "Die schönste bleibt stehen, die gibt Samen.",
-          "Ein Tütle für dich, ein Tütle fürs Dorf.",
+          "Ein Tütle für dich, ein Tütle fürs Städtle.",
           "So hat das die Oma auch gemacht.",
           "Was in vielen Gärten wächst, geht nicht verloren.",
           "Erst trocknen lassen, dann ins Tütle."
@@ -1561,7 +1565,7 @@
           },
           {
             "id": "wein",
-            "n": "Weinberghäusle",
+            "n": "Gartenhäusle am Berg",
             "mag": [
               "K",
               "S",
@@ -2378,6 +2382,10 @@
         "p": "Wird für das Glashaus zu groß",
         "u": "Wird höher als das Glashaus",
         "l": "Wird für das Glashaus zu hoch",
+        "ü": [
+          1,
+          300
+        ],
         "ò": [
           1,
           300
@@ -4772,6 +4780,46 @@
       "wip": false,
       "ownLook": true,
       "startTag": 3,
+      "kisten": {
+        "n": "Die grüne Kiste",
+        "ort": "den Ort",
+        "t": "Im Winter kommt die Sonne kaum über die Berge. Was jetzt unter den Lampen reift, geht frisch in Kisten in den Ort.",
+        "von": 305,
+        "bis": 59,
+        "stufen": [
+          [
+            10,
+            "das Café im Schwimmbad",
+            "Zur Suppe gibt es frische Kräuter."
+          ],
+          [
+            30,
+            "die Schule",
+            "In der Mensa steht Salat aus der Nachbarschaft."
+          ],
+          [
+            60,
+            "das Altenheim",
+            "Jeden Tag etwas Grünes auf dem Teller, mitten im Januar."
+          ],
+          [
+            100,
+            "den ganzen Ort",
+            "Niemand muss auf das Schiff mit dem Gemüse warten."
+          ]
+        ],
+        "spar": [
+          6,
+          12,
+          18
+        ],
+        "say": [
+          "Ferskt grænmeti í bæinn!",
+          "Salat í janúar, algjör lúxus.",
+          "Kassinn ilmar eins og sumarið.",
+          "Eitthvað grænt handa öllum!"
+        ]
+      },
       "treibhaus": {
         "leuchten": true,
         "waerme": {
@@ -5098,6 +5146,26 @@
       },
       "goals": [
         [
+          "kiste1",
+          "Die grüne Kiste",
+          "In der dunklen Zeit eine frische Kiste gepackt"
+        ],
+        [
+          "kiste30",
+          "Salat im Januar",
+          "30 frische Kisten in einem Winter"
+        ],
+        [
+          "spar1",
+          "Jede Kilowattstunde",
+          "Sparsam genug für mehr Lampenstunden"
+        ],
+        [
+          "kiste4",
+          "Grüner Winter",
+          "Den ganzen Ort in der dunklen Zeit versorgt"
+        ],
+        [
           "plan",
           "Erste Beete",
           "Ein Beet im Glashaus neu belegt"
@@ -5243,6 +5311,10 @@
         [
           "Dunkle Zeit",
           [
+            "kiste1",
+            "kiste30",
+            "spar1",
+            "kiste4",
             "gh_arm",
             "rezepte",
             "obst1",
@@ -5295,6 +5367,7 @@
       },
       "listSep": " og ",
       "cropNames": {
+        "ü": "kínakál",
         "ò": "blaðkál",
         "è": "okra",
         "ì": "sætar kartöflur",
@@ -5587,6 +5660,7 @@
         "i",
         "n",
         "g",
+        "ü",
         "U",
         "Y",
         "W",
@@ -5908,6 +5982,10 @@
         "d": [
           215,
           260
+        ],
+        "ü": [
+          195,
+          235
         ],
         "y": [
           130,
@@ -7576,8 +7654,8 @@
       },
       "haltbar": {
         "ort": "dach",
-        "n": "Auf der Veranda trocknen",
-        "t": "An Schnüren unter dem Vordach. Der Regen kommt nicht heran, feuchte Luft bremst.",
+        "n": "Vorrat für den Winter",
+        "t": "Trocknen an Schnüren unter dem Vordach, einlegen im Fass, eingraben im Schnee. Feuchte Luft bremst das Trocknen.",
         "sachen": [
           {
             "id": "umeboshi",
@@ -7590,6 +7668,7 @@
             "bis": 240,
             "c": "altrosa",
             "form": "kugel",
+            "mahl": 4,
             "say": "梅干し、すっぱいぞ！"
           },
           {
@@ -7617,6 +7696,7 @@
             "kalt": 1,
             "c": "terrakotta",
             "form": "kugel",
+            "mahl": 7,
             "say": "柿の皮をむいて、軒先へ。"
           },
           {
@@ -7631,7 +7711,83 @@
             "kalt": 1,
             "c": "papier",
             "form": "streifen",
+            "mahl": 6,
             "say": "大根は細く切って、風にまかせる。"
+          },
+          {
+            "id": "takuan",
+            "n": "Takuan (たくあん)",
+            "t": "Ganze Rettiche mit Salz und Reiskleie im Fass.",
+            "k": "d",
+            "kg": 1.2,
+            "tage": 20,
+            "von": 280,
+            "bis": 365,
+            "art": "gaer",
+            "c": "ocker",
+            "form": "streifen",
+            "mahl": 8,
+            "say": "大根をぎゅうぎゅう詰めて、重しをのせる。"
+          },
+          {
+            "id": "hakusai",
+            "n": "Hakusai-zuke (白菜漬け)",
+            "t": "Chinakohl in Schichten mit Salz und etwas Chili.",
+            "k": "ü",
+            "kg": 1,
+            "tage": 10,
+            "von": 270,
+            "bis": 365,
+            "art": "gaer",
+            "c": "papier",
+            "form": "streifen",
+            "mahl": 9,
+            "say": "白菜を塩でもんで、樽へ。"
+          },
+          {
+            "id": "kyuri",
+            "n": "Gurken im Salz (きゅうりの塩漬け)",
+            "t": "Sommergurken mit viel Salz, im Winter gewässert.",
+            "k": "U",
+            "kg": 0.8,
+            "tage": 12,
+            "von": 180,
+            "bis": 280,
+            "art": "gaer",
+            "c": "oliv",
+            "form": "streifen",
+            "mahl": 4,
+            "say": "きゅうりを塩に漬けておこう。"
+          },
+          {
+            "id": "yukidaikon",
+            "n": "Rettich unterm Schnee (雪下大根)",
+            "t": "In Stroh gewickelt und eingegraben. In der Kälte wird er süß.",
+            "k": "d",
+            "kg": 1,
+            "tage": 14,
+            "von": 325,
+            "bis": 365,
+            "art": "schnee",
+            "c": "papier",
+            "form": "streifen",
+            "mahl": 8,
+            "say": "雪の下は、天然の冷蔵庫だ。"
+          },
+          {
+            "id": "yukihakusai",
+            "n": "Chinakohl unterm Schnee (雪下白菜)",
+            "t": "Ganze Köpfe unter Stroh und Schnee.",
+            "k": "ü",
+            "kg": 1,
+            "tage": 14,
+            "von": 325,
+            "bis": 365,
+            "art": "schnee",
+            "c": "maigruen",
+            "form": "kugel",
+            "mahl": 9,
+            "say": "白菜も雪の下で甘くなる。"
           }
         ]
       },
@@ -8186,6 +8342,54 @@
           "ost": 4.2
         }
       },
+      "vorrat": {
+        "n": "Durch den Schneewinter",
+        "t": "Vier Monate liegt Schnee, im Beet wächst nichts. Was du trocknest, einlegst und im Schnee lagerst, isst das Haus den Winter über.",
+        "von": 335,
+        "bis": 90,
+        "stufen": [
+          [
+            21,
+            "bis zur Wintersonnenwende",
+            "Zu Tōji steht Eigenes auf dem Tisch."
+          ],
+          [
+            65,
+            "bis Setsubun",
+            "Die Bohnen fliegen, die Fässer sind noch nicht leer."
+          ],
+          [
+            93,
+            "bis zum Puppenfest",
+            "Hinamatsuri mit eigenem Rettich."
+          ],
+          [
+            121,
+            "bis zur Schneeschmelze",
+            "Vom ersten bis zum letzten Schnee aus dem eigenen Garten."
+          ]
+        ],
+        "platz": {
+          "trocken": [
+            "Zweite Stangenreihe",
+            "Zwei Schnüre mehr unter dem Vordach."
+          ],
+          "gaer": [
+            "Größere Fässer",
+            "Zwei Fässer mehr an der Wand."
+          ],
+          "schnee": [
+            "Größeres Schneelager",
+            "Zwei Hügel mehr neben der Hütte."
+          ]
+        },
+        "say": [
+          "冬ごもりの支度だ。",
+          "これで冬もこわくない。",
+          "軒先がにぎやかになったな。",
+          "漬物は冬のごちそう。"
+        ]
+      },
       "recipes": [
         [
           "imoni",
@@ -8194,6 +8398,14 @@
             "P": 0.45,
             "n": 0.25,
             "C": 0.2
+          }
+        ],
+        [
+          "hakusai_nabe",
+          "Chinakohl-Eintopf (白菜鍋)",
+          {
+            "ü": 0.8,
+            "n": 0.2
           }
         ],
         [
@@ -8323,11 +8535,27 @@
         "i": "紫蘇のいい香り！",
         "n": "長ねぎがぐんぐん伸びてる。",
         "g": "小松菜が食べごろだね。",
+        "ü": "白菜がしっかり巻いてきた。",
         "T": "トマトの花が咲いたよ。",
         "Q": "かぼちゃの黄色い花！",
         "R": "いちごの白い花だ。"
       },
       "goals": [
+        [
+          "winter1",
+          "Selbst eingelegt",
+          "Ein Wintertag mit Essen vom eigenen Vorrat"
+        ],
+        [
+          "winter60",
+          "Gut durch den Januar",
+          "60 Wintertage mit eigenem Essen in einem Winter"
+        ],
+        [
+          "winter4",
+          "Bis zur Schneeschmelze",
+          "Den ganzen Winter vom eigenen Vorrat gegessen"
+        ],
         [
           "plan",
           "Erste Beete",
@@ -8463,6 +8691,9 @@
         [
           "Winter",
           [
+            "winter1",
+            "winter60",
+            "winter4",
             "tonne2",
             "vogel5",
             "vogel12",
@@ -8509,6 +8740,7 @@
       },
       "listSep": "と",
       "cropNames": {
+        "ü": "白菜",
         "ò": "コラード",
         "è": "オクラ",
         "ì": "さつまいも",
@@ -8860,6 +9092,10 @@
           1
         ],
         "banane": "Trägt hier nur unter Glas",
+        "ü": [
+          215,
+          250
+        ],
         "ò": [
           200,
           270
@@ -11452,7 +11688,64 @@
         "r": "Il rosmarino è pieno di api!",
         "o": "L'origano profuma tutta la fascia."
       },
+      "mauern": {
+        "n": "Die Mauern am Hang",
+        "t": "Über deinem Garten liegen vier alte Terrassen. Ihre Leute sind weggezogen, die Mauern sind eingefallen. Samstags kommen Nachbarn und bauen mit, wenn es eine gute Vesper gibt.",
+        "stufen": [
+          [
+            15,
+            "deine dritte Terrasse",
+            "Die Mauer über dem Garten hält wieder. Jetzt fehlt dort nur noch Erde."
+          ],
+          [
+            50,
+            "die Oliventerrasse",
+            "Die alten Oliven tragen wieder. Mit eigenem Öl kommen zwei Helfer mehr."
+          ],
+          [
+            100,
+            "die Weinterrasse",
+            "Zur Vesper gibt es jetzt eigenen Wein, und wieder kommen zwei mehr."
+          ],
+          [
+            160,
+            "die Zitronenterrasse",
+            "Der ganze Hang ist gerettet, Mauer für Mauer."
+          ]
+        ],
+        "say": [
+          "Sasso su sasso, senza cemento.",
+          "Questa pietra va giusto qui.",
+          "Il muro respira, l’acqua passa.",
+          "Piano piano, il muro torna su."
+        ],
+        "richten": [
+          "La merenda è pronta!",
+          "Chi lavora, mangia bene.",
+          "Sabato siamo in tanti!"
+        ]
+      },
       "goals": [
+        [
+          "mauer1",
+          "Stein auf Stein",
+          "Mit Helfern den ersten Meter Mauer gebaut"
+        ],
+        [
+          "terr1",
+          "Gerettete Terrasse",
+          "15 m Trockenmauer stehen wieder"
+        ],
+        [
+          "helfer8",
+          "Alle packen an",
+          "Acht Helfer an einem Samstag"
+        ],
+        [
+          "terr4",
+          "Der ganze Hang",
+          "160 m Trockenmauer stehen wieder"
+        ],
         [
           "plan",
           "Erste Terrassenpläne",
@@ -11560,6 +11853,7 @@
           [
             "plan",
             "ernte1",
+            "mauer1",
             "katze",
             "baum",
             "bienen"
@@ -11568,6 +11862,7 @@
         [
           "Sommer",
           [
+            "terr1",
             "korbT",
             "tomate",
             "tonne",
@@ -11582,7 +11877,8 @@
             "igel0",
             "rezepte",
             "obst1",
-            "kg10"
+            "kg10",
+            "helfer8"
           ]
         ],
         [
@@ -11592,7 +11888,8 @@
             "vogel5",
             "vogel12",
             "samen",
-            "jahr2"
+            "jahr2",
+            "terr4"
           ]
         ]
       ],
@@ -11638,6 +11935,7 @@
       },
       "listSep": " e ",
       "cropNames": {
+        "ü": "cavolo cinese",
         "ò": "cavolo collard",
         "è": "gombo",
         "ì": "patate dolci",
@@ -11991,6 +12289,10 @@
         "r": "Friert in kalten Wintern ab",
         "a": "Friert in kalten Wintern ab",
         "p": "Verträgt Winternässe und Dauerfrost nicht",
+        "ü": [
+          200,
+          228
+        ],
         "d": [
           210,
           240
@@ -15611,6 +15913,7 @@
         "T": "tomatoes",
         "I": "peppers",
         "é": "hot peppers",
+        "ü": "napa cabbage",
         "ò": "collards",
         "è": "okra",
         "ì": "sweet potatoes",
@@ -19592,6 +19895,48 @@
         },
         "regions": [
           "is"
+        ]
+      },
+      "ü": {
+        "k": "ü",
+        "name": "Chinakohl",
+        "family": "Kohl",
+        "yieldKg": 1.4,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Chinakohl",
+            "a": 215,
+            "m": 300,
+            "e": 345,
+            "s0": 0.5,
+            "s1": 1.5,
+            "root": [
+              10,
+              45
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "schießt im Frühjahr leicht, darum im Hochsommer säen",
+            "plausibel"
+          ],
+          [
+            "Kohlhernie: 4 Jahre Pause für Kohl",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@LaubL",
+          "paper": "#6aa443"
+        },
+        "regions": [
+          "jp"
         ]
       },
       "ò": {
@@ -27139,7 +27484,7 @@
           "id": "goals",
           "label": "goals + chapters",
           "status": "ok",
-          "detail": "22 Ziele, 4 Kapitel"
+          "detail": "26 Ziele, 4 Kapitel"
         },
         {
           "id": "say",
@@ -27183,7 +27528,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "32 Kulturen"
+          "detail": "33 Kulturen"
         },
         {
           "id": "birds",
@@ -27261,13 +27606,13 @@
           "id": "recipes",
           "label": "recipes (≥6)",
           "status": "ok",
-          "detail": "17 Rezepte"
+          "detail": "18 Rezepte"
         },
         {
           "id": "goals",
           "label": "goals + chapters",
           "status": "ok",
-          "detail": "20 Ziele, 4 Kapitel"
+          "detail": "23 Ziele, 4 Kapitel"
         },
         {
           "id": "say",
@@ -27395,7 +27740,7 @@
           "id": "goals",
           "label": "goals + chapters",
           "status": "ok",
-          "detail": "20 Ziele, 4 Kapitel"
+          "detail": "24 Ziele, 4 Kapitel"
         },
         {
           "id": "say",
