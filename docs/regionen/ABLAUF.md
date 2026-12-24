@@ -1,6 +1,6 @@
 # Ablauf: eine neue Region in einem Zug
 
-Für den Agenten, der eine Region baut. Auftrag von David in einem Satz: **„Baue die Region X nach `docs/regionen/ABLAUF.md`.“** Danach gibt es genau eine Fragerunde, dann arbeitet der Agent allein bis zur fertigen, geprüften Region.
+Für den Agenten, der eine Region baut. Auftrag von David in einem Satz: **„Baue die Region X nach `docs/regionen/ABLAUF.md`.“** Danach gibt es genau eine Fragerunde und ein erstes Bild zum Abnicken, dann arbeitet der Agent allein bis zur fertigen, geprüften Region.
 
 Was gilt, steht im [Regelwerk](REGELWERK.md) (Grenze global/regional, Regeln, Felder). Hier steht, in welcher Reihenfolge man arbeitet und wann etwas gut genug ist.
 
@@ -10,7 +10,8 @@ Was gilt, steht im [Regelwerk](REGELWERK.md) (Grenze global/regional, Regeln, Fe
 
 Fertig ist eine Region erst, wenn sie neben Ligurien und Japan nicht abfällt:
 
-- **Tiefe:** `node tools/region-stand.js <k>` vergleicht Zahl für Zahl mit den ausgearbeiteten Regionen. Wo sie bewusst darunter bleibt, steht der Grund im Steckbrief.
+- **Tiefe:** `node tools/region-stand.js <k>` vergleicht Zahl für Zahl mit den ausgearbeiteten Regionen. Wo sie bewusst darunter bleibt, steht der Grund im Steckbrief. Das ist die Untergrenze, kein Beweis für Qualität: Island hatte dort „0 offen“ und sah trotzdem unfertig aus.
+- **Bild:** Es entscheidet der Vergleich der Bilderbögen mit allen fertigen Regionen: ruhig genug, keine leeren Flächen, Flächen statt Drahtgestell, lebendiger Boden, schöner Abend?
 - **Eigenes Spielgefühl:** mindestens eine Mechanik, die man nur hier so erlebt (Ligurien: zwei Ebenen und knappes Wasser; Japan: Schneewinter, Bach und Veranda). Neue Farben und Wörter allein sind keine Region.
 - **Sofort erkennbar:** Ein Bild ohne Beschriftung genügt, um sie von den anderen zu unterscheiden.
 - **Nichts Geliehenes:** Nirgends taucht ein Süd-Bild, ein Süd-Wort oder ein deutscher Satz der Figur auf.
@@ -22,10 +23,11 @@ Fertig ist eine Region erst, wenn sie neben Ligurien und Japan nicht abfällt:
 | 0 Lesen | Überblick | Regelwerk, Stil-Dokumente, Dossier und die beiden Pakete `lig` und `jp` ganz gelesen |
 | 1 Nachforschen | Lücken im Dossier geschlossen oder als „geschätzt“ markiert | kein Pflichtfeld ohne Quelle, begründete Schätzung oder Frage |
 | 2 Steckbrief und Fragen | eine Seite Entwurf, eine Fragerunde an David | Antworten da, Entscheidungen eingetragen |
+| 2b Erstes Bild | Gelände, Haus und Beete grob im Spiel, ein Bild an David | Bild bestätigt oder einmal nachgebessert |
 | 3 Mechanik | die Besonderheit der Region als allgemeine Funktion | Süd-Vergleichsstand gleich, andere Regionen unverändert |
 | 4 Kataloge | neue Pflanzen, Bäume, Tiere, Bauten, Klänge, Kleidung | `check-regions.js` grün |
 | 5 Paket | `15-region-<k>.js`, erst `wip: true` | `region-stand.js` ohne „FEHLT“ |
-| 6 Selbstabnahme | Bilder, Durchspielen, Sprachprüfung, Mängel behoben | zwei Durchgänge, der zweite ohne neuen Mangel |
+| 6 Selbstabnahme | Bilder, Durchspielen, Sprachprüfung, Mängel behoben | Protokoll im Steckbrief, letzter Durchgang ohne neuen Mangel |
 | 7 Veröffentlichen | `wip: false`, Weltkarte, Neuigkeiten, Doku | volle Testreihe und alte Spielstände grün |
 
 Nach jeder Phase ein Commit auf dem Arbeitszweig und eine Zeile „Stand“ im Steckbrief. So kann ein anderer Agent weitermachen, wenn der erste ausfällt.
@@ -39,7 +41,7 @@ Nach jeder Phase ein Commit auf dem Arbeitszweig und eine Zeile „Stand“ im S
 - Jede Quelle kommt ins Dossier, Schätzungen heißen „geschätzt“ und stehen später in `docs/modell.md`.
 
 ## Phase 2: Steckbrief und Fragerunde
-Der **Steckbrief** steht als erster Abschnitt im Dossier. Er enthält: Idee in zwei Sätzen · Ort, Zeit, Standorte · Grundriss des Startgartens mit Maßen · was es hier **nicht** gibt und was an seine Stelle tritt · die eigene Mechanik mit Regeln und Folgen · Pflanzen, Bäume, Tiere (neu/vorhanden) · Pause, Klang, Farben · Entscheidungen · Stand.
+Der **Steckbrief** steht als erster Abschnitt im Dossier. Er enthält: Idee in zwei Sätzen · Ort, Zeit, Standorte · Grundriss des Startgartens mit Maßen · was es hier **nicht** gibt und was an seine Stelle tritt · die eigene Mechanik mit Regeln und Folgen · zu jedem Bauteil ein Satz, was man damit tut (fehlt er, fällt das Teil weg) · was von den üblichen Aufgaben und Texten hier **nicht** gilt · Pflanzen, Bäume, Tiere (neu/vorhanden) · Pause, Klang, Farben · Entscheidungen · Stand.
 
 **Eine Fragerunde, ganz am Anfang, so viele Fragen wie nützlich.** David beantwortet lieber zwanzig gute Fragen vorher als eine mitten im Bau. Damit später keine offen bleibt, den Entwurf vorher einmal ganz durchdenken: jedes Feld des Schemas, jeden Katalog und jeden Punkt der Selbstabnahme.
 
@@ -50,7 +52,7 @@ Der **Steckbrief** steht als erster Abschnitt im Dossier. Er enthält: Idee in z
 
 | Thema | Woran zu denken ist |
 |---|---|
-| **Stimmung** | Vorbild (Film, Buch, Ort, eigene Erinnerung), Gefühl beim ersten Blick, was auf keinen Fall vorkommen soll |
+| **Stimmung** | Bilder, die David gefallen (ausdrücklich danach fragen), Vorbild (Film, Buch, Ort, eigene Erinnerung), Gefühl beim ersten Blick, was auf keinen Fall vorkommen soll |
 | **Eigene Mechanik** | Was ist die Hauptsache, wie viel Mühe macht sie, was passiert bei Fehlern, was kommt als Zweites dazu? |
 | **Ort und Grundriss** | Standort, zwei oder drei Skizzen: Haus, Wasser, Gelände, Beete, Blickrichtung, wohin der Garten wächst |
 | **Bauten** | Form von Haus und Hütte, Einfassung, Speicher, Kompost, Sitzplatz; was ist zu groß, zu dunkel, zu sehr Postkarte? |
@@ -65,7 +67,10 @@ Der **Steckbrief** steht als erster Abschnitt im Dossier. Er enthält: Idee in z
 | **Heikles** | Religion, Kolonialzeit, Armut, Speisegebote: Was wird gezeigt, was bewusst nicht? |
 | **Offene Tatsachen** | Widersprüche und Lücken aus Phase 1, die sich nicht klären ließen |
 
-Die Antworten kommen in den Steckbrief. Danach wird ohne Rückfragen gebaut.
+Die Antworten kommen in den Steckbrief. Danach wird ohne Rückfragen gebaut, bis auf das erste Bild.
+
+### Phase 2b: Das erste Bild
+Bevor Details entstehen, stehen Gelände, Haus, Wege und Beete grob im Spiel, in den Farben der Region. David bekommt ein Bild vom Rechner und eins vom Handy, dazu die Frage, ob Form und Stimmung stimmen und ob etwas überflüssig ist. Bis zur Antwort geht es mit der Mechanik weiter, nicht mit den Bauten. Bei Island fiel erst nach dem Bau auf, dass das Haus am Gewächshaus keinen Nutzen hatte.
 
 ### Selbst entscheiden, eintragen, weitermachen
 Alles, was in der Fragerunde nicht vorkam oder erst beim Bauen auftaucht: einzelne Arten und Sorten, Namen, Wortlaut der Sprüche, Zahlen, Details der Formen, Reihenfolge. Im Zweifel gilt: was zur Zeit und Gegend passt, dann was mehr zu tun gibt, dann was einfacher ist. Jede Wahl mit Folgen kommt als Zeile unter „Entscheidungen“ in den Steckbrief.
@@ -82,6 +87,8 @@ Fehlt eine Quelle oder ein Zugang, wird geschätzt, markiert und weitergearbeite
 - Erst die Regel ohne Region formulieren („Boden in Ebenen“, „Klima unter Dach“), dann als Feld ins Schema, dann rechnen, dann zeichnen. Der Kern fragt nie nach dem Namen einer Region.
 - Vorhandenes nutzen: Klima unter Glas (`28h-huelle.js`), Wasserquellen (`REG.water`), Ebenen und Wasserlauf (`29-gelaende.js`), wilde Gäste (`WILDART`), Haltbarmachen (`REG.haltbar`), Winter und Wasser (`91d-winter-wasser.js`: Schneemann, Wintergast, Dusche, Bach, Regenspeicher). Garten unter Glas: `gelaende.innen`; `wxNow` gilt drinnen, `wxNow.aus` draußen, Regen und Schnee sieht man auf den Scheiben (`glasTick`).
 - Jede Mechanik braucht alles davon: Wirkung in der Rechnung, Bild im Garten, Handgriff mit Aufgabe, Verhalten in allen vier Stufen (die Figur kann es beim Zuschauen allein, in Mithilfe schlägt sie es vor), Erklärung, Eintrag im Gartenbuch, Speichern und Laden, einen Rechentest.
+- **Neues gegen alte Regeln:** zu jedem neuen Ding durchgehen, was der Kern sonst mit Beeten, Bäumen und Tieren macht: gießen, düngen, jäten, mulchen, Schnecken, Frost, Regen, Lager, Aufgaben, Wochenplan, Gartenbuch, Zeitstreifen, Festtage. Was nicht gilt, abschalten und testen.
+- **Hilfe am Ort des Problems:** Ein Ausbau, der einen Mangel löst, wird dort angeboten, wo der Mangel auffällt, nicht nur im Baukasten.
 - Zahlen, Quellen und Schätzungen nach `docs/modell.md`.
 
 ## Phase 4: Kataloge
@@ -138,18 +145,23 @@ Das ist der Schritt, der bei Ligurien und Japan gefehlt hat; deshalb musste dort
 - Figur anpassen, Hütte umbauen, Weltkarte, Gartenbuch, Samentüten, „Darstellung“ im abstrakten Modus.
 
 **Durchspielen.** Ein ganzes Jahr in „Gärtnern“ und eins beim Zuschauen, dazu das Tutorial von Anfang bis Ende, Neuladen mitten im Bau, Landerweiterung, Wechsel in eine andere Region und zurück.
+- Alles Neue **mit echten Klicks zu Ende** führen, am Rechner und am Handy: finden, bauen, fertig werden lassen, benutzen, Ziel erreichen, neu laden, ins zweite Jahr mitnehmen. Ein Rechentest ersetzt das nicht.
+- Jedes Ziel der Region einmal wirklich erreichen. Dass es im Code vorkommt, prüft `check-regions.js`, dass man hinkommt, nicht.
+- Was erst ab Jahr 2 geht (Tiere, Erweiterung), auch spielen.
+
+**Protokoll.** Im Steckbrief steht am Ende: was gespielt wurde (Gerät, Tage, Stufe), was gefunden und behoben wurde, was **nicht** geprüft ist. Ohne Protokoll keine Veröffentlichung.
 
 **Rechnen.** Ernte je Quadratmeter, Wasser, Reifezeiten und Schäden mit dem Dossier vergleichen. Unmögliches darf nicht gelingen (Oliven im Schnee), Übliches muss gelingen.
 
 **Sprache.** Alle Sprüche am Stück lesen: Grammatik, Ton, Zeichensatz, kein Deutsch, kein Klischee. Bei Schriften von rechts nach links Sprechblase und Umbruch ansehen.
 
-**Liste der bekannten Fehler** unten abhaken. Dann alle Mängel beheben und die Abnahme einmal ganz wiederholen.
+**Liste der bekannten Fehler** unten abhaken. Dann alle Mängel beheben und die Abnahme ganz wiederholen, bis ein Durchgang nichts Neues mehr findet.
 
 ## Phase 7: Veröffentlichen
 Nach `AGENTS.md`: `wip: false`, Weltkarte `gebaut`, Bau, `check-regions.js`, `region-schema.js --doc`, `region-db.js --embed`, einmal die volle Testreihe, alte Spielstände laden, `info.json` mit neuer Version. Roadmap, README dieser Mappe und `docs/modell.md` nachziehen. David bekommt drei bis fünf Bilder, die Liste der Entscheidungen, alles Geschätzte und offene Punkte in wenigen Sätzen.
 
 ## Bekannte Fehler
-Alle sind bei Ligurien oder Japan vorgekommen und wurden später von Hand behoben.
+Alle sind bei Ligurien, Japan oder Island vorgekommen und wurden später von Hand behoben.
 
 | Was schiefging | Was daraus folgt |
 |---|---|
@@ -176,3 +188,10 @@ Alle sind bei Ligurien oder Japan vorgekommen und wurden später von Hand behobe
 | Topfbäume blieben im Winter grün, auf dem durchsichtigen Dach lag kein Schnee | jedes Ding in allen vier Jahreszeiten ansehen, auch Töpfe und Dächer |
 | Schneemann und wilder Gast erschienen in einem Garten unter Glas | bei jeder Funktion fragen: Was passiert drinnen, auf Terrassen, ohne Winter? |
 | Neue Funktionen fehlten in einer Region | Neues ist erst fertig, wenn alle Regionen einen eigenen Wert haben |
+| Island: Alle Prüfungen grün und veröffentlicht, aber das Glashaus sah aus wie Draht und der Hof war leer | Bilderbögen neben alle fertigen Regionen legen, vor dem Veröffentlichen |
+| Island: Hydroponik wurde nie fertig, Säen stürzte ab, fünf Ziele waren unerreichbar | alles Neue mit echten Klicks zu Ende spielen |
+| Island: Hydroponik mit Unkraut, Schnecken und Gießaufgaben; „Kürbisse reifen“ im Zeitstreifen | Neues gegen alte Regeln prüfen; Anlässe im Zeitstreifen mit `momente` |
+| Island: Haus am Gewächshaus ohne Nutzen gebaut und wieder entfernt | zu jedem Bauteil ein Satz, was man damit tut |
+| Island: Zweiter Stromkreis war da, aber dort nicht zu sehen, wo das Licht knapp wurde | Hilfe am Ort des Problems |
+| Island: Stall ließ sich über den Brotplatz bauen | alles, was fest steht, sperrt seinen Platz |
+| Island: Startgarten hatte Maße neben dem Raster | `start.w` und `start.d` in halben Metern |
