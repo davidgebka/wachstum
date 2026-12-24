@@ -22,10 +22,11 @@ const alphaSc = document.createElement('canvas');
 // erster Treffer auf o (samt Kindern), der nicht durch einen durchsichtigen Texturpunkt geht
 const sichtbar = (q) => { for (; q; q = q.parent) if (!q.visible) return false; return true; };
 const rayHit = (rc, o) => { for (const h of rc.intersectObject(o, true)) { const m = h.object.material; if (!sichtbar(h.object)) continue; if (!h.uv || !m || Array.isArray(m) || !m.map || !(m.transparent || m.alphaTest > 0) || alphaAt(m, h.uv) >= Math.max(0.157, m.alphaTest || 0)) return h; } return null; };
+let tippPkt = null; // Trefferpunkt des letzten Tipps
 const objPick = (sx, sy, ohneTiere) => {
   const ndc = new THREE.Vector2(sx / vp.w * 2 - 1, -(sy / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
-  let best = null; objCands().forEach(([o, k]) => { if (ohneTiere && /^(cat|dog|pcat)/.test(k)) return; const h = rayHit(rc, o); if (h && (!best || h.distance < best.d)) best = { d: h.distance, k, o: k === 'schutt' ? schuttWahl(h.point) : o }; });
-  return best;
+  let best = null; objCands().forEach(([o, k]) => { if (ohneTiere && /^(cat|dog|pcat)/.test(k)) return; const h = rayHit(rc, o); if (h && (!best || h.distance < best.d)) best = { d: h.distance, p: h.point, k, o: k === 'schutt' ? schuttWahl(h.point) : o }; });
+  if (best) tippPkt = best.p; return best;
 };
 // Aufgaben, die gerade zu diesem Objekt gehören (Umsetzen, Tonne leeren, Riss flicken)
 const OBJTASK = { heap: HEAPACT, heap2: HEAPACT, tonne: ['empty', 'mend'] };
@@ -87,7 +88,7 @@ const objPlace = () => {
 const objOpen = (k, o) => { objAt = { k, o }; objRender(); };
 const objClose = () => { objAt = null; objEl.hidden = true; document.body.classList.remove('menue'); toastLage(); };
 // Tipp in den Garten: ein Objekt getroffen?
-const objShow = (hit) => objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o);
+const objShow = (hit) => { const x = OBJX.find((q) => q.k === hit.k); if (x && x.tipp) { objClose(); x.tipp(); return; } objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o); };
 const objTap = (sx, sy) => { if (st.lvl !== 'garden' || st.brush || st.gedit) return false; const hit = objPick(sx, sy); if (hit) { objShow(hit); return true; } const dh = typeof dekoPickAt === 'function' ? dekoPickAt(sx, sy) : null; if (dh) { openDekoObj(dh.k.slice(5)); return true; } if (objAt) { objClose(); return true; } return false; };
 objEl.addEventListener('click', (e) => {
   const b = e.target.closest('[data-o]'); if (!b || b.disabled || !objAt) return; const a = b.dataset.o, k = objAt.k, d = Math.floor(st.day);

@@ -63,7 +63,7 @@ const insWasser = (k) => {
   if (k === 'topf') goal('gh_topf');
   SPASS.ort = o; SPASS.weiter = null; FIG.look = o.look || null; return true;
 };
-const spassMenue = () => [schneeDa() && !smDa() ? ['schneemann', 'Schneemann bauen', true] : null].concat(WASSER.topf && WASSER.topf() ? [['topf', 'Im heißen Topf baden', true]] : []).concat(heissJetzt(20) ? [['dusche', 'Duschen'], ['bach', 'Im Bach baden'], ['tonne', 'Am Regenspeicher abkühlen']].filter(([k]) => WASSER[k]()).map((q) => q.concat(true)) : []).filter(Boolean);
+const spassMenue = () => [schneeDa() && !smDa() ? ['schneemann', 'Schneemann bauen', true] : null].concat(WASSER.topf && WASSER.topf() ? [['topf', 'Im heißen Topf baden', true]] : []).concat(heissJetzt(20) ? [['dusche', 'Duschen'], ['bach', 'Im Bach baden'], ['tonne', 'Am Regenspeicher abkühlen'], ['hydrant', 'Unter dem Hydranten abkühlen']].filter(([k]) => WASSER[k] && WASSER[k]()).map((q) => q.concat(true)) : []).filter(Boolean);
 CMD.spass = (k) => { if (st.speed >= 1) setSpeed(0.05); if (st.lvl !== 'garden') goGarden(); if (RAST.on) rastEnd(performance.now()); return k === 'schneemann' ? baueSchneemann() : insWasser(k); };
 // Von selbst: jeder Einfall höchstens einmal am Spieltag; wer gerade dringend gießen müsste, spielt nicht
 const spassAuto = (t) => {
@@ -98,3 +98,6 @@ OBJRUN.kuehl = () => { CMD.spass('tonne'); };
 // Baden im heißen Topf geht das ganze Jahr, am schönsten bei Schnee
 WASSER.topf = () => { const T = topfOrt(); if (!T || topfGrad(today()) < 35) return null; return { x: T.x, z: T.z, ax: T.x + T.r + 0.35, az: T.z, y: -0.38, pose: 'stretch', bade: true, ms: 14000, tropf: 'spritz' }; };
 WASSERSATZ.topf = 'gh_topf';
+// Unter dem Hydranten: nur, wo es einen gibt (85z4-nachbarn.js)
+WASSER.hydrant = () => { const o = hydOrt(); return o && hydOk(today()) ? { x: o.x + 0.02, z: o.z, ax: o.x, az: o.z, y: 0, pose: 'stretch', ms: 11000, tropf: 'fall' } : null; };
+WASSERSATZ.hydrant = 'hyd_kuehl';

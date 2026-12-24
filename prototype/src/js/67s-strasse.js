@@ -42,11 +42,11 @@ const passantChr = (r) => {
 };
 const passantNeu = (t) => {
   let p = PASSANT.L.find((q) => !q.da); if (!p) { if (PASSANT.L.length >= PASSANT.max) return null; p = { m: mkFlat(1, 1), tex: {} }; PASSANT.L.push(p); }
-  const r = Math.random, kind = r() < 0.22, s = r() < 0.5 ? 1 : -1, W = GARD.lawn.w / 2 + 0.4; p.bas = passantChr(r); p.tag = -1;
-  Object.assign(p, { da: true, s, x: -s * W, z: strZ() + 0.45 + r() * (STR.gehweg - 1.15), v: (0.7 + 0.5 * r()) * (kind ? 1.15 : 1), h: kind ? 0.68 + 0.1 * r() : 0.94 + 0.12 * r(), walk: 0, st: 'geh', halt: r() < 0.35 ? (r() - 0.5) * W * 1.3 : null, t0: t }); return p;
+  const r = Math.random, kind = r() < 0.22, s = r() < 0.5 ? 1 : -1, W = GARD.lawn.w / 2 + 0.4; const wu = nbWunsch(), frei = nbListe().filter((q) => nbDa(q) && !PASSANT.L.some((x) => x.da && x.nb === q)); p.nb = wu && frei.includes(wu.q) ? wu.q : frei.length && r() < 0.15 ? frei[Math.floor(r() * frei.length)] : null; p.bas = p.nb ? nbChr(p.nb) : passantChr(r); p.tag = -1; p.warte = 0;
+  Object.assign(p, { da: true, s, x: -s * W, z: strZ() + 0.45 + r() * (STR.gehweg - 1.15), v: (0.7 + 0.5 * r()) * (kind ? 1.15 : 1), h: kind ? 0.68 + 0.1 * r() : 0.94 + 0.12 * r(), walk: 0, st: 'geh', halt: r() < 0.35 ? (r() - 0.5) * W * 1.3 : null, t0: t }); if (p.nb) { p.h = p.nb.klein ? 0.76 : 0.98; p.halt = strX('tor') + 0.35; p.z = strZ() + 0.4; p.warte = wu && wu.q === p.nb ? 26000 : 8000; } return p;
 };
 const animStrasse = (t, dt) => {
-  schuttTick(); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick(); autoTick(); nhTick(t, dt);
+  schuttTick(); bombTick(); rufTick(t); hydTick(t); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick(); autoTick(); nhTick(t, dt);
   const an = !st.roots && !eveL, voll = wxNow && wxNow.rain > 0.6 ? 1 : PASSANT.max;
   if (an && t > PASSANT.next) { if (PASSANT.L.filter((p) => p.da).length < voll) passantNeu(t); PASSANT.next = t + 2500 + Math.random() * 6500; }
   const cd = camDir(st.az, st.el), rx = -cd.z; // Bildrichtung rechts in Weltkoordinaten (x-Anteil)
@@ -54,8 +54,8 @@ const animStrasse = (t, dt) => {
     if (!p.da) return; if (st.roots) { passantWeg(p); return; }
     const tag = st.year * 400 + Math.floor(st.day); if (p.tag !== tag) { p.tag = tag; const w = wearOf(st.day); p.ch = dressFor(p.bas, w.w, w.wet); Object.values(p.tex).forEach((x) => x.dispose()); p.tex = {}; } // zieht sich um, wenn der Tag wechselt
     let pose = 'walk', f = Math.floor(p.walk / 0.17) % 4, ang = 's', flip = p.s * rx > 0 ? 1 : -1;
-    if (p.st === 'geh') { p.x += p.s * p.v * dt; p.walk += p.v * dt; if (p.halt != null && (p.x - p.halt) * p.s > 0) { p.st = 'schau'; p.t0 = t; p.halt = null; } if (Math.abs(p.x) > GARD.lawn.w / 2 + 0.5) { passantWeg(p); return; } }
-    else { pose = 'idle'; f = Math.floor(t / 520) % 2; ang = 'q'; if (t - p.t0 > 5200) p.st = 'geh'; }
+    if (p.st === 'geh') { p.x += p.s * p.v * dt; p.walk += p.v * dt; if (p.halt != null && (p.x - p.halt) * p.s > 0) { p.st = 'schau'; p.t0 = t; p.halt = null; if (p.nb || Math.random() < 0.4) passantRuf(p); } if (Math.abs(p.x) > GARD.lawn.w / 2 + 0.5) { passantWeg(p); return; } }
+    else { pose = 'idle'; f = Math.floor(t / 520) % 2; ang = 'q'; if (t - p.t0 > (p.warte || 5200)) { p.st = 'geh'; p.warte = 0; } }
     const tex = passantTex(p, pose, f, ang), h = CHRH * p.h; p.m.userData.w = h * CW / CH; p.m.userData.h = h; p.m.userData.face = flip; showFlat(p.m, p.x, -0.016, p.z, tex);
   });
 };

@@ -82,6 +82,16 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 |---|---|---|
 | `rankhilfen` | ja, darf erben | Rankhilfen von Anfang an (Katalog `RANKART`); alle anderen ab Jahr 2 |
 | `komposte` | ja, darf erben | Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2. `[]` = hier gibt es keinen |
+
+### Figur
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `nachbarn` | freiwillig | Feste Nachbarn (`28t-nachbarn.js`): wer sie sind, ab wie vielen Beeten sie kommen, was sie sich wünschen, was sie nach 1, 3 und 6 Geschenken mitbringen, was sie in der Landessprache sagen |
+| `passanten` | freiwillig | Was Leute auf dem Bürgersteig sagen, in der Landessprache |
+
+### Bauten
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
 | `schutt` | freiwillig | Schutt im Startgarten (`28s-schutt.js`): Ziegel und Bretter je Karre, Karren am Tag von Hand. Die Haufen stehen in `g0().schutt` |
 
 ### Pflanzen

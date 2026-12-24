@@ -542,12 +542,14 @@ const astar = (a, b) => {
 };
 // Ziel: der freie Platz am Beetrand, der dem Feld am nächsten liegt
 const walkTo = (x, z, look) => {
-  buildGrid(); FIG.slow = false;
+  buildGrid(); FIG.slow = false; const T = torWeg(), aus = T && FIG.z > strZ() - 0.1, hin = T && z > strZ() - 0.1; // Bürgersteig: durch das Tor hinaus und wieder herein
+  if (aus && hin) { FIG.path = [[x, z]]; FIG.look = look || null; return true; } const von = [FIG.x, FIG.z], ziel = [x, z]; if (aus) [FIG.x, FIG.z] = T[0]; if (hin) [x, z] = T[0];
   let a = gIdx(FIG.x, FIG.z); if (a < 0 || !GRID.free[a]) { a = nearestFree(FIG.x, FIG.z); if (a >= 0) [FIG.x, FIG.z] = gPos(a); }
   // an Beeten lieber auf der Seite zur Kamera stehen, damit die Figur nicht hinter den Pflanzen verschwindet
   const cd = camDir(st.az, st.el), front = look && !(amHaus() && terraceY(x, z) > 0) ? (st.lvl === 'garden' ? 1.6 : -2.4) : 0; // im Beetbild umgekehrt: vorn würde sie das Beet verdecken // auf der Veranda genau dorthin
   const b = nearestFree(x, z, (px, pz) => 0.12 * Math.hypot(px - FIG.x, pz - FIG.z) - front * Math.max(-0.9, Math.min(0.9, (px - x) * cd.x + (pz - z) * cd.z)));
-  const p = astar(a, b); FIG.path = p ? p.slice(1) : []; FIG.look = look || null;
+  const p = astar(a, b); FIG.path = p ? p.slice(aus ? 0 : 1) : []; FIG.look = look || null;
+  if (aus) { [FIG.x, FIG.z] = von; FIG.path.unshift(T[1]); } if (hin && p) FIG.path.push(T[1], ziel);
   return !!p;
 };
 const figToCell = (c) => walkTo(c.x, c.z, c);

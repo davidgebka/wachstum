@@ -46,7 +46,7 @@ const lightHours = (d) => { const L = pwrOf().lights, ss = sunsetH(d) + 0.5; ret
 let SILL = new Uint8Array(367);
 const sillDays = () => { const a = new Uint8Array(367); cells.forEach((c) => c.plan.forEach((p) => { if (!preOf(p)) return; const s = p.a - PRE[p.k]; if (s < 1) return; for (let d = s; d < p.a && d <= 366; d++) a[d] = 1; })); return a; };
 const consNeed = (k, d, wat) => {
-  const P = pwrOf(); if (!P.on[k]) return [0, 0];
+  const P = pwrOf(); if (!P.on[k] || (kabelDa() && k !== 'lights')) return [0, 0]; // am Verlängerungskabel hängt nur Licht
   if (k === 'vork') return SILL[d] ? [0.45, 0.25] : [0, 0];
   if (k === 'pump') return GARD.ups && GARD.ups.pump ? [0.06 * (wat[d] || 0), 0] : [0, 0];
   if (k === 'drip') return d >= seas('tropfVon') && d <= seas('tropfBis') ? [0.05, 0] : [0, 0];
@@ -98,7 +98,7 @@ const powerSim = () => {
 // Läuft der Verbraucher heute (eingeschaltet, Module da, Bedarf gedeckt)?
 const powOk = (k, d) => !!(POWER && POWER.n && pwrOf().on[k] && POWER.got[k] && POWER.got[k][Math.max(1, Math.min(366, d))] >= 0.95);
 const fountainOn = (d) => !!GARD.pond && d >= seas('brunnenVon') && d <= seas('brunnenBis') && powOk('fountain', d);
-const dripOn = (d) => d >= seas('tropfVon') && d <= seas('tropfBis') && (stromArt() === 'ohne' ? !!(GARD.ups && GARD.ups.gefaelle) : powOk('drip', d));
+const dripOn = (d) => d >= seas('tropfVon') && d <= seas('tropfBis') && (stromArt() === 'ohne' || kabelDa() ? !!(GARD.ups && GARD.ups.gefaelle) : powOk('drip', d));
 // Pumpe als Ausbau eingebaut, Module da und heute mit Strom versorgt: Die Tonne liefert Wasser an Schlauch und Sprenkler
 const pumpOn = (d) => !!(GARD.ups && GARD.ups.pump) && powOk('pump', d);
 // Nachtfalter am Licht bestäuben nicht: In beleuchteten Wiesen kamen nachts rund 60 % weniger Bestäuber an die Blüten,

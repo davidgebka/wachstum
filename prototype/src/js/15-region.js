@@ -6,7 +6,9 @@ const REGK = REGIONS[PROFILE.reg] ? PROFILE.reg : 'sued', REG = REGIONS[REGK];
 ZVOR = (REG.jahr || 2026) - 2026; MVOR = (REG.jahrAb || 1) - 1; if (MVOR) REG.birds = REG.birds.map((b) => Object.assign({}, b, { p: dreh12(b.p) })); // Gartenjahr der Region (10-datum.js)
 // R7: fehlt ein Feld im Paket, gilt das von Süddeutschland
 const regLocs = () => Object.keys(LOCS).filter((k) => LOCS[k].reg === REGK); // Standorte dieser Region
-const regCan = (k) => !REG.can || REG.can[k] !== false; // Schalter der Region: lawn, power, tap (REGELWERK.md)
+// Verlängerungskabel aus einem Nachbarfenster (28t-nachbarn.js): Strom nur für Licht. Beim ersten Laden gibt es GARD noch nicht.
+const kabelDa = () => { if (!REG.nachbarn) return false; try { return !!GARD.kabel; } catch (e) { return false; } };
+const regCan = (k) => !REG.can || REG.can[k] !== false || (k === 'power' && kabelDa()); // Schalter der Region: lawn, power, tap (REGELWERK.md)
 const regF = (k) => { const v = REG[k] != null ? REG[k] : REGIONS.sued[k], pk = STYLE.paket(); if (k === 'ground' && STYLE.abstrakt && pk && pk[k]) return Object.assign({}, v, pk[k]); const keepReg = REG.ownLook && (k === 'ground' || k === 'scene') && REG[k] && !STYLE.paletteUser; return pk && pk[k] && !keepReg ? Object.assign({}, v, pk[k]) : v; };
 // Regionale Kurztexte für UI-Objekte (REG.labels), sonst Süddeutschland-Standard
 const regLbl = (k, fb) => (REG && REG.labels && REG.labels[k]) || fb;

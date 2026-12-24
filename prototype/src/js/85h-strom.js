@@ -34,7 +34,7 @@ const pwrKnoepfe = (box, neu) => {
 // Hausanschluss (Japan): Strom ist immer da, hier wird nur ein- und ausgeschaltet
 const netzBox = (box, neu) => {
   const q = dI(today()), pw = pwrOf(), da = pw.order.filter(consDa), P = POWER, jahr = (k) => { let s = 0; for (let d = 1; d <= 365; d++) s += P.need[k][d]; return s; }, heute = da.reduce((s, k) => s + P.need[k][q], 0);
-  box.innerHTML = '<div class="pwrTop"><div><b>' + kwh(heute) + '</b><span>heute im Garten</span></div><div><b>' + Math.round(da.reduce((s, k) => s + jahr(k), 0)) + ' kWh</b><span>im ganzen Jahr</span></div></div><div class="note">' + (THAUS ? 'Der Strom kommt aus dem Netz. Bei schwerem Sturm fällt er manchmal aus.' : 'Der Strom kommt über eine Steckdose an der Veranda aus dem Haus.') + '</div><h3>Verbraucher</h3><div class="pwrList">'
+  box.innerHTML = '<div class="pwrTop"><div><b>' + kwh(heute) + '</b><span>heute im Garten</span></div><div><b>' + Math.round(da.reduce((s, k) => s + jahr(k), 0)) + ' kWh</b><span>im ganzen Jahr</span></div></div><div class="note">' + (kabelDa() ? 'Ein Verlängerungskabel aus dem Küchenfenster nebenan. Es reicht für Licht.' : THAUS ? 'Der Strom kommt aus dem Netz. Bei schwerem Sturm fällt er manchmal aus.' : 'Der Strom kommt über eine Steckdose an der Veranda aus dem Haus.') + '</div><h3>Verbraucher</h3><div class="pwrList">'
     + da.map((k) => { const C = consTxt(k), on = pw.on[k], need = P.need[k][q], s = !on ? 'aus' : need > 0 ? 'heute ' + kwh(need) : 'heute nicht gebraucht';
       return '<div class="pwrRow"><div class="pwrTx"><b>' + C.n + '</b><small>' + esc(s) + '</small><span>' + C.t + '</span></div><button class="switch" data-on="' + k + '" aria-pressed="' + on + '" aria-label="' + C.n + ' an oder aus"><i></i></button></div>'; }).join('') + '</div>' + consSpaeter() + lichtZeilen(pw);
   pwrKnoepfe(box, neu);
@@ -59,7 +59,7 @@ const powerDialog = () => {
     box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => set((o) => { const l = o.order.filter(consDa), k = b.dataset.up, i = o.order.indexOf(k), j = o.order.indexOf(l[l.indexOf(k) - 1]); o.order[i] = o.order[j]; o.order[j] = k; }); });
     box.querySelectorAll('[data-dn]').forEach((b) => { b.onclick = () => set((o) => { const l = o.order.filter(consDa), k = b.dataset.dn, i = o.order.indexOf(k), j = o.order.indexOf(l[l.indexOf(k) + 1]); o.order[i] = o.order[j]; o.order[j] = k; }); });
   };
-  modal('<div class="kicker">' + (THAUS ? 'Strom aus dem Netz' : netz() ? 'Strom aus dem Haus' : 'Strom vom ' + SHN().dach) + '</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div>' + (netz() ? '' : '<div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für ' + esc(locNow().n) + ', dazu Wetter, Neigung, Ausrichtung und Schatten.</div>'), (el) => draw(el));
+  modal('<div class="kicker">' + (THAUS ? 'Strom aus dem Netz' : kabelDa() ? 'Strom von nebenan' : netz() ? 'Strom aus dem Haus' : 'Strom vom ' + SHN().dach) + '</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div>' + (netz() ? '' : '<div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für ' + esc(locNow().n) + ', dazu Wetter, Neigung, Ausrichtung und Schatten.</div>'), (el) => draw(el));
 };
 ACT.power = () => powerDialog();
 OBJRUN.power = () => powerDialog();

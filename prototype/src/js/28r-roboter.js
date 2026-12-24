@@ -38,7 +38,7 @@ const roboMaeht = (d) => { const o = roboVon('maeher'); return !!o && roboPlan(o
 // Blüten im Rasen: Klee und Gänseblümchen kommen nicht hoch, solange er alle paar Tage fährt. Seltenes Mähen brachte im Versuch bis zu
 // 2,5-mal so viele Blüten (Lerman u. a. 2018); wie viel davon die Beete spüren, ist geschätzt. Wilde Ecken gleichen das zum größten Teil aus.
 const RASENBL = 0.1;
-const rasenBluete = (d) => { const o = roboVon('maeher'); if (!o || !roboDa(o, d - 14) || !powOk('robo', d)) return 1; return 1 - RASENBL * (1 - o.ecken / 4 * 0.85); };
+const rasenBluete = (d) => { const o = roboVon('maeher'), m = bombListe().length ? bombBonus(d) : 1; if (!o || !roboDa(o, d - 14) || !powOk('robo', d)) return m; return m - RASENBL * (1 - o.ecken / 4 * 0.85); };
 // Wilde Ecken: Viertelkreise in den Ecken des Rasens, bei zweien die hinteren
 const roboEckR = () => Math.min(LAWN.w, LAWN.d) * 0.26;
 const roboWild = (x, z) => { const o = GARD.robo, n = o && o.k === 'maeher' ? o.ecken : 0; if (!n) return false; const r = roboEckR(), hw = LAWN.w / 2, hd = LAWN.d / 2; return [[-1, -1], [1, -1], [1, 1], [-1, 1]].slice(0, n).some(([a, b]) => Math.hypot(x - LAWN.x - a * hw, z - LAWN.z - b * hd) < r); };

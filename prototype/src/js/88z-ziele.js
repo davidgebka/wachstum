@@ -35,6 +35,7 @@ const ZIELWEG = {
   gh_hummel: ['Unter Glas bestäubt niemand von selbst. Den Hummelkasten findest du unter „Bauen“, und wenn etwas blüht, auch bei den Aufgaben.', 'glas'],
   gh_rinne: ['Such unter „Bauen“ einen Platz für die Hydroponik aus. Nach drei Arbeitstagen steht sie.', 'glas'], gh_arm: ['Den Roboterarm baust du unter „Bauen“ an ein Beet. Das dauert vier Arbeitstage.', 'glas'],
   gh_topf: ['Tippe im Hof auf den heißen Topf und dann auf „Baden“. Er braucht mindestens eine Einheit heißes Wasser.', 'garten'], gh_brot: ['Grab den Teig in die heiße Erde ein, am nächsten Tag ist das Brot fertig. Zutaten brauchst du dafür nicht.', 'vorrat'],
+  nachbar1: ['Steht jemand mit einem Wunsch am Zaun, ernte das Gewünschte und tippe auf „Schenken“.', 'heute'], nachbarn: ['Mit jedem Beet kommen mehr Leute ans Tor. Unter „Bücher“ steht, wer sich was wünscht.', 'heute'], hydrant: ['Tippe auf den Hydranten am Gehweg und dann auf „Fässer füllen“.', 'garten'], bombe: ['Im Frühling und im Herbst findest du sie unter „Bauen“. Du brauchst eigene Samen.', 'natur'],
   schutt1: ['Tippe im Garten auf einen Haufen Schutt.', 'garten'], schuttweg: ['Jeder Haufen braucht mehrere Karren. Beim Zuschauen und in Mithilfe räumt die Figur mit.', 'garten'], hochbeet: ['Leg ein Beet an, räum Schutt für das Material und tippe im Beet auf „Hochbeet“.', 'beet'],
   bunt: ['Bau viele verschiedene Kulturen an und ernte jede mindestens einmal.', 'beet'], besser: ['Der Rückblick am Jahresende zeigt, was am meisten gebracht hat.', 'beet']
 };
