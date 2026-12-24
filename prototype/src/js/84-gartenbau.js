@@ -29,7 +29,7 @@ const gardenEditor = () => {
 const bindGardenEditor = () => {
   const n = $('#gName'); if (n) n.onchange = () => { GARD.name = n.value.trim().slice(0, 40) || 'Unser Garten'; updTitle(); save(); };
   const l = $('#gLoc'); if (l) l.onchange = () => { pushUndo(); GARD.loc = l.value; applyGarden(false); };
-  document.querySelectorAll('.bName').forEach((el) => { el.onchange = () => { const b = bedById(el.dataset.bid); pushUndo(); b.spec.name = el.value.trim().slice(0, 30) || 'Beet'; applyGarden(false); }; });
+  document.querySelectorAll('.bName').forEach((el) => { el.onchange = () => { const b = bedById(el.dataset.bid); pushUndo(); b.spec.name = el.value.trim().slice(0, 30); applyGarden(false); }; });
 };
 const specOf = (id) => GARD.beds.find((s) => s.id === id);
 const resizeBed = (id, nx, nz) => {
@@ -136,3 +136,9 @@ const moveDone = (dr) => { const o = typeof dr.w === 'string' ? GARD[dr.w] : dr.
 CMD.zaun = (an) => { pushUndo(); if (an) GARD.zaun = { y: st.year, d: today() }; else delete GARD.zaun; resim(); };
 ACT.zaun = () => { const an = !GARD.zaun; CMD.zaun(an); toast(an ? wildArt().steht : 'Der Zaun ist abgebaut.'); if (an && isCozy()) figDo({ x: 0, z: LAWN.z + LAWN.d / 2 - 0.5 }, 'kneel', sayV('boar_zaun'), heart); renderPanel(); };
 const zaunHtml = () => (REG.wild ? '<h3>' + wildArt().zaun + '</h3><div class="note">' + (GARD.zaun ? wildArt().haelt : REG.wild.n + ': ' + REG.wild.t + ' ' + wildArt().hilft) + '</div><div class="btnrow"><button class="btn ' + (GARD.zaun ? 'weg' : 'ghost') + '" data-act="zaun">' + (GARD.zaun ? 'Zaun abbauen' : 'Zaun bauen') + '</button></div>' : '');
+// Umbenennen direkt am Beet: auf den Namen tippen (Spieletest 2, Punkt 52)
+ACT.bedNm = (el) => { const b = bedById(el.dataset.id); if (!b) return; const auto = beetEigen(b) ? '' : beetN(b);
+  modal('<h2 id="dlgT">Beet umbenennen</h2><label class="fld"><span>Name</span><input id="bnN" maxlength="30" enterkeyhint="done" value="' + esc(beetEigen(b) ? b.title : '') + '" placeholder="' + esc(auto || 'nach der Bepflanzung') + '"></label><div class="note">Ohne Namen heißt das Beet nach dem, was darin wächst.</div><div class="btnrow"><button class="btn" id="bnOk">Fertig</button></div>', (d) => {
+    const i = d.querySelector('#bnN'), fertig = () => { const v = i.value.trim().slice(0, 30); if (v !== (beetEigen(b) ? b.title : '')) { pushUndo(); b.spec.name = v; applyGarden(false); } zuDlg(); renderPanel(); };
+    i.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); fertig(); } }; d.querySelector('#bnOk').onclick = fertig;
+  }); };

@@ -90,3 +90,10 @@ test('Gebautes steht mit einem kleinen Bild im Tagebuch, das den Spielstand übe
   await expect.poll(() => page.evaluate(() => document.querySelector('.jlist img').naturalWidth)).toBe(248);
   expect(errors).toEqual([]);
 });
+
+test('Pause bei Schnee auf der Bank statt unter dem Baum; Beet ohne Namen heißt nach seiner Bepflanzung', async () => {
+  const page = rechner({ region: 'nyc' }), r = await page.evaluate(() => window.__E(`(() => {
+    const wo = {}; for (const k of ['gelbebank', 'holzbank']) { GARD.deko = []; for (let x = -4; x < 4 && !wo[k]; x += 0.25) for (let z = -3; z < 3 && !wo[k]; z += 0.25) { GARD.deko = []; if (CMD.dekoAdd(k, x, z, 0) && seatOf(GARD.deko[0])) { wxNow.snow = 1; wo[k] = rastSpot(20).k; } } }
+    const b = BEDS[0]; b.title = 'Eigenes Beet'; const n = beetN(b), q = beetQ(b); b.title = 'Mein Beet'; return [GARD.trees.length > 0, wo.gelbebank, wo.holzbank, n, q, beetN(b)]; })()`));
+  expect(r).toEqual([true, 'bank', 'bank', 'Basilikum & Tomate', 'Beet „Basilikum & Tomate“', 'Mein Beet']);
+});

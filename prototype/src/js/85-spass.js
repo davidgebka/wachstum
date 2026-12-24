@@ -99,11 +99,19 @@ if (!GIBT.kompost) toolsEl.querySelectorAll('[data-tool=comp]').forEach((b) => b
 const toolMark = () => toolsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tool === toolArm));
 const toolUse = (t, b) => {
   const d = today();
-  if (!b) { toast(t === 'water' ? 'Zieh die Gießkanne auf ein Beet.' : 'Zieh den Kompost auf ein Beet.'); return false; }
+  if (!b) { toast('Das war kein Beet.'); return false; }
   if (!bedKann(b, t)) { toast(bedFeld(b, 'boden') || 'Das geht an diesem Beet nicht.'); return false; }
   if (hasAct(t, b.id, d)) { toast(t === 'water' ? beetQ(b.id) + ' ist heute schon gegossen.' : 'In ' + beetQ(b.id) + ' liegt schon frischer Kompost.'); return false; }
   if (t === 'comp' && heapLeft(d) < compNeed(b)) { say(sayV('comp_empty') || 'Der Komposthaufen ist leer. Im Herbst gibt es neuen.'); return false; }
   CMD.act(t, b.id); figDo(bedSpot(b), POSE[t], LINE[t], FX[t], t); return true;
+};
+// Beet wählen (Spieletest 2, Punkt 53): Was geht, bleibt kräftig, alles andere verblasst (selTarget). Ein Tipp daneben ändert nichts, beendet wird mit „Abbrechen“.
+const toolGeht = (t, b) => bedKann(b, t) && !hasAct(t, b.id, today()) && !(t === 'comp' && heapLeft(today()) < compNeed(b));
+const toolSetz = (t) => {
+  if (t && !BEDS.some((b) => toolGeht(t, b))) { toolArm = null; toolMark(); if (BEDS.length === 1) toolUse(t, BEDS[0]); else if (t === 'comp' && heapLeft(today()) < Math.min(...BEDS.map(compNeed))) toolUse(t, BEDS.find((b) => bedKann(b, t)) || BEDS[0]); else toast(t === 'water' ? 'Alle Beete sind heute schon gegossen.' : 'In allen Beeten liegt schon frischer Kompost.'); return; }
+  if (t && treePlace) treePlaceEnd(); if (t && st.lvl !== 'garden') goGarden();
+  toolArm = t || null; toolMark(); document.body.classList.toggle('beetwahl', !!toolArm); const el = $('#placeBar'); if (!treePlace) el.style.display = toolArm ? 'flex' : 'none';
+  if (toolArm) { $('#placeDreh').hidden = $('#placeGo').hidden = true; $('#placeT').textContent = t === 'water' ? 'Welches Beet soll Wasser bekommen?' : 'Welches Beet bekommt Kompost?'; bubble.hidden = true; } applyCam();
 };
 const toolBedAt = (cx, cy) => { const r = stageEl.getBoundingClientRect(), c = pick(cx - r.left, cy - r.top); return c ? c.b : null; };
 const toolHL = (b) => lbls.forEach((el, n) => el.classList.toggle('drop', !!b && b.n === n));
@@ -111,21 +119,21 @@ toolsEl.querySelectorAll('button').forEach((bt) => {
   bt.addEventListener('pointerdown', (e) => { e.preventDefault(); bt.setPointerCapture(e.pointerId); toolDrag = { t: bt.dataset.tool, id: e.pointerId, x0: e.clientX, y0: e.clientY, moved: false }; });
   bt.addEventListener('pointermove', (e) => {
     if (!toolDrag || e.pointerId !== toolDrag.id) return;
-    if (!toolDrag.moved && Math.hypot(e.clientX - toolDrag.x0, e.clientY - toolDrag.y0) > 8) { toolDrag.moved = true; ghost.innerHTML = bt.innerHTML; ghost.hidden = false; toolArm = null; toolMark(); }
+    if (!toolDrag.moved && Math.hypot(e.clientX - toolDrag.x0, e.clientY - toolDrag.y0) > 8) { toolDrag.moved = true; ghost.innerHTML = bt.innerHTML; ghost.hidden = false; if (toolArm) toolSetz(null); }
     if (toolDrag.moved) { ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px'; toolHL(toolBedAt(e.clientX, e.clientY)); }
   });
   const end = (e) => {
     if (!toolDrag || e.pointerId !== toolDrag.id) return; const td = toolDrag; toolDrag = null; ghost.hidden = true; toolHL(null);
     if (tipLangBis === Infinity) return; // langes Drücken zeigt nur, was das Werkzeug ist
     if (td.moved) { if (e.type === 'pointerup') toolUse(td.t, toolBedAt(e.clientX, e.clientY)); return; }
-    toolArm = toolArm === td.t ? null : td.t; toolMark(); if (toolArm) toast(toolArm === 'water' ? 'Welches Beet soll Wasser bekommen? Tippe darauf.' : 'Welches Beet bekommt Kompost? Tippe darauf.');
+    toolSetz(toolArm === td.t ? null : td.t);
   };
   bt.addEventListener('pointerup', end); bt.addEventListener('pointercancel', end);
-  bt.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); const b = st.lvl !== 'garden' ? BEDS[st.bed] : null; if (b) toolUse(bt.dataset.tool, b); else { toolArm = bt.dataset.tool; toolMark(); } });
+  bt.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); const b = st.lvl !== 'garden' ? BEDS[st.bed] : null; if (b) toolUse(bt.dataset.tool, b); else toolSetz(bt.dataset.tool); });
 });
 $('#schnell').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act](); });
 // Antippen im Garten mit gewähltem Werkzeug (aus der Kamera-Eingabe)
-const toolTap = (c) => { if (!toolArm) return false; const t = toolArm; toolArm = null; toolMark(); toolUse(t, c ? c.b : null); return true; };
+const toolTap = (c) => { if (!toolArm) return false; const t = toolArm; if (c && toolUse(t, c.b)) toolSetz(null); return true; };
 
 // ---------- Ernte: Früchte fliegen in den Korb, Rekorde, Kiste am Schuppen ----------
 const korbEl = $('#czKorb');

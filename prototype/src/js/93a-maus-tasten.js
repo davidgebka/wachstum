@@ -13,9 +13,9 @@ const mausName = (h) => {
 let mausT = 0, mausXY = null;
 const mausSchau = () => {
   mausT = 0; if (!mausXY || ptrs.size || treePlace || st.gedit || st.brush || dlg.open) { canvas.style.cursor = ''; return; }
-  const [x, y, cx, cy] = mausXY, h = hitAt(x, y), dh = !h && st.lvl === 'garden' ? dekoPickAt(x, y) : null;
-  canvas.style.cursor = h || dh ? 'pointer' : '';
-  const n = h ? mausName(h) : dh ? (objDef(dh.k) || {}).t || '' : ''; if (!n) return;
+  const [x, y, cx, cy] = mausXY, h = hitAt(x, y);
+  canvas.style.cursor = h ? 'pointer' : '';
+  const n = !h ? '' : h.k === 'deko' ? (objDef('deko:' + h.ref) || {}).t || '' : mausName(h); if (!n) return;
   clearTimeout(tipT); tipT = setTimeout(() => objAt || tipAuf({ getBoundingClientRect: () => ({ left: cx, top: cy - 6, bottom: cy + 18, width: 1 }) }, esc(n)), TIPMS);
 };
 canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; mausXY = [e.offsetX, e.offsetY, e.clientX, e.clientY]; if (!tipFest) tipZu(); if (!mausT) mausT = setTimeout(mausSchau, 90); });

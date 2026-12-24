@@ -58,13 +58,13 @@ const weltPlayable = (r) => {
 
 const weltGardenMeta = (k) => {
   if (k === REGK) {
-    return { saved: true, active: true, year: st.year, day: Math.floor(st.day), beds: BEDS.length, name: GARD.name || (REG && REG.gardenName) || 'Unser Garten' };
+    return { saved: true, active: true, year: gartenJahr(), day: Math.floor(st.day), beds: BEDS.length, name: GARD.name || (REG && REG.gardenName) || 'Unser Garten' };
   }
   if (!store) return { saved: false, active: false };
   try {
     const raw = JSON.parse(store.getItem(gardKey(k)) || 'null');
     if (!raw || !raw.st) return { saved: false, active: false };
-    return { saved: true, active: false, year: raw.st.year || Y0, day: Math.floor(raw.day || 1), beds: raw.gard && Array.isArray(raw.gard.beds) ? raw.gard.beds.length : 0, name: (raw.gard && raw.gard.name) || '' };
+    return { saved: true, active: false, year: Math.max(1, (raw.st.year || Y0) - (Array.isArray(raw.st.t0) ? raw.st.t0[0] : raw.st.year || Y0) + 1), day: Math.floor(raw.day || 1), beds: raw.gard && Array.isArray(raw.gard.beds) ? raw.gard.beds.length : 0, name: (raw.gard && raw.gard.name) || '' };
   } catch (e) { return { saved: false, active: false }; }
 };
 
@@ -103,7 +103,7 @@ const weltMapSVG = (selK, pal) => {
     const play = weltPlayable(r);
     const sel = r.k === selK;
     const fill = (active || (sel && play)) ? cAcc : play ? cInk : r.status === 'wip' ? cMid : cLand; // wie in der Legende
-    const rad = sel ? 14 : active ? 12.5 : play ? 10.5 : 8.5;
+    const rad = sel ? 15 : active ? 14 : play ? 13 : 7;
     const lineOp = (sel || active) ? 0.9 : play ? 0.72 : 0.45;
     const leader = '<line x1="' + x + '" y1="' + y + '" x2="' + r.lx + '" y2="' + (r.ly - 6) + '" stroke="' + (sel ? cAcc : cInk) + '" stroke-width="' + (sel ? 3 : 1.8) + '" opacity="' + lineOp + '"/>';
     const ring = (sel || active)
@@ -115,7 +115,7 @@ const weltMapSVG = (selK, pal) => {
       + '<circle class="wkTipp" cx="' + x + '" cy="' + y + '" r="44" fill="transparent"/>' + leader + ring
       + '<circle cx="' + x + '" cy="' + y + '" r="' + rad + '" fill="' + fill + '" stroke="' + (fill === cLand ? cInk : cSea) + '" stroke-width="3.6"/>'
       + (sel ? '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="' + cSea + '"/>' : '')
-      + '<text x="' + tx + '" y="' + r.ly + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="8" stroke-linejoin="round" paint-order="stroke" class="wkLbl' + (sel ? ' sel' : '') + (active ? ' is-act' : '') + (play ? ' play' : '') + '">' + esc(r.local) + '</text>'
+      + '<text x="' + tx + '" y="' + r.ly + '" text-anchor="' + r.al + '" fill="' + lblCol + '" stroke="' + cSea + '" stroke-width="8" stroke-linejoin="round" paint-order="stroke" class="wkLbl' + (sel ? ' sel' : '') + (active ? ' is-act' : '') + (play ? ' play' : '') + '">' + esc(r.local) + (play ? '' : '<tspan class="wkBald"> bald</tspan>') + '</text>'
       + '</g>';
   }).join('');
 
@@ -132,30 +132,41 @@ const weltMapSVG = (selK, pal) => {
 // am Handy ist die Karte breiter als das Fenster und lässt sich schieben: sie beginnt bei der gewählten Region
 const weltMitte = (el, k) => { const w = el.querySelector('.wkRoll'), r = WELT_REG.find((x) => x.k === k); if (w && r) w.scrollLeft = weltXY(r.lat, r.lon)[0] / WELT_W * w.scrollWidth - w.clientWidth / 2; };
 
+// Liste der Gärten in zwei Gruppen: angefangene und neue Orte. „Öffnen“ wechselt sofort dorthin (Spieletest 2, Punkte 41 und 42)
+const gartenListe = (selK) => {
+  const karte = (r) => { const m = weltGardenMeta(r.k), play = weltPlayable(r), hier = m.active;
+    const sub = hier ? m.year + '. Gartenjahr' + ' · ' + season(m.day) + ' · ' + m.beds + (m.beds === 1 ? ' Beet' : ' Beete') : m.saved ? m.year + '. Gartenjahr' + (m.beds ? ' · ' + m.beds + (m.beds === 1 ? ' Beet' : ' Beete') : '') : r.era;
+    return '<button class="wkCard' + (hier ? ' is-act' : '') + (r.k === selK ? ' sel' : '') + (play ? '' : ' dim') + '" ' + (hier ? 'aria-current="true" ' : '') + (play && !hier ? 'data-geh' : 'data-wk') + '="' + r.k + '"><div><b>' + esc(r.local) + ' <small>' + esc(weltDe(r)) + '</small></b><span>' + esc(sub) + '</span></div><em class="wkTag ' + r.status + '">' + (hier ? 'Du bist hier' : !play ? 'Bald' : m.saved ? 'Öffnen' : 'Anfangen') + '</em></button>'; };
+  const L = WELT_REG.filter((r) => weltPlayable(r) || weltGardenMeta(r.k).saved), alt = L.filter((r) => weltGardenMeta(r.k).saved), neu = L.filter((r) => !alt.includes(r));
+  alt.sort((a, b) => (b.k === REGK) - (a.k === REGK));
+  return '<h3 class="wkH">Deine Gärten</h3><div class="wkList">' + alt.map(karte).join('') + '</div>' + (neu.length ? '<h3 class="wkH">Neue Orte</h3><div class="wkList">' + neu.map(karte).join('') + '</div>' : '');
+};
+const gartenGeh = (el) => el.querySelectorAll('[data-geh]').forEach((b) => { b.onclick = () => switchRegion(b.dataset.geh); });
+// Karte mit zwei Fingern vergrößern: nur die Karte, nicht die ganze Seite (Punkt 35). Die Stelle zwischen den Fingern bleibt stehen
+const weltZoom = (el) => {
+  const W = el.querySelector('.wkRoll'), M = W && W.querySelector('.wkMap'); if (!W) return; let z = 1, h0 = 0, g = null;
+  const ab = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  const setz = (n, cx, cy) => { if (!h0) { h0 = M.getBoundingClientRect().height; W.style.height = h0 + 'px'; W.style.overflow = 'auto'; } n = Math.max(1, Math.min(4, n)); const r = W.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, k = n / z; const l = (W.scrollLeft + x) * k - x, o = (W.scrollTop + y) * k - y; z = n; M.style.maxHeight = M.style.maxWidth = 'none'; M.style.height = h0 * z + 'px'; M.style.width = h0 * z * 2 + 'px'; W.scrollLeft = l; W.scrollTop = o; };
+  W.addEventListener('touchstart', (e) => { g = e.touches.length === 2 ? { d: ab(e.touches), z } : null; }, { passive: true });
+  W.addEventListener('touchmove', (e) => { if (e.touches.length !== 2 || !g) return; e.preventDefault(); const t = e.touches; setz(g.z * ab(t) / g.d, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2); }, { passive: false });
+  W.addEventListener('touchend', () => { g = null; });
+  W.addEventListener('wheel', (e) => { if (!e.ctrlKey) return; e.preventDefault(); setz(z * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY); }, { passive: false });
+};
+
 const weltDialog = (selK, showMine, showInfo) => {
   const curK = selK || REGK;
   const sel = WELT_REG.find((r) => r.k === curK) || WELT_REG[0];
   const pal = weltPalette(sel.k);
   const selPlay = weltPlayable(sel);
   const selMeta = weltGardenMeta(sel.k);
-  const badge = sel.status === 'gebaut' ? (selMeta.active ? 'Aktiver Garten' : 'Spielbar') : sel.status === 'wip' ? 'In Arbeit' : 'Geplant';
+  const badge = sel.status === 'gebaut' ? (selMeta.active ? 'Du bist hier' : 'Spielbar') : sel.status === 'wip' ? 'In Arbeit' : 'Geplant';
   const infoOn = showInfo !== undefined ? showInfo : !showMine;
 
   const pStyle = '--wp0:' + pal[0] + ';--wp1:' + pal[1] + ';--wp2:' + pal[2] + ';--wp3:' + pal[3] + ';--wp4:' + pal[4];
   const swatches = '<span class="wkPal" title="5 Farben der Palette von ' + esc(sel.local) + '">'
     + pal.map((c) => '<i style="background:' + c + '" title="' + c + '"></i>').join('') + '</span>';
 
-  let mineCards = '';
-  WELT_REG.filter((r) => r.status !== 'geplant' || weltGardenMeta(r.k).saved).forEach((r) => {
-    const m = weltGardenMeta(r.k), play = weltPlayable(r);
-    const sub = m.active ? 'Jahr ' + m.year + ' · ' + season(m.day) + ' · ' + m.beds + ' Beete'
-      : m.saved ? 'Gespeichert · Jahr ' + m.year + (m.beds ? ' · ' + m.beds + ' Beete' : '')
-      : r.status === 'wip' ? 'Gerüst vorhanden — kommt als Nächstes'
-      : 'Noch nicht gestartet';
-    mineCards += '<button class="wkCard' + (m.active ? ' is-act' : '') + (r.k === sel.k ? ' sel' : '') + (play ? '' : ' dim') + '" data-wk="' + r.k + '">'
-      + '<div><b>' + esc(r.local) + (weltDe(r) ? ' <small>' + esc(weltDe(r)) + '</small>' : '') + '</b><span>' + esc(sub) + '</span></div>'
-      + '<em class="wkTag ' + r.status + '">' + (m.active ? 'Aktiv' : play ? 'Öffnen' : r.status === 'wip' ? 'In Arbeit' : 'Geplant') + '</em></button>';
-  });
+  const mineCards = gartenListe(sel.k);
 
   let h = '<div class="wkWrap" style="' + pStyle + '">';
   h += '<div class="wkTop"><div><div class="kicker">Weltatlas · Mercator</div><h2 id="dlgT">Weltkarte</h2></div>'
@@ -173,14 +184,14 @@ const weltDialog = (selK, showMine, showInfo) => {
   if (showMine) {
     h += '<div class="wkPop wkMinePop" role="region" aria-label="Meine Gärten">'
       + '<div class="wkPopHead"><b>Meine Gärten</b><button class="wkPopX" id="wkMineX" aria-label="Meine Gärten schließen">×</button></div>'
-      + '<div class="wkList">' + mineCards + '</div></div>';
+      + mineCards + '</div>';
   }
   h += '</div>';
-  h += '<div class="wkLegRow"><div class="wkLeg"><span><i class="d is-act"></i>Aktiv</span><span><i class="d is-play"></i>Spielbar</span>' + (WELT_REG.some((r) => r.status === 'wip') ? '<span><i class="d is-wip"></i>In Arbeit</span>' : '') + '<span><i class="d is-plan"></i>Geplant</span></div></div>';
+  h += '<div class="wkLegRow"><div class="wkLeg"><span><i class="d is-act"></i>Du bist hier</span><span><i class="d is-play"></i>Spielbar</span>' + (WELT_REG.some((r) => r.status === 'wip') ? '<span><i class="d is-wip"></i>In Arbeit</span>' : '') + '<span><i class="d is-plan"></i>Geplant</span></div></div>';
   h += '</div>';
 
   modal(h, (el) => {
-    dlg.classList.add('wide'); requestAnimationFrame(() => weltMitte(el, sel.k));
+    dlg.classList.add('wide'); gartenGeh(el); weltZoom(el); requestAnimationFrame(() => weltMitte(el, sel.k));
     el.querySelectorAll('[data-wk]').forEach((node) => {
       const pick = () => weltDialog(node.dataset.wk, false, true);
       node.onclick = pick;
@@ -199,8 +210,9 @@ const gartenDialog = () => {
   const L = locNow(), R = WELT_REG.find((r) => r.k === REGK), n = gartenJahr();
   modal('<div class="kicker">Dein Garten</div><h2 id="dlgT">' + esc(GARD.name || 'Unser Garten') + '</h2>'
     + '<label class="fld"><span>Name des Gartens</span><input id="gdName" maxlength="40" enterkeyhint="done" value="' + esc(GARD.name || 'Unser Garten') + '"></label>'
-    + '<div class="note gdOrt"><b>' + esc(L.n) + '</b>, ' + esc(R ? R.de + ', ' + R.land : REG.n) + '. ' + BEDS.length + (BEDS.length === 1 ? ' Beet' : ' Beete') + ', ' + AREA.toFixed(1).replace('.', ',') + ' m², ' + n + '. Gartenjahr. Der Ort bestimmt Wetter und Jahreszeiten und bleibt, wie er ist. Andere Orte sind eigene Gärten auf der Weltkarte.</div>'
+    + '<div class="note gdOrt"><b>' + esc(L.n) + '</b>, ' + esc(R ? R.de + ', ' + R.land : REG.n) + '. ' + BEDS.length + (BEDS.length === 1 ? ' Beet' : ' Beete') + ', ' + AREA.toFixed(1).replace('.', ',') + ' m², ' + n + '. Gartenjahr. Der Ort bestimmt Wetter und Jahreszeiten und bleibt, wie er ist. Andere Orte sind eigene Gärten.</div>' + gartenListe()
     + '<div class="btnrow"><button class="btn" id="gdWelt">Weltkarte</button><button class="btn ghost" id="gdBau">Beete und Größe ändern</button></div>', (el) => {
+    gartenGeh(el); el.querySelectorAll('[data-wk]').forEach((b) => { b.onclick = () => weltDialog(b.dataset.wk); });
     const i = el.querySelector('#gdName'); i.onchange = () => { GARD.name = i.value.trim().slice(0, 40) || 'Unser Garten'; el.querySelector('#dlgT').textContent = GARD.name; updTitle(); renderPanel(); save(); };
     i.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } };
     el.querySelector('#gdWelt').onclick = () => weltDialog();

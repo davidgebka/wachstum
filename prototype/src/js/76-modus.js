@@ -5,11 +5,11 @@
 const stufeOf = () => (!isCozy() ? 'plan' : st.watch ? 'watch' : st.hilf ? 'hilf' : 'cozy');
 const setStufe = (s) => { const war = st.watch; stufeSetz(s); vorhZeig(); if (war && !st.watch) vorhBericht(); };
 const stufeSetz = (s) => {
-  if (s === stufeOf()) return;
+  if (s === stufeOf()) return; if (toolArm) toolSetz(null);
   if ((s === 'watch' || s === 'hilf') && !frei('zuschauen')) { toast((s === 'watch' ? 'Zuschauen' : 'Mithilfe') + ' kommt im Tutorial.'); return; }
   for (let i = toastQ.length - 1; i >= 0; i--) if (toastQ[i].startsWith('Mithilfe:')) toastQ.splice(i, 1); // gilt nicht mehr
   if (/^(Mithilfe|Zuschauen):/.test($('#toast').textContent)) toastEnd();
-  if (s === 'plan') { st.watch = st.hilf = false; setUiMode('plan'); return; }
+  if (s === 'plan') { if (st.watch) folgeVorher(); st.watch = st.hilf = false; setUiMode('plan'); return; }
   if (!isCozy()) setUiMode('cozy');
   st.hilf = s === 'hilf';
   if (st.watch !== (s === 'watch')) watchSet(s === 'watch');

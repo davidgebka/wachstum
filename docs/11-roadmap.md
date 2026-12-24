@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 24. Dezember 2026, `v0.67`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 24. Dezember 2026, `v0.68`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -19,7 +19,11 @@
 | **7b** | Zweiter Spieltest Südisland: eigene Farben, Dunkelheit im Jahreslauf, Türen, Blick in den Schuppen, Badesachen zur Wahl | ✅ 24.12. (`v0.63`) |
 | **R** | [Roboter](#etappe-r--roboter): Mähroboter in Süddeutschland, rollender Helfer auf Südisland | ✅ 24.12. (`v0.64`) |
 | **8** | New York, Community Garden (1973) | ✅ 24.12. (`v0.65`, weitere Runden `v0.66` und `v0.67`) |
-| **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | danach, einzeln |
+| **S1** | [Aus dem zweiten Spieltest](#etappe-s--aus-dem-zweiten-spieltest): Modus-Knopf am Handy, Fehler und klare Kleinigkeiten | ✅ 24.12. (`v0.68`) |
+| **S2** | Oberfläche am Handy neu aufteilen; David wählt vorher aus zwei oder drei Entwürfen | als Nächstes |
+| **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | danach |
+| **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; zuerst nur in New York | danach |
+| **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach S4, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
 
@@ -104,6 +108,21 @@ Vier Pakete, in dieser Reihenfolge, jedes einzeln veröffentlicht.
 | | Duschen, im Bach baden, an der Tonne abkühlen, der Hund auch von selbst (24) | neu, braucht die Badesachen aus Z3 | |
 
 **Schon da:** Mist und Einstreu der Nutztiere gehen auf den Kompost (29). Ein eigener Misthaufen, der reift, ist noch nicht eingeplant.
+
+## Etappe S – Aus dem zweiten Spieltest
+Grundlage sind 46 Punkte aus dem Spieltest am Handy (`v0.66`/`v0.67`, 24.12.) und Davids Sammelliste (N1–N10). Reihenfolge von David am 24.12. freigegeben. Die Nummern in Klammern sind die Punkte von dort.
+
+**S1, Fehler und Kleinigkeiten ✅ (`v0.68`):** ein Modus-Knopf statt vier (13), Vorschau im Figureneditor bleibt stehen (14), Sprechblasen über dem Garten (21), Zoomen führt nie ins Beet (22, N5), Haltbar machen erklärt sich (31), Weltkarte lässt sich vergrößern und zeigt, was spielbar ist (35, 36), Kamera läuft nach dem Zuschauen nicht mehr mit, Pfeil zur Figur (37), Beetschilder (38, 51, 52), Auswahl und mögliche Beete hervorgehoben (39, 53), eigene Gärten hinter dem Gartennamen (41, 42), Figur und Möbel (N1–N4, N6, N7, N9).
+
+**S2, Handy neu aufteilen:** unten nur die Navigation, Aufgaben oben, das Blatt öffnet sich erst auf Tippen (40, 50; damit entfällt das unzuverlässige Wischen, 20); „Bauen“ direkt erreichbar, Schnellknöpfe nach Nutzung (9, 10); Antippen beim Zuschauen zeigt Name und Beschreibung (12); Schließen und Speichern in Fenstern eindeutig (15, 17); Aufgabe, Information und Stimmung unterscheidbar, weniger Text ab Werk (18, 24); Gesundheit, Boden und Wasser sagen den Zustand in Worten (19); Bestand hinter dem Gartennamen (30); Haus-Knopf setzt alles zurück (32); kleines Erfolgszeichen am Ort (34). Zum Schluss das Aussehen: durchscheinend, ohne harten Rand, mehr Luft (25, 47–49).
+
+**S3, Gärtner-Stufen (26–28, dazu Davids Idee vom 24.12.):** Neugierig → Hobbygärtner → Beetkenner → Selbstversorger → Gartenmeister. Erfahrung gibt es für Neues, nicht für Wiederholung; Quelle sind die Ziele und Kapitel. Was noch nicht frei ist, ist nicht zu sehen. Die Stufe gehört der Person und gilt in allen Gärten, die „Ab Jahr 2“-Sperren gehen darin auf. Alte Spielstände beginnen auf einer passenden Stufe, „Alles freischalten“ steht in den Einstellungen. Was einen Ort ausmacht (Schutt, Glashaus), ist nie gesperrt.
+
+**S4, Zweck der Ernte (29, 43–46):** verschenken und kochen, Nachkochbares zu den Rezepten, je Garten ein Ziel mit eigenem Maß und eigener Grenze.
+
+**Vor S2 und S4 zu entscheiden:** Kein Geld, auch nicht auf Island (Vorschlag: Strom als Maß)? Mangel ohne Verlust? Andere Gärten stehen still, solange man weg ist (16)? Planen erst nach dem ersten Gartenjahr oder auf Wunsch?
+
+**Einzeln, später:** mehrere Teiche (8), Klettern auf der Leiter (11), Rauchen (23), Hund beim Planen (33), Hund wie auf Davids Foto (N8), Erntebehälter je Region (N10).
 
 ## Später oder nur bei Bedarf
 Von David am 23.12. so eingeordnet, noch ohne Termin.
@@ -249,6 +268,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | X | `v0.53`–`v0.56` | Tutorial, Begrüßung, Ziele mit Weg, einmalige Hinweise, klarere Zeichen, Rundgang, mehr Garten am Handy |
 | Y | `v0.57` | offen für jede Region: Kataloge, Gelände, Fehlendes mit Grund, Klima überall |
 | R | `v0.64` | Ort und Jahr entscheiden, was es gibt; Mähroboter und Helfer auf Rollen |
+| S1 | `v0.68` | Fehler aus dem zweiten Spieltest, Modus-Knopf am Handy |
 
 ## Arbeitsweise
 - Gearbeitet wird auf einem `claude/…`-Zweig. Veröffentlicht wird durch Übernahme nach `claude/vigilant-curie-2dicyl`, dem Hauptzweig; dort muss das Spiel immer laufen.

@@ -21,7 +21,7 @@ const vorhBeetFrei = (s) => { const ref = { id: s.id, spec: s, nx: s.nx, nz: s.n
   return (x, z) => { if (!A.frei(x, z)) return null; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) if (onPath(x + a * w, z + b * d)) return null; const nah = (o, r) => o && Math.abs(o.x - x) < w + r && Math.abs(o.z - z) < d + r;
     if (GARD.beds.some((o) => o.id !== s.id && Math.abs(o.x - x) < w + (o.nx || 4) * CELL / 2 + 0.5 && Math.abs(o.z - z) < d + (o.nz || 3) * CELL / 2 + 0.5)) return null;
     if ([GARD.heap, GARD.heap2, GARD.bath, GARD.scare].some((o) => nah(o, 0.8)) || nah(GARD.pond, 1.6) || dekoList().some((o) => nah(o, DEKO_KAT[o.k].r + 0.3)) || GARD.trees.some((t) => nah(t, 0.7)) || nutzIn(x, z, Math.max(w, d) + 0.3) || tankNah(x, z, w + 0.4)) return null; return { x, z }; }; };
-const neuesBeet = () => ({ id: ROMAN.find((r) => !GARD.beds.some((s) => s.id === r)) || 'N' + GARD.beds.length, name: 'Neues Beet', x: 0, z: -0.2, type: 'boden', h: 0.1, nx: 6, nz: 3, cells: Array.from({ length: 18 }, () => ['.', 1, []]) });
+const neuesBeet = () => ({ id: ROMAN.find((r) => !GARD.beds.some((s) => s.id === r)) || 'N' + GARD.beds.length, name: '', x: 0, z: -0.2, type: 'boden', h: 0.1, nx: 6, nz: 3, cells: Array.from({ length: 18 }, () => ['.', 1, []]) });
 const vorhSpec = (id) => GARD.beds.find((s) => s.id === id);
 const beetSetz = (id, x, z) => { packGarden(); const s = vorhSpec(id); if (!s) return false; s.x = x; s.z = z; applyGarden(false); return true; };
 const beetLeer = (id, d) => { const b = BEDS.find((q) => q.id === id); return !!b && b.cells.every((c) => czFree(c, d)); };

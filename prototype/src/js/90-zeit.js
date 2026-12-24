@@ -125,8 +125,8 @@ const layoutBars = () => {
   vp.t = mq.matches ? (document.body.classList.contains('guiding') ? 134 : 124) : 96; vp.b = onStage ? strip.offsetHeight + 12 : chipsBot ? 74 : mq.matches ? 18 : 0;
   applyCam();
 };
-const kopfEl = document.querySelector('.asHead');
-const placeStrip = () => { if (mq.matches) $('#app').appendChild(kopfEl); else sheetBtn.after(kopfEl); if (mq.matches || quer.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
+const kopfEl = document.querySelector('.asHead'); // am Handy leer und ausgeblendet: Stufe und Menü stehen oben (#modeBtn, #czNav)
+const placeStrip = () => { (mq.matches ? $('#czNav') : kopfEl).appendChild(infoBtn); if (mq.matches || quer.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
 mq.addEventListener('change', placeStrip); quer.addEventListener('change', placeStrip);
 $('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribute('aria-pressed', st.strip); layoutBars(); if (st.strip) scheduleThumbs(50); };
 // 4-Tab-Seitenleiste (Desktop & Handy): Heute · Garten · Bücher · Zeit
@@ -168,14 +168,16 @@ addEventListener('pointermove', (e) => {
 ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => { lblZug = null; }));
 // Beschriftungen neu, sobald sich die Beete ändern (Löschen, Hinzufügen, Umbenennen)
 let lbls = [];
-const buildLbls = () => {
+let lblVer = ''; // Namen folgen der Bepflanzung
+const buildLbls = () => { lblVer = planVer + '|' + Math.floor(st.day);
   lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '">' + (beetDe(b.title) ? esc(b.title) + '<small>' + beetDe(b.title) + '</small>' : beetN(b)) + '</button>').join('');
-  lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => focusBed(+el.dataset.bed); });
+  lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => { if (!toolTap({ b: BEDS[+el.dataset.bed] })) focusBed(+el.dataset.bed); }; });
 };
 buildLbls();
 const NODE = [[-18, -1], [-27, 1], [-36, -1]];
 const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * vp.w, (1 - v.y) / 2 * vp.h]; };
 const placeOverlay = () => {
+  if (lblVer !== planVer + '|' + Math.floor(st.day)) { lblVer = planVer + '|' + Math.floor(st.day); lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; if (b && !beetEigen(b)) el.innerHTML = beetN(b); }); }
   lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; el.classList.toggle('dim', !!(b && b.sdim)); });
   const garden = st.lvl === 'garden' && !st.roots;
   const stR = stageEl.getBoundingClientRect();
@@ -207,7 +209,7 @@ const placeOverlay = () => {
     el.style.left = r1(cx) + 'px'; el.style.top = r1(top) + 'px';
     { const l = cx - w / 2, o = top - h, F = chr.visible && isCozy() ? proj(FIG.x, CHRH / 2, FIG.z) : null, B = bubble.hidden ? null : [parseFloat(bubble.style.left) || 0, parseFloat(bubble.style.top) || 0, bubble.offsetWidth, bubble.offsetHeight, bubble.classList.contains('below')], by = B && (B[4] ? B[1] : B[1] - B[3] - 10);
       el.classList.toggle('leise', !!((B && l < B[0] + B[2] / 2 && l + w > B[0] - B[2] / 2 && o < by + B[3] && top > by) || (F && st.watch && F[0] > l && F[0] < l + w && F[1] > o && F[1] < top)));
-      el.classList.toggle('still', st.watch && performance.now() - tippT > 6000); }
+      el.classList.toggle('still', !toolArm && (st.watch || (isCozy() && mq.matches)) && performance.now() - tippT > 6000); }
   });
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();
   if (garden || !lk || !c.spr.visible) { tag.style.display = 'none'; hots.forEach((b) => { b.style.display = 'none'; }); return; }

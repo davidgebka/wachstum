@@ -1,6 +1,6 @@
 // Handy: Tabs, Chips in einer Zeile, Dialoge passen auf den Bildschirm
 const { test, expect } = require('@playwright/test');
-const { open, reiter, menue } = require('./helpers');
+const { open, reiter, menue, stufe } = require('./helpers');
 
 test('Handy-Ansicht: Tabs und Zeit-Bereich', async ({ page }) => {
   const errors = await open(page);
@@ -18,7 +18,7 @@ test('Handy-Ansicht: Tabs und Zeit-Bereich', async ({ page }) => {
 
 test('Handy im Cozy-Modus: Panel, Jahreszeiten, Figuren-Editor passen', async ({ page }) => {
   const errors = await open(page);
-  await page.click('#modeSeg [data-m=cozy]');
+  await stufe(page, 'cozy');
   await menue(page, 'chrEdit');
   await page.waitForSelector('#chrPrev');
   const box = await page.locator('#dlg').boundingBox();
@@ -73,7 +73,7 @@ test('Handy: untere Leiste wegklappen zum Zuschauen, bleibt gespeichert, Beet an
   const g = await page.locator('#sheetTog').boundingBox();
   await page.mouse.move(g.x + g.width / 2, g.y + 8); await page.mouse.down(); await page.mouse.move(g.x + g.width / 2, g.y + 80, { steps: 4 }); await page.mouse.up();
   await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('#modeSeg')).toBeVisible(); // die Stufenwahl bleibt auch bei zugeklappter Leiste (v0.43)
+  await expect(page.locator('#modeBtn')).toBeVisible(); // die Stufenwahl bleibt auch bei zugeklappter Leiste (v0.43)
   await expect(page.locator('#secPlant')).toBeHidden();
   await expect(page.locator('#sheetTog')).toContainText('Leiste zeigen');
   await page.waitForTimeout(300);
@@ -95,25 +95,23 @@ test('Handy: untere Leiste wegklappen zum Zuschauen, bleibt gespeichert, Beet an
   await expect(page.locator('#secPlant')).toBeHidden();
   // ein Beet antippen heißt: etwas tun wollen, die Leiste geht auf
   await page.evaluate(() => window.__api.focus(0, 0));
-  await expect(page.locator('#modeSeg')).toBeVisible();
+  await expect(page.locator('#modeBtn')).toBeVisible();
   await expect(page.locator('#sheetTog')).toHaveAttribute('aria-expanded', 'true');
   expect(errors).toEqual([]);
 });
 
 // Etappe 2: der Stufen-Umschalter und das Tutorial passen aufs Handy
-test('Handy: Stufen-Umschalter mit vier Stufen und Tutorial-Hinweis passen', async ({ page }) => {
+test('Handy: Modus-Knopf und Tutorial-Hinweis passen', async ({ page }) => {
   const errors = await open(page, { keepTour: true, before: (p) => p.addInitScript(() => { if (sessionStorage.getItem('e2m')) return; sessionStorage.setItem('e2m', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } }) });
   const sp = '/tmp/claude-0/s/558714341856/scratchpad/';
   await page.waitForSelector('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=fresh]');
   await page.waitForTimeout(500);
   const w = page.viewportSize().width;
-  const r = await page.evaluate(() => [...document.querySelectorAll('#modeSeg button')].map((b) => { const q = b.getBoundingClientRect(); return { t: b.textContent, l: q.left, r: q.right, h: q.height, clip: b.scrollWidth > b.clientWidth }; }));
-  expect(r.map((b) => b.t)).toEqual(['Zuschauen', 'Mithilfe', 'Gärtnern', 'Planen']);
-  r.forEach((b) => { expect(b.l).toBeGreaterThanOrEqual(0); expect(b.r).toBeLessThanOrEqual(w); expect(b.h).toBeGreaterThanOrEqual(30); expect(b.clip).toBe(false); });
+  const r = await page.locator('#modeBtn').boundingBox(); expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(w); expect(r.height).toBeGreaterThanOrEqual(44); await expect(page.locator('#modeBtn')).toContainText('Gärtnern');
   await page.screenshot({ path: sp + 'e2-umschalter-handy.png' });
   // gesperrt: ein Tipp auf „Planen“ tut nichts und sagt, woran es liegt
-  await page.click('#modeSeg [data-m=plan]', { force: true });
+  await page.locator('#modeBtn').click({ force: true });
   await expect(page.locator('#toast')).toContainText('kommt im Tutorial');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy');
   const c = await page.locator('#coach').boundingBox();
@@ -121,8 +119,7 @@ test('Handy: Stufen-Umschalter mit vier Stufen und Tutorial-Hinweis passen', asy
   await page.evaluate(() => { window.__st.tut = { i: 7, fr: ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen'] }; document.body.appendChild(document.createElement('i')); });
   await page.waitForTimeout(500);
   await page.screenshot({ path: sp + 'e2-tutorial-handy-planen.png' });
-  await page.click('#modeSeg [data-m=plan]');
-  expect(await page.evaluate(() => [window.__api.stufe(), window.__api.tut().tut])).toEqual(['plan', null]);
+  await page.locator('#modeBtn').click(); await expect.poll(() => page.evaluate(() => [window.__api.stufe(), window.__api.tut().tut])).toEqual(['plan', null]);
   expect(errors).toEqual([]);
 });
 

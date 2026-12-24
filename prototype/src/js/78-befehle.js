@@ -176,5 +176,5 @@ CMD.harvest = (bedId, k, day, nb) => {
 // Eigener Garten von vorn: alle einjährigen Pflanzungen streichen, mehrjährige bleiben (Erdbeeren)
 CMD.fresh = () => {
   pushUndo(); cells.forEach((c) => { c.plan = c.plan.filter((p) => isPerennial(p.k)); c.cut = [null, null, null]; if (!c.plan.length) c.mulch = false; c.ch = mainK(c); });
-  packGarden(); GARD.beds.forEach((s) => { s.name = 'Eigenes Beet'; s.roof = false; s.twigs = false; }); applyGarden(false);
+  packGarden(); GARD.beds.forEach((s) => { s.name = ''; s.roof = false; s.twigs = false; }); applyGarden(false);
 };

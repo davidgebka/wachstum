@@ -70,11 +70,11 @@ const focusCell = (k) => {
   refresh(true);
 };
 const unfocus = () => focusBed(st.bed);
+// Zoomen ändert nur die Ansicht: Ins Beet geht es nur durch Antippen. Wer aus einem Beet weit herauszoomt, ist wieder im Garten.
 const autoLevel = () => {
   const p = curPPM();
   if (st.lvl === 'plant' && p < fitBed(BEDS[st.bed]) * 1.5) { st.lvl = 'bed'; setClose(false); refresh(true); }
   else if (st.lvl === 'bed' && p < fitBed(BEDS[st.bed]) * 0.5) { st.lvl = 'garden'; drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
-  else if (st.lvl === 'garden' && !st.tsel && p > fitGarden() * 3.2) { let best = 0, bd = 1e9; BEDS.forEach((b, n) => { const dd = Math.hypot(b.x - st.tx, b.z - st.tz); if (dd < bd) { bd = dd; best = n; } }); st.bed = best; st.lvl = 'bed'; if (cells[st.sel].b !== BEDS[best]) st.sel = firstPlant(BEDS[best]); drawWheel(); updWheel(); scheduleThumbs(); refresh(true); }
 };
 // Eingabe
 const ptrs = new Map(); let gest = null, moved = 0, lastTap = 0;
@@ -103,7 +103,7 @@ const hitAt = (x, y) => {
   const pc = pickAt(x, y); if (pc) out.push({ k: pc.plant ? 'pflanze' : 'beet', ref: pc.c, dist: pc.d });
   if (st.lvl === 'garden') { const h = huelleTreffer(rc); if (h && !(pc && pc.c.b.n === h.b)) out.push({ k: 'beet', ref: BEDS[h.b].cells[0], dist: h.d + 3 }); } // Dach und Wände führen zum Beet darunter
   if (!st.brush) { const t = pickTree(x, y); if (t) out.push({ k: 'baum', ref: t.id, dist: t.d }); }
-  if (st.lvl === 'garden' && !st.brush && !st.gedit) { const o = objPick(x, y, true); if (o) out.push({ k: o.k === 'fig' ? 'figur' : 'obj', ref: o, dist: o.d }); }
+  if (st.lvl === 'garden' && !st.brush && !st.gedit) { const o = objPick(x, y, true); if (o) out.push({ k: o.k === 'fig' ? 'figur' : 'obj', ref: o, dist: o.d }); const dk = dekoPickAt(x, y); if (dk) out.push({ k: 'deko', ref: dk.k.slice(5), dist: dk.d }); }
   // Die Figur lässt sich in Gärtnern auch in der Beetansicht antippen (dort bleibt man nach dem Gießen oft stehen)
   else if (isCozy() && !st.brush && !st.gedit) { const o = objPick(x, y, true); if (o && o.k === 'fig') out.push({ k: 'figur', ref: o, dist: o.d }); }
   const tl = faunaG.visible && !st.roots ? tapList() : [];
@@ -176,6 +176,7 @@ const endPtr = (e) => {
       if (h && h.k === 'baum') { if (isCozy() && ripeTree(treeById(h.ref) || {}, today()).length) { czPickShow(treeById(h.ref)); lastTap = now; return; } objClose(); const w = waldById(h.ref); if (w) waldInfo(w); else selectTree(h.ref); lastTap = now; return; }
       // Kompost, Tonne, Schuppen, Figur: kleines Menü am Objekt; ein Tipp ins Leere schließt ein offenes Menü
       if (h && (h.k === 'obj' || h.k === 'figur')) { objShow(h.ref); lastTap = now; return; }
+      if (h && h.k === 'deko') { openDekoObj(h.ref); lastTap = now; return; }
       if (!h && objTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
       if (!h && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; folgeAn(); walkTo(g.x, g.z); } }
       if (c) {

@@ -80,8 +80,12 @@ const nmK = (k) => (k.slice(0, 2) === 'n:' ? (NWARE[k.slice(2)] || { n: k }).n :
 // beetQ: im Satz, Beet „Gemüsebeet“; die Nummer nur noch, wenn ein Name fehlt oder doppelt ist
 const beetDe = (t) => (REG.beetDe || {})[t] || '';
 const beetVon = (b) => (b && b.id ? b : BEDS.find((q) => q.id === b)) || { id: b };
-const beetN = (x) => { const b = beetVon(x), t = String(b.title || '').replace(/[<>"]/g, ''); return !t ? 'Beet ' + b.id : (beetDe(b.title) || t) + (BEDS.some((q) => q !== b && q.title === b.title) ? ' ' + b.id : ''); };
-const beetQ = (x) => { const b = beetVon(x); return b.title ? 'Beet „' + beetN(b) + '“' : 'Beet ' + b.id; };
+// Ohne eigenen Namen heißt ein Beet nach dem, was darin wächst („Tomate & Basilikum“), leer nach seiner Nummer
+const NAMENLOS = ['', 'Beet', 'Eigenes Beet', 'Neues Beet'];
+const beetInhalt = (b) => { if (!b.cells) return ''; const N = {}; b.cells.forEach((c) => c.plan.forEach((p) => { if (p.k !== '.' && !(st.day > p.e)) N[p.k] = (N[p.k] || 0) + 1; })); const L = Object.keys(N).sort((a, c) => N[c] - N[a]).slice(0, 2).map(nmK); return L.join(' & '); };
+const beetEigen = (b) => !NAMENLOS.includes(String(b.title || '').trim());
+const beetN = (x) => { const b = beetVon(x), eig = beetEigen(b), t = eig ? String(b.title).replace(/[<>"]/g, '') : beetInhalt(b); if (!eig) return !t ? 'Beet ' + b.id : t + (BEDS.some((q) => q !== b && !beetEigen(q) && beetInhalt(q) === t) ? ' ' + b.id : ''); return !t ? 'Beet ' + b.id : (beetDe(b.title) || t) + (BEDS.some((q) => q !== b && q.title === b.title) ? ' ' + b.id : ''); };
+const beetQ = (x) => { const b = beetVon(x); const n = beetN(b); return /^Beet /.test(n) ? n : 'Beet „' + n + '“'; };
 const beetQs = (L) => L.map((x) => beetQ(x)).map((s, i) => (i ? s.replace(/^Beet (?=„)/, '') : s)).join(', ');
 const cleanTxt = (v, n) => String(v == null ? '' : v).replace(/[<>"'`]/g, '').slice(0, n);
 const fin = (v, a, b, def) => (Number.isFinite(+v) ? Math.max(a, Math.min(b, +v)) : def);

@@ -12,10 +12,10 @@ const KENN = {
   ernten: { n: 'Ernten', el: ['[data-act=czHarvest]', '.czGo[data-a^=harvest]'], ziel: ['[data-act=czHarvest]', '.czGo[data-a^=harvest]'] },
   kompost: { n: 'Kompost', el: ['.czAct[data-t=comp]', '.czGo[data-a=comp]', '.czGo[data-a=turn]', '[data-o=comp]', '[data-o=turn]'], ziel: ['.czAct[data-t=comp]', '.czGo[data-a=comp]', '.czGo[data-a=turn]', '.czBed'] },
   wuenschen: { n: 'Wünschen', el: ['[data-act=czWish]', '[data-act=czWishGo]'], ziel: ['[data-act=czWish]'] },
-  planen: { n: 'Planen', el: ['[data-kenn=planen]'], ziel: ['[data-kenn=planen]'] },
+  planen: { n: 'Planen', el: ['[data-kenn=planen]'], ziel: ['[data-kenn=planen]', '#modeBtn'] },
   // Spätere Freischaltungen ohne eigenen Schritt: frei, sobald das Tutorial zu Ende ist
   baeume: { n: 'Bäume', el: ['[data-act=czTreeShop]', '[data-act=addTree]', '[data-o=tree]', '.czGo[data-a^="T:"]:not([data-a="T:hotel"])', '.czGo[data-a=cut]'], ziel: ['[data-act=czTreeShop]'] },
-  zuschauen: { n: 'Zuschauen', el: ['[data-kenn=zuschauen]'], ziel: ['[data-kenn=zuschauen]'] },
+  zuschauen: { n: 'Zuschauen', el: ['[data-kenn=zuschauen]'], ziel: ['[data-kenn=zuschauen]', '#modeBtn'] },
   nisthilfe: { n: 'Nisthilfe', el: ['.czGo[data-a="T:hotel"]', '[data-act=tStruct][data-k=hotel]'], ziel: ['.czGo[data-a="T:hotel"]'] },
   rundgang: { n: 'Rundgang', el: ['[data-act=czRund]'], ziel: ['[data-act=czRund]'] },
   jahr: { n: 'Jahr abschließen', el: ['[data-act=czYear]'], ziel: ['[data-act=czYear]'] },

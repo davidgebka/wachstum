@@ -41,7 +41,7 @@ const RASTSPOT = {
   bank: () => {
     const ds = GARD.deko || [], tables = ds.filter((d) => TISCHE.includes(d.k));
     let best = null, bd = Infinity;
-    ds.filter((d) => d.k === 'holzbank').forEach((b) => {
+    ds.filter((d) => SITZBANK.includes(d.k)).forEach((b) => {
       const s = seatOf(b); if (!s) return;
       const t = tableAt(tables, b), td = t ? Math.hypot(t.x - b.x, t.z - b.z) : Infinity;
       if (!best || td < bd) { bd = td; best = seatSpot('bank', b, s, t); }
@@ -58,6 +58,8 @@ const rastSpot = (d) => {
   const sunny = !rain && (WX.sun ? WX.sun[q] >= 4 : WX.rain[q] < 1);
   const get = (list) => list.map((k) => RASTSPOT[k] && RASTSPOT[k]()).filter(Boolean);
   const bank = RASTSPOT.bank(), baum = RASTSPOT.baum(), stuhl = RASTSPOT.stuhl();
+  // Schnee fällt oder liegt: auf eine Bank, einen Stuhl oder unter ein Dach, nie auf den Boden unter dem Baum
+  if (wxNow.snow > 0 || schneeDa()) { const w = bank || stuhl || RASTSPOT.casita() || get(['werkbank', 'schwelle']).find((x) => x.roof); if (w) return w; }
   // Bei Regen: lieber unter einen Baum stellen/setzen; sonst Dachüberstand/Werkbank
   if (rain) return RASTSPOT.casita() || baum || get(P.regen || ['werkbank', 'schwelle']).filter((x) => x.roof)[0] || get(P.ort)[0] || null;
   // Bei Bank + Tisch hat die Bank immer Vorrang (außer es ist heiß/sonnig und die Bank steht in der prallen Sonne)

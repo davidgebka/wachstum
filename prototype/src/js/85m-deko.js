@@ -16,9 +16,9 @@ const DEKO_KAT = kat('DEKO_KAT', {
     std: { n: 'Holzbank', c: TOPF.bronze, c2: TOPF.holz }
   },
   gelbebank: {
-    n: 'Gelbe Bank', desc: 'Schmale Bank aus drei Brettern mit ausgestellten Beinen. Zum Sitzen von beiden Seiten.',
+    n: 'Buchbank', desc: 'Schmale Bank aus drei Brettern mit ausgestellten Beinen. Zum Sitzen von beiden Seiten.',
     unlock: '', r: 0.8, m: [0.8, 0.14], s: 1, bau: 'gelbebank',
-    std: { n: 'Gelbe Bank', c: TOPF.ocker, c2: TOPF.stroh }
+    std: { n: 'Buchbank', c: TOPF.ocker, c2: TOPF.stroh }
   },
   metalltisch: {
     n: 'Metalltisch', desc: 'Runder Beistelltisch für Kanne, Tasse und Samentüten.',
@@ -226,7 +226,9 @@ const dekoHalb = (o) => { const [w, d] = DEKO_KAT[o.k].m; return (o.r || 0) % 2 
 const dekoSpotAt = (x, z, k, r) => {
   const def = DEKO_KAT[k]; if (!def) return null; x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20;
   const [w, d] = dekoHalb({ k, r }), rund = []; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) rund.push([x + a * w, z + b * d]);
-  if (rund.some(([a, b]) => !inLawn(a, b, 0.02) || gelSperre(a, b, gelKey()) || imBach(a, b, 0.1) || aufBruecke(a, b) || hSperrt(a, b, 0.05) || (b - z && terraceY(a, b) !== terraceY(x, z)))) return null;
+  // Bank und Stuhl dürfen direkt an die Hauswand; der Weg der Figur hält dort weiter Abstand
+  const wand = SITZE.includes(k) || k === 'holzbank', V = wand && veranda(), anWand = (a, b) => !!V && a >= V.x0 + 0.02 && a < V.x0 + 0.45 && b > V.z0 + 0.12 && b < V.z1 - 0.12;
+  if (rund.some(([a, b]) => !inLawn(a, b, 0.02) || (gelSperre(a, b, gelKey()) && !(wand && anWand(a, b))) || imBach(a, b, 0.1) || aufBruecke(a, b) || hSperrt(a, b, 0.05) || (b - z && terraceY(a, b) !== terraceY(x, z)))) return null;
   const deko = dekoList(); if (deko.some((o) => { const [ow, od] = dekoHalb(o); return Math.abs(o.x - x) < w + ow + 0.03 && Math.abs(o.z - z) < d + od + 0.03; })) return null;
   // Beete, Bäume, Schuppen, Tonne, Kompost, Teich: dieselbe Liste wie für die Wege der Figur, die dort noch 0,15 m Luft hat
   const alt = GARD.deko; let bl; GARD.deko = []; try { bl = blockers(); } finally { GARD.deko = alt; }

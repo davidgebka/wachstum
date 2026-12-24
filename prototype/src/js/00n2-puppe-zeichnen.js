@@ -158,6 +158,8 @@ const NATIV_PUP = (() => {
   const kuppel = (g, x, y0, r, tl, tr) => { g.beginPath(); g.moveTo(x - r + tl * 0.12, y0 + tl); g.lineTo(x - r, y0); g.arc(x, y0, r, Math.PI, 0); g.lineTo(x + r - tr * 0.12, y0 + tr); g.quadraticCurveTo(x, y0 + (tl + tr) / 2 + (tl && tr ? 4 : 0), x - r + tl * 0.12, y0 + tl); g.closePath(); g.fill(); };
   // Um wie viel ein Hut tiefer sitzt als seine Zeichnung; das Haar wird auf derselben Höhe abgeschnitten
   const hutTief = (c) => { const h = c.hat, a = c.angle, hinten = a === 'b' || a === 'qb'; return h === 'kapuze' || h === 'kranz' || h === 'stirnband' ? 0 : h === 'kappe' || h === 'basecap' ? 1.5 : h === 'muetze' || h === 'woll' || h === 'basken' || h === 'kopftuch' ? (hinten ? 7 : a === 's' ? 3 : 1) : hinten ? 4 : 0; };
+  // Haar unter dem Hut: neben ihm fällt volles Haar rund ab, nicht wie mit dem Lineal geschnitten
+  const hutClip = (g, cx, c) => { const y0 = 83 - 14.5 + hutTief(c), u = y0 + 120; g.beginPath(); g.moveTo(cx - 52, u); g.lineTo(cx - 52, y0 + 26); g.quadraticCurveTo(cx - 42, y0 + 2, cx - 24, y0); g.lineTo(cx + 24, y0); g.quadraticCurveTo(cx + 42, y0 + 2, cx + 52, y0 + 26); g.lineTo(cx + 52, u); g.closePath(); g.clip(); };
   const drawHat = (g, cx, hy, c) => {
     const hat = c.hat; if (!hat || hat === 'keiner') return;
     const kahl = c.hair === 'glatze', eng = hat === 'kappe' || hat === 'basecap' || hat === 'muetze' || hat === 'woll' || hat === 'basken' || hat === 'kopftuch', a = c.angle;
@@ -763,7 +765,7 @@ const NATIV_PUP = (() => {
     if (c.hair === 'dutt' && !fullHat) drawBezList(g, B.bun, hairMap);
     if (c.hair !== 'glatze' && !hood) { // unter der Kapuze steckt das hintere Haar in der Jacke
       g.save();
-      if (fullHat) { g.beginPath(); g.rect(cx - 50, 83 - 14.5 + hutTief(c), 100, 120); g.clip(); }
+      if (fullHat) hutClip(g, cx, c);
       if (c.hair === 'afro') afroWolke(g, c, cx, hairD);
       else if (c.hair === 'locken') {
         g.fillStyle = hairD;
@@ -775,7 +777,7 @@ const NATIV_PUP = (() => {
           g.quadraticCurveTo(cx - 15, 134, cx - 5, 141); g.bezierCurveTo(cx + 1, 122, cx + 2, 96, cx - 6, 74); g.closePath(); g.fill();
         } else {
           const ox = isQ ? -2.5 : isQb ? 2.5 : 0;
-          g.beginPath(); g.moveTo(cx - 24 + ox, 75); g.bezierCurveTo(cx - 31 + ox, 99, cx - 30 + ox, 127, cx - 24 + ox, 141);
+          g.beginPath(); if (isBack) g.arc(cx + ox, 78, 24.5, 0, Math.PI, true); g.moveTo(cx - 24 + ox, 75); g.bezierCurveTo(cx - 31 + ox, 99, cx - 30 + ox, 127, cx - 24 + ox, 141);
           g.quadraticCurveTo(cx - 14 + ox, 134, cx - 9 + ox, 143); g.quadraticCurveTo(cx + ox, 135, cx + 9 + ox, 143);
           g.quadraticCurveTo(cx + 14 + ox, 134, cx + 24 + ox, 141); g.bezierCurveTo(cx + 30 + ox, 127, cx + 31 + ox, 99, cx + 24 + ox, 75); g.closePath(); g.fill();
         }
@@ -1095,6 +1097,8 @@ const NATIV_PUP = (() => {
     if (c.beard.includes('kinn') && c.beard.includes('wangen') && c.expr === 'neutral') skipFace.add('mouth');
     const eigen = c.face !== 'normal' && !isBack && F;
     if (eigen) ['eye', 'brow', 'nose', 'mouth'].forEach((t) => skipFace.add(t));
+    // Schräg von hinten ist die Kopfvorlage hinten offen (sie rechnet mit vollem Haar): ganzen Schädel darunterlegen, sonst scheint der Boden durch
+    if (isQb && c.hair !== 'glatze') { g.fillStyle = c.skin; g.beginPath(); g.ellipse(cx + (c.hair === 'kurz' ? 0 : 5), 84, c.hair === 'kurz' ? 21 : 17, c.hair === 'kurz' ? 23 : 20, 0, 0, Math.PI * 2); g.fill(); }
     drawBezList(g, B.head, headMap, { skipTags: skipFace });
 
     if (!isBack && F) {
@@ -1113,12 +1117,15 @@ const NATIV_PUP = (() => {
     if (c.hair !== 'glatze' && !(hood && isBack)) {
       g.save();
       if (hood) { g.beginPath(); hoodFace(g, cx, 83, ang); g.clip(); }
-      else if (fullHat) { g.beginPath(); g.rect(cx - 50, 83 - 14.5 + hutTief(c), 100, 120); g.clip(); }
+      else if (fullHat) hutClip(g, cx, c);
       if (c.hair === 'afro' && isBack) afroWolke(g, c, cx, c.hairCol);
       else if (c.hair === 'locken' || c.hair === 'afro') {
         drawBezList(g, B.hairF, hairMap, { onlyRoles: new Set(['S']) });
         g.fillStyle = c.hairCol;
         (LOCKEN_FRONT[ang] || LOCKEN_FRONT.f).forEach(([ox, oy, rr]) => { g.beginPath(); g.arc(cx + ox, 83 + oy, rr, 0, Math.PI * 2); g.fill(); });
+      } else if (c.hair === 'kurz' && isBack) { // Hinterkopf mit rundem Nackenansatz
+        g.fillStyle = c.hairCol; g.beginPath(); g.arc(cx, 80, 22.5, Math.PI, 0); g.quadraticCurveTo(cx + 22, 92, cx + 16, 97); g.quadraticCurveTo(cx, 103, cx - 16, 97); g.quadraticCurveTo(cx - 22, 92, cx - 22.5, 80); g.closePath(); g.fill();
+        if (isQb) { g.fillStyle = c.skin; g.beginPath(); g.ellipse(cx + 18, 89, 3.4, 5.2, 0.1, 0, Math.PI * 2); g.fill(); }
       } else if (c.hair === 'kurz') {
         g.save(); g.beginPath(); g.rect(cx - 50, 43, 100, 44); g.clip();
         drawBezList(g, B.hairF, hairMap);

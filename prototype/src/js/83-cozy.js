@@ -170,7 +170,7 @@ const czPantry = (d) => {
 const czBed = (c, d) => {
   const b = c.b, m = moodOf(c, d), p = phaseOf(c, d), dd = dI(d), fd = Math.floor(d);
   let h = czHead(d);
-  h += '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + beetN(b) + '</b><button class="btn ghost" data-act="bedMove" data-id="' + b.id + '">Umsetzen</button></div>';
+  h += '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="bedNm" data-act="bedNm" data-id="' + b.id + '" aria-label="' + beetN(b) + ': Beet umbenennen"><b>' + beetN(b) + '</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button><button class="btn ghost" data-act="bedMove" data-id="' + b.id + '">Umsetzen</button></div>';
   // die ausgewählte Pflanze
   const pi = p ? c.plan.indexOf(p) : -1;
   h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + (p ? nmK(p.k) : c.mulch ? 'Freies Feld mit Mulch' : 'Freies Feld') + '</b>' + (p ? '<span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' : '') + (p && YLD[p.k] ? starSVG(starsN(c.yf[pi])) : '') + '<span class="czSt">' + esc(czStage(c, d)) + '</span>' + (TIP[m.k] ? '<span class="czTip">' + (bedKann(b, MOODACT[m.k]) ? TIP[m.k] : bedFeld(b, 'tip') || '') + '</span>' : '') + (st.lupe ? '<small>' + esc(m.why) + '</small>' : '') + '</div></div>';
@@ -410,7 +410,12 @@ const cozyLeave = () => { layoutBars(); cubeSize(); scheduleThumbs(120); toastLa
 $('#czL').onclick = $('#vLinks').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
 $('#czHome').onclick = () => goGarden(true);
 document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
-const updModeSeg = () => { const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
+// Handy: ein Knopf, der reihum durch die Stufen geht (Spieletest 2, Punkt 13). Umgeschaltet wird erst nach einer kurzen Pause, damit man an „Planen“ vorbeikommt, ohne es auszulösen
+const STUFEN = [['watch', 'Zuschauen'], ['hilf', 'Mithilfe'], ['cozy', 'Gärtnern'], ['plan', 'Planen']], MODEWART = 1100; let modeWahl = null, modeT = 0;
+const modeZeig = () => { const k = modeWahl || stufeOf(), n = STUFEN.findIndex((q) => q[0] === k), b = $('#modeBtn'); b.classList.toggle('wartet', !!modeWahl);
+  b.innerHTML = '<i aria-hidden="true">' + STUFEN.map((q, i) => '<u' + (i === n ? ' class="an"' : '') + '></u>').join('') + '</i>' + STUFEN[n][1]; b.setAttribute('aria-label', 'Stufe: ' + STUFEN[n][1] + '. Antippen für die nächste'); };
+$('#modeBtn').onclick = () => { let n = STUFEN.findIndex((q) => q[0] === (modeWahl || stufeOf())); do n = (n + 1) % 4; while (n < 2 && !frei('zuschauen')); modeWahl = STUFEN[n][0]; modeZeig(); clearTimeout(modeT); modeT = setTimeout(() => { const k = modeWahl; modeWahl = null; setStufe(k); modeZeig(); }, MODEWART); };
+const updModeSeg = () => { modeZeig(); const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------
 // Aussehen und Name: gespeichert, ohne jede Wirkung auf die Simulation; Kategorien & Stücke offen aus PUP_KAT / REG.chr (E18)
 const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', over: 'Darüber', overC: 'Farbe darüber', face: 'Gesicht', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Accessoires', freckles: 'Haut', bade: 'Zum Baden', badeC: 'Farbe zum Baden' };
@@ -487,9 +492,9 @@ const chrEdit = (first) => {
       // Körperbilder ohne Haar/Extras, Kopf-Kategorien ohne Hut, damit Frisur, Bart und Brille frei sichtbar sind
       const clearHead = (k === 'hair' || k === 'beard' || k === 'glasses') ? { hat: 'keiner' } : {};
       const c2 = Object.assign({}, ch, CHRM[k] ? CHRM[k].nur(v) : { [k]: v }, clearHead, k === 'face' || k === 'freckles' ? { hair: 3, hat: 'keiner', beard: 'keiner', glasses: 'keine' } : [CHR_TOP, CHR_LEG, CHR_FEET, CHR_OVER].includes(row[2]) ? { hair: 3, extra: 'keins', beard: 'keiner' } : {});
-      if (k === 'over') overKontrast(c2); if (k === 'bade') Object.assign(c2, badeKleid(c2));
+      if (k === 'bade') Object.assign(c2, badeKleid(c2));
       chrCrop(b.querySelector('canvas'), (g) => drawChr(g, c2, 'idle', 0, false), ...row[2]); });
-    box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; hist.push(Object.assign({}, ch)); if (CHRM[k]) CHRM[k].um(ch, b.dataset.v); else ch[k] = chrIdx(k) ? +b.dataset.v : b.dataset.v; if (k === 'over') overKontrast(ch); wxZeig(k === 'bade' || k === 'badeC'); keep(); opts(); const n = box.querySelector('[data-k="' + k + '"][data-v="' + b.dataset.v + '"]'); if (n) n.focus(); }; });
+    box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; hist.push(Object.assign({}, ch)); if (CHRM[k]) CHRM[k].um(ch, b.dataset.v); else ch[k] = chrIdx(k) ? +b.dataset.v : b.dataset.v; wxZeig(k === 'bade' || k === 'badeC'); keep(); opts(); const n = box.querySelector('[data-k="' + k + '"][data-v="' + b.dataset.v + '"]'); if (n) n.focus(); }; });
     const gl = hatLocked(ch.hat) ? GOALS.find((x) => x[0] === HATGOAL[ch.hat]) : null;
     const wn = chrWxNote(ch);
     $('#chrHint').textContent = (gl ? CHRN[ch.hat] + ' kommt mit dem Ziel „' + gl[1] + '“. Zum Anprobieren; gespeichert bleibt ' + CHRN[keepHat] + '. ' : '') + wn;
@@ -553,12 +558,15 @@ const bubbleTick = (t) => {
       if (p && MOODLINE[m.k]) bubTxt = nmSay(p.k) + ' ' + ((REG.moodLine && REG.moodLine[m.k]) || MOODLINE[m.k]);
       else if (!p && !czPick && !c.plan.some((q) => q.a > d)) bubTxt = sayV('free_spot') || 'Hier ist noch Platz.'; } }
   const talk = t < sayUntil, txt = talk ? sayTxt : FIG.path.length || FIG.act ? '' : bubTxt;
-  if (!txt) { bubble.hidden = true; return; }
-  const html = '<p>' + esc(txt) + '</p>';
+  if (!txt || toolArm) { bubble.hidden = true; return; }
+  // Handy: Die Blase hinge über den Beeten und verdeckte, was man antippen will. Dort steht sie oben im freien Streifen, mit dem Namen davor
+  const frei = mq.matches, wer = chrNow().name; bubble.classList.toggle('frei', frei);
+  const html = '<p>' + (frei && !/^Gärtner(in)?$/.test(wer) ? '<b>' + esc(wer) + ':</b> ' : '') + esc(txt) + '</p>';
   if (bubble.dataset.h !== html) { bubble.innerHTML = html; bubble.dataset.h = html; }
   // über dem Kopf; am Rand nach innen schieben, oben zu knapp: unter die Füße
   const [sx, sy] = proj(FIG.x, CHRH * 1.18 / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), FIG.z), [, fy] = proj(FIG.x, 0, FIG.z);
   if (sx < 0 || sx > vp.w || fy < vp.t) { bubble.hidden = true; return; }
+  if (frei) { const m = $('#toast'), an = m.classList.contains('on') || karteEl.open || !$('#coach').hidden; bubble.hidden = an; bubble.classList.remove('below'); bubble.style.left = vp.w / 2 + 'px'; bubble.style.top = '116px'; return; }
   bubble.hidden = false; const bw = bubble.offsetWidth || 200, bh = bubble.offsetHeight || 50, oben = mq.matches && $('#toast').classList.contains('on') ? 164 : 112; // unter Gartenname und Meldung
   const passt = fy + bh + 24 < vp.h, below = sy - bh - 10 < oben && passt; if (!below && sy - bh - 10 < 60) { bubble.hidden = true; return; }
   // feste Knöpfe bleiben frei: daneben rücken, und wo kein Platz ist, schweigt sie

@@ -1,16 +1,19 @@
 // Spielbarkeit am Handy und im Tutorial (v0.43): Fehler, die beim großen Durchspielen aufgefallen sind.
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, stufe } = require('./helpers');
 test.use({ viewport: { width: 393, height: 727 }, hasTouch: true, isMobile: true });
 
-test('Handy: die Stufenwahl bleibt in allen Stufen und bei zugeklappter Leiste an derselben Stelle; quer bleibt Platz für den Inhalt', async ({ page }) => {
-  const errors = await open(page), ort = async () => { const b = await page.locator('#modeSeg').boundingBox(); return [Math.round(b.x), Math.round(b.y), Math.round(b.width)]; };
+test('Handy: der Modus-Knopf schaltet durch die vier Stufen, gilt nach kurzer Pause und bleibt überall an derselben Stelle; quer bleibt Platz für den Inhalt', async ({ page }) => {
+  const errors = await open(page), ort = async () => { const b = await page.locator('#modeBtn').boundingBox(); return [Math.round(b.x), Math.round(b.y)]; };
+  await expect(page.locator('#modeSeg')).toBeHidden(); const jetzt = () => page.evaluate(() => window.__api.stufe());
   const start = await ort();
-  for (const zu of [0, 1]) for (const m of ['cozy', 'hilf', 'watch', 'plan']) {
-    await page.tap('#modeSeg [data-m=' + m + ']'); await expect(page.locator('#modeSeg [data-m=' + m + ']')).toHaveAttribute('aria-pressed', 'true');
+  for (const zu of [0, 1]) for (const m of ['watch', 'hilf', 'cozy', 'plan']) {
+    await page.tap('#modeBtn'); await expect.poll(jetzt).toBe(m);
     if (zu && m === 'cozy') { const g = await page.locator('#sheetTog').boundingBox(); await page.mouse.move(g.x + 150, g.y + 10); await page.mouse.down(); await page.mouse.move(g.x + 150, g.y + 90); await page.mouse.up(); await expect(page.locator('body')).toHaveClass(/sheetMin/); await expect.poll(() => page.evaluate(() => document.querySelector('aside').offsetHeight)).toBeLessThan(60); /* kein leerer Rest unter dem Griff */ }
     expect(await ort(), m + zu).toEqual(start);
   }
+  // zweimal schnell: die übersprungene Stufe wird nie eingeschaltet
+  await page.evaluate(() => { const b = document.querySelector('#modeBtn'); b.click(); b.click(); }); expect(await jetzt()).toBe('plan'); await expect.poll(jetzt).toBe('hilf'); await stufe(page, 'plan');
   // Wetter und Datum oben dürfen den Garten nicht verschieben
   const mitte = (d) => page.evaluate((t) => { window.__st.day = t; window.__api.tx((o) => o.refresh(true)); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => { const p = window.__api.xyOf(0, 0); r([Math.round(p.x), Math.round(p.y)]); }))); }, d);
   let m0; await expect.poll(async () => { const m = await mitte(20), g = String(m) === String(m0); m0 = m; return g; }, { intervals: [500] }).toBe(true); // die Kamera ist angekommen
@@ -65,8 +68,8 @@ test('Rangfolge: Menü deckt die Schublade ab, Meldung steht oben, feste Knöpfe
   // eine Karte, die gerade offen ist, wartet hinter dem Menü und kommt danach wieder
   await page.evaluate(() => { document.querySelector('#awayIn').innerHTML = '<h2>Ein Vogel ist da</h2>'; const k = document.querySelector('#away'); if (!k.open) k.show(); window.__api.objOpen('shed'); window.__api.tx((o) => o.toast('Ziel erreicht: Test', null, null, 60000, true)); });
   await expect(page.locator('#objMenu')).toBeVisible(); await expect(page.locator('#toast')).toHaveClass(/on/);
-  const m = await r('#objMenu'), a = await r('aside'), f = await r('#app > .asHead'), n = await r('#weltBtn');
-  expect(m.y).toBeLessThanOrEqual(a.y + 2); expect(Math.abs(m.y + m.height - f.y)).toBeLessThan(3); expect([m.x, m.width]).toEqual([0, 393]);
+  const m = await r('#objMenu'), a = await r('aside'), n = await r('#weltBtn');
+  expect(m.y).toBeLessThanOrEqual(a.y + 2); expect(Math.abs(m.y + m.height - page.viewportSize().height)).toBeLessThan(3); expect([m.x, m.width]).toEqual([0, 393]);
   for (const s of ['#schnell', '#bubble', '#zentr', '#away']) await expect(page.locator(s)).toBeHidden();
   await expect.poll(async () => { const t = await r('#toast'); return t.y > n.y + n.height && t.y + t.height < m.y; }).toBe(true);
   await page.tap('#objMenu .omX'); await expect(page.locator('#schnell')).toBeVisible(); await expect(page.locator('#away')).toBeVisible(); expect(errors).toEqual([]);
@@ -78,6 +81,23 @@ test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo
   await expect(b).toHaveClass('steht'); const war = [];
   for (let q = 0; q < 3; q++) { await b.tap(); war.push(await tempo()); } expect(war).toEqual([0.05, 1, 0]);
   // auch beim Zuschauen bleibt die Zeit stehen, wenn man sie anhält
-  await page.click('#modeSeg [data-m=watch]'); await expect.poll(tempo).toBe(0.05); await b.tap(); await b.tap(); await page.waitForTimeout(4000); expect(await tempo()).toBe(0);
+  await stufe(page, 'watch'); await expect.poll(tempo).toBe(0.05); await b.tap(); await b.tap(); await page.waitForTimeout(4000); expect(await tempo()).toBe(0);
   await page.click('#czViewTog'); const az = () => page.evaluate(() => window.__st.az), a = await az(); await page.tap('#vLinks'); await expect.poll(az).not.toBe(a); expect(errors).toEqual([]);
+});
+
+// Spieletest 2 (v0.68)
+test('Beet wählen, Zoomen, Pfeil zur Figur, Bank am Beet, Name aus der Bepflanzung', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' });
+  const st = () => page.evaluate(() => [window.__st.lvl, document.body.classList.contains('beetwahl')]);
+  // Werkzeug: Tipp daneben ändert nichts, „Abbrechen“ beendet
+  await page.tap('#czTools [data-tool=water]'); await expect(page.locator('#placeBar')).toBeVisible(); await page.waitForTimeout(700);
+  await page.touchscreen.tap(12, 330); expect(await st()).toEqual(['garden', true]); await page.tap('#placeOff'); await expect(page.locator('#placeBar')).toBeHidden(); expect(await st()).toEqual(['garden', false]);
+  // ganz nah heranzoomen bleibt im Garten; dabei verschwindet die Figur, der Pfeil holt sie ohne Folgen zurück
+  await page.evaluate(() => { const c = document.querySelector('canvas'); for (let i = 0; i < 12; i++) c.dispatchEvent(new WheelEvent('wheel', { deltaY: -300, bubbles: true, cancelable: true })); }); await page.waitForTimeout(400); expect((await st())[0]).toBe('garden');
+  await page.evaluate(() => { const s = window.__st, f = window.__api.life().fig; s.follow = false; s.tx = f[0] + (f[0] > 0 ? -4 : 4); window.__api.render(); });
+  await expect(page.locator('#figPfeil')).toBeVisible(); await page.tap('#figPfeil'); await expect(page.locator('#figPfeil')).toBeHidden(); expect(await page.evaluate(() => window.__st.follow)).toBe(false);
+  // eine Bank dicht vor dem Beet gewinnt den Tipp, wo sie davor steht
+  const bank = await page.evaluate(() => window.__api.tx((o) => { const G = o.GARD, b = G.beds[0]; for (let r = 0; r < 4; r++) for (let x = b.x - 1.5; x <= b.x + 1.5; x += 0.25) for (let z = b.z + 0.6; z <= b.z + 2; z += 0.1) if (window.__api.cmd('dekoAdd', 'holzbank', x, z, r)) { const d = G.deko[G.deko.length - 1], [px, py] = o.proj(d.x, 0.42, d.z), h = o.hitAt(px, py); return h && [h.k, h.ref === d.id]; } return null; }));
+  expect(bank).toEqual(['deko', true]);
+  expect(errors).toEqual([]);
 });
