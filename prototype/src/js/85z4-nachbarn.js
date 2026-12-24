@@ -31,7 +31,7 @@ OBJX.push({ k: 'haube', mesh: () => (haubeP && haubeP.da ? haubeP.m : null), def
 OBJX.push({ k: 'fenster', mesh: () => (FENS.G && FENS.G.visible && FENS.G.parent ? FENS.G : null), def: () => null, tipp: () => { const p = tippPkt, N = FENS.G.getWorldPosition(new THREE.Vector3()); if (!p) return false; const q = FENS.L.find((f) => f.m && Math.abs(p.x - N.x - f.x) < FENB * 0.65 && p.y > f.y - 0.1 && p.y < f.y + FENH + 0.1); if (!q) return false; fensterTipp(q); return true; } });
 // ---- Nachbarn: Wunsch, Geschenk, Dank ----
 const nbHat = (w) => haltDa(w.k) >= w.kg - 0.001;
-const nbKg = (v) => (v < 1 ? Math.round(v * 1000) + ' g' : kg(v) + ' kg');
+const nbKg = (v) => (v < 1 ? Math.round(v * 1000) + ' g' : kg(v).replace(',0', '') + ' kg');
 const nbDankTxt = (g) => (g.art === 'mat' ? matTxt(g) : g.art === 'karren' ? 'hilft beim Schutt: ' + g.n + ' Karren sind weg' : g.art === 'samen' ? 'Samen: ' + nmK(g.k) : 'ein Verlängerungskabel aus dem Küchenfenster');
 const nbDanke = (g) => {
   if (g.art === 'mat') { const m = matVon(); GARD.mat = Object.assign({}, m, { z: m.z + g.z, b: m.b + g.b }); }
@@ -63,6 +63,8 @@ const nbTag = (d) => {
 };
 const nbKommt = (q) => { if (st.speed < 1) toast(q.n + ' steht am Zaun und hat einen Wunsch.', () => nbDialog(q.id), 'Ansehen'); };
 const nbTasks = (d) => { const w = nbWunsch(); return w && nbHat(w) ? [{ key: 'schenk|' + w.q.id + '|' + w.y + '|' + w.d, b: -1, act: 'schenk', icon: 'bloom', btn: 'Schenken', w: 3.5, sig: 'schenk|' + w.q.id, line: w.q.n + ' hätte gern ' + nbKg(w.kg) + ' ' + nmK(w.k), nb: w.q.id }] : []; };
+// Ein Wunsch, für den noch etwas fehlt, steht unter den Aufgaben. Die Meldung allein ist schnell verpasst.
+const nbWunschK = () => { const w = nbWunsch(); return w && !nbHat(w) ? '<div class="czCard wish"><span class="czIco">' + basketSVG(UIC.wunschKorb) + '</span><p>' + esc(w.q.n) + ' hätte gern ' + nbKg(w.kg) + ' ' + esc(nmK(w.k)) + '<small>Im Korb: ' + nbKg(haltDa(w.k)) + '. Ernte mehr davon, dann kannst du es über den Zaun reichen.</small></p><button class="czGo" data-act="nachbarn">Ansehen</button></div>' : ''; };
 const nbBild = (q) => '<canvas data-nbb="' + q.id + '" width="180" height="216"></canvas>'; // Brustbild
 const nbLage = (q) => { const s = nbSt(q.id), n = NBDANK.find((v) => v > s.f); return !nbDa(q) ? 'Kommt, wenn der Garten ' + q.ab + ' Beete hat.' : s.w ? 'Wünscht sich ' + nbKg(s.w.kg) + ' ' + nmK(s.w.k) + '. Im Korb: ' + nbKg(haltDa(s.w.k)) + '.' : s.f ? s.f + '-mal beschenkt.' + (n ? ' Noch ' + (n - s.f) + ' bis zum nächsten Dankeschön.' : ' Ein guter Freund des Gartens.') : 'Schaut manchmal über den Zaun.'; };
 const nbDialog = (nur) => modal('<div class="kicker">Am Zaun</div><h2 id="dlgT">' + (nur ? esc(nbVon(nur).n) : 'Nachbarn') + '</h2>' + (nur ? '' : '<div class="note">Mit jedem Beet trauen sich mehr Leute ans Tor. Wer etwas aus dem Garten bekommt, bringt beim nächsten Mal etwas mit.</div>')

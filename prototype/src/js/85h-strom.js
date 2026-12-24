@@ -13,7 +13,7 @@ const pwrChart = () => {
   return s + '</svg><div class="pwrLeg"><i style="background:' + UIC.stromErzeugt + '"></i>erzeugt <i style="background:' + UIC.stromGebraucht + '"></i>gebraucht</div>';
 };
 // Was es im Garten nicht gibt, bekommt keinen Schalter; ein Satz darunter sagt, was noch dazukommen kann
-const consDa = (k) => (k === 'pump' ? !!(GARD.ups && GARD.ups.pump) : k === 'fountain' ? !!GARD.pond : k === 'lamp' ? !!(GARD.ups && GARD.ups.bench) : k === 'robo' ? !!GARD.robo : true);
+const consDa = (k) => (kabelDa() ? k === 'lights' : k === 'pump' ? !!(GARD.ups && GARD.ups.pump) : k === 'fountain' ? !!GARD.pond : k === 'lamp' ? !!(GARD.ups && GARD.ups.bench) : k === 'robo' ? !!GARD.robo : true);
 const consTxt = (k) => (k === 'robo' && GARD.robo ? { n: ROBO[GARD.robo.k].n + ' ' + esc(GARD.robo.n), t: ROBO[GARD.robo.k].strom } : CONS[k]);
 const consSpaeter = () => { const l = [upFrei('pump') && !consDa('pump') && 'eine Pumpe an der Regentonne (Ausbau ' + SHN().am + ')', !consDa('fountain') && 'ein Springbrunnen, sobald es einen Teich gibt', upFrei('bench') && !consDa('lamp') && 'eine Lampe an der Werkbank (Ausbau ' + SHN().am + ')'].filter(Boolean); return l.length ? '<div class="note">Später möglich: ' + l.join(', ') + '.</div>' : ''; };
 // Zeilen, die Dach und Hausanschluss gemeinsam haben

@@ -200,3 +200,8 @@ Alle sind bei Ligurien, Japan, Island oder New York vorgekommen und wurden spät
 | Island: Startgarten hatte Maße neben dem Raster | halbe Meter, prüft `region-schema.js` |
 | Ligurien: Salat vom Januar trug nie, weil die Rechnung erst Mitte März begann | `startTag` vor das erste Säfenster legen, prüft der Probespieler |
 | Japan: Ziel „Stark in den Frühling“ war mit kleinen Völkern nicht zu schaffen | jedes Ziel vom Probespieler erreichen lassen |
+| New York: Pfirsich und Maulbeere reiften Ende Oktober | `h` einer Obstsorte sind Tage nach der Blüte, kein Kalendertag; `bloom` gilt für Süddeutschland, das Klima verschiebt es. Blüte und Reife am laufenden Spiel ablesen |
+| New York: Beetkanten waren im Paket angegeben, aber nie zu sehen (Ligurien auch) | jedes Feld des Startgartens nach Speichern und Laden im Bild suchen |
+| New York: Rasenregner, Schuppentür und Nisthilfe in einer Baulücke von 1973 | feste Texte im Kern mit der Zeit- und Ortsbrille lesen, Wörter über `labels` ersetzen |
+| New York: Kapitel hingen an Jahreszeiten, die Geschichte begann in der Mitte | bei einer Geschichte `kapitelFolge` setzen |
+| New York: Wunsch der Nachbarn stand nur in einer Meldung, die gleich überschrieben wurde | was offen ist, steht auch unter „Heute“ |

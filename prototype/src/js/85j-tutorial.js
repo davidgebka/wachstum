@@ -106,7 +106,7 @@ const kennApply = () => {
   document.querySelectorAll('.gesperrt,.kennZeig').forEach((e) => { e.classList.remove('gesperrt', 'kennZeig'); if (e.dataset.kennung) { delete e.dataset.kennung; e.removeAttribute('aria-disabled'); } });
   if (st.tut == null) return;
   KENN_KEYS.forEach((k) => { if (!frei(k)) kennEls(k).forEach((e) => { e.classList.add('gesperrt'); e.dataset.kennung = k; e.setAttribute('aria-disabled', 'true'); }); });
-  const S = tutS(), z = S && !tutWart && !S.ende && ((S.k === 'saeen' && st.lvl === 'garden' && tutFreiBeet()) || (S.k === 'giessen' && st.lvl === 'garden' && document.querySelector('.czBed[data-bed="' + SAAT.b + '"]')) || kennZiel(S.k) || tutBereich(S.k)); if (z) z.classList.add('kennZeig');
+  const S = tutS(), z = S && introI < 0 && !tutWart && !S.ende && ((S.k === 'saeen' && st.lvl === 'garden' && tutFreiBeet()) || (S.k === 'giessen' && st.lvl === 'garden' && document.querySelector('.czBed[data-bed="' + SAAT.b + '"]')) || kennZiel(S.k) || tutBereich(S.k)); if (z) z.classList.add('kennZeig');
 };
 // Gesperrtes antippen: nichts tun, kurzer Hinweis
 document.addEventListener('click', (e) => {

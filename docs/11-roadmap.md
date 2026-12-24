@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 24. Dezember 2026, `v0.65`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 24. Dezember 2026, `v0.66`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -18,7 +18,7 @@
 | **7a** | Gelernt aus Island, für alle Regionen: eine Beetregel, Probespieler, Wasser-Ausbauten am Ort des Problems, zwei Sperren in den Prüfungen | ✅ 24.12. (`v0.61`) |
 | **7b** | Zweiter Spieltest Südisland: eigene Farben, Dunkelheit im Jahreslauf, Türen, Blick in den Schuppen, Badesachen zur Wahl | ✅ 24.12. (`v0.63`) |
 | **R** | [Roboter](#etappe-r--roboter): Mähroboter in Süddeutschland, rollender Helfer auf Südisland | ✅ 24.12. (`v0.64`) |
-| **8** | New York, Community Garden (1973) | ✅ 24.12. (`v0.65`) |
+| **8** | New York, Community Garden (1973) | ✅ 24.12. (`v0.65`, zweite Runde `v0.66`) |
 | **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | danach, einzeln |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).

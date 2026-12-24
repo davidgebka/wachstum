@@ -26,7 +26,18 @@ const autoBild = (T, art, c, dach) => {
   [-1, 1].forEach((s) => { [-0.62, 0.62].forEach((f) => { T.rund(0.25, 0.25, 0.16, 16, TOPF.tinte, f * l, 0.25, s * (B / 2 - 0.06), Math.PI / 2); T.rund(0.13, 0.13, 0.17, 12, TOPF.schnee, f * l, 0.25, s * (B / 2 - 0.05), Math.PI / 2); }); T.kasten(l * 1.9, 0.03, 0.014, TOPF.schnee, 0, 0.47, s * B / 2); [[l + 0.02, TOPF.papier], [-l, TOPF.zinnober]].forEach(([x, q]) => T.kasten(0.03, 0.11, 0.2, q, x, 0.46, s * B * 0.36)); });
   [-1, 1].forEach((s) => T.kasten(0.1, 0.09, B + 0.06, TOPF.schiefer + '|1.2', s * (l + 0.05), 0.28, 0));
 };
+// Abends leuchtet die Laterne: Schein an der Lampe und ein heller Fleck auf dem Gehweg
+const latG = new THREE.Group(); scene.add(latG);
+const latTick = () => {
+  latG.visible = !!STR && !st.roots && eveK > 0.05; if (!latG.visible) return;
+  if (!latG.children.length) {
+    const mat = () => ({ map: glowTex, color: MOESC.lichtWarm, transparent: true, depthWrite: false, opacity: 0 }), s = new THREE.Sprite(new THREE.SpriteMaterial(mat())), b = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial(mat()));
+    s.scale.setScalar(1.7); b.rotation.x = -Math.PI / 2; b.scale.set(4.6, 3, 1); b.renderOrder = 2; latG.add(s, b);
+  }
+  const x = -GARD.lawn.w / 2 + 0.9, z = strZ() + STR.gehweg - 1.12, [s, b] = latG.children; s.position.set(x, 3.52, z); b.position.set(x, 0.03, z); s.material.opacity = 0.9 * eveK; b.material.opacity = 0.5 * eveK;
+};
 const autoTick = () => {
+  latTick();
   const L = GARD.lawn, i = Math.floor((st.year * 365 + Math.floor(st.day)) / 3), A = st.roots || blockfest() ? null : AUTOS[(i * 5) % AUTOS.length], key = [L.w, L.d, A].join(); if (key === autoK) return; autoK = key; autoArt = A ? A[0] : ''; teileWeg(autoG); while (autoG.children.length) autoG.children.pop(); if (!A) return;
   const T = bauTeile(autoG); autoBild(T, ...A); T.fertig(); autoG.position.set(-L.w / 2 + 3.6, -0.14, strZ() + STR.gehweg + 0.16 + 0.8);
 };

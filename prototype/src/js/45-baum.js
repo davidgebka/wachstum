@@ -310,7 +310,7 @@ const pruneSuggest = (t, d) => {
     if (over) out.push(['ableit', i, grpName(g, i) + ' ragt über ' + beetQ(over) + ' und nimmt ihm Licht']);
     else if (hx > ul.R * 0.9) out.push(['ableit', i, grpName(g, i) + ' wird für die Unterlage zu lang']);
   });
-  G.forEach((g, i) => { if (i > 0 && i < 4 && g.L > 0.2 && g.a < 45 && t.s.age < 8) out.push(['bind', i, grpName(g, i) + ' steht steil (' + Math.round(g.a) + '°): wächst stark und blüht wenig']); });
+  G.forEach((g, i) => { if (i > 0 && i < 4 && g.L > 0.2 && g.a < 45 && t.s.age < 8 && !OBST[t.art].wild) out.push(['bind', i, grpName(g, i) + ' steht steil (' + Math.round(g.a) + '°): wächst stark und blüht wenig']); });
   return out;
 };
 // Schnittzeit je Art und Jahreszeit
@@ -325,7 +325,7 @@ const cutOk = (t, k, d) => {
 // Aufgaben für die Bäume; act: 'T:Art:Gruppe:Sorte/Schnitt', tr: Baum
 const treeTasks = (d) => {
   const out = [], y = st.year;
-  if (!GARD.hotel && d >= seas('hotelVon') && d <= seas('hotelBis') && GARD.trees.some((t) => OBST[t.art].neigh < 1)) out.push({ a: seas('hotelVon'), e: seas('hotelBis'), b: -1, tr: GARD.trees[0].id, act: 'T:hotel', t: 'Nisthilfe für Mauerbienen aufhängen: sie bestäuben Obstblüten schon ab etwa 10 °C' });
+  if (!GARD.hotel && gabEs('hotel') && d >= seas('hotelVon') && d <= seas('hotelBis') && GARD.trees.some((t) => OBST[t.art].neigh < 1)) out.push({ a: seas('hotelVon'), e: seas('hotelBis'), b: -1, tr: GARD.trees[0].id, act: 'T:hotel', t: 'Nisthilfe für Mauerbienen aufhängen: sie bestäuben Obstblüten schon ab etwa 10 °C' });
   GARD.trees.forEach((t) => {
     const r = TSIM[t.id]; if (!r) return; const sp = OBST[t.art], nm = treeShort(t), ev = tactsOf(t.id, y), has = (k, a0, a1) => ev.some((e) => e.t === k && e.d >= a0 && e.d <= a1), G = groupsAt(t, d), ul = ulOf(t.art, t.ul);
     // Schnitt

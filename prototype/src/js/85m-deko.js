@@ -36,7 +36,7 @@ const DEKO_KAT = kat('DEKO_KAT', {
     std: { n: 'Außendusche', c: TOPF.schiefer, c2: TOPF.bronze }
   },
   monobloc: {
-    n: 'Monobloc-Stuhl', desc: 'Der weltweite Gartenklassiker aus weißem Kunststoff — ab den 1970ern überall zu Hause.',
+    n: 'Monobloc-Stuhl', desc: 'Stapelbar, leicht und auf der ganzen Welt zu Hause.',
     unlock: 'deko:plastikstuhl', r: 0.42, m: [0.3, 0.32], s: 1, bau: 'monobloc',
     std: { n: 'Weißer Monobloc', c: TOPF.schnee, c2: TOPF.sand }
   },
@@ -46,12 +46,12 @@ const DEKO_KAT = kat('DEKO_KAT', {
     std: { n: 'Stahl-Holz-Regal', c: TOPF.schiefer, c2: TOPF.bronze }
   },
   brunnen: {
-    n: 'Gartenbrunnen', desc: 'Funktionale Wasserstelle — tippe ihn an, um frisches Gießwasser zu schöpfen.',
+    n: 'Gartenbrunnen', desc: 'Wasserstelle zum Antippen: Hier schöpft die Figur frisches Gießwasser.',
     unlock: 'deko:dusche', r: 0.58, m: [0.6, 0.6], s: 1.25,
     std: { n: 'Schwengelpumpe', c: TOPF.dunkelholz, c2: TOPF.schiefer }
   },
   kuebel: {
-    n: 'Terrakotta-Kübel', desc: 'Funktionaler Pflanzkübel — setze ein kleines Obstbäumchen hinein.',
+    n: 'Terrakotta-Kübel', desc: 'Pflanzkübel: Setz ein kleines Obstbäumchen hinein.',
     unlock: '', r: 0.4, m: [0.31, 0.31], hoch: 1, s: 1.35,
     std: { n: 'Tonkübel', c: TOPF.bronze, c2: TOPF.holz }
   }

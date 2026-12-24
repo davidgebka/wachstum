@@ -272,6 +272,7 @@ const buildBedMeshes = () => {
       }
       scene.add(rimG); bedObjs.push(rimG);
     }
+    if (!b.form && (b.border === 'ziegel' || b.border === 'bretter')) { const R = beetRand(b); scene.add(R); bedObjs.push(R); }
     b.soilCv = document.createElement('canvas'); b.soilCv.width = b.nx * 128; b.soilCv.height = b.nz * 128;
     b.soilT = new THREE.CanvasTexture(b.soilCv); b.soilT.anisotropy = 4;
     b.top = new THREE.Mesh(b.form ? formErdeGeo(b) : new THREE.PlaneGeometry(b.w, b.d), bedFeld(b, 'erde') === false ? lam(STYLE.topf.papier) : lam(SZC.ohneTon, { map: b.soilT })); b.fadeMats.push(b.top.material);

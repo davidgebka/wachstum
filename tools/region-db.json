@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.65",
-    "generatedAt": "2026-12-24T12:14:13.196Z",
+    "version": "0.66",
+    "generatedAt": "2026-12-24T13:06:46.852Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -11609,6 +11609,15 @@
         "tank": "Regenfass",
         "tankPl": "Regenfässer",
         "tankCrack": " Das Fass hat einen Riss.",
+        "tankAus": "aus dem Regenfass",
+        "giesser": [
+          "Die Nachbarn haben gerade die Beete gegossen",
+          "Die Nachbarn machen das",
+          "Die Nachbarn",
+          "Nachbarn gießen mit",
+          "Die Nachbarn gießen, wenn es zu trocken wird",
+          "Gießen"
+        ],
         "tank2Add": "Zweites Fass aufstellen",
         "tank2Del": "Zweites Fass abbauen"
       },
@@ -14131,6 +14140,14 @@
       ],
       "wip": false,
       "ownLook": true,
+      "seas": {
+        "sommerEnde": 268,
+        "herbstEnde": 345
+      },
+      "kultNamen": {
+        "n": "Lauchzwiebel (scallion)",
+        "g": "Senfspinat (mustard greens)"
+      },
       "grund": {
         "igel": "In Nordamerika gibt es keine Igel.",
         "huette": "Das Werkzeug liegt in der Kiste an der Mauer. Eine Hütte muss erst gebaut werden.",
@@ -14778,6 +14795,7 @@
           "Ein ganzes Jahr auf dem Grundstück geschafft"
         ]
       ],
+      "kapitelFolge": true,
       "chapters": [
         [
           "Schutt und Ideen",
@@ -15023,6 +15041,7 @@
             "x": -1.1,
             "z": 0,
             "type": "hoch",
+            "border": "bretter",
             "h": 0.36,
             "wc": 56,
             "n0": 8,
@@ -16288,7 +16307,7 @@
         "baum": "Pfirsichbaum",
         "pl": "Pfirsiche",
         "k": "Pf",
-        "bloom": 104,
+        "bloom": 122,
         "chill": 700,
         "frostMin": -23,
         "leafCol": "#6bb340",
@@ -16313,7 +16332,7 @@
             "sc": 0.3,
             "alt": 0.6,
             "m": 0.15,
-            "h": 212,
+            "h": 108,
             "hl": 12,
             "lager": "frisch oder eingekocht",
             "note": "Seit 1940 der Maßstab für gelbe Pfirsiche, selbstfruchtbar"
@@ -16327,7 +16346,7 @@
             "sc": 0.35,
             "alt": 0.6,
             "m": 0.16,
-            "h": 226,
+            "h": 121,
             "hl": 10,
             "lager": "frisch genießen",
             "note": "Weißes Fleisch, um 1870 in Georgia entstanden"
@@ -16369,12 +16388,13 @@
         "col": "#b73334",
         "unripe": "#f16f5d",
         "blos": "#9ec466",
+        "wild": 1,
         "krone": "kuppel",
         "n": "Maulbeere",
         "baum": "Maulbeerbaum",
         "pl": "Maulbeeren",
         "k": "Mb",
-        "bloom": 132,
+        "bloom": 148,
         "chill": 400,
         "frostMin": -28,
         "leafCol": "#9ec466",
@@ -16399,7 +16419,7 @@
             "sc": 0.05,
             "alt": 0.3,
             "m": 0.003,
-            "h": 172,
+            "h": 40,
             "hl": 45,
             "lager": "sofort essen",
             "note": "1947 gefunden, trägt sechs Wochen lang, sehr winterhart"
@@ -16413,7 +16433,7 @@
             "sc": 0.05,
             "alt": 0.3,
             "m": 0.002,
-            "h": 168,
+            "h": 36,
             "hl": 25,
             "lager": "sofort essen",
             "note": "Mild und süß, die Vögel säen sie überall aus"
@@ -19112,8 +19132,8 @@
           ]
         ],
         "colors": {
-          "classic": "@BlueteRosa",
-          "paper": "#e8a6b0"
+          "classic": "@Or",
+          "paper": "#e8802c"
         },
         "regions": [
           "nyc"

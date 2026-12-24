@@ -14,7 +14,7 @@ const schuttTun = (o) => {
   if (!selbst) toast('Eine Karre weggeräumt: ' + matTxt({ z, b }) + ' sind noch gut.');
 };
 // Aufgabe: jeden zweiten trockenen Tag eine Karre, weit unten in der Liste
-const schuttTasks = (d) => (schuttAn() && schuttFrei() && !schuttHeute() && d % 2 === 0 && WX.rain[dI(d)] < 4 && WX.tmax[dI(d)] > 3 ? [{ key: 'schutt|' + st.year + '|' + d, b: -1, act: 'schutt', icon: 'ok', btn: 'Räumen', w: 0.5, sig: 'schutt', line: 'Eine Karre Schutt räumen' }] : []);
+const schuttTasks = (d) => (schuttAn() && schuttFrei() && !schuttHeute() && (d % 2 === 0 || st.watch) && WX.rain[dI(d)] < 4 && WX.tmax[dI(d)] > 3 ? [{ key: 'schutt|' + st.year + '|' + d, b: -1, act: 'schutt', icon: 'ok', btn: 'Räumen', w: st.goals.hochbeet && !st.watch ? 0.5 : 2.6, /* bis zum ersten Hochbeet ist der Schutt die wichtigste Arbeit */ sig: 'schutt', line: 'Eine Karre Schutt räumen' }] : []);
 const schuttZeile = () => (schuttAn() ? '<span>' + matTxt(matVon()) + (schuttRest() ? ', noch ' + schuttRest() + (schuttRest() === 1 ? ' Karre' : ' Karren') + ' Schutt' : '') + '</span>' : '');
 // Antippen: Alle Haufen sind ein Bild; schuttZeig steht für den getroffenen und gibt dem Menü seinen Platz
 const schuttZeig = new THREE.Mesh(new THREE.BoxGeometry(1, 0.4, 1)); let schuttO = null;
@@ -28,14 +28,14 @@ OBJX.push({
 const hochBett = (id) => BEDS.find((b) => b.id === id), hochNein = (b) => (!b || !altBoden(b) ? 'Hier gibt es nichts zu bauen.' : !hochReicht(hochPreis(b.nx, b.nz)) ? 'Es fehlt Material: noch ' + karrenFehlt(hochPreis(b.nx, b.nz)) + (karrenFehlt(hochPreis(b.nx, b.nz)) === 1 ? ' Karre' : ' Karren') + ' Schutt räumen.' : '');
 const matMinus = (P, f = 1) => { const m = matVon(); GARD.mat = Object.assign({}, m, { z: Math.max(0, m.z - f * P.z), b: Math.max(0, m.b - f * P.b) }); };
 CMD.hochBau = (id) => { const b = hochBett(id); if (GARD.build || hochNein(b)) return false; matMinus(hochPreis(b.nx, b.nz)); CMD.build({ k: 'hoch', bed: id, mat: hochPreis(b.nx, b.nz), steps: HOCHSOCKEL }); return true; };
-const hochSetz = (id) => { packGarden(); const s = specOf(id); if (!s) return false; s.type = 'hoch'; s.h = 0.36; s.border = 'stein'; delete s.wc; delete s.n0; delete s.minr; applyGarden(false); return true; };
+const hochSetz = (id) => { packGarden(); const s = specOf(id); if (!s) return false; s.type = 'hoch'; s.h = 0.36; s.border = 'ziegel'; delete s.wc; delete s.n0; delete s.minr; applyGarden(false); return true; };
 const hochBauOrt = (B) => { const b = hochBett(B.bed); return b ? { x: b.x, z: b.z + b.d / 2 + 0.4 } : shedSpot(); };
 const hochBauName = (B) => 'Hochbeet' + (hochBett(B.bed) ? ' für ' + beetQ(B.bed) : '');
 const hochFertig = (B) => { if (!hochSetz(B.bed)) return; goal('hochbeet'); toast('Das Hochbeet ist fertig. Hier kommt alles auf den Teller, auch Salat und Wurzeln.', null, null, 8000); if (isCozy()) say(sayV('build_done'), 3200); };
 const hochDialog = (b) => {
   const P = hochPreis(b.nx, b.nz), nein = hochNein(b), B = GARD.build;
   modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">Hochbeet bauen</h2><div class="note">' + REG.altboden.t + ' Ein Hochbeet mit frischer Erde und Pferdemist löst beides.</div><div class="note"><b>Kosten:</b> ' + matTxt(P) + '. Vorrat: ' + matTxt(matVon()) + '.</div>'
-    + (B ? '<div class="note"><b>Es läuft schon eine Baustelle.</b> ' + esc(buildLine(B)) + '</div>' : '') + stepsHtml(HOCHSOCKEL) + (nein ? '<div class="note">' + nein + '</div>' : '') + '<div class="btnrow"><button class="btn" data-hb="1"' + (nein || B ? ' disabled' : '') + '>Bauen</button></div>',
-  (el) => { el.querySelector('[data-hb]').onclick = () => { zuDlg(); if (!CMD.hochBau(b.id)) return; const eta = buildEta(GARD.build); toast('Die Steine liegen bereit.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(hochBauOrt(GARD.build), 'kneel', sayV('build_go'), heart); renderPanel(); }; });
+    + (B ? '<div class="note"><b>Es läuft schon eine Baustelle.</b> ' + esc(buildLine(B)) + '</div>' : '') + stepsHtml(HOCHSOCKEL) + (nein ? '<div class="note">' + nein + '</div>' : '') + '<div class="btnrow"><button class="btn" data-hb="1"' + (nein || B ? ' disabled' : '') + '>Bauen</button>' + (b && altBoden(b) && nein && schuttFrei() ? '<button class="btn" data-hs="1">Schutt räumen</button>' : '') + '</div>',
+  (el) => { const hs = el.querySelector('[data-hs]'); if (hs) hs.onclick = () => { zuDlg(); schuttTun(); renderPanel(); }; el.querySelector('[data-hb]').onclick = () => { zuDlg(); if (!CMD.hochBau(b.id)) return; const eta = buildEta(GARD.build); toast('Die Steine liegen bereit.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(hochBauOrt(GARD.build), 'kneel', sayV('build_go'), heart); renderPanel(); }; });
 };
 ACT.hochbau = (el) => { const b = el.dataset.id ? hochBett(el.dataset.id) : cells[st.sel].b; if (b) hochDialog(b); };

@@ -35,6 +35,7 @@ const NAZEIT = {
 const zeitSpalten = (pre, T) => Object.fromEntries(Object.entries(T).map(([k, a]) => [pre + k, Object.fromEntries(['mitteleuropa', 'nordeuropa', 'mittelmeer', 'ostasien'].map((w, i) => [w, a[i]]))]));
 const ZEIT = Object.assign({
   // Regenspeicher, Kompost, Rankhilfen
+  hotel: { ostasien: 1945, alle: 1980 }, // Nisthilfe für Mauerbienen: in Japans Obstgärten seit den 1940ern, sonst erst mit dem Naturgarten (geschätzt)
   'tank:tonne': 0, 'tank:fass': 0, 'tank:zisterne': 0, 'tank:ibc': 1980, 'tank:amamizu': { ostasien: 1985, alle: 2000 }, 'tank:ring': 1920, 'tank:oelfass': 1905,
   'komp:latten': 0, 'komp:draht': 1870, 'komp:thermo': 1980, 'komp:miete': 0, 'komp:bokashi': { ostasien: 1982, alle: 2000 }, 'komp:wurm': 1982,
   'rank:bambus': { ostasien: 0, alle: 1850 }, 'rank:canne': { mittelmeer: 0, alle: 1950 }, 'rank:spalier': 0, 'rank:pyramide': 0, 'rank:spirale': 1960,

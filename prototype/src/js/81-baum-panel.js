@@ -151,7 +151,7 @@ const pollBox = (t, r) => {
   let h = '<div class="note">‚' + esc(v.n) + '‘ ist ' + (v.sf >= 1 ? 'selbstfruchtbar' : v.sf >= 0.4 ? 'teilweise selbstfruchtbar' : 'selbstunfruchtbar') + (v.pl === 3 ? ' und triploid: ihr Pollen taugt nicht, sie braucht zwei andere Sorten in der Nähe' : '') + '. ';
   if (v.sf < 1) h += dn.length ? 'Pollenspender im Garten: ' + dn.map(esc).join(', ') + '. ' : 'Im Garten blüht keine passende Sorte zur selben Zeit; die Bienen bringen Pollen aus Nachbargärten mit, etwa ' + pct(sp.neigh) + ' Ansatz. ';
   h += 'In der Blüte waren ' + (r.fly || 0) + ' von ' + (r.bloomDays || 0) + ' Tagen gutes Flugwetter für Bienen (ab ' + (GARD.hotel ? '11 °C mit Mauerbienen' : '13 °C') + ').' + ok('belegt') + '</div>';
-  if (!GARD.hotel) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="hotel">Nisthilfe für Mauerbienen aufhängen</button></div>';
+  if (!GARD.hotel && gabEs('hotel')) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="hotel">Nisthilfe für Mauerbienen aufhängen</button></div>';
   if (!GARD.nest && sp.wick) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="nest"' + (GARD.build ? ' disabled' : '') + '>Nistkasten für ' + rolePl('laus') + ' ' + (GARD.ups && GARD.ups.bench ? 'an der Werkbank bauen' : 'aufhängen') + '</button></div>';
   return h;
 };
@@ -262,7 +262,7 @@ const czTree = (t, d) => {
   TCARE.forEach(([k, n, col]) => { const on = hasTact(k, t.id, q); if (on || !treeCan(k, t.id, {}, q)) acts += btn('tAct', on ? '✓ ' + n : n, col, on, ' data-t="' + k + '"'); });
   const sc = scionsFor(st.year, q), sv = Object.keys(sc).find((v) => sc[v] === 'winter' && sortArt(v) === t.art && !t.s.G.some((g) => g.v === v));
   if (sv) { const G3 = groupsAt(t, q), gi = [1, 2, 3].filter((i) => G3[i].L >= 0.2).sort((a, b) => G3[b].fw - G3[a].fw)[0]; if (gi != null && !treeCan('graft', t.id, { g: gi, v: sv, k: 'rind' }, q)) acts += btn('czTGraft', '‚' + sortOf(t.art, sv).n + '‘ aufpfropfen', UIC.astRuhe, false, ' data-g="' + gi + '" data-v="' + sv + '"'); }
-  if (!GARD.hotel && sp.neigh < 1) acts += btn('tStruct', 'Nisthilfe für Mauerbienen aufhängen', UIC.hotel, false, ' data-k="hotel"');
+  if (!GARD.hotel && gabEs('hotel') && sp.neigh < 1) acts += btn('tStruct', 'Nisthilfe für Mauerbienen aufhängen', UIC.hotel, false, ' data-k="hotel"');
   if (m.k === 'sick') h += scabNote(t, q, !!acts);
   h += acts ? '<div class="czActs">' + acts + '</div>' : m.k === 'sick' ? '' : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Der Baum braucht gerade nichts.</p></div>';
   h += treeSVG(t, d, -1);

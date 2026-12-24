@@ -10,6 +10,7 @@ const HAUSZEILE = (y, tief, z) => { // Dächer von Mietshäusern mit Wassertürm
 REGDEF.nyc = (S) => ({
   ...S, wip: false, ownLook: true, n: 'New York', gardenName: 'The Lot', loc0: 'lowereast', jahr: 1973, welt: 'nordamerika', robo: {},
   can: { lawn: false, power: false, tap: false },
+  seas: { sommerEnde: 268, herbstEnde: 345 }, // der Klimarechner ließe den Sommer bis Mitte Oktober gehen
   water: {
     quellen: [
       { k: 'tonne', n: 'Ölfässer am Fallrohr', art: 'regen', kap: [400, 400], foerder: 'selbst', t: 'Zwei Fässer unter dem Fallrohr vom Nachbarhaus.' },
@@ -23,6 +24,7 @@ REGDEF.nyc = (S) => ({
   crops: ['T', 'I', 'é', 'ò', 'è', 'ì', 'ù', 'B', 'l', 'Q', 'U', 'Y', 'e', 'W', 'S', 'E', 'g', 'n', 'C', 'Z', 'L', 'P', 'V', 'A', 'H', 'D', 'N', 'R', 'q', 'b', 'J', 'o', 't', 's', 'm', 'ñ', 'ź', 'ĉ', 'M'],
   win: { ...S.win, T: [128, 175], I: [135, 168], é: [135, 168], ò: [85, 220], è: [138, 172], ì: [138, 165], ù: [132, 168], B: [118, 208], l: [115, 182], Q: [130, 168], U: [130, 185], Y: [125, 185], e: [135, 168], W: [135, 165], S: [72, 245], E: [170, 220],
     g: [75, 258], n: [75, 180], C: [82, 205], Z: [72, 115], L: [85, 170], P: [80, 128], V: [85, 208], A: [85, 212], H: [68, 115], D: [68, 262], N: [62, 112], q: [70, 110], b: [132, 185], J: [78, 195], o: [1, 1], t: [90, 255], s: [90, 255], m: [85, 262], ñ: [108, 180], ź: [118, 182], ĉ: [110, 182], M: [85, 168] },
+  kultNamen: { n: 'Lauchzwiebel (scallion)', g: 'Senfspinat (mustard greens)' }, // wie man sie hier nennt, viele kommen aus Chinatown
   // Gäste aus anderen Gärten (28g-gaeste.js). Fenster geschätzt
   gaeste: {
     F: [235, 275], G: [85, 240], K: [80, 215], X: [90, 205], c: [85, 262], h: 'Verträgt die heißen Sommer schlecht', j: 'Verträgt die heißen Sommer schlecht', u: [70, 118], f: [175, 212], r: 'Friert in kalten Wintern ab', a: 'Friert in kalten Wintern ab', p: 'Verträgt Winternässe und Dauerfrost nicht',
@@ -34,7 +36,8 @@ REGDEF.nyc = (S) => ({
   hedges: ['liguster', 'forsythie', 'wild', 'tot'],
   rankhilfen: ['pyramide', 'spalier'],
   huelle: { kasten: { n: 'Frühbeet aus alten Fenstern', farbe: 'schnee', t: 'Fenster vom Sperrmüll auf einem Rahmen aus Brettern.' }, tunnel: { farbe: 'schiefer' }, haus: { n: 'Gewächshaus aus alten Fenstern', form: 'glas', farbe: 'meer', sockel: 'terrakotta', t: 'Fensterrahmen aus abgerissenen Häusern, zusammengeschraubt.' } },
-  labels: { tank: 'Regenfass', tankPl: 'Regenfässer', tankCrack: ' Das Fass hat einen Riss.', tank2Add: 'Zweites Fass aufstellen', tank2Del: 'Zweites Fass abbauen' },
+  labels: { tank: 'Regenfass', tankPl: 'Regenfässer', tankCrack: ' Das Fass hat einen Riss.', tankAus: 'aus dem Regenfass',
+    giesser: ['Die Nachbarn haben gerade die Beete gegossen', 'Die Nachbarn machen das', 'Die Nachbarn', 'Nachbarn gießen mit', 'Die Nachbarn gießen, wenn es zu trocken wird', 'Gießen'], tank2Add: 'Zweites Fass aufstellen', tank2Del: 'Zweites Fass abbauen' },
   unkraut: { stark: 1.1, arten: [
     { n: 'Beifuß (mugwort)', form: 'kraut', c: 'oliv', von: 90, bis: 310, t: 'Kommt aus jedem Wurzelstück wieder. Auf New Yorker Brachen steht er mannshoch.' },
     { n: 'Portulak (purslane, verdolaga)', form: 'teppich', c: 'maigruen', von: 145, bis: 275, t: 'Liebt heiße, offene Erde. In Puerto Rico und Mexiko isst man ihn als Salat.' },
@@ -104,7 +107,7 @@ REGDEF.nyc = (S) => ({
     paths: [[-2.9, 1.1, 0.8, 7.2], [-0.4, -2.2, 5.8, 0.7]],
     beds: [
       { id: 'I', name: 'Tomatoes & basil', x: -4.5, z: 0, type: 'hoch', h: 0.36, wc: 58, n0: 9, minr: 0.08, rows: ['T.b.T', '..b..', 'b.T.b', '..b..', 'T.b.T', '..b..'] },
-      { id: 'II', name: 'Peppers & beans', x: -1.1, z: 0, type: 'hoch', h: 0.36, wc: 56, n0: 8, minr: 0.08, rows: ['I..I..I', '.......', 'BB.BB.B', 'BB.BB.B'] }
+      { id: 'II', name: 'Peppers & beans', x: -1.1, z: 0, type: 'hoch', border: 'bretter', h: 0.36, wc: 56, n0: 8, minr: 0.08, rows: ['I..I..I', '.......', 'BB.BB.B', 'BB.BB.B'] }
     ],
     schutt: [[2.2, -4.3, 3], [3.5, -3.6, 2], [4.9, -4.2, 3], [2.8, -2.3, 2], [4.3, -1.7, 3], [5.2, -0.6, 2], [3, -0.3, 1], [4.4, 1, 3], [2.6, 1.9, 2], [5.1, 2.7, 2], [3.7, 3.6, 1]].map(([x, z, n]) => ({ x, z, n })),
     deko: [{ id: 'dk_ny1', k: 'plastikstuhl', x: -1.1, z: 2.3, r: 2 }, { id: 'dk_ny2', k: 'kuebel', x: -5.4, z: 3.9, r: 0 }]
@@ -253,6 +256,7 @@ REGDEF.nyc = (S) => ({
     ['pacht', 'Ein Dollar im Monat', 'Einen Pachtvertrag von der Stadt bekommen: Schutt weg, vier Beete, vier beschenkte Nachbarn'],
     ['jahr2', 'Zweites Jahr', 'Ein ganzes Jahr auf dem Grundstück geschafft']
   ],
+  kapitelFolge: true,
   chapters: [
     ['Schutt und Ideen', ['schutt1', 'plan', 'nachbar1', 'hydrant', 'katze']],
     ['Heißer Sommer', ['hochbeet', 'ernte1', 'bombe', 'tomate', 'rezept1']],

@@ -3,7 +3,7 @@ CMD.land = () => { if (!landOffen() || GARD.build) return false; CMD.build({ k: 
 // Abschnitt fertig (aus buildFinish)
 const landSchritt = () => {
   const E = landDef(); if (!E || landFertig()) return; GARD.land.n++;
-  if (landStand() < LANDZAHL) { landTick(); toast(E.schritte[landStand() - 1][2] + ': geschafft. Als Nächstes: ' + E.schritte[landStand()][2] + '.'); return; }
+  if (landStand() < LANDZAHL) { landTick(); toast(E.schritte[landStand() - 1][2] + ': geschafft. Als Nächstes: ' + E.schritte[landStand()][2] + '.', () => landDialog(), 'Weiter'); return; }
   packGarden(); const [dx, dz] = landDazu(); undoStack.length = 0; applyGarden(false); landTick();
   FIG.x += dx; FIG.z += dz; FIG.path = []; FIG.queue = null; buildGrid();
   toast(E.n + ': fertig! Dein Grundstück misst jetzt ' + m1(GARD.lawn.w) + ' × ' + m1(GARD.lawn.d) + ' m.');

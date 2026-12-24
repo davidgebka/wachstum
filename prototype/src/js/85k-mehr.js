@@ -5,14 +5,15 @@ const bauenItems = () => {
   return [
     thItems(run),
     ['Beete & Boden', [
-      GARD.beds.length < MAXBEDS && ['Neues Beet anlegen', 'Platz wählen, danach Größe und Bodenart', run(() => bedPlaceStart())],
+      REG.altboden && GARD.beds.length < MAXBEDS && ['Hochbeet bauen', 'Aus Ziegeln und Brettern vom Schutt: Platz wählen, dann mauern', run(() => bedPlaceStart(null, true))],
+      GARD.beds.length < MAXBEDS && ['Neues Beet anlegen', REG.altboden ? 'Im alten Boden: gut für Tomaten und Bohnen' : 'Platz wählen, danach Größe und Bodenart', run(() => bedPlaceStart())],
       ['Beete & Gartengröße bearbeiten', 'Beete anlegen, Größe, Bodenart, Gartenmaß', run(() => ACT.gedit())],
       !THAUS && ['Frühbeet, Folientunnel, Gewächshaus', 'Früher säen, trockene Blätter, länger ernten', run(() => hDialog())],
       [formTitel(), (THAUS && THAUS.rinne ? 'Rinne mit Nährlösung, ' : '') + zeitListe('form:', Object.keys(FORM)).filter((k) => !FORM[k].haus).map((k) => FORM[k].n).join(', ') + ', drei Schwestern', run(() => formDialog())],
       ['Jauche', GARD.jauche ? jaucheZeile(d) : 'Flüssiger Dünger aus Brennnesseln oder Beinwell', run(() => jaucheDialog())],
-      ['Zonen im Garten', 'Was nah an der Tür liegen sollte und was weiter weg', run(() => zonenDialog())],
+      ['Zonen im Garten', 'Was nah ' + anTuer() + ' liegen sollte und was weiter weg', run(() => zonenDialog())],
       landDef() ? ['Grundstück erweitern', landDef().n + ': ' + landZeile(), run(() => landDialog())] : null,
-      GIBT.speicher && [GARD.tank2 ? 'Zweite Regentonne abbauen' : 'Zweite Regentonne aufstellen', 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Die zweite Tonne steht.' : 'Die zweite Tonne ist abgebaut.'); })]
+      GIBT.speicher && [GARD.tank2 ? regLbl('tank2Del', 'Zweite Regentonne abbauen') : regLbl('tank2Add', 'Zweite Regentonne aufstellen'), 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Steht. Jetzt kommt doppelt so viel Regen zusammen.' : 'Abgebaut.'); })]
     ].filter(Boolean)],
     ['Bäume & Natur', [
       GARD.trees.length < 6 && baumArten().length ? ['Obstbaum pflanzen', GARD.trees.length + ' von 6 Bäumen · ' + (treePlantTime(d) ? 'jetzt ist Pflanzzeit' : 'Standort frei wählen'), run(() => treeChoose())] : null,
@@ -78,7 +79,7 @@ ACT.sysMenu = () => {
     + '<div class="sysSliders"><label class="fld"><span>Lautstärke Musik</span><input type="range" id="smVolM" min="0" max="1" step="0.05" value="' + (st.vol ? st.vol.m : 0.6) + '"></label>'
     + '<label class="fld"><span>Lautstärke Geräusche</span><input type="range" id="smVolS" min="0" max="1" step="0.05" value="' + (st.vol ? st.vol.s : 0.6) + '"></label></div>'
     + '<div class="mehrGrp">Einstellungen</div><div class="tourPick">'
-    + (!GIBT.wasser ? '' : '<button data-sm="autoW"><b>' + (autoWater ? 'Regner gießt automatisch' : 'Ich gieße selbst') + '</b><span>Tippen zum Umschalten</span></button>')
+    + (!GIBT.wasser ? '' : '<button data-sm="autoW"><b>' + (autoWater ? GIESSER[3] : 'Ich gieße selbst') + '</b><span>Tippen zum Umschalten</span></button>')
     + '<button data-sm="realwx"><b>Echtes Wetter laden</b><span>Wetterdaten und 7-Tage-Vorhersage für ' + esc(locNow().n) + '</span></button>'
     + '<button data-sm="realCal"><b>Echter Kalender ' + (st.realCal ? '(an)' : '(aus)') + '</b><span>Das Gartenjahr folgt dem heutigen Datum</span></button>'
     + '</div>'

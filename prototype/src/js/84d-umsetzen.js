@@ -1,7 +1,7 @@
 // ---------- Beete und Obstbäume versetzen, neue Beete anlegen: erst der Platz mit Vorschau, dann „Hierher umsetzen“ ----------
 const umRest = () => { holdTime(); tpBuild(); tpBar(); };
 // ohne id: ein neues Beet (4 × 2 Felder, drehbar), sonst das vorhandene
-const bedPlaceStart = (id) => {
+const bedPlaceStart = (id, hoch) => { // hoch: danach gleich die Bauanleitung zum Hochbeet (85z3-schutt.js)
   packGarden(); const s = id && GARD.beds.find((q) => q.id === id); if (id && !s) return;
   if (!s && GARD.beds.length >= MAXBEDS) { toast('Mehr als ' + MAXBEDS + ' Beete passen nicht in den Garten.'); return; }
   if (st.lvl !== 'garden' || treeSel()) goGarden(); objClose();
@@ -15,7 +15,7 @@ const bedPlaceStart = (id) => {
     go: s ? 'Hierher umsetzen' : 'Hier anlegen', no: 'Dort passt das Beet nicht hin: Es braucht Abstand zu Beeten, Bäumen und Wegen.',
     done: (p) => {
       if (s) { CMD.bedMove(id, p.x, p.z); undoToast(nm + ' umgesetzt'); } else { const neu = CMD.bedNew(p.x, p.z, nx, nz); if (!neu) return; st.gsel = neu; undoToast('Neues Beet angelegt' + (REG.altboden ? '. Es liegt im alten Boden: für Tomaten und Bohnen gut, für Salat und Wurzeln erst als Hochbeet' : '')); }
-      if (isCozy()) figDo({ x: p.x, z: p.z + nz * CELL / 2 + 0.4 }, 'kneel', sayV('deko'), heart); renderPanel();
+      if (isCozy()) figDo({ x: p.x, z: p.z + nz * CELL / 2 + 0.4 }, 'kneel', sayV('deko'), heart); renderPanel(); if (hoch) { const b = BEDS.find((q) => q.id === st.gsel); if (b) hochDialog(b); }
     }
   } };
   umRest();

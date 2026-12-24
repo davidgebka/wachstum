@@ -73,7 +73,7 @@ const czTaskOf = (t) => {
   if (HACTS.includes(o.act) || o.act === 'rute') o.line = bn + ': ' + t.t;
   if (o.act === 'zaun') o.line = wildArt().warn;
   if (o.act === 'cover' && t.bs && t.bs.length > 1) o.line = t.bs.map(beetN).join(' und ') + ': für den Winter mit Laub abdecken';
-  if (o.act === 'empty') o.line = 'Regentonne vor dem Frost leeren'; if (o.act === 'mend') o.line = 'Regentonne hat einen Riss: flicken';
+  if (o.act === 'empty') o.line = regLbl('tank', 'Regentonne') + ' vor dem Frost leeren'; if (o.act === 'mend') o.line = regLbl('tank', 'Regentonne') + ' hat einen Riss: flicken';
   if (/^Kompost: /.test(t.t)) o.line = { turn: 'Kompost ist nass und fault: umsetzen', braun: 'Kompost riecht: Braunes untermischen', kwasser: 'Kompost ist zu trocken: gießen' }[o.act];
   if (!o.line) o.line = o.act === 'turn' ? 'Komposthaufen umsetzen' : CZT[o.act] ? bn + (CZTV[o.act] ? ' ' : ': ') + CZT[o.act] : o.act === 'follow' ? bn + ': Platz frei, etwas Neues säen' : o.act === 'pile' ? 'Laubhaufen für den Igel anlegen' : o.act === 'nest' ? 'Nistkasten für ' + rolePl('laus') + ' aufhängen' : (bn ? bn + ': ' : t.pre ? 'Fensterbank: ' : '') + t.t.replace(/: .*$/, '');
   o.icon = { comp: 'hungry', water: 'dry', leaf: 'sick', slug: 'hurt', weed: 'weeds', fleece: 'cold', tie: 'cold', spray: 'aphid', poop: 'heal', cover: 'cold', rute: 'heal', hauf: 'dry', hzu: 'cold', hummel: 'bloom', naehr: 'dry', thw: 'cold', thl: 'cold', empty: 'cold', mend: 'heal' }[o.act] || (o.act === 'follow' || t.pre || /säen|pflanzen|legen|stecken/.test(t.t) ? 'young' : 'ok');
@@ -104,7 +104,7 @@ const heapLeft = (d) => (SIM.heap ? SIM.heap.mat[dI(d)] : 0);
 const compNeed = (b) => 3 * b.w * b.d;
 const tankWord = (d) => { const v = TANK ? SIM.tank[dI(d)] / TANK : 0; return v > 0.75 ? 'voll' : v > 0.4 ? 'halb voll' : v > 0.08 ? 'fast leer' : 'leer'; };
 const heapWord = (d) => { const n = Math.floor(heapLeft(d) / (BEDS.reduce((s, b) => s + compNeed(b), 0) / BEDS.length)); return n >= 6 ? 'reichlich' : n >= 2 ? 'reicht für ' + n + ' Beete' : n === 1 ? 'reicht für ein Beet' : 'aufgebraucht'; };
-const czStores = (d) => (!GIBT.speicher && !GIBT.kompost ? '' : '<div class="czStores">' + (!GIBT.speicher ? '' : '<span><i class="ico tank"></i>Regentonne ' + tankWord(d) + (st.lupe ? ' (' + Math.round(SIM.tank[dI(d)]) + ' l)' : '') + '</span>') + (!GIBT.kompost ? '' : '<span><i class="ico heap"></i>Kompost ' + heapWord(d) + (st.lupe ? ' (' + Math.round(heapLeft(d)) + ' l)' : '') + '</span>') + schuttZeile() + '</div>');
+const czStores = (d) => (!GIBT.speicher && !GIBT.kompost ? '' : '<div class="czStores">' + (!GIBT.speicher ? '' : '<span><i class="ico tank"></i>' + regLbl('tank', 'Regentonne') + ' ' + tankWord(d) + (st.lupe ? ' (' + Math.round(SIM.tank[dI(d)]) + ' l)' : '') + '</span>') + (!GIBT.kompost ? '' : '<span><i class="ico heap"></i>Kompost ' + heapWord(d) + (st.lupe ? ' (' + Math.round(heapLeft(d)) + ' l)' : '') + '</span>') + schuttZeile() + '</div>');
 const czGarden = (d) => {
   if (st.brush) { st.brush = null; updBrushBar(); } // zurück im Garten: die Samentüte kommt wieder in die Tasche
   const tb = st.sideTab || 'heute';
@@ -149,7 +149,7 @@ const czGarden = (d) => {
       + (why ? '<button class="czWhy" data-act="czWhy" data-k="' + esc(t.key) + '" aria-label="Warum?">?</button>' : '') + '<button class="czGo' + (/^harvest/.test(t.act) ? ' pickb' : '') + (drin ? ' leise' : '') + '" data-act="czDo" data-a="' + esc(t.act || '') + '" data-k="' + esc(t.key) + '">' + t.btn + '</button></div>'; }).join('') + '</div>'
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
   h += winterCard(d);
-  h += (tutS() && tutS().k === 'wuenschen' ? '' : wishCard(d)) + saatKarte(d) + mowCard() + wishLine();
+  h += (tutS() && tutS().k === 'wuenschen' ? '' : wishCard(d)) + saatKarte(d) + mowCard() + wishLine() + nbWunschK();
   if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG(UIC.akzent) + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><button class="czGo" data-act="czYear">Jahr abschließen</button></div>';
   if (tutS() && tutS().k === 'wuenschen') h = h.replace('<div class="czKopf">', wishCard(d) + '<div class="czKopf">');
   // Tutorial, Säen und Gießen: die Beete stehen oben, nicht unter den Aufgabenkarten
@@ -183,7 +183,7 @@ const czBed = (c, d) => {
   const grow = b.cells.some((q) => phaseOf(q, d)), hasT = b.cells.some((q) => phaseOf(q, d) && phaseOf(q, d).k === 'T'), sick = b.cells.some((q) => q.hs[dd] > 0.02 && phaseOf(q, d));
   const watered = hasAct('water', b.id, fd), comp = hasAct('comp', b.id, fd), hl = heapLeft(d), cn = compNeed(b);
   let acts = '';
-  if (grow && GIBT.wasser && bedKann(b, 'water')) acts += btn('water', watered ? 'Gegossen' : 'Gießen', UIC.wasser, watered, false, watered ? '' : SIM.tank[dd] > 10 && !hoseTap() ? 'aus der Regentonne' : regCan('tap') ? bachQ() && !hoseTap() ? 'aus dem Bach' : 'Leitungswasser' : hydDa() ? 'Fässer sind leer' : 'Speicher ist leer');
+  if (grow && GIBT.wasser && bedKann(b, 'water')) acts += btn('water', watered ? 'Gegossen' : 'Gießen', UIC.wasser, watered, false, watered ? '' : SIM.tank[dd] > 10 && !hoseTap() ? regLbl('tankAus', 'aus der Regentonne') : regCan('tap') ? bachQ() && !hoseTap() ? 'aus dem Bach' : 'Leitungswasser' : hydDa() ? 'Fässer sind leer' : 'Speicher ist leer');
   if (GIBT.kompost && bedKann(b, 'comp')) acts += btn('comp', comp ? 'Kompost liegt' : 'Düngen', UIC.erde, comp, !comp && hl < cn, comp ? '' : hl < cn ? 'Haufen ist leer' : Math.floor(hl / cn) >= 6 ? 'aus dem Haufen' : 'reicht noch für ' + Math.floor(hl / cn) + '×');
   if (grow && bedKann(b, 'jauche') && jaucheIn(fd) === 0 && !ACTS.some((e) => e.t === 'jauche' && e.b === b.id && (e.y || Y0) === st.year && fd - e.d < 14)) acts += btn('jauche', 'Jauche gießen', UIC.erde, false, false, 'für ' + (GARD.jauche.rest === 1 ? 'ein Beet' : GARD.jauche.rest + ' Beete'));
   { const u = ukBeet(b, d), w = hasAct('weed', b.id, fd); if (u > 0.12 || w) { if (ukTask(b, d)) need.add('weed'); acts += btn('weed', w ? 'Gejätet' : 'Jäten', UIC.kulturKurz, w, false, w ? '' : 'Bewuchs ' + pct(u)); } }
@@ -224,7 +224,7 @@ const PKW = pkIco('M12 4L2.5 20h19zM12 10v4.5M12 17.4v.01'), PKR = pkIco('M4 10h
 const czPacket = (x, e, act, extra) => {
   if (!e || e.late) return '';
   const ok = e.good.length && !e.bad.length && !e.rot, warn = e.bad.length || e.rot;
-  return '<button class="pk" data-act="' + act + '" data-ch="' + x + '"' + (/ab /.test(extra) ? ' data-ab="1"' : '') + ' style="--c:' + (COL[x] || UIC.kulturStandard) + '"><i></i><b>' + nmK(x) + '</b>' + (YLD[x] ? starSVG(starsN(e.own)) : '<span class="pkN">' + (x === 'G' ? 'Gründüngung' : x === 'M' ? 'Blüten' : 'Beere') + '</span>') + (extra ? '<span class="pkN">' + extra + '</span>' : '') + (e.alt === 0 ? '<span class="pkB">' + PKW + 'hier nicht essbar</span>' : '') + (warn ? '<span class="pkB">' + PKW + (e.rot ? 'stand hier zuletzt' : 'mag ' + e.bad[0][0] + ' nicht') + '</span>' : ok ? '<span class="pkG">mag die Nachbarn</span>' : '') + (SPC[x] ? '<span class="pkN">braucht ' + SPC[x] + ' Felder</span>' : '') + pkFrost(x) + (rcpHint(x) ? '<span class="pkR">' + PKR + rcpHint(x) + '</span>' : '') + (st.lupe && e.own != null ? '<small>' + pct(e.own) + ' vom möglichen Ertrag</small>' : '') + '</button>';
+  return '<button class="pk" data-act="' + act + '" data-ch="' + x + '"' + (/ab /.test(extra) ? ' data-ab="1"' : '') + ' style="--c:' + (COL[x] || UIC.kulturStandard) + '"><i></i><b>' + nmK(x) + '</b>' + (YLD[x] ? starSVG(starsN(e.own)) : '<span class="pkN">' + (x === 'G' ? 'Gründüngung' : x === 'M' || BLUMEN[x] ? 'Blüten' : 'Beere') + '</span>') + (extra ? '<span class="pkN">' + extra + '</span>' : '') + (e.alt === 0 ? '<span class="pkB">' + PKW + 'hier nicht essbar</span>' : '') + (warn ? '<span class="pkB">' + PKW + (e.rot ? 'stand hier zuletzt' : 'mag ' + e.bad[0][0] + ' nicht') + '</span>' : ok ? '<span class="pkG">mag die Nachbarn</span>' : '') + (SPC[x] ? '<span class="pkN">braucht ' + SPC[x] + ' Felder</span>' : '') + pkFrost(x) + (rcpHint(x) ? '<span class="pkR">' + PKR + rcpHint(x) + '</span>' : '') + (st.lupe && e.own != null ? '<small>' + pct(e.own) + ' vom möglichen Ertrag</small>' : '') + '</button>';
 };
 // Reihenfolge der Tüten: erst was gut passt und viel trägt, Warnungen zuletzt
 const pkScore = (x, e) => (e.bad.length || e.rot || e.alt === 0 ? -2 : 0) + (e.own != null ? e.own * 3 : 1.2) + (e.good.length ? 0.4 : 0) - (SPC[x] ? 0.6 : 0);
@@ -307,10 +307,12 @@ ACT.czFollow = (el) => { if (CMD.follow(st.sel, el.dataset.ch)) { czPick = false
 const undoToast = (t) => toast(t, () => { undo(); renderPanel(); });
 ACT.czUn = (el) => { const c = cells[st.sel], p = c.plan[+el.dataset.i]; if (!p) return; CMD.unplant(st.sel, +el.dataset.i); undoToast(nmK(p.k) + ' gestrichen'); };
 ACT.czClear = () => { const c = cells[st.sel], p = phaseOf(c, st.day); if (p) { CMD.unplant(st.sel, c.plan.indexOf(p)); figDo(c, 'kneel', LINE.clear, null, 'clear'); undoToast(nmK(p.k) + ' abgeräumt'); } };
-ACT.czWaterMode = () => { st.wAsk = 1; CMD.autoWater(!autoWater); toast(autoWater ? 'Der Regner gießt, wenn es zu trocken wird' : 'Du gießt selbst: durstige Beete melden sich'); };
+// Wer von allein gießt: [hat gegossen, macht das, als Auswahl, gießt immer, gießt bei Trockenheit]; in New York die Nachbarn statt eines Regners
+const GIESSER = regLbl('giesser', ['Der Regner hat gerade die Beete gegossen', 'Der Regner macht das', 'Ein Regner', 'Regner gießt automatisch', 'Der Regner gießt, wenn es zu trocken wird', 'Gießt']);
+ACT.czWaterMode = () => { st.wAsk = 1; CMD.autoWater(!autoWater); toast(autoWater ? GIESSER[4] : 'Du gießt selbst: durstige Beete melden sich'); };
 ACT.czYear = () => { holdTime(); newYear(); $('#secPlant').scrollTop = 0; };
 // Gießen: gefragt wird, wenn der Regner zum ersten Mal gießen musste; derselbe Schalter wie „Automatisch gießen“ in der Planung
-const czWaterAsk = (dry) => karte('<div class="kicker">' + (dry ? 'Die Erde ist trocken' : 'Gießen') + '</div><h2 id="awayT">' + (dry ? 'Der Regner hat gerade die Beete gegossen' : 'Wer gießt?') + '</h2>' + (dry ? '<div class="note">Möchtest du lieber selbst gießen? Dann melden sich durstige Beete bei dir, und du ziehst die Gießkanne auf sie.</div>' : '') + '<div class="tourPick"><button data-w="self"><b>Ich gieße selbst</b><span>Durstige Beete melden sich. Regenwasser aus der Tonne geht zuerst.</span></button><button data-w="auto"><b>' + (dry ? 'Der Regner macht das' : 'Ein Regner') + '</b><span>Gießt von allein, wenn ein Beet zu trocken wird.</span></button></div><div class="note">Das lässt sich jederzeit unten im Garten umstellen.</div>', (el) => { el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { st.wAsk = 1; CMD.autoWater(b.dataset.w === 'auto'); karteZu(); }; }); });
+const czWaterAsk = (dry) => karte('<div class="kicker">' + (dry ? 'Die Erde ist trocken' : 'Gießen') + '</div><h2 id="awayT">' + (dry ? GIESSER[0] : 'Wer gießt?') + '</h2>' + (dry ? '<div class="note">Möchtest du lieber selbst gießen? Dann melden sich durstige Beete bei dir, und du ziehst die Gießkanne auf sie.</div>' : '') + '<div class="tourPick"><button data-w="self"><b>Ich gieße selbst</b><span>Durstige Beete melden sich. Regenwasser ' + regLbl('tankAus', 'aus der Tonne') + ' geht zuerst.</span></button><button data-w="auto"><b>' + (dry ? GIESSER[1] : GIESSER[2]) + '</b><span>' + GIESSER[5] + ' von allein, wenn ein Beet zu trocken wird.</span></button></div><div class="note">Das lässt sich jederzeit unten im Garten umstellen.</div>', (el) => { el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { st.wAsk = 1; CMD.autoWater(b.dataset.w === 'auto'); karteZu(); }; }); });
 // kleine Rückmeldung über der Figur: Herz, Tropfen, Korb
 const popFx = (x, z, html, h) => {
   const [sx, sy] = proj(x, (h != null ? h : CHRH * 1.05) / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), z); if (sx < 0 || sx > vp.w || sy < 0) return;
@@ -535,7 +537,7 @@ const TMOODLINE = { dry: 'hat Durst.', cold: 'friert in der Blüte.', bloom: 'bl
 const taskSay = (tk) => {
   if (!REG.bedSay) return tk.line;
   const tr = tk.tr != null ? GARD.trees.find((x) => x.id === tk.tr) : null;
-  if (tr) return (REG.treeMoodLine || {})[tk.icon] && (REG.treeSay || {})[tr.art] ? REG.treeSay[tr.art] + ' ' + REG.treeMoodLine[tk.icon] : '';
+  if (tr) return tk.act !== 'T:hotel' && (REG.treeMoodLine || {})[tk.icon] && (REG.treeSay || {})[tr.art] ? REG.treeSay[tr.art] + ' ' + REG.treeMoodLine[tk.icon] : ''; // die Nisthilfe trägt das Blütenzeichen, der Baum blüht dann noch nicht
   return tk.b >= 0 && BEDS[tk.b] && (REG.moodLine || {})[tk.icon] ? REG.bedSay.replace('{x}', beetDe(BEDS[tk.b].title) ? BEDS[tk.b].title : BEDS[tk.b].id) + ' ' + REG.moodLine[tk.icon] : '';
 };
 const bubbleTick = (t) => {

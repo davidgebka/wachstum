@@ -232,6 +232,8 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 |---|---|---|
 | `recipes` | außer Süd | Regionale Rezepte |
 | `goals` | außer Süd | Ziele, mit den Hut-Zielen `korbT`, `folge`, `fleiss` |
+| `kapitelFolge` | freiwillig | Kapitel folgen aufeinander statt den Jahreszeiten: weiter geht es, sobald höchstens ein Ziel offen ist |
+| `kultNamen` | freiwillig | Namen von Kulturen, die man hier anders sagt |
 | `chapters` | außer Süd | Kapitel aus gültigen Ziel-Kennungen; Pflicht, sobald es `goals` gibt |
 <!-- SCHEMA ENDE -->
 

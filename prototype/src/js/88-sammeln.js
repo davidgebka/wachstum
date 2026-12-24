@@ -3,9 +3,10 @@ const dlg = $('#dlg');
 let dlgClose = null;
 // eine Form für alle Dialoge: Titel oben, „×“ rechts oben, Inhalt, Handlung unten rechts; Esc und Tipp auf den Hintergrund schließen
 // Noch Gesperrtes (data-sperr="Ab Jahr 2") steht nicht als blasse Karte in der Auswahl, sondern am Ende in einer Zeile mit Namen
+// Ist der Grund ein ganzer Satz, steht er hinter dem Namen
 const sperrZeile = (root) => {
   const G = new Map(); root.querySelectorAll('[data-sperr]').forEach((e) => { const k = e.parentElement, h = e.dataset.sperr; if (!G.has(k)) G.set(k, {}); (G.get(k)[h] = G.get(k)[h] || []).push(e.querySelector('b').textContent); e.remove(); });
-  G.forEach((L, k) => Object.keys(L).reverse().forEach((h) => { const p = document.createElement('p'); p.className = 'sperr'; p.innerHTML = '<b>' + esc(h) + ':</b> ' + esc(L[h].join(', ')); k.after(p); }));
+  G.forEach((L, k) => Object.keys(L).reverse().forEach((h) => { const p = document.createElement('p'); p.className = 'sperr'; const satz = /[.!?]$/.test(h), n = L[h].join(', '); p.innerHTML = '<b>' + esc(satz ? n : h) + ':</b> ' + esc(satz ? h : n); k.after(p); }));
 };
 const dlgHead = (root) => {
   const h = root.querySelector('h2'), x = '<button class="dlgX" data-x="close" aria-label="Schließen">×</button>';

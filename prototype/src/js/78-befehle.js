@@ -99,7 +99,7 @@ const CMD = {
   },
   untact(t, tr, d, g, k, v) { if (t === 'sturmobst') sturmPick(tr, d, false); const n = TACTS.length; TACTS = TACTS.filter((e) => !(e.t === t && e.tr === tr && e.d === d && e.y === st.year && (g == null || e.g === g) && (k == null || e.k === k) && (v == null || e.v === v))); if (TACTS.length !== n) resim(); },
   // Nisthilfe für Mauerbienen, Meisenkasten
-  structure(k) { if (k === 'nest') return this.nest(); if (k !== 'hotel' || GARD[k]) return; GARD[k] = true; placeProps(); resim(); goal('mauerbiene'); },
+  structure(k) { if (k === 'nest') return this.nest(); if (k !== 'hotel' || GARD[k] || !gabEs('hotel')) return; GARD[k] = true; placeProps(); resim(); goal('mauerbiene'); },
   // Obstbaum pflanzen (Art, Sorte, Unterlage, Platz) und entfernen
   plantTree(art, v, ul, x, z) {
     if (!OBST[art] || GARD.trees.length >= 6) return null; pushUndo();

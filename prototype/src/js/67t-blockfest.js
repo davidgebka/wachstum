@@ -1,5 +1,7 @@
 // ---------- Leben auf der Straße: Blockfest, Fahrrad, Skateboard, Leute auf der Motorhaube, Schild am Tor, eingepackte Feige ----------
-const FESTTAG = (REG.feste || []).find((f) => f.bild === 'block'), blockfest = () => !!STR && !!FESTTAG && Math.floor(st.day) === FESTTAG.d && !st.roots;
+// Bei Regen feiert niemand auf der Straße: Das Fest rutscht auf den ersten trockenen Tag, höchstens eine Woche
+const festD = (f) => { if (f.bild === 'block') for (let i = 0; i < 7; i++) if (!(WX.rain[dI(f.d + i)] > 0.6)) return f.d + i; return f.d; };
+const FESTTAG = (REG.feste || []).find((f) => f.bild === 'block'), blockfest = () => !!STR && !!FESTTAG && Math.floor(st.day) === festD(FESTTAG) && !st.roots;
 const festG = new THREE.Group(); scene.add(festG); let festK = '', haubeP = null;
 const festTisch = () => { const z = strZ() + STR.gehweg + 0.16 + STR.fahrbahn * 0.42; return { x: 0.4, z, l: Math.min(6.4, GARD.lawn.w * 0.55), y: -0.12 }; };
 const festBau = () => {

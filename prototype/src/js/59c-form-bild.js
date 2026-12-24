@@ -81,3 +81,24 @@ const jaucheBild = () => {
 const formBau = (b) => { const B = GARD.build; return B && B.k === 'form' && B.bed === b.id && !b.form ? [B.art, Math.min(2, buildAt(B, Math.floor(st.day)).step)] : null; };
 const formSigB = (b) => { const B = formBau(b); return B ? 'bau' + B : b.form ? b.formSig : ''; };
 const formTick = () => { jaucheBild(); if (BEDS.some((b) => formSigB(b) !== b.formGez)) { rebuildScene(); refresh(true); } };
+
+// ---- Beetrand aus dem Schutt: „ziegel“ gemauert mit Brettern obendrauf, „bretter“ aus gestrichenen Brettern vom Sperrmüll ----
+const RANDT = {};
+const randBild = (art) => {
+  if (RANDT[art]) return RANDT[art]; const c = document.createElement('canvas'), W = 512, H = 256, g = (c.width = W, c.height = H, c.getContext('2d')), r = ((z) => () => { z = (z * 16807) % 2147483647; return z / 2147483647; })(art === 'ziegel' ? 23 : 41);
+  if (art === 'ziegel') { // vier Lagen im Läuferverband, helle Fugen; das Bild ist 1 m breit
+    g.fillStyle = TOPF.lehm; g.fillRect(0, 0, W, H); const F = [TOPF.terrakotta, TOPF.terrakotta, TOPF.terrakotta, TOPF.bronze, TOPF.holz, TOPF.sand];
+    for (let y = 0; y < 4; y++) for (let x = -1; x < 5; x++) { g.fillStyle = F[Math.floor(r() * F.length)]; g.fillRect(x * 128 + (y % 2 ? 64 : 0) + 4, y * 64 + 4, 120, 56); }
+  } else { const F = [TOPF.meer, TOPF.lehm, TOPF.zinnober, TOPF.sand, TOPF.ocker, TOPF.holz]; let i = Math.floor(r() * 6); for (let y = 0; y < 3; y++) for (let x = 0; x < W;) { const l = 170 + r() * 200; g.fillStyle = F[i++ % 6]; g.fillRect(x, y * 86 + 3, l - 5, 80); x += l; } }
+  const T = new THREE.CanvasTexture(c); T.wrapS = T.wrapT = THREE.RepeatWrapping; T.anisotropy = 4; return (RANDT[art] = T);
+};
+const beetRand = (b) => {
+  const G = new THREE.Group(), w = b.w + 0.2, d = b.d + 0.2, h = b.hh + 0.03, D = 0.11;
+  const wand = (l, x, z, quer) => {
+    const t = randBild(b.border).clone(); t.needsUpdate = true; t.repeat.set(Math.max(1, Math.round(l * 2) / 2), 1); t.offset.x = Math.abs(x * 3 + z * 7) % 1; const m = lam(SZC.ohneTon, { map: t }), k = lam(TOPF.holz); b.fadeMats.push(m, k);
+    const q = new THREE.Mesh(new THREE.BoxGeometry(quer ? D : l, h, quer ? l : D), quer ? [m, m, k, k, k, k] : [k, k, k, k, m, m]); q.position.set(b.x + x, b.y0 + h / 2, b.z + z); q.userData.bed = b; G.add(q);
+    const p = new THREE.Mesh(new THREE.BoxGeometry(quer ? D + 0.03 : l + 0.04, 0.03, quer ? l : D + 0.03), lam(b.border === 'ziegel' ? (quer ? TOPF.sand : TOPF.lehm) : TOPF.holz)); b.fadeMats.push(p.material); p.position.set(b.x + x, b.y0 + h + 0.012, b.z + z); p.userData.bed = b; G.add(p);
+  };
+  wand(w, 0, -(b.d + D) / 2, false); wand(w, 0, (b.d + D) / 2, false); wand(b.d, -(b.w + D) / 2, 0, true); wand(b.d, (b.w + D) / 2, 0, true);
+  return G;
+};

@@ -40,9 +40,12 @@ const pzZeichne = (liste, rect) => {
 };
 // Beginn der Platzwahl: einmal rechnen, dann bleibt die Schattierung stehen
 const pzStart = () => { const tp = treePlace, A = tp && pzArt(tp); tp.liste = A ? pzListe(A.frei) : null; if (A) pzZeichne(tp.liste, A.rect); if (tp.gen && tp.gen.start) tp.pick = tp.gen.start(tp.liste); else if (!tp.pick && tp.liste) tp.pick = pzVorschlag(tp.liste, A); };
+// Luft um das neue Stück: Abstand zu Beeten, Ställen, Bäumen und großer Deko, mehr als ein Meter zählt nicht. Sonst klebt alles in der Mitte aneinander.
+const pzDinge = () => BEDS.map((b) => [b.x, b.z, b.w / 2, b.d / 2]).concat(nutzAlle().map((o) => [o.x, o.z, (o.b || 1) / 2, (o.t || 1) / 2]), GARD.trees.map((t) => [t.x, t.z, 0.6, 0.6]), dekoList().filter((o) => DEKO_KAT[o.k] && DEKO_KAT[o.k].schritte).map((o) => [o.x, o.z, ...dekoHalb(o)]));
+const pzLuft = ([x0, x1, z0, z1], D) => D.reduce((m, [x, z, w, d]) => Math.min(m, Math.max(x0 - x - w, x - w - x1, z0 - z - d, z - d - z1)), 1);
 // Vorschlag: ein Platz ohne Schatten auf Beete, nah an der Gartenmitte, aber mit etwas Luft zum Rand des Erlaubten. Danach reicht ein Tipp auf den Knopf.
 const pzVorschlag = (L, A) => {
-  if (!L.length) return null; const aufWeg = (p) => { const [x0, x1, z0, z1] = A.rect(p); return [[p.x, p.z], [x0, z0], [x1, z0], [x0, z1], [x1, z1]].some(([x, z]) => onPath(x, z)); }, R = L.map((p) => ({ p, w: Math.hypot(p.x, p.z - LAWN.z) + (p.shade && p.shade.length ? 100 : 0) + (aufWeg(p) ? 20 : 0) - Math.min(3, L.filter((q) => Math.abs(q.x - p.x) < 0.3 && Math.abs(q.z - p.z) < 0.3).length * 0.33) })).sort((a, b) => a.w - b.w), W = treePlace.gen && treePlace.gen.wert;
+  if (!L.length) return null; const D = pzDinge(), aufWeg = (p) => { const [x0, x1, z0, z1] = A.rect(p); return [[p.x, p.z], [x0, z0], [x1, z0], [x0, z1], [x1, z1]].some(([x, z]) => onPath(x, z)); }, R = L.map((p) => ({ p, w: Math.hypot(p.x, p.z - LAWN.z) - 6 * pzLuft(A.rect(p), D) + (p.shade && p.shade.length ? 100 : 0) + (aufWeg(p) ? 20 : 0) - Math.min(3, L.filter((q) => Math.abs(q.x - p.x) < 0.3 && Math.abs(q.z - p.z) < 0.3).length * 0.33) })).sort((a, b) => a.w - b.w), W = treePlace.gen && treePlace.gen.wert;
   const m = (W ? R.filter((q, i) => i % Math.ceil(R.length / 24) === 0).map((q) => ({ p: q.p, w: q.w + W(q.p) })).sort((a, b) => a.w - b.w) : R)[0].p; // teure Wertung nur für eine Auswahl
   return (treePlace.gen ? treePlace.gen.spotAt : A.frei)(m.x, m.z) || m;
 };

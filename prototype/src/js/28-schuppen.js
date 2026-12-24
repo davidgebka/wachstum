@@ -120,7 +120,7 @@ const UPS = {
 };
 const CRAFT = {
   scare: { n: 'Vogelscheuche', steps: [['any', 1, 'Kreuz aus Latten'], ['any', 1, 'Alte Kleider und Hut']] },
-  nest: { n: 'Nistkasten', steps: [['any', 1, 'Bretter zuschneiden'], ['any', 1, 'Zusammenbauen, Flugloch 28 mm']] }
+  nest: { n: 'Nistkasten', steps: [['any', 1, 'Bretter zuschneiden'], ['any', 1, 'Zusammenbauen, Flugloch bohren']] }
 };
 // Welche Ausbauten es in der Region gibt: ohne Strom keine Pumpe und kein Sprenkler, dafür der Tropfschlauch mit Gefälle; der Hahn braucht eine Leitung
 const upFrei = (k) => gabEs('up:' + k) && (UPS[k].haus ? !!THAUS : (k === 'bench' || k === 'tools') && !GIBT.huette ? false : (k === 'tank500' || k === 'pump' || k === 'gefaelle') && !GIBT.speicher ? false : k === 'tank500' ? !tankMass().kap && !Number.isFinite(REG.waterCap) : k === 'gefaelle' ? stromArt() === 'ohne' || kabelDa() : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' && !kabelDa() : k === 'hahn' ? regCan('tap') : true);

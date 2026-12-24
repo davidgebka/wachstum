@@ -2,7 +2,7 @@
 const SZKC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 const vp = { w: 1, h: 1, t: 0, b: 0 };
 const hEff = () => Math.max(120, vp.h - 0.6 * (vp.t + vp.b));
-const fitBed = (b) => Math.min(vp.w / (b.w + 0.9), hEff() / (b.d + 1.1));
+const fitBed = (b) => Math.min(vp.w / (Math.max(1.8, b.w) + 0.9), hEff() / (Math.max(1, b.d) + 1.1)); // kleine Beete nicht größer als das übliche
 const fitGarden = () => Math.min(vp.w / (LAWN.w + 0.8), hEff() / (LAWN.d + 0.7));
 // Startansicht: am Rechner das ganze Grundstück; auf kleinen Bildschirmen füllen Beete und Schuppen das Bild, und der freie Rasen darf über den Rand laufen
 // (höchstens doppelt so nah wie der ganze Garten). Der Hausknopf zeigt überall das ganze Grundstück (ganz).

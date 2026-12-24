@@ -1,18 +1,32 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.65",
+ "version": "0.66",
  "datum": "2026-12-24",
  "neu": [
-  "Neue Region New York, 1973: eine Baulücke auf der Lower East Side, zwischen Brandwand und Backsteinhaus, mit Bürgersteig, Straße und Leuten, die vorbeikommen.",
-  "Zuerst räumst du Schutt. Aus den Ziegeln und Brettern werden Hochbeete, denn im alten Boden steckt Blei: Salat und Wurzeln isst man dort nicht.",
-  "Fünf Nachbarn kommen mit der Zeit an den Zaun und wünschen sich etwas aus dem Garten. Sie bedanken sich mit Samen, Material und Hilfe beim Schutt.",
-  "Wasser holst du am Hydranten, kahle Streifen begrünst du mit Samenbomben, und im August feiert der Block auf der Straße.",
-  "Neu zu bauen: ein Häuschen mit Veranda (Casita), ein rundes Beet aus Ziegeln, ein Beet in einem alten Auto und ein Wandbild, dessen Motive du aussuchst.",
-  "Neu im Beet: Blattkohl, Okra, Süßkartoffel, Sonnenblume und Recao, dazu Pfirsich und eine Feige, die im Winter eingepackt wird.",
-  "Tauben als Nutztiere: Der Schwarm kreist bei gutem Wetter über dem Block, und manchmal kommt eine fremde Taube mit nach Hause.",
-  "In Ligurien fliegen Möwe und Bienenfresser jetzt als Vögel, vorher waren sie weiße Rechtecke."
+  "New York durchgespielt und verbessert: Hochbeete haben jetzt Kanten aus Ziegeln und bunten Brettern, und die Laterne leuchtet am Abend.",
+  "„Hochbeet bauen“ steht direkt unter Bauen & Gestalten. Fehlt noch Material, räumst du von dort aus gleich eine Karre Schutt.",
+  "Wünsche der Nachbarn stehen unter den Aufgaben, auch wenn im Korb noch etwas fehlt. Wer nicht selbst gießen will, überlässt es in New York den Nachbarn.",
+  "Die Ziele in New York erzählen eine Geschichte: Das nächste Kapitel beginnt, wenn das alte fast geschafft ist.",
+  "Pfirsiche reifen in New York im Sommer und Maulbeeren im Juni. Vorher war es Ende Oktober.",
+  "In Ligurien sind die Steinkanten der Beete zu sehen, sie fehlten bisher.",
+  "Kleine Beete zeigt die Kamera nicht mehr übergroß, und für Beete, Ställe und Bauten schlägt das Spiel einen Platz mit etwas Abstand vor.",
+  "Regnet es am Tag des Blockfests, feiert der Block am ersten trockenen Tag danach."
  ],
  "frueher": [
+  {
+   "version": "0.65",
+   "datum": "2026-12-24",
+   "neu": [
+    "Neue Region New York, 1973: eine Baulücke auf der Lower East Side, zwischen Brandwand und Backsteinhaus, mit Bürgersteig, Straße und Leuten, die vorbeikommen.",
+    "Zuerst räumst du Schutt. Aus den Ziegeln und Brettern werden Hochbeete, denn im alten Boden steckt Blei: Salat und Wurzeln isst man dort nicht.",
+    "Fünf Nachbarn kommen mit der Zeit an den Zaun und wünschen sich etwas aus dem Garten. Sie bedanken sich mit Samen, Material und Hilfe beim Schutt.",
+    "Wasser holst du am Hydranten, kahle Streifen begrünst du mit Samenbomben, und im August feiert der Block auf der Straße.",
+    "Neu zu bauen: ein Häuschen mit Veranda (Casita), ein rundes Beet aus Ziegeln, ein Beet in einem alten Auto und ein Wandbild, dessen Motive du aussuchst.",
+    "Neu im Beet: Blattkohl, Okra, Süßkartoffel, Sonnenblume und Recao, dazu Pfirsich und eine Feige, die im Winter eingepackt wird.",
+    "Tauben als Nutztiere: Der Schwarm kreist bei gutem Wetter über dem Block, und manchmal kommt eine fremde Taube mit nach Hause.",
+    "In Ligurien fliegen Möwe und Bienenfresser jetzt als Vögel, vorher waren sie weiße Rechtecke."
+   ]
+  },
   {
    "version": "0.64",
    "datum": "2026-12-24",

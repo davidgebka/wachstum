@@ -29,3 +29,13 @@ test('Die Figur geht durchs Tor auf den Bürgersteig und wieder zurück', async 
     o.tor = P.some(([x, z]) => Math.abs(x - E("strX('tor')")) < 0.01 && z > E('strZ()')); o.ende = Math.hypot(P[P.length - 1][0] - E('H.x'), P[P.length - 1][1] - E('H.z')) < 0.01; E('FIG.x = H.x; FIG.z = H.z'); o.her = E('walkTo(-2.8, 1)'); const Q = E('FIG.path'); o.drin = Q[0][1] > E('strZ()') && Q[Q.length - 1][1] < 3; return o; });
   expect(r).toEqual({ hin: true, tor: true, ende: true, her: true, drin: true });
 });
+test('New York: Obst reift im Sommer, Kapitel folgen aufeinander, offene Wünsche und die Nachbarn beim Gießen stehen im Bild', async () => {
+  const r = await rechner({ region: 'nyc' }).evaluate(() => { const E = window.__E, o = {};
+    o.reif = JSON.parse(E(`JSON.stringify(['pfirsich', 'maulbeere'].map((a) => { const t = JSON.parse(JSON.stringify(GARD.trees[0])), v = OSORT[a][0]; Object.assign(t, { art: a, v: v.id, ul: OUL[a][0].id }); t.s.G.forEach((g) => { g.v = v.id; }); return treeYear(t, { y: st.year, wx: WX, wxp: WX }).bloom + v.h; }))`));
+    o.kap = E('CZCH.map(([, z], i) => { const alt = st.goals; st.goals = {}; CZCH.slice(0, i).forEach(([, ids]) => ids.forEach((id) => { st.goals[id] = 1; })); const k = kapFolge(); st.goals = alt; return k; }).join()');
+    E("st.nb = { rosa: { f: 0, l: 0, w: { k: 'T', kg: 1, y: st.year, d: today() } } }"); o.karte = E('nbWunschK()'); o.regner = E('GIESSER.join()');
+    o.fest = JSON.parse(E('(() => { const alt = WX.rain, r = {}; for (let i = -3; i < 12; i++) r[dI(FESTTAG.d + i)] = i < 2 ? 9 : 0; WX.rain = r; const a = festD(FESTTAG) - FESTTAG.d; WX.rain = alt; return a; })()')); return o; });
+  expect(r.reif[0]).toBeGreaterThan(195); expect(r.reif[0]).toBeLessThan(235); // Mitte Juli bis Ende August
+  expect(r.reif[1]).toBeGreaterThan(155); expect(r.reif[1]).toBeLessThan(185); // Juni
+  expect(r.fest).toBe(2); expect(r.kap).toBe([...r.kap.split(',').keys()].join()); expect(r.karte).toContain('Doña Rosa hätte gern 1 kg Tomate'); expect(r.regner).not.toContain('Regner');
+});
