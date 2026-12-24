@@ -41,7 +41,8 @@ karteEl.addEventListener('close', () => { if (karteEl.open) return; toastLage();
 karteEl.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-x="close"]')) karteZu(); });
 // Ein Tipp daneben schließt jede Karte, die nur informiert; mit einer Frage darin ([data-w]) bleibt sie, bis geantwortet ist
 // (in der Seitenleiste erst mit dem fertigen Klick, sonst rutscht das Angetippte unter dem Finger weg)
-const karteNeben = (e) => { if (karteEl.open && !dlg.open && !karteEl.contains(e.target) && !karteEl.querySelector('[data-w]')) karteZu(); };
+let karteSah = false; addEventListener('pointerdown', () => { karteSah = karteEl.offsetHeight > 0; }, true); // eine Karte, die hinter einem Menü wartet, schließt der Tipp daneben nicht
+const karteNeben = (e) => { if (karteEl.open && karteSah && !dlg.open && !karteEl.contains(e.target) && !karteEl.querySelector('[data-w]')) karteZu(); };
 addEventListener('pointerdown', (e) => { if (karteEl.parentNode !== aside) karteNeben(e); }, true);
 addEventListener('click', (e) => { if (karteEl.parentNode === aside) karteNeben(e); }, true);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && karteEl.open && !dlg.open) karteZu(); });

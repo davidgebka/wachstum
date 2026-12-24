@@ -71,7 +71,7 @@ const objRender = () => {
   objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><button class="omX" data-o="x" aria-label="Schließen">×</button></div><p>' + esc(df.i) + '</p>'
     + ts.map((t) => '<button class="omB need" data-o="task" data-k="' + esc(t.key) + '">' + esc(t.line) + '</button>').join('')
     + df.a.map(([a, txt, on]) => a === '_h' ? '<div class="omSec">' + esc(txt) + '</div>' : '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + '</button>').join('');
-  objEl.hidden = false; document.body.classList.add('menue'); objPlace();
+  objEl.hidden = false; document.body.classList.add('menue'); objPlace(); toastLage(); /* am Handy wartet eine offene Karte, bis das Menü zu ist */
 };
 // Handy: Das Menü ist ein Blatt am unteren Rand und liegt genau über der Schublade, damit immer nur eins vorn ist
 const objBlatt = () => { const f = kopfEl.getBoundingClientRect().top, a = $('aside').getBoundingClientRect(), h = Math.round(f - a.top); objEl.style.left = objEl.style.top = ''; objEl.style.bottom = Math.round(innerHeight - f) + 'px'; objEl.style.minHeight = Math.max(0, h) + 'px'; objEl.style.maxHeight = Math.max(h, Math.round(innerHeight * 0.45)) + 'px'; };
@@ -84,7 +84,7 @@ const objPlace = () => {
   objEl.style.left = Math.max(8, Math.min(vp.w - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px';
 };
 const objOpen = (k, o) => { objAt = { k, o }; objRender(); };
-const objClose = () => { objAt = null; objEl.hidden = true; document.body.classList.remove('menue'); };
+const objClose = () => { objAt = null; objEl.hidden = true; document.body.classList.remove('menue'); toastLage(); };
 // Tipp in den Garten: ein Objekt getroffen?
 const objShow = (hit) => objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o);
 const objTap = (sx, sy) => { if (st.lvl !== 'garden' || st.brush || st.gedit) return false; const hit = objPick(sx, sy); if (hit) { objShow(hit); return true; } const dh = typeof dekoPickAt === 'function' ? dekoPickAt(sx, sy) : null; if (dh) { openDekoObj(dh.k.slice(5)); return true; } if (objAt) { objClose(); return true; } return false; };

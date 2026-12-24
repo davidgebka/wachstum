@@ -62,13 +62,14 @@ test('Platzwahl: Vorschlag liegt da, Griff ändert die Größe, Ziehen verschieb
 
 test('Rangfolge: Menü deckt die Schublade ab, Meldung steht oben, feste Knöpfe und Sprechblase sind so lange weg', async ({ page }) => {
   const errors = await open(page, { stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox();
-  await page.evaluate(() => { window.__api.objOpen('shed'); window.__api.tx((o) => o.toast('Ziel erreicht: Test', null, null, 60000, true)); });
+  // eine Karte, die gerade offen ist, wartet hinter dem Menü und kommt danach wieder
+  await page.evaluate(() => { document.querySelector('#awayIn').innerHTML = '<h2>Ein Vogel ist da</h2>'; const k = document.querySelector('#away'); if (!k.open) k.show(); window.__api.objOpen('shed'); window.__api.tx((o) => o.toast('Ziel erreicht: Test', null, null, 60000, true)); });
   await expect(page.locator('#objMenu')).toBeVisible(); await expect(page.locator('#toast')).toHaveClass(/on/);
   const m = await r('#objMenu'), a = await r('aside'), f = await r('#app > .asHead'), n = await r('#weltBtn');
   expect(m.y).toBeLessThanOrEqual(a.y + 2); expect(Math.abs(m.y + m.height - f.y)).toBeLessThan(3); expect([m.x, m.width]).toEqual([0, 393]);
-  for (const s of ['#schnell', '#bubble', '#zentr']) await expect(page.locator(s)).toBeHidden();
+  for (const s of ['#schnell', '#bubble', '#zentr', '#away']) await expect(page.locator(s)).toBeHidden();
   await expect.poll(async () => { const t = await r('#toast'); return t.y > n.y + n.height && t.y + t.height < m.y; }).toBe(true);
-  await page.tap('#objMenu .omX'); await expect(page.locator('#schnell')).toBeVisible(); expect(errors).toEqual([]);
+  await page.tap('#objMenu .omX'); await expect(page.locator('#schnell')).toBeVisible(); await expect(page.locator('#away')).toBeVisible(); expect(errors).toEqual([]);
 });
 test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo und Wetter; der Tempo-Knopf geht Pause, Spielen, Schnell durch', async ({ page }) => {
   const errors = await open(page, { stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox(), tempo = () => page.evaluate(() => window.__st.speed), b = page.locator('#tempoBtn');
