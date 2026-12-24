@@ -15,6 +15,19 @@ Regeln in `prototype/src/shell.html` nennen **Aufgaben und Namen**, nie Farbwert
 
 Eine Region legt eine Rolle um, indem sie in `farben.ui` einen Namen aus ihrer Palette einträgt, zum Beispiel `weg: 'terrakotta'` (Felder `haupt`, `weg`, `eilt`, `wahl`, `fokus`). `15c-oberflaeche.js` macht daraus für helles und dunkles Papier lesbare Farben.
 
+## Papier (S2c)
+
+Knöpfe und Fenster sehen aus wie ausgeschnittenes Papier: **kein Rand, kein Schatten**, dafür leicht schiefe Kanten (`--schnitt`, `--schnitt2` für jeden zweiten Knopf, `--schnittG` für große Flächen, höchstens 3 px). Die Listen stehen am Ende der Regeln in `shell.html` unter „Papier“.
+
+| Fläche | wofür |
+|---|---|
+| `--flaeche` | alles, was über dem Garten schwebt, auch die Schublade am Handy: 80 % Papier, dahinter weichgezeichnet (`--weich`, große Flächen `--weichG`) |
+| `--panel` | Fenster und Menüs, in denen gelesen und entschieden wird: deckend |
+| `--karte` | Karten zum Antippen in einem Fenster |
+| `--knopf` | Nebenknöpfe |
+
+Ein Rand bleibt nur an Eingabefeldern (`--line`), an ausgewählten Karten (`--wahl`), am Hinweis des Tutorials (`--fokus`) und an „Löschen“ (`--weg`). Eine Karte, die ausgewählt sein kann, bekommt keinen schiefen Schnitt, sonst fehlt ihr ein Stück Rand. Pflegeknöpfe am Beet tragen ihre Farbe als Streifen unten.
+
 ## Ausgewählt
 
 Knöpfe, Reiter und kurze Felder sind gefüllt mit `--wahl`. Karten mit Bild oder längerem Text bekommen einen Rand in `--wahl`. Andere Formen gibt es nicht.
@@ -24,7 +37,7 @@ Knöpfe, Reiter und kurze Felder sind gefüllt mit `--wahl`. Karten mit Bild ode
 | Art | Klasse | Wann |
 |---|---|---|
 | Hauptknopf | `.btn` | höchstens einer je Ansicht; im Fenster unten und beim Blättern sichtbar |
-| Nebenknopf | `.btn.ghost` | alles andere; Knöpfe in Karten sind immer umrandet |
+| Nebenknopf | `.btn.ghost` | alles andere; Fläche `--knopf` |
 | Löschen | `.btn.weg` | entfernt etwas |
 | Leise | `.btn.leise` | Text zum Antippen |
 | Rund | | nur ein Zeichen, mit deutschem `aria-label` |
@@ -37,14 +50,14 @@ Mit dem Finger ist jedes Ziel mindestens 44 px groß.
 
 ## Maße
 
-| Schrift | | Ecke | | Schatten | |
-|---|---|---|---|---|---|
-| `--s-klein` | 12 px | `--e-klein` | 4 px | `--sch-1` | 2 px, Knöpfe |
-| `--s-neben` | 13 px | `--e-knopf` | 10 px | `--sch-2` | 3 px, Leisten |
-| `--s-text` | 14 px | `--e-karte` | 14 px | `--sch-3` | 5 px, Fenster |
-| `--s-gross` | 16 px | `--e-fenster` | 18 px | | |
-| `--s-titel` | 20 px | `--e-rund` | rund | | |
-| `--s-kopf` | 24 px | | | | |
+| Schrift | | Ecke | |
+|---|---|---|---|
+| `--s-klein` | 12 px | `--e-klein` | 3 px |
+| `--s-neben` | 13 px | `--e-knopf` | 4 px |
+| `--s-text` | 14 px | `--e-karte` | 5 px |
+| `--s-gross` | 16 px | `--e-fenster` | 7 px |
+| `--s-titel` | 20 px | `--e-rund` | rund, nur Balken, Schalter, Punkte |
+| `--s-kopf` | 24 px | | |
 
 Schriftstärken: 400, 600, 800. Ausnahmen sind nur der Druck, Schrift in gezeichneten Karten und Diagrammen und der Abendhimmel.
 

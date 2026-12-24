@@ -1,6 +1,6 @@
 # Meldungen und Fenster
 
-Alle Meldungen, Leisten und Hinweise sind heller Papiergrund (`--panel`), nie schwarze Kästen. **Rand und Schatten heißen: Hier kannst du etwas tun.** Eine Meldung, die nur informiert, ist flach und leicht durchscheinend; am Handy ist es die Sprechblase auch. Hinweise und Tiererklärungen sind zartgrün (`--tg`), damit sie nicht wie die Sprechblase der Figur aussehen; dunkle Tinte (`--wahl`) markiert nur, was ausgewählt ist. Rollen, Knopfarten und Maße: [oberflaeche.md](oberflaeche.md).
+Alle Meldungen, Leisten und Hinweise sind heller Papiergrund (`--panel`), nie schwarze Kästen. Kein Rand, kein Schatten (`oberflaeche.md`, „Papier“). **Wo du etwas tun kannst, ist die Meldung deckend und trägt einen Knopf.** Eine Meldung, die nur informiert, scheint durch, die Sprechblase auch. Hinweise und Tiererklärungen sind zartgrün (`--tg`), damit sie nicht wie die Sprechblase der Figur aussehen; dunkle Tinte (`--wahl`) markiert nur, was ausgewählt ist. Rollen, Knopfarten und Maße: [oberflaeche.md](oberflaeche.md).
 
 Drei Formen, mehr gibt es nicht. Grundsatz: Was von selbst kommt, sperrt nie den Garten.
 

@@ -242,6 +242,7 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   for (const [r, sel, b] of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
     if (!/#eveSky|stage\.eve/.test(sel) && /#[0-9a-f]{3,8}\b/i.test(b.replace(/mask-image:[^;]*/g, ''))) mangel(r, 'fester Farbwert statt Rolle');
     for (const [, px] of b.matchAll(/font-size:\s*([\d.]+)px/g)) if (+px > 0 && +px < 27) mangel(r, 'Schriftgröße statt --s-…');
+    if (/var\(--frame\)/.test(b) || (/box-shadow:/.test(b) && /var\(--sh\)/.test(b))) mangel(r, 'kein Rand und kein Schatten: Fläche (--flaeche, --karte, --knopf) nehmen');
     if (/border-radius:[^;]*\dpx/.test(b)) mangel(r, 'Ecke statt --e-…');
     if (/font-weight:\s*(?!400|600|800)\d/.test(b)) mangel(r, 'Schriftstärke nur 400, 600, 800');
     if (/var\(--acc(-ink)?\)/.test(b)) mangel(r, 'Akzent nur über eine Rolle (--haupt, --weg, --eilt, --fokus)');

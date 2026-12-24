@@ -34,7 +34,7 @@ $('#tBauen').onclick = () => { setSheet(SH_MIN); ACT.bauen(); };
 // Wie viel unten verdeckt ist: Der Garten reicht unter Navigation und Blatt, die Kamera zentriert auf den freien Teil.
 // Ob im Garten gerade eine Karte steht, ändert nichts, sonst rutschte das Bild bei jeder erledigten Aufgabe.
 const blattMess = () => {
-  const a = mq.matches ? aside.offsetHeight : 0, k = kurzEl.hidden ? 0 : kurzEl.offsetHeight + 8, S = document.body.style;
+  const a = mq.matches && aside.offsetHeight ? aside.offsetHeight + (parseFloat(getComputedStyle(aside).bottom) || 0) : 0, k = kurzEl.hidden ? 0 : kurzEl.offsetHeight + 8, S = document.body.style;
   S.setProperty('--blatt', a + 'px'); S.setProperty('--kurz', k + 'px');
   const z = !mq.matches ? 0 : nahDran() || blattAuf() ? a + k : a ? reiterEl.offsetHeight + 62 : 0; if (Math.abs(z - blattB) < 2) return;
   blattB = z; layoutBars();

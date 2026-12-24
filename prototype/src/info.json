@@ -1,18 +1,27 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.70",
+ "version": "0.71",
  "datum": "2026-12-24",
  "neu": [
-  "Zuschauen: Tippst du etwas im Garten an, siehst du, was es ist und wie es ihm geht. Der Hund bellt.",
-  "Ein Tipp auf den Gartennamen zeigt jetzt auch, was du hast: Vorrat, Tiere, erreichte Ziele und Rezepte.",
-  "Ist eine Arbeit getan, erscheint am Beet ein Haken, bei der Ernte mit der Menge.",
-  "Das Haus oben bringt dich immer zum Anfang zurück, egal was gerade offen ist.",
-  "Fenster: Titel und „×“ bleiben beim Blättern stehen. Beim Anpassen der Figur steht am Handy unten „Fertig“.",
-  "Meldungen mit Rand haben einen Knopf für dich, die ohne Rand sind nur zur Information. Verpasste findest du unter „Aufgaben“ ganz unten.",
-  "Lange Erklärungen sind eingeklappt, „Mehr dazu“ zeigt den Rest.",
-  "Planen: Gesundheit, Wasser und Stickstoff sagen in Worten, wie es steht, und umranden die Felder, denen etwas fehlt."
+  "Neues Aussehen: Knöpfe, Karten und Fenster sind wie aus Papier geschnitten, ohne schwarzen Rand und ohne Schatten.",
+  "Knöpfe und Schublade scheinen leicht durch, dahinter bleibt der Garten zu sehen.",
+  "Am Handy schwebt die Leiste unten frei über dem Garten."
  ],
  "frueher": [
+  {
+   "version": "0.70",
+   "datum": "2026-12-24",
+   "neu": [
+    "Zuschauen: Tippst du etwas im Garten an, siehst du, was es ist und wie es ihm geht. Der Hund bellt.",
+    "Ein Tipp auf den Gartennamen zeigt jetzt auch, was du hast: Vorrat, Tiere, erreichte Ziele und Rezepte.",
+    "Ist eine Arbeit getan, erscheint am Beet ein Haken, bei der Ernte mit der Menge.",
+    "Das Haus oben bringt dich immer zum Anfang zurück, egal was gerade offen ist.",
+    "Fenster: Titel und „×“ bleiben beim Blättern stehen. Beim Anpassen der Figur steht am Handy unten „Fertig“.",
+    "Meldungen mit Rand haben einen Knopf für dich, die ohne Rand sind nur zur Information. Verpasste findest du unter „Aufgaben“ ganz unten.",
+    "Lange Erklärungen sind eingeklappt, „Mehr dazu“ zeigt den Rest.",
+    "Planen: Gesundheit, Wasser und Stickstoff sagen in Worten, wie es steht, und umranden die Felder, denen etwas fehlt."
+   ]
+  },
   {
    "version": "0.69",
    "datum": "2026-12-24",

@@ -22,8 +22,8 @@
 | **S1** | [Aus dem zweiten Spieltest](#etappe-s--aus-dem-zweiten-spieltest): Modus-Knopf am Handy, Fehler und klare Kleinigkeiten | ✅ 24.12. (`v0.68`) |
 | **S2a** | Handy neu aufgeteilt, nach Davids Wahl am Klick-Entwurf | ✅ 24.12. (`v0.69`) |
 | **S2b** | Zuschauen, Fenster, Meldungen, Ansichten in Worten, Bestand, Haus-Knopf, Erfolgszeichen | ✅ 24.12. (`v0.70`) |
-| **S2c** | Aussehen: durchscheinend, ohne harten Rand, mehr Luft; David wählt am Klick-Entwurf | als Nächstes |
-| **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | danach |
+| **S2c** | Aussehen: durchscheinend, ohne Rand und Schatten, Papierkanten | ✅ 24.12. (`v0.71`) |
+| **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | als Nächstes |
 | **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; zuerst nur in New York | danach |
 | **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach S4, einzeln, auf Davids Startzeichen |
 
@@ -120,7 +120,7 @@ Grundlage sind 46 Punkte aus dem Spieltest am Handy (`v0.66`/`v0.67`, 24.12.) un
 
 **S2b ✅ (`v0.70`):** Antippen beim Zuschauen zeigt Name und Beschreibung (12); Titel und „×“ bleiben in Fenstern stehen, „Fertig“ im Figureneditor (15, 17); Rand nur an Meldungen, bei denen man etwas tun kann, „Zuletzt gemeldet“ unter „Aufgaben“, lange Texte eingeklappt (18, 24); Gesundheit, Boden und Wasser sagen den Zustand in Worten (19); Bestand hinter dem Gartennamen (30); Haus-Knopf setzt alles zurück (32); Erfolgszeichen am Ort (34).
 
-**S2c, das Aussehen:** durchscheinend, ohne harten Rand, mehr Luft (25, 47–49), zuerst als Klick-Entwurf mit Varianten bei Tag, Nacht und Schnee.
+**S2c ✅ (`v0.71`):** Oberfläche wie ausgeschnittenes Papier (25, 47–49), von David am Klick-Entwurf gewählt; Regeln in `docs/stil/oberflaeche.md`.
 
 **S3, Gärtner-Stufen (26–28, dazu Davids Idee vom 24.12.):** Neugierig → Hobbygärtner → Beetkenner → Selbstversorger → Gartenmeister. Erfahrung gibt es für Neues, nicht für Wiederholung; Quelle sind die Ziele und Kapitel. Was noch nicht frei ist, ist nicht zu sehen. Die Stufe gehört der Person und gilt in allen Gärten, die „Ab Jahr 2“-Sperren gehen darin auf. Alte Spielstände beginnen auf einer passenden Stufe, „Alles freischalten“ steht in den Einstellungen. Was einen Ort ausmacht (Schutt, Glashaus), ist nie gesperrt.
 
