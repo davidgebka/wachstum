@@ -152,6 +152,7 @@ REGDEF.jp = (S) => ({
   // Hütte: warmes Zedernholz, weißer Shikkui-Putz & schiefergraue Kawara-Ziegel
   // Seit Etappe F5 gibt es keinen freistehenden Schuppen: die Veranda am Haus übernimmt seine Aufgaben (wall: Holz der Dielen, frame: Pfosten, win: Geländer)
   start: { w: [20, 23], d: [9, 10], beete: [2, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true }, // Startgarten würfeln (29c-wuerfeln.js)
+  momente: [[110, 'Kirschblüte'], [142, 'Pflanzzeit'], [166, 'Die Regenzeit beginnt'], [226, 'Obon'], [297, 'Buntes Laub'], [326, 'Erster Schnee']], // Anlässe im Zeitstreifen
   // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
   nutz: {
     ente: { rasse: 'Aigamo (合鴨)', t: 'Enten helfen in Japan seit Jahrhunderten im Reisfeld. Bei dir suchen sie Schnecken zwischen den Beeten und baden im Bach.', stall: 'brett', zaun: 'bambus', leg: 0.9, farben: [['bronze', 'waldgruen'], ['lehm', 'bronze'], ['schnee', 'schnee']], namen: ['Kamo', 'Sora', 'Yuki', 'Mame', 'Nami', 'Gin'] },

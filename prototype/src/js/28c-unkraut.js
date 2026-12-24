@@ -22,7 +22,7 @@ const sanUnkraut = (g) => {
 // ein Tag Wachstum: Wärme (ab 4 °C), Feuchte, Mulch, Boden, Schatten der Kultur (g = Bestand 0..1), Region
 const ukWarm = (b, d) => { const K = b && b._hk && b._hk.th ? b._hk : null; return K ? [K.tx[d], K.tn[d]] : [WX.tmax[d], WX.tmin[d]]; }; // im beheizten Glashaus zählt die Luft drinnen
 const ukTag = (u, b, d, W, g, mu) => {
-  if (ohneErde(b)) return 0;
+  if (!bedKann(b, 'weed')) return 0;
   const [tx, tn] = ukWarm(b, d), tm = (tx + tn) / 2; if (tn < -4) return Math.max(UK.neu, u * 0.97);
   const r = UK.rate * ((REG.unkraut || {}).stark || 1) * Math.min(1.2, Math.max(0, (tm - 4) / 16)) * Math.min(1, W / (0.4 * b.wc)) * (mu ? UK.mulch : 1) * (b.type === 'hoch' ? UK.hoch : 1) * ukBank(b);
   const K = (1 - UK.schatten * g) * (mu ? 0.3 : 1); return u > K ? u - 0.02 * (u - K) : u + r * u * (1 - u / K);

@@ -38,5 +38,5 @@ NUTZ.huhn = {
 };
 const huhnFrei = (d) => !!(SIM && SIM.nutz && SIM.nutz.huhn && SIM.nutz.huhn.frei[dI(d)]);
 // Beet zum Aufräumen: ohne Pflanzen, die noch stehen
-const putzBeete = (d) => BEDS.filter((b) => !b.cells.some((c) => phaseOf(c, d)));
+const putzBeete = (d) => BEDS.filter((b) => bedKann(b, 'nputz') && !b.cells.some((c) => phaseOf(c, d)));
 const putzJetzt = (d) => { const e = ACTS.filter((q) => q.t === 'nputz' && (q.y || Y0) === st.year && d >= q.d && d < q.d + HUHN.putz[0]).pop(); return e ? BEDS.find((b) => b.id === e.b) || null : null; };

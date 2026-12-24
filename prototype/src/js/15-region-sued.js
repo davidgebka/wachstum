@@ -77,6 +77,7 @@ REGIONS.sued = {
   // ---- Bild und Klang (R7): die Werte von vor R7, nur hierher gezogen ----
   // Schuppen-Baukasten: was das Paket erlaubt (Teile und Farben; null = Standardfarbe des Teils). Süddeutschland hat alles und den Standardschuppen.
   start: { w: [12, 15], d: [8.5, 10], beete: [2, 3], baeume: [1, 1], abstand: 0.6, weg: 0.7, suedfrei: true }, // Startgarten würfeln (29c-wuerfeln.js)
+  momente: [[105, 'Aussaat im Freien'], [136, 'Eisheiligen vorbei'], [175, 'Johannistag'], [210, 'Haupternte'], [265, 'Kürbisse und Äpfel'], [315, 'Martinstag']], // Anlässe im Zeitstreifen
   // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
   // Nutztiere (28n-nutztiere.js): Arten, die es hier gibt, mit Rasse und Bauweise
   nutz: {

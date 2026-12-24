@@ -3,7 +3,7 @@
 // kein unbegrenzter Leitungswasser-Rückfall), Mokka-Pause, ligurischer Tier-/Namenswelt, Rezepten und
 // geprüften italienischen Sprechblasen (E7/E9). Menüs bleiben auf Deutsch.
 REGDEF.lig = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'castellaro',
+  ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'castellaro', startTag: 20, // gesät wird ab Ende Januar, darum rechnet der Garten früher los
   trees: ['olive', 'feige', 'zitrone', 'birne'],
   crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'W', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm', 'u', 'q', 'l'],
   tanks: ['zisterne', 'ring', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
@@ -95,6 +95,7 @@ REGDEF.lig = (S) => ({
   gesten: [{ k: 'ferne', p: 1, wetter: 'trocken' }, { k: 'look', p: 0.8 }, { k: 'stretch', p: 0.5 }, { k: 'scrape', p: 0.3 }, { k: 'buch', p: 0.8, wetter: 'heiss' }, { k: 'buch', p: 0.4, von: 16, bis: 24 }, { k: 'werkzeug', p: 0.6 }],
   // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#d45c2a), grüne Fensterläden
   start: { w: [13.5, 16], d: [9, 10], beete: [2, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true }, // Startgarten würfeln (29c-wuerfeln.js)
+  momente: [[105, 'Artischockenernte'], [175, 'San Giovanni'], [196, 'Trockene Wochen'], [227, 'Ferragosto'], [263, 'Weinlese'], [330, 'Olivenernte']], // Anlässe im Zeitstreifen
   // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
   nutz: {
     biene: { rasse: 'Ligustica-Bienen', t: 'Die Italienische Biene heißt nach Ligurien: hellgelb, ruhig und besonders fleißig. Im trockenen Sommer findet sie wenig, dafür blüht im Herbst der Erdbeerbaum.', kasten: 'bunt', fleiss: 1.12, kraft: 1.05, schwarm: [0.3, 0.8], milben: 1, frueh: 15, tracht: [[60, 105, 0.6], [112, 150, 1], [152, 184, 0.8], [185, 270, 0.12], [280, 330, 0.4]], ernte: [[135, 165], [186, 222]] },

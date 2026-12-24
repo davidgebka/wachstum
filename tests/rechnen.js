@@ -61,6 +61,7 @@ const rechner = (opt = {}) => {
   w.window = w; w.self = w; w.globalThis = w;
   w.__testGarten = JSON.parse(JSON.stringify(TESTGARTEN));
   vm.createContext(w);
+  if (opt.heute) vm.runInContext('{ const D = Date, T = +new D(' + JSON.stringify(opt.heute) + '); Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } }; }', w); // festes Datum, damit das Wetter des Tests jedes Jahr dasselbe ist
   three.runInContext(w);
   w.THREE.WebGLRenderer = function () { return attrappe({ domElement: knoten(), shadowMap: attrappe(), capabilities: { isWebGL2: true, maxTextureSize: 4096, getMaxAnisotropy: () => 1 }, info: attrappe() }); };
   spiel.runInContext(w);

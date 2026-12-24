@@ -169,9 +169,9 @@ const renderGarden = (d) => {
     if (GIBT.wasser) { const dd = dI(d), tank = SIM.tank[dd], used = SIM.tap[dd] + SIM.from[dd], from = SIM.from[dd]; let rs = 0; for (let q = NSTART; q <= dd; q++) rs += WX.rain[q];
       h += '<div class="water"><b>Wasser</b>' + (!GIBT.speicher ? '' : '<div>Regentonne ' + Math.round(tank) + ' von ' + TANK + ' l' + (SIM.cap[dd] < TANK ? ', gerissen: hält nur ' + Math.round(SIM.cap[dd]) + ' l' : '') + '</div><div class="tankbar"><i style="width:' + Math.round(tank / TANK * 100) + '%"></i></div>')
         + mj('<div class="note" style="margin:0">Seit März ') + Math.round(rs) + ' mm Regen. Gegossen ' + Math.round(used) + ' l: ' + Math.round(from) + ' l Regenwasser aus der Tonne, ' + Math.round(SIM.tap[dd]) + ' l ' + zweitW() + '.' + (SIM.beck ? ' Im offenen Becken stehen ' + Math.round(SIM.beck[dd]) + ' von ' + beckenQ().becken.kap + ' l.' : '') + (isFut(dd) ? (WX.real && dd <= WX.realTo ? ' (Wetterdaten)' : ' (Klimamittel)') : '') + '</div>'
-        + (GIBT.speicher && dryDays(dd) && !GARD.tank2 ? '<div class="note" style="margin:0">Die Tonne war dieses Jahr an ' + dryDays(dd) + ' Tagen leer.</div>' : '')
+        + (GIBT.speicher && dryDays(dd) ? '<div class="note" style="margin:0">' + SPN() + ' war dieses Jahr an ' + dryDays(dd) + ' Tagen leer.</div>' : '')
         + '<button class="switch" data-act="autoW" aria-pressed="' + autoWater + '"><span>Automatisch gießen, wenn ein Beet unter 40 % fällt</span><i></i></button>'
-        + (tankMass().frei || !GIBT.speicher ? '' : '<button class="btn ghost" data-act="tank2">' + (GARD.tank2 ? 'Zweite Tonne wieder abbauen' : 'Zweite Regentonne anschließen (+' + (REG.waterCap && !tankMass().kap ? Math.round(REG.waterCap / 2) : tankMass().kap || TANK1) + ' l)') + '</button>') + (GIBT.speicher ? '<button class="btn ghost" data-act="tankArt">Anderer Regenspeicher</button>' : '') + '</div>'; }
+        + (tankMass().frei || !GIBT.speicher ? '' : '<button class="btn ghost" data-act="tank2">' + (GARD.tank2 ? 'Zweite Tonne wieder abbauen' : 'Zweite Regentonne anschließen (+' + (REG.waterCap && !tankMass().kap ? Math.round(REG.waterCap / 2) : tankMass().kap || TANK1) + ' l)') + '</button>') + (GIBT.speicher ? '<button class="btn ghost" data-act="tankArt">Anderer Regenspeicher</button>' : '') + (wasserAlle().some((k) => k !== 'tonne2') ? '<button class="btn ghost" data-act="wasserRat">Mehr Wasser: Ausbauten</button>' : '') + '</div>'; }
     h += healthCard(d);
     h += faunaCard(d);
     h += winterCard(d);
@@ -212,7 +212,7 @@ const healthCard = (d) => {
 };
 // Winterfest: was im Herbst für den Winter zu tun ist, abgehakt aus Garten und Eingriffen
 const winterList = (d) => {
-  const need = BEDS.filter((b) => actsOf('cover', b.id, st.year).length || b.cells.filter((c) => !phaseOf(c, d) && !c.mulch).length >= b.cells.length / 2), cov = need.filter((b) => actsOf('cover', b.id, st.year).length).length;
+  const need = BEDS.filter((b) => bedKann(b, 'cover') && (actsOf('cover', b.id, st.year).length || b.cells.filter((c) => !phaseOf(c, d) && !c.mulch).length >= b.cells.length / 2)), cov = need.filter((b) => actsOf('cover', b.id, st.year).length).length;
   return [GIBT.igel && ['Laubhaufen für den Igel', !!GARD.pile, 'Igel überwintern darin und fressen im Frühjahr Schnecken'], ['Futterhaus aufgehängt', !!GARD.feeder, mj('von November bis März füllen')],
     GIBT.speicher && !GEL.innen && ['Regentonne geleert', actsOf('empty', 'tonne', st.year).length > 0, 'voll reißt sie bei strengem Frost'], ['Leere Beete abgedeckt', !need.length || cov === need.length, cov + ' von ' + need.length + ' Beeten, das hält Stickstoff im Boden']].filter(Boolean);
 };
@@ -278,22 +278,22 @@ const actionsBox = (b, d, P) => {
   const fa = frostAhead(b, d);
   if (fa || fleeceOnAt(b, d)) h += massRow(P, 'Vlies auflegen', (fa ? 'Frost bis ' + fa[1].toFixed(0).replace('-', '−') + ' °C in der Nacht zum ' + fmt(fa[0]) + ' erwartet. ' : 'Liegt gerade. ') + 'Vlies hält etwa 2,5 Grad ab und bleibt fünf Nächte liegen.' + ok('belegt'), 'fleece', fleeceOnAt(b, d) ? 'Liegt' : 'Auflegen', UIC.vlies);
   { const sa = stormAhead(b, d); if (sa || tieOnAt(b, d)) h += massRow(P, 'Anbinden', (sa ? 'Sturm am ' + fmt(sa) + ' angesagt. ' : 'Ist angebunden. ') + 'Mit Schnur an Stäben festgebunden, brechen Tomaten, Bohnen und Gurken viel seltener.' + ok('plausibel'), 'tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', UIC.vlies, tieOnAt(b, d)); }
-  if (GIBT.kompost && !ohneErde(b)) h += massRow(P, 'Kompost geben', 'Etwa 3 l/m² (' + Math.round(3 * b.w * b.d) + ' l vom Haufen, dort ' + (SIM.heap ? Math.round(SIM.heap.mat[dI(d)]) : 0) + ' l reif), in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', hasAct('comp', b.id, d) ? 'Kompost liegt' : heapLeft(d) < compNeed(b) ? 'Haufen ist leer' : 'Düngen', null, hasAct('comp', b.id, d));
-  if (GIBT.wasser && !ohneErde(b)) h += massRow(P, 'Gießen', '10 l/m², für dieses Beet ' + lit + ' l. ' + (hoseTap() ? 'Der Schlauch hängt am Wasserhahn: Leitungswasser.' : !GIBT.speicher ? (bachQ() ? 'Aus dem Bach' : 'Aus der Leitung') + '.' : 'Erst aus der Regentonne, dann ' + (regCan('tap') ? zweitW() : 'nichts mehr: Wenn sie leer ist, ist sie leer') + '.'), 'water', hasAct('water', b.id, d) ? 'Gegossen' : 'Gießen', UIC.wasser, hasAct('water', b.id, d));
-  if (!ohneErde(b) && (ukZeit(d, b) || ukBeet(b, d) > 0.12)) h += massRow(P, 'Jäten', ukSatz(b, d) + 'Es nimmt Wasser und Stickstoff und überwächst vor allem junge Pflanzen.' + ok('belegt'), 'weed', hasAct('weed', b.id, d) ? 'Gejätet' : 'Jäten', UIC.kulturKurz, hasAct('weed', b.id, d));
+  if (GIBT.kompost && bedKann(b, 'comp')) h += massRow(P, 'Kompost geben', 'Etwa 3 l/m² (' + Math.round(3 * b.w * b.d) + ' l vom Haufen, dort ' + (SIM.heap ? Math.round(SIM.heap.mat[dI(d)]) : 0) + ' l reif), in zwei Monaten werden rund 60 kg N/ha pflanzenverfügbar.', 'comp', hasAct('comp', b.id, d) ? 'Kompost liegt' : heapLeft(d) < compNeed(b) ? 'Haufen ist leer' : 'Düngen', null, hasAct('comp', b.id, d));
+  if (GIBT.wasser && bedKann(b, 'water')) h += massRow(P, 'Gießen', '10 l/m², für dieses Beet ' + lit + ' l. ' + (hoseTap() ? 'Der Schlauch hängt am Wasserhahn: Leitungswasser.' : !GIBT.speicher ? (bachQ() ? 'Aus dem Bach' : 'Aus der Leitung') + '.' : 'Erst aus der Regentonne, dann ' + (regCan('tap') ? zweitW() : 'nichts mehr: Wenn sie leer ist, ist sie leer') + '.'), 'water', hasAct('water', b.id, d) ? 'Gegossen' : 'Gießen', UIC.wasser, hasAct('water', b.id, d));
+  if (bedKann(b, 'weed') && (ukZeit(d, b) || ukBeet(b, d) > 0.12)) h += massRow(P, 'Jäten', ukSatz(b, d) + 'Es nimmt Wasser und Stickstoff und überwächst vor allem junge Pflanzen.' + ok('belegt'), 'weed', hasAct('weed', b.id, d) ? 'Gejätet' : 'Jäten', UIC.kulturKurz, hasAct('weed', b.id, d));
   if (b.form) h += massRow(P, FORM[b.form.k].n, formZeile(b), 'form', 'Ansehen', UIC.erde);
   if (!b.form && bedLeer(b, d)) h += massRow(P, 'Beetform', 'Hügelbeet, Kräuterspirale, Schlüssellochbeet oder die drei Schwestern auf diesem leeren Beet.', 'form', 'Aussuchen', UIC.erde);
   h += thZeilen(P, b, d);
   if (!(THAUS && b.huelle && b.huelle.raum)) h += massRow(P, b.huelle ? hName(b.huelle.k) : 'Unter Glas und Folie', b.huelle ? hLage(b, d) : 'Frühbeet, Folientunnel oder Gewächshaus: früher säen, länger ernten, trockene Blätter. Dafür gießen und lüften.' + ok('belegt'), 'huelle', b.huelle ? 'Ansehen' : 'Aussuchen', UIC.dach);
   if (hasT && (b.roof || !b.huelle)) h += massRow(P, 'Regendach über den Tomaten', 'Hält die Blätter trocken, Krautfäule bricht viel seltener aus.' + ok('belegt'), 'roof', b.roof ? 'Dach steht' : 'Aufstellen', null, b.roof);
   if (sick) h += massRow(P, 'Kranke Blätter abzupfen', 'Bremst die Ausbreitung der Krautfäule, heilt aber nicht.' + ok('plausibel'), 'leaf', 'Abzupfen', UIC.erde);
-  if (!ohneErde(b)) h += massRow(P, 'Schneckenkragen', 'Ringe aus Kunststoff um Jungpflanzen, schützen etwa vier Fünftel.' + ok('plausibel'), 'collar', b.collar ? 'Liegen' : 'Setzen', null, b.collar);
+  if (bedKann(b, 'collar')) h += massRow(P, 'Schneckenkragen', 'Ringe aus Kunststoff um Jungpflanzen, schützen etwa vier Fünftel.' + ok('plausibel'), 'collar', b.collar ? 'Liegen' : 'Setzen', null, b.collar);
   if (b._ap && b._ap[dI(d)] > 0.2) h += massRow(P, 'Blattläuse abspritzen', 'Mit scharfem Wasserstrahl, wirft rund zwei Drittel ab. Marienkäfer ' + (b._ld[dI(d)] > 0.2 ? 'sind schon da und fressen mit.' : 'kommen erst, wenn genug Läuse da sind.') + ok('plausibel'), 'spray', 'Abspritzen', UIC.wasser);
   { const poo = catPoops(d).filter((e) => e.b === b.id); if (poo.length) h += massRow(P, 'Katzenhaufen entfernen', 'Die Nachbarskatze hat am ' + fmt(poo[0].d) + ' hier gescharrt. Mit der Schaufel weg, nicht auf den Kompost.' + ok('plausibel'), 'poop', 'Wegräumen', UIC.erde); }
-  if (b.twigs || (SIM.cat && SIM.cat.some((e) => e.b === b.id && e.d <= d)) || b.cells.some((c) => { const p = phaseOf(c, d); return p && SOWN[p.k] && d - p.a < CATSEED; })) h += massRow(P, 'Zweige stecken', 'Zweige oder Stöckchen zwischen den Reihen: Katzen scharren nicht gern zwischen ihnen.' + ok('plausibel'), 'twigs', b.twigs ? 'Stecken drin' : 'Stecken', null, b.twigs);
+  if (b.twigs || bedKann(b, 'twigs') && ((SIM.cat && SIM.cat.some((e) => e.b === b.id && e.d <= d)) || b.cells.some((c) => { const p = phaseOf(c, d); return p && SOWN[p.k] && d - p.a < CATSEED; }))) h += massRow(P, 'Zweige stecken', 'Zweige oder Stöckchen zwischen den Reihen: Katzen scharren nicht gern zwischen ihnen.' + ok('plausibel'), 'twigs', b.twigs ? 'Stecken drin' : 'Stecken', null, b.twigs);
   if (rankPasst(b, d)) h += massRow(P, 'Rankhilfe', (b.rank ? rankStand(b) + ' steht. ' : '') + rankSatz(b, d) + ok('plausibel'), 'rank', b.rank ? 'Ändern' : 'Aufstellen', UIC.erde);
   if (b.net || b.cells.some((c) => c.plan.some((p) => BIRDL[p.k]))) h += massRow(P, 'Vogelnetz', 'Ein Netz über den Beeren hält ' + rolePl('beere') + ' ab; sonst holen sie etwa ein Viertel der reifen Früchte.' + ok('plausibel'), 'net', b.net ? 'Liegt' : 'Auflegen', null, b.net);
-  if (!ohneErde(b) && (SIM.sp[dI(d)] > 1.2 || (d > jt(60, 's') && d < jt(305, 'a')))) h += massRow(P, 'Schnecken absammeln', (SIM.sp[dI(d)] > 1.2 ? '' : 'Gerade sind kaum welche unterwegs. ') + 'Abends nach Regen, wirkt ein paar Tage.', 'slug', 'Sammeln', UIC.schnecke);
+  if (bedKann(b, 'slug') && (SIM.sp[dI(d)] > 1.2 || (d > jt(60, 's') && d < jt(305, 'a')))) h += massRow(P, 'Schnecken absammeln', (SIM.sp[dI(d)] > 1.2 ? '' : 'Gerade sind kaum welche unterwegs. ') + 'Abends nach Regen, wirkt ein paar Tage.', 'slug', 'Sammeln', UIC.schnecke);
   const mean = b.cells.reduce((s2, c) => s2 + nAt(c, d), 0) / b.cells.length;
   if (d >= seas('auswaschVon') && mean > 6) h += '<div class="note">Im Beet stecken noch ' + Math.round(mean * 10) + ' kg N/ha. Über den Winter wäscht Regen auf nacktem Boden einen großen Teil aus. Gründüngung oder Wintergemüse hält ihn fest.' + ok('belegt') + '</div>';
   if (lst.length) h += '<div class="plan">Eingetragen: ' + lst.map((e) => '<span>' + nm[e.t] + ' ' + fmt(e.d) + '<button data-act="unact" data-t="' + e.t + '" data-d="' + e.d + '" aria-label="' + nm[e.t] + ' am ' + fmt(e.d) + ' entfernen">×</button></span>').join('') + '</div>';
@@ -304,12 +304,12 @@ const nNeed = (c, d) => Math.min(stressAt(c, d, 7), stressAt(c, d + 14, 14), str
 const nTasks = (d) => {
   const out = [], dd = dI(d);
   BEDS.forEach((b) => {
-    if (ohneErde(b) || actsOf('comp', b.id, st.year).some((e) => e.d <= d && e.d > d - 30)) return;
+    if (!bedKann(b, 'comp') || actsOf('comp', b.id, st.year).some((e) => e.d <= d && e.d > d - 30)) return;
     let worst = null;
     b.cells.forEach((c) => { const p = phaseOf(c, d); if (!p || LEGUM[p.k] || !YLD[p.k]) return; const s = nNeed(c, d); if (s < 0.72 && (!worst || s < worst[1])) worst = [nmK(p.k), s]; });
     if (worst) out.push({ b: b.n, t: worst[0] + ': Stickstoff wird knapp, ' + (GIBT.kompost ? 'Kompost geben' : 'Jauche hilft'), n: true, ...(GIBT.kompost ? { act: 'comp' } : {}) });
   });
-  if (!autoWater && GIBT.wasser) BEDS.forEach((b) => { if (ohneErde(b) || actsOf('water', b.id, st.year).some((e) => e.d <= d && e.d > d - 3)) return; const dryC = b.cells.find((c) => phaseOf(c, d) && Math.min(wstressAt(c, d + 3, 3), wstressAt(c, d, 2)) < 0.7); if (dryC) out.push({ b: b.n, t: 'Boden trocknet aus, gießen', n: true, act: 'water' }); });
+  if (!autoWater && GIBT.wasser) BEDS.forEach((b) => { if (!bedKann(b, 'water') || actsOf('water', b.id, st.year).some((e) => e.d <= d && e.d > d - 3)) return; const dryC = b.cells.find((c) => phaseOf(c, d) && Math.min(wstressAt(c, d + 3, 3), wstressAt(c, d, 2)) < 0.7); if (dryC) out.push({ b: b.n, t: 'Boden trocknet aus, gießen', n: true, act: 'water' }); });
   if (autoWater && GIBT.speicher && SIM.tank[dd] < 25 && WX.rain[dd] < 1) out.push({ b: -1, t: 'Regentonne fast leer, ' + (regCan('tap') ? 'es wird ' + zweitW() + ' gegossen' : 'die Beete müssen auf Regen warten'), n: false });
   BEDS.forEach((b) => {
     const tom = b.cells.filter((c) => { const p = phaseOf(c, d); return p && (p.k === 'T' || p.k === 'P'); });
@@ -318,7 +318,7 @@ const nTasks = (d) => {
     else if (SIM.kp[dd] > 0.9 && !hDicht(b, d) && !(b.roof && tom.every((c) => phaseOf(c, d).k === 'T'))) out.push({ b: b.n, t: 'Krautfäule-Wetter: Blätter trocken halten, nur von unten gießen', n: false });
   });
   BEDS.forEach((b) => { const u = ukTask(b, d); if (u) out.push({ b: b.n, act: 'weed', t: 'Unkraut jäten: ' + ukNamen(d) + (ukJung(b, d) ? ' überwächst die jungen Pflanzen' : ''), n: u.n }); });
-  if (SIM.sp[dd] > 1.6) BEDS.forEach((b) => { if (b.collar || ohneErde(b)) return; if (b.cells.some((c) => { const p = phaseOf(c, d); return p && SLUG[p.k] && d - p.a < 28; })) out.push({ b: b.n, t: 'Schnecken unterwegs: Jungpflanzen schützen', n: true, act: 'slug' }); });
+  if (SIM.sp[dd] > 1.6) BEDS.forEach((b) => { if (b.collar || !bedKann(b, 'slug')) return; if (b.cells.some((c) => { const p = phaseOf(c, d); return p && SLUG[p.k] && d - p.a < 28; })) out.push({ b: b.n, t: 'Schnecken unterwegs: Jungpflanzen schützen', n: true, act: 'slug' }); });
   BEDS.forEach((b) => { if (!b._ap || b._ap[dd] < 0.4 || b._ld[dd] > 0.3) return; const h = b.cells.map((c) => phaseOf(c, d)).filter((p) => p && APH[p.k] >= 0.5).sort((x, y) => APH[y.k] - APH[x.k])[0]; if (h) out.push({ b: b.n, act: 'spray', n: true, t: 'Blattläuse an ' + (h.k === 'B' ? 'den Bohnen' : nmK(h.k)) + ': mit scharfem Wasserstrahl abspritzen' }); });
   BEDS.forEach((b) => { const sa = stormAhead(b, d); if (sa && !tieOnAt(b, sa)) out.push({ b: b.n, t: 'Sturm am ' + fmt(sa) + ': Tomaten, Bohnen und Gurken anbinden', n: true, act: 'tie' }); });
   BEDS.forEach((b) => { const fa = frostAhead(b, d); if (fa && !fleeceOnAt(b, fa[0])) out.push({ b: b.n, t: 'Frost in der Nacht zum ' + fmt(fa[0]) + ': Vlies über die jungen Pflanzen', n: true, act: 'fleece' }); });
@@ -331,7 +331,7 @@ const nTasks = (d) => {
   { const frost = [0, 1, 2, 3, 4, 5, 6, 7].some((q) => d + q <= 366 && WX.tmin[d + q] <= -5);
     if (GIBT.speicher && !GEL.innen && d >= seas('tonneVon') && !actsOf('empty', 'tonne', st.year).length && SIM.cap[dd] >= TANK && SIM.tank[dd] > 0.3 * TANK) out.push({ b: -1, t: 'Regentonne vor dem ersten starken Frost leeren: voll friert sie auf und reißt', n: frost, act: 'empty' });
     if (SIM.cap[dd] < TANK) out.push({ b: -1, t: 'Die Regentonne hat im Frost einen Riss bekommen: flicken', n: true, act: 'mend' });
-    if (d >= seas('abdeckenVon') && d <= seas('abdeckenBis')) { const bs = BEDS.filter((b) => !actsOf('cover', b.id, st.year).length && b.cells.filter((c) => !phaseOf(c, d) && !c.mulch).length >= b.cells.length / 2);
+    if (d >= seas('abdeckenVon') && d <= seas('abdeckenBis')) { const bs = BEDS.filter((b) => bedKann(b, 'cover') && !actsOf('cover', b.id, st.year).length && b.cells.filter((c) => !phaseOf(c, d) && !c.mulch).length >= b.cells.length / 2);
       if (bs.length) out.push({ b: bs.length === 1 ? bs[0].n : -1, bs: bs.map((b) => b.id), t: 'Leere Felder ' + (bs.length > 1 ? 'in ' + beetQs(bs) + ' ' : '') + 'für den Winter mit Laub' + (GIBT.kompost ? ' oder Kompost' : '') + ' abdecken: das hält Stickstoff im Boden', n: false, act: 'cover', soft: true }); } }
   { const k = heapTask(d); if (k) out.push(k); }
   if (GARD.feeder && feedSeason(d) && !feedFull(d)) out.push({ b: -1, t: 'Futterhaus: Futter nachfüllen, es reicht etwa eine Woche', n: false, act: 'feed' });

@@ -50,7 +50,7 @@ const istPruef = (k) => PRUEF.includes(k);
 const M1 = '// ---------- Aktive Region ----------', M2 = 'Object.values(LOCS).forEach((l) => { l.reg = ', M0 = 'const NEU = {};';
 const einbauen = (js, felder = {}) => {
   for (const m of [M0, M1, M2]) if (js.split(m).length !== 2) throw new Error('Prüfregionen: Marke im Skript nicht genau einmal gefunden: ' + m);
-  const pak = PRUEF.map((k) => `REGDEF.${k} = (S) => ({ ...REGDEF.jp(S), wip: false, n: '${k}', loc0: '${k}', g0: () => ({ ...REGDEF.lig(S).g0(), loc: '${k}' }), ${PAKET[k]}${felder[k] ? ', ' + felder[k] : ''} });`).join('\n');
+  const pak = PRUEF.map((k) => `REGDEF.${k} = (S) => ({ ...REGDEF.jp(S), wip: false, momente: [[60, 'Eins'], [150, 'Zwei'], [240, 'Drei'], [330, 'Vier']], n: '${k}', loc0: '${k}', g0: () => ({ ...REGDEF.lig(S).g0(), loc: '${k}' }), ${PAKET[k]}${felder[k] ? ', ' + felder[k] : ''} });`).join('\n');
   const ort = PRUEF.map((k) => `LOCS.${k} = ${JSON.stringify({ n: k, reg: k, lat: ORT[k].lat, lon: ORT[k].lon, tz: ORT[k].tz, pvm: Array(12).fill(3), clim: ORT[k].clim })};${ORT[k].clim ? '' : ` LOCS.${k}.clim = KLIMA.genua;`}`).join('\n');
   return js.replace(M0, () => M0 + NEUES).replace(M1, () => pak + '\n' + M1).replace(M2, () => ort + '\n' + M2);
 };

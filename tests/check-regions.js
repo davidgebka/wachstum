@@ -248,6 +248,13 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   if (!n) ok('Oberfläche: Rollen und Maße beim Namen');
 }
 
+// Beetregel (28j-form.js): Was auf einem Beet nicht geht, steht nur in FORM[…].ohne. Einzelabfragen einer Form gehören zu ihrem Bild und ihrer Rechnung.
+{
+  const n0 = fail.length, darf = ['28j-form.js', '29t-treibhaus.js', '59c-form-bild.js', '85x-form.js'];
+  fs.readdirSync(JS_DIR).filter((f) => !darf.includes(f)).forEach((f) => { if (/ohneErde|form\.k === '/.test(read(f))) bad(`${f}: fragt nach einer einzelnen Beetform; stattdessen bedKann(b, 'handgriff') und FORM[…].ohne`); });
+  if (fail.length === n0) ok('Beetregel steht an einer Stelle');
+}
+
 if (fail.length) {
   console.error(`\nFAILED (${fail.length} issue(s))`);
   process.exit(1);

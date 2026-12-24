@@ -165,7 +165,7 @@ const buildModel = () => {
 const packGarden = () => { BEDS.forEach((b) => { b.spec.nx = b.nx; b.spec.nz = b.nz; b.spec.cells = b.cells.map((c) => [c.ch, c.mulch ? 1 : 0, packPlan(c.plan), c.cut.some((v) => v != null) ? c.cut : 0]); delete b.spec.rows; }); return GARD; };
 buildModel();
 // Momentaufnahmen: Garten fest, Beete aus ihren Pflanzungen
-const EVG = REG.momente || [[105, 'Aussaat im Freien'], [136, 'Eisheiligen vorbei'], [172, 'Sommeranfang'], [210, 'Haupternte'], [252, 'Kürbisse reifen'], [300, 'Nachkulturen']];
+const EVG = REG.momente || []; // Anlässe im Zeitstreifen: jede Region nennt ihre eigenen
 const evCache = {};
 const evOfBed = (b) => {
   const key = b.id + '|' + planVer; if (evCache[key]) return evCache[key];

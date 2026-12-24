@@ -9,7 +9,7 @@ const grassLitres = (h0) => (MEAD.n ? Math.round(MEAD.n * MEAD.s * MEAD.s * Math
 // Beet, das Mulch am meisten braucht: bepflanzt, ohne Mulch, am trockensten
 const grassBed = (d) => {
   if (d < seas('maehVon') || d > seas('maehBis')) return null; let best = null, bw = 9;
-  BEDS.forEach((b) => { const pl = b.cells.filter((c) => phaseOf(c, d) && !c.mulch); if (pl.length < b.cells.length / 3 || grassMulchOn(b, d)) return; const w = pl.reduce((s, c) => s + wAt(c, d), 0) / pl.length; if (w < bw) { bw = w; best = b; } });
+  BEDS.forEach((b) => { if (!bedKann(b, 'gmulch')) return; const pl = b.cells.filter((c) => phaseOf(c, d) && !c.mulch); if (pl.length < b.cells.length / 3 || grassMulchOn(b, d)) return; const w = pl.reduce((s, c) => s + wAt(c, d), 0) / pl.length; if (w < bw) { bw = w; best = b; } });
   return best;
 };
 const grassTree = (d) => GARD.trees.find((t) => !treeCan('mulchT', t.id, {}, d)) || null;

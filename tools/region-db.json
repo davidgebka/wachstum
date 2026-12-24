@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.60",
-    "generatedAt": "2026-12-23T22:31:48.159Z",
+    "version": "0.61",
+    "generatedAt": "2026-12-24T08:16:49.536Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -513,6 +513,32 @@
         "weg": 0.7,
         "suedfrei": true
       },
+      "momente": [
+        [
+          105,
+          "Aussaat im Freien"
+        ],
+        [
+          136,
+          "Eisheiligen vorbei"
+        ],
+        [
+          175,
+          "Johannistag"
+        ],
+        [
+          210,
+          "Haupternte"
+        ],
+        [
+          265,
+          "Kürbisse und Äpfel"
+        ],
+        [
+          315,
+          "Martinstag"
+        ]
+      ],
       "nutz": {
         "ente": {
           "rasse": "Indische Laufenten",
@@ -2327,6 +2353,32 @@
         "weg": 0.7,
         "suedfrei": true
       },
+      "momente": [
+        [
+          40,
+          "Das Licht kommt zurück"
+        ],
+        [
+          113,
+          "Erster Sommertag"
+        ],
+        [
+          172,
+          "Mittsommer"
+        ],
+        [
+          225,
+          "Haupternte"
+        ],
+        [
+          283,
+          "Die Lampen gehen an"
+        ],
+        [
+          355,
+          "Kürzester Tag"
+        ]
+      ],
       "nutz": {
         "huhn": {
           "rasse": "Isländische Landhühner (landnámshænur)",
@@ -4393,32 +4445,6 @@
           }
         }
       },
-      "momente": [
-        [
-          40,
-          "Das Licht kommt zurück"
-        ],
-        [
-          113,
-          "Erster Sommertag"
-        ],
-        [
-          172,
-          "Mittsommer"
-        ],
-        [
-          225,
-          "Haupternte"
-        ],
-        [
-          283,
-          "Die Lampen gehen an"
-        ],
-        [
-          355,
-          "Kürzester Tag"
-        ]
-      ],
       "feste": [
         {
           "d": 22,
@@ -5601,6 +5627,32 @@
         "weg": 0.7,
         "suedfrei": true
       },
+      "momente": [
+        [
+          110,
+          "Kirschblüte"
+        ],
+        [
+          142,
+          "Pflanzzeit"
+        ],
+        [
+          166,
+          "Die Regenzeit beginnt"
+        ],
+        [
+          226,
+          "Obon"
+        ],
+        [
+          297,
+          "Buntes Laub"
+        ],
+        [
+          326,
+          "Erster Schnee"
+        ]
+      ],
       "nutz": {
         "ente": {
           "rasse": "Aigamo (合鴨)",
@@ -8638,6 +8690,32 @@
         "weg": 0.7,
         "suedfrei": true
       },
+      "momente": [
+        [
+          105,
+          "Artischockenernte"
+        ],
+        [
+          175,
+          "San Giovanni"
+        ],
+        [
+          196,
+          "Trockene Wochen"
+        ],
+        [
+          227,
+          "Ferragosto"
+        ],
+        [
+          263,
+          "Weinlese"
+        ],
+        [
+          330,
+          "Olivenernte"
+        ]
+      ],
       "nutz": {
         "biene": {
           "rasse": "Ligustica-Bienen",
@@ -10540,6 +10618,7 @@
       ],
       "wip": false,
       "ownLook": true,
+      "startTag": 20,
       "pergola": {
         "x": 3.9,
         "zN": 1.15,

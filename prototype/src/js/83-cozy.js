@@ -131,7 +131,7 @@ const czGarden = (d) => {
   if (tb === 'garten') {
     h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, ' + (GIBT.hecken ? 'Hecke, ' : '') + SHN().n + ' & Deko</small></span><span>›</span></button>';
     h += bedsH + czStores(d);
-    if (GIBT.speicher && !GARD.tank2 && dryDays(dI(d)) >= 10) h += '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="3" fill="' + UIC.tonneIcon + '"/><ellipse cx="12" cy="5.6" rx="6" ry="1.8" fill="' + UIC.tonneIconHell + '"/><path d="M6 10.5h12M6 16h12" stroke="' + UIC.tonneIconStrich + '" stroke-width="1.2"/></svg></span><p>Die Regentonne war ' + dryDays(dI(d)) + ' Tage leer.<small>Eine zweite Tonne daneben fängt doppelt so viel Regen auf</small></p><button class="czGo" data-act="tank2">Aufstellen</button></div>';
+    h += wasserKarte(d);
     h += czTreeCards(d) + czTreePlantCard(d) + waldKarten(d);
     return h;
   }
@@ -172,19 +172,19 @@ const czBed = (c, d) => {
   h += '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + beetN(b) + '</b><button class="btn ghost" data-act="bedMove" data-id="' + b.id + '">Umsetzen</button></div>';
   // die ausgewählte Pflanze
   const pi = p ? c.plan.indexOf(p) : -1;
-  h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + (p ? nmK(p.k) : c.mulch ? 'Freies Feld mit Mulch' : 'Freies Feld') + '</b>' + (p ? '<span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' : '') + (p && YLD[p.k] ? starSVG(starsN(c.yf[pi])) : '') + '<span class="czSt">' + esc(czStage(c, d)) + '</span>' + (TIP[m.k] ? '<span class="czTip">' + TIP[m.k] + '</span>' : '') + (st.lupe ? '<small>' + esc(m.why) + '</small>' : '') + '</div></div>';
+  h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + (p ? nmK(p.k) : c.mulch ? 'Freies Feld mit Mulch' : 'Freies Feld') + '</b>' + (p ? '<span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' : '') + (p && YLD[p.k] ? starSVG(starsN(c.yf[pi])) : '') + '<span class="czSt">' + esc(czStage(c, d)) + '</span>' + (TIP[m.k] ? '<span class="czTip">' + (bedKann(b, MOODACT[m.k]) ? TIP[m.k] : bedFeld(b, 'tip') || '') + '</span>' : '') + (st.lupe ? '<small>' + esc(m.why) + '</small>' : '') + '</div></div>';
   // Ernten zuerst, wenn etwas reif ist
   const ripe = ripeIn(b, fd);
   if (ripe.length) h += '<div class="czRow"><button class="czBig pickb" data-act="czHarvest">' + basketSVG(UIC.weiss) + 'Ernten: ' + listK(ripe.map(([k]) => nmK(k))) + '</button></div>';
   // Pflege: große Knöpfe, nur was gerade passt; was gebraucht wird, ist hervorgehoben
-  const need = new Set(b.cells.map((q) => MOODACT[moodOf(q, d).k]).filter(Boolean).concat(czTasks(fd).filter((t) => t.b === b.n).map((t) => t.act)));
+  const need = new Set(b.cells.map((q) => bedStatt(b, MOODACT[moodOf(q, d).k])).filter(Boolean).concat(czTasks(fd).filter((t) => t.b === b.n).map((t) => t.act)));
   const btn = (act, t, col, on, dis, sub) => '<button class="czAct' + (need.has(act) && !on ? ' need' : '') + '" data-act="czAct" data-t="' + act + '"' + (on ? ' aria-pressed="true"' : '') + (dis ? ' disabled' : '') + ' style="--c:' + col + '">' + t + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
   const grow = b.cells.some((q) => phaseOf(q, d)), hasT = b.cells.some((q) => phaseOf(q, d) && phaseOf(q, d).k === 'T'), sick = b.cells.some((q) => q.hs[dd] > 0.02 && phaseOf(q, d));
   const watered = hasAct('water', b.id, fd), comp = hasAct('comp', b.id, fd), hl = heapLeft(d), cn = compNeed(b);
   let acts = '';
-  if (grow && GIBT.wasser && !ohneErde(b)) acts += btn('water', watered ? 'Gegossen' : 'Gießen', UIC.wasser, watered, false, watered ? '' : SIM.tank[dd] > 10 && !hoseTap() ? 'aus der Regentonne' : regCan('tap') ? bachQ() && !hoseTap() ? 'aus dem Bach' : 'Leitungswasser' : 'Speicher ist leer');
-  if (GIBT.kompost && !ohneErde(b)) acts += btn('comp', comp ? 'Kompost liegt' : 'Düngen', UIC.erde, comp, !comp && hl < cn, comp ? '' : hl < cn ? 'Haufen ist leer' : Math.floor(hl / cn) >= 6 ? 'aus dem Haufen' : 'reicht noch für ' + Math.floor(hl / cn) + '×');
-  if (grow && !ohneErde(b) && jaucheIn(fd) === 0 && !ACTS.some((e) => e.t === 'jauche' && e.b === b.id && (e.y || Y0) === st.year && fd - e.d < 14)) acts += btn('jauche', 'Jauche gießen', UIC.erde, false, false, 'für ' + (GARD.jauche.rest === 1 ? 'ein Beet' : GARD.jauche.rest + ' Beete'));
+  if (grow && GIBT.wasser && bedKann(b, 'water')) acts += btn('water', watered ? 'Gegossen' : 'Gießen', UIC.wasser, watered, false, watered ? '' : SIM.tank[dd] > 10 && !hoseTap() ? 'aus der Regentonne' : regCan('tap') ? bachQ() && !hoseTap() ? 'aus dem Bach' : 'Leitungswasser' : 'Speicher ist leer');
+  if (GIBT.kompost && bedKann(b, 'comp')) acts += btn('comp', comp ? 'Kompost liegt' : 'Düngen', UIC.erde, comp, !comp && hl < cn, comp ? '' : hl < cn ? 'Haufen ist leer' : Math.floor(hl / cn) >= 6 ? 'aus dem Haufen' : 'reicht noch für ' + Math.floor(hl / cn) + '×');
+  if (grow && bedKann(b, 'jauche') && jaucheIn(fd) === 0 && !ACTS.some((e) => e.t === 'jauche' && e.b === b.id && (e.y || Y0) === st.year && fd - e.d < 14)) acts += btn('jauche', 'Jauche gießen', UIC.erde, false, false, 'für ' + (GARD.jauche.rest === 1 ? 'ein Beet' : GARD.jauche.rest + ' Beete'));
   { const u = ukBeet(b, d), w = hasAct('weed', b.id, fd); if (u > 0.12 || w) { if (ukTask(b, d)) need.add('weed'); acts += btn('weed', w ? 'Gejätet' : 'Jäten', UIC.kulturKurz, w, false, w ? '' : 'Bewuchs ' + pct(u)); } }
   if (ruteTask(b, fd)) { need.add('rute'); acts += btn('rute', 'Beeren schneiden', UIC.erde, false, false, 'alte Triebe raus'); }
   if (b.form) acts += btn('form', FORM[b.form.k].n, UIC.erde, false, false, 'ansehen');
@@ -196,15 +196,15 @@ const czBed = (c, d) => {
   if (b._ap && b._ap[dd] > 0.2) acts += btn('spray', 'Läuse abspritzen', UIC.wasser);
   if (catPoops(fd).some((e) => e.b === b.id)) acts += btn('poop', 'Haufen wegräumen', UIC.erde);
   { const catHere = SIM.cat && SIM.cat.some((e) => e.b === b.id && e.d <= fd && fd - e.d < 30), seed = b.cells.some((q) => { const pp = phaseOf(q, d); return pp && SOWN[pp.k] && fd - pp.a < CATSEED; });
-    if (b.twigs || (!hDicht(b, d) && !ohneErde(b) && (catHere || seed))) { if (catHere && !b.twigs) need.add('twigs'); acts += btn('twigs', 'Zweige stecken', UIC.zweige, b.twigs, false, b.twigs ? '' : 'gegen die Katze'); } }
+    if (b.twigs || (!hDicht(b, d) && bedKann(b, 'twigs') && (catHere || seed))) { if (catHere && !b.twigs) need.add('twigs'); acts += btn('twigs', 'Zweige stecken', UIC.zweige, b.twigs, false, b.twigs ? '' : 'gegen die Katze'); } }
   if (nutzVon('huhn') || nutzVon('ziege') || (wildArt() && wildArt().beet && !GARD.zaun && (b.schutz || (boarDays().some((e) => e.d - fd <= BOARWARN && fd - e.d <= 30) && b.cells.some((q) => { const pp = phaseOf(q, d); return pp && wildArt().mag.includes(pp.k); }))))) acts += btn('schutz', b.schutz ? 'Beetzaun steht' : 'Beetzaun', UIC.netz, b.schutz, false, b.schutz ? '' : 'gegen ' + (nutzVon('huhn') ? 'Hühner' : nutzVon('ziege') ? 'Ziegen' : 'Kaninchen'));
   if (b.net || !hDicht(b, d) && b.cells.some((q) => q.plan.some((pp) => BIRDL[pp.k] && fd >= pp.m - 30 && fd <= endOf(pp)))) acts += btn('net', b.net ? 'Netz liegt' : 'Vogelnetz', UIC.netz, b.net, false, b.net ? '' : 'gegen Amseln');
   if (rankPasst(b, d) && !(b.huelle && b.huelle.k === 'kasten')) { if (rankFehlt(b, d)) need.add('rank'); acts += btn('rank', b.rank ? 'Rankhilfe steht' : 'Rankhilfe', UIC.erde, false, false, b.rank ? rankStand(b) : 'mehr Ertrag'); }
-  if (SIM.sp[dd] > 1.2 && !ohneErde(b)) acts += btn('slug', 'Schnecken sammeln', UIC.schnecke);
+  if (SIM.sp[dd] > 1.2 && bedKann(b, 'slug')) acts += btn('slug', 'Schnecken sammeln', UIC.schnecke);
   if (hasT && (b.roof || !b.huelle)) acts += btn('roof', b.roof ? 'Dach steht' : 'Regendach', UIC.dach, b.roof);
   if (p && p.k === 'T' && c.look && c.look.mask && c.look.mask.some((x) => x > 0)) acts += btn('cut', 'Ausgeizen', UIC.ertragMit);
   // Säen und Pflanzen: Samentüten mit Sternen, Folgekulturen inklusive; auf einem freien Feld ist das der erste Knopf
-  const pflege = '<div class="czActs">' + acts + '</div>', saat = czSeeds(c, d); h += p ? pflege + saat : saat + pflege;
+  const pflege = '<div class="czActs">' + acts + '</div>' + (need.has('water') ? wasserKarte(d) : ''), saat = czSeeds(c, d); h += p ? pflege + saat : saat + pflege;
   // alle Felder des Beets mit Stimmung
   h += '<h3>Im Beet</h3><div class="czGrid" style="grid-template-columns:repeat(' + b.nx + ',minmax(0,1fr))">' + b.cells.map((q) => { const mm = moodOf(q, d), pp = phaseOf(q, d); return '<button class="czCell' + (q.k === c.k ? ' on' : '') + '" data-act="czSel" data-k="' + q.k + '" aria-label="' + (pp ? nmK(pp.k) : 'frei') + ', ' + MOODS[mm.k][0] + '" style="--c:' + (pp ? COL[pp.k] || UIC.kulturKurz : 'transparent') + '">' + (pp ? moodSVG(mm.k, 20) : '') + '</button>'; }).join('') + '</div>';
   return h;

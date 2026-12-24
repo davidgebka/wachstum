@@ -146,7 +146,7 @@ Das ist der Schritt, der bei Ligurien und Japan gefehlt hat; deshalb musste dort
 
 **Durchspielen.** Ein ganzes Jahr in „Gärtnern“ und eins beim Zuschauen, dazu das Tutorial von Anfang bis Ende, Neuladen mitten im Bau, Landerweiterung, Wechsel in eine andere Region und zurück.
 - Alles Neue **mit echten Klicks zu Ende** führen, am Rechner und am Handy: finden, bauen, fertig werden lassen, benutzen, Ziel erreichen, neu laden, ins zweite Jahr mitnehmen. Ein Rechentest ersetzt das nicht.
-- Jedes Ziel der Region einmal wirklich erreichen. Dass es im Code vorkommt, prüft `check-regions.js`, dass man hinkommt, nicht.
+- Probespieler laufen lassen: `cd tests && npx playwright test probespiel.spec.js -g <k>:`. Er baut alles, sät alles und muss jedes Ziel erreichen. Er klickt nicht: Neue Bauteile zusätzlich einmal mit echten Klicks zu Ende spielen.
 - Was erst ab Jahr 2 geht (Tiere, Erweiterung), auch spielen.
 
 **Protokoll.** Im Steckbrief steht am Ende: was gespielt wurde (Gerät, Tage, Stufe), was gefunden und behoben wurde, was **nicht** geprüft ist. Ohne Protokoll keine Veröffentlichung.
@@ -190,8 +190,10 @@ Alle sind bei Ligurien, Japan oder Island vorgekommen und wurden später von Han
 | Neue Funktionen fehlten in einer Region | Neues ist erst fertig, wenn alle Regionen einen eigenen Wert haben |
 | Island: Alle Prüfungen grün und veröffentlicht, aber das Glashaus sah aus wie Draht und der Hof war leer | Bilderbögen neben alle fertigen Regionen legen, vor dem Veröffentlichen |
 | Island: Hydroponik wurde nie fertig, Säen stürzte ab, fünf Ziele waren unerreichbar | alles Neue mit echten Klicks zu Ende spielen |
-| Island: Hydroponik mit Unkraut, Schnecken und Gießaufgaben; „Kürbisse reifen“ im Zeitstreifen | Neues gegen alte Regeln prüfen; Anlässe im Zeitstreifen mit `momente` |
+| Island: Hydroponik mit Unkraut, Schnecken und Gießaufgaben; „Kürbisse reifen“ im Zeitstreifen | Neues gegen alte Regeln prüfen; Beetregel in `FORM[…].ohne`; `momente` sind je Region Pflicht |
 | Island: Haus am Gewächshaus ohne Nutzen gebaut und wieder entfernt | zu jedem Bauteil ein Satz, was man damit tut |
 | Island: Zweiter Stromkreis war da, aber dort nicht zu sehen, wo das Licht knapp wurde | Hilfe am Ort des Problems |
 | Island: Stall ließ sich über den Brotplatz bauen | alles, was fest steht, sperrt seinen Platz |
-| Island: Startgarten hatte Maße neben dem Raster | `start.w` und `start.d` in halben Metern |
+| Island: Startgarten hatte Maße neben dem Raster | halbe Meter, prüft `region-schema.js` |
+| Ligurien: Salat vom Januar trug nie, weil die Rechnung erst Mitte März begann | `startTag` vor das erste Säfenster legen, prüft der Probespieler |
+| Japan: Ziel „Stark in den Frühling“ war mit kleinen Völkern nicht zu schaffen | jedes Ziel vom Probespieler erreichen lassen |

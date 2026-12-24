@@ -1,6 +1,9 @@
 // ---------- Permakultur (Etappe W, I12): Hügelbeet, Kräuterspirale, Schlüssellochbeet, Mais, Jauche, Totholz, Zonen ----------
 // Ein Beet mit Form trägt spec.form = { k, y, d }: Bauart und seit wann. Jedes Feld bekommt daraus seine Höhe über der Beetkante (dh),
 // seinen Wasserspeicher (wc), Stickstoff aus dem Kern oder dem Korb (fn, je Tag wie minr) und den Anteil des Regens, der bleibt (fr).
+// Was an einem Beet nicht geht oder anders heißt, steht hier im Katalog (oder bei der Bodenart in SOIL) und nirgends sonst; gefragt wird mit bedKann(b, 'water'):
+//   ohne: Handgriffe aus BEDTUN, die es dort nicht gibt · statt: welcher Handgriff an ihre Stelle tritt · erde: false = keine Erde (Bild und Text)
+//   art: Name statt der Bodenart · boden: Satz statt der Speicherzahl · tip: Rat statt „Gießen hilft“ · wc, dh: Speicher und Höhe
 // Beete ohne Form rechnen genau wie vorher. Quellen und Schätzungen: docs/modell.md, Permakultur.
 const FORM = kat('FORM', {
   huegel: { n: 'Hügelbeet', dat: 'einem Hügelbeet', nx: 8, nz: 5, min: 3, max: 6, lang: 5, beleg: 'belegt',
@@ -13,13 +16,19 @@ const FORM = kat('FORM', {
     t: 'In der Mitte steht ein Korb für Küchenabfälle. Von dort sickern Wasser und Nährstoffe ins Beet. Hilfsorganisationen bauen solche Beete vor allem in Afrika, wo Wasser knapp ist.',
     schritte: [['any', 1, 'Korb flechten'], ['frost', 2, 'Steine setzen'], ['any', 1, 'Erde einfüllen']] },
   rinne: { n: 'Hydroponik', dat: 'Hydroponik', nx: 8, nz: 3, min: 2, max: 4, lang: 4, haus: 'rinne', beleg: 'plausibel',
+    ohne: ['water', 'comp', 'weed', 'slug', 'collar', 'twigs', 'jauche', 'cover', 'gmulch', 'nputz', 'nfuehr', 'nwolle'], statt: { water: 'naehr', comp: 'naehr' }, erde: false, art: 'Hydroponik', wc: 24, dh: 0.42,
+    boden: 'Hier gibt es keine Erde: Die Wurzeln hängen in der Nährlösung.', tip: 'Nährlösung nachfüllen hilft.',
     t: 'Rinnen mit Nährlösung statt Erde, eine Pumpe hält sie in Bewegung. Salat, Kräuter und Erdbeeren wachsen schneller und brauchen wenig Wasser. Alle zwei Wochen muss Lösung nachgefüllt werden, und ohne Strom trocknen die Wurzeln schnell.',
     schritte: [['any', 1, 'Gestell aufbauen'], ['any', 1, 'Rinnen und Pumpe anschließen'], ['any', 1, 'Nährlösung ansetzen']] }
 });
 const formFrei = (k) => !FORM[k].haus || !!(THAUS && THAUS[FORM[k].haus]); // haus: nur im beheizten Glashaus (29t-treibhaus.js)
-const ohneErde = (b) => !!(b && b.form && b.form.k === 'rinne'); // Hydroponik: kein Unkraut, keine Schnecken, kein Gießen und kein Kompost
-const bedArt = (b) => (ohneErde(b) ? FORM.rinne.n : SOIL[b.type].lbl);
-const RINNEH = 0.42; // so hoch liegen die Rinnen der Hydroponik über dem Boden
+// Handgriffe, die ein Beet mit Erde voraussetzen; alles andere (ernten, Vlies, anbinden, Läuse abspritzen) geht überall
+const BEDTUN = { water: 'gießen', comp: 'Kompost geben', weed: 'jäten', slug: 'Schnecken', collar: 'Schneckenkragen', twigs: 'Zweige stecken', jauche: 'Jauche', cover: 'abdecken', gmulch: 'Grasmulch', nputz: 'Hühner', nfuehr: 'Laufenten', nwolle: 'Wollring' };
+const bedFeld = (b, f) => { if (!b) return undefined; const F = b.form && FORM[b.form.k]; return F && F[f] !== undefined ? F[f] : (SOIL[b.type] || {})[f]; };
+const bedKann = (b, was) => !(bedFeld(b, 'ohne') || []).includes(was);
+const bedStatt = (b, was) => (bedKann(b, was) ? was : (bedFeld(b, 'statt') || {})[was]); // undefined: hier gibt es nichts zu tun
+const bedArt = (b) => bedFeld(b, 'art') || SOIL[b.type].lbl;
+const RINNEH = FORM.rinne.dh; // so hoch liegen die Rinnen der Hydroponik über dem Boden
 const HUEGELH = [0.5, 0.42, 0.35, 0.29, 0.24, 0.2], HUEGELN = [0.065, 0.055, 0.035, 0.022, 0.012, 0.006]; // Höhe in m und Stickstoff je Jahr seit dem Bau; danach ist es ein normales Beet
 const sanForm = (f) => (f && FORM[f.k] ? { k: f.k, y: Math.round(Math.max(2000, Math.min(2200, +f.y || 2026))), d: Math.round(Math.max(1, Math.min(366, +f.d || 1))) } : null);
 const formAlter = (b, y) => Math.max(0, y - b.form.y);
@@ -40,7 +49,7 @@ const formFelder = (b) => {
   if (!b.form) return; let y = b.form.y; try { y = st.year; } catch (e) { /* beim ersten Aufbau gibt es den Spielstand noch nicht, runSim rechnet nach */ }
   const a = formAlter(b, y), k = b.form.k, R = k === 'spirale' ? spiralRang(b.nx, b.nz) : null; b.formSig = k + (k === 'huegel' ? Math.min(6, a) : '');
   b.cells.forEach((c, q) => {
-    if (k === 'rinne') { c.dh = RINNEH; c.wc = 24; return; }
+    if (k === 'rinne') { c.dh = FORM.rinne.dh; c.wc = FORM.rinne.wc; return; }
     if (R) { c.ft = R[q]; c.dh = 0.6 * c.ft; c.wc = b.wc * (1.12 - 0.55 * c.ft); return; }
     c.dh = formDh(b, c.x - b.x, c.z - b.z, a);
     if (k === 'huegel') { const o = c.dh / HUEGELH[Math.min(5, a)], jung = Math.max(0, 1 - a / 6); c.wc = b.wc * (1 - 0.22 * o * jung); c.fn = HUEGELN[a] || 0; c.fr = 1 - 0.2 * o * jung; } else { const w = Math.hypot(c.x - b.x, c.z - b.z); c.wc = b.wc * 1.1; c.fn = 0.05 * Math.max(0.15, 1.15 - w); }

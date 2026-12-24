@@ -570,7 +570,7 @@ const updGround = (d) => {
   if (st.roots || inSnow()) return;
   if (sp > 1.2 && d >= seas('schneckeVon') && d <= seas('schneckeBis')) {
     const want = Math.min(6, Math.round((sp - 1) * 2.5 * (st.hedgehog ? 0.6 : 1)));
-    const spotsS = []; BEDS.forEach((b) => { if (ohneErde(b) || recent('slug', b, d, 3)) return; b.cells.forEach((c) => { const p = phaseOf(c, d); if (p && SLUG[p.k] && d - p.a < 40) spotsS.push(c); }); });
+    const spotsS = []; BEDS.forEach((b) => { if (!bedKann(b, 'slug') || recent('slug', b, d, 3)) return; b.cells.forEach((c) => { const p = phaseOf(c, d); if (p && SLUG[p.k] && d - p.a < 40) spotsS.push(c); }); });
     for (let q = 0; q < want && spotsS.length; q++) slugAt.push({ c: spotsS[(q * 7 + d) % spotsS.length], ph: q * 1.9 });
   }
   const wet = WX.rain[dd] >= 3 || WX.rain[Math.max(1, dd - 1)] >= 6;

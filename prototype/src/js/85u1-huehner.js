@@ -4,10 +4,11 @@ Object.assign(NUTZ.huhn, {
   regeln: [['Eier', 'Bei langen Tagen legt jedes Huhn fast täglich, im Winter und in der Mauser im Herbst wenig. Die Eier liegen im Nest, bis du sie holst, höchstens sechs Tage.'], ['Freilauf', 'Draußen fressen sie Schnecken, scharren aber gern in jungen Beeten. Ein Zaun ums Beet hilft.'], ['Aufräumen', 'Ein abgeerntetes Beet scharren sie in drei Tagen sauber: weniger Schnecken, weniger Unkraut.'], ['Nachts', 'Wer lange keine Runde macht, lässt die Klappe offen. Dann kommt Besuch, und die Hühner legen vor Schreck ein paar Tage nicht.']]
 });
 const huhnJung = (d) => BEDS.filter((b) => !b.schutz && b.cells.some((c) => { const p = phaseOf(c, d); return p && !isPerennial(p.k) && d - p.a < 30; }));
+const huhnPutz = (b) => { CMD.act('nputz', b.id); goal('nt_putz'); toast('Die Hühner räumen ' + beetQ(b.id) + ' auf.'); if (isCozy()) figDo(nTor(nutzVon('huhn')), 'kneel', sayV('nt_putz'), heart, 'nputz'); renderPanel(); };
 const putzWahl = () => {
   const d = today(), L = putzBeete(d);
   modal('<div class="kicker">Hühner</div><h2 id="dlgT">Welches Beet sollen sie aufräumen?</h2><div class="note">' + (L.length ? 'Drei Tage lang scharren sie dort. Danach sind eine Weile weniger Schnecken im Beet, und das Unkraut ist weg.' : 'Gerade ist kein Beet leer. Nach der Ernte geht es.') + '</div><div class="btnrow">' + L.map((b) => '<button class="btn" data-pb="' + b.n + '">' + beetN(b) + '</button>').join('') + '</div>',
-    (el) => el.querySelectorAll('[data-pb]').forEach((q) => { q.onclick = () => { const b = BEDS[+q.dataset.pb]; dlgClose = null; dlg.close(); CMD.act('nputz', b.id); goal('nt_putz'); toast('Die Hühner räumen ' + beetQ(b.id) + ' auf.'); if (isCozy()) figDo(nTor(nutzVon('huhn')), 'kneel', sayV('nt_putz'), heart, 'nputz'); renderPanel(); }; }));
+    (el) => el.querySelectorAll('[data-pb]').forEach((q) => { q.onclick = () => { dlgClose = null; dlg.close(); huhnPutz(BEDS[+q.dataset.pb]); }; }));
 };
 NMENU.huhn = {
   acts: ['nhusch'],

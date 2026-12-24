@@ -1,7 +1,7 @@
 // ---------- Jahresrad ----------
 const wheel = $('#wheel'), ORDALL = kat('ORDALL', ['T', 'U', 'b', 'J', 'X', 'M', 'B', 'K', 'D', 'E', 'C', 'Z', 'S', 'N', 'F', 'P', 'Q', 'Y', 'W', 'R', 'L', 'G', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm', 'a', 'f', 'e', 'r', 'o', 'd', 'y', 'i', 'n', 'g', 'h', 'u', 'j', 'q', 'l']);
 const ang = (mf) => mf * 30 - 90;
-const evList = () => (st.lvl === 'garden' ? EVG.filter(([d, t]) => (/^Eis/.test(t) ? seas('eisVon') > 0 : !jahrlos())) : evOfBed(BEDS[st.bed]));
+const evList = () => (st.lvl === 'garden' ? EVG : evOfBed(BEDS[st.bed]));
 const drawWheel = () => {
   const list = scopeCells(), PK = {}; list.forEach((c) => c.plan.forEach((p) => { const id = p.a + '|' + endOf(p); (PK[p.k] = PK[p.k] || {})[id] = p; })); const ord = ORDALL.filter((ch) => PK[ch]), n = ord.length, rw = Math.min(8.6, 69 / n), bw = rw - 1.6;
   let s = '';

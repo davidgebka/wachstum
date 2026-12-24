@@ -53,7 +53,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `wip` | freiwillig | `true` = im Bau, in keinem Menü wählbar; erst auf `false`, wenn der Validator grün ist |
 | `gardenName` | ja, eigener Wert | Name des Startgartens |
 | `loc0` | immer | Standort des Startgartens (Schlüssel aus `LOCS`) |
-| `startTag` | freiwillig | Erster Tag der Rechnung im Jahr, Standard 75 (Mitte März). Nur wer den ganzen Winter anbaut (beheiztes Glashaus), setzt ihn früher |
+| `startTag` | freiwillig | Erster Tag der Rechnung im Jahr, Standard 75 (Mitte März). Er darf höchstens fünf Tage nach dem ersten Säfenster (`win`) liegen, sonst wächst die frühe Saat nicht |
 | `treibhaus` | freiwillig | Beheiztes Glashaus (`29t-treibhaus.js`, braucht `gelaende.innen`): `waerme` = Einheiten heißes Wasser am Tag und Anfangsverteilung auf Luft, Boden und heißen Topf, `lampen` = Lampenstunden am Tag für alle Beete und Stufe neuer Beete, `licht` = Licht unter Glas in mol je m² und Tag je Monat; `anbau` = Pflanztage je Kultur im Startgarten, auch vor Jahresbeginn; `ausfall`, `rinne`, `arm`, `topf` schalten Stromausfall, Hydroponik, Roboterarm und heißen Topf frei |
 | `jahrAb` | freiwillig | Monat, in dem das Gartenjahr beginnt: 1 (Standard) oder 7 auf der Südhalbkugel. Alle Tageszahlen im Paket sind Gartentage ab diesem Monat (mit 7 ist Tag 1 der 1. Juli, also Winter); Zwölferlisten (Klima, `pvm`, Vögel `p`) stehen immer von Januar bis Dezember |
 | `seas` | freiwillig | Eigene Termine im Kalender (Namen aus `SEASDEF`, `47-jahreszeiten.js`), vor allem Brauch und Regeln. `regenVon` und `regenBis` ersetzen die aus dem Klima gerechnete Regenzeit; `eisVon: 0, eisBis: 0` streicht die Eisheiligen |
@@ -94,7 +94,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `view` | ja, eigener Wert | Startkamera: Blickrichtung mit freier Sicht auf die Beete |
 | `g0` | ja, eigener Wert | Startgarten: Grundstücksgröße (`lawn.w/d`), Wege, Beete, Bäume, Kompost, Schuppen, `deko` |
 | `veraltet` | freiwillig | Sehr alte Spielstände erkennen, die neu beginnen müssen: `(Garten) => ja/nein` |
-| `start` | ja, darf erben | Regeln für erzeugte Startgärten: Spannen für Breite, Tiefe, Zahl der Beete und Bäume, Mindestabstand, Wegbreite, `suedfrei` = nichts Hohes südlich der Beete |
+| `start` | ja, darf erben | Regeln für erzeugte Startgärten: Spannen für Breite und Tiefe (nur halbe Meter), Zahl der Beete und Bäume, Mindestabstand, Wegbreite, `suedfrei` = nichts Hohes südlich der Beete |
 
 ### Pflanzen
 | Feld | Pflicht | Bedeutung |
@@ -180,7 +180,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `beetDe` | außer Süd | Deutsche Bedeutung der Beetnamen aus `g0`: steht klein auf dem Schild und in den deutschen Aufgaben |
 | `listSep` | außer Süd | Wort für „und“ in Aufzählungen |
 | `bloomMsg` | außer Süd | Meldungen zur ersten Blüte |
-| `momente` | freiwillig | Bilder im Zeitstreifen (Planen), wenn die üblichen Anlässe (Aussaat im Freien, Kürbisse …) nicht passen: `[Gartentag, Name]` |
+| `momente` | ja, eigener Wert | Anlässe im Zeitstreifen (Planen): sechs Augenblicke, an denen man das Jahr hier erkennt, `[Gartentag, Name]`, nach Tagen geordnet, Name höchstens 24 Zeichen |
 | `feste` | freiwillig | Festtage (`88c-feste.js`): Gartentag, Name, ein deutscher Satz, Spruch der Figur |
 | `haltbar` | freiwillig | Ernte haltbar machen (`28f-haltbar.js`): `ort` offen in der Sonne, unter dem Dach oder im Glashaus (`glas`), `sachen` mit Kultur, Menge, Tagen und Jahreszeit, `art` trocken (Standard), gaer (Steintopf) oder glas (einkochen). Fehlt das Feld, gibt es keine Verarbeitung. In Rezepten heißt Getrocknetes `h:id` |
 

@@ -119,7 +119,7 @@ const CRAFT = {
   nest: { n: 'Nistkasten', steps: [['any', 1, 'Bretter zuschneiden'], ['any', 1, 'Zusammenbauen, Flugloch 28 mm']] }
 };
 // Welche Ausbauten es in der Region gibt: ohne Strom keine Pumpe und kein Sprenkler, dafür der Tropfschlauch mit Gefälle; der Hahn braucht eine Leitung
-const upFrei = (k) => (UPS[k].haus ? !!THAUS : (k === 'bench' || k === 'tools') && !GIBT.huette ? false : (k === 'tank500' || k === 'pump' || k === 'gefaelle') && !GIBT.speicher ? false : k === 'gefaelle' ? stromArt() === 'ohne' : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' : k === 'hahn' ? regCan('tap') : true);
+const upFrei = (k) => (UPS[k].haus ? !!THAUS : (k === 'bench' || k === 'tools') && !GIBT.huette ? false : (k === 'tank500' || k === 'pump' || k === 'gefaelle') && !GIBT.speicher ? false : k === 'tank500' ? !tankMass().kap && !Number.isFinite(REG.waterCap) : k === 'gefaelle' ? stromArt() === 'ohne' : k === 'pump' || k === 'sprinkler' ? stromArt() !== 'ohne' : k === 'hahn' ? regCan('tap') : true);
 // Licht an der Werkbank: ohne Strom brennt die Petroleumlampe
 const werkLicht = (d) => stromArt() === 'ohne' || powOk('lamp', d);
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };

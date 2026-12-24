@@ -199,7 +199,7 @@ const pheno = (c) => {
     if (p.m0 == null || isPerennial(p.k) || (p._wx === WX && p._a === p.a && (p._h || '') === hs)) return;
     if (hk && hk.th) { thReife(p, hk); p.eP = p.e; p.hwP = p.hw ? p.hw.slice() : null; p._wx = WX; p._a = p.a; p._h = hs; return; }
     const b = BT[p.k] || 5, a = p.a;
-    const reach = (x0) => { if (x0 >= 366) return 366; let need = 0; for (let d = a; d < x0; d++) need += Math.max(0, tRef(d) - b); let got = 0, d = a; while (d < 366 && got < need) { got += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 + (hk && d >= hk.von ? hk.gm[d] : 0) - b); d++; } const L = x0 - a, wide = !!climNow(); return Math.round(Math.max(a + (wide ? 0.4 : 0.6) * L, Math.min(wide && b >= WARMLIEB ? 366 : a + (wide ? 2 : 1.6) * L, d, 366))); }; // mit Monatswerten weiter, für heiße und kühle Gegenden (R4)
+    const reach = (x0) => { if (x0 >= 366) return 366; let need = 0; for (let d = a; d < x0; d++) need += Math.max(0, tRef(d) - b); if (climNow() && p.sh < 0) need = Math.max(need, waermeSoll(a - p.sh, x0 - p.sh, b)); /* früher gesät als üblich: braucht trotzdem die ganze Wärme, sonst wäre Salat vom Januar nach zwei Wochen reif */ let got = 0, d = a; while (d < 366 && got < need) { got += Math.max(0, (WX.tmax[d] + WX.tmin[d]) / 2 + (hk && d >= hk.von ? hk.gm[d] : 0) - b); d++; } const L = x0 - a, wide = !!climNow(); return Math.round(Math.max(a + (wide ? 0.4 : 0.6) * L, Math.min(wide && b >= WARMLIEB ? 366 : a + (wide ? 2 : 1.6) * L, d, 366))); }; // mit Monatswerten weiter, für heiße und kühle Gegenden (R4)
     p.m = reach(p.m0); const dm2 = p.m - p.m0;
     const lang = hk && HFRUCHT[p.k] ? Math.max(0, -(p.sh || 0)) - Math.min(0, dm2) + HUELLE[hk.k].spaet : 0; // geschützt trägt Fruchtgemüse weiter, auch wenn es früher begonnen hat
     p.e = p.e0 >= 366 ? 366 : Math.min(366, Math.max(p.m + 3, p.e0 + dm2 + lang));
@@ -229,7 +229,7 @@ const catDays = () => {
   return (WX._cat = { v, dig, pick, rev });
 };
 const CATSEED = 18; // so lange ist eine Saat lockere Erde
-const catSpot = (c, d) => { if (c.b.twigs || hDicht(c.b, d)) return 0; const p = phaseOf(c, d); if (!p) return c.mulch || c.plan.some((q) => q.a > d && q.a <= d + 2) ? 0 : 1; return SOWN[p.k] && d - p.a < CATSEED ? 3 : 0; };
+const catSpot = (c, d) => { if (c.b.twigs || hDicht(c.b, d) || !bedKann(c.b, 'twigs')) return 0; const p = phaseOf(c, d); if (!p) return c.mulch || c.plan.some((q) => q.a > d && q.a <= d + 2) ? 0 : 1; return SOWN[p.k] && d - p.a < CATSEED ? 3 : 0; };
 // Liste der Stellen, an denen die Katze gescharrt hat: { d, k (Feld), b (Beet-Kennung) }
 const catDigs = () => {
   const cd = catDays(), out = [], shoo = new Set(actsOf('shoo', 'cat', st.year).map((e) => e.d));
@@ -359,7 +359,7 @@ const runSim = (o) => {
     const drip = dripOn(d), spr = sprOn(d), pumpOk = pumpOn(d);
     beds.forEach((b) => { b._spr = 0; });
     if (autoWater || drip || spr) beds.forEach((b) => {
-      const pl = b.cells.filter((c) => phaseOf(c, d)); if (!pl.length) return;
+      if (!bedKann(b, 'water')) return; const pl = b.cells.filter((c) => phaseOf(c, d)); if (!pl.length) return;
       let m = 0, lo = 1e9; pl.forEach((c) => { const v = W[idx.get(c)]; m += v; lo = Math.min(lo, v); }); m /= pl.length;
       if (!(m < 0.42 * b.wc || lo < 0.3 * b.wc)) return;
       let mm = Math.max(0.1 * b.wc, 0.85 * b.wc - m);
@@ -421,7 +421,7 @@ const runSim = (o) => {
       if (WX.storm && WX.storm[d] && !b._hd && !WX.storm[d - 1] && STORMK[k] && age0(p, d) >= 14) dmg[q] = Math.min(1, dmg[q] + (0.15 + 0.2 * Math.min(1, age0(p, d) / 70)) * (tieOn[b.id] != null && d - tieOn[b.id] < 5 ? 0.2 : 1) * (1 - 0.4 * rankW(b, p)));
       // Schnecken an Jungpflanzen
       const age = d - p.a;
-      if (age >= 0 && age < 28 && SLUG[k] && !ohneErde(b)) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * (b._hd ? 0.4 : 1) * SLUG[k] * abOf(p, 'kr') * (1 - prot) * (1 - pondSlug(d)) * (VK.has(p) ? 0.7 : 1) * (gmUntil[b.id] >= d ? 1.3 : 1) * (NW ? NW.slug(b, d) : 1)); } // unter Grasmulch verstecken sich Schnecken
+      if (age >= 0 && age < 28 && SLUG[k] && bedKann(b, 'slug')) { const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, st.hedgehog ? 0.3 : 0); dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * (b._hd ? 0.4 : 1) * SLUG[k] * abOf(p, 'kr') * (1 - prot) * (1 - pondSlug(d)) * (VK.has(p) ? 0.7 : 1) * (gmUntil[b.id] >= d ? 1.3 : 1) * (NW ? NW.slug(b, d) : 1)); } // unter Grasmulch verstecken sich Schnecken
       // die Katze hat die frische Saat aufgescharrt
       if (SOWN[k] && age < CATSEED && dug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.3);
       if (ddug.has(c.k + '|' + d)) dmg[q] = Math.min(1, dmg[q] + 0.4); // der Hund gräbt die Pflanze halb aus
@@ -437,7 +437,7 @@ const runSim = (o) => {
       A.est = 1 - 0.9 * dmg[q];
       if (!dry) vig[q][d] = vw[q] > 0 ? (vs[q] / vw[q]) * (1 - 0.6 * dmg[q]) : 1;
     });
-    for (let q = 0; q < n; q++) { const cap = list[q].wc; if (W[q] > cap) { const ex = W[q] - cap; W[q] = cap; N[q] -= N[q] * Math.min(0.6, ex * 0.01); const zu = sickZu.get(list[q].b); if (zu.length) sickern(zu, ex); } }
+    for (let q = 0; q < n; q++) { const cap = list[q].wc; if (W[q] > cap) { const ex = W[q] - cap; W[q] = cap; if (d >= 75 || GEL.innen) N[q] -= N[q] * Math.min(0.6, ex * 0.01); /* der Startvorrat gilt für Mitte März, die Auswaschung des Winters steckt schon darin */ const zu = sickZu.get(list[q].b); if (zu.length) sickern(zu, ex); } }
     if (sickN) { sickB.forEach((l, b) => { const mm = l / b.cells.length; b.cells.forEach((c) => { const q = idx.get(c); if (q != null) W[q] = Math.min(b.wc, W[q] + mm); }); }); sickB.clear(); sickN = 0; }
     list.forEach((c) => c.plan.forEach((p) => {
       if (d !== endOf(p)) return; const q = idx.get(c);

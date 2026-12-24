@@ -6,9 +6,11 @@ const today = () => Math.floor(st.day);
 const hasAct = (t, b, d) => ACTS.some((e) => e.t === t && e.b === b && e.d === d && (e.y || Y0) === st.year);
 // Zuletzt gesät: n zählt, was wirklich in die Erde kam, b ist das Beet, ab der Tag, wenn nur vorgemerkt wurde
 const SAAT = { n: 0, b: 0, ab: 0 };
+// Schranke für jeden Handgriff: Was es an diesem Beet nicht gibt (bedKann, 28j-form.js), wird nirgends eingetragen
+const beetGeht = (id, t) => { const b = BEDS.find((q) => q.id === id); return !b || bedKann(b, t); };
 const CMD = {
   // Eingriff an einem Beet: comp, water, leaf, slug, fleece, spray, poop (Katzenhaufen wegräumen)
-  act(t, bedId, extra) { const d = today(); if (!hasAct(t, bedId, d)) ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}, extra || {})); resim(); workGoal(); },
+  act(t, bedId, extra) { const d = today(); if (!beetGeht(bedId, t)) return false; if (!hasAct(t, bedId, d)) ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}, extra || {})); resim(); workGoal(); },
   unact(t, bedId, d) { ACTS = ACTS.filter((e) => !(e.b === bedId && e.t === t && e.d === d && (e.y || Y0) === st.year)); resim(); },
   turnHeap() { CMD.heapAct('turn'); },
   heapAct(t) { if (HEAPACT.includes(t) && heapNeu(t, today())) ACTS.push({ t, b: 'heap', d: today(), y: st.year }); resim(); }, // 28d-kompost.js
@@ -79,7 +81,7 @@ const CMD = {
     pushUndo(); L.forEach(([c, pl]) => { herkSetz(pl, c.plan, today()); setPlan(c, pl, x, a <= today() ? undefined : 'spaeter'); }); afterPlan(); goal('plan'); if (L.length > 1) goal('pinsel'); return L.length;
   },
   // Eingriffe an mehreren Tagen eintragen
-  termine(t, bedId, tage) { const L = tage.filter((d) => d >= today() && d <= 365 && !hasAct(t, bedId, d)); if (!L.length) return 0; pushUndo(); L.forEach((d) => ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}))); resim(); return L.length; },
+  termine(t, bedId, tage) { if (!beetGeht(bedId, t)) return 0; const L = tage.filter((d) => d >= today() && d <= 365 && !hasAct(t, bedId, d)); if (!L.length) return 0; pushUndo(); L.forEach((d) => ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}))); resim(); return L.length; },
   // Pflanzabstand: im gewählten Feld oder (all) in allen Feldern des Beets mit derselben Pflanzung
   abstand(k, i, ab, all) {
     const c = cells[k], p = c && c.plan[i]; if (!p || SPC[p.k] || (ab && !ABST[ab])) return; pushUndo();
@@ -122,8 +124,8 @@ const CMD = {
       st.done[key] = d; goal('abhaken');
       if (a === 'feed') CMD.feed(); else if (a === 'feeder') CMD.feeder(); else if (a === 'zaun') CMD.zaun(true);
       if (tp) { const { t, x, o } = tp; if (t === 'nest') { if (!GARD.nest) GARD.nest = d <= seas('brutVon') ? st.year : st.year + 1; goal('nest'); } else if (t === 'hotel') { GARD[t] = true; placeProps(); goal('mauerbiene'); } else { const trR = t === 'reiser' ? (GARD.trees.some((q) => q.id === tr && q.s.G.some((gg) => gg.v === x && gg.L > 0.2)) ? tr : 'boerse') : tr; (tp.gs || [o.g]).forEach((g) => { const q = tp.gs ? Object.assign({}, o, { g }) : o; if (!treeCan(t, trR, q, d) && !hasTact(t, trR, d, q.g, q.k, q.v)) { if (t === 'sturmobst') sturmPick(trR, d, true); TACTS.push(Object.assign({ t, tr: trR, d, y: st.year }, q)); if (t === 'reiser') st.reiser[x] = st.reiser[x] || st.year; if (t === 'cut') goal('schnitt'); if (t === 'thin') goal('duenn'); } }); } runSim(); scheduleThumbs(); }
-      else if (ids) { ids.forEach((id) => { if (!hasAct(a, id, d)) ACTS.push({ t: a, b: id, d, y: st.year }); }); runSim(); scheduleThumbs(); }
-      else if (a && bb && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
+      else if (ids) { ids.forEach((id) => { if (beetGeht(id, a) && !hasAct(a, id, d)) ACTS.push({ t: a, b: id, d, y: st.year }); }); runSim(); scheduleThumbs(); }
+      else if (a && bb && beetGeht(bb, a) && !hasAct(a, bb, d)) { ACTS.push(Object.assign({ t: a, b: bb, d, y: st.year }, a === 'water' ? { mm: 10 } : {})); runSim(); scheduleThumbs(); }
       JOUR.push({ t: 'work', d, y: st.year, b, txt });
     }
     refresh(true); save(); workGoal();

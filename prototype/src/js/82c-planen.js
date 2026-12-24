@@ -87,7 +87,7 @@ const plVorher = (c, P, d) => {
 const plStand = (c, P, d) => {
   const b = c.b, p = phaseOf(c, d), n = nAt(c, d), w = wAt(c, d), s = sunHours ? sunHours[c.k] : null, rl = c.rl[dI(d)], sN = p && !LEGUM[p.k] ? stressAt(c, d, 7) : null, sW = p ? wstressAt(c, d, 3) : null;
   const ch = [
-    ['boden', bedArt(b), 0, ohneErde(b) ? 'Hier gibt es keine Erde: Die Wurzeln hängen in der Nährlösung.' : 'Der Boden hält ' + Math.round(b.wc) + ' mm Wasser fest, das die Pflanzen nutzen können.' + ok('Modell')],
+    ['boden', bedArt(b), 0, bedFeld(b, 'boden') || 'Der Boden hält ' + Math.round(b.wc) + ' mm Wasser fest, das die Pflanzen nutzen können.' + ok('Modell')],
     ['sonne', s != null ? Math.round(s) + ' h Sonne' : pct(rl) + ' Sonne', rl < 0.45 ? 2 : rl < 0.7 ? 1 : 0, 'Dieses Feld bekommt heute ' + pct(rl) + ' der freien Sonne' + (treeShades(c, d) ? ', der Baum beschattet.' : '.') + ok('Modell')],
     ['n', sN != null && sN < 0.72 ? 'Stickstoff knapp' : n < 3 ? 'wenig Stickstoff' : 'Stickstoff', sN != null ? (sN < 0.72 ? 1 : 0) : n < 3 ? 1 : 0, 'Im Boden stecken ' + n.toFixed(1).replace('.', ',') + ' g Stickstoff je m²' + (sN != null ? ', der Bedarf ist zu ' + pct(sN) + ' gedeckt' : '') + '.' + ok('Modell')],
     ['f', w < 0.3 ? 'trocken' : w < 0.5 ? 'eher trocken' : 'feucht', w < 0.3 ? 2 : w < 0.5 ? 1 : 0, 'Der Wasserspeicher im Boden ist zu ' + pct(w) + ' gefüllt' + (sW != null ? ', der Bedarf der Pflanze zu ' + pct(sW) + ' gedeckt' : '') + '.' + ok('Modell')]

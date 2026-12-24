@@ -35,4 +35,4 @@ NUTZ.ente = {
 };
 // In welchem Beet sind sie heute?
 const entenBeet = (d) => { const e = ACTS.filter((q) => q.t === 'nfuehr' && (q.y || Y0) === st.year && q.d === d).pop(); return e ? BEDS.find((b) => b.id === e.b) || null : null; };
-const entenWarum = (b, d) => { if (d < 60 || d > 325 || WX.tmax[dI(d)] < 3) return 'Es ist zu kalt für Schnecken.'; if (WX.rain[dI(d)] + WX.rain[dI(d - 1)] * 0.5 >= ENTE.nass) return 'Der Boden ist nass: Sie zertreten ihn.'; const n = b.cells.filter((c) => { const p = phaseOf(c, d); return p && entenSalat[p.k] && d - p.a < 35; }).length; return n ? 'Hier steht junger Salat oder Kohl: Den knabbern sie an.' : ''; };
+const entenWarum = (b, d) => { if (!bedKann(b, 'nfuehr')) return 'Hier gibt es keine Schnecken.'; if (d < 60 || d > 325 || WX.tmax[dI(d)] < 3) return 'Es ist zu kalt für Schnecken.'; if (WX.rain[dI(d)] + WX.rain[dI(d - 1)] * 0.5 >= ENTE.nass) return 'Der Boden ist nass: Sie zertreten ihn.'; const n = b.cells.filter((c) => { const p = phaseOf(c, d); return p && entenSalat[p.k] && d - p.a < 35; }).length; return n ? 'Hier steht junger Salat oder Kohl: Den knabbern sie an.' : ''; };
