@@ -13,7 +13,7 @@ const stufeSetz = (s) => {
   if (!isCozy()) setUiMode('cozy');
   st.hilf = s === 'hilf';
   if (st.watch !== (s === 'watch')) watchSet(s === 'watch');
-  if (st.hilf) toast('Mithilfe: ' + chrNow().name + ' gießt, düngt und pflegt von allein und schlägt vor, was man im Garten verbessern kann. Säen und ernten bleiben bei dir.', null, null, 0, true);
+  if (st.hilf) toast('Mithilfe: ' + figN() + ' gießt, düngt und pflegt von allein und schlägt vor, was man im Garten verbessern kann. Säen und ernten bleiben bei dir.', null, null, 0, true);
   updModeSeg(); save();
 };
 // ---------- Modus: Planung oder Cozy ----------

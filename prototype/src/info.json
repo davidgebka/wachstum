@@ -1,18 +1,31 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.66",
+ "version": "0.67",
  "datum": "2026-12-24",
  "neu": [
-  "New York durchgespielt und verbessert: Hochbeete haben jetzt Kanten aus Ziegeln und bunten Brettern, und die Laterne leuchtet am Abend.",
-  "„Hochbeet bauen“ steht direkt unter Bauen & Gestalten. Fehlt noch Material, räumst du von dort aus gleich eine Karre Schutt.",
-  "Wünsche der Nachbarn stehen unter den Aufgaben, auch wenn im Korb noch etwas fehlt. Wer nicht selbst gießen will, überlässt es in New York den Nachbarn.",
-  "Die Ziele in New York erzählen eine Geschichte: Das nächste Kapitel beginnt, wenn das alte fast geschafft ist.",
-  "Pfirsiche reifen in New York im Sommer und Maulbeeren im Juni. Vorher war es Ende Oktober.",
-  "In Ligurien sind die Steinkanten der Beete zu sehen, sie fehlten bisher.",
-  "Kleine Beete zeigt die Kamera nicht mehr übergroß, und für Beete, Ställe und Bauten schlägt das Spiel einen Platz mit etwas Abstand vor.",
-  "Regnet es am Tag des Blockfests, feiert der Block am ersten trockenen Tag danach."
+  "Auf dem Bürgersteig in New York trägt bei Regen und Kälte jeder etwas anderes: Mäntel, Stiefel und Mützen in vielen Farben, manche haben nur einen Schirm.",
+  "Zuschauen und Mithilfe schaffen bei „Schnell“ endlich genug: Die Figur erledigt mehrere Handgriffe am Tag. In New York ist der Schutt dadurch bis zum Sommer weg.",
+  "Beim Zuschauen ruckelt es nicht mehr so lange, wenn die Figur eine Reihe sät.",
+  "Den Regenmantel trägt die Figur nur noch bei Regen, bei Frost den Wintermantel.",
+  "Handy im Querformat: Beim Aufstellen verdeckt nichts mehr den Garten, und die Leiste passt ins Bild.",
+  "In der Mithilfe fragt das Spiel nicht mehr, wer gießen soll. Das macht die Figur ja schon.",
+  "In New York hängt der Nistkasten jetzt für Meisen, und Maulbeeren muss niemand mehr ausdünnen."
  ],
  "frueher": [
+  {
+   "version": "0.66",
+   "datum": "2026-12-24",
+   "neu": [
+    "New York durchgespielt und verbessert: Hochbeete haben jetzt Kanten aus Ziegeln und bunten Brettern, und die Laterne leuchtet am Abend.",
+    "„Hochbeet bauen“ steht direkt unter Bauen & Gestalten. Fehlt noch Material, räumst du von dort aus gleich eine Karre Schutt.",
+    "Wünsche der Nachbarn stehen unter den Aufgaben, auch wenn im Korb noch etwas fehlt. Wer nicht selbst gießen will, überlässt es in New York den Nachbarn.",
+    "Die Ziele in New York erzählen eine Geschichte: Das nächste Kapitel beginnt, wenn das alte fast geschafft ist.",
+    "Pfirsiche reifen in New York im Sommer und Maulbeeren im Juni. Vorher war es Ende Oktober.",
+    "In Ligurien sind die Steinkanten der Beete zu sehen, sie fehlten bisher.",
+    "Kleine Beete zeigt die Kamera nicht mehr übergroß, und für Beete, Ställe und Bauten schlägt das Spiel einen Platz mit etwas Abstand vor.",
+    "Regnet es am Tag des Blockfests, feiert der Block am ersten trockenen Tag danach."
+   ]
+  },
   {
    "version": "0.65",
    "datum": "2026-12-24",

@@ -26,7 +26,7 @@ const festTick = () => {
 const haubeTick = (t) => {
   const d = Math.floor(st.day), an = STR && !st.roots && !eveL && autoG.children.length && autoArt === 'limo' && WX.tmax[dI(d)] > 16 && WX.rain[dI(d)] < 0.6 && (d * 7) % 3 < 2;
   if (!an) { if (haubeP && haubeP.da) passantWeg(haubeP); return; } if (!haubeP) haubeP = { m: mkFlat(1, 1), tex: {} }; const p = haubeP;
-  if (!p.da || p.tag !== d) { passantWeg(p); p.da = true; p.tag = d; p.bas = passantChr(zufall(d * 31 + 7)); const w = wearOf(st.day); p.ch = dressFor(p.bas, w.w, w.wet); }
+  if (!p.da || p.tag !== d) { passantWeg(p); p.da = true; p.tag = d; p.bas = passantChr(zufall(d * 31 + 7)); p.ch = passantKleid(p); }
   const h = CHRH; p.m.userData.w = h * CW / CH; p.m.userData.h = h; p.m.userData.face = 1; showFlat(p.m, autoG.position.x + 1.42, -0.14 + 0.62 - 0.42, autoG.position.z + 0.42, passantTex(p, 'sit', Math.floor(t / 900) % 2, 'q'));
 };
 // ---- Pachtvertrag: Ist der Schutt weg und kennt der Block den Garten, verpachtet die Stadt das Grundstück ----

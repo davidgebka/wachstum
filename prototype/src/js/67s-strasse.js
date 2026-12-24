@@ -44,7 +44,13 @@ const autoTick = () => {
 
 // ---- Passanten ----
 const PASSANT = { max: 3, fest: 8, L: [], next: 0 };
-const passantTex = (p, pose, f, ang) => { const k = pose + f + ang; if (p.tex[k]) return p.tex[k]; const t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, p.ch, pose, f, false, false, { angle: ang }); }); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return (p.tex[k] = t); };
+const passantTex = (p, pose, f, ang) => { const k = pose + f + ang; if (p.tex[k]) return p.tex[k]; const t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, p.ch, pose, f, false, false, { angle: ang, hold: p.ch.hold }); if (p.ch.hold) drawTool(g, p.ch.hold, '', TOPF[p.ch.mantel]); }); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return (p.tex[k] = t); };
+// Bei Regen und Kälte zieht jeder etwas Eigenes an: Mantel und Stiefel in anderen Farben als die eigene Figur, bei Regen spannt etwa jeder Dritte nur einen Schirm auf
+const MANTEL = ['schieferblau', 'zinnober', 'meer', 'waldgruen', 'terrakotta', 'schiefer', 'ocker'], STIEFEL = ['tinte', 'holz', 'schieferblau', 'waldgruen', 'zinnober'];
+const passantKleid = (p) => {
+  const b = p.bas, w = wearOf(st.day), n = b.los != null ? b.los : (b.los = p.nb ? nbListe().indexOf(p.nb) * 8 + 1 : Math.floor(Math.random() * 105)), o = dressFor(b, w.w, w.wet); if (o === b) return o;
+  const x = Object.assign({}, o, { mantel: MANTEL[n % 7], stiefel: STIEFEL[n % 5], muetze: MANTEL[(n * 3 + 2) % 7] }); return w.w === 'regen' && n % 3 === 0 ? Object.assign(x, { wear: '', hat: b.hat, hold: 'schirm' }) : x;
+};
 const passantWeg = (p) => { p.da = false; if (p.b) p.b.visible = false; p.m.visible = false; Object.values(p.tex).forEach((t) => t.dispose()); p.tex = {}; };
 // Leute aus der Stadt, keine Gärtner: Schuhe statt Gummistiefel, selten ein Hut, bei Regen und Kälte wie die eigene Figur angezogen
 const passantChr = (r) => {
@@ -66,7 +72,7 @@ const animStrasse = (t, dt) => {
   const cd = camDir(st.az, st.el), rx = -cd.z; // Bildrichtung rechts in Weltkoordinaten (x-Anteil)
   PASSANT.L.forEach((p) => {
     if (!p.da) return; if (st.roots) { passantWeg(p); return; }
-    const tag = st.year * 400 + Math.floor(st.day); if (p.tag !== tag) { p.tag = tag; const w = wearOf(st.day); p.ch = dressFor(p.bas, w.w, w.wet); Object.values(p.tex).forEach((x) => x.dispose()); p.tex = {}; } // zieht sich um, wenn der Tag wechselt
+    const tag = st.year * 400 + Math.floor(st.day); if (p.tag !== tag) { p.tag = tag; p.ch = passantKleid(p); Object.values(p.tex).forEach((x) => x.dispose()); p.tex = {}; } // zieht sich um, wenn der Tag wechselt
     let pose = p.brett ? 'idle' : 'walk', f = Math.floor(p.walk / 0.17) % 4, ang = 's', flip = p.s * rx > 0 ? 1 : -1;
     if (p.st === 'geh') { p.x += p.s * p.v * dt; p.walk += p.v * dt; if (p.halt != null && (p.x - p.halt) * p.s > 0) { p.st = 'schau'; p.t0 = t; p.halt = null; if (p.nb || Math.random() < 0.4) passantRuf(p); } if (Math.abs(p.x) > GARD.lawn.w / 2 + 0.5) { passantWeg(p); return; } }
     else { pose = 'idle'; f = Math.floor(t / 520) % 2; ang = 'q'; if (t - p.t0 > (p.warte || 5200)) { p.st = 'geh'; p.warte = 0; } }

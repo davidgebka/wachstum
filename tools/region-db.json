@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.66",
-    "generatedAt": "2026-12-24T13:06:46.852Z",
+    "version": "0.67",
+    "generatedAt": "2026-12-24T14:27:13.083Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -13682,7 +13682,6 @@
           "k": "star",
           "n": "Star (starling)",
           "ro": [
-            "laus",
             "beere"
           ],
           "pl": "Stare",
@@ -13906,6 +13905,10 @@
         {
           "k": "indmeise",
           "n": "Indianermeise (tufted titmouse)",
+          "ro": [
+            "laus"
+          ],
+          "pl": "Meisen",
           "p": [
             0.38,
             0.38,
@@ -21009,7 +21012,9 @@
               0.38,
               0.38
             ],
-            "ro": [],
+            "ro": [
+              "laus"
+            ],
             "pt": 2,
             "fh": true,
             "wg": false,
@@ -23408,7 +23413,6 @@
               0.85
             ],
             "ro": [
-              "laus",
               "beere"
             ],
             "pt": 1,

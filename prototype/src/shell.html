@@ -142,6 +142,7 @@ body.cozy #czVogel{display:flex;align-items:center;gap:4px;position:absolute;rig
 .fly{position:absolute;width:15px;height:15px;border-radius:50%;pointer-events:none;z-index:3;box-shadow:inset -3px -3px 0 rgba(0,0,0,.16),1px 1px 0 var(--sh)}
 .czWhy{flex:none;width:32px;height:32px;border-radius:var(--e-rund);border:1.5px solid var(--frame);background:var(--panel);font-weight:800;font-size:var(--s-gross);color:var(--mute);padding:0}
 .czWhy[aria-expanded=true]{background:var(--wahl);color:var(--on-wahl);border-color:var(--ink)}
+@media (min-width:821px),(min-aspect-ratio:5/4){.czRund{margin-top:8px}}
 .czCard small.czNew{color:var(--mute);font-size:var(--s-klein);line-height:1.3}.czNew b{color:var(--mute)}
 .pkR{font-size:var(--s-klein);color:var(--ink);font-weight:600}.pkR svg,.pkB svg{vertical-align:-2px;margin-right:3px}.pkLeg{margin:0 0 6px}.pkLeg .stars{vertical-align:-3px}
 .czQ .zielWie.wort{color:var(--mute)}.gdOrt{margin:10px 0 0}
@@ -454,6 +455,7 @@ body.watch #czTools,body.watch #czKorb,body.watch #czVogel,body.watch #objMenu,b
  .czGo,.czBig,.czBack .btn,.btn,.czWhy{min-height:44px}
  aside:not([data-tab=zeit]) #secTime{display:none!important}aside[data-tab=zeit] #secPlant{display:none!important}aside[data-tab=zeit] #secTime{flex:1;overflow:auto}
  .czHead,body.cozy.imBeet .top #title,body.cozy.imBeet .top .sub,body.cozy.imBeet:not(.guiding) .czBack [data-act=garden]{display:none}
+ body.platzwahl :is(#coach,#schnell,#czTools){display:none!important}#placeBar{left:0;right:0;margin:0 auto;transform:none;width:max-content;gap:6px;padding-left:14px}#placeBar button{padding:0 12px}#placeBar #placeT{white-space:normal;line-height:1.25;max-height:2.5em}#placeT small,.czCard .czNew{display:none}
  #coach{max-width:340px}body:has(#coach:not([hidden])) :is(#czTools,#schnell,.blase){visibility:hidden}#dlg .in{max-height:calc(100vh - 40px)}aside>#away .in{max-height:52vh}aside>#away h2{font-size:var(--s-gross)}
  .top,body.cozy .top{right:218px}body.watch .top{right:calc(var(--pw) + 218px)}.grDat,.dP{display:none}.dZ{display:block}#cubeBox{display:none}
  /* Ansichten stehen hinter dem Auge; sichtbar bleibt nur, was eingeschaltet ist */

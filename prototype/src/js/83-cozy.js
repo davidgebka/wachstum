@@ -541,7 +541,7 @@ const taskSay = (tk) => {
   return tk.b >= 0 && BEDS[tk.b] && (REG.moodLine || {})[tk.icon] ? REG.bedSay.replace('{x}', beetDe(BEDS[tk.b].title) ? BEDS[tk.b].title : BEDS[tk.b].id) + ' ' + REG.moodLine[tk.icon] : '';
 };
 const bubbleTick = (t) => {
-  if (!isCozy() || tourI >= 0 || st.tut != null || dlg.open || !chr.visible) { bubble.hidden = true; return; }
+  if (!isCozy() || tourI >= 0 || introI >= 0 || st.tut != null || dlg.open || !chr.visible) { bubble.hidden = true; return; }
   const d = Math.floor(st.day);
   // Inhalt nur neu, wenn sich etwas geändert hat
   const key = d + '|' + simVer + '|' + planVer + '|' + st.lvl + '|' + st.sel + '|' + st.tsel + '|' + Object.keys(st.done).length + '|' + st.pick.length + '|' + czPick;

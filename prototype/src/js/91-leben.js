@@ -96,14 +96,14 @@ const watchTick = (t) => {
 };
 // Eigener Antrieb. Zuschauen (volle Autonomie): pflegt, erntet, mäht und sät leere Felder mit dem, was dort am besten passt. Umstellen und bauen: 91c-vorhaben.js. Gefällt und abgerissen wird nie von allein.
 const vonSelbst = (fn) => { selbst = true; try { return fn(); } finally { selbst = false; } };
+// Eine Reihe zu prüfen kostet Rechenzeit (für jede Kultur eine Proberechnung). Deshalb nur, was gerade Saatzeit hat, und nur eine Reihe am Tag. Passt dort nichts, fragt sie erst nach einer Woche wieder.
+const saatNein = {};
 const watchSaat = (d) => {
-  for (const c of cells) {
-    if (!czFree(c, d) || c.plan.some((p) => p.a > d)) continue;
-    const ev = evalCands(c, d, 'now').out, x = CANDS.filter((k) => ev[k] && !ev[k].late && !ev[k].rot && !ev[k].bad.length && ev[k].own > 0.5 && !SPC[k] && !isPerennial(k) && winIn(k, c.b)[0] <= d).sort((a, b) => pkScore(b, ev[b]) - pkScore(a, ev[a]))[0]; if (!x) continue;
-    if (!c.b.cells.filter((q) => q.j === c.j && czFree(q, d) && !q.plan.some((p) => p.a > d)).slice(0, 4).map((q) => CMD.plant(q.k, x, 'now')).some(Boolean)) continue;
-    if (st.lvl !== 'garden') goGarden(); vonSelbst(() => figDo(c, 'kneel', LINE.plant, FX.plant, 'plant')); return x;
-  }
-  return null;
+  const R = new Map(); for (const c of cells) if (Math.abs(tagNr(st.year, d) - (saatNein[c.b.id + '|' + c.j] ?? -99)) >= 7 && czFree(c, d) && !c.plan.some((p) => p.a > d) && !R.has(c.b.id + '|' + c.j)) R.set(c.b.id + '|' + c.j, c); const c = [...R.values()][0], ev = {}; if (!c) return null;
+  CANDS.forEach((k) => { if (k === '.' || SPC[k] || isPerennial(k)) return; const w = winIn(k, c.b); if (!w || w[0] > d || w[1] < d) return; const pl = newPlanFor(c, k, 'now', d); if (pl) ev[k] = evalPlan(c, pl, k); });
+  const x = Object.keys(ev).filter((k) => !ev[k].late && !ev[k].rot && !ev[k].bad.length && ev[k].own > 0.5).sort((a, b) => pkScore(b, ev[b]) - pkScore(a, ev[a]))[0]; const nein = () => { saatNein[c.b.id + '|' + c.j] = tagNr(st.year, d); return null; }; if (!x) return nein();
+  if (!c.b.cells.filter((q) => q.j === c.j && czFree(q, d) && !q.plan.some((p) => p.a > d)).slice(0, 4).map((q) => CMD.plant(q.k, x, 'now')).some(Boolean)) return nein();
+  if (st.lvl !== 'garden') goGarden(); vonSelbst(() => figDo(c, 'kneel', LINE.plant, FX.plant, 'plant')); return x;
 };
 // Mithilfe (Instandhaltung): sie gießt, düngt und pflegt, sobald man ein paar Sekunden nichts tut. Säen, ernten und schneiden bleiben bei dir. Zum Bauen und Umstellen macht sie Vorschläge (91c-vorhaben.js).
 const HILFT = /^(schutt|hydrant|nrunde|nhusch|nraum|nmilben|nfutter|nschwarm|nfuehr|nweide|nschur|nrinde|nlock|nkaese|nlaub|nkokon|weed|water|comp|leaf|slug|fleece|tie|spray|turn|braun|kwasser|poop|cover|rute|jauche|hauf|hzu|empty|mend|feed|hummel|naehr|thw|thl|T:(waterT|fleeceT|band|fall|rake|mumien|leim))(:|$)/;
@@ -115,6 +115,17 @@ const hilfTick = (t) => {
   hilfT = t + 4000; const d = today(); if (d !== hTag) { hTag = d; hTried.clear(); }
   const tk = czTasksAll(d).find((x) => HILFT.test(x.act || '') && !hTried.has(x.key)); if (!tk) { if (vorhTick(d)) renderPanel(); return; }
   hTried.add(tk.key); vonSelbst(() => czRun(tk)); renderPanel();
+};
+// Bei „Schnell“ vergeht ein Tag in einer Sekunde, viel zu kurz für jeden einzelnen Gang. Dann erledigt sie die Handgriffe des Tages gebündelt
+// (höchstens RAFFMAX) und zeigt nur den letzten. Sonst verwildert der Garten umso mehr, je schneller man zuschaut.
+const RAFFMAX = 4;
+const raffTag = (d) => {
+  if (!isCozy() || !(st.watch || st.hilf) || st.speed < 1 || czSkip || dlg.open || st.tut != null || figRec) return;
+  const T = st.watch ? wTried : hTried; T.clear(); if (st.watch) watchD = d; else { hTag = d; if (czPick || toolArm || objAt || performance.now() < tippT + 6000) return; }
+  const frei = (x) => !T.has(x.key) && (st.watch ? x.act !== 'follow' : HILFT.test(x.act || '')); let an = figRec = [];
+  try { for (let n = 0; n < RAFFMAX; n++) { const tk = czTasksAll(d).find(frei); if (!tk) break; T.add(tk.key); vonSelbst(() => czRun(tk)); }
+    if (st.watch) { T.add('saat'); watchSaat(d); } vorhTick(d); } finally { an = figRec; figRec = null; }
+  if (an.length && !FIG.path.length && !FIG.act && !FIG.queue) vonSelbst(() => figDo(...an[an.length - 1])); renderPanel();
 };
 const navBtns = () => {
   const f = $('#czFollow'), s = $('#czSnd'), ev = $('#czEve'); if (!f) return;
@@ -128,7 +139,7 @@ if ($('#czEve')) $('#czEve').onclick = () => { if (typeof eveSet === 'function')
 const watchSet = (on) => {
   st.watch = on; if (on) { st.follow = true; st.hilf = false; if (karteEl.open && karteEl.querySelector('[data-w]')) { karteZu(); st.wAsk = 0; } /* wer gießt, fragt das Spiel erst wieder, wenn man selbst gärtnert */ } folgeP = false; folgeBild(); navBtns(); updModeSeg(); vorhZeig(); save();
   if (st.watch && GARD.vorh && GARD.vorh.frage) { const V = GARD.vorh; V.now = V.now || V.frage; V.frage = null; vorhZeig(); }
-  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + chrNow().name + ' kümmert sich allein um den Garten.'); }
+  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + figN() + ' kümmert sich allein um den Garten.'); }
 };
 $('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
 $('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };

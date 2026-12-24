@@ -72,3 +72,8 @@ Spieltest, zweite Runde (24.12., v0.66)
 Gespielt: am Rechner von Mai 1973 bis Dezember 1974 in „Gärtnern“ und zwischendurch „Zuschauen“, am Handy der leere Anfang ab März; dazu Querformat und Tablet nur der Einstieg.
 Geprüft mit Klicks: Ernte, Rundgang, Geschenk und Dank, Schutt, Hochbeet, Wandbild, Tauben, Nachbargrundstück mit Neuladen im Bau, Casita, Autobeet, Hydrant (Fässer und Abkühlen), Jahreswechsel, Wechsel nach Ligurien und zurück, Abend mit Lichterkette, Blockfest mit Gästen, Hennen, Bienen, rundes Beet, Pachtvertrag (zwei der vier Nachbarn dafür von Hand gesetzt), Feige im Winter (Baum von Hand gesetzt).
 Behoben: siehe Neuerungen v0.66. Nicht gespielt: „Mithilfe“ über längere Zeit, Musik (nur mit Ohren zu beurteilen).
+
+Spieltest, dritte Runde (24.12., v0.67)
+Gespielt: am Handy „Mithilfe“ von März bis Dezember 1973, am Rechner „Zuschauen“ von Mai bis September, Querformat und Tablet mit Einstieg, Beet setzen, Hochbeet und Saat.
+Behoben: siehe Neuerungen v0.67. Der Star gilt in Nordamerika als eingeschleppte Plage und ist kein Nützling mehr, der Nistkasten ist für Indianermeisen.
+Nicht gespielt: das zweite Jahr am Handy, Musik (nur mit Ohren zu beurteilen).

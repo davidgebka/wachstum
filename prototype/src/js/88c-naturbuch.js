@@ -101,7 +101,7 @@ const naturBuch = (tab, x) => {
     el.querySelectorAll('.nbPane [data-act]').forEach((b) => { b.onclick = () => ACT[b.dataset.act](b); });
     if (t === 'karte') requestAnimationFrame(() => weltMitte(el, REGK));
     auf('data-nbw', (k) => weltDialog(k)); el.querySelectorAll('.nbWelt [data-wk]').forEach((b) => { b.onclick = () => weltDialog(b.dataset.wk); });
-    auf('data-nbf', (id) => { if (figWechsel(+id)) { toast(chrNow().name + ' gärtnert jetzt weiter.'); naturBuch('freunde'); } });
+    auf('data-nbf', (id) => { if (figWechsel(+id)) { toast(figN() + ' gärtnert jetzt weiter.'); naturBuch('freunde'); } });
     auf('data-nbx', (id) => { const zu = figWeg(+id); if (zu) { toast('Aus dem Freundschaftsbuch entfernt', () => { zu(); if (dlg.open) naturBuch('freunde'); }); naturBuch('freunde'); } });
     auf('data-nbneu', () => { if (figNeu()) chrEdit(false); });
     el.querySelectorAll('canvas[data-k]').forEach((cv) => drawVb(cv, cv.dataset.k, cv.dataset.s === '1'));

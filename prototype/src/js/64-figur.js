@@ -347,6 +347,8 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
 // Texturen je Pose und Bild, neu bei geändertem Aussehen
 let chrTex = {}, chrKey = '';
 const chrBase = () => Object.assign({}, CHR0, (typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def) || {});
+// Name in Sätzen: Wer noch keinen Namen gewählt hat, heißt „die Figur“ (am Satzanfang groß)
+const figN = (mitten) => { const n = chrNow().name; return /^Gärtner(in)?$/.test(n) ? (mitten ? 'die' : 'Die') + ' Figur' : n; };
 const chrNow = () => {
   const base = chrBase();
   if (!st.chr) return base;
@@ -388,7 +390,7 @@ const chr = new THREE.Mesh(chrGeo, chrM); chr.visible = false; scene.add(chr); i
 // Reine Darstellung: die Arbeit ist über CMD schon erledigt, der Gang zum Schuppen ändert nichts an der Rechnung.
 const BIGT = { schutt: 'spaten', pond: 'spaten', cover: 'rechen', comp: 'spaten', turn: 'gabel', clear: 'gabel', pile: 'rechen', fleece: 'vlies', roof: 'vlies', nest: 'kasten', water: 'kanne', Tcut: 'leiter', Tpick: 'leiter', Tthin: 'leiter', Tmumien: 'leiter', Tmonilia: 'leiter', Trake: 'rechen', TfleeceT: 'vlies', TwaterT: 'kanne', Thotel: 'kasten', Tnest: 'kasten' };
 const toolSpot = (k) => (GIBT.speicher && (k === 'kanne' || k === 'schlauch') ? tankVor() : shedVorn());
-const drawTool = (g, k, m) => {
+const drawTool = (g, k, m, farbe) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
   const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
   const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
@@ -413,7 +415,7 @@ const drawTool = (g, k, m) => {
     const x = lean ? cx + 40 : cx - 16, y = lean ? 198 : 126;
     rr(x, y, 32, 32, 4, TOOLC.kasten); g.fillStyle = TOOLC.kastenDach; g.beginPath(); g.moveTo(x - 4, y + 2); g.lineTo(x + 16, y - 12); g.lineTo(x + 36, y + 2); g.closePath(); g.fill(); g.fillStyle = FIGC.kisteLoch; g.beginPath(); g.arc(x + 16, y + 14, 5, 0, 7); g.fill();
   } else if (k === 'schirm') { // offen über dem Kopf, beim Arbeiten zugeklappt angelehnt
-    const red = TOOLC.schirm;
+    const red = farbe || TOOLC.schirm;
     const redL = TOOLC.schirmHell;
     const cream = FIGC.deckeCreme;
     if (lean) { line(cx + 62, 108, cx + 58, 228, 3, FIGC.stock); g.fillStyle = red; g.beginPath(); g.moveTo(cx + 61, 116); g.quadraticCurveTo(cx + 72, 160, cx + 60, 206); g.quadraticCurveTo(cx + 52, 160, cx + 61, 116); g.fill(); g.strokeStyle = FIGC.stock; g.lineWidth = 3; g.beginPath(); g.arc(cx + 66, 108, 5, Math.PI, Math.PI * 2.1); g.stroke(); }
@@ -641,11 +643,11 @@ const figTick = (t, dt) => {
   if (act && WORKF[act]) f = REDUCE ? 0 : Math.floor((t - FIG.act.t0) / WORKF[act]) % 4;
   if (act === 'climb' && FIG.climb) [pose, f, lift] = climbAt(t - FIG.act.t0, FIG.climb), back = true;
   const blink = (pose === 'idle' || pose === 'sit') && !FIG.back && !REDUCE && t % 3900 < 140;
-  const hold = FIG.carry === 'schirm' ? 'schirm' : FIG.carry === 'maeher' && (moving || FIG.mow) && !kraut() ? 'push' : '';
+  const hold = FIG.carry === 'schirm' ? (rainWear() === 'schirm' ? 'schirm' : '') : FIG.carry === 'maeher' && (moving || FIG.mow) && !kraut() ? 'push' : '';
   const tool = pose === 'dig' ? FIG.carry : pose === 'water' && FIG.carry === 'schlauch' ? 'hose' : pose === 'reach' && FIG.climb && FIG.climb.pick ? 'pick' : '';
   const puppe = PUPPE.an && !PUPPE.fehler; // Vektorpuppe statt Sprite (nur Stil mit puppeAn)
   const angLive = NATIV_PUP_AN ? (back ? (moving && Math.abs(Math.sin(FIG.dir)) < 0.85 ? 'qb' : 'b') : (moving && Math.abs(Math.sin(FIG.dir)) < 0.62 ? 's' : 'q')) : '';
-  const tx = puppe ? null : texChr(pose, f, back, blink, { jacket: FIG.jacket, hold, tool, rast: pose === 'sit' ? RAST.kit : '', boden: pose === 'sit' && !FIG.seat, angle: angLive || undefined }); if (tx && chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
+  const tx = puppe ? null : texChr(pose, f, back, blink, { jacket: FIG.jacket && rainWear() !== '', hold, tool, rast: pose === 'sit' ? RAST.kit : '', boden: pose === 'sit' && !FIG.seat, angle: angLive || undefined }); if (tx && chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
   const sc = CHRH * (st.lvl === 'garden' ? 1 : 1);
   const breathe = pose === 'idle' && !REDUCE ? 1 + 0.012 * Math.sin(t / 650) : 1;
   chr.scale.set(FIG.face * sc * CW / CH, breathe * sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);

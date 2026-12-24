@@ -153,7 +153,7 @@ const vorhFertig = () => {
   const V = vorhV(), v = V.now, D = VORH[v.k]; V.now = null; vorhPause(VORHRUHE); buildGrid();
   if (!D.ok(v)) { vorhPause(3); vorhZeig(); save(); return false; } // inzwischen steht dort etwas anderes
   const e = Object.assign({ k: v.k, x: v.x, z: v.z, id: v.id, y: st.year, d: today() }, D.tu(v) || {}); if (e.id == null) delete e.id; if (st.watch) e.u = 1;
-  const W = vorhV(); W.log.push(e); W.log = W.log.slice(-VORHLOG); jourBau(chrNow().name + ': ' + vorhN(e) + '. ' + (v.g || ''), e);
+  const W = vorhV(); W.log.push(e); W.log = W.log.slice(-VORHLOG); jourBau(figN() + ': ' + vorhN(e) + '. ' + (v.g || ''), e);
   vorhZeig(); save(); return true;
 };
 CMD.vorhHalt = () => { const V = vorhV(); if (!V.now) return; V.nein[V.now.k] = st.year; V.now = null; vorhPause(VORHRUHE); vorhZeig(); save(); };
@@ -169,7 +169,7 @@ const vorhTick = (d) => {
   if (vorhFertig()) vorhHin(v, 'build_done'); return true;
 };
 // Mithilfe: vorschlagen statt anfangen. Der Platz ist schon abgesteckt, damit man sieht, worum es geht
-const vorhFrag = (v) => { vorhV().frage = v; vorhZeig(); save(); renderPanel(); vorhHin(v, 'vorh_frage'); toast(chrNow().name + ' schlägt vor: ' + vorhN(v) + '.', () => { if (st.lvl !== 'garden') goGarden(); sheetOpen(); const b = document.querySelector('.sideTabs [data-st=heute]'); if (b) b.click(); }, 'Ansehen', 8000); };
+const vorhFrag = (v) => { vorhV().frage = v; vorhZeig(); save(); renderPanel(); vorhHin(v, 'vorh_frage'); toast(figN() + ' schlägt vor: ' + vorhN(v) + '.', () => { if (st.lvl !== 'garden') goGarden(); sheetOpen(); const b = document.querySelector('.sideTabs [data-st=heute]'); if (b) b.click(); }, 'Ansehen', 8000); };
 CMD.vorhAntwort = (a) => { // 'ja' | 'spaeter' | 'nein'
   const V = vorhV(), v = V.frage; if (!v) return false; V.frage = null; packGarden(); buildGrid();
   if (a === 'ja') { if (!VORH[v.k].ok(v)) { vorhPause(3); vorhZeig(); save(); return false; } v.y = st.year; v.d = today(); vorhTag = tagNr(st.year, today()); vorhStart(v); if (isCozy()) vorhHin(v, 'vorh'); return true; }
@@ -206,9 +206,9 @@ const vorhSchild = () => {
   const h = !D ? '' : '<p><b>' + esc(v ? vorhN(v) : vorhF(e)) + '</b>' + (v ? '<small>' + esc(v.g || '') + '</small>' : '') + '</p>' + (!v && D.fest ? '' : '<button data-act="' + (v ? 'vorhHalt">Anhalten' : 'vorhWeg">Zurück') + '</button>');
   if (h === vorhBild) return; vorhBild = h; vorhEl.hidden = !h; vorhEl.innerHTML = h; const b = vorhEl.querySelector('button'); if (b) b.onclick = () => ACT[b.dataset.act]();
 };
-ACT.vorhHalt = () => { CMD.vorhHalt(); toast('Angehalten. Dieses Jahr fängt ' + chrNow().name + ' damit nicht mehr an.'); renderPanel(); };
+ACT.vorhHalt = () => { CMD.vorhHalt(); toast('Angehalten. Dieses Jahr fängt ' + figN(1) + ' damit nicht mehr an.'); renderPanel(); };
 ACT.vorhJa = () => { if (!CMD.vorhAntwort('ja')) toast('Das geht gerade nicht mehr: Am Platz steht inzwischen etwas anderes.'); renderPanel(); };
-ACT.vorhSpaeter = () => { CMD.vorhAntwort('spaeter'); toast('Gut, ' + chrNow().name + ' fragt später noch einmal.'); renderPanel(); };
+ACT.vorhSpaeter = () => { CMD.vorhAntwort('spaeter'); toast('Gut, ' + figN(1) + ' fragt später noch einmal.'); renderPanel(); };
 ACT.vorhNein = () => { CMD.vorhAntwort('nein'); toast('Gut, dieses Jahr nicht.'); renderPanel(); };
 ACT.vorhWeg = () => { const L = vorhV().log; if (L.length && vorhZurueck(L[L.length - 1])) toast('Zurückgenommen.'); vorhSchild(); renderPanel(); };
 vorhZeig();

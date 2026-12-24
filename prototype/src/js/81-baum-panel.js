@@ -233,7 +233,7 @@ const treeMood = (t, d) => {
   if (q <= r.bloom + 10 && WX.tmin[dd] < -1.5) return { k: 'cold', why: 'Nachtfrost ' + Math.round(WX.tmin[dd]).toString().replace('-', '−') + ' °C in der Blüte' };
   if (q >= r.bloom - 3 && q <= r.bloom + 7) return { k: 'bloom', why: 'blüht' + (r.fly != null ? '' : ', die Bienen fliegen bei Sonne') };
   if (r.ws[q] < 0.5 && lf > 0.3) return { k: 'dry', why: 'der Wurzelraum ist zu ' + pct(1 - r.ws[q]) + ' ausgetrocknet' };
-  if (r.thinned == null && q >= r.bloom + 38 && q <= r.bloom + 62 && r.grp.some((g) => g.F > 0.95)) return { k: 'heavy', why: 'hängt voller Früchte; ausdünnen macht sie größer' };
+  if (!OBST[t.art].wild && r.thinned == null && q >= r.bloom + 38 && q <= r.bloom + 62 && r.grp.some((g) => g.F > 0.95)) return { k: 'heavy', why: 'hängt voller Früchte; ausdünnen macht sie größer' };
   if (r.scab[q] > 0.15 && OBST[t.art].scab) return { k: 'sick', why: OBST[t.art].scab + ' auf ' + pct(r.scab[q]) + ' der Blätter' };
   if (r.grp.some((g) => g.kg > 0.2 && q >= g.hw[0] && q <= g.hw[1])) return { k: 'ripe', why: 'Früchte sind reif' };
   if (r.lightIn < 0.55 || pruneSuggest(t, d).some(([k]) => k === 'comp' || k === 'inw')) return { k: 'dense', why: 'die Krone ist dicht, nur ' + pct(r.lightIn) + ' Licht innen' };

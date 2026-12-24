@@ -12,7 +12,7 @@ CMD.hose = (v) => { if (v === 'tonne' && hahnOn()) GARD.hose = 'tonne'; else del
 const buildName = (B) => (B.k === 'deko' ? dekoBauName(B) : B.k === 'wand' ? 'Wandbild' : B.k === 'hoch' ? hochBauName(B) : B.k === 'robo' ? ROBO[B.robo.k].n : B.k === 'arm' ? armBauName(B) : B.k === 'form' ? formBauName(B) : B.k === 'huelle' ? hBauName(B) : B.k === 'stall' ? NUTZ[B.nutz.k].bau || 'Stall für ' + NUTZ[B.nutz.k].n : B.k === 'land' ? landDef().n : B.k === 'kit' ? 'Umbau ' + SHN().am : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
 const buildFinish = () => {
   const B = GARD.build; if (!B) return; const was = buildName(B); delete GARD.build;
-  if (B.k !== 'up' || B.on) jourBau(chrNow().name + ' hat gebaut: ' + was + '.', B.k === 'deko' ? dekoBauOrt(B) : B.k === 'wand' ? wandOrt() : B.k === 'hoch' ? hochBauOrt(B) : B.k === 'robo' ? B.robo : B.k === 'arm' ? armBauOrt(B) : B.k === 'form' ? formBauOrt(B) : B.k === 'huelle' ? hBauOrt(B) : B.k === 'stall' ? B.nutz : B.k === 'land' ? { x: LAWN.x, z: LAWN.z, w: LAWN.w * 0.8 } : GARD.shed);
+  if (B.k !== 'up' || B.on) jourBau(figN() + ' hat gebaut: ' + was + '.', B.k === 'deko' ? dekoBauOrt(B) : B.k === 'wand' ? wandOrt() : B.k === 'hoch' ? hochBauOrt(B) : B.k === 'robo' ? B.robo : B.k === 'arm' ? armBauOrt(B) : B.k === 'form' ? formBauOrt(B) : B.k === 'huelle' ? hBauOrt(B) : B.k === 'stall' ? B.nutz : B.k === 'land' ? { x: LAWN.x, z: LAWN.z, w: LAWN.w * 0.8 } : GARD.shed);
   if (B.k === 'deko') { buildKey = ''; dekoFertig(B); return; }
   if (B.k === 'wand') { buildKey = ''; wandFertig(B); return; }
   if (B.k === 'hoch') { buildKey = ''; hochFertig(B); return; }

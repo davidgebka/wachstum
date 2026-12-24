@@ -68,9 +68,9 @@ const NATIV_PUP = (() => {
     const w = ch.wear || '';
     // Regenkleidung der Region (REG.chr.regen): Farbe aus dem Farbtopf und Schnitt
     const rg = (typeof REG !== 'undefined' && REG && REG.chr && REG.chr.regen) || {}, rgCol = (n, fb) => (n && STYLE.topf && STYLE.topf[n] ? palSnap(STYLE.topf[n]) : fb);
-    if (w === 'regen' || (ex && ex.jacket)) { top = 'regen'; topCol = rgCol(rg.farbe, P.yellow); }
-    else if (w === 'kalt' || w === 'schnee') { top = 'winter'; topCol = P.green; }
-    if (ch.feet === 'gummi') { boots = 'gummi'; bootCol = rgCol(rg.stiefel, P.yellow); }
+    if (w === 'regen' || (ex && ex.jacket && !w)) /* die geholte Jacke nur, wenn das Wetter nicht schon etwas vorgibt */ { top = 'regen'; topCol = rgCol(ch.mantel || rg.farbe, P.yellow); }
+    else if (w === 'kalt' || w === 'schnee') { top = 'winter'; topCol = rgCol(ch.mantel, P.green); }
+    if (ch.feet === 'gummi') { boots = 'gummi'; bootCol = rgCol(ch.stiefel || rg.stiefel, P.yellow); }
     else if (ch.feet === 'sandale') { boots = 'sandale'; }
     if (w === 'regen') hat = 'kapuze';
 
@@ -92,7 +92,7 @@ const NATIV_PUP = (() => {
     const bob = pose === 'walk' ? (f % 2 ? -2.2 : 0.8) : (pose === 'idle' && f % 2 ? -1.0 : 0);
     const kneel = pose === 'kneel' ? 24 : (pose === 'sit' ? (ex && ex.boden ? 58 : 22) : 0);
     const scrape = pose === 'scrape' ? [0, 1, 0.3, -0.8][f % 4] : 0; // ein Fuß scharrt vor und zurück
-    return { P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, badeCol, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
+    return { muetzC: rgCol(ch.muetze, ''), P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, badeCol, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
   };
 
   const drawBezList = (g, list, roleMap, opts) => {
@@ -204,7 +204,7 @@ const NATIV_PUP = (() => {
         g.fillStyle = dk(col, 0.28); g.beginPath(); g.ellipse(vx, y0, isSide ? 15 : 22, 4.5, isSide ? 0.08 : 0.04, 0, Math.PI * 2); g.fill();
       }
     } else if (hat === 'muetze' || hat === 'woll') {
-      const col = hat === 'woll' ? FT.schieferblau : P.terracotta, y0 = hy - 12.5, r = isSide ? 23.5 : 25;
+      const col = c.muetzC || (hat === 'woll' ? FT.schieferblau : P.terracotta), y0 = hy - 12.5, r = isSide ? 23.5 : 25;
       g.fillStyle = col; g.beginPath(); g.arc(cx + sx, y0, r, Math.PI, 0); g.closePath(); g.fill();
       g.fillStyle = P.cream; g.beginPath(); g.arc(cx + sx + (isSide ? -3 : 0), y0 - r - 2.5, 6.8, 0, Math.PI * 2); g.fill();
       g.fillStyle = dk(col, 0.14); rrect(g, cx - r - 1.5 + sx, y0 - 5, (r + 1.5) * 2, 10.5, 4.5); g.fill();
@@ -1241,6 +1241,7 @@ const NATIV_PUP = (() => {
   };
 
   return {
+    kleid: resolveCfg,
     draw(g, ch, pose, f, back, blink, ex) {
       const c = resolveCfg(ch || {}, pose || 'idle', f || 0, !!back, !!blink, ex || {});
       g.save();

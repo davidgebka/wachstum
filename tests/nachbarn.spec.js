@@ -39,3 +39,22 @@ test('New York: Obst reift im Sommer, Kapitel folgen aufeinander, offene Wünsch
   expect(r.reif[1]).toBeGreaterThan(155); expect(r.reif[1]).toBeLessThan(185); // Juni
   expect(r.fest).toBe(2); expect(r.kap).toBe([...r.kap.split(',').keys()].join()); expect(r.karte).toContain('Doña Rosa hätte gern 1 kg Tomate'); expect(r.regner).not.toContain('Regner');
 });
+test('New York, dritte Runde: Maulbeeren dünnt niemand aus, der Nistkasten ist für Meisen, der Regenmantel nur bei Regen', async () => {
+  const r = await rechner({ region: 'nyc' }).evaluate(() => { const E = window.__E, o = {}; const t = E('GARD.trees[0].id');
+    o.duenn = E(`[...Array(200)].map((_, i) => treeCan('thin', '${t}', {}, 100 + i)).every((g) => g !== '')`); o.nest = E("rolePl('laus')");
+    o.name = E("(() => { const a = st.chr; st.chr = Object.assign({}, a, { name: 'Gärtnerin' }); const x = figN() + ' ' + figN(1); st.chr = Object.assign({}, a, { name: 'Luz' }); const y = figN(); st.chr = a; return x + ' ' + y; })()");
+    o.jacke = E("['regen', 'heiss', 'kalt', ''].map((wear) => NATIV_PUP.kleid({ wear }, 'idle', 0, false, false, { jacket: true }).top)"); return o; });
+  expect(r.duenn).toBe(true); expect(r.nest).toBe('Meisen'); expect(r.name).toBe('Die Figur die Figur Luz');
+  expect(r.jacke.map((x) => x === 'regen')).toEqual([true, false, false, true]);
+});
+test('Passanten tragen bei Regen nicht alle dasselbe, manche haben einen Schirm', async () => {
+  const r = await rechner({ region: 'nyc' }).evaluate(() => { const E = window.__E; E("st.day = [...Array(330)].map((_, i) => i + 20).find((d) => wearOf(d).w === 'regen') + 0.5"); return E("[...Array(35)].map((_, los) => passantKleid({ bas: Object.assign(sanChr(CHR0), { los }) })).map((c) => [c.hold || '', c.wear, c.mantel, c.stiefel])"); });
+  const schirm = r.filter((c) => c[0] === 'schirm'), mantel = r.filter((c) => c[1] === 'regen');
+  expect(schirm.length).toBe(12); expect(mantel.length).toBe(23); expect(new Set(mantel.map((c) => c[2])).size).toBe(7); expect(new Set(r.map((c) => c[3])).size).toBe(5);
+});
+test('Zuschauen bei „Schnell“: Handgriffe des Tages gebündelt, sonst bleibt der Schutt liegen', async () => {
+  const r = await rechner({ region: 'nyc' }).evaluate(() => { const E = window.__E, o = {}; E("st.mode = 'cozy', dlg.open = false, st.watch = true, st.tut = null, st.day = 121");
+    const lauf = (sp) => { E('st.speed = ' + sp); const a = E('schuttRest()'); for (let d = 121; d < 127; d++) { E('st.day = ' + d); E('raffTag(' + d + ')'); } return a - E('schuttRest()'); };
+    o.langsam = lauf(0.05); o.schnell = lauf(1); return o; });
+  expect(r.langsam).toBe(0); expect(r.schnell).toBeGreaterThan(2);
+});

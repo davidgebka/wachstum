@@ -11,7 +11,7 @@ const bedPlaceStart = (id, hoch) => { // hoch: danach gleich die Bauanleitung zu
     spotAt: (x, z) => A().frei(Math.round(x * 20) / 20, Math.round(z * 20) / 20), rect: (p) => A().rect(p),
     wert: s ? (p) => (Math.hypot(p.x - s.x, p.z - s.z) < 0.6 ? 100 : 0) + Math.hypot(p.x - s.x, p.z - s.z) : null,
     draw: (G, p) => { if (!p) return; const y = terraceY(p.x, p.z), w = nx * CELL, d = nz * CELL, h = Math.max(0.1, n ? n.hh : 0.1), k = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), n && !n.form ? n.box.material : BEDS[0].top.material); k.position.set(p.x, y + h / 2, p.z); G.add(k); },
-    text: (p) => (p ? nm + (s ? ' hierher umsetzen?' : ', ' + m1t(nx * CELL) + ' × ' + m1t(nz * CELL) + ' m. Die Größe änderst du danach.') : nm + ': freien Platz antippen'),
+    text: (p) => (p ? nm + (s ? ' hierher umsetzen?' : ', ' + m1t(nx * CELL) + '\u00a0×\u00a0' + m1t(nz * CELL) + '\u00a0m. Die Größe änderst du danach.') : nm + ': freien Platz antippen'),
     go: s ? 'Hierher umsetzen' : 'Hier anlegen', no: 'Dort passt das Beet nicht hin: Es braucht Abstand zu Beeten, Bäumen und Wegen.',
     done: (p) => {
       if (s) { CMD.bedMove(id, p.x, p.z); undoToast(nm + ' umgesetzt'); } else { const neu = CMD.bedNew(p.x, p.z, nx, nz); if (!neu) return; st.gsel = neu; undoToast('Neues Beet angelegt' + (REG.altboden ? '. Es liegt im alten Boden: für Tomaten und Bohnen gut, für Salat und Wurzeln erst als Hochbeet' : '')); }
