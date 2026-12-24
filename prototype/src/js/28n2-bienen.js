@@ -25,7 +25,7 @@ NUTZ.biene = {
       if (d < an) continue; if (A.raum.includes(d)) raum = true;
       const flug = flyDay(d), saison = Math.max(0, Math.min(1, (taglicht(d) - 9.5) / 5)), ziel = (6 + 32 * saison) * D.kraft * (1 - 0.5 * Math.max(0, m - 0.35)) * (res < 0.5 ? 0.55 : 1); // Milben und Hunger schwächen
       v += (ziel - v) * (ziel > v ? 0.024 : 0.03); if (d === schwarm) v *= 0.55;
-      const land = D.tracht.reduce((s, [a, b, w]) => (d >= a && d <= b ? Math.max(s, w * Math.min(1, (d - a + 1) / 6, (b - d + 1) / 6)) : s), 0.04), g = bieneGarten(d);
+      const land = D.tracht.reduce((s, [a, b, w]) => (d >= a && d <= b ? Math.max(s, w * Math.min(1, (d - a + 1) / 6, (b - d + 1) / 6)) : s), 0.04), g = bieneGarten(d) * rasenBluete(d);
       tr[d] = Math.min(1.3, land + 0.35 * g); const ein = v / 38 * tr[d] * flug * 0.85 * D.fleiss, weg = (0.028 + v * 0.0035) * Math.min(1, D.kraft);
       let plus = ein - weg; if (plus > 0) { const inR = Math.min(plus, Math.max(0, 13 * D.kraft - res)); res += inR * (raum ? 0.5 : 1); plus -= inR * (raum ? 0.5 : 1); h = Math.min(raum ? BIENE.platz * 1.6 : BIENE.ohne, h + plus); } else { const aus = Math.min(res, -plus); res -= aus; h = Math.max(0, h + plus + aus); }
       if (A.futter.includes(d)) res = Math.min(BIENE.winter + 2, res + 5);

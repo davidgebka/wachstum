@@ -38,7 +38,7 @@ const OFFEN = wert('Object.keys(TANKART).filter((k) => TANKART[k].offen)'); // R
 const KALENDER = keys('SEASDEF'), ORTE = wert('Object.entries(LOCS).map(([k, l]) => ({ k, reg: l.reg, lat: l.lat, lon: l.lon, tz: l.tz }))');
 const ZIELBRAUCHT = wert('ZIELBRAUCHT'); // Ziel → was es dafür geben muss (88-sammeln.js)
 const TIERE = keys('PETSP'); // Haustierarten mit Zeichnung (PETSP, 16-haustiere.js)
-const ZEIT = wert('ZEIT'), ZEITKAT = [['kult:', 'CROP'], ['obst:', 'OBST'], ['wald:', 'WALD'], ['tank:', 'TANKART'], ['komp:', 'KOMPART'], ['rank:', 'RANKART'], ['stil:', 'SHEDSTIL'], ['huelle:', 'HUELLE'], ['form:', 'FORM'], ['up:', 'UPS'], ['deko:', 'DEKO_KAT'], ['pet:', 'PETSP'], ['nutz:', 'NUTZ']].map(([p, t]) => [p, keys(t)]); // was es wann wo gab (12a-zeit.js)
+const ZEIT = wert('ZEIT'), ZEITKAT = [['kult:', 'CROP'], ['obst:', 'OBST'], ['wald:', 'WALD'], ['tank:', 'TANKART'], ['komp:', 'KOMPART'], ['rank:', 'RANKART'], ['stil:', 'SHEDSTIL'], ['huelle:', 'HUELLE'], ['form:', 'FORM'], ['up:', 'UPS'], ['deko:', 'DEKO_KAT'], ['pet:', 'PETSP'], ['nutz:', 'NUTZ'], ['robo:', 'ROBO']].map(([p, t]) => [p, keys(t)]); // was es wann wo gab (12a-zeit.js)
 const NAMEN = eindeutig(liste(P.text, 3));
 const GESTEN = ['look', 'scrape', 'stretch', 'phone', 'buch', 'notiz', 'werkzeug', 'ferne']; // Leerlauf-Gesten mit Zeichnung (00n2-puppe-zeichnen.js)
 // Farbtopf (00-farbtopf.js): Pakete nennen Farben beim Namen
@@ -84,6 +84,7 @@ const SCHEMA = {
   tanks: { g: 'Schalter', pf: 'live', f: eindeutig(liste(eins(...keys('TANKART')))), t: 'Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2. `[]` = hier gibt es keinen' },
   rankhilfen: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...keys('RANKART')), 1)), t: 'Rankhilfen von Anfang an (Katalog `RANKART`); alle anderen ab Jahr 2' },
   komposte: { g: 'Bauten', pf: 'live', f: eindeutig(liste(eins(...keys('KOMPART')))), t: 'Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2. `[]` = hier gibt es keinen' },
+  robo: { g: 'Tiere', pf: 'frei', eigen: 1, f: werte(obj({ 'names?': liste(P.text, 1) })), t: 'Roboter, die man hier bauen kann, Schlüssel aus `ROBO` (`28r-roboter.js`), dazu Namensvorschläge. Nur wo Strom und Zeit es hergeben (`ZEIT`, `robo:…`); Regionen der Vergangenheit schreiben `{}`' },
   wald: { g: 'Pflanzen', pf: 'live', eigen: 1, f: werte(obj({ 'n?': P.text, 't?': P.text })), t: 'Bäume ohne Obst zur Wahl, Schlüssel aus `WALD` (`45b-wald.js`), dazu freiwillig eigener Name und Satz' },
   huelle: { g: 'Bauten', pf: 'live', eigen: 1, f: obj(Object.fromEntries(['kasten', 'tunnel', 'haus'].map((k) => [k, obj({ 'n?': P.text, 't?': P.text, 'form?': eins('glas', 'rohr'), farbe: topf, 'sockel?': topf })]))), t: 'Frühbeet, Folientunnel und Gewächshaus (`28h-huelle.js`): Farbe des Rahmens, dazu freiwillig eigener Name, Satz, `form` des Hauses (`glas` oder `rohr` mit Folie) und Farbe des Sockels' },
   waterCap: { g: 'Schalter', pf: 'frei', f: zahl(50, 20000), t: 'Fassungsvermögen des Speichers in Litern, sonst nach Ausbau' },

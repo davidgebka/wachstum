@@ -175,14 +175,14 @@ Glashaus in Hveragerði im Jahr 2030, mit heißem Wasser aus der Erde, rosa Lamp
 Klima, Kulturen, Hütte, Wasser, Pause, Klang, Kleidung, Rezepte, Ziele, Haustiere und Besuchstiere mit Namen, Nutztiere, Startgarten und Sprechblasen in der Landessprache. Jede Region wird einzeln veröffentlicht. Dazu kommen ihre **beliebtesten Pflanzen** (I14, Ziel insgesamt etwa 100; die drei vorhandenen Regionen in Teilen nachziehen) und **eigene Schädlinge** statt überall derselben Rollen (I16).
 
 ## Etappe R – Roboter
-Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System, zwei Geräte, je eine Veröffentlichung.
+Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System, zwei Geräte. Fertig mit `v0.64`, beide Geräte in einer Veröffentlichung.
 
 | Nr. | Was | Umfang |
 |---|---|---|
 | **R0** ✅ | **Zeit im Katalog (E33):** Jede Region bekommt ein Jahr als Zahl und eine Weltgegend, zeitgebundene Einträge im Katalog (Pflanzen, Tiere, Geräte, Baustoffe, Möbel, Kleidung) ein „gibt es ab“ je Weltgegend; Technik darf eine Zahl für alle haben. Das Spiel blendet Unpassendes aus, `check-regions.js` meldet Verstöße und fehlende Einträge. Jahreszahlen mit Quelle. Dabei die vier fertigen Regionen durchsehen | mittel |
-| **R1** | **Grundlage:** Ladestation zum Bauen und Umsetzen, Verbraucher in der Stromkarte, Fahren um Beete, Bäume und Möbel. Ohne Strom steht er still | mittel |
-| **R2** | **Mähroboter (Süddeutschland):** hält den Rasen kurz. Dafür kein Schnittgut für Kompost und Mulch und weniger Blüten für Bienen. Fährt nur tagsüber (Igel), Wildblumenecken lassen sich aussparen | mittel |
-| **R3** | **Helfer auf Rollen (Südisland):** wird zusammengebaut und steht bei den Haustieren, mit Name, Farbe und Eigenheiten. Folgt der Figur, trägt den Erntekorb, meldet reife und durstige Beete, gießt höchstens eins am Tag. Er ersetzt den Roboterarm nicht | groß |
+| **R1** ✅ | **Grundlage:** Ladestation zum Bauen und Umsetzen, Verbraucher in der Stromkarte, Fahren um Beete, Bäume und Möbel. Ohne Strom steht er still | mittel |
+| **R2** ✅ | **Mähroboter (Süddeutschland):** hält den Rasen kurz. Dafür kein Schnittgut für Kompost und Mulch und weniger Blüten für Bienen. Fährt nur tagsüber (Igel), Wildblumenecken lassen sich aussparen | mittel |
+| **R3** ✅ | **Helfer auf Rollen (Südisland):** wird zusammengebaut und steht bei den Haustieren, mit Name, Farbe und Eigenheiten. Folgt der Figur, trägt den Erntekorb, meldet reife und durstige Beete, gießt höchstens eins am Tag. Er ersetzt den Roboterarm nicht | groß |
 
 **Regel:** Roboter sind der erste Fall der allgemeinen Zeitregel (E33): Wo sie nicht in die Zeit passen, tauchen sie nirgends auf, auch später nicht als Freischaltung aus anderen Regionen. Ligurien (1990er), Tōhoku (1980er) und alle Regionen der Vergangenheit haben keine.
 
@@ -241,6 +241,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | W | `v0.48`–`v0.52` | Gewächshaus, Beeren, Bäume ohne Obst, Permakultur, Jungpflanzen und Veredeln |
 | X | `v0.53`–`v0.56` | Tutorial, Begrüßung, Ziele mit Weg, einmalige Hinweise, klarere Zeichen, Rundgang, mehr Garten am Handy |
 | Y | `v0.57` | offen für jede Region: Kataloge, Gelände, Fehlendes mit Grund, Klima überall |
+| R | `v0.64` | Ort und Jahr entscheiden, was es gibt; Mähroboter und Helfer auf Rollen |
 
 ## Arbeitsweise
 - Gearbeitet wird auf einem `claude/…`-Zweig. Veröffentlicht wird durch Übernahme nach `claude/vigilant-curie-2dicyl`, dem Hauptzweig; dort muss das Spiel immer laufen.

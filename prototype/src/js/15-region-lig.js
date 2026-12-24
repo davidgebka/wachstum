@@ -151,7 +151,7 @@ REGDEF.lig = (S) => ({
     scareCoats: [TOPF.terrakotta, TOPF.creme, TOPF.waldgruen, TOPF.schieferblau],
     scareHats: [TOPF.stroh, TOPF.bronze, TOPF.dunkelholz]
   },
-  jahr: 1995, welt: 'mittelmeer',
+  jahr: 1995, welt: 'mittelmeer', robo: {}, // Roboter gab es noch nicht
   monobloc: true,
   hedges: ['rosmarin', 'oleander', 'zypresse', 'tot'],
   well: 'pozzo',
@@ -442,6 +442,8 @@ REGDEF.lig = (S) => ({
     gh_naehr: ['Un altro giro, prego.', 'Soluzione fresca, salute!', 'La pompa gorgoglia di nuovo.'],
     gh_arm: ['Allora, mi dai una mano?', 'Il braccio fa tutto da solo.', 'Che lavoratore, il piccolo.'],
     gh_aus: ['Oh, è saltata la luce.', 'Accendiamo le candele, passerà.', 'Meno male che l\'acqua è calda da sé.'],
+    robo_neu: ['Benvenuto nell\'orto!', 'Allora, parti pure.', 'Traballa ancora un po\', ma va.'],
+    robo_hallo: ['Bravo, piccolo.', 'Allora, tutto carico?', 'Sei proprio un gran lavoratore.'],
     gh_topf: ['Ah, che bel bagno caldo!', 'Io resto qui ancora un po\'.', 'Solo il naso ha freddo.'],
     form_bau: ['Prima il grosso, poi il fine.', 'Uno strato alla volta.', 'Sarà un\'aiuola speciale.'],
     jauche: ['Che puzza! Ma alle piante piace.', 'Naso tappato e via.', 'Uno a dieci, se no è troppo forte.'],

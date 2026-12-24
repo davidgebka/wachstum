@@ -72,9 +72,10 @@ const CONS = {
   drip: { n: 'Tropfschlauch', t: 'Gießt durstige Beete von selbst aus der Tonne, solange Wasser und Strom da sind. Weil weniger verdunstet, reicht etwa ein Fünftel weniger Wasser als von oben gegossen.' },
   fountain: { n: 'Springbrunnen im Teich', t: 'Bewegtes Wasser nimmt mehr Sauerstoff auf: weniger Algen an heißen Tagen, und Mücken legen kaum Eier hinein.' },
   lights: { n: 'Lichterkette', t: 'Leuchtet in der Dämmerung. Licht lockt Nachtfalter an, Fledermäuse jagen dann am Licht. Warmweiß lockt deutlich weniger Insekten an als kaltweiß oder bunt; eine Zeitschaltuhr schont die Nachtfalter.' },
+  robo: { n: 'Roboter', t: 'Lädt an seiner Station im Garten.' }, // Name und Text je Gerät: consTxt (85h-strom.js)
   lamp: { n: 'Lampe an der Werkbank', t: 'Damit gehen Bauarbeiten auch abends weiter.' }
 };
-const PWR0 = () => ({ order: ['vork', 'drip', 'pump', 'fountain', 'lights', 'lamp'], on: { vork: true, drip: false, pump: true, fountain: true, lights: true, lamp: false }, lights: { a: 'dach:kl', b: 'dach:kr', col: 'warm', timer: true } });
+const PWR0 = () => ({ order: ['vork', 'drip', 'pump', 'robo', 'fountain', 'lights', 'lamp'], on: { vork: true, drip: false, pump: true, robo: true, fountain: true, lights: true, lamp: false }, lights: { a: 'dach:kl', b: 'dach:kr', col: 'warm', timer: true } });
 // Enden der Lichterkette: 'dach:kl', 'pergola:0', 'mauer:2', 'pfosten:1', 'baum:<id>' oder 'baum' (der nächste). Alte Stände kannten nur where = schuppen | baum.
 const lightEnds = (L) => { const ok = (x) => typeof x === 'string' && /^(dach|pergola|mauer|pfosten|baum)(:[\w-]{1,24})?$/.test(x); return ok(L.a) && ok(L.b) && L.a !== L.b ? { a: L.a, b: L.b } : L.where === 'baum' ? { a: 'dach:kb', b: 'baum' } : { a: 'dach:kl', b: 'dach:kr' }; };
 const sanPower = (o) => {
@@ -125,11 +126,11 @@ const werkLicht = (d) => stromArt() === 'ohne' || powOk('lamp', d);
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
 const sanUps = (u) => { const o = {}; if (u && typeof u === 'object') Object.keys(UPS).forEach((k) => { if (u[k]) o[k] = true; }); return o; };
 const sanBuild = (b) => {
-  if (!b || typeof b !== 'object' || !['kit', 'up', 'craft', 'land', 'stall', 'huelle', 'form', 'arm'].includes(b.k)) return null;
+  if (!b || typeof b !== 'object' || !['kit', 'up', 'craft', 'land', 'stall', 'huelle', 'form', 'arm', 'robo'].includes(b.k)) return null;
   const steps = (Array.isArray(b.steps) ? b.steps : []).slice(0, 8).filter((s) => Array.isArray(s) && BRULE[s[0]] != null).map((s) => [s[0], Math.max(1, Math.min(10, Math.round(+s[1] || 1))), String(s[2] || '').replace(/[<>"'`]/g, '').slice(0, 30)]);
   if (!steps.length) return null;
   const o = { k: b.k, y: Math.round(fin(b.y, 2000, 2200, 2026)), d: Math.round(fin(b.d, 1, 366, 1)), steps };
-  if (b.k === 'arm') { if (!THAUS || !THAUS.arm || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.bed = b.bed; } else if (b.k === 'form') { if (!FORM[b.art] || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; } else if (b.k === 'huelle') { if (!(HUELLE[b.art] || b.art === 'auto') || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; o.s = [0, 1, 2, 3].includes(b.s) ? b.s : 0; } else if (b.k === 'stall') { o.nutz = sanNutzEins(b.nutz); if (!o.nutz) return null; } else if (b.k === 'land') { if (!REG.erweiterung) return null; } else if (b.k === 'kit') o.kit = sanKit(b.kit); else if (b.k === 'craft') { if (!CRAFT[b.item]) return null; o.item = b.item; } else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
+  if (b.k === 'robo') { o.robo = sanRobo(b.robo); if (!o.robo) return null; } else if (b.k === 'arm') { if (!THAUS || !THAUS.arm || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.bed = b.bed; } else if (b.k === 'form') { if (!FORM[b.art] || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; } else if (b.k === 'huelle') { if (!(HUELLE[b.art] || b.art === 'auto') || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; o.s = [0, 1, 2, 3].includes(b.s) ? b.s : 0; } else if (b.k === 'stall') { o.nutz = sanNutzEins(b.nutz); if (!o.nutz) return null; } else if (b.k === 'land') { if (!REG.erweiterung) return null; } else if (b.k === 'kit') o.kit = sanKit(b.kit); else if (b.k === 'craft') { if (!CRAFT[b.item]) return null; o.item = b.item; } else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
   return o;
 };
 // Arbeitsschritte, um vom alten zum neuen Schuppen zu kommen

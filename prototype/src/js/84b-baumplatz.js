@@ -4,7 +4,7 @@
 const SZPC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 let treePlace = null; // { art, v, ul, pick: {x, z, shade} }
 // weitere Dinge im Garten, die Platz brauchen (Vogelscheuche …): Liste von { x, z, r }
-const gardenThings = () => (GARD.scare ? [{ x: GARD.scare.x, z: GARD.scare.z, r: 0.3 }] : []).concat(GARD.pond ? [{ x: GARD.pond.x, z: GARD.pond.z, r: Math.max(...pondWD()) / 2 }] : []);
+const gardenThings = () => (GARD.scare ? [{ x: GARD.scare.x, z: GARD.scare.z, r: 0.3 }] : []).concat(GARD.pond ? [{ x: GARD.pond.x, z: GARD.pond.z, r: Math.max(...pondWD()) / 2 }] : []).concat(GARD.robo ? [{ x: GARD.robo.x, z: GARD.robo.z, r: 0.45 }] : []);
 const extraBlocked = (x, z, r) => gardenThings().some((o) => Math.hypot(x - o.x, z - o.z) < r + o.r) || nutzIn(x, z, r) || hSperrt(x, z, r);
 const tpG = new THREE.Group(); tpG.visible = false; scene.add(tpG);
 const tpOkM = new THREE.MeshBasicMaterial({ color: SZPC.platzOk, depthTest: false });

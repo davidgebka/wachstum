@@ -83,6 +83,11 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `rankhilfen` | ja, darf erben | Rankhilfen von Anfang an (Katalog `RANKART`); alle anderen ab Jahr 2 |
 | `komposte` | ja, darf erben | Kompost-Bauarten von Anfang an (Katalog `KOMPART`), die erste steht im Startgarten; alle anderen ab Jahr 2. `[]` = hier gibt es keinen |
 
+### Tiere
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `robo` | freiwillig | Roboter, die man hier bauen kann, Schlüssel aus `ROBO` (`28r-roboter.js`), dazu Namensvorschläge. Nur wo Strom und Zeit es hergeben (`ZEIT`, `robo:…`); Regionen der Vergangenheit schreiben `{}` |
+
 ### Pflanzen
 | Feld | Pflicht | Bedeutung |
 |---|---|---|

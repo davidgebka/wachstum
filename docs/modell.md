@@ -234,6 +234,15 @@ Im Winter (NABU, Stunde der Wintervögel, Ergebnistabelle mit 102 440 Gärten, J
 - **Stickstoff:** Basilikum 80, Ringelblume 60, Schnittlauch 80, Thymian 40, Salbei 60, Pfefferminze 100, Rosmarin 45, Oregano 55, Melone 120, Edamame 80, Shiso 85, Negi 155, Komatsuna 110, Rhabarber 170, Topinambur 110, Johannisbeere 80, Himbeere 80. Gefunden sind nur Düngeversuche (Basilikum 104–200, Oregano 80–120 kg N/ha als beste Gabe, Thymian reagiert kaum), das ist keine Aufnahme. Werte für Kräuter stehen in LfL Bayern, Basisdaten, Tabelle 9d.
 - **Vögel:** Winterwerte der übrigen Arten und Werte je Bundesland.
 
+### Roboter (`28r-roboter.js`)
+Höchstens einer je Garten, nur in Regionen mit `robo` im Paket und passender Zeit. Ohne genug Strom steht er still.
+
+- **Mähroboter:** fährt in der Wachstumszeit jeden zweiten oder dritten Tag, bei 3 mm Regen und mehr gar nicht. 0,15 kWh je Fahrt und 0,01 kWh am Tag für die Station, zusammen etwa 15 kWh im Jahr. Übliche Angaben liegen bei 18 bis 29 kWh für größere Flächen.
+- **Nur am Tag:** Nachts sind Igel unterwegs und werden von Mährobotern verletzt (belegt).
+- **Weniger Blüten:** In einem Versuch mit 16 Gärten in Massachusetts blühte im selten gemähten Rasen bis zu 2,5-mal so viel, die meisten Bienen kamen bei Mahd alle zwei Wochen (belegt). Im Spiel kommen ohne wilde Ecken 10 % weniger Bestäuber, mit zwei Ecken 6 %, mit vier 1,5 % (geschätzt).
+- **Kein Grasschnitt:** Die Halme bleiben liegen. Eine Düngewirkung auf die Beete rechnet das Spiel nicht.
+- **Helfer auf Rollen:** erfunden. Er gießt am Tag höchstens das trockenste Beet ohne Roboterarm mit 10 mm und braucht 0,1 kWh.
+
 ### Zeit: was es wann und wo gab (`ZEIT` in `12a-zeit.js`)
 
 Jede Region hat ein Jahr und eine Weltgegend (`jahr`, `welt` im Paket): Süddeutschland 2026, Ligurien 1995, Tōhoku 1985, Südisland 2030. Gerechnet wird überall gleich, nur die Jahreszahl in der Anzeige ist verschoben; mit echtem Kalender gilt das echte Jahr. Die Jahre im Katalog heißen „spätestens“: Sie sperren nur, was es sicher noch nicht gab, und sagen nicht, dass etwas üblich war.
@@ -250,6 +259,10 @@ Jede Region hat ein Jahr und eine Weltgegend (`jahr`, `welt` im Paket): Süddeut
 - Tomate in Japan: https://www.ishs.org/ishs-article/100_10; Kartoffel und Zwiebel in Japan: The Japan Times (22.4.2017), Slow Food „Sapporo Onion“
 - Gewächshäuser in Island: https://www.on.is; Schlüssellochbeet: FAO und Wikipedia „Keyhole garden“; Regenspeicher in Sumida: ICLEI
 - IBC: https://www.werit.eu; Mähroboter seit 1995: https://www.husqvarna.com
+
+**Roboter**
+- Igel: Rasmussen u. a. (2024), *Animals* 14, 122, https://doi.org/10.3390/ani14010122
+- Mähen und Bienen: Lerman u. a. (2018), *Biological Conservation*, https://research.fs.usda.gov/treesearch/55816
 
 **Wachstum und Wasser**
 - Allen, Pereira, Raes, Smith (1998): *Crop evapotranspiration*, FAO Irrigation and Drainage Paper 56. https://www.fao.org/3/X0490E/X0490E00.HTM

@@ -202,7 +202,7 @@ REGDEF.jp = (S) => ({
     ],
   },
   props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.kohle, TOPF.schieferblau, TOPF.bronze], scareHats: [TOPF.stroh, TOPF.schieferblau] },
-  jahr: 1985, welt: 'ostasien',
+  jahr: 1985, welt: 'ostasien', robo: {}, // Roboter gab es noch nicht
   monobloc: true,
   hedges: ['kamelie', 'tee', 'azalee', 'tot'],
   well: 'ido',
@@ -428,6 +428,8 @@ REGDEF.jp = (S) => ({
     gh_naehr: ['おかわり、どうぞ。', '新しい養液だよ。', 'ポンプがまた元気になった。'],
     gh_arm: ['手伝ってくれるの？', '働き者だなあ。', 'この子にまかせよう。'],
     gh_aus: ['あれ、停電だ。', 'ろうそくをつけよう。', 'お湯は止まらないから大丈夫。'],
+    robo_neu: ['畑へようこそ。', 'さあ、行っておいで。', 'まだふらふらだけど、動いた。'],
+    robo_hallo: ['えらいね。', '充電はできた？', 'ほんとに働き者だなあ。'],
     gh_topf: ['はあ、極楽、極楽。', 'もうちょっと入っていよう。', '鼻だけ冷たいや。'],
     form_bau: ['まずは大きいものから。', '一段ずつ、ていねいに。', 'ちょっと特別な畑になるよ。'],
     jauche: ['うわっ、くさい。でも野菜は大よろこび。', '鼻をつまんで、えいっ。', '十倍にうすめないと、強すぎるんだ。'],

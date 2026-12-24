@@ -1,18 +1,29 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.63",
+ "version": "0.64",
  "datum": "2026-12-24",
  "neu": [
-  "Island sieht jetzt nach Island aus: schwarzer Lavaboden, leuchtendes Moos, weißer Rahmen und klarer blauer Himmel.",
-  "Auf Island wird es im Herbst früh dunkel, im Winter stehen Sterne und Polarlicht am Himmel und die Lampen leuchten. Im Juni bleibt es hell. Gearbeitet wird trotzdem den ganzen Tag, die Pflanzen rechnen wie bisher.",
-  "Die Tür am Glashaus ist jetzt zu und geht auf, wenn jemand hindurchgeht oder es draußen warm ist.",
-  "Die Werkzeugkiste auf Island ist rot, steht offen und öffnet mit einem Tippen den Baukatalog.",
-  "In den Schuppen kannst du jetzt hineinsehen: Bei trockenem, mildem Wetter steht die Tür offen, dahinter liegen Werkbank, Saatgut und Werkzeug.",
-  "Badesachen wählst du jetzt selbst: Badeanzug, Zweiteiler oder Badehose, mit eigener Farbe (Figur anpassen, Kleidung).",
-  "Sommersprossen verteilen sich über das ganze Gesicht.",
-  "Bei den Wunschgemüsen gibt es einen Knopf „Fertig“, und es steht dabei, dass du noch nichts pflanzen musst."
+  "In Süddeutschland gibt es einen Mähroboter (Bauen, Roboter). Er braucht Solarmodule auf dem Schuppen, fährt nur tagsüber und nur bei trockenem Wetter und hält den Rasen kurz.",
+  "Dafür fällt kein Grasschnitt mehr an, und im kurzen Rasen blüht weniger für die Bienen. Wilde Ecken, in denen er nicht mäht, gleichen das fast aus.",
+  "Auf Island baust du dir einen Helfer auf Rollen. Er fährt mit dir durchs Glashaus, trägt den Erntekorb, stellt sich an durstige und reife Beete und gießt am Tag ein Beet selbst.",
+  "Name, Farbe und Eigenart des Helfers wählst du bei den Haustieren. Die Katze fährt manchmal auf ihm mit, und bei Stromausfall schläft er.",
+  "Jeder Ort hat jetzt sein eigenes Jahr: Ligurien 1995, Japan 1985, Island 2030. Was es dort damals noch nicht gab, steht nicht mehr zur Wahl."
  ],
  "frueher": [
+  {
+   "version": "0.63",
+   "datum": "2026-12-24",
+   "neu": [
+    "Island sieht jetzt nach Island aus: schwarzer Lavaboden, leuchtendes Moos, weißer Rahmen und klarer blauer Himmel.",
+    "Auf Island wird es im Herbst früh dunkel, im Winter stehen Sterne und Polarlicht am Himmel und die Lampen leuchten. Im Juni bleibt es hell. Gearbeitet wird trotzdem den ganzen Tag, die Pflanzen rechnen wie bisher.",
+    "Die Tür am Glashaus ist jetzt zu und geht auf, wenn jemand hindurchgeht oder es draußen warm ist.",
+    "Die Werkzeugkiste auf Island ist rot, steht offen und öffnet mit einem Tippen den Baukatalog.",
+    "In den Schuppen kannst du jetzt hineinsehen: Bei trockenem, mildem Wetter steht die Tür offen, dahinter liegen Werkbank, Saatgut und Werkzeug.",
+    "Badesachen wählst du jetzt selbst: Badeanzug, Zweiteiler oder Badehose, mit eigener Farbe (Figur anpassen, Kleidung).",
+    "Sommersprossen verteilen sich über das ganze Gesicht.",
+    "Bei den Wunschgemüsen gibt es einen Knopf „Fertig“, und es steht dabei, dass du noch nichts pflanzen musst."
+   ]
+  },
   {
    "version": "0.62",
    "datum": "2026-12-24",
@@ -649,7 +660,6 @@
   }
  ],
  "geplant": [
-  "Roboter: ein Mähroboter für Süddeutschland und ein rollender Helfer für Island.",
   "Neue Regionen, eine nach der anderen: New York, Levante, Kenia, Kerala, Xochimilco (Chinampas) und Aotearoa (Māra Kai)."
  ]
 }

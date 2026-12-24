@@ -80,6 +80,7 @@ REGIONS.sued = {
   momente: [[105, 'Aussaat im Freien'], [136, 'Eisheiligen vorbei'], [175, 'Johannistag'], [210, 'Haupternte'], [265, 'Kürbisse und Äpfel'], [315, 'Martinstag']], // Anlässe im Zeitstreifen
   // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
   // Nutztiere (28n-nutztiere.js): Arten, die es hier gibt, mit Rasse und Bauweise
+  robo: { maeher: { names: ['Mähdusa', 'Schnippel', 'Grasmus', 'Hermes', 'Rosi'] } }, // 28r-roboter.js
   nutz: {
     ente: { rasse: 'Indische Laufenten', t: 'Aufrecht wie Flaschen und immer zusammen unterwegs. Bei uns sind sie die bekanntesten Schneckenjäger im Garten.', stall: 'haus', zaun: 'steck', leg: 1, farben: [['schnee', 'schnee'], ['stroh', 'bronze'], ['dunkelholz', 'waldgruen', 'oliv']], namen: ['Paula', 'Emil', 'Trude', 'Wackel', 'Otto', 'Mimi'] },
     biene: { rasse: 'Carnica-Bienen', t: 'Die Kärntner Biene ist in Süddeutschland zu Hause: sanft, früh im Jahr stark und sparsam im Winter.', kasten: 'magazin', fleiss: 1, kraft: 1, schwarm: [0.35, 0.85], milben: 1, tracht: [[98, 135, 1], [136, 160, 0.5], [165, 200, 0.85], [201, 245, 0.22]], ernte: [[140, 175], [190, 222]] },

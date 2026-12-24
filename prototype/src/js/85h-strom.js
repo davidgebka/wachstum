@@ -13,7 +13,8 @@ const pwrChart = () => {
   return s + '</svg><div class="pwrLeg"><i style="background:' + UIC.stromErzeugt + '"></i>erzeugt <i style="background:' + UIC.stromGebraucht + '"></i>gebraucht</div>';
 };
 // Was es im Garten nicht gibt, bekommt keinen Schalter; ein Satz darunter sagt, was noch dazukommen kann
-const consDa = (k) => (k === 'pump' ? !!(GARD.ups && GARD.ups.pump) : k === 'fountain' ? !!GARD.pond : k === 'lamp' ? !!(GARD.ups && GARD.ups.bench) : true);
+const consDa = (k) => (k === 'pump' ? !!(GARD.ups && GARD.ups.pump) : k === 'fountain' ? !!GARD.pond : k === 'lamp' ? !!(GARD.ups && GARD.ups.bench) : k === 'robo' ? !!GARD.robo : true);
+const consTxt = (k) => (k === 'robo' && GARD.robo ? { n: ROBO[GARD.robo.k].n + ' ' + esc(GARD.robo.n), t: ROBO[GARD.robo.k].strom } : CONS[k]);
 const consSpaeter = () => { const l = [upFrei('pump') && !consDa('pump') && 'eine Pumpe an der Regentonne (Ausbau ' + SHN().am + ')', !consDa('fountain') && 'ein Springbrunnen, sobald es einen Teich gibt', upFrei('bench') && !consDa('lamp') && 'eine Lampe an der Werkbank (Ausbau ' + SHN().am + ')'].filter(Boolean); return l.length ? '<div class="note">Später möglich: ' + l.join(', ') + '.</div>' : ''; };
 // Zeilen, die Dach und Hausanschluss gemeinsam haben
 const lichtZeilen = (pw) => '<h3>Lichterkette</h3><div class="chrRow"><span>Ort</span><div class="chrOpts"><span style="align-self:center">' + (() => { const [a, b] = lightsAnker(pw.lights); return (a.n === b.n ? a.n : a.n + ' bis ' + b.n) + ', ' + a.p.distanceTo(b.p).toFixed(1).replace('.', ',') + ' m'; })() + '</span><button class="chipb" data-pw="ort">Umhängen</button></div></div>'
@@ -34,7 +35,7 @@ const pwrKnoepfe = (box, neu) => {
 const netzBox = (box, neu) => {
   const q = dI(today()), pw = pwrOf(), da = pw.order.filter(consDa), P = POWER, jahr = (k) => { let s = 0; for (let d = 1; d <= 365; d++) s += P.need[k][d]; return s; }, heute = da.reduce((s, k) => s + P.need[k][q], 0);
   box.innerHTML = '<div class="pwrTop"><div><b>' + kwh(heute) + '</b><span>heute im Garten</span></div><div><b>' + Math.round(da.reduce((s, k) => s + jahr(k), 0)) + ' kWh</b><span>im ganzen Jahr</span></div></div><div class="note">' + (THAUS ? 'Der Strom kommt aus dem Netz. Bei schwerem Sturm fällt er manchmal aus.' : 'Der Strom kommt über eine Steckdose an der Veranda aus dem Haus.') + '</div><h3>Verbraucher</h3><div class="pwrList">'
-    + da.map((k) => { const C = CONS[k], on = pw.on[k], need = P.need[k][q], s = !on ? 'aus' : need > 0 ? 'heute ' + kwh(need) : 'heute nicht gebraucht';
+    + da.map((k) => { const C = consTxt(k), on = pw.on[k], need = P.need[k][q], s = !on ? 'aus' : need > 0 ? 'heute ' + kwh(need) : 'heute nicht gebraucht';
       return '<div class="pwrRow"><div class="pwrTx"><b>' + C.n + '</b><small>' + esc(s) + '</small><span>' + C.t + '</span></div><button class="switch" data-on="' + k + '" aria-pressed="' + on + '" aria-label="' + C.n + ' an oder aus"><i></i></button></div>'; }).join('') + '</div>' + consSpaeter() + lichtZeilen(pw);
   pwrKnoepfe(box, neu);
 };
@@ -48,7 +49,7 @@ const powerDialog = () => {
       + '<div class="note">' + n + (n === 1 ? ' Modul' : ' Module') + ' mit je 400 W, ' + pvLage().t + (sh < 0.97 ? '. Bäume oder die Hecke beschatten das Dach: ' + Math.round((1 - sh) * 100) + ' % weniger Sonne' : '') + '. Akku 1 kWh.</div>' + pwrChart()
       + '<h3>Verbraucher, in dieser Reihenfolge versorgt</h3><div class="pwrList">';
     const da = pw.order.filter(consDa); da.forEach((k, i) => {
-      const C = CONS[k], on = pw.on[k], need = P.need[k][q], got = P.got[k][q], st2 = !on ? 'aus' : need <= 0 ? 'heute nicht gebraucht' : got >= 0.95 ? kwh(need) + ', versorgt' : got > 0.05 ? kwh(need) + ', nur ' + Math.round(got * 100) + ' %' : kwh(need) + ', kein Strom';
+      const C = consTxt(k), on = pw.on[k], need = P.need[k][q], got = P.got[k][q], st2 = !on ? 'aus' : need <= 0 ? 'heute nicht gebraucht' : got >= 0.95 ? kwh(need) + ', versorgt' : got > 0.05 ? kwh(need) + ', nur ' + Math.round(got * 100) + ' %' : kwh(need) + ', kein Strom';
       h += '<div class="pwrRow' + (on && need > 0 && got < 0.95 ? ' short' : '') + '"><div class="pwrOrd"><button data-up="' + k + '" aria-label="' + C.n + ' nach oben"' + (i ? '' : ' disabled') + '>▲</button><button data-dn="' + k + '" aria-label="' + C.n + ' nach unten"' + (i < da.length - 1 ? '' : ' disabled') + '>▼</button></div>'
         + '<div class="pwrTx"><b>' + C.n + '</b><small>' + esc(st2) + '</small><span>' + C.t + '</span></div><button class="switch" data-on="' + k + '" aria-pressed="' + on + '" aria-label="' + C.n + ' an oder aus"><i></i></button></div>';
     });

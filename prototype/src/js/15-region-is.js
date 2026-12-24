@@ -105,6 +105,7 @@ REGDEF.is = (S) => ({
     { k: 'taube', n: 'Ringeltaube (hringdúfa)', p: regYr(0.14, 0.08), wo: 'boden', pt: 3, t: 'Brütet nur vereinzelt in alten Gärten im Süden.' }
   ],
   start: { w: [12, 13.5], d: [10.5, 11], beete: [3, 4], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true },
+  robo: { helfer: { names: ['Hjálpi', 'Skrölti', 'Bolti', 'Rúlla', 'Vélmundur', 'Pípa'] } }, // 28r-roboter.js
   nutz: {
     huhn: { rasse: 'Isländische Landhühner (landnámshænur)', t: 'Kamen im 9. Jahrhundert mit den Siedlern und blieben fast unverändert. Bunt, klug und auch im Winter gern draußen.', farben: [['bronze', 'ocker', 'schnee', 'tinte'], ['schnee', 'schiefer', 'sand'], ['kohle', 'bronze', 'tinte']], ei: 'schnee', stall: 'holz', zaun: 'draht', feind: 'ein Nerz', namen: ['Gulla', 'Rúna', 'Skella', 'Lóa', 'Fjóla', 'Dúlla', 'Krumma', 'Sóley'], leg: 0.95 },
     schaf: { rasse: 'Isländische Schafe', t: 'Seit der Besiedlung nicht eingekreuzt. Die Wolle hat zwei Schichten: außen Regen abweisend, innen weich. Daraus wird der Lopapeysa.', horn: 1, zaun: 'weide', farben: [['schnee', 'sand'], ['schiefer', 'kohle'], ['dunkelholz', 'tinte']], namen: ['Frosti', 'Birta', 'Grána', 'Móra', 'Hvítur', 'Flekka'] },
@@ -331,6 +332,8 @@ REGDEF.is = (S) => ({
     gh_naehr: ['Ný næring í vatnið.', 'Meira handa rótunum.', 'Dælan malar eins og köttur.'],
     gh_arm: ['Ætlar þú að hjálpa mér?', 'Þessi verður aldrei þreyttur.', 'Góður, vélmenni!'],
     gh_aus: ['Æ, rafmagnið er farið.', 'Þá kveikjum við á kertum.', 'Heita vatnið rennur samt.'],
+    robo_neu: ['Velkominn í garðinn!', 'Jæja, rúllaðu af stað.', 'Svolítið valtur, en þetta gengur.'],
+    robo_hallo: ['Vel gert, vinur.', 'Jæja, fullhlaðinn?', 'Þú ert nú meiri dugnaðarforkurinn.'],
     gh_topf: ['Ahh, heiti potturinn!', 'Hér er gott að vera.', 'Snjór á nefinu, hiti á tánum.'],
     form_bau: ['Byrjum á því stóra.', 'Lag fyrir lag.', 'Þetta verður sérstakt beð.'],
     jauche: ['Oj, þvílík lykt! En plönturnar elska þetta.', 'Halda fyrir nefið og hella.', 'Vel þynnt, annars brennur allt.'],

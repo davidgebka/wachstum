@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.63",
-    "generatedAt": "2026-12-24T09:29:15.611Z",
+    "version": "0.64",
+    "generatedAt": "2026-12-24T10:03:59.323Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -539,6 +539,17 @@
           "Martinstag"
         ]
       ],
+      "robo": {
+        "maeher": {
+          "names": [
+            "Mähdusa",
+            "Schnippel",
+            "Grasmus",
+            "Hermes",
+            "Rosi"
+          ]
+        }
+      },
       "nutz": {
         "ente": {
           "rasse": "Indische Laufenten",
@@ -902,7 +913,8 @@
           "#3d862c"
         ]
       },
-      "era": "contemporary",
+      "jahr": 2026,
+      "welt": "mitteleuropa",
       "monobloc": true,
       "hedges": [
         "wild",
@@ -2379,6 +2391,18 @@
           "Kürzester Tag"
         ]
       ],
+      "robo": {
+        "helfer": {
+          "names": [
+            "Hjálpi",
+            "Skrölti",
+            "Bolti",
+            "Rúlla",
+            "Vélmundur",
+            "Pípa"
+          ]
+        }
+      },
       "nutz": {
         "huhn": {
           "rasse": "Isländische Landhühner (landnámshænur)",
@@ -2709,7 +2733,8 @@
           "#9a9690"
         ]
       },
-      "era": "2030",
+      "jahr": 2030,
+      "welt": "nordeuropa",
       "monobloc": true,
       "hedges": [],
       "well": "heisswasser",
@@ -3354,6 +3379,16 @@
           "Æ, rafmagnið er farið.",
           "Þá kveikjum við á kertum.",
           "Heita vatnið rennur samt."
+        ],
+        "robo_neu": [
+          "Velkominn í garðinn!",
+          "Jæja, rúllaðu af stað.",
+          "Svolítið valtur, en þetta gengur."
+        ],
+        "robo_hallo": [
+          "Vel gert, vinur.",
+          "Jæja, fullhlaðinn?",
+          "Þú ert nú meiri dugnaðarforkurinn."
         ],
         "gh_topf": [
           "Ahh, heiti potturinn!",
@@ -5661,6 +5696,7 @@
           "Erster Schnee"
         ]
       ],
+      "robo": {},
       "nutz": {
         "ente": {
           "rasse": "Aigamo (合鴨)",
@@ -5989,7 +6025,8 @@
           "#3d6597"
         ]
       },
-      "era": "1980s",
+      "jahr": 1985,
+      "welt": "ostasien",
       "monobloc": true,
       "hedges": [
         "kamelie",
@@ -6606,6 +6643,16 @@
           "あれ、停電だ。",
           "ろうそくをつけよう。",
           "お湯は止まらないから大丈夫。"
+        ],
+        "robo_neu": [
+          "畑へようこそ。",
+          "さあ、行っておいで。",
+          "まだふらふらだけど、動いた。"
+        ],
+        "robo_hallo": [
+          "えらいね。",
+          "充電はできた？",
+          "ほんとに働き者だなあ。"
         ],
         "gh_topf": [
           "はあ、極楽、極楽。",
@@ -8724,6 +8771,7 @@
           "Olivenernte"
         ]
       ],
+      "robo": {},
       "nutz": {
         "biene": {
           "rasse": "Ligustica-Bienen",
@@ -9049,7 +9097,8 @@
           "#543222"
         ]
       },
-      "era": "1990s",
+      "jahr": 1995,
+      "welt": "mittelmeer",
       "monobloc": true,
       "hedges": [
         "rosmarin",
@@ -9682,6 +9731,16 @@
           "Oh, è saltata la luce.",
           "Accendiamo le candele, passerà.",
           "Meno male che l'acqua è calda da sé."
+        ],
+        "robo_neu": [
+          "Benvenuto nell'orto!",
+          "Allora, parti pure.",
+          "Traballa ancora un po', ma va."
+        ],
+        "robo_hallo": [
+          "Bravo, piccolo.",
+          "Allora, tutto carico?",
+          "Sei proprio un gran lavoratore."
         ],
         "gh_topf": [
           "Ah, che bel bagno caldo!",
@@ -19213,6 +19272,8 @@
       "gh_arm",
       "gh_aus",
       "gh_topf",
+      "robo_neu",
+      "robo_hallo",
       "jacke_an",
       "jacke_kalt",
       "jacke_aus",
@@ -20264,6 +20325,16 @@
         "Hier bleibe ich eine Weile.",
         "Nur die Nase wird kalt."
       ],
+      "robo_neu": [
+        "Willkommen im Garten!",
+        "Na, dann roll mal los.",
+        "Noch ein bisschen wackelig, aber läuft."
+      ],
+      "robo_hallo": [
+        "Gut gemacht, Kleiner.",
+        "Na, alles geladen?",
+        "Du bist ja ein Fleißiger."
+      ],
       "jacke_an": [
         "Ich zieh mir die Regenjacke an.",
         "Kapuze auf, los geht es.",
@@ -20491,7 +20562,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "143/143 (Quelle: 64-sprueche.js)"
+          "detail": "145/145 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -20619,7 +20690,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "143/143"
+          "detail": "145/145"
         }
       ]
     },
@@ -20747,7 +20818,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "143/143"
+          "detail": "145/145"
         }
       ]
     },
@@ -20875,7 +20946,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "143/143"
+          "detail": "145/145"
         }
       ]
     }

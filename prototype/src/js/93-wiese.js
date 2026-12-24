@@ -120,6 +120,11 @@ const meadowStep = (t) => {
 };
 // neuer Tag: platt getretenes Gras richtet sich langsam wieder auf (im Winter kaum)
 const meadowDay = (n) => { const dd = Math.floor(st.day), k = Math.pow(dd > seas('wieseTretVon') && dd < seas('wieseTretBis') ? 0.93 : 0.985, Math.min(60, n)); for (let q = 0; q < MEAD.wear.length; q++) MEAD.wear[q] *= k; MEAD.dirty = true; MEAD.ovDirty = true; };
+// Mähroboter: Was er an einem Fahrtag nicht vor unseren Augen geschafft hat, ist am nächsten Morgen kurz. Wilde Ecken lässt er stehen.
+const roboTagMaehen = (von, bis) => {
+  if (!roboVon('maeher')) return; const jetzt = Math.floor(st.day); let letzt = 0; for (let a = bis - 1; a >= von && a > bis - 8; a--) { const d = jetzt - (bis - a); if (d >= 1 && roboMaeht(d)) { letzt = a; break; } } if (!letzt) return;
+  for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q] && MEAD.cut[q] < letzt && !roboWild(MEAD.x0 + (q % MEAD.nx) * MEAD.s, MEAD.z0 + Math.floor(q / MEAD.nx) * MEAD.s)) MEAD.cut[q] = letzt + 0.5; MEAD.dirty = true;
+};
 const meadowAvg = () => { if (!MEAD.mesh || !MEAD.n) return 0; const now = absDay(); let s = 0; for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q]) s += grassH(q, now); return s / MEAD.n; };
 const meadowWear = () => { if (!MEAD.mesh) return 0; let n = 0; for (let q = 0; q < MEAD.wear.length; q++) if (MEAD.ok[q] && MEAD.wear[q] > 0.3) n++; return n; };
 const meadowPack = () => { const N = MEAD.cut.length; let a = Infinity; for (let q = 0; q < N; q++) a = Math.min(a, MEAD.cut[q]); a = Math.floor(a); const c = new Array(N), w = new Array(N); for (let q = 0; q < N; q++) { c[q] = Math.max(0, Math.round((MEAD.cut[q] - a) * 10)).toString(36); w[q] = Math.round(MEAD.wear[q] * 35).toString(36); } st.meadow = { n: N, a, c: c.join('.'), w: w.join('') }; };
@@ -128,7 +133,7 @@ const meadowTick = (t) => {
   if (t > MEAD.chk) { MEAD.chk = t + 1500; meadowBuild(); }
   if (!MEAD.mesh) return;
   MEAD.mesh.visible = MEAD.fl.visible = MEAD.ov.visible = !st.roots;
-  const d = Math.floor(absDay()); if (MEAD.lastD < 0) MEAD.lastD = d; else if (d !== MEAD.lastD) { if (d > MEAD.lastD) meadowDay(d - MEAD.lastD); else for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] += d - MEAD.lastD; MEAD.lastD = d; MEAD.dirty = true; } // zurückgedreht: Wiese bleibt, wie sie war
+  const d = Math.floor(absDay()); if (MEAD.lastD < 0) MEAD.lastD = d; else if (d !== MEAD.lastD) { if (d > MEAD.lastD) { meadowDay(d - MEAD.lastD); roboTagMaehen(MEAD.lastD, d); } else for (let q = 0; q < MEAD.cut.length; q++) MEAD.cut[q] += d - MEAD.lastD; MEAD.lastD = d; MEAD.dirty = true; } // zurückgedreht: Wiese bleibt, wie sie war
   meadowStep(t);
   if (MEAD.dirty && t > mDrawT) { mDrawT = t + 120; meadowDraw(); }
   if (MEAD.ovDirty) meadowOverlay();

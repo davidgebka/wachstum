@@ -54,6 +54,9 @@ const animPetCats = (t, dt) => {
     else if (P.st === 'rast') { // Pause der Figur: die eigene Katze setzt sich dazu
       pose = (t % 4200) < 160 ? 'blink0' : 'sit0'; if (t > P.heartT && Math.random() < dt * 0.4) { P.heartT = t + 4000; popAt(P.x, 0.32, P.z, heartSm); } if (!RAST.on) { P.st = 'sit'; P.next = t + 3000; }
     }
+    else if (P.st === 'reit') { // sitzt auf dem Helfer und fährt mit (67r-roboter.js)
+      if (!roboSitz() || t - P.t0 > 26000) { const q = nearestFree(P.x + 0.4, P.z + 0.3); if (q >= 0) [P.x, P.z] = gPos(q); P.st = 'sit'; P.next = t + 9000; } else [P.x, P.z] = roboSitz(); pose = (t % 4200) < 160 ? 'blink0' : 'sit0';
+    }
     else if (P.st === 'sleep') { pose = 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2); if (t - P.t0 > 12000 + i * 4000) { P.st = 'sit'; P.next = t + 800; } }
     else {
       pose = (t % 4200) < 160 ? 'blink0' : 'sit0';
@@ -63,13 +66,14 @@ const animPetCats = (t, dt) => {
         P.next = t + 6000 + Math.random() * 8000;
         const job = P.todo.shift(), r = Math.random();
         if (job) { pcatGo(P, job[1], job[2]); P.st = 'go'; P.act = job[0]; }
+        else if (i === 0 && roboSitz() && Math.random() < 0.45) { pcatGo(P, ...roboSitz()); P.st = 'go'; P.act = 'reit'; }
         else if (r < 0.3 && chr.visible && Math.hypot(FIG.x - P.x, FIG.z - P.z) > 1.4) { pcatGo(P, FIG.x + 0.5, FIG.z + 0.4); P.st = 'go'; P.act = 'sit'; }
         else if (r < 0.65) { const s = pcatSun(); if (s) { pcatGo(P, s[0], s[1]); P.st = 'go'; P.act = 'sleep'; } }
         else if (r < 0.9) { pcatGo(P, LAWN.x + (Math.random() - 0.5) * LAWN.w * 0.8, LAWN.z + (Math.random() - 0.5) * LAWN.d * 0.8); P.st = 'go'; P.act = 'sit'; }
         else { P.st = 'sleep'; P.t0 = t; }
       }
     }
-    showFlat(P.m, P.x, terraceY(P.x, P.z) + 0.004, P.z, petCatTex(pet.fur, pose));
+    showFlat(P.m, P.x, terraceY(P.x, P.z) + (P.st === 'reit' ? ROBOSITZ : 0.004), P.z, petCatTex(pet.fur, pose));
   });
 };
 const petOwnCat = (i) => {
@@ -94,10 +98,11 @@ const petOpts = () => {
   }).join('');
   const add = petArten().filter((sp) => GARD.pets.length < PETMAX && GARD.pets.filter((p) => p.sp === sp).length < PETSP[sp].max)
     .map((sp) => '<button class="chipb" ' + att(PETSP[sp], 'on', '1', 0) + '>' + PETSP[sp].n + ' aufnehmen</button>').join('');
-  return '<div class="chrRow"><span>Haustiere</span><div class="note">' + (GARD.pets.length ? GARD.pets.length + ' von höchstens ' + PETMAX : 'Noch keins. Höchstens ' + PETMAX + ' je Garten.') + '</div></div>'
+  return roboKasten() + '<div class="chrRow"><span>Haustiere</span><div class="note">' + (GARD.pets.length ? GARD.pets.length + ' von höchstens ' + PETMAX : 'Noch keins. Höchstens ' + PETMAX + ' je Garten.') + '</div></div>'
     + boxes + (add ? '<div class="chrRow"><span>Dazu</span><div class="chrOpts">' + add + '</div></div>' : '');
 };
 const petBind = (box, again) => {
+  roboBind(box, again);
   const cnt = {};
   GARD.pets.forEach((p) => {
     const S = PETSP[p.sp], i = cnt[p.sp] = (cnt[p.sp] || 0), cv = box.querySelector('#' + S.id + (i ? i : '') + 'Prev'); cnt[p.sp]++;
