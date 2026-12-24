@@ -62,7 +62,7 @@ test('Platzwahl: Vorschlag liegt da, Griff ändert die Größe, Ziehen verschieb
 
 test('Rangfolge: Menü deckt die Schublade ab, Meldung steht oben, feste Knöpfe und Sprechblase sind so lange weg', async ({ page }) => {
   const errors = await open(page, { stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox();
-  await page.evaluate(() => { window.__api.objOpen('shed'); window.__api.tx((o) => o.toast('Ziel erreicht: Test', null, null, 6000, true)); });
+  await page.evaluate(() => { window.__api.objOpen('shed'); window.__api.tx((o) => o.toast('Ziel erreicht: Test', null, null, 60000, true)); });
   await expect(page.locator('#objMenu')).toBeVisible(); await expect(page.locator('#toast')).toHaveClass(/on/);
   const m = await r('#objMenu'), a = await r('aside'), f = await r('#app > .asHead'), n = await r('#weltBtn');
   expect(m.y).toBeLessThanOrEqual(a.y + 2); expect(Math.abs(m.y + m.height - f.y)).toBeLessThan(3); expect([m.x, m.width]).toEqual([0, 393]);
