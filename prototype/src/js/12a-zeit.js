@@ -6,6 +6,7 @@
 // Kleidung ist die Ausnahme: Sie bleibt wählbar, aber niemand trägt sie dort von allein (zeitKleid).
 // Quellen und was davon geschätzt ist: docs/modell.md, „Zeit“. Jahre heißen „spätestens“: Sie sperren nur das Unmögliche.
 const WELTGEGEND = ['mitteleuropa', 'nordeuropa', 'mittelmeer', 'levante', 'ostasien', 'nordamerika', 'mesoamerika', 'ostafrika', 'suedasien', 'ozeanien'];
+const NIE = 9999; // gehört nicht hierher
 const HANDEL = 1970; // ab hier gab es fremdes Saatgut im Versand, auch ohne eigene Anbautradition (Annahme)
 // Pflanzen: Mitteleuropa, Nordeuropa, Mittelmeer, Ostasien. Nordeuropa meint den hohen Norden: vieles erst mit den ersten beheizten Gewächshäusern (1924).
 // Weitere Weltgegenden kommen dazu, wenn dort eine Region entsteht.
@@ -16,19 +17,20 @@ const PFLZEIT = {
   H: [0, 1850, 0, 1870], V: [0, 1850, 0, 1870], I: [1550, 1924, 1550, 1650], c: [0, 1800, 0, 1870], t: [0, 0, 0, 1870], s: [0, 1850, 0, 1870], m: [1750, 1850, 1750, 1870], h: [1800, 1850, 1850, 1870],
   u: [1650, 1900, 1620, 1870], j: [1500, 1800, 1800, 1870], q: [1500, 1850, 1500, 1870], l: [1550, HANDEL, 1500, 1600], a: [1550, HANDEL, 1450, 1870], f: [1700, HANDEL, 1600, 1870], e: [1600, 1924, 1300, 800],
   r: [0, 1924, 0, 1870], o: [0, 1900, 0, 1870], p: [HANDEL, HANDEL, 1550, HANDEL], d: [HANDEL, HANDEL, HANDEL, 0], y: [1900, HANDEL, HANDEL, 0], i: [HANDEL, HANDEL, HANDEL, 0], n: [HANDEL, HANDEL, HANDEL, 0],
-  g: [HANDEL, HANDEL, HANDEL, 0], 'é': [1550, 1924, 1550, 1650], 'ó': [1650, 1850, 1850, 1870], 'á': [0, 1800, 0, 1870], 'ú': [HANDEL, HANDEL, HANDEL, 0], 'ö': [0, 1900, 0, 0]
+  g: [HANDEL, HANDEL, HANDEL, 0], 'é': [1550, 1924, 1550, 1650], 'ó': [1650, 1850, 1850, 1870], 'á': [0, 1800, 0, 1870], 'ú': [HANDEL, HANDEL, HANDEL, 0], 'ö': [0, 1900, 0, 0],
+  'ò': [1700, 1950, 0, HANDEL], 'è': [HANDEL, HANDEL, 1500, 1870], 'ì': [HANDEL, HANDEL, 1550, 1605], 'ñ': [1570, 1900, 1550, 1670], 'ù': [HANDEL, HANDEL, HANDEL, HANDEL], 'ź': [1800, 1920, 1800, 1860], 'ĉ': [1800, 1920, 1800, 1879]
 };
 const OBSTZEIT = {
   apfel: [0, 1900, 0, 1871], birne: [0, 1900, 0, 0], kirsche: [0, 1900, 0, 1871], zwetschge: [0, 1900, 0, 1871], olive: [HANDEL, HANDEL, 0, 1908], feige: [0, 1924, 0, 1650], zitrone: [1650, 1924, 1000, 1870],
-  kaki: [HANDEL, HANDEL, 1870, 0], yuzu: [HANDEL, HANDEL, HANDEL, 0], ume: [HANDEL, HANDEL, HANDEL, 0], banane: [1850, 1945, 1850, 1870]
+  kaki: [HANDEL, HANDEL, 1870, 0], yuzu: [HANDEL, HANDEL, HANDEL, 0], ume: [HANDEL, HANDEL, HANDEL, 0], banane: [1850, 1945, 1850, 1870], pfirsich: [0, 1924, 0, 0], maulbeere: [1550, HANDEL, 0, 0]
 };
-const WALDZEIT = { linde: [0, 1900, 0, HANDEL], birke: [0, 0, 0, 0], eiche: [0, HANDEL, 0, 0], walnuss: [0, HANDEL, 0, 1700], kiefer: [0, 1900, 0, 0], ahorn: [1850, HANDEL, 1850, 0], pinie: [1850, HANDEL, 0, HANDEL], zypresse: [1850, HANDEL, 0, HANDEL], steineiche: [1850, HANDEL, 0, HANDEL] };
+const WALDZEIT = { linde: [0, 1900, 0, HANDEL], birke: [0, 0, 0, 0], eiche: [0, HANDEL, 0, 0], walnuss: [0, HANDEL, 0, 1700], kiefer: [0, 1900, 0, 0], ahorn: [1850, HANDEL, 1850, 0], pinie: [1850, HANDEL, 0, HANDEL], zypresse: [1850, HANDEL, 0, HANDEL], steineiche: [1850, HANDEL, 0, HANDEL], goetterbaum: [1780, HANDEL, 1760, 0], gleditschie: [1700, HANDEL, 1720, HANDEL] };
 // Nordamerika meint die Ostküste. Heimisch: Mais, Bohne, Kürbis, Topinambur, Erdbeere; das Übliche aus Europa kam mit den Siedlern ab 1625 (gerundet, geschätzt).
 const NAZEIT = {
-  kult: { heimisch: 'BQulR', siedler: 'bMKCZSLUDNJXAHVctsmhjqWréóáEöa', T: 1800, P: 1720, I: 1800, Y: 1920, e: 1800, o: 1900, f: 1800, G: 1900, handel: 'Fpdyingú' },
-  obst: { apfel: 1625, birne: 1630, kirsche: 1630, zwetschge: 1630, feige: 1900, olive: HANDEL, zitrone: HANDEL, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: HANDEL },
-  wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL },
-  nutz: { huhn: 1625, biene: 1640, ente: 1625, schaf: 1625, ziege: 1625, seide: HANDEL }
+  kult: { heimisch: 'BQulRñ', siedler: 'bMKCZSLUDNJXAHVctsmhjqWréóáEöaòźĉ', è: 1720, ì: 1650, ù: 1950, T: 1800, P: 1720, I: 1800, Y: 1920, e: 1800, o: 1900, f: 1800, G: 1900, handel: 'Fpdyingú' },
+  obst: { apfel: 1625, birne: 1630, kirsche: 1630, zwetschge: 1630, feige: 1900, olive: HANDEL, zitrone: HANDEL, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: HANDEL, pfirsich: 1625, maulbeere: 1625 },
+  wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: 1784, gleditschie: 0 },
+  nutz: { huhn: 1625, biene: 1640, ente: 1625, schaf: 1625, ziege: 1625, seide: HANDEL, taube: 1625 }
 };
 const zeitSpalten = (pre, T) => Object.fromEntries(Object.entries(T).map(([k, a]) => [pre + k, Object.fromEntries(['mitteleuropa', 'nordeuropa', 'mittelmeer', 'ostasien'].map((w, i) => [w, a[i]]))]));
 const ZEIT = Object.assign({
@@ -40,16 +42,18 @@ const ZEIT = Object.assign({
   'stil:gartenhaus': 0, 'stil:rustico': 0, 'stil:naya': 0, 'stil:engawa': 0, 'stil:kiste': 0,
   // unter Glas und Folie, Beetformen
   'huelle:kasten': { mitteleuropa: 1600, nordeuropa: 1850, mittelmeer: 1600, alle: 1850 }, 'huelle:tunnel': 1955, 'huelle:haus': 1850, 'huelle:auto': 1960,
-  'form:huegel': 1965, 'form:spirale': 1978, 'form:keyhole': { ostafrika: 1995, alle: 2005 }, 'form:rinne': 1970,
+  'form:huegel': 1965, 'form:spirale': 1978, 'form:keyhole': { ostafrika: 1995, alle: 2005 }, 'form:rinne': 1970, 'form:ring': { nordamerika: 1970, alle: NIE }, 'form:auto': { nordamerika: 1970, alle: NIE },
   // Ausbauten mit Technik
   'up:bench': 0, 'up:tools': 0, 'up:pump': 1950, 'up:hahn': 1880, 'up:sprinkler': 1900, 'up:gefaelle': 1965, 'up:tank500': 0, 'up:schirm': 1970, 'up:stromkreis': 1900, solar: 1995,
   // Möbel
   'deko:plastikstuhl': 1960, 'deko:holzbank': 0, 'deko:gelbebank': 0, 'deko:metalltisch': 1850, 'deko:seidenlaterne': { ostasien: 0, alle: 1870 }, 'deko:dusche': 1900, 'deko:monobloc': 1972, 'deko:regal': 1900, 'deko:brunnen': 0, 'deko:kuebel': 0,
+  'deko:casita': { nordamerika: 1960, alle: NIE }, 'deko:kabelrolle': { nordamerika: 1920, alle: NIE }, 'deko:stumpf': { nordamerika: 0, alle: NIE }, 'deko:schild': { nordamerika: 0, alle: NIE }, 'deko:radio': { nordamerika: 1955, alle: NIE },
   // Tiere
   'pet:hund': 0, 'pet:katze': 0, 'pet:schildkroete': { mittelmeer: 0, levante: 0, alle: 1850 },
   'nutz:huhn': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 0 }, 'nutz:biene': { mitteleuropa: 0, nordeuropa: 1930, mittelmeer: 0, ostasien: 0 }, 'nutz:ente': { mitteleuropa: 1950, nordeuropa: 1950, mittelmeer: 1950, ostasien: 0 },
-  'nutz:schaf': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:ziege': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:seide': { mitteleuropa: 1750, nordeuropa: HANDEL, mittelmeer: 1200, ostasien: 0 },
+  'nutz:schaf': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:ziege': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:seide': { mitteleuropa: 1750, nordeuropa: HANDEL, mittelmeer: 1200, ostasien: 0 }, 'nutz:taube': { alle: 0 },
   // Leerlauf und Kleidung; was hier nicht steht (Hemd, Rock, Strohhut …), ist alt
+  'pants:schlag': 1965, 'hat:stirnband': 0, 'hat:kopftuch': 0,
   'geste:phone': 2005,
   'hat:kappe': 1850, 'hat:basecap': 1950, 'hat:basken': 1850, 'hat:fischer': 1900, 'hat:sugegasa': { ostasien: 0, alle: 1950 }, 'topArt:tee': 1920, 'topArt:pulli': 1890, 'topArt:badeanzug': 1900, 'pants:latz': 1890, 'pants:shorts': 1930,
   'bootArt:gummi': 1855, 'glasses:rund': 1300, 'glasses:eckig': 1900, 'glasses:sonnenbrille': 1930, 'over:hanten': { ostasien: 1700, alle: 1950 }, 'pattern:passe': { nordeuropa: 1950, alle: 1960 },

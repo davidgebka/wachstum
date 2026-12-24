@@ -203,7 +203,9 @@ const drawAir = (g, A, f) => {
   fP(g, GETC.luftSchnabel, [[44, 12], [47.5, 13.5], [44, 14.5]]); fE(g, 41.5, 12, 0.9, 0.9, GETC.luftGlanz);
   if (f) fP(g, A.wing, wing(false));
 };
-const airT = {}; Object.keys(AIR).forEach((k) => { [0, 1].forEach((f) => { airT[k + f] = hiTex(56, 28, (g) => drawAir(g, AIR[k], f)); }); });
+// Alle anderen Arten, die ein Paket in die Luft schickt (Möwe, Bienenfresser): Farben aus dem Vogelbild, Größe g gegen eine Schwalbe; BIRDX sichel = Sichelflügel
+const AIRF = Object.assign({}, AIR); REG.birds.filter((b) => b.wo === 'luft' && !AIR[b.k]).forEach((b) => { const F = GETC.voegel[b.k], X = BIRDX[b.k]; AIRF[b.k] = { back: F.back, wing: F.wing || F.back, belly: F.belly, throat: F.breast || F.head, sickle: X.sichel, g: Math.max(1, Math.min(2.4, X.w / 0.15)) }; });
+const airT = {}; Object.keys(AIRF).forEach((k) => { [0, 1].forEach((f) => { airT[k + f] = hiTex(56, 28, (g) => drawAir(g, AIRF[k], f)); }); });
 // ---------- Insekten, Schnecken, Würmer ----------
 const humT = [0, 1].map((f) => hiTex(40, 36, (g) => {
   fE(g, 18, f ? 9 : 11, 7, 4.5, GETC.hummelFluegel1, f ? -0.7 : -0.3); fE(g, 25, f ? 9 : 11, 6, 4, GETC.hummelFluegel2, f ? 0.7 : 0.3);
@@ -540,11 +542,11 @@ const animSwal = (t, d, dd) => {
   const ks = airOn(d), on = !st.roots && ks.length && WX.rain[dd] < 2 && WX.tmax[dd] > 12, low = swalLow(dd);
   SWAL.forEach((S) => {
     if (!on) { S.m.visible = false; return; }
-    S.k = ks[(S.i + d) % ks.length]; S.m.userData.kind = S.k;
-    const k = t / 1000, i = S.i, seg = S.k === 'segler', x = LAWN.x + Math.sin(k * (0.31 + i * 0.07) * (seg ? 1.4 : 1) + i * 2.1) * LAWN.w * 0.45, z = LAWN.z + Math.sin(k * (0.47 + i * 0.05) + i) * LAWN.d * 0.42;
+    S.k = ks[(S.i + Math.floor(d)) % ks.length]; S.m.userData.kind = S.k;
+    const k = t / 1000, i = S.i, A = AIRF[S.k], seg = !!A.sickle, x = LAWN.x + Math.sin(k * (0.31 + i * 0.07) * (seg ? 1.4 : 1) + i * 2.1) * LAWN.w * 0.45, z = LAWN.z + Math.sin(k * (0.47 + i * 0.05) + i) * LAWN.d * 0.42;
     const y = (low ? 0.45 + i * 0.1 : (seg ? 3.2 : 2.6) + i * 0.25) + Math.sin(k * 1.3 + i) * 0.12;
     faceTo(S.m, x - S.px, z - S.pz); S.px = x; S.pz = z;
-    showFlat(S.m, x, y, z, airT[S.k + ((Math.floor(t / (seg ? 80 : 110)) + i) % 5 < 2 ? 1 : 0)]);
+    S.m.userData.w = 0.22 * (A.g || 1); S.m.userData.h = 0.11 * (A.g || 1); showFlat(S.m, x, y, z, airT[S.k + ((Math.floor(t / (seg ? 80 : 110)) + i) % 5 < 2 ? 1 : 0)]);
   });
 };
 // ---------- Hummeln und Schmetterlinge ----------

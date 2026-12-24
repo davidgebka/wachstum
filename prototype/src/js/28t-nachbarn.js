@@ -3,6 +3,10 @@
 // dank: was sie nach 1, 3 und 6 Geschenken mitbringen, { art: 'mat', z, b } | { art: 'karren', n } | { art: 'samen', k } | { art: 'kabel' }.
 // st.nb = { id: { f: Geschenke, l: Tagnummer, ab der wieder ein Wunsch kommt, w: { k, kg, y, d } | null } }. Es wünscht sich immer nur einer etwas,
 // und immer etwas, das im Garten wächst. Ein Wunsch, der liegen bleibt, vergeht ohne Folgen.
+// Wandbild (85z5-wandbild.js): Himmel und drei Motive
+const WANDK = { h: ['tag', 'abend', 'nacht'], m: ['sonne', 'blume', 'taube', 'tomate', 'hand', 'conga', 'herz', 'falter', 'mais'] };
+const sanWand = (w) => (w && typeof w === 'object' && WANDK.h.includes(w.h) && Array.isArray(w.m) && w.m.length === 3 && w.m.every((k) => WANDK.m.includes(k)) ? { h: w.h, m: w.m.slice() } : null);
+const SPERR = 14; // alle zwei Wochen steht Sperrmüll am Bordstein, sobald der eigene Schutt weg ist
 const NBWUNSCH = 24, NBPAUSE = 9, NBDANK = [1, 3, 6], NBHILF = 10; // Tage, die ein Wunsch gilt; Ruhe danach; Geschenke je Dank; Tage zwischen zwei Hilfen
 const nbListe = () => REG.nachbarn || [], nbVon = (id) => nbListe().find((q) => q.id === id), nbSt = (id) => (st.nb && st.nb[id]) || { f: 0, l: 0, w: null };
 const nbDa = (q) => GARD.beds.length >= (q.ab || 0) || nbSt(q.id).f > 0;

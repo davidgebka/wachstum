@@ -27,6 +27,7 @@ const passantRuf = (p) => { const w = p.nb && nbWunsch(); ruf(p.m, p.nb ? wahl(w
 const passantTipp = (p, t = performance.now()) => { if (p.nb) { nbDialog(p.nb.id); return; } p.st = 'schau'; p.t0 = t; passantRuf(p); if (!FIG.act && !FIG.path.length && !FIG.queue) { FIG.look = { x: p.x, z: p.z }; FIG.act = { pose: 'reach', until: t + 1200, t0: t }; say(sayV('nb_gruss'), 2600); } };
 const fensterTipp = (q) => { const n = nbListe().find((x) => x.fenster != null && FENS.L[x.fenster === 'oma' ? FENS.oma : x.fenster] === q); if (n && nbDa(n)) { nbDialog(n.id); return; } if (q.wer < performance.now()) { nhRuf(q, performance.now(), 6000); return; } ruf(q.m, wahl(REG.passanten)); };
 [0, 1, 2, 3].forEach((i) => OBJX.push({ k: 'leute' + i, mesh: () => { const p = PASSANT.L[i]; return p && p.da ? p.m : null; }, def: () => null, tipp: () => passantTipp(PASSANT.L[i]) }));
+OBJX.push({ k: 'haube', mesh: () => (haubeP && haubeP.da ? haubeP.m : null), def: () => null, tipp: () => ruf(haubeP.m, wahl(REG.passanten)) });
 OBJX.push({ k: 'fenster', mesh: () => (FENS.G && FENS.G.visible && FENS.G.parent ? FENS.G : null), def: () => null, tipp: () => { const p = tippPkt, N = FENS.G.getWorldPosition(new THREE.Vector3()); if (!p) return false; const q = FENS.L.find((f) => f.m && Math.abs(p.x - N.x - f.x) < FENB * 0.65 && p.y > f.y - 0.1 && p.y < f.y + FENH + 0.1); if (!q) return false; fensterTipp(q); return true; } });
 // ---- Nachbarn: Wunsch, Geschenk, Dank ----
 const nbHat = (w) => haltDa(w.k) >= w.kg - 0.001;
@@ -51,7 +52,8 @@ const nbSchenken = (id) => {
 };
 // jeder gelebte Tag: Wünsche kommen und vergehen, gute Freunde packen mit an; beim Zuschauen verschenkt die Figur selbst
 const nbTag = (d) => {
-  if (!nbListe().length) return; const t = tagNr(st.year, d), w = nbWunsch();
+  if (!nbListe().length) return; const t = tagNr(st.year, d), w = nbWunsch(); pachtTag();
+  if (schuttAn() && !schuttRest() && t % SPERR === 0) { const m = matVon(); GARD.mat = Object.assign({}, m, { z: m.z + 10, b: m.b + 3 }); if (st.speed < 1) toast('Sperrmüll am Bordstein: 10 Ziegel und 3 Bretter sind noch gut.'); }
   if (w) { if (t - tagNr(w.y, w.d) > NBWUNSCH) st.nb[w.q.id] = { f: nbSt(w.q.id).f, l: t + NBPAUSE, w: null }; }
   else if (d >= jt(120, 's') && d <= jt(310, 'a')) {
     const L = nbListe().filter((q) => nbDa(q) && nbSt(q.id).l <= t).map((q) => ({ q, k: nbKann(q, d) })).filter((e) => e.k.length).sort((a, b) => nbSt(a.q.id).f - nbSt(b.q.id).f || nbSt(a.q.id).l - nbSt(b.q.id).l)[0];

@@ -123,7 +123,7 @@ const sunSamples = (d) => {
   const o = []; const [v, z] = sonnTag(), hm = mittag(); for (let h = hm + v; h <= hm + z + 1e-6; h += 0.5) { const q = sunAt(d, h); if (q.el < 0.09) continue; o.push([-Math.sin(q.az), Math.cos(q.az), Math.sin(q.az) * Math.cos(q.el), Math.sin(q.el), -Math.cos(q.az) * Math.cos(q.el), Math.tan(q.el)]); }
   return (sunCache[key] = o);
 };
-const HF0 = { W: 0.18, T: 0.68, P: 0.3, Q: 0.16, L: 0.3, G: 0.24, M: 0.22, R: 0.1, U: 0.68, Y: 0.35, X: 0.4, A: 0.35, H: 0.55, V: 0.25, I: 0.45, c: 0.25, t: 0.15, s: 0.35, m: 0.35, h: 0.3, u: 0.9, j: 0.62, q: 0.75, l: 0.85 };
+const HF0 = kat('HF0', { W: 0.18, T: 0.68, P: 0.3, Q: 0.16, L: 0.3, G: 0.24, M: 0.22, R: 0.1, U: 0.68, Y: 0.35, X: 0.4, A: 0.35, H: 0.55, V: 0.25, I: 0.45, c: 0.25, t: 0.15, s: 0.35, m: 0.35, h: 0.3, u: 0.9, j: 0.62, q: 0.75, l: 0.85 });
 const sizeAt = (c, d) => { const p = phaseOf(c, d); if (!p) return [0, 0]; const g = SS(p.a, p.m, d), sc = p.s0 + (p.s1 - p.s0) * g; if (ranktHoch(c.b, p)) return [0.5 * sc, 1 + (sc - 1) * 0.25]; /* am Gerüst: schmal und locker */ return [(HF0[p.k] || 0.18) * sc, p.k === 'T' ? 1 + (sc - 1) * 0.5 : sc]; };
 // Baumkronen als Kugeln je Lichttag: Mitte, Radius mit Laub (kahl wirft der Baum im Modell keinen Schatten)
 let tlC = [-1, null];
@@ -218,7 +218,8 @@ const pheno = (c) => {
 // Blattläuse: Anfälligkeit je Kultur (Schwarze Bohnenlaus, Mehlige Kohlblattlaus, Salatblattlaus …)
 const APH = kat('APH', { W: 0.4, B: 1, K: 0.8, S: 0.7, E: 0.5, Q: 0.4, P: 0.4, T: 0.3, b: 0.3, F: 0.2, U: 0.4, Y: 0.3, N: 0.5, D: 0.2, J: 0.4, X: 0.3, A: 0.4, H: 0.6, V: 0.3, I: 0.5, c: 0.05, t: 0, s: 0.05, m: 0.2, l: 0.3 });
 // Blüten für Nützlinge (Schwebfliegen, Marienkäfer, Florfliegen): Ringelblume, Phacelia, blühendes Basilikum
-const insectary = (p, d) => (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'X' && bloomX(p, d)) || (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'b' && d > p.m - 5);
+const BLUMEN = kat('BLUMEN', { X: 1 }); // blühen im Fenster BLOOMW und locken Nützlinge und Bestäuber an
+const insectary = (p, d) => (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (BLUMEN[p.k] && bloomX(p, d)) || (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'b' && d > p.m - 5);
 // ---------- Tiere mit Wirkung ----------
 // Nachbarskatze: Besuche aus einem eigenen Zufallsstrom je Jahr und Ort (wie das Wetter, unabhängig von Spiel und Ansicht),
 // an trockenen Tagen, im Sommerhalbjahr öfter. Offene, lockere Erde lädt zum Scharren ein: frisch gesäte Felder

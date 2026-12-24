@@ -131,6 +131,7 @@ const SAYS = {
   nt_laub: ['Trocken gepflückt, das reicht ein paar Tage.'],
   nt_kokon: ['Ein Faden, fast einen Kilometer lang.', 'Wie das glänzt!'],
   nt_seide: ['Aus eigener Seide!', 'Ganz leicht und glatt.'],
+  nt_flug: ['Und hoch mit euch!', 'Eine Runde über die Dächer!'],
   nt_fuehr: ['Mir nach, im Gänsemarsch!', 'Auf geht\'s, Schnecken suchen!'],
   nt_raum: ['Mehr Platz für euch.', 'Jetzt kann der Honig kommen.'],
   nt_honig: ['Mmh, wie das duftet!', 'Flüssiges Gold.', 'Einen Löffel darf ich probieren.'],

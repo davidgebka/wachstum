@@ -17,7 +17,7 @@ const brandmauer = (s, art) => {
   const a = quer ? -0.2 - L.d / 2 - (n ? 1.9 : 0.1) : -L.w / 2 - 0.55 + nW, b = quer ? -0.2 + L.d / 2 + 0.4 : L.w / 2 + 0.55 - nO, l = b - a;
   // Koordinaten der Gruppe: x längs, +z zum Garten
   G.position.set(quer ? (s === 'W' ? -1 : 1) * (L.w / 2 + 0.05 + d / 2) : (a + b) / 2, 0, quer ? (a + b) / 2 : -0.2 - L.d / 2 - 0.05 - d / 2); G.rotation.y = { N: 0, W: Math.PI / 2, O: -Math.PI / 2 }[s];
-  const hell = !rueck, seite = lam(TOPF.holz), wand = new THREE.Mesh(new THREE.BoxGeometry(l, H + 0.46, d), [ziegelM(d, H, hell), ziegelM(d, H, hell), seite, seite, ziegelM(l, H, hell), seite]); wand.position.y = H / 2 - 0.23; wand.receiveShadow = true; G.add(wand, Z); G.userData.zier = Z;
+  const hell = !rueck, seite = lam(TOPF.holz), wand = new THREE.Mesh(new THREE.BoxGeometry(l, H + 0.46, d), [ziegelM(d, H, hell), ziegelM(d, H, hell), seite, seite, ziegelM(l, H, hell), seite]); wand.position.y = H / 2 - 0.23; wand.receiveShadow = true; G.add(wand, Z); G.userData.zier = Z; G.userData.mass = { l, f: d / 2 + 0.012 };
   const f = d / 2 + 0.012; if (rueck) rueckseite(T, Z, l, H, d, f); else brandspuren(T, l, H, d, f, s);
   T.fertig(); BRANDS[s] = G; gelG.add(G); if (!quer && nW + nO) gasseBild(nW ? 'W' : 'O');
 };

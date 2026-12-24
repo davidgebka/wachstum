@@ -1,15 +1,29 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.64",
+ "version": "0.65",
  "datum": "2026-12-24",
  "neu": [
-  "In Süddeutschland gibt es einen Mähroboter (Bauen, Roboter). Er braucht Solarmodule auf dem Schuppen, fährt nur tagsüber und nur bei trockenem Wetter und hält den Rasen kurz.",
-  "Dafür fällt kein Grasschnitt mehr an, und im kurzen Rasen blüht weniger für die Bienen. Wilde Ecken, in denen er nicht mäht, gleichen das fast aus.",
-  "Auf Island baust du dir einen Helfer auf Rollen. Er fährt mit dir durchs Glashaus, trägt den Erntekorb, stellt sich an durstige und reife Beete und gießt am Tag ein Beet selbst.",
-  "Name, Farbe und Eigenart des Helfers wählst du bei den Haustieren. Die Katze fährt manchmal auf ihm mit, und bei Stromausfall schläft er.",
-  "Jeder Ort hat jetzt sein eigenes Jahr: Ligurien 1995, Japan 1985, Island 2030. Was es dort damals noch nicht gab, steht nicht mehr zur Wahl."
+  "Neue Region New York, 1973: eine Baulücke auf der Lower East Side, zwischen Brandwand und Backsteinhaus, mit Bürgersteig, Straße und Leuten, die vorbeikommen.",
+  "Zuerst räumst du Schutt. Aus den Ziegeln und Brettern werden Hochbeete, denn im alten Boden steckt Blei: Salat und Wurzeln isst man dort nicht.",
+  "Fünf Nachbarn kommen mit der Zeit an den Zaun und wünschen sich etwas aus dem Garten. Sie bedanken sich mit Samen, Material und Hilfe beim Schutt.",
+  "Wasser holst du am Hydranten, kahle Streifen begrünst du mit Samenbomben, und im August feiert der Block auf der Straße.",
+  "Neu zu bauen: ein Häuschen mit Veranda (Casita), ein rundes Beet aus Ziegeln, ein Beet in einem alten Auto und ein Wandbild, dessen Motive du aussuchst.",
+  "Neu im Beet: Blattkohl, Okra, Süßkartoffel, Sonnenblume und Recao, dazu Pfirsich und eine Feige, die im Winter eingepackt wird.",
+  "Tauben als Nutztiere: Der Schwarm kreist bei gutem Wetter über dem Block, und manchmal kommt eine fremde Taube mit nach Hause.",
+  "In Ligurien fliegen Möwe und Bienenfresser jetzt als Vögel, vorher waren sie weiße Rechtecke."
  ],
  "frueher": [
+  {
+   "version": "0.64",
+   "datum": "2026-12-24",
+   "neu": [
+    "In Süddeutschland gibt es einen Mähroboter (Bauen, Roboter). Er braucht Solarmodule auf dem Schuppen, fährt nur tagsüber und nur bei trockenem Wetter und hält den Rasen kurz.",
+    "Dafür fällt kein Grasschnitt mehr an, und im kurzen Rasen blüht weniger für die Bienen. Wilde Ecken, in denen er nicht mäht, gleichen das fast aus.",
+    "Auf Island baust du dir einen Helfer auf Rollen. Er fährt mit dir durchs Glashaus, trägt den Erntekorb, stellt sich an durstige und reife Beete und gießt am Tag ein Beet selbst.",
+    "Name, Farbe und Eigenart des Helfers wählst du bei den Haustieren. Die Katze fährt manchmal auf ihm mit, und bei Stromausfall schläft er.",
+    "Jeder Ort hat jetzt sein eigenes Jahr: Ligurien 1995, Japan 1985, Island 2030. Was es dort damals noch nicht gab, steht nicht mehr zur Wahl."
+   ]
+  },
   {
    "version": "0.63",
    "datum": "2026-12-24",
@@ -660,6 +674,6 @@
   }
  ],
  "geplant": [
-  "Neue Regionen, eine nach der anderen: New York, Xochimilco, Levante, Kenia im Jahr 2075, Kerala, die Anden und Aotearoa."
+  "Neue Regionen, eine nach der anderen: Xochimilco, Levante, Kenia im Jahr 2075, Kerala, die Anden und Aotearoa."
  ]
 }

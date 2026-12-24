@@ -190,6 +190,17 @@ const banane0 = () => ({
     { az: 150, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'cavendish', bud: 0 }
   ] }
 });
+// Maulbeere, die sich vor sechs Jahren im Schutt selbst gesät hat
+const maulbeere0 = () => ({
+  id: 'O1', art: 'maulbeere', v: 'weiss', ul: 'saemling', x: 0, z: 0, py: 2020,
+  s: { age: 6, stim: 0, inoc: 0, pop: 0.1, mon: 0, G: [
+    { az: 0, a: 9, L: 1.3, d: 0.9, ws: 1, fw: 4, v: 'weiss', bud: 1.0 },
+    { az: 70, a: 42, L: 0.9, d: 0.85, ws: 0, fw: 4, v: 'weiss', bud: 1.0 },
+    { az: 190, a: 46, L: 0.95, d: 0.8, ws: 1, fw: 4, v: 'weiss', bud: 1.0 },
+    { az: 310, a: 38, L: 0.85, d: 0.85, ws: 0, fw: 4, v: 'weiss', bud: 1.0 },
+    { az: 150, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'weiss', bud: 0 }
+  ] }
+});
 const feigeis0 = () => ({
   id: 'O2', art: 'feige', v: 'dottato', ul: 'wurzel', x: 5.6, z: 0.6, py: 2025,
   s: { age: 5, stim: 0, inoc: 0, pop: 0.1, mon: 0, G: [

@@ -15,6 +15,7 @@ const rastStorm = (d) => { const q = dI(d); return !!(WX.storm && WX.storm[q]) |
 const rastShed = (lx, lz) => { const a = shedAngle(), c = Math.cos(a), s = Math.sin(a); return [SHED.x + lx * c + lz * s, SHED.z - lx * s + lz * c]; };
 // Sitzmöbel: Sitzpunkt auf der Vorderkante, gedreht wie das Möbel (dk.r in Vierteldrehungen, vorn ist +z), Sitzhöhe je Möbel und Region.
 // Die Figur geht zu einem freien Feld davor und setzt sich erst dort hin. Ist davor kein Platz (Bank dicht am Beet), gilt der Sitz als unerreichbar.
+const TISCHE = ['metalltisch', 'kabelrolle'];
 const SITZBANK = ['holzbank', 'gelbebank'], SEATH = { get holzbank() { return bankArt().h; }, gelbebank: 0.48, stuhl: 0.46 }, SEATHIP = 0.42; // Oberkante der Sitzfläche; Gesäß über den Füßen im Bild „sit“
 const seatDir = (dk) => { const a = (dk.r || 0) * Math.PI / 2; return [Math.sin(a), Math.cos(a)]; };
 const seatOf = (dk) => {
@@ -36,8 +37,9 @@ const RASTSPOT = {
   rasenrand: () => ({ k: 'rasenrand', x: LAWN.x + LAWN.w * 0.12, z: LAWN.z + LAWN.d / 2 - 0.45, tx: LAWN.x + LAWN.w * 0.12 + 0.32, tz: LAWN.z + LAWN.d / 2 - 0.4, ty: 0, roof: 0, shade: 0 }),
   mauer: () => (edgeSeiten('trockenmauer').some((s) => s === 'S' || s === 'W') ? { k: 'mauer', x: LAWN.x - LAWN.w / 2 + 0.6, z: LAWN.z + LAWN.d / 2 - 0.5, tx: LAWN.x - LAWN.w / 2 + 0.9, tz: LAWN.z + LAWN.d / 2 - 0.45, ty: 0, roof: 0, shade: 0 } : null),
   baum: () => { const T = GARD.trees.slice().sort((a, b) => Math.hypot(a.x - SHED.x, a.z - SHED.z) - Math.hypot(b.x - SHED.x, b.z - SHED.z))[0]; return T ? { k: 'baum', x: T.x + 0.1, z: T.z + 0.6, tx: T.x + 0.6, tz: T.z + 0.65, ty: 0, roof: 0, shade: 1 } : null; },
+  casita: () => { const o = (GARD.deko || []).find((q) => q.k === 'casita'); if (!o) return null; const [fx, fz] = seatDir(o), v = dekoHalb({ k: 'casita', r: 0 })[1] + 0.18; return { k: 'casita', x: o.x + fx * v, z: o.z + fz * v, tx: o.x + fx * v + fz * 0.5, tz: o.z + fz * v - fx * 0.5, ty: 0, roof: 1, shade: 1 }; },
   bank: () => {
-    const ds = GARD.deko || [], tables = ds.filter((d) => d.k === 'metalltisch');
+    const ds = GARD.deko || [], tables = ds.filter((d) => TISCHE.includes(d.k));
     let best = null, bd = Infinity;
     ds.filter((d) => d.k === 'holzbank').forEach((b) => {
       const s = seatOf(b); if (!s) return;
@@ -48,7 +50,7 @@ const RASTSPOT = {
   },
   stuhl: () => {
     const ds = GARD.deko || [], ch = ds.find((d) => (d.k === 'plastikstuhl' || d.k === 'monobloc') && seatOf(d));
-    return ch ? seatSpot('stuhl', ch, seatOf(ch), tableAt(ds.filter((d) => d.k === 'metalltisch'), ch)) : null;
+    return ch ? seatSpot('stuhl', ch, seatOf(ch), tableAt(ds.filter((d) => TISCHE.includes(d.k)), ch)) : null;
   }
 };
 const rastSpot = (d) => {
@@ -57,12 +59,12 @@ const rastSpot = (d) => {
   const get = (list) => list.map((k) => RASTSPOT[k] && RASTSPOT[k]()).filter(Boolean);
   const bank = RASTSPOT.bank(), baum = RASTSPOT.baum(), stuhl = RASTSPOT.stuhl();
   // Bei Regen: lieber unter einen Baum stellen/setzen; sonst Dachüberstand/Werkbank
-  if (rain) return baum || get(P.regen || ['werkbank', 'schwelle']).filter((x) => x.roof)[0] || get(P.ort)[0] || null;
+  if (rain) return RASTSPOT.casita() || baum || get(P.regen || ['werkbank', 'schwelle']).filter((x) => x.roof)[0] || get(P.ort)[0] || null;
   // Bei Bank + Tisch hat die Bank immer Vorrang (außer es ist heiß/sonnig und die Bank steht in der prallen Sonne)
   if (bank && bank.hasTable && (!hot || bank.shade)) return bank;
   // Sonnig oder heiß: Schatten suchen (schattige Bank, schattiger Stuhl, Baum, Werkbank/Schwelle)
   if (sunny || hot) {
-    const sh = get(['bank', 'stuhl', 'baum', 'werkbank', 'schwelle']).filter((x) => x.shade);
+    const sh = get(['bank', 'stuhl', 'baum', 'casita', 'werkbank', 'schwelle']).filter((x) => x.shade);
     if (sh.length) return sh[0];
   }
   return bank || stuhl || baum || get(P.ort)[0] || null;
@@ -176,7 +178,7 @@ const rastPetAt = (who) => { if (!RAST.on || RAST.phase !== 'sit' || !RAST.spot)
 // ---------- Befehl und Menü ----------
 CMD.rast = () => { if (st.speed >= 1) setSpeed(0.05); if (st.lvl !== 'garden') goGarden(); return rastStart(performance.now(), true); }; // im Zeitraffer erst langsam, sonst ginge der Befehl ins Leere; aus dem Beet zurück in den Garten, dort sitzt die Figur
 // Sitzmöbel antippen: „Hier hinsetzen“ (R2-5.2); null, wenn davor kein Platz ist
-const dekoSitz = (dk) => { const s = ['holzbank', 'gelbebank', 'plastikstuhl', 'monobloc'].includes(dk.k) ? seatOf(dk) : null; return s && seatSpot(SITZBANK.includes(dk.k) ? 'bank' : 'stuhl', dk, s, tableAt((GARD.deko || []).filter((d) => d.k === 'metalltisch'), dk)); };
+const dekoSitz = (dk) => { const s = ['holzbank', 'gelbebank', 'plastikstuhl', 'monobloc'].includes(dk.k) ? seatOf(dk) : null; return s && seatSpot(SITZBANK.includes(dk.k) ? 'bank' : 'stuhl', dk, s, tableAt((GARD.deko || []).filter((d) => TISCHE.includes(d.k)), dk)); };
 CMD.sitz = (id) => { const dk = dekoById(id), sp = dk && dekoSitz(dk); if (!sp) return false; if (st.speed >= 1) setSpeed(0.05); return rastStart(performance.now(), true, sp); };
 CMD.rastEnd = () => rastEnd(performance.now());
 OBJX.push({

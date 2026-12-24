@@ -37,6 +37,7 @@ REGIONS.sued = {
     e: [142, 165], f: [165, 200], o: [1, 1], a: 'Friert in kalten Wintern ab', r: 'Friert in kalten Wintern ab', p: 'Verträgt Winternässe und Dauerfrost nicht',
     d: [205, 232], y: [132, 165], i: [132, 175], n: [85, 150], g: [80, 255],
     é: [140, 165], ó: [130, 180], á: [130, 200], ú: 'Die Sommer sind zu heiß und trocken', ö: [1, 1], banane: 'Erfriert im Winter',
+    ò: [110, 205], è: 'Die Sommer sind meist zu kühl', ì: [140, 160], ñ: [105, 165], ù: [140, 160], ź: [125, 170], ĉ: [105, 170], pfirsich: 1, maulbeere: 1,
     feige: 1, ume: 1, olive: 'Erfriert bei strengem Frost', zitrone: 'Erfriert schon bei leichtem Frost', kaki: 'Der Herbst ist zu kurz, die Früchte reifen nicht', yuzu: 'Erfriert bei strengem Frost'
   },
   win: { W: [140, 162], T: [130, 165], b: [135, 175], M: [90, 165], B: [125, 190], G: [90, 250], K: [85, 210], E: [160, 205], C: [80, 165], Z: [70, 110], S: [75, 235], F: [215, 270], P: [95, 135], Q: [130, 160], R: [1, 1], L: [110, 170], U: [135, 165], Y: [130, 165], D: [70, 245], N: [70, 110], J: [80, 190], X: [95, 200], A: [100, 175], H: [75, 130], V: [110, 170], I: [140, 165], c: [90, 260], t: [100, 250], s: [100, 250], m: [90, 260], h: [80, 115], u: [75, 120], j: [70, 115], q: [70, 120], l: [125, 162] },

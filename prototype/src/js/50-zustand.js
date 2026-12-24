@@ -4,7 +4,7 @@ const CHRC = STYLE.g('figuren').chr; // Hauttöne, Haar-, Kleiderfarben im Stil-
 const CHR = {
   // neue Einträge nur hinten anhängen: gespeichert wird die Stelle in der Liste
   skin: CHRC.skin,
-  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang', 'scheitel', 'pony', 'pferdeschwanz'],
+  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang', 'scheitel', 'pony', 'pferdeschwanz', 'afro'],
   hairC: CHRC.hairC,
   beard: ['keiner', 'stoppel', 'schnurrbart', 'spitzbart', 'vollbart'],
   glasses: ['keine', 'rund', 'eckig', 'sonnenbrille'],
@@ -13,11 +13,11 @@ const CHR = {
   over: PUP_KAT.over.list(), overC: kleidFarben('top', CHRC.top), // zweite Schicht über dem Oberteil
   face: PUP_KAT.face.list(),
   pattern: PUP_KAT.pattern.list(),
-  pants: ['hose', 'latz', 'shorts', 'rock', 'bade'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
+  pants: ['hose', 'latz', 'shorts', 'rock', 'bade', 'schlag'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
   boots: kleidFarben('boots', CHRC.boots),
   bootArt: ['stiefel', 'sandale', 'gummi'],
   bade: ['badeanzug', 'zweiteiler', 'badehose'], badeC: kleidFarben('top', CHRC.top), // Badesachen, getrennt von der Alltagskleidung
-  hat: ['keiner', 'stroh', 'muetze', 'sonne', 'kranz', 'kappe', 'basecap', 'basken', 'fischer'],
+  hat: ['keiner', 'stroh', 'muetze', 'sonne', 'kranz', 'kappe', 'basecap', 'basken', 'fischer', 'kopftuch'],
   extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'seidentuch', 'guertel']
 };
 // Bart aus Teilen, frei kombinierbar. Gespeichert unter den alten Namen, wo es einen gibt, damit bestehende Figuren gleich bleiben
@@ -35,7 +35,7 @@ const badeArt = (ch) => (CHR.bade.includes(ch.bade) ? ch.bade : ch.topArt === 'b
 const badeFarbe = (ch) => (Number.isInteger(ch.badeC) ? ch.badeC : ch.top);
 const badeKleid = (ch) => Object.assign({}, ch, { topArt: badeArt(ch) === 'badehose' ? 'ohne' : badeArt(ch), top: badeFarbe(ch), badet: true, pants: 'bade', pattern: 'uni', over: 'keins', hat: 'keiner', extra: 'keins', wear: '', feet: 'sandale', bootArt: 'sandale' });
 const chrHatsNow = () => {
-  const base = CHR.hat.concat(isFrei('hat:woll') ? ['woll'] : []), rH = typeof REG !== 'undefined' && REG && REG.chr && Array.isArray(REG.chr.hats) ? REG.chr.hats : [];
+  const base = CHR.hat.concat(['woll', 'stirnband'].filter((h) => isFrei('hat:' + h))), rH = typeof REG !== 'undefined' && REG && REG.chr && Array.isArray(REG.chr.hats) ? REG.chr.hats : [];
   rH.forEach((h) => { if (!base.includes(h)) base.push(h); });
   return base;
 };

@@ -50,6 +50,7 @@ const lookOf0 = (c, d) => {
   if (k === 'H') { const fl = d >= 150 && d < 172, pd = d >= 160; return { key: 'H' + (fl ? 'f' : '') + (pd ? 'p' : ''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fl, pd } }; }
   if (k === 'I') { const fr = d < 195 ? '' : d < 228 ? 'g' : 'r'; return { key: 'I' + fr, k, p, sc, wx: sc, o: { fr } }; }
   if (k === 'R') { const fl = d >= 115 && d < 152, fr = d >= 145 && d < 194 ? (d < 157 ? 'g' : 'r') : '', pk = fr === 'r' && birdLoss(BIRDL.R, c.x, c.z, c.b.net, d0) > 0.08; return { key: 'R' + (fl ? 'f' : '') + fr + (pk ? 'p' : ''), k, p, sc, wx: sc, o: { fl, fr, pk } }; }
+  if (NEU[k] && (BLOOMW[k] || HFRUCHT[k])) { const fl = BLOOMW[k] ? bloomX(p, d0) : d0 >= p.m - 45 && d0 < p.m + 40, fr = d0 >= p.m - 6 ? 'r' : d0 >= p.m - 28 ? 'g' : ''; return { key: k + (fl ? 'f' : '') + fr, k, p, sc, wx: sc > 1.6 ? 1 + (sc - 1) * 0.6 : sc, o: { fl, fr } }; }
   return { key: k, k, p, sc, wx: sc };
 };
 const HF = HF0;

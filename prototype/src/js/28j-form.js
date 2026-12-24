@@ -33,9 +33,12 @@ const HUEGELH = [0.5, 0.42, 0.35, 0.29, 0.24, 0.2], HUEGELN = [0.065, 0.055, 0.0
 const sanForm = (f) => (f && FORM[f.k] ? { k: f.k, y: Math.round(Math.max(2000, Math.min(2200, +f.y || 2026))), d: Math.round(Math.max(1, Math.min(366, +f.d || 1))) } : null);
 const formAlter = (b, y) => Math.max(0, y - b.form.y);
 // Höhe über der Beetkante am Ort (x, z), gemessen von der Beetmitte: Hügel und Schlüssellochbeet sind glatt, die Spirale hat Stufen
+const RINGR = [0.36, 0.94], AUTOH = 0.42; // Halbmesser der beiden Ziegelringe als Anteil der halben Breite; Höhe der Erde im Auto
 const formDh = (b, x, z, alter) => {
   const w = b.nx * CELL / 2, d = b.nz * CELL / 2;
   if (b.form.k === 'huegel') { const quer = b.nx >= b.nz, u = quer ? z / d : x / w, v = quer ? x / w : z / d; return HUEGELH[Math.min(5, alter)] * Math.max(0, 1 - u * u) * Math.max(0, 1 - Math.pow(Math.abs(v), 6)); }
+  if (b.form.k === 'ring') { const r = Math.hypot(x / w, z / d); return r < RINGR[0] ? 0.36 : r < RINGR[1] ? 0.18 : 0; }
+  if (b.form.k === 'auto') return AUTOH;
   if (b.form.k === 'keyhole') return 0.2 * Math.max(0, 1 - Math.hypot(x / w, z / d));
   return 0;
 };
@@ -52,11 +55,12 @@ const formFelder = (b) => {
     if (k === 'rinne') { c.dh = FORM.rinne.dh; c.wc = FORM.rinne.wc; return; }
     if (R) { c.ft = R[q]; c.dh = 0.6 * c.ft; c.wc = b.wc * (1.12 - 0.55 * c.ft); return; }
     c.dh = formDh(b, c.x - b.x, c.z - b.z, a);
+    if (k === 'ring' || k === 'auto') { c.wc = b.wc * (k === 'auto' ? 0.9 : 1.05 - 0.6 * c.dh); return; }
     if (k === 'huegel') { const o = c.dh / HUEGELH[Math.min(5, a)], jung = Math.max(0, 1 - a / 6); c.wc = b.wc * (1 - 0.22 * o * jung); c.fn = HUEGELN[a] || 0; c.fr = 1 - 0.2 * o * jung; } else { const w = Math.hypot(c.x - b.x, c.z - b.z); c.wc = b.wc * 1.1; c.fn = 0.05 * Math.max(0.15, 1.15 - w); }
   });
 };
 const formFrueh = (b) => (b.form && b.form.k === 'huegel' ? [14, 14, 7, 7][formAlter(b, st.year)] || 0 : 0); // Tage früher säen: der Kern ist innen 5 bis 8 Grad wärmer
-const formWarm = (b) => (b.form && b.form.k === 'huegel' ? [1, 1, 0.5][formAlter(b, st.year)] || 0 : 0); // Grad in Frostnächten dicht über dem Boden (geschätzt)
+const formWarm = (b) => (b.form && b.form.k === 'huegel' ? [1, 1, 0.5][formAlter(b, st.year)] || 0 : b.form && (b.form.k === 'ring' || b.form.k === 'auto') ? 0.5 : 0); // Grad in Frostnächten dicht über dem Boden (geschätzt)
 const formPasst = (nx, nz, k) => { if (!formFrei(k)) return false; const F = FORM[k], a = Math.min(nx, nz), l = Math.max(nx, nz); return a >= F.min && a <= F.max && l >= F.lang && (F.nx > F.max || l <= F.max) && (!F.gerade || (nx % 2 === 0 && nz % 2 === 0)); };
 // Kräuter in der Spirale: Wer es trocken mag, gehört nach oben. Unten in der Feuchte wächst er weicher und schwächer.
 const KTROCKEN = kat('KTROCKEN', { t: 1, s: 1, r: 1, o: 1 }), KFEUCHT = kat('KFEUCHT', { m: 1, c: 1, J: 1, b: 1, i: 1, X: 1 });

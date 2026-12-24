@@ -28,6 +28,8 @@ const treeBandOn = (t, d) => TACTS.some((e) => e.t === 'band' && e.tr === t.id &
 const grassMulchOn = (b, d) => ACTS.some((e) => e.t === 'gmulch' && e.b === b.id && (e.y || Y0) === st.year && d >= e.d && d - e.d < 28);
 const gmMat = {};
 const gmMatFor = (b) => { const k = b.id + ':' + b.w + 'x' + b.d; if (gmMat[k]) return gmMat[k]; const t = discMulchM.map.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(b.w / 0.8, b.d / 0.8); t.needsUpdate = true; return (gmMat[k] = new THREE.MeshLambertMaterial({ map: t, transparent: true, opacity: 0.8, depthWrite: false })); };
+// Wo es im Winter zu kalt ist, packen die Leute ihre Feige in Teppich und Schnur und stülpen einen Eimer darüber (REG.feigePacken)
+const feigeZu = (t, d) => t.art === 'feige' && !!REG.feigePacken && (d >= jt(335, 'a') || d < jt(85, 's'));
 const updStates = (d, solo) => {
   const q = Math.floor(d);
   const gm = BEDS.map((b) => !solo && grassMulchOn(b, q)), bn = BEDS.map((b) => !solo && b.net), tn = GARD.trees.map((t) => treeNetOn(t, q));
@@ -46,6 +48,7 @@ const updStates = (d, solo) => {
     const tun = new THREE.Mesh(STG.tun, fleeceM); tun.scale.set(wid / 2 + 0.02, 0.32, len + 0.04); if (long) tun.rotation.y = Math.PI / 2; tun.position.set(b.x, b.h, b.z); tun.renderOrder = 2; tun.userData.fleece = b.id; stG.add(tun);
   });
   GARD.trees.forEach((t, n) => {
+    if (feigeZu(t, q)) { const g = treeGeoAt(t, q), R = Math.min(0.62, g.R * 0.72), h = Math.max(1, g.H * 0.92), P = new THREE.Group(), T = bauTeile(P); T.rund(R * 0.42, R, h, 10, TOPF.lehm, 0, h / 2, 0); [0.2, 0.45, 0.7].forEach((v) => T.rund(R * (1 - 0.58 * v) + 0.015, R * (1 - 0.58 * v) + 0.02, 0.03, 10, TOPF.holz, 0, h * v, 0)); T.rund(0.17, 0.13, 0.24, 12, TOPF.schieferblau, 0, h + 0.08, 0, Math.PI); T.fertig(); P.position.set(t.x, 0, t.z); P.userData.feige = t.id; stG.add(P); }
     if (dc[n]) { const m = new THREE.Mesh(STG.disc, dc[n] === 'mulchT' ? discMulchM : discSoilM); m.scale.set(DISCR, DISCR, 1); m.rotation.x = -Math.PI / 2; m.position.set(t.x, 0.012, t.z); m.userData.disc = t.id + ':' + dc[n]; stG.add(m); }
     if (tn[n]) { const g = treeGeoAt(t, q), m = new THREE.Mesh(STG.ball, netM); m.scale.set(g.R * 1.1, Math.max(0.4, (g.H - g.cy) * 1.12), g.R * 1.1); m.position.set(t.x, g.cy, t.z); m.renderOrder = 2; m.userData.netT = t.id; stG.add(m); }
     if (!tf[n] && !tb[n] && !tl[n]) return; const g = treeGeoAt(t, q);

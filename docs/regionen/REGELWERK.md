@@ -97,6 +97,16 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 ### Pflanzen
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
+| `feigePacken` | freiwillig | Feigen werden im Winter eingepackt (nur Bild) |
+
+### Sprache und Ziele
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `pacht` | freiwillig | Pachtvertrag als Ziel, sobald Schutt weg, genug Beete da und Nachbarn beschenkt sind (`67t-blockfest.js`) |
+
+### Pflanzen
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
 | `altboden` | freiwillig | Belasteter Boden: Anteil am Ertrag in Bodenbeeten, Schadstoff und Erklärung. Blatt- und Wurzelgemüse zählt dort nicht als Ernte, Hochbeete lösen das |
 
 ### Tiere
@@ -209,7 +219,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `listSep` | außer Süd | Wort für „und“ in Aufzählungen |
 | `bloomMsg` | außer Süd | Meldungen zur ersten Blüte |
 | `momente` | ja, eigener Wert | Anlässe im Zeitstreifen (Planen): sechs Augenblicke, an denen man das Jahr hier erkennt, `[Gartentag, Name]`, nach Tagen geordnet, Name höchstens 24 Zeichen |
-| `feste` | freiwillig | Festtage (`88c-feste.js`): Gartentag, Name, ein deutscher Satz, Spruch der Figur |
+| `feste` | freiwillig | Festtage (`88c-feste.js`): Gartentag, Name, ein deutscher Satz, Spruch der Figur; `bild: block` baut an dem Tag Tisch und Wimpel auf der Straße auf (`67t-blockfest.js`) |
 | `haltbar` | freiwillig | Ernte haltbar machen (`28f-haltbar.js`): `ort` offen in der Sonne, unter dem Dach oder im Glashaus (`glas`), `sachen` mit Kultur, Menge, Tagen und Jahreszeit, `art` trocken (Standard), gaer (Steintopf) oder glas (einkochen). Fehlt das Feld, gibt es keine Verarbeitung. In Rezepten heißt Getrocknetes `h:id` |
 
 ### Tiere

@@ -6,7 +6,7 @@
 // Wer selten kommt, bekommt weniger Eier, Milch und Honig und hat schlecht gelaunte Tiere.
 const NUTZ = {};
 const NZIEL = []; // Ziele: [Kennung, Name, Text, Art], eingehängt in 88n-nutzziele.js
-const NUTZACT = ['nrunde', 'nfrei', 'nputz', 'nhusch', 'nraum', 'nhonig', 'nschwarm', 'nmilben', 'nfutter', 'nfuehr', 'nweide', 'nschur', 'nwolle', 'nstrick', 'nlock', 'nkaese', 'nraupe', 'nlaub', 'nkokon', 'nschal', 'nlampe'];
+const NUTZACT = ['nrunde', 'nfrei', 'nputz', 'nhusch', 'nraum', 'nhonig', 'nschwarm', 'nmilben', 'nfutter', 'nfuehr', 'nweide', 'nschur', 'nwolle', 'nstrick', 'nlock', 'nkaese', 'nraupe', 'nlaub', 'nkokon', 'nschal', 'nlampe', 'nflug'];
 const RUNDE = { faellig: 3, satt: 4, tief: 0.4 }; // Futter und Wasser reichen vier Tage; ab dem dritten Tag steht die Runde auf der Liste
 const nutzDef = (k) => (NUTZ[k] && REG.nutz && REG.nutz[k]) || null;
 const nutzArten = () => Object.keys(NUTZ).filter((k) => nutzDef(k));

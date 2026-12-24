@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 24. Dezember 2026, `v0.64`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku und Südisland. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 24. Dezember 2026, `v0.65`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -18,7 +18,7 @@
 | **7a** | Gelernt aus Island, für alle Regionen: eine Beetregel, Probespieler, Wasser-Ausbauten am Ort des Problems, zwei Sperren in den Prüfungen | ✅ 24.12. (`v0.61`) |
 | **7b** | Zweiter Spieltest Südisland: eigene Farben, Dunkelheit im Jahreslauf, Türen, Blick in den Schuppen, Badesachen zur Wahl | ✅ 24.12. (`v0.63`) |
 | **R** | [Roboter](#etappe-r--roboter): Mähroboter in Süddeutschland, rollender Helfer auf Südisland | ✅ 24.12. (`v0.64`) |
-| **8** | New York, Community Garden (1973) | in Arbeit |
+| **8** | New York, Community Garden (1973) | ✅ 24.12. (`v0.65`) |
 | **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | danach, einzeln |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
@@ -152,7 +152,7 @@ Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELW
 | Reihenfolge | Region | Zeit | Spielgefühl und neue Technik |
 |---|---|---|---|
 | 7 | **Island**, Gróðurhús ✅ | 2030 | man spielt drinnen; Klima unter Dach, Erdwärme, Kunstlicht |
-| 8 | **New York**, Community Garden | 1973 | Brachfläche, Kisten, Hydrant; Schutt räumen, Boden aufbauen, mit Nachbarn teilen und tauschen. Das Klima ähnelt Süddeutschland und trägt das Spiel nicht allein |
+| 8 | **New York**, Community Garden ✅ | 1973 | Brachfläche, Kisten, Hydrant; Schutt räumen, Boden aufbauen, mit Nachbarn teilen und tauschen. Das Klima ähnelt Süddeutschland und trägt das Spiel nicht allein |
 | 9 | **Xochimilco**, Chinampas | um 1500 | Inselbeete im Kanal, Schlamm als Dünger, fast kein Gießen |
 | 10 | **Levante**, syrisch-orthodoxer Klostergarten | Mittelalter | Hochtal mit kaltem Winter und wenig Regen; Wasser aus dem Kanal nur an bestimmten Tagen, damit es kein zweites Ligurien wird |
 | 11 | **Kenia** | 2075 | Solarpunk, in Kenia verwurzelt: zwei Regenzeiten, Solardächer über den Beeten (Strom und Schatten gegen Licht), Pflanztürme, Wasser aus Nebel und Sand, Teilen mit der Nachbarschaft |
@@ -168,10 +168,13 @@ Mit den Anden sind es elf Regionen, dabei soll es bleiben (E34). Die Mechaniken 
 
 Glashaus in Hveragerði im Jahr 2030, mit heißem Wasser aus der Erde, rosa Lampen, Hummelkasten, Hydroponik, Roboterarm, heißem Topf im Hof und dem kühlen Haus als Erweiterung. Entscheidungen und Stand im [Dossier](regionen/island.txt), Zahlen in [modell.md](modell.md) („Glashaus“). Offen: Luftfeuchte und Schattieren (nur, wenn das Spiel davon besser wird), Quellen für die Schätzungen.
 
+### New York (Etappe 8) ✅
+
+Baulücke auf der Lower East Side im Jahr 1973: Schutt räumen und daraus Hochbeete mauern, Blei im alten Boden, fünf Nachbarn mit Wünschen, Hydrant, Samenbomben, belebter Bürgersteig, Blockfest. Dazu Casita, rundes Beet, Autobeet, Wandbild, Pachtvertrag und Tauben. Entscheidungen und Stand im [Dossier](regionen/newyork.txt), Zahlen in [modell.md](modell.md).
+
 ### Vorher zu klären
 - **Kenia:** Leitbild ist „Africanfuturism“ (Nnedi Okorafor): Die Zukunft wächst aus dem, was es dort gibt (heimisches Gemüse, Hirse, Lehmbau, Stoffe, Swahili und Kikuyu, Baumpflanz-Bewegung), kein Fantasie-Afrika. Draußen, gemeinschaftlich und sonnig, damit es sich von Südisland unterscheidet. Erfundene Technik wird als erfunden gekennzeichnet. Frage an David: heutiges Klima (E11) oder ein heißeres 2075?
 - **Anden:** genauer Ort am Ufer, wie stark der Seestand im Jahr und zwischen den Jahren schwankt, ob und wie man den Zulauf der Gräben regelte, Sprache der Sprechblasen (Aymara ist naheliegend, für die Zeit um 800 aber nicht gesichert), Name auf der Karte. Nach der Zeitregel fehlen dicke Bohnen, Charango, Schafe, Rinder und Hühner; Bronze, Panflöte, *ayni* und Pachamama für diese Zeit prüfen. Danach kommt die Region auf die Weltkarte (E8). Ein Dossier fehlt, ebenso für New York, Kenia und Kerala.
-- **New York:** eigenes Klimapaket oder Szenario auf einer Brachfläche?
 - **Levante:** Standort (an-Nabk oder Homs), Niederschlagsreihe, Schriftbild der Inschriften, Umfang der Liturgie, Quellen nacharbeiten. Sprechblasen Arabisch, Inschriften Syrisch.
 
 ### Was jede Region mitbringt

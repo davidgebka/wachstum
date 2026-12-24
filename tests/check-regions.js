@@ -42,6 +42,9 @@ const voegelClassic = farbe('klassisch', 'getier.voegel'), voegelPaper = farbe('
 catClassic.add('willy'); catPaper.add('willy');
 for (const k of cropKeys) if (!wert(`KULTKEY.test(${JSON.stringify(k)}) && ${JSON.stringify(k)}.length === 1`)) bad(`crop '${k}': Schlüssel ist nicht genau ein Buchstabe`);
 
+// Unbekannte Farbrollen (@Name) malt der Stil in grellem Pink: in keiner Farbtabelle darf eine stehen
+for (const p of wert(`(() => { const o = [], S = new Set(), f = (x, p) => { if (typeof x === 'string') { if (x.toLowerCase() === '#ff00ff') o.push(p); } else if (x && typeof x === 'object' && !S.has(x)) { S.add(x); Object.keys(x).forEach((k) => f(x[k], p + '.' + k)); } }; Object.keys(STYLE.stile.papier).forEach((k) => { if (typeof STYLE.stile.papier[k] === 'object') f(STYLE.g(k), k); }); return o; })()`)) bad(`unknown colour role: ${p}`);
+
 // Pflanzenbilder: jede Kultur braucht Seitenansicht und Draufsicht, und nur Farbrollen, die es in der Palette gibt.
 // (Fehlt die Draufsicht, stürzt das Spiel beim ersten Bild ab: Feigenkaktus, 21.12.)
 const pflBild = read('55-pflanzenbild.js') + read('28i-dauer.js') + read('28j-form.js') + fs.readdirSync(JS_DIR).filter((f) => /^00-neu-/.test(f)).map(read).join('\n');

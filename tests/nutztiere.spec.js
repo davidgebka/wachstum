@@ -63,7 +63,7 @@ test('Hühner anschaffen: Platz antippen, ziehen, bauen, einziehen, Runde machen
 });
 const MITBIENEN = REGIONEN.filter((k) => k !== 'is'); // Island hält statt Bienen einen Hummelkasten
 test('Bienen: Honig nach Pflege und Region, Bestäubung, Schwarm wird zweites Volk, kein Volk stirbt', async () => {
-  for (const [region, von, bis] of jeRegion({ sued: [12, 40], lig: [15, 45], jp: [2, 10] }, MITBIENEN)) {
+  for (const [region, von, bis] of jeRegion({ sued: [12, 40], lig: [15, 45], jp: [2, 10], nyc: [12, 45] }, MITBIENEN)) {
     const p = rechner(region === 'sued' ? {} : { region }); await p.evaluate(setzen, { k: 'biene', runde: 0 });
     const r = await p.evaluate(() => window.__api.tx((o) => { const faul = [o.nutzVorrat('honig'), Math.min(...o.sim().nutz.biene.V.slice(1))]; o.nutzFuell(1, 366); o.neuRechnen(); return [...faul, o.nutzVorrat('honig'), o.sim().nutz.biene.V[366]]; }));
     expect(r[0]).toBe(0); expect(r[1], region).toBeGreaterThan(1); expect(r[2], region).toBeGreaterThan(von); expect(r[2], region).toBeLessThan(bis);

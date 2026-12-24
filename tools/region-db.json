@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.64",
-    "generatedAt": "2026-12-24T10:59:36.890Z",
+    "version": "0.65",
+    "generatedAt": "2026-12-24T12:14:13.196Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -153,6 +153,33 @@
           1
         ],
         "banane": "Erfriert im Winter",
+        "ò": [
+          110,
+          205
+        ],
+        "è": "Die Sommer sind meist zu kühl",
+        "ì": [
+          140,
+          160
+        ],
+        "ñ": [
+          105,
+          165
+        ],
+        "ù": [
+          140,
+          160
+        ],
+        "ź": [
+          125,
+          170
+        ],
+        "ĉ": [
+          105,
+          170
+        ],
+        "pfirsich": 1,
+        "maulbeere": 1,
         "feige": 1,
         "ume": 1,
         "olive": "Erfriert bei strengem Frost",
@@ -2015,6 +2042,33 @@
         "p": "Wird für das Glashaus zu groß",
         "u": "Wird höher als das Glashaus",
         "l": "Wird für das Glashaus zu hoch",
+        "ò": [
+          1,
+          300
+        ],
+        "è": [
+          1,
+          200
+        ],
+        "ì": [
+          1,
+          200
+        ],
+        "ñ": "Wird höher als das Glashaus",
+        "ù": [
+          1,
+          300
+        ],
+        "ź": [
+          1,
+          300
+        ],
+        "ĉ": [
+          1,
+          300
+        ],
+        "pfirsich": "Wird für das Glashaus zu groß",
+        "maulbeere": "Wird für das Glashaus zu groß",
         "olive": 1,
         "yuzu": 1,
         "birne": "Wird für das Glashaus zu groß",
@@ -2980,6 +3034,10 @@
           "Silki úr eigin garði!",
           "Létt eins og ekki neitt."
         ],
+        "nt_flug": [
+          "Upp með ykkur!",
+          "Fljúgið hátt!"
+        ],
         "nt_fuehr": [
           "Allar í röð, komið þið!",
           "Nú leitum við að sniglum."
@@ -3395,6 +3453,40 @@
           "Ahh, heiti potturinn!",
           "Hér er gott að vera.",
           "Snjór á nefinu, hiti á tánum."
+        ],
+        "schutt": [
+          "Einum hjólbörum færra.",
+          "Þessi steinn er enn góður.",
+          "Það er mold þarna undir!"
+        ],
+        "schutt_weg": [
+          "Þá er allt ruslið farið.",
+          "Þvílíkt pláss!"
+        ],
+        "hydrant": [
+          "Vatnið af stað!",
+          "Þá eru tunnurnar aftur fullar.",
+          "Þessi lykill er gulls ígildi."
+        ],
+        "hyd_kuehl": [
+          "Úff, hvað þetta er kalt!",
+          "Ekkert betra í hitanum.",
+          "Komið öll!"
+        ],
+        "nb_gruss": [
+          "Halló! Komið endilega inn.",
+          "Eigðu góðan dag!",
+          "Skoðið ykkur um."
+        ],
+        "nb_dank": [
+          "Handa þér, beint úr beðinu.",
+          "Verði þér að góðu!",
+          "Komdu fljótt aftur."
+        ],
+        "bombe": [
+          "Fljúgðu, litla kúla!",
+          "Í sumar blómstrar hér.",
+          "Við gerum þessa ræmu litríka."
         ],
         "form_bau": [
           "Byrjum á því stóra.",
@@ -4825,6 +4917,8 @@
         ]
       ],
       "treeSay": {
+        "pfirsich": "Ferskjutréð ",
+        "maulbeere": "Mórberjatréð ",
         "banane": "Bananatréð ",
         "feige": "Fíkjutréð ",
         "zitrone": "Sítrónutréð ",
@@ -4865,6 +4959,15 @@
       },
       "listSep": " og ",
       "cropNames": {
+        "ò": "blaðkál",
+        "è": "okra",
+        "ì": "sætar kartöflur",
+        "ñ": "sólblóm",
+        "ù": "langur kóríander",
+        "ź": "drottningarfíflar",
+        "ĉ": "brúðarstjörnur",
+        "pfirsich": "ferskjur",
+        "maulbeere": "mórber",
         "T": "tómatar",
         "U": "gúrkur",
         "I": "paprika",
@@ -5288,6 +5391,36 @@
           1
         ],
         "banane": "Erfriert im Bergwinter",
+        "ò": [
+          120,
+          215
+        ],
+        "è": [
+          150,
+          172
+        ],
+        "ì": [
+          148,
+          168
+        ],
+        "ñ": [
+          115,
+          175
+        ],
+        "ù": [
+          145,
+          165
+        ],
+        "ź": [
+          130,
+          175
+        ],
+        "ĉ": [
+          120,
+          185
+        ],
+        "pfirsich": 1,
+        "maulbeere": 1,
         "birne": 1,
         "kirsche": 1,
         "zwetschge": 1,
@@ -6259,6 +6392,10 @@
           "自分で育てた絹だ！",
           "軽くて、なめらか。"
         ],
+        "nt_flug": [
+          "さあ、飛んでおいで！",
+          "高く、高く！"
+        ],
         "nt_fuehr": [
           "みんな、一列でついておいで！",
           "さあ、なめくじ探しだよ。"
@@ -6659,6 +6796,40 @@
           "はあ、極楽、極楽。",
           "もうちょっと入っていよう。",
           "鼻だけ冷たいや。"
+        ],
+        "schutt": [
+          "また一台ぶん片づいた。",
+          "このレンガ、まだ使える。",
+          "下から土が出てきた。"
+        ],
+        "schutt_weg": [
+          "これで全部片づいた。",
+          "ずいぶん広くなったなあ。"
+        ],
+        "hydrant": [
+          "水、出ろ！",
+          "樽がまたいっぱいになった。",
+          "この鍵は宝物だね。"
+        ],
+        "hyd_kuehl": [
+          "うわあ、冷たい！",
+          "暑い日はこれが一番。",
+          "みんなおいで！"
+        ],
+        "nb_gruss": [
+          "こんにちは。どうぞ中へ。",
+          "よい一日を。",
+          "ゆっくり見ていってね。"
+        ],
+        "nb_dank": [
+          "どうぞ、とれたてだよ。",
+          "召し上がれ。",
+          "また来てね。"
+        ],
+        "bombe": [
+          "飛んでけ、種だんご！",
+          "夏にはここに花が咲くよ。",
+          "この空き地を花でいっぱいに。"
         ],
         "form_bau": [
           "まずは大きいものから。",
@@ -7965,6 +8136,8 @@
         ]
       ],
       "treeSay": {
+        "pfirsich": "桃の木、",
+        "maulbeere": "桑の木、",
         "banane": "バナナの木、",
         "birne": "梨の木、",
         "kirsche": "さくらんぼの木、",
@@ -8000,6 +8173,15 @@
       },
       "listSep": "と",
       "cropNames": {
+        "ò": "コラード",
+        "è": "オクラ",
+        "ì": "さつまいも",
+        "ñ": "ひまわり",
+        "ù": "ロングコリアンダー",
+        "ź": "百日草",
+        "ĉ": "コスモス",
+        "pfirsich": "桃",
+        "maulbeere": "桑の実",
         "é": "唐辛子",
         "ó": "ルタバガ",
         "á": "ケール",
@@ -8342,6 +8524,36 @@
           1
         ],
         "banane": "Trägt hier nur unter Glas",
+        "ò": [
+          200,
+          270
+        ],
+        "è": [
+          115,
+          180
+        ],
+        "ì": [
+          120,
+          170
+        ],
+        "ñ": [
+          80,
+          180
+        ],
+        "ù": [
+          115,
+          170
+        ],
+        "ź": [
+          100,
+          185
+        ],
+        "ĉ": [
+          90,
+          185
+        ],
+        "pfirsich": 1,
+        "maulbeere": 1,
         "zwetschge": 1,
         "kaki": 1,
         "yuzu": 1,
@@ -9347,6 +9559,10 @@
           "Con la mia seta!",
           "Leggera e liscia."
         ],
+        "nt_flug": [
+          "Su, in volo!",
+          "Più in alto!"
+        ],
         "nt_fuehr": [
           "Tutte in fila, dietro a me!",
           "Forza, a caccia di lumache!"
@@ -9747,6 +9963,40 @@
           "Ah, che bel bagno caldo!",
           "Io resto qui ancora un po'.",
           "Solo il naso ha freddo."
+        ],
+        "schutt": [
+          "Una carriola in meno.",
+          "Questo mattone è ancora buono.",
+          "Sotto c'è la terra!"
+        ],
+        "schutt_weg": [
+          "Era l'ultimo mucchio.",
+          "Quanto spazio, adesso!"
+        ],
+        "hydrant": [
+          "Acqua, via!",
+          "I bidoni sono di nuovo pieni.",
+          "Questa chiave vale oro."
+        ],
+        "hyd_kuehl": [
+          "Ahh, che freddo!",
+          "Con questo caldo non c'è di meglio.",
+          "Venite tutti!"
+        ],
+        "nb_gruss": [
+          "Ciao! Entrate pure.",
+          "Buona giornata!",
+          "Date pure un'occhiata."
+        ],
+        "nb_dank": [
+          "Per te, appena raccolto.",
+          "Buon appetito!",
+          "Torna presto."
+        ],
+        "bombe": [
+          "Vola, pallina!",
+          "D'estate qui fiorirà.",
+          "Coloriamo questa striscia."
         ],
         "form_bau": [
           "Prima il grosso, poi il fine.",
@@ -11011,6 +11261,8 @@
         ]
       ],
       "treeSay": {
+        "pfirsich": "Il pesco",
+        "maulbeere": "Il gelso",
         "banane": "Il banano",
         "kaki": "Il cachi",
         "yuzu": "Lo yuzu",
@@ -11050,6 +11302,15 @@
       },
       "listSep": " e ",
       "cropNames": {
+        "ò": "cavolo collard",
+        "è": "gombo",
+        "ì": "patate dolci",
+        "ñ": "girasoli",
+        "ù": "coriandolo lungo",
+        "ź": "zinnie",
+        "ĉ": "cosmee",
+        "pfirsich": "pesche",
+        "maulbeere": "more di gelso",
         "T": "pomodori",
         "b": "basilico",
         "a": "carciofi",
@@ -11262,6 +11523,9 @@
       "gardenName": "The Lot",
       "loc0": "lowereast",
       "trees": [
+        "pfirsich",
+        "maulbeere",
+        "feige",
         "apfel",
         "birne",
         "kirsche",
@@ -11269,40 +11533,44 @@
       ],
       "crops": [
         "T",
-        "b",
-        "M",
+        "I",
+        "é",
+        "ò",
+        "è",
+        "ì",
+        "ù",
         "B",
-        "K",
-        "C",
-        "Z",
-        "S",
-        "P",
+        "l",
         "Q",
-        "R",
-        "L",
-        "E",
-        "F",
-        "G",
         "U",
         "Y",
+        "e",
         "W",
-        "D",
-        "N",
-        "J",
-        "X",
+        "S",
+        "E",
+        "g",
+        "n",
+        "C",
+        "Z",
+        "L",
+        "P",
+        "V",
         "A",
         "H",
-        "V",
-        "I",
-        "c",
+        "D",
+        "N",
+        "R",
+        "q",
+        "b",
+        "J",
+        "o",
         "t",
         "s",
         "m",
-        "h",
-        "u",
-        "j",
-        "q",
-        "l"
+        "ñ",
+        "ź",
+        "ĉ",
+        "M"
       ],
       "tanks": [
         "oelfass"
@@ -11311,117 +11579,125 @@
         "latten"
       ],
       "wald": {
-        "linde": {},
-        "birke": {},
+        "goetterbaum": {},
+        "gleditschie": {},
         "eiche": {},
-        "walnuss": {},
-        "kiefer": {}
+        "birke": {}
       },
       "huelle": {
         "kasten": {
-          "farbe": "holz"
+          "n": "Frühbeet aus alten Fenstern",
+          "farbe": "schnee",
+          "t": "Fenster vom Sperrmüll auf einem Rahmen aus Brettern."
         },
         "tunnel": {
           "farbe": "schiefer"
         },
         "haus": {
+          "n": "Gewächshaus aus alten Fenstern",
           "form": "glas",
-          "farbe": "waldgruen",
-          "sockel": "schiefer"
+          "farbe": "meer",
+          "sockel": "terrakotta",
+          "t": "Fensterrahmen aus abgerissenen Häusern, zusammengeschraubt."
         }
       },
       "rankhilfen": [
-        "spirale",
-        "pyramide"
+        "pyramide",
+        "spalier"
       ],
       "labels": {
-        "tank": "Regentonne",
-        "tankPl": "Regentonnen",
-        "tankCrack": " Die Tonne hat einen Frostriss.",
-        "tank2Add": "Zweite Tonne aufstellen",
-        "tank2Del": "Zweite Tonne abbauen"
+        "tank": "Regenfass",
+        "tankPl": "Regenfässer",
+        "tankCrack": " Das Fass hat einen Riss.",
+        "tank2Add": "Zweites Fass aufstellen",
+        "tank2Del": "Zweites Fass abbauen"
       },
       "gaeste": {
-        "e": [
-          142,
-          165
+        "F": [
+          235,
+          275
+        ],
+        "G": [
+          85,
+          240
+        ],
+        "K": [
+          80,
+          215
+        ],
+        "X": [
+          90,
+          205
+        ],
+        "c": [
+          85,
+          262
+        ],
+        "h": "Verträgt die heißen Sommer schlecht",
+        "j": "Verträgt die heißen Sommer schlecht",
+        "u": [
+          70,
+          118
         ],
         "f": [
-          165,
-          200
+          175,
+          212
         ],
-        "o": [
-          1,
-          1
-        ],
-        "a": "Friert in kalten Wintern ab",
         "r": "Friert in kalten Wintern ab",
+        "a": "Friert in kalten Wintern ab",
         "p": "Verträgt Winternässe und Dauerfrost nicht",
         "d": [
-          205,
-          232
+          210,
+          240
         ],
         "y": [
-          132,
-          165
+          125,
+          172
         ],
         "i": [
-          132,
+          115,
           175
         ],
-        "n": [
-          85,
-          150
-        ],
-        "g": [
-          80,
-          255
-        ],
-        "é": [
-          140,
-          165
-        ],
         "ó": [
-          130,
-          180
+          160,
+          195
         ],
         "á": [
-          130,
-          200
+          85,
+          212
         ],
-        "ú": "Die Sommer sind zu heiß und trocken",
+        "ú": "Die Sommer sind zu heiß",
         "ö": [
           1,
           1
         ],
-        "banane": "Erfriert im Winter",
-        "feige": 1,
-        "ume": 1,
         "olive": "Erfriert bei strengem Frost",
         "zitrone": "Erfriert schon bei leichtem Frost",
-        "kaki": "Der Herbst ist zu kurz, die Früchte reifen nicht",
-        "yuzu": "Erfriert bei strengem Frost"
+        "kaki": 1,
+        "yuzu": "Erfriert bei strengem Frost",
+        "ume": 1,
+        "banane": "Erfriert im Winter"
       },
       "win": {
         "W": [
-          140,
-          162
+          135,
+          165
         ],
         "T": [
-          130,
-          165
-        ],
-        "b": [
-          135,
+          128,
           175
         ],
+        "b": [
+          132,
+          185
+        ],
         "M": [
-          90,
-          165
+          85,
+          168
         ],
         "B": [
-          125,
-          190
+          118,
+          208
         ],
         "G": [
           90,
@@ -11432,96 +11708,96 @@
           210
         ],
         "E": [
-          160,
-          205
+          170,
+          220
         ],
         "C": [
-          80,
-          165
+          82,
+          205
         ],
         "Z": [
-          70,
-          110
+          72,
+          115
         ],
         "S": [
-          75,
-          235
+          72,
+          245
         ],
         "F": [
           215,
           270
         ],
         "P": [
-          95,
-          135
+          80,
+          128
         ],
         "Q": [
           130,
-          160
+          168
         ],
         "R": [
           1,
           1
         ],
         "L": [
-          110,
+          85,
           170
         ],
         "U": [
-          135,
-          165
+          130,
+          185
         ],
         "Y": [
-          130,
-          165
+          125,
+          185
         ],
         "D": [
-          70,
-          245
+          68,
+          262
         ],
         "N": [
-          70,
-          110
+          62,
+          112
         ],
         "J": [
-          80,
-          190
+          78,
+          195
         ],
         "X": [
           95,
           200
         ],
         "A": [
-          100,
-          175
+          85,
+          212
         ],
         "H": [
-          75,
-          130
+          68,
+          115
         ],
         "V": [
-          110,
-          170
+          85,
+          208
         ],
         "I": [
-          140,
-          165
+          135,
+          168
         ],
         "c": [
           90,
           260
         ],
         "t": [
-          100,
-          250
+          90,
+          255
         ],
         "s": [
-          100,
-          250
+          90,
+          255
         ],
         "m": [
-          90,
-          260
+          85,
+          262
         ],
         "h": [
           80,
@@ -11537,123 +11813,153 @@
         ],
         "q": [
           70,
-          120
+          110
         ],
         "l": [
-          125,
-          162
+          115,
+          182
+        ],
+        "é": [
+          135,
+          168
+        ],
+        "ò": [
+          85,
+          220
+        ],
+        "è": [
+          138,
+          172
+        ],
+        "ì": [
+          138,
+          165
+        ],
+        "ù": [
+          132,
+          168
+        ],
+        "e": [
+          135,
+          168
+        ],
+        "g": [
+          75,
+          258
+        ],
+        "n": [
+          75,
+          180
+        ],
+        "o": [
+          1,
+          1
+        ],
+        "ñ": [
+          108,
+          180
+        ],
+        "ź": [
+          118,
+          182
+        ],
+        "ĉ": [
+          110,
+          182
         ]
       },
       "cats": [
         {
-          "id": "willy",
-          "n": "Willy",
+          "id": "papito",
+          "n": "Papito",
           "fell": "getigert",
           "ch": "verschmust",
-          "dig": 1,
+          "dig": 0.7,
           "p": 40,
-          "t": "Willy ist verschmust. Er lässt sich gern kraulen und kommt, wenn man ihn ruft."
+          "t": "Papito gehört zur Bodega an der Ecke. Er schläft auf den Reissäcken und macht nachmittags seine Runde durch den Garten."
         },
         {
-          "id": "luna",
-          "n": "Luna",
-          "fell": "grau",
-          "ch": "Jägerin",
-          "dig": 0.8,
-          "p": 25,
-          "t": "Luna ist eine Jägerin. Sie lauert den Vögeln auf, die fliegen aber rechtzeitig weg. Streicheln mag sie nur kurz."
-        },
-        {
-          "id": "bo",
-          "n": "Bo",
+          "id": "duke",
+          "n": "Duke",
           "fell": "schwarz",
           "ch": "scheu",
           "dig": 0.6,
           "p": 20,
-          "t": "Bo ist scheu. Kommt die Figur zu nah, verschwindet er unter der Hecke."
+          "t": "Duke wohnt auf den Feuerleitern. Von oben hat er alles im Blick."
         },
         {
-          "id": "nala",
-          "n": "Nala",
+          "id": "lola",
+          "n": "Lola",
           "fell": "dreifarbig",
           "ch": "neugierig",
-          "dig": 1.3,
-          "p": 15,
-          "t": "Nala ist neugierig und verspielt. Frisch gesäte Erde findet sie besonders spannend."
+          "dig": 1.2,
+          "p": 22,
+          "t": "Lola steckt den Kopf in jeden Eimer und jede Tüte."
+        },
+        {
+          "id": "smokey",
+          "n": "Smokey",
+          "fell": "grau",
+          "ch": "Jägerin",
+          "dig": 0.8,
+          "p": 18,
+          "t": "Smokey hält die Ratten im Hof in Schach. Dafür bekommt sie vom Fischhändler die Köpfe."
         }
       ],
       "pets": {
         "arten": [
-          "hund",
-          "katze"
+          "katze",
+          "hund"
         ],
-        "start": [
-          {
-            "sp": "hund",
-            "n": "Wolle",
-            "fur": "schwarzweiss",
-            "ears": "schlapp"
-          }
-        ],
+        "start": [],
         "def": {
-          "hund": {
-            "n": "Wolle",
-            "fur": "schwarzweiss",
-            "ears": "schlapp"
-          },
           "katze": {
-            "n": "Minka",
-            "fur": "weiss"
+            "n": "Coco",
+            "fur": "dreifarbig"
           },
-          "schildkroete": {
-            "n": "Schorsch",
-            "panzer": "oliv"
+          "hund": {
+            "n": "Ace",
+            "fur": "braun",
+            "ears": "steh"
           }
         },
         "names": {
-          "hund": [
-            "Wolle",
-            "Fiete",
-            "Bello",
-            "Emma",
-            "Balu",
-            "Rudi"
-          ],
           "katze": [
-            "Minka",
-            "Findus",
-            "Mohrle",
-            "Mimi",
-            "Peterle",
-            "Socke"
+            "Coco",
+            "Midnight",
+            "Peanut",
+            "Reina",
+            "Tiger",
+            "Miles"
           ],
-          "schildkroete": [
-            "Schorsch",
-            "Frieda",
-            "Gustl",
-            "Trudi",
-            "Anton"
+          "hund": [
+            "Ace",
+            "King",
+            "Lucky",
+            "Princesa",
+            "Shaft",
+            "Rocky"
           ]
         }
       },
       "names": {
         "figur": [
-          "Gertrud",
-          "Hannelore",
-          "Rosi",
-          "Erika",
-          "Lena",
-          "Mira",
-          "Aylin",
-          "Paula",
-          "Karl",
-          "Eugen",
-          "Jonas",
-          "Emre",
-          "Matthis",
-          "Toni",
-          "Kim",
-          "Luca"
+          "Carmen",
+          "Yvonne",
+          "Luz",
+          "Gloria",
+          "Debbie",
+          "Lorraine",
+          "Mei",
+          "Iris",
+          "Willie",
+          "Hector",
+          "Leroy",
+          "Tony",
+          "Sal",
+          "Ángel",
+          "Jackie",
+          "Frankie"
         ]
       },
       "gesten": [
@@ -11672,53 +11978,78 @@
         {
           "k": "scrape",
           "p": 0.4
+        },
+        {
+          "k": "notiz",
+          "p": 0.4,
+          "ort": "beet"
+        },
+        {
+          "k": "buch",
+          "p": 0.5,
+          "von": 15,
+          "bis": 20,
+          "wetter": "trocken"
+        },
+        {
+          "k": "ferne",
+          "p": 0.5,
+          "wetter": "trocken"
         }
       ],
       "unkraut": {
-        "stark": 1,
+        "stark": 1.1,
         "arten": [
           {
-            "n": "Vogelmiere",
-            "form": "teppich",
-            "c": "blattgruen",
-            "von": 1,
-            "bis": 170,
-            "t": "Keimt schon bei Kälte und deckt den Boden schnell. Essbar, schmeckt nach jungem Mais."
+            "n": "Beifuß (mugwort)",
+            "form": "kraut",
+            "c": "oliv",
+            "von": 90,
+            "bis": 310,
+            "t": "Kommt aus jedem Wurzelstück wieder. Auf New Yorker Brachen steht er mannshoch."
           },
           {
-            "n": "Giersch",
+            "n": "Portulak (purslane, verdolaga)",
+            "form": "teppich",
+            "c": "maigruen",
+            "von": 145,
+            "bis": 275,
+            "t": "Liebt heiße, offene Erde. In Puerto Rico und Mexiko isst man ihn als Salat."
+          },
+          {
+            "n": "Sämling vom Götterbaum",
             "form": "kraut",
             "c": "waldgruen",
-            "von": 95,
-            "bis": 300,
-            "t": "Kommt aus kleinen Wurzelstücken wieder. Junge Blätter schmecken wie Petersilie."
+            "von": 120,
+            "bis": 290,
+            "t": "Jeder Baum streut Tausende geflügelte Samen. Klein lässt er sich noch leicht ziehen."
           },
           {
-            "n": "Franzosenkraut",
-            "form": "kraut",
+            "n": "Hühnerhirse (crabgrass)",
+            "form": "gras",
             "c": "blattgruen",
-            "von": 150,
-            "bis": 295,
-            "t": "Mag lockeren, gut gedüngten Gemüseboden und stirbt beim ersten Frost."
-          },
-          {
-            "n": "Vogelmiere",
-            "form": "teppich",
-            "c": "blattgruen",
-            "von": 296,
-            "bis": 366,
-            "t": "Keimt im Herbst noch einmal."
+            "von": 135,
+            "bis": 285,
+            "t": "Keimt, sobald der Boden warm ist, und wächst aus jeder Gehwegritze."
           }
         ]
       },
       "fauna": {
-        "schnecke": {
-          "k": "igel",
-          "n": "Igel",
-          "pl": "Igel",
-          "a": "Ein",
-          "d": "Der",
-          "t": "Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er."
+        "bestaeuber": {
+          "k": "hummel",
+          "n": "Hummel (bumblebee)",
+          "pl": "Hummeln",
+          "a": "Eine",
+          "d": "Die",
+          "t": "Eine Östliche Hummel. Sie findet jede Blüte zwischen den Häusern, auch im dritten Stock."
+        },
+        "laut": {
+          "k": "cicala",
+          "n": "Zikade (cicada)",
+          "pl": "Zikaden",
+          "a": "Eine",
+          "d": "Die",
+          "t": "Die Hundstagszikade sirrt im Hochsommer in den Straßenbäumen, lauter als der Verkehr."
         }
       },
       "start": {
@@ -11744,186 +12075,176 @@
       },
       "momente": [
         [
+          80,
+          "Aufräumtag im Frühling"
+        ],
+        [
           105,
-          "Aussaat im Freien"
+          "Letzter Frost"
         ],
         [
-          136,
-          "Eisheiligen vorbei"
+          185,
+          "Unabhängigkeitstag"
         ],
         [
-          175,
-          "Johannistag"
+          230,
+          "Blockfest"
         ],
         [
-          210,
-          "Haupternte"
+          304,
+          "Halloween"
         ],
         [
-          265,
-          "Kürbisse und Äpfel"
-        ],
-        [
-          315,
-          "Martinstag"
+          320,
+          "Erster Frost"
         ]
       ],
       "robo": {},
       "nutz": {
-        "ente": {
-          "rasse": "Indische Laufenten",
-          "t": "Aufrecht wie Flaschen und immer zusammen unterwegs. Bei uns sind sie die bekanntesten Schneckenjäger im Garten.",
-          "stall": "haus",
-          "zaun": "steck",
-          "leg": 1,
-          "farben": [
-            [
-              "schnee",
-              "schnee"
-            ],
-            [
-              "stroh",
-              "bronze"
-            ],
-            [
-              "dunkelholz",
-              "waldgruen",
-              "oliv"
-            ]
-          ],
-          "namen": [
-            "Paula",
-            "Emil",
-            "Trude",
-            "Wackel",
-            "Otto",
-            "Mimi"
-          ]
-        },
-        "biene": {
-          "rasse": "Carnica-Bienen",
-          "t": "Die Kärntner Biene ist in Süddeutschland zu Hause: sanft, früh im Jahr stark und sparsam im Winter.",
-          "kasten": "magazin",
-          "fleiss": 1,
-          "kraft": 1,
-          "schwarm": [
-            0.35,
-            0.85
-          ],
-          "milben": 1,
-          "tracht": [
-            [
-              98,
-              135,
-              1
-            ],
-            [
-              136,
-              160,
-              0.5
-            ],
-            [
-              165,
-              200,
-              0.85
-            ],
-            [
-              201,
-              245,
-              0.22
-            ]
-          ],
-          "ernte": [
-            [
-              140,
-              175
-            ],
-            [
-              190,
-              222
-            ]
-          ]
-        },
-        "schaf": {
-          "rasse": "Ouessant-Schafe",
-          "t": "Die kleinste Schafrasse Europas, kaum kniehoch und leicht genug für einen Garten. Zwei Tiere halten die Wiese kurz.",
-          "horn": 1,
-          "zaun": "weide",
-          "farben": [
-            [
-              "dunkelholz",
-              "tinte"
-            ],
-            [
-              "sand",
-              "bronze"
-            ],
-            [
-              "kohle",
-              "tinte"
-            ]
-          ],
-          "namen": [
-            "Liesel",
-            "Flöckle",
-            "Bruno",
-            "Rosa",
-            "Moritz",
-            "Wolke"
-          ]
-        },
         "huhn": {
-          "rasse": "Sundheimer Hühner",
-          "t": "Eine alte Rasse aus Baden: weiß mit schwarzem Hals und Schwanz, ruhig und zutraulich. Die Eier sind hellbraun.",
+          "rasse": "Rhode Island Reds",
+          "t": "Dunkelrot, robust und fleißig. Die Küken gibt es im Frühjahr beim Geflügelhändler an der Essex Street.",
           "farben": [
             [
-              "schnee",
+              "terrakotta",
               "tinte",
-              "altrosa"
+              "zinnober"
+            ],
+            [
+              "bronze",
+              "tinte",
+              "zinnober"
+            ],
+            [
+              "holz",
+              "tinte",
+              "zinnober"
             ]
           ],
           "ei": "sand",
           "stall": "holz",
           "zaun": "draht",
-          "feind": "ein Marder",
+          "feind": "ein Waschbär",
           "namen": [
-            "Berta",
-            "Frieda",
-            "Hilde",
-            "Lotte",
-            "Elfriede",
-            "Gerda",
-            "Trude",
-            "Paula"
+            "Aretha",
+            "Celia",
+            "Dolores",
+            "Ginger",
+            "Pearl",
+            "Chiquita",
+            "Henrietta",
+            "Ruby"
+          ],
+          "leg": 1.05
+        },
+        "biene": {
+          "rasse": "Italienische Bienen",
+          "t": "Gelb und sanft, die übliche Biene in den USA. In der Stadt finden sie von den Linden bis zu den Fensterkästen immer etwas.",
+          "kasten": "bunt",
+          "fleiss": 1.05,
+          "kraft": 1,
+          "schwarm": [
+            0.35,
+            0.8
+          ],
+          "milben": 0,
+          "tracht": [
+            [
+              100,
+              135,
+              0.7
+            ],
+            [
+              140,
+              165,
+              0.9
+            ],
+            [
+              168,
+              195,
+              1
+            ],
+            [
+              196,
+              250,
+              0.4
+            ],
+            [
+              251,
+              285,
+              0.5
+            ]
+          ],
+          "ernte": [
+            [
+              172,
+              198
+            ],
+            [
+              235,
+              262
+            ]
+          ]
+        },
+        "taube": {
+          "rasse": "Brieftauben und Tippler",
+          "t": "Auf den Dächern der Lower East Side halten viele Leute Tauben. Der Schlag steht im Garten, der Schwarm kreist abends über dem Block.",
+          "farben": [
+            [
+              "schiefer",
+              "meer"
+            ],
+            [
+              "schnee",
+              "schnee"
+            ],
+            [
+              "terrakotta",
+              "sand"
+            ],
+            [
+              "kohle",
+              "meer"
+            ]
+          ],
+          "namen": [
+            "Smokin’ Joe",
+            "Blanca",
+            "Ali",
+            "Duchess",
+            "Chico",
+            "Satin",
+            "Domino",
+            "Queenie"
           ]
         }
       },
       "erweiterung": {
-        "n": "Nachbarstreifen",
-        "t": "Der Streifen im Osten liegt seit Jahren brach. Die Nachbarn geben ihn gern her, aber die Brombeeren haben ihn fest im Griff.",
+        "n": "Grundstück nebenan",
+        "t": "Östlich liegt noch eine Baulücke, voller Schutt und Sperrmüll. Die Stadt hat sie längst vergessen. Gemeinsam mit der Nachbarschaft lässt sie sich räumen.",
         "seite": "O",
-        "m": 6,
-        "bild": "brombeeren",
+        "m": 5,
+        "bild": "bauschutt",
         "schritte": [
           [
             "any",
             3,
-            "Brombeeren roden"
+            "Sperrmüll zur Straße tragen"
           ],
           [
-            "frost",
-            4,
-            "Wurzeln ausgraben"
+            "any",
+            5,
+            "Ziegel und Mörtel wegkarren"
           ],
           [
             "frost",
             3,
-            "Boden lockern und ebnen"
+            "Boden ebnen"
           ],
           [
             "frost",
-            2,
-            "Rasen ansäen"
+            3,
+            "Zaun setzen, Erde verteilen"
           ]
         ]
       },
@@ -11999,7 +12320,7 @@
           "maigruen",
           "schieferblau"
         ],
-        "horizont": "meer",
+        "horizont": "ocker",
         "abstrakt": {
           "farben": [
             "papier",
@@ -12126,63 +12447,96 @@
       "welt": "nordamerika",
       "monobloc": true,
       "hedges": [
-        "wild",
-        "hainbuche",
         "liguster",
+        "forsythie",
+        "wild",
         "tot"
       ],
-      "well": "pumpe",
-      "werkzeug": "stahl",
-      "scheuche": "stroh",
+      "well": "oelschoepf",
+      "werkzeug": "gebraucht",
+      "scheuche": "disco",
       "frei": {
-        "n": "Süddeutschland",
+        "n": "New York",
         "was": [
-          "over:walk"
+          "hat:stirnband"
         ]
       },
       "deko": {
+        "casita": {
+          "n": "Casita",
+          "c": "#6fb0b5",
+          "c2": "#f4c030"
+        },
         "plastikstuhl": {
-          "n": "Gartenstuhl",
-          "c": "#e8ecee",
-          "c2": "#d9ccb0"
+          "n": "Klappstuhl vom Sperrmüll",
+          "c": "#3d862c",
+          "c2": "#e8ecee"
         },
         "monobloc": {
-          "n": "Weißer Monobloc",
-          "c": "#e8ecee",
+          "n": "Plastikstuhl",
+          "c": "#f4c030",
           "c2": "#d9ccb0"
         },
         "holzbank": {
-          "n": "Holzbank",
-          "c": "#b8784e",
-          "c2": "#8c5432"
+          "form": "lehne",
+          "n": "Bunte Bank",
+          "c": "#eb3626",
+          "c2": "#6fb0b5"
+        },
+        "gelbebank": {
+          "n": "Kirchenbank",
+          "c": "#8c5432",
+          "c2": "#543222"
         },
         "metalltisch": {
-          "n": "Metalltisch",
-          "c": "#9a9690",
-          "c2": "#3d6597"
+          "n": "Dominotisch",
+          "c": "#3d862c",
+          "c2": "#9a9690"
         },
         "dusche": {
-          "n": "Außendusche",
-          "c": "#dba074",
+          "n": "Schlauchdusche",
+          "c": "#9a9690",
           "c2": "#3d6597"
         },
         "regal": {
-          "n": "Stahl-Holz-Regal",
+          "n": "Milchkisten-Regal",
           "c": "#9a9690",
-          "c2": "#b8784e"
+          "c2": "#6fb0b5"
         },
         "brunnen": {
-          "n": "Schwengelpumpe",
-          "c": "#543222",
-          "c2": "#9a9690"
+          "n": "Schöpffass",
+          "c": "#3d6597",
+          "c2": "#e8ecee"
+        },
+        "kuebel": {
+          "n": "Schmalzeimer",
+          "c": "#f4c030",
+          "c2": "#eb3626"
         }
       },
       "chr": {
-        "hats": [],
+        "hats": [
+          "kappe",
+          "basecap",
+          "fischer",
+          "kopftuch"
+        ],
         "regen": {
           "farbe": "ocker",
-          "schnitt": "knebel",
-          "stiefel": "ocker"
+          "schnitt": "anzug",
+          "stiefel": "zinnober"
+        },
+        "def": {
+          "top": 0,
+          "topArt": "tee",
+          "pattern": "streifen",
+          "pants": "schlag",
+          "pantsC": 0,
+          "boots": 0,
+          "bootArt": "stiefel",
+          "hat": "keiner",
+          "extra": "keins",
+          "hair": 10
         }
       },
       "anker": [
@@ -12197,101 +12551,878 @@
       ],
       "amb": [
         {
-          "k": "glocke",
+          "k": "verkehr",
           "von": 1,
           "bis": 366,
-          "p": 0.45
+          "p": 1.4
         },
         {
-          "k": "grille",
-          "von": 155,
-          "bis": 260,
-          "p": 1.4
+          "k": "hochbahn",
+          "von": 1,
+          "bis": 366,
+          "p": 0.5
+        },
+        {
+          "k": "fensterradio",
+          "von": 100,
+          "bis": 290,
+          "p": 0.4
+        },
+        {
+          "k": "eiswagen",
+          "von": 135,
+          "bis": 265,
+          "p": 0.25
+        },
+        {
+          "k": "zikade",
+          "von": 190,
+          "bis": 255,
+          "p": 0.5
         }
       ],
       "music": {
-        "voice": "classic",
+        "voice": "rhodes",
         "scale": [
           0,
           2,
-          4,
+          3,
           5,
           7,
           9,
-          11
+          10
         ],
         "penta": [
           0,
-          2,
-          4,
+          3,
+          5,
           7,
-          9
+          10
         ],
         "progs": [
           [
             0,
-            4,
-            5,
+            3,
+            0,
             3
           ],
           [
             0,
-            5,
             3,
-            4
-          ],
-          [
-            5,
-            3,
-            0,
-            4
-          ],
-          [
-            0,
-            3,
-            0,
-            4
-          ],
-          [
-            3,
-            0,
             4,
-            5
+            3
+          ],
+          [
+            0,
+            6,
+            3,
+            0
+          ],
+          [
+            0,
+            2,
+            3,
+            4
           ]
         ],
-        "rootOff": 0,
-        "bpmScale": 1,
-        "densScale": 1
+        "rootOff": -3,
+        "bpmScale": 1.12,
+        "densScale": 0.9
       },
       "birdCalls": [
         {
-          "k": "chirp",
+          "k": "wanderdr",
+          "von": 70,
+          "bis": 220,
           "p": 2
         },
         {
-          "k": "trill",
+          "k": "strtaube",
+          "p": 1.2
+        },
+        {
+          "k": "trauertb",
+          "von": 70,
+          "bis": 250,
           "p": 1
         },
         {
-          "k": "amsel",
-          "p": 1
+          "k": "kardinal",
+          "von": 45,
+          "bis": 230,
+          "p": 1.1
         },
         {
-          "k": "meise",
-          "p": 2
+          "k": "spottdr",
+          "von": 95,
+          "bis": 240,
+          "p": 0.8
         },
         {
-          "k": "rotk",
-          "p": 1
+          "k": "blauhaeher",
+          "p": 0.8
         },
         {
-          "k": "kuckuck",
-          "von": "kuckuckVon",
-          "bis": "kuckuckBis",
-          "p": 0.6
+          "k": "trupial",
+          "von": 122,
+          "bis": 200,
+          "p": 0.5
+        },
+        {
+          "k": "weisskehl",
+          "von": 280,
+          "bis": 366,
+          "p": 0.5
         }
       ],
-      "say": {},
+      "say": {
+        "cover": [
+          "Good night, little bed.",
+          "Blanket on, winter off.",
+          "Rest up. Big year ahead."
+        ],
+        "empty": [
+          "Drain it before it freezes.",
+          "No cracks this winter.",
+          "See you in spring."
+        ],
+        "mend": [
+          "Good as new.",
+          "A little tar goes a long way.",
+          "No more leaks."
+        ],
+        "poop": [
+          "This is not your litter box!",
+          "Gloves on, no big deal.",
+          "Not in the compost, please."
+        ],
+        "net": [
+          "Net is up.",
+          "Those berries are ours.",
+          "Nice and tight."
+        ],
+        "twigs": [
+          "A little hideout.",
+          "Wild corner, on purpose.",
+          "Somebody will move in."
+        ],
+        "nest": [
+          "Rent-free apartment!",
+          "Best view in the neighborhood.",
+          "Now we wait for spring."
+        ],
+        "water": [
+          "Nice and slow.",
+          "Drink up, it is a scorcher.",
+          "All the way down to the roots."
+        ],
+        "spray": [
+          "Get lost, aphids!",
+          "Shower time.",
+          "Under the leaves, too."
+        ],
+        "comp": [
+          "Black gold.",
+          "Thank the worms.",
+          "Lunch is served, plants."
+        ],
+        "leaf": [
+          "That leaf can go.",
+          "Let the air through.",
+          "Much better."
+        ],
+        "braun": [
+          "A little dry stuff in here.",
+          "That takes care of the smell.",
+          "Yesterday’s news. Good for something."
+        ],
+        "kwasser": [
+          "Too dry in here.",
+          "A sip for the worms.",
+          "Damp like a sponge. That is right."
+        ],
+        "weed": [
+          "You again?",
+          "Roots and all.",
+          "Mugwort never quits. Neither do I."
+        ],
+        "slug": [
+          "Gotcha!",
+          "Out you go, pal.",
+          "Not my lettuce."
+        ],
+        "tie": [
+          "A little support.",
+          "Stand up straight, honey.",
+          "Not too tight."
+        ],
+        "fleece": [
+          "Covers for the night.",
+          "Cold one coming.",
+          "Snug as a bug."
+        ],
+        "turn": [
+          "Mix it up!",
+          "Whew, that is a workout.",
+          "Give it some air."
+        ],
+        "roof": [
+          "Roof is on.",
+          "Dry leaves, happy tomatoes.",
+          "Let it rain."
+        ],
+        "cut": [
+          "Just a trim.",
+          "Let the light in.",
+          "Sharp and clean."
+        ],
+        "plant": [
+          "Little seeds, big plans.",
+          "Grow, baby, grow.",
+          "Welcome to the neighborhood."
+        ],
+        "clear": [
+          "Thanks for everything.",
+          "Room for something new.",
+          "That is a wrap."
+        ],
+        "pile": [
+          "A leaf pile for the little guys.",
+          "Winter shelter, right here.",
+          "This stays put."
+        ],
+        "done": [
+          "That is that.",
+          "Nice work!",
+          "I earned a cold drink."
+        ],
+        "pre": [
+          "Egg cartons and a windowsill.",
+          "Start them small.",
+          "They will be up in no time."
+        ],
+        "Tcut": [
+          "Let some sky into that crown.",
+          "One branch at a time.",
+          "The tree says thanks."
+        ],
+        "Tthin": [
+          "Fewer peaches, bigger peaches.",
+          "Sorry, little one.",
+          "It is for the best."
+        ],
+        "TwaterT": [
+          "A big drink for a big tree.",
+          "Down to the roots.",
+          "Take your time."
+        ],
+        "Tdisc": [
+          "Clear around the trunk.",
+          "No weeds here, please.",
+          "Now the soil can breathe."
+        ],
+        "Tstuetz": [
+          "A crutch for that branch.",
+          "Now let it blow."
+        ],
+        "Tsturmobst": [
+          "Still good to eat.",
+          "Pick up what the storm left."
+        ],
+        "TnetT": [
+          "Net over the tree.",
+          "Sorry, birds. Our turn.",
+          "Closed for the season."
+        ],
+        "TmulchT": [
+          "Cover for the roots.",
+          "Keeps the water in.",
+          "Soft ground, happy tree."
+        ],
+        "TfleeceT": [
+          "Wrap up those blossoms.",
+          "Frost will not get you.",
+          "Sleep tight, tree."
+        ],
+        "Tband": [
+          "A belt for the trunk.",
+          "Bugs stop here.",
+          "A little protection."
+        ],
+        "Tleim": [
+          "Sticky ring, all the way around.",
+          "End of the line, ants.",
+          "Careful, this stuff sticks."
+        ],
+        "Tfall": [
+          "Pick them up off the ground.",
+          "Nothing goes to waste.",
+          "Clean under the tree."
+        ],
+        "Trake": [
+          "Leaves in a pile.",
+          "I love that sound.",
+          "Swept and tidy."
+        ],
+        "Tmumien": [
+          "Old fruit out.",
+          "Next year will be better.",
+          "This has to go."
+        ],
+        "Tmonilia": [
+          "That sick branch goes now.",
+          "Before it spreads.",
+          "Get well soon, tree."
+        ],
+        "Tgraft": [
+          "Fingers crossed.",
+          "Two trees, one trunk.",
+          "Wrap it gently."
+        ],
+        "Treiser": [
+          "Nice twig!",
+          "This one goes on another tree.",
+          "Keep it cool."
+        ],
+        "tool_leiter": [
+          "I will borrow the ladder."
+        ],
+        "tool_spaten": [
+          "Where is that shovel?"
+        ],
+        "tool_gabel": [
+          "Getting the fork."
+        ],
+        "tool_rechen": [
+          "The rake is in the box."
+        ],
+        "tool_vlies": [
+          "I will get the cover."
+        ],
+        "tool_kasten": [
+          "I will get the box."
+        ],
+        "tool_schlauch": [
+          "Where did the hose go?"
+        ],
+        "tool_kanne": [
+          "Fill up the can."
+        ],
+        "tool_schirm": [
+          "Got my umbrella."
+        ],
+        "tool_maeher": [
+          "A mower? For what grass?"
+        ],
+        "pick": [
+          "Look at that beauty!",
+          "Straight to the kitchen.",
+          "Grown right here on the block."
+        ],
+        "pet_own": [
+          "{x}, my sweetheart.",
+          "You warm enough, {x}?",
+          "{x}, so soft!"
+        ],
+        "pet_dog": [
+          "{x}, good dog!",
+          "Come here, {x}!",
+          "{x}, you want a scratch?"
+        ],
+        "build_go": [
+          "Back to work.",
+          "Hammer, nails, let us go!",
+          "One board at a time."
+        ],
+        "build_wait": [
+          "Not in this weather.",
+          "Let us sit this one out.",
+          "Coffee first."
+        ],
+        "build_weiter": [
+          "Keep it moving!",
+          "Getting there.",
+          "Almost done."
+        ],
+        "build_done": [
+          "Done! Looking sharp.",
+          "Built from nothing.",
+          "Not bad for a pile of junk."
+        ],
+        "vorh": [
+          "I got an idea.",
+          "Something nice could go here.",
+          "Let us just start."
+        ],
+        "vorh_frage": [
+          "Can I run something by you?",
+          "What do you think?",
+          "We could build something here."
+        ],
+        "rute": [
+          "Old canes out.",
+          "Snip! Berries next year.",
+          "Now it can breathe."
+        ],
+        "gh_waerme": [
+          "A little more heat.",
+          "Pipes are warm.",
+          "That is cozy."
+        ],
+        "gh_licht": [
+          "Lights on.",
+          "Summer in here all year.",
+          "Look at that glow."
+        ],
+        "gh_hummel": [
+          "Welcome, bumblebees!",
+          "Open it gently.",
+          "Now it buzzes again."
+        ],
+        "gh_pinsel": [
+          "One flower at a time.",
+          "Today I am the bee.",
+          "Easy with the brush."
+        ],
+        "gh_naehr": [
+          "Fresh food in the water.",
+          "For the roots.",
+          "The pump is purring."
+        ],
+        "gh_arm": [
+          "You going to help me?",
+          "This one never gets tired.",
+          "Good robot!"
+        ],
+        "gh_aus": [
+          "Blackout!",
+          "Get the candles.",
+          "It will be back."
+        ],
+        "robo_neu": [
+          "Welcome to the garden!",
+          "Go on, roll.",
+          "A little wobbly, but all right."
+        ],
+        "robo_hallo": [
+          "Good job, pal.",
+          "All charged up?",
+          "You sure work hard."
+        ],
+        "gh_topf": [
+          "Ahh, a hot tub!",
+          "I could stay here all day.",
+          "Snow on my nose, warm toes."
+        ],
+        "schutt": [
+          "One less load.",
+          "Hey, this brick is still good.",
+          "There is dirt under here!"
+        ],
+        "schutt_weg": [
+          "No more rubble!",
+          "Look at all this space!"
+        ],
+        "hydrant": [
+          "Water is on!",
+          "Barrels are full again.",
+          "Best wrench on the block."
+        ],
+        "hyd_kuehl": [
+          "Whoa, that is cold!",
+          "Best thing on a hot day.",
+          "Come on in, everybody!"
+        ],
+        "nb_gruss": [
+          "Hey there! Come on in.",
+          "How you doing today?",
+          "Take a look around."
+        ],
+        "nb_dank": [
+          "For you, right from the bed.",
+          "Enjoy it!",
+          "Come back soon."
+        ],
+        "bombe": [
+          "Fly, little seed bomb!",
+          "Flowers here by summer.",
+          "This strip needs some color."
+        ],
+        "form_bau": [
+          "Big pieces first.",
+          "Layer by layer.",
+          "This will be something special."
+        ],
+        "jauche": [
+          "Phew, what a stink! Plants love it.",
+          "Hold your nose and pour.",
+          "Water it down, or it burns."
+        ],
+        "wald_pflanz": [
+          "A tree grows in the city.",
+          "Take your time, big one.",
+          "Shade for somebody’s grandkids."
+        ],
+        "huelle_bau": [
+          "Old windows, new house.",
+          "Measure first.",
+          "Now we can start early."
+        ],
+        "hauf": [
+          "Let some air in.",
+          "Whew, hot in there.",
+          "Crack a window."
+        ],
+        "hzu": [
+          "Close it, keep the heat in.",
+          "Getting chilly.",
+          "Warm and cozy again."
+        ],
+        "pet": [
+          "Hey there, little one.",
+          "So soft.",
+          "Come back soon."
+        ],
+        "th_gen": [
+          "Not a bad spot, this.",
+          "One day at a time.",
+          "I like it here."
+        ],
+        "th_rain": [
+          "Free water!",
+          "Smells like wet sidewalk.",
+          "The plants needed that."
+        ],
+        "th_hot": [
+          "It is a real scorcher.",
+          "You could fry an egg on that sidewalk.",
+          "Where is that hydrant wrench?"
+        ],
+        "th_cold": [
+          "That wind comes right off the river.",
+          "Brr. Where is my scarf?",
+          "Too cold to stand around."
+        ],
+        "th_spr": [
+          "Spring is here, can you feel it?",
+          "Everything wants to grow.",
+          "Time to get my hands dirty."
+        ],
+        "th_sum": [
+          "Everybody is out on the stoop.",
+          "Listen, the ice cream truck!",
+          "Summer in the city."
+        ],
+        "th_aut": [
+          "Look at those colors.",
+          "Sweater weather.",
+          "Pumpkins on every stoop."
+        ],
+        "th_win": [
+          "The city gets quiet when it snows.",
+          "Steam from every manhole.",
+          "Spring will come."
+        ],
+        "th_cat": [
+          "Hey Papito, off duty?",
+          "That cat runs this block.",
+          "You after the mice?"
+        ],
+        "th_bee": [
+          "Busy bees.",
+          "How do you find us in here?",
+          "Thanks for the help, little one."
+        ],
+        "th_bird": [
+          "Morning, robin!",
+          "Who is singing up there?",
+          "Pigeons, circling the roof."
+        ],
+        "th_mor": [
+          "Good morning, New York.",
+          "Coffee, then the garden.",
+          "The city never sleeps, but I did."
+        ],
+        "th_eve": [
+          "Thanks for the day.",
+          "Lights are coming on.",
+          "Nice evening for the fire escape."
+        ],
+        "th_tall": [
+          "Look how tall you got!",
+          "Next stop, second floor.",
+          "Up, up, up."
+        ],
+        "th_wet": [
+          "Soaked!",
+          "Anybody got a towel?",
+          "It will dry."
+        ],
+        "th_phone": [
+          "Got a dime for the phone?",
+          "I should write this down.",
+          "What did the radio say?"
+        ],
+        "th_mowed": [
+          "Nice and even.",
+          "Smells like the park.",
+          "Good cut."
+        ],
+        "th_watch": [
+          "Just looking for a minute.",
+          "Best show in town.",
+          "It all grows by itself."
+        ],
+        "rast_ende": [
+          "All right, back to it!",
+          "That hit the spot.",
+          "Break is over."
+        ],
+        "rast_durst": [
+          "Uh-oh, somebody is thirsty!",
+          "Water first, then lemonade."
+        ],
+        "feed": [
+          "Lunch for the birds.",
+          "Here you go, little ones.",
+          "Long way to spring."
+        ],
+        "scare": [
+          "You watch the beds for me.",
+          "Nice outfit!",
+          "Keep those pigeons on their toes."
+        ],
+        "deko": [
+          "Now we are talking.",
+          "I could sit here all day.",
+          "All it needs is music."
+        ],
+        "pond": [
+          "Small pond, big life.",
+          "You can see the sky in it.",
+          "Quiet today."
+        ],
+        "rinse": [
+          "Quick rinse.",
+          "Clean as a whistle.",
+          "Dirt comes off."
+        ],
+        "boar_schaden": [
+          "Hey! One bite out of every tomato!",
+          "Who has been snacking here?"
+        ],
+        "boar_weg": [
+          "Not today, squirrel.",
+          "Go find a pretzel."
+        ],
+        "boar_zaun": [
+          "Nothing gets through that mesh.",
+          "Tight and tidy."
+        ],
+        "dig_corner": [
+          "Dig here all you want.",
+          "Have fun!",
+          "Just not in the beds."
+        ],
+        "bath": [
+          "A bath for the birds.",
+          "Pool is open!",
+          "Fresh water every day."
+        ],
+        "bath_move": [
+          "This spot is better.",
+          "Now they can see the cat coming.",
+          "Perfect."
+        ],
+        "jacke_an": [
+          "Jacket on, it is pouring.",
+          "Hood up!",
+          "Rain or shine."
+        ],
+        "jacke_kalt": [
+          "Brr, where is my coat?",
+          "One more layer.",
+          "Gloves, too."
+        ],
+        "jacke_aus": [
+          "Ahh, sunshine. Coat off.",
+          "Too warm for this.",
+          "Hang it on the fence."
+        ],
+        "schneemann": [
+          "Let us build a snowman!",
+          "Big one first.",
+          "Three balls and a hat."
+        ],
+        "schneemann_da": [
+          "Done! Hey there, Frosty.",
+          "You are in charge now."
+        ],
+        "schneeball": [
+          "Beat it!",
+          "Just a warning shot."
+        ],
+        "dusche": [
+          "Whoa, cold!",
+          "That feels good."
+        ],
+        "baden": [
+          "Cold, but fresh.",
+          "Just a quick dip."
+        ],
+        "abkuehl": [
+          "Cold water on my face.",
+          "Ahh, much better."
+        ],
+        "follow_next": [
+          "Up next: {x}."
+        ],
+        "free_spot": [
+          "There is still room here."
+        ],
+        "comp_empty": [
+          "Out of compost. More in the fall."
+        ],
+        "no_free_bed": [
+          "All full right now."
+        ],
+        "poop_clean": [
+          "Yuck. Pick it up, and not in the compost."
+        ],
+        "hedge_plant": [
+          "A little green for the fence."
+        ],
+        "hedge_cut": [
+          "Straight as an avenue."
+        ],
+        "craft_scare": [
+          "Two sticks and an old disco shirt."
+        ],
+        "craft_nest": [
+          "Just right for a little bird."
+        ],
+        "fish_feed": [
+          "Just a pinch, thanks."
+        ],
+        "nt_weide": [
+          "Fresh grass, everybody!",
+          "Move that fence over."
+        ],
+        "nt_schur": [
+          "Hold still, almost done.",
+          "Look at all that wool!"
+        ],
+        "nt_wolle": [
+          "Soft and warm.",
+          "That makes a fine hat."
+        ],
+        "nt_kaese": [
+          "This will be good cheese.",
+          "Stir, strain, salt."
+        ],
+        "nt_lock": [
+          "Come here, you rascal!",
+          "Out of the bed, food is over here."
+        ],
+        "nt_raupe": [
+          "Welcome, little worms.",
+          "So small and so hungry."
+        ],
+        "nt_laub": [
+          "Dry leaves, enough for days."
+        ],
+        "nt_kokon": [
+          "One thread, almost a mile long.",
+          "See it shine!"
+        ],
+        "nt_seide": [
+          "Silk from our own garden!",
+          "Light as a feather."
+        ],
+        "nt_flug": [
+          "Up you go!",
+          "Look at them turn!",
+          "Bring me back a stranger."
+        ],
+        "nt_fuehr": [
+          "Single file, come on!",
+          "Slug patrol."
+        ],
+        "nt_raum": [
+          "More room in here.",
+          "One more floor."
+        ],
+        "nt_honig": [
+          "Mmm, smell that!",
+          "Liquid gold.",
+          "Just one spoon, to be sure."
+        ],
+        "nt_milben": [
+          "This is for your own good.",
+          "Ready for winter now."
+        ],
+        "nt_futter": [
+          "Sugar water for the winter.",
+          "Drink up, ladies."
+        ],
+        "nt_schwarm": [
+          "Gotcha!",
+          "Easy now, here is your new home."
+        ],
+        "nt_schwarm_weg": [
+          "Hey, where are you going?",
+          "Wait up!"
+        ],
+        "nt_bau": [
+          "Here comes the house.",
+          "Posts first, then the roof.",
+          "This will be cozy."
+        ],
+        "nt_da": [
+          "Welcome home!",
+          "So, how do you like it?",
+          "You finally made it."
+        ],
+        "nt_runde": [
+          "Everybody is fed.",
+          "Fresh water, plenty of corn.",
+          "Eat up!"
+        ],
+        "nt_ei": [
+          "Still warm.",
+          "Good work, girls.",
+          "Breakfast!"
+        ],
+        "nt_streicheln": [
+          "{x}, how are you doing?",
+          "Sweet {x}.",
+          "There, there, {x}."
+        ],
+        "nt_frei": [
+          "Out you go!",
+          "Have fun, but leave the greens alone."
+        ],
+        "nt_rein": [
+          "All right, everybody in.",
+          "Time to come home."
+        ],
+        "nt_putz": [
+          "Scratch all you want.",
+          "Thanks for the help."
+        ],
+        "nt_husch": [
+          "Shoo, out of there!",
+          "Hey, that is my dinner!"
+        ],
+        "nt_fuchs": [
+          "Oh no, the hatch was open last night.",
+          "Is everybody all right?"
+        ],
+        "nt_zaun": [
+          "Now that bed gets some peace.",
+          "Fence is up."
+        ]
+      },
       "water": {
         "quellen": [
           {
@@ -12327,381 +13458,312 @@
           }
         ]
       },
-      "intro": [],
+      "intro": [
+        [
+          "Willkommen auf der Lower East Side",
+          "New York, 1973. Wo ein Haus stand, liegt jetzt Schutt. Ein paar Leute haben schon Platz für zwei Beete geschaffen. Gefragt hat niemand, aber es beschwert sich auch keiner."
+        ],
+        [
+          "Aus Schutt wird Garten",
+          "Tippe auf einen Schutthaufen, um ihn wegzukarren. Darin stecken Ziegel und Bretter für neue Hochbeete. In der alten Erde steckt Blei: Salat und Wurzeln gehören ins Hochbeet."
+        ],
+        [
+          "Der Block schaut zu",
+          "Am Zaun bleiben Leute stehen. Fünf Nachbarn haben Wünsche und helfen gern zurück. Wasser kommt vom Hydranten am Gehweg."
+        ]
+      ],
       "pause": {
-        "n": "Vesper",
-        "kopf": "Vesper machen",
+        "n": "Pause auf der Bank",
+        "kopf": "Etwas Kaltes trinken",
         "ort": [
-          "werkbank",
-          "schwelle",
-          "rasenrand",
-          "mauer",
           "bank",
-          "stuhl"
+          "stuhl",
+          "casita",
+          "schwelle",
+          "mauer"
         ],
         "heiss": [
-          "baum",
-          "werkbank",
-          "schwelle"
+          "casita",
+          "schwelle",
+          "bank"
         ],
         "regen": [
-          "werkbank",
+          "casita",
           "schwelle"
         ],
-        "schatten": 25,
+        "schatten": 26,
         "dauer": [
-          26,
-          48
+          20,
+          42
         ],
         "essen": [
-          "brot",
-          "radi",
-          "brezel",
-          "speck",
-          "kaese"
+          "pastelillo",
+          "hotdog",
+          "maisbrot"
         ],
         "trinken": [
-          "most",
-          "apfelsaft"
+          "limonade",
+          "pappbecher"
         ],
         "sprueche": [
-          "Zeit für ein Vesper, ha jo.",
-          "Brot, Käs und Most, mehr brauchts nicht.",
-          "Ein Radi, ein Stück Speck, so lässt sich's leben.",
-          "Ich setz mich kurz hin und schau den Pflanzen beim Wachsen zu.",
-          "Die Brezel ist noch warm. Das passt.",
-          "Erst hocke, dann schaffe.",
-          "Ein Schluck Apfelsaft, dann geht's weiter.",
-          "So ein Vesper schmeckt im Garten am besten.",
-          "Pause muss sein, die Beete laufen nicht davon.",
-          "Mei, ist das schön hier. Jetzt erst mal Brotzeit."
+          "Five minutes. The weeds can wait.",
+          "Best seat on the whole block.",
+          "Nothing beats a cold lemonade.",
+          "Somebody turn that radio up.",
+          "Coffee, light and sweet.",
+          "Listen to this city hum."
         ]
       },
       "haltbar": {
         "ort": "sonne",
-        "n": "Haltbar machen",
-        "t": "Schnüre unter dem Dachrand, Steintopf und Einmachgläser. So reicht die Ernte bis in den Winter.",
+        "n": "Vorräte",
+        "t": "Getrocknetes auf dem Rost und Gläser für den Winter.",
         "sachen": [
           {
-            "id": "apfelringe",
-            "n": "Apfelringe",
-            "t": "In Ringe geschnitten, auf die Schnur gefädelt.",
-            "k": "Ap",
-            "kg": 1.2,
-            "tage": 6,
-            "von": 225,
-            "bis": 340,
-            "c": "creme",
-            "form": "ring",
-            "say": "Apfelringe auf die Schnur, wie bei der Oma."
-          },
-          {
-            "id": "hutzeln",
-            "n": "Hutzeln",
-            "t": "Getrocknete Birnen fürs Hutzelbrot.",
-            "k": "Bi",
-            "kg": 1.2,
-            "tage": 9,
-            "von": 225,
-            "bis": 330,
-            "c": "bronze",
-            "form": "kugel",
-            "say": "Des gibt a guts Hutzelbrot."
-          },
-          {
-            "id": "kohlrabikraut",
-            "n": "Kohlrabikraut",
-            "t": "Fein gehobelt, gesalzen und gestampft. Gärt wie Sauerkraut.",
-            "k": "K",
-            "kg": 1,
-            "tage": 21,
-            "von": 140,
-            "bis": 335,
-            "art": "gaer",
-            "c": "papier",
-            "form": "streifen",
-            "say": "Fest stampfen, bis der Saft drübersteht."
-          },
-          {
-            "id": "salzgurken",
-            "n": "Salzgurken",
-            "t": "Mit Dill in der Salzlake.",
-            "k": "U",
-            "kg": 1,
-            "tage": 10,
-            "von": 180,
-            "bis": 285,
-            "art": "gaer",
-            "c": "oliv",
-            "form": "streifen",
-            "say": "Ab in die Lake mit euch."
-          },
-          {
-            "id": "zwetschgenglas",
-            "n": "Eingemachte Zwetschgen",
-            "t": "Mit etwas Zimt im Glas.",
-            "k": "Zw",
+            "id": "pfirsichglas",
+            "n": "Eingemachte Pfirsiche (canned peaches)",
+            "t": "Halbiert, in leichtem Sirup.",
+            "k": "Pf",
             "kg": 1,
             "tage": 1,
             "von": 200,
-            "bis": 300,
+            "bis": 250,
             "art": "glas",
-            "c": "indigo",
+            "c": "ocker",
             "form": "kugel",
-            "say": "Deckel zu, der Winter kann kommen."
+            "say": "Summer in a jar."
           },
           {
-            "id": "tomatenglas",
-            "n": "Tomatensoße im Glas",
-            "t": "Eingekocht, bis der Löffel stehen bleibt.",
-            "k": "T",
-            "kg": 1.5,
-            "tage": 1,
-            "von": 195,
-            "bis": 300,
+            "id": "okraglas",
+            "n": "Eingelegte Okra (pickled okra)",
+            "t": "Mit Essig, Knoblauch und einer Chili im Glas.",
+            "k": "è",
+            "kg": 0.5,
+            "tage": 7,
+            "von": 200,
+            "bis": 285,
             "art": "glas",
+            "c": "oliv",
+            "form": "streifen",
+            "say": "Give it a week, then we talk."
+          },
+          {
+            "id": "chilisosse",
+            "n": "Scharfe Soße (hot sauce)",
+            "t": "Chilis mit Salz vergoren, dann mit Essig püriert.",
+            "k": "é",
+            "kg": 0.3,
+            "tage": 14,
+            "von": 215,
+            "bis": 300,
+            "art": "gaer",
             "c": "zinnober",
-            "form": "kugel",
-            "say": "Rühren, rühren, bloß nicht anbrennen."
+            "form": "streifen",
+            "say": "Careful, this one bites."
+          },
+          {
+            "id": "chilikette",
+            "n": "Getrocknete Chilis",
+            "t": "Auf einer Schnur am Zaun in der Sonne.",
+            "k": "é",
+            "kg": 0.1,
+            "tage": 8,
+            "von": 215,
+            "bis": 295,
+            "c": "zinnober",
+            "form": "bund",
+            "say": "Hang them where the sun hits."
+          },
+          {
+            "id": "gurkenfass",
+            "n": "Saure Gurken (half sours)",
+            "t": "Mit Knoblauch in Salzlake, wie aus dem Fass an der Essex Street.",
+            "k": "U",
+            "kg": 1,
+            "tage": 6,
+            "von": 175,
+            "bis": 290,
+            "art": "gaer",
+            "c": "oliv",
+            "form": "streifen",
+            "say": "Just like on Essex Street."
           }
         ]
       },
       "wild": {
-        "k": "kaninchen",
-        "n": "Wildkaninchen",
-        "t": "Kommt in der Dämmerung und frisst am liebsten Salat, Möhrengrün, Kohlrabi, Bohnen und Petersilie."
+        "k": "hoernchen",
+        "n": "Grauhörnchen (gray squirrel)",
+        "t": "Beißt jede Tomate einmal an und lässt sie liegen. An manchen Tagen ist es eine Ratte, die ganz freundlich schaut und trotzdem Hunger hat."
       },
       "birds": [
         {
-          "k": "spatz",
-          "n": "Haussperling",
+          "k": "strtaube",
+          "n": "Straßentaube (pigeon)",
+          "pl": "Straßentauben",
           "p": [
-            0.8,
-            0.8,
-            0.8,
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.8,
-            0.8
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95
           ],
           "wo": "boden",
           "fh": 1,
           "pt": 1,
-          "t": "Der Haussperling lebt gesellig in Gruppen und nistet unter Dachziegeln. Er badet gern im Staub."
+          "t": "Gehört zu New York wie die Hochbahn. Auf vielen Dächern halten Leute eigene Schwärme."
         },
         {
-          "k": "amsel",
-          "n": "Amsel",
+          "k": "spatz",
+          "n": "Haussperling (house sparrow)",
+          "pl": "Spatzen",
+          "p": [
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Um 1851 in Brooklyn ausgesetzt, heute an jeder Straßenecke."
+        },
+        {
+          "k": "wanderdr",
+          "n": "Wanderdrossel (American robin)",
           "ro": [
             "wurm",
             "beere"
           ],
-          "pl": "Amseln",
+          "pl": "Wanderdrosseln",
           "p": [
-            0.9,
-            0.9,
-            0.9,
-            0.95,
-            0.95,
-            0.95,
-            0.95,
-            0.95,
+            0.25,
+            0.4,
+            0.8,
+            0.92,
             0.95,
             0.95,
             0.9,
-            0.9
+            0.88,
+            0.85,
+            0.75,
+            0.5,
+            0.3
           ],
           "wo": "boden",
-          "pt": 1,
-          "t": "Die Amsel sucht im Rasen nach Würmern und Larven. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen."
-        },
-        {
-          "k": "meise",
-          "n": "Kohlmeise",
-          "ro": [
-            "laus"
-          ],
-          "pl": "Meisen",
-          "p": [
-            0.95,
-            0.95,
-            0.95,
-            0.85,
-            0.85,
-            0.85,
-            0.85,
-            0.85,
-            0.85,
-            0.85,
-            0.95,
-            0.95
-          ],
-          "wo": "sitz",
           "fh": 1,
           "pt": 1,
-          "t": "Die Kohlmeise frisst Raupen und Blattläuse. Mit einem Nistkasten bleibt sie zum Brüten und füttert ihre Jungen viele hundert Mal am Tag."
+          "t": "Zieht Würmer aus der frischen Erde. Ihr Lied ist das erste am Morgen."
         },
         {
           "k": "star",
-          "n": "Star",
+          "n": "Star (starling)",
           "ro": [
+            "laus",
             "beere"
           ],
           "pl": "Stare",
           "p": [
-            0.12,
-            0.12,
-            0.6,
-            0.6,
-            0.6,
-            0.6,
-            0.6,
-            0.6,
-            0.6,
-            0.6,
-            0.12,
-            0.12
-          ],
-          "wo": "boden",
-          "pt": 1,
-          "t": "Der Star glänzt grün und violett und ahmt andere Vögel nach, sogar Handyklingeln. Im Spätsommer mag er Kirschen und Trauben."
-        },
-        {
-          "k": "blaumeise",
-          "n": "Blaumeise",
-          "p": [
             0.85,
             0.85,
             0.85,
-            0.8,
-            0.8,
-            0.8,
-            0.8,
-            0.8,
-            0.8,
-            0.8,
+            0.85,
+            0.85,
+            0.85,
+            0.85,
+            0.85,
+            0.85,
+            0.85,
             0.85,
             0.85
           ],
-          "wo": "sitz",
+          "wo": "boden",
           "fh": 1,
           "pt": 1,
-          "t": "Die Blaumeise ist kleiner als die Kohlmeise und turnt kopfüber an dünnen Zweigen nach Läusen."
+          "t": "Stammt von rund hundert Vögeln ab, die 1890 und 1891 im Central Park freigelassen wurden."
         },
         {
-          "k": "feldsp",
-          "n": "Feldsperling",
+          "k": "trauertb",
+          "n": "Trauertaube (mourning dove)",
           "p": [
             0.45,
             0.45,
             0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
             0.45,
             0.45
           ],
           "wo": "boden",
           "fh": 1,
           "pt": 1,
-          "t": "Der Feldsperling hat eine braune Kappe und einen schwarzen Fleck auf der Wange. Er brütet gern in Nistkästen."
+          "t": "Ihr Ruf klingt traurig, daher der Name. Beim Auffliegen pfeifen die Flügel."
         },
         {
-          "k": "elster",
-          "n": "Elster",
+          "k": "katzenvogel",
+          "n": "Katzenvogel (gray catbird)",
           "p": [
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72,
-            0.72
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.02,
+            0.02
           ],
-          "wo": "boden",
+          "wo": "sitz",
           "pt": 1,
-          "t": "Die Elster baut hoch im Baum ein überdachtes Nest aus Zweigen. Sie ist schlau und neugierig."
+          "t": "Miaut aus dem Gebüsch wie eine Katze und mischt fremde Lieder in seins."
         },
         {
-          "k": "segler",
-          "n": "Mauersegler",
+          "k": "kardinal",
+          "n": "Rotkardinal (northern cardinal)",
           "p": [
-            0,
-            0,
-            0,
-            0,
-            0.35,
-            0.35,
-            0.35,
-            0.15,
-            0,
-            0,
-            0,
-            0
+            0.65,
+            0.65,
+            0.65,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.65,
+            0.65
           ],
-          "wo": "luft",
+          "wo": "sitz",
+          "fh": 1,
           "pt": 1,
-          "t": "Der Mauersegler verbringt fast sein ganzes Leben in der Luft, er frisst und schläft sogar im Flug. Er ist nur von Mai bis Anfang August hier."
+          "t": "Das Männchen leuchtet auch im Schnee. Beide Partner singen."
         },
         {
-          "k": "taube",
-          "n": "Ringeltaube",
-          "p": [
-            0.35,
-            0.35,
-            0.35,
-            0.55,
-            0.55,
-            0.55,
-            0.55,
-            0.55,
-            0.55,
-            0.55,
-            0.35,
-            0.35
-          ],
-          "wo": "boden",
-          "pt": 1,
-          "t": "Die Ringeltaube ist die größte Taube bei uns, mit weißem Fleck am Hals. Junge Kohlblätter frisst sie besonders gern."
-        },
-        {
-          "k": "kraehe",
-          "n": "Rabenkrähe",
-          "p": [
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4,
-            0.4
-          ],
-          "wo": "boden",
-          "pt": 2,
-          "t": "Die Rabenkrähe ist ganz schwarz und sehr klug. Sie sucht im Rasen nach Larven und Würmern."
-        },
-        {
-          "k": "buchfink",
-          "n": "Buchfink",
+          "k": "spottdr",
+          "n": "Spottdrossel (mockingbird)",
           "p": [
             0.35,
             0.35,
@@ -12716,332 +13778,661 @@
             0.35,
             0.35
           ],
+          "wo": "sitz",
+          "pt": 1,
+          "t": "Singt in Sommernächten von der Fernsehantenne und kann sogar Sirenen nachmachen."
+        },
+        {
+          "k": "blauhaeher",
+          "n": "Blauhäher (blue jay)",
+          "p": [
+            0.5,
+            0.5,
+            0.5,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.5,
+            0.5
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 1,
+          "t": "Laut, klug und immer hungrig. Er warnt alle, wenn ein Falke kommt."
+        },
+        {
+          "k": "grackel",
+          "n": "Purpurgrackel (common grackle)",
+          "p": [
+            0.1,
+            0.25,
+            0.65,
+            0.75,
+            0.75,
+            0.7,
+            0.65,
+            0.6,
+            0.55,
+            0.5,
+            0.3,
+            0.1
+          ],
           "wo": "boden",
           "fh": 1,
           "pt": 1,
-          "t": "Der Buchfink hat zwei weiße Flügelbinden, das Männchen eine rötliche Brust. Sein Lied endet mit einem Schnörkel."
+          "t": "Schillert wie ein Ölfleck und klingt wie ein rostiges Tor."
         },
         {
-          "k": "gruenfink",
-          "n": "Grünfink",
-          "p": [
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45
-          ],
-          "wo": "sitz",
-          "fh": 1,
-          "pt": 2,
-          "t": "Der Grünfink knackt mit seinem kräftigen Schnabel gern Sonnenblumenkerne am Futterhaus."
-        },
-        {
-          "k": "rotschw",
-          "n": "Hausrotschwanz",
-          "p": [
-            0,
-            0,
-            0.12,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.12,
-            0,
-            0
-          ],
-          "wo": "sitz",
-          "pt": 2,
-          "t": "Der Hausrotschwanz zittert mit dem roten Schwanz und singt schon in der Morgendämmerung. Im Winter zieht er in den Süden."
-        },
-        {
-          "k": "mehlschw",
-          "n": "Mehlschwalbe",
-          "p": [
-            0,
-            0,
-            0,
-            0,
-            0.25,
-            0.25,
-            0.25,
-            0.25,
-            0.15,
-            0,
-            0,
-            0
-          ],
-          "wo": "luft",
-          "pt": 2,
-          "t": "Die Mehlschwalbe hat einen weißen Bürzel und klebt ihr Nest aus Lehm außen unter den Dachvorsprung."
-        },
-        {
-          "k": "rotk",
-          "n": "Rotkehlchen",
+          "k": "weisskehl",
+          "n": "Weißkehlammer (white-throated sparrow)",
           "p": [
             0.6,
             0.6,
             0.6,
-            0.56,
-            0.56,
-            0.56,
-            0.56,
-            0.56,
-            0.56,
-            0.56,
+            0.6,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.6,
             0.6,
             0.6
           ],
           "wo": "boden",
           "fh": 1,
           "pt": 1,
-          "t": "Das Rotkehlchen kommt gern, wenn jemand gräbt: Dann springen Würmer und Käfer heraus."
+          "wg": 1,
+          "t": "Verbringt den Winter in der Stadt und scharrt im Laub."
         },
         {
-          "k": "rauchschw",
-          "n": "Rauchschwalbe",
+          "k": "junko",
+          "n": "Junko (dark-eyed junco)",
+          "p": [
+            0.5,
+            0.5,
+            0.5,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.5,
+            0.5
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 2,
+          "wg": 1,
+          "t": "Heißt hier Schneevogel, weil er mit dem ersten Frost kommt."
+        },
+        {
+          "k": "dunensp",
+          "n": "Dunenspecht (downy woodpecker)",
+          "p": [
+            0.45,
+            0.45,
+            0.45,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.45,
+            0.45
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 2,
+          "t": "Der kleinste Specht Nordamerikas klopft sogar an dicken Stängeln."
+        },
+        {
+          "k": "indmeise",
+          "n": "Indianermeise (tufted titmouse)",
+          "p": [
+            0.38,
+            0.38,
+            0.38,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.38,
+            0.38
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 2,
+          "t": "Breitete sich erst im 20. Jahrhundert bis New York aus."
+        },
+        {
+          "k": "trupial",
+          "n": "Baltimoretrupial (Baltimore oriole)",
           "p": [
             0,
             0,
             0,
-            0.12,
-            0.15,
-            0.15,
-            0.15,
-            0.15,
-            0.12,
+            0,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wo": "sitz",
+          "pt": 2,
+          "t": "Orange und schwarz. Webt einen hängenden Beutel als Nest und liebt reife Maulbeeren."
+        },
+        {
+          "k": "goldzeisig",
+          "n": "Goldzeisig (American goldfinch)",
+          "p": [
+            0.2,
+            0.2,
+            0.25,
+            0.35,
+            0.45,
+            0.45,
+            0.5,
+            0.55,
+            0.5,
+            0.35,
+            0.25,
+            0.2
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 2,
+          "t": "Turnt an Sonnenblumen und Schmuckkörbchen, sobald die Samen reif sind."
+        },
+        {
+          "k": "hausgimpel",
+          "n": "Hausgimpel (house finch)",
+          "p": [
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 1,
+          "t": "Kommt aus dem Westen. 1940 ließen Händler auf Long Island ihre Käfigvögel frei."
+        },
+        {
+          "k": "schornst",
+          "n": "Schornsteinsegler (chimney swift)",
+          "p": [
+            0,
+            0,
+            0,
+            0,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
             0,
             0,
             0
           ],
           "wo": "luft",
-          "pt": 2,
-          "t": "Die Rauchschwalbe hat eine rote Kehle und lange Schwanzspieße. Vor Regen jagt sie tief, weil die Insekten dann niedrig fliegen."
+          "pt": 1,
+          "t": "Schläft in Schornsteinen. Im Herbst verschwinden abends Hunderte in einem einzigen."
         },
         {
-          "k": "stieglitz",
-          "n": "Stieglitz",
-          "p": [
-            0.25,
-            0.25,
-            0.25,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.25,
-            0.25
-          ],
-          "wo": "sitz",
-          "fh": 1,
-          "pt": 2,
-          "t": "Der Stieglitz oder Distelfink hat ein rotes Gesicht und gelbe Flügelbinden. Er pickt Samen aus Disteln und verblühten Sonnenblumen."
-        },
-        {
-          "k": "moench",
-          "n": "Mönchsgrasmücke",
-          "ro": [
-            "beere"
-          ],
+          "k": "kolibri",
+          "n": "Rubinkehlkolibri (ruby-throated hummingbird)",
           "p": [
             0,
             0,
             0,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.1,
+            0,
+            0.16,
+            0,
+            0,
+            0.16,
+            0.16,
+            0,
             0,
             0
           ],
           "wo": "sitz",
-          "pt": 2,
-          "t": "Die Mönchsgrasmücke trägt eine Kappe, schwarz beim Männchen, braun beim Weibchen. Im Spätsommer frisst sie Holunder und andere Beeren."
+          "pt": 3,
+          "t": "Auf dem Zug nach Mittelamerika tankt er an roten Blüten. Wiegt so viel wie eine Münze."
         },
         {
-          "k": "kleiber",
-          "n": "Kleiber",
+          "k": "ringmoewe",
+          "n": "Ringschnabelmöwe (ring-billed gull)",
           "p": [
-            0.4,
-            0.4,
-            0.4,
-            0.25,
-            0.25,
-            0.25,
-            0.25,
-            0.25,
-            0.25,
-            0.25,
-            0.4,
-            0.4
+            0.6,
+            0.6,
+            0.6,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.6,
+            0.6
           ],
-          "wo": "stamm",
-          "fh": 1,
-          "pt": 2,
-          "t": "Der Kleiber klettert als einziger Vogel bei uns auch kopfüber den Stamm hinunter."
+          "wo": "luft",
+          "pt": 1,
+          "t": "Der Fluss ist nur ein paar Blocks entfernt. Sie weiß, wo es Pommes gibt."
         },
         {
-          "k": "specht",
-          "n": "Buntspecht",
+          "k": "buntfalke",
+          "n": "Buntfalke (American kestrel)",
           "p": [
-            0.35,
-            0.35,
-            0.35,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.35,
-            0.35
+            0.22,
+            0.22,
+            0.22,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.22,
+            0.22
           ],
-          "wo": "stamm",
-          "fh": 1,
-          "pt": 2,
-          "t": "Der Buntspecht trommelt im Frühjahr auf Äste, um sein Revier zu zeigen. Am Futterhaus mag er Meisenknödel und Nüsse."
+          "wo": "sitz",
+          "pt": 3,
+          "t": "Der kleine Falke brütet in kaputten Dachgesimsen und jagt Spatzen."
         },
         {
-          "k": "gimpel",
-          "n": "Gimpel",
-          "ro": [
-            "beere"
-          ],
+          "k": "carolina",
+          "n": "Carolinazaunkönig (Carolina wren)",
           "p": [
             0.2,
             0.2,
             0.2,
-            0.05,
-            0.05,
-            0.05,
-            0.05,
-            0.05,
-            0.05,
-            0.05,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
             0.2,
             0.2
           ],
           "wo": "sitz",
-          "fh": 1,
-          "pt": 3,
-          "wg": 1,
-          "t": "Der Gimpel oder Dompfaff ist rund, mit schwarzer Kappe und rosaroter Brust. Im Winter kommt er öfter in die Gärten."
+          "pt": 2,
+          "t": "Winzig, aber lauter als der Bus. Nistet auch in alten Blumentöpfen."
         },
         {
-          "k": "bergfink",
-          "n": "Bergfink",
+          "k": "goldspecht",
+          "n": "Goldspecht (northern flicker)",
           "p": [
-            0.12,
-            0.12,
-            0.12,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0.12,
-            0.12
+            0.06,
+            0.06,
+            0.06,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.06,
+            0.06
           ],
           "wo": "boden",
-          "fh": 1,
-          "pt": 3,
-          "wg": 1,
-          "t": "Der Bergfink brütet in Skandinavien und kommt nur im Winter zu uns, manchmal in großen Schwärmen."
+          "pt": 2,
+          "t": "Ein Specht, der am Boden Ameisen sucht."
         },
         {
-          "k": "zeisig",
-          "n": "Erlenzeisig",
+          "k": "merlin",
+          "n": "Merlin (merlin)",
           "p": [
+            0.03,
+            0.03,
+            0.12,
+            0.12,
+            0.03,
+            0.03,
+            0.03,
+            0.03,
             0.12,
             0.12,
             0.12,
-            0.02,
-            0.02,
-            0.02,
-            0.02,
-            0.02,
-            0.02,
-            0.12,
-            0.12,
-            0.12
+            0.03
           ],
           "wo": "sitz",
-          "fh": 1,
           "pt": 3,
-          "wg": 1,
-          "t": "Der Erlenzeisig ist ein kleiner gelbgrüner Fink. Im Winter turnt er an Erlen und Birken nach Samen."
-        },
-        {
-          "k": "haeher",
-          "n": "Eichelhäher",
-          "p": [
-            0.25,
-            0.25,
-            0.25,
-            0.28,
-            0.28,
-            0.28,
-            0.28,
-            0.28,
-            0.28,
-            0.28,
-            0.25,
-            0.25
-          ],
-          "wo": "boden",
-          "fh": 1,
-          "pt": 2,
-          "t": "Der Eichelhäher warnt mit lautem Rätschen vor Katze und Habicht. Im Herbst versteckt er Eicheln im Boden. Die vergessenen keimen, so pflanzt er ganze Wälder."
-        },
-        {
-          "k": "tuerkent",
-          "n": "Türkentaube",
-          "p": [
-            0.16,
-            0.16,
-            0.16,
-            0.22,
-            0.22,
-            0.22,
-            0.22,
-            0.22,
-            0.22,
-            0.22,
-            0.16,
-            0.16
-          ],
-          "wo": "boden",
-          "fh": 1,
-          "pt": 2,
-          "t": "Die Türkentaube ist zierlicher als die Ringeltaube, sandfarben, mit schwarzem Halbring im Nacken. Erst Mitte des 20. Jahrhunderts kam sie zu uns, ihr Ruf klingt wie „gu-guu-gu“."
+          "t": "Zieht im Herbst an der Küste entlang und macht auf Hausdächern Pause."
         }
       ],
-      "wip": true,
+      "wip": false,
       "ownLook": true,
       "grund": {
+        "igel": "In Nordamerika gibt es keine Igel.",
         "huette": "Das Werkzeug liegt in der Kiste an der Mauer. Eine Hütte muss erst gebaut werden.",
         "rasen": "Der Boden ist festgetreten und voller Ziegelbrocken.",
         "strom": "Das Haus, das hier stand, ist weg, und mit ihm die Leitung.",
         "hahn": "Auf dem Grundstück gibt es keinen Anschluss. Wasser kommt aus dem Hydranten."
+      },
+      "feigePacken": true,
+      "pacht": {
+        "kurz": "ein Dollar im Monat.",
+        "t": "Die Stadt New York verpachtet das Grundstück an die Gärtnerinnen und Gärtner vom Block, für einen Dollar im Monat. Alle Nachbarn haben unterschrieben. Der erste solche Vertrag ging 1974 an einen Garten an der Ecke Bowery und Houston Street."
+      },
+      "schutt": {
+        "karre": [
+          20,
+          2
+        ],
+        "tag": 3
+      },
+      "nachbarn": [
+        {
+          "id": "rosa",
+          "n": "Doña Rosa",
+          "wer": "Großmutter im Haus dahinter, an der Feuerleiter",
+          "fenster": "oma",
+          "ab": 0,
+          "mag": [
+            "ù",
+            "é",
+            "I",
+            "T"
+          ],
+          "t": "Sie ist in Ponce auf Puerto Rico aufgewachsen und kocht für das halbe Haus. Auf ihrer Feuerleiter stehen Töpfe mit Kräutern.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "ù"
+            },
+            {
+              "art": "mat",
+              "z": 20,
+              "b": 6
+            },
+            {
+              "art": "kabel"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Hola, mi amor! Looking good down there.",
+              "My mother had a garden like this in Ponce.",
+              "Eat something, you are too thin!"
+            ],
+            "wunsch": [
+              "Ay, what I would give for a good sofrito tonight.",
+              "You got something fresh for my pot, mi amor?"
+            ],
+            "danke": [
+              "Ay, bendito! Now that is a pepper!",
+              "You come up later, I save you a plate."
+            ]
+          },
+          "chr": {
+            "skin": 3,
+            "hair": 4,
+            "hairC": 5,
+            "glasses": "rund",
+            "topArt": "hemd",
+            "top": 1,
+            "pants": "rock",
+            "pantsC": 3
+          }
+        },
+        {
+          "id": "earl",
+          "n": "Mr. Earl",
+          "wer": "Rentner aus dem Erdgeschoss, früher Farmer in South Carolina",
+          "ab": 0,
+          "mag": [
+            "ò",
+            "è",
+            "B",
+            "ì"
+          ],
+          "t": "Er kam 1946 mit dem Zug aus South Carolina und weiß mehr über Bohnen als jedes Buch.",
+          "dank": [
+            {
+              "art": "karren",
+              "n": 2
+            },
+            {
+              "art": "samen",
+              "k": "ò"
+            },
+            {
+              "art": "mat",
+              "z": 40,
+              "b": 4
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Afternoon. That soil needs more manure.",
+              "Back home we planted by the moon.",
+              "You keep at it now, hear?"
+            ],
+            "wunsch": [
+              "Been a long time since I had greens from a garden.",
+              "A mess of beans would do me fine."
+            ],
+            "danke": [
+              "Well, I will be. Tastes like home.",
+              "Much obliged. I will bring my shovel."
+            ]
+          },
+          "chr": {
+            "skin": 5,
+            "hair": 0,
+            "hairC": 5,
+            "beard": "schnurrbart",
+            "topArt": "hemd",
+            "top": 3,
+            "pants": "latz",
+            "pantsC": 0
+          }
+        },
+        {
+          "id": "denise",
+          "n": "Denise",
+          "wer": "Studiert abends am City College, wohnt gegenüber",
+          "ab": 3,
+          "mag": [
+            "S",
+            "E",
+            "R",
+            "U"
+          ],
+          "t": "Tagsüber arbeitet Denise in der Bücherei, abends sitzt sie im Seminar. Von ihr stammt das Schild am Zaun.",
+          "dank": [
+            {
+              "art": "mat",
+              "z": 10,
+              "b": 8
+            },
+            {
+              "art": "karren",
+              "n": 3
+            },
+            {
+              "art": "mat",
+              "z": 30,
+              "b": 8
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Right on! This block needed some green.",
+              "I am telling everybody about this place.",
+              "You know this whole lot was a dump last year?"
+            ],
+            "wunsch": [
+              "Save me something for a salad, will you?",
+              "I got a lunch box and nothing to put in it."
+            ],
+            "danke": [
+              "Far out! Fresh from Houston Street.",
+              "You are beautiful. See you Saturday!"
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 10,
+            "hairC": 0,
+            "topArt": "tee",
+            "top": 0,
+            "pants": "schlag",
+            "pantsC": 3,
+            "extra": "keins"
+          }
+        },
+        {
+          "id": "manny",
+          "n": "Manny",
+          "wer": "Elf Jahre, immer mit dem Rad unterwegs",
+          "klein": true,
+          "ab": 3,
+          "mag": [
+            "R",
+            "l",
+            "T"
+          ],
+          "t": "Manny kennt jede Baulücke zwischen hier und dem Fluss. Gemüse mag er nur, wenn er es selbst pflücken darf.",
+          "dank": [
+            {
+              "art": "mat",
+              "z": 15,
+              "b": 3
+            },
+            {
+              "art": "karren",
+              "n": 2
+            },
+            {
+              "art": "mat",
+              "z": 25,
+              "b": 10
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Hey! Can I dig something?",
+              "Is that a real worm? Cool!",
+              "Mira, my bike has a new seat!"
+            ],
+            "wunsch": [
+              "You got any of the red ones?",
+              "I am so hungry I could eat a vegetable."
+            ],
+            "danke": [
+              "Wow, thanks! It is still warm from the sun!",
+              "I found you some bricks!"
+            ]
+          },
+          "chr": {
+            "skin": 3,
+            "hair": 0,
+            "hairC": 0,
+            "topArt": "tee",
+            "top": 1,
+            "pattern": "streifen",
+            "pants": "shorts",
+            "pantsC": 0
+          }
+        },
+        {
+          "id": "wong",
+          "n": "Mrs. Wong",
+          "wer": "Näht in einer Werkstatt an der Canal Street",
+          "ab": 4,
+          "mag": [
+            "U",
+            "g",
+            "n"
+          ],
+          "t": "Mrs. Wong zieht auf dem Fensterbrett Frühlingszwiebeln in Konservendosen. Sie sagt wenig und sieht alles.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "g"
+            },
+            {
+              "art": "mat",
+              "z": 20,
+              "b": 8
+            },
+            {
+              "art": "karren",
+              "n": 4
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Good morning. Too close, those plants.",
+              "Water in the morning, not at noon.",
+              "Very nice. Very nice."
+            ],
+            "wunsch": [
+              "Cucumber ready soon? I can wait.",
+              "My soup needs something green."
+            ],
+            "danke": [
+              "Thank you. Very fresh. Very good.",
+              "Next time I bring you soup."
+            ]
+          },
+          "chr": {
+            "skin": 1,
+            "hair": 5,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 2,
+            "pants": "hose",
+            "pantsC": 2
+          }
+        }
+      ],
+      "passanten": [
+        "Hey there!",
+        "What are you all growing?",
+        "Looking good!",
+        "Right on!",
+        "You got tomatoes yet?",
+        "Never saw that on this block before.",
+        "Some weather, huh?",
+        "Can you dig it?",
+        "My grandmother grew those.",
+        "Keep on keeping on!"
+      ],
+      "altboden": {
+        "ertrag": 0.7,
+        "stoff": "Blei",
+        "t": "Im alten Boden stecken Blei und Mörtel vom abgerissenen Haus: Alles trägt weniger, und Blatt- und Wurzelgemüse taugt nicht zum Essen."
       },
       "gelaende": {
         "mauer": {
@@ -13055,21 +14446,510 @@
           "tor": 3.1
         }
       },
+      "schneemann": {
+        "kugeln": 3
+      },
+      "feste": [
+        {
+          "d": 6,
+          "n": "Dreikönigstag (Día de Reyes)",
+          "t": "Die Kinder stellen einen Schuhkarton mit Gras für die Kamele vors Bett. Das Gras kommt aus dem Garten.",
+          "say": "Feliz Día de Reyes, everybody!"
+        },
+        {
+          "d": 34,
+          "n": "Chinesisches Neujahr",
+          "t": "Ein paar Blocks weiter südlich tanzen die Löwen, und die Straße ist rot von Papierschnipseln.",
+          "say": "Hear those firecrackers?"
+        },
+        {
+          "d": 161,
+          "n": "Puerto Rican Day Parade",
+          "t": "Am zweiten Sonntag im Juni zieht die Parade die Fifth Avenue hinauf. Auf jeder Feuerleiter hängt eine Fahne.",
+          "say": "Everybody is up on Fifth today."
+        },
+        {
+          "d": 185,
+          "n": "Unabhängigkeitstag (Fourth of July)",
+          "t": "Wassermelone auf der Treppe und abends Feuerwerk über dem East River.",
+          "say": "Save me a spot on the roof tonight."
+        },
+        {
+          "d": 230,
+          "n": "Blockfest (block party)",
+          "bild": "block",
+          "t": "Die Straße ist gesperrt, Wimpel hängen von Haus zu Haus, und am langen Tisch isst der ganze Block.",
+          "say": "Block party! Bring a plate!"
+        },
+        {
+          "d": 304,
+          "n": "Halloween",
+          "t": "Geister und Superhelden ziehen von Tür zu Tür. Der größte Kürbis steht am Gartentor.",
+          "say": "Trick or treat!"
+        },
+        {
+          "d": 326,
+          "n": "Erntedank (Thanksgiving)",
+          "t": "Süßkartoffeln, Blattkohl und Maisbrot: Der Garten steht mit auf dem Tisch.",
+          "say": "Plenty to be thankful for."
+        }
+      ],
+      "recipes": [
+        [
+          "sofrito",
+          "Sofrito",
+          {
+            "ù": 0.05,
+            "I": 0.3,
+            "Z": 0.15,
+            "é": 0.02
+          }
+        ],
+        [
+          "greens",
+          "Geschmorter Blattkohl (collard greens)",
+          {
+            "ò": 0.6
+          }
+        ],
+        [
+          "gumbo",
+          "Gumbo",
+          {
+            "è": 0.3,
+            "T": 0.4,
+            "I": 0.2,
+            "Z": 0.1
+          }
+        ],
+        [
+          "okra",
+          "Gebratene Okra",
+          {
+            "è": 0.3
+          }
+        ],
+        [
+          "yams",
+          "Süßkartoffeln aus dem Ofen (candied yams)",
+          {
+            "ì": 0.8
+          }
+        ],
+        [
+          "piepie",
+          "Süßkartoffelkuchen (sweet potato pie)",
+          {
+            "ì": 0.6,
+            "n:ei": 2
+          }
+        ],
+        [
+          "habichuelas",
+          "Bohnen mit Reis (arroz con habichuelas)",
+          {
+            "B": 0.4,
+            "ù": 0.03,
+            "I": 0.15
+          }
+        ],
+        [
+          "succotash",
+          "Succotash",
+          {
+            "l": 0.5,
+            "B": 0.3,
+            "T": 0.2
+          }
+        ],
+        [
+          "maiskolben",
+          "Mais vom Rost",
+          {
+            "l": 0.8
+          }
+        ],
+        [
+          "cobbler",
+          "Pfirsichauflauf (peach cobbler)",
+          {
+            "Pf": 0.8
+          }
+        ],
+        [
+          "maulbeerpie",
+          "Maulbeerkuchen",
+          {
+            "Mb": 0.5
+          }
+        ],
+        [
+          "wongsuppe",
+          "Mrs. Wongs grüne Suppe",
+          {
+            "g": 0.3,
+            "n": 0.1
+          }
+        ],
+        [
+          "gurkensalat",
+          "Zerschlagene Gurken",
+          {
+            "U": 0.5,
+            "é": 0.01
+          }
+        ],
+        [
+          "blt",
+          "Sandwich mit Speck, Salat und Tomate",
+          {
+            "T": 0.2,
+            "S": 0.05
+          }
+        ],
+        [
+          "parmigiana",
+          "Eggplant Parm",
+          {
+            "e": 0.6,
+            "T": 0.5,
+            "b": 0.02
+          }
+        ],
+        [
+          "shortcake",
+          "Erdbeertörtchen (strawberry shortcake)",
+          {
+            "R": 0.3
+          }
+        ],
+        [
+          "frittata",
+          "Eier mit Paprika im Brötchen",
+          {
+            "n:ei": 2,
+            "I": 0.2
+          }
+        ],
+        [
+          "pastrami",
+          "Pastrami-Sandwich mit saurer Gurke",
+          {
+            "h:gurkenfass": 1
+          }
+        ]
+      ],
+      "bloomMsg": {
+        "T": "First tomato blossoms!",
+        "I": "The peppers are in bloom.",
+        "è": "Look at that okra flower. Pretty as a hibiscus.",
+        "ñ": "The sunflowers are open! You can see them from the bus.",
+        "ź": "Zinnias, every color there is.",
+        "ĉ": "The cosmos are dancing.",
+        "R": "Little white flowers on the strawberries.",
+        "U": "Yellow flowers on the cucumbers.",
+        "B": "The beans are blooming.",
+        "l": "The corn has tassels."
+      },
+      "goals": [
+        [
+          "schutt1",
+          "Erste Karre",
+          "Einen Schutthaufen weggeräumt"
+        ],
+        [
+          "plan",
+          "Es geht los",
+          "Ein Feld neu belegt"
+        ],
+        [
+          "nachbar1",
+          "Über den Zaun",
+          "Einem Nachbarn etwas geschenkt"
+        ],
+        [
+          "hydrant",
+          "Wasser marsch",
+          "Ein Fass am Hydranten gefüllt"
+        ],
+        [
+          "hochbeet",
+          "Aus Alt mach Beet",
+          "Ein Hochbeet aus Ziegeln und Brettern gebaut"
+        ],
+        [
+          "ernte1",
+          "Erntereif",
+          "Das erste Gemüse ist reif"
+        ],
+        [
+          "katze",
+          "Bodega-Katze",
+          "Eine Nachbarskatze gestreichelt"
+        ],
+        [
+          "bombe",
+          "Grüne Guerilla",
+          "Eine Samenbombe geworfen"
+        ],
+        [
+          "tomate",
+          "Tomaten auf Beton",
+          "Die erste Tomate ist reif"
+        ],
+        [
+          "folge",
+          "Kein leeres Beet",
+          "Eine Folgekultur angehängt"
+        ],
+        [
+          "bienen",
+          "Buntes Eck",
+          "Sechs Felder blühen gleichzeitig"
+        ],
+        [
+          "rezept1",
+          "Küche des Blocks",
+          "Genug für ein Rezept geerntet"
+        ],
+        [
+          "kg10",
+          "Zehn Kilo",
+          "10 kg in einer Saison"
+        ],
+        [
+          "schuttweg",
+          "Alles weggekarrt",
+          "Das ganze Grundstück vom Schutt befreit"
+        ],
+        [
+          "nachbarn",
+          "Der ganze Block",
+          "Allen Nachbarn etwas geschenkt"
+        ],
+        [
+          "rezepte",
+          "Kochbuch",
+          "Fünf Rezepte freigeschaltet"
+        ],
+        [
+          "obst1",
+          "Obst aus der Lücke",
+          "Das erste Obst ist reif"
+        ],
+        [
+          "vogel12",
+          "Vögel von Manhattan",
+          "Zwölf Vogelarten in einem Jahr gesehen"
+        ],
+        [
+          "samen",
+          "Samenbank",
+          "Samen von acht Kulturen gesammelt"
+        ],
+        [
+          "korbT",
+          "Tomatenkorb",
+          "Tomaten selbst geerntet"
+        ],
+        [
+          "fleiss",
+          "Hände voll Erde",
+          "Vierzig Arbeiten im Garten erledigt"
+        ],
+        [
+          "wandbild",
+          "Farbe an die Wand",
+          "Die Brandwand mit den Nachbarn bemalt"
+        ],
+        [
+          "casita",
+          "Unser Häuschen",
+          "Eine Casita aus Fundholz gebaut"
+        ],
+        [
+          "pacht",
+          "Ein Dollar im Monat",
+          "Einen Pachtvertrag von der Stadt bekommen: Schutt weg, vier Beete, vier beschenkte Nachbarn"
+        ],
+        [
+          "jahr2",
+          "Zweites Jahr",
+          "Ein ganzes Jahr auf dem Grundstück geschafft"
+        ]
+      ],
+      "chapters": [
+        [
+          "Schutt und Ideen",
+          [
+            "schutt1",
+            "plan",
+            "nachbar1",
+            "hydrant",
+            "katze"
+          ]
+        ],
+        [
+          "Heißer Sommer",
+          [
+            "hochbeet",
+            "ernte1",
+            "bombe",
+            "tomate",
+            "rezept1"
+          ]
+        ],
+        [
+          "Der Block hilft mit",
+          [
+            "folge",
+            "bienen",
+            "kg10",
+            "schuttweg",
+            "nachbarn",
+            "wandbild"
+          ]
+        ],
+        [
+          "Wir bleiben",
+          [
+            "rezepte",
+            "obst1",
+            "vogel12",
+            "casita",
+            "pacht",
+            "jahr2"
+          ]
+        ]
+      ],
+      "treeSay": {
+        "pfirsich": "The peach tree ",
+        "maulbeere": "The mulberry tree ",
+        "feige": "The fig tree ",
+        "apfel": "The apple tree ",
+        "birne": "The pear tree ",
+        "kirsche": "The cherry tree ",
+        "zwetschge": "The plum tree ",
+        "olive": "The olive tree ",
+        "zitrone": "The lemon tree ",
+        "kaki": "The persimmon tree ",
+        "yuzu": "The yuzu tree ",
+        "ume": "The ume tree ",
+        "banane": "The banana tree "
+      },
+      "treeMoodLine": {
+        "dry": "is thirsty.",
+        "cold": "feels the cold.",
+        "bloom": "is in bloom!",
+        "heavy": "is carrying too much.",
+        "sick": "looks sick.",
+        "ripe": "has ripe fruit!",
+        "dense": "needs a haircut."
+      },
+      "beetDe": {
+        "Tomatoes & basil": "Tomaten & Basilikum",
+        "Peppers & beans": "Paprika & Bohnen"
+      },
+      "bedSay": "The “{x}” bed ",
+      "moodLine": {
+        "dry": "is thirsty.",
+        "hungry": "needs some food.",
+        "sick": "looks sick.",
+        "aphid": "has aphids.",
+        "cold": "is freezing.",
+        "hurt": "got nibbled on.",
+        "pee": "smells like dog.",
+        "ripe": "is ready to pick!"
+      },
+      "listSep": " and ",
+      "cropNames": {
+        "T": "tomatoes",
+        "I": "peppers",
+        "é": "hot peppers",
+        "ò": "collards",
+        "è": "okra",
+        "ì": "sweet potatoes",
+        "ù": "recao",
+        "B": "beans",
+        "l": "corn",
+        "Q": "pumpkin",
+        "U": "cucumbers",
+        "Y": "zucchini",
+        "e": "eggplant",
+        "W": "melons",
+        "S": "lettuce",
+        "E": "endive",
+        "g": "komatsuna",
+        "n": "scallions",
+        "C": "carrots",
+        "Z": "onions",
+        "L": "leeks",
+        "P": "potatoes",
+        "V": "beets",
+        "A": "chard",
+        "H": "peas",
+        "D": "radishes",
+        "N": "spinach",
+        "R": "strawberries",
+        "q": "raspberries",
+        "b": "basil",
+        "J": "parsley",
+        "o": "oregano",
+        "t": "thyme",
+        "s": "sage",
+        "m": "mint",
+        "ñ": "sunflowers",
+        "ź": "zinnias",
+        "ĉ": "cosmos",
+        "M": "marigolds",
+        "F": "corn salad",
+        "G": "phacelia",
+        "K": "kohlrabi",
+        "X": "dill",
+        "c": "chives",
+        "h": "rhubarb",
+        "j": "currants",
+        "u": "sunchokes",
+        "f": "fennel",
+        "r": "rosemary",
+        "a": "artichokes",
+        "p": "prickly pear",
+        "d": "daikon",
+        "y": "edamame",
+        "i": "shiso",
+        "ó": "rutabaga",
+        "á": "kale",
+        "ú": "wasabi",
+        "ö": "roses",
+        "pfirsich": "peaches",
+        "maulbeere": "mulberries",
+        "feige": "figs",
+        "apfel": "apples",
+        "birne": "pears",
+        "kirsche": "cherries",
+        "zwetschge": "plums",
+        "olive": "olives",
+        "zitrone": "lemons",
+        "kaki": "persimmons",
+        "yuzu": "yuzu",
+        "ume": "ume",
+        "banane": "bananas"
+      },
       "_g0": {
         "name": "The Lot",
         "loc": "lowereast",
         "lawn": {
-          "w": 12,
+          "w": 13,
           "d": 10
         },
         "trees": [
           {
             "id": "O1",
-            "art": "apfel",
-            "v": "boskoop",
-            "ul": "mm106",
+            "art": "maulbeere",
+            "v": "weiss",
+            "ul": "saemling",
             "s": {
-              "age": 12,
+              "age": 6,
               "G": []
             },
             "x": -0.1,
@@ -13943,7 +15823,8 @@
         },
         "regions": [
           "is",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "zitrone": {
@@ -14397,6 +16278,178 @@
         "regions": [
           "is"
         ]
+      },
+      "pfirsich": {
+        "col": "#d45c2a",
+        "unripe": "#9ec466",
+        "blos": "#d98d96",
+        "krone": "vase",
+        "n": "Pfirsich",
+        "baum": "Pfirsichbaum",
+        "pl": "Pfirsiche",
+        "k": "Pf",
+        "bloom": 104,
+        "chill": 700,
+        "frostMin": -23,
+        "leafCol": "#6bb340",
+        "fruitS": 0.05,
+        "fruitSy": 1,
+        "ykg": 3,
+        "sizeK": 0.25,
+        "scab": null,
+        "mon": "bluete",
+        "wick": null,
+        "wf": 0,
+        "neigh": 0.7,
+        "cut": "ernte",
+        "kc": 0.95,
+        "sorten": [
+          {
+            "id": "redhaven",
+            "n": "Redhaven",
+            "bl": 0,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.3,
+            "alt": 0.6,
+            "m": 0.15,
+            "h": 212,
+            "hl": 12,
+            "lager": "frisch oder eingekocht",
+            "note": "Seit 1940 der Maßstab für gelbe Pfirsiche, selbstfruchtbar"
+          },
+          {
+            "id": "belle",
+            "n": "Belle of Georgia",
+            "bl": 1,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.35,
+            "alt": 0.6,
+            "m": 0.16,
+            "h": 226,
+            "hl": 10,
+            "lager": "frisch genießen",
+            "note": "Weißes Fleisch, um 1870 in Georgia entstanden"
+          }
+        ],
+        "unterlagen": [
+          {
+            "id": "lovell",
+            "n": "Lovell-Sämling",
+            "w": "mittelstark",
+            "H": 4,
+            "R": 2,
+            "vig": 1,
+            "cap": 130,
+            "ff": 3,
+            "stem": 0.7,
+            "root": 0.9,
+            "form": "Buschbaum",
+            "note": "Übliche Unterlage in den USA, mag durchlässigen Boden"
+          }
+        ],
+        "colors": {
+          "classic": {
+            "col": "@FruchtOrange",
+            "unripe": "@FruchtGruen",
+            "blos": "@BlueteRosa"
+          },
+          "paper": {
+            "col": "#e8802c",
+            "unripe": "#8fc255",
+            "blos": "#e8a6b0"
+          }
+        },
+        "regions": [
+          "nyc"
+        ]
+      },
+      "maulbeere": {
+        "col": "#b73334",
+        "unripe": "#f16f5d",
+        "blos": "#9ec466",
+        "krone": "kuppel",
+        "n": "Maulbeere",
+        "baum": "Maulbeerbaum",
+        "pl": "Maulbeeren",
+        "k": "Mb",
+        "bloom": 132,
+        "chill": 400,
+        "frostMin": -28,
+        "leafCol": "#9ec466",
+        "fruitS": 0.026,
+        "fruitSy": 1.5,
+        "ykg": 2.6,
+        "sizeK": 0.1,
+        "scab": null,
+        "mon": null,
+        "wick": null,
+        "wf": 0,
+        "neigh": 0.7,
+        "cut": "winter",
+        "kc": 0.8,
+        "sorten": [
+          {
+            "id": "illinois",
+            "n": "Illinois Everbearing",
+            "bl": 0,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.05,
+            "alt": 0.3,
+            "m": 0.003,
+            "h": 172,
+            "hl": 45,
+            "lager": "sofort essen",
+            "note": "1947 gefunden, trägt sechs Wochen lang, sehr winterhart"
+          },
+          {
+            "id": "weiss",
+            "n": "Weiße Maulbeere",
+            "bl": 0,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.05,
+            "alt": 0.3,
+            "m": 0.002,
+            "h": 168,
+            "hl": 25,
+            "lager": "sofort essen",
+            "note": "Mild und süß, die Vögel säen sie überall aus"
+          }
+        ],
+        "unterlagen": [
+          {
+            "id": "saemling",
+            "n": "Sämling",
+            "w": "stark",
+            "H": 5,
+            "R": 2.4,
+            "vig": 1.2,
+            "cap": 160,
+            "ff": 4,
+            "stem": 0.9,
+            "root": 1.3,
+            "form": "Halbstamm",
+            "note": "Robust, wächst auch in Schutt"
+          }
+        ],
+        "colors": {
+          "classic": {
+            "col": "@Wein.d",
+            "unripe": "@R.l",
+            "blos": "@LaubJung"
+          },
+          "paper": {
+            "col": "#6f1836",
+            "unripe": "#ea5c55",
+            "blos": "#8fc255"
+          }
+        },
+        "regions": [
+          "nyc"
+        ]
       }
     },
     "crops": {
@@ -14618,8 +16671,7 @@
           "paper": "#8e6bb5"
         },
         "regions": [
-          "sued",
-          "nyc"
+          "sued"
         ]
       },
       "K": {
@@ -14677,8 +16729,7 @@
         "regions": [
           "sued",
           "is",
-          "jp",
-          "nyc"
+          "jp"
         ]
       },
       "E": {
@@ -14877,8 +16928,7 @@
         },
         "regions": [
           "sued",
-          "is",
-          "nyc"
+          "is"
         ]
       },
       "P": {
@@ -15443,8 +17493,7 @@
         },
         "regions": [
           "sued",
-          "is",
-          "nyc"
+          "is"
         ]
       },
       "A": {
@@ -15701,8 +17750,7 @@
         "regions": [
           "sued",
           "is",
-          "jp",
-          "nyc"
+          "jp"
         ]
       },
       "t": {
@@ -15909,8 +17957,7 @@
         "regions": [
           "sued",
           "is",
-          "jp",
-          "nyc"
+          "jp"
         ]
       },
       "u": {
@@ -15962,8 +18009,7 @@
         "regions": [
           "sued",
           "jp",
-          "lig",
-          "nyc"
+          "lig"
         ]
       },
       "j": {
@@ -16011,8 +18057,7 @@
         "regions": [
           "sued",
           "is",
-          "jp",
-          "nyc"
+          "jp"
         ]
       },
       "q": {
@@ -16254,7 +18299,8 @@
         },
         "regions": [
           "is",
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "r": {
@@ -16346,7 +18392,8 @@
           "paper": "#8a9a40"
         },
         "regions": [
-          "lig"
+          "lig",
+          "nyc"
         ]
       },
       "p": {
@@ -16531,7 +18578,8 @@
           "paper": "#4a8f87"
         },
         "regions": [
-          "jp"
+          "jp",
+          "nyc"
         ]
       },
       "g": {
@@ -16568,7 +18616,8 @@
           "paper": "#2e6b22"
         },
         "regions": [
-          "jp"
+          "jp",
+          "nyc"
         ]
       },
       "é": {
@@ -16614,7 +18663,8 @@
           "paper": "#e3261c"
         },
         "regions": [
-          "is"
+          "is",
+          "nyc"
         ]
       },
       "ó": {
@@ -16796,6 +18846,320 @@
         "regions": [
           "is"
         ]
+      },
+      "ò": {
+        "k": "ò",
+        "name": "Blattkohl",
+        "family": "Kohl",
+        "yieldKg": 0.55,
+        "perennial": false,
+        "preDays": 35,
+        "pik": true,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Blattkohl",
+            "a": 125,
+            "m": 195,
+            "e": 345,
+            "hw": [
+              195,
+              345
+            ],
+            "s0": 0.5,
+            "s1": 1.7,
+            "root": [
+              12,
+              60
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "nach dem ersten Frost schmeckt er süßer",
+            "belegt"
+          ],
+          [
+            "Kohlhernie: 4 Jahre Pause für Kohl",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@Laub",
+          "paper": "#3d7f2e"
+        },
+        "regions": [
+          "nyc"
+        ]
+      },
+      "è": {
+        "k": "è",
+        "name": "Okra",
+        "family": "Malven",
+        "yieldKg": 0.3,
+        "perennial": false,
+        "preDays": 25,
+        "pik": false,
+        "harden": true,
+        "plan": [
+          {
+            "n": "Okra",
+            "a": 145,
+            "m": 205,
+            "e": 285,
+            "hw": [
+              203,
+              280
+            ],
+            "s0": 0.35,
+            "s1": 1.9,
+            "root": [
+              15,
+              70
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "braucht warmen Boden und viel Sonne",
+            "belegt"
+          ],
+          [
+            "alle zwei Tage pflücken, sonst werden die Schoten holzig",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@LaubL",
+          "paper": "#6aa443"
+        },
+        "regions": [
+          "nyc"
+        ]
+      },
+      "ì": {
+        "k": "ì",
+        "name": "Süßkartoffel",
+        "family": "Winden",
+        "yieldKg": 0.6,
+        "perennial": false,
+        "preDays": 45,
+        "pik": false,
+        "harden": true,
+        "plan": [
+          {
+            "n": "Süßkartoffel",
+            "a": 146,
+            "m": 268,
+            "e": 298,
+            "hw": [
+              262,
+              296
+            ],
+            "s0": 0.4,
+            "s1": 1.5,
+            "root": [
+              12,
+              45
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "gepflanzt werden Triebe von einer Knolle, keine Samen",
+            "belegt"
+          ],
+          [
+            "zu viel Dünger gibt nur Laub",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@Or",
+          "paper": "#e8802c"
+        },
+        "regions": [
+          "nyc"
+        ]
+      },
+      "ñ": {
+        "k": "ñ",
+        "name": "Sonnenblume",
+        "family": "Korbblütler",
+        "yieldKg": 0.08,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Sonnenblume",
+            "a": 118,
+            "m": 240,
+            "e": 275,
+            "hw": [
+              238,
+              270
+            ],
+            "s0": 0.35,
+            "s1": 2.4,
+            "root": [
+              15,
+              90
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "Hummeln und Goldzeisige kommen gern",
+            "belegt"
+          ],
+          [
+            "junge Köpfe folgen der Sonne, blühende schauen nach Osten",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@BlueteGelb",
+          "paper": "#f0c33c"
+        },
+        "regions": [
+          "nyc"
+        ]
+      },
+      "ù": {
+        "k": "ù",
+        "name": "Langer Koriander",
+        "family": "Doldenblütler",
+        "yieldKg": 0.12,
+        "perennial": false,
+        "preDays": 50,
+        "pik": true,
+        "harden": true,
+        "plan": [
+          {
+            "n": "Langer Koriander",
+            "a": 140,
+            "m": 205,
+            "e": 290,
+            "hw": [
+              200,
+              286
+            ],
+            "s0": 0.5,
+            "s1": 1.1,
+            "root": [
+              8,
+              22
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "im Halbschatten bleibt er länger zart",
+            "belegt"
+          ],
+          [
+            "Blütenstiel ausbrechen, dann treibt er neue Blätter",
+            "plausibel"
+          ]
+        ],
+        "colors": {
+          "classic": "@LaubJung",
+          "paper": "#8fc255"
+        },
+        "regions": [
+          "nyc"
+        ]
+      },
+      "ź": {
+        "k": "ź",
+        "name": "Zinnie",
+        "family": "Korbblütler",
+        "yieldKg": null,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Zinnie",
+            "a": 135,
+            "m": 190,
+            "e": 290,
+            "s0": 0.4,
+            "s1": 1.3,
+            "root": [
+              10,
+              40
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "lockt Falter und Hummeln an",
+            "belegt"
+          ],
+          [
+            "je mehr man schneidet, desto mehr blüht sie",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@BlueteRosa",
+          "paper": "#e8a6b0"
+        },
+        "regions": [
+          "nyc"
+        ]
+      },
+      "ĉ": {
+        "k": "ĉ",
+        "name": "Schmuckkörbchen",
+        "family": "Korbblütler",
+        "yieldKg": null,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Schmuckkörbchen",
+            "a": 125,
+            "m": 195,
+            "e": 295,
+            "s0": 0.35,
+            "s1": 1.8,
+            "root": [
+              10,
+              45
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "blüht auf magerem Boden am reichsten",
+            "belegt"
+          ],
+          [
+            "sät sich selbst wieder aus",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@P",
+          "paper": "#d98d96"
+        },
+        "regions": [
+          "nyc"
+        ]
       }
     },
     "birds": {
@@ -16909,30 +19273,6 @@
               0.95,
               0.92,
               0.92
-            ],
-            "ro": [
-              "wurm",
-              "beere"
-            ],
-            "pt": 1,
-            "fh": false,
-            "wg": false,
-            "wo": "boden"
-          },
-          "nyc": {
-            "p": [
-              0.9,
-              0.9,
-              0.9,
-              0.95,
-              0.95,
-              0.95,
-              0.95,
-              0.95,
-              0.95,
-              0.95,
-              0.9,
-              0.9
             ],
             "ro": [
               "wurm",
@@ -17194,27 +19534,6 @@
             "fh": true,
             "wg": true,
             "wo": "boden"
-          },
-          "nyc": {
-            "p": [
-              0.12,
-              0.12,
-              0.12,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0.12,
-              0.12
-            ],
-            "ro": [],
-            "pt": 3,
-            "fh": true,
-            "wg": true,
-            "wo": "boden"
           }
         }
       },
@@ -17261,6 +19580,60 @@
               0.65,
               0.75,
               0.75
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
+      "blauhaeher": {
+        "k": "blauhaeher",
+        "name": "Blauhäher",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Bu",
+            "back": "@Bu",
+            "belly": "@Weiss",
+            "head": "@Bu",
+            "neck": "@K",
+            "beak": "@K",
+            "wing": "@Bu.d",
+            "bar": "@Weiss",
+            "tail": "@Bu.d"
+          },
+          "paper": {
+            "body": "#3d6597",
+            "back": "#3d6597",
+            "belly": "#ffffff",
+            "head": "#3d6597",
+            "neck": "#1c1716",
+            "beak": "#1c1716",
+            "wing": "#304f76",
+            "bar": "#ffffff",
+            "tail": "#304f76"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.5,
+              0.5,
+              0.5,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.5,
+              0.5
             ],
             "ro": [],
             "pt": 1,
@@ -17365,27 +19738,6 @@
             "fh": true,
             "wg": false,
             "wo": "sitz"
-          },
-          "nyc": {
-            "p": [
-              0.85,
-              0.85,
-              0.85,
-              0.8,
-              0.8,
-              0.8,
-              0.8,
-              0.8,
-              0.8,
-              0.8,
-              0.85,
-              0.85
-            ],
-            "ro": [],
-            "pt": 1,
-            "fh": true,
-            "wg": false,
-            "wo": "sitz"
           }
         }
       },
@@ -17442,27 +19794,166 @@
             "fh": true,
             "wg": false,
             "wo": "boden"
+          }
+        }
+      },
+      "buntfalke": {
+        "k": "buntfalke",
+        "name": "Buntfalke",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Or.d",
+            "back": "@Or.d",
+            "belly": "@C",
+            "head": "@Bu",
+            "cap": "@Or.d",
+            "beak": "@K",
+            "wing": "@Bu.d",
+            "leg": "@Y",
+            "tail": "@Or.d"
           },
+          "paper": {
+            "body": "#b56422",
+            "back": "#b56422",
+            "belly": "#f2e4c2",
+            "head": "#3d6597",
+            "cap": "#b56422",
+            "beak": "#1c1716",
+            "wing": "#304f76",
+            "leg": "#e8ad2e",
+            "tail": "#b56422"
+          }
+        },
+        "inRegions": {
           "nyc": {
             "p": [
-              0.35,
-              0.35,
-              0.35,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.5,
-              0.35,
-              0.35
+              0.22,
+              0.22,
+              0.22,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.22,
+              0.22
             ],
             "ro": [],
-            "pt": 1,
+            "pt": 3,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
+      "carolina": {
+        "k": "carolina",
+        "name": "Carolinazaunkönig",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Or.d",
+            "back": "@B",
+            "belly": "@HolzL",
+            "head": "@B",
+            "face": "@Weiss",
+            "beak": "@MetallD",
+            "tail": "@B"
+          },
+          "paper": {
+            "body": "#b56422",
+            "back": "#8c5530",
+            "belly": "#e3bd8a",
+            "head": "#8c5530",
+            "face": "#ffffff",
+            "beak": "#6f7a7c",
+            "tail": "#8c5530"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.2,
+              0.2,
+              0.2,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.2,
+              0.2
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
+      "dunensp": {
+        "k": "dunensp",
+        "name": "Dunenspecht",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Weiss",
+            "back": "@K",
+            "belly": "@Weiss",
+            "head": "@K",
+            "cap": "@R",
+            "face": "@Weiss",
+            "beak": "@K",
+            "wing": "@K",
+            "bar": "@Weiss",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#ffffff",
+            "back": "#1c1716",
+            "belly": "#ffffff",
+            "head": "#1c1716",
+            "cap": "#e3261c",
+            "face": "#ffffff",
+            "beak": "#1c1716",
+            "wing": "#1c1716",
+            "bar": "#ffffff",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.45,
+              0.45,
+              0.45,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.45,
+              0.45
+            ],
+            "ro": [],
+            "pt": 2,
             "fh": true,
             "wg": false,
-            "wo": "boden"
+            "wo": "sitz"
           }
         }
       },
@@ -17557,27 +20048,6 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
-          },
-          "nyc": {
-            "p": [
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72,
-              0.72
-            ],
-            "ro": [],
-            "pt": 1,
-            "fh": false,
-            "wg": false,
-            "wo": "boden"
           }
         }
       },
@@ -17653,27 +20123,6 @@
               0.95,
               0.92,
               0.92
-            ],
-            "ro": [],
-            "pt": 1,
-            "fh": true,
-            "wg": false,
-            "wo": "boden"
-          },
-          "nyc": {
-            "p": [
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45
             ],
             "ro": [],
             "pt": 1,
@@ -17813,29 +20262,6 @@
             "fh": true,
             "wg": true,
             "wo": "sitz"
-          },
-          "nyc": {
-            "p": [
-              0.2,
-              0.2,
-              0.2,
-              0.05,
-              0.05,
-              0.05,
-              0.05,
-              0.05,
-              0.05,
-              0.05,
-              0.2,
-              0.2
-            ],
-            "ro": [
-              "beere"
-            ],
-            "pt": 3,
-            "fh": true,
-            "wg": true,
-            "wo": "sitz"
           }
         }
       },
@@ -17940,6 +20366,164 @@
             "ro": [],
             "pt": 2,
             "fh": false,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
+      "goldspecht": {
+        "k": "goldspecht",
+        "name": "Goldspecht",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@HolzL",
+            "back": "@B",
+            "belly": "@C",
+            "head": "@HolzL",
+            "cap": "@Metall",
+            "neck": "@R",
+            "beak": "@K",
+            "wing": "@Y.d",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#e3bd8a",
+            "back": "#8c5530",
+            "belly": "#f2e4c2",
+            "head": "#e3bd8a",
+            "cap": "#a9b4b4",
+            "neck": "#e3261c",
+            "beak": "#1c1716",
+            "wing": "#b58724",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.06,
+              0.06,
+              0.06,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.06,
+              0.06
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
+      "goldzeisig": {
+        "k": "goldzeisig",
+        "name": "Goldzeisig",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Y",
+            "back": "@Y",
+            "belly": "@Y.l",
+            "head": "@Y",
+            "cap": "@K",
+            "beak": "@Or",
+            "wing": "@K",
+            "bar": "@Weiss",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#e8ad2e",
+            "back": "#e8ad2e",
+            "belly": "#eec262",
+            "head": "#e8ad2e",
+            "cap": "#1c1716",
+            "beak": "#e8802c",
+            "wing": "#1c1716",
+            "bar": "#ffffff",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.2,
+              0.2,
+              0.25,
+              0.35,
+              0.45,
+              0.45,
+              0.5,
+              0.55,
+              0.5,
+              0.35,
+              0.25,
+              0.2
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
+      "grackel": {
+        "k": "grackel",
+        "name": "Purpurgrackel",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@K",
+            "back": "@K.l",
+            "belly": "@K",
+            "head": "@Teal.d",
+            "eye": "@Y",
+            "beak": "@K",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#1c1716",
+            "back": "#555150",
+            "belly": "#1c1716",
+            "head": "#3a7069",
+            "eye": "#e8ad2e",
+            "beak": "#1c1716",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.1,
+              0.25,
+              0.65,
+              0.75,
+              0.75,
+              0.7,
+              0.65,
+              0.6,
+              0.55,
+              0.5,
+              0.3,
+              0.1
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
             "wg": false,
             "wo": "boden"
           }
@@ -18142,27 +20726,6 @@
             "fh": true,
             "wg": false,
             "wo": "sitz"
-          },
-          "nyc": {
-            "p": [
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45
-            ],
-            "ro": [],
-            "pt": 2,
-            "fh": true,
-            "wg": false,
-            "wo": "sitz"
           }
         }
       },
@@ -18204,27 +20767,6 @@
         },
         "inRegions": {
           "sued": {
-            "p": [
-              0.25,
-              0.25,
-              0.25,
-              0.28,
-              0.28,
-              0.28,
-              0.28,
-              0.28,
-              0.28,
-              0.28,
-              0.25,
-              0.25
-            ],
-            "ro": [],
-            "pt": 2,
-            "fh": true,
-            "wg": false,
-            "wo": "boden"
-          },
-          "nyc": {
             "p": [
               0.25,
               0.25,
@@ -18299,6 +20841,56 @@
           }
         }
       },
+      "hausgimpel": {
+        "k": "hausgimpel",
+        "name": "Hausgimpel",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@B.l",
+            "back": "@B",
+            "belly": "@C",
+            "breast": "@R.l",
+            "head": "@R",
+            "beak": "@HolzL",
+            "tail": "@B"
+          },
+          "paper": {
+            "body": "#a98064",
+            "back": "#8c5530",
+            "belly": "#f2e4c2",
+            "breast": "#ea5c55",
+            "head": "#e3261c",
+            "beak": "#e3bd8a",
+            "tail": "#8c5530"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
       "hiyodori": {
         "k": "hiyodori",
         "name": "hiyodori",
@@ -18350,6 +20942,56 @@
             ],
             "pt": 1,
             "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
+      "indmeise": {
+        "k": "indmeise",
+        "name": "Indianermeise",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Metall",
+            "back": "@Metall",
+            "belly": "@Weiss",
+            "breast": "@Weiss",
+            "head": "@Metall",
+            "beak": "@K",
+            "tail": "@Metall.d"
+          },
+          "paper": {
+            "body": "#a9b4b4",
+            "back": "#a9b4b4",
+            "belly": "#ffffff",
+            "breast": "#ffffff",
+            "head": "#a9b4b4",
+            "beak": "#1c1716",
+            "tail": "#848c8c"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.38,
+              0.38,
+              0.38,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.38,
+              0.38
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
             "wg": false,
             "wo": "sitz"
           }
@@ -18410,6 +21052,156 @@
             "fh": true,
             "wg": false,
             "wo": "boden"
+          }
+        }
+      },
+      "junko": {
+        "k": "junko",
+        "name": "Junko",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@MetallD",
+            "back": "@MetallD",
+            "belly": "@Weiss",
+            "head": "@MetallD",
+            "beak": "@P.l",
+            "tail": "@K.l"
+          },
+          "paper": {
+            "body": "#6f7a7c",
+            "back": "#6f7a7c",
+            "belly": "#ffffff",
+            "head": "#6f7a7c",
+            "beak": "#e3aab0",
+            "tail": "#555150"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.5,
+              0.5,
+              0.5,
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.5,
+              0.5
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": true,
+            "wo": "boden"
+          }
+        }
+      },
+      "kardinal": {
+        "k": "kardinal",
+        "name": "Rotkardinal",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@R",
+            "back": "@R.d",
+            "belly": "@R",
+            "head": "@R",
+            "face": "@K",
+            "beak": "@Or",
+            "wing": "@R.d",
+            "tail": "@R.d"
+          },
+          "paper": {
+            "body": "#e3261c",
+            "back": "#b11e16",
+            "belly": "#e3261c",
+            "head": "#e3261c",
+            "face": "#1c1716",
+            "beak": "#e8802c",
+            "wing": "#b11e16",
+            "tail": "#b11e16"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.65,
+              0.65,
+              0.65,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.65,
+              0.65
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
+      "katzenvogel": {
+        "k": "katzenvogel",
+        "name": "Katzenvogel",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@MetallD",
+            "back": "@MetallD",
+            "belly": "@Metall",
+            "head": "@MetallD",
+            "cap": "@K",
+            "beak": "@K",
+            "tail": "@K.l"
+          },
+          "paper": {
+            "body": "#6f7a7c",
+            "back": "#6f7a7c",
+            "belly": "#a9b4b4",
+            "head": "#6f7a7c",
+            "cap": "#1c1716",
+            "beak": "#1c1716",
+            "tail": "#555150"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.02,
+              0.02
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -18618,27 +21410,58 @@
             "fh": true,
             "wg": false,
             "wo": "stamm"
+          }
+        }
+      },
+      "kolibri": {
+        "k": "kolibri",
+        "name": "Rubinkehlkolibri",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Laub",
+            "back": "@Laub",
+            "belly": "@Weiss",
+            "breast": "@R",
+            "head": "@Laub",
+            "beak": "@K",
+            "wing": "@MetallD",
+            "tail": "@K"
           },
+          "paper": {
+            "body": "#3d7f2e",
+            "back": "#3d7f2e",
+            "belly": "#ffffff",
+            "breast": "#e3261c",
+            "head": "#3d7f2e",
+            "beak": "#1c1716",
+            "wing": "#6f7a7c",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
           "nyc": {
             "p": [
-              0.4,
-              0.4,
-              0.4,
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.4,
-              0.4
+              0,
+              0,
+              0,
+              0,
+              0.16,
+              0,
+              0,
+              0.16,
+              0.16,
+              0,
+              0,
+              0
             ],
             "ro": [],
-            "pt": 2,
-            "fh": true,
+            "pt": 3,
+            "fh": false,
             "wg": false,
-            "wo": "stamm"
+            "wo": "sitz"
           }
         }
       },
@@ -18722,27 +21545,6 @@
         },
         "inRegions": {
           "sued": {
-            "p": [
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4,
-              0.4
-            ],
-            "ro": [],
-            "pt": 2,
-            "fh": false,
-            "wg": false,
-            "wo": "boden"
-          },
-          "nyc": {
             "p": [
               0.4,
               0.4,
@@ -18923,27 +21725,6 @@
             "fh": false,
             "wg": false,
             "wo": "luft"
-          },
-          "nyc": {
-            "p": [
-              0,
-              0,
-              0,
-              0,
-              0.25,
-              0.25,
-              0.25,
-              0.25,
-              0.15,
-              0,
-              0,
-              0
-            ],
-            "ro": [],
-            "pt": 2,
-            "fh": false,
-            "wg": false,
-            "wo": "luft"
           }
         }
       },
@@ -19038,29 +21819,6 @@
               0.85,
               0.9,
               0.9
-            ],
-            "ro": [
-              "laus"
-            ],
-            "pt": 1,
-            "fh": true,
-            "wg": false,
-            "wo": "sitz"
-          },
-          "nyc": {
-            "p": [
-              0.95,
-              0.95,
-              0.95,
-              0.85,
-              0.85,
-              0.85,
-              0.85,
-              0.85,
-              0.85,
-              0.85,
-              0.95,
-              0.95
             ],
             "ro": [
               "laus"
@@ -19179,6 +21937,27 @@
             "fh": false,
             "wg": false,
             "wo": "sitz"
+          },
+          "nyc": {
+            "p": [
+              0.03,
+              0.03,
+              0.12,
+              0.12,
+              0.03,
+              0.03,
+              0.03,
+              0.03,
+              0.12,
+              0.12,
+              0.12,
+              0.03
+            ],
+            "ro": [],
+            "pt": 3,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -19248,29 +22027,6 @@
               0.7,
               0.55,
               0.55
-            ],
-            "ro": [
-              "beere"
-            ],
-            "pt": 2,
-            "fh": false,
-            "wg": false,
-            "wo": "sitz"
-          },
-          "nyc": {
-            "p": [
-              0,
-              0,
-              0,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.1,
-              0,
-              0
             ],
             "ro": [
               "beere"
@@ -19573,27 +22329,6 @@
             "fh": false,
             "wg": false,
             "wo": "luft"
-          },
-          "nyc": {
-            "p": [
-              0,
-              0,
-              0,
-              0.12,
-              0.15,
-              0.15,
-              0.15,
-              0.15,
-              0.12,
-              0,
-              0,
-              0
-            ],
-            "ro": [],
-            "pt": 2,
-            "fh": false,
-            "wg": false,
-            "wo": "luft"
           }
         }
       },
@@ -19648,6 +22383,58 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
+          }
+        }
+      },
+      "ringmoewe": {
+        "k": "ringmoewe",
+        "name": "Ringschnabelmöwe",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Weiss",
+            "back": "@Metall",
+            "belly": "@Weiss",
+            "head": "@Weiss",
+            "beak": "@Y",
+            "wing": "@Metall",
+            "leg": "@Y",
+            "tail": "@Weiss"
+          },
+          "paper": {
+            "body": "#ffffff",
+            "back": "#a9b4b4",
+            "belly": "#ffffff",
+            "head": "#ffffff",
+            "beak": "#e8ad2e",
+            "wing": "#a9b4b4",
+            "leg": "#e8ad2e",
+            "tail": "#ffffff"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.6,
+              0.6,
+              0.6,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.35,
+              0.6,
+              0.6
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "luft"
           }
         }
       },
@@ -19797,27 +22584,6 @@
             "fh": true,
             "wg": true,
             "wo": "boden"
-          },
-          "nyc": {
-            "p": [
-              0.6,
-              0.6,
-              0.6,
-              0.56,
-              0.56,
-              0.56,
-              0.56,
-              0.56,
-              0.56,
-              0.56,
-              0.6,
-              0.6
-            ],
-            "ro": [],
-            "pt": 1,
-            "fh": true,
-            "wg": false,
-            "wo": "boden"
           }
         }
       },
@@ -19945,27 +22711,6 @@
             "fh": false,
             "wg": false,
             "wo": "sitz"
-          },
-          "nyc": {
-            "p": [
-              0,
-              0,
-              0.12,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.12,
-              0,
-              0
-            ],
-            "ro": [],
-            "pt": 2,
-            "fh": false,
-            "wg": false,
-            "wo": "sitz"
           }
         }
       },
@@ -20020,6 +22765,54 @@
             "fh": true,
             "wg": true,
             "wo": "boden"
+          }
+        }
+      },
+      "schornst": {
+        "k": "schornst",
+        "name": "Schornsteinsegler",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@K.l",
+            "back": "@K.l",
+            "belly": "@MetallD",
+            "head": "@K.l",
+            "beak": "@K",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#555150",
+            "back": "#555150",
+            "belly": "#6f7a7c",
+            "head": "#555150",
+            "beak": "#1c1716",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0,
+              0,
+              0,
+              0,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "luft"
           }
         }
       },
@@ -20194,27 +22987,6 @@
             "fh": false,
             "wg": false,
             "wo": "luft"
-          },
-          "nyc": {
-            "p": [
-              0,
-              0,
-              0,
-              0,
-              0.35,
-              0.35,
-              0.35,
-              0.15,
-              0,
-              0,
-              0,
-              0
-            ],
-            "ro": [],
-            "pt": 1,
-            "fh": false,
-            "wg": false,
-            "wo": "luft"
           }
         }
       },
@@ -20326,18 +23098,18 @@
           },
           "nyc": {
             "p": [
-              0.8,
-              0.8,
-              0.8,
-              0.7,
-              0.7,
-              0.7,
-              0.7,
-              0.7,
-              0.7,
-              0.7,
-              0.8,
-              0.8
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95
             ],
             "ro": [],
             "pt": 1,
@@ -20446,27 +23218,58 @@
             "fh": true,
             "wg": false,
             "wo": "stamm"
+          }
+        }
+      },
+      "spottdr": {
+        "k": "spottdr",
+        "name": "Spottdrossel",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Metall",
+            "back": "@Metall.d",
+            "belly": "@Weiss",
+            "head": "@Metall",
+            "beak": "@K",
+            "wing": "@MetallD",
+            "bar": "@Weiss",
+            "tail": "@K.l"
           },
+          "paper": {
+            "body": "#a9b4b4",
+            "back": "#848c8c",
+            "belly": "#ffffff",
+            "head": "#a9b4b4",
+            "beak": "#1c1716",
+            "wing": "#6f7a7c",
+            "bar": "#ffffff",
+            "tail": "#555150"
+          }
+        },
+        "inRegions": {
           "nyc": {
             "p": [
               0.35,
               0.35,
               0.35,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
               0.35,
               0.35
             ],
             "ro": [],
-            "pt": 2,
-            "fh": true,
+            "pt": 1,
+            "fh": false,
             "wg": false,
-            "wo": "stamm"
+            "wo": "sitz"
           }
         }
       },
@@ -20571,24 +23374,25 @@
           },
           "nyc": {
             "p": [
-              0.12,
-              0.12,
-              0.6,
-              0.6,
-              0.6,
-              0.6,
-              0.6,
-              0.6,
-              0.6,
-              0.6,
-              0.12,
-              0.12
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85
             ],
             "ro": [
+              "laus",
               "beere"
             ],
             "pt": 1,
-            "fh": false,
+            "fh": true,
             "wg": false,
             "wo": "boden"
           }
@@ -20722,27 +23526,62 @@
             "fh": true,
             "wg": false,
             "wo": "sitz"
+          }
+        }
+      },
+      "strtaube": {
+        "k": "strtaube",
+        "name": "Straßentaube",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Metall",
+            "back": "@Metall",
+            "belly": "@Metall.l",
+            "breast": "@Metall.d",
+            "head": "@MetallD",
+            "neck": "@Teal",
+            "beak": "@K",
+            "leg": "@R",
+            "bar": "@K",
+            "tail": "@Metall.d"
           },
+          "paper": {
+            "body": "#a9b4b4",
+            "back": "#a9b4b4",
+            "belly": "#bfc7c7",
+            "breast": "#848c8c",
+            "head": "#6f7a7c",
+            "neck": "#4a8f87",
+            "beak": "#1c1716",
+            "leg": "#e3261c",
+            "bar": "#1c1716",
+            "tail": "#848c8c"
+          }
+        },
+        "inRegions": {
           "nyc": {
             "p": [
-              0.25,
-              0.25,
-              0.25,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.3,
-              0.25,
-              0.25
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95
             ],
             "ro": [],
-            "pt": 2,
+            "pt": 1,
             "fh": true,
             "wg": false,
-            "wo": "sitz"
+            "wo": "boden"
           }
         }
       },
@@ -20862,27 +23701,110 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
+          }
+        }
+      },
+      "trauertb": {
+        "k": "trauertb",
+        "name": "Trauertaube",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@HolzL",
+            "back": "@B.l",
+            "belly": "@C",
+            "breast": "@P.l",
+            "head": "@HolzL",
+            "beak": "@K",
+            "leg": "@R",
+            "tail": "@B.l"
           },
+          "paper": {
+            "body": "#e3bd8a",
+            "back": "#a98064",
+            "belly": "#f2e4c2",
+            "breast": "#e3aab0",
+            "head": "#e3bd8a",
+            "beak": "#1c1716",
+            "leg": "#e3261c",
+            "tail": "#a98064"
+          }
+        },
+        "inRegions": {
           "nyc": {
             "p": [
-              0.35,
-              0.35,
-              0.35,
-              0.55,
-              0.55,
-              0.55,
-              0.55,
-              0.55,
-              0.55,
-              0.55,
-              0.35,
-              0.35
+              0.45,
+              0.45,
+              0.45,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.45,
+              0.45
             ],
             "ro": [],
             "pt": 1,
-            "fh": false,
+            "fh": true,
             "wg": false,
             "wo": "boden"
+          }
+        }
+      },
+      "trupial": {
+        "k": "trupial",
+        "name": "Baltimoretrupial",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Or",
+            "back": "@K",
+            "belly": "@Or",
+            "head": "@K",
+            "beak": "@Metall.d",
+            "wing": "@K",
+            "bar": "@Weiss",
+            "tail": "@Or.d"
+          },
+          "paper": {
+            "body": "#e8802c",
+            "back": "#1c1716",
+            "belly": "#e8802c",
+            "head": "#1c1716",
+            "beak": "#848c8c",
+            "wing": "#1c1716",
+            "bar": "#ffffff",
+            "tail": "#b56422"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0,
+              0,
+              0,
+              0,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -20918,27 +23840,6 @@
         },
         "inRegions": {
           "sued": {
-            "p": [
-              0.16,
-              0.16,
-              0.16,
-              0.22,
-              0.22,
-              0.22,
-              0.22,
-              0.22,
-              0.22,
-              0.22,
-              0.16,
-              0.16
-            ],
-            "ro": [],
-            "pt": 2,
-            "fh": true,
-            "wg": false,
-            "wo": "boden"
-          },
-          "nyc": {
             "p": [
               0.16,
               0.16,
@@ -21075,6 +23976,113 @@
           }
         }
       },
+      "wanderdr": {
+        "k": "wanderdr",
+        "name": "Wanderdrossel",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@K.l",
+            "back": "@K.l",
+            "belly": "@Or.d",
+            "breast": "@Or.d",
+            "head": "@K",
+            "beak": "@Y",
+            "eye": "@Weiss",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#555150",
+            "back": "#555150",
+            "belly": "#b56422",
+            "breast": "#b56422",
+            "head": "#1c1716",
+            "beak": "#e8ad2e",
+            "eye": "#ffffff",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.25,
+              0.4,
+              0.8,
+              0.92,
+              0.95,
+              0.95,
+              0.9,
+              0.88,
+              0.85,
+              0.75,
+              0.5,
+              0.3
+            ],
+            "ro": [
+              "wurm",
+              "beere"
+            ],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
+      "weisskehl": {
+        "k": "weisskehl",
+        "name": "Weißkehlammer",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@B",
+            "back": "@B.d",
+            "belly": "@Metall.l",
+            "head": "@B",
+            "cap": "@K",
+            "face": "@Weiss",
+            "beak": "@MetallD",
+            "tail": "@B.d"
+          },
+          "paper": {
+            "body": "#8c5530",
+            "back": "#6d4225",
+            "belly": "#bfc7c7",
+            "head": "#8c5530",
+            "cap": "#1c1716",
+            "face": "#ffffff",
+            "beak": "#6f7a7c",
+            "tail": "#6d4225"
+          }
+        },
+        "inRegions": {
+          "nyc": {
+            "p": [
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.6,
+              0.6,
+              0.6
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": true,
+            "wo": "boden"
+          }
+        }
+      },
       "wiesenpieper": {
         "k": "wiesenpieper",
         "name": "Wiesenpieper",
@@ -21176,27 +24184,6 @@
             "fh": true,
             "wg": true,
             "wo": "sitz"
-          },
-          "nyc": {
-            "p": [
-              0.12,
-              0.12,
-              0.12,
-              0.02,
-              0.02,
-              0.02,
-              0.02,
-              0.02,
-              0.02,
-              0.12,
-              0.12,
-              0.12
-            ],
-            "ro": [],
-            "pt": 3,
-            "fh": true,
-            "wg": true,
-            "wo": "sitz"
           }
         }
       }
@@ -21225,8 +24212,7 @@
           }
         },
         "regions": [
-          "sued",
-          "nyc"
+          "sued"
         ]
       },
       "brandur": {
@@ -21301,6 +24287,32 @@
           "is"
         ]
       },
+      "duke": {
+        "id": "duke",
+        "colors": {
+          "classic": {
+            "fur": "@K.l",
+            "dark": "@K",
+            "light": "@Weiss",
+            "pink": "@P",
+            "eye": "@Y",
+            "ink": "@K",
+            "stripe": false
+          },
+          "paper": {
+            "fur": "#555150",
+            "dark": "#1c1716",
+            "light": "#ffffff",
+            "pink": "#d98d96",
+            "eye": "#e8ad2e",
+            "ink": "#1c1716",
+            "stripe": false
+          }
+        },
+        "regions": [
+          "nyc"
+        ]
+      },
       "kinako": {
         "id": "kinako",
         "colors": {
@@ -21351,6 +24363,38 @@
           "jp"
         ]
       },
+      "lola": {
+        "id": "lola",
+        "colors": {
+          "classic": {
+            "fur": "@Weiss",
+            "dark": "@C.d",
+            "light": "@Weiss",
+            "pink": "@P",
+            "eye": "@LaubL",
+            "ink": "@B.d",
+            "patch": [
+              "@Or",
+              "@K.l"
+            ]
+          },
+          "paper": {
+            "fur": "#ffffff",
+            "dark": "#bdb297",
+            "light": "#ffffff",
+            "pink": "#d98d96",
+            "eye": "#6aa443",
+            "ink": "#6d4225",
+            "patch": [
+              "#e8802c",
+              "#555150"
+            ]
+          }
+        },
+        "regions": [
+          "nyc"
+        ]
+      },
       "luna": {
         "id": "luna",
         "colors": {
@@ -21372,8 +24416,7 @@
           }
         },
         "regions": [
-          "sued",
-          "nyc"
+          "sued"
         ]
       },
       "moka": {
@@ -21469,8 +24512,7 @@
           }
         },
         "regions": [
-          "sued",
-          "nyc"
+          "sued"
         ]
       },
       "oliva": {
@@ -21497,6 +24539,30 @@
         },
         "regions": [
           "lig"
+        ]
+      },
+      "papito": {
+        "id": "papito",
+        "colors": {
+          "classic": {
+            "fur": "@Or.l",
+            "dark": "@Or",
+            "light": "@Weiss",
+            "pink": "@P.l",
+            "eye": "@LaubL",
+            "ink": "@B.d"
+          },
+          "paper": {
+            "fur": "#eea061",
+            "dark": "#e8802c",
+            "light": "#ffffff",
+            "pink": "#e3aab0",
+            "eye": "#6aa443",
+            "ink": "#6d4225"
+          }
+        },
+        "regions": [
+          "nyc"
         ]
       },
       "pesto": {
@@ -21573,6 +24639,30 @@
           "is"
         ]
       },
+      "smokey": {
+        "id": "smokey",
+        "colors": {
+          "classic": {
+            "fur": "@Grau",
+            "dark": "@MetallD",
+            "light": "@Grau.l",
+            "pink": "@P.l",
+            "eye": "@Y",
+            "ink": "@K"
+          },
+          "paper": {
+            "fur": "#9a9690",
+            "dark": "#6f7a7c",
+            "light": "#b3b0ac",
+            "pink": "#e3aab0",
+            "eye": "#e8ad2e",
+            "ink": "#1c1716"
+          }
+        },
+        "regions": [
+          "nyc"
+        ]
+      },
       "snaelda": {
         "id": "snaelda",
         "colors": {
@@ -21626,8 +24716,7 @@
           }
         },
         "regions": [
-          "sued",
-          "nyc"
+          "sued"
         ]
       }
     },
@@ -21647,7 +24736,12 @@
       "kaffee",
       "skyr",
       "rugbraud",
-      "kleina"
+      "kleina",
+      "limonade",
+      "pappbecher",
+      "hotdog",
+      "pastelillo",
+      "maisbrot"
     ],
     "ambSynths": [
       "glocke",
@@ -21658,13 +24752,18 @@
       "windspiel",
       "klirren",
       "rohre",
-      "dampf"
+      "dampf",
+      "verkehr",
+      "hochbahn",
+      "eiswagen",
+      "fensterradio"
     ],
     "musVoices": [
       "classic",
       "med",
       "koto",
-      "langspil"
+      "langspil",
+      "rhodes"
     ],
     "birdCallSynths": [
       "chirp",
@@ -21689,7 +24788,15 @@
       "regenbrach",
       "bekassine",
       "kuestensee",
-      "lachmoewe"
+      "lachmoewe",
+      "strtaube",
+      "wanderdr",
+      "trauertb",
+      "kardinal",
+      "spottdr",
+      "blauhaeher",
+      "weisskehl",
+      "trupial"
     ],
     "sayKeys": [
       "cover",
@@ -21750,6 +24857,8 @@
       "build_go",
       "build_wait",
       "rute",
+      "schutt",
+      "schutt_weg",
       "form_bau",
       "jauche",
       "wald_pflanz",
@@ -21810,6 +24919,7 @@
       "nt_laub",
       "nt_kokon",
       "nt_seide",
+      "nt_flug",
       "nt_fuehr",
       "nt_raum",
       "nt_honig",
@@ -21828,6 +24938,11 @@
       "gh_topf",
       "robo_neu",
       "robo_hallo",
+      "hydrant",
+      "hyd_kuehl",
+      "nb_gruss",
+      "nb_dank",
+      "bombe",
       "jacke_an",
       "jacke_kalt",
       "jacke_aus",
@@ -22426,6 +25541,15 @@
         "Schnipp. Nächstes Jahr tragen die jungen.",
         "So bleibt der Strauch luftig."
       ],
+      "schutt": [
+        "Wieder eine Karre weniger.",
+        "Der Ziegel hier ist noch gut.",
+        "Darunter ist ja Erde!"
+      ],
+      "schutt_weg": [
+        "Das war der letzte Schutt.",
+        "So viel Platz auf einmal!"
+      ],
       "form_bau": [
         "Erst das Grobe, dann das Feine.",
         "Schicht für Schicht.",
@@ -22803,6 +25927,10 @@
         "Aus eigener Seide!",
         "Ganz leicht und glatt."
       ],
+      "nt_flug": [
+        "Und hoch mit euch!",
+        "Eine Runde über die Dächer!"
+      ],
       "nt_fuehr": [
         "Mir nach, im Gänsemarsch!",
         "Auf geht's, Schnecken suchen!"
@@ -22888,6 +26016,31 @@
         "Gut gemacht, Kleiner.",
         "Na, alles geladen?",
         "Du bist ja ein Fleißiger."
+      ],
+      "hydrant": [
+        "Wasser marsch!",
+        "So, die Fässer sind wieder voll.",
+        "Der große Schlüssel ist Gold wert."
+      ],
+      "hyd_kuehl": [
+        "Aaah, ist das kalt!",
+        "Bei der Hitze gibt es nichts Besseres.",
+        "Kommt alle her!"
+      ],
+      "nb_gruss": [
+        "Hallo! Kommt ruhig rein.",
+        "Schönen Tag noch!",
+        "Schaut euch gern um."
+      ],
+      "nb_dank": [
+        "Für dich, frisch vom Beet.",
+        "Lass es dir schmecken!",
+        "Komm bald wieder vorbei."
+      ],
+      "bombe": [
+        "Flieg, kleine Kugel!",
+        "Im Sommer blüht es hier.",
+        "Den kahlen Streifen kriegen wir bunt."
       ],
       "jacke_an": [
         "Ich zieh mir die Regenjacke an.",
@@ -23116,7 +26269,7 @@
           "id": "say",
           "label": "SAYS (Basis)",
           "status": "ok",
-          "detail": "145/145 (Quelle: 64-sprueche.js)"
+          "detail": "153/153 (Quelle: 64-sprueche.js)"
         }
       ]
     },
@@ -23244,7 +26397,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "145/145"
+          "detail": "153/153"
         }
       ]
     },
@@ -23372,7 +26525,7 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "145/145"
+          "detail": "153/153"
         }
       ]
     },
@@ -23500,21 +26653,21 @@
           "id": "say",
           "label": "SAYS 100%",
           "status": "ok",
-          "detail": "145/145"
+          "detail": "153/153"
         }
       ]
     },
     "nyc": {
-      "okCount": 16,
+      "okCount": 20,
       "errCount": 0,
       "total": 20,
-      "pct": 80,
+      "pct": 100,
       "items": [
         {
           "id": "schema",
           "label": "Schema (REGELWERK.md)",
           "status": "ok",
-          "detail": "offen: intro: von Süddeutschland geerbt, braucht einen eigenen Wert, erweiterung: von Süddeutschland geerbt, braucht einen eigenen Wert, wald: von Süddeutschland geerbt, braucht einen eigenen Wert, huelle: von Süddeutschland geerbt, braucht einen eigenen Wert, trees: von Süddeutschland geerbt, braucht einen eigenen Wert, crops: von Süddeutschland geerbt, braucht einen eigenen Wert, gaeste: von Süddeutschland geerbt, braucht einen eigenen Wert, win: von Süddeutschland geerbt, braucht einen eigenen Wert, hedges: von Süddeutschland geerbt, braucht einen eigenen Wert, birdCalls: von Süddeutschland geerbt, braucht einen eigenen Wert, fauna: von Süddeutschland geerbt, braucht einen eigenen Wert, wild: von Süddeutschland geerbt, braucht einen eigenen Wert, unkraut: von Süddeutschland geerbt, braucht einen eigenen Wert, cats: von Süddeutschland geerbt, braucht einen eigenen Wert, pets: von Süddeutschland geerbt, braucht einen eigenen Wert, frei: von Süddeutschland geerbt, braucht einen eigenen Wert, chr: von Süddeutschland geerbt, braucht einen eigenen Wert, names: von Süddeutschland geerbt, braucht einen eigenen Wert, pause: von Süddeutschland geerbt, braucht einen eigenen Wert, labels: von Süddeutschland geerbt, braucht einen eigenen Wert, well: von Süddeutschland geerbt, braucht einen eigenen Wert, werkzeug: von Süddeutschland geerbt, braucht einen eigenen Wert, scheuche: von Süddeutschland geerbt, braucht einen eigenen Wert, deko: von Süddeutschland geerbt, braucht einen eigenen Wert, amb: von Süddeutschland geerbt, braucht einen eigenen Wert, music: von Süddeutschland geerbt, braucht einen eigenen Wert, say: von Süddeutschland geerbt, braucht einen eigenen Wert, moodLine: fehlt, treeMoodLine: fehlt, treeSay: fehlt, bedSay: fehlt, beetDe: fehlt, listSep: fehlt, bloomMsg: fehlt, momente: von Süddeutschland geerbt, braucht einen eigenen Wert, recipes: fehlt, goals: fehlt, chapters: fehlt"
+          "detail": "vollständig"
         },
         {
           "id": "ownLook",
@@ -23532,19 +26685,19 @@
           "id": "trees",
           "label": "trees",
           "status": "ok",
-          "detail": "apfel, birne, kirsche, zwetschge"
+          "detail": "pfirsich, maulbeere, feige, apfel, birne, kirsche, zwetschge"
         },
         {
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "35 Kulturen"
+          "detail": "39 Kulturen"
         },
         {
           "id": "birds",
           "label": "birds (≥15 + Sprites + Rollen)",
           "status": "ok",
-          "detail": "25 Arten"
+          "detail": "24 Arten"
         },
         {
           "id": "cats",
@@ -23556,37 +26709,37 @@
           "id": "fauna",
           "label": "fauna.schnecke",
           "status": "ok",
-          "detail": "schnecke"
+          "detail": "bestaeuber, laut"
         },
         {
           "id": "pause",
           "label": "pause (RASTDRAW)",
           "status": "ok",
-          "detail": "brot, radi, brezel, speck, kaese, most, apfelsaft"
+          "detail": "pastelillo, hotdog, maisbrot, limonade, pappbecher"
         },
         {
           "id": "amb",
           "label": "amb (AMBK)",
           "status": "ok",
-          "detail": "glocke, grille"
+          "detail": "verkehr, hochbahn, fensterradio, eiswagen, zikade"
         },
         {
           "id": "music",
           "label": "music (MUSV)",
           "status": "ok",
-          "detail": "classic (0,2,4,7,9)"
+          "detail": "rhodes (0,3,5,7,10)"
         },
         {
           "id": "birdCalls",
           "label": "birdCalls (CALLK)",
           "status": "ok",
-          "detail": "6 Rufe"
+          "detail": "8 Rufe"
         },
         {
           "id": "tanks",
           "label": "tanks + labels",
           "status": "ok",
-          "detail": "oelfass / Regentonne"
+          "detail": "oelfass / Regenfass"
         },
         {
           "id": "edge",
@@ -23609,26 +26762,26 @@
         {
           "id": "chrDef",
           "label": "chr.def Outfit",
-          "status": "warn",
-          "detail": "fehlt"
+          "status": "ok",
+          "detail": "top, topArt, pattern, pants, pantsC, boots, bootArt, hat, extra, hair"
         },
         {
           "id": "recipes",
           "label": "recipes (≥6)",
-          "status": "warn",
-          "detail": "0 Rezepte"
+          "status": "ok",
+          "detail": "18 Rezepte"
         },
         {
           "id": "goals",
           "label": "goals + chapters",
-          "status": "warn",
-          "detail": "0 Ziele, 0 Kapitel (fehlt: korbT,folge,fleiss)"
+          "status": "ok",
+          "detail": "25 Ziele, 4 Kapitel"
         },
         {
           "id": "say",
           "label": "SAYS 100%",
-          "status": "warn",
-          "detail": "0/145 (fehlt: cover,empty,mend,poop,net,twigs…)"
+          "status": "ok",
+          "detail": "153/153"
         }
       ]
     }

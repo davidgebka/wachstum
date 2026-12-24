@@ -243,9 +243,20 @@ Höchstens einer je Garten, nur in Regionen mit `robo` im Paket und passender Ze
 - **Kein Grasschnitt:** Die Halme bleiben liegen. Eine Düngewirkung auf die Beete rechnet das Spiel nicht.
 - **Helfer auf Rollen:** erfunden. Er gießt am Tag höchstens das trockenste Beet ohne Roboterarm mit 10 mm und braucht 0,1 kWh.
 
+### Baulücke: Schutt, alter Boden, Nachbarn (`28s-schutt.js`, `28t-nachbarn.js`)
+Nur in Regionen mit `schutt`, `altboden` oder `nachbarn` im Paket, bisher New York.
+
+- **Alter Boden:** Unter abgerissenen Häusern steckt Blei aus Farbe und Benzin. Blätter und Wurzeln zählen im Bodenbeet nicht als Ernte, Früchte schon; Hochbeete mit frischer Erde lösen das. Der Anteil am Ertrag im alten Boden (70 %) ist geschätzt.
+- **Material (Spielwerte):** 20 Ziegel und 2 Bretter je Karre, 8 Ziegel und 1 Brett je Meter Beetkante, 40 Ziegel und 14 Bretter für die Casita. Ist der Schutt weg, bringt der Sperrmüll alle 14 Tage 10 Ziegel und 3 Bretter.
+- **Nachbarn (Spielwerte):** Ein Wunsch gilt 24 Tage, danach 9 Tage Ruhe, Dank nach 1, 3 und 6 Geschenken.
+- **Samenbomben:** je Stelle 2 % mehr Bestäuber, höchstens sechs Stellen (geschätzt).
+- **Tauben:** Mist je Tier und die Chance, dass eine fremde Taube bleibt (14 % je Flug), sind geschätzt. Eier und Fleisch gibt es nicht.
+- **Rundes Beet und Autobeet:** Vorbilder sind Gärten in New York um 1980; Höhen und Wasserhaltung sind geschätzt.
+- **Casita:** Das Blechdach zählt mit 5,2 m² als Regenfläche (Spielmaß).
+
 ### Zeit: was es wann und wo gab (`ZEIT` in `12a-zeit.js`)
 
-Jede Region hat ein Jahr und eine Weltgegend (`jahr`, `welt` im Paket): Süddeutschland 2026, Ligurien 1995, Tōhoku 1985, Südisland 2030. Gerechnet wird überall gleich, nur die Jahreszahl in der Anzeige ist verschoben; mit echtem Kalender gilt das echte Jahr. Die Jahre im Katalog heißen „spätestens“: Sie sperren nur, was es sicher noch nicht gab, und sagen nicht, dass etwas üblich war.
+Jede Region hat ein Jahr und eine Weltgegend (`jahr`, `welt` im Paket): Süddeutschland 2026, Ligurien 1995, Tōhoku 1985, Südisland 2030, New York 1973. Gerechnet wird überall gleich, nur die Jahreszahl in der Anzeige ist verschoben; mit echtem Kalender gilt das echte Jahr. Die Jahre im Katalog heißen „spätestens“: Sie sperren nur, was es sicher noch nicht gab, und sagen nicht, dass etwas üblich war.
 
 - **Belegt:** Tomate in Europa 1544, Mais, Bohne, Kürbis und Chili nach 1492; Kartoffel in Japan 1598, Zwiebel dort 1871, Tomate als Zierpflanze im 17. Jahrhundert, viele westliche Gemüse ab 1868; erstes Gewächshaus mit Erdwärme in Island 1924; Wurmkiste 1982, Monobloc 1972, Kräuterspirale 1978, Schlüssellochbeet Mitte der 1990er im südlichen Afrika, kleine Regenspeicher in Tokio ab 1982, 1 000-Liter-Container Ende der 1970er, erster Mähroboter im Handel 1995.
 - **Geschätzt:** alle übrigen Jahre, vor allem Kleidung, Möbel, Zierbäume, Nordeuropa außer Glas, und das Hügelbeet. Der Helfer auf Rollen (2028) ist erfunden.

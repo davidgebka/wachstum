@@ -63,6 +63,7 @@ REGDEF.lig = (S) => ({
     h: 'Mag keine heißen Sommer und braucht Winterkälte', j: 'Braucht kalte Winter, damit sie blüht',
     d: [225, 290], y: [105, 170], i: [100, 180], n: [60, 165], g: [50, 300],
     é: [95, 165], ó: [190, 240], á: [180, 250], ú: 'Die Sommer sind zu heiß und trocken', ö: [1, 1], banane: 'Trägt hier nur unter Glas',
+    ò: [200, 270], è: [115, 180], ì: [120, 170], ñ: [80, 180], ù: [115, 170], ź: [100, 185], ĉ: [90, 185], pfirsich: 1, maulbeere: 1,
     zwetschge: 1, kaki: 1, yuzu: 1, ume: 1, apfel: 1, kirsche: 1
   },
   win: { W: [110, 170],
@@ -354,6 +355,7 @@ REGDEF.lig = (S) => ({
     nt_laub: ['Raccolte asciutte, bastano per qualche giorno.'],
     nt_kokon: ['Un filo lungo quasi un chilometro.', 'Come brilla!'],
     nt_seide: ['Con la mia seta!', 'Leggera e liscia.'],
+    nt_flug: ['Su, in volo!', 'Più in alto!'],
     nt_fuehr: ['Tutte in fila, dietro a me!', 'Forza, a caccia di lumache!'],
     nt_raum: ['Più spazio per voi.', 'Adesso può arrivare il miele.'],
     nt_honig: ['Mmh, che profumo!', 'Oro liquido.', 'Un cucchiaino lo assaggio io.'],
@@ -514,11 +516,12 @@ REGDEF.lig = (S) => ({
     craft_nest: ['Foro da 28 mm, perfetto per le cince.'],
     fish_feed: ['Basta un pizzico.']
   },
-  treeSay: { banane: 'Il banano', kaki: 'Il cachi', yuzu: 'Lo yuzu', ume: 'L\'ume', zwetschge: 'Il prugno', apfel: 'Il melo', kirsche: 'Il ciliegio', olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, beetDe: { 'Basilico & Pomodori': 'Basilikum & Tomaten', 'Carciofi & Zucchini': 'Artischocken & Zucchini', 'Erbe & Carciofi': 'Kräuter & Artischocken' }, bedSay: 'L\'aiuola «{x}»', // Baum und Beet in Sprechblasen
+  treeSay: { pfirsich: 'Il pesco', maulbeere: 'Il gelso', banane: 'Il banano', kaki: 'Il cachi', yuzu: 'Lo yuzu', ume: 'L\'ume', zwetschge: 'Il prugno', apfel: 'Il melo', kirsche: 'Il ciliegio', olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, beetDe: { 'Basilico & Pomodori': 'Basilikum & Tomaten', 'Carciofi & Zucchini': 'Artischocken & Zucchini', 'Erbe & Carciofi': 'Kräuter & Artischocken' }, bedSay: 'L\'aiuola «{x}»', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'ha sete.', cold: 'ha freddo in fiore.', bloom: 'è in fiore!', heavy: 'è troppo carico.', sick: 'ha la ticchiolatura.', ripe: 'è pieno di frutti maturi!', dense: 'ha la chioma troppo fitta.' },
   moodLine: { dry: 'ha sete.', hungry: 'ha fame.', sick: 'sembra malata.', aphid: 'ha gli afidi.', cold: 'ha freddo.', hurt: 'rosicchiata dalle lumache.', pee: 'sa di cane.', ripe: 'è matura!' },
   listSep: ' e ',
   cropNames: {
+    ò: 'cavolo collard', è: 'gombo', ì: 'patate dolci', ñ: 'girasoli', ù: 'coriandolo lungo', ź: 'zinnie', ĉ: 'cosmee', pfirsich: 'pesche', maulbeere: 'more di gelso',
     T: 'pomodori', b: 'basilico', a: 'carciofi', f: 'finocchi', e: 'melanzane', r: 'rosmarino',
     o: 'origano', p: 'fico d\'India', Y: 'zucchine', W: 'meloni', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',
     A: 'bietole', S: 'insalata', E: 'indivia', C: 'carote', Z: 'cipolle', L: 'porri',

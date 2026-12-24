@@ -8,7 +8,7 @@ const bauenItems = () => {
       GARD.beds.length < MAXBEDS && ['Neues Beet anlegen', 'Platz wählen, danach Größe und Bodenart', run(() => bedPlaceStart())],
       ['Beete & Gartengröße bearbeiten', 'Beete anlegen, Größe, Bodenart, Gartenmaß', run(() => ACT.gedit())],
       !THAUS && ['Frühbeet, Folientunnel, Gewächshaus', 'Früher säen, trockene Blätter, länger ernten', run(() => hDialog())],
-      [formTitel(), (THAUS && THAUS.rinne ? 'Rinne mit Nährlösung, ' : '') + 'Hügelbeet, Kräuterspirale, Schlüssellochbeet, drei Schwestern', run(() => formDialog())],
+      [formTitel(), (THAUS && THAUS.rinne ? 'Rinne mit Nährlösung, ' : '') + zeitListe('form:', Object.keys(FORM)).filter((k) => !FORM[k].haus).map((k) => FORM[k].n).join(', ') + ', drei Schwestern', run(() => formDialog())],
       ['Jauche', GARD.jauche ? jaucheZeile(d) : 'Flüssiger Dünger aus Brennnesseln oder Beinwell', run(() => jaucheDialog())],
       ['Zonen im Garten', 'Was nah an der Tür liegen sollte und was weiter weg', run(() => zonenDialog())],
       landDef() ? ['Grundstück erweitern', landDef().n + ': ' + landZeile(), run(() => landDialog())] : null,
@@ -41,6 +41,7 @@ const bauenItems = () => {
       const v = dekoVar(k), ok = dekoFree(v), n = dekoList().filter((o) => o.k === k).length;
       return [v.n, ok ? v.desc + (n ? ' · ' + n + ' im Garten' : '') : 'Gesperrt: ' + unlockHint(v.unlock), run(() => dekoPlaceStart(k)), !ok, dekoIcon(k, v.c, v.c2)];
     }).concat([
+      wandDa() ? ['Wandbild malen', wandZeile(), run(() => wandDialog()), !!wandNein()] : null,
       dekoList().length ? ['Aufgestelltes ansehen', dekoList().length + ' von ' + DEKO_MAX + ' Teilen stehen im Garten, hier auch abbauen', run(() => dekoDialog())] : null,
       hasLawn() && !FIG.mow ? [WTXT().tun, WTXT().info, run(() => { startMow(); })] : null
     ].filter(Boolean))],

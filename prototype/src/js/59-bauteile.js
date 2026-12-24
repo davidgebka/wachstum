@@ -156,7 +156,7 @@ const keil = (T, c, y0, x0, z0, b0, d0, y1, x1, z1, b1, d1) => {
   const g = new THREE.BoxGeometry(1, 1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const o = p.getY(i) > 0, sx = p.getX(i) * 2, sz = p.getZ(i) * 2; p.setXYZ(i, o ? x1 + sx * b1 / 2 : x0 + sx * b0 / 2, o ? y1 : y0, o ? z1 + sz * d1 / 2 : z0 + sz * d0 / 2); }
   g.computeVertexNormals(); T.geo(g, c);
 };
-const MOEBEL = {
+const MOEBEL = kat('MOEBEL', {
   // Monobloc: ein Guss aus weißem Kunststoff. Geschwungene Lehne mit Schlitzen, Armlehnen gehen in die Vorderbeine über, alle Beine konisch und ausgestellt.
   monobloc(T, c) {
     const d = c + '|0.9'; T.kasten(0.44, 0.022, 0.36, c, 0, 0.449, 0.03); T.kasten(0.42, 0.022, 0.09, c, 0, 0.436, 0.245, 0.42); T.kasten(0.4, 0.022, 0.1, c, 0, 0.452, -0.18, 0.16); // Sitz, vorn heruntergezogen
@@ -184,4 +184,4 @@ const MOEBEL = {
     [-1, 1].forEach((e) => { keil(T, c + '|0.94', 0, e * x(0), 0, w, i, oben, e * x(oben), 0, w, i); if (e > 0) [-1, 1].forEach((s) => keil(T, roh, 0, x(0), s * i / 2, w, 0.004, H - S, x(H - S), s * i / 2, w, 0.004)); }); // rechts ist auch die Beinkante roh, wie auf dem Foto
     [-1, 1].forEach((s) => { const z = s * (B / 2 + 0.001), kopf = (px, y) => T.rund(0.0075, 0.0075, 0.004, 8, FT.schiefer, px, y, z, Math.PI / 2); kopf(0, H - D / 2); [-1, 1].forEach((e) => { kopf(e * (L / 2 - 0.035), H - D / 2); kopf(e * x(H - 0.05), H - 0.05); kopf(e * x(H - S + 0.018), H - S + 0.018); }); }); // Schrauben
   }
-};
+});

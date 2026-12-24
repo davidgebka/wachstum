@@ -59,7 +59,7 @@ const DEKO_KAT = kat('DEKO_KAT', {
 const dekoVar = (k) => {
   const def = DEKO_KAT[k]; if (!def) return null;
   const v = (REG.deko && REG.deko[k]) || def.std;
-  return Object.assign({ k, desc: def.desc, unlock: def.unlock, r: def.r }, v);
+  return Object.assign({ k, desc: def.desc + (def.kostet ? ' Kostet ' + matTxt(def.kostet) + ' und ' + buildDays(def.schritte) + ' Arbeitstage.' : ''), unlock: def.unlock, r: def.r }, v);
 };
 const dekoList = () => (Array.isArray(GARD.deko) ? GARD.deko : []);
 const dekoById = (id) => dekoList().find((o) => o.id === id) || null;
@@ -151,7 +151,7 @@ const buildDekoMesh = (o) => {
   const v = dekoVar(o.k); if (!v) return null;
   const g = new THREE.Group(), m1 = dkMat(v.c), m2 = dkMat(v.c2 || v.c);
   if (DEKO_KAT[o.k].bau) {
-    const T = bauTeile(g); MOEBEL[DEKO_KAT[o.k].bau](T, v.c, v.c2 || v.c); T.fertig(); g.children.forEach((m) => { m.castShadow = m.receiveShadow = true; });
+    const T = bauTeile(g); MOEBEL[DEKO_KAT[o.k].bau](T, v.c, v.c2 || v.c, g, o); T.fertig(); g.children.forEach((m) => { m.castShadow = m.receiveShadow = true; });
   } else if (o.k === 'holzbank') { bankArt().bau(g, m1, m2);
   } else if (o.k === 'metalltisch') {
     dkCyl(g, 0.38, 0.38, 0.045, 10, m1, 0, 0.52, 0);
@@ -199,9 +199,15 @@ const buildDekoMesh = (o) => {
   g.userData.dekoId = o.id;
   return g;
 };
+// Große Stücke (DEKO_KAT: schritte, kostet) entstehen auf einer Baustelle und kosten Material aus dem Schutt (28s-schutt.js)
+const dekoBauNein = (k) => { const D = DEKO_KAT[k]; return !D.schritte ? '' : GARD.build ? 'Erst muss die andere Baustelle fertig sein.' : D.einmal && dekoList().some((o) => o.k === k) ? 'Das steht schon im Garten.' : D.kostet && !hochReicht(D.kostet) ? 'Es fehlt Material: ' + matTxt(D.kostet) + ' braucht es, im Vorrat sind ' + matTxt(matVon()) + '.' : ''; };
+CMD.dekoBau = (k, x, z, r) => { const D = DEKO_KAT[k]; if (!D || !D.schritte || dekoBauNein(k)) return false; if (D.kostet) matMinus(D.kostet); CMD.build({ k: 'deko', deko: { k, x, z, r: r || 0 }, mat: D.kostet, steps: D.schritte }); buildGrid(); return true; };
+const dekoBauName = (B) => dekoVar(B.deko.k).n, dekoBauOrt = (B) => ({ x: B.deko.x, z: B.deko.z + dekoHalb(B.deko)[1] + 0.35 });
+const dekoFertig = (B) => { CMD.dekoAdd(B.deko.k, B.deko.x, B.deko.z, B.deko.r); buildGrid(); resim(); const v = dekoVar(B.deko.k); if (B.deko.k === 'casita') goal('casita'); toast(v.n + ' ist fertig.'); if (isCozy()) say(sayV('build_done'), 3200); };
 const updDeko = () => {
   const list = dekoList();
-  const key = JSON.stringify(list) + '|' + (typeof st !== 'undefined' ? st.roots : 0) + '|' + list.map((o) => (o.k === 'kuebel' && OBST[o.tree] ? Object.values(topfBaum(o.tree, Math.floor(st.day))).join() : '')).join('');
+  const B = GARD.build && GARD.build.k === 'deko' ? GARD.build : null, bs = B ? buildNow() : null, stufe = bs ? (bs.step + 0.6) / B.steps.length : 0;
+  const key = JSON.stringify(list) + (B ? JSON.stringify(B.deko) + bs.step : '') + '|' + (typeof st !== 'undefined' ? st.roots : 0) + '|' + list.map((o) => (o.k === 'kuebel' && OBST[o.tree] ? Object.values(topfBaum(o.tree, Math.floor(st.day))).join() : '')).join('');
   if (key === dekoKey) return;
   dekoKey = key;
   dekoG.children.slice().forEach((c) => dekoG.remove(c));
@@ -211,6 +217,7 @@ const updDeko = () => {
     const m = buildDekoMesh(o);
     if (m) { dekoG.add(m); dekoMeshes.set(o.id, m); }
   });
+  if (B) { const m = buildDekoMesh(B.deko); if (m) { m.scale.y *= Math.min(0.92, stufe); dekoG.add(m); } } // wächst mit jedem Schritt
 };
 
 // Platzwahl über treePlace.gen (84b-baumplatz.js)
@@ -238,7 +245,10 @@ const dekoIcon = (k, c, c2) => {
   if (k === 'plastikstuhl' || k === 'monobloc') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="6" width="16" height="12" rx="3" ' + s + '/><rect x="8" y="18" width="20" height="4" rx="1.5" ' + s + '/><path d="M10 22l-1 9M26 22l1 9M12 18v-6M24 18v-6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2" stroke-linecap="round"/></svg>';
   if (k === 'gelbebank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 12l5-3h25v6l-4 3H3z" ' + s + '/><path d="M3 12h26l4-3M29 12v6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="1.2"/><path d="M6 18h4L7 29H3zM23 18h4l3 11h-4z" ' + s + '/></svg>';
   if (k === 'holzbank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="10" width="28" height="6" rx="2" ' + s + '/><rect x="3" y="19" width="30" height="4" rx="1.5" ' + s + '/><path d="M7 23v8M29 23v8M7 16v3M29 16v3" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
-  if (k === 'metalltisch') return '<svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="12" rx="13" ry="5" ' + s + '/><path d="M18 17v12M11 29h14" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  if (k === 'casita') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 17L18 6l15 11z" ' + s + '/><rect x="6" y="17" width="24" height="13" ' + s + '/><path d="M15 30v-8h6v8M9 21h3v3H9zM24 21h3v3h-3z" fill="' + TOPF.zinnober + '"/></svg>';
+  if (k === 'radio') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="13" width="26" height="16" rx="2" ' + s + '/><circle cx="13" cy="21" r="4.5" fill="' + TOPF.tinte + '"/><path d="M20 18h8M20 22h8M27 13V4" fill="none" stroke="' + TOPF.tinte + '" stroke-width="1.8"/></svg>';
+  if (k === 'schild') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 20v12" stroke="' + esc(c2 || c) + '" stroke-width="3"/><rect x="4" y="8" width="28" height="13" rx="1" ' + s + '/><path d="M9 15h18" stroke="' + TOPF.schnee + '" stroke-width="2.4"/></svg>';
+  if (k === 'metalltisch' || k === 'kabelrolle') return '<svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="12" rx="13" ry="5" ' + s + '/><path d="M18 17v12M11 29h14" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
   if (k === 'dusche') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M12 31V9a5 5 0 0 1 10 0v2" fill="none" stroke="' + esc(c) + '" stroke-width="2.6" stroke-linecap="round"/><path d="M19 13h6l-1 3h-4z" ' + s + '/><path d="M19 19l-1 3M22 20v3M25 19l1 3" fill="none" stroke="' + TOPF.schiefer + '" stroke-width="1.6" stroke-linecap="round"/></svg>';
   if (k === 'regal') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 6v25M28 6v25" fill="none" stroke="' + esc(c) + '" stroke-width="2.2"/><rect x="7" y="10" width="22" height="3" rx="1" ' + s + '/><rect x="7" y="19" width="22" height="3" rx="1" ' + s + '/><rect x="7" y="28" width="22" height="3" rx="1" ' + s + '/></svg>';
   if (k === 'brunnen') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="19" width="22" height="12" rx="3" ' + s + '/><path d="M10 19V10h16v9" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.2"/><path d="M18 11v7" fill="none" stroke="' + TOPF.schiefer + '" stroke-width="2"/></svg>';
@@ -250,6 +260,7 @@ const dekoPlaceStart = (k, moveId) => {
   const v = dekoVar(k); if (!v) return;
   if (!moveId && !dekoFree(v)) { toast(v.n + ' ist noch gesperrt: ' + unlockHint(v.unlock)); return; }
   if (!moveId && dekoList().length >= DEKO_MAX) { toast('Es stehen schon ' + DEKO_MAX + ' Stücke im Garten.'); return; }
+  if (!moveId && dekoBauNein(k)) { toast(dekoBauNein(k)); return; }
   if (st.lvl !== 'garden') goGarden();
   let r = moveId ? dekoById(moveId).r || 0 : 0; // Vierteldrehungen, vor dem Hinstellen wählbar
   treePlace = {
@@ -277,6 +288,7 @@ const dekoPlaceStart = (k, moveId) => {
       },
       done: (p) => {
         if (moveId) { CMD.dekoMove(moveId, p.x, p.z, r); toast(v.n + ' umgesetzt.'); }
+        else if (DEKO_KAT[k].schritte) { if (!CMD.dekoBau(k, p.x, p.z, r)) return; const eta = buildEta(GARD.build); toast('Der Platz ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); renderPanel(); }
         else { CMD.dekoAdd(k, p.x, p.z, r); toast(v.n + ' steht im Garten.'); }
         if (isCozy()) figDo({ x: p.x, z: p.z + dekoHalb({ k, r })[1] + 0.35 }, 'kneel', sayV('deko'), heart);
       }
@@ -310,6 +322,7 @@ const openDekoObj = (id) => {
         const acts = [];
         if (isCozy() && dekoSitz(cur)) acts.push(['dsit', 'Hier hinsetzen', true]);
         if (isCozy() && cur.k === 'dusche') acts.push(['dspass', 'Duschen', heissJetzt(15)]);
+        if (cur.k === 'radio') acts.push(['dradio', st.music ? 'Musik aus' : 'Musik an', true]);
         if (cur.k === 'brunnen') acts.push(['dpump', 'Wasser schöpfen', true]);
         if (cur.k === 'kuebel') {
           const ts = baumArten();
@@ -318,12 +331,13 @@ const openDekoObj = (id) => {
         }
         acts.push(['drot', 'Drehen', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
         const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
-        return { t: cv.n, i: cv.desc + curTree, a: acts };
+        return { t: cv.n, i: cv.desc + curTree, a: acts.filter((q) => cv.k !== 'casita' || q[0] !== 'dcat') };
       },
       run: (a) => {
         const cur = dekoById(id); if (!cur) return;
         if (a === 'dsit') { objClose(); if (!CMD.sitz(id)) toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dspass') { objClose(); if (!CMD.spass('dusche')) toast('Gerade kommt die Figur dort nicht hin.'); return; }
+        if (a === 'dradio') { objClose(); setMusic(!st.music); navBtns(); if (isCozy() && st.music) say(sayV('deko'), 2600); return; }
         if (a === 'dpump') {
           objClose();
           if (isCozy()) figDo({ x: cur.x, z: cur.z + 0.5 }, 'water', sayV('tool_kanne') || 'Frisches Wasser aus dem Brunnen!', drop);

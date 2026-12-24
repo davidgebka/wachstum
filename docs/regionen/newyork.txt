@@ -1,8 +1,8 @@
 STECKBRIEF (24.12.2026)
-Kürzel: nyc. Stand: Phase 1 und 2 fertig, Antworten eingetragen. Phase 2b: erstes Bild im Spiel (Paket `nyc`, im Bau), Bild bei David. Als Nächstes die Mechanik.
+Kürzel: nyc. Stand: fertig und spielbar seit v0.65 (24.12.2026). Alle Phasen durchlaufen, alle Ziele mit echten Befehlen erreicht. Himmel ocker wie die Taxis, weil Ligurien schon das Blaugrün hat. Offen: siehe letzte Zeile.
 Idee: Eine Baulücke in Manhattans Lower East Side, im Jahr 1973, noch ohne Erlaubnis der Stadt. Aus Schutt wird Beet für Beet ein Garten, und mit jedem Beet kommen mehr Nachbarn.
 Orte: Central Park (Start, steht für Manhattan), dazu LaGuardia und JFK (beide Queens).
-Grundriss: Baulücke mit zwei Brandmauern hinten, rund 12 × 10 m. Vorn Zaun mit Tor, davor ein lebendiger Bürgersteig: Leute gehen vorbei, bleiben stehen, grüßen (David). Dort steht der Hydrant. Wächst auf das Nachbargrundstück.
+Grundriss: Baulücke mit zwei Brandmauern hinten, 13 × 10 m. Vorn Zaun mit Tor, davor ein lebendiger Bürgersteig: Leute gehen vorbei, bleiben stehen, grüßen (David). Dort steht der Hydrant. Wächst auf das Nachbargrundstück.
 Gibt es hier nicht: Rasen, Wasserhahn, Schuppen, Hecke zu Beginn, Solarstrom, Handy, Roboter. An die Stelle treten festgetretener Boden, Hydrant und Regenfass, Werkzeugkiste und später eine Casita, Maschendraht, ein Verlängerungskabel vom Nachbarn.
 Eigene Mechanik: 1. Schutt räumen und Boden aufbauen. Das Grundstück liegt voller Ziegel und Müll. Feld für Feld wird geräumt; Ziegel und Bretter daraus sind das Baumaterial für Hochbeete. Diese füllt man mit gelieferter Erde und Pferdemist. Im alten Boden wächst alles schlechter, und Blatt- und Wurzelgemüse taugt dort nicht zum Essen (Blei). 2. Nachbarn: Wer Ernte verschenkt, bekommt Pflanzen, Material und Hilfe zurück.
 Folge bei Fehlern: weniger Ernte oder Ernte, die nicht zählt. Niemand wird krank.

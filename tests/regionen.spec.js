@@ -7,6 +7,7 @@ const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { open, menue } = require('./helpers');
 const { rechner } = require('./rechnen');
+const { REGIONEN } = require('./pruefregionen');
 
 const DATEI = path.join(__dirname, 'vergleich-sued.json');
 
@@ -377,4 +378,10 @@ test('Milder Winter in Genua: Obstbäume treiben trotz zu wenig Kälte im Frühj
   const b = await page.evaluate(() => window.__api.baumBluete());
   expect(b.length).toBeGreaterThan(0);
   for (const [art, d] of b) { expect(d, art).toBeGreaterThan(60); expect(d, art).toBeLessThan(130); }
+});
+test('Himmel: jede fliegende Art jeder Region hat ein Bild, auch mitten am Tag', async () => {
+  for (const region of REGIONEN) {
+    const leer = await rechner({ region }).evaluate(() => window.__E("(() => { const o = []; st.roots = false; for (let d = 1.5; d < 366; d += 7) { animSwal(1000 * d, d, Math.floor(d)); SWAL.forEach((S) => { if (S.m.visible && !S.m.material.map) o.push(S.k + ' am Tag ' + d); }); } return o; })()"));
+    expect(leer, region).toEqual([]);
+  }
 });

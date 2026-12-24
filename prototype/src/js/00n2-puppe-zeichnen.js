@@ -157,12 +157,12 @@ const NATIV_PUP = (() => {
   // Kappe: Kuppel mit Rand, der hinten tief in den Nacken reicht (tl, tr: wie weit links und rechts unter die Stirnlinie y0)
   const kuppel = (g, x, y0, r, tl, tr) => { g.beginPath(); g.moveTo(x - r + tl * 0.12, y0 + tl); g.lineTo(x - r, y0); g.arc(x, y0, r, Math.PI, 0); g.lineTo(x + r - tr * 0.12, y0 + tr); g.quadraticCurveTo(x, y0 + (tl + tr) / 2 + (tl && tr ? 4 : 0), x - r + tl * 0.12, y0 + tl); g.closePath(); g.fill(); };
   // Um wie viel ein Hut tiefer sitzt als seine Zeichnung; das Haar wird auf derselben Höhe abgeschnitten
-  const hutTief = (c) => { const h = c.hat, a = c.angle, hinten = a === 'b' || a === 'qb'; return h === 'kapuze' || h === 'kranz' ? 0 : h === 'kappe' || h === 'basecap' ? 1.5 : h === 'muetze' || h === 'woll' || h === 'basken' ? (hinten ? 7 : a === 's' ? 3 : 1) : hinten ? 4 : 0; };
+  const hutTief = (c) => { const h = c.hat, a = c.angle, hinten = a === 'b' || a === 'qb'; return h === 'kapuze' || h === 'kranz' || h === 'stirnband' ? 0 : h === 'kappe' || h === 'basecap' ? 1.5 : h === 'muetze' || h === 'woll' || h === 'basken' || h === 'kopftuch' ? (hinten ? 7 : a === 's' ? 3 : 1) : hinten ? 4 : 0; };
   const drawHat = (g, cx, hy, c) => {
     const hat = c.hat; if (!hat || hat === 'keiner') return;
-    const kahl = c.hair === 'glatze', eng = hat === 'kappe' || hat === 'basecap' || hat === 'muetze' || hat === 'woll' || hat === 'basken', a = c.angle;
+    const kahl = c.hair === 'glatze', eng = hat === 'kappe' || hat === 'basecap' || hat === 'muetze' || hat === 'woll' || hat === 'basken' || hat === 'kopftuch', a = c.angle;
     // Sitz: von hinten verdeckt ein Hut mehr vom Kopf als von vorn; ohne Haare darunter sitzt er enger. Kapuze und Kranz haben ihre eigene Lage.
-    if (hat === 'kapuze' || hat === 'kranz') { hatForm(g, cx, hy, c); return; }
+    if (hat === 'kapuze' || hat === 'kranz' || hat === 'stirnband') { hatForm(g, cx, hy, c); return; }
     const tief = hutTief(c);
     g.save(); g.translate(cx + (kahl && a === 'qb' ? 2 : 0), hy + tief); if (kahl && eng) g.scale(0.93, 0.96); hatForm(g, 0, 0, c); g.restore();
   };
@@ -212,6 +212,14 @@ const NATIV_PUP = (() => {
       for (let x = -r + 4; x <= r - 4; x += 6) { g.beginPath(); g.moveTo(cx + x + sx, y0 - 4.2); g.lineTo(cx + x + sx, y0 + 4.8); g.stroke(); }
     } else if (hat === 'kapuze') {
       drawHood(g, cx, hy, c, isSide, isBack);
+    } else if (hat === 'stirnband') {
+      const y = hy - 15.5, r = isSide ? 23 : 25; g.lineCap = 'round'; g.lineWidth = 6; g.strokeStyle = P.red; g.beginPath(); g.moveTo(cx - r + sx, y); g.quadraticCurveTo(cx + sx, y + (isBack ? -3 : 4.5), cx + r + sx, y); g.stroke();
+      g.lineWidth = 1.6; g.strokeStyle = P.yellow; g.beginPath(); g.moveTo(cx - r + sx, y); g.quadraticCurveTo(cx + sx, y + (isBack ? -3 : 4.5), cx + r + sx, y); g.stroke();
+      if (isBack || isSide) { const kx = isSide ? cx - 23 : cx; g.fillStyle = P.red; [[-5, 15], [4, 17]].forEach(([dx, l]) => { g.beginPath(); g.moveTo(kx, y - 1); g.lineTo(kx + dx - 3, y + l); g.lineTo(kx + dx + 3, y + l - 1); g.closePath(); g.fill(); }); }
+    } else if (hat === 'kopftuch') {
+      const col = P.red, y0 = hy - 12; g.fillStyle = col; kuppel(g, cx + sx, y0, isSide ? 24 : 25.5, tl + (isBack ? 3 : 0), tr + (isBack ? 3 : 0));
+      g.fillStyle = P.cream; [[-15, -8], [-5, -16], [7, -10], [15, -4], [-8, -3], [3, -21]].forEach(([dx, dy]) => { g.beginPath(); g.arc(cx + sx + dx, y0 + dy, 1.7, 0, Math.PI * 2); g.fill(); });
+      if (isBack || isSide) { const kx = isSide ? cx - 22 : cx, ky = y0 + 9; g.fillStyle = dk(col, 0.18); [[-7, 14], [6, 15]].forEach(([dx, l]) => { g.beginPath(); g.moveTo(kx, ky); g.lineTo(kx + dx - 4, ky + l); g.lineTo(kx + dx + 4, ky + l - 2); g.closePath(); g.fill(); }); g.beginPath(); g.arc(kx, ky, 3.6, 0, Math.PI * 2); g.fill(); }
     } else if (hat === 'kranz') {
       const yk = hy - 13.5;
       for (let i = -3; i <= 3; i++) {
@@ -417,6 +425,8 @@ const NATIV_PUP = (() => {
   };
 
   // Sauber rotierte Locken-Positionen je Ansicht (f, q, s, qb, b)
+  // Afro: eine große runde Wolke um den Kopf; vorn liegt nur der Haaransatz über der Stirn
+  const afroWolke = (g, c, cx, col) => { const a = c.angle, x = cx + (a === 's' ? -7 : a === 'q' ? -3 : a === 'qb' ? 3 : 0), y = 75; g.fillStyle = col; g.beginPath(); g.arc(x, y, 33, 0, Math.PI * 2); g.fill(); for (let q = 0; q < 16; q++) { const w = q * Math.PI / 8; g.beginPath(); g.arc(x + Math.cos(w) * 30, y + Math.sin(w) * 29, 7.5, 0, Math.PI * 2); g.fill(); } };
   const LOCKEN_BACK = {
     f: [[-24, 1, 10.5], [-26, 13, 10], [-18, 22, 9.5], [-6, 25, 9], [6, 25, 9], [18, 22, 9.5], [26, 13, 10], [24, 1, 10.5]],
     q: [[-25, 0, 10.5], [-28, 12, 10], [-21, 22, 9.5], [-9, 25, 9.2], [4, 24, 8.8], [16, 20, 8.5], [22, 10, 8.5]],
@@ -640,6 +650,7 @@ const NATIV_PUP = (() => {
     if (c.top === 'zweiteiler') { g.fillStyle = dk(c.bottomCol, 0.2); rrect(g, cx - 23, by - 2, 46, 3, 1.4); g.fill(); }
   };
   const badePunkte = (g, c, L, x, y) => { g.fillStyle = c.P.cream; L.forEach(([a, b]) => { g.beginPath(); g.arc(x + a, y + b, 1.9, 0, 7); g.fill(); }); };
+  const schlagBein = (g, x, y0, fy, w) => { const k = y0 + (fy - y0) * 0.5; g.beginPath(); g.moveTo(x - w, y0); g.lineTo(x + w, y0); g.quadraticCurveTo(x + w * 0.7, k, x + w + 5, fy - 5); g.quadraticCurveTo(x, fy - 1.5, x - w - 5, fy - 5); g.quadraticCurveTo(x - w * 0.7, k, x - w, y0); g.closePath(); g.fill(); };
   // Bein im Sitzen: Hüfte -> Knie -> Knöchel. Hosenbein, Shorts (bis kurz vors Knie) und Rock (deckt nur den Schenkel) unterscheiden sich im Stoff.
   const sitzBein = (g, c, hx, hy, kx, ky, ax, fy, far, dir) => {
     const kurz = c.bottom === 'shorts' || c.bottom === 'rock', stoff = far ? dk(c.bottomCol, 0.25) : c.bottomCol, haut = far ? dk(c.skin, 0.15) : c.skin;
@@ -753,7 +764,8 @@ const NATIV_PUP = (() => {
     if (c.hair !== 'glatze' && !hood) { // unter der Kapuze steckt das hintere Haar in der Jacke
       g.save();
       if (fullHat) { g.beginPath(); g.rect(cx - 50, 83 - 14.5 + hutTief(c), 100, 120); g.clip(); }
-      if (c.hair === 'locken') {
+      if (c.hair === 'afro') afroWolke(g, c, cx, hairD);
+      else if (c.hair === 'locken') {
         g.fillStyle = hairD;
         (LOCKEN_BACK[ang] || LOCKEN_BACK.f).forEach(([ox, oy, rr]) => { g.beginPath(); g.arc(cx + ox, 83 + oy, rr, 0, Math.PI * 2); g.fill(); });
       } else if (c.hair === 'lang') {
@@ -808,8 +820,8 @@ const NATIV_PUP = (() => {
           if (c.bottom === 'shorts' || c.bottom === 'rock') {
             const bo = c.bade === 'slip' ? by + 8 : syBot - 5; g.fillStyle = far ? skinD : c.skin; rrect(g, lx - 6.5 - (c.bade === 'slip' ? 1.5 : 0), bo, c.bade === 'slip' ? 16 : 13, Math.max(10, fy - bo), 5.5); g.fill();
           } else {
-            g.fillStyle = far ? botD : c.bottomCol; rrect(g, lx - 8.5, by + 8, 17, Math.max(12, fy - by - 12), 5.5); g.fill();
-            g.fillStyle = far ? dk(c.bottomCol, 0.14) : botL; rrect(g, lx - 9, fy - 14, 18, 5.5, 2); g.fill();
+            g.fillStyle = far ? botD : c.bottomCol; if (c.bottom === 'schlag') schlagBein(g, lx, by + 8, fy, 8); else { rrect(g, lx - 8.5, by + 8, 17, Math.max(12, fy - by - 12), 5.5); g.fill(); }
+            if (c.bottom !== 'schlag') { g.fillStyle = far ? dk(c.bottomCol, 0.14) : botL; rrect(g, lx - 9, fy - 14, 18, 5.5, 2); g.fill(); }
           }
           drawFoot(g, lx, fy + (far ? -1 : 1), 1, far, c);
         }
@@ -952,7 +964,8 @@ const NATIV_PUP = (() => {
             g.beginPath(); g.moveTo(lx - 11, by + 2); g.lineTo(lx + 11, by + 2); g.lineTo(lx + 11.5, by + 42);
             g.lineTo(lx + 8.5, fy - 14 + wLift + (far ? -3 : 0)); g.lineTo(lx - 8.5, fy - 14 + wLift + (far ? -3 : 0)); g.lineTo(lx - 11.5, by + 42); g.closePath(); g.fill();
             g.fillStyle = far ? dk(c.bottomCol, 0.12) : botL; rrect(g, lx - 9, fy - 16 + wLift + (far ? -3 : 0), 18, 5.2, 2); g.fill();
-          } else {
+          } else if (c.bottom === 'schlag') schlagBein(g, lx, by + 6, fy + wLift, 9.5);
+          else {
             rrect(g, lx - 10, by + 6, 20, Math.max(12, fy - by - 16 + wLift), 5); g.fill();
             g.fillStyle = far ? dk(c.bottomCol, 0.14) : botL; rrect(g, lx - 10.5, fy - 15 + wLift, 21, 5.5, 2); g.fill();
           }
@@ -1101,7 +1114,8 @@ const NATIV_PUP = (() => {
       g.save();
       if (hood) { g.beginPath(); hoodFace(g, cx, 83, ang); g.clip(); }
       else if (fullHat) { g.beginPath(); g.rect(cx - 50, 83 - 14.5 + hutTief(c), 100, 120); g.clip(); }
-      if (c.hair === 'locken') {
+      if (c.hair === 'afro' && isBack) afroWolke(g, c, cx, c.hairCol);
+      else if (c.hair === 'locken' || c.hair === 'afro') {
         drawBezList(g, B.hairF, hairMap, { onlyRoles: new Set(['S']) });
         g.fillStyle = c.hairCol;
         (LOCKEN_FRONT[ang] || LOCKEN_FRONT.f).forEach(([ox, oy, rr]) => { g.beginPath(); g.arc(cx + ox, 83 + oy, rr, 0, Math.PI * 2); g.fill(); });

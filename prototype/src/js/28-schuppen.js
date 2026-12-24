@@ -58,7 +58,10 @@ const kitOf = () => (GARD.shed && GARD.shed.kit) || KIT0();
 const nearShed = (x, z, m) => { const [hw, hd] = shedHalb(); return Math.abs(x - GARD.shed.x) < hw + m && Math.abs(z - GARD.shed.z) < hd + m; };
 const shedDim = (k) => { k = k || kitOf(); if (stilOf(k) === 'kiste') return KISTE; if (stilOf(k) !== 'engawa') return SHEDSIZE[k.size] || SHEDSIZE.mittel; const E = ENGAWA[k.size] || ENGAWA.mittel, max = GARD.lawn.d - oberes() - 1.6; return E.w <= max ? E : { ...E, w: max }; };
 // Auffangfläche × Abflussbeiwert in m²: so viele Liter je Millimeter Regen laufen in die Tonne
-const roofCatch = (k) => { if (GEL.innen) return GARD.lawn.w * (GARD.lawn.d - (GEL.hof ? GEL.hof.d : 0)) * 0.45; /* Rinne an einer Dachseite des Glashauses */ k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run; };
+const roofCatch = (k) => { if (GEL.innen) return GARD.lawn.w * (GARD.lawn.d - (GEL.hof ? GEL.hof.d : 0)) * 0.45; /* Rinne an einer Dachseite des Glashauses */ k = k || kitOf(); return shedDim(k).area * SHEDCOVER[k.cover].run + dekoDach(); };
+// Stücke mit eigenem Dach fangen auch Regen (m² × Abfluss)
+const DEKODACH = kat('DEKODACH', {});
+const dekoDach = () => (Array.isArray(GARD.deko) ? GARD.deko.reduce((s, o) => s + (DEKODACH[o.k] || 0), 0) : 0);
 // Solarmodule: je nach Dachgröße 2 bis 4 Plätze; beim Satteldach nach Osten und Westen
 // Strom je Region (F6): 'solar' vom Dach mit Akku, 'netz' fester Anschluss am Haus, 'ohne' gar kein Strom
 const stromArt = () => (kabelDa() ? 'netz' : !regCan('power') ? 'ohne' : regF('strom') || 'solar');
@@ -126,11 +129,11 @@ const werkLicht = (d) => stromArt() === 'ohne' || powOk('lamp', d);
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
 const sanUps = (u) => { const o = {}; if (u && typeof u === 'object') Object.keys(UPS).forEach((k) => { if (u[k]) o[k] = true; }); return o; };
 const sanBuild = (b) => {
-  if (!b || typeof b !== 'object' || !['kit', 'up', 'craft', 'land', 'stall', 'huelle', 'form', 'arm', 'robo', 'hoch'].includes(b.k)) return null;
+  if (!b || typeof b !== 'object' || !['kit', 'up', 'craft', 'land', 'stall', 'huelle', 'form', 'arm', 'robo', 'hoch', 'deko', 'wand'].includes(b.k)) return null;
   const steps = (Array.isArray(b.steps) ? b.steps : []).slice(0, 8).filter((s) => Array.isArray(s) && BRULE[s[0]] != null).map((s) => [s[0], Math.max(1, Math.min(10, Math.round(+s[1] || 1))), String(s[2] || '').replace(/[<>"'`]/g, '').slice(0, 30)]);
   if (!steps.length) return null;
   const o = { k: b.k, y: Math.round(fin(b.y, 2000, 2200, 2026)), d: Math.round(fin(b.d, 1, 366, 1)), steps };
-  if (b.k === 'hoch') { if (!REG.altboden || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.bed = b.bed; const m = b.mat || {}; o.mat = { z: Math.round(fin(m.z, 0, 999, 0)), b: Math.round(fin(m.b, 0, 99, 0)) }; } else if (b.k === 'robo') { o.robo = sanRobo(b.robo); if (!o.robo) return null; } else if (b.k === 'arm') { if (!THAUS || !THAUS.arm || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.bed = b.bed; } else if (b.k === 'form') { if (!FORM[b.art] || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; } else if (b.k === 'huelle') { if (!(HUELLE[b.art] || b.art === 'auto') || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; o.s = [0, 1, 2, 3].includes(b.s) ? b.s : 0; } else if (b.k === 'stall') { o.nutz = sanNutzEins(b.nutz); if (!o.nutz) return null; } else if (b.k === 'land') { if (!REG.erweiterung) return null; } else if (b.k === 'kit') o.kit = sanKit(b.kit); else if (b.k === 'craft') { if (!CRAFT[b.item]) return null; o.item = b.item; } else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
+  if (b.k === 'hoch') { if (!REG.altboden || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.bed = b.bed; const m = b.mat || {}; o.mat = { z: Math.round(fin(m.z, 0, 999, 0)), b: Math.round(fin(m.b, 0, 99, 0)) }; } else if (b.k === 'deko') { const q = b.deko; if (!q || typeof q.k !== 'string' || !/^[a-z]{2,16}$/.test(q.k) || !Number.isFinite(q.x) || !Number.isFinite(q.z)) return null; o.deko = { k: q.k, x: fin(q.x, -16, 16, 0), z: fin(q.z, -16, 16, 0), r: [1, 2, 3].includes(q.r) ? q.r : 0 }; const m = b.mat || {}; o.mat = { z: Math.round(fin(m.z, 0, 999, 0)), b: Math.round(fin(m.b, 0, 99, 0)) }; } else if (b.k === 'wand') { o.wand = sanWand(b.wand); if (!o.wand) return null; } else if (b.k === 'robo') { o.robo = sanRobo(b.robo); if (!o.robo) return null; } else if (b.k === 'arm') { if (!THAUS || !THAUS.arm || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.bed = b.bed; } else if (b.k === 'form') { if (!FORM[b.art] || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; } else if (b.k === 'huelle') { if (!(HUELLE[b.art] || b.art === 'auto') || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; o.s = [0, 1, 2, 3].includes(b.s) ? b.s : 0; } else if (b.k === 'stall') { o.nutz = sanNutzEins(b.nutz); if (!o.nutz) return null; } else if (b.k === 'land') { if (!REG.erweiterung) return null; } else if (b.k === 'kit') o.kit = sanKit(b.kit); else if (b.k === 'craft') { if (!CRAFT[b.item]) return null; o.item = b.item; } else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
   return o;
 };
 // Arbeitsschritte, um vom alten zum neuen Schuppen zu kommen
@@ -158,7 +161,7 @@ const buildAt = (B, d) => {
   for (let dd = B.d + 1; dd <= Math.min(366, d); dd++) { // angefangen wird am Tag nach dem Plan
     if (i >= B.steps.length) break;
     const [rule, days] = B.steps[i];
-    if (!buildOk(rule, dd)) { if (dd === d) out.wait = B.k === 'land' || B.k === 'huelle' || B.k === 'form' || B.k === 'hoch' ? (rule === 'frost' ? 'Frost: Der Boden ist zu hart.' : B.k === 'huelle' ? 'Regen: Glas und Folie müssen warten.' : 'Regen: Der Boden ist zu nass.') : rule === 'frost' ? 'Frost: Fundament und Mauern müssen warten.' : 'Regen: Dach, Module und Farbe müssen warten.'; continue; }
+    if (!buildOk(rule, dd)) { if (dd === d) out.wait = B.k === 'wand' ? 'Regen: Die Farbe würde verlaufen.' : B.k === 'deko' || B.k === 'land' || B.k === 'huelle' || B.k === 'form' || B.k === 'hoch' ? (rule === 'frost' ? 'Frost: Der Boden ist zu hart.' : B.k === 'huelle' ? 'Regen: Glas und Folie müssen warten.' : 'Regen: Der Boden ist zu nass.') : rule === 'frost' ? 'Frost: Fundament und Mauern müssen warten.' : 'Regen: Dach, Module und Farbe müssen warten.'; continue; }
     part += 1 * (ups.tools ? 1.25 : 1) + (ups.bench && werkLicht(dd) ? 0.5 : 0) + (B.k === 'land' && nutzVon('ziege') && nutzDa(nutzVon('ziege'), dd) ? ZIEGE.land : 0);
     while (i < B.steps.length && part >= B.steps[i][1] - 1e-6) { part -= B.steps[i][1]; i++; if (i >= B.steps.length) { out.done = true; out.doneDay = dd; break; } }
   }

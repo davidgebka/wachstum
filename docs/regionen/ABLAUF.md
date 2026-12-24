@@ -162,7 +162,7 @@ Das ist der Schritt, der bei Ligurien und Japan gefehlt hat; deshalb musste dort
 Nach `AGENTS.md`: `wip: false`, Weltkarte `gebaut`, Bau, `check-regions.js`, `region-schema.js --doc`, `region-db.js --embed`, einmal die volle Testreihe, alte Spielstände laden, `info.json` mit neuer Version. Roadmap, README dieser Mappe und `docs/modell.md` nachziehen. David bekommt drei bis fünf Bilder, die Liste der Entscheidungen, alles Geschätzte und offene Punkte in wenigen Sätzen.
 
 ## Bekannte Fehler
-Alle sind bei Ligurien, Japan oder Island vorgekommen und wurden später von Hand behoben.
+Alle sind bei Ligurien, Japan, Island oder New York vorgekommen und wurden später von Hand behoben.
 
 | Was schiefging | Was daraus folgt |
 |---|---|
@@ -176,6 +176,7 @@ Alle sind bei Ligurien, Japan oder Island vorgekommen und wurden später von Han
 | Hütte, Möbel und Kompost sahen aus wie in Süddeutschland, nur umgefärbt | eigene Form, nicht nur eigene Farbe |
 | Hütte und Zaun zweimal neu gebaut, weil der Entwurf nicht zur Gegend passte | Grundriss vorher zur Wahl stellen, mit echten Vorbildern |
 | Terrasse war nur Kulisse und wurde später zur Mechanik umgebaut | was man sieht, soll man benutzen können |
+| Neue Vögel flogen als weiße Rechtecke oder grell pink (in Ligurien monatelang unbemerkt) | an Bildern auch die kleinen Dinge groß ansehen; `check-regions.js` findet jetzt unbekannte Farbrollen |
 | Bach lag am äußersten Rand des Grundstücks | Gelände so legen, dass es dahinter weitergeht |
 | Startgarten zu voll oder karg | Platz lassen, aber etwas zum Ernten haben |
 | Erde wirkte wie ein Schachbrett, Haus zu groß und zu dunkel | in Sonne, Regen, Abend und Winter ansehen |

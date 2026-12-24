@@ -20,7 +20,7 @@ const PUP_KAT = (() => {
   };
   return {
     labels,
-    hair: mk({ glatze: { n: 'ohne' }, kurz: { n: 'kurz' }, scheitel: { n: 'Scheitel' }, pony: { n: 'Pony' }, pferdeschwanz: { n: 'Zopf hoch' }, dutt: { n: 'Dutt', bun: true }, bob: { n: 'Bob' }, lang: { n: 'lang' }, zopf: { n: 'Zopf' }, locken: { n: 'Locken' } }),
+    hair: mk({ glatze: { n: 'ohne' }, kurz: { n: 'kurz' }, scheitel: { n: 'Scheitel' }, pony: { n: 'Pony' }, pferdeschwanz: { n: 'Zopf hoch' }, dutt: { n: 'Dutt', bun: true }, bob: { n: 'Bob' }, lang: { n: 'lang' }, zopf: { n: 'Zopf' }, locken: { n: 'Locken' }, afro: { n: 'Afro' } }),
     beard: mk({ keiner: { n: 'keiner' }, stoppel: { n: 'Stoppel' }, schnurrbart: { n: 'Schnurrbart' }, spitzbart: { n: 'Spitzbart' }, vollbart: { n: 'Vollbart' } }),
     glasses: mk({ keine: { n: 'keine' }, rund: { n: 'rund' }, eckig: { n: 'eckig' }, sonnenbrille: { n: 'Sonne' } }),
     hat: mk({
@@ -34,6 +34,8 @@ const PUP_KAT = (() => {
       basecap: { n: 'Basecap', full: true, origin: 'Grundausstattung' },
       basken: { n: 'Baskenmütze', full: true, origin: 'Grundausstattung' },
       fischer: { n: 'Fischerhut', full: true, origin: 'Grundausstattung' },
+      stirnband: { n: 'Stirnband', full: false, origin: 'New York', unlock: 'hat:stirnband' },
+      kopftuch: { n: 'Kopftuch', full: true, origin: 'New York' },
       kapuze: { n: 'Kapuze', full: true, origin: 'Regenwetter' },
       sugegasa: { n: 'Sugegasa', full: true, origin: '東北 (Tōhoku)', unlock: 'hat:sugegasa' },
     }),
@@ -46,7 +48,7 @@ const PUP_KAT = (() => {
       hanten: { n: 'Hanten', long: true, saum: 12, band: 'breit', weit: true, unlock: 'over:hanten' } }),
     face: mk({ normal: { n: 'schlicht' }, wach: { n: 'wach' }, sanft: { n: 'sanft' }, markant: { n: 'markant' }, reif: { n: 'Lachfalten' }, voll: { n: 'voll' } }),
     pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' }, passe: { n: 'Lopapeysa', unlock: 'pattern:passe' } }),
-    bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, rock: { n: 'Rock', bare: true }, bade: { n: 'Badehose', bare: true } }),
+    bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, schlag: { n: 'Schlaghose' }, rock: { n: 'Rock', bare: true }, bade: { n: 'Badehose', bare: true } }),
     boots: mk({ stiefel: { n: 'Stiefel' }, sandale: { n: 'Sandalen' }, gummi: { n: 'Gummistiefel' } }),
     extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, halstuch: { n: 'Halstuch' }, seidentuch: { n: 'Seidentuch', unlock: 'extra:seidentuch' }, guertel: { n: 'Gürtel' } }),
     label: (k) => labels[k] || k,

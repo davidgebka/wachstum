@@ -22,6 +22,8 @@ const bauen = () => {
     const id = CMD.formBau(k, b && b.id, pl && pl[0], pl && pl[1]); fertig('Form ' + k, () => { const q = BEDS.find((x) => x.id === id); return q && q.form && q.form.k === k; });
   });
   if (THAUS && THAUS.arm) { frisch(); const id = thHaus()[0].id; CMD.armBau(id); fertig('Roboterarm', () => BEDS.find((q) => q.id === id).arm); }
+  Object.keys(DEKO_KAT).filter((k) => DEKO_KAT[k].schritte && gabEs('deko:' + k)).forEach((k) => { frisch(); GARD.schutt = []; GARD.mat = Object.assign({}, matVon(), DEKO_KAT[k].kostet); const p = plaetze((x, z) => dekoSpotAt(x, z, k, 0)); if (!p || !CMD.dekoBau(k, p[2].x, p[2].z, 0)) { fehl.push('Großes Stück ' + k + ': kein Platz oder Auftrag'); return; } fertig('Großes Stück ' + k, () => dekoList().some((o) => o.k === k)); });
+  if (wandDa()) { frisch(); st.nb = { [nbListe()[0].id]: { f: 1, l: 0, w: null } }; CMD.wandbild(WANDSTD); fertig('Wandbild', () => GARD.wandbild); }
   nutzArten().forEach((k) => {
     frisch(); GARD.lawn = { w: Math.max(18, GARD.lawn.w), d: Math.max(11, GARD.lawn.d) }; applyGarden(false); // nicht jedes Gehege passt in den Startgarten, in den gewachsenen schon
     if (k === 'ente' && !GEL.bach && !GARD.pond) plaetze((x, z) => { if (!Number.isInteger(x - LAWN.w / 2) || !Number.isInteger(z - LAWN.z + LAWN.d / 2)) return null; const p = pondSpotAt(x, z, 'klein'); if (!p) return null; CMD.pond({ x: p.x, z: p.z, size: 'klein', kind: 'natur' }); return plaetze((a, b) => nutzPlatz(k, a, b, ...NUTZ[k].start)); });
@@ -53,11 +55,12 @@ const zielen = () => {
   if (landDef()) while (!landFertig() && CMD.land()) fertig(); GARD.lawn = { w: Math.max(18, GARD.lawn.w), d: Math.max(11, GARD.lawn.d) }; applyGarden(false); // der Garten ist inzwischen gewachsen
   if (THAUS && THAUS.rinne) { const b = BEDS[BEDS.length - 1]; b.cells.forEach((c) => { c.plan = []; }); CMD.formBau('rinne', b.id); fertig(); } if (THAUS && THAUS.arm) { CMD.armBau(thHaus()[0].id); fertig(); }
   if (A.includes('ente') && !GEL.bach && !GARD.pond) plaetze((x, z) => { if (!Number.isInteger(x - LAWN.w / 2) || !Number.isInteger(z - LAWN.z + LAWN.d / 2)) return null; const p = pondSpotAt(x, z, 'klein'); if (!p) return null; CMD.pond({ x: p.x, z: p.z, size: 'klein', kind: 'natur' }); return plaetze((a, b) => nutzPlatz('ente', a, b, ...NUTZ.ente.start)); }); // am Teich muss noch Platz für die Enten sein
-  const arten = ['biene', 'ente', 'ziege', 'schaf', 'seide', 'huhn'].filter((k) => A.includes(k)), warten = arten.splice(nutzMax()); arten.forEach(hof);
+  const arten = ['biene', 'ente', 'ziege', 'schaf', 'seide', 'huhn', 'taube'].filter((k) => A.includes(k)), warten = arten.splice(nutzMax()); arten.forEach(hof);
   if (GIBT.baeume !== false) REG.trees.concat(REG.trees).slice(0, 2).forEach((a) => { const p = plaetze((x, z) => treeSpotAt(x, z, a)); if (p) CMD.plantTree(a, null, null, p.x, p.z); });
   if (GIBT.speicher) CMD.tank2(); if (GIBT.igel) CMD.pile(); CMD.nest(); CMD.feeder(); CMD.structure('hotel'); CMD.bedMove(BEDS[0].id, BEDS[0].x, BEDS[0].z);
   const saat = (d) => { const hab = yearPick(true); cells.forEach((c) => { if (!czFree(c, d)) return; const steht = {}; cells.forEach((q) => q.plan.forEach((p) => { if (endOf(p) > d) steht[p.k] = 1; }));
-    const K = REG.crops.filter((k) => CROP[k] && d >= WIN[k][0] && d <= WIN[k][1] && !(isPerennial(k) && steht[k])).sort((a, b) => (hab[a] || steht[a] ? 1 : 0) - (hab[b] || steht[b] ? 1 : 0) || (YLD[b] || 0) - (YLD[a] || 0)), k = K.find((x) => newPlanFor(c, x, 'now', d)); if (k) { c.plan = newPlanFor(c, k, 'now', d); c.ch = mainK(c); goal('plan'); } }); planVer++; runSim(); };
+    const viel = (k) => (nbListe().length && cells.filter((q) => q.plan.some((p) => p.k === k)).length < 7 && (nbListe().some((q) => !nbSt(q.id).f && q.mag.includes(k)) || RCP.some((r) => !st.rcp[r[0]] && r[2][k])) ? 1 : 0); // mit Nachbarn: mehr von dem, was sie mögen und was in den Rezepten steht
+    const K = REG.crops.filter((k) => CROP[k] && d >= WIN[k][0] && d <= WIN[k][1] && !(isPerennial(k) && steht[k])).sort((a, b) => viel(b) - viel(a) || (hab[a] || steht[a] ? 1 : 0) - (hab[b] || steht[b] ? 1 : 0) || (YLD[b] || 0) - (YLD[a] || 0)), k = K.find((x) => newPlanFor(c, x, 'now', d)); if (k) { c.plan = newPlanFor(c, k, 'now', d); c.ch = mainK(c); goal('plan'); } }); planVer++; runSim(); };
   const einmal = (d) => { // was nur einmal nötig ist
     if (will('geiz')) { const c = cells.find((q) => { const p = phaseOf(q, d); return p && p.k === 'T' && q.look && q.look.mask && q.look.mask.some((m) => m > 0); }); if (c) CMD.cut(c.k); }
     if (will('folge')) cells.some((c) => c.plan.length && REG.crops.some((k) => CMD.follow(c.k, k))); if (will('pinsel')) CMD.planen(cells.slice(0, 2).map((c) => c.k), REG.crops.find((k) => d >= WIN[k][0] && d <= WIN[k][1]), d);
@@ -67,12 +70,19 @@ const zielen = () => {
     if (will('familie')) T.slice(0, 2).forEach((t) => { const V = OSORT[t.art].map((v) => v.id).filter((v) => !t.s.G.some((g) => g.v === v)).slice(0, 2); V.forEach((v) => { CMD.tact('reiser', 'boerse', { v }); }); V.forEach((v, i) => { if (!TACTS.some((e) => e.t === 'graft' && e.tr === t.id && e.v === v)) ['rind', 'kop'].some((k) => CMD.tact('graft', t.id, { g: i + 1, v, k })); }); });
     if (will('winterfest') && d >= seas('winterfestVon')) { BEDS.forEach((b) => CMD.act('cover', b.id)); CMD.act('empty', 'tonne'); }
   };
+  // Baulücke: räumen, schenken, was der Korb hergibt, mit dem Material bauen, Wand bemalen
+  const block = (d) => {
+    while (CMD.schutt()); nbTag(d); const w = nbWunsch(); if (w) CMD.schenken(w.q.id); if (will('hydrant')) CMD.hydrant(); if (will('bombe')) CMD.bombe(); if (GARD.build) return;
+    if (will('hochbeet')) { while (BEDS.length < 4 && plaetze((x, z) => (pzFuer({ id: '?', spec: neuesBeet(), nx: 6, nz: 3 }).frei(x, z) ? CMD.bedNew(x, z, 6, 3) || 1 : null))); const b = BEDS.find((q) => altBoden(q) && !hochNein(q)); if (b && CMD.hochBau(b.id)) fertig(); }
+    if (will('casita') && gabEs('deko:casita') && !schuttRest()) { const p = plaetze((x, z) => dekoSpotAt(x, z, 'casita', 0)); if (p && CMD.dekoBau('casita', p.x, p.z, 0)) fertig(); }
+    if (will('wandbild') && wandDa() && CMD.wandbild(WANDSTD)) fertig();
+  };
   for (let y = 0; y < 2; y++) {
     if (y) warten.forEach((k) => { st.day = 60; const alt = nutzAlle().find((o) => o.k !== 'biene' && NZIEL.every((z) => z[3] !== o.k || da(z[0]))); if (alt) CMD.nutzWeg(alt.k); hof(k); });
     st.wish = { y: st.year, k: REG.crops.slice(), got: [] };
     for (let d = y ? 1 : 61; d <= 365; d++) {
       if (!GOALS.some((g) => will(g[0]) && !['jahr2', 'jahr4', 'besser', 'folgefrei', 'wetter', 'tagebuch'].includes(g[0]))) break; // alles geschafft
-      st.day = d; nutzTag(d, false); thTag(d); haltTick(); nutzTasks(d).forEach((t) => { if (t.act === 'nrunde') nutzRunde(true); else if (!(t.act === 'nraum' && will('nt_schwarm')) && !(t.act === 'nweide' && da('nt_weide'))) nutzTun(t); }); // ohne Honigraum schwärmen sie eher
+      st.day = d; nutzTag(d, false); thTag(d); if (nbListe().length) block(d); haltTick(); nutzTasks(d).forEach((t) => { if (t.act === 'nrunde') nutzRunde(true); else if (!(t.act === 'nraum' && will('nt_schwarm')) && !(t.act === 'nweide' && da('nt_weide'))) nutzTun(t); }); // ohne Honigraum schwärmen sie eher
       nutzAlle().forEach((o) => { const M = NMENU[o.k]; if (M.knoepfe) M.knoepfe(o, d).forEach((q) => { if (q && q[2] !== false && (['nstrick', 'nschal', 'nlampe', 'nkaese'].includes(q[0]) || (q[0] === 'nweide' && d % 9 === 0 && !da('nt_weide')))) M.tun(q[0], o); }); });
       if (nutzVon('ente') && !da('nt_schneck') && d > 100 && !entenBeet(d)) { const b = BEDS.find((q) => !entenWarum(q, d)); if (b) entenFuehr(b); }
       if (d % 6) continue; REG.birds.forEach((b) => { if (b.p[Math.min(11, Math.floor(mFrac(d)))] >= 0.1) sawBird(b.k, ''); }); // hier zählt nur, ob die Arten zusammen reichen

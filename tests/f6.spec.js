@@ -92,7 +92,7 @@ test('F6 Strom: alte Gärten behalten ihr Verhalten (Japan ohne Module bleibt au
   expect(c.on).toBeUndefined(); expect(c.ups).toEqual({ bench: true, gefaelle: true }); expect([a.fest, b.fest, c.fest]).toEqual([true, true, true]);
 });
 
-for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'], is: ['O'] })) test('F6 Neues Land ' + region + ': erst im zweiten Jahr, vier Abschnitte Arbeit, danach größer und alles an seinem Platz', async () => {
+for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'], is: ['O'], nyc: ['O'] })) test('F6 Neues Land ' + region + ': erst im zweiten Jahr, vier Abschnitte Arbeit, danach größer und alles an seinem Platz', async () => {
   const r = await rechner({ region }).evaluate(() => window.__api.tx((o) => {
     const G = () => o.GARD, k = (x) => JSON.parse(JSON.stringify(x)), A = window.__api, s = window.__st, out = { vorher: o.landOffen(), gesperrt: A.cmd('land') };
     s.t0 = [s.year - 1, 100]; s.day = 150;
