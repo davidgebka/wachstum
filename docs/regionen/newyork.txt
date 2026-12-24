@@ -1,0 +1,61 @@
+STECKBRIEF (Entwurf, 24.12.2026)
+Kürzel: nyc. Stand: Phase 1 fertig, Fragerunde bei David. Alles Folgende ist Vorschlag, bis die Antworten da sind.
+Idee: Eine Baulücke in Manhattans Lower East Side, Ende der 1970er. Aus Schutt wird Beet für Beet ein Garten, und mit jedem Beet kommen mehr Nachbarn.
+Orte: Central Park (Start, steht für Manhattan), dazu LaGuardia und JFK (beide Queens).
+Grundriss: drei Entwürfe zur Wahl. A Baulücke mit zwei Brandmauern, B Eckgrundstück, C langes Handtuch. Rund 12 × 10 m, vorn Gehweg mit Zaun, Tor und Hydrant. Wächst auf das Nachbargrundstück. Empfehlung A.
+Gibt es hier nicht: Rasen, Wasserhahn, Schuppen, Hecke zu Beginn, Solarstrom, Handy, Roboter. An die Stelle treten festgetretener Boden, Hydrant und Regenfass, Werkzeugkiste und später eine Casita, Maschendraht, ein Verlängerungskabel vom Nachbarn.
+Eigene Mechanik: 1. Schutt räumen und Boden aufbauen. Das Grundstück liegt voller Ziegel und Müll. Feld für Feld wird geräumt; Ziegel und Bretter daraus sind das Baumaterial für Hochbeete. Diese füllt man mit gelieferter Erde und Pferdemist. Im alten Boden wächst alles schlechter, und Blatt- und Wurzelgemüse taugt dort nicht zum Essen (Blei). 2. Nachbarn: Wer Ernte verschenkt, bekommt Pflanzen, Material und Hilfe zurück.
+Folge bei Fehlern: weniger Ernte oder Ernte, die nicht zählt. Niemand wird krank.
+Bauteile und was man damit tut: Hydrant (öffnen, Fass und Kannen füllen, bei Hitze darunter abkühlen) · Schutthaufen (räumen, gibt Ziegel und Bretter) · Hochbeet (bauen, füllen) · Brandmauer (Spalier, Wandbild, Wärme und Schatten) · Zaun mit Tor (Nachbarn kommen, Ranken) · Casita (bauen, Pause, Schatten, Werkzeug, Dach füllt das Fass) · Grillfass und Tisch (Nachbarschaftsfest).
+Übliche Texte, die nicht gelten: Rasen mähen, Grasschnitt, Schuppen, Frost am Bach, Eisheilige.
+Gartenkultur: Garten als Treffpunkt und Selbsthilfe („Wenn ihr es nicht tut, tun wir es“) → Nachbarn, Tor, Fest. Samenbomben über den Zaun → Handgriff für wilde Flächen. Jede Nachbarin bringt Pflanzen und Bräuche ihrer Herkunft mit → neue Kulturen mit Geschichte. Schön ist, was bunt und selbst gemacht ist → Fundstücke, Wandbild, bemalte Casita.
+Entscheidungen: offen, siehe Fragerunde vom 24.12.2026.
+
+NACHGEFORSCHT AM 24.12.2026
+
+Klima, Normalwerte 1991–2020, Januar bis Dezember
+Central Park: Höchstwert 4,2 5,7 9,9 16,6 21,9 26,5 29,4 28,5 24,6 18,1 12,2 6,8 °C; Tiefstwert −2,3 −1,4 2,1 7,5 12,8 18,0 21,2 20,5 16,8 10,8 5,6 1,0 °C; Niederschlag 92 81 109 104 101 115 117 116 109 111 91 111 mm; Tage mit Niederschlag (ab 0,25 mm) 10,8 10,0 11,1 11,4 11,5 11,2 10,5 10,0 8,8 9,5 9,2 11,4; Schnee im Jahr rund 76 cm (en.wikipedia.org, „Climate of New York City“, nach NOAA, gelesen).
+LaGuardia: Höchstwert 4,6 5,9 9,9 16,3 22,1 27,3 30,2 29,2 25,1 18,9 12,8 7,4; Tiefstwert −1,9 −1,2 2,3 7,8 13,2 18,7 22,2 21,7 18,0 11,8 6,2 1,5; Niederschlag 83 74 102 98 91 102 109 112 99 97 80 104 (National Weather Service, Almanach je Monat, gelesen).
+JFK: Höchstwert 4,2 5,4 9,3 14,9 20,2 25,6 28,7 27,9 24,3 18,2 12,1 6,9; Tiefstwert −3,2 −2,6 0,9 6,1 11,4 16,9 20,4 19,9 16,1 9,9 4,3 0,0; Niederschlag 82 70 100 90 93 98 98 104 91 94 78 101 (National Weather Service, gelesen).
+Sonnenstunden Central Park, 1961–1990: 163 163 213 226 257 257 268 268 219 211 151 139 (ebenda).
+Verdunstung ET0 Manhattan 1991–2020 in mm je Tag: 0,97 1,32 1,97 2,94 3,68 4,41 4,68 4,05 3,14 2,14 1,40 0,97. Strahlung in MJ je m² und Tag: 7,6 11,1 14,4 17,9 19,9 21,4 21,2 18,7 15,1 11,2 7,9 6,3 (Open-Meteo, ERA5, abgerufen).
+Folge: Regen fällt das ganze Jahr gleichmäßig. Die Sommer sind heißer und die Nächte viel wärmer als in Süddeutschland, die Zeit zum Wachsen ist länger. Okra und Süßkartoffel werden sicher reif.
+Frost: Der Leitfaden der Cornell-Beratung für New York nennt im Mittel den 15. Mai als letzten und den 20. Oktober als ersten Frost, die Saison dauert vom 1. April bis 30. November; sandige Böden sind ab 1. April bestellbar, lehmige ab 1. Mai (nur Suchtreffer, das Original war nicht erreichbar). Für Manhattan ist der 15. Mai vorsichtig: Das mittlere tiefste Aprilminimum im Central Park liegt bei 0,4 °C.
+
+Kulturen
+Letzte Termine für Mittel- und Nord-New York, dort ist es kühler (Cornell, Minges, „Last Seeding and Transplanting Dates“, gelesen): Okra, Augenbohne, Limabohne, Melone, späte Tomate 1.–7. Juni; Paprika, Aubergine, Lauch, Kohl 20.–27. Juni; Buschbohne, Möhre, Gurke, Zucchini 5.–8. Juli; Blattkohl, Grünkohl, Rote Bete, Mangold 21.–24. Juli; Spinat, Blattsalat 1.–3. August; Radieschen 1.–7. September. In New York City sind sie später möglich (Schluss aus dem Klima, geschätzt).
+Im ersten Garten an der Bowery: Tomaten und Gurken schon im ersten Jahr (EcoTipping Points, gelesen). Sonnenblumen auf Mittelstreifen (Green Guerillas, gelesen). Heilkräuter aus Puerto Rico (El Bohío Boricua, Brooklyn; EcoTipping Points). Tomaten, Grünkohl, Blattkohl, Mais und Kürbis sind heute verbreitet (GreenThumb-Handbuch 2023, gelesen).
+Neu vorgeschlagen: Blattkohl (collards), Okra, Süßkartoffel, Sonnenblume, Langer Koriander (recao), Bittermelone oder Spargelbohne; Obst: Pfirsich, Feige (im Winter eingepackt, Brauch italienischer Einwanderer; aus Allgemeinwissen, Quelle fehlt). Abstände, Erträge und Hitzegrenzen folgen in Phase 4.
+Zeit: Alles davon war in den 1970ern im Handel.
+
+Boden
+New Yorker Gärten heute: über 500 Proben aus 54 Gärten, rund 10 % über dem Richtwert für Blei von 400 ppm; Werte schwanken in einem Garten um das Zehnfache (Cornell und Gesundheitsamt des Staates New York, nur Suchtreffer).
+Schon damals rieten Fachleute von Salat aus altem Boden ab, weil er Blei aufnimmt; Mais und Tomaten waren sicherer (EcoTipping Points, gelesen).
+Heutige Regel der Stadt: Essbares nur in Hochbeeten mit Trennlage und mindestens 30 cm sauberer Erde, Wege mit Holzhäcksel bedecken, jährlich einige Zentimeter Kompost nachfüllen, pH 6,5 bis 7, Wurzelgemüse schälen (GreenThumb-Handbuch 2023, gelesen).
+
+Geschichte
+1973 gründeten Liz Christy, Amos Taylor und Martin Gallent die Green Guerillas. Sie warfen „seed green-aids“ über Zäune: mit Samen, Kompost und Wasser gefüllte Ballons. Sie stellten Blumenkästen auf die Fensterbänke leerer Häuser (greenguerillas.org, EcoTipping Points, gelesen).
+Bowery/Houston: Müll zwei Meter hoch, darunter Schotter geebnet, Erde mit dem Lastwagen, 60 Hochbeete, Pferdemist von der berittenen Polizei nebenan, Setzlinge aus einer Verschenkaktion der Parkbehörde. Statt 24 Stunden dauerte es drei Monate (EcoTipping Points). Pacht: 1 Dollar, je nach Quelle im Monat oder im Jahr; Beginn je nach Quelle 1973 oder 1974.
+1978 startete die Stadt „Operation GreenThumb“: Pachtverträge für 1 Dollar im Jahr, dazu Erde, Pflanzen und Werkzeug. Ein Garten bekam als Zaun Truthahndraht und baute Kästen von 8 × 4 Fuß (2,4 × 1,2 m), die für 10 Dollar im Jahr vergeben wurden (EcoTipping Points). Anfang der 1980er gab es mehrere Hundert Gärten, die Angaben reichen von 800 bis 1.000.
+Casitas: kleine Holzhäuser mit ein bis zwei Räumen nach Art ländlicher Häuser in Puerto Rico, aus Restholz und leicht zerlegbar, dazu Gemüse, Obstbäume und Musik. Rincón Criollo in der Bronx begann 1978 auf einem vermüllten Grundstück; aus ihm ging die Gruppe Los Pleneros de la 21 hervor (City Lore, NYU, nur Suchtreffer).
+Gemeinschaft: Kochen, Trommeln, Hochzeiten, Geburtstage, Halloween, Wandbilder von Jugendlichen; Hühner und Ziegen in puerto-ricanischen Gärten (EcoTipping Points). Kernstück der Verträge heute: Tor offen für alle, mindestens 20 Stunden in der Woche von April bis Oktober.
+Hattie Carthan rettete 1970 die Magnolie an der Lafayette Avenue in Brooklyn, gegründet wurde das Baumzentrum 1976 (NYC Parks, nur Suchtreffer).
+Bedrohung: Räumungen ab Mitte der 1980er, vor allem nach 1994, also nach unserer Spielzeit.
+
+Wasser
+Hydranten dienen New Yorker Gärten bis heute, mit kostenloser Genehmigung der Wasserbehörde (GreenThumb-Handbuch 2023). Für die 1970er wurde kein Beleg zur Genehmigung gefunden. Kinder unter dem offenen Hydranten: bekanntes Straßenbild, Quelle nachtragen.
+
+Tiere
+Häufigste Vögel nach Beobachtungen in New York City (iNaturalist, heute, abgerufen): Straßentaube, Haussperling, Wanderdrossel, Star, Trauertaube, Katzenvogel, Rotkardinal, Spottdrossel, Blauhäher, Purpurgrackel; im Winter Weißkehlammer, Junko, Dunenspecht, Indianermeise. Zugvögel im Mai: Baltimoretrupial, Waldsänger.
+Säuger: Grauhörnchen (mit Abstand vorn), Waschbär, Wanderratte, Streifenhörnchen, Baumwollschwanzkaninchen, Opossum. Für eine Baulücke der 1970er passen Hörnchen, Ratte und Katze am besten.
+Insekten: Hummel, Monarchfalter, Honigbiene, Kohlweißling, Marienkäfer. Der Laternenträger (heute Nummer eins) kam erst nach 2010.
+Kriechtiere: DeKay-Braunnatter, frisst Schnecken und kommt mitten in der Stadt vor (Vorkommen iNaturalist; Nahrung aus Allgemeinwissen). Ruineneidechse, eingebürgert.
+Nutztiere: Hennen sind erlaubt, Hähne, Enten, Gänse und Truthähne nicht (Artikel 161 der Gesundheitsordnung, nur Suchtreffer; Stand der 1970er nicht belegt). Honigbienen wurden erst 1999 verboten und 2010 wieder erlaubt. Tauben auf dem Dach: bekannter Brauch, Quelle nachtragen.
+Unkraut (geschätzt, aus Allgemeinwissen): Götterbaum, Beifuß, Portulak.
+
+Gab es dort noch nicht: Handy, Solarmodule am Haus, Roboter, Pflanzenlampen mit LED, Wurmkiste (1982), Kräuterspirale (1978, nur im Buch), Schlüssellochbeet, IBC-Tank, Laternenträger. Vorhanden: Folie, Plastikstühle (Monobloc 1972), Kofferradio, Neonröhre, Badeanzug, Sonnenbrille, Jeans.
+
+Quellen
+https://ecotippingpoints.org/our-stories/indepth/usa-new-york-community-garden-urban-renewal.html · https://www.greenguerillas.org/history · https://www.nycgovparks.org/pagefiles/187/GreenThumbGardenersHandbook2023__63fe4b77daefa.pdf · https://en.wikipedia.org/wiki/Climate_of_New_York_City · https://www.weather.gov/media/okx/Climate/Almanacs/JFK/ und /LGA/ · https://archive-api.open-meteo.com · https://api.inaturalist.org (Ort 674) · https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/23150/Transplanting-and-Seeding-Dates-for-Vegetables-in-New-York.pdf
+Nur Suchtreffer: https://harvestny.cce.cornell.edu/uploads/doc_160.pdf · https://blogs.cornell.edu/healthysoils/ · https://citylore.org/places/rincon-criollo-casita/ · https://latinxproject.nyu.edu/intervenxions/regenerative-casitas-in-new-york-city · https://www.nycgovparks.org/about/history/community-gardens/movement · https://www.6sqft.com (Hühner) · https://www.npr.org/2010/04/03/125389428/ (Bienen) · https://gardens.si.edu/garden-story/liz-christy-community-garden
+Noch offen: Solarwerte (PVGIS antwortete nicht), Pflanztabelle für New York City im Original, Quellen für Hydranten, Taubenschläge und eingepackte Feigen.

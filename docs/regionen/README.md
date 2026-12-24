@@ -11,6 +11,7 @@ Rohdossiers für die Regionspakete ([Roadmap](../11-roadmap.md), „Neue Regione
 | `ligurien.txt` | Ligurien (Orto auf Fasce) | 0–13 vollständig, Quellen am Ende | Rohfassung, ungeprüft |
 | `tohoku.txt` | Japan, Tōhoku (Katei saien, *Little Forest*) | 0–14 vollständig, Quellen am Ende | Rohfassung, ungeprüft |
 | `island.txt` | Island (Gewächshaus, Erdwärme, Innenraum) | Steckbrief und Nachforschung vorn, 0–15 vollständig | ✅ spielbar seit `v0.59`; Recherche mit Lücken bei Kulturen und Schädlingen, Ersatzwerte sind gekennzeichnet |
+| `newyork.txt` | New York, Baulücke in der Lower East Side (Ende der 1970er) | Entwurf des Steckbriefs und Nachforschung vom 24.12.2026 | Fragerunde offen |
 | `levante.txt` | Levante, syrisch-orthodoxer Klostergarten (Mittelalter, 1000–1250, an-Nabk / Homs / Damaskus-Klima) | 0–14 vollständig, Quellen am Ende | Rohfassung, Belegspalte und Quellen offen, Entscheidungen 14.1–14.4 offen |
 | `aotearoa.txt` | Aotearoa / Neuseeland, Māori *māra kai* (Späte Klassik, 1650–1750, Waikato-Becken / Hamilton) | 0–15 vollständig, NIWA 1991–2020 + Quellen | Rohfassung aus Google Docs (21.12.2026); Entscheidungen 1–3 geklärt (Waikato, streng vorkolonial, respektvoll), te-reo-Māori-Lektorat offen |
 | `xochimilco.txt` | Mexiko, Xochimilco *chinampa*-Garteninsel (ca. 1460–1515, Tal von Mexiko) | 0–15 vollständig, Quellen am Ende | Rohfassung aus Google Docs (21.12.2026); Entscheidungen geklärt (streng vorkolonial, Nahuatl-Lektorat beim Einbau, Schlamm-Aushub/*zoquitl* als Funktion); SMN/CONAGUA-Monatstabellen 1991–2020 offen |
