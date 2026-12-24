@@ -68,6 +68,7 @@ const objDef = (k) => {
 };
 const objRender = () => {
   if (!objAt) { objClose(); return; }
+  if (st.watch) { schauRender(); return; }
   const df = objDef(objAt.k); if (!df) { objClose(); return; }
   const d = Math.floor(st.day), ts = objTasks(objAt.k, d);
   objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><button class="omX" data-o="x" aria-label="Schließen">×</button></div><p>' + esc(df.i) + '</p>'
@@ -76,9 +77,10 @@ const objRender = () => {
   objEl.hidden = false; document.body.classList.add('menue'); objPlace(); toastLage(); /* am Handy wartet eine offene Karte, bis das Menü zu ist */
 };
 // Handy: Das Menü ist ein Blatt am unteren Rand und liegt genau über der Schublade, damit immer nur eins vorn ist
-const objBlatt = () => { const f = innerHeight, a = $('aside').getBoundingClientRect(), h = Math.round(f - a.top); objEl.style.left = objEl.style.top = ''; objEl.style.bottom = Math.round(innerHeight - f) + 'px'; objEl.style.minHeight = Math.max(0, h) + 'px'; objEl.style.maxHeight = Math.max(h, Math.round(innerHeight * 0.45)) + 'px'; };
+const objBlatt = () => { const f = innerHeight, a = $('aside').getBoundingClientRect(), h = st.watch ? 0 : Math.round(f - a.top); objEl.style.left = objEl.style.top = ''; objEl.style.bottom = Math.round(innerHeight - f) + 'px'; objEl.style.minHeight = Math.max(0, h) + 'px'; objEl.style.maxHeight = Math.max(h, Math.round(innerHeight * 0.45)) + 'px'; };
 const objPlace = () => {
   if (!objAt) return; if (mq.matches) { objBlatt(); return; } objEl.style.bottom = objEl.style.minHeight = objEl.style.maxHeight = '';
+  if (!objAt.o) { const [sx, sy] = proj(...objAt.p), w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 90; objEl.style.left = Math.max(8, Math.min(vp.w - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px'; return; }
   const p = new THREE.Vector3(); new THREE.Box3().setFromObject(objAt.o).getCenter(p);
   let top = new THREE.Box3().setFromObject(objAt.o).max.y; if (objAt.k === 'fig') { p.set(chr.position.x, 0, chr.position.z); top = chr.position.y + CHRH * 1.08; } // Figur atmet: das Menü soll dabei ruhig stehen
   const [sx, sy] = proj(p.x, top + 0.05, p.z);
@@ -87,6 +89,24 @@ const objPlace = () => {
 };
 const objOpen = (k, o) => { objAt = { k, o }; objRender(); };
 const objClose = () => { objAt = null; objEl.hidden = true; document.body.classList.remove('menue'); toastLage(); };
+// Zuschauen: Antippen zeigt nur Name und Beschreibung, ohne Handgriffe (Punkt 12). Der Hund bellt, die eigene Katze lässt sich streicheln.
+const schauRender = () => {
+  const df = objAt.t ? { t: objAt.t, i: objAt.i } : objDef(objAt.k); if (!df) { objClose(); return; }
+  objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><button class="omX" data-o="x" aria-label="Schließen">×</button></div>' + (df.i ? '<p>' + esc(df.i) + '</p>' : '');
+  objEl.hidden = false; document.body.classList.add('menue'); objPlace(); toastLage();
+};
+const schauTipp = (h) => {
+  const d = Math.floor(st.day);
+  if (h.k === 'pflanze' || h.k === 'beet') {
+    const c = h.ref, p = h.k === 'pflanze' && phaseOf(c, d), da = [...new Set(c.b.cells.map((q) => phaseOf(q, d)).filter(Boolean).map((q) => nmK(q.k)))];
+    objAt = { k: 'schau', p: [c.x, c.b.h + 0.3, c.z], t: p ? nmK(p.k) : beetN(c.b), i: p ? beetN(c.b) + ': ' + MOODS[moodOf(c, d).k][0] + '.' : da.length ? 'Hier wächst: ' + da.join(', ') + '.' : 'Hier wächst gerade nichts.' };
+  } else if (h.k === 'baum') {
+    const w = waldById(h.ref), t = w || treeById(h.ref); if (!t) return false;
+    objAt = { k: 'schau', p: [t.x, 2, t.z], t: w ? waldName(w.k) : treeName(t), i: w ? waldZeile(t, d) : TMOODLINE[treeMood(t, d).k] ? 'Er ' + TMOODLINE[treeMood(t, d).k] : 'Es geht ihm gut.' };
+  } else if (h.k === 'deko') { openDekoObj(h.ref); return true; }
+  else { objShow(h.ref); return true; }
+  objRender(); return true;
+};
 // Tipp in den Garten: ein Objekt getroffen?
 const objShow = (hit) => { const x = OBJX.find((q) => q.k === hit.k); if (x && x.tipp) { objClose(); x.tipp(); return; } objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o); };
 const objTap = (sx, sy) => { if (st.lvl !== 'garden' || st.brush || st.gedit) return false; const hit = objPick(sx, sy); if (hit) { objShow(hit); return true; } const dh = typeof dekoPickAt === 'function' ? dekoPickAt(sx, sy) : null; if (dh) { openDekoObj(dh.k.slice(5)); return true; } if (objAt) { objClose(); return true; } return false; };

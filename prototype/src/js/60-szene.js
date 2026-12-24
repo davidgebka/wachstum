@@ -298,6 +298,7 @@ let sunHours = null, shadeNow = null;
 // Laubdecke: ab dem Abdecken bis Jahresende, und im neuen Jahr bis Anfang April, solange das Feld noch leer ist
 const winterCover = (c, d) => !phaseOf(c, d) && (actsOf('cover', c.b.id, st.year).some((e) => e.d <= d) || (d < seas('laubdeckeBis') && !!(CARRY[cellKey(c)] || [])[2] && CARRY[cellKey(c)][0] === st.year - 1));
 const BEETK = STYLE.g('beet'); // Farben der Beetfläche, Auswahl und Wurzelansicht (00a-stil-pflanzen.js)
+const KRANK = 0.15, krankAt = (c) => Math.max(c.hs[dI(st.day)], c.sd[dI(st.day)] * 0.9);
 const drawSoil = (b, big) => {
   const g = b.soilCv.getContext('2d'), w = 128;
   b.cells.forEach((c) => {
@@ -307,7 +308,7 @@ const drawSoil = (b, big) => {
     if (st.sun && sunHours) { const h = sunHours[c.k]; f = lerpC(BEETK.lichtDunkel, BEETK.lichtHell, cl01((h - 6) / 8)); }
     if (st.soil) f = nCol(nAt(c, st.day));
     if (st.water) f = wCol(wAt(c, st.day));
-    if (st.health) f = hCol(Math.max(c.hs[dI(st.day)], c.sd[dI(st.day)] * 0.9));
+    if (st.health) f = hCol(krankAt(c));
     g.fillStyle = f; g.fillRect(x, y, w, w);
     if (winterCover(c, st.day) && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { seed = 7 + c.k; for (let q = 0; q < 26; q++) { const px = x + rnd() * w, py = y + rnd() * w; g.fillStyle = BEETK.laubdecke[q % 4]; g.beginPath(); g.ellipse(px, py, 11, 6, rnd() * Math.PI, 0, 7); g.fill(); } }
     // nasser Boden dunkler, trockener heller und rissig, frischer Kompost als dunkle Krümel (nur in der normalen Ansicht)
@@ -315,6 +316,7 @@ const drawSoil = (b, big) => {
     if (c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { g.strokeStyle = BEETK.mulchStrich; g.lineWidth = 3; seed = 3 + c.k; for (let q = 0; q < 14; q++) { const px = x + rnd() * w, py = y + rnd() * w, a = rnd() * Math.PI; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22); g.stroke(); } }
     if (st.sun && shadeNow && shadeNow[c.k]) { g.fillStyle = BEETK.schattenZelle; g.fillRect(x, y, w, w); }
     g.strokeStyle = BEETK.zellRand; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, w - 3);
+    if (phaseOf(c, st.day) && ((st.health && krankAt(c) > KRANK) || (st.water && wAt(c, st.day) < 0.45))) { g.strokeStyle = BEETK.schriftDunkel; g.lineWidth = 9; g.strokeRect(x + 10, y + 10, w - 20, w - 20); } // hier fehlt etwas
     if (st.water && big) { const v = wAt(c, st.day); g.fillStyle = v > 0.55 ? BEETK.schriftHell : BEETK.schriftDunkel; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(Math.round(v * 100) + ' %', x + 10, y + w - 12); }
     if (st.soil && big) { const v = nAt(c, st.day); g.fillStyle = v > 9 ? BEETK.schriftHell : BEETK.schriftDunkel; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(v.toFixed(1).replace('.', ','), x + 10, y + w - 12); }
     if (st.sun && sunHours && big) { g.fillStyle = BEETK.schriftHell; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(sunHours[c.k].toFixed(1).replace('.', ',') + ' h', x + 10, y + w - 12); }

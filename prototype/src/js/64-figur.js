@@ -571,10 +571,10 @@ const startWork = (q, t) => {
     // Anlehnung davor, auf der Seite, von der die Figur kommt. Nicht die Krone bestimmt den Abstand, sondern der Stamm.
     const h = Math.max(0.35, Math.min(1.4, bot - 0.9)), ty = h + CHRH * 0.8, rr = trunkR(tr, ty), lean = 0.35 + h * 0.35;
     let ux = FIG.x - tr.x, uz = FIG.z - tr.z; const L = Math.hypot(ux, uz) || 1; ux /= L; uz /= L;
-    FIG.climb = { h, pick: q.what === 'Tpick' || q.pose === 'basket', fx: q.fx, popped: false, sx: FIG.x, sz: FIG.z, x: tr.x + ux * (rr + lean), z: tr.z + uz * (rr + lean), top: [tr.x + ux * rr, ty, tr.z + uz * rr] };
+    FIG.climb = { h, pick: q.what === 'Tpick' || q.pose === 'basket', fx: q.fx && fxOk(q), popped: false, sx: FIG.x, sz: FIG.z, x: tr.x + ux * (rr + lean), z: tr.z + uz * (rr + lean), top: [tr.x + ux * rr, ty, tr.z + uz * rr] };
     FIG.look = { x: tr.x, z: tr.z }; FIG.act = { pose: 'climb', until: t + CLIMBT[3], t0: t }; return;
   }
-  FIG.act = { pose: p, until: t + (q.ms || (p === 'dig' ? 3200 : p === 'rake' ? 2800 : 2200)), t0: t, what: q.what }; if (q.fx) popFx(FIG.x, FIG.z, q.fx);
+  FIG.act = { pose: p, until: t + (q.ms || (p === 'dig' ? 3200 : p === 'rake' ? 2800 : 2200)), t0: t, what: q.what }; if (q.fx) popFx(FIG.x, FIG.z, fxOk(q));
   if (q.tun) q.tun(t); // Schneemann, Duschen, Baden (91d-winter-wasser.js)
   if (q.rast) rastSat(t); // Pause: Platz erreicht (91b-rast.js)
 };

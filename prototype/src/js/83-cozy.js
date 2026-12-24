@@ -154,7 +154,7 @@ const czGarden = (d) => {
   if (tutS() && tutS().k === 'wuenschen') h = h.replace('<div class="czKopf">', wishCard(d) + '<div class="czKopf">');
   // Tutorial, Säen und Gießen: die Beete stehen oben, nicht unter den Aufgabenkarten
   if (tutS() && (tutS().k === 'saeen' || tutS().k === 'giessen')) h = h.replace('<div class="czKopf">', bedsH + '<div class="czKopf">');
-  h += czQuests() + nutzQuests();
+  h += czQuests() + nutzQuests() + gemeldet();
   return h;
 };
 // Vorratskorb: nur, was selbst eingesammelt wurde
@@ -312,12 +312,16 @@ const GIESSER = regLbl('giesser', ['Der Regner hat gerade die Beete gegossen', '
 ACT.czWaterMode = () => { st.wAsk = 1; CMD.autoWater(!autoWater); toast(autoWater ? GIESSER[4] : 'Du gießt selbst: durstige Beete melden sich'); };
 ACT.czYear = () => { holdTime(); newYear(); $('#secPlant').scrollTop = 0; };
 // Gießen: gefragt wird, wenn der Regner zum ersten Mal gießen musste; derselbe Schalter wie „Automatisch gießen“ in der Planung
-const czWaterAsk = (dry) => karte('<div class="kicker">' + (dry ? 'Die Erde ist trocken' : 'Gießen') + '</div><h2 id="awayT">' + (dry ? GIESSER[0] : 'Wer gießt?') + '</h2>' + (dry ? '<div class="note">Möchtest du lieber selbst gießen? Dann melden sich durstige Beete bei dir, und du ziehst die Gießkanne auf sie.</div>' : '') + '<div class="tourPick"><button data-w="self"><b>Ich gieße selbst</b><span>Durstige Beete melden sich. Regenwasser ' + regLbl('tankAus', 'aus der Tonne') + ' geht zuerst.</span></button><button data-w="auto"><b>' + (dry ? GIESSER[1] : GIESSER[2]) + '</b><span>' + GIESSER[5] + ' von allein, wenn ein Beet zu trocken wird.</span></button></div><div class="note">Das lässt sich jederzeit unten im Garten umstellen.</div>', (el) => { el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { st.wAsk = 1; CMD.autoWater(b.dataset.w === 'auto'); karteZu(); }; }); });
+const czWaterAsk = (dry) => karte('<div class="kicker">' + (dry ? 'Die Erde ist trocken' : 'Gießen') + '</div><h2 id="awayT">' + (dry ? GIESSER[0] : 'Wer gießt?') + '</h2>' + (dry ? '<div class="note">Möchtest du lieber selbst gießen? Dann melden sich durstige Beete bei dir, und ein Tipp genügt.</div>' : '') + '<div class="tourPick"><button data-w="self"><b>Ich gieße selbst</b><span>Durstige Beete melden sich. Regenwasser ' + regLbl('tankAus', 'aus der Tonne') + ' geht zuerst.</span></button><button data-w="auto"><b>' + (dry ? GIESSER[1] : GIESSER[2]) + '</b><span>' + GIESSER[5] + ' von allein, wenn ein Beet zu trocken wird.</span></button></div><div class="note">Das lässt sich jederzeit unten im Garten umstellen.</div>', (el) => { el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { st.wAsk = 1; CMD.autoWater(b.dataset.w === 'auto'); karteZu(); }; }); });
 // kleine Rückmeldung über der Figur: Herz, Tropfen, Korb
 const popFx = (x, z, html, h) => {
   const [sx, sy] = proj(x, (h != null ? h : CHRH * 1.05) / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), z); if (sx < 0 || sx > vp.w || sy < 0) return;
-  const el = document.createElement('div'); el.className = 'fx'; el.innerHTML = html; el.style.left = sx + 'px'; el.style.top = sy + 'px'; $('#stage').appendChild(el); setTimeout(() => el.remove(), 1500);
+  const el = document.createElement('div'); el.className = 'fx'; el.innerHTML = html; el.style.left = sx + 'px'; el.style.top = sy + 'px'; $('#stage').appendChild(el); const lang = !!el.querySelector('.fxT'); el.classList.toggle('lang', lang); setTimeout(() => el.remove(), lang ? 2500 : 1500);
 };
+// Erfolgszeichen am Ort: ein Haken mit einem Wort, wenn die Arbeit getan wird (Punkt 34)
+const FXWORT = { water: 'Gegossen', comp: 'Gedüngt', weed: 'Gejätet', plant: 'Gesetzt', leaf: 'Gezupft', slug: 'Abgesammelt', cut: 'Ausgegeizt', tie: 'Angebunden', net: 'Abgedeckt', cover: 'Abgedeckt', turn: 'Umgesetzt', nest: 'Aufgehängt', mend: 'Geflickt', empty: 'Geleert', twigs: 'Gesteckt', poop: 'Weggeräumt', TwaterT: 'Gegossen', Tcut: 'Geschnitten' };
+const fxWort = (t) => '<b class="fxT">✓ ' + t + '</b>';
+const fxOk = (q) => (FXWORT[q.what] && !/fxT/.test(q.fx) ? q.fx + fxWort(FXWORT[q.what]) : q.fx);
 // ---------- Vorspulen, bis etwas zu tun ist ----------
 let czSkip = null;
 const czSigs = (d) => new Set(czTasks(d).map((t) => t.sig));
@@ -408,7 +412,12 @@ const cozyEnter = () => {
 };
 const cozyLeave = () => { layoutBars(); cubeSize(); scheduleThumbs(120); toastLage(); };
 $('#czL').onclick = $('#vLinks').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
-$('#czHome').onclick = () => goGarden(true);
+// Haus: zurück zum Anfang, egal wo man sich verlaufen hat (Punkt 32)
+$('#czHome').onclick = () => {
+  if (toolArm) toolSetz(null); if (treePlace) treePlaceEnd(); if (objAt) objClose(); czPick = false; if (st.brush) { st.brush = null; updBrushBar(); }
+  if (st.gedit) ACT.gedit(); ['roots', 'sun', 'soil', 'water', 'health'].forEach((k) => { if (st[k]) setMode(k, false); });
+  if (st.tut == null) tab('heute'); goGarden(true);
+};
 document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
 // Handy: ein Knopf, der reihum durch die Stufen geht (Spieletest 2, Punkt 13). Umgeschaltet wird erst nach einer kurzen Pause, damit man an „Planen“ vorbeikommt, ohne es auszulösen
 const STUFEN = [['watch', 'Zuschauen', '<circle cx="6.500" cy="16" r="4"/><circle cx="17.500" cy="16" r="4"/><path d="M2.800 14.500L5.500 5.500h3.500l1.500 9.500M21.200 14.500l-2.700-9H15l-1.500 9.500M9.500 9.500h5"/>'], ['hilf', 'Mithilfe', '<circle cx="8.500" cy="8" r="3"/><circle cx="16.500" cy="9" r="2.400"/><path d="M3 19.500c0-4 2.400-6 5.500-6s5.500 2 5.500 6M16.500 14c2.700 0 4.500 1.700 4.500 5"/>'], ['cozy', 'Gärtnern', '<path d="M7 10.500h9V20H7zM16 15.500l5-6M19 7.500l3 3M7 12.500c-4 0-4 5.500 0 5.500M8.500 10.500c0-5 6-5 6 0"/>'], ['plan', 'Planen', '<path d="M4 4h16v16H4zM4 10h9M13 4v16M13 15h7"/>']], MODEWART = 1100; let modeWahl = null, modeT = 0;
@@ -462,7 +471,7 @@ const chrEdit = (first) => {
   let keepHat = hatLocked(ch.hat) ? CHR0.hat : ch.hat;
   const keep = () => { const o = Object.assign({}, ch); if (hatLocked(o.hat)) o.hat = keepHat; else keepHat = o.hat; o.own = true; st.chr = sanChr(o); save(); };
   const seg = (id, items, cur, lab) => '<div class="cseg" id="' + id + '" role="group" aria-label="' + lab + '">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
-  const h = '<div class="kicker">' + (first ? 'Willkommen im Garten' : 'Deine Figur') + ' · wird von selbst gespeichert</div><h2 id="dlgT">' + (first ? 'Wer gärtnert hier?' : 'Figur anpassen') + '</h2>'
+  const h = '<div class="kicker">' + (first ? 'Willkommen im Garten' : 'Deine Figur') + (mq.matches ? '' : ' · wird von selbst gespeichert') + '</div><h2 id="dlgT">' + (first ? 'Wer gärtnert hier?' : 'Figur anpassen') + '</h2>'
     + '<div class="chrEd"><div class="chrStage"><canvas id="chrPrev" width="' + CW * 2 + '" height="' + CH * 2 + '" aria-label="Vorschau der Figur"></canvas>'
     + seg('chrView', [['front', 'Vorn'], ['side', 'Seite'], ['back', 'Hinten'], ['walk', 'Laufen'], ['water', 'Gießen']], view, 'Ansicht')
     + seg('chrWx', [['', 'Mild'], ['regen', 'Regen'], ['kalt', 'Winter'], ['heiss', 'Sommer'], ['baden', 'Baden']], wx, 'Wetter zum Anprobieren')
@@ -528,7 +537,7 @@ const chrEdit = (first) => {
       ch = Object.assign(chrRandom(ch.name), { wetter: ch.wetter });
       keep(); opts(); };
     $('#chrUndo').onclick = () => { if (hist.length) { ch = hist.pop(); $('#chrName').value = ch.name; keep(); opts(); } };
-    opts(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+    dlgFertig(); opts(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   }, () => { cancelAnimationFrame(raf); dlg.classList.remove('wide'); keep(); st.chrAuto = 0; if (isCozy()) renderPanel(); });
 };
 ACT.chrEdit = () => chrEdit(false);

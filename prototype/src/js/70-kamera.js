@@ -173,7 +173,8 @@ const endPtr = (e) => {
       const h = hitAt(e.offsetX, e.offsetY), c = h && (h.k === 'pflanze' || h.k === 'beet') ? h.ref : null;
       // Handy: Ein Tipp neben das offene Blatt schließt es; trifft er etwas, geht es damit weiter
       if (blattAuf() && !st.gedit && !st.brush && !czPick && (st.lvl === 'garden' || (isCozy() && !h))) { setSheet(SH_MIN); if (!h) { lastTap = now; return; } }
-      if (h && h.k === 'tier') { const txt = h.ref[3](); if (txt) showTip(h.ref[0], txt); lastTap = now; return; }
+      if (st.watch && h && h.k !== 'tier' && st.lvl === 'garden' && schauTipp(h)) { lastTap = now; return; }
+      if (h && h.k === 'tier') { if (st.watch) schauTier(h.ref[0]); const txt = h.ref[3](); if (txt) showTip(h.ref[0], txt); lastTap = now; return; }
       // Cozy: reife Pflanze antippen erntet
       if (isCozy() && c && czTapRipe(c)) { lastTap = now; return; }
       if (h && h.k === 'baum') { if (isCozy() && ripeTree(treeById(h.ref) || {}, today()).length) { czPickShow(treeById(h.ref)); lastTap = now; return; } objClose(); const w = waldById(h.ref); if (w) waldInfo(w); else selectTree(h.ref); lastTap = now; return; }

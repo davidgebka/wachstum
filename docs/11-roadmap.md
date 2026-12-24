@@ -21,7 +21,8 @@
 | **8** | New York, Community Garden (1973) | ✅ 24.12. (`v0.65`, weitere Runden `v0.66` und `v0.67`) |
 | **S1** | [Aus dem zweiten Spieltest](#etappe-s--aus-dem-zweiten-spieltest): Modus-Knopf am Handy, Fehler und klare Kleinigkeiten | ✅ 24.12. (`v0.68`) |
 | **S2a** | Handy neu aufgeteilt, nach Davids Wahl am Klick-Entwurf | ✅ 24.12. (`v0.69`) |
-| **S2b** | Rest der Oberfläche am Handy: Zuschauen, Fenster, Ansichten in Worten, Bestand, Aussehen | als Nächstes |
+| **S2b** | Zuschauen, Fenster, Meldungen, Ansichten in Worten, Bestand, Haus-Knopf, Erfolgszeichen | ✅ 24.12. (`v0.70`) |
+| **S2c** | Aussehen: durchscheinend, ohne harten Rand, mehr Luft; David wählt am Klick-Entwurf | als Nächstes |
 | **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | danach |
 | **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; zuerst nur in New York | danach |
 | **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach S4, einzeln, auf Davids Startzeichen |
@@ -117,7 +118,9 @@ Grundlage sind 46 Punkte aus dem Spieltest am Handy (`v0.66`/`v0.67`, 24.12.) un
 
 **S2a, Handy neu aufgeteilt ✅ (`v0.69`):** unten fünf Zeichen ohne Text (Aufgaben, Garten, Bauen, Bücher, Zeit), „Heute“ heißt überall „Aufgaben“; darüber eine Karte mit der nächsten Aufgabe, am Beet oder Baum mit den wichtigsten Handgriffen; das Blatt öffnet sich erst auf Tippen (9, 10, 20, 40, 50). Gießkanne und Kompost haben keinen eigenen Knopf mehr: Der Bedarf steht unter „Aufgaben“, dazu gehen Beet, Tonne und Haufen. Der Modus-Knopf zeigt Zeichen wie der Tempo-Knopf.
 
-**S2b, der Rest:** Antippen beim Zuschauen zeigt Name und Beschreibung (12); Schließen und Speichern in Fenstern eindeutig (15, 17); Aufgabe, Information und Stimmung unterscheidbar, weniger Text ab Werk (18, 24); Gesundheit, Boden und Wasser sagen den Zustand in Worten (19); Bestand hinter dem Gartennamen (30); Haus-Knopf setzt alles zurück (32); kleines Erfolgszeichen am Ort (34). Zum Schluss das Aussehen: durchscheinend, ohne harten Rand, mehr Luft (25, 47–49).
+**S2b ✅ (`v0.70`):** Antippen beim Zuschauen zeigt Name und Beschreibung (12); Titel und „×“ bleiben in Fenstern stehen, „Fertig“ im Figureneditor (15, 17); Rand nur an Meldungen, bei denen man etwas tun kann, „Zuletzt gemeldet“ unter „Aufgaben“, lange Texte eingeklappt (18, 24); Gesundheit, Boden und Wasser sagen den Zustand in Worten (19); Bestand hinter dem Gartennamen (30); Haus-Knopf setzt alles zurück (32); Erfolgszeichen am Ort (34).
+
+**S2c, das Aussehen:** durchscheinend, ohne harten Rand, mehr Luft (25, 47–49), zuerst als Klick-Entwurf mit Varianten bei Tag, Nacht und Schnee.
 
 **S3, Gärtner-Stufen (26–28, dazu Davids Idee vom 24.12.):** Neugierig → Hobbygärtner → Beetkenner → Selbstversorger → Gartenmeister. Erfahrung gibt es für Neues, nicht für Wiederholung; Quelle sind die Ziele und Kapitel. Was noch nicht frei ist, ist nicht zu sehen. Die Stufe gehört der Person und gilt in allen Gärten, die „Ab Jahr 2“-Sperren gehen darin auf. Alte Spielstände beginnen auf einer passenden Stufe, „Alles freischalten“ steht in den Einstellungen. Was einen Ort ausmacht (Schutt, Glashaus), ist nie gesperrt.
 

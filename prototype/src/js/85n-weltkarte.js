@@ -206,15 +206,28 @@ const weltDialog = (selK, showMine, showInfo) => {
 };
 ACT.welt = () => weltDialog();
 // Tippen auf Ort oder Gartenname (X9): erst der eigene Garten mit Name und Ort, von dort weiter zur Karte oder zum Umbauen
+// Was habe ich? Vorrat, Tiere und das Jahr auf einen Blick (Punkt 30)
+const bestand = () => {
+  const E = yearPick(), K = Object.keys(E).filter((k) => E[k] > 0.05).sort((a, b) => E[b] - E[a]), z = (n, t) => '<div><b>' + n + '</b><small>' + esc(t) + '</small></div>', d = Math.floor(st.day);
+  const V = K.slice(0, 6).map((k) => z(kg(E[k]) + ' kg', nmK(k))).concat(Object.keys(NWARE).filter((id) => nutzVon(NWARE[id].art) && nutzVorrat(id) > 0).map((id) => { const m = nutzMenge(id).match(/^([\d,.]+\s*(?:kg|l|g)?)\s+(.*)$/); return m ? z(m[1], m[2]) : z(nutzMenge(id), ''); }), Object.keys(st.glas || {}).filter((id) => haltDef(id)).map((id) => z(st.glas[id] + '×', haltDef(id).n)));
+  const T = nutzAlle().filter((o) => nutzDa(o, d)).map((o) => z(o.tiere ? o.tiere.length : 1, nutzDef(o.k).rasse || NUTZ[o.k].n)).concat(GARD.dog ? [z(esc(GARD.dog.n), 'Hund')] : [], ownCats().map((p) => z(esc(p.n), 'Katze')));
+  const ziele = GOALS.filter((g) => st.goals[g[0]] && st.goals[g[0]][0] === st.year).length;
+  return '<h3>Vorrat dieses Jahr</h3>' + (V.length ? '<div class="best">' + V.join('') + '</div>' + (K.length > 6 ? '<div class="note">und ' + (K.length - 6) + ' weitere Sorten</div>' : '') : '<div class="note">Noch leer. Was du erntest, steht dann hier.</div>')
+    + (T.length ? '<h3>Tiere</h3><div class="best">' + T.join('') + '</div>' : '')
+    + '<h3>Geschafft</h3><div class="best">' + z(kg(pickedKg()) + ' kg', 'selbst geerntet') + z(ziele, ziele === 1 ? 'Ziel erreicht' : 'Ziele erreicht') + z(Object.keys(st.rcp).length + ' von ' + RCP.length, 'Rezepte') + '</div>'
+    + '<button class="btn ghost" data-act="coll" data-swap>Vorratskorb und Rezepte</button>';
+};
 const gartenDialog = () => {
   const L = locNow(), R = WELT_REG.find((r) => r.k === REGK), n = gartenJahr();
   modal('<div class="kicker">Dein Garten</div><h2 id="dlgT">' + esc(GARD.name || 'Unser Garten') + '</h2>'
+    + bestand() + gartenListe()
     + '<label class="fld"><span>Name des Gartens</span><input id="gdName" maxlength="40" enterkeyhint="done" value="' + esc(GARD.name || 'Unser Garten') + '"></label>'
-    + '<div class="note gdOrt"><b>' + esc(L.n) + '</b>, ' + esc(R ? R.de + ', ' + R.land : REG.n) + '. ' + BEDS.length + (BEDS.length === 1 ? ' Beet' : ' Beete') + ', ' + AREA.toFixed(1).replace('.', ',') + ' m², ' + n + '. Gartenjahr. Der Ort bestimmt Wetter und Jahreszeiten und bleibt, wie er ist. Andere Orte sind eigene Gärten.</div>' + gartenListe()
+    + '<div class="note gdOrt"><b>' + esc(L.n) + '</b>, ' + esc(R ? R.de + ', ' + R.land : REG.n) + '. ' + BEDS.length + (BEDS.length === 1 ? ' Beet' : ' Beete') + ', ' + AREA.toFixed(1).replace('.', ',') + ' m², ' + n + '. Gartenjahr. Der Ort bestimmt Wetter und Jahreszeiten und bleibt, wie er ist. Andere Orte sind eigene Gärten.</div>'
     + '<div class="btnrow"><button class="btn" id="gdWelt">Weltkarte</button><button class="btn ghost" id="gdBau">Beete und Größe ändern</button></div>', (el) => {
     gartenGeh(el); el.querySelectorAll('[data-wk]').forEach((b) => { b.onclick = () => weltDialog(b.dataset.wk); });
     const i = el.querySelector('#gdName'); i.onchange = () => { GARD.name = i.value.trim().slice(0, 40) || 'Unser Garten'; el.querySelector('#dlgT').textContent = GARD.name; updTitle(); renderPanel(); save(); };
     i.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } };
+    el.querySelector('[data-act=coll]').onclick = () => ACT.coll();
     el.querySelector('#gdWelt').onclick = () => weltDialog();
     el.querySelector('#gdBau').onclick = () => { dlgClose = null; dlg.close(); ACT.gedit(); renderPanel(); };
   });

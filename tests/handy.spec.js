@@ -120,3 +120,30 @@ test('Unten fünf Zeichen: ein Tipp öffnet das Blatt, derselbe oder ein Tipp in
   await karte.locator('.kzM').tap(); await expect(blatt).toBeVisible(); await page.tap('#tHeute'); expect(await page.evaluate(() => window.__st.lvl)).toBe('garden'); await expect(page.locator('#secPlant .czCard').first()).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+// Rest der Oberfläche (v0.70)
+test('Zuschauen erklärt nur, das Haus führt zum Anfang, Bestand hinter dem Namen, „Fertig“ im Figureneditor, Verpasstes unter „Aufgaben“', async ({ page }) => {
+  const errors = await open(page), menue = page.locator('#objMenu'); await stufe(page, 'watch');
+  const pick = () => page.evaluate(() => window.__st.pick.length), n0 = await pick();
+  for (const h of ['beet', 'baum', 'obj']) {
+    await page.evaluate((k) => window.__api.tx((o) => o.schauTipp(k === 'beet' ? { k: 'pflanze', ref: o.BEDS[0].cells[0] } : k === 'baum' ? { k, ref: o.GARD.trees[0].id } : { k, ref: { k: 'tonne' } })), h);
+    await expect(menue.locator('.omHead b'), h).not.toBeEmpty(); await expect(menue.locator('p'), h).not.toBeEmpty(); await expect(menue.locator('.omB'), h).toHaveCount(0); // keine Handgriffe
+    expect((await menue.boundingBox()).height, h).toBeLessThan(260);
+  }
+  expect(await pick()).toBe(n0); await page.tap('#objMenu .omX'); await stufe(page, 'cozy');
+  // Haus: Werkzeug, Beet und Blatt sind danach weg
+  await page.evaluate(() => window.__api.objOpen('tonne')); await page.tap('#objMenu [data-o=water]'); await expect(page.locator('#placeBar')).toBeVisible(); await page.evaluate(() => window.__api.focus(0)); await page.tap('#czHome');
+  await expect(page.locator('#placeBar')).toBeHidden(); await expect(page.locator('#secPlant')).toBeHidden(); expect(await page.evaluate(() => [window.__st.lvl, window.__st.sideTab])).toEqual(['garden', 'heute']);
+  // Bestand
+  await page.evaluate(() => { window.__st.pick.push({ y: window.__st.year, d: 1, b: 'I', k: 'T', kg: 1.2 }); }); await page.tap('#weltBtn'); await expect(page.locator('#dlg .best').first()).toContainText('1,2 kg'); await page.keyboard.press('Escape');
+  // Figur: Titel, „×“ und „Fertig“ sind auch weiter unten zu sehen
+  await page.evaluate(() => window.__api.tx((o) => o.ACT.chrEdit())); await page.evaluate(() => { document.querySelector('#dlgIn').scrollTop = 500; });
+  await expect(page.locator('#dlg .dlgX')).toBeInViewport({ ratio: 0.9 }); await page.tap('#dlg .fertig .btn'); await expect(page.locator('#dlg')).toBeHidden();
+  await page.evaluate(() => window.__api.tx((o) => o.toast('Testmeldung'))); await page.tap('#tHeute'); await page.locator('.gem summary').tap(); await expect(page.locator('.gem')).toContainText('Testmeldung');
+  expect(errors).toEqual([]);
+});
+test('Planen: die Ansichten sagen den Zustand in Worten und zeigen ihn auf der Leiste', async ({ page }) => {
+  const errors = await open(page); await stufe(page, 'plan');
+  for (const [b, w] of [['#mHealth', /gesund|befallen/], ['#mWater', /Wasser|durstig/], ['#mSoil', /Stickstoff/]]) { await page.locator(b).tap(); await expect(page.locator('#legT b')).toHaveText(w); await expect(page.locator('#legR i')).toHaveCount(1); }
+  expect(errors).toEqual([]);
+});

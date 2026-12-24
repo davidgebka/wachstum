@@ -11,7 +11,7 @@ const sperrZeile = (root) => {
 const dlgHead = (root) => {
   const h = root.querySelector('h2'), x = '<button class="dlgX" data-x="close" aria-label="Schließen">×</button>';
   if (!h) { root.insertAdjacentHTML('afterbegin', '<div class="dlgHead">' + x + '</div>'); return; }
-  if (h.closest('.wkTop')) { root.insertAdjacentHTML('afterbegin', '<button class="dlgX" data-x="close" aria-label="Schließen" style="position:absolute;top:12px;right:12px;margin:0;z-index:5">×</button>'); return; }
+  if (h.closest('.wkTop')) { root.insertAdjacentHTML('afterbegin', '<button class="dlgX" data-x="close" aria-label="Schließen" style="position:sticky;top:-10px;align-self:flex-end;margin:-10px -10px -46px 0;z-index:5">×</button>'); return; }
   const w = document.createElement('div'); w.className = 'dlgHead'; h.before(w); w.append(h); w.insertAdjacentHTML('beforeend', x);
 };
 // Das Signal „close“ kommt erst nach dem Schließen an. Öffnet sich gleich das nächste Fenster, wird das alte hier fertig aufgeräumt,
@@ -19,9 +19,16 @@ const dlgHead = (root) => {
 const dlgZu = () => { const f = dlgClose; dlgClose = null; if (f) f(); };
 const modal = (html, bind, onClose) => { if (!dlg.open) dlgZu(); dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); sperrZeile($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
+// Lange Erklärungen zeigen in jedem Fenster zuerst zwei Zeilen, der Rest kommt mit „Mehr dazu“ (Punkt 24)
+const noteKurz = (root) => root.querySelectorAll('.note:not([data-k])').forEach((n) => {
+  n.dataset.k = '1'; if (n.textContent.length < 190 || n.querySelector('button,input,select,a,details,svg,canvas') || /grid/.test(getComputedStyle(n.parentElement).display)) return;
+  n.classList.add('kurz'); const b = document.createElement('button'); b.type = 'button'; b.className = 'nMehr'; b.textContent = 'Mehr dazu'; b.setAttribute('aria-expanded', 'false'); b.onclick = () => { const zu = n.classList.toggle('kurz'); b.textContent = zu ? 'Mehr dazu' : 'Weniger'; b.setAttribute('aria-expanded', String(!zu)); }; n.after(b);
+});
+// Fenster, in denen jede Änderung sofort gilt: unten steht am Handy fest „Fertig“ mit dem Hinweis dazu (Punkte 15 und 17)
+const dlgFertig = () => mq.matches && $('#dlgIn').insertAdjacentHTML('beforeend', '<div class="btnrow fertig"><span>Alles ist gespeichert</span><button class="btn" data-x="close">Fertig</button></div>');
 // Geht es weiter unten weiter? Dann blendet der untere Rand aus und ein Pfeil zeigt hin (.mehr in shell.html)
 [[dlg, $('#dlgIn')], [$('#away'), $('#awayIn')], [$('#seedSheet'), $('#seedSheet')]].forEach(([wo, el]) => {
-  let q = 0; const zeig = () => { q = 0; wo.classList.toggle('mehr', el.scrollHeight - el.scrollTop - el.clientHeight > 14); }, bald = () => { if (!q) q = requestAnimationFrame(zeig); };
+  let q = 0; const zeig = () => { q = 0; if (el.id === 'dlgIn') noteKurz(el); wo.classList.toggle('mehr', el.scrollHeight - el.scrollTop - el.clientHeight > 14); }, bald = () => { if (!q) q = requestAnimationFrame(zeig); };
   el.addEventListener('scroll', bald, { passive: true }); new ResizeObserver(bald).observe(el); new MutationObserver(bald).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
 });
 // Karte: meldet sich von selbst, steht neben dem Garten und sperrt nichts (docs/stil/meldungen.md).
@@ -67,13 +74,18 @@ const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf 
   const el = $('#toast'), now = performance.now(), wo = dlg.open ? dlg : document.body; if (el.parentNode !== wo) wo.appendChild(el);
   if (!fn && !vorn && (toastUndo || (el.classList.contains('on') && now < toastHold))) { if (toastQ.length < 8) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, Math.max(100, toastHold - now + 100)); } return; }
   el.textContent = t; el.classList.toggle('act', !!fn); toastAt = now; toastUndo = !!fn;
-  toastHold = now + (vorn && ms ? Math.min(ms, 3600) : 1600);
+  if (!fn && toastLog[0] !== t) { toastLog.unshift(t); toastLog.length = Math.min(toastLog.length, 12); }
+  toastHold = now + (vorn && ms ? Math.min(ms, 3600) : 2600); // genug Zeit zum Lesen, auch wenn schon die nächste wartet
   if (fn) { const b = document.createElement('button'); b.textContent = label || 'Rückgängig'; b.onclick = () => { toastEnd(); fn(); }; el.appendChild(b); }
   toastLage(); setTimeout(toastLage, 380); // noch einmal, wenn das Handy-Blatt fertig gefahren ist
-  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(toastEnd, ms || (fn ? 6000 : toastQ.length ? 2200 : 3600)); // wartet mehr, geht es schneller
+  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(toastEnd, ms || (fn ? 6000 : toastQ.length ? 3000 : 3600)); // wartet mehr, geht es schneller
 };
 // Was sich beim Vorspulen angestaut hat, ist überholt: nur Erreichtes und Gesammeltes wird noch gezeigt
 const toastFrisch = () => { for (let i = toastQ.length - 1; i >= 0; i--) if (!/^(Ziel erreicht|Neu in|Neu im|Neues Rezept)/.test(toastQ[i])) toastQ.splice(i, 1); };
+// Verpasst? Die letzten Meldungen stehen unter „Aufgaben“ ganz unten (Punkt 18)
+const toastLog = []; let gemAuf = false;
+const gemeldet = () => (toastLog.length ? '<details class="gem"' + (gemAuf ? ' open' : '') + '><summary>Zuletzt gemeldet</summary>' + toastLog.map((t) => '<p>' + esc(t) + '</p>').join('') + '</details>' : '');
+$('#secPlant').addEventListener('toggle', (e) => { if (e.target.classList.contains('gem')) gemAuf = e.target.open; }, true);
 const toastNext = () => { const t = toastQ.shift(); if (t) toast(t); };
 // Ziele (regional offen überschreibbar über REG.goals, E18)
 const GOALS = (typeof REG !== 'undefined' && Array.isArray(REG.goals) && REG.goals.length) ? REG.goals : [

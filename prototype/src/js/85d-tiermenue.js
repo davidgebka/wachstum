@@ -43,6 +43,8 @@ OBJX.push({
     if (a === 'dcorner') { CMD.dogCorner(); toast('Die Buddelecke ist angelegt: Sand in der Rasenecke. Dort darf ' + GARD.dog.n + ' graben, die Beete bleiben heil.'); if (isCozy()) figDo({ x: GARD.dogCorner.x, z: GARD.dogCorner.z + 0.3 }, 'kneel', sayV('dig_corner'), heart, 'clear'); }
   }
 });
+// Zuschauen: Der Hund meldet sich, wenn man ihn antippt
+const schauTier = (m) => { if (m === DOG.m) popAt(DOG.x, 0.4, DOG.z, '<b class="wuff">Wuff!</b>'); const i = PCAT.findIndex((P) => P.m === m); if (i >= 0) popAt(m.position.x, 0.35, m.position.z, heart); };
 // Landschildkröte (67-schildkroete.js)
 OBJX.push({
   k: 'tort', mesh: () => TORT.m,

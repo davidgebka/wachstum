@@ -11,13 +11,19 @@ const setMode = (k, on) => {
 };
 Object.keys(MODES).forEach((k) => { $(MODES[k]).onclick = () => setMode(k, !st[k]); });
 const LEG = {
-  soil: ['Mineralischer Stickstoff im Boden (Nmin)', 'linear-gradient(90deg,' + PFLC.nA + ',' + PFLC.nB + ' 47%,' + PFLC.nC + ')', ['0', '5', '10', '15 g/m² = 150 kg/ha']],
-  water: ['Bodenwasser, Anteil der nutzbaren Feldkapazität', 'linear-gradient(90deg,' + PFLC.wA + ',' + PFLC.wB + ' 50%,' + PFLC.wC + ')', ['trocken', '45 %: Stress beginnt', 'voll']],
+  soil: ['Stickstoff im Boden', 'linear-gradient(90deg,' + PFLC.nA + ',' + PFLC.nB + ' 47%,' + PFLC.nC + ')', ['0', '5', '10', '15 g/m² = 150 kg/ha']],
+  water: ['Wasser im Boden', 'linear-gradient(90deg,' + PFLC.wA + ',' + PFLC.wB + ' 50%,' + PFLC.wC + ')', ['trocken', 'unter 45 % durstig', 'voll']],
   health: ['Krautfäule und Schneckenfraß', 'linear-gradient(90deg,' + PFLC.hLeer + ',' + PFLC.hA + ' 15%,' + PFLC.hB + ' 40%,' + PFLC.hC + ')', ['gesund', 'leicht', 'stark']]
+};
+// Der Zustand in Worten und seine Stelle auf der Leiste (Punkt 19): [Satz, 0 bis 1]
+const LEGW = {
+  soil: () => { const L = scopeCells(), v = L.reduce((s, c) => s + nAt(c, st.day), 0) / Math.max(1, L.length); return [v < 4 ? 'Wenig Stickstoff, Kompost hilft' : v < 9 ? 'Genug Stickstoff' : 'Reichlich Stickstoff', v / 15]; },
+  water: () => { const L = scopeCells().filter((c) => phaseOf(c, st.day)), t = L.filter((c) => wAt(c, st.day) < 0.45).length; return [!L.length ? 'Hier wächst noch nichts' : t ? t + ' von ' + L.length + (L.length === 1 ? ' Pflanzfeld ist' : ' Pflanzfeldern sind') + ' durstig' : 'Überall genug Wasser', L.length ? L.reduce((s, c) => s + wAt(c, st.day), 0) / L.length : null]; },
+  health: () => { const L = scopeCells().filter((c) => phaseOf(c, st.day)), V = L.map((c) => krankAt(c)), n = V.filter((v) => v > KRANK).length; return [!L.length ? 'Hier wächst noch nichts' : n ? n + ' von ' + L.length + ' Pflanzfeldern befallen' : 'Alles gesund', Math.max(0, ...V)]; }
 };
 const setLegend = () => {
   const m = ['soil', 'water', 'health'].find((k) => st[k]), lb = $('#legBar'); lb.style.display = m ? 'flex' : 'none'; if (!m) return;
-  $('#legT').textContent = LEG[m][0]; $('#legR').style.background = LEG[m][1]; $('#legK').innerHTML = LEG[m][2].map((t) => '<span>' + t + '</span>').join('');
+  const [satz, wo] = LEGW[m](); $('#legT').innerHTML = '<b>' + satz + '</b><small>' + LEG[m][0] + '. Die Farbe der Felder im Garten zeigt, wo.</small>'; $('#legR').innerHTML = wo == null ? '' : '<i style="left:' + Math.round(Math.max(0, Math.min(1, wo)) * 100) + '%"></i>'; $('#legR').style.background = LEG[m][1]; $('#legK').innerHTML = LEG[m][2].map((t) => '<span>' + t + '</span>').join('');
 };
 $('#mClose').onclick = () => (st.close ? unfocus() : focusCell(st.sel));
 $('#sunR').oninput = (e) => { st.hour = +e.target.value; const h = Math.floor(st.hour), m = Math.round((st.hour - h) * 60); $('#sunT').textContent = h + ':' + String(m).padStart(2, '0'); refresh(); };
@@ -31,8 +37,8 @@ const updTitle = () => {
   $('#backG').hidden = st.lvl === 'garden' && !tr; $('#backG').textContent = st.lvl === 'plant' ? '‹ Beet' : '‹ Garten';
   $('#title').textContent = tr ? treeName(tr) : st.lvl === 'garden' ? (GARD.name || 'Unser Garten') : beetN(b);
   // im Garten ist der Name selbst der Knopf zur Weltkarte
-  const gn = GARD.name || 'Unser Garten'; $('#ortN').textContent = gn; $('#weltBtn').setAttribute('aria-label', gn + ': Name, Ort und Weltkarte'); document.body.classList.toggle('imGarten', st.lvl === 'garden' && !tr);
-  updDate(); layoutBars();
+  const gn = GARD.name || 'Unser Garten'; $('#ortN').textContent = gn; $('#weltBtn').setAttribute('aria-label', gn + ': Vorrat, Name und Weltkarte'); document.body.classList.toggle('imGarten', st.lvl === 'garden' && !tr);
+  updDate(); setLegend(); layoutBars();
 };
 $('#backG').onclick = () => (st.lvl === 'plant' ? focusBed(st.bed) : goGarden());
 // Esc: erst Samentüten oder Samentüte weglegen, dann zurück zum Garten
