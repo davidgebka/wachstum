@@ -6,6 +6,7 @@ const stufeOf = () => (!isCozy() ? 'plan' : st.watch ? 'watch' : st.hilf ? 'hilf
 const setStufe = (s) => { const war = st.watch; stufeSetz(s); vorhZeig(); if (war && !st.watch) vorhBericht(); };
 const stufeSetz = (s) => {
   if (s === stufeOf()) return; if (toolArm) toolSetz(null);
+  if (s === 'plan' && !darf('planen')) { toast('„Planen“ kommt mit der Stufe Beetkenner dazu.'); return; }
   if ((s === 'watch' || s === 'hilf') && !frei('zuschauen')) { toast((s === 'watch' ? 'Zuschauen' : 'Mithilfe') + ' kommt im Tutorial.'); return; }
   for (let i = toastQ.length - 1; i >= 0; i--) if (toastQ[i].startsWith('Mithilfe:')) toastQ.splice(i, 1); // gilt nicht mehr
   if (/^(Mithilfe|Zuschauen):/.test($('#toast').textContent)) toastEnd();

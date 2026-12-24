@@ -24,7 +24,7 @@ const KENN = {
   wasser: { n: 'Wasserhahn und Sprenkler', el: ['[data-o=shedUps]', '[data-v=ausbau]'], ziel: ['[data-o=shedUps]'] } // Gestalten ist von Anfang an frei, nur der Ausbau kommt später
 };
 const KENN_KEYS = Object.keys(KENN);
-const frei = (k) => st.tut == null || st.tut.fr.includes(k);
+const frei = (k) => (st.tut == null || st.tut.fr.includes(k)) && (k !== 'planen' || darf('planen'));
 // Elemente einer Kennung (nur sichtbare zuerst); das erste passende Ziel gewinnt
 const kennEls = (k, ziel) => (KENN[k] ? KENN[k][ziel ? 'ziel' : 'el'].flatMap((s) => [...document.querySelectorAll(s)]) : []);
 const kennZiel = (k) => { const K = KENN[k]; if (!K) return null; for (const s of K.ziel) { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length); if (e) return e; } return null; };

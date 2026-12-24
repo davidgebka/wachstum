@@ -9,6 +9,7 @@ const PROFILE = (() => {
   const u = p && p.unlocks && typeof p.unlocks === 'object' && !Array.isArray(p.unlocks)
     ? { allFree: !!p.unlocks.allFree, items: p.unlocks.items && typeof p.unlocks.items === 'object' && !Array.isArray(p.unlocks.items) ? p.unlocks.items : {} }
     : { allFree: !!(p && p.st && (p.st.tut === null || p.st.year > 1)), items: {} };
-  return { reg: p && typeof p.reg === 'string' && /^[a-z]{2,8}$/.test(p.reg) ? p.reg : 'sued', st: p && p.st && typeof p.st === 'object' && !Array.isArray(p.st) ? p.st : null, unlocks: u };
+  return { reg: p && typeof p.reg === 'string' && /^[a-z]{2,8}$/.test(p.reg) ? p.reg : 'sued', st: p && p.st && typeof p.st === 'object' && !Array.isArray(p.st) ? p.st : null, unlocks: u, stufen: !!(p && p.stufen) && !window.__testAlles, gs: p && p.gs >= 0 && p.gs <= 4 ? Math.floor(p.gs) : 0, gsGez: p && Number.isInteger(p.gsGez) ? p.gsGez : null,
+    erf: p && p.erf && typeof p.erf === 'object' && !Array.isArray(p.erf) ? Object.fromEntries(Object.entries(p.erf).filter(([, L]) => Array.isArray(L)).map(([k, L]) => [k, L.filter((x) => typeof x === 'string').slice(0, 200)])) : {} };
 })();
 const gardKey = (r) => (r === 'sued' ? 'wachstum-prototyp-v1' : 'wachstum-garten-' + r);

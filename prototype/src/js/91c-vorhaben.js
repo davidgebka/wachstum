@@ -146,7 +146,7 @@ const kompostFrei = (A, x, z) => vorhRand({ x, z }) < 1.4 && !!A.frei(x, z) && !
 // Nächstes Vorhaben: jeden Tag eine Art prüfen, der Reihe nach, damit das Suchen nie auffällt
 let vorhNr = -1;
 const vorhSuch = (d) => { const V = vorhV(); if (V.now || V.frage || GARD.build || tagNr(st.year, d) < V.ruhe) return null; packGarden(); buildGrid(); const K = Object.keys(VORH), gross = V.log.some((e) => VORH[e.k].gross && e.y === st.year);
-  vorhNr = (vorhNr + 1) % K.length; const k = K[vorhNr]; if (V.nein[k] === st.year || (gross && VORH[k].gross)) return null; const p = VORH[k].such(d); return p ? Object.assign({ k, y: st.year, d, n: 0 }, p) : null; };
+  vorhNr = (vorhNr + 1) % K.length; const k = K[vorhNr]; if ((!st.watch && !darf(VORHVON[k])) || V.nein[k] === st.year || (gross && VORH[k].gross)) return null; const p = VORH[k].such(d); return p ? Object.assign({ k, y: st.year, d, n: 0 }, p) : null; };
 const vorhPause = (tage) => { vorhV().ruhe = tagNr(st.year, today()) + tage; };
 const vorhStart = (v) => { vorhV().now = v; vorhZeig(); save(); };
 const vorhFertig = () => {

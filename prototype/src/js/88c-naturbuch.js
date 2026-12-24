@@ -82,9 +82,9 @@ const nbBody = (tab, x) => {
   }
   // Ziele nach Art gegliedert (R8): Können / Garten / Region
   const doneTot = Object.keys(st.goals).length;
-  let h = '<div class="note"><b>' + doneTot + ' von ' + GOALS.length + '</b> Zielen erreicht. Tippe eines an, dann steht da, wie du es schaffst.</div>';
+  let h = stufZeile() + '<div class="note"><b>' + doneTot + ' von ' + GOALS.length + '</b> Zielen erreicht. Tippe eines an, dann steht da, wie du es schaffst.</div>';
   GOAL_CATS.forEach(([ck, label, sub]) => {
-    const list = GOALS.filter((g) => goalCat(g) === ck);
+    const list = GOALS.filter((g) => goalCat(g) === ck && zielDa(g[0]));
     if (!list.length) return;
     const done = list.filter((g) => !!st.goals[g[0]]).length;
     h += '<h3>' + esc(label) + ' · ' + done + ' von ' + list.length + '</h3><small class="nbSub">' + esc(sub) + '</small><ul class="czQ ch">' + list.map((g) => czGoalLi(g[0])).join('') + '</ul>';

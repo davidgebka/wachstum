@@ -220,14 +220,14 @@ const bestand = () => {
 const gartenDialog = () => {
   const L = locNow(), R = WELT_REG.find((r) => r.k === REGK), n = gartenJahr();
   modal('<div class="kicker">Dein Garten</div><h2 id="dlgT">' + esc(GARD.name || 'Unser Garten') + '</h2>'
-    + bestand() + gartenListe()
+    + stufZeile() + bestand() + gartenListe()
     + '<label class="fld"><span>Name des Gartens</span><input id="gdName" maxlength="40" enterkeyhint="done" value="' + esc(GARD.name || 'Unser Garten') + '"></label>'
     + '<div class="note gdOrt"><b>' + esc(L.n) + '</b>, ' + esc(R ? R.de + ', ' + R.land : REG.n) + '. ' + BEDS.length + (BEDS.length === 1 ? ' Beet' : ' Beete') + ', ' + AREA.toFixed(1).replace('.', ',') + ' m², ' + n + '. Gartenjahr. Der Ort bestimmt Wetter und Jahreszeiten und bleibt, wie er ist. Andere Orte sind eigene Gärten.</div>'
     + '<div class="btnrow"><button class="btn" id="gdWelt">Weltkarte</button><button class="btn ghost" id="gdBau">Beete und Größe ändern</button></div>', (el) => {
     gartenGeh(el); el.querySelectorAll('[data-wk]').forEach((b) => { b.onclick = () => weltDialog(b.dataset.wk); });
     const i = el.querySelector('#gdName'); i.onchange = () => { GARD.name = i.value.trim().slice(0, 40) || 'Unser Garten'; el.querySelector('#dlgT').textContent = GARD.name; updTitle(); renderPanel(); save(); };
     i.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } };
-    el.querySelector('[data-act=coll]').onclick = () => ACT.coll();
+    el.querySelector('[data-act=stufen]').onclick = () => stufenDialog(); el.querySelector('[data-act=coll]').onclick = () => ACT.coll();
     el.querySelector('#gdWelt').onclick = () => weltDialog();
     el.querySelector('#gdBau').onclick = () => { dlgClose = null; dlg.close(); ACT.gedit(); renderPanel(); };
   });

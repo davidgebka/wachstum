@@ -11,6 +11,7 @@ const open = async (page, opt = {}) => {
   if (!opt.startgarten) await page.addInitScript((g) => { window.__testGarten = g; }, TESTGARTEN);
   // Ohne Grafikkarte kostet das Zeichnen rund 120 ms je Bild: nur jedes 8. Bild malen, Spiel und Oberfläche laufen trotzdem in jedem Bild
   await page.addInitScript(() => { window.__testBild = 8; });
+  if (!opt.stufen) await page.addInitScript(() => { window.__testAlles = true; }); // ohne Gärtner-Stufen: alles frei (12d-stufen.js, geprüft in stufen.spec.js)
   if (opt.before) await opt.before(page);
   await page.goto(opt.path || 'index.html');
   await page.waitForFunction(() => window.__api && window.__st);

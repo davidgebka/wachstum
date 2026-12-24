@@ -10,7 +10,7 @@ const landSchritt = () => {
 };
 // Arbeitsplatz am Rand zum neuen Land
 const landPlatz = () => { const L = GARD.lawn, o = landDef() && landDef().seite === 'O'; return { x: o ? L.w / 2 - 0.5 : -0.15, z: o ? 0.6 : -0.2 - L.d / 2 + 0.9 }; };
-const landZeile = () => (landFertig() ? landDef() ? landDef().n + ' gehört dazu' : '' : !landOffen() ? 'Ab dem zweiten Gartenjahr' : GARD.build && GARD.build.k === 'land' ? buildLine(GARD.build) : landStand() + ' von ' + LANDZAHL + ' Abschnitten geschafft');
+const landZeile = () => (landFertig() ? landDef() ? landDef().n + ' gehört dazu' : '' : !landOffen() ? stufWort(NEUES.land.s) : GARD.build && GARD.build.k === 'land' ? buildLine(GARD.build) : landStand() + ' von ' + LANDZAHL + ' Abschnitten geschafft');
 const landDialog = () => {
   const E = landDef(); if (!E) return;
   const n = landStand(), B = GARD.build, an = B && B.k === 'land', fertig = landFertig(), s = E.schritte[n], eta = !fertig && !B && landOffen() ? planEta({ k: 'land', steps: [s] }) : 0;

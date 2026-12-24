@@ -29,7 +29,7 @@ const TUTS = {
   kompost: { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Düngen“ oder im Garten auf den Komposthaufen.', done: (b, n) => n.c > b.c, gut: 'Gut so! Das freut den Boden.' },
   wuenschen: { k: 'wuenschen', t: 'Wunschgemüse', x: () => 'Was möchtest du dieses Jahr ernten? Tippe auf „Wünschen“ und such dir bis zu drei aus. Zur Säzeit erinnere ich dich.', done: (b, n) => n.z > b.z, garten: true },
   // Schluss in „Gärtnern“ (X6): kein Zeiger, kein Handgriff, nur wie es weitergeht
-  schluss: { k: 'planen', t: 'Das war’s, der Garten gehört dir', x: () => '' + (mq.matches ? 'Unten ganz links stehen alle Aufgaben und Ziele, der Hammer öffnet Beete, Bäume und Deko.' : 'Unter „Aufgaben“ steht, was ansteht, und darunter Ziele zum Antippen. Beete, Bäume und Deko findest du unter „Garten“ bei „Bauen“.') + ' Alles andere zeige ich dir, wenn es so weit ist.', garten: true, ende: true }
+  schluss: { k: 'planen', t: 'Das war’s, der Garten gehört dir', x: () => '' + (mq.matches ? 'Unten ganz links stehen alle Aufgaben und Ziele, der Hammer öffnet Beete, Bäume und Deko.' : 'Unter „Aufgaben“ steht, was ansteht, und darunter Ziele zum Antippen. Beete, Bäume und Deko findest du unter „Garten“ bei „Bauen“.') + (stufenAn() ? ' Mit jedem geschafften Ziel wächst deine Stufe, dann kommt Neues dazu.' : ' Alles andere zeige ich dir, wenn es so weit ist.'), garten: true, ende: true }
 };
 // Zwei Wege: Im bepflanzten Garten wird bald geerntet. Wer selbst anlegt, sät erst weiter; die erste Ernte erklärt später eine Karte (85z-einmal.js).
 const TUTWEG = { take: ['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost', 'wuenschen', 'schluss'], fresh: ['saeen', 'wetter', 'giessen', 'saat2', 'rast', 'kompost', 'wuenschen', 'schluss'] };
@@ -73,7 +73,7 @@ const tutEnd = (done) => {
   if (st.tut == null) return;
   const last = st.tut.i >= tutWeg(st.tut.v).length - 1; st.tut = null; tutB = null; tutTxt = ''; tutWart = 0; figZeig();
   tutShow(); kennApply(); renderPanel(); save();
-  toast(done || last ? 'Viel Freude im Garten!' : 'Alles ist frei. Das Tutorial findest du jederzeit im Menü wieder.');
+  toast(done || last ? 'Viel Freude im Garten!' : (stufenAn() ? '' : 'Alles ist frei. ') + 'Das Tutorial findest du jederzeit im Menü wieder.');
   if (st.chrAuto) setTimeout(chrOffer, 3800);
 };
 // in jedem Bild (Cozy): Schritt prüfen. Ist es geschafft, sieht man der Figur erst noch zu (höchstens zwölf Sekunden).

@@ -238,7 +238,7 @@ const rcpHint = (x) => {
 // ---------- Ziele im Cozy-Modus: eine kleine Geschichte durchs Jahr ----------
 const CZCH = (typeof REG !== 'undefined' && Array.isArray(REG.chapters) && REG.chapters.length) ? REG.chapters : [['Frühling', ['plan', 'korb', 'nest', 'katze', 'geiz']], ['Sommer', ['korbT', 'folge', 'rezept1', 'bienen', 'fleiss']], ['Herbst', ['vorrat', 'igel0', 'rezepte', 'folgefrei', 'jahr2']], ['Winter', ['futterhaus', 'winterfest', 'vogel5', 'wintergast', 'vogel12']]];
 const CZNAME = { plan: ['Erste eigene Aussaat', 'Selbst etwas gesät oder gepflanzt'] };
-const czGoal = (id) => { const g = GOALS.find((x) => x[0] === id); return CZNAME[id] ? [id, ...CZNAME[id]] : g; };
+const czGoal = (id) => { const g = zielDa(id) && GOALS.find((x) => x[0] === id); return !g ? undefined : CZNAME[id] ? [id, ...CZNAME[id]] : g; };
 // kapitelFolge: Die Kapitel sind eine Geschichte und keine Jahreszeiten. Es geht weiter, sobald höchstens ein Ziel offen ist
 const kapFolge = () => { const offen = CZCH.map(([, ids]) => ids.filter((id) => czGoal(id) && !st.goals[id]).length), i = offen.findIndex((n) => n > 1); return i >= 0 ? i : Math.max(0, offen.findIndex((n) => n > 0)); };
 const czChapter = (d) => (REG.kapitelFolge ? kapFolge() : jahrlos() ? Math.min(3, Math.floor((d - 1) / 91.5)) : d < seas('winterEnde') || d >= seas('kapitelWinterVon') ? 3 : d < seas('fruehlingEnde') ? 0 : d < seas('sommerEnde') ? 1 : 2);

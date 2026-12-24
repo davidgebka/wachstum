@@ -4,7 +4,7 @@ const NMENU = {};
 const nutzMenge = (id) => NWARE[id].z(nutzVorrat(id));
 const nutzZeile = () => { const L = Object.keys(NWARE).filter((id) => nutzVon(NWARE[id].art) && nutzVorrat(id) > 0); return L.length ? '<div class="note"><b>Von deinen Tieren:</b> ' + L.map((id) => esc(nutzMenge(id))).join(', ') + '</div>' : ''; };
 const nutzWarum = (k) => { // Grund, warum es gerade nicht geht, sonst ''
-  const S = NUTZ[k]; if (nutzVon(k)) return 'schon da'; if (gartenJahr() < S.jahr) return 'ab Jahr ' + S.jahr;
+  const S = NUTZ[k]; if (nutzVon(k)) return 'schon da'; if (!abStufe(S.jahr + 1)) return stufWort(S.jahr + 1);
   if (GARD.build) return nutzBau() && nutzBau().k === k ? 'wird gerade gebaut' : 'erst die Baustelle fertig machen';
   if (nutzAlle().length >= nutzMax()) return nutzMax() < 3 && landDef() ? 'Platz für zwei Arten; mit dem neuen Land passt eine dritte' : 'mehr Arten passen nicht in den Garten';
   return S.braucht ? S.braucht() : '';
@@ -124,7 +124,7 @@ const nutzInfo = (k) => {
 const nutzDialog = () => {
   const A = nutzArten(), n = nutzAlle().length;
   modal('<div class="kicker">' + esc(REG.n) + ' · ' + n + ' von ' + nutzMax() + ' Arten</div><h2 id="dlgT">Nutztiere</h2><div class="note">' + (A.length ? 'Du baust den Stall, dann ziehen die Tiere ein. Alle zusammen brauchen höchstens eine Stallrunde am Tag. Keinem Tier passiert etwas, wenn du einmal nicht kommst: Es gibt nur weniger.' : 'In dieser Region gibt es keine Nutztiere.') + '</div><div class="dekoGrid">'
-    + A.map((k) => { const o = nutzVon(k), w = nutzWarum(k); return '<div class="dekoCard artCard' + (w && !o ? ' lock"' + (/^ab Jahr/.test(w) ? ' data-sperr="' + esc(w[0].toUpperCase() + w.slice(1)) + '"' : '') : '"') + '>' + nutzBild(k, 84) + '<div><b>' + esc(NUTZ[k].n) + '</b><small>' + esc(o ? (NMENU[k].lage(o, today())) : NUTZ[k].kurz + (w ? ' · ' + w : '')) + '</small></div><button class="btn' + (o ? ' ghost' : '') + '" data-nt="' + k + '">' + (o ? 'Ansehen' : 'Mehr dazu') + '</button></div>'; }).join('') + '</div>',
+    + A.map((k) => { const o = nutzVon(k), w = nutzWarum(k); return '<div class="dekoCard artCard' + (w && !o ? ' lock"' + (/^Ab Stufe/.test(w) ? ' data-sperr="' + esc(w[0].toUpperCase() + w.slice(1)) + '"' : '') : '"') + '>' + nutzBild(k, 84) + '<div><b>' + esc(NUTZ[k].n) + '</b><small>' + esc(o ? (NMENU[k].lage(o, today())) : NUTZ[k].kurz + (w ? ' · ' + w : '')) + '</small></div><button class="btn' + (o ? ' ghost' : '') + '" data-nt="' + k + '">' + (o ? 'Ansehen' : 'Mehr dazu') + '</button></div>'; }).join('') + '</div>',
   (el) => { nutzMale(el); el.querySelectorAll('[data-nt]').forEach((b) => { b.onclick = () => (nutzVon(b.dataset.nt) ? nutzHerdeDialog(b.dataset.nt) : nutzInfo(b.dataset.nt)); }); });
 };
 ACT.nutz = () => nutzDialog();
@@ -162,4 +162,4 @@ Object.keys(NUTZ).forEach((k) => {
     run: (a) => { objClose(); if (a === 'nstr') nutzStreicheln(k, i); else nutzHerdeDialog(k); } });
 });
 // Bauen-Katalog
-const nutzItems = (run) => nutzArten().map((k) => { const o = nutzVon(k), w = nutzWarum(k); return [NUTZ[k].n, o ? 'Im Garten · ' + NMENU[k].lage(o, today()) : NUTZ[k].kurz + (w ? ' · ' + w : ''), run(() => (o ? nutzHerdeDialog(k) : nutzInfo(k)))]; });
+const nutzItems = (run) => nutzArten().map((k) => { const o = nutzVon(k), w = nutzWarum(k); return [NUTZ[k].n, o ? 'Im Garten · ' + NMENU[k].lage(o, today()) : /^Ab Stufe/.test(w) ? 'Gesperrt: ' + w : NUTZ[k].kurz + (w ? ' · ' + w : ''), run(() => (o ? nutzHerdeDialog(k) : nutzInfo(k))), !o && /^Ab Stufe/.test(w)]; });

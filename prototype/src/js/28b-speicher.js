@@ -24,8 +24,8 @@ const KOMPART = kat('KOMPART', {
   bokashi: { n: 'Bokashi-Eimer', t: 'Küchenreste gären luftdicht im Eimer und reifen dann in der Erde daneben.', h: 0.5, zu: 1 },
   wurm: { n: 'Wurmkiste', t: 'Drei Etagen, in denen Kompostwürmer arbeiten.', h: 0.8, zu: 1 }
 });
-Object.entries(TANKART).forEach(([k, A]) => unlockReg('tank:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
-Object.entries(KOMPART).forEach(([k, A]) => unlockReg('komp:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
+Object.entries(TANKART).forEach(([k, A]) => unlockReg('tank:' + k, { cat: 'bau', label: A.n, hint: 'Ab Stufe Beetkenner', defaultFree: false, year: 2 }));
+Object.entries(KOMPART).forEach(([k, A]) => unlockReg('komp:' + k, { cat: 'bau', label: A.n, hint: 'Ab Stufe Beetkenner', defaultFree: false, year: 2 }));
 const tankFrei = (k) => GIBT.speicher && (regF('tanks').includes(k) || isFrei('tank:' + k)), kompFrei = (k) => GIBT.kompost && (regF('komposte').includes(k) || isFrei('komp:' + k));
 const TANKOHNE = { n: '', t: '', hw: 0, hd: 0, h: 0, kap: 0 }; // Region ohne Regenspeicher (28a-gibt.js)
 const tankArtK = () => (TANKART[GARD.tankArt] ? GARD.tankArt : regF('tanks')[0] || '');

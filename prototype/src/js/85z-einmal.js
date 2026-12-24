@@ -5,6 +5,8 @@ const reifesBeet = (d) => BEDS.find((b) => ripeIn(b, d).length);
 const EINMAL = [
   { id: 'kiste', nie: () => GIBT.huette, wann: () => st.lvl === 'garden',
     k: 'Bauen', t: () => 'Die rote ' + SHN().n, x: 'Darin steckt alles zum Bauen und Einrichten: neue Beete, Möbel, Lampen und Technik. Tippe sie im Garten an, wenn du etwas verändern willst.', b: 'Kiste öffnen', f: () => objOpen('shed', shedG) },
+  { id: 'schuppen', nie: () => !GIBT.huette || !!st.gloss.x_shed, wann: (d) => st.lvl === 'garden' && seitNeu(d) >= 12,
+    k: 'Bauen', t: () => 'Schon ' + (SHN().am ? 'hineingeschaut?' : 'entdeckt?'), x: () => SHN().n + ': Tippe darauf, dann kannst du bauen, einrichten und umgestalten.', b: 'Ansehen', f: () => objOpen('shed', shedG) },
   // nie: schon bekannt, dann wird es still abgehakt · wann: jetzt passt es
   { id: 'ernte', nie: () => ownPicks().length > 0, wann: (d) => !!reifesBeet(d), eilt: true,
     k: 'Erntezeit', t: () => 'Zum ersten Mal reif: ' + listK(ripeIn(reifesBeet(today()), today()).map(([k]) => nmK(k))),
@@ -13,11 +15,11 @@ const EINMAL = [
     k: 'Besuch im Garten', t: 'Ein Vogel ist da', x: 'Tippe ihn an, dann kommt er ins Vogelbuch. Seltene Arten bringen mehr Punkte.', b: 'Ins Vogelbuch', f: () => birdBook() },
   { id: 'rezepte', nie: () => Object.keys(st.rcp).length > 1, wann: () => ownPicks().length > 0,
     k: 'Aus deiner Ernte', t: 'Was wird daraus?', x: 'Deine Ernte liegt im Vorratskorb. Mit den passenden Zutaten kommen nach und nach Rezepte aus der Gegend dazu.', b: 'Rezepte ansehen', f: () => czColl() },
-  { id: 'welt', nie: () => WELT_REG.some((r) => r.k !== REGK && weltGardenMeta(r.k).saved), wann: (d) => ownPicks().length > 0 && seitNeu(d) >= 21,
+  { id: 'welt', nie: () => stufenAn() || WELT_REG.some((r) => r.k !== REGK && weltGardenMeta(r.k).saved), wann: (d) => ownPicks().length > 0 && seitNeu(d) >= 21,
     k: 'Weltkarte', t: 'Es gibt mehr als einen Garten', x: () => 'In ' + listK(WELT_REG.filter((r) => r.k !== REGK && weltPlayable(r)).map((r) => r.de)) + ' wartet je ein eigener Garten, mit anderem Klima, anderen Pflanzen und Festen. Dieser hier bleibt, wie er ist.', b: 'Karte ansehen', f: () => weltDialog() },
   { id: 'klang', nie: () => !!st.sound || !!st.music, wann: (d) => seitNeu(d) >= 35,
     k: 'Klang', t: 'Den Garten hören', x: 'Vögel, Regen und Grillen, passend zu Wetter und Jahreszeit. Lautstärke und Musik stellst du im Menü ein.', b: 'Klang einschalten', f: () => { setAmb(true); navBtns(); } },
-  { id: 'tiere', nie: () => nutzAlle().length > 0 || !!nutzBau(), wann: () => nutzArten().some((k) => !nutzWarum(k)) && ownPicks().length > 0 && gartenJahr() >= 2,
+  { id: 'tiere', nie: () => stufenAn() || nutzAlle().length > 0 || !!nutzBau(), wann: () => nutzArten().some((k) => !nutzWarum(k)) && ownPicks().length > 0 && gartenJahr() >= 2,
     k: 'Stall und Weide', t: 'Platz für Tiere', x: () => 'Dein Garten ist jetzt eingespielt. Wenn du magst, ziehen ' + listK(nutzArten().slice(0, 3).map((k) => NUTZ[k].n)) + ' ein.', b: 'Nutztiere ansehen', f: () => ACT.bauen('Nutztiere') }
 ];
 // Tage, seit dieses Spiel begonnen hat
@@ -26,9 +28,10 @@ const einmalMerken = (id) => { st.gloss['x_' + id] = [st.year, Math.floor(st.day
 let einmalT = 0, einmalZuletzt = -1e9;
 const einmalTick = (t) => {
   if (t < einmalT) return; einmalT = t + 1000;
-  if (!st.gloss.x_neu || !isCozy() || st.watch || st.tut != null || introI >= 0 || introBald || tourI >= 0 || czSkip || dlg.open || karteEl.open || objAt || treePlace || czPick || !SIM) return;
+  stufenCss(); if ((!st.gloss.x_neu && !stufenAn()) || !isCozy() || st.watch || st.tut != null || introI >= 0 || introBald || tourI >= 0 || czSkip || dlg.open || karteEl.open || objAt || treePlace || czPick || !SIM) return;
   if (toastUndo || $('#toast').classList.contains('on')) return; // erst die Meldung lesen lassen
   const d = Math.floor(st.day);
+  if (t - einmalZuletzt > 15000 && stufenAuf()) { einmalZuletzt = t; return; }
   for (const e of EINMAL) {
     if (st.gloss['x_' + e.id]) continue;
     if (e.nie && e.nie(d)) { einmalMerken(e.id); continue; }

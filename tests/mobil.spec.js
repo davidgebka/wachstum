@@ -84,7 +84,7 @@ test('Handy: Modus-Knopf und Tutorial-Hinweis passen', async ({ page }) => {
   await page.screenshot({ path: sp + 'e2-umschalter-handy.png' });
   // gesperrt: ein Tipp auf „Planen“ tut nichts und sagt, woran es liegt
   await page.locator('#modeBtn').click({ force: true });
-  await expect(page.locator('#toast')).toContainText('kommt im Tutorial');
+  await expect(page.locator('#toast')).toContainText('nach dem Tutorial');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy');
   const c = await page.locator('#coach').boundingBox();
   expect(c.x).toBeGreaterThanOrEqual(0); expect(c.x + c.width).toBeLessThanOrEqual(w);

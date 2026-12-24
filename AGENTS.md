@@ -44,6 +44,8 @@ Use this to inspect, compare, and edit regions **losslessly** without manually g
    node tools/region-db.js --embed tools/region-inspector.html
    ```
 
+- **Gardener levels:** `NEUES` in `prototype/src/js/12d-stufen.js` is the only place that says which feature appears at which level (buttons, tasks, goals, suggestions). A new feature gets an entry there, `eigen` where it makes a place what it is. Ask with `darf('id')`. Tests play with everything open; `open(page, { stufen: true })` or `stufen: true` in the profile switches levels on (`tests/stufen.spec.js`).
+
 ## Documents
 Keep them few: roadmap `docs/11-roadmap.md` (only valid plan; new ideas are only scheduled when David picks them), `docs/modell.md` (how the simulation works, sources, checked data), `docs/stil/` (style, palette, messages and tapping; `oberflaeche.md`: UI roles, sizes, button kinds, enforced by `check-regions.js`), `docs/regionen/`. Finished stages: `docs/archiv/`. No briefs, mockups or before/after pictures in the repository. Figure and animal converters live in `tools/figuren/`.
 

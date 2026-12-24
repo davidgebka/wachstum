@@ -9,7 +9,7 @@ const landDef = () => REG.erweiterung || null;
 const landT3 = () => !!GEL.terrasse && landDef().seite === 'N'; // über einer Terrasse wird das neue Land die dritte Ebene
 const landStand = () => (GARD.land && GARD.land.n) || 0;
 const landFertig = () => !landDef() || landStand() >= LANDZAHL;
-const landOffen = () => !landFertig() && (gartenJahr() >= 2 || landStand() > 0 || !!(PROFILE && PROFILE.unlocks && PROFILE.unlocks.allFree)); // nach der ersten Saison
+const landOffen = () => !landFertig() && darf('land'); // Gärtner-Stufen: 12d-stufen.js
 const t3Tiefe = (g) => ((g || GARD).land && (g || GARD).land.t3) || 0;
 // so groß darf das Grundstück ohne neue Arbeit sein: der Startgarten oder was man schon hat
 const sanLand = (g, d) => {

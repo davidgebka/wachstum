@@ -37,6 +37,8 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 15. **Weltkarte (E8):** Alle geplanten Regionen stehen darauf, benannt in der Landessprache; anklickbar erst, wenn gebaut.
 16. **Jede neue Funktion** bekommt in jeder spielbaren Region einen eigenen, passenden Wert, bevor sie erscheint.
 
+**Gärtner-Stufen:** Was einen Ort ausmacht (Schutt, Glashaus, seine Technik), ist dort nie gesperrt (`eigen` in `NEUES`, `12d-stufen.js`). Jedes Paket braucht genug Ziele, die ohne höhere Stufe gehen; `tests/stufen.spec.js` prüft das für jede Region.
+
 ### Startgärten (`g0`, gewürfelt nach `start`)
 - Alle Beete sind vom Weg aus erreichbar, und nichts Hohes steht südlich der Beete.
 - Schuppen, Kompost, Bäume und Beete überschneiden sich nicht; der Kompost steht im Halbschatten oder am Rand.

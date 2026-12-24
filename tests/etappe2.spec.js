@@ -68,10 +68,10 @@ test('Drei Stufen: die Stufe gilt im Profil, also auch in einer zweiten Region',
   expect(errors).toEqual([]);
 });
 
-test('Startfragen: vier Stufen, Zuschauen startet im Garten ohne Tutorial', async ({ page }) => {
+test('Startfragen: Gärtnern oder Zuschauen, alles andere kommt später; Zuschauen startet im Garten ohne Tutorial', async ({ page }) => {
   const errors = await open(page, { keepTour: true, before: frisch });
   await page.waitForSelector('.tourPick [data-m=cozy]');
-  await expect(page.locator('.tourPick [data-m]')).toHaveCount(4);
+  await expect(page.locator('.tourPick [data-m]')).toHaveCount(2);
   await page.click('.tourPick [data-m=watch]');
   await expect(page.locator('#tour')).toBeHidden();
   expect(await page.evaluate(() => [window.__api.stufe(), window.__st.tour, window.__api.tut().tut])).toEqual(['watch', 1, null]);
@@ -84,13 +84,12 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   let s = await tut(page);
   expect(s.tut).toEqual({ i: 0, fr: ['saeen'], v: 'fresh' }); expect(s.frei).toEqual(['saeen']);
   await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 8');
-  // gesperrt: gießen, Planen und Zuschauen; ein Tipp darauf tut nichts und erklärt kurz
+  // gesperrt: gießen, Planen und Zuschauen; diese Knöpfe sind noch nicht zu sehen
   await page.locator('.czBed:not(:has(em))').first().click();
-  await expect(page.locator('.czAct[data-t=water].gesperrt').first()).toBeVisible();
-  await page.click('#modeSeg [data-m=plan]', { force: true });
-  await expect(page.locator('#toast')).toContainText('kommt im Tutorial');
+  await expect(page.locator('.czAct[data-t=water].gesperrt').first()).toBeHidden();
+  await expect(page.locator('#modeSeg [data-m=plan]')).toBeHidden();
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy');
-  await page.click('#modeSeg [data-m=watch]', { force: true });
+  await expect(page.locator('#modeSeg [data-m=watch]')).toBeHidden();
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy');
   // 1 säen, wie ein Mensch
   await page.locator('.czCell[aria-label^="frei"]').first().click();

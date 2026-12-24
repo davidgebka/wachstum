@@ -48,7 +48,7 @@ const ENGAWA = {
   mittel: { n: 'mittel', w: 6, d: 2.2, h: 2.25, real: '6 × 2,2 m', area: 15 },
   gross: { n: 'lang', w: 8, d: 2.2, h: 2.25, real: '8 × 2,2 m', area: 20 }
 };
-Object.entries(SHEDSTIL).filter(([, A]) => !A.haus).forEach(([k, A]) => unlockReg('stil:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
+Object.entries(SHEDSTIL).filter(([, A]) => !A.haus).forEach(([k, A]) => unlockReg('stil:' + k, { cat: 'bau', label: A.n, hint: 'Ab Stufe Beetkenner', defaultFree: false, year: 2 }));
 // Firsthöhe je Meter Breite der Satteldächer (60b-schuppen.js) und die Neigung aufgeständerter Module auf dem Flachdach
 const STEIG = { gartenhaus: 0.252, rustico: 0.17, naya: 0.2 }, PVFLACH = 10 * Math.PI / 180;
 const stilOf = (k) => (k && SHEDSTIL[k.stil] && !SHEDSTIL[k.stil].haus && !SHEDSTIL[regF('shedStyle')].haus ? k.stil : regF('shedStyle'));

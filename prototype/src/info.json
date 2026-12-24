@@ -1,13 +1,23 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.71",
+ "version": "0.72",
  "datum": "2026-12-24",
  "neu": [
-  "Neues Aussehen: Knöpfe, Karten und Fenster sind wie aus Papier geschnitten, ohne schwarzen Rand und ohne Schatten.",
-  "Knöpfe und Schublade scheinen leicht durch, dahinter bleibt der Garten zu sehen.",
-  "Am Handy schwebt die Leiste unten frei über dem Garten."
+  "Gärtner-Stufen: Ein neues Spiel beginnt klein. Mit jedem geschafften Ziel wächst deine Stufe, von „Neugierig“ bis „Gartenmeister“, und Neues kommt dazu.",
+  "Deine Stufe zählt Ziele aus allen Gärten. Sie steht unter „Aufgaben“ und beim Namen deines Gartens.",
+  "Im Tutorial siehst du nur noch, was du gerade brauchst.",
+  "Alte Spielstände behalten alles. Im Menü unter „Gärtner-Stufe“ kannst du die Stufen ein- und ausschalten."
  ],
  "frueher": [
+  {
+   "version": "0.71",
+   "datum": "2026-12-24",
+   "neu": [
+    "Neues Aussehen: Knöpfe, Karten und Fenster sind wie aus Papier geschnitten, ohne schwarzen Rand und ohne Schatten.",
+    "Knöpfe und Schublade scheinen leicht durch, dahinter bleibt der Garten zu sehen.",
+    "Am Handy schwebt die Leiste unten frei über dem Garten."
+   ]
+  },
   {
    "version": "0.70",
    "datum": "2026-12-24",

@@ -92,10 +92,10 @@ test('F6 Strom: alte Gärten behalten ihr Verhalten (Japan ohne Module bleibt au
   expect(c.on).toBeUndefined(); expect(c.ups).toEqual({ bench: true, gefaelle: true }); expect([a.fest, b.fest, c.fest]).toEqual([true, true, true]);
 });
 
-for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'], is: ['O'], nyc: ['O'] })) test('F6 Neues Land ' + region + ': erst im zweiten Jahr, vier Abschnitte Arbeit, danach größer und alles an seinem Platz', async () => {
-  const r = await rechner({ region }).evaluate(() => window.__api.tx((o) => {
+for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'], is: ['O'], nyc: ['O'] })) test('F6 Neues Land ' + region + ': erst ab Stufe Selbstversorger, vier Abschnitte Arbeit, danach größer und alles an seinem Platz', async () => {
+  const r = await rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: region, st: {}, stufen: true }) } }).evaluate(() => window.__api.tx((o) => {
     const G = () => o.GARD, k = (x) => JSON.parse(JSON.stringify(x)), A = window.__api, s = window.__st, out = { vorher: o.landOffen(), gesperrt: A.cmd('land') };
-    s.t0 = [s.year - 1, 100]; s.day = 150;
+    s.t0 = [s.year - 2, 100]; s.day = 150;
     // Abstände aller Dinge zum ersten Beet: Nach der Erweiterung sind sie dieselben
     const lage = () => { const b = G().beds[0], q = G().beds.concat(G().trees, [G().heap], o.amHaus() ? [] : [G().shed], (G().deko || []).filter((d) => !(d.y > 0))); return q.map((d) => [Math.round((d.x - b.x) * 100), Math.round((d.z - b.z) * 100)]); };
     const L0 = k(G().lawn), l0 = lage(), h0 = o.BEDS.map((b) => b.y0); out.offen = o.landOffen(); out.tage = [];

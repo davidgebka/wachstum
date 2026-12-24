@@ -9,10 +9,10 @@ const unlockReg = (id, def) => {
 };
 // Kleidung & Deko-Sonderstücke (offen erweiterbar durch Regionen über unlockReg)
 // Stücke mit Heimat: dort von Anfang an frei (REG.frei im Paket), überall sonst ab dem zweiten Jahr
-const heimatReg = (id, cat, label) => { unlockReg(id, { cat, label, defaultFree: false, year: 2, heimat: true }); Object.defineProperty(UNLOCKS[id], 'hint', { get: () => { const R = Object.values(REGIONS).find((r) => r.frei && r.frei.was.includes(id)); return (R ? R.frei.n + ' oder ' : 'ab ') + 'Jahr 2'; } }); };
+const heimatReg = (id, cat, label) => { unlockReg(id, { cat, label, defaultFree: false, year: 2, heimat: true }); Object.defineProperty(UNLOCKS[id], 'hint', { get: () => { const R = Object.values(REGIONS).find((r) => r.frei && r.frei.was.includes(id)); return (R ? R.frei.n + ' oder ab' : 'Ab') + ' Stufe Beetkenner'; } }); };
 [['hat:sugegasa', 'Sugegasa (Reishut)'], ['over:walk', 'Walkjacke'], ['over:leinen', 'Leinenhemd'], ['over:hanten', 'Hanten (Steppjacke)'], ['pattern:passe', 'Lopapeysa (Rundpasse)'], ['hat:stirnband', 'Stirnband']].forEach(([id, n]) => heimatReg(id, 'kleid', n));
 heimatReg('pet:schildkroete', 'tier', 'Landschildkröte');
-unlockReg('deko:dusche', { cat: 'deko', label: 'Außendusche', hint: 'Ab Jahr 2 oder nach „Zehn Kilo“', defaultFree: false, year: 2, goal: 'kg10' });
+unlockReg('deko:dusche', { cat: 'deko', label: 'Außendusche', hint: 'Ab Stufe Beetkenner oder nach „Zehn Kilo“', defaultFree: false, year: 2, goal: 'kg10' });
 unlockReg('deko:metalltisch', { cat: 'deko', label: 'Metalltisch', hint: 'Nach der ersten Ernte', defaultFree: false, goal: 'ernte1' });
 // aus eigener Wolle und Seide (28n4-schafe.js, 28n6-seide.js)
 unlockReg('hat:woll', { cat: 'kleid', label: 'Wollmütze', hint: 'Aus eigener Schafwolle stricken', defaultFree: false, goal: 'nt_muetze' });
@@ -24,13 +24,13 @@ unlockReg('deko:plastikstuhl', { cat: 'deko', label: 'Plastikstuhl', hint: 'Stan
 
 // Das wievielte Gartenjahr läuft: st.year ist eine Jahreszahl (2026 …), der Beginn steht in st.t0
 const gartenJahr = () => st.year - (Array.isArray(st.t0) ? st.t0[0] : Y0) + 1;
-const unlockMet = (rule) => {
+const unlockMet = (rule, echt) => { // echt: nur, was wirklich erreicht ist, ohne „alles frei“
   if (!rule || rule.defaultFree) return true;
   if (PROFILE && PROFILE.unlocks && PROFILE.unlocks.allFree) return true;
   if (PROFILE && PROFILE.unlocks && PROFILE.unlocks.items && PROFILE.unlocks.items[rule.id]) return true;
   const g = typeof st !== 'undefined' && st && st.goals ? st.goals : {};
   if (rule.goal && g[rule.goal]) return true;
-  if (rule.year && typeof st !== 'undefined' && st && gartenJahr() >= rule.year) return true;
+  if (rule.year && typeof st !== 'undefined' && st && !echt && abStufe(rule.year)) return true;
   if (rule.heimat && REG.frei && REG.frei.was.includes(rule.id)) return true;
   return false;
 };
@@ -60,7 +60,7 @@ const unlockGrant = (id, quiet) => {
 const unlockCheckAll = () => {
   let n = 0;
   Object.values(UNLOCKS).forEach((rule) => {
-    if (!rule.defaultFree && !PROFILE.unlocks.items[rule.id] && unlockMet(rule) && !PROFILE.unlocks.allFree) {
+    if (!rule.defaultFree && !PROFILE.unlocks.items[rule.id] && unlockMet(rule, true) && !PROFILE.unlocks.allFree) {
       if (unlockGrant(rule.id, true)) n++;
     }
   });

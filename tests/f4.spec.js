@@ -16,7 +16,7 @@ test('R2-5.1 Gesten nach Region, Wetter und Uhrzeit: Handy nur in Süddeutschlan
 });
 
 test('R2-2.2/2.3 Haustiere: Schildkröte nur in Ligurien, Japan mit eigenen Namen, zwei alte Katzen bleiben beim Laden', async () => {
-  const add = (region) => rechner({ region }).evaluate(() => [window.__api.cmd('petAdd', 'schildkroete'), window.__api.cmd('petAdd', 'katze'), window.__api.tx((o) => o.GARD.pets.map((p) => p.sp + ':' + p.n))]);
+  const add = (region) => rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: region, st: {}, stufen: true }) } }).evaluate(() => [window.__api.cmd('petAdd', 'schildkroete'), window.__api.cmd('petAdd', 'katze'), window.__api.tx((o) => o.GARD.pets.map((p) => p.sp + ':' + p.n))]);
   const [lig, jp] = await Promise.all([add('lig'), add('jp')]);
   expect(lig[0]).toBe(true); expect(lig[2]).toContain('schildkroete:Tartuca');
   expect(jp[0]).toBe(false); expect(jp[2]).toContain('katze:Jiji');
@@ -64,7 +64,7 @@ test('R2-4.6 Lichterkette: Anker je Region, Länge und Durchhang begrenzt, alte 
 });
 
 test('R2-1.1/1.2 Figur: Regionsstück frei, andere erst später; alte Figuren ohne neue Felder laden', async () => {
-  const lies = (region) => rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: region, st: {}, unlocks: { allFree: false, items: {} } }) } }).evaluate(() => window.__api.tx((o) => ({ over: o.chrOverNow(), spaeter: (() => { const y = window.__st.year; window.__st.year = y + 1; const l = o.chrOverNow(); window.__st.year = y; return l; })(), alt: o.sanChr({ name: 'Alt', topArt: 'hemd', top: 3 }), falsch: o.sanChr({ over: 'toga', face: 'x', overC: 99 }) })));
+  const lies = (region) => rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: region, st: {}, stufen: true, unlocks: { allFree: false, items: {} } }) } }).evaluate(() => window.__api.tx((o) => ({ over: o.chrOverNow(), spaeter: (() => { const y = window.__st.year; window.__st.year = y + 1; const l = o.chrOverNow(); window.__st.year = y; return l; })(), alt: o.sanChr({ name: 'Alt', topArt: 'hemd', top: 3 }), falsch: o.sanChr({ over: 'toga', face: 'x', overC: 99 }) })));
   const [sued, jp] = await Promise.all([lies('sued'), lies('jp')]);
   expect(sued.over).toContain('walk'); expect(sued.over).not.toContain('hanten');
   expect(jp.over).toContain('hanten'); expect(jp.over).not.toContain('leinen');
@@ -100,7 +100,7 @@ test('R2-1.1/1.2/4.6 Editor zeigt Gesichter und zweite Schicht, jedes Stück sie
 });
 
 test('F4 Regenspeicher: Inhalt je Art, fremde erst ab Jahr 2, freier Ring verdunstet und bleibt nach dem Laden stehen', async () => {
-  const gesperrt = { 'wachstum-profil': JSON.stringify({ v: 1, reg: 'sued', st: {}, unlocks: { allFree: false, items: {} } }) }, r = rechner({ speicher: gesperrt });
+  const gesperrt = { 'wachstum-profil': JSON.stringify({ v: 1, reg: 'sued', st: {}, stufen: true, unlocks: { allFree: false, items: {} } }) }, r = rechner({ speicher: gesperrt });
   const a = await r.evaluate(() => { const A = window.__api, L = () => A.tx((o) => [o.tankArtK(), o.tankKap()]), l = { start: L(), zu: A.cmd('tankArt', 'fass'), ohnePlatz: A.cmd('tankArt', 'ring') }; l.ibc = [A.cmd('tankArt', 'ibc'), ...L()]; window.__st.year++; l.fass = [A.cmd('tankArt', 'fass'), ...L()]; return l; });
   expect(a.start).toEqual(['tonne', 300]); expect(a.zu).toBe(false); expect(a.ohnePlatz).toBe(false); expect(a.ibc).toEqual([true, 'ibc', 1000]); expect(a.fass).toEqual([true, 'fass', 300]);
   const lig = rechner({ region: 'lig' });
@@ -125,7 +125,7 @@ test('F4 Hütte und Kompost: jede Region eigene Bauart, jede Kombination baubar,
 });
 
 test('F4 Gelbe Bank: 160 × 25 cm, Sitzhöhe 48 cm, zum Sitzen da; Landschildkröte ab Jahr 2 auch anderswo; Kronen verschieden', async () => {
-  const r = await rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: 'jp', st: {}, unlocks: { allFree: false, items: {} } }) } }).evaluate(() => window.__api.tx((o) => {
+  const r = await rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: 'jp', st: {}, stufen: true, unlocks: { allFree: false, items: {} } }) } }).evaluate(() => window.__api.tx((o) => {
     const G = new THREE.Group(), T = o.bauTeile(G); o.MOEBEL.gelbebank(T, '#f4c030'); T.fertig(); const b = new THREE.Box3().setFromObject(G);
     const ok = window.__api.cmd('dekoAdd', 'gelbebank', 0.2, 3.2, 0), d = o.GARD.deko.find((x) => x.k === 'gelbebank'), sitz = !!(d && o.dekoSitz(d)), y1 = window.__api.cmd('petAdd', 'schildkroete'); window.__st.year++; const y2 = window.__api.cmd('petAdd', 'schildkroete');
     return { mass: [b.max.x - b.min.x, b.max.y, b.max.z - b.min.z], ok: ok !== false, sitz, y1, y2, n: o.GARD.pets.map((p) => p.n), kronen: Object.values(o.OBST).map((a) => a.krone), da: Object.values(o.OBST).every((a) => o.KRONE[a.krone]) }; }));

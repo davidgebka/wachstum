@@ -23,8 +23,8 @@
 | **S2a** | Handy neu aufgeteilt, nach Davids Wahl am Klick-Entwurf | ✅ 24.12. (`v0.69`) |
 | **S2b** | Zuschauen, Fenster, Meldungen, Ansichten in Worten, Bestand, Haus-Knopf, Erfolgszeichen | ✅ 24.12. (`v0.70`) |
 | **S2c** | Aussehen: durchscheinend, ohne Rand und Schatten, Papierkanten | ✅ 24.12. (`v0.71`) |
-| **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | als Nächstes |
-| **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; zuerst nur in New York | danach |
+| **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | ✅ 24.12. (`v0.72`) |
+| **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; zuerst nur in New York | als Nächstes, nach Davids Entscheidungen |
 | **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach S4, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
@@ -122,11 +122,11 @@ Grundlage sind 46 Punkte aus dem Spieltest am Handy (`v0.66`/`v0.67`, 24.12.) un
 
 **S2c ✅ (`v0.71`):** Oberfläche wie ausgeschnittenes Papier (25, 47–49), von David am Klick-Entwurf gewählt; Regeln in `docs/stil/oberflaeche.md`.
 
-**S3, Gärtner-Stufen (26–28, dazu Davids Idee vom 24.12.):** Neugierig → Hobbygärtner → Beetkenner → Selbstversorger → Gartenmeister. Erfahrung gibt es für Neues, nicht für Wiederholung; Quelle sind die Ziele und Kapitel. Was noch nicht frei ist, ist nicht zu sehen. Die Stufe gehört der Person und gilt in allen Gärten, die „Ab Jahr 2“-Sperren gehen darin auf. Alte Spielstände beginnen auf einer passenden Stufe, „Alles freischalten“ steht in den Einstellungen. Was einen Ort ausmacht (Schutt, Glashaus), ist nie gesperrt.
+**S3 ✅ (`v0.72`), Gärtner-Stufen (26–28, dazu Davids Idee vom 24.12.):** Neugierig → Hobbygärtner → Beetkenner → Selbstversorger → Gartenmeister, ab 4, 9, 15 und 22 Zielen aus allen Gärten; jedes neue Gartenjahr hebt mindestens eine Stufe. Die Tabelle steht in `12d-stufen.js`. Alte Spielstände behalten alles, das Menü schaltet um. Planen kommt mit „Beetkenner“, also spätestens im zweiten Jahr, oder auf Wunsch sofort.
 
 **S4, Zweck der Ernte (29, 43–46):** verschenken und kochen, Nachkochbares zu den Rezepten, je Garten ein Ziel mit eigenem Maß und eigener Grenze.
 
-**Vor S2 und S4 zu entscheiden:** Kein Geld, auch nicht auf Island (Vorschlag: Strom als Maß)? Mangel ohne Verlust? Andere Gärten stehen still, solange man weg ist (16)? Planen erst nach dem ersten Gartenjahr oder auf Wunsch?
+**Vor S2 und S4 zu entscheiden:** Kein Geld, auch nicht auf Island (Vorschlag: Strom als Maß)? Mangel ohne Verlust? Andere Gärten stehen still, solange man weg ist (16)?
 
 **Einzeln, später:** mehrere Teiche (8), Klettern auf der Leiter (11), Rauchen (23), Hund beim Planen (33), Hund wie auf Davids Foto (N8), Erntebehälter je Region (N10).
 

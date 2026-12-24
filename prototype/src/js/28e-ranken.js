@@ -10,7 +10,7 @@ const RANKART = kat('RANKART', {
   spirale: { n: 'Spiralstäbe', t: 'Gedrehte Metallstäbe. Die Tomate wächst in die Windungen, ganz ohne Anbinden.', wirk: { T: 1 } }
 });
 const RANKPLUS = kat('RANKPLUS', { T: 0.1, U: 0.2, H: 0.2, W: 0.3 }); // Mehrertrag am Gerüst; Klettersorten (VAR mit rk) tragen umgekehrt ohne Gerüst weniger
-Object.entries(RANKART).forEach(([k, A]) => unlockReg('rank:' + k, { cat: 'bau', label: A.n, hint: 'Ab Jahr 2', defaultFree: false, year: 2 }));
+Object.entries(RANKART).forEach(([k, A]) => unlockReg('rank:' + k, { cat: 'bau', label: A.n, hint: 'Ab Stufe Beetkenner', defaultFree: false, year: 2 }));
 const rankFrei = (k) => regF('rankhilfen').includes(k) || isFrei('rank:' + k);
 const sanRank = (r) => (r && RANKART[r.k] ? { k: r.k, y: Math.round(Math.max(2000, Math.min(2200, +r.y || 2026))), d: Math.round(Math.max(1, Math.min(366, +r.d || 1))) } : null);
 // Klettert diese Pflanzung überhaupt? Busch-Sorten (Buschbohne, Zucchini) nicht, ihre Klettersorten schon.
