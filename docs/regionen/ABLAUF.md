@@ -20,7 +20,7 @@ Fertig ist eine Region erst, wenn sie neben Ligurien und Japan nicht abfällt:
 
 | Phase | Ergebnis | Weiter, wenn |
 |---|---|---|
-| 0 Lesen | Überblick | Regelwerk, Stil-Dokumente, Dossier und die beiden Pakete `lig` und `jp` ganz gelesen |
+| 0 Lesen | Überblick | Regelwerk, Stil-Dokumente, Dossier der Region, [Kultur-Dossier](../referenz/gartenkultur.txt) mit seinen [Hinweisen](../referenz/README.md) und die beiden Pakete `lig` und `jp` ganz gelesen |
 | 1 Nachforschen | Lücken im Dossier geschlossen oder als „geschätzt“ markiert | kein Pflichtfeld ohne Quelle, begründete Schätzung oder Frage |
 | 2 Steckbrief und Fragen | eine Seite Entwurf, eine Fragerunde an David | Antworten da, Entscheidungen eingetragen |
 | 2b Erstes Bild | Gelände, Haus und Beete grob im Spiel, ein Bild an David | Bild bestätigt oder einmal nachgebessert |
@@ -37,11 +37,12 @@ Nach jeder Phase ein Commit auf dem Arbeitszweig und eine Zeile „Stand“ im S
 - **Klima** vom Wetterdienst des Landes, Mittel 1991–2020, auch wenn der Garten früher spielt (E11). Verdunstung und Feuchte aus Open-Meteo (ERA5), Solarwerte aus PVGIS. Beide haben Grenzen: Abrufe früh machen und Ergebnisse gleich eintragen. Mindestens drei Standorte.
 - **Kulturen:** Saat, Pflanzung, Ernte, Abstand, Ertrag und Temperaturgrenzen aus Beratungsstellen des Landes. Zahlen aus einem einzelnen Jahr sind keine Grundlage.
 - **Vögel, Tiere, Unkraut, Schädlinge:** Arten, die in Gärten dieser Gegend wirklich häufig sind.
+- **Gartenkultur:** Das Kultur-Dossier (`docs/referenz/gartenkultur.txt`) gilt für Gärten allgemein: Geschichte, Rituale und Feste, Symbole, Rollen, Kunst. Daraus und aus Quellen des Ortes beantworten: Wozu ist der Garten hier da, und für wen? Wer arbeitet darin, mit welchen Rollen? Welche Feste, Bräuche und Pflanzen mit Bedeutung gehören ins Gartenjahr? Was gilt als schöner Garten? Zwei bis vier Antworten müssen im Steckbrief stehen und im Spiel zu sehen oder zu tun sein. Es ist eine Rohfassung: „nicht belegt“ erst nachschlagen, Zitate nie ungeprüft übernehmen. Heikles (Religion, Kolonialgeschichte, Heiliges) kommt in die Fragerunde.
 - **Zeit (E10, E33):** Für jedes Ding fragen, ob es das damals dort gab: Pflanzen (vor 1492 keine Tomaten in der Alten Welt), Tiere, Geräte, Baustoffe, Kleidung, Möbel, Rezepte, Musik, Strom. Auch für alles, was der Kern von sich aus anbietet (Folientunnel, Solar, Badesachen, Sonnenbrille). Gefragt ist immer das Jahr **in dieser Weltgegend**, nicht das der Erfindung oder Entdeckung. Das Dossier bekommt eine Liste „gab es dort noch nicht“ mit Quellen. Ausnahmen nur als Spaß-Zugabe nach Regel 5 im [Regelwerk](REGELWERK.md).
 - Jede Quelle kommt ins Dossier, Schätzungen heißen „geschätzt“ und stehen später in `docs/modell.md`.
 
 ## Phase 2: Steckbrief und Fragerunde
-Der **Steckbrief** steht als erster Abschnitt im Dossier. Er enthält: Idee in zwei Sätzen · Ort, Zeit, Standorte · Grundriss des Startgartens mit Maßen · was es hier **nicht** gibt und was an seine Stelle tritt · die eigene Mechanik mit Regeln und Folgen · zu jedem Bauteil ein Satz, was man damit tut (fehlt er, fällt das Teil weg) · was von den üblichen Aufgaben und Texten hier **nicht** gilt · Pflanzen, Bäume, Tiere (neu/vorhanden) · Pause, Klang, Farben · Entscheidungen · Stand.
+Der **Steckbrief** steht als erster Abschnitt im Dossier. Er enthält: Idee in zwei Sätzen · Ort, Zeit, Standorte · Grundriss des Startgartens mit Maßen · was es hier **nicht** gibt und was an seine Stelle tritt · die eigene Mechanik mit Regeln und Folgen · zu jedem Bauteil ein Satz, was man damit tut (fehlt er, fällt das Teil weg) · was von den üblichen Aufgaben und Texten hier **nicht** gilt · Pflanzen, Bäume, Tiere (neu/vorhanden) · Gartenkultur (zwei bis vier Punkte aus Phase 1, je mit dem Ort im Spiel) · Pause, Klang, Farben · Entscheidungen · Stand.
 
 **Eine Fragerunde, ganz am Anfang, so viele Fragen wie nützlich.** David beantwortet lieber zwanzig gute Fragen vorher als eine mitten im Bau. Damit später keine offen bleibt, den Entwurf vorher einmal ganz durchdenken: jedes Feld des Schemas, jeden Katalog und jeden Punkt der Selbstabnahme.
 
