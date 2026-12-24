@@ -305,7 +305,7 @@ const hausBauernhaus = (h) => {
 };
 // ---- Terrasse, Mauern und Glasdach (REG.gelaende) ----
 // Mauern je Seite. hang: hohe Trockenmauer, die einen Hang zurückhält; klippe: der Garten endet an einer Kante, Mauer nach unten mit niedriger Brüstung
-const MAUERART = kat('MAUERART', { hang: { n: 'Hangmauer', aussen: -1 }, klippe: { n: 'Mauer am Abhang', aussen: 1 }, brand: { n: 'Brandmauer aus Backstein', aussen: 0 } });
+const MAUERART = kat('MAUERART', { hang: { n: 'Hangmauer', aussen: -1 }, klippe: { n: 'Mauer am Abhang', aussen: 1 }, brand: { n: 'Brandwand des Nachbarhauses, ohne Fenster', aussen: 0 }, rueck: { n: 'Rückseite des Nachbarhauses, mit Fenstern und Feuerleiter', aussen: 0 } });
 const gelG = new THREE.Group(); scene.add(gelG);
 const buildGelaende = () => {
   const h = GEL.terrasse, W = GEL.mauer || {}; if (GEL.innen) raumBau(); if (!h && !Object.keys(W).length) return;
@@ -434,7 +434,7 @@ const buildGelaende = () => {
   if (W.S === 'klippe') klippe(gelG, lw, z1 + 0.04);
   // Alle anderen Seiten: dieselben Mauern in einer gedrehten Gruppe, Hang nach außen, Schürze nach außen
   Object.keys(W).forEach((s) => {
-    const A = MAUERART[W[s]]; if (A && !A.aussen) { brandmauer(s); return; } if (!A || (s === 'N' && W[s] === 'hang') || (s === 'S' && W[s] === 'klippe')) return; const quer = s === 'W' || s === 'O', l = quer ? ld : lw, G = new THREE.Group();
+    const A = MAUERART[W[s]]; if (A && !A.aussen) { brandmauer(s, W[s]); return; } if (!A || (s === 'N' && W[s] === 'hang') || (s === 'S' && W[s] === 'klippe')) return; const quer = s === 'W' || s === 'O', l = quer ? ld : lw, G = new THREE.Group();
     G.position.set(0, 0, -0.2); G.rotation.y = { S: 0, O: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 }[s] + (A.aussen < 0 ? Math.PI : 0); gelG.add(G);
     const r = (quer ? lw : ld) / 2; if (A.aussen < 0) hang(G, l, 0, -r - 0.18); else klippe(G, l, r + 0.04);
   });

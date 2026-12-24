@@ -330,6 +330,7 @@ const catPlanDay = (d, t, fast) => {
   buildGrid(); const pk = catDays().pick[dI(d)], cand = [];
   for (let q = 0; q < 24; q++) { const i = Math.floor(((pk * 7919 + q * 0.6180339) % 1) * GRID.free.length); if (GRID.free[i]) { const [x, z] = gPos(i); if (seenFromCam(x, z)) cand.push([x, z]); } }
   CAT.rest = cand.length ? cand[0] : gPos(nearestFree(LAWN.x, LAWN.z + LAWN.d * 0.3));
+  const S = !fast && catHoch(d) && catStiege(); CAT.hoch = !!S; if (S) { const q = nearestFree(S[0][0], S[0][2] + 0.1); if (q >= 0) CAT.rest = gPos(q); }
   if (fast) { if (CAT.dig) CAT.dug = d; CAT.dig = null; [CAT.x, CAT.z] = CAT.rest; CAT.y = 0; CAT.path = []; CAT.st = 'sleep'; CAT.t0 = t; return; }
   if (CAT.dig) { catGo(c.x, c.z); CAT.st = 'toDig'; } else { catGo(CAT.rest[0], CAT.rest[1]); CAT.st = 'toRest'; }
 };
@@ -339,8 +340,19 @@ const catStep = (dt, speed) => {
   if (dist <= step) { CAT.x = tx; CAT.z = tz; CAT.path.shift(); } else { CAT.x += dx / dist * step; CAT.z += dz / dist * step; }
   return true;
 };
+// Auf der Feuerleiter: hinauf bis vor das Fenster, dort sitzen und schlafen; am nächsten Tag, bei Schnee oder wenn sie gerufen wird, wieder herunter
+const animCatHoch = (t, dt, d) => {
+  const S = catStiege(); if (!S) return false; let pose = 'sit0';
+  if (CAT.st === 'oben') { if (CAT.day !== d || !catHere(d) || CAT.runter) { CAT.st = 'leiter'; CAT.ab = true; CAT.runter = false; CAT.stufe = S.length - 2; } else pose = t - CAT.t0 > 9000 ? 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2) : (t % 4200) < 160 ? 'blink0' : 'sit0'; }
+  if (CAT.st === 'leiter') {
+    const [x, y, z] = S[CAT.stufe], dx = x - CAT.x, dy = y - CAT.y, dz = z - CAT.z, L = Math.hypot(dx, dy, dz), s = 0.55 * dt; CAT.walk += s; pose = 'walk' + (Math.floor(CAT.walk / 0.06) % 4); if (Math.hypot(dx, dz) > 0.02) faceTo(CAT.m, dx, dz);
+    if (L > s) { CAT.x += dx / L * s; CAT.y += dy / L * s; CAT.z += dz / L * s; } else { CAT.x = x; CAT.y = y; CAT.z = z; CAT.stufe += CAT.ab ? -1 : 1; if (CAT.stufe >= S.length) { CAT.st = 'oben'; CAT.t0 = t; } else if (CAT.stufe < 0) { CAT.hoch = false; CAT.y = 0; CAT.st = 'sit'; CAT.t0 = t; return true; } }
+  }
+  showFlat(CAT.m, CAT.x, CAT.y + 0.004, CAT.z, catTex(CAT.who || 'willy', pose)); return true;
+};
 const animCat = (t, dt) => {
   const d = Math.floor(st.day), fast = st.speed >= 0.9 || !!czSkip;
+  if (CAT.st === 'leiter' || CAT.st === 'oben') { if (!fast && !st.roots && animCatHoch(t, dt, d)) return; CAT.st = CAT.st === 'oben' || CAT.st === 'leiter' ? 'off' : CAT.st; CAT.y = 0; }
   if (!catHere(d)) {
     if (CAT.st === 'off') { CAT.m.visible = false; return; }
     if (fast || CAT.st === 'gone') { CAT.st = 'off'; CAT.m.visible = false; return; }
@@ -361,7 +373,7 @@ const animCat = (t, dt) => {
     if (!moving) {
       if (CAT.st === 'out') { CAT.st = 'gone'; CAT.m.visible = false; return; }
       if (CAT.st === 'toDig' && CAT.dig) { const c = CAT.dig, b = c.b; CAT.hop = { t0: t, x0: CAT.x, z0: CAT.z, y0: terraceY(CAT.x, CAT.z), x1: c.x, z1: c.z, y1: b.h, next: () => { CAT.st = 'dig'; CAT.t0 = t; } }; }
-      else { CAT.st = 'sit'; CAT.t0 = t; }
+      else { CAT.st = CAT.hoch ? 'leiter' : 'sit'; CAT.t0 = t; CAT.stufe = 0; CAT.ab = false; }
     }
   } else if (CAT.st === 'dig') {
     pose = 'dig' + (Math.floor((t - CAT.t0) / 230) % 2);
@@ -380,12 +392,14 @@ const animCat = (t, dt) => {
   showFlat(CAT.m, CAT.x, (CAT.hop || CAT.st === 'dig' ? CAT.y : terraceY(CAT.x, CAT.z)) + 0.004, CAT.z, catTex(CAT.who || 'willy', pose));
 };
 // für heute weg: läuft (schnell, wenn verscheucht) zum Gartenrand
-const catAway = (flee) => { CAT.away = st.year * 400 + Math.floor(st.day); CAT.flee = !!flee; if (CAT.hop || CAT.st === 'off' || CAT.st === 'gone') return; CAT.dig = null; const [ex, ez] = catEntry(); catGo(ex, ez); CAT.st = 'out'; };
+const catAway = (flee) => { CAT.away = st.year * 400 + Math.floor(st.day); CAT.flee = !!flee; if (CAT.hop || CAT.st === 'off' || CAT.st === 'gone') return; if (CAT.st === 'oben' || CAT.st === 'leiter') { CAT.runter = true; return; } CAT.dig = null; const [ex, ez] = catEntry(); catGo(ex, ez); CAT.st = 'out'; };
 // rufen: kommt zur Figur und setzt sich daneben
-const catCome = () => { const tx = FIG.x + 0.35, tz = FIG.z + 0.1; CAT.rest = [tx, tz]; CAT.dig = null; if (catGo(tx, tz)) CAT.st = 'toRest'; };
+const catCome = () => { if (CAT.st === 'oben' || CAT.st === 'leiter') { CAT.runter = true; return; } CAT.hoch = false; const tx = FIG.x + 0.35, tz = FIG.z + 0.1; CAT.rest = [tx, tz]; CAT.dig = null; if (catGo(tx, tz)) CAT.st = 'toRest'; };
 // streicheln: in Cozy läuft die Figur hin und kniet sich dazu
 const petCat = () => {
   if (CAT.st === 'dig' || CAT.hop) return 'Die Katze ist gerade beschäftigt. Gleich!';
+  if (CAT.st === 'leiter') return 'Die Katze klettert gerade. Gleich!';
+  if (CAT.st === 'oben') { CAT.runter = true; return 'Die Katze kommt herunter.'; }
   CAT.path = []; goal('katze');
   if (isCozy() && chr.visible) {
     const dx = FIG.x - CAT.x, dz = FIG.z - CAT.z, L = Math.hypot(dx, dz) || 1;

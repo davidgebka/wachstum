@@ -25,8 +25,8 @@ REGDEF.nyc = (S) => ({
   g0: () => ({
     name: 'The Lot', loc: 'lowereast', lawn: { w: 12, d: 10 },
     trees: [Object.assign(tree0(), { x: -0.1, z: -3.9 })],
-    shed: { x: -5.1, z: -4.6, kit: { size: 'klein', wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.meer, door: TOPF.ocker, frame: TOPF.schnee }, solar: 0 } },
-    heap: { x: -5.3, z: -2.9 }, tankAt: { x: -3.7, z: -4.6 },
+    shed: { x: -2.2, z: -4.6, kit: { size: 'klein', wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.meer, door: TOPF.ocker, frame: TOPF.schnee }, solar: 0 } },
+    heap: { x: -5.3, z: -2.9 }, tankAt: { x: -3.8, z: -4.6 },
     paths: [[-2.9, 1.1, 0.8, 7.2], [-0.4, -2.2, 5.8, 0.7]],
     beds: [
       { id: 'I', name: 'Tomatoes & basil', x: -4.5, z: 0, type: 'hoch', h: 0.36, wc: 58, n0: 9, minr: 0.08, rows: ['T.b.T', '..b..', 'b.T.b', '..b..', 'T.b.T', '..b..'] },
@@ -40,7 +40,7 @@ REGDEF.nyc = (S) => ({
   tanks: ['oelfass'], komposte: ['latten'],
   start: { w: [12, 13], d: [9.5, 10.5], beete: [2, 2], baeume: [1, 1], abstand: 0.6, weg: 0.7, suedfrei: true },
   view: { az: 135 }, edge: { S: 'maschendraht' },
-  gelaende: { mauer: { N: 'brand', W: 'brand' }, strasse: { gehweg: 2.3, fahrbahn: 1.7, hydrant: 9.4, tor: 3.1 } },
+  gelaende: { mauer: { N: 'rueck', W: 'brand' }, strasse: { gehweg: 2.3, fahrbahn: 1.7, hydrant: 9.4, tor: 3.1 } },
   farben: {
     liste: ['papier', 'tinte', 'schiefer', 'terrakotta', 'holz', 'lehm', 'ocker', 'zinnober', 'meer', 'waldgruen', 'maigruen', 'schieferblau'],
     horizont: 'meer',

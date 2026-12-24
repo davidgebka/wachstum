@@ -15,6 +15,21 @@ const strBau = () => {
   const lx = -L.w / 2 + 0.9; T.rund(0.045, 0.07, 3.4, 8, TOPF.waldgruen, lx, 1.7, hz); T.stab([lx, 3.35, hz], [lx, 3.62, hz - 0.7], 0.03, TOPF.waldgruen, 6); T.kasten(0.16, 0.08, 0.34, TOPF.waldgruen, lx, 3.6, hz - 0.8);
   T.fertig();
 };
+// ---- Parkende Autos: alle paar Tage steht ein anderes da, manchmal keins ----
+const AUTOS = [['limo', 'schieferblau', 'papier'], ['limo', 'waldgruen', 'waldgruen'], ['bus', 'schieferblau', 'papier'], null, ['limo', 'terrakotta', 'terrakotta'], ['limo', 'ocker', 'ocker'], ['bus', 'zinnober', 'papier'], ['limo', 'meer', 'papier']];
+const autoG = new THREE.Group(); scene.add(autoG); let autoK = '';
+// Seitenansicht ausgeschnitten und in die Breite gezogen; x längs, Mitte am Boden im Ursprung
+const autoBild = (T, art, c, dach) => {
+  const quer = (P, b) => { const s = new THREE.Shape(); P.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); return new THREE.ExtrudeGeometry(s, { depth: b, bevelEnabled: false }).translate(0, 0, -b / 2); }, C = TOPF[c], D = TOPF[dach], B = 1.34, bus = art === 'bus', l = bus ? 1.65 : 1.95;
+  if (bus) { T.geo(quer([[-l, 0.2], [l, 0.2], [l + 0.03, 0.72], [-l, 0.72]], B), C, 0, 0, 0); T.geo(quer([[-l, 0.72], [l + 0.03, 0.72], [l - 0.16, 1.36], [l - 0.3, 1.42], [-l + 0.08, 1.42], [-l, 1.36]], B), D, 0, 0, 0); [-1, 1].forEach((s) => [-1.24, -0.62, 0, 0.62, 1.18].forEach((x, i) => T.kasten(i > 3 ? 0.4 : 0.5, 0.36, 0.012, TOPF.kohle, x, 1.03, s * B / 2))); T.kasten(0.02, 0.4, B * 0.84, TOPF.kohle, l - 0.05, 1.04, 0, 0, 0, 0.28); }
+  else { T.geo(quer([[-l, 0.26], [l, 0.24], [l + 0.02, 0.56], [0.9, 0.66], [-1.05, 0.68], [-l, 0.6]], B), C, 0, 0, 0); T.geo(quer([[-1.12, 0.66], [0.78, 0.65], [0.36, 1.04], [-0.72, 1.06]], B * 0.88), TOPF.kohle, 0, 0, 0); T.kasten(1.14, 0.05, B * 0.9, D, -0.18, 1.06, 0); [-1, 1].forEach((s) => [[-0.18, 0.05], [0.38, 0.05], [-0.74, 0.06]].forEach(([x, w]) => T.kasten(w, 0.4, 0.02, D, x, 0.86, s * B * 0.44))); }
+  [-1, 1].forEach((s) => { [-0.62, 0.62].forEach((f) => { T.rund(0.25, 0.25, 0.16, 16, TOPF.tinte, f * l, 0.25, s * (B / 2 - 0.06), Math.PI / 2); T.rund(0.13, 0.13, 0.17, 12, TOPF.schnee, f * l, 0.25, s * (B / 2 - 0.05), Math.PI / 2); }); T.kasten(l * 1.9, 0.03, 0.014, TOPF.schnee, 0, 0.47, s * B / 2); [[l + 0.02, TOPF.papier], [-l, TOPF.zinnober]].forEach(([x, q]) => T.kasten(0.03, 0.11, 0.2, q, x, 0.46, s * B * 0.36)); });
+  [-1, 1].forEach((s) => T.kasten(0.1, 0.09, B + 0.06, TOPF.schiefer + '|1.2', s * (l + 0.05), 0.28, 0));
+};
+const autoTick = () => {
+  const L = GARD.lawn, i = Math.floor((st.year * 365 + Math.floor(st.day)) / 3), A = st.roots ? null : AUTOS[(i * 5) % AUTOS.length], key = [L.w, L.d, A].join(); if (key === autoK) return; autoK = key; teileWeg(autoG); while (autoG.children.length) autoG.children.pop(); if (!A) return;
+  const T = bauTeile(autoG); autoBild(T, ...A); T.fertig(); autoG.position.set(-L.w / 2 + 3.6, -0.14, strZ() + STR.gehweg + 0.16 + 0.8);
+};
 
 // ---- Passanten ----
 const PASSANT = { max: 3, L: [], next: 0 };
@@ -22,21 +37,22 @@ const passantTex = (p, pose, f, ang) => { const k = pose + f + ang; if (p.tex[k]
 const passantWeg = (p) => { p.da = false; p.m.visible = false; Object.values(p.tex).forEach((t) => t.dispose()); p.tex = {}; };
 // Leute aus der Stadt, keine Gärtner: Schuhe statt Gummistiefel, selten ein Hut, bei Regen und Kälte wie die eigene Figur angezogen
 const passantChr = (r) => {
-  const c = sanChr(chrRandom('')), w = wearOf(st.day); Object.assign(c, { wetter: true, bootArt: 'stiefel', hat: r() < 0.2 ? 'basecap' : 'keiner', extra: 'keins' }); if (c.pants === 'latz') c.pants = 'hose';
-  return dressFor(c, w.w, w.wet);
+  const c = sanChr(chrRandom('')); if (wxNow && wxNow.tmax > 17) c.over = 'keins'; Object.assign(c, { wetter: true, bootArt: 'stiefel', hat: r() < 0.2 ? 'basecap' : 'keiner', extra: 'keins' }); if (c.pants === 'latz') c.pants = 'hose';
+  return c;
 };
 const passantNeu = (t) => {
   let p = PASSANT.L.find((q) => !q.da); if (!p) { if (PASSANT.L.length >= PASSANT.max) return null; p = { m: mkFlat(1, 1), tex: {} }; PASSANT.L.push(p); }
-  const r = Math.random, kind = r() < 0.22, s = r() < 0.5 ? 1 : -1, W = GARD.lawn.w / 2 + 0.4; p.ch = passantChr(r);
+  const r = Math.random, kind = r() < 0.22, s = r() < 0.5 ? 1 : -1, W = GARD.lawn.w / 2 + 0.4; p.bas = passantChr(r); p.tag = -1;
   Object.assign(p, { da: true, s, x: -s * W, z: strZ() + 0.45 + r() * (STR.gehweg - 1.15), v: (0.7 + 0.5 * r()) * (kind ? 1.15 : 1), h: kind ? 0.68 + 0.1 * r() : 0.94 + 0.12 * r(), walk: 0, st: 'geh', halt: r() < 0.35 ? (r() - 0.5) * W * 1.3 : null, t0: t }); return p;
 };
 const animStrasse = (t, dt) => {
-  schuttTick(); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick();
+  schuttTick(); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick(); autoTick(); nhTick(t, dt);
   const an = !st.roots && !eveL, voll = wxNow && wxNow.rain > 0.6 ? 1 : PASSANT.max;
   if (an && t > PASSANT.next) { if (PASSANT.L.filter((p) => p.da).length < voll) passantNeu(t); PASSANT.next = t + 2500 + Math.random() * 6500; }
   const cd = camDir(st.az, st.el), rx = -cd.z; // Bildrichtung rechts in Weltkoordinaten (x-Anteil)
   PASSANT.L.forEach((p) => {
     if (!p.da) return; if (st.roots) { passantWeg(p); return; }
+    const tag = st.year * 400 + Math.floor(st.day); if (p.tag !== tag) { p.tag = tag; const w = wearOf(st.day); p.ch = dressFor(p.bas, w.w, w.wet); Object.values(p.tex).forEach((x) => x.dispose()); p.tex = {}; } // zieht sich um, wenn der Tag wechselt
     let pose = 'walk', f = Math.floor(p.walk / 0.17) % 4, ang = 's', flip = p.s * rx > 0 ? 1 : -1;
     if (p.st === 'geh') { p.x += p.s * p.v * dt; p.walk += p.v * dt; if (p.halt != null && (p.x - p.halt) * p.s > 0) { p.st = 'schau'; p.t0 = t; p.halt = null; } if (Math.abs(p.x) > GARD.lawn.w / 2 + 0.5) { passantWeg(p); return; } }
     else { pose = 'idle'; f = Math.floor(t / 520) % 2; ang = 'q'; if (t - p.t0 > 5200) p.st = 'geh'; }

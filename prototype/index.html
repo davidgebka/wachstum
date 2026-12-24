@@ -6303,8 +6303,8 @@ REGDEF.nyc = (S) => ({
   g0: () => ({
     name: 'The Lot', loc: 'lowereast', lawn: { w: 12, d: 10 },
     trees: [Object.assign(tree0(), { x: -0.1, z: -3.9 })],
-    shed: { x: -5.1, z: -4.6, kit: { size: 'klein', wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.meer, door: TOPF.ocker, frame: TOPF.schnee }, solar: 0 } },
-    heap: { x: -5.3, z: -2.9 }, tankAt: { x: -3.7, z: -4.6 },
+    shed: { x: -2.2, z: -4.6, kit: { size: 'klein', wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.meer, door: TOPF.ocker, frame: TOPF.schnee }, solar: 0 } },
+    heap: { x: -5.3, z: -2.9 }, tankAt: { x: -3.8, z: -4.6 },
     paths: [[-2.9, 1.1, 0.8, 7.2], [-0.4, -2.2, 5.8, 0.7]],
     beds: [
       { id: 'I', name: 'Tomatoes & basil', x: -4.5, z: 0, type: 'hoch', h: 0.36, wc: 58, n0: 9, minr: 0.08, rows: ['T.b.T', '..b..', 'b.T.b', '..b..', 'T.b.T', '..b..'] },
@@ -6318,7 +6318,7 @@ REGDEF.nyc = (S) => ({
   tanks: ['oelfass'], komposte: ['latten'],
   start: { w: [12, 13], d: [9.5, 10.5], beete: [2, 2], baeume: [1, 1], abstand: 0.6, weg: 0.7, suedfrei: true },
   view: { az: 135 }, edge: { S: 'maschendraht' },
-  gelaende: { mauer: { N: 'brand', W: 'brand' }, strasse: { gehweg: 2.3, fahrbahn: 1.7, hydrant: 9.4, tor: 3.1 } },
+  gelaende: { mauer: { N: 'rueck', W: 'brand' }, strasse: { gehweg: 2.3, fahrbahn: 1.7, hydrant: 9.4, tor: 3.1 } },
   farben: {
     liste: ['papier', 'tinte', 'schiefer', 'terrakotta', 'holz', 'lehm', 'ocker', 'zinnober', 'meer', 'waldgruen', 'maigruen', 'schieferblau'],
     horizont: 'meer',
@@ -8545,11 +8545,15 @@ const STR = GEL.strasse || null; // { gehweg, fahrbahn: Breiten in m, hydrant, t
 const strZ = () => -0.2 + GARD.lawn.d / 2 + EDGEOFFS; // Innenkante des Bürgersteigs
 const EDGEOFFS = 0.55; // so breit ist der Streifen unter dem Zaun
 const strX = (k) => STR[k] - GARD.lawn.w / 2;
+// Oberkanten der Nachbarhäuser, die bei der Blickrichtung a (Grad) hinter dem Garten stehen: Sie gehören ins Startbild
+const hausKanten = (a) => { const M = GEL.mauer || {}, x = GARD.lawn.w / 2, n = -0.2 - GARD.lawn.d / 2, s = -n - 0.4, cx = Math.sin(a), cz = -Math.cos(a), h = BRANDH; return [].concat(M.N === 'rueck' && cz > 0 ? [[-x + 1.5, 4.7, n], [x, 4.7, n]] : [], M.W === 'brand' && cx > 0 ? [[-x, h, s]] : [], M.O === 'brand' && cx < 0 ? [[x, h, s]] : []); };
 // Schatten der Brandmauern im Lichtmodell, wie das Haus eine Wand am Rand
 const BRANDH = 3.6;
+const HAUSW = ['brand', 'rueck'], GASSE = 1.5; // Gasse zwischen einer Brandwand und der Rückseite des nächsten Hauses
+const gasse = (s) => { const M = GEL.mauer || {}; return M.N === 'rueck' && M[s] === 'brand' ? GASSE : 0; };
 const brandWand = () => {
   const r2 = (v) => Math.round(v * 100) / 100, x = GARD.lawn.w / 2, z0 = -0.2 - GARD.lawn.d / 2, z1 = -0.2 + GARD.lawn.d / 2;
-  return Object.entries(GEL.mauer || {}).filter(([, k]) => k === 'brand').map(([s]) => (s === 'N' ? [r2(-x), r2(z0), r2(x), r2(z0), BRANDH] : s === 'W' ? [r2(-x), r2(z0), r2(-x), r2(z1), BRANDH] : [r2(x), r2(z0), r2(x), r2(z1), BRANDH]));
+  return Object.entries(GEL.mauer || {}).filter(([, k]) => HAUSW.includes(k)).map(([s]) => (s === 'N' ? [r2(-x + gasse('W')), r2(z0), r2(x - gasse('O')), r2(z0), BRANDH] : s === 'W' ? [r2(-x), r2(z0), r2(-x), r2(z1), BRANDH] : [r2(x), r2(z0), r2(x), r2(z1), BRANDH]));
 };
 // ---------- Beheiztes Glashaus (REG.treibhaus): Wärme und Licht einteilen ----------
 // Nur in Regionen, deren Garten unter Glas liegt (gelaende.innen) und die REG.treibhaus angeben:
@@ -12486,32 +12490,55 @@ const waldZeigen = (d) => waldListe().flatMap((t) => {
 });
 // Modell für das Auswahlfenster
 const waldModell = (k) => { const m = () => new THREE.MeshPhongMaterial({ flatShading: true, shininess: 0, specular: SZC.ohneGlanz }), T = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.rinde), crownM: m(), lightM: m(), blosM: lam(OBSTK.rinde) }; waldBau(T, { id: 'W5', k }, 6); waldLook(T, k, 200); T.g.scale.setScalar(0.2); return T.g; };
-// ---------- Bild der Brandmauern (MAUERART brand, Schatten: 29s-strasse.js) ----------
-// Sie stehen außen am Rand. Liegt eine zwischen Kamera und Garten, bleibt nur ihr Sockel stehen, damit der Blick frei ist.
+// ---------- Bild der Nachbarhäuser um eine Baulücke (MAUERART brand und rueck, Schatten: 29s-strasse.js) ----------
+// brand: Wand, an der früher ein Haus lehnte. Sie hat keine Fenster, dafür die Spuren der alten Zimmer. rueck: Rückseite eines bewohnten Hauses mit
+// Fenstern und Feuerleiter. Zwischen zwei Häusern bleibt eine Gasse frei. Liegt eins zwischen Kamera und Garten, bleibt nur sein Sockel stehen.
 const BRANDS = {}; // Seite -> Gruppe
-const ziegelBild = (() => { let T = null; return () => {
-  if (T) return T; const c = document.createElement('canvas'), W = 512, H = 512, g0 = [c.width = W, c.height = H], g = c.getContext('2d'), r = zufall(91), F = [TOPF.terrakotta, TOPF.holz, TOPF.terrakotta, TOPF.bronze];
-  g.fillStyle = TOPF.holz; g.fillRect(0, 0, g0[0], g0[1]); g.globalAlpha = 0.5; g.fillStyle = TOPF.terrakotta; g.fillRect(0, 0, W, H);
-  const rh = H / 24, bw = W / 10; for (let y = 0; y < 24; y++) for (let x = -1; x < 11; x++) { const n = r(); g.globalAlpha = 0.16 + 0.22 * n; g.fillStyle = F[Math.floor(r() * 4)]; g.fillRect(x * bw + (y % 2 ? bw / 2 : 0) + 1.5, y * rh + 1.5, bw - 3, rh - 3); }
-  g.globalAlpha = 1; T = new THREE.CanvasTexture(c); T.wrapS = T.wrapT = THREE.RepeatWrapping; return T; }; })();
-const ziegelM = (l, h) => { const t = ziegelBild().clone(); t.needsUpdate = true; t.repeat.set(l / 2.4, h / 2); return new THREE.MeshLambertMaterial({ map: t }); };
-const brandmauer = (s) => {
-  const L = GARD.lawn, quer = s !== 'N', l = quer ? L.d + 0.5 : L.w + 1.1, H = BRANDH, d = 0.5, G = new THREE.Group(), Z = new THREE.Group(), T = bauTeile(Z);
+const FENS = { L: [], G: null, leiter: null }; // Fenster der Rückseite und Weg der Katze, in Koordinaten der Hausgruppe (67s2-nachbarhaus.js)
+const RUECKH = 4.7, FENB = 0.86, FENH = 1.08, STOCK = [1.2, 3]; // Höhe des Hauses, Fenstermaße, Fensterbänke
+const ziegelBild = (() => { const TT = {}; return (hell) => {
+  const id = hell ? 'h' : 'r'; if (TT[id]) return TT[id]; const c = document.createElement('canvas'), W = 512, H = 512, g = (c.width = W, c.height = H, c.getContext('2d')), r = zufall(hell ? 57 : 91), F = hell ? [TOPF.sand, TOPF.papier, TOPF.lehm, TOPF.sand] : [TOPF.terrakotta, TOPF.holz, TOPF.terrakotta, TOPF.bronze];
+  g.fillStyle = hell ? TOPF.sand : TOPF.holz; g.fillRect(0, 0, W, H); if (!hell) { g.globalAlpha = 0.5; g.fillStyle = TOPF.terrakotta; g.fillRect(0, 0, W, H); }
+  const rh = H / 24, bw = W / 10; for (let y = 0; y < 24; y++) for (let x = -1; x < 11; x++) { const n = r(); g.globalAlpha = (hell ? 0.25 : 0.16) + 0.22 * n; g.fillStyle = hell && n > 0.93 ? TOPF.terrakotta : F[Math.floor(r() * 4)]; g.fillRect(x * bw + (y % 2 ? bw / 2 : 0) + 1.5, y * rh + 1.5, bw - 3, rh - 3); }
+  g.globalAlpha = 1; const T = new THREE.CanvasTexture(c); T.wrapS = T.wrapT = THREE.RepeatWrapping; return (TT[id] = T); }; })();
+const ziegelM = (l, h, hell) => { const t = ziegelBild(hell).clone(); t.needsUpdate = true; t.repeat.set(l / 2.4, h / 2); return new THREE.MeshLambertMaterial({ map: t }); };
+const brandmauer = (s, art) => {
+  const L = GARD.lawn, quer = s !== 'N', rueck = art === 'rueck', H = rueck ? RUECKH : BRANDH, d = rueck ? 1 : 0.6, G = new THREE.Group(), Z = new THREE.Group(), T = bauTeile(Z);
+  // a, b: Enden längs der Wand in Weltkoordinaten. Die Rückseite hört vor der Gasse auf, die Brandwand läuft an der Gasse entlang nach hinten weiter
+  const nW = gasse('W'), nO = gasse('O'), n = Object.values(GEL.mauer || {}).includes('rueck');
+  const a = quer ? -0.2 - L.d / 2 - (n ? 1.9 : 0.1) : -L.w / 2 - 0.55 + nW, b = quer ? -0.2 + L.d / 2 + 0.4 : L.w / 2 + 0.55 - nO, l = b - a;
   // Koordinaten der Gruppe: x längs, +z zum Garten
-  G.position.set(quer ? (s === 'W' ? -1 : 1) * (L.w / 2 + 0.05 + d / 2) : 0, 0, quer ? -0.2 + 0.25 : -0.2 - L.d / 2 - 0.05 - d / 2); G.rotation.y = { N: 0, W: Math.PI / 2, O: -Math.PI / 2 }[s];
-  const seite = lam(TOPF.holz), wand = new THREE.Mesh(new THREE.BoxGeometry(l, H + 0.46, d), [ziegelM(d, H), ziegelM(d, H), seite, seite, ziegelM(l, H), seite]); wand.position.y = H / 2 - 0.23; wand.receiveShadow = true; G.add(wand);
-  const krone = new THREE.Mesh(new THREE.BoxGeometry(l + 0.06, 0.12, d + 0.14), lam(TOPF.schiefer)); krone.position.y = H + 0.06; G.add(krone, Z); G.userData.zier = Z;
-  // heller Putzrest vom abgerissenen Haus: Abdruck der Decken und ein zugemauertes Fenster je Feld
-  const f = d / 2 + 0.012; [1.25, 2.55].forEach((y) => T.kasten(l * 0.98, 0.09, 0.03, TOPF.lehm, 0, y, f));
-  const n = Math.max(2, Math.round(l / 3.4)); for (let i = 0; i < n; i++) { const x = -l / 2 + l * (i + 0.5) / n, hoch = s === 'N' ? 1.62 : 1.7; T.kasten(0.86, 0.1, 0.12, TOPF.lehm, x, hoch, f + 0.03); T.kasten(0.7, 0.72, 0.02, i % 2 ? TOPF.schiefer : TOPF.holz, x, hoch + 0.42, f); T.kasten(0.86, 0.1, 0.06, TOPF.lehm, x, hoch + 0.82, f + 0.01); }
-  if (s === 'N') feuerleiter(T, l * 0.27, f);
-  T.fertig(); BRANDS[s] = G; gelG.add(G);
+  G.position.set(quer ? (s === 'W' ? -1 : 1) * (L.w / 2 + 0.05 + d / 2) : (a + b) / 2, 0, quer ? (a + b) / 2 : -0.2 - L.d / 2 - 0.05 - d / 2); G.rotation.y = { N: 0, W: Math.PI / 2, O: -Math.PI / 2 }[s];
+  const hell = !rueck, seite = lam(TOPF.holz), wand = new THREE.Mesh(new THREE.BoxGeometry(l, H + 0.46, d), [ziegelM(d, H, hell), ziegelM(d, H, hell), seite, seite, ziegelM(l, H, hell), seite]); wand.position.y = H / 2 - 0.23; wand.receiveShadow = true; G.add(wand, Z); G.userData.zier = Z;
+  const f = d / 2 + 0.012; if (rueck) rueckseite(T, Z, l, H, d, f); else brandspuren(T, l, H, d, f, s);
+  T.fertig(); BRANDS[s] = G; gelG.add(G); if (!quer && nW + nO) gasseBild(nW ? 'W' : 'O');
 };
-// Feuerleiter: zwei Absätze mit Geländer, dazwischen eine schräge Leiter
+// Brandwand: Abdruck des abgerissenen Hauses, Decken, Zimmer mit Resten von Farbe und Tapete, der Kaminzug und eine verblasste Reklame
+const brandspuren = (T, l, H, d, f, s) => {
+  T.kasten(l + 0.06, 0.12, d + 0.12, TOPF.schiefer, 0, H + 0.06, 0); const z = s === 'W' ? 1 : -1, x0 = -l / 2, zi = [[0.2, 0.42, 0, TOPF.meer], [0.43, 0.62, 0, TOPF.ocker], [0.2, 0.36, 1, TOPF.lehm], [0.37, 0.62, 1, TOPF.terrakotta]];
+  zi.forEach(([a, b, o, c]) => T.kasten(l * (b - a) - 0.1, 1.24, 0.012, c + '|0.94', z * -(x0 + l * (a + b) / 2), 0.98 + o * 1.42, f));
+  [0.3, 1.68, 3.1].forEach((y) => T.kasten(l * 0.45, 0.08, 0.03, TOPF.holz, z * -(x0 + l * 0.41), y, f)); T.kasten(0.34, H, 0.04, TOPF.schiefer, z * -(x0 + l * 0.425), H / 2, f); T.kasten(0.34, 0.5, 0.42, TOPF.terrakotta, z * -(x0 + l * 0.425), H + 0.36, 0);
+  T.kasten(0.62, 0.44, 0.016, TOPF.kohle, z * -(x0 + l * 0.3), 0.66, f + 0.004); // zugemauerter Ofen
+};
+// Rückseite: zwei Geschosse Fenster. Eins davon gehört zur Feuerleiter; Vorhänge, Töpfe und wer herausschaut: 67s2-nachbarhaus.js
+const rueckseite = (T, Z, l, H, d, f) => {
+  T.kasten(l + 0.16, 0.16, d + 0.2, TOPF.holz, 0, H + 0.08, 0); T.kasten(l + 0.06, 0.1, d + 0.1, TOPF.sand, 0, H - 0.12, 0); const n = Math.max(3, Math.round(l / 2.05)); FENS.L = []; FENS.G = Z;
+  for (let o = 0; o < 2; o++) for (let i = 0; i < n; i++) FENS.L.push({ i, o, x: -l / 2 + l * (i + 0.5) / n, y: STOCK[o], z: f });
+  FENS.L.forEach((q, k) => { const { x, y } = q; q.k = k; T.kasten(FENB + 0.22, 0.09, 0.16, TOPF.sand, x, y - 0.045, f + 0.05); T.kasten(FENB + 0.18, 0.13, 0.06, TOPF.sand, x, y + FENH + 0.065, f + 0.01); [-1, 1].forEach((s) => T.kasten(0.06, FENH, 0.07, TOPF.papier, x + s * FENB / 2, y + FENH / 2, f + 0.02)); });
+  const m = Math.min(n - 1, Math.round(n * 0.62)), x = FENS.L[m].x; FENS.oma = n + m; feuerleiter(T, x, f);
+};
+// Feuerleiter: zwei Absätze mit Geländer unter den Fenstern, dazwischen eine Stiege, unten eine Leiter
 const feuerleiter = (T, x, z) => {
-  const c = TOPF.tinte, w = 1.7, t = 0.55; [1.42, 2.72].forEach((y) => { T.kasten(w, 0.04, t, c, x, y, z + t / 2); [-w / 2, 0, w / 2].forEach((a) => T.kasten(0.03, 0.5, 0.03, c, x + a, y + 0.25, z + t)); T.kasten(w, 0.03, 0.03, c, x, y + 0.5, z + t); T.kasten(w, 0.02, 0.02, c, x, y + 0.27, z + t); [-w / 2, w / 2].forEach((a) => T.kasten(0.03, 0.03, t, c, x + a, y + 0.5, z + t / 2)); });
-  [-0.12, 0.12].forEach((o) => { T.stab([x - 0.5, 1.44, z + 0.3 + o], [x + 0.45, 2.72, z + 0.3 + o], 0.016, c, 5); T.stab([x - 0.6 + o, 0.62, z + t], [x - 0.6 + o, 1.44, z + t], 0.016, c, 5); }); for (let i = 1; i < 7; i++) T.kasten(0.12, 0.018, 0.24, c, x - 0.5 + 0.95 * i / 7, 1.44 + 1.28 * i / 7, z + 0.3);
-  for (let i = 0; i < 4; i++) T.kasten(0.24, 0.018, 0.02, c, x - 0.6, 0.7 + i * 0.2, z + t);
+  const c = TOPF.tinte, w = 1.9, t = 0.6, [y0, y1] = STOCK.map((y) => y - 0.08); [y0, y1].forEach((y) => { T.kasten(w, 0.04, t, c, x, y, z + t / 2); [-w / 2, 0, w / 2].forEach((a) => T.kasten(0.03, 0.5, 0.03, c, x + a, y + 0.25, z + t)); T.kasten(w, 0.03, 0.03, c, x, y + 0.5, z + t); T.kasten(w, 0.02, 0.02, c, x, y + 0.27, z + t); [-w / 2, w / 2].forEach((a) => T.kasten(0.03, 0.03, t, c, x + a, y + 0.5, z + t / 2)); });
+  const h = y1 - y0; [-0.12, 0.12].forEach((o) => { T.stab([x - 0.6, y0, z + 0.4 + o], [x + 0.62, y1, z + 0.4 + o], 0.016, c, 5); T.stab([x - 0.7 + o, 0.12, z + t], [x - 0.7 + o, y0, z + t], 0.016, c, 5); }); for (let i = 1; i < 9; i++) T.kasten(0.13, 0.018, 0.24, c, x - 0.6 + 1.22 * i / 9, y0 + h * i / 9, z + 0.4);
+  for (let i = 0; i < 5; i++) T.kasten(0.24, 0.018, 0.02, c, x - 0.7, 0.24 + i * 0.2, z + t);
+  FENS.leiter = [[x - 0.7, 0, z + t + 0.12], [x - 0.7, y0 + 0.02, z + t], [x - 0.55, y0 + 0.02, z + 0.4], [x + 0.62, y1 + 0.02, z + 0.4], [x + 0.36, y1 + 0.02, z + 0.36]];
+};
+// Gasse zwischen zwei Häusern: Pflaster, Lattentor, Mülltonnen, oben eine Wäscheleine (deren Wäsche: 67s2-nachbarhaus.js)
+const gasseBild = (s) => {
+  const L = GARD.lawn, k = s === 'W' ? -1 : 1, x = k * (L.w / 2 + 0.05 - GASSE / 2 + 0.22), z0 = -0.2 - L.d / 2 - 0.05, T = bauTeile(gelG), b = GASSE - 0.42;
+  T.kasten(b + 0.3, 0.3, 1.9, TOPF.schiefer, x, -0.18, z0 - 0.95); const n = Math.round(b / 0.17); for (let i = 0; i < n; i++) { const h = 0.78 + 0.08 * ((i * 7) % 3); T.kasten(0.13, h, 0.03, [TOPF.meer, TOPF.papier, TOPF.meer, TOPF.lehm][i % 4], x - b / 2 + 0.1 + i * 0.17, h / 2, z0 - 0.5); } [0.24, 0.6].forEach((y) => T.kasten(b, 0.07, 0.03, TOPF.holz, x, y, z0 - 0.53));
+  [[-0.24, -1.05], [0.24, -1.3]].forEach(([a, c]) => { T.rund(0.2, 0.17, 0.56, 14, TOPF.schiefer + '|1.1', x + a, 0.26, z0 + c); T.rund(0.22, 0.22, 0.05, 14, TOPF.schiefer, x + a, 0.56, z0 + c); T.rund(0.04, 0.04, 0.05, 8, TOPF.kohle, x + a, 0.6, z0 + c); }); T.fertig();
 };
 const brandTick = () => { const cd = camDir(st.az, st.el); Object.entries(BRANDS).forEach(([s, G]) => { const v = HNORM[s][0] * cd.x + HNORM[s][1] * cd.z > 0.05; const y = v ? 0.09 : 1; if (G.scale.y !== y) { G.scale.y = y; G.userData.zier.visible = !v; } }); };
 // ---------- Einfassung, Mauern und Haus: was am Rand des Gartens steht ----------
@@ -12821,7 +12848,7 @@ const hausBauernhaus = (h) => {
 };
 // ---- Terrasse, Mauern und Glasdach (REG.gelaende) ----
 // Mauern je Seite. hang: hohe Trockenmauer, die einen Hang zurückhält; klippe: der Garten endet an einer Kante, Mauer nach unten mit niedriger Brüstung
-const MAUERART = kat('MAUERART', { hang: { n: 'Hangmauer', aussen: -1 }, klippe: { n: 'Mauer am Abhang', aussen: 1 }, brand: { n: 'Brandmauer aus Backstein', aussen: 0 } });
+const MAUERART = kat('MAUERART', { hang: { n: 'Hangmauer', aussen: -1 }, klippe: { n: 'Mauer am Abhang', aussen: 1 }, brand: { n: 'Brandwand des Nachbarhauses, ohne Fenster', aussen: 0 }, rueck: { n: 'Rückseite des Nachbarhauses, mit Fenstern und Feuerleiter', aussen: 0 } });
 const gelG = new THREE.Group(); scene.add(gelG);
 const buildGelaende = () => {
   const h = GEL.terrasse, W = GEL.mauer || {}; if (GEL.innen) raumBau(); if (!h && !Object.keys(W).length) return;
@@ -12950,7 +12977,7 @@ const buildGelaende = () => {
   if (W.S === 'klippe') klippe(gelG, lw, z1 + 0.04);
   // Alle anderen Seiten: dieselben Mauern in einer gedrehten Gruppe, Hang nach außen, Schürze nach außen
   Object.keys(W).forEach((s) => {
-    const A = MAUERART[W[s]]; if (A && !A.aussen) { brandmauer(s); return; } if (!A || (s === 'N' && W[s] === 'hang') || (s === 'S' && W[s] === 'klippe')) return; const quer = s === 'W' || s === 'O', l = quer ? ld : lw, G = new THREE.Group();
+    const A = MAUERART[W[s]]; if (A && !A.aussen) { brandmauer(s, W[s]); return; } if (!A || (s === 'N' && W[s] === 'hang') || (s === 'S' && W[s] === 'klippe')) return; const quer = s === 'W' || s === 'O', l = quer ? ld : lw, G = new THREE.Group();
     G.position.set(0, 0, -0.2); G.rotation.y = { S: 0, O: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 }[s] + (A.aussen < 0 ? Math.PI : 0); gelG.add(G);
     const r = (quer ? lw : ld) / 2; if (A.aussen < 0) hang(G, l, 0, -r - 0.18); else klippe(G, l, r + 0.04);
   });
@@ -14599,6 +14626,7 @@ const catPlanDay = (d, t, fast) => {
   buildGrid(); const pk = catDays().pick[dI(d)], cand = [];
   for (let q = 0; q < 24; q++) { const i = Math.floor(((pk * 7919 + q * 0.6180339) % 1) * GRID.free.length); if (GRID.free[i]) { const [x, z] = gPos(i); if (seenFromCam(x, z)) cand.push([x, z]); } }
   CAT.rest = cand.length ? cand[0] : gPos(nearestFree(LAWN.x, LAWN.z + LAWN.d * 0.3));
+  const S = !fast && catHoch(d) && catStiege(); CAT.hoch = !!S; if (S) { const q = nearestFree(S[0][0], S[0][2] + 0.1); if (q >= 0) CAT.rest = gPos(q); }
   if (fast) { if (CAT.dig) CAT.dug = d; CAT.dig = null; [CAT.x, CAT.z] = CAT.rest; CAT.y = 0; CAT.path = []; CAT.st = 'sleep'; CAT.t0 = t; return; }
   if (CAT.dig) { catGo(c.x, c.z); CAT.st = 'toDig'; } else { catGo(CAT.rest[0], CAT.rest[1]); CAT.st = 'toRest'; }
 };
@@ -14608,8 +14636,19 @@ const catStep = (dt, speed) => {
   if (dist <= step) { CAT.x = tx; CAT.z = tz; CAT.path.shift(); } else { CAT.x += dx / dist * step; CAT.z += dz / dist * step; }
   return true;
 };
+// Auf der Feuerleiter: hinauf bis vor das Fenster, dort sitzen und schlafen; am nächsten Tag, bei Schnee oder wenn sie gerufen wird, wieder herunter
+const animCatHoch = (t, dt, d) => {
+  const S = catStiege(); if (!S) return false; let pose = 'sit0';
+  if (CAT.st === 'oben') { if (CAT.day !== d || !catHere(d) || CAT.runter) { CAT.st = 'leiter'; CAT.ab = true; CAT.runter = false; CAT.stufe = S.length - 2; } else pose = t - CAT.t0 > 9000 ? 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2) : (t % 4200) < 160 ? 'blink0' : 'sit0'; }
+  if (CAT.st === 'leiter') {
+    const [x, y, z] = S[CAT.stufe], dx = x - CAT.x, dy = y - CAT.y, dz = z - CAT.z, L = Math.hypot(dx, dy, dz), s = 0.55 * dt; CAT.walk += s; pose = 'walk' + (Math.floor(CAT.walk / 0.06) % 4); if (Math.hypot(dx, dz) > 0.02) faceTo(CAT.m, dx, dz);
+    if (L > s) { CAT.x += dx / L * s; CAT.y += dy / L * s; CAT.z += dz / L * s; } else { CAT.x = x; CAT.y = y; CAT.z = z; CAT.stufe += CAT.ab ? -1 : 1; if (CAT.stufe >= S.length) { CAT.st = 'oben'; CAT.t0 = t; } else if (CAT.stufe < 0) { CAT.hoch = false; CAT.y = 0; CAT.st = 'sit'; CAT.t0 = t; return true; } }
+  }
+  showFlat(CAT.m, CAT.x, CAT.y + 0.004, CAT.z, catTex(CAT.who || 'willy', pose)); return true;
+};
 const animCat = (t, dt) => {
   const d = Math.floor(st.day), fast = st.speed >= 0.9 || !!czSkip;
+  if (CAT.st === 'leiter' || CAT.st === 'oben') { if (!fast && !st.roots && animCatHoch(t, dt, d)) return; CAT.st = CAT.st === 'oben' || CAT.st === 'leiter' ? 'off' : CAT.st; CAT.y = 0; }
   if (!catHere(d)) {
     if (CAT.st === 'off') { CAT.m.visible = false; return; }
     if (fast || CAT.st === 'gone') { CAT.st = 'off'; CAT.m.visible = false; return; }
@@ -14630,7 +14669,7 @@ const animCat = (t, dt) => {
     if (!moving) {
       if (CAT.st === 'out') { CAT.st = 'gone'; CAT.m.visible = false; return; }
       if (CAT.st === 'toDig' && CAT.dig) { const c = CAT.dig, b = c.b; CAT.hop = { t0: t, x0: CAT.x, z0: CAT.z, y0: terraceY(CAT.x, CAT.z), x1: c.x, z1: c.z, y1: b.h, next: () => { CAT.st = 'dig'; CAT.t0 = t; } }; }
-      else { CAT.st = 'sit'; CAT.t0 = t; }
+      else { CAT.st = CAT.hoch ? 'leiter' : 'sit'; CAT.t0 = t; CAT.stufe = 0; CAT.ab = false; }
     }
   } else if (CAT.st === 'dig') {
     pose = 'dig' + (Math.floor((t - CAT.t0) / 230) % 2);
@@ -14649,12 +14688,14 @@ const animCat = (t, dt) => {
   showFlat(CAT.m, CAT.x, (CAT.hop || CAT.st === 'dig' ? CAT.y : terraceY(CAT.x, CAT.z)) + 0.004, CAT.z, catTex(CAT.who || 'willy', pose));
 };
 // für heute weg: läuft (schnell, wenn verscheucht) zum Gartenrand
-const catAway = (flee) => { CAT.away = st.year * 400 + Math.floor(st.day); CAT.flee = !!flee; if (CAT.hop || CAT.st === 'off' || CAT.st === 'gone') return; CAT.dig = null; const [ex, ez] = catEntry(); catGo(ex, ez); CAT.st = 'out'; };
+const catAway = (flee) => { CAT.away = st.year * 400 + Math.floor(st.day); CAT.flee = !!flee; if (CAT.hop || CAT.st === 'off' || CAT.st === 'gone') return; if (CAT.st === 'oben' || CAT.st === 'leiter') { CAT.runter = true; return; } CAT.dig = null; const [ex, ez] = catEntry(); catGo(ex, ez); CAT.st = 'out'; };
 // rufen: kommt zur Figur und setzt sich daneben
-const catCome = () => { const tx = FIG.x + 0.35, tz = FIG.z + 0.1; CAT.rest = [tx, tz]; CAT.dig = null; if (catGo(tx, tz)) CAT.st = 'toRest'; };
+const catCome = () => { if (CAT.st === 'oben' || CAT.st === 'leiter') { CAT.runter = true; return; } CAT.hoch = false; const tx = FIG.x + 0.35, tz = FIG.z + 0.1; CAT.rest = [tx, tz]; CAT.dig = null; if (catGo(tx, tz)) CAT.st = 'toRest'; };
 // streicheln: in Cozy läuft die Figur hin und kniet sich dazu
 const petCat = () => {
   if (CAT.st === 'dig' || CAT.hop) return 'Die Katze ist gerade beschäftigt. Gleich!';
+  if (CAT.st === 'leiter') return 'Die Katze klettert gerade. Gleich!';
+  if (CAT.st === 'oben') { CAT.runter = true; return 'Die Katze kommt herunter.'; }
   CAT.path = []; goal('katze');
   if (isCozy() && chr.visible) {
     const dx = FIG.x - CAT.x, dz = FIG.z - CAT.z, L = Math.hypot(dx, dz) || 1;
@@ -15971,6 +16012,21 @@ const strBau = () => {
   const lx = -L.w / 2 + 0.9; T.rund(0.045, 0.07, 3.4, 8, TOPF.waldgruen, lx, 1.7, hz); T.stab([lx, 3.35, hz], [lx, 3.62, hz - 0.7], 0.03, TOPF.waldgruen, 6); T.kasten(0.16, 0.08, 0.34, TOPF.waldgruen, lx, 3.6, hz - 0.8);
   T.fertig();
 };
+// ---- Parkende Autos: alle paar Tage steht ein anderes da, manchmal keins ----
+const AUTOS = [['limo', 'schieferblau', 'papier'], ['limo', 'waldgruen', 'waldgruen'], ['bus', 'schieferblau', 'papier'], null, ['limo', 'terrakotta', 'terrakotta'], ['limo', 'ocker', 'ocker'], ['bus', 'zinnober', 'papier'], ['limo', 'meer', 'papier']];
+const autoG = new THREE.Group(); scene.add(autoG); let autoK = '';
+// Seitenansicht ausgeschnitten und in die Breite gezogen; x längs, Mitte am Boden im Ursprung
+const autoBild = (T, art, c, dach) => {
+  const quer = (P, b) => { const s = new THREE.Shape(); P.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); return new THREE.ExtrudeGeometry(s, { depth: b, bevelEnabled: false }).translate(0, 0, -b / 2); }, C = TOPF[c], D = TOPF[dach], B = 1.34, bus = art === 'bus', l = bus ? 1.65 : 1.95;
+  if (bus) { T.geo(quer([[-l, 0.2], [l, 0.2], [l + 0.03, 0.72], [-l, 0.72]], B), C, 0, 0, 0); T.geo(quer([[-l, 0.72], [l + 0.03, 0.72], [l - 0.16, 1.36], [l - 0.3, 1.42], [-l + 0.08, 1.42], [-l, 1.36]], B), D, 0, 0, 0); [-1, 1].forEach((s) => [-1.24, -0.62, 0, 0.62, 1.18].forEach((x, i) => T.kasten(i > 3 ? 0.4 : 0.5, 0.36, 0.012, TOPF.kohle, x, 1.03, s * B / 2))); T.kasten(0.02, 0.4, B * 0.84, TOPF.kohle, l - 0.05, 1.04, 0, 0, 0, 0.28); }
+  else { T.geo(quer([[-l, 0.26], [l, 0.24], [l + 0.02, 0.56], [0.9, 0.66], [-1.05, 0.68], [-l, 0.6]], B), C, 0, 0, 0); T.geo(quer([[-1.12, 0.66], [0.78, 0.65], [0.36, 1.04], [-0.72, 1.06]], B * 0.88), TOPF.kohle, 0, 0, 0); T.kasten(1.14, 0.05, B * 0.9, D, -0.18, 1.06, 0); [-1, 1].forEach((s) => [[-0.18, 0.05], [0.38, 0.05], [-0.74, 0.06]].forEach(([x, w]) => T.kasten(w, 0.4, 0.02, D, x, 0.86, s * B * 0.44))); }
+  [-1, 1].forEach((s) => { [-0.62, 0.62].forEach((f) => { T.rund(0.25, 0.25, 0.16, 16, TOPF.tinte, f * l, 0.25, s * (B / 2 - 0.06), Math.PI / 2); T.rund(0.13, 0.13, 0.17, 12, TOPF.schnee, f * l, 0.25, s * (B / 2 - 0.05), Math.PI / 2); }); T.kasten(l * 1.9, 0.03, 0.014, TOPF.schnee, 0, 0.47, s * B / 2); [[l + 0.02, TOPF.papier], [-l, TOPF.zinnober]].forEach(([x, q]) => T.kasten(0.03, 0.11, 0.2, q, x, 0.46, s * B * 0.36)); });
+  [-1, 1].forEach((s) => T.kasten(0.1, 0.09, B + 0.06, TOPF.schiefer + '|1.2', s * (l + 0.05), 0.28, 0));
+};
+const autoTick = () => {
+  const L = GARD.lawn, i = Math.floor((st.year * 365 + Math.floor(st.day)) / 3), A = st.roots ? null : AUTOS[(i * 5) % AUTOS.length], key = [L.w, L.d, A].join(); if (key === autoK) return; autoK = key; teileWeg(autoG); while (autoG.children.length) autoG.children.pop(); if (!A) return;
+  const T = bauTeile(autoG); autoBild(T, ...A); T.fertig(); autoG.position.set(-L.w / 2 + 3.6, -0.14, strZ() + STR.gehweg + 0.16 + 0.8);
+};
 
 // ---- Passanten ----
 const PASSANT = { max: 3, L: [], next: 0 };
@@ -15978,21 +16034,22 @@ const passantTex = (p, pose, f, ang) => { const k = pose + f + ang; if (p.tex[k]
 const passantWeg = (p) => { p.da = false; p.m.visible = false; Object.values(p.tex).forEach((t) => t.dispose()); p.tex = {}; };
 // Leute aus der Stadt, keine Gärtner: Schuhe statt Gummistiefel, selten ein Hut, bei Regen und Kälte wie die eigene Figur angezogen
 const passantChr = (r) => {
-  const c = sanChr(chrRandom('')), w = wearOf(st.day); Object.assign(c, { wetter: true, bootArt: 'stiefel', hat: r() < 0.2 ? 'basecap' : 'keiner', extra: 'keins' }); if (c.pants === 'latz') c.pants = 'hose';
-  return dressFor(c, w.w, w.wet);
+  const c = sanChr(chrRandom('')); if (wxNow && wxNow.tmax > 17) c.over = 'keins'; Object.assign(c, { wetter: true, bootArt: 'stiefel', hat: r() < 0.2 ? 'basecap' : 'keiner', extra: 'keins' }); if (c.pants === 'latz') c.pants = 'hose';
+  return c;
 };
 const passantNeu = (t) => {
   let p = PASSANT.L.find((q) => !q.da); if (!p) { if (PASSANT.L.length >= PASSANT.max) return null; p = { m: mkFlat(1, 1), tex: {} }; PASSANT.L.push(p); }
-  const r = Math.random, kind = r() < 0.22, s = r() < 0.5 ? 1 : -1, W = GARD.lawn.w / 2 + 0.4; p.ch = passantChr(r);
+  const r = Math.random, kind = r() < 0.22, s = r() < 0.5 ? 1 : -1, W = GARD.lawn.w / 2 + 0.4; p.bas = passantChr(r); p.tag = -1;
   Object.assign(p, { da: true, s, x: -s * W, z: strZ() + 0.45 + r() * (STR.gehweg - 1.15), v: (0.7 + 0.5 * r()) * (kind ? 1.15 : 1), h: kind ? 0.68 + 0.1 * r() : 0.94 + 0.12 * r(), walk: 0, st: 'geh', halt: r() < 0.35 ? (r() - 0.5) * W * 1.3 : null, t0: t }); return p;
 };
 const animStrasse = (t, dt) => {
-  schuttTick(); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick();
+  schuttTick(); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick(); autoTick(); nhTick(t, dt);
   const an = !st.roots && !eveL, voll = wxNow && wxNow.rain > 0.6 ? 1 : PASSANT.max;
   if (an && t > PASSANT.next) { if (PASSANT.L.filter((p) => p.da).length < voll) passantNeu(t); PASSANT.next = t + 2500 + Math.random() * 6500; }
   const cd = camDir(st.az, st.el), rx = -cd.z; // Bildrichtung rechts in Weltkoordinaten (x-Anteil)
   PASSANT.L.forEach((p) => {
     if (!p.da) return; if (st.roots) { passantWeg(p); return; }
+    const tag = st.year * 400 + Math.floor(st.day); if (p.tag !== tag) { p.tag = tag; const w = wearOf(st.day); p.ch = dressFor(p.bas, w.w, w.wet); Object.values(p.tex).forEach((x) => x.dispose()); p.tex = {}; } // zieht sich um, wenn der Tag wechselt
     let pose = 'walk', f = Math.floor(p.walk / 0.17) % 4, ang = 's', flip = p.s * rx > 0 ? 1 : -1;
     if (p.st === 'geh') { p.x += p.s * p.v * dt; p.walk += p.v * dt; if (p.halt != null && (p.x - p.halt) * p.s > 0) { p.st = 'schau'; p.t0 = t; p.halt = null; } if (Math.abs(p.x) > GARD.lawn.w / 2 + 0.5) { passantWeg(p); return; } }
     else { pose = 'idle'; f = Math.floor(t / 520) % 2; ang = 'q'; if (t - p.t0 > 5200) p.st = 'geh'; }
@@ -16011,6 +16068,48 @@ const schuttTick = () => {
   const L = GARD.schutt || [], key = st.roots + JSON.stringify(L); if (key === schuttK) return; schuttK = key; while (schuttG.children.length) schuttG.children.pop().geometry.dispose(); if (st.roots || !L.length) return;
   const T = bauTeile(schuttG); L.forEach((o) => schuttHaufen(T, o, zufall(Math.round(Math.abs(o.x * 371 + o.z * 917)) + 13))); T.fertig();
 };
+// ---------- Leben im Nachbarhaus: Fenster, Bewohner, Wäsche, die Katze auf der Feuerleiter ----------
+// Reines Bild. Jedes Fenster gehört jemandem mit festem Aussehen; ab und zu geht es auf und jemand schaut herunter. Abends brennt Licht.
+const NHAUS = { G: null, W: [], L: [], next: 0, licht: null, dunkel: null, F: {} };
+const NH_VORHANG = ['ocker', 'papier', 'zinnober', 'maigruen', 'meer', 'lehm'], NH_AUS = 0.6; // Anteil der Figur, der über der Fensterbank zu sehen ist
+const nhWer = (q) => { // Aussehen je Fenster aus fester Zahl, die Großmutter wohnt an der Feuerleiter
+  const r = zufall(q.k * 104729 + 7717), P = (k) => Math.floor(r() * CHR[k].length), c = Object.assign(sanChr(CHR0), { skin: P('skin'), hair: CHR.hair[P('hair')] === 'glatze' ? 0 : P('hair'), hairC: P('hairC'), top: P('top'), topArt: r() < 0.5 ? 'hemd' : 'tee', hat: 'keiner', extra: 'keins', over: CHR0.over, pants: 'hose' });
+  if (q.k === FENS.oma) Object.assign(c, { hair: CHR.hair.indexOf('dutt'), hairC: hellstesHaar(), glasses: 'rund', beard: 'keiner', topArt: 'hemd' }); return c;
+};
+const hellstesHaar = () => { let b = 0, v = -1; CHR.hairC.forEach((c, i) => { const k = new THREE.Color(c), s = Math.min(k.r, k.g, k.b); if (s > v) { v = s; b = i; } }); return b; };
+const nhTex = (q, f) => { const id = q.k + '.' + f; if (NHAUS.F[id]) return NHAUS.F[id]; const ch = q.ch || (q.ch = nhWer(q)), t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, ch, 'idle', f, false, false, { angle: 's' === q.ang ? 's' : 'q' }); }); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.repeat.set(1, NH_AUS); t.offset.set(0, 1 - NH_AUS); return (NHAUS.F[id] = t); };
+const nhBau = () => {
+  const G = FENS.G; NHAUS.G = G; NHAUS.W = []; NHAUS.L = []; NHAUS.next = 0; if (!G) return;
+  NHAUS.dunkel = lam(TOPF.schieferblau); NHAUS.licht = new THREE.MeshBasicMaterial({ color: TOPF.ocker }); const T = bauTeile(G), M = (w, h, m, x, y, z) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.position.set(x, y, z); G.add(o); return o; };
+  FENS.L.forEach((q) => {
+    const r = zufall(q.k * 7919 + 40503), c = TOPF[NH_VORHANG[(q.k * 5 + (q.k >> 1)) % NH_VORHANG.length]], { x, y, z } = q, zu = q.o === 0 && q.i === 0; q.zu = zu;
+    q.glas = M(FENB, FENH, NHAUS.dunkel, x, y + FENH / 2, z + 0.002); if (zu) { T.kasten(FENB, FENH, 0.03, TOPF.meer, x, y + FENH / 2, z + 0.02); [0.3, 0.75].forEach((v) => T.kasten(FENB + 0.1, 0.09, 0.03, TOPF.holz, x, y + v, z + 0.045, 0, 0, 0.12)); return; } // zugenagelt
+    [-1, 1].forEach((s) => T.kasten(FENB * 0.2, FENH, 0.012, c, x + s * FENB * 0.38, y + FENH / 2, z + 0.034)); T.kasten(FENB, 0.12, 0.014, c, x, y + FENH - 0.06, z + 0.036);
+    // Schiebefenster: die untere Hälfte fährt hoch, wenn jemand herausschaut
+    const R = new THREE.Group(), TR = bauTeile(R); TR.kasten(FENB, 0.045, 0.03, TOPF.papier, 0, FENH / 2, 0); TR.kasten(FENB, 0.045, 0.03, TOPF.papier, 0, 0.03, 0); TR.kasten(0.03, FENH / 2, 0.02, TOPF.papier, 0, FENH / 4, 0); TR.fertig(); R.position.set(x, y, z + 0.05); G.add(R); q.R = R;
+    const w = CHRH * CW / CH * 0.86, h = CHRH * NH_AUS * 0.86; q.m = M(w, h, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.3 }), x, y + h / 2 - 0.01, z + 0.075); q.m.visible = false; q.auf = 0; q.wer = 0;
+    if (r() < 0.45 || q.k === FENS.oma) [-0.26, 0, 0.24].slice(0, q.k === FENS.oma ? 1 : 3).forEach((a, i) => { T.rund(0.06, 0.045, 0.11, 10, TOPF.terrakotta, x + a, y + 0.055, z + 0.1); T.geo(new THREE.DodecahedronGeometry(0.085, 0), i % 2 ? TOPF.waldgruen : TOPF.maigruen, x + a, y + 0.17, z + 0.1); T.geo(new THREE.DodecahedronGeometry(0.035, 0), [TOPF.zinnober, TOPF.ocker, TOPF.papier][(q.k + i) % 3], x + a + 0.03, y + 0.24, z + 0.13); });
+  });
+  // Wäscheleine vom linken Fenster über die Gasse zum Nachbarhaus
+  const n = FENS.L.length / 2, a = FENS.L[n], gw = gasse('W'); if (gw) { const x0 = a.x - 0.5, x1 = a.x - (FENS.L[1].x - FENS.L[0].x) / 2 - gw, y = a.y + 0.25, z = a.z + 0.22, Y = (u) => y - 0.16 * Math.sin(Math.PI * u); for (let i = 0; i < 6; i++) T.stab([x0 + (x1 - x0) * i / 6, Y(i / 6), z], [x0 + (x1 - x0) * (i + 1) / 6, Y((i + 1) / 6), z], 0.008, TOPF.kohle, 4);
+    [['papier', 0.3, 0.42], ['meer', 0.24, 0.3], ['ocker', 0.26, 0.5], ['zinnober', 0.22, 0.3], ['papier', 0.34, 0.36]].forEach(([c, w, h], i) => { const u = (i + 0.7) / 5.6, o = new THREE.Mesh(new THREE.PlaneGeometry(w, h).translate(0, -h / 2, 0), new THREE.MeshLambertMaterial({ color: TOPF[c], side: THREE.DoubleSide })); o.position.set(x0 + (x1 - x0) * u, Y(u), z); G.add(o); NHAUS.W.push(o); }); }
+  T.fertig();
+};
+const nhRuf = (q, t, ms) => { if (!q || !q.m || q.wer > t) return; q.wer = t + ms; q.ang = Math.random() < 0.5 ? 's' : 'q'; };
+const nhTick = (t, dt) => {
+  if (!FENS.G) return; if (NHAUS.G !== FENS.G) nhBau(); if (!FENS.G.visible || !BRANDS.N || !FENS.G.parent) return;
+  const nass = wxNow && wxNow.rain > 0.6, kalt = wxNow && wxNow.tmax < 4, abend = eveL > 0.2; NHAUS.W.forEach((o, i) => { o.visible = !nass && !kalt; if (!REDUCE) o.rotation.x = 0.12 * Math.sin(t / 700 + i * 1.3) + 0.05 * Math.sin(t / 310 + i); });
+  if (t > NHAUS.next) { const L = FENS.L.filter((q) => q.m && q.wer < t), n = FENS.L.filter((q) => q.wer > t).length; NHAUS.next = t + 4000 + Math.random() * 9000; if (L.length && n < 2 && !nass && !kalt) nhRuf(Math.random() < 0.35 ? FENS.L[FENS.oma] : L[Math.floor(Math.random() * L.length)], t, 7000 + Math.random() * 9000); }
+  if (CAT.st === 'oben') nhRuf(FENS.L[FENS.oma], t, 5000);
+  FENS.L.forEach((q) => {
+    const m = abend && !q.zu && (q.k * 5) % 7 < 5 ? NHAUS.licht : NHAUS.dunkel; if (q.glas.material !== m) q.glas.material = m; if (!q.m) return;
+    const da = q.wer > t; q.auf += ((da ? 1 : 0) - q.auf) * Math.min(1, dt * 5); q.R.position.y = q.y + q.auf * FENH * 0.42; q.m.visible = q.auf > 0.75; if (!q.m.visible) return;
+    const tex = nhTex(q, Math.floor(t / 520) % 2); if (q.m.material.map !== tex) { q.m.material.map = tex; q.m.material.needsUpdate = true; }
+  });
+};
+// ---- Die Katze steigt an manchen Tagen über die Feuerleiter zur Großmutter hinauf (Zustände leiter, oben; Ablauf: animCat in 66-getier.js) ----
+const catStiege = () => { const N = BRANDS.N; return N && FENS.leiter && N.scale.y === 1 ? FENS.leiter.map(([x, y, z]) => [x + N.position.x, y, z + N.position.z]) : null; };
+const catHoch = (d) => FENS.leiter && (d * 7) % 5 < 2;
 // ---------- Zustände sichtbar machen: was das Modell rechnet, soll man auch im Bild sehen ----------
 // Vlies über Beeten (5 Tage ab dem Auflegen), Vlies über der Baumkrone in der Blüte, Raupen- und Leimring am Stamm,
 // frischer Kompost auf dem Beet. Nasser und trockener Boden färbt drawSoil (60-szene.js) über soilMood.
@@ -16319,7 +16418,7 @@ const homeView = (az, el, ganz) => {
   const a = (az != null ? az : st.az) * Math.PI / 180, e = Math.max(12, Math.min(89, el != null ? el : st.el)) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), se = Math.sin(e), ce = Math.cos(e);
   const uv = (x, y, z) => [-ca * x - sa * z, y * ce + (ca * z - sa * x) * se];
   if (ganz == null) ganz = breit();
-  const E = ganz ? [-1, 1].flatMap((i) => [-1, 1].map((j) => uv(LAWN.x + i * LAWN.w / 2, 0, LAWN.z + j * LAWN.d / 2))).concat(waldListe().map((t) => uv(t.x, 0.9 * waldH(t.k, waldAlt(t, st.day)), t.z))).concat(STR ? [-1, 1].map((i) => uv(LAWN.x + i * LAWN.w / 2, 0, strZ() + STR.gehweg)) : []) : [];
+  const E = ganz ? [-1, 1].flatMap((i) => [-1, 1].map((j) => uv(LAWN.x + i * LAWN.w / 2, 0, LAWN.z + j * LAWN.d / 2))).concat(waldListe().map((t) => uv(t.x, 0.9 * waldH(t.k, waldAlt(t, st.day)), t.z))).concat(STR ? [-1, 1].map((i) => uv(LAWN.x + i * LAWN.w / 2, 0, strZ() + STR.gehweg)) : []).concat(ganz ? hausKanten(a).map((p) => uv(...p)) : []) : [];
   const P = E.concat(BEDS.flatMap((b) => [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [uv(b.x + i * b.w / 2, 0, b.z + j * b.d / 2), uv(b.x + i * b.w / 2, 1, b.z + j * b.d / 2)]))).concat([uv(SHED.x, 0, SHED.z), uv(SHED.x, SHED.top, SHED.z)]));
   const us = P.map((p) => p[0]), vs = P.map((p) => p[1]), u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
   const f = fitGarden(), r = ganz ? 0.6 : 2.2, p = Math.min(vp.w / (u1 - u0 + r), hEff() / (v1 - v0 + r)), ppm = ganz ? p : Math.max(f, Math.min(f * 2, p));

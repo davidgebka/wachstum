@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.64",
-    "generatedAt": "2026-12-24T10:48:55.550Z",
+    "generatedAt": "2026-12-24T10:59:36.890Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -13045,7 +13045,7 @@
       },
       "gelaende": {
         "mauer": {
-          "N": "brand",
+          "N": "rueck",
           "W": "brand"
         },
         "strasse": {
@@ -13077,7 +13077,7 @@
           }
         ],
         "shed": {
-          "x": -5.1,
+          "x": -2.2,
           "z": -4.6,
           "kit": {
             "size": "klein",
@@ -13100,7 +13100,7 @@
           "z": -2.9
         },
         "tankAt": {
-          "x": -3.7,
+          "x": -3.8,
           "z": -4.6
         },
         "paths": [
