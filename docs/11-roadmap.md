@@ -157,7 +157,7 @@ Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELW
 | 10 | **Levante**, syrisch-orthodoxer Klostergarten | Mittelalter | Hochtal mit kaltem Winter und wenig Regen; Wasser aus dem Kanal nur an bestimmten Tagen, damit es kein zweites Ligurien wird |
 | 11 | **Kenia** | 2075 | Solarpunk, in Kenia verwurzelt: zwei Regenzeiten, Solardächer über den Beeten (Strom und Schatten gegen Licht), Pflanztürme, Wasser aus Nebel und Sand, Teilen mit der Nachbarschaft |
 | 12 | **Kerala** | 1930er | Stockwerke: Palme, Banane, Pfeffer, Gemüse |
-| 13 | **Anden**, Hochebene am Titicacasee | um 800 (Tiwanaku) | Hochbeete zwischen Wassergräben (*waru waru*), die nachts vor Frost schützen; Sorten mischen statt wetten; *chuño* (Kartoffeln gefriertrocknen); gegenseitige Hilfe (*ayni*); eine Ernte im Jahr, Südhalbkugel |
+| 13 | **Anden**, am Ufer des Titicacasees | um 800 (Tiwanaku) | Hochbeete zwischen Wassergräben (*waru waru*), die nachts vor Frost schützen; **neue Wassermechanik:** Der See speist die Gräben, sein Stand steigt und fällt übers Jahr (zu wenig Wasser: kein Frostschutz, zu viel: Beete überflutet); Sorten mischen statt wetten; *chuño* (Kartoffeln gefriertrocknen); gegenseitige Hilfe (*ayni*); eine Ernte im Jahr, Südhalbkugel |
 | 14 | **Aotearoa**, Māra Kai | um 1700 | Südhalbkugel, Steinmulch, Lagergrube, Mondkalender |
 
 Mit den Anden sind es elf Regionen, dabei soll es bleiben (E34). Die Mechaniken sind Ideen und werden vor jedem Bau nachgeforscht.
@@ -170,7 +170,7 @@ Glashaus in Hveragerði im Jahr 2030, mit heißem Wasser aus der Erde, rosa Lamp
 
 ### Vorher zu klären
 - **Kenia:** Leitbild ist „Africanfuturism“ (Nnedi Okorafor): Die Zukunft wächst aus dem, was es dort gibt (heimisches Gemüse, Hirse, Lehmbau, Stoffe, Swahili und Kikuyu, Baumpflanz-Bewegung), kein Fantasie-Afrika. Draußen, gemeinschaftlich und sonnig, damit es sich von Südisland unterscheidet. Erfundene Technik wird als erfunden gekennzeichnet. Frage an David: heutiges Klima (E11) oder ein heißeres 2075?
-- **Anden:** genauer Ort, Sprache der Sprechblasen (Aymara ist naheliegend, für die Zeit um 800 aber nicht gesichert), Name auf der Karte. Nach der Zeitregel fehlen dicke Bohnen, Charango, Schafe, Rinder und Hühner; Bronze, Panflöte, *ayni* und Pachamama für diese Zeit prüfen. Danach kommt die Region auf die Weltkarte (E8). Ein Dossier fehlt, ebenso für New York, Kenia und Kerala.
+- **Anden:** genauer Ort am Ufer, wie stark der Seestand im Jahr und zwischen den Jahren schwankt, ob und wie man den Zulauf der Gräben regelte, Sprache der Sprechblasen (Aymara ist naheliegend, für die Zeit um 800 aber nicht gesichert), Name auf der Karte. Nach der Zeitregel fehlen dicke Bohnen, Charango, Schafe, Rinder und Hühner; Bronze, Panflöte, *ayni* und Pachamama für diese Zeit prüfen. Danach kommt die Region auf die Weltkarte (E8). Ein Dossier fehlt, ebenso für New York, Kenia und Kerala.
 - **New York:** eigenes Klimapaket oder Szenario auf einer Brachfläche?
 - **Levante:** Standort (an-Nabk oder Homs), Niederschlagsreihe, Schriftbild der Inschriften, Umfang der Liturgie, Quellen nacharbeiten. Sprechblasen Arabisch, Inschriften Syrisch.
 
