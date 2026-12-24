@@ -37,7 +37,7 @@ Nach jeder Phase ein Commit auf dem Arbeitszweig und eine Zeile „Stand“ im S
 - **Klima** vom Wetterdienst des Landes, Mittel 1991–2020, auch wenn der Garten früher spielt (E11). Verdunstung und Feuchte aus Open-Meteo (ERA5), Solarwerte aus PVGIS. Beide haben Grenzen: Abrufe früh machen und Ergebnisse gleich eintragen. Mindestens drei Standorte.
 - **Kulturen:** Saat, Pflanzung, Ernte, Abstand, Ertrag und Temperaturgrenzen aus Beratungsstellen des Landes. Zahlen aus einem einzelnen Jahr sind keine Grundlage.
 - **Vögel, Tiere, Unkraut, Schädlinge:** Arten, die in Gärten dieser Gegend wirklich häufig sind.
-- **Zeit (E10):** Für jedes Ding fragen, ob es das damals dort gab: Pflanzen (vor 1492 keine Tomaten in der Alten Welt), Geräte, Kleidung, Möbel, Strom.
+- **Zeit (E10, E33):** Für jedes Ding fragen, ob es das damals dort gab: Pflanzen (vor 1492 keine Tomaten in der Alten Welt), Tiere, Geräte, Baustoffe, Kleidung, Möbel, Rezepte, Musik, Strom. Auch für alles, was der Kern von sich aus anbietet (Folientunnel, Solar, Badesachen, Sonnenbrille). Das Dossier bekommt eine Liste „gab es noch nicht“. Ausnahmen nur als Spaß-Zugabe nach Regel 5 im [Regelwerk](REGELWERK.md).
 - Jede Quelle kommt ins Dossier, Schätzungen heißen „geschätzt“ und stehen später in `docs/modell.md`.
 
 ## Phase 2: Steckbrief und Fragerunde

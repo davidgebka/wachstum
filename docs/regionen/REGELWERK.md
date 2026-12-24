@@ -18,7 +18,9 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 2. **Nichts still erben.** Ein Paket beginnt mit `...S` (Süddeutschland). Felder mit „eigener Wert“ in der Tabelle müssen überschrieben werden, sonst meldet der Validator einen Fehler.
 3. **Neue Felder zuerst ins Schema.** Unbekannte Felder sind ein Fehler, so fallen Tippfehler auf. Danach `node tools/region-schema.js --doc`.
 4. **Sprache:** Oberfläche, Menüs und Tooltips sind deutsch. Alles, was die Figur sagt, kommt aus `say`, `moodLine`, `treeMoodLine`, `treeSay`, `bedSay` und `pause.sprueche` und ist in der Landessprache.
-5. **Zeit (E10):** `era` bestimmt, was es gibt. Handy und Solarmodule passen nicht in jede Zeit.
+5. **Zeit (E10, E33):** Ort **und** Zeit bestimmen, was es gibt, und zwar bei allem: Pflanzen und Sorten, Tiere, Geräte, Baustoffe, Möbel, Kleidung, Rezepte, Musik, Sprüche, Handgriffe. Keine Tomaten im Mittelalter der Alten Welt, keine Folie vor dem Kunststoff, keine Solarmodule in den 1980ern.
+   - Was nicht in die Zeit passt, erscheint dort **gar nicht**, auch nicht gesperrt oder als Freischaltung aus einer anderen Region.
+   - **Ausnahme Spaß:** Reine Zugaben ohne Einfluss auf Ernte und Ziele (etwa ein Kleidungsstück) dürfen aus der Zeit fallen, wenn der Spieler sie selbst wählt. Sie gehören nie zum Start, und die Figur nimmt sie nicht von allein.
 6. **Farben:** `ownLook: true` und das Feld `farben`: 8 bis 12 Namen aus dem globalen Farbtopf `STYLE.topf`, überlappend mit anderen Regionen, aber mit eigenem Hintergrund und eigenen Leitfarben. Feste Farbwerte im Paket kommen nur aus dem Topf. Die Wahl in „Darstellung“ geht trotzdem vor.
 7. **Süddeutschland ist die Basis.** Seine Werte ändern sich nicht nebenbei (`tests/vergleich-sued.json`). `LOCS` wird nie umsortiert.
 8. **Namen:** Keine echten Personen, keine Klischees. Anspielungen (z. B. Ghibli bei Tieren in Japan) bleiben leise.
@@ -26,7 +28,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 10. **Echte Maße (E22):** 1 Einheit = 1 m, die Figur misst 1,70 m. Alte Gärten laden immer weiter.
 11. **Pflanzen (E19)** entwickeln sich biologisch stimmig vom Keimblatt bis zur Reife. Jede Region bringt ihre beliebtesten Pflanzen mit (I14, insgesamt etwa 100) und eigene Schädlinge statt überall derselben Rollen (I16).
 12. **Tiere (E5):** Haustier, Besuchstiere, Nutztiere und wilde Gäste kommen aus dem Paket. Was es dort nicht gab, fehlt (Aotearoa um 1700: keine Honigbienen). Kein Tier stirbt.
-13. **Eigene Dinge, eigene Form (E18):** Hütte, Möbel, Werkzeug, Kompost und Vogelscheuche unterscheiden sich in der Form, nicht nur in Farbe und Namen. Was eine Region mitbringt, ist in den anderen später freischaltbar.
+13. **Eigene Dinge, eigene Form (E18):** Hütte, Möbel, Werkzeug, Kompost und Vogelscheuche unterscheiden sich in der Form, nicht nur in Farbe und Namen. Was eine Region mitbringt, ist in den anderen später freischaltbar, sofern es in deren Zeit passt (Regel 5).
 14. **Sprache ohne Übersetzung (E7, E9):** Der Agent prüft Grammatik und Ton selbst. Namen in der Landessprache tragen eine kleine deutsche Bedeutung (`beetDe`).
 15. **Weltkarte (E8):** Alle geplanten Regionen stehen darauf, benannt in der Landessprache; anklickbar erst, wenn gebaut.
 16. **Jede neue Funktion** bekommt in jeder spielbaren Region einen eigenen, passenden Wert, bevor sie erscheint.

@@ -179,11 +179,12 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 
 | Nr. | Was | Umfang |
 |---|---|---|
-| **R1** | **Grundlage:** neues Paketfeld für erlaubte Roboter, Ladestation zum Bauen und Umsetzen, Verbraucher in der Stromkarte, Fahren um Beete, Bäume und Möbel. Ohne Strom steht er still | mittel |
+| **R0** | **Zeit im Katalog (E33):** Jede Region bekommt ein Jahr als Zahl, zeitgebundene Einträge im Katalog (Pflanzen, Geräte, Baustoffe, Möbel, Kleidung) ein „gibt es ab“, wo nötig je Weltgegend. Das Spiel blendet Unpassendes aus, `check-regions.js` meldet es. Dabei die vier fertigen Regionen durchsehen | mittel |
+| **R1** | **Grundlage:** Ladestation zum Bauen und Umsetzen, Verbraucher in der Stromkarte, Fahren um Beete, Bäume und Möbel. Ohne Strom steht er still | mittel |
 | **R2** | **Mähroboter (Süddeutschland):** hält den Rasen kurz. Dafür kein Schnittgut für Kompost und Mulch und weniger Blüten für Bienen. Fährt nur tagsüber (Igel), Wildblumenecken lassen sich aussparen | mittel |
 | **R3** | **Helfer auf Rollen (Südisland):** wird zusammengebaut und steht bei den Haustieren, mit Name, Farbe und Eigenheiten. Folgt der Figur, trägt den Erntekorb, meldet reife und durstige Beete, gießt höchstens eins am Tag. Er ersetzt den Roboterarm nicht | groß |
 
-**Regel:** Jede Region legt fest, welche Roboter es gibt. Ohne Eintrag taucht die Möglichkeit nirgends auf, auch später nicht als Freischaltung aus anderen Regionen. Ligurien (1990er), Tōhoku (1980er) und alle Regionen der Vergangenheit haben keine.
+**Regel:** Roboter sind der erste Fall der allgemeinen Zeitregel (E33): Wo sie nicht in die Zeit passen, tauchen sie nirgends auf, auch später nicht als Freischaltung aus anderen Regionen. Ligurien (1990er), Tōhoku (1980er) und alle Regionen der Vergangenheit haben keine.
 
 ## Entscheidungen
 
@@ -221,6 +222,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | **E30** | Rundgang (23.12.) | In „Gärtnern“ bleiben **Ernten und Säen beim Spieler**, das Übrige macht der Rundgang, auch das Mähen. |
 | **E31** | Namen auf der Weltkarte (23.12.) | Ergänzt E8: Zuerst stand unter dem Namen in der Landessprache klein der deutsche. Seit v0.60 einheitlich: Jeder Garten heißt nach seiner **Region**, nie nur nach Land oder Stadt. **Auf der Karte steht nur der Name in der Landessprache, ohne Übersetzung**; deutsch Region und Land („Ligurien, Italien“) nennen erst Infokarte und Listen. `check-regions.js` prüft, dass Karte und Paket denselben Namen haben. |
 | **E32** | Roboter (24.12.) | Eigene **Etappe R vor New York**, Mähroboter zuerst. Nur in Regionen, deren Zeit sie hergibt. |
+| **E33** | Zeit bei allem (24.12.) | Erweitert E10: Die Zeit einer Region gilt für **alles**, was dort vorkommt. Keine Anachronismen, außer bei Spaß-Zugaben, die der Spieler selbst wählt und die nichts an Ernte und Zielen ändern. |
 
 ## Was fertig ist
 
