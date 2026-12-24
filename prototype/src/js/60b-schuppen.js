@@ -60,11 +60,35 @@ const engawaBuild = (G, kit, S) => {
 };
 // Werkzeugkiste: Bretter, Beschläge, leicht schräger Deckel
 const kisteBuild = (G) => {
-  const { w: W, d: D, h: H } = KISTE, T = bauTeile(G), holz = FT.holz, dunkel = FT.dunkelholz;
-  T.kasten(W, H - 0.1, D, holz, 0, 0.05 + (H - 0.1) / 2, 0); for (let i = 1; i < 4; i++) T.kasten(W + 0.012, 0.014, D + 0.012, holz + '|0.72', 0, 0.05 + i * (H - 0.1) / 4, 0);
+  // Rot gestrichen, Deckel offen, Werkzeug schaut heraus: Sie ist der Zugang zum Bauen und soll auffallen
+  const { w: W, d: D, h: H } = KISTE, T = bauTeile(G), holz = FT.zinnober, dunkel = FT.dunkelholz;
+  T.kasten(W, H - 0.1, D, holz, 0, 0.05 + (H - 0.1) / 2, 0); T.kasten(W - 0.12, 0.02, D - 0.12, FT.tinte, 0, H - 0.045, 0); for (let i = 1; i < 4; i++) T.kasten(W + 0.012, 0.014, D + 0.012, holz + '|0.72', 0, 0.05 + i * (H - 0.1) / 4, 0);
   [-1, 1].forEach((s) => { T.kasten(0.07, H - 0.04, D + 0.03, dunkel, s * (W / 2 - 0.12), H / 2, 0); T.kasten(0.12, 0.06, D * 0.9, dunkel, s * W * 0.36, 0.03, 0); });
-  T.kasten(W + 0.1, 0.05, D + 0.1, holz + '|1.1', 0, H, 0, 0.06); T.kasten(0.12, 0.12, 0.03, FT.schiefer, 0, H - 0.09, D / 2 + 0.02);
+  { const a = 1.95, lz = -D / 2 - 0.02, u = (v) => [0, H + Math.sin(a) * v, lz + Math.cos(a) * v]; T.kasten(W + 0.06, 0.05, D, holz, ...u(D / 2), -a); T.kasten(W - 0.16, 0.052, 0.05, FT.papier, ...u(D * 0.72), -a); } // Deckel, nach hinten gelehnt
+  T.kasten(0.3, 0.2, 0.02, FT.papier, 0, H * 0.55, D / 2 + 0.02); T.kasten(0.035, 0.13, 0.025, FT.tinte, 0, H * 0.53, D / 2 + 0.025); T.kasten(0.13, 0.05, 0.025, FT.tinte, 0, H * 0.53 + 0.07, D / 2 + 0.025); // Schild mit Hammer
+  T.stab([-0.34, H - 0.1, 0], [-0.5, H + 0.62, -0.06], 0.02, FT.holz); T.kasten(0.17, 0.035, 0.035, FT.holz, -0.505, H + 0.63, -0.06, 0, 0, 0.2); T.stab([-0.08, H - 0.1, -0.05], [-0.02, H + 0.5, -0.1], 0.02, FT.ocker); T.kasten(0.2, 0.09, 0.07, FT.schiefer, -0.02, H + 0.5, -0.1, 0, 0, -0.1);
+  T.stab([0.2, H - 0.1, 0.05], [0.3, H + 0.3, 0.02], 0.018, FT.ocker); T.rund(0.07, 0.07, 0.16, 10, FT.maigruen, 0.4, H, 0.05, Math.PI / 2, 0, 0.3);
   T.fertig(); G.userData.top = H + 0.04; G.userData.solar = []; return { W, D, H, top: H + 0.04 };
+};
+// Hinter der Tür: Werkbank mit Töpfen und Saatgut, Regal mit Gläsern, Werkzeug an den Seiten, Erdsack. f = Höhe des Bodens
+const innenRaum = (T, W, D, f, H) => {
+  const zr = -D / 2 + 0.1, bw = W - 0.24, yb = f + 0.78, bt = Math.min(0.45, D * 0.32);
+  T.kasten(W - 0.2, 0.02, D - 0.2, FT.lehm + '|1.2', 0, f, 0); T.kasten(W - 0.19, H - 0.1, 0.02, FT.papier + '|1.25', 0, f + (H - 0.1) / 2, zr + 0.005); [-1, 1].forEach((s) => T.kasten(0.02, H - 0.1, D - 0.2, FT.papier + '|1.25', s * (W / 2 - 0.1), f + (H - 0.1) / 2, 0)); // hell gestrichen, sonst sieht man im Schatten nichts
+  T.kasten(bw, 0.06, bt, FT.holz, 0, yb, zr + bt / 2); [-1, 1].forEach((s) => T.kasten(0.07, yb - f, bt - 0.05, FT.dunkelholz, s * (bw / 2 - 0.06), (yb + f) / 2, zr + bt / 2)); T.kasten(bw - 0.1, 0.04, bt - 0.08, FT.dunkelholz, 0, f + 0.25, zr + bt / 2);
+  [[-0.4, 0.09, FT.zinnober], [-0.27, 0.065, FT.lehm], [-0.13, 0.09, FT.zinnober], [0.4, 0.09, FT.lehm]].forEach(([a, r, c], i) => { const x = a * bw, z = zr + bt * 0.55; T.rund(r, r * 0.75, r * 1.7, 10, c, x, yb + 0.03 + r * 0.85, z); if (i !== 1) T.geo(new THREE.IcosahedronGeometry(r * 1.25, 0), i ? FT.maigruen : FT.blattgruen, x, yb + 0.05 + r * 2.5, z); });
+  [FT.ocker, FT.papier, FT.maigruen, FT.zinnober].forEach((c, i) => T.kasten(0.085, 0.14, 0.015, c, bw * 0.04 + i * 0.1, yb + 0.095, zr + bt * 0.6, -0.25)); // Saatguttüten
+  const ys = f + 1.24; T.kasten(bw, 0.035, 0.18, FT.dunkelholz, 0, ys, zr + 0.1); [FT.meer, FT.ocker, FT.papier, FT.zinnober, FT.meer].forEach((c, i) => T.rund(0.045, 0.045, 0.11, 8, c, (i - 2) * bw * 0.19, ys + 0.075, zr + 0.1)); // Gläser im Regal
+  [-1, 1].forEach((s) => { const x = s * (W / 2 - 0.13), sp = s > 0; [0.02, 0.3].forEach((v, i) => { const z = v, l = 1.15 - i * 0.12; T.stab([x, f + 0.14, z], [x, f + 0.14 + l, z], 0.017, FT.bronze); if ((i === 0) === sp) T.kasten(0.02, 0.27, 0.18, FT.schiefer, x, f + 0.24, z); else { T.kasten(0.03, 0.035, 0.27, FT.schiefer, x, f + 0.16 + l, z); [-2, -1, 0, 1, 2].forEach((q) => T.kasten(0.014, 0.08, 0.014, FT.schiefer, x, f + 0.21 + l, z + q * 0.058)); } }); T.kasten(0.03, 0.05, 0.5, FT.dunkelholz, s * (W / 2 - 0.105), f + 1.0, 0.16); }); // Werkzeug an beiden Seitenwänden, damit man es von links und rechts sieht
+  T.geo(new THREE.DodecahedronGeometry(0.17, 0).scale(1, 1.25, 0.7), FT.ocker, -bw * 0.3, f + 0.45, zr + bt * 0.55); T.kasten(0.32, 0.18, 0.26, FT.lehm, bw * 0.3, f + 0.36, zr + bt * 0.55);
+};
+// ---------- Türen, die sich bewegen: Schuppen und Glashaus ----------
+// Reines Bild. Ein Blatt dreht sich um seine Angel (dreh, Bogenmaß) oder schiebt sich zur Seite (schieb, m); auf = 0 zu bis 1 offen.
+const tuerSetz = (L, auf) => (L || []).forEach((g) => { const t = g.userData.tuer; if (t.dreh) g.rotation.y = t.dreh * auf; if (t.schieb) g.position.x = t.x + t.schieb * auf; });
+const hofT = { g: null }, TUERST = { hof: 0, shed: 0 };
+const tuerTick = (dt) => {
+  const F = freiWx(), tx = WX.tmax[dI(st.day)], trocken = !F.rain && !F.snow && !eveOn, nah = (x, z, r) => [FIG].concat(DOG.m.visible ? [DOG] : [], CAT.m.visible ? [CAT] : []).some((o) => Math.hypot(o.x - x, o.z - z) < r), zu = (k, L, soll) => { const v = TUERST[k]; if (Math.abs(v - soll) < 0.002 && L[0] && L[0].userData.auf === v) return; TUERST[k] = Math.abs(v - soll) < 0.01 || REDUCE ? soll : v + (soll - v) * Math.min(1, dt * 4); tuerSetz(L, TUERST[k]); if (L[0]) L[0].userData.auf = TUERST[k]; };
+  if (hofT.g) zu('hof', [hofT.g], nah(hofTuer(), hofZ(), 1.15) || (trocken && tx >= 13 && dunkelK() === 0) ? 1 : 0); // Glashaus: offen, wenn jemand hindurchgeht oder zum Lüften an warmen Tagen
+  const L = shedBody.userData.tueren; if (L && L.length && shedBody.visible) { const t = L[0].userData.tuer, [px, pz] = shedW(t.x, SHED.d / 2 + 0.3); zu('shed', L, nah(px, pz, 1) || (trocken && tx >= 8) ? 1 : 0); }
 };
 const shedBuild = (G, kit, fein) => {
   teileWeg(G); G.scale.setScalar(fein || 1); if (stilOf(kit) === 'engawa') return engawaBuild(G, kit, shedDim(kit)); if (stilOf(kit) === 'kiste') return kisteBuild(G);
@@ -81,6 +105,13 @@ const shedBuild = (G, kit, fein) => {
     if (art === 'rippen') { const n = Math.round(W / 0.17), k = Math.round(D / 0.17); for (let i = 0; i < n; i++) T.kasten(0.07, h, D + 0.03, c + '|0.92', -W / 2 + (i + 0.5) * W / n, m, 0); for (let i = 0; i < k; i++) T.kasten(W + 0.03, h, 0.07, c + '|0.92', 0, m, -D / 2 + (i + 0.5) * D / k); }
     if (art === 'steine') { let r = 0; for (let y = h0 + 0.26; y < h1 - 0.03; y += 0.26) { T.kasten(W + 0.012, 0.016, D + 0.012, c + '|0.82', 0, y0 + y, 0); for (let x = -W / 2 + 0.3 + (r++ % 2) * 0.28; x < W / 2 - 0.1; x += 0.56) T.kasten(0.016, 0.25, D + 0.012, c + '|0.82', x, y0 + y - 0.13, 0); } }
   };
+  // Der Baukörper ist hohl und hat an der Tür ein Loch: Was über die ganze Breite oder Tiefe geht, wird in Rückwand, Seiten und Vorderwand zerlegt.
+  const dop = kit.door === 'doppel', tb = dop ? Math.min(1.55, W - 0.75) : 0.95, th = Math.min(1.76, H - 0.17), tx = dop ? -W * 0.06 : -W * 0.18, zt = fz + 0.03, tm = y0 + th / 2 + 0.02;
+  const b2 = Math.max(tb, 1.3), xx = Math.max(-W / 2 + b2 / 2 + 0.12, tx), loch = naya ? [xx + 0.03, xx + b2 / 2 - 0.02, y0 + th] : [tx - tb / 2 + 0.02, tx + tb / 2 - 0.02, y0 + th], voll = T.kasten;
+  const vornStueck = (x0, x1, h, d, c, y, z) => { const [a, b, o] = loch, u = y - h / 2, v = y + h / 2, teil = (p, q, r, s) => { if (q - p > 0.004 && s - r > 0.004) voll(q - p, s - r, d, c, (p + q) / 2, (r + s) / 2, z); }; if (x1 <= a || x0 >= b || u >= o) return teil(x0, x1, u, v); teil(x0, Math.max(x0, a), u, v); teil(Math.min(x1, b), x1, u, v); teil(Math.max(x0, a), Math.min(x1, b), o, v); };
+  T.kasten = (w, h, d, c, x, y, z, ...r) => { const quer = w > W * 0.95, tief = d > D * 0.95, t = 0.09; if (r.length || (!quer && !tief) || y + h / 2 < y0 + 0.13) return voll(w, h, d, c, x, y, z, ...r);
+    if (tief) { voll(w, h, t, c, x, y, z - d / 2 + t / 2); vornStueck(x - w / 2, x + w / 2, h, t, c, y, z + d / 2 - t / 2); }
+    if (quer) { const l = tief ? d - 2 * t : d; [-1, 1].forEach((s) => voll(t, h, l, c, x + s * (w / 2 - t / 2), y, z)); } };
   T.kasten(W, H, D, wand, 0, y0 + H / 2, 0);
   if (rust) { // Bruchstein mit Putz: Sockel, Ecksteine und Stellen, an denen der Putz fehlt
     T.kasten(W + 0.1, 0.3, D + 0.1, stein, 0, 0.15, 0); const rnd = kroneRnd(41);
@@ -100,18 +131,20 @@ const shedBuild = (G, kit, fein) => {
     T.kasten(0.95, 0.08, 0.34, stein + '|1.1', kit.door === 'doppel' ? -W * 0.06 : -W * 0.18, 0.04, fz + 0.2);
   }
   // ---- Tür ----
-  const dop = kit.door === 'doppel', tb = dop ? Math.min(1.55, W - 0.75) : 0.95, th = Math.min(1.76, H - 0.17), tx = dop ? -W * 0.06 : -W * 0.18, zt = fz + 0.03, tm = y0 + th / 2 + 0.02;
-  if (naya) { // Schiebetüren mit Gitter
-    const b2 = Math.max(tb, 1.3), xx = Math.max(-W / 2 + b2 / 2 + 0.12, tx); T.kasten(b2 + 0.12, 0.08, 0.09, balken, xx, y0 + th + 0.05, zt); T.kasten(b2 + 0.12, 0.04, 0.09, balken, xx, y0 + 0.02, zt);
-    [-1, 1].forEach((s) => { const px = xx + s * b2 / 4, pz = zt + (s > 0 ? 0.022 : 0), w = b2 / 2 + 0.02; T.kasten(w, th * 0.36, 0.03, tuer, px, y0 + 0.04 + th * 0.18, pz); glas(w - 0.06, th * 0.6, 0.015, px, y0 + 0.04 + th * 0.67, pz);
-      [-1, 0, 1].forEach((q) => T.kasten(q ? 0.05 : 0.022, th * 0.62, 0.035, tuer + '|0.85', px + q * (w / 2 - 0.025), y0 + 0.04 + th * 0.67, pz)); [0.37, 0.52, 0.67, 0.82, 0.97].forEach((f) => T.kasten(w, f > 0.9 || f < 0.4 ? 0.05 : 0.02, 0.035, tuer + '|0.85', px, y0 + 0.04 + th * f, pz)); });
+  T.kasten = voll; innenRaum(T, W, D, y0 + (naya ? 0.02 : rust ? 0.05 : 0.13), H);
+  const TL = [], blatt = (ax, m) => { const g = new THREE.Group(), Q = bauTeile(g, new THREE.Matrix4().makeTranslation(-ax, 0, -zt)); g.position.set(ax, 0, zt); g.userData.tuer = { ...m, x: ax }; G.add(g); TL.push([g, Q]); return Q; }; // Türblatt mit eigener Angel
+  if (naya) { // Schiebetüren mit Gitter, die rechte läuft hinter die linke
+    T.kasten(b2 + 0.12, 0.08, 0.09, balken, xx, y0 + th + 0.05, zt); T.kasten(b2 + 0.12, 0.04, 0.09, balken, xx, y0 + 0.02, zt);
+    [-1, 1].forEach((s) => { const px = xx + s * b2 / 4, pz = zt + (s > 0 ? 0.022 : 0), w = b2 / 2 + 0.02, Q = s > 0 ? blatt(px, { schieb: -b2 / 2 }) : T; Q.kasten(w, th * 0.36, 0.03, tuer, px, y0 + 0.04 + th * 0.18, pz); glas(w - 0.06, th * 0.6, 0.015, px, y0 + 0.04 + th * 0.67, pz); if (s > 0) { const m = G.children[G.children.length - 1], g = TL[0][0]; m.position.x -= px; m.position.z -= zt; g.add(m); }
+      [-1, 0, 1].forEach((q) => Q.kasten(q ? 0.05 : 0.022, th * 0.62, 0.035, tuer + '|0.85', px + q * (w / 2 - 0.025), y0 + 0.04 + th * 0.67, pz)); [0.37, 0.52, 0.67, 0.82, 0.97].forEach((f) => Q.kasten(w, f > 0.9 || f < 0.4 ? 0.05 : 0.02, 0.035, tuer + '|0.85', px, y0 + 0.04 + th * f, pz)); });
   } else {
-    T.kasten(tb, th, 0.04, tuer, tx, tm, zt - 0.01); const nb = Math.round(tb / 0.16); for (let i = 1; i < nb; i++) T.kasten(0.014, th - 0.03, 0.045, tuer + '|0.74', tx - tb / 2 + i * tb / nb, tm, zt - 0.008);
+    const fl = (dop ? [-1, 1] : [-1]).map((s) => ({ s, b: dop ? tb / 2 : tb, m: dop ? tx + s * tb / 4 : tx, Q: blatt(tx + s * tb / 2, { dreh: s * 1.5 }) }));
+    fl.forEach(({ b, m, Q }) => { Q.kasten(b - 0.006, th, 0.04, tuer, m, tm, zt - 0.01); const nb = Math.round(b / 0.16); for (let i = 1; i < nb; i++) Q.kasten(0.014, th - 0.03, 0.045, tuer + '|0.74', m - b / 2 + i * b / nb, tm, zt - 0.008); });
     if (rust) { T.kasten(tb + 0.5, 0.2, 0.09, FT.sand, tx, th + 0.12, zt - 0.01); for (let q = 0; q * 0.29 < th; q++) [-1, 1].forEach((s) => T.kasten(q % 2 ? 0.24 : 0.16, 0.27, 0.07, q % 2 ? FT.sand : FT.sand + '|0.88', tx + s * (tb / 2 + (q % 2 ? 0.12 : 0.08)), q * 0.29 + 0.14, zt - 0.015)); T.kasten(tb + 0.3, 0.07, 0.42, FT.schiefer, tx, 0.035, fz + 0.2);
-      [0.3, th - 0.32].forEach((y) => (dop ? [-1, 1] : [-1]).forEach((s) => T.kasten(tb * (dop ? 0.36 : 0.72), 0.045, 0.02, FT.kohle, tx + s * tb * (dop ? 0.3 : 0.12), y, zt + 0.018))); // Beschläge
+      [0.3, th - 0.32].forEach((y) => fl.forEach(({ s, Q }) => Q.kasten(tb * (dop ? 0.36 : 0.72), 0.045, 0.02, FT.kohle, tx + s * tb * (dop ? 0.3 : 0.12), y, zt + 0.018))); // Beschläge
     } else { [-1, 1].forEach((s) => T.kasten(0.09, th + 0.03, 0.06, rahmen, tx + s * (tb / 2 + 0.045), tm, zt)); T.kasten(tb + 0.3, 0.11, 0.07, rahmen, tx, th + 0.07, zt);
-      (dop ? [-1, 1] : [0]).forEach((s) => { const b = dop ? tb / 2 : tb, m = tx + s * tb / 4; [0.28, th - 0.25].forEach((y) => T.kasten(b - 0.1, 0.1, 0.03, rahmen, m, y, zt + 0.02)); const dy = th - 0.63, L = Math.hypot(b - 0.18, dy); T.kasten(0.09, L, 0.028, rahmen, m, 0.02 + th / 2, zt + 0.02, 0, 0, (s > 0 ? 1 : -1) * Math.atan2(b - 0.18, dy)); }); /* Druckstrebe: unten am Scharnier, oben zur Öffnung */ }
-    if (dop) T.kasten(0.02, th - 0.03, 0.05, tuer + '|0.6', tx, tm, zt); T.rund(0.028, 0.028, 0.05, 8, FT.kohle, tx + (dop ? 0.09 : tb * 0.38), th * 0.55, zt + 0.045, Math.PI / 2);
+      fl.forEach(({ s, b, m, Q }) => { [0.28, th - 0.25].forEach((y) => Q.kasten(b - 0.1, 0.1, 0.03, rahmen, m, y, zt + 0.02)); const dy = th - 0.63, L = Math.hypot(b - 0.18, dy); Q.kasten(0.09, L, 0.028, rahmen, m, 0.02 + th / 2, zt + 0.02, 0, 0, (s > 0 ? 1 : -1) * Math.atan2(b - 0.18, dy)); }); /* Druckstrebe: unten am Scharnier, oben zur Öffnung */ }
+    fl[fl.length - 1].Q.rund(0.028, 0.028, 0.05, 8, FT.kohle, tx + (dop ? 0.09 : tb * 0.38), th * 0.55, zt + 0.045, Math.PI / 2);
   }
   // ---- Fenster nach Osten, über dem Regenspeicher ----
   if (kit.win !== 'kein') { const gr = kit.win === 'gross', fh = gr ? 0.72 : 0.5, fb = Math.min(gr ? 0.72 : 0.5, D * 0.3), wz = -D * 0.22, wy = y0 + H - 0.24 - fh / 2, ex = W / 2;
@@ -150,7 +183,7 @@ const shedBuild = (G, kit, fein) => {
   const Tk = tankMass(), zx = Tk.frei ? W / 2 + 0.3 : W / 2 + Tk.off, zy = Tk.frei ? 0.02 : Tk.h + 0.03, zz = 0.3;
   if (naya) regenkette(T, W, [trx, tr_y, trz], rinne);
   else { const px = W / 2 + 0.07, c = FT.schiefer, ym = tr_y - 0.32; T.stab([trx, tr_y, trz], [px, ym, trz], 0.036, c); if (trz !== zz) T.stab([px, ym, trz], [px, ym - 0.05, zz], 0.036, c); const yk = Math.min(ym - 0.08, zy + 0.22); T.stab([px, ym, zz], [px, Tk.frei ? 0 : yk, zz], 0.036, c); if (!Tk.frei) T.stab([px, yk, zz], [zx - Math.max(0, Tk.hw - 0.24), zy - 0.02, zz], 0.036, c); }
-  T.fertig(); G.userData.top = top; G.userData.solar = solar;
+  T.fertig(); TL.forEach(([, Q]) => Q.fertig()); G.userData.tueren = TL.map(([g]) => g); tuerSetz(G.userData.tueren, fein ? 1 : 0); G.userData.top = top; G.userData.solar = solar; // in der Vorschau steht die Tür offen
   return { W, D, H: y0 + H, top };
 };
 let schneeLiegt = () => false; // ab 63-wetter.js

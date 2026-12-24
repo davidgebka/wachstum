@@ -16,6 +16,7 @@ const CHR = {
   pants: ['hose', 'latz', 'shorts', 'rock', 'bade'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
   boots: kleidFarben('boots', CHRC.boots),
   bootArt: ['stiefel', 'sandale', 'gummi'],
+  bade: ['badeanzug', 'zweiteiler', 'badehose'], badeC: kleidFarben('top', CHRC.top), // Badesachen, getrennt von der Alltagskleidung
   hat: ['keiner', 'stroh', 'muetze', 'sonne', 'kranz', 'kappe', 'basecap', 'basken', 'fischer'],
   extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'seidentuch', 'guertel']
 };
@@ -29,6 +30,10 @@ const extraVon = (L) => (L.length > 1 ? L : L[0] || 'keins');
 // besondere Hüte: kommen mit erreichten Zielen, sonst ohne Wirkung
 const HATGOAL = { sonne: 'korbT', kranz: 'folge', kappe: 'fleiss' };
 const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 3, hairC: 2, beard: 'keiner', glasses: 'keine', top: 1, topArt: 'tee', over: 'keins', overC: 2, face: 'normal', pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins', wetter: true };
+// Badesachen: gewählt im Editor (ch.bade, ch.badeC); ohne Wahl nach Kleidung und Bart, in der Farbe des Oberteils
+const badeArt = (ch) => (CHR.bade.includes(ch.bade) ? ch.bade : ch.topArt === 'badeanzug' ? 'badeanzug' : ch.topArt === 'ohne' || (ch.beard && ch.beard !== 'keiner') ? 'badehose' : 'badeanzug');
+const badeFarbe = (ch) => (Number.isInteger(ch.badeC) ? ch.badeC : ch.top);
+const badeKleid = (ch) => Object.assign({}, ch, { topArt: badeArt(ch) === 'badehose' ? 'ohne' : badeArt(ch), top: badeFarbe(ch), badet: true, pants: 'bade', pattern: 'uni', over: 'keins', hat: 'keiner', extra: 'keins', wear: '', feet: 'sandale', bootArt: 'sandale' });
 const chrHatsNow = () => {
   const base = CHR.hat.concat(isFrei('hat:woll') ? ['woll'] : []), rH = typeof REG !== 'undefined' && REG && REG.chr && Array.isArray(REG.chr.hats) ? REG.chr.hats : [];
   rH.forEach((h) => { if (!base.includes(h)) base.push(h); });
@@ -47,6 +52,7 @@ const sanChr = (o) => {
   r.hat = (o.hat === 'woll' || chrHatsNow().includes(o.hat)) ? o.hat : CHR0.hat;
   r.beard = bartVon(bartTeile(o.beard)); r.extra = extraVon(extraListe(o.extra));
   if (o.freckles || o.extra === 'sommersprossen') r.freckles = true; if (o.extra === 'brille' && r.glasses === 'keine') r.glasses = 'rund'; // früher Accessoires
+  if (CHR.bade.includes(o.bade)) r.bade = o.bade; if (Number.isInteger(o.badeC)) r.badeC = idx('badeC', o.badeC);
   r.wetter = o.wetter !== false; // Kleidung nach Wetter
   if (o.own) r.own = true;
   return r;

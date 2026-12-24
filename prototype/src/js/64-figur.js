@@ -329,7 +329,7 @@ const drawChr = (g, ch, pose, f, back, blink, ex) => {
     ell(ex + 2, hy + 13, 3.2, 2.4, shade(skin, 0.86));
     if (sleepy) ell(ex, hy + 19, 5, f ? 6.5 : 4, FIGC.mund); // Gähnen
     else { g.strokeStyle = FIGC.mund; g.lineWidth = 2.6; g.beginPath(); g.arc(ex, hy + 16, 5.5, 0.3, Math.PI - 0.3); g.stroke(); }
-    if (ch.freckles || ch.extra === 'sommersprossen') { g.fillStyle = shade(skin, 0.72); [[-24, 12], [-20, 15], [-17, 11], [17, 11], [20, 15], [24, 12]].forEach(([dx, dy]) => { g.beginPath(); g.arc(ex + dx, hy + dy, 1.3, 0, 7); g.fill(); }); }
+    if (ch.freckles || ch.extra === 'sommersprossen') { g.fillStyle = shade(skin, 0.72); [[-24, 12], [-20, 15], [-17, 11], [17, 11], [20, 15], [24, 12], [-4, 9], [4, 8], [-13, 14], [13, 15], [-14, -9], [-3, -12], [9, -10], [-6, 25], [7, 24]].forEach(([dx, dy]) => { g.beginPath(); g.arc(ex + dx, hy + dy, 1.3, 0, 7); g.fill(); }); }
     if (ch.extra === 'brille') { g.strokeStyle = FIGC.brille; g.lineWidth = 2.2; [-12, 12].forEach((d) => { g.beginPath(); g.arc(ex + d, ey, 8, 0, 7); g.stroke(); }); g.beginPath(); g.moveTo(ex - 4, ey - 1); g.lineTo(ex + 4, ey - 1); g.stroke(); }
   }
   hatShadow();

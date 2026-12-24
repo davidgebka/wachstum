@@ -27,14 +27,14 @@ const jahrTick = (d, hoch) => {
     const c = new THREE.Color(a[1]).lerp(new THREE.Color(b[1]), f), o = (a[2] + (b[2] - a[2]) * f) * (STYLE.abstrakt ? 0.5 : 1);
     U.uJahr.value.set(c.r, c.g, c.b, o); himmelSetzen('#' + new THREE.Color(skyBase).lerp(c, o).getHexString());
   }
-  const w = Math.max(0, 1 - Math.max(0, hoch) / 0.45) * (1 - eveK); // tiefe Sonne wärmt, der Abend kühlt
-  U.uTag.value.set(L.tief[0] * w + L.abend[0] * eveK, L.tief[1] * w + L.abend[1] * eveK, L.tief[2] * w + L.abend[2] * eveK);
+  const w = Math.max(0, 1 - Math.max(0, hoch) / 0.45) * (1 - eveL); // tiefe Sonne wärmt, der Abend kühlt
+  U.uTag.value.set(L.tief[0] * w + L.abend[0] * eveL, L.tief[1] * w + L.abend[1] * eveL, L.tief[2] * w + L.abend[2] * eveL);
 };
 let bgHills = null, bgHillPaths = [];
 const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
 if (LIC.schattenArt === 'karte') STYLE.karteAn(R, sunL, LIC, scene);
-let eveK = 0; // Abendstimmung 0–1 (85h-strom.js)
+let eveK = 0, eveL = 0; // Abendstimmung 0–1: Himmel und Lichter, Licht auf dem Garten (85h-strom.js)
 const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: typeof c === 'string' && c.startsWith('#') && typeof palSnap === 'function' ? palSnap(c) : c }, o || {}));
 // Rasen, Wege, Kompass
 const groundG = new THREE.Group(); scene.add(groundG);

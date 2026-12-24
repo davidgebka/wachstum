@@ -47,3 +47,19 @@ test('Im Browser: Merkmal in „Planen“ wählt die Pflanze, „Zentrieren“ b
   await tx('(o.wxNow.cover = 1, o.SPASS.next = 1e12, o.CMD.spass("schneemann"))'); await expect.poll(() => page.evaluate(() => { window.__api.tx((o) => { o.wxNow.cover = 1; }); return !!window.__st.sm && window.__api.tx((o) => !o.SPASS.k && o.smG.visible); }), { timeout: 25000 }).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('Badesachen: eigene Wahl, getrennt vom Alltag; ohne Wahl wie früher', async () => {
+  const r = await rechner({}).evaluate(() => {
+    const E = window.__E, san = E('sanChr'), bk = E('badeKleid'), C0 = E('CHR0'), an = (o) => { const c = san(Object.assign({}, C0, o)), b = bk(c); return [b.topArt, b.pants, b.top, c.topArt, c.pants]; };
+    return { frei: an({ top: 2 }), bart: an({ beard: 'vollbart' }), wahl: an({ beard: 'vollbart', bade: 'zweiteiler', badeC: 3 }), hose: an({ bade: 'badehose', topArt: 'pulli' }), unsinn: an({ bade: 'x', badeC: 'y' }) };
+  });
+  expect(r).toEqual({ frei: ['badeanzug', 'bade', 2, 'tee', 'latz'], bart: ['ohne', 'bade', 1, 'tee', 'latz'], wahl: ['zweiteiler', 'bade', 3, 'tee', 'latz'], hose: ['ohne', 'bade', 1, 'pulli', 'latz'], unsinn: ['badeanzug', 'bade', 1, 'tee', 'latz'] });
+});
+
+test('Dunkelheit: Regionen mit fester Uhrzeit folgen dem Sonnenstand, alle anderen zeigen immer Tag', async () => {
+  for (const region of REGIONEN) {
+    const r = await rechner({ region }).evaluate(() => { const E = window.__E; return { uhr: (E('REG').scene || {}).uhr, k: [172, 290, 350].map((d) => { E('st').day = d; return E('dunkelK()'); }) }; });
+    if (r.uhr == null) expect(r.k).toEqual([0, 0, 0]);
+    else { expect(r.k[0]).toBe(0); expect(r.k[1]).toBeGreaterThan(0.2); expect(r.k[1]).toBeLessThan(r.k[2]); }
+  }
+});

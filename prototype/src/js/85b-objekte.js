@@ -47,8 +47,9 @@ const objDef = (k) => {
   }
   if (k === 'shed') {
     const grp = (lbl, items) => { const f = items.filter(Boolean); return f.length ? [['_h', lbl]].concat(f) : []; };
-    return { t: amHaus() ? 'Veranda (Engawa)' : SHN().n, i: GARD.build ? buildLine(GARD.build) : !GIBT.huette ? 'Hier liegen Werkzeug und Saatgut.' : ({ solar: 'Werkbank, Saatgut und Strom vom Dach.', netz: 'Werkbank, Saatgut und Strom aus dem Haus.', ohne: 'Werkbank und Saatgut. Strom gibt es hier oben nicht.' })[stromArt()],
+    return { t: amHaus() ? 'Veranda (Engawa)' : SHN().n, i: GARD.build ? buildLine(GARD.build) : !GIBT.huette ? 'Hier fängt alles Bauen an: Beete, Möbel, Lampen und Technik.' : ({ solar: 'Werkbank, Saatgut und Strom vom Dach.', netz: 'Werkbank, Saatgut und Strom aus dem Haus.', ohne: 'Werkbank und Saatgut. Strom gibt es hier oben nicht.' })[stromArt()],
       a: [].concat(
+        GIBT.huette ? [] : [['bauen', 'Bauen und einrichten', true]],
         grp(SHN().n, [
           GIBT.huette && ['shedKit', GARD.build ? 'Baustelle ansehen' : SHN().n + ' gestalten', true],
           GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null,
@@ -58,7 +59,7 @@ const objDef = (k) => {
         ]),
         grp('Garten', [
           cz && MEAD.mesh && !FIG.mow ? ['mow', WTXT().tun, true] : null,
-          ['bauen', 'Alle Bau-Optionen …', true]
+          GIBT.huette && ['bauen', 'Alle Bau-Optionen …', true]
         ].concat(haltActs(), typeof shedActs === 'function' ? shedActs() : []))
       ) };
   }

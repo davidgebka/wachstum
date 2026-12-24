@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.61",
-    "generatedAt": "2026-12-24T08:16:49.536Z",
+    "version": "0.63",
+    "generatedAt": "2026-12-24T09:29:15.611Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -2573,7 +2573,7 @@
           "oliv",
           "maigruen",
           "holz",
-          "sand"
+          "meer"
         ],
         "horizont": "schieferblau",
         "abstrakt": {
@@ -2629,12 +2629,12 @@
         ],
         "path": "#d9ccb0",
         "lawn": {
-          "win": "#9a9690",
-          "spr": "#9a9690",
-          "sum": "#9a9690",
-          "dry": "#9a9690",
-          "aut": "#9a9690",
-          "side": "#8b9440"
+          "win": "#2b2422",
+          "spr": "#2b2422",
+          "sum": "#2b2422",
+          "dry": "#2b2422",
+          "aut": "#2b2422",
+          "side": "#9ec466"
         }
       },
       "scene": {
@@ -2655,6 +2655,13 @@
         "polarlicht": [
           255,
           100
+        ],
+        "uhr": 18,
+        "nacht": [
+          "#1c1716",
+          "#2a4468",
+          "#3d6597",
+          "#6fb0b5"
         ],
         "hills": [
           {
@@ -4432,12 +4439,13 @@
       "strom": "netz",
       "gelaende": {
         "innen": "haus",
+        "rahmen": "schnee",
         "gruen": true,
         "hof": {
           "d": 3.2,
           "tuer": 2.2,
           "topf": 4.7,
-          "boden": "oliv",
+          "boden": "maigruen",
           "bluete": {
             "c": "schieferblau",
             "von": 158,

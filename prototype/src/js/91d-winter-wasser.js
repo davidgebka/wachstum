@@ -10,8 +10,6 @@ SAYS.abkuehl = ['Einmal kaltes Wasser ins Gesicht.', 'Puh, das war nötig.', 'Re
 const SPASS = { k: '', t0: 0, bis: 0, n: 0, tag: {}, next: 0, ort: null, warf: 0 };
 const schneeDa = () => !st.roots && freiWx().cover > 0.12; // Schnee, wo die Figur hin kann: im Garten oder im Hof vor dem Glas
 const heissJetzt = (ab) => WX.tmax[dI(st.day)] >= ab && !wxNow.rain && !wxNow.snow;
-// Badesachen: wer schon welche trägt, behält sie; sonst Badeanzug oder Badehose
-const badeKleid = (ch) => Object.assign({}, ch, { topArt: ['ohne', 'badeanzug'].includes(ch.topArt) ? ch.topArt : ch.beard && ch.beard !== 'keiner' ? 'ohne' : 'badeanzug', pants: 'bade', over: 'keins', hat: 'keiner', extra: 'keins', wear: '', feet: 'sandale' });
 
 // ---- Schneemann: st.sm = { x, z, y, d }, schmilzt mit der Schneedecke ----
 const smG = new THREE.Group(); smG.visible = false; scene.add(smG); let smK = '';

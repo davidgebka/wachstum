@@ -27,7 +27,8 @@ const refresh = (force, quiet, keepPanel) => {
   treeNow = GARD.trees.map((t) => { buildTree3(t, groupsAt(t, d)); return treeLook3(t, d); }).filter(Boolean).concat(waldZeigen(d));
   // Sonne und Schatten
   const s = sunAt(d, st.sun ? st.hour : mittag() + 5 / 3), v = sunVec(s); sunL.userData.hoch = s.el;
-  sunL.position.copy(v.clone().multiplyScalar(LIC.sonneAbstand)); sunL.userData.base = s.el > 0 ? STYLE.c('sonneStaerke') : STYLE.c('sonneStaerkeNacht'); sunL.intensity = sunL.userData.base * (1 - STYLE.c('sonneAbendMinus') * eveK);
+  const mond = dunkelK(); // wo es im Bild dunkel wird, kommt das Licht vom Mond hoch oben statt flach über den Boden
+  sunL.position.copy((mond ? v.clone().lerp(sunVec({ az: s.az, el: 0.75 }), mond).normalize() : v.clone()).multiplyScalar(LIC.sonneAbstand)); sunL.userData.base = s.el > 0 ? STYLE.c('sonneStaerke') : STYLE.c('sonneStaerkeNacht'); sunL.intensity = sunL.userData.base * (1 - STYLE.c('sonneAbendMinus') * eveL);
   sunG.visible = st.sun && !quiet;
   if (st.sun) {
     const dm0 = domeOf(), pts = [];

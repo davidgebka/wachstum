@@ -16,7 +16,7 @@ const PUP_KAT = (() => {
     uni: 'uni', streifen: 'Streifen', karo: 'Karo', passe: 'Lopapeysa',
     hose: 'Hose', latz: 'Latzhose', shorts: 'Shorts', rock: 'Rock',
     stiefel: 'Stiefel', sandale: 'Sandalen', gummi: 'Gummistiefel',
-    keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch', guertel: 'Gürtel', oberlippe: 'Oberlippe', kinn: 'Kinn', wangen: 'Wangen', ohne: 'ohne', badeanzug: 'Badeanzug', bade: 'Badehose',
+    keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch', guertel: 'Gürtel', oberlippe: 'Oberlippe', kinn: 'Kinn', wangen: 'Wangen', ohne: 'ohne', badeanzug: 'Badeanzug', bade: 'Badehose', badehose: 'Badehose', zweiteiler: 'Zweiteiler',
   };
   return {
     labels,
@@ -37,7 +37,7 @@ const PUP_KAT = (() => {
       kapuze: { n: 'Kapuze', full: true, origin: 'Regenwetter' },
       sugegasa: { n: 'Sugegasa', full: true, origin: '東北 (Tōhoku)', unlock: 'hat:sugegasa' },
     }),
-    top: mk({ tee: { n: 'Shirt' }, hemd: { n: 'Hemd' }, pulli: { n: 'Pullover', long: true }, jacke: { n: 'Hemdjacke', long: true }, regen: { n: 'Regenjacke', long: true, coat: true }, winter: { n: 'Wintermantel', long: true, coat: true }, ohne: { n: 'ohne', haut: true }, badeanzug: { n: 'Badeanzug', haut: true } }), // haut: Arme ohne Ärmel
+    top: mk({ tee: { n: 'Shirt' }, hemd: { n: 'Hemd' }, pulli: { n: 'Pullover', long: true }, jacke: { n: 'Hemdjacke', long: true }, regen: { n: 'Regenjacke', long: true, coat: true }, winter: { n: 'Wintermantel', long: true, coat: true }, ohne: { n: 'ohne', haut: true }, badeanzug: { n: 'Badeanzug', haut: true }, zweiteiler: { n: 'Zweiteiler', haut: true } }), // haut: Arme ohne Ärmel
     // Zweite Schicht über dem Oberteil (Etappe F4b, R2-1.1), vorn offen gezeichnet (drawUeber). long: Ärmel, saum: Länge unter dem Hosenbund,
     // band: Kante am Verschluss, taschen: Anzahl, leicht: bleibt auch bei Hitze an. unlock: Stück einer Region (REG.frei), anderswo später frei (12c-frei.js)
     over: mk({ keins: { n: 'keins' }, weste: { n: 'Weste', saum: 3, taschen: 2, knoepfe: true, leicht: true }, strick: { n: 'Strickjacke', long: true, saum: 5, band: 'dunkel', knoepfe: true, bund: true },

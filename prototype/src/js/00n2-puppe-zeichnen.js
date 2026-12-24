@@ -77,8 +77,9 @@ const NATIV_PUP = (() => {
     // zweite Schicht: nicht unter Regenjacke und Wintermantel; bei Hitze bleiben nur leichte Stücke an
     const ueb = PUP_KAT.over.get(ch.over), mitUeb = ueb && ch.over !== 'keins' && top !== 'regen' && top !== 'winter' && !(w === 'heiss' && !ueb.leicht);
     const over = mitUeb ? ch.over : 'keins', overCol = pickIdx(CHR.overC, ch.overC, topCol), aLong = !!((PUP_KAT.top.get(top) || {}).long || (mitUeb && ueb.long)), aCol = mitUeb && ueb.long ? overCol : (PUP_KAT.top.get(top) || {}).haut ? skin : topCol;
-    if (top === 'ohne') topCol = skin;
-    const bade = bottom === 'bade'; if (bade) bottom = 'shorts'; // Badehose: Schnitt der Shorts mit Bund und Streifen
+    // Badesachen (badeKleid in 50-zustand.js): bade 'hose' = Badeshorts mit Bund, Kordel und Punkten, 'slip' = Unterteil von Badeanzug und Zweiteiler, in einer Farbe mit dem Oberteil
+    const badeCol = topCol, bade = bottom === 'bade' ? (top === 'badeanzug' || top === 'zweiteiler' ? 'slip' : 'hose') : ''; if (bade) { bottom = 'shorts'; if (bade === 'slip') bottomCol = badeCol; else if (ch.badet) bottomCol = badeCol; }
+    if (top === 'ohne' || top === 'zweiteiler') topCol = skin;
     if (top === 'regen' && rg.schnitt === 'anzug') { bottom = 'hose'; bottomCol = dk(topCol, 0.08); }
 
     let angle = (ex && ex.angle) || (back ? 'b' : (ex && ex.side ? 's' : 'f'));
@@ -91,7 +92,7 @@ const NATIV_PUP = (() => {
     const bob = pose === 'walk' ? (f % 2 ? -2.2 : 0.8) : (pose === 'idle' && f % 2 ? -1.0 : 0);
     const kneel = pose === 'kneel' ? 24 : (pose === 'sit' ? (ex && ex.boden ? 58 : 22) : 0);
     const scrape = pose === 'scrape' ? [0, 1, 0.3, -0.8][f % 4] : 0; // ein Fuß scharrt vor und zurück
-    return { P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
+    return { P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, badeCol, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
   };
 
   const drawBezList = (g, list, roleMap, opts) => {
@@ -628,13 +629,24 @@ const NATIV_PUP = (() => {
     const w = dx ? 23 : 13; g.fillStyle = c.skin; g.beginPath(); g.moveTo(cx - w + (dx ? 6 : 2), ty - 0.5); g.lineTo(cx + w - (dx ? 6 : 2), ty - 0.5); g.quadraticCurveTo(cx + w + 1, ty + 3, cx + w + 1, ty + 15); g.quadraticCurveTo(cx, ty + 19, cx - w - 1, ty + 15); g.quadraticCurveTo(cx - w - 1, ty + 3, cx - w + (dx ? 6 : 2), ty - 0.5); g.closePath(); g.fill();
     g.fillStyle = c.topCol; (dx ? [-dx, dx] : [0]).forEach((x) => g.fillRect(cx + x - 2.6, ty - 0.5, 5.2, 19));
   };
+  // Zweiteiler: sportliches Oberteil mit Trägern; Slip: Unterteil von Badeanzug und Zweiteiler; Punkte auf der Badehose
+  const badeTop = (g, c, cx, ty, dx) => {
+    const w = dx ? 24 : 18, D = dk(c.badeCol, 0.2); g.fillStyle = c.badeCol; (dx ? [-dx, dx] : [0]).forEach((x) => g.fillRect(cx + x - 2.6, ty - 0.5, 5.2, 14));
+    g.beginPath(); g.moveTo(cx - w, ty + 12); g.quadraticCurveTo(cx, ty + 16, cx + w, ty + 12); g.lineTo(cx + w, ty + 26); g.quadraticCurveTo(cx, ty + 29, cx - w, ty + 26); g.closePath(); g.fill();
+    g.strokeStyle = D; g.lineWidth = 1.6; g.beginPath(); g.moveTo(cx - w, ty + 24); g.quadraticCurveTo(cx, ty + 27, cx + w, ty + 24); g.stroke();
+  };
+  const badeSlip = (g, c, cx, by) => {
+    g.fillStyle = c.bottomCol; g.beginPath(); g.moveTo(cx - 23, by - 2); g.lineTo(cx + 23, by - 2); g.lineTo(cx + 23.5, by + 7); g.quadraticCurveTo(cx + 9, by + 11, cx + 5, by + 19); g.quadraticCurveTo(cx, by + 21, cx - 5, by + 19); g.quadraticCurveTo(cx - 9, by + 11, cx - 23.5, by + 7); g.closePath(); g.fill();
+    if (c.top === 'zweiteiler') { g.fillStyle = dk(c.bottomCol, 0.2); rrect(g, cx - 23, by - 2, 46, 3, 1.4); g.fill(); }
+  };
+  const badePunkte = (g, c, L, x, y) => { g.fillStyle = c.P.cream; L.forEach(([a, b]) => { g.beginPath(); g.arc(x + a, y + b, 1.9, 0, 7); g.fill(); }); };
   // Bein im Sitzen: Hüfte -> Knie -> Knöchel. Hosenbein, Shorts (bis kurz vors Knie) und Rock (deckt nur den Schenkel) unterscheiden sich im Stoff.
   const sitzBein = (g, c, hx, hy, kx, ky, ax, fy, far, dir) => {
     const kurz = c.bottom === 'shorts' || c.bottom === 'rock', stoff = far ? dk(c.bottomCol, 0.25) : c.bottomCol, haut = far ? dk(c.skin, 0.15) : c.skin;
     const zug = (pts, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(...pts[0]); pts.slice(1).forEach((q) => g.lineTo(...q)); g.stroke(); };
     g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
     zug([[hx, hy], [kx, ky], [ax, fy - 10]], 13, kurz ? haut : stoff);
-    if (kurz) zug([[hx, hy], [hx + (kx - hx) * 0.8, hy + (ky - hy) * 0.8]], 18, stoff); else zug([[hx, hy], [kx, ky + 1]], 17.5, stoff);
+    if (c.bade === 'slip') zug([[hx, hy], [kx, ky]], 16, haut); else if (kurz) zug([[hx, hy], [hx + (kx - hx) * 0.8, hy + (ky - hy) * 0.8]], 18, stoff); else zug([[hx, hy], [kx, ky + 1]], 17.5, stoff);
     if (!kurz) { g.fillStyle = far ? dk(c.bottomCol, 0.14) : lt(c.bottomCol, 0.26); rrect(g, ax - 8, fy - 15, 16, 5.2, 2); g.fill(); }
     g.restore(); drawFoot(g, ax, fy, dir || 1, far, c);
   };
@@ -677,6 +689,9 @@ const NATIV_PUP = (() => {
     g.restore();
   };
 
+  // Sommersprossen vom Mund aus: [rechts, unten, Größe]; v von vorn, s im Profil
+  const SPR = { v: [[-15, -9], [-12, -6, 1], [-9, -8], [-12, -11, 0.7], [-7, -5, 0.7], [-16, -4, 0.7], [-3.6, -8.6, 0.8], [0.4, -11, 0.8], [3.4, -9, 0.7], [7, -5, 0.7], [9, -8], [12, -6, 1], [15, -9], [12, -11, 0.7], [16, -4, 0.7], [-11, 0, 0.7], [11, 0.4, 0.7], [-5, 6, 0.7], [4, 7, 0.7], [-11, -26, 0.8], [-5, -28, 0.7], [1, -25.5, 0.8], [7, -27.5, 0.7], [12, -25, 0.8]],
+    s: [[-3, -8], [-6, -6, 1], [-9, -8], [-12, -6, 0.7], [-7, -10, 0.7], [-4, -4, 0.7], [-10, -3, 0.7], [-14, -9, 0.7], [-6, 5, 0.7], [-3, -25, 0.8], [-8, -27, 0.7], [-12, -24, 0.8]] };
   // ---------- Gesichter (Katalog PUP_KAT.face, R2-1.2): ersetzen Auge, Braue, Nase und Mund des Grundgesichts ----------
   const drawGesicht = (g, c, F) => {
     const k = c.face, side = c.angle === 's', q = c.angle === 'q', dunkel = luma(c.skin) < 0.25, ink = dunkel ? TOPF.tinte : c.P.ink, lin = ink, falte = dunkel ? lt(c.skin, 0.16) : dk(c.skin, 0.3), haar = c.hairCol, tief = side ? 0.45 : 1;
@@ -791,7 +806,7 @@ const NATIV_PUP = (() => {
           drawFoot(g, lx + 12, fy, 1, far, c);
         } else {
           if (c.bottom === 'shorts' || c.bottom === 'rock') {
-            g.fillStyle = far ? skinD : c.skin; rrect(g, lx - 6.5, syBot - 5, 13, Math.max(10, fy - syBot + 5), 5.5); g.fill();
+            const bo = c.bade === 'slip' ? by + 8 : syBot - 5; g.fillStyle = far ? skinD : c.skin; rrect(g, lx - 6.5 - (c.bade === 'slip' ? 1.5 : 0), bo, c.bade === 'slip' ? 16 : 13, Math.max(10, fy - bo), 5.5); g.fill();
           } else {
             g.fillStyle = far ? botD : c.bottomCol; rrect(g, lx - 8.5, by + 8, 17, Math.max(12, fy - by - 12), 5.5); g.fill();
             g.fillStyle = far ? dk(c.bottomCol, 0.14) : botL; rrect(g, lx - 9, fy - 14, 18, 5.5, 2); g.fill();
@@ -803,9 +818,11 @@ const NATIV_PUP = (() => {
       else { drawSideLeg(fx0, true); drawSideLeg(fx1, false); }
       // Hose/Rock Seitenblock
       if (c.pose === 'sit') { g.fillStyle = c.bottomCol; rrect(g, cx - 16, by - 2, 30, 20, 8); g.fill(); }
+      else if (c.bade === 'slip') { g.fillStyle = c.bottomCol; g.beginPath(); g.moveTo(cx - 15, by - 2); g.lineTo(cx + 15, by - 2); g.lineTo(cx + 14, by + 9); g.quadraticCurveTo(cx + 4, by + 13, cx - 3, by + 19); g.quadraticCurveTo(cx - 15, by + 19, cx - 16, by + 8); g.closePath(); g.fill(); }
       else if (c.bottom === 'shorts') {
         g.fillStyle = c.bottomCol; rrect(g, cx - 14.5, by, 29, 36, 5); g.fill();
-        g.fillStyle = c.bade ? P.cream : botL; rrect(g, cx - 15, syBot - 7, 30, c.bade ? 3 : 7, 2.5); g.fill(); if (c.bade) { rrect(g, cx - 14.5, by, 29, 4, 2); g.fill(); }
+        if (c.bade) { badePunkte(g, c, [[-9, 12], [0, 17], [9, 12], [-6, 23], [6, 23]], cx, by); rrect(g, cx - 14.5, by, 29, 5, 2); g.fill(); rrect(g, cx - 15, syBot - 4, 30, 3.4, 1.6); g.fill(); }
+        else { g.fillStyle = botL; rrect(g, cx - 15, syBot - 7, 30, 7, 2.5); g.fill(); }
       } else if (c.bottom === 'rock') {
         g.fillStyle = c.bottomCol; g.beginPath(); g.moveTo(cx - 14, by); g.lineTo(cx + 14, by);
         g.quadraticCurveTo(cx + 26, by + 22, cx + 27, by + 39); g.quadraticCurveTo(cx, by + 44, cx - 25, by + 39);
@@ -832,7 +849,7 @@ const NATIV_PUP = (() => {
       if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4; y < by + 3; y += 8.2) g.fillRect(cx - 26, y, 52, 3.5); }
       else if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let x = cx - 22; x < cx + 22; x += 10) g.fillRect(x, ty, 3.5, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 26, y, 52, 3.5); }
       g.restore();
-      if (c.top === 'badeanzug') traeger(g, c, cx + 1, ty, 0);
+      if (c.top === 'badeanzug') traeger(g, c, cx + 1, ty, 0); else if (c.top === 'zweiteiler') badeTop(g, c, cx + 1, ty, 0);
       if (c.top === 'pulli') { g.fillStyle = topD; rrect(g, cx - 16, by - 5, 32, 8, 2.5); g.fill(); }
       else if (c.top === 'jacke') {
         // Hemdjacke: Kragen & kleine Hüfttasche im Seitenprofil
@@ -891,8 +908,8 @@ const NATIV_PUP = (() => {
         g.fillStyle = c.bottomCol; rrect(g, cx - 22, by - 3, 44, 18, 8); g.fill();
         if (c.bottom === 'rock') { g.beginPath(); g.moveTo(cx - 21, by); g.lineTo(cx + 21, by); g.lineTo(cx + 25 + vx, by + 21); g.quadraticCurveTo(cx + vx, by + 27, cx - 25 + vx, by + 21); g.closePath(); g.fill(); }
       } else if (c.pose === 'kneel') {
-        g.fillStyle = c.bottomCol;
-        rrect(g, cx - 22, by - 2, 44, 34, 7); g.fill();
+        g.fillStyle = c.bade === 'slip' ? c.skin : c.bottomCol;
+        rrect(g, cx - 22, by - 2, 44, 34, 7); g.fill(); if (c.bade === 'slip') badeSlip(g, c, cx, by);
         g.fillStyle = c.bottom === 'shorts' || c.bottom === 'rock' ? c.skin : botD;
         rrect(g, cx - 23, by + 26, 46, 18, 8); g.fill();
         drawFoot(g, cx - 18, fy, -1, false, c);
@@ -902,20 +919,22 @@ const NATIV_PUP = (() => {
           const lx = cx + ox + (i ? c.scrape * 5 : 0), wLift = c.pose === 'walk' ? (i ? -c.stride * 4.5 : c.stride * 4.5) : i && c.scrape ? -2 : 0;
           const far = (isQ && i === 1) || (isQb && i === 0);
           if (c.bottom === 'shorts' || c.bottom === 'rock') {
+            const slip = c.bade === 'slip', bo = slip ? by + 6 : syBot - 5, bw = slip ? 11 : 7.5;
             g.fillStyle = far ? skinD : c.skin;
-            g.beginPath(); g.moveTo(lx - 7.5, syBot - 5); g.lineTo(lx + 7.5, syBot - 5); g.lineTo(lx + 6, fy + dyFoot + wLift - 2); g.lineTo(lx - 6, fy + dyFoot + wLift - 2); g.closePath(); g.fill();
+            g.beginPath(); g.moveTo(lx - bw, bo); g.lineTo(lx + bw, bo); g.lineTo(lx + 6, fy + dyFoot + wLift - 2); g.lineTo(lx - 6, fy + dyFoot + wLift - 2); g.closePath(); g.fill();
           }
           drawFoot(g, lx + (isQ ? 2 : isQb ? -2 : 0), fy + dyFoot + wLift, fdir, far, c);
         });
       }
 
       // Hose / Shorts / Rock / Latzhose
-      if (c.pose === 'sit') { /* Beine sind schon gezeichnet */ } else if (c.bottom === 'shorts') {
+      if (c.pose === 'sit') { /* Beine sind schon gezeichnet */ } else if (c.bade === 'slip') { if (c.pose !== 'kneel') badeSlip(g, c, cx, by); } else if (c.bottom === 'shorts') {
         g.fillStyle = c.bottomCol; rrect(g, cx - 24, by, 48, 19, 5); g.fill();
         [-12.5, 12.5].forEach((ox, i) => {
           const lx = cx + ox, far = (isQ && i === 1) || (isQb && i === 0);
           g.fillStyle = far ? botD : c.bottomCol; rrect(g, lx - 12, by + 5, 24, 31, 4); g.fill();
-          g.fillStyle = c.bade ? P.cream : far ? c.bottomCol : botL; rrect(g, lx - 12.5, syBot - 6.5, 25, c.bade ? 3 : 6.5, c.bade ? 1.4 : 2.2); g.fill();
+          if (c.bade) badePunkte(g, c, [[-6, 13], [4, 18], [-5, 24], [6, 27]], lx, by);
+          g.fillStyle = c.bade ? P.cream : far ? c.bottomCol : botL; rrect(g, lx - 12.5, syBot - (c.bade ? 4 : 6.5), 25, c.bade ? 3.4 : 6.5, c.bade ? 1.4 : 2.2); g.fill();
         });
         if (c.bade) { g.fillStyle = P.cream; rrect(g, cx - 23, by, 46, 5.5, 2.5); g.fill(); if (!isBack) { g.strokeStyle = P.cream; g.lineWidth = 1.8; g.beginPath(); g.moveTo(cx - 1, by + 5); g.lineTo(cx - 4, by + 14); g.moveTo(cx + 1, by + 5); g.lineTo(cx + 4, by + 13); g.stroke(); } }
       } else if (c.bottom === 'rock') {
@@ -968,7 +987,7 @@ const NATIV_PUP = (() => {
       if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4.5; y < by + 3; y += 8.0) g.fillRect(cx - 35, y, 70, 3.5); }
       else if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.32)'; for (let x = cx - 28; x < cx + 28; x += 10) g.fillRect(x, ty, 3.6, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 35, y, 70, 3.6); }
       g.restore();
-      if (c.top === 'badeanzug') traeger(g, c, cx, ty, 11);
+      if (c.top === 'badeanzug') traeger(g, c, cx, ty, 11); else if (c.top === 'zweiteiler') badeTop(g, c, cx, ty, 11);
       else if (c.top === 'ohne') { g.strokeStyle = dk(c.skin, 0.16); g.lineWidth = 1.4; g.lineCap = 'round'; [-1, 1].forEach((s) => { g.beginPath(); g.moveTo(cx + s * tw, ty + 18); g.quadraticCurveTo(cx + s * (tw + 0.5), ty + 34, cx + s * (tw - 1.5), by - 1); g.stroke(); if (!isBack) { g.beginPath(); g.moveTo(cx + s * 4, ty + 11); g.quadraticCurveTo(cx + s * 9, ty + 9, cx + s * 14, ty + 10); g.stroke(); } }); }
       if (c.top === 'hemd' && !isBack) {
         g.fillStyle = topD; g.fillRect(cx - 1.5, ty + 8, 3, by - ty - 6);
@@ -1012,7 +1031,7 @@ const NATIV_PUP = (() => {
           g.beginPath(); g.moveTo(-6.2, -9.2); g.quadraticCurveTo(0, -11.4, 6.4, -8.8);
           g.quadraticCurveTo(8.4, 0.5, 7.6, 8.8); g.quadraticCurveTo(0, 10.6, -7.6, 8.8);
           g.quadraticCurveTo(-8.4, 0.5, -6.2, -9.2); g.closePath();
-          g.fillStyle = c.topCol; g.fill();
+          g.fillStyle = c.top === 'badeanzug' ? c.skin : c.topCol; g.fill(); // Badeanzug: ohne Ärmel
           g.save(); g.clip();
           if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = -6.5; y < 10; y += 7.2) g.fillRect(-12, y, 24, 3.0); }
           else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = -6.5; y < 10; y += 7.5) g.fillRect(-12, y, 24, 2.8); }
@@ -1068,9 +1087,10 @@ const NATIV_PUP = (() => {
     if (!isBack && F) {
       if (eigen) drawGesicht(g, c, F); else drawDarkSkinEyes(g, c, F);
       if (c.freckles) {
-        g.fillStyle = dk(c.skin, 0.34);
+        g.fillStyle = '#' + new THREE.Color(dk(c.skin, luma(c.skin) < 0.25 ? 0.6 : 0.2)).lerp(new THREE.Color(TOPF.holz), luma(c.skin) < 0.25 ? 0 : 0.6).getHexString();
         const [mx, my] = F.mouth;
-        (isSide ? [[mx - 6, my - 5], [mx - 3, my - 3], [mx - 8, my - 3]] : [[mx - 12, my - 5], [mx - 9, my - 3], [mx + 12, my - 5], [mx + 9, my - 3]]).forEach(([fx, fy2]) => { g.beginPath(); g.arc(fx, fy2, 0.9, 0, Math.PI * 2); g.fill(); });
+        // über das ganze Gesicht: dicht auf Nase und Wangen, einzelne auf Stirn und Kinn
+        (isSide ? SPR.s : isQ ? SPR.v.filter(([a, b]) => !(a > 5 && b < -7 && b > -20)) : SPR.v).forEach(([a, b, r]) => { g.beginPath(); g.arc(mx + a * (isQ && a > 5 ? 0.72 : 1), my + b, r || 0.85, 0, Math.PI * 2); g.fill(); });
       }
       drawBeard(g, c, F);
       drawExprOverlay(g, c, F);
@@ -1197,7 +1217,7 @@ const NATIV_PUP = (() => {
         g.beginPath(); g.moveTo(-4.5, 13); g.lineTo(4.5, 13); g.lineTo(5.5, 45); g.quadraticCurveTo(5.5, 53, 1, 54); g.quadraticCurveTo(-4, 53, -5.5, 46); g.quadraticCurveTo(-8.5, 43, -6, 40); g.lineTo(-4.5, 13); g.closePath(); g.fill();
         g.save();
         g.beginPath(); g.moveTo(-6.2, -2); g.quadraticCurveTo(0.5, -4.5, 7.2, -0.5); g.quadraticCurveTo(9.0, 7.5, 7.6, 15.5); g.quadraticCurveTo(0.5, 17.5, -6.6, 15.0); g.quadraticCurveTo(-8.2, 7.5, -6.2, -2); g.closePath();
-        g.fillStyle = c.topCol; g.fill(); g.clip();
+        g.fillStyle = c.top === 'badeanzug' ? c.skin : c.topCol; g.fill(); g.clip();
         if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = 1; y < 16; y += 7.2) g.fillRect(-10, y, 20, 3.0); }
         else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = 1; y < 16; y += 7.5) g.fillRect(-10, y, 20, 2.8); }
         g.restore();

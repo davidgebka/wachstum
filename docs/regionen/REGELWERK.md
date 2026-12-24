@@ -142,7 +142,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `shedStyle` | ja, eigener Wert | Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen, `kiste` heißt: keine Hütte, nur eine Werkzeugkiste |
 | `wiese` | freiwillig | `kraeuter` = Trockenwiese mit Wildkräutern statt Rasen (`93-wiese.js`), wird einmal im Jahr mit der Sense gemäht |
 | `house` | freiwillig | Wohnhaus am Gartenrand: Bauart (Katalog `HAUSBILD`), Seite, Länge und Tiefe in Bastelgröße (× 1,75 m), Farben. Fehlt das Feld, steht dort keins |
-| `gelaende` | freiwillig | Bausteine des Geländes, frei kombinierbar: `terrasse` (obere Ebene im Norden mit Treppe), `mauer` je Seite (Katalog `MAUERART`), `veranda` am Haus im Westen (ersetzt den Schuppen), `bach` mit Brücke, `innen` (Garten unter Glas, Klima aus `HUELLE`), `gruen` (Ranken an den Glaswänden, nur Bild), `hof` (Streifen im Freien am Südrand: `d` Tiefe in m, `tuer` und `topf` Abstand von Tür und heißem Topf zum Westrand, `boden` Farbe). Fehlt das Feld, ist der Garten eben. Aufbau und Folgen: `29-gelaende.js` |
+| `gelaende` | freiwillig | Bausteine des Geländes, frei kombinierbar: `terrasse` (obere Ebene im Norden mit Treppe), `mauer` je Seite (Katalog `MAUERART`), `veranda` am Haus im Westen (ersetzt den Schuppen), `bach` mit Brücke, `innen` (Garten unter Glas, Klima aus `HUELLE`), `rahmen` (Farbe des Glasrahmens), `gruen` (Ranken an den Glaswänden, nur Bild), `hof` (Streifen im Freien am Südrand: `d` Tiefe in m, `tuer` und `topf` Abstand von Tür und heißem Topf zum Westrand, `boden` Farbe). Fehlt das Feld, ist der Garten eben. Aufbau und Folgen: `29-gelaende.js` |
 | `pergola` | freiwillig | Pergola; `zN` = Abstand der Mitte vom Nordrand in m |
 | `anker` | ja, darf erben | Woran Lichterketten hängen dürfen, `max` = größte Länge in m |
 | `edge` | ja, darf erben | Einfassung je Seite (Katalog `EINFASSUNG`); `{}` = überall offen |
@@ -160,7 +160,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | `style` | ja, darf erben | Stil des Pakets |
 | `farben` | ja, eigener Wert | Regionspalette: 8 bis 12 Namen aus dem Farbtopf (`STYLE.topf`), Rollen, Hintergrund, Oberfläche, abstrakter Modus und je 6 Kleiderfarben |
 | `ground` | ja, eigener Wert | Erde, Wege, Bodenfarbe je Jahreszeit |
-| `scene` | ja, eigener Wert | Himmel, Licht, Horizont; `polarlicht` = [von, bis] (Gartentage): Polarlicht am klaren Abendhimmel |
+| `scene` | ja, eigener Wert | Himmel, Licht, Horizont; `polarlicht` = [von, bis] (Gartentage): Polarlicht am klaren Abendhimmel; `uhr` = feste Uhrzeit des Bildes (Himmel folgt übers Jahr dem Sonnenstand zu dieser Stunde, sonst immer Tag); `nacht` = Nachthimmel von oben nach unten |
 | `props` | ja, eigener Wert | Farben fester Gegenstände |
 
 ### Klang

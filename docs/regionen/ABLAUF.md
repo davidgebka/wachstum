@@ -182,6 +182,7 @@ Alle sind bei Ligurien, Japan oder Island vorgekommen und wurden später von Han
 | Vorschau im Baukasten leer oder abgeschnitten (Veranda) | jedes Fenster öffnen, das Regionales zeigt |
 | Bank an der Hauswand nicht antippbar, Tisch schwebte auf der Terrasse | Möbel auf jeder Bodenhöhe aufstellen und antippen |
 | Zitrone blühte im Januar | Reife- und Blühzeiten gegen das Dossier halten |
+| Südisland wirkte in den Farben nicht eigenständig, und im Dezember war es taghell | Boden, Himmel und Rahmen neben die anderen Regionen legen; nördlich von 60° `scene.uhr` und `scene.nacht` setzen |
 | Rot stand überall für Rot, auch ohne Rot in der Palette | Oberfläche nur über Rollen, `farben.ui` am Bild prüfen |
 | Nur am Handy oder nur am Rechner geprüft | immer beides |
 | Möbel ragten über Kanten und durchs Dach, der Tisch passte nicht vor die Bank | echte Umrisse, jedes Möbel an Kante, Wand und Dach stellen |

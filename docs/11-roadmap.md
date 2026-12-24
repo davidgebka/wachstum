@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 24. Dezember 2026, `v0.62`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku und Südisland. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 24. Dezember 2026, `v0.63`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku und Südisland. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -16,6 +16,7 @@
 | **Z** | [Aus dem Spieltest](#etappe-z--aus-dem-spieltest) (Z1–Z5) | ✅ 23.12. (`v0.58`) |
 | **7** | Island (Gewächshaus, 2030) | ✅ 23.12. (`v0.59`) |
 | **7a** | Gelernt aus Island, für alle Regionen: eine Beetregel, Probespieler, Wasser-Ausbauten am Ort des Problems, zwei Sperren in den Prüfungen | ✅ 24.12. (`v0.61`) |
+| **7b** | Zweiter Spieltest Südisland: eigene Farben, Dunkelheit im Jahreslauf, Türen, Blick in den Schuppen, Badesachen zur Wahl | ✅ 24.12. (`v0.63`) |
 | **8** | New York, Community Garden (1970er) | als Nächstes |
 | **9** | Levante, Klostergarten (Mittelalter) | danach |
 | **10 ff.** | Kenia; in Klammern Kerala, Xochimilco, Aotearoa | später |

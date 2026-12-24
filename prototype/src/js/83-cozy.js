@@ -407,16 +407,16 @@ document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => 
 const updModeSeg = () => { const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------
 // Aussehen und Name: gespeichert, ohne jede Wirkung auf die Simulation; Kategorien & Stücke offen aus PUP_KAT / REG.chr (E18)
-const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', over: 'Darüber', overC: 'Farbe darüber', face: 'Gesicht', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Accessoires', freckles: 'Haut' };
+const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', over: 'Darüber', overC: 'Farbe darüber', face: 'Gesicht', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Accessoires', freckles: 'Haut', bade: 'Zum Baden', badeC: 'Farbe zum Baden' };
 const CHRN = Object.assign({ kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang', scheitel: 'Scheitel', pony: 'Pony', pferdeschwanz: 'Zopf hoch', sonne: 'Sonnenhut', sonnenbrille: 'Sonne', kranz: 'Kranz', kappe: 'Kappe', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut', hose: 'Hose', latz: 'Latzhose', stroh: 'Strohhut', muetze: 'Mütze', woll: 'Wollmütze', seidentuch: 'Seidentuch', keiner: 'keiner', uni: 'uni', streifen: 'Streifen', karo: 'Karo', jacke: 'Hemdjacke', keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch' }, typeof PUP_KAT !== 'undefined' ? PUP_KAT.labels : {});
 // Ausschnitte für die kleinen Bilder: Kopf, Körper oder Accessoire (Kopf bis Gürtel)
 // Ausschnitte der Auswahlbilder (Figur 200 × 240): Kopf, Oberteil, Beine, Schuhe
-const CHR_TOP = [58, 92, 84, 68], CHR_LEG = [45, 124, 110, 89], CHR_FEET = [66, 184, 68, 55], CHR_OVER = [46, 92, 108, 88], CHR_FACE = [76, 69, 48, 39];
+const CHR_TOP = [58, 92, 84, 68], CHR_LEG = [45, 124, 110, 89], CHR_FEET = [66, 184, 68, 55], CHR_OVER = [46, 92, 108, 88], CHR_FACE = [76, 69, 48, 39], CHR_BADE = [44, 98, 112, 96];
 const CHR_HEAD = [55, 42, 90, 73], CHR_BODY = [36, 112, 128, 122], CHR_ACC = [26, 56, 148, 126];
 // Reiter: [Eigenschaft, Farbfelder oder Bilder, Ausschnitt, Reihenfolge]
 const CHRTAB = [
   ['kopf', 'Kopf', [['skin', 'sw'], ['face', 'th', CHR_FACE], ['freckles', 'm', CHR_FACE], ['hair', 'th', CHR_HEAD, [3, 0, 7, 8, 9, 4, 5, 6, 1, 2]], ['hairC', 'sw'], ['beard', 'm', CHR_HEAD], ['glasses', 'th', CHR_HEAD], ['hat', 'th', CHR_HEAD]]],
-  ['kleid', 'Kleidung', [['topArt', 'th', CHR_TOP], ['top', 'sw'], ['pattern', 'th', CHR_TOP], ['over', 'th', CHR_OVER], ['overC', 'sw'], ['pants', 'th', CHR_LEG], ['pantsC', 'sw'], ['bootArt', 'th', CHR_FEET], ['boots', 'sw'], ['extra', 'm', CHR_ACC]]],
+  ['kleid', 'Kleidung', [['topArt', 'th', CHR_TOP], ['top', 'sw'], ['pattern', 'th', CHR_TOP], ['over', 'th', CHR_OVER], ['overC', 'sw'], ['pants', 'th', CHR_LEG], ['pantsC', 'sw'], ['bootArt', 'th', CHR_FEET], ['boots', 'sw'], ['extra', 'm', CHR_ACC], ['bade', 'th', CHR_BADE], ['badeC', 'sw']]],
   ['hund', 'Haustiere', []] // Schlüssel bleibt hund; Inhalt aus 67-haustiere.js
 ];
 // Reihen „m“: mehrere Teile zugleich, jeder Knopf schaltet eins an oder ab
@@ -425,7 +425,7 @@ const CHRM = {
   extra: { alle: () => ['halstuch'].concat(isFrei('extra:seidentuch') ? ['seidentuch'] : [], ['guertel']), hat: (c, v) => extraListe(c.extra).includes(v), um: (c, v) => { const L = extraListe(c.extra); c.extra = extraVon(L.includes(v) ? L.filter((x) => x !== v) : L.filter((x) => v === 'guertel' || x === 'guertel').concat(v)); }, nur: (v) => ({ extra: v }) },
   freckles: { alle: () => ['sommersprossen'], hat: (c) => !!c.freckles, um: (c) => { if (c.freckles) delete c.freckles; else c.freckles = true; }, nur: () => ({ freckles: true }) }
 };
-const chrIdx = (k) => ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots'].includes(k);
+const chrIdx = (k) => ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots', 'badeC'].includes(k);
 const hatLocked = (v) => !!(HATGOAL[v] && !st.goals[HATGOAL[v]]);
 const chrCrop = (cv, fn, sx, sy, sw, sh) => { const g = cv.getContext('2d'), s = Math.min(cv.width / sw, cv.height / sh); g.clearRect(0, 0, cv.width, cv.height); g.save(); g.translate((cv.width - sw * s) / 2 - sx * s, (cv.height - sh * s) / 2 - sy * s); g.scale(s, s); g.beginPath(); g.rect(sx, sy, sw, sh); g.clip(); fn(g); g.restore(); };
 const chrWxNote = (ch) => {
@@ -454,22 +454,24 @@ const chrEdit = (first) => {
   const h = '<div class="kicker">' + (first ? 'Willkommen im Garten' : 'Deine Figur') + ' · wird von selbst gespeichert</div><h2 id="dlgT">' + (first ? 'Wer gärtnert hier?' : 'Figur anpassen') + '</h2>'
     + '<div class="chrEd"><div class="chrStage"><canvas id="chrPrev" width="' + CW * 2 + '" height="' + CH * 2 + '" aria-label="Vorschau der Figur"></canvas>'
     + seg('chrView', [['front', 'Vorn'], ['side', 'Seite'], ['back', 'Hinten'], ['walk', 'Laufen'], ['water', 'Gießen']], view, 'Ansicht')
-    + seg('chrWx', [['', 'Mild'], ['regen', 'Regen'], ['kalt', 'Winter'], ['heiss', 'Sommer']], wx, 'Wetter zum Anprobieren')
+    + seg('chrWx', [['', 'Mild'], ['regen', 'Regen'], ['kalt', 'Winter'], ['heiss', 'Sommer'], ['baden', 'Baden']], wx, 'Wetter zum Anprobieren')
     + '<div class="chrBtns"><button class="btn ghost" id="chrDice">' + chrIc.wuerfel + 'Aussehen würfeln</button><button class="btn ghost" id="chrUndo" disabled>' + chrIc.undo + 'Rückgängig</button></div></div>'
     + '<div class="chrSet"><label class="chrRow"><span>Name</span><span class="chrNm"><input id="chrName" maxlength="18" value="' + esc(ch.name) + '"><button type="button" class="btn ghost" id="chrNmDice" aria-label="Namen würfeln" title="Namen würfeln">' + chrIc.wuerfel + '</button></span></label>'
     + seg('chrTabs', CHRTAB.map(([v, t]) => [v, t]), tab, 'Bereiche') + '<div id="chrOptsBox"></div>'
     + '<label class="chrRow chrWet"><input type="checkbox" id="chrWet"' + (ch.wetter !== false ? ' checked' : '') + '><span>Kleidung nach Wetter: Gummistiefel bei Regen, Mütze und Jacke im Winter, Sandalen im Sommer</span></label><div class="chrHint" id="chrHint" aria-live="polite"></div></div></div>'
     + '<div class="note">Die Figur ist nur zum Ansehen. Sie läuft dorthin, wo du hinschaust, und hilft bei der Arbeit; die Rechnung des Gartens bleibt dieselbe.</div>';
+  // Wer Badesachen wählt, sieht sie gleich an der Figur; bei allem anderen wieder die Alltagskleidung
+  const wxZeig = (bade) => { if (bade === (wx === 'baden')) return; wx = bade ? 'baden' : ''; document.querySelectorAll('#chrWx button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === wx)); };
   const opts = () => {
     const box = $('#chrOptsBox'); if (!box) return;
     if (tab === 'hund') { box.innerHTML = petOpts(); petBind(box, opts); $('#chrHint').textContent = ''; return; }
     const rows = CHRTAB.find((x) => x[0] === tab)[2];
-    const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : k === 'over' ? chrOverNow() : k === 'pattern' ? CHR.pattern.filter((v) => { const u = PUP_KAT.pattern.get(v).unlock; return !u || isFrei(u); }) : CHRM[k] ? CHRM[k].alle() : CHR[k]);
+    const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : k === 'over' ? chrOverNow() : k === 'pattern' ? CHR.pattern.filter((v) => { const u = PUP_KAT.pattern.get(v).unlock; return !u || isFrei(u); }) : CHRM[k] ? CHRM[k].alle() : k === 'topArt' || k === 'pants' ? CHR[k].filter((v) => !['badeanzug', 'bade'].includes(v) || ch[k] === v) : CHR[k]); // Badesachen haben eine eigene Zeile
     box.innerHTML = rows.map(([k, kind, crop, ord]) => {
       const list = itemsOf(k);
       return '<div class="chrRow"><span>' + CHRL[k] + '</span><div class="chrOpts">' + (ord || list.map((v, i) => i)).map((i) => {
-        const v = list[i], val = chrIdx(k) ? i : v, on = kind === 'm' ? CHRM[k].hat(ch, v) : ch[k] === val;
-        if (kind === 'sw' && !on && list.some((x, j) => x === v && (j < i || ch[k] === j))) return ''; // gleiche Farbe nur einmal
+        const v = list[i], val = chrIdx(k) ? i : v, on = kind === 'm' ? CHRM[k].hat(ch, v) : (k === 'bade' ? badeArt(ch) : k === 'badeC' ? badeFarbe(ch) : ch[k]) === val;
+        if (kind === 'sw' && !on && list.some((x, j) => x === v && (j < i || (k === 'badeC' ? badeFarbe(ch) : ch[k]) === j))) return ''; // gleiche Farbe nur einmal
         if (kind === 'sw') return '<button class="sw" data-k="' + k + '" data-v="' + val + '" aria-pressed="' + on + '" aria-label="' + CHRL[k] + ' ' + (i + 1) + '" style="--c:' + v + '"></button>';
         const lock = k === 'hat' && hatLocked(v);
         return '<button class="th' + (lock ? ' lock' : '') + '" data-k="' + k + '" data-v="' + val + '" aria-pressed="' + on + '"' + (lock ? ' title="Kommt mit dem Ziel ' + GOALS.find((x) => x[0] === HATGOAL[v])[1] + '"' : '') + '><canvas width="128" height="104" aria-hidden="true"></canvas>' + (CHRN[v] || v) + '</button>';
@@ -479,9 +481,9 @@ const chrEdit = (first) => {
       // Körperbilder ohne Haar/Extras, Kopf-Kategorien ohne Hut, damit Frisur, Bart und Brille frei sichtbar sind
       const clearHead = (k === 'hair' || k === 'beard' || k === 'glasses') ? { hat: 'keiner' } : {};
       const c2 = Object.assign({}, ch, CHRM[k] ? CHRM[k].nur(v) : { [k]: v }, clearHead, k === 'face' || k === 'freckles' ? { hair: 3, hat: 'keiner', beard: 'keiner', glasses: 'keine' } : [CHR_TOP, CHR_LEG, CHR_FEET, CHR_OVER].includes(row[2]) ? { hair: 3, extra: 'keins', beard: 'keiner' } : {});
-      if (k === 'over') overKontrast(c2);
+      if (k === 'over') overKontrast(c2); if (k === 'bade') Object.assign(c2, badeKleid(c2));
       chrCrop(b.querySelector('canvas'), (g) => drawChr(g, c2, 'idle', 0, false), ...row[2]); });
-    box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; hist.push(Object.assign({}, ch)); if (CHRM[k]) CHRM[k].um(ch, b.dataset.v); else ch[k] = chrIdx(k) ? +b.dataset.v : b.dataset.v; if (k === 'over') overKontrast(ch); keep(); opts(); const n = box.querySelector('[data-k="' + k + '"][data-v="' + b.dataset.v + '"]'); if (n) n.focus(); }; });
+    box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; hist.push(Object.assign({}, ch)); if (CHRM[k]) CHRM[k].um(ch, b.dataset.v); else ch[k] = chrIdx(k) ? +b.dataset.v : b.dataset.v; if (k === 'over') overKontrast(ch); wxZeig(k === 'bade' || k === 'badeC'); keep(); opts(); const n = box.querySelector('[data-k="' + k + '"][data-v="' + b.dataset.v + '"]'); if (n) n.focus(); }; });
     const gl = hatLocked(ch.hat) ? GOALS.find((x) => x[0] === HATGOAL[ch.hat]) : null;
     const wn = chrWxNote(ch);
     $('#chrHint').textContent = (gl ? CHRN[ch.hat] + ' kommt mit dem Ziel „' + gl[1] + '“. Zum Anprobieren; gespeichert bleibt ' + CHRN[keepHat] + '. ' : '') + wn;
@@ -490,7 +492,7 @@ const chrEdit = (first) => {
   // Vorschau: Zwinkern, Atmen, Laufzyklus; endet, sobald der Dialog zu ist
   const loop = (t) => {
     const cv = $('#chrPrev'); if (!cv || !dlg.open) return;
-    const cw = dressFor(ch, wx, wx === 'regen'); // Wetter zum Anprobieren
+    const cw = wx === 'baden' ? badeKleid(ch) : dressFor(ch, wx, wx === 'regen'); // Wetter zum Anprobieren
     const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); g.save(); g.scale(2, 2);
     const ziel = tab === 'kopf' && view !== 'walk' && view !== 'water' ? 1 : 0; nah = REDUCE || !vor ? ziel : nah + (ziel - nah) * Math.min(1, (t - vor) / 160); vor = t;
     if (nah > 0.001) { const s = 1 + 1.05 * nah; g.translate(CW / 2, CH / 2); g.scale(s, s); g.translate(-CW / 2, -(CH / 2 + (82 - CH / 2) * nah)); }

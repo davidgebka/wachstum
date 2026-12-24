@@ -129,6 +129,7 @@ Gilt nur für Regionen mit `gelaende.innen` und `treibhaus`, bisher Island.
 - **Gartenjahr:** Tag 1 liegt kurz nach der Wintersonnenwende, auf der Südhalbkugel am 1. Juli (`jahrAb: 7`). Das Jahr heißt dort 2026/27. Alle Tageszahlen sind Gartentage, erst die Anzeige macht ein Datum daraus (`10-datum.js`).
 - **Ohne Winter** (wärmstes und kältestes Monatsmittel weniger als 8 Grad auseinander, immer über 8 °C) teilen Regen- und Trockenzeit das Jahr. Regenzeit ist, wenn mehr fällt als im Monatsmittel des Jahres. Beete werden auch dort erst ab Mitte März gerechnet (Grenze des Modells).
 - **Sonne nach Ortszeit:** Der Höchststand folgt aus Länge und Zeitzone (`tz`). Süddeutschland und Ligurien behalten 13:20 Uhr. Für das Licht am Beet zählt nur der Abstand zum Höchststand, deshalb ändert die Uhrzeit keine Ernte.
+- **Das Bild hat keine Tageszeit:** Gerechnet wird in ganzen Tagen, gezeigt wird immer etwa anderthalb Stunden nach dem Höchststand. Bei „Spielen“ dauert ein Tag 20 Sekunden, ein Wechsel von Tag und Nacht würde flackern. Regionen mit `scene.uhr` (Südisland: 18 Uhr) zeigen das ganze Jahr diese Uhrzeit; der Himmel wird dann nach dem Sonnenstand hell oder dunkel (`dunkelK`, `85h-strom.js`). Auf Ernte, Licht am Beet und Arbeit hat das keinen Einfluss.
 - Jahreszeiten sind Namen statt fester Tage (`47-jahreszeiten.js`), damit der Frühling in Genua früher beginnt als in Ulm.
 
 ## 4. Obstbäume

@@ -265,7 +265,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .cseg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--soft);border:1.5px solid var(--frame);border-radius:var(--e-karte);padding:3px;align-self:flex-start}
 .cseg button{border:0;background:none;height:34px;padding:0 12px;border-radius:var(--e-knopf);font:inherit;font-size:var(--s-text);font-weight:800;color:var(--mute)}
 .cseg button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);box-shadow:none}
-.chrStage .cseg{background:var(--panel);align-self:center;flex-wrap:nowrap;max-width:100%}.chrStage .cseg button{padding:0 7px;font-size:var(--s-klein)}.chrStage .cseg button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl)}
+.chrStage .cseg{background:var(--panel);align-self:center;flex-wrap:nowrap;max-width:100%}.chrStage .cseg button{padding:0 7px;font-size:var(--s-klein)}#chrWx button{padding:0 5px}.chrStage .cseg button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl)}
 .chrSet{display:flex;flex-direction:column;gap:9px}
 #chrOptsBox{display:flex;flex-direction:column;gap:9px}
 .chrRow{display:flex;flex-direction:column;gap:4px}.chrRow>span{font-size:var(--s-klein);font-weight:800;color:var(--mute)}
@@ -732,6 +732,8 @@ input[type=range]{accent-color:var(--ok)}
 /* der Hauptknopf eines Fensters steht unten und bleibt beim Blättern sichtbar */
 #dlg .in>.btnrow:last-child:has(.btn:not(.ghost,.weg)),#dlg .in>.btn:last-child:not(.ghost){position:sticky;bottom:0;z-index:2}
 #dlg .in>.btnrow:last-child:has(.btn:not(.ghost,.weg)){bottom:-20px;margin-bottom:-20px;padding:10px 0 16px;background:var(--panel)}
+/* klebt unten schon ein Hauptknopf, sitzen Verlauf und Pfeil darüber */
+#dlg.mehr:has(.in>.btnrow:last-child .btn:not(.ghost,.weg))::after{bottom:66px;height:34px}#dlg.mehr:has(.in>.btnrow:last-child .btn:not(.ghost,.weg))::before{bottom:74px}
 /* Am Rechner steht alles einmal: beim Spielen Tag und Wetter, Jahresleiste und Pause in der Seitenleiste, oben links nur der Ort */
 @media (min-width:900px) and (min-height:501px){body.cozy:not(.watch) #dateLine :is(.dZ,.dP),body.cozy #tTime{display:none}body.cozy .sideTabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Beetschild mit kleiner deutscher Bedeutung unter dem Namen in der Landessprache */

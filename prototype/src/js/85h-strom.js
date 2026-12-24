@@ -89,12 +89,13 @@ const eveSet = (on) => {
   const an = on && !eveOn, aus = !on && eveOn;
   if (an) { eveVor = { cam: { tx: st.tx, ty: st.ty, tz: st.tz, ppm: st.ppm, az: st.az, el: st.el }, blatt: st.sheetMin }; if (mq.matches) setSheet(SH_MIN, true); $('#czNav2').classList.remove('open'); $('#czViewTog').setAttribute('aria-expanded', 'false'); }
   eveOn = on; eveBtn.hidden = !on; stageEl.classList.toggle('eve', on);
-  if (on) { holdTime(); st.follow = false; const [a, b] = lightsPath(pwrOf().lights); animTo({ tx: (a.x + b.x) / 2, tz: (a.z + b.z) / 2 + 0.3, ty: 0.7, ppm: mq.matches ? vp.w / 5.5 : Math.max(st.ppm, 110), az: 150, el: 22 }, 1); }
+  if (on) { holdTime(); st.follow = false; if (!GEL.innen) { const [a, b] = lightsPath(pwrOf().lights); animTo({ tx: (a.x + b.x) / 2, tz: (a.z + b.z) / 2 + 0.3, ty: 0.7, ppm: mq.matches ? vp.w / 5.5 : Math.max(st.ppm, 110), az: 150, el: 22 }, 1); } } // unter Glas bleibt der Blick: Von nah stünde der Rahmen im Bild
   if (aus && eveVor) { if (mq.matches) setSheet(eveVor.blatt || 0, true); if (st.lvl === 'garden') animTo(eveVor.cam, 500); eveVor = null; }
   if (typeof navBtns === 'function') navBtns();
   refresh(true);
 };
-const hemi0 = hemi.color.clone(), hemiEve = new THREE.Color(STYLE.c('hemiAbend')), sunEve = new THREE.Color(STYLE.c('sonneAbend')), sun0 = sunL.color.clone();
+const NACHT = (REG.scene || {}).nacht || null; if (NACHT) eveSky.style.background = 'linear-gradient(' + NACHT.join(',') + ')'; // eigener Nachthimmel, von oben nach unten
+const hemi0 = hemi.color.clone(), hemiEve = NACHT ? new THREE.Color(NACHT[NACHT.length - 2]).lerp(new THREE.Color(TOPF.schnee), 0.45) : new THREE.Color(STYLE.c('hemiAbend')), sunEve = NACHT ? new THREE.Color(TOPF.schnee) : new THREE.Color(STYLE.c('sonneAbend')), sun0 = sunL.color.clone();
 const hillTmp = new THREE.Color(), hillDay = [], hillEve = [], hillWin = [], hillRain = [];
 if (typeof HILLS_DATA !== 'undefined' && HILLS_DATA) HILLS_DATA.forEach((h) => { hillDay.push(new THREE.Color(h.fill)); hillEve.push(new THREE.Color(h.eve || h.fill)); hillWin.push(new THREE.Color(h.win || h.fill)); hillRain.push(new THREE.Color(h.rain || h.fill)); });
 let hillLastK = '';
@@ -191,9 +192,12 @@ const LTEX = {}; const ltex = (k, mk) => LTEX[k] || (LTEX[k] = mk());
 const mothsAt = (d) => { if (d < seas('mottenVon') || d > seas('mottenBis') || WX.tmin[d] < 5) return 0; return ({ warm: 2, kalt: 6, bunt: 5 })[pwrOf().lights.col] || 2; };
 // ---------- Springbrunnen ----------
 const jet = [0, 1, 2, 3, 4, 5, 6, 7].map(() => { const m = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: MOESC.brunnenTropfen, transparent: true, opacity: 0.85 })); m.scale.setScalar(0.014); m.visible = false; scene.add(m); return m; });
+// Dunkelheit im Jahreslauf: Das Bild kennt keine Tageszeit. Mit REG.scene.uhr zeigt es das ganze Jahr dieselbe Uhrzeit, der Himmel folgt dem Sonnenstand dort (0 hell, 1 Nacht).
+// Reines Bild: Die Rechnung nimmt immer den ganzen Tag. Drinnen bleibt es heller als am Himmel (eveL), damit Beete lesbar sind.
+const dunkelK = () => { const u = (REG.scene || {}).uhr; return u == null || st.sun || st.roots ? 0 : Math.max(0, Math.min(1, (0.12 - sunAt(Math.floor(st.day), u).el) / 0.3)); };
 const eveTick = (t, dt) => {
-  eveK += ((eveOn ? 1 : 0) - eveK) * Math.min(1, dt * 2.5);
-  hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveK; hemi.color.copy(hemi0).lerp(hemiEve, eveK); sunL.color.copy(sun0).lerp(sunEve, eveK); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveK);
+  const dk = dunkelK(), sanft = Math.min(1, dt * 2.5); eveK += ((eveOn ? 1 : dk) - eveK) * sanft; eveL += ((eveOn ? 1 : dk * 0.34) - eveL) * sanft;
+  hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveL; hemi.color.copy(hemi0).lerp(hemiEve, eveL); sunL.color.copy(sun0).lerp(sunEve, eveL); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveL);
   eveSky.style.opacity = eveK.toFixed(3);
   if (polarG && eveK > 0.02) { const [v, b] = REG.scene.polarlicht, q = Math.floor(st.day), an = (v > b ? q >= v || q <= b : q >= v && q <= b) && !freiWx().rain && !freiWx().snow; polarG.style.opacity = an ? (REDUCE ? 0.85 : 0.75 + 0.2 * Math.sin(t / 1900)).toFixed(3) : 0; }
   jahrTick(st.day, sunL.userData.hoch != null ? sunL.userData.hoch : 1);

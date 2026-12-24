@@ -118,19 +118,19 @@ REGDEF.is = (S) => ({
   shed: { wall: ['holz'], roof: ['pult'], cover: ['holz'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.schnee], roof: [TOPF.zinnober], door: [TOPF.schieferblau], frame: [TOPF.schnee] }, kit: { wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.schnee, roof: TOPF.zinnober, door: TOPF.schieferblau, frame: TOPF.schnee } } },
   view: { az: 135 },
   edge: { S: 'lavawall' },
-  gelaende: { innen: 'haus', gruen: true, hof: { d: 3.2, tuer: 2.2, topf: 4.7, boden: 'oliv', bluete: { c: 'schieferblau', von: 158, bis: 205 } } },
+  gelaende: { innen: 'haus', rahmen: 'schnee', gruen: true, hof: { d: 3.2, tuer: 2.2, topf: 4.7, boden: 'maigruen', bluete: { c: 'schieferblau', von: 158, bis: 205 } } },
   style: 'papier',
   // Farben: Basalt, Schnee, Moos, das rote Blechdach und das rosa Licht der Pflanzenlampen
   farben: {
-    liste: ['papier', 'tinte', 'schiefer', 'schieferblau', 'schnee', 'kirschbluete', 'zinnober', 'ocker', 'oliv', 'maigruen', 'holz', 'sand'],
+    liste: ['papier', 'tinte', 'schiefer', 'schieferblau', 'schnee', 'kirschbluete', 'zinnober', 'ocker', 'oliv', 'maigruen', 'holz', 'meer'],
     horizont: 'schieferblau',
     abstrakt: { farben: ['papier', 'tinte', 'schieferblau', 'zinnober', 'kirschbluete', 'oliv'], rasen: 'oliv', horizont: 'papier' },
     ui: { ton: 'schieferblau', akzent: 'zinnober', gut: 'oliv', gold: 'ocker', wasser: 'schieferblau' },
     kleid: { top: ['schieferblau', 'schnee', 'schiefer', 'zinnober', 'oliv', 'holz'], pantsC: ['tinte', 'schieferblau', 'schiefer', 'holz', 'oliv', 'papier'], boots: ['schieferblau', 'tinte', 'ocker', 'zinnober', 'oliv', 'holz'] }
   },
-  ground: { soil: [TOPF.dunkelholz, TOPF.dunkelholz], path: TOPF.sand, lawn: { win: TOPF.schiefer, spr: TOPF.schiefer, sum: TOPF.schiefer, dry: TOPF.schiefer, aut: TOPF.schiefer, side: TOPF.oliv } },
+  ground: { soil: [TOPF.dunkelholz, TOPF.dunkelholz], path: TOPF.sand, lawn: { win: TOPF.kohle, spr: TOPF.kohle, sum: TOPF.kohle, dry: TOPF.kohle, aut: TOPF.kohle, side: TOPF.maigruen } },
   scene: {
-    sky: [TOPF.schnee, TOPF.schieferblau], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.schieferblau, TOPF.kohle], haze: TOPF.schnee, polarlicht: [255, 100],
+    sky: [TOPF.schnee, TOPF.schieferblau], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.schieferblau, TOPF.kohle], haze: TOPF.schnee, polarlicht: [255, 100], uhr: 18, nacht: [TOPF.tinte, TOPF.indigo, TOPF.schieferblau, TOPF.meer],
     hills: [
       { d: 'M0 176 L120 128 L180 142 L300 92 L390 134 L500 108 L640 150 L760 96 L860 138 L1000 110 L1000 300 L0 300 Z', fill: TOPF.schieferblau, eve: TOPF.kohle, win: TOPF.schnee, rain: TOPF.schiefer },
       { d: 'M0 206 Q160 170 330 190 L430 176 L560 196 Q760 164 1000 186 L1000 300 L0 300 Z', fill: TOPF.oliv, eve: TOPF.kohle, win: TOPF.schnee, rain: TOPF.schiefer },

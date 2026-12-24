@@ -20,7 +20,7 @@ const loop = (now) => {
   try { fadeTick(now, dt); } catch (e) { if (!fadeErr++) console.error(e); }
   try { animPond(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
   try { if (eveOn && st.speed > 0) eveSet(false); eveTick(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
-  try { shedTick(); visTick(); thBildTick(now); buildTick(); sprTick(now); } catch (e) { if (!pondErr++) console.error(e); }
+  try { shedTick(); visTick(); thBildTick(now); tuerTick(dt); buildTick(); sprTick(now); } catch (e) { if (!pondErr++) console.error(e); }
   try { edgeTick(); } catch (e) { if (!pondErr++) console.error(e); }
   try { animHedgeBath(now); } catch (e) { if (!pondErr++) console.error(e); }
   sndTick(now); R.setClearColor(STYLE.c('klarFarbe'), STYLE.c('klarAlpha'));

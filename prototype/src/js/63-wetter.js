@@ -14,6 +14,7 @@ const freiWx = () => (GEL.hof ? wxNow.aus : wxNow), hofWx = (x, z) => (GEL.hof &
 // Schneedecke: Schnee fällt bei Höchstwerten unter 2 °C, taut ab 3 °C mit etwa 4 mm Wasser je Grad und Tag
 const snowCover = (d) => { let c = 0; for (let q = Math.max(1, d - 40); q <= d; q++) { const tx = WX.tmax[q]; if (tx < 2 && WX.rain[q] > 0.3) c += WX.rain[q]; else if (tx > 3) c = Math.max(0, c - 4 * (tx - 3)); } return Math.min(1, c / 12); };
 // Rasenfarbe: Frühjahr frisch, Hochsommer bei Trockenheit strohig, Herbst matt, Winter grau
+const NACHTBLAU = new THREE.Color(TOPF.schieferblau);
 const LAWNC = { win: new THREE.Color(GRD.lawn.win || STYLE.c('rasenWinter')), spr: new THREE.Color(GRD.lawn.spr || STYLE.c('rasenFruehling')), sum: new THREE.Color(GRD.lawn.sum || STYLE.c('rasenSommer')), dry: new THREE.Color(GRD.lawn.dry || STYLE.c('rasenDuerr')), aut: new THREE.Color(GRD.lawn.aut || STYLE.c('rasenHerbst')) }, SIDEC = new THREE.Color(GRD.lawn.side || STYLE.c('rasenRand')), WHITE = new THREE.Color(STYLE.c('schnee')), tmpC = new THREE.Color();
 const updWeather = (d) => {
   const dd = dI(d), r = WX.rain[dd], tx = WX.tmax[dd];
@@ -23,7 +24,8 @@ const updWeather = (d) => {
   const drought = cl01((e14 - r14 - 25) / 35), u = (a, b) => SS(a, b, dd);
   const S = SEAS(); tmpC.copy(LAWNC.win).lerp(LAWNC.spr, u(S.rasenGruenVon, S.rasenGruenBis)); if (dd > S.rasenSommerVon) tmpC.lerp(LAWNC.sum, u(S.rasenSommerVon, S.rasenSommerBis)); if (dd > S.rasenSommerVon && dd < S.rasenTrockenBis) tmpC.lerp(LAWNC.dry, drought * 0.85); if (dd > S.rasenHerbstVon) tmpC.lerp(LAWNC.aut, u(S.rasenHerbstVon, S.rasenHerbstBis)); if (dd > S.rasenWinterVon) tmpC.lerp(LAWNC.win, u(S.rasenWinterVon, S.rasenWinterBis));
   tmpC.lerp(WHITE, wxNow.cover * 0.9); lawnMats[0].color.copy(tmpC); lawnMats[1].color.copy(SIDEC).lerp(WHITE, wxNow.cover * 0.3);
-  const solo = st.roots; rainL.visible = !!freiWx().rain && !solo; snowP.visible = !!freiWx().snow && !solo; if (hofBodenC) hofBodenM.color.copy(hofBodenC).lerp(WHITE, wxNow.aus.cover * 0.95); if (GEL.hof) hofTick(Math.floor(st.day), wxNow.aus.cover);
+  const solo = st.roots; rainL.visible = !!freiWx().rain && !solo; snowP.visible = !!freiWx().snow && !solo; if (hofBodenC) { hofBodenM.color.copy(hofBodenC).lerp(tmpC.copy(WHITE).lerp(NACHTBLAU, eveK * 0.3), wxNow.aus.cover * 0.95); } // Schnee im Dunkeln bläulich
+  if (GEL.hof) hofTick(Math.floor(st.day), wxNow.aus.cover);
   { const F = freiWx(); wxNow.n = Math.round((NDROP * Math.max(F.rain, F.snow * 0.8) + (F.rain || F.snow ? 60 : 0)) * (GEL.hof ? 0.6 : 1)); } wxNow.n = Math.min(NDROP, wxNow.n);
   rainGeo.setDrawRange(0, wxNow.n * 2); snowGeo.setDrawRange(0, wxNow.n);
   if (SIM && SIM.beck) gelG.traverse((m) => { if (m.userData.vasca) m.visible = SIM.beck[dd] > 15; });

@@ -3,6 +3,8 @@
 // Immer eine Karte auf einmal (docs/stil/meldungen.md), nie während Tutorial, Vorspulen oder Zuschauen; dazwischen bleibt Ruhe.
 const reifesBeet = (d) => BEDS.find((b) => ripeIn(b, d).length);
 const EINMAL = [
+  { id: 'kiste', nie: () => GIBT.huette, wann: () => st.lvl === 'garden',
+    k: 'Bauen', t: () => 'Die rote ' + SHN().n, x: 'Darin steckt alles zum Bauen und Einrichten: neue Beete, Möbel, Lampen und Technik. Tippe sie im Garten an, wenn du etwas verändern willst.', b: 'Kiste öffnen', f: () => objOpen('shed', shedG) },
   // nie: schon bekannt, dann wird es still abgehakt · wann: jetzt passt es
   { id: 'ernte', nie: () => ownPicks().length > 0, wann: (d) => !!reifesBeet(d), eilt: true,
     k: 'Erntezeit', t: () => 'Zum ersten Mal reif: ' + listK(ripeIn(reifesBeet(today()), today()).map(([k]) => nmK(k))),
