@@ -108,7 +108,7 @@ test('Handy: Modus-Knopf und Tutorial-Hinweis passen', async ({ page }) => {
   await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=fresh]');
   await page.waitForTimeout(500);
   const w = page.viewportSize().width;
-  const r = await page.locator('#modeBtn').boundingBox(); expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(w); expect(r.height).toBeGreaterThanOrEqual(44); await expect(page.locator('#modeBtn')).toContainText('Gärtnern');
+  const r = await page.locator('#modeBtn').boundingBox(); expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(w); expect(r.height).toBeGreaterThanOrEqual(44); await expect(page.locator('#modeBtn')).toContainText('Gärtnern'); await expect(page.locator('#infoBtn')).toBeVisible(); // Menü bleibt auch in der Einführung erreichbar
   await page.screenshot({ path: sp + 'e2-umschalter-handy.png' });
   // gesperrt: ein Tipp auf „Planen“ tut nichts und sagt, woran es liegt
   await page.locator('#modeBtn').click({ force: true });

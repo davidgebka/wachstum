@@ -76,7 +76,7 @@ const objRender = () => {
   objEl.hidden = false; document.body.classList.add('menue'); objPlace(); toastLage(); /* am Handy wartet eine offene Karte, bis das Menü zu ist */
 };
 // Handy: Das Menü ist ein Blatt am unteren Rand und liegt genau über der Schublade, damit immer nur eins vorn ist
-const objBlatt = () => { const f = kopfEl.getBoundingClientRect().top, a = $('aside').getBoundingClientRect(), h = Math.round(f - a.top); objEl.style.left = objEl.style.top = ''; objEl.style.bottom = Math.round(innerHeight - f) + 'px'; objEl.style.minHeight = Math.max(0, h) + 'px'; objEl.style.maxHeight = Math.max(h, Math.round(innerHeight * 0.45)) + 'px'; };
+const objBlatt = () => { const f = innerHeight, a = $('aside').getBoundingClientRect(), h = Math.round(f - a.top); objEl.style.left = objEl.style.top = ''; objEl.style.bottom = Math.round(innerHeight - f) + 'px'; objEl.style.minHeight = Math.max(0, h) + 'px'; objEl.style.maxHeight = Math.max(h, Math.round(innerHeight * 0.45)) + 'px'; };
 const objPlace = () => {
   if (!objAt) return; if (mq.matches) { objBlatt(); return; } objEl.style.bottom = objEl.style.minHeight = objEl.style.maxHeight = '';
   const p = new THREE.Vector3(); new THREE.Box3().setFromObject(objAt.o).getCenter(p);

@@ -97,7 +97,8 @@ test('Beet wählen, Zoomen, Pfeil zur Figur, Bank am Beet, Name aus der Bepflanz
   await page.evaluate(() => { const s = window.__st, f = window.__api.life().fig; s.follow = false; s.tx = f[0] + (f[0] > 0 ? -4 : 4); window.__api.render(); });
   await expect(page.locator('#figPfeil')).toBeVisible(); await page.tap('#figPfeil'); await expect(page.locator('#figPfeil')).toBeHidden(); expect(await page.evaluate(() => window.__st.follow)).toBe(false);
   // eine Bank dicht vor dem Beet gewinnt den Tipp, wo sie davor steht
-  const bank = await page.evaluate(() => window.__api.tx((o) => { const G = o.GARD, b = G.beds[0]; for (let r = 0; r < 4; r++) for (let x = b.x - 1.5; x <= b.x + 1.5; x += 0.25) for (let z = b.z + 0.6; z <= b.z + 2; z += 0.1) if (window.__api.cmd('dekoAdd', 'holzbank', x, z, r)) { const d = G.deko[G.deko.length - 1], [px, py] = o.proj(d.x, 0.42, d.z), h = o.hitAt(px, py); return h && [h.k, h.ref === d.id]; } return null; }));
-  expect(bank).toEqual(['deko', true]);
+  const bank = await page.evaluate(() => window.__api.tx((o) => { const G = o.GARD, b = G.beds[0]; for (let r = 0; r < 4; r++) for (let x = b.x - 1.5; x <= b.x + 1.5; x += 0.25) for (let z = b.z + 0.6; z <= b.z + 2; z += 0.1) if (window.__api.cmd('dekoAdd', 'holzbank', x, z, r)) return G.deko[G.deko.length - 1]; return null; }));
+  const treffer = () => page.evaluate((d) => window.__api.tx((o) => { const [px, py] = o.proj(d.x, 0.42, d.z), h = o.hitAt(px, py); return h && [h.k, h.ref === d.id]; }), bank);
+  await expect.poll(treffer).toEqual(['deko', true]);
   expect(errors).toEqual([]);
 });
