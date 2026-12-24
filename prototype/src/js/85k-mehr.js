@@ -42,7 +42,7 @@ const bauenItems = () => {
       const v = dekoVar(k), ok = dekoFree(v), n = dekoList().filter((o) => o.k === k).length;
       return [v.n, ok ? v.desc + (n ? ' · ' + n + ' im Garten' : '') : 'Gesperrt: ' + unlockHint(v.unlock), run(() => dekoPlaceStart(k)), !ok, dekoIcon(k, v.c, v.c2)];
     }).concat([
-      tischAn() ? [REG.tisch.n, tischDa() ? tischG().n + ', Platz für ' + tischG().voll + ' Teller. Hier decken und vergrößern' : 'Ernte und Gekochtes für den ganzen Block', run(() => tischDialog())] : null,
+      ...zwecke().map((z) => z.karte(run)),
       wandDa() ? ['Wandbild malen', wandZeile(), run(() => wandDialog()), !!wandNein()] : null,
       dekoList().length ? ['Aufgestelltes ansehen', dekoList().length + ' von ' + DEKO_MAX + ' Teilen stehen im Garten, hier auch abbauen', run(() => dekoDialog())] : null,
       hasLawn() && !FIG.mow ? [WTXT().tun, WTXT().info, run(() => { startMow(); })] : null

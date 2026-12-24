@@ -247,6 +247,7 @@ const dekoIcon = (k, c, c2) => {
   if (k === 'plastikstuhl' || k === 'monobloc') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="6" width="16" height="12" rx="3" ' + s + '/><rect x="8" y="18" width="20" height="4" rx="1.5" ' + s + '/><path d="M10 22l-1 9M26 22l1 9M12 18v-6M24 18v-6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2" stroke-linecap="round"/></svg>';
   if (k === 'gelbebank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 12l5-3h25v6l-4 3H3z" ' + s + '/><path d="M3 12h26l4-3M29 12v6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="1.2"/><path d="M6 18h4L7 29H3zM23 18h4l3 11h-4z" ' + s + '/></svg>';
   if (k === 'holzbank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="10" width="28" height="6" rx="2" ' + s + '/><rect x="3" y="19" width="30" height="4" rx="1.5" ' + s + '/><path d="M7 23v8M29 23v8M7 16v3M29 16v3" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  if (k === 'samenkasten') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 22v11M26 22v11" stroke="' + esc(c2 || c) + '" stroke-width="2.6"/><path d="M4 10L32 6v4H4z" ' + s + '/><rect x="6" y="10" width="24" height="14" ' + s + '/><path d="M10 13h4v7h-4zM16 13h4v7h-4zM22 13h4v7h-4z" fill="' + TOPF.creme + '"/></svg>';
   if (k === 'casita') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 17L18 6l15 11z" ' + s + '/><rect x="6" y="17" width="24" height="13" ' + s + '/><path d="M15 30v-8h6v8M9 21h3v3H9zM24 21h3v3h-3z" fill="' + TOPF.zinnober + '"/></svg>';
   if (k === 'radio') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="13" width="26" height="16" rx="2" ' + s + '/><circle cx="13" cy="21" r="4.5" fill="' + TOPF.tinte + '"/><path d="M20 18h8M20 22h8M27 13V4" fill="none" stroke="' + TOPF.tinte + '" stroke-width="1.8"/></svg>';
   if (k === 'schild') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 20v12" stroke="' + esc(c2 || c) + '" stroke-width="3"/><rect x="4" y="8" width="28" height="13" rx="1" ' + s + '/><path d="M9 15h18" stroke="' + TOPF.schnee + '" stroke-width="2.4"/></svg>';
@@ -325,6 +326,7 @@ const openDekoObj = (id) => {
         if (isCozy() && dekoSitz(cur)) acts.push(['dsit', 'Hier hinsetzen', true]);
         if (isCozy() && cur.k === 'dusche') acts.push(['dspass', 'Duschen', heissJetzt(15)]);
         if (cur.k === 'radio') acts.push(['dradio', st.music ? 'Musik aus' : 'Musik an', true]);
+        if (cur.k === 'samenkasten') acts.push(['dsamen', 'Sorten ansehen', true]);
         if (cur.k === 'brunnen') acts.push(['dpump', 'Wasser schöpfen', true]);
         if (cur.k === 'kuebel') {
           const ts = baumArten();
@@ -333,13 +335,14 @@ const openDekoObj = (id) => {
         }
         acts.push(['drot', 'Drehen', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
         const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
-        return { t: cv.n, i: cv.desc + curTree, a: acts.filter((q) => cv.k !== 'casita' || q[0] !== 'dcat') };
+        return { t: cv.n, i: cv.desc + curTree, a: acts.filter((q) => !DEKO_KAT[cv.k].einmal || q[0] !== 'dcat') };
       },
       run: (a) => {
         const cur = dekoById(id); if (!cur) return;
         if (a === 'dsit') { objClose(); if (!CMD.sitz(id)) toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dspass') { objClose(); if (!CMD.spass('dusche')) toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dradio') { objClose(); setMusic(!st.music); navBtns(); if (isCozy() && st.music) say(sayV('deko'), 2600); return; }
+        if (a === 'dsamen') { objClose(); samDialog(); return; }
         if (a === 'dpump') {
           objClose();
           if (isCozy()) figDo({ x: cur.x, z: cur.z + 0.5 }, 'water', sayV('tool_kanne') || 'Frisches Wasser aus dem Brunnen!', drop);

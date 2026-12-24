@@ -1,15 +1,25 @@
 {
  "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
- "version": "0.73",
+ "version": "0.74",
  "datum": "2026-12-24",
  "neu": [
-  "New York: Bau einen Tisch am Zaun und stell deine Ernte darauf. Der Block isst mit, von der Vordertreppe bis zur ganzen Straße.",
-  "Kochen: Aus deiner Ernte werden Gumbo, Mais vom Rost oder Pfirsichauflauf. Gekocht reicht sie doppelt so weit.",
-  "Helfende Hände: Wer satt ist, räumt Schutt, bringt Baustoff oder hilft in den Beeten.",
-  "Alle 18 Rezepte aus New York gibt es jetzt zum Nachkochen zu Hause, mit echten Mengen für vier Personen.",
-  "Andere Gärten stehen still, solange du nicht dort bist."
+  "Süddeutschland: Zieh alte Sorten aus der Gegend weiter, vom Schäfermädle bis zur Höri-Bülle. 17 Sorten, jede mit ihrer echten Geschichte.",
+  "Samen ernten: Lass die schönsten Pflanzen eines Felds stehen, bis der Samen reif ist. Ein rotes Band zeigt, welche es sind.",
+  "Im Dorf verschenken: Zwölf Gärten suchen Samen. Wer zum ersten Mal etwas bekommt, gibt eine eigene Sorte zurück.",
+  "Samenkasten: Steht er im Garten, holt sich jede Woche jemand selbst ein Tütchen ab."
  ],
  "frueher": [
+  {
+   "version": "0.73",
+   "datum": "2026-12-24",
+   "neu": [
+    "New York: Bau einen Tisch am Zaun und stell deine Ernte darauf. Der Block isst mit, von der Vordertreppe bis zur ganzen Straße.",
+    "Kochen: Aus deiner Ernte werden Gumbo, Mais vom Rost oder Pfirsichauflauf. Gekocht reicht sie doppelt so weit.",
+    "Helfende Hände: Wer satt ist, räumt Schutt, bringt Baustoff oder hilft in den Beeten.",
+    "Alle 18 Rezepte aus New York gibt es jetzt zum Nachkochen zu Hause, mit echten Mengen für vier Personen.",
+    "Andere Gärten stehen still, solange du nicht dort bist."
+   ]
+  },
   {
    "version": "0.72",
    "datum": "2026-12-24",

@@ -17,6 +17,8 @@ const EINMAL = [
     k: 'Aus deiner Ernte', t: 'Was wird daraus?', x: 'Deine Ernte liegt im Vorratskorb. Mit den passenden Zutaten kommen nach und nach Rezepte aus der Gegend dazu.', b: 'Rezepte ansehen', f: () => czColl() },
   { id: 'tisch', nie: () => !tischAn() || !!tischDa(), wann: () => ownPicks().length > 0 && !tischBauNein(1),
     k: 'Wofür die Ernte?', t: 'Ein Tisch am Zaun', x: 'Du hast genug Bretter für einen Tisch. Was du darauf stellst, isst der Block, und wer satt ist, hilft dir im Garten.', b: 'Ansehen', f: () => tischDialog() },
+  { id: 'sorten', nie: () => !sortenAn() || !!st.goals.sam1, wann: (d) => st.lvl === 'garden' && seitNeu(d) >= 6,
+    k: 'Wofür die Ernte?', t: 'Alte Sorten weitergeben', x: () => 'In deinem Samenkasten liegen ' + listK(REG.sorten.start.map((id) => sorteDef(id).n)) + ', zwei alte Sorten aus der Gegend. Sä sie aus, ernte Samen und verschenk sie im Dorf.', b: 'Ansehen', f: () => samDialog() },
   { id: 'welt', nie: () => stufenAn() || WELT_REG.some((r) => r.k !== REGK && weltGardenMeta(r.k).saved), wann: (d) => ownPicks().length > 0 && seitNeu(d) >= 21,
     k: 'Weltkarte', t: 'Es gibt mehr als einen Garten', x: () => 'In ' + listK(WELT_REG.filter((r) => r.k !== REGK && weltPlayable(r)).map((r) => r.de)) + ' wartet je ein eigener Garten, mit anderem Klima, anderen Pflanzen und Festen. Dieser hier bleibt, wie er ist.', b: 'Karte ansehen', f: () => weltDialog() },
   { id: 'klang', nie: () => !!st.sound || !!st.music, wann: (d) => seitNeu(d) >= 35,

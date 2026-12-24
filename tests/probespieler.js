@@ -77,12 +77,14 @@ const zielen = () => {
     if (will('casita') && gabEs('deko:casita') && !schuttRest()) { const p = plaetze((x, z) => dekoSpotAt(x, z, 'casita', 0)); if (p && CMD.dekoBau('casita', p.x, p.z, 0)) fertig(); }
     if (will('wandbild') && wandDa() && CMD.wandbild(WANDSTD)) fertig();
   };
+  // Alte Sorten: säen, Samenträger stehen lassen, ernten, verschenken, zur Saatgutbörse gehen
+  const dorf = (d) => { st.watch = true; samTag(d); st.watch = false; for (let i = 0; i < 6; i++) { const T = samTasks(d); if (!T.length) break; T.forEach((t) => vonSelbst(() => samTun(t))); } };
   for (let y = 0; y < 2; y++) {
     if (y) warten.forEach((k) => { st.day = 60; const alt = nutzAlle().find((o) => o.k !== 'biene' && NZIEL.every((z) => z[3] !== o.k || da(z[0]))); if (alt) CMD.nutzWeg(alt.k); hof(k); });
     st.wish = { y: st.year, k: REG.crops.slice(), got: [] };
     for (let d = y ? 1 : 61; d <= 365; d++) {
       if (!GOALS.some((g) => will(g[0]) && !['jahr2', 'jahr4', 'besser', 'folgefrei', 'wetter', 'tagebuch'].includes(g[0]))) break; // alles geschafft
-      st.day = d; nutzTag(d, false); thTag(d); if (nbListe().length) block(d); haltTick(); nutzTasks(d).forEach((t) => { if (t.act === 'nrunde') nutzRunde(true); else if (!(t.act === 'nraum' && will('nt_schwarm')) && !(t.act === 'nweide' && da('nt_weide'))) nutzTun(t); }); // ohne Honigraum schwärmen sie eher
+      st.day = d; nutzTag(d, false); thTag(d); if (nbListe().length) block(d); if (sortenAn()) dorf(d); haltTick(); nutzTasks(d).forEach((t) => { if (t.act === 'nrunde') nutzRunde(true); else if (!(t.act === 'nraum' && will('nt_schwarm')) && !(t.act === 'nweide' && da('nt_weide'))) nutzTun(t); }); // ohne Honigraum schwärmen sie eher
       nutzAlle().forEach((o) => { const M = NMENU[o.k]; if (M.knoepfe) M.knoepfe(o, d).forEach((q) => { if (q && q[2] !== false && (['nstrick', 'nschal', 'nlampe', 'nkaese'].includes(q[0]) || (q[0] === 'nweide' && d % 9 === 0 && !da('nt_weide')))) M.tun(q[0], o); }); });
       if (nutzVon('ente') && !da('nt_schneck') && d > 100 && !entenBeet(d)) { const b = BEDS.find((q) => !entenWarum(q, d)); if (b) entenFuehr(b); }
       if (d % 6) continue; REG.birds.forEach((b) => { if (b.p[Math.min(11, Math.floor(mFrac(d)))] >= 0.1) sawBird(b.k, ''); }); // hier zählt nur, ob die Arten zusammen reichen

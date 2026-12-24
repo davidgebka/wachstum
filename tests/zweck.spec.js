@@ -1,0 +1,41 @@
+// Zweck der Ernte in den Gärten außerhalb New Yorks (28ta-zweck.js); den Tisch am Zaun prüft nachbarn.spec.js. Ohne Bild.
+const { test, expect } = require('@playwright/test');
+const { rechner } = require('./rechnen');
+const { REGIONEN } = require('./pruefregionen');
+
+test('Jede Region hat höchstens einen Zweck, und er bringt alles mit, was der Rahmen fragt', async () => {
+  for (const region of REGIONEN) {
+    const r = await rechner({ region }).evaluate(() => { const E = window.__E; return [E('zwecke().length'), E("zwecke().every((z) => ['san', 'zeile', 'tasks', 'tun', 'tag', 'karte'].every((k) => typeof z[k] === 'function') && z.akt.length > 0)"), E("Object.values(ZWECK).flatMap((z) => z.akt).length === new Set(Object.values(ZWECK).flatMap((z) => z.akt)).size")]; });
+    expect(r[0], region).toBeLessThan(2); expect(r.slice(1), region).toEqual([true, true]);
+  }
+});
+test('Alte Sorten: Samen stehen lassen kostet Ernte, reift, übersteht das Speichern und macht das Dorf reicher', async () => {
+  const p = rechner({ region: 'sued' }), J = (x) => p.jetzt((s) => JSON.parse(window.__E('JSON.stringify(' + s + ') || "null"')), x), E = (x) => p.jetzt((s) => { window.__E(s); }, x);
+  E("st.tut = null; st.day = 136; autoWater = true; BEDS.forEach((b) => b.cells.forEach((c) => { c.plan = []; c.ch = '.'; })); planVer++; runSim()");
+  expect(J("[sortenWahl('B').map((v) => v.id), sortenWahl('Z').length, sorteFrei('Z', 'hoeri')]")).toEqual([['k', 'hocker'], 0, false]); // nur, was im Samenkasten liegt
+  E("st.vpick.B = 'hocker'; CMD.plant(cells[0].k, 'B', 'now')"); expect(J('samNein(cells[0], 0, 140)')).toContain('zu jung');
+  E('st.day = 190'); const vor = J('harvestByK(cells, 1, 366).B'); expect(J('CMD.samTrag(cells[0].k, 0)')).toBe(true);
+  const nach = J('harvestByK(cells, 1, 366).B'); expect(nach).toBeLessThan(vor * 0.75); expect(nach).toBeGreaterThan(vor * 0.5);
+  E('packGarden(); sanGard(); applyGarden(false)'); expect(J('cells[0].plan[0].sa')).toBe(190);
+  expect(J('[samBereit(200).length, CMD.samErnten(200)]')).toEqual([0, null]);
+  const n = J('CMD.samErnten(232).n.hocker'); expect(n).toBeGreaterThan(0); expect(J('[tuetchen("hocker"), CMD.samErnten(232)]')).toEqual([1 + n, null]); // nur einmal
+  expect(J("CMD.samGeben('kita', 'hocker')")).toBe(null); // dort sucht niemand Bohnen
+  expect(J("CMD.samGeben('pfarr', 'hocker').neu")).toBe('winter'); expect(J('[dorfZahl(), hatSorte("winter")]')).toEqual([1, true]);
+  E('GARD.sorten.p.hocker = 1'); expect(J("CMD.samGeben('bach', 'hocker')")).toBe(null); // das letzte Tütchen bleibt
+});
+test('Alte Sorten: zu nah gemischt, Zweijährige über den Keller, beim Jahreswechsel geht nichts verloren', async () => {
+  const p = rechner({ region: 'sued' }), J = (x) => p.jetzt((s) => JSON.parse(window.__E('JSON.stringify(' + s + ') || "null"')), x), E = (x) => p.jetzt((s) => { window.__E(s); }, x);
+  E("st.tut = null; st.day = 100; autoWater = true; BEDS.forEach((b) => b.cells.forEach((c) => { c.plan = []; c.ch = '.'; })); GARD.sorten = { p: { hocker: 1, einbohne: 1, soefling: 1 }, w: [], g: {}, h: [0] }; cells[0].plan = [mkPhase('Z', 90, { v: 'soefling' })]; cells[2].plan = [mkPhase('B', 136, { v: 'hocker' })]; planVer++; runSim()");
+  const allein = J('samMenge(cells[2], 0)'); E("cells[3].plan = [mkPhase('B', 136, { v: 'einbohne' })]; planVer++; runSim()"); expect(J('samMisch(cells[2], cells[2].plan[0]).n')).toBe('Rote Einbohne'); expect(J('samMenge(cells[2], 0)')).toBeLessThanOrEqual(allein);
+  E('st.day = 185; CMD.samTrag(cells[0].k, 0)'); E('newYear(true)'); expect(J('GARD.sorten.w.map((e) => [e[0], e[2] - st.year])')).toEqual([['soefling', 0]]);
+  expect(J('[kellerBereit(100).length, kellerBereit(220).length]')).toEqual([0, 1]); E('CMD.samErnten(220)'); expect(J('[GARD.sorten.w.length, tuetchen("soefling") > 1]')).toEqual([0, true]);
+});
+test('Alte Sorten: kaputter Spielstand wird bereinigt, andere Regionen kennen sie nicht', async () => {
+  const J = (region, s) => rechner({ region }).evaluate((x) => JSON.parse(window.__E('(() => { ' + x + ' })()')), s);
+  expect(await J('sued', "GARD.sorten = { p: { hocker: 'x', quatsch: 3 }, g: { pfarr: ['hocker', 'nix'], weg: ['hocker'] }, w: [['hoeri', 2, 2026], ['nix', 1, 1]] }; sanGard(); return JSON.stringify([GARD.sorten.p, GARD.sorten.g, GARD.sorten.w]);")).toEqual([{ hocker: 1, hecker: 1 }, { pfarr: ['hocker'] }, [['hoeri', 2, 2026]]]);
+  expect(await J('lig', "GARD.sorten = { p: {} }; sanGard(); return JSON.stringify([!!GARD.sorten, (VAR.Z || []).length, gabEs('deko:samenkasten')]);")).toEqual([false, 0, false]);
+});
+test('Alte Sorten: jede hat Herkunft und Geschichte, und jeder Garten im Dorf lässt sich beschenken', async () => {
+  const r = await rechner({ region: 'sued' }).evaluate(() => window.__E("[REG.sorten.liste.filter((s) => !s.her || s.t.length < 40).length, REG.sorten.gaerten.filter((q) => q.mag.some((k) => !REG.sorten.liste.some((s) => s.k === k))).length, REG.sorten.liste.every((s) => REG.crops.includes(s.k))]"));
+  expect(r).toEqual([0, 0, true]);
+});

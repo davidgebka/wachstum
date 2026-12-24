@@ -109,6 +109,7 @@ const GOALS = (typeof REG !== 'undefined' && Array.isArray(REG.goals) && REG.goa
 GOALS.push(['bunt', 'Bunter Korb', 'Zehn verschiedene Sorten Ernte in einem Jahr gesammelt', 'garten'], ['besser', 'Besser als letztes Jahr', 'In einem Jahr mehr geerntet als im Jahr davor', 'garten'], ['jahr4', 'Alter Hase', 'Drei ganze Gartenjahre abgeschlossen', 'garten']);
 const zielDazu = (...L) => L.forEach((g) => { if (!GOALS.some((q) => q[0] === g[0])) GOALS.push(g); }); // das Paket darf dasselbe Ziel mit eigenen Worten nennen
 if (REG.schutt) zielDazu(['schutt1', 'Erste Karre', 'Eine Karre Schutt weggeräumt', 'garten'], ['schuttweg', 'Freie Fläche', 'Den ganzen Schutt weggeräumt', 'garten']);
+if (REG.sorten) zielDazu(['sam1', 'Eigene Samen', 'Samen einer alten Sorte geerntet', 'garten'], ['samgeb', 'Weitergereicht', 'Ein Tütchen im Dorf verschenkt', 'garten'], ['sicher', 'Gesichert', 'Eine alte Sorte wächst in drei anderen Gärten', 'garten'], ['dorf', 'Das ganze Dorf', 'In jedem Garten im Dorf wächst eine Sorte von dir', 'garten']);
 if (REG.altboden) zielDazu(['hochbeet', 'Aus Trümmern gebaut', 'Ein Hochbeet aus Ziegeln und Brettern gebaut', 'garten']);
 if (REG.nachbarn) zielDazu(['nachbar1', 'Über den Zaun', 'Jemandem aus der Nachbarschaft Ernte geschenkt', 'garten'], ['nachbarn', 'Ein ganzer Block', 'Alle Nachbarn mindestens einmal beschenkt', 'garten']);
 if (((REG.gelaende || {}).strasse || {}).hydrant != null) zielDazu(['hydrant', 'Wasser marsch', 'Die Fässer am Hydranten gefüllt', 'garten'], ['bombe', 'Grüne Kugel', 'Eine Samenbombe geworfen', 'garten']);
@@ -155,7 +156,7 @@ ACT.coll = () => (isCozy() ? czColl() : collAll());
 ACT.collAll = () => collAll();
 // Jahreswechsel: Bilanz, Bodenvorrat und Fruchtfolge merken, neues Wetter
 const newYear = (quiet) => {
-  const y = st.year, hk = harvestByK(cells, 1, 366), tot = Object.values(hk).reduce((s, v) => s + v, 0);
+  zweckJahr(st.year); const y = st.year, hk = harvestByK(cells, 1, 366), tot = Object.values(hk).reduce((s, v) => s + v, 0);
   let rain = 0; for (let d = 1; d <= 366; d++) rain += WX.rain[d];
   st.yrs[y] = { kg: +tot.toFixed(1), by: Object.fromEntries(Object.entries(hk).map(([k, v]) => [k, +v.toFixed(1)])), tap: Math.round(SIM.tap[366]), from: Math.round(SIM.from[366]), rain: Math.round(rain), loc: GARD.loc };
   { const N = {}; st.day = 366; Object.keys(NWARE).forEach((id) => { const n = nutzVorrat(id); if (n > 0.005) N[id] = Math.round(n * 100) / 100; }); if (Object.keys(N).length) st.yrs[y].nutz = N; }

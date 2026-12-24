@@ -2,7 +2,7 @@
 // Ein beheiztes, frei stehendes Glashaus: heißes Wasser aus der Erde, Pflanzenlampen im dunklen Winter, Hummeln statt Bienen, Hydroponik und ein
 // Roboterarm. Davor ein Hof im Freien mit heißem Topf, Hühnern und Schafen. Die Mechanik steht in 29t-, 85t2- und 85t3-treibhaus*.js.
 REGDEF.is = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'Südisland', gardenName: 'Gróðurhúsið', loc0: 'hveragerdi', startTag: 3,
+  ...S, wip: false, ownLook: true, n: 'Südisland', sorten: undefined, gardenName: 'Gróðurhúsið', loc0: 'hveragerdi', startTag: 3,
   treibhaus: { leuchten: true, waerme: { einheiten: 6, start: [3, 1, 1] }, lampen: { stunden: 36, stufe: 2 }, licht: [1, 3, 8, 15, 21, 23, 21, 17, 10, 5, 1, 0],
     anbau: { T: [[-75, 0.7], 170], b: [[-25, 0.4], 100, 230], S: [[-30, 0.5], 60, 135, 215, 300], J: [[-60, 0.7], 160], D: [[-15, 0.4], 45, 100, 170, 240, 305], P: [[-40, 0.4], 150], ó: [[-70, 0.8], 130], á: [[-80, 0.8], 190], C: [[-50, 0.5], 140], é: [[-90, 0.7]] }, ausfall: true, rinne: true, arm: true, topf: true },
   trees: ['banane', 'feige', 'zitrone', 'apfel'],

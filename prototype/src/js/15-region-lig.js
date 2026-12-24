@@ -3,7 +3,7 @@
 // kein unbegrenzter Leitungswasser-Rückfall), Mokka-Pause, ligurischer Tier-/Namenswelt, Rezepten und
 // geprüften italienischen Sprechblasen (E7/E9). Menüs bleiben auf Deutsch.
 REGDEF.lig = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'Ligurien', gardenName: 'Orto sulla fascia', loc0: 'castellaro', startTag: 20, // gesät wird ab Ende Januar, darum rechnet der Garten früher los
+  ...S, wip: false, ownLook: true, n: 'Ligurien', sorten: undefined, gardenName: 'Orto sulla fascia', loc0: 'castellaro', startTag: 20, // gesät wird ab Ende Januar, darum rechnet der Garten früher los
   trees: ['olive', 'feige', 'zitrone', 'birne'],
   crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'W', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm', 'u', 'q', 'l'],
   tanks: ['zisterne', 'ring', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)

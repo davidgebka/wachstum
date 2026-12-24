@@ -131,6 +131,10 @@ const VAR = kat('VAR', {
   Q: [{ id: 'b', n: 'Kürbis ‚Butternut‘', d: 14, y: 1.15, bl: 1, note: 'braucht Wärme und einen langen Sommer' }],
   C: [{ id: 'r', n: 'Möhre ‚Rodelika‘', d: 20, y: 1.25, bl: 1, note: 'späte Lagermöhre' }]
 });
+// Alte Sorten der Region (REG.sorten, 28x-sorten.js): stehen nur dort in VAR und sind erst mit einem Tütchen wählbar (erb)
+if (REG.sorten) REG.sorten.liste.forEach((s) => { (VAR[s.k] = VAR[s.k] || []).push({ id: s.id, n: s.n, d: s.d, y: s.y, bl: s.bl || 1, rk: s.rk, s1: s.s1, note: s.kurz, erb: true }); });
+// Samenträger (28x-sorten.js): sa = Tag, ab dem die besten Pflanzen stehen bleiben. SAMREIF: Tage nach der ersten Ernte, bis der Samen reif ist (0 = zweijährig, kommt in den Keller)
+const SAMREIF = { B: 38, T: 10, S: 55, H: 24, D: 60, P: 20, Z: 0, A: 0, K: 0 }, SAMTEIL = 0.4;
 const varOf = (k, v) => (v && VAR[k] ? VAR[k].find((x) => x.id === v) : null);
 // Pflanzung: absolute Termine aus Vorlage und Datum; stop = vorzeitig abgeräumt
 const mkPhase = (k, a, o) => {
@@ -141,6 +145,7 @@ const mkPhase = (k, a, o) => {
   const vr = varOf(k, o && o.v), vd = vr ? vr.d : 0, sh = a - t.a, capv = (v) => Math.min(366, v + sh + vd);
   const ph = Object.assign({ n: t.n, k, a, m: capv(t.m), e: capv(t.e), hw: t.hw ? [capv(t.hw[0]), capv(t.hw[1])] : null, s0: t.s0, s1: t.s1, root: t.root, sh }, o || {});
   if (vr) { ph.v = vr.id; ph.n = vr.n; ph.vy = vr.y; ph.vb = vr.bl; if (vr.rk != null) ph.rk = vr.rk; if (vr.s1) ph.s1 = vr.s1; } else delete ph.v;
+  if (ph.sa != null && SAMREIF[k] && ph.m + SAMREIF[k] > ph.e) { if (!ph.hw) ph.hw = [ph.m, ph.e]; ph.e = Math.min(366, ph.m + SAMREIF[k]); } // Samenträger stehen länger
   ph.m0 = ph.m; ph.e0 = ph.e; ph.hw0 = ph.hw ? ph.hw.slice() : null; // Kalenderwerte im Normaljahr, die Wärmesumme verschiebt m, e, hw
   if (young) Object.assign(ph, { a: a0, hw: [400, 401], n: t.n.split(' ‚')[0] + ' (trägt nächstes Jahr)' });
   if (late) { const m1 = Math.max(ph.m, a0 + 28); Object.assign(ph, { a: a0, m: m1, m0: m1, hw: ph.hw ? [Math.max(ph.hw[0], m1), ph.hw[1]] : null }); ph.hw0 = ph.hw ? ph.hw.slice() : null; } // Topfkräuter: nach vier Wochen ernten
@@ -155,14 +160,15 @@ const fixOverlap = (pl) => { pl.sort((x, y) => x.a - y.a); for (let i = 0; i + 1
 // Große Pflanzen mit eigenem Platzbedarf (SPC, 40-simulation.js) haben keinen Abstand: eine Pflanze füllt ihr Feld.
 const ABST = { eng: { n: 1.15, w: 1.08, y: 1.12, kr: 1.15, t: 'mehr Ertrag, wenn Kompost, Wasser und Schneckenschutz mithalten' }, weit: { n: 0.85, w: 0.93, y: 0.86, kr: 0.87, t: 'weniger Ertrag, dafür genügsam und luftig' } };
 const abOf = (p, f) => (p.ab && ABST[p.ab] ? ABST[p.ab][f] : 1) * herkOf(p, f === 'n' ? 'n2' : f); // Abstand und Herkunft (28k)
-const packPlan = (pl) => pl.map((p) => (p.vor ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y || null, p.ug || 0, p.hk || null, p.vor, p.vq || 1] : p.hk ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y || null, p.ug || 0, p.hk] : p.y ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y, p.ug || 0] : p.ab ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab] : p.v ? [p.k, p.a, p.stop != null ? p.stop : null, p.v] : p.stop != null ? [p.k, p.a, p.stop] : [p.k, p.a]));
-const unpackPlan = (a) => fixOverlap((a || []).map(([k, d, stop, v, ab, y, ug, hk, vor, vq]) => mkPhase(k, d, stop != null || v || ab || y || hk || vor ? Object.assign({ stop: stop != null ? stop : undefined, v: v || undefined }, ABST[ab] ? { ab } : {}, y ? { y, ug: ug || 0 } : {}, HERK[hk] ? { hk } : {}, vor > 0 && d < 1 ? { vor: +vor, vq: cl01(+vq || 1) } : {}) : null)).filter(Boolean));
+const packPlan = (pl) => pl.map((p) => (p.vor ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y || null, p.ug || 0, p.hk || null, p.vor, p.vq || 1] : p.sa != null ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y || null, p.ug || 0, p.hk || null, 0, 1, p.sa] : p.hk ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y || null, p.ug || 0, p.hk] : p.y ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab || null, p.y, p.ug || 0] : p.ab ? [p.k, p.a, p.stop != null ? p.stop : null, p.v || null, p.ab] : p.v ? [p.k, p.a, p.stop != null ? p.stop : null, p.v] : p.stop != null ? [p.k, p.a, p.stop] : [p.k, p.a]));
+const unpackPlan = (a) => fixOverlap((a || []).map(([k, d, stop, v, ab, y, ug, hk, vor, vq, sa]) => mkPhase(k, d, stop != null || v || ab || y || hk || vor || sa != null ? Object.assign({ stop: stop != null ? stop : undefined, v: v || undefined }, ABST[ab] ? { ab } : {}, y ? { y, ug: ug || 0 } : {}, HERK[hk] ? { hk } : {}, vor > 0 && d < 1 ? { vor: +vor, vq: cl01(+vq || 1) } : {}, Number.isFinite(sa) && SAMREIF[k] != null ? { sa } : {}) : null)).filter(Boolean));
 // Entwicklungstag: welcher Tag im Normaljahr dem Stand der Pflanze entspricht (für Bild und Stadium)
 const devDay = (p, d) => { const t = CROP[p.k]; if (!t || p.m0 == null || p.m === Math.min(366, t.m + (p.sh || 0))) return d - (p.sh || 0); if (d < p.m) return t.a + (d - p.a) * (t.m - t.a) / Math.max(1, p.m - p.a); return t.m + (d - p.m); };
 const endOf = (p) => (p.stop != null ? p.stop : p.e);
 // Anteil der Saisonernte bis Tag d: linear über das Erntefenster, endet mit der Pflanzung.
 // Endet das Fenster vor seinem Beginn (Frost vor der Reife), wird am Frosttag alles auf einmal geerntet.
-const harvFrac = (p, d) => { const [h0, h1] = p.hw || [p.m, p.e]; if (h1 <= h0) return d >= h1 && endOf(p) >= h1 ? 1 : 0; const f = cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)); return p.schon ? p.schon + (1 - p.schon) * f : f; }; // schon: im Vorjahr geerntet (29t-treibhaus.js)
+const harvFrac = (p, d) => { const f = harvRoh(p, d); if (p.sa == null) return f; const g = harvRoh(p, p.sa); return f <= g ? f : g + (f - g) * (1 - SAMTEIL); }; // was für Samen stehen bleibt, kommt nicht in den Korb
+const harvRoh = (p, d) => { const [h0, h1] = p.hw || [p.m, p.e]; if (h1 <= h0) return d >= h1 && endOf(p) >= h1 ? 1 : 0; const f = cl01((Math.min(d, endOf(p)) - h0) / (h1 - h0)); return p.schon ? p.schon + (1 - p.schon) * f : f; }; // schon: im Vorjahr geerntet (29t-treibhaus.js)
 const phaseOf = (c, d) => { for (const p of c.plan) if (d >= p.a && d < endOf(p)) return p; return null; };
 const phaseIdx = (c, d) => c.plan.findIndex((p) => d >= p.a && d < endOf(p));
 // Hauptkultur eines Felds: die mit dem größten Ertrag, sonst die erste

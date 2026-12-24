@@ -52,7 +52,7 @@ const nbSchenken = (id) => {
 };
 // jeder gelebte Tag: Wünsche kommen und vergehen, gute Freunde packen mit an; beim Zuschauen verschenkt die Figur selbst
 const nbTag = (d) => {
-  if (!nbListe().length) return; const t = tagNr(st.year, d), w = nbWunsch(); pachtTag(); tischTag(d);
+  if (!nbListe().length) return; const t = tagNr(st.year, d), w = nbWunsch(); pachtTag();
   if (schuttAn() && !schuttRest() && t % SPERR === 0) { const m = matVon(); GARD.mat = Object.assign({}, m, { z: m.z + 10, b: m.b + 3 }); if (st.speed < 1) toast('Sperrmüll am Bordstein: 10 Ziegel und 3 Bretter sind noch gut.'); }
   if (w) { if (t - tagNr(w.y, w.d) > NBWUNSCH) st.nb[w.q.id] = { f: nbSt(w.q.id).f, l: t + NBPAUSE, w: null }; }
   else if (d >= jt(120, 's') && d <= jt(310, 'a')) {
@@ -101,5 +101,5 @@ const bombTick = () => {
   const T = bauTeile(bombG); JSON.parse(key).forEach(([x, , s], n) => { const z = strZ() - 0.26;  const r = zufall(n * 977 + Math.round(x * 100) + 5000); if (!s) { T.geo(new THREE.SphereGeometry(0.05, 7, 5), TOPF.bronze, x, 0.03, z); return; }
     for (let i = 0; i < 13; i++) { const a = r() * 6.3, q = 0.5 * Math.sqrt(r()), px = x + Math.cos(a) * q, pz = z + Math.sin(a) * q * 0.4, h = s < 2 ? 0.08 + 0.06 * r() : 0.2 + 0.22 * r(); T.stab([px, 0, pz], [px + 0.03, h, pz], 0.012, TOPF.waldgruen, 4); if (s > 1) T.geo(new THREE.DodecahedronGeometry(0.05 + 0.02 * r(), 0), TOPF[['zinnober', 'ocker', 'papier', 'altrosa'][i % 4]], px + 0.03, h, pz); else T.geo(new THREE.DodecahedronGeometry(0.045, 0), TOPF.maigruen, px, h, pz); } }); T.fertig();
 };
-const strTasks = (d) => hydTasks(d).concat(nbTasks(d), tischTasks(d));
-const strTun = (t) => { if (t.act === 'hydrant') hydFuellen(); else if (t.act === 'decken') tischTun(); else nbSchenken(t.nb); };
+const strTasks = (d) => hydTasks(d).concat(nbTasks(d));
+const strTun = (t) => { if (t.act === 'hydrant') hydFuellen(); else nbSchenken(t.nb); };

@@ -113,6 +113,24 @@ Alle Zahlen sind Spielwerte. 250 g rohe Ernte sind ein Teller, gekocht reicht di
 - **Stufen:** 30, 110, 230 und 400 Teller im Jahr. Durchgespielt: Zwei Beete mit wenigen Sorten schaffen etwa 135, vier bunt bepflanzte etwa 525.
 - **Andere Gärten** stehen beim Wechseln still. Wer nur die Seite schließt, findet wie bisher bis zu sieben Tage später weiter.
 
+### Alte Sorten weitergeben (`28x-sorten.js`)
+
+Zweck der Ernte in Süddeutschland. Maß: Gärten im Dorf (12), in denen eigene Sorten wachsen. Grenze: Platz, Mischung und die eigene Ernte.
+
+- **Belegt:** Herkunft und Geschichte jeder Sorte (Tabelle). Zwiebel, Mangold und Kohlrabi blühen erst im zweiten Jahr. Bohne, Erbse, Salat und Tomate bestäuben sich meist selbst, rund 3 m Abstand reichen; Zwiebel, Mangold, Kohlrabi und Radieschen sind Fremdbestäuber, dort trägt am besten nur eine Sorte im Jahr Samen. In echt braucht es mehrere hundert Meter zu fremden Beständen, das rechnet das Spiel nicht.
+- **Spielwerte (geschätzt):** Wer Samen stehen lässt, verliert dort 40 % der weiteren Ernte (`SAMTEIL`). Tage bis zur Samenreife (`SAMREIF`), ein bis drei Tütchen je Feld, bei Mischung die Hälfte. Reifezeit, Ertrag und Anfälligkeit je Sorte (`d`, `y`, `bl`) sind aus den Beschreibungen abgeleitet, nicht gemessen.
+- **Vereinfacht:** Das Winterhäuptchen sät man eigentlich im September und erntet im April; im Spiel wächst es wie anderer Salat ab dem Frühjahr. Die Schwabenbohne ist eine Feuerbohne, zählt aber als Bohne. Das Dorf und seine Gärten sind erfunden.
+
+| Sorte | Woher | Quelle |
+|---|---|---|
+| Bunte Hockerbohne, Rote Einbohne, Schäfermädle, Schwabenbohne, Hecker-Tomate, Siebenbürger Ochsenherz, Winterhäuptchen | Familiensorten, Sortenfunde des Genbänkle | genbaenkle.de, Sortenseiten |
+| Langenauer Stangenbohne | im 18. Jh. ins Banat, 2010 zurück | genbaenkle.de, leo-bw.de („Regionalität“) |
+| Rote Söflinger Zwiebel, Stuttgarter Riesen, Früher blauer Ulmer Glaskohlrabi | Lokalsorten | genbaenkle.de |
+| Höri-Bülle, Bamberger Hörnla, Sennfelder Stiel | Arche des Geschmacks | slowfood.de, stadt.bamberg.de (Sortengarten) |
+| Altöttinger Großkopfada, Krimberger Erbse, Würzburger Riesen | bayerische Lokalsorten, wenig überliefert | genbaenkle.de |
+
+Samenbau: alte-gemuesesorten-erhalten.de.
+
 ### Glashaus (`29t-treibhaus.js`)
 Gilt nur für Regionen mit `gelaende.innen` und `treibhaus`, bisher Island.
 

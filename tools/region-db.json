@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.73",
-    "generatedAt": "2026-12-24T21:20:21.534Z",
+    "version": "0.74",
+    "generatedAt": "2026-12-24T22:22:11.805Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1243,6 +1243,342 @@
           "So ein Vesper schmeckt im Garten am besten.",
           "Pause muss sein, die Beete laufen nicht davon.",
           "Mei, ist das schön hier. Jetzt erst mal Brotzeit."
+        ]
+      },
+      "sorten": {
+        "n": "Alte Sorten",
+        "t": "Viele alte Gemüsesorten gibt es nur noch, weil Leute sie im Garten weiterziehen. Lass die schönsten Pflanzen für Samen stehen und gib Tütchen im Dorf weiter.",
+        "start": [
+          "hocker",
+          "hecker"
+        ],
+        "stufen": [
+          [
+            2,
+            "die Nachbarschaft",
+            "Zwei Gärten säen mit."
+          ],
+          [
+            6,
+            "das halbe Dorf",
+            "Beim Bäcker redet man über Bohnen."
+          ],
+          [
+            9,
+            "fast das ganze Dorf",
+            "Kaum ein Zaun ohne deine Sorten."
+          ],
+          [
+            12,
+            "das ganze Dorf",
+            "Jetzt geht so schnell keine mehr verloren."
+          ]
+        ],
+        "say": [
+          "Die schönste bleibt stehen, die gibt Samen.",
+          "Ein Tütle für dich, ein Tütle fürs Dorf.",
+          "So hat das die Oma auch gemacht.",
+          "Was in vielen Gärten wächst, geht nicht verloren.",
+          "Erst trocknen lassen, dann ins Tütle."
+        ],
+        "liste": [
+          {
+            "id": "hocker",
+            "k": "B",
+            "n": "Bunte Hockerbohne",
+            "d": 4,
+            "y": 0.9,
+            "kurz": "niedrig, zum Auskernen",
+            "her": "Mähringen, Stockach und Mössingen",
+            "t": "Über 70 Jahre in einer Familie weitergegeben. Eine bunte Mischung aus sechs Varianten, 25 bis 40 cm hoch und ohne Stange. Gegessen werden die Kerne."
+          },
+          {
+            "id": "einbohne",
+            "k": "B",
+            "n": "Rote Einbohne",
+            "d": 2,
+            "y": 0.85,
+            "kurz": "niedrig, die Kerne kommen zu Spätzle",
+            "her": "Auenwald bei Backnang",
+            "t": "Eine Buschbohne aus Familienbesitz. Ihre Kerne gehörten zu „Bohnen und Spätzle“. Seit 2026 liegt sie auch in der Genbank."
+          },
+          {
+            "id": "schaefer",
+            "k": "B",
+            "n": "Schäfermädle",
+            "d": 16,
+            "y": 1.45,
+            "rk": 0.45,
+            "s1": 2.1,
+            "kurz": "klettert 2 bis 3 m, zart, trägt spät, braucht eine Rankhilfe",
+            "her": "Neidlingen am Fuß der Schwäbischen Alb",
+            "t": "Seit rund 100 Jahren in einer Familie, in vierter Generation. Sie blüht weiß, die Kerne sind weinrot und weiß. 2026 kam sie in die Genbank Gatersleben."
+          },
+          {
+            "id": "langenau",
+            "k": "B",
+            "n": "Langenauer Stangenbohne",
+            "d": 14,
+            "y": 1.4,
+            "rk": 0.45,
+            "s1": 2.1,
+            "kurz": "klettert bis 3 m, blüht lila, braucht eine Rankhilfe",
+            "her": "Langenau bei Ulm",
+            "t": "Im 18. Jahrhundert nahmen Auswanderer sie von der Donau mit ins Banat. 2010 kam sie von dort zurück nach Langenau. Die Hülsen sind grün und violett gesprenkelt."
+          },
+          {
+            "id": "schwaben",
+            "k": "B",
+            "n": "Schwabenbohne",
+            "d": 10,
+            "y": 1.4,
+            "rk": 0.45,
+            "s1": 2.1,
+            "kurz": "Feuerbohne, robust, braucht eine Rankhilfe",
+            "her": "Schwaben",
+            "t": "Eine Feuerbohne mit roten Blüten und rosa gesprenkelten Kernen. Sie wird 2 bis 4 m hoch und verträgt auch kühle Sommer. Auch sie gibt es gern zu Spätzle."
+          },
+          {
+            "id": "hecker",
+            "k": "T",
+            "n": "Hecker-Tomate",
+            "d": 0,
+            "y": 1.05,
+            "kurz": "kleine Früchte, über 2 m hoch, trägt viel",
+            "her": "Gegend um Backnang",
+            "t": "Seit mehr als 50 Jahren zieht die Familie Hecker sie weiter, vermutlich aus einer alten Zuchtsorte. Kleine rote Früchte an langen Rispen, frisch und etwas säuerlich."
+          },
+          {
+            "id": "ochs",
+            "k": "T",
+            "n": "Siebenbürger Ochsenherz",
+            "d": -8,
+            "y": 0.95,
+            "kurz": "früh, sehr große Früchte",
+            "her": "Leinfelden-Echterdingen",
+            "t": "Eine Haus- und Hofsorte aus Familienbesitz. Schon Ende Juli reifen viele große Früchte auf einmal, manche wiegen 800 bis 900 g. Ideal zum Einkochen."
+          },
+          {
+            "id": "winter",
+            "k": "S",
+            "n": "Winterhäuptchen",
+            "d": -4,
+            "y": 0.9,
+            "kurz": "Kopfsalat, hält Frost bis −15 °C aus",
+            "her": "Forchtenberg und Brackenheim",
+            "t": "Seit mindestens 120 Jahren in einer Familie. 1922 kam er von Hohenlohe nach Brackenheim, ein Säckle Samen gehörte zur Aussteuer. Jedes Jahr bleiben zwei Köpfe für Samen stehen. Eigentlich sät man ihn Anfang September und erntet im April."
+          },
+          {
+            "id": "altoett",
+            "k": "S",
+            "n": "Altöttinger Großkopfada",
+            "d": 3,
+            "y": 1.1,
+            "kurz": "Kopfsalat mit großen Köpfen",
+            "her": "Bayern",
+            "t": "Eine bayerische Lokalsorte. Über ihre Geschichte ist wenig aufgeschrieben, umso mehr zählt, wer sie weiterzieht."
+          },
+          {
+            "id": "soefling",
+            "k": "Z",
+            "n": "Rote Söflinger Zwiebel",
+            "d": 22,
+            "y": 1,
+            "kurz": "flachrund und mild, hält bis Dezember",
+            "her": "Ulm-Söflingen",
+            "t": "Bis in die 1980er Jahre bauten 15 Gärtnereien in Söflingen sie an, heute sind es nur noch wenige. Gesät wird Mitte März, geerntet im September."
+          },
+          {
+            "id": "hoeri",
+            "k": "Z",
+            "n": "Höri-Bülle",
+            "d": 18,
+            "y": 0.95,
+            "kurz": "hellrot, flach und mild",
+            "her": "Halbinsel Höri am Bodensee",
+            "t": "Bülle heißt Zwiebel. Das Saatgut gibt es nicht zu kaufen, jeder Betrieb auf der Höri zieht sein eigenes. Sie steht in der Arche des Geschmacks."
+          },
+          {
+            "id": "stuttg",
+            "k": "Z",
+            "n": "Stuttgarter Riesen",
+            "d": 20,
+            "y": 1.15,
+            "kurz": "goldgelb, lagert gut",
+            "her": "Stuttgart",
+            "t": "Eine Lokalsorte, seit 1880 im Handel. Flachrund, goldgelb, scharf und gut zu lagern. In den 1950ern wurde sie viel angebaut."
+          },
+          {
+            "id": "hoernla",
+            "k": "P",
+            "n": "Bamberger Hörnla",
+            "d": 12,
+            "y": 0.6,
+            "kurz": "klein, fest und nussig, trägt wenig",
+            "her": "Bamberg in Oberfranken",
+            "t": "Schon 1854 erwähnt. Kleine, krumme Knollen, festkochend, mit nussigem Geschmack. Weil sie wenig trägt, wäre sie fast verschwunden. Weitergegeben wird sie als Knolle."
+          },
+          {
+            "id": "sennfeld",
+            "k": "A",
+            "n": "Sennfelder Stiel",
+            "d": 0,
+            "y": 0.95,
+            "kurz": "Mangold mit breiten Stielen",
+            "her": "Mainfranken und Hohenlohe",
+            "t": "Ein Stielmangold aus Mainfranken und Hohenlohe, seit 2017 in der Arche des Geschmacks."
+          },
+          {
+            "id": "ulmer",
+            "k": "K",
+            "n": "Früher blauer Ulmer Glaskohlrabi",
+            "d": -2,
+            "y": 0.9,
+            "kurz": "früh, blaue Knollen",
+            "her": "Ulm",
+            "t": "Steht schon 1911 im Gartenbuch von Christ und Lucas."
+          },
+          {
+            "id": "wuerz",
+            "k": "D",
+            "n": "Würzburger Riesen",
+            "d": 3,
+            "y": 1.2,
+            "kurz": "große Radieschen",
+            "her": "Würzburg in Unterfranken",
+            "t": "Sie steht auf der Roten Liste der gefährdeten Nutzpflanzen. Umso wichtiger ist jeder Garten, der sie weiterzieht."
+          },
+          {
+            "id": "krimberg",
+            "k": "H",
+            "n": "Krimberger Erbse",
+            "d": 2,
+            "y": 0.95,
+            "kurz": "Zuckererbse, wird mit Schote gegessen",
+            "her": "Bayern",
+            "t": "Eine Zuckererbse, die in Bayern als Lokalsorte erhalten wird."
+          }
+        ],
+        "gaerten": [
+          {
+            "id": "pfarr",
+            "n": "Pfarrgarten",
+            "mag": [
+              "B",
+              "S",
+              "Z"
+            ],
+            "gibt": "winter"
+          },
+          {
+            "id": "schul",
+            "n": "Schulgarten",
+            "mag": [
+              "T",
+              "D",
+              "H",
+              "K"
+            ],
+            "gibt": "wuerz"
+          },
+          {
+            "id": "kita",
+            "n": "Kindergarten",
+            "mag": [
+              "T",
+              "H"
+            ],
+            "gibt": "krimberg"
+          },
+          {
+            "id": "hirsch",
+            "n": "Gasthof Hirsch",
+            "mag": [
+              "B",
+              "P",
+              "Z"
+            ],
+            "gibt": "hoernla"
+          },
+          {
+            "id": "bach",
+            "n": "Bauernhaus am Bach",
+            "mag": [
+              "B",
+              "S"
+            ],
+            "gibt": "schaefer"
+          },
+          {
+            "id": "heim",
+            "n": "Seniorenheim",
+            "mag": [
+              "B",
+              "T",
+              "S"
+            ],
+            "gibt": "langenau"
+          },
+          {
+            "id": "bahn",
+            "n": "Kleingärten am Bahndamm",
+            "mag": [
+              "T",
+              "K",
+              "D"
+            ],
+            "gibt": "ochs"
+          },
+          {
+            "id": "back",
+            "n": "Backhaus",
+            "mag": [
+              "Z",
+              "P",
+              "B"
+            ],
+            "gibt": "soefling"
+          },
+          {
+            "id": "muehle",
+            "n": "Alte Mühle",
+            "mag": [
+              "A",
+              "Z",
+              "S"
+            ],
+            "gibt": "hoeri"
+          },
+          {
+            "id": "siedl",
+            "n": "Gemeinschaftsgarten",
+            "mag": [
+              "A",
+              "D",
+              "S"
+            ],
+            "gibt": "sennfeld"
+          },
+          {
+            "id": "wein",
+            "n": "Weinberghäusle",
+            "mag": [
+              "K",
+              "S",
+              "H"
+            ],
+            "gibt": "ulmer"
+          },
+          {
+            "id": "obst",
+            "n": "Hofladen",
+            "mag": [
+              "P",
+              "A",
+              "B"
+            ],
+            "gibt": "schwaben"
+          }
         ]
       },
       "haltbar": {

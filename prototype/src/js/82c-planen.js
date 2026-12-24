@@ -34,7 +34,7 @@ const plTermin = (c, x, d, ab, ks) => {
   if (!isPerennial(x) && !['L', 'F', 'G'].includes(x) && mkPhase(x, t).m > 345) { if (mkPhase(x, a).m > 345) return null; return { a, e, u: a, f, t: a }; }
   return { a, e, u, f, t };
 };
-const plSorte = (x) => (st.vpick[x] && st.seeds[x] ? { v: st.vpick[x] } : {});
+const plSorte = (x) => (st.vpick[x] && sorteFrei(x, st.vpick[x]) ? { v: st.vpick[x] } : {});
 // Bewertung einer Kultur auf dem Feld mit vier Kästchen: [Name, 0 gut | 1 geht, aber | 2 lieber nicht, Erklärung]
 const plCache = {};
 const plWert = (c, x, a, o) => {
@@ -74,12 +74,12 @@ const plGitter = (c, P, d) => {
 const plGeplant = (c, d) => c.plan.map((p, i) => {
   const done = endOf(p) <= d, run = p.a <= d && !done, [h0, h1] = p.hw || [p.m, p.e], prev = c.plan[i - 1], next = c.plan[i + 1], w = winIn(p.k, c.b) || [p.a, p.a];
   const can = (dl) => !isPerennial(p.k) && p.a > d && p.a + dl >= w[0] && p.a + dl <= w[1] && p.a + dl > d && (!prev || endOf(prev) < p.a + dl) && (!next || Math.min(366, p.e + dl) < next.a);
-  const vs = VAR[p.k] && p.a > d ? '<select class="vsel" data-act="variety" data-i="' + i + '" aria-label="Sorte">' + plSorten(p.k, p.v) + '</select>' : '', vn = varOf(p.k, p.v);
+  const vs = sortenWahl(p.k).length && p.a > d ? '<select class="vsel" data-act="variety" data-i="' + i + '" aria-label="Sorte">' + plSorten(p.k, p.v) + '</select>' : '', vn = varOf(p.k, p.v);
   return '<div class="prow"><i style="background:' + (COL[p.k] || UIC.kulturKurz) + '"></i><div><b>' + p.n + '</b>' + vs + (vn ? '<span class="vnote">' + vn.note + '</span>' : '') + '<span>' + (isPerennial(p.k) ? 'mehrjährig' : (SOWN[p.k] ? 'gesät ' : 'gesetzt ') + fmt(p.a)) + (YLD[p.k] && h0 < 366 ? (h1 <= h0 ? (endOf(p) >= h1 ? ' · Ernte vor Frost ' + fmt(h1) : ' · keine Ernte') : Math.min(h1, endOf(p)) > h0 ? ' · Ernte ' + fmt(h0) + '–' + fmt(Math.min(h1, endOf(p))) : ' · keine Ernte') : '') + (p.stop != null ? ' · abgeräumt ' + fmt(p.stop) : p.frost ? ' · Frost ' + fmt(p.frost) : '') + '</span></div>'
     + '<button class="mini" data-act="shift" data-i="' + i + '" data-dl="-7" aria-label="Eine Woche früher"' + (can(-7) ? '' : ' disabled') + '>−7</button><button class="mini" data-act="shift" data-i="' + i + '" data-dl="7" aria-label="Eine Woche später"' + (can(7) ? '' : ' disabled') + '>+7</button>'
     + '<button class="mini" data-act="unplant" data-i="' + i + '" aria-label="' + (run ? 'Jetzt abräumen' : 'Entfernen') + '"' + (done ? ' disabled' : '') + '>' + (run ? 'ab' : '×') + '</button></div>';
 }).join('');
-const plSorten = (k, v) => [{ id: '', n: CROP[k].n }].concat(VAR[k]).map((q) => '<option value="' + q.id + '"' + ((v || '') === q.id ? ' selected' : '') + (q.id && !st.seeds[k] ? ' disabled' : '') + '>' + q.n.replace(/^[^‚]*‚|‘$/g, '') + (q.id && !st.seeds[k] ? ' (Samen fehlen)' : '') + '</option>').join('');
+const plSorten = (k, v) => [{ id: '', n: CROP[k].n }].concat(sortenWahl(k)).map((q) => '<option value="' + q.id + '"' + ((v || '') === q.id ? ' selected' : '') + (q.id && !sorteFrei(k, q.id) ? ' disabled' : '') + '>' + q.n.replace(/^[^‚]*‚|‘$/g, '') + (q.id && !st.seeds[k] ? ' (Samen fehlen)' : '') + '</option>').join('');
 const plVorher = (c, P, d) => {
   const alt = c.plan.filter((p) => endOf(p) <= d).map((p) => nmK(p.k) + ' bis ' + fmt(endOf(p))), H = (HIST[cellKey(c)] || []).filter((e) => e[0] < st.year).sort((p, q) => q[0] - p[0]).slice(0, 3);
   if (!alt.length && !H.length) return plKarte(P, 'vor', 'Vorher hier', 'noch nichts', '');
@@ -175,7 +175,7 @@ const plSchritt3 = (c, P, d) => {
   h += '<input type="range" id="plR" class="plR" min="60" max="366" value="' + P.a + '" aria-label="Termin" aria-valuetext="' + fmt(P.a) + '">' + plWann(c, P, d, t);
   h += '<div class="seg" role="group" aria-label="Termin wählen">' + k('h', d, d === tod() ? 'Heute' : fmt(d)) + (x === '.' || t.u === d ? '' : k('u', t.u, 'Übliche Zeit')) + (t.f > d && t.f !== t.u ? k('f', t.f, 'Wenn frei') : '') + '</div>';
   h += '<label class="plDat">Datum <input type="date" id="plDatum" min="' + plIso(t.a) + '" max="' + plIso(t.e) + '" value="' + plIso(P.a) + '"></label>';
-  if (VAR[x]) h += plKarte(P, 'sorte', 'Sorte', '', '<select class="vsel" data-act="plV" aria-label="Sorte">' + plSorten(x, st.vpick[x]) + '</select>' + (varOf(x, plSorte(x).v) ? '<span class="note">' + varOf(x, plSorte(x).v).note + '</span>' : ''));
+  if (sortenWahl(x).length) h += plKarte(P, 'sorte', 'Sorte', '', '<select class="vsel" data-act="plV" aria-label="Sorte">' + plSorten(x, st.vpick[x]) + '</select>' + (varOf(x, plSorte(x).v) ? '<span class="note">' + varOf(x, plSorte(x).v).note + '</span>' : ''));
   if (x !== '.' && herkArten(x).length) h += plKarte(P, 'herk', 'Herkunft', HERK[plHk(P)].n, herkSeg(x, plHk(P), (q) => 'data-act="plHerk" data-h="' + q + '"', (q) => q === 's' && !herkSaat(c, x, d)) + '<div class="note">' + HERK[plHk(P)].t + ' <button class="mini" data-act="herkInfo" data-k="' + x + '">Vergleichen</button></div>');
   if (x !== '.' && !SPC[x]) h += plKarte(P, 'abst', 'Abstand', '', '<div class="seg abst" role="group" aria-label="Pflanzabstand">' + [['weit', 'weit'], ['', 'normal'], ['eng', 'eng']].map(([v, n]) => '<button data-act="plAbst" data-v="' + v + '" aria-pressed="' + ((P.ed || '') === v) + '">' + n + '</button>').join('') + '</div>' + (P.ed ? '<div class="note">' + ABST[P.ed].t + '.</div>' : ''));
   const ph = x === '.' ? null : mkPhase(x, P.a, plOpt(P)), n = ph && !perl ? plDanach(c, x, ph, d) : null;

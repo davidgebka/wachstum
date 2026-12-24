@@ -87,7 +87,7 @@ const CMD = {
     const c = cells[k], p = c && c.plan[i]; if (!p || SPC[p.k] || (ab && !ABST[ab])) return; pushUndo();
     (all ? c.b.cells : [c]).forEach((q) => q.plan.forEach((x) => { if (x.k !== p.k || (all && Math.abs(x.a - p.a) > 14)) return; if (!all && x !== p) return; if (ab) x.ab = ab; else delete x.ab; })); afterPlan(!!all);
   },
-  variety(k, i, v) { const c = cells[k], p = c.plan[i]; if (!p || (v && !st.seeds[p.k])) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a, { v, ab: p.ab, hk: p.hk, stop: p.stop != null ? p.stop : undefined }); if (v) st.vpick[p.k] = v; else delete st.vpick[p.k]; fixOverlap(c.plan); afterPlan(); },
+  variety(k, i, v) { const c = cells[k], p = c.plan[i]; if (!p || (v && !sorteFrei(p.k, v))) return; pushUndo(); c.plan[i] = mkPhase(p.k, p.a, { v, ab: p.ab, hk: p.hk, stop: p.stop != null ? p.stop : undefined }); if (v) st.vpick[p.k] = v; else delete st.vpick[p.k]; fixOverlap(c.plan); afterPlan(); },
   // Klettersorte für alle jungen oder geplanten Pflanzungen einer Kultur im Beet (85r-ranken.js)
   sorteBeet(bedN, k, v) { const d = today(); if (v && !varOf(k, v)) return; pushUndo(); BEDS[bedN].cells.forEach((c) => { c.plan.forEach((p, i) => { if (p.k === k && p.a > d - 21 && endOf(p) > d) c.plan[i] = mkPhase(k, p.a, { v: v || undefined, ab: p.ab, hk: p.hk, stop: p.stop != null ? p.stop : undefined }); }); fixOverlap(c.plan); }); afterPlan(true); },
   // Obstbäume: Schnitt, Ausdünnen, Gießen, Vlies, Wellpappe, Fallobst, Laub, Mumien, Monilia, Reiser, Veredeln (o: g Astgruppe, k Art, v Sorte)

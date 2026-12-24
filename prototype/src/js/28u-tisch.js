@@ -18,6 +18,7 @@ const sanTisch = (g) => {
   const k = {}; Object.keys(g.koch && typeof g.koch === 'object' ? g.koch : {}).forEach((id) => { if ((REG.recipes || []).some((r) => r[0] === id) && +g.koch[id] >= 1) k[id] = Math.round(fin(g.koch[id], 1, 999, 1)); });
   if (Object.keys(k).length) g.koch = k; else delete g.koch;
 };
+ZWECK.tisch = { an: () => tischAn(), san: sanTisch, akt: ['decken'], zeile: () => tischZeile(), tasks: (d) => tischTasks(d), tun: () => tischTun(), tag: (d) => tischTag(d), karte: (run) => [REG.tisch.n, tischDa() ? tischG().n + ', Platz für ' + tischG().voll + ' Teller. Hier decken und vergrößern' : 'Ernte und Gekochtes für den ganzen Block', run(() => tischDialog())] };
 const essbar = (k) => typeof k === 'string' && (k.slice(0, 2) === 'r:' ? (REG.recipes || []).some((r) => r[0] === k.slice(2)) : k.slice(0, 2) === 'n:' ? !!NWARE[k.slice(2)] : k.slice(0, 2) === 'h:' ? !!haltDef(k.slice(2)) : !!(CROP[k] || NM2[k]));
 const tischVoll = () => GARD.tisch.L.reduce((s, e) => s + e[1], 0), tischFrei = () => TISCHG[GARD.tisch.s].voll - tischVoll();
 const tellerJahr = (y = st.year) => (tischDa() && GARD.tisch.j[y]) || 0, tellerBest = () => (tischDa() ? Math.max(0, ...Object.values(GARD.tisch.j)) : 0);

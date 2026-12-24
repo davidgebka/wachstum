@@ -8,7 +8,7 @@ const HAUSZEILE = (y, tief, z) => { // Dächer von Mietshäusern mit Wassertürm
   return d + ' L1000 300 Z';
 };
 REGDEF.nyc = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'New York', gardenName: 'The Lot', loc0: 'lowereast', jahr: 1973, welt: 'nordamerika', robo: {},
+  ...S, wip: false, ownLook: true, n: 'New York', sorten: undefined, gardenName: 'The Lot', loc0: 'lowereast', jahr: 1973, welt: 'nordamerika', robo: {},
   can: { lawn: false, power: false, tap: false },
   seas: { sommerEnde: 268, herbstEnde: 345 }, // der Klimarechner ließe den Sommer bis Mitte Oktober gehen
   water: {
