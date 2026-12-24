@@ -5,9 +5,9 @@
 // Reicht der Vorrat nicht, gibt es Gekauftes, verloren geht nichts. Was übrig bleibt, hält bis zum nächsten Winter.
 // GARD.vorrat = { w: Winter (Jahr seines Dezembers), n: Tage in diesem Winter, b: bester Winter, o: angebrochene Portion, r: Tage darin, p: { art: zusätzliche Plätze } }
 const PLATZMAX = 2, PLATZPLUS = 2; // Ausbauten je Art und Plätze je Ausbau
-const vorratAn = () => !!REG.vorrat, vorratNeu = () => ({ w: 0, n: 0, b: 0, o: '', r: 0, p: {} }), vorratV = () => GARD.vorrat || (GARD.vorrat = vorratNeu());
+const vorratAn = () => !!REG.vorrat && !!REG.haltbar, vorratNeu = () => ({ w: 0, n: 0, b: 0, o: '', r: 0, p: {} }), vorratV = () => GARD.vorrat || (GARD.vorrat = vorratNeu());
 const sanVorrat = (g) => {
-  if (!REG.vorrat) { delete g.vorrat; return; } const v = g.vorrat; if (!v || typeof v !== 'object') { delete g.vorrat; return; } const L = winterLang(), z = (x, m) => Math.round(fin(x, 0, m, 0)), p = {};
+  if (!vorratAn()) { delete g.vorrat; return; } const v = g.vorrat; if (!v || typeof v !== 'object') { delete g.vorrat; return; } const L = winterLang(), z = (x, m) => Math.round(fin(x, 0, m, 0)), p = {};
   Object.keys(REG.vorrat.platz).forEach((a) => { const n = z(v.p && v.p[a], PLATZMAX); if (n) p[a] = n; }); const o = haltDef(v.o) ? v.o : '';
   g.vorrat = { w: z(v.w, 2200), n: z(v.n, L), b: Math.max(z(v.b, L), z(v.n, L)), o, r: o ? z(v.r, 60) : 0, p };
 };

@@ -26,6 +26,12 @@ test('Start fragt über dem Cozy-Garten nach dem Modus, dann wie es losgeht', as
   expect(errors).toEqual([]);
 });
 
+test('Start: Verbietet der Browser das Speichern, sagt es das Spiel und gibt den Link mit', async ({ page }) => {
+  const errors = await open(page, { keepTour: true, before: (p) => p.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('gesperrt'); } })) });
+  await expect(page.locator('#tourX')).toContainText('Hier kann nichts gespeichert werden'); await expect(page.locator('#tourX')).not.toContainText('von selbst');
+  await page.click('#tourX [data-kopie]'); await expect(page.locator('#tourX [data-kopie] b')).toHaveText(/Link kopiert|index\.html/);
+  await page.click('#tourX [data-m=cozy]'); expect(errors).toEqual([]); // spielen geht trotzdem
+});
 test('Überspringen bei der ersten Frage führt zu „Gärtnern“, ohne Tutorial', async ({ page }) => {
   const errors = await open(page, { keepTour: true });
   await page.waitForSelector('.tourPick [data-m=cozy]');
