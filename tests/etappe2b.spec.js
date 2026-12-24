@@ -115,8 +115,10 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
       expect(schneidet(c, await rect(page, '#czNav'))).toBe(false);
       expect(c.x).toBeGreaterThanOrEqual(0); expect(c.r).toBeLessThanOrEqual(w);
       // seit Etappe X (X11) macht die Kamera am Handy dem Tutorial Platz; ist es beendet, sind ihre Knöpfe wieder da
-      await expect(page.locator('#czNav')).toBeHidden();
-      await page.click('#coachX'); await expect(page.locator('#czNav')).toBeVisible();
+      for (const k of ['#czHome', '#czR', '#czViewTog']) await expect(page.locator(k)).toBeHidden();
+      // nur das Menü bleibt (v0.68), über oder neben der Tutorialbox
+      { const m = await page.locator('#infoBtn').boundingBox(), k = await page.locator('#coach').boundingBox(); expect(m.y + m.height <= k.y || m.x >= k.x + k.width || m.y >= k.y + k.height).toBe(true); }
+      await page.click('#coachX'); await expect(page.locator('#czHome')).toBeVisible();
       // Beschriftung genau unter den Knopf legen: der Knopf gewinnt
       await ansicht(page);
       const oben = await page.evaluate(() => {
