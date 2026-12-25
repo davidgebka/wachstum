@@ -231,7 +231,9 @@ test('Große Werkzeuge holt die Figur aus dem Schuppen, Kleinzeug trägt sie am 
   // Kompost braucht den Spaten: erst zum Schuppen
   await page.evaluate(() => window.__api.cmd('act', 'comp', 'III'));
   await page.evaluate(() => window.__api.objOpen('heap')); await page.click('#objMenu [data-o=comp]');
-  const to = await page.evaluate(() => window.__api.bedXY(0)); await page.mouse.click(to.x, to.y);
+  // erst tippen, wenn die Kamera steht: unterwegs läge das Beet beim Klick schon woanders
+  const to = await page.evaluate(async () => { const bild = () => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 60))); let a, b = window.__api.bedXY(0), n = 0; while (n < 4) { a = b; await bild(); b = window.__api.bedXY(0); n = Math.hypot(a.x - b.x, a.y - b.y) < 0.5 ? n + 1 : 0; } return b; });
+  await page.mouse.click(to.x, to.y);
   const shed = await page.evaluate(() => window.__api.tx((o) => ({ x: o.GARD.shed.x - 0.18 * o.SHED.w, z: o.GARD.shed.z + o.SHED.d / 2 + 0.6 })));
   const end = await page.evaluate(() => window.__fig().end);
   expect(Math.hypot(end[0] - shed.x, end[1] - shed.z)).toBeLessThan(0.4);
