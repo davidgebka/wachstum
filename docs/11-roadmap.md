@@ -18,7 +18,7 @@
 | **7a** | Gelernt aus Island, für alle Regionen: eine Beetregel, Probespieler, Wasser-Ausbauten am Ort des Problems, zwei Sperren in den Prüfungen | ✅ 24.12. (`v0.61`) |
 | **7b** | Zweiter Spieltest Südisland: eigene Farben, Dunkelheit im Jahreslauf, Türen, Blick in den Schuppen, Badesachen zur Wahl | ✅ 24.12. (`v0.63`) |
 | **R** | [Roboter](#etappe-r--roboter): Mähroboter in Süddeutschland, rollender Helfer auf Südisland | ✅ 24.12. (`v0.64`) |
-| **8** | New York, Community Garden (1973) | ✅ 24.12. (`v0.65`, weitere Runden `v0.66` und `v0.67`) |
+| **8** | New York, Community Garden (1970) | ✅ 24.12. (`v0.65`, weitere Runden `v0.66` und `v0.67`) |
 | **S1** | [Aus dem zweiten Spieltest](#etappe-s--aus-dem-zweiten-spieltest): Modus-Knopf am Handy, Fehler und klare Kleinigkeiten | ✅ 24.12. (`v0.68`) |
 | **S2a** | Handy neu aufgeteilt, nach Davids Wahl am Klick-Entwurf | ✅ 24.12. (`v0.69`) |
 | **S2b** | Zuschauen, Fenster, Meldungen, Ansichten in Worten, Bestand, Haus-Knopf, Erfolgszeichen | ✅ 24.12. (`v0.70`) |
@@ -26,7 +26,7 @@
 | **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | ✅ 24.12. (`v0.72`) |
 | **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; in allen fünf Gärten | ✅ New York (`v0.73`), Süddeutschland (`v0.74`), Ligurien (`v0.75`), Tōhoku (`v0.76`), Südisland (`v0.77`) |
 | **T** | [Aus dem dritten Spieltest](#etappe-t--aus-dem-dritten-spieltest) (54–73): Fehler, Jahre und Weltkarte, Figur, Tiere und Roboter, Musik | von David am 25.12. freigegeben, in Arbeit |
-| **9–14** | Xochimilco, Levante, Kenia 2075, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
+| **9–14** | Xochimilco, Levante, Kenia 2070, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
 
@@ -152,6 +152,11 @@ Grundlage sind die Punkte 54 bis 73 in [spieletest-3.md](spieletest-3.md) (Handy
 - Jede Region beginnt am Anfang ihres Jahrzehnts, die Weltkarte und die Gartenliste zeigen das laufende Jahr (60). Mit dabei: Zeitkatalog nach „war es technisch möglich?“ durchsehen, Regel 5 im Regelwerk, Texte und Dossiers mit Jahreszahlen, Test für alte Spielstände.
 - Weltkarte am Handy auf einem Bildschirm: ohne Legende (58), ohne „bald“, beim Antippen steht „geplant“ (57); bei „Meine Gärten“ wird die Karte ein schmaler Streifen und nur die Liste scrollt (59); seitlich ohne Ende (56, zuletzt, weil am heikelsten mit dem Zoom).
 
+**Rechner nachziehen (David, 25.12.):** S2a galt nur fürs Handy. Am Rechner stehen noch die breite Leiste und drei Reihen Textknöpfe. Ein Klick-Entwurf mit drei Aufteilungen (Zeichen links, rechts oder unten) liegt bei David; nach der Wahl wird gebaut:
+- Eine Oberfläche für beide: dieselben Zeichen, dieselbe Karte, dasselbe Blatt, der Garten füllt das Bild.
+- Das Blatt schwebt daneben, der Garten rückt zur Seite; Name des Zeichens beim Darüberfahren.
+- Echtes Wetter und Kalender gehören ins Menü, nicht in den Editor für die Gartengröße.
+
 **T3, Figur, Tiere und Roboter (`v0.80`):**
 - Unter der Vorschau eine Zeile aus Zeichen: Ansicht, Wetter, Würfeln, Rückgängig. Beim Umschalten erscheint kurz das Wort (54).
 - „Tiere und Roboter“ als eigener Eintrag im Menü, mit Vorschau des gewählten Tiers oder Roboters (72).
@@ -213,13 +218,13 @@ Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELW
 | Reihenfolge | Region | Zeit | Spielgefühl und neue Technik |
 |---|---|---|---|
 | 7 | **Island**, Gróðurhús ✅ | 2030 | man spielt drinnen; Klima unter Dach, Erdwärme, Kunstlicht |
-| 8 | **New York**, Community Garden ✅ | 1973 | Brachfläche, Kisten, Hydrant; Schutt räumen, Boden aufbauen, mit Nachbarn teilen und tauschen. Das Klima ähnelt Süddeutschland und trägt das Spiel nicht allein |
-| 9 | **Xochimilco**, Chinampas | um 1500 | Inselbeete im Kanal, Schlamm als Dünger, fast kein Gießen |
-| 10 | **Levante**, syrisch-orthodoxer Klostergarten | Mittelalter | Hochtal mit kaltem Winter und wenig Regen; Wasser aus dem Kanal nur an bestimmten Tagen, damit es kein zweites Ligurien wird |
-| 11 | **Kenia** | 2075 | Solarpunk, in Kenia verwurzelt: zwei Regenzeiten, Solardächer über den Beeten (Strom und Schatten gegen Licht), Pflanztürme, Wasser aus Nebel und Sand, Teilen mit der Nachbarschaft |
-| 12 | **Kerala** | 1930er | Stockwerke: Palme, Banane, Pfeffer, Gemüse |
-| 13 | **Anden**, am Ufer des Titicacasees | um 800 (Tiwanaku) | Hochbeete zwischen Wassergräben (*waru waru*), die nachts vor Frost schützen; **neue Wassermechanik:** Der See speist die Gräben, sein Stand steigt und fällt übers Jahr (zu wenig Wasser: kein Frostschutz, zu viel: Beete überflutet); Sorten mischen statt wetten; *chuño* (Kartoffeln gefriertrocknen); gegenseitige Hilfe (*ayni*); eine Ernte im Jahr, Südhalbkugel |
-| 14 | **Aotearoa**, Māra Kai | um 1700 | Südhalbkugel, Steinmulch, Lagergrube, Mondkalender |
+| 8 | **New York**, Community Garden ✅ | 1970 | Brachfläche, Kisten, Hydrant; Schutt räumen, Boden aufbauen, mit Nachbarn teilen und tauschen. Das Klima ähnelt Süddeutschland und trägt das Spiel nicht allein |
+| 9 | **Xochimilco**, Chinampas | 1490 | Inselbeete im Kanal, Schlamm als Dünger, fast kein Gießen |
+| 10 | **Levante**, syrisch-orthodoxer Klostergarten | 1010 | Hochtal mit kaltem Winter und wenig Regen; Wasser aus dem Kanal nur an bestimmten Tagen, damit es kein zweites Ligurien wird |
+| 11 | **Kenia** | 2070 | Solarpunk, in Kenia verwurzelt: zwei Regenzeiten, Solardächer über den Beeten (Strom und Schatten gegen Licht), Pflanztürme, Wasser aus Nebel und Sand, Teilen mit der Nachbarschaft |
+| 12 | **Kerala** | 1930 | Stockwerke: Palme, Banane, Pfeffer, Gemüse |
+| 13 | **Anden**, am Ufer des Titicacasees | 800 (Tiwanaku) | Hochbeete zwischen Wassergräben (*waru waru*), die nachts vor Frost schützen; **neue Wassermechanik:** Der See speist die Gräben, sein Stand steigt und fällt übers Jahr (zu wenig Wasser: kein Frostschutz, zu viel: Beete überflutet); Sorten mischen statt wetten; *chuño* (Kartoffeln gefriertrocknen); gegenseitige Hilfe (*ayni*); eine Ernte im Jahr, Südhalbkugel |
+| 14 | **Aotearoa**, Māra Kai | 1660 | Südhalbkugel, Steinmulch, Lagergrube, Mondkalender |
 
 Mit den Anden sind es elf Regionen, dabei soll es bleiben (E34). Die Mechaniken sind Ideen und werden vor jedem Bau nachgeforscht.
 
@@ -231,7 +236,7 @@ Glashaus in Hveragerði im Jahr 2030, mit heißem Wasser aus der Erde, rosa Lamp
 
 ### New York (Etappe 8) ✅
 
-Baulücke auf der Lower East Side im Jahr 1973: Schutt räumen und daraus Hochbeete mauern, Blei im alten Boden, fünf Nachbarn mit Wünschen, Hydrant, Samenbomben, belebter Bürgersteig, Blockfest. Dazu Casita, rundes Beet, Autobeet, Wandbild, Pachtvertrag und Tauben. Entscheidungen und Stand im [Dossier](regionen/newyork.txt), Zahlen in [modell.md](modell.md).
+Baulücke auf der Lower East Side im Jahr 1970: Schutt räumen und daraus Hochbeete mauern, Blei im alten Boden, fünf Nachbarn mit Wünschen, Hydrant, Samenbomben, belebter Bürgersteig, Blockfest. Dazu Casita, rundes Beet, Autobeet, Wandbild, Pachtvertrag und Tauben. Entscheidungen und Stand im [Dossier](regionen/newyork.txt), Zahlen in [modell.md](modell.md).
 
 ### Vorher zu klären
 - **Kenia:** Leitbild ist „Africanfuturism“ (Nnedi Okorafor): Die Zukunft wächst aus dem, was es dort gibt (heimisches Gemüse, Hirse, Lehmbau, Stoffe, Swahili und Kikuyu, Baumpflanz-Bewegung), kein Fantasie-Afrika. Draußen, gemeinschaftlich und sonnig, damit es sich von Südisland unterscheidet. Erfundene Technik wird als erfunden gekennzeichnet. Frage an David: heutiges Klima (E11) oder ein heißeres 2075?
@@ -266,7 +271,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | **E7** | Sprache | **Sprechblasen in der Landessprache**, ohne Übersetzung; Menüs bleiben Deutsch. |
 | **E8** | Weltkarte | **Alle geplanten Regionen stehen von Anfang an auf der Karte**, in der Landessprache benannt. Anklickbar wird eine Region erst, wenn sie gebaut ist und freigeschaltet wurde (D3). |
 | **E9** | Prüfung der Sprachen | **Claude prüft** die italienischen und japanischen Sprechblasen selbst (B). |
-| **E10** | Zeitebenen | Süddeutschland 2020, Japan Tōhoku 1980er, Island 2030, New York Community Garden 1970er, Levante Klostergarten Mittelalter. Ligurien 1990er. Levante-Variante Bustān/Innenhof ist im Klostergarten aufgegangen. Tübingen aus der Timeline, Norddeutschland entfällt. |
+| **E10** | Zeitebenen | Süddeutschland 2020, Japan Tōhoku 1980er, Island 2030, New York Community Garden 1970er, Levante Klostergarten Mittelalter. Ligurien 1990er. Levante-Variante Bustān/Innenhof ist im Klostergarten aufgegangen. Tübingen aus der Timeline, Norddeutschland entfällt. Genaue Startjahre: E36. |
 | **E11** | Klima in alten Zeiten | **Entschieden**: heutiges Klima für alle Regionen. Die Zeit wirkt über Technik und Ausstattung, nicht über das Wetter. |
 | **E12** | Interface-Review | **Vor das Redesign gezogen** (Etappe 2b). Klare Fehler werden direkt behoben, Umbauten der Struktur werden vorher vorgelegt. |
 | **E13** | Ergebnisse des Interface-Reviews | **Alle Empfehlungen B1–B7 angenommen**: eine Zeitbedienung, Figurenpause mit regionalem Namen (Süd: Vesper), Stufen unterscheiden sich in Tiefe statt in Handgriffen, ein Einstieg, eine Dialogform, höchstens drei Wege je Handgriff, auf dem Handy mehr Garten. |
@@ -290,7 +295,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | **E31** | Namen auf der Weltkarte (23.12.) | Ergänzt E8: Zuerst stand unter dem Namen in der Landessprache klein der deutsche. Seit v0.60 einheitlich: Jeder Garten heißt nach seiner **Region**, nie nur nach Land oder Stadt. **Auf der Karte steht nur der Name in der Landessprache, ohne Übersetzung**; deutsch Region und Land („Ligurien, Italien“) nennen erst Infokarte und Listen. `check-regions.js` prüft, dass Karte und Paket denselben Namen haben. |
 | **E32** | Roboter (24.12.) | Eigene **Etappe R vor New York**, Mähroboter zuerst. Nur in Regionen, deren Zeit sie hergibt. |
 | **E33** | Zeit bei allem (24.12.) | Erweitert E10: Ort und Zeit einer Region gelten für **alles**, was dort vorkommt; „gibt es ab“ zählt je Weltgegend ([Regelwerk](regionen/REGELWERK.md), Regel 5). Keine Anachronismen, außer bei Spaß-Zugaben, die der Spieler selbst wählt und die nichts an Ernte und Zielen ändern. |
-| **E34** | Regionen und Reihenfolge (24.12.) | New York → Xochimilco → Levante → Kenia → Kerala → Anden → Aotearoa. **Kenia spielt 2075**, Kerala in den 1930ern, die **Anden** kommen neu dazu und spielen **um 800**, als älteste Region. Alpenraum, Kanada, Brasilien, Costa Rica und Wüstenrand entfallen: zu nah an vorhandenen oder geplanten Regionen. |
+| **E34** | Regionen und Reihenfolge (24.12.) | New York → Xochimilco → Levante → Kenia → Kerala → Anden → Aotearoa. **Kenia spielt 2070** (E36), Kerala in den 1930ern, die **Anden** kommen neu dazu und spielen **um 800**, als älteste Region. Alpenraum, Kanada, Brasilien, Costa Rica und Wüstenrand entfallen: zu nah an vorhandenen oder geplanten Regionen. |
 | **E35** | Zweck der Ernte (24.12.) | **Kein Geld**, auch nicht auf Island; dort ist Strom das Maß. **Kein Verlust bei Mangel:** Fehlt etwas, geht es nur langsamer. **Andere Gärten stehen still**, solange man nicht dort ist. Jeder Garten hat ein Ziel, ein Maß dafür und eine Grenze, die man überwinden kann. |
 
 ## Was fertig ist

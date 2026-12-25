@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.77",
-    "generatedAt": "2026-12-24T23:20:27.742Z",
+    "version": "0.79",
+    "generatedAt": "2026-12-25T00:15:29.938Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -945,7 +945,7 @@
           "#3d862c"
         ]
       },
-      "jahr": 2026,
+      "jahr": 2020,
       "welt": "mitteleuropa",
       "monobloc": true,
       "hedges": [
@@ -1304,7 +1304,7 @@
             "y": 0.85,
             "kurz": "niedrig, die Kerne kommen zu Spätzle",
             "her": "Auenwald bei Backnang",
-            "t": "Eine Buschbohne aus Familienbesitz. Ihre Kerne gehörten zu „Bohnen und Spätzle“. Seit 2026 liegt sie auch in der Genbank."
+            "t": "Eine Buschbohne aus Familienbesitz. Ihre Kerne gehörten zu „Bohnen und Spätzle“."
           },
           {
             "id": "schaefer",
@@ -1316,7 +1316,7 @@
             "s1": 2.1,
             "kurz": "klettert 2 bis 3 m, zart, trägt spät, braucht eine Rankhilfe",
             "her": "Neidlingen am Fuß der Schwäbischen Alb",
-            "t": "Seit rund 100 Jahren in einer Familie, in vierter Generation. Sie blüht weiß, die Kerne sind weinrot und weiß. 2026 kam sie in die Genbank Gatersleben."
+            "t": "Seit rund 100 Jahren in einer Familie, in vierter Generation. Sie blüht weiß, die Kerne sind weinrot und weiß."
           },
           {
             "id": "langenau",
@@ -6573,7 +6573,7 @@
           "#3d6597"
         ]
       },
-      "jahr": 1985,
+      "jahr": 1980,
       "welt": "ostasien",
       "monobloc": true,
       "hedges": [
@@ -9882,7 +9882,7 @@
           "#543222"
         ]
       },
-      "jahr": 1995,
+      "jahr": 1990,
       "welt": "mittelmeer",
       "monobloc": true,
       "hedges": [
@@ -13090,7 +13090,7 @@
           "#eb3626"
         ]
       },
-      "jahr": 1973,
+      "jahr": 1970,
       "welt": "nordamerika",
       "monobloc": true,
       "hedges": [
@@ -14108,7 +14108,7 @@
       "intro": [
         [
           "Willkommen auf der Lower East Side",
-          "New York, 1973. Wo ein Haus stand, liegt jetzt Schutt. Ein paar Leute haben schon Platz für zwei Beete geschaffen. Gefragt hat niemand, aber es beschwert sich auch keiner."
+          "New York, 1970. Wo ein Haus stand, liegt jetzt Schutt. Ein paar Leute haben schon Platz für zwei Beete geschaffen. Gefragt hat niemand, aber es beschwert sich auch keiner."
         ],
         [
           "Aus Schutt wird Garten",
@@ -14799,7 +14799,7 @@
       "feigePacken": true,
       "pacht": {
         "kurz": "ein Dollar im Monat.",
-        "t": "Die Stadt New York verpachtet das Grundstück an die Gärtnerinnen und Gärtner vom Block, für einen Dollar im Monat. Alle Nachbarn haben unterschrieben. Der erste solche Vertrag ging 1974 an einen Garten an der Ecke Bowery und Houston Street."
+        "t": "Die Stadt New York verpachtet das Grundstück an die Gärtnerinnen und Gärtner vom Block, für einen Dollar im Monat. Alle Nachbarn haben unterschrieben. Einen solchen Vertrag hat es in dieser Stadt noch nie gegeben."
       },
       "schutt": {
         "karre": [

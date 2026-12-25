@@ -10,7 +10,7 @@ test('D3 Weltkarte zeigt alle geplanten Regionen in Landessprache und markiert W
   await expect(page.locator('.wkMap')).toBeVisible();
   // Alle geplanten Regionen (E8) stehen auf der Karte
   const labels = await page.locator('.wkPin .wkLbl').allTextContents();
-  for (const name of ['Süddeutschland', 'Liguria', '東北', 'Suðurland', 'New York', ...['بلاد الشام', 'Kenya ya Kati', 'കേരളം', 'Xochimilco', 'Waikato'].map((n) => n + ' bald')]) {
+  for (const name of ['Süddeutschland', 'Liguria', '東北', 'Suðurland', 'New York', 'بلاد الشام', 'Kenya ya Kati', 'കേരളം', 'Xochimilco', 'Waikato']) {
     expect(labels).toContain(name);
   }
   // Ligurien, Japan, Island und New York sind spielbar, Xochimilco ist geplant

@@ -1,15 +1,25 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.78",
+  "version": "0.79",
   "datum": "2026-12-25",
   "neu": [
-    "Knöpfe in Fenstern gehen wieder: Vorratskorb, Rezepte, Nachkochen und Haltbarmachen.",
-    "Beete und Gartengröße bearbeiten öffnet sich am Handy sichtbar und endet mit „Fertig“.",
-    "Jeder Modus sagt beim Umschalten kurz, was er tut. In „Planen“ heißt heute wieder heute.",
-    "New York: Die Leute laufen vorwärts und sitzen auf dem Auto statt darin.",
-    "Die kurze Adresse der Seite führt direkt ins Spiel."
+    "Jeder Garten hat jetzt sein eigenes Startjahr: Süddeutschland 2020, Ligurien 1990, Tōhoku 1980, New York 1970, Südisland 2030. Dein Garten behält alles, nur die Jahreszahl ist neu.",
+    "Die Weltkarte passt am Handy auf einen Bildschirm und lässt sich ohne Ende rundherum schieben.",
+    "Auf der Karte und in „Meine Gärten“ steht, welches Jahr dort gerade ist. In „Meine Gärten“ bewegt sich nur noch die Liste.",
+    "Mehr Auswahl in den älteren Gärten: Was damals technisch möglich war, gibt es jetzt auch dort."
   ],
   "frueher": [
+    {
+      "version": "0.78",
+      "datum": "2026-12-25",
+      "neu": [
+        "Knöpfe in Fenstern gehen wieder: Vorratskorb, Rezepte, Nachkochen und Haltbarmachen.",
+        "Beete und Gartengröße bearbeiten öffnet sich am Handy sichtbar und endet mit „Fertig“.",
+        "Jeder Modus sagt beim Umschalten kurz, was er tut. In „Planen“ heißt heute wieder heute.",
+        "New York: Die Leute laufen vorwärts und sitzen auf dem Auto statt darin.",
+        "Die kurze Adresse der Seite führt direkt ins Spiel."
+      ]
+    },
     {
       "version": "0.77",
       "datum": "2026-12-24",

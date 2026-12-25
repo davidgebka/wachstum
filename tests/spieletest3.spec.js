@@ -37,3 +37,24 @@ test('69: Heute ist der Tag, bis zu dem gespielt wurde; nur wer vorausschaut, si
   await page.evaluate(() => document.querySelector('#toToday').click()); await expect(schild).toBeHidden(); expect(await page.evaluate(() => Math.floor(window.__st.day))).toBe(237);
   expect(errors).toEqual([]);
 });
+test('60: Jede Region hat ihr Startjahr, ein Garten von früher behält Tag und Gartenjahr und zeigt das neue Jahr', () => {
+  const jahre = { sued: 2020, lig: 1990, jp: 1980, nyc: 1970, is: 2030 };
+  for (const [region, j] of Object.entries(jahre)) {
+    const page = rechner({ region }), lies = () => JSON.parse(page.jetzt(() => window.__E('JSON.stringify([jahrZ(st.year), gartenJahr(), Math.floor(st.day), weltJahr(WELT_REG.find((r) => r.k === REGK))])')));
+    expect(lies().filter((_, i) => i !== 2)).toEqual([j, 1, j]);
+    page.jetzt(() => { window.__E('st.year += 2; st.day = 140; save()'); }); page.neuLaden();
+    expect(lies()).toEqual([j + 2, 3, 140, j + 2]);
+  }
+});
+test.describe('Weltkarte am Handy', () => {
+  test.use(HANDY);
+  test('56 bis 59: passt auf einen Bildschirm, läuft ohne Ende rundum, kein „bald“; in „Meine Gärten“ rollt nur die Liste', async ({ page }) => {
+    const errors = await open(page, { stufe: 'cozy' }), D = page.locator('#dlg'), roll = () => page.evaluate(() => { const w = document.querySelector('.wkRoll'); return [w.scrollLeft, w.scrollWidth / 3]; });
+    const passt = () => page.evaluate(() => ['#dlg', '#dlgIn'].every((s) => { const e = document.querySelector(s); return e.scrollHeight <= e.clientHeight + 1; }));
+    await page.evaluate(() => { window.__api.open('welt'); }); await expect(D.locator('.wkInfoPop')).toBeInViewport({ ratio: 1 });
+    expect(await passt()).toBe(true); await expect(D).not.toContainText(/bald/i); await expect(D.locator('[data-wk][tabindex="0"]')).toHaveCount(10);
+    for (let i = 0; i < 6; i++) { await page.evaluate(() => { document.querySelector('.wkRoll').scrollLeft -= 700; }); await page.waitForTimeout(120); const [x, w] = await roll(); expect(x).toBeGreaterThan(0); expect(x).toBeLessThan(2 * w + 1); }
+    await page.tap('#wkMineBtn'); await expect(page.locator('#dlgT')).toHaveText('Meine Gärten'); expect(await passt()).toBe(true);
+    await expect(D.locator('.wkCard').first()).toContainText('2020'); await expect(D.getByText('Meine Gärten')).toHaveCount(1); expect(errors).toEqual([]);
+  });
+});

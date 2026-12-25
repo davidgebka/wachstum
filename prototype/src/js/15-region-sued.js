@@ -134,7 +134,7 @@ REGIONS.sued = {
   },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
   props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.waldgruen, TOPF.terrakotta, TOPF.holz], scareHats: [TOPF.creme, TOPF.dunkelholz, TOPF.waldgruen] },
-  jahr: 2026, welt: 'mitteleuropa',
+  jahr: 2020, welt: 'mitteleuropa',
   monobloc: true,
   hedges: ['wild', 'hainbuche', 'liguster', 'tot'],
   well: 'pumpe',
@@ -229,8 +229,8 @@ REGIONS.sued = {
     say: ['Die schönste bleibt stehen, die gibt Samen.', 'Ein Tütle für dich, ein Tütle fürs Städtle.', 'So hat das die Oma auch gemacht.', 'Was in vielen Gärten wächst, geht nicht verloren.', 'Erst trocknen lassen, dann ins Tütle.'],
     liste: [
       { id: 'hocker', k: 'B', n: 'Bunte Hockerbohne', d: 4, y: 0.9, kurz: 'niedrig, zum Auskernen', her: 'Mähringen, Stockach und Mössingen', t: 'Über 70 Jahre in einer Familie weitergegeben. Eine bunte Mischung aus sechs Varianten, 25 bis 40 cm hoch und ohne Stange. Gegessen werden die Kerne.' },
-      { id: 'einbohne', k: 'B', n: 'Rote Einbohne', d: 2, y: 0.85, kurz: 'niedrig, die Kerne kommen zu Spätzle', her: 'Auenwald bei Backnang', t: 'Eine Buschbohne aus Familienbesitz. Ihre Kerne gehörten zu „Bohnen und Spätzle“. Seit 2026 liegt sie auch in der Genbank.' },
-      { id: 'schaefer', k: 'B', n: 'Schäfermädle', d: 16, y: 1.45, rk: 0.45, s1: 2.1, kurz: 'klettert 2 bis 3 m, zart, trägt spät, braucht eine Rankhilfe', her: 'Neidlingen am Fuß der Schwäbischen Alb', t: 'Seit rund 100 Jahren in einer Familie, in vierter Generation. Sie blüht weiß, die Kerne sind weinrot und weiß. 2026 kam sie in die Genbank Gatersleben.' },
+      { id: 'einbohne', k: 'B', n: 'Rote Einbohne', d: 2, y: 0.85, kurz: 'niedrig, die Kerne kommen zu Spätzle', her: 'Auenwald bei Backnang', t: 'Eine Buschbohne aus Familienbesitz. Ihre Kerne gehörten zu „Bohnen und Spätzle“.' },
+      { id: 'schaefer', k: 'B', n: 'Schäfermädle', d: 16, y: 1.45, rk: 0.45, s1: 2.1, kurz: 'klettert 2 bis 3 m, zart, trägt spät, braucht eine Rankhilfe', her: 'Neidlingen am Fuß der Schwäbischen Alb', t: 'Seit rund 100 Jahren in einer Familie, in vierter Generation. Sie blüht weiß, die Kerne sind weinrot und weiß.' },
       { id: 'langenau', k: 'B', n: 'Langenauer Stangenbohne', d: 14, y: 1.4, rk: 0.45, s1: 2.1, kurz: 'klettert bis 3 m, blüht lila, braucht eine Rankhilfe', her: 'Langenau bei Ulm', t: 'Im 18. Jahrhundert nahmen Auswanderer sie von der Donau mit ins Banat. 2010 kam sie von dort zurück nach Langenau. Die Hülsen sind grün und violett gesprenkelt.' },
       { id: 'schwaben', k: 'B', n: 'Schwabenbohne', d: 10, y: 1.4, rk: 0.45, s1: 2.1, kurz: 'Feuerbohne, robust, braucht eine Rankhilfe', her: 'Schwaben', t: 'Eine Feuerbohne mit roten Blüten und rosa gesprenkelten Kernen. Sie wird 2 bis 4 m hoch und verträgt auch kühle Sommer. Auch sie gibt es gern zu Spätzle.' },
       { id: 'hecker', k: 'T', n: 'Hecker-Tomate', d: 0, y: 1.05, kurz: 'kleine Früchte, über 2 m hoch, trägt viel', her: 'Gegend um Backnang', t: 'Seit mehr als 50 Jahren zieht die Familie Hecker sie weiter, vermutlich aus einer alten Zuchtsorte. Kleine rote Früchte an langen Rispen, frisch und etwas säuerlich.' },

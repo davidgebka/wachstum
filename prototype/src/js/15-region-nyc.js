@@ -1,4 +1,4 @@
-// ---------- Regionen-Paket New York (Lower East Side, 1973; Steckbrief und Quellen: docs/regionen/newyork.txt) ----------
+// ---------- Regionen-Paket New York (Lower East Side, 1970; Steckbrief und Quellen: docs/regionen/newyork.txt) ----------
 // Eine Baulücke zwischen Brandmauern: Schutt räumen, Hochbeete aus Fundstücken bauen, Hydrant statt Wasserhahn, Leute am Zaun.
 const HAUSZEILE = (y, tief, z) => { // Dächer von Mietshäusern mit Wassertürmen als Silhouette, von links nach rechts
   let q = z, x = 0, d = 'M0 300 L0 ' + y; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
@@ -8,7 +8,7 @@ const HAUSZEILE = (y, tief, z) => { // Dächer von Mietshäusern mit Wassertürm
   return d + ' L1000 300 Z';
 };
 REGDEF.nyc = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'New York', sorten: undefined, gardenName: 'The Lot', loc0: 'lowereast', jahr: 1973, welt: 'nordamerika', robo: {},
+  ...S, wip: false, ownLook: true, n: 'New York', sorten: undefined, gardenName: 'The Lot', loc0: 'lowereast', jahr: 1970, welt: 'nordamerika', robo: {},
   can: { lawn: false, power: false, tap: false },
   seas: { sommerEnde: 268, herbstEnde: 345 }, // der Klimarechner ließe den Sommer bis Mitte Oktober gehen
   water: {
@@ -115,7 +115,7 @@ REGDEF.nyc = (S) => ({
   shedStyle: 'kiste',
   shed: { wall: ['holz'], roof: ['pult'], cover: ['holz'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.meer], roof: [TOPF.meer], door: [TOPF.ocker], frame: [TOPF.schnee] }, kit: { wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.meer, door: TOPF.ocker, frame: TOPF.schnee } } },
   feigePacken: true,
-  pacht: { kurz: 'ein Dollar im Monat.', t: 'Die Stadt New York verpachtet das Grundstück an die Gärtnerinnen und Gärtner vom Block, für einen Dollar im Monat. Alle Nachbarn haben unterschrieben. Der erste solche Vertrag ging 1974 an einen Garten an der Ecke Bowery und Houston Street.' },
+  pacht: { kurz: 'ein Dollar im Monat.', t: 'Die Stadt New York verpachtet das Grundstück an die Gärtnerinnen und Gärtner vom Block, für einen Dollar im Monat. Alle Nachbarn haben unterschrieben. Einen solchen Vertrag hat es in dieser Stadt noch nie gegeben.' },
   schutt: { karre: [20, 2], tag: 3 },
   nachbarn: [
     { id: 'rosa', n: 'Doña Rosa', wer: 'Großmutter im Haus dahinter, an der Feuerleiter', fenster: 'oma', ab: 0, isst: ['sofrito', 'habichuelas', 'frittata'], mag: ['ù', 'é', 'I', 'T'], t: 'Sie ist in Ponce auf Puerto Rico aufgewachsen und kocht für das halbe Haus. Auf ihrer Feuerleiter stehen Töpfe mit Kräutern.',
@@ -203,7 +203,7 @@ REGDEF.nyc = (S) => ({
     def: { top: 0, topArt: 'tee', pattern: 'streifen', pants: 'schlag', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins', hair: 10 }
   },
   intro: [
-    ['Willkommen auf der Lower East Side', 'New York, 1973. Wo ein Haus stand, liegt jetzt Schutt. Ein paar Leute haben schon Platz für zwei Beete geschaffen. Gefragt hat niemand, aber es beschwert sich auch keiner.'],
+    ['Willkommen auf der Lower East Side', 'New York, 1970. Wo ein Haus stand, liegt jetzt Schutt. Ein paar Leute haben schon Platz für zwei Beete geschaffen. Gefragt hat niemand, aber es beschwert sich auch keiner.'],
     ['Aus Schutt wird Garten', 'Tippe auf einen Schutthaufen, um ihn wegzukarren. Darin stecken Ziegel und Bretter für neue Hochbeete. In der alten Erde steckt Blei: Salat und Wurzeln gehören ins Hochbeet.'],
     ['Der Block schaut zu', 'Am Zaun bleiben Leute stehen. Bau aus Brettern einen Tisch: Was du darauf stellst, isst der Block, und wer satt ist, packt mit an. Wasser kommt vom Hydranten am Gehweg.']
   ],

@@ -203,7 +203,7 @@ REGDEF.jp = (S) => ({
     ],
   },
   props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.kohle, TOPF.schieferblau, TOPF.bronze], scareHats: [TOPF.stroh, TOPF.schieferblau] },
-  jahr: 1985, welt: 'ostasien', robo: {}, // Roboter gab es noch nicht
+  jahr: 1980, welt: 'ostasien', robo: {}, // Roboter gab es noch nicht
   monobloc: true,
   hedges: ['kamelie', 'tee', 'azalee', 'tot'],
   well: 'ido',

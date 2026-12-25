@@ -22,6 +22,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
    - **Immer Ort und Jahr zusammen.** Jede Region hat ein Jahr und eine Weltgegend, jedes zeitgebundene Ding ein „gibt es ab“ **je Weltgegend**, nicht eine Zahl für die ganze Welt. Um 1500 gab es Tomaten in Mexiko, aber nicht in der Levante.
    - **Fehlt der Eintrag** für die Weltgegend, gilt das Ding dort als „gab es nicht“, und die Prüfung meldet die Lücke. Technik darf eine Zahl für alle haben, mit Ausnahmen je Weltgegend.
    - **Der einzelne Garten geht vor:** Auch was es in der Gegend gab, kann im Garten fehlen (Ligurien: kein Strom auf der Terrasse). Das regeln die Schalter des Pakets (`can`, `strom`).
+   - **Maßstab ist die Technik, nicht der Handel (E36):** Es zählt, ob man das Ding damals dort hätte bauen oder haben können. Gartenideen aus reiner Handarbeit (Kräuterspirale, Wurmkiste) gelten ab 1950 (`MODERN`), damit alte Regionen alt bleiben. Echte Techniksprünge (Solar, Roboter, Folie) behalten ihr Jahr.
    - **„Gab es“ heißt nicht „war üblich“.** Die Regel schließt nur das Unmögliche aus; was typisch ist, entscheidet das Dossier. Jahreszahlen brauchen eine Quelle.
    - Was nicht in Zeit und Ort passt, erscheint dort **gar nicht**, auch nicht gesperrt oder als Freischaltung aus einer anderen Region.
    - **Ausnahme Spaß:** Reine Zugaben ohne Einfluss auf Ernte und Ziele (etwa ein Kleidungsstück) dürfen aus der Zeit fallen, wenn der Spieler sie selbst wählt. Sie gehören nie zum Start, und die Figur nimmt sie nicht von allein.

@@ -310,9 +310,10 @@ Nur in Regionen mit `schutt`, `altboden` oder `nachbarn` im Paket, bisher New Yo
 
 ### Zeit: was es wann und wo gab (`ZEIT` in `12a-zeit.js`)
 
-Jede Region hat ein Jahr und eine Weltgegend (`jahr`, `welt` im Paket): Süddeutschland 2026, Ligurien 1995, Tōhoku 1985, Südisland 2030, New York 1973. Gerechnet wird überall gleich, nur die Jahreszahl in der Anzeige ist verschoben; mit echtem Kalender gilt das echte Jahr. Die Jahre im Katalog heißen „spätestens“: Sie sperren nur, was es sicher noch nicht gab, und sagen nicht, dass etwas üblich war.
+Jede Region hat ein Jahr und eine Weltgegend (`jahr`, `welt` im Paket): Süddeutschland 2020, Ligurien 1990, Tōhoku 1980, Südisland 2030, New York 1970. Gerechnet wird überall gleich, nur die Jahreszahl in der Anzeige ist verschoben; mit echtem Kalender gilt das echte Jahr. Die Jahre im Katalog heißen „spätestens“: Sie sperren nur, was es sicher noch nicht gab, und sagen nicht, dass etwas üblich war.
 
 - **Belegt:** Tomate in Europa 1544, Mais, Bohne, Kürbis und Chili nach 1492; Kartoffel in Japan 1598, Zwiebel dort 1871, Tomate als Zierpflanze im 17. Jahrhundert, viele westliche Gemüse ab 1868; erstes Gewächshaus mit Erdwärme in Island 1924; Wurmkiste 1982, Monobloc 1972, Kräuterspirale 1978, Schlüssellochbeet Mitte der 1990er im südlichen Afrika, kleine Regenspeicher in Tokio ab 1982, 1 000-Liter-Container Ende der 1970er, erster Mähroboter im Handel 1995.
+- **Maßstab (E36):** ob es technisch möglich war, nicht der Verkaufsstart. Deshalb stehen Wurmkiste, Bokashi, Hügelbeet, Kräuterspirale, Schlüssellochbeet und Nisthilfe auf 1950, Thermokomposter 1955, Kunststoffstuhl und Amamizu-Tank 1960, Solarmodul 1990, obwohl die belegten Produkte oben zum Teil später kamen.
 - **Geschätzt:** alle übrigen Jahre, vor allem Kleidung, Möbel, Zierbäume, Nordeuropa außer Glas, und das Hügelbeet. Der Helfer auf Rollen (2028) ist erfunden.
 - **Annahme:** Ab 1970 gab es fremdes Saatgut im Versand, auch wo die Pflanze keine Tradition hat (`HANDEL`).
 - **Ausnahme:** Kleidung aus einer anderen Zeit bleibt wählbar. Die Figur zieht sie nie von allein an.
