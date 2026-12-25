@@ -1,7 +1,7 @@
 # Baut die Seite aus src/shell.html und den Modulen in src/js (alphabetisch, ein gemeinsamer Gültigkeitsbereich).
 # index.html: für GitHub Pages, mit three.js aus lib/, als App installierbar und offline nutzbar (sw.js).
 # artifact.html: dieselbe Seite mit three.js vom CDN und ohne Service Worker, für die Claude-Ansicht.
-import glob, hashlib, json, os
+import base64, glob, hashlib, json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 shell = open('src/shell.html', encoding='utf-8').read()
 js = ''.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob('src/js/*.js')))
@@ -13,8 +13,16 @@ pwa = ('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-col
        '<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n')
 sw = ("<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) "
       "window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));</script>\n")
-idx = page.replace('@@THREE@@', 'lib/three.min.js').replace('<!--PWA-->\n', pwa).replace('<!--SW-->\n', sw)
-art = page.replace('@@THREE@@', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').replace('<!--PWA-->\n', '').replace('<!--SW-->\n', '')
+# Schrift Manrope (OFL, lib/manrope-LICENSE.txt) liegt bei, damit nichts von Google geladen wird; in artifact.html steckt sie direkt in der Seite
+SATZ = {'latin-ext': 'U+100-130, U+132-151, U+154-2C5, U+2C7-2D9, U+2DB, U+2DD-2FF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF',
+        'latin': 'U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215'}
+def schrift(quelle):
+    return '<style>\n' + ''.join("@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(%s) format('woff2');unicode-range:%s}\n" % (quelle(k), u) for k, u in SATZ.items()) + '</style>\n'
+datei = lambda k: 'lib/manrope-' + k + '.woff2'
+eigen = '<link rel="preload" href="lib/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>\n' + schrift(datei)
+fest = schrift(lambda k: 'data:font/woff2;base64,' + base64.b64encode(open(datei(k), 'rb').read()).decode())
+idx = page.replace('<!--SCHRIFT-->\n', eigen).replace('@@THREE@@', 'lib/three.min.js').replace('<!--PWA-->\n', pwa).replace('<!--SW-->\n', sw)
+art = page.replace('<!--SCHRIFT-->\n', fest).replace("linkA('lib/", "linkA('https://davidgebka.github.io/wachstum/prototype/lib/").replace('@@THREE@@', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').replace('<!--PWA-->\n', '').replace('<!--SW-->\n', '')
 open('index.html', 'w', encoding='utf-8').write(idx)
 open('artifact.html', 'w', encoding='utf-8').write(art)
 ver = info['version'] + '-' + hashlib.sha256(idx.encode('utf-8')).hexdigest()[:10]

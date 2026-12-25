@@ -102,11 +102,12 @@ const petOpts = () => {
     + boxes + (add ? '<div class="chrRow"><span>Dazu</span><div class="chrOpts">' + add + '</div></div>' : '') + roboKasten();
 };
 const tierTitel = () => (roboArten().length && (darf('robo') || GARD.robo) ? 'Tiere und Roboter' : 'Haustiere'), tierGibt = () => petArten().length > 0 || GARD.pets.length > 0 || tierTitel() !== 'Haustiere';
-// ziel: Art des Tiers oder „robo“, dessen Kasten gleich zu sehen ist
-const tierDialog = (ziel) => modal('<h2 id="dlgT">' + tierTitel() + '</h2><div id="tierBox"></div>', (el) => {
+// ziel: Art des Tiers oder „robo“, i: das wievielte dieser Art; dieser Kasten ist gleich zu sehen. Erst nach modal springen, das stellt jedes Fenster auf den Anfang
+const tierDialog = (ziel, i) => { modal('<h2 id="dlgT">' + tierTitel() + '</h2><div id="tierBox"></div>', (el) => {
   const box = el.querySelector('#tierBox'), neu = () => { box.innerHTML = petOpts(); petBind(box, neu); }; neu();
-  const k = ziel && box.querySelector('[data-sp="' + ziel + '"]'); if (k) k.scrollIntoView({ block: 'start' });
 });
+  const k = ziel && dlg.querySelectorAll('[data-sp="' + ziel + '"]')[i || 0]; if (k) k.scrollIntoView({ block: 'start' });
+};
 const petBind = (box, again) => {
   roboBind(box, again);
   const cnt = {};

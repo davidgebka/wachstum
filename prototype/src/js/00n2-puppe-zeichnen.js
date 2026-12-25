@@ -166,7 +166,7 @@ const NATIV_PUP = (() => {
     // Sitz: von hinten verdeckt ein Hut mehr vom Kopf als von vorn; ohne Haare darunter sitzt er enger. Kapuze und Kranz haben ihre eigene Lage.
     if (hat === 'kapuze' || hat === 'kranz' || hat === 'stirnband') { hatForm(g, cx, hy, c); return; }
     const tief = hutTief(c);
-    g.save(); g.translate(cx + (kahl && a === 'qb' ? 2 : 0), hy + tief); if (kahl && eng) g.scale(0.93, 0.96); hatForm(g, 0, 0, c); g.restore();
+    g.save(); g.translate(cx, hy + tief); if (kahl && eng) g.scale(0.93, 0.96); hatForm(g, 0, 0, c); g.restore();
   };
   const hatForm = (g, cx, hy, c) => {
     const P = c.P, hat = c.hat;
@@ -1099,7 +1099,10 @@ const NATIV_PUP = (() => {
     if (eigen) ['eye', 'brow', 'nose', 'mouth'].forEach((t) => skipFace.add(t));
     // Schräg von hinten ist die Kopfvorlage hinten offen (sie rechnet mit vollem Haar): ganzen Schädel darunterlegen, sonst scheint der Boden durch
     if (isQb && c.hair !== 'glatze') { g.fillStyle = c.skin; g.beginPath(); g.ellipse(cx + (c.hair === 'kurz' ? 0 : 5), 84, c.hair === 'kurz' ? 21 : 17, c.hair === 'kurz' ? 23 : 20, 0, 0, Math.PI * 2); g.fill(); }
-    drawBezList(g, B.head, headMap, { skipTags: skipFace });
+    if (isQb && c.hair === 'glatze') { // ohne Haare: derselbe runde Hinterkopf wie gerade von hinten, nur das nahe Ohr
+      g.fillStyle = dk(c.skin, 0.08); g.beginPath(); g.ellipse(cx + 19, 88, 3.4, 5.4, 0.1, 0, Math.PI * 2); g.fill();
+      g.fillStyle = c.skin; g.beginPath(); g.ellipse(cx, 83, 20, 22, 0, 0, Math.PI * 2); g.fill();
+    } else drawBezList(g, B.head, headMap, { skipTags: skipFace });
 
     if (!isBack && F) {
       if (eigen) drawGesicht(g, c, F); else drawDarkSkinEyes(g, c, F);

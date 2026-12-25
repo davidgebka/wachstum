@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 24. Dezember 2026, `v0.77`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 25. Dezember 2026, `v0.83`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -26,6 +26,7 @@
 | **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | ✅ 24.12. (`v0.72`) |
 | **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; in allen fünf Gärten | ✅ New York (`v0.73`), Süddeutschland (`v0.74`), Ligurien (`v0.75`), Tōhoku (`v0.76`), Südisland (`v0.77`) |
 | **T** | [Aus dem dritten Spieltest](#etappe-t--aus-dem-dritten-spieltest) (54–73): Fehler, Jahre und Weltkarte, Figur, Tiere und Roboter, Musik | von David am 25.12. freigegeben, in Arbeit |
+| **Q** | [Aus dem vierten Spieletest](#etappe-q--aus-dem-vierten-spieletest) | Q1 ✅ 25.12., Rest gesammelt |
 | **9–14** | Xochimilco, Levante, Kenia 2070, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
@@ -170,6 +171,17 @@ Grundlage sind die Punkte 54 bis 73 in [spieletest-3.md](spieletest-3.md) (Handy
 **Entschieden (E37):** Man hat immer nur einen Roboter; alle Formen können dasselbe und nutzen dieselben sechs Farben.
 
 **Entschieden (E38):** Formen nur für den Helfer, der Mähroboter bleibt, wie er ist. Die Musik wird weiter im Browser erzeugt und muss zu Ort und Zeit passen. Die kurze Adresse führt direkt ins Spiel. Die Anden beginnen 800.
+
+## Etappe Q – Aus dem vierten Spieletest
+Grundlage sind die Punkte 74 bis 84 in [spieletest-4.md](spieletest-4.md). Freigegeben ist bisher nur „Zuerst beheben“ (David, 25.12.), der Rest bleibt dort gesammelt.
+
+**Q1, Zuerst beheben (`v0.83`) ✅:**
+- „Mehr Wasser“: Was gerade gebaut wird, steht einmal oben; die Knöpfe bleiben kurz, am Handy unter dem Text (74).
+- Ein angetippter Roboter oder ein Tier öffnet das Fenster gleich an seiner Stelle (78).
+- Ohne Haare ist der Kopf auch schräg von hinten rund (75).
+- Die Schrift liegt dem Spiel bei. „Datenschutz & Quellen“ steht im Menü und beim ersten Start, Open-Meteo ist mit Link und Lizenz genannt (82).
+
+**Entschieden (E39):** Das Spiel bleibt privat und kostenlos, ohne Spenden, Werbung oder Verkauf. Ein Impressum gibt es deshalb nicht (Einschätzung, keine Rechtsberatung); ändert sich das, neu prüfen. Neue Dienste, Schriften oder Bibliotheken gehören in `ACT.recht` (`85k-mehr.js`), und beim Laden geht nichts an fremde Server.
 
 ## Später oder nur bei Bedarf
 Von David am 23.12. so eingeordnet, noch ohne Termin.

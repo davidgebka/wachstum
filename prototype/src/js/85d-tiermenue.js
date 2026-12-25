@@ -59,5 +59,5 @@ OBJX.push({
     const p = ownCats()[i], d = today(), dug = SIM && SIM.cat ? SIM.cat.find((e) => e.own === i + 1 && e.d === d) : null; if (!p) return null;
     return { t: p.n + ' · eigene Katze', i: p.n + ' wohnt hier, streift herum und sonnt sich. Nachbarskatzen kommen dadurch etwas seltener.' + (dug ? ' Heute hat sie in ' + beetQ(dug.b) + ' gescharrt.' : ''), a: [['ppet', 'Streicheln', true], ['pcall', 'Rufen', true], ['pset', 'Einstellen', true]] };
   },
-  run: (a) => { objClose(); if (a === 'pset') tierDialog('katze'); if (a === 'ppet') { petOwnCat(i); toast('Prrr.'); } if (a === 'pcall') { callOwnCat(i); toast(ownCats()[i].n + ' kommt angelaufen.'); } }
+  run: (a) => { objClose(); if (a === 'pset') tierDialog('katze', i); if (a === 'ppet') { petOwnCat(i); toast('Prrr.'); } if (a === 'pcall') { callOwnCat(i); toast(ownCats()[i].n + ' kommt angelaufen.'); } }
 }));

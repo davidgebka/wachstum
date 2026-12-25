@@ -1,6 +1,8 @@
 // ---------- Ausbauten dort anbieten, wo sie fehlen; Fenster „Mehr Wasser“ ----------
 // ausbau(k): Zeile mit Bauen-Knopf für einen Ausbau aus UPS (28-schuppen.js); ausbauKlick verdrahtet alle Knöpfe eines Fensters.
-const ausbau = (k, grund) => { if ((GARD.ups || {})[k] || !upFrei(k)) return ''; const B = GARD.build, X = UPS[k], n = buildDays(X.steps), baut = B && B.k === 'up' && B.up === k; return '<div class="act"><p><b>' + X.n + '</b><br>' + (baut ? 'Wird gerade gebaut.' : (grund ? grund + ' ' : '') + X.t) + '</p>' + (baut ? '' : '<button class="btn" data-ub="' + k + '"' + (B ? ' disabled' : '') + '>' + (B ? 'Erst ' + esc(buildName(B)) + ' fertig bauen' : 'Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button>') + '</div>'; };
+const ausbau = (k, grund) => { if ((GARD.ups || {})[k] || !upFrei(k)) return ''; const B = GARD.build, X = UPS[k], n = buildDays(X.steps), baut = B && B.k === 'up' && B.up === k; return '<div class="act"><p><b>' + X.n + '</b><br>' + (baut ? 'Wird gerade gebaut.' : (grund ? grund + ' ' : '') + X.t) + '</p>' + (baut ? '' : '<button class="btn" data-ub="' + k + '"' + (B ? ' disabled' : '') + '>' + 'Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage') + '</button>') + '</div>'; };
+// Läuft schon eine Baustelle, sind die Knöpfe gesperrt; warum, steht einmal darüber
+const ausbauWarum = () => (GARD.build ? '<div class="note" data-bw="1"><b>Gerade wird gebaut: ' + esc(buildName(GARD.build)) + '.</b> Danach geht es hier weiter.</div>' : '');
 const ausbauKlick = (el, neu) => el.querySelectorAll('[data-ub]').forEach((b) => { b.onclick = () => { const k = b.dataset.ub; if (GARD.build) return; CMD.build({ k: 'up', up: k, on: true, steps: UPS[k].steps }); neu(); renderPanel(); }; });
 // Wasser wird knapp: der Speicher stand WLEER Tage leer, oder WHAND Mal wurde dieses Jahr von Hand gegossen
 const WLEER = 10, WHAND = 12;
@@ -14,7 +16,7 @@ const SPN = () => ({ ibc: 'Der Container', fass: 'Das Holzfass', zisterne: 'Die 
 const wasserDialog = () => {
   const draw = (el) => {
     const d = today(), rat = wasserRat(d), alle = wasserAlle(), zeile = (k) => (k === 'tonne2' ? '<div class="act"><p><b>Zweiter Speicher</b><br>Steht daneben und fängt mehr Regen für trockene Wochen auf.</p><button class="btn" data-t2="1">Aufstellen</button></div>' : ausbau(k));
-    el.querySelector('#waBox').innerHTML = (rat.length ? '<div class="note"><b>' + wasserGrund(d) + '</b> Das hilft jetzt:</div>' + rat.map(zeile).join('') : '')
+    el.querySelector('#waBox').innerHTML = (alle.some((k) => k !== 'tonne2') ? ausbauWarum() : '') + (rat.length ? '<div class="note"><b>' + wasserGrund(d) + '</b> Das hilft jetzt:</div>' + rat.map(zeile).join('') : '')
       + (alle.length > rat.length ? (rat.length ? '<h3>Gibt es auch</h3>' : '') + alle.filter((k) => !rat.includes(k)).map(zeile).join('') : '') + (alle.length ? '' : '<div class="note">Hier ist alles ausgebaut.</div>')
       + (GIBT.speicher ? '<div class="btnrow"><button class="btn ghost" data-ta="1">Anderer Regenspeicher</button></div>' : '');
     ausbauKlick(el, () => draw(el));

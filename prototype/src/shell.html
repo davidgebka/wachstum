@@ -6,8 +6,7 @@
 <title>Wachstum Prototyp</title>
 <meta name="claude:search" content="Klickbarer Prototyp eines gemütlichen Gartenspiels und Beetplaners in isometrischem 3D mit zwei Modi auf derselben Simulation: Planung mit allen Zahlen und Cozy mit laufender Figur, Charakter-Editor, Stimmungen, Samentüten mit Sternen und Jahreszeiten; eigener Garten mit Beeten, Standort, echtem Kalender, Wetter und 7-Tage-Wetterbericht; Tagessimulation von Stickstoff, Wasser, Licht, Wärmesumme, Frost, Krautfäule nach Hutton, Blattläusen mit Nützlingen und Schnecken; Platzbedarf, Sorten, Vorkultur auf der Fensterbank, Einkaufsliste, Fruchtfolge-Assistent und Komposthaufen; Aufgaben zum Abhaken, Gartentagebuch, Export als Druck, CSV und Kalender; Samentüten, Ziele, Bienen, Marienkäfer und Igel.">
 <!--PWA-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--SCHRIFT-->
 <style>
 :root{color-scheme:light dark;--on-ok:light-dark(#fff,#1c1716);--gold:#f4c030;--on-gold:#1c1716;--wa:light-dark(#2f6f9c,#86bfe6);--on-wa:light-dark(#fff,#1c1716);--tg:light-dark(#eef6e4,#26301f);--tw:light-dark(#fbf3e4,#2f2a22);--ta:light-dark(#fff1ea,#3a2a24);--bg:light-dark(#ede5d4,#181a24);--panel:light-dark(#f7f2e7,#212432);--soft:light-dark(#e5dcc9,#2a2e3f);--line:light-dark(#cfc4ae,#3d4258);--frame:light-dark(#241e1c,#4a5068);--ink:light-dark(#1c1716,#f0e9db);--mute:light-dark(#5c524a,#b0a89a);--acc:#c84429;--acc-ink:light-dark(#a2321b,#ff9c7a);--ok:light-dark(#2e6d36,#78c47e);--warn:light-dark(#9a6914,#e5c064);--scene:light-dark(#ede5d4,#181a24);--harv:light-dark(#2e6d36,#78c47e);--sh:light-dark(rgba(28,23,22,.16),rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -104,7 +103,10 @@ aside{background:var(--panel);border-left:1.5px solid var(--rand);display:flex;f
 /* Info-Knopf (Punkt: neue Version noch nicht angesehen) und Griff der Handy-Leiste */
 #infoBtn{flex:none;width:40px;height:40px;border-radius:var(--e-karte);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);display:grid;place-items:center;padding:0;position:relative;cursor:pointer}
 #infoBtn svg{width:20px;height:20px}#infoBtn.neu::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--haupt);box-shadow:0 0 0 2px var(--panel)}
+#dlg .recht p{margin:0;font-size:var(--s-text);line-height:1.45;max-width:62ch}#dlg .recht{display:grid;gap:8px}#dlg .recht h3{margin:10px 0 0}#dlg :is(.recht,.note) a{color:inherit;font-weight:600;padding:6px 0}
 #dlg .infoList{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:var(--s-text);line-height:1.4}
+#tourBox .tourR{display:block;margin:6px 0 -6px;padding:0;border:0;background:none;color:var(--mute);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#waBox{display:grid;gap:8px}@media (max-width:820px) and (max-aspect-ratio:5/4){.act:has([data-ub],[data-t2]){flex-wrap:wrap}.act:has([data-ub],[data-t2]) p{flex:1 1 100%}}
 #dlg .infoOld summary{cursor:pointer;font-weight:800;font-size:var(--s-text)}#dlg .infoOld h4{margin:12px 0 6px;font-size:var(--s-text);color:var(--mute)}
 #sheetTog{display:none}
 .modeSeg{display:flex;gap:2px;background:var(--soft);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:3px}

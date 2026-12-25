@@ -66,6 +66,18 @@ ACT.bauen = (gruppe) => {
     el.querySelectorAll('[data-bg]').forEach((b) => { b.onclick = secs[+b.dataset.bg][1][+b.dataset.bi][2]; }); zeig();
   });
 };
+// Datenschutz, Quellen und Lizenzen (Spieletest 4, Punkt 82). Kommt ein Dienst oder eine Bibliothek dazu, gehört sie hier hinein.
+const linkA = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + '</a>';
+const wetterQ = () => 'Wetterdaten: ' + linkA('https://open-meteo.com/', 'Open-Meteo.com') + ', ' + linkA('https://creativecommons.org/licenses/by/4.0/deed.de', 'CC BY 4.0');
+ACT.recht = () => modal('<h2 id="dlgT">Datenschutz & Quellen</h2><div class="recht">'
+  + '<p>Wachstum ist ein privates, kostenloses Projekt. Es gibt keine Werbung, keine Konten, keine Cookies und keine Auswertung, wer wie spielt.</p>'
+  + '<h3>Auf deinem Gerät</h3><p>Gärten, Figuren und Einstellungen liegen nur im Speicher deines Browsers, dazu eine Kopie des Spiels, damit es ohne Internet läuft. Löschst du die Daten dieser Website im Browser, ist beides weg.</p>'
+  + '<h3>Beim Laden der Seite</h3><p>Das Spiel liegt bei GitHub Pages (GitHub Inc., USA). GitHub speichert dabei die IP-Adresse der Besucher aus Sicherheitsgründen. ' + linkA('https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement', 'Datenschutz bei GitHub') + '</p>'
+  + '<h3>Nur wenn du „Echtes Wetter laden“ antippst</h3><p>Dann fragt dein Browser Open-Meteo nach dem Wetter am Ort des Gartens. Dein eigener Standort wird nicht gesendet, deine IP-Adresse sieht der Dienst wie bei jedem Aufruf. ' + linkA('https://open-meteo.com/en/terms', 'Bedingungen und Datenschutz bei Open-Meteo') + '</p>'
+  + '<h3>Fragen</h3><p>Schreib über ' + linkA('https://github.com/davidgebka/wachstum/issues', 'GitHub') + '. Was du dort schreibst, ist öffentlich.</p>'
+  + '<h3>Quellen und Lizenzen</h3><ul class="infoList"><li>' + wetterQ() + ', für das Spiel gemittelt und gerundet. Grundlage der Klimawerte: ERA5 und ERA5-Land, Copernicus Climate Change Service</li>'
+  + '<li>Weltkarte: ' + linkA('https://www.naturalearthdata.com/', 'Natural Earth') + ', gemeinfrei</li><li>Schrift: Manrope, ' + linkA('lib/manrope-LICENSE.txt', 'SIL Open Font License') + '</li><li>3D-Bild: three.js, ' + linkA('lib/three-LICENSE.txt', 'MIT-Lizenz') + '</li>'
+  + '<li>Pflanzen, Böden und Ernten: ' + linkA('https://github.com/davidgebka/wachstum/blob/claude/vigilant-curie-2dicyl/docs/modell.md', 'alle Quellen im Einzelnen') + '</li></ul></div>');
 // Einheitliches System-Menü „⋯“ neben der Weltkarte (Phase 2)
 ACT.sysMenu = () => {
   const neu = !!st.infoSeen && st.infoSeen !== INFO.version;
@@ -85,10 +97,11 @@ ACT.sysMenu = () => {
     + (!GIBT.wasser ? '' : '<button data-sm="autoW"><b>' + (autoWater ? GIESSER[3] : 'Ich gieße selbst') + '</b><span>Tippen zum Umschalten</span></button>')
     + '<button data-sm="realwx"><b>Echtes Wetter laden</b><span>Messwerte und Vorhersage für ' + esc(locNow().n) + ' von Open-Meteo. Gesendet wird nur die Lage des Orts</span></button>'
     + '<button data-sm="realCal"><b>Echter Kalender ' + (st.realCal ? '(an)' : '(aus)') + '</b><span>Das Gartenjahr folgt dem heutigen Datum</span></button>'
-    + '</div>'
+    + '</div><div class="note">' + wetterQ() + '</div>'
     + '<div class="mehrGrp">Hilfe & Info</div><div class="note">Was macht dieser Knopf? Mit der Maus kurz darauf bleiben, auf dem Handy lange drücken.</div><div class="tourPick">'
     + '<button data-sm="tour"><b>' + (isCozy() ? 'Tutorial öffnen' : 'Kurze Tour starten') + '</b><span>Die wichtigsten Handgriffe noch einmal zeigen</span></button>'
     + '<button data-sm="info"><b>Version ' + esc(INFO.version) + (neu ? ' · Neu!' : '') + '</b><span>Neuerungen, frühere Versionen und Pläne</span></button>'
+    + '<button data-sm="recht"><b>Datenschutz & Quellen</b><span>Was gespeichert wird, woher Daten und Schrift kommen</span></button>'
     + '<button data-sm="reset"><b>Neuen Garten anfangen</b><span>Einen neuen Startgarten würfeln und von vorn beginnen</span></button>'
     + '</div>';
   modal(h, (el) => {
