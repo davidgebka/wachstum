@@ -1,0 +1,214 @@
+// Grundstück: Maßstab, Startgärten, Terrassen, Bach, neues Land, Wiese
+const { test, expect } = require('@playwright/test');
+const { open, inRegion, gaertnern, reiter, amZiel } = require('./helpers');
+const { rechner } = require('./rechnen');
+const { REGIONEN, GEMISCHT, jeRegion } = require('./pruefregionen');
+const ALT = require('./garten-v36.json'); // Startgarten und voll ausgebauter Garten aus v0.36, je Region
+
+// Überlappungen im Grundriss: Beete, Bäume, Schuppen, Kompost, Teich und Möbel (Möbel auf der Terrasse zählen nur untereinander)
+const PRUEFE = `(o) => {
+  const G = o.GARD, [sw, sd] = o.shedHalb(), B = [];
+  o.BEDS.forEach((b) => B.push(['Beet ' + b.id, b.x, b.z, b.w / 2, b.d / 2]));
+  G.trees.forEach((t, i) => B.push(['Baum ' + i, t.x, t.z, 0.2, 0.2]));
+  B.push(['Schuppen', G.shed.x, G.shed.z, sw, sd], ['Kompost', G.heap.x, G.heap.z, 0.4, 0.4]);
+  if (G.heap2) B.push(['Kompost 2', G.heap2.x, G.heap2.z, 0.4, 0.4]);
+  if (G.pond) { const [w, d] = { klein: [1.4, 1], mittel: [2, 1.4], gross: [2.6, 1.8] }[G.pond.size]; B.push(['Teich', G.pond.x, G.pond.z, w / 2, d / 2]); }
+  const out = [], L = G.lawn;
+  B.forEach((a, i) => {
+    if (Math.abs(a[1]) + a[3] > L.w / 2 + 0.01 || Math.abs(a[2] + 0.2) + a[4] > L.d / 2 + 0.01) out.push(a[0] + ' ragt hinaus');
+    B.slice(i + 1).forEach((b) => { if (Math.abs(a[1] - b[1]) < a[3] + b[3] - 0.01 && Math.abs(a[2] - b[2]) < a[4] + b[4] - 0.01) out.push(a[0] + ' / ' + b[0]); });
+  });
+  return out;
+}`;
+// Grundriss prüfen: nichts überlappt oder ragt hinaus, nichts steht auf Mauer, Veranda oder im Bach, alles ist zu Fuß erreichbar
+const GRUNDRISS = `(o) => {
+  const G = o.GARD, B = [], out = [], L = G.lawn, tr = o.terrasse(), v = o.veranda(), T = { klein: [1.4, 1], mittel: [2, 1.4], gross: [2.6, 1.8] };
+  o.BEDS.forEach((b) => B.push(['Beet ' + b.id, b.x, b.z, b.w / 2, b.d / 2])); G.trees.forEach((t, i) => B.push(['Baum ' + i, t.x, t.z, 0.2, 0.2]));
+  B.push(['Kompost', G.heap.x, G.heap.z, 0.4, 0.4]); if (G.heap2) B.push(['Kompost 2', G.heap2.x, G.heap2.z, 0.4, 0.4]);
+  if (G.pond) { const [w, d] = T[G.pond.size]; B.push(['Teich', G.pond.x, G.pond.z, w / 2, d / 2]); }
+  B.forEach((a) => {
+    if (tr && a[2] - a[4] < tr.zEdge && a[2] + a[4] > tr.zEdge) out.push(a[0] + ' liegt auf der Mauer');
+    if (v && a[1] - a[3] < v.x1) out.push(a[0] + ' liegt auf der Veranda');
+    if (o.GEL.bach && Math.abs(a[1] - o.bachX(a[2])) < 0.34 + a[3]) out.push(a[0] + ' liegt im Bach');
+  });
+  const [hw, hd] = o.shedHalb(); B.push(['Schuppen', G.shed.x, G.shed.z, hw, hd]);
+  B.forEach((a, i) => {
+    if (Math.abs(a[1]) + a[3] > L.w / 2 + 0.01 || Math.abs(a[2] + 0.2) + a[4] > L.d / 2 + 0.01) out.push(a[0] + ' ragt hinaus');
+    B.slice(i + 1).forEach((b) => { if (Math.abs(a[1] - b[1]) < a[3] + b[3] - 0.01 && Math.abs(a[2] - b[2]) < a[4] + b[4] - 0.01) out.push(a[0] + ' / ' + b[0]); });
+  });
+  o.buildGrid(); const s = o.shedVorn(), von = o.nearestFree(s.x, s.z);
+  o.BEDS.map((b) => ['Beet ' + b.id, b.x, b.z, Math.max(b.w, b.d) / 2 + 0.7]).concat(G.trees.map((t, i) => ['Baum ' + i, t.x, t.z, 0.9]), [['Kompost', G.heap.x, G.heap.z, 1.1], ['Schuppen', s.x, s.z, 0.6]], tr ? [['oben', 1.5, tr.z0 + 1.8, 0.5], ['unten', 0, 2, 0.8]] : [], v ? [['jenseits des Bachs', L.w / 2 - 1, -2.5, 0.8], ['Werkbankplatz', ...o.shedW(o.shedDim().w / 2 - 1.05, 0.3), 0.5]] : []).forEach(([n, x, z, m]) => {
+    const q = o.nearestFree(x, z), p = o.astar(von, q), e = p && p[p.length - 1]; if (!p || Math.hypot(e[0] - x, e[1] - z) > m) out.push(n + ' ist nicht erreichbar'); });
+  return out;
+}`;
+const kern = (G) => ({ beete: G.beds.map((b) => b.id + ':' + (b.name || '')), baeume: G.trees.map((t) => t.id + t.art), deko: (G.deko || []).map((d) => d.k).sort() });
+
+test('Ligurien hat keinen Rasen, sondern eine Trockenwiese (F5): kein Mäher, nirgends „Rasen mähen“', async ({ page }) => {
+  await inRegion(page, 'lig');
+  const errors = await open(page);
+  await gaertnern(page, 182); await page.waitForTimeout(2000);
+  const r = await page.evaluate(() => window.__api.tx((o) => { o.st.speed = 1; const a = o.startMow(); o.st.speed = 0; o.FIG.mow = null; return { rasen: o.regCan('lawn'), kraut: o.kraut(), wiese: !!o.MEAD.mesh, start: a !== false }; }));
+  expect(r).toEqual({ rasen: false, kraut: true, wiese: true, start: true });
+  // gemähte Kräuter lassen sich wie Grasschnitt verwenden; auch dieser Dialog spricht nicht von Rasen
+  await expect(page.locator('#dlg')).toBeVisible(); expect(await page.locator('#dlg').innerText()).not.toMatch(/Rasen/); await page.keyboard.press('Escape'); await expect(page.locator('#dlg')).toBeHidden();
+  await expect(page.locator('.czCard.mow', { hasText: 'Rasen' })).toHaveCount(0);
+  await reiter(page, 'garten'); await page.click('#secPlant [data-act=bauen]');
+  await expect(page.locator('#dlg .tourPick button').first()).toBeVisible();
+  await expect(page.locator('#dlg', { hasText: 'Rasen mähen' })).toHaveCount(0);
+  await page.evaluate(() => window.__api.save()); // Speichern geht auch ohne Wiese
+  expect(errors).toEqual([]);
+});
+
+test('Echter Maßstab: Figur etwa 1,70 m, Schuppen und Krähe in echten Größen', async () => {
+  const r = await rechner().evaluate(() => window.__api.tx((o) => ({ fig: o.CHRH * 210 / 240, S: o.SHEDSIZE.mittel, kraehe: o.BIRD.hashibuto.w, amsel: o.BIRD.amsel.w })));
+  expect(r.fig).toBeGreaterThan(1.62); expect(r.fig).toBeLessThan(1.78);
+  expect(r.S.w).toBeGreaterThan(2.5); expect(r.S.h).toBeGreaterThan(1.9);
+  expect(r.kraehe).toBeLessThan(0.5); expect(r.amsel).toBeLessThan(0.3);
+});
+
+for (const reg of REGIONEN) {
+  test('Startgarten ' + reg + ': größer, nichts überlappt', async () => {
+    const r = await rechner({ region: reg }).evaluate(new Function('return window.__api.tx((o) => { if (o.REG === o.REGIONS.sued) { delete window.__testGarten; o.gardSet({ mass: 0, beds: [] }); } return { lawn: o.GARD.lawn, mass: o.GARD.mass, x: (' + PRUEFE + ')(o) }; });'));
+    expect(r.x).toEqual([]); expect(r.mass).toBe(3); expect(r.lawn.w).toBeGreaterThanOrEqual(13); expect(r.lawn.d).toBeGreaterThanOrEqual(8);
+  });
+}
+
+test('Alter Garten wächst einmal mit: Beete bleiben gleich groß, nichts überlappt, danach bleibt er stehen', async () => {
+  const r = await rechner().evaluate(new Function(`return window.__api.tx((o) => {
+    const alt = JSON.parse(JSON.stringify(window.__testGarten));
+    alt.pond = { x: -1.2, z: 1.7, size: 'mittel', kind: 'natur', y: 2026, d: 100, ky: 2026, kd: 100 }; alt.deko = [{ id: 'b', k: 'holzbank', x: 3.15, z: 1.85, r: 0 }];
+    const f = ${PRUEFE}, a = JSON.parse(JSON.stringify(o.gardSet(alt))), x = f(o), n = o.BEDS.map((b) => [b.id, b.nx, b.nz]), b = JSON.parse(JSON.stringify(o.gardSet(a)));
+    const zahl = (B) => (B.rows ? [B.id, B.rows[0].length, B.rows.length] : [B.id, B.nx, B.nz]);
+    return { x, lawn: a.lawn, mass: a.mass, alt: alt.beds.map(zahl), n, a, b, deko: a.deko.length };
+  });`));
+  expect(r.x).toEqual([]); expect(r.lawn).toEqual({ w: 14, d: 9 }); expect(r.mass).toBe(3);
+  expect(r.n).toEqual(r.alt); expect(r.deko).toBe(1);
+  expect(r.b.beds.map((b) => [b.x, b.z])).toEqual(r.a.beds.map((b) => [b.x, b.z])); expect(r.b.lawn).toEqual(r.a.lawn);
+});
+
+// Wie auf dem Handy: der alte Garten liegt im Speicher und wird beim Start umgebaut (v0.40 blieb hier für Japan leer, weil der Schuppen keine Dachdeckung hatte)
+for (const reg of ['lig', 'jp']) test('Gespeicherter Garten aus v0.36 lädt beim Start: ' + reg, async () => {
+  const r = rechner({ region: reg }); await r.evaluate(() => window.__api.save());
+  for (const n of ['std', 'voll']) {
+    const k = await r.neuLaden((g) => { g.gard = JSON.parse(JSON.stringify(ALT[reg][n])); }).evaluate(() => window.__api.tx((o) => { window.__api.save(); return { kit: o.GARD.shed.kit, mass: o.GARD.mass, beete: o.GARD.beds.length }; }));
+    expect(k.mass).toBe(3); expect(k.beete).toBe(ALT[reg][n].beds.length); expect(k.kit).toEqual(expect.objectContaining({ cover: reg === 'jp' ? 'kawara' : 'ziegel', wall: expect.any(String), roof: expect.any(String) }));
+  }
+});
+
+for (const reg of ['lig', 'jp']) test('Umbau ' + reg + ': Startgarten und Gärten aus v0.36 passen zum neuen Gelände, nichts geht verloren, danach bleibt alles stehen', async () => {
+  const r = await rechner({ region: reg }).evaluate(new Function('A', 'return window.__api.tx((o) => { const f = ' + GRUNDRISS + `, k = (x) => JSON.parse(JSON.stringify(x)), out = { neu: f(o), mass: o.GARD.mass };
+    ['std', 'voll'].forEach((n) => { const a = k(o.gardSet(A[n])), x = f(o), l = o.BEDS.map((b) => [b.id, b.nx, b.nz, b.type]), t = o.SIM.tank.length, b = k(o.gardSet(a)); out[n] = { x, a, l, t, gleich: JSON.stringify(a) === JSON.stringify(b) }; }); return out; });`), ALT[reg]);
+  expect(r.neu).toEqual([]); expect(r.mass).toBe(3);
+  for (const n of ['std', 'voll']) {
+    expect(r[n].x, n).toEqual([]); expect(r[n].gleich, n).toBe(true); expect(kern(r[n].a)).toEqual(kern(ALT[reg][n]));
+    // Ausbauten bleiben; seit F6 (Strom) gibt es in beiden Regionen keine Module, und in Ligurien wird die Pumpe zum Tropfschlauch mit Gefälle
+    const ups = Object.assign({}, ALT[reg][n].ups); if (reg === 'lig' && (ups.pump || ups.sprinkler)) { delete ups.pump; delete ups.sprinkler; ups.gefaelle = true; }
+    if (reg === 'lig' && ALT[reg][n].shed.kit.solar && ALT[reg][n].power && ALT[reg][n].power.on && ALT[reg][n].power.on.drip) ups.gefaelle = true;
+    expect(r[n].a.ups || {}).toEqual(ups); expect(r[n].a.shed.kit.solar).toBe(0);
+  }
+  expect(r.voll.l.find((b) => b[0] === 'IV')).toEqual(['IV', 6, 3, 'boden']);
+});
+
+test('Ligurien: auf der oberen Terrasse trocknet ein Beet schneller, ist in Frostnächten milder, und Überschuss sickert nach unten', async () => {
+  const r = await rechner({ region: 'lig' }).evaluate(() => window.__api.tx((o) => {
+    const tr = o.terrasse(), g = JSON.parse(JSON.stringify(o.GARD)), b0 = JSON.parse(JSON.stringify(g.beds[0]));
+    const mit = (beete) => { o.gardSet(Object.assign({}, g, { trees: [], beds: beete.map(([id, x, z]) => Object.assign({}, b0, { id, x, z })) })); o.runSim(); return o.BEDS.map((b) => ({ id: b.id, y: b.y0, warm: o.mauerWarm(b), zu: o.sickerZiel(b).map((q) => q.id), W: b.cells.reduce((s, c) => { let t = 0; for (let d = 100; d < 250; d++) t += c.ws[d]; return s + t; }, 0) })); };
+    const beide = mit([['I', 3.2, tr.zEdge - 0.9], ['II', 3.2, tr.zEdge + 1.2]]), allein = mit([['II', 3.2, tr.zEdge + 1.2]]), fern = mit([['II', 3.2, tr.zEdge + 3.6]]);
+    return { ty: tr.ty, beide, allein, fern, kante: o.gelBeet(3.2, tr.zEdge, 0.9, 0.5), regen: o.WX.rain.reduce((s, v) => s + v, 0) }; }));
+  const [oben, unten] = r.beide;
+  expect(oben.y).toBeCloseTo(r.ty, 3); expect(unten.y).toBe(0); expect(oben.warm).toBeGreaterThan(unten.warm); expect(r.fern[0].warm).toBe(0);
+  expect(oben.zu).toEqual(['II']); expect(unten.zu).toEqual([]);
+  expect(oben.W).toBeLessThan(r.fern[0].W); expect(unten.W).toBeGreaterThanOrEqual(r.allein[0].W);
+});
+
+test('Wildschwein: kommt in Ligurien, wühlt Beete um; Zaun hält es ab, ein Hund oft', async () => {
+  const lies = (region) => rechner({ region }).evaluate(() => window.__api.tx((o) => {
+    const out = { tage: 0, gewuehlt: 0, hund: 0, zaun: 0 }, st = window.__st, y0 = st.year, hund = o.GARD.dog;
+    for (let y = 0; y < 14; y++) { st.year = y0 + y; o.WX._boar = null; out.tage += o.boarDays().length; delete o.GARD.dog; delete o.GARD.zaun; const v = o.boarVisits(); out.gewuehlt += v.filter((e) => e.dig.length).length;
+      o.GARD.dog = { n: 'Bello' }; out.hund += o.boarVisits().filter((e) => e.ab === 'hund').length; o.GARD.zaun = { y: y0 - 1, d: 1 }; const z = o.boarVisits(); out.zaun += z.filter((e) => e.ab === 'zaun' && !e.dig.length).length; }
+    st.year = y0; o.WX._boar = null; o.GARD.dog = hund; delete o.GARD.zaun; return out; }));
+  const l = await lies('lig'); // Süddeutschland und Japan haben eigene Gäste (tiere.spec.js)
+  expect(l.tage).toBeGreaterThan(5); expect(l.gewuehlt).toBeGreaterThan(3);
+  expect(l.hund).toBeGreaterThan(0); expect(l.hund).toBeLessThan(l.tage); expect(l.zaun).toBe(l.tage);
+  const d = await rechner({ region: 'lig' }).evaluate(() => { const A = window.__api; A.cmd('zaun', true); const an = A.tx((o) => !!o.GARD.zaun); A.cmd('zaun', false); return { an, aus: A.tx((o) => !!o.GARD.zaun) }; });
+  expect(d.an).toBe(true); expect(d.aus).toBe(false);
+  const e = await rechner({ region: 'lig' }).evaluate(() => window.__api.tx((o) => { const y = () => { o.runSim(); return o.cells.reduce((s, c) => s + (c.yf || []).reduce((a, v) => a + v, 0), 0); }; delete o.GARD.dog; o.WX._boar = [{ on: 1, d: 150, pick: 0.4, hund: 1 }]; const ohne = y(); o.GARD.zaun = { y: 2000, d: 1 }; return [ohne, y()]; }));
+  expect(e[0]).toBeLessThan(e[1]); // ohne Zaun kostet ein Besuch Ertrag
+});
+
+test('Trockenwiese: Ligurien hat Kräuter statt Rasen und mäht erst nach der Blüte; die anderen Regionen behalten Rasen', async () => {
+  const lies = (region) => rechner({ region }).evaluate(() => window.__api.tx((o) => { let n = 0, da = 0; for (let x = -6; x < 6; x += 0.31) for (let z = -4; z < 4; z += 0.29) { n++; if (o.wieseOk(x, z, ((n * 7919) % 101) / 101)) da++; } return { k: o.kraut(), wiese: o.hasLawn(), anteil: da / n, rasen: o.regCan('lawn') }; }));
+  const [l, s] = await Promise.all(['lig', 'sued'].map(lies));
+  expect(l).toMatchObject({ k: true, wiese: true, rasen: false }); expect(l.anteil).toBeGreaterThan(0.25); expect(l.anteil).toBeLessThan(0.75);
+  expect(s).toMatchObject({ k: false, wiese: true, rasen: true }); expect(s.anteil).toBe(1);
+});
+
+test('Bach: am Ufer dahinter ist Platz für Beete und Bäume; ein größeres Grundstück wächst dort, der Bach bleibt an seiner Stelle', async () => {
+  const r = await rechner({ region: 'jp' }).evaluate(() => window.__api.tx((o) => {
+    const L = o.GARD.lawn, m = o.bachMitte(), frei = (x) => o.gelBeet(x, -0.3, 0.6, 0.45), haus = -L.w / 2, d0 = m - haus, b0 = o.GARD.beds[0].x - haus, u0 = L.w / 2 - m;
+    const a = { diesseits: frei(m - 2), bach: frei(m), jenseits: frei(m + 2.2), breit: u0 - o.BACHZ }; o.GARD.land.w = L.w + 2; for (let i = 0; i < 4; i++) o.ACT.lawn({ dataset: { id: 'w', dl: 1 } });
+    const h1 = -o.GARD.lawn.w / 2; return Object.assign(a, { dw: o.GARD.lawn.w + 2 * haus, d0, d1: o.bachMitte() - h1, b0, b1: o.GARD.beds[0].x - h1, u: o.GARD.lawn.w / 2 - o.bachMitte() - u0 }); }));
+  expect(r).toMatchObject({ diesseits: true, bach: false, jenseits: true }); expect(r.breit).toBeGreaterThan(3);
+  expect(r.dw).toBe(2); expect(r.d1).toBeCloseTo(r.d0, 5); expect(r.b1).toBeCloseTo(r.b0, 5); expect(r.u).toBeCloseTo(2, 5);
+});
+
+test('Japan im Browser: Figur steigt auf die Veranda, Menü und Baukasten passen, Schnee deckt Dach und Beete zu', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: 'jp', st: {}, unlocks: { allFree: false, items: {} } })));
+  const errors = await open(page);
+  await page.evaluate(() => { window.__api.uiMode('cozy'); window.__api.tx((o) => { const [x, z] = o.shedW(0.6, 0.3); o.FIG.x = 0; o.FIG.z = 1.3; o.figDo({ x, z }, 'kneel', ''); }); });
+  await amZiel(page, () => window.__api.tx((o) => o.chr.position.y > 0.28), null, 20000);
+  await page.evaluate(() => window.__api.open('shedKit')); const txt = await page.evaluate(() => document.querySelector('#dlg').innerText);
+  expect(txt).toContain('Veranda gestalten'); expect(txt).toContain('Länge'); expect(txt).not.toContain('Bauart'); await page.keyboard.press('Escape');
+  const setze = (d) => page.evaluate((d) => window.__api.tx((o) => { for (let q = d - 6; q <= d; q++) { o.WX.tmax[q] = d < 60 ? -2 : 25; o.WX.rain[q] = d < 60 ? 8 : 0; } window.__st.day = d; }), d);
+  const lies = () => page.evaluate(() => window.__api.tx((o) => [o.wxNow.cover > 0.9, o.schneeG.visible && o.schneeG.children.length >= 4, o.shedBody.children.filter((m) => m.userData.schnee && m.visible).length].join()));
+  await setze(30); await expect.poll(lies, { timeout: 15000 }).toBe('true,true,1');
+  await setze(180); await expect.poll(lies, { timeout: 15000 }).toBe('false,false,0'); expect(errors).toEqual([]);
+});
+
+for (const reg of REGIONEN.concat(GEMISCHT)) test('Startgärten würfeln ' + reg + ': jeder Grundriss passt zu den Regeln der Region, nichts überlappt, alles ist erreichbar', async () => {
+  const r = await rechner({ region: reg }).evaluate(new Function('return window.__api.tx((o) => { const f = ' + GRUNDRISS + `, k = JSON.stringify, S = o.REG.start, out = [], n = new Set(); let fehl = 0;
+    if (k(o.wuerfeln(7)) !== k(o.wuerfeln(7))) out.push('gleiche Zahl, anderer Garten');
+    for (let i = 0; i < 40; i++) { const g = o.wuerfeln(i * 31 + 5); if (!g) { fehl++; continue; } n.add(k(g.beds.map((b) => [b.x, b.z]))); const in2 = (v, s) => v >= s[0] && v <= s[1];
+      if (!in2(g.lawn.w, S.w) || !in2(g.lawn.d, S.d) || !in2(g.beds.length, S.beete) || !in2(g.trees.length, S.baeume)) out.push('Spanne ' + i);
+      o.gardSet(g); window.__E('LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d'); o.placeProps(); f(o).forEach((x) => out.push(i + ': ' + x)); if (o.BEDS.some((b) => o.GARD.trees.some((t) => t.z > b.z && Math.abs(t.x - b.x) < b.w / 2 + 1))) out.push(i + ': Baum südlich vor einem Beet'); if (o.BEDS.some((b) => !o.gelBeet(b.x, b.z, b.w / 2, b.d / 2))) out.push(i + ': Beet am falschen Platz'); }
+    return { out, fehl, n: n.size }; });`));
+  expect(r.out).toEqual([]); expect(r.fehl).toBe(0); expect(r.n).toBeGreaterThan(35);
+});
+
+for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'], is: ['O'], nyc: ['O'] })) test('Neues Land ' + region + ': erst ab Stufe Selbstversorger, vier Abschnitte Arbeit, danach größer und alles an seinem Platz', async () => {
+  const r = await rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: region, st: {}, stufen: true }) } }).evaluate(() => window.__api.tx((o) => {
+    const G = () => o.GARD, k = (x) => JSON.parse(JSON.stringify(x)), A = window.__api, s = window.__st, out = { vorher: o.landOffen(), gesperrt: A.cmd('land') };
+    s.t0 = [s.year - 2, 100]; s.day = 150;
+    // Abstände aller Dinge zum ersten Beet: Nach der Erweiterung sind sie dieselben
+    const lage = () => { const b = G().beds[0], q = G().beds.concat(G().trees, [G().heap], o.amHaus() ? [] : [G().shed], (G().deko || []).filter((d) => !(d.y > 0))); return q.map((d) => [Math.round((d.x - b.x) * 100), Math.round((d.z - b.z) * 100)]); };
+    const L0 = k(G().lawn), l0 = lage(), h0 = o.BEDS.map((b) => b.y0); out.offen = o.landOffen(); out.tage = [];
+    for (let i = 0; i < 4; i++) { A.cmd('land'); out.tage.push(o.buildAt(G().build, 366).doneDay - s.day); if (i === 0) out.halb = o.buildAt(G().build, s.day + 1).done; o.buildFinish(); if (i < 3 && JSON.stringify(G().lawn) !== JSON.stringify(L0)) out.zufrueh = i; }
+    const c = k(G()); o.gardSet(k(c)); o.buildGrid(); const v = o.shedVorn(), von = o.nearestFree(v.x, v.z), L = G().lawn, ziel = o.landDef().seite === 'O' ? [L.w / 2 - 1.5, -0.2] : [2, -0.2 - L.d / 2 + 1.8], q = o.nearestFree(...ziel), p = o.astar(von, q), e = p && p[p.length - 1];
+    return Object.assign(out, { L0, L: k(L), da: Math.abs(Math.max(...l0.map((a, i) => Math.hypot(a[0] - lage()[i][0], a[1] - lage()[i][1])))) , h0, h: o.BEDS.map((b) => b.y0), fest: JSON.stringify(k(G())) === JSON.stringify(c), weg: e ? Math.hypot(e[0] - ziel[0], e[1] - ziel[1]) : 99, ende: o.landOffen(), n: G().land.n });
+  }));
+  expect(r.vorher).toBe(false); expect(r.gesperrt).toBeFalsy(); expect(r.offen).toBe(true); expect(r.halb).toBe(false); expect(r.zufrueh).toBeUndefined();
+  r.tage.forEach((t) => expect(t).toBeGreaterThanOrEqual(2)); expect(r.n).toBe(4); expect(r.ende).toBe(false); expect(r.fest).toBe(true);
+  expect(seite === 'O' ? [r.L.d, r.L.w > r.L0.w * 1.25] : [r.L.w, r.L.d > r.L0.d * 1.4]).toEqual([seite === 'O' ? r.L0.d : r.L0.w, true]);
+  expect(r.da).toBeLessThanOrEqual(2); expect(r.h).toEqual(r.h0); expect(r.weg).toBeLessThan(0.6);
+});
+
+test('Dritte Terrasse: Beete stehen oben auf eigener Höhe, Überschuss sickert zur mittleren Terrasse', async () => {
+  const r = await rechner({ region: 'lig' }).evaluate(() => window.__api.tx((o) => {
+    window.__st.t0 = [window.__st.year - 1, 100]; window.__st.day = 150; for (let i = 0; i < 4; i++) { window.__api.cmd('land'); o.buildFinish(); }
+    const tr = o.terrasse(), g = JSON.parse(JSON.stringify(o.GARD)), b = g.beds[0], n = (id, z) => Object.assign({}, b, { id, x: 3.2, z });
+    o.gardSet(Object.assign(g, { trees: [], beds: [n('I', tr.zN + 2), n('II', tr.z0 + 1.6), n('III', tr.zEdge + 1.2)] })); const B = o.BEDS;
+    return { y: B.map((q) => q.y0), zu: B.map((q) => o.sickerZiel(q).map((z) => z.id)), ok: B.map((q) => o.gelBeet(q.x, q.z, q.w / 2, q.d / 2)), kante: o.gelBeet(3.2, tr.z0, 0.6, 0.45), ty: [tr.ty3, tr.ty, 0] };
+  }));
+  expect(r.y).toEqual(r.ty); expect(r.zu).toEqual([['II'], ['III'], []]); expect(r.ok).toEqual([true, true, true]); expect(r.kante).toBe(false);
+});
+
+test('Pflanzen mitnehmen: nur was dort geerntet ist und hier ins Klima passt; es bleibt nach dem Neuladen wählbar und wächst', async () => {
+  const lig = JSON.stringify({ v: 2, st: { year: 2027, seeds: { e: '2027', p: '2027', T: '2027' } }, gard: { trees: [{ art: 'feige' }, { art: 'olive' }] } });
+  const r = rechner({}), eins = await r.evaluate((lig) => { localStorage.setItem('wachstum-garten-lig', lig); return window.__api.tx((o) => {
+    const A = window.__api, st = window.__st, D = window.__st; D.glas = { origano: 1 }; const nimm = (k) => A.cmd('mitnehmen', 'lig', k);
+    const x = { e: nimm('e'), nochmal: nimm('e'), f: nimm('f'), p: nimm('p'), feige: nimm('feige'), olive: nimm('olive'), T: nimm('T'), kult: o.kultListe().includes('e'), wahl: o.CANDS.includes('e') && o.CANDS[o.CANDS.length - 1] === '.', baum: o.baumArten().includes('feige'), fenster: o.WIN.e };
+    A.save && A.save(); return x; }); }, lig);
+  expect(eins).toEqual({ e: true, nochmal: false, f: false, p: false, feige: true, olive: false, T: false, kult: true, wahl: true, baum: true, fenster: [142, 165] });
+  const zwei = await r.neuLaden().evaluate(() => window.__api.tx((o) => ({ mit: window.__st.mit, kult: o.kultListe().includes('e'), wahl: o.CANDS.includes('e'), fenster: o.WIN.e, baum: o.baumArten().includes('feige'), glas: window.__st.glas })));
+  expect(zwei).toEqual({ mit: { e: 'lig', feige: 'lig' }, kult: true, wahl: true, fenster: [142, 165], baum: true, glas: { origano: 1 } });
+});

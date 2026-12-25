@@ -1,5 +1,5 @@
 // ---------- Ziele führen weiter (Etappe X, X8): antippen zeigt, wie man ein Ziel erreicht, und springt dorthin ----------
-// Text je Ziel und wohin der Knopf führt. Gilt für alle Regionen, darum ohne Namen aus einem Paket; tests/etappe-x.spec.js meldet ein Ziel ohne Eintrag.
+// Text je Ziel und wohin der Knopf führt. Gilt für alle Regionen, darum ohne Namen aus einem Paket; tests/aufgaben.spec.js meldet ein Ziel ohne Eintrag.
 const ZIELHIN = {
   beet: ['Zum Beet', () => { const b = BEDS.find((x) => freiesFeld(x)) || BEDS[0]; if (b) focusBed(b.n); }],
   heute: ['Zu den Aufgaben', () => { if (st.lvl !== 'garden') goGarden(); tab('heute'); $('#secPlant').scrollTop = 0; }],

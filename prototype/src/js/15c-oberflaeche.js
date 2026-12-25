@@ -1,6 +1,6 @@
 // ---------- Oberfläche erbt die Palette (Etappe F3, #33, E17) ----------
 // Setzt die CSS-Farben der Seite (Rückfallwerte in shell.html) aus der Regionspalette, hell und dunkel. Jede Schriftfarbe wird so lange verschoben, bis sie
-// auf allen Flächen den Kontrast 4,5 : 1 hat (WCAG AA); geprüft in tests/f3.spec.js über UIVARS.
+// auf allen Flächen den Kontrast 4,5 : 1 hat (WCAG AA); geprüft in tests/farben.spec.js über UIVARS.
 const UIVARS = (() => {
   const a = STYLE.stile[STYLE.akt]; if (!a || !a.palette || STYLE.paletteName === 'standard') return null;
   const reg = STYLE.paletteRegion, T = STYLE.topf, U = FARBEN.ui, mi = STYLE.mische, f = (n, rolle) => (reg ? palSnap(T[n]) : palHex(rolle, T[n]));

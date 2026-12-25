@@ -2,12 +2,14 @@
 // Wetter je Monat, Reife, Erträge, Wasser, Obst und Vogelgäste für vier Standorte und drei Jahre.
 // Jeder Umbauschritt muss diesen Stand halten. Neu schreiben (nur mit Begründung im Commit):
 //   VERGLEICH_NEU=1 npx playwright test regionen.spec.js
-const fs = require('fs');
-const path = require('path');
 const { test, expect } = require('@playwright/test');
-const { open, menue, ruhe } = require('./helpers');
+const { open, menue, ruhe, inRegion } = require('./helpers');
 const { rechner } = require('./rechnen');
-const { REGIONEN } = require('./pruefregionen');
+const { REGIONEN, jeRegion, EIGENE } = require('./pruefregionen');
+const { execFileSync } = require('child_process');
+const path = require('path');
+const schema = require('../tools/region-schema');
+const fs = require('fs');
 
 const DATEI = path.join(__dirname, 'vergleich-sued.json');
 
@@ -262,9 +264,8 @@ test('Haustiere: Das Fenster „Tiere und Roboter“ fügt eine Katze hinzu, das
 });
 
 // R7: Bild und Klang je Region. Süddeutschland bleibt gleich (der Vergleich oben), Ligurien und Japan sind Gerüste (wip)
-const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); }, k);
 
-test('R7: das Paket Süddeutschland hat die Bildfelder; Jägerzaun nur an der Nordseite', async ({ page }) => {
+test('Das Paket Süddeutschland hat die Bildfelder; Jägerzaun nur an der Nordseite', async ({ page }) => {
   const errors = await open(page, { path: 'index.html?stil=klassisch' });
   // C3-6: Standard ist papier (eigener Boden und Weg im Stil); das Paket der Region wird in klassisch geprüft
   const p = await page.evaluate(() => window.__api.pkg());
@@ -285,7 +286,7 @@ test('R7: das Paket Süddeutschland hat die Bildfelder; Jägerzaun nur an der No
   expect(errors).toEqual([]);
 });
 
-test('R7: in Ligurien steht eine Trockenmauer, der Baukasten zeigt nur erlaubte Teile, ein anderer Schuppen fällt auf den Standard zurück', async ({ page }) => {
+test('In Ligurien steht eine Trockenmauer, der Baukasten zeigt nur erlaubte Teile, ein anderer Schuppen fällt auf den Standard zurück', async ({ page }) => {
   await inRegion(page, 'lig');
   const errors = await open(page, { path: 'index.html?stil=klassisch' });
   // C3-6: Paketfarben der Region gelten in klassisch (papier hat eigenen Weg und Boden)
@@ -312,7 +313,7 @@ test('R7: in Ligurien steht eine Trockenmauer, der Baukasten zeigt nur erlaubte 
   expect(errors).toEqual([]);
 });
 
-test('R7: in Japan öffnet sich der Garten ohne Bambuszaun zu Hügeln, im Norden steht das Haus mit Engawa', async ({ page }) => {
+test('In Japan öffnet sich der Garten ohne Bambuszaun zu Hügeln, im Norden steht das Haus mit Engawa', async ({ page }) => {
   await inRegion(page, 'jp');
   const errors = await open(page);
   expect((await page.evaluate(() => window.__api.pkg())).kit).toMatchObject({ wall: 'holz', cover: 'kawara' });
@@ -325,7 +326,7 @@ test('R7: in Japan öffnet sich der Garten ohne Bambuszaun zu Hügeln, im Norden
   expect(errors).toEqual([]);
 });
 
-test('R7: Strom je Standort, zwölf Monatswerte über null, Ulm wie bisher', async () => {
+test('Strom je Standort, zwölf Monatswerte über null, Ulm wie bisher', async () => {
   const page = rechner();
   const v = await page.evaluate(() => window.__api.locsPvm());
   for (const k of ['ulm', 'genua', 'sanremo', 'laspezia', 'tokio', 'kyoto', 'kanazawa']) { expect(v[k], k).toHaveLength(12); v[k].forEach((x) => expect(x).toBeGreaterThan(0)); }
@@ -346,13 +347,13 @@ test('R7: Strom je Standort, zwölf Monatswerte über null, Ulm wie bisher', asy
   expect(r.cur).toBeCloseTo(r.jun, 5);
 });
 
-test('R7: Spruch aus dem Paket: Süddeutschland behält die Eisheiligen', async () => {
+test('Spruch aus dem Paket: Süddeutschland behält die Eisheiligen', async () => {
   const page = rechner();
   expect(await page.evaluate(() => window.__api.sayList('th_spr'))).toContain('Nach den Eisheiligen dürfen die Tomaten raus.');
   expect(await page.evaluate(() => window.__api.sayV('th_spr'))).not.toBe('');
 });
 
-test('R7: Japan streicht die Eisheiligen und spricht Tōhoku-Dialekt, Umgebungsgeräusche lassen sich spielen', async ({ page }) => {
+test('Japan streicht die Eisheiligen und spricht Tōhoku-Dialekt, Umgebungsgeräusche lassen sich spielen', async ({ page }) => {
   await inRegion(page, 'jp');
   const errors = await open(page);
   const l = await page.evaluate(() => window.__api.sayList('th_spr'));
@@ -382,4 +383,71 @@ test('Himmel: jede fliegende Art jeder Region hat ein Bild, auch mitten am Tag',
     const leer = await rechner({ region }).evaluate(() => window.__E("(() => { const o = []; st.roots = false; for (let d = 1.5; d < 366; d += 7) { animSwal(1000 * d, d, Math.floor(d)); SWAL.forEach((S) => { if (S.m.visible && !S.m.material.map) o.push(S.k + ' am Tag ' + d); }); } return o; })()"));
     expect(leer, region).toEqual([]);
   }
+});
+
+test('Dunkelheit: Regionen mit fester Uhrzeit folgen dem Sonnenstand, alle anderen zeigen immer Tag', async () => {
+  for (const region of REGIONEN) {
+    const r = await rechner({ region }).evaluate(() => { const E = window.__E; return { uhr: (E('REG').scene || {}).uhr, k: [172, 290, 350].map((d) => { E('st').day = d; return E('dunkelK()'); }) }; });
+    if (r.uhr == null) expect(r.k).toEqual([0, 0, 0]);
+    else { expect(r.k[0]).toBe(0); expect(r.k[1]).toBeGreaterThan(0.2); expect(r.k[1]).toBeLessThan(r.k[2]); }
+  }
+});
+
+for (const [reg, wort, beet] of jeRegion({ lig: [/tesoro|dormito|fusa/, /^Beet „Basilikum & Tomaten“$/], jp: [/[\u3040-\u30ff]/, /^Beet „Rettich & Senfspinat“$/], is: [/elskan|rörið|skinn/, /^Beet „Tomaten & Basilikum“$/], nyc: [/sweetheart|warm enough|so soft/, /^Beet „Tomaten & Basilikum“$/] }, EIGENE)) test('Sprechblasen ohne Deutsch: eigene Katze, Aufgaben und Bau in ' + reg, async () => {
+  const page = rechner({ region: reg });
+  const r = await page.evaluate(() => window.__api.tx((o) => ({
+    katze: o.sayV('pet_own', 'Mia'), bau: ['build_go', 'build_wait', 'build_done'].map((k) => o.sayV(k)),
+    name: [o.GARD.beds[0].name, o.beetQ('I')], aufg: o.taskSay({ b: 0, icon: 'dry', line: 'Beet I gießen' }), baum: o.GARD.trees.map((t) => o.taskSay({ b: -1, tr: t.id, icon: 'sick', line: 'Laub rechen' })), fremd: o.taskSay({ b: -1, icon: 'ok', line: 'Futterhaus nachfüllen' })
+  })));
+  // Schild, Aufgabe und Figur meinen dasselbe Beet: die Figur in ihrer Sprache, die Aufgabe auf Deutsch
+  expect(r.aufg).toContain(r.name[0]); expect(r.name[1]).toMatch(beet);
+  expect(r.katze).toContain('Mia'); expect(r.katze).toMatch(wort); expect(r.fremd).toBe('');
+  for (const s of [...r.bau, r.aufg, ...r.baum]) { expect(s.length).toBeGreaterThan(3); expect(s).not.toMatch(/Beet|Laub|gießen|Schuppen|Baum\b/); }
+});
+
+test('Alle Regionspakete bestehen den Validator', () => {
+  const out = execFileSync('node', [path.join(__dirname, 'check-regions.js')], { encoding: 'utf8' }); // wirft bei einem Fehler
+  expect(out).toContain('ALL REGION CHECKS PASSED');
+});
+
+test('Schema findet Tippfehler, geerbte Pflichtfelder, falsche Werte und Widersprüche', () => {
+  const R = schema.loadRegions(), S = R.sued, err = (o) => schema.checkRegion('neu', Object.assign({}, R.lig, o), S).err.join('\n');
+  expect(err({})).toBe('');
+  expect(err({ gardenNmae: 'x' })).toContain('gardenNmae: Feld steht nicht im Schema');
+  expect(err({ trees: S.trees })).toContain('trees: von Süddeutschland geerbt');
+  expect(err({ gardenName: undefined })).toContain('gardenName: fehlt');
+  expect(err({ roofCatch: 8 })).toContain('roofCatch: Zahl von 0 bis 1');
+  expect(err({ can: { lawn: false, power: true, wasser: true, tap: true } })).toContain('unbekanntes Feld wasser');
+  expect(err({ water: S.water })).toContain('can.tap ist false');
+  expect(err({ gesten: [{ k: 'phone' }, { k: 'look' }] })).toContain('geste:phone gab es in mittelmeer erst ab 2005');
+  expect(err({ names: { figur: ['A', 'B', 'A'] } })).toContain('doppelt');
+  // im Bau: offene Felder sind nur ein Hinweis
+  const wip = schema.checkRegion('neu', Object.assign({}, S, { wip: true, ownLook: true, n: 'Neu', loc0: 'neu' }), S);
+  expect(wip.err).toEqual([]); expect(wip.offen.length).toBeGreaterThan(15);
+});
+
+test('Schalter der Region: Rasen, Strom und Wasserhahn', async () => {
+  const lies = (reg) => rechner(reg ? { region: reg } : {}).evaluate(() => window.__api.tx((o) => {
+    const kit = { size: 'gross', roof: 'pult', solar: 3 }, vor = [o.regCan('lawn'), o.regCan('power'), o.regCan('tap')], mit = o.sanKit(kit).solar;
+    const alt = o.REG.can; o.REG.can = Object.assign({}, alt, { power: false }); const ohne = o.sanKit(kit).solar; o.REG.can = alt;
+    return { vor, mit, ohne };
+  }));
+  const s = await lies(), l = await lies('lig');
+  expect(s.vor).toEqual([true, true, true]); expect(l.vor).toEqual([false, false, false]); expect(l.mit).toBe(0); // Ligurien: seit F6 ohne Strom
+  expect(s.mit).toBeGreaterThan(0); expect(s.ohne).toBe(0);
+});
+
+test('Regionen-Paket: Saatfenster und Vögel kommen aus Süddeutschland', async () => {
+  const page = rechner();
+  expect(await page.evaluate(() => window.__api.region())).toMatchObject({ k: 'sued', n: 'Süddeutschland', win: true, birds: 25 });
+  // Zugvögel nur im Sommer, Wintergäste nur im Winter
+  const r = await page.evaluate(() => {
+    const seen = (from, to) => { const s = new Set(); for (let d = from; d <= to; d++) window.__api.guests(d).forEach((k) => s.add(k)); return s; };
+    const sum = seen(152, 243), win = seen(1, 59);
+    return { sum: [...sum], win: [...win] };
+  });
+  expect(r.sum).not.toContain('bergfink');
+  expect(r.win).not.toContain('rotschw');
+  expect(r.win).not.toContain('moench');
+  expect(r.sum.length).toBeGreaterThan(5);
 });

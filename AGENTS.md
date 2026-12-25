@@ -12,7 +12,7 @@ Short operational guide for coding agents working in this repository.
   ```bash
   node tests/check-regions.js
   ```
-- **E2E tests:** `cd tests && npm test` (Playwright). While working, run only the affected spec files; run the full suite once before a release (GitHub repeats it on every push). `helpers.open` draws only every 8th frame (`window.__testBild`) because software rendering costs ~120 ms per frame; wait for results (`expect.poll`), not for fixed times. Anything that needs no clicks or pictures belongs in `tests/rechnen.js` (`rechner()`, with `neuLaden(change)` for old save games); use `amZiel` from `helpers.js` when a test waits for the figure to arrive.
+- **E2E tests:** `cd tests && npm test` (Playwright). While working, run only the affected spec files; run the full suite once before a release (GitHub repeats it on every push). `helpers.open` uses a fake graphics card (drawing code runs, nothing is painted); pass `{ grafik: true }` when a test checks pixels and `{ raffer: 4 }` to speed up the game clock for long walks. Wait for results (`expect.poll`, `ruhe(page)`), not for fixed times. Spec files are sorted by topic (table in `tests/README.md`); add new tests to the matching file, never one file per stage. Anything that needs no clicks or pictures belongs in `tests/rechnen.js` (`rechner()`, with `neuLaden(change)` for old save games; `lebend()` when time must pass); use `amZiel` from `helpers.js` when a test waits for the figure to arrive.
 
 ## Region & Asset Database Tool (`tools/`)
 Use this to inspect, compare, and edit regions **losslessly** without manually grepping dozens of JS files:

@@ -78,7 +78,7 @@ Beim Wechsel gilt eine Hysterese von 1,15, damit nichts flackert. Jede Art nennt
 ## 7. Prüfen vor der Übernahme
 
 1. `python3 prototype/build.py`, `node tests/check-regions.js`.
-2. `tests/puppe-katalog.spec.js`: jeder Katalogeintrag und jede Tierpose zeichnet ohne Fehler.
+2. `tests/figur.spec.js`: jeder Katalogeintrag und jede Tierpose zeichnet ohne Fehler.
 3. Ansehen in 60 und 110 px Höhe und im Garten: keine Lücken, nichts verdeckt Werkzeug oder Gesicht.
 4. Erde gegen Rasen und Pflanze gegen Erde müssen in Sonne, Abend und Nacht lesbar bleiben.
 

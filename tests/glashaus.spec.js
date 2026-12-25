@@ -1,7 +1,10 @@
 // Beheiztes Glashaus (29t-treibhaus.js, 85t2-treibhaus.js): Wärme, Licht, Bestäuben, Hydroponik, Stromausfall und Roboterarm.
 // Alles rechnet ohne Browser an der Prüfregion prpolar, der die Felder einer Region mit Glashaus mitgegeben werden.
 const { test, expect } = require('@playwright/test');
+const { open } = require('./helpers');
 const { rechner } = require('./rechnen');
+const { REGIONEN } = require('./pruefregionen');
+
 const HAUS = "startTag: 3, gelaende: { innen: 'haus', hof: { d: 2.6, tuer: 3.4, topf: 1.8 } }, treibhaus: { waerme: { einheiten: 6, start: [3, 1, 1] }, lampen: { stunden: 36, stufe: 2 }, licht: [1, 3, 8, 15, 21, 23, 21, 17, 10, 5, 1, 0], ausfall: true, rinne: true, arm: true, topf: true }, win: Object.fromEntries(Object.keys(REGDEF.jp(S).win).map((k) => [k, [1, 360]]))";
 const spiel = async () => { const p = rechner({ region: 'prpolar', felder: { prpolar: HAUS } }); await p.evaluate(() => { const E = window.__E; E("globalThis.saeTest = (i, L) => { cells[i].plan = fixOverlap(L.map(([k, a]) => mkPhase(k, a, null))); }; globalThis.leerTest = () => { cells.forEach((c, i) => saeTest(i, [])); ACTS = []; }; st.day = 200; 0"); }); return p; };
 
@@ -50,4 +53,57 @@ test('Nachts nie wärmer als am Tag; Ausbauten stehen dort, wo Wärme oder Licht
     o.vor = E("ausbau('stromkreis')"); E("CMD.build({ k: 'up', up: 'stromkreis', on: true, steps: UPS.stromkreis.steps })"); o.baut = E("ausbau('stromkreis')"); const h = E('thStunden()'); E('buildFinish()'); o.mehr = E('thStunden()') - h; o.nach = E("ausbau('stromkreis')");
     o.brot = E("hofFest().some((q) => Math.abs(q[1] - brotOrt().x) < 0.01 && Math.abs(q[2] - brotOrt().z) < 0.01)"); return o; });
   expect(r.nacht).toBe(0); expect(r.vor).toContain('data-ub="stromkreis"'); expect(r.baut).toContain('Wird gerade gebaut'); expect(r.mehr).toBe(24); expect(r.nach).toBe(''); expect(r.brot).toBe(true);
+});
+
+test('Unter Glas: früher pflanzen, trockene Blätter, mehr Ernte; wer nicht lüftet, verliert, der Öffner und eine Pause schaden nicht', async () => {
+  const r = await rechner({}).evaluate(() => window.__api.tx((o) => {
+    const st = window.__st, b = o.BEDS[0], c = b.cells[0], y = st.year - 1; b.cells.forEach((q) => { q.plan = []; }); st.day = 225;
+    const miss = (h) => { b.huelle = b.spec.huelle = h; const p = o.unpackPlan([['T', 130]])[0]; c.plan = [p]; o.neuRechnen(); return { yf: c.yf[0], h: c.ys[0].h, s: c.ys[0].s }; }, w = (h) => { b.huelle = h; return o.winIn('T', b)[0]; };
+    const H = (z) => Object.assign({ k: 'haus', y, d: 1, s: 0 }, z), out = { win: [w(null), ...['kasten', 'tunnel', 'haus'].map((k) => w({ k, y, d: 1, s: 0 }))] };
+    out.ohne = miss(null); out.auto = miss(H({ auto: 1 })); o.ACTS.push({ t: 'hzu', b: b.id, d: 100, y: st.year }); out.zu = miss(H()); out.warm = Math.max(...o.hKlima(b).tx);
+    o.hFuell(100, 225); out.pause = miss(H()); return out; }));
+  expect(r.win.slice(1).every((d) => d <= r.win[0] - 14)).toBe(true); expect(r.auto.h).toBeGreaterThan(r.ohne.h); expect(r.auto.yf).toBeGreaterThan(r.ohne.yf);
+  expect(r.warm).toBeGreaterThan(38); expect(r.zu.s).toBeLessThan(r.auto.s * 0.7); expect(r.pause.s).toBeGreaterThan(r.auto.s * 0.95);
+});
+
+test('Bauen: das Beet rückt bei Platzmangel, nach den Bautagen steht das Haus, bleibt nach dem Laden, und Abbauen räumt alles weg', async () => {
+  const s = rechner({}), r = await s.evaluate(() => window.__api.tx((o) => {
+    const C = (...a) => window.__api.cmd(...a), n = 0, vor = [o.BEDS[n].x, o.BEDS[n].z], p = o.hPasst(o.BEDS[n], 'haus'), an = C('huelleBau', n, 'haus'), nach = [o.BEDS[n].x, o.BEDS[n].z];
+    o.buildFinish(); const b = o.BEDS[n]; window.__api.save(); return { vor, nach, weg: p.weg || 0, an, k: b.huelle && b.huelle.k, auto: !!b.huelle.auto, zweimal: C('huelleBau', n, 'tunnel'), frei: !!o.GARD.build }; }));
+  expect(r.an).toBe(true); expect(Math.hypot(r.nach[0] - r.vor[0], r.nach[1] - r.vor[1])).toBeCloseTo(r.weg, 1); expect(r.k).toBe('haus'); expect(r.auto).toBe(false); expect(r.zweimal).toBe(false); expect(r.frei).toBe(false);
+  const l = await s.neuLaden().evaluate(() => window.__api.tx((o) => { const k = o.BEDS[0].huelle.k; window.__api.cmd('huelle', 0, null); return [k, o.BEDS[0].huelle, o.BEDS[0].spec.huelle === undefined]; }));
+  expect(l).toEqual(['haus', null, true]);
+});
+
+test('Im Bild: Beet antippen, bauen; das Fenster zum Haus lüftet, der Knopf im Beet auch', async ({ page }) => {
+  await open(page); await page.evaluate(() => window.__api.tx((o) => o.hPlaceStart('tunnel'))); await expect(page.locator('#placeGo')).toBeVisible(); await page.locator('#placeGo').click();
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.build && [o.GARD.build.k, o.GARD.build.art]))).toEqual(['huelle', 'tunnel']);
+  await page.evaluate(() => window.__api.tx((o) => { o.buildFinish(); o.hInfo(o.BEDS.find((q) => q.huelle)); }));
+  const regel = () => page.evaluate(() => window.__api.tx((o) => { const b = o.BEDS.find((q) => q.huelle); return b && o.hRegel(b, Math.floor(window.__st.day)); })), vor = await regel();
+  await page.locator('[data-hx="luft"]').click(); expect(await regel()).not.toBe(vor);
+});
+
+test('Schneemann bleibt gespeichert, der Wintergast frisst nichts', async () => {
+  for (const region of REGIONEN) {
+    const g = rechner({ region }), r = await g.evaluate(() => { const E = window.__E, v = E('SIM.boar'); window.__st.sm = { x: 1, z: 1, y: window.__st.year, d: 1 }; E('wxNow').cover = 0.8; const d = [...Array(60).keys()].map((q) => q + 1).find((q) => E('winterGast')(q)); const w = d && E('winterGast')(d); window.__api.save(); return [!E('REG').wild || (!!w && !w.dig.length), v === E('SIM.boar')]; });
+    expect(r, region).toEqual([true, true]); expect(await g.neuLaden(() => {}).evaluate(() => window.__st.sm && window.__st.sm.x), region).toBe(1);
+  }
+});
+
+test('Unter Glas: Schnee und Regen bleiben draußen und auf den Scheiben, kein Schneemann, kein Wintergast, keine Regenjacke', async () => {
+  const r = await rechner({ region: 'prpolar', pruef: true }).evaluate(() => {
+    const E = window.__E, st = window.__st, n = { schnee: 0, regen: 0, drinnen: 0, dach: 0, nass: 0 }; E('glasTick')(0);
+    for (let d = 1; d <= 365; d++) { st.day = d; E('updWeather')(d); E('glasTick')(0); const W = E('wxNow'); if (W.aus.cover > 0.12) n.schnee++; if (W.aus.rain) n.regen++; if (W.rain || W.snow || W.cover || E('winterGast')(d) || E('spassMenue()').some((q) => q[0] === 'schneemann') || E('wearOf')(d).w) n.drinnen++; if (W.aus.cover > 0.12 && E('glasWeiss').some((m) => m.visible) && E('glasWeiss').every((m) => m.visible || E('glasWeit')(m.userData.s) < 0.05)) n.dach++ /* die Seite zum Betrachter bleibt frei (Spieletest 4, 76) */; if (W.aus.rain && E('glasNass').every((m) => m.visible)) n.nass++; }
+    return n;
+  });
+  expect(r.schnee).toBeGreaterThan(20); expect(r).toMatchObject({ drinnen: 0, dach: r.schnee, nass: r.regen });
+});
+
+test('Schnee auf dem Glasdach: Die Seite zum Betrachter bleibt frei, in jeder Richtung', async () => {
+  const r = await rechner({ region: 'is' }).evaluate(() => { const E = window.__E, o = [];
+    E("globalThis.sD = 0; for (let d = 1; d <= 365 && !sD; d++) { st.day = d; updWeather(d); if (wxNow.aus.cover > 0.6) sD = d; }");
+    [45, 135, 225, 315].forEach((az) => { E(`st.az = ${az}; st.lvl = 'garden'; glasTick(0)`); o.push(E("glasWeiss.map((m) => [glasFern(m.userData.s), m.visible ? m.material.opacity : 0])")); });
+    E("st.lvl = 'bed'; glasTick(0)"); return { o, beet: E("glasSaum.concat(glasSparren.filter((q) => !glasFern(q[0])).map((q) => q[2])).some((m) => m.visible)") }; });
+  for (const L of r.o) { expect(L.length).toBe(2); for (const [fern, v] of L) { if (fern) expect(v).toBeGreaterThan(0.5); else expect(v).toBeLessThan(0.05); } }
+  expect(r.beet).toBe(false);
 });

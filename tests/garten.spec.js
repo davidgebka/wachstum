@@ -1,6 +1,6 @@
 // Bedienung im Browser: Garten, Beet, Pflanzplan, Aufgaben, Dialoge, Speichern
 const { test, expect } = require('@playwright/test');
-const { open, menue, ruhe } = require('./helpers');
+const { open, menue, cozy, ruhe, reiter, rueckgaengig } = require('./helpers');
 
 test('Feld neu belegen und rückgängig machen', async ({ page }) => {
   const errors = await open(page);
@@ -162,7 +162,7 @@ test('Alter Spielstand bekommt einmalig den neuen Standardgarten', async ({ page
 
 test.describe('offline', () => {
   test.use({ serviceWorkers: 'allow' });
-  test('nach dem ersten Besuch auch ohne Netz', async ({ page, context }) => {
+  test('Nach dem ersten Besuch auch ohne Netz', async ({ page, context }) => {
     await open(page);
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
     await ruhe(page);
@@ -172,4 +172,125 @@ test.describe('offline', () => {
     await expect(page.locator('h1')).toHaveText('Mein Stückle');
     expect(await page.evaluate(() => typeof THREE)).toBe('object');
   });
+});
+
+test('Beim Laden geht nichts an fremde Server, die Schrift liegt bei, Datenschutz und Quellen stehen im Menü und beim Start', async ({ page }) => {
+  const fremd = []; page.on('request', (r) => { if (/^https?:/.test(r.url()) && !/^https?:\/\/(localhost|127\.0\.0\.1)/.test(r.url())) fremd.push(r.url()); });
+  const errors = await open(page, { keepTour: true });
+  await page.click('#tour [data-recht]'); await expect(page.locator('#dlgT')).toHaveText('Datenschutz & Quellen'); await page.click('#dlg [data-x=close]');
+  await expect(page.locator('#tour [data-m=cozy]')).toBeVisible(); await page.click('#tourSkip');
+  expect(await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter((f) => f.family.includes('Manrope') && f.status === 'loaded').length; })).toBeGreaterThan(0);
+  await menue(page, 'recht');
+  await expect(page.locator('#dlg .recht a[href="https://open-meteo.com/"]')).toBeVisible(); await expect(page.locator('#dlg .recht a[href*="creativecommons.org/licenses/by/4.0"]')).toBeVisible();
+  expect(fremd).toEqual([]); expect(errors).toEqual([]);
+});
+
+test('Samentüten mit Sternen, Pflanzen und Folgekultur', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 130 }); await page.evaluate(() => window.__api.focusBed(1));
+  await ruhe(page);
+  // ein freies Feld wählen
+  await page.locator('.czCell[aria-label^="frei"]').first().click();
+  await page.click('[data-act=czPick]');
+  await expect(page.locator('.pks .pk').first()).toBeVisible();
+  expect(await page.locator('.pks .stars').count()).toBeGreaterThan(3);
+  const before = await page.evaluate(() => window.__api.modelData());
+  // sortiert: die besten Tüten zuerst, die übrigen hinter „Alle … Tüten“
+  if (!(await page.locator('.pk[data-ch=K]').count())) await page.click('[data-act=czAll]');
+  await page.click('.pk[data-ch=K]');
+  await expect(page.locator('.czPlant b')).toHaveText('Kohlrabi');
+  // nach dem Kohlrabi noch etwas anhängen
+  await page.click('[data-act=czPick]');
+  await expect(page.locator('.pk[data-act=czFollow]').first()).toBeVisible();
+  await page.locator('.pk[data-act=czFollow]').first().click();
+  await expect(page.locator('.czPlan span')).toHaveCount(1);
+  expect(await page.evaluate(() => window.__api.modelData())).not.toBe(before);
+  expect(errors).toEqual([]);
+});
+
+test('Ernten: reifes Gemüse in den Korb, die Rechnung bleibt gleich', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 200 });
+  await ruhe(page);
+  const before = await page.evaluate(() => ({ hash: window.__api.simHash(), pick: window.__st.pick.length }));
+  await expect(page.locator('.czGo.pickb').first()).toBeVisible();
+  await page.locator('.czGo.pickb').first().click();
+  await ruhe(page);
+  const after = await page.evaluate(() => ({ hash: window.__api.simHash(), pick: window.__st.pick.length, goals: Object.keys(window.__st.goals) }));
+  expect(after.pick).toBeGreaterThan(before.pick);
+  expect(after.hash).toBe(before.hash);
+  expect(after.goals).toContain('korb');
+  await reiter(page, 'buecher');
+  await expect(page.locator('.czPantry > div').first()).toBeVisible();
+  // dasselbe Beet ist danach nicht mehr reif
+  const again = await page.evaluate(() => window.__api.cmd('harvest', window.__st.pick[window.__st.pick.length - 1].b));
+  expect(again).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test('Abräumen lässt sich rückgängig machen', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 180 });
+  await page.evaluate(() => window.__api.focusBed(0));
+  await ruhe(page);
+  const before = await page.evaluate(() => window.__api.modelData());
+  await page.click('[data-act=czClear]');
+  expect(await page.evaluate(() => window.__api.modelData())).not.toBe(before);
+  await rueckgaengig(page);
+  await ruhe(page);
+  expect(await page.evaluate(() => window.__api.modelData())).toBe(before);
+  expect(errors).toEqual([]);
+});
+
+test('Gießkanne auf ein Beet ziehen wirkt wie Gießen in der Planung', async ({ browser }) => {
+  const res = [];
+  for (const mode of ['cozy', 'plan']) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }); const page = await ctx.newPage();
+    const errors = await open(page);
+    if (mode === 'cozy') {
+      await cozy(page, { day: 180 });
+      await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
+      await page.evaluate(() => window.__api.objOpen('tonne')); await page.click('#objMenu [data-o=water]');
+      const to = await page.evaluate(() => window.__api.bedXY(0)); await page.mouse.click(to.x, to.y);
+      await ruhe(page);
+    } else await page.evaluate(() => { window.__st.day = 180; window.__api.cmd('act', 'water', 'I'); });
+    res.push(await page.evaluate(() => ({ data: window.__api.modelData(), hash: window.__api.simHash() })));
+    expect(errors).toEqual([]);
+    await ctx.close();
+  }
+  expect(JSON.parse(res[0].data).acts.some((a) => a.t === 'water' && a.b === 'I' && a.d === 180)).toBeTruthy();
+  expect(res[0].data).toBe(res[1].data);
+  expect(res[0].hash).toBe(res[1].hash);
+});
+
+test('Am Komposthaufen „auf ein Beet“ wählen, dann Beet antippen', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 150 });
+  await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
+  await page.evaluate(() => window.__api.objOpen('heap')); await page.click('#objMenu [data-o=comp]');
+  await expect(page.locator('#placeBar')).toBeVisible();
+  const to = await page.evaluate(() => window.__api.bedXY(2));
+  await page.mouse.click(to.x, to.y);
+  await ruhe(page);
+  expect(JSON.parse(await page.evaluate(() => window.__api.modelData())).acts.some((a) => a.t === 'comp' && a.b === 'III')).toBeTruthy();
+  await expect(page.locator('#placeBar')).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('Reife Pflanze antippen: Früchte fliegen in den Korb, die Rechnung bleibt gleich', async ({ page }) => {
+  const errors = await open(page);
+  await cozy(page, { day: 200 });
+  await page.evaluate(() => window.__api.focusBed(0)); await ruhe(page);
+  const k = await page.evaluate(() => { const c = window.__st.bed; for (let k = 0; k < 400; k++) { try { if (window.__api.mood(k) === 'ripe') return k; } catch (e) { return -1; } } return -1; });
+  expect(k).toBeGreaterThanOrEqual(0);
+  const before = await page.evaluate(() => ({ hash: window.__api.simHash(), n: window.__st.pick.length }));
+  await page.evaluate((k) => window.__api.focusBed(window.__api.tx((o) => o.cells[k].b.n), k), k); await ruhe(page);
+  const xy = await page.evaluate((k) => window.__api.cellXY(k), k);
+  await page.mouse.click(xy.x, xy.y);
+  await expect(page.locator('.fly').first()).toBeAttached();
+  const after = await page.evaluate(() => ({ hash: window.__api.simHash(), n: window.__st.pick.length, kg: document.querySelector('#czKorbN').textContent }));
+  expect(after.n).toBeGreaterThan(before.n);
+  expect(after.hash).toBe(before.hash);
+  expect(after.kg).not.toBe('0,0 kg');
+  expect(errors).toEqual([]);
 });

@@ -25,7 +25,7 @@ const open = async (page, opt = {}) => {
   if (!opt.keepTour) { await page.waitForFunction(() => window.__st.tour !== 0 || !document.querySelector('#tour').hidden, null, { timeout: 1500 }).catch(() => {}); await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); }
   if (!opt.keepTour) await page.evaluate((cozy) => { const s = document.querySelector('#tourSkip'); if (s && !document.querySelector('#tour').hidden) { s.click(); if (!cozy) window.__api.uiMode('plan'); } }, opt.stufe === 'cozy'); // Überspringen führt zu „Gärtnern“; die Tests beginnen in „Planen“
   // die Gießfrage kommt im Spiel beim ersten trockenen Tag; in den Tests nur, wo sie geprüft wird
-  // ebenso die einmaligen Hinweise für neue Spiele (85z-einmal.js, geprüft in etappe-x.spec.js)
+  // ebenso die einmaligen Hinweise für neue Spiele (85z-einmal.js, geprüft in oberflaeche.spec.js)
   await page.evaluate((lass) => { window.__st.speed = 0; window.__st.wAsk = 1; if (!lass) delete window.__st.gloss.x_neu; }, !!opt.keepTour);
   // Das Blatt ist beim Start zu. Die meisten Tests arbeiten darin, also gleich öffnen; mit { blatt: false } bleibt es zu
   if (!opt.keepTour && opt.blatt !== false && (page.viewportSize() || {}).width > 820) await page.evaluate(() => { if (window.__st.sheetMin === 1) window.__api.tx((o) => o.setSheet(0)); });
@@ -70,6 +70,19 @@ const startTake = async (page, opt) => {
 };
 // Region wählen, bevor die Seite lädt
 const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); localStorage.setItem('wachstum-intro-' + r, '1'); }, k);
+// „Gärtnern“ in einem offenen Garten: cozy setzt Tag und anderes und schließt Fenster, gaertnern hält dazu die Figur an, openCozy öffnet die Seite gleich so
+const cozy = async (page, pre) => {
+  await page.evaluate((pre) => { if (pre) Object.assign(window.__st, pre); window.__api.uiMode('cozy'); }, pre || null);
+  await ruhe(page);
+  if (await page.locator('#dlg[open]').count()) await page.click('#dlg [data-x=close]');
+};
+const gaertnern = async (page, day) => { await page.evaluate((d) => { if (d) window.__st.day = d; window.__st.chrAuto = 0; window.__api.uiMode('cozy'); }, day); await ruhe(page); };
+const openCozy = async (page, opt) => { const e = await open(page, opt); await page.evaluate(() => window.__api.uiMode('cozy')); await ruhe(page); return e; };
+// das allererste Spiel: leerer Speicher, eigener Garten, das Tutorial läuft
+const frisch = (page) => page.addInitScript(() => { if (sessionStorage.getItem('e2neu')) return; sessionStorage.setItem('e2neu', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } });
+const mitAnleitung = async (page, opt) => { const e = await startCozy(page, 'fresh', Object.assign({ before: frisch }, opt)); await page.evaluate(() => { window.__st.wAsk = 1; }); return e; };
 const tapAt = async (page, x, z, y) => { const xy = await page.evaluate(([x, z, y]) => window.__api.xyOf(x, z, y), [x, z, y]); await page.mouse.click(xy.x, xy.y); };
+// auf ein Ding im Garten tippen, bis sein Menü den Text zeigt; ein paar Punkte daneben, falls gerade ein Tier davorsteht
+const tapFor = async (page, x, z, y, txt) => { const m = page.locator('#objMenu'); for (let i = 0; i < 6; i++) { await tapAt(page, x + (i % 3) * 0.12, z - (i % 3) * 0.1, y); await page.waitForTimeout(i < 3 ? 250 : 600); if (await m.isVisible() && (await m.innerText().catch(() => '')).includes(txt)) return; } };
 const panelText = (page) => page.evaluate(() => document.querySelector('#secPlant').innerText);
-module.exports = { open, panelText, reiter, menue, bauen, ansicht, stufe, tempo, rueckgaengig, amZiel, ruhe, startCozy, startTake, inRegion, tapAt };
+module.exports = { open, panelText, reiter, menue, bauen, ansicht, stufe, tempo, rueckgaengig, amZiel, ruhe, startCozy, startTake, inRegion, tapAt, tapFor, cozy, gaertnern, openCozy, frisch, mitAnleitung };

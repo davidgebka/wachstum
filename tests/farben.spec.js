@@ -1,7 +1,7 @@
-// Etappe F3 (docs/archiv/roadmap-bis-v0.45.md): Regionspalette aus dem Farbtopf, Überdruck, abstrakter Modus, Kleidung, Halsbänder, Farben der Oberfläche
+// Farben: Palette je Region, Kontrast, abstrakter Modus, Menü „Darstellung“
 const { test, expect } = require('@playwright/test');
+const { open, ruhe, openCozy, menue } = require('./helpers');
 const { rechner } = require('./rechnen');
-const { open, ruhe } = require('./helpers');
 const { REGIONEN } = require('./pruefregionen');
 
 const LAGE = () => window.__api.tx((o) => {
@@ -9,6 +9,8 @@ const LAGE = () => window.__api.tx((o) => {
   return { name: S.paletteName, pool, liste: o.FARBEN.liste, topf: Object.values(S.topf), rollen: Object.keys(t).filter((r) => !haut.test(r) && !pool.includes(t[r])), rasen: t.RasenSommer,
     himmel: o.horizontFarbe(), kleid: ['top', 'pantsC', 'boots'].map((k) => o.CHR[k]), haut: o.CHR.skin, fremd: Object.values(S.topf).filter((h) => !pool.includes(o.palSnap(h))) };
 });
+const darst = async (page) => { await page.evaluate(() => window.__api.open('darst')); await expect(page.locator('#dlg .dsMenu')).toBeVisible(); };
+const neu = async (page) => { await page.waitForLoadState('load'); await page.waitForFunction(() => window.__api && window.__st); await ruhe(page); };
 
 test('Jede Region zieht etwa 10 Farben aus einem Topf; alle Rollen und Kleider halten sich daran', async () => {
   const L = {};
@@ -67,13 +69,6 @@ test('Überdruck: jede Jahreszeit hat ihre Farbe, tiefe Sonne wärmt', async () 
   expect(r.sommer.slice(4)).toEqual([0, 0, 0]); expect(r.tief[4]).toBeGreaterThan(0.01);
 });
 
-test('Halsband trägt die Farbe des Oberteils; früher selbst geänderte Farben bleiben', async () => {
-  const r = await rechner().evaluate(() => window.__api.tx((o) => { const st = window.__st, out = []; for (const top of [0, 2]) { st.chr = o.sanChr(Object.assign({}, o.CHR0, { top, own: true })); out.push([o.halsband(), o.CHR.top[top]]); } return out; }));
-  r.forEach(([a, b]) => expect(a).toBe(b)); expect(r[0][0]).not.toBe(r[1][0]);
-  const alt = await rechner({ speicher: { 'wachstum-palette-custom': '{"17":"#224466"}' } }).evaluate(() => window.__api.tx((o) => [o.STYLE.paletteName, o.STYLE.palette.rolle('Laub')]));
-  expect(alt).toEqual(['basis20', '#224466']);
-});
-
 test('Menü „Darstellung“ schaltet den abstrakten Modus und zurück; die Seite trägt die Regionsfarben', async ({ page }) => {
   const errors = await open(page), neu = async () => { await page.waitForLoadState('load'); await page.waitForFunction(() => window.__api && window.__st); await ruhe(page); };
   const bild = async (v) => { await page.evaluate(() => { window.__api.uiMode('cozy'); window.__api.open('darst'); }); await Promise.all([page.waitForNavigation(), page.click('#dsBild [data-v="' + v + '"]')]); await neu(); };
@@ -90,4 +85,49 @@ test('Farbtopf: ein gespeicherter Garten übernimmt geänderte Farbwerte, Hautt�
     return { g, holz: o.TOPF.holz, haut: o.CHR.skin, HAUT: o.HAUT };
   }));
   expect(r.g).toEqual({ shed: { col: { wall: r.holz, roof: '#abcdef' } }, deko: [{ c: r.holz }], n: 3 }); expect(r.haut).toEqual(r.HAUT);
+});
+
+test('Menü öffnet über „⋯“ und schließt; Palette wählen hält die Palette, Standard stellt zurück', async ({ page }) => {
+  const errors = await openCozy(page);
+  // Menü öffnet über „⋯“ und schließt
+  await menue(page, 'darst');
+  await expect(page.locator('#dlg .dsMenu')).toBeVisible();
+  await expect(page.locator('#dsPal .dsPalBtn').first()).toBeVisible();
+  expect((await page.locator('#dsPal .dsPalBtn').first().boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('#dsStil')).toHaveCount(0);
+  await expect(page.locator('#dsSchnitt')).toHaveCount(0);
+  await page.click('#dlg [data-x=close]');
+  await expect(page.locator('#dlg')).not.toHaveAttribute('open', '');
+  await darst(page);
+  await Promise.all([page.waitForNavigation(), page.click('#dsPal [data-v=acht]')]);
+  await neu(page);
+  expect(await page.evaluate(() => window.__api.palette())).toBe('acht');
+  await page.reload(); await neu(page);
+  expect(await page.evaluate(() => window.__api.palette())).toBe('acht');
+  await page.evaluate(() => window.__api.uiMode('cozy')); await darst(page);
+  await expect(page.locator('#dsPal [data-v=acht]')).toHaveAttribute('aria-pressed', 'true');
+  await Promise.all([page.waitForNavigation(), page.click('#dsPal [data-v=standard]')]);
+  await neu(page);
+  expect(await page.evaluate(() => window.__api.palette())).toBe('standard');
+  expect(errors).toEqual([]);
+});
+
+test('Figur antippen öffnet das Objektmenü, „Aussehen ändern“ den Editor; „Figur anpassen“ im Menü „⋯“', async ({ page }) => {
+  const errors = await openCozy(page);
+  await page.evaluate(() => { window.__api.figAt(0, 1.8); window.__st.follow = false; });
+  await ruhe(page);
+  const xy = await page.evaluate(() => window.__api.tx((o) => { const [x, y] = o.proj(o.FIG.x, 1.05, o.FIG.z), r = document.querySelector('#stage').getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; }));
+  await page.mouse.click(xy.x, xy.y);
+  await expect(page.locator('#objMenu')).toBeVisible();
+  await expect(page.locator('#objMenu [data-o=chr]')).toHaveText('Aussehen ändern');
+  expect(await page.locator('#objMenu .omB').first().getAttribute('data-o')).toBe('chr');
+  await page.click('#objMenu [data-o=chr]');
+  await expect(page.locator('#dlg .chrEd')).toBeVisible();
+  await page.click('#dlg [data-x=close]');
+  await menue(page, 'chrEdit');
+  await expect(page.locator('#dlg .chrEd')).toBeVisible();
+  // Vom Menü aus geöffnet, muss die Vorschau die Figur zeigen und weiterlaufen (das späte „close“ des Menüs hielt sie an)
+  await expect.poll(() => page.evaluate(() => { const c = document.querySelector('#chrPrev'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 40) n++; return n; })).toBeGreaterThan(8000);
+  await expect(page.locator('#dlg')).toHaveClass(/wide/);
+  expect(errors).toEqual([]);
 });

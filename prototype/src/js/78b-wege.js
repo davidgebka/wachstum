@@ -2,7 +2,7 @@
 // Je Handgriff und Stufe höchstens drei Wege: „ort“ (am Beet, Baum oder Objekt, auch das Schuppenmenü),
 // „liste“ (Aufgabenliste und Karten im Panel) und „werkzeug“ (Gießkanne, Kompost, Pinsel). Der Knopf in der Sprechblase der Figur
 // ist gestrichen, ebenso der Panelknopf „Fensterbank“ in Planen (die Karte bleibt). Alle Wege eines Handgriffs rufen denselben Befehl (CMD) mit demselben Verb.
-// g = Gärtnern (und Zuschauen), p = Planen. Die Liste dient der Prüfung (tests/etappe2b.spec.js) und als Übersicht.
+// g = Gärtnern (und Zuschauen), p = Planen. Die Liste dient der Prüfung (tests/oberflaeche.spec.js) und als Übersicht.
 const WEGE = {
   saeen: { g: [['ort', 'Beetkarte „Säen und pflanzen“'], ['liste', 'Aufgabenkarte oder Wunschkarte „Säen“'], ['werkzeug', 'Samentüte als Pinsel']], p: [['ort', 'Beet: Fläche, Was, Wann'], ['liste', 'Aufgabe in der Liste']] },
   giessen: { g: [['ort', 'Beetkarte „Gießen“'], ['liste', 'Aufgabenkarte „Gießen“'], ['werkzeug', 'Gießkanne']], p: [['ort', 'Maßnahme im Beet'], ['liste', 'Aufgabe in der Liste']] },

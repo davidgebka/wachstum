@@ -1,6 +1,10 @@
 // Planungs- und Cozy-Modus teilen sich dieselbe Simulation: gleiche Befehle, gleiche Daten, gleiche Rechnung
 const { test, expect } = require('@playwright/test');
+const { open, stufe, ruhe, cozy, ansicht } = require('./helpers');
 const { rechner } = require('./rechnen');
+
+const life = (page) => page.evaluate(() => window.__api.life());
+const until = async (page, fn, ms, arg) => { const t0 = Date.now(); for (;;) { const v = await page.evaluate(fn, arg); if (v) return v; if (Date.now() - t0 > ms) return v; await page.waitForTimeout(250); } };
 
 test('Modell und Befehle kennen den Modus nicht', async ({ page }) => {
   for (const f of ['10-datum', '20-kulturen', '25-obst', '30-garten', '40-simulation', '45-baum', '78-befehle']) {
@@ -47,4 +51,85 @@ test('Gleiche Befehle in beiden Modi ergeben dieselben Daten und dieselbe Simula
   expect(res[2].data).toBe(res[0].data);
   expect(res[1].hash).toBe(res[0].hash);
   expect(res[2].hash).toBe(res[0].hash);
+});
+
+test('Drei Stufen: Umschalter, Abbildung auf Modus und Zuschauen, Modelldaten bleiben gleich', async ({ page }) => {
+  const errors = await open(page);
+  await expect(page.locator('#modeSeg button')).toHaveText(['Zuschauen', 'Mithilfe', 'Gärtnern', 'Planen']);
+  expect(await page.evaluate(() => window.__api.stufe())).toBe('plan');
+  const d0 = await page.evaluate(() => [window.__api.modelData(), window.__api.simHash()]);
+  const pressed = () => page.evaluate(() => [...document.querySelectorAll('#modeSeg button')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.m));
+  expect(await pressed()).toEqual(['plan']);
+  await stufe(page, 'cozy');
+  expect(await page.evaluate(() => [window.__st.mode, window.__st.watch, window.__api.stufe()])).toEqual(['cozy', false, 'cozy']);
+  expect(await pressed()).toEqual(['cozy']);
+  // In Zuschauen arbeitet die Figur von selbst und ändert so den Garten. Hier geht es nur um das Umschalten:
+  // hin und zurück ohne ein Bild dazwischen, damit sie nichts anfängt. Der Schalter bleibt auch in Zuschauen stehen.
+  const hinUndZurueck = (ziel) => page.evaluate((z) => { document.querySelector('#modeSeg [data-m=watch]').click(); const r = [window.__st.mode, window.__st.watch, window.__api.stufe(), ...[...document.querySelectorAll('#modeSeg button')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.m)]; document.querySelector('#modeSeg [data-m=' + z + ']').click(); return r; }, ziel);
+  expect(await hinUndZurueck('cozy')).toEqual(['cozy', true, 'watch', 'watch']);
+  expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy'); expect(await pressed()).toEqual(['cozy']);
+  await hinUndZurueck('plan');
+  expect(await page.evaluate(() => [window.__st.mode, window.__st.watch, window.__api.stufe()])).toEqual(['plan', false, 'plan']);
+  // nur Ansicht: Modelldaten und Simulation sind nach allen Wechseln dieselben
+  expect(await page.evaluate(() => [window.__api.modelData(), window.__api.simHash()])).toEqual(d0);
+  expect(errors).toEqual([]);
+});
+
+test('Drei Stufen: alte Spielstände werden abgebildet (Planung, Cozy mit Zuschauen, Cozy)', async () => {
+  const page = rechner(); await page.evaluate(() => window.__api.save());
+  for (const [mode, watch, stufe] of [['plan', true, 'plan'], ['cozy', true, 'watch'], ['cozy', false, 'cozy'], ['plan', false, 'plan']]) {
+    const alt = page.neuLaden((g) => { g.st.mode = mode; g.st.watch = watch; delete g.st.tut; return false; });
+    expect(await alt.evaluate(() => window.__api.stufe()), mode + '/' + watch).toBe(stufe);
+    expect(await alt.evaluate(() => window.__api.tut().tut)).toBeNull(); // alter Stand: alles frei
+  }
+});
+
+test('Drei Stufen: die Stufe gilt im Profil, also auch in einer zweiten Region', async ({ page }) => {
+  const errors = await open(page);
+  await stufe(page, 'watch');
+  expect(await page.evaluate(() => window.__api.stufe())).toBe('watch');
+  await page.evaluate(() => { window.__api.save(); window.__api.switchRegion('lig'); });
+  await page.waitForFunction(() => window.__api && window.__st && window.__api.profilReg() === 'lig');
+  await ruhe(page);
+  expect(await page.evaluate(() => window.__api.pkg().k)).toBe('lig');
+  expect(await page.evaluate(() => window.__api.stufe())).toBe('watch');
+  await expect(page.locator('#modeSeg [data-m=watch]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#coach')).toContainText('1 von 3'); await page.click('#coachX'); // Begrüßung beim ersten Besuch der Region
+  // und umgekehrt: in der zweiten Region gewählt, gilt es auch im Süden
+  await stufe(page, 'plan');
+  await page.evaluate(() => { window.__api.save(); window.__api.switchRegion('sued'); });
+  await page.waitForFunction(() => window.__api && window.__st && window.__api.profilReg() === 'sued');
+  await ruhe(page);
+  expect(await page.evaluate(() => [window.__api.pkg().k, window.__api.stufe()])).toEqual(['sued', 'plan']);
+  expect(errors).toEqual([]);
+});
+
+test('Autonomie: Mithilfe pflegt, sät und erntet aber nicht; Zuschauen sät leere Felder; Stufe bleibt gespeichert', async () => {
+  const p = rechner({}), r = await p.evaluate(() => window.__api.tx((o) => {
+    const st = window.__st; window.__api.stufe("hilf"); const stufe = window.__api.stufe();
+    const ja = ['water', 'slug', 'comp', 'T:rake:x'].every((a) => o.HILFT.test(a)), nein = ['harvest', 'harvestT', 'follow', 'nest', 'feeder', 'pile', 'zaun', 'cut', 'T:cut:x', 'T:graft', ''].some((a) => o.HILFT.test(a));
+    const d = 120; st.day = d; const c = o.cells[0], b = c.b.cells; b.forEach((q) => { q.plan = []; }); o.neuRechnen(); const bau = JSON.stringify([o.GARD.deko, o.GARD.build, o.BEDS.length]);
+    const x = o.watchSaat(d), n = o.cells.filter((q) => q.plan.some((p) => p.a >= d && p.a <= d + 2 && p.k === x)).length; window.__api.save();
+    return { stufe, ja, nein, sat: !!x && n > 0, bau: bau === JSON.stringify([o.GARD.deko, o.GARD.build, o.BEDS.length]) };
+  }));
+  expect(r).toEqual({ stufe: 'hilf', ja: true, nein: false, sat: true, bau: true });
+  expect(await p.neuLaden(() => {}).evaluate(() => window.__api.stufe())).toBe('hilf');
+});
+
+test('Kamera folgt der Figur; Zuschauen: sie arbeitet allein', async ({ page }) => {
+  const errors = await open(page, { raffer: 4 });
+  await cozy(page, { day: 160 });
+  await ansicht(page);
+  await page.click('#czFollow');
+  await expect(page.locator('#czFollow')).toHaveAttribute('aria-pressed', 'true');
+  let l; await expect.poll(async () => { l = await life(page); return Math.hypot(l.cam[0] - l.fig[0], l.cam[1] - l.fig[1]); }, { timeout: 10000 }).toBeLessThan(0.6);
+  const w0 = await page.evaluate(() => Object.keys(window.__st.done).length + window.__st.pick.length);
+  await stufe(page, 'watch');
+  await expect(page.locator('#modeSeg [data-m=watch]')).toHaveAttribute('aria-pressed', 'true');
+  const did = await until(page, (w0) => Object.keys(window.__st.done).length + window.__st.pick.length > w0, 90000, w0);
+  expect(did).toBeTruthy();
+  expect(await page.evaluate(() => window.__st.speed)).toBeGreaterThan(0);
+  await stufe(page, 'cozy');
+  l = await life(page); expect(l.watch).toBe(false);
+  expect(errors).toEqual([]);
 });

@@ -7661,7 +7661,7 @@ const kontrast = (a, b) => { const x = kLum(a), y = kLum(b); return (Math.max(x,
 const lesbar = (h, gruende, ziel) => { const zu = kLum(gruende[0]) > 0.3 ? '#000000' : '#ffffff'; let c = h; for (let i = 0; i <= 20; i++) { c = i ? STYLE.mische(h, zu, i / 20) : h; if (gruende.every((g) => kontrast(c, g) >= ziel)) break; } return c; };
 // ---------- Oberfläche erbt die Palette (Etappe F3, #33, E17) ----------
 // Setzt die CSS-Farben der Seite (Rückfallwerte in shell.html) aus der Regionspalette, hell und dunkel. Jede Schriftfarbe wird so lange verschoben, bis sie
-// auf allen Flächen den Kontrast 4,5 : 1 hat (WCAG AA); geprüft in tests/f3.spec.js über UIVARS.
+// auf allen Flächen den Kontrast 4,5 : 1 hat (WCAG AA); geprüft in tests/farben.spec.js über UIVARS.
 const UIVARS = (() => {
   const a = STYLE.stile[STYLE.akt]; if (!a || !a.palette || STYLE.paletteName === 'standard') return null;
   const reg = STYLE.paletteRegion, T = STYLE.topf, U = FARBEN.ui, mi = STYLE.mische, f = (n, rolle) => (reg ? palSnap(T[n]) : palHex(rolle, T[n]));
@@ -18410,7 +18410,7 @@ CMD.fresh = () => {
 // Je Handgriff und Stufe höchstens drei Wege: „ort“ (am Beet, Baum oder Objekt, auch das Schuppenmenü),
 // „liste“ (Aufgabenliste und Karten im Panel) und „werkzeug“ (Gießkanne, Kompost, Pinsel). Der Knopf in der Sprechblase der Figur
 // ist gestrichen, ebenso der Panelknopf „Fensterbank“ in Planen (die Karte bleibt). Alle Wege eines Handgriffs rufen denselben Befehl (CMD) mit demselben Verb.
-// g = Gärtnern (und Zuschauen), p = Planen. Die Liste dient der Prüfung (tests/etappe2b.spec.js) und als Übersicht.
+// g = Gärtnern (und Zuschauen), p = Planen. Die Liste dient der Prüfung (tests/oberflaeche.spec.js) und als Übersicht.
 const WEGE = {
   saeen: { g: [['ort', 'Beetkarte „Säen und pflanzen“'], ['liste', 'Aufgabenkarte oder Wunschkarte „Säen“'], ['werkzeug', 'Samentüte als Pinsel']], p: [['ort', 'Beet: Fläche, Was, Wann'], ['liste', 'Aufgabe in der Liste']] },
   giessen: { g: [['ort', 'Beetkarte „Gießen“'], ['liste', 'Aufgabenkarte „Gießen“'], ['werkzeug', 'Gießkanne']], p: [['ort', 'Maßnahme im Beet'], ['liste', 'Aufgabe in der Liste']] },
@@ -25467,7 +25467,7 @@ const stufenAuf = () => {
   return true;
 };
 // ---------- Ziele führen weiter (Etappe X, X8): antippen zeigt, wie man ein Ziel erreicht, und springt dorthin ----------
-// Text je Ziel und wohin der Knopf führt. Gilt für alle Regionen, darum ohne Namen aus einem Paket; tests/etappe-x.spec.js meldet ein Ziel ohne Eintrag.
+// Text je Ziel und wohin der Knopf führt. Gilt für alle Regionen, darum ohne Namen aus einem Paket; tests/aufgaben.spec.js meldet ein Ziel ohne Eintrag.
 const ZIELHIN = {
   beet: ['Zum Beet', () => { const b = BEDS.find((x) => freiesFeld(x)) || BEDS[0]; if (b) focusBed(b.n); }],
   heute: ['Zu den Aufgaben', () => { if (st.lvl !== 'garden') goGarden(); tab('heute'); $('#secPlant').scrollTop = 0; }],
@@ -27567,7 +27567,7 @@ window.__api = {
   treeSpots: () => (treePlace ? treeSpots(treePlace.art, treePlace.ul) : []), xyOf: (x, z, y) => { const [sx, sy] = proj(x, y || 0, z), r = stageEl.getBoundingClientRect(); return { x: sx + r.left, y: sy + r.top }; },
   focus: (n, k) => focusBed(n, k), urgent: () => czTasks(Math.floor(st.day)).filter(czUrgent).map((t) => t.line),
   skip: () => (czSkip ? { until: czSkip.until, sp0: czSkip.sp0 } : null), hold: () => holdSp, mood: (k) => moodOf(cells[k], st.day).k, rg: () => rgList(Math.floor(st.day)), moments: (d) => momentsOf(d), rotFree: (x, b) => { const c = rotFree(x, Math.floor(st.day), b == null ? undefined : BEDS[b]); return c ? c.k : null; }, rot: (k, x) => rotOf(cells[k], x, st.year)[1], czNewDay: (d) => czNewDay(d), nbPick: (a, b) => nbPick(a, b), rcp: () => Object.keys(st.rcp),
-  // Bedienung (tests/etappe2b.spec.js): Meldung zeigen, Objektmenü öffnen, Menü-Zustand
+  // Bedienung (tests/oberflaeche.spec.js): Meldung zeigen, Objektmenü öffnen, Menü-Zustand
   toast: (t, undo) => toast(t, undo ? () => {} : undefined), objOpen: (k) => { const x = OBJX.find((o) => o.k === k); objOpen(k, x ? x.mesh() : { heap, tonne: barrel, shed: shedG }[k]); }, objK: () => (objAt ? objAt.k : null), render: () => renderPanel(), heapSet: (v) => { if (SIM.heap) SIM.heap.mat.fill(v); renderPanel(); }, gard: (k) => JSON.parse(JSON.stringify(GARD[k] == null ? null : GARD[k])),
   open: (k) => ACT[k] && ACT[k](), save: () => save(), switchRegion: (k) => switchRegion(k), baumBluete: () => GARD.trees.map((t) => [t.art, TSIM[t.id] ? TSIM[t.id].bloom : null]), profilReg: () => JSON.parse(localStorage.getItem(PKEY) || '{}').reg, sayList: (k) => sayList(k), locsPvm: () => Object.fromEntries(Object.entries(LOCS).map(([k, l]) => [k, l.pvm || null])), pkg: () => ({ k: REGK, wip: !!REG.wip, shed: Object.keys(REG.shed || {}), edge: REG.edge, ground: Object.keys(REG.ground || {}), scene: Object.keys(REG.scene || {}), amb: (REG.amb || []).map((e) => e.k), say: Object.keys(REG.say || {}), kit: kitOf(), lawn: lawnMats[0].color.getHexString(), sum: REG.ground.lawn.sum, soil: REG.ground.soil, path: pathMat.color.getHexString(), bg: stageEl.style.getPropertyValue('--scene') }), edge: () => ({ sides: Object.keys(EDGE3).filter((s) => EDGE3[s]), meshes: Object.values(EDGE3).reduce((n, G) => n + (G ? G.children.length : 0), 0), tris: Object.values(EDGE3).reduce((n, G) => n + (G ? G.children.reduce((m, o) => m + o.geometry.attributes.position.count / 3, 0) : 0), 0), vis: Object.values(EDGE3).some((G) => G && G.visible) }), ambPlay: (k) => { klInit(); if (!AC || !NOISE) return false; AMBK[k](); return true; }, reset: () => { if (store) { store.removeItem(SKEY); store.removeItem(PKEY); } }
 };

@@ -4,7 +4,7 @@
 python3 ../prototype/build.py   # zuerst bauen, die Tests lesen index.html
 npm install
 npm test                        # alles
-npx playwright test f7.spec.js --trace off   # nur eine Datei
+npx playwright test bauen.spec.js --trace off   # nur eine Datei
 node check-regions.js           # Regionspakete
 ```
 
@@ -13,21 +13,27 @@ node check-regions.js           # Regionspakete
 ## Zwei Arten
 
 - **Rechnen ohne Browser:** `rechner()` aus `rechnen.js` startet das ganze Spiel in Node, jeder Test mit eigener Kopie (rund 0,5 s). Für alles ohne Klicks und Bilder. `neuLaden(änderung)` lädt einen alten Spielstand. `rechnen.spec.js` prüft, dass beide Wege dasselbe rechnen.
-- **Im Browser:** `open()` aus `helpers.js` (rund 4,5 s). Gezeichnet wird nur jedes achte Bild (`window.__testBild`), darum auf Ergebnisse warten (`expect.poll`), nicht auf feste Zeiten. `amZiel` wartet, bis die Figur angekommen ist.
+- **Rechnen mit laufender Uhr:** `lebend()` aus `rechnen.js`, wenn die Figur laufen oder die Zeit vergehen muss, aber nichts angeklickt wird.
+- **Im Browser:** `open()` aus `helpers.js` (rund 1 s). Die Grafikkarte ist eine Attrappe (`ohne-grafik.js`): Der Zeichencode läuft ganz mit, nur gemalt wird nichts. Wer Bildpunkte prüft, öffnet mit `{ grafik: true }`; `GRAFIK=1 npm test` malt überall. `neue-regionen` zeichnet jede Region einmal echt.
+
+**Warten:** auf Ergebnisse (`expect.poll`), nie auf feste Zeiten. `ruhe(page)` wartet, bis Kamera und Oberfläche stehen, `amZiel`, bis die Figur angekommen ist. Lange Wege und Meldungen: `{ raffer: 4 }` lässt die Spieluhr viermal so schnell laufen. Speichern geht sofort mit `window.__api.save()`.
+
+**Öffnen:** `startCozy`, `startTake`, `openCozy`, `gaertnern`, `cozy`, `mitAnleitung`, `inRegion` stehen in `helpers.js`; keine eigenen Fassungen in den Testdateien.
 
 Vor einem neuen Test: Prüft schon einer dasselbe Gebiet? Dann dort ergänzen.
 
 ## Welche Datei prüft was
 
+Neue Tests kommen in die Datei ihres Themas, nie in eine Datei je Etappe oder Spieletest.
+
 | Gebiet | Dateien |
 |---|---|
-| Rechnung | `modell` (Erträge), `regionen` (Klima, Kalender, Vergleichsstand), `obst`, `tiere`, `nutztiere`, `f6` (Unkraut, Kompost, Wasser, Strom, Ranken, Trocknen, Land), `vorhaben`, `modi` und `rechnen` (gleiche Rechnung überall) |
-| `neue-regionen` | Hält das Spiel eine unbekannte Region aus? Vier Prüfregionen aus `pruefregionen.js`, Liste der bekannten Lücken (Etappe Y) |
-| Regionen und Startgärten | `f1` (Schema, Schalter), `f2` (Maßstab), `f3` (Palette, Kontrast), `f5` (Terrassen, Bach, Veranda, alter Garten) |
-| Figur und Tiere im Bild | `puppe-katalog`, `f4` (Gesten, Kataloge, Lichterkette), `f0b`, `runde10`, `runde10b` (Kleidung, Vogelbuch, winterfest), `runde13` (Werkzeuge, Leiter), `etappe1` |
-| Garten und Bauten | `runde11` (zweite Tonne), `runde12` (Säen, Katzen, Hund, Netze), `runde14` (Teich, Hecke, Baukasten, Strom), `runde16` |
-| Bedienung | `garten` (Beet, Planen, Speichern), `cozy`, `spass`, `runde9`, `etappe2` (Stufen, Tutorial), `etappe-x` (erste Stunde: Anfang und Schluss, einmalige Hinweise, Ziele, Rundgang), `etappe2b` (Wege, Wörter, Dialoge), `darstellung`, `treffer` (Antippen), `f7` (Gartenbuch, Meldungen), `f0`, `etappe4` (Weltkarte, Deko), `runde15` (Info) |
-| Handy | `mobil`, `handy` |
+| Rechnung | `modell` (Erträge), `rechnen` und `modi` (überall gleich gerechnet), `probespiel` (jede Region ganz durchgespielt) |
+| Regionen | `regionen` (Klima, Schema, Vergleichsstand), `neue-regionen` (hält das Spiel eine unbekannte Region aus?), `gelaende` (Maßstab, Startgärten, Terrassen, Bach, Land), `farben` |
+| Garten | `garten` (Beet, Planen, Ernten, Speichern), `pflanzen`, `obst`, `wasser` (auch Strom), `bauen`, `glashaus`, `schutt` |
+| Figur und Tiere | `figur`, `tiere`, `nutztiere`, `roboter`, `nachbarn` |
+| Spielverlauf | `anfang` (Startfragen, Tutorial), `aufgaben` (Karten, Rundgang, Vorspulen, Ziele), `stufen`, `vorhaben`, `zweck` |
+| Bedienung | `oberflaeche` (Fenster, Hinweise, Kamera, Wörter), `treffer` (Antippen), `suche`, `gartenbuch`, `weltkarte`, `klang`, `handy`, `mobil` |
 
 ## Feste Daten
 
