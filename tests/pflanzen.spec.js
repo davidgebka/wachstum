@@ -173,7 +173,7 @@ test('Frost: robuste Saat friert nicht, die Tüte sagt es vorher', async ({ page
   const errors = await startCozy(page, 'fresh');
   const to = await page.evaluate(() => window.__api.bedXY(0)); await page.mouse.click(to.x, to.y);
   await ruhe(page);
-  await page.click('[data-act=czPick]');
+  await page.click('[data-act=czPick]:visible');
   // am 21. März ist Frost angesagt: die Tüten sagen, was ihn verträgt
   await expect(page.locator('.pk .pkG', { hasText: 'verträgt Frost' }).first()).toBeVisible();
   await page.click('.pk[data-ch=Z]');
@@ -192,7 +192,7 @@ test('Fruchtfolge: die Tüte schlägt ein Beet vor, in dem die Familie zuletzt n
   await page.evaluate((k) => { window.__st.day = 135; window.__api.tx((o) => { o.cells[k].plan = []; }); window.__api.sim(); }, k);
   await page.evaluate((k) => window.__api.focus(0, k), k);
   await ruhe(page);
-  await page.click('[data-act=czPick]');
+  await page.click('[data-act=czPick]:visible');
   await page.click('[data-act=czAll]').catch(() => {});
   const alt = page.locator('.czAlt');
   await expect(alt).toBeVisible();
@@ -244,7 +244,7 @@ test('Ganze Reihe sät auch dort, wo nur etwas geplant war, und meldet, was pass
   expect(f).toBeTruthy();
   await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
   await ruhe(page);
-  await page.click('[data-act=czPick]');
+  await page.click('[data-act=czPick]:visible');
   const ch = await page.locator('.pk[data-ch]').first().getAttribute('data-ch');
   const tuete = await page.locator('.pk[data-ch]').first().innerText();
   await page.locator('.pk[data-ch]').first().click();
@@ -282,7 +282,7 @@ test('Samentüten unten im Garten, Pflanzarten in der Leiste, deutlicher Weg zur
   await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
   await ruhe(page);
   await expect(page.locator('#backG')).toBeVisible();
-  await page.click('[data-act=czPick]');
+  await page.click('[data-act=czPick]:visible');
   // die Tüten liegen in der Leiste über dem Garten, nicht im Panel
   await expect(page.locator('#seedSheet')).toBeVisible();
   expect(await page.locator('#seedSheet .pk').count()).toBeGreaterThan(2);
@@ -292,7 +292,7 @@ test('Samentüten unten im Garten, Pflanzarten in der Leiste, deutlicher Weg zur
   // Esc klappt die Tüten zu
   await page.keyboard.press('Escape');
   await expect(page.locator('#seedSheet')).toBeHidden();
-  await page.click('[data-act=czPick]');
+  await page.click('[data-act=czPick]:visible');
   await page.locator('#seedSheet .pk').first().click();
   await expect(page.locator('#seedSheet')).toBeHidden();
   for (const s of ['#brushRow', '#brushAll', '#brushOff']) await expect(page.locator(s)).toBeVisible();
@@ -370,7 +370,7 @@ test('Neue Kulturen: Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill wa
   const f = await page.evaluate(() => window.__api.tx((o) => { const c = o.BEDS[2].cells[0]; c.plan = []; c.ch = '.'; o.resim(); return { b: 2, k: c.k }; }));
   await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
   await ruhe(page);
-  await page.click('[data-act=czPick]');
+  await page.click('[data-act=czPick]:visible');
   await page.click('#seedSheet [data-act=czAll]');
   await expect(page.locator('#seedSheet .pk[data-ch=U]')).toBeVisible();
   await expect(page.locator('#seedSheet .pk[data-ch=D]')).toBeVisible();

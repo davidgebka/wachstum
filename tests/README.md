@@ -16,7 +16,7 @@ node check-regions.js           # Regionspakete
 - **Rechnen mit laufender Uhr:** `lebend()` aus `rechnen.js`, wenn die Figur laufen oder die Zeit vergehen muss, aber nichts angeklickt wird.
 - **Im Browser:** `open()` aus `helpers.js` (rund 1 s). Die Grafikkarte ist eine Attrappe (`ohne-grafik.js`): Der Zeichencode läuft ganz mit, nur gemalt wird nichts. Wer Bildpunkte prüft, öffnet mit `{ grafik: true }`; `GRAFIK=1 npm test` malt überall. `neue-regionen` zeichnet jede Region einmal echt.
 
-**Warten:** auf Ergebnisse (`expect.poll`), nie auf feste Zeiten. `ruhe(page)` wartet, bis Kamera und Oberfläche stehen, `amZiel`, bis die Figur angekommen ist. Lange Wege und Meldungen: `{ raffer: 4 }` lässt die Spieluhr viermal so schnell laufen. Speichern geht sofort mit `window.__api.save()`.
+**Warten:** auf Ergebnisse (`expect.poll`), nie auf feste Zeiten. `ruhe(page)` wartet, bis Kamera und Oberfläche stehen, `amZiel`, bis die Figur angekommen ist. Lange Wege und Meldungen: `{ raffer: 4 }` lässt die Spieluhr viermal so schnell laufen. Speichern geht sofort mit `window.__api.save()`. Knöpfe eines Beets stehen doppelt in der Seite (Kurzleiste und zugeklapptes Blatt), darum `[data-act=czPick]:visible`.
 
 **Öffnen:** `startCozy`, `startTake`, `openCozy`, `gaertnern`, `cozy`, `mitAnleitung`, `inRegion` stehen in `helpers.js`; keine eigenen Fassungen in den Testdateien.
 

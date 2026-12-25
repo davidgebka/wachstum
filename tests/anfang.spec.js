@@ -49,7 +49,7 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy');
   // 1 säen, wie ein Mensch
   await page.locator('.czCell[aria-label^="frei"]').first().click();
-  await page.click('[data-act=czPick]');
+  await page.click('[data-act=czPick]:visible');
   await page.locator('.pk').first().click();
   await page.waitForFunction(() => window.__api.tut().tut && window.__api.tut().tut.i === 1);
   s = await tut(page); expect(s.frei).toEqual(['saeen', 'wetter']); await expect(page.locator('#coach')).toContainText('Wetter lesen');
@@ -223,7 +223,7 @@ test('Garten übernehmen: bepflanzt im Mai, Tutorial mit angepasstem ersten Schr
   await page.locator('.czBed').first().click();
   await page.locator('.czCell').first().click();
   await page.click('[data-act=czClear]');
-  await page.click('[data-act=czPick]');
+  await page.click('[data-act=czPick]:visible');
   // zuerst stehen die Tüten, die heute gesät werden können, und auf eine davon zeigt das Tutorial
   await expect(page.locator('.pk').first()).not.toHaveAttribute('data-ab', '1');
   await expect(page.locator('.pk.kennZeig')).toHaveCount(1); await expect(page.locator('.pk.kennZeig')).not.toHaveAttribute('data-ab', '1');
@@ -232,7 +232,7 @@ test('Garten übernehmen: bepflanzt im Mai, Tutorial mit angepasstem ersten Schr
   await page.locator('.pk[data-ab]').first().click();
   await expect(page.locator('#toast')).toContainText('ist vorgemerkt');
   await page.waitForTimeout(1200); expect(await page.evaluate(() => window.__st.tut.i)).toBe(0);
-  await page.click('[data-act=czPick]'); await page.locator('.pk.kennZeig').click();
+  await page.click('[data-act=czPick]:visible'); await page.locator('.pk.kennZeig').click();
   await page.waitForFunction(() => window.__st.tut && window.__st.tut.i === 1);
   await expect(page.locator('#coach')).toContainText('Wetter lesen');
   // Überspringen: alles frei, in den ersten zwei Wochen drei Aufgaben
@@ -255,7 +255,7 @@ test('Selbst anlegen: leere Beete Ende März, Säen bringt das Tutorial weiter',
   await reiter(page, 'garten');
   await page.locator('.czBed').first().click();
   await page.locator('.czCell[aria-label^="frei"]').first().click();
-  await page.click('[data-act=czPick]');
+  await page.click('[data-act=czPick]:visible');
   await page.locator('.pk').first().click();
   await page.waitForFunction(() => window.__st.tut && window.__st.tut.i === 1);
   await expect(page.locator('#coach')).toContainText('Wetter lesen');

@@ -191,7 +191,7 @@ test('Samentüten mit Sternen, Pflanzen und Folgekultur', async ({ page }) => {
   await ruhe(page);
   // ein freies Feld wählen
   await page.locator('.czCell[aria-label^="frei"]').first().click();
-  await page.click('[data-act=czPick]');
+  await page.click('[data-act=czPick]:visible');
   await expect(page.locator('.pks .pk').first()).toBeVisible();
   expect(await page.locator('.pks .stars').count()).toBeGreaterThan(3);
   const before = await page.evaluate(() => window.__api.modelData());
@@ -200,7 +200,7 @@ test('Samentüten mit Sternen, Pflanzen und Folgekultur', async ({ page }) => {
   await page.click('.pk[data-ch=K]');
   await expect(page.locator('.czPlant b')).toHaveText('Kohlrabi');
   // nach dem Kohlrabi noch etwas anhängen
-  await page.click('[data-act=czPick]');
+  await page.click('[data-act=czPick]:visible');
   await expect(page.locator('.pk[data-act=czFollow]').first()).toBeVisible();
   await page.locator('.pk[data-act=czFollow]').first().click();
   await expect(page.locator('.czPlan span')).toHaveCount(1);
