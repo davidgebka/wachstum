@@ -10,7 +10,7 @@ REGDEF.jp = (S) => ({
   tanks: ['fass', 'amamizu'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['miete', 'bokashi', 'latten'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
-  // Bäume ohne Obst (45b-wald.js)
+  // Bäume ohne Obst (28m-wald.js)
   wald: {
     ahorn: { n: 'Fächerahorn (モミジ)' },
     kiefer: { n: 'Rotkiefer (アカマツ)', t: 'Die Kiefer der Berge und alten Gärten im Norden Japans, mit rötlichem Stamm. Immergrün, die Nadeln rotten langsam.' },

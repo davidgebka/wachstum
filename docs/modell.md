@@ -74,7 +74,7 @@ Eine Hülle gehört zu einem Beet und ändert nur dort das Klima. Ohne Hülle re
 - **Vögel** holen Johannisbeeren wie Erdbeeren, Himbeeren kaum (geschätzt). Topinambur erntet das Spiel nur bis Jahresende, in Wirklichkeit geht es bis März.
 - **Ligurien** hat nur Topinambur und Himbeere: Rhabarber und Johannisbeere brauchen kalte Winter.
 
-### Bäume ohne Obst (`45b-wald.js`)
+### Bäume ohne Obst (`28m-wald.js`)
 Linde, Birke, Eiche, Walnuss und Kiefer in Süddeutschland, Fächerahorn, Rotkiefer und Birke in Japan, Pinie, Zypresse und Steineiche in Ligurien (Paketfeld `wald`). Höchstens drei je Garten, jeder startet mit 2,2 m.
 
 - **Wuchs:** je Art 0,22 bis 0,6 m im Jahr, im ersten Jahr nur 12 cm (Anwachsen). Bei 10 m ist Schluss: Höher würde der Baum den Garten sprengen. Die Werte sind geschätzt; Baumschulen nennen je nach Standort 0,15 bis über 1 m.

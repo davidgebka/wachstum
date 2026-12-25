@@ -9,7 +9,7 @@ REGDEF.lig = (S) => ({
   tanks: ['zisterne', 'ring', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['draht', 'latten'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
-  wald: { pinie: {}, zypresse: {}, steineiche: {} }, // Bäume ohne Obst (45b-wald.js)
+  wald: { pinie: {}, zypresse: {}, steineiche: {} }, // Bäume ohne Obst (28m-wald.js)
   huelle: {
     kasten: { n: 'Frühbeet (cassone)', farbe: 'holz' },
     tunnel: { farbe: 'schiefer' },

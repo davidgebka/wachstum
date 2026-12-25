@@ -129,7 +129,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 ### Pflanzen
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
-| `wald` | ja, eigener Wert | Bäume ohne Obst zur Wahl, Schlüssel aus `WALD` (`45b-wald.js`), dazu freiwillig eigener Name und Satz |
+| `wald` | ja, eigener Wert | Bäume ohne Obst zur Wahl, Schlüssel aus `WALD` (`28m-wald.js`), dazu freiwillig eigener Name und Satz |
 
 ### Bauten
 | Feld | Pflicht | Bedeutung |
@@ -192,7 +192,8 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | `shedStyle` | ja, eigener Wert | Bauart der Hütte (Katalog `SHEDSTIL`), je Region eine eigene; `engawa` ist die Veranda am Haus und ersetzt den Schuppen, `kiste` heißt: keine Hütte, nur eine Werkzeugkiste |
 | `wiese` | freiwillig | `kraeuter` = Trockenwiese mit Wildkräutern statt Rasen (`93-wiese.js`), wird einmal im Jahr mit der Sense gemäht |
 | `house` | freiwillig | Wohnhaus am Gartenrand: Bauart (Katalog `HAUSBILD`), Seite, Länge und Tiefe in Bastelgröße (× 1,75 m), Farben. Fehlt das Feld, steht dort keins |
-| `gelaende` | freiwillig | Bausteine des Geländes, frei kombinierbar: `terrasse` (obere Ebene im Norden mit Treppe), `mauer` je Seite (Katalog `MAUERART`), `veranda` am Haus im Westen (ersetzt den Schuppen), `bach` mit Brücke, `strasse` vor dem Südrand (Breite von Bürgersteig und Fahrbahn, Hydrant und Tor in Metern ab dem Westrand; dort gehen Passanten), `innen` (Garten unter Glas, Klima aus `HUELLE`), `rahmen` (Farbe des Glasrahmens), `gruen` (Ranken an den Glaswänden, nur Bild), `hof` (Streifen im Freien am Südrand: `d` Tiefe in m, `tuer` und `topf` Abstand von Tür und heißem Topf zum Westrand, `boden` Farbe). Fehlt das Feld, ist der Garten eben. Aufbau und Folgen: `29-gelaende.js` |
+| `waldMax` | freiwillig | Höchstzahl der Bäume ohne Obst, sonst 3 |
+| `gelaende` | freiwillig | Bausteine des Geländes, frei kombinierbar: `terrasse` (obere Ebene im Norden mit Treppe), `mauer` je Seite (Katalog `MAUERART`), `kanal` (Ufer im Norden, davor Beetstreifen mit Kanälen und Stegen, Maße in m, Farben beim Namen; `29k-kanal.js`), `veranda` am Haus im Westen (ersetzt den Schuppen), `bach` mit Brücke, `strasse` vor dem Südrand (Breite von Bürgersteig und Fahrbahn, Hydrant und Tor in Metern ab dem Westrand; dort gehen Passanten), `innen` (Garten unter Glas, Klima aus `HUELLE`), `rahmen` (Farbe des Glasrahmens), `gruen` (Ranken an den Glaswänden, nur Bild), `hof` (Streifen im Freien am Südrand: `d` Tiefe in m, `tuer` und `topf` Abstand von Tür und heißem Topf zum Westrand, `boden` Farbe). Fehlt das Feld, ist der Garten eben. Aufbau und Folgen: `29-gelaende.js` |
 | `pergola` | freiwillig | Pergola; `zN` = Abstand der Mitte vom Nordrand in m |
 | `anker` | ja, darf erben | Woran Lichterketten hängen dürfen, `max` = größte Länge in m |
 | `edge` | ja, darf erben | Einfassung je Seite (Katalog `EINFASSUNG`); `{}` = überall offen |

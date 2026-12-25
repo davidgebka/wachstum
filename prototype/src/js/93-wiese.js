@@ -16,7 +16,7 @@ const growSince = (a, b) => { // Wachstum zwischen zwei fortlaufenden Tagen
   return ya === yb ? at(db) - at(da) : GROW[366] - at(da) + (yb - ya - 1) * GROW[366] + at(db);
 };
 const grassH = (i, now) => 1 - Math.exp(-growSince(MEAD.cut[i], now) / 22); // 0 frisch gemäht, gegen 1 hohe Wiese
-const inLawn = (x, z, m) => { const hw = LAWN.w / 2 - m, hd = LAWN.d / 2 - m, r = Math.max(0, LAWN.r - m), dx = Math.abs(x - LAWN.x), dz = Math.abs(z - LAWN.z); if (dx > hw || dz > hd) return false; if (dx > hw - r && dz > hd - r) return Math.hypot(dx - (hw - r), dz - (hd - r)) <= r; return true; };
+const inLawn = (x, z, m) => { const hw = LAWN.w / 2 - m, hd = LAWN.d / 2 - m, r = Math.max(0, LAWN.r - m), dx = Math.abs(x - LAWN.x), dz = Math.abs(z - LAWN.z); if (dx > hw || dz > hd || imWasser(x, z, Math.max(0, m))) return false; if (dx > hw - r && dz > hd - r) return Math.hypot(dx - (hw - r), dz - (hd - r)) <= r; return true; };
 const onPath = (x, z) => PATHR.some((p) => { const a = -p.a * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = x - p.x, dz = z - p.z, u = dx * c + dz * s, v = -dx * s + dz * c; return Math.abs(u) < p.w / 2 + 0.05 && Math.abs(v) < p.d / 2 + 0.05; });
 // Grashalm-Büschel: drei schmale Halme über Kreuz
 const tuftGeo = (() => { // fünf schmale Halme, nach außen geneigt; Normalen nach oben, damit sie wie der Rasen beleuchtet werden; Spitzen heller

@@ -10,7 +10,7 @@ const SHEDSIZE = {
   mittel: { n: 'mittel', w: 3.0, d: 2.4, h: 2.07, real: '3 × 2,4 m', area: 9 },
   gross: { n: 'groß', w: 3.9, d: 3.0, h: 2.25, real: '3,9 × 3 m', area: 14 }
 };
-const SHEDWALL = { holz: 'Holz', blech: 'Blech', stein: 'Mauerwerk' };
+const SHEDWALL = { holz: 'Holz', blech: 'Blech', stein: 'Mauerwerk', rohr: 'Schilfrohr und Lehm' };
 const SHEDROOF = { flach: 'Flachdach', pult: 'Pultdach', sattel: 'Satteldach' };
 const SHEDCOVER = {
   well: { n: 'Wellblech', c: SHDC.dachWell, run: 0.95 },
@@ -20,6 +20,7 @@ const SHEDCOVER = {
   faser: { n: 'Faserzementplatten', c: SHDC.dachFaser, run: 0.9 },
   ziegel: { n: 'Mönch- und Nonnenziegel', c: SHDC.dachZiegel, run: 0.9 },
   ardesia: { n: 'Schiefer (Ardesia)', c: '#5c6266', run: 0.92 },
+  stroh: { n: 'Stroh', c: STYLE.topf.stroh, run: 0.4 },
   kawara: { n: 'Kawara-Ziegel', c: SHDC.dachKawara, run: 0.9 }
 };
 // Erlaubte Teile und Farben stehen im Paket der Region (REG.shed, R7); die Kataloge oben kennen alle Teile
@@ -39,7 +40,7 @@ const sanKit = (k) => {
 };
 // Bauarten (Etappe F4): jede Region hat ihre eigene (REG.shedStyle), die anderen gibt es ab dem zweiten Gartenjahr. kit.stil steht nur im Garten, wenn er abweicht.
 // haus: gehört fest zum Haus der Region (Japan, Etappe F5) und lässt sich weder tauschen noch in andere Regionen mitnehmen.
-const SHEDSTIL = kat('SHEDSTIL', { gartenhaus: { n: 'Gartenhaus' }, rustico: { n: 'Rustico' }, naya: { n: 'Naya (Bauernschuppen)' }, engawa: { n: 'Veranda (Engawa)', haus: true }, kiste: { n: 'Werkzeugkiste', haus: true } });
+const SHEDSTIL = kat('SHEDSTIL', { gartenhaus: { n: 'Gartenhaus' }, rustico: { n: 'Rustico' }, naya: { n: 'Naya (Bauernschuppen)' }, engawa: { n: 'Veranda (Engawa)', haus: true }, xacalli: { n: 'Strohhütte (xacalli)', haus: true }, kiste: { n: 'Werkzeugkiste', haus: true } });
 // Region ohne Hütte (Etappe Y5): eine Kiste für das Werkzeug, ohne Dach, also ohne Regenwasser, Module und Werkbank
 const KISTE = { n: 'Kiste', w: 1.1, d: 0.55, h: 0.55, real: '1,1 × 0,55 m', area: 0 };
 // Veranda: Länge, Tiefe, Höhe der Dachkante; area: Veranda- und Hausdach, die am selben Fallrohr hängen (Amamizu)

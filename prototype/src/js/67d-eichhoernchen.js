@@ -1,4 +1,4 @@
-// ---------- Eichhörnchen: Gast an großen Bäumen mit Eicheln, Nüssen oder Zapfen (45b-wald.js) ----------
+// ---------- Eichhörnchen: Gast an großen Bäumen mit Eicheln, Nüssen oder Zapfen (28m-wald.js) ----------
 // Nur Bild, keine Wirkung im Modell. Es hält keinen Winterschlaf und versteckt im Herbst Vorräte im Boden.
 const EHOERN = { m: mkFlat(0.3, 0.225), x: 0, z: 0, st: 'sit', path: [], walk: 0, t0: 0, next: 0, da: -1, baum: null };
 const drawEich = (g, pose, f) => {

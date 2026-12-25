@@ -124,7 +124,7 @@ const sanGard = () => {
   if (GEL.bach && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
   if (g.zaun && typeof g.zaun === 'object') g.zaun = { y: Math.round(fin(g.zaun.y, 2000, 2200, 2026)), d: Math.round(fin(g.zaun.d, 1, 366, 1)) }; else delete g.zaun; // Zaun gegen wilde Gäste (67b-wildschwein.js)
   if (g.wildAb && typeof g.wildAb === 'object') g.wildAb = { y: Math.round(fin(g.wildAb.y, 2000, 2200, 2026)), d: Math.round(fin(g.wildAb.d, 1, 366, 1)) }; else delete g.wildAb; // seit wann Kaninchen oder Makaken kommen (41-schaeden.js)
-  if (g.wald) { g.wald = sanWald(g.wald); if (!g.wald.length) delete g.wald; } // Bäume ohne Obst (45b-wald.js)
+  if (g.wald) { g.wald = sanWald(g.wald); if (!g.wald.length) delete g.wald; } // Bäume ohne Obst (28m-wald.js)
   if (g.jauche) { g.jauche = sanJauche(g.jauche); if (!g.jauche) delete g.jauche; } // 28j-form.js
   if (g.power) g.power = sanPower(g.power); umbauStrom(g, kit0);
   g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -16, 16, 0), z: fin(g.bath.z, -16, 16, 0) } : null;

@@ -1,4 +1,4 @@
-// ---------- Bäume ohne Obst im Bild (45b-wald.js) ----------
+// ---------- Bäume ohne Obst im Bild (28m-wald.js) ----------
 // Gleicher Aufbau wie ein Obstbaum (TREES3 in 60-szene.js): Stamm, Äste und Laubkörper. Ausblenden, Antippen und Papierkarten laufen dadurch mit.
 // Körper der Krone: [x, z, unten, oben, Halbmesser, Form], Ort und Breite in Kronenradien, Höhe als Anteil der Krone
 const WALDKRONE = {
@@ -12,6 +12,7 @@ const WALDKRONE = {
   zypresse: [[0, 0, 0, 0.4, 0.9, 'busch'], [0, 0, 0.24, 0.66, 1, 'busch'], [0, 0, 0.5, 0.86, 0.82, 'busch'], [0, 0, 0.72, 1, 0.52, 'kegel']],
   goetterbaum: [[0, 0, 0.42, 1, 0.8, 'schirm'], [-0.48, 0.2, 0.1, 0.62, 0.58, 'schirm'], [0.5, -0.16, 0.2, 0.72, 0.56, 'schirm']],
   gleditschie: [[0, 0, 0.35, 1, 0.85, 'schirm'], [-0.5, -0.1, 0.05, 0.5, 0.6, 'haenge'], [0.5, 0.2, 0.1, 0.55, 0.6, 'haenge']],
+  ahuejote: [[0, 0, 0, 0.42, 0.95, 'busch'], [0, 0, 0.26, 0.7, 1, 'busch'], [0, 0, 0.54, 0.9, 0.86, 'oval'], [0, 0, 0.76, 1, 0.5, 'kegel']],
   steineiche: [[0, 0, 0, 1, 1, 'kugel']]
 };
 const waldKoerper = (T, t, H) => {

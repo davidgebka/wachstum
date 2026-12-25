@@ -19,7 +19,7 @@ REGIONS.sued = {
   tanks: ['tonne', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['latten', 'thermo', 'wurm'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
-  wald: { linde: {}, birke: {}, eiche: {}, walnuss: {}, kiefer: {} }, // Bäume ohne Obst (45b-wald.js)
+  wald: { linde: {}, birke: {}, eiche: {}, walnuss: {}, kiefer: {} }, // Bäume ohne Obst (28m-wald.js)
   huelle: {
     kasten: { farbe: 'holz' },
     tunnel: { farbe: 'schiefer' },

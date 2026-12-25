@@ -1,4 +1,4 @@
-// ---------- Bäume ohne Obst: aussuchen, Platz wählen, ansehen, umsetzen, fällen (Rechnung: 45b-wald.js) ----------
+// ---------- Bäume ohne Obst: aussuchen, Platz wählen, ansehen, umsetzen, fällen (Rechnung: 28m-wald.js) ----------
 CMD.waldPflanz = (k, x, z, von) => {
   if (!WALD[k] || (!von && waldListe().length >= WALDMAX)) return null; pushUndo(); GARD.wald = waldListe().slice(); let t = von && waldById(von);
   if (t) { GARD.wald = GARD.wald.map((q) => (q.id === von ? (t = Object.assign({}, q, { x, z })) : q)); } else { let n = 1; while (waldById('W' + n)) n++; t = { id: 'W' + n, k, x, z, y: st.year, d: today() }; GARD.wald.push(t); }

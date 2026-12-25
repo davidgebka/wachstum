@@ -91,7 +91,7 @@ const tuerTick = (dt) => {
   const L = shedBody.userData.tueren; if (L && L.length && shedBody.visible) { const t = L[0].userData.tuer, [px, pz] = shedW(t.x, SHED.d / 2 + 0.3); zu('shed', L, nah(px, pz, 1) || (trocken && tx >= 8) ? 1 : 0); }
 };
 const shedBuild = (G, kit, fein) => {
-  teileWeg(G); G.scale.setScalar(fein || 1); if (stilOf(kit) === 'engawa') return engawaBuild(G, kit, shedDim(kit)); if (stilOf(kit) === 'kiste') return kisteBuild(G);
+  teileWeg(G); G.scale.setScalar(fein || 1); if (stilOf(kit) === 'engawa') return engawaBuild(G, kit, shedDim(kit)); if (stilOf(kit) === 'kiste') return kisteBuild(G); if (stilOf(kit) === 'xacalli') return xacalliBuild(G, kit, shedDim(kit));
   const S = shedDim(kit), W = S.w, D = S.d, H = S.h, stil = stilOf(kit), T = bauTeile(G), solar = [], fz = D / 2;
   const rust = stil === 'rustico', naya = stil === 'naya', holzTon = FT.bronze;
   const hx = (c) => (typeof c === 'number' ? '#' + c.toString(16).padStart(6, '0') : c), wand = kit.col.wall || hx({ holz: SHBC.wandHolz, blech: SHBC.wandBlech, stein: SHBC.wandPutz }[kit.wall]), dach = kit.col.roof || SHEDCOVER[kit.cover].c, rahmen = kit.col.frame, tuer = kit.col.door;

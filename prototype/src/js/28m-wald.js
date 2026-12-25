@@ -15,7 +15,7 @@ const WALD = kat('WALD', {
   zypresse: { n: 'Zypresse', rate: 0.45, max: 18, breit: 0.085, stamm: 0.05, dicht: 1, wurzel: 0.6, streu: 0, farbe: 'waldgruen', t: 'Schlank und dunkel, braucht kaum Platz und wirft nur einen schmalen Schatten.' },
   steineiche: { n: 'Steineiche', rate: 0.25, max: 18, breit: 0.33, stamm: 0.25, dicht: 1, wurzel: 0.9, streu: 0, farbe: 'oliv', nuss: 1, t: 'Die immergrüne Eiche des Mittelmeers. Trockenheit macht ihr nichts, ihr Laub rottet langsam.' }
 });
-const WALDMAX = 3, WALDH0 = 2.2, WALDFEST = 3; // höchstens so viele Bäume, Höhe beim Pflanzen (m), nach so vielen Jahren lässt er sich nicht mehr umsetzen
+const WALDMAX = REG.waldMax || 3, WALDH0 = 2.2, WALDFEST = 3; // höchstens so viele Bäume, Höhe beim Pflanzen (m), nach so vielen Jahren lässt er sich nicht mehr umsetzen
 const HEMMT = kat('HEMMT', { T: 1, P: 1, I: 1, e: 1 }); // empfindlich gegen den Hemmstoff der Walnuss (Juglon)
 const waldListe = () => GARD.wald || [], waldById = (id) => waldListe().find((t) => t.id === id), waldArten = () => Object.keys(REG.wald || {}).filter((k) => WALD[k]);
 const waldName = (k) => ((REG.wald || {})[k] || {}).n || WALD[k].n;
@@ -38,4 +38,4 @@ const waldVogel = (k, d) => { const L = waldListe(); if (!L.length) return 1; co
 // steht ein Stamm im Weg?
 const waldNah = (x, z, r) => waldListe().some((t) => Math.hypot(t.x - x, t.z - z) < r + 0.3);
 const waldSig = () => (waldListe().length ? JSON.stringify([GARD.wald, st.year, SEAS().sh]) : '');
-const sanWald = (L) => (Array.isArray(L) ? L : []).filter((t) => t && typeof t === 'object' && Object.hasOwn(WALD, t.k)).slice(0, WALDMAX).map((t, i) => ({ id: 'W' + (i + 1), k: t.k, x: fin(t.x, -16, 16, 0), z: fin(t.z, -16, 16, 0), y: Math.round(fin(t.y, 1990, 2200, Y0)), d: Math.round(fin(t.d, 1, 366, 100)) }));
+const sanWald = (L) => (Array.isArray(L) ? L : []).filter((t) => t && typeof t === 'object' && Object.hasOwn(WALD, t.k)).slice(0, WALDMAX).map((t, i) => ({ id: 'W' + (i + 1), k: t.k, x: fin(t.x, -16, 16, 0), z: fin(t.z, -16, 16, 0), y: Math.round(fin(t.y, 1990, 2200, 2026)), d: Math.round(fin(t.d, 1, 366, 100)) }));

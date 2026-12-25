@@ -35,6 +35,13 @@ const NAZEIT = {
   wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: 1784, gleditschie: 0 },
   nutz: { huhn: 1625, biene: 1640, ente: 1625, schaf: 1625, ziege: 1625, seide: HANDEL, taube: 1625 }
 };
+// Mesoamerika meint das Hochtal von Mexiko. Vor 1521 nur, was dort oder in den Nachbartälern angebaut wurde; aus der Alten Welt kam alles erst mit den Spaniern (gerundet).
+const MAZEIT = {
+  kult: { heimisch: 'TBQlIépñìùźĉ', spanier: 'bMKCZSLUDNJXAHVctsmhjqWróáöoefP', d: HANDEL, y: HANDEL, i: HANDEL, n: HANDEL, g: HANDEL, G: HANDEL, E: 1525, F: 1530, a: 1550, u: HANDEL, R: 1600, Y: 1900, ú: HANDEL, ü: HANDEL, ò: 1525, è: 1600 },
+  obst: { apfel: 1530, birne: 1530, kirsche: 1560, zwetschge: 1560, feige: 1525, olive: 1530, zitrone: 1525, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: 1530, pfirsich: 1530, maulbeere: 1535 },
+  wald: { linde: HANDEL, birke: HANDEL, eiche: 0, walnuss: 1550, kiefer: 0, ahorn: HANDEL, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: HANDEL, gleditschie: HANDEL, ahuejote: 0 },
+  nutz: { huhn: 1525, biene: 1760, ente: 0, schaf: 1525, ziege: 1525, seide: 1535, taube: 1525 }
+};
 const zeitSpalten = (pre, T) => Object.fromEntries(Object.entries(T).map(([k, a]) => [pre + k, Object.fromEntries(['mitteleuropa', 'nordeuropa', 'mittelmeer', 'ostasien'].map((w, i) => [w, a[i]]))]));
 const ZEIT = Object.assign({
   // Regenspeicher, Kompost, Rankhilfen
@@ -43,7 +50,7 @@ const ZEIT = Object.assign({
   'komp:latten': 0, 'komp:draht': 1870, 'komp:thermo': 1955, 'komp:miete': 0, 'komp:bokashi': MODERN, 'komp:wurm': MODERN,
   'rank:bambus': { ostasien: 0, alle: 1850 }, 'rank:canne': { mittelmeer: 0, alle: 1950 }, 'rank:spalier': 0, 'rank:pyramide': 0, 'rank:spirale': 1960,
   // Schuppen: Bauart, Wand, Dach
-  'stil:gartenhaus': 0, 'stil:rustico': 0, 'stil:naya': 0, 'stil:engawa': 0, 'stil:kiste': 0,
+  'stil:gartenhaus': 0, 'stil:rustico': 0, 'stil:naya': 0, 'stil:engawa': 0, 'stil:xacalli': 0, 'stil:kiste': 0,
   // unter Glas und Folie, Beetformen
   'huelle:kasten': { mitteleuropa: 1600, nordeuropa: 1850, mittelmeer: 1600, alle: 1850 }, 'huelle:tunnel': 1955, 'huelle:haus': 1850, 'huelle:auto': 1960,
   'form:huegel': MODERN, 'form:spirale': MODERN, 'form:keyhole': MODERN, 'form:rinne': 1970, 'form:ring': { nordamerika: 1970, alle: NIE }, 'form:auto': { nordamerika: 1970, alle: NIE },
@@ -64,8 +71,12 @@ const ZEIT = Object.assign({
   // Roboter: 1995 kam der erste Mähroboter in den Handel; der Helfer auf Rollen ist nahe Zukunft
   'robo:maeher': 1995, 'robo:helfer': 2028
 }, zeitSpalten('kult:', PFLZEIT), zeitSpalten('obst:', OBSTZEIT), zeitSpalten('wald:', WALDZEIT));
-{ const na = (id, j) => { if (ZEIT[id] && typeof ZEIT[id] === 'object') ZEIT[id].nordamerika = j; }, { heimisch, siedler, handel, ...K } = NAZEIT.kult; [[heimisch, 0], [siedler, 1625], [handel, HANDEL]].forEach(([L, j]) => L.split('').forEach((k) => na('kult:' + k, j)));
-  Object.entries({ kult: K, obst: NAZEIT.obst, wald: NAZEIT.wald, nutz: NAZEIT.nutz }).forEach(([p, T]) => Object.entries(T).forEach(([k, j]) => na(p + ':' + k, j))); }
+// Spalte einer weiteren Weltgegend; Buchstabengruppen in kult: heimisch = seit alters, siedler/spanier = mit den ersten Europäern, handel = Versand
+[[NAZEIT, 'nordamerika', { heimisch: 0, siedler: 1625, handel: HANDEL }], [MAZEIT, 'mesoamerika', { heimisch: 0, spanier: 1525 }]].forEach(([Z, w, gr]) => {
+  const setz = (id, j) => { if (ZEIT[id] && typeof ZEIT[id] === 'object') ZEIT[id][w] = j; else if (ZEIT[id] === undefined && j === 0) ZEIT[id] = { [w]: 0, alle: HANDEL }; };
+  Object.entries(Z.kult).forEach(([k, v]) => (k in gr ? v.split('').forEach((q) => setz('kult:' + q, gr[k])) : setz('kult:' + k, v)));
+  ['obst', 'wald', 'nutz'].forEach((p) => Object.entries(Z[p]).forEach(([k, v]) => setz(p + ':' + k, v)));
+});
 // Gab es das in dieser Region? Ohne Eintrag gilt ja: Dann fehlt er im Katalog, und die Prüfung meldet es
 const gabEs = (id, R = REG) => { const z = ZEIT[id], j = Number.isFinite(R.jahr) ? R.jahr : 2026; if (z === undefined) return true; const v = typeof z === 'number' ? z : z[R.welt] != null ? z[R.welt] : z.alle; return v != null && j >= v; };
 const zeitListe = (pre, ks) => ks.filter((k) => gabEs(pre + k)); // Schlüssel eines Katalogs, die es hier gibt

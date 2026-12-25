@@ -1272,6 +1272,10 @@ NEU.samenkasten = { DEKO_KAT: { n: 'Samenkasten', desc: 'Ein Kasten mit Tütchen
     T.kasten(0.64, 0.025, 0.34, TOPF.lehm, 0, 1.3, 0.01, 0.16); [-0.26, 0, 0.26].forEach((x) => T.kasten(0.022, 0.46, 0.018, c, x, 1.04, 0.12)); [0.82, 1.26].forEach((y) => T.kasten(0.54, 0.024, 0.018, c, 0, y, 0.12)); T.rund(0.012, 0.012, 0.02, 8, TOPF.ocker, 0.035, 1.03, 0.135, Math.PI / 2);
     const F = [TOPF.zinnober, TOPF.ocker, TOPF.maigruen, TOPF.schnee, TOPF.kirschbluete]; [0.83, 1.05].forEach((y, j) => { for (let i = 0; i < 6; i++) { const x = -0.2 + i * 0.08; T.kasten(0.062, 0.1, 0.012, TOPF.creme, x, y + 0.055, 0.02 + (i % 2) * 0.03, -0.12); T.kasten(0.04, 0.035, 0.004, F[(i + j * 2) % 5], x, y + 0.06, 0.03 + (i % 2) * 0.03, -0.12); } });
   } };
+// ---------- Neues aus Xochimilco: Kulturen, Bäume, Vögel, Klänge, Pause (Aufbau: 00-katalog.js) ----------
+// Tage für das Normaljahr; Zahlen, wo nicht anders genannt: geschätzt (docs/modell.md, Xochimilco).
+// Ahuejote: schmale Weide am Rand der Chinampas. Sie wird schlank geschnitten, ihre Wurzeln halten das Ufer
+NEU.ahuejote = { WALD: { n: 'Ahuejote (Weide)', rate: 0.35, max: 5.2, breit: 0.062, stamm: 0.16, dicht: 0.6, wurzel: 0.35, streu: 1, farbe: 'waldgruen', t: 'Die schlanke Weide der Chinampas. Ihre Wurzeln halten das Ufer fest, ihr Schatten ist schmal.' } };
 // ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
 // Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
 // (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
@@ -4971,6 +4975,13 @@ const NAZEIT = {
   wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: 1784, gleditschie: 0 },
   nutz: { huhn: 1625, biene: 1640, ente: 1625, schaf: 1625, ziege: 1625, seide: HANDEL, taube: 1625 }
 };
+// Mesoamerika meint das Hochtal von Mexiko. Vor 1521 nur, was dort oder in den Nachbartälern angebaut wurde; aus der Alten Welt kam alles erst mit den Spaniern (gerundet).
+const MAZEIT = {
+  kult: { heimisch: 'TBQlIépñìùźĉ', spanier: 'bMKCZSLUDNJXAHVctsmhjqWróáöoefP', d: HANDEL, y: HANDEL, i: HANDEL, n: HANDEL, g: HANDEL, G: HANDEL, E: 1525, F: 1530, a: 1550, u: HANDEL, R: 1600, Y: 1900, ú: HANDEL, ü: HANDEL, ò: 1525, è: 1600 },
+  obst: { apfel: 1530, birne: 1530, kirsche: 1560, zwetschge: 1560, feige: 1525, olive: 1530, zitrone: 1525, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: 1530, pfirsich: 1530, maulbeere: 1535 },
+  wald: { linde: HANDEL, birke: HANDEL, eiche: 0, walnuss: 1550, kiefer: 0, ahorn: HANDEL, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: HANDEL, gleditschie: HANDEL, ahuejote: 0 },
+  nutz: { huhn: 1525, biene: 1760, ente: 0, schaf: 1525, ziege: 1525, seide: 1535, taube: 1525 }
+};
 const zeitSpalten = (pre, T) => Object.fromEntries(Object.entries(T).map(([k, a]) => [pre + k, Object.fromEntries(['mitteleuropa', 'nordeuropa', 'mittelmeer', 'ostasien'].map((w, i) => [w, a[i]]))]));
 const ZEIT = Object.assign({
   // Regenspeicher, Kompost, Rankhilfen
@@ -4979,7 +4990,7 @@ const ZEIT = Object.assign({
   'komp:latten': 0, 'komp:draht': 1870, 'komp:thermo': 1955, 'komp:miete': 0, 'komp:bokashi': MODERN, 'komp:wurm': MODERN,
   'rank:bambus': { ostasien: 0, alle: 1850 }, 'rank:canne': { mittelmeer: 0, alle: 1950 }, 'rank:spalier': 0, 'rank:pyramide': 0, 'rank:spirale': 1960,
   // Schuppen: Bauart, Wand, Dach
-  'stil:gartenhaus': 0, 'stil:rustico': 0, 'stil:naya': 0, 'stil:engawa': 0, 'stil:kiste': 0,
+  'stil:gartenhaus': 0, 'stil:rustico': 0, 'stil:naya': 0, 'stil:engawa': 0, 'stil:xacalli': 0, 'stil:kiste': 0,
   // unter Glas und Folie, Beetformen
   'huelle:kasten': { mitteleuropa: 1600, nordeuropa: 1850, mittelmeer: 1600, alle: 1850 }, 'huelle:tunnel': 1955, 'huelle:haus': 1850, 'huelle:auto': 1960,
   'form:huegel': MODERN, 'form:spirale': MODERN, 'form:keyhole': MODERN, 'form:rinne': 1970, 'form:ring': { nordamerika: 1970, alle: NIE }, 'form:auto': { nordamerika: 1970, alle: NIE },
@@ -5000,8 +5011,12 @@ const ZEIT = Object.assign({
   // Roboter: 1995 kam der erste Mähroboter in den Handel; der Helfer auf Rollen ist nahe Zukunft
   'robo:maeher': 1995, 'robo:helfer': 2028
 }, zeitSpalten('kult:', PFLZEIT), zeitSpalten('obst:', OBSTZEIT), zeitSpalten('wald:', WALDZEIT));
-{ const na = (id, j) => { if (ZEIT[id] && typeof ZEIT[id] === 'object') ZEIT[id].nordamerika = j; }, { heimisch, siedler, handel, ...K } = NAZEIT.kult; [[heimisch, 0], [siedler, 1625], [handel, HANDEL]].forEach(([L, j]) => L.split('').forEach((k) => na('kult:' + k, j)));
-  Object.entries({ kult: K, obst: NAZEIT.obst, wald: NAZEIT.wald, nutz: NAZEIT.nutz }).forEach(([p, T]) => Object.entries(T).forEach(([k, j]) => na(p + ':' + k, j))); }
+// Spalte einer weiteren Weltgegend; Buchstabengruppen in kult: heimisch = seit alters, siedler/spanier = mit den ersten Europäern, handel = Versand
+[[NAZEIT, 'nordamerika', { heimisch: 0, siedler: 1625, handel: HANDEL }], [MAZEIT, 'mesoamerika', { heimisch: 0, spanier: 1525 }]].forEach(([Z, w, gr]) => {
+  const setz = (id, j) => { if (ZEIT[id] && typeof ZEIT[id] === 'object') ZEIT[id][w] = j; else if (ZEIT[id] === undefined && j === 0) ZEIT[id] = { [w]: 0, alle: HANDEL }; };
+  Object.entries(Z.kult).forEach(([k, v]) => (k in gr ? v.split('').forEach((q) => setz('kult:' + q, gr[k])) : setz('kult:' + k, v)));
+  ['obst', 'wald', 'nutz'].forEach((p) => Object.entries(Z[p]).forEach(([k, v]) => setz(p + ':' + k, v)));
+});
 // Gab es das in dieser Region? Ohne Eintrag gilt ja: Dann fehlt er im Katalog, und die Prüfung meldet es
 const gabEs = (id, R = REG) => { const z = ZEIT[id], j = Number.isFinite(R.jahr) ? R.jahr : 2026; if (z === undefined) return true; const v = typeof z === 'number' ? z : z[R.welt] != null ? z[R.welt] : z.alle; return v != null && j >= v; };
 const zeitListe = (pre, ks) => ks.filter((k) => gabEs(pre + k)); // Schlüssel eines Katalogs, die es hier gibt
@@ -5750,7 +5765,7 @@ REGDEF.jp = (S) => ({
   tanks: ['fass', 'amamizu'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['miete', 'bokashi', 'latten'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
-  // Bäume ohne Obst (45b-wald.js)
+  // Bäume ohne Obst (28m-wald.js)
   wald: {
     ahorn: { n: 'Fächerahorn (モミジ)' },
     kiefer: { n: 'Rotkiefer (アカマツ)', t: 'Die Kiefer der Berge und alten Gärten im Norden Japans, mit rötlichem Stamm. Immergrün, die Nadeln rotten langsam.' },
@@ -6345,7 +6360,7 @@ REGDEF.lig = (S) => ({
   tanks: ['zisterne', 'ring', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['draht', 'latten'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
-  wald: { pinie: {}, zypresse: {}, steineiche: {} }, // Bäume ohne Obst (45b-wald.js)
+  wald: { pinie: {}, zypresse: {}, steineiche: {} }, // Bäume ohne Obst (28m-wald.js)
   huelle: {
     kasten: { n: 'Frühbeet (cassone)', farbe: 'holz' },
     tunnel: { farbe: 'schiefer' },
@@ -7494,7 +7509,7 @@ REGIONS.sued = {
   tanks: ['tonne', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['latten', 'thermo', 'wurm'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
-  wald: { linde: {}, birke: {}, eiche: {}, walnuss: {}, kiefer: {} }, // Bäume ohne Obst (45b-wald.js)
+  wald: { linde: {}, birke: {}, eiche: {}, walnuss: {}, kiefer: {} }, // Bäume ohne Obst (28m-wald.js)
   huelle: {
     kasten: { farbe: 'holz' },
     tunnel: { farbe: 'schiefer' },
@@ -7854,6 +7869,39 @@ REGIONS.sued = {
     { k: 'tuerkent', n: 'Türkentaube', p: regYr(0.22, 0.16), wo: 'boden', fh: 1, pt: 2, t: 'Die Türkentaube ist zierlicher als die Ringeltaube, sandfarben, mit schwarzem Halbring im Nacken. Erst Mitte des 20. Jahrhunderts kam sie zu uns, ihr Ruf klingt wie „gu-guu-gu“.' }
   ]
 };
+// ---------- Regionen-Paket Xochimilco (Hochtal von Mexiko, 1490; Steckbrief und Quellen: docs/regionen/xochimilco.txt) ----------
+// Beetstreifen im See (Chinampas): Schlamm vom Grund düngt und baut neues Land, das Wasser kommt von unten, das Boot bringt die Ernte zum Markt.
+// Im Bau: Was hier noch fehlt, kommt aus dem Paket Süddeutschland (S).
+REGDEF.xoc = (S) => ({
+  ...S, wip: true, ownLook: true, n: 'Xochimilco', gardenName: 'Nochinan', loc0: 'xochimilco', jahr: 1490, welt: 'mesoamerika', robo: {}, sorten: undefined,
+  can: { lawn: false, power: false, tap: false }, tanks: [], komposte: ['miete'], cats: [], hedges: [], trees: [], wald: { ahuejote: {} }, waldMax: 8,
+  crops: ['l', 'B', 'Q', 'T', 'é', 'I', 'p', 'ñ', 'ĉ', 'ź'], rankhilfen: ['pyramide'], nutz: undefined, gesten: S.gesten.filter((g) => g.k !== 'phone'), water: { quellen: [{ k: 'kanal', n: 'Kanal', art: 'bach', foerder: 'keine', t: 'Aus dem Kanal nebenan, mit der Schale geschöpft.' }], geraete: [{ k: 'kanne', n: 'Schale', foerder: 'hand', eff: 1, quellen: ['kanal'] }] },
+  grund: { rasen: 'Jeder Fußbreit ist Beet oder Ufer.', strom: 'Es ist das Jahr 1490.', hahn: 'Das Wasser liegt gleich nebenan im Kanal.', speicher: 'Der Kanal ist immer voll.', hecken: 'Am Ufer stehen Weiden.', katzen: 'Hauskatzen gibt es in Amerika noch nicht.', baeume: 'Noch im Bau.' },
+  g0: () => ({
+    name: 'Nochinan', loc: 'xochimilco', lawn: { w: 14.4, d: 13.5 }, trees: [],
+    shed: { x: -4.7, z: -5.05, kit: { size: 'mittel', wall: 'rohr', roof: 'sattel', cover: 'stroh', door: 'einfach', win: 'kein', col: { wall: TOPF.terrakotta, roof: TOPF.ocker, door: TOPF.indigo, frame: TOPF.tinte }, solar: 0 } },
+    heap: { x: 6.2, z: -5.9 }, paths: [],
+    wald: [[-6.3, 5.4], [-6.3, 3], [-6.3, 0.6], [-1.5, -0.1], [3.3, -0.1], [3.3, 5.4], [-6.75, -2.4]].map(([x, z], i) => ({ k: 'ahuejote', x, z, y: 2016 - (i * 3) % 4, d: 100 })),
+    beds: [
+      { id: 'I', name: 'Milpa', x: -4.65, z: 2.4, type: 'boden', h: 0.12, rows: ['.l..l..l', 'B..B..B.', '........', '.l..l..l', '...Q....', '........', '.l..l..l', 'B..B..B.', '........', '.l..l..l', '....Q...', '........'] },
+      { id: 'II', name: 'Chilli', x: 0.1, z: 2.35, type: 'boden', h: 0.12, rows: ['é..é..é', '.......', '.......', 'é..é..é', '.......', '.......', '.T...T.', '.......', '.......', 'ñ.....ñ'] },
+      { id: 'III', name: 'Xochitl', x: 4.9, z: 2.3, type: 'boden', h: 0.12, rows: ['ź.ź.ź.ź', '.......', 'ĉ.ĉ.ĉ.ĉ', '.......', 'ź.ź.ź.ź', '.......', 'ĉ.ĉ.ĉ.ĉ'] }
+    ], deko: []
+  }),
+  shedStyle: 'xacalli',
+  shed: { wall: ['rohr'], roof: ['sattel'], cover: ['stroh'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.terrakotta, TOPF.papier, TOPF.meer], roof: [TOPF.ocker, TOPF.stroh, TOPF.papier], door: [TOPF.indigo, TOPF.papier], frame: [TOPF.tinte, TOPF.dunkelholz] }, kit: { size: 'mittel', wall: 'rohr', roof: 'sattel', cover: 'stroh', door: 'einfach', win: 'kein', col: { wall: TOPF.terrakotta, roof: TOPF.ocker, door: TOPF.indigo, frame: TOPF.tinte } } },
+  start: undefined, view: { az: 135 }, edge: {}, house: undefined,
+  gelaende: { kanal: { ufer: 5, streifen: 3.4, kanal: 1.4, rand: 0.7, farben: { land: 'tinte', pfahl: 'tinte', ruten: ['zinnober', 'ocker', 'terrakotta'], muster: true, steg: ['ocker', 'terrakotta'], glanz: 'meer', boot: 'zinnober', innen: 'tinte', bug: 'ocker', dach: 'zinnober' } } },
+  farben: {
+    liste: ['papier', 'tinte', 'altrosa', 'indigo', 'meer', 'zinnober', 'ocker', 'dunkelholz', 'terrakotta', 'waldgruen', 'maigruen', 'stroh'],
+    horizont: 'altrosa',
+    abstrakt: { farben: ['papier', 'tinte', 'altrosa', 'indigo', 'meer', 'ocker'], rasen: 'meer', horizont: 'altrosa' },
+    ui: { ton: 'meer', akzent: 'zinnober', gut: 'waldgruen', gold: 'ocker', wasser: 'indigo' },
+    kleid: { top: ['papier', 'stroh', 'altrosa', 'zinnober', 'indigo', 'ocker'], pantsC: ['papier', 'stroh', 'meer', 'indigo', 'zinnober', 'maigruen'], boots: ['dunkelholz', 'terrakotta', 'stroh', 'ocker', 'zinnober', 'tinte'] }
+  },
+  ground: { soil: [TOPF.dunkelholz, TOPF.tinte], path: TOPF.terrakotta, lawn: { win: TOPF.meer, spr: TOPF.meer, sum: TOPF.meer, dry: TOPF.meer, aut: TOPF.meer, side: TOPF.zinnober } },
+  scene: { sky: [TOPF.altrosa, TOPF.indigo], hemi: [TOPF.papier, TOPF.dunkelholz], sun: TOPF.papier, hill: [TOPF.altrosa, TOPF.indigo], haze: TOPF.papier, hills: [] }
+});
 // ---------- Aktive Region ----------
 // Pakete, die auf Süddeutschland aufbauen (REGDEF), jetzt anlegen.
 Object.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });
@@ -8469,7 +8517,7 @@ const SHEDSIZE = {
   mittel: { n: 'mittel', w: 3.0, d: 2.4, h: 2.07, real: '3 × 2,4 m', area: 9 },
   gross: { n: 'groß', w: 3.9, d: 3.0, h: 2.25, real: '3,9 × 3 m', area: 14 }
 };
-const SHEDWALL = { holz: 'Holz', blech: 'Blech', stein: 'Mauerwerk' };
+const SHEDWALL = { holz: 'Holz', blech: 'Blech', stein: 'Mauerwerk', rohr: 'Schilfrohr und Lehm' };
 const SHEDROOF = { flach: 'Flachdach', pult: 'Pultdach', sattel: 'Satteldach' };
 const SHEDCOVER = {
   well: { n: 'Wellblech', c: SHDC.dachWell, run: 0.95 },
@@ -8479,6 +8527,7 @@ const SHEDCOVER = {
   faser: { n: 'Faserzementplatten', c: SHDC.dachFaser, run: 0.9 },
   ziegel: { n: 'Mönch- und Nonnenziegel', c: SHDC.dachZiegel, run: 0.9 },
   ardesia: { n: 'Schiefer (Ardesia)', c: '#5c6266', run: 0.92 },
+  stroh: { n: 'Stroh', c: STYLE.topf.stroh, run: 0.4 },
   kawara: { n: 'Kawara-Ziegel', c: SHDC.dachKawara, run: 0.9 }
 };
 // Erlaubte Teile und Farben stehen im Paket der Region (REG.shed, R7); die Kataloge oben kennen alle Teile
@@ -8498,7 +8547,7 @@ const sanKit = (k) => {
 };
 // Bauarten (Etappe F4): jede Region hat ihre eigene (REG.shedStyle), die anderen gibt es ab dem zweiten Gartenjahr. kit.stil steht nur im Garten, wenn er abweicht.
 // haus: gehört fest zum Haus der Region (Japan, Etappe F5) und lässt sich weder tauschen noch in andere Regionen mitnehmen.
-const SHEDSTIL = kat('SHEDSTIL', { gartenhaus: { n: 'Gartenhaus' }, rustico: { n: 'Rustico' }, naya: { n: 'Naya (Bauernschuppen)' }, engawa: { n: 'Veranda (Engawa)', haus: true }, kiste: { n: 'Werkzeugkiste', haus: true } });
+const SHEDSTIL = kat('SHEDSTIL', { gartenhaus: { n: 'Gartenhaus' }, rustico: { n: 'Rustico' }, naya: { n: 'Naya (Bauernschuppen)' }, engawa: { n: 'Veranda (Engawa)', haus: true }, xacalli: { n: 'Strohhütte (xacalli)', haus: true }, kiste: { n: 'Werkzeugkiste', haus: true } });
 // Region ohne Hütte (Etappe Y5): eine Kiste für das Werkzeug, ohne Dach, also ohne Regenwasser, Module und Werkbank
 const KISTE = { n: 'Kiste', w: 1.1, d: 0.55, h: 0.55, real: '1,1 × 0,55 m', area: 0 };
 // Veranda: Länge, Tiefe, Höhe der Dachkante; area: Veranda- und Hausdach, die am selben Fallrohr hängen (Amamizu)
@@ -9215,6 +9264,47 @@ const herkWahl = (k, a, d) => { const A = herkArten(k), w = st.hpick && st.hpick
 const herkSetz = (pl, alt, d) => { pl.forEach((p) => { if (alt.includes(p) || p.hk || p.a < d) return; const h = herkWahl(p.k, p.a, d); if (h) p.hk = h; }); return pl; };
 // Frühester Pflanztag aus Samen, wenn heute gesät wird; null = in diesem Jahr zu spät
 const herkSaat = (c, k, d) => { const w = winIn(k, c.b), a = Math.max(w[0], d + PRE[k]); return a <= w[1] ? a : null; };
+// ---------- Bäume ohne Obst (Etappe W, I11): Modell ----------
+// GARD.wald = [{ id: 'W1', k, x, z, y, d }]: gepflanzt als junger Baum von gut zwei Metern, danach wächst er Jahr für Jahr. Welche Arten es gibt, steht im
+// Regionen-Paket (`wald`). Wirkung: Schatten und Wurzeln wie beim Obstbaum (40-simulation.js), Herbstlaub für den Kompost (28d-kompost.js), Linde für die
+// Bienen, Eichelhäher, Specht und Eichhörnchen. Walnuss hemmt Tomaten und Verwandte über den Wurzeln.
+// rate: Zuwachs in m je Jahr, max: Endhöhe, breit: Kronenradius je Meter Höhe, stamm: Anteil des Stamms, dicht: wie viel Licht die Krone nimmt,
+// laub: Tage von Austrieb und Laubfall (ohne = immergrün), streu: 1 rottet gut, 0 rottet langsam. Zuwachs und Dichte sind geschätzt (docs/modell.md).
+const WALD = kat('WALD', {
+  linde: { n: 'Linde', rate: 0.35, max: 25, breit: 0.29, stamm: 0.28, dicht: 1, wurzel: 1.1, laub: [112, 296], streu: 1, bluete: [168, 188], farbe: 'blattgruen', herbst: 'ocker', t: mj('Blüht im Juni und Juli, dann summt der ganze Baum. Ihr Laub gibt guten Kompost.') },
+  birke: { n: 'Birke', rate: 0.6, max: 20, breit: 0.2, stamm: 0.3, dicht: 0.75, wurzel: 1.35, laub: [100, 290], streu: 1, rinde: 'papier', farbe: 'maigruen', herbst: 'ocker', t: 'Wächst schnell und lässt viel Licht durch. Ihre flachen Wurzeln trinken den Beeten das Wasser weg.' },
+  eiche: { n: 'Eiche', rate: 0.35, max: 30, breit: 0.34, stamm: 0.26, dicht: 1, wurzel: 0.9, laub: [122, 312], streu: 0, farbe: 'waldgruen', herbst: 'bronze', nuss: 1, t: 'Ein Baum für Generationen. Eichelhäher und Eichhörnchen kommen wegen der Eicheln. Das Laub rottet langsam.' },
+  walnuss: { n: 'Walnuss', rate: 0.45, max: 22, breit: 0.36, stamm: 0.28, dicht: 1, wurzel: 1.1, laub: [128, 285], streu: 0, hemmt: 1, farbe: 'oliv', herbst: 'ocker', nuss: 1, t: 'Breite, kühle Krone. Tomaten, Kartoffeln und Paprika wachsen über ihren Wurzeln schlechter. Das Laub rottet langsam.' },
+  kiefer: { n: 'Kiefer', rate: 0.4, max: 25, breit: 0.22, stamm: 0.42, dicht: 0.8, wurzel: 0.9, streu: 0, rinde: 'terrakotta', farbe: 'waldgruen', nuss: 1, t: 'Immergrün, wirft auch im Winter Schatten. Die Nadeln rotten langsam und sind ein guter Mulch für Wege und Erdbeeren.' },
+  ahorn: { n: 'Fächerahorn', rate: 0.22, max: 7, breit: 0.4, stamm: 0.24, dicht: 0.85, wurzel: 0.8, laub: [105, 318], streu: 1, farbe: 'blattgruen', herbst: 'zinnober', t: 'Bleibt klein, wächst langsam und leuchtet im Herbst rot. Das Laub gibt guten Kompost.' },
+  pinie: { n: 'Pinie', rate: 0.4, max: 22, breit: 0.34, stamm: 0.6, dicht: 0.9, wurzel: 0.9, streu: 0, rinde: 'bronze', farbe: 'waldgruen', nuss: 1, t: 'Der Schirm sitzt hoch auf dem Stamm: Darunter bleibt Platz, und mittags ist es schattig. Die Nadeln rotten langsam.' },
+  zypresse: { n: 'Zypresse', rate: 0.45, max: 18, breit: 0.085, stamm: 0.05, dicht: 1, wurzel: 0.6, streu: 0, farbe: 'waldgruen', t: 'Schlank und dunkel, braucht kaum Platz und wirft nur einen schmalen Schatten.' },
+  steineiche: { n: 'Steineiche', rate: 0.25, max: 18, breit: 0.33, stamm: 0.25, dicht: 1, wurzel: 0.9, streu: 0, farbe: 'oliv', nuss: 1, t: 'Die immergrüne Eiche des Mittelmeers. Trockenheit macht ihr nichts, ihr Laub rottet langsam.' }
+});
+const WALDMAX = REG.waldMax || 3, WALDH0 = 2.2, WALDFEST = 3; // höchstens so viele Bäume, Höhe beim Pflanzen (m), nach so vielen Jahren lässt er sich nicht mehr umsetzen
+const HEMMT = kat('HEMMT', { T: 1, P: 1, I: 1, e: 1 }); // empfindlich gegen den Hemmstoff der Walnuss (Juglon)
+const waldListe = () => GARD.wald || [], waldById = (id) => waldListe().find((t) => t.id === id), waldArten = () => Object.keys(REG.wald || {}).filter((k) => WALD[k]);
+const waldName = (k) => ((REG.wald || {})[k] || {}).n || WALD[k].n;
+const waldAlt = (t, d) => Math.max(0, st.year - t.y + (Math.min(1, Math.max(0, (d - jt(110, 's')) / 90)) - (t.d > jt(200, 'm') ? 1 : 0))); // Jahrestriebe bis Tag d: Wuchs von Mai bis Juli
+const waldH = (k, a) => Math.min(10, WALD[k].max, WALDH0 + WALD[k].rate * Math.max(0, a - 1) + 0.12 * Math.min(1, a)); // im ersten Jahr wächst er vor allem an; über zehn Meter sprengt er den Garten, dann bleibt er stehen
+const waldLaub = (k, d) => { const L0 = WALD[k].laub, L = L0 && [jt(L0[0], 's'), jt(L0[1], 'a')]; return L ? SS(L[0] - 8, L[0] + 18, d) * (1 - SS(L[1] - 22, L[1] + 8, d)) : 1; };
+const waldGeo = (t, d) => { const W = WALD[t.k], H = waldH(t.k, waldAlt(t, d)), R = Math.max(0.3, W.breit * H), s = W.stamm * H; return { R, H, cy: (s + H) / 2, r: Math.min(R, (H - s) / 2), leaf: waldLaub(t.k, d) }; };
+// Krone als Kugeln für das Licht: [x, z, Höhe, Halbmesser]; schmale und hohe Kronen aus mehreren
+const waldKugeln = (d) => waldListe().flatMap((t) => { const g = waldGeo(t, d), W = WALD[t.k]; if (g.leaf < 0.03) return [[t.x, t.z, g.cy, 0]]; const r = g.R * Math.sqrt(W.dicht) * (0.75 + 0.25 * g.leaf), y0 = W.stamm * g.H, n = Math.max(1, Math.min(8, Math.round((g.H - y0) / (2.4 * g.R)))); return Array.from({ length: n }, (_, i) => [t.x, t.z, y0 + (g.H - y0) * (i + 0.5) / n, r * (n > 2 && i === n - 1 ? 0.6 : 1)]); });
+const waldWurzel = (t, c) => cl01(1 - Math.hypot(c.x - t.x, c.z - t.z) / (1.25 * waldGeo(t, 200).R + 0.6)) * WALD[t.k].wurzel * Math.min(1, (waldAlt(t, 200) + 2) / 6);
+let waldLc = {};
+const waldLauf = (k) => waldLc[k] || (waldLc[k] = Float32Array.from({ length: 368 }, (_, d) => (WALD[k].laub ? waldLaub(k, d) : 0.6)));
+const waldRootsOf = (c) => waldListe().map((t) => [waldWurzel(t, c), waldLauf(t.k)]).filter((q) => q[0] > 0.01);
+const waldHemm = (c, p) => (HEMMT[p.k] ? waldListe().reduce((f, t) => (WALD[t.k].hemmt ? f * (1 - 0.35 * Math.min(1, waldWurzel(t, c))) : f), 1) : 1);
+// Herbstlaub und Nadeln für den Kompost: Liter am Tag d, [alles, davon langsam]
+const waldStreu = (d) => { let a = 0, z = 0; waldListe().forEach((t) => { const W = WALD[t.k], g = waldGeo(t, 250), v = 110 * Math.pow(g.R / 1.1, 2) * W.dicht, q = W.laub ? (d > jt(200, 'm') + 50 ? v * Math.max(0, waldLaub(t.k, d - 1) - waldLaub(t.k, d)) : 0) : d > 240 && d < 300 ? v * 0.3 / 60 : 0; a += q; if (!W.streu) z += q; }); return [a, z]; };
+const waldBluete = (d) => waldListe().reduce((n, t) => { const b = WALD[t.k].bluete; return b && d >= jt(b[0], 's') && d <= jt(b[1], 's') ? n + Math.min(6, waldH(t.k, waldAlt(t, d))) : n; }, 0);
+// Vögel: Eichen locken den Eichelhäher, hohe Bäume den Specht
+const waldVogel = (k, d) => { const L = waldListe(); if (!L.length) return 1; const hoch = L.some((t) => waldH(t.k, waldAlt(t, d)) > 4); return k === 'haeher' && L.some((t) => WALD[t.k].nuss) ? (d > 240 ? 2 : 1.4) : k === 'specht' && hoch ? 1.7 : 1; };
+// steht ein Stamm im Weg?
+const waldNah = (x, z, r) => waldListe().some((t) => Math.hypot(t.x - x, t.z - z) < r + 0.3);
+const waldSig = () => (waldListe().length ? JSON.stringify([GARD.wald, st.year, SEAS().sh]) : '');
+const sanWald = (L) => (Array.isArray(L) ? L : []).filter((t) => t && typeof t === 'object' && Object.hasOwn(WALD, t.k)).slice(0, WALDMAX).map((t, i) => ({ id: 'W' + (i + 1), k: t.k, x: fin(t.x, -16, 16, 0), z: fin(t.z, -16, 16, 0), y: Math.round(fin(t.y, 1990, 2200, 2026)), d: Math.round(fin(t.d, 1, 366, 100)) }));
 // ---------- Nutztiere (Etappe N): gemeinsamer Rahmen ----------
 // Welche Arten es in einer Region gibt und wie sie dort aussehen, steht im Paket (REG.nutz); ohne das Feld oder ohne eine Art gibt es sie dort nicht.
 // NUTZ = Katalog der Arten, jede in einer eigenen Datei (28n1 bis 28n6): Text, Bauschritte, Rechnung (sim), Wirkung auf die Beete (wirk).
@@ -9800,6 +9890,7 @@ ZWECK.kisten = { an: kistenAn, san: sanKisten, akt: ['kiste'] };
 //   mauer: { N, W, O, S }               Mauer je Seite (Katalog MAUERART in 60c-einfassung.js)
 //   veranda: { y, d }                   Veranda am Westrand vor dem Haus, sie ersetzt den Schuppen (shedStyle 'engawa')
 //   bach: { ost }                       Bach von Nord nach Süd mit Brücke; ost: Abstand vom Ostrand im neuen Garten
+//   kanal: { ufer, streifen, kanal, rand }  Ufer im Norden, davor Beetstreifen im Wasser mit Stegen (29k-, 59e-kanal.js)
 //   innen: Bauart aus HUELLE            der Garten liegt unter Glas (hRaum in 28h-huelle.js), beheizt mit REG.treibhaus (29t-treibhaus.js)
 //   hof: { d, tuer, topf, boden }       Streifen im Freien am Südrand, außerhalb des Glases (29t-treibhaus.js)
 //   strasse: { gehweg, fahrbahn, hydrant, tor }  Bürgersteig und Straße außerhalb des Südrands mit Passanten (29s-, 67s-strasse.js)
@@ -9812,7 +9903,7 @@ const TERR = { st: 1.1, tief: 0.72 }; // Treppe der Terrasse: Breite und Länge 
 const HAUSREST = { w: 0.3, bach: 5 }; // Streifen vor der Veranda, Streifen mit Bach und dem Ufer dahinter im Osten
 // Der Bach liegt GARD.ost Meter vom Ostrand entfernt; dahinter ist Platz für Beete und Bäume. Wächst das Grundstück, wächst dieses Ufer.
 const OST0 = (GEL.bach && GEL.bach.ost) || 4.2, bachMitte = (g) => (g || GARD).lawn.w / 2 - ((g || GARD).ost || OST0);
-const BREIT = !!(GEL.veranda || GEL.bach), landMax = () => (BREIT ? 24 : LAWNMAX); // Veranda und Bach nehmen Platz weg: das Grundstück darf breiter sein
+const BREIT = !!(GEL.veranda || GEL.bach || GEL.kanal), landMax = () => (BREIT ? 24 : LAWNMAX); // Veranda und Bach nehmen Platz weg: das Grundstück darf breiter sein
 const LANDMIN = BREIT ? 11 : GEL.terrasse ? 8 : 6;
 const BACHZ = 0.8; // so weit bleibt links und rechts der Bachmitte alles frei
 const verandaTief = () => (GEL.veranda ? GEL.veranda.d : 0), westRand = () => (GEL.veranda ? GEL.veranda.d + HAUSREST.w : 0); // so viel fehlt den Beeten im Westen
@@ -9835,7 +9926,7 @@ const BACHB = 0.34, BRUECKE = 0.5; // halbe Breite von Bach und Brücke
 // Mit einer Terrasse entspringt der Bach am Fuß ihrer Mauer, sonst kommt er vom Nordrand
 const bachDa = (z) => !!GEL.bach && !(GEL.terrasse && z < nordKante());
 const aufBruecke = (x, z) => bachDa(z) && Math.abs(z - wegZ()) < BRUECKE && Math.abs(x - bachX(z)) < BACHB + 0.45;
-const imBach = (x, z, m) => bachDa(z) && Math.abs(x - bachX(z)) < BACHB + (m || 0);
+const imBach = (x, z, m) => imWasser(x, z, m) || bachDa(z) && Math.abs(x - bachX(z)) < BACHB + (m || 0);
 const terraceY = (x, z) => {
   const tr = terrasse();
   if (tr) {
@@ -9847,6 +9938,7 @@ const terraceY = (x, z) => {
   const v = veranda();
   if (v && x <= v.x1) return z >= v.z0 && z <= v.z1 ? v.y : 0;
   if (v && x <= v.x1 + 0.45 && v.stufen.some((s) => Math.abs(z - s) < 0.45)) return v.y / 2;
+  if (KAN) return aufSteg(x, z) && !landStueck(x, z, 0.12) ? 0.07 : 0;
   return aufBruecke(x, z) ? 0.14 * Math.max(0, 1 - Math.pow((x - bachX(z)) / (BACHB + 0.45), 2)) : 0;
 };
 const aufTreppe = (x, z) => { const tr = terrasse(); return !!tr && Math.abs(x - tr.stX) < tr.stW / 2 + 0.12 && ((z > tr.zEdge - 0.35 && z < tr.zEdge + TERR.tief + 0.1) || (tr.t3 > 0 && z > tr.z0 - 0.35 && z < tr.z0 + T3TIEF + 0.1)); };
@@ -9865,18 +9957,18 @@ const gelSperre = (() => { let k = null, tr, v, b; return (x, z, key) => {
     if (x < v.x1 + 0.12 && (Math.abs(z - v.z0) < 0.12 || Math.abs(z - v.z1) < 0.12)) return true;
     if (x < v.x0 + 0.45 && z > v.z0 && z < v.z1) return true; // direkt an der Hauswand
   }
-  if (hofWand(x, z)) return true;
+  if (hofWand(x, z) || (KAN && !landStueck(x, z, 0.16) && !aufSteg(x, z))) return true;
   return !!GEL.bach && !(tr && z < tr.zEdge) && Math.abs(x - bachX(z)) < BACHB + 0.12 && Math.abs(z - b) > BRUECKE - 0.12;
 }; })();
-const gelKey = () => (GEL.hof ? JSON.stringify([hofZ(), hofTuer()]) : GEL.terrasse || BREIT ? JSON.stringify([terrasse(), veranda(), BREIT && wegZ(), GARD.lawn.w, GARD.ost]) : '');
+const gelKey = () => (GEL.hof ? JSON.stringify([hofZ(), hofTuer()]) : GEL.terrasse || BREIT ? JSON.stringify([terrasse(), veranda(), BREIT && wegZ(), GARD.lawn.w, GARD.ost].concat(KAN ? GARD.lawn.d : [])) : '');
 // Fläche, auf der Beete, Bäume und Kompost stehen dürfen (ab der Veranda; der Bach ist in vonMauer und nurUnten ausgenommen)
 const gRect = () => { const L = GARD.lawn; return { x0: -L.w / 2 + westRand(), x1: L.w / 2, z0: -0.2 - L.d / 2, z1: -0.2 + L.d / 2 }; };
 // Bäume, Teich, Kompost und Schuppen stehen unterhalb der Terrasse: oben ist der Boden dafür zu flach, und Wurzeln drücken die Trockenmauer heraus
-const nurUnten = (x, z, m) => { const r = gRect(), tr = terrasse(); return !(GEL.hof && (Math.abs(z - hofZ()) < m + 0.12 || (Math.abs(x - hofTuer()) < 0.5 + m && Math.abs(z - hofZ()) < 0.8 + m) || hofFest().some(([, a, b, r2]) => Math.hypot(x - a, z - b) < r2 + m))) && x - m >= r.x0 && x + m <= r.x1 && !(GEL.bach && Math.abs(x - bachMitte()) < BACHZ + m) && (!tr || (z - m >= tr.zEdge + 0.15 && !(Math.abs(x - tr.stX) < tr.stW / 2 + m && z - m < tr.zEdge + 0.95))); };
+const nurUnten = (x, z, m) => { const r = gRect(), tr = terrasse(); return !imWasser(x, z, Math.min(m, 0.5)) && !(GEL.hof && (Math.abs(z - hofZ()) < m + 0.12 || (Math.abs(x - hofTuer()) < 0.5 + m && Math.abs(z - hofZ()) < 0.8 + m) || hofFest().some(([, a, b, r2]) => Math.hypot(x - a, z - b) < r2 + m))) && x - m >= r.x0 && x + m <= r.x1 && !(GEL.bach && Math.abs(x - bachMitte()) < BACHZ + m) && (!tr || (z - m >= tr.zEdge + 0.15 && !(Math.abs(x - tr.stX) < tr.stW / 2 + m && z - m < tr.zEdge + 0.95))); };
 // Beet (halbe Maße hw, hd) von der Mauerkante, der Treppe und dem Bach wegschieben, dorthin, wo es näher und Platz ist
 const vonBach = (o, hw) => { const m = bachMitte(), r = BACHZ + hw; if (GEL.bach && Math.abs(o.x - m) < r) o.x = o.x > m && m + r + hw <= GARD.lawn.w / 2 ? m + r : m - r; return o; };
 const vonMauer = (o, hw, hd) => {
-  const tr = terrasse(); if (!tr) return vonWand(vonBach(o, hw), hd);
+  const tr = terrasse(); if (!tr) return vonKanal(vonWand(vonBach(o, hw), hd), hw, hd);
   if (o.z >= tr.zEdge) vonBach(o, hw); const oben = o.z < tr.zEdge, stufe = Math.abs(o.x - tr.stX) < tr.stW / 2 + 0.08 + hw;
   if (tr.t3 && o.z < tr.z0) o.z = Math.min(o.z, tr.z0 - hd - (stufe ? 0.55 : 0.2));
   else if (oben) { o.z = Math.min(o.z, tr.zEdge - hd - (stufe ? 0.55 : 0.2)); if (tr.t3) o.z = Math.max(o.z, tr.z0 + hd + 0.2); } else o.z = Math.max(o.z, tr.zEdge + hd + (stufe ? 0.95 : 0.2));
@@ -9928,7 +10020,7 @@ const umbauF5 = (g) => {
 const SITZE = ['gelbebank', 'plastikstuhl', 'monobloc'];
 // Grundstück vergrößern oder verkleinern: Haus, Terrasse und Beete behalten ihren Abstand zum Nord- und Westrand, gewachsen wird im Süden und Osten
 const landRuecken = (dw, dd) => {
-  if (!GEL.terrasse && !BREIT) return; if (GEL.bach) GARD.ost = Math.max(1.1, (GARD.ost || OST0) + dw); const dx = BREIT ? -dw / 2 : 0, dz = GEL.terrasse ? -dd / 2 : 0; if (!dx && !dz) return;
+  if (!GEL.terrasse && !BREIT) return; if (GEL.bach) GARD.ost = Math.max(1.1, (GARD.ost || OST0) + dw); const dx = BREIT ? -dw / 2 : 0, dz = GEL.terrasse || KAN ? -dd / 2 : 0; if (!dx && !dz) return;
   landSchieben(dx, dz);
 };
 // Alles um dx, dz verschieben; vor einer Veranda reicht der Hauptweg weiter vom Haus bis an den Ostrand
@@ -10060,6 +10152,33 @@ const wurf = (S, zahl) => {
 };
 // Neuer Garten für einen neuen Start; mit festem Testgarten oder ohne Regeln der feste Startgarten
 const neuerGarten = (zahl) => (window.__testGarten ? G0() : wuerfeln(zahl != null ? zahl : Math.floor(Math.random() * 1e6)) || G0());
+// ---------- Ufer, Kanäle und Beetstreifen (gelaende.kanal) ----------
+// Der Garten liegt im See: im Norden das Ufer mit der Hütte, davor schmale Landstreifen (Chinampas) von Nord nach Süd, dazwischen Kanäle, Stege
+// führen vom Ufer hinüber. Die Streifen beginnen am Westrand; wächst das Grundstück um einen Streifen und einen Kanal, kommt ein Streifen dazu.
+// Was wo stehen darf, folgt aus aufLand; die Figur läuft über Land und Stege (gelSperre). Bild: 59e-kanal.js.
+const KAN = GEL.kanal || null; // { ufer: Tiefe des Ufers, streifen, kanal: Breiten in m, rand: Wasser am Außenrand }
+const KANT = 0.42; // so weit liegt der Wasserspiegel unter dem Land
+const STEGB = 0.42; // halbe Breite eines Stegs
+const kanalPlan = (() => { let k = '', P = null; return () => {
+  const L = GARD.lawn, s = L.w + '|' + L.d; if (s === k) return P; k = s;
+  const x0 = -L.w / 2, z0 = -0.2 - L.d / 2, u = z0 + KAN.ufer, za = u + KAN.kanal, ze = z0 + L.d - KAN.rand, n = Math.max(1, Math.floor((L.w - 2 * KAN.rand + KAN.kanal + 0.01) / (KAN.streifen + KAN.kanal)));
+  const S = Array.from({ length: n }, (_, i) => { const x = x0 + KAN.rand + i * (KAN.streifen + KAN.kanal); return { x0: x, x1: x + KAN.streifen, z0: za, z1: ze }; });
+  return (P = { u, land: [{ x0, x1: x0 + L.w, z0, z1: u, ufer: 1 }].concat(S), streifen: S, stege: S.map((q) => ({ x: (q.x0 + q.x1) / 2, z0: u - 0.3, z1: za + 0.3 })) });
+}; })();
+// Landstück, auf dem dieser Punkt mit Abstand m zum Wasser liegt; am Außenrand des Ufers zählt der Abstand nicht, dort ist kein Wasser
+const landStueck = (x, z, m) => kanalPlan().land.find((q) => (q.ufer ? z <= q.z1 - m : x >= q.x0 + m && x <= q.x1 - m && z >= q.z0 + m && z <= q.z1 - m)) || null;
+const imWasser = (x, z, m) => !!KAN && !landStueck(x, z, m || 0);
+const aufSteg = (x, z) => !!KAN && kanalPlan().stege.some((s) => Math.abs(x - s.x) < STEGB && z > s.z0 && z < s.z1);
+// Beet (halbe Maße hw, hd) ganz auf das nächste Landstück rücken, auf das es passt
+const vonKanal = (o, hw, hd) => {
+  if (!KAN) return o; const m = 0.2, L = GARD.lawn; let best = null, bv = Infinity;
+  for (const q of kanalPlan().land) {
+    const a = q.ufer ? [-L.w / 2, L.w / 2] : [q.x0 + m, q.x1 - m], b = [q.ufer ? q.z0 : q.z0 + m, q.z1 - m]; if (a[1] - a[0] < 2 * hw - 0.001 || b[1] - b[0] < 2 * hd - 0.001) continue;
+    const x = Math.max(a[0] + hw, Math.min(a[1] - hw, o.x)), z = Math.max(b[0] + hd, Math.min(b[1] - hd, o.z)), v = Math.hypot(x - o.x, z - o.z); if (v < bv) { bv = v; best = [x, z]; }
+  }
+  if (best && bv > 0.001) { o.x = Math.round(best[0] * 1000) / 1000; o.z = Math.round(best[1] * 1000) / 1000; } return o;
+};
+const passtAufLand = (x, z, hw, hd) => { const o = vonKanal({ x, z }, hw, hd); return o.x === x && o.z === z && [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([a, b]) => landStueck(x + a * hw, z + b * hd, 0.1)); };
 // ---------- Straße vor dem Garten und Brandmauern (gelaende.strasse, gelaende.mauer: 'brand') ----------
 // Eine Baulücke liegt zwischen Häusern: hohe Mauern auf einigen Seiten, vorn ein Zaun mit Tor, davor Bürgersteig und Fahrbahn. Gepflanzt wird
 // nur diesseits des Zauns; die Straße liegt außerhalb des Grundstücks und wandert mit dem Südrand mit. Bild und Passanten: 67s-strasse.js.
@@ -10325,7 +10444,7 @@ const sanGard = () => {
   if (GEL.bach && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
   if (g.zaun && typeof g.zaun === 'object') g.zaun = { y: Math.round(fin(g.zaun.y, 2000, 2200, 2026)), d: Math.round(fin(g.zaun.d, 1, 366, 1)) }; else delete g.zaun; // Zaun gegen wilde Gäste (67b-wildschwein.js)
   if (g.wildAb && typeof g.wildAb === 'object') g.wildAb = { y: Math.round(fin(g.wildAb.y, 2000, 2200, 2026)), d: Math.round(fin(g.wildAb.d, 1, 366, 1)) }; else delete g.wildAb; // seit wann Kaninchen oder Makaken kommen (41-schaeden.js)
-  if (g.wald) { g.wald = sanWald(g.wald); if (!g.wald.length) delete g.wald; } // Bäume ohne Obst (45b-wald.js)
+  if (g.wald) { g.wald = sanWald(g.wald); if (!g.wald.length) delete g.wald; } // Bäume ohne Obst (28m-wald.js)
   if (g.jauche) { g.jauche = sanJauche(g.jauche); if (!g.jauche) delete g.jauche; } // 28j-form.js
   if (g.power) g.power = sanPower(g.power); umbauStrom(g, kit0);
   g.bath = g.bath && typeof g.bath === 'object' ? { x: fin(g.bath.x, -16, 16, 0), z: fin(g.bath.z, -16, 16, 0) } : null;
@@ -10433,6 +10552,10 @@ const KLIMA = {
   centralpark: { tx: [4.2, 5.7, 9.9, 16.6, 21.9, 26.5, 29.4, 28.5, 24.6, 18.1, 12.2, 6.8], tn: [-2.3, -1.4, 2.1, 7.5, 12.8, 18.0, 21.2, 20.5, 16.8, 10.8, 5.6, 1.0], pr: [92, 81, 109, 104, 101, 115, 117, 116, 109, 111, 91, 111], rd: [8, 7, 8, 8, 8, 8, 8, 7, 6, 7, 7, 8], et: [0.97, 1.32, 1.97, 2.94, 3.68, 4.41, 4.68, 4.05, 3.14, 2.14, 1.4, 0.97], rh: [62, 60, 59, 55, 63, 65, 64, 66, 68, 66, 65, 64] },
   laguardia: { tx: [4.6, 5.9, 9.9, 16.3, 22.1, 27.3, 30.2, 29.2, 25.1, 18.9, 12.8, 7.4], tn: [-1.9, -1.2, 2.3, 7.8, 13.2, 18.7, 22.2, 21.7, 18.0, 11.8, 6.2, 1.5], pr: [83, 74, 102, 98, 91, 102, 109, 112, 99, 97, 80, 104], rd: [8, 7, 8, 8, 8, 8, 7, 7, 6, 7, 7, 8], et: [1.0, 1.35, 2.0, 3.0, 3.75, 4.5, 4.8, 4.15, 3.2, 2.2, 1.45, 1.0], rh: [61, 59, 58, 55, 62, 64, 63, 65, 67, 65, 64, 63] },
   jfk: { tx: [4.2, 5.4, 9.3, 14.9, 20.2, 25.6, 28.7, 27.9, 24.3, 18.2, 12.1, 6.9], tn: [-3.2, -2.6, 0.9, 6.1, 11.4, 16.9, 20.4, 19.9, 16.1, 9.9, 4.3, 0.0], pr: [82, 70, 100, 90, 93, 98, 98, 104, 91, 94, 78, 101], rd: [8, 7, 8, 8, 8, 7, 7, 7, 6, 7, 7, 8], et: [0.98, 1.3, 1.92, 2.8, 3.5, 4.25, 4.55, 4.0, 3.12, 2.15, 1.4, 0.98], rh: [65, 64, 63, 63, 69, 71, 71, 71, 71, 68, 67, 66] },
+  // Hochtal von Mexiko: Normalwerte 1991–2020 (SMN/CONAGUA, Stationen Desviación Alta al Pedregal, Tacubaya, Milpa Alta); ET0 nach Hargreaves, Feuchte geschätzt
+  xochimilco: { tx: [22, 23, 25.3, 26, 26.2, 24.4, 23.6, 23.6, 23, 23, 22.2, 22.3], tn: [5.7, 6.4, 7.6, 8.9, 9.7, 10.3, 9.9, 10, 10.2, 9.1, 7.4, 6.4], pr: [8, 7, 10, 15, 46, 126, 167, 177, 175, 69, 9, 2], rd: [1, 1, 2, 3, 8, 15, 18, 19, 19, 8, 2, 1], et: [2.8, 3.4, 4.1, 4.5, 4.6, 4.1, 4.0, 3.9, 3.6, 3.3, 2.9, 2.7], rh: [56, 51, 46, 48, 56, 67, 71, 72, 73, 68, 62, 59] },
+  tlacopan: { tx: [22.2, 24.3, 26.2, 27.5, 27.3, 25.7, 24.7, 24.6, 23.7, 23.4, 22.8, 22.4], tn: [8.3, 9.5, 11.1, 13.1, 13.7, 13.8, 13, 13.2, 13.1, 11.8, 9.9, 8.4], pr: [12, 6, 12, 24, 59, 133, 174, 176, 158, 71, 17, 5], rd: [3, 2, 4, 7, 11, 16, 22, 21, 18, 10, 4, 1], et: [2.7, 3.4, 4.0, 4.4, 4.4, 4.1, 3.9, 3.8, 3.4, 3.2, 2.8, 2.6], rh: [56, 51, 46, 48, 56, 67, 71, 72, 73, 68, 62, 59] },
+  milpaalta: { tx: [18.7, 20, 21.6, 22.7, 22.4, 20.9, 19.8, 19.8, 19, 18.9, 18.8, 18.7], tn: [5.2, 6.3, 7.7, 9.3, 9.6, 9.8, 9.5, 9.6, 9.4, 8.1, 6.7, 5.7], pr: [9, 9, 18, 32, 55, 116, 125, 154, 142, 63, 17, 10], rd: [2, 2, 3, 5, 9, 15, 17, 19, 16, 8, 3, 1], et: [2.4, 2.9, 3.5, 3.8, 3.8, 3.5, 3.3, 3.2, 2.9, 2.7, 2.4, 2.3], rh: [56, 51, 46, 48, 56, 67, 71, 72, 73, 68, 62, 59] },
   reykjavik: { tx: [3.2, 3.3, 4.2, 6.9, 10.1, 13.0, 14.9, 14.1, 11.4, 7.6, 4.7, 3.3], tn: [-1.7, -1.9, -1.3, 1.0, 4.0, 7.2, 9.1, 8.6, 6.2, 2.7, -0.1, -1.6], pr: [87, 91, 81, 59, 53, 43, 50, 65, 87, 80, 87, 95], rd: [15, 15, 14, 12, 11, 9, 10, 12, 15, 13, 14, 15], et: [0.05, 0.3, 0.7, 1.4, 2.1, 2.5, 2.4, 1.9, 1.1, 0.4, 0.1, 0.02], rh: [78, 77, 76, 74, 75, 78, 80, 82, 79, 78, 78, 78] },
   // Hveragerði: Temperatur nahe an Reykjavík, durch die Berge deutlich nasser; Regen und Tage geschätzt nach Eyrarbakki und Umgebung
   hveragerdi: { tx: [2.7, 2.9, 4.0, 7.0, 10.4, 13.2, 15.0, 14.3, 11.3, 7.2, 4.2, 2.8], tn: [-2.9, -2.9, -2.2, 0.4, 3.5, 6.9, 8.8, 8.0, 5.2, 1.7, -1.1, -2.7], pr: [145, 135, 130, 100, 90, 80, 85, 115, 140, 145, 140, 150], rd: [17, 16, 16, 14, 13, 12, 13, 14, 17, 17, 16, 17], et: [0.05, 0.3, 0.7, 1.4, 2.1, 2.5, 2.4, 1.9, 1.1, 0.4, 0.1, 0.02], rh: [81, 80, 79, 77, 77, 80, 82, 84, 82, 81, 81, 81] },
@@ -10555,7 +10678,10 @@ const LOCS = {
   akureyri: { n: 'Akureyri', lat: 65.68, lon: -18.1, reg: 'is', tz: 0, clim: KLIMA.akureyri, pvm: [0.05, 0.65, 2.1, 3.6, 4.2, 4.15, 3.75, 3.05, 2.1, 0.95, 0.15, 0.01] },
   lowereast: { n: 'Lower East Side', lat: 40.72, lon: -73.99, reg: 'nyc', tz: -5, clim: KLIMA.centralpark, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] }, // pvm geschätzt
   astoria: { n: 'Astoria', lat: 40.77, lon: -73.92, reg: 'nyc', tz: -5, clim: KLIMA.laguardia, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] },
-  jamaicabay: { n: 'Jamaica Bay', lat: 40.64, lon: -73.83, reg: 'nyc', tz: -5, clim: KLIMA.jfk, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] }
+  jamaicabay: { n: 'Jamaica Bay', lat: 40.64, lon: -73.83, reg: 'nyc', tz: -5, clim: KLIMA.jfk, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] },
+  xochimilco: { n: 'Xochimilco', lat: 19.26, lon: -99.1, reg: 'xoc', tz: -6, clim: KLIMA.xochimilco, pvm: [4.9, 5.4, 5.8, 5.5, 5.2, 4.6, 4.6, 4.6, 4.3, 4.5, 4.7, 4.6] },
+  tlacopan: { n: 'Tlacopan', lat: 19.46, lon: -99.19, reg: 'xoc', tz: -6, clim: KLIMA.tlacopan, pvm: [4.9, 5.4, 5.8, 5.5, 5.2, 4.6, 4.6, 4.6, 4.3, 4.5, 4.7, 4.6] },
+  milpaalta: { n: 'Malacachtepec', lat: 19.19, lon: -99.02, reg: 'xoc', tz: -6, clim: KLIMA.milpaalta, pvm: [4.9, 5.4, 5.8, 5.5, 5.2, 4.6, 4.6, 4.6, 4.3, 4.5, 4.7, 4.6] }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
@@ -11691,47 +11817,6 @@ const treeCan = (t, tr, o, d) => {
   }
   return '';
 };
-// ---------- Bäume ohne Obst (Etappe W, I11): Modell ----------
-// GARD.wald = [{ id: 'W1', k, x, z, y, d }]: gepflanzt als junger Baum von gut zwei Metern, danach wächst er Jahr für Jahr. Welche Arten es gibt, steht im
-// Regionen-Paket (`wald`). Wirkung: Schatten und Wurzeln wie beim Obstbaum (40-simulation.js), Herbstlaub für den Kompost (28d-kompost.js), Linde für die
-// Bienen, Eichelhäher, Specht und Eichhörnchen. Walnuss hemmt Tomaten und Verwandte über den Wurzeln.
-// rate: Zuwachs in m je Jahr, max: Endhöhe, breit: Kronenradius je Meter Höhe, stamm: Anteil des Stamms, dicht: wie viel Licht die Krone nimmt,
-// laub: Tage von Austrieb und Laubfall (ohne = immergrün), streu: 1 rottet gut, 0 rottet langsam. Zuwachs und Dichte sind geschätzt (docs/modell.md).
-const WALD = kat('WALD', {
-  linde: { n: 'Linde', rate: 0.35, max: 25, breit: 0.29, stamm: 0.28, dicht: 1, wurzel: 1.1, laub: [112, 296], streu: 1, bluete: [168, 188], farbe: 'blattgruen', herbst: 'ocker', t: mj('Blüht im Juni und Juli, dann summt der ganze Baum. Ihr Laub gibt guten Kompost.') },
-  birke: { n: 'Birke', rate: 0.6, max: 20, breit: 0.2, stamm: 0.3, dicht: 0.75, wurzel: 1.35, laub: [100, 290], streu: 1, rinde: 'papier', farbe: 'maigruen', herbst: 'ocker', t: 'Wächst schnell und lässt viel Licht durch. Ihre flachen Wurzeln trinken den Beeten das Wasser weg.' },
-  eiche: { n: 'Eiche', rate: 0.35, max: 30, breit: 0.34, stamm: 0.26, dicht: 1, wurzel: 0.9, laub: [122, 312], streu: 0, farbe: 'waldgruen', herbst: 'bronze', nuss: 1, t: 'Ein Baum für Generationen. Eichelhäher und Eichhörnchen kommen wegen der Eicheln. Das Laub rottet langsam.' },
-  walnuss: { n: 'Walnuss', rate: 0.45, max: 22, breit: 0.36, stamm: 0.28, dicht: 1, wurzel: 1.1, laub: [128, 285], streu: 0, hemmt: 1, farbe: 'oliv', herbst: 'ocker', nuss: 1, t: 'Breite, kühle Krone. Tomaten, Kartoffeln und Paprika wachsen über ihren Wurzeln schlechter. Das Laub rottet langsam.' },
-  kiefer: { n: 'Kiefer', rate: 0.4, max: 25, breit: 0.22, stamm: 0.42, dicht: 0.8, wurzel: 0.9, streu: 0, rinde: 'terrakotta', farbe: 'waldgruen', nuss: 1, t: 'Immergrün, wirft auch im Winter Schatten. Die Nadeln rotten langsam und sind ein guter Mulch für Wege und Erdbeeren.' },
-  ahorn: { n: 'Fächerahorn', rate: 0.22, max: 7, breit: 0.4, stamm: 0.24, dicht: 0.85, wurzel: 0.8, laub: [105, 318], streu: 1, farbe: 'blattgruen', herbst: 'zinnober', t: 'Bleibt klein, wächst langsam und leuchtet im Herbst rot. Das Laub gibt guten Kompost.' },
-  pinie: { n: 'Pinie', rate: 0.4, max: 22, breit: 0.34, stamm: 0.6, dicht: 0.9, wurzel: 0.9, streu: 0, rinde: 'bronze', farbe: 'waldgruen', nuss: 1, t: 'Der Schirm sitzt hoch auf dem Stamm: Darunter bleibt Platz, und mittags ist es schattig. Die Nadeln rotten langsam.' },
-  zypresse: { n: 'Zypresse', rate: 0.45, max: 18, breit: 0.085, stamm: 0.05, dicht: 1, wurzel: 0.6, streu: 0, farbe: 'waldgruen', t: 'Schlank und dunkel, braucht kaum Platz und wirft nur einen schmalen Schatten.' },
-  steineiche: { n: 'Steineiche', rate: 0.25, max: 18, breit: 0.33, stamm: 0.25, dicht: 1, wurzel: 0.9, streu: 0, farbe: 'oliv', nuss: 1, t: 'Die immergrüne Eiche des Mittelmeers. Trockenheit macht ihr nichts, ihr Laub rottet langsam.' }
-});
-const WALDMAX = 3, WALDH0 = 2.2, WALDFEST = 3; // höchstens so viele Bäume, Höhe beim Pflanzen (m), nach so vielen Jahren lässt er sich nicht mehr umsetzen
-const HEMMT = kat('HEMMT', { T: 1, P: 1, I: 1, e: 1 }); // empfindlich gegen den Hemmstoff der Walnuss (Juglon)
-const waldListe = () => GARD.wald || [], waldById = (id) => waldListe().find((t) => t.id === id), waldArten = () => Object.keys(REG.wald || {}).filter((k) => WALD[k]);
-const waldName = (k) => ((REG.wald || {})[k] || {}).n || WALD[k].n;
-const waldAlt = (t, d) => Math.max(0, st.year - t.y + (Math.min(1, Math.max(0, (d - jt(110, 's')) / 90)) - (t.d > jt(200, 'm') ? 1 : 0))); // Jahrestriebe bis Tag d: Wuchs von Mai bis Juli
-const waldH = (k, a) => Math.min(10, WALD[k].max, WALDH0 + WALD[k].rate * Math.max(0, a - 1) + 0.12 * Math.min(1, a)); // im ersten Jahr wächst er vor allem an; über zehn Meter sprengt er den Garten, dann bleibt er stehen
-const waldLaub = (k, d) => { const L0 = WALD[k].laub, L = L0 && [jt(L0[0], 's'), jt(L0[1], 'a')]; return L ? SS(L[0] - 8, L[0] + 18, d) * (1 - SS(L[1] - 22, L[1] + 8, d)) : 1; };
-const waldGeo = (t, d) => { const W = WALD[t.k], H = waldH(t.k, waldAlt(t, d)), R = Math.max(0.3, W.breit * H), s = W.stamm * H; return { R, H, cy: (s + H) / 2, r: Math.min(R, (H - s) / 2), leaf: waldLaub(t.k, d) }; };
-// Krone als Kugeln für das Licht: [x, z, Höhe, Halbmesser]; schmale und hohe Kronen aus mehreren
-const waldKugeln = (d) => waldListe().flatMap((t) => { const g = waldGeo(t, d), W = WALD[t.k]; if (g.leaf < 0.03) return [[t.x, t.z, g.cy, 0]]; const r = g.R * Math.sqrt(W.dicht) * (0.75 + 0.25 * g.leaf), y0 = W.stamm * g.H, n = Math.max(1, Math.min(8, Math.round((g.H - y0) / (2.4 * g.R)))); return Array.from({ length: n }, (_, i) => [t.x, t.z, y0 + (g.H - y0) * (i + 0.5) / n, r * (n > 2 && i === n - 1 ? 0.6 : 1)]); });
-const waldWurzel = (t, c) => cl01(1 - Math.hypot(c.x - t.x, c.z - t.z) / (1.25 * waldGeo(t, 200).R + 0.6)) * WALD[t.k].wurzel * Math.min(1, (waldAlt(t, 200) + 2) / 6);
-let waldLc = {};
-const waldLauf = (k) => waldLc[k] || (waldLc[k] = Float32Array.from({ length: 368 }, (_, d) => (WALD[k].laub ? waldLaub(k, d) : 0.6)));
-const waldRootsOf = (c) => waldListe().map((t) => [waldWurzel(t, c), waldLauf(t.k)]).filter((q) => q[0] > 0.01);
-const waldHemm = (c, p) => (HEMMT[p.k] ? waldListe().reduce((f, t) => (WALD[t.k].hemmt ? f * (1 - 0.35 * Math.min(1, waldWurzel(t, c))) : f), 1) : 1);
-// Herbstlaub und Nadeln für den Kompost: Liter am Tag d, [alles, davon langsam]
-const waldStreu = (d) => { let a = 0, z = 0; waldListe().forEach((t) => { const W = WALD[t.k], g = waldGeo(t, 250), v = 110 * Math.pow(g.R / 1.1, 2) * W.dicht, q = W.laub ? (d > jt(200, 'm') + 50 ? v * Math.max(0, waldLaub(t.k, d - 1) - waldLaub(t.k, d)) : 0) : d > 240 && d < 300 ? v * 0.3 / 60 : 0; a += q; if (!W.streu) z += q; }); return [a, z]; };
-const waldBluete = (d) => waldListe().reduce((n, t) => { const b = WALD[t.k].bluete; return b && d >= jt(b[0], 's') && d <= jt(b[1], 's') ? n + Math.min(6, waldH(t.k, waldAlt(t, d))) : n; }, 0);
-// Vögel: Eichen locken den Eichelhäher, hohe Bäume den Specht
-const waldVogel = (k, d) => { const L = waldListe(); if (!L.length) return 1; const hoch = L.some((t) => waldH(t.k, waldAlt(t, d)) > 4); return k === 'haeher' && L.some((t) => WALD[t.k].nuss) ? (d > 240 ? 2 : 1.4) : k === 'specht' && hoch ? 1.7 : 1; };
-// steht ein Stamm im Weg?
-const waldNah = (x, z, r) => waldListe().some((t) => Math.hypot(t.x - x, t.z - z) < r + 0.3);
-const waldSig = () => (waldListe().length ? JSON.stringify([GARD.wald, st.year, SEAS().sh]) : '');
-const sanWald = (L) => (Array.isArray(L) ? L : []).filter((t) => t && typeof t === 'object' && Object.hasOwn(WALD, t.k)).slice(0, WALDMAX).map((t, i) => ({ id: 'W' + (i + 1), k: t.k, x: fin(t.x, -16, 16, 0), z: fin(t.z, -16, 16, 0), y: Math.round(fin(t.y, 1990, 2200, Y0)), d: Math.round(fin(t.d, 1, 366, 100)) }));
 // ---------- Strom vom Schuppendach (Roadmap Phase 6.5): Modell ----------
 // Ertrag je Tag = Modulleistung × Monatsertrag je kWp × Wetter × Ausrichtung × Schatten.
 // Monatsertrag je Standort aus dem PVGIS-Rechner der EU (PVGIS 5.3, abgerufen Dezember 2026): 1 kWp, 14 % Systemverluste,
@@ -13340,6 +13425,77 @@ const beetRand = (b) => {
   wand(w, 0, -(b.d + D) / 2, false); wand(w, 0, (b.d + D) / 2, false); wand(b.d, -(b.w + D) / 2, 0, true); wand(b.d, (b.w + D) / 2, 0, true);
   return G;
 };
+// ---------- Bild von Ufer, Beetstreifen und Kanälen (gelaende.kanal, Maße: 29k-kanal.js) ----------
+// Farben: das Paket nennt sie beim Namen (gelaende.kanal.farben), sonst Holz und Erde
+const KANF = Object.assign({ land: 'dunkelholz', pfahl: 'dunkelholz', ruten: ['bronze', 'holz'], steg: ['lehm', 'bronze'], glanz: 'schieferblau', boot: 'holz', innen: 'dunkelholz', bug: 'bronze' }, KAN && KAN.farben), kf = (n) => TOPF[n];
+const kanuG = new THREE.Group(); let glanz = null;
+// Land als Platten mit geflochtenem Rand, darunter das Wasser über die ganze Fläche
+const kanalBoden = (G) => {
+  const K = kanalPlan(), L = LAWN, rund = (q, r) => { const s = rrect(q.x1 - q.x0, q.z1 - q.z0, r); s.userData = q; return s; };
+  const platte = (sh, x, z, y, h, mat) => { const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 6 }), mat); m.rotation.x = -Math.PI / 2; m.position.set(x, y - h, z); G.add(m); return m; };
+  const ganz = rrect(L.w, L.d, L.r), bodenM = lam(kf(KANF.land)), tief = (REG.props && REG.props.slabBot) || STYLE.palette.rolle('K');
+  platte(ganz, L.x, L.z, -KANT, 0.1, lam(STYLE.topf[REG.farben.ui.wasser])).userData.wasser = 1; platte(ganz, L.x, L.z, -KANT - 0.1, 0.26, lam(/^#(?!ff00ff)/.test(tief) ? tief : TOPF.tinte));
+  K.land.forEach((q) => { const x = (q.x0 + q.x1) / 2, z = (q.z0 + q.z1) / 2; platte(rund(q, q.ufer ? 0.3 : 0.22), x, z, 0, 0.07, q.ufer ? lawnMats : [bodenM, lawnMats[1]]); platte(rund(q, q.ufer ? 0.3 : 0.22), x, z, -0.07, KANT + 0.05, lawnMats[1]); });
+  const T = bauTeile(G), pf = kf(KANF.pfahl), ru = KANF.ruten.map(kf), r = kroneRnd(57);
+  // Pfähle alle halbe Meter, dazwischen Ruten im Wechsel vor und hinter den Pfählen
+  const rand = (ax, az, bx, bz) => { const l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(l / 0.5)), ux = (bx - ax) / l, uz = (bz - az) / l, a = Math.atan2(-uz, ux);
+    for (let i = 0; i <= n; i++) { const u = l * i / n, h = KANT + 0.1 + r() * 0.1; T.rund(0.04, 0.05, h, 6, pf, ax + ux * u, h / 2 - KANT - 0.02, az + uz * u); }
+    for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { const u = l * (i + 0.5) / n, s = (i + k) % 2 ? 0.02 : -0.02; T.kasten(l / n + 0.03, 0.096, 0.045, ru[(KANF.muster ? Math.abs((i % 6) - 3) + k : i + k) % ru.length], ax + ux * u - uz * s, -KANT + 0.06 + k * 0.095, az + uz * u + ux * s, 0, a, 0); } };
+  K.land.forEach((q) => { const e = 0.02; rand(q.x0 + 0.15, q.z1 + e, q.x1 - 0.15, q.z1 + e); if (q.ufer) return; rand(q.x0 + 0.15, q.z0 - e, q.x1 - 0.15, q.z0 - e); rand(q.x0 - e, q.z0 + 0.15, q.x0 - e, q.z1 - 0.15); rand(q.x1 + e, q.z0 + 0.15, q.x1 + e, q.z1 - 0.15); });
+  // Stege aus halben Stämmen
+  K.stege.forEach((s) => { const n = 5; for (let i = 0; i < n; i++) T.rund(0.085, 0.085, s.z1 - s.z0 + (i % 2) * 0.12, 7, kf(KANF.steg[i % KANF.steg.length]), s.x + (i - (n - 1) / 2) * 0.165, 0.02, (s.z0 + s.z1) / 2, Math.PI / 2, 0, 0); [s.z0 + 0.1, s.z1 - 0.1].forEach((z) => T.rund(0.05, 0.05, 2 * STEGB, 6, pf, s.x, 0.0, z, 0, 0, Math.PI / 2)); });
+  // Seerosen und Schilf an ruhigen Stellen
+  const N = K.streifen, wo = N.slice(1).map((q) => [(q.x0 + N[N.indexOf(q) - 1].x1) / 2, q]).concat([[N[0].x0 - KAN.rand / 2, N[0]]]);
+  wo.forEach(([x, q], i) => { for (let k = 0; k < 7; k++) { const z = q.z0 + (q.z1 - q.z0) * (0.45 + 0.08 * k), px = x + (r() - 0.5) * (i < wo.length - 1 ? 0.8 : 0.3), g = 0.1 + r() * 0.07; T.rund(g, g, 0.012, 9, k % 3 ? TOPF.waldgruen : TOPF.blattgruen, px, -KANT + 0.012, z); if (k % 4 === 1) { T.geo(new THREE.IcosahedronGeometry(0.055, 0), TOPF.papier, px, -KANT + 0.05, z); T.geo(new THREE.IcosahedronGeometry(0.025, 0), TOPF.ocker, px, -KANT + 0.1, z); } } });
+  const schilf = (x, z) => { for (let k = 0; k < 13; k++) { const h = 0.7 + r() * 0.7, a = r() * 6.3, d = r() * 0.2, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d; T.geo(new THREE.ConeGeometry(0.022, h, 4), k % 3 ? TOPF.oliv : TOPF.maigruen, px, h / 2 - KANT, pz, (r() - 0.5) * 0.25, 0, (r() - 0.5) * 0.25); if (k % 4 === 0) T.rund(0.03, 0.03, 0.16, 6, TOPF.dunkelholz, px, h - KANT, pz); } };
+  schilf(L.x - L.w / 2 + 0.35, K.u + 0.5); schilf(L.x + L.w / 2 - 0.35, K.streifen[0].z1 - 0.4); schilf(L.x - L.w / 2 + 0.35, K.streifen[0].z1 + 0.2);
+  T.fertig();
+  // Lichtstreifen auf dem Wasser
+  const P = []; for (let i = 0; i < 700 && P.length < 60; i++) { const x = L.x + (r() - 0.5) * (L.w - 1.2), z = L.z + (r() - 0.5) * (L.d - 1); if (imWasser(x, z, -0.12)) P.push([x, z, 0.12 + r() * 0.3, r() * 6.3]); }
+  glanz = new THREE.InstancedMesh(TPGPLANE, matFarbe(kf(KANF.glanz)), P.length); glanz.frustumCulled = false; glanz.userData.P = P; G.add(glanz); glanzSetz(0);
+  kanuBau(); kanuG.position.set(...kanuOrt()); G.add(kanuG);
+};
+const TPGPLANE = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+const glanzSetz = (t) => { if (!glanz) return; const P = glanz.userData.P; bQ.identity(); P.forEach(([x, z, l, f], i) => { const a = 0.5 + 0.5 * Math.sin(t / 1100 + f); glanz.setMatrixAt(i, bM.compose(bP.set(x + 0.05 * Math.sin(t / 2300 + f), -KANT + 0.006, z), bQ, bS.set(l * (0.35 + 0.65 * a), 1, 0.022))); }); glanz.instanceMatrix.needsUpdate = true; };
+// Einbaum: flacher Boden, gerade Wände, vorn und hinten angehoben. Länge in x
+const kanuBau = () => {
+  teileWeg(kanuG); const T = bauTeile(kanuG), n = 12, l = 3.3, quer = (s) => { const e = Math.pow(Math.abs(s), 4), w = 0.4 - 0.2 * e, y0 = 0.02 + 0.2 * e, y1 = 0.27 + 0.13 * e; return [w, y0, y1]; };
+  const flaeche = (f, c) => { const pos = []; for (let i = 0; i < n; i++) { const a = -1 + 2 * i / n, b = a + 2 / n, A = f(a), B = f(b); for (let k = 0; k < A.length - 1; k++) pos.push(...A[k], ...B[k], ...A[k + 1], ...B[k], ...B[k + 1], ...A[k + 1]); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); T.geo(g, c); };
+  const x = (s) => s * l / 2, d = 0.05;
+  flaeche((s) => { const [w, a, b] = quer(s); return [[x(s), b, w], [x(s), a, w * 0.8], [x(s), a, -w * 0.8], [x(s), b, -w]]; }, kf(KANF.boot));
+  flaeche((s) => { const [w, a, b] = quer(s); return [[x(s), b, -w + d], [x(s), a + d, -w * 0.8 + d], [x(s), a + d, w * 0.8 - d], [x(s), b, w - d]]; }, kf(KANF.innen));
+  flaeche((s) => { const [w, , b] = quer(s); return [[x(s), b, w - d], [x(s), b, w]]; }, kf(KANF.bug)); flaeche((s) => { const [w, , b] = quer(s); return [[x(s), b, -w], [x(s), b, -w + d]]; }, kf(KANF.bug));
+  [-1, 1].forEach((s) => { const [w, a, b] = quer(1); T.kasten(0.12, b - a, 2 * w, kf(KANF.bug), s * (l / 2 - 0.02), (a + b) / 2, 0); });
+  // Korb und die Schöpfstange mit Beutel
+  T.rund(0.22, 0.17, 0.2, 12, TOPF.stroh, -0.75, 0.2, 0); T.rund(0.225, 0.225, 0.03, 12, TOPF.bronze, -0.75, 0.3, 0); T.rund(0.19, 0.19, 0.02, 12, TOPF.dunkelholz, -0.75, 0.29, 0);
+  T.stab([-1.2, 0.36, 0.2], [1.5, 0.42, -0.12], 0.022, TOPF.lehm, 6); T.geo(new THREE.TorusGeometry(0.14, 0.018, 5, 12), TOPF.dunkelholz, 1.5, 0.42, -0.12, Math.PI / 2); T.geo(new THREE.ConeGeometry(0.13, 0.22, 8), TOPF.sand, 1.5, 0.31, -0.12, Math.PI);
+  T.fertig();
+};
+// Liegeplatz: im Kanal vor dem Ufer, zwischen den ersten beiden Stegen
+const kanuOrt = () => { const K = kanalPlan(), s = K.stege; return [s.length > 1 ? (s[0].x + s[1].x) / 2 : s[0].x + 2.4, -KANT - 0.06, K.u + KAN.kanal / 2]; };
+const kanalTick = (t) => { if (!KAN || REDUCE) return; glanzSetz(t); const o = kanuOrt(); kanuG.position.y = o[1] + 0.012 * Math.sin(t / 900); kanuG.rotation.z = 0.012 * Math.sin(t / 1300); };
+// Strohhütte: Wände aus Rohr, unten mit Lehm beworfen, dickes Walmdach aus Strohlagen, eine Matte als Tür
+const xacalliBuild = (G, kit, S) => {
+  const W = S.w, D = S.d, H = S.h * 0.86, T = bauTeile(G), fz = D / 2, r = kroneRnd(23), lehm = kit.col.wall || TOPF.lehm, stroh = kit.col.roof || TOPF.stroh, matte = kit.col.door, pf = kit.col.frame, dach2 = KANF.dach && kf(KANF.dach), tb = 0.8, th = 1.5, tx = -0.18 * W;
+  T.kasten(W + 0.5, 0.1, D + 0.5, TOPF.bronze, 0, 0.05, 0); T.kasten(W - 0.06, H - 0.1, D - 0.06, TOPF.dunkelholz, 0, 0.1 + (H - 0.1) / 2, 0);
+  // Wände: senkrechte Rohre, darüber der Lehm bis Brusthöhe; vorn bleibt die Tür frei
+  const wand = (l, x, z, ry, tuer) => { const c = Math.cos(ry), s = Math.sin(ry), an = (u, v) => [x + u * c + v * s, z - u * s + v * c], n = Math.round(l / 0.085), auf = (u) => tuer && Math.abs(u - tx) < tb / 2 + 0.03;
+    for (let i = 0; i <= n; i++) { const u = -l / 2 + l * i / n; if (auf(u)) continue; const [px, pz] = an(u, 0.01); T.rund(0.034, 0.036, H - 0.1, 5, i % 3 ? TOPF.sand : TOPF.stroh, px, 0.1 + (H - 0.1) / 2, pz); }
+    (tuer ? [[-l / 2, tx - tb / 2 - 0.05], [tx + tb / 2 + 0.05, l / 2]] : [[-l / 2, l / 2]]).forEach(([a, b]) => { if (b - a < 0.05) return; const [px, pz] = an((a + b) / 2, 0.03); T.kasten(b - a, 0.95, 0.075, lehm, px, 0.1 + 0.475, pz, 0, ry, 0); [0.98, H - 0.2].forEach((y) => { const [qx, qz] = an((a + b) / 2, 0.06); T.kasten(b - a, 0.045, 0.05, pf, qx, 0.1 + y, qz, 0, ry, 0); }); }); };
+  wand(W, 0, fz, 0, true); wand(W, 0, -fz, Math.PI); wand(D, W / 2, 0, Math.PI / 2); wand(D, -W / 2, 0, -Math.PI / 2);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => T.rund(0.075, 0.085, H + 0.05, 8, pf, a * W / 2, H / 2 + 0.05, b * fz));
+  [-1, 1].forEach((s) => T.rund(0.05, 0.05, th, 7, pf, tx + s * (tb / 2 + 0.03), 0.1 + th / 2, fz + 0.03)); T.kasten(tb + 0.2, 0.09, 0.1, pf, tx, 0.1 + th + 0.03, fz + 0.03);
+  T.rund(0.075, 0.075, tb + 0.06, 10, matte, tx, 0.1 + th - 0.08, fz + 0.1, 0, 0, Math.PI / 2); T.kasten(tb, 0.24, 0.02, matte, tx, 0.1 + th - 0.24, fz + 0.1); // hochgerollte Matte
+  // Dach: Walm aus Lagen, jede steht ein Stück über die nächste hinaus
+  const lagen = 7, ue = 0.42, hd = D * 0.72, f = (k) => { const v = k / lagen; return [W / 2 + ue - v * (W * 0.32 + ue), D / 2 + ue - v * (D / 2 + ue - 0.05), H - 0.12 + v * (hd + 0.12)]; };
+  for (let k = 0; k < lagen; k++) { const [a, b, y0] = f(k), [a1, b1, y1] = f(k + 1), e = 0.055, y = y0 - 0.05, pos = [], P0 = [[-a - e, b + e], [a + e, b + e], [a + e, -b - e], [-a - e, -b - e]], P1 = [[-a1, b1], [a1, b1], [a1, -b1], [-a1, -b1]];
+    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, A = [P0[i][0], y, P0[i][1]], B = [P0[j][0], y, P0[j][1]], C = [P1[j][0], y1, P1[j][1]], E = [P1[i][0], y1, P1[i][1]], U = [P0[i][0] * 0.96, y - 0.09, P0[i][1] * 0.96], V = [P0[j][0] * 0.96, y - 0.09, P0[j][1] * 0.96]; pos.push(...A, ...B, ...C, ...A, ...C, ...E, ...U, ...V, ...B, ...U, ...B, ...A); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); T.geo(g, dach2 ? (k % 3 === 1 ? dach2 : stroh) : k % 2 ? stroh : stroh + '|0.93');
+    // einzelne Halme am Saum
+    for (let i = 0; i < 26; i++) { const s = i % 4, u = (r() - 0.5) * 2, q = s % 2 ? [(s === 1 ? 1 : -1) * (a + e), u * b] : [u * a, (s ? -1 : 1) * (b + e)]; T.kasten(0.03, 0.14 + r() * 0.08, 0.03, stroh + '|0.82', q[0], y - 0.08, q[1]); } }
+  const [fa, , fy] = f(lagen); T.rund(0.11, 0.11, 2 * fa + 0.3, 9, stroh + '|0.85', 0, fy, 0, 0, 0, Math.PI / 2); for (let i = 0; i < 6; i++) T.kasten(0.04, 0.27, 0.27, pf, -fa + (i + 0.5) * fa / 3, fy, 0);
+  T.fertig(); G.userData.top = fy + 0.1; G.userData.solar = []; return { W, D, H, top: fy + 0.1 };
+};
 // ---------- three.js ----------
 const SZC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 const LIC = STYLE.g('licht'), NAC = STYLE.g('nach'); // Renderer, Licht und Nachbearbeitung (00g-stil-licht.js)
@@ -13391,7 +13547,8 @@ const buildGround = () => {
   clearG(groundG); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; LAWN.z = -0.2;
   const schicht = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].bodenSchichten);
   const sh = rrect(LAWN.w, LAWN.d, LAWN.r);
-  if (schicht) {
+  if (KAN) kanalBoden(groundG);
+  else if (schicht) {
     const cap = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false, curveSegments: 10 }), lawnMats);
     cap.rotation.x = -Math.PI / 2; cap.position.set(LAWN.x, -0.06, LAWN.z); groundG.add(cap);
     const mid = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelEnabled: false, curveSegments: 10 }), lawnMats[1]);
@@ -13426,7 +13583,7 @@ const buildGround = () => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), pathMat); m.rotation.x = -Math.PI / 2; if (a) m.rotation.z = -a * Math.PI / 180; m.position.set(px, 0.003, pz); groundG.add(m);
     }
   });
-  if (!regCan('lawn')) {
+  if (!regCan('lawn') && !KAN) {
     // Flache Steine & Geröll locker auf der kargen Terrasse verteilt
     const rocks = [TOPF.schiefer, TOPF.schiefer, TOPF.sand, TOPF.schiefer];
     let qr = 313; const rrn = () => { qr = (qr * 16807) % 2147483647; return qr / 2147483647; };
@@ -13440,7 +13597,7 @@ const buildGround = () => {
   }
   const x0 = LAWN.x - LAWN.w / 2, x1 = LAWN.x + LAWN.w / 2, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2;
   // Himmelsrichtungen am Rand, aber nicht unter Beeten, Kompost oder Schuppen: sonst die nächste freie Stelle
-  const hid = (x, z) => BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || tankNah(x, z, 0.1) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (amHaus() ? x < gRect().x0 || imBach(x, z, 0.15) : Math.abs(x - GARD.shed.x) < (GARD.shed.rot % 180 ? 0.7 : 1.5) && Math.abs(z - GARD.shed.z) < (GARD.shed.rot % 180 ? 1.5 : 0.7));
+  const hid = (x, z) => imWasser(x, z, 0.2) || BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || tankNah(x, z, 0.1) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (amHaus() ? x < gRect().x0 || imBach(x, z, 0.15) : Math.abs(x - GARD.shed.x) < (GARD.shed.rot % 180 ? 0.7 : 1.5) && Math.abs(z - GARD.shed.z) < (GARD.shed.rot % 180 ? 1.5 : 0.7));
   const spot = (x, z) => { if (!hid(x, z)) return [x, z]; let best = [x, z], bd = 1e9; for (let px = x0 + 0.35; px <= x1 - 0.35; px += 0.1) for (let pz = z0 + 0.35; pz <= z1 - 0.35; pz += 0.1) { const dd = Math.hypot(px - x, pz - z); if (dd < bd && !hid(px, pz)) { bd = dd; best = [px, pz]; } } return best; };
   [['N', LAWN.x + 0.9, z0 + 0.3], ['O', x1 - 0.35, LAWN.z + 0.07], ['S', LAWN.x, z1 - 0.35], ['W', x0 + 0.35, LAWN.z - 1.7 * fz]].forEach(([t, x, z]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), letterT[t]); m.rotation.x = -Math.PI / 2; const [px, pz] = spot(x, z); m.position.set(px, 0.006, pz); groundG.add(m); });
 };
@@ -13906,7 +14063,7 @@ const tuerTick = (dt) => {
   const L = shedBody.userData.tueren; if (L && L.length && shedBody.visible) { const t = L[0].userData.tuer, [px, pz] = shedW(t.x, SHED.d / 2 + 0.3); zu('shed', L, nah(px, pz, 1) || (trocken && tx >= 8) ? 1 : 0); }
 };
 const shedBuild = (G, kit, fein) => {
-  teileWeg(G); G.scale.setScalar(fein || 1); if (stilOf(kit) === 'engawa') return engawaBuild(G, kit, shedDim(kit)); if (stilOf(kit) === 'kiste') return kisteBuild(G);
+  teileWeg(G); G.scale.setScalar(fein || 1); if (stilOf(kit) === 'engawa') return engawaBuild(G, kit, shedDim(kit)); if (stilOf(kit) === 'kiste') return kisteBuild(G); if (stilOf(kit) === 'xacalli') return xacalliBuild(G, kit, shedDim(kit));
   const S = shedDim(kit), W = S.w, D = S.d, H = S.h, stil = stilOf(kit), T = bauTeile(G), solar = [], fz = D / 2;
   const rust = stil === 'rustico', naya = stil === 'naya', holzTon = FT.bronze;
   const hx = (c) => (typeof c === 'number' ? '#' + c.toString(16).padStart(6, '0') : c), wand = kit.col.wall || hx({ holz: SHBC.wandHolz, blech: SHBC.wandBlech, stein: SHBC.wandPutz }[kit.wall]), dach = kit.col.roof || SHEDCOVER[kit.cover].c, rahmen = kit.col.frame, tuer = kit.col.door;
@@ -14018,7 +14175,7 @@ const shedPt = (k) => { const [lx, ly, lz] = shedSock(k); return new THREE.Vecto
 let shedKey = '';
 const shedTick = () => { const key = JSON.stringify([kitOf(), shedDim(), amHaus() && veranda().stufen, tankArtK(), !!(GARD.ups && GARD.ups.tank500)]); if (key === shedKey) return; shedKey = key; shedApply(); if (typeof placeProps === 'function') placeProps(); };
 shedTick();
-// ---------- Bäume ohne Obst im Bild (45b-wald.js) ----------
+// ---------- Bäume ohne Obst im Bild (28m-wald.js) ----------
 // Gleicher Aufbau wie ein Obstbaum (TREES3 in 60-szene.js): Stamm, Äste und Laubkörper. Ausblenden, Antippen und Papierkarten laufen dadurch mit.
 // Körper der Krone: [x, z, unten, oben, Halbmesser, Form], Ort und Breite in Kronenradien, Höhe als Anteil der Krone
 const WALDKRONE = {
@@ -14032,6 +14189,7 @@ const WALDKRONE = {
   zypresse: [[0, 0, 0, 0.4, 0.9, 'busch'], [0, 0, 0.24, 0.66, 1, 'busch'], [0, 0, 0.5, 0.86, 0.82, 'busch'], [0, 0, 0.72, 1, 0.52, 'kegel']],
   goetterbaum: [[0, 0, 0.42, 1, 0.8, 'schirm'], [-0.48, 0.2, 0.1, 0.62, 0.58, 'schirm'], [0.5, -0.16, 0.2, 0.72, 0.56, 'schirm']],
   gleditschie: [[0, 0, 0.35, 1, 0.85, 'schirm'], [-0.5, -0.1, 0.05, 0.5, 0.6, 'haenge'], [0.5, 0.2, 0.1, 0.55, 0.6, 'haenge']],
+  ahuejote: [[0, 0, 0, 0.42, 0.95, 'busch'], [0, 0, 0.26, 0.7, 1, 'busch'], [0, 0, 0.54, 0.9, 0.86, 'oval'], [0, 0, 0.76, 1, 0.5, 'kegel']],
   steineiche: [[0, 0, 0, 1, 1, 'kugel']]
 };
 const waldKoerper = (T, t, H) => {
@@ -16524,7 +16682,7 @@ const animFauna = (t, dt) => {
   faunaG.visible = !st.roots;
   const d = Math.floor(st.day), dd = dI(d);
   if (isCozy() && FIG.act && FIG.act.pose === 'kneel') robinT = t + 7000; // das Rotkehlchen kommt, wenn jemand in der Erde arbeitet
-  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animRobo(t, dt); animEich(t, dt); animBoar(t, dt); animStrasse(t, dt); bachTick(t); animRast(t, dt); animSpass(t); animNutz(t, dt);
+  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animRobo(t, dt); animEich(t, dt); animBoar(t, dt); animStrasse(t, dt); bachTick(t); kanalTick(t); animRast(t, dt); animSpass(t); animNutz(t, dt);
   BIRDS.forEach((B) => animBird(B, t, dt, d, dd));
   animSwal(t, d, dd); animInsects(t, d, dd); animGround(t);
   // Katzenhaufen: der von heute erst, wenn die Katze fertig gescharrt hat
@@ -17536,7 +17694,7 @@ NBILD.taube = {
     });
   }
 };
-// ---------- Eichhörnchen: Gast an großen Bäumen mit Eicheln, Nüssen oder Zapfen (45b-wald.js) ----------
+// ---------- Eichhörnchen: Gast an großen Bäumen mit Eicheln, Nüssen oder Zapfen (28m-wald.js) ----------
 // Nur Bild, keine Wirkung im Modell. Es hält keinen Winterschlaf und versteckt im Herbst Vorräte im Boden.
 const EHOERN = { m: mkFlat(0.3, 0.225), x: 0, z: 0, st: 'sit', path: [], walk: 0, t0: 0, next: 0, da: -1, baum: null };
 const drawEich = (g, pose, f) => {
@@ -24157,7 +24315,7 @@ const hPlaceStart = (k) => {
 // Wer das Beet größer oder kleiner machen will, baut die Hülle vorher ab
 const hFest = (id) => { const s = specOf(id); if (!s || !s.huelle) return false; toast('Über dem Beet steht ' + HUELLE[s.huelle.k].a.replace('den ', 'der ') + '. Zum Ändern der Größe erst abbauen.'); return true; };
 ['bedW', 'bedD', 'bedH', 'bedType'].forEach((k) => { const alt = ACT[k]; ACT[k] = (el) => { if (!hFest(el.dataset.id)) alt(el); }; });
-// ---------- Bäume ohne Obst: aussuchen, Platz wählen, ansehen, umsetzen, fällen (Rechnung: 45b-wald.js) ----------
+// ---------- Bäume ohne Obst: aussuchen, Platz wählen, ansehen, umsetzen, fällen (Rechnung: 28m-wald.js) ----------
 CMD.waldPflanz = (k, x, z, von) => {
   if (!WALD[k] || (!von && waldListe().length >= WALDMAX)) return null; pushUndo(); GARD.wald = waldListe().slice(); let t = von && waldById(von);
   if (t) { GARD.wald = GARD.wald.map((q) => (q.id === von ? (t = Object.assign({}, q, { x, z })) : q)); } else { let n = 1; while (waldById('W' + n)) n++; t = { id: 'W' + n, k, x, z, y: st.year, d: today() }; GARD.wald.push(t); }
@@ -27275,7 +27433,7 @@ const growSince = (a, b) => { // Wachstum zwischen zwei fortlaufenden Tagen
   return ya === yb ? at(db) - at(da) : GROW[366] - at(da) + (yb - ya - 1) * GROW[366] + at(db);
 };
 const grassH = (i, now) => 1 - Math.exp(-growSince(MEAD.cut[i], now) / 22); // 0 frisch gemäht, gegen 1 hohe Wiese
-const inLawn = (x, z, m) => { const hw = LAWN.w / 2 - m, hd = LAWN.d / 2 - m, r = Math.max(0, LAWN.r - m), dx = Math.abs(x - LAWN.x), dz = Math.abs(z - LAWN.z); if (dx > hw || dz > hd) return false; if (dx > hw - r && dz > hd - r) return Math.hypot(dx - (hw - r), dz - (hd - r)) <= r; return true; };
+const inLawn = (x, z, m) => { const hw = LAWN.w / 2 - m, hd = LAWN.d / 2 - m, r = Math.max(0, LAWN.r - m), dx = Math.abs(x - LAWN.x), dz = Math.abs(z - LAWN.z); if (dx > hw || dz > hd || imWasser(x, z, Math.max(0, m))) return false; if (dx > hw - r && dz > hd - r) return Math.hypot(dx - (hw - r), dz - (hd - r)) <= r; return true; };
 const onPath = (x, z) => PATHR.some((p) => { const a = -p.a * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = x - p.x, dz = z - p.z, u = dx * c + dz * s, v = -dx * s + dz * c; return Math.abs(u) < p.w / 2 + 0.05 && Math.abs(v) < p.d / 2 + 0.05; });
 // Grashalm-Büschel: drei schmale Halme über Kreuz
 const tuftGeo = (() => { // fünf schmale Halme, nach außen geneigt; Normalen nach oben, damit sie wie der Rasen beleuchtet werden; Spitzen heller

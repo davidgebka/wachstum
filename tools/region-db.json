@@ -1,14 +1,15 @@
 {
   "meta": {
     "version": "0.87",
-    "generatedAt": "2026-12-25T21:18:16.426Z",
+    "generatedAt": "2026-12-25T22:23:28.630Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
       "is",
       "jp",
       "lig",
-      "nyc"
+      "nyc",
+      "xoc"
     ]
   },
   "regions": {
@@ -18527,6 +18528,2448 @@
         ]
       },
       "_file": "prototype/src/js/15-region-nyc.js"
+    },
+    "xoc": {
+      "n": "Xochimilco",
+      "gardenName": "Nochinan",
+      "loc0": "xochimilco",
+      "trees": [],
+      "crops": [
+        "l",
+        "B",
+        "Q",
+        "T",
+        "é",
+        "I",
+        "p",
+        "ñ",
+        "ĉ",
+        "ź"
+      ],
+      "tanks": [],
+      "komposte": [
+        "miete"
+      ],
+      "wald": {
+        "ahuejote": {}
+      },
+      "huelle": {
+        "kasten": {
+          "farbe": "holz"
+        },
+        "tunnel": {
+          "farbe": "schiefer"
+        },
+        "haus": {
+          "form": "glas",
+          "farbe": "waldgruen",
+          "sockel": "schiefer"
+        }
+      },
+      "rankhilfen": [
+        "pyramide"
+      ],
+      "labels": {
+        "tank": "Regentonne",
+        "tankPl": "Regentonnen",
+        "tankCrack": " Die Tonne hat einen Frostriss.",
+        "tank2Add": "Zweite Tonne aufstellen",
+        "tank2Del": "Zweite Tonne abbauen"
+      },
+      "gaeste": {
+        "e": [
+          142,
+          165
+        ],
+        "f": [
+          165,
+          200
+        ],
+        "o": [
+          1,
+          1
+        ],
+        "a": "Friert in kalten Wintern ab",
+        "r": "Friert in kalten Wintern ab",
+        "p": "Verträgt Winternässe und Dauerfrost nicht",
+        "d": [
+          205,
+          232
+        ],
+        "y": [
+          132,
+          165
+        ],
+        "i": [
+          132,
+          175
+        ],
+        "n": [
+          85,
+          150
+        ],
+        "g": [
+          80,
+          255
+        ],
+        "é": [
+          140,
+          165
+        ],
+        "ó": [
+          130,
+          180
+        ],
+        "á": [
+          130,
+          200
+        ],
+        "ú": "Die Sommer sind zu heiß und trocken",
+        "ö": [
+          1,
+          1
+        ],
+        "banane": "Erfriert im Winter",
+        "ü": [
+          195,
+          218
+        ],
+        "ò": [
+          110,
+          205
+        ],
+        "è": "Die Sommer sind meist zu kühl",
+        "ì": [
+          140,
+          160
+        ],
+        "ñ": [
+          105,
+          165
+        ],
+        "ù": [
+          140,
+          160
+        ],
+        "ź": [
+          125,
+          170
+        ],
+        "ĉ": [
+          105,
+          170
+        ],
+        "pfirsich": 1,
+        "maulbeere": 1,
+        "feige": 1,
+        "ume": 1,
+        "olive": "Erfriert bei strengem Frost",
+        "zitrone": "Erfriert schon bei leichtem Frost",
+        "kaki": "Der Herbst ist zu kurz, die Früchte reifen nicht",
+        "yuzu": "Erfriert bei strengem Frost"
+      },
+      "win": {
+        "W": [
+          140,
+          162
+        ],
+        "T": [
+          130,
+          165
+        ],
+        "b": [
+          135,
+          175
+        ],
+        "M": [
+          90,
+          165
+        ],
+        "B": [
+          125,
+          190
+        ],
+        "G": [
+          90,
+          250
+        ],
+        "K": [
+          85,
+          210
+        ],
+        "E": [
+          160,
+          205
+        ],
+        "C": [
+          80,
+          165
+        ],
+        "Z": [
+          70,
+          110
+        ],
+        "S": [
+          75,
+          235
+        ],
+        "F": [
+          215,
+          270
+        ],
+        "P": [
+          95,
+          135
+        ],
+        "Q": [
+          130,
+          160
+        ],
+        "R": [
+          1,
+          1
+        ],
+        "L": [
+          110,
+          170
+        ],
+        "U": [
+          135,
+          165
+        ],
+        "Y": [
+          130,
+          165
+        ],
+        "D": [
+          70,
+          245
+        ],
+        "N": [
+          70,
+          110
+        ],
+        "J": [
+          80,
+          190
+        ],
+        "X": [
+          95,
+          200
+        ],
+        "A": [
+          100,
+          175
+        ],
+        "H": [
+          75,
+          130
+        ],
+        "V": [
+          110,
+          170
+        ],
+        "I": [
+          140,
+          165
+        ],
+        "c": [
+          90,
+          260
+        ],
+        "t": [
+          100,
+          250
+        ],
+        "s": [
+          100,
+          250
+        ],
+        "m": [
+          90,
+          260
+        ],
+        "h": [
+          80,
+          115
+        ],
+        "u": [
+          75,
+          120
+        ],
+        "j": [
+          70,
+          115
+        ],
+        "q": [
+          70,
+          120
+        ],
+        "l": [
+          125,
+          162
+        ]
+      },
+      "cats": [],
+      "pets": {
+        "arten": [
+          "hund",
+          "katze"
+        ],
+        "start": [
+          {
+            "sp": "hund",
+            "n": "Wolle",
+            "fur": "schwarzweiss",
+            "ears": "schlapp"
+          }
+        ],
+        "def": {
+          "hund": {
+            "n": "Wolle",
+            "fur": "schwarzweiss",
+            "ears": "schlapp"
+          },
+          "katze": {
+            "n": "Minka",
+            "fur": "weiss"
+          },
+          "schildkroete": {
+            "n": "Schorsch",
+            "panzer": "oliv"
+          }
+        },
+        "names": {
+          "hund": [
+            "Wolle",
+            "Fiete",
+            "Bello",
+            "Emma",
+            "Balu",
+            "Rudi"
+          ],
+          "katze": [
+            "Minka",
+            "Findus",
+            "Mohrle",
+            "Mimi",
+            "Peterle",
+            "Socke"
+          ],
+          "schildkroete": [
+            "Schorsch",
+            "Frieda",
+            "Gustl",
+            "Trudi",
+            "Anton"
+          ]
+        }
+      },
+      "names": {
+        "figur": [
+          "Gertrud",
+          "Hannelore",
+          "Rosi",
+          "Erika",
+          "Lena",
+          "Mira",
+          "Aylin",
+          "Paula",
+          "Karl",
+          "Eugen",
+          "Jonas",
+          "Emre",
+          "Matthis",
+          "Toni",
+          "Kim",
+          "Luca"
+        ]
+      },
+      "gesten": [
+        {
+          "k": "look",
+          "p": 1
+        },
+        {
+          "k": "scrape",
+          "p": 0.6
+        },
+        {
+          "k": "stretch",
+          "p": 0.4
+        },
+        {
+          "k": "werkzeug",
+          "p": 0.6
+        },
+        {
+          "k": "notiz",
+          "p": 0.5,
+          "ort": "beet"
+        },
+        {
+          "k": "ferne",
+          "p": 0.5,
+          "wetter": "trocken"
+        }
+      ],
+      "unkraut": {
+        "stark": 1,
+        "arten": [
+          {
+            "n": "Vogelmiere",
+            "form": "teppich",
+            "c": "blattgruen",
+            "von": 1,
+            "bis": 170,
+            "t": "Keimt schon bei Kälte und deckt den Boden schnell. Essbar, schmeckt nach jungem Mais."
+          },
+          {
+            "n": "Giersch",
+            "form": "kraut",
+            "c": "waldgruen",
+            "von": 95,
+            "bis": 300,
+            "t": "Kommt aus kleinen Wurzelstücken wieder. Junge Blätter schmecken wie Petersilie."
+          },
+          {
+            "n": "Franzosenkraut",
+            "form": "kraut",
+            "c": "blattgruen",
+            "von": 150,
+            "bis": 295,
+            "t": "Mag lockeren, gut gedüngten Gemüseboden und stirbt beim ersten Frost."
+          },
+          {
+            "n": "Vogelmiere",
+            "form": "teppich",
+            "c": "blattgruen",
+            "von": 296,
+            "bis": 366,
+            "t": "Keimt im Herbst noch einmal."
+          }
+        ]
+      },
+      "fauna": {
+        "schnecke": {
+          "k": "igel",
+          "n": "Igel",
+          "pl": "Igel",
+          "a": "Ein",
+          "d": "Der",
+          "t": "Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er."
+        }
+      },
+      "momente": [
+        [
+          105,
+          "Aussaat im Freien"
+        ],
+        [
+          136,
+          "Eisheiligen vorbei"
+        ],
+        [
+          175,
+          "Johannistag"
+        ],
+        [
+          210,
+          "Haupternte"
+        ],
+        [
+          265,
+          "Kürbisse und Äpfel"
+        ],
+        [
+          315,
+          "Martinstag"
+        ]
+      ],
+      "robo": {},
+      "erweiterung": {
+        "n": "Nachbarstreifen",
+        "t": "Der Streifen im Osten liegt seit Jahren brach. Die Nachbarn geben ihn gern her, aber die Brombeeren haben ihn fest im Griff.",
+        "seite": "O",
+        "m": 6,
+        "bild": "brombeeren",
+        "schritte": [
+          [
+            "any",
+            3,
+            "Brombeeren roden"
+          ],
+          [
+            "frost",
+            4,
+            "Wurzeln ausgraben"
+          ],
+          [
+            "frost",
+            3,
+            "Boden lockern und ebnen"
+          ],
+          [
+            "frost",
+            2,
+            "Rasen ansäen"
+          ]
+        ]
+      },
+      "shedStyle": "xacalli",
+      "shed": {
+        "wall": [
+          "rohr"
+        ],
+        "roof": [
+          "sattel"
+        ],
+        "cover": [
+          "stroh"
+        ],
+        "door": [
+          "einfach"
+        ],
+        "win": [
+          "kein"
+        ],
+        "col": {
+          "wall": [
+            "#d45c2a",
+            "#f5ebd2",
+            "#6fb0b5"
+          ],
+          "roof": [
+            "#f4c030",
+            "#f0c49b",
+            "#f5ebd2"
+          ],
+          "door": [
+            "#2a4468",
+            "#f5ebd2"
+          ],
+          "frame": [
+            "#1c1716",
+            "#543222"
+          ]
+        },
+        "kit": {
+          "size": "mittel",
+          "wall": "rohr",
+          "roof": "sattel",
+          "cover": "stroh",
+          "door": "einfach",
+          "win": "kein",
+          "col": {
+            "wall": "#d45c2a",
+            "roof": "#f4c030",
+            "door": "#2a4468",
+            "frame": "#1c1716"
+          }
+        }
+      },
+      "can": {
+        "lawn": false,
+        "power": false,
+        "tap": false
+      },
+      "view": {
+        "az": 135
+      },
+      "edge": {},
+      "style": "papier",
+      "farben": {
+        "liste": [
+          "papier",
+          "tinte",
+          "altrosa",
+          "indigo",
+          "meer",
+          "zinnober",
+          "ocker",
+          "dunkelholz",
+          "terrakotta",
+          "waldgruen",
+          "maigruen",
+          "stroh"
+        ],
+        "horizont": "altrosa",
+        "abstrakt": {
+          "farben": [
+            "papier",
+            "tinte",
+            "altrosa",
+            "indigo",
+            "meer",
+            "ocker"
+          ],
+          "rasen": "meer",
+          "horizont": "altrosa"
+        },
+        "ui": {
+          "ton": "meer",
+          "akzent": "zinnober",
+          "gut": "waldgruen",
+          "gold": "ocker",
+          "wasser": "indigo"
+        },
+        "kleid": {
+          "top": [
+            "papier",
+            "stroh",
+            "altrosa",
+            "zinnober",
+            "indigo",
+            "ocker"
+          ],
+          "pantsC": [
+            "papier",
+            "stroh",
+            "meer",
+            "indigo",
+            "zinnober",
+            "maigruen"
+          ],
+          "boots": [
+            "dunkelholz",
+            "terrakotta",
+            "stroh",
+            "ocker",
+            "zinnober",
+            "tinte"
+          ]
+        }
+      },
+      "ground": {
+        "soil": [
+          "#543222",
+          "#1c1716"
+        ],
+        "path": "#d45c2a",
+        "lawn": {
+          "win": "#6fb0b5",
+          "spr": "#6fb0b5",
+          "sum": "#6fb0b5",
+          "dry": "#6fb0b5",
+          "aut": "#6fb0b5",
+          "side": "#eb3626"
+        }
+      },
+      "scene": {
+        "sky": [
+          "#d98d96",
+          "#2a4468"
+        ],
+        "hemi": [
+          "#f5ebd2",
+          "#543222"
+        ],
+        "sun": "#f5ebd2",
+        "hill": [
+          "#d98d96",
+          "#2a4468"
+        ],
+        "haze": "#f5ebd2",
+        "hills": []
+      },
+      "props": {
+        "barrel": "#3d6597",
+        "scareCoats": [
+          "#3d6597",
+          "#3d862c",
+          "#d45c2a",
+          "#8c5432"
+        ],
+        "scareHats": [
+          "#fae0c8",
+          "#543222",
+          "#3d862c"
+        ]
+      },
+      "jahr": 1490,
+      "welt": "mesoamerika",
+      "monobloc": true,
+      "hedges": [],
+      "well": "pumpe",
+      "werkzeug": "stahl",
+      "scheuche": "stroh",
+      "frei": {
+        "n": "Süddeutschland",
+        "was": [
+          "over:walk"
+        ]
+      },
+      "deko": {
+        "plastikstuhl": {
+          "n": "Gartenstuhl",
+          "c": "#e8ecee",
+          "c2": "#d9ccb0"
+        },
+        "monobloc": {
+          "n": "Weißer Monobloc",
+          "c": "#e8ecee",
+          "c2": "#d9ccb0"
+        },
+        "holzbank": {
+          "n": "Holzbank",
+          "c": "#b8784e",
+          "c2": "#8c5432"
+        },
+        "metalltisch": {
+          "n": "Metalltisch",
+          "c": "#9a9690",
+          "c2": "#3d6597"
+        },
+        "dusche": {
+          "n": "Außendusche",
+          "c": "#dba074",
+          "c2": "#3d6597"
+        },
+        "regal": {
+          "n": "Stahl-Holz-Regal",
+          "c": "#9a9690",
+          "c2": "#b8784e"
+        },
+        "brunnen": {
+          "n": "Schwengelpumpe",
+          "c": "#543222",
+          "c2": "#9a9690"
+        }
+      },
+      "chr": {
+        "hats": [],
+        "regen": {
+          "farbe": "ocker",
+          "schnitt": "knebel",
+          "stiefel": "ocker"
+        }
+      },
+      "anker": [
+        {
+          "k": "dach"
+        },
+        {
+          "k": "baum",
+          "max": 7
+        },
+        {
+          "k": "pfosten",
+          "max": 7
+        }
+      ],
+      "amb": [
+        {
+          "k": "glocke",
+          "von": 1,
+          "bis": 366,
+          "p": 0.45
+        },
+        {
+          "k": "grille",
+          "von": 155,
+          "bis": 260,
+          "p": 1.4
+        }
+      ],
+      "music": {
+        "voice": "classic",
+        "takt": 6,
+        "zweit": -2,
+        "scale": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11
+        ],
+        "penta": [
+          0,
+          2,
+          4,
+          7,
+          9
+        ],
+        "progs": [
+          [
+            0,
+            4,
+            4,
+            0
+          ],
+          [
+            0,
+            3,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "rootOff": 0,
+        "bpmScale": 1.35,
+        "densScale": 1,
+        "weisen": [
+          {
+            "n": "Ländler",
+            "ak": [
+              0,
+              4,
+              4,
+              0
+            ],
+            "m": "4 . 7 . 9 . | 8 . 7 . 4 . | 8 . 6 . 4 . | 5 . 6 . 8 . | 10 . 8 . 6 . | 4 5 6 . 8 . | 9 . 7 . 4 . | 7 . . . . ."
+          },
+          {
+            "n": "Heimweg",
+            "ak": [
+              0,
+              3,
+              4,
+              0
+            ],
+            "m": "7 . 9 . 11 . | 9 . 7 . 4 . | 5 . 7 . 10 . | 9 . 7 . 5 . | 6 . 8 . 8 . | 9 8 6 . 4 . | 7 . 4 . 2 . | 0 . . . . ."
+          },
+          {
+            "n": "Stube",
+            "ak": [
+              0,
+              4,
+              4,
+              0
+            ],
+            "m": "2 . . 4 . . | 7 . . . . . | 6 . . 7 . . | 4 . . . . . | 8 . . 6 . . | 4 . 5 . 6 . | 7 . . 9 . . | 7 . . . . ."
+          }
+        ]
+      },
+      "birdCalls": [
+        {
+          "k": "chirp",
+          "p": 2
+        },
+        {
+          "k": "trill",
+          "p": 1
+        },
+        {
+          "k": "amsel",
+          "p": 1
+        },
+        {
+          "k": "meise",
+          "p": 2
+        },
+        {
+          "k": "rotk",
+          "p": 1
+        },
+        {
+          "k": "kuckuck",
+          "von": "kuckuckVon",
+          "bis": "kuckuckBis",
+          "p": 0.6
+        }
+      ],
+      "say": {},
+      "water": {
+        "quellen": [
+          {
+            "k": "kanal",
+            "n": "Kanal",
+            "art": "bach",
+            "foerder": "keine",
+            "t": "Aus dem Kanal nebenan, mit der Schale geschöpft."
+          }
+        ],
+        "geraete": [
+          {
+            "k": "kanne",
+            "n": "Schale",
+            "foerder": "hand",
+            "eff": 1,
+            "quellen": [
+              "kanal"
+            ]
+          }
+        ]
+      },
+      "intro": [],
+      "pause": {
+        "n": "Vesper",
+        "kopf": "Vesper machen",
+        "ort": [
+          "werkbank",
+          "schwelle",
+          "rasenrand",
+          "mauer",
+          "bank",
+          "stuhl"
+        ],
+        "heiss": [
+          "baum",
+          "werkbank",
+          "schwelle"
+        ],
+        "regen": [
+          "werkbank",
+          "schwelle"
+        ],
+        "schatten": 25,
+        "dauer": [
+          26,
+          48
+        ],
+        "essen": [
+          "brot",
+          "radi",
+          "brezel",
+          "speck",
+          "kaese"
+        ],
+        "trinken": [
+          "most",
+          "apfelsaft"
+        ],
+        "sprueche": [
+          "Zeit für ein Vesper, ha jo.",
+          "Brot, Käs und Most, mehr brauchts nicht.",
+          "Ein Radi, ein Stück Speck, so lässt sich's leben.",
+          "Ich setz mich kurz hin und schau den Pflanzen beim Wachsen zu.",
+          "Die Brezel ist noch warm. Das passt.",
+          "Erst hocke, dann schaffe.",
+          "Ein Schluck Apfelsaft, dann geht's weiter.",
+          "So ein Vesper schmeckt im Garten am besten.",
+          "Pause muss sein, die Beete laufen nicht davon.",
+          "Mei, ist das schön hier. Jetzt erst mal Brotzeit."
+        ]
+      },
+      "recipes": [
+        [
+          "erdbeer",
+          "Erdbeeren mit Sahne",
+          {
+            "R": 0.3
+          }
+        ],
+        [
+          "tomsal",
+          "Tomatensalat mit Basilikum",
+          {
+            "T": 0.5,
+            "b": 0.05
+          }
+        ],
+        [
+          "kohlrabi",
+          "Kohlrabi in Rahmsoße",
+          {
+            "K": 0.4
+          }
+        ],
+        [
+          "bohnen",
+          "Bohnensalat mit Zwiebeln",
+          {
+            "B": 0.3,
+            "Z": 0.05
+          }
+        ],
+        [
+          "kartsal",
+          "Kartoffelsalat",
+          {
+            "P": 1,
+            "Z": 0.1
+          }
+        ],
+        [
+          "suppe",
+          "Gemüsesuppe",
+          {
+            "C": 0.2,
+            "L": 0.3,
+            "P": 0.3
+          }
+        ],
+        [
+          "kuerbis",
+          "Kürbissuppe",
+          {
+            "Q": 1,
+            "Z": 0.05
+          }
+        ],
+        [
+          "lauch",
+          "Lauchkuchen",
+          {
+            "L": 0.4,
+            "Z": 0.1
+          }
+        ],
+        [
+          "gurke",
+          "Gurkensalat mit Dill",
+          {
+            "U": 1,
+            "X": 0.03
+          }
+        ],
+        [
+          "mangold",
+          "Mangold-Quiche",
+          {
+            "A": 0.6,
+            "Z": 0.05
+          }
+        ],
+        [
+          "bete",
+          "Rote-Bete-Salat",
+          {
+            "V": 0.5
+          }
+        ],
+        [
+          "paprika",
+          "Gefüllte Paprika",
+          {
+            "I": 0.6,
+            "T": 0.3
+          }
+        ],
+        [
+          "quark",
+          "Kartoffeln mit Kräuterquark",
+          {
+            "P": 0.6,
+            "c": 0.05
+          }
+        ],
+        [
+          "feld",
+          "Feldsalat mit Kartoffeldressing",
+          {
+            "F": 0.1,
+            "P": 0.2
+          }
+        ],
+        [
+          "datschi",
+          "Zwetschgendatschi",
+          {
+            "Zw": 1
+          }
+        ],
+        [
+          "kirsch",
+          "Kirschenmichel",
+          {
+            "Ki": 0.5
+          }
+        ],
+        [
+          "pfann",
+          "Pfannkuchen mit Apfelmus",
+          {
+            "n:ei": 3,
+            "Ap": 0.4
+          }
+        ],
+        [
+          "spinatei",
+          "Spinat mit Spiegelei",
+          {
+            "N": 0.3,
+            "P": 0.4,
+            "n:ei": 2
+          }
+        ],
+        [
+          "honigkuchen",
+          "Honigkuchen",
+          {
+            "n:honig": 0.5,
+            "n:ei": 2
+          }
+        ],
+        [
+          "hutzelbrot",
+          "Hutzelbrot",
+          {
+            "h:hutzeln": 1,
+            "h:apfelringe": 1
+          }
+        ],
+        [
+          "krautspatz",
+          "Krautspätzle",
+          {
+            "h:kohlrabikraut": 1,
+            "Z": 0.05
+          }
+        ],
+        [
+          "vesper",
+          "Vesperbrett mit Salzgurken",
+          {
+            "h:salzgurken": 1,
+            "D": 0.1
+          }
+        ],
+        [
+          "griess",
+          "Grießbrei mit Zwetschgen",
+          {
+            "h:zwetschgenglas": 1
+          }
+        ],
+        [
+          "nudeln",
+          "Nudeln mit Tomatensoße",
+          {
+            "h:tomatenglas": 1
+          }
+        ],
+        [
+          "rhabarber",
+          "Rhabarberkuchen",
+          {
+            "h": 0.8,
+            "n:ei": 3
+          }
+        ],
+        [
+          "traeuble",
+          "Träubleskuchen",
+          {
+            "j": 0.5,
+            "n:ei": 3
+          }
+        ]
+      ],
+      "kueche": {
+        "erdbeer": [
+          [
+            "750 g Erdbeeren",
+            "2 EL Zucker",
+            "1 TL Zitronensaft",
+            "200 ml Schlagsahne",
+            "1 Päckchen Vanillezucker"
+          ],
+          [
+            "Erdbeeren kurz waschen, erst danach die Kelche entfernen, große halbieren.",
+            "Mit Zucker und Zitronensaft mischen und 15 Minuten ziehen lassen.",
+            "Sahne mit dem Vanillezucker steif schlagen und dazu servieren."
+          ],
+          "lecker.de"
+        ],
+        "tomsal": [
+          [
+            "800 g reife Tomaten",
+            "1 kleine Zwiebel",
+            "2 EL Weinessig",
+            "4 EL Öl",
+            "1 Handvoll Basilikum",
+            "Salz, Pfeffer, 1 Prise Zucker"
+          ],
+          [
+            "Tomaten in Scheiben schneiden, den Stielansatz entfernen.",
+            "Zwiebel fein würfeln und mit Essig, Salz, Pfeffer und Zucker verrühren, dann das Öl unterschlagen.",
+            "Über die Tomaten geben und zehn Minuten ziehen lassen, nicht im Kühlschrank.",
+            "Basilikum erst zum Schluss zupfen."
+          ],
+          "lecker.de, familienkost.de"
+        ],
+        "kohlrabi": [
+          [
+            "3 Kohlrabi, etwa 700 g",
+            "1 kleine Zwiebel",
+            "2 EL Butter",
+            "1 EL Mehl",
+            "300 ml Gemüsebrühe",
+            "150 ml Sahne",
+            "Salz, Pfeffer, Muskat"
+          ],
+          [
+            "Kohlrabi schälen und in Stifte schneiden, die zarten Blätter hacken.",
+            "Zwiebel in Butter glasig dünsten, Kohlrabi kurz mitdünsten und mit Mehl bestäuben.",
+            "Brühe unter Rühren angießen und zugedeckt zehn bis zwölf Minuten garen.",
+            "Sahne zugeben, kurz einkochen lassen, mit Muskat würzen und die Blätter darüberstreuen."
+          ],
+          "kuechengoetter.de, lecker.de"
+        ],
+        "bohnen": [
+          [
+            "750 g grüne Buschbohnen",
+            "1 Zwiebel",
+            "3 Zweige Bohnenkraut",
+            "3 EL Weinessig",
+            "4 EL Öl",
+            "1 TL Zucker",
+            "Salz und Pfeffer"
+          ],
+          [
+            "Bohnen putzen und in Stücke brechen.",
+            "Mit dem Bohnenkraut in Salzwasser 10 bis 15 Minuten kochen. Roh sind Bohnen giftig, unter zehn Minuten reichen nicht.",
+            "Abgießen und eine halbe Tasse vom Sud aufheben. Zwiebel fein würfeln und mit Essig, Zucker, Salz, Pfeffer und Sud verrühren.",
+            "Über die warmen Bohnen geben, das Öl unterheben und zwei Stunden ziehen lassen."
+          ],
+          "lecker.de, utopia.de"
+        ],
+        "kartsal": [
+          [
+            "1 kg festkochende Kartoffeln",
+            "1 Zwiebel",
+            "300 ml kräftige Fleisch- oder Gemüsebrühe",
+            "4 EL Weinessig",
+            "1 TL Senf",
+            "5 EL Rapsöl",
+            "Salz, Pfeffer, 1 Prise Zucker"
+          ],
+          [
+            "Kartoffeln mit Schale kochen, noch heiß pellen und in dünne Scheiben schneiden.",
+            "Brühe mit fein gehackter Zwiebel, Essig, Senf, Salz, Pfeffer und Zucker aufkochen und über die warmen Kartoffeln gießen.",
+            "Zugedeckt eine Stunde ziehen lassen und dabei ab und zu wenden.",
+            "Erst jetzt das Öl unterheben. Der Salat muss glänzen und beim Rühren schmatzen."
+          ],
+          "kuechengoetter.de, schmeck-den-sueden.de"
+        ],
+        "suppe": [
+          [
+            "4 Möhren",
+            "1 große Stange Lauch",
+            "400 g Kartoffeln",
+            "1 Stück Sellerie",
+            "1 Zwiebel",
+            "2 EL Butter",
+            "1,4 l Brühe",
+            "Petersilie, Salz, Pfeffer"
+          ],
+          [
+            "Gemüse putzen und in gleich große Würfel schneiden, Lauch gründlich ausspülen.",
+            "Zwiebel in Butter dünsten, Möhren, Sellerie und Kartoffeln fünf Minuten mitdünsten.",
+            "Brühe angießen und 15 Minuten kochen, den Lauch in den letzten fünf Minuten.",
+            "Abschmecken und mit Petersilie bestreuen."
+          ],
+          "lecker.de, ages.at"
+        ],
+        "kuerbis": [
+          [
+            "1 Hokkaido-Kürbis, etwa 1 kg",
+            "1 Zwiebel",
+            "1 kleines Stück Ingwer",
+            "2 EL Butter",
+            "700 ml Gemüsebrühe",
+            "150 ml Sahne",
+            "Salz, Pfeffer, Kürbiskerne"
+          ],
+          [
+            "Kürbis waschen, entkernen und mit Schale würfeln. Ein Stückchen roh probieren: Schmeckt es bitter, den ganzen Kürbis wegwerfen, das ist giftig.",
+            "Zwiebel und Ingwer in Butter dünsten, den Kürbis kurz mitdünsten.",
+            "Brühe angießen, 20 Minuten weich kochen und fein pürieren.",
+            "Sahne einrühren, würzen und mit gerösteten Kürbiskernen servieren."
+          ],
+          "verbraucherzentrale.de, schmeck-den-sueden.de"
+        ],
+        "lauch": [
+          [
+            "300 g Mehl",
+            "15 g frische Hefe, 150 ml lauwarme Milch",
+            "40 g Butter, 1 TL Salz",
+            "4 Stangen Lauch, etwa 600 g",
+            "1 Zwiebel",
+            "150 g Speckwürfel",
+            "400 g saure Sahne",
+            "4 Eier",
+            "Kümmel, Muskat, Pfeffer"
+          ],
+          [
+            "Aus Mehl, Hefe, Milch, Butter und Salz einen Teig kneten und eine Stunde gehen lassen.",
+            "Speck auslassen, Zwiebel und Lauch in Ringen darin weich dünsten und abkühlen lassen.",
+            "Saure Sahne, Eier und Gewürze verrühren und den Lauch untermischen.",
+            "Teig in einer gefetteten Form von 28 cm mit Rand auslegen, füllen und bei 200 Grad etwa 40 Minuten backen, bis der Guss fest ist."
+          ],
+          "rewe.de, oetker.ch"
+        ],
+        "gurke": [
+          [
+            "2 Salatgurken",
+            "150 g saure Sahne",
+            "1 Bund Dill",
+            "3 EL Weinessig",
+            "3 EL Öl",
+            "1 TL Salz, 1 Prise Zucker, Pfeffer"
+          ],
+          [
+            "Gurken schälen, dünn hobeln, salzen und zehn Minuten stehen lassen, dann leicht ausdrücken.",
+            "Saure Sahne, Essig, Öl, Zucker und Pfeffer verrühren.",
+            "Dill hacken und mit der Soße unter die Gurken heben.",
+            "Gleich essen, sonst wird er wässrig. Schmeckt eine Gurke aus dem Garten bitter, nicht verwenden."
+          ],
+          "lecker.de, rewe.de"
+        ],
+        "mangold": [
+          [
+            "250 g Mehl",
+            "125 g kalte Butter",
+            "1 Ei, 1 Prise Salz",
+            "700 g Mangold",
+            "1 Zwiebel",
+            "200 g saure Sahne",
+            "3 Eier",
+            "100 g geriebener Bergkäse",
+            "Salz, Pfeffer, Muskat"
+          ],
+          [
+            "Mehl, Butter, Ei und Salz rasch verkneten, 30 Minuten kalt stellen und eine Form von 28 cm damit auslegen.",
+            "Mangoldstiele in Streifen mit der Zwiebel fünf Minuten dünsten, die Blätter zugeben, bis sie zusammenfallen. Gut abtropfen lassen.",
+            "Saure Sahne, Eier, Käse und Gewürze verrühren und mit dem Mangold mischen.",
+            "Auf den Teig geben und bei 190 Grad 35 bis 40 Minuten goldbraun backen."
+          ],
+          "madamecuisine.de, extra.orf.at"
+        ],
+        "bete": [
+          [
+            "800 g Rote Bete",
+            "1 säuerlicher Apfel",
+            "1 kleine Zwiebel",
+            "3 EL Apfelessig",
+            "4 EL Öl",
+            "1 EL geriebener Meerrettich",
+            "1/2 TL Kümmel, 1 TL Zucker, Salz"
+          ],
+          [
+            "Knollen waschen, nicht anschneiden, und mit Schale je nach Größe 45 bis 60 Minuten weich kochen.",
+            "Kalt abschrecken, die Schale mit den Händen abstreifen, am besten mit Handschuhen, und in Scheiben schneiden.",
+            "Essig, Öl, Meerrettich, Kümmel, Zucker und Salz verrühren, Apfel und Zwiebel fein würfeln.",
+            "Alles mischen und mindestens eine Stunde, besser über Nacht, ziehen lassen."
+          ],
+          "familienkost.de, kuechengoetter.de"
+        ],
+        "paprika": [
+          [
+            "4 große Paprika",
+            "500 g gemischtes Hackfleisch",
+            "70 g Reis",
+            "1 Ei",
+            "1 Zwiebel",
+            "500 g passierte Tomaten",
+            "250 ml Brühe",
+            "Salz, Pfeffer, Paprikapulver, 1 TL Zucker"
+          ],
+          [
+            "Reis halb gar kochen. Von den Paprika einen Deckel abschneiden und die Kerne entfernen.",
+            "Hackfleisch mit Reis, Ei, gehackter Zwiebel und Gewürzen mischen und locker einfüllen.",
+            "Tomaten, Brühe und Zucker in einem Topf aufkochen und die Paprika hineinstellen.",
+            "Zugedeckt 45 bis 50 Minuten sanft schmoren, bis das Fleisch ganz durch ist."
+          ],
+          "kuechengoetter.de, rewe.de"
+        ],
+        "quark": [
+          [
+            "1 kg festkochende Kartoffeln",
+            "500 g Quark",
+            "100 ml Milch",
+            "1 großes Bund Schnittlauch",
+            "1 kleine Zwiebel",
+            "Salz, Pfeffer, 2 EL Leinöl"
+          ],
+          [
+            "Kartoffeln waschen und mit Schale in Salzwasser 20 bis 25 Minuten kochen.",
+            "Quark mit Milch glatt rühren und mit Salz und Pfeffer würzen.",
+            "Schnittlauch in Röllchen und die fein gehackte Zwiebel unterheben.",
+            "Kartoffeln am Tisch pellen, dazu den Quark mit Leinöl beträufeln. Grüne Stellen großzügig wegschneiden."
+          ],
+          "familienkost.de, kuechengoetter.de"
+        ],
+        "feld": [
+          [
+            "200 g Feldsalat",
+            "1 große mehlige Kartoffel",
+            "1 Zwiebel",
+            "100 g Speckwürfel",
+            "150 ml heiße Brühe",
+            "3 EL Weinessig",
+            "4 EL Öl",
+            "1 TL Senf, Salz, Pfeffer"
+          ],
+          [
+            "Feldsalat gründlich waschen, die Wurzeln nur knapp abschneiden, damit die Rosetten halten.",
+            "Kartoffel weich kochen, pellen, noch heiß zerdrücken und mit Brühe, Essig, Senf und Öl zu einer sämigen Soße rühren.",
+            "Speck mit den Zwiebelwürfeln knusprig braten.",
+            "Salat erst am Tisch mit der lauwarmen Soße mischen und den Speck darübergeben."
+          ],
+          "kuechengoetter.de, utopia.de"
+        ],
+        "datschi": [
+          [
+            "450 g Mehl",
+            "20 g frische Hefe, 200 ml lauwarme Milch",
+            "80 g Butter, 80 g Zucker, 1 Ei",
+            "1,5 kg Zwetschgen",
+            "für die Streusel: 180 g Mehl, 90 g Butter, 90 g Zucker",
+            "1 TL Zimt"
+          ],
+          [
+            "Hefeteig kneten und eine Stunde an einem warmen Ort gehen lassen.",
+            "Auf einem gefetteten Blech ausrollen und noch einmal 15 Minuten gehen lassen.",
+            "Zwetschgen entsteinen, aufklappen und dicht wie Dachziegel stehend in den Teig drücken.",
+            "Streusel aus Mehl, Butter und Zucker darüberkrümeln und bei 180 Grad 35 bis 40 Minuten backen. Den Zimt zum Schluss."
+          ],
+          "neff-home.com, backdorf.de"
+        ],
+        "kirsch": [
+          [
+            "6 altbackene Brötchen",
+            "400 ml warme Milch",
+            "500 g Sauerkirschen, entsteint",
+            "3 Eier",
+            "80 g weiche Butter",
+            "100 g Zucker",
+            "1 TL Zimt, 50 g gemahlene Mandeln"
+          ],
+          [
+            "Brötchen in dünne Scheiben schneiden, mit der Milch übergießen und 20 Minuten einweichen.",
+            "Eier trennen. Butter, Zucker und Eigelb schaumig rühren, mit Zimt und Mandeln unter die Brötchen mischen.",
+            "Kirschen unterheben, Eiweiß steif schlagen und vorsichtig unterziehen.",
+            "In eine gefettete Form füllen und bei 180 Grad 45 bis 50 Minuten goldbraun backen. Warm mit Vanillesoße essen."
+          ],
+          "schmeck-den-sueden.de, utopia.de"
+        ],
+        "pfann": [
+          [
+            "250 g Mehl",
+            "500 ml Milch",
+            "3 Eier",
+            "1 Prise Salz",
+            "Butter zum Braten",
+            "1 kg Äpfel",
+            "100 ml Wasser, 2 EL Zucker, etwas Zitronensaft"
+          ],
+          [
+            "Äpfel schälen, entkernen, würfeln und mit Wasser, Zucker und Zitronensaft 15 Minuten weich kochen, dann zerdrücken.",
+            "Mehl, Salz und die Hälfte der Milch glatt rühren, dann Eier und restliche Milch zugeben und 20 Minuten quellen lassen.",
+            "In heißer Butter dünne Pfannkuchen von beiden Seiten goldbraun backen.",
+            "Mit dem Apfelmus bestreichen und aufrollen."
+          ],
+          "kuechengoetter.de, familienkost.de"
+        ],
+        "spinatei": [
+          [
+            "1 kg frischer Spinat",
+            "1 kg Kartoffeln",
+            "1 Zwiebel",
+            "1 EL Butter",
+            "150 ml Sahne",
+            "8 Eier",
+            "Salz, Pfeffer, Muskat"
+          ],
+          [
+            "Kartoffeln schälen und in Salzwasser gar kochen.",
+            "Spinat verlesen, mehrmals waschen und tropfnass in einem großen Topf zusammenfallen lassen, ausdrücken und grob hacken.",
+            "Zwiebel in Butter dünsten, Spinat und Sahne zugeben, fünf Minuten köcheln und mit Muskat würzen.",
+            "Eier in der Pfanne braten und auf dem Spinat servieren."
+          ],
+          "lecker.de, lidl-kochen.de"
+        ],
+        "honigkuchen": [
+          [
+            "250 g Honig",
+            "125 g Butter",
+            "125 g Zucker",
+            "2 Eier",
+            "200 ml Sahne",
+            "500 g Mehl",
+            "1 Päckchen Backpulver",
+            "2 EL Lebkuchengewürz"
+          ],
+          [
+            "Honig, Butter und Zucker langsam erwärmen, bis alles flüssig ist, und abkühlen lassen.",
+            "Eier und Sahne unterrühren, dann Mehl, Backpulver und Gewürz.",
+            "Auf ein gefettetes Blech mit hohem Rand streichen und bei 175 Grad 25 bis 30 Minuten backen.",
+            "In Stücke schneiden und zwei Tage in der Dose durchziehen lassen. Nicht für Kinder unter einem Jahr."
+          ],
+          "lecker.de, utopia.de"
+        ],
+        "hutzelbrot": [
+          [
+            "200 g getrocknete Birnen (Hutzeln)",
+            "200 g Dörrzwetschgen, 200 g getrocknete Feigen",
+            "100 g Apfelringe, 100 g Rosinen",
+            "150 g Haselnüsse oder Walnüsse",
+            "250 g Roggenmehl, 250 g Weizenmehl",
+            "1 Würfel frische Hefe",
+            "150 g Honig",
+            "1 TL Zimt, 1 TL Anis, 1 Prise Salz"
+          ],
+          [
+            "Birnen und Zwetschgen über Nacht einweichen. Das Wasser aufheben und die Früchte klein schneiden.",
+            "Aus Mehl, Hefe, Honig, Salz, Gewürzen und etwa 250 ml vom warmen Fruchtwasser einen festen Teig kneten und eine Stunde gehen lassen.",
+            "Früchte und Nüsse einkneten, drei Laibe formen und noch einmal eine Stunde gehen lassen.",
+            "Bei 180 Grad 50 bis 60 Minuten backen, heiß mit Fruchtwasser bestreichen und einige Tage in ein Tuch gewickelt durchziehen lassen."
+          ],
+          "de.wikibooks.org, kuechengoetter.de"
+        ],
+        "krautspatz": [
+          [
+            "400 g Mehl",
+            "4 Eier",
+            "150 ml kaltes Wasser, 1 TL Salz",
+            "500 g Sauerkraut, mit Kohlrabikraut geht es genauso",
+            "1 große Zwiebel",
+            "150 g Speckwürfel",
+            "2 EL Butter, Pfeffer, Kümmel"
+          ],
+          [
+            "Mehl, Eier, Wasser und Salz mit dem Kochlöffel schlagen, bis der Teig Blasen wirft, und 15 Minuten ruhen lassen.",
+            "Durch die Presse oder vom Brett in kochendes Salzwasser schaben. Was oben schwimmt, abschöpfen und abtropfen lassen.",
+            "Speck und Zwiebel in Butter braun braten, das ausgedrückte Kraut zugeben und zehn Minuten mitbraten.",
+            "Spätzle unterheben und alles zusammen braten, bis sie leicht knusprig sind."
+          ],
+          "oekotest.de, kuechengoetter.de"
+        ],
+        "vesper": [
+          [
+            "400 g reifer Camembert",
+            "80 g weiche Butter",
+            "1 kleine Zwiebel",
+            "1 TL Paprikapulver, 1/2 TL Kümmel, Salz",
+            "1 Schuss Bier",
+            "1 Bund Radieschen",
+            "6 Salzgurken",
+            "Bauernbrot oder Brezeln"
+          ],
+          [
+            "Camembert mit der Gabel zerdrücken und mit der Butter vermengen.",
+            "Paprika, Kümmel, Salz und Bier unterrühren und eine Stunde kalt stellen.",
+            "Zwiebel erst kurz vor dem Essen fein hacken und unterheben, sonst wird sie bitter.",
+            "Mit Radieschen, Salzgurken und Brot auf ein Holzbrett legen."
+          ],
+          "lecker.de, gaumenfreundin.de"
+        ],
+        "griess": [
+          [
+            "1 l Milch",
+            "100 g Weichweizengrieß",
+            "3 EL Zucker",
+            "1 Päckchen Vanillezucker, 1 Prise Salz",
+            "1 Glas eingemachte Zwetschgen",
+            "1 EL Speisestärke, etwas Zimt"
+          ],
+          [
+            "Milch mit Zucker, Vanillezucker und Salz unter Rühren aufkochen.",
+            "Grieß langsam einrieseln lassen, zwei Minuten rühren und zugedeckt fünf Minuten quellen lassen.",
+            "Zwetschgen mit Saft erhitzen, die Stärke in kaltem Wasser anrühren und damit binden.",
+            "Brei in Teller geben und die warmen Zwetschgen mit Zimt darüber."
+          ],
+          "lecker.de, rewe.de"
+        ],
+        "nudeln": [
+          [
+            "500 g Nudeln",
+            "700 ml eingekochte Tomatensoße",
+            "1 Zwiebel",
+            "2 Knoblauchzehen",
+            "2 EL Öl",
+            "60 g geriebener Hartkäse",
+            "Salz, Pfeffer, Oregano"
+          ],
+          [
+            "Glas prüfen: Der Deckel muss fest sitzen und darf nicht gewölbt sein. Riecht oder zischt es seltsam, wegwerfen und nicht probieren.",
+            "Zwiebel und Knoblauch im Öl dünsten, die Soße zugeben und mindestens zehn Minuten kochen.",
+            "Nudeln bissfest kochen und mit etwas Kochwasser in die Soße geben.",
+            "Mit Käse bestreut servieren."
+          ],
+          "utopia.de, lecker.de"
+        ],
+        "rhabarber": [
+          [
+            "750 g Rhabarber",
+            "150 g weiche Butter",
+            "150 g Zucker",
+            "3 Eier",
+            "200 g Mehl, 2 TL Backpulver",
+            "3 EL Milch",
+            "für die Haube: 120 g Zucker, 1 TL Zitronensaft"
+          ],
+          [
+            "Rhabarber schälen und in Stücke schneiden. Nur die Stiele nehmen, die Blätter sind giftig.",
+            "Eier trennen. Butter, Zucker und Eigelb schaumig rühren, Mehl, Backpulver und Milch zugeben und in eine Springform von 26 cm streichen.",
+            "Rhabarber darauf verteilen und bei 180 Grad 40 Minuten backen.",
+            "Eiweiß mit Zucker und Zitronensaft steif schlagen, daraufstreichen und noch 15 Minuten backen, bis die Haube hellbraun ist."
+          ],
+          "rewe.de, lecker.de"
+        ],
+        "traeuble": [
+          [
+            "250 g Mehl",
+            "125 g kalte Butter",
+            "260 g Zucker",
+            "4 Eier",
+            "500 g rote Johannisbeeren",
+            "1 EL Speisestärke",
+            "1 EL Semmelbrösel",
+            "80 g gemahlene Mandeln"
+          ],
+          [
+            "Eier trennen. Mehl, Butter, 80 g Zucker und zwei Eigelb verkneten, 30 Minuten kalt stellen, eine Springform von 26 cm auslegen und bei 180 Grad 20 Minuten vorbacken.",
+            "Beeren waschen, trocknen und mit einer Gabel von den Rispen streifen. Den Boden mit Bröseln bestreuen.",
+            "Eiweiß steif schlagen, dabei 180 g Zucker einrieseln lassen, dann Stärke und Mandeln unterheben. Die Beeren unter zwei Drittel davon ziehen.",
+            "Einfüllen, den Rest daraufstreichen und weitere 25 bis 30 Minuten backen. Ganz auskühlen lassen."
+          ],
+          "kuechengoetter.de, rewe.de"
+        ]
+      },
+      "haltbar": {
+        "ort": "dach",
+        "n": "Haltbar machen",
+        "t": "Schnüre unter dem Dachrand, Steintopf und Einmachgläser. So reicht die Ernte bis in den Winter.",
+        "sachen": [
+          {
+            "id": "apfelringe",
+            "n": "Apfelringe",
+            "t": "In Ringe geschnitten, auf die Schnur gefädelt.",
+            "k": "Ap",
+            "kg": 1.2,
+            "tage": 6,
+            "von": 225,
+            "bis": 340,
+            "c": "creme",
+            "form": "ring",
+            "say": "Apfelringe auf die Schnur, wie bei der Oma."
+          },
+          {
+            "id": "hutzeln",
+            "n": "Hutzeln",
+            "t": "Getrocknete Birnen fürs Hutzelbrot.",
+            "k": "Bi",
+            "kg": 1.2,
+            "tage": 9,
+            "von": 225,
+            "bis": 330,
+            "c": "bronze",
+            "form": "kugel",
+            "say": "Des gibt a guts Hutzelbrot."
+          },
+          {
+            "id": "kohlrabikraut",
+            "n": "Kohlrabikraut",
+            "t": "Fein gehobelt, gesalzen und gestampft. Gärt wie Sauerkraut.",
+            "k": "K",
+            "kg": 1,
+            "tage": 21,
+            "von": 140,
+            "bis": 335,
+            "art": "gaer",
+            "c": "papier",
+            "form": "streifen",
+            "say": "Fest stampfen, bis der Saft drübersteht."
+          },
+          {
+            "id": "salzgurken",
+            "n": "Salzgurken",
+            "t": "Mit Dill in der Salzlake.",
+            "k": "U",
+            "kg": 1,
+            "tage": 10,
+            "von": 180,
+            "bis": 285,
+            "art": "gaer",
+            "c": "oliv",
+            "form": "streifen",
+            "say": "Ab in die Lake mit euch."
+          },
+          {
+            "id": "zwetschgenglas",
+            "n": "Eingemachte Zwetschgen",
+            "t": "Mit etwas Zimt im Glas.",
+            "k": "Zw",
+            "kg": 1,
+            "tage": 1,
+            "von": 200,
+            "bis": 300,
+            "art": "glas",
+            "c": "indigo",
+            "form": "kugel",
+            "say": "Deckel zu, der Winter kann kommen."
+          },
+          {
+            "id": "tomatenglas",
+            "n": "Tomatensoße im Glas",
+            "t": "Eingekocht, bis der Löffel stehen bleibt.",
+            "k": "T",
+            "kg": 1.5,
+            "tage": 1,
+            "von": 195,
+            "bis": 300,
+            "art": "glas",
+            "c": "zinnober",
+            "form": "kugel",
+            "say": "Rühren, rühren, bloß nicht anbrennen."
+          }
+        ]
+      },
+      "wild": {
+        "k": "kaninchen",
+        "n": "Wildkaninchen",
+        "t": "Kommt in der Dämmerung und frisst am liebsten Salat, Möhrengrün, Kohlrabi, Bohnen und Petersilie."
+      },
+      "birds": [
+        {
+          "k": "spatz",
+          "n": "Haussperling",
+          "p": [
+            0.8,
+            0.8,
+            0.8,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.8,
+            0.8
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Der Haussperling lebt gesellig in Gruppen und nistet unter Dachziegeln. Er badet gern im Staub."
+        },
+        {
+          "k": "amsel",
+          "n": "Amsel",
+          "ro": [
+            "wurm",
+            "beere"
+          ],
+          "pl": "Amseln",
+          "p": [
+            0.9,
+            0.9,
+            0.9,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.95,
+            0.9,
+            0.9
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Die Amsel sucht im Rasen nach Würmern und Larven. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen."
+        },
+        {
+          "k": "meise",
+          "n": "Kohlmeise",
+          "ro": [
+            "laus"
+          ],
+          "pl": "Meisen",
+          "p": [
+            0.95,
+            0.95,
+            0.95,
+            0.85,
+            0.85,
+            0.85,
+            0.85,
+            0.85,
+            0.85,
+            0.85,
+            0.95,
+            0.95
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 1,
+          "t": "Die Kohlmeise frisst Raupen und Blattläuse. Mit einem Nistkasten bleibt sie zum Brüten und füttert ihre Jungen viele hundert Mal am Tag."
+        },
+        {
+          "k": "star",
+          "n": "Star",
+          "ro": [
+            "beere"
+          ],
+          "pl": "Stare",
+          "p": [
+            0.12,
+            0.12,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.12,
+            0.12
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Der Star glänzt grün und violett und ahmt andere Vögel nach, sogar Handyklingeln. Im Spätsommer mag er Kirschen und Trauben."
+        },
+        {
+          "k": "blaumeise",
+          "n": "Blaumeise",
+          "p": [
+            0.85,
+            0.85,
+            0.85,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.85,
+            0.85
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 1,
+          "t": "Die Blaumeise ist kleiner als die Kohlmeise und turnt kopfüber an dünnen Zweigen nach Läusen."
+        },
+        {
+          "k": "feldsp",
+          "n": "Feldsperling",
+          "p": [
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Der Feldsperling hat eine braune Kappe und einen schwarzen Fleck auf der Wange. Er brütet gern in Nistkästen."
+        },
+        {
+          "k": "elster",
+          "n": "Elster",
+          "p": [
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72,
+            0.72
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Die Elster baut hoch im Baum ein überdachtes Nest aus Zweigen. Sie ist schlau und neugierig."
+        },
+        {
+          "k": "segler",
+          "n": "Mauersegler",
+          "p": [
+            0,
+            0,
+            0,
+            0,
+            0.35,
+            0.35,
+            0.35,
+            0.15,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wo": "luft",
+          "pt": 1,
+          "t": "Der Mauersegler verbringt fast sein ganzes Leben in der Luft, er frisst und schläft sogar im Flug. Er ist nur von Mai bis Anfang August hier."
+        },
+        {
+          "k": "taube",
+          "n": "Ringeltaube",
+          "p": [
+            0.35,
+            0.35,
+            0.35,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.35,
+            0.35
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Die Ringeltaube ist die größte Taube bei uns, mit weißem Fleck am Hals. Junge Kohlblätter frisst sie besonders gern."
+        },
+        {
+          "k": "kraehe",
+          "n": "Rabenkrähe",
+          "p": [
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+          ],
+          "wo": "boden",
+          "pt": 2,
+          "t": "Die Rabenkrähe ist ganz schwarz und sehr klug. Sie sucht im Rasen nach Larven und Würmern."
+        },
+        {
+          "k": "buchfink",
+          "n": "Buchfink",
+          "p": [
+            0.35,
+            0.35,
+            0.35,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.35,
+            0.35
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Der Buchfink hat zwei weiße Flügelbinden, das Männchen eine rötliche Brust. Sein Lied endet mit einem Schnörkel."
+        },
+        {
+          "k": "gruenfink",
+          "n": "Grünfink",
+          "p": [
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45,
+            0.45
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 2,
+          "t": "Der Grünfink knackt mit seinem kräftigen Schnabel gern Sonnenblumenkerne am Futterhaus."
+        },
+        {
+          "k": "rotschw",
+          "n": "Hausrotschwanz",
+          "p": [
+            0,
+            0,
+            0.12,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.12,
+            0,
+            0
+          ],
+          "wo": "sitz",
+          "pt": 2,
+          "t": "Der Hausrotschwanz zittert mit dem roten Schwanz und singt schon in der Morgendämmerung. Im Winter zieht er in den Süden."
+        },
+        {
+          "k": "mehlschw",
+          "n": "Mehlschwalbe",
+          "p": [
+            0,
+            0,
+            0,
+            0,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.15,
+            0,
+            0,
+            0
+          ],
+          "wo": "luft",
+          "pt": 2,
+          "t": "Die Mehlschwalbe hat einen weißen Bürzel und klebt ihr Nest aus Lehm außen unter den Dachvorsprung."
+        },
+        {
+          "k": "rotk",
+          "n": "Rotkehlchen",
+          "p": [
+            0.6,
+            0.6,
+            0.6,
+            0.56,
+            0.56,
+            0.56,
+            0.56,
+            0.56,
+            0.56,
+            0.56,
+            0.6,
+            0.6
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Das Rotkehlchen kommt gern, wenn jemand gräbt: Dann springen Würmer und Käfer heraus."
+        },
+        {
+          "k": "rauchschw",
+          "n": "Rauchschwalbe",
+          "p": [
+            0,
+            0,
+            0,
+            0.12,
+            0.15,
+            0.15,
+            0.15,
+            0.15,
+            0.12,
+            0,
+            0,
+            0
+          ],
+          "wo": "luft",
+          "pt": 2,
+          "t": "Die Rauchschwalbe hat eine rote Kehle und lange Schwanzspieße. Vor Regen jagt sie tief, weil die Insekten dann niedrig fliegen."
+        },
+        {
+          "k": "stieglitz",
+          "n": "Stieglitz",
+          "p": [
+            0.25,
+            0.25,
+            0.25,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.25,
+            0.25
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 2,
+          "t": "Der Stieglitz oder Distelfink hat ein rotes Gesicht und gelbe Flügelbinden. Er pickt Samen aus Disteln und verblühten Sonnenblumen."
+        },
+        {
+          "k": "moench",
+          "n": "Mönchsgrasmücke",
+          "ro": [
+            "beere"
+          ],
+          "p": [
+            0,
+            0,
+            0,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.1,
+            0,
+            0
+          ],
+          "wo": "sitz",
+          "pt": 2,
+          "t": "Die Mönchsgrasmücke trägt eine Kappe, schwarz beim Männchen, braun beim Weibchen. Im Spätsommer frisst sie Holunder und andere Beeren."
+        },
+        {
+          "k": "kleiber",
+          "n": "Kleiber",
+          "p": [
+            0.4,
+            0.4,
+            0.4,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.4,
+            0.4
+          ],
+          "wo": "stamm",
+          "fh": 1,
+          "pt": 2,
+          "t": "Der Kleiber klettert als einziger Vogel bei uns auch kopfüber den Stamm hinunter."
+        },
+        {
+          "k": "specht",
+          "n": "Buntspecht",
+          "p": [
+            0.35,
+            0.35,
+            0.35,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.3,
+            0.35,
+            0.35
+          ],
+          "wo": "stamm",
+          "fh": 1,
+          "pt": 2,
+          "t": "Der Buntspecht trommelt im Frühjahr auf Äste, um sein Revier zu zeigen. Am Futterhaus mag er Meisenknödel und Nüsse."
+        },
+        {
+          "k": "gimpel",
+          "n": "Gimpel",
+          "ro": [
+            "beere"
+          ],
+          "p": [
+            0.2,
+            0.2,
+            0.2,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.2,
+            0.2
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 3,
+          "wg": 1,
+          "t": "Der Gimpel oder Dompfaff ist rund, mit schwarzer Kappe und rosaroter Brust. Im Winter kommt er öfter in die Gärten."
+        },
+        {
+          "k": "bergfink",
+          "n": "Bergfink",
+          "p": [
+            0.12,
+            0.12,
+            0.12,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.12,
+            0.12
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 3,
+          "wg": 1,
+          "t": "Der Bergfink brütet in Skandinavien und kommt nur im Winter zu uns, manchmal in großen Schwärmen."
+        },
+        {
+          "k": "zeisig",
+          "n": "Erlenzeisig",
+          "p": [
+            0.12,
+            0.12,
+            0.12,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.02,
+            0.12,
+            0.12,
+            0.12
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 3,
+          "wg": 1,
+          "t": "Der Erlenzeisig ist ein kleiner gelbgrüner Fink. Im Winter turnt er an Erlen und Birken nach Samen."
+        },
+        {
+          "k": "haeher",
+          "n": "Eichelhäher",
+          "p": [
+            0.25,
+            0.25,
+            0.25,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.28,
+            0.25,
+            0.25
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 2,
+          "t": "Der Eichelhäher warnt mit lautem Rätschen vor Katze und Habicht. Im Herbst versteckt er Eicheln im Boden. Die vergessenen keimen, so pflanzt er ganze Wälder."
+        },
+        {
+          "k": "tuerkent",
+          "n": "Türkentaube",
+          "p": [
+            0.16,
+            0.16,
+            0.16,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.22,
+            0.16,
+            0.16
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 2,
+          "t": "Die Türkentaube ist zierlicher als die Ringeltaube, sandfarben, mit schwarzem Halbring im Nacken. Erst Mitte des 20. Jahrhunderts kam sie zu uns, ihr Ruf klingt wie „gu-guu-gu“."
+        }
+      ],
+      "wip": true,
+      "ownLook": true,
+      "waldMax": 8,
+      "grund": {
+        "rasen": "Jeder Fußbreit ist Beet oder Ufer.",
+        "strom": "Es ist das Jahr 1490.",
+        "hahn": "Das Wasser liegt gleich nebenan im Kanal.",
+        "speicher": "Der Kanal ist immer voll.",
+        "hecken": "Am Ufer stehen Weiden.",
+        "katzen": "Hauskatzen gibt es in Amerika noch nicht.",
+        "baeume": "Noch im Bau."
+      },
+      "gelaende": {
+        "kanal": {
+          "ufer": 5,
+          "streifen": 3.4,
+          "kanal": 1.4,
+          "rand": 0.7,
+          "farben": {
+            "land": "tinte",
+            "pfahl": "tinte",
+            "ruten": [
+              "zinnober",
+              "ocker",
+              "terrakotta"
+            ],
+            "muster": true,
+            "steg": [
+              "ocker",
+              "terrakotta"
+            ],
+            "glanz": "meer",
+            "boot": "zinnober",
+            "innen": "tinte",
+            "bug": "ocker",
+            "dach": "zinnober"
+          }
+        }
+      },
+      "_g0": {
+        "name": "Nochinan",
+        "loc": "xochimilco",
+        "lawn": {
+          "w": 14.4,
+          "d": 13.5
+        },
+        "trees": [],
+        "shed": {
+          "x": -4.7,
+          "z": -5.05,
+          "kit": {
+            "size": "mittel",
+            "wall": "rohr",
+            "roof": "sattel",
+            "cover": "stroh",
+            "door": "einfach",
+            "win": "kein",
+            "col": {
+              "wall": "#d45c2a",
+              "roof": "#f4c030",
+              "door": "#2a4468",
+              "frame": "#1c1716"
+            },
+            "solar": 0
+          }
+        },
+        "heap": {
+          "x": 6.2,
+          "z": -5.9
+        },
+        "paths": [],
+        "wald": [
+          {
+            "k": "ahuejote",
+            "x": -6.3,
+            "z": 5.4,
+            "y": 2016,
+            "d": 100
+          },
+          {
+            "k": "ahuejote",
+            "x": -6.3,
+            "z": 3,
+            "y": 2013,
+            "d": 100
+          },
+          {
+            "k": "ahuejote",
+            "x": -6.3,
+            "z": 0.6,
+            "y": 2014,
+            "d": 100
+          },
+          {
+            "k": "ahuejote",
+            "x": -1.5,
+            "z": -0.1,
+            "y": 2015,
+            "d": 100
+          },
+          {
+            "k": "ahuejote",
+            "x": 3.3,
+            "z": -0.1,
+            "y": 2016,
+            "d": 100
+          },
+          {
+            "k": "ahuejote",
+            "x": 3.3,
+            "z": 5.4,
+            "y": 2013,
+            "d": 100
+          },
+          {
+            "k": "ahuejote",
+            "x": -6.75,
+            "z": -2.4,
+            "y": 2014,
+            "d": 100
+          }
+        ],
+        "beds": [
+          {
+            "id": "I",
+            "name": "Milpa",
+            "x": -4.65,
+            "z": 2.4,
+            "type": "boden",
+            "h": 0.12,
+            "rows": [
+              ".l..l..l",
+              "B..B..B.",
+              "........",
+              ".l..l..l",
+              "...Q....",
+              "........",
+              ".l..l..l",
+              "B..B..B.",
+              "........",
+              ".l..l..l",
+              "....Q...",
+              "........"
+            ]
+          },
+          {
+            "id": "II",
+            "name": "Chilli",
+            "x": 0.1,
+            "z": 2.35,
+            "type": "boden",
+            "h": 0.12,
+            "rows": [
+              "é..é..é",
+              ".......",
+              ".......",
+              "é..é..é",
+              ".......",
+              ".......",
+              ".T...T.",
+              ".......",
+              ".......",
+              "ñ.....ñ"
+            ]
+          },
+          {
+            "id": "III",
+            "name": "Xochitl",
+            "x": 4.9,
+            "z": 2.3,
+            "type": "boden",
+            "h": 0.12,
+            "rows": [
+              "ź.ź.ź.ź",
+              ".......",
+              "ĉ.ĉ.ĉ.ĉ",
+              ".......",
+              "ź.ź.ź.ź",
+              ".......",
+              "ĉ.ĉ.ĉ.ĉ"
+            ]
+          }
+        ],
+        "deko": []
+      },
+      "_file": "prototype/src/js/15-region-xoc.js"
     }
   },
   "assets": {
@@ -19922,7 +22365,8 @@
           "is",
           "jp",
           "lig",
-          "nyc"
+          "nyc",
+          "xoc"
         ]
       },
       "b": {
@@ -20070,7 +22514,8 @@
           "is",
           "jp",
           "lig",
-          "nyc"
+          "nyc",
+          "xoc"
         ]
       },
       "G": {
@@ -20461,7 +22906,8 @@
         "regions": [
           "sued",
           "jp",
-          "nyc"
+          "nyc",
+          "xoc"
         ]
       },
       "R": {
@@ -21116,7 +23562,8 @@
           "is",
           "jp",
           "lig",
-          "nyc"
+          "nyc",
+          "xoc"
         ]
       },
       "c": {
@@ -21578,7 +24025,8 @@
           "sued",
           "jp",
           "lig",
-          "nyc"
+          "nyc",
+          "xoc"
         ]
       },
       "a": {
@@ -21848,7 +24296,8 @@
           "paper": "#629059"
         },
         "regions": [
-          "lig"
+          "lig",
+          "xoc"
         ]
       },
       "d": {
@@ -22082,7 +24531,8 @@
         },
         "regions": [
           "is",
-          "nyc"
+          "nyc",
+          "xoc"
         ]
       },
       "ó": {
@@ -22488,7 +24938,8 @@
           "paper": "#f0c33c"
         },
         "regions": [
-          "nyc"
+          "nyc",
+          "xoc"
         ]
       },
       "ù": {
@@ -22576,7 +25027,8 @@
           "paper": "#e8802c"
         },
         "regions": [
-          "nyc"
+          "nyc",
+          "xoc"
         ]
       },
       "ĉ": {
@@ -22618,7 +25070,8 @@
           "paper": "#d98d96"
         },
         "regions": [
-          "nyc"
+          "nyc",
+          "xoc"
         ]
       }
     },
@@ -22733,6 +25186,30 @@
               0.95,
               0.92,
               0.92
+            ],
+            "ro": [
+              "wurm",
+              "beere"
+            ],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          },
+          "xoc": {
+            "p": [
+              0.9,
+              0.9,
+              0.9,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.95,
+              0.9,
+              0.9
             ],
             "ro": [
               "wurm",
@@ -22994,6 +25471,27 @@
             "fh": true,
             "wg": true,
             "wo": "boden"
+          },
+          "xoc": {
+            "p": [
+              0.12,
+              0.12,
+              0.12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.12,
+              0.12
+            ],
+            "ro": [],
+            "pt": 3,
+            "fh": true,
+            "wg": true,
+            "wo": "boden"
           }
         }
       },
@@ -23198,6 +25696,27 @@
             "fh": true,
             "wg": false,
             "wo": "sitz"
+          },
+          "xoc": {
+            "p": [
+              0.85,
+              0.85,
+              0.85,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.85,
+              0.85
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -23235,6 +25754,27 @@
         },
         "inRegions": {
           "sued": {
+            "p": [
+              0.35,
+              0.35,
+              0.35,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.35,
+              0.35
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          },
+          "xoc": {
             "p": [
               0.35,
               0.35,
@@ -23508,6 +26048,27 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
+          },
+          "xoc": {
+            "p": [
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72,
+              0.72
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -23583,6 +26144,27 @@
               0.95,
               0.92,
               0.92
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          },
+          "xoc": {
+            "p": [
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45
             ],
             "ro": [],
             "pt": 1,
@@ -23719,6 +26301,29 @@
               "beere"
             ],
             "pt": 2,
+            "fh": true,
+            "wg": true,
+            "wo": "sitz"
+          },
+          "xoc": {
+            "p": [
+              0.2,
+              0.2,
+              0.2,
+              0.05,
+              0.05,
+              0.05,
+              0.05,
+              0.05,
+              0.05,
+              0.05,
+              0.2,
+              0.2
+            ],
+            "ro": [
+              "beere"
+            ],
+            "pt": 3,
             "fh": true,
             "wg": true,
             "wo": "sitz"
@@ -24186,6 +26791,27 @@
             "fh": true,
             "wg": false,
             "wo": "sitz"
+          },
+          "xoc": {
+            "p": [
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45,
+              0.45
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -24227,6 +26853,27 @@
         },
         "inRegions": {
           "sued": {
+            "p": [
+              0.25,
+              0.25,
+              0.25,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.28,
+              0.25,
+              0.25
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          },
+          "xoc": {
             "p": [
               0.25,
               0.25,
@@ -24872,6 +27519,27 @@
             "fh": true,
             "wg": false,
             "wo": "stamm"
+          },
+          "xoc": {
+            "p": [
+              0.4,
+              0.4,
+              0.4,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.4,
+              0.4
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "stamm"
           }
         }
       },
@@ -25007,6 +27675,27 @@
         },
         "inRegions": {
           "sued": {
+            "p": [
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
+          },
+          "xoc": {
             "p": [
               0.4,
               0.4,
@@ -25187,6 +27876,27 @@
             "fh": false,
             "wg": false,
             "wo": "luft"
+          },
+          "xoc": {
+            "p": [
+              0,
+              0,
+              0,
+              0,
+              0.25,
+              0.25,
+              0.25,
+              0.25,
+              0.15,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "luft"
           }
         }
       },
@@ -25281,6 +27991,29 @@
               0.85,
               0.9,
               0.9
+            ],
+            "ro": [
+              "laus"
+            ],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
+          },
+          "xoc": {
+            "p": [
+              0.95,
+              0.95,
+              0.95,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.85,
+              0.95,
+              0.95
             ],
             "ro": [
               "laus"
@@ -25489,6 +28222,29 @@
               0.7,
               0.55,
               0.55
+            ],
+            "ro": [
+              "beere"
+            ],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          },
+          "xoc": {
+            "p": [
+              0,
+              0,
+              0,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.1,
+              0,
+              0
             ],
             "ro": [
               "beere"
@@ -25791,6 +28547,27 @@
             "fh": false,
             "wg": false,
             "wo": "luft"
+          },
+          "xoc": {
+            "p": [
+              0,
+              0,
+              0,
+              0.12,
+              0.15,
+              0.15,
+              0.15,
+              0.15,
+              0.12,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "luft"
           }
         }
       },
@@ -26046,6 +28823,27 @@
             "fh": true,
             "wg": true,
             "wo": "boden"
+          },
+          "xoc": {
+            "p": [
+              0.6,
+              0.6,
+              0.6,
+              0.56,
+              0.56,
+              0.56,
+              0.56,
+              0.56,
+              0.56,
+              0.56,
+              0.6,
+              0.6
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -26167,6 +28965,27 @@
               0.45,
               0.65,
               0.65
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          },
+          "xoc": {
+            "p": [
+              0,
+              0,
+              0.12,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.12,
+              0,
+              0
             ],
             "ro": [],
             "pt": 2,
@@ -26449,6 +29268,27 @@
             "fh": false,
             "wg": false,
             "wo": "luft"
+          },
+          "xoc": {
+            "p": [
+              0,
+              0,
+              0,
+              0,
+              0.35,
+              0.35,
+              0.35,
+              0.15,
+              0,
+              0,
+              0,
+              0
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "luft"
           }
         }
       },
@@ -26578,6 +29418,27 @@
             "fh": true,
             "wg": false,
             "wo": "boden"
+          },
+          "xoc": {
+            "p": [
+              0.8,
+              0.8,
+              0.8,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.8,
+              0.8
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -26674,6 +29535,27 @@
               0.28,
               0.32,
               0.32
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "stamm"
+          },
+          "xoc": {
+            "p": [
+              0.35,
+              0.35,
+              0.35,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.35,
+              0.35
             ],
             "ro": [],
             "pt": 2,
@@ -26856,6 +29738,29 @@
             "fh": true,
             "wg": false,
             "wo": "boden"
+          },
+          "xoc": {
+            "p": [
+              0.12,
+              0.12,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.12,
+              0.12
+            ],
+            "ro": [
+              "beere"
+            ],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -26981,6 +29886,27 @@
               0.6,
               0.55,
               0.55
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
+          },
+          "xoc": {
+            "p": [
+              0.25,
+              0.25,
+              0.25,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.3,
+              0.25,
+              0.25
             ],
             "ro": [],
             "pt": 2,
@@ -27162,6 +30088,27 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
+          },
+          "xoc": {
+            "p": [
+              0.35,
+              0.35,
+              0.35,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.35,
+              0.35
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -27301,6 +30248,27 @@
         },
         "inRegions": {
           "sued": {
+            "p": [
+              0.16,
+              0.16,
+              0.16,
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              0.22,
+              0.16,
+              0.16
+            ],
+            "ro": [],
+            "pt": 2,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          },
+          "xoc": {
             "p": [
               0.16,
               0.16,
@@ -27626,6 +30594,27 @@
         },
         "inRegions": {
           "sued": {
+            "p": [
+              0.12,
+              0.12,
+              0.12,
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.02,
+              0.12,
+              0.12,
+              0.12
+            ],
+            "ro": [],
+            "pt": 3,
+            "fh": true,
+            "wg": true,
+            "wo": "sitz"
+          },
+          "xoc": {
             "p": [
               0.12,
               0.12,
@@ -30243,6 +33232,134 @@
           "label": "SAYS 100%",
           "status": "ok",
           "detail": "153/153"
+        }
+      ]
+    },
+    "xoc": {
+      "okCount": 14,
+      "errCount": 2,
+      "total": 20,
+      "pct": 70,
+      "items": [
+        {
+          "id": "schema",
+          "label": "Schema (REGELWERK.md)",
+          "status": "ok",
+          "detail": "offen: intro: von Süddeutschland geerbt, braucht einen eigenen Wert, erweiterung: von Süddeutschland geerbt, braucht einen eigenen Wert, kueche: von Süddeutschland geerbt, braucht einen eigenen Wert, huelle: von Süddeutschland geerbt, braucht einen eigenen Wert, start: fehlt, gaeste: von Süddeutschland geerbt, braucht einen eigenen Wert, win: von Süddeutschland geerbt, braucht einen eigenen Wert, birdCalls: von Süddeutschland geerbt, braucht einen eigenen Wert, fauna: von Süddeutschland geerbt, braucht einen eigenen Wert, wild: von Süddeutschland geerbt, braucht einen eigenen Wert, unkraut: von Süddeutschland geerbt, braucht einen eigenen Wert, pets: von Süddeutschland geerbt, braucht einen eigenen Wert, frei: von Süddeutschland geerbt, braucht einen eigenen Wert, chr: von Süddeutschland geerbt, braucht einen eigenen Wert, names: von Süddeutschland geerbt, braucht einen eigenen Wert, pause: von Süddeutschland geerbt, braucht einen eigenen Wert, labels: von Süddeutschland geerbt, braucht einen eigenen Wert, well: von Süddeutschland geerbt, braucht einen eigenen Wert, werkzeug: von Süddeutschland geerbt, braucht einen eigenen Wert, scheuche: von Süddeutschland geerbt, braucht einen eigenen Wert, deko: von Süddeutschland geerbt, braucht einen eigenen Wert, props: von Süddeutschland geerbt, braucht einen eigenen Wert, amb: von Süddeutschland geerbt, braucht einen eigenen Wert, music: von Süddeutschland geerbt, braucht einen eigenen Wert, say: von Süddeutschland geerbt, braucht einen eigenen Wert, moodLine: fehlt, treeMoodLine: fehlt, treeSay: fehlt, bedSay: fehlt, beetDe: fehlt, listSep: fehlt, bloomMsg: fehlt, momente: von Süddeutschland geerbt, braucht einen eigenen Wert, recipes: von Süddeutschland geerbt, braucht einen eigenen Wert, goals: fehlt, chapters: fehlt"
+        },
+        {
+          "id": "ownLook",
+          "label": "ownLook",
+          "status": "ok",
+          "detail": "true"
+        },
+        {
+          "id": "gardenName",
+          "label": "gardenName",
+          "status": "ok",
+          "detail": "Nochinan"
+        },
+        {
+          "id": "trees",
+          "label": "trees",
+          "status": "ok",
+          "detail": "fehlt"
+        },
+        {
+          "id": "crops",
+          "label": "crops + win",
+          "status": "err",
+          "detail": "10 Kulturen (win fehlt: é,p,ñ,ĉ,ź)"
+        },
+        {
+          "id": "birds",
+          "label": "birds (≥15 + Sprites + Rollen)",
+          "status": "ok",
+          "detail": "25 Arten"
+        },
+        {
+          "id": "cats",
+          "label": "cats (classic + paper)",
+          "status": "ok",
+          "detail": "0 Katzen"
+        },
+        {
+          "id": "fauna",
+          "label": "fauna.schnecke",
+          "status": "ok",
+          "detail": "schnecke"
+        },
+        {
+          "id": "pause",
+          "label": "pause (RASTDRAW)",
+          "status": "ok",
+          "detail": "brot, radi, brezel, speck, kaese, most, apfelsaft"
+        },
+        {
+          "id": "amb",
+          "label": "amb (AMBK)",
+          "status": "ok",
+          "detail": "glocke, grille"
+        },
+        {
+          "id": "music",
+          "label": "music (MUSV)",
+          "status": "ok",
+          "detail": "classic (0,2,4,7,9)"
+        },
+        {
+          "id": "birdCalls",
+          "label": "birdCalls (CALLK)",
+          "status": "ok",
+          "detail": "6 Rufe"
+        },
+        {
+          "id": "tanks",
+          "label": "tanks + labels",
+          "status": "err",
+          "detail": " / Regentonne"
+        },
+        {
+          "id": "edge",
+          "label": "edge / pergola",
+          "status": "ok",
+          "detail": "keine"
+        },
+        {
+          "id": "intro",
+          "label": "intro",
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "g0",
+          "label": "g0() Startgarten",
+          "status": "warn",
+          "detail": "0 Bäume, 3 Beete, 0 Deko"
+        },
+        {
+          "id": "chrDef",
+          "label": "chr.def Outfit",
+          "status": "warn",
+          "detail": "fehlt"
+        },
+        {
+          "id": "recipes",
+          "label": "recipes (≥22)",
+          "status": "ok",
+          "detail": "26 Rezepte"
+        },
+        {
+          "id": "goals",
+          "label": "goals + chapters",
+          "status": "warn",
+          "detail": "0 Ziele, 0 Kapitel (fehlt: korbT,folge,fleiss)"
+        },
+        {
+          "id": "say",
+          "label": "SAYS 100%",
+          "status": "warn",
+          "detail": "0/153 (fehlt: cover,empty,mend,poop,net,twigs…)"
         }
       ]
     }

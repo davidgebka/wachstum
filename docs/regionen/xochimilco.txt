@@ -1,11 +1,17 @@
-STECKBRIEF (Entwurf, 25.12.2026)
-Kürzel: xochi. Stand: Phase 1 weitgehend fertig, Phase 2 wartet auf Davids Antworten auf die Fragerunde. Noch kein Code.
-Idee: Drei schmale Beetinseln in einem See aus klarem Quellwasser, im Jahr 1490. Die Erde kommt vom Grund des Kanals: Wer Schlamm schöpft, düngt, zieht Setzlinge an und baut neues Land.
-Grundriss (Vorschlag): 15 × 14 m, drei Streifen von 3 bis 3,5 m Breite, dazwischen Kanäle von 1,6 m mit Stegen; links Haus und Speicher. Weiden an den Kanten.
-Eigene Mechanik (Vorschlag): 1. Schlamm schöpfen vom Boot, auf die Beete geben oder als Saatplatte in Würfel schneiden. 2. Wasser von unten: Die Beete ziehen Wasser aus dem Kanal, gegossen wird fast nur in der Trockenzeit. Ein verschlammter Kanal versorgt sie schlechter. 3. Der Kanal hält die kältesten Nächte ab.
-Zweck der Ernte (Vorschlag): das Boot zum Markt, Tausch gegen Dinge, die es auf der Insel nicht gibt. Kein Geld.
+STECKBRIEF (25.12.2026)
+Kürzel: xoc. Stand: Phase 1 und 2 fertig, Phase 2b (erstes Bild) begonnen.
+Idee: Schmale Beetinseln am Ufer eines Sees aus klarem Quellwasser, im Jahr 1490. Die Erde kommt vom Grund des Kanals: Wer Schlamm schöpft, düngt, zieht Setzlinge an und baut neues Land.
+Grundriss (David, 3c): hinten das Ufer mit Haus, Maisspeicher und Dampfbad, davor drei schmale Beetstreifen im See, dazwischen Kanäle, Stege vom Ufer. Weiden an den Kanten.
+Eigene Mechanik: 1. Schlamm schöpfen vom Boot, zum Düngen und für neues Land; dazu Setzlinge in Schlammwürfeln. 2. Wasser von unten: Die Beete ziehen Wasser aus dem Kanal, gegossen wird nur in der Trockenzeit mit der Schale. Wer den Kanal vergisst: Er verschlammt langsam, die Beete werden trockener, das Boot kommt schlechter durch. 3. Der Kanal hält die kältesten Nächte ab.
+Zweck der Ernte: das Boot zum Markt beladen und gegen Salz, Baumwolle oder Kakao tauschen. Kein Geld.
 Gibt es hier nicht: Rasen, Strom, Wasserhahn, Regenspeicher, Eisen, Glas, Rad und Schubkarre, Katzen, Hühner, Honigbienen aus Europa, alles aus der Alten Welt.
-Entschieden (vor der Fragerunde): Jahr 1490, streng vorkolonial, Schlamm als eigene Mechanik.
+Bauteile und was man damit tut: Ufer (Haus, Pause, Truthühner) · Streifen (Beete) · Kanal (Schlamm, Wasser schöpfen, baden, Axolotl) · Boot (Schlamm holen, zum Markt fahren) · Stege (Weg) · Maisspeicher (trocknen und lagern) · Dampfbad (aufwärmen an kalten Tagen) · Saatplatte (Setzlinge).
+Entscheidungen (David, 25.12.2026; nicht genannte Fragen nach Empfehlung):
+1 Bilder von David: geflochtene Ufer mit Pfählen, hohe schlanke Weidenreihen, Boot voller Ernte, runde und eckige Strohdächer, Inselbau in Schritten (Pfähle, Matte aus Rohr, Schlamm), Mais neben Bohnen und Kürbis, Seerosen. Ein Bild zeigt Wasserhyazinthen, die gab es dort noch nicht. 2 Stiller Morgen am Wasser. 3 Ufer mit Streifen davor (David). 4 Hintergrund einfarbig aus der Palette wie überall, keine Vulkane, keine Tempel (David). 5 Rosa Morgen, Wasser dunkelblau.
+6 Schlamm ist die Hauptsache, Setzlinge in Schlammwürfeln als Zweites. 7 Der Kanal verschlammt langsam. 8 Gießen nur in der Trockenzeit. 9 Boot zum Markt, Tausch. 10 Nachbarn fahren vorbei, grüßen und tauschen.
+11 Dampfbad an kalten Tagen, bei Hitze baden im Kanal. 12 Neu: Chili, Tomatillo, Amaranth, Chía, Chayote, Epazote, Romerito, Dahlie, Feigenkaktus, Avocado, Kapulinkirsche. 13 Xolo, der haarlose Hund (David). 14 Nur Truthühner. 15 Axolotl im Kanal, zeigt sich bei klarem Wasser, wird nie gefangen.
+16 Helle Baumwolle und Agavenfaser mit farbigen Borten. 17 Kurze Sprüche, möglichst wörtlich aus Quellen des 16. Jahrhunderts, mit offenem Hinweis im Gartenbuch. 18 Flöte, Rassel, Holztrommel, ruhig; Weisen neu erfunden.
+19 Kleine Gesten und ein Fest zum Regenbeginn mit Mais-Bohnen-Brei, keine Opfer, kein Krieg. 20 Was man damals aß und trank, steht vollständig und sachlich im Gartenbuch, auch Hund, Axolotl, Insekten und Pulque (David).
 
 NACHGEFORSCHT AM 25.12.2026
 
