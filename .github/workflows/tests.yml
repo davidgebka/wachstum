@@ -1,6 +1,8 @@
 name: Tests
+# Nur der Hauptzweig: Arbeitszweige sind Sicherungen, auch halbfertige; dort läuft die Testreihe vor dem Veröffentlichen von Hand
 on:
   push:
+    branches: [claude/vigilant-curie-2dicyl]
   pull_request:
 jobs:
   e2e:
