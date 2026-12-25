@@ -36,3 +36,6 @@ OBJX.push({ k: 'schlamm', mesh: () => (schlammAn() && schlammG.children.length ?
 const kaltJetzt = () => { const q = dI(st.day); return WX.tmin[q] < 8 || WX.tmax[q] < 17; };
 const dampfOrt = () => { const o = (GARD.deko || []).find((q) => q.k === 'temazcal'); if (!o) return null; const a = (o.r || 0) * Math.PI / 2, p = [Math.sin(a), Math.cos(a)]; return { x: o.x, z: o.z, ax: o.x + p[0] * 1.15, az: o.z + p[1] * 1.15 }; };
 const dampfAn = () => SPASS.k === 'dampf' && !!SPASS.act;
+// ---- Gast im klaren Kanal antippen (Bild: 67zc-axolotl.js) ----
+CMD.axolotl = () => { if (!axoTag(today())) return false; if (!st.goals.axolotl) JOUR.push({ t: 'note', y: st.year, d: today(), txt: axoGast().n + ' im Kanal gesehen.' }); goal('axolotl'); save(); return true; };
+OBJX.push({ k: 'axolotl', mesh: () => (AXO.g && AXO.g.visible ? AXO.g : null), def: () => ({ t: axoGast().n, i: axoGast().t, a: [] }), run: () => objClose(), tipp: () => { CMD.axolotl(); FIG.look = { x: AXO.g.position.x, z: AXO.g.position.z }; if (isCozy()) say(sayV('axolotl'), 3000); toast(axoGast().t, null, null, 7000); } });

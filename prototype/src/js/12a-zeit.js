@@ -35,14 +35,14 @@ const NAZEIT = {
   kult: { heimisch: 'BQulRñ', siedler: 'bMKCZSLUDNJXAHVctsmhjqWréóáEöaòźĉ', è: 1720, ì: 1650, ù: 1950, T: 1800, P: 1720, I: 1800, Y: 1920, e: 1800, o: 1900, f: 1800, G: 1900, ü: 1880, đ: 1830, ć: 1780, ã: 1750, ë: 1750, handel: 'Fpdyingúõïçŕ' },
   obst: { apfel: 1625, birne: 1630, kirsche: 1630, zwetschge: 1630, feige: 1900, olive: HANDEL, zitrone: HANDEL, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: HANDEL, pfirsich: 1625, maulbeere: 1625, avocado: HANDEL, capulin: HANDEL },
   wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: 1784, gleditschie: 0, ahuejote: HANDEL },
-  nutz: { huhn: 1625, biene: 1640, ente: 1625, schaf: 1625, ziege: 1625, seide: HANDEL, taube: 1625 }
+  nutz: { huhn: 1625, biene: 1640, ente: 1625, truthahn: 0, schaf: 1625, ziege: 1625, seide: HANDEL, taube: 1625 }
 };
 // Mesoamerika meint das Hochtal von Mexiko. Vor 1521 nur, was dort oder in den Nachbartälern angebaut wurde; aus der Alten Welt kam alles erst mit den Spaniern (gerundet).
 const MAZEIT = {
   kult: { heimisch: 'TBQlIépñìùźĉõãïçëŕđć', spanier: 'bMKCZSLUDNJXAHVctsmhjqWróáöoefP', d: HANDEL, y: HANDEL, i: HANDEL, n: HANDEL, g: HANDEL, G: HANDEL, E: 1525, F: 1530, a: 1550, u: HANDEL, R: 1600, Y: 1900, ú: HANDEL, ü: HANDEL, ò: 1525, è: 1600 },
   obst: { apfel: 1530, birne: 1530, kirsche: 1560, zwetschge: 1560, feige: 1525, olive: 1530, zitrone: 1525, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: 1530, pfirsich: 1530, maulbeere: 1535, avocado: 0, capulin: 0 },
   wald: { linde: HANDEL, birke: HANDEL, eiche: 0, walnuss: 1550, kiefer: 0, ahorn: HANDEL, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: HANDEL, gleditschie: HANDEL, ahuejote: 0 },
-  nutz: { huhn: 1525, biene: 1760, ente: 0, schaf: 1525, ziege: 1525, seide: 1535, taube: 1525 }
+  nutz: { huhn: 1525, biene: 1760, ente: 0, truthahn: 0, schaf: 1525, ziege: 1525, seide: 1535, taube: 1525 }
 };
 const zeitSpalten = (pre, T) => Object.fromEntries(Object.entries(T).map(([k, a]) => [pre + k, Object.fromEntries(['mitteleuropa', 'nordeuropa', 'mittelmeer', 'ostasien'].map((w, i) => [w, a[i]]))]));
 const ZEIT = Object.assign({
@@ -60,16 +60,16 @@ const ZEIT = Object.assign({
   'up:bench': 0, 'up:tools': 0, 'up:pump': 1950, 'up:hahn': 1880, 'up:sprinkler': 1900, 'up:gefaelle': 1965, 'up:tank500': 0, 'up:schirm': 1970, 'up:stromkreis': 1900, solar: 1990,
   // Möbel
   'deko:plastikstuhl': 1960, 'deko:holzbank': 0, 'deko:gelbebank': 0, 'deko:metalltisch': 1850, 'deko:seidenlaterne': { ostasien: 0, alle: 1870 }, 'deko:dusche': 1900, 'deko:monobloc': 1960, 'deko:regal': 1900, 'deko:brunnen': 0, 'deko:kuebel': 0,
-  'deko:samenkasten': { mitteleuropa: 0, alle: NIE }, 'deko:casita': { nordamerika: 1960, alle: NIE }, 'deko:kabelrolle': { nordamerika: 1920, alle: NIE }, 'deko:stumpf': { nordamerika: 0, alle: NIE }, 'deko:schild': { nordamerika: 0, alle: NIE }, 'deko:temazcal': { mesoamerika: 0, alle: NIE }, 'deko:cuexcomatl': { mesoamerika: 0, alle: NIE }, 'deko:radio': { nordamerika: 1955, alle: NIE },
+  'deko:samenkasten': { mitteleuropa: 0, alle: NIE }, 'deko:casita': { nordamerika: 1960, alle: NIE }, 'deko:kabelrolle': { nordamerika: 1920, alle: NIE }, 'deko:stumpf': { nordamerika: 0, alle: NIE }, 'deko:schild': { nordamerika: 0, alle: NIE }, 'deko:temazcal': { mesoamerika: 0, alle: NIE }, 'deko:cuexcomatl': { mesoamerika: 0, alle: NIE }, 'deko:comal': { mesoamerika: 0, alle: NIE }, 'deko:erntekorb': { mesoamerika: 0, alle: NIE }, 'deko:radio': { nordamerika: 1955, alle: NIE },
   // Tiere
   'pet:hund': 0, 'pet:katze': 0, 'pet:schildkroete': { mittelmeer: 0, levante: 0, alle: 1850 },
-  'nutz:huhn': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 0 }, 'nutz:biene': { mitteleuropa: 0, nordeuropa: 1930, mittelmeer: 0, ostasien: 0 }, 'nutz:ente': { mitteleuropa: 1950, nordeuropa: 1950, mittelmeer: 1950, ostasien: 0 },
+  'nutz:truthahn': { mitteleuropa: 1530, nordeuropa: 1700, mittelmeer: 1520, ostasien: HANDEL }, 'nutz:huhn': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 0 }, 'nutz:biene': { mitteleuropa: 0, nordeuropa: 1930, mittelmeer: 0, ostasien: 0 }, 'nutz:ente': { mitteleuropa: 1950, nordeuropa: 1950, mittelmeer: 1950, ostasien: 0 },
   'nutz:schaf': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:ziege': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:seide': { mitteleuropa: 1750, nordeuropa: HANDEL, mittelmeer: 1200, ostasien: 0 }, 'nutz:taube': { alle: 0 },
   // Leerlauf und Kleidung; was hier nicht steht (Hemd, Rock, Strohhut …), ist alt
   'pants:schlag': 1965, 'hat:stirnband': 0, 'hat:kopftuch': 0,
   'geste:phone': 2005,
   'hat:kappe': 1850, 'hat:basecap': 1950, 'hat:basken': 1850, 'hat:fischer': 1900, 'hat:sugegasa': { ostasien: 0, alle: 1950 }, 'topArt:tee': 1920, 'topArt:pulli': 1890, 'topArt:badeanzug': 1900, 'pants:latz': 1890, 'pants:shorts': 1930,
-  'bootArt:gummi': 1855, 'glasses:rund': 1300, 'glasses:eckig': 1900, 'glasses:sonnenbrille': 1930, 'over:hanten': { ostasien: 1700, alle: 1950 }, 'pattern:passe': { nordeuropa: 1950, alle: 1960 },
+  'bootArt:gummi': 1855, 'glasses:rund': 1300, 'glasses:eckig': 1900, 'glasses:sonnenbrille': 1930, 'over:huipil': { mesoamerika: 0, alle: 1950 }, 'over:tilma': { mesoamerika: 0, alle: 1950 }, 'over:hanten': { ostasien: 1700, alle: 1950 }, 'pattern:passe': { nordeuropa: 1950, alle: 1960 },
   // Roboter: 1995 kam der erste Mähroboter in den Handel; der Helfer auf Rollen ist nahe Zukunft
   'robo:maeher': 1995, 'robo:helfer': 2028
 }, zeitSpalten('kult:', PFLZEIT), zeitSpalten('obst:', OBSTZEIT), zeitSpalten('wald:', WALDZEIT));

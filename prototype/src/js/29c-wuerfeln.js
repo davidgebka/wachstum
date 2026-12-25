@@ -11,6 +11,9 @@ const wurf = (S, zahl) => {
   let q = (zahl * 7919 + 13) % 2147483646 + 1; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }; for (let i = 0; i < 4; i++) r();
   const zw = (a, b) => a + (b - a) * r(), ganz = (a) => Math.round(zw(a[0] - 0.49, a[1] + 0.49)), r2 = (n) => Math.round(n * 20) / 20;
   const g = JSON.parse(JSON.stringify(REG.g0 ? REG.g0(G00) : G00())), W0 = g.lawn.w, D0 = g.lawn.d, W = Math.round(zw(S.w[0], S.w[1]) * 2) / 2, D = Math.round(zw(S.d[0], S.d[1]) * 2) / 2;
+  // Im See stehen Größe, Ufer und Stege fest: Hier wechseln nur die Beete die Streifen, die Pflanzungen und ihre Lage
+  if (KAN) { const nb = ganz(S.beete), P = g.beds.map((b) => b.x).sort((a, b) => a - b), L = g.beds.sort(() => r() - 0.5).slice(0, nb); if (r() < 0.5) P.reverse();
+    L.forEach((b, i) => { if (r() < 0.5) b.rows = b.rows.map((z) => z.split('').reverse().join('')); if (r() < 0.5) b.rows.reverse(); b.id = ROMAN[i]; b.x = P[i]; b.z = r2(b.z + zw(-0.4, 0.4)); }); g.beds = L; return Object.assign(g, { mass: MASS }); }
   const v = GEL.veranda, bach = GEL.bach, T = GEL.terrasse, n = -0.2 - D / 2, s = -0.2 + D / 2 - (GEL.hof ? GEL.hof.d + 0.1 : 0), xa = -W / 2 + westRand(), xe = W / 2, kante = T ? n + T.d : null, bm = bach ? xe - OST0 : 0, wb = S.weg, ab = S.abstand;
   const fest = [], hit = (a, m) => fest.some((f) => a[0] < f[1] + m && a[1] > f[0] - m && a[2] < f[3] + m && a[3] > f[2] - m), box = (x, z, hw, hd) => [x - hw, x + hw, z - hd, z + hd];
   const drin = (b, m) => b[0] >= xa + m && b[1] <= xe - m && b[2] >= n + m && b[3] <= s - m;

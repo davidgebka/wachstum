@@ -443,8 +443,12 @@ const birdWo = (k) => (birdOf(k) || {}).wo || 'boden';
 // Sitzplatz: am vollen Futterhaus, am Stamm (Specht, Kleiber) oder auf Tonne, Schuppen, Kompost und Beetrand
 // nie neben eine Katze: ein paar Versuche, bis der Platz sicher ist
 const perchFor = (B) => { let q = perchPick(B); for (let i = 0; i < 6 && q[1] < 1 && catNear(q[0], q[2], 0.8); i++) q = perchPick(B); return q; };
+// Wasservögel (wo: 'wasser'): Platz im Kanal, weg von Stegen und Boot. Enten und Rallen sitzen so tief, dass die Beine unter Wasser sind, Reiher waten
+const wasserTief = (k) => -KANT - BIRD[k].w * (BIRD[k].reiher ? 0.09 : 0.17);
+const wasserPlatz = (B) => { const L = LAWN; for (let i = 0; i < 60; i++) { const x = L.x + (frnd() - 0.5) * (L.w - 0.8), z = L.z + (frnd() - 0.5) * (L.d - 0.8); if (schwimmt(x, z)) return [x, wasserTief(B.k), z, 'wasser']; } return null; };
+const schwimmt = (x, z) => { const L = LAWN, k = kanuOrt(); return Math.abs(x - L.x) < L.w / 2 - 0.3 && Math.abs(z - L.z) < L.d / 2 - 0.3 && imWasser(x, z, -0.2) && !aufSteg(x, z) && !(Math.abs(x - k[0]) < 1.95 && Math.abs(z - k[2]) < 0.6); };
 const perchPick = (B) => {
-  const d = Math.floor(st.day), wo = birdWo(B.k);
+  const d = Math.floor(st.day), wo = birdWo(B.k); if (wo === 'wasser' && KAN) { const p = wasserPlatz(B); if (p) return p; }
   if (wantsFeed(B.k) && feedFull(d) && frnd() < 0.75) { const a = frnd() * Math.PI * 2; return [FEED.x + Math.cos(a) * 0.09, FEED.y, FEED.z + Math.sin(a) * 0.09, 'feed']; }
   if (wo === 'stamm' && GARD.trees.length) { const t = GARD.trees[Math.floor(frnd() * GARD.trees.length)], cd = camDir(st.az, st.el), L = Math.hypot(cd.x, cd.z) || 1, top = ulOf(t.art, t.ul).stem; return [t.x + cd.x / L * 0.07, 0.35 + frnd() * Math.max(0.2, top * 0.9 - 0.35), t.z + cd.z / L * 0.07, 'stamm']; }
   const p = perches(), bath = p.filter((q) => q[3] === 'bath'), q = bath.length && frnd() < 0.35 ? bath[Math.floor(frnd() * bath.length)] : p[Math.floor(frnd() * p.length)]; return [q[0], q[1], q[2], q[3] || ''];
@@ -506,12 +510,17 @@ const animBird = (B, t, dt, d, dd) => {
   } else if (B.st === 'perch') {
     const wo = birdWo(B.k);
     tex = B.at === 'feed' || B.at === 'stamm' || B.at === 'bath' ? (Math.floor(t / 400) % 3 ? 'stand0' : 'peck0') : 'stand' + (Math.floor(t / 900) % 2);
+    if (B.at === 'wasser') {
+      if (BIRD[B.k].reiher) tex = Math.floor(t / 1700 + B.x) % 4 ? 'stand' + (Math.floor(t / 1300) % 2) : 'peck' + (Math.floor(t / 400) % 2);
+      else { if (B.sw == null || t > B.swT) { B.sw = frnd() * 6.28; B.swT = t + 2500 + frnd() * 4000; B.swV = frnd() < 0.35 ? 0 : 0.05 + frnd() * 0.07; } const nx = B.x + Math.cos(B.sw) * B.swV * dt, nz = B.z + Math.sin(B.sw) * B.swV * dt; if (!B.swV) tex = Math.floor(t / 900) % 3 ? 'stand0' : 'peck0'; else if (schwimmt(nx, nz)) { faceTo(B.m, nx - B.x, nz - B.z); B.x = nx; B.z = nz; } else B.swT = 0; }
+      B.y = wasserTief(B.k) + (BIRD[B.k].reiher ? 0 : 0.006 * Math.sin(t / 620 + B.x * 5));
+    }
     if (B.at === 'feed' && !feedFull(d)) B.next = Math.min(B.next, t);
     if (lure) { const s = landSpot(B, [FIG.x, FIG.z, 0.65]); if (s) flyTo(B, t, s[0], 0, s[1]); }
     else if ((B.at && near(0.35)) || (B.y < 1 && catNear(B.x, B.z, 0.7))) perchGo(B, t, () => 4000 + frnd() * 6000);
     else if (t > B.next) {
       // Stammkletterer bleiben am Baum, Sitzvögel meist oben, Bodenvögel landen im Rasen
-      if (wo === 'stamm' || (wo === 'sitz' && frnd() < 0.7)) perchGo(B, t, () => 3000 + frnd() * 7000);
+      if (wo === 'stamm' || (wo === 'sitz' && frnd() < 0.7)) perchGo(B, t, () => 3000 + frnd() * 7000); else if (wo === 'wasser' && KAN) perchGo(B, t, () => 12000 + frnd() * 20000);
       else { const s = landSpot(B); if (s) flyTo(B, t, s[0], 0, s[1]); else B.next = t + 3000; }
     }
   } else { // am Boden: hüpfen, picken, schauen
@@ -630,7 +639,7 @@ const animFauna = (t, dt) => {
   faunaG.visible = !st.roots;
   const d = Math.floor(st.day), dd = dI(d);
   if (isCozy() && FIG.act && FIG.act.pose === 'kneel') robinT = t + 7000; // das Rotkehlchen kommt, wenn jemand in der Erde arbeitet
-  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animRobo(t, dt); animEich(t, dt); animBoar(t, dt); animStrasse(t, dt); bachTick(t); kanalTick(t); kanuTick(t); animRast(t, dt); animSpass(t); animNutz(t, dt);
+  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animRobo(t, dt); animEich(t, dt); animBoar(t, dt); animStrasse(t, dt); bachTick(t); kanalTick(t); kanuTick(t); axoTick(t); animRast(t, dt); animSpass(t); animNutz(t, dt);
   BIRDS.forEach((B) => animBird(B, t, dt, d, dd));
   animSwal(t, d, dd); animInsects(t, d, dd); animGround(t);
   // Katzenhaufen: der von heute erst, wenn die Katze fertig gescharrt hat

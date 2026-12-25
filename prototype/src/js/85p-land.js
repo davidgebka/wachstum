@@ -8,6 +8,7 @@ const landSchritt = () => {
   if (landStand() < LANDZAHL) { landTick(); toast(E.schritte[landStand() - 1][2] + ': geschafft. Als Nächstes: ' + E.schritte[landStand()][2] + '.', () => landDialog(), 'Weiter'); return; }
   packGarden(); const [dx, dz] = landDazu(); undoStack.length = 0; if (KAN && E.wald) { const q = kanalPlan().streifen.slice(-1)[0]; [0.35, 0.75].forEach((v) => (GARD.wald = GARD.wald || []).push({ k: E.wald, x: +(q.x0 + 0.2).toFixed(2), z: +(q.z0 + (q.z1 - q.z0) * v).toFixed(2), y: st.year, d: today() })); } applyGarden(false); landTick();
   FIG.x += dx; FIG.z += dz; FIG.path = []; FIG.queue = null; buildGrid();
+  if (E.bild === 'insel') goal('insel');
   toast(E.n + ': fertig! Dein Grundstück misst jetzt ' + m1(GARD.lawn.w) + ' × ' + m1(GARD.lawn.d) + ' m.');
 };
 // Arbeitsplatz am Rand zum neuen Land

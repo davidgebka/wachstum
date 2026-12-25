@@ -27,6 +27,7 @@ REGDEF.nyc = (S) => ({
   kultNamen: { n: 'Lauchzwiebel (scallion)', g: 'Senfspinat (mustard greens)' }, // wie man sie hier nennt, viele kommen aus Chinatown
   // Gäste aus anderen Gärten (28g-gaeste.js). Fenster geschätzt
   gaeste: {
+    õ: [132, 170], ã: [125, 180], ï: 'Blüht erst im Herbst, dann kommt der Frost', ç: 'Trägt erst im Spätherbst, dann ist es zu kalt', ë: [115, 190], ŕ: [85, 200], đ: [110, 160], ć: [115, 185], avocado: 'Erfriert im Winter', capulin: 'Erfriert bei strengem Frost',
     F: [235, 275], G: [85, 240], K: [80, 215], X: [90, 205], c: [85, 262], h: 'Verträgt die heißen Sommer schlecht', j: 'Verträgt die heißen Sommer schlecht', u: [70, 118], f: [175, 212], r: 'Friert in kalten Wintern ab', a: 'Friert in kalten Wintern ab', p: 'Verträgt Winternässe und Dauerfrost nicht',
     ü: [200, 228], d: [210, 240], y: [125, 172], i: [115, 175], ó: [160, 195], á: [85, 212], ú: 'Die Sommer sind zu heiß', ö: [1, 1],
     olive: 'Erfriert bei strengem Frost', zitrone: 'Erfriert schon bei leichtem Frost', kaki: 1, yuzu: 'Erfriert bei strengem Frost', ume: 1, banane: 'Erfriert im Winter'
@@ -523,13 +524,14 @@ REGDEF.nyc = (S) => ({
     nt_fuchs: ['Oh no, the hatch was open last night.', 'Is everybody all right?'],
     nt_zaun: ['Now that bed gets some peace.', 'Fence is up.']
   },
-  treeSay: { pfirsich: 'The peach tree ', maulbeere: 'The mulberry tree ', feige: 'The fig tree ', apfel: 'The apple tree ', birne: 'The pear tree ', kirsche: 'The cherry tree ', zwetschge: 'The plum tree ', olive: 'The olive tree ', zitrone: 'The lemon tree ', kaki: 'The persimmon tree ', yuzu: 'The yuzu tree ', ume: 'The ume tree ', banane: 'The banana tree ' },
+  treeSay: { avocado: 'The avocado tree ', capulin: 'The capulin tree ', pfirsich: 'The peach tree ', maulbeere: 'The mulberry tree ', feige: 'The fig tree ', apfel: 'The apple tree ', birne: 'The pear tree ', kirsche: 'The cherry tree ', zwetschge: 'The plum tree ', olive: 'The olive tree ', zitrone: 'The lemon tree ', kaki: 'The persimmon tree ', yuzu: 'The yuzu tree ', ume: 'The ume tree ', banane: 'The banana tree ' },
   treeMoodLine: { dry: 'is thirsty.', cold: 'feels the cold.', bloom: 'is in bloom!', heavy: 'is carrying too much.', sick: 'looks sick.', ripe: 'has ripe fruit!', dense: 'needs a haircut.' },
   beetDe: { 'Tomatoes & basil': 'Tomaten & Basilikum', 'Peppers & beans': 'Paprika & Bohnen' },
   bedSay: 'The “{x}” bed ',
   moodLine: { dry: 'is thirsty.', hungry: 'needs some food.', sick: 'looks sick.', aphid: 'has aphids.', cold: 'is freezing.', hurt: 'got nibbled on.', pee: 'smells like dog.', ripe: 'is ready to pick!' },
   listSep: ' and ',
   cropNames: {
+    õ: 'tomatillos', ã: 'amaranth', ï: 'chia', ç: 'chayote', ë: 'epazote', ŕ: 'romeritos', đ: 'dahlias', ć: 'African marigolds', avocado: 'avocados', capulin: 'capulin cherries',
     T: 'tomatoes', I: 'peppers', é: 'hot peppers', ü: 'napa cabbage', ò: 'collards', è: 'okra', ì: 'sweet potatoes', ù: 'recao', B: 'beans', l: 'corn', Q: 'pumpkin', U: 'cucumbers', Y: 'zucchini', e: 'eggplant', W: 'melons', S: 'lettuce', E: 'endive', g: 'komatsuna', n: 'scallions',
     C: 'carrots', Z: 'onions', L: 'leeks', P: 'potatoes', V: 'beets', A: 'chard', H: 'peas', D: 'radishes', N: 'spinach', R: 'strawberries', q: 'raspberries', b: 'basil', J: 'parsley', o: 'oregano', t: 'thyme', s: 'sage', m: 'mint', ñ: 'sunflowers', ź: 'zinnias', ĉ: 'cosmos', M: 'marigolds',
     F: 'corn salad', G: 'phacelia', K: 'kohlrabi', X: 'dill', c: 'chives', h: 'rhubarb', j: 'currants', u: 'sunchokes', f: 'fennel', r: 'rosemary', a: 'artichokes', p: 'prickly pear', d: 'daikon', y: 'edamame', i: 'shiso', ó: 'rutabaga', á: 'kale', ú: 'wasabi', ö: 'roses',

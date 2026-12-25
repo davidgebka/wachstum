@@ -1008,7 +1008,7 @@ NEU['ú'] = { PLAN: [{ n: 'Wasabi', a: 1, m: 262, e: 366, hw: [262, 360], s0: 0.
   SHAPES: (o) => { const m = mk(); m.F('leaf3', 'M-3 1L-2.2 -8H2.2L3 1Z'); [[-150, 17], [-120, 22], [-92, 25], [-62, 22], [-30, 17]].forEach(([a, l], i) => { const e = pol(a, l); m.S('leaf3', 'M0 -7Q' + P(e[0] * 0.3, -7 + e[1] * 0.8) + ' ' + P(e[0], -7 + e[1]), 1.3); const x = e[0], y = -7 + e[1]; m.F(i % 2 ? 'leaf' : 'shoot', 'M' + P(x, y + 3) + 'C' + P(x - 9, y + 5) + ' ' + P(x - 9, y - 5) + ' ' + P(x, y - 6) + 'C' + P(x + 9, y - 5) + ' ' + P(x + 9, y + 5) + ' ' + P(x, y + 3) + 'Z'); }); if (o.fl) [[-3, -30], [3, -33]].forEach(([x, y]) => { m.S('leaf3', 'M0 -8L' + P(x, y), 0.8); [0, 3, 6].forEach((q) => m.F('flowerW', petals(x, y + q, 2, 4))); }); return m.s; },
   TOPV: (o) => { const m = mk(); for (let q = 0; q < 6; q++) { const e = pol(q * 60 + 15, 9); m.S('leaf3', 'M0 0L' + P(e[0], e[1]), 1); m.F(q % 2 ? 'leaf' : 'shoot', circ(e[0], e[1], 6)); } if (o.fl) m.F('flowerW', petals(0, 0, 3, 4)); return m.s; } };
 // Rose (rós): Schnittblume, unter Lampen blüht sie fast das ganze Jahr
-NEU['ö'] = { PLAN: [{ n: 'Rose', a: 1, m: 140, e: 366, hw: [140, 340], s0: 0.8, s1: 1.8, root: [25, 70], bio: 'dikot' }], NM2: 'Rosen', NOHARV: 1, LD: 0.9, FAM: 'Rosen', KC: 0.95, BT: 6, SLUG: 0.1, FROSTK: 0.05, APH: 0.9, ZEHR: 3, HEAT: 34, PEREN: 1, PERBL: [130, 330], WISHK: true, ORDALL: true,
+NEU['ö'] = { VBDAUER: [-22, -51, 44, 55], PLAN: [{ n: 'Rose', a: 1, m: 140, e: 366, hw: [140, 340], s0: 0.8, s1: 1.8, root: [25, 70], bio: 'dikot' }], NM2: 'Rosen', NOHARV: 1, LD: 0.9, FAM: 'Rosen', KC: 0.95, BT: 6, SLUG: 0.1, FROSTK: 0.05, APH: 0.9, ZEHR: 3, HEAT: 34, PEREN: 1, PERBL: [130, 330], WISHK: true, ORDALL: true,
   REL: [['Blattläuse mögen junge Rosentriebe besonders', 'belegt'], ['verblühte Stiele abschneiden, dann treibt sie neu', 'belegt']],
   farben: { 'pflanzen.kultur': '@BlueteRosa' }, PFLBUCH: { l: 'Rosa', h: 'Nordhalbkugel', t: 'Schnittblumen füllen einen guten Teil der isländischen Glashäuser. Fast alle Betriebe geben ihnen im Winter künstliches Licht.' },
   SHAPES: (o) => { const m = mk(); [[-9, -34], [-3, -42], [4, -38], [10, -31]].forEach(([x, y], j) => { m.S('stem', 'M' + P(x * 0.2, 0) + 'Q' + P(x * 0.4, y * 0.5) + ' ' + P(x, y), 1.3); [0.35, 0.55, 0.75].forEach((f, i) => { const sd = (i + j) % 2 ? 1 : -1; m.L(i % 2 ? 'leaf' : 'leaf2', x * f, y * f, sd > 0 ? -25 : -155, 7.5, 4); }); if (o.fl) { m.F('berry', circ(x, y - 1, 4.2)); m.F('radish', petals(x, y - 1, 4.6, 5)); m.F('berry', circ(x, y - 1.6, 1.8)); } else m.L('shoot', x, y, -90, 5, 2.6); }); return m.s; },
@@ -1090,19 +1090,19 @@ NEU['ò'] = { PLAN: [{ n: 'Blattkohl', a: 125, m: 195, e: 345, hw: [195, 345], s
   SHAPES: () => { const m = mk(); m.S('leaf3', 'M0 0V-18', 2.6); [[-168, 20, -6], [-12, 20, -6], [-148, 22, -11], [-32, 22, -11], [-122, 20, -15], [-58, 20, -15], [-92, 17, -17]].forEach(([a, l, y], i) => { const e = pol(a, l * 0.4); m.S('shoot', 'M0 ' + y + 'l' + P(e[0], e[1]), 1.5); m.L(i % 2 ? 'leaf2' : 'leaf3', e[0], y + e[1], a, l * 0.8, 13); }); return m.s; },
   TOPV: () => { const m = mk(); for (let q = 0; q < 8; q++) { const e = pol(q * 45, 3); m.L(q % 2 ? 'leaf2' : 'leaf3', e[0], e[1], q * 45, 13, 10); } for (let q = 0; q < 4; q++) m.L('shoot', 0, 0, q * 90 + 20, 6, 5); return m.s; } };
 // Okra: hoch, handförmige Blätter, hellgelbe Blüten mit dunklem Schlund, aufrechte Schoten
-NEU['è'] = { PLAN: [{ n: 'Okra', a: 145, m: 205, e: 285, hw: [203, 280], s0: 0.35, s1: 1.9, root: [15, 70], bio: 'dikot' }], NM2: 'Okra', YLD: 0.3, LD: 1, FAM: 'Malven', KC: 1, BT: 18, SLUG: 0.3, FROSTK: 1, APH: 0.5, ZEHR: 2, HEAT: 42, PRE: 25, HARDEN: 1, HFRUCHT: 1, BLOOMW: [192, 268], MOMBLOOM: 'Die Okra blüht hellgelb.', WISHK: true, ORDALL: true, HF0: 0.55,
+NEU['è'] = { VBDAUER: [-24, -62, 48, 66], PLAN: [{ n: 'Okra', a: 145, m: 205, e: 285, hw: [203, 280], s0: 0.35, s1: 1.9, root: [15, 70], bio: 'dikot' }], NM2: 'Okra', YLD: 0.3, LD: 1, FAM: 'Malven', KC: 1, BT: 18, SLUG: 0.3, FROSTK: 1, APH: 0.5, ZEHR: 2, HEAT: 42, PRE: 25, HARDEN: 1, HFRUCHT: 1, BLOOMW: [192, 268], MOMBLOOM: 'Die Okra blüht hellgelb.', WISHK: true, ORDALL: true, HF0: 0.55,
   REL: [['braucht warmen Boden und viel Sonne', 'belegt'], ['alle zwei Tage pflücken, sonst werden die Schoten holzig', 'belegt']], HARV: 'Okraschoten fingerlang abschneiden',
   farben: { 'pflanzen.kultur': '@LaubL' }, PFLBUCH: { l: 'Abelmoschus esculentus', h: 'Afrika oder Südasien', t: 'Kam mit dem Sklavenhandel nach Amerika. Das Wort Gumbo stammt von „ki ngombo“, einem Namen der Okra in Sprachen Angolas. Eine Blüte hält nur einen Tag.' },
   SHAPES: (o) => { const m = mk(); m.S('stem', 'M0 0C1 -18 -1 -34 0 -52', 2); [[-10, -155, 17], [-17, -28, 18], [-26, -150, 17], [-34, -32, 15], [-42, -145, 12], [-48, -40, 10]].forEach(([y, a, l], i) => { const e = pol(a, l * 0.55); m.S('stem', 'M0 ' + y + 'l' + P(e[0], e[1]), 1); [-38, 0, 38].forEach((w) => m.L(i % 2 ? 'leaf' : 'leaf2', e[0], y + e[1], a + w, l * 0.62, 5)); }); if (o.fl) [[3, -46], [-4, -36]].forEach(([x, y]) => { m.F('flower', petals(x, y, 5.4, 5)); m.F('beet', circ(x, y, 1.7)); }); if (o.fr) [[3, -24, -70], [-3, -30, -110], [3, -40, -75]].forEach(([x, y, a]) => m.F('pod', leafD(x, y, a, 11, 2.4))); return m.s; },
   TOPV: (o) => { const m = mk(); for (let q = 0; q < 6; q++) { const e = pol(q * 60, 5); [-34, 0, 34].forEach((w) => m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 60 + w, 9, 4)); } if (o.fl) { m.F('flower', petals(2, -1, 4.6, 5)); m.F('beet', circ(2, -1, 1.5)); } return m.s; } };
 // Süßkartoffel: Ranken decken den Boden, geerntet wird vor dem Frost
-NEU['ì'] = { PLAN: [{ n: 'Süßkartoffel', a: 146, m: 268, e: 298, hw: [262, 296], s0: 0.4, s1: 1.5, root: [12, 45], bio: 'dikot' }], NM2: 'Süßkartoffeln', YLD: 0.6, LD: 0.9, FAM: 'Winden', KC: 1, BT: 16, SLUG: 0.3, FROSTK: 1, APH: 0.2, ZEHR: 1, HEAT: 40, PRE: 45, HARDEN: 1, NICHTESSBAR: 1, WISHK: true, ORDALL: true,
+NEU['ì'] = { VBDAUER: [-36, -24, 72, 31], PLAN: [{ n: 'Süßkartoffel', a: 146, m: 268, e: 298, hw: [262, 296], s0: 0.4, s1: 1.5, root: [12, 45], bio: 'dikot' }], NM2: 'Süßkartoffeln', YLD: 0.6, LD: 0.9, FAM: 'Winden', KC: 1, BT: 16, SLUG: 0.3, FROSTK: 1, APH: 0.2, ZEHR: 1, HEAT: 40, PRE: 45, HARDEN: 1, NICHTESSBAR: 1, WISHK: true, ORDALL: true,
   REL: [['gepflanzt werden Triebe von einer Knolle, keine Samen', 'belegt'], ['zu viel Dünger gibt nur Laub', 'belegt']], HARV: 'Süßkartoffeln vor dem ersten Frost vorsichtig ausgraben',
   farben: { 'pflanzen.kultur': '@Or' }, PFLBUCH: { l: 'Ipomoea batatas', h: 'Mittel- und Südamerika', t: 'Keine Kartoffel, sondern eine Winde. In Puerto Rico heißt sie batata, im Süden der USA wird sie zu Kuchen. Nach der Ernte liegt sie zwei Wochen warm, erst dann wird sie süß.' },
   SHAPES: (o) => { const m = mk(); m.S('stem', 'M0 -1C-9 -4 -20 -2 -31 1', 1.6); m.S('stem', 'M0 -1C9 -3 18 0 30 2', 1.6); m.S('stem', 'M0 -1C-2 -6 5 -9 13 -9', 1.4); const herz = (x, y, r, c) => m.F(c, 'M' + P(x, y + r) + 'C' + P(x - r * 1.5, y) + ' ' + P(x - r, y - r) + ' ' + P(x, y - r * 0.35) + 'C' + P(x + r, y - r) + ' ' + P(x + r * 1.5, y) + ' ' + P(x, y + r) + 'Z'); [[-28, -3], [-20, -7], [-12, -4], [-4, -9], [5, -5], [12, -11], [19, -5], [27, -3], [0, -15]].forEach(([x, y], i) => herz(x, y, 6, i % 2 ? 'leaf' : 'leaf2')); if (o && o.fr) m.F('root', ell(2, 1.5, 6, 2.6)); return m.s; },
   TOPV: () => { const m = mk(); for (let q = 0; q < 12; q++) { const e = pol(q * 30 + 8, q % 2 ? 11 : 5); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 77, 7, 6.5); } return m.s; } };
 // Sonnenblume: das Zeichen der ersten Guerilla-Gärten
-NEU['ñ'] = { PLAN: [{ n: 'Sonnenblume', a: 118, m: 240, e: 275, hw: [238, 270], s0: 0.35, s1: 2.4, root: [15, 90], bio: 'dikot' }], NM2: 'Sonnenblumen', YLD: 0.08, LD: 1, FAM: 'Korbblütler', KC: 1.05, BT: 8, SLUG: 1, FROSTK: 0.5, APH: 0.2, ZEHR: 3, HEAT: 38, SOWN: 1, EMERGE: 9, BLUMEN: 1, BLOOMW: [198, 236], MOMBLOOM: 'Die Sonnenblumen sind aufgegangen.', WISHK: true, ORDALL: true, HF0: 0.62,
+NEU['ñ'] = { VBDAUER: [-24, -74, 48, 78], PLAN: [{ n: 'Sonnenblume', a: 118, m: 240, e: 275, hw: [238, 270], s0: 0.35, s1: 2.4, root: [15, 90], bio: 'dikot' }], NM2: 'Sonnenblumen', YLD: 0.08, LD: 1, FAM: 'Korbblütler', KC: 1.05, BT: 8, SLUG: 1, FROSTK: 0.5, APH: 0.2, ZEHR: 3, HEAT: 38, SOWN: 1, EMERGE: 9, BLUMEN: 1, BLOOMW: [198, 236], MOMBLOOM: 'Die Sonnenblumen sind aufgegangen.', WISHK: true, ORDALL: true, HF0: 0.62,
   REL: [['Hummeln und Goldzeisige kommen gern', 'belegt'], ['junge Köpfe folgen der Sonne, blühende schauen nach Osten', 'belegt']], HARV: 'Sonnenblumenköpfe abschneiden, wenn die Rückseite gelb ist, und trocknen lassen',
   farben: { 'pflanzen.kultur': '@BlueteGelb' }, PFLBUCH: { l: 'Helianthus annuus', h: 'Nordamerika', t: 'Eine der wenigen Kulturpflanzen aus dem Osten Nordamerikas, dort seit über 4000 Jahren angebaut. Die Green Guerillas säten sie in den 1970ern auf Mittelstreifen in Manhattan.' },
   SHAPES: (o) => { const m = mk(); m.S('stem', 'M0 0C1 -16 -1 -36 0 -56', 2.4); [[-9, -155, 15], [-17, -25, 16], [-26, -150, 15], [-34, -30, 14], [-43, -145, 11]].forEach(([y, a, l], i) => { const e = pol(a, 4); m.S('stem', 'M0 ' + y + 'l' + P(e[0], e[1]), 1); m.L(i % 2 ? 'leaf' : 'leaf2', e[0], y + e[1], a, l, 9); }); if (o.fl) { m.F('flower', petals(0, -59, 11, 13)); m.F('flower2', petals(0, -59, 8, 11)); m.F('twig', circ(0, -59, 5.4)); } else if (o.fr) { m.F('leaf3', petals(0, -56, 8, 9)); m.F('twig', circ(0, -55, 6)); } else m.L('shoot', 0, -54, -90, 8, 6); return m.s; },
@@ -1114,12 +1114,12 @@ NEU['ù'] = { PLAN: [{ n: 'Langer Koriander', a: 140, m: 205, e: 290, hw: [200, 
   SHAPES: () => { const m = mk(); [[-172, 18], [-150, 19], [-125, 17], [-98, 16], [-72, 17], [-45, 18], [-22, 19], [-6, 18]].forEach(([a, l], i) => { m.F(i % 2 ? 'leaf' : 'shoot', leafD(0, -1, a, l, 4.6)); for (const f of [0.45, 0.7]) { const e = pol(a, l * f); [-60, 60].forEach((w) => m.L('leaf2', e[0], -1 + e[1], a + w, 3.4, 1.6)); } }); return m.s; },
   TOPV: () => { const m = mk(); for (let q = 0; q < 9; q++) m.F(q % 2 ? 'leaf' : 'shoot', leafD(0, 0, q * 40, 13, 4.6)); return m.s; } };
 // Zinnie und Schmuckkörbchen: Blumen zwischen dem Gemüse
-NEU['ź'] = { PLAN: [{ n: 'Zinnie', a: 135, m: 190, e: 290, s0: 0.4, s1: 1.3, root: [10, 40], bio: 'dikot' }], NM2: 'Zinnien', NOHARV: 1, LD: 0.9, FAM: 'Korbblütler', KC: 0.95, BT: 12, SLUG: 0.7, FROSTK: 1, APH: 0.2, ZEHR: 2, HEAT: 40, SOWN: 1, EMERGE: 7, BLUMEN: 1, BLOOMW: [186, 290], MOMBLOOM: 'Die Zinnien leuchten.', ORDALL: true, HF0: 0.32,
+NEU['ź'] = { VBDAUER: [-22, -45, 44, 49], PLAN: [{ n: 'Zinnie', a: 135, m: 190, e: 290, s0: 0.4, s1: 1.3, root: [10, 40], bio: 'dikot' }], NM2: 'Zinnien', NOHARV: 1, LD: 0.9, FAM: 'Korbblütler', KC: 0.95, BT: 12, SLUG: 0.7, FROSTK: 1, APH: 0.2, ZEHR: 2, HEAT: 40, SOWN: 1, EMERGE: 7, BLUMEN: 1, BLOOMW: [186, 290], MOMBLOOM: 'Die Zinnien leuchten.', ORDALL: true, HF0: 0.32,
   REL: [['lockt Falter und Hummeln an', 'belegt'], ['je mehr man schneidet, desto mehr blüht sie', 'belegt']],
   farben: { 'pflanzen.kultur': '@Or' }, PFLBUCH: { l: 'Zinnia elegans', h: 'Mexiko', t: 'Blüht vom Frühsommer bis zum Frost in fast jeder Farbe. Monarchfalter tanken hier auf dem Weg nach Mexiko.' },
   SHAPES: (o) => { const m = mk(); [[-11, -27], [-3, -36], [6, -31], [12, -22]].forEach(([x, y], j) => { m.S('stem', 'M' + P(x * 0.2, 0) + 'Q' + P(x * 0.5, y * 0.5) + ' ' + P(x, y), 1.3); [0.3, 0.55, 0.78].forEach((f) => [-155, -25].forEach((a) => m.L(j % 2 ? 'leaf' : 'leaf2', x * f, y * f, a, 7, 3))); if (o.fl) { m.F(['berry', 'flower2', 'radish', 'flower'][j], petals(x, y, 5.6, 10)); m.F(['radish', 'berry', 'berry', 'flower2'][j], petals(x, y, 3.4, 8)); m.F('flower', circ(x, y, 1.6)); } else m.L('shoot', x, y, -90, 5, 3); }); return m.s; },
   TOPV: (o) => { const m = mk(); for (let q = 0; q < 8; q++) { const e = pol(q * 45, 5); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 45, 8, 3.6); } if (o.fl) [[-6, -4], [5, -6], [6, 5], [-4, 6]].forEach(([x, y], j) => { m.F(['berry', 'flower2', 'radish', 'flower'][j], petals(x, y, 4.8, 10)); m.F('flower', circ(x, y, 1.6)); }); return m.s; } };
-NEU['ĉ'] = { PLAN: [{ n: 'Schmuckkörbchen', a: 125, m: 195, e: 295, s0: 0.35, s1: 1.8, root: [10, 45], bio: 'dikot' }], NM2: 'Schmuckkörbchen', NOHARV: 1, LD: 0.8, FAM: 'Korbblütler', KC: 0.9, BT: 10, SLUG: 0.5, FROSTK: 1, APH: 0.3, ZEHR: 1, HEAT: 38, SOWN: 1, EMERGE: 8, BLUMEN: 1, BLOOMW: [192, 295], MOMBLOOM: 'Die Schmuckkörbchen wiegen sich im Wind.', ORDALL: true, HF0: 0.42,
+NEU['ĉ'] = { VBDAUER: [-26, -57, 52, 61], PLAN: [{ n: 'Schmuckkörbchen', a: 125, m: 195, e: 295, s0: 0.35, s1: 1.8, root: [10, 45], bio: 'dikot' }], NM2: 'Schmuckkörbchen', NOHARV: 1, LD: 0.8, FAM: 'Korbblütler', KC: 0.9, BT: 10, SLUG: 0.5, FROSTK: 1, APH: 0.3, ZEHR: 1, HEAT: 38, SOWN: 1, EMERGE: 8, BLUMEN: 1, BLOOMW: [192, 295], MOMBLOOM: 'Die Schmuckkörbchen wiegen sich im Wind.', ORDALL: true, HF0: 0.42,
   REL: [['blüht auf magerem Boden am reichsten', 'belegt'], ['sät sich selbst wieder aus', 'belegt']],
   farben: { 'pflanzen.kultur': '@P' }, PFLBUCH: { l: 'Cosmos bipinnatus', h: 'Mexiko', t: 'Braucht kaum Pflege und gedeiht auch auf Schutt. Finken holen sich im Herbst die Samen.' },
   SHAPES: (o) => { const m = mk(); [[-13, -34], [-5, -46], [4, -40], [12, -48], [16, -30]].forEach(([x, y], j) => { m.S('stem', 'M' + P(x * 0.15, 0) + 'Q' + P(x * 0.3, y * 0.6) + ' ' + P(x, y), 1); [0.25, 0.45, 0.65].forEach((f) => [-150, -120, -60, -30].forEach((a) => { const e = pol(a, 7); m.S(j % 2 ? 'leaf' : 'leaf2', 'M' + P(x * f * 0.8, y * f) + 'l' + P(e[0], e[1]), 0.8); })); if (o.fl) { m.F(['radish', 'flowerW', 'berry', 'radish', 'flowerW'][j], petals(x, y, 5.4, 8)); m.F('flower', circ(x, y, 1.7)); } else m.F('shoot', circ(x, y, 1.4)); }); return m.s; },
@@ -1292,48 +1292,48 @@ NEU.cuexcomatl = { DEKO_KAT: { n: 'Maisspeicher', desc: 'Cuezcomatl, ein Krug au
     [0.62, 0.78].forEach((y) => T.rund(0.562, 0.556, 0.05, 18, TOPF.zinnober, 0, y, 0)); T.kasten(0.24, 0.22, 0.04, TOPF.tinte, 0, 1.12, 0.52); for (let i = 0; i < 4; i++) T.rund(i === 3 ? 0.02 : 0.56 - (i + 1) * 0.13, 0.6 - i * 0.13, 0.2, 14, i % 2 ? TOPF.zinnober : c2, 0, 1.46 + i * 0.17, 0);
   } };
 // Tomatillo: breiter Busch, grüne Früchte in einer Hülle wie aus Papier. Eine Pflanze allein trägt kaum
-NEU['õ'] = { PLAN: [{ n: 'Tomatillo', a: 140, m: 208, e: 282, hw: [205, 280], s0: 0.45, s1: 1.7, root: [15, 55], bio: 'jungpflanze' }], NM2: 'Tomatillos', YLD: 0.6, LD: 1, FAM: 'Nachtschatten', KC: 1.05, BT: 10, SLUG: 0.5, FROSTK: 1, APH: 0.5, ZEHR: 2, HEAT: 36, PRE: 42, PIK: 1, HARDEN: 1, HFRUCHT: 1, BLOOMW: [185, 265], MOMBLOOM: 'Die Tomatillos blühen gelb.', WISHK: true, ORDALL: true, HF0: 0.4,
+NEU['õ'] = { VBDAUER: [-32, -50, 64, 54], PLAN: [{ n: 'Tomatillo', a: 140, m: 208, e: 282, hw: [205, 280], s0: 0.45, s1: 1.7, root: [15, 55], bio: 'jungpflanze' }], NM2: 'Tomatillos', YLD: 0.6, LD: 1, FAM: 'Nachtschatten', KC: 1.05, BT: 10, SLUG: 0.5, FROSTK: 1, APH: 0.5, ZEHR: 2, HEAT: 36, PRE: 42, PIK: 1, HARDEN: 1, HFRUCHT: 1, BLOOMW: [185, 265], MOMBLOOM: 'Die Tomatillos blühen gelb.', WISHK: true, ORDALL: true, HF0: 0.4,
   REL: [['trägt nur, wenn mindestens zwei Pflanzen beieinander stehen', 'belegt'], ['reif, wenn die Frucht ihre Hülle ausfüllt', 'belegt']], HARV: 'Tomatillos ernten, sobald die Hülle spannt oder aufreißt',
   farben: { 'pflanzen.kultur': '@LaubL' }, PFLBUCH: { l: 'Physalis philadelphica', h: 'Mexiko', t: 'Auf Nahuatl miltomatl, die Tomate der Milpa. Sie wächst dort bis heute von selbst zwischen dem Mais. Mit Chili zerrieben gibt sie die grüne Soße.' },
   SHAPES: (o) => { const m = mk(); [[-20, -24], [-9, -36], [6, -38], [19, -25]].forEach(([x, y], j) => { m.S('stem', 'M0 0Q' + P(x * 0.3, y * 0.55) + ' ' + P(x, y), 1.6); [0.4, 0.65, 0.9].forEach((f, i) => [-150, -30].forEach((a) => m.L((i + j) % 2 ? 'leaf' : 'leaf2', x * f, y * f, a, 10, 5.5))); m.L('leaf3', x, y, -90, 7, 4.5); }); if (o.fl) [[-13, -21], [2, -31], [12, -23]].forEach(([x, y]) => { m.F('flower', petals(x, y, 3.6, 5)); m.F('twig', circ(x, y, 1.1)); }); if (o.fr) [[-15, -13], [-4, -21], [8, -14], [15, -19]].forEach(([x, y]) => { m.F('leaf3', 'M' + P(x, y - 5) + 'Q' + P(x + 6, y - 1) + ' ' + P(x, y + 5.5) + 'Q' + P(x - 6, y - 1) + ' ' + P(x, y - 5) + 'Z'); m.F('fruitG', circ(x, y + 1, 2.3)); }); return m.s; },
   TOPV: (o) => { const m = mk(); for (let q = 0; q < 10; q++) { const e = pol(q * 36, q % 2 ? 9 : 4); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 36, 8, 5.5); } if (o.fl) [[4, -3], [-5, 4]].forEach(([x, y]) => m.F('flower', petals(x, y, 3.2, 5))); if (o.fr) [[5, 4], [-6, -3], [1, -7]].forEach(([x, y]) => { m.F('leaf3', circ(x, y, 3)); m.F('fruitG', circ(x, y, 1.7)); }); return m.s; } };
 // Amaranth: mannshoch, dunkelrote Rispen voller winziger Körner; junge Blätter als Gemüse
-NEU['ã'] = { PLAN: [{ n: 'Amaranth', a: 140, m: 258, e: 300, hw: [250, 298], s0: 0.35, s1: 2, root: [12, 75], bio: 'dikot' }], NM2: 'Amaranth', YLD: 0.12, LD: 1, FAM: 'Fuchsschwanz', KC: 0.95, BT: 12, SLUG: 0.6, FROSTK: 1, APH: 0.3, ZEHR: 2, HEAT: 40, PRE: 21, HARDEN: 1, WISHK: true, ORDALL: true, HF0: 0.55,
+NEU['ã'] = { VBDAUER: [-24, -74, 48, 78], PLAN: [{ n: 'Amaranth', a: 140, m: 258, e: 300, hw: [250, 298], s0: 0.35, s1: 2, root: [12, 75], bio: 'dikot' }], NM2: 'Amaranth', YLD: 0.12, LD: 1, FAM: 'Fuchsschwanz', KC: 0.95, BT: 12, SLUG: 0.6, FROSTK: 1, APH: 0.3, ZEHR: 2, HEAT: 40, PRE: 21, HARDEN: 1, WISHK: true, ORDALL: true, HF0: 0.55,
   REL: [['kommt mit Hitze und Trockenheit gut zurecht', 'belegt'], ['die Rispe ist reif, wenn die Körner beim Reiben herausfallen', 'belegt']], HARV: 'Amaranthrispen schneiden, trocknen und die Körner ausreiben',
   farben: { 'pflanzen.kultur': '@R.d' }, PFLBUCH: { l: 'Amaranthus hypochondriacus', h: 'Mexiko', t: 'Auf Nahuatl huauhtli. Er stand auf den Abgabelisten der Azteken gleich hinter Mais und Bohnen. Aus dem Teig, tzoalli, formte man Speisen für Feste, darum verboten ihn die Spanier. Auf den Beeten im See überlebte er.' },
   SHAPES: (o) => { const m = mk(); m.S('chard', 'M0 0C1 -18 -1 -38 0 -54', 2.2); [[-8, -158, 14], [-14, -22, 15], [-21, -152, 15], [-28, -28, 14], [-35, -148, 12], [-41, -34, 10]].forEach(([y, a, l], i) => { const e = pol(a, 4); m.S('chard', 'M0 ' + y + 'l' + P(e[0], e[1]), 1); m.L(i % 2 ? 'leaf' : 'leaf2', e[0], y + e[1], a, l, 6.5); }); if (o.fl || o.fr) { [[-9, -48, -118], [9, -47, -62], [-6, -56, -105], [6, -56, -75], [0, -50, -90]].forEach(([x, y, a], i) => { m.F(i % 2 ? 'berry' : 'beet', leafD(x * 0.4, y + 6, a, i === 4 ? 26 : 17, 5)); }); } else m.L('shoot', 0, -52, -90, 8, 6); return m.s; },
   TOPV: (o) => { const m = mk(); for (let q = 0; q < 8; q++) { const e = pol(q * 45, 4); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 45, 10, 6); } if (o.fl || o.fr) { m.F('beet', petals(0, 0, 8, 7)); m.F('berry', petals(0, 0, 4.6, 6)); } return m.s; } };
 // Chía: hoher Lippenblütler mit blauen Ähren, reif erst nach der Regenzeit
-NEU['ï'] = { PLAN: [{ n: 'Chía', a: 165, m: 300, e: 335, hw: [294, 332], s0: 0.35, s1: 1.7, root: [10, 60], bio: 'dikot' }], NM2: 'Chía', YLD: 0.06, LD: 0.9, FAM: 'Lippenblütler', KC: 0.9, BT: 12, SLUG: 0.4, FROSTK: 1, APH: 0.2, ZEHR: 1, HEAT: 38, SOWN: 1, EMERGE: 8, BLUMEN: 1, BLOOMW: [262, 296], MOMBLOOM: 'Die Chía blüht blau.', WISHK: true, ORDALL: true, HF0: 0.48,
+NEU['ï'] = { VBDAUER: [-22, -66, 44, 70], PLAN: [{ n: 'Chía', a: 165, m: 300, e: 335, hw: [294, 332], s0: 0.35, s1: 1.7, root: [10, 60], bio: 'dikot' }], NM2: 'Chía', YLD: 0.06, LD: 0.9, FAM: 'Lippenblütler', KC: 0.9, BT: 12, SLUG: 0.4, FROSTK: 1, APH: 0.2, ZEHR: 1, HEAT: 38, SOWN: 1, EMERGE: 8, BLUMEN: 1, BLOOMW: [262, 296], MOMBLOOM: 'Die Chía blüht blau.', WISHK: true, ORDALL: true, HF0: 0.48,
   REL: [['blüht erst, wenn die Tage kürzer werden', 'belegt'], ['Bienen und Kolibris besuchen die blauen Ähren', 'plausibel']], HARV: 'Trockene Chíaähren schneiden und die Samen ausklopfen',
   farben: { 'pflanzen.kultur': '@Bu.l' }, PFLBUCH: { l: 'Salvia hispanica', h: 'Mexiko und Guatemala', t: 'Auf Nahuatl chiyan, eine Verwandte des Salbeis. Die Samen quellen in Wasser auf und geben ein Getränk für unterwegs. Aus dem Öl machte man glänzende Farbe.' },
   SHAPES: (o) => { const m = mk(); [[-12, -36], [0, -48], [12, -38]].forEach(([x, y], j) => { m.S('stem', 'M0 0Q' + P(x * 0.5, y * 0.5) + ' ' + P(x, y), 1.5); [0.28, 0.5, 0.72].forEach((f, i) => [-158, -22].forEach((a) => m.L((i + j) % 2 ? 'leaf' : 'leaf2', x * f, y * f, a, 10 - i, 5))); if (o.fl || o.fr) for (let q = 0; q < 5; q++) [-1, 1].forEach((s) => m.F(o.fl ? (q % 2 ? 'bulb' : 'flowerL') : 'twig', ell(x + s * 1.6, y - 1 - q * 2.8, 1.9, 1.5))); else m.L('shoot', x, y, -90, 6, 4); }); return m.s; },
   TOPV: (o) => { const m = mk(); for (let q = 0; q < 8; q++) { const e = pol(q * 45, 4); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 45, 9, 5.5); } if (o.fl || o.fr) [[0, 0], [-6, 4], [6, 3]].forEach(([x, y]) => m.F(o.fl ? 'bulb' : 'twig', petals(x, y, 3.4, 6))); return m.s; } };
 // Chayote: Kletterpflanze, eine einzige Frucht wird als Ganzes gepflanzt
-NEU['ç'] = { PLAN: [{ n: 'Chayote', a: 130, m: 262, e: 325, hw: [258, 322], s0: 0.45, s1: 1.9, root: [15, 70], bio: 'jungpflanze' }], NM2: 'Chayoten', YLD: 1.1, LD: 1, FAM: 'Kürbis', KC: 1.05, BT: 13, SLUG: 0.6, FROSTK: 1, APH: 0.3, ZEHR: 3, HEAT: 32, PRE: 30, HARDEN: 1, HFRUCHT: 1, RANKPLUS: 0.3, NICHTESSBAR: 1, WISHK: true, ORDALL: true, HF0: 0.4,
+NEU['ç'] = { VBDAUER: [-24, -66, 48, 70], PLAN: [{ n: 'Chayote', a: 130, m: 262, e: 325, hw: [258, 322], s0: 0.45, s1: 1.9, root: [15, 70], bio: 'jungpflanze' }], NM2: 'Chayoten', YLD: 1.1, LD: 1, FAM: 'Kürbis', KC: 1.05, BT: 13, SLUG: 0.6, FROSTK: 1, APH: 0.3, ZEHR: 3, HEAT: 32, PRE: 30, HARDEN: 1, HFRUCHT: 1, RANKPLUS: 0.3, NICHTESSBAR: 1, WISHK: true, ORDALL: true, HF0: 0.4,
   REL: [['klettert mehrere Meter weit, am Gerüst trägt sie mehr', 'belegt'], ['gepflanzt wird die ganze Frucht, sie keimt schon in der Küche', 'belegt']], HARV: 'Chayoten ernten, solange die Schale glatt und weich ist',
   farben: { 'pflanzen.kultur': '@LaubJung' }, PFLBUCH: { l: 'Sechium edule', h: 'Mexiko und Guatemala', t: 'Auf Nahuatl chayotli. In jeder Frucht sitzt nur ein Kern, und der keimt noch in der Frucht. Auch Triebe und Wurzelknollen werden gegessen.' },
   SHAPES: (o) => { const m = mk(); m.S('stem', 'M0 0C-7 -13 6 -24 -1 -38C-4 -44 2 -49 1 -54', 1.7); [[-6, -150, 9], [-13, -25, 10], [-21, -155, 10], [-28, -28, 10], [-36, -150, 9], [-43, -30, 8], [-50, -140, 7]].forEach(([y, a, l], i) => { const e = pol(a, 6), x = Math.sin(y * 0.16) * 3; m.S('stem', 'M' + P(x, y) + 'l' + P(e[0], e[1]), 0.9); [-42, 0, 42].forEach((w) => m.L(i % 2 ? 'leaf' : 'leaf2', x + e[0], y + e[1], a + w, l, 6)); }); if (o.fl) [[6, -30], [-6, -40]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.8, 5))); if (o.fr) [[8, -10], [-8, -22], [8, -33]].forEach(([x, y]) => { m.F('leaf3', 'M' + P(x, y - 4.5) + 'C' + P(x + 3.6, y - 4) + ' ' + P(x + 5.4, y + 5) + ' ' + P(x, y + 5.4) + 'C' + P(x - 5.4, y + 5) + ' ' + P(x - 3.6, y - 4) + ' ' + P(x, y - 4.5) + 'Z'); m.S('leaf2', 'M' + P(x, y + 1) + 'V' + r1(y + 5), 0.6); }); return m.s; },
   TOPV: (o) => { const m = mk(); for (let q = 0; q < 9; q++) { const e = pol(q * 40, q % 2 ? 9 : 4); [-34, 0, 34].forEach((w) => m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 40 + w, 6.5, 4.5)); } if (o.fr) [[6, 5], [-7, 2]].forEach(([x, y]) => m.F('leaf3', ell(x, y, 2.8, 3.6))); return m.s; } };
 // Epazote: scharf riechendes Würzkraut, sät sich selbst aus
-NEU['ë'] = { PLAN: [{ n: 'Epazote', a: 125, m: 185, e: 300, hw: [180, 298], s0: 0.4, s1: 1.2, root: [8, 45], bio: 'dikot' }], NM2: 'Epazote', YLD: 0.1, LD: 0.6, FAM: 'Fuchsschwanz', KC: 0.9, BT: 9, SLUG: 0.15, FROSTK: 1, APH: 0.2, ZEHR: 1, HEAT: 40, SOWN: 1, EMERGE: 9, WISHK: true, ORDALL: true, HF0: 0.4,
+NEU['ë'] = { VBDAUER: [-22, -50, 44, 54], PLAN: [{ n: 'Epazote', a: 125, m: 185, e: 300, hw: [180, 298], s0: 0.4, s1: 1.2, root: [8, 45], bio: 'dikot' }], NM2: 'Epazote', YLD: 0.1, LD: 0.6, FAM: 'Fuchsschwanz', KC: 0.9, BT: 9, SLUG: 0.15, FROSTK: 1, APH: 0.2, ZEHR: 1, HEAT: 40, SOWN: 1, EMERGE: 9, WISHK: true, ORDALL: true, HF0: 0.4,
   REL: [['sein Geruch hält viele Schädlinge fern', 'plausibel'], ['sät sich reichlich selbst aus, wenn man ihn blühen lässt', 'belegt']], HARV: 'Epazotetriebe schneiden, junge Blätter schmecken am besten',
   farben: { 'pflanzen.kultur': '@Laub' }, PFLBUCH: { l: 'Dysphania ambrosioides', h: 'Mexiko und Mittelamerika', t: 'Auf Nahuatl epazotl. Ein Zweig gehört in den Bohnentopf, sparsam: Das Kraut ist kräftig und in großen Mengen giftig.' },
   SHAPES: (o) => { const m = mk(); [[-13, -27], [-4, -38], [6, -36], [14, -25]].forEach(([x, y], j) => { m.S('stem', 'M0 0Q' + P(x * 0.4, y * 0.5) + ' ' + P(x, y), 1.4); [0.3, 0.48, 0.66, 0.84].forEach((f, i) => [-148, -32].forEach((a) => m.L((i + j) % 2 ? 'leaf' : 'leaf4', x * f, y * f, a, 9 - i, 2.8))); if (o.fl) for (let q = 0; q < 4; q++) m.F('leaf3', circ(x + (q % 2 ? 1.2 : -1.2), y - q * 2, 1.2)); else m.L('shoot', x, y, -90, 5, 2.6); }); return m.s; },
   TOPV: () => { const m = mk(); for (let q = 0; q < 14; q++) { const e = pol(q * 25.7, q % 2 ? 8 : 3); m.L(q % 2 ? 'leaf' : 'leaf4', e[0], e[1], q * 25.7, 8, 2.8); } return m.s; } };
 // Romerito: fleischige, nadelförmige Blätter, wächst auch auf salziger Erde; zweite Kultur nach dem Mais
-NEU['ŕ'] = { PLAN: [{ n: 'Romerito', a: 262, m: 325, e: 362, hw: [318, 360], s0: 0.35, s1: 0.9, root: [6, 30], bio: 'dikot' }], NM2: 'Romeritos', YLD: 0.25, LD: 0.4, FAM: 'Fuchsschwanz', KC: 0.85, BT: 6, SLUG: 0.3, FROSTK: 0.25, APH: 0.1, ZEHR: 1, HEAT: 32, SOWN: 1, EMERGE: 6, WISHK: true, ORDALL: true, HF0: 0.25,
+NEU['ŕ'] = { VBDAUER: [-26, -38, 52, 42], PLAN: [{ n: 'Romerito', a: 262, m: 325, e: 362, hw: [318, 360], s0: 0.35, s1: 0.9, root: [6, 30], bio: 'dikot' }], NM2: 'Romeritos', YLD: 0.25, LD: 0.4, FAM: 'Fuchsschwanz', KC: 0.85, BT: 6, SLUG: 0.3, FROSTK: 0.25, APH: 0.1, ZEHR: 1, HEAT: 32, SOWN: 1, EMERGE: 6, WISHK: true, ORDALL: true, HF0: 0.25,
   REL: [['verträgt salzige Erde, wie sie am Seeufer vorkommt', 'belegt'], ['kommt nach dem Mais aufs Beet und wird im Winter geerntet', 'belegt']], HARV: 'Zarte Romeritospitzen schneiden, bevor sie blühen',
   farben: { 'pflanzen.kultur': '@LaubJung' }, PFLBUCH: { l: 'Suaeda edulis', h: 'Mexiko', t: 'Ein quelitl, so heißen auf Nahuatl die essbaren Kräuter. Sieht aus wie junger Rosmarin, daher der spanische Name. Heute ein Gericht der Weihnachtszeit.' },
   SHAPES: () => { const m = mk(); [[-16, -15], [-9, -23], [0, -27], [9, -23], [16, -15]].forEach(([x, y], j) => { m.S('stem', 'M0 0Q' + P(x * 0.4, y * 0.6) + ' ' + P(x, y), 1.3); [0.25, 0.42, 0.59, 0.76, 0.93].forEach((f, i) => [-145, -35].forEach((a) => m.L((i + j) % 2 ? 'shoot' : 'leaf', x * f, y * f, a, 7, 1.7))); m.L('leaf3', x, y, -90, 6, 1.9); }); return m.s; },
   TOPV: () => { const m = mk(); for (let q = 0; q < 20; q++) { const e = pol(q * 18, q % 2 ? 7 : 2); m.L(q % 2 ? 'shoot' : 'leaf', e[0], e[1], q * 18, 7, 1.8); } return m.s; } };
 // Dahlie und Studentenblume
-NEU['đ'] = { PLAN: [{ n: 'Dahlie', a: 128, m: 200, e: 300, s0: 0.4, s1: 1.7, root: [12, 40], bio: 'dikot' }], NM2: 'Dahlien', NOHARV: 1, LD: 1, FAM: 'Korbblütler', KC: 1, BT: 9, SLUG: 1.2, FROSTK: 1, APH: 0.5, ZEHR: 3, HEAT: 34, PRE: 28, HARDEN: 1, BLUMEN: 1, BLOOMW: [198, 300], MOMBLOOM: 'Die Dahlien sind aufgeblüht.', ORDALL: true, HF0: 0.45,
+NEU['đ'] = { VBDAUER: [-28, -55, 56, 59], PLAN: [{ n: 'Dahlie', a: 128, m: 200, e: 300, s0: 0.4, s1: 1.7, root: [12, 40], bio: 'dikot' }], NM2: 'Dahlien', NOHARV: 1, LD: 1, FAM: 'Korbblütler', KC: 1, BT: 9, SLUG: 1.2, FROSTK: 1, APH: 0.5, ZEHR: 3, HEAT: 34, PRE: 28, HARDEN: 1, BLUMEN: 1, BLOOMW: [198, 300], MOMBLOOM: 'Die Dahlien sind aufgeblüht.', ORDALL: true, HF0: 0.45,
   REL: [['die Knollen überdauern die trockene Zeit in der Erde, Frost vertragen sie nicht', 'belegt'], ['einfache Blüten sind gut für Bienen und Hummeln', 'belegt']],
   farben: { 'pflanzen.kultur': '@R' }, PFLBUCH: { l: 'Dahlia coccinea', h: 'Mexiko', t: 'Auf Nahuatl acocoxochitl oder cocoxochitl. Die wilden Arten blühen einfach, rot oder gelb. Die dichten Pompons entstanden erst ab 1800 in Europa.' },
   SHAPES: (o) => { const m = mk(); [[-14, -30], [-4, -44], [7, -37], [15, -27]].forEach(([x, y], j) => { m.S('stem', 'M0 0Q' + P(x * 0.4, y * 0.5) + ' ' + P(x, y), 1.7); [0.3, 0.55, 0.78].forEach((f, i) => [-152, -28].forEach((a) => { m.L((i + j) % 2 ? 'leaf' : 'leaf2', x * f, y * f, a, 10, 4.6); })); if (o.fl) { m.F(['fruit', 'berry', 'flower2', 'fruit'][j], petals(x, y, 7, 8)); m.F('flower', circ(x, y, 2.4)); } else m.F('shoot', circ(x, y, 2)); }); return m.s; },
   TOPV: (o) => { const m = mk(); for (let q = 0; q < 9; q++) { const e = pol(q * 40, 5); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 40, 10, 5); } if (o.fl) [[-6, -4], [5, -6], [5, 6]].forEach(([x, y], j) => { m.F(['fruit', 'berry', 'flower2'][j], petals(x, y, 5.8, 8)); m.F('flower', circ(x, y, 2)); }); return m.s; } };
-NEU['ć'] = { PLAN: [{ n: 'Studentenblume', a: 180, m: 285, e: 325, s0: 0.35, s1: 1.4, root: [10, 40], bio: 'dikot' }], NM2: 'Studentenblumen', NOHARV: 1, LD: 0.9, FAM: 'Korbblütler', KC: 0.9, BT: 11, SLUG: 1.1, FROSTK: 1, APH: 0.1, ZEHR: 1, HEAT: 38, PRE: 21, HARDEN: 1, SOWN: 1, EMERGE: 6, BLUMEN: 1, BLOOMW: [280, 322], MOMBLOOM: 'Die Studentenblumen leuchten orange.', ORDALL: true, HF0: 0.38,
+NEU['ć'] = { VBDAUER: [-26, -48, 52, 52], PLAN: [{ n: 'Studentenblume', a: 180, m: 285, e: 325, s0: 0.35, s1: 1.4, root: [10, 40], bio: 'dikot' }], NM2: 'Studentenblumen', NOHARV: 1, LD: 0.9, FAM: 'Korbblütler', KC: 0.9, BT: 11, SLUG: 1.1, FROSTK: 1, APH: 0.1, ZEHR: 1, HEAT: 38, PRE: 21, HARDEN: 1, SOWN: 1, EMERGE: 6, BLUMEN: 1, BLOOMW: [280, 322], MOMBLOOM: 'Die Studentenblumen leuchten orange.', ORDALL: true, HF0: 0.38,
   REL: [['ihre Wurzeln vertreiben schädliche Fadenwürmer', 'belegt'], ['blüht, wenn die Tage kurz werden', 'belegt']],
   farben: { 'pflanzen.kultur': '@Or' }, PFLBUCH: { l: 'Tagetes erecta', h: 'Mexiko', t: 'Auf Nahuatl cempohualxochitl, Zwanzigblume, wegen der vielen Blütenblätter. Mit ihr schmückte man Feste und Gräber. Sie färbt auch Stoffe gelb.' },
   SHAPES: (o) => { const m = mk(); [[-13, -27], [-4, -37], [6, -33], [14, -24]].forEach(([x, y], j) => { m.S('stem', 'M0 0Q' + P(x * 0.4, y * 0.5) + ' ' + P(x, y), 1.5); [0.3, 0.5, 0.7].forEach((f, i) => [-155, -120, -60, -25].forEach((a) => m.L((i + j) % 2 ? 'leaf' : 'leaf2', x * f, y * f, a, 7, 2.2))); if (o.fl) { m.F('flower2', petals(x, y, 6.6, 12)); m.F('flower', petals(x, y, 4.6, 10)); m.F('flower2', petals(x, y, 2.4, 7)); } else m.F('shoot', ell(x, y, 1.7, 2.4)); }); return m.s; },
@@ -1351,11 +1351,11 @@ NEU.capulin = { OBST: { krone: 'oval', n: 'Kapulinkirsche', baum: 'Kapulinbaum',
 
 // Vögel am See. Die Arten sind heutige Beobachtungen aus Xochimilco (docs/regionen/xochimilco.txt), eingeführte Arten fehlen. Rufe grob nachgebildet
 const xoVogel = (x, f, ruf) => Object.assign({ BIRDX: x, farben: { 'getier.voegel': f } }, ruf ? { CALLK: ruf } : {});
-NEU.silberreiher = xoVogel({ n: 'Silberreiher', bk: 'lang', w: 0.78, slim: 1, tl: 0.8 }, { body: '@Weiss', back: '@Weiss', belly: '@Weiss', head: '@Weiss', beak: '@Y', leg: '@K', tail: '@Weiss' });
-NEU.schmuckreiher = xoVogel({ n: 'Schmuckreiher', bk: 'lang', w: 0.52, slim: 1, tl: 0.8 }, { body: '@Weiss', back: '@Weiss', belly: '@Weiss', head: '@Weiss', beak: '@K', leg: '@K', tail: '@Weiss' });
+NEU.silberreiher = xoVogel({ n: 'Silberreiher', bk: 'lang', w: 0.78, reiher: 1, slim: 1, tl: 0.8 }, { body: '@Weiss', back: '@Weiss', belly: '@Weiss', head: '@Weiss', beak: '@Y', leg: '@K', tail: '@Weiss' });
+NEU.schmuckreiher = xoVogel({ n: 'Schmuckreiher', bk: 'lang', w: 0.52, reiher: 1, slim: 1, tl: 0.8 }, { body: '@Weiss', back: '@Weiss', belly: '@Weiss', head: '@Weiss', beak: '@K', leg: '@K', tail: '@Weiss' });
 NEU.nachtreiher = xoVogel({ n: 'Nachtreiher', bk: 'lang', w: 0.5, round: 1, tl: 0.6 }, { body: '@Metall.l', back: '@Bu.d', belly: '@Weiss', head: '@Weiss', cap: '@K', beak: '@K', wing: '@Metall', leg: '@Y', tail: '@Metall' }, (t) => { noise(t, 0.16, 'bandpass', 620, 4, 0.02, 0.01); tone(t, 420, 300, 0.16, 0.012, 'sawtooth', 0.01); });
 NEU.gruenreiher = xoVogel({ n: 'Grünreiher', bk: 'lang', w: 0.36, round: 1, tl: 0.6 }, { body: '@Wein.l', back: '@Teal.d', belly: '@C', head: '@Wein.l', cap: '@Teal.d', beak: '@K', wing: '@Teal.d', leg: '@Y', tail: '@Teal.d' });
-NEU.kanadareiher = xoVogel({ n: 'Kanadareiher', bk: 'lang', w: 0.9, slim: 1, tl: 0.8 }, { body: '@Metall', back: '@Metall.d', belly: '@Metall.l', head: '@Weiss', cap: '@K', beak: '@Y', wing: '@Metall.d', leg: '@MetallD', tail: '@Metall.d' });
+NEU.kanadareiher = xoVogel({ n: 'Kanadareiher', bk: 'lang', w: 0.9, reiher: 1, slim: 1, tl: 0.8 }, { body: '@Metall', back: '@Metall.d', belly: '@Metall.l', head: '@Weiss', cap: '@K', beak: '@Y', wing: '@Metall.d', leg: '@MetallD', tail: '@Metall.d' });
 NEU.teichhuhn = xoVogel({ n: 'Teichhuhn', bk: 'dick', w: 0.34, round: 1, tl: 0.7 }, { body: '@K.l', back: '@B.d', belly: '@K.l', head: '@K', mask: '@R', beak: '@R', bar: '@Weiss', leg: '@Y', tail: '@K' }, (t) => { [0, 0.22, 0.5, 0.64].forEach((o, i) => tone(t + o, [980, 860, 760, 700][i], [820, 720, 640, 600][i], 0.12, 0.02, 'triangle', 0.01)); });
 NEU.blaesshuhn = xoVogel({ n: 'Amerikanisches Blässhuhn', bk: 'dick', w: 0.36, round: 1, tl: 0.6 }, { body: '@MetallD', back: '@MetallD', belly: '@K.l', head: '@K', beak: '@Weiss', leg: '@LaubL', tail: '@K' }, (t) => { [0, 0.3].forEach((o) => tone(t + o, 640, 520, 0.14, 0.018, 'sawtooth', 0.01)); });
 NEU.nashornpel = xoVogel({ n: 'Nashornpelikan', bk: 'lang', w: 1.1, tl: 0.5 }, { body: '@Weiss', back: '@Weiss', belly: '@Weiss', head: '@Weiss', beak: '@Or', wing: '@Weiss', bar: '@K', leg: '@Or', tail: '@Weiss' });
@@ -1363,7 +1363,7 @@ NEU.mexente = xoVogel({ n: 'Mexikoente', bk: 'dick', w: 0.46, round: 1, tl: 0.7 
 NEU.loeffelente = xoVogel({ n: 'Löffelente', bk: 'dick', w: 0.44, round: 1, tl: 0.7 }, { body: '@Or.d', back: '@B.d', belly: '@Weiss', breast: '@Weiss', head: '@Teal.d', beak: '@K', bar: '@Bu.l', leg: '@Or', tail: '@Weiss' });
 NEU.ruderente = xoVogel({ n: 'Schwarzkopfruderente', bk: 'dick', w: 0.34, round: 1, tl: 1.1 }, { body: '@Or.d', back: '@Or.d', belly: '@C', head: '@K', cheek: '@Weiss', beak: '@Bu.l', leg: '@MetallD', tail: '@K' });
 NEU.bindentau = xoVogel({ n: 'Bindentaucher', bk: 'dick', w: 0.32, round: 1, tl: 0.4 }, { body: '@B', back: '@B.d', belly: '@C', head: '@B', beak: '@Metall.l', leg: '@MetallD', tail: '@B.d' }, (t) => { for (let q = 0; q < 7; q++) tone(t + q * 0.2, 620 + (q % 2) * 90, 480, 0.13, 0.018, 'triangle', 0.02); });
-NEU.brillensichler = xoVogel({ n: 'Brillensichler', bk: 'lang', w: 0.52, slim: 1, tl: 0.7 }, { body: '@Wein.d', back: '@Teal.d', belly: '@Wein.d', head: '@Wein.d', beak: '@MetallD', wing: '@Teal.d', leg: '@MetallD', tail: '@Teal.d' });
+NEU.brillensichler = xoVogel({ n: 'Brillensichler', bk: 'lang', w: 0.52, reiher: 1, slim: 1, tl: 0.7 }, { body: '@Wein.d', back: '@Teal.d', belly: '@Wein.d', head: '@Wein.d', beak: '@MetallD', wing: '@Teal.d', leg: '@MetallD', tail: '@Teal.d' });
 NEU.rubintyrann = xoVogel({ n: 'Rubintyrann', w: 0.14 }, { body: '@R', back: '@B.d', belly: '@R', head: '@R', eye: '@B.d', beak: '@K', wing: '@B.d', tail: '@B.d' }, (t) => { for (let q = 0; q < 6; q++) tone(t + q * 0.075, 3300 + q * 140, 3700 + q * 140, 0.05, 0.016); tone(t + 0.5, 4600, 3000, 0.2, 0.016); });
 NEU.cassintyr = xoVogel({ n: 'Cassintyrann', w: 0.22 }, { body: '@Metall', back: '@LaubL.d', belly: '@Y', breast: '@Metall', head: '@Metall', beak: '@K', wing: '@B', tail: '@K' }, (t) => { tone(t, 1700, 2600, 0.14, 0.018, 'sawtooth', 0.01); tone(t + 0.16, 2600, 1500, 0.24, 0.018, 'sawtooth', 0.01); });
 NEU.dohlengrack = xoVogel({ n: 'Dohlengrackel', bk: 'lang', w: 0.42, tl: 1.7, slim: 1 }, { body: '@K', back: '@K.l', belly: '@K', head: '@Bu.d', eye: '@Y', beak: '@K', tail: '@K' }, (t) => { [0, 0.12, 0.24].forEach((o) => noise(t + o, 0.07, 'bandpass', 3000, 6, 0.014, 0.005)); tone(t + 0.42, 1500, 3600, 0.4, 0.018); tone(t + 0.9, 3400, 3500, 0.35, 0.014); });
@@ -1394,6 +1394,31 @@ NEU.tamal = { RASTDRAW: (g, x, y) => { fP(g, TOPF.stroh, [[x - 8, y - 2], [x - 4
 NEU.atole = { RASTDRAW: (g, x, y) => { fP(g, TOPF.terrakotta, [[x - 6.4, y - 5], [x + 6.4, y - 5], [x + 3.4, y + 2.4], [x - 3.4, y + 2.4]]); fL(g, TOPF.zinnober, 1.2, [[x - 5.4, y - 2.4], [x + 5.4, y - 2.4]]); fE(g, x, y - 5, 6.4, 1.8, TOPF.papier); } };
 NEU.kalebasse = { RASTDRAW: (g, x, y) => { fE(g, x, y - 1.4, 5.4, 4.6, TOPF.ocker); fE(g, x, y - 7.4, 2.8, 2.6, TOPF.ocker); fL(g, TOPF.dunkelholz, 1.6, [[x, y - 9.6], [x, y - 12]]); fL(g, TOPF.zinnober, 1.2, [[x - 2.4, y - 5.2], [x + 2.4, y - 5.2]]); } };
 NEU.kaktusfeige = { RASTDRAW: (g, x, y) => { [[-3.6, 0], [3.8, 0.6]].forEach(([a, b]) => { fE(g, x + a, y + b - 1, 3.4, 4.6, TOPF.zinnober); fE(g, x + a, y + b - 5, 1.8, 0.8, TOPF.maigruen); }); } };
+
+// Xolo: der haarlose Hund Mexikos, schiefergrau und warm wie eine Wärmflasche
+NEU.nackt = { farben: { 'haustiere.hundFell': ['@K.l', '@K', '@K.l'] } };
+
+// Grabstock aus Holz und Schale statt Kanne; Vogelscheuche aus Rohr; Schöpfkrug; Sitzmatte
+NEU.huictli = { WERKZEUG: { holz: TOPF.dunkelholz, holzD: TOPF.tinte, stahl: TOPF.holz, zinken: TOPF.holz, kanne: TOPF.terrakotta, kanneRand: TOPF.ocker, kanneHenkel: TOPF.terrakotta, schale: 1, schlauch: TOPF.stroh, duese: TOPF.ocker, blatt: 22, zinke: 12, vlies: TOPF.stroh, vliesOben: TOPF.stroh, kasten: TOPF.dunkelholz, kastenDach: TOPF.stroh, schirm: TOPF.stroh, schirmHell: TOPF.papier, maeher: TOPF.dunkelholz } };
+NEU.rohrmann = { SCHEUCHE: { form: 'mantel', krempe: 22, pfahl: TOPF.dunkelholz, schal: TOPF.zinnober, kopf: TOPF.stroh } };
+NEU.schoepfkrug = { BRUNNENART: { bau: (g, m1, m2) => { dkCyl(g, 0.17, 0.12, 0.12, 14, m1, 0, 0.06, 0); dkCyl(g, 0.25, 0.17, 0.2, 14, m1, 0, 0.22, 0); dkCyl(g, 0.16, 0.25, 0.16, 14, m1, 0, 0.4, 0); dkCyl(g, 0.17, 0.14, 0.08, 14, m2, 0, 0.52, 0); dkCyl(g, 0.255, 0.255, 0.03, 14, m2, 0, 0.32, 0); } } };
+NEU.matte = { BANKART: { h: 0.2, bau: (g, m1, m2) => { dkBox(g, 1.1, 0.14, 0.42, m1, 0, 0.07, 0); [-0.5, -0.18, 0.18, 0.5].forEach((x) => dkBox(g, 0.05, 0.15, 0.44, m2, x, 0.075, 0)); } } };
+NEU.comal = { DEKO_KAT: { n: 'Feuerstelle', desc: 'Drei Steine, ein flacher Tonteller darauf. Hier backen die Maisfladen, und der Topf mit den Bohnen steht daneben.', unlock: '', r: 0.45, m: [0.4, 0.4], s: 1, bau: 'comal', std: { n: 'Feuerstelle', c: TOPF.terrakotta, c2: TOPF.dunkelholz } },
+  MOEBEL: (T, c, c2) => { [0, 2.1, 4.2].forEach((a) => T.rund(0.07, 0.09, 0.15, 7, TOPF.schiefer, Math.cos(a) * 0.2, 0.075, Math.sin(a) * 0.2)); [0.4, 1.7, 2.9].forEach((a) => T.stab([Math.cos(a) * 0.3, 0.03, Math.sin(a) * 0.3], [0, 0.06, 0], 0.022, c2, 5)); T.rund(0.05, 0.08, 0.06, 7, TOPF.zinnober, 0, 0.06, 0);
+    T.rund(0.29, 0.26, 0.03, 18, c, 0, 0.165, 0); [[-0.1, 0.05], [0.12, -0.06]].forEach(([x, z]) => T.rund(0.085, 0.085, 0.012, 14, TOPF.papier, x, 0.187, z)); } };
+NEU.erntekorb = { DEKO_KAT: { n: 'Erntekorb', desc: 'Geflochten aus Rohr. Er wartet am Ufer auf den nächsten Markttag.', unlock: '', r: 0.3, m: [0.24, 0.24], s: 1, bau: 'erntekorb', std: { n: 'Erntekorb', c: TOPF.stroh, c2: TOPF.zinnober } },
+  MOEBEL: (T, c, c2) => { T.rund(0.22, 0.16, 0.24, 14, c, 0, 0.12, 0); T.rund(0.224, 0.21, 0.04, 14, c2, 0, 0.16, 0); T.rund(0.23, 0.23, 0.025, 14, c, 0, 0.245, 0); [[-0.09, 0.05, 'zinnober'], [0.08, 0.08, 'ocker'], [0.02, -0.09, 'maigruen'], [-0.08, -0.07, 'ocker'], [0.1, -0.05, 'zinnober'], [0, 0.02, 'maigruen']].forEach(([x, z, f], i) => T.rund(0.045, 0.055, 0.07, 8, TOPF[f], x, 0.27 + (i === 5 ? 0.04 : 0), z)); } };
+// Waschbär als hungriger Gast: geht nachts an Mais und Tomaten
+const xoWasch = (g, p, f) => {
+  const F = STYLE.topf, c = F.schiefer, d = F.tinte, h = F.papier, isst = p === 'dig', l = !isst && f % 2 ? 4 : 0, k = isst ? 4 + f % 2 * 2 : 0;
+  g.lineCap = 'round'; [[c, 13], [d, 0]].forEach(([q]) => { if (q === c) fL(g, c, 13, [[36, 70], [20, 62], [8, 66]]); }); [[30, 67], [21, 63], [12, 65]].forEach(([x, y]) => fL(g, d, 4, [[x, y - 6], [x - 1, y + 6]]));
+  [[44, -l], [54, l], [76, l], [86, -l]].forEach(([x, o]) => fL(g, d, 6, [[x, 78], [x + o, 91]])); fE(g, 60, 70, 27, 15, c); fE(g, 62, 77, 20, 7, F.kohle);
+  fE(g, 94, 62 + k, 14, 11, c); fP(g, c, [[84, 54 + k], [84, 45 + k], [92, 51 + k]]); fP(g, c, [[95, 51 + k], [101, 44 + k], [104, 54 + k]]); fE(g, 99, 66 + k, 9, 5.4, h); fE(g, 97, 60 + k, 11, 3.6, d); fE(g, 93, 55.6 + k, 6, 1.6, h); fE(g, 98, 60 + k, 1.6, 1.8, h); fE(g, 108, 65 + k, 2.4, 2.2, d); if (isst) fL(g, F.ocker, 7, [[104, 84], [114, 78]]);
+};
+NEU.waschbaer = { WILDART: { zeit: [[165, 205, 0.4], [215, 265, 0.75], [270, 320, 0.6]], mag: ['l', 'T', 'õ', 'Q', 'ì', 'B'], s: 0.35, nb: 0.12, n: 2, beet: true, obst: 0.12,
+  zaun: 'Rohrzaun', steht: 'Der Rohrzaun steht. Waschbären kommen nicht mehr an die Beete.', haelt: 'Der Rohrzaun steht: Waschbären kommen nicht an die Beete.', hilft: 'Ein dichter Zaun aus Rohr entlang der Ufer hält sie ab. Ein Hund verscheucht sie in gut der Hälfte der Nächte, für ein einzelnes Beet reicht der Beetzaun.',
+  warn: 'Pfotenspuren am Ufer: Rohrzaun bauen, bevor der Waschbär den Mais schält', war: 'Kolben geschält', why: 'vom Waschbären geplündert' },
+  WILDBILD: { z: xoWasch, w: 0.62, h: 0.47, v: 0.9, hupf: 0.02 }, ZAUNART: { h: 0.85, d: [0.1, 0.4, 0.7], netz: true } };
 // ---------- Stil-Schicht (C2b): benannte Farben, Zahlen und Materialien je Stil ----------
 // Der heutige Look ist der Stil „klassisch“. Die Regionspakete tragen weiter ihre eigenen Boden- und Szenenfarben
 // (sie gewinnen); der Stil liefert die Rückfallwerte und alles, was fest im Code stand. Umschalten nur intern (REG.style).
@@ -3041,7 +3066,7 @@ const PUP_KAT = (() => {
     keine: 'keine', rund: 'rund', eckig: 'eckig', sonnenbrille: 'Sonne',
     stroh: 'Strohhut', muetze: 'Mütze', sonne: 'Sonnenhut', kranz: 'Kranz', kappe: 'Kappe', kapuze: 'Kapuze', sugegasa: 'Sugegasa', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut',
     tee: 'Shirt', hemd: 'Hemd', pulli: 'Pullover', jacke: 'Hemdjacke', regen: 'Regenjacke', winter: 'Wintermantel',
-    weste: 'Weste', strick: 'Strickjacke', arbeit: 'Arbeitsjacke', mantel: 'Mantel', walk: 'Walkjacke', leinen: 'Leinenhemd', hanten: 'Hanten',
+    weste: 'Weste', strick: 'Strickjacke', arbeit: 'Arbeitsjacke', mantel: 'Mantel', walk: 'Walkjacke', leinen: 'Leinenhemd', hanten: 'Hanten', huipil: 'Huipil', tilma: 'Umhang (Tilma)',
     normal: 'schlicht', wach: 'wach', sanft: 'sanft', markant: 'markant', reif: 'freundlich', voll: 'voll',
     uni: 'uni', streifen: 'Streifen', karo: 'Karo', passe: 'Lopapeysa',
     hose: 'Hose', latz: 'Latzhose', shorts: 'Shorts', rock: 'Rock',
@@ -3075,7 +3100,8 @@ const PUP_KAT = (() => {
     over: mk({ keins: { n: 'keins' }, weste: { n: 'Weste', saum: 3, taschen: 2, knoepfe: true, leicht: true }, strick: { n: 'Strickjacke', long: true, saum: 5, band: 'dunkel', knoepfe: true, bund: true },
       arbeit: { n: 'Arbeitsjacke', long: true, saum: 7, taschen: 3, kragen: true }, mantel: { n: 'Mantel', long: true, saum: 27, taschen: 2, kragen: true },
       walk: { n: 'Walkjacke', long: true, saum: 6, band: 'hell', taschen: 2, unlock: 'over:walk' }, leinen: { n: 'Leinenhemd', long: true, saum: 9, kragen: true, leicht: true, unlock: 'over:leinen' },
-      hanten: { n: 'Hanten', long: true, saum: 12, band: 'breit', weit: true, unlock: 'over:hanten' } }),
+      hanten: { n: 'Hanten', long: true, saum: 12, band: 'breit', weit: true, unlock: 'over:hanten' },
+      huipil: { n: 'Huipil', zu: 'gerade', saum: 14, weit: true, leicht: true, unlock: 'over:huipil' }, tilma: { n: 'Umhang (Tilma)', zu: 'schraeg', saum: 16, weit: true, leicht: true, unlock: 'over:tilma' } }), // zu: vorn geschlossen, mit bunter Borte
     face: mk({ normal: { n: 'schlicht' }, wach: { n: 'wach' }, sanft: { n: 'sanft' }, markant: { n: 'markant' }, reif: { n: 'freundlich' }, voll: { n: 'voll' } }),
     pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' }, passe: { n: 'Lopapeysa', unlock: 'pattern:passe' } }),
     bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, schlag: { n: 'Schlaghose' }, rock: { n: 'Rock', bare: true }, bade: { n: 'Badehose', bare: true } }),
@@ -3767,6 +3793,13 @@ const NATIV_PUP = (() => {
     const zug = (w, st, pts) => { g.strokeStyle = st; g.lineWidth = w; g.beginPath(); g.moveTo(...pts[0]); pts.slice(1).forEach((p) => g.quadraticCurveTo(...p)); g.stroke(); };
     const tasche = (x, y, w, h) => { g.fillStyle = L; g.strokeStyle = D; g.lineWidth = 1; rrect(g, x, y, w, h, 1.8); g.fill(); g.stroke(); };
     g.save(); g.lineJoin = 'round'; g.lineCap = 'butt';
+    if (U.zu) { // geschlossenes Hemd oder über der Schulter geknoteter Umhang, unten zwei bunte Borten
+      const schr = U.zu === 'schraeg', T = STYLE.topf, wL = isSide ? 17 : tw + sch, wu = isSide ? 19 : unten + 2, tief2 = schr && !isBack ? 12 : 0;
+      const kante = (q) => [[cx - wu, hem - q], [cx, hem + 4 - q, cx + wu, hem - q - tief2]]; const pfad = () => { g.beginPath(); g.moveTo(cx - (isSide ? 9 : 13), ty); if (schr && !isBack) g.quadraticCurveTo(cx, ty + 9, cx + (isSide ? 7 : 13), ty); else g.quadraticCurveTo(cx, ty + 5, cx + (isSide ? 7 : 13), ty); g.quadraticCurveTo(cx + wL, ty + 1, cx + wL, ty + 18); g.lineTo(cx + wu, hem - tief2); g.quadraticCurveTo(cx, hem + 4, cx - wu, hem); g.lineTo(cx - wL, ty + 18); g.quadraticCurveTo(cx - wL, ty + 1, cx - (isSide ? 9 : 13), ty); g.closePath(); };
+      g.fillStyle = col; pfad(); g.fill(); pfad(); g.clip(); const b1 = palSnap(col === palSnap(T.zinnober) ? T.ocker : T.zinnober), b2 = palSnap(col === palSnap(T.meer) ? T.papier : T.meer); zug(5, b1, kante(3)); zug(2.4, b2, kante(8.5));
+      if (schr) { zug(1.2, D, [[cx + 9, ty + 4], [cx - 2, ty + 20, cx - 12, hem - 9]]); g.fillStyle = b1; g.beginPath(); g.ellipse(cx + (isSide ? 4 : 11), ty + 4, 5, 3.6, -0.4, 0, Math.PI * 2); g.fill(); } else if (!isBack) { zug(3, b1, [[cx - 13, ty + 0.5], [cx, ty + 7, cx + 13, ty + 0.5]]); g.fillStyle = b2; rrect(g, cx - 4, ty + 8, 8, 9, 1); g.fill(); }
+      g.restore(); return;
+    }
     if (isSide) {
       const vorn = [[cx + 7, ty + 1], [cx + 13, ty + 20, cx + 10 + (lang ? 3 : 0), hem]];
       g.fillStyle = col; g.beginPath(); g.moveTo(cx - 10, ty); g.lineTo(cx + 7, ty + 1); g.quadraticCurveTo(...vorn[1]); g.quadraticCurveTo(cx, hem + 3, cx - 16 - (lang ? 4 : U.weit ? 2 : 0), hem);
@@ -5096,14 +5129,14 @@ const NAZEIT = {
   kult: { heimisch: 'BQulRñ', siedler: 'bMKCZSLUDNJXAHVctsmhjqWréóáEöaòźĉ', è: 1720, ì: 1650, ù: 1950, T: 1800, P: 1720, I: 1800, Y: 1920, e: 1800, o: 1900, f: 1800, G: 1900, ü: 1880, đ: 1830, ć: 1780, ã: 1750, ë: 1750, handel: 'Fpdyingúõïçŕ' },
   obst: { apfel: 1625, birne: 1630, kirsche: 1630, zwetschge: 1630, feige: 1900, olive: HANDEL, zitrone: HANDEL, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: HANDEL, pfirsich: 1625, maulbeere: 1625, avocado: HANDEL, capulin: HANDEL },
   wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: 1784, gleditschie: 0, ahuejote: HANDEL },
-  nutz: { huhn: 1625, biene: 1640, ente: 1625, schaf: 1625, ziege: 1625, seide: HANDEL, taube: 1625 }
+  nutz: { huhn: 1625, biene: 1640, ente: 1625, truthahn: 0, schaf: 1625, ziege: 1625, seide: HANDEL, taube: 1625 }
 };
 // Mesoamerika meint das Hochtal von Mexiko. Vor 1521 nur, was dort oder in den Nachbartälern angebaut wurde; aus der Alten Welt kam alles erst mit den Spaniern (gerundet).
 const MAZEIT = {
   kult: { heimisch: 'TBQlIépñìùźĉõãïçëŕđć', spanier: 'bMKCZSLUDNJXAHVctsmhjqWróáöoefP', d: HANDEL, y: HANDEL, i: HANDEL, n: HANDEL, g: HANDEL, G: HANDEL, E: 1525, F: 1530, a: 1550, u: HANDEL, R: 1600, Y: 1900, ú: HANDEL, ü: HANDEL, ò: 1525, è: 1600 },
   obst: { apfel: 1530, birne: 1530, kirsche: 1560, zwetschge: 1560, feige: 1525, olive: 1530, zitrone: 1525, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: 1530, pfirsich: 1530, maulbeere: 1535, avocado: 0, capulin: 0 },
   wald: { linde: HANDEL, birke: HANDEL, eiche: 0, walnuss: 1550, kiefer: 0, ahorn: HANDEL, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: HANDEL, gleditschie: HANDEL, ahuejote: 0 },
-  nutz: { huhn: 1525, biene: 1760, ente: 0, schaf: 1525, ziege: 1525, seide: 1535, taube: 1525 }
+  nutz: { huhn: 1525, biene: 1760, ente: 0, truthahn: 0, schaf: 1525, ziege: 1525, seide: 1535, taube: 1525 }
 };
 const zeitSpalten = (pre, T) => Object.fromEntries(Object.entries(T).map(([k, a]) => [pre + k, Object.fromEntries(['mitteleuropa', 'nordeuropa', 'mittelmeer', 'ostasien'].map((w, i) => [w, a[i]]))]));
 const ZEIT = Object.assign({
@@ -5121,16 +5154,16 @@ const ZEIT = Object.assign({
   'up:bench': 0, 'up:tools': 0, 'up:pump': 1950, 'up:hahn': 1880, 'up:sprinkler': 1900, 'up:gefaelle': 1965, 'up:tank500': 0, 'up:schirm': 1970, 'up:stromkreis': 1900, solar: 1990,
   // Möbel
   'deko:plastikstuhl': 1960, 'deko:holzbank': 0, 'deko:gelbebank': 0, 'deko:metalltisch': 1850, 'deko:seidenlaterne': { ostasien: 0, alle: 1870 }, 'deko:dusche': 1900, 'deko:monobloc': 1960, 'deko:regal': 1900, 'deko:brunnen': 0, 'deko:kuebel': 0,
-  'deko:samenkasten': { mitteleuropa: 0, alle: NIE }, 'deko:casita': { nordamerika: 1960, alle: NIE }, 'deko:kabelrolle': { nordamerika: 1920, alle: NIE }, 'deko:stumpf': { nordamerika: 0, alle: NIE }, 'deko:schild': { nordamerika: 0, alle: NIE }, 'deko:temazcal': { mesoamerika: 0, alle: NIE }, 'deko:cuexcomatl': { mesoamerika: 0, alle: NIE }, 'deko:radio': { nordamerika: 1955, alle: NIE },
+  'deko:samenkasten': { mitteleuropa: 0, alle: NIE }, 'deko:casita': { nordamerika: 1960, alle: NIE }, 'deko:kabelrolle': { nordamerika: 1920, alle: NIE }, 'deko:stumpf': { nordamerika: 0, alle: NIE }, 'deko:schild': { nordamerika: 0, alle: NIE }, 'deko:temazcal': { mesoamerika: 0, alle: NIE }, 'deko:cuexcomatl': { mesoamerika: 0, alle: NIE }, 'deko:comal': { mesoamerika: 0, alle: NIE }, 'deko:erntekorb': { mesoamerika: 0, alle: NIE }, 'deko:radio': { nordamerika: 1955, alle: NIE },
   // Tiere
   'pet:hund': 0, 'pet:katze': 0, 'pet:schildkroete': { mittelmeer: 0, levante: 0, alle: 1850 },
-  'nutz:huhn': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 0 }, 'nutz:biene': { mitteleuropa: 0, nordeuropa: 1930, mittelmeer: 0, ostasien: 0 }, 'nutz:ente': { mitteleuropa: 1950, nordeuropa: 1950, mittelmeer: 1950, ostasien: 0 },
+  'nutz:truthahn': { mitteleuropa: 1530, nordeuropa: 1700, mittelmeer: 1520, ostasien: HANDEL }, 'nutz:huhn': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 0 }, 'nutz:biene': { mitteleuropa: 0, nordeuropa: 1930, mittelmeer: 0, ostasien: 0 }, 'nutz:ente': { mitteleuropa: 1950, nordeuropa: 1950, mittelmeer: 1950, ostasien: 0 },
   'nutz:schaf': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:ziege': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:seide': { mitteleuropa: 1750, nordeuropa: HANDEL, mittelmeer: 1200, ostasien: 0 }, 'nutz:taube': { alle: 0 },
   // Leerlauf und Kleidung; was hier nicht steht (Hemd, Rock, Strohhut …), ist alt
   'pants:schlag': 1965, 'hat:stirnband': 0, 'hat:kopftuch': 0,
   'geste:phone': 2005,
   'hat:kappe': 1850, 'hat:basecap': 1950, 'hat:basken': 1850, 'hat:fischer': 1900, 'hat:sugegasa': { ostasien: 0, alle: 1950 }, 'topArt:tee': 1920, 'topArt:pulli': 1890, 'topArt:badeanzug': 1900, 'pants:latz': 1890, 'pants:shorts': 1930,
-  'bootArt:gummi': 1855, 'glasses:rund': 1300, 'glasses:eckig': 1900, 'glasses:sonnenbrille': 1930, 'over:hanten': { ostasien: 1700, alle: 1950 }, 'pattern:passe': { nordeuropa: 1950, alle: 1960 },
+  'bootArt:gummi': 1855, 'glasses:rund': 1300, 'glasses:eckig': 1900, 'glasses:sonnenbrille': 1930, 'over:huipil': { mesoamerika: 0, alle: 1950 }, 'over:tilma': { mesoamerika: 0, alle: 1950 }, 'over:hanten': { ostasien: 1700, alle: 1950 }, 'pattern:passe': { nordeuropa: 1950, alle: 1960 },
   // Roboter: 1995 kam der erste Mähroboter in den Handel; der Helfer auf Rollen ist nahe Zukunft
   'robo:maeher': 1995, 'robo:helfer': 2028
 }, zeitSpalten('kult:', PFLZEIT), zeitSpalten('obst:', OBSTZEIT), zeitSpalten('wald:', WALDZEIT));
@@ -5204,7 +5237,7 @@ const unlockReg = (id, def) => {
 // Kleidung & Deko-Sonderstücke (offen erweiterbar durch Regionen über unlockReg)
 // Stücke mit Heimat: dort von Anfang an frei (REG.frei im Paket), überall sonst ab dem zweiten Jahr
 const heimatReg = (id, cat, label) => { unlockReg(id, { cat, label, defaultFree: false, year: 2, heimat: true }); Object.defineProperty(UNLOCKS[id], 'hint', { get: () => { const R = Object.values(REGIONS).find((r) => r.frei && r.frei.was.includes(id)); return (R ? R.frei.n + ' oder ab' : 'Ab') + ' Stufe Beetkenner'; } }); };
-[['hat:sugegasa', 'Sugegasa (Reishut)'], ['over:walk', 'Walkjacke'], ['over:leinen', 'Leinenhemd'], ['over:hanten', 'Hanten (Steppjacke)'], ['pattern:passe', 'Lopapeysa (Rundpasse)'], ['hat:stirnband', 'Stirnband']].forEach(([id, n]) => heimatReg(id, 'kleid', n));
+[['hat:sugegasa', 'Sugegasa (Reishut)'], ['over:walk', 'Walkjacke'], ['over:leinen', 'Leinenhemd'], ['over:hanten', 'Hanten (Steppjacke)'], ['pattern:passe', 'Lopapeysa (Rundpasse)'], ['over:huipil', 'Huipil (weites Hemd mit Borte)'], ['over:tilma', 'Tilma (geknoteter Umhang)'], ['hat:stirnband', 'Stirnband']].forEach(([id, n]) => heimatReg(id, 'kleid', n));
 heimatReg('pet:schildkroete', 'tier', 'Landschildkröte');
 unlockReg('deko:dusche', { cat: 'deko', label: 'Außendusche', hint: 'Ab Stufe Beetkenner oder nach „Zehn Kilo“', defaultFree: false, year: 2, goal: 'kg10' });
 unlockReg('deko:metalltisch', { cat: 'deko', label: 'Metalltisch', hint: 'Nach der ersten Ernte', defaultFree: false, goal: 'ernte1' });
@@ -5432,6 +5465,7 @@ REGDEF.is = (S) => ({
   win: { ...Object.fromEntries('T U I é S b ó á P C D N F K E A V Z L B Y W e X J M'.split(' ').map((k) => [k, [1, 330]])), ...Object.fromEntries('R ú ö c t m h j q'.split(' ').map((k) => [k, [1, 330]])) },
   // Gäste aus anderen Gärten (28g-gaeste.js)
   gaeste: {
+    õ: [1, 300], ã: 'Wird höher als das Glashaus', ï: 'Blüht nur bei kurzen Tagen und wird zu hoch', ç: 'Wird für das Glashaus zu groß', ë: [1, 300], ŕ: [1, 300], đ: 'Wird für das Glashaus zu groß', ć: [1, 300], avocado: 1, capulin: 'Wird für das Glashaus zu groß',
     f: [1, 300], H: [1, 300], Q: [1, 200], G: [1, 300], d: [1, 300], y: [1, 200], i: [1, 300], n: [1, 300], g: [1, 320], r: [1, 300], s: [1, 300], o: [1, 300], a: 'Wird für das Glashaus zu groß', p: 'Wird für das Glashaus zu groß', u: 'Wird höher als das Glashaus', l: 'Wird für das Glashaus zu hoch',
     ü: [1, 300], ò: [1, 300], è: [1, 200], ì: [1, 200], ñ: 'Wird höher als das Glashaus', ù: [1, 300], ź: [1, 300], ĉ: [1, 300], pfirsich: 'Wird für das Glashaus zu groß', maulbeere: 'Wird für das Glashaus zu groß',
     olive: 1, yuzu: 1, birne: 'Wird für das Glashaus zu groß', kirsche: 'Braucht einen kalten Winter', zwetschge: 'Braucht einen kalten Winter', kaki: 'Wird für das Glashaus zu groß', ume: 'Braucht einen kalten Winter'
@@ -5870,13 +5904,14 @@ REGDEF.is = (S) => ({
     poop_clean: ['Oj, tökum þetta upp. Ekki í moltuna.'], hedge_plant: ['Skjól fyrir vindinum.'], hedge_cut: ['Bein og fín.'], craft_scare: ['Tvö prik og gömul lopapeysa.'],
     craft_nest: ['Passleg stærð fyrir lítinn fugl.'], fish_feed: ['Bara smávegis, takk.']
   },
-  treeSay: { pfirsich: 'Ferskjutréð ', maulbeere: 'Mórberjatréð ', banane: 'Bananatréð ', feige: 'Fíkjutréð ', zitrone: 'Sítrónutréð ', apfel: 'Eplatréð ', birne: 'Perutréð ', kirsche: 'Kirsuberjatréð ', zwetschge: 'Plómutréð ', olive: 'Ólífutréð ', kaki: 'Kakítréð ', yuzu: 'Yuzutréð ', ume: 'Úmetréð ' },
+  treeSay: { avocado: 'Avókadótréð ', capulin: 'Kapúlíntréð ', pfirsich: 'Ferskjutréð ', maulbeere: 'Mórberjatréð ', banane: 'Bananatréð ', feige: 'Fíkjutréð ', zitrone: 'Sítrónutréð ', apfel: 'Eplatréð ', birne: 'Perutréð ', kirsche: 'Kirsuberjatréð ', zwetschge: 'Plómutréð ', olive: 'Ólífutréð ', kaki: 'Kakítréð ', yuzu: 'Yuzutréð ', ume: 'Úmetréð ' },
   treeMoodLine: { dry: 'er þyrst.', cold: 'finnur fyrir kuldanum.', bloom: 'er í blóma!', heavy: 'ber of marga ávexti.', sick: 'er lasið.', ripe: 'er með þroskaða ávexti!', dense: 'er orðið of þétt.' },
   beetDe: { 'Tómatar & basilíka': 'Tomaten & Basilikum', 'Salat & kryddjurtir': 'Salat & Kräuter', 'Rófur & kartöflur': 'Rüben & Kartoffeln', 'Jarðarber & eldpipar': 'Erdbeeren & Chili' },
   bedSay: 'Beðið „{x}“ ',
   moodLine: { dry: 'er þyrst.', hungry: 'vantar næringu.', sick: 'er lasið.', aphid: 'er með blaðlús.', cold: 'skelfur af kulda.', hurt: 'hefur verið nartað í.', pee: 'lyktar af hundi.', ripe: 'er tilbúið til uppskeru!' },
   listSep: ' og ',
   cropNames: {
+    õ: 'tómatilló', ã: 'amarant', ï: 'chia', ç: 'chayote', ë: 'epazote', ŕ: 'romerito', đ: 'dalíur', ć: 'flauelsblóm', avocado: 'avókadó', capulin: 'kapúlínkirsuber',
     ü: 'kínakál', ò: 'blaðkál', è: 'okra', ì: 'sætar kartöflur', ñ: 'sólblóm', ù: 'langur kóríander', ź: 'drottningarfíflar', ĉ: 'brúðarstjörnur', pfirsich: 'ferskjur', maulbeere: 'mórber',
     T: 'tómatar', U: 'gúrkur', I: 'paprika', é: 'eldpipar', R: 'jarðarber', S: 'salat', b: 'basilíka', ó: 'rófur', á: 'grænkál', P: 'kartöflur', C: 'gulrætur', ú: 'wasabi', ö: 'rósir', D: 'radísur', N: 'spínat', F: 'lambasalat',
     K: 'hnúðkál', E: 'endívur', A: 'blaðbeðja', V: 'rauðrófur', Z: 'laukur', L: 'blaðlaukur', B: 'baunir', Y: 'kúrbítur', W: 'melónur', e: 'eggaldin', X: 'dill', J: 'steinselja', c: 'graslaukur', t: 'timjan', m: 'mynta', M: 'morgunfrú',
@@ -5947,6 +5982,7 @@ REGDEF.jp = (S) => ({
   // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter
   // Gäste aus anderen Gärten (28g-gaeste.js): Saatfenster hier, 1 = Obstbaum passt, Text = warum nicht. Fenster geschätzt.
   gaeste: {
+    õ: [142, 168], ã: [130, 175], ï: 'Blüht erst im Herbst, dann kommt der Frost', ç: 'Trägt erst im Spätherbst, dann ist es zu kalt', ë: [130, 185], ŕ: [100, 190], đ: [125, 165], ć: [130, 180], avocado: 'Erfriert im Bergwinter', capulin: 'Erfriert im Bergwinter',
     E: [195, 225], F: [235, 275], G: [100, 250], L: [105, 170], V: [115, 190], X: [110, 200], t: [105, 250], s: [105, 250],
     e: [142, 170], f: [170, 210], o: [1, 1], a: 'Friert im Schneewinter ab', r: 'Friert im Schneewinter ab', p: 'Verträgt nassen Schnee und Frost nicht',
     é: [142, 170], ó: [195, 225], á: [150, 215], ú: [1, 1], ö: [1, 1], banane: 'Erfriert im Bergwinter',
@@ -6471,11 +6507,12 @@ REGDEF.jp = (S) => ({
     craft_nest: ['シジュウカラにぴったりの大きさだね。'],
     fish_feed: ['ごはんは少しだけでいいよ。']
   },
-  treeSay: { pfirsich: '桃の木、', maulbeere: '桑の木、', banane: 'バナナの木、', birne: '梨の木、', kirsche: 'さくらんぼの木、', zwetschge: 'すももの木、', kaki: '柿の木、', yuzu: '柚子の木、', ume: '梅の木、', apfel: 'りんごの木、' }, beetDe: { '大根 & 小松菜': 'Rettich & Senfspinat', '枝豆 & 紫蘇': 'Edamame & Shiso' }, bedSay: '{x}の畑、', // Baum und Beet in Sprechblasen
+  treeSay: { avocado: 'アボカドの木、', capulin: 'カプリンの木、', pfirsich: '桃の木、', maulbeere: '桑の木、', banane: 'バナナの木、', birne: '梨の木、', kirsche: 'さくらんぼの木、', zwetschge: 'すももの木、', kaki: '柿の木、', yuzu: '柚子の木、', ume: '梅の木、', apfel: 'りんごの木、' }, beetDe: { '大根 & 小松菜': 'Rettich & Senfspinat', '枝豆 & 紫蘇': 'Edamame & Shiso' }, bedSay: '{x}の畑、', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'のどがかわいてる。', cold: '花が寒そう。', bloom: '花が咲いてるよ！', heavy: '実が多すぎて重そう。', sick: '黒星病みたい。', ripe: '実が食べごろだよ！', dense: '枝が混みすぎてるね。' },
   moodLine: { dry: 'お水がほしいみたい。', hungry: 'お腹がすいてるかも。', sick: '元気がなさそう。', aphid: 'アブラムシがいるよ。', cold: '寒そうにしてる。', hurt: 'ナメクジにかじられてる。', pee: 'わんちゃんのにおいがする。', ripe: '食べごろだよ！' },
   listSep: 'と',
   cropNames: {
+    õ: 'オオブドウホオズキ', ã: 'アマランサス', ï: 'チア', ç: 'ハヤトウリ', ë: 'エパソーテ', ŕ: 'ロメリート', đ: 'ダリア', ć: 'マリーゴールド', avocado: 'アボカド', capulin: 'カプリンチェリー',
     ü: '白菜', ò: 'コラード', è: 'オクラ', ì: 'さつまいも', ñ: 'ひまわり', ù: 'ロングコリアンダー', ź: '百日草', ĉ: 'コスモス', pfirsich: '桃', maulbeere: '桑の実',
     é: '唐辛子', ó: 'ルタバガ', á: 'ケール', ú: 'わさび', ö: 'ばら', banane: 'バナナ', T: 'トマト', b: 'バジル', d: '大根', y: '枝豆', i: 'しそ', n: 'ねぎ', g: '小松菜',
     U: 'きゅうり', Y: 'ズッキーニ', W: 'メロン', I: 'ピーマン', Q: 'かぼちゃ', P: 'じゃがいも',
@@ -6547,6 +6584,7 @@ REGDEF.lig = (S) => ({
   // Früheres, milderes Saatfenster am Mittelmeer: Herbst-/Wintergemüse & langer Frühling
   // Gäste aus anderen Gärten (28g-gaeste.js): Saatfenster hier, 1 = Obstbaum passt, Text = warum nicht. Fenster geschätzt.
   gaeste: {
+    õ: [100, 175], ã: [100, 180], ï: [110, 170], ç: [95, 135], ë: [90, 200], ŕ: [60, 230], đ: [90, 160], ć: [95, 185], avocado: 1, capulin: 1,
     F: [230, 310], G: [60, 280], K: [50, 230], P: [65, 130], Q: [105, 165], V: [75, 195], X: [65, 215], c: [60, 290],
     h: 'Mag keine heißen Sommer und braucht Winterkälte', j: 'Braucht kalte Winter, damit sie blüht',
     d: [225, 290], y: [105, 170], i: [100, 180], n: [60, 165], g: [50, 300],
@@ -7083,11 +7121,12 @@ REGDEF.lig = (S) => ({
     craft_nest: ['Foro da 28 mm, perfetto per le cince.'],
     fish_feed: ['Basta un pizzico.']
   },
-  treeSay: { pfirsich: 'Il pesco', maulbeere: 'Il gelso', banane: 'Il banano', kaki: 'Il cachi', yuzu: 'Lo yuzu', ume: 'L\'ume', zwetschge: 'Il prugno', apfel: 'Il melo', kirsche: 'Il ciliegio', olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, beetDe: { 'Basilico & Pomodori': 'Basilikum & Tomaten', 'Carciofi & Zucchini': 'Artischocken & Zucchini', 'Erbe & Carciofi': 'Kräuter & Artischocken' }, bedSay: 'L\'aiuola «{x}»', // Baum und Beet in Sprechblasen
+  treeSay: { avocado: 'L\'avocado', capulin: 'Il capulin', pfirsich: 'Il pesco', maulbeere: 'Il gelso', banane: 'Il banano', kaki: 'Il cachi', yuzu: 'Lo yuzu', ume: 'L\'ume', zwetschge: 'Il prugno', apfel: 'Il melo', kirsche: 'Il ciliegio', olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, beetDe: { 'Basilico & Pomodori': 'Basilikum & Tomaten', 'Carciofi & Zucchini': 'Artischocken & Zucchini', 'Erbe & Carciofi': 'Kräuter & Artischocken' }, bedSay: 'L\'aiuola «{x}»', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'ha sete.', cold: 'ha freddo in fiore.', bloom: 'è in fiore!', heavy: 'è troppo carico.', sick: 'ha la ticchiolatura.', ripe: 'è pieno di frutti maturi!', dense: 'ha la chioma troppo fitta.' },
   moodLine: { dry: 'ha sete.', hungry: 'ha fame.', sick: 'sembra malata.', aphid: 'ha gli afidi.', cold: 'ha freddo.', hurt: 'rosicchiata dalle lumache.', pee: 'sa di cane.', ripe: 'è matura!' },
   listSep: ' e ',
   cropNames: {
+    õ: 'i tomatilli', ã: 'l’amaranto', ï: 'la chia', ç: 'il chayote', ë: 'l’epazote', ŕ: 'il romerito', đ: 'le dalie', ć: 'i tageti', avocado: 'gli avocado', capulin: 'le ciliegie capulin',
     ü: 'cavolo cinese', ò: 'cavolo collard', è: 'gombo', ì: 'patate dolci', ñ: 'girasoli', ù: 'coriandolo lungo', ź: 'zinnie', ĉ: 'cosmee', pfirsich: 'pesche', maulbeere: 'more di gelso',
     T: 'pomodori', b: 'basilico', a: 'carciofi', f: 'finocchi', e: 'melanzane', r: 'rosmarino',
     o: 'origano', p: 'fico d\'India', Y: 'zucchine', W: 'meloni', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',
@@ -7128,6 +7167,7 @@ REGDEF.nyc = (S) => ({
   kultNamen: { n: 'Lauchzwiebel (scallion)', g: 'Senfspinat (mustard greens)' }, // wie man sie hier nennt, viele kommen aus Chinatown
   // Gäste aus anderen Gärten (28g-gaeste.js). Fenster geschätzt
   gaeste: {
+    õ: [132, 170], ã: [125, 180], ï: 'Blüht erst im Herbst, dann kommt der Frost', ç: 'Trägt erst im Spätherbst, dann ist es zu kalt', ë: [115, 190], ŕ: [85, 200], đ: [110, 160], ć: [115, 185], avocado: 'Erfriert im Winter', capulin: 'Erfriert bei strengem Frost',
     F: [235, 275], G: [85, 240], K: [80, 215], X: [90, 205], c: [85, 262], h: 'Verträgt die heißen Sommer schlecht', j: 'Verträgt die heißen Sommer schlecht', u: [70, 118], f: [175, 212], r: 'Friert in kalten Wintern ab', a: 'Friert in kalten Wintern ab', p: 'Verträgt Winternässe und Dauerfrost nicht',
     ü: [200, 228], d: [210, 240], y: [125, 172], i: [115, 175], ó: [160, 195], á: [85, 212], ú: 'Die Sommer sind zu heiß', ö: [1, 1],
     olive: 'Erfriert bei strengem Frost', zitrone: 'Erfriert schon bei leichtem Frost', kaki: 1, yuzu: 'Erfriert bei strengem Frost', ume: 1, banane: 'Erfriert im Winter'
@@ -7624,13 +7664,14 @@ REGDEF.nyc = (S) => ({
     nt_fuchs: ['Oh no, the hatch was open last night.', 'Is everybody all right?'],
     nt_zaun: ['Now that bed gets some peace.', 'Fence is up.']
   },
-  treeSay: { pfirsich: 'The peach tree ', maulbeere: 'The mulberry tree ', feige: 'The fig tree ', apfel: 'The apple tree ', birne: 'The pear tree ', kirsche: 'The cherry tree ', zwetschge: 'The plum tree ', olive: 'The olive tree ', zitrone: 'The lemon tree ', kaki: 'The persimmon tree ', yuzu: 'The yuzu tree ', ume: 'The ume tree ', banane: 'The banana tree ' },
+  treeSay: { avocado: 'The avocado tree ', capulin: 'The capulin tree ', pfirsich: 'The peach tree ', maulbeere: 'The mulberry tree ', feige: 'The fig tree ', apfel: 'The apple tree ', birne: 'The pear tree ', kirsche: 'The cherry tree ', zwetschge: 'The plum tree ', olive: 'The olive tree ', zitrone: 'The lemon tree ', kaki: 'The persimmon tree ', yuzu: 'The yuzu tree ', ume: 'The ume tree ', banane: 'The banana tree ' },
   treeMoodLine: { dry: 'is thirsty.', cold: 'feels the cold.', bloom: 'is in bloom!', heavy: 'is carrying too much.', sick: 'looks sick.', ripe: 'has ripe fruit!', dense: 'needs a haircut.' },
   beetDe: { 'Tomatoes & basil': 'Tomaten & Basilikum', 'Peppers & beans': 'Paprika & Bohnen' },
   bedSay: 'The “{x}” bed ',
   moodLine: { dry: 'is thirsty.', hungry: 'needs some food.', sick: 'looks sick.', aphid: 'has aphids.', cold: 'is freezing.', hurt: 'got nibbled on.', pee: 'smells like dog.', ripe: 'is ready to pick!' },
   listSep: ' and ',
   cropNames: {
+    õ: 'tomatillos', ã: 'amaranth', ï: 'chia', ç: 'chayote', ë: 'epazote', ŕ: 'romeritos', đ: 'dahlias', ć: 'African marigolds', avocado: 'avocados', capulin: 'capulin cherries',
     T: 'tomatoes', I: 'peppers', é: 'hot peppers', ü: 'napa cabbage', ò: 'collards', è: 'okra', ì: 'sweet potatoes', ù: 'recao', B: 'beans', l: 'corn', Q: 'pumpkin', U: 'cucumbers', Y: 'zucchini', e: 'eggplant', W: 'melons', S: 'lettuce', E: 'endive', g: 'komatsuna', n: 'scallions',
     C: 'carrots', Z: 'onions', L: 'leeks', P: 'potatoes', V: 'beets', A: 'chard', H: 'peas', D: 'radishes', N: 'spinach', R: 'strawberries', q: 'raspberries', b: 'basil', J: 'parsley', o: 'oregano', t: 'thyme', s: 'sage', m: 'mint', ñ: 'sunflowers', ź: 'zinnias', ĉ: 'cosmos', M: 'marigolds',
     F: 'corn salad', G: 'phacelia', K: 'kohlrabi', X: 'dill', c: 'chives', h: 'rhubarb', j: 'currants', u: 'sunchokes', f: 'fennel', r: 'rosemary', a: 'artichokes', p: 'prickly pear', d: 'daikon', y: 'edamame', i: 'shiso', ó: 'rutabaga', á: 'kale', ú: 'wasabi', ö: 'roses',
@@ -7673,6 +7714,7 @@ REGIONS.sued = {
   // Pflanz- bzw. Saatfenster (Tag im Jahr), Mittelwerte aus Aussaatkalendern
   // Gäste aus anderen Gärten (28g-gaeste.js): Saatfenster hier, 1 = Obstbaum passt, Text = warum nicht. Fenster geschätzt.
   gaeste: {
+    õ: [140, 160], ã: [125, 165], ï: 'Blüht erst im Herbst, dann kommt der Frost', ç: 'Trägt erst im Spätherbst, dann ist es zu kalt', ë: [125, 180], ŕ: [95, 180], đ: [125, 160], ć: [125, 170], avocado: 'Erfriert im Winter', capulin: 'Erfriert bei strengem Frost',
     e: [142, 165], f: [165, 200], o: [1, 1], a: 'Friert in kalten Wintern ab', r: 'Friert in kalten Wintern ab', p: 'Verträgt Winternässe und Dauerfrost nicht',
     d: [205, 232], y: [132, 165], i: [132, 175], n: [85, 150], g: [80, 255],
     é: [140, 165], ó: [130, 180], á: [130, 200], ú: 'Die Sommer sind zu heiß und trocken', ö: [1, 1], banane: 'Erfriert im Winter',
@@ -8020,10 +8062,12 @@ REGIONS.sued = {
 };
 // ---------- Regionen-Paket Xochimilco (Hochtal von Mexiko, 1490; Steckbrief und Quellen: docs/regionen/xochimilco.txt) ----------
 // Beetstreifen im See (Chinampas): Schlamm vom Grund düngt und baut neues Land, das Wasser kommt von unten, das Boot bringt die Ernte zum Markt.
-// Im Bau: Was hier noch fehlt, kommt aus dem Paket Süddeutschland (S).
+// Sprüche auf Nahuatl: belegte Sätze des 16. Jahrhunderts und kurze Sätze aus belegten Wörtern. Es hat sie noch niemand geprüft, der die Sprache spricht.
+const XOALT = 'Kommt erst mit den Spaniern über das Meer', XOOST = 'Wächst in Ostasien, von dort kommt noch niemand', xoAlle = (L, t) => Object.fromEntries(L.map((k) => [k, t]));
+const xoCapulin = () => { const t = maulbeere0(), J = JSON.parse(JSON.stringify(t.s).replace(/"weiss"/g, '"capulin"')); return Object.assign(t, { art: 'capulin', v: 'capulin', ul: 'saemling', x: 1, z: -4.5, s: J }); };
 REGDEF.xoc = (S) => ({
-  ...S, wip: true, ownLook: true, n: 'Xochimilco', gardenName: 'Nochinan', loc0: 'xochimilco', jahr: 1490, welt: 'mesoamerika', robo: {}, sorten: undefined,
-  can: { lawn: false, power: false, tap: false }, tanks: [], komposte: [], schlamm: { fahrt: 80, beet: 6, max: 320, t: 'Der Schlamm vom Grund des Kanals macht die Beete satt und wird zu neuem Land.' },
+  ...S, wip: true, ownLook: true, n: 'Xochimilco', gardenName: 'Nochinan', loc0: 'xochimilco', jahr: 1490, startTag: 50, welt: 'mesoamerika', robo: {}, sorten: undefined,
+  can: { lawn: false, power: false, tap: false }, tanks: [], komposte: [], schlamm: { fahrt: 80, beet: 6, max: 320, t: 'Der Schlamm vom Grund des Kanals macht die Beete satt und wird zu neuem Land.', gast: { n: 'Axolotl', t: 'Ein Axolotl. Er lebt nur in diesem See, atmet durch rote Kiemen und lässt verlorene Beine nachwachsen. Er zeigt sich, wenn der Kanal klar ist.' } },
   markt: { n: 'Boot zum Markt', t: 'Jeden fünften Tag ist großer Markt in Tlatelolco. Geld gibt es keines: Körbe voller Ernte und Blumen gegen das, was hier nicht wächst.', alle: 5, platz: 12,
     waren: {
       salz: { n: 'Salz', preis: 4, t: 'Ein Kegel Salz vom brackigen Nordsee. Damit wird Fisch und Gemüse haltbar.', frei: [[2, 'deko:cuexcomatl']] },
@@ -8033,11 +8077,427 @@ REGDEF.xoc = (S) => ({
     stufen: [[10, 'Das erste volle Boot', 'Am Kanal spricht sich herum, was hier wächst.'], [40, 'Ein fester Platz auf dem Markt', 'Wer Chili will, fragt jetzt nach dir.'], [100, 'Körbe für das ganze Viertel', 'Aus deinem Garten essen viele Familien.'], [220, 'Der Garten, den alle kennen', 'Wenn dein Boot kommt, machen die anderen Platz.']] },
   erweiterung: { n: 'Ein neuer Streifen im See', t: 'Neben den drei Beeten ist noch Platz im flachen Wasser. Pfähle, eine Matte aus Rohr und viel Schlamm: So wächst Land aus dem See.', seite: 'O', m: 4.8, bild: 'insel', wald: 'ahuejote',
     schritte: [['any', 3, 'Pfähle setzen, Rand flechten'], ['any', 2, 'Matte aus Rohr legen'], ['any', 4, 'Schlamm auffüllen', 240], ['any', 1, 'Weiden pflanzen']] },
+  nutz: { truthahn: { rasse: 'Truthühner (huexolotl und totolin)', t: 'Das einzige Geflügel im Hochtal, seit mehr als tausend Jahren am Haus. Der Hahn schlägt Rad und kollert, sobald jemand vorbeifährt. Die Federn sind so begehrt wie die Eier.', zaun: 'rohr', farben: [['dunkelholz', 'bronze'], ['tinte', 'terrakotta'], ['holz', 'ocker']], namen: ['Totolin', 'Xochitl', 'Ihuitl', 'Huexolotl', 'Tlapalli', 'Cozamalotl'] } },
   cats: [], hedges: [], trees: ['capulin', 'avocado'], wald: { ahuejote: {} }, waldMax: 8,
-  crops: ['l', 'B', 'Q', 'T', 'é', 'õ', 'ã', 'ï', 'ç', 'ë', 'ŕ', 'ì', 'p', 'đ', 'ć', 'ĉ', 'ź', 'ñ'], rankhilfen: ['pyramide'], nutz: undefined, gesten: S.gesten.filter((g) => g.k !== 'phone'), water: { quellen: [{ k: 'kanal', n: 'Kanal', art: 'kanal', foerder: 'keine', t: 'Aus dem Kanal nebenan, mit der Schale geschöpft.' }], geraete: [{ k: 'kanne', n: 'Schale', foerder: 'hand', eff: 1, quellen: ['kanal'] }] },
-  grund: { rasen: 'Jeder Fußbreit ist Beet oder Ufer.', strom: 'Es ist das Jahr 1490.', hahn: 'Das Wasser liegt gleich nebenan im Kanal.', speicher: 'Der Kanal ist immer voll.', kompost: 'Pflanzenreste gehen in den Kanal und kommen als Schlamm zurück.', hecken: 'Am Ufer stehen Weiden.', katzen: 'Hauskatzen gibt es in Amerika noch nicht.', baeume: 'Noch im Bau.' },
+  crops: ['l', 'B', 'Q', 'T', 'é', 'õ', 'ã', 'ï', 'ç', 'ë', 'ŕ', 'ì', 'p', 'đ', 'ć', 'ĉ', 'ź', 'ñ'], rankhilfen: ['pyramide'], gesten: S.gesten.filter((g) => g.k !== 'phone'), water: { quellen: [{ k: 'kanal', n: 'Kanal', art: 'kanal', foerder: 'keine', t: 'Aus dem Kanal nebenan, mit der Schale geschöpft.' }], geraete: [{ k: 'kanne', n: 'Schale', foerder: 'hand', eff: 1, quellen: ['kanal'] }] },
+  grund: { rasen: 'Jeder Fußbreit ist Beet oder Ufer.', strom: 'Es ist das Jahr 1490.', hahn: 'Das Wasser liegt gleich nebenan im Kanal.', speicher: 'Der Kanal ist immer voll.', kompost: 'Pflanzenreste gehen in den Kanal und kommen als Schlamm zurück.', hecken: 'Am Ufer stehen Weiden.', katzen: 'Hauskatzen gibt es in Amerika noch nicht.', igel: 'In Amerika gibt es keine Igel.' },
+  // Fenster für das Hochtal: Mais ab Mitte März, bevor der Regen kommt; Frost nur in klaren Winternächten (docs/regionen/xochimilco.txt)
+  win: { l: [66, 120], B: [66, 220], Q: [66, 150], T: [75, 195], é: [80, 180], õ: [66, 220], ã: [85, 190], ï: [125, 205], ç: [60, 150], ë: [50, 270], ŕ: [195, 300], ì: [75, 180], p: [60, 300], đ: [70, 165], ć: [140, 215], ĉ: [75, 220], ź: [75, 220], ñ: [66, 200] },
+  kultNamen: { l: 'Mais', B: 'Bohne' },
+  gaeste: {
+    ...xoAlle([...'bMKCZSLUWDNJXAHVcmtshjqaferoEFóáöò'], XOALT), ...xoAlle([...'dyingúü'], XOOST), ...xoAlle(['apfel', 'birne', 'kirsche', 'zwetschge', 'olive', 'feige', 'zitrone', 'banane', 'pfirsich', 'maulbeere'], XOALT), ...xoAlle(['kaki', 'yuzu', 'ume'], XOOST),
+    I: 'Große süße Paprika gibt es noch nicht, hier wachsen scharfe Chilis', P: 'Wächst weit im Süden in den Anden und kam nie bis hierher', R: 'Gartenerdbeeren entstehen erst viel später aus zwei Wildarten', Y: 'Zucchini züchtet man erst viel später in Italien', u: 'Wächst weit im Norden und kam nie bis hierher', G: 'Wächst wild weit im Norden, hier sät sie niemand', è: 'Kommt aus Afrika und erst mit den Schiffen über das Meer', ù: [100, 190]
+  },
+  huelle: { kasten: { farbe: 'dunkelholz' }, tunnel: { farbe: 'papier' }, haus: { form: 'rohr', farbe: 'dunkelholz' } },
+  labels: { tank: 'Wasserkrug', tankPl: 'Wasserkrüge', tankCrack: ' Der Krug hat einen Riss.', tankAus: 'aus dem Wasserkrug', tank2Add: 'Zweiten Krug aufstellen', tank2Del: 'Zweiten Krug abbauen' },
+  unkraut: { stark: 1.2, arten: [
+    { n: 'Portulak (verdolaga)', form: 'teppich', c: 'maigruen', von: 80, bis: 320, t: 'Wächst schneller, als man jäten kann. Dafür schmeckt er: Was hier ausgerupft wird, kommt in den Topf.' },
+    { n: 'Wilder Amaranth (quintonil)', form: 'kraut', c: 'waldgruen', von: 100, bis: 290, t: 'Als junges Blatt ein Gemüse, als großes Kraut nimmt er dem Mais das Licht.' },
+    { n: 'Rohr vom Ufer', form: 'gras', c: 'oliv', von: 60, bis: 330, t: 'Kriecht aus dem Kanal in die Beete. Getrocknet wird es zu Matten.' }
+  ] },
+  pets: { arten: ['hund'], start: [{ sp: 'hund', n: 'Nextic', fur: 'nackt', ears: 'steh', tail: 'rute' }], def: { hund: { n: 'Nextic', fur: 'nackt', ears: 'steh', tail: 'rute' } }, names: { hund: ['Nextic', 'Xolotl', 'Izquitl', 'Tlilli', 'Citlalin', 'Epazotl'] } },
+  names: { figur: ['Xochitl', 'Papalotl', 'Teyacapan', 'Tlaco', 'Xoco', 'Papan', 'Centehua', 'Xilotl', 'Cuauhtli', 'Tochtli', 'Mazatl', 'Acatl', 'Quiyahuitl', 'Coatl', 'Ozomatli', 'Elotl'] },
+  fauna: {
+    bestaeuber: { k: 'hummel', n: 'Hochlandhummel', pl: 'Hummeln', a: 'Eine', d: 'Die', t: 'Eine Hummel des Hochtals. Sie rüttelt Tomaten- und Chiliblüten, bis der Blütenstaub fällt. Honigbienen aus Europa gibt es hier noch nicht.' },
+    laut: { k: 'cicala', n: 'Heuschrecke (chapolin)', pl: 'Heuschrecken', a: 'Eine', d: 'Die', t: 'Chapolin heißt sie hier. In der Regenzeit sitzt sie überall im Mais. Geröstet kommt sie auf den Tisch.' }
+  },
+  wild: { k: 'waschbaer', n: 'Waschbär (mapachitli)', t: 'Kommt nachts am Ufer entlang und schält Maiskolben mit den Händen.' },
+  // Vögel: heutige Beobachtungen in Xochimilco ohne eingeführte Arten, Monate nach Zugzeit; Häufigkeit geschätzt
+  birds: [
+    { k: 'silberreiher', n: 'Silberreiher', pl: 'Silberreiher', p: regYr(0.7, 0.85), wo: 'wasser', pt: 1, t: 'Steht reglos im flachen Kanal und stößt dann zu. Auf Nahuatl heißen die weißen Reiher aztatl.' },
+    { k: 'schmuckreiher', n: 'Schmuckreiher', pl: 'Schmuckreiher', p: regYr(0.5, 0.65), wo: 'wasser', pt: 1, t: 'Kleiner als der Silberreiher, mit gelben Füßen. Aus seinen Federn macht man Kopfschmuck.' },
+    { k: 'nachtreiher', n: 'Nachtreiher', pl: 'Nachtreiher', p: regYr(0.45, 0.5), wo: 'wasser', pt: 2, t: 'Schläft tagsüber in den Weiden und fischt in der Dämmerung.' },
+    { k: 'gruenreiher', n: 'Grünreiher', pl: 'Grünreiher', p: regYr(0.35, 0.3), wo: 'wasser', pt: 2, t: 'Legt kleine Köder aufs Wasser und wartet, bis ein Fisch kommt.' },
+    { k: 'kanadareiher', n: 'Kanadareiher', pl: 'Kanadareiher', p: regMon([10, 11, 12, 1, 2, 3], 0.4, 0.05), wo: 'wasser', pt: 2, t: 'Der größte Reiher Amerikas verbringt hier den Winter.' },
+    { k: 'brillensichler', n: 'Brillensichler', pl: 'Brillensichler', p: regYr(0.3, 0.5), wo: 'wasser', pt: 2, t: 'Stochert mit dem gebogenen Schnabel im Schlamm. In der Sonne schillert er grün und violett.' },
+    { k: 'teichhuhn', n: 'Amerikanisches Teichhuhn', pl: 'Teichhühner', p: regYr(0.8, 0.8), wo: 'wasser', pt: 1, t: 'Läuft über Seerosenblätter und nickt bei jedem Schritt.' },
+    { k: 'blaesshuhn', n: 'Amerikanisches Blässhuhn', pl: 'Blässhühner', p: regYr(0.5, 0.85), wo: 'wasser', pt: 1, t: 'Schwarz mit weißem Schnabel. Im Winter schwimmen Hunderte auf dem See.' },
+    { k: 'mexente', n: 'Mexikoente', pl: 'Mexikoenten', p: regYr(0.65, 0.65), wo: 'wasser', pt: 1, t: 'Bleibt das ganze Jahr im Hochtal und brütet im Rohr.' },
+    { k: 'loeffelente', n: 'Löffelente', pl: 'Löffelenten', p: regMon([10, 11, 12, 1, 2, 3], 0.6, 0.02), wo: 'wasser', pt: 1, t: 'Seiht mit dem breiten Schnabel Wasserflöhe aus dem Kanal. Sie kommt im Herbst aus dem Norden.' },
+    { k: 'ruderente', n: 'Schwarzkopf-Ruderente', pl: 'Ruderenten', p: regYr(0.3, 0.45), wo: 'wasser', pt: 2, t: 'Trägt den Schwanz steil nach oben. Der Schnabel des Erpels leuchtet blau.' },
+    { k: 'bindentau', n: 'Bindentaucher', pl: 'Bindentaucher', p: regYr(0.4, 0.45), wo: 'wasser', pt: 2, t: 'Sinkt lautlos unter und taucht ganz woanders wieder auf.' },
+    { k: 'nashornpel', n: 'Nashornpelikan', pl: 'Nashornpelikane', p: regMon([11, 12, 1, 2, 3], 0.4, 0), wo: 'wasser', pt: 3, t: 'Atotolin, der Wasservogel schlechthin. Im Winter treiben die Pelikane den Fisch gemeinsam zusammen.' },
+    { k: 'rubintyrann', n: 'Rubintyrann', pl: 'Rubintyrannen', ro: ['laus'], p: regYr(0.6, 0.6), wo: 'sitz', pt: 1, t: 'Das Männchen leuchtet rot auf der Weidenspitze und fängt Fliegen im Flug.' },
+    { k: 'cassintyr', n: 'Cassintyrann', pl: 'Cassintyrannen', p: regYr(0.45, 0.4), wo: 'sitz', pt: 1, t: 'Gelber Bauch, großer Mut: Er vertreibt sogar Greifvögel.' },
+    { k: 'dohlengrack', n: 'Dohlengrackel', pl: 'Dohlengrackeln', ro: ['wurm', 'beere'], p: regYr(0.6, 0.6), wo: 'boden', fh: 1, pt: 1, t: 'Schwarz, langschwänzig und laut. Der Herrscher Ahuitzotl ließ solche Vögel aus dem Tiefland holen und füttern.' },
+    { k: 'hausgimpel', n: 'Hausgimpel', pl: 'Hausgimpel', p: regYr(0.75, 0.75), wo: 'sitz', fh: 1, pt: 1, t: 'Singt vom Dachfirst und pickt Amaranth.' },
+    { k: 'trauertb', n: 'Trauertaube', pl: 'Trauertauben', p: regYr(0.45, 0.5), wo: 'boden', fh: 1, pt: 1, t: 'Sucht verlorene Maiskörner zwischen den Reihen.' },
+    { k: 'singammer', n: 'Singammer', pl: 'Singammern', ro: ['laus'], p: regYr(0.6, 0.55), wo: 'boden', fh: 1, pt: 1, t: 'Lebt das ganze Jahr im Rohr am Kanal und singt schon vor Sonnenaufgang.' },
+    { k: 'rotschulter', n: 'Rotschulterstärling', pl: 'Rotschulterstärlinge', p: regYr(0.5, 0.45), wo: 'sitz', fh: 1, pt: 1, t: 'Hängt im Rohr und zeigt beim Singen die roten Schultern.' },
+    { k: 'beryllkol', n: 'Beryllkolibri', pl: 'Kolibris', p: regYr(0.45, 0.35), wo: 'sitz', pt: 2, t: 'Huitzilin, der Kolibri. Er steht in der Luft vor jeder Blüte.' },
+    { k: 'buntfalke', n: 'Buntfalke', pl: 'Buntfalken', p: regYr(0.12, 0.3), wo: 'sitz', pt: 3, t: 'Der kleine Falke rüttelt über den Beeten und holt sich Heuschrecken.' }
+  ],
+  birdCalls: [{ k: 'singammer', p: 1.6 }, { k: 'rotschulter', p: 1.1 }, { k: 'teichhuhn', p: 0.9 }, { k: 'dohlengrack', p: 0.8 }, { k: 'rubintyrann', p: 0.9 }, { k: 'trauertb', p: 0.7 }, { k: 'mexente', p: 0.6 }, { k: 'blaesshuhn', von: 280, bis: 366, p: 0.6 }, { k: 'nachtreiher', p: 0.4 }],
+  werkzeug: 'huictli', well: 'schoepfkrug', scheuche: 'rohrmann',
+  props: { dielen: [TOPF.dunkelholz, TOPF.terrakotta, TOPF.stroh], wallStones: [TOPF.terrakotta, TOPF.dunkelholz, TOPF.ocker], barrel: TOPF.terrakotta, scareCoats: [TOPF.papier, TOPF.altrosa, TOPF.meer], scareHats: [TOPF.stroh, TOPF.zinnober] },
+  deko: {
+    holzbank: { form: 'matte', n: 'Sitzmatte aus Rohr', c: TOPF.stroh, c2: TOPF.zinnober }, gelbebank: { n: 'Schmale Bank', c: TOPF.zinnober, c2: TOPF.dunkelholz },
+    brunnen: { n: 'Schöpfkrug', c: TOPF.terrakotta, c2: TOPF.ocker }, kuebel: { n: 'Blumentopf aus Ton', c: TOPF.terrakotta, c2: TOPF.zinnober },
+    temazcal: { n: 'Dampfbad (temazcalli)', c: TOPF.papier, c2: TOPF.zinnober }, cuexcomatl: { n: 'Maisspeicher (cuezcomatl)', c: TOPF.ocker, c2: TOPF.stroh },
+    comal: { n: 'Feuerstelle mit Comalli', c: TOPF.terrakotta, c2: TOPF.dunkelholz }, erntekorb: { n: 'Erntekorb (chiquihuitl)', c: TOPF.stroh, c2: TOPF.zinnober }
+  },
+  chr: { hats: ['stirnband'], regen: { farbe: 'stroh', schnitt: 'knebel', stiefel: 'dunkelholz' }, def: { skin: 3, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'huipil', overC: 0, pants: 'rock', pantsC: 3, boots: 0, bootArt: 'sandale', hat: 'keiner', extra: 'keins' } },
+  frei: { n: 'Xochimilco', was: ['over:huipil', 'over:tilma', 'hat:stirnband', 'deko:temazcal', 'deko:cuexcomatl'] },
+  intro: [
+    ['Willkommen in Xochimilco', 'Hochtal von Mexiko, 1490. Die Beete liegen als schmale Streifen im See, gebaut aus Rohr und Schlamm. Auf Spanisch heißen sie später Chinampas.'],
+    ['Der Kanal ernährt den Garten', 'Die Beete ziehen ihr Wasser von unten. Gedüngt wird mit Schlamm: Tippe auf das Boot, fahr hinaus und schöpf ihn vom Grund. Das hält auch den Kanal frei. Nur in der Trockenzeit gießt du mit der Schale nach.'],
+    ['Alle fünf Tage ist Markt', 'Lade Gemüse und Blumen ins Boot und tausche sie gegen Salz, Baumwolle und Kakao. Geld gibt es hier keines.']
+  ],
+  pause: {
+    n: 'Pause am Kanal', kopf: 'Etwas Kühles trinken', ort: ['bank', 'schwelle'], heiss: ['schwelle', 'bank'], regen: ['schwelle'], schatten: 25, dauer: [20, 42],
+    essen: ['tortilla', 'tamal', 'kaktusfeige'], trinken: ['atole', 'kalebasse'],
+    sprueche: ['Ma oc ninocehui.', 'Cenca huelic!', 'In tlacua paqui, in cochi paqui.', 'Nican nipaqui.', 'Cecec atl, cualli.', 'Zan nitlachia.']
+  },
+  feste: [
+    { d: 112, n: 'Huey Tozoztli', t: 'Junge Maispflanzen stehen geschmückt in jedem Haus, und das Saatgut für dieses Jahr wird gesegnet.', say: 'Ye huitz in centli!' },
+    { d: 157, n: 'Etzalcualiztli, das Fest des Maisbreis', t: 'Der Regen ist da. In jedem Haus kocht Etzalli, ein Brei aus Mais und Bohnen, und man teilt ihn mit allen, die vorbeikommen.', say: 'Xihualhuian, titlacuazque!' },
+    { d: 205, n: 'Tlaxochimaco, das Blumenfest', t: 'Alle sammeln Blumen von den Feldern und binden lange Girlanden.', say: 'Cenca miec in xochitl!' },
+    { d: 296, n: 'Tepeilhuitl, das Fest der Berge', t: 'Aus Amaranthteig entstehen kleine Berge. Am Ende werden sie gemeinsam aufgegessen.', say: 'Huelic in huauhtli!' }
+  ],
+  momente: [[66, 'Mais auf die Streifen'], [128, 'Der Regen beginnt'], [157, 'Fest des Maisbreis'], [225, 'Junger Mais'], [295, 'Studentenblumen'], [325, 'Pelikane kommen']],
+  // Mengen und Tage geschätzt
+  haltbar: { ort: 'sonne', n: 'Vorräte', t: 'Trocknen in der Sonne des Hochtals. Mais und Bohnen kommen danach in den Speicher.', sachen: [
+    { id: 'mais', n: 'Getrocknete Maiskörner (tlaolli)', t: 'Vom Kolben gerieben und in den Speicher geschüttet.', k: 'l', kg: 1, tage: 10, von: 250, bis: 340, c: 'ocker', form: 'kugel', say: 'Miec tlaolli.' },
+    { id: 'bohnen', n: 'Getrocknete Bohnen (etl)', t: 'In der Hülse getrocknet und ausgedroschen.', k: 'B', kg: 0.5, tage: 8, von: 200, bis: 340, c: 'terrakotta', form: 'kugel', say: 'Miec etl.' },
+    { id: 'chili', n: 'Getrocknete Chilis (chilli)', t: 'Auf der Matte in der Sonne, bis sie rascheln.', k: 'é', kg: 0.1, tage: 10, von: 190, bis: 345, c: 'zinnober', form: 'streifen', say: 'Cenca cococ!' },
+    { id: 'kerne', n: 'Kürbiskerne (ayohuachtli)', t: 'Gewaschen, getrocknet und geröstet.', k: 'Q', kg: 1, tage: 5, von: 200, bis: 345, c: 'maigruen', form: 'kugel', say: 'Huelic ayohuachtli.' },
+    { id: 'chia', n: 'Chíasamen (chian)', t: 'Aus den trockenen Rispen geklopft.', k: 'ï', kg: 0.05, tage: 4, von: 280, bis: 350, c: 'tinte', form: 'kugel', say: 'Tepiton, cenca cualli.' },
+    { id: 'kirschen', n: 'Getrocknete Kapulinkirschen (capolin)', t: 'Schrumpfen zu süßen schwarzen Rosinen.', k: 'Kp', kg: 0.5, tage: 7, von: 150, bis: 235, c: 'tinte', form: 'kugel', say: 'Tzopelic!' }
+  ] },
+  recipes: [
+    ['tlaxcalli', 'Maisfladen (tlaxcalli)', { l: 0.6 }],
+    ['etzalli', 'Etzalli, Mais mit Bohnen', { l: 0.4, B: 0.3 }],
+    ['etamalli', 'Tamales mit Bohnen', { l: 0.5, B: 0.3 }],
+    ['quiltamalli', 'Tamales mit Amaranthblättern', { l: 0.4, ã: 0.1 }],
+    ['capultamalli', 'Tamales mit Kapulinkirschen', { l: 0.4, Kp: 0.3 }],
+    ['atolli', 'Atole, heißer Maistrunk (atolli)', { 'h:mais': 1 }],
+    ['chilatolli', 'Scharfer Maistrunk (chilatolli)', { l: 0.4, é: 0.03, ë: 0.01 }],
+    ['pinolli', 'Gerösteter Mais mit Chía (pinolli)', { 'h:mais': 1, 'h:chia': 1 }],
+    ['chianatl', 'Chíawasser', { ï: 0.03 }],
+    ['tlacoyo', 'Gefüllte Maisfladen (tlacoyo)', { l: 0.4, B: 0.2, p: 0.2 }],
+    ['elotl', 'Junger Mais aus der Glut (elotl)', { l: 0.8 }],
+    ['izquitl', 'Gepuffter Mais (izquitl)', { l: 0.3 }],
+    ['milpa', 'Suppe aus der Milpa', { l: 0.3, Q: 0.3, ë: 0.01 }],
+    ['etl', 'Bohnen aus dem Topf', { B: 0.4, ë: 0.01 }],
+    ['tomachilli', 'Tomatensoße mit Chili', { T: 0.4, é: 0.02 }],
+    ['xoxoctic', 'Grüne Soße', { õ: 0.4, é: 0.02 }],
+    ['pipian', 'Kürbiskernsoße (pipián)', { 'h:kerne': 1, õ: 0.3, é: 0.02 }],
+    ['ahuacamolli', 'Avocadosoße (ahuacamolli)', { Av: 0.4, é: 0.01 }],
+    ['nopalli', 'Kaktusblätter mit Tomaten', { p: 0.4, T: 0.2 }],
+    ['romeritos', 'Romeritos mit Kaktus', { ŕ: 0.4, p: 0.2 }],
+    ['mextlapique', 'Fisch im Maisblatt (mextlapique)', { p: 0.2, T: 0.2, ë: 0.01 }],
+    ['michmolli', 'Fisch in grüner Soße (michmolli)', { õ: 0.4, é: 0.02, ë: 0.01 }],
+    ['chayotli', 'Gedämpfte Chayote', { ç: 0.5 }],
+    ['camotli', 'Süßkartoffeln aus der Asche (camotli)', { ì: 0.8 }],
+    ['ayotli', 'Kürbis in Agavensirup', { Q: 1 }],
+    ['tzoalli', 'Amaranthkonfekt (tzoalli)', { ã: 0.3 }]
+  ],
+  // Zum Nachkochen zu Hause, für vier Personen: [Zutaten, Schritte, geprüft an]. Eigene Worte; ohne Zwiebel, Knoblauch, Schmalz und Limette, die kamen erst später
+  kueche: {
+    tlaxcalli: [['250 g Masa Harina (Maismehl aus gekalktem Mais)', 'etwa 350 ml warmes Wasser', '1/2 TL Salz'],
+      ['Mehl, Salz und Wasser zu einem weichen Teig kneten, der nicht klebt und nicht reißt. 15 Minuten abgedeckt ruhen lassen.', 'Golfballgroße Kugeln formen und zwischen zwei Lagen Folie dünn drücken.', 'In einer sehr heißen trockenen Pfanne je Seite etwa eine Minute backen, bis braune Flecken kommen.', 'In ein Tuch gewickelt warm halten.'], 'masienda.com, kingarthurbaking.com'],
+    etzalli: [['200 g getrocknete Bohnen', '2 Dosen weißer Mais für Pozole (je 400 g)', '1 Zweig Epazote oder etwas Oregano', '1 milde getrocknete Chili', 'Salz'],
+      ['Bohnen über Nacht einweichen, das Wasser abgießen und in frischem Wasser weich kochen. Die ersten zehn Minuten sprudelnd, roh sind Bohnen giftig.', 'Mais abgießen und zugeben.', 'Mit Epazote und Chili 30 Minuten leise köcheln, bis alles dick wird.', 'Salzen und in Schalen teilen.'], 'nahuatl.wired-humanities.org, masterclass.com'],
+    etamalli: [['300 g Masa Harina', '400 ml warmes Wasser oder Bohnenbrühe', '300 g weich gekochte Bohnen', '15 getrocknete Maisblätter', '1 TL Salz'],
+      ['Maisblätter 30 Minuten in heißem Wasser einweichen.', 'Mehl mit Salz und Brühe zu einem weichen Teig rühren, Bohnen grob zerdrücken und salzen.', 'Teig auf die Blätter streichen, einen Streifen Bohnen daraufsetzen, einrollen und das Ende umklappen.', 'Stehend im Dämpfeinsatz 60 bis 75 Minuten dämpfen, bis sich der Teig vom Blatt löst.'], 'elgourmet.com, masterclass.com'],
+    quiltamalli: [['300 g Masa Harina', '350 ml warmes Wasser', '200 g Amaranthblätter, ersatzweise Mangold', '15 getrocknete Maisblätter', '1 TL Salz'],
+      ['Maisblätter 30 Minuten einweichen.', 'Blätter waschen, zwei bis drei Minuten blanchieren, ausdrücken und hacken.', 'Mehl, Salz und Wasser verkneten und das Grün unterarbeiten.', 'In die Maisblätter wickeln und etwa eine Stunde dämpfen.'], 'saveur.com, vegnews.com'],
+    capultamalli: [['300 g Masa Harina', '300 ml warmes Wasser', '300 g Kapulin- oder Süßkirschen', '3 EL Agavensirup', '15 getrocknete Maisblätter'],
+      ['Maisblätter 30 Minuten einweichen.', 'Kirschen entsteinen und alle Kerne wegwerfen, sie enthalten Blausäure. Das Fruchtfleisch grob hacken.', 'Mehl, Wasser und Sirup verkneten und die Kirschen unterheben.', 'In die Blätter wickeln und etwa eine Stunde dämpfen.'], 'mexicodesconocido.com.mx, infobae.com'],
+    atolli: [['60 g Masa Harina', '1 l Wasser', 'Agavensirup oder Salz nach Geschmack'],
+      ['Das Mehl in 250 ml kaltem Wasser glatt rühren.', 'Das übrige Wasser erhitzen und die Mischung unter Rühren hineingießen.', 'Bei kleiner Hitze zehn Minuten rühren, bis es sämig ist.', 'Heiß aus Schalen trinken.'], 'maricruzavalos.com, rickbayless.com'],
+    chilatolli: [['3 Maiskolben', '60 g Masa Harina', '1 l Wasser', '1 bis 2 grüne Chilis', '1 Zweig Epazote', '1 TL Salz'],
+      ['Einen Kolben in Scheiben schneiden, von den anderen die Körner abschneiden. In Salzwasser 15 Minuten kochen.', 'Chili und Epazote mit etwas Kochwasser fein mixen, dann das Mehl zugeben.', 'Unter Rühren in den Topf gießen und zehn Minuten kochen.', 'Wird es zu dick, mit Wasser verdünnen.'], 'eluniversal.com.mx, mexicodesconocido.com.mx'],
+    pinolli: [['200 g getrocknete Maiskörner oder Maisgrieß', '2 EL Chíasamen', '3 EL Agavensirup', '1 l Wasser'],
+      ['Mais in einer trockenen schweren Pfanne unter Rühren rösten, bis er goldbraun ist und duftet.', 'Abkühlen lassen und sehr fein mahlen.', 'Chía kurz mitrösten und untermischen. Das Pulver hält im Glas mehrere Wochen.', 'Zwei Löffel davon mit Sirup in ein Glas Wasser rühren. Mit Wasser aufgekocht wird Atole daraus.'], 'ranchogordo.com, muybuenoblog.com'],
+    chianatl: [['1 l kaltes Wasser', '2 EL Chíasamen', '2 EL Agavensirup'],
+      ['Chía in einem Glas Wasser einrühren.', '15 Minuten quellen lassen, zwischendurch rühren, damit nichts klumpt.', 'Mit dem übrigen Wasser und dem Sirup mischen. Die Samen nie trocken löffeln, sie quellen stark.'], 'unotv.com, maricruzavalos.com'],
+    tlacoyo: [['300 g Masa Harina, am schönsten aus blauem Mais', '400 ml warmes Wasser', '250 g gekochte, zerdrückte Bohnen', '2 Kaktusblätter (Nopales), gekocht', '1 TL Salz', 'grüne Soße'],
+      ['Mehl, Salz und Wasser zu einem weichen Teig kneten.', 'Kugeln flach drücken, einen Löffel Bohnen in die Mitte geben, zuklappen und oval formen.', 'In der heißen trockenen Pfanne je Seite etwa vier Minuten backen, bis sie braune Flecken haben.', 'Mit Kaktusstreifen und Soße belegen.'], 'eluniversal.com.mx, foodnetwork.com'],
+    elotl: [['4 Maiskolben mit Hüllblättern', '1 TL Salz', '1 TL Chilipulver'],
+      ['Die Kolben in ihren Blättern auf den Rost legen.', '20 bis 30 Minuten garen und dabei oft wenden. Die Blätter dürfen schwarz werden.', 'Schälen und mit Salz und Chili bestreuen.'], 'acouplecooks.com, saveur.com'],
+    izquitl: [['80 g Puffmais', '1 EL Öl', '1/2 TL Salz'],
+      ['Öl mit drei Körnern in einem großen Topf mit Deckel erhitzen.', 'Sobald sie platzen, die übrigen Körner zugeben und den Deckel einen Spalt offen lassen.', 'Rütteln, bis kaum noch etwas knallt. Dann sofort vom Herd nehmen und salzen.'], 'cookieandkate.com, budgetbytes.com'],
+    milpa: [['2 Maiskolben', '2 kleine Zucchini oder junge Kürbisse', '10 Kürbisblüten, wenn du welche findest', '1 l Brühe', '1 milde grüne Chili', '1 Zweig Epazote', 'Salz'],
+      ['Körner abschneiden und in der Brühe zehn Minuten kochen.', 'Kürbis und Chili würfeln und fünf Minuten mitkochen. Bitteren Kürbis nie verwenden.', 'Blüten ohne Stempel in Streifen schneiden, mit dem Epazote zwei Minuten ziehen lassen.', 'Epazote herausnehmen und salzen.'], 'grupoanimal.mx, infobae.com'],
+    etl: [['400 g getrocknete Bohnen', '2 l Wasser', '1 Zweig Epazote', '1 bis 2 Chilis', '1 1/2 TL Salz'],
+      ['Bohnen verlesen und über Nacht einweichen, das Wasser abgießen.', 'In frischem Wasser zehn Minuten sprudelnd kochen, dann bei kleiner Hitze ein bis zwei Stunden.', 'Erst wenn sie weich sind, Salz, Epazote und Chilis zugeben und 15 Minuten weiterkochen.', 'Mit der Brühe servieren.'], 'grupoanimal.mx, masterclass.com'],
+    tomachilli: [['500 g Tomaten', '1 bis 2 frische Chilis', '1/2 TL Salz'],
+      ['Tomaten und Chilis in einer trockenen heißen Pfanne rundum rösten, bis die Haut schwarze Flecken hat.', 'Chilis mit dem Salz im Mörser zerreiben.', 'Tomaten zugeben und grob zerdrücken.'], 'foodnetwork.com, ranchogordo.com'],
+    xoxoctic: [['450 g Tomatillos', '1 bis 2 grüne Chilis', '3/4 TL Salz', 'einige Zweige Epazote oder Koriander'],
+      ['Tomatillos aus der Hülle lösen und die klebrige Schicht abwaschen.', 'Chilis mit Salz und Kräutern im Mörser zerreiben.', 'Tomatillos klein schneiden, zugeben und zerdrücken. Die Soße soll nicht ganz glatt sein.'], 'sbs.com.au, jamesbeard.org'],
+    pipian: [['150 g geschälte Kürbiskerne', '400 g Tomatillos', '2 grüne Chilis', '500 ml Brühe', '2 Zweige Epazote', '600 g gekochtes Putenfleisch', 'Salz'],
+      ['Kerne in der trockenen Pfanne rösten, bis sie aufspringen, und abkühlen lassen.', 'Tomatillos und Chilis zehn Minuten in Wasser kochen und abgießen.', 'Alles mit der Hälfte der Brühe fein mixen.', 'Mit der übrigen Brühe 15 Minuten leise köcheln und oft rühren. Epazote und Fleisch darin heiß werden lassen.'], 'uchealth.org, wttw.com'],
+    ahuacamolli: [['3 reife Avocados', '1 grüne Chili', '1 Tomate', '1/2 TL Salz'],
+      ['Chili mit dem Salz im Mörser zerreiben.', 'Avocado zugeben und grob zerdrücken.', 'Tomate würfeln und unterheben. Gleich essen, ohne Limette wird die Soße schnell braun.'], 'mexiconewsdaily.com, tastingtable.com'],
+    nopalli: [['400 g Kaktusblätter (Nopales), entdornt', '2 Tomaten', '1 grüne Chili', '1 TL Salz', '1 Zweig Epazote'],
+      ['Nopales in Streifen schneiden.', 'In Salzwasser etwa 15 Minuten kochen, abgießen und gut abspülen, bis der Schleim weg ist.', 'Tomaten und Chili würfeln.', 'Alles mischen und mit Epazote und Salz abschmecken.'], 'gob.mx, mexicodesconocido.com.mx'],
+    romeritos: [['600 g Romeritos, ersatzweise Mönchsbart', '2 Kaktusblätter, entdornt', '3 milde getrocknete Chilis', '50 g Kürbiskerne', '300 ml Brühe', 'Salz'],
+      ['Von den Romeritos nur die zarten Zweige nehmen, gründlich waschen und zehn Minuten in wenig Wasser kochen. Abgießen.', 'Kaktus in Streifen 15 Minuten kochen und abspülen.', 'Chilis einweichen, mit gerösteten Kürbiskernen und Brühe zu einer Soße mixen und zehn Minuten köcheln.', 'Grün und Kaktus unterheben und 15 Minuten ziehen lassen.'], 'tvazteca.com, infobae.com'],
+    mextlapique: [['4 Fischfilets ohne Gräten (je 150 g)', '2 Kaktusblätter, gekocht und in Streifen', '2 Tomaten', '1 Chili', '4 Zweige Epazote', '12 große getrocknete Maisblätter', 'Salz'],
+      ['Maisblätter 30 Minuten in warmem Wasser einweichen.', 'Je drei Blätter überlappend auslegen, Fisch, Kaktus, Tomate, Chili und Epazote daraufgeben und salzen.', 'Zu Päckchen falten und mit einem Blattstreifen zubinden.', 'In der trockenen Pfanne oder auf dem Rost je Seite etwa zehn Minuten garen. Der Fisch muss ganz durch sein, die Blätter dürfen schwarz werden.'], 'grupoanimal.mx, eluniversal.com.mx'],
+    michmolli: [['800 g weißes Fischfilet', '600 g Tomatillos', '2 grüne Chilis', '2 Kaktusblätter, gekocht', '2 Zweige Epazote', '1 TL Salz'],
+      ['Tomatillos und Chilis zehn Minuten kochen und mit etwas Kochwasser mixen.', 'Die Soße im weiten Topf fünf Minuten aufkochen und salzen.', 'Kaktusstreifen und Epazote zugeben, den Fisch in Stücken einlegen.', 'Zehn Minuten ziehen lassen, bis der Fisch sich leicht zerteilt.'], 'eluniversal.com.mx, revistas.inah.gob.mx'],
+    chayotli: [['3 Chayoten', '1/2 TL Salz', '1 TL Chilipulver', '2 EL gemahlene Kürbiskerne'],
+      ['Chayoten schälen, am besten unter fließendem Wasser, denn der Saft klebt.', 'In dicke Spalten schneiden, der Kern darf mitgegessen werden.', 'Etwa 15 Minuten dämpfen, bis eine Gabel leicht hineingeht.', 'Mit Salz, Chili und Kürbiskernen bestreuen.'], 'themom100.com, harvesttotable.com'],
+    camotli: [['4 mittelgroße Süßkartoffeln', '3 EL Agavensirup', '1 Prise Salz'],
+      ['Süßkartoffeln waschen und mit der Schale mehrmals einstechen.', 'In der heißen Asche oder bei 200 Grad im Ofen 45 bis 60 Minuten garen, bis sie ganz weich sind.', 'Aufschneiden, salzen und mit Sirup beträufeln.'], 'smittenkitchen.com, finedininglovers.com'],
+    ayotli: [['1 kg Speisekürbis mit Schale', '150 ml Agavensirup', '200 ml Wasser', '1 Prise Salz'],
+      ['Kürbis entkernen und in große Stücke schneiden.', 'Mit der Schale nach unten in einen weiten Topf legen, Sirup, Wasser und Salz darübergeben.', 'Zugedeckt bei kleiner Hitze etwa 45 Minuten schmoren und immer wieder begießen, bis der Sirup dick ist.', 'Warm oder kalt essen. Zierkürbis und bitteren Kürbis nie verwenden.'], 'mexiconewsdaily.com, foodnetwork.com'],
+    tzoalli: [['150 g gepuffter Amaranth', '150 ml Agavensirup', '3 EL geröstete Kürbiskerne', '1 Prise Salz'],
+      ['Sirup mit dem Salz bei mittlerer Hitze etwa acht Minuten einkochen, bis ein Tropfen im kalten Wasser fest wird. Vorsicht, er ist sehr heiß.', 'Vom Herd nehmen und Amaranth und Kerne unterrühren.', 'In eine mit Backpapier ausgelegte Form fest andrücken.', 'Noch lauwarm in Riegel schneiden und auskühlen lassen.'], 'directoalpaladar.com, mexconnect.com']
+  },
+  nachbarn: [
+    { id: 'teyacapan', n: 'Teyacapan', wer: 'Weberin vom Streifen gegenüber', ab: 0, mag: ['đ', 'ź', 'ĉ', 'õ'], t: 'Sie webt Baumwolle am Gürtelwebstuhl und stellt sich gern eine Blume daneben. Der Name heißt: die Erstgeborene.',
+      dank: [{ art: 'samen', k: 'đ' }, { art: 'schlamm', n: 1 }, { art: 'schlamm', n: 2 }],
+      say: { gruss: ['Ximopanolti!', 'Tlein yancuic onca?', 'Cualli mochinan.'], wunsch: ['Onca xochitl?', 'Nicnequi in xochitl.'], danke: ['Tlazocamati, nocniuh!', 'Cenca cualli xochitl!'] },
+      chr: { skin: 3, hair: 4, hairC: 0, topArt: 'hemd', top: 3, over: 'huipil', overC: 0, pants: 'rock', pantsC: 4 } },
+    { id: 'cuauhtli', n: 'Cuauhtli', wer: 'Fischer, jeden Morgen mit dem Netz auf dem Kanal', ab: 0, mag: ['é', 'T', 'õ', 'ë'], t: 'Cuauhtli kennt jede flache Stelle. Fisch hat er immer, nur nichts dazu. Der Name heißt Adler.',
+      dank: [{ art: 'schlamm', n: 1 }, { art: 'samen', k: 'ë' }, { art: 'schlamm', n: 2 }],
+      say: { gruss: ['Cualli atl axcan.', 'Miec michin!', 'Ye tlathui, ye nitequiti.'], wunsch: ['Nicnequi in chilli.', 'Onca michin, amo onca chilli.'], danke: ['Cenca huelic yez!', 'Tlazocamati. Moztla oc ceppa.'] },
+      chr: { skin: 4, hair: 0, hairC: 0, topArt: 'hemd', top: 1, over: 'tilma', overC: 0, pants: 'rock', pantsC: 0 } },
+    { id: 'ozomatli', n: 'Ozomatli', wer: 'Alter Gärtner, baut seit fünfzig Jahren Streifen im See', ab: 3, mag: ['l', 'B', 'Q', 'ã'], t: 'Er hat die Weiden an diesem Kanal gepflanzt, als er noch ein Kind war.',
+      dank: [{ art: 'samen', k: 'ã' }, { art: 'schlamm', n: 2 }, { art: 'schlamm', n: 3 }],
+      say: { gruss: ['Cualli tlalli, cualli zoquitl.', 'Zan ihuian, nocniuh.', 'Cenca huey in ahuexotl!'], wunsch: ['Onca elotl?', 'Nicnequi in etl.'], danke: ['Ca ye cualli. Tlazocamati.', 'Cualli tequitl!'] },
+      chr: { skin: 4, hair: 0, hairC: 5, falten: true, topArt: 'hemd', top: 0, over: 'tilma', overC: 4, pants: 'rock', pantsC: 1 } },
+    { id: 'xoco', n: 'Xoco', wer: 'Neun Jahre, die Jüngste von sechs Geschwistern', klein: true, ab: 3, mag: ['l', 'p', 'ì'], t: 'Xoco heißt einfach: die Jüngste. Sie stakt schon ihr eigenes Boot und zählt die Axolotl.',
+      dank: [{ art: 'samen', k: 'ñ' }, { art: 'schlamm', n: 1 }, { art: 'schlamm', n: 1 }],
+      say: { gruss: ['Xiquitta! Axolotl!', 'Cenca huey in cueyatl!', 'Onca papalotl!'], wunsch: ['Onca nochtli?', 'Nicnequi in elotl!'], danke: ['Tzopelic! Tlazocamati!', 'Cenca nipaqui!'] },
+      chr: { skin: 3, hair: 8, hairC: 0, topArt: 'hemd', top: 2, over: 'huipil', overC: 1, pants: 'rock', pantsC: 3 } },
+    { id: 'papan', n: 'Papan', wer: 'Verkauft Tamales auf dem Markt', ab: 4, mag: ['ç', 'ŕ', 'é', 'õ', 'T'], t: 'Vor jedem Markttag steht sie die halbe Nacht am Mahlstein. Was frisch ist, nimmt sie sofort.',
+      dank: [{ art: 'samen', k: 'ŕ' }, { art: 'schlamm', n: 2 }, { art: 'schlamm', n: 2 }],
+      say: { gruss: ['Xihuallauh, onca tamalli!', 'Moztla tianquiztli.', 'Totonqui tamalli!'], wunsch: ['Nicnequi in tomatl.', 'Onca quilitl?'], danke: ['Tlazocamati! Xitlacua!', 'Cenca huelic in tamalli yez.'] },
+      chr: { skin: 3, hair: 1, hairC: 0, topArt: 'hemd', top: 5, over: 'huipil', overC: 2, pants: 'rock', pantsC: 5 } }
+  ],
+  bloomMsg: { T: 'Ye cueponi in xitomatl!', é: 'Ye cueponi in chilli.', õ: 'Ye cueponi in tomatl.', B: 'Ye cueponi in etl.', l: 'Ye miahuati in centli!', Q: 'Coztic xochitl!', đ: 'Cenca huey xochitl!', ć: 'Coztic, coztic!', ĉ: 'Ye cueponi in xochitl!', ź: 'Miec xochitl!', ñ: 'Xiquitta, quen huey!', ï: 'Texotic xochitl.', p: 'Ye cueponi in nopalli!' },
+  goals: [
+    ['schlamm1', 'Schwarzes Gold', 'Den ersten Schlamm aus dem Kanal geschöpft'],
+    ['plan', 'Es geht los', 'Ein Feld neu belegt'],
+    ['nachbar1', 'Von Boot zu Boot', 'Einem Nachbarn etwas geschenkt'],
+    ['ernte1', 'Erntereif', 'Das erste Gemüse ist reif'],
+    ['markt1', 'Markttag', 'Zum ersten Mal auf dem Markt getauscht'],
+    ['klar', 'Bis zum Grund', 'Der Kanal ist ganz klar'],
+    ['axolotl', 'Das Lächeln im Wasser', 'Im klaren Kanal einen Axolotl entdeckt'],
+    ['tomate', 'Xitomatl', 'Die erste Tomate ist reif'],
+    ['folge', 'Kein leeres Beet', 'Eine Folgekultur angehängt'],
+    ['bienen', 'Ort der Blumenfelder', 'Sechs Felder blühen gleichzeitig'],
+    ['rezept1', 'Am Mahlstein', 'Genug für ein Rezept geerntet'],
+    ['kg10', 'Zehn Kilo', '10 kg in einer Saison'],
+    ['dampfbad', 'Haus der Wärme', 'An einem kalten Tag im Dampfbad geschwitzt'],
+    ['kanalbad', 'Kühle Füße', 'An einem heißen Tag im Kanal gebadet'],
+    ['markt3', 'Salz, Baumwolle, Kakao', 'Alle drei Waren eingetauscht'],
+    ['nachbarn', 'Der ganze Kanal', 'Allen Nachbarn etwas geschenkt'],
+    ['insel', 'Neues Land', 'Einen eigenen Streifen im See gebaut'],
+    ['rezepte', 'Kochbuch', 'Fünf Rezepte freigeschaltet'],
+    ['obst1', 'Obst vom Ufer', 'Das erste Obst ist reif'],
+    ['vogel12', 'Vögel am See', 'Zwölf Vogelarten in einem Jahr gesehen'],
+    ['samen', 'Saatgut', 'Samen von acht Kulturen gesammelt'],
+    ['korbT', 'Tomatenkorb', 'Tomaten selbst geerntet'],
+    ['fleiss', 'Hände voll Erde', 'Vierzig Arbeiten im Garten erledigt'],
+    ['kg40', 'Volle Speicher', '40 kg in einer Saison'],
+    ['markt4', 'Der Garten, den alle kennen', '220 Körbe auf dem Markt getauscht'],
+    ['jahr2', 'Zweites Jahr', 'Ein ganzes Jahr im See gegärtnert']
+  ],
+  kapitelFolge: true,
+  chapters: [
+    ['Schlamm und Saat', ['schlamm1', 'plan', 'nachbar1', 'ernte1', 'markt1']],
+    ['Klares Wasser', ['klar', 'axolotl', 'rezept1', 'folge', 'tomate']],
+    ['Das Boot liegt tief', ['markt3', 'nachbarn', 'bienen', 'insel', 'dampfbad']],
+    ['Ein Garten im See', ['markt4', 'rezepte', 'obst1', 'kg40', 'jahr2']]
+  ],
+  amb: [{ k: 'kanalwasser', von: 1, bis: 366, p: 1.4 }, { k: 'paddel', von: 1, bis: 366, p: 0.6 }, { k: 'tortillas', von: 1, bis: 366, p: 0.4 }, { k: 'frosch', von: 125, bis: 290, p: 0.8 }, { k: 'grille', von: 130, bis: 320, p: 0.6 }, { k: 'muschelhorn', von: 1, bis: 366, p: 0.15 }],
+  music: { // Neu erfunden für Tonflöte, Rassel und Holztrommel: fünf Töne, viel Luft
+    voice: 'tlapitzalli', takt: 8, scale: [0, 2, 4, 5, 7, 9, 11], penta: [0, 2, 4, 7, 9], progs: [[0, 0, 4, 0], [0, 5, 0, 4]], rootOff: -2, bpmScale: 0.95, densScale: 0.75,
+    weisen: [
+      { n: 'Morgen auf dem Kanal', ak: [0, 0, 4, 0], m: '4 . . . 5 . 4 . | 2 . . . . . . . | 4 . 5 . 7 . . . | 5 . . . . . - . | 8 . . 7 . . 5 . | 4 . . . 5 . . . | 4 . 2 . 1 . . . | 0 . . . . . . .' },
+      { n: 'Weiden', ak: [0, 5, 0, 4], m: '7 . . . . . 5 . | 4 . . . - . . . | 5 . 4 . 2 . 4 . | 1 . . . . . . . | 2 . . 4 . . 5 . | 7 . . . 8 . 7 . | 5 . . 4 . . 2 . | 4 . . . . . . .' },
+      { n: 'Heimweg vom Markt', ak: [0, 0, 5, 4], m: '0 . 1 . 2 . . 4 | . . 4 . . . - . | 5 . 4 . 2 . . 1 | . . 2 . . . . . | 4 . 5 . 7 . . 5 | . . 4 . 2 . . . | 1 . 2 . 1 . . 0 | . . 0 . . . . .' }
+    ]
+  },
+  treeSay: { capulin: 'In capolin ', avocado: 'In ahuacacuahuitl ' },
+  treeMoodLine: { dry: 'amiqui.', cold: 'cecmiqui.', bloom: 'ye cueponi!', heavy: 'cenca etic.', sick: 'mococoa.', ripe: 'ye iuccic!', dense: 'cenca tilahuac.' },
+  beetDe: { Milpa: 'Maisfeld', Chilli: 'Chili', Xochitl: 'Blumen' },
+  bedSay: 'In “{x}” ',
+  moodLine: { dry: 'amiqui.', hungry: 'teociuhqui.', sick: 'mococoa.', aphid: 'yolcatl onca!', cold: 'cecmiqui.', hurt: 'oquicuaque.', pee: 'itzcuintli!', ripe: 'ye iuccic!' },
+  listSep: ' ihuan ',
+  cropNames: {
+    l: 'centli', B: 'etl', Q: 'ayotli', T: 'xitomatl', é: 'chilli', õ: 'tomatl', ã: 'huauhtli', ï: 'chian', ç: 'chayotli', ë: 'epazotl', ŕ: 'quilitl', ì: 'camotli', p: 'nopalli', đ: 'acocoxochitl', ć: 'cempohualxochitl', ĉ: 'xochitl', ź: 'xochitl', ñ: 'chimalacatl', ù: 'quilitl',
+    capulin: 'capolin', avocado: 'ahuacatl'
+  },
+  say: {
+    cover: ['Zan ihuian, cochi.', 'Moztla oc ceppa.', 'Ximocehui, tlalli.'],
+    empty: ['Ye otlan in atl.', 'Ma quizaz in atl.', 'Quin oc ceppa.'],
+    mend: ['Ye yancuic.', 'Ca ye cualli.', 'Cualli tequitl.'],
+    poop: ['Amo nican!', 'Xiyauh, amo nican!', 'Aya, amo cualli.'],
+    net: ['Nictlapachoa.', 'Amo quicuazque in totome.', 'Ca ye cualli.'],
+    twigs: ['Nican tepiton calli.', 'Aca huitz moztla.', 'Zan nican.'],
+    nest: ['Tototl ical!', 'Xihuallauh, tototl.', 'Yancuic calli.'],
+    water: ['Xatli, xatli.', 'Nican catqui in atl.', 'Zan ihuian in atl.'],
+    spray: ['Xiyauh, yolcatl!', 'Atl, atl!', 'Amo nican!'],
+    comp: ['Cualli zoquitl.', 'Tlilli, cualli.', 'Xitlacua, tlalli.'],
+    leaf: ['Ye huacqui.', 'Nictequi.', 'Ca ye cualli.'],
+    braun: ['Huacqui, cualli.', 'Achi huacqui.', 'Ca ye cualli.'],
+    kwasser: ['Achi atl.', 'Cenca huacqui.', 'Atl nican.'],
+    weed: ['Oc ceppa tehuatl!', 'Amo nican, xihuitl.', 'Nictlaza in xihuitl.'],
+    slug: ['Xiyauh!', 'Maca xiccua in quilitl!', 'Nimitzitta!'],
+    tie: ['Zan ihuian.', 'Ximoquetza.', 'Ca ye melahuac.'],
+    fleece: ['Cehua in yohualli.', 'Nictlapachoa.', 'Amo ticecmiquiz.'],
+    turn: ['Cenca etic!', 'Oc ceppa.', 'Cualli tequitl.'],
+    roof: ['Yancuic calli.', 'Ma quiyahui!', 'Ca ye cualli.'],
+    cut: ['Zan tepiton.', 'Nictequi.', 'Ca ye cualli.'],
+    plant: ['Nitlatoca.', 'Xihueya, xihueya.', 'Nictoca in xinachtli.'],
+    clear: ['Tlazocamati.', 'Ye otlan.', 'Axcan yancuic.'],
+    pile: ['Tepiton calli.', 'Nican cochizque.', 'Zan nican.'],
+    done: ['Ye otlan!', 'Cualli tequitl.', 'Axcan ninocehuia.'],
+    pre: ['Tepiton xinachtli.', 'Zoquitl ihuan xinachtli.', 'Xihuallauh, xitzmolini.'],
+    Tcut: ['Zan ihuian, cuahuitl.', 'Nictequi.', 'Ca ye cualli.'],
+    Tthin: ['Zan ce, cenca huey.', 'Achi, amo miec.', 'Ca ye cualli.'],
+    TwaterT: ['Xatli, cuahuitl.', 'Miec atl.', 'Zan ihuian.'],
+    Tdisc: ['Chipahuac tlalli.', 'Amo xihuitl nican.', 'Ca ye cualli.'],
+    Tstuetz: ['Nimitzpalehuia, cuahuitl.', 'Ximoquetza.'],
+    Tsturmobst: ['Oc cualli.', 'Chicahuac ehecatl!'],
+    TnetT: ['Amo namechmaca, totome.', 'Nictlapachoa.', 'Ca ye cualli.'],
+    TmulchT: ['Yamanqui tlalli.', 'Nictlapachoa in tlalli.', 'Ca ye cualli.'],
+    TfleeceT: ['Cehua in yohualli.', 'Amo ticecmiquiz.', 'Xicochi, cuahuitl.'],
+    Tband: ['Amo nican, yolcatl.', 'Nican otlan motlatoca.', 'Ca ye cualli.'],
+    Tleim: ['Zazalic!', 'Amo nican, azcatl.', 'Ca ye cualli.'],
+    Tfall: ['Oc cualli.', 'Nicpepena.', 'Chipahuac tlalli.'],
+    Trake: ['Nitlachpana.', 'Miec amatlapalli.', 'Ye chipahuac.'],
+    Tmumien: ['Huacqui, amo cualli.', 'Nictlaza.', 'Yancuic xihuitl, yancuic xocotl.'],
+    Tmonilia: ['Amo cualli inin.', 'Nictequi.', 'Xipati, cuahuitl.'],
+    Tgraft: ['Zan ihuian.', 'Ome cuahuitl, zan ce.', 'Ma itzmolini.'],
+    Treiser: ['Cualli cuahuitl.', 'Inin nicpia.', 'Quin moztla.'],
+    tool_leiter: ['Nicnequi in ecahuaztli.'],
+    tool_spaten: ['Canin ca in huictli?'],
+    tool_gabel: ['Canin ca in huictli?'],
+    tool_rechen: ['Nitlachpanaz.'],
+    tool_vlies: ['Nicnequi in petlatl.'],
+    tool_kasten: ['Nicnequi in petlacalli.'],
+    tool_schlauch: ['Canin ca in atl?'],
+    tool_kanne: ['Nicnequi in xicalli.'],
+    tool_schirm: ['Ye quiyahui.'],
+    tool_maeher: ['Tlein inin?'],
+    pick: ['Xiquitta, cenca cualli!', 'Nipixca.', 'Huelic yez!'],
+    pet_own: ['{x}, xihuallauh.', '{x}, nocniuh.', 'Cualli, {x}.'],
+    pet_dog: ['{x}, cualli itzcuintli!', 'Xihuallauh, {x}!', '{x}, cenca totonqui.'],
+    build_go: ['Axcan nitequiti.', 'Ma ticchihuacan!', 'Zan ihuian, ce ihuan ce.'],
+    build_wait: ['Cenca quiyahui.', 'Moztla oc ceppa.', 'Ma oc ninocehui.'],
+    build_weiter: ['Oc ceppa.', 'Achi oc onca tequitl.', 'Ye huitz, ye huitz.'],
+    build_done: ['Ye otlan!', 'Xiquitta, yancuic!', 'Cenca cualli.'],
+    vorh: ['Tlein nicchihuaz?', 'Nican cualli yez.', 'Ma ticchihuacan!'],
+    vorh_frage: ['Tlein tiquitoa?', 'Cuix cualli?', 'Nican, cuix amo?'],
+    rute: ['Huacqui, nictequi.', 'Yancuic itzmoliniz.', 'Ca ye cualli.'],
+    gh_waerme: ['Achi totonqui.', 'Totonqui atl.', 'Ca ye cualli.'],
+    gh_licht: ['Tlanextli!', 'Cenca tlanextia.', 'Ca ye cualli.'],
+    gh_hummel: ['Xihualhuian!', 'Zan ihuian.', 'Ye patlani.'],
+    gh_pinsel: ['Ce xochitl, oc ce xochitl.', 'Zan ihuian.', 'Ca ye cualli.'],
+    gh_naehr: ['Xitlacua.', 'Yancuic atl.', 'Ca ye cualli.'],
+    gh_arm: ['Xinechpalehui!', 'Amo ciahui.', 'Cualli tequitl.'],
+    gh_aus: ['Tlayohua!', 'Cenca tlayohua.', 'Quin tlanextiz.'],
+    robo_neu: ['Ximopanolti!', 'Xinenemi!', 'Zan ihuian.'],
+    robo_hallo: ['Cualli tequitl.', 'Cuix ticiahui?', 'Tlazocamati.'],
+    gh_topf: ['Aaa, totonqui atl!', 'Nican nipaqui.', 'Oc achi.'],
+    schutt: ['Cenca etic.', 'Tetl, oc cualli.', 'Tlalli onca!'],
+    schutt_weg: ['Ye chipahuac!', 'Cenca huey axcan!'],
+    hydrant: ['Atl!', 'Miec atl.', 'Ca ye cualli.'],
+    hyd_kuehl: ['Cecec!', 'Cenca cecec atl!', 'Xihualhuian!'],
+    schoepf: ['Cualli zoquitl!', 'Tlilli zoquitl, tlilli.', 'Tlani onca in cualli.'],
+    schoepf_da: ['Cenca etic, cenca cualli.', 'Ye chipahuac in atl.', 'Axcan miec zoquitl.'],
+    dampf: ['Aaa, totonqui!', 'Cehua quiahuac, nican tona.', 'Nipaqui in temazcalco.'],
+    markt_los: ['Ye niauh tianquizco!', 'Tentoc in acalli.', 'Yohuac nihuallaz.'],
+    markt_da: ['Cualli tianquiztli.', 'Ye niquimittac nocnihuan.', 'Xiquitta tlein nichualhuica!'],
+    axolotl: ['Xiquitta, axolotl!', 'Zan nitlachia.', 'Zan ihuian, axolotl.'],
+    nb_gruss: ['Ximopanolti!', 'Xihuallauh, nocniuh.', 'Quen tica?'],
+    nb_dank: ['Moaxca, nocniuh.', 'Xitlacua, huelic.', 'Moztla oc ceppa.'],
+    bombe: ['Xipatlani, xinachtli!', 'Nican xochitl yez.', 'Miec xochitl!'],
+    form_bau: ['Zan ihuian.', 'Oc ce, oc ce.', 'Cenca cualli yez.'],
+    jauche: ['Iyac! Zan cualli.', 'Zan achi.', 'Xatli, xatli.'],
+    wald_pflanz: ['Xihueya, ahuexotl.', 'Quin cenca huey yez.', 'Nictoca in cuahuitl.'],
+    huelle_bau: ['Yancuic calli.', 'Zan ihuian.', 'Ca ye cualli.'],
+    hauf: ['Ehecatl, xicalaqui.', 'Cenca totonqui.', 'Nictlapoa.'],
+    hzu: ['Nictzacua.', 'Ye cehua.', 'Ca ye cualli.'],
+    pet: ['Xihuallauh.', 'Zan ihuian.', 'Moztla oc ceppa.'],
+    th_gen: ['Nican nipaqui.', 'Cualli tonalli.', 'Nican ca nochinan.'],
+    th_rain: ['Ye quiyahui!', 'Cenca chicahuac in quiyahuitl.', 'Paqui in tlalli.'],
+    th_hot: ['Cenca tona.', 'Totonqui in tonatiuh.', 'Nicnequi in cecec atl.'],
+    th_cold: ['Cenca cehua.', 'Ye huitz in cetl.', 'In tona, in cehua.'],
+    th_spr: ['Tlaceliya.', 'Ye itzmolini in tlalli.', 'Ye huitz in quiyahuitl.'],
+    th_sum: ['Cenca hueya in centli.', 'Miec xochitl, miec quilitl.', 'Xoxoctic in tlalli.'],
+    th_aut: ['Ye iuccic in centli.', 'Coztic in cempohualxochitl.', 'Ye huitz in canauhtli.'],
+    th_win: ['Huacqui in tlalli.', 'Cecec in ehecatl.', 'Miec canauhtli atlan.'],
+    th_cat: ['Tlein yolcatl inin?', 'Xihuallauh.', 'Zan ihuian.'],
+    th_bee: ['Xochitl, oc ce xochitl.', 'Tequiti, tequiti.', 'Tlazocamati, tepiton.'],
+    th_bird: ['Cuica in tototl.', 'Ye tzatzi in totome.', 'Aztatl! Zan ihuian.'],
+    th_mor: ['Ye tlathui.', 'Ye tlathui, ye tzatzi in totome.', 'Cualli tonalli yez.'],
+    th_eve: ['Ye teotlac.', 'Cualli tonalli, tlazocamati.', 'Ye huitz in yohualli.'],
+    th_tall: ['Xiquitta, quen huey!', 'Cenca otihuehueyac!', 'Oc achi, oc achi.'],
+    th_wet: ['Cenca nipaltic!', 'Miec atl!', 'Quin nihuaquiz.'],
+    th_phone: ['Tlein nicchihuaz axcan?', 'Amo niquilcahuaz.', 'Quin moztla.'],
+    th_mowed: ['Ye chipahuac.', 'Ahuiac!', 'Cualli tequitl.'],
+    th_watch: ['Zan nitlachia.', 'Nican nipaqui.', 'Cenca cualli inin.'],
+    rast_ende: ['Axcan nitequiti.', 'Ca ye cualli.', 'Ye oninocehui.'],
+    rast_durst: ['Amiqui in xochitl!', 'Achto in atl.'],
+    feed: ['Xitlacuacan, totome.', 'Nican catqui in tlaolli.', 'Xihualhuian!'],
+    scare: ['Xitlapia nican.', 'Cualli motilma!', 'Amo xicochi!'],
+    deko: ['Cenca cualli.', 'Nican ninotlaliz.', 'Ca ye cualli.'],
+    pond: ['Chipahuac atl.', 'Onca michin.', 'Nican tlacauhtoc.'],
+    rinse: ['Ye chipahuac.', 'Achi atl.', 'Ca ye cualli.'],
+    boar_schaden: ['Aquin oquicua in elotl?', 'Aya, nocen!'],
+    boar_weg: ['Xiyauh, mapachitli!', 'Amo mocen!'],
+    boar_zaun: ['Amo hueliz calaquiz.', 'Ca ye cualli.'],
+    dig_corner: ['Nican, quema.', 'Xitlatataca nican.', 'Amo in chinampan!'],
+    bath: ['Nican catqui in atl.', 'Ximaltican, totome!', 'Yancuic atl.'],
+    bath_move: ['Nican cualli.', 'Oc achi cualli.', 'Ca ye cualli.'],
+    jacke_an: ['Ye quiyahui!', 'Notilma!', 'Nictlapachoa nonacayo.'],
+    jacke_kalt: ['Cenca cehua!', 'Canin ca notilma?', 'Oc ce tilmatli.'],
+    jacke_aus: ['Ye tona.', 'Cenca totonqui.', 'Amo nicnequi in tilmatli.'],
+    schneemann: ['Cetl! Ma ticchihuacan!', 'Zan ihuian.', 'Cecec!'],
+    schneemann_da: ['Xiquitta, yancuic nocniuh!', 'Ye otlan.'],
+    schneeball: ['Xiyauh!', 'Amo nican!'],
+    dusche: ['Cecec!', 'Nipaqui.'],
+    baden: ['Ninaltia.', 'Cecec atl, cualli.'],
+    abkuehl: ['Cecec atl!', 'Aaa, cualli.'],
+    follow_next: ['Niman: {x}.'],
+    free_spot: ['Oc onca tlalli nican.'],
+    comp_empty: ['Aocmo onca zoquitl.'],
+    no_free_bed: ['Tentoc axcan.'],
+    poop_clean: ['Aya! Nictlaza.'],
+    hedge_plant: ['Nictoca.'],
+    hedge_cut: ['Ca ye melahuac.'],
+    craft_scare: ['Ome cuahuitl ihuan ce tilmatli.'],
+    craft_nest: ['Tepiton calli.'],
+    fish_feed: ['Zan achi, michin.'],
+    nt_weide: ['Xitlacuacan!', 'Yancuic xihuitl.'],
+    nt_schur: ['Zan ihuian.', 'Miec tomitl!'],
+    nt_wolle: ['Yamanqui.', 'Totonqui tilmatli yez.'],
+    nt_kaese: ['Cualli yez.', 'Zan ihuian.'],
+    nt_lock: ['Xihuallauh!', 'Amo nican, xiquiza!'],
+    nt_raupe: ['Tepiton ocuilin.', 'Xitlacuacan.'],
+    nt_laub: ['Huacqui amatlapalli.'],
+    nt_kokon: ['Cenca huiyac icpatl.', 'Xiquitta!'],
+    nt_seide: ['Yamanqui tilmatli!', 'Cenca cualli.'],
+    nt_flug: ['Xipatlanican!', 'Xiquitta, patlani!', 'Xihualhuian oc ceppa.'],
+    nt_fuehr: ['Ma tihuian!', 'Ce, ome, yei!'],
+    nt_raum: ['Oc achi huey.', 'Ca ye cualli.'],
+    nt_honig: ['Necuhtli!', 'Tzopelic!', 'Zan achi.'],
+    nt_milben: ['Zan ihuian.', 'Xipati.'],
+    nt_futter: ['Xitlacuacan.', 'Tzopelic atl.'],
+    nt_schwarm: ['Nican, nican!', 'Yancuic calli.'],
+    nt_schwarm_weg: ['Canin anyahui?', 'Xihualhuian!'],
+    nt_bau: ['Yancuic calli.', 'Acatl ihuan cuahuitl.', 'Cualli yez.'],
+    nt_da: ['Ximopanolti!', 'Nican amochan.', 'Cuix cualli?'],
+    nt_runde: ['Xitlacuacan!', 'Tlaolli ihuan atl.', 'Ye oquicuaque.'],
+    nt_ei: ['Totoltetl!', 'Oc totonqui.', 'Tlazocamati, totolin.'],
+    nt_streicheln: ['{x}, quen tica?', 'Cualli, {x}.', 'Zan ihuian, {x}.'],
+    nt_frei: ['Xiquizacan!', 'Maca xiccuacan in quilitl!'],
+    nt_rein: ['Xicalaquican!', 'Ye teotlac.'],
+    nt_putz: ['Xitlatatacacan.', 'Tlazocamati.'],
+    nt_husch: ['Xiquiza!', 'Amo motlacual!'],
+    nt_fuchs: ['Aya! Tlein omochiuh?', 'Cuix nochtin nican cate?'],
+    nt_zaun: ['Ca ye cualli.', 'Aocmo calaquizque.']
+  },
   g0: () => ({
-    name: 'Nochinan', loc: 'xochimilco', lawn: { w: 14.4, d: 13.5 }, trees: [],
+    name: 'Nochinan', loc: 'xochimilco', lawn: { w: 14.4, d: 13.5 }, trees: [xoCapulin()],
     shed: { x: -4.7, z: -5.05, kit: { size: 'mittel', wall: 'rohr', roof: 'sattel', cover: 'stroh', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.papier, door: TOPF.indigo, frame: TOPF.tinte }, solar: 0 } },
     heap: { x: 6.2, z: -5.9 }, paths: [],
     wald: [[-6.3, 5.4], [-6.3, 3], [-6.3, 0.6], [-1.5, -0.1], [3.3, -0.1], [3.3, 5.4], [-6.75, -2.4]].map(([x, z], i) => ({ k: 'ahuejote', x, z, y: 2016 - (i * 3) % 4, d: 100 })),
@@ -8049,7 +8509,7 @@ REGDEF.xoc = (S) => ({
   }),
   shedStyle: 'xacalli',
   shed: { wall: ['rohr'], roof: ['sattel'], cover: ['stroh'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.meer, TOPF.papier, TOPF.terrakotta], roof: [TOPF.papier, TOPF.stroh, TOPF.altrosa], door: [TOPF.indigo, TOPF.papier], frame: [TOPF.tinte, TOPF.dunkelholz] }, kit: { size: 'mittel', wall: 'rohr', roof: 'sattel', cover: 'stroh', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.papier, door: TOPF.indigo, frame: TOPF.tinte } } },
-  start: undefined, view: { az: 135 }, edge: {}, house: undefined,
+  start: { w: [14.5, 14.5], d: [13.5, 13.5], beete: [3, 3], baeume: [1, 1], abstand: 0.6, weg: 0.7, suedfrei: true }, view: { az: 135 }, edge: {}, house: undefined,
   gelaende: { kanal: { ufer: 5, streifen: 3.4, kanal: 1.4, rand: 0.7, farben: { land: 'tinte', pfahl: 'tinte', ruten: ['zinnober', 'ocker', 'terrakotta'], muster: true, steg: ['zinnober', 'terrakotta'], glanz: 'meer', boot: 'zinnober', innen: 'tinte', bug: 'ocker', dach: 'zinnober' } } },
   farben: {
     liste: ['papier', 'tinte', 'altrosa', 'indigo', 'meer', 'zinnober', 'ocker', 'dunkelholz', 'terrakotta', 'waldgruen', 'maigruen', 'stroh'],
@@ -8201,7 +8661,7 @@ const petDef = (sp) => Object.assign({}, PETSP[sp].def, REG.pets && REG.pets.def
 const petNames = (sp) => (REG.pets && REG.pets.names && REG.pets.names[sp]) || PETSP[sp].names;
 // Farbmuster der eigenen Katze (Farbe für den Auswahlknopf); die Zeichnung steht in 67-haustiere.js
 const CATFUR = HAUSC.katzeFell;
-const FELLN = { weiss: 'weiß', schwarzweiss: 'schwarz-weiß' }; // Namen der Fellarten, sonst wie der Schlüssel
+const FELLN = { weiss: 'weiß', schwarzweiss: 'schwarz-weiß', nackt: 'haarlos' }; // Namen der Fellarten, sonst wie der Schlüssel
 const CAT0 = { n: 'Minka', fur: 'weiss' };
 const sanCat = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || petDef('katze').n, fur: CATFUR[o.fur] ? o.fur : petDef('katze').fur } : null);
 // id: Namensteil für Bedienelemente (dogName, catName …), pre: Buchstabe der data-Attribute im Charaktermenü (data-dk, data-ck)
@@ -9763,6 +10223,32 @@ NUTZ.taube = {
 const taubeNein = (d) => (hasAct('nflug', 'taube', d) ? 'Heute sind sie schon geflogen.' : WX.rain[dI(d)] > TAUBE.regen ? 'Bei Regen bleiben sie im Schlag.' : WX.tmax[dI(d)] < TAUBE.kalt || inSnow() ? 'Es ist zu kalt.' : '');
 // Folgt heute eine fremde Taube? Fest aus Jahr und Tag, damit Zurücknehmen nichts neu würfelt
 const taubeFremd = (o, d) => { let s = (st.year * 379 + d * 7919 + 13) % 2147483646 + 1; for (let i = 0; i < 3; i++) s = (s * 48271) % 2147483647; return o.tiere.length < TAUBE.max && s / 2147483647 < TAUBE.fremd; };
+// ---------- Truthühner ----------
+// Das Geflügel Amerikas. Sie legen nur vom Frühjahr bis zum Ende der Regenzeit, rund 60 bis 80 Eier im Jahr, und lassen im Spätsommer die Schwungfedern fallen.
+// Laufen sie frei, picken sie Heuschrecken und Schnecken von den Beeten; sie scharren kaum. Wirkung, Eier und Federn sind geschätzt.
+const PUTE = { hof: 1.3, feder: 0.35, schnecke: 0.7, nest: 6 };
+const puteFenster = (k, std) => nutzDef('truthahn')[k] || std, puteLegt = (d) => { const f = puteFenster('legen', [70, 250]); return d > f[0] && d < f[1]; }, puteMauser = (d) => { const f = puteFenster('mauser', [225, 300]); return d >= f[0] && d <= f[1]; };
+NWARE.putenei = { n: 'Truthuhneier', e: 'Truthuhnei', art: 'truthahn', z: (n) => n + (n === 1 ? ' Truthuhnei' : ' Truthuhneier') };
+NWARE.feder = { n: 'Federn', e: 'Feder', art: 'truthahn', z: (n) => n + (n === 1 ? ' Feder' : ' Federn') };
+NZIEL.push(['nt_truthahn', 'Kollern am Kanal', 'Truthühner sind eingezogen', 'truthahn'], ['nt_w_putenei', 'Gesprenkeltes Ei', 'Die ersten Eier aus dem Nest geholt', 'truthahn'], ['nt_feder', 'Federschmuck', 'Zwanzig Federn in einem Jahr aufgesammelt', 'truthahn']);
+NUTZ.truthahn = {
+  n: 'Truthühner', ein: 'Truthuhn', jahr: 1, mass: [1.9, 1.7, 4, 3.4], start: [2.3, 2.1], zahl: [2, 4], stall: [0.95, 0.8], mist: [0.16, 0.08],
+  platz: (o) => Math.max(2, Math.min(4, Math.floor(o.b * o.t / PUTE.hof))),
+  schritte: [['any', 1, 'Unterstand aus Rohr bauen'], ['any', 2, 'Zaun flechten, Nest einstreuen']],
+  sim(o, P) {
+    const F = () => new Float32Array(368), ei = F(), da = F(), geholt = F(), fda = F(), fgeholt = F(), r = nutzRnd(8), frei = nutzSchalter('nfrei', 'truthahn'), enge = o.tiere.length > NUTZ.truthahn.platz(o) ? 0.8 : 1; let nest = [], fl = 0;
+    for (let d = 1; d <= 366; d++) {
+      const zahl = o.tiere.map(() => r()), fz = r(); if (d < P.an) continue;
+      const p = puteLegt(d) ? 0.42 * P.satt[d] * enge * (frei[d] ? 1.08 : 1) : 0; zahl.forEach((v) => { if (v < p) ei[d]++; });
+      nest.push(ei[d]); if (nest.length > PUTE.nest) nest.shift(); da[d] = nest.reduce((s, v) => s + v, 0);
+      if (puteMauser(d) && fz < PUTE.feder * o.tiere.length * 0.5) fl = Math.min(12, fl + 1); fda[d] = fl;
+      if (P.runde[d]) { geholt[d] = da[d]; da[d] = 0; nest = []; fgeholt[d] = fl; fda[d] = fl = 0; }
+    }
+    return { pflege: P, ei, frei, waren: { putenei: { da, geholt }, feder: { da: fda, geholt: fgeholt } } };
+  },
+  wirk(o, W) { const frei = nutzSchalter('nfrei', 'truthahn'), an = o.y === st.year ? o.d : 0; W.schnecken((b, d) => (d >= an && frei[d] ? PUTE.schnecke : 1)); }
+};
+const puteFrei = (d) => !!(SIM && SIM.nutz && SIM.nutz.truthahn && SIM.nutz.truthahn.frei[dI(d)]);
 // ---------- Roboter im Garten (Etappe R): Katalog, Garten, Wirkung; Bedienung in 85z2-roboter.js, Bild und Fahren in 67r-roboter.js ----------
 // Welchen es in einer Region gibt, sagt das Paket (REG.robo); ob Ort und Jahr ihn hergeben, sagt die Zeit (12a-zeit.js). Es gibt keine Freischaltung.
 // GARD.robo = { k, x, z, n: Name, c: Farbe, y, d: fertig seit, ecken: wilde Ecken, takt: Tage zwischen zwei Fahrten, art: Eigenart }; x, z: die Ladestation
@@ -10311,6 +10797,9 @@ const wurf = (S, zahl) => {
   let q = (zahl * 7919 + 13) % 2147483646 + 1; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }; for (let i = 0; i < 4; i++) r();
   const zw = (a, b) => a + (b - a) * r(), ganz = (a) => Math.round(zw(a[0] - 0.49, a[1] + 0.49)), r2 = (n) => Math.round(n * 20) / 20;
   const g = JSON.parse(JSON.stringify(REG.g0 ? REG.g0(G00) : G00())), W0 = g.lawn.w, D0 = g.lawn.d, W = Math.round(zw(S.w[0], S.w[1]) * 2) / 2, D = Math.round(zw(S.d[0], S.d[1]) * 2) / 2;
+  // Im See stehen Größe, Ufer und Stege fest: Hier wechseln nur die Beete die Streifen, die Pflanzungen und ihre Lage
+  if (KAN) { const nb = ganz(S.beete), P = g.beds.map((b) => b.x).sort((a, b) => a - b), L = g.beds.sort(() => r() - 0.5).slice(0, nb); if (r() < 0.5) P.reverse();
+    L.forEach((b, i) => { if (r() < 0.5) b.rows = b.rows.map((z) => z.split('').reverse().join('')); if (r() < 0.5) b.rows.reverse(); b.id = ROMAN[i]; b.x = P[i]; b.z = r2(b.z + zw(-0.4, 0.4)); }); g.beds = L; return Object.assign(g, { mass: MASS }); }
   const v = GEL.veranda, bach = GEL.bach, T = GEL.terrasse, n = -0.2 - D / 2, s = -0.2 + D / 2 - (GEL.hof ? GEL.hof.d + 0.1 : 0), xa = -W / 2 + westRand(), xe = W / 2, kante = T ? n + T.d : null, bm = bach ? xe - OST0 : 0, wb = S.weg, ab = S.abstand;
   const fest = [], hit = (a, m) => fest.some((f) => a[0] < f[1] + m && a[1] > f[0] - m && a[2] < f[3] + m && a[3] > f[2] - m), box = (x, z, hw, hd) => [x - hw, x + hw, z - hd, z + hd];
   const drin = (b, m) => b[0] >= xa + m && b[1] <= xe - m && b[2] >= n + m && b[3] <= s - m;
@@ -13257,7 +13746,7 @@ TOPV.y = () => { const m = mk(); for (let q = 0; q < 6; q++) m.L(q % 2 ? 'leaf' 
 TOPV.i = () => { const m = mk(); for (let q = 0; q < 6; q++) m.L(q % 2 ? 'beetV' : 'beet', 0, 0, q * 60, 11, 6.2); return m.s; };
 TOPV.n = () => { const m = mk(); [[15, 18, 'leek'], [195, 17, 'leek2'], [-18, 15, 'leek2'], [165, 16, 'leek']].forEach(([a, l, r]) => { const e = pol(a, l); m.S(r, 'M0 0L' + P(e[0], e[1]), 3.2); }); m.F('leekW', circ(0, 0, 3)); return m.s; };
 TOPV.g = () => { const m = mk(); for (let q = 0; q < 6; q++) m.L(q % 2 ? 'spin' : 'spin2', 0, 0, q * 60 + 12, 13, 6.2); return m.s; };
-const VBH = [-20, -64, 40, 68], VBU = [-24, -82, 48, 88], VBY = [-34, -32, 68, 36], VBX = [-16, -40, 32, 44], VBTOPX = { U: [-26, -16, 52, 32], Y: [-32, -32, 64, 64] }, VBT = [-34, -82, 68, 88], VBO = [-22, -40, 44, 44], VBQ = [-36, -34, 72, 38], VBTOP = [-28, -28, 56, 56], VBTOPQ = [-34, -34, 68, 68], VBDAUER = { h: [-34, -46, 68, 50], u: VBU, j: [-30, -66, 60, 70], q: [-20, -84, 40, 90], l: VBU };
+const VBH = [-20, -64, 40, 68], VBU = [-24, -82, 48, 88], VBY = [-34, -32, 68, 36], VBX = [-16, -40, 32, 44], VBTOPX = { U: [-26, -16, 52, 32], Y: [-32, -32, 64, 64] }, VBT = [-34, -82, 68, 88], VBO = [-22, -40, 44, 44], VBQ = [-36, -34, 72, 38], VBTOP = [-28, -28, 56, 56], VBTOPQ = [-34, -34, 68, 68], VBDAUER = kat('VBDAUER', { h: [-34, -46, 68, 50], u: VBU, j: [-30, -66, 60, 70], q: [-20, -84, 40, 90], l: VBU }); // eigener Bildausschnitt, sonst schneidet VBO hohe Pflanzen ab
 // Melone am Boden: Ranken und Blätter wie der Kürbis, kleinere, helle Früchte
 SHAPES.W = (o) => { const m = mk(); m.s = SHAPES.Q({ fl: false, fr: '' }).slice(); if (o.fl) [[-6, -12], [15, -9]].forEach(([x, y]) => m.F('flower', petals(x, y, 3, 5))); if (o.fr) [[-13, 0], [12, 1]].forEach(([x, y]) => { m.F('melone', ell(x, y - 1, 5.4, 4.8)); m.S('leaf3', 'M' + P(x - 2, y - 5) + 'q-1.6 4 0 8M' + P(x + 2, y - 5) + 'q1.6 4 0 8', 0.6); }); return m.s; };
 TOPV.W = (o) => { const m = mk(); m.s = TOPV.Q({ fl: false, fr: '' }).slice(); if (o.fr) [[-10, 7], [9, -8]].forEach(([x, y]) => m.F('melone', circ(x, y, 5))); return m.s; };
@@ -15222,6 +15711,7 @@ const TOOLC = Object.assign({}, WERKZEUG.stahl, WERKZEUG[regF('werkzeug')]);
 // Gießkanne: linke obere Ecke bei x, y; dieselbe Zeichnung beim Tragen und beim Gießen
 const drawKanne = (g, x, y) => {
   const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
+  if (TOOLC.schale) { g.fillStyle = TOOLC.kanne; g.beginPath(); g.moveTo(x + 2, y + 4); g.quadraticCurveTo(x + 4, y + 22, x + 19, y + 22); g.quadraticCurveTo(x + 34, y + 20, x + 40, y); g.closePath(); g.fill(); rr(x + 2, y, 38, 5, 2.5, TOOLC.kanneRand); return; } // Schale zum Schöpfen
   g.lineCap = 'round'; g.strokeStyle = TOOLC.kanneHenkel; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
   g.strokeStyle = TOOLC.kanne; g.lineWidth = 5; g.beginPath(); g.moveTo(x + 26, y + 12); g.lineTo(x + 42, y - 2); g.stroke();
   rr(x, y, 30, 24, 6, TOOLC.kanne); rr(x, y, 30, 6, 3, TOOLC.kanneRand);
@@ -16230,6 +16720,13 @@ const drawBirdP = (g, C, G, pose, f) => {
     g.restore(); return;
   }
   const peck = pose === 'peck', tilt = peck ? 0.55 : -0.22;
+  if (C.reiher) { // hohe Beine, langer Hals; beim Fischen kippt der Hals nach vorn
+    [[17, 24, 16, 38], [21, 24, 22, 38]].forEach(([x0, y0, x1, y1], i) => band(g, i ? leg : dk(leg), [[x0, y0], [x1, y1]], 1.4, 1.2)); poly(g, leg, [[14, 37.4], [19, 37.4], [19, 39], [14, 39]]); poly(g, leg, [[20, 37.4], [25, 37.4], [25, 39], [20, 39]]);
+    poly(g, dk(C.tail), [[11, 20], [3, 25], [6, 28], [14, 24]]); g.save(); g.translate(18, 20); g.rotate(-0.3); ell(g, 0, 0, 10, 5.6, C.body); ell(g, 2, 2.4, 6.6, 3, C.belly); blob(g, C.wing || C.back, [[-10, 1], [-5, -4], [2, -4], [4, -1], [-1, 2.6], [-8, 3]]); g.restore();
+    const hx = peck ? 37 : 30, hy = peck ? 27 + f * 2 : 6 - f; band(g, C.neck || C.head, peck ? [[25, 17], [31, 14], [35, 19], [hx - 1, hy - 1]] : [[25, 17], [29, 14], [25.5, 10], [hx - 2, hy + 0.5]], 4, 2.8);
+    ell(g, hx, hy, 3.8, 3, C.head); if (C.cap) band(g, C.cap, peck ? [[hx - 1, hy - 3.6], [hx + 2, hy - 1.6]] : [[hx - 6, hy - 1], [hx + 2, hy - 2.2]], 2, 1.2);
+    poly(g, C.beak, peck ? [[hx - 0.4, hy + 2.4], [hx + 4.4, hy + 10], [hx + 2.8, hy + 0.6]] : [[hx + 2.6, hy - 1.4], [hx + 12.5, hy + 1], [hx + 2.6, hy + 1.7]]); ell(g, hx + 1.4, hy - 0.6, 0.9, 0.9, G.vogelAuge); g.restore(); return;
+  }
   [[21, 29, 20, 38.2], [26, 29, 27, 38.2]].forEach(([x0, y0, x1, y1], i) => { band(g, i ? leg : dk(leg), [[x0, y0], [x1, y1]], 1.8, 1.5); });
   poly(g, leg, [[17.5, 37.4], [23.2, 37.4], [23.2, 39], [17.5, 39]]); poly(g, leg, [[24.5, 37.4], [30.2, 37.4], [30.2, 39], [24.5, 39]]);
   poly(g, dk(C.tail), tailP(peck ? [[15, 21], [3, 9], [7, 7], [18, 17]] : long ? [[15, 25], [3, 30], [7, 33], [18, 27]] : [[15, 25], [3, 33], [7, 36], [18, 27]]));
@@ -16706,8 +17203,12 @@ const birdWo = (k) => (birdOf(k) || {}).wo || 'boden';
 // Sitzplatz: am vollen Futterhaus, am Stamm (Specht, Kleiber) oder auf Tonne, Schuppen, Kompost und Beetrand
 // nie neben eine Katze: ein paar Versuche, bis der Platz sicher ist
 const perchFor = (B) => { let q = perchPick(B); for (let i = 0; i < 6 && q[1] < 1 && catNear(q[0], q[2], 0.8); i++) q = perchPick(B); return q; };
+// Wasservögel (wo: 'wasser'): Platz im Kanal, weg von Stegen und Boot. Enten und Rallen sitzen so tief, dass die Beine unter Wasser sind, Reiher waten
+const wasserTief = (k) => -KANT - BIRD[k].w * (BIRD[k].reiher ? 0.09 : 0.17);
+const wasserPlatz = (B) => { const L = LAWN; for (let i = 0; i < 60; i++) { const x = L.x + (frnd() - 0.5) * (L.w - 0.8), z = L.z + (frnd() - 0.5) * (L.d - 0.8); if (schwimmt(x, z)) return [x, wasserTief(B.k), z, 'wasser']; } return null; };
+const schwimmt = (x, z) => { const L = LAWN, k = kanuOrt(); return Math.abs(x - L.x) < L.w / 2 - 0.3 && Math.abs(z - L.z) < L.d / 2 - 0.3 && imWasser(x, z, -0.2) && !aufSteg(x, z) && !(Math.abs(x - k[0]) < 1.95 && Math.abs(z - k[2]) < 0.6); };
 const perchPick = (B) => {
-  const d = Math.floor(st.day), wo = birdWo(B.k);
+  const d = Math.floor(st.day), wo = birdWo(B.k); if (wo === 'wasser' && KAN) { const p = wasserPlatz(B); if (p) return p; }
   if (wantsFeed(B.k) && feedFull(d) && frnd() < 0.75) { const a = frnd() * Math.PI * 2; return [FEED.x + Math.cos(a) * 0.09, FEED.y, FEED.z + Math.sin(a) * 0.09, 'feed']; }
   if (wo === 'stamm' && GARD.trees.length) { const t = GARD.trees[Math.floor(frnd() * GARD.trees.length)], cd = camDir(st.az, st.el), L = Math.hypot(cd.x, cd.z) || 1, top = ulOf(t.art, t.ul).stem; return [t.x + cd.x / L * 0.07, 0.35 + frnd() * Math.max(0.2, top * 0.9 - 0.35), t.z + cd.z / L * 0.07, 'stamm']; }
   const p = perches(), bath = p.filter((q) => q[3] === 'bath'), q = bath.length && frnd() < 0.35 ? bath[Math.floor(frnd() * bath.length)] : p[Math.floor(frnd() * p.length)]; return [q[0], q[1], q[2], q[3] || ''];
@@ -16769,12 +17270,17 @@ const animBird = (B, t, dt, d, dd) => {
   } else if (B.st === 'perch') {
     const wo = birdWo(B.k);
     tex = B.at === 'feed' || B.at === 'stamm' || B.at === 'bath' ? (Math.floor(t / 400) % 3 ? 'stand0' : 'peck0') : 'stand' + (Math.floor(t / 900) % 2);
+    if (B.at === 'wasser') {
+      if (BIRD[B.k].reiher) tex = Math.floor(t / 1700 + B.x) % 4 ? 'stand' + (Math.floor(t / 1300) % 2) : 'peck' + (Math.floor(t / 400) % 2);
+      else { if (B.sw == null || t > B.swT) { B.sw = frnd() * 6.28; B.swT = t + 2500 + frnd() * 4000; B.swV = frnd() < 0.35 ? 0 : 0.05 + frnd() * 0.07; } const nx = B.x + Math.cos(B.sw) * B.swV * dt, nz = B.z + Math.sin(B.sw) * B.swV * dt; if (!B.swV) tex = Math.floor(t / 900) % 3 ? 'stand0' : 'peck0'; else if (schwimmt(nx, nz)) { faceTo(B.m, nx - B.x, nz - B.z); B.x = nx; B.z = nz; } else B.swT = 0; }
+      B.y = wasserTief(B.k) + (BIRD[B.k].reiher ? 0 : 0.006 * Math.sin(t / 620 + B.x * 5));
+    }
     if (B.at === 'feed' && !feedFull(d)) B.next = Math.min(B.next, t);
     if (lure) { const s = landSpot(B, [FIG.x, FIG.z, 0.65]); if (s) flyTo(B, t, s[0], 0, s[1]); }
     else if ((B.at && near(0.35)) || (B.y < 1 && catNear(B.x, B.z, 0.7))) perchGo(B, t, () => 4000 + frnd() * 6000);
     else if (t > B.next) {
       // Stammkletterer bleiben am Baum, Sitzvögel meist oben, Bodenvögel landen im Rasen
-      if (wo === 'stamm' || (wo === 'sitz' && frnd() < 0.7)) perchGo(B, t, () => 3000 + frnd() * 7000);
+      if (wo === 'stamm' || (wo === 'sitz' && frnd() < 0.7)) perchGo(B, t, () => 3000 + frnd() * 7000); else if (wo === 'wasser' && KAN) perchGo(B, t, () => 12000 + frnd() * 20000);
       else { const s = landSpot(B); if (s) flyTo(B, t, s[0], 0, s[1]); else B.next = t + 3000; }
     }
   } else { // am Boden: hüpfen, picken, schauen
@@ -16893,7 +17399,7 @@ const animFauna = (t, dt) => {
   faunaG.visible = !st.roots;
   const d = Math.floor(st.day), dd = dI(d);
   if (isCozy() && FIG.act && FIG.act.pose === 'kneel') robinT = t + 7000; // das Rotkehlchen kommt, wenn jemand in der Erde arbeitet
-  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animRobo(t, dt); animEich(t, dt); animBoar(t, dt); animStrasse(t, dt); bachTick(t); kanalTick(t); kanuTick(t); animRast(t, dt); animSpass(t); animNutz(t, dt);
+  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animRobo(t, dt); animEich(t, dt); animBoar(t, dt); animStrasse(t, dt); bachTick(t); kanalTick(t); kanuTick(t); axoTick(t); animRast(t, dt); animSpass(t); animNutz(t, dt);
   BIRDS.forEach((B) => animBird(B, t, dt, d, dd));
   animSwal(t, d, dd); animInsects(t, d, dd); animGround(t);
   // Katzenhaufen: der von heute erst, wenn die Katze fertig gescharrt hat
@@ -17905,6 +18411,57 @@ NBILD.taube = {
     });
   }
 };
+// ---------- Truthühner: Zeichnung, Unterstand, Verhalten ----------
+NBILD.truthahn = {
+  w: 0.62, h: 0.54, zaun: 'rohr', laut: [[520, 380, 0.06, 'triangle', 1], [500, 360, 0.06, 'triangle', 1], [480, 340, 0.06, 'triangle', 0.9], [460, 320, 0.06, 'triangle', 0.8], [430, 300, 0.1, 'triangle', 0.7]],
+  key: () => Math.min(5, SIM && SIM.nutz ? nutzLiegt('putenei') : 0),
+  // farben im Paket: [Leib, Schwanz]; der Hahn (f = 0) schlägt manchmal ein Rad
+  zeichne(g, f, pose, i, D) {
+    const [c0, c1] = D.farben[f] || D.farben[0], leib = FT[c0], schw = FT[c1], dk = nDunkel(leib, 0.2), rand = FT.papier, rot = FT.zinnober, blau = FT.schieferblau || FT.meer, auge = FT.tinte, bein = FT.altrosa;
+    const ruh = pose === 'ruh', pick = pose === 'pick', rad = pose === 'rad', y0 = ruh ? 14 : 0, geh = pose === 'geh' ? [7, 0, -7, 0][i % 4] : 0;
+    if (rad) { for (let q = -4; q <= 4; q++) { const a = (-90 + q * 19) * Math.PI / 180, x = 50 + Math.cos(a) * 34, y = 62 + Math.sin(a) * 36; fL(g, q % 2 ? schw : dk, 13, [[50, 64], [x, y]]); fE(g, x + Math.cos(a) * 5, y + Math.sin(a) * 5, 7, 6, rand); fE(g, x + Math.cos(a) * 1, y + Math.sin(a) * 1, 6, 4.5, schw); } }
+    if (!ruh) [[54, geh], [66, -geh]].forEach(([x, s]) => { fL(g, bein, 4.4, [[x, 82], [x + s, 103]]); fL(g, bein, 3, [[x + s - 6, 106], [x + s, 103], [x + s + 9, 106]]); });
+    if (!rad) { fP(g, schw, [[34, 58 + y0], [6, 74 + y0], [4, 84 + y0], [16, 88 + y0], [40, 78 + y0]]); fL(g, rand, 3.4, [[6, 74 + y0], [15, 88 + y0]]); }
+    g.fillStyle = leib; g.beginPath(); g.moveTo(24, 66 + y0); g.quadraticCurveTo(30, 40 + y0, 64, 44 + y0); g.quadraticCurveTo(94, 48 + y0, 92, 70 + y0); g.quadraticCurveTo(84, 93 + y0, 56, 92 + y0); g.quadraticCurveTo(30, 90 + y0, 24, 66 + y0); g.fill();
+    fE(g, 50, 68 + y0, 21, 13, dk, 0.15); [0, 1, 2].forEach((q) => fL(g, rand, 1.8, [[36 + q * 9, 74 + y0], [40 + q * 9, 80 + y0]]));
+    const kx = pick ? 106 : 92, ky = pick ? 88 : (ruh ? 40 : 24) + (pose === 'geh' && i % 2 ? 1 : 0); g.strokeStyle = blau; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, 56 + y0); if (pick) g.quadraticCurveTo(100, 56, kx - 2, ky - 6); else g.quadraticCurveTo(92, 46 + y0 * 0.6, kx, ky + 3); g.stroke();
+    fE(g, kx, ky, 8, 7.4, blau); fP(g, FT.ocker, pick ? [[kx + 1, ky + 5], [kx + 7, ky + 3], [kx + 7, ky + 15]] : [[kx + 6, ky - 2], [kx + 17, ky + 3], [kx + 6, ky + 4]]);
+    fE(g, kx + 3, ky + 10, 3.4, 7, rot); fE(g, kx + 7, ky - 6, 2.4, 4.4, rot, 0.5); if (ruh && i) fL(g, auge, 1.8, [[kx, ky - 1], [kx + 5, ky - 1]]); else fE(g, kx + 2, ky - 1.5, 1.8, 1.8, auge);
+  },
+  stall(T, o, D) { // offener Unterstand: vier Pfähle, Rückwand aus Rohr, Strohdach, Sitzstange
+    const F = FT, W = 0.92, L = 0.76, h = 0.86; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => T.rund(0.035, 0.04, b < 0 ? h : h + 0.12, 6, F.dunkelholz, a * (W / 2 - 0.04), (b < 0 ? h : h + 0.12) / 2, b * (L / 2 - 0.04)));
+    for (let i = 0; i < 9; i++) T.kasten(0.05, h - 0.06, 0.03, i % 2 ? F.ocker : F.zinnober, -W / 2 + 0.09 + i * 0.092, h / 2, -L / 2 + 0.04); T.rund(0.02, 0.02, W - 0.08, 6, F.terrakotta, 0, 0.42, 0.02, 0, 0, Math.PI / 2);
+    [0, 1, 2].forEach((i) => T.kasten(W + 0.24, 0.07, 0.42, i % 2 ? F.zinnober : F.papier, 0, h + 0.03 + i * 0.05, -0.3 + i * 0.29, -0.16)); T.rund(0.17, 0.14, 0.09, 10, F.stroh, 0.24, 0.05, -0.16);
+  },
+  extra(G, o) {
+    const T = bauTeile(G), x = -o.ex * (o.b / 2 - 0.35), z = o.ez * (o.t / 2 - 0.4); T.rund(0.17, 0.11, 0.1, 12, FT.terrakotta, x, 0.05, z); T.rund(0.15, 0.15, 0.01, 12, FT.indigo, x, 0.095, z); T.rund(0.15, 0.1, 0.08, 12, FT.zinnober, x + o.ex * 0.42, 0.04, z); T.rund(0.13, 0.13, 0.01, 12, FT.ocker, x + o.ex * 0.42, 0.078, z);
+    const n = NBILD.truthahn.key(o); if (n) { const t = nTor(o), kx = t.x - o.x + 0.42, kz = t.z - o.z + o.ez * 0.22; T.rund(0.16, 0.12, 0.11, 10, FT.stroh, kx, 0.06, kz); for (let i = 0; i < n; i++) { const e = new THREE.IcosahedronGeometry(0.046, 1); e.scale(1, 1.25, 1); T.geo(e, FT.papier, kx + Math.cos(i * 1.26) * 0.075 * (i ? 1 : 0), 0.135, kz + Math.sin(i * 1.26) * 0.075 * (i ? 1 : 0)); } }
+    T.fertig();
+  },
+  anim(o, H, t, dt, schnell) {
+    const d = Math.floor(st.day), raus = !inSnow() && WX.rain[dI(d)] < 6 && !eveOn && puteFrei(d), wo = eveOn ? 'stall' : raus ? 'frei' : 'hof';
+    if (H.wo !== wo) { H.wo = wo; H.t.forEach((P, i) => { P.next = t + i * 350; if (P.st === 'ruh') P.st = 'steh'; if (eveOn && !P.neu && !schnell && P.m.visible) nGeh(o, P, ...nStallOrt(o)); }); }
+    H.t.forEach((P, i) => {
+      if (i >= o.tiere.length) return; const a = o.tiere[i];
+      if (P.neu) { P.neu = false; [P.x, P.z] = nHofPunkt(o); P.path = []; P.st = 'steh'; P.next = t + 600 + i * 500; P.m.userData.face = i % 2 ? 1 : -1; }
+      let pose = 'steh', f = 0;
+      if (eveOn && (schnell || !P.path.length)) { [P.x, P.z] = nStallOrt(o); P.x += (i - 1) * 0.24; pose = 'ruh'; f = 1; }
+      else if (schnell) { P.path = []; pose = i % 3 === 1 ? 'pick' : i % 3 === 2 ? 'ruh' : 'steh'; }
+      else if (P.path.length) { nLauf(P, dt, wo === 'hof' ? 0.26 : 0.42); pose = 'geh'; f = Math.floor(P.walk / 0.06) % 4; if (!P.path.length) { P.st = frnd() < 0.2 && !a.f ? 'rad' : 'pick'; P.t0 = t; P.next = t + 2400 + frnd() * 2600; } }
+      else if (P.st === 'froh') { pose = a.f ? (Math.floor((t - P.t0) / 260) % 2 ? 'steh' : 'ruh') : 'rad'; if (t > P.heartT) { P.heartT = t + 700; popAt(P.x, 0.5, P.z, heartSm); } if (t - P.t0 > 2600) P.st = 'steh'; }
+      else {
+        pose = P.st === 'ruh' || P.st === 'rad' ? P.st : P.st === 'pick' && Math.floor((t - P.t0) / 420) % 3 !== 2 ? 'pick' : 'steh'; f = pose === 'ruh' && (t + i * 900) % 5200 > 1500 ? 1 : 0;
+        if (t > P.next) {
+          const r = frnd(); P.next = t + 2500 + frnd() * 4500; P.t0 = t;
+          if (wo !== 'frei') { if (Math.abs(P.x - o.x) > o.b / 2 || Math.abs(P.z - o.z) > o.t / 2) nGeh(o, P, ...nHofPunkt(o)); else if (r < 0.6) P.path = [nHofPunkt(o)]; else P.st = r < 0.75 ? 'ruh' : r < 0.85 && !a.f ? 'rad' : 'pick'; }
+          else if (r < 0.75) { const s = freeSpot(null, 0, [o.x, o.z, 5]); if (s) nGeh(o, P, s[0], s[1]); } else P.st = 'pick';
+        }
+      }
+      if (!schnell && i === 0 && !eveOn && frnd() < dt * 0.04) nutzLaut('truthahn');
+      P.m.visible = true; showFlat(P.m, P.x, groundY(P.x, P.z) + 0.004, P.z, nutzTex('truthahn', a.f, pose, f));
+    });
+  }
+};
 // ---------- Eichhörnchen: Gast an großen Bäumen mit Eicheln, Nüssen oder Zapfen (28m-wald.js) ----------
 // Nur Bild, keine Wirkung im Modell. Es hält keinen Winterschlaf und versteckt im Herbst Vorräte im Boden.
 const EHOERN = { m: mkFlat(0.3, 0.225), x: 0, z: 0, st: 'sit', path: [], walk: 0, t0: 0, next: 0, da: -1, baum: null };
@@ -18363,6 +18920,26 @@ const besuchTick = (t) => {
   if (e > B.ms || st.roots) { besuchWeg(); return; } const z = z1 + (z0 - z1) * k, g = Math.min(1, k * 8 + 0.02), y = -KANT - 0.06 + 0.012 * Math.sin(t / 870); B.G.visible = true; B.G.position.set(x, y, z); B.G.rotation.y = Math.PI / 2; B.G.scale.setScalar(g);
   const faehrt = k < 1, tx = passantTex(B.p, faehrt ? 'rake' : 'idle', Math.floor(t / (faehrt ? 420 : 520)) % (faehrt ? 4 : 2), 'q'), h = CHRH * (B.p.nb.klein ? 0.78 : 0.98) * g; B.m.userData.w = h * CW / CH; B.m.userData.h = h; B.m.userData.face = 1; showFlat(B.m, x, y + 0.13, z + 0.25, tx); B.m.visible = g > 0.5;
   if (!faehrt && !B.gruss) { B.gruss = true; const u = nbWunsch(); ruf(B.m, wahl(u && u.q === B.p.nb ? B.p.nb.say.wunsch : B.p.nb.say.gruss)); }
+};
+// ---------- Gast im klaren Kanal (REG.schlamm.gast): zeigt sich nur, solange das Wasser klar ist, und wird nie gefangen ----------
+// Er schwebt unter den Seerosen zwischen den hinteren Streifen und schwimmt ab und zu ein Stück. Je klarer der Kanal, desto öfter ist er da.
+const AXO = { klar: 0.34, u: 0, u1: 0, t0: 0, tag: -1, an: false, g: null };
+const axoGast = () => (schlammAn() && REG.schlamm.gast) || null;
+const axoTag = (d) => { const v = kanalZu(d); if (!axoGast() || v >= AXO.klar) return false; let q = (tagNr(st.year, d) * 48271 + 11) % 2147483647; q = (q * 16807) % 2147483647; return q / 2147483647 < 0.9 - v; };
+const axoBau = () => {
+  const G = new THREE.Group(), T = bauTeile(G), c = TOPF.bronze, k = TOPF.zinnober; // die wilden sind braun, rosa sind nur die in Aquarien
+  T.geo(new THREE.SphereGeometry(0.1, 10, 7), c, 0.26, 0, 0, 0, 0, 0); T.rund(0.075, 0.05, 0.34, 9, c, 0.07, 0, 0, 0, 0, -Math.PI / 2); T.geo(new THREE.ConeGeometry(0.05, 0.36, 8), c, -0.26, 0, 0, 0, 0, Math.PI / 2); T.kasten(0.3, 0.012, 0.03, k, -0.2, 0.04, 0);
+  [-1, 1].forEach((s) => { [0.17, 0.2, 0.23].forEach((x, i) => T.stab([x, 0.02, s * 0.07], [x - 0.1 + i * 0.03, 0.03, s * (0.2 - i * 0.015)], 0.014, k, 5)); [0.14, -0.05].forEach((x) => T.stab([x, -0.01, s * 0.05], [x + 0.04, -0.01, s * 0.15], 0.014, c, 5)); T.geo(new THREE.SphereGeometry(0.016, 6, 5), TOPF.tinte, 0.31, 0.06, s * 0.055); });
+  T.fertig(); G.scale.setScalar(1.25); G.visible = false; world.add(G); return G;
+};
+// Bahn: im Kanal vor dem letzten Streifen, u von 0 bis 1 nach Süden
+const axoOrt = (u) => { const S = kanalPlan().streifen, q = S[S.length - 1]; return { x: q.x0 - KAN.kanal / 2, z: q.z0 + (q.z1 - q.z0) * (0.12 + 0.3 * u) }; };
+const axoTick = (t) => {
+  if (!axoGast()) return; const d = today(), n = tagNr(st.year, d); if (AXO.tag !== n + kanalZu(d)) { AXO.tag = n + kanalZu(d); AXO.an = axoTag(d); }
+  const an = AXO.an && st.lvl === 'garden'; if (!an) { if (AXO.g) AXO.g.visible = false; return; } if (!AXO.g) AXO.g = axoBau(); const G = AXO.g; G.visible = true;
+  if (t - AXO.t0 > 9000 && !REDUCE) { AXO.t0 = t; AXO.u = AXO.u1; AXO.u1 = Math.random(); }
+  const k = Math.min(1, (t - AXO.t0) / 5000), s = k * k * (3 - 2 * k), u = AXO.u + (AXO.u1 - AXO.u) * s, o = axoOrt(u), geh = k < 1 && !REDUCE ? 1 : 0;
+  G.position.set(o.x + 0.06 * Math.sin(t / 900), -KANT + 0.03, o.z); G.rotation.y = (AXO.u1 > AXO.u ? -1 : 1) * Math.PI / 2 + (REDUCE ? 0 : 0.14 * Math.sin(t / (geh ? 260 : 1300)));
 };
 // ---------- Zustände sichtbar machen: was das Modell rechnet, soll man auch im Bild sehen ----------
 // Vlies über Beeten (5 Tage ab dem Auflegen), Vlies über der Baumkrone in der Blüte, Raupen- und Leimring am Stamm,
@@ -23787,6 +24364,7 @@ const landSchritt = () => {
   if (landStand() < LANDZAHL) { landTick(); toast(E.schritte[landStand() - 1][2] + ': geschafft. Als Nächstes: ' + E.schritte[landStand()][2] + '.', () => landDialog(), 'Weiter'); return; }
   packGarden(); const [dx, dz] = landDazu(); undoStack.length = 0; if (KAN && E.wald) { const q = kanalPlan().streifen.slice(-1)[0]; [0.35, 0.75].forEach((v) => (GARD.wald = GARD.wald || []).push({ k: E.wald, x: +(q.x0 + 0.2).toFixed(2), z: +(q.z0 + (q.z1 - q.z0) * v).toFixed(2), y: st.year, d: today() })); } applyGarden(false); landTick();
   FIG.x += dx; FIG.z += dz; FIG.path = []; FIG.queue = null; buildGrid();
+  if (E.bild === 'insel') goal('insel');
   toast(E.n + ': fertig! Dein Grundstück misst jetzt ' + m1(GARD.lawn.w) + ' × ' + m1(GARD.lawn.d) + ' m.');
 };
 // Arbeitsplatz am Rand zum neuen Land
@@ -24536,6 +25114,17 @@ NMENU.taube = {
   knoepfe: (o, d) => [['nflug', 'Fliegen lassen', !taubeNein(d)]],
   tun: (a) => { if (a === 'nflug') taubenFlug(); },
   aufgaben: (o, d) => (d % 3 === 0 && !taubeNein(d) && WX.tmax[dI(d)] > 8 ? [{ key: 'nflug|' + st.year + '|' + d, b: -1, act: 'nflug', icon: 'ok', btn: 'Los', w: 1.5, sig: 'nflug', line: 'Gutes Flugwetter: Tauben fliegen lassen' }] : [])
+};
+// ---------- Truthühner: Menü ----------
+Object.assign(NUTZ.truthahn, {
+  kurz: 'Eier in der warmen Zeit, Federn im Herbst, und sie picken Heuschrecken', herdeN: 'Truthühner ansehen',
+  regeln: [['Eier', mj('Von März bis Anfang September liegen Eier im Nest, bis du sie holst, höchstens sechs Tage. Danach ist Pause.')], ['Federn', mj('Von August bis Oktober lassen sie Federn fallen. Du sammelst sie bei der Stallrunde auf.')], ['Freilauf', 'Draußen picken sie Heuschrecken und Schnecken. Anders als Hühner scharren sie kaum.']]
+});
+NMENU.truthahn = {
+  lage: (o, d) => { const n = nutzLiegt('putenei'), f = nutzLiegt('feder'); return o.tiere.length + ' Truthühner. ' + (n ? 'Im Nest ' + (n === 1 ? 'liegt ein Ei.' : 'liegen ' + n + ' Eier.') : puteLegt(d) ? 'Das Nest ist leer.' : 'Um diese Zeit legen sie nicht.') + (f ? ' Am Zaun ' + (f === 1 ? 'liegt eine Feder.' : 'liegen ' + f + ' Federn.') : '') + (nutzLucke(d) > RUNDE.satt ? ' Futter und Wasser sind knapp.' : '') + (puteFrei(d) ? ' Sie laufen frei umher.' : ''); },
+  knoepfe: (o, d) => [['nfrei', puteFrei(d) ? 'Im Auslauf lassen' : 'Frei laufen lassen', true]],
+  tun(a, o) { if (a !== 'nfrei') return; const an = !puteFrei(today()); CMD.nutzSchalter('nfrei', 'truthahn', an); toast(an ? 'Die Truthühner laufen frei und picken Heuschrecken.' : 'Die Truthühner bleiben im Auslauf.'); if (isCozy()) figDo(nTor(o), 'kneel', sayV(an ? 'nt_frei' : 'nt_rein'), heart, 'nfrei'); },
+  tag() { if (nutzVorrat('feder') >= 20) goal('nt_feder'); }
 };
 // ---------- Frühbeet, Folientunnel, Gewächshaus: wählen, Platz zeigen, bauen, lüften (Rechnung: 28h-huelle.js) ----------
 CMD.huelle = (bedN, h) => { const b = BEDS[bedN]; if (!b) return false; if (h) b.spec.huelle = b.huelle = sanHuelle(h); else { delete b.spec.huelle; b.huelle = null; ACTS = ACTS.filter((e) => !(e.b === b.id && HACTS.includes(e.t) && (e.y || Y0) === st.year && e.d >= today())); } planVer++; buildGrid(); resim(); return true; };
@@ -25454,6 +26043,9 @@ OBJX.push({ k: 'schlamm', mesh: () => (schlammAn() && schlammG.children.length ?
 const kaltJetzt = () => { const q = dI(st.day); return WX.tmin[q] < 8 || WX.tmax[q] < 17; };
 const dampfOrt = () => { const o = (GARD.deko || []).find((q) => q.k === 'temazcal'); if (!o) return null; const a = (o.r || 0) * Math.PI / 2, p = [Math.sin(a), Math.cos(a)]; return { x: o.x, z: o.z, ax: o.x + p[0] * 1.15, az: o.z + p[1] * 1.15 }; };
 const dampfAn = () => SPASS.k === 'dampf' && !!SPASS.act;
+// ---- Gast im klaren Kanal antippen (Bild: 67zc-axolotl.js) ----
+CMD.axolotl = () => { if (!axoTag(today())) return false; if (!st.goals.axolotl) JOUR.push({ t: 'note', y: st.year, d: today(), txt: axoGast().n + ' im Kanal gesehen.' }); goal('axolotl'); save(); return true; };
+OBJX.push({ k: 'axolotl', mesh: () => (AXO.g && AXO.g.visible ? AXO.g : null), def: () => ({ t: axoGast().n, i: axoGast().t, a: [] }), run: () => objClose(), tipp: () => { CMD.axolotl(); FIG.look = { x: AXO.g.position.x, z: AXO.g.position.z }; if (isCozy()) say(sayV('axolotl'), 3000); toast(axoGast().t, null, null, 7000); } });
 // ---------- Das Boot zum Markt: beladen, losfahren, tauschen (Regeln: 28zc-markt.js) ----------
 SAYS.markt_los = ['Auf zum Markt!', 'Das Boot liegt tief, so soll es sein.', 'Bis heute Abend!'];
 SAYS.markt_da = ['Das war ein guter Tausch.', 'Alles weg, nur Leute zum Reden gab es genug.', 'Schau, was ich mitgebracht habe.'];
@@ -26272,6 +26864,8 @@ const ZIELWEG = {
   winter1: ['Leg im Herbst etwas ein, trockne es oder grab es unter den Schnee. Im Winter kommt es auf den Tisch.', 'vorrat'], winter60: ['Fang früh an: Rettich und Chinakohl aus der Herbstsaat geben am meisten. Mehr Fässer und Schnüre schaffen Platz.', 'vorrat'], winter4: ['Dafür müssen Fässer, Schnüre und Schneelager im Herbst voll sein. Was übrig bleibt, hält bis zum nächsten Winter.', 'vorrat'],
   mauer1: ['Pack eine Vesper aus deiner Ernte. Samstags kommen Leute zum Helfen, wenn es trocken ist.', 'mauern'], helfer8: ['Pack Verschiedenes in den Korb und lad oft ein. Wer einmal da war, kommt gern wieder.', 'mauern'], terr1: ['Es braucht jede Woche Helfer und genug Steine. Steine sammelst du am Hang.', 'mauern'], terr4: ['Öl und Wein von den geretteten Terrassen bringen mehr Helfer. Bleib dran, auch über mehrere Jahre.', 'mauern'],
   sam1: ['Sä eine alte Sorte und lass ihre schönsten Pflanzen stehen, bis der Samen reif ist.', 'samen'], samgeb: ['Hast du von einer Sorte mehr als ein Tütchen, kannst du sie im Ort verschenken.', 'samen'], sicher: ['Verschenk dieselbe Sorte an drei Gärten.', 'samen'], dorf: ['Jeder Garten sucht andere Kulturen. Wer etwas bekommt, gibt eine eigene Sorte zurück.', 'samen'],
+  schlamm1: ['Tippe auf das Boot und dann auf „Schlamm schöpfen“.', 'garten'], klar: ['Jede Fahrt macht den Kanal klarer. Fahr alle paar Tage hinaus.', 'garten'], axolotl: ['Er zeigt sich nur in klarem Wasser, im Kanal ganz rechts. Dann tippe ihn an.', 'garten'], insel: ['Unter „Mehr“ findest du den neuen Streifen. Er braucht viel Schlamm vom Ufer.'],
+  markt1: ['Tippe auf das Boot, belade es und fahr am Markttag los. Markt ist alle fünf Tage.', 'garten'], markt3: ['Beim Beladen wählst du, wogegen du tauschst: Salz, Baumwolle oder Kakao.', 'garten'], markt4: ['Blumen, Chili und Tomatillos füllen das Boot schnell. Ein klarer Kanal trägt mehr Körbe.', 'garten'], dampfbad: ['An einem kalten Tag auf das Dampfbad tippen.', 'garten'], kanalbad: ['An einem heißen Tag auf das Boot tippen und dann auf „Im Kanal baden“.', 'garten'],
   tisch: ['Räum Schutt, bis du vier Bretter hast. Dann steht der Tisch unter „Bauen“.', 'tisch'], topf1: ['Am Tisch am Zaun kannst du kochen, sobald die Zutaten für ein Rezept im Korb liegen.', 'tisch'], satt2: ['Je mehr Verschiedenes auf dem Tisch steht, desto mehr Leute kommen. Gekocht reicht deine Ernte doppelt so weit.', 'tisch'], satt4: ['Dafür braucht es mehr Beete, einen großen Tisch und viele Freunde am Zaun.', 'tisch'], koch8: ['Unter „Rezepte“ steht, was du schon kochen kannst und was noch fehlt.', 'rezepte'],
   schutt1: ['Tippe im Garten auf einen Haufen Schutt.', 'garten'], schuttweg: ['Jeder Haufen braucht mehrere Karren. Beim Zuschauen und in Mithilfe räumt die Figur mit.', 'garten'], hochbeet: ['Leg ein Beet an, räum Schutt für das Material und tippe im Beet auf „Hochbeet“.', 'beet'],
   bunt: ['Bau viele verschiedene Kulturen an und ernte jede mindestens einmal.', 'beet'], besser: ['Der Rückblick am Jahresende zeigt, was am meisten gebracht hat.', 'beet']

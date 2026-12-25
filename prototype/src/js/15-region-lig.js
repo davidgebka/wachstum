@@ -59,6 +59,7 @@ REGDEF.lig = (S) => ({
   // Früheres, milderes Saatfenster am Mittelmeer: Herbst-/Wintergemüse & langer Frühling
   // Gäste aus anderen Gärten (28g-gaeste.js): Saatfenster hier, 1 = Obstbaum passt, Text = warum nicht. Fenster geschätzt.
   gaeste: {
+    õ: [100, 175], ã: [100, 180], ï: [110, 170], ç: [95, 135], ë: [90, 200], ŕ: [60, 230], đ: [90, 160], ć: [95, 185], avocado: 1, capulin: 1,
     F: [230, 310], G: [60, 280], K: [50, 230], P: [65, 130], Q: [105, 165], V: [75, 195], X: [65, 215], c: [60, 290],
     h: 'Mag keine heißen Sommer und braucht Winterkälte', j: 'Braucht kalte Winter, damit sie blüht',
     d: [225, 290], y: [105, 170], i: [100, 180], n: [60, 165], g: [50, 300],
@@ -595,11 +596,12 @@ REGDEF.lig = (S) => ({
     craft_nest: ['Foro da 28 mm, perfetto per le cince.'],
     fish_feed: ['Basta un pizzico.']
   },
-  treeSay: { pfirsich: 'Il pesco', maulbeere: 'Il gelso', banane: 'Il banano', kaki: 'Il cachi', yuzu: 'Lo yuzu', ume: 'L\'ume', zwetschge: 'Il prugno', apfel: 'Il melo', kirsche: 'Il ciliegio', olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, beetDe: { 'Basilico & Pomodori': 'Basilikum & Tomaten', 'Carciofi & Zucchini': 'Artischocken & Zucchini', 'Erbe & Carciofi': 'Kräuter & Artischocken' }, bedSay: 'L\'aiuola «{x}»', // Baum und Beet in Sprechblasen
+  treeSay: { avocado: 'L\'avocado', capulin: 'Il capulin', pfirsich: 'Il pesco', maulbeere: 'Il gelso', banane: 'Il banano', kaki: 'Il cachi', yuzu: 'Lo yuzu', ume: 'L\'ume', zwetschge: 'Il prugno', apfel: 'Il melo', kirsche: 'Il ciliegio', olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, beetDe: { 'Basilico & Pomodori': 'Basilikum & Tomaten', 'Carciofi & Zucchini': 'Artischocken & Zucchini', 'Erbe & Carciofi': 'Kräuter & Artischocken' }, bedSay: 'L\'aiuola «{x}»', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'ha sete.', cold: 'ha freddo in fiore.', bloom: 'è in fiore!', heavy: 'è troppo carico.', sick: 'ha la ticchiolatura.', ripe: 'è pieno di frutti maturi!', dense: 'ha la chioma troppo fitta.' },
   moodLine: { dry: 'ha sete.', hungry: 'ha fame.', sick: 'sembra malata.', aphid: 'ha gli afidi.', cold: 'ha freddo.', hurt: 'rosicchiata dalle lumache.', pee: 'sa di cane.', ripe: 'è matura!' },
   listSep: ' e ',
   cropNames: {
+    õ: 'i tomatilli', ã: 'l’amaranto', ï: 'la chia', ç: 'il chayote', ë: 'l’epazote', ŕ: 'il romerito', đ: 'le dalie', ć: 'i tageti', avocado: 'gli avocado', capulin: 'le ciliegie capulin',
     ü: 'cavolo cinese', ò: 'cavolo collard', è: 'gombo', ì: 'patate dolci', ñ: 'girasoli', ù: 'coriandolo lungo', ź: 'zinnie', ĉ: 'cosmee', pfirsich: 'pesche', maulbeere: 'more di gelso',
     T: 'pomodori', b: 'basilico', a: 'carciofi', f: 'finocchi', e: 'melanzane', r: 'rosmarino',
     o: 'origano', p: 'fico d\'India', Y: 'zucchine', W: 'meloni', U: 'cetrioli', I: 'peperoni', H: 'piselli', B: 'fagioli',

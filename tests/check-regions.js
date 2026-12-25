@@ -178,7 +178,7 @@ for (const [k, R] of Object.entries(REGIONS)) {
     }
     { // Pflanzen-Transfer: jede fremde Kultur und jeder fremde Baum hat Fenster oder Grund; was passt, hat einen Namen in der Landessprache
       const gast = R.gaeste || {}, fremd = new Set(Object.keys(REGIONS).filter((q) => q !== k && !REGIONS[q].wip).flatMap((q) => [...REGIONS[q].crops, ...REGIONS[q].trees]).filter((x) => !R.crops.includes(x) && !R.trees.includes(x)));
-      const ohne = [...fremd].filter((x) => gast[x] == null), zuviel = Object.keys(gast).filter((x) => !fremd.has(x)), stumm = R.cropNames ? Object.keys(gast).filter((x) => typeof gast[x] !== 'string' && (!R.cropNames[x] || (x.length > 2 && !R.treeSay[x]))) : [];
+      const ohne = [...fremd].filter((x) => gast[x] == null), imBau = new Set(Object.keys(REGIONS).filter((q) => q !== k && REGIONS[q].wip).flatMap((q) => [...REGIONS[q].crops, ...REGIONS[q].trees])), zuviel = Object.keys(gast).filter((x) => !fremd.has(x) && !imBau.has(x)), stumm = R.cropNames ? Object.keys(gast).filter((x) => typeof gast[x] !== 'string' && (!R.cropNames[x] || (x.length > 2 && !R.treeSay[x]))) : [];
       if (ohne.length || zuviel.length || stumm.length) bad(`${k}: gaeste incomplete (missing: ${ohne}, unknown: ${zuviel}, no local name: ${stumm})`);
     }
     if (!R.chr || !R.chr.def) bad(`${k}: missing chr.def standard regional outfit`);

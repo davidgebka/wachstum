@@ -42,6 +42,7 @@ REGDEF.is = (S) => ({
   win: { ...Object.fromEntries('T U I é S b ó á P C D N F K E A V Z L B Y W e X J M'.split(' ').map((k) => [k, [1, 330]])), ...Object.fromEntries('R ú ö c t m h j q'.split(' ').map((k) => [k, [1, 330]])) },
   // Gäste aus anderen Gärten (28g-gaeste.js)
   gaeste: {
+    õ: [1, 300], ã: 'Wird höher als das Glashaus', ï: 'Blüht nur bei kurzen Tagen und wird zu hoch', ç: 'Wird für das Glashaus zu groß', ë: [1, 300], ŕ: [1, 300], đ: 'Wird für das Glashaus zu groß', ć: [1, 300], avocado: 1, capulin: 'Wird für das Glashaus zu groß',
     f: [1, 300], H: [1, 300], Q: [1, 200], G: [1, 300], d: [1, 300], y: [1, 200], i: [1, 300], n: [1, 300], g: [1, 320], r: [1, 300], s: [1, 300], o: [1, 300], a: 'Wird für das Glashaus zu groß', p: 'Wird für das Glashaus zu groß', u: 'Wird höher als das Glashaus', l: 'Wird für das Glashaus zu hoch',
     ü: [1, 300], ò: [1, 300], è: [1, 200], ì: [1, 200], ñ: 'Wird höher als das Glashaus', ù: [1, 300], ź: [1, 300], ĉ: [1, 300], pfirsich: 'Wird für das Glashaus zu groß', maulbeere: 'Wird für das Glashaus zu groß',
     olive: 1, yuzu: 1, birne: 'Wird für das Glashaus zu groß', kirsche: 'Braucht einen kalten Winter', zwetschge: 'Braucht einen kalten Winter', kaki: 'Wird für das Glashaus zu groß', ume: 'Braucht einen kalten Winter'
@@ -480,13 +481,14 @@ REGDEF.is = (S) => ({
     poop_clean: ['Oj, tökum þetta upp. Ekki í moltuna.'], hedge_plant: ['Skjól fyrir vindinum.'], hedge_cut: ['Bein og fín.'], craft_scare: ['Tvö prik og gömul lopapeysa.'],
     craft_nest: ['Passleg stærð fyrir lítinn fugl.'], fish_feed: ['Bara smávegis, takk.']
   },
-  treeSay: { pfirsich: 'Ferskjutréð ', maulbeere: 'Mórberjatréð ', banane: 'Bananatréð ', feige: 'Fíkjutréð ', zitrone: 'Sítrónutréð ', apfel: 'Eplatréð ', birne: 'Perutréð ', kirsche: 'Kirsuberjatréð ', zwetschge: 'Plómutréð ', olive: 'Ólífutréð ', kaki: 'Kakítréð ', yuzu: 'Yuzutréð ', ume: 'Úmetréð ' },
+  treeSay: { avocado: 'Avókadótréð ', capulin: 'Kapúlíntréð ', pfirsich: 'Ferskjutréð ', maulbeere: 'Mórberjatréð ', banane: 'Bananatréð ', feige: 'Fíkjutréð ', zitrone: 'Sítrónutréð ', apfel: 'Eplatréð ', birne: 'Perutréð ', kirsche: 'Kirsuberjatréð ', zwetschge: 'Plómutréð ', olive: 'Ólífutréð ', kaki: 'Kakítréð ', yuzu: 'Yuzutréð ', ume: 'Úmetréð ' },
   treeMoodLine: { dry: 'er þyrst.', cold: 'finnur fyrir kuldanum.', bloom: 'er í blóma!', heavy: 'ber of marga ávexti.', sick: 'er lasið.', ripe: 'er með þroskaða ávexti!', dense: 'er orðið of þétt.' },
   beetDe: { 'Tómatar & basilíka': 'Tomaten & Basilikum', 'Salat & kryddjurtir': 'Salat & Kräuter', 'Rófur & kartöflur': 'Rüben & Kartoffeln', 'Jarðarber & eldpipar': 'Erdbeeren & Chili' },
   bedSay: 'Beðið „{x}“ ',
   moodLine: { dry: 'er þyrst.', hungry: 'vantar næringu.', sick: 'er lasið.', aphid: 'er með blaðlús.', cold: 'skelfur af kulda.', hurt: 'hefur verið nartað í.', pee: 'lyktar af hundi.', ripe: 'er tilbúið til uppskeru!' },
   listSep: ' og ',
   cropNames: {
+    õ: 'tómatilló', ã: 'amarant', ï: 'chia', ç: 'chayote', ë: 'epazote', ŕ: 'romerito', đ: 'dalíur', ć: 'flauelsblóm', avocado: 'avókadó', capulin: 'kapúlínkirsuber',
     ü: 'kínakál', ò: 'blaðkál', è: 'okra', ì: 'sætar kartöflur', ñ: 'sólblóm', ù: 'langur kóríander', ź: 'drottningarfíflar', ĉ: 'brúðarstjörnur', pfirsich: 'ferskjur', maulbeere: 'mórber',
     T: 'tómatar', U: 'gúrkur', I: 'paprika', é: 'eldpipar', R: 'jarðarber', S: 'salat', b: 'basilíka', ó: 'rófur', á: 'grænkál', P: 'kartöflur', C: 'gulrætur', ú: 'wasabi', ö: 'rósir', D: 'radísur', N: 'spínat', F: 'lambasalat',
     K: 'hnúðkál', E: 'endívur', A: 'blaðbeðja', V: 'rauðrófur', Z: 'laukur', L: 'blaðlaukur', B: 'baunir', Y: 'kúrbítur', W: 'melónur', e: 'eggaldin', X: 'dill', J: 'steinselja', c: 'graslaukur', t: 'timjan', m: 'mynta', M: 'morgunfrú',

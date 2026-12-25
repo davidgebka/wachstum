@@ -21,6 +21,7 @@ const TOOLC = Object.assign({}, WERKZEUG.stahl, WERKZEUG[regF('werkzeug')]);
 // Gießkanne: linke obere Ecke bei x, y; dieselbe Zeichnung beim Tragen und beim Gießen
 const drawKanne = (g, x, y) => {
   const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
+  if (TOOLC.schale) { g.fillStyle = TOOLC.kanne; g.beginPath(); g.moveTo(x + 2, y + 4); g.quadraticCurveTo(x + 4, y + 22, x + 19, y + 22); g.quadraticCurveTo(x + 34, y + 20, x + 40, y); g.closePath(); g.fill(); rr(x + 2, y, 38, 5, 2.5, TOOLC.kanneRand); return; } // Schale zum Schöpfen
   g.lineCap = 'round'; g.strokeStyle = TOOLC.kanneHenkel; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
   g.strokeStyle = TOOLC.kanne; g.lineWidth = 5; g.beginPath(); g.moveTo(x + 26, y + 12); g.lineTo(x + 42, y - 2); g.stroke();
   rr(x, y, 30, 24, 6, TOOLC.kanne); rr(x, y, 30, 6, 3, TOOLC.kanneRand);

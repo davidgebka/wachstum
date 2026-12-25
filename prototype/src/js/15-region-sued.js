@@ -34,6 +34,7 @@ REGIONS.sued = {
   // Pflanz- bzw. Saatfenster (Tag im Jahr), Mittelwerte aus Aussaatkalendern
   // Gäste aus anderen Gärten (28g-gaeste.js): Saatfenster hier, 1 = Obstbaum passt, Text = warum nicht. Fenster geschätzt.
   gaeste: {
+    õ: [140, 160], ã: [125, 165], ï: 'Blüht erst im Herbst, dann kommt der Frost', ç: 'Trägt erst im Spätherbst, dann ist es zu kalt', ë: [125, 180], ŕ: [95, 180], đ: [125, 160], ć: [125, 170], avocado: 'Erfriert im Winter', capulin: 'Erfriert bei strengem Frost',
     e: [142, 165], f: [165, 200], o: [1, 1], a: 'Friert in kalten Wintern ab', r: 'Friert in kalten Wintern ab', p: 'Verträgt Winternässe und Dauerfrost nicht',
     d: [205, 232], y: [132, 165], i: [132, 175], n: [85, 150], g: [80, 255],
     é: [140, 165], ó: [130, 180], á: [130, 200], ú: 'Die Sommer sind zu heiß und trocken', ö: [1, 1], banane: 'Erfriert im Winter',

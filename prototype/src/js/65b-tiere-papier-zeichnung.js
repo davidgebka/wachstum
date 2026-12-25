@@ -109,6 +109,13 @@ const drawBirdP = (g, C, G, pose, f) => {
     g.restore(); return;
   }
   const peck = pose === 'peck', tilt = peck ? 0.55 : -0.22;
+  if (C.reiher) { // hohe Beine, langer Hals; beim Fischen kippt der Hals nach vorn
+    [[17, 24, 16, 38], [21, 24, 22, 38]].forEach(([x0, y0, x1, y1], i) => band(g, i ? leg : dk(leg), [[x0, y0], [x1, y1]], 1.4, 1.2)); poly(g, leg, [[14, 37.4], [19, 37.4], [19, 39], [14, 39]]); poly(g, leg, [[20, 37.4], [25, 37.4], [25, 39], [20, 39]]);
+    poly(g, dk(C.tail), [[11, 20], [3, 25], [6, 28], [14, 24]]); g.save(); g.translate(18, 20); g.rotate(-0.3); ell(g, 0, 0, 10, 5.6, C.body); ell(g, 2, 2.4, 6.6, 3, C.belly); blob(g, C.wing || C.back, [[-10, 1], [-5, -4], [2, -4], [4, -1], [-1, 2.6], [-8, 3]]); g.restore();
+    const hx = peck ? 37 : 30, hy = peck ? 27 + f * 2 : 6 - f; band(g, C.neck || C.head, peck ? [[25, 17], [31, 14], [35, 19], [hx - 1, hy - 1]] : [[25, 17], [29, 14], [25.5, 10], [hx - 2, hy + 0.5]], 4, 2.8);
+    ell(g, hx, hy, 3.8, 3, C.head); if (C.cap) band(g, C.cap, peck ? [[hx - 1, hy - 3.6], [hx + 2, hy - 1.6]] : [[hx - 6, hy - 1], [hx + 2, hy - 2.2]], 2, 1.2);
+    poly(g, C.beak, peck ? [[hx - 0.4, hy + 2.4], [hx + 4.4, hy + 10], [hx + 2.8, hy + 0.6]] : [[hx + 2.6, hy - 1.4], [hx + 12.5, hy + 1], [hx + 2.6, hy + 1.7]]); ell(g, hx + 1.4, hy - 0.6, 0.9, 0.9, G.vogelAuge); g.restore(); return;
+  }
   [[21, 29, 20, 38.2], [26, 29, 27, 38.2]].forEach(([x0, y0, x1, y1], i) => { band(g, i ? leg : dk(leg), [[x0, y0], [x1, y1]], 1.8, 1.5); });
   poly(g, leg, [[17.5, 37.4], [23.2, 37.4], [23.2, 39], [17.5, 39]]); poly(g, leg, [[24.5, 37.4], [30.2, 37.4], [30.2, 39], [24.5, 39]]);
   poly(g, dk(C.tail), tailP(peck ? [[15, 21], [3, 9], [7, 7], [18, 17]] : long ? [[15, 25], [3, 30], [7, 33], [18, 27]] : [[15, 25], [3, 33], [7, 36], [18, 27]]));

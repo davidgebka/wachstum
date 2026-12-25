@@ -89,7 +89,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 ### Pflanzen
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
-| `schlamm` | freiwillig | Schlamm aus dem Kanal statt Kompost (`28zb-schlamm.js`): Liter je Bootsfahrt, Liter je m² Beet, Platz am Ufer. Braucht `gelaende.kanal` |
+| `schlamm` | freiwillig | Schlamm aus dem Kanal statt Kompost (`28zb-schlamm.js`): Liter je Bootsfahrt, Liter je m² Beet, Platz am Ufer; `gast` = Tier, das sich im klaren Wasser zeigt (`67zc-axolotl.js`). Braucht `gelaende.kanal` |
 
 ### Sprache und Ziele
 | Feld | Pflicht | Bedeutung |

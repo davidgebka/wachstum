@@ -675,6 +675,13 @@ const NATIV_PUP = (() => {
     const zug = (w, st, pts) => { g.strokeStyle = st; g.lineWidth = w; g.beginPath(); g.moveTo(...pts[0]); pts.slice(1).forEach((p) => g.quadraticCurveTo(...p)); g.stroke(); };
     const tasche = (x, y, w, h) => { g.fillStyle = L; g.strokeStyle = D; g.lineWidth = 1; rrect(g, x, y, w, h, 1.8); g.fill(); g.stroke(); };
     g.save(); g.lineJoin = 'round'; g.lineCap = 'butt';
+    if (U.zu) { // geschlossenes Hemd oder über der Schulter geknoteter Umhang, unten zwei bunte Borten
+      const schr = U.zu === 'schraeg', T = STYLE.topf, wL = isSide ? 17 : tw + sch, wu = isSide ? 19 : unten + 2, tief2 = schr && !isBack ? 12 : 0;
+      const kante = (q) => [[cx - wu, hem - q], [cx, hem + 4 - q, cx + wu, hem - q - tief2]]; const pfad = () => { g.beginPath(); g.moveTo(cx - (isSide ? 9 : 13), ty); if (schr && !isBack) g.quadraticCurveTo(cx, ty + 9, cx + (isSide ? 7 : 13), ty); else g.quadraticCurveTo(cx, ty + 5, cx + (isSide ? 7 : 13), ty); g.quadraticCurveTo(cx + wL, ty + 1, cx + wL, ty + 18); g.lineTo(cx + wu, hem - tief2); g.quadraticCurveTo(cx, hem + 4, cx - wu, hem); g.lineTo(cx - wL, ty + 18); g.quadraticCurveTo(cx - wL, ty + 1, cx - (isSide ? 9 : 13), ty); g.closePath(); };
+      g.fillStyle = col; pfad(); g.fill(); pfad(); g.clip(); const b1 = palSnap(col === palSnap(T.zinnober) ? T.ocker : T.zinnober), b2 = palSnap(col === palSnap(T.meer) ? T.papier : T.meer); zug(5, b1, kante(3)); zug(2.4, b2, kante(8.5));
+      if (schr) { zug(1.2, D, [[cx + 9, ty + 4], [cx - 2, ty + 20, cx - 12, hem - 9]]); g.fillStyle = b1; g.beginPath(); g.ellipse(cx + (isSide ? 4 : 11), ty + 4, 5, 3.6, -0.4, 0, Math.PI * 2); g.fill(); } else if (!isBack) { zug(3, b1, [[cx - 13, ty + 0.5], [cx, ty + 7, cx + 13, ty + 0.5]]); g.fillStyle = b2; rrect(g, cx - 4, ty + 8, 8, 9, 1); g.fill(); }
+      g.restore(); return;
+    }
     if (isSide) {
       const vorn = [[cx + 7, ty + 1], [cx + 13, ty + 20, cx + 10 + (lang ? 3 : 0), hem]];
       g.fillStyle = col; g.beginPath(); g.moveTo(cx - 10, ty); g.lineTo(cx + 7, ty + 1); g.quadraticCurveTo(...vorn[1]); g.quadraticCurveTo(cx, hem + 3, cx - 16 - (lang ? 4 : U.weit ? 2 : 0), hem);

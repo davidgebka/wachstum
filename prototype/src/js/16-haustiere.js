@@ -23,7 +23,7 @@ const petDef = (sp) => Object.assign({}, PETSP[sp].def, REG.pets && REG.pets.def
 const petNames = (sp) => (REG.pets && REG.pets.names && REG.pets.names[sp]) || PETSP[sp].names;
 // Farbmuster der eigenen Katze (Farbe für den Auswahlknopf); die Zeichnung steht in 67-haustiere.js
 const CATFUR = HAUSC.katzeFell;
-const FELLN = { weiss: 'weiß', schwarzweiss: 'schwarz-weiß' }; // Namen der Fellarten, sonst wie der Schlüssel
+const FELLN = { weiss: 'weiß', schwarzweiss: 'schwarz-weiß', nackt: 'haarlos' }; // Namen der Fellarten, sonst wie der Schlüssel
 const CAT0 = { n: 'Minka', fur: 'weiss' };
 const sanCat = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || petDef('katze').n, fur: CATFUR[o.fur] ? o.fur : petDef('katze').fur } : null);
 // id: Namensteil für Bedienelemente (dogName, catName …), pre: Buchstabe der data-Attribute im Charaktermenü (data-dk, data-ck)

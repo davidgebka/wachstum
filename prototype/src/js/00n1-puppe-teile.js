@@ -11,7 +11,7 @@ const PUP_KAT = (() => {
     keine: 'keine', rund: 'rund', eckig: 'eckig', sonnenbrille: 'Sonne',
     stroh: 'Strohhut', muetze: 'Mütze', sonne: 'Sonnenhut', kranz: 'Kranz', kappe: 'Kappe', kapuze: 'Kapuze', sugegasa: 'Sugegasa', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut',
     tee: 'Shirt', hemd: 'Hemd', pulli: 'Pullover', jacke: 'Hemdjacke', regen: 'Regenjacke', winter: 'Wintermantel',
-    weste: 'Weste', strick: 'Strickjacke', arbeit: 'Arbeitsjacke', mantel: 'Mantel', walk: 'Walkjacke', leinen: 'Leinenhemd', hanten: 'Hanten',
+    weste: 'Weste', strick: 'Strickjacke', arbeit: 'Arbeitsjacke', mantel: 'Mantel', walk: 'Walkjacke', leinen: 'Leinenhemd', hanten: 'Hanten', huipil: 'Huipil', tilma: 'Umhang (Tilma)',
     normal: 'schlicht', wach: 'wach', sanft: 'sanft', markant: 'markant', reif: 'freundlich', voll: 'voll',
     uni: 'uni', streifen: 'Streifen', karo: 'Karo', passe: 'Lopapeysa',
     hose: 'Hose', latz: 'Latzhose', shorts: 'Shorts', rock: 'Rock',
@@ -45,7 +45,8 @@ const PUP_KAT = (() => {
     over: mk({ keins: { n: 'keins' }, weste: { n: 'Weste', saum: 3, taschen: 2, knoepfe: true, leicht: true }, strick: { n: 'Strickjacke', long: true, saum: 5, band: 'dunkel', knoepfe: true, bund: true },
       arbeit: { n: 'Arbeitsjacke', long: true, saum: 7, taschen: 3, kragen: true }, mantel: { n: 'Mantel', long: true, saum: 27, taschen: 2, kragen: true },
       walk: { n: 'Walkjacke', long: true, saum: 6, band: 'hell', taschen: 2, unlock: 'over:walk' }, leinen: { n: 'Leinenhemd', long: true, saum: 9, kragen: true, leicht: true, unlock: 'over:leinen' },
-      hanten: { n: 'Hanten', long: true, saum: 12, band: 'breit', weit: true, unlock: 'over:hanten' } }),
+      hanten: { n: 'Hanten', long: true, saum: 12, band: 'breit', weit: true, unlock: 'over:hanten' },
+      huipil: { n: 'Huipil', zu: 'gerade', saum: 14, weit: true, leicht: true, unlock: 'over:huipil' }, tilma: { n: 'Umhang (Tilma)', zu: 'schraeg', saum: 16, weit: true, leicht: true, unlock: 'over:tilma' } }), // zu: vorn geschlossen, mit bunter Borte
     face: mk({ normal: { n: 'schlicht' }, wach: { n: 'wach' }, sanft: { n: 'sanft' }, markant: { n: 'markant' }, reif: { n: 'freundlich' }, voll: { n: 'voll' } }),
     pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' }, passe: { n: 'Lopapeysa', unlock: 'pattern:passe' } }),
     bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, schlag: { n: 'Schlaghose' }, rock: { n: 'Rock', bare: true }, bade: { n: 'Badehose', bare: true } }),
