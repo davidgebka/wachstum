@@ -235,4 +235,4 @@ const gartenDialog = () => {
     el.querySelector('#gdBau').onclick = () => { dlgClose = null; dlg.close(); ACT.gedit(); renderPanel(); };
   });
 };
-{ const wb = typeof $ === 'function' ? $('#weltBtn') : null; if (wb) { wb.onclick = () => gartenDialog(); $('#dateLine').onclick = (e) => { if (e.target.closest('.ortT')) gartenDialog(); }; } }
+{ const wb = typeof $ === 'function' ? $('#weltBtn') : null; if (wb) { wb.onclick = () => gartenDialog(); } }

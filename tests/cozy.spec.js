@@ -203,7 +203,7 @@ test('Vorspulen hält an, sobald etwas Neues zu tun ist', async ({ page }) => {
   await cozy(page, { day: 160 });
   const d0 = await page.evaluate(() => window.__st.day);
   await tempo(page, '[data-skip="1"]');
-  await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 90000 });
+  await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 90000 }); await page.waitForFunction(() => ['#bubble', '#toast.on', '#away'].some((q) => ((document.querySelector(q) || {}).innerText || '').length > 5), null, { timeout: 8000 });
   const r = await page.evaluate(() => ({ day: window.__st.day, bubble: ['#bubble', '#toast.on', '#away'].map((q) => (document.querySelector(q) || {}).innerText || '').join('') })); // Blase, Meldung oder Karte sagt, warum
   expect(r.day).toBeGreaterThan(d0 + 0.5);
   expect(r.bubble.length).toBeGreaterThan(5);

@@ -9,7 +9,7 @@ const klInit = () => {
   const comp = AC.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.connect(AC.destination);
   MUSB = AC.createGain(); MUSB.gain.value = 0; MUSB.connect(comp);
   MUSF = AC.createBiquadFilter(); MUSF.type = 'lowpass'; MUSF.frequency.value = 2600; MUSF.connect(MUSB);
-  MUSIN = AC.createGain(); MUSIN.connect(MUSF); const rv = AC.createConvolver(); rv.buffer = impulse(3.2); const rg = AC.createGain(); rg.gain.value = 0.42; MUSRV = rg; MUSIN.connect(rv); rv.connect(rg); rg.connect(MUSF);
+  MUSIN = AC.createGain(); MUSIN.gain.value = (MUSV[regMusic().voice] || MUSV.classic).laut; MUSIN.connect(MUSF); const rv = AC.createConvolver(); rv.buffer = impulse(3.2); const rg = AC.createGain(); rg.gain.value = 0.42; MUSRV = rg; MUSIN.connect(rv); rv.connect(rg); rg.connect(MUSF);
   NOISE = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const nd = NOISE.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
   klLoops();
 };
@@ -22,10 +22,10 @@ addEventListener('pointerdown', () => { if (st.sound || st.music) { klInit(); kl
 document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else if (st.sound || st.music) { AC.resume(); MUS.next = 0; } });
 
 // ---- Musik: regionale Tonarten, Akkordfolgen & Instrumentenklänge (REG.music), sonst Süddeutschland-Standard ----
-const MUS = { next: 0, step: 0, ci: 0, prog: 0, mel: 7, bar: 0 };
+const MUS = { next: 0, step: 0, ci: 0, prog: 0, mel: 7, bar: 0, weise: null, wdh: 0, letzte: -1 };
 const MAJ = [0, 2, 4, 5, 7, 9, 11], PENTA = [0, 2, 4, 7, 9];
 const PROGS = [[0, 4, 5, 3], [0, 5, 3, 4], [5, 3, 0, 4], [0, 3, 0, 4], [3, 0, 4, 5]];
-const MUS_DEF = { scale: MAJ, penta: PENTA, progs: PROGS, rootOff: 0, bpmScale: 1, densScale: 1, voice: 'classic' };
+const MUS_DEF = { scale: MAJ, penta: PENTA, progs: PROGS, rootOff: 0, bpmScale: 1, densScale: 1, voice: 'classic', takt: 8, weisen: [], zweit: 0 };
 const regMusic = () => {
   const m = (typeof REG !== 'undefined' && REG && REG.music) || null;
   if (!m) return MUS_DEF;
@@ -36,7 +36,8 @@ const regMusic = () => {
     rootOff: Number.isFinite(m.rootOff) ? m.rootOff : 0,
     bpmScale: Number.isFinite(m.bpmScale) && m.bpmScale > 0 ? m.bpmScale : 1,
     densScale: Number.isFinite(m.densScale) && m.densScale > 0 ? m.densScale : 1,
-    voice: MUSV[m.voice] ? m.voice : 'classic'
+    voice: MUSV[m.voice] ? m.voice : 'classic',
+    takt: m.takt === 6 ? 6 : 8, weisen: Array.isArray(m.weisen) ? m.weisen : [], zweit: m.zweit || 0
   };
 };
 // Stimmung nach Jahreszeit und Region: Grundton, Tempo, Dichte
@@ -84,10 +85,29 @@ const pluckKoto = (m, t, v, dec) => { // Koto-Anklang: heller Zupf mit minimalem
 const bellClassic = (m, t, v) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = mtof(m); env(g, t, 0.01, v, 2.8); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 3); };
 const bellMed = (m, t, v) => { const f = mtof(m); [1, 2].forEach((r, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f * r; env(g, t, 0.008, v * (i ? 0.3 : 1), i ? 1.5 : 2.6); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 2.8); }); };
 const bellFurin = (m, t, v) => { const f = mtof(m); [1, 2.76].forEach((r, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f * r; env(g, t, 0.004, v * (i ? 0.24 : 0.9), i ? 1.1 : 2.7); o.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + 2.9); }); };
+// Stimme für die Weisen: lied(ton, zeit, dauer, laut). Hackbrett: zwei Saiten je Ton, lange Töne werden leise nachgeschlagen
+const saite = (f, t, typ, v, dur, lp, det, an) => { t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), g = AC.createGain(), b = AC.createBiquadFilter(); o.type = typ; o.frequency.setValueAtTime(f, t); if (det) o.detune.value = det; b.type = 'lowpass'; b.frequency.value = lp; env(g, t, an || 0.004, v, dur); o.connect(b); b.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + dur + 0.2); return o; };
+const liedHack = (m, t, dauer, v) => { const f = mtof(m), schlag = (u, w) => { [-4, 4].forEach((c) => saite(f, u, 'triangle', w * 0.55, 1.5, 4200, c)); saite(f * 3, u, 'sine', w * 0.12, 0.35, 8000); }; schlag(t, v); if (dauer > 0.9) for (let q = 1; q < 4; q++) schlag(t + dauer * 0.5 + q * 0.11, v * 0.3); };
+// Mandoline: lange Töne als Tremolo
+const liedMand = (m, t, dauer, v) => { const f = mtof(m), n = dauer > 0.6 ? Math.floor(dauer * 0.85 / 0.105) : 1; for (let q = 0; q < n; q++) { const u = t + q * 0.105, w = v * (q ? 0.42 + 0.1 * Math.sin(q / n * Math.PI) : 1); saite(f, u, 'triangle', w * 0.8, n > 1 ? 0.4 : 0.9, 4600); saite(f * 2, u, 'sawtooth', w * 0.1, 0.2, 3600, 5); } };
+// Shamisen: harter Anschlag mit dem Plektrum, trockener Ton, gelegentlich ein Vorschlag von oben. Lange Töne übernimmt die Shakuhachi: Hauch, Anschleifen, spätes Vibrato
+const liedShami = (m, t, dauer, v) => {
+  const f = mtof(m);
+  if (dauer < 0.95) { if (dauer > 0.5) saite(f * 1.122, t - 0.07, 'sawtooth', v * 0.25, 0.09, 2600); saite(f, t, 'sawtooth', v * 0.62, 0.55, 2300); saite(f * 2, t, 'triangle', v * 0.3, 0.22, 5000); noise(t, 0.03, 'bandpass', 1500, 1.2, v * 0.5, 0.002, MUSIN); return; }
+  t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), g = AC.createGain(), l = AC.createOscillator(), lg = AC.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f * 0.955, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.16);
+  l.frequency.value = 5; lg.gain.setValueAtTime(0.0001, t); lg.gain.linearRampToValueAtTime(f * 0.012, t + dauer); l.connect(lg); lg.connect(o.frequency);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v * 0.8, t + 0.18); g.gain.linearRampToValueAtTime(v * 0.55, t + dauer * 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + dauer + 0.25);
+  o.connect(g); g.connect(MUSIN); o.start(t); l.start(t); o.stop(t + dauer + 0.3); l.stop(t + dauer + 0.3); noise(t, Math.min(1.6, dauer), 'bandpass', f * 2, 3, v * 0.16, 0.08, MUSIN);
+};
+// Begleitung: begl(achtel im Doppeltakt, zeit, länge eines Achtels, { ton(stufe), v }). Ländler: Bass, dann zweimal Gitarre; Sechsachtel: wiegende Zerlegung; Min'yō: Grundton und Quinte, dazu eine leise Trommel
+const beglLaendler = (i, t, acht, h) => { if (i % 6 === 0) pluckClassic(h.ton(i ? 4 : 0) - 24, t, 0.085 * h.v, 1.6); else if (i % 2 === 0) [2, 4].forEach((k) => pluckClassic(h.ton(k) - 12, t + k * 0.006, 0.024 * h.v, 0.5)); };
+const beglWiege = (i, t, acht, h) => { const k = [0, 4, 7, 9, 7, 4, -3, 4, 7, 9, 7, 4][i]; pluckClassic(h.ton(k) - (i % 6 ? 12 : 24), t, (i % 6 ? 0.03 : 0.085) * h.v, i % 6 ? 0.9 : 1.8); };
+const beglMinyo = (i, t, acht, h) => { if (i === 0 || i === 8) pluckKoto(h.ton(i ? 4 : 0) - 12, t, 0.06 * h.v, 1.8); if ([0, 6, 8].includes(i)) tone(t, 105, 62, 0.3, 0.05 * h.v, 'sine', 0.004, MUSIN); if (i === 12) noise(t, 0.03, 'bandpass', 1900, 2, 0.02 * h.v, 0.002, MUSIN); };
+// laut: gleicht die Stimmen an, damit jede Region gleich laut spielt (gemessen mit klangProbe, geprüft in klang.spec.js)
 const MUSV = kat('MUSV', {
-  classic: { pad: padTri, pluck: pluckClassic, bell: bellClassic, chord: 'triad' },
-  med: { pad: padWarm, pluck: pluckMed, bell: bellMed, chord: 'triad' },
-  koto: { pad: padWarm, pluck: pluckKoto, bell: bellFurin, chord: 'quartal' }
+  classic: { pad: padTri, pluck: pluckClassic, bell: bellClassic, lied: liedHack, begl: beglLaendler, chord: 'triad', laut: 0.97 },
+  med: { pad: padWarm, pluck: pluckMed, bell: bellMed, lied: liedMand, begl: beglWiege, chord: 'triad', laut: 1.07 },
+  koto: { pad: padWarm, pluck: pluckKoto, bell: bellFurin, lied: liedShami, begl: beglMinyo, chord: 'quartal', laut: 1.02 }
 });
 // Wetter- & Tageszeit-Einfluss auf die Musik (Regen, Schnee, Wind/Sturm, Hitze, Frost, Abend/Nacht)
 const musEnv = () => {
@@ -122,39 +142,51 @@ const musEnv = () => {
   const maxMel = eve > 0.45 ? 7 : snowAmt > 0.4 ? 10 : 11;
   return { rain, snow, cover, snowAmt, eve, storm, hot, frost, cutoff, reverb, bpmK, densK, volK, padK, bassK, bellP, maxMel };
 };
+// Weisen: kleine, selbst geschriebene Melodien je Region (REG.music.weisen), acht Takte lang, zwei Takte je Akkord.
+// ak: Stufen der Akkorde · m: eine Stelle je Achtel, Zahl = Stufe der Tonleiter (7 = eine Oktave höher), „.“ = Ton hält
+// Wiederkehrend, aber nicht pausenlos: Weise, Wiederholung, dann acht Takte Ruhe. Regen, Schnee und Nacht verlängern die Ruhe.
+const weiseLesen = (w) => w.lies || (w.lies = w.m.replace(/\|/g, ' ').trim().split(/\s+/));
+const weiseTon = (z, i) => { if (z[i] === '.' || z[i] === '-') return null; let n = 1; while (i + n < z.length && z[i + n] === '.') n++; return [+z[i], n]; };
+const musHoehe = (M, sc, k) => M.root + sc[((k % 7) + 7) % 7] + 12 * Math.floor(k / 7);
 const musStep = (t) => {
-  const rm = regMusic(), V = MUSV[rm.voice] || MUSV.classic, sc = rm.scale, pn = rm.penta, E = musEnv();
-  const M = musMood(), s = MUS.step, beat = 60 / Math.max(36, M.bpm * E.bpmK);
-  if (s % 16 === 0) { // neuer Akkord alle zwei Takte
-    if (s % 64 === 0) MUS.prog = Math.floor(Math.random() * rm.progs.length);
-    const pr = rm.progs[MUS.prog % rm.progs.length];
-    MUS.ci = pr[(s / 16) % pr.length]; MUS.bar = s / 16;
-    const deg = MUS.ci, iv = V.chord === 'quartal' ? [0, 4, 8] : [0, 2, 4];
-    const chNotes = iv.map((k) => M.root - 12 + sc[(deg + k) % 7] + 12 * Math.floor((deg + k) / 7));
-    chNotes.forEach((m, i) => V.pad(m, t, beat * 8, (i === 2 && V.chord === 'quartal' ? 0.012 : 0.022) * E.padK * E.volK));
-    if (Math.random() < (E.eve > 0.4 ? 0.3 : 0.5)) V.pad(chNotes[0] + 14, t + beat * 2, beat * 6, 0.01 * E.padK * E.volK);
-    V.pluck(chNotes[0] - 12, t, 0.09 * E.bassK * E.volK, 2.6);
-  } else if (s % 16 === 8 && Math.random() < (E.storm ? 0.8 : 0.6)) V.pluck(M.root - 24 + sc[MUS.ci % 7], t, 0.06 * E.bassK * E.volK, 2.2);
-  // Melodie: Zufallsweg über regionale Pentatonik, angepasst an Jahreszeit, Wetter & Tageszeit
-  const quiet = MUS.bar % 8 === 7, p = (quiet ? 0.05 : M.p) * E.densK * (s % 2 ? 0.7 : 1.2);
-  if (Math.random() < p) {
-    MUS.mel = Math.max(0, Math.min(E.maxMel, MUS.mel + [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)]));
-    let m = M.root + pn[MUS.mel % pn.length] + 12 * Math.floor(MUS.mel / pn.length);
-    if (E.eve > 0.55 && m > M.root + 12) m -= 12; // Nachts ruhigeres, tieferes Register
-    if (s % 4 === 0) {
-      const iv = V.chord === 'quartal' ? [0, 4] : [0, 2, 4];
-      const ch = iv.map((k) => sc[(MUS.ci + k) % 7]);
-      const pc = ((m - M.root) % 12 + 12) % 12;
-      if (!ch.includes(pc)) m += 2 * (Math.random() < 0.5 ? 1 : -1);
-    }
-    V.pluck(m, t + (Math.random() - 0.5) * 0.02, (0.05 + Math.random() * 0.035) * E.volK);
+  const rm = regMusic(), V = MUSV[rm.voice] || MUSV.classic, sc = rm.scale, pn = rm.penta, E = musEnv(), L = rm.takt, A = L * 2, ganz = L * 8;
+  const M = musMood(), s = MUS.step, acht = 30 / Math.max(36, M.bpm * E.bpmK), beat = acht * 2, q = s % ganz;
+  if (q === 0) { // alle acht Takte: Weise, ihre Wiederholung oder Ruhe
+    if (MUS.weise && MUS.wdh < 1) MUS.wdh++;
+    else if (MUS.weise || !rm.weisen.length || (s && Math.random() > 0.45 + 0.55 * E.densK)) MUS.weise = null;
+    else { const n = rm.weisen.length; let k = Math.floor(Math.random() * n); if (n > 1 && k === MUS.letzte) k = (k + 1) % n; MUS.letzte = k; MUS.weise = rm.weisen[k]; MUS.wdh = 0; }
+    MUS.prog = Math.floor(Math.random() * rm.progs.length);
   }
-  if (Math.random() < E.bellP) {
+  const W = MUS.weise, pr = W ? W.ak : rm.progs[MUS.prog % rm.progs.length];
+  if (s % A === 0) { // neuer Akkord alle zwei Takte
+    MUS.ci = pr[(q / A) % pr.length]; MUS.bar = s / A;
+    const deg = MUS.ci, iv = V.chord === 'quartal' ? [0, 4, 7] : [0, 2, 4];
+    const chNotes = iv.map((k) => musHoehe(M, sc, deg + k) - 12);
+    chNotes.forEach((m, i) => V.pad(m, t, acht * A, (i === 2 && V.chord === 'quartal' ? 0.012 : 0.02) * E.padK * E.volK));
+    if (!V.begl) V.pluck(chNotes[0] - 12, t, 0.09 * E.bassK * E.volK, 2.6);
+  } else if (!V.begl && s % A === L && Math.random() < (E.storm ? 0.8 : 0.6)) V.pluck(M.root - 24 + sc[MUS.ci % 7], t, 0.06 * E.bassK * E.volK, 2.2);
+  if (V.begl) V.begl(s % A, t, acht, { ton: (k) => musHoehe(M, sc, MUS.ci + k), v: E.volK * E.bassK * (W ? 1 : 0.7) }); // Begleitung im Rhythmus der Gegend
+  if (W) {
+    const n = weiseTon(weiseLesen(W), q);
+    if (n) {
+      const tief = E.eve > 0.55 ? 12 : 0, v = (q % L === 0 ? 0.085 : 0.068) * E.volK * (0.92 + Math.random() * 0.16), u = t + Math.random() * 0.012, lied = V.lied || ((m, z, d, w) => V.pluck(m, z, w));
+      lied(musHoehe(M, sc, n[0]) - tief, u, n[1] * acht, v);
+      if (rm.zweit && MUS.wdh && (n[1] > 1 || q % L === 0)) lied(musHoehe(M, sc, n[0] + rm.zweit) - tief, u + 0.01, n[1] * acht, v * 0.5); // zweite Stimme beim Wiederholen
+    }
+  } else { // Ruhe: einzelne Töne, die um die Pentatonik wandern
+    const p = M.p * 0.6 * E.densK * (s % 2 ? 0.7 : 1.2);
+    if (Math.random() < p) {
+      MUS.mel = Math.max(0, Math.min(E.maxMel, MUS.mel + [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)]));
+      let m = M.root + pn[MUS.mel % pn.length] + 12 * Math.floor(MUS.mel / pn.length); if (E.eve > 0.55 && m > M.root + 12) m -= 12; // nachts tiefer
+      V.pluck(m, t + Math.random() * 0.02, (0.05 + Math.random() * 0.03) * E.volK);
+    }
+  }
+  if (Math.random() < E.bellP * (W ? 0.4 : 1)) {
     const oct = E.snowAmt > 0.45 && Math.random() < 0.45 ? 36 : 24;
     V.bell(M.root + oct + pn[Math.floor(Math.random() * pn.length)], t, (E.snowAmt > 0.35 ? 0.021 : 0.025) * E.volK);
   }
   MUS.step++;
-  return beat / 2;
+  return acht;
 };
 const musTick = () => {
   if (!st.music || !MUSB || document.hidden || AC.state !== 'running') return;
@@ -163,6 +195,18 @@ const musTick = () => {
   if (MUSRV) MUSRV.gain.setTargetAtTime(E.reverb, now, 2);
   while (MUS.next < now + 0.3) MUS.next += musStep(MUS.next);
 };
+// Musik ohne Lautsprecher ausrechnen: für die Prüfung der Lautstärke und für Hörproben. Liefert den Klang und seine Lautheit in dB (nach dem Gehör gewichtet)
+const klangProbe = async (sek, rate, reg) => { // reg: Musik einer anderen Region
+  const alt = [AC, AMB, MUSB, MUSF, MUSIN, MUSRV, NOISE], merk = Object.assign({}, MUS), rm = REG.music, O = new OfflineAudioContext(2, sek * (rate || 22050), rate || 22050); let fertig;
+  try {
+    if (reg) REG.music = REGIONS[reg].music; AC = O; AMB = O.createGain(); MUSB = null; klInit(); MUSB.gain.value = 1.4 * 0.6; Object.assign(MUS, { next: 0, step: 0, ci: 0, prog: 0, mel: 7, bar: 0, weise: null, wdh: 0, letzte: -1 });
+    const E = musEnv(); MUSF.frequency.value = E.cutoff; MUSRV.gain.value = E.reverb; let t = 0.05; while (t < sek - 0.5) t += musStep(t);
+    fertig = O.startRendering();
+  } finally { REG.music = rm; [AC, AMB, MUSB, MUSF, MUSIN, MUSRV, NOISE] = alt; Object.assign(MUS, merk); }
+  const b = await fertig, P = new OfflineAudioContext(1, b.length, b.sampleRate), q = P.createBufferSource(), h = P.createBiquadFilter(), k = P.createBiquadFilter(); q.buffer = b; h.type = 'highpass'; h.frequency.value = 80; k.type = 'highshelf'; k.frequency.value = 1500; k.gain.value = 4; q.connect(h); h.connect(k); k.connect(P.destination); q.start();
+  const d = (await P.startRendering()).getChannelData(0); let e = 0, max = 0; for (let i = 0; i < d.length; i++) { e += d[i] * d[i]; max = Math.max(max, Math.abs(d[i])); }
+  return { b, db: 10 * Math.log10(e / d.length + 1e-12), spitze: max };
+};
 
 // ---- Tierstimmen ----
 let NOISE = null;
@@ -170,7 +214,7 @@ const noise = (t, dur, type, freq, q, v, a, out) => { // gefiltertes Rauschen mi
   const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = NOISE; s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
   env(g, t, a || 0.005, v, dur); s.connect(f); f.connect(g); g.connect(out || AMB); s.start(t, Math.random() * 0.5); s.stop(t + dur + (a || 0.005) + 0.05); return f;
 };
-const tone = (t, f0, f1, dur, v, type, a) => { t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8); env(g, t, a || 0.01, v, dur); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05); };
+const tone = (t, f0, f1, dur, v, type, a, out) => { t = Math.max(t, AC.currentTime); const o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.8); env(g, t, a || 0.01, v, dur); o.connect(g); g.connect(out || AMB); o.start(t); o.stop(t + dur + 0.05); };
 // Regionale Vogelstimmen-Bibliothek (CALLK); Regionen wählen gewichtete Einträge in REG.birdCalls
 const CALLK = kat('CALLK', {
   chirp: () => chirp(),

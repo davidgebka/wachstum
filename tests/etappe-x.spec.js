@@ -58,9 +58,9 @@ test('X8: ein Ziel antippen zeigt den Weg und springt dorthin', async ({ page })
   expect(errors).toEqual([]);
 });
 
-test('X9: Gartenname und Ort führen zum eigenen Garten, umbenennen gilt sofort, von dort geht es zur Weltkarte', async ({ page }) => {
+test('X9: Der Gartenname führt zum eigenen Garten, umbenennen gilt sofort, von dort geht es zur Weltkarte', async ({ page }) => {
   const errors = await open(page, { stufe: 'cozy' });
-  await page.locator('#dateLine .ortT').click(); await expect(page.locator('#dlg #gdName')).toBeVisible();
+  await page.click('#weltBtn'); await expect(page.locator('#dlg #gdName')).toBeVisible();
   await page.fill('#gdName', 'Hinterm Haus'); await page.press('#gdName', 'Enter');
   await expect(page.locator('#dlgT')).toHaveText('Hinterm Haus'); await expect(page.locator('#ortN')).toHaveText('Hinterm Haus');
   await page.click('#dlg [data-x=close]'); await page.click('#weltBtn'); await page.click('#gdWelt');

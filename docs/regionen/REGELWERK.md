@@ -224,7 +224,7 @@ Ablauf, Fragerunde, Kataloge und Selbstabnahme stehen in [ABLAUF.md](ABLAUF.md).
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `amb` | ja, eigener Wert | Umgebungsgeräusche aus `AMBK` |
-| `music` | ja, eigener Wert | Tonart, Akkordfolgen, Klangfarbe aus `MUSV` |
+| `music` | ja, eigener Wert | Tonart, Akkordfolgen, Klangfarbe aus `MUSV`; `takt` = Achtel je Takt; `weisen` = eigene kleine Melodien, acht Takte, eine Stelle je Achtel (Stufe der Tonleiter, „.“ hält, „-“ Pause); `zweit` = Abstand der zweiten Stimme in Stufen |
 
 ### Sprache und Ziele
 | Feld | Pflicht | Bedeutung |

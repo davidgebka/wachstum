@@ -27,8 +27,8 @@ const EINMAL = [
     k: 'Wofür die Ernte?', t: 'Alte Sorten weitergeben', x: () => 'In deinem Samenkasten liegen ' + listK(REG.sorten.start.map((id) => sorteDef(id).n)) + ', zwei alte Sorten aus der Gegend. Sä sie aus, ernte Samen und verschenk sie im Ort.', b: 'Ansehen', f: () => samDialog() },
   { id: 'welt', nie: () => stufenAn() || WELT_REG.some((r) => r.k !== REGK && weltGardenMeta(r.k).saved), wann: (d) => ownPicks().length > 0 && seitNeu(d) >= 21,
     k: 'Weltkarte', t: 'Es gibt mehr als einen Garten', x: () => 'In ' + listK(WELT_REG.filter((r) => r.k !== REGK && weltPlayable(r)).map((r) => r.de)) + ' wartet je ein eigener Garten, mit anderem Klima, anderen Pflanzen und Festen. Dieser hier bleibt, wie er ist.', b: 'Karte ansehen', f: () => weltDialog() },
-  { id: 'klang', nie: () => !!st.sound || !!st.music, wann: (d) => seitNeu(d) >= 35,
-    k: 'Klang', t: 'Den Garten hören', x: 'Vögel, Regen und Grillen, passend zu Wetter und Jahreszeit. Lautstärke und Musik stellst du im Menü ein.', b: 'Klang einschalten', f: () => { setAmb(true); navBtns(); } },
+  { id: 'klang', nie: () => !!st.sound || !!st.music, wann: (d) => seitNeu(d) >= 5,
+    k: 'Klang', t: 'Den Garten hören', x: 'Vögel, Regen und Grillen, dazu leise Musik aus der Gegend. Lautstärke und Auswahl stellst du im Menü ein.', b: 'Klang einschalten', f: () => { setAmb(true); setMusic(true); navBtns(); } },
   { id: 'tiere', nie: () => stufenAn() || nutzAlle().length > 0 || !!nutzBau(), wann: () => nutzArten().some((k) => !nutzWarum(k)) && ownPicks().length > 0 && gartenJahr() >= 2,
     k: 'Stall und Weide', t: 'Platz für Tiere', x: () => 'Dein Garten ist jetzt eingespielt. Wenn du magst, ziehen ' + listK(nutzArten().slice(0, 3).map((k) => NUTZ[k].n)) + ' ein.', b: 'Nutztiere ansehen', f: () => ACT.bauen('Nutztiere') }
 ];

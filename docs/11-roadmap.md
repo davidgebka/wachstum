@@ -163,7 +163,7 @@ Grundlage sind die Punkte 54 bis 73 in [spieletest-3.md](spieletest-3.md) (Handy
 - Vier Formen für den Helfer: heutiger Helfer, Roboterhund, Geländewagen, Drohne. Nur das Aussehen ist verschieden, die Form lässt sich jederzeit wechseln (73).
 - New York: Man sieht die Schubkarre, wenn Schutt wegkommt (62).
 
-**T4, Musik (`v0.82`):** erst alle Regionen gleich laut, mit einer Prüfung dafür (70). Dann je Region belegt, was dort zu der Zeit klang (Instrument, Tonleiter, Rhythmus), mit wiederkehrenden kleinen Melodien statt nur zufälliger Töne; dazu Hörproben für David (71).
+**T4, Musik (`v0.82`) ✅:** alle Regionen gleich laut, mit Prüfung (70). Je Region drei eigene Weisen mit Instrumenten, Tonleiter und Rhythmus der Gegend, dazu eine passende Begleitung (71); was belegt ist und was frei gewählt, steht in `docs/modell.md`. Der Hinweis auf den Klang kommt schon am fünften Tag. Offen: Davids Urteil zu den Hörproben.
 
 **Entschieden (E36):** Startjahre: Süddeutschland 2020, Ligurien 1990, Tōhoku 1980, New York 1970, Südisland 2030, Levante 1010, Waikato 1660, Xochimilco 1490, Kerala 1930, Kenia 2070. Angefangene Gärten springen in der Anzeige mit. Maßstab für Dinge ist, ob es sie technisch geben konnte, nicht der Handel. Anden 800 (E38).
 

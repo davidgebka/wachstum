@@ -337,12 +337,16 @@ REGDEF.jp = (S) => ({
   // Zikaden und Frösche im Sommer, ein Windspiel
   amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],
   // Regionale Musik: japanische Yo-Pentatonik, Quarten-/Quintenflächen, Koto-Zupf und Furin-Glocken
-  music: {
-    voice: 'koto',
-    scale: [0, 2, 4, 5, 7, 9, 10],
-    penta: [0, 2, 5, 7, 9],
-    progs: [[0, 3, 4, 0], [0, 5, 3, 0], [3, 0, 5, 4], [0, 4, 3, 0]],
-    rootOff: -2, bpmScale: 0.88, densScale: 0.78
+  music: { // Volkslied (Min'yō): fünf Töne ohne Halbtonschritte, Shamisen und Shakuhachi über einem liegenden Grundton
+    voice: 'koto', takt: 8,
+    scale: [0, 2, 4, 5, 7, 9, 10], penta: [0, 2, 4, 7, 9],
+    progs: [[0, 0, 0, 0]],
+    rootOff: -2, bpmScale: 1.1, densScale: 0.78,
+    weisen: [
+      { n: 'Feldlied', ak: [0, 0, 0, 0], m: '7 . . 8 9 . 8 . | 7 . 5 . 4 . . . | 5 . 7 . 8 . 7 5 | 4 . . . . . . . | 2 . 4 . 5 . 7 . | 5 4 2 . 1 . . . | 2 . 4 . 2 1 0 . | 0 . . . . . . .' },
+      { n: 'Shamisen', ak: [0, 0, 0, 0], m: '0 0 2 0 4 . 4 2 | 4 4 5 4 7 . . . | 9 . 8 7 8 . 7 5 | 7 . . . 4 . . . | 7 7 5 7 4 . 4 2 | 4 2 1 . 2 . . . | 1 2 4 2 1 . 0 . | 0 . . . . . . .' },
+      { n: 'Shakuhachi', ak: [0, 0, 0, 0], m: '9 . . . . . 8 . | 9 . . . 7 . . . | 8 . . 7 5 . . . | 4 . . . . . . . | 5 . . . 7 . . . | 8 . 9 . 8 . 7 . | 5 . . . 4 . . . | 7 . . . . . . .' }
+    ]
   },
   // Regionale Vogelstimmen (CALLK): Uguisu (Japanischer Seidensänger im Frühling/Frühsommer) & Mejiro
   birdCalls: [

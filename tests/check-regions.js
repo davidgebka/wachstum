@@ -134,6 +134,9 @@ for (const [k, R] of Object.entries(REGIONS)) {
   } else {
     ok(`${k}: music valid (voice=${R.music.voice}, scale=${R.music.scale.join(',')}, penta=${R.music.penta.join(',')})`);
   }
+  // Weisen: genau acht Takte, sonst verrutscht die Begleitung
+  ((R.music || {}).weisen || []).forEach((w) => { const z = w.m.replace(/\|/g, ' ').trim().split(/\s+/), n = (R.music.takt === 6 ? 6 : 8) * 8; if (z.length !== n || z.some((x) => !/^(\d+|[.-])$/.test(x))) bad(`${k}: Weise „${w.n}“ hat ${z.length} statt ${n} Stellen oder unbekannte Zeichen`); });
+  if (!R.music || (R.music.weisen || []).length < 3) bad(`${k}: braucht mindestens drei eigene Weisen (REG.music.weisen)`);
   if (!Array.isArray(R.birdCalls) || R.birdCalls.length < 4) bad(`${k}: missing/too few birdCalls`);
   else {
     R.birdCalls.forEach((c) => {

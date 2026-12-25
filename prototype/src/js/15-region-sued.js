@@ -156,12 +156,16 @@ REGIONS.sued = {
   // Umgebungsgeräusche (92-klang.js): ferne Dorfkirche und abends Grillen im Sommer
   amb: [{ k: 'glocke', von: 1, bis: 366, p: 0.45 }, { k: 'grille', von: 155, bis: 260, p: 1.4 }],
   // Regionale Musik (92-klang.js): ruhiges Dur / Pentatonik, klassischer weicher Zupf- und Flächenklang
-  music: {
-    voice: 'classic',
-    scale: [0, 2, 4, 5, 7, 9, 11],
-    penta: [0, 2, 4, 7, 9],
-    progs: [[0, 4, 5, 3], [0, 5, 3, 4], [5, 3, 0, 4], [0, 3, 0, 4], [3, 0, 4, 5]],
-    rootOff: 0, bpmScale: 1, densScale: 1
+  music: { // Stubenmusik mit Hackbrett, Zither und Gitarre, Ländler im Dreiertakt
+    voice: 'classic', takt: 6, zweit: -2,
+    scale: [0, 2, 4, 5, 7, 9, 11], penta: [0, 2, 4, 7, 9],
+    progs: [[0, 4, 4, 0], [0, 3, 4, 0], [0, 0, 4, 0]],
+    rootOff: 0, bpmScale: 1.35, densScale: 1,
+    weisen: [
+      { n: 'Ländler', ak: [0, 4, 4, 0], m: '4 . 7 . 9 . | 8 . 7 . 4 . | 8 . 6 . 4 . | 5 . 6 . 8 . | 10 . 8 . 6 . | 4 5 6 . 8 . | 9 . 7 . 4 . | 7 . . . . .' },
+      { n: 'Heimweg', ak: [0, 3, 4, 0], m: '7 . 9 . 11 . | 9 . 7 . 4 . | 5 . 7 . 10 . | 9 . 7 . 5 . | 6 . 8 . 8 . | 9 8 6 . 4 . | 7 . 4 . 2 . | 0 . . . . .' },
+      { n: 'Stube', ak: [0, 4, 4, 0], m: '2 . . 4 . . | 7 . . . . . | 6 . . 7 . . | 4 . . . . . | 8 . . 6 . . | 4 . 5 . 6 . | 7 . . 9 . . | 7 . . . . .' }
+    ]
   },
   // Regionale Vogelstimmen (92-klang.js, CALLK): klassischer mitteleuropäischer Gartenchor + Kuckuck im Frühjahr
   birdCalls: [

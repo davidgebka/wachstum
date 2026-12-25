@@ -320,8 +320,17 @@ REGDEF.nyc = (S) => ({
     ['Wir bleiben', ['satt4', 'rezepte', 'obst1', 'casita', 'pacht', 'jahr2']]
   ],
   amb: [{ k: 'verkehr', von: 1, bis: 366, p: 1.4 }, { k: 'hochbahn', von: 1, bis: 366, p: 0.5 }, { k: 'fensterradio', von: 100, bis: 290, p: 0.4 }, { k: 'eiswagen', von: 135, bis: 265, p: 0.25 }, { k: 'zikade', von: 190, bis: 255, p: 0.5 }],
-  // Dorisch mit Septakkorden, E-Piano, Bass und Congas (Stimme rhodes in 00-neu-nyc.js)
-  music: { voice: 'rhodes', scale: [0, 2, 3, 5, 7, 9, 10], penta: [0, 3, 5, 7, 10], progs: [[0, 3, 0, 3], [0, 3, 4, 3], [0, 6, 3, 0], [0, 2, 3, 4]], rootOff: -3, bpmScale: 1.12, densScale: 0.9 },
+  music: { // Loisaida 1970: Salsa und Soul, dorisch, mit Congas und Clave
+    voice: 'rhodes', takt: 8,
+    scale: [0, 2, 3, 5, 7, 9, 10], penta: [0, 3, 5, 7, 10],
+    progs: [[0, 3, 0, 3], [0, 6, 3, 0]],
+    rootOff: -3, bpmScale: 1.4, densScale: 0.9,
+    weisen: [
+      { n: 'Loisaida', ak: [0, 3, 0, 3], m: '4 . . 4 . 6 . 4 | - 2 . 0 . . . . | 5 . . 5 . 7 . 5 | - 3 . 5 . . . . | 7 . . 7 . 6 . 4 | - 6 . 4 . 2 . . | 3 . 5 . 7 . . . | 5 . . . . . . .' },
+      { n: 'Stoop', ak: [0, 3, 0, 3], m: '0 . 2 3 4 . . . | 6 . 4 . . . . . | 7 . 5 . 3 . . . | - . 5 7 5 . . . | 9 . 8 7 6 . 4 . | 6 . 4 2 . . . . | 3 . . 5 . . 7 . | 5 . . . . . . .' },
+      { n: 'Avenue C', ak: [0, 6, 3, 0], m: '4 . 6 . 7 . . . | 6 . 4 . . . . . | 6 . 8 . 10 . . . | 8 . 6 . . . . . | 7 . 5 . 3 . 5 . | 7 . . . 5 . . . | 4 . 2 . 0 . . . | 0 . . . . . . .' }
+    ]
+  },
   birdCalls: [{ k: 'wanderdr', von: 70, bis: 220, p: 2 }, { k: 'strtaube', p: 1.2 }, { k: 'trauertb', von: 70, bis: 250, p: 1 }, { k: 'kardinal', von: 45, bis: 230, p: 1.1 }, { k: 'spottdr', von: 95, bis: 240, p: 0.8 }, { k: 'blauhaeher', p: 0.8 }, { k: 'trupial', von: 122, bis: 200, p: 0.5 }, { k: 'weisskehl', von: 280, bis: 366, p: 0.5 }],
   // Englische Sprechblasen im Ton der Nachbarschaft
   say: {

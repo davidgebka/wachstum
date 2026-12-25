@@ -249,7 +249,17 @@ REGDEF.is = (S) => ({
   ],
   amb: [{ k: 'rohre', von: 1, bis: 366, p: 1.4 }, { k: 'dampf', von: 1, bis: 366, p: 0.9 }, { k: 'klirren', von: 1, bis: 366, p: 0.12 }, { k: 'moewe', von: 90, bis: 260, p: 0.5 }],
   // Lydische Leiter und leere Quinten wie im alten Zwiegesang (tvísöngur)
-  music: { voice: 'langspil', scale: [0, 2, 4, 6, 7, 9, 11], penta: [0, 2, 4, 7, 9], progs: [[0, 4, 0, 1], [0, 1, 4, 0], [0, 5, 1, 4], [0, 4, 5, 0]], rootOff: -5, bpmScale: 0.8, densScale: 0.68 },
+  music: { // Langspil mit Bordun, lydisch; die zweite Stimme geht in gleichen Quinten mit wie beim Tvísöngur
+    voice: 'langspil', takt: 8, zweit: 4,
+    scale: [0, 2, 4, 6, 7, 9, 11], penta: [0, 2, 4, 7, 9],
+    progs: [[0, 4, 0, 1], [0, 1, 4, 0], [0, 4, 1, 0]],
+    rootOff: -5, bpmScale: 1.1, densScale: 0.68,
+    weisen: [
+      { n: 'Zweigesang', ak: [0, 1, 0, 4], m: '0 . . . 2 . 3 . | 4 . . . . . . . | 5 . . . 3 . 1 . | 3 . . . . . . . | 4 . . . 6 . 7 . | 6 . 4 . 2 . . . | 1 . . . 4 . . . | 1 . . . . . . .' },
+      { n: 'Nordlicht', ak: [0, 4, 1, 0], m: '7 . . . 6 . 4 . | 2 . . . . . . . | 6 . . . 4 . 1 . | 4 . . . . . . . | 3 . . . 5 . 8 . | 5 . . . 3 . . . | 2 . 1 . 0 . . . | 0 . . . . . . .' },
+      { n: 'Reim', ak: [0, 0, 1, 0], m: '2 2 3 . 4 . 4 . | 3 . 2 . 1 . . . | 2 2 3 . 4 . 2 . | 0 . . . . . . . | 3 3 4 . 5 . 3 . | 1 . 3 . 1 . . . | 2 . 4 . 2 . 1 . | 0 . . . . . . .' }
+    ]
+  },
   birdCalls: [
     { k: 'rotdrossel', von: 75, bis: 215, p: 2 }, { k: 'goldregen', von: 85, bis: 250, p: 1 }, { k: 'bekassine', von: 105, bis: 200, p: 0.9 }, { k: 'regenbrach', von: 125, bis: 215, p: 0.7 },
     { k: 'kuestensee', von: 135, bis: 225, p: 0.5 }, { k: 'schneeammer', p: 0.5 }, { k: 'kolkrabe', p: 0.7 }, { k: 'lachmoewe', von: 70, bis: 260, p: 0.4 }

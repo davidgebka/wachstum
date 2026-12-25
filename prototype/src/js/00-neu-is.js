@@ -71,7 +71,8 @@ NEU.rohre = { AMBK: () => { const t = AC.currentTime + 0.05, n = 3 + Math.floor(
 NEU.dampf = { AMBK: () => { noise(AC.currentTime + 0.05, 2.2, 'highpass', 3200, 0.6, 0.008, 0.7); } };
 // Langspil mit leichtem futuristischem Einschlag: gestrichene Bordunsaite, gezupfte Melodie, darüber eine ferne, schwebende Glocke
 const isTon = (f, t, typ, a, v, dur, lp, det) => { const o = AC.createOscillator(), g = AC.createGain(), b = AC.createBiquadFilter(); o.type = typ; o.frequency.value = f; if (det) o.detune.value = det; b.type = 'lowpass'; b.frequency.value = lp; env(g, t, a, v, dur); o.connect(b); b.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + a + dur + 0.1); return b; };
-NEU.langspil = { MUSV: { chord: 'quartal',
+NEU.langspil = { MUSV: { chord: 'quartal', laut: 1.48,
+  lied: (m, t, dauer, v) => { t = Math.max(t, AC.currentTime); if (dauer < 0.7) { isTon(mtof(m), t, 'sawtooth', 0.006, v * 0.9, 1.1, 1900); return; } const b = isTon(mtof(m), t, 'sawtooth', 0.14, v * 0.5, dauer * 1.15, 1100); b.frequency.setValueAtTime(900, t); b.frequency.linearRampToValueAtTime(1700, t + dauer * 0.5); isTon(mtof(m) * 2, t + 0.03, 'sine', 0.05, v * 0.22, dauer * 1.3, 5000, 4); },
   pad: (m, t, dur, v) => [-5, 5].forEach((c) => { const b = isTon(mtof(m), t, 'sawtooth', dur * 0.3, v * 1.3, dur * 0.85, 520, c); b.frequency.setValueAtTime(520, t); b.frequency.linearRampToValueAtTime(1150, t + dur * 0.5); b.frequency.linearRampToValueAtTime(480, t + dur); }),
   pluck: (m, t, v, dec) => { t = Math.max(t, AC.currentTime); isTon(mtof(m), t, 'sawtooth', 0.006, v * 1.15, dec || 1.3, 1900); isTon(mtof(m) * 2, t, 'sine', 0.004, v * 0.4, 0.7, 4000, 6); },
   bell: (m, t, v) => { [1, 2.01, 3.5].forEach((r, i) => isTon(mtof(m) * r, t, 'sine', 0.02 + i * 0.05, v * [0.8, 0.3, 0.12][i], 3.2 - i * 0.6, 6000, i * 4)); } } };

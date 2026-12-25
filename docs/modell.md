@@ -318,6 +318,18 @@ Jede Region hat ein Jahr und eine Weltgegend (`jahr`, `welt` im Paket): Süddeut
 - **Annahme:** Ab 1970 gab es fremdes Saatgut im Versand, auch wo die Pflanze keine Tradition hat (`HANDEL`).
 - **Ausnahme:** Kleidung aus einer anderen Zeit bleibt wählbar. Die Figur zieht sie nie von allein an.
 
+### Musik (`92-klang.js`, `REG.music`)
+
+Alles wird im Browser erzeugt. Die Weisen sind für das Spiel geschrieben und zitieren kein bestehendes Stück. Eine Weise dauert acht Takte, kommt einmal wieder und macht dann acht Takte Pause; Regen, Schnee und Nacht verlängern die Ruhe. Alle Regionen sind gleich laut (`laut` je Stimme, geprüft in `klang.spec.js`).
+
+| Region | Was klingt | Belegt | Frei gewählt |
+|---|---|---|---|
+| Süddeutschland 2020 | Hackbrett und Gitarre, Ländler im Dreiertakt, zweite Stimme darunter | Stubenmusik mit Hackbrett, Zither, Gitarre und Bass wird um Biberach gespielt; Ländler prägten die Notenbücher der Dorfmusikanten | Tempo |
+| Ligurien 1990 | Mandoline im Sechsachtel, mehrere Stimmen | Trallalero aus Genua: mehrstimmig, eine Stimme ahmt die Gitarre nach | Mandoline und Sechsachtel, mixolydische Tonart |
+| Tōhoku 1980 | Shamisen, Shakuhachi, leise Trommel, fünf Töne ohne Halbtonschritte | Min'yō und Tsugaru-Shamisen erlebten in den 1970ern einen Aufschwung; Tonvorrat do re mi sol la | Tempo, Trommel |
+| New York 1970 | E-Piano, Bass, Congas, Clave 3-2 | Salsa, Boogaloo und Soul in Loisaida; Congas und E-Piano in Salsa-Bands; die Clave als Rückgrat | dorische Tonart |
+| Südisland 2030 | Langspil mit Bordun, zweite Stimme in Quinten | Langspil: eine Melodiesaite, Bordun in Oktave und Quinte; Tvísöngur in gleichen Quinten; seit den 1960ern wiederbelebt | dass man es 2030 so spielt, die schwebende Glocke |
+
 ## 7. Quellen
 
 **Zeit**
@@ -391,3 +403,10 @@ Jede Region hat ein Jahr und eine Weltgegend (`jahr`, `welt` im Paket): Süddeut
 
 **Gartenbau allgemein**
 - Krug, Liebig, Stützel (2002): *Gemüseproduktion*. Heistinger, Arche Noah (2010): *Handbuch Bio-Gemüse*. Meier (2018): *BBCH-Monografie*, JKI.
+
+**Musik**
+- Süddeutschland: https://www.schwaebische.de/regional/biberach/kappel/ueber-allem-leuchtet-der-stern-237807, https://www.schwaebische.de/regional/allgaeu/hergatz/isnyer-stubenmusik-erzaehlt-deutsche-geschichte-339647; Ländler: https://www.museum-digital.de/data/bawue/resources/documents/202210/21155620958.pdf
+- Ligurien: https://en.wikipedia.org/wiki/Trallalero, https://www.mdw.ac.at/ive/emm/?PageId=65
+- Tōhoku: https://en.wikipedia.org/wiki/In_scale, https://www.senzoku-online.jp/traditional/English/contents/07-tsugaru.html, https://sites.google.com/view/akitaminy/home
+- New York: https://carnegiehall.org/Explore/Articles/2024/12/20/Salsas-New-York-History, https://www.latinxproject.nyu.edu/intervenxions/where-we-were-safe-mapping-resilience-in-the-1970s-salsa-scene, https://nyfolklore.org/voices-archives/2011/37-1-2/VOICES-ss2011-37-1-2_24-31-jottar.pdf
+- Südisland: https://en.wikipedia.org/wiki/Langspil, https://en.wikipedia.org/wiki/Icelandic_folk_music

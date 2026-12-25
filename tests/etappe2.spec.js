@@ -118,7 +118,7 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   // 6 Kompost (Haufen umsetzen), 7 Wunschgemüse (X5: statt Obstbaum)
   await page.evaluate(() => window.__api.cmd('turnHeap'));
   await page.waitForFunction(() => window.__api.tut().tut.i === 6);
-  await page.click('[data-act=czWish]'); await page.click('#dlg [data-w=T]'); await page.click('#dlg [data-x=close]');
+  await reiter(page, 'heute'); await page.click('[data-act=czWish]'); await page.click('#dlg [data-w=T]'); await page.click('#dlg [data-x=close]');
   await page.waitForFunction(() => window.__api.tut().tut.i === 7);
   s = await tut(page); expect(s.frei).toEqual(ALLE.slice(0, 8)); await expect(page.locator('#coach')).toContainText('der Garten gehört dir');
   // 8 Schluss in „Gärtnern“ (Etappe X, X6; vorher zeigte er auf „Planen“). Wer gleich nach „Planen“ wechselt, beendet ihn auch, alles frei

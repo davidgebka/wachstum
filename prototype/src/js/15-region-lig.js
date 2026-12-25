@@ -341,12 +341,16 @@ REGDEF.lig = (S) => ({
   // Möwen vom Meer, im Sommer Zikaden, Kirchenglocken
   amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }],
   // Regionale Musik: sonniges Mixolydisch, Mandolinen-/Nylonzupf, warme mediterrane Flächen
-  music: {
-    voice: 'med',
-    scale: [0, 2, 4, 5, 7, 9, 10],
-    penta: [0, 2, 4, 7, 10],
-    progs: [[0, 6, 3, 0], [0, 4, 3, 0], [0, 6, 4, 3], [0, 3, 6, 0]],
-    rootOff: 2, bpmScale: 1.06, densScale: 1.12
+  music: { // Mandoline über wiegendem Sechsachtel; die zweite Stimme erinnert an den mehrstimmigen Trallalero aus Genua
+    voice: 'med', takt: 6, zweit: -2,
+    scale: [0, 2, 4, 5, 7, 9, 10], penta: [0, 2, 4, 7, 10],
+    progs: [[0, 6, 3, 0], [0, 6, 0, 0], [0, 3, 6, 0]],
+    rootOff: 2, bpmScale: 1.3, densScale: 1.05,
+    weisen: [
+      { n: 'Hafen', ak: [0, 6, 0, 0], m: '7 . 6 5 . 4 | 5 . 4 4 . . | 6 . 5 6 . 8 | 6 . . . . . | 7 . 8 9 . 8 | 7 . 6 5 . 4 | 5 . 3 4 . . | 4 . . . . .' },
+      { n: 'Terrassen', ak: [0, 3, 6, 0], m: '9 . 9 9 8 7 | 8 . 7 7 . 4 | 7 . 7 7 6 5 | 7 . . 5 . . | 8 . 8 8 7 6 | 5 . 6 8 . . | 7 . . 4 . . | 7 . . . . .' },
+      { n: 'Abend', ak: [0, 0, 6, 0], m: '0 . 2 4 . . | 4 . 5 4 . 2 | 4 . 5 7 . . | 4 . . . . . | 8 . 7 6 . . | 6 . 5 6 . 3 | 4 . 2 0 . . | 0 . . . . .' }
+    ]
   },
   // Regionale Vogelstimmen (CALLK): Mittelmeerküste & Macchia (Wiedehopf & Bienenfresser saisonal im warmen Halbjahr)
   birdCalls: [

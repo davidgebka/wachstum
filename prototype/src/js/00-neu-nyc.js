@@ -105,12 +105,19 @@ NEU.verkehr = { AMBK: () => { const t = AC.currentTime + 0.05; noise(t, 3.2, 'lo
 NEU.hochbahn = { AMBK: () => { const t = AC.currentTime + 0.05; noise(t, 5, 'lowpass', 170, 0.9, 0.02, 2); for (let q = 0; q < 12; q++) [0, 0.09].forEach((o) => noise(t + 0.7 + q * 0.32 + o, 0.05, 'bandpass', 420, 3, 0.012 * Math.min(1, q / 4, (12 - q) / 4), 0.005)); } };
 NEU.eiswagen = { AMBK: () => { const t = AC.currentTime + 0.1; [0, 4, 7, 12, 7, 9, 7, 4, 2, 0].forEach((s, i) => { const f = 1046 * Math.pow(2, s / 12); tone(t + i * 0.21, f, f, 0.2, 0.006, 'triangle', 0.005); }); } };
 NEU.fensterradio = { AMBK: () => { const t = AC.currentTime + 0.05; for (let q = 0; q < 8; q++) { const f = 220 * Math.pow(2, [0, 3, 5, 7, 10, 7, 5, 3][q] / 12); tone(t + q * 0.26, f, f, 0.2, 0.007, 'sawtooth', 0.01); if (q % 2) noise(t + q * 0.26, 0.04, 'highpass', 5000, 1, 0.004, 0.002); } } };
-// Warmer Funk und Soul: E-Piano-Akkorde, runder Bass, weiche Glocke; die Congas schlägt der Bass gleich mit an
+// Loisaida um 1970: Salsa und Soul. Congas (Tumbao), Clave 3-2, Bass vor dem Schlag, E-Piano mit versetzten Akkorden
 const nyTon = (f, t, typ, a, v, dur, lp) => { const o = AC.createOscillator(), g = AC.createGain(), b = AC.createBiquadFilter(); o.type = typ; o.frequency.value = f; b.type = 'lowpass'; b.frequency.value = lp; env(g, t, a, v, dur); o.connect(b); b.connect(g); g.connect(MUSIN); o.start(t); o.stop(t + a + dur + 0.1); return o; };
-const nyConga = (t, f, v) => { const o = nyTon(f * 1.35, t, 'sine', 0.003, v, 0.2, 1400); o.frequency.setValueAtTime(f * 1.35, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.06); };
-NEU.rhodes = { MUSV: { chord: 'triad',
-  pad: (m, t, dur, v) => { const f = mtof(m); [0, 0.375, 0.75].forEach((q, i) => { const u = t + dur * q; nyTon(f, u, 'sine', 0.012, v * (i ? 0.8 : 1.4), dur * 0.34, 2400); nyTon(f * 2, u, 'triangle', 0.008, v * 0.35, dur * 0.2, 3000); }); },
-  pluck: (m, t, v, dec) => { t = Math.max(t, AC.currentTime); if (dec) { nyTon(mtof(m), t, 'triangle', 0.01, v * 1.2, Math.min(1.1, dec), 700); nyTon(mtof(m), t + 0.42, 'triangle', 0.01, v * 0.7, 0.3, 700); [[0, 196, 1], [0.32, 262, 0.7], [0.48, 262, 0.9], [0.8, 196, 0.7], [0.96, 165, 1]].forEach(([o, f, k]) => nyConga(t + o, f, v * 0.42 * k)); } else { nyTon(mtof(m), t, 'sine', 0.005, v * 1.1, 0.8, 3200); nyTon(mtof(m) * 3, t, 'sine', 0.003, v * 0.16, 0.25, 6000); } },
+const nyConga = (t, f, v, dur) => { const o = nyTon(f * 1.35, t, 'sine', 0.003, v, dur || 0.2, 1400); o.frequency.setValueAtTime(f * 1.35, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.06); };
+const nyPiano = (m, t, v, dur) => { t = Math.max(t, AC.currentTime); const f = mtof(m); nyTon(f, t, 'sine', 0.005, v * 1.1, dur, 3200); nyTon(f * 2, t, 'triangle', 0.005, v * 0.22, dur * 0.6, 3000); nyTon(f * 7, t, 'sine', 0.002, v * 0.07, 0.12, 7000); };
+NEU.rhodes = { MUSV: { chord: 'triad', laut: 1.26,
+  pad: (m, t, dur, v) => nyTon(mtof(m), t, 'sine', 0.4, v * 0.5, dur * 0.9, 1200),
+  begl: (i, t, acht, h) => { const b = i % 8, v = h.v;
+    if ([0, 3, 6, 10, 12].includes(i)) { nyTon(2400, t, 'sine', 0.001, 0.014 * v, 0.05, 6000); nyTon(3650, t, 'sine', 0.001, 0.006 * v, 0.03, 8000); } // Clave 3-2
+    if (b === 2) noise(t, 0.05, 'bandpass', 900, 1.5, 0.03 * v, 0.002, MUSIN); if (b === 6) nyConga(t, 196, 0.05 * v); if (b === 7) nyConga(t, 196, 0.042 * v); if (i === 13) nyConga(t, 147, 0.045 * v); if (b === 0 || b === 4) nyConga(t, 262, 0.016 * v, 0.06);
+    if (i === 0 || b === 3 || b === 6) nyTon(mtof(h.ton(b === 3 ? 4 : 0) - 24), t, 'triangle', 0.01, 0.1 * v, acht * 2.4, 700); // Bass
+    if ([0, 3, 5, 8, 9, 11, 13, 15].includes(i)) [2, 4, 6].forEach((k) => nyPiano(h.ton(k) - 12, t, 0.013 * v, 0.35)); }, // Montuno
+  lied: (m, t, dauer, v) => nyPiano(m, t, v * 1.05, Math.min(1.8, 0.5 + dauer)),
+  pluck: (m, t, v, dec) => nyPiano(m, t, v, dec ? 1.1 : 0.8),
   bell: (m, t, v) => { [1, 4].forEach((r, i) => nyTon(mtof(m) * r, t, 'sine', 0.008, v * [0.9, 0.12][i], 2.4 - i * 1.4, 6000)); } } };
 
 // Pause: Limonade, Kaffeebecher, Hotdog, Brezel, Pastete, Maisbrot

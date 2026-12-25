@@ -151,7 +151,7 @@ const SCHEMA = {
   props: { g: 'Aussehen', pf: 'live', eigen: 1, f: werte((v) => (Array.isArray(v) ? liste(P.farbe, 1)(v) : P.farbe(v))), t: 'Farben fester Gegenstände' },
   // Klang
   amb: { g: 'Klang', pf: 'live', eigen: 1, f: liste(obj({ k: P.text }, true), 1), t: 'Umgebungsgeräusche aus `AMBK`' },
-  music: { g: 'Klang', pf: 'live', eigen: 1, f: obj({ voice: eins(...keys('MUSV')), scale: liste(zahl(0, 11), 7), penta: liste(zahl(0, 11), 4), progs: liste(liste(zahl(0, 6), 2), 1), rootOff: zahl(-12, 12), bpmScale: zahl(0.5, 2), densScale: zahl(0.3, 2) }), t: 'Tonart, Akkordfolgen, Klangfarbe aus `MUSV`' },
+  music: { g: 'Klang', pf: 'live', eigen: 1, f: obj({ voice: eins(...keys('MUSV')), scale: liste(zahl(0, 11), 7), penta: liste(zahl(0, 11), 4), progs: liste(liste(zahl(0, 6), 2), 1), rootOff: zahl(-12, 12), bpmScale: zahl(0.5, 2), densScale: zahl(0.3, 2), 'takt?': eins(6, 8), 'zweit?': zahl(-7, 7), weisen: liste(obj({ n: P.text, ak: liste(zahl(0, 6), 4), m: P.text }), 2) }), t: 'Tonart, Akkordfolgen, Klangfarbe aus `MUSV`; `takt` = Achtel je Takt; `weisen` = eigene kleine Melodien, acht Takte, eine Stelle je Achtel (Stufe der Tonleiter, „.“ hält, „-“ Pause); `zweit` = Abstand der zweiten Stimme in Stufen' },
   // Sprache und Ziele
   say: { g: 'Sprache und Ziele', pf: 'live', eigen: 1, f: werte((v) => (v === null || Array.isArray(v) || typeof v === 'object' ? '' : 'Liste erwartet')), t: 'Sprüche: 100 % der `SAYS`-Schlüssel in der Landessprache' },
   moodLine: { g: 'Sprache und Ziele', pf: 'frei', fremd: 1, f: werte(P.text), t: 'Zustand eines Beets als Satzende' },

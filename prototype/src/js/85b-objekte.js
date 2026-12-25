@@ -80,12 +80,12 @@ const objRender = () => {
 const objBlatt = () => { const f = innerHeight, a = $('aside').getBoundingClientRect(), h = st.watch ? 0 : Math.round(f - a.top); objEl.style.left = objEl.style.top = ''; objEl.style.bottom = Math.round(innerHeight - f) + 'px'; objEl.style.minHeight = Math.max(0, h) + 'px'; objEl.style.maxHeight = Math.max(h, Math.round(innerHeight * 0.45)) + 'px'; };
 const objPlace = () => {
   if (!objAt) return; if (mq.matches) { objBlatt(); return; } objEl.style.bottom = objEl.style.minHeight = objEl.style.maxHeight = '';
-  if (!objAt.o) { const [sx, sy] = proj(...objAt.p), w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 90; objEl.style.left = Math.max(8, Math.min(vp.w - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px'; return; }
+  if (!objAt.o) { const [sx, sy] = proj(...objAt.p), w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 90; objEl.style.left = Math.max(8, Math.min(vp.w - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(vp.h > 560 ? 64 : 8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px'; return; }
   const p = new THREE.Vector3(); new THREE.Box3().setFromObject(objAt.o).getCenter(p);
   let top = new THREE.Box3().setFromObject(objAt.o).max.y; if (objAt.k === 'fig') { p.set(chr.position.x, 0, chr.position.z); top = chr.position.y + CHRH * 1.08; } // Figur atmet: das Menü soll dabei ruhig stehen
   const [sx, sy] = proj(p.x, top + 0.05, p.z);
   const w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 120;
-  objEl.style.left = Math.max(8, Math.min(vp.w - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px';
+  objEl.style.left = Math.max(8, Math.min(vp.w - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(vp.h > 560 ? 64 : 8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px';
 };
 const objOpen = (k, o) => { if (k === 'shed') einmalMerken('shed'); objAt = { k, o }; objRender(); };
 const objClose = () => { objAt = null; objEl.hidden = true; document.body.classList.remove('menue'); toastLage(); };
