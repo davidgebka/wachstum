@@ -50,7 +50,7 @@ const tempo = async (page, sel, opt) => { await reiter(page, 'zeit'); await page
 const ruhe = (page) => page.evaluate(() => new Promise((fertig) => {
   const t0 = Date.now(); let alt = '', still = 0;
   const bild = () => {
-    const s = window.__st || {}, lage = [s.az, s.el, s.ppm, s.tx, s.ty, s.tz].join(), faehrt = document.getAnimations().some((a) => a.playState === 'running' && isFinite(a.effect.getComputedTiming().endTime));
+    const s = window.__st || {}, b = window.__api && window.__api.bedXY && s.lvl === 'garden' ? window.__api.bedXY(0) : {}, lage = [s.az, s.el, s.ppm, s.tx, s.ty, s.tz, b.x, b.y].join(), faehrt = document.getAnimations().some((a) => a.playState === 'running' && isFinite(a.effect.getComputedTiming().endTime));
     still = lage === alt && !faehrt ? still + 1 : 0; alt = lage; if (still >= 4 || Date.now() - t0 > 1500) fertig(); else requestAnimationFrame(bild);
   }; requestAnimationFrame(bild);
 }));

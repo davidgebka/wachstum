@@ -91,7 +91,7 @@ ACT.suche = (q0) => {
     ein.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'ArrowDown') wahl(n + 1); else if (e.key === 'ArrowUp') wahl(n - 1); else if (e.key === 'Enter') los(n); else return; e.preventDefault(); };
     zeig();
   });
-  const o = suchBtn.getBoundingClientRect(); dlg.style.setProperty('--sx', o.left + 'px'); dlg.style.setProperty('--sy', o.top + 'px'); // breiter Bildschirm: klappt aus dem Feld auf
+  const o = suchBtn.getBoundingClientRect(); if (o.width) dlg.style.setProperty('--sx', o.left + 'px'); if (o.width) dlg.style.setProperty('--sy', o.top + 'px'); // breiter Bildschirm: klappt aus dem Feld auf
   dlg.classList.add('suche'); $('#suIn').focus();
 };
 suchBtn.onclick = () => ACT.suche(); suchBtn.dataset.taste = /Mac|iP/.test(navigator.platform || '') ? '⌘K' : 'Strg+K';

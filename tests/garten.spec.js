@@ -250,7 +250,7 @@ test('Gießkanne auf ein Beet ziehen wirkt wie Gießen in der Planung', async ({
     if (mode === 'cozy') {
       await cozy(page, { day: 180 });
       await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
-      await page.evaluate(() => window.__api.objOpen('tonne')); await page.click('#objMenu [data-o=water]');
+      await page.evaluate(() => window.__api.objOpen('tonne')); await page.click('#objMenu [data-o=water]'); await ruhe(page); // das Blatt klappt zu, der Garten rückt
       const to = await page.evaluate(() => window.__api.bedXY(0)); await page.mouse.click(to.x, to.y);
       await ruhe(page);
     } else await page.evaluate(() => { window.__st.day = 180; window.__api.cmd('act', 'water', 'I'); });
