@@ -55,9 +55,9 @@ const LOCS = {
   lowereast: { n: 'Lower East Side', lat: 40.72, lon: -73.99, reg: 'nyc', tz: -5, clim: KLIMA.centralpark, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] }, // pvm geschätzt
   astoria: { n: 'Astoria', lat: 40.77, lon: -73.92, reg: 'nyc', tz: -5, clim: KLIMA.laguardia, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] },
   jamaicabay: { n: 'Jamaica Bay', lat: 40.64, lon: -73.83, reg: 'nyc', tz: -5, clim: KLIMA.jfk, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] },
-  xochimilco: { n: 'Xochimilco', lat: 19.26, lon: -99.1, reg: 'xoc', tz: -6, clim: KLIMA.xochimilco, pvm: [4.9, 5.4, 5.8, 5.5, 5.2, 4.6, 4.6, 4.6, 4.3, 4.5, 4.7, 4.6] },
-  tlacopan: { n: 'Tlacopan', lat: 19.46, lon: -99.19, reg: 'xoc', tz: -6, clim: KLIMA.tlacopan, pvm: [4.9, 5.4, 5.8, 5.5, 5.2, 4.6, 4.6, 4.6, 4.3, 4.5, 4.7, 4.6] },
-  milpaalta: { n: 'Malacachtepec', lat: 19.19, lon: -99.02, reg: 'xoc', tz: -6, clim: KLIMA.milpaalta, pvm: [4.9, 5.4, 5.8, 5.5, 5.2, 4.6, 4.6, 4.6, 4.3, 4.5, 4.7, 4.6] }
+  xochimilco: { n: 'Xochimilco', lat: 19.26, lon: -99.1, reg: 'xoc', tz: -6, clim: KLIMA.xochimilco },
+  tlacopan: { n: 'Tlacopan', lat: 19.46, lon: -99.19, reg: 'xoc', tz: -6, clim: KLIMA.tlacopan },
+  milpaalta: { n: 'Malacachtepec', lat: 19.19, lon: -99.02, reg: 'xoc', tz: -6, clim: KLIMA.milpaalta }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });

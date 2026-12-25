@@ -1,5 +1,6 @@
 STECKBRIEF (25.12.2026)
 Kürzel: xoc. Stand: Phase 1 und 2 fertig, Phase 2b (erstes Bild) begonnen.
+Farben (David, 25.12.2026): bunt und abstrakt aus dem Farbtopf. Hintergrund altrosa, Wasser indigo, Ufer ocker (nicht türkis, das liest sich als Wasser), Erde fast schwarz, geflochtene Ränder, Dach, Stege und Boot in zinnober, terrakotta, ocker und papier, Hüttenwände meer.
 Idee: Schmale Beetinseln am Ufer eines Sees aus klarem Quellwasser, im Jahr 1490. Die Erde kommt vom Grund des Kanals: Wer Schlamm schöpft, düngt, zieht Setzlinge an und baut neues Land.
 Grundriss (David, 3c): hinten das Ufer mit Haus, Maisspeicher und Dampfbad, davor drei schmale Beetstreifen im See, dazwischen Kanäle, Stege vom Ufer. Weiden an den Kanten.
 Eigene Mechanik: 1. Schlamm schöpfen vom Boot, zum Düngen und für neues Land; dazu Setzlinge in Schlammwürfeln. 2. Wasser von unten: Die Beete ziehen Wasser aus dem Kanal, gegossen wird nur in der Trockenzeit mit der Schale. Wer den Kanal vergisst: Er verschlammt langsam, die Beete werden trockener, das Boot kommt schlechter durch. 3. Der Kanal hält die kältesten Nächte ab.

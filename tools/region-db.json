@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.87",
-    "generatedAt": "2026-12-25T22:23:28.630Z",
+    "generatedAt": "2026-12-25T22:26:28.383Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -19035,14 +19035,14 @@
         ],
         "col": {
           "wall": [
-            "#d45c2a",
+            "#6fb0b5",
             "#f5ebd2",
-            "#6fb0b5"
+            "#d45c2a"
           ],
           "roof": [
-            "#f4c030",
+            "#f5ebd2",
             "#f0c49b",
-            "#f5ebd2"
+            "#d98d96"
           ],
           "door": [
             "#2a4468",
@@ -19061,8 +19061,8 @@
           "door": "einfach",
           "win": "kein",
           "col": {
-            "wall": "#d45c2a",
-            "roof": "#f4c030",
+            "wall": "#6fb0b5",
+            "roof": "#f5ebd2",
             "door": "#2a4468",
             "frame": "#1c1716"
           }
@@ -19103,7 +19103,7 @@
             "meer",
             "ocker"
           ],
-          "rasen": "meer",
+          "rasen": "ocker",
           "horizont": "altrosa"
         },
         "ui": {
@@ -19147,11 +19147,11 @@
         ],
         "path": "#d45c2a",
         "lawn": {
-          "win": "#6fb0b5",
-          "spr": "#6fb0b5",
-          "sum": "#6fb0b5",
-          "dry": "#6fb0b5",
-          "aut": "#6fb0b5",
+          "win": "#f4c030",
+          "spr": "#f4c030",
+          "sum": "#f4c030",
+          "dry": "#f4c030",
+          "aut": "#f4c030",
           "side": "#eb3626"
         }
       },
@@ -20812,7 +20812,7 @@
             ],
             "muster": true,
             "steg": [
-              "ocker",
+              "zinnober",
               "terrakotta"
             ],
             "glanz": "meer",
@@ -20842,8 +20842,8 @@
             "door": "einfach",
             "win": "kein",
             "col": {
-              "wall": "#d45c2a",
-              "roof": "#f4c030",
+              "wall": "#6fb0b5",
+              "roof": "#f5ebd2",
               "door": "#2a4468",
               "frame": "#1c1716"
             },

@@ -8,7 +8,7 @@ REGDEF.xoc = (S) => ({
   grund: { rasen: 'Jeder Fußbreit ist Beet oder Ufer.', strom: 'Es ist das Jahr 1490.', hahn: 'Das Wasser liegt gleich nebenan im Kanal.', speicher: 'Der Kanal ist immer voll.', hecken: 'Am Ufer stehen Weiden.', katzen: 'Hauskatzen gibt es in Amerika noch nicht.', baeume: 'Noch im Bau.' },
   g0: () => ({
     name: 'Nochinan', loc: 'xochimilco', lawn: { w: 14.4, d: 13.5 }, trees: [],
-    shed: { x: -4.7, z: -5.05, kit: { size: 'mittel', wall: 'rohr', roof: 'sattel', cover: 'stroh', door: 'einfach', win: 'kein', col: { wall: TOPF.terrakotta, roof: TOPF.ocker, door: TOPF.indigo, frame: TOPF.tinte }, solar: 0 } },
+    shed: { x: -4.7, z: -5.05, kit: { size: 'mittel', wall: 'rohr', roof: 'sattel', cover: 'stroh', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.papier, door: TOPF.indigo, frame: TOPF.tinte }, solar: 0 } },
     heap: { x: 6.2, z: -5.9 }, paths: [],
     wald: [[-6.3, 5.4], [-6.3, 3], [-6.3, 0.6], [-1.5, -0.1], [3.3, -0.1], [3.3, 5.4], [-6.75, -2.4]].map(([x, z], i) => ({ k: 'ahuejote', x, z, y: 2016 - (i * 3) % 4, d: 100 })),
     beds: [
@@ -18,16 +18,16 @@ REGDEF.xoc = (S) => ({
     ], deko: []
   }),
   shedStyle: 'xacalli',
-  shed: { wall: ['rohr'], roof: ['sattel'], cover: ['stroh'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.terrakotta, TOPF.papier, TOPF.meer], roof: [TOPF.ocker, TOPF.stroh, TOPF.papier], door: [TOPF.indigo, TOPF.papier], frame: [TOPF.tinte, TOPF.dunkelholz] }, kit: { size: 'mittel', wall: 'rohr', roof: 'sattel', cover: 'stroh', door: 'einfach', win: 'kein', col: { wall: TOPF.terrakotta, roof: TOPF.ocker, door: TOPF.indigo, frame: TOPF.tinte } } },
+  shed: { wall: ['rohr'], roof: ['sattel'], cover: ['stroh'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.meer, TOPF.papier, TOPF.terrakotta], roof: [TOPF.papier, TOPF.stroh, TOPF.altrosa], door: [TOPF.indigo, TOPF.papier], frame: [TOPF.tinte, TOPF.dunkelholz] }, kit: { size: 'mittel', wall: 'rohr', roof: 'sattel', cover: 'stroh', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.papier, door: TOPF.indigo, frame: TOPF.tinte } } },
   start: undefined, view: { az: 135 }, edge: {}, house: undefined,
-  gelaende: { kanal: { ufer: 5, streifen: 3.4, kanal: 1.4, rand: 0.7, farben: { land: 'tinte', pfahl: 'tinte', ruten: ['zinnober', 'ocker', 'terrakotta'], muster: true, steg: ['ocker', 'terrakotta'], glanz: 'meer', boot: 'zinnober', innen: 'tinte', bug: 'ocker', dach: 'zinnober' } } },
+  gelaende: { kanal: { ufer: 5, streifen: 3.4, kanal: 1.4, rand: 0.7, farben: { land: 'tinte', pfahl: 'tinte', ruten: ['zinnober', 'ocker', 'terrakotta'], muster: true, steg: ['zinnober', 'terrakotta'], glanz: 'meer', boot: 'zinnober', innen: 'tinte', bug: 'ocker', dach: 'zinnober' } } },
   farben: {
     liste: ['papier', 'tinte', 'altrosa', 'indigo', 'meer', 'zinnober', 'ocker', 'dunkelholz', 'terrakotta', 'waldgruen', 'maigruen', 'stroh'],
     horizont: 'altrosa',
-    abstrakt: { farben: ['papier', 'tinte', 'altrosa', 'indigo', 'meer', 'ocker'], rasen: 'meer', horizont: 'altrosa' },
+    abstrakt: { farben: ['papier', 'tinte', 'altrosa', 'indigo', 'meer', 'ocker'], rasen: 'ocker', horizont: 'altrosa' },
     ui: { ton: 'meer', akzent: 'zinnober', gut: 'waldgruen', gold: 'ocker', wasser: 'indigo' },
     kleid: { top: ['papier', 'stroh', 'altrosa', 'zinnober', 'indigo', 'ocker'], pantsC: ['papier', 'stroh', 'meer', 'indigo', 'zinnober', 'maigruen'], boots: ['dunkelholz', 'terrakotta', 'stroh', 'ocker', 'zinnober', 'tinte'] }
   },
-  ground: { soil: [TOPF.dunkelholz, TOPF.tinte], path: TOPF.terrakotta, lawn: { win: TOPF.meer, spr: TOPF.meer, sum: TOPF.meer, dry: TOPF.meer, aut: TOPF.meer, side: TOPF.zinnober } },
+  ground: { soil: [TOPF.dunkelholz, TOPF.tinte], path: TOPF.terrakotta, lawn: { win: TOPF.ocker, spr: TOPF.ocker, sum: TOPF.ocker, dry: TOPF.ocker, aut: TOPF.ocker, side: TOPF.zinnober } },
   scene: { sky: [TOPF.altrosa, TOPF.indigo], hemi: [TOPF.papier, TOPF.dunkelholz], sun: TOPF.papier, hill: [TOPF.altrosa, TOPF.indigo], haze: TOPF.papier, hills: [] }
 });
