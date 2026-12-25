@@ -17,7 +17,7 @@ const tipNorm = (s) => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
 const tipZiel = (t) => (t && t.closest ? t.closest('button,[role=button],[role=slider],[data-tip],[title],input[aria-label]') : null);
 const tipText = (el) => {
   if (el.title) { if (!el.dataset.tip) el.dataset.tip = el.title; if (!el.getAttribute('aria-label') && !el.innerText.trim()) el.setAttribute('aria-label', el.title); el.removeAttribute('title'); } // sonst zeigt der Browser seinen eigenen dazu
-  const t = el.dataset.tip || el.getAttribute('aria-label') || '', neu = t && !tipNorm(el.innerText).includes(tipNorm(t)) ? t : '', k = el.dataset.taste;
+  const t = el.dataset.tip || el.getAttribute('aria-label') || '', neu = t && (el.classList.contains('nurZ') || !tipNorm(el.innerText).includes(tipNorm(t))) ? t : '', k = el.dataset.taste;
   return k && MAUS.matches ? (neu || t || el.innerText.trim()).replace(/\.$/, '') + ' (Taste ' + k + ')' : neu;
 };
 const tipPlan = (el, ms) => { clearTimeout(tipT); const t = tipText(el); if (t) tipT = setTimeout(() => { if (el.isConnected) tipAuf(el, esc(tipText(el))); }, ms); };

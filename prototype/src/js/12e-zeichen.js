@@ -19,3 +19,28 @@ const TUNZ = {
 };
 const tunZ = (wort) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (Object.values(TUNZ).find((z) => z[1].split(' ').includes(wort.replace(' ', '_'))) || TUNZ.haken)[0] + '</svg>';
 const tunKnopf = (wort, attr, art) => '<button class="czGo' + (art ? ' ' + art : '') + '" ' + attr + ' aria-label="' + esc(wort) + '" data-tip="' + esc(wort) + '"><i>' + tunZ(wort) + '</i></button>';
+// ---------- Knöpfe in Fenstern und Leisten: ein Zeichen statt des Worts (Spieletest 4, Punkt 80) ----------
+// Nur häufige, eindeutige Handlungen. Der Code schreibt weiter das Wort in den Knopf; steht es hier, zeigt der Knopf das Zeichen, und das Wort bleibt
+// für Vorleseprogramme, Maus und langes Drücken. Was etwas entfernt (.weg), behält sein Wort und bekommt die Tonne dazu. Liste: docs/stil/oberflaeche.md
+const KNOPFZ = {
+  haken: [TUNZ.haken[0], ['Fertig']],
+  schieben: ['<path d="M12 3v18M3 12h18M9.500 5.500L12 3l2.500 2.500M9.500 18.500L12 21l2.500-2.500M5.500 9.500L3 12l2.500 2.500M18.500 9.500L21 12l-2.500 2.500"/>', ['Umsetzen', 'Station umsetzen']],
+  drehen: ['<path d="M20 12a8 8 0 1 1-2.500-5.800M18.500 2.500v4h-4"/>', ['Drehen', 'Drehen ›']],
+  drehenL: ['<path d="M4 12a8 8 0 1 0 2.500-5.800M5.500 2.500v4h4"/>', ['‹ Drehen']],
+  zurueck: ['<path d="M8.500 4L3.500 9l5 5M4 9h10.500a5.500 5.500 0 0 1 0 11H9"/>', ['Rückgängig', 'Letzten Schnitt zurück']],
+  wuerfel: ['<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.500 8.500v.01M15.500 8.500v.01M12 12v.01M8.500 15.500v.01M15.500 15.500v.01"/>', ['Neu würfeln', 'Würfeln', 'Zufall']],
+  strom: ['<path d="M13 2.500L5 13.500h6l-1 8 8-11h-6z"/>', ['Stromkarte']],
+  pinsel: ['<path d="M20.500 3.500c-4 1-9 5-11 9l2 2c4-2 8-7 9-11zM8.500 14c-2.500 0-3.500 1.500-3.500 3.500 0 1.500-.8 2.500-2 3 3.500 1 7.500 0 7.500-4z"/>', ['Aussehen', 'Malen']],
+  auge: [TUNZ.auge[0], ['Ansehen']],
+  napf: [TUNZ.napf[0], ['Futter nachfüllen']],
+  weg: ['<path d="M4 7h16M9 7V4h6v3M6.500 7l1 13.500h9l1-13.500M10.500 11v5.500M13.500 11v5.500"/>', []]
+};
+const knopfZ = (p) => '<svg class="kz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+const knopfZeichen = () => document.querySelectorAll('.btn:not(:has(svg)),#objMenu button:not(:has(svg)),#placeBar button:not(:has(svg))').forEach((b) => {
+  const t = b.textContent.trim(); if (!t) return;
+  if (b.classList.contains('weg') || t === 'Abbauen') { b.insertAdjacentHTML('afterbegin', knopfZ(KNOPFZ.weg[0])); b.classList.add('kzW'); return; }
+  const z = Object.values(KNOPFZ).find((q) => q[1].includes(t)); b.classList.toggle('nurZ', !!z); if (!z) return;
+  const wort = b.getAttribute('aria-label') || t.replace(/[‹›]/g, '').trim(); b.setAttribute('aria-label', wort); b.dataset.tip = b.dataset.tip || b.title || wort;
+  b.innerHTML = knopfZ(z[0]) + '<span>' + esc(t) + '</span>';
+});
+new MutationObserver(knopfZeichen).observe(document.body, { childList: true, subtree: true }); // läuft vor dem nächsten Bild, das Wort blitzt also nicht auf

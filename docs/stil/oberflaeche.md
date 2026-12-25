@@ -70,3 +70,26 @@ Schriftstärken: 400, 600, 800. Ausnahmen sind nur der Druck, Schrift in gezeich
   - **schmal** (`max-width:820px` und hochkant, `schmal`/`mq` im Code): Das Blatt kommt von unten und hat einen Griff.
   - **breit** (Rechner, Tablet, Handy quer): Die Zeichen stehen in einer kurzen Leiste unten in der Mitte, das Blatt schwebt rechts und schließt mit ×, Esc oder einem zweiten Klick. Der Garten rückt zur Seite (`vp.s`), Meldungen und die Figur sprechen oben in der Mitte.
 - Neue Regeln für das Handy gelten ohne Media-Query auch am Rechner. In die beiden Blöcke am Ende von `shell.html` gehört nur, was wirklich anders liegt.
+
+## Zeichen (seit `v0.86`)
+
+Jedes Zeichen bedeutet überall dasselbe. Der Code schreibt das Wort in den Knopf; steht es in `KNOPFZ` (`12e-zeichen.js`), zeigt der Knopf das Zeichen. Das Wort kommt mit der Maus, bei langem Drücken und in Vorleseprogrammen.
+
+| Zeichen | bedeutet |
+|---|---|
+| Haken | Fertig, erledigt. Grün: alles ist schon gespeichert |
+| × | Schließen, ohne dass etwas offen ist |
+| Vier Pfeile | an einen anderen Platz umsetzen |
+| Kreispfeil | drehen (rechts herum, gespiegelt links herum) |
+| Pfeil zurück | letzten Schritt rückgängig |
+| Würfel | neu würfeln |
+| Blitz | Stromkarte |
+| Pinsel | Aussehen, Malen |
+| Auge | ansehen |
+| Napf | Futter nachfüllen |
+| Tonne, immer mit Wort | abbauen, entfernen, löschen |
+| Lupe | Schnellsuche |
+
+Dazu kommen die Zeichen der Aufgaben (`TUNZ`, gleiche Datei). Ein Wort bleibt, wo etwas verloren geht, wo die Handlung selten ist oder wo sie nur an dieser Stelle vorkommt. Neue Zeichen erst hier und in `KNOPFZ` eintragen.
+
+**Schnellsuche (`92b-suche.js`):** Neues in „Bauen“ kommt in `bauenItems`, Neues im Menü in `smItems`, dann ist es auch in der Suche. Fenster, die man sonst nur an einem Ding im Garten öffnet, in `sucheListe` eintragen; verwandte Wörter in `SUCHW`.

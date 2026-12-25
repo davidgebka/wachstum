@@ -95,3 +95,12 @@ test('84 Falten und Wangen sind eigene Schalter; ältere Figuren sehen aus wie v
     return { alt: F({ face: 'reif' }), ohne: F({ face: 'reif', falten: false }), wach: F({ face: 'wach', falten: true, wangen: false }), schlicht: F({}) }; });
   expect(r.alt).toEqual([true, true, 'reif']); expect(r.ohne).toEqual([false, true, 'reif']); expect(r.wach).toEqual([true, false, 'wach']); expect(r.schlicht.slice(0, 2)).toEqual([false, true]);
 });
+
+test('80 Zeichen statt Text: das Wort bleibt für Vorleser und langes Drücken, Entfernen behält sein Wort', async ({ page }) => {
+  await open(page); const tx = (f) => page.evaluate((s) => window.__api.tx(new Function('o', 'return ' + s)), f);
+  await tx('o.ACT.reset()'); const neu = page.getByRole('button', { name: 'Neu würfeln' }), weg = page.locator('#dlg .btn.weg');
+  await expect(neu).toHaveClass(/nurZ/); await expect(neu.locator('svg')).toBeVisible(); expect((await neu.boundingBox()).width).toBeLessThan(70); expect((await neu.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await expect(weg.locator('svg')).toBeVisible(); expect((await weg.boundingBox()).width).toBeGreaterThan(100); await expect(weg).toHaveText(/löschen/);
+  await neu.hover(); await expect(page.locator('#tipp')).toContainText('Neu würfeln');
+  await neu.click(); await expect(page.getByRole('button', { name: 'Neu würfeln' })).toHaveClass(/nurZ/); // auch nach dem Neuzeichnen
+});

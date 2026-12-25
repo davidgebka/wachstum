@@ -4,7 +4,7 @@
 - **Späterer Stand:** ab Punkt 77 gelesen bei `e101743` (v0.82). Die Punkte 74 bis 76 sind dort noch offen.
 - **Gerät:** Handy (Android, Chrome), Punkt 83 am Computer
 - **Nummerierung:** läuft nach dem dritten Test (54 bis 73, `docs/spieletest-3.md`) weiter und beginnt bei 74.
-- **Stand:** 74, 75, 78 und 82 sind mit `v0.83` behoben, 76, 77, 79, 83 und 84 mit `v0.84`. 81 mit `v0.85`. 80 ist eingeplant (Roadmap, Etappe Q).
+- **Stand:** 74, 75, 78 und 82 sind mit `v0.83` behoben, 76, 77, 79, 83 und 84 mit `v0.84`. 81 mit `v0.85` und 80 mit `v0.86` (Roadmap, Etappe Q).
 
 „Beobachtung“ und „Wunsch“ stammen aus dem Test. „Im Code“ wurde nur nachgelesen, außer wo „nachgestellt“ dabeisteht. „Idee“ und „Zu bedenken“ kamen beim Sammeln dazu und sind nicht entschieden. Pfade gelten ab `prototype/src/js/`.
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 25. Dezember 2026, `v0.85`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 25. Dezember 2026, `v0.86`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -26,7 +26,7 @@
 | **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | ✅ 24.12. (`v0.72`) |
 | **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; in allen fünf Gärten | ✅ New York (`v0.73`), Süddeutschland (`v0.74`), Ligurien (`v0.75`), Tōhoku (`v0.76`), Südisland (`v0.77`) |
 | **T** | [Aus dem dritten Spieltest](#etappe-t--aus-dem-dritten-spieltest) (54–73): Fehler, Jahre und Weltkarte, Figur, Tiere und Roboter, Musik | von David am 25.12. freigegeben, in Arbeit |
-| **Q** | [Aus dem vierten Spieletest](#etappe-q--aus-dem-vierten-spieletest) | Q1 bis Q3 ✅ 25.12., Q4 in Arbeit |
+| **Q** | [Aus dem vierten Spieletest](#etappe-q--aus-dem-vierten-spieletest) | ✅ 25.12. |
 | **9–14** | Xochimilco, Levante, Kenia 2070, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
@@ -190,7 +190,7 @@ Grundlage sind die Punkte 74 bis 84 in [spieletest-4.md](spieletest-4.md). Von D
 
 **Q3, Schnellsuche (`v0.85`) ✅:** Lupe oben links oder Strg+K (`92b-suche.js`). Findet Bauen, Menü, Modi, Zeit, Ansichten, Aufgaben, Handgriffe, Beete, Bäume, Pflanzen, Rezepte, Tiere, Bücher und Gärten und führt sie gleich aus; versteht Tippfehler, Wortteile und verwandte Wörter. Gesperrtes nennt die Stufe. Die Einträge kommen aus denselben Listen wie die Fenster, ein Test prüft das in jeder Region.
 
-**Q4:** Zeichen statt Text (80).
+**Q4, Zeichen statt Text (`v0.86`) ✅:** Häufige, eindeutige Knöpfe zeigen überall dasselbe Zeichen (`KNOPFZ` in `12e-zeichen.js`), Entfernen behält sein Wort und bekommt die Tonne. Liste in `docs/stil/oberflaeche.md`. „Fertig“ steht in „Garten bearbeiten“ nur noch einmal.
 
 **Entschieden (E39):** Das Spiel bleibt privat und kostenlos, ohne Spenden, Werbung oder Verkauf. Ein Impressum gibt es deshalb nicht (Einschätzung, keine Rechtsberatung); ändert sich das, neu prüfen. Neue Dienste, Schriften oder Bibliotheken gehören in `ACT.recht` (`85k-mehr.js`), und beim Laden geht nichts an fremde Server.
 
