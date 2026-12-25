@@ -1,3 +1,43 @@
+STECKBRIEF (Entwurf, 25.12.2026)
+Kürzel: xochi. Stand: Phase 1 weitgehend fertig, Phase 2 wartet auf Davids Antworten auf die Fragerunde. Noch kein Code.
+Idee: Drei schmale Beetinseln in einem See aus klarem Quellwasser, im Jahr 1490. Die Erde kommt vom Grund des Kanals: Wer Schlamm schöpft, düngt, zieht Setzlinge an und baut neues Land.
+Grundriss (Vorschlag): 15 × 14 m, drei Streifen von 3 bis 3,5 m Breite, dazwischen Kanäle von 1,6 m mit Stegen; links Haus und Speicher. Weiden an den Kanten.
+Eigene Mechanik (Vorschlag): 1. Schlamm schöpfen vom Boot, auf die Beete geben oder als Saatplatte in Würfel schneiden. 2. Wasser von unten: Die Beete ziehen Wasser aus dem Kanal, gegossen wird fast nur in der Trockenzeit. Ein verschlammter Kanal versorgt sie schlechter. 3. Der Kanal hält die kältesten Nächte ab.
+Zweck der Ernte (Vorschlag): das Boot zum Markt, Tausch gegen Dinge, die es auf der Insel nicht gibt. Kein Geld.
+Gibt es hier nicht: Rasen, Strom, Wasserhahn, Regenspeicher, Eisen, Glas, Rad und Schubkarre, Katzen, Hühner, Honigbienen aus Europa, alles aus der Alten Welt.
+Entschieden (vor der Fragerunde): Jahr 1490, streng vorkolonial, Schlamm als eigene Mechanik.
+
+NACHGEFORSCHT AM 25.12.2026
+
+Klima, Normalwerte 1991–2020, Januar bis Dezember (SMN/CONAGUA, Dateien nor9120_09020, _09048, _09032, abgerufen). Eine Normalwertdatei für Xochimilco selbst fehlte unter den geprüften Nummern.
+Desviación Alta al Pedregal, 2.296 m, die nächste Station im Süden: Höchstwert 22,0 23,0 25,3 26,0 26,2 24,4 23,6 23,6 23,0 23,0 22,2 22,3; Tiefstwert 5,7 6,4 7,6 8,9 9,7 10,3 9,9 10,0 10,2 9,1 7,4 6,4; Niederschlag 8,0 7,0 9,5 15,4 46,1 125,7 166,8 177,1 174,8 68,6 9,2 1,6 mm; Regentage 1,1 0,9 1,8 3,0 8,2 14,5 18,3 19,4 18,5 8,3 1,6 0,3; Verdunstung der Wanne 97,5 93,0 111,6 97,9 105,2 115,2 114,4 114,2 100,8 95,1 86,9 70,2 mm.
+Tacubaya, 2.309 m: Höchstwert 22,2 24,3 26,2 27,5 27,3 25,7 24,7 24,6 23,7 23,4 22,8 22,4; Tiefstwert 8,3 9,5 11,1 13,1 13,7 13,8 13,0 13,2 13,1 11,8 9,9 8,4; Niederschlag 11,9 5,7 11,8 24,2 59,4 132,5 174,0 175,6 158,1 71,3 17,4 5,0 mm; Regentage 2,7 2,1 3,8 6,7 11,1 16,3 21,8 20,8 18,2 10,1 3,7 1,2.
+Milpa Alta, 2.420 m: Höchstwert 18,7 20,0 21,6 22,7 22,4 20,9 19,8 19,8 19,0 18,9 18,8 18,7; Tiefstwert 5,2 6,3 7,7 9,3 9,6 9,8 9,5 9,6 9,4 8,1 6,7 5,7; Niederschlag 8,5 8,8 17,8 31,8 55,3 116,0 124,8 154,3 142,1 63,1 17,2 9,9 mm; Regentage 1,5 1,7 2,7 5,2 8,7 14,6 16,6 18,8 16,1 8,2 3,0 1,0.
+Sonnenstunden Tacubaya im Monat: 233 233 262 239 232 181 179 177 148 191 224 227 (en.wikipedia.org, „Mexico City“, nur als Zusammenfassung gelesen). Verdunstung ET0 aus Open-Meteo und Solarwerte aus PVGIS fehlen noch (Tagesgrenze erreicht, Abruf umgeleitet).
+Folge: Fast der ganze Regen fällt von Juni bis September. Die Trockenzeit von November bis April ist mild am Tag und kalt in der Nacht.
+
+Anbau
+Mais auf den Chinampas von San Gregorio Atlapulco: Saat vom 12. März bis 5. April, am selben Tag kommt der Chili ins Saatbeet (nur Suchtreffer). Saatwürfel (chapín): rund 7 cm Kantenlänge, nach zwei bis drei Wochen verpflanzt (nur Suchtreffer). Zweite Kultur nach dem Mais: Romerito, dazu ein bis zwei Monate Pause (nur Suchtreffer). Gemüse braucht vom Verpflanzen bis zur Ernte rund drei Monate und geht fast das ganze Jahr (nur Suchtreffer). Einzelne Saatfenster für die übrigen Kulturen fehlen und werden sonst aus Klima und Temperaturgrenzen geschätzt.
+Maße: 30 × 2,5 m nach dem Codex Vergara, in Tenochtitlan 90 × 5 bis 90 × 10 m, Kanäle breit genug für ein Boot; Weide und Sumpfzypresse an den Ecken (en.wikipedia.org, „Chinampa“, gelesen). Heute bis 100 m lang und höchstens 20 m breit (nur Suchtreffer).
+Werkzeug: Grabstock huictli (ebenda).
+
+Haus
+Hütte xacalli („Haus aus Gras“): Wände aus Rohr und Lehm, Satteldach aus Stroh, gestampfter Boden (es.wikipedia.org, „Jacal“, gelesen; nicht nach Jahrhunderten getrennt). Maisspeicher cuezcomatl aus Lehm (es.wikipedia.org; im Wörterbuch aus Quellen des 16. Jahrhunderts belegt). Dampfbad temazcalli. Küche oft ein eigener Raum, Herd aus drei Steinen, metlatl zum Mahlen, comalli zum Backen (en.wikipedia.org, „Aztec cuisine“, gelesen).
+
+Tiere
+Häufigste Vögel im Umkreis von 6 km (iNaturalist, heute, abgerufen): Silberreiher, Amerikanisches Teichhuhn, Amerikanisches Blässhuhn, Nashornpelikan, Mexiko-Ente, Nachtreiher, Rubintyrann, Dohlengrackel, Grünreiher, Bindentaucher, Cassin-Königstyrann, Hausgimpel, Schmuckreiher, Brillensichler, Schwarzkopfruderente, Löffelente, Singammer, Kanadareiher, Trauertaube, Buntfalke, Rotschulterstärling. Mönchssittich und Haussperling gab es 1490 dort nicht. Stadtführer der Umweltbehörde (GuiaAves_CiudadLacustre, gelesen) nennt dazu Beryllamazilie, Breitschnabelkolibri, Rotrückendrossel, Inkatäubchen.
+Schädlinge: die Heuschrecke Sphenarium purpurascens (chapolin) ist dort häufig (iNaturalist). Weitere Schädlinge fehlen noch.
+Haustiere der Zeit: Truthahn, Hund, Ente (en.wikipedia.org, „Aztec cuisine“). Stachellose Bienen im Hochtal: kein Beleg gefunden, fallen weg.
+
+Fest und Kalender
+Etzalcualiztli Anfang Juni, zu Beginn der Regenzeit: Alle essen etzalli, einen Brei aus Mais und Bohnen (es.wikipedia.org für Termin und Gericht; Zutaten aus Allgemeinwissen, Quelle nachtragen). Die Kälte beginnt nach dem Florentiner Kodex im Monat Ochpaniztli, also im September (Wörterbuch, Eintrag cetl).
+Markt: großer Markttag jeden fünften Tag in Tlatelolco (nur Suchtreffer), Frisches kam mit dem Boot aus Xochimilco (nur Suchtreffer).
+
+Sprache
+Das Online Nahuatl Dictionary (University of Oregon, S. Wood) nennt zu jedem Wort Belege aus dem 16. und 17. Jahrhundert. Brauchbar für Sprüche, wörtlich belegt: „in tona, in ceoa“ (es ist warm, es ist kalt) · „cenca chicahuac yn manca quiyahuitl“ (es regnete sehr stark) · „ye tlathui ye tzatzi yn totome“ (es wird Tag, die Vögel rufen schon) · „ma oc ximocevi“ (ruh dich aus) · „tlaceliya“ (alles wird grün) · „xictlaça in nopalli“ (pflanze Kakteen) · Rätsel: „Zazan tleino, huipiltitich. Tomatl.“ (Was hat ein Hemd an? Die grüne Tomate.) Freie Sätze werden aus belegten Wörtern und Formen gebaut, prüfen kann sie hier niemand, der Nahuatl spricht. Der Satz „In ātl quintlapohua in quilitl“ aus Abschnitt 14 ist verdächtig und kommt nicht ins Spiel.
+
+Nicht erreichbar: die Schriften der UNAM (historicas.unam.mx, ru.dgb.unam.mx) und die Texte des Florentiner Kodex bei Getty, die erst im Browser geladen werden.
+
 # Recherche-Dossier: Traditionelle Chinampa-Garteninsel am See von Xochimilco (ca. 1460–1515)
 
 Dieses Dossier liefert eine quellenbasierte Arbeitsgrundlage für das Gartenspiel „Wachstum“ über eine bäuerliche *chinampero*-Familieninsel im Süßwasserbecken von Xochimilco vor der spanischen Eroberung. Es trennt durchgängig zwischen archäologisch oder historisch belegten Fakten, plausiblen Rekonstruktionen für das Spieldesign und ausdrücklich als (nicht belegt) oder (fehlt) markierten Datenlücken. Zwei wesentliche Einschränkungen gelten vorab: Erstens war die vollständige amtliche SMN/CONAGUA-Normalwertdatei (1991–2020) für Stationen in Xochimilco oder Tacubaya im Rahmen dieser Auswertung nicht direkt abrufbar1, weshalb neben einem offiziellen April-Wert2 nur Sekundärwiedergaben und Aggregatoren vorlagen. Zweitens lagen die vollständigen Nahuatl-Originaltexte landwirtschaftlicher Sprichwörter aus dem *Florentine Codex* nicht im Volltext vor3.
