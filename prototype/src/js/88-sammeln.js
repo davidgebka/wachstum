@@ -17,7 +17,7 @@ const dlgHead = (root) => {
 // Das Signal „close“ kommt erst nach dem Schließen an. Öffnet sich gleich das nächste Fenster, wird das alte hier fertig aufgeräumt,
 // und das verspätete Signal gilt nicht mehr (sonst hielt es zum Beispiel die Vorschau der Figur an).
 const dlgZu = () => { const f = dlgClose; dlgClose = null; if (f) f(); };
-const modal = (html, bind, onClose) => { if (!dlg.open) dlgZu(); dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); sperrZeile($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
+const modal = (html, bind, onClose) => { if (!dlg.open) dlgZu(); dlg.classList.remove('wide', 'suche'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); sperrZeile($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
 // Knöpfe mit data-act wirken in jedem Fenster von selbst, wie in der Leiste; wer sich selbst verdrahtet hat, bleibt dabei
 $('#dlgIn').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && !b.onclick && ACT[b.dataset.act]) ACT[b.dataset.act](b); });
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });

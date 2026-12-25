@@ -1,0 +1,42 @@
+const { test, expect } = require('@playwright/test');
+const { open } = require('./helpers');
+const { rechner } = require('./rechnen');
+const { REGIONEN } = require('./pruefregionen');
+
+// Spieletest 4, Punkt 81: Schnellsuche für alles
+test('Suche: jeder Eintrag aus Bauen und Menü ist in jeder Region zu finden', () => {
+  for (const region of REGIONEN) {
+    const r = rechner({ region }), fehlt = r.jetzt((s) => window.__E(s), `(() => { const L = sucheListe(), T = L.map((e) => e.t), such = (t) => suTreffer(L, t).flatMap((g) => g[0] ? [] : g[1]).map((e) => e.t);
+      const soll = bauenItems().filter(([g]) => g !== 'Gibt es hier nicht').concat(smItems().map(([g, x]) => [g, x.map((y) => [y[1]])])).flatMap(([, x]) => x.map((y) => y[0].replace(' · Neu!', '')));
+      return soll.filter((t) => !T.includes(t) || !such(t).slice(0, 5).includes(t)); })()`);
+    expect(fehlt, region).toEqual([]);
+  }
+});
+
+test('Suche: Tippfehler, Wortteile, Umlaute und verwandte Wörter', () => {
+  const r = rechner({ region: 'sued' }), T = (q) => JSON.parse(r.jetzt((s) => window.__E(s), `JSON.stringify(suTreffer(sucheListe(), ${JSON.stringify(q)}))`));
+  const erste = (q, n = 3) => T(q).flatMap((g) => g[1]).slice(0, n).map((e) => e.t).join(' | ');
+  for (const w of ['scheune', 'Gartenhaus', 'laube', 'schupen']) expect(erste(w)).toContain('Schuppen');
+  for (const w of ['fruehbeet', 'frühbeet', 'fruhbeet', 'gewächshaus', 'gewaechshuas']) expect(erste(w)).toContain('Frühbeet');
+  expect(erste('datnschutz', 1)).toBe('Datenschutz & Quellen'); expect(erste('frisur', 1)).toBe('Figur anpassen'); expect(erste('ligurien', 1)).toBe('Ligurien');
+  expect(erste('gemüsebeet', 6)).toContain('Gemüsebeet');
+  const nichts = T('qwxzv'); expect(nichts[0][0]).toContain('Nichts'); expect(nichts[0][1]).toHaveLength(3);
+});
+
+test('Suche: Gesperrtes nennt die Stufe, die es freischaltet', () => {
+  const r = rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: 'sued', st: {}, stufen: true, unlocks: { allFree: false, items: {} } }) } });
+  const zu = r.jetzt(() => window.__E("sucheListe().filter((e) => e.zu).map((e) => e.zu)"));
+  expect(zu.length).toBeGreaterThan(5); expect(zu.some((t) => /^Ab Stufe \S/.test(t))).toBe(true);
+});
+
+test('Suche: Strg+K, Pfeile, Enter, Esc und Zuletzt benutzt', async ({ page }) => {
+  await open(page); const ein = page.locator('#suIn');
+  await page.keyboard.press('Control+k'); await expect(ein).toBeFocused();
+  await page.keyboard.press('Escape'); await expect(ein).toBeHidden();
+  await page.click('#suchBtn'); await ein.fill('schuppen'); await expect(page.locator('.suR').first()).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowDown'); await expect(page.locator('.suR').nth(1)).toHaveAttribute('aria-selected', 'true');
+  await ein.fill('datenschutz'); await page.keyboard.press('Enter'); await expect(page.locator('#dlgT')).toContainText('Datenschutz'); await expect(page.locator('#dlg')).not.toHaveClass(/suche/);
+  await page.keyboard.press('Escape'); await page.keyboard.press('Control+k'); await expect(page.locator('.suR').first()).toContainText('Datenschutz');
+  // weitreichende Handlungen fragen weiter nach
+  await ein.fill('neuen garten anfangen'); await page.keyboard.press('Enter'); await expect(page.locator('#dlg')).toBeVisible(); await expect(page.locator('#dlg .btnrow button').first()).toBeVisible();
+});

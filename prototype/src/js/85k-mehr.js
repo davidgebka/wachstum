@@ -57,11 +57,12 @@ ACT.bauen = (gruppe) => {
     + secs.map(([g, items], gi) => '<section data-g="' + esc(g) + '"><div class="mehrGrp">' + esc(g) + '</div><div class="tourPick">'
       + items.map(([t, s, , zu, ico], ii) => '<button data-bg="' + gi + '" data-bi="' + ii + '"' + (zu ? ' disabled data-sperr="' + esc(s.replace('Gesperrt: ', '')) + '"' : '') + (ico ? ' class="mitIco"' : '') + '>' + (ico ? '<i>' + ico + '</i>' : '') + '<b>' + esc(t) + '</b><span>' + esc(s) + '</span></button>').join('') + '</div></section>').join('') + '<div class="note" id="bauLeer" hidden>Nichts gefunden.</div>';
   modal(h, (el) => {
+    const E = secs.map(([g, items]) => items.map(([t, x]) => ({ t, s: x, g }))); // dieselbe unscharfe Suche wie überall (92b-suche.js)
     const zeig = () => {
-      let n = 0; el.querySelectorAll('section').forEach((s) => { let m = 0; s.querySelectorAll('[data-bg]').forEach((b) => { const an = (!fil || s.dataset.g === fil) && (!such || (s.dataset.g + ' ' + b.textContent).toLowerCase().includes(such)); b.hidden = !an; if (an) m++; }); s.querySelectorAll('.sperr').forEach((p) => { p.hidden = !!such && !p.textContent.toLowerCase().includes(such); if (!p.hidden && (!fil || s.dataset.g === fil)) m++; }); s.hidden = !m; n += m; });
+      let n = 0; el.querySelectorAll('section').forEach((s) => { let m = 0; s.querySelectorAll('[data-bg]').forEach((b) => { const an = (!fil || s.dataset.g === fil) && (!such || suWert(E[+b.dataset.bg][+b.dataset.bi], such) > 0); b.hidden = !an; if (an) m++; }); s.querySelectorAll('.sperr').forEach((p) => { p.hidden = !!such && !suNorm(p.textContent).includes(suNorm(such)); if (!p.hidden && (!fil || s.dataset.g === fil)) m++; }); s.hidden = !m; n += m; });
       el.querySelector('#bauLeer').hidden = n > 0; el.querySelectorAll('[data-bf]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.bf === fil));
     };
-    el.querySelector('#bauSuch').oninput = (e) => { such = e.target.value.trim().toLowerCase(); if (such) fil = ''; zeig(); };
+    el.querySelector('#bauSuch').oninput = (e) => { such = e.target.value.trim(); if (such) fil = ''; zeig(); };
     el.querySelectorAll('[data-bf]').forEach((b) => { b.onclick = () => { fil = b.dataset.bf; such = el.querySelector('#bauSuch').value = ''; zeig(); }; });
     el.querySelectorAll('[data-bg]').forEach((b) => { b.onclick = secs[+b.dataset.bg][1][+b.dataset.bi][2]; }); zeig();
   });
@@ -78,47 +79,37 @@ ACT.recht = () => modal('<h2 id="dlgT">Datenschutz & Quellen</h2><div class="rec
   + '<h3>Quellen und Lizenzen</h3><ul class="infoList"><li>' + wetterQ() + ', für das Spiel gemittelt und gerundet. Grundlage der Klimawerte: ERA5 und ERA5-Land, Copernicus Climate Change Service</li>'
   + '<li>Weltkarte: ' + linkA('https://www.naturalearthdata.com/', 'Natural Earth') + ', gemeinfrei</li><li>Schrift: Manrope, ' + linkA('lib/manrope-LICENSE.txt', 'SIL Open Font License') + '</li><li>3D-Bild: three.js, ' + linkA('lib/three-LICENSE.txt', 'MIT-Lizenz') + '</li>'
   + '<li>Pflanzen, Böden und Ernten: ' + linkA('https://github.com/davidgebka/wachstum/blob/claude/vigilant-curie-2dicyl/docs/modell.md', 'alle Quellen im Einzelnen') + '</li></ul></div>');
+// Einträge des Menüs: [Bereich, [[Kennung, Name, Zeile darunter]]]; daraus entstehen das Fenster und die Schnellsuche (92b-suche.js)
+const smItems = () => { const neu = !!st.infoSeen && st.infoSeen !== INFO.version; return [
+  ['Figur & Aussehen', [['chrEdit', 'Figur anpassen', 'Aussehen, Kleidung und Name von ' + chrNow().name], tierGibt() ? ['tiere', tierTitel(), 'Aufnehmen, Namen geben, aussuchen, wie sie aussehen'] : null, ['darst', 'Darstellung', 'Farbpalette und Technik']]],
+  ['Einstellungen', [['stufen', 'Gärtner-Stufe: ' + GSTUFE[gstufe()], stufenAn() ? 'Was dazugekommen ist, was als Nächstes kommt, alles freischalten' : 'Alles ist frei. Hier kannst du mit Stufen spielen'],
+    GIBT.wasser ? ['autoW', autoWater ? GIESSER[3] : 'Ich gieße selbst', 'Tippen zum Umschalten'] : null,
+    ['realwx', 'Echtes Wetter laden', 'Messwerte und Vorhersage für ' + locNow().n + ' von Open-Meteo. Gesendet wird nur die Lage des Orts'], ['realCal', 'Echter Kalender ' + (st.realCal ? '(an)' : '(aus)'), 'Das Gartenjahr folgt dem heutigen Datum']]],
+  ['Hilfe & Info', [['tour', isCozy() ? 'Tutorial öffnen' : 'Kurze Tour starten', 'Die wichtigsten Handgriffe noch einmal zeigen'], ['info', 'Version ' + INFO.version + (neu ? ' · Neu!' : ''), 'Neuerungen, frühere Versionen und Pläne'],
+    ['recht', 'Datenschutz & Quellen', 'Was gespeichert wird, woher Daten und Schrift kommen'], ['reset', 'Neuen Garten anfangen', 'Einen neuen Startgarten würfeln und von vorn beginnen']]]
+].map(([g, L]) => [g, L.filter(Boolean)]); };
+const smLos = (a) => {
+  if (a === 'autoW') { CMD.autoWater(!autoWater); st.wAsk = 1; ACT.sysMenu(); renderPanel(); return; }
+  zuDlg(); if (a === 'info') { infoOpen(); return; } if (ACT[a]) ACT[a]();
+};
 // Einheitliches System-Menü „⋯“ neben der Weltkarte (Phase 2)
 ACT.sysMenu = () => {
-  const neu = !!st.infoSeen && st.infoSeen !== INFO.version;
-  const h = '<h2 id="dlgT">Menü & Einstellungen</h2>'
-    + '<div class="mehrGrp">Figur & Aussehen</div><div class="tourPick">'
-    + '<button data-sm="chrEdit"><b>Figur anpassen</b><span>Aussehen, Kleidung und Name von ' + esc(chrNow().name) + '</span></button>'
-    + (tierGibt() ? '<button data-sm="tiere"><b>' + tierTitel() + '</b><span>Aufnehmen, Namen geben, aussuchen, wie sie aussehen</span></button>' : '')
-    + '<button data-sm="darst"><b>Darstellung</b><span>Farbpalette und Technik</span></button>'
-    + '</div>'
+  const [FI, EI, HI] = smItems(), grp = ([g, L], vor) => '<div class="mehrGrp">' + g + '</div>' + (vor || '') + '<div class="tourPick">' + L.map(([k, t, x]) => '<button data-sm="' + k + '"><b>' + esc(t) + '</b><span>' + esc(x) + '</span></button>').join('') + '</div>';
+  const h = '<h2 id="dlgT">Menü & Einstellungen</h2>' + grp(FI)
     + '<div class="mehrGrp">Klang & Musik</div>'
     + '<label class="sysRow"><span>Musik</span><input type="checkbox" id="smMus"' + (st.music ? ' checked' : '') + '></label>'
     + '<label class="sysRow"><span>Geräusche (Vögel, Arbeit, Wetter)</span><input type="checkbox" id="smAmb"' + (st.sound ? ' checked' : '') + '></label>'
     + '<div class="sysSliders"><label class="fld"><span>Lautstärke Musik</span><input type="range" id="smVolM" min="0" max="1" step="0.05" value="' + (st.vol ? st.vol.m : 0.6) + '"></label>'
     + '<label class="fld"><span>Lautstärke Geräusche</span><input type="range" id="smVolS" min="0" max="1" step="0.05" value="' + (st.vol ? st.vol.s : 0.6) + '"></label></div>'
-    + '<div class="mehrGrp">Einstellungen</div><div class="tourPick">'
-    + '<button data-sm="stufen"><b>Gärtner-Stufe: ' + GSTUFE[gstufe()] + '</b><span>' + (stufenAn() ? 'Was dazugekommen ist, was als Nächstes kommt, alles freischalten' : 'Alles ist frei. Hier kannst du mit Stufen spielen') + '</span></button>'
-    + (!GIBT.wasser ? '' : '<button data-sm="autoW"><b>' + (autoWater ? GIESSER[3] : 'Ich gieße selbst') + '</b><span>Tippen zum Umschalten</span></button>')
-    + '<button data-sm="realwx"><b>Echtes Wetter laden</b><span>Messwerte und Vorhersage für ' + esc(locNow().n) + ' von Open-Meteo. Gesendet wird nur die Lage des Orts</span></button>'
-    + '<button data-sm="realCal"><b>Echter Kalender ' + (st.realCal ? '(an)' : '(aus)') + '</b><span>Das Gartenjahr folgt dem heutigen Datum</span></button>'
-    + '</div><div class="note">' + wetterQ() + '</div>'
-    + '<div class="mehrGrp">Hilfe & Info</div><div class="note">Was macht dieser Knopf? Mit der Maus kurz darauf bleiben, auf dem Handy lange drücken.</div><div class="tourPick">'
-    + '<button data-sm="tour"><b>' + (isCozy() ? 'Tutorial öffnen' : 'Kurze Tour starten') + '</b><span>Die wichtigsten Handgriffe noch einmal zeigen</span></button>'
-    + '<button data-sm="info"><b>Version ' + esc(INFO.version) + (neu ? ' · Neu!' : '') + '</b><span>Neuerungen, frühere Versionen und Pläne</span></button>'
-    + '<button data-sm="recht"><b>Datenschutz & Quellen</b><span>Was gespeichert wird, woher Daten und Schrift kommen</span></button>'
-    + '<button data-sm="reset"><b>Neuen Garten anfangen</b><span>Einen neuen Startgarten würfeln und von vorn beginnen</span></button>'
-    + '</div>';
+    + grp(EI) + '<div class="note">' + wetterQ() + '</div>'
+    + grp(HI, '<div class="note">Was macht dieser Knopf? Mit der Maus kurz darauf bleiben, auf dem Handy lange drücken.</div>');
   modal(h, (el) => {
     const smMus = el.querySelector('#smMus'), smAmb = el.querySelector('#smAmb'), vm = el.querySelector('#smVolM'), vs = el.querySelector('#smVolS');
     if (smMus) smMus.onchange = (e) => { setMusic(e.target.checked); navBtns(); };
     if (smAmb) smAmb.onchange = (e) => { setAmb(e.target.checked); navBtns(); };
     if (vm) vm.oninput = (e) => { st.vol.m = +e.target.value; if (!st.music && st.vol.m > 0) setMusic(true); klVol(); navBtns(); };
     if (vs) vs.oninput = (e) => { st.vol.s = +e.target.value; if (!st.sound && st.vol.s > 0) setAmb(true); klVol(); navBtns(); };
-    el.querySelectorAll('[data-sm]').forEach((b) => {
-      b.onclick = () => {
-        const a = b.dataset.sm;
-        if (a === 'autoW') { CMD.autoWater(!autoWater); st.wAsk = 1; ACT.sysMenu(); renderPanel(); return; }
-        dlgClose = null; dlg.close();
-        if (a === 'info') { infoOpen(); return; }
-        if (ACT[a]) ACT[a]();
-      };
-    });
+    el.querySelectorAll('[data-sm]').forEach((b) => { b.onclick = () => smLos(b.dataset.sm); });
   });
 };
 // Garten bearbeiten in Gärtnern: dasselbe Blatt wie in Planen, im Panel

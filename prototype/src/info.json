@@ -1,15 +1,24 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.84",
+  "version": "0.85",
   "datum": "2026-12-25",
   "neu": [
-    "Südisland: Der Schnee auf dem Glasdach verdeckt die Beete nicht mehr. Vorn bleibt nur ein schmaler Rand liegen.",
-    "Neues Beet: Die Größe stellst du gleich beim Anlegen ein, einfach an den Ecken ziehen.",
-    "Fenster, die sofort speichern, schließen jetzt mit einem Haken und melden „Gespeichert“.",
-    "Figur: Falten und rote Wangen kannst du an jedem Gesicht an- und abschalten.",
-    "Im Vorratskorb stehen die Körbe in geraden Spalten."
+    "Neu: die Suche. Tippe auf die Lupe oben links oder drück Strg+K, schreib ein paar Buchstaben, und du kommst sofort zu allem: Bauen, Beete, Pflanzen, Einstellungen und Aufgaben.",
+    "Die Suche versteht Tippfehler und verwandte Wörter. „Scheune“ findet zum Beispiel den Schuppen.",
+    "Auch die Suche im Fenster „Bauen“ versteht jetzt Tippfehler."
   ],
   "frueher": [
+    {
+      "version": "0.84",
+      "datum": "2026-12-25",
+      "neu": [
+        "Südisland: Der Schnee auf dem Glasdach verdeckt die Beete nicht mehr. Vorn bleibt nur ein schmaler Rand liegen.",
+        "Neues Beet: Die Größe stellst du gleich beim Anlegen ein, einfach an den Ecken ziehen.",
+        "Fenster, die sofort speichern, schließen jetzt mit einem Haken und melden „Gespeichert“.",
+        "Figur: Falten und rote Wangen kannst du an jedem Gesicht an- und abschalten.",
+        "Im Vorratskorb stehen die Körbe in geraden Spalten."
+      ]
+    },
     {
       "version": "0.83",
       "datum": "2026-12-25",
