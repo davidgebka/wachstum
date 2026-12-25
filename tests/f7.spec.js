@@ -127,7 +127,8 @@ test('Antippen im Garten drückt keinen Knopf in dem Menü, das sich darunter ö
 });
 
 test('Rechner: die Maus zeigt, was man anklicken kann; Leertaste, Pfeile, + und 1 bis 4 bedienen das Spiel, nicht aber in Eingabefeldern', async ({ page }) => {
-  const errors = await open(page); await page.evaluate(() => window.__api.uiMode('cozy')); await page.evaluate(() => document.querySelector('#czHome').click()); await page.waitForTimeout(900);
+  const errors = await open(page); await page.evaluate(() => window.__api.uiMode('cozy')); await page.evaluate(() => document.querySelector('#czHome').click());
+  let lage = ''; await expect.poll(async () => { const q = await page.evaluate(() => JSON.stringify([window.__st.ppm, window.__st.tx, window.__st.tz])), ruhig = q === lage; lage = q; return ruhig; }, { intervals: [300] }).toBe(true); // erst zielen, wenn die Kamera steht
   const [x, y] = await page.evaluate(() => window.__api.tx((o) => { const r = document.querySelector('#gl').getBoundingClientRect(); for (let y = r.top + 90; y < r.bottom - 90; y += 8) for (let x = r.left + 20; x < r.right - 20; x += 8) { const h = document.elementFromPoint(x, y) === document.querySelector('#gl') && o.hitAt(x - r.left, y - r.top); if (h && h.k === 'obj' && h.ref.k === 'shed') return [x, y]; } return [0, 0]; }));
   expect(x).toBeGreaterThan(0); await page.mouse.move(x - 2, y); await page.mouse.move(x, y);
   await expect(page.locator('#gl')).toHaveCSS('cursor', 'pointer'); await expect(page.locator('#tipp')).toContainText('Schuppen');
