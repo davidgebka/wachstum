@@ -88,7 +88,7 @@ Jedes Zeichen bedeutet überall dasselbe. Der Code schreibt das Wort in den Knop
 | Auge | ansehen |
 | Napf | Futter nachfüllen |
 | Tonne, immer mit Wort | abbauen, entfernen, löschen |
-| Lupe | Schnellsuche |
+| Lupe | Schnellsuche (ab 1100 px Breite ein Feld mit „Suchen“) |
 
 Dazu kommen die Zeichen der Aufgaben (`TUNZ`, gleiche Datei). Ein Wort bleibt, wo etwas verloren geht, wo die Handlung selten ist oder wo sie nur an dieser Stelle vorkommt. Neue Zeichen erst hier und in `KNOPFZ` eintragen.
 

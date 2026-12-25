@@ -1,12 +1,22 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.86",
+  "version": "0.87",
   "datum": "2026-12-25",
   "neu": [
-    "Weniger Text: Häufige Knöpfe wie Fertig, Umsetzen, Drehen, Rückgängig und Würfeln zeigen jetzt ein Zeichen, überall dasselbe. Bleib mit der Maus darauf oder drück am Handy lange, dann steht das Wort da.",
-    "Was etwas entfernt, behält sein Wort und bekommt eine Tonne dazu."
+    "Alle Gärten haben jetzt echte Rezepte: 24 bis 26 je Garten, mit Zutaten, Mengen und Schritten für vier Personen. Tippe im Vorratskorb bei einem gefundenen Rezept auf „Nachkochen“.",
+    "26 Gerichte sind neu, zum Beispiel Bagnun aus Ligurien, Zunda-Mochi aus Tōhoku, Fischsuppe aus Island und Apfelkuchen aus New York.",
+    "Am Rechner steht die Suche immer als Feld oben neben dem Datum. Sie öffnet auch gefundene Rezepte direkt.",
+    "Behoben: Mit einem frei stehenden Regenspeicher bot „Bauen“ ein zweites Fass an, das nie kam."
   ],
   "frueher": [
+    {
+      "version": "0.86",
+      "datum": "2026-12-25",
+      "neu": [
+        "Weniger Text: Häufige Knöpfe wie Fertig, Umsetzen, Drehen, Rückgängig und Würfeln zeigen jetzt ein Zeichen, überall dasselbe. Bleib mit der Maus darauf oder drück am Handy lange, dann steht das Wort da.",
+        "Was etwas entfernt, behält sein Wort und bekommt eine Tonne dazu."
+      ]
+    },
     {
       "version": "0.85",
       "datum": "2026-12-25",

@@ -1,6 +1,7 @@
 // Am Zaun (28t-nachbarn.js, 85z4-nachbarn.js): Wünsche und Geschenke, Hydrant, Samenbomben, Weg durchs Tor, Speichern
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
+const { REGIONEN } = require('./pruefregionen');
 
 test('Nachbarn: ein Wunsch, ein Geschenk, ein Dankeschön; liegen gebliebene Wünsche vergehen ohne Folgen', async () => {
   const r = await rechner({ region: 'nyc' }).evaluate(() => { const E = window.__E, o = {}, J = (x) => JSON.parse(JSON.stringify(E(x) === undefined ? null : E(x)));
@@ -73,9 +74,15 @@ test('Tisch am Zaun: bauen, kochen verbraucht die Ernte, der Block isst, wer sat
   expect(r.san).toEqual([{ s: 1, L: [['T', 14]], j: { 2026: 5 }, h: 0, r: 0 }, { gumbo: 2 }]);
   const s = await rechner({ region: 'sued' }).evaluate(() => { const E = window.__E; E("GARD.tisch = { s: 1 }; sanGard()"); return [E('tischAn()'), E('GARD.tisch === undefined'), E('CMD.tisch()'), E('tischZeile()'), E("bauenItems().flat(2).some((x) => /Tisch am Zaun/.test(x))")]; }); expect(s).toEqual([false, true, false, '', false]);
 });
-test('Jedes Rezept hat etwas zum Nachkochen, und Lieblingsgerichte der Nachbarn gibt es wirklich', async () => {
-  const r = await rechner({ region: 'nyc' }).evaluate(() => JSON.parse(window.__E('JSON.stringify({ alle: RCP.map((q) => q[0]), da: Object.keys(REG.kueche), isst: nbListe().flatMap((q) => q.isst) })')));
-  expect(r.da.sort()).toEqual([...r.alle].sort()); r.isst.forEach((id) => expect(r.alle).toContain(id));
+test('Jedes Rezept lässt sich in jedem Garten aufschlagen, und Lieblingsgerichte der Nachbarn gibt es wirklich', async () => {
+  for (const region of REGIONEN) {
+    const r = await rechner({ region }).evaluate(() => JSON.parse(window.__E("JSON.stringify((() => { st.rcp = { weg: 2026 }; const eins = rcpKarte({}, RCP[0]); RCP.forEach((q) => { st.rcp[q[0]] = 2026; }); return { alle: RCP.map((q) => q[0]), eins, ohne: RCP.filter((q) => !rcpKarte({}, q).includes('Nachkochen')).map((q) => q[0]), isst: nbListe().flatMap((q) => q.isst || []) }; })())")));
+    expect(r.alle.length, region).toBeGreaterThanOrEqual(22); expect(r.eins).not.toContain('Nachkochen'); expect(r.ohne, region).toEqual([]); r.isst.forEach((id) => expect(r.alle, region).toContain(id));
+  }
+});
+test('Rezepte: Kennungen, die es nicht mehr gibt, fallen beim Laden aus der Sammlung', () => {
+  const p = rechner({ region: 'sued' }); p.jetzt(() => window.__E("st.rcp = { salat: 2026, suppe: 2026 }; save()"));
+  expect(p.neuLaden(() => {}).jetzt(() => window.__E("Object.keys(st.rcp).join()"))).toBe('suppe');
 });
 test('Andere Gärten stehen still: Nach einem Ausflug geht es dort weiter, wo man aufgehört hat', async () => {
   const lauf = async (weg) => { const p = rechner({ region: 'nyc' }); await p.evaluate((w) => { const E = window.__E; E("st.day = 150.5; st.tut = null; st.speed = 0.05; REGNEXT = " + (w ? "'sued'" : 'null') + "; save(); (() => { const p = JSON.parse(store.getItem(PKEY)); p.reg = 'nyc'; store.setItem(PKEY, JSON.stringify(p)); })()"); }, weg); const q = p.neuLaden((g) => { g.t -= 3 * 864e5; }); return q.evaluate(() => window.__E('Math.floor(st.day)')); };

@@ -162,8 +162,7 @@ for (const [k, R] of Object.entries(REGIONS)) {
       })));
       ok(`${k}: g0() layout, trees (${g0.trees.map((t) => t.art).join(', ')}), and ${g0.beds.length} beds valid`);
     }
-    if (!Array.isArray(R.recipes) || R.recipes.length < 6) bad(`${k}: fewer than 6 regional recipes`);
-    else {
+    if (Array.isArray(R.recipes)) { // Anzahl und Anleitungen prüft das Schema
       R.recipes.forEach(([id, , ing]) => Object.keys(ing).forEach((ck) => {
         if (!cropKeys.has(ck) && !obstK.has(ck) && !(R.haltbar && R.haltbar.sachen.some((s) => 'h:' + s.id === ck)) && !(ck.startsWith('n:') && R.nutz && R.nutz[WARE[ck.slice(2)]])) bad(`${k}: recipe '${id}' uses unknown crop '${ck}'`);
       }));

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 25. Dezember 2026, `v0.86`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 25. Dezember 2026, `v0.87`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -191,6 +191,10 @@ Grundlage sind die Punkte 74 bis 84 in [spieletest-4.md](spieletest-4.md). Von D
 **Q3, Schnellsuche (`v0.85`) ✅:** Lupe oben links oder Strg+K (`92b-suche.js`). Findet Bauen, Menü, Modi, Zeit, Ansichten, Aufgaben, Handgriffe, Beete, Bäume, Pflanzen, Rezepte, Tiere, Bücher und Gärten und führt sie gleich aus; versteht Tippfehler, Wortteile und verwandte Wörter. Gesperrtes nennt die Stufe. Die Einträge kommen aus denselben Listen wie die Fenster, ein Test prüft das in jeder Region.
 
 **Q4, Zeichen statt Text (`v0.86`) ✅:** Häufige, eindeutige Knöpfe zeigen überall dasselbe Zeichen (`KNOPFZ` in `12e-zeichen.js`), Entfernen behält sein Wort und bekommt die Tonne. Liste in `docs/stil/oberflaeche.md`. „Fertig“ steht in „Garten bearbeiten“ nur noch einmal.
+
+**Q5, Echte Rezepte (`v0.87`, Spieletest 5, Punkt 85) ✅:** Jeder Garten hat 24 bis 26 Rezepte (`recipes`), jedes mit Zutaten, Mengen, Schritten und geprüfter Quelle (`kueche` im Paket). Beides ist Pflicht im Schema, auch für neue Regionen. Die Liste von Süddeutschland steht jetzt in seinem Paket. Dazu steht die Suche am breiten Bildschirm als Feld da.
+
+**Q6, Regeln für neue Regionen (Spieletest 5, Punkt 86) ✅:** [Ablauf](regionen/ABLAUF.md) und [Regelwerk](regionen/REGELWERK.md) neu gefasst und gekürzt, mit Ansehen in Bewegung, ersten zehn Minuten am Handy und „David spielt“ als fester Phase. `tests/knoepfe.spec.js` drückt in jeder Region jeden Knopf in jedem Fenster. Probelauf auf dem Papier mit Xochimilco: Spieltests liefen für Pakete im Bau gar nicht (jetzt mit `BAU=<k>`), Rezepte aus alter Zeit und Sprachen mit wenig Quellen waren nicht geregelt; im Dossier fehlen vor dem Bau noch fast alle Klimawerte, die meisten Saat- und Erntezeiten und belegte Sätze auf Nahuatl.
 
 **Entschieden (E39):** Das Spiel bleibt privat und kostenlos, ohne Spenden, Werbung oder Verkauf. Ein Impressum gibt es deshalb nicht (Einschätzung, keine Rechtsberatung); ändert sich das, neu prüfen. Neue Dienste, Schriften oder Bibliotheken gehören in `ACT.recht` (`85k-mehr.js`), und beim Laden geht nichts an fremde Server.
 

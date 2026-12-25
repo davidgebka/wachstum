@@ -33,7 +33,11 @@ Use this to inspect, compare, and edit regions **losslessly** without manually g
 
 - **`tests/probespiel.spec.js`** (~1 min, no browser) plays every live region with the real commands: builds everything on offer, sows every crop at the start of its window, reaches every goal. New regions are included automatically. What a bed shape cannot do is declared once in `FORM[…].ohne/statt` (`28j-form.js`); ask with `bedKann(b, 'water')`, never by shape name.
 
+- **`tests/knoepfe.spec.js`** (~1.5 min) opens every window the search knows and every tappable thing in every region, presses every button once and fails if nothing changes. New windows and regions are covered automatically. For a region still in progress (`wip: true`) put `BAU=<k>` in front; that also adds it to `probespiel` and every other loop over `REGIONEN`.
+
 **Building a new region:** follow `docs/regionen/ABLAUF.md` (research, one round of questions, then autonomous work, self-acceptance with pictures, known mistakes). The steps below are for updating an existing one.
+
+**Recipes:** every region has 22 to 26 `recipes`, each with a `kueche` entry (ingredients with amounts, steps in own words, checked source). The schema enforces it.
 
 **Workflow for updating a region:**
 1. Run `node tools/region-db.js --matrix` to see current parity and missing fields.

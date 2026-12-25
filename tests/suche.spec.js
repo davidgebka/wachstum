@@ -40,3 +40,9 @@ test('Suche: Strg+K, Pfeile, Enter, Esc und Zuletzt benutzt', async ({ page }) =
   // weitreichende Handlungen fragen weiter nach
   await ein.fill('neuen garten anfangen'); await page.keyboard.press('Enter'); await expect(page.locator('#dlg')).toBeVisible(); await expect(page.locator('#dlg .btnrow button').first()).toBeVisible();
 });
+test('Suche: am breiten Bildschirm ein Feld, das an derselben Stelle aufklappt, am Handy die Lupe', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 }); await open(page, { blatt: false, stufe: 'cozy' }); const feld = page.locator('#suchBtn'), A = await feld.boundingBox();
+  expect(A.width).toBeGreaterThan(200); await feld.click(); const B = await page.locator('#dlg').boundingBox(); expect([B.x, B.y].map(Math.round)).toEqual([A.x, A.y].map(Math.round));
+  await page.keyboard.type('pause'); await expect(page.locator('.suR').first()).toContainText('Pause'); await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 390, height: 844 }); expect((await feld.boundingBox()).width).toBe(44);
+});

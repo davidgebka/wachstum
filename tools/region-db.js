@@ -244,7 +244,7 @@ function extractDatabase() {
       add('g0', 'g0() Startgarten', R._g0 && R._g0.deko && R._g0.deko.length ? 'ok' : (R.wip ? 'warn' : 'err'),
         R._g0 ? `${R._g0.trees.length} Bäume, ${R._g0.beds.length} Beete, ${(R._g0.deko || []).length} Deko` : 'nutzt sued-Default');
       add('chrDef', 'chr.def Outfit', R.chr && R.chr.def ? 'ok' : (R.wip ? 'warn' : 'err'), R.chr && R.chr.def ? Object.keys(R.chr.def).join(', ') : 'fehlt');
-      add('recipes', 'recipes (≥6)', Array.isArray(R.recipes) && R.recipes.length >= 6 ? 'ok' : (R.wip ? 'warn' : 'err'), `${(R.recipes || []).length} Rezepte`);
+      add('recipes', 'recipes (≥22)', Array.isArray(R.recipes) && R.recipes.length >= 22 ? 'ok' : (R.wip ? 'warn' : 'err'), `${(R.recipes || []).length} Rezepte`);
       const gids = new Set((R.goals || []).map((g) => g[0]));
       const reqGoals = ['korbT', 'folge', 'fleiss'].filter((id) => !gids.has(id));
       const badCh = [];

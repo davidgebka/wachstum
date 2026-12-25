@@ -1,5 +1,5 @@
 // ---------- Schnellsuche: jede Funktion mit ein paar Buchstaben finden und gleich ausführen (Spieletest 4, Punkt 81) ----------
-// Offen mit der Lupe oben links oder Strg+K. Bauen und Menü kommen aus denselben Listen wie ihre Fenster (bauenItems, smItems), damit nichts veraltet;
+// Offen mit der Lupe oben links oder Strg+K; auf breiten Bildschirmen steht sie als Feld da. Bauen und Menü kommen aus denselben Listen wie ihre Fenster (bauenItems, smItems), damit nichts veraltet;
 // geprüft in tests/suche.spec.js. Ein Eintrag: { t Name, s Zeile darunter, g Bereich, w weitere Suchwörter, f was er tut, zu Grund, wenn er noch gesperrt ist }
 // Verwandte Wörter: Steckt links ein Wortteil im Namen des Eintrags, findet man ihn auch mit den Wörtern rechts
 const SUCHW = [
@@ -68,7 +68,7 @@ const sucheListe = () => {
   const saat = spielt && st.tut == null; kultListe().concat(baumArten()).forEach((k) => {
     if (saat && CROP[k] && !isPerennial(k) && WIN[k] && d >= WIN[k][0] && d <= WIN[k][1]) dazu('Säen & Pflanzen', nmK(k) + (SOWN[k] ? ' säen' : ' pflanzen'), 'Zeit bis ' + fmt(WIN[k][1]) + ', freies Feld suchen', zu(() => ACT.czWishGo({ dataset: { ch: k } })), nmSay(k) + ' anbauen säen pflanzen');
     if (PFLBUCH[k]) dazu('Pflanze', nbName(k), 'Steckbrief im Gartenbuch', () => naturBuch('pflanzen', k), (CROP[k] ? nmSay(k) + ' ' + FAM[k] : OSORT[k].map((s) => s.n).join(' ')) + ' ' + PFLBUCH[k].l); });
-  RCP.forEach((r) => { if (st.rcp[r[0]]) dazu('Rezept', r[1], 'In deiner Rezeptsammlung', () => ACT.coll(), Object.keys(r[2] || {}).map(nmK).join(' ')); });
+  RCP.forEach((r) => { if (st.rcp[r[0]]) dazu('Rezept', r[1], 'Zutaten und Schritte zum Nachkochen', () => rezeptDialog(r[0]), Object.keys(r[2] || {}).map(nmK).join(' ')); });
   GARD.pets.forEach((p, i) => dazu('Tier', p.n, PETSP[p.sp].n, () => tierDialog(p.sp, GARD.pets.slice(0, i).filter((q) => q.sp === p.sp).length), PETSP[p.sp].n));
   return L;
 };
@@ -91,6 +91,7 @@ ACT.suche = (q0) => {
     ein.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'ArrowDown') wahl(n + 1); else if (e.key === 'ArrowUp') wahl(n - 1); else if (e.key === 'Enter') los(n); else return; e.preventDefault(); };
     zeig();
   });
+  const o = suchBtn.getBoundingClientRect(); dlg.style.setProperty('--sx', o.left + 'px'); dlg.style.setProperty('--sy', o.top + 'px'); // breiter Bildschirm: klappt aus dem Feld auf
   dlg.classList.add('suche'); $('#suIn').focus();
 };
 suchBtn.onclick = () => ACT.suche(); suchBtn.dataset.taste = /Mac|iP/.test(navigator.platform || '') ? '⌘K' : 'Strg+K';

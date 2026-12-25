@@ -30,7 +30,7 @@ const MASS = {
   'Vögel': (r) => n(r.birds), 'Vogelstimmen': (r) => n(r.birdCalls), 'Wildtiere nach Rolle': (r) => n(r.fauna), 'wilder Gast': (r) => (r.wild ? 1 : 0), 'Nachbarskatzen': (r) => n(r.cats), 'Nutztierarten': (r) => n(r.nutz),
   'Namen der Figur': (r) => n((r.names || {}).figur), 'Gesten': (r) => n(r.gesten), 'Pausensprüche': (r) => n((r.pause || {}).sprueche), 'Essen und Trinken': (r) => n((r.pause || {}).essen) + n((r.pause || {}).trinken),
   'Ausstattung mit eigenem Namen': (r) => (r === R.sued ? null : n(r.deko)), 'Haltbar machen': (r) => n((r.haltbar || {}).sachen), 'Umgebungsgeräusche': (r) => n(r.amb),
-  'Rezepte': (r) => (r === R.sued ? null : n(r.recipes)), 'Ziele': (r) => (r === R.sued ? null : n(r.goals)), 'Kapitel': (r) => (r === R.sued ? null : n(r.chapters)),
+  'Rezepte': (r) => n(r.recipes), 'Ziele': (r) => (r === R.sued ? null : n(r.goals)), 'Kapitel': (r) => (r === R.sued ? null : n(r.chapters)),
   'Sprüche insgesamt': (r) => (r === R.sued ? null : Object.values(r.say || {}).reduce((s, v) => s + (Array.isArray(v) ? v.length : 1), 0)), 'Schritte der Einführung': (r) => n(r.intro)
 };
 for (const [t, f] of Object.entries(MASS)) {

@@ -33,7 +33,7 @@ Neue Tests kommen in die Datei ihres Themas, nie in eine Datei je Etappe oder Sp
 | Garten | `garten` (Beet, Planen, Ernten, Speichern), `pflanzen`, `obst`, `wasser` (auch Strom), `bauen`, `glashaus`, `schutt` |
 | Figur und Tiere | `figur`, `tiere`, `nutztiere`, `roboter`, `nachbarn` |
 | Spielverlauf | `anfang` (Startfragen, Tutorial), `aufgaben` (Karten, Rundgang, Vorspulen, Ziele), `stufen`, `vorhaben`, `zweck` |
-| Bedienung | `oberflaeche` (Fenster, Hinweise, Kamera, Wörter), `treffer` (Antippen), `suche`, `gartenbuch`, `weltkarte`, `klang`, `handy`, `mobil` |
+| Bedienung | `oberflaeche` (Fenster, Hinweise, Kamera, Wörter), `knoepfe` (jeder Knopf in jedem Fenster), `treffer` (Antippen), `suche`, `gartenbuch`, `weltkarte`, `klang`, `handy`, `mobil` |
 
 ## Feste Daten
 

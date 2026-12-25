@@ -173,51 +173,9 @@ const czFrame = () => {
 };
 
 // ---------- Rezepte: Geerntetes schaltet Rezeptkarten frei ----------
-// [id, Name, Zutaten {Kultur: kg selbst geerntet in diesem Jahr}] (regional offen überschreibbar über REG.recipes, E18)
-const RCP = (typeof REG !== 'undefined' && Array.isArray(REG.recipes) && REG.recipes.length) ? REG.recipes : [
-  ['erdbeer', 'Erdbeeren mit Sahne', { R: 0.3 }],
-  ['salat', 'Grüner Salat mit Kräutern', { S: 0.3, b: 0.03 }],
-  ['tomsal', 'Tomatensalat mit Basilikum', { T: 0.5, b: 0.05 }],
-  ['kohlrabi', 'Kohlrabi in Rahmsoße', { K: 0.4 }],
-  ['bohnen', 'Bohnensalat mit Zwiebeln', { B: 0.3, Z: 0.05 }],
-  ['kartsal', 'Kartoffelsalat', { P: 1, Z: 0.1 }],
-  ['suppe', 'Gemüsesuppe', { C: 0.2, L: 0.3, P: 0.3 }],
-  ['kuerbis', 'Kürbissuppe', { Q: 1, Z: 0.05 }],
-  ['ofen', 'Ofengemüse', { P: 0.5, C: 0.2, Q: 0.5 }],
-  ['lauch', 'Lauchkuchen', { L: 0.4, Z: 0.1 }],
-  ['gurke', 'Gurkensalat mit Dill', { U: 1, X: 0.03 }],
-  ['zucchini', 'Zucchinipfanne', { Y: 1.5, Z: 0.1 }],
-  ['radies', 'Radieschenbrot', { D: 0.2 }],
-  ['spinat', 'Spinat mit Kartoffeln', { N: 0.4, P: 0.5 }],
-  ['mangold', 'Mangold-Quiche', { A: 0.6, Z: 0.05 }],
-  ['erbsen', 'Erbsen mit Minze', { H: 0.4, m: 0.02 }],
-  ['bete', 'Rote-Bete-Salat', { V: 0.5 }],
-  ['paprika', 'Gefüllte Paprika', { I: 0.6, T: 0.3 }],
-  ['quark', 'Kartoffeln mit Kräuterquark', { P: 0.6, c: 0.05 }],
-  ['salbei', 'Salbeibutter zu Nudeln', { s: 0.02 }],
-  ['tee', 'Frischer Minztee', { m: 0.05 }],
-  ['endiv', 'Endiviensalat', { E: 0.3 }],
-  ['feld', 'Feldsalat mit Kartoffeldressing', { F: 0.1, P: 0.2 }],
-  ['apfelmus', 'Apfelmus', { Ap: 1 }],
-  ['datschi', 'Zwetschgendatschi', { Zw: 1 }],
-  ['kirsch', 'Kirschkuchen', { Ki: 0.5 }],
-  ['birne', 'Birnenkompott', { Bi: 0.8 }],
-  ['pfann', 'Pfannkuchen mit Apfelmus', { 'n:ei': 3, Ap: 0.4 }],
-  ['spinatei', 'Spinat mit Spiegelei', { N: 0.3, P: 0.4, 'n:ei': 2 }],
-  ['honigerd', 'Erdbeeren mit Honig', { R: 0.3, 'n:honig': 0.1 }],
-  ['honigkuchen', 'Honigkuchen', { 'n:honig': 0.5, 'n:ei': 2 }],
-  ['hutzelbrot', 'Hutzelbrot', { 'h:hutzeln': 1, 'h:apfelringe': 1 }],
-  ['krautspatz', 'Krautspätzle', { 'h:kohlrabikraut': 1, Z: 0.05 }],
-  ['vesper', 'Vesperbrett mit Salzgurken', { 'h:salzgurken': 1, D: 0.1 }],
-  ['griess', 'Grießbrei mit Zwetschgen', { 'h:zwetschgenglas': 1 }],
-  ['nudeln', 'Nudeln mit Tomatensoße', { 'h:tomatenglas': 1 }],
-  ['rhabarber', 'Rhabarberkuchen', { h: 0.8, 'n:ei': 3 }],
-  ['rhabkomp', 'Rhabarberkompott', { h: 0.6 }],
-  ['traeuble', 'Träubleskuchen', { j: 0.5, 'n:ei': 3 }],
-  ['gruetze', 'Rote Grütze', { j: 0.3, q: 0.3 }],
-  ['polenta', 'Gebratene Maiskolben', { l: 0.5 }],
-  ['topisuppe', 'Topinambursuppe', { u: 0.6, L: 0.1 }]
-];
+// [id, Name, Zutaten {Kultur: kg selbst geerntet in diesem Jahr}], je Region im Paket (`recipes`)
+const RCP = REG.recipes || [];
+Object.keys(st.rcp).forEach((id) => { if (!RCP.some((r) => r[0] === id)) delete st.rcp[id]; }); // ältere Spielstände kennen Rezepte, die es nicht mehr gibt
 const yearPick = (own) => { const o = {}; (own ? ownPicks() : st.pick).forEach((p) => { if (p.y === st.year) o[p.k] = (o[p.k] || 0) + p.kg; }); return o; };
 // Zutat vorhanden? „h:id“ meint etwas Getrocknetes aus dem Vorrat (28f-haltbar.js)
 const zutatDa = (hk, k, q) => (k.slice(0, 2) === 'n:' ? nutzVorrat(k.slice(2)) : k.slice(0, 2) === 'h:' ? (st.glas && st.glas[k.slice(2)]) || 0 : hk[k] || 0) >= q;

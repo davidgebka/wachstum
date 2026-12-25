@@ -4,7 +4,7 @@
 // Dazu die Liste der spielbaren Regionen. Tests je Region laufen über REGIONEN, dann ist eine neue Region von selbst dabei.
 const schema = require('../tools/region-schema');
 const PAKETE = schema.loadRegions();
-const REGIONEN = Object.keys(PAKETE).filter((k) => !PAKETE[k].wip); // alle spielbaren
+const REGIONEN = Object.keys(PAKETE).filter((k) => !PAKETE[k].wip || k === process.env.BAU); // alle spielbaren, dazu mit BAU=<k> eine im Bau
 const EIGENE = REGIONEN.filter((k) => k !== 'sued'); // ohne Süddeutschland, von dem geerbt wird
 // Werte, die jede Region braucht: fehlt sie in der Tabelle, bricht der Test mit einer klaren Meldung ab, statt sie zu übergehen
 const jeRegion = (tab, liste = REGIONEN) => liste.map((k) => { if (!(k in tab)) throw new Error('Region ' + k + ' fehlt in dieser Tabelle'); return [k].concat(tab[k]); });
