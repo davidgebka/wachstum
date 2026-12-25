@@ -104,7 +104,7 @@ ACT.realwx = async () => {
     }
     REALWX[loc + y] = o; // unter dem Ort und Jahr, für die geladen wurde, auch wenn inzwischen gewechselt
     if (GARD.loc === loc && st.year === y) { WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); }
-    save(); goal('wetter'); toast('Echtes Wetter für ' + L.n + ' ist geladen, mit Messwerten bis ' + fmt(WX.realTo) + '.');
+    save(); toast('Echtes Wetter für ' + L.n + ' ist geladen, mit Messwerten bis ' + fmt(WX.realTo) + '.'); goal('wetter'); // erst die Antwort, dann das Ziel
   } catch (e) { toast('Der Wetterdienst ist gerade nicht erreichbar. Es bleibt beim üblichen Klima.'); }
 };
 // Verschieben im Bild

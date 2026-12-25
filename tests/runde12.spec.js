@@ -16,6 +16,8 @@ const startTake = async (page) => {
 const play = (page) => tempo(page, '[data-s="0.05"]');
 const speed = (page) => page.evaluate(() => window.__st.speed);
 // im Beet: der Tempo-Knopf oben wechselt reihum (der Bereich „Zeit“ führt zurück in den Garten)
+// Tüten auf und zu; ist das Blatt nach dem Säen zu, führt „Mehr“ in der Kurzleiste zum Beet
+const tueten = async (page) => { const b = page.locator('[data-act=czPick]').first(); if (!(await b.isVisible())) await page.click('#kurz [aria-label="Alles zum Beet"]'); await b.click(); };
 const uhr = async (page, v) => { for (let i = 0; i < 3 && (await speed(page)) !== v; i++) await page.click('#tempoBtn'); expect(await speed(page)).toBe(v); };
 // ein Feld wählen, auf dem nichts wächst, aber später etwas geplant ist
 const plannedFree = (page) => page.evaluate(() => window.__api.tx((o) => { const d = Math.floor(window.__st.day); const c = o.cells.find((c) => !o.phaseOf(c, d) && c.plan.some((p) => p.a > d)); return c ? { k: c.k, b: c.b.n } : null; }));
@@ -66,13 +68,13 @@ test('Nach den Samentüten läuft die Zeit weiter; eine eigene Pause bleibt', as
   await uhr(page, 0.05);
   expect(await speed(page)).toBe(0.05);
   // Tüten öffnen hält an, Zuklappen lässt weiterlaufen
-  await page.click('[data-act=czPick]');
+  await tueten(page);
   expect(await speed(page)).toBe(0);
-  await page.click('[data-act=czPick]');
+  await tueten(page);
   await page.waitForTimeout(100);
   expect(await speed(page)).toBe(0.05);
   // säen: solange die Samentüte in der Hand ist, steht die Zeit; „Fertig“ lässt sie weiterlaufen
-  await page.click('[data-act=czPick]');
+  await tueten(page);
   await page.locator('.pk[data-ch]').first().click();
   await page.waitForTimeout(100);
   expect(await speed(page)).toBe(0);
@@ -81,8 +83,8 @@ test('Nach den Samentüten läuft die Zeit weiter; eine eigene Pause bleibt', as
   expect(await speed(page)).toBe(0.05);
   // selbst auf Pause gestellt: bleibt Pause, und das ist zu sehen
   await uhr(page, 0);
-  await page.click('[data-act=czPick]');
-  await page.click('[data-act=czPick]');
+  await tueten(page);
+  await tueten(page);
   await page.waitForTimeout(100);
   expect(await speed(page)).toBe(0);
   await expect(page.locator('#tempoBtn')).toHaveAttribute('aria-label', /Tempo: Pause/);

@@ -648,7 +648,6 @@ body.cozy.imBeet .czBack{margin:0}body.cozy.imBeet .czBack b{font-size:var(--s-g
 
  #zentr{bottom:84px}
  .czKopf{display:flex;align-items:center;justify-content:space-between;gap:8px}.czKopf .czRund{width:auto;margin:0;padding:4px 14px 4px 8px;min-height:44px}.czKopf .czRund small{display:none}
- body:not(.sheetFull) .czCard .czNew{display:none}
  .czBed.kennZeig{order:-1}
  #zeitAnst{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:8px 0;padding:6px 12px;border:1.5px solid var(--line);border-radius:var(--e-karte);background:var(--soft);color:var(--ink);font:inherit;font-size:var(--s-text);font-weight:600;text-align:left}#zeitAnst span{flex:1}#zeitAnst small{display:block;font-size:var(--s-klein);color:var(--mute)}#zeitAnst[hidden]{display:none}
  .czTreeAdd{min-height:44px}
@@ -774,6 +773,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
  #czNav{gap:7px}#weltBtn{max-width:calc(100vw - 243px)}
 /* Schmal (Handy hochkant): Menü am Ding, Platzwahl und Samentüten liegen als Blatt am unteren Rand */
 @media (max-width:820px) and (max-aspect-ratio:5/4){
+ body:not(.sheetFull) .czCard .czNew{display:none}
  #seedSheet{position:fixed;left:0;right:0;bottom:0;transform:none;width:auto;max-height:62vh;border-radius:var(--e-fenster) var(--e-fenster) 0 0;padding:2px 12px calc(12px + env(safe-area-inset-bottom))}#seedSheet .pks{grid-template-columns:repeat(2,minmax(0,1fr))}
  body.platzwahl #placeBar{left:0;right:0;bottom:0;transform:none;max-width:none;border-width:1.5px 0 0;border-radius:var(--e-fenster) var(--e-fenster) 0 0;box-shadow:none}
  #objMenu{position:fixed;left:0;right:0;top:auto;width:auto;z-index:8;border-width:1.5px 0 0;border-radius:var(--e-fenster) var(--e-fenster) 0 0;box-shadow:none;padding:0 14px 14px;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:8px}
@@ -20174,7 +20174,7 @@ ACT.realwx = async () => {
     }
     REALWX[loc + y] = o; // unter dem Ort und Jahr, für die geladen wurde, auch wenn inzwischen gewechselt
     if (GARD.loc === loc && st.year === y) { WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); }
-    save(); goal('wetter'); toast('Echtes Wetter für ' + L.n + ' ist geladen, mit Messwerten bis ' + fmt(WX.realTo) + '.');
+    save(); toast('Echtes Wetter für ' + L.n + ' ist geladen, mit Messwerten bis ' + fmt(WX.realTo) + '.'); goal('wetter'); // erst die Antwort, dann das Ziel
   } catch (e) { toast('Der Wetterdienst ist gerade nicht erreichbar. Es bleibt beim üblichen Klima.'); }
 };
 // Verschieben im Bild
@@ -20900,13 +20900,13 @@ const objRender = () => {
 // Handy: Das Menü ist ein Blatt am unteren Rand und liegt genau über der Schublade, damit immer nur eins vorn ist
 const objBlatt = () => { const f = innerHeight, a = $('aside').getBoundingClientRect(), h = st.watch ? 0 : Math.round(f - a.top); objEl.style.left = objEl.style.top = ''; objEl.style.bottom = Math.round(innerHeight - f) + 'px'; objEl.style.minHeight = Math.max(0, h) + 'px'; objEl.style.maxHeight = Math.max(h, Math.round(innerHeight * 0.45)) + 'px'; };
 const objPlace = () => {
-  if (!objAt) return; if (mq.matches) { objBlatt(); return; } objEl.style.bottom = objEl.style.minHeight = objEl.style.maxHeight = '';
-  if (!objAt.o) { const [sx, sy] = proj(...objAt.p), w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 90; objEl.style.left = Math.max(8, Math.min(vp.w - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(vp.h > 560 ? 64 : 8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px'; return; }
+  if (!objAt) return; if (mq.matches) { objBlatt(); return; } const rechts = vp.w - (vp.zs ? vp.zs + 44 : 0); /* nie unter das offene Blatt */ objEl.style.bottom = objEl.style.minHeight = objEl.style.maxHeight = '';
+  if (!objAt.o) { const [sx, sy] = proj(...objAt.p), w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 90; objEl.style.left = Math.max(8, Math.min(rechts - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(vp.h > 560 ? 64 : 8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px'; return; }
   const p = new THREE.Vector3(); new THREE.Box3().setFromObject(objAt.o).getCenter(p);
   let top = new THREE.Box3().setFromObject(objAt.o).max.y; if (objAt.k === 'fig') { p.set(chr.position.x, 0, chr.position.z); top = chr.position.y + CHRH * 1.08; } // Figur atmet: das Menü soll dabei ruhig stehen
   const [sx, sy] = proj(p.x, top + 0.05, p.z);
   const w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 120;
-  objEl.style.left = Math.max(8, Math.min(vp.w - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(vp.h > 560 ? 64 : 8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px';
+  objEl.style.left = Math.max(8, Math.min(rechts - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(vp.h > 560 ? 64 : 8, Math.min(vp.h - h - 8, sy - h - 12)) + 'px';
 };
 const objOpen = (k, o) => { if (k === 'shed') einmalMerken('shed'); objAt = { k, o }; objRender(); };
 const objClose = () => { objAt = null; objEl.hidden = true; document.body.classList.remove('menue'); toastLage(); };
