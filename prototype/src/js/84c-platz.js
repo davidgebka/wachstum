@@ -86,7 +86,9 @@ grBox.querySelectorAll('.griff').forEach((b, i) => {
 });
 const updGriffe = () => {
   const p = treePlace && treePlace.gen && treePlace.gen.zieh && treePlace.pick; grBox.hidden = !p; if (!p) return; const y = terraceY(p.x, p.z), M = proj(p.x, y, p.z);
-  [...grBox.children].forEach((b, i) => { const [a, c] = GRECK[i], [px, pz] = proj(p.x + a * p.b / 2, y, p.z + c * p.t / 2), l = Math.hypot(px - M[0], pz - M[1]) || 1, x = px + (px - M[0]) / l * 14, z = pz + (pz - M[1]) / l * 14; /* knapp neben der Ecke: der Griff verdeckt sie nicht */ b.style.transform = 'translate(' + (x - 22).toFixed(1) + 'px,' + (z - 22).toFixed(1) + 'px)'; b.firstChild.style.transform = 'rotate(' + Math.round(Math.atan2(z - M[1], x - M[0]) * 180 / Math.PI) + 'deg)'; });
+  const L = GRECK.map(([a, c]) => { const [px, pz] = proj(p.x + a * p.b / 2, y, p.z + c * p.t / 2), l = Math.hypot(px - M[0], pz - M[1]) || 1; return [px - M[0] + (px - M[0]) / l * 14, pz - M[1] + (pz - M[1]) / l * 14]; }); // knapp neben der Ecke: der Griff verdeckt sie nicht
+  const eng = Math.min(...L.map((q, i) => Math.hypot(q[0] - L[(i + 1) % 4][0], q[1] - L[(i + 1) % 4][1]))), f = Math.min(2.4, Math.max(1, 46 / eng)); // kleine Stücke: Griffe weiter hinaus, damit sie sich nicht überdecken
+  [...grBox.children].forEach((b, i) => { const x = M[0] + L[i][0] * f, z = M[1] + L[i][1] * f; b.style.transform = 'translate(' + (x - 22).toFixed(1) + 'px,' + (z - 22).toFixed(1) + 'px)'; b.firstChild.style.transform = 'rotate(' + Math.round(Math.atan2(L[i][1], L[i][0]) * 180 / Math.PI) + 'deg)'; });
 };
 // ---- Garten bearbeiten: beim Ziehen eines Beets, Baums, Komposts oder Schuppens dieselbe Schattierung ----
 const pzFuer = (w) => {

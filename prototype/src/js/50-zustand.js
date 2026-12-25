@@ -51,7 +51,7 @@ const sanChr = (o) => {
   ['pants', 'pattern', 'glasses', 'topArt', 'bootArt', 'over', 'face'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
   r.hat = (o.hat === 'woll' || chrHatsNow().includes(o.hat)) ? o.hat : CHR0.hat;
   r.beard = bartVon(bartTeile(o.beard)); r.extra = extraVon(extraListe(o.extra));
-  if (o.freckles || o.extra === 'sommersprossen') r.freckles = true; if (o.extra === 'brille' && r.glasses === 'keine') r.glasses = 'rund'; // früher Accessoires
+  if (o.freckles || o.extra === 'sommersprossen') r.freckles = true; if (typeof o.falten === 'boolean') r.falten = o.falten; if (o.wangen === false) r.wangen = false; if (o.extra === 'brille' && r.glasses === 'keine') r.glasses = 'rund'; // früher Accessoires
   if (CHR.bade.includes(o.bade)) r.bade = o.bade; if (Number.isInteger(o.badeC)) r.badeC = idx('badeC', o.badeC);
   r.wetter = o.wetter !== false; // Kleidung nach Wetter
   if (o.own) r.own = true;

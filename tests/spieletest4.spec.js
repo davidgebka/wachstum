@@ -1,6 +1,7 @@
 // Vierter Spieletest (docs/spieletest-4.md), Nummern wie dort
 const { test, expect } = require('@playwright/test');
 const { open, menue } = require('./helpers');
+const { rechner } = require('./rechnen');
 const inRegion = (k) => (p) => p.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); }, k);
 
 test('74 „Mehr Wasser“ während einer Baustelle: Grund steht einmal oben, Text und Knopf haben Platz', async ({ page }) => {
@@ -49,4 +50,48 @@ test('82 Beim Laden geht nichts an fremde Server, die Schrift liegt bei, Datensc
   await menue(page, 'recht');
   await expect(page.locator('#dlg .recht a[href="https://open-meteo.com/"]')).toBeVisible(); await expect(page.locator('#dlg .recht a[href*="creativecommons.org/licenses/by/4.0"]')).toBeVisible();
   expect(fremd).toEqual([]); expect(errors).toEqual([]);
+});
+
+test('76 Schnee auf dem Glasdach: Die Seite zum Betrachter bleibt frei, in jeder Richtung', async () => {
+  const r = await rechner({ region: 'is' }).evaluate(() => { const E = window.__E, o = [];
+    E("globalThis.sD = 0; for (let d = 1; d <= 365 && !sD; d++) { st.day = d; updWeather(d); if (wxNow.aus.cover > 0.6) sD = d; }");
+    [45, 135, 225, 315].forEach((az) => { E(`st.az = ${az}; st.lvl = 'garden'; glasTick(0)`); o.push(E("glasWeiss.map((m) => [glasFern(m.userData.s), m.visible ? m.material.opacity : 0])")); });
+    E("st.lvl = 'bed'; glasTick(0)"); return { o, beet: E("glasSaum.concat(glasSparren.filter((q) => !glasFern(q[0])).map((q) => q[2])).some((m) => m.visible)") }; });
+  for (const L of r.o) { expect(L.length).toBe(2); for (const [fern, v] of L) { if (fern) expect(v).toBeGreaterThan(0.5); else expect(v).toBeLessThan(0.05); } }
+  expect(r.beet).toBe(false);
+});
+
+test('77 Vorratskorb: Die Körbe stehen in geraden Spalten, am Handy drei', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 780 });
+  const errors = await open(page, { stufe: 'cozy' });
+  await page.evaluate(() => { const s = window.__st; ['T', 'S', 'M', 'L', 'B', 'G', 'Z'].forEach((k, i) => { s.pick.push({ k, kg: [16, 0.4, 8.25, 1, 3, 2, 7][i], y: s.year, d: Math.floor(s.day) }); s.rec[k] = 8.2; }); window.__api.tx((o) => o.ACT.coll()); });
+  const x = await page.evaluate(() => [...document.querySelectorAll('#dlg .czPantry > div')].map((e) => Math.round(e.getBoundingClientRect().left)));
+  expect(x.length).toBeGreaterThan(5); expect(new Set(x).size).toBe(3); expect(errors).toEqual([]);
+});
+
+test('79 Fenster, die sofort speichern, haben oben und unten einen Haken und melden jede Änderung', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' });
+  for (const w of ['tiere', 'chrEdit', 'power']) {
+    await page.evaluate((k) => window.__api.tx((o) => o.ACT[k]()), w); await expect(page.locator('#dlg .dlgX.ok svg'), w).toHaveCount(1); await expect(page.locator('#dlg .fertig .btn svg'), w).toHaveCount(1);
+    if (w === 'chrEdit') { await page.click('#dlg [data-k=freckles][data-v=falten]'); await expect(page.locator('#dlg .fertig span')).toHaveText('Gespeichert'); await expect(page.locator('#dlg .fertig span')).toHaveText('Alles ist gespeichert'); }
+    await page.click('#dlg .fertig .btn'); await expect(page.locator('#dlg')).toBeHidden();
+  }
+  expect(errors).toEqual([]);
+});
+
+test('83 Neues Beet: an der Ecke ziehen ändert die Größe, das Beet entsteht genau so', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' });
+  await page.evaluate(() => { window.__st.year += 0; window.__api.tx((o) => o.ACT.addBed()); });
+  await expect(page.locator('#griffe .griff').first()).toBeVisible(); const vor = await page.locator('#placeT').innerText(), n = await page.evaluate(() => window.__api.tx((o) => o.GARD.beds.length));
+  const g = page.locator('#griffe .griff'); for (const i of [2, 0]) for (const t of ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) { await g.nth(i).focus(); await page.keyboard.press(t); await page.keyboard.press(t); if ((await page.locator('#placeT').innerText()) !== vor) break; }
+  const nach = await page.locator('#placeT').innerText(); expect(nach).not.toBe(vor);
+  await page.click('#placeGo'); const b = await page.evaluate(() => window.__api.tx((o) => { const q = o.GARD.beds[o.GARD.beds.length - 1]; return [o.GARD.beds.length, q.nx * 0.3, q.nz * 0.3]; }));
+  expect(b[0]).toBe(n + 1); const m = nach.match(/([\d,]+)\s×\s([\d,]+)/).slice(1).map((v) => parseFloat(v.replace(',', '.'))); expect(m[0]).toBeCloseTo(b[1], 1); expect(m[1]).toBeCloseTo(b[2], 1);
+  expect(errors).toEqual([]);
+});
+
+test('84 Falten und Wangen sind eigene Schalter; ältere Figuren sehen aus wie vorher', async () => {
+  const r = await rechner({}).evaluate(() => { const E = window.__E, F = (o) => E(`(() => { const c = sanChr(Object.assign({}, CHR0, ${JSON.stringify(o)})); return [CHRM.freckles.hat(c, 'falten'), CHRM.freckles.hat(c, 'wangen'), c.face]; })()`);
+    return { alt: F({ face: 'reif' }), ohne: F({ face: 'reif', falten: false }), wach: F({ face: 'wach', falten: true, wangen: false }), schlicht: F({}) }; });
+  expect(r.alt).toEqual([true, true, 'reif']); expect(r.ohne).toEqual([false, true, 'reif']); expect(r.wach).toEqual([true, false, 'wach']); expect(r.schlicht.slice(0, 2)).toEqual([false, true]);
 });

@@ -5,7 +5,7 @@ const MOEBS = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 // ---------- Figur: zufällig zum Start, anpassen später ----------
 const chrRandom = (name, keepDef) => {
   const pick = (a) => a[Math.floor(Math.random() * a.length)], rnd = (k) => Math.floor(Math.random() * CHR[k].length);
-  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), beard: pick(['keiner', 'keiner', 'keiner', ...CHR.beard]), glasses: pick(['keine', 'keine', 'keine', ...zeitKleid('glasses', CHR.glasses)]), top: rnd('top'), topArt: pick(zeitKleid('topArt', ['tee', 'hemd', 'pulli', 'jacke'])), over: pick(['keins', 'keins', ...zeitKleid('over', chrOverNow())]), overC: rnd('overC'), face: pick(CHR.face), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(zeitKleid('pants', ['hose', 'latz', 'shorts', 'rock'])), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(zeitKleid('hat', CHR.hat).filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'keins', 'halstuch', 'guertel']), ...(Math.random() < 0.2 ? { freckles: true } : {}) };
+  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), beard: pick(['keiner', 'keiner', 'keiner', ...CHR.beard]), glasses: pick(['keine', 'keine', 'keine', ...zeitKleid('glasses', CHR.glasses)]), top: rnd('top'), topArt: pick(zeitKleid('topArt', ['tee', 'hemd', 'pulli', 'jacke'])), over: pick(['keins', 'keins', ...zeitKleid('over', chrOverNow())]), overC: rnd('overC'), face: pick(CHR.face), pattern: pick(['uni', 'uni', 'streifen', 'karo']), pants: pick(zeitKleid('pants', ['hose', 'latz', 'shorts', 'rock'])), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(zeitKleid('hat', CHR.hat).filter((x) => !hatLocked(x))), extra: pick(['keins', 'keins', 'keins', 'halstuch', 'guertel']), ...(Math.random() < 0.2 ? { freckles: true } : {}), ...(Math.random() < 0.3 ? { wangen: false } : {}) };
   overKontrast(o);
   if (keepDef && typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def) Object.assign(o, { over: 'keins' }, REG.chr.def);
   return o;
@@ -253,7 +253,7 @@ const czQuests = () => {
 const czColl = () => {
   const hk = yearPick(), own = yearPick(true), ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]), nr = Object.keys(st.rcp).length;
   let h = '<div class="kicker">' + kg(pickedKg()) + ' kg im Korb · ' + nr + ' von ' + RCP.length + ' Rezepten</div><h2 id="dlgT">Vorratskorb und Rezepte</h2>';
-  h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || UIC.kulturStandard) + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg' + (st.rec[k] ? ' · Rekord ' + kg(st.rec[k]) + ' kg' : '') + '</small></div>').join('') + '</div>' : '<div class="note">Noch leer. Tippe im Garten auf eine reife Pflanze oder nimm „Ernten“.</div>';
+  h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || UIC.kulturStandard) + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg</small>' + (st.rec[k] ? '<small>Rekord ' + kg(st.rec[k]) + ' kg</small>' : '') + '</div>').join('') + '</div>' : '<div class="note">Noch leer. Tippe im Garten auf eine reife Pflanze oder nimm „Ernten“.</div>';
   h += glasZeile() + nutzZeile() + haltHinweis();
   h += '<h3>Rezepte</h3><div class="rcps">' + RCP.map((r) => rcpKarte(own, r)).join('') + '</div>';
   h += '<div class="note">Rezepte kommen mit der eigenen Ernte eines Jahres. Fehlt eine Zutat, steht das an der Samentüte.</div>';

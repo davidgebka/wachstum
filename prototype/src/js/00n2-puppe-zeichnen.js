@@ -52,7 +52,7 @@ const NATIV_PUP = (() => {
     const hairCol = pickIdx(CHR.hairC, ch.hairC, TOPF.holz);
     const beard = bartTeile(ch.beard);
     const glasses = ch.glasses && ch.glasses !== 'keine' ? ch.glasses : (ch.extra === 'brille' ? 'rund' : 'keine');
-    const xs = extraListe(ch.extra), freckles = ch.extra === 'sommersprossen' || !!ch.freckles;
+    const xs = extraListe(ch.extra), freckles = ch.extra === 'sommersprossen' || !!ch.freckles, falten = ch.falten === undefined ? ch.face === 'reif' : !!ch.falten, wangen = ch.wangen !== false; // ältere Figuren: „Lachfalten“ steckte im Gesicht, rote Wangen hatte jede
     const belt = xs.includes('guertel') || !!ch.belt;
     const neckScarf = xs.includes('halstuch') ? P.terracotta : xs.includes('seidentuch') ? FT.kirschbluete : '';
     const pattern = ch.pattern || 'uni';
@@ -92,7 +92,7 @@ const NATIV_PUP = (() => {
     const bob = pose === 'walk' ? (f % 2 ? -2.2 : 0.8) : (pose === 'idle' && f % 2 ? -1.0 : 0);
     const kneel = pose === 'kneel' ? 24 : (pose === 'sit' ? (ex && ex.boden ? 58 : 22) : 0);
     const scrape = pose === 'scrape' ? [0, 1, 0.3, -0.8][f % 4] : 0; // ein Fuß scharrt vor und zurück
-    return { muetzC: rgCol(ch.muetze, ''), P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, belt, neckScarf, hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, badeCol, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
+    return { muetzC: rgCol(ch.muetze, ''), P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, falten, wangen, belt, neckScarf, hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, badeCol, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
   };
 
   const drawBezList = (g, list, roleMap, opts) => {
@@ -706,8 +706,17 @@ const NATIV_PUP = (() => {
   const SPR = { v: [[-15, -9], [-12, -6, 1], [-9, -8], [-12, -11, 0.7], [-7, -5, 0.7], [-16, -4, 0.7], [-3.6, -8.6, 0.8], [0.4, -11, 0.8], [3.4, -9, 0.7], [7, -5, 0.7], [9, -8], [12, -6, 1], [15, -9], [12, -11, 0.7], [16, -4, 0.7], [-11, 0, 0.7], [11, 0.4, 0.7], [-5, 6, 0.7], [4, 7, 0.7], [-11, -26, 0.8], [-5, -28, 0.7], [1, -25.5, 0.8], [7, -27.5, 0.7], [12, -25, 0.8]],
     s: [[-3, -8], [-6, -6, 1], [-9, -8], [-12, -6, 0.7], [-7, -10, 0.7], [-4, -4, 0.7], [-10, -3, 0.7], [-14, -9, 0.7], [-6, 5, 0.7], [-3, -25, 0.8], [-8, -27, 0.7], [-12, -24, 0.8]] };
   // ---------- Gesichter (Katalog PUP_KAT.face, R2-1.2): ersetzen Auge, Braue, Nase und Mund des Grundgesichts ----------
+  // Falten an Augen und Mund: ein eigener Schalter, passt zu jedem Gesicht
+  const drawFalten = (g, c, F) => {
+    const side = c.angle === 's', q = c.angle === 'q', falte = luma(c.skin) < 0.25 ? lt(c.skin, 0.16) : dk(c.skin, 0.3), [mx, my] = F.mouth, mw = F.mw;
+    const zug = (a, b, e) => { g.strokeStyle = falte; g.lineWidth = 0.9; g.beginPath(); g.moveTo(...a); g.quadraticCurveTo(...b, ...e); g.stroke(); };
+    g.save(); g.lineCap = 'round';
+    F.eyes.forEach(([ex, ey], i) => { const s = side ? -1 : F.eyes.length > 1 ? (i ? 1 : -1) : 1, e = side ? 0.7 : q && i ? 0.88 : 1; [[-1.2, -1.6], [0.8, 1.9]].forEach(([y0, y1]) => zug([ex + s * 5.1 * e, ey + y0], [ex + s * 6.3 * e, ey + (y0 + y1) / 2], [ex + s * 7.3 * e, ey + y1])); });
+    if (!side) [-1, 1].forEach((s) => { if (!(q && s > 0)) zug([mx + s * 6.2 * mw, my - 4.6], [mx + s * 8.6 * mw, my - 2], [mx + s * 7.6 * mw, my + 1.2]); });
+    g.restore();
+  };
   const drawGesicht = (g, c, F) => {
-    const k = c.face, side = c.angle === 's', q = c.angle === 'q', dunkel = luma(c.skin) < 0.25, ink = dunkel ? TOPF.tinte : c.P.ink, lin = ink, falte = dunkel ? lt(c.skin, 0.16) : dk(c.skin, 0.3), haar = c.hairCol, tief = side ? 0.45 : 1;
+    const k = c.face, side = c.angle === 's', q = c.angle === 'q', dunkel = luma(c.skin) < 0.25, ink = dunkel ? TOPF.tinte : c.P.ink, lin = ink, haar = c.hairCol, tief = side ? 0.45 : 1;
     const [mx, my] = F.mouth, mw = F.mw, nx = side ? 0 : q ? 109.8 : 99.6;
     const zug = (w, st, a, b, e) => { g.strokeStyle = st; g.lineWidth = w; g.beginPath(); g.moveTo(...a); g.quadraticCurveTo(...b, ...e); g.stroke(); };
     const wo = (i) => (F.eyes.length > 1 ? (i ? 1 : -1) : 1); // außen links, außen rechts
@@ -722,7 +731,6 @@ const NATIV_PUP = (() => {
         else if (k === 'reif') { oval(1.7, 2.0, 0.2); }
         else { oval(2.1, 2.5); zug(1.5, lin, [ex - 3.5 * e, ey - 1.1], [ex, ey - 4.2], [ex + 3.5 * e, ey - 1.1]); if (!side) zug(1.1, lin, [ex + s * 3.2 * e, ey - 1.4], [ex + s * 4.2 * e, ey - 1.8], [ex + s * 4.9 * e, ey - 2.9]); }
       }
-      if (k === 'reif') [[-1.2, -1.6], [0.8, 1.9]].forEach(([y0, y1]) => zug(0.9, falte, [ex + (side ? -1 : s) * 5.1 * e, ey + y0], [ex + (side ? -1 : s) * 6.3 * e, ey + (y0 + y1) / 2], [ex + (side ? -1 : s) * 7.3 * e, ey + y1]));
       if (c.expr !== 'focused') {
         const w = k === 'markant' ? 3 : k === 'wach' ? 1.2 : k === 'reif' ? 2 : 1.6, h = k === 'wach' ? 8.4 : k === 'markant' ? 5.4 : 6.8, bogen = k === 'markant' ? 0.6 : k === 'wach' ? 2.6 : k === 'reif' ? 2.4 : 1.5, ab = k === 'reif' ? 1.1 : k === 'markant' ? -0.4 : 0.2;
         zug(w, haar, [ex - 4.3 * e, ey - h + (s < 0 ? ab : 0)], [ex, ey - h - bogen], [ex + 4.3 * e, ey - h + (s > 0 ? ab : 0)]);
@@ -734,7 +742,6 @@ const NATIV_PUP = (() => {
       else if (k === 'wach') zug(1.3, lin, [nx - 1.3, 90.6], [nx, 92.2], [nx + 1.3, 90.6]);
       else zug(1.3, lin, [nx + 0.3, k === 'reif' ? 86.6 : 88.4], [nx + (q ? 3 : -2.6), 91.8], [nx + (q ? -0.4 : 1.4), 92.2]);
     }
-    if (k === 'reif' && !side) [-1, 1].forEach((s) => { if (!(q && s > 0)) zug(0.9, falte, [mx + s * 6.2 * mw, my - 4.6], [mx + s * 8.6 * mw, my - 2], [mx + s * 7.6 * mw, my + 1.2]); });
     if ((c.expr === 'neutral' || c.expr === 'blink') && c.beard !== 'vollbart') {
       if (k === 'voll') { const r = dk(c.P.cheek, dunkel ? 0.32 : 0.22); g.fillStyle = r; g.beginPath(); g.moveTo(mx - 5 * mw, my); g.quadraticCurveTo(mx - 2 * mw, my - 3.2, mx, my - 1.6); g.quadraticCurveTo(mx + 2 * mw, my - 3.2, mx + 5 * mw, my); g.quadraticCurveTo(mx, my + 5.2, mx - 5 * mw, my); g.closePath(); g.fill(); zug(0.9, lin, [mx - 4.4 * mw, my], [mx, my + 1], [mx + 4.4 * mw, my]); }
       else if (k === 'markant') zug(1.6, lin, [mx - 5.4 * mw, my + 0.2], [mx, my + 1.2], [mx + 5.4 * mw, my - 0.6]);
@@ -1095,6 +1102,7 @@ const NATIV_PUP = (() => {
     else if (c.expr === 'happy') { skipFace.add('eye'); skipFace.add('mouth'); }
     else if (c.expr === 'focused') { skipFace.add('brow'); skipFace.add('mouth'); }
     if (c.beard.includes('kinn') && c.beard.includes('wangen') && c.expr === 'neutral') skipFace.add('mouth');
+    if (!c.wangen) skipFace.add('cheek');
     const eigen = c.face !== 'normal' && !isBack && F;
     if (eigen) ['eye', 'brow', 'nose', 'mouth'].forEach((t) => skipFace.add(t));
     // Schräg von hinten ist die Kopfvorlage hinten offen (sie rechnet mit vollem Haar): ganzen Schädel darunterlegen, sonst scheint der Boden durch
@@ -1106,6 +1114,7 @@ const NATIV_PUP = (() => {
 
     if (!isBack && F) {
       if (eigen) drawGesicht(g, c, F); else drawDarkSkinEyes(g, c, F);
+      if (c.falten) drawFalten(g, c, F);
       if (c.freckles) {
         g.fillStyle = '#' + new THREE.Color(dk(c.skin, luma(c.skin) < 0.25 ? 0.6 : 0.2)).lerp(new THREE.Color(TOPF.holz), luma(c.skin) < 0.25 ? 0 : 0.6).getHexString();
         const [mx, my] = F.mouth;

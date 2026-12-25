@@ -73,7 +73,7 @@ const thDialog = () => {
     ausbauKlick(el, () => draw(el));
     const h = el.querySelector('[data-th]'); if (h) h.onclick = () => { zuDlg(); hummelNeu(); };
   };
-  modal('<div class="kicker">Glashaus</div><h2 id="dlgT">Wärme und Licht</h2><div id="thBox"></div>', (el) => draw(el));
+  modal('<div class="kicker">Glashaus</div><h2 id="dlgT">Wärme und Licht</h2><div id="thBox"></div>', (el) => { draw(el); dlgFertig(); });
 };
 const hummelNeu = () => { CMD.act('hummel', 'haus'); figDo(hummelOrt().vor, POSE.hummel, LINE.hummel, FX.hummel, 'hummel'); toast('Der neue Kasten steht. Die Hummeln bestäuben etwa zehn Wochen lang.'); renderPanel(); };
 ACT.thlicht = OBJRUN.thlicht = () => thDialog();

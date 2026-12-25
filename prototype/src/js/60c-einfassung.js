@@ -451,12 +451,19 @@ const glasBild = (art) => {
   g.globalAlpha = 1; const T = new THREE.CanvasTexture(c); T.wrapS = THREE.RepeatWrapping; T.wrapT = art === 'regen' ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; return (GLASW[art] = T);
 };
 // Seiten des Glashauses: Was vom Betrachter wegzeigt, trägt Scheiben, Sprossen und Ranken und liest sich als Wand; was davor liegt, bleibt offen
-const glasSeite = { N: [], S: [], W: [], O: [] }, GLASFERN = 0.3, GLASNAH = 0.05;
-const glasFern = (s) => { const w = st.az * Math.PI / 180, x = Math.sin(w), z = Math.cos(w); return (s === 'N' ? -z : s === 'S' ? z : s === 'W' ? x : -x) > 0; };
+const glasSeite = { N: [], S: [], W: [], O: [] }, GLASFERN = 0.3, GLASNAH = 0.05, glasSparren = [], glasSaum = []; // Sparren je Dachseite; Saum: schmaler Schneerand an der Traufe der nahen Seite
+const glasWink = (s) => { const w = st.az * Math.PI / 180, x = Math.sin(w), z = Math.cos(w); return s === 'N' ? -z : s === 'S' ? z : s === 'W' ? x : -x; };
+const glasFern = (s) => glasWink(s) > 0;
+// 0: Seite zeigt zum Betrachter, 1: abgewandt; dazwischen weich, damit beim Drehen nichts umspringt
+const glasWeit = (s) => Math.max(0, Math.min(1, glasWink(s) / 0.4 + 0.5));
 const glasTick = (t) => {
   if (!GEL.innen || !glasNass.length) return; const A = wxNow.aus, zu = st.roots ? 0 : 1, r = A.rain * zu, s = Math.max(A.cover, A.snow * 0.35) * zu;
   Object.entries(glasSeite).forEach(([k, L]) => { const f = glasFern(k); L.forEach((m) => { m.visible = f; }); });
-  glasNass.forEach((m) => { m.visible = r > 0; m.material.opacity = (0.35 + 0.4 * r) * (glasFern(m.userData.s) ? 1 : 0.45); }); glasWeiss.forEach((m) => { m.visible = s > 0.05; m.material.opacity = Math.min(0.8, 0.25 + 0.6 * s); });
+  glasNass.forEach((m) => { m.visible = r > 0; m.material.opacity = (0.35 + 0.4 * r) * (glasFern(m.userData.s) ? 1 : 0.45); }); glasWeiss.forEach((m) => { const v = Math.min(0.8, 0.25 + 0.6 * s) * glasWeit(m.userData.s); m.visible = s > 0.05 && v > 0.01; m.material.opacity = v; });
+  // Zum Betrachter hin bleibt vom Schnee nur ein Rand an der Traufe, die Sparren werden durchscheinend; im Beet ist das nahe Dach ganz weg
+  const nah = st.lvl === 'garden' ? 1 : 0;
+  glasSaum.forEach((m) => { const v = Math.min(0.8, 0.25 + 0.6 * s) * (1 - glasWeit(m.userData.s)) * nah; m.visible = s > 0.05 && v > 0.01; m.material.opacity = v; });
+  glasSparren.forEach(([k, M, G]) => { const w = glasWeit(k), v = w + (1 - w) * 0.28 * nah; G.visible = v > 0.01; M.opacity = v; M.depthWrite = v > 0.95; });
   if (r && !REDUCE) GLASW.regen.offset.y = (t / 5200) % 1;
 };
 const hofBodenM = lam(TOPF.oliv); let hofBodenC = null; // Boden im Hof, Schnee darauf: 63-wetter.js
@@ -502,7 +509,8 @@ const raumBau = () => {
   sockel(2 * x + 0.2, 0.2, 0, z0); vorn.forEach(([a, e]) => sockel(e - a, 0.2, (a + e) / 2, z1)); [-x, x].forEach((a) => sockel(0.2, tief, a, zm));
   // Rahmen: Pfosten, Sparren, Traufen und First, alles kräftig; keine Streben im Raum, damit Beete und Pflanzen frei stehen
   const RG = new THREE.Group(), R = bauTeile(RG); gelG.add(RG); // eigene Teile ohne Schatten: Der Boden bleibt ruhig
-  for (let i = 0; i <= n; i++) { const a = -x + 2 * x * i / n, rand = i === 0 || i === n; [z0, z1].forEach((z) => { if (!(H && z === z1 && Math.abs(a - tx) < 0.5)) R.stab([a, SH, z], [a, RAUMH, z], rand ? 0.055 : 0.036, c, 8); R.stab([a, RAUMH, z], [a, F, zm], rand ? 0.05 : 0.03, c, 8); }); }
+  for (let i = 0; i <= n; i++) { const a = -x + 2 * x * i / n, rand = i === 0 || i === n; [z0, z1].forEach((z) => { if (!(H && z === z1 && Math.abs(a - tx) < 0.5)) R.stab([a, SH, z], [a, RAUMH, z], rand ? 0.055 : 0.036, c, 8); if (rand) R.stab([a, RAUMH, z], [a, F, zm], 0.05, c, 8); }); }
+  glasSparren.length = 0; [['N', z0], ['S', z1]].forEach(([k, z]) => { const G = new THREE.Group(), Q = bauTeile(G); for (let i = 1; i < n; i++) { const a = -x + 2 * x * i / n; Q.stab([a, RAUMH, z], [a, F, zm], 0.03, c, 8); } Q.fertig(); G.userData.ruhig = 1; G.traverse(ohneSchatten); gelG.add(G); G.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); m.material.transparent = true; glasSparren.push([k, m.material, G]); } }); });
   [z0, z1].forEach((z) => R.stab([-x, RAUMH, z], [x, RAUMH, z], 0.055, c, 8)); R.stab([-x, F, zm], [x, F, zm], 0.055, c, 8); [-x, x].forEach((a) => R.stab([a, RAUMH, z0], [a, RAUMH, z1], 0.045, c, 8));
   // Sprossen je Seite, sichtbar nur auf der abgewandten
   const sp = 4, neu = (k, f) => { const G = new THREE.Group(), Q = bauTeile(G); f(Q); Q.fertig(); G.userData.ruhig = 1; gelG.add(G); glasSeite[k].push(G); }; Object.keys(glasSeite).forEach((k) => { glasSeite[k] = []; });
@@ -527,12 +535,14 @@ const raumBau = () => {
   RG.traverse(ohneSchatten); Object.values(glasSeite).forEach((L) => L.forEach((G) => G.traverse(ohneSchatten)));
   if (H) hofWuchs(L, H, z1, tx);
   glasSch.length = 0; const glas = (k) => { const M = new THREE.MeshBasicMaterial({ color: TOPF.schnee, transparent: true, opacity: GLASNAH, depthWrite: false, side: THREE.DoubleSide }); M.userData = { s: k }; glasSch.push(M); return M; }, sch = (k, w, h, px, py, pz, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glas(k)); m.position.set(px, py, pz); m.rotation.y = ry || 0; gelG.add(m); };
-  glasNass.length = glasWeiss.length = 0; // Dach: je Seite eine Fläche mit der Unterkante an der Traufe
+  glasNass.length = glasWeiss.length = glasSaum.length = 0; // Dach: je Seite eine Fläche mit der Unterkante an der Traufe
   const lage = (k, art, w, h, setze) => { const T = glasBild(art), q = new THREE.PlaneGeometry(w, h), uv = q.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / (art === 'regen' ? 2.4 : h), uv.getY(i) * (art === 'regen' ? h / 2.4 : 1));
     const m = new THREE.Mesh(q, new THREE.MeshBasicMaterial({ map: T, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide })); m.visible = false; m.renderOrder = 6; m.userData.s = k; setze(m); gelG.add(m); (art === 'regen' ? glasNass : glasWeiss).push(m); };
   const halb = tief / 2, lang = Math.hypot(halb, F - RAUMH), neig = Math.atan2(halb, F - RAUMH);
   const dach = (s) => (m) => { m.rotation.order = 'YXZ'; m.position.set(0, (RAUMH + F) / 2 + 0.02, zm + s * halb / 2); m.rotation.set(-neig, s > 0 ? 0 : Math.PI, 0); };
-  [[1, 'S'], [-1, 'N']].forEach(([s, k]) => { ['regen', 'schnee'].forEach((art) => lage(k, art, 2 * x, lang, dach(s))); const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * x, lang), glas(k)); dach(s)(m); gelG.add(m); });
+  [[1, 'S'], [-1, 'N']].forEach(([s, k]) => { ['regen', 'schnee'].forEach((art) => lage(k, art, 2 * x, lang, dach(s))); const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * x, lang), glas(k)); dach(s)(m); gelG.add(m);
+    const sb = 0.3, sq = new THREE.PlaneGeometry(2 * x, sb), uv = sq.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2 * x / lang, uv.getY(i) * sb / lang); // unterster Streifen des Schneebilds
+    const r = new THREE.Mesh(sq, new THREE.MeshBasicMaterial({ map: glasBild('schnee'), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })); dach(s)(r); r.translateY(-(lang - sb) / 2); r.visible = false; r.renderOrder = 6; r.userData.s = k; gelG.add(r); glasSaum.push(r); });
   lage('N', 'regen', 2 * x, RAUMH, (m) => m.position.set(0, RAUMH / 2, z0)); vorn.forEach(([a, e]) => { lage('S', 'regen', e - a, RAUMH, (m) => m.position.set((a + e) / 2, RAUMH / 2, z1)); sch('S', e - a, RAUMH, (a + e) / 2, RAUMH / 2, z1); });
   [['W', -x], ['O', x]].forEach(([k, a]) => lage(k, 'regen', tief, RAUMH, (m) => { m.position.set(a, RAUMH / 2, zm); m.rotation.y = Math.PI / 2; }));
   sch('N', 2 * x, RAUMH, 0, RAUMH / 2, z0); [['W', -x], ['O', x]].forEach(([k, a]) => { sch(k, tief, RAUMH, a, RAUMH / 2, zm, Math.PI / 2); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([a, RAUMH, z0, a, RAUMH, z1, a, F, zm], 3)); gelG.add(new THREE.Mesh(g, glas(k))); });

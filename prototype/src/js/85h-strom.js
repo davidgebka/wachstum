@@ -59,7 +59,7 @@ const powerDialog = () => {
     box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => set((o) => { const l = o.order.filter(consDa), k = b.dataset.up, i = o.order.indexOf(k), j = o.order.indexOf(l[l.indexOf(k) - 1]); o.order[i] = o.order[j]; o.order[j] = k; }); });
     box.querySelectorAll('[data-dn]').forEach((b) => { b.onclick = () => set((o) => { const l = o.order.filter(consDa), k = b.dataset.dn, i = o.order.indexOf(k), j = o.order.indexOf(l[l.indexOf(k) + 1]); o.order[i] = o.order[j]; o.order[j] = k; }); });
   };
-  modal('<div class="kicker">' + (THAUS ? 'Strom aus dem Netz' : kabelDa() ? 'Strom von nebenan' : netz() ? 'Strom aus dem Haus' : 'Strom vom ' + SHN().dach) + '</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div>' + (netz() ? '' : '<div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für ' + esc(locNow().n) + ', dazu Wetter, Neigung, Ausrichtung und Schatten.</div>'), (el) => draw(el));
+  modal('<div class="kicker">' + (THAUS ? 'Strom aus dem Netz' : kabelDa() ? 'Strom von nebenan' : netz() ? 'Strom aus dem Haus' : 'Strom vom ' + SHN().dach) + '</div><h2 id="dlgT">Stromkarte</h2><div id="pwrBox"></div>' + (netz() ? '' : '<div class="note">Ertrag nach Monatswerten in der Größenordnung des PVGIS-Rechners der EU für ' + esc(locNow().n) + ', dazu Wetter, Neigung, Ausrichtung und Schatten.</div>'), (el) => { draw(el); dlgFertig(); });
 };
 ACT.power = () => powerDialog();
 OBJRUN.power = () => powerDialog();

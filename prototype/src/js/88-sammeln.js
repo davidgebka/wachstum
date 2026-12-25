@@ -26,8 +26,17 @@ const noteKurz = (root) => root.querySelectorAll('.note:not([data-k])').forEach(
   n.dataset.k = '1'; if (n.textContent.length < 190 || n.querySelector('button,input,select,a,details,svg,canvas') || /grid/.test(getComputedStyle(n.parentElement).display)) return;
   n.classList.add('kurz'); const b = document.createElement('button'); b.type = 'button'; b.className = 'nMehr'; b.textContent = 'Mehr dazu'; b.setAttribute('aria-expanded', 'false'); b.onclick = () => { const zu = n.classList.toggle('kurz'); b.textContent = zu ? 'Mehr dazu' : 'Weniger'; b.setAttribute('aria-expanded', String(!zu)); }; n.after(b);
 });
-// Fenster, in denen jede Änderung sofort gilt: unten steht fest „Fertig“ mit dem Hinweis dazu (Punkte 15 und 17)
-const dlgFertig = () => $('#dlgIn').insertAdjacentHTML('beforeend', '<div class="btnrow fertig"><span>Alles ist gespeichert</span><button class="btn" data-x="close">Fertig</button></div>');
+// Fenster, in denen jede Änderung sofort gilt: oben ein Haken statt des ×, unten fest derselbe Haken; nach jeder Änderung leuchtet „Gespeichert“ auf
+const HAKEN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+const dlgFertig = () => {
+  const el = $('#dlgIn'), x = el.querySelector('.dlgX'); if (x) { x.classList.add('ok'); x.innerHTML = HAKEN; x.setAttribute('aria-label', 'Fertig, alles ist gespeichert'); }
+  el.insertAdjacentHTML('beforeend', '<div class="btnrow fertig"><span aria-live="polite">Alles ist gespeichert</span><button class="btn" data-x="close" aria-label="Fertig, alles ist gespeichert">' + HAKEN + '</button></div>');
+};
+const dlgGespeichert = (e) => {
+  const s = $('#dlgIn .fertig span'); if (!s || (e.type === 'click' && !e.target.closest('button[aria-pressed],button[data-k],.thPm button,.pwrRow button,#chrDice,#chrNmDice,#chrUndo'))) return; if (e.target.closest && e.target.closest('.fertig,.dlgX,#chrTabs')) return;
+  s.textContent = 'Gespeichert'; s.classList.remove('blitz'); void s.offsetWidth; s.classList.add('blitz'); clearTimeout(dlgGespeichert.t); dlgGespeichert.t = setTimeout(() => { if (s.isConnected) { s.textContent = 'Alles ist gespeichert'; s.classList.remove('blitz'); } }, 1600);
+};
+['click', 'change'].forEach((t) => $('#dlgIn').addEventListener(t, dlgGespeichert, true));
 // Geht es weiter unten weiter? Dann blendet der untere Rand aus und ein Pfeil zeigt hin (.mehr in shell.html)
 [[dlg, $('#dlgIn')], [$('#away'), $('#awayIn')], [$('#seedSheet'), $('#seedSheet')]].forEach(([wo, el]) => {
   let q = 0; const zeig = () => { q = 0; if (el.id === 'dlgIn') noteKurz(el); wo.classList.toggle('mehr', el.scrollHeight - el.scrollTop - el.clientHeight > 14); }, bald = () => { if (!q) q = requestAnimationFrame(zeig); };

@@ -104,7 +104,7 @@ const petOpts = () => {
 const tierTitel = () => (roboArten().length && (darf('robo') || GARD.robo) ? 'Tiere und Roboter' : 'Haustiere'), tierGibt = () => petArten().length > 0 || GARD.pets.length > 0 || tierTitel() !== 'Haustiere';
 // ziel: Art des Tiers oder „robo“, i: das wievielte dieser Art; dieser Kasten ist gleich zu sehen. Erst nach modal springen, das stellt jedes Fenster auf den Anfang
 const tierDialog = (ziel, i) => { modal('<h2 id="dlgT">' + tierTitel() + '</h2><div id="tierBox"></div>', (el) => {
-  const box = el.querySelector('#tierBox'), neu = () => { box.innerHTML = petOpts(); petBind(box, neu); }; neu();
+  const box = el.querySelector('#tierBox'), neu = () => { box.innerHTML = petOpts(); petBind(box, neu); }; neu(); dlgFertig();
 });
   const k = ziel && dlg.querySelectorAll('[data-sp="' + ziel + '"]')[i || 0]; if (k) k.scrollIntoView({ block: 'start' });
 };

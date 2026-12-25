@@ -206,8 +206,8 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czBed i{display:flex;gap:3px;margin-top:3px;min-height:22px;align-items:center}.czBed em{font-size:var(--s-klein);color:var(--mute);font-style:normal;font-weight:600}
 .mood{display:block;flex:none}
 .stars{display:inline-flex;gap:1px;vertical-align:middle}.stars svg{display:block}
-.czPantry{display:flex;flex-wrap:wrap;gap:10px}
-.czPantry>div{display:flex;flex-direction:column;align-items:center;min-width:64px;font-size:var(--s-neben)}
+.czPantry{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px 8px}
+.czPantry>div{display:flex;flex-direction:column;align-items:center;min-width:0;font-size:var(--s-neben);text-align:center;line-height:1.25}.czPantry b{overflow-wrap:anywhere}
 .czPantry span{position:relative}.czPantry em{position:absolute;right:-12px;top:-4px;font-style:normal;font-weight:800;font-size:var(--s-klein);background:var(--ink);color:var(--bg);border-radius:var(--e-knopf);padding:0 5px}
 .czQ{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .czQ li{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:var(--e-karte);padding:8px 12px}
@@ -713,7 +713,7 @@ input[type=range]{accent-color:var(--ok)}
 /* Kopf mit Titel und „×“ bleibt beim Blättern oben */
 #dlg .in{border-radius:var(--e-karte)}
 #dlg .dlgHead,#away .dlgHead{position:sticky;top:-20px;z-index:4;background:var(--panel);padding:10px 0 6px;margin:-10px 0 2px}
-.geditF{position:sticky;bottom:0;padding:10px 0;background:var(--panel);box-shadow:0 20px 0 var(--panel);z-index:2}.geditF .btn{flex:1}.fertig{align-items:center;box-shadow:0 14px 0 var(--panel)}.fertig span{flex:1;font-weight:600;font-size:var(--s-neben);color:var(--mute)}#dlg .fertig .btn{flex:none;min-width:120px}
+.geditF{position:sticky;bottom:0;padding:10px 0;background:var(--panel);box-shadow:0 20px 0 var(--panel);z-index:2}.geditF .btn{flex:1}.fertig{align-items:center;box-shadow:0 14px 0 var(--panel)}.fertig span{flex:1;font-weight:600;font-size:var(--s-neben);color:var(--mute)}.fertig span.blitz{color:var(--ink);font-weight:800}.dlgX.ok,#dlg .fertig .btn{background:var(--ok);color:var(--on-ok)}.dlgX.ok{display:grid;place-items:center;margin-right:0;clip-path:var(--schnitt)}#dlg .fertig .btn{flex:none;min-width:120px}
 .blase{border:0;box-shadow:none}
 /* klebt unten schon ein Hauptknopf, sitzen Verlauf und Pfeil darüber */
 #dlg.mehr:has(.in>.btnrow:last-child .btn:not(.ghost,.weg))::after{bottom:66px;height:34px}#dlg.mehr:has(.in>.btnrow:last-child .btn:not(.ghost,.weg))::before{bottom:74px}
