@@ -21,24 +21,26 @@ const PFLZEIT = {
   u: [1650, 1900, 1620, 1870], j: [1500, 1800, 1800, 1870], q: [1500, 1850, 1500, 1870], l: [1550, HANDEL, 1500, 1600], a: [1550, HANDEL, 1450, 1870], f: [1700, HANDEL, 1600, 1870], e: [1600, 1924, 1300, 800],
   r: [0, 1924, 0, 1870], o: [0, 1900, 0, 1870], p: [HANDEL, HANDEL, 1550, HANDEL], d: [HANDEL, HANDEL, HANDEL, 0], y: [1900, HANDEL, HANDEL, 0], i: [HANDEL, HANDEL, HANDEL, 0], n: [HANDEL, HANDEL, HANDEL, 0],
   g: [HANDEL, HANDEL, HANDEL, 0], 'é': [1550, 1924, 1550, 1650], 'ó': [1650, 1850, 1850, 1870], 'á': [0, 1800, 0, 1870], 'ú': [HANDEL, HANDEL, HANDEL, 0], 'ö': [0, 1900, 0, 0],
-  'ò': [1700, 1950, 0, HANDEL], 'è': [HANDEL, HANDEL, 1500, 1870], 'ì': [HANDEL, HANDEL, 1550, 1605], 'ñ': [1570, 1900, 1550, 1670], 'ù': [HANDEL, HANDEL, HANDEL, HANDEL], 'ź': [1800, 1920, 1800, 1860], 'ĉ': [1800, 1920, 1800, 1879], 'ü': [1910, HANDEL, 1950, 1875]
+  'ò': [1700, 1950, 0, HANDEL], 'è': [HANDEL, HANDEL, 1500, 1870], 'ì': [HANDEL, HANDEL, 1550, 1605], 'ñ': [1570, 1900, 1550, 1670], 'ù': [HANDEL, HANDEL, HANDEL, HANDEL], 'ź': [1800, 1920, 1800, 1860], 'ĉ': [1800, 1920, 1800, 1879], 'ü': [1910, HANDEL, 1950, 1875],
+  'õ': [HANDEL, HANDEL, HANDEL, HANDEL], 'ã': [1600, HANDEL, 1600, HANDEL], 'ï': [HANDEL, HANDEL, HANDEL, HANDEL], 'ç': [HANDEL, HANDEL, 1900, 1917], 'ë': [1700, HANDEL, 1650, HANDEL], 'ŕ': [HANDEL, HANDEL, HANDEL, HANDEL], 'đ': [1800, 1870, 1800, 1842], 'ć': [1550, 1870, 1550, 1680]
 };
 const OBSTZEIT = {
   apfel: [0, 1900, 0, 1871], birne: [0, 1900, 0, 0], kirsche: [0, 1900, 0, 1871], zwetschge: [0, 1900, 0, 1871], olive: [HANDEL, HANDEL, 0, 1908], feige: [0, 1924, 0, 1650], zitrone: [1650, 1924, 1000, 1870],
-  kaki: [HANDEL, HANDEL, 1870, 0], yuzu: [HANDEL, HANDEL, HANDEL, 0], ume: [HANDEL, HANDEL, HANDEL, 0], banane: [1850, 1945, 1850, 1870], pfirsich: [0, 1924, 0, 0], maulbeere: [1550, HANDEL, 0, 0]
+  kaki: [HANDEL, HANDEL, 1870, 0], yuzu: [HANDEL, HANDEL, HANDEL, 0], ume: [HANDEL, HANDEL, HANDEL, 0], banane: [1850, 1945, 1850, 1870], pfirsich: [0, 1924, 0, 0], maulbeere: [1550, HANDEL, 0, 0],
+  avocado: [HANDEL, HANDEL, HANDEL, HANDEL], capulin: [HANDEL, HANDEL, HANDEL, HANDEL]
 };
-const WALDZEIT = { linde: [0, 1900, 0, HANDEL], birke: [0, 0, 0, 0], eiche: [0, HANDEL, 0, 0], walnuss: [0, HANDEL, 0, 1700], kiefer: [0, 1900, 0, 0], ahorn: [1850, HANDEL, 1850, 0], pinie: [1850, HANDEL, 0, HANDEL], zypresse: [1850, HANDEL, 0, HANDEL], steineiche: [1850, HANDEL, 0, HANDEL], goetterbaum: [1780, HANDEL, 1760, 0], gleditschie: [1700, HANDEL, 1720, HANDEL] };
+const WALDZEIT = { linde: [0, 1900, 0, HANDEL], birke: [0, 0, 0, 0], eiche: [0, HANDEL, 0, 0], walnuss: [0, HANDEL, 0, 1700], kiefer: [0, 1900, 0, 0], ahorn: [1850, HANDEL, 1850, 0], pinie: [1850, HANDEL, 0, HANDEL], zypresse: [1850, HANDEL, 0, HANDEL], steineiche: [1850, HANDEL, 0, HANDEL], goetterbaum: [1780, HANDEL, 1760, 0], gleditschie: [1700, HANDEL, 1720, HANDEL], ahuejote: [HANDEL, HANDEL, HANDEL, HANDEL] };
 // Nordamerika meint die Ostküste. Heimisch: Mais, Bohne, Kürbis, Topinambur, Erdbeere; das Übliche aus Europa kam mit den Siedlern ab 1625 (gerundet, geschätzt).
 const NAZEIT = {
-  kult: { heimisch: 'BQulRñ', siedler: 'bMKCZSLUDNJXAHVctsmhjqWréóáEöaòźĉ', è: 1720, ì: 1650, ù: 1950, T: 1800, P: 1720, I: 1800, Y: 1920, e: 1800, o: 1900, f: 1800, G: 1900, ü: 1880, handel: 'Fpdyingú' },
-  obst: { apfel: 1625, birne: 1630, kirsche: 1630, zwetschge: 1630, feige: 1900, olive: HANDEL, zitrone: HANDEL, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: HANDEL, pfirsich: 1625, maulbeere: 1625 },
-  wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: 1784, gleditschie: 0 },
+  kult: { heimisch: 'BQulRñ', siedler: 'bMKCZSLUDNJXAHVctsmhjqWréóáEöaòźĉ', è: 1720, ì: 1650, ù: 1950, T: 1800, P: 1720, I: 1800, Y: 1920, e: 1800, o: 1900, f: 1800, G: 1900, ü: 1880, đ: 1830, ć: 1780, ã: 1750, ë: 1750, handel: 'Fpdyingúõïçŕ' },
+  obst: { apfel: 1625, birne: 1630, kirsche: 1630, zwetschge: 1630, feige: 1900, olive: HANDEL, zitrone: HANDEL, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: HANDEL, pfirsich: 1625, maulbeere: 1625, avocado: HANDEL, capulin: HANDEL },
+  wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: 1784, gleditschie: 0, ahuejote: HANDEL },
   nutz: { huhn: 1625, biene: 1640, ente: 1625, schaf: 1625, ziege: 1625, seide: HANDEL, taube: 1625 }
 };
 // Mesoamerika meint das Hochtal von Mexiko. Vor 1521 nur, was dort oder in den Nachbartälern angebaut wurde; aus der Alten Welt kam alles erst mit den Spaniern (gerundet).
 const MAZEIT = {
-  kult: { heimisch: 'TBQlIépñìùźĉ', spanier: 'bMKCZSLUDNJXAHVctsmhjqWróáöoefP', d: HANDEL, y: HANDEL, i: HANDEL, n: HANDEL, g: HANDEL, G: HANDEL, E: 1525, F: 1530, a: 1550, u: HANDEL, R: 1600, Y: 1900, ú: HANDEL, ü: HANDEL, ò: 1525, è: 1600 },
-  obst: { apfel: 1530, birne: 1530, kirsche: 1560, zwetschge: 1560, feige: 1525, olive: 1530, zitrone: 1525, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: 1530, pfirsich: 1530, maulbeere: 1535 },
+  kult: { heimisch: 'TBQlIépñìùźĉõãïçëŕđć', spanier: 'bMKCZSLUDNJXAHVctsmhjqWróáöoefP', d: HANDEL, y: HANDEL, i: HANDEL, n: HANDEL, g: HANDEL, G: HANDEL, E: 1525, F: 1530, a: 1550, u: HANDEL, R: 1600, Y: 1900, ú: HANDEL, ü: HANDEL, ò: 1525, è: 1600 },
+  obst: { apfel: 1530, birne: 1530, kirsche: 1560, zwetschge: 1560, feige: 1525, olive: 1530, zitrone: 1525, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: 1530, pfirsich: 1530, maulbeere: 1535, avocado: 0, capulin: 0 },
   wald: { linde: HANDEL, birke: HANDEL, eiche: 0, walnuss: 1550, kiefer: 0, ahorn: HANDEL, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: HANDEL, gleditschie: HANDEL, ahuejote: 0 },
   nutz: { huhn: 1525, biene: 1760, ente: 0, schaf: 1525, ziege: 1525, seide: 1535, taube: 1525 }
 };

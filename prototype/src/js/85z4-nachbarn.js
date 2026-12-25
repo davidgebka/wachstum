@@ -31,7 +31,7 @@ OBJX.push({ k: 'fenster', mesh: () => (FENS.G && FENS.G.visible && FENS.G.parent
 // ---- Nachbarn: Wunsch, Geschenk, Dank ----
 // Wo man sich trifft: am Zaun zur Straße oder am Kanal, wo die Nachbarn im Boot vorbeikommen (67zb-boot.js)
 const NBW = KAN ? { am: 'Am Kanal', kommt: 'kommt mit dem Boot und hat einen Wunsch.', reich: 'ins Boot reichen', schau: 'Fährt manchmal mit dem Boot vorbei.', da: 'Wer etwas aus dem Garten bekommt, bringt beim nächsten Mal etwas mit.' }
-  : { am: 'Am Zaun', kommt: 'steht am Zaun und hat einen Wunsch.', reich: 'über den Zaun reichen', schau: NBW.schau, da: 'Mit jedem Beet trauen sich mehr Leute ans Tor. Wer etwas aus dem Garten bekommt, bringt beim nächsten Mal etwas mit.' };
+  : { am: 'Am Zaun', kommt: 'steht am Zaun und hat einen Wunsch.', reich: 'über den Zaun reichen', schau: 'Schaut manchmal über den Zaun.', da: 'Mit jedem Beet trauen sich mehr Leute ans Tor. Wer etwas aus dem Garten bekommt, bringt beim nächsten Mal etwas mit.' };
 const nbHat = (w) => (istKoch(w.k) ? !kochNein(w.k.slice(2), true) : haltDa(w.k) >= w.kg - 0.001);
 const nbKg = (v) => (v < 1 ? Math.round(v * 1000) + ' g' : kg(v).replace(',0', '') + ' kg');
 const nbDankTxt = (g) => (g.art === 'mat' ? matTxt(g) : g.art === 'karren' ? 'hilft beim Schutt: ' + g.n + ' Karren sind weg' : g.art === 'samen' ? 'Samen: ' + nmK(g.k) : g.art === 'schlamm' ? 'bringt ' + g.n * REG.schlamm.fahrt + ' l Schlamm vom Kanal' : 'ein Verlängerungskabel aus dem Küchenfenster');
