@@ -22,9 +22,10 @@ const kurzNah = () => {
     + [...ernte.slice(0, 1), ...saat.slice(0, 1)].map((b) => b.outerHTML).join('') + (pflege.length ? '<div class="kzR">' + pflege.map((b) => b.outerHTML).join('') + '</div>' : '');
 };
 let kurzWar = '';
+const kurzBau = '<div class="kzH"><p><b>Garten bearbeiten</b><small>Verschiebe Beete mit dem Finger</small></p><button class="kzM" data-act="kurzAuf" aria-label="Größe und mehr">Mehr ›</button><button class="kzM" data-act="geditEnde">Fertig</button></div>';
 const kurzZeig = () => {
-  const an = mq.matches && isCozy() && !st.watch && st.sheetMin === SH_MIN && !st.gedit && !czPick && !toolArm && !treePlace && !objAt && !eveOn && tourI < 0 && introI < 0;
-  const h = !an ? '' : nahDran() ? kurzNah() : kurzGarten();
+  const an = mq.matches && isCozy() && !st.watch && st.sheetMin === SH_MIN && !czPick && !toolArm && !treePlace && !objAt && !eveOn && tourI < 0 && introI < 0;
+  const h = !an ? '' : st.gedit ? kurzBau : nahDran() ? kurzNah() : kurzGarten();
   if (h !== kurzWar) { kurzWar = h; kurzEl.innerHTML = h; kurzEl.hidden = !h; if (st.tut != null) kennApply(); }
   blattMess();
 };

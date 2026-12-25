@@ -647,7 +647,7 @@ body.watch #czNav2{right:calc(var(--pw) + 12px)}
 .czCard.vorhK{flex-wrap:wrap}.vorhK p{flex:1 1 180px}.vorhK>div{display:flex;gap:8px;margin-left:auto}.vkB{height:44px;padding:0 14px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);font-weight:800;font-size:var(--s-text)}.vkB.ja{background:var(--haupt);color:var(--on-haupt)}
 #vorhPill{position:fixed;right:16px;bottom:16px;z-index:18;display:flex;align-items:center;gap:12px;max-width:min(400px,calc(100vw - 24px));background:var(--flaeche);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:8px 8px 8px 14px}#vorhPill[hidden]{display:none}
 #vorhPill p{margin:0;font-size:var(--s-text);line-height:1.35}#vorhPill small{display:block;color:var(--mute);font-size:var(--s-neben);font-weight:600}#vorhPill button{flex:none;height:44px;padding:0 14px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);font-weight:800;font-size:var(--s-text)}
-@media (max-width:820px) and (max-aspect-ratio:5/4){#vorhPill{left:12px;right:12px;bottom:78px;max-width:none;justify-content:space-between}}
+@media (max-width:820px) and (max-aspect-ratio:5/4){#vorhPill{left:12px;right:12px;bottom:78px;max-width:none;justify-content:space-between}body.menue #vorhPill{display:none}}
 @media (max-width:820px) and (max-aspect-ratio:5/4){body.watch aside{display:none}body.watch #czNav,body.watch #czNav2{right:12px}}
 /* Bücher-Übersicht & Bauen-Einstieg */
 .bauBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:var(--e-karte);border:1.5px solid var(--rand);background:var(--tg);color:var(--ink);font-weight:800;font-size:var(--s-text);text-align:left}
@@ -741,7 +741,7 @@ input[type=range]{accent-color:var(--ok)}
 /* Kopf mit Titel und „×“ bleibt beim Blättern oben */
 #dlg .in{border-radius:var(--e-karte)}
 #dlg .dlgHead,#away .dlgHead{position:sticky;top:-20px;z-index:4;background:var(--panel);padding:10px 0 6px;margin:-10px 0 2px}
-.fertig{align-items:center;box-shadow:0 14px 0 var(--panel)}.fertig span{flex:1;font-weight:600;font-size:var(--s-neben);color:var(--mute)}#dlg .fertig .btn{flex:none;min-width:120px}
+.geditF{position:sticky;bottom:0;padding:10px 0;background:var(--panel);box-shadow:0 20px 0 var(--panel);z-index:2}.geditF .btn{flex:1}.fertig{align-items:center;box-shadow:0 14px 0 var(--panel)}.fertig span{flex:1;font-weight:600;font-size:var(--s-neben);color:var(--mute)}#dlg .fertig .btn{flex:none;min-width:120px}
 @media (max-width:820px) and (max-aspect-ratio:5/4){.blase{border:0;box-shadow:none}}
 /* klebt unten schon ein Hauptknopf, sitzen Verlauf und Pfeil darüber */
 #dlg.mehr:has(.in>.btnrow:last-child .btn:not(.ghost,.weg))::after{bottom:66px;height:34px}#dlg.mehr:has(.in>.btnrow:last-child .btn:not(.ghost,.weg))::before{bottom:74px}

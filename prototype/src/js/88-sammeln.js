@@ -18,6 +18,8 @@ const dlgHead = (root) => {
 // und das verspätete Signal gilt nicht mehr (sonst hielt es zum Beispiel die Vorschau der Figur an).
 const dlgZu = () => { const f = dlgClose; dlgClose = null; if (f) f(); };
 const modal = (html, bind, onClose) => { if (!dlg.open) dlgZu(); dlg.classList.remove('wide'); $('#dlgIn').innerHTML = html; dlgHead($('#dlgIn')); sperrZeile($('#dlgIn')); dlgClose = onClose || null; if (bind) bind($('#dlgIn')); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#dlgIn').scrollTop = 0; };
+// Knöpfe mit data-act wirken in jedem Fenster von selbst, wie in der Leiste; wer sich selbst verdrahtet hat, bleibt dabei
+$('#dlgIn').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && !b.onclick && ACT[b.dataset.act]) ACT[b.dataset.act](b); });
 dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target.closest && e.target.closest('[data-x="close"]'))) dlg.close(); });
 // Lange Erklärungen zeigen in jedem Fenster zuerst zwei Zeilen, der Rest kommt mit „Mehr dazu“ (Punkt 24)
 const noteKurz = (root) => root.querySelectorAll('.note:not([data-k])').forEach((n) => {
@@ -70,11 +72,11 @@ const toastLage = () => {
   const co = $('#coach').getBoundingClientRect(), eng = co.height > 1 && innerHeight < 500; el.style.top = ''; let bot = 0; /* Handy quer: unter der Einführung bleibt nur der untere Rand */ ['#brushBar', '#placeBar', '#strip', '#legBar', '#sunBar', '#schnell'].forEach((s) => { const b = $(s); if (b && (s !== '#schnell' || (stageEl.clientWidth < 860 && !eng)) && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
   el.style.bottom = bot ? bot + 'px' : '';
 };
-const toast = (t, fn, label, ms, vorn) => { // vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach
+const toast = (t, fn, label, ms, vorn) => { // ms 0: nicht unter „Zuletzt gemeldet“ merken · vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach
   const el = $('#toast'), now = performance.now(), wo = dlg.open ? dlg : document.body; if (el.parentNode !== wo) wo.appendChild(el);
   if (!fn && !vorn && (toastUndo || (el.classList.contains('on') && now < toastHold))) { if (toastQ.length < 8) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, Math.max(100, toastHold - now + 100)); } return; }
   el.textContent = t; el.classList.toggle('act', !!fn); toastAt = now; toastUndo = !!fn;
-  if (!fn && toastLog[0] !== t) { toastLog.unshift(t); toastLog.length = Math.min(toastLog.length, 12); }
+  if (!fn && ms !== 0 && toastLog[0] !== t) { toastLog.unshift(t); toastLog.length = Math.min(toastLog.length, 12); }
   toastHold = now + (vorn && ms ? Math.min(ms, 3600) : 2600); // genug Zeit zum Lesen, auch wenn schon die nächste wartet
   if (fn) { const b = document.createElement('button'); b.textContent = label || 'Rückgängig'; b.onclick = () => { toastEnd(); fn(); }; el.appendChild(b); }
   toastLage(); setTimeout(toastLage, 380); // noch einmal, wenn das Handy-Blatt fertig gefahren ist
@@ -201,7 +203,7 @@ const newYear = (quiet) => {
   st.pick = st.pick.filter((p) => p.y >= y - 1);
   nutzAlle().forEach((o) => { if (nutzC[o.k]) Object.assign(o, nutzC[o.k]); }); // 28n-nutztiere.js: Stand der Tiere zum Jahreswechsel
   ACTS = ACTS.filter((e) => !(NUTZACT.includes(e.t) && e.t !== 'nfrei' && e.t !== 'nputz' && (e.y || Y0) < y)); // alte Stallrunden braucht keiner mehr, die Summen stehen in st.yrs
-  st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year;
+  st.year = y + 1; st.day = 1; st.seen = 1; st.seenY = st.year; heutSetz();
   undoStack.length = 0; // Rückgängig über den Jahreswechsel würde Bäume und Boden ins alte Jahr zurücksetzen
   WX = genWX(st.year, GARD.loc); planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); goal('jahr2'); if (st.yrs[y - 1] && st.yrs[y].kg > st.yrs[y - 1].kg) goal('besser'); if (Object.keys(st.yrs).length >= 3) goal('jahr4'); save();
   if (!quiet) showYear(y);

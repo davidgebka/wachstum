@@ -418,7 +418,7 @@ $('#czL').onclick = $('#vLinks').onclick = () => cozyRot(-1); $('#czR').onclick 
 // Haus: zurück zum Anfang, egal wo man sich verlaufen hat (Punkt 32)
 $('#czHome').onclick = () => {
   if (toolArm) toolSetz(null); if (treePlace) treePlaceEnd(); if (objAt) objClose(); czPick = false; if (st.brush) { st.brush = null; updBrushBar(); }
-  if (st.gedit) ACT.gedit(); ['roots', 'sun', 'soil', 'water', 'health'].forEach((k) => { if (st[k]) setMode(k, false); });
+  ACT.geditEnde(); ['roots', 'sun', 'soil', 'water', 'health'].forEach((k) => { if (st[k]) setMode(k, false); });
   if (st.tut == null) tab('heute'); goGarden(true);
 };
 document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
@@ -426,7 +426,7 @@ document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => 
 const STUFEN = [['watch', 'Zuschauen', '<circle cx="6.500" cy="16" r="4"/><circle cx="17.500" cy="16" r="4"/><path d="M2.800 14.500L5.500 5.500h3.500l1.500 9.500M21.200 14.500l-2.700-9H15l-1.500 9.500M9.500 9.500h5"/>'], ['hilf', 'Mithilfe', '<circle cx="8.500" cy="8" r="3"/><circle cx="16.500" cy="9" r="2.400"/><path d="M3 19.500c0-4 2.400-6 5.500-6s5.500 2 5.500 6M16.500 14c2.700 0 4.500 1.700 4.500 5"/>'], ['cozy', 'Gärtnern', '<path d="M7 10.500h9V20H7zM16 15.500l5-6M19 7.500l3 3M7 12.500c-4 0-4 5.500 0 5.500M8.500 10.500c0-5 6-5 6 0"/>'], ['plan', 'Planen', '<path d="M4 4h16v16H4zM4 10h9M13 4v16M13 15h7"/>']], MODEWART = 1100; let modeWahl = null, modeT = 0;
 const modeZeig = () => { const k = modeWahl || stufeOf(), n = STUFEN.findIndex((q) => q[0] === k), b = $('#modeBtn'); b.classList.toggle('wartet', !!modeWahl);
   if (b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STUFEN[n][2] + '</svg>'; } b.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Antippen für den nächsten'); };
-$('#modeBtn').onclick = () => { let n = STUFEN.findIndex((q) => q[0] === (modeWahl || stufeOf())); const alt = n, zu = (i) => !frei(i < 2 ? 'zuschauen' : i === 3 ? 'planen' : ''); do n = (n + 1) % 4; while (n !== alt && n !== 2 && zu(n)); if (n === alt) { toast('Andere Modi kommen nach dem Tutorial dazu.'); return; } modeWahl = STUFEN[n][0]; modeZeig(); clearTimeout(modeT); modeT = setTimeout(() => { const k = modeWahl; modeWahl = null; setStufe(k); modeZeig(); }, MODEWART); };
+$('#modeBtn').onclick = () => { let n = STUFEN.findIndex((q) => q[0] === (modeWahl || stufeOf())); const alt = n, zu = (i) => !frei(i < 2 ? 'zuschauen' : i === 3 ? 'planen' : ''); do n = (n + 1) % 4; while (n !== alt && n !== 2 && zu(n)); if (n === alt) { toast('Andere Modi kommen nach dem Tutorial dazu.'); return; } modeWahl = STUFEN[n][0]; modeZeig(); modusSagt(modeWahl); clearTimeout(modeT); modeT = setTimeout(() => { const k = modeWahl; modeWahl = null; setStufe(k); modeZeig(); }, MODEWART); };
 const updModeSeg = () => { modeZeig(); const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------
 // Aussehen und Name: gespeichert, ohne jede Wirkung auf die Simulation; Kategorien & Stücke offen aus PUP_KAT / REG.chr (E18)

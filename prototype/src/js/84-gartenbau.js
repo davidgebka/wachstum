@@ -24,7 +24,7 @@ const gardenEditor = () => {
     h += '<div class="note" style="margin:0">' + SOIL[b.type].note + '.' + (hangText(b) ? ' ' + hangText(b) : '') + '</div><div class="btnrow"><button class="btn ghost" data-act="bedMove" data-id="' + b.id + '">Umsetzen</button></div></div>';
   });
   h += '<div class="btnrow"><button class="btn ghost" data-act="addBed"' + (GARD.beds.length >= MAXBEDS ? ' disabled' : '') + '>' + (GARD.beds.length >= MAXBEDS ? 'Höchstens ' + MAXBEDS + ' Beete' : 'Beet hinzufügen') + '</button><button class="btn ghost" data-act="undo"' + (undoStack.length ? '' : ' disabled') + '>Rückgängig</button><button class="btn" data-act="gedit">Fertig</button></div>';
-  return h;
+  return h + '<div class="btnrow geditF"><button class="btn" data-act="geditEnde">Fertig</button></div>';
 };
 const bindGardenEditor = () => {
   const n = $('#gName'); if (n) n.onchange = () => { GARD.name = n.value.trim().slice(0, 40) || 'Unser Garten'; updTitle(); save(); };
@@ -42,7 +42,9 @@ const clampBed = (s) => { const w = s.nx * CELL, d = s.nz * CELL, L = GARD.lawn,
 const clampPt = (o, m) => { const r = gRect(), tr = terrasse(); o.x = Math.max(r.x0 + m, Math.min(r.x1 - m, o.x)); o.z = Math.max(tr ? tr.zEdge + 0.15 + m : r.z0 + m, Math.min(r.z1 - m, o.z)); if (tr && !nurUnten(o.x, o.z, m)) o.z = tr.zEdge + 0.95 + m; vonBach(o, m); };
 const clampShed = (o) => { if (amHaus()) { schuppenAnsHaus(); return; } const L = GARD.lawn, tr = terrasse(), S = shedDim(), f = shedRect(-S.w / 2 - 0.2, S.w / 2 + 1.05, -S.d / 2 - 0.2, S.d / 2 + 0.5, 0, 0, o.rot || 0); o.x = Math.max(-L.w / 2 - f.x0, Math.min(L.w / 2 - f.x1, o.x)); o.z = Math.max((tr ? tr.zEdge : -0.2 - L.d / 2) - f.z0, Math.min(-0.2 + L.d / 2 - f.z1, o.z)); };
 const gchange = (f) => { pushUndo(); f(); applyGarden(false); goal('bauen'); };
-ACT.gedit = () => { st.gedit = !st.gedit; st.gsel = null; st.tsel = null; if (st.gedit) { if (st.lvl !== 'garden') goGarden(); animTo({ el: Math.max(st.el, 50) }, 500); } refresh(true); };
+// immer einschalten, nie umschalten; am Handy geht das Blatt mit auf, sonst sähe man vom Editor nichts
+ACT.gedit = () => { st.gedit = true; st.gsel = null; st.tsel = null; if (st.lvl !== 'garden') goGarden(); animTo({ el: Math.max(st.el, 50) }, 500); refresh(true); $('#secPlant').scrollTop = 0; if (mq.matches) setSheet(SH_HALF); };
+ACT.geditEnde = () => { if (!st.gedit) return; st.gedit = false; st.gsel = null; if (isCozy()) animTo({ el: 30 }, 500); if (mq.matches) setSheet(SH_MIN); refresh(true); };
 ACT.lawn = (el) => gchange(() => { const k = el.dataset.id, alt = GARD.lawn[k]; GARD.lawn[k] = Math.max(LANDMIN, Math.min(GARD.land[k], alt + 0.5 * +el.dataset.dl)); packGarden(); landRuecken(k === 'w' ? GARD.lawn.w - alt : 0, k === 'd' ? GARD.lawn.d - alt : 0); GARD.beds.forEach(clampBed); GARD.trees.forEach((t) => clampPt(t, 0.6)); clampShed(GARD.shed); clampPt(GARD.heap, 0.5); if (GARD.heap2) clampPt(GARD.heap2, 0.5); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; });
 const REALSPEED = 0.0000115741; // ein Tag je Tag
 ACT.realCal = () => {

@@ -52,7 +52,7 @@ const updDate = () => {
   // am Handy genau zwei Zeilen (Tag, Wetter), damit nichts springt, wenn sich das Wetter ändert
   $('#dateLine').innerHTML = '<span class="dZ">' + wdOf(st.year, d) + ' ' + dd + '. ' + (mq.matches && MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + jahrZ(jahrVon(st.year, m)) + '</span><span class="dP"> · </span><span class="dZ">' + wx + '</span><span class="grDat"><span class="dP"> · </span>' + (st.lvl === 'garden' ? '<span class="ortT">' + esc(locNow().n.replace(/ \(.*/, '')) + '</span> · ' : '') + size + '</span>';
   const bd = $('#badge'), t = tod(); bd.style.display = d === t ? 'none' : 'block';
-  bd.textContent = st.year > NOWY ? 'Plan · Gartenjahr ' + jahrT(st.year) : st.year < NOWY ? 'Rückblick · ' + jahrT(st.year) : d > t ? 'Vorschau · ' + (d - t) + (d - t === 1 ? ' Tag' : ' Tage') + ' voraus' : 'Rückblick · vor ' + (t - d) + (t - d === 1 ? ' Tag' : ' Tagen');
+  bd.textContent = st.year > HEUT.y ? 'Plan · Gartenjahr ' + jahrT(st.year) : st.year < HEUT.y ? 'Rückblick · ' + jahrT(st.year) : d > t ? 'Vorschau · ' + (d - t) + (d - t === 1 ? ' Tag' : ' Tage') + ' voraus' : 'Rückblick · vor ' + (t - d) + (t - d === 1 ? ' Tag' : ' Tagen');
 };
 // ---------- Ernte ----------
 const harvestOf = (list, d) => { let s = 0; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; s += y * c.yf[pi] * harvFrac(p, d); })); if (list === cells) s += fruitTo(d); return s; };
@@ -132,7 +132,7 @@ const yieldWhy = (c, pi) => {
 // Wetter der nächsten 7 Tage: Wetterbericht, wenn geladen, sonst die Witterung des Modells
 const wxIcon = (r, tx) => { const sun = '<circle cx="12" cy="11" r="4.2" fill="' + UIC.sonneIcon + '"/>', cloud = '<path d="M7 17h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 7 17z" fill="' + UIC.wolkeIcon + '"/>', drops = '<path d="M9 19l-1 2.5M13 19l-1 2.5M17 19l-1 2.5" stroke="' + UIC.regenIcon + '" stroke-width="1.8" stroke-linecap="round"/>', flocken = [[8, 19.6], [12, 21.4], [16, 19.6]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="1.4" fill="' + UIC.regenIcon + '"/>').join(''); return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + (r >= 1 ? cloud + (wxWord(r, tx) === 'Schnee' ? flocken : drops) : r >= 0.2 || tx < 8 ? sun + cloud : sun) + '</svg>'; };
 const fcStrip = (d) => {
-  if (st.year !== NOWY || d !== tod() || d > 358) return '';
+  if (d !== tod() || d > 358) return '';
   const real = WX.real && WX.fcTo > d, part = real && WX.fcTo < d + 7; let h = '<h3>' + (real ? 'Wetterbericht ' + locNow().n + (part ? ' bis ' + fmt(WX.fcTo) + ', danach Modellwetter' : '') : 'Aussicht (Modellwetter)') + '</h3><div class="fc" role="list">';
   for (let q = d + 1; q <= d + 7; q++) { const r = WX.rain[q], tx = Math.round(WX.tmax[q]), tn = Math.round(WX.tmin[q]); h += '<div role="listitem" aria-label="' + wdOf(st.year, q) + ' ' + fmt(q) + ': ' + fmtDeg(tx) + ' bis ' + fmtDeg(tn) + ' Grad, ' + r.toFixed(0) + ' mm ' + wxWord(r, tx) + '"><b>' + wdOf(st.year, q) + '</b>' + wxIcon(r, tx) + fmtDeg(tx) + '°<br><span class="' + (tn <= 0 ? 'fr' : 'rn') + '">' + fmtDeg(tn) + '°</span>' + (r >= 1 ? '<br><span class="rn">' + Math.round(r) + ' mm</span>' : '') + '</div>'; }
   return h + '</div>' + (real ? '' : '<div class="note" style="margin-top:-4px">Echtes Wetter und Wetterbericht lädst du im Gartenbau unter „Echtes Wetter“.</div>');
@@ -361,7 +361,7 @@ const ACT = {
   net: () => CMD.net(cells[st.sel].b.n),
   reset: (el) => {
     if (!el || !el.dataset.sure) { wurfDialog(); return; }
-    GARD = WURF || G0(); WURF = null; ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, pl: null, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {}, pick: [], done: {}, vpick: {}, hpick: {}, rotNext: null, heap0: null, rcp: {}, rec: {}, gloss: {}, t0: null });
+    GARD = WURF || G0(); WURF = null; ACTS = []; TACTS = []; st.tsel = null; CARRY = {}; HIST = {}; JOUR = []; autoWater = true; Object.assign(st, { day: TODAY, year: Y0, seen: TODAY, seenY: Y0, pl: null, gedit: false, brush: null, hedgehog: false, yrs: {}, goals: {}, seeds: {}, reiser: {}, pick: [], done: {}, vpick: {}, hpick: {}, rotNext: null, heap0: null, rcp: {}, rec: {}, gloss: {}, t0: null }); heutSetz();
     undoStack.length = 0; applyGarden(true);
   }
 };

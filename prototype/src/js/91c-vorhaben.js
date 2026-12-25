@@ -208,7 +208,7 @@ const vorhBericht = () => {
 const vorhEl = $('#vorhPill'); let vorhBild = '';
 const vorhSchild = () => {
   const v = st.watch && isCozy() && GARD.vorh && GARD.vorh.now, e = !v && st.watch && isCozy() && vorhNeu(10), D = v ? VORH[v.k] : e && VORH[e.k];
-  const h = !D ? '' : '<p><b>' + esc(v ? vorhN(v) : vorhF(e)) + '</b>' + (v ? '<small>' + esc(v.g || '') + '</small>' : '') + '</p>' + (!v && D.fest ? '' : '<button data-act="' + (v ? 'vorhHalt">Anhalten' : 'vorhWeg">Zurück') + '</button>');
+  const h = !D || introI >= 0 || introBald ? '' : '<p><b>' + esc(v ? vorhN(v) : vorhF(e)) + '</b>' + (v ? '<small>' + esc(v.g || '') + '</small>' : '') + '</p>' + (!v && D.fest ? '' : '<button data-act="' + (v ? 'vorhHalt">Anhalten' : 'vorhWeg">Zurück') + '</button>');
   if (h === vorhBild) return; vorhBild = h; vorhEl.hidden = !h; vorhEl.innerHTML = h; const b = vorhEl.querySelector('button'); if (b) b.onclick = () => ACT[b.dataset.act]();
 };
 ACT.vorhHalt = () => { CMD.vorhHalt(); toast('Angehalten. Dieses Jahr fängt ' + figN(1) + ' damit nicht mehr an.'); renderPanel(); };

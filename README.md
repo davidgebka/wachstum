@@ -2,9 +2,11 @@
 
 Ein gemütliches Gartenspiel mit wissenschaftlicher Grundlage, in dem sich auch echte Beete planen lassen.
 
-**Spielen:** https://davidgebka.github.io/wachstum/prototype/ (läuft im Browser, lässt sich als App installieren und funktioniert offline)
+## [▶ Jetzt spielen](https://davidgebka.github.io/wachstum/prototype/)
 
-Es gibt drei Gärten: Süddeutschland, Ligurien und Japan (Tōhoku), jeder mit eigenem Klima, eigenen Pflanzen, Tieren und eigener Sprache der Figur. Man kann zuschauen, mithelfen, selbst gärtnern oder planen. Version und Neuerungen stehen im Spiel unter „Menü & Info“ und in [`prototype/src/info.json`](prototype/src/info.json).
+Läuft im Browser, lässt sich als App installieren und funktioniert offline.
+
+Es gibt fünf Gärten: Süddeutschland, Ligurien, Tōhoku, Südisland und New York, jeder mit eigenem Klima, eigener Zeit, eigenen Pflanzen und Tieren, eigener Aufgabe und eigener Sprache der Figur. Man kann zuschauen, mithelfen, selbst gärtnern oder planen. Version und Neuerungen stehen im Spiel unter „Menü & Info“ und in [`prototype/src/info.json`](prototype/src/info.json).
 
 ## Dokumente
 

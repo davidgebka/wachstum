@@ -178,7 +178,9 @@ window.claude?.hot?.snapshot?.(snapState);
 let cutVer = 0;
 // heute: nur im Startjahr gibt es gemessene Tage, danach ist alles Prognose
 const isCozy = () => st.mode === 'cozy'; // Ansicht: welcher Modus gerade gezeigt wird
-const tod = () => (st.year === NOWY ? TODAY : 0);
-const isFut = (d) => st.year > NOWY || (st.year === NOWY && d > TODAY);
+const heutSetz = () => { if (!st.realCal) { HEUT.y = st.year; HEUT.d = Math.floor(st.day); } }, amHeute = () => st.year === HEUT.y && Math.floor(st.day) === HEUT.d;
+heutSetz();
+const tod = () => (st.year === HEUT.y ? HEUT.d : 0);
+const isFut = (d) => st.year > HEUT.y || (st.year === HEUT.y && d > HEUT.d);
 // Halsbänder von Hund und eigener Katze tragen die Farbe des Oberteils (R2-2.1)
 const halsband = () => CHR.top[(typeof chrNow === 'function' ? chrNow() : st.chr || CHR0).top] || CHR.top[0];

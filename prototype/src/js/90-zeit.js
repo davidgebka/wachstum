@@ -9,7 +9,7 @@ const drawWheel = () => {
   ord.forEach((ch, q) => { const rr = 96 - q * rw, r0 = rr - bw; s += '<path d="' + arcP(0, 0, r0, rr, -89.5, 269.5) + '" fill="var(--soft)"/>'; Object.values(PK[ch]).forEach((p) => { const [h0, h1] = p.hw || [p.m, Math.min(p.e, endOf(p))]; s += '<path d="' + arcP(0, 0, r0 + 1.2, rr - 1.2, ang(mFrac(p.a)), ang(mFrac(Math.min(endOf(p), 365)))) + '" fill="' + COL[ch] + '" opacity="0.38"/><path d="' + arcP(0, 0, r0, rr, ang(mFrac(h0)), ang(mFrac(Math.min(h1, 365)))) + '" fill="' + COL[ch] + '"/>'; }); });
   MON.map((_, i) => monG(MON, i)).forEach((m, q) => { const a = ang(q + 0.5) * Math.PI / 180, b = ang(q) * Math.PI / 180; s += '<text x="' + r1(Math.cos(a) * 116) + '" y="' + r1(Math.sin(a) * 116 + 3) + '" font-size="8.5" font-weight="700" text-anchor="middle" fill="currentColor">' + m.charAt(0) + '</text><line x1="' + r1(Math.cos(b) * 25) + '" y1="' + r1(Math.sin(b) * 25) + '" x2="' + r1(Math.cos(b) * 104) + '" y2="' + r1(Math.sin(b) * 104) + '" stroke="currentColor" stroke-opacity="0.12"/>'; });
   evList().forEach(([d]) => { const a = ang(mFrac(d)) * Math.PI / 180; s += '<circle cx="' + r1(Math.cos(a) * 107) + '" cy="' + r1(Math.sin(a) * 107) + '" r="3.2" fill="var(--panel)" stroke="currentColor" stroke-width="1.4"/>'; });
-  if (tod()) { const ta = ang(mFrac(TODAY)) * Math.PI / 180; s += '<circle cx="' + r1(Math.cos(ta) * 107) + '" cy="' + r1(Math.sin(ta) * 107) + '" r="3.2" fill="currentColor"/>'; }
+  if (tod()) { const ta = ang(mFrac(tod())) * Math.PI / 180; s += '<circle cx="' + r1(Math.cos(ta) * 107) + '" cy="' + r1(Math.sin(ta) * 107) + '" r="3.2" fill="currentColor"/>'; }
   s += '<g id="hand"><line id="handL" stroke="' + UIC.akzent + '" stroke-width="2.5" stroke-linecap="round"/><circle id="handC" r="7" fill="' + UIC.akzent + '" stroke="' + UIC.weiss + '" stroke-width="2"/></g>';
   s += '<text id="wD" y="-2" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor"></text><text id="wS" y="13" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" opacity="0.7"></text>';
   wheel.innerHTML = s;
@@ -19,7 +19,7 @@ const drawWheel = () => {
 const updWheel = () => {
   const a = ang(mFrac(st.day)) * Math.PI / 180;
   const L = $('#handL'), C = $('#handC'); L.setAttribute('x1', r1(Math.cos(a) * 26)); L.setAttribute('y1', r1(Math.sin(a) * 26)); L.setAttribute('x2', r1(Math.cos(a) * 104)); L.setAttribute('y2', r1(Math.sin(a) * 104)); C.setAttribute('cx', r1(Math.cos(a) * 104)); C.setAttribute('cy', r1(Math.sin(a) * 104));
-  const d = Math.floor(st.day), [dd, m] = dm(d), rel = st.year !== NOWY ? 'Jahr ' + jahrT(st.year) : d === TODAY ? 'heute' : d > TODAY ? 'Vorschau' : 'Rückblick';
+  const d = Math.floor(st.day), [dd, m] = dm(d), t = tod(), rel = !t ? 'Jahr ' + jahrT(st.year) : d === t ? 'heute' : d > t ? 'Vorschau' : 'Rückblick';
   $('#wD').textContent = dd + '. ' + MON[m]; $('#wS').textContent = rel;
   wheel.setAttribute('aria-valuenow', d); wheel.setAttribute('aria-valuetext', dd + '. ' + MONL[m]);
   updDate(); updStrip(); updCzTime();
@@ -28,14 +28,14 @@ let wDrag = false;
 const wheelSet = (e) => {
   const r = wheel.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; let a = Math.atan2(y, x) * 180 / Math.PI + 90; if (a < 0) a += 360;
   let nd = Math.max(1, Math.min(365, Math.round(fromM(a / 30))));
-  const snapE = evList().concat(tod() ? [[TODAY]] : []).find(([q]) => Math.abs(q - nd) <= 2); if (snapE) nd = snapE[0];
+  const snapE = evList().concat(tod() ? [[tod()]] : []).find(([q]) => Math.abs(q - nd) <= 2); if (snapE) nd = snapE[0];
   st.day = nd; updWheel(); refresh();
 };
 wheel.addEventListener('pointerdown', (e) => { wDrag = true; wheel.setPointerCapture(e.pointerId); wheelSet(e); });
 wheel.addEventListener('pointermove', (e) => { if (wDrag) wheelSet(e); });
 wheel.addEventListener('pointerup', () => { wDrag = false; });
 wheel.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
-$('#toToday').onclick = () => { if (st.year !== NOWY) return; st.day = TODAY; updWheel(); refresh(); };
+$('#toToday').onclick = () => { if (!tod()) return; st.day = tod(); updWheel(); refresh(); };
 // ---------- Während du weg warst ----------
 const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const g = y * c.yf[pi] * (harvFrac(p, d1) - harvFrac(p, d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); if (list === cells) Object.entries(fruitByK(d0, d1)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; };
 const awayReport = (d0, d1, got) => {
@@ -77,7 +77,7 @@ document.addEventListener('visibilitychange', () => {
   if (!hiddenAt || st.speed <= 0) return;
   const from = st.day, add = Math.min(isCozy() ? AWAYCZ : 120, (Date.now() - hiddenAt) / 1000 * st.speed); hiddenAt = 0;
   if (add < 0.05) return;
-  st.day = Math.min(365, st.day + add); updWheel(); refresh(true);
+  const mit = isCozy() || amHeute(); st.day = Math.min(365, st.day + add); if (mit) heutSetz(); updWheel(); refresh(true);
   if (Math.floor(st.day) - Math.floor(from) >= 2) showAway(from, true);
 });
 addEventListener('pagehide', save);
@@ -86,7 +86,7 @@ const strip = $('#strip'), TW = 248, TH = 150;
 const rt = new THREE.WebGLRenderTarget(TW, TH), tcam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60), tbuf = new Uint8Array(TW * TH * 4);
 let snapDays = [];
 const buildStrip = () => {
-  const ev = evList(), all = ev.concat(tod() ? [[TODAY, 'heute']] : []).sort((a, b) => a[0] - b[0]);
+  const ev = evList(), all = ev.concat(tod() ? [[tod(), 'heute']] : []).sort((a, b) => a[0] - b[0]);
   snapDays = all.map((e) => e[0]);
   strip.innerHTML = '<span class="lbl">Zeitstreifen</span>' + all.map(([d, t]) => '<button class="snapB" data-d="' + d + '"><canvas width="' + TW + '" height="' + TH + '"></canvas><b>' + fmt(d) + (d === tod() ? ' · heute' : '') + '</b><span>' + t + '</span></button>').join('');
   strip.querySelectorAll('.snapB').forEach((el) => { el.onclick = () => { st.day = +el.dataset.d; updWheel(); refresh(true); }; });

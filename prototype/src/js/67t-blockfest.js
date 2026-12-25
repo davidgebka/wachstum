@@ -27,7 +27,8 @@ const haubeTick = (t) => {
   const d = Math.floor(st.day), an = STR && !st.roots && !eveL && autoG.children.length && autoArt === 'limo' && WX.tmax[dI(d)] > 16 && WX.rain[dI(d)] < 0.6 && (d * 7) % 3 < 2;
   if (!an) { if (haubeP && haubeP.da) passantWeg(haubeP); return; } if (!haubeP) haubeP = { m: mkFlat(1, 1), tex: {} }; const p = haubeP;
   if (!p.da || p.tag !== d) { passantWeg(p); p.da = true; p.tag = d; p.bas = passantChr(zufall(d * 31 + 7)); p.ch = passantKleid(p); }
-  const h = CHRH; p.m.userData.w = h * CW / CH; p.m.userData.h = h; p.m.userData.face = 1; showFlat(p.m, autoG.position.x + 1.42, -0.14 + 0.62 - 0.42, autoG.position.z + 0.42, passantTex(p, 'sit', Math.floor(t / 900) % 2, 'q'));
+  const h = CHRH; p.m.userData.w = h * CW / CH; p.m.userData.h = h; p.m.userData.face = 1; const cd = camDir(st.az, st.el), v = 1.1; // auf der Kante zur Kamera hin, die Beine hängen davor; ein Stück auf der Sichtlinie vor, wie auf der Bank (64-figur.js)
+  showFlat(p.m, autoG.position.x + 1.42 + cd.x * v, 0.06 + cd.y * v, autoG.position.z + (cd.z > 0 ? 0.42 : -0.42) + cd.z * v, passantTex(p, 'sit', Math.floor(t / 900) % 2, 'q'));
 };
 // ---- Pachtvertrag: Ist der Schutt weg und kennt der Block den Garten, verpachtet die Stadt das Grundstück ----
 const PACHT = { nachbarn: 4, beete: 4 };

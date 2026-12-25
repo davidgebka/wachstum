@@ -1,15 +1,26 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.77",
-  "datum": "2026-12-24",
+  "version": "0.78",
+  "datum": "2026-12-25",
   "neu": [
-    "Südisland: Von November bis Februar packst du frische Kisten für den Ort, vom Café im Schwimmbad bis zum ganzen Ort.",
-    "Der Stromzähler läuft mit: Das Fenster zeigt, was jedes Beet verbraucht und wie viele Kisten du je 100 kWh schaffst.",
-    "Wer sparsam ist, bekommt vom Kraftwerk mehr Lampenstunden.",
-    "Damit hat jeder der fünf Gärten seine eigene Aufgabe.",
-    "Speichern: Kann der Browser den Garten nicht behalten, sagt das der Start gleich und gibt dir den Link für den richtigen Browser."
+    "Knöpfe in Fenstern gehen wieder: Vorratskorb, Rezepte, Nachkochen und Haltbarmachen.",
+    "Beete und Gartengröße bearbeiten öffnet sich am Handy sichtbar und endet mit „Fertig“.",
+    "Jeder Modus sagt beim Umschalten kurz, was er tut. In „Planen“ heißt heute wieder heute.",
+    "New York: Die Leute laufen vorwärts und sitzen auf dem Auto statt darin.",
+    "Die kurze Adresse der Seite führt direkt ins Spiel."
   ],
   "frueher": [
+    {
+      "version": "0.77",
+      "datum": "2026-12-24",
+      "neu": [
+        "Südisland: Von November bis Februar packst du frische Kisten für den Ort, vom Café im Schwimmbad bis zum ganzen Ort.",
+        "Der Stromzähler läuft mit: Das Fenster zeigt, was jedes Beet verbraucht und wie viele Kisten du je 100 kWh schaffst.",
+        "Wer sparsam ist, bekommt vom Kraftwerk mehr Lampenstunden.",
+        "Damit hat jeder der fünf Gärten seine eigene Aufgabe.",
+        "Speichern: Kann der Browser den Garten nicht behalten, sagt das der Start gleich und gibt dir den Link für den richtigen Browser."
+      ]
+    },
     {
       "version": "0.76",
       "datum": "2026-12-24",

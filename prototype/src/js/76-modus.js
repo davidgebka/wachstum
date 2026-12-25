@@ -3,18 +3,22 @@
 // Sie gilt im Profil, also für alle Gärten. Intern bleiben st.mode und st.watch:
 // Planen = mode plan · Zuschauen = mode cozy + watch · Mithilfe = mode cozy + hilf · Gärtnern = mode cozy ohne beides.
 const stufeOf = () => (!isCozy() ? 'plan' : st.watch ? 'watch' : st.hilf ? 'hilf' : 'cozy');
+// Alle vier sagen gleich kurz, wie sie heißen und was sie tun; die neue Meldung ersetzt die alte sofort (Spieletest 3, Punkt 68)
+const MODUSTXT = {
+  watch: () => 'Zuschauen: ' + figN() + ' macht alles allein.', hilf: () => 'Mithilfe: ' + figN() + ' pflegt, du säst und erntest.',
+  cozy: () => 'Gärtnern: Du machst alles selbst.', plan: () => 'Planen: Beete planen und Werte ansehen.'
+};
+const modusSagt = (s) => toast(MODUSTXT[s](), null, null, 0, true);
 const setStufe = (s) => { const war = st.watch; stufeSetz(s); vorhZeig(); if (war && !st.watch) vorhBericht(); };
 const stufeSetz = (s) => {
   if (s === stufeOf()) return; if (toolArm) toolSetz(null);
   if (s === 'plan' && !darf('planen')) { toast('„Planen“ kommt mit der Stufe Beetkenner dazu.'); return; }
   if ((s === 'watch' || s === 'hilf') && !frei('zuschauen')) { toast((s === 'watch' ? 'Zuschauen' : 'Mithilfe') + ' kommt im Tutorial.'); return; }
-  for (let i = toastQ.length - 1; i >= 0; i--) if (toastQ[i].startsWith('Mithilfe:')) toastQ.splice(i, 1); // gilt nicht mehr
-  if (/^(Mithilfe|Zuschauen):/.test($('#toast').textContent)) toastEnd();
+  modusSagt(s);
   if (s === 'plan') { if (st.watch) folgeVorher(); st.watch = st.hilf = false; setUiMode('plan'); return; }
   if (!isCozy()) setUiMode('cozy');
   st.hilf = s === 'hilf';
   if (st.watch !== (s === 'watch')) watchSet(s === 'watch');
-  if (st.hilf) toast('Mithilfe: ' + figN() + ' gießt, düngt und pflegt von allein und schlägt vor, was man im Garten verbessern kann. Säen und ernten bleiben bei dir.', null, null, 0, true);
   updModeSeg(); save();
 };
 // ---------- Modus: Planung oder Cozy ----------

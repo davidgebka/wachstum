@@ -91,7 +91,7 @@ const watchTick = (t) => {
   const tk = czTasksAll(d).find((x) => x.act !== 'follow' && !wTried.has(x.key));
   if (tk) { wTried.add(tk.key); if (st.lvl !== 'garden') goGarden(); vonSelbst(() => czRun(tk)); renderPanel(); return; }
   if (!wTried.has('saat')) { wTried.add('saat'); if (watchSaat(d)) { renderPanel(); return; } }
-  if (vorhTick(d)) { renderPanel(); return; }
+  if (!introDa() && vorhTick(d)) { renderPanel(); return; }
   if (meadowAvg() > MOWH + 0.08 && !wTried.has('mow')) { wTried.add('mow'); startMow(); renderPanel(); return; }
 };
 // Eigener Antrieb. Zuschauen (volle Autonomie): pflegt, erntet, mäht und sät leere Felder mit dem, was dort am besten passt. Umstellen und bauen: 91c-vorhaben.js. Gefällt und abgerissen wird nie von allein.
@@ -113,7 +113,7 @@ const hilfTick = (t) => {
   if (!isCozy() || !st.hilf || st.watch || st.speed === 0 || dlg.open || tourI >= 0 || st.tut != null || czSkip || czPick || toolArm || objAt || t < hilfT || t < tippT + 6000) return;
   if (FIG.path.length || FIG.act || FIG.queue || FIG.mow) return;
   hilfT = t + 4000; const d = today(); if (d !== hTag) { hTag = d; hTried.clear(); }
-  const tk = czTasksAll(d).find((x) => HILFT.test(x.act || '') && !hTried.has(x.key)); if (!tk) { if (vorhTick(d)) renderPanel(); return; }
+  const tk = czTasksAll(d).find((x) => HILFT.test(x.act || '') && !hTried.has(x.key)); if (!tk) { if (!introDa() && vorhTick(d)) renderPanel(); return; }
   hTried.add(tk.key); vonSelbst(() => czRun(tk)); renderPanel();
 };
 // Bei „Schnell“ vergeht ein Tag in einer Sekunde, viel zu kurz für jeden einzelnen Gang. Dann erledigt sie die Handgriffe des Tages gebündelt
@@ -148,7 +148,7 @@ const watchSet = (on) => {
   if (on && !st.watch) folgeVor = !!st.follow; else if (!on && st.watch) folgeVorher();
   st.watch = on; if (on) { st.follow = true; st.hilf = false; if (karteEl.open && karteEl.querySelector('[data-w]')) { karteZu(); st.wAsk = 0; } /* wer gießt, fragt das Spiel erst wieder, wenn man selbst gärtnert */ } folgeP = false; folgeBild(); navBtns(); updModeSeg(); vorhZeig(); save();
   if (st.watch && GARD.vorh && GARD.vorh.frage) { const V = GARD.vorh; V.now = V.now || V.frage; V.frage = null; vorhZeig(); }
-  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; toast('Zuschauen: ' + figN() + ' kümmert sich allein um den Garten.'); }
+  if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; }
 };
 $('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
 $('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };

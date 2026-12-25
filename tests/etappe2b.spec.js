@@ -366,7 +366,7 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
       }
       await page.evaluate(() => window.__api.goGarden()); await page.evaluate(() => window.__api.open('gedit')); await page.waitForTimeout(500);
       await messen('Planen Garten bearbeiten'); await ganz(); await page.waitForTimeout(300); await messen('Planen Garten bearbeiten, Blatt ganz');
-      await page.evaluate(() => window.__api.open('gedit'));
+      await page.evaluate(() => window.__api.open('geditEnde'));
       await page.evaluate(() => window.__api.focus(0)); await page.waitForTimeout(500); await ganz(); await page.waitForTimeout(300); await messen('Planen Beet, Blatt ganz');
       await page.evaluate(() => { document.querySelector('#secPlant').scrollTop = 99999; }); await messen('Planen Beet, Blatt ganz, unten');
       await page.click('[data-act=plGeh][data-s="2"]'); await page.click('[data-act=plAlle]'); await messen('Planen Was');

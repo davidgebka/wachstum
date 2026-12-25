@@ -11,7 +11,10 @@ const jahrZ = (y) => (ECHTKAL ? y : y + ZVOR); // Jahr, wie es im Garten heißt
 const jahrT = (y0, y = jahrZ(y0)) => (MVOR ? y + '/' + String((y + 1) % 100).padStart(2, '0') : '' + y);
 const dreh12 = (a, n = MVOR) => (n && Array.isArray(a) && a.length === 12 ? a.slice(n).concat(a.slice(0, n)) : a); // Januar … Dezember → ab Beginn des Gartenjahrs
 const realNow = () => { const n = new Date(), m = n.getMonth(); return [n.getFullYear() - (m < MVOR ? 1 : 0), Math.min(365, tagInJahr(m, m === 1 ? Math.min(28, n.getDate()) : n.getDate()))]; };
-const setCalendar = (real) => { ECHTKAL = !!real; if (real) [NOWY, TODAY] = realNow(); else { NOWY = 2026; TODAY = 141; } };
+// Heute im Spiel: der Tag, bis zu dem wirklich gespielt wurde. Mit echtem Kalender ist es das echte Datum.
+// Wer am Rad oder an der Zeitleiste dreht, schaut in „Planen“ nur voraus oder zurück; läuft die Zeit von heute aus weiter, geht heute mit (99-start.js).
+const HEUT = { y: 2026, d: 141 };
+const setCalendar = (real) => { ECHTKAL = !!real; if (real) [NOWY, TODAY] = realNow(); else { NOWY = 2026; TODAY = 141; } if (real) { HEUT.y = NOWY; HEUT.d = TODAY; } };
 const WDN = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 const wdOf = (y, d) => { const [dd, m] = dm(d); return WDN[new Date(jahrZ(jahrVon(y, m)), m, dd).getDay()]; }; // Tag im Jahr ohne Schalttag
 const MON = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
