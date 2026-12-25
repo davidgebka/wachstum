@@ -47,7 +47,7 @@ test('Zeitsprung: übersprungene Tage bekommen ihre Runden, in Gärtnern bleibt 
   expect(r[0]).toBe(0); expect(r[1]).toContain('nrunde'); expect(r[2]).toBeGreaterThanOrEqual(8);
 });
 test('Hühner anschaffen: Platz antippen, ziehen, bauen, einziehen, Runde machen', async ({ page }) => {
-  const err = await open(page); await page.evaluate(() => window.__api.uiMode('cozy'));
+  const err = await open(page, { raffer: 4 }); await page.evaluate(() => window.__api.uiMode('cozy'));
   await page.evaluate(() => window.__api.tx((o) => o.nutzDialog())); await page.click('[data-nt=huhn]'); await page.click('[data-x=go]');
   const r = await page.evaluate(() => window.__api.tx((o) => { const L = o.GARD.lawn; for (let x = -L.w / 2 + 1; x < L.w / 2; x += 0.3) for (let z = -L.d / 2 + 1; z < L.d / 2; z += 0.3) { const q = o.nutzNahe('huhn', x, z); if (q) { const g = o.nutzZieh('huhn', q, q.x + 3, q.z + 0.2), h = o.nutzZieh('huhn', q, q.x - 3, q.z - 0.2); return [q, g, h]; } } return null; }));
   expect(r[0].b).toBeGreaterThanOrEqual(2); expect(Math.max(r[1] ? r[1].b : 0, r[2] ? r[2].b : 0)).toBeGreaterThanOrEqual(r[0].b);

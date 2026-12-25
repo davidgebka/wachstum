@@ -1,6 +1,6 @@
 // Runde 15 (Roadmap Phase 7): Info-Knopf mit Version, Neuerungen und Plan
 const { test, expect } = require('@playwright/test');
-const { open, menue } = require('./helpers');
+const { open, menue, ruhe } = require('./helpers');
 
 test('Info-Knopf: Version, Neues, frühere Versionen, Geplantes; Punkt nur bei einer neuen Version', async ({ page }) => {
   const errors = await open(page);
@@ -23,7 +23,7 @@ test('Info-Knopf: Version, Neues, frühere Versionen, Geplantes; Punkt nur bei e
   await expect(page.locator('#infoBtn')).toHaveClass(/neu/);
   await menue(page, 'info'); await page.click('#dlg [data-x=close]');
   await expect(page.locator('#infoBtn')).not.toHaveClass(/neu/);
-  await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(500);
+  await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await ruhe(page);
   await expect(page.locator('#infoBtn')).not.toHaveClass(/neu/);
   expect(await page.evaluate(() => window.__st.infoSeen)).toBe(ver);
   expect(errors).toEqual([]);

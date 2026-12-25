@@ -1,9 +1,9 @@
 // C3-8: Menü „Darstellung“ (Stil, Palette, Papierschnitt) und Zugang zum Charakter-Editor über die Figur
 const { test, expect } = require('@playwright/test');
-const { open, menue } = require('./helpers');
-const gaertnern = async (page, opt) => { const e = await open(page, opt); await page.evaluate(() => window.__api.uiMode('cozy')); await page.waitForTimeout(300); return e; };
+const { open, menue, ruhe } = require('./helpers');
+const gaertnern = async (page, opt) => { const e = await open(page, opt); await page.evaluate(() => window.__api.uiMode('cozy')); await ruhe(page); return e; };
 const darst = async (page) => { await page.evaluate(() => window.__api.open('darst')); await expect(page.locator('#dlg .dsMenu')).toBeVisible(); };
-const neu = async (page) => { await page.waitForLoadState('load'); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(600); };
+const neu = async (page) => { await page.waitForLoadState('load'); await page.waitForFunction(() => window.__api && window.__st); await ruhe(page); };
 
 test('Menü öffnet über „⋯“ und schließt; Palette wählen hält die Palette, Standard stellt zurück', async ({ page }) => {
   const errors = await gaertnern(page);
@@ -33,7 +33,7 @@ test('Menü öffnet über „⋯“ und schließt; Palette wählen hält die Pal
 test('Figur antippen öffnet das Objektmenü, „Aussehen ändern“ den Editor; „Figur anpassen“ im Menü „⋯“', async ({ page }) => {
   const errors = await gaertnern(page);
   await page.evaluate(() => { window.__api.figAt(0, 1.8); window.__st.follow = false; });
-  await page.waitForTimeout(250);
+  await ruhe(page);
   const xy = await page.evaluate(() => window.__api.tx((o) => { const [x, y] = o.proj(o.FIG.x, 1.05, o.FIG.z), r = document.querySelector('#stage').getBoundingClientRect(); return { x: x + r.left, y: y + r.top }; }));
   await page.mouse.click(xy.x, xy.y);
   await expect(page.locator('#objMenu')).toBeVisible();

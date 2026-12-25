@@ -39,7 +39,7 @@ test('Unter Glas: Schnee und Regen bleiben draußen und auf den Scheiben, kein S
 });
 
 test('Im Browser: Merkmal in „Planen“ wählt die Pflanze, „Zentrieren“ bleibt beim Zuschauen stehen, Schneemann wird gebaut', async ({ page }) => {
-  const errors = await open(page), tx = (f) => page.evaluate((s) => window.__api.tx(new Function('o', 'return ' + s)), f);
+  const errors = await open(page, { raffer: 4 }), tx = (f) => page.evaluate((s) => window.__api.tx(new Function('o', 'return ' + s)), f);
   await page.evaluate(() => { window.__st.day = 100; window.__api.focusCell(2); });
   await page.click('[data-act=plGeh][data-s="2"]'); await page.click('[data-act=plAlle]');
   const karte = page.locator('.plK.wahl:not(.on)').nth(1), art = await karte.getAttribute('data-ch'); await karte.locator('.plC').first().click(); await expect(page.locator('.plK.wahl.on')).toHaveAttribute('data-ch', art); await expect(page.locator('.plK.on .plI')).toBeVisible();

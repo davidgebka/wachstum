@@ -103,7 +103,7 @@ test.describe('Handy', () => {
 });
 
 test('Vorschau im Baukasten: geht die Grafik verloren, kommt sie von selbst wieder', async ({ page }) => {
-  await open(page); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__api.open('shedKit'); });
+  await open(page, { grafik: true }); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__api.open('shedKit'); });
   const cv = page.locator('#shedPrev'); await expect(cv).toBeVisible(); await cv.evaluate((c) => { window.__alt = c; const g = c.getContext('webgl2') || c.getContext('webgl'); g.getExtension('WEBGL_lose_context').loseContext(); });
   await expect.poll(() => cv.evaluate((c) => c !== window.__alt)).toBe(true); await expect(cv).toBeVisible();
   await expect.poll(() => cv.evaluate((c) => { const g = c.getContext('webgl2') || c.getContext('webgl'); return !!g && !g.isContextLost(); })).toBe(true);

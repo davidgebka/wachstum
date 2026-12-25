@@ -1,16 +1,7 @@
 // Runde 13 (Roadmap Phase 5): Arbeit sichtbar machen, Kronen-Entwürfe
 const { test, expect } = require('@playwright/test');
-const { open, amZiel } = require('./helpers');
+const { open, amZiel, ruhe, startTake } = require('./helpers');
 
-const startTake = async (page) => {
-  const errors = await open(page, { keepTour: true });
-  await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=take]');
-  await page.waitForTimeout(300);
-  await page.evaluate(() => { window.__st.wAsk = 1; window.__st.chrAuto = false; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
-  return errors;
-};
 const actIs = (page, p) => amZiel(page, (p) => window.__api.tx((o) => o.FIG.act && o.FIG.act.pose === p), p);
 
 test('Werkzeuge: Spaten mit dem Fuß, Rechen, Gießkanne mit Strahl, alle Bilder gezeichnet', async ({ page }) => {
@@ -31,16 +22,16 @@ test('Werkzeuge: Spaten mit dem Fuß, Rechen, Gießkanne mit Strahl, alle Bilder
 });
 
 test('Leiter: an den Baum lehnen, hochsteigen, in der Krone schneiden, wieder herunter', async ({ page }) => {
-  const errors = await startTake(page);
+  const errors = await startTake(page, { raffer: 4 });
   await page.evaluate(() => window.__api.tx((o) => o.figDo(o.treeSpot(o.GARD.trees[0]), 'kneel', 'Schneiden', null, 'Tcut')));
   await actIs(page, 'climb');
   // oben: die Füße stehen über dem Boden, die Krone wird halb durchsichtig
-  await page.waitForTimeout(2600);
+  await page.waitForTimeout(650); // 2,6 s Spielzeit
   const top = await page.evaluate(() => window.__api.tx((o) => ({ h: o.FIG.climb && o.FIG.climb.h, up: o.chrY(), fade: Object.values(o.TREES3).map((T) => T.fw)[0] })));
   expect(top.h).toBeGreaterThan(0.15);
   expect(top.up).toBeGreaterThan(0.1);
   expect(top.fade).toBeLessThan(0.9);
-  // nach gut sechs Sekunden wieder unten, Leiter weg
+  // nach gut sechs Sekunden Spielzeit wieder unten, Leiter weg
   await page.waitForFunction(() => window.__api.tx((o) => !o.FIG.climb && o.chrY() < 0.01), null, { timeout: 9000 });
   expect(errors).toEqual([]);
 });
@@ -55,6 +46,6 @@ test('Kronen aus Low-Poly-Büscheln: ein Mesh je Ballen, Blüten nur in der Blü
   expect(r.b.n).toBeGreaterThan(50);
   expect(r.s.vis).toBe(false);
   expect(r.s.kids).toBeLessThan(120); // Stamm, Äste, Ballen, Früchte, Blüten: keine Hunderte Einzelteile
-  await page.waitForTimeout(500);
+  await ruhe(page);
   expect(errors).toEqual([]);
 });

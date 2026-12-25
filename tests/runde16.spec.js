@@ -2,19 +2,9 @@
 // neue Kulturen, Läuse mit Ameisen und Leimring, Hund (braune Spitzen, Schwanz), Schatten von Hecke und Schuppen,
 // Schuppen umsetzen, Werkbank, Pumpe mit Schlauch, Nachtfalter, Igel in der Wildhecke
 const { test, expect } = require('@playwright/test');
-const { open, bauen, amZiel } = require('./helpers');
+const { open, bauen, amZiel, ruhe, startTake, tapAt } = require('./helpers');
 const { rechner } = require('./rechnen');
 
-const startTake = async (page) => {
-  const errors = await open(page, { keepTour: true });
-  await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=take]');
-  await page.waitForTimeout(300);
-  await page.evaluate(() => { window.__st.wAsk = 1; window.__st.chrAuto = false; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
-  return errors;
-};
-const tapAt = async (page, x, z, y) => { const xy = await page.evaluate(([x, z, y]) => window.__api.xyOf(x, z, y), [x, z, y]); await page.mouse.click(xy.x, xy.y); };
 const tapFor = async (page, x, z, y, txt) => { for (let i = 0; i < 6; i++) { await tapAt(page, x + (i % 3) * 0.12, z - (i % 3) * 0.1, y); await page.waitForTimeout(i < 3 ? 250 : 600); const m = page.locator('#objMenu'), t = (await m.isVisible()) ? await m.innerText().catch(() => '') : ''; if (t.includes(txt)) return; } };
 
 test('Neue Kulturen: wachsen, blühen, tragen; Minze wuchert, Erbse bringt Stickstoff', async () => {
@@ -60,10 +50,10 @@ test('Obstbaum: Läuse mit Ameisen, Leimring hält sie unten; Ameisenstraße und
   // Vorschlag im Frühjahr, Ameisen am Stamm sichtbar, nach dem Ring nicht mehr
   const tasks = await page.evaluate(() => { window.__st.day = 100; return window.__api.tx((o) => { o.treesRun(true); return o.treeTasks(100).filter((x) => x.act === 'T:leim').length; }); });
   expect(tasks).toBeGreaterThan(0);
-  await page.evaluate(() => { window.__st.day = 165; }); await page.waitForTimeout(700);
+  await page.evaluate(() => { window.__st.day = 165; }); await ruhe(page);
   const ants = () => page.evaluate((id) => window.__api.tx((o) => [o.stG.children.filter((m) => m.userData.ant === id).reduce((n, m) => n + (m.count || 1), 0), o.stG.children.filter((m) => m.userData.leim === id).length]), r.id);
   expect((await ants())[0]).toBeGreaterThan(5);
-  await page.evaluate((id) => { window.__st.day = 90; window.__api.cmd('tact', 'leim', id, {}); window.__st.day = 165; }, r.id); await page.waitForTimeout(700);
+  await page.evaluate((id) => { window.__st.day = 90; window.__api.cmd('tact', 'leim', id, {}); window.__st.day = 165; }, r.id); await ruhe(page);
   expect(await ants()).toEqual([0, 1]);
   expect(errors).toEqual([]);
 });
@@ -88,7 +78,7 @@ test('Hund: markiert Pflanzen am Beetrand, abspülen verhindert braune Spitzen; 
 });
 
 test('Schatten von Hecke und Schuppen: im Lichtmodell und als Fläche in der Sonnenansicht', async ({ page }) => {
-  const errors = await open(page, { path: 'index.html?stil=klassisch' });
+  const errors = await open(page, { grafik: true, path: 'index.html?stil=klassisch' });
   // C3-6: die gemalte Schattenfläche (wallShadow) gibt es nur in klassisch; papier zeichnet die Schattenkarte
   const r = await page.evaluate(() => window.__api.tx((o) => {
     const b = o.BEDS[0], near = o.shedShadeEst(b.x, b.z + b.d / 2 + 0.7).length, far = o.shedShadeEst(b.x, b.z + b.d / 2 + 6).length;
@@ -97,10 +87,10 @@ test('Schatten von Hecke und Schuppen: im Lichtmodell und als Fläche in der Son
   expect(r.near).toBeGreaterThan(0); expect(r.far).toBe(0); expect(r.walls).toBe(4); expect(r.sh).toBeGreaterThanOrEqual(4);
   // Sonnenansicht am Abend mit Westhecke: die Schattenfläche ist zu sehen
   await page.evaluate(() => { window.__api.cmd('hedge', 'W', 'wild'); window.__api.tx((o) => { o.GARD.hedges.forEach((H) => { H.y = o.st.year - 6; }); o.resim(); }); const s = window.__st; s.day = 172; s.sun = true; s.hour = 18; });
-  await page.waitForTimeout(900);
+  await ruhe(page);
   const vis = await page.evaluate(() => window.__api.tx((o) => [o.wallShadow.visible, o.wallShadow.geometry.attributes.position ? o.wallShadow.geometry.attributes.position.count : 0]));
   expect(vis[0]).toBe(true); expect(vis[1]).toBeGreaterThan(6);
-  await page.evaluate(() => { window.__st.sun = false; }); await page.waitForTimeout(500);
+  await page.evaluate(() => { window.__st.sun = false; }); await ruhe(page);
   expect(await page.evaluate(() => window.__api.tx((o) => o.wallShadow.visible))).toBe(false);
   expect(errors).toEqual([]);
 });
@@ -186,7 +176,7 @@ test('Zuschauen kommt nach dem Tutorial; auch die Taste 1 beendet es nicht ungew
   await page.waitForSelector('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-g=fresh]');
-  await page.waitForTimeout(300);
+  await ruhe(page);
   await page.evaluate(() => { window.__st.wAsk = 1; });
   await expect(page.locator('#coach')).toBeVisible();
   await expect(page.locator('#modeSeg [data-m=watch]')).toHaveClass(/gesperrt/);

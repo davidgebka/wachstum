@@ -1,6 +1,6 @@
 // Obstbäume: Ertrag, Blüte, Bestäubung, Alternanz, Schnitt, Schorf, Veredeln, Bedienung in beiden Modi
 const { test, expect } = require('@playwright/test');
-const { open, panelText, reiter } = require('./helpers');
+const { open, panelText, reiter, ruhe } = require('./helpers');
 const { rechner } = require('./rechnen');
 
 // Modell im Browser rechnen: tx gibt Zugriff auf Baummodell und Befehle (ohne Modusschalter)
@@ -107,7 +107,7 @@ test('Kirsche, Birne und Zwetschge tragen nach einigen Jahren', async () => {
 test('Baum antippen, schneiden mit Vorschau, bleibt nach dem Neuladen', async ({ page }) => {
   const errors = await open(page);
   await page.evaluate(() => { window.__st.day = 50; window.__api.goGarden(); });
-  await page.waitForTimeout(300);
+  await ruhe(page);
   await reiter(page, 'garten');
   await page.click('.bedRow[data-act="tree"]');
   await expect(page.locator('#secPlant h2')).toContainText('Boskoop');
@@ -130,12 +130,12 @@ test('Baum antippen, schneiden mit Vorschau, bleibt nach dem Neuladen', async ({
 test('Cozy: Baumkarte, Stimmung und Pflege über dieselben Befehle', async ({ page }) => {
   const errors = await open(page);
   await page.evaluate(() => { window.__st.day = 50; window.__api.uiMode('cozy'); });
-  await page.waitForTimeout(1000);
+  await ruhe(page);
   if (await page.locator('#dlg[open]').count()) await page.click('#dlg [data-x=close]');
   // danach fragt der Cozy-Modus einmal, wer gießt
   await page.waitForSelector('#dlg [data-w=auto]', { timeout: 2000 }).then(() => page.click('#dlg [data-w=auto]')).catch(() => {});
   await page.evaluate(() => window.__api.goGarden());
-  await page.waitForTimeout(300);
+  await ruhe(page);
   await reiter(page, 'garten');
   await page.click('.czBed[data-act="tree"]');
   await expect(page.locator('.czPlant')).toContainText('ruht');

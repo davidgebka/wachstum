@@ -1,18 +1,8 @@
 // Runde 14 (Roadmap Phase 6): Gartenelemente – Teich, Hecke, Wasserschale, Schuppen-Baukasten, Strom
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, ruhe, startTake, tapAt } = require('./helpers');
 const { rechner } = require('./rechnen');
 
-const startTake = async (page) => {
-  const errors = await open(page, { keepTour: true });
-  await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=take]');
-  await page.waitForTimeout(300);
-  await page.evaluate(() => { window.__st.wAsk = 1; window.__st.chrAuto = false; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
-  return errors;
-};
-const tapAt = async (page, x, z, y) => { const xy = await page.evaluate(([x, z, y]) => window.__api.xyOf(x, z, y), [x, z, y]); await page.mouse.click(xy.x, xy.y); };
 const tapFor = async (page, x, z, y, txt) => { for (let i = 0; i < 6; i++) { await tapAt(page, x + (i % 3) * 0.12, z - (i % 3) * 0.1, y); await page.waitForTimeout(i < 3 ? 250 : 600); const m = page.locator('#objMenu'), t = (await m.isVisible()) ? await m.innerText().catch(() => '') : ''; if (await page.locator('#objMenu').isVisible() && t.includes(txt)) return; } };
 const freeSpot = (page, size) => page.evaluate((size) => window.__api.tx((o) => { const L = o.GARD.lawn, out = []; for (let x = -L.w / 2; x <= L.w / 2; x += 0.25) for (let z = -L.d / 2; z <= L.d / 2; z += 0.25) { const s = o.pondSpotAt(x, z - 0.2, size); if (s) out.push(s); } return out; }), size);
 
@@ -22,7 +12,7 @@ test('Teich anlegen über den Schuppen: Art und Größe wählen, Platz antippen,
   expect(spots.length).toBeGreaterThan(3);
   // über das Schuppenmenü
   await page.evaluate(() => { window.__st.day = 110; window.__st.follow = false; });
-  await page.waitForTimeout(300);
+  await ruhe(page);
   const sh = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
   await tapFor(page, sh.x, sh.z, 1.5, 'Schuppen');
   await page.click('#objMenu [data-o=bauen]');
@@ -43,8 +33,8 @@ test('Teich anlegen über den Schuppen: Art und Größe wählen, Platz antippen,
   expect(await page.evaluate(() => window.__api.tx((o) => o.gridFree(o.GARD.pond.x, o.GARD.pond.z)))).toBe(false);
   // Antippen öffnet das Teichmenü mit Füttern (in der Planung, damit die Kamera nicht der Figur folgt)
   await page.evaluate((p) => { window.__api.uiMode('plan'); window.__anim({ tx: p.x, tz: p.z, ty: 0, el: 85 }); }, p);
-  await page.waitForTimeout(700);
-  await page.waitForTimeout(800);
+  await ruhe(page);
+  await ruhe(page);
   await tapFor(page, p.x, p.z, 0.013, 'Fischteich');
   await expect(page.locator('#objMenu')).toContainText('Fischteich');
   await page.click('#objMenu [data-o=pfeed]');
@@ -79,7 +69,7 @@ test('Naturteich: Frösche ziehen zur Laichzeit ein und fressen Schnecken; Fisch
 test('Hecke: Art und Seite wählen, Schatten im Lichtmodell, Formschnitt erst nach der Brutzeit', async ({ page }) => {
   const errors = await startTake(page);
   await page.evaluate(() => { window.__st.day = 100; window.__st.follow = false; });
-  await page.waitForTimeout(300);
+  await ruhe(page);
   const sh = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
   await tapFor(page, sh.x, sh.z, 1.5, 'Schuppen');
   await page.click('#objMenu [data-o=bauen]');
@@ -110,7 +100,7 @@ test('Hecke: Art und Seite wählen, Schatten im Lichtmodell, Formschnitt erst na
   await expect(page.locator('#objMenu [data-o=hcut]')).toBeDisabled();
   await page.evaluate(() => { window.__st.day = 200; });
   await page.click('#objMenu .omX');
-  await page.waitForTimeout(400);
+  await ruhe(page);
   await tapFor(page, -(await page.evaluate(() => window.__api.tx((o) => o.GARD.lawn.w))) / 2 - 0.3, -0.2, 1.8, 'Hainbuchenhecke');
   await expect(page.locator('#objMenu [data-o=hcut]')).toBeEnabled();
   await page.click('#objMenu [data-o=hcut]');
@@ -122,7 +112,7 @@ test('Hecke: Art und Seite wählen, Schatten im Lichtmodell, Formschnitt erst na
 test('Wasserschale: aufstellen, frisches Wasser hält im Sommer nur kurz, Vögel kommen öfter', async ({ page }) => {
   const errors = await startTake(page);
   await page.evaluate(() => { window.__st.day = 180; window.__st.follow = false; });
-  await page.waitForTimeout(300);
+  await ruhe(page);
   const sh = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
   await tapFor(page, sh.x, sh.z, 1.5, 'Schuppen');
   await page.click('#objMenu [data-o=bauen]');
@@ -150,7 +140,7 @@ test('Schuppen-Baukasten: erst planen, dann bauen; Dachgröße und Eindeckung f�
   await page.evaluate(() => { window.__st.day = 150; window.__st.follow = false; window.__api.uiMode('plan'); });
   const sh = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
   await page.evaluate((s) => window.__anim({ tx: s.x, tz: s.z, ty: 0, el: 80 }), sh);
-  await page.waitForTimeout(1200);
+  await ruhe(page);
   await tapFor(page, sh.x, sh.z, 1.5, 'Schuppen');
   await page.click('#objMenu [data-o=shedKit]');
   await expect(page.locator('#shedPrev')).toBeVisible();
@@ -270,7 +260,7 @@ test('Stromkarte: Verbraucher umstellen, Lichterkette und Abend im Garten', asyn
   await page.evaluate(() => { window.__api.cmd('shedKit', { roof: 'pult', solar: 2 }); window.__st.day = 200; window.__st.follow = false; window.__api.uiMode('plan'); });
   const sh = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
   await page.evaluate((s) => window.__anim({ tx: s.x, tz: s.z, ty: 0, el: 80 }), sh);
-  await page.waitForTimeout(1200);
+  await ruhe(page);
   await tapFor(page, sh.x, sh.z, 1.5, 'Schuppen');
   await page.click('#objMenu [data-o=power]');
   await expect(page.locator('#pwrBox')).toContainText('heute erzeugt');

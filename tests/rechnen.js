@@ -7,6 +7,8 @@ const PR = () => require('./pruefregionen'); // erst bei Bedarf: die Prüfregion
 // Zugriff auf alles im Gültigkeitsbereich des Spiels, nur in der Kopie für Node: window.__E('AUSDRUCK')
 const MARKE = 'window.__api = {', offen = (js) => { if (js.split(MARKE).length !== 2) throw new Error('Marke nicht genau einmal gefunden: ' + MARKE); return js.replace(MARKE, () => 'window.__E = (s) => eval(s);\n' + MARKE); };
 const PROTO = path.join(__dirname, '..', 'prototype');
+// In einer Kopie sucht Node jedes „Math“ über das globale Objekt, das ist langsam: als feste Namen gesetzt, rechnet das Spiel gut doppelt so schnell
+const GRUND = new vm.Script(['Math', 'Object', 'Array', 'Number', 'String', 'JSON', 'Map', 'Set', 'WeakMap', 'Float32Array', 'Float64Array', 'Uint8Array', 'Uint16Array', 'Int16Array', 'Int32Array', 'Symbol', 'Boolean', 'RegExp', 'Error', 'Promise', 'isFinite', 'isNaN', 'parseInt', 'parseFloat'].map((k) => 'const ' + k + ' = globalThis.' + k + ';').join('\n'));
 const skripte = {}; // je Fassung: das Spiel, wie es ist, oder mit Prüfregionen
 const laden = (pruef, felder) => {
   const key = pruef ? 'pruef' + JSON.stringify(felder || {}) : 'spiel';
@@ -33,7 +35,7 @@ const attrappe = (fest = {}) => {
   return p;
 };
 const knoten = () => attrappe({
-  clientWidth: 1280, clientHeight: 800, width: 300, height: 150, hidden: false, value: '', textContent: '', innerHTML: '', style: attrappe(), dataset: {}, children: [], childNodes: [],
+  clientWidth: 1280, clientHeight: 800, width: 300, height: 150, hidden: false, open: false, value: '', textContent: '', innerHTML: '', style: attrappe(), dataset: {}, children: [], childNodes: [],
   getBoundingClientRect: () => ({ left: 0, top: 0, right: 1280, bottom: 800, width: 1280, height: 800, x: 0, y: 0 }),
   querySelector: () => knoten(), querySelectorAll: () => [], closest: () => null, matches: () => false, contains: () => false, getAttribute: () => null, hasAttribute: () => false,
   classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, getContext: () => leinwand()
@@ -44,6 +46,22 @@ const leinwand = () => attrappe({
 });
 const speicher = (start) => { const m = new Map(Object.entries(start)); return { alle: () => Object.fromEntries(m), getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] || null, get length() { return m.size; } }; };
 const kopie = (v) => (v === undefined ? undefined : v8.deserialize(v8.serialize(v))); // in den Bereich des Tests holen, damit toEqual vergleicht
+
+// Uhr des Tests: Bilder und Zeitgeber laufen nur, wenn der Test sie weiterdreht (lebend, unten)
+const uhr = () => {
+  let jetzt = 1000, nr = 1, bilder = new Map(), wecker = new Map();
+  const rufe = (f) => { if (typeof f === 'function') f(jetzt); };
+  const bild = () => {
+    jetzt += 1000 / 60; const B = bilder; bilder = new Map();
+    [...wecker].filter(([, q]) => q.t <= jetzt).sort((a, b) => a[1].t - b[1].t).forEach(([id, q]) => { if (!wecker.has(id)) return; if (q.alle) q.t = jetzt + q.alle; else wecker.delete(id); q.f(...q.a); });
+    B.forEach(rufe);
+  };
+  return { bild, w: {
+    performance: { now: () => jetzt, mark() {}, measure() {} }, requestAnimationFrame: (f) => { bilder.set(++nr, f); return nr; }, cancelAnimationFrame: (id) => { bilder.delete(id); },
+    setTimeout: (f, ms = 0, ...a) => { wecker.set(++nr, { f, a, t: jetzt + ms }); return nr; }, setInterval: (f, ms = 0, ...a) => { wecker.set(++nr, { f, a, t: jetzt + ms, alle: Math.max(ms, 1) }); return nr; },
+    clearTimeout: (id) => { wecker.delete(id); }, clearInterval: (id) => { wecker.delete(id); }
+  } };
+};
 
 const rechner = (opt = {}) => {
   const pruef = opt.pruef || (opt.region && PR().istPruef(opt.region)), [three, spiel] = laden(pruef, opt.felder), koerper = knoten();
@@ -58,10 +76,12 @@ const rechner = (opt = {}) => {
     addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, fetch: () => new Promise(() => {}),
     Image: function () { return knoten(); }, Path2D: function () { return attrappe(); }, ResizeObserver: function () { return { observe() {}, disconnect() {} }; }, MutationObserver: function () { return { observe() {}, disconnect() {} }; }, IntersectionObserver: function () { return { observe() {}, disconnect() {} }; }
   };
+  const zeit = opt.uhr ? uhr() : null; if (zeit) Object.assign(w, zeit.w, { __testBild: 8 });
   w.window = w; w.self = w; w.globalThis = w;
-  w.__testGarten = JSON.parse(JSON.stringify(TESTGARTEN));
+  if (!opt.startgarten) w.__testGarten = JSON.parse(JSON.stringify(TESTGARTEN));
   vm.createContext(w);
   if (opt.heute) vm.runInContext('{ const D = Date, T = +new D(' + JSON.stringify(opt.heute) + '); Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } }; }', w); // festes Datum, damit das Wetter des Tests jedes Jahr dasselbe ist
+  GRUND.runInContext(w);
   three.runInContext(w);
   w.THREE.WebGLRenderer = function () { return attrappe({ domElement: knoten(), shadowMap: attrappe(), capabilities: { isWebGL2: true, maxTextureSize: 4096, getMaxAnisotropy: () => 1 }, info: attrappe() }); };
   spiel.runInContext(w);
@@ -72,9 +92,23 @@ const rechner = (opt = {}) => {
   const neuLaden = (aendern) => {
     const sp = w.localStorage.alle(), P = 'wachstum-profil', reg = JSON.parse(sp[P] || '{}').reg, eigen = 'wachstum-garten-' + reg, G = sp[eigen] ? eigen : 'wachstum-prototyp-v1', g = JSON.parse(sp[G]), p = JSON.parse(sp[P] || 'null');
     const r = aendern && aendern(g, p); sp[G] = JSON.stringify(g); if (r === false) delete sp[P]; else if (p) sp[P] = JSON.stringify(p);
-    return rechner({ speicher: sp, pruef, felder: opt.felder });
+    return rechner({ speicher: sp, pruef, felder: opt.felder, uhr: opt.uhr, heute: opt.heute, startgarten: opt.startgarten });
   };
   const los = (f, arg) => { w.__arg = arg === undefined ? undefined : kopie(arg); return vm.runInContext('(' + f.toString() + ')(window.__arg)', w); };
-  return { neuLaden, evaluate: async (f, arg) => kopie(await los(f, arg)), jetzt: (f, arg) => kopie(los(f, arg)) }; // jetzt: dasselbe ohne Warten
+  return { neuLaden, evaluate: async (f, arg) => kopie(await los(f, arg)), jetzt: (f, arg) => kopie(los(f, arg)), bild: zeit && zeit.bild }; // jetzt: dasselbe ohne Warten
 };
-module.exports = { rechner };
+
+// Ein laufender Garten ohne Browser: dieselben Aufrufe wie bei einer Seite (evaluate, waitForTimeout, waitForFunction, reload), nur läuft die Zeit so schnell,
+// wie der Rechner kann. Für alles, was der Figur, den Tieren oder dem Wetter zusieht, ohne zu klicken oder Bilder zu prüfen. Fehler im Spiel lassen den Test scheitern.
+const lebend = async (opt = {}) => {
+  let r = rechner(Object.assign({ uhr: true }, opt));
+  const p = {
+    evaluate: (f, a) => r.evaluate(f, a),
+    waitForTimeout: async (ms) => { for (let n = Math.ceil(ms / (1000 / 60)); n > 0; n--) r.bild(); },
+    waitForFunction: async (f, a, { timeout = 90000 } = {}) => { for (let n = 0; n <= timeout * 0.06; n++) { if (n % 4 === 0) { const v = await r.evaluate(f, a); if (v) return v; } r.bild(); } throw new Error('Tritt in ' + timeout / 1000 + ' s Spielzeit nicht ein: ' + f); },
+    reload: async () => { r = r.neuLaden(() => {}); }
+  };
+  const bereit = async () => { await p.waitForTimeout(300); await p.evaluate(() => { window.__E('tourI = introI = -1'); window.__st.tour = 1; }); }, neu = p.reload; p.reload = async () => { await neu(); await bereit(); }; // Tour übersprungen
+  await bereit(); await p.evaluate(() => { window.__api.uiMode('plan'); }); return p; // wie helpers.open: „Planen“, die Zeit steht
+};
+module.exports = { rechner, lebend };

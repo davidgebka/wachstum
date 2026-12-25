@@ -1,24 +1,16 @@
 // Cozy: leichter Einstieg und mehr Spielspaß, ohne die Rechnung zu ändern
 const { test, expect } = require('@playwright/test');
-const { open, reiter, amZiel, tempo } = require('./helpers');
+const { open, reiter, amZiel, tempo, ruhe, startCozy } = require('./helpers');
 
 const cozy = async (page, pre) => {
   await page.evaluate((pre) => { if (pre) Object.assign(window.__st, pre); window.__api.uiMode('cozy'); }, pre || null);
-  await page.waitForTimeout(150);
+  await ruhe(page);
   if (await page.locator('#dlg[open]').count()) await page.click('#dlg [data-x=close]');
-};
-const startCozy = async (page, how) => {
-  const errors = await open(page, { keepTour: true });
-  await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=' + how + ']');
-  await page.waitForTimeout(300);
-  return errors;
 };
 
 // B4: Der alte Vier-Schritte-Einstieg ist im Tutorial aufgegangen; „Garten übernehmen“ und „Selbst anlegen“ sind zwei Startpunkte desselben Tutorials.
 test('Garten übernehmen: bepflanzt im Mai, Tutorial mit angepasstem ersten Schritt, am Anfang höchstens zwei Aufgaben', async ({ page }) => {
-  const errors = await startCozy(page, 'take');
+  const errors = await startCozy(page, 'take', { raffer: 4 });
   expect(await page.locator('.czCards .czCard .czGo').count()).toBeLessThanOrEqual(2);
   expect(await page.evaluate(() => [Math.floor(window.__st.day), window.__st.tut.i, window.__st.tut.v || null])).toEqual([141, 0, null]);
   await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 8');
@@ -85,7 +77,7 @@ test('Kurze Aufgaben mit „Warum?“, neue Begriffe einmal erklärt', async ({ 
   expect(await page.locator('.czNew').count()).toBeLessThanOrEqual(1);
   // Baumaufgaben sind kurz
   await page.evaluate(() => { window.__st.day = 160; });
-  await page.waitForTimeout(200);
+  await ruhe(page);
   const lines = await page.evaluate(() => [...document.querySelectorAll('.czCard p')].map((p) => p.firstChild.textContent));
   lines.forEach((l) => expect(l.length).toBeLessThan(60));
   expect(errors).toEqual([]);
@@ -98,10 +90,10 @@ test('Gießkanne auf ein Beet ziehen wirkt wie Gießen in der Planung', async ({
     const errors = await open(page);
     if (mode === 'cozy') {
       await cozy(page, { day: 180 });
-      await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(700);
+      await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
       await page.evaluate(() => window.__api.objOpen('tonne')); await page.click('#objMenu [data-o=water]');
       const to = await page.evaluate(() => window.__api.bedXY(0)); await page.mouse.click(to.x, to.y);
-      await page.waitForTimeout(200);
+      await ruhe(page);
     } else await page.evaluate(() => { window.__st.day = 180; window.__api.cmd('act', 'water', 'I'); });
     res.push(await page.evaluate(() => ({ data: window.__api.modelData(), hash: window.__api.simHash() })));
     expect(errors).toEqual([]);
@@ -115,12 +107,12 @@ test('Gießkanne auf ein Beet ziehen wirkt wie Gießen in der Planung', async ({
 test('Am Komposthaufen „auf ein Beet“ wählen, dann Beet antippen', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 150 });
-  await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(700);
+  await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
   await page.evaluate(() => window.__api.objOpen('heap')); await page.click('#objMenu [data-o=comp]');
   await expect(page.locator('#placeBar')).toBeVisible();
   const to = await page.evaluate(() => window.__api.bedXY(2));
   await page.mouse.click(to.x, to.y);
-  await page.waitForTimeout(200);
+  await ruhe(page);
   expect(JSON.parse(await page.evaluate(() => window.__api.modelData())).acts.some((a) => a.t === 'comp' && a.b === 'III')).toBeTruthy();
   await expect(page.locator('#placeBar')).toBeHidden();
   expect(errors).toEqual([]);
@@ -129,15 +121,14 @@ test('Am Komposthaufen „auf ein Beet“ wählen, dann Beet antippen', async ({
 test('Reife Pflanze antippen: Früchte fliegen in den Korb, die Rechnung bleibt gleich', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 200 });
-  await page.evaluate(() => window.__api.focusBed(0)); await page.waitForTimeout(800);
+  await page.evaluate(() => window.__api.focusBed(0)); await ruhe(page);
   const k = await page.evaluate(() => { const c = window.__st.bed; for (let k = 0; k < 400; k++) { try { if (window.__api.mood(k) === 'ripe') return k; } catch (e) { return -1; } } return -1; });
   expect(k).toBeGreaterThanOrEqual(0);
   const before = await page.evaluate(() => ({ hash: window.__api.simHash(), n: window.__st.pick.length }));
-  await page.evaluate((k) => window.__api.focusBed(window.__api.tx((o) => o.cells[k].b.n), k), k); await page.waitForTimeout(800);
+  await page.evaluate((k) => window.__api.focusBed(window.__api.tx((o) => o.cells[k].b.n), k), k); await ruhe(page);
   const xy = await page.evaluate((k) => window.__api.cellXY(k), k);
   await page.mouse.click(xy.x, xy.y);
-  await page.waitForTimeout(150);
-  expect(await page.locator('.fly').count()).toBeGreaterThan(0);
+  await expect(page.locator('.fly').first()).toBeAttached();
   const after = await page.evaluate(() => ({ hash: window.__api.simHash(), n: window.__st.pick.length, kg: document.querySelector('#czKorbN').textContent }));
   expect(after.n).toBeGreaterThan(before.n);
   expect(after.hash).toBe(before.hash);
@@ -207,8 +198,7 @@ test('Während du weg warst: Zeit läuft im Cozy-Modus höchstens eine Woche, di
   const errors = await open(page);
   await cozy(page, { day: 170 });
   await page.evaluate(() => { window.__st.speed = 1; });
-  await page.waitForTimeout(5200); // gespeichert wird alle fünf Sekunden
-  const d0 = await page.evaluate(() => { window.__st.speed = 1; return Math.floor(window.__st.day); });
+  const d0 = await page.evaluate(() => { window.__st.speed = 1; window.__api.save(); return Math.floor(window.__st.day); });
   // als wäre man drei Stunden weg gewesen
   await page.evaluate(() => { const k = 'wachstum-prototyp-v1', sv = JSON.parse(localStorage.getItem(k)); sv.speed = 1; sv.t -= 3 * 3600 * 1000; localStorage.setItem(k, JSON.stringify(sv)); window.__api.reset = () => {}; });
   await page.evaluate(() => { window.onbeforeunload = null; });
@@ -224,9 +214,9 @@ test('Während du weg warst: Zeit läuft im Cozy-Modus höchstens eine Woche, di
 });
 
 test('Große Werkzeuge holt die Figur aus dem Schuppen, Kleinzeug trägt sie am Gürtel', async ({ page }) => {
-  const errors = await open(page);
+  const errors = await open(page, { raffer: 4 });
   await cozy(page, { day: 150 });
-  await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(700);
+  await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
   const h0 = await page.evaluate(() => window.__api.simHash());
   // Kompost braucht den Spaten: erst zum Schuppen
   await page.evaluate(() => window.__api.cmd('act', 'comp', 'III'));

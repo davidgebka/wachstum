@@ -82,7 +82,7 @@ test('X9: Sterne haben eine Erklärung, Warnung und Rezepttipp tragen verschiede
 });
 
 test('X10: der Rundgang lässt Ernten und Säen übrig und mäht mit; in „Planen“ erledigt er wie bisher alles', async ({ page }) => {
-  const errors = await open(page, { stufe: 'cozy' });
+  const errors = await open(page, { raffer: 4, stufe: 'cozy' });
   await page.evaluate(() => { const st = window.__st; st.chrAuto = 0; st.day = 175; st.speed = 0; });
   const arten = () => page.evaluate(() => window.__api.rg().map((t) => t.act || (t.saat ? 'saat' : 'sonst')));
   await expect.poll(async () => (await arten()).length).toBeGreaterThan(1);

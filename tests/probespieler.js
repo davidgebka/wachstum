@@ -51,6 +51,7 @@ const zielen = () => {
   const plaetze = (f) => { const w = LAWN.w / 2, d = LAWN.d / 2; for (let x = -w; x <= w; x += 0.25) for (let z = LAWN.z - d; z <= LAWN.z + d; z += 0.25) { const p = f(x, z); if (p) return p; } return null; };
   const da = (k) => st.goals[k], will = (k) => !da(k) && GOALS.some((g) => g[0] === k), A = nutzArten(), wo = [], fertig = () => { if (GARD.build) buildFinish(); }, hof = (k) => {
     const p = [NUTZ[k].start, NUTZ[k].mass].map(([b, t]) => plaetze((x, z) => nutzPlatz(k, x, z, b, t))).find(Boolean); if (!p || !CMD.stall(Object.assign({ k }, p))) { wo.push(k + ' findet keinen Platz'); return; } fertig(); };
+  figRec = []; // die Figur bekommt ihre Wege nur aufgeschrieben, statt sie zu suchen: hier zählt nur, was die Befehle bewirken
   st.mode = 'cozy'; st.speed = 0; st.tut = null; st.t0 = [st.year - 1, 1]; st.day = 60; autoWater = true;
   if (landDef()) while (!landFertig() && CMD.land()) fertig(); GARD.lawn = { w: Math.max(18, GARD.lawn.w), d: Math.max(11, GARD.lawn.d) }; applyGarden(false); // der Garten ist inzwischen gewachsen
   if (THAUS && THAUS.rinne) { const b = BEDS[BEDS.length - 1]; b.cells.forEach((c) => { c.plan = []; }); CMD.formBau('rinne', b.id); fertig(); } if (THAUS && THAUS.arm) { CMD.armBau(thHaus()[0].id); fertig(); }

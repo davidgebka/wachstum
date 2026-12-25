@@ -1,11 +1,11 @@
 // Runde 11: Auswahl hervorheben, schönerer Schuppen mit Regenrinne, zweite Regentonne
 const { test, expect } = require('@playwright/test');
-const { open, reiter } = require('./helpers');
+const { open, reiter, ruhe } = require('./helpers');
 
 test('Aufgabe in der Liste zeigt ihr Ziel: der Rest des Gartens wird blasser', async ({ page }) => {
   const errors = await open(page);
   await page.evaluate(() => { window.__st.day = 320; window.__api.uiMode('plan'); });
-  await page.waitForTimeout(300);
+  await ruhe(page);
   const f0 = await page.evaluate(() => window.__api.dims());
   expect(f0.beds.every((b) => !b.dim) && f0.trees.every((t) => t.f === 1)).toBe(true);
   // Baumaufgabe: der Baum bleibt kräftig, Beete, andere Bäume und die Tonne werden blasser
@@ -25,12 +25,12 @@ test('Aufgabe in der Liste zeigt ihr Ziel: der Rest des Gartens wird blasser', a
   expect(f2.tonne).toBe(1); expect(f2.trees.every((t) => t.f < 1)).toBe(true);
   // weg von der Liste: alles wieder normal
   await page.mouse.move(300, 400);
-  await page.waitForTimeout(100);
+  await ruhe(page);
   const f3 = await page.evaluate(() => window.__api.dims());
   expect(f3.beds.every((b) => !b.dim) && f3.trees.every((t) => t.f === 1) && f3.tonne === 1).toBe(true);
   // ein gewähltes Beet hebt sich ebenso ab
   await page.click('.bedLbl[data-bed="1"]');
-  await page.waitForTimeout(800);
+  await ruhe(page);
   const f4 = await page.evaluate(() => window.__api.dims());
   expect(f4.beds.map((b) => b.dim)).toEqual(f4.beds.map((b, i) => i !== 1));
   expect(errors).toEqual([]);
@@ -41,7 +41,7 @@ test('Zweite Regentonne: doppelt so viel Platz, steht im Garten, bleibt gespeich
   const t0 = await page.evaluate(() => window.__api.tonne());
   expect(Math.max(...t0.cap)).toBe(300);
   await page.evaluate(() => { window.__st.day = 250; window.__api.uiMode('plan'); });
-  await page.waitForTimeout(200);
+  await ruhe(page);
   await reiter(page, 'garten');
   await page.click('[data-act=tank2]');
   const t1 = await page.evaluate(() => window.__api.tonne());
@@ -52,7 +52,7 @@ test('Zweite Regentonne: doppelt so viel Platz, steht im Garten, bleibt gespeich
   expect(await page.evaluate(() => [window.__api.tank2Visible(), !!window.__st.goals.tonne2])).toEqual([true, true]);
   await expect(page.locator('[data-act=tank2]')).toContainText('wieder abbauen');
   // nach dem Laden noch da
-  await page.waitForTimeout(5500);
+  await page.evaluate(() => window.__api.save());
   await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
   expect((await page.evaluate(() => window.__api.tonne())).cap[200]).toBe(600);
   // abbauen

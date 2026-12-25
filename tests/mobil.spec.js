@@ -1,6 +1,6 @@
 // Handy: Tabs, Chips in einer Zeile, Dialoge passen auf den Bildschirm
 const { test, expect } = require('@playwright/test');
-const { open, reiter, menue, stufe } = require('./helpers');
+const { open, reiter, menue, stufe, ruhe } = require('./helpers');
 
 test('Handy-Ansicht: Tabs und Zeit-Bereich', async ({ page }) => {
   const errors = await open(page);
@@ -46,11 +46,11 @@ test('Handy: Säen ohne Scrollen, Samentüten und Leiste im Bild', async ({ page
   const errors = await open(page, { keepTour: true });
   await page.click('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-g=take]');
-  await page.waitForTimeout(300);
+  await ruhe(page);
   await page.evaluate(() => { window.__st.wAsk = 1; const x = document.querySelector('#coachX'); if (x) x.click(); });
   const f = await page.evaluate(() => window.__api.tx((o) => { const d = Math.floor(window.__st.day); const c = o.cells.find((c) => !o.phaseOf(c, d)); return { k: c.k, b: c.b.n }; }));
   await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
-  await page.waitForTimeout(500);
+  await ruhe(page);
   await page.click('#kurz [data-act=czPick]');
   const vp = page.viewportSize();
   const inView = async (sel) => { const b = await page.locator(sel).first().boundingBox(); return b && b.y >= 0 && b.y + b.height <= vp.height && b.x >= 0 && b.x + b.width <= vp.width + 1; };
@@ -75,13 +75,11 @@ test('Handy: das Blatt lässt sich mit dem Griff ziehen, die Zeit läuft dabei w
 // Etappe 2: der Stufen-Umschalter und das Tutorial passen aufs Handy
 test('Handy: Modus-Knopf und Tutorial-Hinweis passen', async ({ page }) => {
   const errors = await open(page, { keepTour: true, before: (p) => p.addInitScript(() => { if (sessionStorage.getItem('e2m')) return; sessionStorage.setItem('e2m', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } }) });
-  const sp = '/tmp/claude-0/s/558714341856/scratchpad/';
   await page.waitForSelector('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=fresh]');
-  await page.waitForTimeout(500);
+  await ruhe(page);
   const w = page.viewportSize().width;
   const r = await page.locator('#modeBtn').boundingBox(); expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(w); expect(r.height).toBeGreaterThanOrEqual(44); await expect(page.locator('#modeBtn')).toHaveAttribute('aria-label', /Gärtnern/); await expect(page.locator('#infoBtn')).toBeVisible(); // Menü bleibt auch in der Einführung erreichbar
-  await page.screenshot({ path: sp + 'e2-umschalter-handy.png' });
   // gesperrt: ein Tipp auf „Planen“ tut nichts und sagt, woran es liegt
   await page.locator('#modeBtn').click({ force: true });
   await expect(page.locator('#toast')).toContainText('nach dem Tutorial');
@@ -89,8 +87,7 @@ test('Handy: Modus-Knopf und Tutorial-Hinweis passen', async ({ page }) => {
   const c = await page.locator('#coach').boundingBox();
   expect(c.x).toBeGreaterThanOrEqual(0); expect(c.x + c.width).toBeLessThanOrEqual(w);
   await page.evaluate(() => { window.__st.tut = { i: 7, fr: ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen'] }; document.body.appendChild(document.createElement('i')); });
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: sp + 'e2-tutorial-handy-planen.png' });
+  await ruhe(page);
   await page.locator('#modeBtn').click(); await expect.poll(() => page.evaluate(() => [window.__api.stufe(), window.__api.tut().tut])).toEqual(['plan', null]);
   expect(errors).toEqual([]);
 });
@@ -98,7 +95,7 @@ test('Handy: Modus-Knopf und Tutorial-Hinweis passen', async ({ page }) => {
 test('Handy (X11): die erste Aufgabe ist ganz zu sehen, die Zeichen stehen in einer Reihe, „Zeit“ zeigt, was ansteht', async ({ page }) => {
   const errors = await open(page, { stufe: 'cozy' });
   await page.evaluate(() => { window.__st.chrAuto = 0; window.__st.speed = 0; });
-  await reiter(page, 'heute'); await page.waitForTimeout(600);
+  await reiter(page, 'heute'); await ruhe(page);
   const [panel, karte] = [await page.locator('#secPlant').boundingBox(), await page.locator('#secPlant .czCard').first().boundingBox()];
   expect(karte.y + karte.height).toBeLessThanOrEqual(panel.y + panel.height + 1);
   const ys = await page.evaluate(() => [...document.querySelectorAll('.sideTabs button')].map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width)]; }));

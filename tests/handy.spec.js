@@ -1,10 +1,10 @@
 // Spielbarkeit am Handy und im Tutorial (v0.43): Fehler, die beim großen Durchspielen aufgefallen sind.
 const { test, expect } = require('@playwright/test');
-const { open, stufe } = require('./helpers');
+const { open, stufe, ruhe } = require('./helpers');
 test.use({ viewport: { width: 393, height: 727 }, hasTouch: true, isMobile: true });
 
 test('Handy: der Modus-Knopf schaltet durch die vier Stufen, gilt nach kurzer Pause und bleibt überall an derselben Stelle; quer bleibt Platz für den Inhalt', async ({ page }) => {
-  const errors = await open(page), ort = async () => { const b = await page.locator('#modeBtn').boundingBox(); return [Math.round(b.x), Math.round(b.y)]; };
+  const errors = await open(page, { raffer: 4 }), ort = async () => { const b = await page.locator('#modeBtn').boundingBox(); return [Math.round(b.x), Math.round(b.y)]; };
   await expect(page.locator('#modeSeg')).toBeHidden(); const jetzt = () => page.evaluate(() => window.__api.stufe());
   const start = await ort();
   for (const zu of [0, 1]) for (const m of ['watch', 'hilf', 'cozy', 'plan']) {
@@ -33,7 +33,7 @@ test('Karte: ein Tipp daneben schließt eine Information, eine Frage bleibt steh
 });
 
 test('Tutorial: auch eine mehrjährige Pflanze zählt als gesät, danach zeigt es auf „Gießen“', async ({ page }) => {
-  const errors = await open(page, { keepTour: true });
+  const errors = await open(page, { raffer: 4, keepTour: true });
   await page.locator('#tour [data-m=cozy]').tap(); await page.locator('#tour button').first().tap();
   await page.locator('.bedLbl.kennZeig').tap(); await page.locator('[data-act=czPick].kennZeig').tap();
   if (!(await page.locator('.pk[data-ch=t]').count())) await page.locator('#seedSheet button', { hasText: 'Alle' }).tap();
@@ -75,7 +75,7 @@ test('Rangfolge: Menü deckt die Schublade ab, Meldung steht oben, feste Knöpfe
   await page.tap('#objMenu .omX'); await expect(page.locator('.sideTabs')).toBeVisible(); await expect(page.locator('#away')).toBeVisible(); expect(errors).toEqual([]);
 });
 test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo und Wetter; der Tempo-Knopf geht Pause, Spielen, Schnell durch', async ({ page }) => {
-  const errors = await open(page, { stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox(), tempo = () => page.evaluate(() => window.__st.speed), b = page.locator('#tempoBtn');
+  const errors = await open(page, { raffer: 4, stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox(), tempo = () => page.evaluate(() => window.__st.speed), b = page.locator('#tempoBtn');
   const n = await r('#weltBtn'), h = await r('#czHome'), t = await r('#tempoBtn'), w = await r('#dateLine');
   expect(Math.abs(n.y + n.height / 2 - h.y - h.height / 2)).toBeLessThan(2); expect(n.x + n.width).toBeLessThan(h.x); expect(t.y).toBeGreaterThanOrEqual(n.y + n.height); expect(w.x).toBeGreaterThan(t.x + t.width);
   await expect(b).toHaveClass('steht'); const war = [];
@@ -90,10 +90,10 @@ test('Beet wählen, Zoomen, Pfeil zur Figur, Bank am Beet, Name aus der Bepflanz
   const errors = await open(page, { stufe: 'cozy' });
   const st = () => page.evaluate(() => [window.__st.lvl, document.body.classList.contains('beetwahl')]);
   // Werkzeug: Tipp daneben ändert nichts, „Abbrechen“ beendet
-  await page.evaluate(() => window.__api.objOpen('tonne')); await page.tap('#objMenu [data-o=water]'); await expect(page.locator('#placeBar')).toBeVisible(); await page.waitForTimeout(700);
+  await page.evaluate(() => window.__api.objOpen('tonne')); await page.tap('#objMenu [data-o=water]'); await expect(page.locator('#placeBar')).toBeVisible(); await ruhe(page);
   await page.touchscreen.tap(12, 330); expect(await st()).toEqual(['garden', true]); await page.tap('#placeOff'); await expect(page.locator('#placeBar')).toBeHidden(); expect(await st()).toEqual(['garden', false]);
   // ganz nah heranzoomen bleibt im Garten; dabei verschwindet die Figur, der Pfeil holt sie ohne Folgen zurück
-  await page.evaluate(() => { const c = document.querySelector('canvas'); for (let i = 0; i < 12; i++) c.dispatchEvent(new WheelEvent('wheel', { deltaY: -300, bubbles: true, cancelable: true })); }); await page.waitForTimeout(400); expect((await st())[0]).toBe('garden');
+  await page.evaluate(() => { const c = document.querySelector('canvas'); for (let i = 0; i < 12; i++) c.dispatchEvent(new WheelEvent('wheel', { deltaY: -300, bubbles: true, cancelable: true })); }); await ruhe(page); expect((await st())[0]).toBe('garden');
   await page.evaluate(() => { const s = window.__st, f = window.__api.life().fig; s.follow = false; s.tx = f[0] + (f[0] > 0 ? -4 : 4); window.__api.render(); });
   await expect(page.locator('#figPfeil')).toBeVisible(); await page.tap('#figPfeil'); await expect(page.locator('#figPfeil')).toBeHidden(); expect(await page.evaluate(() => window.__st.follow)).toBe(false);
   // eine Bank dicht vor dem Beet gewinnt den Tipp, wo sie davor steht
@@ -123,7 +123,7 @@ test('Unten fünf Zeichen: ein Tipp öffnet das Blatt, derselbe oder ein Tipp in
 
 // Rest der Oberfläche (v0.70)
 test('Zuschauen erklärt nur, das Haus führt zum Anfang, Bestand hinter dem Namen, „Fertig“ im Figureneditor, Verpasstes unter „Aufgaben“', async ({ page }) => {
-  const errors = await open(page), menue = page.locator('#objMenu'); await stufe(page, 'watch');
+  const errors = await open(page, { raffer: 4 }), menue = page.locator('#objMenu'); await stufe(page, 'watch');
   const pick = () => page.evaluate(() => window.__st.pick.length), n0 = await pick();
   for (const h of ['beet', 'baum', 'obj']) {
     await page.evaluate((k) => window.__api.tx((o) => o.schauTipp(k === 'beet' ? { k: 'pflanze', ref: o.BEDS[0].cells[0] } : k === 'baum' ? { k, ref: o.GARD.trees[0].id } : { k, ref: { k: 'tonne' } })), h);

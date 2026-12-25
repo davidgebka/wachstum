@@ -1,10 +1,10 @@
 // Cozy-Modus: eigene Bedienung, aber dieselben Befehle und dieselbe Simulation wie die Planung
 const { test, expect } = require('@playwright/test');
-const { open, reiter, menue, rueckgaengig, tempo } = require('./helpers');
+const { open, reiter, menue, rueckgaengig, tempo, ruhe } = require('./helpers');
 // in den Cozy-Modus; die Figur kommt zufällig, ein offener Dialog wird geschlossen
 const cozy = async (page, pre) => {
   await page.evaluate((pre) => { if (pre) Object.assign(window.__st, pre); window.__api.uiMode('cozy'); }, pre || null);
-  await page.waitForTimeout(150);
+  await ruhe(page);
   if (await page.locator('#dlg[open]').count()) await page.click('#dlg [data-x=close]');
 };
 
@@ -36,7 +36,7 @@ test('Überspringen bei der ersten Frage führt zu „Gärtnern“, ohne Tutoria
   const errors = await open(page, { keepTour: true });
   await page.waitForSelector('.tourPick [data-m=cozy]');
   await page.click('#tourSkip');
-  await page.waitForTimeout(300);
+  await ruhe(page);
   expect(await page.evaluate(() => [window.__st.mode, window.__st.tour, window.__st.tut])).toEqual(['cozy', 1, null]);
   await expect(page.locator('#modeSeg [data-m=cozy]')).toHaveAttribute('aria-pressed', 'true');
   expect(errors).toEqual([]);
@@ -51,7 +51,7 @@ test('Kamera: feste Iso-Ansicht in 90-Grad-Schritten', async ({ page }) => {
   // Ziehen verschiebt nur, dreht nicht
   const box = await page.locator('#gl').boundingBox();
   await page.mouse.move(box.x + 300, box.y + 400); await page.mouse.down(); await page.mouse.move(box.x + 420, box.y + 460, { steps: 6 }); await page.mouse.up();
-  await page.waitForTimeout(400);
+  await ruhe(page);
   cam = await page.evaluate(() => [window.__st.az, window.__st.el]);
   expect(Math.round(cam[0])).toBe(315); expect(Math.round(cam[1])).toBe(30);
   expect(errors).toEqual([]);
@@ -63,11 +63,11 @@ test('Aufgabe im Cozy-Modus wirkt wie das Abhaken in der Planung', async ({ brow
     const ctx = await browser.newContext(); const page = await ctx.newPage();
     const errors = await open(page);
     if (mode === 'cozy') await cozy(page, { day: 180 }); else await page.evaluate(() => { window.__st.day = 180; window.__api.uiMode('plan'); });
-    await page.waitForTimeout(300);
+    await ruhe(page);
     // dieselbe Pflegeaufgabe in beiden Modi erledigen
     if (mode === 'cozy') { const b = page.locator('.czCards .czCard .czGo:not(.pickb)').first(); key = await b.getAttribute('data-k'); await b.click(); }
     else { await page.click('.tasks .tick[data-k="' + key + '"]'); }
-    await page.waitForTimeout(200);
+    await ruhe(page);
     res.push(await page.evaluate(() => ({ data: window.__api.modelData(), hash: window.__api.simHash(), path: window.__fig().n })));
     expect(errors).toEqual([]);
     await ctx.close();
@@ -79,7 +79,7 @@ test('Aufgabe im Cozy-Modus wirkt wie das Abhaken in der Planung', async ({ brow
 test('Samentüten mit Sternen, Pflanzen und Folgekultur', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 130 }); await page.evaluate(() => window.__api.focusBed(1));
-  await page.waitForTimeout(700);
+  await ruhe(page);
   // ein freies Feld wählen
   await page.locator('.czCell[aria-label^="frei"]').first().click();
   await page.click('[data-act=czPick]');
@@ -100,12 +100,12 @@ test('Samentüten mit Sternen, Pflanzen und Folgekultur', async ({ page }) => {
 });
 
 test('Figur läuft zum gewählten Beet', async ({ page }) => {
-  const errors = await open(page);
+  const errors = await open(page, { raffer: 4 });
   await cozy(page);
   const p0 = await page.evaluate(() => window.__fig());
   await reiter(page, 'garten');
   await page.click('.czBed[data-bed="2"]');
-  await page.waitForTimeout(300);
+  await ruhe(page);
   expect((await page.evaluate(() => window.__fig())).n).toBeGreaterThan(0);
   await page.waitForFunction(() => window.__fig().n === 0, null, { timeout: 90000 });
   const p1 = await page.evaluate(() => window.__fig());
@@ -159,11 +159,11 @@ test('Editor: Reiter, gesperrte Hüte nur anprobieren, alter Spielstand bleibt g
 test('Ernten: reifes Gemüse in den Korb, die Rechnung bleibt gleich', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 200 });
-  await page.waitForTimeout(300);
+  await ruhe(page);
   const before = await page.evaluate(() => ({ hash: window.__api.simHash(), pick: window.__st.pick.length }));
   await expect(page.locator('.czGo.pickb').first()).toBeVisible();
   await page.locator('.czGo.pickb').first().click();
-  await page.waitForTimeout(300);
+  await ruhe(page);
   const after = await page.evaluate(() => ({ hash: window.__api.simHash(), pick: window.__st.pick.length, goals: Object.keys(window.__st.goals) }));
   expect(after.pick).toBeGreaterThan(before.pick);
   expect(after.hash).toBe(before.hash);
@@ -179,7 +179,7 @@ test('Ernten: reifes Gemüse in den Korb, die Rechnung bleibt gleich', async ({ 
 test('Gesicht und Aufgabe passen zusammen, Kompost zeigt sofort Wirkung', async ({ page }) => {
   const errors = await open(page);
   await cozy(page);
-  await page.waitForTimeout(300);
+  await ruhe(page);
   const card = page.locator('.czCard', { hasText: 'Hunger' }).first();
   await expect(card).toBeVisible();
   const txt = await card.innerText(), bed = await page.evaluate((t) => window.__api.tx((o) => o.BEDS.find((b) => t.includes(o.beetN(b))).n), txt); // die Aufgabe nennt das Beet wie sein Schild
@@ -189,7 +189,7 @@ test('Gesicht und Aufgabe passen zusammen, Kompost zeigt sofort Wirkung', async 
   expect(await labels()).toContain('hungrig');
   await reiter(page, 'heute');
   await card.locator('.czGo').click();
-  await page.waitForTimeout(300);
+  await ruhe(page);
   await reiter(page, 'garten');
   const l2 = await labels();
   expect(l2).not.toContain('hungrig');
@@ -233,12 +233,12 @@ test('Abräumen lässt sich rückgängig machen', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 180 });
   await page.evaluate(() => window.__api.focusBed(0));
-  await page.waitForTimeout(600);
+  await ruhe(page);
   const before = await page.evaluate(() => window.__api.modelData());
   await page.click('[data-act=czClear]');
   expect(await page.evaluate(() => window.__api.modelData())).not.toBe(before);
   await rueckgaengig(page);
-  await page.waitForTimeout(200);
+  await ruhe(page);
   expect(await page.evaluate(() => window.__api.modelData())).toBe(before);
   expect(errors).toEqual([]);
 });

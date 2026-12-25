@@ -1,20 +1,12 @@
 // Runde 10b (Ökosystem): Transparenz hinter Bäumen und Schuppen, Kleidung nach Wetter
 const { test, expect } = require('@playwright/test');
-const { open, menue, reiter, bauen } = require('./helpers');
+const { open, menue, reiter, bauen, ruhe, startCozy } = require('./helpers');
 const { rechner } = require('./rechnen');
 
-const startCozy = async (page) => {
-  const errors = await open(page, { keepTour: true });
-  await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=take]');
-  await page.evaluate(() => { window.__st.speed = 0; });
-  await page.waitForTimeout(300);
-  return errors;
-};
+const stehend = async (page) => { const e = await startCozy(page); await page.evaluate(() => { window.__st.speed = 0; }); return e; };
 
 test('Steht die Figur hinter einem Baum, wird er halb durchsichtig, sonst nicht', async ({ page }) => {
-  const errors = await startCozy(page);
+  const errors = await stehend(page);
   const f0 = await page.evaluate(() => window.__api.fades());
   const t = f0.trees[0], c = f0.cam;
   // hinter dem Baum: von der Kamera aus gesehen ein Stück weiter weg
@@ -31,7 +23,7 @@ test('Steht die Figur hinter einem Baum, wird er halb durchsichtig, sonst nicht'
 });
 
 test('Kleidung nach Wetter: Regenjacke, Winterjacke, Sommersachen; abschaltbar', async ({ page }) => {
-  const errors = await startCozy(page);
+  const errors = await stehend(page);
   const r = await page.evaluate(() => {
     const D = window.__api.chrDraw, base = Object.assign({}, D.CHR0, { hat: 'kappe' });
     return {
@@ -81,9 +73,9 @@ test('Regionen-Paket: Saatfenster und Vögel kommen aus Süddeutschland', async 
 });
 
 test('Futterhaus: aufhängen, füllen, mehr Gäste im Winter; Vogelbuch zählt Arten und Punkte', async ({ page }) => {
-  const errors = await startCozy(page);
+  const errors = await stehend(page);
   await page.evaluate(() => { window.__st.day = 330; });
-  await page.waitForTimeout(200);
+  await ruhe(page);
   const before = await page.evaluate(() => { let n = 0; for (let d = 330; d < 337; d++) n += window.__api.guests(d).length; return n; });
   await bauen(page, 'Futterhaus aufhängen');
   expect(await page.evaluate(() => window.__api.feedFull(330))).toBe(true);
@@ -92,7 +84,7 @@ test('Futterhaus: aufhängen, füllen, mehr Gäste im Winter; Vogelbuch zählt A
   // nach einer Woche ist es leer: dann zeigt die Planung „Futter nachfüllen“
   expect(await page.evaluate(() => window.__api.feedFull(338))).toBe(false);
   await page.evaluate(() => { window.__st.day = 338; window.__api.uiMode('plan'); });
-  await page.waitForTimeout(200); await reiter(page, 'heute');
+  await ruhe(page); await reiter(page, 'heute');
   await expect(page.locator('.tasks', { hasText: 'Futterhaus: Futter nachfüllen' })).toHaveCount(1);
   await page.evaluate(() => window.__api.uiMode('cozy'));
   // Vogelbuch: fünf Arten bringen das Ziel, ein Wintergast ein eigenes, doppelt zählt nicht
@@ -106,7 +98,7 @@ test('Futterhaus: aufhängen, füllen, mehr Gäste im Winter; Vogelbuch zählt A
   await expect(page.locator('#dlg .note').first()).toContainText('8 Punkte');
   await expect(page.locator('#dlg .vb.yes')).toHaveCount(5);
   // gespeichert und nach dem Laden noch da
-  await page.waitForTimeout(5500);
+  await page.evaluate(() => window.__api.save());
   await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
   expect(await page.evaluate(() => Object.keys(window.__st.vb).length)).toBe(5);
   expect(await page.evaluate(() => window.__st.feed)).toBeGreaterThan(0);
@@ -125,7 +117,7 @@ test('Winterfest: Regentonne leeren schützt vor dem Frostriss, gerissen hält s
   expect(t0.cap[frost]).toBe(120); expect(t0.cap[frost - 1]).toBe(300);
   // die Aufgabe steht in der Planung; abhaken leert die Tonne, dann reißt nichts
   await page.evaluate(() => { window.__st.day = 300; window.__api.uiMode('plan'); });
-  await page.waitForTimeout(200);
+  await ruhe(page);
   await expect(page.locator('.tasks li', { hasText: 'Regentonne vor dem ersten starken Frost leeren' })).toHaveCount(1);
   await tick(page, 'Regentonne vor dem ersten starken Frost leeren');
   const t1 = await page.evaluate(() => window.__api.tonne());
@@ -139,7 +131,7 @@ test('Winterfest: Regentonne leeren schützt vor dem Frostriss, gerissen hält s
   await page.evaluate(() => { window.__api.newYear(true); window.__st.day = 100; });
   const t2 = await page.evaluate(() => window.__api.tonne());
   expect(t2.gcrack).toBeGreaterThan(2000); expect(t2.cap[150]).toBe(120);
-  await page.waitForTimeout(300);
+  await ruhe(page);
   await page.evaluate(() => window.__api.uiMode('plan'));
   await tick(page, 'einen Riss bekommen');
   const t3 = await page.evaluate(() => window.__api.tonne());
@@ -150,7 +142,7 @@ test('Winterfest: Regentonne leeren schützt vor dem Frostriss, gerissen hält s
 test('Winterfest: abgedeckte leere Beete halten Stickstoff fürs nächste Jahr; Liste und Ziel', async ({ page }) => {
   const errors = await open(page);
   await page.evaluate(() => { window.__st.day = 320; window.__api.uiMode('plan'); });
-  await page.waitForTimeout(200);
+  await ruhe(page);
   await reiter(page, 'garten');
   await expect(page.locator('.winter')).toContainText('Winterfest');
   await reiter(page, 'heute');
@@ -172,7 +164,7 @@ test('Winterfest: abgedeckte leere Beete halten Stickstoff fürs nächste Jahr; 
   await page.evaluate(() => { window.__st.speed = 0; });
   // Jahreswechsel: die abgedeckten Felder sind vermerkt und liegen im Januar noch unter Laub
   await page.evaluate(() => { window.__api.newYear(true); window.__st.day = 20; });
-  await page.waitForTimeout(300);
+  await ruhe(page);
   expect(await page.evaluate(() => window.__api.carryOf())).toBeGreaterThan(before);
   expect(await page.evaluate(() => window.__api.covered())).toBeGreaterThan(0);
   expect(errors).toEqual([]);

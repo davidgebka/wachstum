@@ -6,18 +6,10 @@
 // Bilder nur, wenn TREFFER_BILDER auf einen Ordner zeigt.
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
-const { open } = require('./helpers');
+const { open, ruhe, startCozy } = require('./helpers');
 
 // F9: Probe läuft in der aktiven Hybrid-Szene (papier/siebdruck; klassisch ist seit E15 archiviert).
-const startTake = async (page) => {
-  const errors = await open(page, { keepTour: true, path: 'index.html?stil=papier' });
-  await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=take]');
-  await page.waitForTimeout(300);
-  await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
-  return errors;
-};
+const papier = async (page) => { const e = await startCozy(page, 'take', { grafik: true, path: 'index.html?stil=papier' }); await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); }); return e; };
 
 // fester Spielstand: ein dritter Baum, große Kronen, feste Kamera
 const setup = async (page) => {
@@ -28,7 +20,7 @@ const setup = async (page) => {
     A.tx((o) => { o.GARD.trees.forEach((t) => { t.s.age = 12; }); o.treesRun && o.treesRun(); });
     window.__anim({ az: 45, el: 30 });
   });
-  await page.waitForTimeout(900);
+  await ruhe(page);
 };
 
 // die eigentliche Probe; läuft in einem Zug, damit sich zwischen Wahrheit und Tipp nichts bewegt
@@ -128,7 +120,7 @@ const probe = (page, bild) => page.evaluate((bild) => window.__api.tx((o) => {
   return res;
 }), bild);
 
-const stufen = [['Planen', async (page) => open(page)], ['Gärtnern', startTake]];
+const stufen = [['Planen', async (page) => open(page, { grafik: true })], ['Gärtnern', papier]];
 for (const [name, start] of stufen) {
   test('Trefferprobe ' + name + ': genauer Treffer gewinnt, mindestens 90 %', async ({ page }) => {
     // die Schleife hält an, damit sich nichts zwischen Wahrheit und Tipp bewegt; die Karte der Probe bleibt stehen
@@ -190,7 +182,7 @@ test.describe('Handy', () => {
   test('C8: Doppeltipp wählt die Zelle und löst keinen Browser-Zoom aus', async ({ page }) => {
     const errors = await open(page);
     await page.evaluate(() => { window.__st.az = 45; window.__api.focus(0, 12); }); // von Norden ist Feld 30 frei zu sehen
-    await page.waitForTimeout(1200);
+    await ruhe(page);
     // die Fläche der Szene nimmt Berührungen selbst entgegen (kein Doppeltipp-Zoom, kein Scrollen)
     const ta = await page.evaluate(() => { const o = []; for (let e = document.querySelector('#gl'); e; e = e.parentElement) o.push(getComputedStyle(e).touchAction); return o; });
     expect(ta).toContain('none');
@@ -198,7 +190,7 @@ test.describe('Handy', () => {
     await page.evaluate(() => { window.__st.sel = 0; });
     const lvl0 = await page.evaluate(() => window.__st.lvl);
     await Promise.all([page.touchscreen.tap(xy.x, xy.y), page.touchscreen.tap(xy.x, xy.y)]); // dicht hintereinander, auch wenn der Rechner ausgelastet ist
-    await page.waitForTimeout(300);
+    await ruhe(page);
     const r = await page.evaluate(() => ({ lvl: window.__st.lvl, sel: window.__st.sel, scale: window.visualViewport.scale }));
     expect(lvl0).toBe('bed');
     expect(r.scale).toBe(1);

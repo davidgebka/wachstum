@@ -1,12 +1,12 @@
 // Runde 10: Sprüche mit Varianten, Gesten im Stand, Regenkleidung, Wiese mit Mähen und Trampelpfaden,
 // Kamera folgt, Zuschauen, Musik und Geräusche
 const { test, expect } = require('@playwright/test');
-const { open, ansicht, stufe } = require('./helpers');
+const { open, ansicht, stufe, ruhe } = require('./helpers');
 const { rechner } = require('./rechnen');
 
 const cozy = async (page, pre) => {
   await page.evaluate((pre) => { Object.assign(window.__st, { guide: null }, pre || {}); window.__api.uiMode('cozy'); }, pre || null);
-  await page.waitForTimeout(150);
+  await ruhe(page);
   if (await page.locator('#dlg[open]').count()) await page.click('#dlg [data-x=close]');
 };
 const life = (page) => page.evaluate(() => window.__api.life());
@@ -24,7 +24,7 @@ test('Sprüche: jede Handlung hat zehn Varianten, nie zweimal hintereinander der
 });
 
 test('Gesten im Stand und Gedanken zwischendurch', async ({ page }) => {
-  const errors = await open(page);
+  const errors = await open(page, { raffer: 4 });
   await cozy(page, { day: 160 });
   const ia = await until(page, () => window.__api.life().ia, 80000); // C3-6: in papier startet das Spiel rund 3 s später und die Gärtnerin läuft vorher eine Runde: mehr Zeit
   expect(['look', 'scrape', 'stretch', 'phone', 'buch', 'notiz', 'werkzeug', 'ferne']).toContain(ia);
@@ -34,7 +34,7 @@ test('Gesten im Stand und Gedanken zwischendurch', async ({ page }) => {
 });
 
 test('Regen: die Figur holt den Schirm oder zieht die Regenjacke an', async ({ page }) => {
-  const errors = await open(page);
+  const errors = await open(page, { raffer: 4 });
   const rd = await page.evaluate(() => window.__api.faunaDays().worm.find((d) => d > 150));
   await cozy(page, { day: rd + 0.3 });
   const w = (await life(page)).rainWear; expect(['schirm', 'jacke']).toContain(w);
@@ -45,12 +45,12 @@ test('Regen: die Figur holt den Schirm oder zieht die Regenjacke an', async ({ p
 
 test('Wiese wächst, Mähen kürzt sie, Laufen tritt Pfade, die Rechnung bleibt gleich', async ({ page }) => {
   test.setTimeout(150000);
-  const errors = await open(page);
+  const errors = await open(page, { raffer: 4 });
   await cozy(page, { day: 160 });
   await page.waitForTimeout(1800);
   expect((await life(page)).grass).toBeGreaterThan(100);
-  await page.evaluate(() => window.__api.meadowSet(40)); await page.waitForTimeout(200);
-  await page.evaluate(() => window.__api.uiMode('cozy')); await page.waitForTimeout(200);
+  await page.evaluate(() => window.__api.meadowSet(40)); await ruhe(page);
+  await page.evaluate(() => window.__api.uiMode('cozy')); await ruhe(page);
   const h0 = await page.evaluate(() => window.__api.simHash());
   const m0 = (await life(page)).meadow; expect(m0).toBeGreaterThan(0.55);
   await expect(page.locator('.czCard.mow [data-act=czMow]')).toBeVisible();
@@ -75,7 +75,7 @@ test('Wiese wächst, Mähen kürzt sie, Laufen tritt Pfade, die Rechnung bleibt 
 });
 
 test('Kamera folgt der Figur; Zuschauen: sie arbeitet allein', async ({ page }) => {
-  const errors = await open(page);
+  const errors = await open(page, { raffer: 4 });
   await cozy(page, { day: 160 });
   await ansicht(page);
   await page.click('#czFollow');
@@ -105,11 +105,10 @@ test('Klang: Musik und Geräusche getrennt schalten, Einstellung bleibt gespeich
   await page.check('#sndAmb'); await page.locator('#volM').fill('0.3');
   l = await life(page); expect(l.sound).toBe(true);
   await page.evaluate(() => window.__api.save && window.__api.save());
-  await page.waitForTimeout(5500);
   await page.reload(); await page.waitForFunction(() => window.__api && window.__st);
   expect(await page.evaluate(() => [window.__st.music, window.__st.sound, window.__st.vol.m])).toEqual([true, true, 0.3]);
   // in der Planung keine Cozy-Knöpfe
-  await page.evaluate(() => window.__api.uiMode('plan')); await page.waitForTimeout(200);
+  await page.evaluate(() => window.__api.uiMode('plan')); await ruhe(page);
   await expect(page.locator('#czNav2')).toBeHidden();
   expect(errors).toEqual([]);
 });

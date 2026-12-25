@@ -268,12 +268,13 @@ const flyDay = (d) => (WX.rain[d] >= 4 ? 0.15 : cl01((WX.tmax[d] - 8) / 8));
 const RES = kat('RES', { W: 4, T: 8, Q: 10, P: 2, B: 2, K: 1.5, E: 1, S: 0.8, C: 0.5, Z: 0.3, M: 2, b: 0.5, F: 0.2, L: 0.5, U: 4, Y: 6, D: 0.3, N: 0.5, J: 0.5, X: 0.5, A: 1.5, H: 1, V: 0.8, I: 2, c: 0.2, t: 0.1, s: 0.3, m: 0.4, l: 3 });
 // Sickerwasser der oberen Terrasse, je Zielbeet gesammelt (Millimeter mal Feld), am Ende des Tages verteilt
 const sickB = new Map(); let sickN = 0; const sickern = (zu, ex) => { const s = ex * SICKER / zu.length; zu.forEach((b) => sickB.set(b, (sickB.get(b) || 0) + s)); sickN++; };
-const runSim = (o) => {
+const runSim = (o) => { try { return rechneJahr(o); } finally { hMerk = null; } };
+const rechneJahr = (o) => {
   o = o || {};
   TANK = tankKap(); BEDS.forEach(formFelder);
   treesRun();
   POWER = powerSim();
-  (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno);
+  (o.bed != null ? BEDS[o.bed].cells : cells).forEach(pheno); hMerk = new Map();
   const y = st.year, list = o.bed != null ? BEDS[o.bed].cells : cells, beds = o.bed != null ? [BEDS[o.bed]] : BEDS, dry = !!o.dry, n = list.length, idx = new Map(list.map((c, q) => [c, q]));
   const VK = new Set(); list.forEach((c) => c.plan.forEach((p) => { if (vorkOk(p)) VK.add(p); })); // Jungpflanzen unter der Lampe gezogen
   const NB = list.map((c) => c.nb.map(([oc, di]) => [idx.get(oc), di]).filter((r) => r[0] != null)), NB1 = NB.map((a) => a.filter((r) => r[1] < 1.2).map((r) => r[0]));

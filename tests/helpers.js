@@ -3,6 +3,7 @@
 // (vergleich-sued.json) und die Rechentests beruhen auf ihm; der Startgarten im Spiel darf sich davon unabhängig ändern.
 // Mit { startgarten: true } öffnet ein Test den echten Startgarten.
 const TESTGARTEN = require('./testgarten.json');
+const ohneGrafik = require('./ohne-grafik');
 const open = async (page, opt = {}) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -10,7 +11,13 @@ const open = async (page, opt = {}) => {
   if (!opt.startgarten) await page.addInitScript((g) => { window.__testGarten = g; }, TESTGARTEN);
   // Ohne Grafikkarte kostet das Zeichnen rund 120 ms je Bild: nur jedes 8. Bild malen, Spiel und Oberfläche laufen trotzdem in jedem Bild
   await page.addInitScript(() => { window.__testBild = 8; });
+  if (!opt.grafik && !process.env.GRAFIK) await page.addInitScript(ohneGrafik); // Attrappe statt Zeichnen; { grafik: true } für Tests, die Bilder prüfen
   if (!opt.stufen) await page.addInitScript(() => { window.__testAlles = true; }); // ohne Gärtner-Stufen: alles frei (12d-stufen.js, geprüft in stufen.spec.js)
+  // { raffer: 4 }: Spieluhr und Zeitgeber laufen viermal so schnell, für Wege und Arbeiten der Figur und Meldungen, die sich anstellen. Klicks und CSS bleiben in echter Zeit
+  if (opt.raffer) await page.addInitScript((n) => {
+    const P = performance, jetzt = P.now.bind(P), w = window, raf = w.requestAnimationFrame.bind(w), to = w.setTimeout.bind(w), iv = w.setInterval.bind(w);
+    P.now = () => jetzt() * n; w.requestAnimationFrame = (f) => raf((t) => f(t * n)); w.setTimeout = (f, ms, ...a) => to(f, (ms || 0) / n, ...a); w.setInterval = (f, ms, ...a) => iv(f, (ms || 0) / n, ...a);
+  }, opt.raffer);
   if (opt.before) await opt.before(page);
   await page.goto(opt.path || 'index.html');
   await page.waitForFunction(() => window.__api && window.__st);
@@ -39,5 +46,30 @@ const naeher = (page) => page.evaluate(() => window.__api.tx((o) => { const F = 
 const amZiel = async (page, fn, arg, ms = 90000) => { const t0 = Date.now(); for (;;) { if (await page.evaluate(fn, arg)) return; if (Date.now() - t0 > ms) throw new Error('Figur kommt nicht an: ' + fn); await naeher(page); await page.waitForTimeout(100); } };
 // Tempo: die Knöpfe stehen im Bereich „Zeit“ des Blatts
 const tempo = async (page, sel, opt) => { await reiter(page, 'zeit'); await page.click('.tempo ' + sel, opt); };
+// Statt fester Wartezeit: bis das Spiel den letzten Befehl gezeigt hat. Mindestens vier Bilder, dann stehen Kamera, Blatt und Einblendungen still
+const ruhe = (page) => page.evaluate(() => new Promise((fertig) => {
+  const t0 = Date.now(); let alt = '', still = 0;
+  const bild = () => {
+    const s = window.__st || {}, lage = [s.az, s.el, s.ppm, s.tx, s.ty, s.tz].join(), faehrt = document.getAnimations().some((a) => a.playState === 'running' && isFinite(a.effect.getComputedTiming().endTime));
+    still = lage === alt && !faehrt ? still + 1 : 0; alt = lage; if (still >= 4 || Date.now() - t0 > 1500) fertig(); else requestAnimationFrame(bild);
+  }; requestAnimationFrame(bild);
+}));
+// Neues Spiel wie ein Mensch: „Gärtnern“ und ein Garten ('fresh' selbst anlegen, 'take' übernehmen). Das Tutorial läuft
+const startCozy = async (page, how = 'take', opt = {}) => {
+  const errors = await open(page, Object.assign({ keepTour: true }, opt));
+  await page.waitForSelector('.tourPick [data-m=cozy]');
+  await page.click('.tourPick [data-m=cozy]');
+  await page.click('.tourPick [data-g=' + how + ']');
+  await ruhe(page); return errors;
+};
+// dasselbe ohne Tutorial, ohne Gießfrage, die Figur arbeitet nicht von selbst
+const startTake = async (page, opt) => {
+  const errors = await startCozy(page, 'take', opt);
+  await page.evaluate(() => { window.__st.wAsk = 1; window.__st.chrAuto = false; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
+  return errors;
+};
+// Region wählen, bevor die Seite lädt
+const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); localStorage.setItem('wachstum-intro-' + r, '1'); }, k);
+const tapAt = async (page, x, z, y) => { const xy = await page.evaluate(([x, z, y]) => window.__api.xyOf(x, z, y), [x, z, y]); await page.mouse.click(xy.x, xy.y); };
 const panelText = (page) => page.evaluate(() => document.querySelector('#secPlant').innerText);
-module.exports = { open, panelText, reiter, menue, bauen, ansicht, stufe, tempo, rueckgaengig, amZiel };
+module.exports = { open, panelText, reiter, menue, bauen, ansicht, stufe, tempo, rueckgaengig, amZiel, ruhe, startCozy, startTake, inRegion, tapAt };

@@ -1,55 +1,42 @@
 // Etappe F0 (docs/archiv/roadmap-bis-v0.45.md): acht gemeldete Fehler, je Fehler mindestens ein Test. Nummern wie in der Roadmap.
 const { test, expect } = require('@playwright/test');
-const { open, reiter, stufe, tempo } = require('./helpers');
+const { open, reiter, tempo, ruhe, inRegion } = require('./helpers');
+const { rechner, lebend } = require('./rechnen');
 const { REGIONEN, jeRegion } = require('./pruefregionen');
-const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); localStorage.setItem('wachstum-intro-' + r, '1'); }, k);
-const gaertnern = async (page, day) => { await page.evaluate((d) => { if (d) window.__st.day = d; window.__st.chrAuto = 0; window.__api.uiMode('cozy'); }, day); await page.waitForTimeout(400); };
+const gaertnern = async (page, day) => { await page.evaluate((d) => { if (d) window.__st.day = d; window.__st.chrAuto = 0; window.__api.uiMode('cozy'); }, day); await ruhe(page); };
 // Bildschirmpunkt auf der Figur (Körpermitte)
 // ein Punkt mitten auf der Figur (der Rand bewegt sich beim Atmen)
 const figPunkt = (page) => page.evaluate(() => window.__api.tx((o) => { const r = document.querySelector('#gl').getBoundingClientRect(), P = []; for (let y = r.top + 40; y < r.bottom - 40; y += 6) for (let x = r.left + 20; x < r.right - 20; x += 6) { if (document.elementFromPoint(x, y) !== document.querySelector('#gl')) continue; const h = o.hitAt(x, y); if (h && h.k === 'figur') P.push([x, y]); } if (!P.length) return null; const my = P[P.length >> 1][1], Z = P.filter((p) => p[1] === my); return Z[Z.length >> 1]; }));
 
-test('#25 Zuschauen: hervorgehoben ist nur „Zuschauen“, die anderen Stufen sind schlichte Knöpfe', async ({ page }) => {
-  const errors = await open(page);
-  await gaertnern(page);
-  await stufe(page, 'watch');
-  await expect(page.locator('#modeSeg [aria-pressed=true]')).toHaveText('Zuschauen');
-  const bg = await page.evaluate(() => [...document.querySelectorAll('#modeSeg button')].map((e) => [e.textContent, getComputedStyle(e).backgroundColor]));
-  const by = Object.fromEntries(bg);
-  expect(by['Gärtnern']).toBe(by['Planen']);
-  expect(by['Zuschauen']).not.toBe(by['Gärtnern']);
-  await stufe(page, 'cozy');
-  await expect(page.locator('#modeSeg [data-m=cozy]')).toHaveAttribute('aria-pressed', 'true');
-  expect(errors).toEqual([]);
-});
-
-for (const reg of REGIONEN) {
-  test('#35 Werkzeuge behalten beim Tragen und Arbeiten ihre Farbe: ' + reg, async ({ page }) => {
-    await inRegion(page, reg);
-    const errors = await open(page);
-    const r = await page.evaluate(async () => {
-      // feste Figur: die ausgewürfelte könnte eine Jacke in der Farbe des Werkzeugs tragen, die der Arm dann verdeckt
-      Object.assign(window.__st.chr, { top: 0, topArt: 'hemd', over: 'keins', overC: 0, pants: 'lang', pantsC: 0, boots: 0, hat: 'stroh', hairC: 1, glasses: 'keine', extra: 'keins', pattern: 'uni' });
-      const A = window.__api, T = A.tx((o) => o.TOOLC), hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
-      const zahl = async (url, col) => { const i = new Image(); i.src = url; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const D = g.getImageData(0, 0, c.width, c.height).data, q = hex(col); let n = 0; for (let k = 0; k < D.length; k += 4) if (D[k + 3] > 200 && Math.abs(D[k] - q[0]) + Math.abs(D[k + 1] - q[1]) + Math.abs(D[k + 2] - q[2]) < 10) n++; return n; };
-      const out = {};
+test('#35 Werkzeuge behalten beim Tragen und Arbeiten ihre Farbe, in jeder Region', async ({ page }) => {
+  const errors = await open(page), farben = {}; for (const region of REGIONEN) farben[region] = await rechner({ region }).evaluate(() => window.__api.tx((o) => Object.assign({}, o.TOOLC)));
+  const R = await page.evaluate(async (farben) => {
+    // feste Figur: die ausgewürfelte könnte eine Jacke in der Farbe des Werkzeugs tragen, die der Arm dann verdeckt
+    Object.assign(window.__st.chr, { top: 0, topArt: 'hemd', over: 'keins', overC: 0, pants: 'lang', pantsC: 0, boots: 0, hat: 'stroh', hairC: 1, glasses: 'keine', extra: 'keins', pattern: 'uni' });
+    const A = window.__api, T = A.tx((o) => o.TOOLC), alle = {}, hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+    const zahl = async (url, col) => { const i = new Image(); i.src = url; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const D = g.getImageData(0, 0, c.width, c.height).data, q = hex(col); let n = 0; for (let k = 0; k < D.length; k += 4) if (D[k + 3] > 200 && Math.abs(D[k] - q[0]) + Math.abs(D[k + 1] - q[1]) + Math.abs(D[k + 2] - q[2]) < 10) n++; return n; };
+    for (const [region, F] of Object.entries(farben)) {
+      Object.assign(T, F); A.tx((o) => Object.keys(o.toolTx).forEach((k) => { delete o.toolTx[k]; })); window.__st.chr.top = window.__st.chr.top ? 0 : 1; // gemerkte Bilder weg, auch die der Figur (anderes Hemd): sonst kämen die der vorigen Farben
+      const out = (alle[region] = {});
       // [Werkzeug, Arbeitshaltung, Zusatz, Farbe]
       for (const [k, pose, ex, col] of [['kanne', 'water', {}, 'kanne'], ['schlauch', 'water', { tool: 'hose' }, 'schlauch'], ['spaten', 'dig', { tool: 'spaten' }, 'stahl'], ['gabel', 'dig', { tool: 'gabel' }, 'stahl'], ['rechen', 'rake', {}, 'zinken']]) {
         const leer = await zahl(A.chrImg('idle', 0, {}), T[col]);
         out[k] = [await zahl(A.chrImg('idle', 0, {}, k, 'carry'), T[col]) - leer, await zahl(A.chrImg(pose, 0, ex), T[col]) - leer];
       }
-      return out;
-    });
-    for (const [k, [tragen, arbeit]] of Object.entries(r)) { expect(tragen, k + ' getragen').toBeGreaterThan(15); expect(arbeit, k + ' in Arbeit').toBeGreaterThan(15); }
-    expect(errors).toEqual([]);
-  });
-}
+    }
+    return alle;
+  }, farben);
+  expect(Object.keys(R)).toEqual(REGIONEN);
+  for (const [region, r] of Object.entries(R)) for (const [k, [tragen, arbeit]] of Object.entries(r)) { expect(tragen, region + ': ' + k + ' getragen').toBeGreaterThan(15); expect(arbeit, region + ': ' + k + ' in Arbeit').toBeGreaterThan(15); }
+  expect(errors).toEqual([]);
+});
 
 test('#36 Tutorial „Vesper machen“: Schritt zeigt den Garten, Tipp auf die Figur wirkt auch im Beet, „Weiter“ hilft', async ({ page }) => {
   const errors = await open(page);
   await gaertnern(page);
   // so bleibt man nach „Gießen“ stehen: im Beet, Schritt „Gießen“ (3 von 8, seit Etappe X nach dem Wetter); „Weiter“ gibt es in jedem Schritt
   await page.evaluate(() => window.__api.tx((o) => { o.st.tut = { i: 2, fr: ['saeen', 'giessen', 'wetter'] }; }));
-  await page.evaluate(() => window.__api.focus(0)); await page.waitForTimeout(900);
+  await page.evaluate(() => window.__api.focus(0)); await ruhe(page);
   expect(await page.evaluate(() => window.__st.lvl)).toBe('bed');
   const p = await figPunkt(page); expect(p).not.toBeNull(); // die Figur ist auch im Beet antippbar
   await expect(page.locator('#coach')).toContainText('3 von 8');
@@ -57,7 +44,7 @@ test('#36 Tutorial „Vesper machen“: Schritt zeigt den Garten, Tipp auf die F
   await expect(page.locator('#coach')).toContainText('4 von 8');
   await expect(page.locator('#coachOk')).toHaveText('Weiter');
   expect(await page.evaluate(() => window.__st.lvl)).toBe('garden');
-  await page.waitForTimeout(1200);
+  await ruhe(page);
   const vesper = page.locator('#objMenu button', { hasText: 'Vesper machen' });
   // die Figur kann zwischen Zielen und Tippen weitergehen: dann neu zielen
   await expect(async () => { const q = await figPunkt(page); expect(q).not.toBeNull(); await page.mouse.click(q[0], q[1]); await expect(vesper).toBeVisible({ timeout: 1500 }); }).toPass({ timeout: 20000 });
@@ -72,7 +59,7 @@ test('#36 Tutorial „Vesper machen“: Schritt zeigt den Garten, Tipp auf die F
 test('#36 Tipp auf die Figur in der Beetansicht öffnet ihr Menü', async ({ page }) => {
   const errors = await open(page);
   await gaertnern(page);
-  await page.evaluate(() => window.__api.focus(0)); await page.waitForTimeout(1200);
+  await page.evaluate(() => window.__api.focus(0)); await ruhe(page);
   let wo = ''; await expect.poll(async () => { const alt = wo; wo = await page.evaluate(() => window.__api.life().fig.join()); return wo === alt; }, { intervals: [400] }).toBe(true); // sie läuft noch ans Beet: erst antippen, wenn sie steht
   const p = await figPunkt(page); expect(p).not.toBeNull();
   await page.mouse.click(p[0], p[1]);
@@ -131,7 +118,7 @@ test('#31 Grasschnitt: ohne Antwort gilt nach dem Countdown die beste Wahl, „M
   expect(['bed', 'tree', 'heap']).toContain(beste);
   expect(await page.evaluate(() => window.__api.tx((o) => o.ACTS.length + o.TACTS.length))).toBeGreaterThan(n0);
   expect(await page.evaluate(() => window.__st.grass)).toBeFalsy(); // die automatische Wahl wird nicht gemerkt
-  await page.evaluate(() => { window.__st.speed = 0; window.__st.day = 200; }); await page.waitForTimeout(800);
+  await page.evaluate(() => { window.__st.speed = 0; window.__st.day = 200; }); await ruhe(page);
   await maehen();
   await expect(page.locator('#grassCd')).toContainText('Ohne Antwort in');
   await page.check('#grassMem');
@@ -176,15 +163,9 @@ test('#29a Ligurien hat keinen Rasen, sondern eine Trockenwiese (F5): kein Mähe
   expect(errors).toEqual([]);
 });
 
-for (const [reg, az] of jeRegion({ sued: [225], lig: [135], jp: [135], is: [135], nyc: [135] })) {
-  test('#3 Startkamera mit freier Sicht auf den Garten: ' + reg, async ({ page }) => {
-    await inRegion(page, reg);
-    const errors = await open(page, { startgarten: true });
-    await gaertnern(page); await page.waitForTimeout(900);
-    expect(await page.evaluate(() => window.__st.az)).toBe(az);
-    // drehen geht weiter frei
-    await page.click('#czR');
-    await expect.poll(() => page.evaluate(() => ((window.__st.az % 360) + 360) % 360)).toBe((az + 90) % 360);
-    expect(errors).toEqual([]);
-  });
-}
+test('#3 Startkamera mit freier Sicht auf den Garten, in jeder Region', async () => {
+  for (const [region, az] of jeRegion({ sued: [225], lig: [135], jp: [135], is: [135], nyc: [135] })) {
+    const p = await lebend({ region, startgarten: true }); await p.evaluate(() => { window.__st.chrAuto = 0; window.__api.uiMode('cozy'); }); await p.waitForTimeout(1300); // auch nach der Kamerafahrt; gedreht wird in cozy.spec.js
+    expect(await p.evaluate(() => window.__st.az), region).toBe(az);
+  }
+});

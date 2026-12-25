@@ -1,33 +1,25 @@
 // Runde 9: Obst im Korb, Frost ehrlich, Reihensäen, Rundgang, Erntezeit, schöne Momente, Wünsche, Fruchtfolge
 const { test, expect } = require('@playwright/test');
-const { open, tempo } = require('./helpers');
+const { open, tempo, ruhe, startCozy } = require('./helpers');
 
 const cozy = async (page, pre) => {
   await page.evaluate((pre) => { if (pre) Object.assign(window.__st, pre); window.__api.uiMode('cozy'); }, pre || null);
-  await page.waitForTimeout(150);
+  await ruhe(page);
   if (await page.locator('#dlg[open]').count()) await page.click('#dlg [data-x=close]');
-};
-const startCozy = async (page, how) => {
-  const errors = await open(page, { keepTour: true });
-  await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=' + how + ']');
-  await page.waitForTimeout(300);
-  return errors;
 };
 const pickedOf = (page, k) => page.evaluate((k) => window.__st.pick.filter((p) => p.k === k).reduce((s, p) => s + p.kg, 0), k);
 
 test('Obst pflücken landet im Korb, die Figur holt die Leiter, die Rechnung bleibt gleich', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 262 });
-  await page.waitForTimeout(300);
+  await ruhe(page);
   // statt der Merkzettel-Aufgabe „pflücken“ gibt es eine Ernte-Karte für den Baum
   const keys = await page.evaluate(() => [...document.querySelectorAll('[data-act=czDo]')].map((b) => b.dataset.k));
   expect(keys.some((k) => k.startsWith('pickT|'))).toBe(true);
   expect(await page.locator('.czCard p', { hasText: 'pflücken' }).count()).toBe(0);
   const h0 = await page.evaluate(() => window.__api.simHash());
   await page.click('[data-act=czDo][data-k^="pickT|"]');
-  await page.waitForTimeout(400);
+  await ruhe(page);
   const fruit = await page.evaluate(() => window.__st.pick.filter((p) => /^O/.test(p.b)));
   expect(fruit.length).toBeGreaterThan(0);
   expect(fruit[0].kg).toBeGreaterThan(0.1);
@@ -45,7 +37,7 @@ test('Obst pflücken landet im Korb, die Figur holt die Leiter, die Rechnung ble
 test('Frost: robuste Saat friert nicht, die Tüte sagt es vorher', async ({ page }) => {
   const errors = await startCozy(page, 'fresh');
   const to = await page.evaluate(() => window.__api.bedXY(0)); await page.mouse.click(to.x, to.y);
-  await page.waitForTimeout(600);
+  await ruhe(page);
   await page.click('[data-act=czPick]');
   // am 21. März ist Frost angesagt: die Tüten sagen, was ihn verträgt
   await expect(page.locator('.pk .pkG', { hasText: 'verträgt Frost' }).first()).toBeVisible();
@@ -58,7 +50,7 @@ test('Frost: robuste Saat friert nicht, die Tüte sagt es vorher', async ({ page
 test('Zwei Schnitte am selben Baum stehen unterscheidbar in der Liste', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 322 });
-  await page.waitForTimeout(300);
+  await ruhe(page);
   const lines = await page.evaluate(() => [...document.querySelectorAll('.czCard p')].map((p) => p.firstChild.textContent).filter((t) => /baum:/.test(t)));
   expect(lines.length).toBeGreaterThan(0);
   expect(new Set(lines).size).toBe(lines.length);
@@ -69,14 +61,14 @@ test('Zwei Schnitte am selben Baum stehen unterscheidbar in der Liste', async ({
 test('Rundgang erledigt die kleinen Pflichten auf einmal, Entscheidungen bleiben', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 175, chrAuto: 0 });
-  await page.waitForTimeout(300);
+  await ruhe(page);
   await expect(page.locator('.czRund')).toBeVisible();
   const before = await page.evaluate(() => window.__api.rg().length);
   expect(before).toBeGreaterThan(1);
   const a0 = await page.evaluate(() => window.__api.tx((o) => o.TACTS.length));
   const k0 = await page.evaluate(() => window.__st.pick.length);
   await page.click('.czRund');
-  await page.waitForTimeout(300);
+  await ruhe(page);
   expect(await page.evaluate(() => window.__api.rg().length)).toBe(0);
   // seit Etappe X (E30) bleibt das Ernten in „Gärtnern“ beim Spieler: Der Korb ist wie vorher, die reifen Beete stehen weiter auf der Liste
   expect(await page.evaluate(() => window.__st.pick.length)).toBe(k0);
@@ -93,20 +85,20 @@ test('Rundgang erledigt die kleinen Pflichten auf einmal, Entscheidungen bleiben
 test('Erntezeit: dringend beim ersten Reifwerden, danach sammelt sich die Ernte', async ({ page }) => {
   const errors = await open(page);
   await cozy(page, { day: 156 });
-  await page.waitForTimeout(200);
+  await ruhe(page);
   // die ersten Erdbeeren: dringend, Vorspulen hielte an
   expect((await page.evaluate(() => window.__api.urgent())).some((t) => /Erdbeere/.test(t))).toBe(true);
   await page.click('[data-act=czDo][data-k^="pick|II|"]');
   // zwei Tage später sind wieder Erdbeeren reif, aber nicht mehr dringend
   await page.evaluate(() => { window.__st.day = 160; });
-  await page.waitForTimeout(200);
+  await ruhe(page);
   expect(await page.locator('[data-act=czDo][data-k^="pick|II|"]').count()).toBe(1);
   expect((await page.evaluate(() => window.__api.urgent())).some((t) => /Erdbeere/.test(t))).toBe(false);
   expect(errors).toEqual([]);
 });
 
 test('Schöne Momente: Aufgehen und Blühen kommen als gute Nachricht', async ({ page }) => {
-  const errors = await startCozy(page, 'fresh');
+  const errors = await startCozy(page, 'fresh', { raffer: 4 });
   await page.click('#coachX');
   await page.evaluate(() => { window.__st.chrAuto = 0; });
   await page.evaluate(() => window.__api.cmd('plant', window.__api.tx((o) => o.BEDS[2].cells[0].k), 'C', 'now'));
@@ -119,7 +111,7 @@ test('Schöne Momente: Aufgehen und Blühen kommen als gute Nachricht', async ({
   // beim Vorspulen werden sie gesammelt und danach erzählt (ohne die Halte zur Säzeit im ersten Jahr, Etappe X: sonst steht die Zeit schon vor dem Aufgehen)
   await page.evaluate(() => { window.__st.t0 = null; });
   await page.evaluate((d) => { window.__st.day = d + 3; }, d);
-  await page.waitForTimeout(200);
+  await ruhe(page);
   await tempo(page, '[data-skip="1"]', { modifiers: ['Shift'] });
   await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 60000 });
   await expect(page.locator('#toast')).toContainText('Inzwischen', { timeout: 15000 });
@@ -138,9 +130,9 @@ test('Wunschgemüse: wählen, erinnert werden, erste Ernte wird gefeiert', async
   await expect(page.locator('.czWishL')).toContainText('Tomate');
   // Tomaten ernten: Wunsch erfüllt
   await page.evaluate(() => { window.__st.day = 215; });
-  await page.waitForTimeout(300);
+  await ruhe(page);
   await page.click('[data-act=czDo][data-k^="pick|I|"]');
-  await page.waitForTimeout(1200);
+  await ruhe(page);
   expect(await page.evaluate(() => window.__st.wish.got)).toContain('T');
   expect(await page.evaluate(() => window.__st.goals.wunsch != null)).toBe(true);
   expect(errors).toEqual([]);
@@ -155,7 +147,7 @@ test('Fruchtfolge: die Tüte schlägt ein Beet vor, in dem die Familie zuletzt n
   const k = await page.evaluate(() => window.__api.tx((o) => o.cells.find((c) => window.__api.rot(c.k, 'T') && c.b.n === 0).k));
   await page.evaluate((k) => { window.__st.day = 135; window.__api.tx((o) => { o.cells[k].plan = []; }); window.__api.sim(); }, k);
   await page.evaluate((k) => window.__api.focus(0, k), k);
-  await page.waitForTimeout(500);
+  await ruhe(page);
   await page.click('[data-act=czPick]');
   await page.click('[data-act=czAll]').catch(() => {});
   const alt = page.locator('.czAlt');
@@ -164,7 +156,7 @@ test('Fruchtfolge: die Tüte schlägt ein Beet vor, in dem die Familie zuletzt n
   const b = await alt.getAttribute('data-b'), ak = await alt.getAttribute('data-k'), ch = await alt.getAttribute('data-ch');
   expect(await page.evaluate(([ak, ch]) => window.__api.rot(+ak, ch), [ak, ch])).toBe('');
   await alt.click();
-  await page.waitForTimeout(400);
+  await ruhe(page);
   expect(await page.evaluate(() => [window.__st.bed, window.__st.sel])).toEqual([+b, +ak]);
   // die gewünschte Tüte steht jetzt vorn
   expect(await page.locator('.pk').first().getAttribute('data-ch')).toBe(ch);
@@ -174,7 +166,7 @@ test('Fruchtfolge: die Tüte schlägt ein Beet vor, in dem die Familie zuletzt n
 test('Handy: die Anleitung liegt über den Beet-Schildern, die Figur schweigt währenddessen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const errors = await startCozy(page, 'take');
-  await page.waitForTimeout(600);
+  await ruhe(page);
   const z = await page.evaluate(() => getComputedStyle(document.querySelector('.top')).zIndex);
   expect(+z).toBeGreaterThan(0);
   expect(await page.evaluate(() => document.querySelector('#bubble').hidden)).toBe(true);

@@ -1,7 +1,7 @@
 // Etappe 4: D3 Weltkarte & Meine Gärten, R8 Freischaltung & Naturbuch, A3 Deko-Katalog
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
-const gaertnern = async (page) => { await open(page); await page.evaluate(() => window.__api.uiMode('cozy')); await page.waitForTimeout(300); };
+const { open, ruhe } = require('./helpers');
+const gaertnern = async (page) => { await open(page); await page.evaluate(() => window.__api.uiMode('cozy')); await ruhe(page); };
 
 test('D3 Weltkarte zeigt alle geplanten Regionen in Landessprache und markiert WIP', async ({ page }) => {
   await gaertnern(page);

@@ -1,10 +1,9 @@
 // Etappe F0b (docs/archiv/roadmap-bis-v0.45.md): Fehler aus Runde 2, je Punkt ein Test. Nummern wie in der Roadmap.
 const { test, expect } = require('@playwright/test');
-const { open, stufe, rueckgaengig } = require('./helpers');
+const { open, rueckgaengig, ruhe, inRegion } = require('./helpers');
 const { rechner } = require('./rechnen');
 const { EIGENE, jeRegion } = require('./pruefregionen');
-const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); localStorage.setItem('wachstum-intro-' + r, '1'); }, k);
-const gaertnern = async (page, day) => { await page.evaluate((d) => { if (d) window.__st.day = d; window.__st.chrAuto = 0; window.__api.uiMode('cozy'); }, day); await page.waitForTimeout(400); };
+const gaertnern = async (page, day) => { await page.evaluate((d) => { if (d) window.__st.day = d; window.__st.chrAuto = 0; window.__api.uiMode('cozy'); }, day); await ruhe(page); };
 
 test('R2-2.4 Hund steht erst auf, bevor er losläuft', async ({ page }) => {
   const errors = await open(page);
@@ -93,7 +92,7 @@ test('R2-4.3/4.4 Schuppen: Fenster schließt nach „Bauen“, Gerüst umfasst d
   await page.click('#kitPlan [data-b=go]');
   await expect(page.locator('#dlg')).toBeHidden();
   await expect(page.locator('#toast')).toContainText('Umbau am Schuppen');
-  await page.waitForTimeout(400);
+  await ruhe(page);
   const r = await page.evaluate(() => window.__api.tx((o) => {
     const Q = o.buildG.children.find((c) => c.userData.geruest), b = new THREE.Box3().setFromObject(Q), s = new THREE.Box3().setFromObject(o.shedG), P = o.SHEDSIZE[o.GARD.build.kit.size];
     const rel = () => [o.crate.position.x - o.SHED.x, o.crate.position.z - o.SHED.z], k0 = rel();
@@ -101,7 +100,7 @@ test('R2-4.3/4.4 Schuppen: Fenster schließt nach „Bauen“, Gerüst umfasst d
   }));
   expect(r.b[0]).toBeGreaterThan(r.P[0]); expect(r.b[1]).toBeGreaterThan(r.P[1]); expect(r.b[2]).toBeGreaterThan(r.s[1]);
   await page.evaluate(() => window.__api.tx((o) => { o.GARD.shed.x -= 1; o.placeProps(); }));
-  await page.waitForTimeout(400);
+  await ruhe(page);
   const k1 = await page.evaluate(() => window.__api.tx((o) => [o.crate.position.x - o.SHED.x, o.crate.position.z - o.SHED.z]));
   expect(k1[0]).toBeCloseTo(r.k0[0], 5); expect(k1[1]).toBeCloseTo(r.k0[1], 5);
   expect(errors).toEqual([]);

@@ -1,18 +1,11 @@
 // Etappe 2b, Interface-Review Teil 2, direkte Korrekturen A1 bis A5 (docs/stil/meldungen.md)
 const { test, expect } = require('@playwright/test');
-const { open, reiter, ansicht, stufe, bauen, rueckgaengig, tempo } = require('./helpers');
+const { open, reiter, ansicht, stufe, bauen, rueckgaengig, tempo, ruhe, startCozy } = require('./helpers');
 const { rechner } = require('./rechnen');
 
 const frisch = (page) => page.addInitScript(() => { if (sessionStorage.getItem('e2neu')) return; sessionStorage.setItem('e2neu', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } });
-const mitAnleitung = async (page) => {
-  const errors = await open(page, { keepTour: true, before: frisch });
-  await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=fresh]');
-  await page.waitForTimeout(800);
-  return errors;
-};
-const gaertnern = async (page) => { const e = await open(page); await page.evaluate(() => window.__api.uiMode('cozy')); await page.waitForTimeout(300); return e; };
+const mitAnleitung = (page) => startCozy(page, 'fresh', { before: frisch });
+const gaertnern = async (page) => { const e = await open(page); await page.evaluate(() => window.__api.uiMode('cozy')); await ruhe(page); return e; };
 const rect = (page, sel) => page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x, y: r.y, r: r.right, b: r.bottom, w: r.width, h: r.height }; }, sel);
 const schneidet = (a, b) => a.x < b.r && b.x < a.r && a.y < b.b && b.y < a.b;
 
@@ -20,7 +13,7 @@ test.describe('A2 gleiche Regel auf allen Wegen', () => {
   test('Planen: Gießen zeigt „Gegossen“ und meldet wie Gärtnern; Kompost geht bei leerem Haufen nicht', async ({ page }) => {
     await open(page);
     await page.evaluate(() => window.__api.focus(0));
-    await page.waitForTimeout(500);
+    await ruhe(page);
     await page.click('[data-act=plGeh][data-s="2"]'); await page.click('[data-act=plArt][data-w=mass]');
     const knopf = page.locator('#secPlant [data-act=water]');
     await expect(knopf).toHaveText('Gießen');
@@ -50,7 +43,7 @@ test.describe('A2 gleiche Regel auf allen Wegen', () => {
     await rueckgaengig(page);
     expect(await page.evaluate(() => window.__api.gard('pond'))).not.toBeNull();
     // Scheuche: über das Objektmenü abbauen
-    await page.waitForTimeout(500);
+    await ruhe(page);
     await page.evaluate(() => { window.__api.cmd('scare', 4.5, -3.5); });
     await page.evaluate(() => window.__api.objOpen('scare'));
     await page.locator('#objMenu [data-o=sdown]').click();
@@ -68,17 +61,17 @@ test('A3, B2, C1 Wörter: Nisthilfe, Versetzen, Vesper machen, Verben auf den Ka
   await reiter(page, 'garten');
   await page.locator('[data-act=tree]').first().click();
   await expect(page.locator('#secPlant')).toContainText('Nisthilfe für Mauerbienen aufhängen');
-  await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(400);
+  await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
   await reiter(page, 'buecher');
   await expect(page.locator('#secPlant [data-act=coll]')).toHaveText('Samensammlung und Ziele');
   await page.evaluate(() => window.__api.focus(0));
-  await page.waitForTimeout(400);
+  await ruhe(page);
   await expect(page.locator('#secPlant [data-act=close]')).toHaveText('Nahansicht');
   await expect(page.locator('#backG')).toHaveText('‹ Garten');
   // Gärtnern: Bücher, Nisthilfe
   await page.evaluate(() => window.__api.uiMode('cozy'));
   await page.evaluate(() => window.__api.focus(0)); await page.evaluate(() => document.querySelector('#backG').click());
-  await page.waitForTimeout(400);
+  await ruhe(page);
   await reiter(page, 'buecher'); await page.locator('#secPlant [data-act=collAll]').click();
   await expect(page.locator('#dlgT')).toHaveText('Samensammlung und Ziele');
   await page.locator('#dlg .dlgX').click();
@@ -87,7 +80,7 @@ test('A3, B2, C1 Wörter: Nisthilfe, Versetzen, Vesper machen, Verben auf den Ka
   await expect(page.locator('#secPlant')).toContainText('Nisthilfe für Mauerbienen aufhängen');
   await expect(page.locator('#secPlant')).not.toContainText('Bienenhotel');
   // Aufgabenkarten tragen das Verb statt „Machen“ oder „Gut“
-  await page.evaluate(() => { window.__st.day = 150; window.__api.goGarden(); }); await page.waitForTimeout(800);
+  await page.evaluate(() => { window.__st.day = 150; window.__api.goGarden(); }); await ruhe(page);
   await reiter(page, 'heute');
   const t = await page.locator('.czCard .czGo').evaluateAll((L) => L.map((b) => b.getAttribute('aria-label')));
   expect(t.length).toBeGreaterThan(0);
@@ -152,7 +145,7 @@ test.describe('A5 Tutorial', () => {
 });
 
 // ---------- Teil 3a: Bedienung vereinheitlichen (B1, B2, B5, B7, C3, C4, C7) ----------
-const wechsel = async (page, m) => { await page.evaluate((x) => document.querySelector('#modeSeg [data-m=' + x + ']').click(), m); await page.waitForTimeout(500); };
+const wechsel = async (page, m) => { await page.evaluate((x) => document.querySelector('#modeSeg [data-m=' + x + ']').click(), m); await ruhe(page); };
 
 test.describe('Teil 3a B1 Zeitbedienung', () => {
   test('in allen drei Stufen dieselben vier Knöpfe mit gleicher Wirkung, nur Planen hat das Jahresrad; Zuschauen blendet die Leiste aus', async ({ page }) => {
@@ -277,7 +270,7 @@ test.describe('Teil 3a C3, C4 am Rechner', () => {
   test('Beetpanel: Handgriffe in höchstens zwei Reihen, Würfel über den Beetbeschriftungen, Zellenraster erreichbar', async ({ page }) => {
     await gaertnern(page);
     await page.evaluate(() => window.__api.focus(0));
-    await page.waitForTimeout(700);
+    await ruhe(page);
     const tops = await page.evaluate(() => { document.querySelector('#secPlant').scrollTop = 0; return [...new Set([...document.querySelectorAll('.czAct')].map((e) => Math.round(e.getBoundingClientRect().top)))]; });
     expect(tops.length).toBeGreaterThan(1);
     expect(tops.length).toBeLessThanOrEqual(2);
@@ -312,11 +305,11 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
       expect((await rect(page, 'aside')).h).toBeGreaterThan(a.h + 30);
       await page.click('#sheetTog');
       await expect(page.locator('#sheetTog')).toHaveAttribute('data-sheet', 'half');
-      await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(600);
+      await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await ruhe(page);
       await expect(page.locator('#secPlant')).toBeHidden();
       // A4 Planen: Chipreihe scrollt, Kameraknöpfe liegen neben Titel und Chips
       await page.evaluate(() => window.__api.focus(0));
-      await page.waitForTimeout(600);
+      await ruhe(page);
       const ch = await page.evaluate(() => { const e = document.querySelector('.chips'); const a = e.scrollWidth > e.clientWidth; e.scrollLeft = 60; return [a, e.scrollLeft > 0]; });
       expect(ch).toEqual([true, true]);
       const cube = await rect(page, '#czNav');
@@ -352,26 +345,26 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
       for (const m of ['cozy', 'plan', 'watch']) {
         await wechsel(page, m);
         await page.evaluate(() => window.__api.goGarden());
-        await page.waitForTimeout(300);
+        await ruhe(page);
         await messen(m + ' Garten');
-        if (m !== 'watch') { for (const k of ['zeit', 'garten', 'buecher', 'heute']) { await reiter(page, k); await page.waitForTimeout(300); await messen(m + ' ' + k); } }
-        await ganz(); await page.waitForTimeout(300); await messen(m + ' Garten, Blatt ganz');
-        await page.evaluate(() => window.__api.focus(0)); await page.waitForTimeout(600); await messen(m + ' Beet');
-        await page.evaluate(() => document.querySelector('#infoBtn').click()); await page.waitForTimeout(300); await messen(m + ' Dialog'); await page.keyboard.press('Escape');
-        await page.evaluate(() => window.__api.objOpen('heap')); await page.waitForTimeout(300); await messen(m + ' Objektmenü'); await page.keyboard.press('Escape');
-        await page.evaluate(() => window.__api.tx((o) => { const t = o.GARD.trees[0]; if (t) o.selectTree(t.id); })); await page.waitForTimeout(500); await messen(m + ' Baum');
+        if (m !== 'watch') { for (const k of ['zeit', 'garten', 'buecher', 'heute']) { await reiter(page, k); await ruhe(page); await messen(m + ' ' + k); } }
+        await ganz(); await ruhe(page); await messen(m + ' Garten, Blatt ganz');
+        await page.evaluate(() => window.__api.focus(0)); await ruhe(page); await messen(m + ' Beet');
+        await page.evaluate(() => document.querySelector('#infoBtn').click()); await ruhe(page); await messen(m + ' Dialog'); await page.keyboard.press('Escape');
+        await page.evaluate(() => window.__api.objOpen('heap')); await ruhe(page); await messen(m + ' Objektmenü'); await page.keyboard.press('Escape');
+        await page.evaluate(() => window.__api.tx((o) => { const t = o.GARD.trees[0]; if (t) o.selectTree(t.id); })); await ruhe(page); await messen(m + ' Baum');
         await page.evaluate(() => window.__api.goGarden());
       }
       // Dialoge in Gärtnern und Planen
       const dl = { korb: () => document.querySelector('#czKorb').click(), ziele: () => window.__api.open('collAll'), tagebuch: () => window.__api.open('jour'), export: () => window.__api.open('export'), einkauf: () => window.__api.open('shop'), fensterbank: () => window.__api.open('sill'), fruchtfolge: () => window.__api.open('rot'), vogel: () => window.__api.open('vbook'), wuensche: () => window.__api.open('czWish'), teich: () => window.__api.open('pondNew'), figur: () => window.__api.open('chrEdit'), strom: () => window.__api.tx((o) => o.powerDialog()), schuppen: () => window.__api.tx((o) => o.shedKitDialog()), hecke: () => window.__api.tx((o) => o.hedgeDialog()), weg: () => { window.__st.day = 160; window.__st.seen = 100; document.querySelector('#doAway').click(); } };
       for (const m of ['cozy', 'plan']) {
         await wechsel(page, m);
-        for (const [k, f] of Object.entries(dl)) { await page.evaluate(f); await page.waitForTimeout(350); await messen(m + ' Dialog ' + k); await page.keyboard.press('Escape'); await page.waitForTimeout(150); }
+        for (const [k, f] of Object.entries(dl)) { await page.evaluate(f); await ruhe(page); await messen(m + ' Dialog ' + k); await page.keyboard.press('Escape'); await ruhe(page); }
       }
-      await page.evaluate(() => window.__api.goGarden()); await page.evaluate(() => window.__api.open('gedit')); await page.waitForTimeout(500);
-      await messen('Planen Garten bearbeiten'); await ganz(); await page.waitForTimeout(300); await messen('Planen Garten bearbeiten, Blatt ganz');
+      await page.evaluate(() => window.__api.goGarden()); await page.evaluate(() => window.__api.open('gedit')); await ruhe(page);
+      await messen('Planen Garten bearbeiten'); await ganz(); await ruhe(page); await messen('Planen Garten bearbeiten, Blatt ganz');
       await page.evaluate(() => window.__api.open('geditEnde'));
-      await page.evaluate(() => window.__api.focus(0)); await page.waitForTimeout(500); await ganz(); await page.waitForTimeout(300); await messen('Planen Beet, Blatt ganz');
+      await page.evaluate(() => window.__api.focus(0)); await ruhe(page); await ganz(); await ruhe(page); await messen('Planen Beet, Blatt ganz');
       await page.evaluate(() => { document.querySelector('#secPlant').scrollTop = 99999; }); await messen('Planen Beet, Blatt ganz, unten');
       await page.click('[data-act=plGeh][data-s="2"]'); await page.click('[data-act=plAlle]'); await messen('Planen Was');
       await page.click('.plK button[data-act=plX] >> nth=0'); await page.click('.plF .btn'); await messen('Planen Wann');
@@ -388,17 +381,17 @@ test.describe('Teil 3b', () => {
   test('B3 Planen: Rasen mähen gibt dasselbe wie Gärtnern, dazu Wünsche und Rundgang', async ({ page }) => {
     const errors = await open(page);
     await page.evaluate(() => { window.__st.day = 200; });
-    await wechsel(page, 'plan'); await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(500);
+    await wechsel(page, 'plan'); await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
     await reiter(page, 'heute');
     for (const a of ['czMow', 'czWish', 'czRund']) await expect(page.locator('[data-act=' + a + ']'), a).toBeVisible();
     await page.evaluate(() => document.querySelector('[data-act=czMow]').click());
     await expect(page.locator('#dlg h2')).toContainText('Grasschnitt: wohin damit?');
     const p = await page.locator('#dlg h2').innerText();
     await page.keyboard.press('Escape');
-    await page.evaluate(() => window.__api.uiMode('cozy')); await page.waitForTimeout(500);
+    await page.evaluate(() => window.__api.uiMode('cozy')); await ruhe(page);
     await page.evaluate(() => { window.__st.day = 200; window.__st.speed = 1; });
     await page.evaluate(() => document.querySelector('[data-act=czMow]') ? document.querySelector('[data-act=czMow]').click() : window.__api.open('czMow'));
-    await page.waitForTimeout(300);
+    await ruhe(page);
     // nach dem Mähen ist die Wiese kurz: gleiche Frage nur, wenn sie wieder hoch ist; hier genügt, dass beide Wege ohne Fehler laufen
     expect(p).toMatch(/l Grasschnitt: wohin damit\?/);
     await wechsel(page, 'plan');
@@ -410,11 +403,11 @@ test.describe('Teil 3b', () => {
 
   test('B3 Gärtnern: Tagebuch, Fruchtfolge, Einkaufsliste und Garten bearbeiten über Reiter und Bauen-Menü', async ({ page }) => {
     const errors = await gaertnern(page);
-    await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(400);
+    await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
     await reiter(page, 'buecher');
     for (const a of ['nbuch', 'jour', 'rot', 'shop']) { await page.click('#secPlant [data-act=' + a + ']'); expect(await dlgOpen(page), a).toBe(true); await page.keyboard.press('Escape'); }
     await bauen(page, 'Beete & Gartengröße bearbeiten');
-    await page.waitForTimeout(300);
+    await ruhe(page);
     expect(await page.evaluate(() => window.__st.gedit)).toBe(true);
     await expect(page.locator('#secPlant')).toContainText('Beete');
     // keine Regionswahl in Gärtnern
@@ -451,12 +444,12 @@ test.describe('Teil 3b', () => {
   test('C6 die Baumwahl ist auf allen Wegen derselbe Dialog, nur Planen hat die Unterlage', async ({ page }) => {
     const errors = await open(page);
     const feld = async () => { await expect(page.locator('#dlg #tcArt')).toBeVisible(); const r = await page.evaluate(() => ({ h: document.querySelector('#dlg h2').textContent, art: document.querySelectorAll('#tcArt [data-art]').length, v: !!document.querySelector('#tcV'), ul: !!document.querySelector('#tcUl') })); await page.keyboard.press('Escape'); return r; };
-    await wechsel(page, 'plan'); await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(400);
+    await wechsel(page, 'plan'); await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
     await reiter(page, 'garten'); await page.click('#secPlant [data-act=addTree]'); const a = await feld();
     // aus Planen führt der Dialog zur Platzwahl, Esc bricht sie ab
     await page.click('#secPlant [data-act=addTree]'); await page.click('#treeGo'); await expect(page.locator('#placeBar')).toBeVisible();
     await page.keyboard.press('Escape'); await expect(page.locator('#placeBar')).toBeHidden();
-    await wechsel(page, 'cozy'); await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(400);
+    await wechsel(page, 'cozy'); await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
     await page.evaluate(() => window.__api.open('czTreeShop')); const b = await feld();
     await page.evaluate(() => window.__api.objOpen('tree')).catch(() => {});
     expect(a.h).toBe(b.h); expect(a.art).toBe(b.art); expect(a.v && b.v).toBe(true);

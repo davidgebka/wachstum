@@ -51,7 +51,9 @@ const hKlima = (b) => {
   let af = 367; for (let d = autumnFrom(); d <= 366; d++) if (WX.tmin[d] + (d >= von ? H.nacht : 0) <= -1) { af = d; break; }
   b._hkey = key; b._hwx = WX; return (b._hk = { k: h.k, von, s, tx, tn, gm, frost: af, sig: h.k + von });
 };
-const hAn = (b, d) => { const K = b.huelle ? hKlima(b) : null; return K && d >= K.von ? K : null; };
+let hMerk = null; // während einer Rechnung (runSim) steht das Klima je Beet fest: nicht für jedes Feld und jeden Tag neu prüfen, ob es noch gilt
+const hKlimaFest = (b) => { if (!hMerk) return hKlima(b); if (!hMerk.has(b)) hMerk.set(b, hKlima(b)); return hMerk.get(b); };
+const hAn = (b, d) => { const K = b.huelle ? hKlimaFest(b) : null; return K && d >= K.von ? K : null; };
 // Dach und Wände da? Dann bleiben Regen, Sturm, Katze, Vögel, Hühner und wilde Gäste draußen
 const hDicht = (b, d) => { const K = hAn(b, Math.floor(d)); return !!K && K.s[dI(d)] < 2; };
 const hNacht = (b, d) => { const K = hAn(b, Math.floor(d)); return K ? K.tn[dI(d)] - WX.tmin[dI(d)] : 0; };

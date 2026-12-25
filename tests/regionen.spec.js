@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
-const { open, menue } = require('./helpers');
+const { open, menue, ruhe } = require('./helpers');
 const { rechner } = require('./rechnen');
 const { REGIONEN } = require('./pruefregionen');
 
@@ -228,7 +228,7 @@ test('Haustiere: die eigene Katze senkt die Besuche der Nachbarskatzen, ohne Kat
 test('Haustiere: der Hund verjagt die Nachbarskatze, nicht die eigene', async ({ page }) => {
   const errors = await open(page, { keepTour: true });
   await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]'); await page.waitForTimeout(300);
+  await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]'); await ruhe(page);
   await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
   const tag = await page.evaluate(() => {
     const A = window.__api; A.cmd('pets', [{ sp: 'hund', n: 'Fiete' }, { sp: 'katze', n: 'Minka' }]);
@@ -245,7 +245,7 @@ test('Haustiere: der Hund verjagt die Nachbarskatze, nicht die eigene', async ({
 test('Haustiere: Das Fenster „Tiere und Roboter“ fügt eine Katze hinzu, das bleibt nach dem Neuladen; der erste Hund behält seine Bedienelemente', async ({ page }) => {
   const errors = await open(page, { keepTour: true });
   await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]'); await page.waitForTimeout(300);
+  await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]'); await ruhe(page);
   await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
   await menue(page, 'tiere');
   await expect(page.locator('#dogName')).toHaveValue('Wolle');
@@ -293,7 +293,7 @@ test('R7: in Ligurien steht eine Trockenmauer, der Baukasten zeigt nur erlaubte 
   expect(p.k).toBe('lig'); expect(p.wip).toBe(false); // seit Etappe 5 spielbar
   expect(p.kit).toMatchObject({ wall: 'stein', cover: 'ziegel', win: 'gross' });
   expect(p.sum).toBe('#dba074'); expect(p.path).toBe('9a9690');
-  await page.waitForTimeout(600);
+  await ruhe(page);
   const e = await page.evaluate(() => window.__api.edge());
   expect(e.sides.length).toBe(0);
   const hasTerrace = await page.evaluate(() => window.__api.tx((o) => !!o.GEL.terrasse && o.gelG.children.length > 0 && o.gelG.visible));
@@ -308,7 +308,7 @@ test('R7: in Ligurien steht eine Trockenmauer, der Baukasten zeigt nur erlaubte 
   expect(k.col.wall).toBeNull(); // Farbe nicht erlaubt: Standardfarbe des Teils
   expect(k.col.door).toBe('#8c5432');
   // einige Jahre laufen ohne Fehler
-  for (let y = 0; y < 3; y++) { await page.evaluate(() => window.__api.newYear()); await page.waitForTimeout(200); }
+  for (let y = 0; y < 3; y++) { await page.evaluate(() => window.__api.newYear()); await ruhe(page); }
   expect(errors).toEqual([]);
 });
 
@@ -316,12 +316,12 @@ test('R7: in Japan öffnet sich der Garten ohne Bambuszaun zu Hügeln, im Norden
   await inRegion(page, 'jp');
   const errors = await open(page);
   expect((await page.evaluate(() => window.__api.pkg())).kit).toMatchObject({ wall: 'holz', cover: 'kawara' });
-  await page.waitForTimeout(600);
+  await ruhe(page);
   const e = await page.evaluate(() => window.__api.edge());
   expect(e.sides.length).toBe(0);
   const hasHouse = await page.evaluate(() => window.__api.tx((o) => !!o.REG.house && o.houseG.children.length > 0 && o.houseG.visible));
   expect(hasHouse).toBe(true);
-  for (let y = 0; y < 3; y++) { await page.evaluate(() => window.__api.newYear()); await page.waitForTimeout(200); }
+  for (let y = 0; y < 3; y++) { await page.evaluate(() => window.__api.newYear()); await ruhe(page); }
   expect(errors).toEqual([]);
 });
 

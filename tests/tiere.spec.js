@@ -1,6 +1,6 @@
 // Tiere im Garten: Katze, Meisen und Bestäubung wirken im Modell; Streicheln und Antippen laufen über dieselben Befehle
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, ruhe } = require('./helpers');
 const { rechner } = require('./rechnen');
 // Tipp direkt auf die Zeichenfläche: Sprechblase oder Beetschilder darüber fangen ihn so nicht ab
 const tapAt = (page, at) => page.evaluate(({ x, y }) => { const c = document.querySelector('#gl'), r = c.getBoundingClientRect(), o = { clientX: r.left + x, clientY: r.top + y, pointerId: 7, button: 0, bubbles: true, isPrimary: true }; c.dispatchEvent(new PointerEvent('pointerdown', o)); c.dispatchEvent(new PointerEvent('pointerup', o)); }, at);
@@ -59,7 +59,7 @@ test('Meisen im Nistkasten fressen Läuse, Bestäubung zählt beim Kürbis', asy
 });
 
 test('Tiere sind gezeichnet und zu sehen, die Katze lässt sich über ihr Menü streicheln', async ({ page }) => {
-  const errors = await open(page);
+  const errors = await open(page, { raffer: 4 });
   // jedes Bild enthält etwas
   const empty = await page.evaluate(() => window.__api.faunaTex().filter(([, c]) => { const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < a.length; i += 4) if (a[i] > 40) return false; return true; }).map(([k]) => k));
   expect(empty).toEqual([]);
@@ -95,7 +95,7 @@ test('Schnecke antippen sammelt die Schnecken im Beet ab', async ({ page }) => {
   expect(day).toBeTruthy();
   await page.evaluate((d) => { window.__st.day = d; window.__api.focusBed(0); }, day);
   await page.waitForFunction(() => window.__api.fauna().slugs > 0, null, { timeout: 5000 }).catch(() => {});
-  await page.waitForTimeout(1000); // Kamerafahrt zum Beet abwarten
+  await ruhe(page); // Kamerafahrt zum Beet abwarten
   const n = await page.evaluate(() => window.__api.fauna().slugs);
   test.skip(!n, 'an diesem Tag keine Schnecken an Beet I');
   await tapAt(page, await page.evaluate(() => window.__api.faunaAt('slug', 0)));

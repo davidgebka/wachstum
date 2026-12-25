@@ -1,7 +1,7 @@
 // Etappe F3 (docs/archiv/roadmap-bis-v0.45.md): Regionspalette aus dem Farbtopf, Überdruck, abstrakter Modus, Kleidung, Halsbänder, Farben der Oberfläche
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
-const { open } = require('./helpers');
+const { open, ruhe } = require('./helpers');
 const { REGIONEN } = require('./pruefregionen');
 
 const LAGE = () => window.__api.tx((o) => {
@@ -75,7 +75,7 @@ test('Halsband trägt die Farbe des Oberteils; früher selbst geänderte Farben 
 });
 
 test('Menü „Darstellung“ schaltet den abstrakten Modus und zurück; die Seite trägt die Regionsfarben', async ({ page }) => {
-  const errors = await open(page), neu = async () => { await page.waitForLoadState('load'); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(400); };
+  const errors = await open(page), neu = async () => { await page.waitForLoadState('load'); await page.waitForFunction(() => window.__api && window.__st); await ruhe(page); };
   const bild = async (v) => { await page.evaluate(() => { window.__api.uiMode('cozy'); window.__api.open('darst'); }); await Promise.all([page.waitForNavigation(), page.click('#dsBild [data-v="' + v + '"]')]); await neu(); };
   const lage = () => page.evaluate(() => window.__api.tx((o) => ({ abs: o.STYLE.abstrakt, n: o.STYLE.paletteActiveColors.length, ok: getComputedStyle(document.documentElement).getPropertyValue('--ok').includes(o.UIVARS.hell.ok) })));
   expect(await lage()).toMatchObject({ abs: false, ok: true });

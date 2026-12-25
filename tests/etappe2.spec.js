@@ -1,20 +1,12 @@
 // Etappe 2: drei Stufen (Zuschauen, Gärtnern, Planen) und Tutorial mit Freischalten über Kennungen
 const { test, expect } = require('@playwright/test');
-const { open, stufe, reiter } = require('./helpers');
+const { open, stufe, reiter, ruhe, startCozy } = require('./helpers');
 const { rechner } = require('./rechnen');
 
 const ALLE = ['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost', 'wuenschen', 'planen', 'baeume', 'zuschauen', 'nisthilfe', 'rundgang', 'jahr', 'pflege', 'wasser'];
 const frisch = (page) => page.addInitScript(() => { if (sessionStorage.getItem('e2neu')) return; sessionStorage.setItem('e2neu', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } });
 // neues Spiel: Frage 1 „Gärtnern“, Frage 2 „Mit Anleitung“
-const mitAnleitung = async (page) => {
-  const errors = await open(page, { keepTour: true, before: frisch });
-  await page.waitForSelector('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=fresh]');
-  await page.waitForTimeout(300);
-  await page.evaluate(() => { window.__st.wAsk = 1; });
-  return errors;
-};
+const mitAnleitung = async (page, opt) => { const e = await startCozy(page, 'fresh', Object.assign({ before: frisch }, opt)); await page.evaluate(() => { window.__st.wAsk = 1; }); return e; };
 const tut = (page) => page.evaluate(() => window.__api.tut());
 
 test('Drei Stufen: Umschalter, Abbildung auf Modus und Zuschauen, Modelldaten bleiben gleich', async ({ page }) => {
@@ -54,7 +46,7 @@ test('Drei Stufen: die Stufe gilt im Profil, also auch in einer zweiten Region',
   expect(await page.evaluate(() => window.__api.stufe())).toBe('watch');
   await page.evaluate(() => { window.__api.save(); window.__api.switchRegion('lig'); });
   await page.waitForFunction(() => window.__api && window.__st && window.__api.profilReg() === 'lig');
-  await page.waitForTimeout(300);
+  await ruhe(page);
   expect(await page.evaluate(() => window.__api.pkg().k)).toBe('lig');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('watch');
   await expect(page.locator('#modeSeg [data-m=watch]')).toHaveAttribute('aria-pressed', 'true');
@@ -63,7 +55,7 @@ test('Drei Stufen: die Stufe gilt im Profil, also auch in einer zweiten Region',
   await stufe(page, 'plan');
   await page.evaluate(() => { window.__api.save(); window.__api.switchRegion('sued'); });
   await page.waitForFunction(() => window.__api && window.__st && window.__api.profilReg() === 'sued');
-  await page.waitForTimeout(300);
+  await ruhe(page);
   expect(await page.evaluate(() => [window.__api.pkg().k, window.__api.stufe()])).toEqual(['sued', 'plan']);
   expect(errors).toEqual([]);
 });
@@ -80,7 +72,7 @@ test('Startfragen: Gärtnern oder Zuschauen, alles andere kommt später; Zuschau
 
 test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kennung mehr frei, am Ende ist alles frei', async ({ page }) => {
   test.setTimeout(120000);
-  const errors = await mitAnleitung(page);
+  const errors = await mitAnleitung(page, { raffer: 4 });
   let s = await tut(page);
   expect(s.tut).toEqual({ i: 0, fr: ['saeen'], v: 'fresh' }); expect(s.frei).toEqual(['saeen']);
   await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 8');
@@ -133,7 +125,7 @@ test('Tutorial: der Stand steht im Profil und bleibt nach dem Neuladen; Überspr
   const errors = await mitAnleitung(page);
   await page.evaluate(() => { window.__st.tut = { i: 1, fr: ['saeen', 'wetter'] }; window.__api.save(); });
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-profil')).st.tut)).toEqual({ i: 1, fr: ['saeen', 'wetter'] });
-  await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(500);
+  await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await ruhe(page);
   expect((await tut(page)).tut).toEqual({ i: 1, fr: ['saeen', 'wetter'] });
   await expect(page.locator('#coach')).toContainText('Wetter lesen');
   await page.click('#coachX');

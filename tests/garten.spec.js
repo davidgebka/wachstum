@@ -1,6 +1,6 @@
 // Bedienung im Browser: Garten, Beet, Pflanzplan, Aufgaben, Dialoge, Speichern
 const { test, expect } = require('@playwright/test');
-const { open, panelText, menue } = require('./helpers');
+const { open, menue, ruhe } = require('./helpers');
 
 test('Feld neu belegen und rückgängig machen', async ({ page }) => {
   const errors = await open(page);
@@ -122,7 +122,7 @@ test('Planung: Ziehen nach rechts dreht den Garten mit', async ({ page }) => {
   const errors = await open(page);
   // die Kamera lässt unten Platz für die Jahresleiste, auch wenn deren Vorschaubilder erst später kommen
   await expect.poll(() => page.evaluate(() => window.__api.tx((o) => o.vp.b >= document.querySelector('#strip').offsetHeight))).toBe(true);
-  await page.evaluate(() => window.__api.goGarden()); await page.waitForTimeout(500);
+  await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
   const az0 = await page.evaluate(() => window.__st.az);
   const box = await page.locator('#gl').boundingBox();
   await page.mouse.move(box.x + 300, box.y + 400); await page.mouse.down(); await page.mouse.move(box.x + 400, box.y + 400, { steps: 5 }); await page.mouse.up();
@@ -165,7 +165,7 @@ test.describe('offline', () => {
   test('nach dem ersten Besuch auch ohne Netz', async ({ page, context }) => {
     await open(page);
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
-    await page.waitForTimeout(500);
+    await ruhe(page);
     await context.setOffline(true);
     await page.reload();
     await page.waitForFunction(() => window.__api);

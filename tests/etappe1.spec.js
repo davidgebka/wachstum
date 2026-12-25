@@ -1,6 +1,6 @@
 // Etappe 1a: Lichterkette folgt dem Schuppen, Leiter am Stamm, Standardtiere Süddeutschland (Wolle, Willy/Bo/Nala/Luna)
 const { test, expect } = require('@playwright/test');
-const { open, amZiel } = require('./helpers');
+const { open, amZiel, ruhe } = require('./helpers');
 const { rechner } = require('./rechnen');
 const { EIGENE } = require('./pruefregionen');
 
@@ -137,16 +137,16 @@ test('Etappe 1b: ohne Hahn und Sprenkler bleibt die Rechnung genau wie vorher (V
 // Cozy-Modus mit ruhigem Tag: kein dringender Handgriff offen (sonst macht die Figur keine Pause)
 const cozyRuhig = async (page) => {
   await page.evaluate(() => { window.__api.uiMode('cozy'); });
-  await page.waitForTimeout(200);
+  await ruhe(page);
   if (await page.locator('#dlg[open]').count()) await page.click('#dlg [data-x=close]');
   const d = await page.evaluate(() => { const A = window.__api; for (let d = 15; d < 70; d++) { window.__st.day = d; if (!A.urgent().length && A.tx((o) => o.WX.rain[d] < 1 && o.WX.tmax[d] < 20 && o.WX.tmax[d] > 5)) return d; } return -1; });
-  await page.waitForTimeout(300);
+  await ruhe(page);
   return d;
 };
 
 test('Etappe 1b: Figur macht im Leerlauf Pause (Haltung sit), ein Befehl beendet sie, die Tasse liegt danach am Platz', async ({ page }) => {
   test.setTimeout(150000); // wartet auf den Leerlauf der Figur; unter Last mit mehreren Workern langsamer
-  const errors = await open(page);
+  const errors = await open(page, { raffer: 4 });
   const d = await cozyRuhig(page);
   expect(d).toBeGreaterThan(0);
   // Leerlauf: lange untätig, Zufall auf 1 gestellt; die Figur geht zum Pausenplatz und setzt sich
@@ -175,7 +175,7 @@ test('Etappe 1b: Figur macht im Leerlauf Pause (Haltung sit), ein Befehl beendet
 });
 
 test('Etappe 1b: Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraffer und Hitze, Regen, Wochenende, Werkbank', async ({ page }) => {
-  const errors = await open(page);
+  const errors = await open(page, { raffer: 4 });
   const d = await cozyRuhig(page);
   const r = await page.evaluate(() => {
     const A = window.__api, out = {};
@@ -214,7 +214,7 @@ test('Etappe 1b: Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraff
   expect(r.dauer.we[1]).toBeGreaterThan(r.dauer.wk[1] * 1.2);
   // Befehl „Vesper machen“ (wie im Menü): die Figur geht hin und setzt sich
   await page.evaluate((d) => { window.__st.day = d; window.__api.tx((o) => { o.FIG.carry = null; }); }, d);
-  await page.waitForTimeout(300);
+  await ruhe(page);
   expect(await page.evaluate(() => window.__api.cmd('rast'))).toBe(true);
   await amZiel(page, () => window.__api.tx((o) => o.RAST.phase === 'sit'));
   // Hund kommt und bettelt (Bild), Spatzen kommen zu den Krümeln
