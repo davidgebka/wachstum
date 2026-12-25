@@ -72,6 +72,7 @@ ACT.sysMenu = () => {
   const h = '<h2 id="dlgT">Menü & Einstellungen</h2>'
     + '<div class="mehrGrp">Figur & Aussehen</div><div class="tourPick">'
     + '<button data-sm="chrEdit"><b>Figur anpassen</b><span>Aussehen, Kleidung und Name von ' + esc(chrNow().name) + '</span></button>'
+    + (tierGibt() ? '<button data-sm="tiere"><b>' + tierTitel() + '</b><span>Aufnehmen, Namen geben, aussuchen, wie sie aussehen</span></button>' : '')
     + '<button data-sm="darst"><b>Darstellung</b><span>Farbpalette und Technik</span></button>'
     + '</div>'
     + '<div class="mehrGrp">Klang & Musik</div>'

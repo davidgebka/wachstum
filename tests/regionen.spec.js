@@ -242,14 +242,12 @@ test('Haustiere: der Hund verjagt die Nachbarskatze, nicht die eigene', async ({
   expect(errors).toEqual([]);
 });
 
-test('Haustiere: Reiter „Haustiere“ fügt eine Katze hinzu, das bleibt nach dem Neuladen; der erste Hund behält seine Bedienelemente', async ({ page }) => {
+test('Haustiere: Das Fenster „Tiere und Roboter“ fügt eine Katze hinzu, das bleibt nach dem Neuladen; der erste Hund behält seine Bedienelemente', async ({ page }) => {
   const errors = await open(page, { keepTour: true });
   await page.waitForSelector('.tourPick [data-m=cozy]');
   await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]'); await page.waitForTimeout(300);
   await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
-  await menue(page, 'chrEdit');
-  await expect(page.locator('#chrTabs [data-v=hund]')).toHaveText('Haustiere');
-  await page.click('#chrTabs [data-v=hund]');
+  await menue(page, 'tiere');
   await expect(page.locator('#dogName')).toHaveValue('Wolle');
   await expect(page.locator('#catName')).toHaveCount(0);
   await page.click('[data-ck=on][data-cv="1"]');

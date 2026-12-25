@@ -31,8 +31,10 @@ test('Helfer: steht unter Glas, gießt höchstens ein Beet am Tag, schläft bei 
     E("globalThis.rP = null; for (let x = -4; x < 4 && !rP; x += 0.5) for (let z = -4; z < 4 && !rP; z += 0.5) rP = roboSpotAt(x, z)"); o.innen = E('drinnen(rP.x, rP.z)'); o.draussen = E('roboSpotAt(0, hofZ() + 1.2)');
     E("CMD.roboBau('helfer', rP.x, rP.z); buildFinish(); GARD.robo.d = 1; resim()"); E('for (let d = 30; d < 330; d++) { st.day = d; roboTag(d); }');
     o.tage = E("ACTS.filter((e) => e.t === 'water' && e.arm).map((e) => e.d)"); const aus = E('[...thAusfaelle()].findIndex((v) => v)'); o.wach = E(`[roboWach(${aus}), roboWach(180)]`); const vor = o.tage.length; E(`roboTag(${aus})`); o.still = E("ACTS.filter((e) => e.t === 'water' && e.arm).length") - vor;
-    E("CMD.roboSet({ n: 'Bolti', art: 'ruhig' })"); o.neu = E('[GARD.robo.n, GARD.robo.art]'); return o; });
+    E("CMD.roboSet({ n: 'Bolti', art: 'ruhig' })"); o.neu = E('[GARD.robo.n, GARD.robo.art]');
+    o.formen = E("['drohne', 'hund', 'wagen', 'quatsch'].map((f) => { const vor = JSON.stringify([ACTS.length, roboBedarf(180)]); CMD.roboSet({ f }); const G = roboModell('helfer', 'ocker', GARD.robo.f), T = G.userData.T; return [GARD.robo.f, !!roboForm(GARD.robo).sitz, T.augen.length, T.korb.length, vor === JSON.stringify([ACTS.length, roboBedarf(180)])]; })"); return o; });
   expect(r.innen).toBe(true); expect(r.draussen).toBe(null);
   expect(r.tage.length).toBeGreaterThan(10); expect(new Set(r.tage).size).toBe(r.tage.length);
   expect(r.wach).toEqual([false, true]); expect(r.still).toBe(0); expect(r.neu).toEqual(['Bolti', 'ruhig']);
+  expect(r.formen).toEqual([['drohne', false, 2, 6, true], ['hund', true, 2, 6, true], ['wagen', true, 2, 6, true], ['rollen', true, 2, 6, true]]); // vier Formen, dieselbe Arbeit; auf der Drohne fährt keine Katze mit
 });

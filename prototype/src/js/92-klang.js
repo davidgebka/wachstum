@@ -227,10 +227,11 @@ const meow = () => { // Miau: Sägezahn durch zwei Formantfilter, die sich von �
   o.connect(a); o.connect(b); a.connect(mix); b.connect(mix); mix.connect(g); g.connect(AMB); o.start(t); o.stop(t + dur + 0.05);
 };
 // Dauergeräusche: das Schnurren des Spindelmähers. Hummeln summen nur kurz, wenn eine vorbeifliegt (leise, weich, mit Pausen).
-let BUZZ = null, MOW = null, buzzT = 0, BUZO = [];
+let BUZZ = null, MOW = null, FLUG = null, buzzT = 0, BUZO = [];
 const klLoops = () => {
   const mk = (type, f, mod, depth) => { const g = AC.createGain(); g.gain.value = 0; g.connect(AMB); const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = mod; lg.gain.value = depth; lfo.connect(lg); const v = AC.createGain(); v.gain.value = 1 - depth; lg.connect(v.gain); v.connect(g); lfo.start(); return { g, v }; };
   BUZZ = mk('tri', 0, 3.2, 0.35); BUZO = [148, 153].map((f) => { const o = AC.createOscillator(), lp = AC.createBiquadFilter(); o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 520; lp.Q.value = 0.5; o.connect(lp); lp.connect(BUZZ.v); o.start(); return o; });
+  FLUG = mk('tri', 0, 31, 0.3); [196, 203].forEach((f) => { const o = AC.createOscillator(), lp = AC.createBiquadFilter(); o.type = 'triangle'; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = 600; o.connect(lp); lp.connect(FLUG.v); o.start(); }); // Rotoren der Drohne
   MOW = mk('n', 0, 17, 0.6); const s = AC.createBufferSource(), bp = AC.createBiquadFilter(); s.buffer = NOISE; s.loop = true; bp.type = 'bandpass'; bp.frequency.value = 2300; bp.Q.value = 2; s.connect(bp); bp.connect(MOW.v); s.start();
 };
 // ---- Umgebungsgeräusche der Region (REG.amb, R7): ab und zu ein Klang aus der Umgebung, alles aus Schwingung und Rauschen ----
@@ -282,5 +283,6 @@ const klangTick = (t) => {
     BUZO.forEach((o, i) => { o.frequency.cancelScheduledValues(now); o.frequency.setValueAtTime(152 + i * 5, now); o.frequency.linearRampToValueAtTime(140 + i * 5, now + 3.2); });
   }
   ambTick(t, on);
+  FLUG.g.gain.setTargetAtTime(on && st.speed < 1 && RB.G && RB.G.visible && RB.hoch > 0.05 ? 0.006 * RB.hoch : 0, now, 0.4);
   MOW.g.gain.setTargetAtTime(on && FIG.carry === 'maeher' && FIG.mow && FIG.path.length && !kraut() ? 0.05 : 0, now, 0.15);
 };

@@ -369,9 +369,8 @@ test('Hund: gräbt im Beet, mit Buddelecke nicht mehr; nachgießen verhindert de
   expect(r.fresh).toBeTruthy();
   expect(r.fresh2).toBeFalsy();
   expect(r.spots2).toBe(r.spots - 1);
-  // Charaktermenü: Reiter „Hund“, „Kein Hund“ schaltet ihn ab
-  await menue(page, 'chrEdit');
-  await page.click('#chrTabs [data-v=hund]');
+  // Fenster „Tiere und Roboter“: „Hund abgeben“ schaltet ihn ab
+  await menue(page, 'tiere');
   await expect(page.locator('#dogName')).toHaveValue('Bello');
   await page.click('[data-dk=on][data-dv="0"]');
   expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.dog))).toBe(false);

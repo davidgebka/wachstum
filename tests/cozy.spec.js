@@ -148,7 +148,7 @@ test('Editor: Reiter, gesperrte Hüte nur anprobieren, alter Spielstand bleibt g
   await page.click('#chrTabs [data-v=kleid]');
   await page.click('.chrOpts [data-k=pattern][data-v=karo]');
   await page.click('.chrOpts [data-k=extra][data-v=halstuch]');
-  await page.click('#chrView [data-v=walk]');
+  for (let n = 0; n < 3; n++) await page.click('#chrView'); await expect(page.locator('#chrView')).toHaveAttribute('data-v', 'walk'); // ein Knopf, reihum (Spieletest 3, Punkt 54)
   await page.click('#chrUndo');
   await page.click('#dlg [data-x=close]');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).st.chr);

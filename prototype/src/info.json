@@ -1,14 +1,24 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.79",
+  "version": "0.80",
   "datum": "2026-12-25",
   "neu": [
-    "Jeder Garten hat jetzt sein eigenes Startjahr: Süddeutschland 2020, Ligurien 1990, Tōhoku 1980, New York 1970, Südisland 2030. Dein Garten behält alles, nur die Jahreszahl ist neu.",
-    "Die Weltkarte passt am Handy auf einen Bildschirm und lässt sich ohne Ende rundherum schieben.",
-    "Auf der Karte und in „Meine Gärten“ steht, welches Jahr dort gerade ist. In „Meine Gärten“ bewegt sich nur noch die Liste.",
-    "Mehr Auswahl in den älteren Gärten: Was damals technisch möglich war, gibt es jetzt auch dort."
+    "Der Helfer im Garten hat vier Formen: auf Rollen, Roboterhund, Geländewagen mit Greifarmen oder Drohne. Du kannst jederzeit wechseln, er arbeitet immer gleich.",
+    "Tiere und Roboter haben ein eigenes Fenster im Menü. Du kommst auch hin, wenn du ein Tier oder den Roboter im Garten antippst.",
+    "Figur anpassen ist aufgeräumt: Ansicht, Wetter, Würfeln und Rückgängig sind vier Zeichen unter dem Bild.",
+    "New York: Der Schutt fährt jetzt sichtbar mit der Schubkarre auf den Bürgersteig."
   ],
   "frueher": [
+    {
+      "version": "0.79",
+      "datum": "2026-12-25",
+      "neu": [
+        "Jeder Garten hat jetzt sein eigenes Startjahr: Süddeutschland 2020, Ligurien 1990, Tōhoku 1980, New York 1970, Südisland 2030. Dein Garten behält alles, nur die Jahreszahl ist neu.",
+        "Die Weltkarte passt am Handy auf einen Bildschirm und lässt sich ohne Ende rundherum schieben.",
+        "Auf der Karte und in „Meine Gärten“ steht, welches Jahr dort gerade ist. In „Meine Gärten“ bewegt sich nur noch die Liste.",
+        "Mehr Auswahl in den älteren Gärten: Was damals technisch möglich war, gibt es jetzt auch dort."
+      ]
+    },
     {
       "version": "0.78",
       "datum": "2026-12-25",
@@ -837,6 +847,6 @@
     }
   ],
   "geplant": [
-    "Neue Regionen, eine nach der anderen: Xochimilco, Levante, Kenia im Jahr 2075, Kerala, die Anden und Aotearoa."
+    "Neue Regionen, eine nach der anderen: Xochimilco, Levante, Kenia im Jahr 2070, Kerala, die Anden und Aotearoa."
   ]
 }

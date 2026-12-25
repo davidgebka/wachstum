@@ -9,12 +9,15 @@ const ROBO = kat('ROBO', {
     strom: 'Fährt nur mit Strom. Eine Fahrt braucht etwa 0,15 kWh, die Station dazu ein paar Wattstunden am Tag.'
   },
   helfer: {
-    n: 'Helfer auf Rollen', kurz: 'Trägt den Korb, sagt Bescheid, gießt ein Beet am Tag', c: 'ocker',
-    text: 'Er rollt mit dir durch den Garten, trägt den Erntekorb und stellt sich an das Beet, das Durst hat oder reif ist. Einmal am Tag gießt er selbst ein Beet. Jäten und ernten kann er nicht.',
-    schritte: [['any', 1, 'Fahrgestell und Rollen'], ['any', 2, 'Akku, Motoren und Korb'], ['any', 1, 'Kopf aufsetzen und anlernen']],
+    n: 'Helfer', kurz: 'Trägt den Korb, sagt Bescheid, gießt ein Beet am Tag', c: 'ocker',
+    text: 'Er begleitet dich durch den Garten, trägt den Erntekorb und stellt sich an das Beet, das Durst hat oder reif ist. Einmal am Tag gießt er selbst ein Beet. Jäten und ernten kann er nicht.',
+    schritte: [['any', 1, 'Gestell und Antrieb'], ['any', 2, 'Akku, Motoren und Korb'], ['any', 1, 'Kopf aufsetzen und anlernen']],
     strom: 'Lädt jede Nacht an seiner Station, etwa 0,1 kWh am Tag. Ohne Strom schläft er.'
   }
 });
+// Der Helfer hat vier Formen (Spieletest 3, Punkt 73). Sie sehen nur anders aus; was er kann, bleibt gleich. sitz: Höhe, in der die Katze mitfährt; hoch: Flughöhe
+const ROBOFORM = kat('ROBOFORM', { rollen: { n: 'Helfer auf Rollen', l: 'Auf Rollen', sitz: 0.86 }, hund: { n: 'Roboterhund', l: 'Roboterhund', sitz: 0.6 }, wagen: { n: 'Geländewagen', l: 'Geländewagen', sitz: 0.47 }, drohne: { n: 'Drohne', l: 'Drohne', hoch: 0.75 } });
+const roboForm = (o) => (o && o.k === 'helfer' ? ROBOFORM[o.f] || ROBOFORM.rollen : {}), roboArtN = (o) => roboForm(o).n || ROBO[o.k].n;
 const ROBOFARBEN = ['waldgruen', 'ocker', 'terrakotta', 'schieferblau', 'schnee', 'altrosa'], ROBOFN = { waldgruen: 'Grün', ocker: 'Gelb', terrakotta: 'Ziegelrot', schieferblau: 'Blau', schnee: 'Weiß', altrosa: 'Rosa' };
 const ROBOART = { treu: 'Folgt dir', beete: 'Schaut nach den Beeten', ruhig: 'Bleibt an der Station' };
 const ROBOKWH = { maeher: 0.15, helfer: 0.1, station: 0.01 }; // kWh am Tag, Größenordnung aus Verbrauchstests (docs/modell.md)
@@ -24,7 +27,7 @@ const roboNamen = (k) => { const r = (REG.robo || {})[k]; return (r && r.names) 
 const sanRobo = (o) => {
   if (!o || typeof o !== 'object' || !ROBO[o.k] || !Number.isFinite(o.x) || !Number.isFinite(o.z)) return null;
   const r = { k: o.k, x: fin(o.x, -16, 16, 0), z: fin(o.z, -16, 16, 0), n: cleanTxt(o.n, 18) || roboNamen(o.k)[0], c: ROBOFARBEN.includes(o.c) ? o.c : ROBO[o.k].c, y: Math.round(fin(o.y, 2000, 2200, 2026)), d: Math.round(fin(o.d, 1, 366, 1)) };
-  if (o.k === 'maeher') { r.ecken = ROBOECKEN.includes(o.ecken) ? o.ecken : 2; r.takt = o.takt === 3 ? 3 : 2; } else r.art = ROBOART[o.art] ? o.art : 'treu';
+  if (o.k === 'maeher') { r.ecken = ROBOECKEN.includes(o.ecken) ? o.ecken : 2; r.takt = o.takt === 3 ? 3 : 2; } else { r.art = ROBOART[o.art] ? o.art : 'treu'; r.f = ROBOFORM[o.f] ? o.f : 'rollen'; }
   return r;
 };
 const roboVon = (k) => (GARD.robo && GARD.robo.k === k ? GARD.robo : null);

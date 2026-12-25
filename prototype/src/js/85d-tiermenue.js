@@ -32,10 +32,11 @@ OBJX.push({
   def: () => {
     const o = GARD.dog, d = today(), hole = SIM && SIM.dog ? SIM.dog.find((e) => e.d <= d && d - e.d < 10) : null, fresh = dogFresh(d), mk = SIM && SIM.mark ? SIM.mark.find((e) => d - e.d <= 1 && d >= e.d && !actsOf('water', e.b, st.year).some((w) => w.d >= e.d)) : null;
     return { t: o.n, i: (hole ? 'Hat in ' + beetQ(hole.b) + ' ein Loch gebuddelt. ' : '') + (fresh ? 'Im Rasen ist ein frischer Fleck: gleich nachgießen, dann wird er nicht gelb. ' : '') + (mk ? 'Hat in ' + beetQ(mk.b) + ' eine Pflanze markiert: abspülen, sonst werden die Spitzen braun. ' : '') + (GARD.dogCorner ? 'Gräbt in seiner Buddelecke.' : 'Ohne Buddelecke gräbt er ab und zu im Beet.'),
-      a: [['dpet', 'Streicheln', true], ['dcall', 'Rufen', true], fresh ? ['drinse', 'Fleck nachgießen', true] : null, mk ? ['dwash', 'Pflanze abspülen', true] : null, !GARD.dogCorner ? ['dcorner', 'Buddelecke anlegen', true] : null].filter(Boolean) };
+      a: [['dpet', 'Streicheln', true], ['dcall', 'Rufen', true], ['dset', 'Einstellen', true], fresh ? ['drinse', 'Fleck nachgießen', true] : null, mk ? ['dwash', 'Pflanze abspülen', true] : null, !GARD.dogCorner ? ['dcorner', 'Buddelecke anlegen', true] : null].filter(Boolean) };
   },
   run: (a) => {
     objClose();
+    if (a === 'dset') tierDialog('hund');
     if (a === 'dpet') petDog();
     if (a === 'dcall') callDog();
     if (a === 'drinse') { CMD.act('rinse', 'lawn'); MEAD.ovDirty = true; toast('Nachgegossen: Verdünnt verbrennt der Urin das Gras nicht.'); if (isCozy()) figDo(null, 'water', sayV('rinse'), drop, 'water'); }
@@ -48,15 +49,15 @@ const schauTier = (m) => { if (m === DOG.m) popAt(DOG.x, 0.4, DOG.z, '<b class="
 // Landschildkröte (67-schildkroete.js)
 OBJX.push({
   k: 'tort', mesh: () => TORT.m,
-  def: () => { const o = ownTort(); return o && { t: o.n + ' · Landschildkröte', i: o.n + ' lässt sich Zeit. Sie mag Sonne, Löwenzahn und Salatblätter; im Winter schläft sie eingegraben.', a: [['tsalat', 'Salatblatt geben', true], ['tpet', 'Panzer kraulen', true]] }; },
-  run: (a) => { objClose(); petTort(a === 'tsalat'); }
+  def: () => { const o = ownTort(); return o && { t: o.n + ' · Landschildkröte', i: o.n + ' lässt sich Zeit. Sie mag Sonne, Löwenzahn und Salatblätter; im Winter schläft sie eingegraben.', a: [['tsalat', 'Salatblatt geben', true], ['tpet', 'Panzer kraulen', true], ['tset', 'Einstellen', true]] }; },
+  run: (a) => { objClose(); if (a === 'tset') tierDialog(ownTort().sp); else petTort(a === 'tsalat'); }
 });
 // eigene Katzen (67-haustiere.js): je Katze ein Eintrag pcat0, pcat1
 [0, 1].forEach((i) => OBJX.push({
   k: 'pcat' + i, mesh: () => (PCAT[i] ? PCAT[i].m : null),
   def: () => {
     const p = ownCats()[i], d = today(), dug = SIM && SIM.cat ? SIM.cat.find((e) => e.own === i + 1 && e.d === d) : null; if (!p) return null;
-    return { t: p.n + ' · eigene Katze', i: p.n + ' wohnt hier, streift herum und sonnt sich. Nachbarskatzen kommen dadurch etwas seltener.' + (dug ? ' Heute hat sie in ' + beetQ(dug.b) + ' gescharrt.' : ''), a: [['ppet', 'Streicheln', true], ['pcall', 'Rufen', true]] };
+    return { t: p.n + ' · eigene Katze', i: p.n + ' wohnt hier, streift herum und sonnt sich. Nachbarskatzen kommen dadurch etwas seltener.' + (dug ? ' Heute hat sie in ' + beetQ(dug.b) + ' gescharrt.' : ''), a: [['ppet', 'Streicheln', true], ['pcall', 'Rufen', true], ['pset', 'Einstellen', true]] };
   },
-  run: (a) => { objClose(); if (a === 'ppet') { petOwnCat(i); toast('Prrr.'); } if (a === 'pcall') { callOwnCat(i); toast(ownCats()[i].n + ' kommt angelaufen.'); } }
+  run: (a) => { objClose(); if (a === 'pset') tierDialog('katze'); if (a === 'ppet') { petOwnCat(i); toast('Prrr.'); } if (a === 'pcall') { callOwnCat(i); toast(ownCats()[i].n + ' kommt angelaufen.'); } }
 }));

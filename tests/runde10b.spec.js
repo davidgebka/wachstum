@@ -57,7 +57,7 @@ test('Kleidung nach Wetter: Regenjacke, Winterjacke, Sommersachen; abschaltbar',
   // im Charaktermenü abschalten: dann trägt sie, was gewählt ist
   await menue(page, 'chrEdit');
   await page.waitForSelector('#chrPrev');
-  await page.click('#chrWx [data-v=kalt]');
+  await page.click('#chrWx'); await page.click('#chrWx'); await expect(page.locator('#chrWx')).toHaveAttribute('data-v', 'kalt');
   await page.uncheck('#chrWet');
   await page.click('#dlg [data-x=close]');
   expect(await page.evaluate(() => window.__st.chr.wetter)).toBe(false);

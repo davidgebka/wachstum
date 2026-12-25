@@ -295,7 +295,7 @@ Höchstens einer je Garten, nur in Regionen mit `robo` im Paket und passender Ze
 - **Nur am Tag:** Nachts sind Igel unterwegs und werden von Mährobotern verletzt (belegt).
 - **Weniger Blüten:** In einem Versuch mit 16 Gärten in Massachusetts blühte im selten gemähten Rasen bis zu 2,5-mal so viel, die meisten Bienen kamen bei Mahd alle zwei Wochen (belegt). Im Spiel kommen ohne wilde Ecken 10 % weniger Bestäuber, mit zwei Ecken 6 %, mit vier 1,5 % (geschätzt).
 - **Kein Grasschnitt:** Die Halme bleiben liegen. Eine Düngewirkung auf die Beete rechnet das Spiel nicht.
-- **Helfer auf Rollen:** erfunden. Er gießt am Tag höchstens das trockenste Beet ohne Roboterarm mit 10 mm und braucht 0,1 kWh.
+- **Helfer (auf Rollen, Roboterhund, Geländewagen, Drohne):** erfunden. Die Form ändert nur das Aussehen. Er gießt am Tag höchstens das trockenste Beet ohne Roboterarm mit 10 mm und braucht 0,1 kWh.
 
 ### Baulücke: Schutt, alter Boden, Nachbarn (`28s-schutt.js`, `28t-nachbarn.js`)
 Nur in Regionen mit `schutt`, `altboden` oder `nachbarn` im Paket, bisher New York.

@@ -439,8 +439,7 @@ const CHR_HEAD = [55, 42, 90, 73], CHR_BODY = [36, 112, 128, 122], CHR_ACC = [26
 // Reiter: [Eigenschaft, Farbfelder oder Bilder, Ausschnitt, Reihenfolge]
 const CHRTAB = [
   ['kopf', 'Kopf', [['skin', 'sw'], ['face', 'th', CHR_FACE], ['freckles', 'm', CHR_FACE], ['hair', 'th', CHR_HEAD, [3, 0, 7, 8, 9, 4, 5, 6, 1, 2]], ['hairC', 'sw'], ['beard', 'm', CHR_HEAD], ['glasses', 'th', CHR_HEAD], ['hat', 'th', CHR_HEAD]]],
-  ['kleid', 'Kleidung', [['topArt', 'th', CHR_TOP], ['top', 'sw'], ['pattern', 'th', CHR_TOP], ['over', 'th', CHR_OVER], ['overC', 'sw'], ['pants', 'th', CHR_LEG], ['pantsC', 'sw'], ['bootArt', 'th', CHR_FEET], ['boots', 'sw'], ['extra', 'm', CHR_ACC], ['bade', 'th', CHR_BADE], ['badeC', 'sw']]],
-  ['hund', 'Haustiere', []] // Schlüssel bleibt hund; Inhalt aus 67-haustiere.js
+  ['kleid', 'Kleidung', [['topArt', 'th', CHR_TOP], ['top', 'sw'], ['pattern', 'th', CHR_TOP], ['over', 'th', CHR_OVER], ['overC', 'sw'], ['pants', 'th', CHR_LEG], ['pantsC', 'sw'], ['bootArt', 'th', CHR_FEET], ['boots', 'sw'], ['extra', 'm', CHR_ACC], ['bade', 'th', CHR_BADE], ['badeC', 'sw']]]
 ];
 // Reihen „m“: mehrere Teile zugleich, jeder Knopf schaltet eins an oder ab
 const CHRM = {
@@ -465,6 +464,9 @@ const chrIc = {
   wuerfel: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="8.7" cy="8.7" r="1.5"/><circle cx="15.3" cy="8.7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8.7" cy="15.3" r="1.5"/><circle cx="15.3" cy="15.3" r="1.5"/></g></svg>',
   undo: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5L4 10l5 5M4.5 10H14a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
+chrIc.hemd = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8.500 3.500L3 6.500l1.800 4.500 2.200-.8V20.500h10V10.200l2.200.8L21 6.500l-5.500-3c-.8 1.800-2 2.600-3.500 2.600S9.300 5.300 8.500 3.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="currentColor"><circle cx="9.800" cy="11.500" r="1.200"/><circle cx="14.200" cy="11.500" r="1.200"/><circle cx="12" cy="14.300" r="1.200"/><circle cx="9.800" cy="17.100" r="1.200"/><circle cx="14.200" cy="17.100" r="1.200"/></g></svg>'; // Hemd mit Würfelaugen: würfelt das Aussehen, nicht den Namen
+const CHRSICHT = [['front', 'Von vorn', '<circle cx="12" cy="8" r="4.500"/><path d="M10.500 8h.01M13.500 8h.01M4.500 20.500c0-4.500 3-7 7.500-7s7.500 2.500 7.500 7"/>'], ['side', 'Von der Seite', '<path d="M8 11.500c-1.500-4 .5-8 4.500-8 3 0 4.300 2 4.200 4.200l1.500 2-1.500.5c0 1.800-.5 2.800-2.700 2.600M7 20.500c0-4 2-7 5-7s4.500 3 4.500 7"/>'], ['back', 'Von hinten', '<circle cx="12" cy="8" r="4.500"/><path d="M8.500 6.500c2 1.500 5 1.500 7 0M4.500 20.500c0-4.500 3-7 7.500-7s7.500 2.500 7.500 7M12 16v4.500"/>'], ['walk', 'Beim Laufen', '<circle cx="13" cy="4.500" r="2"/><path d="M12.500 8.500L10.500 14l3.500 2.500 1 5M10.500 14l-1.500 4-3.500 2.500M7 12l2-3 3.500-.5 2 3 3 1"/>'], ['water', 'Beim Gießen', '<path d="M7 10.500h9V20H7zM16 15.500l5-6M19 7.500l3 3M7 12.500c-4 0-4 5.500 0 5.500M8.500 10.500c0-5 6-5 6 0"/>']];
+const CHRWX = [['', 'Mildes Wetter', '<circle cx="8" cy="8" r="3.200"/><path d="M8 1.800v1.400M1.800 8h1.400M3.600 3.600l1 1M12.400 3.600l-1 1M9 19.500h8.500a3.500 3.500 0 0 0 0-7 5 5 0 0 0-9.500 1 3 3 0 0 0 1 6z"/>'], ['regen', 'Regen', '<path d="M7 14.500h10a4 4 0 0 0 .3-8A5.500 5.500 0 0 0 6.800 7.500a3.500 3.500 0 0 0 .2 7zM8.500 18l-1 3M12.500 18l-1 3M16.500 18l-1 3"/>'], ['kalt', 'Winter', '<path d="M12 2.500v19M3.800 7.200l16.400 9.600M20.200 7.200L3.800 16.800M9.500 4L12 6.500 14.500 4M9.500 20l2.500-2.500 2.500 2.500"/>'], ['heiss', 'Sommer', '<circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/>'], ['baden', 'Badesachen', '<path d="M2 14c2 0 2 1.500 4 1.500S8 14 10 14s2 1.500 4 1.500 2-1.500 4-1.500 2 1.500 4 1.500M2 19c2 0 2 1.500 4 1.500S8 19 10 19s2 1.500 4 1.500 2-1.500 4-1.500 2 1.500 4 1.500M6 11l5-4.500 4 4.500"/><circle cx="17.500" cy="6.500" r="2"/>']];
 // Namenswürfel: Namen aus dem Regionspaket, nie zweimal derselbe
 const chrNameNeu = (alt) => { const L = ((REG.names && REG.names.figur) || [CHR0.name]).filter((n) => n !== alt); return L[Math.floor(Math.random() * L.length)] || alt; };
 const chrEdit = (first) => {
@@ -476,18 +478,18 @@ const chrEdit = (first) => {
   const seg = (id, items, cur, lab) => '<div class="cseg" id="' + id + '" role="group" aria-label="' + lab + '">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
   const h = '<div class="kicker">' + (first ? 'Willkommen im Garten' : 'Deine Figur') + (mq.matches ? '' : ' · wird von selbst gespeichert') + '</div><h2 id="dlgT">' + (first ? 'Wer gärtnert hier?' : 'Figur anpassen') + '</h2>'
     + '<div class="chrEd"><div class="chrStage"><canvas id="chrPrev" width="' + CW * 2 + '" height="' + CH * 2 + '" aria-label="Vorschau der Figur"></canvas>'
-    + seg('chrView', [['front', 'Vorn'], ['side', 'Seite'], ['back', 'Hinten'], ['walk', 'Laufen'], ['water', 'Gießen']], view, 'Ansicht')
-    + seg('chrWx', [['', 'Mild'], ['regen', 'Regen'], ['kalt', 'Winter'], ['heiss', 'Sommer'], ['baden', 'Baden']], wx, 'Wetter zum Anprobieren')
-    + '<div class="chrBtns"><button class="btn ghost" id="chrDice">' + chrIc.wuerfel + 'Aussehen würfeln</button><button class="btn ghost" id="chrUndo" disabled>' + chrIc.undo + 'Rückgängig</button></div></div>'
+    + '<div class="chrIcons"><button id="chrView" title="Ansicht wechseln"></button><button id="chrWx" title="Wetter zum Anprobieren"></button><button id="chrDice" aria-label="Aussehen würfeln" title="Aussehen würfeln">' + chrIc.hemd + '</button><button id="chrUndo" aria-label="Rückgängig" title="Rückgängig" disabled>' + chrIc.undo + '</button></div></div>'
     + '<div class="chrSet"><label class="chrRow"><span>Name</span><span class="chrNm"><input id="chrName" maxlength="18" value="' + esc(ch.name) + '"><button type="button" class="btn ghost" id="chrNmDice" aria-label="Namen würfeln" title="Namen würfeln">' + chrIc.wuerfel + '</button></span></label>'
     + seg('chrTabs', CHRTAB.map(([v, t]) => [v, t]), tab, 'Bereiche') + '<div id="chrOptsBox"></div>'
     + '<label class="chrRow chrWet"><input type="checkbox" id="chrWet"' + (ch.wetter !== false ? ' checked' : '') + '><span>Kleidung nach Wetter: Gummistiefel bei Regen, Mütze und Jacke im Winter, Sandalen im Sommer</span></label><div class="chrHint" id="chrHint" aria-live="polite"></div></div></div>'
     + '<div class="note">Die Figur ist nur zum Ansehen. Sie läuft dorthin, wo du hinschaust, und hilft bei der Arbeit; die Rechnung des Gartens bleibt dieselbe.</div>';
   // Wer Badesachen wählt, sieht sie gleich an der Figur; bei allem anderen wieder die Alltagskleidung
-  const wxZeig = (bade) => { if (bade === (wx === 'baden')) return; wx = bade ? 'baden' : ''; document.querySelectorAll('#chrWx button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === wx)); };
+  const wxZeig = (bade) => { if (bade === (wx === 'baden')) return; wx = bade ? 'baden' : ''; reihum(); };
+  // Ansicht und Wetter: je ein Knopf, der reihum schaltet; das Wort dazu steht kurz im Bild
+  let wort = '', wortBis = 0; const reihum = () => [['#chrView', CHRSICHT, view, 'Ansicht'], ['#chrWx', CHRWX, wx, 'Wetter']].forEach(([q, L, v, n]) => { const b = $(q), e = L.find((x) => x[0] === v); if (!b) return; b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + e[2] + '</svg>'; b.dataset.v = v; b.setAttribute('aria-label', n + ': ' + e[1] + '. Antippen für das Nächste'); });
+  const weiter = (L, v) => { const e = L[(L.findIndex((x) => x[0] === v) + 1) % L.length]; wort = e[1]; wortBis = performance.now() + 1300; return e[0]; };
   const opts = () => {
     const box = $('#chrOptsBox'); if (!box) return;
-    if (tab === 'hund') { box.innerHTML = petOpts(); petBind(box, opts); $('#chrHint').textContent = ''; return; }
     const rows = CHRTAB.find((x) => x[0] === tab)[2];
     const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : k === 'over' ? chrOverNow() : k === 'pattern' ? CHR.pattern.filter((v) => { const u = PUP_KAT.pattern.get(v).unlock; return !u || isFrei(u); }) : CHRM[k] ? CHRM[k].alle() : k === 'topArt' || k === 'pants' ? CHR[k].filter((v) => !['badeanzug', 'bade'].includes(v) || ch[k] === v) : CHR[k]); // Badesachen haben eine eigene Zeile
     box.innerHTML = rows.map(([k, kind, crop, ord]) => {
@@ -525,14 +527,15 @@ const chrEdit = (first) => {
     else if (view === 'side') drawChr(g, cw, 'idle', br, false, blink, { angle: 's' });
     else if (view === 'water') drawChr(g, cw, 'water', 0, false, blink, { angle: 's' });
     else drawChr(g, cw, 'idle', br, view === 'back', blink);
-    g.restore(); raf = requestAnimationFrame(loop);
+    g.restore();
+    if (t < wortBis) { g.font = '600 30px ' + getComputedStyle(cv).fontFamily; const w = g.measureText(wort).width + 36, x = (cv.width - w) / 2, y = 10; g.globalAlpha = Math.min(1, (wortBis - t) / 250); g.fillStyle = getComputedStyle($('#chrView')).backgroundColor; g.beginPath(); g.roundRect(x, y, w, 46, 23); g.fill(); g.fillStyle = getComputedStyle($('#chrView')).color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(wort, cv.width / 2, y + 24); g.globalAlpha = 1; }
+    raf = requestAnimationFrame(loop);
   };
   const segBind = (id, fn) => document.querySelectorAll('#' + id + ' button').forEach((b) => { b.onclick = () => { document.querySelectorAll('#' + id + ' button').forEach((x) => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); }; });
   modal(h, () => {
     dlg.classList.add('wide');
-    segBind('chrView', (v) => { view = v; });
+    reihum(); $('#chrView').onclick = () => { view = weiter(CHRSICHT, view); reihum(); }; $('#chrWx').onclick = () => { wx = weiter(CHRWX, wx); reihum(); };
     segBind('chrTabs', (v) => { tab = v; opts(); });
-    segBind('chrWx', (v) => { wx = v; });
     $('#chrWet').onchange = (e) => { ch.wetter = e.target.checked; keep(); };
     $('#chrName').oninput = (e) => { ch.name = e.target.value; keep(); };
     $('#chrNmDice').onclick = (e) => { e.preventDefault(); hist.push(Object.assign({}, ch)); ch.name = chrNameNeu(ch.name); $('#chrName').value = ch.name; keep(); $('#chrUndo').disabled = false; };

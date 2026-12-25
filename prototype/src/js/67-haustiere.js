@@ -73,7 +73,7 @@ const animPetCats = (t, dt) => {
         else { P.st = 'sleep'; P.t0 = t; }
       }
     }
-    showFlat(P.m, P.x, terraceY(P.x, P.z) + (P.st === 'reit' ? ROBOSITZ : 0.004), P.z, petCatTex(pet.fur, pose));
+    showFlat(P.m, P.x, terraceY(P.x, P.z) + (P.st === 'reit' ? roboForm(GARD.robo).sitz || 0 : 0.004), P.z, petCatTex(pet.fur, pose));
   });
 };
 const petOwnCat = (i) => {
@@ -83,14 +83,14 @@ const petOwnCat = (i) => {
 };
 const callOwnCat = (i) => { const P = pcatOf(i); pcatGo(P, FIG.x + 0.35, FIG.z + 0.1); P.st = 'go'; P.act = 'sit'; };
 
-// ---------- Reiter „Haustiere“ im Charaktermenü ----------
+// ---------- Fenster „Tiere und Roboter“ (Menü ⋯, und wenn man ein Tier oder den Roboter antippt) ----------
 // Je Tier ein Kasten mit Vorschau, Name und Aussehen aus PETSP[Art].opts. Die data-Attribute heißen je Art data-<pre>k, -v und -i
 // (Hund: data-dk, data-dv, data-di; Katze: data-ck …). „on“ mit v=0 gibt das Tier ab, mit v=1 nimmt eine Art auf.
 const petOpts = () => {
   const cnt = {}, att = (S, k, v, j) => 'data-' + S.pre + 'k="' + k + '" data-' + S.pre + 'v="' + v + '" data-' + S.pre + 'i="' + j + '"';
   const boxes = GARD.pets.map((p) => {
     const S = PETSP[p.sp], j = cnt[p.sp] = (cnt[p.sp] || 0) + 1, i = j - 1, id = S.id + (i ? i : ''), btn = (k, v, lab, on, bild) => '<button class="' + (bild ? 'th' : 'chipb') + '" ' + att(S, k, v, i) + ' aria-pressed="' + on + '">' + (bild ? '<canvas width="128" height="104" data-bild="' + k + '|' + v + '" aria-hidden="true"></canvas>' : '') + lab + '</button>';
-    return '<section class="petBox"><div class="chrRow"><span>' + S.n + '</span><div class="chrOpts">' + btn('on', '0', S.n + ' abgeben', false) + '</div></div>'
+    return '<section class="petBox" data-sp="' + p.sp + '"><div class="chrRow"><span>' + S.n + '</span><div class="chrOpts">' + btn('on', '0', S.n + ' abgeben', false) + '</div></div>'
       + '<div class="dogEd"><canvas id="' + id + 'Prev" width="256" height="192" aria-label="Vorschau: ' + esc(p.n) + '"></canvas><div>'
       + '<label class="chrRow"><span>Name</span><input id="' + id + 'Name" maxlength="18" data-' + S.pre + 'n="' + i + '" value="' + esc(p.n) + '"></label>'
       + S.opts.map(([k, lab, kind, list]) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + list.map(([v, l]) => btn(k, v, l, p[k] === v, kind === 'bild')).join('') + '</div></div>').join('')
@@ -98,9 +98,15 @@ const petOpts = () => {
   }).join('');
   const add = petArten().filter((sp) => GARD.pets.length < PETMAX && GARD.pets.filter((p) => p.sp === sp).length < PETSP[sp].max)
     .map((sp) => '<button class="chipb" ' + att(PETSP[sp], 'on', '1', 0) + '>' + PETSP[sp].n + ' aufnehmen</button>').join('');
-  return roboKasten() + '<div class="chrRow"><span>Haustiere</span><div class="note">' + (GARD.pets.length ? GARD.pets.length + ' von höchstens ' + PETMAX : 'Noch keins. Höchstens ' + PETMAX + ' je Garten.') + '</div></div>'
-    + boxes + (add ? '<div class="chrRow"><span>Dazu</span><div class="chrOpts">' + add + '</div></div>' : '');
+  return '<div class="chrRow"><span>Haustiere</span><div class="note">' + (GARD.pets.length ? GARD.pets.length + ' von höchstens ' + PETMAX : 'Noch keins. Höchstens ' + PETMAX + ' je Garten.') + '</div></div>'
+    + boxes + (add ? '<div class="chrRow"><span>Dazu</span><div class="chrOpts">' + add + '</div></div>' : '') + roboKasten();
 };
+const tierTitel = () => (roboArten().length && (darf('robo') || GARD.robo) ? 'Tiere und Roboter' : 'Haustiere'), tierGibt = () => petArten().length > 0 || GARD.pets.length > 0 || tierTitel() !== 'Haustiere';
+// ziel: Art des Tiers oder „robo“, dessen Kasten gleich zu sehen ist
+const tierDialog = (ziel) => modal('<h2 id="dlgT">' + tierTitel() + '</h2><div id="tierBox"></div>', (el) => {
+  const box = el.querySelector('#tierBox'), neu = () => { box.innerHTML = petOpts(); petBind(box, neu); }; neu();
+  const k = ziel && box.querySelector('[data-sp="' + ziel + '"]'); if (k) k.scrollIntoView({ block: 'start' });
+});
 const petBind = (box, again) => {
   roboBind(box, again);
   const cnt = {};
