@@ -18,7 +18,7 @@ test('Handy: der Modus-Knopf schaltet durch die vier Stufen, gilt nach kurzer Pa
   const mitte = (d) => page.evaluate((t) => { window.__st.day = t; window.__api.tx((o) => o.refresh(true)); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => { const p = window.__api.xyOf(0, 0); r([Math.round(p.x), Math.round(p.y)]); }))); }, d);
   let m0; await expect.poll(async () => { const m = await mitte(20), g = String(m) === String(m0); m0 = m; return g; }, { intervals: [500] }).toBe(true); // die Kamera ist angekommen
   for (const d of [100, 171, 262, 340]) expect(await mitte(d), 'Tag ' + d).toEqual(m0);
-  await page.setViewportSize({ width: 800, height: 360 });
+  await page.setViewportSize({ width: 800, height: 360 }); await expect(page.locator('#secPlant')).toBeHidden(); await page.tap('#tGarten');
   await expect.poll(() => page.evaluate(() => document.querySelector('#secPlant').clientHeight)).toBeGreaterThan(200);
   expect(errors).toEqual([]);
 });

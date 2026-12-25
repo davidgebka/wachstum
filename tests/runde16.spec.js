@@ -189,10 +189,10 @@ test('Zuschauen kommt nach dem Tutorial; auch die Taste 1 beendet es nicht ungew
   await page.waitForTimeout(300);
   await page.evaluate(() => { window.__st.wAsk = 1; });
   await expect(page.locator('#coach')).toBeVisible();
-  await expect(page.locator('#modeSeg [data-m=watch]')).toBeHidden();
+  await expect(page.locator('#modeSeg [data-m=watch]')).toHaveClass(/gesperrt/);
   await page.keyboard.press('1');
   expect(await page.evaluate(() => [window.__st.tut != null, window.__st.watch])).toEqual([true, false]);
   await expect(page.locator('#coach')).toBeVisible();
-  await page.click('#coachX'); await expect(page.locator('#modeSeg [data-m=watch]')).toBeVisible();
+  await page.click('#coachX'); await expect(page.locator('#modeSeg [data-m=watch]')).not.toHaveClass(/gesperrt/); await expect(page.locator('#modeBtn')).toBeVisible();
   expect(errors).toEqual([]);
 });

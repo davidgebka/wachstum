@@ -1,6 +1,6 @@
 // Runde 12 (Roadmap Phase 0–4): Reihe säen, Zeit läuft nach Dialogen weiter, leiseres Summen, …
 const { test, expect } = require('@playwright/test');
-const { open, bauen, reiter, menue, rueckgaengig } = require('./helpers');
+const { open, bauen, reiter, menue, rueckgaengig, tempo } = require('./helpers');
 const { rechner } = require('./rechnen');
 
 // Cozy mit dem übernommenen Garten (Mitte Mai, Beete bepflanzt, einiges erst geplant)
@@ -13,7 +13,7 @@ const startTake = async (page) => {
   await page.evaluate(() => { window.__st.wAsk = 1; window.__st.chrAuto = false; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); });
   return errors;
 };
-const play = (page) => page.click('.tempo [data-s="0.05"]');
+const play = (page) => tempo(page, '[data-s="0.05"]');
 const speed = (page) => page.evaluate(() => window.__st.speed);
 // ein Feld wählen, auf dem nichts wächst, aber später etwas geplant ist
 const plannedFree = (page) => page.evaluate(() => window.__api.tx((o) => { const d = Math.floor(window.__st.day); const c = o.cells.find((c) => !o.phaseOf(c, d) && c.plan.some((p) => p.a > d)); return c ? { k: c.k, b: c.b.n } : null; }));
@@ -78,13 +78,13 @@ test('Nach den Samentüten läuft die Zeit weiter; eine eigene Pause bleibt', as
   await page.waitForTimeout(100);
   expect(await speed(page)).toBe(0.05);
   // selbst auf Pause gestellt: bleibt Pause, und das ist zu sehen
-  await page.click('.tempo [data-s="0"]');
+  await tempo(page, '[data-s="0"]');
   await page.click('[data-act=czPick]');
   await page.click('[data-act=czPick]');
   await page.waitForTimeout(100);
   expect(await speed(page)).toBe(0);
   await expect(page.locator('.tempo [data-s="0"]:visible')).toHaveAttribute('aria-pressed', 'true');
-  await page.click('.tempo [data-s="0.05"]:visible');
+  await tempo(page, '[data-s="0.05"]');
   expect(await speed(page)).toBe(0.05);
   expect(errors).toEqual([]);
 });
@@ -99,7 +99,7 @@ test('Gießfrage und Vorspulen: danach geht es im Tempo von vorher weiter', asyn
   await page.waitForTimeout(100);
   expect(await speed(page)).toBe(0.05);
   // Vorspulen und selbst anhalten: zurück zu „Spielen“
-  await page.click('.tempo [data-skip="1"]', { modifiers: ['Shift'] });
+  await tempo(page, '[data-skip="1"]', { modifiers: ['Shift'] });
   expect(await speed(page)).toBe(6);
   // unter Last kann das Vorspulen schon von selbst angehalten haben (etwas Wichtiges kam); dann nicht neu starten
   await page.evaluate(() => { if (window.__api.skip()) document.querySelector('.tempo [data-skip="1"]').dispatchEvent(new MouseEvent('click', { shiftKey: true })); });

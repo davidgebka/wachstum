@@ -1,29 +1,29 @@
 // ---------- Kamera ----------
 const SZKC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
-const vp = { w: 1, h: 1, t: 0, b: 0 };
+const vp = { w: 1, h: 1, t: 0, b: 0, s: 0, zs: 0 }; // t, b, s: oben, unten und rechts verdeckt (zb, zs: wohin es gleitet)
+const wFrei = () => Math.max(200, vp.w - vp.zs);
 const hEff = () => Math.max(120, vp.h - 0.6 * (vp.t + (vp.zb == null ? vp.b : vp.zb)));
-const fitBed = (b) => Math.min(vp.w / (Math.max(1.8, b.w) + 0.9), hEff() / (Math.max(1, b.d) + 1.1)); // kleine Beete nicht größer als das übliche
-const fitGarden = () => Math.min(vp.w / (LAWN.w + 0.8), hEff() / (LAWN.d + 0.7));
+const fitBed = (b) => Math.min(wFrei() / (Math.max(1.8, b.w) + 0.9), hEff() / (Math.max(1, b.d) + 1.1)); // kleine Beete nicht größer als das übliche
+const fitGarden = () => Math.min(wFrei() / (LAWN.w + 0.8), hEff() / (LAWN.d + 0.7));
 // Startansicht: am Rechner das ganze Grundstück; auf kleinen Bildschirmen füllen Beete und Schuppen das Bild, und der freie Rasen darf über den Rand laufen
 // (höchstens doppelt so nah wie der ganze Garten). Der Hausknopf zeigt überall das ganze Grundstück (ganz).
 // Gerechnet wird in Bildrichtung: u nach rechts, v nach oben, für die Blickrichtung (az, el).
-const breit = () => window.innerWidth >= 900 && window.innerHeight > 500;
 const homeView = (az, el, ganz) => {
   const a = (az != null ? az : st.az) * Math.PI / 180, e = Math.max(12, Math.min(89, el != null ? el : st.el)) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), se = Math.sin(e), ce = Math.cos(e);
   const uv = (x, y, z) => [-ca * x - sa * z, y * ce + (ca * z - sa * x) * se];
-  if (ganz == null) ganz = breit();
+  if (ganz == null) ganz = vp.w >= 900 && vp.h > 500;
   const E = ganz ? [-1, 1].flatMap((i) => [-1, 1].map((j) => uv(LAWN.x + i * LAWN.w / 2, 0, LAWN.z + j * LAWN.d / 2))).concat(waldListe().map((t) => uv(t.x, 0.9 * waldH(t.k, waldAlt(t, st.day)), t.z))).concat(STR ? [-1, 1].map((i) => uv(LAWN.x + i * LAWN.w / 2, 0, strZ() + STR.gehweg)) : []).concat(ganz ? hausKanten(a).map((p) => uv(...p)) : []) : [];
   const P = E.concat(BEDS.flatMap((b) => [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [uv(b.x + i * b.w / 2, 0, b.z + j * b.d / 2), uv(b.x + i * b.w / 2, 1, b.z + j * b.d / 2)]))).concat([uv(SHED.x, 0, SHED.z), uv(SHED.x, SHED.top, SHED.z)]));
   const us = P.map((p) => p[0]), vs = P.map((p) => p[1]), u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
-  const f = fitGarden(), r = ganz ? 0.6 : 2.2, p = Math.min(vp.w / (u1 - u0 + r), hEff() / (v1 - v0 + r)), ppm = ganz ? p : Math.max(f, Math.min(f * 2, p));
+  const f = fitGarden(), r = ganz ? 0.6 : 2.2, p = Math.min(wFrei() / (u1 - u0 + r), hEff() / (v1 - v0 + r)), ppm = ganz ? p : Math.max(f, Math.min(f * 2, p));
   const u = (u0 + u1) / 2, w = ((v0 + v1) / 2 - 0.3 * ce) / se; return { tx: -ca * u - sa * w, tz: -sa * u + ca * w, ppm };
 };
 const fitPPM = () => (st.lvl === 'garden' ? homeView().ppm : fitBed(BEDS[st.bed]));
 const curPPM = () => st.ppm || fitPPM();
 const camDir = (az, el) => { const a = az * Math.PI / 180, e = Math.min(el, 89.95) * Math.PI / 180; return new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); };
-const setOrtho = (c, w, h, p, t, az, el, oy) => { oy = oy || 0; c.left = -w / 2 / p; c.right = w / 2 / p; c.top = (h / 2 + oy) / p; c.bottom = -(h / 2 - oy) / p; c.position.copy(t).add(camDir(az, el).multiplyScalar(25)); c.up.set(0, 1, 0); c.lookAt(t); c.updateProjectionMatrix(); };
+const setOrtho = (c, w, h, p, t, az, el, oy = 0, ox = 0) => { c.left = (ox - w / 2) / p; c.right = (ox + w / 2) / p; c.top = (h / 2 + oy) / p; c.bottom = -(h / 2 - oy) / p; c.position.copy(t).add(camDir(az, el).multiplyScalar(25)); c.up.set(0, 1, 0); c.lookAt(t); c.updateProjectionMatrix(); };
 const applyCam = () => {
-  setOrtho(cam, vp.w, vp.h, curPPM(), new THREE.Vector3(st.tx, st.ty, st.tz), st.az, st.el, (vp.t - vp.b) / 2);
+  setOrtho(cam, vp.w, vp.h, curPPM(), new THREE.Vector3(st.tx, st.ty, st.tz), st.az, st.el, (vp.t - vp.b) / 2, vp.s / 2);
   updFade();
   cells.forEach(setVis);
   $('#angle').textContent = Math.round(((st.az % 360) + 360) % 360) + '° · ' + Math.round(st.el) + '°';

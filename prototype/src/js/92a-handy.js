@@ -1,4 +1,4 @@
-// ---------- Handy: Zeichen unten, das Blatt erst auf Tippen, dazu eine Karte (S2, v0.69) ----------
+// ---------- Zeichen unten, das Blatt erst auf Tippen, dazu eine Karte (S2, v0.69) ----------
 // Unten liegt nur die Navigation. Darüber steht im Garten die nächste Aufgabe, an einem Beet oder Baum das Wichtigste zum Tun.
 // Alles Weitere öffnet das Blatt (die Seitenleiste, 69-leiste-info.js). Die Knöpfe der Karte sind dieselben wie im Blatt, mit derselben Wirkung.
 const kurzEl = $('#kurz');
@@ -22,9 +22,9 @@ const kurzNah = () => {
     + [...ernte.slice(0, 1), ...saat.slice(0, 1)].map((b) => b.outerHTML).join('') + (pflege.length ? '<div class="kzR">' + pflege.map((b) => b.outerHTML).join('') + '</div>' : '');
 };
 let kurzWar = '';
-const kurzBau = '<div class="kzH"><p><b>Garten bearbeiten</b><small>Verschiebe Beete mit dem Finger</small></p><button class="kzM" data-act="kurzAuf" aria-label="Größe und mehr">Mehr ›</button><button class="kzM" data-act="geditEnde">Fertig</button></div>';
+const kurzBau = '<div class="kzH"><p><b>Garten bearbeiten</b><small>Ziehe ein Beet an seinen neuen Platz</small></p><button class="kzM" data-act="kurzAuf" aria-label="Größe und mehr">Mehr ›</button><button class="kzM" data-act="geditEnde">Fertig</button></div>';
 const kurzZeig = () => {
-  const an = mq.matches && isCozy() && !st.watch && st.sheetMin === SH_MIN && !czPick && !toolArm && !treePlace && !objAt && !eveOn && tourI < 0 && introI < 0;
+  const an = isCozy() && !st.watch && st.sheetMin === SH_MIN && !czPick && !toolArm && !treePlace && !objAt && !eveOn && tourI < 0 && introI < 0;
   const h = !an ? '' : st.gedit ? kurzBau : nahDran() ? kurzNah() : kurzGarten();
   if (h !== kurzWar) { kurzWar = h; kurzEl.innerHTML = h; kurzEl.hidden = !h; if (st.tut != null) kennApply(); }
   blattMess();
@@ -35,18 +35,20 @@ $('#tBauen').onclick = () => { setSheet(SH_MIN); ACT.bauen(); };
 // Wie viel unten verdeckt ist: Der Garten reicht unter Navigation und Blatt, die Kamera zentriert auf den freien Teil.
 // Ob im Garten gerade eine Karte steht, ändert nichts, sonst rutschte das Bild bei jeder erledigten Aufgabe.
 const blattMess = () => {
-  const a = mq.matches && aside.offsetHeight ? aside.offsetHeight + (parseFloat(getComputedStyle(aside).bottom) || 0) : 0, k = kurzEl.hidden ? 0 : kurzEl.offsetHeight + 8, S = document.body.style;
+  const br = !mq.matches, tueten = $('#seedSheet').offsetHeight, a = br ? (tueten ? tueten + 16 : reiterEl.offsetHeight ? reiterEl.offsetHeight + 16 : 0) : aside.offsetHeight ? aside.offsetHeight + (parseFloat(getComputedStyle(aside).bottom) || 0) : 0, k = kurzEl.hidden ? 0 : kurzEl.offsetHeight + 8, S = document.body.style;
   S.setProperty('--blatt', a + 'px'); S.setProperty('--kurz', k + 'px');
-  const z = !mq.matches ? 0 : nahDran() || blattAuf() ? a + k : a ? reiterEl.offsetHeight + 62 : 0; if (Math.abs(z - blattB) < 2) return;
+  const z = br ? a : nahDran() || blattAuf() ? a + k : a ? reiterEl.offsetHeight + 62 : 0; // Breit: das Blatt verdeckt rechts etwas
+  const feld = $('#secPlant').offsetWidth || $('#secTime').offsetWidth, s = br && blattAuf() && feld ? feld + 16 : 0, seit = Math.abs(s - vp.zs) > 2, daheim = seit && st.lvl === 'garden' && !treeSel() && !anim && Math.abs(curPPM() / homeView().ppm - 1) < 0.02; vp.zs = s;
+  if (Math.abs(z - blattB) < 2 && !seit) return;
   blattB = z; layoutBars();
-  if (mq.matches && st.lvl === 'bed') { const b = BEDS[st.bed]; if (b) animTo({ tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b) }, 350); }
+  if (daheim) animTo(homeView(), 350); // wer den ganzen Garten sah, sieht ihn weiter ganz
+  if (st.lvl === 'bed') { const b = BEDS[st.bed]; if (b) animTo({ tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b) }, 350); }
 };
-const blattRO = new ResizeObserver(() => blattMess()); blattRO.observe(aside); blattRO.observe(kurzEl);
+const blattRO = new ResizeObserver(() => blattMess()); blattRO.observe(aside); blattRO.observe(reiterEl); blattRO.observe($('#seedSheet')); blattRO.observe(kurzEl);
 let kurzT = 0;
 const kurzTick = (t) => {
-  if (!mq.matches) return;
-  if (Math.abs(vp.zb - vp.b) > 0.5) { vp.b += (vp.zb - vp.b) * (window.__testBild || REDUCE ? 1 : 0.22); applyCam(); }
+  if (Math.abs(vp.zb - vp.b) > 0.5 || Math.abs(vp.zs - vp.s) > 0.5) { const k = window.__testBild || REDUCE ? 1 : 0.22; vp.b += (vp.zb - vp.b) * k; vp.s += (vp.zs - vp.s) * k; applyCam(); }
   if (t > kurzT) { kurzT = t + 200; kurzZeig(); }
 };
-if (mq.matches) setSheet(SH_MIN, true); // jeder Besuch beginnt mit dem Garten
-mq.addEventListener('change', () => { setSheet(mq.matches ? SH_MIN : SH_HALF, true); kurzZeig(); });
+setSheet(SH_MIN, true); // jeder Besuch beginnt mit dem Garten
+mq.addEventListener('change', () => { setSheet(SH_MIN, true); layoutBars(); kurzZeig(); });

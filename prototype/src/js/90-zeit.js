@@ -114,21 +114,17 @@ const makeThumbs = () => {
   // Panel nicht neu aufbauen: der Stand ist derselbe wie vorher, und ein Tipp genau jetzt ginge sonst ins Leere
   selOff = false; Object.assign(st, sv); refresh(true, false, true); applyCam(); updStrip();
 };
-const mq = matchMedia('(max-width:820px) and (max-aspect-ratio:5/4)');
-const quer = matchMedia('(max-height:500px) and (min-aspect-ratio:5/4)'); // Handy im Querformat
-let blattB = 0; // Handy: Was unten vom Garten verdeckt ist (92a-handy.js)
+const mq = schmal; // schmal: Das Blatt liegt unten statt rechts daneben
+let blattB = 0; // Was unten vom Garten verdeckt ist (92a-handy.js)
 const layoutBars = () => {
-  const onStage = strip.parentElement === stageEl && st.strip && !isCozy();
-  strip.style.display = isCozy() ? 'none' : st.strip || mq.matches || quer.matches ? 'flex' : 'none';
-  $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = mq.matches ? 'calc(var(--blatt) + 12px)' : (onStage ? strip.offsetHeight + 24 : 24) + 'px';
+  strip.style.display = isCozy() ? 'none' : 'flex';
+  $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = 'calc(var(--blatt) + 12px)';
   const chipsBot = !isCozy() && window.innerWidth <= 600;
   // Der Text oben schwebt nur über dem Garten: fester Rand statt gemessener Texthöhe, sonst rutscht der Garten mit Wetter und Datum
-  vp.t = mq.matches ? (document.body.classList.contains('guiding') ? 134 : 124) : 96; vp.zb = mq.matches ? blattB + (chipsBot ? 56 : 12) : onStage ? strip.offsetHeight + 12 : chipsBot ? 74 : 0; if (!mq.matches || window.__testBild || vp.b === 0) vp.b = vp.zb; // am Handy gleitet es hinterher (kurzTick)
+  vp.t = !mq.matches ? 110 : document.body.classList.contains('guiding') ? 134 : 124; vp.zb = blattB + (chipsBot ? 56 : 12); if (window.__testBild || vp.b === 0) { vp.b = vp.zb; vp.s = vp.zs; } // sonst gleitet es hinterher (kurzTick)
   applyCam();
 };
-const kopfEl = document.querySelector('.asHead'); // am Handy leer und ausgeblendet: Stufe und Menü stehen oben (#modeBtn, #czNav)
-const placeStrip = () => { (mq.matches ? $('#czNav') : kopfEl).appendChild(infoBtn); if (mq.matches || quer.matches) $('#secTime').insertBefore(strip, $('.tempo')); else stageEl.appendChild(strip); layoutBars(); scheduleThumbs(120); };
-mq.addEventListener('change', placeStrip); quer.addEventListener('change', placeStrip);
+const placeStrip = () => { $('#czNav').appendChild(infoBtn); $('#secTime').insertBefore(strip, $('.tempo')); layoutBars(); scheduleThumbs(120); };
 $('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribute('aria-pressed', st.strip); layoutBars(); if (st.strip) scheduleThumbs(50); };
 // 4-Tab-Seitenleiste (Desktop & Handy): Heute · Garten · Bücher · Zeit
 const aside = document.querySelector('aside');
@@ -140,10 +136,8 @@ const updTabBadge = () => {
   const pk = typeof pickedKg === 'function' ? Math.round(pickedKg()) : 0;
   el.textContent = isCozy() ? (n || pk ? String(n + (pk ? 0 : 0) || '') : '') : (Object.keys(st.goals || {}).length ? String(Object.keys(st.goals).length) : '');
 };
-// Am Rechner stehen Jahresleiste und Tempo beim Spielen immer unten in der Seitenleiste; den Reiter „Zeit“ gibt es dort nur in Planen (Jahresrad)
-const zeitUnten = () => breit() && isCozy();
 const tab = (t) => {
-  const k = zeitUnten() && (t === 'time' || t === 'zeit') ? 'heute' : t === 'plant' ? 'heute' : t === 'time' ? 'zeit' : SIDE_TABS.includes(t) ? t : 'heute';
+  const k = t === 'plant' ? 'heute' : t === 'time' ? 'zeit' : SIDE_TABS.includes(t) ? t : 'heute';
   st.sideTab = k;
   aside.dataset.tab = k;
   document.querySelectorAll('.sideTabs [data-st]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.st === k)));
@@ -152,8 +146,8 @@ const tab = (t) => {
   if (typeof updCzTime === 'function') updCzTime();
   updTabBadge();
 };
-document.querySelectorAll('.sideTabs [data-st]').forEach((b) => { b.onclick = () => (mq.matches ? navTipp(b.dataset.st) : tab(b.dataset.st)); });
-if (!SIDE_TABS.includes(st.sideTab) || (zeitUnten() && st.sideTab === 'zeit')) st.sideTab = 'heute';
+document.querySelectorAll('.sideTabs [data-st]').forEach((b) => { b.onclick = () => navTipp(b.dataset.st); });
+if (!SIDE_TABS.includes(st.sideTab)) st.sideTab = 'heute';
 aside.dataset.tab = st.sideTab;
 // ---------- Overlays ----------
 const hots = [...document.querySelectorAll('.hot')];
@@ -183,7 +177,7 @@ const placeOverlay = () => {
   lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; el.classList.toggle('dim', !!(b && b.sdim)); });
   const garden = st.lvl === 'garden' && !st.roots;
   const stR = stageEl.getBoundingClientRect();
-  const avoid = [...document.querySelectorAll('.top > :not(.chips)'), ...['#cubeBox', '#czNav', '#czNav2', '#schnell', '#zentr', '#kurz'].map((s) => document.querySelector(s))].map((e) => { if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
+  const avoid = [...document.querySelectorAll('.top > :not(.chips)'), ...['#cubeBox', '#czNav', '#czNav2', '#zentr', '#kurz'].map((s) => document.querySelector(s))].map((e) => { if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
   { const ch = document.querySelector('.chips'); if (ch && getComputedStyle(ch).display !== 'none') { const r = ch.getBoundingClientRect(); if (r.width > 1 && r.height > 1) avoid.push({ l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 }); } }
   const placed = [];
   lbls.forEach((el, n) => {
@@ -206,12 +200,12 @@ const placeOverlay = () => {
       }
     }
     top = Math.max(h + 8, Math.min(vp.h - 8, top));
-    if (mq.matches && avoid.some((A) => cx - w / 2 < A.r - 6 && cx + w / 2 > A.l + 6 && top - h + 7 < A.b - 6 && top > A.t + 4)) { el.style.display = 'none'; return; } // kein Schild unter festen Knöpfen
+    if (avoid.some((A) => cx - w / 2 < A.r - 6 && cx + w / 2 > A.l + 6 && top - h + 7 < A.b - 6 && top > A.t + 4)) { el.style.display = 'none'; return; } // kein Schild unter festen Knöpfen
     placed.push({ l: cx - w / 2 - 2, t: top - h - 2, r: cx + w / 2 + 2, b: top + 2 });
     el.style.left = r1(cx) + 'px'; el.style.top = r1(top) + 'px';
     { const l = cx - w / 2, o = top - h, F = chr.visible && isCozy() ? proj(FIG.x, CHRH / 2, FIG.z) : null, B = bubble.hidden ? null : [parseFloat(bubble.style.left) || 0, parseFloat(bubble.style.top) || 0, bubble.offsetWidth, bubble.offsetHeight, bubble.classList.contains('below')], by = B && (B[4] ? B[1] : B[1] - B[3] - 10);
       el.classList.toggle('leise', !!((B && l < B[0] + B[2] / 2 && l + w > B[0] - B[2] / 2 && o < by + B[3] && top > by) || (F && st.watch && F[0] > l && F[0] < l + w && F[1] > o && F[1] < top)));
-      el.classList.toggle('still', !toolArm && st.tut == null && (st.watch || (isCozy() && mq.matches)) && performance.now() - tippT > 6000); }
+      el.classList.toggle('still', !toolArm && st.tut == null && (st.watch || isCozy()) && performance.now() - tippT > 6000); }
   });
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();
   if (garden || !lk || !c.spr.visible) { tag.style.display = 'none'; hots.forEach((b) => { b.style.display = 'none'; }); return; }

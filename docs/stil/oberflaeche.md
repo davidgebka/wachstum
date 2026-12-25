@@ -65,5 +65,8 @@ Schriftstärken: 400, 600, 800. Ausnahmen sind nur der Druck, Schrift in gezeich
 ## Ein Name, ein Ort
 
 - Ein Beet heißt überall wie auf seinem Schild: `beetN(b)` als Name, `beetQ(b)` im Satz („Beet „Gemüsebeet““). Namen in der Landessprache tragen eine kleine deutsche Bedeutung (`beetDe` im Paket); die deutschen Aufgaben benutzen sie. Die Figur sagt den Namen in ihrer Sprache.
-- Oben links steht der Gartenname (Weltkarte) in einer Reihe mit den runden Knöpfen, darunter Tempo-Knopf und Wetter. Der Tempo-Knopf (`#tempoBtn`) zeigt, was gerade gilt, und geht Pause, Spielen, Schnell durch. Es gibt ihn nur, wo die Tempoleiste der Seitenleiste nicht ständig zu sehen ist: am Handy und beim Zuschauen.
-- Am Rechner stehen Tag, Wetter und Pause nur in der Seitenleiste. Den Reiter „Zeit“ gibt es dort nur in Planen.
+- Oben links steht der Gartenname (Weltkarte) in einer Reihe mit den runden Knöpfen, darunter Tempo-Knopf und Wetter. Der Tempo-Knopf (`#tempoBtn`) zeigt, was gerade gilt, und geht Pause, Spielen, Schnell durch. Alle vier Tempi stehen im Bereich „Zeit“.
+- Handy und Rechner haben dieselbe Oberfläche (seit `v0.81`): fünf Zeichen unten, darüber eine kurze Karte (`#kurz`), alles Weitere im Blatt. Neues wird einmal gebaut und nur anders gelegt:
+  - **schmal** (`max-width:820px` und hochkant, `schmal`/`mq` im Code): Das Blatt kommt von unten und hat einen Griff.
+  - **breit** (Rechner, Tablet, Handy quer): Die Zeichen stehen in einer kurzen Leiste unten in der Mitte, das Blatt schwebt rechts und schließt mit ×, Esc oder einem zweiten Klick. Der Garten rückt zur Seite (`vp.s`), Meldungen und die Figur sprechen oben in der Mitte.
+- Neue Regeln für das Handy gelten ohne Media-Query auch am Rechner. In die beiden Blöcke am Ende von `shell.html` gehört nur, was wirklich anders liegt.

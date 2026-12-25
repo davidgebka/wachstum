@@ -88,10 +88,10 @@ let eveOn = false;
 let eveVor = null; // Kamera und Leiste von vorher, für „Zurück zum Tag“
 const eveSet = (on) => {
   const an = on && !eveOn, aus = !on && eveOn;
-  if (an) { eveVor = { cam: { tx: st.tx, ty: st.ty, tz: st.tz, ppm: st.ppm, az: st.az, el: st.el }, blatt: st.sheetMin }; if (mq.matches) setSheet(SH_MIN, true); $('#czNav2').classList.remove('open'); $('#czViewTog').setAttribute('aria-expanded', 'false'); }
+  if (an) { eveVor = { cam: { tx: st.tx, ty: st.ty, tz: st.tz, ppm: st.ppm, az: st.az, el: st.el }, blatt: st.sheetMin }; setSheet(SH_MIN, true); $('#czNav2').classList.remove('open'); $('#czViewTog').setAttribute('aria-expanded', 'false'); }
   eveOn = on; eveBtn.hidden = !on; stageEl.classList.toggle('eve', on);
   if (on) { holdTime(); st.follow = false; if (!GEL.innen) { const [a, b] = lightsPath(pwrOf().lights); animTo({ tx: (a.x + b.x) / 2, tz: (a.z + b.z) / 2 + 0.3, ty: 0.7, ppm: mq.matches ? vp.w / 5.5 : Math.max(st.ppm, 110), az: 150, el: 22 }, 1); } } // unter Glas bleibt der Blick: Von nah stünde der Rahmen im Bild
-  if (aus && eveVor) { if (mq.matches) setSheet(eveVor.blatt, true); if (st.lvl === 'garden') animTo(eveVor.cam, 500); eveVor = null; }
+  if (aus && eveVor) { setSheet(eveVor.blatt, true); if (st.lvl === 'garden') animTo(eveVor.cam, 500); eveVor = null; }
   if (typeof navBtns === 'function') navBtns();
   refresh(true);
 };

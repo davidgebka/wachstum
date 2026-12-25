@@ -42,7 +42,7 @@ const updTitle = () => {
 };
 $('#backG').onclick = () => (st.lvl === 'plant' ? focusBed(st.bed) : goGarden());
 // Esc: erst Samentüten oder Samentüte weglegen, dann zurück zum Garten
-addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (objAt) objClose(); else if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); });
+addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (objAt) objClose(); else if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); else if (blattAuf()) setSheet(SH_MIN); });
 const fmtDeg = (v) => String(Math.round(v)).replace('-', '−');
 const wxWord = (r, tx) => (tx < 2 ? 'Schnee' : 'Regen');
 const updDate = () => {
@@ -50,7 +50,7 @@ const updDate = () => {
   const size = st.lvl === 'garden' ? BEDS.length + ' Beete, ' + AREA.toFixed(1).replace('.', ',') + ' m²' : (b.w.toFixed(1) + ' × ' + b.d.toFixed(1)).replace(/\./g, ',') + ' m, ' + bedArt(b);
   const r = WX.rain[dI(d)], tx = WX.tmax[dI(d)], tn = WX.tmin[dI(d)], wx = fmtDeg(tx) + ' °C' + (tn < 0.5 ? '<span class="grDat"> / Nacht ' + fmtDeg(tn) + ' °C</span>' : '') + ', ' + (r >= 0.5 ? wxWord(r, tx) + ' ' + r.toFixed(0) + ' mm' : 'trocken') + (THAUS ? '<span class="grDat"> · drinnen ' + fmtDeg(thDrinnen(dI(d))[0]) + ' °C</span>' : '');
   // am Handy genau zwei Zeilen (Tag, Wetter), damit nichts springt, wenn sich das Wetter ändert
-  $('#dateLine').innerHTML = '<span class="dZ">' + wdOf(st.year, d) + ' ' + dd + '. ' + (mq.matches && MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + jahrZ(jahrVon(st.year, m)) + '</span><span class="dP"> · </span><span class="dZ">' + wx + '</span><span class="grDat"><span class="dP"> · </span>' + (st.lvl === 'garden' ? '<span class="ortT">' + esc(locNow().n.replace(/ \(.*/, '')) + '</span> · ' : '') + size + '</span>';
+  $('#dateLine').innerHTML = '<span class="dZ">' + wdOf(st.year, d) + ' ' + dd + '. ' + (MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + jahrZ(jahrVon(st.year, m)) + '</span><span class="dP"> · </span><span class="dZ">' + wx + '</span><span class="grDat"><span class="dP"> · </span>' + (st.lvl === 'garden' ? '<span class="ortT">' + esc(locNow().n.replace(/ \(.*/, '')) + '</span> · ' : '') + size + '</span>';
   const bd = $('#badge'), t = tod(); bd.style.display = d === t ? 'none' : 'block';
   bd.textContent = st.year > HEUT.y ? 'Plan · Gartenjahr ' + jahrT(st.year) : st.year < HEUT.y ? 'Rückblick · ' + jahrT(st.year) : d > t ? 'Vorschau · ' + (d - t) + (d - t === 1 ? ' Tag' : ' Tage') + ' voraus' : 'Rückblick · vor ' + (t - d) + (t - d === 1 ? ' Tag' : ' Tagen');
 };

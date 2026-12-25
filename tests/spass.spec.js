@@ -1,6 +1,6 @@
 // Cozy: leichter Einstieg und mehr Spielspaß, ohne die Rechnung zu ändern
 const { test, expect } = require('@playwright/test');
-const { open, reiter, amZiel } = require('./helpers');
+const { open, reiter, amZiel, tempo } = require('./helpers');
 
 const cozy = async (page, pre) => {
   await page.evaluate((pre) => { if (pre) Object.assign(window.__st, pre); window.__api.uiMode('cozy'); }, pre || null);
@@ -149,7 +149,7 @@ test('Vorspulen: „1 Woche“ hält spätestens nach sieben Tagen', async ({ pa
   const errors = await open(page);
   await cozy(page, { day: 230 });
   const d0 = await page.evaluate(() => Math.floor(window.__st.day));
-  await page.click('.tempo [data-skip="1"]', { modifiers: ['Shift'] });
+  await tempo(page, '[data-skip="1"]', { modifiers: ['Shift'] });
   await expect(page.locator('.tempo [data-skip="1"]')).toHaveAttribute('aria-pressed', 'true');
   await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 90000 });
   const d1 = await page.evaluate(() => Math.floor(window.__st.day));

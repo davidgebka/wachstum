@@ -152,7 +152,7 @@ Grundlage sind die Punkte 54 bis 73 in [spieletest-3.md](spieletest-3.md) (Handy
 - Jede Region beginnt am Anfang ihres Jahrzehnts, die Weltkarte und die Gartenliste zeigen das laufende Jahr (60). Mit dabei: Zeitkatalog nach „war es technisch möglich?“ durchsehen, Regel 5 im Regelwerk, Texte und Dossiers mit Jahreszahlen, Test für alte Spielstände.
 - Weltkarte am Handy auf einem Bildschirm: ohne Legende (58), ohne „bald“, beim Antippen steht „geplant“ (57); bei „Meine Gärten“ wird die Karte ein schmaler Streifen und nur die Liste scrollt (59); seitlich ohne Ende (56, zuletzt, weil am heikelsten mit dem Zoom).
 
-**Rechner nachziehen (David, 25.12.):** S2a galt nur fürs Handy. Am Rechner stehen noch die breite Leiste und drei Reihen Textknöpfe. Ein Klick-Entwurf mit drei Aufteilungen (Zeichen links, rechts oder unten) ist entschieden (David, 25.12.: **C, die Zeichen unten**). Kommt vor T4 als `v0.81`:
+**Rechner nachziehen (`v0.81`) ✅:** S2a galt nur fürs Handy. David hat aus drei Aufteilungen **C, die Zeichen unten**, gewählt (25.12.). Regeln dazu in `docs/stil/oberflaeche.md`:
 - Eine Oberfläche für beide: dieselben Zeichen, dieselbe Karte, dasselbe Blatt, der Garten füllt das Bild.
 - Das Blatt schwebt daneben, der Garten rückt zur Seite; Name des Zeichens beim Darüberfahren.
 - Echtes Wetter und Kalender gehören ins Menü, nicht in den Editor für die Gartengröße.

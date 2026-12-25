@@ -221,7 +221,7 @@ const renderPlant = (c, d) => {
 // Handy: Was und Wann brauchen die ganze Leiste; bei der Fläche ist der Garten wieder zu sehen
 const plOben = () => {
   const P = plS();
-  if (matchMedia('(max-width:820px) and (max-aspect-ratio:5/4)').matches) { if (P.s > 1 && st.sheetMin !== SH_FULL) { P.halb = true; setSheet(SH_FULL); } else if (P.s === 1 && P.halb) { P.halb = false; setSheet(SH_HALF); } }
+  if (mq.matches) { if (P.s > 1 && st.sheetMin !== SH_FULL) { P.halb = true; setSheet(SH_FULL); } else if (P.s === 1 && P.halb) { P.halb = false; setSheet(SH_HALF); } }
   refresh(true); $('#secPlant').scrollTop = 0;
 };
 ACT.plGeh = (el) => { const P = plS(); P.s = +el.dataset.s; P.info = null; if (P.s === 1) P.ab = null; plOben(); };

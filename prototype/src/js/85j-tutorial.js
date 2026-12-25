@@ -13,7 +13,7 @@ const tutNow = () => ({
   r: typeof RAST !== 'undefined' && !!RAST.on
 });
 const regnet = (d) => WX.rain[dI(d)] >= 0.5;
-const amZeitKnopf = () => (mq.matches ? 'Unten bei der Uhr lässt „Vorspulen“' : '„Vorspulen“ lässt');
+const amZeitKnopf = () => 'Unten bei der Uhr lässt „Vorspulen“';
 const pauseN = () => (REG.pause && REG.pause.kopf) || 'Pause machen';
 // k: Kennung, die der Schritt freischaltet · auch: weitere · done(Anfang, jetzt): geschafft? · gut: Text, während die Figur es noch tut
 // garten: Schritt zeigt den ganzen Garten. „Weiter“ gibt es in jedem Schritt, „Tutorial beenden“ schaltet alles frei.
@@ -29,7 +29,7 @@ const TUTS = {
   kompost: { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Düngen“ oder im Garten auf den Komposthaufen.', done: (b, n) => n.c > b.c, gut: 'Gut so! Das freut den Boden.' },
   wuenschen: { k: 'wuenschen', t: 'Wunschgemüse', x: () => 'Was möchtest du dieses Jahr ernten? Tippe auf „Wünschen“ und such dir bis zu drei aus. Zur Säzeit erinnere ich dich.', done: (b, n) => n.z > b.z, garten: true },
   // Schluss in „Gärtnern“ (X6): kein Zeiger, kein Handgriff, nur wie es weitergeht
-  schluss: { k: 'planen', t: 'Das war’s, der Garten gehört dir', x: () => '' + (mq.matches ? 'Unten ganz links stehen alle Aufgaben und Ziele, der Hammer öffnet Beete, Bäume und Deko.' : 'Unter „Aufgaben“ steht, was ansteht, und darunter Ziele zum Antippen. Beete, Bäume und Deko findest du unter „Garten“ bei „Bauen“.') + (stufenAn() ? ' Mit jedem geschafften Ziel wächst deine Stufe, dann kommt Neues dazu.' : ' Alles andere zeige ich dir, wenn es so weit ist.'), garten: true, ende: true }
+  schluss: { k: 'planen', t: 'Das war’s, der Garten gehört dir', x: () => '' + 'Unten ganz links stehen alle Aufgaben und Ziele, der Hammer öffnet Beete, Bäume und Deko.' + (stufenAn() ? ' Mit jedem geschafften Ziel wächst deine Stufe, dann kommt Neues dazu.' : ' Alles andere zeige ich dir, wenn es so weit ist.'), garten: true, ende: true }
 };
 // Zwei Wege: Im bepflanzten Garten wird bald geerntet. Wer selbst anlegt, sät erst weiter; die erste Ernte erklärt später eine Karte (85z-einmal.js).
 const TUTWEG = { take: ['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost', 'wuenschen', 'schluss'], fresh: ['saeen', 'wetter', 'giessen', 'saat2', 'rast', 'kompost', 'wuenschen', 'schluss'] };
@@ -65,7 +65,7 @@ const tutNext = () => {
   if (st.tut == null) return;
   const i = st.tut.i + 1; tutWart = 0; if (i >= tutWeg(st.tut.v).length) { tutEnd(true); return; }
   st.tut = tutAt(i, st.tut.v); tutB = Object.assign({ i }, tutNow()); tutTxt = ''; // Anfang sofort merken, sonst zählt ein schneller Handgriff nicht
-  if (mq.matches) tab('plant');
+  tab('plant');
   if (tutS().garten && st.lvl !== 'garden') goGarden(); // die Figur steht im Garten, nicht im Beetbild
   tutShow(); renderPanel(); $('#secPlant').scrollTop = 0; save();
 };
@@ -99,7 +99,7 @@ figRing.onclick = () => { const x = OBJX.find((o) => o.k === 'fig'), m = x && x.
 // Schritte, in denen gesät wird: ein angetipptes Beet öffnet gleich ein freies Feld
 const tutSaet = () => { const S = tutS(); return !!S && S.k === 'saeen'; };
 const freiesFeld = (b) => b.cells.find((c) => !phaseOf(c, st.day) && !c.plan.some((p) => p.a > st.day)) || b.cells.find((c) => !phaseOf(c, st.day));
-const beetZiel = (n) => (mq.matches && !blattAuf() ? lbls[n] : document.querySelector('.czBed[data-bed="' + n + '"]')); // am Handy ist die Liste zu, dort zeigt es auf das Schild im Garten
+const beetZiel = (n) => (!blattAuf() ? lbls[n] : document.querySelector('.czBed[data-bed="' + n + '"]')); // am Handy ist die Liste zu, dort zeigt es auf das Schild im Garten
 const tutFreiBeet = () => { const b = BEDS.slice().sort((x, y) => y.cells.filter((c) => !phaseOf(c, st.day)).length - x.cells.filter((c) => !phaseOf(c, st.day)).length)[0]; return b && freiesFeld(b) && beetZiel(b.n); };
 // liegt der Knopf in einem anderen Bereich, zeigt das Tutorial auf dessen Reiter (Ernten ohne Reifes: „Zeit“, dort auf Vorspulen)
 const tutBereich = (k) => { const t = { ernten: czTasks(Math.floor(st.day)).some((x) => /^harvest/.test(x.act)) ? 'heute' : 'zeit', kompost: 'garten', wuenschen: 'heute' }[k]; if (!t) return null; const e = [...document.querySelectorAll((st.sideTab === t && !(mq.matches && !blattAuf())) || (t === 'zeit' && zeitUnten()) ? (t === 'zeit' ? '[data-skip]' : '.none') : '.sideTabs [data-st=' + t + ']')].find((x) => x.getClientRects().length); return e || null; };
@@ -124,7 +124,7 @@ const tutBegin = (fresh) => {
   if (fresh) { CMD.fresh(); st.day = 80; st.seen = 80; lastDay = 80; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = beetN(b); }); }
   st.tut = tutAt(0, fresh ? 'fresh' : undefined); st.t0 = [st.year, Math.floor(st.day)]; tutB = null; tutTxt = ''; czSkip = null; setSpeed(0);
   if (st.lvl !== 'garden') goGarden();
-  updWheel(); refresh(true); tutShow(); save(); if (mq.matches) tab('plant');
+  updWheel(); refresh(true); tutShow(); save(); tab('plant');
 };
 // Einmalige Regionsbegrüßung (REG.intro), falls noch nicht gesehen
 const regIntroMaybe = () => {

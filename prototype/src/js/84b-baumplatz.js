@@ -50,7 +50,7 @@ const placeText = (s) => { const i = s.indexOf('. '); $('#placeT').innerHTML = i
 const tpBar = () => {
   const el = $('#placeBar'); el.style.display = treePlace ? 'flex' : 'none';
   // am Handy macht beim Platzwählen alles andere Platz: der ganze Garten ist frei zum Antippen
-  if (document.body.classList.toggle('platzwahl', !!treePlace) !== platzVor) { platzVor = !!treePlace; if (mq.matches) { resize(); if (st.lvl === 'garden') { goGarden(); if (platzVor) pzBlick(); } } }
+  if (document.body.classList.toggle('platzwahl', !!treePlace) !== platzVor) { platzVor = !!treePlace; { resize(); if (st.lvl === 'garden') { goGarden(); if (platzVor) pzBlick(); } } }
   if (!treePlace) return; if (objAt) objClose();
   $('#placeDreh').hidden = !(treePlace.gen && treePlace.gen.dreh);
   const p = treePlace.pick;

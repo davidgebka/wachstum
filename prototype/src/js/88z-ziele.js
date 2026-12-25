@@ -3,7 +3,7 @@
 const ZIELHIN = {
   beet: ['Zum Beet', () => { const b = BEDS.find((x) => freiesFeld(x)) || BEDS[0]; if (b) focusBed(b.n); }],
   heute: ['Zu den Aufgaben', () => { if (st.lvl !== 'garden') goGarden(); tab('heute'); $('#secPlant').scrollTop = 0; }],
-  garten: ['In den Garten', () => { goGarden(); if (mq.matches) { tab('garten'); setSheet(SH_HALF); } }],
+  garten: ['In den Garten', () => { goGarden(); tab('garten'); setSheet(SH_HALF); }],
   natur: ['Zu „Bauen“', () => ACT.bauen('Bäume & Natur')], boden: ['Zu „Bauen“', () => ACT.bauen('Beete & Boden')], tiere: ['Zu den Nutztieren', () => (nutzAlle().length ? ACT.nutz() : ACT.bauen('Nutztiere'))],
   rezepte: ['Zu den Rezepten', () => czColl()], tueten: ['Zur Samensammlung', () => collAll()], vogel: ['Ins Vogelbuch', () => birdBook()], wunsch: ['Wünschen', () => ACT.czWish()],
   glas: ['Zu „Bauen“', () => ACT.bauen('Glashaus')], tisch: ['Zum Tisch', () => tischDialog()], samen: ['Zum Samenkasten', () => samDialog()], mauern: ['Zu den Mauern', () => mauerDialog()], vorrat: ['Zu den Vorräten', () => haltDialog()], kisten: ['Zu den Kisten', () => kistenDialog()]

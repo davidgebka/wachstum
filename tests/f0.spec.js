@@ -1,6 +1,6 @@
 // Etappe F0 (docs/archiv/roadmap-bis-v0.45.md): acht gemeldete Fehler, je Fehler mindestens ein Test. Nummern wie in der Roadmap.
 const { test, expect } = require('@playwright/test');
-const { open, reiter, stufe } = require('./helpers');
+const { open, reiter, stufe, tempo } = require('./helpers');
 const { REGIONEN, jeRegion } = require('./pruefregionen');
 const inRegion = (page, k) => page.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); localStorage.setItem('wachstum-intro-' + r, '1'); }, k);
 const gaertnern = async (page, day) => { await page.evaluate((d) => { if (d) window.__st.day = d; window.__st.chrAuto = 0; window.__api.uiMode('cozy'); }, day); await page.waitForTimeout(400); };
@@ -150,7 +150,7 @@ test('#32 „Während du weg warst“ sperrt nichts: Garten und Leiste bleiben b
   expect(await page.evaluate(() => document.querySelector('#away').matches(':modal'))).toBe(false);
   await reiter(page, 'garten'); // Klick geht durch, nichts liegt darüber
   await expect(page.locator('.sideTabs [data-st=garten]')).toHaveAttribute('aria-selected', 'true');
-  await page.click('.tempo [data-s="0.05"]');
+  await tempo(page, '[data-s="0.05"]');
   expect(await page.evaluate(() => window.__st.speed)).toBe(0.05);
   await expect(page.locator('#away')).toBeHidden(); // der Tipp daneben hat den Bericht zugleich geschlossen (v0.43)
   await zeigen(); await page.keyboard.press('Escape');

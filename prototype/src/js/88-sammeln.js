@@ -26,8 +26,8 @@ const noteKurz = (root) => root.querySelectorAll('.note:not([data-k])').forEach(
   n.dataset.k = '1'; if (n.textContent.length < 190 || n.querySelector('button,input,select,a,details,svg,canvas') || /grid/.test(getComputedStyle(n.parentElement).display)) return;
   n.classList.add('kurz'); const b = document.createElement('button'); b.type = 'button'; b.className = 'nMehr'; b.textContent = 'Mehr dazu'; b.setAttribute('aria-expanded', 'false'); b.onclick = () => { const zu = n.classList.toggle('kurz'); b.textContent = zu ? 'Mehr dazu' : 'Weniger'; b.setAttribute('aria-expanded', String(!zu)); }; n.after(b);
 });
-// Fenster, in denen jede Änderung sofort gilt: unten steht am Handy fest „Fertig“ mit dem Hinweis dazu (Punkte 15 und 17)
-const dlgFertig = () => mq.matches && $('#dlgIn').insertAdjacentHTML('beforeend', '<div class="btnrow fertig"><span>Alles ist gespeichert</span><button class="btn" data-x="close">Fertig</button></div>');
+// Fenster, in denen jede Änderung sofort gilt: unten steht fest „Fertig“ mit dem Hinweis dazu (Punkte 15 und 17)
+const dlgFertig = () => $('#dlgIn').insertAdjacentHTML('beforeend', '<div class="btnrow fertig"><span>Alles ist gespeichert</span><button class="btn" data-x="close">Fertig</button></div>');
 // Geht es weiter unten weiter? Dann blendet der untere Rand aus und ein Pfeil zeigt hin (.mehr in shell.html)
 [[dlg, $('#dlgIn')], [$('#away'), $('#awayIn')], [$('#seedSheet'), $('#seedSheet')]].forEach(([wo, el]) => {
   let q = 0; const zeig = () => { q = 0; if (el.id === 'dlgIn') noteKurz(el); wo.classList.toggle('mehr', el.scrollHeight - el.scrollTop - el.clientHeight > 14); }, bald = () => { if (!q) q = requestAnimationFrame(zeig); };
@@ -37,11 +37,9 @@ const dlgFertig = () => mq.matches && $('#dlgIn').insertAdjacentHTML('beforeend'
 // ms: schließt sich nach dieser Zeit allein, außer jemand liest gerade darin (Maus darüber, angetippt oder mit Tab angesteuert)
 const karteEl = $('#away'); let karteClose = null, karteT = 0;
 const karteZu = () => karteEl.close();
-// Am Rechner steht die Karte in der Seitenleiste über den Aufgaben, so bleibt der Garten frei; am Handy und beim Zuschauen über dem Garten
-const karteOrt = () => { const leiste = !mq.matches && !st.watch, wo = leiste ? aside : document.body; if (karteEl.parentNode !== wo) { if (leiste) aside.insertBefore(karteEl, $('#secPlant')); else wo.appendChild(karteEl); } };
 const karte = (html, bind, onClose, ms) => {
   clearTimeout(karteT); { const f = karteClose; karteClose = null; if (f) f(); }
-  $('#awayIn').innerHTML = html; dlgHead($('#awayIn')); karteClose = onClose || null; if (bind) bind($('#awayIn')); if (!karteEl.open) { karteOrt(); karteEl.show(); } $('#awayIn').scrollTop = 0; toastLage(); // eine Meldung, die schon steht, macht der Karte Platz
+  $('#awayIn').innerHTML = html; dlgHead($('#awayIn')); karteClose = onClose || null; if (bind) bind($('#awayIn')); if (!karteEl.open) karteEl.show(); $('#awayIn').scrollTop = 0; toastLage(); // eine Meldung, die schon steht, macht der Karte Platz
  
   if (ms) karteT = setTimeout(karteZu, ms);
 };
@@ -50,11 +48,9 @@ karteEl.addEventListener('keydown', () => clearTimeout(karteT));
 karteEl.addEventListener('close', () => { if (karteEl.open) return; toastLage(); clearTimeout(karteT); const f = karteClose; karteClose = null; if (f) f(); });
 karteEl.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-x="close"]')) karteZu(); });
 // Ein Tipp daneben schließt jede Karte, die nur informiert; mit einer Frage darin ([data-w]) bleibt sie, bis geantwortet ist
-// (in der Seitenleiste erst mit dem fertigen Klick, sonst rutscht das Angetippte unter dem Finger weg)
 let karteSah = false; addEventListener('pointerdown', () => { karteSah = karteEl.offsetHeight > 0; }, true); // eine Karte, die hinter einem Menü wartet, schließt der Tipp daneben nicht
 const karteNeben = (e) => { if (karteEl.open && karteSah && !dlg.open && !karteEl.contains(e.target) && !karteEl.querySelector('[data-w]')) karteZu(); };
-addEventListener('pointerdown', (e) => { if (karteEl.parentNode !== aside) karteNeben(e); }, true);
-addEventListener('click', (e) => { if (karteEl.parentNode === aside) karteNeben(e); }, true);
+addEventListener('pointerdown', karteNeben, true);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && karteEl.open && !dlg.open) karteZu(); });
 dlg.addEventListener('close', () => { if (!dlg.open) document.body.appendChild($('#toast')); }); // Meldungen liegen sonst hinter dem Fenster
 dlg.addEventListener('close', () => { if (!dlg.open) dlgZu(); });
@@ -66,10 +62,10 @@ const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'
 const toastLage = () => {
   const el = $('#toast'), unten = (s) => { const b = $(s); if (!b) return 0; const r = b.getBoundingClientRect(); return r.height > 1 && r.top < innerHeight / 3 && getComputedStyle(b).visibility !== 'hidden' ? r.bottom : 0; /* am Handy stehen die Ansichten unten */ };
   // Handy: Meldungen haben oben ihren festen Platz, unter Ort und Datum. Unten liegen Leiste, Menü und Knöpfe, da wären sie im Weg.
-  const oben = mq.matches && !dlg.open, B = dlg.open ? null : stageEl.getBoundingClientRect(); el.classList.toggle('oben', oben);
+  const oben = !dlg.open, B = dlg.open ? null : stageEl.getBoundingClientRect(); el.classList.toggle('oben', oben);
   el.style.left = B ? Math.round(B.left + B.width / 2) + 'px' : ''; el.style.maxWidth = B ? Math.round(Math.min(B.width - 32, 560)) + 'px' : ''; // mittig über dem Garten, nie über der Seitenleiste
   if (oben) { el.style.bottom = ''; el.style.top = Math.round(Math.max(56, ...['#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#away', '.chips'].map(unten)) + 10) + 'px'; return; }
-  const co = $('#coach').getBoundingClientRect(), eng = co.height > 1 && innerHeight < 500; el.style.top = ''; let bot = 0; /* Handy quer: unter der Einführung bleibt nur der untere Rand */ ['#brushBar', '#placeBar', '#strip', '#legBar', '#sunBar', '#schnell'].forEach((s) => { const b = $(s); if (b && (s !== '#schnell' || (stageEl.clientWidth < 860 && !eng)) && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
+  el.style.top = ''; let bot = Math.round(innerHeight - dlg.getBoundingClientRect().bottom + 16); /* im Fenster, sonst schneidet sein Rand sie ab */ ['#brushBar', '#placeBar', '#legBar', '#sunBar'].forEach((q) => { const b = $(q); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
   el.style.bottom = bot ? bot + 'px' : '';
 };
 const toast = (t, fn, label, ms, vorn) => { // ms 0: nicht unter „Zuletzt gemeldet“ merken · vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach

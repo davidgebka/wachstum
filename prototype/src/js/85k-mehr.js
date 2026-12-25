@@ -83,7 +83,7 @@ ACT.sysMenu = () => {
     + '<div class="mehrGrp">Einstellungen</div><div class="tourPick">'
     + '<button data-sm="stufen"><b>Gärtner-Stufe: ' + GSTUFE[gstufe()] + '</b><span>' + (stufenAn() ? 'Was dazugekommen ist, was als Nächstes kommt, alles freischalten' : 'Alles ist frei. Hier kannst du mit Stufen spielen') + '</span></button>'
     + (!GIBT.wasser ? '' : '<button data-sm="autoW"><b>' + (autoWater ? GIESSER[3] : 'Ich gieße selbst') + '</b><span>Tippen zum Umschalten</span></button>')
-    + '<button data-sm="realwx"><b>Echtes Wetter laden</b><span>Wetterdaten und 7-Tage-Vorhersage für ' + esc(locNow().n) + '</span></button>'
+    + '<button data-sm="realwx"><b>Echtes Wetter laden</b><span>Messwerte und Vorhersage für ' + esc(locNow().n) + ' von Open-Meteo. Gesendet wird nur die Lage des Orts</span></button>'
     + '<button data-sm="realCal"><b>Echter Kalender ' + (st.realCal ? '(an)' : '(aus)') + '</b><span>Das Gartenjahr folgt dem heutigen Datum</span></button>'
     + '</div>'
     + '<div class="mehrGrp">Hilfe & Info</div><div class="note">Was macht dieser Knopf? Mit der Maus kurz darauf bleiben, auf dem Handy lange drücken.</div><div class="tourPick">'

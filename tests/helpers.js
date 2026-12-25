@@ -21,20 +21,24 @@ const open = async (page, opt = {}) => {
   // die Gießfrage kommt im Spiel beim ersten trockenen Tag; in den Tests nur, wo sie geprüft wird
   // ebenso die einmaligen Hinweise für neue Spiele (85z-einmal.js, geprüft in etappe-x.spec.js)
   await page.evaluate((lass) => { window.__st.speed = 0; window.__st.wAsk = 1; if (!lass) delete window.__st.gloss.x_neu; }, !!opt.keepTour);
+  // Das Blatt ist beim Start zu. Die meisten Tests arbeiten darin, also gleich öffnen; mit { blatt: false } bleibt es zu
+  if (!opt.keepTour && opt.blatt !== false && (page.viewportSize() || {}).width > 820) await page.evaluate(() => { if (window.__st.sheetMin === 1) window.__api.tx((o) => o.setSheet(0)); });
   return errors;
 };
 // Oberfläche v2 (21.12.): Bereiche der Seitenleiste, Menüs und Ansicht. Tests gehen denselben Weg wie die Spielenden.
-// heute, garten, buecher, zeit; am Handy schließt ein zweiter Tipp das Blatt, deshalb nur tippen, wenn der Bereich noch nicht offen ist
-const reiter = async (page, k) => { if (!(await page.evaluate((q) => document.querySelector('#sheetTog').offsetParent && window.__st.sheetMin !== 1 && window.__st.lvl === 'garden' && document.querySelector('.sideTabs [data-st=' + q + ']').getAttribute('aria-selected') === 'true', k))) await page.click('.sideTabs [data-st=' + k + ']'); };
+// heute, garten, buecher, zeit; ein zweiter Tipp schließt das Blatt, deshalb nur tippen, wenn der Bereich noch nicht offen ist
+const reiter = async (page, k) => { if (!(await page.evaluate((q) => window.__st.sheetMin !== 1 && window.__st.lvl === 'garden' && document.querySelector('.sideTabs [data-st=' + q + ']').getAttribute('aria-selected') === 'true', k))) await page.click('.sideTabs [data-st=' + k + ']'); };
 const menue = async (page, k) => { await page.click('#infoBtn'); await page.click('#dlg [data-sm=' + k + ']'); }; // „⋯“: chrEdit, darst, autoW, info …
 const bauen = async (page, titel) => { await reiter(page, 'garten'); await page.click('#secPlant [data-act=bauen]'); await page.locator('#dlg .tourPick button', { has: page.locator('b', { hasText: titel }) }).first().click(); };
 const ansicht = async (page) => { if (!(await page.locator('#czNav2').isVisible())) await page.click('#czViewTog'); }; // Folgen, Klang, Abend
-// Stufe wechseln: am Rechner über den Schalter mit vier Knöpfen, am Handy steht dafür der eine Modus-Knopf (geprüft in handy.spec.js)
+// Stufe wechseln: Auf dem Schirm steht der eine Modus-Knopf (Durchschalten geprüft in handy.spec.js); hier direkt zur gewünschten Stufe
 const stufe = async (page, m) => { const b = page.locator('#modeSeg [data-m=' + m + ']'); if (await b.isVisible()) await b.click(); else await b.evaluate((e) => e.click()); };
 // „Rückgängig“ in der Meldung: direkt auslösen, weil die Meldung auf langsamen Rechnern schon ausgeblendet ist, bis der Klick ankommt
 const rueckgaengig = (page) => page.evaluate(() => document.querySelector('#toast button').click());
 // Wege abkürzen: die Figur steht einen halben Meter vor dem Ziel und geht nur den Rest; bis fn etwas liefert
 const naeher = (page) => page.evaluate(() => window.__api.tx((o) => { const F = o.FIG, n = F.path.length; if (!n || F.mow) return; const [x, z] = F.path[n - 1], [a, b] = n > 1 ? F.path[n - 2] : [F.x, F.z], d = Math.hypot(x - a, z - b); if (n === 1 && d < 0.6) return; const k = Math.min(1, 0.5 / (d || 1)); F.x = x + (a - x) * k; F.z = z + (b - z) * k; F.path = [[x, z]]; }));
 const amZiel = async (page, fn, arg, ms = 90000) => { const t0 = Date.now(); for (;;) { if (await page.evaluate(fn, arg)) return; if (Date.now() - t0 > ms) throw new Error('Figur kommt nicht an: ' + fn); await naeher(page); await page.waitForTimeout(100); } };
+// Tempo: die Knöpfe stehen im Bereich „Zeit“ des Blatts
+const tempo = async (page, sel, opt) => { await reiter(page, 'zeit'); await page.click('.tempo ' + sel, opt); };
 const panelText = (page) => page.evaluate(() => document.querySelector('#secPlant').innerText);
-module.exports = { open, panelText, reiter, menue, bauen, ansicht, stufe, rueckgaengig, amZiel };
+module.exports = { open, panelText, reiter, menue, bauen, ansicht, stufe, tempo, rueckgaengig, amZiel };

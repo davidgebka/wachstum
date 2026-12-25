@@ -1,14 +1,24 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.80",
+  "version": "0.81",
   "datum": "2026-12-25",
   "neu": [
-    "Der Helfer im Garten hat vier Formen: auf Rollen, Roboterhund, Geländewagen mit Greifarmen oder Drohne. Du kannst jederzeit wechseln, er arbeitet immer gleich.",
-    "Tiere und Roboter haben ein eigenes Fenster im Menü. Du kommst auch hin, wenn du ein Tier oder den Roboter im Garten antippst.",
-    "Figur anpassen ist aufgeräumt: Ansicht, Wetter, Würfeln und Rückgängig sind vier Zeichen unter dem Bild.",
-    "New York: Der Schutt fährt jetzt sichtbar mit der Schubkarre auf den Bürgersteig."
+    "Am Rechner sieht das Spiel jetzt aus wie am Handy: Der Garten füllt das Bild, unten in der Mitte stehen fünf Zeichen.",
+    "Ein Zeichen öffnet rechts ein Blatt, und der Garten rückt zur Seite. Ein zweiter Klick, das × oder Esc schließt es wieder.",
+    "Die nächste Aufgabe und das Wichtigste zum Beet stehen auch am Rechner auf einer kleinen Karte über den Zeichen.",
+    "Echtes Wetter und echter Kalender stehen nur noch im Menü."
   ],
   "frueher": [
+    {
+      "version": "0.80",
+      "datum": "2026-12-25",
+      "neu": [
+        "Der Helfer im Garten hat vier Formen: auf Rollen, Roboterhund, Geländewagen mit Greifarmen oder Drohne. Du kannst jederzeit wechseln, er arbeitet immer gleich.",
+        "Tiere und Roboter haben ein eigenes Fenster im Menü. Du kommst auch hin, wenn du ein Tier oder den Roboter im Garten antippst.",
+        "Figur anpassen ist aufgeräumt: Ansicht, Wetter, Würfeln und Rückgängig sind vier Zeichen unter dem Bild.",
+        "New York: Der Schutt fährt jetzt sichtbar mit der Schubkarre auf den Bürgersteig."
+      ]
+    },
     {
       "version": "0.79",
       "datum": "2026-12-25",

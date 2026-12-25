@@ -1,6 +1,6 @@
 // Etappe 2: drei Stufen (Zuschauen, Gärtnern, Planen) und Tutorial mit Freischalten über Kennungen
 const { test, expect } = require('@playwright/test');
-const { open, stufe } = require('./helpers');
+const { open, stufe, reiter } = require('./helpers');
 const { rechner } = require('./rechnen');
 
 const ALLE = ['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost', 'wuenschen', 'planen', 'baeume', 'zuschauen', 'nisthilfe', 'rundgang', 'jahr', 'pflege', 'wasser'];
@@ -24,7 +24,7 @@ test('Drei Stufen: Umschalter, Abbildung auf Modus und Zuschauen, Modelldaten bl
   const d0 = await page.evaluate(() => [window.__api.modelData(), window.__api.simHash()]);
   const pressed = () => page.evaluate(() => [...document.querySelectorAll('#modeSeg button')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.m));
   expect(await pressed()).toEqual(['plan']);
-  await page.click('#modeSeg [data-m=cozy]');
+  await stufe(page, 'cozy');
   expect(await page.evaluate(() => [window.__st.mode, window.__st.watch, window.__api.stufe()])).toEqual(['cozy', false, 'cozy']);
   expect(await pressed()).toEqual(['cozy']);
   // In Zuschauen arbeitet die Figur von selbst und ändert so den Garten. Hier geht es nur um das Umschalten:
@@ -50,7 +50,7 @@ test('Drei Stufen: alte Spielstände werden abgebildet (Planung, Cozy mit Zuscha
 
 test('Drei Stufen: die Stufe gilt im Profil, also auch in einer zweiten Region', async ({ page }) => {
   const errors = await open(page);
-  await page.click('#modeSeg [data-m=watch]');
+  await stufe(page, 'watch');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('watch');
   await page.evaluate(() => { window.__api.save(); window.__api.switchRegion('lig'); });
   await page.waitForFunction(() => window.__api && window.__st && window.__api.profilReg() === 'lig');
@@ -84,12 +84,11 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   let s = await tut(page);
   expect(s.tut).toEqual({ i: 0, fr: ['saeen'], v: 'fresh' }); expect(s.frei).toEqual(['saeen']);
   await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 8');
-  // gesperrt: gießen, Planen und Zuschauen; diese Knöpfe sind noch nicht zu sehen
-  await page.locator('.czBed:not(:has(em))').first().click();
+  // gesperrt: gießen, Planen und Zuschauen; der Modus-Knopf schaltet noch nicht dorthin
+  await reiter(page, 'garten'); await page.locator('.czBed:not(:has(em))').first().click();
   await expect(page.locator('.czAct[data-t=water].gesperrt').first()).toBeHidden();
-  await expect(page.locator('#modeSeg [data-m=plan]')).toBeHidden();
-  expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy');
-  await expect(page.locator('#modeSeg [data-m=watch]')).toBeHidden();
+  for (const m of ['plan', 'watch']) await expect(page.locator('#modeSeg [data-m=' + m + ']')).toHaveClass(/gesperrt/);
+  await page.click('#modeBtn'); await page.waitForTimeout(900);
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy');
   // 1 säen, wie ein Mensch
   await page.locator('.czCell[aria-label^="frei"]').first().click();
@@ -123,7 +122,7 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   await page.waitForFunction(() => window.__api.tut().tut.i === 7);
   s = await tut(page); expect(s.frei).toEqual(ALLE.slice(0, 8)); await expect(page.locator('#coach')).toContainText('der Garten gehört dir');
   // 8 Schluss in „Gärtnern“ (Etappe X, X6; vorher zeigte er auf „Planen“). Wer gleich nach „Planen“ wechselt, beendet ihn auch, alles frei
-  await page.click('#modeSeg [data-m=plan]');
+  await stufe(page, 'plan');
   s = await tut(page); expect(s.tut).toBeNull(); expect(s.frei).toEqual(ALLE); expect(s.gesperrt).toEqual([]);
   expect(await page.evaluate(() => window.__api.stufe())).toBe('plan');
   await expect(page.locator('#coach')).toBeHidden();
@@ -159,8 +158,8 @@ test('Tutorial: alter Spielstand und Profil ohne Tutorialfeld gelten als „alle
 
 test('Tutorial: findet ein Element über seine Kennung, auch wenn es im DOM verschoben wurde', async ({ page }) => {
   const errors = await open(page);
-  await page.click('#modeSeg [data-m=cozy]');
-  expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ m: 'plan', parent: 'modeSeg' });
+  await stufe(page, 'cozy');
+  expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ parent: 'wetterZ' });
   // der Knopf zieht um: in ein ganz anderes Element
   await page.evaluate(() => { const d = document.createElement('div'); d.id = 'umzug'; document.body.appendChild(d); d.appendChild(document.querySelector('#modeSeg [data-m=plan]')); });
   expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ m: 'plan', parent: 'umzug' });

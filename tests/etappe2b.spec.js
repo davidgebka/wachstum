@@ -1,6 +1,6 @@
 // Etappe 2b, Interface-Review Teil 2, direkte Korrekturen A1 bis A5 (docs/stil/meldungen.md)
 const { test, expect } = require('@playwright/test');
-const { open, reiter, ansicht, stufe, bauen, rueckgaengig } = require('./helpers');
+const { open, reiter, ansicht, stufe, bauen, rueckgaengig, tempo } = require('./helpers');
 const { rechner } = require('./rechnen');
 
 const frisch = (page) => page.addInitScript(() => { if (sessionStorage.getItem('e2neu')) return; sessionStorage.setItem('e2neu', '1'); try { localStorage.clear(); } catch (e) { /* egal */ } });
@@ -79,7 +79,7 @@ test('A3, B2, C1 Wörter: Nisthilfe, Versetzen, Vesper machen, Verben auf den Ka
   await page.evaluate(() => window.__api.uiMode('cozy'));
   await page.evaluate(() => window.__api.focus(0)); await page.evaluate(() => document.querySelector('#backG').click());
   await page.waitForTimeout(400);
-  await page.locator('#secPlant [data-act=collAll]').click();
+  await reiter(page, 'buecher'); await page.locator('#secPlant [data-act=collAll]').click();
   await expect(page.locator('#dlgT')).toHaveText('Samensammlung und Ziele');
   await page.locator('#dlg .dlgX').click();
   await reiter(page, 'garten');
@@ -159,8 +159,8 @@ test.describe('Teil 3a B1 Zeitbedienung', () => {
     const errors = await open(page);
     for (const m of ['plan', 'cozy', 'watch']) {
       await wechsel(page, m);
-      if (m === 'watch') { await expect(page.locator('#secPlant')).toBeHidden(); await expect(page.locator('.tempo')).toBeHidden(); await expect(page.locator('#modeSeg')).toBeVisible(); await expect(page.locator('#infoBtn')).toBeVisible(); continue; } // ruhiger Modus: vom Panel bleiben nur Stufen und Menü
-      if (m === 'plan') await reiter(page, 'zeit'); // beim Spielen steht das Tempo am Rechner immer unten
+      if (m === 'watch') { await expect(page.locator('#secPlant')).toBeHidden(); await expect(page.locator('.tempo')).toBeHidden(); await expect(page.locator('#modeBtn')).toBeVisible(); await expect(page.locator('#infoBtn')).toBeVisible(); continue; } // ruhiger Modus: vom Panel bleiben nur Stufen und Menü
+      await reiter(page, 'zeit');
       const t = await page.locator('.tempo button').evaluateAll((b) => b.map((x) => [x.textContent.trim(), x.getBoundingClientRect().width > 0]));
       expect(t, m).toEqual([['Pause', true], ['Spielen', true], ['Schnell', true], ['Vorspulen', true]]);
       expect(await page.locator('#wheel').isVisible(), m).toBe(m === 'plan');
@@ -181,7 +181,7 @@ test.describe('Teil 3a B1 Zeitbedienung', () => {
     await open(page);
     await wechsel(page, 'plan');
     await page.evaluate(() => { window.__st.day = 60; });
-    await page.click('.tempo [data-skip="1"]');
+    await tempo(page, '[data-skip="1"]');
     await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 90000 });
     expect(await page.evaluate(() => window.__st.day)).toBeGreaterThan(61);
   });
@@ -261,14 +261,18 @@ test.describe('Teil 3a B5 Dialoge', () => {
 });
 
 test.describe('Teil 3a C3, C4 am Rechner', () => {
-  test('Tag, Wetter und Pause stehen am Rechner nur einmal, der Reiter „Zeit“ nur in Planen', async ({ page }) => {
+  test('Am Rechner dieselbe Leiste unten: ein Zeichen öffnet das Blatt, der Garten rückt zur Seite, noch ein Tipp schließt es', async ({ page }) => {
     await gaertnern(page);
     await page.evaluate(() => { window.__st.speed = 0; });
-    await expect(page.locator('#tempoBtn')).toBeHidden(); await expect(page.locator('.tempo [data-s="0"]:visible')).toHaveCount(1);
-    await expect(page.locator('.czDay')).toBeVisible(); await expect(page.locator('#dateLine .dZ:visible')).toHaveCount(0); await expect(page.locator('#dateLine')).toBeVisible();
-    await expect(page.locator('#tTime')).toBeHidden();
-    await stufe(page, 'plan'); await page.locator('#tTime').click(); await expect(page.locator('#wheel')).toBeVisible();
-    await stufe(page, 'cozy'); await expect(page.locator('#tHeute')).toHaveAttribute('aria-selected', 'true'); await expect(page.locator('#secPlant')).toBeVisible();
+    const lage = () => page.evaluate(() => { const r = (q) => { const b = document.querySelector(q).getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, w: b.width }; }; return { leiste: r('.sideTabs'), blatt: r('#secPlant'), garten: window.__api.tx((o) => o.proj(0, 0, 0)[0]) }; });
+    await page.evaluate(() => window.__api.tx((o) => o.setSheet(1)));
+    await expect(page.locator('#secPlant')).toBeHidden(); await expect(page.locator('#kurz')).toBeVisible(); await expect(page.locator('#tempoBtn')).toBeVisible(); await expect(page.locator('#modeBtn')).toBeVisible();
+    await expect.poll(async () => Math.abs((await lage()).garten - 640)).toBeLessThan(160); const zu = await lage();
+    expect(Math.abs((zu.leiste.l + zu.leiste.r) / 2 - 640)).toBeLessThan(2); expect(zu.leiste.b).toBeGreaterThan(770);
+    await page.click('#tGarten'); await expect(page.locator('#secPlant')).toBeVisible(); await expect(page.locator('#tGarten')).toHaveAttribute('aria-selected', 'true');
+    await expect.poll(async () => (await lage()).garten).toBeLessThan(zu.garten - 100); const auf = await lage(); expect(auf.blatt.l).toBeGreaterThan(auf.leiste.r); expect(auf.blatt.b).toBeLessThanOrEqual(800);
+    await page.click('#tGarten'); await expect(page.locator('#secPlant')).toBeHidden();
+    await stufe(page, 'plan'); await reiter(page, 'zeit'); await expect(page.locator('#wheel')).toBeVisible();
   });
   test('Beetpanel: Handgriffe in höchstens zwei Reihen, Würfel über den Beetbeschriftungen, Zellenraster erreichbar', async ({ page }) => {
     await gaertnern(page);
@@ -277,12 +281,12 @@ test.describe('Teil 3a C3, C4 am Rechner', () => {
     const tops = await page.evaluate(() => { document.querySelector('#secPlant').scrollTop = 0; return [...new Set([...document.querySelectorAll('.czAct')].map((e) => Math.round(e.getBoundingClientRect().top)))]; });
     expect(tops.length).toBeGreaterThan(1);
     expect(tops.length).toBeLessThanOrEqual(2);
-    const ende = await page.evaluate(() => { const sp = document.querySelector('#secPlant'); sp.scrollTop = 99999; const g = document.querySelector('.czGrid').getBoundingClientRect(), r = sp.getBoundingClientRect(), t = document.querySelector('#secTime').getBoundingClientRect(); return { gridUnten: g.bottom, panelUnten: r.bottom, zeitOben: t.top }; });
+    const ende = await page.evaluate(() => { const sp = document.querySelector('#secPlant'); sp.scrollTop = 99999; const g = document.querySelector('.czGrid').getBoundingClientRect(), r = sp.getBoundingClientRect(); return { gridUnten: g.bottom, panelUnten: r.bottom }; });
     expect(ende.gridUnten).toBeLessThanOrEqual(ende.panelUnten + 1);
-    expect(ende.panelUnten).toBeLessThanOrEqual(ende.zeitOben + 1);
+    expect(ende.panelUnten).toBeLessThanOrEqual(800);
     // Würfel (Planen): liegt über einer Beetbeschriftung
     await wechsel(page, 'plan');
-    await page.evaluate(() => window.__api.goGarden && window.__api.goGarden());
+    await page.evaluate(() => window.__api.goGarden && window.__api.goGarden()); await page.evaluate(() => window.__api.tx((o) => o.setSheet(1)));
     const oben = await page.evaluate(() => {
       const bt = document.querySelector('#cube'), r = bt.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
       const l = document.querySelector('.bedLbl'); l.style.display = 'block'; l.style.left = x + 'px'; l.style.top = (y + 15) + 'px';

@@ -7,8 +7,9 @@ test('Info-Knopf: Version, Neues, frühere Versionen, Geplantes; Punkt nur bei e
   // erster Besuch: kein Punkt
   await expect(page.locator('#infoBtn')).toBeVisible();
   await expect(page.locator('#infoBtn')).not.toHaveClass(/neu/);
-  // Griff der Handy-Leiste ist auf dem Desktop nicht zu sehen
-  await expect(page.locator('#sheetTog')).toBeHidden();
+  // Am Rechner schließt der Griff das Blatt, und ein Zeichen unten holt es zurück
+  await page.click('#sheetTog'); await expect(page.locator('#secPlant')).toBeHidden(); await expect(page.locator('#sheetTog')).toBeHidden();
+  await page.click('#tHeute'); await expect(page.locator('#secPlant')).toBeVisible();
   await menue(page, 'info');
   const ver = await page.evaluate(() => window.__api.tx((o) => o.INFO.version));
   await expect(page.locator('#dlg')).toContainText('Wachstum ' + ver);

@@ -357,7 +357,7 @@ const czSkipDay = (d) => {
 // Handy, Reiter „Zeit“: Die Aufgaben liegen hinter dem anderen Reiter, darum steht hier kurz, was ansteht (X11)
 let zeitBild = '';
 const zeitAnst = () => {
-  const el = $('#zeitAnst'), an = isCozy() && mq.matches && st.sideTab === 'zeit' && SIM; if (!an) { if (!el.hidden) { el.hidden = true; zeitBild = ''; } return; }
+  const el = $('#zeitAnst'), an = isCozy() && st.sideTab === 'zeit' && SIM; if (!an) { if (!el.hidden) { el.hidden = true; zeitBild = ''; } return; }
   const k = Math.floor(st.day) + '|' + Object.keys(st.done).length + '|' + ACTS.length + '|' + st.pick.length; if (k === zeitBild) return; zeitBild = k;
   const ts = czTasks(Math.floor(st.day)); el.hidden = false; el.disabled = !ts.length;
   el.innerHTML = moodSVG(ts.length ? ts[0].icon : 'ok', 26) + '<span>' + (ts.length ? esc(ts[0].line) + (ts.length > 1 ? '<small>und ' + (ts.length - 1) + (ts.length === 2 ? ' weitere Aufgabe' : ' weitere Aufgaben') + '</small>' : '') : 'Gerade ist nichts zu tun.') + '</span>' + (ts.length ? '<b>Ansehen</b>' : '');
@@ -408,7 +408,7 @@ const cozyEnter = () => {
   if (st.lvl === 'plant') { st.lvl = 'bed'; setClose(false); }
   const to = { az: isoAz(st.az), el: 30 };
   if (st.lvl === 'bed') { const b = BEDS[st.bed]; Object.assign(to, { tx: b.x, ty: b.h + 0.05, tz: b.z, ppm: fitBed(b) }); } else Object.assign(to, { ppm: Math.min(curPPM(), fitGarden() * 1.1) });
-  animTo(to, 600); layoutBars(); updCzTime(); if (zeitUnten() && st.sideTab === 'zeit') tab('heute');
+  animTo(to, 600); layoutBars(); updCzTime();
   figPlace(cells[st.sel]); FIG.goal = st.lvl === 'garden' ? '' : 'c' + st.sel;
   // neue Spielende bekommen eine zufällige Figur (mit regionaler Standardkleidung, falls vorhanden)
   if (!st.chr) { st.chr = sanChr(chrRandom(null, true)); st.chrAuto = 1; save(); }
@@ -476,7 +476,7 @@ const chrEdit = (first) => {
   let keepHat = hatLocked(ch.hat) ? CHR0.hat : ch.hat;
   const keep = () => { const o = Object.assign({}, ch); if (hatLocked(o.hat)) o.hat = keepHat; else keepHat = o.hat; o.own = true; st.chr = sanChr(o); save(); };
   const seg = (id, items, cur, lab) => '<div class="cseg" id="' + id + '" role="group" aria-label="' + lab + '">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
-  const h = '<div class="kicker">' + (first ? 'Willkommen im Garten' : 'Deine Figur') + (mq.matches ? '' : ' · wird von selbst gespeichert') + '</div><h2 id="dlgT">' + (first ? 'Wer gärtnert hier?' : 'Figur anpassen') + '</h2>'
+  const h = '<div class="kicker">' + (first ? 'Willkommen im Garten' : 'Deine Figur') + '</div><h2 id="dlgT">' + (first ? 'Wer gärtnert hier?' : 'Figur anpassen') + '</h2>'
     + '<div class="chrEd"><div class="chrStage"><canvas id="chrPrev" width="' + CW * 2 + '" height="' + CH * 2 + '" aria-label="Vorschau der Figur"></canvas>'
     + '<div class="chrIcons"><button id="chrView" title="Ansicht wechseln"></button><button id="chrWx" title="Wetter zum Anprobieren"></button><button id="chrDice" aria-label="Aussehen würfeln" title="Aussehen würfeln">' + chrIc.hemd + '</button><button id="chrUndo" aria-label="Rückgängig" title="Rückgängig" disabled>' + chrIc.undo + '</button></div></div>'
     + '<div class="chrSet"><label class="chrRow"><span>Name</span><span class="chrNm"><input id="chrName" maxlength="18" value="' + esc(ch.name) + '"><button type="button" class="btn ghost" id="chrNmDice" aria-label="Namen würfeln" title="Namen würfeln">' + chrIc.wuerfel + '</button></span></label>'
@@ -568,26 +568,15 @@ const bubbleTick = (t) => {
   if (key !== bubKey) { bubKey = key; bubTxt = '';
     const trS = st.lvl === 'garden' ? treeSel() : null;
     if (trS) { const m = treeMood(trS, d); const tl = (REG.treeMoodLine && REG.treeMoodLine[m.k]) || TMOODLINE[m.k]; if (tl) bubTxt = ((REG.treeSay && REG.treeSay[trS.art]) || treeShort(trS)) + ' ' + tl; }
-    else if (st.lvl === 'garden') { const tk = !mq.matches && czTasks(d)[0]; /* am Handy steht sie schon als Karte unten */ if (tk) bubTxt = taskSay(tk); }
-    else { const c = cells[st.sel], p = phaseOf(c, d), m = moodOf(c, d);
+    else if (st.lvl !== 'garden') { const c = cells[st.sel], p = phaseOf(c, d), m = moodOf(c, d);
       if (p && MOODLINE[m.k]) bubTxt = nmSay(p.k) + ' ' + ((REG.moodLine && REG.moodLine[m.k]) || MOODLINE[m.k]);
       else if (!p && !czPick && !c.plan.some((q) => q.a > d)) bubTxt = sayV('free_spot') || 'Hier ist noch Platz.'; } }
   const talk = t < sayUntil, txt = talk ? sayTxt : FIG.path.length || FIG.act ? '' : bubTxt;
   if (!txt || toolArm) { bubble.hidden = true; return; }
-  // Handy: Die Blase hinge über den Beeten und verdeckte, was man antippen will. Dort steht sie oben im freien Streifen, mit dem Namen davor
-  const frei = mq.matches, wer = chrNow().name; bubble.classList.toggle('frei', frei);
-  const html = '<p>' + (frei && !/^Gärtner(in)?$/.test(wer) ? '<b>' + esc(wer) + ':</b> ' : '') + esc(txt) + '</p>';
+  // Über den Beeten verdeckte die Blase, was man antippen will. Sie steht oben im freien Streifen, mit dem Namen davor
+  const wer = chrNow().name;
+  const html = '<p>' + (!/^Gärtner(in)?$/.test(wer) ? '<b>' + esc(wer) + ':</b> ' : '') + esc(txt) + '</p>';
   if (bubble.dataset.h !== html) { bubble.innerHTML = html; bubble.dataset.h = html; }
-  // über dem Kopf; am Rand nach innen schieben, oben zu knapp: unter die Füße
-  const [sx, sy] = proj(FIG.x, CHRH * 1.18 / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), FIG.z), [, fy] = proj(FIG.x, 0, FIG.z);
-  if (sx < 0 || sx > vp.w || fy < vp.t) { bubble.hidden = true; return; }
-  if (frei) { const m = $('#toast'), an = m.classList.contains('on') || karteEl.open || !$('#coach').hidden; bubble.hidden = an; bubble.classList.remove('below'); bubble.style.left = vp.w / 2 + 'px'; bubble.style.top = '116px'; return; }
-  bubble.hidden = false; const bw = bubble.offsetWidth || 200, bh = bubble.offsetHeight || 50, oben = mq.matches && $('#toast').classList.contains('on') ? 164 : 112; // unter Gartenname und Meldung
-  const passt = fy + bh + 24 < vp.h, below = sy - bh - 10 < oben && passt; if (!below && sy - bh - 10 < 60) { bubble.hidden = true; return; }
-  // feste Knöpfe bleiben frei: daneben rücken, und wo kein Platz ist, schweigt sie
-  const y0 = below ? fy + 10 : sy - bh - 10, S = stageEl.getBoundingClientRect(); let lo = 8, hi = vp.w - 8;
-  [['#schnell'], ['#zentr', 1]].forEach(([q, n]) => { const r = $(q).getBoundingClientRect(); if (r.width < 1 || y0 + bh < r.top - S.top - 4 || y0 > r.bottom - S.top + 4) return; if (n) hi = Math.min(hi, r.left - S.left - 8); else lo = Math.max(lo, r.right - S.left + 8); });
-  if (hi - lo < bw) { bubble.hidden = true; return; }
-  const bx = Math.max(lo + bw / 2, Math.min(hi - bw / 2, sx)); bubble.classList.toggle('below', below);
-  bubble.style.left = bx + 'px'; bubble.style.top = (below ? fy + 10 : sy) + 'px'; bubble.style.setProperty('--ax', Math.max(14 - bw / 2, Math.min(bw / 2 - 14, sx - bx)) + 'px');
+  const [sx] = proj(FIG.x, 1, FIG.z), [, fy] = proj(FIG.x, 0, FIG.z);
+  bubble.hidden = sx < 0 || sx > vp.w || fy < vp.t || $('#toast').classList.contains('on') || karteEl.open || !$('#coach').hidden; bubble.style.left = (vp.w - vp.zs) / 2 + 'px'; bubble.style.top = '116px';
 };

@@ -1,7 +1,7 @@
 // Etappe F7 (docs/archiv/roadmap-bis-v0.45.md): Gartenbuch und Freundschaftsbuch
 const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
-const { open } = require('./helpers');
+const { open, reiter, menue } = require('./helpers');
 const { REGIONEN } = require('./pruefregionen');
 
 test('Gartenbuch: jede Pflanze und jeder Baum jeder Region hat einen Steckbrief', async () => {
@@ -28,13 +28,13 @@ test('Gartenbuch: alle Reiter, Steckbrief, Plan im Kalender, Figur wechseln', as
   expect(errors).toEqual([]);
 });
 
-test('Hinweise: Maus zeigt nach kurzer Zeit, was ein Zeichen tut; Schnellzugriff öffnet Buch und Figur; „?“ klappt eine Erklärung auf und zu', async ({ page }) => {
+test('Hinweise: Maus zeigt nach kurzer Zeit, was ein Zeichen tut; Buch und Menü öffnen Gartenbuch und Figur; „?“ klappt eine Erklärung auf und zu', async ({ page }) => {
   const errors = await open(page), tipp = page.locator('#tipp'); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__st.day = 150; window.__api.render(); });
   await page.hover('#czR'); await expect(tipp).toBeVisible(); await expect(tipp).toHaveText('Um 90 Grad nach rechts drehen (Taste →)');
   await page.mouse.move(640, 5); await expect(tipp).toBeHidden();
-  await page.click('#schnell [data-act=nbuch]'); await expect(page.locator('#dlgT')).toHaveText('Gartenbuch'); await page.hover('.dlgX'); await expect(tipp).toHaveText('Schließen'); await page.click('.dlgX');
-  await page.click('#schnell [data-act=chrEdit]'); await expect(page.locator('#dlgT')).toHaveText('Figur anpassen'); await page.keyboard.press('Escape');
-  const w = page.locator('.czCard .czWhy').first(); await w.click(); await expect(tipp).toHaveClass(/fest/); await expect(tipp).toBeVisible(); await w.click(); await expect(tipp).toBeHidden();
+  await reiter(page, 'buecher'); await page.click('#secPlant [data-act=nbuch]'); await expect(page.locator('#dlgT')).toHaveText('Gartenbuch'); await page.hover('.dlgX'); await expect(tipp).toHaveText('Schließen'); await page.click('.dlgX');
+  await menue(page, 'chrEdit'); await expect(page.locator('#dlgT')).toHaveText('Figur anpassen'); await page.keyboard.press('Escape');
+  await reiter(page, 'heute'); const w = page.locator('.czCard .czWhy').first(); await w.click(); await expect(tipp).toHaveClass(/fest/); await expect(tipp).toBeVisible(); await w.click(); await expect(tipp).toBeHidden();
   await page.hover('#weltBtn'); await expect(tipp).toHaveText('Vorrat, Name und Weltkarte'); await expect(page.locator('#weltBtn')).not.toHaveAttribute('title'); // kein zweiter Hinweis vom Browser
   expect(errors).toEqual([]);
 });
@@ -119,7 +119,7 @@ test('Antippen im Garten drückt keinen Knopf in dem Menü, das sich darunter ö
   await open(page); await page.evaluate(() => window.__api.uiMode('cozy'));
   // Wie beim Objektmenü: beim Loslassen erscheint unter dem Finger ein Knopf. Ohne echte Bank, weil sonst manchmal ein Tier davor sitzt und zu Recht den Tipp bekommt.
   await page.evaluate(() => { window.__klick = 0; const b = document.createElement('button'); b.style.cssText = 'position:fixed;inset:0;z-index:99999'; b.hidden = true; b.id = 'probe'; b.onclick = () => { window.__klick++; }; document.body.append(b);
-    const st = document.createElement('style'); st.textContent = '#probe[hidden]{display:none}#bedLbls,#bubble,#kurz,#schnell{display:none!important}'; document.head.append(st);
+    const st = document.createElement('style'); st.textContent = '#probe[hidden]{display:none}#bedLbls,#bubble,#kurz{display:none!important}'; document.head.append(st);
     document.querySelector('#gl').addEventListener('pointerup', () => { b.hidden = false; }); });
   await page.touchscreen.tap(200, 200); await expect(page.locator('#probe')).toBeVisible(); await page.waitForTimeout(400); expect(await page.evaluate(() => window.__klick)).toBe(0);
   await page.touchscreen.tap(200, 200); await expect.poll(() => page.evaluate(() => window.__klick)).toBe(1); // ein neuer Tipp auf den Knopf wirkt

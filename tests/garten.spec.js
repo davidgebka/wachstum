@@ -1,6 +1,6 @@
 // Bedienung im Browser: Garten, Beet, Pflanzplan, Aufgaben, Dialoge, Speichern
 const { test, expect } = require('@playwright/test');
-const { open, panelText } = require('./helpers');
+const { open, panelText, menue } = require('./helpers');
 
 test('Feld neu belegen und rückgängig machen', async ({ page }) => {
   const errors = await open(page);
@@ -112,9 +112,8 @@ test('Echtes Wetter und Wetterbericht (Open-Meteo, nachgestellt)', async ({ page
   const mk = (from, n) => { const time = [], hrT = [], hr = []; for (let i = 0; i < n; i++) { const t = new Date(Date.UTC(2026, 0, from + i)).toISOString().slice(0, 10); time.push(t); for (let h = 0; h < 24; h++) { hrT.push(t + 'T' + String(h).padStart(2, '0') + ':00'); hr.push(h < 7 ? 95 : 70); } } return { daily: { time, precipitation_sum: time.map(() => 1), temperature_2m_max: time.map(() => 20), temperature_2m_min: time.map(() => 11), et0_fao_evapotranspiration: time.map(() => 3) }, hourly: { time: hrT, relative_humidity_2m: hr } }; };
   const urls = [];
   const errors = await open(page, { before: (p) => p.route(/open-meteo\.com/, (r) => { const u = r.request().url(); urls.push(u); r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(u.includes('archive') ? mk(1, 130) : mk(134, 15)) }); }) });
-  await page.evaluate(() => window.__api.open('gedit'));
-  await page.locator('[data-act=realwx]').click();
-  await expect(page.locator('#secPlant')).toContainText('Messwerte für Ulm 2026');
+  await menue(page, 'realwx');
+  await expect(page.locator('#toast')).toContainText('Echtes Wetter für Ulm ist geladen');
   expect(urls.every((u) => !/name|email/i.test(u))).toBe(true);
   expect(errors).toEqual([]);
 });

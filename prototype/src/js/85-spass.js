@@ -110,7 +110,6 @@ const toolSetz = (t) => {
   toolArm = t || null; document.body.classList.toggle('beetwahl', !!toolArm); const el = $('#placeBar'); if (!treePlace) el.style.display = toolArm ? 'flex' : 'none';
   if (toolArm) { $('#placeDreh').hidden = $('#placeGo').hidden = true; $('#placeT').textContent = t === 'water' ? 'Welches Beet soll Wasser bekommen?' : 'Welches Beet bekommt Kompost?'; bubble.hidden = true; } applyCam();
 };
-$('#schnell').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act](); });
 // Antippen im Garten mit gewähltem Werkzeug (aus der Kamera-Eingabe)
 const toolTap = (c) => { if (!toolArm) return false; const t = toolArm; if (c && toolUse(t, c.b)) toolSetz(null); return true; };
 

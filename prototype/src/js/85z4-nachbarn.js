@@ -16,7 +16,6 @@ const rufP = new THREE.Vector3();
 const rufTick = (t) => RUF.L.forEach((r) => {
   let an = r.bis > t && r.m.visible && st.lvl === 'garden' && !dlg.open && isCozy(); if (an) { r.m.getWorldPosition(rufP); const h = (r.m.userData.h || CHRH) * (r.m.userData.h ? 1.02 : 0.32), [sx, sy] = proj(rufP.x, rufP.y + h, rufP.z);
     r.el.hidden = false; const w = r.el.offsetWidth || 160, hh = r.el.offsetHeight || 40; an = sx > 10 && sx < vp.w - 10 && sy - hh > 56 && sy < vp.h - 10; const bx = Math.max(8 + w / 2, Math.min(vp.w - 8 - w / 2, sx));
-    const K = $('#schnell').getBoundingClientRect(), S = stageEl.getBoundingClientRect(); if (K.width && bx - w / 2 < K.right - S.left && sy > K.top - S.top - 6) an = false; // nie über den Knöpfen
     r.el.style.left = bx + 'px'; r.el.style.top = sy + 'px'; r.el.style.setProperty('--ax', Math.max(14 - w / 2, Math.min(w / 2 - 14, sx - bx)) + 'px'); }
   r.el.hidden = !an;
 });

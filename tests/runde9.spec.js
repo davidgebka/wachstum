@@ -1,6 +1,6 @@
 // Runde 9: Obst im Korb, Frost ehrlich, Reihensäen, Rundgang, Erntezeit, schöne Momente, Wünsche, Fruchtfolge
 const { test, expect } = require('@playwright/test');
-const { open } = require('./helpers');
+const { open, tempo } = require('./helpers');
 
 const cozy = async (page, pre) => {
   await page.evaluate((pre) => { if (pre) Object.assign(window.__st, pre); window.__api.uiMode('cozy'); }, pre || null);
@@ -120,7 +120,7 @@ test('Schöne Momente: Aufgehen und Blühen kommen als gute Nachricht', async ({
   await page.evaluate(() => { window.__st.t0 = null; });
   await page.evaluate((d) => { window.__st.day = d + 3; }, d);
   await page.waitForTimeout(200);
-  await page.click('.tempo [data-skip="1"]', { modifiers: ['Shift'] });
+  await tempo(page, '[data-skip="1"]', { modifiers: ['Shift'] });
   await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 60000 });
   await expect(page.locator('#toast')).toContainText('Inzwischen', { timeout: 15000 });
   expect(errors).toEqual([]);

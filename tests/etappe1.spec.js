@@ -198,9 +198,9 @@ test('Etappe 1b: Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraff
     A.cmd('ups', {});
     out.heiss = A.tx((o) => { const q = Math.floor(o.st.day), t = o.WX.tmax[q]; o.WX.tmax[q] = 31; const s = o.rastSpot(q); o.WX.tmax[q] = t; return [s.k, s.shade]; });
     out.regen = A.tx((o) => { const q = Math.floor(o.st.day); o.wxNow.rain = 1; const s = o.rastSpot(q); o.wxNow.rain = 0; return [s.k, s.roof]; });
-    // Dauer: Wochenende länger als Werktag (2026: Tag 3 ist Samstag, Tag 5 Montag), bei Regen unter dem Dach länger
-    window.__st.day = 5; const wk = A.tx((o) => { const sp = o.rastSpot(5); return [o.wdOf(2026, 5), o.rastMs(5, sp)]; });
-    window.__st.day = 3; const we = A.tx((o) => { const sp = o.rastSpot(3); return [o.wdOf(2026, 3), o.rastMs(3, sp)]; });
+    // Dauer: Wochenende länger als Werktag (der Garten spielt 2020: Tag 4 ist Samstag, Tag 6 Montag), bei Regen unter dem Dach länger
+    window.__st.day = 6; const wk = A.tx((o) => { const sp = o.rastSpot(6); return [o.wdOf(o.st.year, 6), o.rastMs(6, sp)]; });
+    window.__st.day = 4; const we = A.tx((o) => { const sp = o.rastSpot(4); return [o.wdOf(o.st.year, 4), o.rastMs(4, sp)]; });
     out.dauer = { wk, we };
     return out;
   });
