@@ -19,6 +19,8 @@ unlockReg('hat:woll', { cat: 'kleid', label: 'Wollmütze', hint: 'Aus eigener Sc
 unlockReg('extra:seidentuch', { cat: 'kleid', label: 'Seidentuch', hint: 'Aus eigener Seide weben', defaultFree: false, goal: 'nt_schal' });
 unlockReg('deko:seidenlaterne', { cat: 'deko', label: 'Seidenlaterne', hint: 'Aus eigener Seide bauen', defaultFree: false, goal: 'nt_laterne' });
 unlockReg('deko:casita', { cat: 'deko', label: 'Casita', hint: 'Wenn der ganze Schutt weg ist', defaultFree: false, goal: 'schuttweg' });
+unlockReg('deko:temazcal', { cat: 'deko', label: 'Dampfbad', hint: 'Steht in Xochimilco am Ufer', defaultFree: false, heimat: true });
+unlockReg('deko:cuexcomatl', { cat: 'deko', label: 'Maisspeicher', hint: 'Steht in Xochimilco am Ufer', defaultFree: false, heimat: true });
 unlockReg('deko:holzbank', { cat: 'deko', label: 'Holzbank', hint: 'Standard im Garten', defaultFree: true });
 unlockReg('deko:plastikstuhl', { cat: 'deko', label: 'Plastikstuhl', hint: 'Standard im Garten', defaultFree: true });
 

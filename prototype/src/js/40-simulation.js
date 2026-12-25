@@ -295,7 +295,7 @@ const rechneJahr = (o) => {
   const F = () => list.map(() => new Float32Array(368)), F1 = () => list.map(() => new Float32Array(368).fill(1));
   if (!dry) { ns = F(); nst = F1(); ws = F(); wst = F1(); ls = F1(); hs = F(); sd = F(); vig = F1(); tankA = new Float32Array(368); capA = new Float32Array(368); tapA = new Float32Array(368); fromA = new Float32Array(368); kpA = new Float32Array(368); spA = new Float32Array(368); }
   const cmp = {}, gml = {}, gmUntil = {}, wat = {}, leaf = {}, slug = {}, flc = {}, spr = {}, tie = {}, jaet = {}, jau = {};
-  ACTS.forEach((e) => { if ((e.y || Y0) !== y || HEAPACT.includes(e.t) || (NUTZACT.includes(e.t) && e.t !== 'nputz') || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || e.t === 'fishfeed' || e.t === 'hedgecut' || e.t === 'bathfill' || e.t === 'hydrant' || HACTS.includes(e.t) || THACTS.includes(e.t) || e.t === 'rute' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'jauche' ? jau : e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'tie' ? tie : e.t === 'spray' ? spr : e.t === 'weed' || e.t === 'nputz' ? jaet : slug; (m[e.d] = m[e.d] || []).push(e); });
+  ACTS.forEach((e) => { if ((e.y || Y0) !== y || HEAPACT.includes(e.t) || KANACT.includes(e.t) || (NUTZACT.includes(e.t) && e.t !== 'nputz') || e.t === 'poop' || e.t === 'grass' || e.t === 'shoo' || e.t === 'rinse' || e.t === 'fishfeed' || e.t === 'hedgecut' || e.t === 'bathfill' || e.t === 'hydrant' || HACTS.includes(e.t) || THACTS.includes(e.t) || e.t === 'rute' || WINTER_ACTS.includes(e.t)) return; const m = e.t === 'jauche' ? jau : e.t === 'gmulch' ? gml : e.t === 'comp' ? cmp : e.t === 'water' ? wat : e.t === 'leaf' ? leaf : e.t === 'fleece' ? flc : e.t === 'tie' ? tie : e.t === 'spray' ? spr : e.t === 'weed' || e.t === 'nputz' ? jaet : slug; (m[e.d] = m[e.d] || []).push(e); });
   const fleeceOn = {}, tieOn = {};
   // Regentonne im Winter: geleert (Fallrohr umgelegt) bleibt sie bis Jahresende leer. Steht sie in einer strengen Frostnacht
   // (unter −7 °C) noch mehr als halb voll, friert sie auf und reißt; gerissen hält sie nur noch 40 %, bis sie geflickt ist.
@@ -306,7 +306,8 @@ const rechneJahr = (o) => {
   const offenM = tankMass().offen || 0, dunstM = tankMass().dunst; // offener Speicher: Regen fällt direkt hinein, die Wasserfläche verdunstet mit der Referenzverdunstung
   let tank = Math.min(160, capAt(NSTART)), tapSum = 0, fromSum = 0, kp = 0, sp = 0;
   const BQ = beckenQ(), BK = BQ && BQ.becken, beckA = new Float32Array(368); let beck = 0;
-  const noTap = typeof regCan !== 'undefined' && !regCan('tap');
+  const noTap = typeof regCan !== 'undefined' && !regCan('tap') && !kanalQ();
+  const vU = schlammAn() ? schlammJahr(y).v : null, cU = vU && list.map((c) => amKanal(c.b) && bedKann(c.b, 'water') && !c.b.y0); // Wasser von unten (28zb-schlamm.js)
   const regRoof = typeof REG !== 'undefined' && REG && Number.isFinite(REG.roofCatch) ? REG.roofCatch : null;
   const hydT = hydTage(y); // Hydrant: füllt die Fässer (28t-nachbarn.js)
   const useTank = noTap || !hoseTap(), sprK = waterEff('sprenkler'), dripK = waterEff('tropf'); // mit Wasserhahn nimmt der Schlauch Leitungswasser (46-strom.js)
@@ -359,6 +360,7 @@ const rechneJahr = (o) => {
     for (let q = 0; q < n; q++) { const rel = pool[q] * 0.045, hb = list[q].b._hk; pool[q] -= rel; N[q] += (list[q].b.minr + list[q].fn) * (hb && hb.th ? 0.45 + 0.15 * hb.bo[d] : tf) + rel; W[q] += list[q].b._hd ? 0 : rain * list[q].fr; }
     (jau[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b) b.cells.forEach((c) => { const q = idx.get(c); if (q != null) N[q] += JAUCHE[e.k === 'b' ? 'b' : 'n'].stick; }); }); // Jauche (28j-form.js): wirkt sofort
     const W2 = W.slice(); for (let q = 0; q < n; q++) { const a = NB1[q], k = a.length; if (!k) continue; let s = 0; for (let t = 0; t < k; t++) s += W2[a[t]]; W[q] += 0.18 * (s / k - W2[q]); }
+    if (vU) for (let q = 0; q < n; q++) if (cU[q]) W[q] = kapillar(W[q], list[q].wc, vU[d]);
     (wat[d] || []).forEach((e) => { const b = BEDS.find((x) => x.id === e.b); if (b && beds.includes(b)) give(b, e.mm || 10); });
     if (twat[d]) { const ft = useTank ? Math.min(tank, twat[d]) : 0; tank -= ft; fromSum += ft; tapSum += twat[d] - ft; }
     // Baumwurzeln ziehen Wasser und etwas Stickstoff aus Feldern in ihrer Reichweite

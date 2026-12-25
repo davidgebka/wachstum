@@ -493,7 +493,7 @@ const blockers = () => {
     ...(amHaus() ? [['r', ...shedW(-SHED.w / 2 + 0.45, -SHED.d / 2 + 0.35), 0.4, 0.45]] : [['r', SHED.x, SHED.z, shedHalb()[0] + 0.2, shedHalb()[1] + 0.2]]), // Veranda: nur der Schrank versperrt den Weg
     ...(GARD.ups && GARD.ups.bench ? [['r', ...shedW(...werkbankLok()), ...(!amHaus() && GARD.shed.rot % 180 ? [0.8, 0.45] : [0.45, 0.8])]] : []),
     ...(GIBT.speicher ? [tk(BARREL)] : []), ...(GARD.tank2 ? [tk(BARREL2)] : []),
-    ...(GIBT.kompost ? [['r', GARD.heap.x, GARD.heap.z, 0.58, 0.58]] : [])
+    ...(GIBT.kompost || schlammAn() ? [['r', GARD.heap.x, GARD.heap.z, 0.58, 0.58]] : [])
   );
   if (GARD.heap2) out.push(['r', GARD.heap2.x, GARD.heap2.z, 0.58, 0.58]);
   if (GARD.pile) out.push(['c', GARD.heap.x + 0.75, GARD.heap.z + 0.05, 0.34]);
@@ -612,7 +612,7 @@ const karreWeg = () => { const T = torWeg(); if (!T || FIG.queue) return; FIG.vo
 // in jedem Bild: laufen, zur Pflanze drehen, Bild wählen
 const figTick = (t, dt) => {
   if (!isCozy()) { chr.visible = false; chrTool.visible = false; if (PUPPE.an) PUPPE.aus(); return; }
-  chr.visible = true;
+  chr.visible = !FIG.weg; // mit dem Boot außer Sicht oder im Dampfbad
   rastGuard(t); // Pause beenden bei Befehl, Gewitter oder dringendem Gießbedarf (91b-rast.js)
   const goal = st.lvl === 'garden' ? '' : 'c' + st.sel;
   if (goal && goal !== FIG.goal) figToCell(cells[st.sel]);
@@ -651,7 +651,7 @@ const figTick = (t, dt) => {
   if (act === 'climb' && FIG.climb) [pose, f, lift] = climbAt(t - FIG.act.t0, FIG.climb), back = true;
   const blink = (pose === 'idle' || pose === 'sit') && !FIG.back && !REDUCE && t % 3900 < 140;
   const hold = FIG.carry === 'schirm' ? (rainWear() === 'schirm' ? 'schirm' : '') : (FIG.carry === 'maeher' && (moving || FIG.mow) && !kraut()) || (FIG.carry === 'karre' && moving) ? 'push' : '';
-  const tool = pose === 'dig' ? (FIG.carry === 'karre' ? 'spaten' : FIG.carry) : pose === 'water' && FIG.carry === 'schlauch' ? 'hose' : pose === 'reach' && FIG.climb && FIG.climb.pick ? 'pick' : '';
+  const tool = pose === 'rake' && KANU.st ? 'stake' : pose === 'dig' ? (FIG.carry === 'karre' ? 'spaten' : FIG.carry) : pose === 'water' && FIG.carry === 'schlauch' ? 'hose' : pose === 'reach' && FIG.climb && FIG.climb.pick ? 'pick' : '';
   const puppe = PUPPE.an && !PUPPE.fehler; // Vektorpuppe statt Sprite (nur Stil mit puppeAn)
   const angLive = NATIV_PUP_AN ? (back ? (moving && Math.abs(Math.sin(FIG.dir)) < 0.85 ? 'qb' : 'b') : (moving && Math.abs(Math.sin(FIG.dir)) < 0.62 ? 's' : 'q')) : '';
   const tx = puppe ? null : texChr(pose, f, back, blink, { jacket: FIG.jacket && rainWear() !== '', hold, tool, rast: pose === 'sit' ? RAST.kit : '', boden: pose === 'sit' && !FIG.seat, angle: angLive || undefined }); if (tx && chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }

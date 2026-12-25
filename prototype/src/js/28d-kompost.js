@@ -15,6 +15,7 @@ const KPART = {
 const HEAPACT = ['turn', 'braun', 'kwasser'];
 const heapActs = (y) => { const o = {}; ACTS.forEach((e) => { if (HEAPACT.includes(e.t) && (e.y || Y0) === y) (o[e.d] = o[e.d] || {})[e.t] = 1; }); return o; };
 const heapSim = () => {
+  if (schlammAn()) return schlammSim(); // Schlamm vom Kanal statt Kompost (28zb-schlamm.js)
   if (!GIBT.kompost) { const L = () => new Float32Array(368); return { raw: L(), mat: L(), buy: 0 }; }
   const h0 = st.heap0 && st.heap0[0] === st.year ? st.heap0 : [st.year].concat(KP.start), F = () => new Float32Array(368), R = F(), M = F(), S = F(), W = F(), L = F(), T = F(), gr = F(), br = F(), use = {}, akt = heapActs(st.year), A = KPART[kompArtK()];
   const baum0 = Math.min(340, jt(251, 'a')); GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const k = 110 * Math.pow(r.geo.R[baum0 - 1] / 1.1, 2); for (let d = baum0; d <= 366; d++) br[d] += k * Math.max(0, r.leaf[d - 1] - r.leaf[d]); }); // Herbstlaub

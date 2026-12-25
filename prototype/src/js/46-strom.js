@@ -112,8 +112,8 @@ const NIGHTP = 0.1; // Anteil nachtaktiver Insekten an der Bestäubung von Kürb
 const WEFF0 = { kanne: 1, tropf: 0.78, sprenkler: 1.17 };
 const waterEff = (k) => { const g = REG.water && REG.water.geraete && REG.water.geraete.find((x) => x.k === k); return g && g.eff != null ? g.eff : WEFF0[k]; };
 // Zweite Quelle, wenn der Speicher leer ist: Leitungswasser, ein Bach oder ein Hydrant vor dem Garten (gleiche Menge, aus der Kanne geschöpft)
-const wasserQ = (art) => ((REG.water || {}).quellen || []).some((q) => q.art === art), bachQ = () => wasserQ('bach') || wasserQ('hydrant');
-const zweitW = () => (bachQ() && !hoseTap() ? (wasserQ('bach') ? 'Bachwasser' : 'Hydrantenwasser') : 'Leitungswasser');
+const wasserQ = (art) => ((REG.water || {}).quellen || []).some((q) => q.art === art), kanalQ = () => wasserQ('kanal'), bachQ = () => wasserQ('bach') || wasserQ('hydrant');
+const zweitW = () => (kanalQ() ? 'Kanalwasser' : bachQ() && !hoseTap() ? (wasserQ('bach') ? 'Bachwasser' : 'Hydrantenwasser') : 'Leitungswasser');
 // Offenes Becken (Ligurien, die Vasca an der oberen Mauer): nimmt den Überlauf der Zisterne und Regen auf und läuft bergab in sie zurück, sobald dort Platz ist
 const beckenQ = () => ((REG.water || {}).quellen || []).find((q) => q.becken) || null;
 const hahnOn = () => !!(GARD.ups && GARD.ups.hahn);

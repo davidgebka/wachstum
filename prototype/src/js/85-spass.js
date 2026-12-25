@@ -99,13 +99,13 @@ const toolUse = (t, b) => {
   if (!b) { toast('Das war kein Beet.'); return false; }
   if (!bedKann(b, t)) { toast(bedFeld(b, 'boden') || 'Das geht an diesem Beet nicht.'); return false; }
   if (hasAct(t, b.id, d)) { toast(t === 'water' ? beetQ(b.id) + ' ist heute schon gegossen.' : 'In ' + beetQ(b.id) + ' liegt schon frischer Kompost.'); return false; }
-  if (t === 'comp' && heapLeft(d) < compNeed(b)) { say(sayV('comp_empty') || 'Der Komposthaufen ist leer. Im Herbst gibt es neuen.'); return false; }
+  if (t === 'comp' && heapLeft(d) < compNeed(b)) { say(sayV('comp_empty') || DW.leerS); return false; }
   CMD.act(t, b.id); figDo(bedSpot(b), POSE[t], LINE[t], FX[t], t); return true;
 };
 // Beet wählen (Spieletest 2, Punkt 53): Was geht, bleibt kräftig, alles andere verblasst (selTarget). Ein Tipp daneben ändert nichts, beendet wird mit „Abbrechen“.
 const toolGeht = (t, b) => bedKann(b, t) && !hasAct(t, b.id, today()) && !(t === 'comp' && heapLeft(today()) < compNeed(b));
 const toolSetz = (t) => {
-  if (t && !BEDS.some((b) => toolGeht(t, b))) { toolArm = null; if (BEDS.length === 1) toolUse(t, BEDS[0]); else if (t === 'comp' && heapLeft(today()) < Math.min(...BEDS.map(compNeed))) toolUse(t, BEDS.find((b) => bedKann(b, t)) || BEDS[0]); else toast(t === 'water' ? 'Alle Beete sind heute schon gegossen.' : 'In allen Beeten liegt schon frischer Kompost.'); return; }
+  if (t && !BEDS.some((b) => toolGeht(t, b))) { toolArm = null; if (BEDS.length === 1) toolUse(t, BEDS[0]); else if (t === 'comp' && heapLeft(today()) < Math.min(...BEDS.map(compNeed))) toolUse(t, BEDS.find((b) => bedKann(b, t)) || BEDS[0]); else toast(t === 'water' ? 'Alle Beete sind heute schon gegossen.' : DW.alle); return; }
   if (t && treePlace) treePlaceEnd(); if (t && st.lvl !== 'garden') goGarden();
   toolArm = t || null; document.body.classList.toggle('beetwahl', !!toolArm); const el = $('#placeBar'); if (!treePlace) el.style.display = toolArm ? 'flex' : 'none';
   if (toolArm) { $('#placeDreh').hidden = $('#placeGo').hidden = true; $('#placeT').textContent = t === 'water' ? 'Welches Beet soll Wasser bekommen?' : 'Welches Beet bekommt Kompost?'; bubble.hidden = true; } applyCam();

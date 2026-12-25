@@ -29,12 +29,16 @@ const fensterTipp = (q) => { const n = nbListe().find((x) => x.fenster != null &
 OBJX.push({ k: 'haube', mesh: () => (haubeP && haubeP.da ? haubeP.m : null), def: () => null, tipp: () => ruf(haubeP.m, wahl(REG.passanten)) });
 OBJX.push({ k: 'fenster', mesh: () => (FENS.G && FENS.G.visible && FENS.G.parent ? FENS.G : null), def: () => null, tipp: () => { const p = tippPkt, N = FENS.G.getWorldPosition(new THREE.Vector3()); if (!p) return false; const q = FENS.L.find((f) => f.m && Math.abs(p.x - N.x - f.x) < FENB * 0.65 && p.y > f.y - 0.1 && p.y < f.y + FENH + 0.1); if (!q) return false; fensterTipp(q); return true; } });
 // ---- Nachbarn: Wunsch, Geschenk, Dank ----
+// Wo man sich trifft: am Zaun zur Straße oder am Kanal, wo die Nachbarn im Boot vorbeikommen (67zb-boot.js)
+const NBW = KAN ? { am: 'Am Kanal', kommt: 'kommt mit dem Boot und hat einen Wunsch.', reich: 'ins Boot reichen', schau: 'Fährt manchmal mit dem Boot vorbei.', da: 'Wer etwas aus dem Garten bekommt, bringt beim nächsten Mal etwas mit.' }
+  : { am: 'Am Zaun', kommt: 'steht am Zaun und hat einen Wunsch.', reich: 'über den Zaun reichen', schau: NBW.schau, da: 'Mit jedem Beet trauen sich mehr Leute ans Tor. Wer etwas aus dem Garten bekommt, bringt beim nächsten Mal etwas mit.' };
 const nbHat = (w) => (istKoch(w.k) ? !kochNein(w.k.slice(2), true) : haltDa(w.k) >= w.kg - 0.001);
 const nbKg = (v) => (v < 1 ? Math.round(v * 1000) + ' g' : kg(v).replace(',0', '') + ' kg');
-const nbDankTxt = (g) => (g.art === 'mat' ? matTxt(g) : g.art === 'karren' ? 'hilft beim Schutt: ' + g.n + ' Karren sind weg' : g.art === 'samen' ? 'Samen: ' + nmK(g.k) : 'ein Verlängerungskabel aus dem Küchenfenster');
+const nbDankTxt = (g) => (g.art === 'mat' ? matTxt(g) : g.art === 'karren' ? 'hilft beim Schutt: ' + g.n + ' Karren sind weg' : g.art === 'samen' ? 'Samen: ' + nmK(g.k) : g.art === 'schlamm' ? 'bringt ' + g.n * REG.schlamm.fahrt + ' l Schlamm vom Kanal' : 'ein Verlängerungskabel aus dem Küchenfenster');
 const nbDanke = (g) => {
   if (g.art === 'mat') { const m = matVon(); GARD.mat = Object.assign({}, m, { z: m.z + g.z, b: m.b + g.b }); }
   else if (g.art === 'karren') nbKarren(g.n);
+  else if (g.art === 'schlamm') { for (let i = 0; i < g.n; i++) ACTS.push({ t: 'schoepf', b: 'gabe', d: today(), y: st.year }); resim(); }
   else if (g.art === 'samen') { if (!st.seeds[g.k]) st.seeds[g.k] = st.year; } else if (g.art === 'kabel') GARD.kabel = true;
 };
 const nbKarren = (n) => { let i = 0; for (; i < n && schuttRest(); i++) { const o = schuttNext(), [z, b] = REG.schutt.karre, m = matVon(); GARD.mat = Object.assign({}, m, { z: m.z + z, b: m.b + b }); if (--o.n < 1) GARD.schutt = GARD.schutt.filter((q) => q !== o); } if (i) { buildGrid(); if (!schuttRest()) goal('schuttweg'); } return i; };
@@ -46,8 +50,8 @@ CMD.schenken = (id) => {
   JOUR.push({ t: 'note', y: st.year, d: today(), txt: w.q.n + ' bekam ' + nbWas(w) + (g ? ' und bedankt sich: ' + nbDankTxt(g) : '') + '.' }); save(); return { q: w.q, f, g: g || null };
 };
 const nbSchenken = (id) => {
-  const r = CMD.schenken(id); if (!r) return false; const T = torWeg(); if (isCozy()) figDo(T ? { x: T[0][0], z: T[0][1] } : null, 'basket', sayV('nb_dank'), heart, 'nb');
-  const p = PASSANT.L.find((x) => x.da && x.nb === r.q); if (p) ruf(p.m, wahl(r.q.say.danke), 5000); toast(r.q.n + (r.g ? ' bedankt sich: ' + nbDankTxt(r.g) + '.' : ' freut sich.'), null, null, 7000); renderPanel(); return true;
+  const r = CMD.schenken(id); if (!r) return false; const T = torWeg(); if (isCozy()) figDo(T ? { x: T[0][0], z: T[0][1] } : besuchPlatz(), 'basket', sayV('nb_dank'), heart, 'nb');
+  const p = PASSANT.L.find((x) => x.da && x.nb === r.q) || (BESUCH.st && BESUCH.p.nb === r.q ? BESUCH.p : null); if (p) ruf(p.m, wahl(r.q.say.danke), 5000); toast(r.q.n + (r.g ? ' bedankt sich: ' + nbDankTxt(r.g) + '.' : ' freut sich.'), null, null, 7000); renderPanel(); return true;
 };
 // jeder gelebte Tag: Wünsche kommen und vergehen, gute Freunde packen mit an; beim Zuschauen verschenkt die Figur selbst
 const nbTag = (d) => {
@@ -60,17 +64,18 @@ const nbTag = (d) => {
   }
   const fr = nbListe().filter((q) => nbSt(q.id).f >= NBDANK[1]); if (fr.length && t % NBHILF === 0 && WX.rain[dI(d)] < 4 && schuttAn() && schuttRest()) { nbKarren(1); if (st.speed < 1) toast(fr[t % fr.length].n + ' war da und hat eine Karre Schutt weggeräumt.'); }
 };
-const nbKommt = (q) => { if (st.speed < 1) toast(q.n + ' steht am Zaun und hat einen Wunsch.', () => nbDialog(q.id), 'Ansehen'); };
+const nbKommt = (q) => { if (st.speed < 1) toast(q.n + ' ' + NBW.kommt, () => nbDialog(q.id), 'Ansehen'); };
 const nbTasks = (d) => { const w = nbWunsch(); return w && nbHat(w) ? [{ key: 'schenk|' + w.q.id + '|' + w.y + '|' + w.d, b: -1, act: 'schenk', icon: 'bloom', btn: istKoch(w.k) ? 'Kochen' : 'Schenken', w: 3.5, sig: 'schenk|' + w.q.id, line: w.q.n + ' hätte gern ' + nbWas(w), nb: w.q.id }] : []; };
 // Ein Wunsch, für den noch etwas fehlt, steht unter den Aufgaben. Die Meldung allein ist schnell verpasst.
-const nbWunschK = () => { const w = nbWunsch(); return w && !nbHat(w) ? '<div class="czCard wish"><span class="czIco">' + basketSVG(UIC.wunschKorb) + '</span><p>' + esc(w.q.n) + ' hätte gern ' + esc(nbWas(w)) + '<small>' + esc(nbFehlt(w)) + (istKoch(w.k) ? '' : ' Ernte mehr davon, dann kannst du es über den Zaun reichen.') + '</small></p>' + tunKnopf('Ansehen', 'data-act="nachbarn"') + '</div>' : ''; };
+const nbWunschK = () => { const w = nbWunsch(); return w && !nbHat(w) ? '<div class="czCard wish"><span class="czIco">' + basketSVG(UIC.wunschKorb) + '</span><p>' + esc(w.q.n) + ' hätte gern ' + esc(nbWas(w)) + '<small>' + esc(nbFehlt(w)) + (istKoch(w.k) ? '' : ' Ernte mehr davon, dann kannst du es ' + NBW.reich + '.') + '</small></p>' + tunKnopf('Ansehen', 'data-act="nachbarn"') + '</div>' : ''; };
 const nbBild = (q) => '<canvas data-nbb="' + q.id + '" width="180" height="216"></canvas>'; // Brustbild
-const nbLage = (q) => { const s = nbSt(q.id), n = NBDANK.find((v) => v > s.f); return !nbDa(q) ? 'Kommt, wenn der Garten ' + q.ab + ' Beete hat.' : s.w ? 'Wünscht sich ' + nbWas(s.w) + '. ' + nbFehlt(s.w) : s.f ? s.f + '-mal beschenkt.' + (n ? ' Noch ' + (n - s.f) + ' bis zum nächsten Dankeschön.' : ' Ein guter Freund des Gartens.') : 'Schaut manchmal über den Zaun.'; };
-const nbDialog = (nur) => modal('<div class="kicker">Am Zaun</div><h2 id="dlgT">' + (nur ? esc(nbVon(nur).n) : 'Nachbarn') + '</h2>' + (nur ? '' : '<div class="note">Mit jedem Beet trauen sich mehr Leute ans Tor. Wer etwas aus dem Garten bekommt, bringt beim nächsten Mal etwas mit.</div>')
+const nbLage = (q) => { const s = nbSt(q.id), n = NBDANK.find((v) => v > s.f); return !nbDa(q) ? 'Kommt, wenn der Garten ' + q.ab + ' Beete hat.' : s.w ? 'Wünscht sich ' + nbWas(s.w) + '. ' + nbFehlt(s.w) : s.f ? s.f + '-mal beschenkt.' + (n ? ' Noch ' + (n - s.f) + ' bis zum nächsten Dankeschön.' : ' Ein guter Freund des Gartens.') : NBW.schau; };
+const nbDialog = (nur) => modal('<div class="kicker">' + NBW.am + '</div><h2 id="dlgT">' + (nur ? esc(nbVon(nur).n) : 'Nachbarn') + '</h2>' + (nur ? '' : '<div class="note">' + NBW.da + '</div>')
   + (nur ? [nbVon(nur)] : nbListe()).map((q) => { const w = nbSt(q.id).w; return '<div class="act nbK">' + nbBild(q) + '<p><b>' + esc(nur ? q.wer : q.n) + '</b><br>' + (nur ? esc(q.t) + '<br>' : esc(q.wer) + '. ') + nbLage(q) + '</p>' + (w ? '<button class="btn" data-nbs="' + q.id + '"' + (nbHat(w) ? '' : ' disabled') + '>' + (istKoch(w.k) ? 'Kochen' : 'Schenken') + '</button>' : '') + '</div>'; }).join(''),
 (el) => { el.querySelectorAll('[data-nbb]').forEach((c) => { const g = c.getContext('2d'); const q = nbVon(c.dataset.nbb); g.scale(2.1, 2.1); g.translate(43 - CW / 2, -34); drawChr(g, nbChr(q), 'idle', 0, false, false, { angle: 'q' }); }); el.querySelectorAll('[data-nbs]').forEach((b) => { b.onclick = () => { zuDlg(); nbSchenken(b.dataset.nbs); }; }); });
 const nbChr = (q) => Object.assign(sanChr(CHR0), { hat: 'keiner', extra: 'keins', over: 'keins', wetter: true, bootArt: 'stiefel' }, q.chr || {});
 ACT.nachbarn = () => nbDialog();
+OBJX.push({ k: 'besuch', mesh: () => (BESUCH.st && BESUCH.m && BESUCH.m.visible ? BESUCH.m : null), def: () => null, tipp: () => { nbDialog(BESUCH.p.nb.id); return true; } });
 // ---- Hydrant ----
 const hydOrt = () => (STR && STR.hydrant != null ? { x: strX('hydrant') - 0.42, z: strZ() + STR.gehweg - 0.36, look: { x: strX('hydrant'), z: strZ() + STR.gehweg - 0.32 } } : null);
 CMD.hydrant = () => { const d = today(); if (!hydOk(d) || hasAct('hydrant', 'tonne', d)) return false; ACTS.push({ t: 'hydrant', b: 'tonne', d, y: st.year }); resim(); workGoal(); goal('hydrant'); return true; };

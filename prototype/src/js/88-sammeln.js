@@ -257,7 +257,7 @@ const showYear = (y) => {
   const r = st.yrs[y], best = Object.entries(r.by).sort((a, b) => b[1] - a[1]).slice(0, 3), conf = rotConflicts();
   let h = '<div class="kicker">Gartenjahr ' + jahrT(y) + ' · ' + (LOCS[r.loc] || locNow()).n + '</div><h2 id="dlgT">Das Jahr ist um</h2><div class="rows">';
   h += '<div class="row"><i style="background:' + UIC.ernteRot + '">kg</i><div>Geerntet: <strong>' + kg(r.kg) + ' kg</strong>' + (best.length ? ', vor allem ' + best.map(([k, v]) => nmK(k) + ' ' + kg(v) + ' kg').join(', ') : '') + '.</div></div>';
-  h += '<div class="row"><i style="background:' + UIC.wasser + '">l</i><div>' + r.rain + ' mm Regen. ' + (r.tap + r.from > 0 ? 'Gegossen ' + (r.tap + r.from) + ' l: ' + r.from + ' l Regenwasser aus der Tonne, ' + r.tap + ' l ' + zweitW() + '.' : 'Gießen war nicht nötig.') + '</div></div>';
+  h += '<div class="row"><i style="background:' + UIC.wasser + '">l</i><div>' + r.rain + ' mm Regen. ' + (r.tap + r.from > 0 ? 'Gegossen ' + (r.tap + r.from) + ' l' + (kanalQ() ? ' aus dem Kanal.' : ': ' + r.from + ' l Regenwasser aus der Tonne, ' + r.tap + ' l ' + zweitW() + '.') : 'Gießen war nicht nötig.') + '</div></div>';
   if (r.kg0 != null) h += '<div class="row"><i style="background:' + UIC.ertragMit + '">♥</i><div>' + effLine(r, true) + '</div></div>';
   if (r.nutz) h += '<div class="row"><i style="background:' + UIC.korbBraun + '">♥</i><div>Von deinen Tieren: ' + nutzJahrText(r) + '.</div></div>';
   if (st.hedgehog) h += '<div class="row"><i style="background:' + UIC.stamm + '">♥</i><div>' + fauna('schnecke').a + ' ' + fauna('schnecke').n + ' hat ' + (hogHome() || { t: 'im Laubhaufen' }).t + ' überwintert.</div></div>';

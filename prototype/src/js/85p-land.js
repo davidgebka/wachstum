@@ -1,15 +1,17 @@
 // ---------- Neues Land: Fenster, Baustelle und Bild des Streifens (Etappe F6, Modell in 29b-land.js) ----------
-CMD.land = () => { if (!landOffen() || GARD.build) return false; CMD.build({ k: 'land', steps: [landDef().schritte[landStand()]] }); landTick(); return true; };
+CMD.land = () => { if (!landOffen() || GARD.build || landSchlamm()) return false; const l = landDef().schritte[landStand()][3]; if (l) ACTS.push({ t: 'schlammweg', b: 'kanal', d: today(), y: st.year, l }); CMD.build({ k: 'land', steps: [landDef().schritte[landStand()]] }); landTick(); return true; };
+// Manche Abschnitte brauchen Schlamm vom Kanal (vierte Angabe im Schritt): was davon noch fehlt, in Litern
+const landSchlamm = () => { const l = schlammAn() && !landFertig() ? landDef().schritte[landStand()][3] || 0 : 0; return Math.max(0, Math.ceil(l - heapLeft(today()))); };
 // Abschnitt fertig (aus buildFinish)
 const landSchritt = () => {
   const E = landDef(); if (!E || landFertig()) return; GARD.land.n++;
   if (landStand() < LANDZAHL) { landTick(); toast(E.schritte[landStand() - 1][2] + ': geschafft. Als Nächstes: ' + E.schritte[landStand()][2] + '.', () => landDialog(), 'Weiter'); return; }
-  packGarden(); const [dx, dz] = landDazu(); undoStack.length = 0; applyGarden(false); landTick();
+  packGarden(); const [dx, dz] = landDazu(); undoStack.length = 0; if (KAN && E.wald) { const q = kanalPlan().streifen.slice(-1)[0]; [0.35, 0.75].forEach((v) => (GARD.wald = GARD.wald || []).push({ k: E.wald, x: +(q.x0 + 0.2).toFixed(2), z: +(q.z0 + (q.z1 - q.z0) * v).toFixed(2), y: st.year, d: today() })); } applyGarden(false); landTick();
   FIG.x += dx; FIG.z += dz; FIG.path = []; FIG.queue = null; buildGrid();
   toast(E.n + ': fertig! Dein Grundstück misst jetzt ' + m1(GARD.lawn.w) + ' × ' + m1(GARD.lawn.d) + ' m.');
 };
 // Arbeitsplatz am Rand zum neuen Land
-const landPlatz = () => { const L = GARD.lawn, o = landDef() && landDef().seite === 'O'; return { x: o ? L.w / 2 - 0.5 : -0.15, z: o ? 0.6 : -0.2 - L.d / 2 + 0.9 }; };
+const landPlatz = () => { if (KAN) return { x: GARD.lawn.w / 2 - 0.5, z: kanalPlan().u - 0.5 }; const L = GARD.lawn, o = landDef() && landDef().seite === 'O'; return { x: o ? L.w / 2 - 0.5 : -0.15, z: o ? 0.6 : -0.2 - L.d / 2 + 0.9 }; };
 const landZeile = () => (landFertig() ? landDef() ? landDef().n + ' gehört dazu' : '' : !landOffen() ? stufWort(NEUES.land.s) : GARD.build && GARD.build.k === 'land' ? buildLine(GARD.build) : landStand() + ' von ' + LANDZAHL + ' Abschnitten geschafft');
 const landDialog = () => {
   const E = landDef(); if (!E) return;
@@ -19,7 +21,8 @@ const landDialog = () => {
     + (fertig ? '<div class="note">Alles geschafft: Das Land gehört zu deinem Garten.</div>' : !landOffen() ? '<div class="note">Nach der ersten Saison geht es los, ab dem zweiten Gartenjahr.</div>'
       : an ? '<div class="note bNow">' + esc(buildLine(B)) + '</div><div class="btnrow"><button class="btn ghost" data-l="stop">Abschnitt abbrechen</button></div>'
       : B ? '<div class="note bNow">Erst muss die andere Baustelle fertig werden. ' + esc(buildLine(B)) + '</div>'
-      : '<div class="note">' + (eta ? 'Fertig wäre der Abschnitt am ' + fmt(eta) + '.' : 'Dieses Jahr wird der Abschnitt nicht mehr fertig.') + '</div><div class="btnrow"><button class="btn" data-l="los">' + esc(s[2]) + '</button></div>'),
+      : landSchlamm() ? '<div class="note bNow">Dafür fehlen noch ' + landSchlamm() + ' l Schlamm. Schöpf ihn aus dem Kanal.</div><div class="btnrow"><button class="btn" data-act="kanal">Zum Kanal</button></div>'
+      : '<div class="note">' + (s[3] ? 'Dafür braucht es ' + s[3] + ' l Schlamm. ' : '') + (eta ? 'Fertig wäre der Abschnitt am ' + fmt(eta) + '.' : 'Dieses Jahr wird der Abschnitt nicht mehr fertig.') + '</div><div class="btnrow"><button class="btn" data-l="los">' + esc(s[2]) + '</button></div>'),
   (el) => {
     const zu = (f) => { dlgClose = null; dlg.close(); f(); refresh(true); }, a = el.querySelector('[data-l=los]'), b = el.querySelector('[data-l=stop]');
     if (a) a.onclick = () => zu(() => { if (CMD.land()) toast(E.schritte[n][2] + ': Morgen geht es los.'); });
@@ -30,11 +33,24 @@ ACT.land = () => landDialog();
 OBJRUN.land = () => landDialog();
 // ---- Bild des Streifens: Dickicht, Stümpfe, rohe Erde, bereites Land. Zu sehen, sobald der erste Abschnitt begonnen hat, bis das Land dazugehört ----
 // Bewuchs des wilden Streifens (REG.erweiterung.bild): halm = Gras statt Büschen, lava = bemooste Lavabrocken, stein = Bauschutt mit Ziegeln und Brettern, tupf = Beeren oder Blüten darin
-const LANDBILD = kat('LANDBILD', { brombeeren: { tupf: TOPF.tinte }, macchia: { tupf: TOPF.ocker }, bambusgras: { halm: 1 }, lavafeld: { lava: 1 } });
+const LANDBILD = kat('LANDBILD', { brombeeren: { tupf: TOPF.tinte }, macchia: { tupf: TOPF.ocker }, bambusgras: { halm: 1 }, lavafeld: { lava: 1 }, insel: {} });
+// Ein neuer Streifen im See: Pfähle, Matte aus Rohr, Lagen von Schlamm. Das Ufer wächst ein Stück mit
+const inselBild = (n) => {
+  const L = GARD.lawn, K = kanalPlan(), T = bauTeile(landG), F = STYLE.topf, x0 = L.w / 2, m = landDef().m, a = x0 + KAN.rand, b = a + KAN.streifen, z0 = K.streifen[0].z0, z1 = K.streifen[0].z1, zv = -0.2 - L.d / 2, mx = x0 + m / 2, r = kroneRnd(31);
+  T.kasten(m, 0.3, L.d, F[REG.farben.ui.wasser], mx, -KANT - 0.15, -0.2); T.kasten(m, KANT, KAN.ufer, TOPF[REG.farben.abstrakt.rasen] || F.ocker, mx, -KANT / 2 - 0.004, zv + KAN.ufer / 2);
+  const pf = kf(KANF.pfahl), ru = KANF.ruten.map(kf), nx = 7, nz = Math.round((z1 - z0) / 0.55), P = []; for (let i = 0; i <= nx; i++) P.push([a + (b - a) * i / nx, z0], [a + (b - a) * i / nx, z1]); for (let i = 1; i < nz; i++) P.push([a, z0 + (z1 - z0) * i / nz], [b, z0 + (z1 - z0) * i / nz]);
+  P.forEach(([x, z], i) => { if (n || i % 3 === 0) { const h = 0.62 + r() * 0.12; T.rund(0.04, 0.05, h, 6, pf, x, h / 2 - KANT - 0.05, z); } });
+  if (n) for (let k = 0; k < Math.min(4, 1 + n); k++) { [z0, z1].forEach((z) => T.kasten(b - a, 0.09, 0.05, ru[k % ru.length], (a + b) / 2, -KANT + 0.06 + k * 0.095, z)); [a, b].forEach((x) => T.kasten(0.05, 0.09, z1 - z0, ru[(k + 1) % ru.length], x, -KANT + 0.06 + k * 0.095, (z0 + z1) / 2)); }
+  if (n > 1) for (let z = z0 + 0.1, i = 0; z < z1; z += 0.2, i++) T.kasten(b - a - 0.06, 0.06, 0.17, i % 2 ? F.stroh : F.oliv, (a + b) / 2, -KANT + 0.06 + (n > 2 ? 0 : 0.05), z); // Matte aus Rohr und Wasserpflanzen
+  if (n === 2) for (let i = 0; i < 9; i++) T.geo(new THREE.SphereGeometry(1, 9, 5).scale(0.3 + r() * 0.2, 0.14, 0.3), kf(KANF.land), a + 0.5 + r() * (b - a - 1), -KANT + 0.16, z0 + 0.5 + r() * (z1 - z0) * 0.4);
+  if (n > 2) T.kasten(b - a - 0.04, KANT - 0.06, z1 - z0 - 0.04, kf(KANF.land), (a + b) / 2, -KANT / 2 - 0.03, (z0 + z1) / 2);
+  T.fertig();
+};
 const landG = new THREE.Group(); scene.add(landG); let landK = '';
 const landTick = () => {
   const E = landDef(), n = landStand(), da = E && !landFertig() && !st.roots && (n > 0 || (GARD.build && GARD.build.k === 'land')), key = da ? [n, GARD.lawn.w, GARD.lawn.d, REGK].join('|') : '';
   if (key === landK) return; landK = key; teileWeg(landG); if (!da) return;
+  if (KAN) { inselBild(n); return; }
   const L = GARD.lawn, o = E.seite === 'O' || E.seite === 'W', vz = E.seite === 'W' || E.seite === 'N' ? -1 : 1, hang = E.seite === 'N' && (GEL.mauer || {}).N === 'hang', B = LANDBILD[E.bild] || {}, F = STYLE.topf, T = bauTeile(landG); let q = 97; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
   const spalt = hang ? 0.42 : 0.12, w = o ? E.m : L.w, d = o ? L.d - 0.3 : E.m, cx = o ? vz * (L.w / 2 + spalt + w / 2) : 0, cz = o ? -0.2 : -0.2 + vz * (L.d / 2 + spalt + d / 2), y = E.seite === 'N' ? (GEL.terrasse ? GEL.terrasse.y : 0) + (hang ? 1.25 : 0) : 0; // hinter der Hangmauer liegt das Land oben
   T.kasten(w, y + 0.14, d, B.stein ? (n < 2 ? F.lehm : F.holz) : B.lava && n === 1 ? F.schiefer : n < 2 ? F.oliv : F.lehm, cx, (y - 0.14) / 2 - 0.004, cz);

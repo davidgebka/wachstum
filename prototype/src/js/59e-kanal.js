@@ -19,7 +19,7 @@ const kanalBoden = (G) => {
   K.stege.forEach((s) => { const n = 5; for (let i = 0; i < n; i++) T.rund(0.085, 0.085, s.z1 - s.z0 + (i % 2) * 0.12, 7, kf(KANF.steg[i % KANF.steg.length]), s.x + (i - (n - 1) / 2) * 0.165, 0.02, (s.z0 + s.z1) / 2, Math.PI / 2, 0, 0); [s.z0 + 0.1, s.z1 - 0.1].forEach((z) => T.rund(0.05, 0.05, 2 * STEGB, 6, pf, s.x, 0.0, z, 0, 0, Math.PI / 2)); });
   // Seerosen und Schilf an ruhigen Stellen
   const N = K.streifen, wo = N.slice(1).map((q) => [(q.x0 + N[N.indexOf(q) - 1].x1) / 2, q]).concat([[N[0].x0 - KAN.rand / 2, N[0]]]);
-  wo.forEach(([x, q], i) => { for (let k = 0; k < 7; k++) { const z = q.z0 + (q.z1 - q.z0) * (0.45 + 0.08 * k), px = x + (r() - 0.5) * (i < wo.length - 1 ? 0.8 : 0.3), g = 0.1 + r() * 0.07; T.rund(g, g, 0.012, 9, k % 3 ? TOPF.waldgruen : TOPF.blattgruen, px, -KANT + 0.012, z); if (k % 4 === 1) { T.geo(new THREE.IcosahedronGeometry(0.055, 0), TOPF.papier, px, -KANT + 0.05, z); T.geo(new THREE.IcosahedronGeometry(0.025, 0), TOPF.ocker, px, -KANT + 0.1, z); } } });
+  wo.slice(1).forEach(([x, q], i) => { for (let k = 0; k < 7; k++) { const z = q.z0 + (q.z1 - q.z0) * (0.45 + 0.08 * k), px = x + (r() - 0.5) * (i < wo.length - 2 ? 0.8 : 0.3), g = 0.1 + r() * 0.07; T.rund(g, g, 0.012, 9, k % 3 ? TOPF.waldgruen : TOPF.blattgruen, px, -KANT + 0.012, z); if (k % 4 === 1) { T.geo(new THREE.IcosahedronGeometry(0.055, 0), TOPF.papier, px, -KANT + 0.05, z); T.geo(new THREE.IcosahedronGeometry(0.025, 0), TOPF.ocker, px, -KANT + 0.1, z); } } });
   const schilf = (x, z) => { for (let k = 0; k < 13; k++) { const h = 0.7 + r() * 0.7, a = r() * 6.3, d = r() * 0.2, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d; T.geo(new THREE.ConeGeometry(0.022, h, 4), k % 3 ? TOPF.oliv : TOPF.maigruen, px, h / 2 - KANT, pz, (r() - 0.5) * 0.25, 0, (r() - 0.5) * 0.25); if (k % 4 === 0) T.rund(0.03, 0.03, 0.16, 6, TOPF.dunkelholz, px, h - KANT, pz); } };
   schilf(L.x - L.w / 2 + 0.35, K.u + 0.5); schilf(L.x + L.w / 2 - 0.35, K.streifen[0].z1 - 0.4); schilf(L.x - L.w / 2 + 0.35, K.streifen[0].z1 + 0.2);
   T.fertig();
@@ -31,22 +31,22 @@ const kanalBoden = (G) => {
 const TPGPLANE = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
 const glanzSetz = (t) => { if (!glanz) return; const P = glanz.userData.P; bQ.identity(); P.forEach(([x, z, l, f], i) => { const a = 0.5 + 0.5 * Math.sin(t / 1100 + f); glanz.setMatrixAt(i, bM.compose(bP.set(x + 0.05 * Math.sin(t / 2300 + f), -KANT + 0.006, z), bQ, bS.set(l * (0.35 + 0.65 * a), 1, 0.022))); }); glanz.instanceMatrix.needsUpdate = true; };
 // Einbaum: flacher Boden, gerade Wände, vorn und hinten angehoben. Länge in x
-const kanuBau = () => {
-  teileWeg(kanuG); const T = bauTeile(kanuG), n = 12, l = 3.3, quer = (s) => { const e = Math.pow(Math.abs(s), 4), w = 0.4 - 0.2 * e, y0 = 0.02 + 0.2 * e, y1 = 0.27 + 0.13 * e; return [w, y0, y1]; };
+const kanuBau = (G = kanuG, fremd) => { // fremd: Boot eines Nachbarn in anderen Farben, ohne Schöpfstange
+  const F = fremd ? { boot: KANF.bug, innen: KANF.innen, bug: KANF.boot } : KANF; teileWeg(G); const T = bauTeile(G), n = 12, l = 3.3, quer = (s) => { const e = Math.pow(Math.abs(s), 4), w = 0.4 - 0.2 * e, y0 = 0.02 + 0.2 * e, y1 = 0.27 + 0.13 * e; return [w, y0, y1]; };
   const flaeche = (f, c) => { const pos = []; for (let i = 0; i < n; i++) { const a = -1 + 2 * i / n, b = a + 2 / n, A = f(a), B = f(b); for (let k = 0; k < A.length - 1; k++) pos.push(...A[k], ...B[k], ...A[k + 1], ...B[k], ...B[k + 1], ...A[k + 1]); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); T.geo(g, c); };
   const x = (s) => s * l / 2, d = 0.05;
-  flaeche((s) => { const [w, a, b] = quer(s); return [[x(s), b, w], [x(s), a, w * 0.8], [x(s), a, -w * 0.8], [x(s), b, -w]]; }, kf(KANF.boot));
-  flaeche((s) => { const [w, a, b] = quer(s); return [[x(s), b, -w + d], [x(s), a + d, -w * 0.8 + d], [x(s), a + d, w * 0.8 - d], [x(s), b, w - d]]; }, kf(KANF.innen));
-  flaeche((s) => { const [w, , b] = quer(s); return [[x(s), b, w - d], [x(s), b, w]]; }, kf(KANF.bug)); flaeche((s) => { const [w, , b] = quer(s); return [[x(s), b, -w], [x(s), b, -w + d]]; }, kf(KANF.bug));
-  [-1, 1].forEach((s) => { const [w, a, b] = quer(1); T.kasten(0.12, b - a, 2 * w, kf(KANF.bug), s * (l / 2 - 0.02), (a + b) / 2, 0); });
+  flaeche((s) => { const [w, a, b] = quer(s); return [[x(s), b, w], [x(s), a, w * 0.8], [x(s), a, -w * 0.8], [x(s), b, -w]]; }, kf(F.boot));
+  flaeche((s) => { const [w, a, b] = quer(s); return [[x(s), b, -w + d], [x(s), a + d, -w * 0.8 + d], [x(s), a + d, w * 0.8 - d], [x(s), b, w - d]]; }, kf(F.innen));
+  flaeche((s) => { const [w, , b] = quer(s); return [[x(s), b, w - d], [x(s), b, w]]; }, kf(F.bug)); flaeche((s) => { const [w, , b] = quer(s); return [[x(s), b, -w], [x(s), b, -w + d]]; }, kf(F.bug));
+  [-1, 1].forEach((s) => { const [w, a, b] = quer(1); T.kasten(0.12, b - a, 2 * w, kf(F.bug), s * (l / 2 - 0.02), (a + b) / 2, 0); });
   // Korb und die Schöpfstange mit Beutel
   T.rund(0.22, 0.17, 0.2, 12, TOPF.stroh, -0.75, 0.2, 0); T.rund(0.225, 0.225, 0.03, 12, TOPF.bronze, -0.75, 0.3, 0); T.rund(0.19, 0.19, 0.02, 12, TOPF.dunkelholz, -0.75, 0.29, 0);
-  T.stab([-1.2, 0.36, 0.2], [1.5, 0.42, -0.12], 0.022, TOPF.lehm, 6); T.geo(new THREE.TorusGeometry(0.14, 0.018, 5, 12), TOPF.dunkelholz, 1.5, 0.42, -0.12, Math.PI / 2); T.geo(new THREE.ConeGeometry(0.13, 0.22, 8), TOPF.sand, 1.5, 0.31, -0.12, Math.PI);
+  if (!fremd) { T.stab([-1.2, 0.36, 0.2], [1.5, 0.42, -0.12], 0.022, TOPF.lehm, 6); T.geo(new THREE.TorusGeometry(0.14, 0.018, 5, 12), TOPF.dunkelholz, 1.5, 0.42, -0.12, Math.PI / 2); T.geo(new THREE.ConeGeometry(0.13, 0.22, 8), TOPF.sand, 1.5, 0.31, -0.12, Math.PI); }
   T.fertig();
 };
 // Liegeplatz: im Kanal vor dem Ufer, zwischen den ersten beiden Stegen
 const kanuOrt = () => { const K = kanalPlan(), s = K.stege; return [s.length > 1 ? (s[0].x + s[1].x) / 2 : s[0].x + 2.4, -KANT - 0.06, K.u + KAN.kanal / 2]; };
-const kanalTick = (t) => { if (!KAN || REDUCE) return; glanzSetz(t); const o = kanuOrt(); kanuG.position.y = o[1] + 0.012 * Math.sin(t / 900); kanuG.rotation.z = 0.012 * Math.sin(t / 1300); };
+const kanalTick = (t) => { if (!KAN || REDUCE) return; glanzSetz(t); };
 // Strohhütte: Wände aus Rohr, unten mit Lehm beworfen, dickes Walmdach aus Strohlagen, eine Matte als Tür
 const xacalliBuild = (G, kit, S) => {
   const W = S.w, D = S.d, H = S.h * 0.86, T = bauTeile(G), fz = D / 2, r = kroneRnd(23), lehm = kit.col.wall || TOPF.lehm, stroh = kit.col.roof || TOPF.stroh, matte = kit.col.door, pf = kit.col.frame, dach2 = KANF.dach && kf(KANF.dach), tb = 0.8, th = 1.5, tx = -0.18 * W;

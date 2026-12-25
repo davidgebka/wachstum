@@ -5,7 +5,7 @@
 // x Kultur, a Starttag, ab frühester Tag einer Nachkultur, m Maßnahme, r Wiederholung, info geöffnete Erklärung.
 const PLWIE = [['feld', 'Felder'], ['reihe', 'Reihe'], ['beet', 'Ganzes Beet']];
 // Maßnahmen mit Termin: w = auch wöchentlich, b = auch bei Bedarf (nach der Rechnung des Modells)
-const PLMASS = { water: { n: 'Gießen', w: 1, b: 1 }, comp: { n: 'Kompost geben' }, weed: { n: 'Jäten', w: 1, b: 1 }, slug: { n: 'Schnecken absammeln', w: 1, b: 1 }, fleece: { n: 'Vlies auflegen' }, tie: { n: 'Anbinden' } };
+const PLMASS = { water: { n: 'Gießen', w: 1, b: 1 }, comp: { n: DW.geben }, weed: { n: 'Jäten', w: 1, b: 1 }, slug: { n: 'Schnecken absammeln', w: 1, b: 1 }, fleece: { n: 'Vlies auflegen' }, tie: { n: 'Anbinden' } };
 const plFeld = (c, wie) => { const b = c.b, long = b.nx >= b.nz; return b.cells.filter((o) => (wie === 'beet' ? true : wie === 'reihe' ? (long ? o.j === c.j : o.i === c.i) : o === c)).map((o) => o.k); };
 const plNeu = (wie) => ({ s: 1, ks: [], bed: null, wie: wie || 'feld', art: 'kultur', x: null, a: null, ab: null, ed: null, m: null, r: 'einmal', alle: false, info: null, auf: {} });
 const plS = () => {
@@ -206,7 +206,7 @@ const plMassWann = (c, P, d) => {
   if (M.w) h += '<div class="seg" role="group" aria-label="Wie oft">' + [['einmal', 'Einmal'], ['woche', 'Jede Woche'], ['bedarf', 'Bei Bedarf']].map(([k, n]) => '<button data-act="plR" data-r="' + k + '" aria-pressed="' + (P.r === k) + '">' + n + '</button>').join('') + '</div>';
   h += '<input type="range" id="plR" class="plR" min="60" max="366" value="' + P.a + '" aria-label="Termin" aria-valuetext="' + fmt(P.a) + '"><label class="plDat">' + (P.r === 'einmal' ? 'Datum' : 'Ab') + ' <input type="date" id="plDatum" min="' + plIso(d) + '" max="' + plIso(365) + '" value="' + plIso(P.a) + '"></label>';
   h += plKarte(P, 'mt', T.length === 1 ? 'Ein Termin' : T.length ? T.length + ' Termine' : 'Kein Termin nötig', T.length > 1 ? 'bis ' + fmt(T[T.length - 1]) : '', T.length ? '<div class="plZ">' + T.map((q) => '<span class="plC n">' + fmt(q) + '</span>').join('') + '</div>' : '');
-  h += '<div class="note">' + (leer ? 'Am ' + fmt(P.a) + ' ist nicht genug reifer Kompost auf dem Haufen.' : P.r === 'bedarf' ? (T.length ? 'Die Tage kommen aus der Rechnung mit dem heutigen Wetterstand. Wird das Wetter anders, plane sie neu.' : P.m === 'water' && autoWater ? 'Das Gießen nach Plan ist an und deckt den Bedarf schon.' : 'Nach der Rechnung wird es bis dahin nicht nötig.') + ok('Modell') : 'Am Tag selbst geschieht es von allein. Unter „Maßnahme“ lässt es sich wieder streichen.') + '</div>';
+  h += '<div class="note">' + (leer ? 'Am ' + fmt(P.a) + (REG.schlamm ? ' liegt nicht genug Schlamm am Ufer.' : ' ist nicht genug reifer Kompost auf dem Haufen.') : P.r === 'bedarf' ? (T.length ? 'Die Tage kommen aus der Rechnung mit dem heutigen Wetterstand. Wird das Wetter anders, plane sie neu.' : P.m === 'water' && autoWater ? 'Das Gießen nach Plan ist an und deckt den Bedarf schon.' : 'Nach der Rechnung wird es bis dahin nicht nötig.') + ok('Modell') : 'Am Tag selbst geschieht es von allein. Unter „Maßnahme“ lässt es sich wieder streichen.') + '</div>';
   return h + plFuss('<button class="btn" data-act="plGo"' + (leer || !T.length || da === T.length ? ' disabled' : '') + '>' + (T.length && da === T.length ? 'Schon eingetragen' : 'Einplanen') + '</button>');
 };
 

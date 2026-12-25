@@ -558,6 +558,9 @@ const NATIV_PUP = (() => {
         g.fillStyle = TOOLC.stahl; g.beginPath(); g.moveTo(sx - 4, 200 + dy); g.lineTo(sx + 16, 200 + dy); g.lineTo(sx + 15, 222 + dy); g.quadraticCurveTo(sx + 6, 228 + dy, sx - 3, 222 + dy); g.closePath(); g.fill();
       }
       g.fillStyle = P.leatherD; g.beginPath(); g.ellipse(sx + 6, 229, 18, 4.5, 0, 0, Math.PI * 2); g.fill();
+    } else if (c.pose === 'rake' && c.tool === 'stake') { // Schöpfstange im Boot: langer Stab mit Beutel, zugleich zum Staken
+      const o = [0, 0.5, 1, 0.5][Math.floor(Math.abs(c.f)) % 4], rx = cx + 34 + o * 10;
+      g.strokeStyle = TOOLC.holz; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - 4, ty - 46 + o * 14); g.lineTo(rx, 232); g.stroke();
     } else if (c.pose === 'rake') {
       const o = [0, 0.5, 1, 0.5][Math.floor(Math.abs(c.f)) % 4], rx = cx + 26 + o * 18;
       g.strokeStyle = TOOLC.holz; g.lineWidth = 3.8; g.lineCap = 'round';

@@ -26,14 +26,14 @@ const TUTS = {
   saat2: { k: 'saeen', auch: ['ernten'], t: 'Das Frühjahr nutzen', x: () => 'Jetzt ist Säzeit. Such dir noch ein freies Feld und säe etwas anderes. So hast du später immer etwas zu ernten.', done: (b, n) => n.s > b.s, gut: 'Schön! Nach und nach füllen sich die Beete.', garten: true },
   rast: { k: 'rast', get t() { return pauseN(); }, x: () => 'Tippe im Garten auf deine Figur und dann auf „' + pauseN() + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r, garten: true },
   ernten: { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? ' + amZeitKnopf() + ' die Tage laufen, bis etwas zu tun ist.', done: (b, n) => n.h > b.h, gut: 'Deine erste eigene Ernte!' },
-  kompost: { k: 'kompost', t: 'Kompost', x: () => 'Kompost macht den Boden satt. Tippe im Beet auf „Düngen“ oder im Garten auf den Komposthaufen.', done: (b, n) => n.c > b.c, gut: 'Gut so! Das freut den Boden.' },
+  kompost: { k: 'kompost', get t() { return DW.n; }, x: () => DW.n + ' macht den Boden satt. Tippe im Beet auf „Düngen“ oder im Garten auf den ' + (GIBT.kompost ? 'Komposthaufen' : 'Schlammplatz am Ufer') + '.', done: (b, n) => n.c > b.c, gut: 'Gut so! Das freut den Boden.' },
   wuenschen: { k: 'wuenschen', t: 'Wunschgemüse', x: () => 'Was möchtest du dieses Jahr ernten? Tippe auf „Wünschen“ und such dir bis zu drei aus. Zur Säzeit erinnere ich dich.', done: (b, n) => n.z > b.z, garten: true },
   // Schluss in „Gärtnern“ (X6): kein Zeiger, kein Handgriff, nur wie es weitergeht
   schluss: { k: 'planen', t: 'Das war’s, der Garten gehört dir', x: () => '' + 'Unten ganz links stehen alle Aufgaben und Ziele, der Hammer öffnet Beete, Bäume und Deko.' + (stufenAn() ? ' Mit jedem geschafften Ziel wächst deine Stufe, dann kommt Neues dazu.' : ' Alles andere zeige ich dir, wenn es so weit ist.'), garten: true, ende: true }
 };
 // Zwei Wege: Im bepflanzten Garten wird bald geerntet. Wer selbst anlegt, sät erst weiter; die erste Ernte erklärt später eine Karte (85z-einmal.js).
 const TUTWEG = { take: ['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost', 'wuenschen', 'schluss'], fresh: ['saeen', 'wetter', 'giessen', 'saat2', 'rast', 'kompost', 'wuenschen', 'schluss'] };
-const tutWeg = (v) => TUTWEG[v === 'fresh' ? 'fresh' : 'take'].filter((id) => (id !== 'kompost' || GIBT.kompost) && (id !== 'giessen' || GIBT.wasser)).map((id) => TUTS[id]);
+const tutWeg = (v) => TUTWEG[v === 'fresh' ? 'fresh' : 'take'].filter((id) => (id !== 'kompost' || DUENGER) && (id !== 'giessen' || GIBT.wasser)).map((id) => TUTS[id]);
 const tutS = () => (st.tut == null ? null : tutWeg(st.tut.v)[st.tut.i]);
 // Stand bei Schritt i: alle Kennungen bis dahin sind frei
 const tutAt = (i, v) => Object.assign({ i, fr: [...new Set(tutWeg(v).slice(0, i + 1).flatMap((s) => [s.k].concat(s.auch || [])))] }, v === 'fresh' ? { v } : {});

@@ -70,7 +70,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 |---|---|---|
 | `can` | ja, darf erben | Schalter: `lawn` Rasen und Mähen, `power` Strom (woher: `strom`), `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)` |
 | `grund` | freiwillig | Warum es etwas hier nicht gibt, je ein deutscher Satz; Pflicht für alles, was fehlt (`rasen`, `strom`, `hahn`, `huette`, `kompost`, `speicher`, `baeume`, `hecken`, `katzen`, `tiere`). Steht im Spiel unter „Bauen“ |
-| `erweiterung` | ja, eigener Wert | Neues Land ab dem zweiten Gartenjahr: Seite, Breite in Metern und vier Arbeitsabschnitte (`29b-land.js`) |
+| `erweiterung` | ja, eigener Wert | Neues Land ab dem zweiten Gartenjahr: Seite, Breite in Metern und vier Arbeitsabschnitte (`29b-land.js`), am Kanal mit Litern Schlamm als vierter Angabe; `wald` = Baum, der dabei an die Kante kommt |
 | `strom` | freiwillig | Woher der Strom kommt: `solar` Module auf dem Dach mit Akku (Standard), `netz` fester Anschluss am Haus. Gar keinen Strom gibt es mit `can.power: false`. Abfrage nur über `stromArt()` |
 | `water` | ja, darf erben | Wasserquellen und Gießgeräte mit Wirkungsgrad; `art: bach` oder `hydrant` ersetzt das Leitungswasser als zweite Quelle, `becken` (Liter, offene m²) ist ein Überlaufbecken oberhalb des Speichers |
 | `tanks` | ja, darf erben | Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2. `[]` = hier gibt es keinen |
@@ -86,9 +86,15 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 |---|---|---|
 | `nachbarn` | freiwillig | Feste Nachbarn (`28t-nachbarn.js`): wer sie sind, ab wie vielen Beeten sie kommen, was sie sich wünschen, was sie nach 1, 3 und 6 Geschenken mitbringen, was sie in der Landessprache sagen |
 
+### Pflanzen
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `schlamm` | freiwillig | Schlamm aus dem Kanal statt Kompost (`28zb-schlamm.js`): Liter je Bootsfahrt, Liter je m² Beet, Platz am Ufer. Braucht `gelaende.kanal` |
+
 ### Sprache und Ziele
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
+| `markt` | freiwillig | Mit dem Boot zum Markt als Zweck der Ernte (`28zc-markt.js`): alle wie viele Tage Markt ist, Körbe im Boot, Waren mit Preis in Körben und was sie freischalten, `stufen` nach getauschten Körben. Braucht `gelaende.kanal` |
 | `tisch` | freiwillig | Tisch am Zaun (`28u-tisch.js`): Zweck der Ernte, Stufen nach Tellern im Jahr. Braucht eine Straße und `kueche` |
 | `kisten` | freiwillig | Frische Kisten in der dunklen Zeit als Zweck der Ernte (`28z-kisten.js`): `von`, `bis` erster und letzter Tag, `stufen` [Kisten in einem Winter, wen das versorgt, ein Satz], `spar` Marken in Kisten je 100 kWh, jede bringt mehr Lampenstunden. Braucht `treibhaus` |
 | `vorrat` | freiwillig | Mit eigenem Vorrat durch den Winter als Zweck der Ernte (`28y-vorrat.js`): `von`, `bis` erster und letzter Wintertag, `stufen` [Tage, bis wohin das reicht, ein Satz], `platz` Ausbau je Art. Braucht `haltbar` mit `mahl` |
