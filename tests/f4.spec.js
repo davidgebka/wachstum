@@ -34,6 +34,7 @@ test('R2-5.2/1.7 Bank antippen: „Hier hinsetzen“; Editor: Namen würfeln und
   const errors = await open(page, { before: (p) => p.addInitScript(() => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: 'lig', st: {} })); }) });
   await page.evaluate(() => { window.__st.day = 160; window.__api.uiMode('cozy'); });
   const id = await page.evaluate(() => window.__api.tx((o) => o.GARD.deko.find((d) => o.dekoSitz(d)).id));
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); // die Figur erscheint erst mit dem nächsten Bild
   expect(await page.evaluate((i) => window.__api.cmd('sitz', i), id)).toBe(true);
   await expect.poll(() => page.evaluate(() => window.__api.tx((o) => [o.RAST.phase, o.RAST.spot && o.RAST.spot.k].join())), { timeout: 30000 }).toBe('sit,bank');
   await page.evaluate(() => window.__api.open('chrEdit'));
