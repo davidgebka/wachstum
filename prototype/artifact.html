@@ -25082,11 +25082,8 @@ const trTasks = (d = today()) => {
   if (r.leck) {
     out.push({ key: 'trflick|' + st.year + '|' + d, b: -1, act: 'trflick', icon: 'hurt', btn: 'Flicken', w: 5.5, sig: 'trflick', line: 'Tropfschlauch ist undicht: flicken spart Wasser' });
   }
-  if (r.wunsch > 0 && !trTeilenHeute(d)) {
-    out.push({ key: 'trteil|' + st.year + '|' + d, b: -1, act: 'trteil', icon: 'dry', btn: 'Teilen', w: r.satt ? 2.5 : 4.5, sig: 'trteil', line: 'Morgenwasser teilen: Tränke wünscht ' + r.wunsch + ' l' });
-  }
-  if (r.satt && r.wunsch > 0 && !trMistHeute(d)) {
-    out.push({ key: 'trmist|' + st.year + '|' + d, b: -1, act: 'trmist', icon: 'hungry', btn: 'Mist holen', w: 2.2, sig: 'trmist', line: 'Die Tränke war voll: Mist von der Herde abholen' });
+  if (r.wunsch > 0 && !r.satt && !trTeilenHeute(d)) {
+    out.push({ key: 'trteil|' + st.year + '|' + d, b: -1, act: 'trteil', icon: 'dry', btn: 'Anpassen', w: 4.5, sig: 'trteil', line: 'Die Tränke wird knapp (' + r.zuTraenke + '/' + r.wunsch + ' l): Aufteilung prüfen' });
   }
   return out;
 };
@@ -25097,16 +25094,16 @@ const trDialog = () => {
   const pct = Math.round(r.anteil * 100);
   modal(
     '<div class="kicker">Eine Nacht Wasser</div><h2 id="dlgT">Becken und Tränke</h2>'
-    + zweckMass({ kopf: r.satt ? 'Die Tränke ist heute satt' : r.halb ? 'Die Tränke ist halb voll' : 'Die Herde wartet auf Wasser', rest: r.zuTraenke + ' / ' + r.wunsch + ' l Tränke · ' + r.fuerBeete + ' l Beete', p: r.wunsch ? Math.min(1, r.zuTraenke / r.wunsch) : 1 })
-    + '<div class="note">' + esc(REG.traenke.t) + '</div>'
-    + '<div class="note">Becken: ' + r.start + ' von ' + r.cap + ' l · Schläuche: ' + (r.leck ? 'undicht (' + Math.round(r.eff * 100) + ' %)' : 'dicht (' + Math.round(r.eff * 100) + ' %)') + (stoss ? ' · Gerade Stoßzeit an der Tränke.' : '') + '</div>'
-    + '<div class="btnrow">'
-    + [25, 50, 75, 100].map((p) => '<button class="btn' + (Math.abs(pct - p) < 13 ? ' on' : '') + '" data-trp="' + (p / 100) + '">' + p + ' % Tränke</button>').join('')
+    + zweckMass({ kopf: r.satt ? 'Die Tränke ist satt' : r.halb ? 'Die Tränke ist halb voll' : 'Die Herde wartet auf Wasser', rest: r.zuTraenke + ' / ' + r.wunsch + ' l Tränke · ' + r.fuerBeete + ' l Beete', p: r.wunsch ? Math.min(1, r.zuTraenke / r.wunsch) : 1 })
+    + '<div class="note">' + esc(REG.traenke.t) + ' Die Einstellung bleibt jeden Tag gleich, bis du sie änderst.</div>'
+    + '<div class="note">Becken: ' + r.start + ' von ' + r.cap + ' l · Aktiv: <strong>' + pct + ' % Tränke</strong> · Schläuche: ' + (r.leck ? 'undicht (' + Math.round(r.eff * 100) + ' %)' : 'dicht (' + Math.round(r.eff * 100) + ' %)') + (stoss ? ' · Gerade Stoßzeit an der Tränke.' : '') + '</div>'
+    + '<div class="btnrow" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'
+    + [25, 50, 75, 100].map((p) => { const on = Math.abs(pct - p) < 13; return '<button class="btn' + (on ? '' : ' ghost') + '" aria-pressed="' + on + '" data-trp="' + (p / 100) + '" style="padding:10px 6px">' + p + ' %</button>'; }).join('')
     + '</div>'
-    + '<div class="btnrow">'
-    + (r.leck ? '<button class="btn" data-trf="1">Schlauch flicken</button>' : '')
-    + (r.satt && r.wunsch > 0 && !trMistHeute(d) ? '<button class="btn" data-trm="1">Mist holen</button>' : '')
-    + '</div>',
+    + (r.leck || (r.satt && r.wunsch > 0 && !trMistHeute(d)) ? '<div class="btnrow">'
+      + (r.leck ? '<button class="btn" data-trf="1">Schlauch flicken</button>' : '')
+      + (r.satt && r.wunsch > 0 && !trMistHeute(d) ? '<button class="btn ghost" data-trm="1">Mist holen</button>' : '')
+      + '</div>' : ''),
     (el) => {
       el.querySelectorAll('[data-trp]').forEach((b) => {
         b.onclick = () => {
