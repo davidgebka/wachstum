@@ -323,7 +323,7 @@ Alltag: Fisch, getrocknet oder geräuchert, kommt auch im Ferlo auf den Tisch; e
 | 9 | Bohnensalat mit Karotte und Limette | Mengen für 6 [B: ROPPA, Niger] |
 | 10 | Kuhbohneneintopf (ndambe) | Mengen [B: International Cuisine], mit Rind und Baguette |
 | 11 | Hirse mit Sauermilch, süß (thiakry) | Mengen [B: International Cuisine], stark europäisch |
-| 12 | Hirsecouscous mit Milch (latchiri, lacciri) | Schritte [B: My Gambia; FAO], Mengen fehlen |
+| 12 | Hirsecouscous mit Milch (latchiri, lacciri) | Grundmenge für 4: 250 g Hirsecouscous, 10 g Baobabblattpulver (lalo) in 120 ml Wasser [B: Dumplings & More]; Schritte [B: My Gambia; FAO]; Milchmenge [G] |
 | 13 | Dünner Hirsebrei mit Sauermilch | 22 % Sauermilch [B: Nährwerttabelle Gambia] |
 | 14 | Hirsebrei mit Baobabsaft und Sauermilch | zusammen 24 % [B: ebenda] |
 | 15 | Bissapblättersoße | Anteile je 100 g [B: ebenda] |
@@ -331,11 +331,11 @@ Alltag: Fisch, getrocknet oder geräuchert, kommt auch im Ferlo auf den Tisch; e
 | 17 | Tomaten-Zwiebel-Soße | Anteile je 100 g [B: ebenda] |
 | 18 | Bissapblätter mit Okra | Schritte [B: My Gambia], Mengen fehlen |
 | 19 | Fester Brei (ñiiri) mit Soße | Gericht belegt [B: Lehrbuch], Mengen fehlen |
-| 20 | Bissapgetränk | Zutaten [B: Wikipedia, Senegalese cuisine], Mengen fehlen |
+| 20 | Bissapgetränk | Mengen für 6 Gläser: 80 g getrocknete Kelche, 1,5 l Wasser, 150 g Zucker, Minze [B: Nkosi] |
 | 21 | Hirse mit Erdnuss und Baobab (ngalakh) | Mengen für 6–8: 250 g Hirsegrieß, 125 g Erdnussmus, 125 g Zucker, 100 g Baobabpulver [B: Senego] |
-| 22 | Tee in drei Runden (ataaye) | Ablauf [B: Senego], Mengen fehlen |
-| 23 | Krapfen vom Markt (beignets) | Zutaten [B: Durand], Mengen fehlen |
-Damit haben 12 Gerichte volle Mengen, 5 haben Anteile, 6 fehlen noch. Mindestens 22 sind nötig. Gerichte aus Gambia, Mali und Niger sind Nachbarküche und werden im Kochbuch so genannt. Das Rezeptheft des senegalesischen Gesundheitsministeriums ist der beste Nachschub, die Seite brach jedes Mal ab.
+| 22 | Tee in drei Runden (ataaye) | Ablauf [B: Au-Senegal]; Mengen für 4 aus einem marokkanischen Rezept: 15 g grüner Tee, 700 ml Wasser, 60 g Zucker [B: Nkosi], auf Senegal übertragen [G] |
+| 23 | Krapfen vom Markt (beignets dougoup) | Mengen für eine große Portion: 600 g Hirsemehl, 200 g Weizenmehl, 500 ml Wasser, 250 g Zucker, Hefe, Backpulver [B: Au-Senegal]. In Widou aus Mehl, Zucker und Öl [B: Durand] |
+Damit haben 16 Gerichte Mengen, 5 haben Anteile, 2 fehlen noch (18 und 19). Mindestens 22 sind nötig. Gerichte aus Gambia, Mali und Niger sind Nachbarküche und werden im Kochbuch so genannt. Das Rezeptheft des senegalesischen Gesundheitsministeriums ist der beste Nachschub, die Seite brach jedes Mal ab.
 
 I. Alltag der Frauen nach Sarah Durand (PDF von David, ganz ausgewertet am 26.12.2026)
 Feldarbeit im März und April 2019, Gespräche auf Pulaar mit Übersetzer. Alles [B: Durand], wenn nicht anders vermerkt. Die Arbeit beschreibt 2019, das Spiel beginnt 2010.
@@ -399,7 +399,7 @@ Kurzer Artikel mit einem Foto aus dem Garten in Widou vom 8. März 2014. Alles [
 
 NOCH OFFEN NACH DER ZWEITEN RUNDE
 1. Fördermenge und Beckengröße; auch Durand nennt nichts Brauchbares. Für das Spiel reicht „eine Nacht füllt das Becken“ [G].
-2. Mengen für sechs Rezepte. Beste Quelle: Abdou Ka, „Manger à Widou Thiengoly (Nord-Sénégal), de l’abondance remémorée à la dépendance au marché“, Doktorarbeit 2016, mit einem Dutzend Hirse- und Milchgerichten.
+2. Mengen für zwei Rezepte: Bissapblätter mit Okra und fester Brei (ñiiri). Beste Quelle: Abdou Ka, „Manger à Widou Thiengoly (Nord-Sénégal), de l’abondance remémorée à la dépendance au marché“, Doktorarbeit 2016, mit einem Dutzend Hirse- und Milchgerichten.
 3. Pulaar-Namen für sechs Gemüse und die Bäume; Prüfung durch jemanden aus dem Ferlo.
 4. Gründungsjahr: erledigt, 2010 [B: Billen 2016].
 5. Grundriss: kein Plan gefunden, aber ein Foto der Baumreihen (Abschnitt J); Beete und Becken bleiben Entwurf. Beste Quelle: Léa Billen, „Des jardins féminins à l’ombre de la Grande Muraille Verte : une étude comparée des jardins polyvalents villageois. De Widou-Thiengoly, Mbar Toubab, Suer et Tessékéré (Louga, Sénégal)“, Masterarbeit 2014, 157 Seiten, ganz über diese Gärten. Kürzer und nur über diesen Garten: Abdou Ka, „Le jardin polyvalent de Widou : une organisation de femmes dans un réseau globalisé“, Les Cahiers de l’Observatoire International Homme-Milieux Tessékéré, Nr. 3, 2013, S. 57–63. Dazu Adèle Cabrol, „L’influence de la Grande Muraille Verte sur le rôle socio-économique de la femme à Widou Thiengoly“, 2017. Beetmaße aus C.
@@ -416,6 +416,9 @@ Prynne und Paul, Food Composition Table for The Gambia, 2011, Anhang 3: https://
 FAO, Sorghum and millets in human nutrition, Rezeptanhang: https://www.fao.org/4/t0818e/t0818e0k.htm
 My Gambia: https://www.my-gambia.com/mymagazine/traditional-recipe-latchiri/ und https://www.my-gambia.com/mymagazine/recipe_bissap-side-sauce/
 International Cuisine: https://www.internationalcuisine.com/ndambe/ und https://www.internationalcuisine.com/thiakry/
+Au-Senegal: https://au-senegal.com/beignets-dougoup,15786.html und https://au-senegal.com/ataya-le-the-a-la-menthe-a-la-senegalaise,12392.html
+Nkosi: https://www.nkosiagro.com/blogs/culture-africaine/recette-bissap und https://www.nkosiagro.com/blogs/culture-africaine/recette-the-a-la-menthe
+Dumplings & More: https://dumplingsandmore.fr/en/post/thiere-bassi-salte-senegalese-couscous-with-millet/
 Senego, Ngalakh: https://senego.com/ngalakh-senegalais-savourez-cette-recette-traditionnelle-de-paques-aux-arachides-et-millet_1537912.html
 Senego: https://senego.com/services/recettes-senegalaises
 CNRS, Bild des Brunnens: https://images.cnrs.fr/en/photo/20110001_1248
