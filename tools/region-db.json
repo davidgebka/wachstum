@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.101",
-    "generatedAt": "2026-12-26T22:05:20.578Z",
+    "generatedAt": "2026-12-26T22:27:31.028Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -20672,7 +20672,7 @@
         "tap": false
       },
       "view": {
-        "az": 24
+        "az": 135
       },
       "edge": {},
       "style": "papier",
@@ -22733,6 +22733,25 @@
       "jahrAb": 7,
       "nordjahr": true,
       "startTag": 1,
+      "anzucht": {
+        "n": "Saatbeet (Pépinière)",
+        "auf": "im Saatbeet",
+        "fuer": "für das Saatbeet",
+        "stueck": [
+          "Setzling",
+          "Setzlinge",
+          "Setzlingen"
+        ],
+        "wuerfel": false,
+        "veredelt": false,
+        "t": "Zwiebeln, Kohl und Tomaten werden im schattigen Saatbeet vorgezogen und nach ein paar Wochen verpflanzt.",
+        "herk": {
+          "j": {
+            "lang": "Setzling aus dem Saatbeet",
+            "t": "Kommt aus dem schattigen Saatbeet (pépinière) direkt ins Beet und wächst im warmen Sand rasch an."
+          }
+        }
+      },
       "grund": {
         "rasen": "Hier wächst Gras nur in der Regenzeit, und das fressen die Herden.",
         "strom": "Der Garten braucht keinen: Das Wasser kommt mit Druck aus dem Wasserturm.",
@@ -23365,7 +23384,7 @@
         "cold": "hannde ene jaangi.",
         "hot": "hannde ne wuli.",
         "wet": "trop d’eau.",
-        "hungry": "faim de fumier.",
+        "hungry": "a faim de fumier.",
         "weedy": "trop d’herbes.",
         "lush": "bien vert !",
         "ripe": "prêt à cueillir !"

@@ -20,6 +20,11 @@ REGDEF.wid = (S) => ({
     { id: 'okra', n: 'Okra-Ringe', t: 'In dünne Scheiben geschnitten, für Soßen in der langen Hitze.', k: 'è', kg: 0.3, tage: 5, von: 180, bis: 320, c: 'maigruen', form: 'ring', say: 'Bien sec pour les sauces.' },
     { id: 'jujube', n: 'Getrocknete Jujuben', t: 'Kleine süß-säuerliche Früchte, wie Äpfel im Ferlo.', kg: 0.25, tage: 7, von: 130, bis: 290, c: 'ocker', form: 'scheibe', say: 'Les pommes du Sahel.' }
   ] },
+  anzucht: {
+    n: 'Saatbeet (Pépinière)', auf: 'im Saatbeet', fuer: 'für das Saatbeet', stueck: ['Setzling', 'Setzlinge', 'Setzlingen'], wuerfel: false, veredelt: false,
+    t: 'Zwiebeln, Kohl und Tomaten werden im schattigen Saatbeet vorgezogen und nach ein paar Wochen verpflanzt.',
+    herk: { j: { lang: 'Setzling aus dem Saatbeet', t: 'Kommt aus dem schattigen Saatbeet (pépinière) direkt ins Beet und wächst im warmen Sand rasch an.' } }
+  },
   grund: {
     rasen: 'Hier wächst Gras nur in der Regenzeit, und das fressen die Herden.',
     strom: 'Der Garten braucht keinen: Das Wasser kommt mit Druck aus dem Wasserturm.',
@@ -163,7 +168,7 @@ REGDEF.wid = (S) => ({
     brunnen: { n: 'Wasserbecken', c: TOPF.indigo, c2: TOPF.meer },
     kuebel: { n: 'Tonschale', c: TOPF.terrakotta, c2: TOPF.lehm }
   },
-  view: { az: 24 },
+  view: { az: 135 }, // Startkamera: von Südosten, freie Sicht auf Beete, Bäume und Matte
   edge: {},
   start: { w: [12, 16], d: [10, 14], beete: [3, 5], baeume: [2, 5], abstand: 0.5, weg: 0.6, suedfrei: true },
   g0: () => ({
@@ -353,7 +358,7 @@ REGDEF.wid = (S) => ({
     erdnuesse: [['400 g Erdnüsse (ungeschält oder roh)', '1 Limette', '1 Prise Salz', '1 kleiner Chili nach Geschmack'], ['Erdnüsse in einer trockenen Pfanne unter Rühren goldbraun rösten.', 'Warm mit Salz und fein gehacktem Chili mischen.', 'Mit Limettensaft beträufeln und gemeinsam knabbern.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf']
   },
   // 159/159 SAYS: 18 bestätigte Pulaar-Sätze (Peace Corps 1987) + Französisch (mit mehreren Varianten)
-  moodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', hot: 'hannde ne wuli.', wet: 'trop d’eau.', hungry: 'faim de fumier.', weedy: 'trop d’herbes.', lush: 'bien vert !', ripe: 'prêt à cueillir !' },
+  moodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', hot: 'hannde ne wuli.', wet: 'trop d’eau.', hungry: 'a faim de fumier.', weedy: 'trop d’herbes.', lush: 'bien vert !', ripe: 'prêt à cueillir !' },
   treeMoodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', bloom: 'en fleurs !', heavy: 'lourd de fruits.', sick: 'a besoin de soin.', ripe: 'les fruits sont mûrs !', dense: 'besoin de lumière.' },
   treeSay: { mango: 'Le manguier', orange: 'L’oranger', jujube: 'Le jujubier', limette: 'Le citronnier' },
   bedSay: '{x}',

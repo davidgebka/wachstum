@@ -18,7 +18,7 @@ const nbSteck = (k) => {
   }
   return '<button class="btn ghost" data-nbk="">‹ Alle Pflanzen</button><div class="nbKopf" style="--c:' + (baum ? OBST[k].col : COL[k] || UIC.kulturStandard) + '"><h3>' + esc(nbName(k)) + '</h3><i>' + esc(b.l) + '</i><span>Heimat: ' + esc(b.h) + '</span></div><p class="nbText">' + esc(b.t) + '</p><dl class="nbDl">' + z.map(([a, t]) => '<dt>' + a + '</dt><dd>' + esc(t) + '</dd>').join('') + '</dl>';
 };
-const nbKarten = (ks) => '<div class="seeds">' + ks.map((k) => { const da = CROP[k] ? st.seeds[k] : GARD.trees.some((t) => t.art === k); return '<button class="seed" data-nbk="' + k + '" style="--c:' + (CROP[k] ? COL[k] || UIC.kulturStandard : OBST[k].col) + '"><b>' + esc(nbName(k)) + '</b><span>' + (CROP[k] ? FAM[k] : 'Obstbaum') + '</span>' + (da ? '<em>' + (CROP[k] ? 'Samentüte seit ' + da : 'steht im Garten') + '</em>' : '') + '</button>'; }).join('') + '</div>';
+const nbKarten = (ks) => '<div class="seeds">' + ks.map((k) => { const da = CROP[k] ? st.seeds[k] : GARD.trees.some((t) => t.art === k); return '<button class="seed" data-nbk="' + k + '" style="--c:' + (CROP[k] ? COL[k] || UIC.kulturStandard : OBST[k].col) + '"><b>' + esc(nbName(k)) + '</b><span>' + (CROP[k] ? FAM[k] : 'Obstbaum') + '</span>' + (da ? '<em>' + (CROP[k] ? 'Samentüte seit ' + jahrZ(da) : 'steht im Garten') + '</em>' : '') + '</button>'; }).join('') + '</div>';
 const nbPflanzen = (k) => {
   if (k && PFLBUCH[k] && (CROP[k] || OBST[k])) return nbSteck(k);
   const ks = ORDALL.filter((q) => CROP[q] && kultListe().includes(q)), got = ks.filter((q) => st.seeds[q]);

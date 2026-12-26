@@ -7729,6 +7729,11 @@ REGDEF.wid = (S) => ({
     { id: 'okra', n: 'Okra-Ringe', t: 'In dünne Scheiben geschnitten, für Soßen in der langen Hitze.', k: 'è', kg: 0.3, tage: 5, von: 180, bis: 320, c: 'maigruen', form: 'ring', say: 'Bien sec pour les sauces.' },
     { id: 'jujube', n: 'Getrocknete Jujuben', t: 'Kleine süß-säuerliche Früchte, wie Äpfel im Ferlo.', kg: 0.25, tage: 7, von: 130, bis: 290, c: 'ocker', form: 'scheibe', say: 'Les pommes du Sahel.' }
   ] },
+  anzucht: {
+    n: 'Saatbeet (Pépinière)', auf: 'im Saatbeet', fuer: 'für das Saatbeet', stueck: ['Setzling', 'Setzlinge', 'Setzlingen'], wuerfel: false, veredelt: false,
+    t: 'Zwiebeln, Kohl und Tomaten werden im schattigen Saatbeet vorgezogen und nach ein paar Wochen verpflanzt.',
+    herk: { j: { lang: 'Setzling aus dem Saatbeet', t: 'Kommt aus dem schattigen Saatbeet (pépinière) direkt ins Beet und wächst im warmen Sand rasch an.' } }
+  },
   grund: {
     rasen: 'Hier wächst Gras nur in der Regenzeit, und das fressen die Herden.',
     strom: 'Der Garten braucht keinen: Das Wasser kommt mit Druck aus dem Wasserturm.',
@@ -7871,7 +7876,7 @@ REGDEF.wid = (S) => ({
     brunnen: { n: 'Wasserbecken', c: TOPF.indigo, c2: TOPF.meer },
     kuebel: { n: 'Tonschale', c: TOPF.terrakotta, c2: TOPF.lehm }
   },
-  view: { az: 24 },
+  view: { az: 135 }, // Startkamera: von Südosten, freie Sicht auf Beete, Bäume und Matte
   edge: {},
   start: { w: [12, 16], d: [10, 14], beete: [3, 5], baeume: [2, 5], abstand: 0.5, weg: 0.6, suedfrei: true },
   g0: () => ({
@@ -8059,7 +8064,7 @@ REGDEF.wid = (S) => ({
     beignets: [['200 g Hirsemehl', '200 g Weizenmehl', '300 ml Wasser', '100 g Zucker, Öl zum Ausbacken'], ['Mehl, Zucker und Wasser zu glattem Teig rühren.', 'Kleine Kugeln in heißem Öl goldbraun backen.', 'Warm mit reifer Mango essen.'], 'https://au-senegal.com/beignets-dougoup,15786.html'],
     erdnuesse: [['400 g Erdnüsse (ungeschält oder roh)', '1 Limette', '1 Prise Salz', '1 kleiner Chili nach Geschmack'], ['Erdnüsse in einer trockenen Pfanne unter Rühren goldbraun rösten.', 'Warm mit Salz und fein gehacktem Chili mischen.', 'Mit Limettensaft beträufeln und gemeinsam knabbern.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf']
   },
-  moodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', hot: 'hannde ne wuli.', wet: 'trop d’eau.', hungry: 'faim de fumier.', weedy: 'trop d’herbes.', lush: 'bien vert !', ripe: 'prêt à cueillir !' },
+  moodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', hot: 'hannde ne wuli.', wet: 'trop d’eau.', hungry: 'a faim de fumier.', weedy: 'trop d’herbes.', lush: 'bien vert !', ripe: 'prêt à cueillir !' },
   treeMoodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', bloom: 'en fleurs !', heavy: 'lourd de fruits.', sick: 'a besoin de soin.', ripe: 'les fruits sont mûrs !', dense: 'besoin de lumière.' },
   treeSay: { mango: 'Le manguier', orange: 'L’oranger', jujube: 'Le jujubier', limette: 'Le citronnier' },
   bedSay: '{x}',
@@ -10404,7 +10409,7 @@ ZWECK.traenke = {
   zeile: () => {
     if (!trAn()) return '';
     const r = trTag(today());
-    return r ? `Becken ${r.start} l · Tränke ${r.zuTraenke}/${r.wunsch} l · Beete ${r.fuerBeete} l${r.leck ? ' · Schlauch undicht' : ''}` : '';
+    return r ? `<button class="note" data-act="traenke" style="display:block;width:100%;text-align:left;cursor:pointer;margin:0 0 6px"><strong>Becken &amp; Tränke</strong> · ${r.start} l · Tränke ${r.zuTraenke}/${r.wunsch} l · Beete ${r.fuerBeete} l${r.leck ? ' · <b>Schlauch undicht</b>' : ''}</button>` : '';
   },
   tag: () => {},
   jahr: (y) => {
@@ -19299,7 +19304,7 @@ const reiserBank = () => {
   const ks = Object.keys(st.reiser || {}).filter((v) => sortArt(v));
   let h = '<h3>Reiserbank</h3>';
   if (!ks.length) return h + '<div class="note">Noch leer. Jede Sorte, die im Garten wächst oder deren Reiser du holst, kommt hierher.</div>';
-  return h + '<div class="seeds">' + ks.map((v) => { const a = sortArt(v), s = sortOf(a, v); return '<div class="seed" style="--c:' + OBST[a].col + '"><b>' + esc(s.n) + '</b><span>' + OBST[a].baum + ' · seit ' + st.reiser[v] + '</span><span>Blüte ' + (s.bl < 0 ? 'früh' : s.bl > 2 ? 'spät' : 'mittel') + (s.pl === 3 ? ', triploid' : '') + (OBST[a].scab ? ', ' + OBST[a].scab + ' ' + (s.sc < 0.3 ? 'kaum' : s.sc < 0.7 ? 'mittel' : 'anfällig') : '') + '</span></div>'; }).join('') + '</div>';
+  return h + '<div class="seeds">' + ks.map((v) => { const a = sortArt(v), s = sortOf(a, v); return '<div class="seed" style="--c:' + OBST[a].col + '"><b>' + esc(s.n) + '</b><span>' + OBST[a].baum + ' · seit ' + jahrZ(st.reiser[v]) + '</span><span>Blüte ' + (s.bl < 0 ? 'früh' : s.bl > 2 ? 'spät' : 'mittel') + (s.pl === 3 ? ', triploid' : '') + (OBST[a].scab ? ', ' + OBST[a].scab + ' ' + (s.sc < 0.3 ? 'kaum' : s.sc < 0.7 ? 'mittel' : 'anfällig') : '') + '</span></div>'; }).join('') + '</div>';
 };
 let SN = null; // { id, az: Blickrichtung, n: gewähltes Stück als „k|g“, sicher }
 const SNTEXT = {
@@ -25838,7 +25843,7 @@ const nbSteck = (k) => {
   }
   return '<button class="btn ghost" data-nbk="">‹ Alle Pflanzen</button><div class="nbKopf" style="--c:' + (baum ? OBST[k].col : COL[k] || UIC.kulturStandard) + '"><h3>' + esc(nbName(k)) + '</h3><i>' + esc(b.l) + '</i><span>Heimat: ' + esc(b.h) + '</span></div><p class="nbText">' + esc(b.t) + '</p><dl class="nbDl">' + z.map(([a, t]) => '<dt>' + a + '</dt><dd>' + esc(t) + '</dd>').join('') + '</dl>';
 };
-const nbKarten = (ks) => '<div class="seeds">' + ks.map((k) => { const da = CROP[k] ? st.seeds[k] : GARD.trees.some((t) => t.art === k); return '<button class="seed" data-nbk="' + k + '" style="--c:' + (CROP[k] ? COL[k] || UIC.kulturStandard : OBST[k].col) + '"><b>' + esc(nbName(k)) + '</b><span>' + (CROP[k] ? FAM[k] : 'Obstbaum') + '</span>' + (da ? '<em>' + (CROP[k] ? 'Samentüte seit ' + da : 'steht im Garten') + '</em>' : '') + '</button>'; }).join('') + '</div>';
+const nbKarten = (ks) => '<div class="seeds">' + ks.map((k) => { const da = CROP[k] ? st.seeds[k] : GARD.trees.some((t) => t.art === k); return '<button class="seed" data-nbk="' + k + '" style="--c:' + (CROP[k] ? COL[k] || UIC.kulturStandard : OBST[k].col) + '"><b>' + esc(nbName(k)) + '</b><span>' + (CROP[k] ? FAM[k] : 'Obstbaum') + '</span>' + (da ? '<em>' + (CROP[k] ? 'Samentüte seit ' + jahrZ(da) : 'steht im Garten') + '</em>' : '') + '</button>'; }).join('') + '</div>';
 const nbPflanzen = (k) => {
   if (k && PFLBUCH[k] && (CROP[k] || OBST[k])) return nbSteck(k);
   const ks = ORDALL.filter((q) => CROP[q] && kultListe().includes(q)), got = ks.filter((q) => st.seeds[q]);

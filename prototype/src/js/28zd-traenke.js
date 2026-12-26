@@ -84,7 +84,7 @@ ZWECK.traenke = {
   zeile: () => {
     if (!trAn()) return '';
     const r = trTag(today());
-    return r ? `Becken ${r.start} l · Tränke ${r.zuTraenke}/${r.wunsch} l · Beete ${r.fuerBeete} l${r.leck ? ' · Schlauch undicht' : ''}` : '';
+    return r ? `<button class="note" data-act="traenke" style="display:block;width:100%;text-align:left;cursor:pointer;margin:0 0 6px"><strong>Becken &amp; Tränke</strong> · ${r.start} l · Tränke ${r.zuTraenke}/${r.wunsch} l · Beete ${r.fuerBeete} l${r.leck ? ' · <b>Schlauch undicht</b>' : ''}</button>` : '';
   },
   tag: () => {},
   jahr: (y) => {

@@ -278,5 +278,5 @@ const reiserBank = () => {
   const ks = Object.keys(st.reiser || {}).filter((v) => sortArt(v));
   let h = '<h3>Reiserbank</h3>';
   if (!ks.length) return h + '<div class="note">Noch leer. Jede Sorte, die im Garten wächst oder deren Reiser du holst, kommt hierher.</div>';
-  return h + '<div class="seeds">' + ks.map((v) => { const a = sortArt(v), s = sortOf(a, v); return '<div class="seed" style="--c:' + OBST[a].col + '"><b>' + esc(s.n) + '</b><span>' + OBST[a].baum + ' · seit ' + st.reiser[v] + '</span><span>Blüte ' + (s.bl < 0 ? 'früh' : s.bl > 2 ? 'spät' : 'mittel') + (s.pl === 3 ? ', triploid' : '') + (OBST[a].scab ? ', ' + OBST[a].scab + ' ' + (s.sc < 0.3 ? 'kaum' : s.sc < 0.7 ? 'mittel' : 'anfällig') : '') + '</span></div>'; }).join('') + '</div>';
+  return h + '<div class="seeds">' + ks.map((v) => { const a = sortArt(v), s = sortOf(a, v); return '<div class="seed" style="--c:' + OBST[a].col + '"><b>' + esc(s.n) + '</b><span>' + OBST[a].baum + ' · seit ' + jahrZ(st.reiser[v]) + '</span><span>Blüte ' + (s.bl < 0 ? 'früh' : s.bl > 2 ? 'spät' : 'mittel') + (s.pl === 3 ? ', triploid' : '') + (OBST[a].scab ? ', ' + OBST[a].scab + ' ' + (s.sc < 0.3 ? 'kaum' : s.sc < 0.7 ? 'mittel' : 'anfällig') : '') + '</span></div>'; }).join('') + '</div>';
 };
