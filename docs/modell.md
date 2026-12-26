@@ -308,15 +308,26 @@ Nur in Regionen mit `schutt`, `altboden` oder `nachbarn` im Paket, bisher New Yo
 - **Rundes Beet und Autobeet:** Vorbilder sind Gärten in New York um 1980; Höhen und Wasserhaltung sind geschätzt.
 - **Casita:** Das Blechdach zählt mit 5,2 m² als Regenfläche (Spielmaß).
 
+### Kanal und Schlamm (`28zb-schlamm.js`, `29k-kanal.js`)
+Nur in Regionen mit `gelaende.kanal` und `schlamm`, bisher Xochimilco.
+
+- **Belegt:** Chinampas sind schmale Beete zwischen Kanälen, aus Seeschlamm und Pflanzen aufgeschichtet, mit Weiden (*ahuejote*) am Rand; Schlamm vom Kanalgrund düngt sie, Setzlinge wachsen in Schlammwürfeln (*chapín*, etwa 7 cm). Wasser steigt aus dem Kanal in den Wurzelraum. Der Markt von Tlatelolco war alle fünf Tage besonders groß, Kakaobohnen dienten als Kleingeld.
+- **Schlamm (Spielwerte):** 80 l je Fahrt, eine Fahrt am Tag, 6 l je m² Beet, Platz für 320 l am Ufer, 240 l für eine neue Insel.
+- **Kanal (Spielwerte):** Ohne Schöpfen wächst er in 420 Tagen zu, jede Fahrt macht ihn um 11 % klarer. Voller Schlamm senkt das Wasser von unten und die Ladung des Boots. Es geht nichts verloren.
+- **Wasser von unten (geschätzt):** Unter 35 % des Speichers saugt der Boden täglich ein Zehntel der Lücke nach, bei zugewachsenem Kanal nur bis 15 % und langsamer. Das Wasser mildert Nachtfrost auf den Streifen um 1,5 °C.
+- **Inseln und Brücken (Spielwerte):** bis zu drei neue Inseln, je vier Abschnitte Arbeit; höchstens zwei eigene Brücken je Kanal, je zwei Tage Arbeit. Das Hochklappen für Boote ist erfunden.
+- **Truthühner:** Eierzahl und Mist sind geschätzt.
+- **Verdunstung:** aus Temperatur und Sonnenstunden gerechnet; der Abgleich mit Messreihen steht noch aus.
+
 ### Zeit: was es wann und wo gab (`ZEIT` in `12a-zeit.js`)
 
-Jede Region hat ein Jahr und eine Weltgegend (`jahr`, `welt` im Paket): Süddeutschland 2020, Ligurien 1990, Tōhoku 1980, Südisland 2030, New York 1970. Gerechnet wird überall gleich, nur die Jahreszahl in der Anzeige ist verschoben; mit echtem Kalender gilt das echte Jahr. Die Jahre im Katalog heißen „spätestens“: Sie sperren nur, was es sicher noch nicht gab, und sagen nicht, dass etwas üblich war.
+Jede Region hat ein Jahr und eine Weltgegend (`jahr`, `welt` im Paket): Süddeutschland 2020, Ligurien 1990, Tōhoku 1980, Südisland 2030, New York 1970, Xochimilco 1490. Gerechnet wird überall gleich, nur die Jahreszahl in der Anzeige ist verschoben; mit echtem Kalender gilt das echte Jahr. Die Jahre im Katalog heißen „spätestens“: Sie sperren nur, was es sicher noch nicht gab, und sagen nicht, dass etwas üblich war.
 
 - **Belegt:** Tomate in Europa 1544, Mais, Bohne, Kürbis und Chili nach 1492; Kartoffel in Japan 1598, Zwiebel dort 1871, Tomate als Zierpflanze im 17. Jahrhundert, viele westliche Gemüse ab 1868; erstes Gewächshaus mit Erdwärme in Island 1924; Wurmkiste 1982, Monobloc 1972, Kräuterspirale 1978, Schlüssellochbeet Mitte der 1990er im südlichen Afrika, kleine Regenspeicher in Tokio ab 1982, 1 000-Liter-Container Ende der 1970er, erster Mähroboter im Handel 1995.
 - **Maßstab (E36):** ob es technisch möglich war, nicht der Verkaufsstart. Deshalb stehen Wurmkiste, Bokashi, Hügelbeet, Kräuterspirale, Schlüssellochbeet und Nisthilfe auf 1950, Thermokomposter 1955, Kunststoffstuhl und Amamizu-Tank 1960, Solarmodul 1990, obwohl die belegten Produkte oben zum Teil später kamen.
 - **Geschätzt:** alle übrigen Jahre, vor allem Kleidung, Möbel, Zierbäume, Nordeuropa außer Glas, und das Hügelbeet. Der Helfer auf Rollen (2028) ist erfunden.
 - **Annahme:** Ab 1970 gab es fremdes Saatgut im Versand, auch wo die Pflanze keine Tradition hat (`HANDEL`).
-- **Ausnahme:** Kleidung aus einer anderen Zeit bleibt wählbar. Die Figur zieht sie nie von allein an.
+- **Kleidung und Möbel** folgen derselben Regel. In Mexiko vor 1525 gibt es nur, was in `MAZEIT` steht: keine Brille, keine Stiefel, keine Knöpfe, kein Vlies (dafür Rohrgeflecht); Kleidung aus Baumwolle und Agavenfaser.
 
 ### Musik (`92-klang.js`, `REG.music`)
 
@@ -329,6 +340,7 @@ Alles wird im Browser erzeugt. Die Weisen sind für das Spiel geschrieben und zi
 | Tōhoku 1980 | Shamisen, Shakuhachi, leise Trommel, fünf Töne ohne Halbtonschritte | Min'yō und Tsugaru-Shamisen erlebten in den 1970ern einen Aufschwung; Tonvorrat do re mi sol la | Tempo, Trommel |
 | New York 1970 | E-Piano, Bass, Congas, Clave 3-2 | Salsa, Boogaloo und Soul in Loisaida; Congas und E-Piano in Salsa-Bands; die Clave als Rückgrat | dorische Tonart |
 | Südisland 2030 | Langspil mit Bordun, zweite Stimme in Quinten | Langspil: eine Melodiesaite, Bordun in Oktave und Quinte; Tvísöngur in gleichen Quinten; seit den 1960ern wiederbelebt | dass man es 2030 so spielt, die schwebende Glocke |
+| Xochimilco 1490 | Tonflöte, Rassel, Holztrommel | Flöten aus Ton, Rasseln und die Schlitztrommel *teponaztli* sind aus Funden bekannt | alle Weisen, Tonleiter und Rhythmus: Noten aus dieser Zeit gibt es nicht |
 
 ## 7. Quellen
 

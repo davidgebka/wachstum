@@ -106,7 +106,7 @@ NEU.paddel = { AMBK: () => { const t = AC.currentTime + 0.05; for (let q = 0; q 
 // Musik: Tonflöte, Rassel, Schlitztrommel (teponaztli, zwei Töne) und Felltrommel (huehuetl). Frei erfunden: Melodien von 1490 sind keine überliefert
 const xoFloete = (m, t, v, dur) => { t = Math.max(t, AC.currentTime); const f = mtof(m), o = nyTon(f, t, 'sine', 0.05, v, dur, 4000), l = AC.createOscillator(), lg = AC.createGain(); l.frequency.value = 4.6; lg.gain.value = f * 0.006; l.connect(lg); lg.connect(o.frequency); l.start(t + 0.18); l.stop(t + dur + 0.2); nyTon(f * 2, t, 'sine', 0.05, v * 0.16, dur * 0.8, 5000); noise(t, Math.min(0.4, dur), 'bandpass', f * 2, 3, v * 0.14, 0.03, MUSIN); };
 const xoHolz = (t, f, v) => { nyTon(f, t, 'sine', 0.002, v, 0.22, 2400); nyTon(f * 2.7, t, 'triangle', 0.001, v * 0.25, 0.06, 5000); };
-NEU.tlapitzalli = { MUSV: { chord: 'quartal', laut: 1.3,
+NEU.tlapitzalli = { MUSV: { chord: 'quartal', laut: 1.8,
   pad: (m, t, dur, v) => nyTon(mtof(m), t, 'triangle', 0.8, v * 0.3, dur * 0.9, 700),
   begl: (i, t, acht, h) => { const b = i % 8, v = h.v; if ([0, 3, 6].includes(b)) xoHolz(t, mtof(h.ton(0) - 12) * (b === 3 ? 1.335 : 1), 0.05 * v); if (b === 5 && i > 8) xoHolz(t, mtof(h.ton(0) - 12) * 1.335, 0.03 * v);
     if (b === 0 || (b === 4 && i % 16 > 8)) { const o = nyTon(98, t, 'sine', 0.004, 0.09 * v, 0.4, 500); o.frequency.setValueAtTime(128, t); o.frequency.exponentialRampToValueAtTime(82, t + 0.12); } if (b % 2 === 0) noise(t, 0.07, 'highpass', 5200, 0.8, 0.008 * v, 0.012, MUSIN); },

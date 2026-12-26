@@ -1,14 +1,27 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.87",
-  "datum": "2026-12-25",
+  "version": "0.88",
+  "datum": "2026-12-26",
   "neu": [
-    "Alle Gärten haben jetzt echte Rezepte: 24 bis 26 je Garten, mit Zutaten, Mengen und Schritten für vier Personen. Tippe im Vorratskorb bei einem gefundenen Rezept auf „Nachkochen“.",
-    "26 Gerichte sind neu, zum Beispiel Bagnun aus Ligurien, Zunda-Mochi aus Tōhoku, Fischsuppe aus Island und Apfelkuchen aus New York.",
-    "Am Rechner steht die Suche immer als Feld oben neben dem Datum. Sie öffnet auch gefundene Rezepte direkt.",
-    "Behoben: Mit einem frei stehenden Regenspeicher bot „Bauen“ ein zweites Fass an, das nie kam."
+    "Neuer Garten: Xochimilco im Jahr 1490. Drei schmale Beetinseln liegen in einem klaren See in Mexiko, mit Weiden, Dampfbad und Strohhütte.",
+    "Schlamm vom Grund des Kanals ist hier der Dünger. Du schöpfst ihn vom Boot aus, und der Kanal bleibt dabei klar. Mit etwas Geduld zeigt sich ein Axolotl.",
+    "Mit viel Schlamm baust du neue Inseln in den See, bis zu drei Stück. Brücken von Beet zu Beet setzt du selbst, und wenn ein Boot kommt, klappen sie hoch.",
+    "Mit dem Boot geht es zum Markt: Ernte gegen Salz, Baumwolle und Kakao. Geld gibt es keines.",
+    "Neue Pflanzen wie Amaranth, Chía, Tomatillo, Chayote und Dahlien, dazu Truthühner, ein haarloser Hund, 26 Rezepte und eigene Melodien auf Flöte und Trommel.",
+    "Kleidung passt jetzt zu Ort und Zeit: Der Figureneditor zeigt nur, was es damals dort gab.",
+    "In der Pause hält die Figur das in der Hand, was auf dem Tablett liegt, zum Beispiel Kaffee in Island oder einen Hotdog in New York."
   ],
   "frueher": [
+    {
+      "version": "0.87",
+      "datum": "2026-12-25",
+      "neu": [
+        "Alle Gärten haben jetzt echte Rezepte: 24 bis 26 je Garten, mit Zutaten, Mengen und Schritten für vier Personen. Tippe im Vorratskorb bei einem gefundenen Rezept auf „Nachkochen“.",
+        "26 Gerichte sind neu, zum Beispiel Bagnun aus Ligurien, Zunda-Mochi aus Tōhoku, Fischsuppe aus Island und Apfelkuchen aus New York.",
+        "Am Rechner steht die Suche immer als Feld oben neben dem Datum. Sie öffnet auch gefundene Rezepte direkt.",
+        "Behoben: Mit einem frei stehenden Regenspeicher bot „Bauen“ ein zweites Fass an, das nie kam."
+      ]
+    },
     {
       "version": "0.86",
       "datum": "2026-12-25",
@@ -915,6 +928,6 @@
     }
   ],
   "geplant": [
-    "Neue Regionen, eine nach der anderen: Xochimilco, Levante, Kenia im Jahr 2070, Kerala, die Anden und Aotearoa."
+    "Neue Regionen, eine nach der anderen: Levante, Kenia im Jahr 2070, Kerala, die Anden und Aotearoa."
   ]
 }

@@ -23,7 +23,8 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
    - **Maßstab ist die Technik, nicht der Handel (E36):** Es zählt, ob man das Ding damals dort hätte bauen oder haben können. Gartenideen aus reiner Handarbeit (Kräuterspirale, Wurmkiste) gelten ab 1950 (`MODERN`), echte Techniksprünge (Solar, Roboter, Folie) behalten ihr Jahr.
    - Die Regel schließt nur das Unmögliche aus. Was typisch ist, entscheidet das Dossier, und der einzelne Garten geht vor (Ligurien: kein Strom auf der Terrasse, `can`).
    - Was nicht passt, erscheint **gar nicht**, auch nicht gesperrt.
-   - **Ausnahme Spaß:** Zugaben ohne Einfluss auf Ernte und Ziele dürfen aus der Zeit fallen, wenn der Spieler sie selbst wählt. Sie gehören nie zum Start.
+   - **Gilt auch für Kleidung und Spaß (David, 26.12.):** Editor, Würfel und Möbel zeigen nur, was es dort und damals gab. Eine Figur aus einem anderen Garten legt Unpassendes ab (`kleidZeit`). Für eine Weltgegend ohne Verbindung zur Alten Welt steht in `MAZEIT.kleid`, was es gab; alles andere fehlt.
+   - **Auch Kleinigkeiten prüfen:** Brille, Gummistiefel, Tasse mit Henkel, Gesten (Buch, Telefon), Hilfsmittel (Vlies, Leimring), Sortennamen, Bildzeichen. `node tools/region-bilder.js <k> figur` zeigt Kleidung bei jedem Wetter sowie Essen und Trinken in der Hand.
 6. **Farben:** `ownLook: true` und das Feld `farben`: 8 bis 12 Namen aus dem globalen Farbtopf `STYLE.topf`, überlappend mit anderen Regionen, aber mit eigenem Hintergrund und eigenen Leitfarben. Feste Farbwerte im Paket kommen nur aus dem Topf. Die Wahl in „Darstellung“ geht trotzdem vor.
 7. **Süddeutschland ist die Basis.** Seine Werte ändern sich nicht nebenbei (`tests/vergleich-sued.json`). `LOCS` wird nie umsortiert.
 8. **Namen:** Keine echten Personen, keine Klischees. Anspielungen (z. B. Ghibli bei Tieren in Japan) bleiben leise.
@@ -277,3 +278,4 @@ Geplante Regionen stehen in der [Roadmap](../11-roadmap.md#neue-regionen), Zahle
 | **Tōhoku** (`jp`, 1980) | Schneewinter, Bach statt Leitung, Trocknen unterm Dach | mit eigenem Essen durch den Winter | Haus mit Veranda, Bach mit Brücke, Kaki |
 | **Südisland** (`is`, 2030) | Garten unter Glas mit Erdwärme, Lampen und Strom; Hydroponik, Roboterarm | frische Kisten in der dunklen Zeit | Glashaus im Schnee, Basalt, rosa Licht, heißer Topf |
 | **New York** (`nyc`, 1970) | Schutt räumen und daraus Hochbeete mauern, Blei im alten Boden, Nachbarn mit Wünschen, Hydrant | den Block satt machen, Tisch am Zaun | Baulücke zwischen Ziegelwänden, belebter Gehweg, Wandbild, Tauben |
+| **Xochimilco** (`xoc`, 1490) | Inselbeete im See: Schlamm schöpfen als Dünger und Baustoff, Wasser von unten, Saatwürfel, neue Inseln und eigene Brücken | das Boot zum Markt beladen und tauschen | ockerfarbenes Ufer, geflochtene Ränder, Weiden, Strohhütte, Dampfbad, Boot |

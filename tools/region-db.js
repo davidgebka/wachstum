@@ -236,7 +236,7 @@ function extractDatabase() {
     const badCalls = (R.birdCalls || []).filter((c) => !birdCallSynths.includes(typeof c === 'string' ? c : c.k));
     add('birdCalls', 'birdCalls (CALLK)', (R.birdCalls || []).length >= 4 && !badCalls.length ? 'ok' : 'err',
       `${(R.birdCalls || []).length} Rufe` + (badCalls.length ? ` (unbekannt: ${badCalls.map((c) => typeof c === 'string' ? c : c.k).join(',')})` : ''));
-    add('tanks', 'tanks + labels', Array.isArray(R.tanks) && R.tanks.length && R.labels && R.labels.tank ? 'ok' : 'err',
+    add('tanks', 'tanks + labels', Array.isArray(R.tanks) && (R.tanks.length || (R.grund && R.grund.speicher)) && R.labels && R.labels.tank ? 'ok' : 'err',
       `${(R.tanks || ['?']).join(', ')} / ${(R.labels && R.labels.tank) || '?'}`);
     add('edge', 'edge / pergola', R.edge ? 'ok' : 'warn', `${edgeText(R)}${R.pergola ? ' + pergola' : ''}`);
     if (k !== 'sued') {

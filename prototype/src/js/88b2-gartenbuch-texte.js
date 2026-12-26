@@ -14,7 +14,7 @@ const PFLBUCH = kat('PFLBUCH', {
   S: { l: 'Lactuca sativa', h: 'Mittelmeerraum und Vorderasien', t: 'Bei Hitze keimt er schlecht. An langen, warmen Tagen schosst er, blüht und schmeckt bitter.' },
   F: { l: 'Valerianella locusta', h: 'Europa', t: 'Wuchs früher wild auf Äckern, in Schwaben heißt er deshalb Ackersalat. Keimt erst, wenn der Boden im Spätsommer kühler wird, und übersteht strengen Frost.' },
   P: { l: 'Solanum tuberosum', h: 'Anden in Südamerika', t: 'Die Knollen sind verdickte Triebe, keine Wurzeln. Anhäufeln hält sie im Dunkeln: Grüne Stellen enthalten giftiges Solanin.' },
-  Q: { l: 'Cucurbita maxima', h: 'Südamerika', t: 'Beim Hokkaido wird die Schale beim Kochen weich, sie kommt mit in den Topf. Männliche und weibliche Blüten sind getrennt, ohne Bienen gibt es keine Früchte.' },
+  Q: { l: 'Cucurbita maxima', h: 'Südamerika', t: 'Bei kleinen roten Winterkürbissen wird die Schale beim Kochen weich, sie kommt mit in den Topf. Männliche und weibliche Blüten sind getrennt, ohne Bienen gibt es keine Früchte.' },
   R: { l: 'Fragaria × ananassa', h: 'Kreuzung zweier Arten aus Amerika', t: 'Die gelben Körnchen sind die eigentlichen Früchte. ‚Mieze Schindler‘ hat nur weibliche Blüten und braucht eine andere Sorte in der Nähe.' },
   L: { l: 'Allium ampeloprasum', h: 'Mittelmeerraum', t: 'Tief gesetzt oder angehäufelt bekommt er einen langen weißen Schaft. Winterlauch bleibt bei Frost im Beet und wird frisch geholt.' },
   U: { l: 'Cucumis sativus', h: 'Indien, am Fuß des Himalaya', t: 'Wurzelt flach und verträgt keine Trockenheit. Am Rankgitter bleiben Blätter und Früchte sauber und trocken.' },

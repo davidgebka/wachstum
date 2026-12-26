@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.87",
-    "generatedAt": "2026-12-26T07:13:44.049Z",
+    "version": "0.88",
+    "generatedAt": "2026-12-26T07:31:08.869Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -21766,7 +21766,7 @@
           "salz": {
             "n": "Salz",
             "preis": 4,
-            "t": "Ein Kegel Salz vom brackigen Nordsee. Damit wird Fisch und Gemüse haltbar.",
+            "t": "Ein Kegel Salz von den salzigen Seen im Norden des Tals. Damit wird Fisch und Gemüse haltbar.",
             "frei": [
               [
                 2,
@@ -36020,10 +36020,10 @@
       ]
     },
     "xoc": {
-      "okCount": 19,
-      "errCount": 1,
+      "okCount": 20,
+      "errCount": 0,
       "total": 20,
-      "pct": 95,
+      "pct": 100,
       "items": [
         {
           "id": "schema",
@@ -36100,7 +36100,7 @@
         {
           "id": "tanks",
           "label": "tanks + labels",
-          "status": "err",
+          "status": "ok",
           "detail": " / Wasserkrug"
         },
         {

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 25. Dezember 2026, `v0.87`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland und New York. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 26. Dezember 2026, `v0.88`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -27,7 +27,8 @@
 | **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; in allen fünf Gärten | ✅ New York (`v0.73`), Süddeutschland (`v0.74`), Ligurien (`v0.75`), Tōhoku (`v0.76`), Südisland (`v0.77`) |
 | **T** | [Aus dem dritten Spieltest](#etappe-t--aus-dem-dritten-spieltest) (54–73): Fehler, Jahre und Weltkarte, Figur, Tiere und Roboter, Musik | von David am 25.12. freigegeben, in Arbeit |
 | **Q** | [Aus dem vierten Spieletest](#etappe-q--aus-dem-vierten-spieletest) | ✅ 25.12. |
-| **9–14** | Xochimilco, Levante, Kenia 2070, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
+| **9** | Xochimilco, Chinampas (1490) | ✅ 26.12. (`v0.88`), Davids Spieltest steht aus |
+| **10–14** | Levante, Kenia 2070, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
 
@@ -246,7 +247,7 @@ Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELW
 |---|---|---|---|
 | 7 | **Island**, Gróðurhús ✅ | 2030 | man spielt drinnen; Klima unter Dach, Erdwärme, Kunstlicht |
 | 8 | **New York**, Community Garden ✅ | 1970 | Brachfläche, Kisten, Hydrant; Schutt räumen, Boden aufbauen, mit Nachbarn teilen und tauschen. Das Klima ähnelt Süddeutschland und trägt das Spiel nicht allein |
-| 9 | **Xochimilco**, Chinampas | 1490 | Inselbeete im Kanal, Schlamm als Dünger, fast kein Gießen |
+| 9 | **Xochimilco**, Chinampas ✅ | 1490 | Inselbeete im Kanal, Schlamm als Dünger, fast kein Gießen |
 | 10 | **Levante**, syrisch-orthodoxer Klostergarten | 1010 | Hochtal mit kaltem Winter und wenig Regen; Wasser aus dem Kanal nur an bestimmten Tagen, damit es kein zweites Ligurien wird |
 | 11 | **Kenia** | 2070 | Solarpunk, in Kenia verwurzelt: zwei Regenzeiten, Solardächer über den Beeten (Strom und Schatten gegen Licht), Pflanztürme, Wasser aus Nebel und Sand, Teilen mit der Nachbarschaft |
 | 12 | **Kerala** | 1930 | Stockwerke: Palme, Banane, Pfeffer, Gemüse |

@@ -85,7 +85,7 @@ const peeX = (e) => { const r = gRect(); return r.x0 + 0.6 + e.x * ((GEL.bach ? 
 // gelbe Flecken: drei Wochen, außer es wurde am selben oder nächsten Tag nachgegossen (Eingriff „rinse“ am Rasen)
 const dogSpots = (d) => {
   if (!dogOn()) return []; const L = LAWN, rn = actsOf('rinse', 'lawn', st.year).map((e) => e.d);
-  return dogDays().pee.filter((e) => e.d <= d && d - e.d < 21 && !rn.some((r) => r >= e.d && r <= e.d + 1)).map((e) => [peeX(e), L.z - L.d / 2 + 0.6 + e.z * (L.d - 1.2), 0.12 * e.s, 1 - (d - e.d) / 24]);
+  return dogDays().pee.filter((e) => e.d <= d && d - e.d < 21 && !rn.some((r) => r >= e.d && r <= e.d + 1)).map((e) => [peeX(e), L.z - L.d / 2 + 0.6 + e.z * (L.d - 1.2), 0.12 * e.s, 1 - (d - e.d) / 24]).filter((p) => !imWasser(p[0], p[1], 0.1));
 };
 const dogFresh = (d) => dogOn() && dogDays().pee.some((e) => e.d <= d && d - e.d <= 1) && !actsOf('rinse', 'lawn', st.year).some((r) => r.d >= d - 1);
 // Tagesplan: graben (Beet oder Buddelecke), pinkeln, sonst in der Nähe der Figur herumlaufen

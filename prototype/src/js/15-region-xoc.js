@@ -8,7 +8,7 @@ REGDEF.xoc = (S) => ({
   can: { lawn: false, power: false, tap: false }, tanks: [], komposte: [], schlamm: { fahrt: 80, beet: 6, max: 320, t: 'Der Schlamm vom Grund des Kanals macht die Beete satt und wird zu neuem Land.', gast: { n: 'Axolotl', t: 'Ein Axolotl. Er lebt nur in diesem See, atmet durch rote Kiemen und lässt verlorene Beine nachwachsen. Er zeigt sich, wenn der Kanal klar ist.' } },
   markt: { n: 'Boot zum Markt', t: 'Jeden fünften Tag ist großer Markt in Tlatelolco. Geld gibt es keines: Körbe voller Ernte und Blumen gegen das, was hier nicht wächst.', alle: 5, platz: 12,
     waren: {
-      salz: { n: 'Salz', preis: 4, t: 'Ein Kegel Salz vom brackigen Nordsee. Damit wird Fisch und Gemüse haltbar.', frei: [[2, 'deko:cuexcomatl']] },
+      salz: { n: 'Salz', preis: 4, t: 'Ein Kegel Salz von den salzigen Seen im Norden des Tals. Damit wird Fisch und Gemüse haltbar.', frei: [[2, 'deko:cuexcomatl']] },
       baumwolle: { n: 'Baumwolle', preis: 8, t: 'Aus dem warmen Tiefland. Reicht für neue Kleidung mit bunten Borten.', frei: [] },
       kakao: { n: 'Kakao', preis: 12, t: 'Bohnen von weit im Süden. Schaumig geschlagen ein Getränk für besondere Tage, und Kleingeld auf dem Markt.', frei: [] }
     },
