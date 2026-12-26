@@ -1,0 +1,97 @@
+STECKBRIEF, ENTWURF (26.12.2026)
+Arbeitskürzel: ken. Stand: Vorarbeit. Platz 5 der neuen Regionen (E41).
+Kennzeichen: [B] belegt, Seite gelesen · [S] nur Suchtreffer, Seite nicht gelesen · [G] geschätzt oder eigene Idee · [U] ungeklärt. Es ist Vorarbeit (Phase 1 aus ABLAUF.md): keine Fragerunde, kein Bau.
+
+Leitbild laut Roadmap: „Africanfuturism“ (Nnedi Okorafor). Die Zukunft wächst aus dem, was es dort gibt: heimisches Gemüse, Hirse, Lehmbau, Stoffe, Swahili und Kikuyu, Baumpflanz-Bewegung. Hirse, Lehmbau und die Baumbewegung sind noch nicht nachgeforscht.
+Idee: Ein Gemeinschaftsgarten unter Solardächern im trockenen Hochland südöstlich von Nairobi, 2070. Die Module geben Schatten, sammeln Regen und liefern Strom; darunter wachsen die alten Blattgemüse.
+Ort und Zeit: Raum Machakos, Startjahr 2070. Die einzige Region in der Zukunft, also Erfindung. Regel: Nichts kommt vor, was es nicht 2026 mindestens als Versuch gibt; alles Weitere wird im Gartenbuch als erfunden genannt.
+Grundriss (Entwurf): vier Reihen Beete unter Modulen in 3 m Höhe, zwischen den Reihen je ein sonniger Streifen, Regenrinnen zu Tanks, am Rand ein Sandfluss mit Sanddamm, ein Schattenplatz mit Küche, Haus der Saaten.
+Eigene Mechanik: 1. Schatten ist ein Gerät: Blattgemüse und Bohnen unter die Module, Zwiebel, Paprika und Aubergine in den Sonnenstreifen. 2. Regen zweimal ernten: vom Dach in den Tank, aus dem Fluss in den Sand. 3. Strom ist da, solange die Sonne scheint; was damit läuft, wird am Tag entschieden (pumpen, kühlen, trocknen, mahlen).
+Wer nichts tut: Falscher Platz kostet Ertrag, nicht die Pflanze. Leerer Tank heißt weniger pflanzen und mulchen.
+Zweck der Ernte: Saatgut und Mahlzeiten für die Nachbarschaft. Maß: wie viele alte Sorten das Saathaus wieder weitergeben kann. Kein Geld.
+
+1 GARTEN UNTER MODULEN (Agrivoltaik: Strom und Ernte auf derselben Fläche)
+Versuch 2022–2023 in Isinya, Kenia (1.646 m, 687 mm Regen im Jahr, Mittel 19,1 °C) und Morogoro, Tansania (537 m, 972 mm, 22,6 °C) [B: Randle-Boggis u. a. 2025]:
+- Module 3 m über dem Boden an der Unterkante, 10° geneigt, 50 % der Fläche bedeckt. Rinnen leiten Regen in Tanks mit 10.000 l. Beete mit vier Reihen.
+- Boden unter Modulen feuchter: 37,8 % gegen 21,3 % auf dem offenen Feld (Tansania).
+- 12,6 % weniger Gießwasser, mit gesammeltem Regen 14,4 % weniger aus der Leitung (Tansania).
+| Kultur | unter Modulen | Ort |
+|---|---|---|
+| Bohne, Mangold | deutlich mehr | Tansania |
+| Mais | gleich viel, Kolben kürzer | Tansania |
+| Grünkohl | mehr direkt unter dem Modul, gleich viel in der Lücke | Kenia |
+| Paprika, Aubergine | weniger, weniger Früchte je Pflanze | Tansania |
+| Zwiebel | weniger (2022 in Tansania, auch in Kenia kleiner) | beide |
+| Kopfkohl | kleiner direkt unter dem Modul | Kenia |
+Bohnen und Mais überlebten unter Modulen häufiger. Das ergibt eine echte Spielregel mit Messwerten.
+
+2 WASSER IM SAND
+Sanddamm: eine Mauer quer durch einen Fluss, der nur in der Regenzeit läuft. Dahinter sammelt sich Sand, im Sand bleibt Wasser und man gräbt danach. Schätzungsweise die Hälfte der rund 4.000 Dämme der Welt steht in Kitui, Machakos und Makueni; allein Kitui hat nach eigener Schätzung der Autoren 1.500 [B: Ertsen und Ngugi 2021].
+Widerspruch: Dieselbe Studie zeigt, dass viele Dämme weniger leisten als versprochen und manche schnell leer laufen. Im Spiel also: hilft einige Wochen, nicht die ganze Trockenzeit.
+Nebelernte mit Netzen: nur an wenigen Höhenlagen, hier nicht belegt [U]. Weglassen.
+
+3 GARTENJAHR [G, aus den Regenzeiten]
+| Zeit | Wetter | Arbeit |
+|---|---|---|
+| Jan–Feb | warm, trocken | gießen aus Tank und Sand, Straucherbsen, Saatgut |
+| Mär–Mai | lange Regenzeit | Hauptaussaat, Tanks füllen |
+| Jun–Sep | kühl, trocken, oft grau | Grünkohl; Spinnenpflanze im Juli/August meiden |
+| Okt–Dez | kurze Regenzeit, hier meist die ergiebigere (November) | zweite Aussaat |
+
+4 KLIMA MACHAKOS, 1991–2020 (E11: heutiges Klima für alle Regionen, auch 2070)
+| | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Mittel °C (Raster) | 21,3 | 22,4 | 22,7 | 21,8 | 20,5 | 19,5 | 19,2 | 19,6 | 20,8 | 21,5 | 21,1 | 20,8 |
+| Regen mm (Raster) | 48 | 28 | 67 | 114 | 75 | 22 | 17 | 20 | 18 | 65 | 126 | 85 |
+| Feuchte % (Raster) | 67 | 61 | 65 | 74 | 76 | 71 | 67 | 65 | 62 | 65 | 75 | 75 |
+| Wind m/s in 2 m (Raster) | 1,5 | 1,6 | 1,6 | 1,5 | 1,4 | 1,3 | 1,6 | 2,0 | 2,3 | 2,1 | 1,7 | 1,5 |
+| Sonnenenergie kWh/m² am Tag (Raster) | 6,5 | 6,8 | 6,6 | 5,9 | 5,3 | 4,6 | 4,3 | 4,7 | 5,8 | 6,1 | 5,7 | 6,0 |
+| Verdunstung mm am Tag (gerechnet) | 4,5 | 4,9 | 4,8 | 4,1 | 3,5 | 3,1 | 3,2 | 3,7 | 4,5 | 4,6 | 3,9 | 4,0 |
+Raster: NASA POWER, Mittel 1991–2020 (https://power.larc.nasa.gov, Abruf 26.12.2026), Rasterwerte, keine Messstation. Die Verdunstung (Grasverdunstung ET0) habe ich daraus nach Penman-Monteith gerechnet [G]. Vor dem Bau mit Open-Meteo und PVGIS abgleichen; beide waren am 26.12. nicht nutzbar (Tagesgrenze, gesperrte Umleitung). Stationswerte des kenianischen Wetterdienstes fehlen noch.
+Zukunft: Für 2080 nennt das Klimaprofil Kenia des Potsdam-Instituts 1,2 bis 3,2 °C mehr als vor der Industrialisierung, trockene und nasse Zeiten werden wohl extremer [S: PIK/GIZ, Climate Risk Profile Kenya]. Zur Regenmenge widersprechen sich die Modelle. Vorschlag: Klima bleibt nach E11, der Begleittext nennt die Spanne.
+Die UN erwartet für 2070 rund 98 Millionen Menschen in Kenia [S: World Population Prospects 2024].
+
+5 PFLANZEN
+| Pflanze | Name | Saat | Abstand | Ernte | Grenzen |
+|---|---|---|---|---|---|
+| Spinnenpflanze | saget, chinsaga | mit dem Regen, direkt | 30 × 15 cm | nach 3 Wochen ausdünnen, dann Spitzen | 0–2.400 m, 18–25 °C, wächst schlecht unter 15 °C |
+| Amarant | mchicha, terere | ganzjährig mit Wasser | 30–40 × 10–15 cm | 40–60 Tage nach Saat, dann wöchentlich etwa 4 Monate | 22–30 °C |
+| Afrikanischer Nachtschatten | managu | mit dem Regen, mit 6 Blättern pflanzen | 30 × 20 cm | 4–5 Wochen nach Pflanzung, wöchentlich | verträgt keine Dürre |
+| Augenbohne | kunde | mit dem Regen | [U] | erst Blätter, dann Bohnen; Körner bis 2,4 t/ha je Sorte | 0–1.500 m je Sorte |
+| Straucherbse | mbaazi | Okt–Dez [G] | [U] | mehrjährig, die ersten 2 Monate langsam, tiefe Wurzel | 0–1.800 m je Sorte |
+| Okra | bamia | mit Wasser ganzjährig [G] | 45 × 45 bis 60 × 15 cm | 50–60 Tage | 24–30 °C, unter 12 °C Schaden, bis 1.600 m |
+| Süßkartoffel | viazi vitamu | Ranken, Regenzeit | auf Dämmen | innerhalb 4 Monaten gegen den Rüsselkäfer | am besten über 25 °C, unter 12 °C stockt sie |
+| Grünkohl | sukuma wiki | ganzjährig [G] | [U] | laufend | [U] |
+Belege: Handbuch AgriFoSe/SLU (Spinnenpflanze, Amarant, Nachtschatten) und infonet-biovision [B]. Dazu nach dem Versuch: Mangold, Buschbohne, Mais, Zwiebel, Paprika, Aubergine, Koriander, Kopfkohl.
+Namen in Suaheli und anderen Sprachen aus Allgemeinwissen [G]; in Machakos spricht man Kamba, die Kamba-Namen fehlen.
+Vorsicht: Nachtschatten nur als essbare Art, die Blätter werden gekocht.
+
+6 TIERE
+Häufige Vögel heute (GBIF, Raum Nairobi/Machakos): Schildrabe, Schwarzer Milan, Hagedasch, Ziernektarvogel, Braunflügel-Mausvogel, Baglafecht-Weber, Graubülbül, Witwenstelze, Abessiniendrossel, Heiliger Ibis, Halbmondtaube, Strichelgirlitz, Mahaliweber, Senegalamarant, Kleinelsterchen, Graubrust-Paradiesschnäpper, Bergspint. Lurche: Riedfrosch, Afrikanische Erdkröte. Keine Safari-Tiere im Garten, höchstens Meerkatzen.
+Schädlinge aus den Quellen: Blattläuse, Spinnmilben, Augenbohnenkäfer, Süßkartoffelrüssler, Tausendfüßer, Heuschrecken und Grillen. Mittel im Versuch: Pflanzenauszug aus Chili, Neemöl.
+
+7 ALLTAG 2070 (Erfindung, mit heutiger Wurzel) [G]
+Saathaus, Kühlkammer aus Sonnenstrom, Lastenrad, leise Anzeigen am Tank, Radio und Musik, bunte Kanga-Tücher aus Reststoffen, geflochtene Körbe. Kein Neon, keine Türme, keine Drohnenschwärme, kein Weltuntergang.
+Gerichte [G], ohne Rezeptquelle: ugali, sukuma wiki, irio, githeri, managu mit Milch, kunde, mukimo, chapati, uji, Süßkartoffel aus der Glut, Bohnen in Kokos. Alle Rezepte fehlen.
+
+8 HEIKLES
+Eine Zukunft Afrikas, die von außen erfunden wird. Deshalb: Menschen vor Ort haben Technik, Humor und Alltag, niemand wird gerettet. Kikuyu, Kamba und Maasai nicht vermischen; Land der Maasai und Solarparks sind heute ein Streitthema [G]. Der Name eines echten Ortes verlangt Sorgfalt, sonst einen erfundenen Ortsteil wählen.
+
+9 ENTSCHEIDUNGEN (Fragen an David, mit Empfehlung)
+Stand 26.12.2026: David hat die Empfehlungen grundsätzlich bestätigt (E42). Sie gelten für den Bau; Einzelnes kann sich dort noch ändern.
+1 Ort Machakos (Sandflüsse, wärmer) oder Nairobi (Stadt)? Empfehlung: Machakos, dort sind Sanddämme wirklich zu Hause.
+2 Wie weit in der Zukunft sieht es aus? Empfehlung: warm und geflickt, Technik ist alt geworden und wird repariert.
+3 Klima wie heute (E11) oder 2 °C wärmer? Empfehlung: E11 halten, im Begleittext sagen.
+4 Maß Saathaus? Empfehlung: ja, 12 alte Sorten in mehreren Jahren.
+5 Strom als eigene Größe zeigen? Empfehlung: ja, aber nur Tag/Nacht, keine Rechnerei.
+6 Pflanzen, die es 2026 nicht gibt? Empfehlung: nein.
+
+10 OFFEN
+Stationsklima; Abstände und Zeiten für Augenbohne, Straucherbse, Grünkohl; Rezepte; Sprache (Suaheli und Kamba); wie Menschen in Kenia selbst über 2070 schreiben (Vision, Literatur, Kunst). Der letzte Punkt ist mir der wichtigste.
+
+QUELLEN (gelesen, lange Texte in Auszügen)
+Randle-Boggis, R. u. a. (2025): Harvesting the sun twice. https://eprints.whiterose.ac.uk/224814/1/Harvesting%20the%20sun%20twice%20Randle-Boggis%20et%20al%20Renewable%20and%20Sutainable%20Energy%20Reviews%202025.pdf
+Ertsen, M. und Ngugi, K. (2021): Ambivalent Assets. Sand-Storage Dams in Kitui. Frontiers in Water. https://www.frontiersin.org/articles/10.3389/frwa.2021.676167/pdf
+AgriFoSe2030/SLU: Handbuch traditionelle Blattgemüse, Kenia. https://www.slu.se/globalassets/slu.se/samverkan/slu-global/agrifose2030/pdf/sustainable-urban-agriculture-food-systems-in-kenya0210202301-final-copy.pdf
+infonet-biovision: https://infonet-biovision.org/indigenous-plants/spider-plant-revised · /indigenous-plants/african-nightshade-revised · /indigenous-plants/cowpea-revised · /crops-fruits-vegetables/okra-revised · /pigeon-pea-revised · /sweet-potato
+Vogelzahlen: api.gbif.org, 26.12.2026

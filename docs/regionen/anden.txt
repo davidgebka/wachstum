@@ -1,0 +1,120 @@
+STECKBRIEF, ENTWURF (26.12.2026)
+Arbeitskürzel: and. Stand: Vorarbeit. Platz 6 der neuen Regionen (E41).
+Kennzeichen: [B] belegt, Seite gelesen · [S] nur Suchtreffer, Seite nicht gelesen · [G] geschätzt oder eigene Idee · [U] ungeklärt. Es ist Vorarbeit (Phase 1 aus ABLAUF.md): keine Fragerunde, kein Bau.
+
+Idee: Hohe Beete zwischen Wassergräben am Titicacasee, um 800. Das Wasser speichert die Sonne des Tages und schützt nachts vor Frost. Was der Frost doch bekommt, wird Vorrat: chuño, gefriergetrocknete Kartoffel.
+Ort und Zeit: Familienfelder am Südufer des Titicacasees im Umland von Tiwanaku, rund 3.850 m hoch, Startjahr 800. Die Kultur Tiwanaku bestand etwa 500 bis 1100 [B: Garvin u. a.].
+Grundriss (Entwurf): drei lange gewölbte Beete, dazwischen Wassergräben, hinten Haus und Pferch, eine ebene Fläche für den Frost (chuño), vorn Schilf und See.
+Eigene Mechanik: 1. Gräben gefüllt halten: Wasser gibt nachts Wärme ab. 2. Zeichen lesen: Kröte, Kaktusblüte, Kiebitznest und Wind sagen Frost und Regen voraus. 3. Frost nutzen: Im Juni und Juli werden kleine Kartoffeln zu chuño.
+Wer nichts tut: Leere Gräben heißt Blattfrost und kleinere Knollen, die Knollen selbst bleiben. Erfrorenes wird chuño. Das passt genau zu „kein Verlieren“.
+Zweck der Ernte: Vorrat für ein Jahr und ein Fest, zu dem die Karawane Mais, Chili und Koka aus den Tälern bringt. Tausch statt Geld.
+
+1 DIE HOCHBEETE
+- Aymara suka kollu, Quechua waru waru: Beete aus aufgeschütteter Erde, Gräben dazwischen, meist nahe am See [B: Rivera Sundt 1991; https://en.wikipedia.org/wiki/Waru_Waru].
+- Nachbau 1987/88 in der Pampa Koani: In einer Frostnacht verloren gewöhnliche Felder fast alles, auf den Hochbeeten waren nur Blätter angefroren [B: Ortloff und Kolata 2023].
+- Erträge Kartoffel: 33 t/ha gegen 3–8 t/ha [B: ebenda]; 42,5 gegen 2,5 t/ha in Lakaya 1987 [B: Rivera Sundt]. Beides Angaben der Beteiligten; ob sich das auf Dauer hält, ist umstritten [U]. Keine Ertragsrekorde versprechen.
+- Zur Hauptfrage sind sich die Quellen nicht einig: Rivera nennt 100.000 Einwohner der Stadt, heutige Schätzungen liegen teils viel niedriger [G]. Keine Zahl ins Spiel.
+- Grabenschlamm und Wasserpflanzen düngen [B: Wikipedia, dort schwach belegt].
+- Nach rund 1100 wurde es trockener, das Grundwasser sank, die Felder wurden aufgegeben [B: Ortloff und Kolata; Rivera nennt 1150].
+
+2 KARTOFFELJAHR DER AYMARA HEUTE [B: Inquilla und Apaza 2021, Befragungen in Puno]
+| Zeit | Arbeit | Aymara |
+|---|---|---|
+| Mär–Mai | Boden aufbrechen | qholli |
+| Jun–Aug | Schollen zerschlagen, Zeichen beobachten | qutirpa |
+| Okt–Nov | große Kartoffelsaat, drei Zeitpunkte: früh, mittel, spät | sataña |
+| Dez–Feb | anhäufeln, zweimal; fertig bis Anfang Februar | thumiña, qawa |
+| Mär–Apr | erste Ernte am Seeufer | llamayuña |
+| 15. Apr–Mitte Mai | große Ernte, gemeinsam mit anderen Familien | llamayuña |
+| Mai–Jun | sortieren: große zum Essen, mittlere als Saat, kleine für chuño | ch’uqi |
+| Jun–Jul | chuño: ausbreiten, frieren lassen, treten, trocknen, worfeln | ch’uñu |
+Regel einer Bäuerin: an verschiedenen Orten zu verschiedenen Zeiten säen, dann nimmt der Frost nur einen Teil. Das ist die Spielregel in einem Satz.
+Kartoffeln lagert man auf und unter Muña (Andenminze) und Stroh [B: ebenda].
+Der heutige Ablauf ist christlich datiert (Dreikönig, Lichtmess, San Isidro) und nutzt Ochsen. Für 800 zählen nur Arbeiten und Naturzeichen; dass sie 1.200 Jahre alt sind, ist nicht belegt [G].
+
+3 ZEICHEN AUS DER NATUR [B: Inquilla und Apaza 2021; Helvetas, Calendario Andino Regional 2021/22]
+| Zeichen | Zeit | Bedeutung |
+|---|---|---|
+| Kröte (jamp’atu) dick, dunkel, glänzend | Aug–Sep | gutes Jahr, Zeit zu säen; dünn und gelb: wenig Regen |
+| Kaktus sank’ayu blüht dreimal | Aug–Okt | jede Blüte steht für eine Saatzeit; verfärbt = schlecht |
+| Qariwa-Strauch, gelbe Blüte | Aug–Sep | volle Blüte: gute Kartoffeln |
+| Kantuta, rot und gelb | – | rot für süße, gelb für bittere Kartoffeln |
+| Nest des Andenkiebitz (liqi liqi) | Sep–Nov | hoch gelegen: Regen; tief: trocken |
+| Kleine Windwirbel | Jun–Jul | starker Frost in der Nacht |
+| Wolken am Morgen oder Tag | Jun | kein Frost in dieser Nacht |
+| Ruf der Morgenammer | Jan | „juyphiw“ Frost, „chhijchhiw“ Hagel |
+Ein Schatz für das Spiel: Vorhersage durch Hinsehen statt Wetterbericht.
+
+4 KLIMA AM SEE, 1991–2020
+| | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Höchst °C Puno | 16,0 | 15,7 | 15,6 | 15,7 | 15,5 | 14,8 | 14,9 | 15,7 | 16,6 | 17,2 | 17,7 | 17,2 |
+| Tiefst °C Puno | 5,9 | 5,9 | 5,5 | 4,0 | 1,2 | -0,5 | -0,8 | 0,4 | 2,3 | 3,8 | 4,7 | 5,6 |
+| Regen mm Puno | 159 | 145 | 116 | 51 | 7 | 3 | 3 | 10 | 24 | 44 | 40 | 88 |
+| Höchst °C Juliaca | 17,2 | 16,9 | 17,3 | 17,7 | 17,6 | 17,1 | 16,8 | 17,8 | 18,6 | 19,1 | 19,9 | 18,6 |
+| Tiefst °C Juliaca | 4,5 | 4,8 | 3,8 | 1,2 | -3,5 | -6,5 | -7,0 | -5,7 | -2,3 | 0,3 | 1,6 | 3,5 |
+| Regen mm Juliaca | 126 | 119 | 96 | 40 | 6 | 2 | 5 | 5 | 22 | 51 | 42 | 105 |
+| Feuchte % (Raster) | 72 | 74 | 74 | 71 | 64 | 63 | 62 | 62 | 64 | 64 | 62 | 68 |
+| Wind m/s in 2 m (Raster) | 2,7 | 2,7 | 2,5 | 2,2 | 2,0 | 2,1 | 2,3 | 2,5 | 2,8 | 2,8 | 2,6 | 2,7 |
+| Sonnenenergie kWh/m² am Tag (Raster) | 6,0 | 6,0 | 5,9 | 5,8 | 5,6 | 5,2 | 5,4 | 5,9 | 6,3 | 6,7 | 6,9 | 6,3 |
+| Verdunstung mm am Tag (gerechnet) | 3,4 | 3,3 | 3,2 | 2,9 | 2,7 | 2,4 | 2,4 | 2,9 | 3,3 | 3,7 | 4,0 | 3,7 |
+Stationen: SENAMHI Peru, gelesen in https://en.wikipedia.org/wiki/Puno und https://en.wikipedia.org/wiki/Juliaca. Rasterzeilen: Tiwanaku. Raster: NASA POWER, Mittel 1991–2020 (https://power.larc.nasa.gov, Abruf 26.12.2026), Rasterwerte, keine Messstation. Die Verdunstung (Grasverdunstung ET0) habe ich daraus nach Penman-Monteith gerechnet [G]. Vor dem Bau mit Open-Meteo und PVGIS abgleichen; beide waren am 26.12. nicht nutzbar (Tagesgrenze, gesperrte Umleitung).
+Lehre: Am See (Puno) ist die kälteste Monatsnacht im Schnitt −0,8 °C, weiter landeinwärts (Juliaca) −7,0 °C. Die Station Tiwanaku fehlt (Bolivien).
+Startwert Vorschlag: Puno für die Wachstumszeit, Juliaca für die Frostfläche.
+
+5 PFLANZEN
+| Pflanze | Aymara/Quechua | Saat | Ernte | Beleg für Tiwanaku |
+|---|---|---|---|---|
+| Kartoffel, süße und bittere | ch’uqi / papa | Okt–Nov | Mär–Mai | ja |
+| Quinoa | jupha / kinwa | Sep–Nov [S: FAO] | Apr–Mai [S] | ja, in allen Zeiten häufig |
+| Kañiwa | qañawa | Okt–Nov [S] | etwa 100 Tage bis mehrere Monate [S] | möglich |
+| Oca | apilla / uqa | Aug–Sep | Apr–Jun | ja |
+| Ulluco | ulluku / papa lisa | mit Oca, etwa 8 Monate | Mai–Jun [S] | genannt |
+| Mashua (isañu) | isañu | wie Oca | Mai–Jun [S] | genannt |
+| Tarwi (Andenlupine) | tauri | [U] | [U] | [U], Obergrenze laut Wikipedia 3.000 m, also fraglich |
+| Mais, kleine Sorte | tunqu / sara | nur direkt am Ufer | [U] | selten auf dem Feld, meist aus Tälern |
+Weitere: Totora-Schilf für Boote, Matten, Futter; Kantuta; Qolla-Baum; Muña; Ichu-Gras. Abstand Ulluco 80 × 30 cm im Versuch [B: MDPI Sustainability 2024].
+Oca bildet Knollen erst, wenn die Tage kürzer werden, um März [B: https://en.wikipedia.org/wiki/Oxalis_tuberosa].
+Aus den Tälern eingetauscht: Mais, Chili, Koka, Erdnuss, Bohnen, Süßkartoffel, Baumwolle, Avocado [B: Garvin u. a.].
+Gegessen wurden vor allem Quinoa, Knollen und Lamafleisch; Fischgräten gibt es viele, Fisch war aber keine wichtige Eiweißquelle, Mais nahm in der Tiwanaku-Zeit zu [B: Miller u. a. 2021].
+
+6 TIERE
+Häufige Vögel heute (GBIF): Andenmöwe, Morgenammer, Andenblässhuhn, Puna-Ente, Titicacataucher, Puna-Ibis, Andenruderente, Fleckentaube, Andenkiebitz, Andenspecht, Schwarzzeisig, Chiguancodrossel, Binsenschlüpfer, Buntfalke. Säuger: Bergviscacha, wildes Meerschweinchen. Lurche: Titicaca-Riesenfrosch, Warzenkröte.
+Haustiere: Lama, Alpaka, Meerschweinchen [B für Kameliden und Meerschweinchen in der Ernährungsstudie]; Hund [G].
+
+7 HAUS, ALLTAG, KÜCHE
+Lehmziegel oder Grassoden auf Stein, Dach aus Ichu-Gras [G]; Schlafplatz mit Fellen; Webstuhl am Boden; Trittgrabstock (chakitaqlla, Alter [U]); Panflöte, Trommel [G]. Farbige Keramikbecher (kero) sind für Tiwanaku typisch [G].
+Gerichte [G]: Quinoasuppe, gekochte Knollen mit essbarer Tonerde, Oca aus dem Erdofen (watia), chuño mit Kräutern, Kañiwa-Mehl, Charqui-Suppe, Maisbier zum Fest [B: Mais als Getränk bei Festen in Tiwanaku]. Kein Rezept mit Mengen vorhanden.
+
+8 GAB ES DORT NOCH NICHT
+Ackerbohne, Gerste, Weizen, Zwiebel, Möhre, Schaf, Rind, Schwein, Huhn, Esel, Haustaube, Honigbiene, Eukalyptus, Forelle, Pflug, Rad als Werkzeug, Eisen [G, allgemein bekannt; im Dossier vor Bau je Eintrag Quelle nachtragen]. Achtung: In den Versuchen auf Hochbeeten wuchsen auch Zwiebeln, und die Wetterregeln erwähnen Ochsen, Schafmist und Kirchenfeste.
+Auch falsch: Inka-Bilder. Das Inkareich kam rund 600 Jahre später. Kein Machu Picchu, kein Inti Raymi.
+
+9 HEIKLES
+Welche Sprache man um 800 sprach, ist nicht sicher; Aymara ist eine Annahme und wird offen so genannt [G]. Pachamama-Gaben (Koka, Alkohol, Lamafett) nur schlicht als Dank. Koka ist dort Alltag und keine Droge, ein Satz im Begleittext. Menschenopfer und Tempel: lassen. „Verlorenes Wissen, von Forschern gerettet“: Die Erzählung der Projekte ist einseitig, viele Felder wurden nach dem Projektende wieder verlassen [U].
+
+10 ÜBERSCHNEIDUNG
+Xochimilco: ebenfalls Beete zwischen Kanälen, und dort hält der Kanal schon die kältesten Nächte ab. Deshalb müssen hier Zeichenlesen und chuño die Hauptsache sein, das Wasser nur das Mittel.
+
+11 ENTSCHEIDUNGEN (Fragen an David, mit Empfehlung)
+Stand 26.12.2026: David hat die Empfehlungen grundsätzlich bestätigt (E42). Sie gelten für den Bau; Einzelnes kann sich dort noch ändern.
+1 Zeichen lesen statt Wettervorhersage? Empfehlung: ja, das trägt die Region.
+2 Kälte wie Puno am See oder Juliaca im Land? Empfehlung: Beete wie Puno, Frostfläche wie Juliaca.
+3 Aymara als Sprache der Sprechblasen, mit offenem Hinweis? Empfehlung: ja.
+4 Karawane als Besuch zum Tauschen? Empfehlung: ja, zweimal im Jahr.
+5 Lamas im Pferch? Empfehlung: zwei, sie geben Dung und Wolle.
+6 Wie viel Tiwanaku sieht man? Empfehlung: nur Muster auf Tuch und Becher.
+
+12 OFFEN
+Maße der Beete und Gräben um 800; Hausbefunde; Rezepte; Schädlinge (Andenrüssler, heute Hauptproblem [G]); Klima Tiwanaku Station; kritische Quelle zur Zeit nach 1990; Aymara-Sätze. Nicht erreichbar: SENAMHI-Hefte (Verbindung brach ab), ein Aufsatz über Aymara-Anbau bei Redalyc.
+
+QUELLEN (gelesen, lange Texte in Auszügen)
+Inquilla Mamani, J. und Apaza, J. (2021): Saberes campesinos para la crianza de la papa en las comunidades aimaras del altiplano, Puno. Anthropologica 46. https://dialnet.unirioja.es/descarga/articulo/9149190.pdf
+Helvetas (2021): Calendario Andino Regional. https://www.helvetas.org/Publications-PDFs/Latin-America/Peru/Euroclima-Pachayachay/CALENDARIO%20REGIONAL.pdf
+Ortloff, C. und Kolata, A. (2023): Raised fields, Water 15, 3845. https://www.mdpi.com/2073-4441/15/21/3845
+Rivera Sundt, O. (1991): The Suka Kollus. https://folklife-media.si.edu/docs/festival/program-book-articles/FESTBK1991_25.pdf
+Miller, M. u. a. (2021): Quinoa, potatoes, and llamas. https://pmc.ncbi.nlm.nih.gov/articles/PMC8670472/
+Garvin, A. u. a.: Homeland Food Traditions in the Tiwanaku Colonies. https://www.cambridge.org/core/product/BC55715C15886EB637F240F56EFADF35
+Ulluco-Versuch (2024): https://www.mdpi.com/2071-1050/16/13/5428
+Chuño: https://en.wikipedia.org/wiki/Chu%C3%B1o
+Vogelzahlen: api.gbif.org, 26.12.2026

@@ -1,0 +1,96 @@
+STECKBRIEF, ENTWURF (26.12.2026)
+Arbeitskürzel: ker. Stand: Vorarbeit. Platz 4 der neuen Regionen (E41).
+Kennzeichen: [B] belegt, Seite gelesen · [S] nur Suchtreffer, Seite nicht gelesen · [G] geschätzt oder eigene Idee · [U] ungeklärt. Es ist Vorarbeit (Phase 1 aus ABLAUF.md): keine Fragerunde, kein Bau.
+
+Idee: Ein Hausgarten in Stockwerken, Kerala 1960. Unter Kokospalmen wachsen Betelnuss, Pfeffer, Banane, Knollen und Gemüse übereinander; wer pflanzt, verteilt Licht.
+Ort und Zeit: Haus im Raum Thrissur (Mittelkerala), 1960. Der Bundesstaat Kerala besteht seit 1956 [B: Wikipedia, Land reform in Kerala]. Alte Angabe 1930 auf der Weltkarte im Spiel ist überholt.
+Grundriss (Entwurf): Haus mit Veranda und Hof in der Mitte, Brunnen daneben, Gemüse nah an der Küche, Palmen und Obst rundum, in einer Ecke ein kleiner Hain, der in Ruhe bleibt, lebender Zaun.
+Eigene Mechanik: 1. Vier Stockwerke: Jede Pflanze nimmt der unteren Licht oder gibt ihr Schutz. 2. Ranken: Pfeffer klettert an Stämmen hoch, dort kostet er keinen Boden. 3. Zwei Gesichter des Jahres: im Monsun auf Dämme pflanzen und Wasser ableiten, in der trockenen Zeit mulchen und aus dem Brunnen gießen.
+Wer nichts tut: Zu dicht gepflanzt wird es unten dunkel und mager, zurückschneiden hilft. Kein Verlust.
+Zweck der Ernte: das große Blattessen (sadya) zu Onam. Auf ein Bananenblatt gehören viele kleine Gerichte; Maß ist, wie viele davon aus dem eigenen Garten kommen. Kein Geld.
+
+1 DER HAUSGARTEN
+- Muster einer echten Familie: 7 Menschen, 0,28 ha, 60 Kokospalmen oben; darunter Betelnusspalme, Pfeffer, Jackfrucht, Tamarinde, Mango; darunter Banane, Maniok, Obst; am Boden Knollen, Gemüse, Futtergras; Zaun aus Gliricidia; eine Kuh und eine Färse. Die 60 Palmen brachten rund 8.400 Nüsse im Jahr [B: FAO, Pasture-Cattle-Coconut Systems, nach Abdul Salam u. a. 1990].
+- Achtung Zeit: Dieses Muster stammt von 1990, mit Hochleistungspalmen, Jersey-Kreuzung und Guineagras. Für 1960 ist der Aufbau in Stockwerken plausibel, die Zahlen nicht übertragbar [G].
+- Heute wurden in 839 Gärten Mittelkeralas 473 Pflanzenarten gezählt, die Vielfalt war in kleinen Gärten am höchsten [S: Studie 2011].
+- Alte Häuser hatten oft einen Schlangenhain (sarpa kavu), ein Stück Wald mit Steinfiguren, das man nicht betritt und nicht abholzt [B: https://en.wikipedia.org/wiki/Sarpa_Kavu]. Im Spiel als Wildnis-Ecke, für Tiere gut, ohne Ritual [G].
+
+2 LANDREFORM (Heikles, aber der Grund für 1960)
+Pächter zahlten vielerorts 35–75 % der Ernte und fürchteten die Kündigung; Landlose wohnten ohne Rechte in Hütten auf fremdem Boden [B: https://en.wikipedia.org/wiki/Land_reform_in_Kerala; der Artikel ist dort als schlecht belegt markiert]. Räumungsstopp 1957, erstes Gesetz 1959, Landreformgesetz 1963, Ende der Pacht 1970 [S]. 1960 liegt mittendrin. Wer besitzt den Spielgarten? Siehe Frage 2.
+
+3 GARTENJAHR
+- Das Gartenjahr teilt sich nach Sternen in 27 njattuvela von rund zwei Wochen. Die wichtigste, Thiruvathira, beginnt um den 21. Juni; dann pflanzt man, vor allem Pfeffer [S: mehrere Seiten, darunter Universität KAU].
+
+| Zeit | Wetter | Arbeit |
+|---|---|---|
+| Jan–Mär | trocken | Gurke, Kürbis, Wachskürbis säen (KAU), aus dem Brunnen gießen, mulchen |
+| Apr | heiß, erste Schauer | Vishu am 14./15. April: Früchte, Gurke, Kokos und gelbe Kassienblüten als erster Anblick des Jahres |
+| Mai | Vormonsun | Kokos pflanzen [S], Betelnuss, Stützen für Pfeffer; Aubergine, Chili und Bohnen als Regenkultur |
+| Jun–Jul | Monsun, über 600 mm im Juni | Pfeffer stecken, Gräben offen halten, Amarant auf Dämme |
+| Aug–Sep | Regen lässt nach | Onam, großes Essen; Aussaat für die zweite Zeit |
+| Sep–Okt | zweite Pflanzzeit | Aubergine und Chili mit Gießen, Kürbisgewächse |
+| Nov–Dez | wird trocken | Ernte, Pfeffer Mutterpflanzen auswählen (Okt/Nov) |
+
+4 KLIMA THRISSUR (Vellanikkara), 1991–2020
+| | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Höchst °C | 33,1 | 34,8 | 35,7 | 34,9 | 33,3 | 30,2 | 29,5 | 29,8 | 30,6 | 31,5 | 32,0 | 32,0 |
+| Tiefst °C | 22,2 | 22,7 | 24,4 | 25,1 | 24,7 | 23,6 | 23,0 | 23,1 | 23,0 | 22,9 | 22,9 | 22,5 |
+| Regen mm | 0 | 19 | 28 | 60 | 214 | 616 | 597 | 484 | 321 | 290 | 96 | 8 |
+| Feuchte % (Station) | 46 | 47 | 59 | 66 | 71 | 82 | 82 | 80 | 78 | 77 | 70 | 57 |
+| Feuchte % (Raster) | 64 | 59 | 62 | 72 | 81 | 88 | 91 | 91 | 89 | 87 | 82 | 74 |
+| Wind m/s in 2 m (Raster) | 1,8 | 1,8 | 1,8 | 2,0 | 2,4 | 3,0 | 2,9 | 2,7 | 2,3 | 1,8 | 1,6 | 1,9 |
+| Sonnenenergie kWh/m² am Tag (Raster) | 5,4 | 6,0 | 6,2 | 5,9 | 5,4 | 4,3 | 4,1 | 4,4 | 5,1 | 4,8 | 4,8 | 4,9 |
+| Verdunstung mm am Tag (gerechnet) | 4,4 | 5,2 | 5,5 | 5,1 | 4,4 | 3,3 | 2,9 | 3,1 | 3,5 | 3,5 | 3,5 | 3,7 |
+Station: India Meteorological Department, gelesen in https://en.wikipedia.org/wiki/Thrissur; Jahr 2.733 mm. Für die Feuchte gilt die Station. Raster: NASA POWER, Mittel 1991–2020 (https://power.larc.nasa.gov, Abruf 26.12.2026), Rasterwerte, keine Messstation. Die Verdunstung (Grasverdunstung ET0) habe ich daraus nach Penman-Monteith gerechnet [G]. Vor dem Bau mit Open-Meteo und PVGIS abgleichen; beide waren am 26.12. nicht nutzbar (Tagesgrenze, gesperrte Umleitung).
+Zwei weitere Standorte (Kochi, Palakkad) fehlen noch.
+
+5 PFLANZEN, Anbau nach Kerala Agricultural University (KAU) [B: www.celkau.in], heutige Empfehlungen
+| Pflanze | Saat | Abstand | Ernte | Ertrag |
+|---|---|---|---|---|
+| Amarant (cheera) | ganzjährig, Regenzeit auf Dämme | 20 × 20 cm | erster Schnitt nach 25–35 Tagen, dann wöchentlich | – |
+| Augen-/Spargelbohne (payar) | mit Vormonsun; Sommer nach Reis | Busch 30 × 15 cm, Ranke 2 × 2 m am Gerüst | jung, wenn die Spitze biegsam ist | 10–20 t/ha Hülsen |
+| Gurke (vellari) | Jan–Mär, Sep–Dez; Regen Mai/Jun | 2,0 × 1,5 m | täglich oder jeden zweiten Tag | 10–15 t/ha |
+| Kürbis (mathan) | wie Gurke | 4,5 × 2,0 m | wenn der Stiel schrumpft | 30 t/ha |
+| Wachskürbis (kumbalam) | wie Gurke | 4,5 × 2,0 m | 90–100 Tage | 20–25 t/ha |
+| Aubergine (vazhuthana) | Mai/Jun; mit Gießen Sep/Okt | 60 × 60 bis 90 × 60 cm | 60–160 Tage nach Pflanzung | – |
+| Chili (mulaku, kanthari) | Mai/Jun; mit Gießen Sep/Okt | 45 × 45 bis 75 × 60 cm | 55–60 Tage nach der Blüte reif | 20–30 t/ha frisch |
+| Pfeffer (kurumulaku) | Steckling Feb/Mär schneiden, Jun/Jul pflanzen [S] | 3 × 3 m [S] | [U] | – |
+| Okra (vendakka) | [U] | 60 × 45 cm [S] | [U] | – |
+
+Temperaturen: Gurke und Kürbisse mindestens 18 °C, am besten 24–27 °C; Chili setzt schlecht an, wenn die Nächte über 24 °C bleiben, am besten 20–30 °C am Tag; Aubergine leidet unter 17 °C [B: ebenda].
+Malayalam-Namen in Klammern aus Allgemeinwissen [G], prüfen.
+Bäume und Dauerkulturen: Kokos (7,6 m Abstand [S]), Betelnuss (2,7 m [S]), Jackfrucht (12–15 m [S]), Mango, Tamarinde, Banane, Papaya, Moringa, Curryblatt, Goldregen-Kassie (kanikkonna). Knollen: Maniok, Taro, Elefantenfuß-Yams, Yams, Süßkartoffel; dazu Ingwer, Kurkuma. Für alle Knollen fehlen Zeiten, denn die KAU-Seite dafür (pop.kau.in) war nicht erreichbar.
+
+6 TIERE
+Häufige Vögel heute (GBIF, Raum Thrissur): Glanzkrähe, Grünbartvogel, Hirtenmaina, Braunliest, Fahnendrongo, Perlhalstaube, Dajaldrossel, Wanderbaumelster, Schneidervogel, Rotohrbülbül, Heckenkuckuck, Asienkoel, Ceylonnektarvogel, Bengalenpirol, Smaragdspint, Paddyreiher. Säuger: Indisches Palmenhörnchen, Indischer Flughund. Lurche: Schwarznarbenkröte, Ruderfrosch.
+Haustiere: Kuh, Hühner [G für 1960]. Schädlinge fehlen noch.
+
+7 FEST UND KÜCHE
+Onam (Aug/Sep) mit Blütenteppich und Vishu im April. Sadya: Reis mit rund 20 Beilagen auf dem Bananenblatt [B: https://en.wikipedia.org/wiki/Kerala_cuisine]. Belegte Gerichte ebenda: puttu, appam, idiyappam, dosa, pathiri, ela ada, unniyappam, pazham pori, kozhukkatta, Bananenchips. Als Beilagen des Blattessens vorzuschlagen [G]: avial, sambar, thoran, olan, erissery, pachadi, Ingwerpickle, payasam. Mengen und Schritte fehlen für alle.
+Teils ist der Reis zugekauft: 1960 war er knapp [U]; Maniok war ein wichtiges zweites Grundessen [B: ebenda nennt Tapioka neben Reis].
+
+8 GAB ES DORT NOCH NICHT / PRÜFEN
+Folienbeutel, Kokosfasersubstrat, Rhizobium-Impfung, Solarisierung (alles in den heutigen KAU-Texten); KAU-Sorten wie 'Swetha', 'Haritha' [G]; Gliricidia-Zaun um 1960 [U]; Kakao im Garten [U]; Kautschuk nur in Plantagen [G]; Fernsehen, Plastikstühle. Motorpumpe und elektrisches Licht im Dorf: [U].
+
+9 HEIKLES
+Kaste: Wer durfte welchen Brunnen, welches Haus, welchen Weg benutzen? Das alte Hofhaus (nalukettu) gehörte Wohlhabenden, oft hoher Kasten [G]. Landlose Arbeit. Drei Religionen, Hindus, Muslime und Christen, prägen die Küche [B: Kerala cuisine]. Elefanten, Tempel und Hausboote für Touristen sind Klischees und bleiben weg. Schlangenhain nur mit Respekt.
+
+10 ENTSCHEIDUNGEN (Fragen an David, mit Empfehlung)
+Stand 26.12.2026: David hat die Empfehlungen grundsätzlich bestätigt (E42). Sie gelten für den Bau; Einzelnes kann sich dort noch ändern.
+1 Ort Thrissur? Empfehlung: ja, dort sitzen Wetterstation und Landwirtschaftsuni.
+2 Wer wohnt dort? Empfehlung: eine Pächterfamilie, die auf die Reform hofft, in einem einfachen Haus mit Palmblatt- oder Ziegeldach statt im Herrenhaus.
+3 Stockwerke als Hauptmechanik? Empfehlung: ja, das hat keine andere Region.
+4 Schlangenhain zeigen? Empfehlung: als stille Ecke, Text im Gartenbuch.
+5 Maß: Gerichte auf dem Blatt statt Kilo? Empfehlung: ja, Onam als Jahresziel.
+6 Kuh oder nur Hühner? Empfehlung: Kuh, ihr Mist gehört zum Kreislauf.
+
+11 OFFEN
+Zustand der Gärten um 1960 aus einer Quelle der Zeit. Beste Spur: Volkszählung 1961, Dorfstudien Kerala, Distrikt Alleppey, Digitalisat https://gpura.org/item/28538 (vorhanden, 242 MB, noch nicht gelesen) und die Bände Palghat und Trichur. Dazu Knollen, Schädlinge, Rezepte, Malayalam-Sätze, Haus und Kleidung 1960.
+
+QUELLEN (gelesen)
+KAU Agri-Infotech Portal, Seiten je Kultur: https://www.celkau.in/Crops/Vegetables/amaranthus/climate.php (ebenso cowpea, cucumber, pumpkin, ashgourd, brinjal, chilli mit seedspacing, landplant, harvesting) und https://www.celkau.in/Crops/spices/pepper/landplant.php
+FAO: Pasture-Cattle-Coconut Systems, Kap. 9. https://www.fao.org/4/af298e/af298E17.htm
+Wikipedia: Vishu, Sarpa Kavu, Kerala cuisine, Land reform in Kerala, Thrissur
+Vogelzahlen: api.gbif.org, 26.12.2026
+Nicht erreichbar am 26.12.: pop.kau.in, archive.unu.edu (Aufsatz über Keralas Hausgärten), Springer (Studie mit 753 Arten)
