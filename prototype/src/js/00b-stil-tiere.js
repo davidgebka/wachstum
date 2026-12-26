@@ -89,7 +89,7 @@ Object.assign(STYLE.stile.klassisch, {
   },
   // Haustiere: Fellfarben im Charaktermenü (16-haustiere.js), Hund und eigene Katze (67-hund.js, 67-haustiere.js)
   haustiere: {
-    hundFell: { braun: ['#a8733f', '#7f5429', '#e9cfa6'], schwarz: ['#35302d', '#221e1c', '#8a7f78'], hell: ['#e8c993', '#c9a46a', '#f8ecd4'], gefleckt: ['#f3eee5', '#d6cdbf', '#ffffff', ['#5b4636', '#a8733f']],
+    hundFell: { braun: ['#a8733f', '#7f5429', '#e9cfa6'], schwarz: ['#35302d', '#221e1c', '#8a7f78'], hell: ['#f2dfb8', '#d8bc8a', '#fcf5e6'], gefleckt: ['#f3eee5', '#d6cdbf', '#ffffff', ['#5b4636', '#a8733f']],
     // schwarz-weiß wie Wolle: weißes Fell und weiße Schnauze, schwarzer Kopf (6. Eintrag) mit weißer Blesse, schwarzer Fleck über dem Rücken (4.), Ohren dunkel, Knopffarbe als Verlauf (5.)
     schwarzweiss: ['#f6f3ec', '#2b2725', '#f6f3ec', ['#2b2725', '#f6f3ec'], 'linear-gradient(135deg,#2b2725 50%,#f6f3ec 50%)', '#2b2725'] },
     katzeFell: { weiss: '#f2eee6', getigert: '#e3913f', grau: '#9a9fa6', schwarz: '#3b3735', dreifarbig: '#e9a85a' },

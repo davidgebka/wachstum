@@ -144,6 +144,11 @@ const checkDaily = (d) => {
     if (!b0.drought && cells.some((c) => wAt(c, d) < 0.28)) b0.drought = st.year;
     if (!b0.louse && BEDS.some((b) => b._ap && b._ap[di] > 0.25)) b0.louse = st.year;
     if (!b0.slug && cells.some((c) => c.sd[di] > 0.1 && phaseOf(c, d))) b0.slug = st.year; }
+  { const e0 = st.erst && st.erst.y === st.year ? st.erst : (st.erst = { y: st.year }), di = dI(d);
+    if (!e0.bluete && cells.some((c) => blooms(c, d))) { e0.bluete = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erste Blüte des Jahres im Garten.' }); }
+    if (!e0.regen && WX.rain[di] >= 3) { e0.regen = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erster kräftiger Regen des Jahres.' }); }
+    if (!e0.frost && WX.tmin[di] < 0) { e0.frost = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erster Frosttag des Jahres.' }); }
+    if (!e0.beere && tot > 0.02) { e0.beere = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erste eigene Ernte des Jahres.' }); } }
   cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k]) st.seeds[p.k] = st.year; }));
   if (tot > 0.05) goal('ernte1'); if ((hk.T || 0) > 0.05) goal('tomate'); if (tot >= 10) goal('kg10'); if (tot >= 40) goal('kg40');
   const dd = dI(d); if (d > seas('tonneZielVon') && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd]) goal('tonne');
@@ -248,6 +253,11 @@ const czYearDlg = (y) => {
     : '<div class="note">Diesmal ist nichts im Korb gelandet. Der Garten hat ' + kg(r.kg) + ' kg getragen. Nächstes Jahr: reife Beete mit „Ernten“ einsammeln.</div>';
   if (r.nutz) h += '<div class="note">Von deinen Tieren: <b>' + nutzJahrText(r) + '</b>.</div>';
   h += effLine(r);
+  if (st.vorsatz) {
+    const vOk = st.vorsatz === 'wasser' ? (r.from || 0) > (r.tap || 0) : st.vorsatz === 'voegel' ? vbYear(y).length >= 10 : st.vorsatz === 'sorten' ? Object.keys(st.seeds).length >= 8 : false;
+    const vNm = { wasser: 'Wasserspar-Sommer', voegel: '10+ Vögel entdecken', sorten: 'Sortenretter' }[st.vorsatz] || '';
+    if (vNm) h += '<div class="vorsRibbon">' + (vOk ? '✓ Jahresvorsatz geschafft: ' : 'Jahresvorsatz fürs nächste Mal: ') + esc(vNm) + '</div>';
+  }
   if (gs.length) h += '<h3>Erreicht</h3><ul class="czQ done">' + gs.map(([id, t, ds]) => '<li><i></i><div><b>' + t + '</b><span>' + ds + (Object.values(HATGOAL).includes(id) ? ' · neuer Hut' : '') + '</span></div></li>').join('') + '</ul>';
   h += jahrPaar(y) + '<h3>Fürs neue Jahr</h3>';
   if (!conf.length) { h += '<div class="note">Alle Pflanzen stehen gut: Jede kommt auf einen Platz, an dem ihre Familie lange genug Pause hatte.</div>'; goal('folgefrei'); }

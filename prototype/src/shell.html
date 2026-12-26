@@ -23,6 +23,9 @@ body.ruhig *,body.ruhig *::before,body.ruhig *::after{animation-duration:.01ms!i
 body.cbPat .meter i u,body.cbPat .tankbar i{background-image:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,.35) 4px,rgba(255,255,255,.35) 7px)}
 .warumC{display:inline-block;margin:2px 0}.warumC summary{cursor:pointer;color:var(--ink);font-weight:600;list-style:none}.warumC summary::-webkit-details-marker{display:none}.warumC summary::before{content:"▸ ";color:var(--haupt)}.warumC[open] summary::before{content:"▾ "}.warumC>div{margin:4px 0 6px;padding:6px 10px;border-radius:var(--e-klein);background:var(--karte)}
 .eineFehlt{display:block;color:var(--haupt);font-weight:800;font-size:var(--s-klein);margin-top:2px}
+.bildSlider{position:relative;overflow:hidden;border-radius:var(--e-karte);aspect-ratio:248/150;background:var(--soft)}.bildSlider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bildSlider img.top{clip-path:inset(0 0 0 50%)}.bildSlider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}.bildCap{display:flex;justify-content:space-between;font-size:var(--s-klein);color:var(--mute);margin-top:4px}
+.vorsRibbon{padding:8px 12px;border-radius:var(--e-knopf);background:var(--tg);color:var(--ink);font-weight:800;margin:8px 0}
+#dlg .in{padding-bottom:28px}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
 body{--pw:clamp(388px,29vw,436px)}#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) var(--pw)}

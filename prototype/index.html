@@ -30,6 +30,9 @@ body.ruhig *,body.ruhig *::before,body.ruhig *::after{animation-duration:.01ms!i
 body.cbPat .meter i u,body.cbPat .tankbar i{background-image:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,.35) 4px,rgba(255,255,255,.35) 7px)}
 .warumC{display:inline-block;margin:2px 0}.warumC summary{cursor:pointer;color:var(--ink);font-weight:600;list-style:none}.warumC summary::-webkit-details-marker{display:none}.warumC summary::before{content:"▸ ";color:var(--haupt)}.warumC[open] summary::before{content:"▾ "}.warumC>div{margin:4px 0 6px;padding:6px 10px;border-radius:var(--e-klein);background:var(--karte)}
 .eineFehlt{display:block;color:var(--haupt);font-weight:800;font-size:var(--s-klein);margin-top:2px}
+.bildSlider{position:relative;overflow:hidden;border-radius:var(--e-karte);aspect-ratio:248/150;background:var(--soft)}.bildSlider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bildSlider img.top{clip-path:inset(0 0 0 50%)}.bildSlider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}.bildCap{display:flex;justify-content:space-between;font-size:var(--s-klein);color:var(--mute);margin-top:4px}
+.vorsRibbon{padding:8px 12px;border-radius:var(--e-knopf);background:var(--tg);color:var(--ink);font-weight:800;margin:8px 0}
+#dlg .in{padding-bottom:28px}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
 body{--pw:clamp(388px,29vw,436px)}#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) var(--pw)}
@@ -1579,7 +1582,7 @@ Object.assign(STYLE.stile.klassisch, {
     herz: '#e0603f',
   },
   haustiere: {
-    hundFell: { braun: ['#a8733f', '#7f5429', '#e9cfa6'], schwarz: ['#35302d', '#221e1c', '#8a7f78'], hell: ['#e8c993', '#c9a46a', '#f8ecd4'], gefleckt: ['#f3eee5', '#d6cdbf', '#ffffff', ['#5b4636', '#a8733f']],
+    hundFell: { braun: ['#a8733f', '#7f5429', '#e9cfa6'], schwarz: ['#35302d', '#221e1c', '#8a7f78'], hell: ['#f2dfb8', '#d8bc8a', '#fcf5e6'], gefleckt: ['#f3eee5', '#d6cdbf', '#ffffff', ['#5b4636', '#a8733f']],
     schwarzweiss: ['#f6f3ec', '#2b2725', '#f6f3ec', ['#2b2725', '#f6f3ec'], 'linear-gradient(135deg,#2b2725 50%,#f6f3ec 50%)', '#2b2725'] },
     katzeFell: { weiss: '#f2eee6', getigert: '#e3913f', grau: '#9a9fa6', schwarz: '#3b3735', dreifarbig: '#e9a85a' },
     katzeWeiss: { fur: '#f2eee6', dark: '#d6cfc2', light: '#ffffff', pink: '#ec9a92', eye: '#6b8a3a', ink: '#5a4a40', stripe: false },
@@ -18258,8 +18261,9 @@ const faunaCard = (d) => {
   if (GIBT.katzen) h += '<div class="note" style="margin:0"><strong>Nachbarskatze</strong> · ' + (cv ? 'ist heute zu Besuch. ' : '') + (digs.length ? 'Hat dieses Jahr ' + digs.length + '-mal in offener Erde gescharrt' + (poo.length ? (poo.length > 1 ? ', ' + poo.length + ' Haufen liegen noch' : ', ein Haufen liegt noch') : '') + '. ' : '') + 'Frische Saat und abgeerntete Felder ohne Mulch sind ihr Katzenklo; Zweige zwischen den Reihen halten sie fern. Katzenkot gehört nicht ans Gemüse (Toxoplasmose).' + ok('plausibel') + '</div>';
   if (GIBT.nest) h += '<div class="note" style="margin:0"><strong>' + rolePl('laus') + '</strong> · ' + (titsOn() ? (d >= seas('brutVon') && d <= seas('brutBis') ? 'Ein Paar füttert gerade Junge im Nistkasten, auch mit Blattläusen und Raupen.' : 'Wohnen im Nistkasten, im Frühjahr brüten sie.') : GARD.nest ? 'Der Nistkasten hängt. ' + rolePl('laus') + mj(' suchen im März und April nach Höhlen, im nächsten Frühjahr ziehen sie ein.') : 'Ein Nistkasten am Baum lädt ' + rolePl('laus') + ' ein. Ihre Jungen fressen viele Raupen und Blattläuse.') + ok('plausibel') + '</div>';
   if (REG.wild) { const v = (SIM.boar || []).filter((e) => e.d <= d).pop(); h += '<div class="note" style="margin:0"><strong>' + REG.wild.n + '</strong> · ' + (GARD.zaun ? wildArt().haelt : (v ? 'Zuletzt am ' + fmt(v.d) + ': ' + (v.ab ? (wildArt().katze ? 'Die Katze war schneller. ' : 'Der Hund war schneller. ') : v.dig.length ? 'In ' + beetQ(v.dig[0].b) + ' ' + wildArt().war + '. ' : 'Nur vorbeigeschaut. ') : REG.wild.t + ' ') + wildArt().hilft) + ok('plausibel') + '</div>'; }
-  { const pK = [...new Set(cells.flatMap((c) => c.plan.map((p) => p.k)).filter((k) => POLL[k]))].slice(0, 3).map(nmK);
-    h += '<div class="note" style="margin:0"><strong>Bienen und Hummeln</strong> · bestäuben ' + (pK.length ? listK(pK) : 'Blüten und Fruchtgemüse') + '. Hummeln fliegen schon ab etwa 8 °C' + (gabEs('nutz:biene') ? ', Honigbienen ab gut 12 °C.' : '. Honigbienen gibt es hier noch nicht.') + ok('belegt') + '</div>'; }
+  { const pK = [...new Set(cells.flatMap((c) => c.plan.map((p) => p.k)).filter((k) => POLL[k]))].slice(0, 3).map(nmK),
+      wildB = cells.filter((c) => { const p = phaseOf(c, d); return p && insectary(p, d); }).length;
+    h += '<div class="note" style="margin:0"><strong>Bienen und Hummeln</strong> · bestäuben ' + (pK.length ? listK(pK) : 'Blüten und Fruchtgemüse') + '. Hummeln fliegen schon ab etwa 8 °C' + (gabEs('nutz:biene') ? ', Honigbienen ab gut 12 °C.' : '. Honigbienen gibt es hier noch nicht.') + (wildB >= 2 ? ' Deine Blühpflanzen und wilden Ecken locken gerade spürbar mehr Bestäuber an.' : '') + ok('belegt') + '</div>'; }
   { const n = vbYear(st.year).length, gs = guestsOf(Math.floor(d)).map((k) => birdOf(k).n);
     h += '<div class="note" style="margin:0"><strong>Vögel</strong> · ' + n + ' von ' + REG.birds.length + ' Arten dieses Jahr im Vogelbuch, ' + vbPts(st.year) + ' Punkte. ' + (gs.length ? 'Heute zu Gast: ' + gs.join(', ') + '. ' : '')
       + (GARD.feeder ? (feedFull(d) ? 'Das Futterhaus ist gefüllt.' : feedSeason(d) ? 'Das Futterhaus ist leer.' : mj('Gefüttert wird von November bis März.')) : GIBT.futterhaus ? 'Ein Futterhaus lockt im Winter mehr Arten an.' : '') + '</div>'; }
@@ -19434,8 +19438,8 @@ const URGENT = ['nschwarm', 'hauf', 'harvest', 'water', 'fleece', 'leaf', 'slug'
 const harvFirst = (t) => { const id = t.tr || (BEDS[t.b] && BEDS[t.b].id); return (t.ks || []).some((k) => !st.pick.some((p) => p.y === st.year && p.b === id && p.k === k)); };
 const harvLast = (t, d) => { if (t.tr) { const r = TSIM[t.tr]; return !r || !r.grp.length || d + 3 >= Math.max(...r.grp.map((q) => q.hw[1])) + 5; } const b = BEDS[t.b]; return !b || (t.ks || []).some((k) => !b.cells.some((c) => c.plan.some((p) => p.k === k && endOf(p) + 5 > d + 3))); };
 const czRepeat = (t) => { const b = BEDS[t.b], d = Math.floor(st.day); return !!b && ['slug', 'leaf', 'spray'].includes(t.act) && ACTS.some((e) => e.t === t.act && e.b === b.id && (e.y || Y0) === st.year && d - e.d > 0 && d - e.d <= 14); };
-const skipStopPref = () => Object.assign({ ernte: true, frost: true, vogel: true }, PROFILE.skipStop || {});
-const czUrgent = (t) => { const sp = skipStopPref(); return (t.act === 'harvest' || t.act === 'harvestT' ? (sp.ernte && harvFirst(t)) || harvLast(t, Math.floor(st.day)) : t.act === 'fleece' || t.act === 'T:fleeceT' ? sp.frost : (URGENT.includes(t.act) && !czRepeat(t)) || (treeTask(t) && /^T:waterT/.test(t.act))); };
+const skipStopPref = () => Object.assign({ ernte: true, frost: true, sturm: true, vogel: true }, PROFILE.skipStop || {});
+const czUrgent = (t) => { const sp = skipStopPref(); return (t.act === 'harvest' || t.act === 'harvestT' ? (sp.ernte && harvFirst(t)) || harvLast(t, Math.floor(st.day)) : t.act === 'fleece' || t.act === 'T:fleeceT' ? sp.frost : t.act === 'tie' ? sp.sturm : (URGENT.includes(t.act) && !czRepeat(t)) || (treeTask(t) && /^T:waterT/.test(t.act))); };
 const czSkipStart = (week) => { toastFrisch(); const d = Math.floor(st.day); czSkip = { seen: czSigs(d), from: d, y: st.year, pend: null, until: week ? d + 7 : 0, sp0: czSkip ? czSkip.sp0 : st.speed }; setSpeed(6); };
 const czSkipStop = (t) => { const m = czSkip && czSkip.mom, s0 = czSkip ? czSkip.sp0 : 0; czSkip = null; setSpeed(s0 > 0 && s0 < 6 ? s0 : 0); toastFrisch(); if (t) toast(t, null, null, 5000, true); momTell(m); }; // der Grund steht vorn, Ziele und Neues kommen danach
 const czDay = (d) => { czNewDay(d); czSkipDay(d); };
@@ -21862,6 +21866,8 @@ const darstHtml = () => {
     + '<h3>Kurz anhalten beim Vorspulen</h3>'
     + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkE"' + (skipStopPref().ernte ? ' checked' : '') + '><span>Erste Ernte</span></label>'
     + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkF"' + (skipStopPref().frost ? ' checked' : '') + '><span>Frostwarnung</span></label>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkS"' + (skipStopPref().sturm ? ' checked' : '') + '><span>Sturmwarnung</span></label>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkV"' + (skipStopPref().vogel ? ' checked' : '') + '><span>Neuer Vogel</span></label>'
     + '<label class="chrRow chrWet"><input type="checkbox" id="dsTft"' + (st.tagFuerTag ? ' checked' : '') + '><span>Tag für Tag (hält nach jedem Tag an)</span></label>'
     + '<h3>Technik</h3><p class="dsHint" id="dsTechnik">' + esc(darstTechnik()) + '</p></div>';
 };
@@ -21877,7 +21883,7 @@ ACT.darst = () => modal(darstHtml(), (el) => {
   let draftN = STYLE.paletteMaxN || 0;
   const sw = (id, key) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE[key] = c.checked; applyA11y(); save(); }; };
   sw('#dsRuhig', 'ruhig'); sw('#dsGross', 'grossText'); sw('#dsCb', 'cbPat');
-  [['#dsSkE', 'ernte'], ['#dsSkF', 'frost']].forEach(([id, k]) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE.skipStop = Object.assign(skipStopPref(), { [k]: c.checked }); save(); }; });
+  [['#dsSkE', 'ernte'], ['#dsSkF', 'frost'], ['#dsSkS', 'sturm'], ['#dsSkV', 'vogel']].forEach(([id, k]) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE.skipStop = Object.assign(skipStopPref(), { [k]: c.checked }); save(); }; });
   const tft = el.querySelector('#dsTft'); if (tft) tft.onchange = () => { st.tagFuerTag = tft.checked; save(); };
   el.querySelectorAll('#dsBild button').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') darstNeu(() => { if (b.dataset.v) localStorage.setItem('wachstum-bild', b.dataset.v); else localStorage.removeItem('wachstum-bild'); }); }; });
   el.querySelectorAll('#dsPal button').forEach((b) => {
@@ -22183,9 +22189,9 @@ const dekoPlaceStart = (k, moveId) => {
         const alt = moveId && dekoMeshes.get(moveId); if (alt) alt.visible = false;
       },
       done: (p) => {
-        if (moveId) { pushUndo(); CMD.dekoMove(moveId, p.x, p.z, r); undoToast(v.n + ' verschoben'); }
+        if (moveId) { pushUndo(); CMD.dekoMove(moveId, p.x, p.z, r); if (typeof sndPlatz === 'function') sndPlatz(); undoToast(v.n + ' verschoben'); }
         else if (DEKO_KAT[k].schritte) { if (!CMD.dekoBau(k, p.x, p.z, r)) return; const eta = buildEta(GARD.build); toast('Der Platz ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); renderPanel(); }
-        else { CMD.dekoAdd(k, p.x, p.z, r); toast(v.n + ' steht im Garten.'); }
+        else { CMD.dekoAdd(k, p.x, p.z, r); if (typeof sndPlatz === 'function') sndPlatz(); toast(v.n + ' steht im Garten.'); }
         if (isCozy()) figDo({ x: p.x, z: p.z + dekoHalb({ k, r })[1] + 0.35 }, 'kneel', sayV('deko'), heart);
       }
     },
@@ -24749,6 +24755,11 @@ const checkDaily = (d) => {
     if (!b0.drought && cells.some((c) => wAt(c, d) < 0.28)) b0.drought = st.year;
     if (!b0.louse && BEDS.some((b) => b._ap && b._ap[di] > 0.25)) b0.louse = st.year;
     if (!b0.slug && cells.some((c) => c.sd[di] > 0.1 && phaseOf(c, d))) b0.slug = st.year; }
+  { const e0 = st.erst && st.erst.y === st.year ? st.erst : (st.erst = { y: st.year }), di = dI(d);
+    if (!e0.bluete && cells.some((c) => blooms(c, d))) { e0.bluete = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erste Blüte des Jahres im Garten.' }); }
+    if (!e0.regen && WX.rain[di] >= 3) { e0.regen = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erster kräftiger Regen des Jahres.' }); }
+    if (!e0.frost && WX.tmin[di] < 0) { e0.frost = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erster Frosttag des Jahres.' }); }
+    if (!e0.beere && tot > 0.02) { e0.beere = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erste eigene Ernte des Jahres.' }); } }
   cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k]) st.seeds[p.k] = st.year; }));
   if (tot > 0.05) goal('ernte1'); if ((hk.T || 0) > 0.05) goal('tomate'); if (tot >= 10) goal('kg10'); if (tot >= 40) goal('kg40');
   const dd = dI(d); if (d > seas('tonneZielVon') && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd]) goal('tonne');
@@ -24842,6 +24853,11 @@ const czYearDlg = (y) => {
     : '<div class="note">Diesmal ist nichts im Korb gelandet. Der Garten hat ' + kg(r.kg) + ' kg getragen. Nächstes Jahr: reife Beete mit „Ernten“ einsammeln.</div>';
   if (r.nutz) h += '<div class="note">Von deinen Tieren: <b>' + nutzJahrText(r) + '</b>.</div>';
   h += effLine(r);
+  if (st.vorsatz) {
+    const vOk = st.vorsatz === 'wasser' ? (r.from || 0) > (r.tap || 0) : st.vorsatz === 'voegel' ? vbYear(y).length >= 10 : st.vorsatz === 'sorten' ? Object.keys(st.seeds).length >= 8 : false;
+    const vNm = { wasser: 'Wasserspar-Sommer', voegel: '10+ Vögel entdecken', sorten: 'Sortenretter' }[st.vorsatz] || '';
+    if (vNm) h += '<div class="vorsRibbon">' + (vOk ? '✓ Jahresvorsatz geschafft: ' : 'Jahresvorsatz fürs nächste Mal: ') + esc(vNm) + '</div>';
+  }
   if (gs.length) h += '<h3>Erreicht</h3><ul class="czQ done">' + gs.map(([id, t, ds]) => '<li><i></i><div><b>' + t + '</b><span>' + ds + (Object.values(HATGOAL).includes(id) ? ' · neuer Hut' : '') + '</span></div></li>').join('') + '</ul>';
   h += jahrPaar(y) + '<h3>Fürs neue Jahr</h3>';
   if (!conf.length) { h += '<div class="note">Alle Pflanzen stehen gut: Jede kommt auf einen Platz, an dem ihre Familie lange genug Pause hatte.</div>'; goal('folgefrei'); }
@@ -25194,7 +25210,12 @@ const rundeTick = (t) => {
 };
 [0, 1, 2, 3, 4].forEach((i) => OBJX.push({ k: 'gast' + i, mesh: () => { const p = ABRUNDE.an && ABRUNDE.L[i]; return p && p.da ? p.m : null; }, def: () => null, tipp: () => ruf(ABRUNDE.L[i].m, wahl(ABRUNDE.L[i].nb.say.gruss)) }));
 const sommerBild = (d) => { if (d !== jt(196, 'm') || st.gesch.j[st.year]) return; const y = st.year; try { const s = gartenBild(0, 0, Math.max(GARD.lawn.w, GARD.lawn.d) * 1.25); if (JPIC.test(s) && s.length < 40000) { st.gesch.j[y] = s; Object.keys(st.gesch.j).slice(0, -3).forEach((k) => { delete st.gesch.j[k]; }); } } catch (e) { /* ohne Bild geht es auch */ } };
-const jahrPaar = (y) => { const J = st.gesch.j, L = [y - 1, y].filter((q) => J[q]); return L.length ? '<h3>' + (L.length > 1 ? 'Dein Garten, damals und jetzt' : 'Dein Garten im Sommer') + '</h3><div class="bildP">' + L.map((q) => '<figure><img src="' + J[q] + '" alt="Der Garten im Sommer ' + jahrT(q) + '"><figcaption>' + jahrT(q) + '</figcaption></figure>').join('') + '</div>' : ''; };
+const jahrPaar = (y) => {
+  const J = st.gesch.j, L = [y - 1, y].filter((q) => J[q]);
+  if (!L.length) return '';
+  if (L.length === 1) return '<h3>Dein Garten im Sommer</h3><div class="bildP"><figure><img src="' + J[L[0]] + '" alt="Der Garten im Sommer ' + jahrT(L[0]) + '"><figcaption>' + jahrT(L[0]) + '</figcaption></figure></div>';
+  return '<h3>Dein Garten, damals und jetzt</h3><div class="bildSlider"><img src="' + J[L[0]] + '" alt="' + jahrT(L[0]) + '"><img class="top" src="' + J[L[1]] + '" alt="' + jahrT(L[1]) + '"><input type="range" min="0" max="100" value="50" aria-label="Vergleich damals und heute" oninput="this.previousElementSibling.style.clipPath=\'inset(0 0 0 \' + this.value + \'%)\'"></div><div class="bildCap"><span>' + jahrT(L[0]) + '</span><span>' + jahrT(L[1]) + '</span></div>';
+};
 const geschDialog = () => {
   if (!GESCH) return; const g = st.gesch, y = st.gesch.j[st.year] ? st.year : st.year - 1; let jetzt = ''; try { jetzt = gartenBild(0, 0, Math.max(GARD.lawn.w, GARD.lawn.d) * 1.25); } catch (e) { /* ohne Bild geht es auch */ }
   modal('<div class="kicker">' + esc(REG.n) + '</div><h2 id="dlgT">' + esc(GESCH.n) + '</h2>' + GESCH.kapitel.map((K, i) => (i > g.k ? '' : '<h3>' + (i + 1) + '. ' + esc(kapName(i)) + '</h3>' + (g.p[i + 1] ? '<img class="festP" src="' + g.p[i + 1] + '" alt="' + esc(K.t) + '">' : i === g.k && JPIC.test(jetzt) ? '<img class="festP" src="' + jetzt + '" alt="Der Garten heute">' : '') + '<p class="geschT">' + esc(i < g.k ? K.zu : K.auf) + '</p>')).join('')

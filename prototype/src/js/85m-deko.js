@@ -293,9 +293,9 @@ const dekoPlaceStart = (k, moveId) => {
         const alt = moveId && dekoMeshes.get(moveId); if (alt) alt.visible = false;
       },
       done: (p) => {
-        if (moveId) { pushUndo(); CMD.dekoMove(moveId, p.x, p.z, r); undoToast(v.n + ' verschoben'); }
+        if (moveId) { pushUndo(); CMD.dekoMove(moveId, p.x, p.z, r); if (typeof sndPlatz === 'function') sndPlatz(); undoToast(v.n + ' verschoben'); }
         else if (DEKO_KAT[k].schritte) { if (!CMD.dekoBau(k, p.x, p.z, r)) return; const eta = buildEta(GARD.build); toast('Der Platz ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); renderPanel(); }
-        else { CMD.dekoAdd(k, p.x, p.z, r); toast(v.n + ' steht im Garten.'); }
+        else { CMD.dekoAdd(k, p.x, p.z, r); if (typeof sndPlatz === 'function') sndPlatz(); toast(v.n + ' steht im Garten.'); }
         if (isCozy()) figDo({ x: p.x, z: p.z + dekoHalb({ k, r })[1] + 0.35 }, 'kneel', sayV('deko'), heart);
       }
     },

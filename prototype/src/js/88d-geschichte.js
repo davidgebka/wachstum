@@ -40,7 +40,12 @@ const rundeTick = (t) => {
 [0, 1, 2, 3, 4].forEach((i) => OBJX.push({ k: 'gast' + i, mesh: () => { const p = ABRUNDE.an && ABRUNDE.L[i]; return p && p.da ? p.m : null; }, def: () => null, tipp: () => ruf(ABRUNDE.L[i].m, wahl(ABRUNDE.L[i].nb.say.gruss)) }));
 // ---- Der Garten im Sommer, jedes Jahr ein Bild vom selben Tag: Rückblick „vor einem Jahr und heute“ ----
 const sommerBild = (d) => { if (d !== jt(196, 'm') || st.gesch.j[st.year]) return; const y = st.year; try { const s = gartenBild(0, 0, Math.max(GARD.lawn.w, GARD.lawn.d) * 1.25); if (JPIC.test(s) && s.length < 40000) { st.gesch.j[y] = s; Object.keys(st.gesch.j).slice(0, -3).forEach((k) => { delete st.gesch.j[k]; }); } } catch (e) { /* ohne Bild geht es auch */ } };
-const jahrPaar = (y) => { const J = st.gesch.j, L = [y - 1, y].filter((q) => J[q]); return L.length ? '<h3>' + (L.length > 1 ? 'Dein Garten, damals und jetzt' : 'Dein Garten im Sommer') + '</h3><div class="bildP">' + L.map((q) => '<figure><img src="' + J[q] + '" alt="Der Garten im Sommer ' + jahrT(q) + '"><figcaption>' + jahrT(q) + '</figcaption></figure>').join('') + '</div>' : ''; };
+const jahrPaar = (y) => {
+  const J = st.gesch.j, L = [y - 1, y].filter((q) => J[q]);
+  if (!L.length) return '';
+  if (L.length === 1) return '<h3>Dein Garten im Sommer</h3><div class="bildP"><figure><img src="' + J[L[0]] + '" alt="Der Garten im Sommer ' + jahrT(L[0]) + '"><figcaption>' + jahrT(L[0]) + '</figcaption></figure></div>';
+  return '<h3>Dein Garten, damals und jetzt</h3><div class="bildSlider"><img src="' + J[L[0]] + '" alt="' + jahrT(L[0]) + '"><img class="top" src="' + J[L[1]] + '" alt="' + jahrT(L[1]) + '"><input type="range" min="0" max="100" value="50" aria-label="Vergleich damals und heute" oninput="this.previousElementSibling.style.clipPath=\'inset(0 0 0 \' + this.value + \'%)\'"></div><div class="bildCap"><span>' + jahrT(L[0]) + '</span><span>' + jahrT(L[1]) + '</span></div>';
+};
 // ---- Fenster: was war, was ist, was kommt ----
 const geschDialog = () => {
   if (!GESCH) return; const g = st.gesch, y = st.gesch.j[st.year] ? st.year : st.year - 1; let jetzt = ''; try { jetzt = gartenBild(0, 0, Math.max(GARD.lawn.w, GARD.lawn.d) * 1.25); } catch (e) { /* ohne Bild geht es auch */ }
