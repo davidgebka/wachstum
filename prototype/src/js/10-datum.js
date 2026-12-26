@@ -25,8 +25,9 @@ const fmt = (doy) => { const [d, m] = dm(doy); return d + '. ' + MON[m]; };
 const monG = (a, i) => a[(i + MVOR) % 12]; // i-ter Monat des Gartenjahrs aus einer Liste Januar … Dezember
 const mFrac = (doy) => { const [d, m] = dm(doy); return (m - MVOR + 12) % 12 + (d - 1 + (doy % 1)) / MD[m]; };
 const fromM = (mf) => { mf = ((mf % 12) + 12) % 12; const m = Math.floor(mf); let d = 0; for (let i = 0; i < m; i++) d += monG(MD, i); return d + 1 + (mf - m) * monG(MD, m); };
-// Monatsnamen in Texten des Spiels meinen das Jahr der Nordhalbkugel; mj('im Juni') sagt auf der Südhalbkugel „im Dezember“
-const mj = (t) => (MVOR && t ? t.replace(/(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)(?![a-zäöü])/g, (w) => monG(MONL, MONL.indexOf(w))) : t);
+// Monatsnamen in Texten des Spiels meinen das Jahr der Nordhalbkugel; mj('im Juni') sagt auf der Südhalbkugel „im Dezember“ (nicht bei nordjahr: true)
+let NORDJAHR = false;
+const mj = (t) => (MVOR && !NORDJAHR && t ? t.replace(/(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)(?![a-zäöü])/g, (w) => monG(MONL, MONL.indexOf(w))) : t);
 const SS = (a, b, t) => { const u = Math.max(0, Math.min(1, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
 const cl01 = (v) => Math.max(0, Math.min(1, v));
 const kg = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toString()).replace('.', ',');

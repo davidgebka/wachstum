@@ -3,7 +3,7 @@
 Object.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });
 // Aus dem Profil; eine unbekannte Region (älterer oder fremder Stand) fällt auf Süddeutschland zurück.
 const REGK = REGIONS[PROFILE.reg] ? PROFILE.reg : 'sued', REG = REGIONS[REGK];
-ZVOR = (REG.jahr || 2026) - 2026; MVOR = (REG.jahrAb || 1) - 1; if (MVOR) REG.birds = REG.birds.map((b) => Object.assign({}, b, { p: dreh12(b.p) })); // Gartenjahr der Region (10-datum.js)
+ZVOR = (REG.jahr || 2026) - 2026; MVOR = (REG.jahrAb || 1) - 1; NORDJAHR = !!REG.nordjahr; if (MVOR) REG.birds = REG.birds.map((b) => Object.assign({}, b, { p: dreh12(b.p) })); // Gartenjahr der Region (10-datum.js)
 // R7: fehlt ein Feld im Paket, gilt das von Süddeutschland
 const regLocs = () => Object.keys(LOCS).filter((k) => LOCS[k].reg === REGK); // Standorte dieser Region
 // Verlängerungskabel aus einem Nachbarfenster (28t-nachbarn.js): Strom nur für Licht. Beim ersten Laden gibt es GARD noch nicht.

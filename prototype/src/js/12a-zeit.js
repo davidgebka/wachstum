@@ -5,7 +5,7 @@
 // Was es nicht gab, taucht in keiner Auswahl auf. Was schon im Garten steht (alter Spielstand), bleibt stehen.
 // Für Kleidung gilt dasselbe (David, 26.12.2026, „Brille zb“): Auch der Figureneditor zeigt nur, was es dort gab (zeitKleid, kleidZeit).
 // Quellen und was davon geschätzt ist: docs/modell.md, „Zeit“. Jahre heißen „spätestens“: Sie sperren nur das Unmögliche.
-const WELTGEGEND = ['mitteleuropa', 'nordeuropa', 'mittelmeer', 'levante', 'ostasien', 'nordamerika', 'mesoamerika', 'ostafrika', 'suedasien', 'ozeanien'];
+const WELTGEGEND = ['mitteleuropa', 'nordeuropa', 'mittelmeer', 'levante', 'ostasien', 'nordamerika', 'mesoamerika', 'ostafrika', 'westafrika', 'suedasien', 'ozeanien'];
 // Maßstab (E36): ob es damals technisch möglich war, nicht, ab wann es das Produkt im Handel gab. MODERN steht für Gartenideen, die nur Handarbeit brauchen,
 // aber Gedanken des 20. Jahrhunderts sind: In den alten Regionen fehlen sie, in allen neueren gibt es sie.
 const MODERN = 1950;
@@ -71,7 +71,7 @@ const ZEIT = Object.assign({
   'nutz:schaf': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:ziege': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:seide': { mitteleuropa: 1750, nordeuropa: HANDEL, mittelmeer: 1200, ostasien: 0 }, 'nutz:taube': { alle: 0 },
   // Leerlauf und Kleidung; was hier nicht steht (Hemd, Rock, Strohhut …), ist alt
   'pants:schlag': 1965, 'hat:stirnband': 0, 'hat:kopftuch': 0,
-  'geste:phone': 2005, 'geste:buch': { mesoamerika: 1525, alle: 0 }, 'geste:notiz': { mesoamerika: 1525, alle: 0 }, 'geste:werkzeug': { mesoamerika: 1525, alle: 0 },
+  'geste:phone': { westafrika: 2011, alle: 2005 }, 'geste:buch': { mesoamerika: 1525, alle: 0 }, 'geste:notiz': { mesoamerika: 1525, alle: 0 }, 'geste:werkzeug': { mesoamerika: 1525, alle: 0 },
   // Rauchen: Zigaretten seit etwa 1850, davor in Mesoamerika Rohre mit Tabak; Hanf: Jahre geschätzt
   'rauch:zigarette': { mesoamerika: 0, alle: 1850 }, 'rauch:joint': { nordamerika: 1920, mitteleuropa: 1965, mittelmeer: 1965, nordeuropa: 1970, alle: NIE },
   'gefaess:weidenkorb': 0, 'gefaess:sack': 0, 'gefaess:holzkiste': 0, 'gefaess:bambuskorb': { ostasien: 0, alle: NIE }, 'gefaess:obstkiste': 1965, 'gefaess:klappkiste': 1985, 'gefaess:papiertuete': 1880, 'gefaess:milchkiste': 1965, 'gefaess:palmkorb': { mesoamerika: 0, alle: NIE }, 'gefaess:tragnetz': { mesoamerika: 0, alle: NIE },
@@ -80,10 +80,19 @@ const ZEIT = Object.assign({
   'hat:kappe': 1850, 'hat:basecap': 1950, 'hat:basken': 1850, 'hat:fischer': 1900, 'hat:sugegasa': { ostasien: 0, alle: 1950 }, 'topArt:tee': 1920, 'topArt:pulli': 1890, 'topArt:badeanzug': 1900, 'pants:latz': 1890, 'pants:shorts': 1930,
   'bootArt:gummi': 1855, 'glasses:rund': 1300, 'glasses:eckig': 1900, 'glasses:sonnenbrille': 1930, 'over:huipil': { mesoamerika: 0, alle: 1950 }, 'over:tilma': { mesoamerika: 0, alle: 1950 }, 'over:hanten': { ostasien: 1700, alle: 1950 }, 'pattern:passe': { nordeuropa: 1950, alle: 1960 },
   // Roboter: 1995 kam der erste Mähroboter in den Handel; der Helfer auf Rollen ist nahe Zukunft
-  'robo:maeher': 1995, 'robo:helfer': 2028
+  'robo:maeher': 1995, 'robo:helfer': 2028,
+  'kult:ô': { westafrika: 1900, alle: HANDEL }, 'kult:ž': { westafrika: 1600, alle: HANDEL },
+  'obst:mango': { westafrika: 1880, alle: HANDEL }, 'obst:orange': { westafrika: 1900, alle: HANDEL }, 'obst:limette': { westafrika: 1900, alle: HANDEL }
 }, zeitSpalten('kult:', PFLZEIT), zeitSpalten('obst:', OBSTZEIT), zeitSpalten('wald:', WALDZEIT));
+// Westafrika meint den Sahel (Senegal, Ferlo). Vor 2011 kein Handyempfang (Alsobrook 2015).
+const WAZEIT = {
+  kult: { heimisch: 'àâêîûèW', alt: 'TZCBPSQlmeW', kolonial: 'bMKUDNJXAHVctshjqróáöofGRLFIYE', 'ô': 1900, 'ž': 1600, 'ì': 1600, 'é': 1600, 'ù': HANDEL, 'ñ': HANDEL, 'ź': HANDEL, 'ĉ': HANDEL, 'ü': HANDEL, 'õ': HANDEL, 'ã': HANDEL, 'ï': HANDEL, 'ç': HANDEL, 'ë': HANDEL, 'ŕ': HANDEL, 'đ': HANDEL, 'ć': HANDEL, d: HANDEL, y: HANDEL, i: HANDEL, n: HANDEL, g: HANDEL, 'ú': HANDEL, 'ò': HANDEL, u: HANDEL, a: HANDEL, p: HANDEL, r: HANDEL, o: HANDEL },
+  obst: { apfel: HANDEL, birne: HANDEL, kirsche: HANDEL, zwetschge: HANDEL, olive: HANDEL, feige: HANDEL, zitrone: 1900, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: 1850, pfirsich: HANDEL, maulbeere: HANDEL, avocado: 1900, capulin: HANDEL, mango: 1880, orange: 1900, jujube: 0, limette: 1900 },
+  wald: { linde: HANDEL, birke: HANDEL, eiche: HANDEL, walnuss: HANDEL, kiefer: HANDEL, ahorn: HANDEL, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: HANDEL, gleditschie: HANDEL, ahuejote: HANDEL, gummiakazie: 0, wuestendattel: 0, schirmakazie: 0 },
+  nutz: { huhn: 0, biene: 0, ente: 1950, truthahn: HANDEL, schaf: 0, ziege: 0, seide: HANDEL, taube: 0, kaninchen: 1950 }
+};
 // Spalte einer weiteren Weltgegend; Buchstabengruppen in kult: heimisch = seit alters, siedler/spanier = mit den ersten Europäern, handel = Versand
-[[NAZEIT, 'nordamerika', { heimisch: 0, siedler: 1625, handel: HANDEL }], [MAZEIT, 'mesoamerika', { heimisch: 0, spanier: 1525 }]].forEach(([Z, w, gr]) => {
+[[NAZEIT, 'nordamerika', { heimisch: 0, siedler: 1625, handel: HANDEL }], [MAZEIT, 'mesoamerika', { heimisch: 0, spanier: 1525 }], [WAZEIT, 'westafrika', { heimisch: 0, alt: 1650, kolonial: 1900 }]].forEach(([Z, w, gr]) => {
   const setz = (id, j) => { if (ZEIT[id] && typeof ZEIT[id] === 'object') ZEIT[id][w] = j; else if (ZEIT[id] === undefined && j === 0) ZEIT[id] = { [w]: 0, alle: HANDEL }; };
   Object.entries(Z.kult).forEach(([k, v]) => (k in gr ? v.split('').forEach((q) => setz('kult:' + q, gr[k])) : setz('kult:' + k, v)));
   ['obst', 'wald', 'nutz'].forEach((p) => Object.entries(Z[p]).forEach(([k, v]) => setz(p + ':' + k, v)));

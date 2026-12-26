@@ -41,6 +41,7 @@ wege: [
     ñ: { t: 'Auf Nahuatl chimalxochitl, Schildblume. Die Kerne isst man geröstet.' }
   },
   gaeste: {
+    'à': 'Kommt aus Afrika und erst viel später über das Meer', 'â': 'Kommt aus Afrika und erst viel später über das Meer', 'ê': 'Kommt aus Afrika und erst viel später über das Meer', 'î': 'Kommt aus Afrika und erst viel später über das Meer', 'ô': 'Kommt aus der Alten Welt und erst nach 1521 hierher', 'û': 'Kommt aus Afrika und erst viel später über das Meer', 'ž': 'Wächst im heißen Tiefland, im kühlen Hochtal nicht üblich', mango: 'Kommt aus Asien und erst viel später über das Meer', orange: 'Kommt aus Asien und erst viel später über das Meer', jujube: 'Kommt aus der Alten Welt und erst viel später über das Meer', limette: 'Kommt aus Asien und erst viel später über das Meer',
     ...xoAlle([...'bMKCZSLUWDNJXAHVcmtshjqaferoEFóáöò'], XOALT), ...xoAlle([...'dyingúü'], XOOST), ...xoAlle(['apfel', 'birne', 'kirsche', 'zwetschge', 'olive', 'feige', 'zitrone', 'banane', 'pfirsich', 'maulbeere'], XOALT), ...xoAlle(['kaki', 'yuzu', 'ume'], XOOST),
     I: 'Große süße Paprika gibt es noch nicht, hier wachsen scharfe Chilis', P: 'Wächst weit im Süden in den Anden und kam nie bis hierher', R: 'Gartenerdbeeren entstehen erst viel später aus zwei Wildarten', Y: 'Zucchini züchtet man erst viel später in Italien', u: 'Wächst weit im Norden und kam nie bis hierher', G: 'Wächst wild weit im Norden, hier sät sie niemand', è: 'Kommt aus Afrika und erst mit den Schiffen über das Meer', ù: [100, 190]
   },

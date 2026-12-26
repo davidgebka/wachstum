@@ -57,7 +57,10 @@ const LOCS = {
   jamaicabay: { n: 'Jamaica Bay', lat: 40.64, lon: -73.83, reg: 'nyc', tz: -5, clim: KLIMA.jfk, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] },
   xochimilco: { n: 'Xochimilco', lat: 19.26, lon: -99.1, reg: 'xoc', tz: -6, clim: KLIMA.xochimilco },
   tlacopan: { n: 'Tlacopan', lat: 19.46, lon: -99.19, reg: 'xoc', tz: -6, clim: KLIMA.tlacopan },
-  milpaalta: { n: 'Malacachtepec', lat: 19.19, lon: -99.02, reg: 'xoc', tz: -6, clim: KLIMA.milpaalta }
+  milpaalta: { n: 'Malacachtepec', lat: 19.19, lon: -99.02, reg: 'xoc', tz: -6, clim: KLIMA.milpaalta },
+  widou: { n: 'Widou Thiengoly', lat: 15.99, lon: -15.32, reg: 'wid', tz: 0, clim: KLIMA.widou, pvm: [5.3, 5.9, 6.7, 7.1, 7.0, 6.6, 6.3, 6.1, 5.9, 5.8, 5.3, 4.9] },
+  linguere: { n: 'Linguère', lat: 15.39, lon: -15.12, reg: 'wid', tz: 0, clim: KLIMA.linguere, pvm: [5.3, 5.9, 6.7, 7.1, 7.0, 6.6, 6.3, 6.1, 5.9, 5.8, 5.3, 4.9] },
+  matam: { n: 'Matam', lat: 15.66, lon: -13.26, reg: 'wid', tz: 0, clim: KLIMA.matam, pvm: [5.5, 6.1, 6.9, 7.3, 7.2, 6.8, 6.4, 6.2, 6.0, 5.9, 5.4, 5.1] }
 };
 // Jeder Standort gehört zu einer Region (R2). Hamburg, Berlin, Köln und Leipzig ziehen um, sobald es Norddeutschland gibt.
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
@@ -186,7 +189,7 @@ const autumnFrom = () => (climNow() ? frostSplit() + 30 : 245);
 // (Blattgemüse). Schwellen nach Anbauhinweisen der Landesanstalten und der FAO, gerundet. Gilt vorerst nur an Standorten
 // mit Monatswerten; Süddeutschland folgt, wenn es auf Monatswerte umzieht (sonst ändert sich der Vergleichsstand).
 const HEAT = kat('HEAT', { W: 38, T: 34, U: 35, Y: 35, Q: 35, B: 32, b: 38, S: 29, N: 27, D: 29, K: 30, E: 30, F: 25, C: 32, X: 30, l: 35 });
-const heatDmg = (k, p, d) => { const H = HEAT[k], tx = WX.tmax[d]; if (!H || tx <= H || !climNow() || d < p.a + 10 || d > (p.e || 366)) return 0; return 0.025 * Math.min(2, (tx - H) / 2); };
+const heatDmg = (k, p, d) => { const H0 = HEAT[k], H = H0 ? H0 + ((REG.hitzeplus || {})[k] || 0) : 0, tx = WX.tmax[d]; if (!H || tx <= H || !climNow() || d < p.a + 10 || d > (p.e || 366)) return 0; return 0.025 * Math.min(2, (tx - H) / 2); };
 const autumnFrost = () => { if (WX._af == null) { WX._af = 367; for (let d = autumnFrom(); d <= 366; d++) if (WX.tmin[d] <= -1) { WX._af = d; break; } } return WX._af; };
 // Zu kühl heißt: Es reift nicht (Y2). Verglichen wird die Wärme bis zum Ende der Pflanzung mit der, die dieselbe Kultur in Ulm braucht.
 // Wärmeliebende (Basis ab 7 °C: Tomate, Kürbis, Bohne, Mais, Reis …) brauchen sie bis zur Mitte ihrer Ernte: unter 60 % bleibt alles grün, bei 100 % ist

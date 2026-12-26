@@ -63,6 +63,16 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | `startTag` | freiwillig | Erster Tag der Rechnung im Jahr, Standard 75 (Mitte März). Er darf höchstens fünf Tage nach dem ersten Säfenster (`win`) liegen, sonst wächst die frühe Saat nicht |
 | `treibhaus` | freiwillig | Beheiztes Glashaus (`29t-treibhaus.js`, braucht `gelaende.innen`): `waerme` = Einheiten heißes Wasser am Tag und Anfangsverteilung auf Luft, Boden und heißen Topf, `lampen` = Lampenstunden am Tag für alle Beete und Stufe neuer Beete, `licht` = Licht unter Glas in mol je m² und Tag je Monat; `anbau` = Pflanztage je Kultur im Startgarten, auch vor Jahresbeginn; `ausfall`, `rinne`, `arm`, `topf` schalten Stromausfall, Hydroponik, Roboterarm und heißen Topf frei |
 | `jahrAb` | freiwillig | Monat, in dem das Gartenjahr beginnt: 1 (Standard) oder 7 auf der Südhalbkugel. Alle Tageszahlen im Paket sind Gartentage ab diesem Monat (mit 7 ist Tag 1 der 1. Juli, also Winter); Zwölferlisten (Klima, `pvm`, Vögel `p`) stehen immer von Januar bis Dezember |
+| `nordjahr` | freiwillig | `true`, wenn `jahrAb: 7` auf der Nordhalbkugel gilt (z. B. Sahel): `mj()` dreht dann Monatsnamen in Kerntexten **nicht** um sechs Monate |
+
+### Pflanzen
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `hitzeplus` | freiwillig | Hitzetoleranz-Zuschlag in °C je Kultur für angepasste Sorten heißer Gegenden (addiert auf `HEAT[k]` in `40-simulation.js`) |
+
+### Rahmen
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
 | `seas` | freiwillig | Eigene Termine im Kalender (Namen aus `SEASDEF`, `47-jahreszeiten.js`), vor allem Brauch und Regeln. `regenVon` und `regenBis` ersetzen die aus dem Klima gerechnete Regenzeit; `eisVon: 0, eisBis: 0` streicht die Eisheiligen |
 | `jahr` | ja, eigener Wert | Jahr, in dem der Garten beginnt (E10, E33): steht in der Datumszeile und entscheidet mit `welt`, was es hier gibt (`ZEIT` in `12a-zeit.js`) |
 | `welt` | ja, eigener Wert | Weltgegend für „gibt es ab“ (`WELTGEGEND` in `12a-zeit.js`). Eine neue Weltgegend braucht erst Einträge im Katalog; der Validator nennt die Lücken |

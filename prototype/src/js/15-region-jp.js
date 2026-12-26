@@ -61,6 +61,7 @@ REGDEF.jp = (S) => ({
   // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter
   // Gäste aus anderen Gärten (28g-gaeste.js): Saatfenster hier, 1 = Obstbaum passt, Text = warum nicht. Fenster geschätzt.
   gaeste: {
+    'à': 'Braucht heiße Trockenzeit, in Tōhoku zu feucht und zu kalt', 'â': 'Die Sommer in Tōhoku sind zu kurz und zu feucht', 'ê': 'Bittere Aubergine aus Westafrika, hier zu kalt im Winter', 'î': 'Braucht tropische Wärme ohne Frost', 'ô': 'Sahel-Sorte für die Trockenzeit, hier wachsen heimische Kohlsorten', 'û': 'Sahel-Getreide, verträgt die Schneewinter nicht', 'ž': 'Braucht lange heiße Sandböden', mango: 'Erträgt den Schnee in Tōhoku nicht', orange: 'Erträgt den Schneewinter nicht; hier wachsen Yuzu und Kaki', jujube: 'Hier zu feucht im Sommer', limette: 'Erträgt den Frost nicht',
     õ: [142, 168], ã: [130, 175], ï: 'Blüht erst im Herbst, dann kommt der Frost', ç: 'Trägt erst im Spätherbst, dann ist es zu kalt', ë: [130, 185], ŕ: [100, 190], đ: [125, 165], ć: [130, 180], avocado: 'Erfriert im Bergwinter', capulin: 'Erfriert im Bergwinter',
     E: [195, 225], F: [235, 275], G: [100, 250], L: [105, 170], V: [115, 190], X: [110, 200], t: [105, 250], s: [105, 250],
     e: [142, 170], f: [170, 210], o: [1, 1], a: 'Friert im Schneewinter ab', r: 'Friert im Schneewinter ab', p: 'Verträgt nassen Schnee und Frost nicht',

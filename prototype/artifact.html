@@ -1274,6 +1274,106 @@ NEU.samenkasten = { DEKO_KAT: { n: 'Samenkasten', desc: 'Ein Kasten mit Tütchen
     T.kasten(0.64, 0.025, 0.34, TOPF.lehm, 0, 1.3, 0.01, 0.16); [-0.26, 0, 0.26].forEach((x) => T.kasten(0.022, 0.46, 0.018, c, x, 1.04, 0.12)); [0.82, 1.26].forEach((y) => T.kasten(0.54, 0.024, 0.018, c, 0, y, 0.12)); T.rund(0.012, 0.012, 0.02, 8, TOPF.ocker, 0.035, 1.03, 0.135, Math.PI / 2);
     const F = [TOPF.zinnober, TOPF.ocker, TOPF.maigruen, TOPF.schnee, TOPF.kirschbluete]; [0.83, 1.05].forEach((y, j) => { for (let i = 0; i < 6; i++) { const x = -0.2 + i * 0.08; T.kasten(0.062, 0.1, 0.012, TOPF.creme, x, y + 0.055, 0.02 + (i % 2) * 0.03, -0.12); T.kasten(0.04, 0.035, 0.004, F[(i + j * 2) % 5], x, y + 0.06, 0.03 + (i % 2) * 0.03, -0.12); } });
   } };
+
+NEU.gummiakazie = { WALD: { n: 'Gummiakazie', rate: 0.2, max: 4.5, breit: 0.14, stamm: 0.22, dicht: 0.45, wurzel: 0.55, streu: 0.8, farbe: 'oliv', t: 'Senegalia senegal (pattuki). Wächst langsam im Sand, bindet Stickstoff und liefert das begehrte Harz.' } };
+NEU.wuestendattel = { WALD: { n: 'Wüstendattel', rate: 0.18, max: 4.8, breit: 0.12, stamm: 0.24, dicht: 0.55, wurzel: 0.6, streu: 0.9, farbe: 'waldgruen', t: 'Balanites aegyptiaca (murtooki). Immergrün, stachelig, übersteht auch lange Dürre und schenkt süß-bittere Früchte.' } };
+NEU.schirmakazie = { WALD: { n: 'Schirmakazie', rate: 0.22, max: 5.5, breit: 0.22, stamm: 0.28, dicht: 0.5, wurzel: 0.65, streu: 1.0, farbe: 'oliv', t: 'Vachellia tortilis. Ihre breite, flache Krone wirft den kühlsten Schatten im Ferlo, unter dem die Matte liegt.' } };
+
+NEU.mango = { OBST: { krone: 'glocke', n: 'Mango', baum: 'Mangobaum', pl: 'Mangos', k: 'Mg', bloom: 255, chill: 0, triebAb: 1, frostMin: 1, evergreen: true, leafCol: TOPF.waldgruen, fruitS: 0.048, fruitSy: 1.25, ykg: 3.2, sizeK: 0.16, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.9 },
+  OSORT: [{ id: 'boukodi', n: 'Sahel-Mango', bl: 0, pl: 4, sf: 0.7, sc: 0.1, alt: 1.0, m: 0.35, h: 105, hl: 40, lager: 'schattig lagern, rasch essen', note: 'Süß, faserig, blüht in der kühlen Zeit mit rötlichen Rispen' }],
+  OUL: [{ id: 'saemling', n: 'Sämling', w: 'stark', H: 4.8, R: 2.2, vig: 1, cap: 130, ff: 4, stem: 0.9, root: 0.9, form: 'Halbstamm', note: 'Braucht im Ferlo mehrere Jahre, bis er Schatten und Früchte gibt' }],
+  LAUSK: 0.3, farben: { obst: { col: '@Or', unripe: '@Laub', blos: '@R.l' } }, PFLBUCH: { l: 'Mangifera indica', h: 'Südasien, seit 1880 in Westafrika', t: 'Wichtigster Schatten- und Obstbaum in Widou. 2014 waren die Bäume von 2010 erst zwei bis vier Meter hoch.' } };
+NEU.orange = { OBST: { krone: 'glocke', n: 'Orange', baum: 'Orangenbaum', pl: 'Orangen', k: 'Or', bloom: 185, chill: 0, triebAb: 1, frostMin: -2, evergreen: true, leafCol: TOPF.waldgruen, fruitS: 0.042, fruitSy: 1, ykg: 2.4, sizeK: 0.14, scab: null, mon: null, wick: null, wf: 0, neigh: 0.85, cut: 'ernte', kc: 0.85 },
+  OSORT: [{ id: 'locale', n: 'Oranger local', bl: 0, pl: 3, sf: 0.65, sc: 0.1, alt: 0.8, m: 0.18, h: 200, hl: 55, lager: 'kühl und trocken aufbewahren', note: 'Saftig, oft mit noch grün-gelber Schale reif' }],
+  OUL: [{ id: 'veredelt', n: 'Veredelt', w: 'mittelstark', H: 3.4, R: 1.4, vig: 1, cap: 90, ff: 3, stem: 0.7, root: 0.7, form: 'Buschbaum', note: 'Trägt im dritten Jahr, mag Windschutz durch Akazien' }],
+  LAUSK: 0.4, farben: { obst: { col: '@Or', unripe: '@LaubJung', blos: '@Weiss' } }, PFLBUCH: { l: 'Citrus × sinensis', h: 'Südostasien, in Senegal seit 1900', t: 'Liefert Vitamin C in der kühlen und heißen Trockenzeit. Braucht regelmäßiges Gießen aus dem Becken.' } };
+NEU.jujube = { OBST: { krone: 'luftig', n: 'Jujube', baum: 'Jujubenbaum', pl: 'Jujuben', k: 'Jj', bloom: 90, chill: 0, triebAb: 1, frostMin: 0, leafCol: TOPF.maigruen, fruitS: 0.026, fruitSy: 1.05, ykg: 1.8, sizeK: 0.12, scab: null, mon: null, wick: null, wf: 0, neigh: 0.8, cut: 'ernte', kc: 0.65 },
+  OSORT: [{ id: 'jaabi', n: 'Jujube du Ferlo', bl: 0, pl: 2, sf: 0.85, sc: 0.05, alt: 0.5, m: 0.02, h: 80, hl: 45, lager: 'getrocknet haltbar', note: 'Kleine rotbraune Früchte, die nach Apfel schmecken' }],
+  OUL: [{ id: 'saemling', n: 'Sämling', w: 'mittelstark', H: 4.0, R: 1.8, vig: 1.1, cap: 100, ff: 2, stem: 0.8, root: 0.9, form: 'Buschbaum', note: 'Sehr genügsam und dornig, hält auch als lebender Windschutz' }],
+  LAUSK: 0.25, farben: { obst: { col: '@Or.d', unripe: '@LaubJung', blos: '@Y' } }, PFLBUCH: { l: 'Ziziphus mauritiana', h: 'Sahel & Südasien', t: 'Im Ferlo als „pomme du Sahel“ bekannt. Die süß-säuerlichen Früchte werden am Anfang der Trockenzeit gesammelt und getrocknet.' } };
+NEU.limette = { OBST: { krone: 'glocke', n: 'Limette', baum: 'Limettenbaum', pl: 'Limetten', k: 'Lm', bloom: 140, chill: 0, triebAb: 1, frostMin: 0, evergreen: true, leafCol: TOPF.waldgruen, fruitS: 0.032, fruitSy: 1.1, ykg: 2.1, sizeK: 0.12, scab: null, mon: null, wick: null, wf: 0, neigh: 0.85, cut: 'ernte', kc: 0.85 },
+  OSORT: [{ id: 'citronvert', n: 'Citron vert', bl: 0, pl: 3, sf: 0.75, sc: 0.1, alt: 0.7, m: 0.06, h: 120, hl: 60, lager: 'schattig einige Wochen haltbar', note: 'Unverzichtbar zu Fisch, Kuhbohnensalat und Bissap' }],
+  OUL: [{ id: 'saemling', n: 'Sämling', w: 'mittelstark', H: 3.1, R: 1.35, vig: 1.05, cap: 85, ff: 3, stem: 0.65, root: 0.65, form: 'Buschbaum', note: 'Trägt im dritten Jahr, mag geschützte Plätze am Rand' }],
+  LAUSK: 0.45, farben: { obst: { col: '@LaubJung', unripe: '@Laub', blos: '@Weiss' } }, PFLBUCH: { l: 'Citrus × aurantiifolia', h: 'Südostasien, in Senegal weit verbreitet', t: 'Die kleine grüne Limette duftet intensiv und trägt im Sahel oft mehrmals im Jahr.' } };
+
+NEU['à'] = { VBDAUER: [-18, -36, 40, 46], PLAN: [{ n: 'Kuhbohne', a: 10, m: 62, e: 120, hw: [52, 118], s0: 0.35, s1: 1.4, root: [12, 55], bio: 'dikot' }], NM2: 'Kuhbohnen', YLD: 0.38, LD: 0.7, FAM: 'Hülsenfrüchte', KC: 0.85, BT: 16, SLUG: 0.3, FROSTK: 1, APH: 0.6, ZEHR: 0, HEAT: 42, SOWN: 1, EMERGE: 6, BLOOMW: [38, 65], MOMBLOOM: 'Die Kuhbohnen blühen hell.', WISHK: true, ORDALL: true, HF0: 0.42,
+  REL: [['bindet Stickstoff im Sandboden (Hülsenfrucht)', 'belegt'], ['kommt im Ferlo fast allein mit dem Regen aus', 'belegt']], HARV: 'Schoten pflücken, wenn sie voll oder trocken sind',
+  farben: { 'pflanzen.kultur': '@Laub' }, PFLBUCH: { l: 'Vigna unguiculata', h: 'Westafrika', t: 'Auf Pulaar ñebbe. Die wichtigste Eiweißpflanze des Ferlo: Blätter, frische Schoten und getrocknete Bohnen werden gegessen.' },
+  SHAPES: (o) => { const m = mk(); [[-14, -24], [-4, -32], [6, -30], [14, -22]].forEach(([x, y], j) => { m.S('stem', 'M0 0Q' + P(x * 0.4, y * 0.5) + ' ' + P(x, y), 1.4); [-140, -90, -40].forEach((a, i) => m.L((i + j) % 2 ? 'leaf' : 'leaf2', x * 0.65, y * 0.65, a, 9, 4.8)); if (o.fl) m.F('flowerW', petals(x, y - 3, 2.8, 5)); if (o.fr) m.S('leaf3', 'M' + P(x, y) + 'Q' + P(x + (j % 2 ? 4 : -4), y + 8) + ' ' + P(x + (j % 2 ? 2 : -2), y + 16), 2.1); }); return m.s; },
+  TOPV: (o) => { const m = mk(); for (let q = 0; q < 9; q++) { const e = pol(q * 40, q % 2 ? 7 : 3); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 40, 8, 5); } if (o.fl) [[4, -4], [-5, 3]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.6, 5))); if (o.fr) [[5, 5], [-6, -2]].forEach(([x, y]) => m.S('leaf3', 'M' + P(x, y) + 'l5 6', 2)); return m.s; } };
+
+NEU['â'] = { VBDAUER: [-20, -48, 52, 60], PLAN: [{ n: 'Wassermelone', a: 12, m: 92, e: 150, hw: [80, 148], s0: 0.4, s1: 1.9, root: [15, 70], bio: 'dikot' }], NM2: 'Wassermelonen', YLD: 1.8, LD: 1.2, FAM: 'Kürbis', KC: 0.95, BT: 16, SLUG: 0.25, FROSTK: 1, APH: 0.5, ZEHR: 2, HEAT: 43, SOWN: 1, EMERGE: 7, BLOOMW: [46, 82], MOMBLOOM: 'Die Wassermelonen blühen gelb.', WISHK: true, ORDALL: true, HF0: 0.45,
+  REL: [['braucht Windschutz gegen fliegenden Sand', 'belegt'], ['liefert in der heißen Zeit viel Wasser', 'belegt']], HARV: 'Ernten, wenn die Ranke neben dem Stiel eintrocknet und es dumpf klingt',
+  farben: { 'pflanzen.kultur': '@LaubD' }, PFLBUCH: { l: 'Citrullus lanatus', h: 'Afrika', t: 'Wächst im Ferlo in der Regenzeit über den Sand und wird gern in der Hitze geteilt.' },
+  SHAPES: (o) => { const m = mk(); m.S('stem', 'M-18 -2Q-4 -10 10 -4Q18 0 22 -3', 1.7); [-12, -2, 8, 16].forEach((x, i) => m.L(i % 2 ? 'leaf' : 'leaf2', x, -5, -135 + i * 25, 10, 5.5)); if (o.fl) m.F('flower', petals(-6, -12, 3.2, 5)); if (o.fr) { m.F('leaf4', ell(6, -7, 9.5, 7.2)); m.S('leaf3', 'M0 -10Q6 -12 12 -10M-1 -6Q6 -7 13 -6M1 -2Q6 -1 11 -2', 1.3); } return m.s; },
+  TOPV: (o) => { const m = mk(); for (let q = 0; q < 8; q++) { const e = pol(q * 45, 7); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 45, 8.5, 5); } if (o.fr) { m.F('leaf4', circ(0, 0, 7.2)); m.S('leaf3', 'M-5 -4Q0 -6 5 -4M-6 0Q0 -1 6 0M-5 4Q0 5 5 4', 1.2); } return m.s; } };
+
+NEU['ê'] = { VBDAUER: [-26, -54, 58, 60], PLAN: [{ n: 'Jaxatu', a: 15, m: 95, e: 210, hw: [88, 205], s0: 0.4, s1: 1.5, root: [12, 60], bio: 'jungpflanze' }], NM2: 'Jaxatu', YLD: 0.75, LD: 0.85, FAM: 'Nachtschatten', KC: 1.0, BT: 15, SLUG: 0.25, FROSTK: 1, APH: 0.5, ZEHR: 2, HEAT: 42, PRE: 28, HARDEN: 1, HFRUCHT: 1, BLOOMW: [60, 145], MOMBLOOM: 'Die Jaxatu-Büsche blühen weiß.', WISHK: true, ORDALL: true, HF0: 0.45,
+  REL: [['hält Hitze im Sahel besser aus als europäische Auberginen', 'belegt'], ['gehört in fast jede Soße und in thiébou dieune', 'belegt']], HARV: 'Pflücken, solange die kleinen Früchte noch fest und orange-grün sind',
+  farben: { 'pflanzen.kultur': '@Or' }, PFLBUCH: { l: 'Solanum aethiopicum', h: 'Westafrika', t: 'Die bittere afrikanische Aubergine. Kleine gerippte Früchte, die Soßen ihre würzige Tiefe geben.' },
+  SHAPES: (o) => { const m = mk(); [[-11, -28], [0, -36], [11, -26]].forEach(([x, y], j) => { m.S('stem', 'M0 0Q' + P(x * 0.4, y * 0.5) + ' ' + P(x, y), 1.6); [-140, -40].forEach((a, i) => m.L((i + j) % 2 ? 'leaf' : 'leaf2', x * 0.65, y * 0.65, a, 10, 5.8)); if (o.fl) m.F('flowerW', petals(x, y, 2.8, 5)); if (o.fr) m.F(j === 1 ? 'flower2' : 'leaf3', ell(x, y + 6, 4.2, 3.6)); }); return m.s; },
+  TOPV: (o) => { const m = mk(); for (let q = 0; q < 8; q++) { const e = pol(q * 45, 5); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 45, 9, 5.5); } if (o.fr) [[-5, 3], [5, -3]].forEach(([x, y], j) => m.F(j ? 'flower2' : 'leaf3', circ(x, y, 3.2))); return m.s; } };
+
+NEU['î'] = { VBDAUER: [-26, -68, 72, 74], PLAN: [{ n: 'Bissap', a: 15, m: 148, e: 215, hw: [132, 210], s0: 0.4, s1: 1.8, root: [12, 65], bio: 'dikot' }], NM2: 'Bissap', YLD: 0.35, LD: 0.85, FAM: 'Malve', KC: 0.85, BT: 16, SLUG: 0.2, FROSTK: 1, APH: 0.4, ZEHR: 1, HEAT: 43, SOWN: 1, EMERGE: 6, BLOOMW: [110, 155], MOMBLOOM: 'Der Bissap trägt rote Kelche.', WISHK: true, ORDALL: true, HF0: 0.5,
+  REL: [['Kelche ergeben getrocknet den tiefroten Bissap-Trank', 'belegt'], ['auch die Blätter werden als Gemüse gekocht', 'belegt']], HARV: 'Rote Kelche pflücken und in der Sonne trocknen',
+  farben: { 'pflanzen.kultur': '@R.d' }, PFLBUCH: { l: 'Hibiscus sabdariffa', h: 'Westafrika', t: 'Aus den leuchtend roten Kelchen kocht man im Senegal das erfrischende Bissap-Getränk; grüne Blätter kommen in Soßen.' },
+  SHAPES: (o) => { const m = mk(); m.S('chard', 'M0 0Q-2 -22 0 -46', 2.0); [[-10, -145], [-18, -35], [-26, -150], [-34, -30], [-42, -135]].forEach(([y, a], i) => m.L(i % 2 ? 'leaf' : 'leaf2', 0, y, a, 11, 5)); if (o.fl || o.fr) [[-7, -24], [8, -30], [-6, -38], [6, -44], [0, -50]].forEach(([x, y]) => { m.F('berry', petals(x, y, 3.8, 5)); m.F('beet', circ(x, y, 2.0)); }); return m.s; },
+  TOPV: (o) => { const m = mk(); for (let q = 0; q < 8; q++) { const e = pol(q * 45, 5); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 45, 9, 4.5); } if (o.fl || o.fr) [[0, 0], [-5, 4], [5, -4]].forEach(([x, y]) => m.F('berry', petals(x, y, 3.5, 5))); return m.s; } };
+
+NEU['ô'] = { VBDAUER: [-26, -54, 48, 52], PLAN: [{ n: 'Kohlkopf', a: 130, m: 215, e: 295, hw: [200, 290], s0: 0.4, s1: 1.4, root: [10, 45], bio: 'jungpflanze' }], NM2: 'Kohlköpfe', YLD: 1.4, LD: 0.9, FAM: 'Kreuzblütler', KC: 1.0, BT: 10, SLUG: 0.5, FROSTK: 0.2, APH: 0.5, ZEHR: 3, HEAT: 30, PRE: 30, HARDEN: 1, WISHK: true, ORDALL: true, HF0: 0.35,
+  REL: [['braucht die kühle Zeit von November bis März', 'belegt'], ['kommt vorgezogen aus dem Saatbeet', 'belegt']], HARV: 'Kopf abschneiden, sobald er sich fest anfühlt',
+  farben: { 'pflanzen.kultur': '@LaubL' }, PFLBUCH: { l: 'Brassica oleracea var. capitata', h: 'Europa, im Senegal in der Trockenzeit angebaut', t: 'Wichtiger Bestandteil von thiébou dieune. Wird im Ferlo im Saatbeet vorgezogen und im November ausgepflanzt.' },
+  SHAPES: () => { const m = mk(); [[-14, -155], [14, -25], [-10, -135], [10, -45]].forEach(([x, a], i) => m.L(i % 2 ? 'leaf' : 'leaf2', x * 0.4, -4, a, 12, 7.5)); m.F('leaf3', circ(0, -13, 10.5)); m.S('leaf2', 'M-7 -15Q0 -20 7 -15M-6 -10Q0 -5 6 -10', 1.1); return m.s; },
+  TOPV: () => { const m = mk(); for (let q = 0; q < 7; q++) { const e = pol(q * 51, 6); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 51, 9, 6.2); } m.F('leaf3', circ(0, 0, 7.8)); m.S('leaf2', 'M-5 -2Q0 -5 5 -2', 1.0); return m.s; } };
+
+NEU['û'] = { VBDAUER: [-20, -64, 55, 62], PLAN: [{ n: 'Perlhirse', a: 335, m: 95, e: 130, hw: [85, 128], s0: 0.35, s1: 2.0, root: [15, 75], bio: 'monokot' }], NM2: 'Perlhirse', YLD: 0.25, LD: 0.9, FAM: 'Süßgras', KC: 0.7, BT: 16, SLUG: 0.1, FROSTK: 1, APH: 0.2, ZEHR: 1, HEAT: 44, SOWN: 1, EMERGE: 5, WISHK: true, ORDALL: true, HF0: 0.55,
+  REL: [['hält extrem trockene Wochen auf reinem Sand aus', 'belegt'], ['Traditionsgetreide der Großeltern vor 1972/73', 'belegt']], HARV: 'Ährenkolben schneiden, wenn die Körner hart sind',
+  farben: { 'pflanzen.kultur': '@Y.d' }, PFLBUCH: { l: 'Cenchrus americanus', h: 'Westafrika (Sahel)', t: 'Auf Pulaar gawri. Die Älteren erinnern sich, wie das ganze Dorf Hirse für couscous und ñiiri anbaute.' },
+  SHAPES: (o) => { const m = mk(); [[-8, -50], [0, -56], [8, -48]].forEach(([x, y], j) => { m.S('stem', 'M0 0Q' + P(x * 0.4, y * 0.5) + ' ' + P(x, y), 1.8); [-155, -25].forEach((a, i) => m.L(i % 2 ? 'leaf' : 'leaf2', x * 0.5, y * 0.5, a, 12, 3)); if (o.fl || o.fr) m.F('twig', ell(x, y - 4, 2.6, 8.5)); }); return m.s; },
+  TOPV: (o) => { const m = mk(); for (let q = 0; q < 8; q++) { const e = pol(q * 45, 4); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 45, 11, 2.8); } if (o.fr) [[0, 0], [-5, 4], [5, -3]].forEach(([x, y]) => m.F('twig', circ(x, y, 2.6))); return m.s; } };
+
+NEU['ž'] = { VBDAUER: [-20, -68, 52, 60], PLAN: [{ n: 'Erdnuss', a: 12, m: 105, e: 148, hw: [95, 145], s0: 0.35, s1: 1.0, root: [10, 45], bio: 'dikot' }], NM2: 'Erdnüsse', YLD: 0.32, LD: 0.65, FAM: 'Hülsenfrüchte', KC: 0.85, BT: 16, SLUG: 0.2, FROSTK: 1, APH: 0.3, ZEHR: 0, HEAT: 42, SOWN: 1, EMERGE: 7, BLOOMW: [40, 72], MOMBLOOM: 'Die Erdnüsse blühen gelb.', WISHK: true, ORDALL: true, HF0: 0.38,
+  REL: [['Hülsenfrucht: versorgt den Sandboden mit Stickstoff', 'belegt'], ['die Hülsen reifen unter der Erde heran', 'belegt']], HARV: 'Ganze Pflanze aus dem Sand ziehen und Hülsen trocknen',
+  farben: { 'pflanzen.kultur': '@LaubJung' }, PFLBUCH: { l: 'Arachis hypogaea', h: 'Südamerika, seit 1600 in Senegal', t: 'Nach der Blüte biegen sich die Stiele in den lockeren Sandboden. Unverzichtbar für domoda, mbahaal und ngalakh.' },
+  SHAPES: (o) => { const m = mk(); [[-14, -18], [-5, -24], [5, -24], [14, -18]].forEach(([x, y], j) => { m.S('stem', 'M0 0Q' + P(x * 0.5, y * 0.5) + ' ' + P(x, y), 1.3); [-140, -40].forEach((a, i) => m.L((i + j) % 2 ? 'leaf' : 'leaf2', x * 0.65, y * 0.65, a, 7.5, 4.2)); if (o.fl) m.F('flower', circ(x, y + 3, 2.2)); }); if (o.fr) [[-7, 3], [2, 4], [8, 2]].forEach(([x, y]) => m.F('twig', ell(x, y, 4.2, 2.1))); return m.s; },
+  TOPV: (o) => { const m = mk(); for (let q = 0; q < 10; q++) { const e = pol(q * 36, 4); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 36, 7.5, 4); } if (o.fl) [[4, -4], [-5, 3]].forEach(([x, y]) => m.F('flower', circ(x, y, 2.2))); return m.s; } };
+
+const wiVogel = (x, f, ruf) => Object.assign({ BIRDX: x, farben: { 'getier.voegel': f } }, ruf ? { CALLK: ruf } : {});
+NEU.senegalracke = wiVogel({ n: 'Senegalracke', bk: 'lang', w: 0.32, tl: 1.5, slim: 1 }, { body: '@Bu.l', back: '@B', belly: '@Bu.l', head: '@Bu.l', beak: '@K', wing: '@Bu.d', tail: '@Bu.l' }, (t) => { [0, 0.14, 0.28].forEach((o) => noise(t + o, 0.09, 'bandpass', 1400, 3, 0.02, 0.008)); });
+NEU.weisskehlspint = wiVogel({ n: 'Weißkehlspint', bk: 'lang', w: 0.2, tl: 1.4, slim: 1 }, { body: '@LaubL', back: '@LaubL', belly: '@LaubJung', head: '@Weiss', cap: '@K', mask: '@K', beak: '@K', wing: '@Or.l', tail: '@LaubL' }, (t) => { [0, 0.12].forEach((o) => tone(t + o, 2400, 2900, 0.09, 0.015)); });
+NEU.toko = wiVogel({ n: 'Rotschnabeltoko', bk: 'lang', w: 0.42, tl: 1.4, slim: 1 }, { body: '@Weiss', back: '@B.d', belly: '@Weiss', head: '@Weiss', beak: '@R', wing: '@K', bar: '@Weiss', tail: '@K' }, (t) => { [0, 0.16, 0.32, 0.46, 0.58].forEach((o, i) => tone(t + o, 920 + i * 35, 760, 0.1, 0.02, 'triangle', 0.01)); });
+NEU.dotterweber = wiVogel({ n: 'Dotterweber', bk: 'dick', w: 0.15 }, { body: '@Y', back: '@LaubL', belly: '@Y', head: '@Y', mask: '@K', eye: '@R', beak: '@K', tail: '@LaubL' }, (t) => { noise(t, 0.24, 'bandpass', 2800, 4, 0.014, 0.02); tone(t + 0.12, 3200, 2100, 0.18, 0.012, 'sawtooth', 0.01); });
+NEU.alektoweber = wiVogel({ n: 'Alektoweber', bk: 'dick', w: 0.24 }, { body: '@K', back: '@K', belly: '@K', head: '@K', beak: '@Weiss', wing: '@K', bar: '@Weiss', tail: '@K' });
+NEU.glanzstar = wiVogel({ n: 'Rotbauchglanzstar', bk: 'lang', w: 0.24, slim: 1 }, { body: '@Teal.d', back: '@Teal.d', belly: '@Or.d', head: '@Teal.d', beak: '@K', wing: '@Bu.d', tail: '@Teal.d' }, (t) => { [0, 0.1, 0.24].forEach((o, i) => tone(t + o, [1800, 2400, 2100][i], [2600, 2900, 1700][i], 0.12, 0.016)); });
+NEU.palmtaube = wiVogel({ n: 'Palmtaube', w: 0.25, round: 1, tl: 1.0 }, { body: '@Wein.l', back: '@B', belly: '@C', head: '@Wein.l', beak: '@K', wing: '@Bu.l', tail: '@B.d' }, (t) => { [0, 0.18, 0.34, 0.56].forEach((o) => tone(t + o, 540, 460, 0.14, 0.018, 'sine', 0.02)); });
+NEU.kaptaeub = wiVogel({ n: 'Kaptäubchen', w: 0.16, tl: 1.8, slim: 1 }, { body: '@C', back: '@B', belly: '@Weiss', head: '@B', mask: '@K', beak: '@Or', tail: '@K' });
+NEU.silberschn = wiVogel({ n: 'Afrikasilberschnabel', bk: 'dick', w: 0.11 }, { body: '@HolzL', back: '@B', belly: '@C', head: '@HolzL', beak: '@Metall.l', tail: '@K' });
+NEU.goldsperling = wiVogel({ n: 'Braunrücken-Goldsperling', bk: 'dick', w: 0.13 }, { body: '@Y', back: '@B.d', belly: '@Y', head: '@Y', beak: '@K', wing: '@B.d', tail: '@B.d' });
+NEU.rotkopfwuerg = wiVogel({ n: 'Rotkopfwürger', bk: 'dick', w: 0.18 }, { body: '@Weiss', back: '@K', belly: '@Weiss', head: '@Or.d', mask: '@K', beak: '@K', bar: '@Weiss', tail: '@K' });
+NEU.russheck = wiVogel({ n: 'Rußheckensänger', bk: 'lang', w: 0.18, tl: 1.2 }, { body: '@K.l', back: '@B.d', belly: '@C', head: '@K.l', beak: '@K', tail: '@K' });
+NEU.rohrweihe = wiVogel({ n: 'Rohrweihe', bk: 'dick', w: 0.52, tl: 1.2 }, { body: '@B', back: '@B.d', belly: '@Or.d', head: '@C', beak: '@K', wing: '@B.d', tail: '@Metall' });
+NEU.kuhreiher = wiVogel({ n: 'Kuhreiher', bk: 'lang', w: 0.48, reiher: 1, slim: 1, tl: 0.6 }, { body: '@Weiss', back: '@Weiss', belly: '@Weiss', head: '@Weiss', cap: '@Or.l', beak: '@Y', leg: '@K', tail: '@Weiss' });
+
+NEU.pumpe = { AMBK: () => { const t = AC.currentTime + 0.05; for (let q = 0; q < 6; q++) tone(t + q * 0.45, 78, 72, 0.25, 0.008, 'triangle', 0.06); } };
+NEU.rinder = { AMBK: () => { const t = AC.currentTime + 0.1; tone(t, 128, 96, 1.1, 0.012, 'sawtooth', 0.2); noise(t, 1.0, 'lowpass', 380, 1.2, 0.008, 0.18); } };
+NEU.esel = { AMBK: () => { const t = AC.currentTime + 0.08; [0, 0.42, 0.84].forEach((o) => { tone(t + o, 420, 620, 0.16, 0.008, 'sawtooth', 0.03); tone(t + o + 0.18, 560, 290, 0.18, 0.007, 'sawtooth', 0.03); }); } };
+NEU.moerser = { AMBK: () => { const t = AC.currentTime + 0.05; for (let q = 0; q < 6; q++) { noise(t + q * 0.52, 0.08, 'bandpass', 340, 2.2, 0.014, 0.004); tone(t + q * 0.52, 160, 95, 0.09, 0.01, 'sine', 0.004); } } };
+NEU.trockenwind = { AMBK: () => { const t = AC.currentTime + 0.05; noise(t, 2.8, 'bandpass', 620, 1.2, 0.009, 0.5); } };
+
+const wiHoddu = (m, t, v, dec) => { const f = mtof(m); nyTon(f, t, 'triangle', 0.006, v * 0.7, dec || 0.42, 1800); nyTon(f * 2, t, 'sine', 0.004, v * 0.22, (dec || 0.42) * 0.55, 2800); };
+const wiFloete = (m, t, v, dur) => { const f = mtof(m); nyTon(f, t, 'sine', 0.06, v * 0.55, dur, 3200); noise(t, Math.min(0.35, dur), 'bandpass', f * 2, 3, v * 0.09, 0.03, MUSIN); };
+NEU.hoddu = { MUSV: { chord: 'quartal', laut: 1.5,
+  pad: (m, t, dur, v) => nyTon(mtof(m), t, 'triangle', 0.6, v * 0.28, dur * 0.9, 650),
+  begl: (i, t, acht, h) => { const b = i % 8, v = h.v; if (b === 0 || b === 3 || b === 6) wiHoddu(h.ton(b === 3 ? 4 : 0) - 12, t, 0.045 * v, 0.28); if (b === 2 || b === 5) noise(t, 0.05, 'bandpass', 1800, 2.0, 0.009 * v, 0.005, MUSIN); },
+  lied: (m, t, dauer, v) => wiFloete(m, t, v * 0.8, Math.min(2.0, 0.25 + dauer)),
+  pluck: (m, t, v, dec) => wiHoddu(m, t, v * 0.85, dec || 0.35),
+  bell: (m, t, v) => wiHoddu(m + 12, t, v * 0.45, 0.55) } };
+
+NEU.ataaye = { RASTDRAW: (g, x, y) => { fP(g, TOPF.papier, [[x - 3.6, y - 6], [x + 3.6, y - 6], [x + 2.8, y + 2.4], [x - 2.8, y + 2.4]]); fP(g, TOPF.ocker, [[x - 2.9, y - 2.5], [x + 2.9, y - 2.5], [x + 2.4, y + 2.0], [x - 2.4, y + 2.0]]); fE(g, x, y - 5.2, 3.2, 1.3, TOPF.papier); } };
+NEU.niebe = { RASTDRAW: (g, x, y) => { fP(g, TOPF.terrakotta, [[x - 7, y - 3], [x + 7, y - 3], [x + 4.5, y + 2.6], [x - 4.5, y + 2.6]]); [[-3, -2], [0, -3], [3, -2], [-1.5, -1], [2, -1]].forEach(([a, b]) => fE(g, x + a, y + b, 1.5, 1.0, TOPF.papier)); } };
+NEU.tufam = { RASTDRAW: (g, x, y) => { fP(g, TOPF.indigo, [[x - 6.2, y - 4], [x + 6.2, y - 4], [x + 3.6, y + 2.8], [x - 3.6, y + 2.8]]); fE(g, x, y - 4, 6.2, 1.6, TOPF.papier); } };
+NEU.wassermelone = { RASTDRAW: (g, x, y) => { fP(g, TOPF.waldgruen, [[x - 7.5, y + 2], [x, y - 5.5], [x + 7.5, y + 2]]); fP(g, TOPF.zinnober, [[x - 5.8, y + 1], [x, y - 4.5], [x + 5.8, y + 1]]); [[-2, -0.5], [1.5, -1], [0, -2.5]].forEach(([a, b]) => fE(g, x + a, y + b, 0.7, 0.7, TOPF.tinte)); } };
+NEU.beignet = { RASTDRAW: (g, x, y) => { [[-3.5, 0], [2.8, -1.2], [0.2, 1.2]].forEach(([a, b]) => { fE(g, x + a, y + b, 4.0, 2.8, TOPF.ocker); fE(g, x + a, y + b - 0.8, 3.2, 1.6, TOPF.papier); }); } };
 NEU.ahuejote = { WALD: { n: 'Ahuejote (Weide)', rate: 0.35, max: 5.2, breit: 0.062, stamm: 0.16, dicht: 0.6, wurzel: 0.35, streu: 1, farbe: 'waldgruen', t: 'Die schlanke Weide der Chinampas. Ihre Wurzeln halten das Ufer fest, ihr Schatten ist schmal.' } };
 NEU.temazcal = { DEKO_KAT: { n: 'Dampfbad', desc: 'Temazcalli, das Haus der Wärme. Heiße Steine, Wasser und Kräuter: An kalten Tagen kommt man wie neu wieder heraus.', unlock: 'deko:temazcal', r: 1, m: [0.92, 0.85], hoch: 1, s: 1, bau: 'temazcal', einmal: true,
   schritte: [['any', 2, 'Steine setzen'], ['any', 2, 'Kuppel aus Lehm bauen'], ['dry', 2, 'Trocknen lassen']], std: { n: 'Dampfbad', c: TOPF.altrosa, c2: TOPF.zinnober } },
@@ -4728,7 +4828,8 @@ const fmt = (doy) => { const [d, m] = dm(doy); return d + '. ' + MON[m]; };
 const monG = (a, i) => a[(i + MVOR) % 12]; // i-ter Monat des Gartenjahrs aus einer Liste Januar … Dezember
 const mFrac = (doy) => { const [d, m] = dm(doy); return (m - MVOR + 12) % 12 + (d - 1 + (doy % 1)) / MD[m]; };
 const fromM = (mf) => { mf = ((mf % 12) + 12) % 12; const m = Math.floor(mf); let d = 0; for (let i = 0; i < m; i++) d += monG(MD, i); return d + 1 + (mf - m) * monG(MD, m); };
-const mj = (t) => (MVOR && t ? t.replace(/(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)(?![a-zäöü])/g, (w) => monG(MONL, MONL.indexOf(w))) : t);
+let NORDJAHR = false;
+const mj = (t) => (MVOR && !NORDJAHR && t ? t.replace(/(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)(?![a-zäöü])/g, (w) => monG(MONL, MONL.indexOf(w))) : t);
 const SS = (a, b, t) => { const u = Math.max(0, Math.min(1, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
 const cl01 = (v) => Math.max(0, Math.min(1, v));
 const kg = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toString()).replace('.', ',');
@@ -4746,7 +4847,7 @@ const PROFILE = (() => {
     erf: p && p.erf && typeof p.erf === 'object' && !Array.isArray(p.erf) ? Object.fromEntries(Object.entries(p.erf).filter(([, L]) => Array.isArray(L)).map(([k, L]) => [k, L.filter((x) => typeof x === 'string').slice(0, 200)])) : {} };
 })();
 const gardKey = (r) => (r === 'sued' ? 'wachstum-prototyp-v1' : 'wachstum-garten-' + r);
-const WELTGEGEND = ['mitteleuropa', 'nordeuropa', 'mittelmeer', 'levante', 'ostasien', 'nordamerika', 'mesoamerika', 'ostafrika', 'suedasien', 'ozeanien'];
+const WELTGEGEND = ['mitteleuropa', 'nordeuropa', 'mittelmeer', 'levante', 'ostasien', 'nordamerika', 'mesoamerika', 'ostafrika', 'westafrika', 'suedasien', 'ozeanien'];
 const MODERN = 1950;
 const NIE = 9999; // gehört nicht hierher
 const HANDEL = 1970; // ab hier gab es fremdes Saatgut im Versand, auch ohne eigene Anbautradition (Annahme)
@@ -4798,15 +4899,23 @@ const ZEIT = Object.assign({
   'nutz:kaninchen': { mitteleuropa: 1150, nordeuropa: 1900, mittelmeer: 0, ostasien: 1550, alle: NIE },
   'nutz:schaf': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:ziege': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:seide': { mitteleuropa: 1750, nordeuropa: HANDEL, mittelmeer: 1200, ostasien: 0 }, 'nutz:taube': { alle: 0 },
   'pants:schlag': 1965, 'hat:stirnband': 0, 'hat:kopftuch': 0,
-  'geste:phone': 2005, 'geste:buch': { mesoamerika: 1525, alle: 0 }, 'geste:notiz': { mesoamerika: 1525, alle: 0 }, 'geste:werkzeug': { mesoamerika: 1525, alle: 0 },
+  'geste:phone': { westafrika: 2011, alle: 2005 }, 'geste:buch': { mesoamerika: 1525, alle: 0 }, 'geste:notiz': { mesoamerika: 1525, alle: 0 }, 'geste:werkzeug': { mesoamerika: 1525, alle: 0 },
   'rauch:zigarette': { mesoamerika: 0, alle: 1850 }, 'rauch:joint': { nordamerika: 1920, mitteleuropa: 1965, mittelmeer: 1965, nordeuropa: 1970, alle: NIE },
   'gefaess:weidenkorb': 0, 'gefaess:sack': 0, 'gefaess:holzkiste': 0, 'gefaess:bambuskorb': { ostasien: 0, alle: NIE }, 'gefaess:obstkiste': 1965, 'gefaess:klappkiste': 1985, 'gefaess:papiertuete': 1880, 'gefaess:milchkiste': 1965, 'gefaess:palmkorb': { mesoamerika: 0, alle: NIE }, 'gefaess:tragnetz': { mesoamerika: 0, alle: NIE },
   'garten:nest': { mesoamerika: 1900, alle: 0 }, 'garten:futterhaus': { mesoamerika: 1950, alle: 1850 }, 'garten:teich': { mesoamerika: 1525, alle: 0 }, 'garten:zonen': MODERN, 'garten:wurm': MODERN, 'garten:jauche': { mesoamerika: 1525, alle: 0 }, 'garten:vlies': MODERN, 'garten:leim': 1850,
   'hat:kappe': 1850, 'hat:basecap': 1950, 'hat:basken': 1850, 'hat:fischer': 1900, 'hat:sugegasa': { ostasien: 0, alle: 1950 }, 'topArt:tee': 1920, 'topArt:pulli': 1890, 'topArt:badeanzug': 1900, 'pants:latz': 1890, 'pants:shorts': 1930,
   'bootArt:gummi': 1855, 'glasses:rund': 1300, 'glasses:eckig': 1900, 'glasses:sonnenbrille': 1930, 'over:huipil': { mesoamerika: 0, alle: 1950 }, 'over:tilma': { mesoamerika: 0, alle: 1950 }, 'over:hanten': { ostasien: 1700, alle: 1950 }, 'pattern:passe': { nordeuropa: 1950, alle: 1960 },
-  'robo:maeher': 1995, 'robo:helfer': 2028
+  'robo:maeher': 1995, 'robo:helfer': 2028,
+  'kult:ô': { westafrika: 1900, alle: HANDEL }, 'kult:ž': { westafrika: 1600, alle: HANDEL },
+  'obst:mango': { westafrika: 1880, alle: HANDEL }, 'obst:orange': { westafrika: 1900, alle: HANDEL }, 'obst:limette': { westafrika: 1900, alle: HANDEL }
 }, zeitSpalten('kult:', PFLZEIT), zeitSpalten('obst:', OBSTZEIT), zeitSpalten('wald:', WALDZEIT));
-[[NAZEIT, 'nordamerika', { heimisch: 0, siedler: 1625, handel: HANDEL }], [MAZEIT, 'mesoamerika', { heimisch: 0, spanier: 1525 }]].forEach(([Z, w, gr]) => {
+const WAZEIT = {
+  kult: { heimisch: 'àâêîûèW', alt: 'TZCBPSQlmeW', kolonial: 'bMKUDNJXAHVctshjqróáöofGRLFIYE', 'ô': 1900, 'ž': 1600, 'ì': 1600, 'é': 1600, 'ù': HANDEL, 'ñ': HANDEL, 'ź': HANDEL, 'ĉ': HANDEL, 'ü': HANDEL, 'õ': HANDEL, 'ã': HANDEL, 'ï': HANDEL, 'ç': HANDEL, 'ë': HANDEL, 'ŕ': HANDEL, 'đ': HANDEL, 'ć': HANDEL, d: HANDEL, y: HANDEL, i: HANDEL, n: HANDEL, g: HANDEL, 'ú': HANDEL, 'ò': HANDEL, u: HANDEL, a: HANDEL, p: HANDEL, r: HANDEL, o: HANDEL },
+  obst: { apfel: HANDEL, birne: HANDEL, kirsche: HANDEL, zwetschge: HANDEL, olive: HANDEL, feige: HANDEL, zitrone: 1900, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: 1850, pfirsich: HANDEL, maulbeere: HANDEL, avocado: 1900, capulin: HANDEL, mango: 1880, orange: 1900, jujube: 0, limette: 1900 },
+  wald: { linde: HANDEL, birke: HANDEL, eiche: HANDEL, walnuss: HANDEL, kiefer: HANDEL, ahorn: HANDEL, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: HANDEL, gleditschie: HANDEL, ahuejote: HANDEL, gummiakazie: 0, wuestendattel: 0, schirmakazie: 0 },
+  nutz: { huhn: 0, biene: 0, ente: 1950, truthahn: HANDEL, schaf: 0, ziege: 0, seide: HANDEL, taube: 0, kaninchen: 1950 }
+};
+[[NAZEIT, 'nordamerika', { heimisch: 0, siedler: 1625, handel: HANDEL }], [MAZEIT, 'mesoamerika', { heimisch: 0, spanier: 1525 }], [WAZEIT, 'westafrika', { heimisch: 0, alt: 1650, kolonial: 1900 }]].forEach(([Z, w, gr]) => {
   const setz = (id, j) => { if (ZEIT[id] && typeof ZEIT[id] === 'object') ZEIT[id][w] = j; else if (ZEIT[id] === undefined && j === 0) ZEIT[id] = { [w]: 0, alle: HANDEL }; };
   Object.entries(Z.kult).forEach(([k, v]) => (k in gr ? v.split('').forEach((q) => setz('kult:' + q, gr[k])) : setz('kult:' + k, v)));
   ['obst', 'wald', 'nutz'].forEach((p) => Object.entries(Z[p]).forEach(([k, v]) => setz(p + ':' + k, v)));
@@ -5056,6 +5165,7 @@ REGDEF.is = (S) => ({
   }),
   win: { ...Object.fromEntries('T U I é S b ó á P C D N F K E A V Z L B Y W e X J M'.split(' ').map((k) => [k, [1, 330]])), ...Object.fromEntries('R ú ö c t m h j q'.split(' ').map((k) => [k, [1, 330]])) },
   gaeste: {
+    'à': 'Braucht viel mehr Sonne und Wärme als im Norden Islands', 'â': 'Reift draußen nicht; zu kurz und zu kühl', 'ê': 'Braucht langes Sahel-Sommerlicht', 'î': 'Braucht tropische Wärme', 'ô': 'Angepasste Sahel-Sorte, hier wachsen andere Kohlarten', 'û': 'Braucht heiße Trockenzeit des Sahel', 'ž': 'Reift im kühlen Norden nicht aus', mango: 'Braucht frostfreies Tropenklima', orange: 'Braucht mehr Winterwärme', jujube: 'Wächst im trockenen Sahel, nicht im Nordatlantik', limette: 'Hier zu kühl und zu dunkel',
     õ: [1, 300], ã: 'Wird höher als das Glashaus', ï: 'Blüht nur bei kurzen Tagen und wird zu hoch', ç: 'Wird für das Glashaus zu groß', ë: [1, 300], ŕ: [1, 300], đ: 'Wird für das Glashaus zu groß', ć: [1, 300], avocado: 1, capulin: 'Wird für das Glashaus zu groß',
     f: [1, 300], H: [1, 300], Q: [1, 200], G: [1, 300], d: [1, 300], y: [1, 200], i: [1, 300], n: [1, 300], g: [1, 320], r: [1, 300], s: [1, 300], o: [1, 300], a: 'Wird für das Glashaus zu groß', p: 'Wird für das Glashaus zu groß', u: 'Wird höher als das Glashaus', l: 'Wird für das Glashaus zu hoch',
     ü: [1, 300], ò: [1, 300], è: [1, 200], ì: [1, 200], ñ: 'Wird höher als das Glashaus', ù: [1, 300], ź: [1, 300], ĉ: [1, 300], pfirsich: 'Wird für das Glashaus zu groß', maulbeere: 'Wird für das Glashaus zu groß',
@@ -5569,6 +5679,7 @@ REGDEF.jp = (S) => ({
     ]
   }),
   gaeste: {
+    'à': 'Braucht heiße Trockenzeit, in Tōhoku zu feucht und zu kalt', 'â': 'Die Sommer in Tōhoku sind zu kurz und zu feucht', 'ê': 'Bittere Aubergine aus Westafrika, hier zu kalt im Winter', 'î': 'Braucht tropische Wärme ohne Frost', 'ô': 'Sahel-Sorte für die Trockenzeit, hier wachsen heimische Kohlsorten', 'û': 'Sahel-Getreide, verträgt die Schneewinter nicht', 'ž': 'Braucht lange heiße Sandböden', mango: 'Erträgt den Schnee in Tōhoku nicht', orange: 'Erträgt den Schneewinter nicht; hier wachsen Yuzu und Kaki', jujube: 'Hier zu feucht im Sommer', limette: 'Erträgt den Frost nicht',
     õ: [142, 168], ã: [130, 175], ï: 'Blüht erst im Herbst, dann kommt der Frost', ç: 'Trägt erst im Spätherbst, dann ist es zu kalt', ë: [130, 185], ŕ: [100, 190], đ: [125, 165], ć: [130, 180], avocado: 'Erfriert im Bergwinter', capulin: 'Erfriert im Bergwinter',
     E: [195, 225], F: [235, 275], G: [100, 250], L: [105, 170], V: [115, 190], X: [110, 200], t: [105, 250], s: [105, 250],
     e: [142, 170], f: [170, 210], o: [1, 1], a: 'Friert im Schneewinter ab', r: 'Friert im Schneewinter ab', p: 'Verträgt nassen Schnee und Frost nicht',
@@ -6158,6 +6269,7 @@ REGDEF.lig = (S) => ({
     ]
   }),
   gaeste: {
+    'à': 'Wächst im trockenen Sahel, hier im Norden Italiens kaum bekannt', 'â': 'Angepasste Sahel-Sorte; in Ligurien zu wenig Sandboden', 'ê': 'Westafrikanische Aubergine, hier selten im Anbau', 'î': 'Braucht tropische Wärme ohne kalte Winter', 'ô': 'Sahel-Sorte; in Ligurien wachsen heimische Kohlarten', 'û': 'Braucht heiße Regenzeit im Sahel', 'ž': 'Braucht lange heiße Trockenzeit', mango: 'Verträgt die kühlen Winternächte an der Riviera nicht', orange: 'Hier wächst eher Zitrone auf den Terrassen', jujube: 'Hier zu mild im Sommer und zu feucht im Herbst', limette: 'Erträgt die kühlen Nächte im Winter schlecht',
     õ: [100, 175], ã: [100, 180], ï: [110, 170], ç: [95, 135], ë: [90, 200], ŕ: [60, 230], đ: [90, 160], ć: [95, 185], avocado: 1, capulin: 1,
     F: [230, 310], G: [60, 280], K: [50, 230], P: [65, 130], Q: [105, 165], V: [75, 195], X: [65, 215], c: [60, 290],
     h: 'Mag keine heißen Sommer und braucht Winterkälte', j: 'Braucht kalte Winter, damit sie blüht',
@@ -6730,6 +6842,7 @@ REGDEF.nyc = (S) => ({
     g: [75, 258], n: [75, 180], C: [82, 205], Z: [72, 115], L: [85, 170], P: [80, 128], V: [85, 208], A: [85, 212], H: [68, 115], D: [68, 262], N: [62, 112], q: [70, 110], b: [132, 185], J: [78, 195], o: [1, 1], t: [90, 255], s: [90, 255], m: [85, 262], ñ: [108, 180], ź: [118, 182], ĉ: [110, 182], M: [85, 168] },
   kultNamen: { n: 'Lauchzwiebel (scallion)', g: 'Senfspinat (mustard greens)' }, // wie man sie hier nennt, viele kommen aus Chinatown
   gaeste: {
+    'à': 'Sahel-Kuhbohne, im Sommer von New York noch nicht üblich', 'â': 'Sahel-Wassermelone, hier zu feucht und zu kühle Nächte', 'ê': 'Westafrikanische Aubergine, 1970 im Viertel kaum zu finden', 'î': 'Braucht tropische Wärme', 'ô': 'Sahel-Sorte für die Trockenzeit', 'û': 'Braucht trockenen Sandboden im Sahel', 'ž': 'Braucht lange heiße Sandböden', mango: 'Erträgt den Winterfrost in New York nicht', orange: 'Erträgt den Winterfrost in New York nicht', jujube: 'Im kalten Winter der Ostküste nicht heimisch', limette: 'Erträgt den Winterfrost nicht',
     õ: [132, 170], ã: [125, 180], ï: 'Blüht erst im Herbst, dann kommt der Frost', ç: 'Trägt erst im Spätherbst, dann ist es zu kalt', ë: [115, 190], ŕ: [85, 200], đ: [110, 160], ć: [115, 185], avocado: 'Erfriert im Winter', capulin: 'Erfriert bei strengem Frost',
     F: [235, 275], G: [85, 240], K: [80, 215], X: [90, 205], c: [85, 262], h: 'Verträgt die heißen Sommer schlecht', j: 'Verträgt die heißen Sommer schlecht', u: [70, 118], f: [175, 212], r: 'Friert in kalten Wintern ab', a: 'Friert in kalten Wintern ab', p: 'Verträgt Winternässe und Dauerfrost nicht',
     ü: [200, 228], d: [210, 240], y: [125, 172], i: [115, 175], ó: [160, 195], á: [85, 212], ú: 'Die Sommer sind zu heiß', ö: [1, 1],
@@ -7599,6 +7712,335 @@ wege: [
     { k: 'tuerkent', n: 'Türkentaube', p: regYr(0.22, 0.16), wo: 'boden', fh: 1, pt: 2, t: 'Die Türkentaube ist zierlicher als die Ringeltaube, sandfarben, mit schwarzem Halbring im Nacken. Erst Mitte des 20. Jahrhunderts kam sie zu uns, ihr Ruf klingt wie „gu-guu-gu“.' }
   ]
 };
+const WID_ALLE = (L, t) => Object.fromEntries(L.map((k) => [k, t]));
+const widBaum = (art, v, ul, x, z) => { const t = maulbeere0(), J = JSON.parse(JSON.stringify(t.s).replace(/"weiss"/g, JSON.stringify(v))); return Object.assign(t, { art, v, ul, x, z, s: J }); };
+REGDEF.wid = (S) => ({
+  ...S, wip: false, ownLook: true, n: 'Ferlo', gardenName: 'Widou Thiengoly', loc0: 'widou',
+  jahr: 2010, jahrAb: 7, nordjahr: true, startTag: 1, welt: 'westafrika',
+  robo: {}, sorten: undefined, wild: undefined,
+  can: { lawn: false, power: false, tap: false },
+  tanks: [], komposte: ['miete'], hedges: [], cats: [],
+  shedStyle: 'kiste',
+  shed: { wall: ['wood'], roof: ['gable'], cover: ['tin'], door: ['single'], win: ['none'], col: { wall: [TOPF.holz], roof: [TOPF.lehm], door: [TOPF.dunkelholz], trim: [TOPF.ocker] }, kit: { wall: 'wood' } },
+  anker: [{ k: 'baum', max: 6 }, { k: 'pfosten', max: 6 }],
+  haltbar: { ort: 'sonne', n: 'Sonnentrocknen', t: 'Bissapkelche und Kuhbohnen trocknen in der Sonne.', sachen: [{ id: 'bissap', n: 'Getrockneter Bissap', t: 'Rote Kelche für Tee.', k: 'î', kg: 0.2, tage: 4, von: 120, bis: 300, c: 'zinnober', form: 'bund', say: 'Prêt pour le bissap !' }] },
+  grund: {
+    rasen: 'Hier wächst Gras nur in der Regenzeit, und das fressen die Herden.',
+    strom: 'Der Garten braucht keinen: Das Wasser kommt mit Druck aus dem Wasserturm.',
+    hahn: 'Alles Wasser kommt nachts durch eine Leitung ins Becken.',
+    speicher: 'Regen fällt nur von Juli bis Oktober. Das Becken ersetzt die Tonne.',
+    huette: 'Werkzeug liegt in einer Kiste im Schatten.',
+    hecken: 'Der Zaun hält die Ziegen ab, dahinter stehen Akazien.',
+    katzen: 'Hier ziehen die Herden und Hunde vorbei, keine Hauskatzen.',
+    igel: 'Im Sahel gibt es keine Igel.'
+  },
+  hitzeplus: { S: 7, 'ô': 7, P: 7, C: 7, T: 4, B: 4 },
+  seas: { eisVon: 0, eisBis: 0, regenVon: 1, regenBis: 105 },
+  wege: [
+    { k: 'sand', n: 'Gestampfter Sand', t: 'Fest getretene Wege zwischen den Beeten und unter den Bäumen.', bild: 'erde', f: [TOPF.lehm, TOPF.holz] },
+    { k: 'matte', n: 'Strohmatte', t: 'Aus trockenem Gras geflochten, für den Schattenplatz unter der Akazie.', bild: 'matte', f: [TOPF.stroh, TOPF.ocker] }
+  ],
+  erweiterung: {
+    n: 'Neue Parzelle im Osten', t: 'Hinter dem Zaun ist noch Sand. Pfosten, Draht, Tropfschläuche und Mist machen daraus neue Beete.',
+    seite: 'O', m: 4.5, bild: 'macchia', wald: 'gummiakazie',
+    schritte: [['any', 3, 'Pfosten setzen'], ['any', 2, 'Draht spannen'], ['any', 3, 'Schlauch legen'], ['any', 3, 'Sand mit Mist mischen']]
+  },
+  trees: ['mango', 'orange', 'jujube', 'limette'],
+  wald: { gummiakazie: {}, wuestendattel: {}, schirmakazie: {} }, waldMax: 8,
+  crops: ['T', 'Z', 'e', 'C', 'P', 'S', 'è', 'é', 'W', 'ì', 'Q', 'B', 'l', 'm', 'à', 'â', 'ê', 'î', 'ô', 'û', 'ž'],
+  win: {
+    'à': [1, 31], 'î': [1, 46], 'ž': [1, 31], 'â': [1, 62], 'û': [325, 355],
+    Z: [93, 184], 'ô': [124, 184], C: [138, 184], P: [138, 199], B: [138, 168],
+    W: [124, 215], T: [93, 200], e: [93, 200], 'ê': [1, 200], S: [124, 243],
+    'è': [185, 230], 'é': [93, 210], 'ì': [1, 90], Q: [1, 65], l: [1, 45], m: [93, 220]
+  },
+  cropNames: {
+    'à': 'niébé', 'â': 'pastèque', 'ê': 'jaxatu', 'î': 'bissap', 'ô': 'chou', 'û': 'mil', 'ž': 'arachide',
+    T: 'tomate', Z: 'oignon', e: 'aubergine', C: 'carotte', P: 'pomme de terre', S: 'laitue',
+    'è': 'gombo', 'é': 'piment', W: 'melon', 'ì': 'patate douce', Q: 'courge', B: 'haricot', l: 'maïs', m: 'menthe'
+  },
+  gaeste: {
+    ...WID_ALLE(['b', 'M', 'K', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'h', 'u', 'j', 'q', 'ó', 'á', 'ú', 'ö', 'd', 'y', 'i', 'n', 'g', 'ü', 'a', 'f', 'r', 'o', 'p', 'ò', 'ù', 'ñ', 'ź', 'ĉ', 'õ', 'ã', 'ï', 'ç', 'ë', 'ŕ', 'đ', 'ć'], 'Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken'),
+    ...WID_ALLE(['apfel', 'birne', 'kirsche', 'zwetschge', 'kaki', 'yuzu', 'ume', 'pfirsich', 'maulbeere', 'capulin', 'olive', 'feige'], 'Braucht kühle Winterruhe, im Ferlo fällt nie Frost'),
+    zitrone: 'Hier wächst stattdessen die kleine Limette (citron vert).', banane: 'Braucht deutlich mehr Wasser, als das Becken hergibt', avocado: 'Verträgt die trockene Hitze des Sahel nicht'
+  },
+  rankhilfen: ['spalier', 'pyramide'],
+  water: {
+    quellen: [{ k: 'becken', n: 'Wasserbecken', art: 'bach', foerder: 'keine', t: 'Wird nachts aus dem Tiefbrunnen gefüllt und morgens geteilt.' }],
+    geraete: [
+      { k: 'schlauch', n: 'Tropfschlauch', foerder: 'selbst', eff: 0.9, quellen: ['becken'] },
+      { k: 'kanne', n: 'Gießkanne', foerder: 'hand', eff: 0.75, quellen: ['becken'] }
+    ]
+  },
+  waterCap: 600, roofCatch: 0,
+  huelle: { kasten: { farbe: 'dunkelholz' }, tunnel: { farbe: 'papier' }, haus: { form: 'rohr', farbe: 'dunkelholz' } },
+  labels: {
+    tank: 'Wasserbecken', tankPl: 'Wasserbecken', tankCrack: ' Der Schlauch hat ein Leck.', tankAus: 'aus dem Becken',
+    tank2Add: 'Becken vergrößern', tank2Del: 'Becken verkleinern', huette: 1,
+    giesser: ['Die Frauen der Gruppe haben gegossen', 'Die Gruppe gießt mit', 'Die Montagsgruppe', 'Gruppe gießt mit', 'Die Gruppe gießt, wenn es zu trocken wird', 'Gießen']
+  },
+  unkraut: {
+    stark: 0.7,
+    arten: [
+      { n: 'Klettgras (cram-cram)', form: 'gras', c: 'ocker', von: 15, bis: 150, t: 'Kommt nach dem Regen überall hoch und klebt an den Kleidern.' },
+      { n: 'Sand-Portulak', form: 'teppich', c: 'maigruen', von: 20, bis: 180, t: 'Hält die Feuchtigkeit im Sand und taugt als Tierfutter.' }
+    ]
+  },
+  nutz: {
+    ziege: { rasse: 'Sahel-Ziege', t: 'Schlank, genügsam, frisst auch Akazienschoten und Gartenreste.', zaun: 'draht', milch: 0.6, farben: [['creme', 'holz'], ['dunkelholz', 'creme']], namen: ['Korka', 'Yéro', 'Maimouna'] },
+    huhn: { rasse: 'Dorfhuhn', t: 'Scharrt im Schatten der Akazien und pickt Körnerreste.', farben: [['ocker', 'dunkelholz', 'creme'], ['tinte', 'holz', 'creme']], ei: 'papier', stall: 'holz', zaun: 'draht', feind: 'Schakal', namen: ['Binta', 'Fatou', 'Aminata', 'Oumar', 'Aliou', 'Hawa'], leg: 0.45 }
+  },
+  pets: {
+    arten: ['hund'],
+    start: [{ sp: 'hund', n: 'Bilo', fur: 'braun', ears: 'steh', tail: 'ringel' }],
+    def: { hund: { n: 'Bilo', fur: 'braun', ears: 'steh', tail: 'ringel' } },
+    names: { hund: ['Bilo', 'Diao', 'Mody', 'Sidi', 'Kader', 'Gata'] }
+  },
+  names: { figur: ['Kumba', 'Penda', 'Aissata', 'Fatou', 'Mariama', 'Binta', 'Hawa', 'Aminata', 'Oumou', 'Dieynaba', 'Samba', 'Demba'] },
+  fauna: {
+    bestaeuber: { k: 'biene', n: 'Sahel-Biene', pl: 'Bienen', a: 'Eine', d: 'Die', t: 'Besucht Akazien-, Mango- und Melonenblüten schon am frühen Morgen.' },
+    laut: { k: 'cicala', n: 'Grille', pl: 'Grillen', a: 'Eine', d: 'Die', t: 'Zirpt in den warmen Nächten zwischen den Beeten und dem Stroh.' }
+  },
+  birds: [
+    { k: 'senegalracke', n: 'Senegalracke', pl: 'Senegalracken', ro: ['wurm'], p: regYr(0.6, 0.5), wo: 'sitz', pt: 2, t: 'Türkisblaue Flügel, langer Schwanz. Wartet auf dem Zaunpfahl auf Heuschrecken.' },
+    { k: 'weisskehlspint', n: 'Weißkehlspint', pl: 'Weißkehlspinte', ro: ['laus'], p: regYr(0.55, 0.65), wo: 'luft', pt: 2, t: 'Fängt Insekten im Flug und ruft hoch über den Akazien.' },
+    { k: 'toko', n: 'Rotschnabeltoko', pl: 'Rotschnabeltokos', ro: ['wurm'], p: regYr(0.65, 0.6), wo: 'sitz', pt: 2, t: 'Laut und neugierig, hüpft auf dem Sand nach Käfern.' },
+    { k: 'dotterweber', n: 'Dotterweber', pl: 'Dotterweber', ro: ['laus'], p: regYr(0.7, 0.65), wo: 'sitz', fh: 1, pt: 1, t: 'Webt hängende Nester aus Gras an die Äste der Akazien.' },
+    { k: 'alektoweber', n: 'Alektoweber', pl: 'Alektoweber', p: regYr(0.55, 0.5), wo: 'sitz', fh: 1, pt: 1, t: 'Baut große Gemeinschaftsnester in die großen Bäume.' },
+    { k: 'glanzstar', n: 'Rotbauchglanzstar', pl: 'Glanzstare', ro: ['wurm', 'beere'], p: regYr(0.75, 0.7), wo: 'boden', fh: 1, pt: 1, t: 'Schillert blau und rotbraun, immer im Trupp unterwegs.' },
+    { k: 'palmtaube', n: 'Palmtaube', pl: 'Palmtauben', p: regYr(0.8, 0.8), wo: 'boden', fh: 1, pt: 1, t: 'Pickt Hirse- und Kuhbohnenkörner neben den Beeten.' },
+    { k: 'kaptaeub', n: 'Kaptäubchen', pl: 'Kaptäubchen', p: regYr(0.6, 0.55), wo: 'boden', fh: 1, pt: 1, t: 'Winzige Taube mit sehr langem Schwanz auf den Sandwegen.' },
+    { k: 'silberschn', n: 'Afrikasilberschnabel', pl: 'Silberschnäbel', p: regYr(0.65, 0.65), wo: 'boden', fh: 1, pt: 1, t: 'Kleiner Prachtfink in warmem Sandbraun.' },
+    { k: 'goldsperling', n: 'Braunrücken-Goldsperling', pl: 'Goldsperlinge', p: regYr(0.55, 0.6), wo: 'sitz', fh: 1, pt: 1, t: 'Gelber Sperling, zieht in kleinen Schwärmen durch den Ferlo.' },
+    { k: 'rotkopfwuerg', n: 'Rotkopfwürger', pl: 'Rotkopfwürger', ro: ['laus'], p: regMon([10, 11, 12, 1, 2, 3], 0.5, 0.05), wo: 'sitz', pt: 2, t: 'Wintergast aus Europa, sitzt gern auf den Dornzweigen.' },
+    { k: 'russheck', n: 'Rußheckensänger', pl: 'Rußheckensänger', ro: ['laus'], p: regYr(0.5, 0.5), wo: 'boden', pt: 1, t: 'Hält den Schwanz hoch und sucht unter den Blättern.' },
+    { k: 'rohrweihe', n: 'Rohrweihe', pl: 'Rohrweihen', p: regMon([11, 12, 1, 2, 3], 0.45, 0), wo: 'luft', pt: 3, t: 'Kreist im Winter still über dem Weideland.' },
+    { k: 'kuhreiher', n: 'Kuhreiher', pl: 'Kuhreiher', ro: ['wurm'], p: regYr(0.7, 0.75), wo: 'boden', pt: 1, t: 'Folgt den Buckelrindern an die Tränke und pickt aufgescheuchte Insekten.' },
+    { k: 'upupa', n: 'Wiedehopf', pl: 'Wiedehopfe', ro: ['wurm'], p: regYr(0.4, 0.35), wo: 'boden', pt: 2, t: 'Sucht mit langem Schnabel im lockeren Sand.' }
+  ],
+  birdCalls: [{ k: 'toko', p: 1.3 }, { k: 'glanzstar', p: 1.2 }, { k: 'palmtaube', p: 1.0 }, { k: 'senegalracke', p: 0.8 }, { k: 'weisskehlspint', p: 0.8 }, { k: 'dotterweber', p: 0.9 }],
+  amb: [{ k: 'pumpe', p: 0.8 }, { k: 'rinder', p: 0.7 }, { k: 'esel', p: 0.5 }, { k: 'moerser', p: 0.6 }, { k: 'trockenwind', p: 0.8 }, { k: 'grille', p: 0.9 }],
+  music: {
+    voice: 'hoddu', scale: [0, 2, 4, 5, 7, 9, 10], penta: [0, 2, 4, 7, 9],
+    progs: [[0, 4, 5, 4], [0, 3, 4, 0], [5, 4, 3, 0]],
+    rootOff: -2, bpmScale: 0.92, densScale: 0.85, takt: 8, zweit: 2,
+    weisen: [
+      { n: 'Matin au puits', ak: [0, 4, 5, 4], m: '0 . 2 4 5 . 4 . | 2 . 0 - 0 . 2 . | 4 . 5 7 5 . 4 . | 2 . . - 4 . 2 . | 5 . 4 2 0 . 2 . | 4 . . - 2 . 0 . | 2 . 4 2 0 . - . | 0 . . . - - - -' },
+      { n: 'Thé sous l’acacia', ak: [0, 3, 4, 0], m: '4 . 5 4 2 . 0 . | 2 . 4 . 5 . - . | 7 . 5 4 2 . 4 . | 5 . . - 4 . 2 . | 0 . 2 4 2 . 0 . | 2 . . - - . 4 . | 5 . 4 2 0 . 2 . | 0 . . . - - - -' },
+      { n: 'Retour des troupeaux', ak: [5, 4, 3, 0], m: '5 . 4 2 4 . 5 . | 7 . . - 5 . 4 . | 2 . 4 5 4 . 2 . | 0 . . - 2 . 4 . | 5 . 7 5 4 . 2 . | 4 . 2 0 2 . - . | 0 . 2 4 2 . 0 . | 0 . . . - - - -' }
+    ]
+  },
+  gefaess: { beet: 'weidenkorb', baum: 'sack' },
+  werkzeug: 'terrakotta', well: 'oelschoepf', scheuche: 'sonnenhut',
+  chr: {
+    hats: ['kopftuch'],
+    regen: { farbe: 'indigo', schnitt: 'matte', stiefel: 'dunkelholz' },
+    def: { skin: 4, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'keins', overC: 0, pants: 'rock', pantsC: 2, boots: 0, bootArt: 'sandale', hat: 'kopftuch', extra: 'keins' }
+  },
+  frei: { n: 'Ferlo', was: ['rank:pyramide', 'komp:miete'] },
+  gesten: S.gesten.filter((g) => g.k !== 'phone'), // 2010 gab es in Widou noch keinen Handyempfang
+  pause: {
+    n: 'Tee unter der Akazie', kopf: 'Ataaye in drei Runden', ort: ['bank', 'schwelle'], heiss: ['bank', 'schwelle'], regen: ['schwelle'], schatten: 30, dauer: [20, 45],
+    essen: ['niebe', 'wassermelone', 'beignet'], trinken: ['ataaye', 'tufam'],
+    sprueche: ['Fad ataaye!', 'Ndaa kaas maa.', 'Mi haarii.', 'Jam tan.', 'Hannde ne wuli no feewi.', 'Dabbunde arii.']
+  },
+  farben: {
+    liste: ['creme', 'lehm', 'holz', 'indigo', 'ocker', 'meer', 'schiefer', 'oliv', 'waldgruen', 'maigruen', 'zinnober', 'altrosa'],
+    horizont: 'lehm',
+    ui: { ton: 'creme', akzent: 'indigo', gut: 'waldgruen', gold: 'ocker', wasser: 'meer' },
+    abstrakt: { farben: ['creme', 'lehm', 'indigo', 'ocker'], rasen: 'lehm', horizont: 'creme' },
+    kleid: { top: ['creme', 'indigo', 'zinnober', 'ocker', 'altrosa', 'maigruen'], pantsC: ['indigo', 'holz', 'schiefer', 'oliv', 'ocker', 'zinnober'], boots: ['holz', 'schiefer', 'lehm', 'ocker', 'indigo', 'zinnober'] }
+  },
+  ground: { soil: [TOPF.lehm, TOPF.holz], path: TOPF.sand, lawn: { spr: TOPF.lehm, sum: TOPF.maigruen, aut: TOPF.ocker, win: TOPF.lehm } },
+  scene: { sky: [TOPF.creme, TOPF.sand], hemi: [TOPF.creme, TOPF.lehm], sun: TOPF.ocker },
+  props: { dielen: [TOPF.holz, TOPF.lehm, TOPF.dunkelholz], wallStones: [TOPF.lehm, TOPF.sand, TOPF.holz], barrel: TOPF.indigo, scareCoats: [TOPF.indigo, TOPF.zinnober], scareHats: [TOPF.stroh, TOPF.ocker] },
+  deko: {
+    holzbank: { form: 'matte', n: 'Sitzmatte', c: TOPF.stroh, c2: TOPF.indigo },
+    gelbebank: { n: 'Bank aus Ästen', c: TOPF.holz, c2: TOPF.ocker },
+    brunnen: { n: 'Wasserbecken', c: TOPF.indigo, c2: TOPF.meer },
+    kuebel: { n: 'Tonschale', c: TOPF.terrakotta, c2: TOPF.lehm }
+  },
+  view: { az: 24 },
+  edge: {},
+  start: { w: [12, 16], d: [10, 14], beete: [3, 5], baeume: [2, 5], abstand: 0.5, weg: 0.6, suedfrei: true },
+  g0: () => ({
+    lawn: { w: 14, d: 12 },
+    paths: [{ x: 1.5, z: -4.5, w: 0.8, d: 9.2 }, { x: -4.8, z: 2.2, w: 9.2, d: 0.8 }],
+    beds: [
+      { id: 'b1', n: 'Niébé', x: 3.8, z: -3.4, w: 4, d: 1.2, rows: ['àààà', 'àààà'] },
+      { id: 'b2', n: 'Bissap', x: 3.8, z: -1.2, w: 4, d: 1.2, rows: ['îîîî', 'ââââ'] },
+      { id: 'b3', n: 'Jaxatu', x: 3.8, z: 1.0, w: 4, d: 1.2, rows: ['êêêê', 'èèèè'] },
+      { id: 'b4', n: 'Pépinière', x: 3.8, z: 3.2, w: 3, d: 1.0, rows: ['ZZZZ', 'TTTT'] }
+    ],
+    trees: [
+      widBaum('mango', 'boukodi', 'saemling', -5.2, -2.6),
+      widBaum('orange', 'locale', 'veredelt', -3.0, -2.6),
+      widBaum('jujube', 'jaabi', 'saemling', -5.2, 0.2),
+      widBaum('limette', 'citronvert', 'saemling', -3.0, 0.2)
+    ],
+    compost: { x: 5.4, z: -4.8 },
+    shed: { x: -4.6, z: 4.5, kit: { wall: 'wood', roof: 'gable', cover: 'tin', door: 'single', win: 'none' } },
+    deko: [{ k: 'holzbank', x: -0.6, z: 2.6, r: 0 }, { k: 'brunnen', x: -1.0, z: -4.6, r: 0 }]
+  }),
+  beetDe: { 'Niébé': 'Kuhbohnen', 'Bissap': 'Hibiskus & Melonen', 'Jaxatu': 'Bittere Aubergine & Okra', 'Pépinière': 'Saatbeet' },
+  ziel: 'Teil das Wasser mit den Herden und leg jeder Frau der Gruppe einen Korb hin.',
+  intro: [
+    ['Willkommen in Widou Thiengoly', 'Ferlo, Senegal, 2010. Ein Frauengarten am Südrand der Sahara. Alle Arbeit gehört der Gruppe, und die Ernte wird gerecht geteilt.'],
+    ['Eine Nacht Wasser', 'Das Becken füllt sich nachts aus dem Tiefbrunnen. Morgens teilst du es zwischen Beeten und Tränke. Die Herden danken es mit Mist.']
+  ],
+  momente: [
+    [10, 'Erster Regen'],
+    [45, 'Bäume pflanzen'],
+    [100, 'Saat aus Dakar'],
+    [160, 'Bissap pflücken'],
+    [255, 'Mangoblüte'],
+    [310, 'Die lange Hitze']
+  ],
+  feste: [
+    { d: 45, n: 'Tag der Bäume', bau: ['fahnen'], farben: ['waldgruen', 'ocker'], t: 'Die Gruppe setzt junge Akazien an den Zaun und gießt jeden Setzling gemeinsam.', say: 'Ko golle mawɗe.' },
+    { d: 72, n: 'Korité (Ende des Fastens)', gross: true, bau: ['wimpel', 'tafel'], farben: ['indigo', 'zinnober', 'ocker'], kleid: { n: 'Festkleid', an: { topArt: 'hemd', pattern: 'uni', hat: 'kopftuch' } }, t: 'Neue Stoffe, gemeinsames Essen und Tee in drei Runden.', say: 'Jam ñalli e mon!', dank: 'A jaaraama!' },
+    { d: 140, n: 'Tabaski', gross: true, bau: ['tafel', 'laternen'], farben: ['creme', 'zinnober', 'indigo'], t: 'Die Großfamilie trifft sich, es wird geteilt und bis in den Abend erzählt.', say: 'Bisimilla! Joodo!', dank: 'Mi haarii.' },
+    { d: 215, n: 'Großer Teiltag', bau: ['wimpel', 'melonen'], farben: ['ocker', 'maigruen'], t: 'Zwiebeln, Kohl und Tomaten sind reif: Jede Frau nimmt ihren gleichen Korb mit.', say: 'Un panier pour chacune.' }
+  ],
+  goals: [
+    ['plan', 'Erster Regen', 'Ein Feld neu belegt'],
+    ['ernte1', 'Erste Schoten', 'Das erste Gemüse ist reif'],
+    ['folge', 'Kein leeres Beet', 'Eine Folgekultur angehängt'],
+    ['tomate', 'Ernte in der Kühle', 'Die erste Tomate ist reif'],
+    ['bienen', 'Blüte im Sand', 'Sechs Felder blühen gleichzeitig'],
+    ['rezept1', 'Aus dem Topf', 'Genug für ein Gericht geerntet'],
+    ['kg10', 'Zehn Kilo', '10 kg in einem Jahr geerntet'],
+    ['rezepte', 'Küche des Ferlo', 'Fünf Rezepte freigeschaltet'],
+    ['obst1', 'Früchte der Bäume', 'Das erste Obst ist reif'],
+    ['vogel12', 'Vögel am Zaun', 'Zwölf Vogelarten in einem Jahr gesehen'],
+    ['samen', 'Eigene Saat', 'Samen von acht Kulturen gesammelt'],
+    ['korbT', 'Korb für die Gruppe', 'Tomaten selbst geerntet'],
+    ['fleiss', 'Fleißige Hände', 'Vierzig Arbeiten im Garten erledigt'],
+    ['kg40', 'Volle Körbe', '40 kg in einem Jahr geerntet'],
+    ['jahr2', 'Zweites Jahr', 'Ein ganzes Jahr in Widou gegärtnert']
+  ],
+  chapters: [
+    ['Erster Regen', ['plan', 'ernte1', 'bienen']],
+    ['Die Saat ist da', ['folge', 'tomate', 'rezept1']],
+    ['Körbe für alle', ['kg10', 'rezepte', 'fleiss', 'korbT']],
+    ['Bäume brauchen Jahre', ['obst1', 'vogel12', 'samen', 'kg40', 'jahr2']]
+  ],
+  geschichte: {
+    n: 'Die Montagsgruppe von Widou', ende: 'Großer Teiltag',
+    fertig: 'Die Bäume werfen Schatten, die Körbe sind voll und die Herden finden Wasser.',
+    warte: 'Die nächsten Beete reifen in der kühlen Zeit.',
+    kapitel: [
+      { auf: 'Juli 2010: Der Zaun steht, der Sand ist leer. Wir säen Kuhbohnen in den ersten Regen.', t: 'Die ersten Schoten sind reif.', zu: 'Der Garten lebt.', bau: ['fahnen'], sagt: [['Kumba', 'Jam waali? On est prêtes.'], ['Penda', 'Das Wasser macht den Sand weich.']] },
+      { auf: 'Oktober: Die Saat aus Dakar ist angekommen. Jetzt beginnt die kühle Zeit.', t: 'Die ersten Tomaten und Zwiebeln reifen.', zu: 'Alle arbeiten Hand in Hand.', bau: ['wimpel'], sagt: [['Demba', 'Ndiyam nani!'], ['Aissata', 'Die Karren warten an der Tränke.']] },
+      { auf: 'Januar: Alle vier Wochen ist Teiltag, jede Frau bekommt denselben Korb.', t: 'Zehn Kilo und fünf Gerichte sind zusammen.', zu: 'Auch die Lager draußen essen mit.', bau: ['tafel'], sagt: [['Kumba', 'Un panier pour chacune.'], ['Samba', 'Danke für den Rest fürs Vieh.']] },
+      { auf: 'Das Jahr geht um: Bäume brauchen Geduld, jedes Jahr werden sie ein Stück höher.', t: 'Das zweite Jahr im Ferlo beginnt.', zu: 'Die Gruppe trägt den Garten weiter.', bau: ['laternen'], sagt: [['Penda', 'Fad ataaye!'], ['Kumba', 'A jaaraama!']] }
+    ]
+  },
+  recipes: [
+    ['niebesalat', 'Kuhbohnensalat (Ñebbe)', { 'à': 0.4, Z: 0.15, T: 0.2 }],
+    ['thieboudieune', 'Thiébou Dieune', { 'ô': 0.5, C: 0.3, 'ê': 0.25, T: 0.25, Z: 0.15 }],
+    ['ngurbaan', 'Ngurbaan (Hirse & Bissap)', { 'û': 0.25, 'î': 0.15, 'ž': 0.1 }],
+    ['domoda', 'Domoda (Erdnusssoße)', { 'ž': 0.2, T: 0.25, Z: 0.15, C: 0.2 }],
+    ['mbahaal', 'Mbahaal (Reis & Erdnuss)', { 'ž': 0.2, 'à': 0.15, 'î': 0.1 }],
+    ['okrasosse', 'Okrasoße', { 'è': 0.4, Z: 0.15, T: 0.2 }],
+    ['laro', 'Laro (Hirse & Bissap)', { 'û': 0.25, 'î': 0.15, 'ž': 0.1 }],
+    ['hirsecouscous', 'Hirsecouscous mit Okra', { 'û': 0.3, 'è': 0.3, Z: 0.1 }],
+    ['bohnensalat', 'Bohnensalat mit Karotte', { B: 0.35, C: 0.25, Lm: 0.1 }],
+    ['ndambe', 'Ndambe (Kuhbohneneintopf)', { 'à': 0.4, Z: 0.2, T: 0.25 }],
+    ['thiakry', 'Thiakry (Hirse & Milch)', { 'û': 0.25, Mg: 0.2 }],
+    ['latchiri', 'Latchiri (Hirsecouscous)', { 'û': 0.3, 'à': 0.1 }],
+    ['hirsebrei', 'Dünner Hirsebrei', { 'û': 0.25, Or: 0.15 }],
+    ['baobabbrei', 'Hirsebrei mit Limette', { 'û': 0.25, Lm: 0.1 }],
+    ['bissapsosse', 'Bissapblättersoße', { 'î': 0.3, Z: 0.15, 'ž': 0.1 }],
+    ['blaettersosse', 'Blättersoße mit Erdnuss', { 'à': 0.25, 'ž': 0.2, Z: 0.1 }],
+    ['tomatenzwiebel', 'Tomaten-Zwiebel-Soße', { T: 0.5, Z: 0.3, 'é': 0.05 }],
+    ['bissapokra', 'Bissapblätter mit Okra', { 'î': 0.25, 'è': 0.3, Z: 0.1 }],
+    ['niiri', 'Ñiiri mit Jaxatu-Soße', { 'û': 0.35, 'ê': 0.3, Z: 0.15 }],
+    ['bissaptrank', 'Bissap-Getränk', { 'î': 0.2, m: 0.05, Lm: 0.1 }],
+    ['ngalakh', 'Ngalakh', { 'û': 0.25, 'ž': 0.15, Or: 0.15 }],
+    ['ataaye', 'Ataaye (Tee in drei Runden)', { m: 0.08 }],
+    ['beignets', 'Beignets vom Markt', { 'û': 0.2, Mg: 0.2 }]
+  ],
+  kueche: {
+    niebesalat: [['400 g Kuhbohnen', '150 g Zwiebeln', '200 g Tomaten', '2 EL Öl, Limette, Salz'], ['Kuhbohnen gründlich und ganz durchkochen.', 'Zwiebeln und Tomaten fein würfeln.', 'Alles warm mit Öl und Limette mischen.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf'],
+    thieboudieune: [['500 g Kohlkopf', '300 g Karotten', '250 g Jaxatu', '250 g Tomaten, 150 g Zwiebeln', '400 g Fisch, 400 g Reis'], ['Fisch mit Tomaten und Zwiebeln in Öl anbraten.', 'Gemüse im Sud weich kochen und herausnehmen.', 'Reis im kräftigen Gemüsesud garen.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf'],
+    ngurbaan: [['250 g Perlhirse', '150 g Bissap', '100 g Erdnüsse', '1 l Wasser, Salz'], ['Wasser aufkochen und Hirsegrütze einrühren.', 'Geriebene Erdnüsse und Bissap zufügen.', 'Langsam zu einem dicken Brei köcheln.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf'],
+    domoda: [['200 g Erdnussmus', '250 g Tomaten', '150 g Zwiebeln', '200 g Karotten, 800 ml Wasser'], ['Zwiebeln und Tomaten anschwitzen.', 'Erdnussmus mit Wasser glattrühren und aufkochen.', 'Karotten darin weich schmoren.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf'],
+    mbahaal: [['200 g Erdnusspulver', '150 g Kuhbohnen', '100 g Bissap', '300 g Reis'], ['Kuhbohnen weich kochen.', 'Reis mit Bissap und Erdnusspulver dazugeben.', 'Bei kleiner Hitze ausquellen lassen.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf'],
+    okrasosse: [['400 g Okra', '150 g Zwiebeln', '200 g Tomaten', '500 ml Wasser, Öl'], ['Okra in dünne Scheiben schneiden.', 'Zwiebeln und Tomaten in Öl dünsten.', 'Okra zugeben und 15 Minuten köcheln.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf'],
+    laro: [['250 g Perlhirse', '150 g Bissapblätter', '100 g Erdnüsse', '1 l Wasser'], ['Hirse grob schroten und in Wasser kochen.', 'Bissapblätter und zerstampfte Erdnüsse einrühren.', 'Warm in einer Schüssel servieren.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf'],
+    hirsecouscous: [['300 g Hirsegrieß', '300 g Okra', '100 g Zwiebeln', 'Salz, Wasser'], ['Hirsegrieß dämpfen, bis er locker ist.', 'Okra mit Zwiebeln zu einer Soße kochen.', 'Soße über den Couscous geben.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf'],
+    bohnensalat: [['350 g grüne Bohnen', '250 g Karotten', '1 Limette', '2 EL Öl, Salz'], ['Bohnen gründlich durchkochen.', 'Karotten fein raspeln.', 'Mit Limettensaft und Öl anmachen.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf'],
+    ndambe: [['400 g Kuhbohnen', '200 g Zwiebeln', '250 g Tomaten', '2 EL Öl, Gewürze'], ['Kuhbohnen über Nacht einweichen und weich kochen.', 'Zwiebeln und Tomaten anbraten.', 'Alles zusammen dicklich einköcheln.'], 'https://www.internationalcuisine.com/ndambe/'],
+    thiakry: [['250 g Perlhirse', '400 ml Sauermilch (abgekocht/erhitzt)', '200 g Mango', '2 EL Zucker'], ['Hirse dämpfen und abkühlen lassen.', 'Erhitzte, abgekühlte Sauermilch süßen.', 'Mit Mangostücken mischen.'], 'https://www.internationalcuisine.com/thiakry/'],
+    latchiri: [['300 g Hirsecouscous', '100 g Kuhbohnen', '500 ml Milch (erhitzt)', '120 ml Wasser'], ['Hirsecouscous in zwei Runden dämpfen.', 'Kuhbohnen getrennt gar kochen.', 'Mit erhitzter Milch servieren.'], 'https://www.my-gambia.com/mymagazine/traditional-recipe-latchiri/'],
+    hirsebrei: [['250 g Perlhirsemehl', '1 l Wasser', '150 g Orange', 'Zucker nach Geschmack'], ['Wasser aufkochen und Hirsemehl einrühren.', '15 Minuten leicht köcheln lassen.', 'Mit Orangensaft abschmecken.'], 'https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/Gambia04082011.pdf'],
+    baobabbrei: [['250 g Perlhirsemehl', '1 l Wasser', '1 Limette', '2 EL Zucker'], ['Brei glatt rühren und aufkochen.', 'Vom Herd nehmen und kurz quellen lassen.', 'Mit Limette und Zucker verfeinern.'], 'https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/Gambia04082011.pdf'],
+    bissapsosse: [['300 g Bissapblätter', '150 g Zwiebeln', '100 g Erdnüsse', '300 ml Wasser'], ['Bissapblätter waschen und fein schneiden.', 'Mit Zwiebeln in Wasser weich kochen.', 'Erdnussmus einrühren und eindicken.'], 'https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/Gambia04082011.pdf'],
+    blaettersosse: [['250 g Kuhbohnenblätter', '200 g Erdnussmus', '100 g Zwiebeln', '500 ml Wasser'], ['Blätter grob hacken und in Wasser garen.', 'Erdnussmus glattrühren und unterziehen.', '10 Minuten sanft köcheln.'], 'https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/Gambia04082011.pdf'],
+    tomatenzwiebel: [['500 g Tomaten', '300 g Zwiebeln', '1 Chili', '3 EL Öl, Salz'], ['Zwiebeln in Öl goldgelb schmoren.', 'Tomaten und Chili fein geschnitten zugeben.', 'Offen einkochen, bis die Soße sämig ist.'], 'https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/Gambia04082011.pdf'],
+    bissapokra: [['250 g Bissapblätter', '300 g Okra', '100 g Zwiebeln', '300 ml Wasser'], ['Okra in Ringe, Bissapblätter in Streifen schneiden.', 'Zwiebeln andünsten und mit Wasser ablöschen.', 'Beides 12 Minuten sanft kochen.'], 'https://www.my-gambia.com/mymagazine/recipe_bissap-side-sauce/'],
+    niiri: [['350 g Perlhirsemehl', '300 g Jaxatu', '150 g Zwiebeln', '1 l Wasser'], ['Hirsemehl in kochendes Wasser zu festem Brei rühren.', 'Jaxatu mit Zwiebeln zu einer würzigen Soße schmoren.', 'Gemeinsam aus der Schüssel servieren.'], 'https://fsi-languages.yojik.eu/languages/PeaceCorps/Pulaar-General/ED290339.pdf'],
+    bissaptrank: [['80 g getrocknete Bissapkelche', '1,5 l abgekochtes Wasser', '150 g Zucker', 'Minze, Limettensaft'], ['Wasser abkochen und Kelche 20 Minuten ziehen lassen.', 'Durchseihen und Zucker einrühren.', 'Mit Minze und Limette kalt servieren.'], 'https://www.nkosiagro.com/blogs/culture-africaine/recette-bissap'],
+    ngalakh: [['250 g Hirsegrieß', '125 g Erdnussmus', '125 g Zucker', '150 g Orange'], ['Hirsegrieß dämpfen und abkühlen lassen.', 'Erdnussmus mit Orangensaft und Zucker cremig rühren.', 'Alles locker vermengen.'], 'https://senego.com/ngalakh-senegalais-savourez-cette-recette-traditionnelle-de-paques-aux-arachides-et-millet_1537912.html'],
+    ataaye: [['15 g grüner Tee', '700 ml abgekochtes Wasser', '60 g Zucker', 'frische Minze'], ['Erste Runde stark und bitter aufgießen.', 'Zweite Runde mit mehr Zucker und Minze.', 'Dritte Runde süß und aus der Höhe eingießen.'], 'https://au-senegal.com/ataya-le-the-a-la-menthe-a-la-senegalaise,12392.html'],
+    beignets: [['200 g Hirsemehl', '200 g Weizenmehl', '300 ml Wasser', '100 g Zucker, Öl zum Ausbacken'], ['Mehl, Zucker und Wasser zu glattem Teig rühren.', 'Kleine Kugeln in heißem Öl goldbraun backen.', 'Warm mit reifer Mango essen.'], 'https://au-senegal.com/beignets-dougoup,15786.html']
+  },
+  moodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', hot: 'hannde ne wuli.', wet: 'trop d’eau.', hungry: 'faim de fumier.', weedy: 'trop d’herbes.', lush: 'bien vert !', ripe: 'prêt à cueillir !' },
+  treeMoodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', bloom: 'en fleurs !', heavy: 'lourd de fruits.', sick: 'a besoin de soin.', ripe: 'les fruits sont mûrs !', dense: 'besoin de lumière.' },
+  treeSay: { mango: 'Le manguier', orange: 'L’oranger', jujube: 'Le jujubier', limette: 'Le citronnier' },
+  bedSay: '{x}',
+  listSep: ' et ',
+  bloomMsg: { bloom: 'La première fleur s’ouvre.' },
+  say: {
+    cover: ['On couvre un peu.'], empty: ['Ndiyam alaa.'], mend: ['Plus une goutte perdue.'], poop: ['Merci, les vaches.'],
+    net: ['On protège la récolte.'], twigs: ['Du petit bois.'], nest: ['Pour les oiseaux.'], water: ['Ndiyam nani.'],
+    spray: ['Un peu de soin ce soir.'], comp: ['Du bon fumier pour le sable.'], leaf: ['Des feuilles pour le paillage.'],
+    braun: ['Les feuilles sèchent.'], kwasser: ['Ndiyam nani.'], weed: ['Ça, c’est pour la chèvre.'], slug: ['Hop, dehors.'],
+    tie: ['Bien attaché contre le vent.'], fleece: ['Protégé pour la nuit.'], turn: ['On retourne le tas.'],
+    roof: ['À l’ombre sous le toit.'], cut: ['Une petite taille.'], plant: ['Allez, la pluie arrive.'], clear: ['On fait de la place.'],
+    pile: ['Bien rangé.'], done: ['A jaaraama.'], pre: ['Les semis partent !'],
+    Tcut: ['On éclaire la couronne.'], Tthin: ['Moins de fruits, plus beaux.'], TwaterT: ['Ndiyam nani.'],
+    Tdisc: ['La cuvette est prête.'], Tstuetz: ['Bien soutenu.'], Tsturmobst: ['On ramasse avant les chèvres.'],
+    TnetT: ['Protégé des oiseaux.'], TmulchT: ['La paille garde la fraîcheur.'], TfleeceT: ['Contre le vent sec.'],
+    Tband: ['En place.'], Tleim: ['Prêt.'], Tfall: ['On ramasse les fruits.'], Trake: ['Tout est propre.'],
+    Tmumien: ['On enlève les fruits secs.'], Tmonilia: ['Mieux vaut retirer ça.'], Tgraft: ['Bien greffé.'], Treiser: ['Les jeunes rameaux.'],
+    tool_leiter: ['L’échelle est prête.'], tool_spaten: ['Ko golle mawɗe.'], tool_gabel: ['Pour aérer le sable.'],
+    tool_rechen: ['On nivelle le sable.'], tool_vlies: ['Pour l’ombre.'], tool_kasten: ['La caisse à outils.'],
+    tool_schlauch: ['Goutte à goutte, ça suffit.'], tool_kanne: ['Ndiyam nani.'], tool_schirm: ['Un peu d’ombre.'],
+    tool_maeher: ['Pas de pelouse ici.'], pick: ['Un panier pour chacune.'], pet_own: ['Jam waali?'], pet_dog: ['Viens, Bilo.'],
+    build_go: ['Njehen!'], build_wait: ['Il faut attendre un peu.'], rute: ['Le sable est sec.'], schutt: ['On dégage.'],
+    schutt_weg: ['C’est propre.'], form_bau: ['Un nouveau lit !'], jauche: ['Bonne nourriture pour les plantes.'],
+    wald_pflanz: ['Un arbre pour l’ombre.'], huelle_bau: ['Un abri léger.'], hauf: ['On butte les pommes de terre.'],
+    hzu: ['Protégé du vent.'], vorh: ['Voilà le plan.'], vorh_frage: ['On commence ?'], build_weiter: ['On continue !'],
+    build_done: ['A jaaraama.'], pet: ['Un bon compagnon.'], th_gen: ['No mbaɗ-ɗaa e liggey?'],
+    th_rain: ['La pluie est là !'], th_hot: ['Hannde ne wuli no feewi.'], th_cold: ['Hannde ene jaangi no feewi.'],
+    th_spr: ['La saison fraîche arrive.'], th_sum: ['Hannde ne wuli no feewi.'], th_aut: ['Dabbunde arii.'],
+    th_win: ['Dabbunde arii.'], th_cat: ['Pas de chat ici.'], th_bee: ['Les abeilles travaillent.'],
+    th_bird: ['Écoute les oiseaux.'], th_mor: ['Jam waali?'], th_eve: ['Yaa tawoy jam!'], th_tall: ['Les arbres grandissent doucement.'],
+    th_wet: ['Le sable a bien bu.'], th_phone: ['Pas de réseau ici en 2010.'], th_mowed: ['Tout est net.'],
+    rast_ende: ['Njehen!'], feed: ['À manger !'], scare: ['Ouste !'], deko: ['Joli !'], pond: ['Pas de mare ici.'],
+    rinse: ['Ndiyam nani.'], boar_schaden: ['La chèvre est entrée !'], boar_weg: ['Allez, dehors !'],
+    boar_zaun: ['La clôture tient bon.'], dig_corner: ['Bien retourné.'], bath: ['Un peu de fraîcheur.'], bath_move: ['Par ici.'],
+    nt_bau: ['L’enclos est prêt.'], nt_da: ['Bienvenue !'], nt_runde: ['Jam ñalli e mon!'], nt_ei: ['Les œufs du matin.'],
+    nt_streicheln: ['Doucement.'], nt_frei: ['Allez !'], nt_rein: ['Tout est propre.'], nt_putz: ['Propre !'],
+    nt_husch: ['Ouste !'], nt_fuchs: ['Attention aux chacals.'], nt_zaun: ['La clôture est vérifiée.'],
+    nt_weide: ['De bonnes gousses.'], nt_schur: ['Voilà.'], nt_wolle: ['Bien rangé.'], nt_kaese: ['Prêt !'],
+    nt_lock: ['Viens !'], nt_raupe: ['Pas ici.'], nt_laub: ['Des feuilles fraîches.'], nt_kokon: ['Bien.'],
+    nt_seide: ['Bien.'], nt_flug: ['Bon vol !'], nt_fuehr: ['Par ici.'], nt_raum: ['En place.'], nt_honig: ['Bien sucré !'],
+    nt_milben: ['On surveille.'], nt_futter: ['À table !'], nt_schwarm: ['Un essaim !'], nt_schwarm_weg: ['Parti !'],
+    th_watch: ['Je regarde pousser.'], gh_waerme: ['Pas de serre ici.'], gh_licht: ['Le soleil suffit.'],
+    gh_hummel: ['Les abeilles butinent.'], gh_pinsel: ['Doucement.'], gh_naehr: ['Ndiyam nani.'],
+    gh_arm: ['Nos mains suffisent.'], gh_aus: ['Fermé.'], gh_topf: ['De l’eau fraîche.'],
+    robo_neu: ['Pas de robot ici.'], robo_hallo: ['Jam tan.'], hydrant: ['Ndiyam nani.'], hyd_kuehl: ['Quelle fraîcheur !'],
+    nb_gruss: ['Jam ñalli e mon!'], nb_dank: ['A jaaraama.'], bombe: ['Des graines partout !'],
+    schoepf: ['Ndiyam nani.'], schoepf_da: ['Plein !'], axolotl: ['Pas de canal ici.'], dampf: ['Il fait assez chaud !'],
+    markt_los: ['En route pour le marché !'], markt_da: ['Mardi, jour de marché.'], jacke_an: ['La nuit fraîchit.'],
+    jacke_kalt: ['Hannde ene jaangi no feewi.'], jacke_aus: ['Hannde ne wuli no feewi.'], schneemann: ['Pas de neige ici !'],
+    schneemann_da: ['Jam tan.'], schneeball: ['Pas de neige ici.'], dusche: ['Un peu d’eau fraîche !'],
+    baden: ['Quelle fraîcheur !'], abkuehl: ['Vite, à l’ombre !']
+  }
+});
 const XOALT = 'Kommt erst mit den Spaniern über das Meer', XOOST = 'Wächst in Ostasien, von dort kommt noch niemand', xoAlle = (L, t) => Object.fromEntries(L.map((k) => [k, t]));
 const xoCapulin = () => { const t = maulbeere0(), J = JSON.parse(JSON.stringify(t.s).replace(/"weiss"/g, '"capulin"')); return Object.assign(t, { art: 'capulin', v: 'capulin', ul: 'saemling', x: 1, z: -4.5, s: J }); };
 REGDEF.xoc = (S) => ({
@@ -7637,6 +8079,7 @@ wege: [
     ñ: { t: 'Auf Nahuatl chimalxochitl, Schildblume. Die Kerne isst man geröstet.' }
   },
   gaeste: {
+    'à': 'Kommt aus Afrika und erst viel später über das Meer', 'â': 'Kommt aus Afrika und erst viel später über das Meer', 'ê': 'Kommt aus Afrika und erst viel später über das Meer', 'î': 'Kommt aus Afrika und erst viel später über das Meer', 'ô': 'Kommt aus der Alten Welt und erst nach 1521 hierher', 'û': 'Kommt aus Afrika und erst viel später über das Meer', 'ž': 'Wächst im heißen Tiefland, im kühlen Hochtal nicht üblich', mango: 'Kommt aus Asien und erst viel später über das Meer', orange: 'Kommt aus Asien und erst viel später über das Meer', jujube: 'Kommt aus der Alten Welt und erst viel später über das Meer', limette: 'Kommt aus Asien und erst viel später über das Meer',
     ...xoAlle([...'bMKCZSLUWDNJXAHVcmtshjqaferoEFóáöò'], XOALT), ...xoAlle([...'dyingúü'], XOOST), ...xoAlle(['apfel', 'birne', 'kirsche', 'zwetschge', 'olive', 'feige', 'zitrone', 'banane', 'pfirsich', 'maulbeere'], XOALT), ...xoAlle(['kaki', 'yuzu', 'ume'], XOOST),
     I: 'Große süße Paprika gibt es noch nicht, hier wachsen scharfe Chilis', P: 'Wächst weit im Süden in den Anden und kam nie bis hierher', R: 'Gartenerdbeeren entstehen erst viel später aus zwei Wildarten', Y: 'Zucchini züchtet man erst viel später in Italien', u: 'Wächst weit im Norden und kam nie bis hierher', G: 'Wächst wild weit im Norden, hier sät sie niemand', è: 'Kommt aus Afrika und erst mit den Schiffen über das Meer', ù: [100, 190]
   },
@@ -8098,7 +8541,7 @@ wege: [
 });
 Object.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });
 const REGK = REGIONS[PROFILE.reg] ? PROFILE.reg : 'sued', REG = REGIONS[REGK];
-ZVOR = (REG.jahr || 2026) - 2026; MVOR = (REG.jahrAb || 1) - 1; if (MVOR) REG.birds = REG.birds.map((b) => Object.assign({}, b, { p: dreh12(b.p) })); // Gartenjahr der Region (10-datum.js)
+ZVOR = (REG.jahr || 2026) - 2026; MVOR = (REG.jahrAb || 1) - 1; NORDJAHR = !!REG.nordjahr; if (MVOR) REG.birds = REG.birds.map((b) => Object.assign({}, b, { p: dreh12(b.p) })); // Gartenjahr der Region (10-datum.js)
 const regLocs = () => Object.keys(LOCS).filter((k) => LOCS[k].reg === REGK); // Standorte dieser Region
 const kabelDa = () => { if (!REG.nachbarn) return false; try { return !!GARD.kabel; } catch (e) { return false; } };
 const regCan = (k) => !REG.can || REG.can[k] !== false || (k === 'power' && kabelDa()); // Schalter der Region: lawn, power, tap (REGELWERK.md)
@@ -10392,7 +10835,10 @@ const KLIMA = {
   kanazawa: { tx: [5.2, 6.2, 10.8, 16.0, 21.7, 25.1, 28.7, 30.1, 25.9, 20.3, 14.7, 8.5], tn: [-1.7, -1.6, 1.6, 6.2, 12.0, 16.8, 21.8, 22.9, 18.4, 12.4, 6.8, 1.4], pr: [188, 141, 161, 149, 119, 147, 244, 222, 272, 185, 167, 227], rd: [24.6, 18.6, 17.8, 14.8, 12.5, 15.3, 17.9, 18.2, 16.7, 14.3, 17.3, 24.1], et: [1.0, 1.36, 2.17, 3.0, 3.93, 3.87, 3.95, 4.07, 3.0, 2.25, 1.51, 1.03], rh: [79, 76, 73, 72, 72, 78, 82, 79, 82, 78, 78, 80], storm: [0, 0, 0, 0, 0, 0, 0.05, 0.1, 0.2, 0.1, 0, 0] },
   morioka: { tx: [1.8, 2.9, 7.0, 14.4, 20.3, 24.1, 27.1, 28.5, 24.2, 17.8, 10.7, 4.3], tn: [-5.6, -5.0, -1.8, 3.4, 9.2, 14.1, 18.4, 19.2, 14.6, 7.7, 1.8, -2.8], pr: [51, 52, 82, 92, 108, 118, 186, 182, 156, 116, 86, 68], rd: [10.4, 9.2, 11.1, 10.2, 10.6, 10.5, 13.4, 12.1, 11.4, 10.1, 11.6, 12.1], et: [0.6, 0.9, 1.65, 2.7, 3.55, 3.45, 3.5, 3.7, 2.65, 1.75, 1.0, 0.55], rh: [74, 71, 67, 64, 67, 75, 81, 80, 79, 76, 75, 76], storm: [0, 0, 0, 0, 0, 0, 0.04, 0.12, 0.16, 0.08, 0, 0] },
   sendai: { tx: [5.4, 6.2, 9.8, 15.5, 20.3, 23.2, 26.6, 28.1, 24.5, 19.2, 13.5, 8.0], tn: [-1.5, -1.2, 1.4, 6.4, 11.7, 16.0, 20.0, 21.4, 17.6, 11.4, 5.5, 0.7], pr: [38, 38, 72, 96, 115, 145, 174, 165, 176, 136, 65, 42], rd: [5.6, 5.4, 7.6, 8.5, 9.6, 11.2, 13.4, 11.6, 11.4, 9.2, 6.8, 5.6], et: [0.95, 1.25, 2.0, 2.95, 3.55, 3.3, 3.4, 3.75, 2.8, 2.0, 1.3, 0.9], rh: [66, 64, 64, 66, 72, 80, 84, 83, 80, 74, 70, 68], storm: [0, 0, 0, 0, 0, 0, 0.04, 0.14, 0.18, 0.1, 0, 0] },
-  yamagata: { tx: [3.2, 4.3, 9.0, 16.6, 22.8, 26.2, 29.3, 30.8, 26.0, 19.5, 12.2, 5.8], tn: [-3.4, -3.1, -0.3, 4.6, 10.7, 15.7, 19.9, 20.9, 16.3, 9.5, 3.6, -0.9], pr: [84, 61, 66, 67, 81, 106, 165, 142, 126, 98, 76, 92], rd: [14.8, 11.8, 11.2, 8.8, 8.8, 9.8, 12.8, 10.6, 10.8, 10.2, 11.8, 15.4], et: [0.65, 0.95, 1.75, 2.9, 3.85, 3.75, 3.9, 4.15, 2.9, 1.85, 1.05, 0.6], rh: [80, 76, 71, 65, 66, 73, 78, 77, 79, 79, 80, 82], storm: [0, 0, 0, 0, 0, 0, 0.03, 0.1, 0.14, 0.08, 0, 0] }
+  yamagata: { tx: [3.2, 4.3, 9.0, 16.6, 22.8, 26.2, 29.3, 30.8, 26.0, 19.5, 12.2, 5.8], tn: [-3.4, -3.1, -0.3, 4.6, 10.7, 15.7, 19.9, 20.9, 16.3, 9.5, 3.6, -0.9], pr: [84, 61, 66, 67, 81, 106, 165, 142, 126, 98, 76, 92], rd: [14.8, 11.8, 11.2, 8.8, 8.8, 9.8, 12.8, 10.6, 10.8, 10.2, 11.8, 15.4], et: [0.65, 0.95, 1.75, 2.9, 3.85, 3.75, 3.9, 4.15, 2.9, 1.85, 1.05, 0.6], rh: [80, 76, 71, 65, 66, 73, 78, 77, 79, 79, 80, 82], storm: [0, 0, 0, 0, 0, 0, 0.03, 0.1, 0.14, 0.08, 0, 0] },
+  widou: { tx: [33.4, 36.1, 39.2, 41.6, 42.5, 40.1, 36.1, 34.3, 34.5, 38.2, 37.8, 34.6], tn: [17.1, 19.6, 22.5, 25.0, 26.8, 26.6, 25.4, 24.6, 24.1, 23.9, 20.5, 17.7], pr: [1, 1, 0, 0, 1, 18, 87, 152, 130, 30, 0, 1], rd: [0.3, 0.3, 0.3, 0.3, 0.3, 2, 7, 12, 10, 3, 0.3, 0.3], et: [6.3, 7.1, 7.9, 8.6, 8.9, 8.1, 6.8, 5.7, 5.3, 5.6, 5.8, 5.9], rh: [27, 27, 30, 36, 38, 47, 58, 67, 69, 54, 37, 31], wind: [1.5, 1.8, 2.0, 2.2, 1.8, 0.8, 0.2, 0.1, 0.1, 0.4, 1.0, 1.4] },
+  linguere: { tx: [32.7, 35.5, 37.4, 39.7, 40.8, 39.2, 35.8, 34.2, 34.5, 37.2, 36.1, 33.1], tn: [16.1, 17.8, 18.9, 21.1, 22.6, 24.0, 24.2, 24.1, 23.8, 22.8, 19.7, 16.7], pr: [1, 1, 0, 0, 1, 18, 87, 152, 130, 30, 0, 1], rd: [0.3, 0.3, 0.3, 0.3, 0.3, 2, 7, 12, 10, 3, 0.3, 0.3], et: [6.3, 7.1, 7.9, 8.6, 8.9, 8.1, 6.8, 5.7, 5.3, 5.6, 5.8, 5.9], rh: [27, 27, 30, 36, 38, 47, 58, 67, 69, 54, 37, 31], wind: [1.4, 1.7, 1.8, 2.0, 1.6, 0.7, 0.2, 0.1, 0.1, 0.4, 0.9, 1.3] },
+  matam: { tx: [33.8, 36.6, 40.0, 42.7, 43.7, 41.6, 37.5, 35.4, 35.9, 39.3, 38.3, 34.9], tn: [16.4, 18.8, 21.5, 24.8, 27.6, 27.9, 26.0, 25.0, 24.8, 24.8, 20.8, 17.5], pr: [0, 0, 0, 0, 2, 22, 95, 147, 99, 19, 0, 0], rd: [0.3, 0.3, 0.3, 0.3, 0.4, 2.5, 8, 12, 8, 2, 0.3, 0.3], et: [6.6, 7.4, 8.3, 9.1, 9.4, 8.6, 7.1, 5.9, 5.6, 6.0, 6.1, 6.2], rh: [25, 24, 26, 30, 33, 44, 57, 66, 67, 50, 34, 28], wind: [1.6, 1.9, 2.1, 2.4, 2.0, 0.9, 0.2, 0.1, 0.1, 0.5, 1.1, 1.5] }
 };
 const monVal = (a, d) => { const x = (d - 15.2) / 30.44, m = Math.floor(x), f = x - m, i = ((m % 12) + 12) % 12; return a[i] * (1 - f) + a[(i + 1) % 12] * f; };
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -10485,7 +10931,10 @@ const LOCS = {
   jamaicabay: { n: 'Jamaica Bay', lat: 40.64, lon: -73.83, reg: 'nyc', tz: -5, clim: KLIMA.jfk, pvm: [2.6, 3.4, 4.1, 4.5, 4.6, 4.7, 4.6, 4.5, 4.2, 3.5, 2.7, 2.3] },
   xochimilco: { n: 'Xochimilco', lat: 19.26, lon: -99.1, reg: 'xoc', tz: -6, clim: KLIMA.xochimilco },
   tlacopan: { n: 'Tlacopan', lat: 19.46, lon: -99.19, reg: 'xoc', tz: -6, clim: KLIMA.tlacopan },
-  milpaalta: { n: 'Malacachtepec', lat: 19.19, lon: -99.02, reg: 'xoc', tz: -6, clim: KLIMA.milpaalta }
+  milpaalta: { n: 'Malacachtepec', lat: 19.19, lon: -99.02, reg: 'xoc', tz: -6, clim: KLIMA.milpaalta },
+  widou: { n: 'Widou Thiengoly', lat: 15.99, lon: -15.32, reg: 'wid', tz: 0, clim: KLIMA.widou, pvm: [5.3, 5.9, 6.7, 7.1, 7.0, 6.6, 6.3, 6.1, 5.9, 5.8, 5.3, 4.9] },
+  linguere: { n: 'Linguère', lat: 15.39, lon: -15.12, reg: 'wid', tz: 0, clim: KLIMA.linguere, pvm: [5.3, 5.9, 6.7, 7.1, 7.0, 6.6, 6.3, 6.1, 5.9, 5.8, 5.3, 4.9] },
+  matam: { n: 'Matam', lat: 15.66, lon: -13.26, reg: 'wid', tz: 0, clim: KLIMA.matam, pvm: [5.5, 6.1, 6.9, 7.3, 7.2, 6.8, 6.4, 6.2, 6.0, 5.9, 5.4, 5.1] }
 };
 Object.values(LOCS).forEach((l) => { l.reg = l.reg || 'sued'; });
 Object.values(LOCS).forEach((l) => { const n = ((REGIONS[l.reg] || {}).jahrAb || 1) - 1; if (!n) return; l.pvm = dreh12(l.pvm, n); if (l.clim) l.clim = Object.fromEntries(Object.entries(l.clim).map(([k, a]) => [k, dreh12(a, n)])); });
@@ -10594,7 +11043,7 @@ const climNow = () => (LOCS[GARD.loc] || {}).clim;
 const frostSplit = () => { const C = climNow(); if (!C) return 190; if (C._split == null) { let b = 1, v = -99; for (let d = 1; d <= 365; d++) { const t = monVal(C.tx, d); if (t > v) { v = t; b = d; } } C._split = b; } return C._split; };
 const autumnFrom = () => (climNow() ? frostSplit() + 30 : 245);
 const HEAT = kat('HEAT', { W: 38, T: 34, U: 35, Y: 35, Q: 35, B: 32, b: 38, S: 29, N: 27, D: 29, K: 30, E: 30, F: 25, C: 32, X: 30, l: 35 });
-const heatDmg = (k, p, d) => { const H = HEAT[k], tx = WX.tmax[d]; if (!H || tx <= H || !climNow() || d < p.a + 10 || d > (p.e || 366)) return 0; return 0.025 * Math.min(2, (tx - H) / 2); };
+const heatDmg = (k, p, d) => { const H0 = HEAT[k], H = H0 ? H0 + ((REG.hitzeplus || {})[k] || 0) : 0, tx = WX.tmax[d]; if (!H || tx <= H || !climNow() || d < p.a + 10 || d > (p.e || 366)) return 0; return 0.025 * Math.min(2, (tx - H) / 2); };
 const autumnFrost = () => { if (WX._af == null) { WX._af = 367; for (let d = autumnFrom(); d <= 366; d++) if (WX.tmin[d] <= -1) { WX._af = d; break; } } return WX._af; };
 const WARMLIEB = 7, waermeF = (r, warm) => cl01(warm ? (r - 0.6) / 0.4 : (r - 0.3) / 0.7);
 const waermeSoll = (a, z, b) => { let s = 0; for (let d = a; d < Math.min(366, z); d++) s += Math.max(0, tRef(d) - b); return s; };
@@ -22344,7 +22793,8 @@ const WELT_REG = [
   { k: 'ke', local: 'Kenya ya Kati', de: 'Zentralkenia', land: 'Kenia', jahr: 2070, status: 'geplant', lat: -1.3, lon: 36.8, lx: 1016, ly: 526, al: 'start', pal: ['#e9e4d3', '#9e8c6b', '#d9bc8e', '#5a4332', '#b34c2e'], note: 'Ein Garten der Zukunft: Solardächer, Pflanztürme und Regenwasser für die ganze Nachbarschaft.' },
   { k: 'kl', local: 'കേരളം', de: 'Kerala', land: 'Indien', jahr: 1930, status: 'geplant', lat: 10.0, lon: 76.3, lx: 1188, ly: 484, al: 'start', pal: ['#d4e6e4', '#5c9382', '#c8d6a8', '#4e3c28', '#c45b2c'], note: 'Mehrstöckiger Agroforst-Hausgarten mit Kokospalme, Banane und Pfeffer.' },
   { k: 'xoc', local: 'Xochimilco', de: 'Xochimilco', land: 'Mexiko', status: 'gebaut', lat: 19.3, lon: -99.1, lx: 318, ly: 430, al: 'end', pal: ['#cfe4e2', '#4f8b7a', '#c9d6b2', '#3d3328', '#d47c2a'], note: 'Beetstreifen im See: Schlamm schöpfen, mit dem Boot zum Markt und ein Axolotl im klaren Kanal.' },
-  { k: 'aot', local: 'Waikato', de: 'Waikato', land: 'Neuseeland', jahr: 1660, status: 'geplant', lat: -37.8, lon: 175.3, lx: 1545, ly: 675, al: 'end', pal: ['#d5e4e8', '#5c7f67', '#cfd6c0', '#36332c', '#b88a2e'], note: 'Traditioneller Māori-Garten (māra kai) mit Kies-/Steinmulch, puke-Erdhügeln, rua-kūmara-Grube und Maramataka-Mondkalender.' }
+  { k: 'aot', local: 'Waikato', de: 'Waikato', land: 'Neuseeland', jahr: 1660, status: 'geplant', lat: -37.8, lon: 175.3, lx: 1545, ly: 675, al: 'end', pal: ['#d5e4e8', '#5c7f67', '#cfd6c0', '#36332c', '#b88a2e'], note: 'Traditioneller Māori-Garten (māra kai) mit Kies-/Steinmulch, puke-Erdhügeln, rua-kūmara-Grube und Maramataka-Mondkalender.' },
+  { k: 'wid', local: 'Widou Thiengoly', de: 'Ferlo', land: 'Senegal', jahr: 2010, status: 'gebaut', lat: 15.99, lon: -15.32, lx: 740, ly: 432, al: 'end', pal: ['#f0e6d2', '#c8a97e', '#e8d8b8', '#4a3d2e', '#2f4c7a'], note: 'Frauengarten im Sahel an der Grünen Mauer: Wasser aus dem Tiefbrunnen mit den Herden teilen, Tropfschläuche flicken und Bäume über Jahre ziehen.' }
 ];
 
 const weltDe = (r) => (r.de === r.local ? r.land : r.de + ', ' + r.land);

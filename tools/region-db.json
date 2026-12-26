@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.100",
-    "generatedAt": "2026-12-26T19:14:14.327Z",
+    "generatedAt": "2026-12-26T21:48:38.189Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -9,6 +9,7 @@
       "jp",
       "lig",
       "nyc",
+      "wid",
       "xoc"
     ]
   },
@@ -3333,6 +3334,17 @@
         "tank2Del": "Zweiten Tank abbauen"
       },
       "gaeste": {
+        "à": "Braucht viel mehr Sonne und Wärme als im Norden Islands",
+        "â": "Reift draußen nicht; zu kurz und zu kühl",
+        "ê": "Braucht langes Sahel-Sommerlicht",
+        "î": "Braucht tropische Wärme",
+        "ô": "Angepasste Sahel-Sorte, hier wachsen andere Kohlarten",
+        "û": "Braucht heiße Trockenzeit des Sahel",
+        "ž": "Reift im kühlen Norden nicht aus",
+        "mango": "Braucht frostfreies Tropenklima",
+        "orange": "Braucht mehr Winterwärme",
+        "jujube": "Wächst im trockenen Sahel, nicht im Nordatlantik",
+        "limette": "Hier zu kühl und zu dunkel",
         "õ": [
           1,
           300
@@ -7472,6 +7484,17 @@
         "tank2Del": "Zweites Fass abbauen"
       },
       "gaeste": {
+        "à": "Braucht heiße Trockenzeit, in Tōhoku zu feucht und zu kalt",
+        "â": "Die Sommer in Tōhoku sind zu kurz und zu feucht",
+        "ê": "Bittere Aubergine aus Westafrika, hier zu kalt im Winter",
+        "î": "Braucht tropische Wärme ohne Frost",
+        "ô": "Sahel-Sorte für die Trockenzeit, hier wachsen heimische Kohlsorten",
+        "û": "Sahel-Getreide, verträgt die Schneewinter nicht",
+        "ž": "Braucht lange heiße Sandböden",
+        "mango": "Erträgt den Schnee in Tōhoku nicht",
+        "orange": "Erträgt den Schneewinter nicht; hier wachsen Yuzu und Kaki",
+        "jujube": "Hier zu feucht im Sommer",
+        "limette": "Erträgt den Frost nicht",
         "õ": [
           142,
           168
@@ -11561,6 +11584,17 @@
         "tank2Del": "Zweite Zisterne schließen"
       },
       "gaeste": {
+        "à": "Wächst im trockenen Sahel, hier im Norden Italiens kaum bekannt",
+        "â": "Angepasste Sahel-Sorte; in Ligurien zu wenig Sandboden",
+        "ê": "Westafrikanische Aubergine, hier selten im Anbau",
+        "î": "Braucht tropische Wärme ohne kalte Winter",
+        "ô": "Sahel-Sorte; in Ligurien wachsen heimische Kohlarten",
+        "û": "Braucht heiße Regenzeit im Sahel",
+        "ž": "Braucht lange heiße Trockenzeit",
+        "mango": "Verträgt die kühlen Winternächte an der Riviera nicht",
+        "orange": "Hier wächst eher Zitrone auf den Terrassen",
+        "jujube": "Hier zu mild im Sommer und zu feucht im Herbst",
+        "limette": "Erträgt die kühlen Nächte im Winter schlecht",
         "õ": [
           100,
           175
@@ -15656,6 +15690,17 @@
         "tank2Del": "Zweites Fass abbauen"
       },
       "gaeste": {
+        "à": "Sahel-Kuhbohne, im Sommer von New York noch nicht üblich",
+        "â": "Sahel-Wassermelone, hier zu feucht und zu kühle Nächte",
+        "ê": "Westafrikanische Aubergine, 1970 im Viertel kaum zu finden",
+        "î": "Braucht tropische Wärme",
+        "ô": "Sahel-Sorte für die Trockenzeit",
+        "û": "Braucht trockenen Sandboden im Sahel",
+        "ž": "Braucht lange heiße Sandböden",
+        "mango": "Erträgt den Winterfrost in New York nicht",
+        "orange": "Erträgt den Winterfrost in New York nicht",
+        "jujube": "Im kalten Winter der Ostküste nicht heimisch",
+        "limette": "Erträgt den Winterfrost nicht",
         "õ": [
           132,
           170
@@ -19223,7 +19268,7 @@
           "chr": {
             "skin": 3,
             "hair": 4,
-            "hairC": 5,
+            "hairC": 4,
             "glasses": "rund",
             "topArt": "hemd",
             "top": 1,
@@ -19282,7 +19327,7 @@
           "chr": {
             "skin": 5,
             "hair": 0,
-            "hairC": 5,
+            "hairC": 4,
             "beard": "schnurrbart",
             "topArt": "hemd",
             "top": 3,
@@ -20077,6 +20122,2841 @@
       },
       "_file": "prototype/src/js/15-region-nyc.js"
     },
+    "wid": {
+      "n": "Ferlo",
+      "gardenName": "Widou Thiengoly",
+      "loc0": "widou",
+      "trees": [
+        "mango",
+        "orange",
+        "jujube",
+        "limette"
+      ],
+      "crops": [
+        "T",
+        "Z",
+        "e",
+        "C",
+        "P",
+        "S",
+        "è",
+        "é",
+        "W",
+        "ì",
+        "Q",
+        "B",
+        "l",
+        "m",
+        "à",
+        "â",
+        "ê",
+        "î",
+        "ô",
+        "û",
+        "ž"
+      ],
+      "tanks": [],
+      "komposte": [
+        "miete"
+      ],
+      "wald": {
+        "gummiakazie": {},
+        "wuestendattel": {},
+        "schirmakazie": {}
+      },
+      "huelle": {
+        "kasten": {
+          "farbe": "dunkelholz"
+        },
+        "tunnel": {
+          "farbe": "papier"
+        },
+        "haus": {
+          "form": "rohr",
+          "farbe": "dunkelholz"
+        }
+      },
+      "rankhilfen": [
+        "spalier",
+        "pyramide"
+      ],
+      "labels": {
+        "tank": "Wasserbecken",
+        "tankPl": "Wasserbecken",
+        "tankCrack": " Der Schlauch hat ein Leck.",
+        "tankAus": "aus dem Becken",
+        "tank2Add": "Becken vergrößern",
+        "tank2Del": "Becken verkleinern",
+        "huette": 1,
+        "giesser": [
+          "Die Frauen der Gruppe haben gegossen",
+          "Die Gruppe gießt mit",
+          "Die Montagsgruppe",
+          "Gruppe gießt mit",
+          "Die Gruppe gießt, wenn es zu trocken wird",
+          "Gießen"
+        ]
+      },
+      "gaeste": {
+        "b": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "M": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "K": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "R": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "L": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "E": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "F": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "G": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "U": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "Y": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "D": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "N": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "J": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "X": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "A": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "H": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "V": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "I": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "c": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "t": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "s": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "h": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "u": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "j": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "q": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ó": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "á": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ú": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ö": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "d": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "y": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "i": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "n": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "g": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ü": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "a": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "f": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "r": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "o": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "p": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ò": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ù": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ñ": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ź": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ĉ": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "õ": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ã": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ï": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ç": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ë": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ŕ": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "đ": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ć": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "apfel": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
+        "birne": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
+        "kirsche": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
+        "zwetschge": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
+        "kaki": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
+        "yuzu": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
+        "ume": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
+        "pfirsich": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
+        "maulbeere": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
+        "capulin": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
+        "olive": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
+        "feige": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
+        "zitrone": "Hier wächst stattdessen die kleine Limette (citron vert).",
+        "banane": "Braucht deutlich mehr Wasser, als das Becken hergibt",
+        "avocado": "Verträgt die trockene Hitze des Sahel nicht"
+      },
+      "win": {
+        "à": [
+          1,
+          31
+        ],
+        "î": [
+          1,
+          46
+        ],
+        "ž": [
+          1,
+          31
+        ],
+        "â": [
+          1,
+          62
+        ],
+        "û": [
+          325,
+          355
+        ],
+        "Z": [
+          93,
+          184
+        ],
+        "ô": [
+          124,
+          184
+        ],
+        "C": [
+          138,
+          184
+        ],
+        "P": [
+          138,
+          199
+        ],
+        "B": [
+          138,
+          168
+        ],
+        "W": [
+          124,
+          215
+        ],
+        "T": [
+          93,
+          200
+        ],
+        "e": [
+          93,
+          200
+        ],
+        "ê": [
+          1,
+          200
+        ],
+        "S": [
+          124,
+          243
+        ],
+        "è": [
+          185,
+          230
+        ],
+        "é": [
+          93,
+          210
+        ],
+        "ì": [
+          1,
+          90
+        ],
+        "Q": [
+          1,
+          65
+        ],
+        "l": [
+          1,
+          45
+        ],
+        "m": [
+          93,
+          220
+        ]
+      },
+      "cats": [],
+      "pets": {
+        "arten": [
+          "hund"
+        ],
+        "start": [
+          {
+            "sp": "hund",
+            "n": "Bilo",
+            "fur": "braun",
+            "ears": "steh",
+            "tail": "ringel"
+          }
+        ],
+        "def": {
+          "hund": {
+            "n": "Bilo",
+            "fur": "braun",
+            "ears": "steh",
+            "tail": "ringel"
+          }
+        },
+        "names": {
+          "hund": [
+            "Bilo",
+            "Diao",
+            "Mody",
+            "Sidi",
+            "Kader",
+            "Gata"
+          ]
+        }
+      },
+      "names": {
+        "figur": [
+          "Kumba",
+          "Penda",
+          "Aissata",
+          "Fatou",
+          "Mariama",
+          "Binta",
+          "Hawa",
+          "Aminata",
+          "Oumou",
+          "Dieynaba",
+          "Samba",
+          "Demba"
+        ]
+      },
+      "gesten": [
+        {
+          "k": "look",
+          "p": 1
+        },
+        {
+          "k": "scrape",
+          "p": 0.6
+        },
+        {
+          "k": "stretch",
+          "p": 0.4
+        },
+        {
+          "k": "werkzeug",
+          "p": 0.6
+        },
+        {
+          "k": "notiz",
+          "p": 0.5,
+          "ort": "beet"
+        },
+        {
+          "k": "ferne",
+          "p": 0.5,
+          "wetter": "trocken"
+        }
+      ],
+      "unkraut": {
+        "stark": 0.7,
+        "arten": [
+          {
+            "n": "Klettgras (cram-cram)",
+            "form": "gras",
+            "c": "ocker",
+            "von": 15,
+            "bis": 150,
+            "t": "Kommt nach dem Regen überall hoch und klebt an den Kleidern."
+          },
+          {
+            "n": "Sand-Portulak",
+            "form": "teppich",
+            "c": "maigruen",
+            "von": 20,
+            "bis": 180,
+            "t": "Hält die Feuchtigkeit im Sand und taugt als Tierfutter."
+          }
+        ]
+      },
+      "fauna": {
+        "bestaeuber": {
+          "k": "biene",
+          "n": "Sahel-Biene",
+          "pl": "Bienen",
+          "a": "Eine",
+          "d": "Die",
+          "t": "Besucht Akazien-, Mango- und Melonenblüten schon am frühen Morgen."
+        },
+        "laut": {
+          "k": "cicala",
+          "n": "Grille",
+          "pl": "Grillen",
+          "a": "Eine",
+          "d": "Die",
+          "t": "Zirpt in den warmen Nächten zwischen den Beeten und dem Stroh."
+        }
+      },
+      "start": {
+        "w": [
+          12,
+          16
+        ],
+        "d": [
+          10,
+          14
+        ],
+        "beete": [
+          3,
+          5
+        ],
+        "baeume": [
+          2,
+          5
+        ],
+        "abstand": 0.5,
+        "weg": 0.6,
+        "suedfrei": true
+      },
+      "momente": [
+        [
+          10,
+          "Erster Regen"
+        ],
+        [
+          45,
+          "Bäume pflanzen"
+        ],
+        [
+          100,
+          "Saat aus Dakar"
+        ],
+        [
+          160,
+          "Bissap pflücken"
+        ],
+        [
+          255,
+          "Mangoblüte"
+        ],
+        [
+          310,
+          "Die lange Hitze"
+        ]
+      ],
+      "robo": {},
+      "nutz": {
+        "ziege": {
+          "rasse": "Sahel-Ziege",
+          "t": "Schlank, genügsam, frisst auch Akazienschoten und Gartenreste.",
+          "zaun": "draht",
+          "milch": 0.6,
+          "farben": [
+            [
+              "creme",
+              "holz"
+            ],
+            [
+              "dunkelholz",
+              "creme"
+            ]
+          ],
+          "namen": [
+            "Korka",
+            "Yéro",
+            "Maimouna"
+          ]
+        },
+        "huhn": {
+          "rasse": "Dorfhuhn",
+          "t": "Scharrt im Schatten der Akazien und pickt Körnerreste.",
+          "farben": [
+            [
+              "ocker",
+              "dunkelholz",
+              "creme"
+            ],
+            [
+              "tinte",
+              "holz",
+              "creme"
+            ]
+          ],
+          "ei": "papier",
+          "stall": "holz",
+          "zaun": "draht",
+          "feind": "Schakal",
+          "namen": [
+            "Binta",
+            "Fatou",
+            "Aminata",
+            "Oumar",
+            "Aliou",
+            "Hawa"
+          ],
+          "leg": 0.45
+        }
+      },
+      "wege": [
+        {
+          "k": "sand",
+          "n": "Gestampfter Sand",
+          "t": "Fest getretene Wege zwischen den Beeten und unter den Bäumen.",
+          "bild": "erde",
+          "f": [
+            "#dba074",
+            "#8c5432"
+          ]
+        },
+        {
+          "k": "matte",
+          "n": "Strohmatte",
+          "t": "Aus trockenem Gras geflochten, für den Schattenplatz unter der Akazie.",
+          "bild": "matte",
+          "f": [
+            "#f0c49b",
+            "#f4c030"
+          ]
+        }
+      ],
+      "erweiterung": {
+        "n": "Neue Parzelle im Osten",
+        "t": "Hinter dem Zaun ist noch Sand. Pfosten, Draht, Tropfschläuche und Mist machen daraus neue Beete.",
+        "seite": "O",
+        "m": 4.5,
+        "bild": "macchia",
+        "wald": "gummiakazie",
+        "schritte": [
+          [
+            "any",
+            3,
+            "Pfosten setzen"
+          ],
+          [
+            "any",
+            2,
+            "Draht spannen"
+          ],
+          [
+            "any",
+            3,
+            "Schlauch legen"
+          ],
+          [
+            "any",
+            3,
+            "Sand mit Mist mischen"
+          ]
+        ]
+      },
+      "shedStyle": "kiste",
+      "shed": {
+        "wall": [
+          "wood"
+        ],
+        "roof": [
+          "gable"
+        ],
+        "cover": [
+          "tin"
+        ],
+        "door": [
+          "single"
+        ],
+        "win": [
+          "none"
+        ],
+        "col": {
+          "wall": [
+            "#8c5432"
+          ],
+          "roof": [
+            "#dba074"
+          ],
+          "door": [
+            "#543222"
+          ],
+          "trim": [
+            "#f4c030"
+          ]
+        },
+        "kit": {
+          "wall": "wood"
+        }
+      },
+      "can": {
+        "lawn": false,
+        "power": false,
+        "tap": false
+      },
+      "view": {
+        "az": 24
+      },
+      "edge": {},
+      "style": "papier",
+      "farben": {
+        "liste": [
+          "creme",
+          "lehm",
+          "holz",
+          "indigo",
+          "ocker",
+          "meer",
+          "schiefer",
+          "oliv",
+          "waldgruen",
+          "maigruen",
+          "zinnober",
+          "altrosa"
+        ],
+        "horizont": "lehm",
+        "ui": {
+          "ton": "creme",
+          "akzent": "indigo",
+          "gut": "waldgruen",
+          "gold": "ocker",
+          "wasser": "meer"
+        },
+        "abstrakt": {
+          "farben": [
+            "creme",
+            "lehm",
+            "indigo",
+            "ocker"
+          ],
+          "rasen": "lehm",
+          "horizont": "creme"
+        },
+        "kleid": {
+          "top": [
+            "creme",
+            "indigo",
+            "zinnober",
+            "ocker",
+            "altrosa",
+            "maigruen"
+          ],
+          "pantsC": [
+            "indigo",
+            "holz",
+            "schiefer",
+            "oliv",
+            "ocker",
+            "zinnober"
+          ],
+          "boots": [
+            "holz",
+            "schiefer",
+            "lehm",
+            "ocker",
+            "indigo",
+            "zinnober"
+          ]
+        }
+      },
+      "ground": {
+        "soil": [
+          "#dba074",
+          "#8c5432"
+        ],
+        "path": "#d9ccb0",
+        "lawn": {
+          "spr": "#dba074",
+          "sum": "#9ec466",
+          "aut": "#f4c030",
+          "win": "#dba074"
+        }
+      },
+      "scene": {
+        "sky": [
+          "#fae0c8",
+          "#d9ccb0"
+        ],
+        "hemi": [
+          "#fae0c8",
+          "#dba074"
+        ],
+        "sun": "#f4c030"
+      },
+      "props": {
+        "dielen": [
+          "#8c5432",
+          "#dba074",
+          "#543222"
+        ],
+        "wallStones": [
+          "#dba074",
+          "#d9ccb0",
+          "#8c5432"
+        ],
+        "barrel": "#2a4468",
+        "scareCoats": [
+          "#2a4468",
+          "#eb3626"
+        ],
+        "scareHats": [
+          "#f0c49b",
+          "#f4c030"
+        ]
+      },
+      "jahr": 2010,
+      "welt": "westafrika",
+      "monobloc": true,
+      "hedges": [],
+      "well": "oelschoepf",
+      "werkzeug": "terrakotta",
+      "scheuche": "sonnenhut",
+      "frei": {
+        "n": "Ferlo",
+        "was": [
+          "rank:pyramide",
+          "komp:miete"
+        ]
+      },
+      "deko": {
+        "holzbank": {
+          "form": "matte",
+          "n": "Sitzmatte",
+          "c": "#f0c49b",
+          "c2": "#2a4468"
+        },
+        "gelbebank": {
+          "n": "Bank aus Ästen",
+          "c": "#8c5432",
+          "c2": "#f4c030"
+        },
+        "brunnen": {
+          "n": "Wasserbecken",
+          "c": "#2a4468",
+          "c2": "#6fb0b5"
+        },
+        "kuebel": {
+          "n": "Tonschale",
+          "c": "#d45c2a",
+          "c2": "#dba074"
+        }
+      },
+      "chr": {
+        "hats": [
+          "kopftuch"
+        ],
+        "regen": {
+          "farbe": "indigo",
+          "schnitt": "matte",
+          "stiefel": "dunkelholz"
+        },
+        "def": {
+          "skin": 4,
+          "hair": 1,
+          "hairC": 0,
+          "top": 0,
+          "topArt": "hemd",
+          "over": "keins",
+          "overC": 0,
+          "pants": "rock",
+          "pantsC": 2,
+          "boots": 0,
+          "bootArt": "sandale",
+          "hat": "kopftuch",
+          "extra": "keins"
+        }
+      },
+      "anker": [
+        {
+          "k": "baum",
+          "max": 6
+        },
+        {
+          "k": "pfosten",
+          "max": 6
+        }
+      ],
+      "amb": [
+        {
+          "k": "pumpe",
+          "p": 0.8
+        },
+        {
+          "k": "rinder",
+          "p": 0.7
+        },
+        {
+          "k": "esel",
+          "p": 0.5
+        },
+        {
+          "k": "moerser",
+          "p": 0.6
+        },
+        {
+          "k": "trockenwind",
+          "p": 0.8
+        },
+        {
+          "k": "grille",
+          "p": 0.9
+        }
+      ],
+      "music": {
+        "voice": "hoddu",
+        "scale": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10
+        ],
+        "penta": [
+          0,
+          2,
+          4,
+          7,
+          9
+        ],
+        "progs": [
+          [
+            0,
+            4,
+            5,
+            4
+          ],
+          [
+            0,
+            3,
+            4,
+            0
+          ],
+          [
+            5,
+            4,
+            3,
+            0
+          ]
+        ],
+        "rootOff": -2,
+        "bpmScale": 0.92,
+        "densScale": 0.85,
+        "takt": 8,
+        "zweit": 2,
+        "weisen": [
+          {
+            "n": "Matin au puits",
+            "ak": [
+              0,
+              4,
+              5,
+              4
+            ],
+            "m": "0 . 2 4 5 . 4 . | 2 . 0 - 0 . 2 . | 4 . 5 7 5 . 4 . | 2 . . - 4 . 2 . | 5 . 4 2 0 . 2 . | 4 . . - 2 . 0 . | 2 . 4 2 0 . - . | 0 . . . - - - -"
+          },
+          {
+            "n": "Thé sous l’acacia",
+            "ak": [
+              0,
+              3,
+              4,
+              0
+            ],
+            "m": "4 . 5 4 2 . 0 . | 2 . 4 . 5 . - . | 7 . 5 4 2 . 4 . | 5 . . - 4 . 2 . | 0 . 2 4 2 . 0 . | 2 . . - - . 4 . | 5 . 4 2 0 . 2 . | 0 . . . - - - -"
+          },
+          {
+            "n": "Retour des troupeaux",
+            "ak": [
+              5,
+              4,
+              3,
+              0
+            ],
+            "m": "5 . 4 2 4 . 5 . | 7 . . - 5 . 4 . | 2 . 4 5 4 . 2 . | 0 . . - 2 . 4 . | 5 . 7 5 4 . 2 . | 4 . 2 0 2 . - . | 0 . 2 4 2 . 0 . | 0 . . . - - - -"
+          }
+        ]
+      },
+      "birdCalls": [
+        {
+          "k": "toko",
+          "p": 1.3
+        },
+        {
+          "k": "glanzstar",
+          "p": 1.2
+        },
+        {
+          "k": "palmtaube",
+          "p": 1
+        },
+        {
+          "k": "senegalracke",
+          "p": 0.8
+        },
+        {
+          "k": "weisskehlspint",
+          "p": 0.8
+        },
+        {
+          "k": "dotterweber",
+          "p": 0.9
+        }
+      ],
+      "say": {
+        "cover": [
+          "On couvre un peu."
+        ],
+        "empty": [
+          "Ndiyam alaa."
+        ],
+        "mend": [
+          "Plus une goutte perdue."
+        ],
+        "poop": [
+          "Merci, les vaches."
+        ],
+        "net": [
+          "On protège la récolte."
+        ],
+        "twigs": [
+          "Du petit bois."
+        ],
+        "nest": [
+          "Pour les oiseaux."
+        ],
+        "water": [
+          "Ndiyam nani."
+        ],
+        "spray": [
+          "Un peu de soin ce soir."
+        ],
+        "comp": [
+          "Du bon fumier pour le sable."
+        ],
+        "leaf": [
+          "Des feuilles pour le paillage."
+        ],
+        "braun": [
+          "Les feuilles sèchent."
+        ],
+        "kwasser": [
+          "Ndiyam nani."
+        ],
+        "weed": [
+          "Ça, c’est pour la chèvre."
+        ],
+        "slug": [
+          "Hop, dehors."
+        ],
+        "tie": [
+          "Bien attaché contre le vent."
+        ],
+        "fleece": [
+          "Protégé pour la nuit."
+        ],
+        "turn": [
+          "On retourne le tas."
+        ],
+        "roof": [
+          "À l’ombre sous le toit."
+        ],
+        "cut": [
+          "Une petite taille."
+        ],
+        "plant": [
+          "Allez, la pluie arrive."
+        ],
+        "clear": [
+          "On fait de la place."
+        ],
+        "pile": [
+          "Bien rangé."
+        ],
+        "done": [
+          "A jaaraama."
+        ],
+        "pre": [
+          "Les semis partent !"
+        ],
+        "Tcut": [
+          "On éclaire la couronne."
+        ],
+        "Tthin": [
+          "Moins de fruits, plus beaux."
+        ],
+        "TwaterT": [
+          "Ndiyam nani."
+        ],
+        "Tdisc": [
+          "La cuvette est prête."
+        ],
+        "Tstuetz": [
+          "Bien soutenu."
+        ],
+        "Tsturmobst": [
+          "On ramasse avant les chèvres."
+        ],
+        "TnetT": [
+          "Protégé des oiseaux."
+        ],
+        "TmulchT": [
+          "La paille garde la fraîcheur."
+        ],
+        "TfleeceT": [
+          "Contre le vent sec."
+        ],
+        "Tband": [
+          "En place."
+        ],
+        "Tleim": [
+          "Prêt."
+        ],
+        "Tfall": [
+          "On ramasse les fruits."
+        ],
+        "Trake": [
+          "Tout est propre."
+        ],
+        "Tmumien": [
+          "On enlève les fruits secs."
+        ],
+        "Tmonilia": [
+          "Mieux vaut retirer ça."
+        ],
+        "Tgraft": [
+          "Bien greffé."
+        ],
+        "Treiser": [
+          "Les jeunes rameaux."
+        ],
+        "tool_leiter": [
+          "L’échelle est prête."
+        ],
+        "tool_spaten": [
+          "Ko golle mawɗe."
+        ],
+        "tool_gabel": [
+          "Pour aérer le sable."
+        ],
+        "tool_rechen": [
+          "On nivelle le sable."
+        ],
+        "tool_vlies": [
+          "Pour l’ombre."
+        ],
+        "tool_kasten": [
+          "La caisse à outils."
+        ],
+        "tool_schlauch": [
+          "Goutte à goutte, ça suffit."
+        ],
+        "tool_kanne": [
+          "Ndiyam nani."
+        ],
+        "tool_schirm": [
+          "Un peu d’ombre."
+        ],
+        "tool_maeher": [
+          "Pas de pelouse ici."
+        ],
+        "pick": [
+          "Un panier pour chacune."
+        ],
+        "pet_own": [
+          "Jam waali?"
+        ],
+        "pet_dog": [
+          "Viens, Bilo."
+        ],
+        "build_go": [
+          "Njehen!"
+        ],
+        "build_wait": [
+          "Il faut attendre un peu."
+        ],
+        "rute": [
+          "Le sable est sec."
+        ],
+        "schutt": [
+          "On dégage."
+        ],
+        "schutt_weg": [
+          "C’est propre."
+        ],
+        "form_bau": [
+          "Un nouveau lit !"
+        ],
+        "jauche": [
+          "Bonne nourriture pour les plantes."
+        ],
+        "wald_pflanz": [
+          "Un arbre pour l’ombre."
+        ],
+        "huelle_bau": [
+          "Un abri léger."
+        ],
+        "hauf": [
+          "On butte les pommes de terre."
+        ],
+        "hzu": [
+          "Protégé du vent."
+        ],
+        "vorh": [
+          "Voilà le plan."
+        ],
+        "vorh_frage": [
+          "On commence ?"
+        ],
+        "build_weiter": [
+          "On continue !"
+        ],
+        "build_done": [
+          "A jaaraama."
+        ],
+        "pet": [
+          "Un bon compagnon."
+        ],
+        "th_gen": [
+          "No mbaɗ-ɗaa e liggey?"
+        ],
+        "th_rain": [
+          "La pluie est là !"
+        ],
+        "th_hot": [
+          "Hannde ne wuli no feewi."
+        ],
+        "th_cold": [
+          "Hannde ene jaangi no feewi."
+        ],
+        "th_spr": [
+          "La saison fraîche arrive."
+        ],
+        "th_sum": [
+          "Hannde ne wuli no feewi."
+        ],
+        "th_aut": [
+          "Dabbunde arii."
+        ],
+        "th_win": [
+          "Dabbunde arii."
+        ],
+        "th_cat": [
+          "Pas de chat ici."
+        ],
+        "th_bee": [
+          "Les abeilles travaillent."
+        ],
+        "th_bird": [
+          "Écoute les oiseaux."
+        ],
+        "th_mor": [
+          "Jam waali?"
+        ],
+        "th_eve": [
+          "Yaa tawoy jam!"
+        ],
+        "th_tall": [
+          "Les arbres grandissent doucement."
+        ],
+        "th_wet": [
+          "Le sable a bien bu."
+        ],
+        "th_phone": [
+          "Pas de réseau ici en 2010."
+        ],
+        "th_mowed": [
+          "Tout est net."
+        ],
+        "rast_ende": [
+          "Njehen!"
+        ],
+        "feed": [
+          "À manger !"
+        ],
+        "scare": [
+          "Ouste !"
+        ],
+        "deko": [
+          "Joli !"
+        ],
+        "pond": [
+          "Pas de mare ici."
+        ],
+        "rinse": [
+          "Ndiyam nani."
+        ],
+        "boar_schaden": [
+          "La chèvre est entrée !"
+        ],
+        "boar_weg": [
+          "Allez, dehors !"
+        ],
+        "boar_zaun": [
+          "La clôture tient bon."
+        ],
+        "dig_corner": [
+          "Bien retourné."
+        ],
+        "bath": [
+          "Un peu de fraîcheur."
+        ],
+        "bath_move": [
+          "Par ici."
+        ],
+        "nt_bau": [
+          "L’enclos est prêt."
+        ],
+        "nt_da": [
+          "Bienvenue !"
+        ],
+        "nt_runde": [
+          "Jam ñalli e mon!"
+        ],
+        "nt_ei": [
+          "Les œufs du matin."
+        ],
+        "nt_streicheln": [
+          "Doucement."
+        ],
+        "nt_frei": [
+          "Allez !"
+        ],
+        "nt_rein": [
+          "Tout est propre."
+        ],
+        "nt_putz": [
+          "Propre !"
+        ],
+        "nt_husch": [
+          "Ouste !"
+        ],
+        "nt_fuchs": [
+          "Attention aux chacals."
+        ],
+        "nt_zaun": [
+          "La clôture est vérifiée."
+        ],
+        "nt_weide": [
+          "De bonnes gousses."
+        ],
+        "nt_schur": [
+          "Voilà."
+        ],
+        "nt_wolle": [
+          "Bien rangé."
+        ],
+        "nt_kaese": [
+          "Prêt !"
+        ],
+        "nt_lock": [
+          "Viens !"
+        ],
+        "nt_raupe": [
+          "Pas ici."
+        ],
+        "nt_laub": [
+          "Des feuilles fraîches."
+        ],
+        "nt_kokon": [
+          "Bien."
+        ],
+        "nt_seide": [
+          "Bien."
+        ],
+        "nt_flug": [
+          "Bon vol !"
+        ],
+        "nt_fuehr": [
+          "Par ici."
+        ],
+        "nt_raum": [
+          "En place."
+        ],
+        "nt_honig": [
+          "Bien sucré !"
+        ],
+        "nt_milben": [
+          "On surveille."
+        ],
+        "nt_futter": [
+          "À table !"
+        ],
+        "nt_schwarm": [
+          "Un essaim !"
+        ],
+        "nt_schwarm_weg": [
+          "Parti !"
+        ],
+        "th_watch": [
+          "Je regarde pousser."
+        ],
+        "gh_waerme": [
+          "Pas de serre ici."
+        ],
+        "gh_licht": [
+          "Le soleil suffit."
+        ],
+        "gh_hummel": [
+          "Les abeilles butinent."
+        ],
+        "gh_pinsel": [
+          "Doucement."
+        ],
+        "gh_naehr": [
+          "Ndiyam nani."
+        ],
+        "gh_arm": [
+          "Nos mains suffisent."
+        ],
+        "gh_aus": [
+          "Fermé."
+        ],
+        "gh_topf": [
+          "De l’eau fraîche."
+        ],
+        "robo_neu": [
+          "Pas de robot ici."
+        ],
+        "robo_hallo": [
+          "Jam tan."
+        ],
+        "hydrant": [
+          "Ndiyam nani."
+        ],
+        "hyd_kuehl": [
+          "Quelle fraîcheur !"
+        ],
+        "nb_gruss": [
+          "Jam ñalli e mon!"
+        ],
+        "nb_dank": [
+          "A jaaraama."
+        ],
+        "bombe": [
+          "Des graines partout !"
+        ],
+        "schoepf": [
+          "Ndiyam nani."
+        ],
+        "schoepf_da": [
+          "Plein !"
+        ],
+        "axolotl": [
+          "Pas de canal ici."
+        ],
+        "dampf": [
+          "Il fait assez chaud !"
+        ],
+        "markt_los": [
+          "En route pour le marché !"
+        ],
+        "markt_da": [
+          "Mardi, jour de marché."
+        ],
+        "jacke_an": [
+          "La nuit fraîchit."
+        ],
+        "jacke_kalt": [
+          "Hannde ene jaangi no feewi."
+        ],
+        "jacke_aus": [
+          "Hannde ne wuli no feewi."
+        ],
+        "schneemann": [
+          "Pas de neige ici !"
+        ],
+        "schneemann_da": [
+          "Jam tan."
+        ],
+        "schneeball": [
+          "Pas de neige ici."
+        ],
+        "dusche": [
+          "Un peu d’eau fraîche !"
+        ],
+        "baden": [
+          "Quelle fraîcheur !"
+        ],
+        "abkuehl": [
+          "Vite, à l’ombre !"
+        ]
+      },
+      "water": {
+        "quellen": [
+          {
+            "k": "becken",
+            "n": "Wasserbecken",
+            "art": "bach",
+            "foerder": "keine",
+            "t": "Wird nachts aus dem Tiefbrunnen gefüllt und morgens geteilt."
+          }
+        ],
+        "geraete": [
+          {
+            "k": "schlauch",
+            "n": "Tropfschlauch",
+            "foerder": "selbst",
+            "eff": 0.9,
+            "quellen": [
+              "becken"
+            ]
+          },
+          {
+            "k": "kanne",
+            "n": "Gießkanne",
+            "foerder": "hand",
+            "eff": 0.75,
+            "quellen": [
+              "becken"
+            ]
+          }
+        ]
+      },
+      "ziel": "Teil das Wasser mit den Herden und leg jeder Frau der Gruppe einen Korb hin.",
+      "intro": [
+        [
+          "Willkommen in Widou Thiengoly",
+          "Ferlo, Senegal, 2010. Ein Frauengarten am Südrand der Sahara. Alle Arbeit gehört der Gruppe, und die Ernte wird gerecht geteilt."
+        ],
+        [
+          "Eine Nacht Wasser",
+          "Das Becken füllt sich nachts aus dem Tiefbrunnen. Morgens teilst du es zwischen Beeten und Tränke. Die Herden danken es mit Mist."
+        ]
+      ],
+      "gefaess": {
+        "beet": "weidenkorb",
+        "baum": "sack"
+      },
+      "pause": {
+        "n": "Tee unter der Akazie",
+        "kopf": "Ataaye in drei Runden",
+        "ort": [
+          "bank",
+          "schwelle"
+        ],
+        "heiss": [
+          "bank",
+          "schwelle"
+        ],
+        "regen": [
+          "schwelle"
+        ],
+        "schatten": 30,
+        "dauer": [
+          20,
+          45
+        ],
+        "essen": [
+          "niebe",
+          "wassermelone",
+          "beignet"
+        ],
+        "trinken": [
+          "ataaye",
+          "tufam"
+        ],
+        "sprueche": [
+          "Fad ataaye!",
+          "Ndaa kaas maa.",
+          "Mi haarii.",
+          "Jam tan.",
+          "Hannde ne wuli no feewi.",
+          "Dabbunde arii."
+        ]
+      },
+      "feste": [
+        {
+          "d": 45,
+          "n": "Tag der Bäume",
+          "bau": [
+            "fahnen"
+          ],
+          "farben": [
+            "waldgruen",
+            "ocker"
+          ],
+          "t": "Die Gruppe setzt junge Akazien an den Zaun und gießt jeden Setzling gemeinsam.",
+          "say": "Ko golle mawɗe."
+        },
+        {
+          "d": 72,
+          "n": "Korité (Ende des Fastens)",
+          "gross": true,
+          "bau": [
+            "wimpel",
+            "tafel"
+          ],
+          "farben": [
+            "indigo",
+            "zinnober",
+            "ocker"
+          ],
+          "kleid": {
+            "n": "Festkleid",
+            "an": {
+              "topArt": "hemd",
+              "pattern": "uni",
+              "hat": "kopftuch"
+            }
+          },
+          "t": "Neue Stoffe, gemeinsames Essen und Tee in drei Runden.",
+          "say": "Jam ñalli e mon!",
+          "dank": "A jaaraama!"
+        },
+        {
+          "d": 140,
+          "n": "Tabaski",
+          "gross": true,
+          "bau": [
+            "tafel",
+            "laternen"
+          ],
+          "farben": [
+            "creme",
+            "zinnober",
+            "indigo"
+          ],
+          "t": "Die Großfamilie trifft sich, es wird geteilt und bis in den Abend erzählt.",
+          "say": "Bisimilla! Joodo!",
+          "dank": "Mi haarii."
+        },
+        {
+          "d": 215,
+          "n": "Großer Teiltag",
+          "bau": [
+            "wimpel",
+            "melonen"
+          ],
+          "farben": [
+            "ocker",
+            "maigruen"
+          ],
+          "t": "Zwiebeln, Kohl und Tomaten sind reif: Jede Frau nimmt ihren gleichen Korb mit.",
+          "say": "Un panier pour chacune."
+        }
+      ],
+      "geschichte": {
+        "n": "Die Montagsgruppe von Widou",
+        "ende": "Großer Teiltag",
+        "fertig": "Die Bäume werfen Schatten, die Körbe sind voll und die Herden finden Wasser.",
+        "warte": "Die nächsten Beete reifen in der kühlen Zeit.",
+        "kapitel": [
+          {
+            "auf": "Juli 2010: Der Zaun steht, der Sand ist leer. Wir säen Kuhbohnen in den ersten Regen.",
+            "t": "Die ersten Schoten sind reif.",
+            "zu": "Der Garten lebt.",
+            "bau": [
+              "fahnen"
+            ],
+            "sagt": [
+              [
+                "Kumba",
+                "Jam waali? On est prêtes."
+              ],
+              [
+                "Penda",
+                "Das Wasser macht den Sand weich."
+              ]
+            ]
+          },
+          {
+            "auf": "Oktober: Die Saat aus Dakar ist angekommen. Jetzt beginnt die kühle Zeit.",
+            "t": "Die ersten Tomaten und Zwiebeln reifen.",
+            "zu": "Alle arbeiten Hand in Hand.",
+            "bau": [
+              "wimpel"
+            ],
+            "sagt": [
+              [
+                "Demba",
+                "Ndiyam nani!"
+              ],
+              [
+                "Aissata",
+                "Die Karren warten an der Tränke."
+              ]
+            ]
+          },
+          {
+            "auf": "Januar: Alle vier Wochen ist Teiltag, jede Frau bekommt denselben Korb.",
+            "t": "Zehn Kilo und fünf Gerichte sind zusammen.",
+            "zu": "Auch die Lager draußen essen mit.",
+            "bau": [
+              "tafel"
+            ],
+            "sagt": [
+              [
+                "Kumba",
+                "Un panier pour chacune."
+              ],
+              [
+                "Samba",
+                "Danke für den Rest fürs Vieh."
+              ]
+            ]
+          },
+          {
+            "auf": "Das Jahr geht um: Bäume brauchen Geduld, jedes Jahr werden sie ein Stück höher.",
+            "t": "Das zweite Jahr im Ferlo beginnt.",
+            "zu": "Die Gruppe trägt den Garten weiter.",
+            "bau": [
+              "laternen"
+            ],
+            "sagt": [
+              [
+                "Penda",
+                "Fad ataaye!"
+              ],
+              [
+                "Kumba",
+                "A jaaraama!"
+              ]
+            ]
+          }
+        ]
+      },
+      "recipes": [
+        [
+          "niebesalat",
+          "Kuhbohnensalat (Ñebbe)",
+          {
+            "à": 0.4,
+            "Z": 0.15,
+            "T": 0.2
+          }
+        ],
+        [
+          "thieboudieune",
+          "Thiébou Dieune",
+          {
+            "ô": 0.5,
+            "C": 0.3,
+            "ê": 0.25,
+            "T": 0.25,
+            "Z": 0.15
+          }
+        ],
+        [
+          "ngurbaan",
+          "Ngurbaan (Hirse & Bissap)",
+          {
+            "û": 0.25,
+            "î": 0.15,
+            "ž": 0.1
+          }
+        ],
+        [
+          "domoda",
+          "Domoda (Erdnusssoße)",
+          {
+            "ž": 0.2,
+            "T": 0.25,
+            "Z": 0.15,
+            "C": 0.2
+          }
+        ],
+        [
+          "mbahaal",
+          "Mbahaal (Reis & Erdnuss)",
+          {
+            "ž": 0.2,
+            "à": 0.15,
+            "î": 0.1
+          }
+        ],
+        [
+          "okrasosse",
+          "Okrasoße",
+          {
+            "è": 0.4,
+            "Z": 0.15,
+            "T": 0.2
+          }
+        ],
+        [
+          "laro",
+          "Laro (Hirse & Bissap)",
+          {
+            "û": 0.25,
+            "î": 0.15,
+            "ž": 0.1
+          }
+        ],
+        [
+          "hirsecouscous",
+          "Hirsecouscous mit Okra",
+          {
+            "û": 0.3,
+            "è": 0.3,
+            "Z": 0.1
+          }
+        ],
+        [
+          "bohnensalat",
+          "Bohnensalat mit Karotte",
+          {
+            "B": 0.35,
+            "C": 0.25,
+            "Lm": 0.1
+          }
+        ],
+        [
+          "ndambe",
+          "Ndambe (Kuhbohneneintopf)",
+          {
+            "à": 0.4,
+            "Z": 0.2,
+            "T": 0.25
+          }
+        ],
+        [
+          "thiakry",
+          "Thiakry (Hirse & Milch)",
+          {
+            "û": 0.25,
+            "Mg": 0.2
+          }
+        ],
+        [
+          "latchiri",
+          "Latchiri (Hirsecouscous)",
+          {
+            "û": 0.3,
+            "à": 0.1
+          }
+        ],
+        [
+          "hirsebrei",
+          "Dünner Hirsebrei",
+          {
+            "û": 0.25,
+            "Or": 0.15
+          }
+        ],
+        [
+          "baobabbrei",
+          "Hirsebrei mit Limette",
+          {
+            "û": 0.25,
+            "Lm": 0.1
+          }
+        ],
+        [
+          "bissapsosse",
+          "Bissapblättersoße",
+          {
+            "î": 0.3,
+            "Z": 0.15,
+            "ž": 0.1
+          }
+        ],
+        [
+          "blaettersosse",
+          "Blättersoße mit Erdnuss",
+          {
+            "à": 0.25,
+            "ž": 0.2,
+            "Z": 0.1
+          }
+        ],
+        [
+          "tomatenzwiebel",
+          "Tomaten-Zwiebel-Soße",
+          {
+            "T": 0.5,
+            "Z": 0.3,
+            "é": 0.05
+          }
+        ],
+        [
+          "bissapokra",
+          "Bissapblätter mit Okra",
+          {
+            "î": 0.25,
+            "è": 0.3,
+            "Z": 0.1
+          }
+        ],
+        [
+          "niiri",
+          "Ñiiri mit Jaxatu-Soße",
+          {
+            "û": 0.35,
+            "ê": 0.3,
+            "Z": 0.15
+          }
+        ],
+        [
+          "bissaptrank",
+          "Bissap-Getränk",
+          {
+            "î": 0.2,
+            "m": 0.05,
+            "Lm": 0.1
+          }
+        ],
+        [
+          "ngalakh",
+          "Ngalakh",
+          {
+            "û": 0.25,
+            "ž": 0.15,
+            "Or": 0.15
+          }
+        ],
+        [
+          "ataaye",
+          "Ataaye (Tee in drei Runden)",
+          {
+            "m": 0.08
+          }
+        ],
+        [
+          "beignets",
+          "Beignets vom Markt",
+          {
+            "û": 0.2,
+            "Mg": 0.2
+          }
+        ]
+      ],
+      "kueche": {
+        "niebesalat": [
+          [
+            "400 g Kuhbohnen",
+            "150 g Zwiebeln",
+            "200 g Tomaten",
+            "2 EL Öl, Limette, Salz"
+          ],
+          [
+            "Kuhbohnen gründlich und ganz durchkochen.",
+            "Zwiebeln und Tomaten fein würfeln.",
+            "Alles warm mit Öl und Limette mischen."
+          ],
+          "https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf"
+        ],
+        "thieboudieune": [
+          [
+            "500 g Kohlkopf",
+            "300 g Karotten",
+            "250 g Jaxatu",
+            "250 g Tomaten, 150 g Zwiebeln",
+            "400 g Fisch, 400 g Reis"
+          ],
+          [
+            "Fisch mit Tomaten und Zwiebeln in Öl anbraten.",
+            "Gemüse im Sud weich kochen und herausnehmen.",
+            "Reis im kräftigen Gemüsesud garen."
+          ],
+          "https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf"
+        ],
+        "ngurbaan": [
+          [
+            "250 g Perlhirse",
+            "150 g Bissap",
+            "100 g Erdnüsse",
+            "1 l Wasser, Salz"
+          ],
+          [
+            "Wasser aufkochen und Hirsegrütze einrühren.",
+            "Geriebene Erdnüsse und Bissap zufügen.",
+            "Langsam zu einem dicken Brei köcheln."
+          ],
+          "https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf"
+        ],
+        "domoda": [
+          [
+            "200 g Erdnussmus",
+            "250 g Tomaten",
+            "150 g Zwiebeln",
+            "200 g Karotten, 800 ml Wasser"
+          ],
+          [
+            "Zwiebeln und Tomaten anschwitzen.",
+            "Erdnussmus mit Wasser glattrühren und aufkochen.",
+            "Karotten darin weich schmoren."
+          ],
+          "https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf"
+        ],
+        "mbahaal": [
+          [
+            "200 g Erdnusspulver",
+            "150 g Kuhbohnen",
+            "100 g Bissap",
+            "300 g Reis"
+          ],
+          [
+            "Kuhbohnen weich kochen.",
+            "Reis mit Bissap und Erdnusspulver dazugeben.",
+            "Bei kleiner Hitze ausquellen lassen."
+          ],
+          "https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf"
+        ],
+        "okrasosse": [
+          [
+            "400 g Okra",
+            "150 g Zwiebeln",
+            "200 g Tomaten",
+            "500 ml Wasser, Öl"
+          ],
+          [
+            "Okra in dünne Scheiben schneiden.",
+            "Zwiebeln und Tomaten in Öl dünsten.",
+            "Okra zugeben und 15 Minuten köcheln."
+          ],
+          "https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf"
+        ],
+        "laro": [
+          [
+            "250 g Perlhirse",
+            "150 g Bissapblätter",
+            "100 g Erdnüsse",
+            "1 l Wasser"
+          ],
+          [
+            "Hirse grob schroten und in Wasser kochen.",
+            "Bissapblätter und zerstampfte Erdnüsse einrühren.",
+            "Warm in einer Schüssel servieren."
+          ],
+          "https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf"
+        ],
+        "hirsecouscous": [
+          [
+            "300 g Hirsegrieß",
+            "300 g Okra",
+            "100 g Zwiebeln",
+            "Salz, Wasser"
+          ],
+          [
+            "Hirsegrieß dämpfen, bis er locker ist.",
+            "Okra mit Zwiebeln zu einer Soße kochen.",
+            "Soße über den Couscous geben."
+          ],
+          "https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf"
+        ],
+        "bohnensalat": [
+          [
+            "350 g grüne Bohnen",
+            "250 g Karotten",
+            "1 Limette",
+            "2 EL Öl, Salz"
+          ],
+          [
+            "Bohnen gründlich durchkochen.",
+            "Karotten fein raspeln.",
+            "Mit Limettensaft und Öl anmachen."
+          ],
+          "https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf"
+        ],
+        "ndambe": [
+          [
+            "400 g Kuhbohnen",
+            "200 g Zwiebeln",
+            "250 g Tomaten",
+            "2 EL Öl, Gewürze"
+          ],
+          [
+            "Kuhbohnen über Nacht einweichen und weich kochen.",
+            "Zwiebeln und Tomaten anbraten.",
+            "Alles zusammen dicklich einköcheln."
+          ],
+          "https://www.internationalcuisine.com/ndambe/"
+        ],
+        "thiakry": [
+          [
+            "250 g Perlhirse",
+            "400 ml Sauermilch (abgekocht/erhitzt)",
+            "200 g Mango",
+            "2 EL Zucker"
+          ],
+          [
+            "Hirse dämpfen und abkühlen lassen.",
+            "Erhitzte, abgekühlte Sauermilch süßen.",
+            "Mit Mangostücken mischen."
+          ],
+          "https://www.internationalcuisine.com/thiakry/"
+        ],
+        "latchiri": [
+          [
+            "300 g Hirsecouscous",
+            "100 g Kuhbohnen",
+            "500 ml Milch (erhitzt)",
+            "120 ml Wasser"
+          ],
+          [
+            "Hirsecouscous in zwei Runden dämpfen.",
+            "Kuhbohnen getrennt gar kochen.",
+            "Mit erhitzter Milch servieren."
+          ],
+          "https://www.my-gambia.com/mymagazine/traditional-recipe-latchiri/"
+        ],
+        "hirsebrei": [
+          [
+            "250 g Perlhirsemehl",
+            "1 l Wasser",
+            "150 g Orange",
+            "Zucker nach Geschmack"
+          ],
+          [
+            "Wasser aufkochen und Hirsemehl einrühren.",
+            "15 Minuten leicht köcheln lassen.",
+            "Mit Orangensaft abschmecken."
+          ],
+          "https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/Gambia04082011.pdf"
+        ],
+        "baobabbrei": [
+          [
+            "250 g Perlhirsemehl",
+            "1 l Wasser",
+            "1 Limette",
+            "2 EL Zucker"
+          ],
+          [
+            "Brei glatt rühren und aufkochen.",
+            "Vom Herd nehmen und kurz quellen lassen.",
+            "Mit Limette und Zucker verfeinern."
+          ],
+          "https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/Gambia04082011.pdf"
+        ],
+        "bissapsosse": [
+          [
+            "300 g Bissapblätter",
+            "150 g Zwiebeln",
+            "100 g Erdnüsse",
+            "300 ml Wasser"
+          ],
+          [
+            "Bissapblätter waschen und fein schneiden.",
+            "Mit Zwiebeln in Wasser weich kochen.",
+            "Erdnussmus einrühren und eindicken."
+          ],
+          "https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/Gambia04082011.pdf"
+        ],
+        "blaettersosse": [
+          [
+            "250 g Kuhbohnenblätter",
+            "200 g Erdnussmus",
+            "100 g Zwiebeln",
+            "500 ml Wasser"
+          ],
+          [
+            "Blätter grob hacken und in Wasser garen.",
+            "Erdnussmus glattrühren und unterziehen.",
+            "10 Minuten sanft köcheln."
+          ],
+          "https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/Gambia04082011.pdf"
+        ],
+        "tomatenzwiebel": [
+          [
+            "500 g Tomaten",
+            "300 g Zwiebeln",
+            "1 Chili",
+            "3 EL Öl, Salz"
+          ],
+          [
+            "Zwiebeln in Öl goldgelb schmoren.",
+            "Tomaten und Chili fein geschnitten zugeben.",
+            "Offen einkochen, bis die Soße sämig ist."
+          ],
+          "https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/Gambia04082011.pdf"
+        ],
+        "bissapokra": [
+          [
+            "250 g Bissapblätter",
+            "300 g Okra",
+            "100 g Zwiebeln",
+            "300 ml Wasser"
+          ],
+          [
+            "Okra in Ringe, Bissapblätter in Streifen schneiden.",
+            "Zwiebeln andünsten und mit Wasser ablöschen.",
+            "Beides 12 Minuten sanft kochen."
+          ],
+          "https://www.my-gambia.com/mymagazine/recipe_bissap-side-sauce/"
+        ],
+        "niiri": [
+          [
+            "350 g Perlhirsemehl",
+            "300 g Jaxatu",
+            "150 g Zwiebeln",
+            "1 l Wasser"
+          ],
+          [
+            "Hirsemehl in kochendes Wasser zu festem Brei rühren.",
+            "Jaxatu mit Zwiebeln zu einer würzigen Soße schmoren.",
+            "Gemeinsam aus der Schüssel servieren."
+          ],
+          "https://fsi-languages.yojik.eu/languages/PeaceCorps/Pulaar-General/ED290339.pdf"
+        ],
+        "bissaptrank": [
+          [
+            "80 g getrocknete Bissapkelche",
+            "1,5 l abgekochtes Wasser",
+            "150 g Zucker",
+            "Minze, Limettensaft"
+          ],
+          [
+            "Wasser abkochen und Kelche 20 Minuten ziehen lassen.",
+            "Durchseihen und Zucker einrühren.",
+            "Mit Minze und Limette kalt servieren."
+          ],
+          "https://www.nkosiagro.com/blogs/culture-africaine/recette-bissap"
+        ],
+        "ngalakh": [
+          [
+            "250 g Hirsegrieß",
+            "125 g Erdnussmus",
+            "125 g Zucker",
+            "150 g Orange"
+          ],
+          [
+            "Hirsegrieß dämpfen und abkühlen lassen.",
+            "Erdnussmus mit Orangensaft und Zucker cremig rühren.",
+            "Alles locker vermengen."
+          ],
+          "https://senego.com/ngalakh-senegalais-savourez-cette-recette-traditionnelle-de-paques-aux-arachides-et-millet_1537912.html"
+        ],
+        "ataaye": [
+          [
+            "15 g grüner Tee",
+            "700 ml abgekochtes Wasser",
+            "60 g Zucker",
+            "frische Minze"
+          ],
+          [
+            "Erste Runde stark und bitter aufgießen.",
+            "Zweite Runde mit mehr Zucker und Minze.",
+            "Dritte Runde süß und aus der Höhe eingießen."
+          ],
+          "https://au-senegal.com/ataya-le-the-a-la-menthe-a-la-senegalaise,12392.html"
+        ],
+        "beignets": [
+          [
+            "200 g Hirsemehl",
+            "200 g Weizenmehl",
+            "300 ml Wasser",
+            "100 g Zucker, Öl zum Ausbacken"
+          ],
+          [
+            "Mehl, Zucker und Wasser zu glattem Teig rühren.",
+            "Kleine Kugeln in heißem Öl goldbraun backen.",
+            "Warm mit reifer Mango essen."
+          ],
+          "https://au-senegal.com/beignets-dougoup,15786.html"
+        ]
+      },
+      "haltbar": {
+        "ort": "sonne",
+        "n": "Sonnentrocknen",
+        "t": "Bissapkelche und Kuhbohnen trocknen in der Sonne.",
+        "sachen": [
+          {
+            "id": "bissap",
+            "n": "Getrockneter Bissap",
+            "t": "Rote Kelche für Tee.",
+            "k": "î",
+            "kg": 0.2,
+            "tage": 4,
+            "von": 120,
+            "bis": 300,
+            "c": "zinnober",
+            "form": "bund",
+            "say": "Prêt pour le bissap !"
+          }
+        ]
+      },
+      "birds": [
+        {
+          "k": "senegalracke",
+          "n": "Senegalracke",
+          "pl": "Senegalracken",
+          "ro": [
+            "wurm"
+          ],
+          "p": [
+            0.5,
+            0.5,
+            0.5,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.5,
+            0.5
+          ],
+          "wo": "sitz",
+          "pt": 2,
+          "t": "Türkisblaue Flügel, langer Schwanz. Wartet auf dem Zaunpfahl auf Heuschrecken."
+        },
+        {
+          "k": "weisskehlspint",
+          "n": "Weißkehlspint",
+          "pl": "Weißkehlspinte",
+          "ro": [
+            "laus"
+          ],
+          "p": [
+            0.65,
+            0.65,
+            0.65,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.65,
+            0.65
+          ],
+          "wo": "luft",
+          "pt": 2,
+          "t": "Fängt Insekten im Flug und ruft hoch über den Akazien."
+        },
+        {
+          "k": "toko",
+          "n": "Rotschnabeltoko",
+          "pl": "Rotschnabeltokos",
+          "ro": [
+            "wurm"
+          ],
+          "p": [
+            0.6,
+            0.6,
+            0.6,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.6,
+            0.6
+          ],
+          "wo": "sitz",
+          "pt": 2,
+          "t": "Laut und neugierig, hüpft auf dem Sand nach Käfern."
+        },
+        {
+          "k": "dotterweber",
+          "n": "Dotterweber",
+          "pl": "Dotterweber",
+          "ro": [
+            "laus"
+          ],
+          "p": [
+            0.65,
+            0.65,
+            0.65,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.65,
+            0.65
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 1,
+          "t": "Webt hängende Nester aus Gras an die Äste der Akazien."
+        },
+        {
+          "k": "alektoweber",
+          "n": "Alektoweber",
+          "pl": "Alektoweber",
+          "p": [
+            0.5,
+            0.5,
+            0.5,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.5,
+            0.5
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 1,
+          "t": "Baut große Gemeinschaftsnester in die großen Bäume."
+        },
+        {
+          "k": "glanzstar",
+          "n": "Rotbauchglanzstar",
+          "pl": "Glanzstare",
+          "ro": [
+            "wurm",
+            "beere"
+          ],
+          "p": [
+            0.7,
+            0.7,
+            0.7,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.7,
+            0.7
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Schillert blau und rotbraun, immer im Trupp unterwegs."
+        },
+        {
+          "k": "palmtaube",
+          "n": "Palmtaube",
+          "pl": "Palmtauben",
+          "p": [
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Pickt Hirse- und Kuhbohnenkörner neben den Beeten."
+        },
+        {
+          "k": "kaptaeub",
+          "n": "Kaptäubchen",
+          "pl": "Kaptäubchen",
+          "p": [
+            0.55,
+            0.55,
+            0.55,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.55,
+            0.55
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Winzige Taube mit sehr langem Schwanz auf den Sandwegen."
+        },
+        {
+          "k": "silberschn",
+          "n": "Afrikasilberschnabel",
+          "pl": "Silberschnäbel",
+          "p": [
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65,
+            0.65
+          ],
+          "wo": "boden",
+          "fh": 1,
+          "pt": 1,
+          "t": "Kleiner Prachtfink in warmem Sandbraun."
+        },
+        {
+          "k": "goldsperling",
+          "n": "Braunrücken-Goldsperling",
+          "pl": "Goldsperlinge",
+          "p": [
+            0.6,
+            0.6,
+            0.6,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.55,
+            0.6,
+            0.6
+          ],
+          "wo": "sitz",
+          "fh": 1,
+          "pt": 1,
+          "t": "Gelber Sperling, zieht in kleinen Schwärmen durch den Ferlo."
+        },
+        {
+          "k": "rotkopfwuerg",
+          "n": "Rotkopfwürger",
+          "pl": "Rotkopfwürger",
+          "ro": [
+            "laus"
+          ],
+          "p": [
+            0.5,
+            0.5,
+            0.5,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "wo": "sitz",
+          "pt": 2,
+          "t": "Wintergast aus Europa, sitzt gern auf den Dornzweigen."
+        },
+        {
+          "k": "russheck",
+          "n": "Rußheckensänger",
+          "pl": "Rußheckensänger",
+          "ro": [
+            "laus"
+          ],
+          "p": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Hält den Schwanz hoch und sucht unter den Blättern."
+        },
+        {
+          "k": "rohrweihe",
+          "n": "Rohrweihe",
+          "pl": "Rohrweihen",
+          "p": [
+            0.45,
+            0.45,
+            0.45,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.45,
+            0.45
+          ],
+          "wo": "luft",
+          "pt": 3,
+          "t": "Kreist im Winter still über dem Weideland."
+        },
+        {
+          "k": "kuhreiher",
+          "n": "Kuhreiher",
+          "pl": "Kuhreiher",
+          "ro": [
+            "wurm"
+          ],
+          "p": [
+            0.75,
+            0.75,
+            0.75,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.7,
+            0.75,
+            0.75
+          ],
+          "wo": "boden",
+          "pt": 1,
+          "t": "Folgt den Buckelrindern an die Tränke und pickt aufgescheuchte Insekten."
+        },
+        {
+          "k": "upupa",
+          "n": "Wiedehopf",
+          "pl": "Wiedehopfe",
+          "ro": [
+            "wurm"
+          ],
+          "p": [
+            0.35,
+            0.35,
+            0.35,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.35,
+            0.35
+          ],
+          "wo": "boden",
+          "pt": 2,
+          "t": "Sucht mit langem Schnabel im lockeren Sand."
+        }
+      ],
+      "wip": false,
+      "ownLook": true,
+      "jahrAb": 7,
+      "nordjahr": true,
+      "startTag": 1,
+      "grund": {
+        "rasen": "Hier wächst Gras nur in der Regenzeit, und das fressen die Herden.",
+        "strom": "Der Garten braucht keinen: Das Wasser kommt mit Druck aus dem Wasserturm.",
+        "hahn": "Alles Wasser kommt nachts durch eine Leitung ins Becken.",
+        "speicher": "Regen fällt nur von Juli bis Oktober. Das Becken ersetzt die Tonne.",
+        "huette": "Werkzeug liegt in einer Kiste im Schatten.",
+        "hecken": "Der Zaun hält die Ziegen ab, dahinter stehen Akazien.",
+        "katzen": "Hier ziehen die Herden und Hunde vorbei, keine Hauskatzen.",
+        "igel": "Im Sahel gibt es keine Igel."
+      },
+      "hitzeplus": {
+        "S": 7,
+        "ô": 7,
+        "P": 7,
+        "C": 7,
+        "T": 4,
+        "B": 4
+      },
+      "seas": {
+        "eisVon": 0,
+        "eisBis": 0,
+        "regenVon": 1,
+        "regenBis": 105
+      },
+      "waldMax": 8,
+      "cropNames": {
+        "à": "niébé",
+        "â": "pastèque",
+        "ê": "jaxatu",
+        "î": "bissap",
+        "ô": "chou",
+        "û": "mil",
+        "ž": "arachide",
+        "T": "tomate",
+        "Z": "oignon",
+        "e": "aubergine",
+        "C": "carotte",
+        "P": "pomme de terre",
+        "S": "laitue",
+        "è": "gombo",
+        "é": "piment",
+        "W": "melon",
+        "ì": "patate douce",
+        "Q": "courge",
+        "B": "haricot",
+        "l": "maïs",
+        "m": "menthe"
+      },
+      "waterCap": 600,
+      "roofCatch": 0,
+      "beetDe": {
+        "Niébé": "Kuhbohnen",
+        "Bissap": "Hibiskus & Melonen",
+        "Jaxatu": "Bittere Aubergine & Okra",
+        "Pépinière": "Saatbeet"
+      },
+      "goals": [
+        [
+          "plan",
+          "Erster Regen",
+          "Ein Feld neu belegt"
+        ],
+        [
+          "ernte1",
+          "Erste Schoten",
+          "Das erste Gemüse ist reif"
+        ],
+        [
+          "folge",
+          "Kein leeres Beet",
+          "Eine Folgekultur angehängt"
+        ],
+        [
+          "tomate",
+          "Ernte in der Kühle",
+          "Die erste Tomate ist reif"
+        ],
+        [
+          "bienen",
+          "Blüte im Sand",
+          "Sechs Felder blühen gleichzeitig"
+        ],
+        [
+          "rezept1",
+          "Aus dem Topf",
+          "Genug für ein Gericht geerntet"
+        ],
+        [
+          "kg10",
+          "Zehn Kilo",
+          "10 kg in einem Jahr geerntet"
+        ],
+        [
+          "rezepte",
+          "Küche des Ferlo",
+          "Fünf Rezepte freigeschaltet"
+        ],
+        [
+          "obst1",
+          "Früchte der Bäume",
+          "Das erste Obst ist reif"
+        ],
+        [
+          "vogel12",
+          "Vögel am Zaun",
+          "Zwölf Vogelarten in einem Jahr gesehen"
+        ],
+        [
+          "samen",
+          "Eigene Saat",
+          "Samen von acht Kulturen gesammelt"
+        ],
+        [
+          "korbT",
+          "Korb für die Gruppe",
+          "Tomaten selbst geerntet"
+        ],
+        [
+          "fleiss",
+          "Fleißige Hände",
+          "Vierzig Arbeiten im Garten erledigt"
+        ],
+        [
+          "kg40",
+          "Volle Körbe",
+          "40 kg in einem Jahr geerntet"
+        ],
+        [
+          "jahr2",
+          "Zweites Jahr",
+          "Ein ganzes Jahr in Widou gegärtnert"
+        ]
+      ],
+      "chapters": [
+        [
+          "Erster Regen",
+          [
+            "plan",
+            "ernte1",
+            "bienen"
+          ]
+        ],
+        [
+          "Die Saat ist da",
+          [
+            "folge",
+            "tomate",
+            "rezept1"
+          ]
+        ],
+        [
+          "Körbe für alle",
+          [
+            "kg10",
+            "rezepte",
+            "fleiss",
+            "korbT"
+          ]
+        ],
+        [
+          "Bäume brauchen Jahre",
+          [
+            "obst1",
+            "vogel12",
+            "samen",
+            "kg40",
+            "jahr2"
+          ]
+        ]
+      ],
+      "moodLine": {
+        "dry": "ndiyam alaa.",
+        "cold": "hannde ene jaangi.",
+        "hot": "hannde ne wuli.",
+        "wet": "trop d’eau.",
+        "hungry": "faim de fumier.",
+        "weedy": "trop d’herbes.",
+        "lush": "bien vert !",
+        "ripe": "prêt à cueillir !"
+      },
+      "treeMoodLine": {
+        "dry": "ndiyam alaa.",
+        "cold": "hannde ene jaangi.",
+        "bloom": "en fleurs !",
+        "heavy": "lourd de fruits.",
+        "sick": "a besoin de soin.",
+        "ripe": "les fruits sont mûrs !",
+        "dense": "besoin de lumière."
+      },
+      "treeSay": {
+        "mango": "Le manguier",
+        "orange": "L’oranger",
+        "jujube": "Le jujubier",
+        "limette": "Le citronnier"
+      },
+      "bedSay": "{x}",
+      "listSep": " et ",
+      "bloomMsg": {
+        "bloom": "La première fleur s’ouvre."
+      },
+      "_g0": {
+        "lawn": {
+          "w": 14,
+          "d": 12
+        },
+        "paths": [
+          {
+            "x": 1.5,
+            "z": -4.5,
+            "w": 0.8,
+            "d": 9.2
+          },
+          {
+            "x": -4.8,
+            "z": 2.2,
+            "w": 9.2,
+            "d": 0.8
+          }
+        ],
+        "beds": [
+          {
+            "id": "b1",
+            "n": "Niébé",
+            "x": 3.8,
+            "z": -3.4,
+            "w": 4,
+            "d": 1.2,
+            "rows": [
+              "àààà",
+              "àààà"
+            ]
+          },
+          {
+            "id": "b2",
+            "n": "Bissap",
+            "x": 3.8,
+            "z": -1.2,
+            "w": 4,
+            "d": 1.2,
+            "rows": [
+              "îîîî",
+              "ââââ"
+            ]
+          },
+          {
+            "id": "b3",
+            "n": "Jaxatu",
+            "x": 3.8,
+            "z": 1,
+            "w": 4,
+            "d": 1.2,
+            "rows": [
+              "êêêê",
+              "èèèè"
+            ]
+          },
+          {
+            "id": "b4",
+            "n": "Pépinière",
+            "x": 3.8,
+            "z": 3.2,
+            "w": 3,
+            "d": 1,
+            "rows": [
+              "ZZZZ",
+              "TTTT"
+            ]
+          }
+        ],
+        "trees": [
+          {
+            "id": "O1",
+            "art": "mango",
+            "v": "boukodi",
+            "ul": "saemling",
+            "s": {
+              "age": 6,
+              "G": []
+            },
+            "x": -5.2,
+            "z": -2.6
+          },
+          {
+            "id": "O1",
+            "art": "orange",
+            "v": "locale",
+            "ul": "veredelt",
+            "s": {
+              "age": 6,
+              "G": []
+            },
+            "x": -3,
+            "z": -2.6
+          },
+          {
+            "id": "O1",
+            "art": "jujube",
+            "v": "jaabi",
+            "ul": "saemling",
+            "s": {
+              "age": 6,
+              "G": []
+            },
+            "x": -5.2,
+            "z": 0.2
+          },
+          {
+            "id": "O1",
+            "art": "limette",
+            "v": "citronvert",
+            "ul": "saemling",
+            "s": {
+              "age": 6,
+              "G": []
+            },
+            "x": -3,
+            "z": 0.2
+          }
+        ],
+        "compost": {
+          "x": 5.4,
+          "z": -4.8
+        },
+        "shed": {
+          "x": -4.6,
+          "z": 4.5,
+          "kit": {
+            "wall": "wood",
+            "roof": "gable",
+            "cover": "tin",
+            "door": "single",
+            "win": "none"
+          }
+        },
+        "deko": [
+          {
+            "k": "holzbank",
+            "x": -0.6,
+            "z": 2.6,
+            "r": 0
+          },
+          {
+            "k": "brunnen",
+            "x": -1,
+            "z": -4.6,
+            "r": 0
+          }
+        ]
+      },
+      "_file": "prototype/src/js/15-region-wid.js"
+    },
     "xoc": {
       "n": "Xochimilco",
       "gardenName": "Nochinan",
@@ -20143,6 +23023,17 @@
         ]
       },
       "gaeste": {
+        "à": "Kommt aus Afrika und erst viel später über das Meer",
+        "â": "Kommt aus Afrika und erst viel später über das Meer",
+        "ê": "Kommt aus Afrika und erst viel später über das Meer",
+        "î": "Kommt aus Afrika und erst viel später über das Meer",
+        "ô": "Kommt aus der Alten Welt und erst nach 1521 hierher",
+        "û": "Kommt aus Afrika und erst viel später über das Meer",
+        "ž": "Wächst im heißen Tiefland, im kühlen Hochtal nicht üblich",
+        "mango": "Kommt aus Asien und erst viel später über das Meer",
+        "orange": "Kommt aus Asien und erst viel später über das Meer",
+        "jujube": "Kommt aus der Alten Welt und erst viel später über das Meer",
+        "limette": "Kommt aus Asien und erst viel später über das Meer",
         "b": "Kommt erst mit den Spaniern über das Meer",
         "M": "Kommt erst mit den Spaniern über das Meer",
         "K": "Kommt erst mit den Spaniern über das Meer",
@@ -23488,7 +26379,7 @@
           "chr": {
             "skin": 4,
             "hair": 0,
-            "hairC": 5,
+            "hairC": 4,
             "falten": true,
             "topArt": "hemd",
             "top": 0,
@@ -25395,6 +28286,301 @@
           "nyc"
         ]
       },
+      "mango": {
+        "col": "#d45c2a",
+        "unripe": "#3d862c",
+        "blos": "#f16f5d",
+        "krone": "glocke",
+        "n": "Mango",
+        "baum": "Mangobaum",
+        "pl": "Mangos",
+        "k": "Mg",
+        "bloom": 255,
+        "chill": 0,
+        "triebAb": 1,
+        "frostMin": 1,
+        "evergreen": true,
+        "leafCol": "#3d862c",
+        "fruitS": 0.048,
+        "fruitSy": 1.25,
+        "ykg": 3.2,
+        "sizeK": 0.16,
+        "scab": null,
+        "mon": null,
+        "wick": null,
+        "wf": 0,
+        "neigh": 0.9,
+        "cut": "ernte",
+        "kc": 0.9,
+        "sorten": [
+          {
+            "id": "boukodi",
+            "n": "Sahel-Mango",
+            "bl": 0,
+            "pl": 4,
+            "sf": 0.7,
+            "sc": 0.1,
+            "alt": 1,
+            "m": 0.35,
+            "h": 105,
+            "hl": 40,
+            "lager": "schattig lagern, rasch essen",
+            "note": "Süß, faserig, blüht in der kühlen Zeit mit rötlichen Rispen"
+          }
+        ],
+        "unterlagen": [
+          {
+            "id": "saemling",
+            "n": "Sämling",
+            "w": "stark",
+            "H": 4.8,
+            "R": 2.2,
+            "vig": 1,
+            "cap": 130,
+            "ff": 4,
+            "stem": 0.9,
+            "root": 0.9,
+            "form": "Halbstamm",
+            "note": "Braucht im Ferlo mehrere Jahre, bis er Schatten und Früchte gibt"
+          }
+        ],
+        "colors": {
+          "classic": {
+            "col": "@Or",
+            "unripe": "@Laub",
+            "blos": "@R.l"
+          },
+          "paper": {
+            "col": "#e8802c",
+            "unripe": "#3d7f2e",
+            "blos": "#ea5c55"
+          }
+        },
+        "regions": [
+          "wid"
+        ]
+      },
+      "orange": {
+        "col": "#d45c2a",
+        "unripe": "#9ec466",
+        "blos": "#f5ebd2",
+        "krone": "glocke",
+        "n": "Orange",
+        "baum": "Orangenbaum",
+        "pl": "Orangen",
+        "k": "Or",
+        "bloom": 185,
+        "chill": 0,
+        "triebAb": 1,
+        "frostMin": -2,
+        "evergreen": true,
+        "leafCol": "#3d862c",
+        "fruitS": 0.042,
+        "fruitSy": 1,
+        "ykg": 2.4,
+        "sizeK": 0.14,
+        "scab": null,
+        "mon": null,
+        "wick": null,
+        "wf": 0,
+        "neigh": 0.85,
+        "cut": "ernte",
+        "kc": 0.85,
+        "sorten": [
+          {
+            "id": "locale",
+            "n": "Oranger local",
+            "bl": 0,
+            "pl": 3,
+            "sf": 0.65,
+            "sc": 0.1,
+            "alt": 0.8,
+            "m": 0.18,
+            "h": 200,
+            "hl": 55,
+            "lager": "kühl und trocken aufbewahren",
+            "note": "Saftig, oft mit noch grün-gelber Schale reif"
+          }
+        ],
+        "unterlagen": [
+          {
+            "id": "veredelt",
+            "n": "Veredelt",
+            "w": "mittelstark",
+            "H": 3.4,
+            "R": 1.4,
+            "vig": 1,
+            "cap": 90,
+            "ff": 3,
+            "stem": 0.7,
+            "root": 0.7,
+            "form": "Buschbaum",
+            "note": "Trägt im dritten Jahr, mag Windschutz durch Akazien"
+          }
+        ],
+        "colors": {
+          "classic": {
+            "col": "@Or",
+            "unripe": "@LaubJung",
+            "blos": "@Weiss"
+          },
+          "paper": {
+            "col": "#e8802c",
+            "unripe": "#8fc255",
+            "blos": "#ffffff"
+          }
+        },
+        "regions": [
+          "wid"
+        ]
+      },
+      "jujube": {
+        "col": "#a74d36",
+        "unripe": "#9ec466",
+        "blos": "#f4c030",
+        "krone": "luftig",
+        "n": "Jujube",
+        "baum": "Jujubenbaum",
+        "pl": "Jujuben",
+        "k": "Jj",
+        "bloom": 90,
+        "chill": 0,
+        "triebAb": 1,
+        "frostMin": 0,
+        "leafCol": "#9ec466",
+        "fruitS": 0.026,
+        "fruitSy": 1.05,
+        "ykg": 1.8,
+        "sizeK": 0.12,
+        "scab": null,
+        "mon": null,
+        "wick": null,
+        "wf": 0,
+        "neigh": 0.8,
+        "cut": "ernte",
+        "kc": 0.65,
+        "sorten": [
+          {
+            "id": "jaabi",
+            "n": "Jujube du Ferlo",
+            "bl": 0,
+            "pl": 2,
+            "sf": 0.85,
+            "sc": 0.05,
+            "alt": 0.5,
+            "m": 0.02,
+            "h": 80,
+            "hl": 45,
+            "lager": "getrocknet haltbar",
+            "note": "Kleine rotbraune Früchte, die nach Apfel schmecken"
+          }
+        ],
+        "unterlagen": [
+          {
+            "id": "saemling",
+            "n": "Sämling",
+            "w": "mittelstark",
+            "H": 4,
+            "R": 1.8,
+            "vig": 1.1,
+            "cap": 100,
+            "ff": 2,
+            "stem": 0.8,
+            "root": 0.9,
+            "form": "Buschbaum",
+            "note": "Sehr genügsam und dornig, hält auch als lebender Windschutz"
+          }
+        ],
+        "colors": {
+          "classic": {
+            "col": "@Or.d",
+            "unripe": "@LaubJung",
+            "blos": "@Y"
+          },
+          "paper": {
+            "col": "#b56422",
+            "unripe": "#8fc255",
+            "blos": "#e8ad2e"
+          }
+        },
+        "regions": [
+          "wid"
+        ]
+      },
+      "limette": {
+        "col": "#9ec466",
+        "unripe": "#3d862c",
+        "blos": "#f5ebd2",
+        "krone": "glocke",
+        "n": "Limette",
+        "baum": "Limettenbaum",
+        "pl": "Limetten",
+        "k": "Lm",
+        "bloom": 140,
+        "chill": 0,
+        "triebAb": 1,
+        "frostMin": 0,
+        "evergreen": true,
+        "leafCol": "#3d862c",
+        "fruitS": 0.032,
+        "fruitSy": 1.1,
+        "ykg": 2.1,
+        "sizeK": 0.12,
+        "scab": null,
+        "mon": null,
+        "wick": null,
+        "wf": 0,
+        "neigh": 0.85,
+        "cut": "ernte",
+        "kc": 0.85,
+        "sorten": [
+          {
+            "id": "citronvert",
+            "n": "Citron vert",
+            "bl": 0,
+            "pl": 3,
+            "sf": 0.75,
+            "sc": 0.1,
+            "alt": 0.7,
+            "m": 0.06,
+            "h": 120,
+            "hl": 60,
+            "lager": "schattig einige Wochen haltbar",
+            "note": "Unverzichtbar zu Fisch, Kuhbohnensalat und Bissap"
+          }
+        ],
+        "unterlagen": [
+          {
+            "id": "saemling",
+            "n": "Sämling",
+            "w": "mittelstark",
+            "H": 3.1,
+            "R": 1.35,
+            "vig": 1.05,
+            "cap": 85,
+            "ff": 3,
+            "stem": 0.65,
+            "root": 0.65,
+            "form": "Buschbaum",
+            "note": "Trägt im dritten Jahr, mag geschützte Plätze am Rand"
+          }
+        ],
+        "colors": {
+          "classic": {
+            "col": "@LaubJung",
+            "unripe": "@Laub",
+            "blos": "@Weiss"
+          },
+          "paper": {
+            "col": "#8fc255",
+            "unripe": "#3d7f2e",
+            "blos": "#ffffff"
+          }
+        },
+        "regions": [
+          "wid"
+        ]
+      },
       "avocado": {
         "col": "#b73334",
         "unripe": "#3d862c",
@@ -25595,6 +28781,7 @@
           "jp",
           "lig",
           "nyc",
+          "wid",
           "xoc"
         ]
       },
@@ -25744,6 +28931,7 @@
           "jp",
           "lig",
           "nyc",
+          "wid",
           "xoc"
         ]
       },
@@ -25889,7 +29077,8 @@
           "is",
           "jp",
           "lig",
-          "nyc"
+          "nyc",
+          "wid"
         ]
       },
       "Z": {
@@ -25931,7 +29120,8 @@
           "is",
           "jp",
           "lig",
-          "nyc"
+          "nyc",
+          "wid"
         ]
       },
       "S": {
@@ -26000,7 +29190,8 @@
           "is",
           "jp",
           "lig",
-          "nyc"
+          "nyc",
+          "wid"
         ]
       },
       "F": {
@@ -26087,7 +29278,8 @@
           "sued",
           "is",
           "jp",
-          "nyc"
+          "nyc",
+          "wid"
         ]
       },
       "Q": {
@@ -26136,6 +29328,7 @@
           "sued",
           "jp",
           "nyc",
+          "wid",
           "xoc"
         ]
       },
@@ -26401,7 +29594,8 @@
           "is",
           "jp",
           "lig",
-          "nyc"
+          "nyc",
+          "wid"
         ]
       },
       "D": {
@@ -26998,7 +30192,8 @@
           "is",
           "jp",
           "lig",
-          "nyc"
+          "nyc",
+          "wid"
         ]
       },
       "h": {
@@ -27254,6 +30449,7 @@
           "jp",
           "lig",
           "nyc",
+          "wid",
           "xoc"
         ]
       },
@@ -27394,7 +30590,8 @@
         "regions": [
           "is",
           "lig",
-          "nyc"
+          "nyc",
+          "wid"
         ]
       },
       "r": {
@@ -27760,6 +30957,7 @@
         "regions": [
           "is",
           "nyc",
+          "wid",
           "xoc"
         ]
       },
@@ -28074,7 +31272,8 @@
           "paper": "#6aa443"
         },
         "regions": [
-          "nyc"
+          "nyc",
+          "wid"
         ]
       },
       "ì": {
@@ -28121,6 +31320,7 @@
         },
         "regions": [
           "nyc",
+          "wid",
           "xoc"
         ]
       },
@@ -28301,6 +31501,328 @@
         "regions": [
           "nyc",
           "xoc"
+        ]
+      },
+      "à": {
+        "k": "à",
+        "name": "Kuhbohne",
+        "family": "Hülsenfrüchte",
+        "yieldKg": 0.38,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Kuhbohne",
+            "a": 10,
+            "m": 62,
+            "e": 120,
+            "hw": [
+              52,
+              118
+            ],
+            "s0": 0.35,
+            "s1": 1.4,
+            "root": [
+              12,
+              55
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "bindet Stickstoff im Sandboden (Hülsenfrucht)",
+            "belegt"
+          ],
+          [
+            "kommt im Ferlo fast allein mit dem Regen aus",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@Laub",
+          "paper": "#3d7f2e"
+        },
+        "regions": [
+          "wid"
+        ]
+      },
+      "â": {
+        "k": "â",
+        "name": "Wassermelone",
+        "family": "Kürbis",
+        "yieldKg": 1.8,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Wassermelone",
+            "a": 12,
+            "m": 92,
+            "e": 150,
+            "hw": [
+              80,
+              148
+            ],
+            "s0": 0.4,
+            "s1": 1.9,
+            "root": [
+              15,
+              70
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "braucht Windschutz gegen fliegenden Sand",
+            "belegt"
+          ],
+          [
+            "liefert in der heißen Zeit viel Wasser",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@LaubD",
+          "paper": "#2e6b22"
+        },
+        "regions": [
+          "wid"
+        ]
+      },
+      "ê": {
+        "k": "ê",
+        "name": "Jaxatu",
+        "family": "Nachtschatten",
+        "yieldKg": 0.75,
+        "perennial": false,
+        "preDays": 28,
+        "pik": false,
+        "harden": true,
+        "plan": [
+          {
+            "n": "Jaxatu",
+            "a": 15,
+            "m": 95,
+            "e": 210,
+            "hw": [
+              88,
+              205
+            ],
+            "s0": 0.4,
+            "s1": 1.5,
+            "root": [
+              12,
+              60
+            ],
+            "bio": "jungpflanze"
+          }
+        ],
+        "rel": [
+          [
+            "hält Hitze im Sahel besser aus als europäische Auberginen",
+            "belegt"
+          ],
+          [
+            "gehört in fast jede Soße und in thiébou dieune",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@Or",
+          "paper": "#e8802c"
+        },
+        "regions": [
+          "wid"
+        ]
+      },
+      "î": {
+        "k": "î",
+        "name": "Bissap",
+        "family": "Malve",
+        "yieldKg": 0.35,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Bissap",
+            "a": 15,
+            "m": 148,
+            "e": 215,
+            "hw": [
+              132,
+              210
+            ],
+            "s0": 0.4,
+            "s1": 1.8,
+            "root": [
+              12,
+              65
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "Kelche ergeben getrocknet den tiefroten Bissap-Trank",
+            "belegt"
+          ],
+          [
+            "auch die Blätter werden als Gemüse gekocht",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@R.d",
+          "paper": "#b11e16"
+        },
+        "regions": [
+          "wid"
+        ]
+      },
+      "ô": {
+        "k": "ô",
+        "name": "Kohlkopf",
+        "family": "Kreuzblütler",
+        "yieldKg": 1.4,
+        "perennial": false,
+        "preDays": 30,
+        "pik": false,
+        "harden": true,
+        "plan": [
+          {
+            "n": "Kohlkopf",
+            "a": 130,
+            "m": 215,
+            "e": 295,
+            "hw": [
+              200,
+              290
+            ],
+            "s0": 0.4,
+            "s1": 1.4,
+            "root": [
+              10,
+              45
+            ],
+            "bio": "jungpflanze"
+          }
+        ],
+        "rel": [
+          [
+            "braucht die kühle Zeit von November bis März",
+            "belegt"
+          ],
+          [
+            "kommt vorgezogen aus dem Saatbeet",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@LaubL",
+          "paper": "#6aa443"
+        },
+        "regions": [
+          "wid"
+        ]
+      },
+      "û": {
+        "k": "û",
+        "name": "Perlhirse",
+        "family": "Süßgras",
+        "yieldKg": 0.25,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Perlhirse",
+            "a": 335,
+            "m": 95,
+            "e": 130,
+            "hw": [
+              85,
+              128
+            ],
+            "s0": 0.35,
+            "s1": 2,
+            "root": [
+              15,
+              75
+            ],
+            "bio": "monokot"
+          }
+        ],
+        "rel": [
+          [
+            "hält extrem trockene Wochen auf reinem Sand aus",
+            "belegt"
+          ],
+          [
+            "Traditionsgetreide der Großeltern vor 1972/73",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@Y.d",
+          "paper": "#b58724"
+        },
+        "regions": [
+          "wid"
+        ]
+      },
+      "ž": {
+        "k": "ž",
+        "name": "Erdnuss",
+        "family": "Hülsenfrüchte",
+        "yieldKg": 0.32,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Erdnuss",
+            "a": 12,
+            "m": 105,
+            "e": 148,
+            "hw": [
+              95,
+              145
+            ],
+            "s0": 0.35,
+            "s1": 1,
+            "root": [
+              10,
+              45
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "Hülsenfrucht: versorgt den Sandboden mit Stickstoff",
+            "belegt"
+          ],
+          [
+            "die Hülsen reifen unter der Erde heran",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@LaubJung",
+          "paper": "#8fc255"
+        },
+        "regions": [
+          "wid"
         ]
       },
       "õ": {
@@ -28665,6 +32187,58 @@
       }
     },
     "birds": {
+      "alektoweber": {
+        "k": "alektoweber",
+        "name": "Alektoweber",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@K",
+            "back": "@K",
+            "belly": "@K",
+            "head": "@K",
+            "beak": "@Weiss",
+            "wing": "@K",
+            "bar": "@Weiss",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#1c1716",
+            "back": "#1c1716",
+            "belly": "#1c1716",
+            "head": "#1c1716",
+            "beak": "#ffffff",
+            "wing": "#1c1716",
+            "bar": "#ffffff",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.5,
+              0.5,
+              0.5,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.5,
+              0.5
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
       "amsel": {
         "k": "amsel",
         "name": "Amsel",
@@ -29733,6 +33307,60 @@
           }
         }
       },
+      "dotterweber": {
+        "k": "dotterweber",
+        "name": "Dotterweber",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Y",
+            "back": "@LaubL",
+            "belly": "@Y",
+            "head": "@Y",
+            "mask": "@K",
+            "eye": "@R",
+            "beak": "@K",
+            "tail": "@LaubL"
+          },
+          "paper": {
+            "body": "#e8ad2e",
+            "back": "#6aa443",
+            "belly": "#e8ad2e",
+            "head": "#e8ad2e",
+            "mask": "#1c1716",
+            "eye": "#e3261c",
+            "beak": "#1c1716",
+            "tail": "#6aa443"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.65,
+              0.65,
+              0.65,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.65,
+              0.65
+            ],
+            "ro": [
+              "laus"
+            ],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
       "dunensp": {
         "k": "dunensp",
         "name": "Dunenspecht",
@@ -30097,6 +33725,59 @@
           }
         }
       },
+      "glanzstar": {
+        "k": "glanzstar",
+        "name": "Rotbauchglanzstar",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Teal.d",
+            "back": "@Teal.d",
+            "belly": "@Or.d",
+            "head": "@Teal.d",
+            "beak": "@K",
+            "wing": "@Bu.d",
+            "tail": "@Teal.d"
+          },
+          "paper": {
+            "body": "#3a7069",
+            "back": "#3a7069",
+            "belly": "#b56422",
+            "head": "#3a7069",
+            "beak": "#1c1716",
+            "wing": "#304f76",
+            "tail": "#3a7069"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.7,
+              0.7,
+              0.7,
+              0.75,
+              0.75,
+              0.75,
+              0.75,
+              0.75,
+              0.75,
+              0.75,
+              0.7,
+              0.7
+            ],
+            "ro": [
+              "wurm",
+              "beere"
+            ],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
       "goldhaehn": {
         "k": "goldhaehn",
         "name": "Wintergoldhähnchen",
@@ -30254,6 +33935,56 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
+          }
+        }
+      },
+      "goldsperling": {
+        "k": "goldsperling",
+        "name": "Braunrücken-Goldsperling",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Y",
+            "back": "@B.d",
+            "belly": "@Y",
+            "head": "@Y",
+            "beak": "@K",
+            "wing": "@B.d",
+            "tail": "@B.d"
+          },
+          "paper": {
+            "body": "#e8ad2e",
+            "back": "#6d4225",
+            "belly": "#e8ad2e",
+            "head": "#e8ad2e",
+            "beak": "#1c1716",
+            "wing": "#6d4225",
+            "tail": "#6d4225"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.6,
+              0.6,
+              0.6,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.6,
+              0.6
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -31066,6 +34797,56 @@
           }
         }
       },
+      "kaptaeub": {
+        "k": "kaptaeub",
+        "name": "Kaptäubchen",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@C",
+            "back": "@B",
+            "belly": "@Weiss",
+            "head": "@B",
+            "mask": "@K",
+            "beak": "@Or",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#f2e4c2",
+            "back": "#8c5530",
+            "belly": "#ffffff",
+            "head": "#8c5530",
+            "mask": "#1c1716",
+            "beak": "#e8802c",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.55,
+              0.55,
+              0.55,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.55,
+              0.55
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
       "kardinal": {
         "k": "kardinal",
         "name": "Rotkardinal",
@@ -31581,6 +35362,60 @@
             "fh": false,
             "wg": false,
             "wo": "sitz"
+          }
+        }
+      },
+      "kuhreiher": {
+        "k": "kuhreiher",
+        "name": "Kuhreiher",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Weiss",
+            "back": "@Weiss",
+            "belly": "@Weiss",
+            "head": "@Weiss",
+            "cap": "@Or.l",
+            "beak": "@Y",
+            "leg": "@K",
+            "tail": "@Weiss"
+          },
+          "paper": {
+            "body": "#ffffff",
+            "back": "#ffffff",
+            "belly": "#ffffff",
+            "head": "#ffffff",
+            "cap": "#eea061",
+            "beak": "#e8ad2e",
+            "leg": "#1c1716",
+            "tail": "#ffffff"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.75,
+              0.75,
+              0.75,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.7,
+              0.75,
+              0.75
+            ],
+            "ro": [
+              "wurm"
+            ],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -32435,6 +36270,56 @@
           }
         }
       },
+      "palmtaube": {
+        "k": "palmtaube",
+        "name": "Palmtaube",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Wein.l",
+            "back": "@B",
+            "belly": "@C",
+            "head": "@Wein.l",
+            "beak": "@K",
+            "wing": "@Bu.l",
+            "tail": "@B.d"
+          },
+          "paper": {
+            "body": "#aa5774",
+            "back": "#8c5530",
+            "belly": "#f2e4c2",
+            "head": "#aa5774",
+            "beak": "#1c1716",
+            "wing": "#6e8cb1",
+            "tail": "#6d4225"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
+          }
+        }
+      },
       "rauchschw": {
         "k": "rauchschw",
         "name": "Rauchschwalbe",
@@ -32617,6 +36502,56 @@
           }
         }
       },
+      "rohrweihe": {
+        "k": "rohrweihe",
+        "name": "Rohrweihe",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@B",
+            "back": "@B.d",
+            "belly": "@Or.d",
+            "head": "@C",
+            "beak": "@K",
+            "wing": "@B.d",
+            "tail": "@Metall"
+          },
+          "paper": {
+            "body": "#8c5530",
+            "back": "#6d4225",
+            "belly": "#b56422",
+            "head": "#f2e4c2",
+            "beak": "#1c1716",
+            "wing": "#6d4225",
+            "tail": "#a9b4b4"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.45,
+              0.45,
+              0.45,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.45,
+              0.45
+            ],
+            "ro": [],
+            "pt": 3,
+            "fh": false,
+            "wg": false,
+            "wo": "luft"
+          }
+        }
+      },
       "rotdrossel": {
         "k": "rotdrossel",
         "name": "Rotdrossel",
@@ -32763,6 +36698,60 @@
             "fh": true,
             "wg": true,
             "wo": "boden"
+          }
+        }
+      },
+      "rotkopfwuerg": {
+        "k": "rotkopfwuerg",
+        "name": "Rotkopfwürger",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Weiss",
+            "back": "@K",
+            "belly": "@Weiss",
+            "head": "@Or.d",
+            "mask": "@K",
+            "beak": "@K",
+            "bar": "@Weiss",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#ffffff",
+            "back": "#1c1716",
+            "belly": "#ffffff",
+            "head": "#b56422",
+            "mask": "#1c1716",
+            "beak": "#1c1716",
+            "bar": "#ffffff",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.5,
+              0.5,
+              0.5,
+              0.05,
+              0.05,
+              0.05,
+              0.05,
+              0.05,
+              0.05,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "ro": [
+              "laus"
+            ],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
           }
         }
       },
@@ -33050,6 +37039,56 @@
             "fh": false,
             "wg": false,
             "wo": "wasser"
+          }
+        }
+      },
+      "russheck": {
+        "k": "russheck",
+        "name": "Rußheckensänger",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@K.l",
+            "back": "@B.d",
+            "belly": "@C",
+            "head": "@K.l",
+            "beak": "@K",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#555150",
+            "back": "#6d4225",
+            "belly": "#f2e4c2",
+            "head": "#555150",
+            "beak": "#1c1716",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5,
+              0.5
+            ],
+            "ro": [
+              "laus"
+            ],
+            "pt": 1,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -33379,6 +37418,58 @@
           }
         }
       },
+      "senegalracke": {
+        "k": "senegalracke",
+        "name": "Senegalracke",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Bu.l",
+            "back": "@B",
+            "belly": "@Bu.l",
+            "head": "@Bu.l",
+            "beak": "@K",
+            "wing": "@Bu.d",
+            "tail": "@Bu.l"
+          },
+          "paper": {
+            "body": "#6e8cb1",
+            "back": "#8c5530",
+            "belly": "#6e8cb1",
+            "head": "#6e8cb1",
+            "beak": "#1c1716",
+            "wing": "#304f76",
+            "tail": "#6e8cb1"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.5,
+              0.5,
+              0.5,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.5,
+              0.5
+            ],
+            "ro": [
+              "wurm"
+            ],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
       "silberreiher": {
         "k": "silberreiher",
         "name": "Silberreiher",
@@ -33426,6 +37517,54 @@
             "fh": false,
             "wg": false,
             "wo": "wasser"
+          }
+        }
+      },
+      "silberschn": {
+        "k": "silberschn",
+        "name": "Afrikasilberschnabel",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@HolzL",
+            "back": "@B",
+            "belly": "@C",
+            "head": "@HolzL",
+            "beak": "@Metall.l",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#e3bd8a",
+            "back": "#8c5530",
+            "belly": "#f2e4c2",
+            "head": "#e3bd8a",
+            "beak": "#bfc7c7",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65
+            ],
+            "ro": [],
+            "pt": 1,
+            "fh": true,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -34252,6 +38391,60 @@
           }
         }
       },
+      "toko": {
+        "k": "toko",
+        "name": "Rotschnabeltoko",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@Weiss",
+            "back": "@B.d",
+            "belly": "@Weiss",
+            "head": "@Weiss",
+            "beak": "@R",
+            "wing": "@K",
+            "bar": "@Weiss",
+            "tail": "@K"
+          },
+          "paper": {
+            "body": "#ffffff",
+            "back": "#6d4225",
+            "belly": "#ffffff",
+            "head": "#ffffff",
+            "beak": "#e3261c",
+            "wing": "#1c1716",
+            "bar": "#ffffff",
+            "tail": "#1c1716"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.6,
+              0.6,
+              0.6,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.65,
+              0.6,
+              0.6
+            ],
+            "ro": [
+              "wurm"
+            ],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "sitz"
+          }
+        }
+      },
       "trauertb": {
         "k": "trauertb",
         "name": "Trauertaube",
@@ -34542,6 +38735,29 @@
             "fh": false,
             "wg": false,
             "wo": "boden"
+          },
+          "wid": {
+            "p": [
+              0.35,
+              0.35,
+              0.35,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.35,
+              0.35
+            ],
+            "ro": [
+              "wurm"
+            ],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "boden"
           }
         }
       },
@@ -34649,6 +38865,62 @@
             "fh": true,
             "wg": true,
             "wo": "boden"
+          }
+        }
+      },
+      "weisskehlspint": {
+        "k": "weisskehlspint",
+        "name": "Weißkehlspint",
+        "wo": null,
+        "air": false,
+        "hasBirdX": true,
+        "colors": {
+          "classic": {
+            "body": "@LaubL",
+            "back": "@LaubL",
+            "belly": "@LaubJung",
+            "head": "@Weiss",
+            "cap": "@K",
+            "mask": "@K",
+            "beak": "@K",
+            "wing": "@Or.l",
+            "tail": "@LaubL"
+          },
+          "paper": {
+            "body": "#6aa443",
+            "back": "#6aa443",
+            "belly": "#8fc255",
+            "head": "#ffffff",
+            "cap": "#1c1716",
+            "mask": "#1c1716",
+            "beak": "#1c1716",
+            "wing": "#eea061",
+            "tail": "#6aa443"
+          }
+        },
+        "inRegions": {
+          "wid": {
+            "p": [
+              0.65,
+              0.65,
+              0.65,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.55,
+              0.65,
+              0.65
+            ],
+            "ro": [
+              "laus"
+            ],
+            "pt": 2,
+            "fh": false,
+            "wg": false,
+            "wo": "luft"
           }
         }
       },
@@ -35311,6 +39583,11 @@
       "hotdog",
       "pastelillo",
       "maisbrot",
+      "ataaye",
+      "niebe",
+      "tufam",
+      "wassermelone",
+      "beignet",
       "tortilla",
       "tamal",
       "atole",
@@ -35331,6 +39608,11 @@
       "hochbahn",
       "eiswagen",
       "fensterradio",
+      "pumpe",
+      "rinder",
+      "esel",
+      "moerser",
+      "trockenwind",
       "kanalwasser",
       "muschelhorn",
       "tortillas",
@@ -35342,6 +39624,7 @@
       "koto",
       "langspil",
       "rhodes",
+      "hoddu",
       "tlapitzalli"
     ],
     "birdCallSynths": [
@@ -35376,6 +39659,12 @@
       "blauhaeher",
       "weisskehl",
       "trupial",
+      "senegalracke",
+      "weisskehlspint",
+      "toko",
+      "dotterweber",
+      "glanzstar",
+      "palmtaube",
       "nachtreiher",
       "teichhuhn",
       "blaesshuhn",
@@ -37401,6 +41690,134 @@
           "label": "goals + chapters",
           "status": "ok",
           "detail": "30 Ziele, 4 Kapitel"
+        },
+        {
+          "id": "say",
+          "label": "SAYS 100%",
+          "status": "ok",
+          "detail": "159/159"
+        }
+      ]
+    },
+    "wid": {
+      "okCount": 20,
+      "errCount": 0,
+      "total": 20,
+      "pct": 100,
+      "items": [
+        {
+          "id": "schema",
+          "label": "Schema (REGELWERK.md)",
+          "status": "ok",
+          "detail": "vollständig"
+        },
+        {
+          "id": "ownLook",
+          "label": "ownLook",
+          "status": "ok",
+          "detail": "true"
+        },
+        {
+          "id": "gardenName",
+          "label": "gardenName",
+          "status": "ok",
+          "detail": "Widou Thiengoly"
+        },
+        {
+          "id": "trees",
+          "label": "trees",
+          "status": "ok",
+          "detail": "mango, orange, jujube, limette"
+        },
+        {
+          "id": "crops",
+          "label": "crops + win",
+          "status": "ok",
+          "detail": "21 Kulturen"
+        },
+        {
+          "id": "birds",
+          "label": "birds (≥15 + Sprites + Rollen)",
+          "status": "ok",
+          "detail": "15 Arten"
+        },
+        {
+          "id": "cats",
+          "label": "cats (classic + paper)",
+          "status": "ok",
+          "detail": "0 Katzen"
+        },
+        {
+          "id": "fauna",
+          "label": "fauna.schnecke",
+          "status": "ok",
+          "detail": "bestaeuber, laut"
+        },
+        {
+          "id": "pause",
+          "label": "pause (RASTDRAW)",
+          "status": "ok",
+          "detail": "niebe, wassermelone, beignet, ataaye, tufam"
+        },
+        {
+          "id": "amb",
+          "label": "amb (AMBK)",
+          "status": "ok",
+          "detail": "pumpe, rinder, esel, moerser, trockenwind, grille"
+        },
+        {
+          "id": "music",
+          "label": "music (MUSV)",
+          "status": "ok",
+          "detail": "hoddu (0,2,4,7,9)"
+        },
+        {
+          "id": "birdCalls",
+          "label": "birdCalls (CALLK)",
+          "status": "ok",
+          "detail": "6 Rufe"
+        },
+        {
+          "id": "tanks",
+          "label": "tanks + labels",
+          "status": "ok",
+          "detail": " / Wasserbecken"
+        },
+        {
+          "id": "edge",
+          "label": "edge / pergola",
+          "status": "ok",
+          "detail": "keine"
+        },
+        {
+          "id": "intro",
+          "label": "intro",
+          "status": "ok",
+          "detail": "vorhanden"
+        },
+        {
+          "id": "g0",
+          "label": "g0() Startgarten",
+          "status": "ok",
+          "detail": "4 Bäume, 4 Beete, 2 Deko"
+        },
+        {
+          "id": "chrDef",
+          "label": "chr.def Outfit",
+          "status": "ok",
+          "detail": "skin, hair, hairC, top, topArt, over, overC, pants, pantsC, boots, bootArt, hat, extra"
+        },
+        {
+          "id": "recipes",
+          "label": "recipes (≥22)",
+          "status": "ok",
+          "detail": "23 Rezepte"
+        },
+        {
+          "id": "goals",
+          "label": "goals + chapters",
+          "status": "ok",
+          "detail": "15 Ziele, 4 Kapitel"
         },
         {
           "id": "say",

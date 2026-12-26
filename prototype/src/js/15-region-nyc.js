@@ -27,6 +27,7 @@ REGDEF.nyc = (S) => ({
   kultNamen: { n: 'Lauchzwiebel (scallion)', g: 'Senfspinat (mustard greens)' }, // wie man sie hier nennt, viele kommen aus Chinatown
   // Gäste aus anderen Gärten (28g-gaeste.js). Fenster geschätzt
   gaeste: {
+    'à': 'Sahel-Kuhbohne, im Sommer von New York noch nicht üblich', 'â': 'Sahel-Wassermelone, hier zu feucht und zu kühle Nächte', 'ê': 'Westafrikanische Aubergine, 1970 im Viertel kaum zu finden', 'î': 'Braucht tropische Wärme', 'ô': 'Sahel-Sorte für die Trockenzeit', 'û': 'Braucht trockenen Sandboden im Sahel', 'ž': 'Braucht lange heiße Sandböden', mango: 'Erträgt den Winterfrost in New York nicht', orange: 'Erträgt den Winterfrost in New York nicht', jujube: 'Im kalten Winter der Ostküste nicht heimisch', limette: 'Erträgt den Winterfrost nicht',
     õ: [132, 170], ã: [125, 180], ï: 'Blüht erst im Herbst, dann kommt der Frost', ç: 'Trägt erst im Spätherbst, dann ist es zu kalt', ë: [115, 190], ŕ: [85, 200], đ: [110, 160], ć: [115, 185], avocado: 'Erfriert im Winter', capulin: 'Erfriert bei strengem Frost',
     F: [235, 275], G: [85, 240], K: [80, 215], X: [90, 205], c: [85, 262], h: 'Verträgt die heißen Sommer schlecht', j: 'Verträgt die heißen Sommer schlecht', u: [70, 118], f: [175, 212], r: 'Friert in kalten Wintern ab', a: 'Friert in kalten Wintern ab', p: 'Verträgt Winternässe und Dauerfrost nicht',
     ü: [200, 228], d: [210, 240], y: [125, 172], i: [115, 175], ó: [160, 195], á: [85, 212], ú: 'Die Sommer sind zu heiß', ö: [1, 1],
