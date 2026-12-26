@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.101",
-    "generatedAt": "2026-12-26T22:28:41.094Z",
+    "version": "0.102",
+    "generatedAt": "2026-12-26T23:04:29.751Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -219,7 +219,11 @@
         "olive": "Erfriert bei strengem Frost",
         "zitrone": "Erfriert schon bei leichtem Frost",
         "kaki": "Der Herbst ist zu kurz, die Früchte reifen nicht",
-        "yuzu": "Erfriert bei strengem Frost"
+        "yuzu": "Erfriert bei strengem Frost",
+        "mango": "Erfriert im Winter, braucht tropische Wärme",
+        "orange": "Erfriert schon bei leichtem Frost",
+        "jujube": "Der Sommer ist hier meist zu kühl und nass",
+        "limette": "Erfriert schon bei leichtem Frost"
       },
       "win": {
         "W": [
@@ -1504,9 +1508,9 @@
           {
             "auf": "Die ersten Beete warten auf Saat und Kompost. Zieh dir die alten Sorten vor und teile ein Tütchen mit den Nachbarn.",
             "t": "Die ersten Tütchen",
-            "zu": "Die Nachbarn haben sich gefreut und Stühle an den Zaun gestellt. Man redet schon über die Bohnen.",
+            "zu": "Die Nachbarn haben sich gefreut und eine Holzbank an den Zaun gestellt. Man redet schon über die Bohnen.",
             "bau": [
-              "stuehle"
+              "holzbaenke"
             ],
             "sagt": [
               [
@@ -1522,9 +1526,13 @@
           {
             "auf": "Der Sommer ist warm. Bring die Ernte auf den Tisch und koch sie ein, bevor alles auf einmal reif wird.",
             "t": "Abend unterm Apfelbaum",
-            "zu": "Am Abend hängen die ersten warmen Lichter über der Bank. Ein Stückle, in dem man gern sitzen bleibt.",
+            "zu": "Am Abend hängen die ersten warmen Laternen über dem Zaun. Ein Stückle, in dem man gern sitzen bleibt.",
             "bau": [
-              "gluehbirnen"
+              "laternen"
+            ],
+            "farben": [
+              "ocker",
+              "papier"
             ],
             "sagt": [
               [
@@ -1540,9 +1548,15 @@
           {
             "auf": "Lass die schönsten Pflanzen für Samen stehen. Bald blüht es nicht nur in deinem Beet, sondern auch vor den Häusern.",
             "t": "Blumenkisten am Zaun",
-            "zu": "Aus den Tütchen sind ganze Fensterbänke und Kisten geworden. Das halbe Städtle kennt deine Sorten.",
+            "zu": "Aus den Tütchen sind ganze Holzkisten geworden. Das halbe Städtle kennt deine Sorten.",
             "bau": [
-              "blumenkisten"
+              "holzkisten"
+            ],
+            "farben": [
+              "ocker",
+              "terrakotta",
+              "schnee",
+              "altrosa"
             ],
             "sagt": [
               [
@@ -1558,9 +1572,14 @@
           {
             "auf": "Zum großen Sommerfest kommen alle noch einmal zusammen. Das Stückle gehört längst zur Geschichte des Orts.",
             "t": "Unser Stückle",
-            "zu": "Am Torbogen steht nun der Name des Gartens. Die alten Sorten gehen so schnell nicht mehr verloren.",
+            "zu": "Am Holzbogen steht nun der Name des Gartens. Die alten Sorten gehen so schnell nicht mehr verloren.",
             "bau": [
-              "torbogen"
+              "holzbogen"
+            ],
+            "farben": [
+              "holz",
+              "dunkelholz",
+              "schiefer"
             ],
             "sagt": [
               [
@@ -5436,9 +5455,9 @@
           {
             "auf": "Draußen fegt der Wind, drinnen wärmt die Erde. Säe die ersten schnellen Kulturen und prüfe das heiße Wasser.",
             "t": "Das erste Grün",
-            "zu": "Die ersten Kisten sind voll. Zwei Stühle warten am Eingang für eine kurze Kaffeepause.",
+            "zu": "Die ersten Kisten sind voll. Eine Holzbank wartet am Eingang für eine kurze Kaffeepause.",
             "bau": [
-              "stuehle"
+              "holzbaenke"
             ],
             "sagt": [
               [
@@ -5454,9 +5473,13 @@
           {
             "auf": "Die Tage werden lang. Nutz das echte Sonnenlicht, spar bei den Lampen und ernte reichlich.",
             "t": "Licht ohne Nacht",
-            "zu": "Warme Lampen hängen über dem Hof, auch wenn der Himmel gar nicht mehr dunkel wird.",
+            "zu": "Warme Laternen hängen am Hof, auch wenn der Himmel gar nicht mehr dunkel wird.",
             "bau": [
-              "gluehbirnen"
+              "laternen"
+            ],
+            "farben": [
+              "papier",
+              "ocker"
             ],
             "sagt": [
               [
@@ -5472,9 +5495,15 @@
           {
             "auf": "Im Herbst werden die Tage kurz. Bereite die grüne Kiste und deine Winterbeleuchtung gut vor.",
             "t": "Grün im grauen Wind",
-            "zu": "Vor dem Glashaus stehen geschützte Blumenkisten. Im Ort spricht man von deinem Gemüse.",
+            "zu": "Vor dem Glashaus stehen geschützte Holzkisten. Im Ort spricht man von deinem Gemüse.",
             "bau": [
-              "blumenkisten"
+              "holzkisten"
+            ],
+            "farben": [
+              "schieferblau",
+              "schnee",
+              "ocker",
+              "altrosa"
             ],
             "sagt": [
               [
@@ -5490,9 +5519,14 @@
           {
             "auf": "Wenn das Jahr sich schließt, ist das Glashaus der warme Treffpunkt für das ganze Dorf.",
             "t": "Gróðurhúsið",
-            "zu": "Zu Jónsmessa steht ein kleiner Bogen am Hof. Das Licht brennt das ganze Jahr weiter.",
+            "zu": "Zu Jónsmessa steht ein kleiner Holzbogen am Hof. Das Licht brennt das ganze Jahr weiter.",
             "bau": [
-              "torbogen"
+              "holzbogen"
+            ],
+            "farben": [
+              "schieferblau",
+              "holz",
+              "schiefer"
             ],
             "sagt": [
               [
@@ -7448,6 +7482,7 @@
         "latten"
       ],
       "wald": {
+        "sakura": {},
         "ahorn": {
           "n": "Fächerahorn (モミジ)"
         },
@@ -9686,9 +9721,9 @@
           {
             "auf": "Kaum ist der Schnee weg, beginnt die kurze Saison. Säe früh und richte die ersten Beete her.",
             "t": "Nach dem Schnee",
-            "zu": "Das erste Grün ist da. Zwei Klappstühle stehen vor der Veranda.",
+            "zu": "Das erste Grün ist da. Eine niedrige Zedernbank steht vor der Veranda.",
             "bau": [
-              "stuehle"
+              "holzbaenke"
             ],
             "sagt": [
               [
@@ -9704,9 +9739,13 @@
           {
             "auf": "Der Sommer ist kurz und warm. Ernte und trockne, was die Sonne hergibt.",
             "t": "Lichter am Bach",
-            "zu": "Abends schimmern warme Lampen über der Engawa, während die Frösche singen.",
+            "zu": "Abends schimmern warme Papierlaternen entlang des Weges, während die Frösche singen.",
             "bau": [
-              "gluehbirnen"
+              "laternen"
+            ],
+            "farben": [
+              "papier",
+              "zinnober"
             ],
             "sagt": [
               [
@@ -9722,9 +9761,15 @@
           {
             "auf": "Der Herbst ist die wichtigste Zeit: einlegen, trocknen, lagern für die langen Schneetage.",
             "t": "Kisten vor dem Haus",
-            "zu": "Vor der Engawa stehen nun bunte Kisten mit Kräutern und Blumen.",
+            "zu": "Vor der Engawa stehen nun Zedernkisten mit Kräutern und Blumen.",
             "bau": [
-              "blumenkisten"
+              "holzkisten"
+            ],
+            "farben": [
+              "kirschbluete",
+              "schnee",
+              "ocker",
+              "indigo"
             ],
             "sagt": [
               [
@@ -9742,7 +9787,7 @@
             "t": "Unser Tal im Winter",
             "zu": "Zum Obon-Fest steht ein kleiner Holzbogen am Weg. Das Jahr hat sich gerundet.",
             "bau": [
-              "torbogen"
+              "holzbogen"
             ],
             "sagt": [
               [
@@ -11405,6 +11450,15 @@
             },
             "x": 9.3,
             "z": -2.2
+          }
+        ],
+        "wald": [
+          {
+            "k": "sakura",
+            "x": 5.4,
+            "z": -2.9,
+            "y": 1974,
+            "d": 100
           }
         ],
         "shed": {
@@ -13789,9 +13843,9 @@
           {
             "auf": "Die unterste Trockenmauer bröckelt. Setz die ersten Steine zurück und gieß deine ersten Pflanzen aus der Zisterne.",
             "t": "Die ersten Steine",
-            "zu": "Das erste Stück Mauer hält. Zwei Stühle stehen jetzt im Schatten der Olive.",
+            "zu": "Das erste Stück Mauer hält. Eine Holzbank steht jetzt im Schatten der Olive.",
             "bau": [
-              "stuehle"
+              "holzbaenke"
             ],
             "sagt": [
               [
@@ -13807,9 +13861,13 @@
           {
             "auf": "Im Sommer brennt die Sonne. Mulche die Beete, ernte Tomaten und koch für die Helfer ein gutes Vesper.",
             "t": "Sommerabend am Hang",
-            "zu": "Abends leuchten warme Lampen unter der Pergola. Man hört das Meer bis hier herauf.",
+            "zu": "Abends leuchten warme Laternen am Weg. Man hört das Meer bis hier herauf.",
             "bau": [
-              "gluehbirnen"
+              "laternen"
+            ],
+            "farben": [
+              "ocker",
+              "terrakotta"
             ],
             "sagt": [
               [
@@ -13825,9 +13883,15 @@
           {
             "auf": "Im Herbst kommen die großen Arbeiten. Sammle Samen, häng den Igelhaufen an und repariere weitere Meter.",
             "t": "Kräuter in allen Fugen",
-            "zu": "Neben den Mauern stehen jetzt bunte Blumenkisten. Die Terrassen blühen wieder.",
+            "zu": "Neben den Mauern stehen jetzt Holzkisten voller Kräuter und Blumen. Die Terrassen blühen wieder.",
             "bau": [
-              "blumenkisten"
+              "holzkisten"
+            ],
+            "farben": [
+              "terrakotta",
+              "ocker",
+              "schnee",
+              "schieferblau"
             ],
             "sagt": [
               [
@@ -13843,9 +13907,14 @@
           {
             "auf": "Wenn das Jahr sich rundet, sind die Terrassen wieder ein stolzer Orto über dem Meer.",
             "t": "Orto sulla fascia",
-            "zu": "Zum Fest von San Giovanni steht ein kleiner Torbogen am Eingang. Alle kennen den Weg hierher.",
+            "zu": "Zum Fest von San Giovanni steht ein kleiner Holzbogen am Eingang. Alle kennen den Weg hierher.",
             "bau": [
-              "torbogen"
+              "holzbogen"
+            ],
+            "farben": [
+              "dunkelholz",
+              "holz",
+              "sand"
             ],
             "sagt": [
               [
@@ -25391,9 +25460,9 @@
           {
             "auf": "Die Kanäle glänzen, der Boden wartet auf frischen Schlamm. Pflanz die ersten drei Schwestern.",
             "t": "Frischer Schlamm, neues Leben",
-            "zu": "Das erste Grün wächst kräftig. Am Ufer stehen nun zwei Stühle im Schatten.",
+            "zu": "Das erste Grün wächst kräftig. Am Ufer steht nun eine Holzbank im Schatten.",
             "bau": [
-              "stuehle"
+              "holzbaenke"
             ],
             "sagt": [
               [
@@ -25409,9 +25478,13 @@
           {
             "auf": "Wenn der Regen kommt, wächst alles zugleich. Ernte Bohnen, Chili und Squash und teile sie.",
             "t": "Lichter am Kanal",
-            "zu": "Abends spiegeln sich warme Lichter im ruhigen Wasser der Chinampa.",
+            "zu": "Abends spiegeln sich warme Laternen im ruhigen Wasser der Chinampa.",
             "bau": [
-              "gluehbirnen"
+              "laternen"
+            ],
+            "farben": [
+              "ocker",
+              "terrakotta"
             ],
             "sagt": [
               [
@@ -25427,9 +25500,15 @@
           {
             "auf": "Sammle Blumen für das Fest und trockne Mais und Chilis in der warmen Sonne des Hochtals.",
             "t": "Blumen am Ufer",
-            "zu": "Entlang des Streifens stehen nun Blumenkisten voller Studentenblumen.",
+            "zu": "Entlang des Streifens stehen nun Holzkisten voller Studentenblumen.",
             "bau": [
-              "blumenkisten"
+              "holzkisten"
+            ],
+            "farben": [
+              "ocker",
+              "terrakotta",
+              "zinnober",
+              "altrosa"
             ],
             "sagt": [
               [
@@ -25447,7 +25526,12 @@
             "t": "Nochinan",
             "zu": "Zu Etzalcualiztli steht ein Holzbogen am Steg. Das Wasser und die Erde arbeiten zusammen.",
             "bau": [
-              "torbogen"
+              "holzbogen"
+            ],
+            "farben": [
+              "holz",
+              "dunkelholz",
+              "terrakotta"
             ],
             "sagt": [
               [
