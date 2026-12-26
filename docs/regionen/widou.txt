@@ -1,6 +1,6 @@
 STECKBRIEF, ENTWURF (26.12.2026)
-Arbeitskürzel: wid. Stand: Vorarbeit mit Bauplan und vorgezogener Fragerunde. Platz 1 der neuen Regionen (E40), als Nächstes nach Xochimilco.
-Kennzeichen: [B] belegt, Seite gelesen · [S] nur Suchtreffer, Seite nicht gelesen · [G] geschätzt oder eigene Idee · [U] ungeklärt. Es ist Vorarbeit (Phase 1 aus ABLAUF.md): keine Fragerunde, kein Bau.
+Arbeitskürzel: wid. Stand: Vorarbeit mit Bauplan, Fragerunde beantwortet (26.12.2026). Wartet auf Davids Startzeichen. Platz 1 der neuen Regionen (E40), als Nächstes nach Xochimilco.
+Kennzeichen: [B] belegt, Seite gelesen · [S] nur Suchtreffer, Seite nicht gelesen · [G] geschätzt oder eigene Idee · [U] ungeklärt. Es ist Vorarbeit (Phase 1 aus ABLAUF.md): kein Bau.
 
 Idee: Ein Frauengarten im trockenen Weideland des Ferlo, Senegal, 2010. Alles Wasser kommt aus einem Tiefbrunnen, und auch die Herden müssen trinken.
 Ort und Zeit: Widou Thiengoly, Startjahr 2010. Entlang der Grünen Mauer gab es 2010 drei und 2011 zwei weitere Dorfgärten, zusammen fünf; Einnahmen sind seit 2008 verzeichnet [B: Alsobrook 2015, Tabelle 1]. Der Garten in Widou entstand **2010** [B: Billen 2016]. Die genauen Beschreibungen stammen von 2013 und 2014.
@@ -20,14 +20,14 @@ Stand 26.12.2026: David hat die Empfehlungen grundsätzlich bestätigt (E41). Si
 6 Pulaar-Sprüche, wenn niemand aus dem Ferlo prüft? Empfehlung: nur einzelne belegte Wörter, sonst Deutsch mit Hinweis; Ausnahme von E7 (Sprechblasen in der Landessprache), mit E41 bestätigt. NEU: Es gibt nun 18 ganze belegte Sätze, siehe Abschnitt G. David, 26.12.: Alle 18 kommen in die Sprechblasen. Die übrigen Sprüche nicht auf Deutsch, sondern in einer anderen Sprache des Landes; Wahl: Französisch (Begründung in G).
 
 BAUPLAN (26.12.2026, Entwurf; Abgleich mit Schema und Katalogen des Spiels, Stand v0.99)
-Alle Zahlen ohne Beleg sind [G]. Noch kein Spielcode. Startzeichen und Antworten auf die Fragerunde fehlen.
+Alle Zahlen ohne Beleg sind [G]. Noch kein Spielcode. Die Fragerunde ist beantwortet (Punkt 17), das Startzeichen fehlt.
 
 1. Die ersten zehn Minuten
 Juli 2010. Der Zaun steht, das Becken ist voll, der Boden ist nackter Sand. Drei Beete, sechs Setzlinge von Bäumen, eine Matte im Schatten. Zuerst sät man Kuhbohnen in den ersten Regen. Im Oktober kommt die Nachricht: Die Saat aus Dakar ist da, die Zeit der Tropfschläuche beginnt.
 Ziel in einem Satz: „Teil das Wasser mit den Herden und leg jeder Frau der Gruppe einen Korb hin.“
 
 2. Gartenjahr
-Empfehlung: `jahrAb: 7`, das Jahr läuft vom 1. Juli bis 30. Juni und heißt 2010/11. Grund: Zwiebeln stehen von Oktober bis Mai im Beet. Beginnt das Jahr im Januar, zerschneidet der Jahreswechsel die Hauptzeit.
+Entschieden: `jahrAb: 7`, das Jahr läuft vom 1. Juli bis 30. Juni und heißt 2010/11. Grund: Zwiebeln stehen von Oktober bis Mai im Beet. Beginnt das Jahr im Januar, zerschneidet der Jahreswechsel die Hauptzeit.
 **Vorsicht beim Bau:** Das Feld ist bisher nur für die Südhalbkugel gedacht. `mj()` dreht Monatsnamen in den Texten des Kerns um sechs Monate; in Widou wäre das falsch, denn der Juni ist hier wirklich heiß. Sonnenstand und Klimalisten rechnen über das echte Datum und sollten stimmen. Braucht einen Schalter und einen Rechentest auf 15° Nord.
 Gartentage bei `jahrAb: 7`: 1. Jul = 1 · 1. Aug = 32 · 1. Sep = 63 · 1. Okt = 93 · 1. Nov = 124 · 1. Dez = 154 · 1. Jan = 185 · 1. Feb = 216 · 1. Mär = 244 · 1. Apr = 275 · 1. Mai = 305 · 1. Jun = 336.
 
@@ -65,7 +65,7 @@ Stufen nach Körben in einem Jahr: 7 „die Montagsgruppe“ · 15 „und die Gr
 Aus der Tontine wird ein Brauch ohne Geld: Zu jedem Teiltag ist eine andere Frau dran, und die Gruppe hilft ihr bei einem Wunsch (Zaun, Mangobaum, Schattendach, Karren).
 
 5. Grundriss
-Grundstück 14 × 12 m, Zaun ringsum aus Draht an krummen Astpfosten, Tor im Süden. Drei Fassungen sind gezeichnet (Skizze an David, nicht im Repo). Empfehlung A: Becken hinten in der Mitte, Leitung von Norden, dahinter jenseits des Zauns die Tränke; rechts drei Beete 4 × 1,2 m und ein Saatbeet 3 × 1 m im halben Schatten; links zwei Reihen Obstbäume im Abstand von rund 2,5 m; vorn der große Schattenbaum mit Matte; in den Ecken Baumschule sowie Mist und Stroh. Mitten der Bauteile (x nach Osten, z nach Süden): Becken −1 / −4,6 · Beete 3,8 / −3,4, −1,2 und 1,0 · Saatbeet 3,8 / 3,2 · Bäume −5,6 und −3,2 / −2,6, 0 und 2,6 · Matte −0,6 / 2,6 · Baumschule −4,9 / 4,9 · Mist 5,6 / −5,2.
+Grundstück 14 × 12 m, Zaun ringsum aus Draht an krummen Astpfosten, Tor im Süden. Drei Fassungen sind gezeichnet (Skizze an David, nicht im Repo). Gewählt ist A: Becken hinten in der Mitte, Leitung von Norden, dahinter jenseits des Zauns die Tränke; rechts drei Beete 4 × 1,2 m und ein Saatbeet 3 × 1 m im halben Schatten; links zwei Reihen Obstbäume im Abstand von rund 2,5 m; vorn der große Schattenbaum mit Matte; in den Ecken Baumschule sowie Mist und Stroh. Mitten der Bauteile (x nach Osten, z nach Süden): Becken −1 / −4,6 · Beete 3,8 / −3,4, −1,2 und 1,0 · Saatbeet 3,8 / 3,2 · Bäume −5,6 und −3,2 / −2,6, 0 und 2,6 · Matte −0,6 / 2,6 · Baumschule −4,9 / 4,9 · Mist 5,6 / −5,2.
 Echte Mangobäume brauchen mehr Platz als 2,5 m; im Spiel wird verkleinert.
 Neues Land: nach Osten, vier Abschnitte: Pfosten setzen, Draht spannen, Schlauch legen, Sand mit Mist mischen.
 
@@ -81,7 +81,7 @@ Becken: Wasser teilen, schöpfen, an heißen Tagen Füße und Gesicht kühlen ·
 | speicher | Regen fällt nur von Juli bis Oktober. Das Becken ersetzt die Tonne. |
 | huette | Werkzeug liegt in einer Kiste im Schatten. |
 | hecken | Der Zaun hält die Ziegen ab, dahinter stehen Akazien. |
-Weiter weg: Frost, Schnee, Vlies, Gewächshaus, Frühbeet, Igel, Schnecken als Plage, Teich, Regentonne, Roboter, Handy. Zuckerfest und Opferfest haben 2010/11 feste Daten, wandern aber jedes Jahr; siehe Frage 12.
+Weiter weg: Frost, Schnee, Vlies, Gewächshaus, Frühbeet, Igel, Schnecken als Plage, Teich, Regentonne, Roboter, Handy. Zuckerfest und Opferfest haben 2010/11 feste Daten, wandern aber jedes Jahr; siehe Punkt 17, Nummer 12.
 Ersatz für den Schneemann: bei Hitze Wasser aus der Schale über Kopf und Arme gießen.
 
 8. Pflanzen
@@ -174,21 +174,22 @@ Reihenfolge: `hitzeplus` und Gartenjahr mit Rechentests → erstes Bild → Wass
 | fremde Herde kostet Rechenzeit | höchstens sechs Rinder, nur jenseits des Zauns |
 | neue Weltgegend `westafrika` | Jahreszahlen für jeden Eintrag im Zeitkatalog nachtragen |
 
-17. FRAGERUNDE (vorgezogen; „wie empfohlen“ genügt)
-1 Grundriss A, B oder C? Empfehlung A: Man sieht Wasser, Beete und Bäume getrennt.
-2 Beginn im Juli mit dem ersten Regen oder im Oktober mit der Saat? Empfehlung Juli: Es beginnt leicht und grün, die Knappheit kommt später.
-3 Wie streng ist das Wasser? a) sanft, nur im Mai knapp b) wie gerechnet, ab April knapp c) immer knapp. Empfehlung b.
-4 Wer verteilt? a) jeden Morgen von Hand b) einmal einstellen, gilt bis zur Änderung. Empfehlung b, sonst wird es lästig.
-5 Wasserturm sichtbar hinter dem Zaun? In Xochimilco wolltest du den Hintergrund ohne Kulisse. Empfehlung: ja, aber nur Turm und Tränke, direkt am Zaun, sonst nichts.
-6 Herde wirklich zeigen? Empfehlung: vier bis sechs Rinder zu den Stoßzeiten.
-7 Bäume: 2010 nur kniehohe Setzlinge, dazu ein alter Schattenbaum? Empfehlung ja.
-8 Wie schnell wachsen sie? Empfehlung: echte Jahre; Limette trägt im dritten, Mango im vierten Jahr, jedes Jahr ein sichtbarer Schritt.
-9 Wer spielt? Empfehlung: Frau der Montagsgruppe als Vorschlag, Aussehen frei wählbar wie überall.
-10 Haustier: Hund, Ziege oder keines? Empfehlung: eine zahme junge Ziege, wenn der Aufwand passt, sonst Hund.
-11 Musik: ruhige Flöte oder fröhlicher Marktklang? Empfehlung: Flöte und Laute, dienstags etwas Markt.
-12 Religion: Gruß, Zuckerfest und Opferfest zeigen? Empfehlung: Gruß ja, dazu ein Fest am Ende des Fastens mit Essen und neuen Kleidern, sonst nichts.
-13 Stimmung: Früher Morgen mit staubigem Licht oder klarer blauer Himmel? Empfehlung: warmes, blasses Morgenlicht, in der Regenzeit klar und grün.
-14 Hast du Bilder, die du magst, oder etwas, das auf keinen Fall vorkommen soll?
+17. ENTSCHEIDUNGEN AUS DER FRAGERUNDE (David, 26.12.2026: „wie empfohlen“)
+1 Grundriss A: Becken hinten, Bäume links, Beete rechts.
+2 Das Spiel beginnt im Juli 2010 mit dem ersten Regen.
+3 Wasser wie gerechnet: ab April knapp.
+4 Das Wasser wird einmal eingeteilt und gilt bis zur nächsten Änderung.
+5 Wasserturm und Tränke stehen sichtbar direkt hinter dem Zaun, sonst keine Kulisse. Ausnahme von der Linie in Xochimilco.
+6 Vier bis sechs Rinder kommen zu den Stoßzeiten.
+7 Kniehohe Setzlinge und ein alter Schattenbaum am Anfang.
+8 Bäume wachsen in echten Jahren: Limette trägt im dritten, Mango im vierten Jahr, jedes Jahr ein sichtbarer Schritt.
+9 Vorgeschlagen wird eine Frau der Montagsgruppe, das Aussehen bleibt frei wählbar.
+10 Haustier: eine zahme junge Ziege, wenn der Aufwand passt, sonst ein Hund.
+11 Musik: Flöte und Laute, dienstags etwas Marktklang.
+12 Religion: der Gruß und ein Fest am Ende des Fastens mit Essen und neuen Kleidern, sonst nichts.
+13 Warmes, blasses Morgenlicht, in der Regenzeit klar und grün.
+14 Eigene Bilder oder Ausschlüsse hat David nicht genannt; er kann sie bis zum ersten Bild (Phase 2b) nachreichen.
+Damit ist die Fragerunde (Phase 2) erledigt. Der Bau beginnt erst auf Davids Startzeichen, nach seinem Spieltest von Xochimilco.
 
 NACHGETRAGEN AM 26.12.2026
 Klima Linguère (nächste Station), Vergleich Matam
