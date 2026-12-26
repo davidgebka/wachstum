@@ -212,7 +212,7 @@ const placeOverlay = () => {
       el.classList.toggle('still', !toolArm && st.tut == null && (st.watch || isCozy()) && performance.now() - tippT > 6000); }
   });
   { const an = garden && !document.body.classList.contains('platzwahl') && bauSchildZeig(); let zu = !an; // Schild an der Baustelle
-    if (an) { const o = bauOrt(GARD.build), q = proj(o.x, 1.1 + (typeof terraceY === 'function' ? terraceY(o.x, o.z) : 0), o.z); bauSchild.style.display = 'block'; const w = bauSchild.offsetWidth || 90, h = bauSchild.offsetHeight || 44; let t = q[1]; const x = Math.max(w / 2 + 8, Math.min(vp.w - w / 2 - 8, q[0]));
+    if (an) { const b = bauOrt(GARD.build), amS = b === GARD.shed && GIBT.huette, o = amS ? shedVorn() : b, q = proj(o.x, (amS ? 0.1 : 1.1) /* vor der Tür, damit der Schuppen antippbar bleibt */ + (typeof terraceY === 'function' ? terraceY(o.x, o.z) : 0), o.z); bauSchild.style.display = 'block'; const w = bauSchild.offsetWidth || 90, h = bauSchild.offsetHeight || 44; let t = q[1]; const x = Math.max(w / 2 + 8, Math.min(vp.w - w / 2 - 8, q[0]));
       if (q[0] < -10 || q[0] > vp.w + 10 || t < 0 || t > vp.h) zu = true; else { for (const A of placed) if (x - w / 2 < A.r && x + w / 2 > A.l && t - h < A.b && t > A.t) t = A.t - 2; zu = t < h || avoid.some((A) => x - w / 2 < A.r - 6 && x + w / 2 > A.l + 6 && t - h + 7 < A.b - 6 && t > A.t + 4); bauSchild.style.left = r1(x) + 'px'; bauSchild.style.top = r1(t) + 'px'; } }
     if (zu) bauSchild.style.display = 'none'; }
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();

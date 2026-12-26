@@ -80,9 +80,9 @@ const toastLage = () => {
 };
 const toast = (t, fn, label, ms, vorn) => { // ms 0: nicht unter „Zuletzt gemeldet“ merken · vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach
   const el = $('#toast'), now = performance.now(), wo = dlg.open ? dlg : document.body; if (el.parentNode !== wo) wo.appendChild(el);
+  if (!fn && ms !== 0) { const i = toastLog.indexOf(t); if (i >= 0) toastLog.splice(i, 1); toastLog.unshift(t); toastLog.length = Math.min(toastLog.length, 12); } // gleich vermerkt, auch wenn sie noch auf ihren Platz wartet
   if (!fn && !vorn && (toastUndo || (el.classList.contains('on') && now < toastHold))) { if (toastQ.length < 8) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, Math.max(100, toastHold - now + 100)); } return; }
   el.textContent = t; el.classList.toggle('act', !!fn); toastAt = now; toastUndo = !!fn;
-  if (!fn && ms !== 0 && toastLog[0] !== t) { toastLog.unshift(t); toastLog.length = Math.min(toastLog.length, 12); }
   toastHold = now + (vorn && ms ? Math.min(ms, 3600) : 2600); // genug Zeit zum Lesen, auch wenn schon die nächste wartet
   if (fn) { const b = document.createElement('button'); b.textContent = label || 'Rückgängig'; b.onclick = () => { toastEnd(); fn(); }; el.appendChild(b); }
   toastLage(); setTimeout(toastLage, 380); // noch einmal, wenn das Handy-Blatt fertig gefahren ist

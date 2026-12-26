@@ -27015,9 +27015,9 @@ const toastLage = () => {
 };
 const toast = (t, fn, label, ms, vorn) => { // ms 0: nicht unter „Zuletzt gemeldet“ merken · vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach
   const el = $('#toast'), now = performance.now(), wo = dlg.open ? dlg : document.body; if (el.parentNode !== wo) wo.appendChild(el);
+  if (!fn && ms !== 0) { const i = toastLog.indexOf(t); if (i >= 0) toastLog.splice(i, 1); toastLog.unshift(t); toastLog.length = Math.min(toastLog.length, 12); } // gleich vermerkt, auch wenn sie noch auf ihren Platz wartet
   if (!fn && !vorn && (toastUndo || (el.classList.contains('on') && now < toastHold))) { if (toastQ.length < 8) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, Math.max(100, toastHold - now + 100)); } return; }
   el.textContent = t; el.classList.toggle('act', !!fn); toastAt = now; toastUndo = !!fn;
-  if (!fn && ms !== 0 && toastLog[0] !== t) { toastLog.unshift(t); toastLog.length = Math.min(toastLog.length, 12); }
   toastHold = now + (vorn && ms ? Math.min(ms, 3600) : 2600); // genug Zeit zum Lesen, auch wenn schon die nächste wartet
   if (fn) { const b = document.createElement('button'); b.textContent = label || 'Rückgängig'; b.onclick = () => { toastEnd(); fn(); }; el.appendChild(b); }
   toastLage(); setTimeout(toastLage, 380); // noch einmal, wenn das Handy-Blatt fertig gefahren ist
@@ -27837,7 +27837,7 @@ const placeOverlay = () => {
       el.classList.toggle('still', !toolArm && st.tut == null && (st.watch || isCozy()) && performance.now() - tippT > 6000); }
   });
   { const an = garden && !document.body.classList.contains('platzwahl') && bauSchildZeig(); let zu = !an; // Schild an der Baustelle
-    if (an) { const o = bauOrt(GARD.build), q = proj(o.x, 1.1 + (typeof terraceY === 'function' ? terraceY(o.x, o.z) : 0), o.z); bauSchild.style.display = 'block'; const w = bauSchild.offsetWidth || 90, h = bauSchild.offsetHeight || 44; let t = q[1]; const x = Math.max(w / 2 + 8, Math.min(vp.w - w / 2 - 8, q[0]));
+    if (an) { const b = bauOrt(GARD.build), amS = b === GARD.shed && GIBT.huette, o = amS ? shedVorn() : b, q = proj(o.x, (amS ? 0.1 : 1.1) /* vor der Tür, damit der Schuppen antippbar bleibt */ + (typeof terraceY === 'function' ? terraceY(o.x, o.z) : 0), o.z); bauSchild.style.display = 'block'; const w = bauSchild.offsetWidth || 90, h = bauSchild.offsetHeight || 44; let t = q[1]; const x = Math.max(w / 2 + 8, Math.min(vp.w - w / 2 - 8, q[0]));
       if (q[0] < -10 || q[0] > vp.w + 10 || t < 0 || t > vp.h) zu = true; else { for (const A of placed) if (x - w / 2 < A.r && x + w / 2 > A.l && t - h < A.b && t > A.t) t = A.t - 2; zu = t < h || avoid.some((A) => x - w / 2 < A.r - 6 && x + w / 2 > A.l + 6 && t - h + 7 < A.b - 6 && t > A.t + 4); bauSchild.style.left = r1(x) + 'px'; bauSchild.style.top = r1(t) + 'px'; } }
     if (zu) bauSchild.style.display = 'none'; }
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();
