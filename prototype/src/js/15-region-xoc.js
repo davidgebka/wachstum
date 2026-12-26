@@ -116,13 +116,13 @@ wege: [
   geschichte: {
     n: 'Die Chinampa trägt durchs ganze Jahr', ende: 'Etzalcualiztli', fertig: 'Der Streifen nährt die Nachbarschaft', warte: 'Der Boden ist reich und feucht. Zu Etzalcualiztli teilen wir das Mais-Bohnen-Essen.',
     kapitel: [
-      { auf: 'Die Kanäle glänzen, der Boden wartet auf frischen Schlamm. Pflanz die ersten drei Schwestern.', t: 'Frischer Schlamm, neues Leben', zu: 'Das erste Grün wächst kräftig. Am Ufer stehen nun zwei Stühle im Schatten.', bau: ['stuehle'],
+      { auf: 'Die Kanäle glänzen, der Boden wartet auf frischen Schlamm. Pflanz die ersten drei Schwestern.', t: 'Frischer Schlamm, neues Leben', zu: 'Das erste Grün wächst kräftig. Am Ufer steht nun eine Holzbank im Schatten.', bau: ['holzbaenke'],
         sagt: [['nachbar', 'Cualli in centli!'], ['nachbar', 'Cenca cualli in tlalli.']] },
-      { auf: 'Wenn der Regen kommt, wächst alles zugleich. Ernte Bohnen, Chili und Squash und teile sie.', t: 'Lichter am Kanal', zu: 'Abends spiegeln sich warme Lichter im ruhigen Wasser der Chinampa.', bau: ['gluehbirnen'],
+      { auf: 'Wenn der Regen kommt, wächst alles zugleich. Ernte Bohnen, Chili und Squash und teile sie.', t: 'Lichter am Kanal', zu: 'Abends spiegeln sich warme Laternen im ruhigen Wasser der Chinampa.', bau: ['laternen'], farben: ['ocker', 'terrakotta'],
         sagt: [['nachbar', 'Tlazohcamati ic in etl.'], ['nachbar', 'Cualli in yohualli.']] },
-      { auf: 'Sammle Blumen für das Fest und trockne Mais und Chilis in der warmen Sonne des Hochtals.', t: 'Blumen am Ufer', zu: 'Entlang des Streifens stehen nun Blumenkisten voller Studentenblumen.', bau: ['blumenkisten'],
+      { auf: 'Sammle Blumen für das Fest und trockne Mais und Chilis in der warmen Sonne des Hochtals.', t: 'Blumen am Ufer', zu: 'Entlang des Streifens stehen nun Holzkisten voller Studentenblumen.', bau: ['holzkisten'], farben: ['ocker', 'terrakotta', 'zinnober', 'altrosa'],
         sagt: [['nachbar', 'Cenca cualli in cempohualxochitl!'], ['nachbar', 'Miec in xochitl.']] },
-      { auf: 'Die Vorräte sind voll, die Kanäle klar. Die Chinampa trägt wie seit jeher.', t: 'Nochinan', zu: 'Zu Etzalcualiztli steht ein Holzbogen am Steg. Das Wasser und die Erde arbeiten zusammen.', bau: ['torbogen'],
+      { auf: 'Die Vorräte sind voll, die Kanäle klar. Die Chinampa trägt wie seit jeher.', t: 'Nochinan', zu: 'Zu Etzalcualiztli steht ein Holzbogen am Steg. Das Wasser und die Erde arbeiten zusammen.', bau: ['holzbogen'], farben: ['holz', 'dunkelholz', 'terrakotta'],
         sagt: [['nachbar', 'Xihualhuian, titlacuazque!'], ['nachbar', 'Ma cualli xochitla!']] }
     ]
   },

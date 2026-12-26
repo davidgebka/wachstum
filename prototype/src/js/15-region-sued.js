@@ -245,13 +245,13 @@ wege: [
   geschichte: {
     n: 'Vom kargen Stückle zum lebendigen Dorf-Garten', ende: 'Johannistag', fertig: 'Das Stückle ist ein Schatz für den Ort', warte: 'Die alten Sorten sind im ganzen Städtle unterwegs. Das feiern wir an Johanni.',
     kapitel: [
-      { auf: 'Die ersten Beete warten auf Saat und Kompost. Zieh dir die alten Sorten vor und teile ein Tütchen mit den Nachbarn.', t: 'Die ersten Tütchen', zu: 'Die Nachbarn haben sich gefreut und Stühle an den Zaun gestellt. Man redet schon über die Bohnen.', bau: ['stuehle'],
+      { auf: 'Die ersten Beete warten auf Saat und Kompost. Zieh dir die alten Sorten vor und teile ein Tütchen mit den Nachbarn.', t: 'Die ersten Tütchen', zu: 'Die Nachbarn haben sich gefreut und eine Holzbank an den Zaun gestellt. Man redet schon über die Bohnen.', bau: ['holzbaenke'],
         sagt: [['nachbar', 'So gute Bohnen hatte ich lange nicht.'], ['nachbar', 'Nächstes Jahr sät meine Tochter auch mit.']] },
-      { auf: 'Der Sommer ist warm. Bring die Ernte auf den Tisch und koch sie ein, bevor alles auf einmal reif wird.', t: 'Abend unterm Apfelbaum', zu: 'Am Abend hängen die ersten warmen Lichter über der Bank. Ein Stückle, in dem man gern sitzen bleibt.', bau: ['gluehbirnen'],
+      { auf: 'Der Sommer ist warm. Bring die Ernte auf den Tisch und koch sie ein, bevor alles auf einmal reif wird.', t: 'Abend unterm Apfelbaum', zu: 'Am Abend hängen die ersten warmen Laternen über dem Zaun. Ein Stückle, in dem man gern sitzen bleibt.', bau: ['laternen'], farben: ['ocker', 'papier'],
         sagt: [['nachbar', 'Hier sitzt man wie im Urlaub.'], ['nachbar', 'Noch ein Glas Apfelsaft?']] },
-      { auf: 'Lass die schönsten Pflanzen für Samen stehen. Bald blüht es nicht nur in deinem Beet, sondern auch vor den Häusern.', t: 'Blumenkisten am Zaun', zu: 'Aus den Tütchen sind ganze Fensterbänke und Kisten geworden. Das halbe Städtle kennt deine Sorten.', bau: ['blumenkisten'],
+      { auf: 'Lass die schönsten Pflanzen für Samen stehen. Bald blüht es nicht nur in deinem Beet, sondern auch vor den Häusern.', t: 'Blumenkisten am Zaun', zu: 'Aus den Tütchen sind ganze Holzkisten geworden. Das halbe Städtle kennt deine Sorten.', bau: ['holzkisten'], farben: ['ocker', 'terrakotta', 'schnee', 'altrosa'],
         sagt: [['nachbar', 'Die Ringelblumen leuchten bis zur Straße.'], ['nachbar', 'Ich hab deine Tomaten geteilt.']] },
-      { auf: 'Zum großen Sommerfest kommen alle noch einmal zusammen. Das Stückle gehört längst zur Geschichte des Orts.', t: 'Unser Stückle', zu: 'Am Torbogen steht nun der Name des Gartens. Die alten Sorten gehen so schnell nicht mehr verloren.', bau: ['torbogen'],
+      { auf: 'Zum großen Sommerfest kommen alle noch einmal zusammen. Das Stückle gehört längst zur Geschichte des Orts.', t: 'Unser Stückle', zu: 'Am Holzbogen steht nun der Name des Gartens. Die alten Sorten gehen so schnell nicht mehr verloren.', bau: ['holzbogen'], farben: ['holz', 'dunkelholz', 'schiefer'],
         sagt: [['nachbar', 'Das bleibt für die nächste Generation.'], ['nachbar', 'Bis zum nächsten Jahr!']] }
     ]
   },

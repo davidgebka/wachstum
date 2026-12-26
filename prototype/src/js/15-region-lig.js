@@ -235,13 +235,13 @@ wege: [
   geschichte: {
     n: 'Die alten Terrassen erwachen wieder', ende: 'San Giovanni', fertig: 'Die Fascia hält wieder zusammen', warte: 'Die Mauern stehen wieder fest. Zu San Giovanni wird am Hang gefeiert.',
     kapitel: [
-      { auf: 'Die unterste Trockenmauer bröckelt. Setz die ersten Steine zurück und gieß deine ersten Pflanzen aus der Zisterne.', t: 'Die ersten Steine', zu: 'Das erste Stück Mauer hält. Zwei Stühle stehen jetzt im Schatten der Olive.', bau: ['stuehle'],
+      { auf: 'Die unterste Trockenmauer bröckelt. Setz die ersten Steine zurück und gieß deine ersten Pflanzen aus der Zisterne.', t: 'Die ersten Steine', zu: 'Das erste Stück Mauer hält. Eine Holzbank steht jetzt im Schatten der Olive.', bau: ['holzbaenke'],
         sagt: [['vecchio', 'Un bel lavoro, davvero.'], ['vecchio', 'La pietra si ricorda come si sta.']] },
-      { auf: 'Im Sommer brennt die Sonne. Mulche die Beete, ernte Tomaten und koch für die Helfer ein gutes Vesper.', t: 'Sommerabend am Hang', zu: 'Abends leuchten warme Lampen unter der Pergola. Man hört das Meer bis hier herauf.', bau: ['gluehbirnen'],
+      { auf: 'Im Sommer brennt die Sonne. Mulche die Beete, ernte Tomaten und koch für die Helfer ein gutes Vesper.', t: 'Sommerabend am Hang', zu: 'Abends leuchten warme Laternen am Weg. Man hört das Meer bis hier herauf.', bau: ['laternen'], farben: ['ocker', 'terrakotta'],
         sagt: [['vecchio', 'Qui si sta meglio che in piazza.'], ['vecchio', 'Passami la focaccia.']] },
-      { auf: 'Im Herbst kommen die großen Arbeiten. Sammle Samen, häng den Igelhaufen an und repariere weitere Meter.', t: 'Kräuter in allen Fugen', zu: 'Neben den Mauern stehen jetzt bunte Blumenkisten. Die Terrassen blühen wieder.', bau: ['blumenkisten'],
+      { auf: 'Im Herbst kommen die großen Arbeiten. Sammle Samen, häng den Igelhaufen an und repariere weitere Meter.', t: 'Kräuter in allen Fugen', zu: 'Neben den Mauern stehen jetzt Holzkisten voller Kräuter und Blumen. Die Terrassen blühen wieder.', bau: ['holzkisten'], farben: ['terrakotta', 'ocker', 'schnee', 'schieferblau'],
         sagt: [['vecchio', 'Guarda che colori sulle fasce!'], ['vecchio', 'Il rosmarino profuma tutto.']] },
-      { auf: 'Wenn das Jahr sich rundet, sind die Terrassen wieder ein stolzer Orto über dem Meer.', t: 'Orto sulla fascia', zu: 'Zum Fest von San Giovanni steht ein kleiner Torbogen am Eingang. Alle kennen den Weg hierher.', bau: ['torbogen'],
+      { auf: 'Wenn das Jahr sich rundet, sind die Terrassen wieder ein stolzer Orto über dem Meer.', t: 'Orto sulla fascia', zu: 'Zum Fest von San Giovanni steht ein kleiner Holzbogen am Eingang. Alle kennen den Weg hierher.', bau: ['holzbogen'], farben: ['dunkelholz', 'holz', 'sand'],
         sagt: [['vecchio', 'Le fasce sono salve.'], ['vecchio', 'Ci vediamo all’anno prossimo!']] }
     ]
   },
