@@ -4,6 +4,7 @@ const OVER = PFLC.ueber;
 // Biomasse: Stress während des Wachstums macht die Pflanze kleiner (bis 30 %), Schneckenfraß zusätzlich
 const lookOf = (c, d) => {
   const lk = lookOf0(c, d); if (!lk) return lk;
+  if (GEIZ[lk.p.k] && (lk.k === lk.p.k || lk.k === lk.p.k + 'k') && !lk.mask) { const m = geizMaske(c, lk.p, d); if (m) { lk.mask = m; if (m.some((x) => x)) { lk.o = Object.assign({}, lk.o, { mask: m }); lk.key += 'g' + m.join(''); } } } // 28e2-geiz.js
   if (c.vig) { const v = c.vig[dI(d)], f = 0.7 + 0.3 * Math.min(1, v); lk.sc *= f; lk.wx *= f; }
   if (c.b._hk && c.b._hk.th && (lk.k === 'T' || lk.k === 'U' || istKletter(lk.k))) lk.sc *= 1 + 0.35 * Math.min(1, lk.sc); // im beheizten Glashaus an Schnüren bis unter die Lampen geleitet
   if (lk.ov) return lk;
@@ -55,6 +56,8 @@ const lookOf0 = (c, d) => {
 };
 const HF = HF0;
 const heightOf = (lk) => (lk ? (HF[lk.k] || 0.18) * lk.sc : 0);
+// Triebe, die man ausgeizen kann (28e2-geiz.js): helle kleine Triebe an den Stellen aus GEIZ
+const geizTriebe = (m, k, mask) => (mask || []).forEach((x, q) => { if (!x) return; const [y, sd] = GEIZ[k].node[q], a = sd > 0 ? -62 : -118, e = pol(a, 5); m.L('shoot', 0, y - 1, a, 10, 4); m.L('shoot', e[0], y - 1 + e[1], sd > 0 ? -20 : -160, 6, 3); });
 // zusätzliche Formen: Kürbis, Erdbeere, Lauch
 const SH2 = kat('SH2', {
   Q: (o) => {
@@ -62,6 +65,7 @@ const SH2 = kat('SH2', {
     m.S('stem', 'M0 -1C-8 -3 -18 -2 -31 1', 2); m.S('stem', 'M0 -1C8 -2 17 0 30 2', 2); m.S('stem', 'M0 -1C-3 -6 -8 -9 -14 -11', 1.6);
     [[-29, 0, -150], [-21, -3, -125], [-11, -6, -100], [0, -8, -88], [10, -5, -68], [20, -2, -52], [28, 1, -28], [-14, -10, -112], [14, -9, -74]].forEach(([x, y, a], i) => m.L(i % 2 ? 'leaf' : 'leaf2', x, y, a, 13, 11));
     if (o.fl) [[-6, -15], [17, -11], [-22, -6]].forEach(([x, y]) => m.F('flower', petals(x, y, 4.5, 5)));
+    [[-31, 1, -165], [30, 2, -15], [-14, -11, -140]].forEach(([x, y, a], q) => { if (o.mask && o.mask[q]) { m.L('shoot', x, y, a, 6, 3); m.L('shoot', x, y, a + 60 * (q === 1 ? -1 : 1), 5, 2.6); } });
     if (o.fr) [[-12, -1], [14, 0]].forEach(([x, y]) => { m.F(o.fr === 'o' ? 'fruitO' : 'fruitG2', ell(x, y, 7.5, 5.5)); m.S('rib', 'M' + P(x - 2.5, y - 5) + 'q-2 5 0 10M' + P(x + 2.5, y - 5) + 'q2 5 0 10', 0.8); m.S('stem', 'M' + P(x, y - 5) + 'l1 -2.5', 1.6); });
     return m.s;
   },
@@ -87,6 +91,7 @@ const SH3 = kat('SH3', {
     m.S('stem', 'M0 0C-6 -12 6 -24 -2 -36C-8 -48 6 -58 1 -72', 1.6);
     [[-3, -8, -160], [3, -16, -20], [-2, -26, -150], [4, -34, -30], [-4, -44, -165], [3, -52, -15], [-1, -62, -140], [2, -70, -45]].forEach(([x, y, a], i) => { m.S('stem', 'M' + P(x, y) + 'l' + P(Math.cos(a * Math.PI / 180) * 4, Math.sin(a * Math.PI / 180) * 4), 0.8); m.L(i % 2 ? 'leaf' : 'leaf2', x + Math.cos(a * Math.PI / 180) * 3, y + Math.sin(a * Math.PI / 180) * 3, a, 10, 8); });
     [[7, -22], [-8, -50], [8, -60]].forEach(([x, y]) => m.S('tendril', 'M' + P(x, y) + 'c3 -2 4 2 1 3c-2 1 -3 -2 -1 -3', 0.6));
+    geizTriebe(m, 'U', o.mask);
     if (o.fl) [[-6, -30], [6, -46], [-5, -64], [5, -20]].forEach(([x, y]) => m.F('flower', petals(x, y, 3, 5)));
     if (o.fr) [[5, -24], [-6, -40], [4, -54]].forEach(([x, y]) => { m.F('cuke', 'M' + P(x - 2, y) + 'C' + P(x - 2.6, y + 5) + ' ' + P(x - 1.6, y + 10) + ' ' + P(x, y + 11) + 'C' + P(x + 1.6, y + 10) + ' ' + P(x + 2.6, y + 5) + ' ' + P(x + 2, y) + 'Z'); m.S('stem', 'M' + P(x, y) + 'l0 -2', 0.9); });
     return m.s;
@@ -124,6 +129,7 @@ const SH4 = kat('SH4', {
   I: (o) => {
     const m = mk(); m.F('stake', 'M-3.6 2V-38h2V2Z'); m.S('stem', 'M0 0C1 -10 -1 -20 0 -30', 1.8);
     [[-6, -10, -150], [6, -14, -30], [-6, -20, -160], [6, -24, -20], [-5, -29, -140], [5, -32, -40], [0, -34, -90]].forEach(([x, y, a], i) => m.L(i % 2 ? 'leaf' : 'leaf2', x, y, a, 9, 4.6));
+    if (o.mask && o.mask[0]) { m.F('flowerW', petals(0, -25, 4.2, 6)); m.F('flowerC', circ(0, -25, 1.4)); }
     if (o.fr) [[-5, -14], [5, -19], [-3, -24]].forEach(([x, y]) => { m.F(o.fr === 'r' ? 'pepper' : 'pepperG', 'M' + P(x - 2.6, y) + 'C' + P(x - 3, y + 5) + ' ' + P(x - 1, y + 8) + ' ' + P(x, y + 8) + 'C' + P(x + 1, y + 8) + ' ' + P(x + 3, y + 5) + ' ' + P(x + 2.6, y) + 'Z'); m.S('stem', 'M' + P(x, y) + 'l0 -2', 0.8); });
     return m.s;
   },
@@ -230,7 +236,7 @@ const KFRUCHT = kat('KFRUCHT', {
 });
 Object.entries(KFRUCHT).forEach(([k, f]) => {
   const ohneNetz = (l) => l.filter((q) => q.r !== 'net');
-  SHAPES[k + 'k'] = (o) => { const m = mk(); m.s = ohneNetz(SHAPES.U({ fl: o.fl && k !== 'B', fr: f ? 0 : o.fr })); if (f && o.fl && k === 'B') [[-6, -30], [6, -46], [-5, -64]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2, 4))); if (f && o.fr) f(m); return m.s; };
+  SHAPES[k + 'k'] = (o) => { const m = mk(); m.s = ohneNetz(SHAPES.U({ fl: o.fl && k !== 'B', fr: f ? 0 : o.fr, mask: o.mask })); if (f && o.fl && k === 'B') [[-6, -30], [6, -46], [-5, -64]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2, 4))); if (f && o.fr) f(m); return m.s; };
   TOPV[k + 'k'] = (o) => ohneNetz(TOPV.U({ fl: o.fl && k !== 'B', fr: f ? 0 : o.fr }));
   HF[k + 'k'] = 0.68; VBTOPX[k + 'k'] = VBTOPX.U;
 });

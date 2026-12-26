@@ -20,7 +20,7 @@ const NEUES = {
   arten: { s: 2, n: 'Andere Bauarten', x: 'Regenspeicher, Kompost, Rankhilfen und Kleidung aus anderen Gegenden', el: ['[data-o=tankArt]', '[data-act=tankArt]', '[data-ta]', '[data-o=kompArt]'], f: () => ACT.bauen('Beete & Boden') },
   ausbau: { s: 2, n: 'Werkbank und Ausbauten', x: 'Wasserhahn, Dachrinne, Werkbank', da: () => GIBT.huette, el: ['[data-o=shedUps]', '[data-v=ausbau]', '[data-o=wasserRat]', '[data-act=wasserRat]'], vorh: ['tonne500'], f: () => shedKitDialog('ausbau') },
   nutz: { s: 2, n: 'Nutztiere', x: 'Stall bauen und Tiere einziehen lassen', da: () => nutzArten().length > 0, hab: () => nutzAlle().length > 0, vorh: ['tier'], f: () => ACT.bauen('Nutztiere') },
-  perma: { s: 3, n: 'Permakultur', x: 'Hügelbeet, Kräuterspirale, Jauche und Zonen', eigen: () => !!THAUS, el: ['[data-o=jauche]', '[data-act=jauche]'], f: () => ACT.bauen('Beete & Boden') },
+  perma: { s: 3, n: 'Permakultur', x: 'Hügelbeet, Kräuterspirale, Jauche, Wurmfarm und Zonen', eigen: () => !!THAUS, el: ['[data-o=jauche]', '[data-act=jauche]', '[data-o=wurm]', '[data-act=wurm]'], f: () => ACT.bauen('Beete & Boden') },
   land: { s: 3, n: 'Mehr Land', x: 'Das Grundstück wächst um ein Stück', da: () => !!landDef(), hab: () => landStand() + landDa() > 0, vorh: ['land'], f: () => landDialog() },
   solar: { s: 3, n: 'Strom vom Dach', x: 'Solarmodule und ein Akku', da: () => regCan('power') && stromArt() === 'solar', eigen: () => !!THAUS, hab: () => solarN() > 0, el: ['[data-o=power]', '[data-act=power]'], f: () => powerDialog() },
   robo: { s: 4, n: 'Ein Roboter', x: 'Er nimmt dir einen Handgriff ab', da: () => roboArten().length > 0, eigen: () => !!THAUS, hab: () => !!GARD.robo, f: () => ACT.bauen('Roboter') }

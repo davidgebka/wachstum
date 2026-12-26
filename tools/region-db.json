@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.97",
-    "generatedAt": "2026-12-26T12:59:53.067Z",
+    "generatedAt": "2026-12-26T13:58:36.016Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -22829,6 +22829,7 @@
         "neigh": 0.5,
         "cut": "winter",
         "kc": 0.95,
+        "bruch": 1,
         "sorten": [
           {
             "id": "boskoop",
@@ -23028,6 +23029,7 @@
         "neigh": 0.35,
         "cut": "winter",
         "kc": 0.95,
+        "bruch": 1,
         "sorten": [
           {
             "id": "williams",

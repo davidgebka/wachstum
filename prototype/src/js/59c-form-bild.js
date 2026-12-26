@@ -80,7 +80,14 @@ const jaucheBild = () => {
 // Einmal je Bild: ist ein Beet fertig, ein Jahr älter oder eine Baustelle weiter, wird es neu gebaut
 const formBau = (b) => { const B = GARD.build; return B && B.k === 'form' && B.bed === b.id && !b.form ? [B.art, Math.min(2, buildAt(B, Math.floor(st.day)).step)] : null; };
 const formSigB = (b) => { const B = formBau(b); return B ? 'bau' + B : b.form ? b.formSig : ''; };
-const formTick = () => { jaucheBild(); if (BEDS.some((b) => formSigB(b) !== b.formGez)) { rebuildScene(); refresh(true); } };
+// Wurmfarm auf der anderen Seite des Komposts, kleiner als eine ganze Kompostkiste
+const wurmG = new THREE.Group(); let wurmK = '';
+const wurmBild = () => {
+  const key = GARD.wurm && wurmGibt() && !st.roots ? GARD.heap.x + ',' + GARD.heap.z : ''; if (key === wurmK) return; wurmK = key; if (!wurmG.parent) scene.add(wurmG);
+  wurmG.children.slice().forEach((o) => { wurmG.remove(o); if (o.geometry) o.geometry.dispose(); }); if (!key) return;
+  kompostModell(wurmG, 'wurm'); wurmG.scale.setScalar(0.72); wurmG.position.set(GARD.heap.x + (GARD.heap.x > 0 ? -0.85 : 0.85), terraceY(GARD.heap.x, GARD.heap.z), GARD.heap.z - 0.4);
+};
+const formTick = () => { jaucheBild(); wurmBild(); if (BEDS.some((b) => formSigB(b) !== b.formGez)) { rebuildScene(); refresh(true); } };
 
 // ---- Beetrand aus dem Schutt: „ziegel“ gemauert mit Brettern obendrauf, „bretter“ aus gestrichenen Brettern vom Sperrmüll ----
 const RANDT = {};

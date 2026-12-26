@@ -65,8 +65,8 @@ const CMD = {
   feeder() { if (!GARD.feeder) { GARD.feeder = true; placeFeeder(today()); goal('futterhaus'); } if (feedSeason(today())) CMD.feed(); else { refresh(true); save(); } },
   feed() { st.feed = absDay(today()); placeFeeder(today()); refresh(true); save(); },
   autoWater(on) { autoWater = on == null ? !autoWater : !!on; resim(); },
-  // Tomate ausgeizen
-  cut(k) { const c = cells[k]; [0, 1, 2].forEach((q) => { if (c.look.mask[q] > 0) c.cut[q] = today(); }); cutVer++; refresh(true); scheduleThumbs(); save(); goal('geiz'); },
+  // Ausgeizen, Königsblüte, Ranken (28e2-geiz.js): ein Feld oder mehrere; nur = eine einzelne Stelle
+  cut(ks, nur) { let n = 0, tom = false; [].concat(ks).forEach((k) => { const c = cells[k]; if (!geizOffen(c)) return; tom = tom || c.look.p.k === 'T'; c.look.mask.forEach((x, q) => { if (x > 0 && (nur == null || nur === q)) { c.cut[q] = today(); n++; } }); }); if (!n) return 0; cutVer++; resim(); if (tom) goal('geiz'); return n; },
   // Feld neu belegen (ab heute oder ganze Saison)
   plant(k, x, mode) { const c = cells[k], m = mode || edMode(), pl = c && newPlanFor(c, x, m, today()); if (!pl) return false; const neu = pl.find((p) => !c.plan.includes(p) && p.k === x); pushUndo(); herkSetz(pl, c.plan, today()); setPlan(c, pl, x, m); afterPlan(); goal('plan'); SAAT.ab = neu && neu.a > today() + 2 ? neu.a : 0; if (neu && !SAAT.ab) { SAAT.n++; SAAT.b = c.b.n; } return true; },
   // Folgekultur anhängen

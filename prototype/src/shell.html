@@ -40,6 +40,7 @@ body{--pw:clamp(388px,29vw,436px)}#app{height:100%;display:grid;grid-template-co
 #tag::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink);border-bottom:0}
 .bedLbl{position:absolute;left:0;top:0;transform:translate(-50%,-100%);height:30px;padding:0 10px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--panel);font-weight:800;font-size:var(--s-neben);white-space:nowrap;display:none}
 .bedLbl small{font-weight:600;color:var(--mute);margin-left:5px}
+.hot::after{content:"";position:absolute;inset:-7px}
 .hot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:var(--e-rund);border:2px solid var(--panel);background:var(--haupt);color:var(--on-haupt);font-weight:800;font-size:var(--s-text);padding:0;display:none}
 #sunBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(420px,calc(100% - 32px));background:var(--flaeche);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:8px 14px;display:none;align-items:center;gap:12px;z-index:2}
 #legBar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(420px,calc(100% - 32px));background:var(--flaeche);border-radius:var(--e-karte);padding:8px 14px;display:none;flex-direction:column;gap:4px;z-index:2;font-size:var(--s-neben);font-weight:600}
@@ -886,9 +887,9 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <button id="czKorb" aria-label="Vorratskorb und Rezepte"><svg viewBox="0 0 32 28" aria-hidden="true"><circle cx="11" cy="9" r="4.5" fill="#e0603f"/><circle cx="18" cy="7.5" r="4.5" fill="#d9b23a"/><circle cx="23" cy="10" r="4" fill="#7fae6a"/><path d="M3 11h26l-3 14H6z" fill="#c8964f"/><path d="M5 15h22M6 19h20M8 11l2 14M16 11v14M24 11l-2 14" stroke="#a5763a" stroke-width="1.2"/><path d="M8 11c0-7 16-7 16 0" stroke="#a5763a" stroke-width="1.8" fill="none"/></svg><b id="czKorbN">0 kg</b></button>
 <div id="critTip" class="critTip" hidden aria-live="polite"></div>
 <div id="bedLbls"></div><div id="griffe" hidden></div>
-<button class="hot" data-i="0" aria-label="Geiztrieb 1 ausgeizen">1</button>
-<button class="hot" data-i="1" aria-label="Geiztrieb 2 ausgeizen">2</button>
-<button class="hot" data-i="2" aria-label="Geiztrieb 3 ausgeizen">3</button>
+<button class="hot" data-i="0" aria-label="Stelle 1 ausgeizen">1</button>
+<button class="hot" data-i="1" aria-label="Stelle 2 ausgeizen">2</button>
+<button class="hot" data-i="2" aria-label="Stelle 3 ausgeizen">3</button>
 <div id="legBar" aria-hidden="true"><div id="legT"></div><div class="ramp" id="legR"></div><div class="ticks" id="legK"></div></div>
 <div id="sunBar"><label for="sunR">Uhrzeit</label><input type="range" id="sunR" min="5" max="21.5" step="0.25" value="17"><span id="sunT">17:00</span></div>
 <div id="strip" role="group" aria-label="Zeitstreifen: Momentaufnahmen der Saison"></div>

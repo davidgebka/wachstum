@@ -25,10 +25,10 @@
 | **S2c** | Aussehen: durchscheinend, ohne Rand und Schatten, Papierkanten | ✅ 24.12. (`v0.71`) |
 | **S3** | Gärtner-Stufen mit Einstieg: Das Spiel beginnt klein, Erfahrung schaltet mehr frei | ✅ 24.12. (`v0.72`) |
 | **S4** | Zweck der Ernte: verschenken, kochen, ein eigenes Ziel je Garten; in allen fünf Gärten | ✅ New York (`v0.73`), Süddeutschland (`v0.74`), Ligurien (`v0.75`), Tōhoku (`v0.76`), Südisland (`v0.77`) |
-| **T** | [Aus dem dritten Spieltest](#etappe-t--aus-dem-dritten-spieltest) (54–73): Fehler, Jahre und Weltkarte, Figur, Tiere und Roboter, Musik | von David am 25.12. freigegeben, in Arbeit |
+| **T** | [Aus dem dritten Spieltest](#etappe-t--aus-dem-dritten-spieltest) (54–73): Fehler, Jahre und Weltkarte, Figur, Tiere und Roboter, Musik | ✅ `v0.78` bis `v0.82` |
 | **Q** | [Aus dem vierten Spieletest](#etappe-q--aus-dem-vierten-spieletest) | ✅ 25.12. |
 | **9** | Xochimilco, Chinampas (1490) | ✅ 26.12. (`v0.88`), Davids Spieltest steht aus |
-| **K** | [Aus dem siebten Spieletest](#etappe-k--aus-dem-siebten-spieletest) (95–128) in vier Teilen | von David am 26.12. freigegeben, in Arbeit |
+| **K** | [Aus dem siebten Spieletest](#etappe-k--aus-dem-siebten-spieletest) (95–128) in vier Teilen | ✅ `v0.91` bis `v0.94` |
 | **10–14** | Levante, Kenia 2070, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
@@ -223,6 +223,8 @@ Grundlage sind die Punkte 95 bis 128 in [spieletest-7.md](spieletest-7.md). Von 
 
 **Ziehen und eigene Wege (`v0.97`) ✅:** Verschieben geht überall gleich: antippen, „Verschieben“, ziehen, loslassen; am Rechner auch gedrückt halten und direkt ziehen (`93b-ziehen.js`). Die Kamera bleibt dabei stehen, Fest-Hängendes nennt den Grund. Eigene Wege unter Bauen → Beete & Boden (`29w-wege.js` Regeln, `85zd-wege.js` Bild und Bedienung), Beläge je Region im Feld `wege`, gespeichert in `GARD.wege`.
 
+**Kleine Ideen 1 (`v0.98`) ✅:** Stützen unter schwer tragende Äpfel und Birnen (I26), Ausgeizen auch bei Gurke, Paprika und Kürbis (I18), Wurmfarm mit Wurmhumus (I8).
+
 **Später:** ganz eigener Garten von Grund auf (112). **So lassen:** Aufgaben unten (105), Wasser am Glasdach (128).
 
 ## Später oder nur bei Bedarf
@@ -230,14 +232,11 @@ Von David am 23.12. so eingeordnet, noch ohne Termin.
 
 | Nr. | Idee | Wann |
 |---|---|---|
-| **I8** | **Wurmhumus** als eigener, stärkerer Dünger | später |
 | **I15** | **Mehr Haustiere** (Kaninchen, Nashornkäfer im Terrarium), Rassen, Pflegeaufgaben | später |
 | **I17** | **Wind:** Tramontana in Ligurien kühlt und trocknet | später |
-| **I18** | **Ausgeizen in Nahansicht** auch für Gurke, Paprika, Kürbis | später |
 | **I20** | **Eigener Malstil je Region**, etwa Holzschnitt in Japan, Aquarell in Ligurien | erst nach der neuen Palette |
 | **I21** | **Regionswechsel ohne Neuladen** der Seite | später |
 | **I22** | **Leistung am Handy:** Pflanzen früher vereinfachen, Tafeln nur in einer Auflösung | nur bei Rucklern |
-| **I26** | **Stützen auf der Streuobstwiese:** In Süddeutschland stützt man schwer tragende Apfel- und Birnbäume, damit kein Ast bricht. Heute gibt es Stützen nur in Japan vor einem Taifun (Idee David, 23.12.) | nächste Runde mit neuen Funktionen |
 
 **Verworfen:** Phosphor und Kalium (I19), Übersetzung der Sprechblasen (I23, widerspricht E7), Süddeutschland auf Monatswerte (I24).
 

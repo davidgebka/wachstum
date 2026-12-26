@@ -45,6 +45,15 @@ test('Drei Schwestern, Mais, Jauche und Totholz: die Bohne klettert am Mais, ein
   expect(await s.neuLaden().evaluate(() => window.__api.tx((o) => [o.GARD.jauche.rest, o.GARD.hedges.map((H) => H.k)]))).toEqual([5, ['tot']]);
 });
 
+test('Ausgeizen: Gurke, Paprika und Kürbis haben ihre Zeit und ihre Stellen, der Handgriff bringt etwas mehr Ertrag und bleibt gespeichert; Wurmhumus reift und wirkt sofort', async () => {
+  const s = rechner({}), r = await s.evaluate(() => window.__api.tx((o) => {
+    const st = window.__st, b = o.BEDS[0], c = b.cells[0], C = (...a) => window.__api.cmd(...a), out = {}; b.cells.forEach((q) => { q.plan = []; q.cut = [null, null, null]; });
+    for (const [k, a, d, n] of [['U', 140, 190, 3], ['I', 145, 185, 1], ['Q', 142, 215, 3]]) { c.plan = o.unpackPlan([[k, a]]); c.cut = [null, null, null]; const p = c.plan[0], zu = (o.geizMaske(c, p, a + 10) || []).some((x) => x); st.day = d; o.neuRechnen(); C('wurm', false); const vor = c.yf[0], F = C('cut', c.k, 0), rest = C('cut', c.k); out[k] = [zu, F, rest === n - 1, o.geizF(c, p) > 1.02, c.yf[0] > vor, o.geizOffen(c)]; }
+    b.cells.forEach((q) => { q.plan = []; }); c.plan = o.unpackPlan([['C', 120]]); st.day = 20; C('wurm', true); out.w = [o.wurmIn(20), C('wurmAuf', b.id)]; st.day = 140; o.neuRechnen(); const n0 = c.ns ? c.ns[145] : 0, y0 = c.yf[0]; out.w.push(C('wurmAuf', b.id), C('wurmAuf', b.id), o.GARD.wurm.rest, c.yf[0] >= y0, n0 != null); window.__api.save(); return out; }));
+  expect(r.U).toEqual([false, 1, true, true, true, false]); expect(r.I).toEqual([false, 1, true, true, true, false]); expect(r.Q).toEqual([false, 1, true, true, true, false]); expect(r.w).toEqual([90, false, true, false, 2, true, true]);
+  expect(await s.neuLaden().evaluate(() => window.__api.tx((o) => [o.GARD.wurm.rest, o.ACTS.filter((e) => e.t === 'wurm').length]))).toEqual([2, 1]);
+});
+
 test('Im Bild: Spirale aussuchen, Platz bestätigen, fertig bauen, wieder abbauen; Zonen öffnen', async ({ page }) => {
   await open(page); await page.evaluate(() => window.__api.tx((o) => o.formDialog())); await page.locator('[data-fo="spirale"]').click(); await page.locator('#placeGo').click();
   expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.build && o.GARD.build.k))).toBe('form');

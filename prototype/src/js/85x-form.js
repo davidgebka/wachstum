@@ -84,6 +84,18 @@ const jaucheDialog = () => {
   (el) => el.querySelectorAll('[data-ja]').forEach((q) => { q.onclick = () => { const k = q.dataset.ja; zuDlg(); if (k === 'weg') { pushUndo(); CMD.jauche(null); undoToast('Das Fass ist leer.'); } else { CMD.jauche(k); toast(JAUCHE[k].n + ' ist angesetzt, in ' + JAUCHET + ' Tagen ist sie fertig.'); if (isCozy()) figDo({ x: GARD.heap.x, z: GARD.heap.z + 0.75 }, 'kneel', sayV('jauche'), null); } renderPanel(); }; }));
 };
 OBJRUN.jauche = () => jaucheDialog(); ACT.jauche = () => (jaucheIn(today()) === 0 ? jaucheGiessen(cells[st.sel].b) : jaucheDialog());
+// ---- Wurmfarm ----
+CMD.wurm = (an) => { if (an && !wurmGibt()) return false; if (an) GARD.wurm = { y: st.year, d: today(), rest: WURM.rest }; else delete GARD.wurm; refresh(true); save(); return true; };
+CMD.wurmAuf = (id) => { const w = GARD.wurm; if (!w || wurmIn(today()) > 0 || hasAct('wurm', id, today()) || !beetGeht(id, 'wurm')) return false; w.rest--; if (w.rest <= 0) GARD.wurm = { y: st.year, d: today(), rest: WURM.rest }; CMD.act('wurm', id); return true; };
+const wurmZeile = (d) => { const n = wurmIn(d); return n > 0 ? 'Arbeitet noch ' + n + (n === 1 ? ' Tag' : ' Tage') : 'Wurmhumus ist fertig, reicht für ' + (GARD.wurm.rest === 1 ? 'ein Beet' : GARD.wurm.rest + ' Beete'); };
+const wurmGeben = (b) => { if (!CMD.wurmAuf(b.id)) return; const n = wurmIn(today()); toast('Wurmhumus in ' + beetQ(b) + ' eingearbeitet.' + (n > 0 ? ' Die Kiste ist leer, in ' + n + ' Tagen ist sie wieder voll.' : '')); if (isCozy()) figDo(bedSpot(b), 'kneel', LINE.comp, heart, 'comp'); renderPanel(); };
+const wurmDialog = () => {
+  const w = GARD.wurm, d = today();
+  modal('<div class="kicker">Neben dem Kompost</div><h2 id="dlgT">Wurmfarm</h2><div class="note">Kompostwürmer machen aus Küchenresten den stärksten Dünger im Garten. Er wirkt sofort und verbrennt nichts. Dafür ist es wenig: alle drei Monate genug für ' + WURM.rest + ' Beete.</div>'
+    + (w ? '<div class="act"><p><b>' + esc(wurmZeile(d)) + '</b>' + (wurmIn(d) ? '' : '<br>Verteilt wird im Beet unter „Wurmhumus“.') + '</p><button class="btn weg" data-wf="0">Abbauen</button></div>' : '<div class="btnrow"><button class="btn" data-wf="1">Aufstellen</button></div>'),
+  (el) => el.querySelectorAll('[data-wf]').forEach((q) => { q.onclick = () => { const an = q.dataset.wf === '1'; zuDlg(); pushUndo(); CMD.wurm(an); if (an) { toast('Die Würmer sind eingezogen. In ' + WURM.tage + ' Tagen ist der erste Humus fertig.'); if (isCozy()) figDo({ x: GARD.heap.x, z: GARD.heap.z + 0.75 }, 'kneel', LINE.comp, null); } else undoToast('Die Wurmfarm ist abgebaut.'); renderPanel(); }; }));
+};
+OBJRUN.wurm = () => wurmDialog(); ACT.wurm = () => (wurmIn(today()) === 0 ? wurmGeben(cells[st.sel].b) : wurmDialog());
 // ---- Zonen: Plan von oben mit zwei Bögen um die Tür, darunter, was besser woanders stünde ----
 const anTuer = () => (amHaus() || GIBT.huette ? 'an der Tür' : SHN().am);
 const zonenDialog = () => {

@@ -199,6 +199,7 @@ const czBed = (c, d) => {
   if (grow && GIBT.wasser && bedKann(b, 'water')) acts += btn('water', watered ? 'Gegossen' : 'Gießen', UIC.wasser, watered, false, watered ? '' : SIM.tank[dd] > 10 && !hoseTap() ? regLbl('tankAus', 'aus der Regentonne') : kanalQ() ? 'aus dem Kanal' : regCan('tap') ? bachQ() && !hoseTap() ? 'aus dem Bach' : 'Leitungswasser' : hydDa() ? 'Fässer sind leer' : 'Speicher ist leer');
   if (DUENGER && bedKann(b, 'comp')) acts += btn('comp', comp ? DW.liegt : 'Düngen', UIC.erde, comp, !comp && hl < cn, comp ? '' : hl < cn ? DW.leer : Math.floor(hl / cn) >= 6 ? DW.aus : 'reicht noch für ' + Math.floor(hl / cn) + '×');
   if (grow && bedKann(b, 'jauche') && jaucheIn(fd) === 0 && !ACTS.some((e) => e.t === 'jauche' && e.b === b.id && (e.y || Y0) === st.year && fd - e.d < 14)) acts += btn('jauche', 'Jauche gießen', UIC.erde, false, false, 'für ' + (GARD.jauche.rest === 1 ? 'ein Beet' : GARD.jauche.rest + ' Beete'));
+  if (grow && bedKann(b, 'wurm') && wurmIn(fd) === 0 && !ACTS.some((e) => e.t === 'wurm' && e.b === b.id && (e.y || Y0) === st.year && fd - e.d < 14)) acts += btn('wurm', 'Wurmhumus', UIC.erde, false, false, 'für ' + (GARD.wurm.rest === 1 ? 'ein Beet' : GARD.wurm.rest + ' Beete'));
   { const u = ukBeet(b, d), w = hasAct('weed', b.id, fd); if (u > 0.12 || w) { if (ukTask(b, d)) need.add('weed'); acts += btn('weed', w ? 'Gejätet' : 'Jäten', UIC.kulturKurz, w, false, w ? '' : 'Bewuchs ' + pct(u)); } }
   if (ruteTask(b, fd)) { need.add('rute'); acts += btn('rute', 'Beeren schneiden', UIC.erde, false, false, 'alte Triebe raus'); }
   if (b.form) acts += btn('form', FORM[b.form.k].n, UIC.erde, false, false, 'ansehen');
@@ -218,7 +219,7 @@ const czBed = (c, d) => {
   { const P = duennPlan(b, d), n = P.weg.length; if (n && n >= 2 * P.bleibt.length) need.add('duenn'); else need.delete('duenn'); if (n) { acts += btn('duenn', 'Ausdünnen', UIC.stimmungEng, false, false, n === 1 ? 'eine Pflanze zu viel' : n + ' Pflanzen zu viel'); } }
   if (SIM.sp[dd] > 1.2 && bedKann(b, 'slug')) acts += btn('slug', 'Schnecken sammeln', UIC.schnecke);
   if (hasT && (b.roof || !b.huelle)) acts += btn('roof', b.roof ? 'Dach steht' : 'Regendach', UIC.dach, b.roof);
-  if (p && p.k === 'T' && c.look && c.look.mask && c.look.mask.some((x) => x > 0)) acts += btn('cut', 'Ausgeizen', UIC.ertragMit);
+  if (p && geizOffen(c)) acts += btn('cut', GEIZ[p.k].n, UIC.ertragMit);
   acts += samKnopf(b, c, fd, need, btn);
   // Säen und Pflanzen: Samentüten mit Sternen, Folgekulturen inklusive; auf einem freien Feld ist das der erste Knopf
   const pflege = pflegeStufen(b, d, A, need, grow, ripe.length) + (need.has('water') ? wasserKarte(d) : ''), saat = czSeeds(c, d); h += p ? pflege + saat : saat + pflege;
@@ -283,7 +284,7 @@ const HILFTF = {
   water: (b, d) => b.cells.some((c) => phaseOf(c, d) && wstressAt(c, d, 3) < 0.9), comp: (b, d) => b.cells.some((c) => { const p = phaseOf(c, d); return p && YLD[p.k] && !LEGUM[p.k] && nNeed(c, d) < 0.9; }),
   slug: (b, d) => b.cells.some((c) => { const p = phaseOf(c, d); return p && SLUG[p.k] && d - p.a < 35; }), naehr: (b, d) => naehrBis(b, d) - d < 5, thlicht: (b, d) => { const h = thHelligkeit(b, d); return h != null && h < 0.9; }
 };
-const HILFTA = new Set(['duenn', 'weed', 'twigs', 'net', 'rank', 'spray', 'leaf', 'poop', 'jauche', 'cut', 'schutz', 'pinsel', 'tie', 'fleece', 'roof']);
+const HILFTA = new Set(['duenn', 'weed', 'twigs', 'net', 'rank', 'spray', 'leaf', 'poop', 'jauche', 'wurm', 'cut', 'schutz', 'pinsel', 'tie', 'fleece', 'roof']);
 const HEUTE = new Set(['water', 'comp', 'weed', 'naehr', 'pinsel']); // gerade getan: bleibt als Bestätigung stehen
 const beetStufe = (x, b, d, need) => (need.has(x.act) && !x.on ? 1 : x.on ? (HEUTE.has(x.act) ? 2 : 3) : x.dis ? 3 : HILFTA.has(x.act) || (HILFTF[x.act] && HILFTF[x.act](b, d)) ? 2 : 3);
 // Der Grund steht am Knopf: wem etwas fehlt und was
@@ -326,17 +327,17 @@ const czRun = (t) => {
   if (t.act === 'harvestT') { const tt = treeById(t.tr); if (tt) czPickShow(tt); return; }
   if (treeTask(t)) { const was = st.done[t.key] != null, tt = treeById(t.tr), ta = t.act.split(':')[1]; CMD.task(t.key, t.t, '', t.act, t.tr); if (!was) figDo(tt ? treeSpot(tt) : null, ta === 'waterT' ? 'water' : 'kneel', TLINE[ta] || sayV('done'), heart, 'T' + ta); return; }
   if (t.act === 'follow') { const c = b.cells.find((q) => q.plan.some((p) => p.k === t.c)) || b.cells[0]; czPick = true; czAll = false; focusBed(b.n, c.k); return; }
-  if (t.act === 'cut') b.cells.forEach((c) => { const p = phaseOf(c, st.day); if (p && p.k === 'T' && c.look && c.look.mask && c.look.mask.some((x) => x > 0)) CMD.cut(c.k); });
+  if (t.act === 'cut') CMD.cut(b.cells.filter((c) => geizOffen(c) && c.look.p.k === t.c).map((c) => c.k));
   if (t.act === 'pile') CMD.pile();
   if (t.act === 'nest') CMD.nest();
   if (t.act === 'zaun') { const was = st.done[t.key] != null; CMD.task(t.key, t.t, '', t.act); if (!was) figDo({ x: 0, z: LAWN.z + LAWN.d / 2 - 0.5 }, 'kneel', sayV('boar_zaun'), heart); return; }
   if (t.act === 'feed' || t.act === 'feeder') { const was = st.done[t.key] != null; CMD.task(t.key, t.t, '', t.act); if (!was) figDo({ x: FEED.x + 0.3, z: FEED.z + 0.3 }, 'basket', sayV('feed'), heart); return; }
   const was = st.done[t.key] != null;
   CMD.task(t.key, t.t, bid, MODEL_ACTS.includes(t.act) ? t.act : undefined);
-  if (!was) figDo(spot, POSE[t.act] || 'kneel', LINE[t.act] || (t.pre ? sayV('pre') : /säen|pflanzen|legen|stecken/.test(t.t) ? sayV('plant') : sayV('done')), FX[t.act] || heart, t.act || (/säen|pflanzen|legen|stecken/.test(t.t || '') ? 'plant' : undefined));
+  if (!was) figDo(spot, POSE[t.act] || 'kneel', (t.act === 'cut' ? geizSag(t.c) : LINE[t.act]) || (t.pre ? sayV('pre') : /säen|pflanzen|legen|stecken/.test(t.t) ? sayV('plant') : sayV('done')), FX[t.act] || heart, t.act || (/säen|pflanzen|legen|stecken/.test(t.t || '') ? 'plant' : undefined));
 };
 ACT.czDo = (el) => { const t = czTasks(Math.floor(st.day)).find((x) => x.key === el.dataset.k); if (t) czRun(t); };
-const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'thlicht') { thDialog(true); return; } if (t === 'duenn') { duennDialog(c.b); return; } if (t === 'sam') { samCare(c.b); return; } if (t === 'hochbau') { hochDialog(c.b); return; } if (t === 'armbau') { armDialog(c.b); return; } if (t === 'rank') { rankDialog(c.b); return; } if (t === 'huelle') { hInfo(c.b); return; } if (t === 'form') { formInfo(c.b); return; } if (t === 'jauche') { jaucheGiessen(c.b); return; } if (t === 'hluft') { hLuftZeigen(c.b); renderPanel(); return; } if (t === 'schutz') { CMD.schutz(c.b.n); if (c.b.schutz) figDo(c, 'kneel', sayV('nt_zaun'), heart); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'net') CMD.net(c.b.n); else if (t === 'cut') CMD.cut(c.k); else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs) && (t !== 'net' || c.b.net)) figDo(c, POSE[t], LINE[t], FX[t], t); };
+const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'thlicht') { thDialog(true); return; } if (t === 'duenn') { duennDialog(c.b); return; } if (t === 'sam') { samCare(c.b); return; } if (t === 'hochbau') { hochDialog(c.b); return; } if (t === 'armbau') { armDialog(c.b); return; } if (t === 'rank') { rankDialog(c.b); return; } if (t === 'huelle') { hInfo(c.b); return; } if (t === 'form') { formInfo(c.b); return; } if (t === 'jauche') { jaucheGiessen(c.b); return; } if (t === 'wurm') { wurmGeben(c.b); return; } if (t === 'hluft') { hLuftZeigen(c.b); renderPanel(); return; } if (t === 'schutz') { CMD.schutz(c.b.n); if (c.b.schutz) figDo(c, 'kneel', sayV('nt_zaun'), heart); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'net') CMD.net(c.b.n); else if (t === 'cut') { const k = c.look.p.k; CMD.cut(c.k); figDo(c, POSE.cut, geizSag(k), FX.cut, 'cut'); return; } else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs) && (t !== 'net' || c.b.net)) figDo(c, POSE[t], LINE[t], FX[t], t); };
 ACT.czAct = (el) => czCare(el.dataset.t);
 ACT.czHarvest = () => czHarvestBed(cells[st.sel].b);
 ACT.czSel = (el) => { st.sel = +el.dataset.k; czPick = false; refresh(true); const s = $('#secPlant'); if (s.scrollTop > 40) s.scrollTop = 0; }; // was mit dem Feld geht, steht oben

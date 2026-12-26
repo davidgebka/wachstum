@@ -14,7 +14,8 @@ const chrRandom = (name, keepDef) => {
 
 // ---------- Begriffe: beim ersten Auftauchen kurz erklärt ----------
 const GLOSS = [
-  ['geiz', /ausgeiz|geiztrieb/i, 'Ausgeizen: die kleinen Seitentriebe in den Blattachseln der Tomate ausbrechen. Dann geht die Kraft in die Früchte.'],
+  ['geiz', /ausgeiz|geiztrieb/i, 'Ausgeizen: die kleinen Seitentriebe in den Blattachseln ausbrechen. Bei Tomaten geht die Kraft dann in die Früchte, Gurken trocknen unten schneller ab.'],
+  ['koenig', /königsblüte/i, 'Königsblüte: die allererste Blüte der Paprika, genau in der Gabel des Stängels. Ohne sie wächst die Pflanze kräftiger und trägt danach mehr.'],
   ['komp', /kompost/i, 'Kompost: verrottete Pflanzenreste aus dem Komposthaufen. Er bringt Nährstoffe, vor allem Stickstoff, in den Boden.'],
   ['vlies', /vlies|frost/i, VLIES + ': ' + (VLIES === 'Vlies' ? 'ein dünnes, helles Tuch' : 'eine Matte aus Schilfrohr') + ' über den Pflanzen. Es hält ein paar Grad Frost ab.'],
   ['fenster', new RegExp(ANZ.n, 'i'), ANZ.n + ': ' + (ANZ.t || 'Manche Pflanzen zieht man drinnen vor, weil es draußen noch zu kalt ist. Später kommen sie ins Beet.')],

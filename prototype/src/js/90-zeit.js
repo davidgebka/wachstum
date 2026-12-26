@@ -151,7 +151,7 @@ if (!SIDE_TABS.includes(st.sideTab)) st.sideTab = 'heute';
 aside.dataset.tab = st.sideTab;
 // ---------- Overlays ----------
 const hots = [...document.querySelectorAll('.hot')];
-hots.forEach((b) => { b.onclick = () => { const c = cells[st.sel]; c.cut[+b.dataset.i] = Math.floor(st.day); cutVer++; refresh(true); scheduleThumbs(); save(); goal('geiz'); }; });
+hots.forEach((b) => { b.onclick = () => CMD.cut(st.sel, +b.dataset.i); });
 const lblBox = $('#bedLbls');
 // Ziehen, das auf einem Beetschild beginnt, bewegt den Garten wie überall sonst; ein Tipp öffnet weiter das Beet
 let lblZug = null;
@@ -174,7 +174,6 @@ const buildLbls = () => { reifK = ''; lblVer = planVer + '|' + Math.floor(st.day
   lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => { if (toolTap({ b: BEDS[+el.dataset.bed] })) return; if (blattAuf() && st.lvl === 'garden') setSheet(SH_MIN); focusBed(+el.dataset.bed); }; }); lblBox.appendChild(bauSchild);
 };
 buildLbls();
-const NODE = [[-18, -1], [-27, 1], [-36, -1]];
 const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * vp.w, (1 - v.y) / 2 * vp.h]; };
 const placeOverlay = () => {
   lblReif();
@@ -220,10 +219,10 @@ const placeOverlay = () => {
   const [sx, sy] = proj(c.x, c.h, c.z), hpx = c.spr.scale.y * p;
   const ty = sy - hpx * (lk.k === 'T' ? 76 / 88 : 0.86) - 8; tag.style.display = ty - 30 < vp.t ? 'none' : 'block'; tag.style.left = sx + 'px'; tag.style.top = ty + 'px';
   const ph = phaseOf(c, st.day); tag.textContent = ph ? nmK(ph.k) : '';
-  const show = lk.k === 'T' && p > 480 && st.el < 60;
+  const G = GEIZ[lk.p.k], show = G && lk.mask && (p > 480 || st.lvl === 'plant') && st.el < 60, vb = show ? PFL_VB(lk, false) : null, ky = show ? c.spr.scale.y / (vb[3] / 100) : 1;
   hots.forEach((b, q) => {
     const m = lk.mask ? lk.mask[q] : 0; if (!show || !m) { b.style.display = 'none'; return; }
-    const [y, sd] = NODE[q], sa = sd > 0 ? -62 : -118, o = pol(sa, m === 2 ? 13 : 6), kx = c.spr.scale.x / (VBT[2] / 100);
-    b.style.display = 'block'; b.style.left = (sx + o[0] / 100 * kx * p) + 'px'; b.style.top = (sy + (y - 1 + o[1]) / 100 * lk.sc * p) + 'px';
+    const [y, sd] = G.node[q], sa = sd > 0 ? -62 : -118, o = lk.p.k === 'I' ? [0, 0] : lk.p.k === 'Q' ? [[-33, 30, -16][q], 0] : pol(sa, m === 2 ? 13 : 6), kx = c.spr.scale.x / (vb[2] / 100);
+    b.style.display = 'block'; b.style.left = (sx + o[0] / 100 * kx * p) + 'px'; b.style.top = (sy + (y - 1 + o[1]) / 100 * ky * p) + 'px';
   });
 };

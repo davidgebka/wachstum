@@ -95,6 +95,8 @@ Ein Beet kann eine Form haben (`form` im Beet). Daraus bekommt jedes Feld Höhe,
 - **Schlüssellochbeet:** Ein Korb in der Mitte nimmt gut die Hälfte der Küchenabfälle, die dann im Kompost fehlen. Nah am Korb ist der Stickstoff am höchsten. Bauweise belegt, Wirkung geschätzt. Echte Schlüssellochbeete sind rund und haben eine Einbuchtung, im Spiel folgt das Beet dem Raster.
 - **Zuckermais:** Der Wind bestäubt. Mit weniger als vier Maispflanzen im Umkreis von einem Meter bleiben die Kolben lückig, einzeln zur Hälfte (Richtung belegt, Stärke geschätzt).
 - **Drei Schwestern:** Mais, 16 Tage später Stangenbohnen, dazu Kürbis an zwei Ecken. Die Bohne nutzt den Mais als Stütze (85 % einer Rankhilfe, geschätzt). Mehr rechnet das Spiel dafür nicht: Versuche finden mehr Ertrag je Fläche für die Mischung im Ganzen, nicht für jede Pflanze.
+- **Wurmfarm:** Erster Humus nach drei Monaten (belegt: NABU), dann alle drei Monate Humus für drei Beete. Eine Gabe wirkt wie Kompost und bringt dazu sofort verfügbaren Stickstoff, weil Wurmkompost reich an Nitrat ist (belegt); wie viel, ist geschätzt (so viel wie eine Gabe Brennnesseljauche). Er macht Schwachzehrer nicht anfälliger.
+- **Ausgeizen und Einkürzen (`28e2-geiz.js`):** Tomate: Geiztriebe. Gurke an der Rankhilfe: Seitentriebe bis etwa 50 cm Höhe, für luftige Blätter (belegt; dass es mehr Ertrag bringt, ist es nicht). Paprika: Königsblüte ausbrechen, das regt Triebe und Fruchtansatz an (belegt: Sächsische Gartenakademie). Kürbis: im Juli Ranken nach dem fünften Blatt kappen, weniger und größere Früchte (eine Quelle). Der Mehrertrag von 3 bis 5 % ist geschätzt. Wer nichts tut, erntet wie bisher.
 - **Jauche:** 1 kg auf 10 l, zwei Wochen, 1 : 10 verdünnt (belegt). Der Stickstoff je Gabe ist geschätzt. Brennnesseljauche macht Schwachzehrer anfälliger für Blattläuse. Beinwelljauche gibt Fruchtgemüse 2 % je Gabe, höchstens 6 % (Überlieferung).
 - **Totholzhecke:** steht sofort 1,10 m hoch und sackt 14 cm im Jahr (geschätzt). Äste nachlegen geht von Oktober bis Februar. Igel, Vögel und Marienkäfer nutzen sie sofort.
 - **Zonen:** Der Plan zeigt den Abstand zur Tür (bis 4 m, bis 8 m, weiter). Er rät nur und ändert keinen Ertrag (Überlieferung).
@@ -201,6 +203,7 @@ Ein Baum hat Alter, fünf Astgruppen und vier Werte, die ins nächste Jahr trage
 - **Schnitt:** Winterschnitt regt an, Sommerschnitt beruhigt. Kirschen schneidet man nach der Ernte.
 - **Veredeln:** Kopulation 72 %, Rindenpfropfen 85 %, Okulation 78 % Gelingen im passenden Zeitraum. Das Ergebnis ist je Baum, Ast und Tag fest.
 - **Grenzen:** kein Feuerbrand, kein Mehltau. Pollen aus Nachbargärten ist ein fester Anteil. Stürme gibt es nur an Standorten mit Taifunen (Japan).
+- **Schwerer Behang:** Äpfel und Birnen brechen in guten Jahren unter der eigenen Last. Ab 60 % des vollen Behangs und 5 kg am Baum bricht zwanzig Tage vor der Ernte der schwerste Leitast, wenn weder gestützt noch ausgedünnt ist: Er verliert die Hälfte seiner Früchte und ein Viertel seiner Länge. Richtung und beide Gegenmittel sind belegt, Schwelle und Verlust geschätzt. **Änderung am Vergleichsstand Süddeutschland (26.12.2026):** Obst ohne Stützen in Ulm 2027 13,8 statt 15,1 kg, Freiburg 2028 8,0 statt 9,1, Wien 2026 12,4 statt 13,5 und 2027 12,0 statt 13,0. Alle anderen Orte und Jahre, Gemüse und Wasserhaushalt sind unverändert.
 - **Sturm:** Er wirft ab etwa fünf Wochen nach der Blüte einen Teil der hängenden Früchte ab, 8 % unreif bis 25 % reif. Stützen senken das auf ein Drittel; in drei von zehn Stürmen brechen sie und bremsen dann kaum noch. Von fast reifem Fallobst sind 60 % brauchbar, wenn man es binnen zehn Tagen aufsammelt. Alle Zahlen sind geschätzt.
 - **Wilde Gäste (`WILDART` in `41-schaeden.js`):** Wildschwein (Ligurien), Kaninchen (Süddeutschland), Makaken (Japan) kommen je Saison höchstens zwei- bis viermal. Kaninchen fressen nur, was sie mögen, Makaken nehmen ein Viertel der noch hängenden Früchte je reifem Baum. Ein Zaun hält alle ab, ein Hund in sechs von zehn Fällen, ein Beetzaun schützt gegen Kaninchen, ein Netz den Baum gegen Makaken. Zeiten und Mengen sind geschätzt. In bestehenden Gärten kommen Kaninchen und Makaken erst zehnzehn Tage nach dem ersten Laden, alte Ernten bleiben also gleich. Im Schnee schaut an etwa jedem vierten Tag ein Gast vorbei, der nichts frisst; das ist nur Bild (`91d-winter-wasser.js`), ebenso Schneemann, Duschen und Baden.
 
@@ -377,6 +380,11 @@ Alles wird im Browser erzeugt. Die Weisen sind für das Spiel geschrieben und zi
 **Tomate: Ausgeizen und Entblättern**
 - Xiao et al. (2004): *Acta Hort.* 654. https://ishs.org/ishs-article/654_35/
 - NIBIO (2023): ein- und zweitriebige Tomaten. https://doi.org/10.3389/fpls.2023.1221163
+
+**Gurke, Paprika, Kürbis, Wurmhumus, Stützen** (nur über die Websuche gelesen, die Seiten selbst waren aus der Arbeitsumgebung nicht erreichbar)
+- Gurke: https://www.plantura.garden/gemuese/gurken/gurken-ausgeizen. Paprika: https://www.gartenakademie.sachsen.de/download/12_Fachtext_Paprika_GWH_Soe.pdf, https://www.gartenjournal.net/koenigsbluete. Kürbis: https://www.gartenjournal.net/kuerbis-ausgeizen
+- Wurmhumus: https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/balkon-und-garten/pflege/duengung/24146.html, https://wikifarmer.com/library/de/article/was-ist-wurmkompost-verschiedene-arten-und-wie-man-sie-ueberwacht
+- Stützen und Ausdünnen: https://www.gartenjournal.net/apfelbaum-abstuetzen, https://www.schwaebische.de/regional/ostalb/ellwangen/jetzt-muss-ausgeduennt-werden-275440
 
 **Mischkultur**
 - Brooker et al. (2015): *New Phytologist* 206.

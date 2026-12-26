@@ -99,10 +99,10 @@ const plWerte = (c, P, d) => {
   const p = phaseOf(c, d), lk = c.look; if (!p || !lk) return '';
   const root = Math.round(p.root[0] + (p.root[1] - p.root[0]) * SS(p.a, p.m + 25, d)), sun = sunHours ? sunHours[c.k].toFixed(1).replace('.', ',') + ' h' : pct(c.rl[dI(d)]) + ' frei';
   let h = '';
-  if (p.k === 'T' && lk.mask) { // junge Tomaten haben noch keine Geiztriebe
-    const vis = lk.mask.filter((x) => x > 0).length;
-    h += '<div class="act"><p>' + (vis ? '<strong>' + vis + ' Geiztrieb' + (vis > 1 ? 'e' : '') + '</strong> ziehen Zucker von der Traube ab.' : 'Ausgegeizt. Neue Triebe kommen in etwa einer Woche.') + '</p><button class="btn" data-act="cut"' + (vis ? '' : ' disabled') + '>Ausgeizen</button></div>';
-    h += '<div class="note">Tipp: In der Nahansicht lassen sich einzelne Triebe antippen.</div>';
+  if (lk.mask && (p.k === 'T' || geizOffen(c) || geizF(c, p) > 1)) { // junge Pflanzen haben noch keine Geiztriebe
+    const vis = lk.mask.filter((x) => x > 0).length, G = GEIZ[p.k];
+    h += '<div class="act"><p>' + (vis ? G.offen : G.fertig) + '</p><button class="btn" data-act="cut"' + (vis ? '' : ' disabled') + '>' + G.n + '</button></div>';
+    if (vis > 1) h += '<div class="note">Tipp: In der Nahansicht lassen sich einzelne Triebe antippen.</div>';
   }
   return h + plAuf(P, 'werte', 'Genaue Werte der Pflanze', '<div class="grid4"><div class="m"><span>Höhe</span><b>' + Math.round(heightOf(lk) * 100) + ' cm</b></div><div class="m"><span>Wurzeltiefe</span><b>' + root + ' cm</b></div><div class="m"><span>Wärmesumme</span><b>' + gdd(p.a, d) + ' °Cd</b></div><div class="m"><span>Sonne heute</span><b>' + sun + '</b></div>' + nTiles(c, d, p) + '</div>' + nNote(c, d, p)
     + '<div class="rel">' + (REL[p.k] || REL[c.ch] || []).map(([t, e]) => '<div><span>' + t + '</span>' + (e === 'belegt' ? '' : '<em>' + (EVWORT[e] || e) + '</em>') + '</div>').join('') + '</div>' + wissenK());

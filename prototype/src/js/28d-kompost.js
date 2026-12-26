@@ -66,6 +66,12 @@ const heapStand = (d) => {
 };
 const heapWerte = (d) => { const H = SIM.heap, q = dI(d); return !H || !H.temp ? '' : 'Mischung ' + Math.round(100 - 100 * H.braun[q]) + ' % grün, ' + Math.round(100 * H.braun[q]) + ' % braun · Feuchte ' + pct(H.feucht[q]) + ' · innen etwa ' + Math.round(H.temp[q]) + ' °C'; };
 const heapNeu = (t, d) => !ACTS.some((e) => e.t === t && (e.y || Y0) === st.year && d - e.d >= 0 && d - e.d < (t === 'turn' ? KP.umAbstand : 3));
+// Wurmfarm (I8): eine kleine Kiste neben dem Kompost, gefüttert mit Küchenresten. GARD.wurm = { y, d, rest }: nach WURM.tage reif, reicht für WURM.rest Beete,
+// dann arbeitet sie von vorn. Wurmhumus wirkt wie eine Gabe Kompost und bringt dazu gleich verfügbaren Stickstoff. Beleg und Schätzung: docs/modell.md
+const WURM = { tage: 90, rest: 3, pool: 6, stick: 1.5 };
+const wurmGibt = () => GIBT.kompost && gabEs('garten:wurm');
+const sanWurm = (w) => (w && typeof w === 'object' ? { y: Math.round(fin(w.y, 2000, 2200, 2026)), d: Math.round(fin(w.d, 1, 366, 1)), rest: Math.round(fin(w.rest, 1, WURM.rest, WURM.rest)) } : null);
+const wurmIn = (d) => { const w = GARD.wurm; return w ? Math.max(0, (w.y - st.year) * 365 + w.d + WURM.tage - Math.floor(d)) : null; }; // Tage bis zur Ernte; null ohne Kiste
 const HEAPTXT = { turn: ['Haufen umsetzen', 'Umgesetzt: Der Haufen bekommt Luft und wird wieder warm.'], braun: ['Braunes untermischen', KP.braunL + ' l Häcksel, Stroh und Karton untergemischt: Das saugt Nässe auf und nimmt den Geruch.'], kwasser: ['Haufen gießen', 'Zwei Kannen Wasser auf den Haufen: Jetzt arbeitet er weiter.'] };
 // eine Aufgabe, wenn der Haufen Hilfe braucht (das Umsetzen im März steht schon im Kalender)
 const heapTask = (d) => { if (!GIBT.kompost) return null; const s = heapStand(d), im = d >= jt(70, 's') && d <= jt(100, 's'); return s[2] && heapNeu(s[2], d) && ['faul', 'nass', 'trocken'].includes(s[0]) && !(im && s[2] === 'turn') ? { b: -1, act: s[2], t: 'Kompost: ' + s[1], n: false } : null; };
