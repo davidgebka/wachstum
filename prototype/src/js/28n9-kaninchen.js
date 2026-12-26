@@ -4,7 +4,7 @@
 const KANIN = { je: 3, zahm: 8, warm: 6 };
 NZIEL.push(['nt_kaninchen', 'Lange Ohren', 'Kaninchen sind eingezogen', 'kaninchen'], ['nt_zahm', 'Aus der Hand', 'An acht Tagen in einem Jahr Grünfutter gebracht', 'kaninchen']);
 NUTZ.kaninchen = {
-  n: 'Kaninchen', ein: 'Kaninchen', jahr: 1, mass: [2.4, 2.5, 4, 3.6], start: [2.8, 2.5], zahl: [2, 4, 2], stall: [1.1, 0.7], mist: [0.1, 0.1],
+  n: 'Kaninchen', ein: 'Kaninchen', jahr: 1, mass: [3.2, 1.9, 4.6, 3.4], start: [3.2, 1.9], zahl: [2, 4, 2], stall: [1.1, 0.7], mist: [0.1, 0.1],
   platz: (o) => Math.max(2, Math.min(4, Math.floor(o.b * o.t / KANIN.je))),
   schritte: [['any', 2, 'Stall zimmern'], ['frost', 1, 'Pfosten setzen, Draht eingraben'], ['any', 1, 'Zaun spannen, Stroh einstreuen']],
   sim: (o, P) => ({ pflege: P, waren: {} })

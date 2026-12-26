@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.98",
-    "generatedAt": "2026-12-26T14:03:52.391Z",
+    "version": "0.99",
+    "generatedAt": "2026-12-26T14:30:28.271Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -405,6 +405,10 @@
           "hund",
           "katze"
         ],
+        "rassen": [
+          "dackel",
+          "spitz"
+        ],
         "start": [
           {
             "sp": "hund",
@@ -612,6 +616,41 @@
         }
       },
       "nutz": {
+        "kaninchen": {
+          "rasse": "Kleinwidder",
+          "t": "Widder tragen ihre Ohren hängend und sind meistens die Ruhe selbst. In vielen Gärten wohnen sie hinten am Zaun, und die Kinder aus der Nachbarschaft bringen Löwenzahn vorbei.",
+          "zaun": "draht",
+          "ohr": "haenge",
+          "wand": "holz",
+          "dach": "terrakotta",
+          "farben": [
+            [
+              "schiefer",
+              "papier"
+            ],
+            [
+              "papier",
+              "schnee",
+              "holz"
+            ],
+            [
+              "bronze",
+              "creme"
+            ],
+            [
+              "kohle",
+              "schiefer"
+            ]
+          ],
+          "namen": [
+            "Flöckchen",
+            "Hoppel",
+            "Schnuffel",
+            "Klopfer",
+            "Lotte",
+            "Krümel"
+          ]
+        },
         "ente": {
           "rasse": "Indische Laufenten",
           "t": "Aufrecht wie Flaschen und immer zusammen unterwegs. Bei uns sind sie die bekanntesten Schneckenjäger im Garten.",
@@ -1285,6 +1324,10 @@
       },
       "ziel": "Erhalte alte Gemüsesorten: Zieh Samen und gib sie an Gärten im Ort weiter.",
       "intro": [],
+      "gefaess": {
+        "beet": "weidenkorb",
+        "baum": "sack"
+      },
       "pause": {
         "n": "Vesper",
         "kopf": "Vesper machen",
@@ -3391,6 +3434,9 @@
           "katze",
           "hund"
         ],
+        "rassen": [
+          "islandhund"
+        ],
         "start": [
           {
             "sp": "katze",
@@ -3406,7 +3452,9 @@
           "hund": {
             "n": "Snati",
             "fur": "braun",
-            "ears": "steh"
+            "ears": "steh",
+            "tail": "ringel",
+            "rasse": "islandhund"
           }
         },
         "names": {
@@ -5031,6 +5079,10 @@
           "An der Wand hängt eine Anzeige. Dort verteilst du Wärme und Lampenstunden, wenn du magst. Sonst macht es deine Figur."
         ]
       ],
+      "gefaess": {
+        "beet": "klappkiste",
+        "baum": "weidenkorb"
+      },
       "pause": {
         "n": "Kaffeepause",
         "kopf": "Kaffee trinken",
@@ -7427,21 +7479,34 @@
       "pets": {
         "arten": [
           "hund",
-          "katze"
+          "katze",
+          "kaefer"
+        ],
+        "rassen": [
+          "shiba",
+          "akita"
         ],
         "start": [
           {
             "sp": "hund",
             "n": "Mugi",
             "fur": "braun",
-            "ears": "steh"
+            "ears": "steh",
+            "tail": "ringel",
+            "rasse": "shiba"
           }
         ],
         "def": {
           "hund": {
             "n": "Mugi",
             "fur": "braun",
-            "ears": "steh"
+            "ears": "steh",
+            "tail": "ringel",
+            "rasse": "shiba"
+          },
+          "kaefer": {
+            "n": "Kabuto",
+            "panzer": "rot"
           },
           "katze": {
             "n": "Jiji",
@@ -7453,6 +7518,13 @@
           }
         },
         "names": {
+          "kaefer": [
+            "Kabuto",
+            "Taiga",
+            "Goro",
+            "Raiden",
+            "Kuro"
+          ],
           "hund": [
             "Mugi",
             "Heen",
@@ -7628,6 +7700,32 @@
       ],
       "robo": {},
       "nutz": {
+        "kaninchen": {
+          "rasse": "Japanische Weiße (usagi)",
+          "t": "Schneeweiß mit roten Augen. Viele Schulen halten sie im Hof, und die Kinder wechseln sich mit dem Füttern ab.",
+          "zaun": "draht",
+          "auge": "zinnober",
+          "wand": "bronze",
+          "rand": "holz",
+          "farben": [
+            [
+              "schnee",
+              "papier"
+            ],
+            [
+              "papier",
+              "schnee"
+            ]
+          ],
+          "namen": [
+            "Yuki",
+            "Mochi",
+            "Shiro",
+            "Daifuku",
+            "Tsukimi",
+            "Mimi"
+          ]
+        },
         "ente": {
           "rasse": "Aigamo (合鴨)",
           "t": "Enten helfen in Japan seit Jahrhunderten im Reisfeld. Bei dir suchen sie Schnecken zwischen den Beeten und baden im Bach.",
@@ -9060,6 +9158,10 @@
           "Im Juni und Juli kommt der Tsuyu, dann regnet es viel. Tomaten danken dir ein Regendach, sonst droht die Krautfäule."
         ]
       ],
+      "gefaess": {
+        "beet": "bambuskorb",
+        "baum": "obstkiste"
+      },
       "pause": {
         "nur": {
           "3": "warm",
@@ -11287,6 +11389,10 @@
           "katze",
           "schildkroete"
         ],
+        "rassen": [
+          "volpino",
+          "lagotto"
+        ],
         "start": [
           {
             "sp": "hund",
@@ -11502,6 +11608,39 @@
       ],
       "robo": {},
       "nutz": {
+        "kaninchen": {
+          "rasse": "Graue Kaninchen (coniglio grigio)",
+          "t": "Groß, weich und silbergrau, eine alte Rasse aus dem benachbarten Piemont. Auf der Terrasse brauchen sie vor allem Schatten.",
+          "zaun": "draht",
+          "wand": "schieferblau",
+          "dach": "terrakotta",
+          "farben": [
+            [
+              "schiefer",
+              "papier"
+            ],
+            [
+              "stroh",
+              "papier"
+            ],
+            [
+              "schiefer",
+              "creme"
+            ],
+            [
+              "holz",
+              "creme"
+            ]
+          ],
+          "namen": [
+            "Fiocco",
+            "Nuvola",
+            "Batuffolo",
+            "Grigina",
+            "Trifoglio",
+            "Pepe"
+          ]
+        },
         "biene": {
           "rasse": "Ligustica-Bienen",
           "t": "Die Italienische Biene heißt nach Ligurien: hellgelb, ruhig und besonders fleißig. Im trockenen Sommer findet sie wenig, dafür blüht im Herbst der Erdbeerbaum.",
@@ -12911,6 +13050,10 @@
           "Im Sommer regnet es oft wochenlang kaum, und die Zisterne wird leer. Gieße sparsam und decke den Boden mit Mulch ab. Dafür ist Frost selten."
         ]
       ],
+      "gefaess": {
+        "beet": "holzkiste",
+        "baum": "weidenkorb"
+      },
       "pause": {
         "nur": {
           "1": "schatten",
@@ -15116,6 +15259,9 @@
           "katze",
           "hund"
         ],
+        "rassen": [
+          "pudel"
+        ],
         "start": [],
         "def": {
           "katze": {
@@ -16747,6 +16893,10 @@
           "Tippe auf einen Schutthaufen, um ihn wegzukarren. Darin stecken Ziegel und Bretter für neue Hochbeete. In der alten Erde steckt Blei: Salat und Wurzeln gehören ins Hochbeet. Wasser kommt vom Hydranten am Gehweg."
         ]
       ],
+      "gefaess": {
+        "beet": "papiertuete",
+        "baum": "milchkiste"
+      },
       "pause": {
         "n": "Pause auf der Bank",
         "kopf": "Etwas Kaltes trinken",
@@ -20662,6 +20812,10 @@
           "Die Beete ziehen ihr Wasser von unten. Gedüngt wird mit Schlamm: Tippe auf das Boot, fahr hinaus und schöpf ihn vom Grund. Das hält auch den Kanal frei. Nur in der Trockenzeit gießt du mit der Schale nach."
         ]
       ],
+      "gefaess": {
+        "beet": "palmkorb",
+        "baum": "tragnetz"
+      },
       "pause": {
         "n": "Pause am Kanal",
         "kopf": "Etwas Kühles trinken",

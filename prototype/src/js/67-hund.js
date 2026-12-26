@@ -104,7 +104,7 @@ const animDog = (t, dt) => {
   const s = DOGM; if (DOG.test) { DOG.m.userData.w = (HUND.an ? HUND.W : 0.42) * s; DOG.m.userData.h = DOG.m.userData.w * (HUND.an ? HUND.ASP : 0.75); showFlat(DOG.m, DOG.test.x, 0.004, DOG.test.z, dogTexFor(DOG.test.pose)); return; } // Prüfhaken __api.hund
   DOG.m.userData.w = (HUND.an ? HUND.W : 0.42) * s; DOG.m.userData.h = DOG.m.userData.w * (HUND.an ? HUND.ASP : 0.75);
   const d = Math.floor(st.day), fast = st.speed >= 0.9 || !!czSkip;
-  if (!DOG.m.visible || DOG.day < 0) { buildGrid(); const q = nearestFree(LAWN.x + 0.6, LAWN.z + LAWN.d * 0.3); [DOG.x, DOG.z] = q >= 0 ? gPos(q) : [LAWN.x, LAWN.z]; DOG.st = 'idle'; }
+  if (!DOG.m.visible || DOG.day < 0) { const q = nearestFree(LAWN.x + 0.6, LAWN.z + LAWN.d * 0.3); [DOG.x, DOG.z] = q >= 0 ? gPos(q) : [LAWN.x, LAWN.z]; DOG.st = 'idle'; }
   if (DOG.day !== d) dogPlanDay(d);
   let pose = 'sit0', tief = 0;
   if (fast) { DOG.path = []; DOG.st = 'idle'; pose = 'lie' + (REDUCE ? 0 : Math.floor(t / 1600) % 2); showFlat(DOG.m, DOG.x, (typeof terraceY === 'function' ? terraceY(DOG.x, DOG.z) : 0) + 0.004, DOG.z, dogTexFor(pose)); return; }

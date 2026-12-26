@@ -20,7 +20,7 @@ const petCatTex = (fur, pose) => {
 PETSP.katze.draw = (g, p) => withCatPal(p.fur, () => drawCat(g, 'sit', 0));
 
 // Haustiere sind in Gärtnern und beim Planen zu sehen, nur nicht beim Umbauen und in der Wurzelansicht
-const tierDa = () => !st.roots && !st.gedit && !!SIM;
+const tierDa = () => { if (st.roots || st.gedit || !SIM) return false; if (!GRID.free) buildGrid(); return true; }; // Wegenetz: beim Planen baut es sonst niemand
 // Laufzustand je eigener Katze, in der Reihenfolge der Katzen in GARD.pets
 const PCAT = [];
 const pcatOf = (i) => PCAT[i] || (PCAT[i] = { m: mkFlat(...KATZG), x: 0, z: 0, st: 'sit', act: null, path: [], walk: 0, t0: 0, next: 0, day: -1, todo: [], heartT: 0 });

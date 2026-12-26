@@ -72,7 +72,7 @@ const ZEIT = Object.assign({
   // Leerlauf und Kleidung; was hier nicht steht (Hemd, Rock, Strohhut …), ist alt
   'pants:schlag': 1965, 'hat:stirnband': 0, 'hat:kopftuch': 0,
   'geste:phone': 2005, 'geste:buch': { mesoamerika: 1525, alle: 0 }, 'geste:notiz': { mesoamerika: 1525, alle: 0 }, 'geste:werkzeug': { mesoamerika: 1525, alle: 0 },
-  // Rauchen: Zigaretten seit etwa 1850, davor in Mesoamerika Rohre mit Tabak; Hanf zum Rauchen in New York seit den 1920ern, in Europa seit den 1960ern
+  // Rauchen: Zigaretten seit etwa 1850, davor in Mesoamerika Rohre mit Tabak; Hanf: Jahre geschätzt
   'rauch:zigarette': { mesoamerika: 0, alle: 1850 }, 'rauch:joint': { nordamerika: 1920, mitteleuropa: 1965, mittelmeer: 1965, nordeuropa: 1970, alle: NIE },
   'gefaess:weidenkorb': 0, 'gefaess:sack': 0, 'gefaess:holzkiste': 0, 'gefaess:bambuskorb': { ostasien: 0, alle: NIE }, 'gefaess:obstkiste': 1965, 'gefaess:klappkiste': 1985, 'gefaess:papiertuete': 1880, 'gefaess:milchkiste': 1965, 'gefaess:palmkorb': { mesoamerika: 0, alle: NIE }, 'gefaess:tragnetz': { mesoamerika: 0, alle: NIE },
   // Gartenideen und Hilfsmittel

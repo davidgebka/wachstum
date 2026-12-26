@@ -96,6 +96,10 @@ Ein Beet kann eine Form haben (`form` im Beet). Daraus bekommt jedes Feld Höhe,
 - **Zuckermais:** Der Wind bestäubt. Mit weniger als vier Maispflanzen im Umkreis von einem Meter bleiben die Kolben lückig, einzeln zur Hälfte (Richtung belegt, Stärke geschätzt).
 - **Drei Schwestern:** Mais, 16 Tage später Stangenbohnen, dazu Kürbis an zwei Ecken. Die Bohne nutzt den Mais als Stütze (85 % einer Rankhilfe, geschätzt). Mehr rechnet das Spiel dafür nicht: Versuche finden mehr Ertrag je Fläche für die Mischung im Ganzen, nicht für jede Pflanze.
 - **Wurmfarm:** Erster Humus nach drei Monaten (belegt: NABU), dann alle drei Monate Humus für drei Beete. Eine Gabe wirkt wie Kompost und bringt dazu sofort verfügbaren Stickstoff, weil Wurmkompost reich an Nitrat ist (belegt); wie viel, ist geschätzt (so viel wie eine Gabe Brennnesseljauche). Er macht Schwachzehrer nicht anfälliger.
+- **Kaninchen (`28n9-kaninchen.js`):** nie allein, mindestens 6 m² für zwei, täglich Heu und Wasser, Grünes langsam steigern (belegt: TVT-Merkblatt 157). Mist je Tier, die Zahl der Tage bis sie zahm sind und die Temperatur, ab der draußen Futter wächst, sind geschätzt.
+- **Haustierpflege (`67e-tierpflege.js`):** Fellwechsel im Frühling und Herbst, das Bad nach dem Winterschlaf und die Abstände beim Käfer sind geschätzt. Ein halber Liter Haare je Bürsten kommt als Grünes auf den Kompost. Wer nichts tut, verliert nichts.
+- **Nashornkäfer (`67f-kaefer.js`):** ausgewachsen Juni bis August, die übrige Zeit als Larve in der Erde (belegt). Nur Bild und Aufgabe.
+- **Nur Bild:** Hunderassen, Erntegefäße (`82g-gefaess.js`) und Rauchen (`91-leben.js`) ändern keine Rechnung. Was es wann wo gab, steht in `ZEIT`. Die Jahre der Gefäße, von Zigarette und Joint sind Schätzwerte ohne eigene Quelle; für 1490 belegt ist das Rohr mit Tabak.
 - **Ausgeizen und Einkürzen (`28e2-geiz.js`):** Tomate: Geiztriebe. Gurke an der Rankhilfe: Seitentriebe bis etwa 50 cm Höhe, für luftige Blätter (belegt; dass es mehr Ertrag bringt, ist es nicht). Paprika: Königsblüte ausbrechen, das regt Triebe und Fruchtansatz an (belegt: Sächsische Gartenakademie). Kürbis: im Juli Ranken nach dem fünften Blatt kappen, weniger und größere Früchte (eine Quelle). Der Mehrertrag von 3 bis 5 % ist geschätzt. Wer nichts tut, erntet wie bisher.
 - **Jauche:** 1 kg auf 10 l, zwei Wochen, 1 : 10 verdünnt (belegt). Der Stickstoff je Gabe ist geschätzt. Brennnesseljauche macht Schwachzehrer anfälliger für Blattläuse. Beinwelljauche gibt Fruchtgemüse 2 % je Gabe, höchstens 6 % (Überlieferung).
 - **Totholzhecke:** steht sofort 1,10 m hoch und sackt 14 cm im Jahr (geschätzt). Äste nachlegen geht von Oktober bis Februar. Igel, Vögel und Marienkäfer nutzen sie sofort.
@@ -424,6 +428,12 @@ Alles wird im Browser erzeugt. Die Weisen sind für das Spiel geschrieben und zi
 - Drei Schwestern: https://mdpi.com/2077-0472/15/16/1737, https://pmc.ncbi.nlm.nih.gov/articles/PMC7881131, https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2023.1115490/full
 - Jauche: https://www.greencity.de/wp-content/uploads/02_Pflanzenjauchen.pdf, https://www.verbraucherzentrale.nrw/node/13643
 - Totholz: https://www.nabu.de/aktiv-werden/naturnah-gaertnern/gartenelemente/kraterbeet/aus-totholz-wird-neues-leben, https://utopia.de/ratgeber/benjeshecke-richtig-anlegen-und-schichten_197276/
+
+**Haustiere, Kaninchen, Tabakrohr**
+- Kaninchen: https://www.landkreis-passau.de/media/10279/tvt-mb_157_heimtiere-kaninchen_092019.pdf; Mist: https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/garten/duengen-mist
+- Nashornkäfer: https://en.wikipedia.org/wiki/Japanese_rhinoceros_beetle, https://www.tofugu.com/japan/pet-beetles-in-japan/, https://animalia.bio/japanese-rhinoceros-beetle
+- Hunderassen: https://csmonitor.com/The-Culture/Family/2013/0205/What-is-the-best-dog-breed-The-most-popular-pooches-in-US-since-1880/1960-1982-Poodles-reign-supreme, https://en.wikipedia.org/wiki/Volpino_Italiano, https://en.wikipedia.org/wiki/Lagotto_Romagnolo, https://www.akc.org/expert-advice/dog-breeds/akita-history-hachiko-japanese-breed/, https://en.wikipedia.org/wiki/Icelandic_Sheepdog
+- Tabakrohr (acayetl): https://aztecglyphs.wired-humanities.org/content/acayetl-mdz42r, https://mayadecipherment.com/2024/05/17/tobacco-tubes-and-cigarette-history/
 
 **Samen, Jungpflanze oder veredelt**
 - Vergleich: https://utopia.de/ratgeber/gute-ernte-gemuese-selbst-saeen-oder-jungpflanzen-kaufen-was-ist-was-besser_808558/, https://www.oekotest.de/freizeit-technik/tomaten-fuer-den-garten-aussaeen-oder-jungpflanzen-kaufen-was-ist-besser_601021_1.html

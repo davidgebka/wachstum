@@ -138,7 +138,7 @@ Grundlage sind 46 Punkte aus dem Spieltest am Handy (`v0.66`/`v0.67`, 24.12.) un
 
 **Entschieden (E35):** kein Geld, kein Verlust bei Mangel, andere Gärten stehen still (16).
 
-**Einzeln, später:** mehrere Teiche (8), Klettern auf der Leiter (11), Rauchen (23), Hund beim Planen (33), Hund wie auf Davids Foto (N8), Erntebehälter je Region (N10).
+**Einzeln, erledigt mit `v0.90`, `v0.98` und `v0.99`:** mehrere Teiche (8), Klettern auf der Leiter (11), Rauchen (23), Hund beim Planen (33), Hund wie auf Davids Foto (N8), Erntebehälter je Region (N10).
 
 ## Etappe T – Aus dem dritten Spieltest
 Grundlage sind die Punkte 54 bis 73 in [spieletest-3.md](spieletest-3.md) (Handy, `v0.73` bis `v0.77`). Vier Pakete, jedes einzeln geprüft und veröffentlicht. Von David am 25.12. komplett freigegeben, mit allen Empfehlungen.
@@ -225,6 +225,8 @@ Grundlage sind die Punkte 95 bis 128 in [spieletest-7.md](spieletest-7.md). Von 
 
 **Kleine Ideen (`v0.98`) ✅:** Stützen unter schwer tragende Äpfel und Birnen (I26), Ausgeizen auch bei Gurke, Paprika und Kürbis (I18), Wurmfarm mit Wurmhumus (I8), Tramontana in Ligurien (I17), bis zu drei Teiche (8).
 
+**Kleine Ideen (`v0.99`) ✅:** Kaninchen, Nashornkäfer, Hunderassen je Region und Pflegeaufgaben (I15), Tiere auch beim Planen zu sehen und zu streicheln (33), Fell nach Davids Foto (N8), Gefäße je Region (N10), Rauchen als Einstellung, von Haus aus aus (23). Die Leiter (11, 90) ist seit `v0.90` fertig und mit Bildern geprüft.
+
 **Später:** ganz eigener Garten von Grund auf (112). **So lassen:** Aufgaben unten (105), Wasser am Glasdach (128).
 
 ## Später oder nur bei Bedarf
@@ -232,7 +234,6 @@ Von David am 23.12. so eingeordnet, noch ohne Termin.
 
 | Nr. | Idee | Wann |
 |---|---|---|
-| **I15** | **Mehr Haustiere** (Kaninchen, Nashornkäfer im Terrarium), Rassen, Pflegeaufgaben | später |
 | **I20** | **Eigener Malstil je Region**, etwa Holzschnitt in Japan, Aquarell in Ligurien | erst nach der neuen Palette |
 | **I21** | **Regionswechsel ohne Neuladen** der Seite | später |
 | **I22** | **Leistung am Handy:** Pflanzen früher vereinfachen, Tafeln nur in einer Auflösung | nur bei Rucklern |
