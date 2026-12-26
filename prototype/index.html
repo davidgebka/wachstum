@@ -477,7 +477,7 @@ table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nu
 #brushBar button{height:40px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-weight:800;padding:0 14px;flex:none}
 body.cozy #brushBar{bottom:92px}
 #seedSheet{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(660px,calc(100% - 24px));max-height:min(56%,430px);overflow:auto;z-index:6;background:var(--panel);border:2px solid var(--rand);border-radius:var(--e-karte);padding:4px 14px 14px;overscroll-behavior:contain}#seedSheet[hidden]{display:none}#seedSheet .pks{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.ssHead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--panel);z-index:1;padding-top:8px}.ssHead h3{margin:4px 0 8px}.ssHead h3 small{display:block;font-size:var(--s-klein);font-weight:600;color:var(--mute);text-transform:none;letter-spacing:0}.ssX{width:36px;height:36px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);font-size:var(--s-titel);font-weight:600;flex:none}body.sheetOn #czKorb,body.sheetOn #czVogel{visibility:hidden}
-#objMenu{position:absolute;left:0;top:0;z-index:6;width:min(268px,calc(100% - 16px));max-height:min(65vh,460px);overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:0 10px 10px;display:flex;flex-direction:column;gap:6px}#objMenu[hidden]{display:none}#objMenu p{margin:0;font-size:var(--s-neben);font-weight:600;color:var(--mute);line-height:1.35}.omHead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--panel);padding:8px 0 4px;z-index:1}.omHead b{font-size:var(--s-gross)}.omSec{font-size:var(--s-klein);font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:6px 0 -2px}.omX{width:30px;height:30px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);font-size:var(--s-gross);font-weight:600}.omB{min-height:38px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);font-weight:800;font-size:var(--s-neben);text-align:left;padding:4px 14px;flex:none}.omB.need{background:var(--haupt);border-color:var(--haupt);color:var(--on-haupt)}.omB[disabled]{opacity:.45}
+#objMenu{position:absolute;left:0;top:0;z-index:6;width:min(268px,calc(100% - 16px));max-height:min(65vh,460px);overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:0 10px 10px;display:flex;flex-direction:column;gap:6px}#objMenu[hidden]{display:none}#objMenu p{margin:0;font-size:var(--s-neben);font-weight:600;color:var(--mute);line-height:1.35}.omHead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--panel);padding:8px 0 4px;z-index:1}.omHead b{font-size:var(--s-gross);min-width:0;line-height:1.15}.omActs{display:flex;align-items:center;gap:6px;flex:none}.omSec{font-size:var(--s-klein);font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:6px 0 -2px}.omX{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-size:var(--s-gross);font-weight:600}#objMenu .omX.nurZ{padding:0}#objMenu .omX .kz{width:17px;height:17px}.omB{min-height:38px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);font-weight:800;font-size:var(--s-neben);text-align:left;padding:4px 14px;flex:none}.omB.need{background:var(--haupt);border-color:var(--haupt);color:var(--on-haupt)}.omB[disabled]{opacity:.45}
 .mehrGrp{font-size:var(--s-klein);font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:10px 0 2px}.mehrGrp:first-child{margin-top:0}
 body.watch #czKorb,body.watch #czVogel,body.watch #seedSheet{display:none!important}
 #print{display:none}
@@ -704,7 +704,7 @@ body.cozy .bedLbl.still{opacity:0;pointer-events:none}
 body.beetwahl :is(#coach,#zentr,#figPfeil),body.beetwahl .blase{display:none!important}
 /* Beetnamen sind Schildchen am Stab, keine Knöpfe: eckig, ohne Rahmen und Schatten; die Tippfläche bleibt groß */
 .bedLbl{touch-action:none;background:none;border:0;box-shadow:none;border-radius:0;height:44px;padding:0 9px 12px;font-size:var(--s-klein);font-weight:600;isolation:isolate}
-.bedLbl::before{content:"";position:absolute;inset:7px 0 13px;z-index:-1;border-radius:var(--e-klein);background:color-mix(in srgb,var(--panel) 90%,transparent)}
+.bedLbl::before{content:"";position:absolute;inset:7px 0 13px;z-index:-1;background:var(--flaeche);-webkit-backdrop-filter:var(--weich);backdrop-filter:var(--weich);clip-path:var(--schnitt)}
 .bedLbl::after{content:"";position:absolute;left:50%;bottom:0;width:3px;height:13px;margin-left:-1.5px;z-index:-1;background:color-mix(in srgb,var(--ink) 62%,transparent)}
 #stage.eve .blase{display:none!important}
 #eveBtn{bottom:92px}
@@ -731,7 +731,8 @@ body.platzwahl #modeBtn,#stage.eve #modeBtn{display:none}
 body.guiding :is(#tempoBtn,#tempoEin),body.platzwahl :is(#tempoBtn,#tempoEin),#stage.eve :is(#tempoBtn,#tempoEin){display:none!important}
 /* Am Handy je ein Knopf für Tempo und Modus, darunter klappt die Auswahl auf (83-cozy.js) */
 #tempoEin{display:none;pointer-events:auto;flex:none;width:44px;height:44px;padding:0;place-items:center;border:1.5px solid var(--rand);border-radius:var(--e-knopf);background:var(--flaeche);color:var(--ink)}#tempoEin svg{width:21px;height:21px}#tempoEin.steht{background:var(--haupt);color:var(--on-haupt)}
-#klapp{position:fixed;inset:0;z-index:30}#klapp[hidden]{display:none}#klapp>div{position:absolute;max-width:min(340px,calc(100vw - 24px));padding:8px;border-radius:var(--e-karte);background:var(--panel);color:var(--ink);max-height:calc(100dvh - 130px);overflow:auto}#klapp .mdB{min-height:48px;padding:8px 14px}#klapp .mdB[data-t]{min-width:150px}
+#modeCycle{display:none}#modeSplit{display:contents}#modeBtn svg.mdPf{display:none}
+#klapp{position:fixed;inset:0;z-index:30}#klapp[hidden]{display:none}#klapp>div{position:absolute;max-width:min(360px,calc(100vw - 24px));padding:8px;border-radius:var(--e-karte);background:var(--flaeche);-webkit-backdrop-filter:var(--weichG);backdrop-filter:var(--weichG);clip-path:var(--schnittG);color:var(--ink);max-height:calc(100dvh - 130px);overflow:auto}#klapp .mdB{min-height:48px;padding:8px 14px}#klapp .mdB[data-t]{min-width:150px}
 #klapp.satz{pointer-events:none}#klapp.satz>div{background:var(--wahl);color:var(--on-wahl);padding:6px}body:has(#klapp:not([hidden],.satz)) #zettel{visibility:hidden}#klapp p{margin:4px 8px;font-size:var(--s-text);font-weight:600}
 @media (max-width:820px) and (max-aspect-ratio:5/4){#tempoBtn{display:none}#tempoEin{display:grid}}
 #czL{display:none!important}#czNav2 #vLinks{display:flex!important}#weltBtn{height:46px;max-width:calc(100vw - 235px)}#wetterZ{max-width:calc(100vw - 32px)}
@@ -811,10 +812,10 @@ body.menue #figPfeil,body.platzwahl #figPfeil,body.guiding #figPfeil,#stage.eve 
  #zentr{bottom:calc(var(--blatt,64px) + var(--kurz,0px) + 12px)}#vorhPill{bottom:calc(var(--blatt,0px) + 14px)}#eveBtn{bottom:28px}body:has(#stage.eve) aside,body.beetwahl aside{display:none}aside.ctx .sideTabs{opacity:1}body.cozy:not(.imGarten) .top #title{display:none}
 .jlist li div span{display:block}.jlist img{display:block;width:100%;max-width:248px;height:auto;margin:6px 0 2px;border-radius:var(--e-knopf);border:1.5px solid var(--rand)}
 /* Papier (S2c): kein Rand, kein Schatten. Was im Garten schwebt, scheint durch und ist weich dahinter; Knöpfe und Karten sind wie mit der Schere geschnitten. Drei Schnitte, damit nicht alle gleich aussehen */
-:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,.chip,#zentr,#figPfeil,.blase,#toast,.top h1,#dateLine:not(:empty),#legBar,#sunBar,#placeBar,#brushBar,#vorhPill,#czKorb,#czVogel){-webkit-backdrop-filter:var(--weich);backdrop-filter:var(--weich)}
-:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,#czNav2 button,.chip,#zentr,#figPfeil,.btn:not(.leise),.czBig,.czAct,.czWhy,.czLupe,.omB,.omX,.ssX,.chipb,.nbTabs button,.vkB,#infoBtn,#toast button,#placeBar button,#brushBar button,#vorhPill button,#tourBox button,#coach button){clip-path:var(--schnitt)}
+:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,.chip,#zentr,#figPfeil,.blase,#toast,.top h1,#dateLine:not(:empty),#legBar,#sunBar,#placeBar,#brushBar,#vorhPill,#czKorb,#czVogel,#objMenu,#zettel,#coach,#tourBox,#tipp){-webkit-backdrop-filter:var(--weich);backdrop-filter:var(--weich)}
+:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,#czNav2 button,.chip,#zentr,#figPfeil,.btn:not(.leise),.czBig,.czAct,.czWhy,.czLupe,.omB,.omX,.ssX,.chipb,.nbTabs button,.vkB,#infoBtn,#toast button,#placeBar button,#brushBar button,#vorhPill button,#tourBox button,#coach button,.mdB,.stufZ,#tipp){clip-path:var(--schnitt)}
 :is(#czNav,#czNav2,.btnrow,.kzR,.czActs,.nbTabs,#wetterZ) button:nth-child(even){clip-path:var(--schnitt2)}
-:is(dialog#dlg,dialog#away,#dateLine:not(:empty),#toast,#legBar,#vorhPill,.bookCard,.czCard){clip-path:var(--schnittG)}
+:is(dialog#dlg,dialog#away,#dateLine:not(:empty),#toast,#legBar,#vorhPill,.bookCard,.czCard,#objMenu,#zettel,#coach,#tourBox){clip-path:var(--schnittG)}
 dialog,dialog .in{outline:none}#stage.eve #dateLine{-webkit-backdrop-filter:none;backdrop-filter:none}
 .stufZ{flex:none;display:flex;flex-direction:column;gap:7px;width:100%;height:auto!important;min-height:56px;margin:10px 0 4px;padding:9px 13px 12px;border:0;border-radius:var(--e-karte);background:var(--karte);color:var(--ink);text-align:left;cursor:pointer}.stufZ span{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}.stufZ b{font-size:var(--s-gross);font-weight:800}.stufZ small{font-size:var(--s-neben)}
 .tischD summary::after{content:'›';margin-left:8px;transition:transform .15s}.tischD[open] summary::after{transform:rotate(90deg)}.act .czGo{background:none;border:0;padding:0;height:44px}.samS{flex-wrap:wrap;margin-bottom:8px}.samS p{flex:1 1 100%}.samS small{display:block;font-size:var(--s-klein);color:var(--mute)}.samS details{flex:1}.samS details[open]{flex-basis:100%}.samS summary{font-weight:400!important;font-size:var(--s-neben)}
@@ -823,7 +824,7 @@ dialog,dialog .in{outline:none}#stage.eve #dateLine{-webkit-backdrop-filter:none
 button:focus-visible,.kennZeig{clip-path:none!important}
 @media (prefers-reduced-transparency:reduce){:root{--flaeche:var(--panel)}}
 body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));clip-path:var(--schnittG)}body.sheetMin .sideTabs,body.cozy.imBeet.sheetMin .sideTabs{padding:6px 8px}
- #czNav{gap:7px}#weltBtn{max-width:calc(100vw - 243px)}
+ #czNav{gap:4px}#weltBtn{max-width:calc(100vw - 220px)}
 /* Schmal (Handy hochkant): Menü am Ding, Platzwahl und Samentüten liegen als Blatt am unteren Rand */
 @media (max-width:820px) and (max-aspect-ratio:5/4){
  body:not(.sheetFull) .czCard .czNew{display:none}
@@ -846,7 +847,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
  aside>:is(#secPlant,#secTime){position:fixed;z-index:11;right:16px;top:76px;bottom:auto;width:var(--bw);max-height:calc(100dvh - 92px);overflow:auto;border:0;background:var(--flaeche);-webkit-backdrop-filter:var(--weichG);backdrop-filter:var(--weichG);clip-path:var(--schnittG);padding:18px 20px 24px}
  body.sheetMin aside>:is(#secPlant,#secTime),body:is(.watch,.platzwahl,.beetwahl,:has(#stage.eve)) aside>:is(#secPlant,#secTime,#sheetTog,.sideTabs){display:none!important}
  .top,body.cozy .top,body.watch .top{left:16px;top:12px;right:auto;max-width:calc(100vw - 280px)}#weltBtn{max-width:320px}#wetterZ{max-width:none}
- #czNav,body.watch #czNav{right:16px;top:12px;gap:8px}#czNav2,body.watch #czNav2{right:16px}
+ #czNav,body.watch #czNav{right:16px;top:12px;gap:8px}#czNav2.open,body.watch #czNav2.open{right:68px;z-index:13}
  #kurz{left:50%;right:auto;width:min(460px,60vw);transform:translateX(-50%);bottom:92px}
  body.cozy .blase.frei{top:12px!important}#toast{max-width:min(420px,calc(100vw - 460px))}
  body.cozy:not(.guiding) .czBack [data-act=garden]{display:none}body:not(.cozy) aside[data-tab=zeit] .wheelRow{flex-direction:column}body:not(.cozy) aside[data-tab=zeit] #wheel{width:min(280px,100%);height:auto;aspect-ratio:1}
@@ -856,7 +857,15 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 }
 /* Breiter Bildschirm: die Suche steht als Feld da, die Treffer klappen an derselben Stelle auf */
 @media (min-width:1100px) and (min-height:501px){
- #modeBtn{display:flex;width:auto;padding:0 14px 0 10px;align-items:center;gap:8px}#modeBtn span{display:inline;font-weight:600;font-size:var(--s-text)}
+ #modeSplit{display:inline-flex;pointer-events:auto;flex:none;align-items:stretch;border-radius:var(--e-knopf);background:var(--flaeche);-webkit-backdrop-filter:var(--weich);backdrop-filter:var(--weich);clip-path:var(--schnitt);overflow:hidden}
+ #modeCycle{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--ink);flex:none}
+ #modeCycle svg{width:23px;height:23px}
+ #modeCycle:hover,#modeBtn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+ #modeBtn{display:grid;place-items:center;width:28px;height:44px;padding:0;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);clip-path:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ #modeBtn svg.mdIco{display:none}#modeBtn svg.mdPf{display:block;width:14px;height:14px;transition:transform .15s}
+ #modeBtn[aria-expanded=true] svg.mdPf{transform:rotate(180deg)}
+ #modeBtn span{display:none}
+ body.platzwahl #modeSplit,#stage.eve #modeSplit{display:none}
  #suchBtn{display:flex;order:1;width:230px;align-items:center;gap:10px;padding:0 14px;font-weight:400;cursor:text}#suchBtn::before{content:"Suchen";order:1}#suchBtn::after{content:attr(data-taste);order:2;margin-left:auto;font-size:var(--s-neben);opacity:.75}
  dialog#dlg.suche{position:fixed;inset:var(--sy,66px) auto auto var(--sx,16px);margin:0;width:420px;border-width:0;background:var(--flaeche);-webkit-backdrop-filter:var(--weichG);backdrop-filter:var(--weichG)}dialog#dlg.suche::backdrop{background:transparent}
  #dlg.suche .in{padding:0 8px 12px;gap:6px}#dlg.suche #suIn{height:44px;width:calc(100% - 40px);border:0;outline:0;background:transparent;padding:0 6px;font-size:var(--s-text)}#dlg.suche .dlgHead{background:none;right:8px;top:2px;padding:0;margin:0}#dlg.suche .dlgX{margin:0}#dlg.suche .in::before{content:"";position:absolute;left:14px;right:14px;top:44px;border-top:1.5px solid var(--line)}
@@ -877,7 +886,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <button id="backG" hidden>‹ Garten</button>
 <h1 id="title">Unser Garten</h1>
 <button id="weltBtn" aria-label="Vorrat, Name und Weltkarte" title="Vorrat, Name und Weltkarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span id="ortN"></span><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
-<div id="wetterZ"><button id="tempoEin" aria-haspopup="true" aria-expanded="false"></button><div id="tempoBtn" role="group" aria-label="Tempo"></div><button id="modeBtn" aria-label="Stufe"></button><button id="suchBtn" aria-label="Alles durchsuchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button><div class="sub" id="dateLine"></div></div>
+<div id="wetterZ"><button id="tempoEin" aria-haspopup="true" aria-expanded="false"></button><div id="tempoBtn" role="group" aria-label="Tempo"></div><div id="modeSplit"><button id="modeCycle" aria-label="Nächster Modus"></button><button id="modeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Stufe"></button></div><button id="suchBtn" aria-label="Alles durchsuchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button><div class="sub" id="dateLine"></div></div>
 <div id="badge">Vorschau</div>
 <div id="coach" hidden aria-live="polite"></div>
 <div class="chips">
@@ -6823,11 +6832,11 @@ wege: [
     { id: 'rosa', n: 'Doña Rosa', wer: 'Großmutter im Haus dahinter, an der Feuerleiter', fenster: 'oma', ab: 0, isst: ['sofrito', 'habichuelas', 'frittata'], mag: ['ù', 'é', 'I', 'T'], t: 'Sie ist in Ponce auf Puerto Rico aufgewachsen und kocht für das halbe Haus. Auf ihrer Feuerleiter stehen Töpfe mit Kräutern.',
       dank: [{ art: 'samen', k: 'ù' }, { art: 'mat', z: 20, b: 6 }, { art: 'kabel' }],
       say: { gruss: ['Hola, mi amor! Looking good down there.', 'My mother had a garden like this in Ponce.', 'Eat something, you are too thin!'], wunsch: ['Ay, what I would give for a good sofrito tonight.', 'You got something fresh for my pot, mi amor?'], danke: ['Ay, bendito! Now that is a pepper!', 'You come up later, I save you a plate.'] },
-      chr: { skin: 3, hair: 4, hairC: 5, glasses: 'rund', topArt: 'hemd', top: 1, pants: 'rock', pantsC: 3 } },
+      chr: { skin: 3, hair: 4, hairC: 4, glasses: 'rund', topArt: 'hemd', top: 1, pants: 'rock', pantsC: 3 } },
     { id: 'earl', n: 'Mr. Earl', wer: 'Rentner aus dem Erdgeschoss, früher Farmer in South Carolina', ab: 0, isst: ['greens', 'succotash', 'yams', 'cobbler'], mag: ['ò', 'è', 'B', 'ì'], t: 'Er kam 1946 mit dem Zug aus South Carolina und weiß mehr über Bohnen als jedes Buch.',
       dank: [{ art: 'karren', n: 2 }, { art: 'samen', k: 'ò' }, { art: 'mat', z: 40, b: 4 }],
       say: { gruss: ['Afternoon. That soil needs more manure.', 'Back home we planted by the moon.', 'You keep at it now, hear?'], wunsch: ['Been a long time since I had greens from a garden.', 'A mess of beans would do me fine.'], danke: ['Well, I will be. Tastes like home.', 'Much obliged. I will bring my shovel.'] },
-      chr: { skin: 5, hair: 0, hairC: 5, beard: 'schnurrbart', topArt: 'hemd', top: 3, pants: 'latz', pantsC: 0 } },
+      chr: { skin: 5, hair: 0, hairC: 4, beard: 'schnurrbart', topArt: 'hemd', top: 3, pants: 'latz', pantsC: 0 } },
     { id: 'denise', n: 'Denise', wer: 'Studiert abends am City College, wohnt gegenüber', ab: 3, isst: ['blt', 'gurkensalat', 'okra'], mag: ['S', 'E', 'R', 'U'], t: 'Tagsüber arbeitet Denise in der Bücherei, abends sitzt sie im Seminar. Von ihr stammt das Schild am Zaun.',
       dank: [{ art: 'mat', z: 10, b: 8 }, { art: 'karren', n: 3 }, { art: 'mat', z: 30, b: 8 }],
       say: { gruss: ['Right on! This block needed some green.', 'I am telling everybody about this place.', 'You know this whole lot was a dump last year?'], wunsch: ['Save me something for a salad, will you?', 'I got a lunch box and nothing to put in it.'], danke: ['Far out! Fresh from Houston Street.', 'You are beautiful. See you Saturday!'] },
@@ -7830,7 +7839,7 @@ wege: [
     { id: 'ozomatli', n: 'Ozomatli', wer: 'Alter Gärtner, baut seit fünfzig Jahren Streifen im See', ab: 3, mag: ['l', 'B', 'Q', 'ã'], t: 'Er hat die Weiden an diesem Kanal gepflanzt, als er noch ein Kind war.',
       dank: [{ art: 'samen', k: 'ã' }, { art: 'schlamm', n: 2 }, { art: 'schlamm', n: 3 }],
       say: { gruss: ['Cualli tlalli, cualli zoquitl.', 'Zan ihuian, nocniuh.', 'Cenca huey in ahuexotl!'], wunsch: ['Onca elotl?', 'Nicnequi in etl.'], danke: ['Ca ye cualli. Tlazocamati.', 'Cualli tequitl!'] },
-      chr: { skin: 4, hair: 0, hairC: 5, falten: true, topArt: 'hemd', top: 0, over: 'tilma', overC: 4, pants: 'rock', pantsC: 1 } },
+      chr: { skin: 4, hair: 0, hairC: 4, falten: true, topArt: 'hemd', top: 0, over: 'tilma', overC: 4, pants: 'rock', pantsC: 1 } },
     { id: 'xoco', n: 'Xoco', wer: 'Neun Jahre, die Jüngste von sechs Geschwistern', klein: true, ab: 3, mag: ['l', 'p', 'ì'], t: 'Xoco heißt einfach: die Jüngste. Sie stakt schon ihr eigenes Boot und zählt die Axolotl.',
       dank: [{ art: 'samen', k: 'ñ' }, { art: 'schlamm', n: 1 }, { art: 'schlamm', n: 1 }],
       say: { gruss: ['Xiquitta! Axolotl!', 'Cenca huey in cueyatl!', 'Onca papalotl!'], wunsch: ['Onca nochtli?', 'Nicnequi in elotl!'], danke: ['Tzopelic! Tlazocamati!', 'Cenca nipaqui!'] },
@@ -17121,7 +17130,7 @@ const NHAUS = { G: null, W: [], L: [], next: 0, licht: null, dunkel: null, F: {}
 const NH_VORHANG = ['ocker', 'papier', 'zinnober', 'maigruen', 'meer', 'lehm'], NH_AUS = 0.6; // Anteil der Figur, der über der Fensterbank zu sehen ist
 const nhWer = (q) => { // Aussehen je Fenster aus fester Zahl, die Großmutter wohnt an der Feuerleiter
   const r = zufall(q.k * 104729 + 7717), P = (k) => Math.floor(r() * CHR[k].length), c = Object.assign(sanChr(CHR0), { skin: P('skin'), hair: CHR.hair[P('hair')] === 'glatze' ? 0 : P('hair'), hairC: P('hairC'), top: P('top'), topArt: r() < 0.5 ? 'hemd' : 'tee', hat: 'keiner', extra: 'keins', over: CHR0.over, pants: 'hose' });
-  if (q.k === FENS.oma) Object.assign(c, { hair: CHR.hair.indexOf('dutt'), hairC: hellstesHaar(), glasses: 'rund', beard: 'keiner', topArt: 'hemd' }); return c;
+  if (q.k === FENS.oma) { const oma = (REG.nachbarn || []).find((n) => n.fenster === 'oma'); if (oma && oma.chr) return Object.assign(sanChr(CHR0), { hat: 'keiner', extra: 'keins', over: CHR0.over, beard: 'keiner' }, oma.chr); Object.assign(c, { hair: CHR.hair.indexOf('dutt'), hairC: hellstesHaar(), glasses: 'rund', beard: 'keiner', topArt: 'hemd' }); } return c;
 };
 const hellstesHaar = () => { let b = 0, v = -1; CHR.hairC.forEach((c, i) => { const k = new THREE.Color(c), s = Math.min(k.r, k.g, k.b); if (s > v) { v = s; b = i; } }); return b; };
 const nhTex = (q, f) => { const id = q.k + '.' + f; if (NHAUS.F[id]) return NHAUS.F[id]; const ch = q.ch || (q.ch = nhWer(q)), t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, ch, 'idle', f, false, false, { angle: 'f' }); }); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.repeat.set(1, NH_AUS); t.offset.set(0, 1 - NH_AUS); return (NHAUS.F[id] = t); };
@@ -18846,7 +18855,7 @@ const plS = () => {
   if (!P.ks.includes(st.sel) || P.ks.some((k) => !cells[k] || cells[k].b !== c.b)) P.ks = plFeld(c, P.wie);
   return P;
 };
-const zehrerTxt = (k) => (!k || !NREQ[k] ? '' : NREQ[k] >= 12 ? 'Starkzehrer' : NREQ[k] >= 6 ? 'Mittelzehrer' : 'Schwachzehrer');
+const zehrerTxt = (k) => (!k || typeof ZEHR === 'undefined' || ZEHR[k] == null || typeof ZN === 'undefined' ? '' : ZN[ZEHR[k]]);
 const plOrt = (P, b) => { const n = P.ks.length, z = P.x ? zehrerTxt(P.x) : ''; return beetN(b) + ', ' + (n === b.cells.length ? 'ganz' : n + (n === 1 ? ' Feld' : ' Felder')) + (z ? ' · ' + z : ''); };
 const planAb = (c, x, a, o) => {
   const out = []; c.plan.forEach((p) => { if (endOf(p) <= a) out.push(p); else if (p.a < a) out.push(Object.assign({}, p, { stop: a })); });
@@ -19528,13 +19537,34 @@ $('#czHome').onclick = () => {
 };
 document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
 const STUFEN = [['watch', 'Zuschauen', '<circle cx="6.500" cy="16" r="4"/><circle cx="17.500" cy="16" r="4"/><path d="M2.800 14.500L5.500 5.500h3.500l1.500 9.500M21.200 14.500l-2.700-9H15l-1.500 9.500M9.500 9.500h5"/>'], ['hilf', 'Mithilfe', '<circle cx="8.500" cy="8" r="3"/><circle cx="16.500" cy="9" r="2.400"/><path d="M3 19.500c0-4 2.400-6 5.500-6s5.500 2 5.500 6M16.500 14c2.700 0 4.500 1.700 4.500 5"/>'], ['cozy', 'Gärtnern', '<path d="M7 10.500h9V20H7zM16 15.500l5-6M19 7.500l3 3M7 12.500c-4 0-4 5.500 0 5.500M8.500 10.500c0-5 6-5 6 0"/>'], ['plan', 'Planen', '<path d="M4 4h16v16H4zM4 10h9M13 4v16M13 15h7"/>']];
-const modeZeig = () => { const k = stufeOf(), n = STUFEN.findIndex((q) => q[0] === k), b = $('#modeBtn');
-  if (b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STUFEN[n][2] + '</svg><span>' + STUFEN[n][1] + '</span>'; } b.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Antippen zum Wechseln'); };
+const modeZeig = () => {
+  const k = stufeOf(), n = STUFEN.findIndex((q) => q[0] === k), b = $('#modeBtn'), c = $('#modeCycle');
+  if (b.dataset.k !== k) {
+    b.dataset.k = k;
+    const ico = '<svg class="mdIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STUFEN[n][2] + '</svg>';
+    const pf = '<svg class="mdPf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    b.innerHTML = ico + pf + '<span>' + STUFEN[n][1] + '</span>';
+    if (c) c.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STUFEN[n][2] + '</svg>';
+  }
+  b.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Antippen zum Wechseln');
+  if (c) c.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Klicken für nächsten Modus');
+};
 const modeZu = (k) => (k === 'plan' && !darf('planen') ? stufWort(NEUES.planen.s) : frei({ watch: 'zuschauen', hilf: 'zuschauen', plan: 'planen' }[k]) || k === 'cozy' ? '' : 'Kommt im Tutorial');
 const modeListe = () => '<div class="mdL">' + STUFEN.map(([k, n, z]) => { const da = k === stufeOf(), zu = modeZu(k); return '<button class="mdB" data-md="' + k + '"' + (da ? ' aria-current="true"' : '') + (zu ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + z + '</svg><span><b>' + n + '</b><small>' + esc(MODUSSATZ[k]()) + '</small>' + (zu ? '<small class="mdZu">' + zu + '</small>' : '') + '</span></button>'; }).join('') + '</div>';
 const modeRun = (zu) => (el) => el.querySelectorAll('[data-md]').forEach((b) => { b.onclick = () => { zu(); setStufe(b.dataset.md, true); modeZeig(); }; });
-const modeDialog = () => { benutzt('modus'); if (schmal.matches) klappAuf($('#modeBtn'), modeListe(), modeRun(klappZu)); else modal('<h2 id="dlgT">Wer macht was?</h2>' + modeListe(), modeRun(() => dlg.close())); };
+const modeAnchor = () => (!schmal.matches && $('#modeCycle') && $('#modeCycle').offsetWidth ? $('#modeSplit') : $('#modeBtn'));
+const modeDialog = () => { benutzt('modus'); klappAuf(modeAnchor(), modeListe(), modeRun(klappZu)); };
 $('#modeBtn').onclick = modeDialog;
+const modeCycleBtn = $('#modeCycle');
+if (modeCycleBtn) modeCycleBtn.onclick = () => {
+  benutzt('modus');
+  const cur = stufeOf(), open = STUFEN.filter(([k]) => !modeZu(k));
+  if (open.length < 2) { modeDialog(); return; }
+  const idx = open.findIndex(([k]) => k === cur), nxt = open[(idx + 1) % open.length];
+  if (!klappEl.hidden) klappZu();
+  setStufe(nxt[0], true); modeZeig();
+  klappSatz(modeAnchor(), nxt[1] + ' · ' + MODUSSATZ[nxt[0]]());
+};
 const updModeSeg = () => { modeZeig(); const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', over: 'Darüber', overC: 'Farbe darüber', face: 'Gesicht', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Accessoires', freckles: 'Haut', bade: 'Zum Baden', badeC: 'Farbe zum Baden' };
 const CHRN = Object.assign({ kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang', scheitel: 'Scheitel', pony: 'Pony', pferdeschwanz: 'Zopf hoch', sonne: 'Sonnenhut', sonnenbrille: 'Sonne', kranz: 'Kranz', kappe: 'Kappe', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut', hose: 'Hose', latz: 'Latzhose', stroh: 'Strohhut', muetze: 'Mütze', woll: 'Wollmütze', seidentuch: 'Seidentuch', keiner: 'keiner', uni: 'uni', streifen: 'Streifen', karo: 'Karo', jacke: 'Hemdjacke', keins: 'keins', sommersprossen: 'Sprossen', falten: 'Falten', wangen: 'Wangen', brille: 'Brille', halstuch: 'Halstuch' }, typeof PUP_KAT !== 'undefined' ? PUP_KAT.labels : {});
@@ -20514,21 +20544,35 @@ const objRender = () => {
   if (st.watch) { schauRender(); return; }
   const df = objDef(objAt.k); if (!df) { objClose(); return; }
   const d = Math.floor(st.day), ts = objTasks(objAt.k, d);
-  objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><button class="omX" data-o="x" aria-label="Schließen">×</button></div><p>' + esc(df.i) + '</p>'
+  const HEAD_LBL = ['Drehen', 'Verschieben', 'Station verschieben'];
+  const headActs = df.a.filter((r) => r[0] !== '_h' && HEAD_LBL.includes(r[1]) && r[2] !== false);
+  const rest = headActs.length ? df.a.filter((r) => !headActs.includes(r)) : df.a;
+  const acts = rest.filter((r, i) => r[0] !== '_h' || (rest[i + 1] && rest[i + 1][0] !== '_h'));
+  objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><div class="omActs">'
+    + headActs.map((r) => '<button class="omX" data-o="' + esc(r[0]) + '" aria-label="' + esc(r[1]) + '">' + esc(r[1]) + '</button>').join('')
+    + '<button class="omX" data-o="x" aria-label="Schließen">×</button></div></div><p>' + esc(df.i) + '</p>'
     + ts.map((t) => '<button class="omB need" data-o="task" data-k="' + esc(t.key) + '">' + esc(t.line) + '</button>').join('')
-    + df.a.map(([a, txt, on, warum]) => /* warum: Grund einer Sperre, steht sichtbar im Knopf */ a === '_h' ? '<div class="omSec">' + esc(txt) + '</div>' : '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + (!on && warum ? '<small>' + esc(warum) + '</small>' : '') + '</button>').join('');
+    + acts.map(([a, txt, on, warum]) => /* warum: Grund einer Sperre, steht sichtbar im Knopf */ a === '_h' ? '<div class="omSec">' + esc(txt) + '</div>' : '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + (!on && warum ? '<small>' + esc(warum) + '</small>' : '') + '</button>').join('');
   objEl.hidden = false; document.body.classList.add('menue'); objPlace(); toastLage(); /* am Handy wartet eine offene Karte, bis das Menü zu ist */
 };
 const objBlatt = () => { const f = innerHeight, a = $('aside').getBoundingClientRect(), h = st.watch ? 0 : Math.round(f - a.top); objEl.style.left = objEl.style.top = ''; objEl.style.bottom = Math.round(innerHeight - f) + 'px'; objEl.style.minHeight = Math.max(0, h) + 'px'; objEl.style.maxHeight = Math.max(h, Math.round(innerHeight * 0.45)) + 'px'; };
 const objPlace = () => {
   if (!objAt) return; if (mq.matches) { objBlatt(); return; } const rechts = vp.w - (vp.zs ? vp.zs + 44 : 0); /* nie unter das offene Blatt */ objEl.style.bottom = objEl.style.minHeight = objEl.style.maxHeight = '';
   const topMin = Math.round(Math.max(vp.h > 560 ? 64 : 8, ...['.top', '#suchBtn', '.chips'].map((s) => { const b = $(s); if (!b) return 0; const r = b.getBoundingClientRect(); return r.height > 1 && r.top < vp.h / 3 && getComputedStyle(b).visibility !== 'hidden' ? r.bottom + 8 : 0; })));
-  if (!objAt.o) { const [sx, sy] = proj(...objAt.p), w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 90; objEl.style.left = Math.max(8, Math.min(rechts - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(topMin, Math.min(vp.h - h - 8, sy - h - 12)) + 'px'; return; }
-  const p = new THREE.Vector3(); new THREE.Box3().setFromObject(objAt.o).getCenter(p);
-  let top = new THREE.Box3().setFromObject(objAt.o).max.y; if (objAt.k === 'fig') { p.set(chr.position.x, 0, chr.position.z); top = chr.position.y + CHRH * 1.08; } // Figur atmet: das Menü soll dabei ruhig stehen
-  const [sx, sy] = proj(p.x, top + 0.05, p.z);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 120;
-  objEl.style.left = Math.max(8, Math.min(rechts - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(topMin, Math.min(vp.h - h - 8, sy - h - 12)) + 'px';
+  if (!objAt.o) { const [sx, sy] = proj(...objAt.p); objEl.style.left = clamp(sx - w / 2, 8, rechts - w - 8) + 'px'; objEl.style.top = clamp(sy - h - 12, topMin, vp.h - h - 8) + 'px'; return; }
+  const box = new THREE.Box3().setFromObject(objAt.o), p = new THREE.Vector3(); box.getCenter(p);
+  let top = box.max.y, bot = box.min.y; if (objAt.k === 'fig') { p.set(chr.position.x, 0, chr.position.z); top = chr.position.y + CHRH * 1.08; bot = chr.position.y; } // Figur atmet: das Menü soll dabei ruhig stehen
+  const [sx, syTop] = proj(p.x, top + 0.05, p.z), [, syBot] = proj(p.x, bot, p.z);
+  const cy = (syTop + syBot) / 2, halfW = Math.max(44, Math.min(110, (syBot - syTop) * 0.65));
+  let left = sx - w / 2, tp = syTop - h - 12;
+  if (tp < topMin) { // oben kein Platz: daneben oder darunter statt auf das Objekt selbst
+    if (sx + halfW + 14 + w <= rechts - 8) { left = sx + halfW + 14; tp = cy - h / 2; }
+    else if (sx - halfW - 14 - w >= 8) { left = sx - halfW - 14 - w; tp = cy - h / 2; }
+    else if (syBot + 14 + h <= vp.h - 8) { left = sx - w / 2; tp = syBot + 14; }
+  }
+  objEl.style.left = clamp(left, 8, rechts - w - 8) + 'px'; objEl.style.top = clamp(tp, topMin, vp.h - h - 8) + 'px';
 };
 const objOpen = (k, o) => { if (k === 'shed') einmalMerken('shed'); objAt = { k, o }; objRender(); };
 const objClose = () => { objAt = null; objEl.hidden = true; document.body.classList.remove('menue'); toastLage(); };
@@ -24692,7 +24736,12 @@ const toastLage = () => {
   const el = $('#toast'), unten = (s) => { const b = $(s); if (!b) return 0; const r = b.getBoundingClientRect(); return r.height > 1 && r.top < innerHeight / 3 && getComputedStyle(b).visibility !== 'hidden' ? r.bottom : 0; /* am Handy stehen die Ansichten unten */ };
   const oben = !dlg.open, B = dlg.open ? null : stageEl.getBoundingClientRect(); el.classList.toggle('oben', oben);
   el.style.left = B ? Math.round(B.left + B.width / 2) + 'px' : ''; el.style.maxWidth = B ? Math.round(Math.min(B.width - 32, 560)) + 'px' : ''; // mittig über dem Garten, nie über der Seitenleiste
-  if (oben) { el.style.bottom = ''; el.style.top = Math.round(Math.max(56, ...['.top', '#suchBtn', '#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#zettel', '#away', '.chips'].map(unten)) + 10) + 'px'; return; }
+  if (oben) {
+    el.style.bottom = '';
+    let top = Math.round(Math.max(56, ...['.top', '#suchBtn', '#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#zettel', '#away', '.chips'].map(unten)) + 10);
+    if (mq.matches) { const a = $('aside'); if (a && getComputedStyle(a).display !== 'none') { const ar = a.getBoundingClientRect(), h = el.offsetHeight || 56; if (ar.top > 120 && top + h > ar.top - 6) top = Math.max(8, Math.round(ar.top - h - 8)); } }
+    el.style.top = top + 'px'; return;
+  }
   el.style.top = ''; let bot = Math.round(innerHeight - dlg.getBoundingClientRect().bottom + 16); /* im Fenster, sonst schneidet sein Rand sie ab */ ['#brushBar', '#placeBar', '#legBar', '#sunBar', '#dlg .dlgFoot', '#dlg .saveBar', '#dlg .chrFoot'].forEach((q) => { const b = $(q); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
   el.style.bottom = bot ? bot + 'px' : '';
 };
@@ -26659,6 +26708,7 @@ const suTreffer = (L, q) => {
 };
 ACT.suche = (q0) => {
   benutzt('suche');
+  if (typeof tipZu === 'function') tipZu();
   if (dlg.open) dlg.close(); if (treePlace) treePlaceEnd(); if (objAt) objClose(); const L = sucheListe(); let R = [], n = 0;
   modal('<h2 id="dlgT" class="nurVor">Suche</h2><input type="search" id="suIn" role="combobox" aria-expanded="true" aria-controls="suL" aria-autocomplete="list" aria-label="Alles durchsuchen" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Was suchst du?"><div id="suL" role="listbox" aria-label="Treffer"></div>', (el) => {
     const box = el.querySelector('#suL'), ein = el.querySelector('#suIn');
@@ -26681,6 +26731,8 @@ const TIPMS = 450, TIPLANG = 550;
 let tipT = 0, tipBei = null, tipFest = '', tipZuletzt = '', tipLangBis = 0;
 const tipZu = () => { clearTimeout(tipT); tipBei = null; tipFest = ''; if (hinwEl.matches(':popover-open')) hinwEl.hidePopover(); };
 const tipAuf = (el, html, key) => {
+  if (typeof dlg !== 'undefined' && dlg.open && el && el.nodeType === 1 && !dlg.contains(el)) return;
+  if (el && el.nodeType === 1 && el.matches('input[type=search]') && !el.dataset.tip && !el.title) return;
   const r = el.getBoundingClientRect(); if (!r.width) return;
   tipZu(); tipBei = el; tipFest = key || ''; hinwEl.innerHTML = html; hinwEl.classList.toggle('fest', !!key); hinwEl.showPopover();
   const w = hinwEl.offsetWidth, h = hinwEl.offsetHeight, oben = r.top - h - 10;

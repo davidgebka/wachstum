@@ -74,9 +74,15 @@ const objRender = () => {
   if (st.watch) { schauRender(); return; }
   const df = objDef(objAt.k); if (!df) { objClose(); return; }
   const d = Math.floor(st.day), ts = objTasks(objAt.k, d);
-  objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><button class="omX" data-o="x" aria-label="Schließen">×</button></div><p>' + esc(df.i) + '</p>'
+  const HEAD_LBL = ['Drehen', 'Verschieben', 'Station verschieben'];
+  const headActs = df.a.filter((r) => r[0] !== '_h' && HEAD_LBL.includes(r[1]) && r[2] !== false);
+  const rest = headActs.length ? df.a.filter((r) => !headActs.includes(r)) : df.a;
+  const acts = rest.filter((r, i) => r[0] !== '_h' || (rest[i + 1] && rest[i + 1][0] !== '_h'));
+  objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><div class="omActs">'
+    + headActs.map((r) => '<button class="omX" data-o="' + esc(r[0]) + '" aria-label="' + esc(r[1]) + '">' + esc(r[1]) + '</button>').join('')
+    + '<button class="omX" data-o="x" aria-label="Schließen">×</button></div></div><p>' + esc(df.i) + '</p>'
     + ts.map((t) => '<button class="omB need" data-o="task" data-k="' + esc(t.key) + '">' + esc(t.line) + '</button>').join('')
-    + df.a.map(([a, txt, on, warum]) => /* warum: Grund einer Sperre, steht sichtbar im Knopf */ a === '_h' ? '<div class="omSec">' + esc(txt) + '</div>' : '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + (!on && warum ? '<small>' + esc(warum) + '</small>' : '') + '</button>').join('');
+    + acts.map(([a, txt, on, warum]) => /* warum: Grund einer Sperre, steht sichtbar im Knopf */ a === '_h' ? '<div class="omSec">' + esc(txt) + '</div>' : '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + (!on && warum ? '<small>' + esc(warum) + '</small>' : '') + '</button>').join('');
   objEl.hidden = false; document.body.classList.add('menue'); objPlace(); toastLage(); /* am Handy wartet eine offene Karte, bis das Menü zu ist */
 };
 // Handy: Das Menü ist ein Blatt am unteren Rand und liegt genau über der Schublade, damit immer nur eins vorn ist
@@ -84,12 +90,20 @@ const objBlatt = () => { const f = innerHeight, a = $('aside').getBoundingClient
 const objPlace = () => {
   if (!objAt) return; if (mq.matches) { objBlatt(); return; } const rechts = vp.w - (vp.zs ? vp.zs + 44 : 0); /* nie unter das offene Blatt */ objEl.style.bottom = objEl.style.minHeight = objEl.style.maxHeight = '';
   const topMin = Math.round(Math.max(vp.h > 560 ? 64 : 8, ...['.top', '#suchBtn', '.chips'].map((s) => { const b = $(s); if (!b) return 0; const r = b.getBoundingClientRect(); return r.height > 1 && r.top < vp.h / 3 && getComputedStyle(b).visibility !== 'hidden' ? r.bottom + 8 : 0; })));
-  if (!objAt.o) { const [sx, sy] = proj(...objAt.p), w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 90; objEl.style.left = Math.max(8, Math.min(rechts - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(topMin, Math.min(vp.h - h - 8, sy - h - 12)) + 'px'; return; }
-  const p = new THREE.Vector3(); new THREE.Box3().setFromObject(objAt.o).getCenter(p);
-  let top = new THREE.Box3().setFromObject(objAt.o).max.y; if (objAt.k === 'fig') { p.set(chr.position.x, 0, chr.position.z); top = chr.position.y + CHRH * 1.08; } // Figur atmet: das Menü soll dabei ruhig stehen
-  const [sx, sy] = proj(p.x, top + 0.05, p.z);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const w = objEl.offsetWidth || 240, h = objEl.offsetHeight || 120;
-  objEl.style.left = Math.max(8, Math.min(rechts - w - 8, sx - w / 2)) + 'px'; objEl.style.top = Math.max(topMin, Math.min(vp.h - h - 8, sy - h - 12)) + 'px';
+  if (!objAt.o) { const [sx, sy] = proj(...objAt.p); objEl.style.left = clamp(sx - w / 2, 8, rechts - w - 8) + 'px'; objEl.style.top = clamp(sy - h - 12, topMin, vp.h - h - 8) + 'px'; return; }
+  const box = new THREE.Box3().setFromObject(objAt.o), p = new THREE.Vector3(); box.getCenter(p);
+  let top = box.max.y, bot = box.min.y; if (objAt.k === 'fig') { p.set(chr.position.x, 0, chr.position.z); top = chr.position.y + CHRH * 1.08; bot = chr.position.y; } // Figur atmet: das Menü soll dabei ruhig stehen
+  const [sx, syTop] = proj(p.x, top + 0.05, p.z), [, syBot] = proj(p.x, bot, p.z);
+  const cy = (syTop + syBot) / 2, halfW = Math.max(44, Math.min(110, (syBot - syTop) * 0.65));
+  let left = sx - w / 2, tp = syTop - h - 12;
+  if (tp < topMin) { // oben kein Platz: daneben oder darunter statt auf das Objekt selbst
+    if (sx + halfW + 14 + w <= rechts - 8) { left = sx + halfW + 14; tp = cy - h / 2; }
+    else if (sx - halfW - 14 - w >= 8) { left = sx - halfW - 14 - w; tp = cy - h / 2; }
+    else if (syBot + 14 + h <= vp.h - 8) { left = sx - w / 2; tp = syBot + 14; }
+  }
+  objEl.style.left = clamp(left, 8, rechts - w - 8) + 'px'; objEl.style.top = clamp(tp, topMin, vp.h - h - 8) + 'px';
 };
 const objOpen = (k, o) => { if (k === 'shed') einmalMerken('shed'); objAt = { k, o }; objRender(); };
 const objClose = () => { objAt = null; objEl.hidden = true; document.body.classList.remove('menue'); toastLage(); };

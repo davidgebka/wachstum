@@ -242,7 +242,7 @@ wege: [
     { id: 'ozomatli', n: 'Ozomatli', wer: 'Alter Gärtner, baut seit fünfzig Jahren Streifen im See', ab: 3, mag: ['l', 'B', 'Q', 'ã'], t: 'Er hat die Weiden an diesem Kanal gepflanzt, als er noch ein Kind war.',
       dank: [{ art: 'samen', k: 'ã' }, { art: 'schlamm', n: 2 }, { art: 'schlamm', n: 3 }],
       say: { gruss: ['Cualli tlalli, cualli zoquitl.', 'Zan ihuian, nocniuh.', 'Cenca huey in ahuexotl!'], wunsch: ['Onca elotl?', 'Nicnequi in etl.'], danke: ['Ca ye cualli. Tlazocamati.', 'Cualli tequitl!'] },
-      chr: { skin: 4, hair: 0, hairC: 5, falten: true, topArt: 'hemd', top: 0, over: 'tilma', overC: 4, pants: 'rock', pantsC: 1 } },
+      chr: { skin: 4, hair: 0, hairC: 4, falten: true, topArt: 'hemd', top: 0, over: 'tilma', overC: 4, pants: 'rock', pantsC: 1 } },
     { id: 'xoco', n: 'Xoco', wer: 'Neun Jahre, die Jüngste von sechs Geschwistern', klein: true, ab: 3, mag: ['l', 'p', 'ì'], t: 'Xoco heißt einfach: die Jüngste. Sie stakt schon ihr eigenes Boot und zählt die Axolotl.',
       dank: [{ art: 'samen', k: 'ñ' }, { art: 'schlamm', n: 1 }, { art: 'schlamm', n: 1 }],
       say: { gruss: ['Xiquitta! Axolotl!', 'Cenca huey in cueyatl!', 'Onca papalotl!'], wunsch: ['Onca nochtli?', 'Nicnequi in elotl!'], danke: ['Tzopelic! Tlazocamati!', 'Cenca nipaqui!'] },

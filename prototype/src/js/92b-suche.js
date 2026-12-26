@@ -95,6 +95,7 @@ const suTreffer = (L, q) => {
 };
 ACT.suche = (q0) => {
   benutzt('suche');
+  if (typeof tipZu === 'function') tipZu();
   if (dlg.open) dlg.close(); if (treePlace) treePlaceEnd(); if (objAt) objClose(); const L = sucheListe(); let R = [], n = 0;
   modal('<h2 id="dlgT" class="nurVor">Suche</h2><input type="search" id="suIn" role="combobox" aria-expanded="true" aria-controls="suL" aria-autocomplete="list" aria-label="Alles durchsuchen" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Was suchst du?"><div id="suL" role="listbox" aria-label="Treffer"></div>', (el) => {
     const box = el.querySelector('#suL'), ein = el.querySelector('#suIn');

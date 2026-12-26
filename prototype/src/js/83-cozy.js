@@ -479,13 +479,34 @@ $('#czHome').onclick = () => {
 document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
 // Ein Knopf für den Modus (Spieletest 2, Punkt 13); er öffnet die Auswahl mit allen vieren und je einem Satz, wer was macht (Spieletest 7, Punkt 103)
 const STUFEN = [['watch', 'Zuschauen', '<circle cx="6.500" cy="16" r="4"/><circle cx="17.500" cy="16" r="4"/><path d="M2.800 14.500L5.500 5.500h3.500l1.500 9.500M21.200 14.500l-2.700-9H15l-1.500 9.500M9.500 9.500h5"/>'], ['hilf', 'Mithilfe', '<circle cx="8.500" cy="8" r="3"/><circle cx="16.500" cy="9" r="2.400"/><path d="M3 19.500c0-4 2.400-6 5.500-6s5.500 2 5.500 6M16.500 14c2.700 0 4.500 1.700 4.500 5"/>'], ['cozy', 'Gärtnern', '<path d="M7 10.500h9V20H7zM16 15.500l5-6M19 7.500l3 3M7 12.500c-4 0-4 5.500 0 5.500M8.500 10.500c0-5 6-5 6 0"/>'], ['plan', 'Planen', '<path d="M4 4h16v16H4zM4 10h9M13 4v16M13 15h7"/>']];
-const modeZeig = () => { const k = stufeOf(), n = STUFEN.findIndex((q) => q[0] === k), b = $('#modeBtn');
-  if (b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STUFEN[n][2] + '</svg><span>' + STUFEN[n][1] + '</span>'; } b.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Antippen zum Wechseln'); };
+const modeZeig = () => {
+  const k = stufeOf(), n = STUFEN.findIndex((q) => q[0] === k), b = $('#modeBtn'), c = $('#modeCycle');
+  if (b.dataset.k !== k) {
+    b.dataset.k = k;
+    const ico = '<svg class="mdIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STUFEN[n][2] + '</svg>';
+    const pf = '<svg class="mdPf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    b.innerHTML = ico + pf + '<span>' + STUFEN[n][1] + '</span>';
+    if (c) c.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STUFEN[n][2] + '</svg>';
+  }
+  b.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Antippen zum Wechseln');
+  if (c) c.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Klicken für nächsten Modus');
+};
 const modeZu = (k) => (k === 'plan' && !darf('planen') ? stufWort(NEUES.planen.s) : frei({ watch: 'zuschauen', hilf: 'zuschauen', plan: 'planen' }[k]) || k === 'cozy' ? '' : 'Kommt im Tutorial');
 const modeListe = () => '<div class="mdL">' + STUFEN.map(([k, n, z]) => { const da = k === stufeOf(), zu = modeZu(k); return '<button class="mdB" data-md="' + k + '"' + (da ? ' aria-current="true"' : '') + (zu ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + z + '</svg><span><b>' + n + '</b><small>' + esc(MODUSSATZ[k]()) + '</small>' + (zu ? '<small class="mdZu">' + zu + '</small>' : '') + '</span></button>'; }).join('') + '</div>';
 const modeRun = (zu) => (el) => el.querySelectorAll('[data-md]').forEach((b) => { b.onclick = () => { zu(); setStufe(b.dataset.md, true); modeZeig(); }; });
-const modeDialog = () => { benutzt('modus'); if (schmal.matches) klappAuf($('#modeBtn'), modeListe(), modeRun(klappZu)); else modal('<h2 id="dlgT">Wer macht was?</h2>' + modeListe(), modeRun(() => dlg.close())); };
+const modeAnchor = () => (!schmal.matches && $('#modeCycle') && $('#modeCycle').offsetWidth ? $('#modeSplit') : $('#modeBtn'));
+const modeDialog = () => { benutzt('modus'); klappAuf(modeAnchor(), modeListe(), modeRun(klappZu)); };
 $('#modeBtn').onclick = modeDialog;
+const modeCycleBtn = $('#modeCycle');
+if (modeCycleBtn) modeCycleBtn.onclick = () => {
+  benutzt('modus');
+  const cur = stufeOf(), open = STUFEN.filter(([k]) => !modeZu(k));
+  if (open.length < 2) { modeDialog(); return; }
+  const idx = open.findIndex(([k]) => k === cur), nxt = open[(idx + 1) % open.length];
+  if (!klappEl.hidden) klappZu();
+  setStufe(nxt[0], true); modeZeig();
+  klappSatz(modeAnchor(), nxt[1] + ' · ' + MODUSSATZ[nxt[0]]());
+};
 const updModeSeg = () => { modeZeig(); const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------
 // Aussehen und Name: gespeichert, ohne jede Wirkung auf die Simulation; Kategorien & Stücke offen aus PUP_KAT / REG.chr (E18)

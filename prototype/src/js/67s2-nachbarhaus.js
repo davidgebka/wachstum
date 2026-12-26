@@ -4,7 +4,7 @@ const NHAUS = { G: null, W: [], L: [], next: 0, licht: null, dunkel: null, F: {}
 const NH_VORHANG = ['ocker', 'papier', 'zinnober', 'maigruen', 'meer', 'lehm'], NH_AUS = 0.6; // Anteil der Figur, der über der Fensterbank zu sehen ist
 const nhWer = (q) => { // Aussehen je Fenster aus fester Zahl, die Großmutter wohnt an der Feuerleiter
   const r = zufall(q.k * 104729 + 7717), P = (k) => Math.floor(r() * CHR[k].length), c = Object.assign(sanChr(CHR0), { skin: P('skin'), hair: CHR.hair[P('hair')] === 'glatze' ? 0 : P('hair'), hairC: P('hairC'), top: P('top'), topArt: r() < 0.5 ? 'hemd' : 'tee', hat: 'keiner', extra: 'keins', over: CHR0.over, pants: 'hose' });
-  if (q.k === FENS.oma) Object.assign(c, { hair: CHR.hair.indexOf('dutt'), hairC: hellstesHaar(), glasses: 'rund', beard: 'keiner', topArt: 'hemd' }); return c;
+  if (q.k === FENS.oma) { const oma = (REG.nachbarn || []).find((n) => n.fenster === 'oma'); if (oma && oma.chr) return Object.assign(sanChr(CHR0), { hat: 'keiner', extra: 'keins', over: CHR0.over, beard: 'keiner' }, oma.chr); Object.assign(c, { hair: CHR.hair.indexOf('dutt'), hairC: hellstesHaar(), glasses: 'rund', beard: 'keiner', topArt: 'hemd' }); } return c;
 };
 const hellstesHaar = () => { let b = 0, v = -1; CHR.hairC.forEach((c, i) => { const k = new THREE.Color(c), s = Math.min(k.r, k.g, k.b); if (s > v) { v = s; b = i; } }); return b; };
 // Von vorn gemalt und flach in der Flucht der Wand (Spieletest 6, 88): schräg oder im Profil wirken die Leute im Fenster schief

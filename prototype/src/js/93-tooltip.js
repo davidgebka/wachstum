@@ -7,6 +7,8 @@ const TIPMS = 450, TIPLANG = 550;
 let tipT = 0, tipBei = null, tipFest = '', tipZuletzt = '', tipLangBis = 0;
 const tipZu = () => { clearTimeout(tipT); tipBei = null; tipFest = ''; if (hinwEl.matches(':popover-open')) hinwEl.hidePopover(); };
 const tipAuf = (el, html, key) => {
+  if (typeof dlg !== 'undefined' && dlg.open && el && el.nodeType === 1 && !dlg.contains(el)) return;
+  if (el && el.nodeType === 1 && el.matches('input[type=search]') && !el.dataset.tip && !el.title) return;
   const r = el.getBoundingClientRect(); if (!r.width) return;
   tipZu(); tipBei = el; tipFest = key || ''; hinwEl.innerHTML = html; hinwEl.classList.toggle('fest', !!key); hinwEl.showPopover();
   const w = hinwEl.offsetWidth, h = hinwEl.offsetHeight, oben = r.top - h - 10;
