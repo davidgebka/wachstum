@@ -32,12 +32,15 @@ test('Stufen am Handy: Anfang ohne „Planen“, Aufstieg mit Karte, danach steh
   await page.setViewportSize({ width: 390, height: 760 });
   const errors = await open(page, { keepTour: true, stufen: true });
   await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]');
-  await expect(page.locator('#coach')).toContainText('1 von 8'); await page.evaluate(() => { window.__st.chrAuto = false; }); await page.click('#coachX');
+  await expect(page.locator('#coach')).toContainText('1 von 5'); await page.evaluate(() => { window.__st.chrAuto = false; }); await page.click('#coachX');
   await page.click('#modeBtn'); await expect(page.locator('.mdB[data-md=plan]')).toBeDisabled(); await expect(page.locator('.mdB[data-md=plan]')).toContainText('Beetkenner'); await page.click('.mdB[data-md=hilf]'); await expect(page.locator('#modeBtn')).toHaveAttribute('aria-label', /Mithilfe/);
   await page.click('#modeBtn'); await page.click('.mdB[data-md=cozy]'); await expect(page.locator('#modeBtn')).toHaveAttribute('aria-label', /Gärtnern/);
   await page.click('#weltBtn'); await expect(page.locator('#dlg .stufZ')).toContainText('Neugierig'); await expect(page.locator('#gdWelt')).toBeHidden(); await page.keyboard.press('Escape');
   await page.evaluate(() => ['plan', 'korb', 'katze', 'rezept1'].forEach((id) => { window.__st.goals[id] = [window.__st.year, 100]; }));
-  await expect(page.locator('#away')).toContainText('Hobbygärtner', { timeout: 40000 }); await page.click('#away [data-stufen]');
-  await expect(page.locator('#dlg')).toContainText('Die Weltkarte'); await page.click('#dlg [data-neues=welt]'); await expect(page.locator('#dlg')).toContainText('Weltkarte');
+  await expect(page.locator('#zettel')).toContainText('Hobbygärtner', { timeout: 40000 }); await page.click('#zettel [data-einmal=stufe]');
+  await expect(page.locator('#dlg [data-neues=umbau]')).toBeVisible(); await expect(page.locator('#dlg [data-neues=welt]')).toHaveCount(0); await page.keyboard.press('Escape');
+  // Die Weltkarte kommt am Ende der ersten Saison (Spieletest 7, Punkt 106), nicht mit einer Stufe
+  await page.evaluate(() => { const st = window.__st; st.speed = 0; ['ernte', 'pflegen', 'sorten', 'entdecken', 'gestalten', 'klang'].forEach((k) => { st.gloss['x_' + k] = [1, 1]; }); st.day = 300; });
+  await expect(page.locator('#zettel')).toContainText('Deine erste Saison', { timeout: 50000 }); await page.click('#zettel [data-einmal=welt]'); await expect(page.locator('#dlg')).toContainText('Weltkarte');
   expect(errors).toEqual([]);
 });

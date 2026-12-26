@@ -36,7 +36,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 14. **Sprache ohne Übersetzung (E7, E9):** Der Agent prüft Grammatik und Ton selbst. Namen in der Landessprache tragen eine kleine deutsche Bedeutung (`beetDe`).
 15. **Weltkarte (E8):** Alle geplanten Regionen stehen darauf, benannt in der Landessprache; anklickbar erst, wenn gebaut.
 16. **Gleiche Tiefe überall:** Jede neue Funktion bekommt in jeder spielbaren Region einen eigenen, passenden Wert, bevor sie erscheint. Was in einer Region gut ankommt, kommt in alle, oder es steht da, warum nicht. Rezepte: 22 bis 26 je Region, jedes zum Nachkochen (`kueche`).
-17. **Zweck der Ernte (E35):** Jeder Garten hat ein **Ziel**, ein **Maß** dafür und eine **Grenze**, die man überwinden kann (Süddeutschland: Sorten weitergeben, Gärten im Ort, Platz und Mischung; die anderen in Abschnitt 4). Er trägt sich in `ZWECK` ein (`28ta-zweck.js`), der übrige Code fragt nur dort. Sachangaben sind belegt (`modell.md`). Kein Geld. Fehlt etwas, geht es langsamer, nie geht etwas verloren.
+17. **Zweck der Ernte (E35):** Jeder Garten hat ein **Ziel**, ein **Maß** dafür und eine **Grenze**, die man überwinden kann (Süddeutschland: Sorten weitergeben, Gärten im Ort, Platz und Mischung; die anderen in Abschnitt 4). Er trägt sich in `ZWECK` ein (`28ta-zweck.js`), der übrige Code fragt nur dort. Sachangaben sind belegt (`modell.md`). Kein Geld. Fehlt etwas, geht es langsamer, nie geht etwas verloren. Jede Region nennt ihr Ziel in `ziel` mit einem Satz, den man ohne Vorwissen versteht: Er schließt die Begrüßung ab und steht auf der Weltkarte. Jede erreichte Stufe meldet `zweckDank`.
 
 **Gärtner-Stufen:** Was einen Ort ausmacht (Schutt, Glashaus, seine Technik), ist dort nie gesperrt (`eigen` in `NEUES`, `12d-stufen.js`). Jedes Paket braucht genug Ziele, die ohne höhere Stufe gehen; `tests/stufen.spec.js` prüft das für jede Region.
 
@@ -64,7 +64,8 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | `seas` | freiwillig | Eigene Termine im Kalender (Namen aus `SEASDEF`, `47-jahreszeiten.js`), vor allem Brauch und Regeln. `regenVon` und `regenBis` ersetzen die aus dem Klima gerechnete Regenzeit; `eisVon: 0, eisBis: 0` streicht die Eisheiligen |
 | `jahr` | ja, eigener Wert | Jahr, in dem der Garten beginnt (E10, E33): steht in der Datumszeile und entscheidet mit `welt`, was es hier gibt (`ZEIT` in `12a-zeit.js`) |
 | `welt` | ja, eigener Wert | Weltgegend für „gibt es ab“ (`WELTGEGEND` in `12a-zeit.js`). Eine neue Weltgegend braucht erst Einträge im Katalog; der Validator nennt die Lücken |
-| `intro` | ja, eigener Wert | Einstieg beim ersten Besuch: drei Schritte [Titel, Text], was hier anders ist |
+| `intro` | ja, eigener Wert | Einstieg beim ersten Besuch: zwei Schritte [Titel, Text], was hier anders ist. Der letzte Schritt kommt von selbst und nennt `ziel` |
+| `ziel` | ja, eigener Wert | Worum es in diesem Garten geht, ein bis zwei kurze Sätze: steht in der Begrüßung und auf der Weltkarte. Das Maß dazu kommt aus `ZWECK` |
 
 ### Schalter
 | Feld | Pflicht | Bedeutung |

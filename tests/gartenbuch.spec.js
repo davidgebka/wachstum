@@ -8,7 +8,7 @@ test('Gartenbuch hat 7 Reiter und gliedert Ziele in Können / Garten / Region', 
   await openCozy(page);
   await page.evaluate(() => window.__api.open('nbuch'));
   await expect(page.locator('#dlgT')).toContainText('Gartenbuch');
-  await expect(page.locator('.nbTabs [role="tab"]')).toHaveCount(7);
+  await expect(page.locator('.nbTabs [role="tab"]')).toHaveCount(8);
   await page.locator('.nbTabs [data-nbt="ziele"]').click();
   const headings = await page.locator('.nbPane h3').allTextContents();
   expect(headings.some((h) => h.startsWith('Können'))).toBe(true);

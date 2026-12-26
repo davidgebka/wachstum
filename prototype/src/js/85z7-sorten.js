@@ -22,7 +22,7 @@ const samErnteTxt = (r) => Object.entries(r.n).map(([id, n]) => sorteK(id) + ': 
 const samErnten = (leise) => { const e = samBereit(today())[0], r = CMD.samErnten(); if (!r) return false; samGeste(e && e.c); if (!leise) toast(samErnteTxt(r), () => samDialog(), 'Zum Kasten', 9000); renderPanel(); return true; };
 const samGeben = (gid, id, leise) => {
   const r = CMD.samGeben(gid, id); if (!r) return false; if (!leise) samGeste(); const q = dorfDef(gid);
-  if (st.speed < 1 || r.stufe) toast(r.stufe ? 'Deine Sorten kennt jetzt ' + r.stufe[1] + '.' : r.neu ? q.n + ' schenkt dir dafür ' + sorteK(r.neu) + '.' : r.sicher ? sorteK(id) + ' wächst jetzt in drei Gärten und ist gesichert.' : q.n + ' sät ' + sorteK(id) + '.', () => samDialog(), 'Ansehen', 8000); renderPanel(); return true;
+  if (r.stufe) zweckDank('Deine Sorten kennt jetzt ' + r.stufe[1], r.stufe[2], () => samDialog()); else if (st.speed < 1) toast(r.neu ? q.n + ' schenkt dir dafür ' + sorteK(r.neu) + '.' : r.sicher ? sorteK(id) + ' wächst jetzt in drei Gärten und ist gesichert.' : q.n + ' sät ' + sorteK(id) + '.', () => samDialog(), 'Ansehen', 8000); renderPanel(); return true;
 };
 // ---- Aufgaben: Reifes ernten, eine schöne Pflanze stehen lassen, ein Tütchen verschenken ----
 const samVorschlag = (d) => { const da = new Set(samTraeger().map((e) => e.p.v)); let best = null; cells.forEach((c) => { const i = phaseIdx(c, d), p = c.plan[i]; if (!p || !istErb(p.k, p.v) || da.has(p.v) || samNein(c, i, d) || (tuetchen(p.v) > 6)) return; const w = (c.yf[i] || 0) - (samMisch(c, p) ? 0.5 : 0); if (!best || w > best.w) best = { c, i, p, w }; }); return best; };

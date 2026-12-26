@@ -53,6 +53,7 @@ const bauenItems = () => {
 };
 // Ein flacher Katalog (R2-4.5): alles in einer Liste, oben Suche und Schnellfilter. gruppe: gleich mit diesem Filter öffnen
 ACT.bauen = (gruppe) => {
+  benutzt('bauen');
   const secs = bauenItems(), G = secs.map((x) => x[0]); let fil = G.includes(gruppe) ? gruppe : '', such = '';
   const h = '<h2 id="dlgT">Bauen & Gestalten</h2><input type="text" enterkeyhint="search" id="bauSuch" placeholder="Suchen, zum Beispiel Bank" aria-label="Im Katalog suchen"><div class="bauFil" role="group" aria-label="Filter">' + [''].concat(G).map((g) => '<button class="chipb" data-bf="' + esc(g) + '">' + (g ? esc(g) : 'Alles') + '</button>').join('') + '</div>'
     + secs.map(([g, items], gi) => '<section data-g="' + esc(g) + '"><div class="mehrGrp">' + esc(g) + '</div><div class="tourPick">'
@@ -93,7 +94,7 @@ const smItems = () => { const neu = !!st.infoSeen && st.infoSeen !== INFO.versio
   ['Einstellungen', [['stufen', 'Gärtner-Stufe: ' + GSTUFE[gstufe()], stufenAn() ? 'Was dazugekommen ist, was als Nächstes kommt, alles freischalten' : 'Alles ist frei. Hier kannst du mit Stufen spielen'],
     GIBT.wasser ? ['autoW', autoWater ? GIESSER[3] : 'Ich gieße selbst', 'Tippen zum Umschalten'] : null,
     ['realwx', 'Echtes Wetter laden', 'Messwerte und Vorhersage für ' + locNow().n + ' von Open-Meteo. Gesendet wird nur die Lage des Orts'], ['realCal', 'Echter Kalender ' + (st.realCal ? '(an)' : '(aus)'), 'Das Gartenjahr folgt dem heutigen Datum']]],
-  ['Hilfe & Info', [['tour', isCozy() ? 'Tutorial öffnen' : 'Kurze Tour starten', 'Die wichtigsten Handgriffe noch einmal zeigen'], ['info', 'Version ' + INFO.version + (neu ? ' · Neu!' : ''), 'Neuerungen, frühere Versionen und Pläne'],
+  ['Hilfe & Info', [['tour', isCozy() ? 'Was du schon kannst' : 'Kurze Tour starten', isCozy() ? 'Jedes Kapitel des Tutorials noch einmal zeigen' : 'Die wichtigsten Handgriffe noch einmal zeigen'], ['info', 'Version ' + INFO.version + (neu ? ' · Neu!' : ''), 'Neuerungen, frühere Versionen und Pläne'],
     ['recht', 'Datenschutz & Quellen', 'Was gespeichert wird, woher Daten und Schrift kommen'], ['reset', 'Neuen Garten anfangen', 'Einen neuen Startgarten würfeln und von vorn beginnen']]]
 ].map(([g, L]) => [g, L.filter(Boolean)]); };
 const smLos = (a) => {

@@ -244,6 +244,20 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .pk b{font-size:var(--s-text);font-weight:800;line-height:1.15}
 .pkN{font-size:var(--s-klein);color:var(--mute);font-weight:600}.pkG{font-size:var(--s-klein);color:var(--ok);font-weight:800}.pkB{font-size:var(--s-klein);color:var(--eilt);font-weight:800}
 .czGrid{display:grid;gap:4px}
+/* Zettel und Briefkasten (85y-zettel.js): steht fest am Rand des Gartens, bis man ihn schließt */
+#zettel{position:fixed;left:16px;top:122px;width:min(340px,calc(100vw - 24px));z-index:4;background:var(--panel);color:var(--ink);border-radius:var(--e-karte);padding:14px 16px;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .12s}#zettel[hidden]{display:none}
+#zettel span{display:flex;align-items:center;font-size:var(--s-klein);font-weight:800;color:var(--mute)}#zettel b{display:block;font-size:var(--s-gross);font-weight:800;margin:2px 40px 0 0}#zettel p{margin:4px 0 10px;font-size:var(--s-text);line-height:1.4}
+#zettel .coachB{display:flex;gap:8px;flex-wrap:wrap}#zettel .coachB button{min-height:44px;padding:0 16px;border:0;border-radius:var(--e-knopf);background:var(--haupt);color:var(--on-haupt);font-weight:800;font-size:var(--s-text);clip-path:var(--schnitt)}#zettel .coachB .ztK{background:none;color:var(--mute);padding:0 8px}
+#zettel .ztX{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:var(--s-kopf);line-height:1}
+@media (max-width:820px) and (max-aspect-ratio:5/4){#zettel{left:12px;right:12px;top:112px;width:auto;padding:10px 14px}#zettel p{margin-bottom:8px}}
+body:is(.menue,.platzwahl,.beetwahl,.guiding,.printing) #zettel,body:has(#stage.eve) #zettel,body:has(#away[open]) #zettel,body:has(#tour:not([hidden])) #zettel{display:none}body.zettelAn #bubble:not(:has(button)){display:none}
+@media (max-width:820px) and (max-aspect-ratio:5/4){body.sheetFull #zettel{display:none}}
+.wkCard>div{flex:1;min-width:0}.wkCard>:last-child{flex:none}
+.czPost{position:relative;margin-left:auto}.czPost+.czLupe{margin-left:0}.czPost.neu{width:auto;min-width:64px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--haupt);color:var(--on-haupt)}.czPost i{font-style:normal;font-size:var(--s-text);font-weight:800}
+.tourPick .neu{font-style:normal;font-size:var(--s-klein);color:var(--haupt)}.tourPick small{font-size:var(--s-klein);color:var(--mute)}.kapL i{font-style:normal;color:var(--haupt)}
+.zielIc{flex:none;vertical-align:-3px;color:var(--haupt)}.stufZ em{display:flex;gap:5px;align-items:center;flex-basis:100%;font-style:normal;font-size:var(--s-klein);font-weight:800;color:var(--mute)}.zielT{margin-right:5px}.wkCard .wkZiel{color:var(--ink);margin-top:3px}.wkZiel .zielIc{width:14px;height:14px;margin-right:4px}
+.tourZ{display:block}.tourZ .zielIc{margin-right:6px}.tourF{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#tourBox .tourF button{height:auto;min-height:92px;padding:4px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;background:var(--karte);border-radius:var(--e-karte)}#tourBox .tourF [aria-pressed=true]{background:var(--wahl);color:var(--on-wahl,var(--panel))}.tourF canvas{height:70px;width:auto}.tourF i{height:70px;display:grid;place-items:center}.tourF small{font-size:var(--s-klein);line-height:1.15}
+#toast .toastV{width:48px;height:40px;flex:none}
 .czCell{aspect-ratio:1;border-radius:var(--e-knopf);border:2px solid transparent;background:color-mix(in srgb,var(--c) 22%,var(--soft));display:grid;place-items:center;padding:0}
 .czCell.on{border-color:var(--wahl)}
 .chrEd{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:16px;align-items:start}.chrStage{position:sticky;top:8px;z-index:1}
@@ -305,7 +319,7 @@ dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 .petBox{scroll-margin-top:56px;border-top:1.5px solid var(--line);margin-top:8px;padding-top:4px}#roboBox{display:flex;flex-direction:column;gap:10px}#roboBox .note{margin:0}
 .dogEd{display:flex;gap:12px;align-items:flex-start;margin:6px 0}.dogEd canvas,.dogEd img{object-fit:contain;width:128px;height:96px;flex:none;background:var(--soft);border-radius:var(--e-karte)}.dogEd>div{flex:1;min-width:0}
 .fx{align-items:center;gap:6px}.fx.lang{animation-duration:2.4s}.fxT{font-size:var(--s-text);font-weight:800;color:var(--ink);background:var(--panel);border-radius:var(--e-knopf);padding:4px 10px;white-space:nowrap}#tBuecher.bump{animation:korbB .35s ease-out}
-.gem{margin-top:14px;font-size:var(--s-neben)}.gem summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--mute)}.gem p{margin:0 0 8px}
+.gem{font-size:var(--s-neben)}.gem p{margin:0 0 8px}
 .note.kurz{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.nMehr{align-self:flex-start;min-height:44px;margin:-14px 0 -8px;padding:0;border:0;background:none;color:var(--ink);font-weight:800;font-size:var(--s-neben);text-decoration:underline;text-underline-offset:3px}
 .best{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.best>div{background:var(--soft);border-radius:var(--e-karte);padding:8px 10px}.best b{display:block;font-size:var(--s-gross)}.best small{display:block;font-size:var(--s-klein);color:var(--mute);overflow-wrap:anywhere}
 .fx .fxB svg{width:40px;height:34px}
@@ -467,7 +481,7 @@ body.watch #czKorb,body.watch #czVogel,body.watch #seedSheet{display:none!import
  #sheetTog{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;padding:0;border:0;background:transparent;flex:none;touch-action:none;color:var(--mute);font-weight:800;font-size:var(--s-text)}
  #sheetTog .grip{width:46px;height:5px;border-radius:var(--e-rund);background:color-mix(in srgb,var(--mute) 45%,transparent)}
  #sheetTog .sheetLbl{display:none;align-items:center;gap:6px}#sheetTog .sheetLbl svg{width:16px;height:16px}
- body:not(.sheetFull) .czHead{display:none}body.sheetFull aside{height:auto;max-height:56vh}body.sheetMin aside{height:auto}
+ body:not(.sheetFull) .czHead:not(:has(.czPost.neu)){display:none}body.sheetFull aside{height:auto;max-height:56vh}body.sheetMin aside{height:auto}
  .blase{max-width:190px;padding:6px 8px 6px 10px;border-radius:var(--e-karte)}.blase p{font-size:var(--s-neben)}#bubble button{height:44px;padding:0 11px;font-size:var(--s-neben)}
  body.cozy .top{right:160px}
  body.cozy #czKorb{bottom:30px}body.cozy #czVogel{bottom:84px}body.cozy #czKorb{height:46px}
@@ -684,7 +698,7 @@ body:not(.imGarten) #weltBtn,body.guiding #weltBtn{display:none}body.imGarten #t
 #wetterZ{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%}#wetterZ #dateLine{min-width:0}
 #tempoBtn{display:flex;pointer-events:auto;flex:none;height:44px;border-radius:var(--e-knopf);background:var(--flaeche);color:var(--ink)}#tempoBtn button{width:44px;height:44px;padding:0;border:0;display:grid;place-items:center;background:none;color:inherit}
 #tempoBtn svg{width:19px;height:19px}#tempoBtn button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);clip-path:var(--schnitt)}#vLinks{display:none!important}
-#suchBtn{display:grid;pointer-events:auto;flex:none;width:44px;height:44px;padding:0;place-items:center;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--flaeche);color:var(--ink)}#suchBtn svg{width:20px;height:20px}body.guiding #suchBtn,body.platzwahl #suchBtn,#stage.eve #suchBtn{display:none}
+#suchBtn{display:grid;pointer-events:auto;flex:none;width:44px;height:44px;padding:0;place-items:center;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--flaeche);color:var(--ink)}#suchBtn svg{width:20px;height:20px}body.guiding:not(.gsuche) #suchBtn,body.platzwahl #suchBtn,#stage.eve #suchBtn{display:none}
 #suIn::-webkit-search-cancel-button{display:none}#dlg .nurVor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#dlg.suche .in{padding-top:12px}#suIn{width:calc(100% - 44px);height:48px;border:1.5px solid var(--line);border-radius:var(--e-karte);background:var(--panel);color:var(--ink);padding:0 14px;font:inherit;font-size:var(--s-gross)}#suL{display:flex;flex-direction:column;gap:2px}
 .suR{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 12px;border:0;border-radius:var(--e-karte);background:none;color:var(--ink);text-align:left}.suR span{flex:1;min-width:0}.suR b{display:block;font-size:var(--s-text)}.suR small{display:block;font-size:var(--s-klein);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.suR em{flex:none;font-style:normal;font-size:var(--s-klein);color:var(--mute)}.suR[aria-selected=true]{background:var(--soft)}.suR:disabled{opacity:.6}
 .kz{width:22px;height:22px;flex:none;vertical-align:-5px}.kzW .kz{width:18px;height:18px;margin-right:8px;vertical-align:-3px}.nurZ>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.btn.nurZ{min-width:48px;padding:0 12px}.btnrow .btn.ghost.nurZ{flex:0 0 auto}.nurZ .kz{vertical-align:middle}#objMenu .nurZ,#placeBar .nurZ{text-align:center;padding:0 12px}@media not all and (max-width:820px) and (max-aspect-ratio:5/4){#objMenu{display:grid;grid-template-columns:1fr 1fr;align-content:start}#objMenu>:not(.nurZ){grid-column:1/-1}}
@@ -906,6 +920,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <dialog id="away" aria-labelledby="awayT"><div class="in" id="awayIn"></div></dialog>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="in" id="dlgIn"></div></dialog>
 <div id="tipp" popover="manual" role="tooltip"></div>
+<div id="zettel" hidden role="region" aria-label="Wichtige Nachricht" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="tour" hidden role="dialog" aria-labelledby="tourT"><div id="tourHole"></div><div id="tourBox"><b id="tourT"></b><p id="tourX"></p><span id="tourN"></span><button id="tourSkip">Überspringen</button><button id="tourNext">Weiter</button></div></div>
 <div id="print"></div>

@@ -11,7 +11,7 @@ const mauerTag = (d) => {
   goal('mauer1'); if (n >= 8) goal('helfer8'); const T = mauerStufe();
   if (T.i > vor) {
     if (T.i === 1 && landDef() && landStand() < LANDZAHL - 1) { if (GARD.build && GARD.build.k === 'land') CMD.buildStop(); GARD.land.n = LANDZAHL - 1; landTick(); } // die eigene Mauer steht: Vom neuen Land fehlt nur noch die Erde
-    if (T.i === 1) goal('terr1'); if (!T.E) goal('terr4'); const E = T.da; JOUR.push({ t: 'note', y: st.year, d, txt: 'Gerettet: ' + E[1] + '. ' + E[2] }); toast('Gerettet: ' + E[1] + '. ' + E[2], () => mauerDialog(), 'Ansehen', 10000); if (isCozy()) say(sayV('build_done'), 3200);
+    if (T.i === 1) goal('terr1'); if (!T.E) goal('terr4'); const E = T.da; JOUR.push({ t: 'note', y: st.year, d, txt: 'Gerettet: ' + E[1] + '. ' + E[2] }); zweckDank('Gerettet: ' + E[1], E[2], () => mauerDialog()); if (isCozy()) say(sayV('build_done'), 3200);
   } else if (st.speed < 1 && !st.watch) toast(n + ' Leute haben geholfen. ' + (m > 0 ? mTxt(m) + ' Mauer stehen wieder.' : 'Sie haben Steine gesammelt.') + (rest > 0.9 && m > 0 ? ' Dann fehlten Steine.' : ''), () => mauerDialog(), 'Ansehen', 7000);
   renderPanel();
 };

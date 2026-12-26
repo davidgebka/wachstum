@@ -2,9 +2,9 @@
 // Das eine Buch für alles, was man nachschlägt: Pflanzen, Tiere, Rezepte, Kalender, Karte, Freunde und Ziele.
 // Steckbriefe stehen in 88b2-gartenbuch-texte.js, Figuren in 28h-figuren.js. ACT.nbuch(Reiter) öffnet es.
 const nbTabs = [
-  ['pflanzen', 'Pflanzen'], ['tiere', 'Tiere'], ['rezepte', 'Rezepte'], ['kalender', 'Kalender'], ['karte', 'Karte'], ['freunde', 'Freunde'], ['ziele', 'Ziele']
+  ['pflanzen', 'Pflanzen'], ['voegel', 'Vögel'], ['tiere', 'Tiere'], ['rezepte', 'Rezepte'], ['kalender', 'Kalender'], ['karte', 'Karte'], ['freunde', 'Freunde'], ['ziele', 'Ziele']
 ];
-const NBALT = { voegel: 'tiere', samen: 'pflanzen' }; // frühere Namen der Reiter
+const NBALT = { samen: 'pflanzen' }; // frühere Namen der Reiter
 const nbName = (k) => (CROP[k] ? nmK(k) : OBST[k].baum);
 const nbWasser = (k) => (KC[k] >= 1.05 ? 'viel' : KC[k] >= 0.85 ? 'mittel' : 'wenig');
 const nbLicht = (k) => (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten');
@@ -28,12 +28,15 @@ const nbPflanzen = (k) => {
 };
 // Kurze Texte zu Ort und Zeit aus dem Paket (REG.buch), je Reiter: [Titel, Text]
 const nbWissen = (t) => { const L = REG.buch && REG.buch[t]; return L ? '<div class="nbListe">' + L.map(([n, x]) => '<div><b>' + esc(n) + '</b><span>' + esc(x) + '</span></div>').join('') + '</div>' : ''; };
-const nbTiere = () => {
+const nbVoegel = () => {
   const y = st.year, list = REG.birds, seen = vbYear(y);
-  return '<h3>Vögel</h3><div class="note"><b>' + seen.length + ' von ' + list.length + '</b> Arten in ' + jahrT(y) + ' · ' + vbPts(y) + (vbPts(y) === 1 ? ' Punkt' : ' Punkte') + '. Tippe Vögel im Garten an, um sie einzutragen.</div><div class="vbGrid">' + list.map((b) => {
+  return '<div class="note"><b>' + seen.length + ' von ' + list.length + '</b> Arten in ' + jahrT(y) + ' · ' + vbPts(y) + (vbPts(y) === 1 ? ' Punkt' : ' Punkte') + '. Tippe Vögel im Garten an, um sie einzutragen.</div><div class="vbGrid">' + list.map((b) => {
     const e = st.vb[b.k] || [], ey = e.find((q) => q[0] === y), ever = e.length > 0;
     return '<div class="vb' + (ey ? ' yes' : '') + '"><canvas width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas><b>' + (ever ? b.n : '?') + '</b><small>' + (ey ? 'gesehen am ' + fmt(ey[1]) : ever ? 'zuletzt ' + e[e.length - 1][0] : birdMonths(b)) + ' · ' + b.pt + ' P.' + (b.wg ? ' · Wintergast' : '') + '</small>' + (ever && b.t ? '<p>' + esc(b.t) + '</p>' : '') + '</div>';
-  }).join('') + '</div>' + (nutzArten().length ? '<h3>Nutztiere</h3><div class="nbListe">' + nutzArten().map((k) => '<div><b>' + esc(nutzDef(k).rasse || NUTZ[k].n) + (nutzVon(k) ? ' · im Garten' : '') + '</b><span>' + esc(nutzDef(k).t + ' ' + NUTZ[k].regeln.map((r) => r[1]).join(' ')) + '</span></div>').join('') + '</div><div class="btnrow"><button class="btn ghost" data-act="nutz">Nutztiere ansehen</button></div>' : '') + '<h3>Kleine Tiere</h3><div class="nbListe">' + (REG.wild ? [[REG.wild.n, REG.wild.t]] : []).concat(TIERBUCH).map(([n, t]) => '<div><b>' + esc(n) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div>';
+  }).join('') + '</div>' + (!GARD.feeder && GIBT.futterhaus && darf('natur') ? '<div class="btnrow"><button class="btn ghost" data-act="feeder">Futterhaus aufhängen</button></div>' : '');
+};
+const nbTiere = () => {
+  return (nutzArten().length ? '<h3>Nutztiere</h3><div class="nbListe">' + nutzArten().map((k) => '<div><b>' + esc(nutzDef(k).rasse || NUTZ[k].n) + (nutzVon(k) ? ' · im Garten' : '') + '</b><span>' + esc(nutzDef(k).t + ' ' + NUTZ[k].regeln.map((r) => r[1]).join(' ')) + '</span></div>').join('') + '</div><div class="btnrow"><button class="btn ghost" data-act="nutz">Nutztiere ansehen</button></div>' : '') + '<h3>Kleine Tiere</h3><div class="nbListe">' + (REG.wild ? [[REG.wild.n, REG.wild.t]] : []).concat(TIERBUCH).map(([n, t]) => '<div><b>' + esc(n) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div>';
 };
 // Kalender: je Beet eine Zeile mit allem, was gepflanzt oder geplant ist, darunter was in diesem Monat gesät werden kann
 const nbPlan = () => BEDS.map((b) => { const L = {}; b.cells.forEach((c) => c.plan.forEach((p) => { const q = L[p.k + p.a] || (L[p.k + p.a] = { k: p.k, a: p.a, e: endOf(p), hw: p.hw, n: 0 }); q.n++; q.e = Math.max(q.e, endOf(p)); })); return { b, L: Object.values(L).sort((x, y) => x.a - y.a || y.n - x.n) }; });
@@ -67,6 +70,7 @@ const figWeg = (id) => { const i = st.figs.findIndex((f) => f.id === id); if (i 
 CMD.figWechsel = figWechsel; CMD.figNeu = figNeu; CMD.figWeg = (id) => !!figWeg(id);
 const nbBody = (tab, x) => {
   if (tab === 'pflanzen') return nbPflanzen(x);
+  if (tab === 'voegel') return nbVoegel();
   if (tab === 'tiere') return nbTiere();
   if (tab === 'kalender') return nbKalender(x);
   if (tab === 'karte') return nbKarte();
@@ -89,8 +93,9 @@ const nbBody = (tab, x) => {
   return h;
 };
 const naturBuch = (tab, x) => {
+  benutzt('buch'); if (tab === 'voegel') benutzt('vogelbuch');
   const q = NBALT[tab] || tab, t = nbTabs.some(([k]) => k === q) ? q : 'pflanzen';
-  const nav = '<div class="nbTabs" role="tablist" aria-label="Gartenbuch">' + nbTabs.map(([k, lbl]) => '<button role="tab" data-nbt="' + k + '" aria-selected="' + (k === t) + '">' + lbl + '</button>').join('') + '</div>';
+  const nav = '<div class="nbTabs" role="tablist" aria-label="Gartenbuch">' + nbTabs.map(([k, lbl]) => '<button role="tab" data-nbt="' + k + '" aria-selected="' + (k === t) + '">' + lbl + (k === 'voegel' ? ' <small>' + vbYear(st.year).length + '/' + REG.birds.length + '</small>' : '') + '</button>').join('') + '</div>';
   const h = '<div class="kicker">' + esc(REG.n) + ' · Jahr ' + jahrT(st.year) + '</div><h2 id="dlgT">Gartenbuch</h2>' + nav + '<div class="nbPane">' + nbBody(t, x) + '</div>' + (t === 'pflanzen' ? wissenK() : '');
   modal(h, (el) => {
     dlg.classList.add('wide'); const auf = (s, fn) => el.querySelectorAll('[' + s + ']').forEach((b) => { b.onclick = () => fn(b.getAttribute(s)); });

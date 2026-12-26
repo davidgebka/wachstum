@@ -19,7 +19,7 @@ CMD.markt = () => {
   return { n, s, W, was, txt, stufe: T.i > vor ? T.da : null };
 };
 const marktLos = () => {
-  const r = CMD.markt(); if (!r) return; const w = !selbst || !st.watch, sag = () => { if (st.speed < 1 && w) toast(r.txt[0].toUpperCase() + r.txt.slice(1) + '.' + (r.stufe ? ' ' + r.stufe[1] + '.' : ''), () => marktDialog(), 'Ansehen', 8000); if (isCozy() && st.speed < 1) say(sayV('markt_da'), 3200); };
+  const r = CMD.markt(); if (!r) return; const w = !selbst || !st.watch, sag = () => { if (r.stufe) zweckDank(r.stufe[1], r.stufe[2] || '', () => marktDialog()); else if (st.speed < 1 && w) toast(r.txt[0].toUpperCase() + r.txt.slice(1) + '.', () => marktDialog(), 'Ansehen', 8000); if (isCozy() && st.speed < 1) say(sayV('markt_da'), 3200); };
   kanuFahrt('markt', sayV('markt_los'), sag); renderPanel();
 };
 const marktKurz = () => { const n = marktLad(), i = marktIn(today()); return n + ' von ' + marktPlatz(today()) + ' Körben geladen. ' + (i ? 'Markt ist in ' + i + (i === 1 ? ' Tag.' : ' Tagen.') : 'Heute ist Markttag!'); };

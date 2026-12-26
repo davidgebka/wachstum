@@ -234,10 +234,10 @@ REGDEF.jp = (S) => ({
       hat: 'sugegasa', extra: 'halstuch'
     }
   },
+  ziel: 'Leg so viel Vorrat an, dass er durch vier Monate Schnee reicht.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
   intro: [
     ['Willkommen in Tōhoku', 'Dein kleiner Hausgarten (Katei Saien) liegt zwischen Bambus und Zedernbergen im Norden der Hauptinsel.'],
-    ['Regenzeit im Frühsommer', 'Im Juni und Juli kommt der Tsuyu, dann regnet es viel. Tomaten danken dir ein Regendach, sonst droht die Krautfäule.'],
-    ['Viel Schnee im Winter', 'Der Garten ruht dann unter dem Schnee. Zeit für eine Teepause auf der Veranda.']
+    ['Regenzeit im Frühsommer', 'Im Juni und Juli kommt der Tsuyu, dann regnet es viel. Tomaten danken dir ein Regendach, sonst droht die Krautfäule.']
   ],
   // Regionale Pause (A5): Onigiri, getrocknete Kaki (Hoshigaki) und grüner Tee
   pause: {

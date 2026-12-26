@@ -33,7 +33,7 @@ const tischTag = (d) => {
   T.L = tafelIss(T.L, n, d);
   T.j[st.year] = tellerJahr() + gab; T.r += gab; if (T.r >= HANDTELLER) { T.r -= HANDTELLER; if (T.h < HANDMAX) { T.h++; if (st.speed < 1 && !st.watch) toast('Am Tisch fragt jemand, ob du Hilfe brauchst.', () => tischDialog(), 'Ansehen', 8000); } }
   const S = REG.tisch.stufen; if (tellerJahr() >= S[1][0]) goal('satt2'); if (tellerJahr() >= S[S.length - 1][0]) goal('satt4');
-  const s = blockStufe(); if (s > vor) { const E = S[s - 1]; JOUR.push({ t: 'note', y: st.year, d, txt: 'Der Garten versorgt jetzt ' + E[1] + '. ' + E[2] }); toast('Dein Garten versorgt jetzt ' + E[1] + '.', () => tischDialog(), 'Ansehen', 9000); }
+  const s = blockStufe(); if (s > vor) { const E = S[s - 1]; JOUR.push({ t: 'note', y: st.year, d, txt: 'Der Garten versorgt jetzt ' + E[1] + '. ' + E[2] }); zweckDank('Dein Garten versorgt jetzt ' + E[1], E[2], () => tischDialog()); }
   else if (!T.L.length && st.speed < 1 && !st.watch) toast('Der Tisch ist leer gegessen.', () => tischDialog(), 'Decken');
 };
 // ---- Helfende Hände ----
@@ -64,7 +64,7 @@ const tischTun = () => { if (selbst) tischSelbst(); else tischDialog(); };
 // ---- Fenster ----
 const TISCHT = () => { const n = blockStufe(), S = REG.tisch.stufen, E = S[Math.min(S.length - 1, S.findIndex((e) => tellerJahr() < e[0]) < 0 ? S.length - 1 : S.findIndex((e) => tellerJahr() < e[0]))], von = S[S.indexOf(E) - 1] ? S[S.indexOf(E) - 1][0] : 0, j = tellerJahr(), voll = j >= S[S.length - 1][0];
   return { kopf: n ? 'Der Garten versorgt ' + S[n - 1][1] : 'Noch isst niemand mit', rest: voll ? j + ' Teller in diesem Jahr' : 'Noch ' + (E[0] - j) + ' Teller, dann versorgt er ' + E[1], p: voll ? 1 : Math.min(1, Math.max(0.03, (j - von) / (E[0] - von))) }; };
-const tischZeile = () => { if (!tischDa()) return ''; const T = TISCHT(); return '<button class="stufZ" data-act="tisch"><span><b>' + esc(T.kopf) + '</b><small>' + esc(T.rest) + '</small></span><i class="stufB"><i style="width:' + Math.round(T.p * 100) + '%"></i></i></button>'; };
+const tischZeile = () => { if (!tischAn()) return ''; if (tischDa()) return zweckMass(TISCHT(), 'tisch'); const B = GARD.build; return zweckMass({ kopf: 'Noch steht kein Tisch am Zaun', rest: B && B.k === 'tisch' ? buildLine(B) : tischBauNein(1) || 'Du hast alles beisammen und kannst ihn bauen', p: 0.03 }, 'tisch'); };
 const tischNm = (k) => (istKoch(k) ? rcpName(k.slice(2)) : nmK(k)), tellerTxt = (n) => n + ' Teller';
 const zeileB = (n, t, attr, knopf, zu) => '<div class="act"><p><b>' + esc(n) + '</b><br>' + esc(t) + '</p><button class="btn" ' + attr + (zu ? ' disabled' : '') + '>' + (zu && GARD.build ? bauFrei() : knopf) + '</button></div>';
 const tischBauK = () => { const s = tischDa() ? GARD.tisch.s + 1 : 1, G = TISCHG[s]; if (!G) return ''; const B = GARD.build && GARD.build.k === 'tisch', nein = B ? buildLine(GARD.build) : tischBauNein(s); return '<h3>' + (s > 1 ? 'Größerer Tisch' : 'Bauen') + '</h3>' + zeileB(G.n, 'Platz für ' + G.voll + ' Teller. ' + (nein || 'Kostet ' + (G.mat.z ? matTxt(G.mat) : G.mat.b + ' Bretter') + (G.h ? ' und ' + (G.h === 1 ? 'eine helfende Hand' : G.h + ' helfende Hände') : '') + '. Vorrat: ' + matTxt(matVon()) + '.'), 'data-tb="1"', 'Bauen', !!nein); };

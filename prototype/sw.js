@@ -1,7 +1,7 @@
 // Offline: die Seite selbst (index.html) kommt zuerst frisch vom Netz, damit nach einem Update sofort die neue Version läuft;
 // ohne Netz (oder nach 4 Sekunden ohne Antwort) aus dem Cache. Bibliothek und Bilder kommen aus dem Cache und werden im Hintergrund aktualisiert.
 // Wetterdaten (Open-Meteo) gehen immer direkt ans Netz und werden nicht gespeichert.
-const CACHE = 'wachstum-0.93.1-16610fa8c3';
+const CACHE = 'wachstum-0.94-2b77515f51';
 const SHELL = ['./', 'index.html', 'lib/three.min.js', 'lib/manrope-latin.woff2', 'lib/manrope-latin-ext.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('wachstum-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

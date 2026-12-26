@@ -11,13 +11,6 @@ const chrRandom = (name, keepDef) => {
   if (keepDef && typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def) Object.assign(o, { over: 'keins' }, REG.chr.def);
   return o;
 };
-// nach der ersten Arbeit (oder am Ende der Anleitung) einmal fragen; eine Meldung mit Knopf wird nicht verdrängt
-const chrOffer = () => {
-  if (!st.chrAuto || !isCozy() || st.tut != null) return;
-  if (introI >= 0 || karteEl.open) { setTimeout(chrOffer, 3000); return; } // eins nach dem anderen
-  const el = $('#toast'); if (czSkip || dlg.open || (el.classList.contains('on') && el.classList.contains('act'))) { setTimeout(chrOffer, 3000); return; }
-  st.chrAuto = 0; save(); toast('Deine Figur hilft dir im Garten. Willst du ihr Aussehen ändern?', () => chrEdit(false), 'Anpassen', 9000);
-};
 
 // ---------- Begriffe: beim ersten Auftauchen kurz erklärt ----------
 const GLOSS = [
@@ -239,6 +232,7 @@ const czQuests = () => {
 };
 // Sammlung im Cozy-Modus: Vorratskorb, Rezepte, Kapitel; Samentüten wie in der Planung dahinter
 const czColl = () => {
+  benutzt('rezepte');
   const hk = yearPick(), own = yearPick(true), ks = Object.keys(hk).filter((k) => hk[k] > 0.01).sort((a, b) => hk[b] - hk[a]), nr = Object.keys(st.rcp).length;
   let h = '<div class="kicker">' + kg(pickedKg()) + ' kg im Korb · ' + nr + ' von ' + RCP.length + ' Rezepten</div><h2 id="dlgT">Vorratskorb und Rezepte</h2>';
   h += ks.length ? '<div class="czPantry big">' + ks.map((k) => '<div><span>' + basketSVG(COL[k] || UIC.kulturStandard) + '</span><b>' + nmK(k) + '</b><small>' + kg(hk[k]) + ' kg</small>' + (st.rec[k] ? '<small>Rekord ' + kg(st.rec[k]) + ' kg</small>' : '') + '</div>').join('') + '</div>' : '<div class="note">Noch leer. Tippe im Garten auf eine reife Pflanze oder nimm „Ernten“.</div>';

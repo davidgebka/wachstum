@@ -34,13 +34,13 @@ test('Karte: ein Tipp daneben schließt eine Information, eine Frage bleibt steh
 
 test('Tutorial: auch eine mehrjährige Pflanze zählt als gesät, danach zeigt es auf „Gießen“', async ({ page }) => {
   const errors = await open(page, { raffer: 4, keepTour: true });
-  await page.locator('#tour [data-m=cozy]').tap(); await page.locator('#tour button').first().tap();
+  await page.locator('#tour [data-m=cozy]').tap(); await page.locator('#tour [data-g]').first().tap();
   await page.locator('.bedLbl.kennZeig').tap(); await page.locator('[data-act=czPick].kennZeig').tap();
   if (!(await page.locator('.pk[data-ch=t]').count())) await page.locator('#seedSheet button', { hasText: 'Alle' }).tap();
   await page.locator('.pk[data-ch=t]').first().tap(); // Thymian
   // Etappe X (X2): erst darf man der Figur zusehen, dann kommt das Wetter und danach das Gießen an einem trockenen Tag
-  await expect(page.locator('#coach')).toContainText('2 von 8', { timeout: 20000 }); await page.locator('#coachOk').tap();
-  await expect(page.locator('#coach')).toContainText('3 von 8', { timeout: 60000 });
+  await expect(page.locator('#coach')).toContainText('2 von 5', { timeout: 20000 }); await page.locator('#coachOk').tap();
+  await expect(page.locator('#coach')).toContainText('3 von 5', { timeout: 60000 });
   await page.locator('.bedLbl.kennZeig').tap(); await expect(page.locator('#secPlant .czAct[data-t=water]')).toHaveClass(/kennZeig/);
   expect(errors).toEqual([]);
 });
@@ -139,7 +139,8 @@ test('Zuschauen erklärt nur, das Haus führt zum Anfang, Bestand hinter dem Nam
   // Figur: Titel, „×“ und „Fertig“ sind auch weiter unten zu sehen
   await page.evaluate(() => window.__api.tx((o) => o.ACT.chrEdit())); await page.evaluate(() => { document.querySelector('#dlgIn').scrollTop = 500; });
   await expect(page.locator('#dlg .dlgX')).toBeInViewport({ ratio: 0.9 }); await page.tap('#dlg .fertig .btn'); await expect(page.locator('#dlg')).toBeHidden();
-  await page.evaluate(() => window.__api.tx((o) => o.toast('Testmeldung'))); await page.tap('#tHeute'); await page.locator('.gem summary').tap(); await expect(page.locator('.gem')).toContainText('Testmeldung');
+  await page.evaluate(() => window.__api.tx((o) => o.toast('Testmeldung'))); await page.tap('#tHeute'); await page.evaluate(() => window.__api.tx((o) => o.zettel({ i: 'dank', k: 'Dein Ziel', t: 'Danke', x: 'Ein Zettel', b: 'Ansehen' }))); await expect(page.locator('#zettel')).toBeVisible(); await page.tap('#zettel .ztX');
+  await page.locator('[data-act=post].neu').tap(); await expect(page.locator('#dlg [data-brief]')).toContainText('Ein Zettel'); await expect(page.locator('.gem')).toContainText('Testmeldung');
   expect(errors).toEqual([]);
 });
 test('Planen: die Ansichten sagen den Zustand in Worten und zeigen ihn auf der Leiste', async ({ page }) => {

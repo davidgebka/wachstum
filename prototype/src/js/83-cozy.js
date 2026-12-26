@@ -104,7 +104,7 @@ const czLimit = () => (st.tut != null ? 2 : st.t0 && st.t0[0] === st.year && st.
 const czHead = (d) => {
   const dd = dI(d), [dn, m] = dm(d), r = WX.rain[dd], tx = WX.tmax[dd];
   return '<div class="czHead"><div class="czDay"><span class="czWx">' + wxIcon(r, tx) + '</span><div><b>' + wdOf(st.year, d) + ', ' + dn + '. ' + MONL[m] + '</b><span>' + season(d) + ' · ' + fmtDeg(tx) + ' °C' + (r >= 0.5 ? ', ' + wxWord(r, tx) : '') + (THAUS ? ' · drinnen\u00a0' + fmtDeg(thDrinnen(dd)[0]) + '\u00a0°C' : '') + '</span></div></div>'
-    + '<button class="czLupe" data-act="czLupe" aria-pressed="' + !!st.lupe + '" aria-label="Einzelheiten: Zahlen und Erklärungen zeigen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 10.5H12V18M9.5 18h5"/><path d="M12 6v.01" stroke-width="3.4"/></svg></button></div>';
+    + briefKnopf() + '<button class="czLupe" data-act="czLupe" aria-pressed="' + !!st.lupe + '" aria-label="Einzelheiten: Zahlen und Erklärungen zeigen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 10.5H12V18M9.5 18h5"/><path d="M12 6v.01" stroke-width="3.4"/></svg></button></div>';
 };
 // Vorräte des Gartens: Regentonne und reifer Kompost aus dem Modell
 const heapLeft = (d) => (SIM.heap ? SIM.heap.mat[dI(d)] : 0);
@@ -148,21 +148,22 @@ const czGarden = (d) => {
   const rgL = rgList(d), rg = rgL.length + (rgMaeht() ? 1 : 0), pfl = new Set(rgL.map((t) => t.key)), nP = ts.filter((t) => pfl.has(t.key)).length;
   if (rg >= 2 && rgL.length && !nP && ts.length > 1) ts[ts.length - 1] = rgL[0];
   const tP = ts.filter((t) => pfl.has(t.key)), tS = ts.filter((t) => !pfl.has(t.key)), zwei = tP.length > 0 && tS.length > 0;
+  if (st.tut == null) h += zweckZeile();
   h += vorhKarte() + '<div class="czKopf"><h3>' + (zwei ? 'Pflege' : 'Aufgaben heute') + '</h3>' + (rg >= 2 ? '<button class="czRund" data-act="czRund">' + rgIcon + '<span>Alles pflegen<small>' + rg + ' Handgriffe auf einmal</small></span></button>' : '') + '</div>';
   let gl = st.lupe; // höchstens eine neue Erklärung auf einmal
   const karten = (L) => '<div class="czCards">' + L.map((t) => { const why = st.lupe ? '' : czWhy(t), gn = gl ? '' : glossNew(t.line + ' ' + (t.t || '')); if (gn) gl = true;
-    return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + gn + '</p>'
+    return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + (zweckAkt(t.act) ? '<span class="zielT" title="Dient deinem Ziel">' + ZIELIC + '</span>' : '') + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + gn + '</p>'
       + (why ? '<button class="czWhy" data-act="czWhy" data-k="' + esc(t.key) + '" aria-label="Warum?">?</button>' : '') + tunKnopf(t.btn, 'data-act="czDo" data-a="' + esc(t.act || '') + '" data-k="' + esc(t.key) + '"', /^harvest/.test(t.act) ? 'pickb' : '') + '</div>'; }).join('') + '</div>';
   const mehr = st.tut != null ? 0 : czTasksAll(d).length - ts.length;
   h += ts.length ? (zwei ? karten(tP) + '<h3>Das machst du selbst</h3>' + karten(tS) : karten(ts)) + (mehr > 0 ? '<p class="czUnd">und ' + (mehr === 1 ? 'eine weitere, sie rückt' : mehr + ' weitere, sie rücken') + ' nach</p>' : '')
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
   h += landKarte() + winterCard(d);
-  h += (tutS() && tutS().k === 'wuenschen' ? '' : wishCard(d)) + saatKarte(d) + mowCard() + wishLine() + nbWunschK() + zweckZeile();
+  h += (tutS() && tutS().k === 'wuenschen' ? '' : wishCard(d)) + saatKarte(d) + mowCard() + wishLine() + nbWunschK();
   if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG(UIC.akzent) + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p>' + tunKnopf('Jahr abschließen', 'data-act="czYear"') + '</div>';
   if (tutS() && tutS().k === 'wuenschen') h = h.replace('<div class="czKopf">', wishCard(d) + '<div class="czKopf">');
   // Tutorial, Säen und Gießen: die Beete stehen oben, nicht unter den Aufgabenkarten
   if (tutS() && (tutS().k === 'saeen' || tutS().k === 'giessen')) h = h.replace('<div class="czKopf">', bedsH + '<div class="czKopf">');
-  h += (st.tut != null ? '' : czQuests() + stufZeile() + nutzQuests()) + gemeldet();
+  h += (st.tut != null ? '' : czQuests() + stufZeile() + nutzQuests());
   return h;
 };
 // Vorratskorb: nur, was selbst eingesammelt wurde
@@ -464,8 +465,8 @@ const STUFEN = [['watch', 'Zuschauen', '<circle cx="6.500" cy="16" r="4"/><circl
 const modeZeig = () => { const k = stufeOf(), n = STUFEN.findIndex((q) => q[0] === k), b = $('#modeBtn');
   if (b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STUFEN[n][2] + '</svg><span>' + STUFEN[n][1] + '</span>'; } b.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Antippen zum Wechseln'); };
 const modeZu = (k) => (k === 'plan' && !darf('planen') ? stufWort(NEUES.planen.s) : frei({ watch: 'zuschauen', hilf: 'zuschauen', plan: 'planen' }[k]) || k === 'cozy' ? '' : 'Kommt im Tutorial');
-const modeDialog = () => modal('<h2 id="dlgT">Wer macht was?</h2><div class="mdL">' + STUFEN.map(([k, n, z]) => { const da = k === stufeOf(), zu = modeZu(k); return '<button class="mdB" data-md="' + k + '"' + (da ? ' aria-current="true"' : '') + (zu ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + z + '</svg><span><b>' + n + '</b><small>' + esc(MODUSSATZ[k]()) + '</small>' + (zu ? '<small class="mdZu">' + zu + '</small>' : '') + '</span></button>'; }).join('') + '</div>',
-  (el) => el.querySelectorAll('[data-md]').forEach((b) => { b.onclick = () => { dlg.close(); setStufe(b.dataset.md, true); modeZeig(); }; }));
+const modeDialog = () => (benutzt('modus'), modal('<h2 id="dlgT">Wer macht was?</h2><div class="mdL">' + STUFEN.map(([k, n, z]) => { const da = k === stufeOf(), zu = modeZu(k); return '<button class="mdB" data-md="' + k + '"' + (da ? ' aria-current="true"' : '') + (zu ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + z + '</svg><span><b>' + n + '</b><small>' + esc(MODUSSATZ[k]()) + '</small>' + (zu ? '<small class="mdZu">' + zu + '</small>' : '') + '</span></button>'; }).join('') + '</div>',
+  (el) => el.querySelectorAll('[data-md]').forEach((b) => { b.onclick = () => { dlg.close(); setStufe(b.dataset.md, true); modeZeig(); }; })));
 $('#modeBtn').onclick = modeDialog;
 const updModeSeg = () => { modeZeig(); const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------
@@ -512,6 +513,7 @@ const CHRWX = [['', 'Mildes Wetter', '<circle cx="8" cy="8" r="3.200"/><path d="
 // Namenswürfel: Namen aus dem Regionspaket, nie zweimal derselbe
 const chrNameNeu = (alt) => { const L = ((REG.names && REG.names.figur) || [CHR0.name]).filter((n) => n !== alt); return L[Math.floor(Math.random() * L.length)] || alt; };
 const chrEdit = (first) => {
+  benutzt('figur');
   let ch = Object.assign({}, chrNow()), tab = 'kopf', view = 'front', wx = '', raf = 0, nah = 0, vor = 0; // nah: 0 ganze Figur, 1 Kopf (Reiter Kopf)
   const hist = [];
   // gesperrte Hüte lassen sich anprobieren; gespeichert bleibt der letzte freie Hut

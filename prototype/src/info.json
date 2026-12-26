@@ -1,18 +1,29 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.93.1",
+  "version": "0.94",
   "datum": "2026-12-26",
   "neu": [
-    "Behoben: Xochimilco öffnet sich wieder, auch wenn dort in diesem Jahr schon ein Beet gedüngt wurde. Dein Garten ist noch da.",
-    "Im Beet siehst du auf einen Blick, was jetzt nötig ist und warum. Was nur hilft, steht darunter, der Rest hinter „Mehr“.",
-    "Gießen und düngen: Zieh über mehrere Beete, oder tippe auf „Alle, die es brauchen“. Das Werkzeug bleibt in der Hand, bis du fertig bist.",
-    "Abräumen geht jetzt für ein Feld, eine Reihe, eine Pflanzenart oder das ganze Beet. Reifes kommt vorher in den Korb.",
-    "Kürbis, Tomate und andere Große stehen beim Säen in Reihe oder Beet von selbst weit genug auseinander.",
-    "Steht etwas zu eng, hilft „Ausdünnen“: Die kräftigsten Pflanzen bleiben.",
-    "Am leeren Beet gibt es „Empfehlung pflanzen“: eine Mischung, die jetzt passt und sich verträgt. Auf Wunsch schlägt deine Figur für jedes freie Beet etwas vor.",
-    "Südisland: „Wärme und Licht“ sagt zuerst in einem Satz, was fehlt, und teilt auf Wunsch alles für dich ein."
+    "Jeder Garten sagt jetzt gleich, worum es geht: beim Ankommen, oben bei den Aufgaben und auf der Weltkarte. Aufgaben für dein Ziel tragen eine kleine Fahne.",
+    "Wichtiges bleibt stehen: Ein Zettel am Rand des Gartens wartet, bis du ihn schließt. Alles zum Nachlesen liegt im Briefkasten bei den Aufgaben.",
+    "Das Tutorial begleitet dich in kurzen Kapiteln durch die erste Saison, dazwischen spielst du frei. Unter „Was du schon kannst“ im Menü lässt sich jedes Kapitel wiederholen.",
+    "Neue Spiele: Du suchst deine Figur gleich am Anfang aus. Die Weltkarte öffnet sich am Ende der ersten Saison. Wer schon mehrere Gärten hat, behält sie.",
+    "Das Vogelbuch hat einen eigenen Reiter im Gartenbuch, und die Suche findet es.",
+    "Ab und zu ein Hinweis auf etwas, das du noch nie benutzt hast, höchstens einer je Sitzung."
   ],
   "frueher": [
+    {
+      "version": "0.93",
+      "datum": "2026-12-26",
+      "neu": [
+        "Im Beet siehst du auf einen Blick, was jetzt nötig ist und warum. Was nur hilft, steht darunter, der Rest hinter „Mehr“.",
+        "Gießen und düngen: Zieh über mehrere Beete, oder tippe auf „Alle, die es brauchen“. Das Werkzeug bleibt in der Hand, bis du fertig bist.",
+        "Abräumen geht jetzt für ein Feld, eine Reihe, eine Pflanzenart oder das ganze Beet. Reifes kommt vorher in den Korb.",
+        "Kürbis, Tomate und andere Große stehen beim Säen in Reihe oder Beet von selbst weit genug auseinander.",
+        "Steht etwas zu eng, hilft „Ausdünnen“: Die kräftigsten Pflanzen bleiben.",
+        "Am leeren Beet gibt es „Empfehlung pflanzen“: eine Mischung, die jetzt passt und sich verträgt. Auf Wunsch schlägt deine Figur für jedes freie Beet etwas vor.",
+        "Südisland: „Wärme und Licht“ sagt zuerst in einem Satz, was fehlt, und teilt auf Wunsch alles für dich ein."
+      ]
+    },
     {
       "version": "0.92",
       "datum": "2026-12-26",

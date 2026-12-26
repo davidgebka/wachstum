@@ -27,6 +27,6 @@ const stufenAuf = () => {
   const s = gstufe(); stufenCss(); if (PROFILE.gsGez == null) PROFILE.gsGez = s; if (s <= PROFILE.gsGez) return false;
   PROFILE.gsGez = s; save(); if (!stufenAn()) { toast('Du bist jetzt „' + GSTUFE[s] + '“.'); return true; }
   const N = neuesVon(s); renderPanel();
-  karte('<div class="kicker">Neue Stufe</div><h2 id="awayT">' + GSTUFE[s] + '</h2><div class="note">' + (N.length ? 'Neu für dich: ' + esc(N.map((k) => NEUES[k].n).join(', ')) + '.' : 'Weiter so!') + '</div><div class="btnrow"><button class="btn" data-stufen>Ansehen</button></div>', (el) => { el.querySelector('[data-stufen]').onclick = () => { karteZu(); stufenDialog(); }; }, null, 60000);
+  zettel({ i: 'stufe', k: 'Neue Stufe', t: GSTUFE[s], x: N.length ? 'Neu für dich: ' + N.map((k) => NEUES[k].n).join(', ') + '.' : 'Weiter so!', b: 'Ansehen' });
   return true;
 };

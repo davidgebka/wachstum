@@ -264,9 +264,9 @@ const dekoIcon = (k, c, c2) => {
 const dekoPlaceEnd = () => dekoMeshes.forEach((m) => { m.visible = true; });
 const dekoPlaceStart = (k, moveId) => {
   const v = dekoVar(k); if (!v) return;
-  if (!moveId && !dekoFree(v)) { toast(v.n + ' ist noch gesperrt: ' + unlockHint(v.unlock)); return; }
-  if (!moveId && dekoList().length >= DEKO_MAX) { toast('Es stehen schon ' + DEKO_MAX + ' Stücke im Garten.'); return; }
-  if (!moveId && dekoBauNein(k)) { toast(dekoBauNein(k)); return; }
+  if (!moveId && !dekoFree(v)) { toast(v.n + ' ist noch gesperrt: ' + unlockHint(v.unlock), null, '', undefined, true); return; }
+  if (!moveId && dekoList().length >= DEKO_MAX) { toast('Es stehen schon ' + DEKO_MAX + ' Stücke im Garten.', null, '', undefined, true); return; }
+  if (!moveId && dekoBauNein(k)) { toast(dekoBauNein(k), null, '', undefined, true); return; }
   if (st.lvl !== 'garden') goGarden();
   let r = moveId ? dekoById(moveId).r || 0 : 0; // Vierteldrehungen, vor dem Hinstellen wählbar
   treePlace = {

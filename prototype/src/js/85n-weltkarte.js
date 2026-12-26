@@ -141,7 +141,7 @@ const weltRund = (el) => { const w = el.querySelector('.wkRoll.rund'); if (w) w.
 const gartenListe = (selK, karte1) => { // karte1: in der Weltkarte steht „Meine Gärten“ schon darüber
   const karte = (r) => { const m = weltGardenMeta(r.k), play = weltPlayable(r), hier = m.active;
     const sub = hier ? m.year + '. Gartenjahr' + ' · ' + season(m.day) + ' · ' + m.beds + (m.beds === 1 ? ' Beet' : ' Beete') : m.saved ? m.year + '. Gartenjahr' + (m.beds ? ' · ' + m.beds + (m.beds === 1 ? ' Beet' : ' Beete') : '') : '';
-    return '<button class="wkCard' + (hier ? ' is-act' : '') + (r.k === selK ? ' sel' : '') + (play ? '' : ' dim') + '" ' + (hier ? 'aria-current="true" ' : '') + (play && !hier ? 'data-geh' : 'data-wk') + '="' + r.k + '"><div><b>' + esc(r.local) + ' <small>' + esc(weltDe(r)) + '</small></b><span>' + esc(weltJahr(r) + (sub ? ' · ' + sub : '')) + '</span></div><em class="wkTag ' + r.status + '">' + (hier ? 'Du bist hier' : !play ? 'Geplant' : m.saved ? 'Öffnen' : 'Anfangen') + '</em></button>'; };
+    return '<button class="wkCard' + (hier ? ' is-act' : '') + (r.k === selK ? ' sel' : '') + (play ? '' : ' dim') + '" ' + (hier ? 'aria-current="true" ' : '') + (play && !hier ? 'data-geh' : 'data-wk') + '="' + r.k + '"><div><b>' + esc(r.local) + ' <small>' + esc(weltDe(r)) + '</small></b><span>' + esc(weltJahr(r) + (sub ? ' · ' + sub : '')) + '</span>' + (play && REGIONS[r.k].ziel ? '<span class="wkZiel">' + ZIELIC + esc(REGIONS[r.k].ziel) + '</span>' : '') + '</div><em class="wkTag ' + r.status + '">' + (hier ? 'Du bist hier' : !play ? 'Geplant' : m.saved ? 'Öffnen' : 'Anfangen') + '</em></button>'; };
   const L = WELT_REG.filter((r) => weltPlayable(r) || weltGardenMeta(r.k).saved), alt = L.filter((r) => weltGardenMeta(r.k).saved), neu = L.filter((r) => !alt.includes(r));
   alt.sort((a, b) => (b.k === REGK) - (a.k === REGK));
   return (karte1 ? '' : '<h3 class="wkH">Deine Gärten</h3>') + (alt.length > 1 ? '<div class="note">Wo du nicht bist, steht die Zeit still. Dort wartet alles auf dich.</div>' : '') + '<div class="wkList">' + alt.map(karte).join('') + '</div>' + (neu.length ? '<h3 class="wkH">Neue Orte</h3><div class="wkList">' + neu.map(karte).join('') + '</div>' : '');
@@ -159,6 +159,7 @@ const weltZoom = (el) => {
 };
 
 const weltDialog = (selK, showMine, showInfo) => {
+  benutzt('welt');
   const curK = selK || REGK;
   const sel = WELT_REG.find((r) => r.k === curK) || WELT_REG[0];
   const pal = weltPalette(sel.k);
@@ -182,7 +183,7 @@ const weltDialog = (selK, showMine, showInfo) => {
       + '<button class="wkPopX" id="wkInfoX" aria-label="Details schließen">×</button>'
       + '<div class="wkPopHead"><b>' + esc(sel.local) + '</b><span class="wkBadge ' + sel.status + '">' + badge + '</span></div>'
       + '<div class="wkEra">' + esc(weltDe(sel)) + ' · ' + weltJahr(sel) + ' ' + swatches + '</div>'
-      + '<p>' + esc(sel.note) + '</p>'
+      + '<p>' + esc(sel.note) + '</p>' + (selPlay && REGIONS[sel.k].ziel ? '<p>' + ZIELIC + ' ' + esc(REGIONS[sel.k].ziel) + '</p>' : '')
       + (selPlay && !selMeta.active ? '<button class="btn wkGoBtn" id="wkGo" data-k="' + sel.k + '">Nach ' + esc(sel.de) + ' wechseln</button>' : '')
       + '</div>';
   }

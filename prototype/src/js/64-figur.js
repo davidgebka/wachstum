@@ -470,7 +470,7 @@ const figDo = (target, pose, line, fx, what) => {
   if (tool && FIG.carry !== tool && target && st.speed < 1) { const at = toolSpot(tool); walkTo(at.x, at.z); FIG.queue = { fetch: tool, target, pose, line, fx, what }; say(sayV('tool_' + (tool === 'karre' ? 'spaten' : tool)), 2400) /* der Spaten liegt in der Karre */; }
   else { if (tool) FIG.carry = tool; if (target) walkTo(target.x, target.z, target); FIG.queue = { pose, line, fx, what }; }
   FIG.ia = null; FIG.mow = null;
-  if (target) { if (!selbst && !st.watch) folgeAn(); camFollow(); } if (st.chrAuto) setTimeout(chrOffer, 2600);
+  if (target) { if (!selbst && !st.watch) folgeAn(); camFollow(); }
 };
 // Kamera zeigt die Arbeit: im ganzen Garten sanft zur Figur zoomen, danach wieder zurück (nicht beim Vorspulen, nicht während man selbst die Kamera bewegt)
 let camBack = null, camBackT = 0;

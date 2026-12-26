@@ -15,7 +15,7 @@ const sawBird = (k, txt) => {
   const e = st.vb[k] || (st.vb[k] = []); if (e.some((q) => q[0] === st.year)) return txt;
   const first = !e.length; e.push([st.year, Math.floor(st.day)]); if (e.length > 30) e.shift();
   const n = vbYear(st.year).length;
-  toast((first ? 'Neu im Vogelbuch: ' : 'Dieses Jahr zum ersten Mal: ') + b.n + ' · +' + b.pt + (b.pt > 1 ? ' Punkte' : ' Punkt'));
+  const neu = (first ? 'Neu im Vogelbuch: ' : 'Dieses Jahr zum ersten Mal: ') + b.n + ' · +' + b.pt + (b.pt > 1 ? ' Punkte' : ' Punkt'); if (toastUndo) toast(neu); else { toast(neu, () => birdBook(), 'Ansehen', 6000); const cv = document.createElement('canvas'); cv.width = 96; cv.height = 80; cv.className = 'toastV'; $('#toast').prepend(cv); drawVb(cv, k, true); }
   if (n >= 5) goal('vogel5'); if (n >= 12) goal('vogel12'); if (b.wg) goal('wintergast'); if (vbPts(st.year) >= 25) goal('vogel25');
   updVogel(); save();
   return txt;
@@ -36,23 +36,7 @@ const drawVb = (cv, k, seen) => {
   g.restore();
   if (!seen) { g.globalCompositeOperation = 'source-in'; g.fillStyle = UIC.unbekannt; g.fillRect(0, 0, cv.width, cv.height); g.globalCompositeOperation = 'source-over'; }
 };
-const birdBook = () => {
-  const y = st.year, list = REG.birds, seen = vbYear(y);
-  let h = '<div class="kicker">' + REG.n + ' · ' + seen.length + ' von ' + list.length + ' Arten in ' + jahrT(y) + ' · ' + vbPts(y) + ' Punkte</div><h2 id="dlgT">Vogelbuch</h2>';
-  h += '<div class="note">Tippe Vögel im Garten an, um sie einzutragen. Jede Art zählt einmal im Jahr, seltene bringen mehr Punkte. '
-    + (GARD.feeder ? mj('Ein volles Futterhaus lockt von November bis März Finken, Meisen und Wintergäste an.') : 'Mit einem Futterhaus kommen im Winter mehr Arten.') + '</div>';
-  h += '<div class="vbGrid">' + list.map((b) => {
-    const e = st.vb[b.k] || [], ey = e.find((q) => q[0] === y), ever = e.length > 0;
-    return '<div class="vb' + (ey ? ' yes' : '') + '"><canvas width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas><b>' + (ever ? b.n : '?') + '</b><small>'
-      + (ey ? 'gesehen am ' + fmt(ey[1]) : ever ? 'zuletzt ' + e[e.length - 1][0] : birdMonths(b)) + ' · ' + b.pt + ' P.' + (b.wg ? ' · Wintergast' : '') + '</small></div>';
-  }).join('') + '</div>';
-  if (!GARD.feeder && GIBT.futterhaus) h += '<div class="btnrow"><button class="btn ghost" id="vbFeeder">Futterhaus aufhängen</button></div>';
-  modal(h, (el) => {
-    dlg.classList.add('wide');
-    el.querySelectorAll('canvas[data-k]').forEach((cv) => drawVb(cv, cv.dataset.k, cv.dataset.s === '1'));
-    const fb = el.querySelector('#vbFeeder'); if (fb) fb.onclick = () => { CMD.feeder(); dlg.close(); };
-  }, () => dlg.classList.remove('wide'));
-};
+const birdBook = () => naturBuch('voegel');
 ACT.vbook = () => birdBook();
 ACT.feeder = () => CMD.feeder();
 ACT.feed = () => CMD.feed();

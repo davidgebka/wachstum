@@ -5,7 +5,7 @@ CMD.kisten = () => {
   frischDa(d).sort((a, b) => a[0].y - b[0].y || a[0].d - b[0].d).forEach(([p, q]) => { const g = nbMenge(p.k), m = Math.min(rest, q / g) * g; if (m <= 0) return; p.x = +((p.x || 0) + m).toFixed(3); rest -= m / g; if (p.y === st.year) { if (!st.verbr || st.verbr.y !== st.year) st.verbr = { y: st.year, k: {} }; st.verbr.k[p.k] = +((st.verbr.k[p.k] || 0) + m).toFixed(3); } });
   V.n += n; V.b = Math.max(V.b, V.n); V.h = [st.year, d, n]; goal('kiste1'); if (V.b >= 30) goal('kiste30'); const T = zweckStufe(REG.kisten.stufen, V.b); if (!T.E) goal('kiste4');
   JOUR.push({ t: 'work', y: st.year, d, txt: n + (n === 1 ? ' frische Kiste' : ' frische Kisten') + ' gepackt.' });
-  if (T.i > vor) { JOUR.push({ t: 'note', y: st.year, d, txt: 'Das Glashaus versorgt jetzt ' + T.da[1] + '. ' + T.da[2] }); toast('Dein Glashaus versorgt jetzt ' + T.da[1] + '. ' + T.da[2], () => kistenDialog(), 'Ansehen', 9000); }
+  if (T.i > vor) { JOUR.push({ t: 'note', y: st.year, d, txt: 'Das Glashaus versorgt jetzt ' + T.da[1] + '. ' + T.da[2] }); zweckDank('Dein Glashaus versorgt jetzt ' + T.da[1], T.da[2], () => kistenDialog()); }
   save(); return n;
 };
 // Jeder gelebte Tag der dunklen Zeit: Der Stromzähler läuft mit; ist eine Sparmarke erreicht, gibt es mehr Lampenstunden

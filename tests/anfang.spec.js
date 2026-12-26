@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { open, frisch, mitAnleitung, reiter, stufe, ruhe, gaertnern, startCozy } = require('./helpers');
 const { rechner } = require('./rechnen');
+const { REGIONEN } = require('./pruefregionen');
 
 // neues Spiel: Frage 1 „Gärtnern“, Frage 2 „Mit Anleitung“
 const tut = (page) => page.evaluate(() => window.__api.tut());
@@ -17,7 +18,7 @@ test('Begrüßung nennt Ziel und Jahr, die Uhr steht bei den Fragen, das Tutoria
   await page.waitForTimeout(1200); expect(await page.evaluate(() => window.__st.day)).toBe(d0);
   await page.click('.tourPick [data-m=cozy]'); await expect(page.locator('#tourX')).toContainText('nur Mehrjähriges bleibt stehen');
   await page.click('[data-g=take]');
-  await page.evaluate(() => { window.__st.tut = { i: 7, fr: ['saeen'] }; });
+  await page.evaluate(() => { window.__st.tut = { i: 4, fr: ['saeen'] }; });
   await expect(page.locator('#coach')).toContainText('der Garten gehört dir'); await expect(page.locator('#coachX')).toHaveCount(0);
   await page.click('#coachOk');
   await expect(page.locator('#coach')).toBeHidden();
@@ -40,7 +41,7 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   const errors = await mitAnleitung(page, { raffer: 4 });
   let s = await tut(page);
   expect(s.tut).toEqual({ i: 0, fr: ['saeen'], v: 'fresh' }); expect(s.frei).toEqual(['saeen']);
-  await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 8');
+  await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 5');
   // gesperrt: gießen, Planen und Zuschauen; der Modus-Knopf schaltet noch nicht dorthin
   await reiter(page, 'garten'); await page.locator('.czBed:not(:has(em))').first().click();
   await expect(page.locator('.czAct[data-t=water].gesperrt').first()).toBeHidden();
@@ -63,22 +64,13 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   // 3 gießen: das Gießen ist jetzt frei
   await page.evaluate(() => { const b = window.__api.tx((o) => o.BEDS[0].id); window.__api.cmd('act', 'water', b); });
   await page.waitForFunction(() => window.__api.tut().tut.i === 3);
-  // 4 ein zweites Feld säen (X3); ab hier ist auch das Ernten frei, denn die erste Ernte kommt erst nach dem Tutorial
-  s = await tut(page); expect(s.frei).toEqual(['saeen', 'wetter', 'giessen', 'ernten']);
-  await page.evaluate(() => window.__api.tx((o) => { const c = o.cells.find((q) => !q.plan.length); window.__api.cmd('plant', c.k, 'D', 'now'); }));
-  await page.waitForFunction(() => window.__api.tut().tut.i === 4);
-  // 5 Pause
+  // 4 Pause, 5 Schluss: Mehr will das Ankommen nicht (Spieletest 7, Punkt 106), der Rest kommt später als Kapitel
+  s = await tut(page); expect(s.frei).toEqual(['saeen', 'wetter', 'giessen', 'rast']);
   await page.evaluate(() => window.__api.tx((o) => o.rastStart(performance.now(), true)));
-  await page.waitForFunction(() => window.__api.tut().tut.i === 5, null, { timeout: 90000 });
-  s = await tut(page); expect(s.frei).toEqual(['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost']);
+  await page.waitForFunction(() => window.__api.tut().tut.i === 4, null, { timeout: 90000 });
   await page.evaluate(() => window.__api.tx((o) => o.rastEnd(performance.now())));
-  // 6 Kompost (Haufen umsetzen), 7 Wunschgemüse (X5: statt Obstbaum)
-  await page.evaluate(() => window.__api.cmd('turnHeap'));
-  await page.waitForFunction(() => window.__api.tut().tut.i === 6);
-  await reiter(page, 'heute'); await page.click('[data-act=czWish]'); await page.click('#dlg [data-w=T]'); await page.click('#dlg [data-x=close]');
-  await page.waitForFunction(() => window.__api.tut().tut.i === 7);
-  s = await tut(page); expect(s.frei).toEqual(ALLE.slice(0, 8)); await expect(page.locator('#coach')).toContainText('der Garten gehört dir');
-  // 8 Schluss in „Gärtnern“ (Etappe X, X6; vorher zeigte er auf „Planen“). Wer gleich nach „Planen“ wechselt, beendet ihn auch, alles frei
+  s = await tut(page); expect(s.frei).toEqual(['saeen', 'wetter', 'giessen', 'rast', 'planen']); await expect(page.locator('#coach')).toContainText('der Garten gehört dir');
+  // Schluss in „Gärtnern“ (Etappe X, X6; vorher zeigte er auf „Planen“). Wer gleich nach „Planen“ wechselt, beendet ihn auch, alles frei
   await stufe(page, 'plan');
   s = await tut(page); expect(s.tut).toBeNull(); expect(s.frei).toEqual(ALLE); expect(s.gesperrt).toEqual([]);
   expect(await page.evaluate(() => window.__api.stufe())).toBe('plan');
@@ -121,8 +113,8 @@ test('Tutorial: findet ein Element über seine Kennung, auch wenn es im DOM vers
   await page.evaluate(() => { const d = document.createElement('div'); d.id = 'umzug'; document.body.appendChild(d); d.appendChild(document.querySelector('#modeSeg [data-m=plan]')); });
   expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ m: 'plan', parent: 'umzug' });
   // im letzten Schritt ist er frei, auch am neuen Ort (gezeigt wird dort seit Etappe X auf nichts mehr)
-  await page.evaluate(() => { window.__st.tut = { i: 7, fr: ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen'] }; window.__api.tutNext && 0; document.body.appendChild(document.createElement('i')); });
-  await expect(page.locator('#coach')).toContainText('8 von 8'); await expect(page.locator('#umzug [data-m=plan]')).not.toHaveClass(/gesperrt/);
+  await page.evaluate(() => { window.__st.tut = { i: 4, fr: ['saeen', 'giessen', 'wetter', 'rast', 'baeume', 'planen'] }; window.__api.tutNext && 0; document.body.appendChild(document.createElement('i')); });
+  await expect(page.locator('#coach')).toContainText('5 von 5'); await expect(page.locator('#umzug [data-m=plan]')).not.toHaveClass(/gesperrt/);
   // und ein Knopf, dessen Kennung fehlt, ist dort gesperrt
   await page.evaluate(() => { window.__st.tut = { i: 0, fr: ['saeen'] }; document.body.appendChild(document.createElement('i')); });
   await expect(page.locator('#umzug [data-m=plan]')).toHaveClass(/gesperrt/);
@@ -134,14 +126,14 @@ test('Tutorial: findet ein Element über seine Kennung, auch wenn es im DOM vers
 test('Tutorial „Vesper machen“: Schritt zeigt den Garten, Tipp auf die Figur wirkt auch im Beet, „Weiter“ hilft', async ({ page }) => {
   const errors = await open(page);
   await gaertnern(page);
-  // so bleibt man nach „Gießen“ stehen: im Beet, Schritt „Gießen“ (3 von 8, seit Etappe X nach dem Wetter); „Weiter“ gibt es in jedem Schritt
+  // so bleibt man nach „Gießen“ stehen: im Beet, Schritt „Gießen“ (3 von 5, seit Etappe X nach dem Wetter); „Weiter“ gibt es in jedem Schritt
   await page.evaluate(() => window.__api.tx((o) => { o.st.tut = { i: 2, fr: ['saeen', 'giessen', 'wetter'] }; }));
   await page.evaluate(() => window.__api.focus(0)); await ruhe(page);
   expect(await page.evaluate(() => window.__st.lvl)).toBe('bed');
   const p = await figPunkt(page); expect(p).not.toBeNull(); // die Figur ist auch im Beet antippbar
-  await expect(page.locator('#coach')).toContainText('3 von 8');
+  await expect(page.locator('#coach')).toContainText('3 von 5');
   await page.click('#coachOk');
-  await expect(page.locator('#coach')).toContainText('4 von 8');
+  await expect(page.locator('#coach')).toContainText('4 von 5');
   await expect(page.locator('#coachOk')).toHaveText('Weiter');
   expect(await page.evaluate(() => window.__st.lvl)).toBe('garden');
   await ruhe(page);
@@ -151,7 +143,7 @@ test('Tutorial „Vesper machen“: Schritt zeigt den Garten, Tipp auf die Figur
   // auch im Zeitraffer: der Befehl stellt auf langsam und die Figur macht Pause, das Tutorial geht weiter
   await page.evaluate(() => { window.__st.speed = 1; });
   await vesper.click({ force: true }); // Knopf pulsiert im Tutorial
-  await expect(page.locator('#coach')).toContainText('5 von 8', { timeout: 20000 }); // Etappe X (X2): erst sieht man ihr beim Hinsetzen zu
+  await expect(page.locator('#coach')).toContainText('5 von 5', { timeout: 20000 }); // Etappe X (X2): erst sieht man ihr beim Hinsetzen zu
   expect(await page.evaluate(() => window.__st.speed)).toBeLessThan(1);
   expect(errors).toEqual([]);
 });
@@ -216,7 +208,7 @@ test('Garten übernehmen: bepflanzt im Mai, Tutorial mit angepasstem ersten Schr
   const errors = await startCozy(page, 'take', { raffer: 4 });
   expect(await page.locator('.czCards .czCard .czGo').count()).toBeLessThanOrEqual(2);
   expect(await page.evaluate(() => [Math.floor(window.__st.day), window.__st.tut.i, window.__st.tut.v || null])).toEqual([141, 0, null]);
-  await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 8');
+  await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 5');
   await expect(page.locator('#coach')).toContainText('Ein Feld bepflanzen');
   // Etappe X (X1): Abräumen allein genügt nicht mehr, es muss wirklich etwas in die Erde
   await reiter(page, 'garten');
@@ -278,4 +270,43 @@ test('Fehler beim Laden: in einen anderen Garten wechseln und alles sichern', as
   const [d] = await Promise.all([page.waitForEvent('download'), page.click('#beSich')]); expect(require('fs').readFileSync(await d.path(), 'utf8')).toContain('wachstum-garten-is');
   kaputt = false; await expect(page.locator('#beG-sued')).toHaveText('Süddeutschland öffnen'); await page.click('#beG-sued'); await page.waitForFunction(() => window.__api); expect(await page.evaluate(() => [window.__api.profilReg(), !!localStorage.getItem('wachstum-garten-is')])).toEqual(['sued', true]);
   await expect(f).toHaveCount(0);
+});
+
+test('Kapitel nach dem Ankommen: Der Zettel bleibt stehen, bis man ihn schließt; das Kapitel führt durch Beet, Dünger und Wünsche und lässt sich jederzeit wiederholen', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy', raffer: 4, keepTour: true, startgarten: true }); await page.click('.tourPick [data-m=cozy]');
+  // Figur aussuchen (Punkt 100): drei Vorschläge und der Editor auf derselben Seite, überspringen heißt einfach weitermachen
+  await expect(page.locator('.tourF button')).toHaveCount(4); await page.locator('.tourF button').nth(1).click(); const name = await page.locator('.tourF button').nth(1).textContent();
+  await page.click('[data-g=take]'); expect(await page.evaluate(() => window.__st.chr.name)).toBe(name); await page.click('#coachX');
+  await page.evaluate(() => { const st = window.__st; st.speed = 0; ['ernte', 'sorten', 'entdecken', 'gestalten', 'klang'].forEach((k) => { st.gloss['x_' + k] = [1, 1]; }); st.gloss.x_neu = [st.year, Math.floor(st.day) - 9]; document.querySelector('#toast').classList.remove('on'); });
+  const zettel = page.locator('#zettel'); await expect(zettel).toContainText('Was braucht ein Beet?', { timeout: 20000 });
+  await page.mouse.click(700, 500); await expect(zettel).toBeVisible(); // ein Tipp daneben schließt ihn nicht
+  await page.evaluate(() => { const o = document.querySelector('#objMenu .omX'); if (o) o.click(); window.__api.goGarden(); });
+  await zettel.locator('[data-einmal=pflegen]').click(); await expect(zettel).toBeHidden(); await expect(page.locator('#coach')).toContainText('Pflegen · 1 von 3');
+  expect((await tut(page)).gesperrt).toEqual([]); // in einem späteren Kapitel ist nichts gesperrt
+  await page.evaluate(() => window.__api.focus(0)); await expect(page.locator('#coach')).toContainText('2 von 3'); await page.click('#coachOk'); await page.click('#coachOk'); await expect(page.locator('#coach')).toBeHidden();
+  await page.evaluate(() => window.__api.open('tour')); await expect(page.locator('#dlg [data-kap=pflegen]')).toContainText('✓'); await page.click('#dlg [data-kap=entdecken]'); await expect(page.locator('#coach')).toContainText('Entdecken · 1 von 3');
+  await page.click('#coachOk'); await page.click('#coachOk'); await page.click('#suchBtn'); await page.keyboard.press('Escape'); await expect(page.locator('#coach')).toBeHidden({ timeout: 10000 });
+  expect(errors).toEqual([]);
+});
+
+test('Hinweise und Briefkasten: auch alte Spielstände, einer je Sitzung, höchstens zweimal, nie für Bekanntes; ein offener Zettel übersteht das Neuladen', async () => {
+  const p = rechner(); const J = (q, c) => JSON.parse(q.jetzt((s) => window.__E('JSON.stringify(' + s + ')'), c));
+  p.jetzt((s) => window.__E(s), "window.__testHinweis = 1; st.mode = 'cozy'; st.tut = null; delete st.gloss.x_neu; st.chr = null; st.pick = Array.from({ length: 6 }, () => ({ k: 'Z', kg: 1, y: st.year, d: 150 })); st.day = 200; PROFILE.nutzt = {}; PROFILE.hinw = {}; PROFILE.brief = []; 0");
+  const tick = (t) => "(einmalT = 0, einmalZuletzt = -1e9, einmalTick(" + t + "), zetAn && zetAn.i)";
+  expect(J(p, tick(1000))).toBeNull(); // nicht gleich zu Beginn
+  const erst = J(p, tick(130000)); expect(erst).toMatch(/^h/); expect(J(p, '(zetZu(), ' + tick(900000) + ')')).toBeNull(); // nur einer je Sitzung
+  expect(J(p, "(hinwDa = false, PROFILE.hinw['" + erst + "'][0])")).toBe(1); expect(J(p, 'HINWEIS.find((e) => e.id === "' + erst + '") !== hinwNaechst(200)')).toBe(true); // frühestens nach 20 Tagen wieder
+  expect(J(p, "(HINWEIS.forEach((e) => { PROFILE.hinw[e.id] = [2, 1, 1]; }), hinwNaechst(200) || null)")).toBeNull(); // nach dem zweiten Mal nie wieder
+  expect(J(p, "(PROFILE.hinw = {}, ['figur', 'modus', 'm_plan', 'vogelbuch', 'bauen', 'suche'].forEach(benutzt), hinwNaechst(200) || null)")).toBeNull(); // Bekanntes nie
+  expect(J(p, "(zweckDank('Zwei Gärten säen mit', 'Danke!'), save(), [zetAn.i, briefe().length, briefe()[0].o])")).toEqual(['dank', 2, 1]);
+  const neu = p.neuLaden(); expect(J(neu, "[briefe().length, briefe()[0].t, briefe()[0].o]")).toEqual([2, 'Zwei Gärten säen mit', 1]);
+});
+
+test('Ziel und Weltkarte: Jede Region nennt ihr Ziel zum Schluss der Begrüßung und oben bei den Aufgaben; die Karte öffnet sich am Ende der ersten Saison, alte Stände behalten sie', async () => {
+  for (const region of REGIONEN) {
+    const r = JSON.parse(rechner({ region }).jetzt((s) => window.__E(s), "(() => { st.mode = 'cozy'; st.tut = null; const I = introL(), T = (st.sideTab = 'heute', czGarden(Math.floor(st.day))); return JSON.stringify([!!REG.ziel, !I.length || I[I.length - 1][1] === REG.ziel, REG.intro.length <= 2, T.includes('Dein Ziel hier') && T.indexOf('Dein Ziel hier') < (T + 'czKopf').indexOf('czKopf')]); })()"));
+    expect([region, ...r]).toEqual([region, true, true, true, true]);
+  }
+  const w = JSON.parse(rechner().jetzt((s) => window.__E(s), "(() => { PROFILE.stufen = true; PROFILE.erf = {}; const o = [darf('welt')]; PROFILE.saison = true; st.day = 200; o.push(darf('welt')); st.day = 300; o.push(darf('welt')); st.day = 60; PROFILE.erf.lig = ['x']; o.push(darf('welt')); return JSON.stringify(o); })()"));
+  expect(w).toEqual([true, false, true, true]);
 });

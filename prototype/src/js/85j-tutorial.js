@@ -10,6 +10,7 @@ const tutNow = () => ({
   h: ownPicks().length,
   c: ACTS.filter((e) => (e.t === 'comp' || e.t === 'turn') && (e.y || Y0) === st.year).length,
   z: wishOn() ? wishOn().k.length : 0,
+  beet: st.lvl === 'bed', v: Object.keys(st.vb).length, u: Object.fromEntries(['rezepte', 'buch', 'suche', 'bauen', 'modus'].map((k) => [k, PROFILE.nutzt[k] || 0])),
   r: typeof RAST !== 'undefined' && !!RAST.on
 });
 const regnet = (d) => WX.rain[dI(d)] >= 0.5;
@@ -23,7 +24,14 @@ const TUTS = {
       : 'Tippe auf ein Beet, dann auf ein freies Feld und auf „Säen und pflanzen“. Ist alles belegt, räum ein Feld mit „Abräumen“ frei.'), done: (b, n) => n.s > b.s, gut: 'Gut so! Deine Figur bringt es in die Erde.' },
   wetter: { k: 'wetter', t: 'Wetter lesen', x: () => (regnet(st.day) ? 'Oben stehen Tag, Wärme und Regen. Heute regnet es, da bleibt die Kanne stehen. Wir warten, bis es trocken ist.' : 'Oben stehen Tag, Wärme und Regen. Heute ist es trocken, da ist Gießen dran. Nach Regen darf die Kanne stehen bleiben.'), garten: true },
   giessen: { k: 'giessen', t: 'Gießen', x: () => 'Frisch Gesätes und Gepflanztes braucht gleich Wasser. Tippe in deinem Beet auf „Gießen“. Deine Figur holt die Kanne.', done: (b, n) => n.w > b.w, gut: 'Gut so! Schau zu, wie deine Figur gießt.' },
-  saat2: { k: 'saeen', auch: ['ernten'], t: 'Das Frühjahr nutzen', x: () => 'Jetzt ist Säzeit. Such dir noch ein freies Feld und säe etwas anderes. So hast du später immer etwas zu ernten.', done: (b, n) => n.s > b.s, gut: 'Schön! Nach und nach füllen sich die Beete.', garten: true },
+  // Kapitel nach dem Ankommen (85z-einmal.js). ziel: worauf gezeigt wird, wenn es keine Kennung dafür gibt
+  noetig: { k: 'pflege', t: 'Was braucht das Beet?', x: () => 'Tippe auf ein Beet. Oben steht, was es jetzt braucht. Was nur hilft, steht darunter.', done: (b, n) => n.beet, ziel: ['.bedLbl', '.czBed'], garten: true },
+  korb: { k: 'pflege', t: 'Was wird daraus?', x: () => 'Deine Ernte liegt im Vorratskorb. Öffne unten die Bücher und dann „Vorratskorb und Rezepte“.', done: (b, n) => n.u.rezepte > b.u.rezepte, ziel: ['#secPlant [data-act=czColl]', '.sideTabs [data-st=buecher]'], garten: true },
+  vogel: { k: 'pflege', t: 'Einen Vogel antippen', x: () => 'Vögel kommen und gehen. Siehst du einen, tippe ihn an, dann kommt er ins Vogelbuch.', done: (b, n) => n.v > b.v, garten: true },
+  buch: { k: 'pflege', t: 'Das Gartenbuch', x: () => 'Pflanzen, Vögel, Rezepte und Ziele: Hier schlägst du alles nach. Öffne unten die Bücher.', done: (b, n) => n.u.buch > b.u.buch, ziel: ['#secPlant [data-act=nbuch]', '.sideTabs [data-st=buecher]'], garten: true },
+  suche: { k: 'pflege', t: 'Die Suche', x: () => 'Du findest etwas nicht? Tippe auf die Lupe, ein paar Buchstaben genügen.', done: (b, n) => n.u.suche > b.u.suche, ziel: ['#suchBtn'], garten: true },
+  bauen: { k: 'pflege', t: 'Etwas bauen', x: () => 'Tippe auf den Hammer und sieh dich um. Wie wäre es mit einer Bank?', done: (b, n) => n.u.bauen > b.u.bauen, ziel: ['#secPlant [data-act=bauen]', '.sideTabs [data-st=garten]'], garten: true },
+  modus: { k: 'pflege', t: 'Wer macht was?', x: () => 'Du kannst alles selbst machen, dir helfen lassen oder nur zusehen. Tippe oben auf den Modus.', done: (b, n) => n.u.modus > b.u.modus, ziel: ['#modeBtn'], garten: true },
   rast: { k: 'rast', get t() { return pauseN(); }, x: () => 'Tippe im Garten auf deine Figur und dann auf „' + pauseN() + '“. Gärtnern darf gemütlich sein.', done: (b, n) => n.r, garten: true },
   ernten: { k: 'ernten', t: 'Ernten', x: () => 'Reifes erntest du im Beet oder bei den Aufgaben. Noch nichts reif? ' + amZeitKnopf() + ' die Tage laufen, bis etwas zu tun ist.', done: (b, n) => n.h > b.h, gut: 'Deine erste eigene Ernte!' },
   kompost: { k: 'kompost', get t() { return DW.n; }, x: () => DW.n + ' macht den Boden satt. Tippe im Beet auf „Düngen“ oder im Garten auf den ' + (GIBT.kompost ? 'Komposthaufen' : 'Schlammplatz am Ufer') + '.', done: (b, n) => n.c > b.c, gut: 'Gut so! Das freut den Boden.' },
@@ -32,29 +40,34 @@ const TUTS = {
   schluss: { k: 'planen', t: 'Das war’s, der Garten gehört dir', x: () => '' + 'Unten ganz links stehen alle Aufgaben und Ziele, der Hammer öffnet Beete, Bäume und Deko.' + (stufenAn() ? ' Mit jedem geschafften Ziel wächst deine Stufe, dann kommt Neues dazu.' : ' Alles andere zeige ich dir, wenn es so weit ist.'), garten: true, ende: true }
 };
 // Zwei Wege: Im bepflanzten Garten wird bald geerntet. Wer selbst anlegt, sät erst weiter; die erste Ernte erklärt später eine Karte (85z-einmal.js).
-const TUTWEG = { take: ['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost', 'wuenschen', 'schluss'], fresh: ['saeen', 'wetter', 'giessen', 'saat2', 'rast', 'kompost', 'wuenschen', 'schluss'] };
-const tutWeg = (v) => TUTWEG[v === 'fresh' ? 'fresh' : 'take'].filter((id) => (id !== 'kompost' || DUENGER) && (id !== 'giessen' || GIBT.wasser)).map((id) => TUTS[id]);
+const ANKOMMEN = ['saeen', 'wetter', 'giessen', 'rast', 'schluss'];
+const TUTWEG = { take: ANKOMMEN, fresh: ANKOMMEN, pflegen: ['noetig', 'kompost', 'wuenschen'], ernte: ['ernten', 'korb'], entdecken: ['vogel', 'buch', 'suche'], gestalten: ['bauen', 'modus'] };
+const istKap = (v) => KAPV.includes(v) && v !== 'fresh';
+const tutWeg = (v) => TUTWEG[KAPV.includes(v) ? v : 'take'].filter((id) => (id !== 'kompost' || DUENGER) && (id !== 'giessen' || GIBT.wasser)).map((id) => TUTS[id]);
 const tutS = () => (st.tut == null ? null : tutWeg(st.tut.v)[st.tut.i]);
 // Stand bei Schritt i: alle Kennungen bis dahin sind frei
-const tutAt = (i, v) => Object.assign({ i, fr: [...new Set(tutWeg(v).slice(0, i + 1).flatMap((s) => [s.k].concat(s.auch || [])))] }, v === 'fresh' ? { v } : {});
+const tutAt = (i, v) => Object.assign({ i, fr: istKap(v) ? KENN_KEYS.slice() : [...new Set(tutWeg(v).slice(0, i + 1).flatMap((s) => [s.k].concat(s.auch || [])))] }, KAPV.includes(v) ? { v } : {});
 // Kurzer Einstieg je Region (I6): beim ersten Besuch drei Schritte zu dem, was hier anders ist. Er steht im selben Kasten wie das Tutorial und kommt davor, nie daneben.
 let introI = -1, introBald = false; // introBald: Die Begrüßung steht an, andere Karten warten
 const introDa = () => introI >= 0 || introBald || st.tut != null; // erst die Einführung, dann Vorschläge
-const introWeiter = (ende) => { introI = ende || introI + 1 >= REG.intro.length ? -1 : introI + 1; tutTxt = ''; tutShow(); layoutBars(); if (introI < 0) vorhZeig(); };
+// Der letzte Schritt nennt immer das Ziel des Gartens (REG.ziel, Spieletest 7, Punkt 114)
+const introL = () => (REG.intro.length ? REG.intro.concat(REG.ziel ? [['Darum geht es hier', REG.ziel]] : []) : []);
+const introWeiter = (ende) => { introI = ende || introI + 1 >= introL().length ? -1 : introI + 1; tutTxt = ''; tutShow(); layoutBars(); if (introI < 0) vorhZeig(); };
 const tutFresh = () => !!(st.tut && st.tut.v === 'fresh');
 let tutB = null, tutTxt = '', tutWart = 0, tutRuhe = 0, tutTag = -1;
 const tutShow = () => {
+  if (st.tut != null && !tutS()) st.tut = null; // Stand aus einer Version mit mehr Schritten
   const el = $('#coach'), neu = introI >= 0, on = neu || (st.tut != null && isCozy()), S = on && !neu && tutS();
-  el.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.remove('gsow'); document.body.classList.toggle('gwetter', !!S && S.k === 'wetter');
+  el.hidden = !on; document.body.classList.toggle('guiding', on); document.body.classList.remove('gsow'); document.body.classList.toggle('gwetter', !!S && S.k === 'wetter'); document.body.classList.toggle('gsuche', !!S && S === TUTS.suche);
   if (neu) {
-    const [t, x] = REG.intro[introI], txt = 'neu|' + introI; if (txt === tutTxt) return; tutTxt = txt;
-    el.innerHTML = '<span>Neu hier: ' + esc(REG.n) + ' · ' + (introI + 1) + '\u00a0von\u00a0' + REG.intro.length + '</span><b>' + esc(t) + '</b><p>' + esc(x) + '</p><div class="coachB"><button id="coachOk">' + (introI + 1 < REG.intro.length ? 'Weiter' : 'Los geht’s') + '</button><button id="coachX">Überspringen</button></div>';
+    const [t, x] = introL()[introI], txt = 'neu|' + introI; if (txt === tutTxt) return; tutTxt = txt;
+    el.innerHTML = '<span>Neu hier: ' + esc(REG.n) + ' · ' + (introI + 1) + '\u00a0von\u00a0' + introL().length + '</span><b>' + esc(t) + '</b><p>' + esc(x) + '</p><div class="coachB"><button id="coachOk">' + (introI + 1 < introL().length ? 'Weiter' : 'Los geht’s') + '</button><button id="coachX">Überspringen</button></div>';
     $('#coachOk').onclick = () => introWeiter(); $('#coachX').onclick = () => introWeiter(true); return;
   }
   if (!on) { tutTxt = ''; return; }
   if (!st.tut.fr.includes(S.k)) st.tut = tutAt(st.tut.i, st.tut.v); // Stand aus einer älteren Version mit anderer Reihenfolge
   const x = tutWart ? S.gut : S.x(), warten = S.k === 'wetter' && regnet(st.day), txt = S.t + '|' + x + '|' + st.tut.i + '|' + warten; if (txt === tutTxt) return; tutTxt = txt;
-  el.innerHTML = '<span>Tutorial · ' + (st.tut.i + 1) + ' von ' + tutWeg(st.tut.v).length + '</span><b>' + esc(S.t) + '</b><p>' + esc(x) + '</p><div class="coachB"><button id="coachOk">' + (S.ende ? 'Los geht’s' : warten ? 'Warten' : 'Weiter') + '</button>' + (S.ende ? '' : '<button id="coachX" aria-label="Tutorial beenden"><i>Tutorial beenden</i><i>Beenden</i></button>') + '</div>';
+  el.innerHTML = '<span>' + (istKap(st.tut.v) ? KAPITEL.find((k) => k[0] === st.tut.v)[1] : 'Tutorial') + ' · ' + (st.tut.i + 1) + ' von ' + tutWeg(st.tut.v).length + '</span><b>' + esc(S.t) + '</b><p>' + esc(x) + '</p><div class="coachB"><button id="coachOk">' + (S.ende ? 'Los geht’s' : warten ? 'Warten' : 'Weiter') + '</button>' + (S.ende ? '' : '<button id="coachX" aria-label="Tutorial beenden"><i>Tutorial beenden</i><i>Beenden</i></button>') + '</div>';
   if (!S.ende) $('#coachX').onclick = () => tutEnd();
   $('#coachOk').onclick = () => (S.k === 'wetter' && regnet(st.day) ? tutTrocken() : tutNext());
   kennApply();
@@ -72,10 +85,10 @@ const tutNext = () => {
 // fertig (done) oder beendet: alles frei
 const tutEnd = (done) => {
   if (st.tut == null) return;
-  const last = st.tut.i >= tutWeg(st.tut.v).length - 1; st.tut = null; tutB = null; tutTxt = ''; tutWart = 0; figZeig();
+  const last = st.tut.i >= tutWeg(st.tut.v).length - 1, kap = istKap(st.tut.v) && KAPITEL.find((k) => k[0] === st.tut.v); if (done || (last && !kap)) PROFILE.kap[kap ? kap[0] : 'start'] = 1; einmalZuletzt = performance.now() - 25000; // eine Viertelminute Ruhe, dann darf der nächste Zettel kommen
+  st.tut = null; tutB = null; tutTxt = ''; tutWart = 0; figZeig();
   tutShow(); kennApply(); renderPanel(); save();
-  toast(done || last ? 'Viel Freude im Garten!' : (stufenAn() ? '' : 'Alles ist frei. ') + 'Das Tutorial findest du jederzeit im Menü wieder.');
-  if (st.chrAuto) setTimeout(chrOffer, 3800);
+  if (kap) { if (done) toast('Geschafft: „' + kap[1] + '“'); } else toast(done || last ? 'Viel Freude im Garten!' : (stufenAn() ? '' : 'Alles ist frei. ') + 'Das Tutorial findest du jederzeit im Menü wieder.');
 };
 // in jedem Bild (Cozy): Schritt prüfen. Ist es geschafft, sieht man der Figur erst noch zu (höchstens zwölf Sekunden).
 const tutTick = () => {
@@ -103,12 +116,13 @@ const beetZiel = (n) => (!blattAuf() ? lbls[n] : document.querySelector('.czBed[
 const tutFreiBeet = () => { const b = BEDS.slice().sort((x, y) => y.cells.filter((c) => !phaseOf(c, st.day)).length - x.cells.filter((c) => !phaseOf(c, st.day)).length)[0]; return b && freiesFeld(b) && beetZiel(b.n); };
 // liegt der Knopf in einem anderen Bereich, zeigt das Tutorial auf dessen Reiter (Ernten ohne Reifes: „Zeit“, dort auf Vorspulen)
 const tutBereich = (k) => { const t = { ernten: czTasks(Math.floor(st.day)).some((x) => /^harvest/.test(x.act)) ? 'heute' : 'zeit', kompost: 'garten', wuenschen: 'heute' }[k]; if (!t) return null; const e = [...document.querySelectorAll((st.sideTab === t && !(mq.matches && !blattAuf())) ? (t === 'zeit' ? '[data-skip]' : '.none') : '.sideTabs [data-st=' + t + ']')].find((x) => x.getClientRects().length); return e || null; };
+const zielSicht = (L) => { for (const s of L) { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length); if (e) return e; } return null; };
 // Sperre und Zeiger auf die Elemente setzen, immer neu (das Panel wird laufend neu gezeichnet)
 const kennApply = () => {
   document.querySelectorAll('.gesperrt,.kennZeig').forEach((e) => { e.classList.remove('gesperrt', 'kennZeig'); if (e.dataset.kennung) { delete e.dataset.kennung; e.removeAttribute('aria-disabled'); } });
   if (st.tut == null) return;
   KENN_KEYS.forEach((k) => { if (!frei(k)) kennEls(k).forEach((e) => { e.classList.add('gesperrt'); e.dataset.kennung = k; e.setAttribute('aria-disabled', 'true'); }); });
-  const S = tutS(), z = S && introI < 0 && !tutWart && !S.ende && ((S.k === 'saeen' && st.lvl === 'garden' && tutFreiBeet()) || (S.k === 'giessen' && st.lvl === 'garden' && beetZiel(SAAT.b)) || kennZiel(S.k) || tutBereich(S.k)); if (z) z.classList.add('kennZeig');
+  const S = tutS(), z = S && introI < 0 && !tutWart && !S.ende && ((S.ziel && zielSicht(S.ziel)) || (S.k === 'saeen' && st.lvl === 'garden' && tutFreiBeet()) || (S.k === 'giessen' && st.lvl === 'garden' && beetZiel(SAAT.b)) || kennZiel(S.k) || tutBereich(S.k)); if (z) z.classList.add('kennZeig');
 };
 // Gesperrtes antippen: nichts tun, kurzer Hinweis
 document.addEventListener('click', (e) => {

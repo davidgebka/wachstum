@@ -74,7 +74,7 @@ const toastLage = () => {
   // Handy: Meldungen haben oben ihren festen Platz, unter Ort und Datum. Unten liegen Leiste, Menü und Knöpfe, da wären sie im Weg.
   const oben = !dlg.open, B = dlg.open ? null : stageEl.getBoundingClientRect(); el.classList.toggle('oben', oben);
   el.style.left = B ? Math.round(B.left + B.width / 2) + 'px' : ''; el.style.maxWidth = B ? Math.round(Math.min(B.width - 32, 560)) + 'px' : ''; // mittig über dem Garten, nie über der Seitenleiste
-  if (oben) { el.style.bottom = ''; el.style.top = Math.round(Math.max(56, ...['#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#away', '.chips'].map(unten)) + 10) + 'px'; return; }
+  if (oben) { el.style.bottom = ''; el.style.top = Math.round(Math.max(56, ...['#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#zettel', '#away', '.chips'].map(unten)) + 10) + 'px'; return; }
   el.style.top = ''; let bot = Math.round(innerHeight - dlg.getBoundingClientRect().bottom + 16); /* im Fenster, sonst schneidet sein Rand sie ab */ ['#brushBar', '#placeBar', '#legBar', '#sunBar'].forEach((q) => { const b = $(q); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
   el.style.bottom = bot ? bot + 'px' : '';
 };
@@ -90,10 +90,8 @@ const toast = (t, fn, label, ms, vorn) => { // ms 0: nicht unter „Zuletzt geme
 };
 // Was sich beim Vorspulen angestaut hat, ist überholt: nur Erreichtes und Gesammeltes wird noch gezeigt
 const toastFrisch = () => { for (let i = toastQ.length - 1; i >= 0; i--) if (!/^(Ziel erreicht|Neu in|Neu im|Neues Rezept)/.test(toastQ[i])) toastQ.splice(i, 1); };
-// Verpasst? Die letzten Meldungen stehen unter „Aufgaben“ ganz unten (Punkt 18)
-const toastLog = []; let gemAuf = false;
-const gemeldet = () => (toastLog.length ? '<details class="gem"' + (gemAuf ? ' open' : '') + '><summary>Zuletzt gemeldet</summary>' + toastLog.map((t) => '<p>' + esc(t) + '</p>').join('') + '</details>' : '');
-$('#secPlant').addEventListener('toggle', (e) => { if (e.target.classList.contains('gem')) gemAuf = e.target.open; }, true);
+// Verpasst? Die letzten Meldungen stehen im Briefkasten (85y-zettel.js)
+const toastLog = [];
 const toastNext = () => { const t = toastQ.shift(); if (t) toast(t); };
 // Ziele (regional offen überschreibbar über REG.goals, E18)
 const GOALS = (typeof REG !== 'undefined' && Array.isArray(REG.goals) && REG.goals.length) ? REG.goals : [

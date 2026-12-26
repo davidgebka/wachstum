@@ -174,10 +174,10 @@ REGDEF.is = (S) => ({
     hats: ['muetze', 'woll', 'kappe', 'kapuze'], regen: { farbe: 'ocker', schnitt: 'knebel', stiefel: 'schieferblau' },
     def: { top: 0, topArt: 'pulli', pattern: 'passe', pants: 'hose', pantsC: 0, boots: 0, bootArt: 'gummi', hat: 'muetze', extra: 'keins' }
   },
+  ziel: 'Bring frische Kräuter und Salat durch den dunklen Winter: zuerst ins Café im Schwimmbad, am Ende in den ganzen Ort.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
   intro: [
     ['Willkommen in Hveragerði', 'Draußen bleibt es auch im Sommer kühl, drinnen wachsen Tomaten und Salat, sogar im dunklen Winter. Das heiße Wasser dafür kommt aus der Erde.'],
-    ['Wärme und Licht', 'An der Wand hängt eine Anzeige. Dort verteilst du Wärme und Lampenstunden, wenn du magst. Sonst macht es deine Figur.'],
-    ['Der Hof', 'Durch die Glastür geht es hinaus: Dort steht der heiße Topf, und es ist Platz für Hühner und Schafe.']
+    ['Wärme und Licht', 'An der Wand hängt eine Anzeige. Dort verteilst du Wärme und Lampenstunden, wenn du magst. Sonst macht es deine Figur.']
   ],
   pause: {
     n: 'Kaffeepause', kopf: 'Kaffee trinken', ort: ['bank', 'stuhl', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['schwelle', 'bank'], regen: ['bank', 'werkbank', 'schwelle'], schatten: 30, dauer: [22, 44],

@@ -215,7 +215,7 @@ Grundlage sind die Punkte 95 bis 128 in [spieletest-7.md](spieletest-7.md). Von 
 
 **K3, Weniger Mühe im Beet (`v0.93`) ✅:** Pflege in drei Stufen mit Grund: „Jetzt nötig“, „Hilft“, „Mehr“ (96). Gießkanne und Kompost bleiben in der Hand, über mehrere Beete ziehen oder „Alle, die es brauchen“ (95). Abräumen nach Feld, Reihe, Art oder ganzem Beet (101). Große Pflanzen stehen beim Säen in Reihe oder Beet von selbst im richtigen Abstand, zu dichte Beete lassen sich ausdünnen (99). „Empfehlung pflanzen“ am leeren Beet, auf Wunsch schlägt die Figur für jedes freie Beet etwas vor (122). „Wärme und Licht“ beginnt mit einem Satz und „Für mich einteilen“ (119). Code: `83b-beethilfe.js`. **Offen gelassen:** junge Pflanzen in ein anderes Beet umsetzen, „Was isst du gern?“ für den ganzen Garten, „Dafür anbauen“ am Rezept.
 
-**K4, An die Hand nehmen (`v0.94`):** 114, 115, 106, 100, 102, 107.
+**K4, An die Hand nehmen (`v0.94`) ✅:** Jeder Garten nennt sein Ziel beim Ankommen, oben bei den Aufgaben und auf der Weltkarte; Aufgaben dafür tragen dasselbe Zeichen, jede erreichte Stufe bekommt einen Dank (114). Wichtiges steht als Zettel am Rand, bis man ihn schließt, und liegt danach im Briefkasten (115). Das Tutorial begleitet in Kapiteln durch die erste Saison, danach öffnet sich die Weltkarte (106). Die Figur sucht man gleich beim Start aus (100). Vögel haben einen eigenen Reiter mit Zähler (102). Hinweise auf nie Benutztes, höchstens einer je Sitzung (107). Code: `85y-zettel.js`, `85z-einmal.js`. **Offen gelassen:** neue Kleidung als Belohnung mit „Anprobieren“, Frostwarnung als Zettel (steht als Aufgabe da).
 
 **Später:** ganz eigener Garten von Grund auf (112). **So lassen:** Aufgaben unten (105), Wasser am Glasdach (128).
 

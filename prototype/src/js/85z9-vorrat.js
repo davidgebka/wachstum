@@ -3,7 +3,7 @@ const vorratTag = (d) => {
   const w = winterVon(st.year, d); if (w == null) return; const V = vorratV(), vor = zweckStufe(REG.vorrat.stufen, V.b).i; if (V.w !== w) { V.w = w; V.n = 0; }
   if (V.r < 1) { const id = vorratNaechst(); if (!id) { if (V.o) { V.o = ''; toast('Der eigene Vorrat ist aufgegessen. Bis neuer da ist, gibt es Gekauftes.', () => haltDialog(), 'Ansehen'); } return; } st.glas[id]--; if (st.glas[id] < 1) delete st.glas[id]; V.o = id; V.r = haltDef(id).mahl; }
   V.r--; V.n++; V.b = Math.max(V.b, V.n); goal('winter1'); if (V.b >= 60) goal('winter60'); const T = zweckStufe(REG.vorrat.stufen, V.b); if (!T.E) goal('winter4');
-  if (T.i > vor) { JOUR.push({ t: 'note', y: st.year, d, txt: 'Der Vorrat reicht ' + T.da[1] + '. ' + T.da[2] }); toast('Dein Vorrat reicht ' + T.da[1] + '. ' + T.da[2], () => haltDialog(), 'Ansehen', 9000); }
+  if (T.i > vor) { JOUR.push({ t: 'note', y: st.year, d, txt: 'Der Vorrat reicht ' + T.da[1] + '. ' + T.da[2] }); zweckDank('Dein Vorrat reicht ' + T.da[1], T.da[2], () => haltDialog()); }
 };
 // ---- Platz schaffen ----
 const platzNein = (a) => (!vorratAn() || !REG.vorrat.platz[a] || (vorratV().p[a] || 0) >= PLATZMAX ? 'Mehr geht nicht.' : GARD.build ? bauGrund() : '');

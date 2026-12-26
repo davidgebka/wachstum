@@ -91,10 +91,10 @@ REGDEF.xoc = (S) => ({
   },
   chr: { hats: ['stirnband'], regen: { farbe: 'stroh', schnitt: 'matte', stiefel: 'dunkelholz' }, def: { skin: 3, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'huipil', overC: 0, pants: 'rock', pantsC: 3, boots: 0, bootArt: 'sandale', hat: 'keiner', extra: 'keins' } },
   frei: { n: 'Xochimilco', was: ['over:huipil', 'over:tilma', 'hat:stirnband', 'deko:temazcal', 'deko:cuexcomatl'] },
+  ziel: 'Halt den Kanal lebendig und bring deine Ernte mit dem Boot zum Markt.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
   intro: [
     ['Willkommen in Xochimilco', 'Hochtal von Mexiko, 1490. Die Beete liegen als schmale Streifen im See, gebaut aus Rohr und Schlamm. Auf Spanisch heißen sie später Chinampas.'],
-    ['Der Kanal ernährt den Garten', 'Die Beete ziehen ihr Wasser von unten. Gedüngt wird mit Schlamm: Tippe auf das Boot, fahr hinaus und schöpf ihn vom Grund. Das hält auch den Kanal frei. Nur in der Trockenzeit gießt du mit der Schale nach.'],
-    ['Alle fünf Tage ist Markt', 'Lade Gemüse und Blumen ins Boot und tausche sie gegen Salz, Baumwolle und Kakao. Geld gibt es hier keines.']
+    ['Der Kanal ernährt den Garten', 'Die Beete ziehen ihr Wasser von unten. Gedüngt wird mit Schlamm: Tippe auf das Boot, fahr hinaus und schöpf ihn vom Grund. Das hält auch den Kanal frei. Nur in der Trockenzeit gießt du mit der Schale nach.']
   ],
   pause: {
     n: 'Pause am Kanal', kopf: 'Etwas Kühles trinken', ort: ['bank', 'schwelle'], heiss: ['schwelle', 'bank'], regen: ['schwelle'], schatten: 25, dauer: [20, 42],

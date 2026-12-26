@@ -203,6 +203,7 @@ REGIONS.sued = {
     ]
   },
   // intro: Einstieg beim ersten Besuch, drei Schritte [Titel, Text]; hier leer, weil das Tutorial (85j-tutorial.js) der Einstieg ist
+  ziel: 'Erhalte alte Gemüsesorten: Zieh Samen und gib sie an Gärten im Ort weiter.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
   intro: [],
   // ---- Pause (A5, Etappe 1b): Vesper. Mechanik in 91b-rast.js und 64-figur.js (Haltung sit), Inhalt hier ----
   // essen und trinken: Schlüssel der Bilder (RASTDRAW in 91-leben.js); orte: Pausenplätze in Reihenfolge der Vorliebe ('werkbank' nur mit

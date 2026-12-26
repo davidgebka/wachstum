@@ -203,10 +203,10 @@ REGDEF.nyc = (S) => ({
     hats: ['kappe', 'basecap', 'fischer', 'kopftuch'], regen: { farbe: 'ocker', schnitt: 'anzug', stiefel: 'zinnober' },
     def: { top: 0, topArt: 'tee', pattern: 'streifen', pants: 'schlag', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins', hair: 10 }
   },
+  ziel: 'Deck am Zaun einen Tisch für den Block. Wer satt ist, packt im Garten mit an.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
   intro: [
     ['Willkommen auf der Lower East Side', 'New York, 1970. Wo ein Haus stand, liegt jetzt Schutt. Ein paar Leute haben schon Platz für zwei Beete geschaffen. Gefragt hat niemand, aber es beschwert sich auch keiner.'],
-    ['Aus Schutt wird Garten', 'Tippe auf einen Schutthaufen, um ihn wegzukarren. Darin stecken Ziegel und Bretter für neue Hochbeete. In der alten Erde steckt Blei: Salat und Wurzeln gehören ins Hochbeet.'],
-    ['Der Block schaut zu', 'Am Zaun bleiben Leute stehen. Bau aus Brettern einen Tisch: Was du darauf stellst, isst der Block, und wer satt ist, packt mit an. Wasser kommt vom Hydranten am Gehweg.']
+    ['Aus Schutt wird Garten', 'Tippe auf einen Schutthaufen, um ihn wegzukarren. Darin stecken Ziegel und Bretter für neue Hochbeete. In der alten Erde steckt Blei: Salat und Wurzeln gehören ins Hochbeet. Wasser kommt vom Hydranten am Gehweg.']
   ],
   pause: {
     n: 'Pause auf der Bank', kopf: 'Etwas Kaltes trinken', ort: ['bank', 'stuhl', 'casita', 'schwelle', 'mauer'], heiss: ['casita', 'schwelle', 'bank'], regen: ['casita', 'schwelle'], schatten: 26, dauer: [20, 42],

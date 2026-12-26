@@ -29,4 +29,5 @@ const frei = (k) => (st.tut == null || st.tut.fr.includes(k)) && (k !== 'planen'
 const kennEls = (k, ziel) => (KENN[k] ? KENN[k][ziel ? 'ziel' : 'el'].flatMap((s) => [...document.querySelectorAll(s)]) : []);
 const kennZiel = (k) => { const K = KENN[k]; if (!K) return null; for (const s of K.ziel) { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length); if (e) return e; } return null; };
 // Tutorialfeld aus Speicher oder Datei prüfen: sonst null = alles frei
-const sanTut = (t) => (t && typeof t === 'object' && Number.isInteger(t.i) && t.i >= 0 && t.i < 8 && Array.isArray(t.fr) ? Object.assign({ i: t.i, fr: t.fr.filter((k) => KENN[k]) }, t.v === 'fresh' ? { v: 'fresh' } : {}) : null);
+const KAPV = ['fresh', 'pflegen', 'ernte', 'entdecken', 'gestalten']; // Wege des Tutorials (TUTWEG, 85j-tutorial.js); ohne Angabe „Garten übernehmen“
+const sanTut = (t) => (t && typeof t === 'object' && Number.isInteger(t.i) && t.i >= 0 && t.i < 8 && Array.isArray(t.fr) ? Object.assign({ i: t.i, fr: t.fr.filter((k) => KENN[k]) }, KAPV.includes(t.v) ? { v: t.v } : {}) : null);

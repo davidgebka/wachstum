@@ -8,7 +8,7 @@ const GSTUFE = ['Neugierig', 'Hobbygärtner', 'Beetkenner', 'Selbstversorger', '
 const NEUES = {
   natur: { s: 1, n: 'Tiere anlocken', x: 'Nistkasten, Futterhaus, Laubhaufen und Vogelscheuche', el: ['[data-act=nest]', '[data-act=feeder]', '[data-act=pile]', '[data-k=nest]'], akt: ['nest', 'feeder', 'pile', 'T:nest', 'T:hotel'], ziel: ['nest', 'meisen', 'igel0', 'igel', 'futterhaus', 'winterfest', 'mauerbiene'], vorh: ['nest'], f: () => ACT.bauen('Bäume & Natur') },
   baeume: { s: 1, n: 'Bäume und Hecken', x: 'Obstbaum, Schattenbaum oder Hecke pflanzen', da: () => baumArten().length || waldArten().length, el: ['[data-act=addTree]', '[data-act=czTreeShop]'], ziel: ['baum', 'schnitt', 'duenn', 'obst1', 'veredelt', 'familie', 'hecke'], vorh: ['hecke'], f: () => ACT.bauen('Bäume & Natur') },
-  welt: { s: 1, n: 'Die Weltkarte', x: 'Ein zweiter Garten an einem anderen Ort. Dieser hier bleibt, wie er ist', el: ['#gdWelt', '.wkH', '.wkList', '[data-nbt=karte]'], hab: () => Object.keys(PROFILE.erf).some((r) => r !== REGK), f: () => weltDialog() },
+  welt: { s: 1, erst: () => !PROFILE.saison || saisonUm(), zu: 'Kommt am Ende deiner ersten Saison', n: 'Die Weltkarte', x: 'Ein zweiter Garten an einem anderen Ort. Dieser hier bleibt, wie er ist', el: ['#gdWelt', '.wkH', '.wkList', '[data-nbt=karte]'], hab: () => Object.keys(PROFILE.erf).some((r) => r !== REGK), f: () => weltDialog() },
   umbau: { s: 1, n: 'Garten umbauen', x: 'Beete umformen, Garten vergrößern', el: ['#gdBau'], ziel: ['bauen', 'wetter'], f: () => ACT.bauen('Beete & Boden') },
   stege: { s: 1, n: 'Brücken', x: 'Ein kurzer Weg von Beet zu Beet, quer über den Kanal', da: () => !!KAN, hab: () => !!GARD.stege, f: () => ACT.bauen('Beete & Boden') },
   tonne2: { s: 1, n: 'Mehr Regenwasser', x: 'Ein zweiter Behälter fängt doppelt so viel auf', da: () => GIBT.speicher, el: ['[data-o=tank2]', '[data-act=tank2]', '[data-t2]'], ziel: ['tonne2'], vorh: ['wasser'], hab: () => !!GARD.tank2, f: () => ACT.bauen('Beete & Boden') },
@@ -36,10 +36,12 @@ const gstufe = () => {
   return (PROFILE.gs = Math.max(PROFILE.gs || 0, s));
 };
 const stufenAn = () => !!PROFILE.stufen;
-const darf = (id) => { const W = NEUES[id]; return !W || !stufenAn() || (W.da && !W.da()) || gstufe() >= W.s || !!(W.eigen && W.eigen()) || !!(W.hab && W.hab()); };
+// Die erste Saison bleibt man an einem Ort (Spieletest 7, Punkt 106); Spielstände von vorher (ohne PROFILE.saison) behalten ihre Karte
+const saisonUm = () => gartenJahr() >= 2 || st.day >= seas('jahrAbschlussVon');
+const darf = (id) => { const W = NEUES[id]; return !W || !stufenAn() || (W.da && !W.da()) || (W.erst ? W.erst() : gstufe() >= W.s) || !!(W.eigen && W.eigen()) || !!(W.hab && W.hab()); };
 const abStufe = (s) => !stufenAn() || gstufe() >= s, stufWort = (s) => 'Ab Stufe ' + GSTUFE[s];
 const nach = (feld) => { const o = {}; Object.keys(NEUES).forEach((k) => (NEUES[k][feld] || []).forEach((x) => { o[x] = k; })); return o; };
 const AKTVON = nach('akt'), ZIELVON = nach('ziel'), VORHVON = nach('vorh');
 const zielDa = (id) => !!st.goals[id] || darf(ZIELVON[id]) || (ZIELVON[id] === 'baeume' && !['baum', 'hecke'].includes(id) && GARD.trees.length > 0); // wer schon einen Baum hat, darf ihn auch pflegen
 // Neues einer Stufe, soweit es das in diesem Garten gibt
-const neuesVon = (s) => Object.keys(NEUES).filter((k) => NEUES[k].s === s && (!NEUES[k].da || NEUES[k].da()) && !(NEUES[k].eigen && NEUES[k].eigen()));
+const neuesVon = (s) => Object.keys(NEUES).filter((k) => NEUES[k].s === s && (!NEUES[k].da || NEUES[k].da()) && !NEUES[k].erst && !(NEUES[k].eigen && NEUES[k].eigen()));

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.93.1",
-    "generatedAt": "2026-12-26T11:56:53.499Z",
+    "version": "0.94",
+    "generatedAt": "2026-12-26T12:13:23.898Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1250,6 +1250,7 @@
           }
         ]
       },
+      "ziel": "Erhalte alte Gemüsesorten: Zieh Samen und gib sie an Gärten im Ort weiter.",
       "intro": [],
       "pause": {
         "n": "Vesper",
@@ -4961,6 +4962,7 @@
           }
         ]
       },
+      "ziel": "Bring frische Kräuter und Salat durch den dunklen Winter: zuerst ins Café im Schwimmbad, am Ende in den ganzen Ort.",
       "intro": [
         [
           "Willkommen in Hveragerði",
@@ -4969,10 +4971,6 @@
         [
           "Wärme und Licht",
           "An der Wand hängt eine Anzeige. Dort verteilst du Wärme und Lampenstunden, wenn du magst. Sonst macht es deine Figur."
-        ],
-        [
-          "Der Hof",
-          "Durch die Glastür geht es hinaus: Dort steht der heiße Topf, und es ist Platz für Hühner und Schafe."
         ]
       ],
       "pause": {
@@ -8970,6 +8968,7 @@
           }
         ]
       },
+      "ziel": "Leg so viel Vorrat an, dass er durch vier Monate Schnee reicht.",
       "intro": [
         [
           "Willkommen in Tōhoku",
@@ -8978,10 +8977,6 @@
         [
           "Regenzeit im Frühsommer",
           "Im Juni und Juli kommt der Tsuyu, dann regnet es viel. Tomaten danken dir ein Regendach, sonst droht die Krautfäule."
-        ],
-        [
-          "Viel Schnee im Winter",
-          "Der Garten ruht dann unter dem Schnee. Zeit für eine Teepause auf der Veranda."
         ]
       ],
       "pause": {
@@ -12800,6 +12795,7 @@
           }
         ]
       },
+      "ziel": "Bau mit Helfern aus dem Ort die eingefallenen Terrassen am Hang wieder auf.",
       "intro": [
         [
           "Willkommen in Ligurien",
@@ -12807,11 +12803,7 @@
         ],
         [
           "Wasser ist knapp",
-          "Im Sommer regnet es oft wochenlang kaum, und die Zisterne wird leer. Gieße sparsam und decke den Boden mit Mulch ab."
-        ],
-        [
-          "Milder Winter",
-          "Frost ist selten. Olivenbaum, Rosmarin und Artischocken bleiben das ganze Jahr draußen."
+          "Im Sommer regnet es oft wochenlang kaum, und die Zisterne wird leer. Gieße sparsam und decke den Boden mit Mulch ab. Dafür ist Frost selten."
         ]
       ],
       "pause": {
@@ -16606,6 +16598,7 @@
           }
         ]
       },
+      "ziel": "Deck am Zaun einen Tisch für den Block. Wer satt ist, packt im Garten mit an.",
       "intro": [
         [
           "Willkommen auf der Lower East Side",
@@ -16613,11 +16606,7 @@
         ],
         [
           "Aus Schutt wird Garten",
-          "Tippe auf einen Schutthaufen, um ihn wegzukarren. Darin stecken Ziegel und Bretter für neue Hochbeete. In der alten Erde steckt Blei: Salat und Wurzeln gehören ins Hochbeet."
-        ],
-        [
-          "Der Block schaut zu",
-          "Am Zaun bleiben Leute stehen. Bau aus Brettern einen Tisch: Was du darauf stellst, isst der Block, und wer satt ist, packt mit an. Wasser kommt vom Hydranten am Gehweg."
+          "Tippe auf einen Schutthaufen, um ihn wegzukarren. Darin stecken Ziegel und Bretter für neue Hochbeete. In der alten Erde steckt Blei: Salat und Wurzeln gehören ins Hochbeet. Wasser kommt vom Hydranten am Gehweg."
         ]
       ],
       "pause": {
@@ -20502,6 +20491,7 @@
           }
         ]
       },
+      "ziel": "Halt den Kanal lebendig und bring deine Ernte mit dem Boot zum Markt.",
       "intro": [
         [
           "Willkommen in Xochimilco",
@@ -20510,10 +20500,6 @@
         [
           "Der Kanal ernährt den Garten",
           "Die Beete ziehen ihr Wasser von unten. Gedüngt wird mit Schlamm: Tippe auf das Boot, fahr hinaus und schöpf ihn vom Grund. Das hält auch den Kanal frei. Nur in der Trockenzeit gießt du mit der Schale nach."
-        ],
-        [
-          "Alle fünf Tage ist Markt",
-          "Lade Gemüse und Blumen ins Boot und tausche sie gegen Salz, Baumwolle und Kakao. Geld gibt es hier keines."
         ]
       ],
       "pause": {

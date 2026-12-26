@@ -72,14 +72,15 @@ test('Wandbild: alte Bilder laden, ein einzelnes Motiv ist schneller getauscht, 
 
 test('Tisch am Zaun: bauen, kochen verbraucht die Ernte, der Block isst, wer satt ist, hilft; ein leerer Tisch kostet nichts', async () => {
   const r = await rechner({ region: 'nyc' }).evaluate(() => { const E = window.__E, o = {}, J = (x) => JSON.parse(E('JSON.stringify(' + x + ')'));
-    E("st.day = 215; st.tut = null; st.pick = []; st.rcp = {}; st.nb = undefined; delete GARD.build; GARD.mat = { z: 0, b: 0 }"); o.ohne = J("[CMD.tisch(), CMD.kochen('gumbo'), CMD.auftischen('T'), tischTasks(215).length, tischZeile()]");
+    E("st.day = 215; st.tut = null; st.pick = []; st.rcp = {}; st.nb = undefined; delete GARD.build; GARD.mat = { z: 0, b: 0 }"); o.ohne = J("[CMD.tisch(), CMD.kochen('gumbo'), CMD.auftischen('T'), tischTasks(215).length, /Noch steht kein Tisch am Zaun.*Es fehlt Material/.test(tischZeile())]");
     E('GARD.mat = { z: 20, b: 20 }; CMD.tisch(); buildFinish()'); o.steht = J("[!!GARD.tisch, GARD.mat.b, !!st.goals.tisch, tischTasks(215).length]"); E('tischTag(215)'); o.leer = J('GARD.tisch');
     E("[['è', 1], ['T', 2], ['I', 1], ['Z', 1]].forEach(([k, kg]) => st.pick.push({ y: st.year, d: 215, b: 'I', k, kg })); rcpCheck()"); o.koch = J("[CMD.kochen('gumbo'), CMD.kochen('gumbo'), CMD.kochen('greens')]"); // der zweite Topf passt nicht mehr darauf, für den Kohl fehlt alles
     o.korb = J("[haltDa('T'), haltDa('è')].map((v) => Math.round(v * 100) / 100)"); o.roh = J("[CMD.auftischen('T'), +haltDa('T').toFixed(2)]"); E('WX.rain[215] = 0'); o.leute = J('[tischLeute(215), tischVoll()]');
     E('tischTag(215)'); o.nach = J('[tellerJahr(), tischVoll()]'); E('GARD.tisch.r = HANDTELLER - 1; WX.rain[216] = 0; tischTag(216)'); const s = E('schuttRest()'); o.hand = J("[GARD.tisch.h, CMD.hand('karren') !== '', GARD.tisch.h, CMD.hand('karren')]"); o.weg = s - E('schuttRest()');
     E("st.nb = { earl: { f: 0, l: 0, w: { k: 'r:okra', kg: 1, y: st.year, d: 217 } } }; GARD.tisch.L = []; st.rcp.okra = 1"); o.wunsch = J("[nbTasks(217)[0].btn, nbTasks(217)[0].line, CMD.schenken('earl').f, tischVoll(), GARD.koch]");
     E("GARD.tisch = { s: 1, L: [['T', 99], ['quatsch', 2], ['r:gibtsnicht', 1]], j: { 2026: 5, x: 1 }, h: 'viele' }; GARD.koch = { gumbo: 2, weg: 1 }; sanGard()"); o.san = J('[GARD.tisch, GARD.koch]'); return o; });
-  expect(r.ohne).toEqual([false, 0, 0, 0, '']); expect(r.steht).toEqual([true, 16, true, 0]); expect(r.leer).toEqual({ s: 1, L: [], j: {}, h: 0, r: 0 });
+  expect(r.ohne).toEqual([false, 0, 0, 0, true]); // ohne Tisch sagt die Zeile, was dafür fehlt
+  expect(r.steht).toEqual([true, 16, true, 0]); expect(r.leer).toEqual({ s: 1, L: [], j: {}, h: 0, r: 0 });
   expect(r.koch).toEqual([8, 0, 0]); expect(r.korb).toEqual([1.6, 0.7]); expect(r.roh).toEqual([4, 0.6]); expect(r.leute).toEqual([4, 12]); expect(r.nach).toEqual([4, 8]); // zwei kommen immer, zwei wegen der Abwechslung
   expect(r.hand).toEqual([1, true, 0, '']); expect(r.weg).toBe(3); expect(r.wunsch).toEqual(['Kochen', 'Mr. Earl hätte gern einen Teller Gebratene Okra', 1, 3, { gumbo: 1, okra: 1 }]);
   expect(r.san).toEqual([{ s: 1, L: [['T', 14]], j: { 2026: 5 }, h: 0, r: 0 }, { gumbo: 2 }]);

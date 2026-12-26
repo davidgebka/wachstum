@@ -10,7 +10,7 @@ const TOUR = [
 // „Selbst anlegen“ räumt nur Einjähriges ab: Was stehen bleibt, sagt der Text
 const leerText = () => { const L = [...new Set(cells.flatMap((c) => c.plan.filter((p) => isPerennial(p.k)).map((p) => nmK(p.k))))]; return L.length ? 'Die Beete sind leer, nur Mehrjähriges bleibt stehen (' + esc(listK(L)) + ').' : 'Die Beete sind leer.'; };
 const tourList = () => TOUR;
-let tourAsk = false;
+let tourAsk = false, figW = null, figWn = 0; // drei Vorschläge für die Figur, gewählt ist zuerst die, die schon im Garten steht
 let tourI = -1;
 const tourShow = () => {
   const ov = $('#tour'), TL = tourList(); if (tourI < 0 || tourI >= TL.length) { ov.hidden = true; return; }
@@ -19,8 +19,10 @@ const tourShow = () => {
     $('#tourN').textContent = ''; $('#tourNext').hidden = true; $('#tourSkip').textContent = 'Alles gleich freischalten';
     if (tourAsk === 'start') {
       $('#tourT').textContent = 'Wie fängst du an?';
-      $('#tourX').innerHTML = mj('<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>Ende März. ') + leerText() + ' Du säst und pflanzt alles selbst, neue Handgriffe kommen nach und nach dazu.</span></button></span>';
-      $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; einmalMerken('neu'); stufenSetz(!window.__testAlles); tutBegin(b.dataset.g === 'fresh'); }; });
+      if (!figW) { figW = [Object.assign({}, chrNow())]; for (let i = 0; i < 40 && figW.length < 3; i++) { const n = chrNameNeu(chrNow().name); if (i > 30 || !figW.some((f) => f.name === n)) figW.push(sanChr(chrRandom(n, true))); } }
+      $('#tourX').innerHTML = (REG.ziel ? '<span class="tourZ">' + ZIELIC + esc(REG.ziel) + '</span>' : '') + '<b class="tourFrage">Wer gärtnert hier?</b><span class="tourF">' + figW.map((f, i) => '<button data-f="' + i + '" aria-pressed="' + (i === figWn) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + '</small></button>').join('') + '<button data-f="9" aria-pressed="' + (figWn === 9) + '"><i>' + chrIc.hemd + '</i><small>Selbst gestalten</small></button></span>' + mj('<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>Ende März. ') + leerText() + ' Du säst und pflanzt alles selbst, neue Handgriffe kommen nach und nach dazu.</span></button></span>';
+      $('#tourX').querySelectorAll('[data-f]').forEach((b) => { const i = +b.dataset.f; if (figW[i]) chrCrop(b.querySelector('canvas'), (g) => drawChr(g, figW[i], 'idle', 0, false), 48, 40, 104, 104); b.onclick = () => { figWn = i; if (figW[i]) { st.chr = sanChr(figW[i]); st.chr.own = true; st.chrAuto = 0; } $('#tourX').querySelectorAll('[data-f]').forEach((q) => q.setAttribute('aria-pressed', q === b)); }; });
+      $('#tourX').querySelectorAll('[data-g]').forEach((b) => { b.onclick = () => { PROFILE.saison = true; if (figWn === 9) setTimeout(() => chrEdit(false), 400); tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; einmalMerken('neu'); stufenSetz(!window.__testAlles); tutBegin(b.dataset.g === 'fresh'); }; });
     } else {
       $('#tourT').textContent = 'Willkommen im Garten';
       $('#tourX').innerHTML = 'Du säst, pflegst und erntest, Tag für Tag durchs Gartenjahr. Verlieren kannst du nicht' + (fluechtig() ? '.' + fluechtigTxt() : ', und gespeichert wird von selbst, nur in einem privaten Tab nicht.') + '<b class="tourFrage">Wie möchtest du gärtnern?</b><span class="tourPick"><button data-m="cozy"><b>Gärtnern</b><span>Du machst die Handgriffe selbst, mit Hinweisen</span></button><button data-m="watch"><b>Zuschauen</b><span>Die Figur macht alles allein, baut auch und stellt um</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span><button class="tourR" data-recht="1">Datenschutz & Quellen</button>';
@@ -28,7 +30,7 @@ const tourShow = () => {
         if (b.dataset.kopie) { linkKopie(b); return; }
         if (b.dataset.recht) { ACT.recht(); return; }
         if (b.dataset.m === 'cozy') { tourAsk = 'start'; tourShow(); return; }
-        if (b.dataset.m === 'watch' || b.dataset.m === 'hilf') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tourPrev = null; einmalMerken('neu'); stufenSetz(!window.__testAlles); setStufe(b.dataset.m); save(); return; } }; });
+        if (b.dataset.m === 'watch' || b.dataset.m === 'hilf') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tourPrev = null; einmalMerken('neu'); PROFILE.saison = true; stufenSetz(!window.__testAlles); setStufe(b.dataset.m); save(); return; } }; });
     }
     const bx = $('#tourBox'), bw = Math.min(innerHeight < 500 ? 640 : 380, innerWidth - 24); bx.style.width = bw + 'px'; bx.style.left = (innerWidth - bw) / 2 + 'px'; bx.style.top = Math.max(12, innerHeight / 2 - bx.offsetHeight / 2) + 'px'; $('#tourX button').focus(); return;
   }
@@ -57,4 +59,4 @@ $('#tourNext').onclick = () => { tourI++; if (tourI >= tourList().length) tourEn
 $('#tourSkip').onclick = tourEnd;
 addEventListener('keydown', (e) => { if (tourI >= 0 && e.key === 'Escape') tourEnd(); });
 addEventListener('resize', () => { if (tourI >= 0) tourShow(); });
-ACT.tour = () => (isCozy() ? tutBegin(false) : tourStart(false)); // Gärtnern: das Tutorial; Planen: die kurze Tour
+ACT.tour = () => (isCozy() ? kapDialog() : tourStart(false)); // Gärtnern: das Tutorial; Planen: die kurze Tour

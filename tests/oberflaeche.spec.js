@@ -13,15 +13,14 @@ const HANDY = { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile:
 test('Einmalige Hinweise, immer nur einer, und nie ein zweites Mal', async ({ page }) => {
   const errors = await open(page, { keepTour: true, startgarten: true });
   await page.click('.tourPick [data-m=cozy]'); await page.click('[data-g=take]'); await page.click('#coachX');
-  await page.evaluate(() => { const st = window.__st; st.chrAuto = 0; st.speed = 0; document.querySelector('#toast').classList.remove('on'); window.__api.tx((o) => { o.BIRDS.forEach((B) => { B.m.visible = true; }); }); });
-  // reifes Beet geht vor; ohne reifes Beet kommt der Vogel
-  const karte = page.locator('#away [data-einmal]');
-  await expect(karte).toHaveCount(1, { timeout: 20000 }); const erste = await karte.getAttribute('data-einmal');
-  expect(['ernte', 'vogel']).toContain(erste);
+  await page.evaluate(() => { const st = window.__st; st.chrAuto = 0; st.speed = 0; st.gloss.x_neu = [st.year, Math.floor(st.day) - 9]; document.querySelector('#toast').classList.remove('on'); window.__api.tx((o) => { o.BIRDS.forEach((B) => { B.m.visible = true; }); }); });
+  // reifes Beet geht vor, sonst kommt das nächste Kapitel
+  const karte = page.locator('#zettel [data-einmal]');
+  await expect(karte).toHaveCount(1, { timeout: 30000 }); const erste = await karte.getAttribute('data-einmal');
+  expect(['ernte', 'pflegen', 'entdecken']).toContain(erste);
   expect(await page.evaluate((k) => !!window.__st.gloss['x_' + k], erste)).toBe(true);
-  await page.keyboard.press('Escape'); await page.evaluate(() => { const b = document.querySelector('#away [data-x], #away .x'); if (b) b.click(); });
-  await expect(page.locator('#away')).toBeHidden();
-  await page.waitForTimeout(2500); await expect(page.locator('#away [data-einmal="' + erste + '"]')).toBeHidden();
+  await page.keyboard.press('Escape'); await expect(page.locator('#zettel')).toBeHidden();
+  await page.waitForTimeout(2500); await expect(page.locator('#zettel [data-einmal="' + erste + '"]')).toBeHidden();
   expect(errors).toEqual([]);
 });
 

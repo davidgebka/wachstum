@@ -86,7 +86,7 @@ test('Handy: Modus-Knopf und Tutorial-Hinweis passen', async ({ page }) => {
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy');
   const c = await page.locator('#coach').boundingBox();
   expect(c.x).toBeGreaterThanOrEqual(0); expect(c.x + c.width).toBeLessThanOrEqual(w);
-  await page.evaluate(() => { window.__st.tut = { i: 7, fr: ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen'] }; document.body.appendChild(document.createElement('i')); });
+  await page.evaluate(() => { window.__st.tut = { i: 4, fr: ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen'] }; document.body.appendChild(document.createElement('i')); });
   await ruhe(page);
   await page.locator('#modeBtn').click(); await page.locator('.mdB[data-md=plan]').click(); await expect.poll(() => page.evaluate(() => [window.__api.stufe(), window.__api.tut().tut])).toEqual(['plan', null]);
   expect(errors).toEqual([]);

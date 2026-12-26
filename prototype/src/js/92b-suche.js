@@ -11,7 +11,7 @@ const SUCHW = [
   ['jauche', 'Dünger Brennnessel düngen'], ['kompost', 'Dünger Erde Haufen Mist'], ['strom solar', 'Licht Lampe Akku Batterie Sonne Energie Steckdose'], ['abend', 'Nacht Dämmerung dunkel Licht Lichterkette'],
   ['figur', 'Aussehen Kleidung Haare Frisur Hut Gesicht Avatar Charakter Person Name Falten Wangen'], ['tiere und', 'Hund Katze Schildkröte Haustier'], ['ringelblume phacelia kapuzinerkresse sonnenblume tagetes', 'Blume Blumen Blüten Bienen'], ['roboter', 'Mähroboter Helfer Drohne Automat Rasenmäher'],
   ['nutztiere', 'Huhn Hühner Bienen Honig Enten Schafe Ziegen Stall Eier'], ['darstellung', 'Farbe Palette Grafik Design Aussehen Optik'], ['musik', 'Ton Klang Lied Lautstärke Sound stumm leise'], ['geraeusche', 'Ton Klang Sound Lautstärke stumm leise Vögel'],
-  ['stufe', 'Level freischalten Fortschritt Erfahrung'], ['echtes wetter', 'Vorhersage Regen Temperatur online'], ['kalender', 'Datum Monat Termine Aussaatkalender'], ['tutorial tour', 'Hilfe Anleitung Einführung lernen erklären'],
+  ['stufe', 'Level freischalten Fortschritt Erfahrung'], ['echtes wetter', 'Vorhersage Regen Temperatur online'], ['vogelbuch', 'Vogel Vögel Buch Arten Bestimmung Vogelkunde'], ['kalender', 'Datum Monat Termine Aussaatkalender'], ['tutorial tour', 'Hilfe Anleitung Einführung lernen erklären'],
   ['version', 'Neuigkeiten Update Info Über'], ['datenschutz', 'Impressum Rechtliches Lizenz Cookies Quellen'], ['neuen garten', 'löschen zurücksetzen Reset Neustart würfeln'], ['pause', 'anhalten Stopp Zeit stehen'], ['schnell', 'vorspulen Zeit Tempo beschleunigen'], ['spielen', 'Zeit weiter Tempo'],
   ['zuschauen', 'Modus automatisch Autopilot ansehen'], ['mithilfe', 'Modus helfen Vorschläge'], ['gaertnern', 'Modus selbst spielen'], ['planen', 'Modus Profi Zahlen Beetplan'], ['wurzeln', 'Ansicht unterirdisch Boden'], ['licht', 'Ansicht Sonne Schatten'], ['stickstoff', 'Ansicht Nährstoffe Dünger Boden'],
   ['gesundheit', 'Ansicht krank Schädlinge'], ['weltkarte', 'Reise Region Ort Länder Welt wechseln anderer Garten'], ['vorratskorb', 'Ernte Lager Keller Korb Rezepte kochen'], ['haltbar', 'einmachen trocknen einlegen Marmelade Vorrat Glas'], ['tagebuch', 'Notizen eintragen Journal'], ['fruchtfolge', 'nächstes Jahr Rotation planen'],
@@ -59,7 +59,7 @@ const sucheListe = () => {
     BEDS.forEach((b) => { const ks = inB(b); [['water', 'gießen'], ['comp', 'düngen']].forEach(([t, v]) => { if (toolGeht(t, b)) dazu('Handgriff', beetN(b) + ' ' + v, namen(ks), zu(() => toolUse(t, b)), alleN(ks)); }); });
   }
   bauenItems().forEach(([g, items]) => { if (g !== 'Gibt es hier nicht') items.forEach(([t, s, f, gesperrt]) => dazu(g, t, gesperrt ? '' : s, f, '', gesperrt ? { zu: s.replace('Gesperrt: ', '') } : null)); });
-  Object.entries(NEUES).forEach(([id, W]) => { if (!darf(id)) dazu('Kommt noch', W.n, '', null, W.x, { zu: 'Ab Stufe ' + GSTUFE[W.s] }); });
+  Object.entries(NEUES).forEach(([id, W]) => { if (!darf(id)) dazu('Kommt noch', W.n, '', null, W.x, { zu: W.zu || 'Ab Stufe ' + GSTUFE[W.s] }); });
   smItems().forEach(([g, items]) => items.forEach(([k, t, s]) => dazu(g, t.replace(' · Neu!', ''), s, () => smLos(k))));
   dazu('Klang & Musik', st.music ? 'Musik ausschalten' : 'Musik einschalten', '', zu(() => { setMusic(!st.music); navBtns(); })); dazu('Klang & Musik', st.sound ? 'Geräusche ausschalten' : 'Geräusche einschalten', 'Vögel, Arbeit, Wetter', zu(() => { setAmb(!st.sound); navBtns(); }));
   dazu('Einstellungen', 'Menü & Einstellungen', 'Klang, Figur, Hilfe', () => ACT.sysMenu());
@@ -82,6 +82,7 @@ const sucheListe = () => {
     if (saat && CROP[k] && !isPerennial(k) && WIN[k] && d >= WIN[k][0] && d <= WIN[k][1]) dazu('Säen & Pflanzen', nmK(k) + (SOWN[k] ? ' säen' : ' pflanzen'), 'Zeit bis ' + fmt(WIN[k][1]) + ', freies Feld suchen', zu(() => ACT.czWishGo({ dataset: { ch: k } })), nmSay(k) + ' anbauen säen pflanzen');
     else if (saat && CROP[k] && !isPerennial(k) && WIN[k]) dazu('Säen & Pflanzen', nmK(k) + (SOWN[k] ? ' säen' : ' pflanzen'), '', null, nmSay(k), { zu: (d > WIN[k][1] ? 'Dieses Jahr zu spät, wieder ab ' : 'Geht ab ') + fmt(WIN[k][0]) });
     if (PFLBUCH[k]) dazu('Pflanze', nbName(k), 'Steckbrief im Gartenbuch', () => naturBuch('pflanzen', k), (CROP[k] ? nmSay(k) + ' ' + FAM[k] : OSORT[k].map((s) => s.n).join(' ')) + ' ' + PFLBUCH[k].l); });
+  dazu('Gartenbuch', 'Vogelbuch', vbYear(st.year).length + ' von ' + REG.birds.length + ' Arten in diesem Jahr', () => birdBook());
   RCP.forEach((r) => { if (st.rcp[r[0]]) dazu('Rezept', r[1], 'Zutaten und Schritte zum Nachkochen', () => rezeptDialog(r[0]), Object.keys(r[2] || {}).map(nmK).join(' ')); });
   GARD.pets.forEach((p, i) => dazu('Tier', p.n, PETSP[p.sp].n, () => tierDialog(p.sp, GARD.pets.slice(0, i).filter((q) => q.sp === p.sp).length), PETSP[p.sp].n));
   return L;
@@ -93,6 +94,7 @@ const suTreffer = (L, q) => {
   return [['Nichts genau so gefunden. Vielleicht das?', M.length ? M.slice(0, 5) : L.filter((e) => !e.zu).map((e, i) => [suNah(e, q), i, e]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, 3).map((x) => x[2])]];
 };
 ACT.suche = (q0) => {
+  benutzt('suche');
   if (dlg.open) dlg.close(); if (treePlace) treePlaceEnd(); if (objAt) objClose(); const L = sucheListe(); let R = [], n = 0;
   modal('<h2 id="dlgT" class="nurVor">Suche</h2><input type="search" id="suIn" role="combobox" aria-expanded="true" aria-controls="suL" aria-autocomplete="list" aria-label="Alles durchsuchen" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Was suchst du?"><div id="suL" role="listbox" aria-label="Treffer"></div>', (el) => {
     const box = el.querySelector('#suL'), ein = el.querySelector('#suIn');

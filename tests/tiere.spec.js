@@ -240,7 +240,7 @@ test('Futterhaus: aufhängen, füllen, mehr Gäste im Winter; Vogelbuch zählt A
   expect(await page.evaluate(() => ({ v5: !!window.__st.goals.vogel5, wg: !!window.__st.goals.wintergast, fh: !!window.__st.goals.futterhaus }))).toEqual({ v5: true, wg: true, fh: true });
   await reiter(page, 'buecher');
   await expect(page.locator('#secPlant [data-act=nbuch]')).toContainText('5/25 Vögel');
-  await page.click('#secPlant [data-act=nbuch]'); await page.click('#dlg [data-nbt=tiere]');
+  await page.click('#secPlant [data-act=nbuch]'); await page.click('#dlg [data-nbt=voegel]');
   await expect(page.locator('#dlg .note').first()).toContainText('5 von 25 Arten');
   await expect(page.locator('#dlg .note').first()).toContainText('8 Punkte');
   await expect(page.locator('#dlg .vb.yes')).toHaveCount(5);
