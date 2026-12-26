@@ -4,7 +4,7 @@ Kennzeichen: [B] belegt, Seite gelesen · [S] nur Suchtreffer, Seite nicht geles
 
 Idee: Ein Frauengarten im trockenen Weideland des Ferlo, Senegal, 2010. Alles Wasser kommt aus einem Tiefbrunnen, und auch die Herden müssen trinken.
 Ort und Zeit: Widou Thiengoly, Startjahr 2010. Entlang der Grünen Mauer gab es 2010 drei und 2011 zwei weitere Dorfgärten, zusammen fünf; Einnahmen sind seit 2008 verzeichnet [B: Alsobrook 2015, Tabelle 1]. Welches Jahr genau für Widou gilt: [U]. Die genauen Beschreibungen stammen von 2013 und 2014.
-Grundriss (Entwurf): eine Parzelle im eingezäunten Garten von 7 ha, Wasserbecken, Leitung zum Brunnen und zur Tränke, junge Bäume als Windschutz, Schattenbaum mit Matte, Baumschule.
+Grundriss (Entwurf): eine Parzelle im eingezäunten Garten von 7,5 ha [B: Alsobrook; Billen und Seneweb nennen rund 7 ha], Wasserbecken, Leitung zum Brunnen und zur Tränke, junge Bäume als Windschutz, Schattenbaum mit Matte, Baumschule.
 Eigene Mechanik: 1. Wasser teilen: jeden Morgen zwischen Beet und Tränke. 2. Zwei Zeiten: Gemüse in Wochen, Bäume in Jahren. 3. Mist von den Herden macht Sand fruchtbar.
 Wer nichts tut: weniger Hilfe und weniger Mist an diesem Tag. Kein Tier stirbt, kein Mensch dürstet.
 Zweck der Ernte: gerechte Anteile, ein Korb je Frau und einer für die Gemeinschaft. Kein Geld.
@@ -17,7 +17,7 @@ Stand 26.12.2026: David hat die Empfehlungen grundsätzlich bestätigt (E41). Si
 3 Bäume: wie langsam? Empfehlung: echt langsam, erst nach Jahren Schatten, dafür jedes Jahr ein sichtbares Zeichen.
 4 Das Ende des echten Gartens erzählen? Empfehlung: ja, ein Satz im Gartenbuch.
 5 Wer spielt? Empfehlung: eine Frau der Montagsgruppe, die anderen kommen als Besuch.
-6 Pulaar-Sprüche, wenn niemand aus dem Ferlo prüft? Empfehlung: nur einzelne belegte Wörter, sonst Deutsch mit Hinweis; Ausnahme von E7 (Sprechblasen in der Landessprache), mit E41 bestätigt.
+6 Pulaar-Sprüche, wenn niemand aus dem Ferlo prüft? Empfehlung: nur einzelne belegte Wörter, sonst Deutsch mit Hinweis; Ausnahme von E7 (Sprechblasen in der Landessprache), mit E41 bestätigt. NEU: Es gibt nun 18 ganze belegte Sätze, siehe Abschnitt G. Neue Empfehlung: diese verwenden, den Rest auf Deutsch. [Antwort David offen]
 
 NACHGETRAGEN AM 26.12.2026
 Klima Linguère (nächste Station), Vergleich Matam
@@ -35,10 +35,158 @@ Klima Linguère (nächste Station), Vergleich Matam
 | Verdunstung mm am Tag (gerechnet) | 6,3 | 7,1 | 7,9 | 8,6 | 8,9 | 8,1 | 6,8 | 5,7 | 5,3 | 5,6 | 5,8 | 5,9 |
 Stationen gelesen in https://en.wikipedia.org/wiki/Lingu%C3%A8re (Regen 1991–2020 von NCEI, Zeitraum der Temperaturen dort nicht angegeben) und https://en.wikipedia.org/wiki/Matam,_Senegal. Rasterzeilen: Widou selbst. Raster: NASA POWER, Mittel 1991–2020 (https://power.larc.nasa.gov, Abruf 26.12.2026), Rasterwerte, keine Messstation. Die Verdunstung (Grasverdunstung ET0) habe ich daraus nach Penman-Monteith gerechnet [G]. Vor dem Bau mit Open-Meteo und PVGIS abgleichen; beide waren am 26.12. nicht nutzbar (Tagesgrenze, gesperrte Umleitung).
 Häufige Vögel heute (GBIF, nördlicher Ferlo): Rohrweihe (Wintergast, viele Senderdaten), Kaptäubchen, Palmtaube, Weißkehlspint, Senegalracke, Rotbauchglanzstar, Alektoweber, Braunrücken-Goldsperling, Wiedehopf, Rußheckensänger, Afrikasilberschnabel, Rotschnabeltoko, Rotkopfwürger, Dotterweber. Säuger: Husarenaffe, Kaphase, Blassfuchs, Nil-Grasratte, Goldschakal.
-Angabe aus einer Studie über die Niayes an der Küste: Gemüse in kühler Nebensaison etwa November bis Februar, heiße Nebensaison März bis Juni [S].
 
-OFFEN
-Saatkalender aus einer senegalesischen Beratungsstelle (etwa ISRA oder ANCAR); Pulaar-Namen; Rezepte mit Mengen; Schädlinge; Startjahr des Gartens in Widou; Foto- und Kleidungsbelege um 2010; Grundriss.
+LÜCKEN GESCHLOSSEN, ZWEITE RUNDE (26.12.2026)
+Diese Abschnitte gehen vor, wenn das ältere Dossier weiter unten etwas anderes sagt.
+
+A. Was in Widou wirklich wächst
+- Regenzeit: Wassermelone, Kuhbohne, bittere Aubergine (jaxatu). Trockenzeit mit Tropfschläuchen: Zwiebel, Karotte, Tomate, Kartoffel, Salat. Obst: Mango, Zitrone, Orange, noch wenig [B: Seneweb]. Der Artikel erschien rund acht Jahre nach 2007, also um 2015.
+- Frauen in bunt gemusterten Kleidern ernten reife Tomaten und dunkle Auberginen; dazu Kohl, Zwiebeln, Salat; Obst Mango, Orange, Zitrone, Tamarinde, Guave, „Äpfel“ (vermutlich Jujuben [G]) [B: Bericht des Welternährungsprogramms, 11. April 2013, bei ReliefWeb].
+- Die Vizepräsidentin der Frauengruppe erinnert sich dort: Früher gab es mehr Wasser, und das Dorf baute selbst Hirse an.
+- Ohne Dünger aus dem Sack und ohne Spritzmittel, dafür war das Gemüse auf dem Markt beliebt [B: Seneweb].
+- Bäume werden nicht gegossen. Furchen zwischen den Reihen halten den Regen fest [B: Seneweb]. Frauen säen und setzen, Männer mischen Erde, gießen und bauen Zäune [B: Alsobrook].
+
+B. Saatkalender [B: FAO Crop Calendar, Senegal, Stand 2021]
+Die Zone „Sylvopastorale“ ist genau das Ferlo. Für sie nennt die FAO nur Regenfeldbau. Bewässertes Gemüse gibt es nur für die Nachbarzone Flusstal, etwa gleich heiß; diese Zeilen sind auf Widou übertragen [G].
+
+| Pflanze | Aussaat | Ernte | Dauer in Tagen | Zone |
+|---|---|---|---|---|
+| Kuhbohne | 1.–31. Jul | 15. Aug–30. Okt | 45–60 | Ferlo |
+| Bissap (Kelche) | 1. Jul–15. Aug | 1. Nov–31. Jan | 120–180 | Ferlo |
+| Perlhirse | 20. Mai–20. Jun, in trockenen Boden | 15. Sep–15. Okt | 75–90 | Ferlo |
+| Sorghum | 1.–31. Jul | 20. Sep–31. Okt | 80–90 | Ferlo |
+| Erdnuss | 1.–31. Jul | 30. Sep–15. Nov | 80–90 | Ferlo |
+| Wassermelone, Regen | 1. Jul–31. Aug | 10. Sep–30. Nov | 65–150 | Flusstal |
+| Zwiebel, erst Saatbeet | 1. Okt–31. Dez | 1. Mär–31. Mai | 110–150 | Flusstal |
+| Kohl, erst Saatbeet | 1. Nov–31. Dez | 15. Jan–30. Apr | 55–110 | Flusstal |
+| Karotte | 15. Nov–31. Dez | 15. Feb–30. Apr | 100–120 | Flusstal |
+| Kartoffel | 15. Nov–15. Jan | 1. Feb–1. Apr | 75–100 | Flusstal |
+| Grüne Bohne | 15. Nov–15. Dez | 15. Feb–31. Mär | 75–100 | Flusstal |
+| Melone | 1. Nov–31. Jan | 15. Jan–31. Mai | 100–140 | Flusstal |
+| Tomate | ganzjährig, am besten Nov–Apr | laufend | 110–150 | Flusstal |
+| Aubergine | ganzjährig, am besten Dez–Mär | laufend | 160–365 | Flusstal |
+| Salat | ganzjährig, am besten Dez–Mär | laufend | 60–100 | Flusstal |
+Okra und bittere Aubergine: für beide Zonen kein Eintrag. Für Okra gelten 50–60 Tage, 24–30 °C und Schaden unter 12 °C [B: Infonet, Kenia]. Im Nachbargarten wurde sie am 14. März geerntet [B: Billen], also gesät etwa im Januar [G].
+Widerspruch: Zwiebeln sollten bis Ende Mai geerntet sein. In Widou wurden sie im Juli 2013 verteilt [B: Alsobrook]. Entweder spät gepflanzt oder gelagert [U].
+
+C. Abstände und Grenzen [B: Infonet Biovision, für Kenia geschrieben]
+| Pflanze | Abstand | Wichtig |
+|---|---|---|
+| Zwiebel | Beet 0,9–1 m breit mit 2–6 Reihen | auspflanzen 6–8 Wochen nach der Saat, bleistiftdick; auf Sand nur mit Gießen |
+| Tomate | 30–60 cm, Beete 1–1,4 m | am besten 21–24 °C, dauerhaft unter 12 °C Schaden |
+| Karotte | Reihen 10–15 cm, vereinzeln auf 5–8 cm | mulchen, bei Hitze leichter Schatten, gut unter Obstbäumen |
+| Kartoffel | 75–100 × 30–40 cm | 10 cm tief, mindestens dreimal häufeln |
+| Aubergine | 1 × 1 m | am späten Nachmittag pflanzen |
+| Okra | 45 × 45 cm | – |
+| Wassermelone | nicht gefunden | 22–28 °C, unter 15 °C steht sie still; Windschutz gegen fliegenden Sand |
+
+D. Gartenjahr, neu [B aus A und B, Zuordnung G]
+| Zeit | auf Pulaar | Garten |
+|---|---|---|
+| Jul–Sep | ndunngu, Regenzeit | Kuhbohne, Wassermelone, Bissap säen; Bäume pflanzen; Gras wächst, die Herden finden selbst Wasser, das Becken bleibt voll |
+| Okt | Übergang | Kuhbohnen und Melonen ernten, Saatbeet für Zwiebeln und Tomaten |
+| Nov–Feb | dabbunde, kühle Zeit | Hauptzeit: alles auspflanzen, ab Januar ernten; Bissap pflücken und trocknen |
+| Mär–Jun | ceedu, heiße Zeit | letzte Ernten bis Mai, dann nur Schattenbeet; das Wasser ist knapp, Schläuche flicken, Stroh holen, Setzlinge vorbereiten |
+Die drei Jahreszeiten stehen so im Pulaar-Lehrbuch. Die Monate gelten für Widou [G].
+
+E. Schädlinge: vier Rollen
+| Tier | wo | was hilft | Beleg |
+|---|---|---|---|
+| Zwiebelthrips | Zwiebel; silbrige, fleckige Blätter | gut gießen, durstige Pflanzen leiden mehr | [B: Infonet, „ganz Afrika“] |
+| Afrikanischer Baumwollkapselwurm (*Helicoverpa armigera*) | Raupe in Tomaten | Eier absammeln, Neem | [B: Infonet]; für den Senegal [S: Studie aus den Niayes] |
+| Baumwollblattlaus | Okra, Melone | Marienkäfer, Neem | [B: Infonet] |
+| Fruchtfliegen | Melone, Mango | befallene Früchte wegräumen, Fläche wechseln | [B: Infonet, für Melone] |
+Dazu als Ereignis: Heuschrecken, etwa die Senegalheuschrecke *Oedaleus senegalensis* an Hirse [B: Infonet]. Und eine Ziege, die durch ein Zaunloch kommt [G].
+**Nicht verwenden:** die Tomatenminiermotte *Tuta absoluta*. Sie kam erst 2013 in den Senegal [B: Infonet].
+Neem: Samen oder Blätter zerstoßen, in Wasser ziehen lassen, spritzen; Sonne zerstört die Wirkung schnell [B: Infonet]. Im Spiel also abends. Ob in Widou Neem verwendet wurde: [U].
+Passt zur Mechanik: Wer beim Wasser spart, bekommt an den Zwiebeln eher Thripse.
+
+F. Wasser, genauer
+- Im Garten stehen offene Becken; die Frauen schöpften 2013 daraus, weil die Schläuche ausfielen [B: Alsobrook].
+- Zur Tränke gehört ein großes Becken über dem Boden. Männer steigen hinauf und lassen das Wasser mit Schläuchen zur Familie hinunter; zuerst trinken die Tiere, dann füllen sich die Behälter [B: Alsobrook]. Gutes Bild für das Spiel.
+- Umkreis: 16 km [B: Alsobrook] oder 20 km [B: CNRS-Fotoarchiv, Bild 20110001_1248]. In der Trockenzeit ist es die einzige Trinkwasserquelle [B: CNRS].
+- Der einzige Brunnen stammt aus den 1960er-Jahren und reicht nicht mehr für alle [S: allAfrica, 3. September 2009; nur Anfang frei lesbar].
+- Fördermenge, Größe der Becken, Tiefe: nicht gefunden. Die beste Spur ist „Payer l’eau au Ferlo“ (Autrepart 2008), gesperrt für automatischen Abruf.
+- Handyempfang gab es erst 2011 [B: Alsobrook]: Im Startjahr 2010 also kein Handy.
+
+G. Pulaar: ganze Sätze sind möglich
+Quelle: Peace Corps, Pulaar Language Manual, 1987, geschrieben für Freiwillige im Senegal. Die Sätze unten sind im Seitenbild geprüft [B]. Sprecher aus dem Ferlo haben sie nicht geprüft [U].
+
+| Pulaar | Bedeutung | wofür |
+|---|---|---|
+| Jam waali? | Hast du die Nacht in Frieden verbracht? | morgens |
+| Jam ñalli e mon? | Guten Tag euch allen! | mittags |
+| Jam tan. | Nur Frieden. | Antwort auf jeden Gruß |
+| A jaaraama. | Danke. | allgemein |
+| Bisimilla! Joodo! | Willkommen, setz dich! | Besuch |
+| No mbaɗ-ɗaa e liggey? | Wie geht es mit der Arbeit? | Gartentag |
+| Ko golle mawɗe. | Das ist viel Arbeit. | Umgraben |
+| Njehen! | Gehen wir! | Aufbruch |
+| Ndiyam alaa. | Es gibt kein Wasser. | leeres Becken |
+| Ndiyam nani. | Hier ist das Wasser. | Becken voll |
+| Leydi ndii leppaani. | Die Erde ist nicht feucht. | trockenes Beet |
+| Hannde ne wuli no feewi. | Heute ist es sehr heiß. | Hitze |
+| Dabbunde arii. | Die kühle Zeit ist da. | November |
+| Hannde ene jaangi no feewi. | Heute ist es sehr kalt. | kühle Nacht |
+| Fad ataaye! | Warte auf den Tee! | Pause |
+| Ndaa kaas maa. | Hier ist deine Tasse. | Pause |
+| Mi haarii. | Ich bin satt. | Essen |
+| Yaa tawoy jam! | Geh in Frieden! | Abschied |
+Wörter: ndiyam Wasser, woyndu Brunnen, ngesa Feld, jalo Hacke, aawdi Saatgut, coñal Ernte, gawri Hirse, ñebbe Kuhbohnen, haako ñebbe Kuhbohnenblätter, tamaate Tomaten, ñiiri fester Hirsebrei, ataaye Tee, jawdi Vieh (dort „jawkal“ geschrieben), njawdi Schafbock [G, im Buch „sheep“], jaawle Perlhühner, jihe Hörnchen, ladde Busch, hokkere Dürre, leydi Erde, sehil Freund, fedde Gruppe, dental Versammlung.
+Nicht belegt bleiben: Zwiebel, Aubergine, Okra, Salat, Melone, Kartoffel und die Baumnamen pattuki und jaabi [G]. Karotte heißt karotë [B: Infonet]. Für die Wüstendattel kursieren murtoki, mur(o)toki, murtode [S], also murtooki nur mit Vorbehalt.
+**Vorschlag an David:** Diese Sätze als Sprechblasen nehmen, die restlichen auf Deutsch. Das ist mehr als „einzelne Wörter“ (Entscheidung 6) und ebenso belegt. Neue Sätze werden nicht selbst gebaut.
+
+H. Essen und Rezepte
+Alltag: Fisch, getrocknet oder geräuchert, kommt auch im Ferlo auf den Tisch; er stand in der Befragung in Téssékéré nach Portugal an zweiter Stelle [B: [Studie von 2025](https://doi.org/10.1186/s12889-025-21872-8)]. Reis hat die Hirse vielerorts verdrängt [S: „L’alimentation des Peuls du Sénégal“, anthropologie of food]. Gegessen wird mit der rechten Hand aus einer großen Schüssel, danach folgt der Tee; dazu gibt es Sauermilch mit Wasser (tufam) [B: Lehrbuch; „mit Wasser“ G].
+
+| Nr. | Gericht | Stand der Quelle |
+|---|---|---|
+| 1 | Kuhbohnensalat mit Zwiebelsoße (ñebbe) | Mengen für 6 [B: ROPPA, Senegal] |
+| 2 | Reis mit Fisch und Gemüse (thiébou dieune) | Mengen für 6 [B: ROPPA, Senegal] |
+| 3 | Hirsegrütze mit Bissap und Erdnuss (ngurbaan) | Mengen für 6 [B: ROPPA, Senegal, Erdnussbecken] |
+| 4 | Erdnusssoße (domoda) | Mengen für 6 [B: ROPPA, Gambia] |
+| 5 | Reis mit Erdnusspulver (mbahaal) | Mengen für 6 [B: ROPPA, Gambia, auch Fulladou] |
+| 6 | Okrasoße mit Blättern | Mengen für 6 [B: ROPPA, Gambia] |
+| 7 | Sorghumbrei mit Bissapblättern und Erdnuss (laro) | Mengen für 6 [B: ROPPA, Mali, auch Kayes] |
+| 8 | Hirsecouscous mit Blättern oder Okra | Mengen für 6 [B: ROPPA, Mali] |
+| 9 | Bohnensalat mit Karotte und Limette | Mengen für 6 [B: ROPPA, Niger] |
+| 10 | Kuhbohneneintopf (ndambe) | Mengen [B: International Cuisine], mit Rind und Baguette |
+| 11 | Hirse mit Sauermilch, süß (thiakry) | Mengen [B: International Cuisine], stark europäisch |
+| 12 | Hirsecouscous mit Milch (latchiri, lacciri) | Schritte [B: My Gambia; FAO], Mengen fehlen |
+| 13 | Dünner Hirsebrei mit Sauermilch | 22 % Sauermilch [B: Nährwerttabelle Gambia] |
+| 14 | Hirsebrei mit Baobabsaft und Sauermilch | zusammen 24 % [B: ebenda] |
+| 15 | Bissapblättersoße | Anteile je 100 g [B: ebenda] |
+| 16 | Blättersoße mit Erdnuss | Anteile je 100 g [B: ebenda] |
+| 17 | Tomaten-Zwiebel-Soße | Anteile je 100 g [B: ebenda] |
+| 18 | Bissapblätter mit Okra | Schritte [B: My Gambia], Mengen fehlen |
+| 19 | Fester Brei (ñiiri) mit Soße | Gericht belegt [B: Lehrbuch], Mengen fehlen |
+| 20 | Bissapgetränk | Zutaten [B: Wikipedia, Senegalese cuisine], Mengen fehlen |
+| 21 | Hirse mit Erdnuss und Baobab (ngalakh) | wie 20 |
+| 22 | Tee in drei Runden (ataaye) | Ablauf [B: Senego], Mengen fehlen |
+Damit haben 11 Gerichte volle Mengen, 5 haben Anteile, 6 fehlen noch. Mindestens 22 sind nötig, das reicht genau. Gerichte aus Gambia, Mali und Niger sind Nachbarküche und werden im Kochbuch so genannt. Das Rezeptheft des senegalesischen Gesundheitsministeriums ist der beste Nachschub, die Seite brach jedes Mal ab.
+
+NOCH OFFEN NACH DER ZWEITEN RUNDE
+1. Fördermenge und Beckengröße; für das Spiel reicht „eine Nacht füllt das Becken“ [G].
+2. Mengen für sechs Rezepte.
+3. Pulaar-Namen für sechs Gemüse und die Bäume; Prüfung durch jemanden aus dem Ferlo.
+4. Genaues Gründungsjahr des Gartens in Widou: 2010 nennt nur ein Radiobeitrag [S: RTS, Suchtreffer, 248 Frauen]; TotalEnergies zählt Einnahmen seit 2011 [S].
+5. Grundriss: kein Plan gefunden, Anordnung bleibt Entwurf. Beetmaße aus C.
+6. Bilder um 2010 für Kleidung und Haus: CNRS-Archiv ansehen (nur als Vorlage, keine Bilder ins Repo).
+
+QUELLEN DER ZWEITEN RUNDE (gelesen, lange Texte in Auszügen)
+FAO Crop Calendar, Senegal: https://cropcalendar.apps.fao.org/ (Daten über die Schnittstelle abgerufen)
+Seneweb: https://www.seneweb.com/fr/news/Environnement/la-grande-muraille-verte-au-senegal-des-arbres-contre-la-secheresse_n_168460.html
+WFP bei ReliefWeb, 2013: https://reliefweb.int/report/senegal/africa%E2%80%99s-%E2%80%9Cgreat-green-wall%E2%80%9D-bears-fruit-families-senegal
+Peace Corps, Pulaar Language Manual (ED 290 339): https://fsi-languages.yojik.eu/languages/PeaceCorps/Pulaar-General/ED290339.pdf
+Infonet Biovision: https://infonet-biovision.org/crops-fruits-vegetables/onion-revised (ebenso tomato, carrot-revised, potato-revised, eggplant-revised, okra-revised, watermelon, millet-revised) und https://infonet-biovision.org/natural-pest-control/plant-extract-neem
+ROPPA, Rezepte Westafrikas, 2024: https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf
+Prynne und Paul, Food Composition Table for The Gambia, 2011, Anhang 3: https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/Gambia04082011.pdf
+FAO, Sorghum and millets in human nutrition, Rezeptanhang: https://www.fao.org/4/t0818e/t0818e0k.htm
+My Gambia: https://www.my-gambia.com/mymagazine/traditional-recipe-latchiri/ und https://www.my-gambia.com/mymagazine/recipe_bissap-side-sauce/
+International Cuisine: https://www.internationalcuisine.com/ndambe/ und https://www.internationalcuisine.com/thiakry/
+Senego: https://senego.com/services/recettes-senegalaises
+CNRS, Bild des Brunnens: https://images.cnrs.fr/en/photo/20110001_1248
+Nicht lesbar (Sperre oder Abbruch): Masterarbeit Sarah Durand 2019 über die Frauen von Widou, „L’alimentation des Peuls du Sénégal“, Autrepart 2008, RTS, Artikel von A. Ka, Rezeptheft des Gesundheitsministeriums.
 
 AUSFÜHRLICHES DOSSIER (Stand Bericht „Gartenkulturen heute“, 26.12.2026; geschrieben für das Jahr 2013)
 
@@ -62,18 +210,7 @@ Der Garten gehört zur **Grünen Mauer**, einem 2007 beschlossenen Vorhaben elf 
 
 **Zweites Zeitmaß: Bäume.** Gemüse wächst in Wochen, Bäume brauchen Jahre. Sichtbar verändert sich die Landschaft erst nach sieben bis zehn Jahren, die Zäune blieben meist neun bis elf Jahre stehen [B: Macia]. Das Spiel sollte deshalb **keine schnell grünende Wüste** zeigen: Du pflanzt jedes Jahr wenige Bäume, manche gehen nicht an, und der Lohn kommt spät. Zum Tempo widersprechen sich die Quellen: Macia nennt für die meisten Arten der Region 8–13 cm in drei Jahren, die Radioreportage sah nach vier Jahren hüfthohe Akazien.
 
-**Gartenjahr** [G, bis auf die Einträge mit B]
-
-| Monat | Arbeit | Monat | Arbeit |
-|---|---|---|---|
-| Jan | kühle Nächte, Kohl, Karotten, Salat | Jul | **Zwiebeln werden in Anteile geteilt [B]**, Ende des Monats erster Regen [B] |
-| Feb | Haupternte, Tomaten, Kartoffeln | Aug | stärkster Regen, **Bäume pflanzen [B]**, Kuhbohnen |
-| Mär | **Okra und Auberginen ernten [B]**, mulchen | Sep | **Bäume pflanzen [B]**, Bissap, Gras wächst |
-| Apr | große Hitze, Mangos, sparsam gießen | Okt | Regen endet, Saatbeete, Kuhbohnen ernten |
-| Mai | Wasser am knappsten, **Stroh holen [B]**, Schläuche flicken | Nov | auspflanzen, Bissap ernten |
-| Jun | **Baumsetzlinge vorbereiten [B]**, Mist verteilen | Dez | Karotten, Kartoffeln, erste Tomaten |
-
-Belege: Zwiebeln Alsobrook; Okra und Auberginen Billen (Foto vom 14. März 2014 aus dem Nachbargarten Mbar Toubab); Regenbeginn und Setzlinge [TIME/Le Monde 2011](https://time.com/archive/6934934/the-great-green-wall-of-the-sahara-inside-the-fight-to-stop-a-deserts-sprawl/); Stroh Macia; Baumpflanzung im August und September Macia und [Santé publique France 2024](https://www.santepubliquefrance.fr/sites/default/files/rdd/document/796573_spf00005800.pdf).
+**Gartenjahr.** Ersetzt, siehe oben Abschnitt D. Daten mit Quelle aus der ersten Runde: Okra und Auberginen am 14. März 2014 im Nachbargarten Mbar Toubab (Foto bei Billen); Regenbeginn Ende Juli und Setzlinge im Juni [TIME/Le Monde 2011](https://time.com/archive/6934934/the-great-green-wall-of-the-sahara-inside-the-fight-to-stop-a-deserts-sprawl/); Stroh Mai bis Juli Macia; Baumpflanzung im August und September Macia und [Santé publique France 2024](https://www.santepubliquefrance.fr/sites/default/files/rdd/document/796573_spf00005800.pdf).
 
 **Zweck und Maß.** Gerechte **Anteile**: ein Korb für jede Frau der Gruppe und einer für die Gemeinschaft. Grenze: das Wasser einer Nacht. Weil es im Spiel kein Geld gibt, fällt der verbilligte Verkauf weg. Der Begleittext sollte ihn nennen. Aus der Tontine kann ein geldloser Brauch werden: Reihum hilft die Gruppe einer Frau bei ihrem Vorhaben.
 
@@ -87,19 +224,7 @@ Belege: Zwiebeln Alsobrook; Okra und Auberginen Billen (Foto vom 14. März 2014 
 
 Zusammen sind das 422 mm. Widou ist wahrscheinlich trockener [G]: Die Radioreportage spricht für die Gegend von Jahren mit nur etwa 150 mm. Die Trockenzeit dauert acht bis zehn Monate. Buschfeuer sind häufig, deshalb gibt es breite Schneisen [B: Macia]. Weitere Ereignisse: Staubwind, erster Regen, Dürrejahr [G].
 
-**Pflanzen.** Vorkommen: **A** Alsobrook, **T** TIME, **M** Garten Mbar Toubab bei Billen, **L** Living on Earth (Radiobeitrag und [Blog](https://loe.org/blog/blogs.html?blogID=2&seriesID=55)), alle [B]. Saat und Ernte sind [G]. Namen auf Pulaar, der Sprache der Peul, sind [G] und müssen alle geprüft werden; „–“ heißt nicht gefunden.
-
-| Pflanze | Pulaar | Saat | Ernte | | Pflanze | Pulaar | Saat | Ernte | |
-|---|---|---|---|---|---|---|---|---|---|
-| Zwiebel | basalle | Nov–Mär | Mär–Jul | A, L | Wassermelone | dende | Jul, Jan | Okt, Apr | L |
-| Tomate | tamaate | Okt–Dez | Jan–Apr | A, T, L | Kuhbohne | ñebbe | Jul–Aug | Sep–Okt | [B: [Studie 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10590973/)] |
-| Aubergine | – | Okt–Dez | Jan–Mai | A, M | Bissap | foolere | Jul | Okt–Nov | A |
-| Bohne | – | Nov–Jan | Jan–Mär | A | Limette | – | Baum | mehrmals | A |
-| Kohl | – | Okt–Dez | Jan–Mär | L | Mango | mango | Baum | Apr–Jul | A |
-| Karotte | – | Nov–Jan | Feb–Apr | L | Gummi-Akazie | pattuki | Baum, Aug | Harz, Trockenzeit | T |
-| Kartoffel | – | Nov–Dez | Feb–Mär | T, L | Wüstendattel | murtooki | Baum, Aug | Trockenzeit | T |
-| Salat | – | Nov–Jan | Dez–Mär | T | Jujube | jaabi | Baum, Aug | Trockenzeit | T |
-| Melone | – | Nov–Jan | Feb–Apr | T | Okra | – | Dez–Jan, Jul | Mär–Apr, Sep | M |
+**Pflanzen.** Saatzeiten und Pulaar-Namen: siehe oben B und G. In der ersten Runde belegt (**A** Alsobrook, **T** TIME, **M** Mbar Toubab bei Billen, **L** Living on Earth und [Blog](https://loe.org/blog/blogs.html?blogID=2&seriesID=55)): Zwiebel A, L; Tomate A, T, L; Aubergine A, M; Bohne A; Kohl L; Karotte L; Kartoffel T, L; Salat T; Melone T; Wassermelone L; Okra M; Bissap A; Limette A; Mango A; Gummi-Akazie, Wüstendattel und Jujube T; Kuhbohne [Studie 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10590973/).
 
 Bei den Bäumen nennt Macia dieselben Arten und dazu drei weitere Akazien (*Acacia raddiana, seyal, nilotica*) [B].
 
@@ -107,19 +232,9 @@ Bei den Bäumen nennt Macia dieselben Arten und dazu drei weitere Akazien (*Acac
 
 **Tiere.** Weiße Buckelrinder mit großen Hörnern, Ziegen, Pferde vor Karren [B: Living on Earth, Alsobrook]. Im Schutzgebiet der Region leben wieder Dorkasgazellen [B: Santé publique France]. Reiher, Glanzstare, Heuschrecken, Blattläuse, Eidechsen [G].
 
-**Acht Gerichte.** Grundlage in Widou sind Milch, Kuhbohnen, Reis und Hirse [B: Studie 2023]. Als Gerichte der Peul allgemein belegt sind 1 bis 3 [B: [Wikipedia](https://en.wikipedia.org/wiki/Fula_people)], die übrigen sind [G]:
-1. Couscous mit Sauermilch (*latchiiri*)
-2. Fester Getreidebrei (*nyiiri*) mit Tomaten-Zwiebel-Soße
-3. Flüssiger Brei aus Getreide und Milch (*gāri*)
-4. Kuhbohnen mit Zwiebeln
-5. Reis mit Kohl und Karotten
-6. Auberginen in Tomatensoße
-7. Salat mit Limette
-8. Bissap-Getränk
+**Gerichte.** Siehe oben Abschnitt H. Grundlage in Widou sind Milch, Kuhbohnen, Reis und Hirse [B: Studie 2023]. Milch, Hirse und Reis kommen von der Herde oder vom Markt.
 
-Milch, Hirse und Reis kommen von der Herde oder vom Markt.
-
-**Alltag.** Frauen in langen Kleidern mit Kopftuch und Flipflops, Männer in langen grünen und blauen Gewändern [B: Living on Earth]. Das Foto bei Billen zeigt kräftig gemusterte Tücher in Blau, Rosa, Grün und Rot, die Ernte liegt im Schatten eines Baumes auf dem Boden, daneben steht ein Eselkarren. Handyempfang gibt es seit 2011 [B: Alsobrook]. Strom und fließendes Wasser fehlen, Solaranlagen sind sehr selten; viele fahren mit Karren [B: Macia]. Zum Tag gehören Hüten, Melken, Wasserholen, Holzsammeln, Kochen und der Wochenmarkt [B: Macia]. Pause mit süßem Tee; Wochenmarkt, Ende des Ramadan, Rückkehr der Herden [G]. Klang: Pumpe, Rinder, Lachen bei der Arbeit, Wind. Musik mit Hirtenflöte und Laute (*hoddu*) [G].
+**Alltag.** Frauen in langen Kleidern mit Kopftuch und Flipflops, Männer in langen grünen und blauen Gewändern [B: Living on Earth]. Das Foto bei Billen zeigt kräftig gemusterte Tücher in Blau, Rosa, Grün und Rot, die Ernte liegt im Schatten eines Baumes auf dem Boden, daneben steht ein Eselkarren. Handyempfang gibt es seit 2011 [B: Alsobrook], im Spieljahr 2010 also noch nicht. Strom und fließendes Wasser fehlen, Solaranlagen sind sehr selten; viele fahren mit Karren [B: Macia]. Zum Tag gehören Hüten, Melken, Wasserholen, Holzsammeln, Kochen und der Wochenmarkt [B: Macia]. Pause mit süßem Tee; Wochenmarkt, Ende des Ramadan, Rückkehr der Herden [G]. Klang: Pumpe, Rinder, Lachen bei der Arbeit, Wind. Musik mit Hirtenflöte und Laute (*hoddu*) [G].
 
 **Sprache.** Pulaar, dazu etwas Wolof und Französisch. Prüfbarkeit mittel: Die Sprache ist groß, ihre Dialekte unterscheiden sich, es braucht jemanden aus dem Ferlo [G]. Die Studie überliefert ein Sprichwort, hier aus dem Englischen übersetzt: Ein Mann kann erst sagen, was er denkt, wenn seine Herde getrunken hat [B: Alsobrook]. Den Wortlaut auf Pulaar habe ich nicht.
 
