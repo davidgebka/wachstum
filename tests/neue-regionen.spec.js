@@ -20,9 +20,10 @@ for (const region of PRUEF) test('Prüfregion ' + region + ': ein Jahr, alle Fen
   expect(vor[1]).toBe(r.y + 1); expect(await p.neuLaden(() => {}).evaluate(lies)).toEqual(vor);
 });
 
-test('Jede Region (mit echter Grafik) und jede Prüfregion zeichnet Garten, Haus und Figur ohne Fehler', async ({ browser }) => {
+// zwei Tests, damit einer allein auch auf einem vollen Rechner in die Zeit passt
+for (const [welche, L] of [['Jede Region (mit echter Grafik)', REGIONEN], ['Jede Prüfregion', PRUEF]]) test(welche + ' zeichnet Garten, Haus und Figur ohne Fehler', async ({ browser }) => {
   const html = einbauen(fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html'), 'utf8'));
-  for (const region of [...REGIONEN, ...PRUEF]) { // eigener Speicher je Region: beim Verlassen schreibt das Spiel sein Profil
+  for (const region of L) { // eigener Speicher je Region: beim Verlassen schreibt das Spiel sein Profil
     const c = await browser.newContext({ serviceWorkers: 'block' }), page = await c.newPage();
     await page.route(/index\.html/, (r) => r.fulfill({ contentType: 'text/html', body: html }));
     await page.addInitScript((k) => localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: k, st: {} })), region);
