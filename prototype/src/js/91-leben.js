@@ -8,20 +8,26 @@ SAYS.jacke_aus = ['Die Jacke kann wieder in den Schuppen.', 'Ah, es ist wieder a
 const wpick = (c) => { const sum = c.reduce((s, x) => s + x[1], 0); let r = Math.random() * sum; for (const x of c) { r -= x[1]; if (r <= 0) return x[0]; } return c[0][0]; };
 // Gesten im Stand: umschauen, mit dem Fuß scharren, strecken und gähnen, kurz aufs Handy schauen
 // Buch, Notizblock, Werkzeug prüfen und Blick in die Ferne seit Etappe F4; was wann vorkommt, sagt REG.gesten
-const IA = { look: 2600, scrape: 1500, stretch: 2000, phone: 3600, buch: 6400, notiz: 4200, werkzeug: 3200, ferne: 3400 };
+const IA = { look: 2600, scrape: 1500, stretch: 2000, phone: 3600, buch: 6400, notiz: 4200, werkzeug: 3200, ferne: 3400, rauch: 9000 };
+// Rauchen (23): nur ein Bild, von Haus aus aus. Was es wann wo gab, sagt ZEIT; vor den Spaniern ein Rohr mit Tabak statt der Zigarette
+const RAUCH = { zigarette: { n: 'Zigarette', tool: () => (REG.welt === 'mesoamerika' && REG.jahr < 1525 ? 'rohr' : 'zigarette') }, joint: { n: 'Joint', tool: () => 'joint' } };
+const rauchWahl = () => ['aus'].concat(zeitListe('rauch:', Object.keys(RAUCH))), rauchAn = () => rauchWahl().indexOf(st.rauch) > 0;
+const rauchN = () => (!rauchAn() ? 'aus' : RAUCH[st.rauch].tool() === 'rohr' ? 'Tabakrohr' : RAUCH[st.rauch].n);
+ACT.rauch = () => { const L = rauchWahl(); st.rauch = L[(Math.max(0, L.indexOf(st.rauch)) + 1) % L.length]; if (rauchAn()) { FIG.ia = null; FIG.iaT = 0; } save(); ACT.sysMenu(); };
 const GESTE0 = [{ k: 'look', p: 1 }, { k: 'scrape', p: 0.6 }, { k: 'stretch', p: 0.4 }];
 // Wetter und Ort der Figur, danach die passenden Gesten [Art, Gewicht]; was getragen wird, sperrt Gesten mit den Händen
 const gesteWo = () => (FIG.look && FIG.look.plan ? 'beet' : GARD.trees.some((T) => Math.hypot(T.x - FIG.x, T.z - FIG.z) < 1.6) ? 'baum' : Math.hypot(SHED.x - FIG.x, SHED.z - FIG.z) < SHED.w ? 'schuppen' : '');
 const gestenJetzt = (std = new Date().getHours()) => {
   const tx = WX.tmax[dI(Math.floor(st.day))], nass = wxNow.rain > 0 || wxNow.snow > 0, wo = gesteWo(), wt = { regen: nass, trocken: !nass, heiss: !nass && tx > 26, kalt: tx < 5 };
   const frei = (g) => (!g.wetter || wt[g.wetter]) && (!g.ort || g.ort === wo) && (g.von == null || std >= g.von) && (g.bis == null || std < g.bis) && !(nass && (g.k === 'buch' || g.k === 'notiz')) && !(FIG.carry && !['look', 'scrape'].includes(g.k));
-  const c = (REG.gesten || GESTE0).filter((g) => gabEs('geste:' + g.k) && frei(g)).map((g) => [g.k, g.p != null ? g.p : 1]); return c.length ? c : [['look', 1]];
+  const c = (REG.gesten || GESTE0).filter((g) => gabEs('geste:' + g.k) && frei(g)).map((g) => [g.k, g.p != null ? g.p : 1]); if (rauchAn() && !nass && !FIG.carry) c.push(['rauch', 1.2]); return c.length ? c : [['look', 1]];
 };
 const idleFrame = (t) => {
   const a = FIG.ia, el = t - a.t0; if (el > IA[a.k]) { FIG.ia = null; return null; }
   if (a.k === 'look') return ['look', el < 800 ? 0 : el < 1500 ? 2 : el < 2300 ? 1 : 3];
   if (a.k === 'scrape') return ['scrape', Math.floor(el / 125) % 4];
   if (a.k === 'stretch') return ['stretch', el < 1100 ? 0 : 1];
+  if (a.k === 'rauch') { const q = el % 3000; return ['rauch', q < 900 ? 0 : q < 1700 ? 1 : q < 2300 ? 2 : 3]; }
   return [a.k, Math.floor(el / (a.k === 'buch' ? 1600 : a.k === 'notiz' ? 260 : 700)) % 2];
 };
 const toShed = (t, q, line) => { if (st.lvl !== 'garden') return false; // in der Beet-Ansicht nicht aus dem Bild laufen: gleich umziehen

@@ -22,7 +22,7 @@ const ownTort = () => (GARD.pets || []).find((p) => p.sp === 'schildkroete') || 
 const tortWach = (d) => dI(d) >= TORTWACH[0] && dI(d) <= TORTWACH[1];
 const animTort = (t, dt) => {
   const o = ownTort(), T = TORT, d = Math.floor(st.day);
-  if (!o || !isCozy() || st.roots || !tortWach(d)) { T.m.visible = false; return; }
+  if (!o || !tierDa() || !tortWach(d)) { T.m.visible = false; return; }
   if (!T.m.visible) { const q = nearestFree(LAWN.x + LAWN.w * 0.12, LAWN.z + LAWN.d * 0.1); [T.x, T.z] = q >= 0 ? gPos(q) : [LAWN.x, LAWN.z]; T.path = []; T.st = 'sit'; T.next = t + 2500; }
   let pose = 'sit', f = 0;
   if (st.speed >= 0.9 || czSkip) { T.path = []; T.st = 'sit'; }

@@ -192,7 +192,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `cats` | ja, eigener Wert | Nachbarskatzen, die zu Besuch kommen; `[]` = keine |
-| `pets` | ja, eigener Wert | Haustiere: erlaubte `arten`, Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere |
+| `pets` | ja, eigener Wert | Haustiere: erlaubte `arten`, `rassen` = Hunderassen zur Auswahl (`HUNDRASSE`), Startliste, Voreinstellung, Namenslisten je Art, `besuch` = erlaubte Besuchstiere |
 
 ### Figur
 | Feld | Pflicht | Bedeutung |
@@ -202,6 +202,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | `names` | ja, eigener Wert | Namensliste der Figur für den Namenswürfel, passend zu Region und Zeit |
 | `schneemann` | freiwillig | Schneemann aus zwei oder drei Kugeln; fehlt das Feld, sind es drei (`91d-winter-wasser.js`) |
 | `gesten` | ja, darf erben | Leerlauf-Gesten mit Gewicht `p`, Uhrzeit `von`/`bis`, Wetter und Ort. Handy (`phone`) nur in der Gegenwart (E10) |
+| `gefaess` | ja, eigener Wert | Worin geerntet wird: im Beet und vom Baum (Katalog `GEFAESS`, 82g-gefaess.js); zu sehen an der Figur, in den Zeichen und vor dem Schuppen |
 | `pause` | ja, eigener Wert | Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche; `nur`: Sprüche (Nummer ab 0), die nur im `schatten`, wenn es `warm` ist oder an einem Platz passen |
 
 ### Bauten

@@ -543,12 +543,7 @@ const NATIV_PUP = (() => {
         for (let q = 0; q < 6; q++) { const k = (q * 7 + c.f * 4) % 40; g.beginPath(); g.arc(px + 28 + k * 0.25 + (q % 2) * 2, py + 2 + k * 1.15, 2.0 - k * 0.018, 0, Math.PI * 2); g.fill(); }
       }
     } else if (c.pose === 'basket' && !isBack) {
-      const yb = ty + 38;
-      g.strokeStyle = P.leather; g.lineWidth = 3.4; g.beginPath(); g.arc(cx + (isSide ? 12 : 0), yb, 16, Math.PI, 0); g.stroke();
-      g.fillStyle = P.red; g.beginPath(); g.arc(cx - 7 + (isSide ? 12 : 0), yb - 1, 5.5, 0, Math.PI * 2); g.fill();
-      g.fillStyle = P.greenL; g.beginPath(); g.arc(cx + 5 + (isSide ? 12 : 0), yb - 3, 5.5, 0, Math.PI * 2); g.fill();
-      g.fillStyle = TOPF.lehm; rrect(g, cx - 20 + (isSide ? 12 : 0), yb, 40, 20, 6); g.fill();
-      g.fillStyle = TOPF.bronze; g.fillRect(cx - 20 + (isSide ? 12 : 0), yb + 7, 40, 2.5); g.fillRect(cx - 20 + (isSide ? 12 : 0), yb + 13, 40, 2.5);
+      gefaessMalen(g, c.tool || gefaessArt(), cx + (isSide ? 12 : 0), ty + 38, 1.5, [P.red, P.greenL]); // je Region ein anderes Gefäß (82g-gefaess.js)
     } else if (c.pose === 'dig') {
       const sx = cx + 27, dy = [0, 8, 4, -12][Math.floor(Math.abs(c.f)) % 4];
       g.strokeStyle = TOOLC.holz; g.lineWidth = 4.5; g.lineCap = 'round';
@@ -595,13 +590,14 @@ const NATIV_PUP = (() => {
   // andere Knie hebt sich, 1 und 3: Körper hochgedrückt. Oben (reach) hält links fest, rechts arbeitet; ohne Leiter hängt der linke Arm herunter
   const HOLM = 27, KNIE = 26;
   const steigArm = (c, sd) => { const f = Math.floor(Math.abs(c.f)) % 4;
+    if (c.pose === 'basket') return ['b', 'qb', 's'].includes(c.angle) ? null : [25, 48]; // beide Hände am Gefäß
     if (c.pose === 'climb') return [HOLM, f % 2 ? (sd > 0) === (f === 1) ? -14 : 2 : (sd > 0) === (f === 0) ? -30 : 6];
     if (c.pose === 'reach') return sd > 0 ? [HOLM + 3 + (f % 2) * 3, -46 + (f % 2) * 6] : c.leiter ? [HOLM, -4] : null; return null; };
   const steigBein = (c, i) => (c.pose === 'climb' ? (Math.floor(Math.abs(c.f)) % 4 === (i ? 2 : 0) ? KNIE : 0) : 0);
   const drawSteigArm = (g, c, cx, ty, ax, sd, q) => { const hx = cx + sd * q[0], hy = ty + q[1], d = Math.hypot(hx - ax, hy - ty - 14); armTo(g, c, ax, ty + 14, hx, hy, sd * Math.sqrt(Math.max(16, 20 * 20 - d * d / 4)), false); };
   // Welche Haltung nimmt den rechten Arm für einen Griff? Punkte passen zu drawTool (64-figur.js): Schirmstock und Mähergriff
   const GRIFF = { schirm: [46.5, 90], push: [38, 136] };
-  const griffArt = (c) => (['walk', 'idle', 'look', 'scrape'].includes(c.pose) ? (c.hold === 'schirm' || c.hold === 'push' ? c.hold : '') : ['phone', 'buch', 'notiz', 'werkzeug', 'ferne'].includes(c.pose) && c.angle !== 'b' && c.angle !== 'qb' ? c.pose : '');
+  const griffArt = (c) => (['walk', 'idle', 'look', 'scrape'].includes(c.pose) ? (c.hold === 'schirm' || c.hold === 'push' ? c.hold : '') : ['phone', 'buch', 'notiz', 'werkzeug', 'ferne', 'rauch'].includes(c.pose) && c.angle !== 'b' && c.angle !== 'qb' ? c.pose : '');
   const drawGriff = (g, c, cx, ty) => {
     const k = griffArt(c); if (!k) return;
     const side = c.angle === 's', sx = side ? cx - 1 : cx + 21, sy = ty + 13;
@@ -633,6 +629,17 @@ const NATIV_PUP = (() => {
       g.save(); g.translate(hx, hy2); g.rotate(a); g.lineCap = 'round'; g.strokeStyle = '#c85a46'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(-3, 7); g.lineTo(0, -3); g.moveTo(4, 7); g.lineTo(0, -3); g.stroke();
       g.strokeStyle = '#8b98a0'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -4); g.lineTo(-3, -15); g.moveTo(0, -4); g.lineTo(4, -14); g.stroke(); g.restore();
       armTo(g, c, sx, sy, hx, hy2 + 3, side ? 9 : -12); return;
+    }
+    if (k === 'rauch') { // Bild 0 Hand unten, 1 am Mund mit heller Glut, 2 und 3 Hand unten, Rauch steigt auf
+      const oben = c.f === 1, mx = cx + (side ? 27 : 10), my = ty - 9, hx = oben ? mx + 9 : cx + (side ? 20 : 31), hy2 = oben ? my + 5 : ty + 38, rohr = c.tool === 'rohr', joint = c.tool === 'joint';
+      const [x0, y0, x1, y1] = oben ? [mx, my, mx + (rohr ? 22 : 14), my - 2] : [hx + 1, hy2 + 2, hx + (rohr ? 20 : 13), hy2 - 3];
+      armTo(g, c, sx, sy, hx, hy2, oben ? (side ? 13 : 14) : 7);
+      g.save(); g.lineCap = 'round'; g.strokeStyle = rohr ? TOPF.bronze : TOPF.schnee; g.lineWidth = rohr ? 4 : joint ? 3.8 : 3; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+      if (!rohr && !joint) { g.strokeStyle = TOPF.lehm; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + (x1 - x0) * 0.3, y0 + (y1 - y0) * 0.3); g.stroke(); }
+      g.fillStyle = oben ? TOPF.zinnober : TOPF.terrakotta; g.beginPath(); g.arc(x1 + 1, y1, oben ? 2.6 : 2, 0, 7); g.fill();
+      g.fillStyle = TOPF.schnee; const wolke = (x, y, r, a) => { g.globalAlpha = a; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+      wolke(x1 + 3, y1 - 9, 2.4, 0.6); wolke(x1 + 1, y1 - 16, 3, 0.4); if (c.f > 1) { const w = c.f - 2; wolke(mx + 11 + w * 7, my - 3 - w * 6, 5 + w * 2, 0.7 - w * 0.2); wolke(mx + 20 + w * 8, my - 8 - w * 7, 6.5 + w * 2, 0.5 - w * 0.2); }
+      g.restore(); return;
     }
     if (k === 'ferne') { // flache Hand als Schirm an der Stirn, Ellbogen außen
       const hx = cx + (side ? 21 : 25), hy2 = ty - 27 + (c.f % 2) * 0.6;

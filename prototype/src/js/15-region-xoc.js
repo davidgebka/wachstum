@@ -100,6 +100,7 @@ wege: [
     ['Willkommen in Xochimilco', 'Hochtal von Mexiko, 1490. Die Beete liegen als schmale Streifen im See, gebaut aus Rohr und Schlamm. Auf Spanisch heißen sie später Chinampas.'],
     ['Der Kanal ernährt den Garten', 'Die Beete ziehen ihr Wasser von unten. Gedüngt wird mit Schlamm: Tippe auf das Boot, fahr hinaus und schöpf ihn vom Grund. Das hält auch den Kanal frei. Nur in der Trockenzeit gießt du mit der Schale nach.']
   ],
+  gefaess: { beet: 'palmkorb', baum: 'tragnetz' }, // worin geerntet wird (82g-gefaess.js)
   pause: {
     n: 'Pause am Kanal', kopf: 'Etwas Kühles trinken', ort: ['bank', 'schwelle'], heiss: ['schwelle', 'bank'], regen: ['schwelle'], schatten: 25, dauer: [20, 42],
     essen: ['tortilla', 'tamal', 'kaktusfeige'], trinken: ['atole', 'kalebasse'],

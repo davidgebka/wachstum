@@ -166,7 +166,7 @@ const czPickShow = (b, k, from) => {
   const got = {}; st.pick.slice(n0).forEach((p) => { got[p.k] = (got[p.k] || 0) + p.kg; });
   const pos = from || { x: b.x, z: b.z }, cols = Object.keys(got).map((x) => COL[x] || MOEBS.ballStandard);
   flyFruit(pos.x, isT ? 1.4 : b.h + 0.15, pos.z, cols, Math.min(9, 3 + Math.round(kg0 * (isT ? 0.6 : 1.5)))); pling();
-  figDo(from || (isT ? treeSpot(b) : bedSpot(b)), 'basket', pickSay(kg0, r), '<span class="fxB">' + basketSVG(cols[0]) + '</span>' + fxWort(Object.keys(got).length === 1 ? kg(kg0) + ' kg ' + nmK(Object.keys(got)[0]) : kg(kg0) + ' kg geerntet'), isT ? 'Tpick' : undefined);
+  figDo(from || (isT ? treeSpot(b) : bedSpot(b)), 'basket', pickSay(kg0, r), '<span class="fxB">' + basketSVG(cols[0], isT) + '</span>' + fxWort(Object.keys(got).length === 1 ? kg(kg0) + ' kg ' + nmK(Object.keys(got)[0]) : kg(kg0) + ' kg geerntet'), isT ? 'Tpick' : undefined);
   // Rekord: die größte Ernte einer Sorte auf einmal (erst ab der zweiten Ernte)
   wishHarvest(got);
   Object.entries(got).forEach(([x, v]) => { const pr = st.rec[x]; if (pr && pr >= 0.3 && v > pr + 0.1) toast('Rekord: ' + kg(v) + ' kg ' + nmK(x) + ' auf einmal!'); if (!pr || v > pr) st.rec[x] = +v.toFixed(2); });
@@ -179,10 +179,8 @@ const czTapRipe = (c) => {
 };
 // Kiste vor dem Schuppen: füllt sich mit dem, was im Korb ist
 const crate = new THREE.Group(); crate.visible = false; propsG.add(crate);
-{ const wood = lam(MOEBS.holzTon, { map: woodT }), dark = lam(MOEBS.holzDunkel);
-  const base = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.04, 0.32), dark); base.position.y = 0.02; crate.add(base);
-  [[0, 0.16, 0.24, 0.46, 0.02], [0, -0.16, 0.24, 0.46, 0.02], [0.23, 0, 0.24, 0.02, 0.32], [-0.23, 0, 0.24, 0.02, 0.32]].forEach(([x, z, h, w, d]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wood); m.position.set(x, h / 2, z); crate.add(m); }); }
-const crateFruit = []; { const g = new THREE.SphereGeometry(0.055, 10, 8); for (let i = 0; i < 12; i++) { const m = new THREE.Mesh(g, lam(MOEBS.ball)); m.position.set(-0.15 + (i % 4) * 0.1, 0.1 + Math.floor(i / 8) * 0.07, -0.08 + (Math.floor(i / 4) % 2) * 0.13 + (i >= 8 ? 0.06 : 0)); m.visible = false; crate.add(m); crateFruit.push(m); } }
+gefaessBau(crate, gefaessArt());
+const crateFruit = []; { const g = new THREE.SphereGeometry(0.055, 10, 8); for (let i = 0; i < 12; i++) { const m = new THREE.Mesh(g, lam(MOEBS.ball)); m.position.set(-0.15 + (i % 4) * 0.1, 0.1 + Math.floor(i / 8) * 0.07, -0.08 + (Math.floor(i / 4) % 2) * 0.13 + (i >= 8 ? 0.06 : 0)); if (['korb', 'sack'].includes(GEFAESS[gefaessArt()].form)) { m.position.multiplyScalar(0.72); m.position.y += 0.1; } m.visible = false; crate.add(m); crateFruit.push(m); } }
 const updCrate = () => {
   const hk = {}; st.pick.forEach((p) => { if (p.y === st.year) hk[p.k] = (hk[p.k] || 0) + p.kg; });
   const tot = Object.values(hk).reduce((s, v) => s + v, 0), n = tot > 0.01 ? Math.min(12, Math.max(1, Math.round(tot * 1.2))) : 0, ks = Object.keys(hk).sort((a, b) => hk[b] - hk[a]);

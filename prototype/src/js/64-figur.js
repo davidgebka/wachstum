@@ -665,7 +665,7 @@ const figTick = (t, dt) => {
   if (act === 'climb' && FIG.climb) [pose, f, lift] = climbAt(t - FIG.act.t0, FIG.climb), back = true;
   const blink = (pose === 'idle' || pose === 'sit') && !FIG.back && !REDUCE && t % 3900 < 140;
   const hold = FIG.carry === 'schirm' ? (rainWear() === 'schirm' ? 'schirm' : '') : (FIG.carry === 'maeher' && (moving || FIG.mow) && !kraut()) || (FIG.carry === 'karre' && moving) ? 'push' : '';
-  const tool = pose === 'rake' && KANU.st ? 'stake' : pose === 'dig' ? (FIG.carry === 'karre' ? 'spaten' : FIG.carry) : pose === 'water' && FIG.carry === 'schlauch' ? 'hose' : pose === 'reach' && FIG.climb ? (FIG.climb.pick ? 'pick' : FIG.climb.schere && gabEs('schere') ? 'schere' : '') : '';
+  const tool = pose === 'rake' && KANU.st ? 'stake' : pose === 'dig' ? (FIG.carry === 'karre' ? 'spaten' : FIG.carry) : pose === 'water' && FIG.carry === 'schlauch' ? 'hose' : pose === 'reach' && FIG.climb ? (FIG.climb.pick ? 'pick' : FIG.climb.schere && gabEs('schere') ? 'schere' : '') : pose === 'basket' ? gefaessArt(FIG.act && FIG.act.what === 'Tpick') : pose === 'rauch' ? RAUCH[st.rauch].tool() : '';
   const puppe = PUPPE.an && !PUPPE.fehler; // Vektorpuppe statt Sprite (nur Stil mit puppeAn)
   const angLive = NATIV_PUP_AN ? (back ? (moving && Math.abs(Math.sin(FIG.dir)) < 0.85 ? 'qb' : 'b') : (moving && Math.abs(Math.sin(FIG.dir)) < 0.62 ? 's' : 'q')) : '';
   const tx = puppe ? null : texChr(pose, f, back, blink, { jacket: FIG.jacket && rainWear() !== '', hold, tool, leiter: !!FIG.climb, rast: pose === 'sit' ? RAST.kit : '', boden: pose === 'sit' && !FIG.seat, angle: angLive || undefined }); if (tx && chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }

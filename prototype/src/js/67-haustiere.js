@@ -19,6 +19,8 @@ const petCatTex = (fur, pose) => {
 };
 PETSP.katze.draw = (g, p) => withCatPal(p.fur, () => drawCat(g, 'sit', 0));
 
+// Haustiere sind in Gärtnern und beim Planen zu sehen, nur nicht beim Umbauen und in der Wurzelansicht
+const tierDa = () => !st.roots && !st.gedit && !!SIM;
 // Laufzustand je eigener Katze, in der Reihenfolge der Katzen in GARD.pets
 const PCAT = [];
 const pcatOf = (i) => PCAT[i] || (PCAT[i] = { m: mkFlat(...KATZG), x: 0, z: 0, st: 'sit', act: null, path: [], walk: 0, t0: 0, next: 0, day: -1, todo: [], heartT: 0 });
@@ -38,7 +40,7 @@ const pcatPlanDay = (P, i, d) => {
   if (c) P.todo.push(['dig', c.x, c.z + c.b.d / 2 + 0.1]);
 };
 const animPetCats = (t, dt) => {
-  const cats = ownCats(), on = cats.length > 0 && isCozy() && !st.roots && !!SIM;
+  const cats = ownCats(), on = cats.length > 0 && tierDa();
   PCAT.forEach((P, i) => { if (!on || i >= cats.length) P.m.visible = false; });
   if (!on) return;
   const d = Math.floor(st.day), fast = st.speed >= 0.9 || !!czSkip;
@@ -93,7 +95,7 @@ const petOpts = () => {
     return '<section class="petBox" data-sp="' + p.sp + '"><div class="chrRow"><span>' + S.n + '</span><div class="chrOpts">' + btn('on', '0', S.n + ' abgeben', false) + '</div></div>'
       + '<div class="dogEd"><canvas id="' + id + 'Prev" width="256" height="192" aria-label="Vorschau: ' + esc(p.n) + '"></canvas><div>'
       + '<label class="chrRow"><span>Name</span><input id="' + id + 'Name" maxlength="18" data-' + S.pre + 'n="' + i + '" value="' + esc(p.n) + '"></label>'
-      + S.opts.map(([k, lab, kind, list]) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + list.map(([v, l]) => btn(k, v, l, p[k] === v, kind === 'bild')).join('') + '</div></div>').join('')
+      + S.opts.map(([k, lab, kind, list]) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + list.map(([v, l]) => btn(k, v, l, (p[k] || (S.leer && S.leer[k])) === v, kind === 'bild')).join('') + '</div></div>').join('')
       + '</div></div><div class="note">' + S.note + '</div></section>';
   }).join('');
   const add = petArten().filter((sp) => GARD.pets.length < PETMAX && GARD.pets.filter((p) => p.sp === sp).length < PETSP[sp].max)
@@ -121,7 +123,7 @@ const petBind = (box, again) => {
     box.querySelectorAll('[data-' + x + 'k]').forEach((b) => {
       b.onclick = () => {
         const k = b.getAttribute('data-' + x + 'k'), v = b.getAttribute('data-' + x + 'v'), i = +b.getAttribute('data-' + x + 'i') || 0;
-        if (k === 'on') { if (v === '1') CMD.petAdd(sp); else CMD.petDrop(sp, i); } else CMD.petSet(sp, i, { [k]: v });
+        if (k === 'on') { if (v === '1') CMD.petAdd(sp); else CMD.petDrop(sp, i); } else CMD.petSet(sp, i, k === 'rasse' ? Object.assign({ rasse: v }, HUNDRASSE[v].look) : { [k]: v });
         again();
       };
     });

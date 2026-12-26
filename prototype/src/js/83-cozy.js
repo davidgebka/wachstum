@@ -49,7 +49,6 @@ const moodSVG = (k, s) => {
 // Sterne statt Prozent: dieselbe Ertragsvorschau (evalPlan) wie im Planungsmodus
 const starsN = (yf) => (yf == null ? -1 : yf >= 0.75 ? 3 : yf >= 0.5 ? 2 : yf > 0.15 ? 1 : 0);
 const starSVG = (n) => { if (n < 0) return ''; let s = '<span class="stars" role="img" aria-label="' + n + ' von 3 Sternen">'; for (let i = 0; i < 3; i++) s += '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4-4.9-4.4 6.5-.7z" fill="' + (i < n ? UIC.stern : 'none') + '" stroke="' + UIC.sternRand + '" stroke-width="1.6" stroke-linejoin="round"/></svg>'; return s + '</span>'; };
-const basketSVG = (col) => '<svg viewBox="0 0 32 28" width="30" height="26" aria-hidden="true"><circle cx="11" cy="9" r="4.5" fill="' + col + '"/><circle cx="18" cy="7.5" r="4.5" fill="' + col + '"/><circle cx="23" cy="10" r="4" fill="' + col + '" opacity=".85"/><path d="M3 11h26l-3 14H6z" fill="' + UIC.korbBraun + '"/><path d="M5 15h22M6 19h20M8 11l2 14M16 11v14M24 11l-2 14" stroke="' + UIC.korbHenkel + '" stroke-width="1.2"/><path d="M8 11c0-7 16-7 16 0" stroke="' + UIC.korbHenkel + '" stroke-width="1.8" fill="none"/></svg>';
 let czPick = false, czAll = false;
 const czStage = (c, d) => { const p = phaseOf(c, d), nx = c.plan.find((q) => q.a > d); return p ? stageText(c, d).replace(/ · BBCH.*$/, '') : nx ? 'bald: ' + nmK(nx.k) + ' ab ' + fmt(nx.a) : 'wartet auf Samen'; };
 // Woran man die Reife erkennt (Spieletest 7, Punkt 97), höchstens zwei auf einmal
@@ -95,7 +94,7 @@ const czTasksAll = (d) => {
   const out = openTasks(d).filter((t) => !t.h && !(t.tr && !t.act && /pflücken/.test(t.t)) && !(t.act === 'comp' && BEDS[t.b] && heapLeft(d) < compNeed(BEDS[t.b]))).map(czTaskOf);
   GARD.trees.forEach((tr) => { const r = ripeTree(tr, d); if (r.length) out.push({ key: 'pickT|' + tr.id, tr: tr.id, b: -1, act: 'harvestT', ks: [r[0][0]], icon: 'ripe', btn: 'Ernten', w: 8, sig: 'T|' + tr.id + '|harvest', line: OBST[tr.art].baum + ': ' + nmK(r[0][0]) + ' sind reif' }); });
   BEDS.forEach((b) => { const r = ripeIn(b, d); if (r.length) out.push({ key: 'pick|' + b.id + '|' + r.map(([k]) => k).join(''), b: b.n, act: 'harvest', ks: r.map(([k]) => k), icon: 'ripe', btn: 'Ernten', w: 8, sig: b.n + '|harvest|' + r.map(([k]) => k).join(''), line: beetN(b) + ': ' + (r.length > 2 ? nmK(r[0][0]) + ', ' + nmK(r[1][0]) + ' und mehr' : listK(r.map(([k]) => nmK(k)))) + (r.length > 1 ? ' sind' : ' ist') + ' reif' }); });
-  out.push(...nutzTasks(d), ...schuttTasks(d), ...strTasks(d), ...zweckTasks(d), ...landTasks(), ...empfTasks(d));
+  out.push(...nutzTasks(d), ...pflegeTasks(d), ...schuttTasks(d), ...strTasks(d), ...zweckTasks(d), ...landTasks(), ...empfTasks(d));
   return out.filter((t) => darf(AKTVON[t.act])).sort((a, b) => b.w - a.w);
 };
 const czTasks = (d) => czTasksAll(d).slice(0, czLimit());
@@ -317,6 +316,7 @@ const czHarvestBed = (b) => czPickShow(b);
 const czRun = (t) => {
   const b = t.b >= 0 ? BEDS[t.b] : t.bs ? bedById(t.bs[0]) : null, bid = t.bs ? t.bs.join(',') : b ? b.id : '', spot = b ? bedSpot(b) : t.act === 'empty' || t.act === 'mend' ? tankVor() : HEAPACT.includes(t.act) ? heapSpot() : t.act === 'pile' ? pileSpot() : t.act === 'nest' ? nestSpot() : t.pre ? shedSpot() : t.act === 'hummel' ? thOrt(t) : null;
   if (NUTZACT.includes(t.act)) { nutzTun(t); return; }
+  if (t.act === 'ppflege') { pflegeTun(t.sp); return; }
   if (t.act === 'schutt') { schuttTun(); return; }
   if (t.act === 'land') { if (selbst) CMD.land(); else landDialog(); return; }
   if (t.act === 'hydrant' || t.act === 'schenk') { strTun(t); return; }

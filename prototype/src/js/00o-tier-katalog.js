@@ -30,12 +30,15 @@ const TIER_KAT = (() => {
       gestromt: { n: 'gestromt' },
       brust: { n: 'Brustfleck' },
       maske: { n: 'Maske' },
+      locken: { n: 'gelockt' },
     }),
     // Körperplan-Presets für Hund, Katze und künftige regionale Arten
     species: mk({
       dog: { body: 'dog', sit: 'dogSit', belly: 'dog', head: 'dog', muzzle: 'dog', scaleX: 1, scaleY: 1, legH: 1 },
       cat: { body: 'cat', sit: 'catSit', belly: 'cat', head: 'cat', muzzle: 'cat', scaleX: 1, scaleY: 1, legH: 1 },
-      // Vorbereitete regionale Presets (für Etappe 5+):
+      // Hunderassen (16-haustiere.js): gr = Größe im Ganzen, legH = Beinlänge
+      klein: { body: 'dog', sit: 'dogSit', belly: 'dog', head: 'dog', muzzle: 'dog', scaleX: 0.92, scaleY: 1, legH: 0.94, gr: 0.84 },
+      gross: { body: 'dog', sit: 'dogSit', belly: 'dog', head: 'dog', muzzle: 'dog', scaleX: 1, scaleY: 1.06, legH: 1, gr: 1.05 },
       dackel: { body: 'dog', sit: 'dogSit', belly: 'dog', head: 'dog', muzzle: 'dog', scaleX: 1.16, scaleY: 0.86, legH: 0.72 },
       shiba: { body: 'dog', sit: 'dogSit', belly: 'dog', head: 'dog', muzzle: 'dog', scaleX: 0.96, scaleY: 0.98, legH: 1.0, defaultEars: 'steh', defaultTail: 'ringel' },
       fuchs: { body: 'cat', sit: 'catSit', belly: 'cat', head: 'dog', muzzle: 'dog', scaleX: 1.04, scaleY: 0.94, legH: 1.02, defaultEars: 'steh', defaultTail: 'buschig' },
@@ -131,6 +134,7 @@ const NATIV_TIER = (() => {
   };
 
   // Fellmuster direkt auf der Körper-Silhouette
+  let cfgFell = null;
   const drawPattern = (g, pat, bodyPath, dark, light, spots, isCat) => {
     g.save();
     g.clip(bodyPath);
@@ -149,6 +153,10 @@ const NATIV_TIER = (() => {
         g.fill();
       });
     }
+    if (pat === 'locken') {
+      g.strokeStyle = lt(cfgFell || dark, 0.2); g.lineWidth = 1.7;
+      for (let i = 0; i < 22; i++) { const x = -28 + (i % 8) * 8 + (i >> 3) * 3, y = -9 + (i >> 3) * 8; g.beginPath(); g.arc(x, y, 3.1, Math.PI * 0.9, Math.PI * 2.2); g.stroke(); }
+    }
     if (pat === 'brust') {
       g.fillStyle = light;
       g.beginPath(); g.ellipse(22, 3, 10, 11, -0.2, 0, Math.PI * 2); g.fill();
@@ -157,6 +165,7 @@ const NATIV_TIER = (() => {
   };
 
   // Kopf nach Spezies, Stimmung & Extras (funktioniert für Hund, Katze & künftige Arten)
+  let KOPF = null; // Kopffarbe, wenn sie vom Fell abweicht (schwarz-weiß: weißer Hund mit schwarzem Kopf)
   let BAND = null; // Halsband (R2-2.1): Farbe für das Tier, das gerade gezeichnet wird
   const drawHead = (g, spec, opts) => {
     const { x, y, fur, dark, light, earCol, innerCol, ink, noseCol, tongueCol, cheekCol, glanzCol, ears, mood, isCat, spots, mask, rot } = opts;
@@ -173,15 +182,15 @@ const NATIV_TIER = (() => {
     drawEar(g, ears, earUp ? -6 : -7, earUp ? -9 : -5, dk(earCol, 0.14), dk(innerCol, 0.1), earUp ? -0.24 : 0.28);
 
     // Kopf-Außenkontur (flaches Papier ohne Rand)
-    g.fillStyle = fur;
+    g.fillStyle = KOPF || fur;
     g.fill(headP);
 
     // Gesichtsfleck / Maske / Tigerstreifen auf der Stirn
-    if (mask || (spots && spots[0] === light)) {
+    if (mask || KOPF || (spots && spots[0] === light)) {
       g.save();
       g.clip(headP);
       g.fillStyle = mask ? dark : light;
-      g.beginPath(); g.ellipse(6, -5, 7, 10, 0.15, 0, Math.PI * 2); g.fill();
+      g.beginPath(); if (KOPF) g.ellipse(9, -7, 3.4, 11, 0.5, 0, Math.PI * 2); else g.ellipse(6, -5, 7, 10, 0.15, 0, Math.PI * 2); g.fill();
       g.restore();
     } else if (isCat) {
       g.save();
@@ -250,7 +259,7 @@ const NATIV_TIER = (() => {
 
   // Gemeinsamer Vierbeiner-Zeichner für Hund, Katze und künftige regionale Arten
   const drawQuadruped = (g, cfg) => {
-    BAND = cfg.band || null;
+    BAND = cfg.band || null; KOPF = cfg.kopf || null; cfgFell = cfg.fur;
     const spec = TIER_KAT.species.get(cfg.species) || TIER_KAT.species.get('dog');
     const isCat = !!cfg.isCat;
     const pose = cfg.pose || 'walk';
@@ -263,19 +272,21 @@ const NATIV_TIER = (() => {
     const sitP = p2d(TIER_FORMEN.body[spec.sit]);
     const bellyP = p2d(TIER_FORMEN.belly[spec.belly]);
     const pawLight = light;
-    const pawDark = dk(light, 0.14);
+    const pawDark = dk(light, 0.14), fern = cfg.kopf ? dk(fur, 0.16) : dark; // Beine auf der abgewandten Seite
+    const kurz = (1 - (spec.legH || 1)) * 24; // kurze Beine: Der Rumpf sitzt tiefer
 
     g.save();
+    if (spec.gr) { g.translate(62, 90); g.scale(spec.gr, spec.gr); g.translate(-62, -90); }
     g.lineJoin = 'round';
     g.lineCap = 'round';
 
     if (pose === 'walk' || pose === 'pee') {
       const ph = fi / 4 * Math.PI * 2;
       const s = pose === 'pee' ? 0 : Math.sin(ph);
-      const by = 58 - (pose === 'pee' ? 0 : Math.abs(Math.cos(ph)) * 1.4);
+      const by = 58 + kurz - (pose === 'pee' ? 0 : Math.abs(Math.cos(ph)) * 1.4);
       drawTail(g, tail, 33, by - 5, fur, isCat ? dark : light, 0, s * 0.14);
-      drawLeg(g, 41, by + 6, -s * 7.5, 89.5, dark, pawDark, isCat ? 7.6 : 8.4);
-      drawLeg(g, 77, by + 6, s * 7.5, 89.5, dark, pawDark, isCat ? 7.6 : 8.4);
+      drawLeg(g, 41, by + 6, -s * 7.5, 89.5, fern, pawDark, isCat ? 7.6 : 8.4);
+      drawLeg(g, 77, by + 6, s * 7.5, 89.5, fern, pawDark, isCat ? 7.6 : 8.4);
 
       g.save();
       g.translate(58, by);
@@ -365,7 +376,7 @@ const NATIV_TIER = (() => {
       }
     } else if (pose === 'dig') {
       drawTail(g, tail, 33, 47, fur, isCat ? dark : light, 0.12, fi ? 0.2 : -0.05);
-      drawLeg(g, 40, 56, -4, 89.5, dark, pawDark, isCat ? 7.4 : 8.2);
+      drawLeg(g, 40, 56, -4, 89.5, fern, pawDark, isCat ? 7.4 : 8.2);
       drawLeg(g, 47, 56, 3, 89.5, fur, pawLight, isCat ? 7.4 : 8.2);
       g.save();
       g.translate(60, 58);
@@ -376,7 +387,7 @@ const NATIV_TIER = (() => {
       g.fillStyle = light; g.fill(bellyP);
       g.restore();
 
-      drawLeg(g, 76, 66, fi ? -4 : 6, fi ? 81 : 88.5, dark, pawDark, isCat ? 7.4 : 8.2);
+      drawLeg(g, 76, 66, fi ? -4 : 6, fi ? 81 : 88.5, fern, pawDark, isCat ? 7.4 : 8.2);
       drawLeg(g, 82, 66, fi ? 7 : -3, fi ? 88.5 : 80.5, fur, pawLight, isCat ? 7.4 : 8.2);
 
       drawHead(g, spec, {
@@ -392,7 +403,7 @@ const NATIV_TIER = (() => {
       });
     } else { // belly: auf dem Rücken, freut sich beim Streicheln
       drawTail(g, tail, 36, 80, fur, isCat ? dark : light, -0.78, fi ? 0.18 : -0.08);
-      drawLeg(g, 41, 78, -11 + fi * 2, 60, dark, pawDark, 7.2);
+      drawLeg(g, 41, 78, -11 + fi * 2, 60, fern, pawDark, 7.2);
       g.save();
       g.translate(58, 78);
       g.rotate(-0.06);
@@ -417,10 +428,11 @@ const NATIV_TIER = (() => {
 
   // Öffentliche Drop-in-Signaturen
   const drawDog = (g, o, pose, f) => {
-    const [fur, dark, light, spots] = (typeof DOGFUR !== 'undefined' && DOGFUR[o && o.fur]) || ['#a87447', '#6c4424', '#f2dfc0', null];
-    const hc = (typeof HAUSC !== 'undefined' && HAUSC) || {};
+    const [fur, dark, light, spots, , kopf] = (typeof DOGFUR !== 'undefined' && DOGFUR[o && o.fur]) || ['#a87447', '#6c4424', '#f2dfc0', null];
+    const hc = (typeof HAUSC !== 'undefined' && HAUSC) || {}, R = HUNDRASSE[o && o.rasse] || HUNDRASSE.mix;
     drawQuadruped(g, {
-      species: (o && o.species) || 'dog',
+      kopf,
+      species: R.form || 'dog',
       isCat: false,
       band: typeof halsband === 'function' ? halsband() : null,
       pose,
@@ -431,7 +443,7 @@ const NATIV_TIER = (() => {
       spots,
       ears: (o && o.ears) || 'klapp',
       tail: (o && o.tail) || 'rute',
-      pattern: (o && o.pattern) || (spots ? 'flecken' : 'uni'),
+      pattern: spots ? 'flecken' : R.muster || 'uni',
       ink: hc.hundTinte || roleCol('K', '#2b241d'),
       noseCol: hc.hundTinte || roleCol('K', '#2b241d'),
       innerCol: lt(fur, 0.35),

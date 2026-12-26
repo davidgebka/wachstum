@@ -55,8 +55,8 @@ REGDEF.is = (S) => ({
     { id: 'doppa', n: 'Doppa', fell: 'grau', ch: 'Jägerin', dig: 0.8, p: 18, t: 'Doppa kontrolliert jede Nacht den Sockel nach Mäusen.' }
   ],
   pets: {
-    arten: ['katze', 'hund'], start: [{ sp: 'katze', n: 'Keli', fur: 'grau' }],
-    def: { katze: { n: 'Keli', fur: 'grau' }, hund: { n: 'Snati', fur: 'braun', ears: 'steh' } },
+    arten: ['katze', 'hund'], rassen: ['islandhund'], start: [{ sp: 'katze', n: 'Keli', fur: 'grau' }],
+    def: { katze: { n: 'Keli', fur: 'grau' }, hund: { n: 'Snati', fur: 'braun', ears: 'steh', tail: 'ringel', rasse: 'islandhund' } },
     names: { katze: ['Keli', 'Písl', 'Loppa', 'Mosi', 'Gosi', 'Perla'], hund: ['Snati', 'Tryggur', 'Kátur', 'Perla', 'Skotta', 'Lappi'] }
   },
   names: { figur: ['Guðrún', 'Sigríður', 'Sólveig', 'Ásta', 'Hildur', 'Birna', 'Katrín', 'Þóra', 'Jón', 'Einar', 'Gunnar', 'Sigurjón', 'Ólafur', 'Halldór', 'Blær', 'Kári'] },
@@ -183,6 +183,7 @@ wege: [
     ['Willkommen in Hveragerði', 'Draußen bleibt es auch im Sommer kühl, drinnen wachsen Tomaten und Salat, sogar im dunklen Winter. Das heiße Wasser dafür kommt aus der Erde.'],
     ['Wärme und Licht', 'An der Wand hängt eine Anzeige. Dort verteilst du Wärme und Lampenstunden, wenn du magst. Sonst macht es deine Figur.']
   ],
+  gefaess: { beet: 'klappkiste', baum: 'weidenkorb' }, // worin geerntet wird (82g-gefaess.js)
   pause: {
     n: 'Kaffeepause', kopf: 'Kaffee trinken', ort: ['bank', 'stuhl', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['schwelle', 'bank'], regen: ['bank', 'werkbank', 'schwelle'], schatten: 30, dauer: [22, 44],
     essen: ['rugbraud', 'skyr', 'kleina'], trinken: ['kaffee'],

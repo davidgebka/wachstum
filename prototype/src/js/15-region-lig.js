@@ -86,7 +86,7 @@ REGDEF.lig = (S) => ({
   ],
   // Haustiere (Liguriens Spitzenreiter-Name Lucky, Katzen-Auswahl Moka/Nina/Coco)
   pets: {
-    arten: ['hund', 'katze', 'schildkroete'],
+    arten: ['hund', 'katze', 'schildkroete'], rassen: ['volpino', 'lagotto'],
     start: [{ sp: 'hund', n: 'Lucky', fur: 'braun', ears: 'steh' }],
     def: { hund: { n: 'Lucky', fur: 'braun', ears: 'steh' }, katze: { n: 'Nina', fur: 'weiss' }, schildkroete: { n: 'Tartuca', panzer: 'oliv' } },
     names: { hund: ['Lucky', 'Luna', 'Argo', 'Leo', 'Kira', 'Jack'], katze: ['Nina', 'Coco', 'Oreste', 'Peppino', 'Tigra', 'Briciola'], schildkroete: ['Tartuca', 'Ugo', 'Pina', 'Gina', 'Achille'] }
@@ -100,6 +100,7 @@ REGDEF.lig = (S) => ({
   momente: [[105, 'Artischockenernte'], [175, 'San Giovanni'], [196, 'Trockene Wochen'], [227, 'Ferragosto'], [263, 'Weinlese'], [330, 'Olivenernte']], // Anlässe im Zeitstreifen
   // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
   nutz: {
+    kaninchen: { rasse: 'Graue Kaninchen (coniglio grigio)', t: 'Groß, weich und silbergrau, eine alte Rasse aus dem benachbarten Piemont. Auf der Terrasse brauchen sie vor allem Schatten.', zaun: 'draht', wand: 'schieferblau', dach: 'terrakotta', farben: [['schiefer', 'papier'], ['stroh', 'papier'], ['schiefer', 'creme'], ['holz', 'creme']], namen: ['Fiocco', 'Nuvola', 'Batuffolo', 'Grigina', 'Trifoglio', 'Pepe'] },
     biene: { rasse: 'Ligustica-Bienen', t: 'Die Italienische Biene heißt nach Ligurien: hellgelb, ruhig und besonders fleißig. Im trockenen Sommer findet sie wenig, dafür blüht im Herbst der Erdbeerbaum.', kasten: 'bunt', fleiss: 1.12, kraft: 1.05, schwarm: [0.3, 0.8], milben: 1, frueh: 15, tracht: [[60, 105, 0.6], [112, 150, 1], [152, 184, 0.8], [185, 270, 0.12], [280, 330, 0.4]], ernte: [[135, 165], [186, 222]] },
     ziege: { rasse: 'Capra ligure', t: 'Klettert auf jede Mauer und frisst, was sonst keiner will. Früher standen auf fast jeder Terrasse ein paar Ziegen.', zaun: 'rohr', milch: 1, farben: [['bronze', 'papier'], ['schnee', 'sand'], ['dunkelholz', 'lehm']], namen: ['Bianca', 'Stella', 'Nocciola', 'Gina', 'Perla', 'Luna'] },
     huhn: { rasse: 'Livorneser Hühner', t: 'Die Livornese kommt aus der Toskana gleich nebenan: leicht, flink und fleißig. Sie legt weiße Eier und fliegt gern einmal über den Zaun.', farben: [['schnee', 'schnee', 'ocker'], ['bronze', 'ocker', 'ocker', 'tinte']], ei: 'schnee', stall: 'stein', zaun: 'rohr', feind: 'ein Fuchs', namen: ['Gina', 'Carlotta', 'Pina', 'Bianca', 'Rosetta', 'Nella', 'Lella', 'Teresa'] }
@@ -255,6 +256,7 @@ wege: [
     { k: 'mehlschw', n: 'Mehlschwalbe (Balestruccio)', p: regMon([4, 5, 6, 7, 8, 9], 0.3, 0), wo: 'luft', pt: 2, t: 'Klebt Lehmnester unter Vorsprünge der Steinhäuser und jagt über der Küste.' }
   ],
   // Regionale Pause (A5): Mokka & Focaccia im Schatten der Pergola & Oliven
+  gefaess: { beet: 'holzkiste', baum: 'weidenkorb' }, // worin geerntet wird (82g-gefaess.js)
   pause: {
     nur: { 1: 'schatten', 3: 'warm' }, n: 'Mokka-Pause', kopf: 'Mokka trinken', ort: ['bank', 'stuhl', 'mauer', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['baum', 'mauer', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 24, dauer: [24, 46],
     essen: ['focaccia', 'kaese'], trinken: ['moka'],

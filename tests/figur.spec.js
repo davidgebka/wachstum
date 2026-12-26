@@ -651,3 +651,14 @@ test('Große Werkzeuge holt die Figur aus dem Schuppen, Kleinzeug trägt sie am 
   expect(await page.evaluate(() => window.__api.chrDraw.BIGT.cut)).toBeUndefined();
   expect(errors).toEqual([]);
 });
+
+test('Rauchen: von Haus aus aus, nur was es dort gab, nie im Regen; Erntegefäß je Region aus dem Paket (23, N10)', async () => {
+  const beet = new Set();
+  for (const region of REGIONEN) {
+    const r = await rechner({ region }).evaluate(() => window.__E("(() => { const hat = () => gestenJetzt(12).some((g) => g[0] === 'rauch'), aus = [st.rauch, hat()]; wxNow.rain = wxNow.snow = 0; st.rauch = 'zigarette'; const an = hat(), n = rauchN(); wxNow.rain = 3; const nass = hat(); wxNow.rain = 0; st.rauch = 'joint'; return { aus, an, n, nass, joint: hat(), wahl: rauchWahl(), g: REG.gefaess && [gefaessArt(), gefaessArt(true)], echt: !!REG.gefaess && Object.values(REG.gefaess).every((k) => GEFAESS[k] && gabEs('gefaess:' + k)) }; })()"));
+    expect(r.aus, region).toEqual(['aus', false]); expect(r.an, region).toBe(true); expect(r.nass, region).toBe(false); expect(r.joint, region).toBe(r.wahl.includes('joint'));
+    if (region === 'jp') expect(r.wahl).toEqual(['aus', 'zigarette']); if (region === 'xoc') expect(r.n).toBe('Tabakrohr');
+    expect(r.echt, region).toBe(true); beet.add(r.g[0]);
+  }
+  expect(beet.size).toBe(REGIONEN.length);
+});

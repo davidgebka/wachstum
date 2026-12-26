@@ -5,19 +5,28 @@
 // in 67-haustiere.js) und die Prüfung beim Laden (san). Zeichnung und Bewegung stehen in 67-hund.js (Hund) und
 // 67-haustiere.js (Katze), die Wirkung im Modell in 41-schaeden.js, jeweils mit Begründung.
 // GARD.dog bleibt als Spiegel des ersten Hundes (oder false), damit ältere Stände und Versionen ihn weiter lesen.
-//
-// Vorgesehene weitere Arten (noch nicht gezeichnet, kommen mit den Paketen):
-//  - kaninchen: lebt im Gehege, frisst Grasschnitt und Möhrenkraut, sein Mist geht in den Kompost (Wirkung: Grasschnitt weg, Dünger)
-//  - kaefer: Nashornkäfer im Terrarium, ein Sommertier der Kinder in Japan (keine Wirkung im Beet)
-//  - goldfisch: Goldfische im Teich (Wirkung auf Mücken und Algen, braucht den Teich aus 42-teich.js)
-//  - rassen: Volpino und Lagotto (Ligurien), Shiba (Japan) als Voreinstellungen der Art hund
+// Kaninchen wohnen in einem Gehege und stehen deshalb bei den Tieren mit Stall (28n9-kaninchen.js). Pflege der Haustiere: 67e-tierpflege.js.
 const PETMAX = 3;
 const HAUSC = STYLE.g('haustiere'); // Fellfarben im Stil-Paket (00b-stil-tiere.js)
 const DOGFUR = HAUSC.hundFell;
 const DOGM = 1.55; // eine Größe für alle Hunde (Etappe F2); das Feld „size“ alter Spielstände fällt beim Laden weg
 const DOG0 = { n: 'Fiete', fur: 'braun', ears: 'schlapp', tail: 'rute' };
 const DOGTAIL = [['rute', 'Rute'], ['ringel', 'Ringelschwanz'], ['buschig', 'buschig'], ['stummel', 'Stummel']];
-const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || petDef('hund').n, fur: DOGFUR[o.fur] ? o.fur : petDef('hund').fur, ears: o.ears === 'steh' ? 'steh' : 'schlapp', tail: DOGTAIL.some(([k]) => k === o.tail) ? o.tail : petDef('hund').tail } : null);
+// Hunderassen: form = Körperbau (00o-tier-katalog.js), muster = Zeichnung im Fell, look = so sieht die Rasse meistens aus (danach frei änderbar).
+// Welche es in einer Region gibt, sagt das Paket (pets.rassen). Alte Spielstände haben keine Angabe: Mischling, sieht aus wie immer.
+const HUNDRASSE = kat('HUNDRASSE', {
+  mix: { n: 'Mischling' },
+  dackel: { n: 'Dackel', form: 'dackel', look: { fur: 'braun', ears: 'schlapp', tail: 'rute' } },
+  spitz: { n: 'Spitz', form: 'klein', muster: 'brust', look: { fur: 'schwarz', ears: 'steh', tail: 'buschig' } },
+  volpino: { n: 'Volpino', form: 'klein', look: { fur: 'hell', ears: 'steh', tail: 'buschig' } },
+  lagotto: { n: 'Lagotto', muster: 'locken', look: { fur: 'braun', ears: 'schlapp', tail: 'rute' } },
+  shiba: { n: 'Shiba', form: 'shiba', muster: 'brust', look: { fur: 'braun', ears: 'steh', tail: 'ringel' } },
+  akita: { n: 'Akita', form: 'gross', muster: 'brust', look: { fur: 'hell', ears: 'steh', tail: 'ringel' } },
+  islandhund: { n: 'Islandhund', muster: 'brust', look: { fur: 'braun', ears: 'steh', tail: 'ringel' } },
+  pudel: { n: 'Pudel', form: 'klein', muster: 'locken', look: { fur: 'schwarz', ears: 'schlapp', tail: 'stummel' } }
+});
+const hundRassen = () => { const L = (REG.pets && REG.pets.rassen) || []; return L.length ? ['mix'].concat(L.filter((k) => HUNDRASSE[k])) : []; };
+const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || petDef('hund').n, fur: DOGFUR[o.fur] ? o.fur : petDef('hund').fur, ears: o.ears === 'steh' ? 'steh' : 'schlapp', tail: DOGTAIL.some(([k]) => k === o.tail) ? o.tail : petDef('hund').tail, ...(o.rasse && o.rasse !== 'mix' && HUNDRASSE[o.rasse] ? { rasse: o.rasse } : {}) } : null);
 // Rückfallwerte gelten nur, wenn das Paket nichts angibt: petDef(Art) und petNames(Art) lesen zuerst REG.pets.def und REG.pets.names
 const petDef = (sp) => Object.assign({}, PETSP[sp].def, REG.pets && REG.pets.def && REG.pets.def[sp]);
 const petNames = (sp) => (REG.pets && REG.pets.names && REG.pets.names[sp]) || PETSP[sp].names;
@@ -30,10 +39,12 @@ const sanCat = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || pe
 // opts: [Schlüssel, Beschriftung, 'bild' (das Tier selbst in Klein) oder 'chip' (Textknopf), Auswahl]
 // Hund: nur einer je Garten, denn seine Wirkung (Katzen, Löcher, Flecken) ist je Garten einmal gerechnet. Katze: eine (Etappe F4);
 // alte Spielstände mit zwei Katzen behalten beide (lade = so viele bleiben beim Laden).
+const HUNDOPT = [['fur', 'Fell', 'bild', Object.keys(DOGFUR).map((k) => [k, FELLN[k] || k])], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]], ['tail', 'Schwanz', 'chip', DOGTAIL]];
+const KAEFERC = { rot: ['terrakotta', 'zinnober'], schwarz: ['kohle', 'schiefer'] }; // Panzer und Glanz aus dem Farbtopf
 const PETSP = kat('PETSP', {
   hund: {
-    n: 'Hund', max: 1, id: 'dog', pre: 'd', def: DOG0, san: sanDog, names: ['Fiete', 'Bello'],
-    opts: [['fur', 'Fell', 'bild', Object.keys(DOGFUR).map((k) => [k, FELLN[k] || k])], ['ears', 'Ohren', 'chip', [['schlapp', 'Schlappohren'], ['steh', 'Stehohren']]], ['tail', 'Schwanz', 'chip', DOGTAIL]],
+    n: 'Hund', leer: { rasse: 'mix' }, max: 1, id: 'dog', pre: 'd', def: DOG0, san: sanDog, names: ['Fiete', 'Bello'],
+    get opts() { const R = hundRassen(); return (R.length ? [['rasse', 'Rasse', 'chip', R.map((k) => [k, HUNDRASSE[k].n])]] : []).concat(HUNDOPT); },
     get note() { return (GIBT.katzen ? 'Der Hund verjagt Katzen, dann scharren sie seltener in der Saat. Er gräbt aber auch mal' : 'Der Hund gräbt ab und zu') + ' ein Loch ins Beet (eine Buddelecke hilft)' + (GIBT.rasen ? ', und gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.' : '.'); }
   },
   katze: {
@@ -47,6 +58,13 @@ const PETSP = kat('PETSP', {
     san: (o) => ({ n: cleanTxt(o.n, 18) || petDef('schildkroete').n, panzer: HAUSC.schildPanzer[o.panzer] ? o.panzer : petDef('schildkroete').panzer }),
     opts: [['panzer', 'Panzer', 'bild', Object.keys(HAUSC.schildPanzer).map((k) => [k, k])]],
     note: mj('Die Landschildkröte wandert gemächlich über die Wiese und frisst Löwenzahn. Von November bis März schläft sie eingegraben unter Laub. Im Beet richtet sie nichts an.')
+  },
+  // Nashornkäfer (I15, Japan): wohnt im Glaskasten auf der Veranda, Bild und Jahreslauf in 67f-kaefer.js. Keine Wirkung im Beet.
+  kaefer: {
+    n: 'Nashornkäfer', max: 1, id: 'kaef', pre: 'kf', def: { n: 'Kabuto', panzer: 'rot' }, names: ['Kabuto', 'Taiga', 'Goro'],
+    san: (o) => ({ n: cleanTxt(o.n, 18) || petDef('kaefer').n, panzer: KAEFERC[o.panzer] ? o.panzer : 'rot' }),
+    opts: [['panzer', 'Panzer', 'bild', [['rot', 'rotbraun'], ['schwarz', 'schwarz']]]],
+    note: mj('Der Käfer krabbelt von Ende Juni bis Anfang September im Glaskasten herum, am liebsten abends. Danach wachsen in der feuchten Erde die Larven heran, und im nächsten Sommer kommt wieder einer heraus.')
   }
 });
 // ein Tier prüfen: bekannte Art, Name und Aussehen der Art; sonst null

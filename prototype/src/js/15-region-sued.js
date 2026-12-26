@@ -54,7 +54,7 @@ REGIONS.sued = {
   // (Hund Wolle, schwarz-weiß). Ein Garten mit eigener Liste (GARD.pets) behält sie. def = Voreinstellung je Art beim Aufnehmen,
   // names = Namensvorschläge je Art (ohne Namen aus dem Besuchspool cats; die eigene Katze heißt Minka).
   pets: {
-    arten: ['hund', 'katze'],
+    arten: ['hund', 'katze'], rassen: ['dackel', 'spitz'],
     start: [{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }],
     def: { hund: { n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }, katze: { n: 'Minka', fur: 'weiss' }, schildkroete: { n: 'Schorsch', panzer: 'oliv' } },
     names: { hund: ['Wolle', 'Fiete', 'Bello', 'Emma', 'Balu', 'Rudi'], katze: ['Minka', 'Findus', 'Mohrle', 'Mimi', 'Peterle', 'Socke'], schildkroete: ['Schorsch', 'Frieda', 'Gustl', 'Trudi', 'Anton'] }
@@ -84,6 +84,7 @@ REGIONS.sued = {
   // Nutztiere (28n-nutztiere.js): Arten, die es hier gibt, mit Rasse und Bauweise
   robo: { maeher: { names: ['Mähdusa', 'Schnippel', 'Grasmus', 'Hermes', 'Rosi'] } }, // 28r-roboter.js
   nutz: {
+    kaninchen: { rasse: 'Kleinwidder', t: 'Widder tragen ihre Ohren hängend und sind meistens die Ruhe selbst. In vielen Gärten wohnen sie hinten am Zaun, und die Kinder aus der Nachbarschaft bringen Löwenzahn vorbei.', zaun: 'draht', ohr: 'haenge', wand: 'holz', dach: 'terrakotta', farben: [['schiefer', 'papier'], ['papier', 'schnee', 'holz'], ['bronze', 'creme'], ['kohle', 'schiefer']], namen: ['Flöckchen', 'Hoppel', 'Schnuffel', 'Klopfer', 'Lotte', 'Krümel'] },
     ente: { rasse: 'Indische Laufenten', t: 'Aufrecht wie Flaschen und immer zusammen unterwegs. Bei uns sind sie die bekanntesten Schneckenjäger im Garten.', stall: 'haus', zaun: 'steck', leg: 1, farben: [['schnee', 'schnee'], ['stroh', 'bronze'], ['dunkelholz', 'waldgruen', 'oliv']], namen: ['Paula', 'Emil', 'Trude', 'Wackel', 'Otto', 'Mimi'] },
     biene: { rasse: 'Carnica-Bienen', t: 'Die Kärntner Biene ist in Süddeutschland zu Hause: sanft, früh im Jahr stark und sparsam im Winter.', kasten: 'magazin', fleiss: 1, kraft: 1, schwarm: [0.35, 0.85], milben: 1, tracht: [[98, 135, 1], [136, 160, 0.5], [165, 200, 0.85], [201, 245, 0.22]], ernte: [[140, 175], [190, 222]] },
     schaf: { rasse: 'Ouessant-Schafe', t: 'Die kleinste Schafrasse Europas, kaum kniehoch und leicht genug für einen Garten. Zwei Tiere halten die Wiese kurz.', horn: 1, zaun: 'weide', farben: [['dunkelholz', 'tinte'], ['sand', 'bronze'], ['kohle', 'tinte']], namen: ['Liesel', 'Flöckle', 'Bruno', 'Rosa', 'Moritz', 'Wolke'] },
@@ -216,6 +217,7 @@ wege: [
   // Trockenmauer am Rand (edge); schatten: ab dieser Höchsttemperatur (°C) gilt heiß und die Figur nimmt lieber einen Platz aus heiss (Baum,
   // Dachüberstand); regen: Plätze unter dem Dach bei Regen; dauer: Sekunden Echtzeit am Werktag, am Wochenende oder bei Regen unter
   // dem Dach die zweite Zahl; sprueche: Satz-Liste (Schlüssel rast in 64-sprueche.js); kopf: Beschriftung im Menü der Figur.
+  gefaess: { beet: 'weidenkorb', baum: 'sack' }, // worin geerntet wird (82g-gefaess.js)
   pause: {
     n: 'Vesper', kopf: 'Vesper machen', ort: ['werkbank', 'schwelle', 'rasenrand', 'mauer', 'bank', 'stuhl'], heiss: ['baum', 'werkbank', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 25, dauer: [26, 48],
     essen: ['brot', 'radi', 'brezel', 'speck', 'kaese'], trinken: ['most', 'apfelsaft'],

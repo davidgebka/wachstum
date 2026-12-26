@@ -53,7 +53,7 @@ REGDEF.nyc = (S) => ({
     { id: 'smokey', n: 'Smokey', fell: 'grau', ch: 'Jägerin', dig: 0.8, p: 18, t: 'Smokey hält die Ratten im Hof in Schach. Dafür bekommt sie vom Fischhändler die Köpfe.' }
   ],
   pets: {
-    arten: ['katze', 'hund'], start: [],
+    arten: ['katze', 'hund'], rassen: ['pudel'], start: [],
     def: { katze: { n: 'Coco', fur: 'dreifarbig' }, hund: { n: 'Ace', fur: 'braun', ears: 'steh' } },
     names: { katze: ['Coco', 'Midnight', 'Peanut', 'Reina', 'Tiger', 'Miles'], hund: ['Ace', 'King', 'Lucky', 'Princesa', 'Shaft', 'Rocky'] }
   },
@@ -212,6 +212,7 @@ wege: [
     ['Willkommen auf der Lower East Side', 'New York, 1970. Wo ein Haus stand, liegt jetzt Schutt. Ein paar Leute haben schon Platz für zwei Beete geschaffen. Gefragt hat niemand, aber es beschwert sich auch keiner.'],
     ['Aus Schutt wird Garten', 'Tippe auf einen Schutthaufen, um ihn wegzukarren. Darin stecken Ziegel und Bretter für neue Hochbeete. In der alten Erde steckt Blei: Salat und Wurzeln gehören ins Hochbeet. Wasser kommt vom Hydranten am Gehweg.']
   ],
+  gefaess: { beet: 'papiertuete', baum: 'milchkiste' }, // worin geerntet wird (82g-gefaess.js)
   pause: {
     n: 'Pause auf der Bank', kopf: 'Etwas Kaltes trinken', ort: ['bank', 'stuhl', 'casita', 'schwelle', 'mauer'], heiss: ['casita', 'schwelle', 'bank'], regen: ['casita', 'schwelle'], schatten: 26, dauer: [20, 42],
     essen: ['pastelillo', 'hotdog', 'maisbrot'], trinken: ['limonade', 'pappbecher'],

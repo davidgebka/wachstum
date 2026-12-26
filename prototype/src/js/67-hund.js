@@ -58,7 +58,7 @@ const drawDog = (g, o, pose, f) => {
 };
 const DOG = { m: mkFlat(0.42, 0.315), x: 0, z: 0, st: 'idle', path: [], walk: 0, t0: 0, next: 0, key: '', tex: {}, day: -1, done: {}, chaseT: 0, barkT: 0, upT: 0, low: false };
 const dogTexFor = (pose) => {
-  const o = DOG.test && DOG.test.fur ? Object.assign({}, GARD.dog, { fur: DOG.test.fur }) : GARD.dog, key = o.fur + o.ears + o.tail + halsband(); if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
+  const o = DOG.test && DOG.test.fur ? Object.assign({}, GARD.dog, { fur: DOG.test.fur }) : GARD.dog, key = o.fur + o.ears + o.tail + (o.rasse || '') + halsband(); if (DOG.key !== key) { DOG.key = key; DOG.tex = {}; }
   if (!DOG.tex[pose]) { const p = pose.replace(/\d+$/, ''), f = +(pose.match(/\d+$/) || [0])[0]; DOG.tex[pose] = (!(typeof NATIV_TIER_AN !== 'undefined' && NATIV_TIER_AN) && HUND.an && HUND.tex(pose, o)) || hiTex(128, 96, (g) => drawDog(g, o, p, f)); }
   return DOG.tex[pose];
 };
@@ -99,12 +99,12 @@ const dogPlanDay = (d) => {
 };
 const DOGUP = 550; // so lange (ms) dauert das Aufstehen aus dem Liegen, erst danach läuft er los
 const animDog = (t, dt) => {
-  const on = dogOn() && isCozy() && !st.roots && !!SIM;
+  const on = dogOn() && tierDa();
   if (!on) { DOG.m.visible = false; return; }
   const s = DOGM; if (DOG.test) { DOG.m.userData.w = (HUND.an ? HUND.W : 0.42) * s; DOG.m.userData.h = DOG.m.userData.w * (HUND.an ? HUND.ASP : 0.75); showFlat(DOG.m, DOG.test.x, 0.004, DOG.test.z, dogTexFor(DOG.test.pose)); return; } // Prüfhaken __api.hund
   DOG.m.userData.w = (HUND.an ? HUND.W : 0.42) * s; DOG.m.userData.h = DOG.m.userData.w * (HUND.an ? HUND.ASP : 0.75);
   const d = Math.floor(st.day), fast = st.speed >= 0.9 || !!czSkip;
-  if (!DOG.m.visible || DOG.day < 0) { const q = nearestFree(LAWN.x + 0.6, LAWN.z + LAWN.d * 0.3); [DOG.x, DOG.z] = q >= 0 ? gPos(q) : [LAWN.x, LAWN.z]; DOG.st = 'idle'; }
+  if (!DOG.m.visible || DOG.day < 0) { buildGrid(); const q = nearestFree(LAWN.x + 0.6, LAWN.z + LAWN.d * 0.3); [DOG.x, DOG.z] = q >= 0 ? gPos(q) : [LAWN.x, LAWN.z]; DOG.st = 'idle'; }
   if (DOG.day !== d) dogPlanDay(d);
   let pose = 'sit0', tief = 0;
   if (fast) { DOG.path = []; DOG.st = 'idle'; pose = 'lie' + (REDUCE ? 0 : Math.floor(t / 1600) % 2); showFlat(DOG.m, DOG.x, (typeof terraceY === 'function' ? terraceY(DOG.x, DOG.z) : 0) + 0.004, DOG.z, dogTexFor(pose)); return; }
@@ -133,6 +133,7 @@ const animDog = (t, dt) => {
       DOG.next = t + 5000 + Math.random() * 7000;
       const job = DOG.todo && DOG.todo.shift();
       if (job) { dogGo(job[1], job[2]); DOG.st = 'go'; DOG.act = job[0]; }
+      else if (!chr.visible) { dogGo(LAWN.x + (Math.random() - 0.5) * LAWN.w * 0.7, LAWN.z + (Math.random() - 0.5) * LAWN.d * 0.7); DOG.st = 'go'; DOG.act = Math.random() < 0.4 ? 'lie' : 'sit'; } // beim Planen ist die Figur nicht da: Er streift allein herum
       else if (Math.hypot(FIG.x - DOG.x, FIG.z - DOG.z) > 1.6 || Math.random() < 0.4) { dogGo(FIG.x + (Math.random() - 0.5) * 1.6, FIG.z + 0.4 + Math.random() * 0.8); DOG.st = 'go'; DOG.act = Math.random() < 0.4 ? 'lie' : 'sit'; }
     }
   }

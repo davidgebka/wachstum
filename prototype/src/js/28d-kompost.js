@@ -23,6 +23,7 @@ const heapSim = () => {
   cells.forEach((c) => c.plan.forEach((p) => { const e = Math.min(366, Math.round(endOf(p))); if (RES[p.k] && e >= 1) { gr[e] += 0.55 * RES[p.k]; br[e] += 0.45 * RES[p.k]; } }));
   ACTS.forEach((e) => {
     if ((e.y || Y0) !== st.year || !(e.d >= 1 && e.d <= 366)) return;
+    if (e.t === 'ppflege' && (e.b === 'dog' || e.b === 'cat')) gr[e.d] += HAAR; // ausgekämmte Haare (67e-tierpflege.js)
     if (e.t === 'grass' && e.b === 'heap') gr[e.d] += e.l || 0; // Grasschnitt auf den Kompost
     const b = e.t === 'weed' || e.t === 'comp' ? BEDS.find((x) => x.id === e.b) : null; if (!b) return;
     if (e.t === 'weed') gr[e.d] += 2.5 * b.w * b.d * ukBeet(b, e.d - 1); else use[e.d] = (use[e.d] || 0) + 3 * b.w * b.d;

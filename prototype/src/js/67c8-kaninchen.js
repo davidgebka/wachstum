@@ -1,0 +1,58 @@
+// ---------- Kaninchen: Zeichnung, Stall, Verhalten ----------
+NBILD.kaninchen = {
+  w: 0.42, h: 0.3675, zaun: 'draht', laut: [[180, 140, 0.05, 'triangle', 0.5], [170, 130, 0.05, 'triangle', 0.4]],
+  key: () => (SIM && SIM.nutz && hasAct('ngruen', 'kaninchen', today()) ? 1 : 0),
+  // farben im Paket: [Fell, Bauch und Blume, Fleck]; ohr: „haenge“ für Widder. Posen: steh, geh (hoppeln), pick (frisst), ruh (liegt), froh (Luftsprung)
+  zeichne(g, f, pose, i, D) {
+    const [c0, c1, c2] = D.farben[f] || D.farben[0], fell = FT[c0], hell = FT[c1], dk = nDunkel(fell, 0.16), rosa = FT.altrosa, auge = FT.tinte;
+    const ruh = pose === 'ruh', hop = pose === 'geh' ? [0, -9, -13, -5][i % 4] : pose === 'froh' ? [0, -20][i % 2] : 0, lang = pose === 'geh' && i % 4 ? 1 : 0, y = hop + (ruh ? 5 : 0);
+    fE(g, 24, 82 + y, 9, 9, hell); // Blume
+    if (lang) { fE(g, 26, 100 + y * 0.5, 13, 4.5, dk, 0.5); fE(g, 92, 99 + y * 0.6, 11, 4, dk, -0.5); } else if (!ruh) { fE(g, 48, 103 + hop, 16, 4.6, dk); fE(g, 84, 104 + hop, 9, 4, dk); }
+    g.fillStyle = fell; g.beginPath(); g.moveTo(24, 88 + y); g.quadraticCurveTo(22, 54 + y, 54, 54 + y); g.quadraticCurveTo(80, 54 + y, 94, 72 + y); g.quadraticCurveTo(98, 103 + y - (ruh ? 3 : 0), 76, 103 + y - (ruh ? 3 : 0)); g.lineTo(38, 103 + y - (ruh ? 3 : 0)); g.quadraticCurveTo(25, 101 + y, 24, 88 + y); g.fill();
+    if (c2) { fE(g, 50, 64 + y, 13, 8, FT[c2], -0.2); fE(g, 70, 74 + y, 6, 5, FT[c2]); }
+    fE(g, 45, 88 + y, 17, 14, dk, 0.1); fE(g, 86, 92 + y, 9, 8, hell);
+    const kx = 94, ky = (pose === 'pick' ? 82 + (i % 2) * 2 : ruh ? 72 : 62) + y, ohr = (x, a, c) => { g.save(); g.translate(x, ky - 9); g.rotate(a); fE(g, 0, -15, 5.4, 17, c); fE(g, 0.6, -14, 2.4, 12, rosa); g.restore(); };
+    const haeng = D.ohr === 'haenge'; if (!haeng) { ohr(kx - 7, lang ? -1 : -0.42, dk); }
+    fE(g, kx, ky, 14.5, 12.5, fell); fE(g, kx + 8, ky + 4, 7, 6, hell); if (c2) fE(g, kx - 2, ky - 7, 6, 4.5, FT[c2]);
+    if (haeng) { g.save(); g.translate(kx - 6, ky - 6); g.rotate(lang ? 0.7 : 0.18); fE(g, 0, 11, 6, 16, dk); g.restore(); } else ohr(kx - 2, lang ? -0.8 : -0.12, fell);
+    fE(g, kx + 14, ky + 2, 2.4, 1.9, rosa); if (ruh && i) fL(g, auge, 1.9, [[kx + 2, ky - 2], [kx + 7, ky - 2]]); else { fE(g, kx + 5, ky - 2.5, 2.6, 3, D.auge ? FT[D.auge] : auge); fE(g, kx + 5.9, ky - 3.6, 0.9, 0.9, FT.papier); }
+    if (pose === 'pick') { fL(g, FT.blattgruen, 2.6, [[kx + 14, ky + 6], [kx + 22, ky + 1 + (i % 2) * 3]]); fE(g, kx + 23, ky + (i % 2) * 3, 4.4, 2.6, FT.maigruen, -0.5); }
+  },
+  stall(T, o, D) { // Holzstall auf Beinen: links Drahtfront, rechts die geschlossene Schlafkammer, davor eine Rampe
+    const F = FT, W = 1.06, L = 0.6, y0 = 0.26, h = 0.46, wand = F[D.wand || 'holz'], rand = F[D.rand || 'papier'];
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => T.kasten(0.05, y0, 0.05, F.dunkelholz, a * (W / 2 - 0.04), y0 / 2, b * (L / 2 - 0.04)));
+    T.kasten(W, 0.04, L, F.dunkelholz, 0, y0, 0); T.kasten(W, h, 0.03, wand, 0, y0 + h / 2, -L / 2 + 0.02); [-1, 1].forEach((a) => T.kasten(0.03, h, L, wand, a * (W / 2 - 0.015), y0 + h / 2, 0));
+    T.kasten(W * 0.42, h, 0.03, wand, W * 0.29, y0 + h / 2, L / 2 - 0.015); T.kasten(0.2, 0.24, 0.02, F.kohle, W * 0.29, y0 + 0.17, L / 2 + 0.004); T.kasten(W * 0.55, 0.03, L * 0.8, F.stroh, -W * 0.2, y0 + 0.04, 0);
+    for (let i = 0; i <= 7; i++) T.kasten(0.007, h - 0.04, 0.007, F.schiefer, -W / 2 + 0.05 + i * 0.075, y0 + h / 2, L / 2 - 0.01); for (let i = 0; i < 4; i++) T.kasten(W * 0.54, 0.007, 0.007, F.schiefer, -W * 0.22, y0 + 0.1 + i * 0.1, L / 2 - 0.01);
+    [[-W / 2 + 0.02, h], [W * 0.075, h], [W / 2 - 0.02, h]].forEach(([x, b]) => T.kasten(0.045, b, 0.045, rand, x, y0 + b / 2, L / 2)); T.kasten(W, 0.045, 0.045, rand, 0, y0 + h - 0.01, L / 2);
+    T.kasten(W + 0.16, 0.035, L + 0.24, F[D.dach || 'schiefer'], 0, y0 + h + 0.06, 0.02, 0.14); T.kasten(0.2, 0.02, 0.42, F.bronze, W * 0.29, y0 / 2 + 0.02, L / 2 + 0.19, 0.55);
+  },
+  extra(G, o) { // Wassernapf, Heuraufe und, wenn es heute welches gab, ein Haufen Grünfutter
+    const T = bauTeile(G), x = -o.ex * (o.b / 2 - 0.4), z = o.ez * (o.t / 2 - 0.45); T.rund(0.12, 0.1, 0.07, 12, FT.schieferblau, x, 0.04, z); T.rund(0.1, 0.1, 0.01, 12, FT.meer, x, 0.074, z);
+    T.kasten(0.34, 0.05, 0.16, FT.holz, x + o.ex * 0.5, 0.05, z); T.kasten(0.3, 0.14, 0.11, FT.stroh, x + o.ex * 0.5, 0.13, z); [-1, 1].forEach((a) => T.kasten(0.02, 0.24, 0.16, FT.holz, x + o.ex * 0.5 + a * 0.17, 0.12, z));
+    if (NBILD.kaninchen.key() === 1) for (let i = 0; i < 7; i++) { const q = new THREE.IcosahedronGeometry(0.06, 0); q.scale(1.3, 0.45, 0.8); T.geo(q, i % 3 ? FT.blattgruen : FT.maigruen, Math.cos(i * 2.4) * 0.11, 0.04 + (i % 3) * 0.02, Math.sin(i * 2.4) * 0.09, 0, i); }
+    T.fertig();
+  },
+  anim(o, H, t, dt, schnell) {
+    const wo = eveOn ? 'stall' : 'hof', nass = WX.rain[dI(Math.floor(st.day))] > 6 && wxNow.rain > 0, zahm = !!st.goals.nt_zahm && chr.visible && !schnell && Math.hypot(FIG.x - o.x, FIG.z - o.z) < Math.max(o.b, o.t) / 2 + 1.1;
+    if (H.wo !== wo) { H.wo = wo; H.t.forEach((P, i) => { P.next = t + i * 300; if (P.st === 'ruh') P.st = 'steh'; if (eveOn && !P.neu && !schnell && P.m.visible) nGeh(o, P, ...nStallOrt(o)); }); }
+    H.t.forEach((P, i) => {
+      if (i >= o.tiere.length) return; const a = o.tiere[i];
+      if (P.neu) { P.neu = false; [P.x, P.z] = nHofPunkt(o); P.path = []; P.st = 'steh'; P.next = t + 500 + i * 700; P.m.userData.face = i % 2 ? 1 : -1; }
+      let pose = 'steh', f = 0;
+      if (eveOn && (schnell || !P.path.length)) { P.m.visible = false; return; } // nachts in der Schlafkammer
+      if (schnell) { P.path = []; pose = i % 2 ? 'ruh' : 'pick'; }
+      else if (P.path.length) { nLauf(P, dt, 0.5); pose = 'geh'; f = Math.floor(P.walk / 0.07) % 4; if (!P.path.length) { P.st = frnd() < 0.65 ? 'pick' : 'steh'; P.t0 = t; P.next = t + 2200 + frnd() * 3800; } }
+      else if (P.st === 'froh') { const el = t - P.t0; pose = el < 900 ? 'froh' : 'pick'; f = Math.floor(el / 170) % 2; if (t > P.heartT) { P.heartT = t + 900; popAt(P.x, 0.4, P.z, heartSm); } if (el > 4200) P.st = 'steh'; }
+      else {
+        pose = P.st === 'ruh' || P.st === 'pick' ? P.st : 'steh'; f = pose === 'ruh' ? ((t + i * 900) % 5200 > 1700 ? 1 : 0) : Math.floor(t / 210) % 2;
+        if (t > P.next) {
+          const r = frnd(); P.next = t + 2600 + frnd() * 5200; P.t0 = t;
+          if (zahm && !P.nah) { P.nah = 1; P.path = [[Math.max(o.x - o.b / 2 + 0.25, Math.min(o.x + o.b / 2 - 0.25, FIG.x + (i - 0.5) * 0.34)), Math.max(o.z - o.t / 2 + 0.25, Math.min(o.z + o.t / 2 - 0.25, FIG.z))]]; }
+          else if (r < 0.5 && !nass) { P.nah = 0; P.path = [nHofPunkt(o)]; } else P.st = r < 0.72 ? 'ruh' : 'pick';
+        }
+      }
+      P.m.visible = true; showFlat(P.m, P.x, groundY(P.x, P.z) + 0.004, P.z, nutzTex('kaninchen', a.f, pose, f));
+    });
+  }
+};

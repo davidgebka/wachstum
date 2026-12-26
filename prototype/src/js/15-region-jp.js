@@ -86,10 +86,10 @@ REGDEF.jp = (S) => ({
   ],
   // Haustiere: Shiba Inu Mugi (ムギ) & Katze Kinako (きなこ)
   pets: {
-    arten: ['hund', 'katze'],
-    start: [{ sp: 'hund', n: 'Mugi', fur: 'braun', ears: 'steh' }],
-    def: { hund: { n: 'Mugi', fur: 'braun', ears: 'steh' }, katze: { n: 'Jiji', fur: 'schwarz' }, schildkroete: { n: 'Kame', panzer: 'oliv' } },
-    names: { hund: ['Mugi', 'Heen', 'Yakul', 'Komugi', 'Sora', 'Teto'], katze: ['Jiji', 'Muta', 'Baron', 'Runa', 'Reo', 'Yuki'], schildkroete: ['Kame', 'Genbu', 'Momo', 'Tetsu', 'Kinoko'] }
+    arten: ['hund', 'katze', 'kaefer'], rassen: ['shiba', 'akita'],
+    start: [{ sp: 'hund', n: 'Mugi', fur: 'braun', ears: 'steh', tail: 'ringel', rasse: 'shiba' }],
+    def: { hund: { n: 'Mugi', fur: 'braun', ears: 'steh', tail: 'ringel', rasse: 'shiba' }, kaefer: { n: 'Kabuto', panzer: 'rot' }, katze: { n: 'Jiji', fur: 'schwarz' }, schildkroete: { n: 'Kame', panzer: 'oliv' } },
+    names: { kaefer: ['Kabuto', 'Taiga', 'Goro', 'Raiden', 'Kuro'], hund: ['Mugi', 'Heen', 'Yakul', 'Komugi', 'Sora', 'Teto'], katze: ['Jiji', 'Muta', 'Baron', 'Runa', 'Reo', 'Yuki'], schildkroete: ['Kame', 'Genbu', 'Momo', 'Tetsu', 'Kinoko'] }
   },
   // Namensliste der Figur: Tōhoku der 1980er (Etappe F4)
   names: { figur: ['Hanako', 'Yoshiko', 'Kazuko', 'Fumi', 'Sachiko', 'Keiko', 'Naoko', 'Chie', 'Kenji', 'Shigeru', 'Takeshi', 'Isamu', 'Minoru', 'Satoshi', 'Makoto', 'Haru'] },
@@ -157,6 +157,7 @@ REGDEF.jp = (S) => ({
   momente: [[110, 'Kirschblüte'], [142, 'Pflanzzeit'], [166, 'Die Regenzeit beginnt'], [226, 'Obon'], [297, 'Buntes Laub'], [326, 'Erster Schnee']], // Anlässe im Zeitstreifen
   // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
   nutz: {
+    kaninchen: { rasse: 'Japanische Weiße (usagi)', t: 'Schneeweiß mit roten Augen. Viele Schulen halten sie im Hof, und die Kinder wechseln sich mit dem Füttern ab.', zaun: 'draht', auge: 'zinnober', wand: 'bronze', rand: 'holz', farben: [['schnee', 'papier'], ['papier', 'schnee']], namen: ['Yuki', 'Mochi', 'Shiro', 'Daifuku', 'Tsukimi', 'Mimi'] },
     ente: { rasse: 'Aigamo (合鴨)', t: 'Enten helfen in Japan seit Jahrhunderten im Reisfeld. Bei dir suchen sie Schnecken zwischen den Beeten und baden im Bach.', stall: 'brett', zaun: 'bambus', leg: 0.9, farben: [['bronze', 'waldgruen'], ['lehm', 'bronze'], ['schnee', 'schnee']], namen: ['Kamo', 'Sora', 'Yuki', 'Mame', 'Nami', 'Gin'] },
     biene: { rasse: 'Japanische Honigbiene (日本蜜蜂)', t: 'Die heimische Biene ist kleiner und dunkler. In Tōhoku lebt sie nahe ihrer Nordgrenze. Sie wohnt in gestapelten Kästen (重箱), gibt nur wenig Honig und wird mit Milben selbst fertig.', kasten: 'juubako', fleiss: 0.54, kraft: 0.62, schwarm: [0.5, 0.9], milben: 0, tracht: [[112, 140, 0.9], [148, 176, 0.85], [177, 235, 0.35], [250, 290, 0.5]], ernte: [[262, 292]] },
     seide: { rasse: 'Seidenraupen (お蚕さま)', t: 'O-kaiko-sama, „ehrwürdige Raupen“: Auf vielen Höfen in Tōhoku lebten sie bis in die 80er unter dem Dach. Nachts hört man sie fressen, es klingt wie Regen.' },
@@ -244,6 +245,7 @@ wege: [
     ['Regenzeit im Frühsommer', 'Im Juni und Juli kommt der Tsuyu, dann regnet es viel. Tomaten danken dir ein Regendach, sonst droht die Krautfäule.']
   ],
   // Regionale Pause (A5): Onigiri, getrocknete Kaki (Hoshigaki) und grüner Tee
+  gefaess: { beet: 'bambuskorb', baum: 'obstkiste' }, // worin geerntet wird (82g-gefaess.js)
   pause: {
     nur: { 3: 'warm', 5: 'schwelle' }, n: 'Tee-Pause', kopf: 'Tee trinken', ort: ['bank', 'stuhl', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['baum', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 25, dauer: [24, 46],
     essen: ['onigiri', 'hoshigaki'], trinken: ['ocha'],

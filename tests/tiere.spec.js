@@ -400,3 +400,21 @@ test('Nistkasten und Futterhaus ohne Baum: Sie hängen an einer Wand oder stehen
     expect(r.wand !== r.pfahl, region + ' ' + JSON.stringify(r)).toBe(true); expect(r.futter && r.frei[1], region).toBe(true); if (r.pfahl) { expect(r.frei[0], region).toBe(true); expect(r.weit, region).toBeGreaterThan(1); }
   }
 });
+
+test('Hund beim Planen: zu sehen, Streicheln zeigt ein Herz; Fell bürsten bleibt gespeichert und kommt auf den Kompost (33, I15)', async ({ page }) => {
+  const errors = await stehend(page);
+  await page.evaluate(() => { window.__st.mode = 'plan'; window.__st.day = 100; });
+  await expect.poll(() => page.evaluate(() => window.__api.tx((o) => o.DOG.m.visible && o.DOG.x !== 0))).toBe(true);
+  expect(await page.evaluate(() => window.__api.tx((o) => { const vor = o.DOG.st; o.petDog(); return [vor === 'pet', window.__st.mode]; }))).toEqual([false, 'plan']);
+  await expect.poll(() => page.evaluate(() => window.__api.tx((o) => o.DOG.st))).toBe('pet');
+  expect(errors).toEqual([]);
+  const r = await rechner({ region: 'sued' }).evaluate(() => window.__E("(() => { st.day = 100; const vor = pflegeTasks(100).map((t) => t.sp); CMD.act('ppflege', PETSP.hund.id); return { vor, nach: pflegeTasks(100).map((t) => t.sp), kann: pflegeKann('hund', 104), wieder: pflegeKann('hund', 110), sommer: pflegeKann('hund', 180) }; })()"));
+  expect(r.vor).toContain('hund'); expect(r.nach).not.toContain('hund'); expect([r.kann, r.wieder, r.sommer]).toEqual([false, true, false]);
+});
+
+test('Hunderassen und Nashornkäfer: jede Region ihre eigenen, alte Hunde bleiben, der Käfer lebt nur im Sommer oben (I15, N8)', async () => {
+  const jp = rechner({ region: 'jp' });
+  const r = await jp.evaluate(() => window.__E("(() => ({ rassen: hundRassen(), alt: sanDog({ sp: 'hund', n: 'X', fur: 'braun' }).rasse, auf: CMD.petAdd('kaefer'), da: [100, 200, 300].map(kaefDa), sommer: pflegeKann('kaefer', 200) }))()"));
+  expect(r.rassen).toEqual(expect.arrayContaining(['shiba', 'akita'])); expect(r.alt).toBeUndefined(); expect(r.auf).toBeTruthy(); expect(r.da).toEqual([false, true, false]); expect(r.sommer).toBe(true);
+  expect(await rechner({ region: 'sued' }).evaluate(() => window.__E("[hundRassen().includes('shiba'), !!CMD.petAdd('kaefer')]"))).toEqual([false, false]);
+});

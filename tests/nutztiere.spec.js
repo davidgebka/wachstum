@@ -143,3 +143,10 @@ test('Tor am Gehege: zu, wenn alle drin sind; offen, solange ein Tier draußen i
   const r = await p.evaluate(() => window.__E(`(() => { const o = GARD.nutz[0], soll = {}; nutzBaue(); const H = nutzHerde(o); H.t.forEach((P) => { P.x = o.x; P.z = o.z; P.m.visible = true; }); const lies = () => { nutzTore((k, L, s) => { soll[k] = s; }, () => false); return soll.nente; }; const zu = lies(); H.t[0].x = o.x + 4; return [!!nutzG.children[0].userData.tor, zu, lies()]; })()`));
   expect(r).toEqual([true, 0, 1]);
 });
+
+test('Kaninchen: Grünfutter einmal am Tag macht zahm, im Winter gibt es keins, der Mist kommt auf den Kompost (I15)', async () => {
+  const p = rechner(), mist = () => p.evaluate(() => window.__E('SIM.heap.mat[366]')), leer = (await p.evaluate(() => window.__E('ACTS.length = 0; st.day = 366; runSim(); 0')), await mist());
+  await p.evaluate(setzen, { k: 'kaninchen' }); expect(await mist()).toBeGreaterThan(leer + 20);
+  const r = await p.evaluate(() => window.__E("(() => { for (let d = 130; d < 130 + KANIN.zahm; d++) { st.day = d; CMD.act('ngruen', 'kaninchen'); } const o = [gruenZahl(), gruenNein(st.day)]; WX.tmax[dI(340)] = 2; return o.concat(gruenNein(340)); })()"));
+  expect(r[0]).toBe(8); expect(r[1]).toContain('schon'); expect(r[2]).toContain('Heu');
+});
