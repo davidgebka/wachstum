@@ -12,6 +12,7 @@ REGDEF.jp = (S) => ({
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
   // Bäume ohne Obst (28m-wald.js)
   wald: {
+    sakura: {},
     ahorn: { n: 'Fächerahorn (モミジ)' },
     kiefer: { n: 'Rotkiefer (アカマツ)', t: 'Die Kiefer der Berge und alten Gärten im Norden Japans, mit rötlichem Stamm. Immergrün, die Nadeln rotten langsam.' },
     birke: { n: 'Mandschurische Birke (シラカバ)' }
@@ -40,6 +41,7 @@ REGDEF.jp = (S) => ({
       Object.assign(kaki0(), { x: -2.65, z: -2.2 }),
       Object.assign(yuzu0(), { x: 9.3, z: -2.2 })
     ],
+    wald: [{ k: 'sakura', x: 5.4, z: -2.9, y: 1974, d: 100 }],
     shed: {
       x: -9.65, z: -0.2, // fest am Haus (schuppenAnsHaus)
       kit: { size: 'mittel', wall: 'holz', roof: 'pult', cover: 'kawara', door: 'einfach', win: 'kein', col: { wall: TOPF.sand, roof: TOPF.schieferblau, door: TOPF.dunkelholz, frame: TOPF.dunkelholz }, solar: 0 }

@@ -1109,6 +1109,8 @@ NEU['ü'] = { PLAN: [{ n: 'Chinakohl', a: 215, m: 300, e: 345, s0: 0.5, s1: 1.5,
   farben: { 'pflanzen.kultur': '@LaubL' }, PFLBUCH: { l: 'Brassica rapa subsp. pekinensis', h: 'China', t: 'In Japan erst seit dem späten 19. Jahrhundert, heute das Wintergemüse schlechthin. Unter Stroh und Schnee hält er bis zum Frühling und wird süßer.' },
   SHAPES: () => { const m = mk(); [[-172, 15], [-8, 15], [-155, 18], [-25, 18]].forEach(([a, l], i) => m.F(i % 2 ? 'leaf4' : 'leaf', leafD(0, -1, a, l, 8))); m.F('shoot', ell(0, -9, 7.5, 10)); [[-112, 19], [-68, 19], [-98, 21], [-82, 21]].forEach(([a, l], i) => m.L(i % 2 ? 'leaf2' : 'shoot', 0, -1, a, l, 9)); m.S('bulb2', 'M-2.5 -1q-1.5 -7 -2 -11M2.5 -1q1.5 -7 2 -11M0 0V-13', 1.4); return m.s; },
   TOPV: () => { const m = mk(); for (let q = 0; q < 8; q++) m.F(q % 2 ? 'leaf4' : 'leaf', leafD(0, 0, q * 45, 13, 9)); for (let q = 0; q < 6; q++) m.F('shoot', leafD(0, 0, q * 60 + 20, 7, 6)); m.F('bulb2', circ(0, 0, 1.8)); return m.s; } };
+
+NEU.sakura = { WALD: { n: 'Kirschblüte (ヤマザクラ)', rate: 0.35, max: 12, breit: 0.34, stamm: 0.28, dicht: 0.72, wurzel: 0.7, laub: [100, 305], bluete: [95, 118], bluetenFarbe: 'kirschbluete', streu: 0.85, farbe: 'waldgruen', herbst: 'terrakotta', t: 'Die Bergkirsche (Yamazakura) blüht im April zartrosa zur Hanami-Zeit und zeigt, dass der Boden warm genug für die Aussaat ist.' } };
 NEU['ò'] = { PLAN: [{ n: 'Blattkohl', a: 125, m: 195, e: 345, hw: [195, 345], s0: 0.5, s1: 1.7, root: [12, 60], bio: 'dikot' }], NM2: 'Blattkohl', YLD: 0.55, LD: 0.7, FAM: 'Kohl', KC: 1.05, BT: 7, SLUG: 0.4, FROSTK: 0.02, APH: 0.6, ZEHR: 3, HEAT: 36, PRE: 35, PIK: 1, NICHTESSBAR: 1, WISHK: true, ORDALL: true, HF0: 0.34,
   REL: [['nach dem ersten Frost schmeckt er süßer', 'belegt'], ['Kohlhernie: 4 Jahre Pause für Kohl', 'belegt']], HARV: 'Blattkohl von unten her blattweise ernten',
   farben: { 'pflanzen.kultur': '@Laub' }, PFLBUCH: { l: 'Brassica oleracea var. viridis', h: 'Mittelmeerraum', t: 'Als „collard greens“ ein Herzstück der afroamerikanischen Küche. Mit der Großen Wanderung aus dem Süden kam er in die Gärten des Nordens. Lange geschmort, der Sud heißt „pot liquor“.' },
@@ -4867,17 +4869,17 @@ const OBSTZEIT = {
   kaki: [HANDEL, HANDEL, 1870, 0], yuzu: [HANDEL, HANDEL, HANDEL, 0], ume: [HANDEL, HANDEL, HANDEL, 0], banane: [1850, 1945, 1850, 1870], pfirsich: [0, 1924, 0, 0], maulbeere: [1550, HANDEL, 0, 0],
   avocado: [HANDEL, HANDEL, HANDEL, HANDEL], capulin: [HANDEL, HANDEL, HANDEL, HANDEL]
 };
-const WALDZEIT = { linde: [0, 1900, 0, HANDEL], birke: [0, 0, 0, 0], eiche: [0, HANDEL, 0, 0], walnuss: [0, HANDEL, 0, 1700], kiefer: [0, 1900, 0, 0], ahorn: [1850, HANDEL, 1850, 0], pinie: [1850, HANDEL, 0, HANDEL], zypresse: [1850, HANDEL, 0, HANDEL], steineiche: [1850, HANDEL, 0, HANDEL], goetterbaum: [1780, HANDEL, 1760, 0], gleditschie: [1700, HANDEL, 1720, HANDEL], ahuejote: [HANDEL, HANDEL, HANDEL, HANDEL] };
+const WALDZEIT = { linde: [0, 1900, 0, HANDEL], birke: [0, 0, 0, 0], eiche: [0, HANDEL, 0, 0], walnuss: [0, HANDEL, 0, 1700], kiefer: [0, 1900, 0, 0], ahorn: [1850, HANDEL, 1850, 0], pinie: [1850, HANDEL, 0, HANDEL], zypresse: [1850, HANDEL, 0, HANDEL], steineiche: [1850, HANDEL, 0, HANDEL], goetterbaum: [1780, HANDEL, 1760, 0], gleditschie: [1700, HANDEL, 1720, HANDEL], ahuejote: [HANDEL, HANDEL, HANDEL, HANDEL], sakura: [1880, HANDEL, 1880, 0] };
 const NAZEIT = {
   kult: { heimisch: 'BQulRñ', siedler: 'bMKCZSLUDNJXAHVctsmhjqWréóáEöaòźĉ', è: 1720, ì: 1650, ù: 1950, T: 1800, P: 1720, I: 1800, Y: 1920, e: 1800, o: 1900, f: 1800, G: 1900, ü: 1880, đ: 1830, ć: 1780, ã: 1750, ë: 1750, handel: 'Fpdyingúõïçŕ' },
   obst: { apfel: 1625, birne: 1630, kirsche: 1630, zwetschge: 1630, feige: 1900, olive: HANDEL, zitrone: HANDEL, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: HANDEL, pfirsich: 1625, maulbeere: 1625, avocado: HANDEL, capulin: HANDEL },
-  wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: 1784, gleditschie: 0, ahuejote: HANDEL },
+  wald: { linde: 0, birke: 0, eiche: 0, walnuss: 0, kiefer: 0, ahorn: 0, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: 1784, gleditschie: 0, ahuejote: HANDEL, sakura: 1912 },
   nutz: { huhn: 1625, biene: 1640, ente: 1625, truthahn: 0, schaf: 1625, ziege: 1625, seide: HANDEL, taube: 1625, kaninchen: 1650 }
 };
 const MAZEIT = {
   kult: { heimisch: 'TBQlIépñìùźĉõãïçëŕđć', spanier: 'bMKCZSLUDNJXAHVctsmhjqWróáöoefP', d: HANDEL, y: HANDEL, i: HANDEL, n: HANDEL, g: HANDEL, G: HANDEL, E: 1525, F: 1530, a: 1550, u: HANDEL, R: 1600, Y: 1900, ú: HANDEL, ü: HANDEL, ò: 1525, è: 1600 },
   obst: { apfel: 1530, birne: 1530, kirsche: 1560, zwetschge: 1560, feige: 1525, olive: 1530, zitrone: 1525, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: 1530, pfirsich: 1530, maulbeere: 1535, avocado: 0, capulin: 0 },
-  wald: { linde: HANDEL, birke: HANDEL, eiche: 0, walnuss: 1550, kiefer: 0, ahorn: HANDEL, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: HANDEL, gleditschie: HANDEL, ahuejote: 0 },
+  wald: { linde: HANDEL, birke: HANDEL, eiche: 0, walnuss: 1550, kiefer: 0, ahorn: HANDEL, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: HANDEL, gleditschie: HANDEL, ahuejote: 0, sakura: HANDEL },
   nutz: { huhn: 1525, biene: 1760, ente: 0, truthahn: 0, schaf: 1525, ziege: 1525, seide: 1535, taube: 1525, kaninchen: 1525 },
   kleid: { glasses: 'keine', hat: 'keiner kranz stirnband kopftuch', topArt: 'hemd ohne', pants: 'rock', bootArt: 'sandale', over: 'keins huipil tilma', extra: 'keins sommersprossen', pattern: 'uni streifen karo' }
 };
@@ -4912,7 +4914,7 @@ const ZEIT = Object.assign({
 const WAZEIT = {
   kult: { heimisch: 'àâêîûèW', alt: 'TZCBPSQlmeW', kolonial: 'bMKUDNJXAHVctshjqróáöofGRLFIYE', 'ô': 1900, 'ž': 1600, 'ì': 1600, 'é': 1600, 'ù': HANDEL, 'ñ': HANDEL, 'ź': HANDEL, 'ĉ': HANDEL, 'ü': HANDEL, 'õ': HANDEL, 'ã': HANDEL, 'ï': HANDEL, 'ç': HANDEL, 'ë': HANDEL, 'ŕ': HANDEL, 'đ': HANDEL, 'ć': HANDEL, d: HANDEL, y: HANDEL, i: HANDEL, n: HANDEL, g: HANDEL, 'ú': HANDEL, 'ò': HANDEL, u: HANDEL, a: HANDEL, p: HANDEL, r: HANDEL, o: HANDEL },
   obst: { apfel: HANDEL, birne: HANDEL, kirsche: HANDEL, zwetschge: HANDEL, olive: HANDEL, feige: HANDEL, zitrone: 1900, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: 1850, pfirsich: HANDEL, maulbeere: HANDEL, avocado: 1900, capulin: HANDEL, mango: 1880, orange: 1900, jujube: 0, limette: 1900 },
-  wald: { linde: HANDEL, birke: HANDEL, eiche: HANDEL, walnuss: HANDEL, kiefer: HANDEL, ahorn: HANDEL, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: HANDEL, gleditschie: HANDEL, ahuejote: HANDEL, gummiakazie: 0, wuestendattel: 0, schirmakazie: 0 },
+  wald: { linde: HANDEL, birke: HANDEL, eiche: HANDEL, walnuss: HANDEL, kiefer: HANDEL, ahorn: HANDEL, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: HANDEL, gleditschie: HANDEL, ahuejote: HANDEL, gummiakazie: 0, wuestendattel: 0, schirmakazie: 0, sakura: HANDEL },
   nutz: { huhn: 0, biene: 0, ente: 1950, truthahn: HANDEL, schaf: 0, ziege: 0, seide: HANDEL, taube: 0, kaninchen: 1950 }
 };
 [[NAZEIT, 'nordamerika', { heimisch: 0, siedler: 1625, handel: HANDEL }], [MAZEIT, 'mesoamerika', { heimisch: 0, spanier: 1525 }], [WAZEIT, 'westafrika', { heimisch: 0, alt: 1650, kolonial: 1900 }]].forEach(([Z, w, gr]) => {
@@ -5637,6 +5639,7 @@ REGDEF.jp = (S) => ({
   tanks: ['fass', 'amamizu'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['miete', 'bokashi', 'latten'], // Kompost-Bauarten (KOMPART)
   wald: {
+    sakura: {},
     ahorn: { n: 'Fächerahorn (モミジ)' },
     kiefer: { n: 'Rotkiefer (アカマツ)', t: 'Die Kiefer der Berge und alten Gärten im Norden Japans, mit rötlichem Stamm. Immergrün, die Nadeln rotten langsam.' },
     birke: { n: 'Mandschurische Birke (シラカバ)' }
@@ -5660,6 +5663,7 @@ REGDEF.jp = (S) => ({
       Object.assign(kaki0(), { x: -2.65, z: -2.2 }),
       Object.assign(yuzu0(), { x: 9.3, z: -2.2 })
     ],
+    wald: [{ k: 'sakura', x: 5.4, z: -2.9, y: 1974, d: 100 }],
     shed: {
       x: -9.65, z: -0.2, // fest am Haus (schuppenAnsHaus)
       kit: { size: 'mittel', wall: 'holz', roof: 'pult', cover: 'kawara', door: 'einfach', win: 'kein', col: { wall: TOPF.sand, roof: TOPF.schieferblau, door: TOPF.dunkelholz, frame: TOPF.dunkelholz }, solar: 0 }
@@ -7391,7 +7395,8 @@ REGIONS.sued = {
     d: [205, 232], y: [132, 165], i: [132, 175], n: [85, 150], g: [80, 255],
     é: [140, 165], ó: [130, 180], á: [130, 200], ú: 'Die Sommer sind zu heiß und trocken', ö: [1, 1], banane: 'Erfriert im Winter',
     ü: [195, 218], ò: [110, 205], è: 'Die Sommer sind meist zu kühl', ì: [140, 160], ñ: [105, 165], ù: [140, 160], ź: [125, 170], ĉ: [105, 170], pfirsich: 1, maulbeere: 1,
-    feige: 1, ume: 1, olive: 'Erfriert bei strengem Frost', zitrone: 'Erfriert schon bei leichtem Frost', kaki: 'Der Herbst ist zu kurz, die Früchte reifen nicht', yuzu: 'Erfriert bei strengem Frost'
+    feige: 1, ume: 1, olive: 'Erfriert bei strengem Frost', zitrone: 'Erfriert schon bei leichtem Frost', kaki: 'Der Herbst ist zu kurz, die Früchte reifen nicht', yuzu: 'Erfriert bei strengem Frost',
+    mango: 'Erfriert im Winter, braucht tropische Wärme', orange: 'Erfriert schon bei leichtem Frost', jujube: 'Der Sommer ist hier meist zu kühl und nass', limette: 'Erfriert schon bei leichtem Frost'
   },
   win: { W: [140, 162], T: [130, 165], b: [135, 175], M: [90, 165], B: [125, 190], G: [90, 250], K: [85, 210], E: [160, 205], C: [80, 165], Z: [70, 110], S: [75, 235], F: [215, 270], P: [95, 135], Q: [130, 160], R: [1, 1], L: [110, 170], U: [135, 165], Y: [130, 165], D: [70, 245], N: [70, 110], J: [80, 190], X: [95, 200], A: [100, 175], H: [75, 130], V: [110, 170], I: [140, 165], c: [90, 260], t: [100, 250], s: [100, 250], m: [90, 260], h: [80, 115], u: [75, 120], j: [70, 115], q: [70, 120], l: [125, 162] },
   cats: [
@@ -14115,7 +14120,8 @@ const WALDKRONE = {
   steineiche: [[0, 0, 0, 1, 1, 'kugel']],
   gummiakazie: [[0, 0, 0.55, 1, 0.9, 'schirm'], [-0.52, 0.14, 0.34, 0.68, 0.64, 'schirm'], [0.48, -0.16, 0.4, 0.72, 0.6, 'schirm']],
   wuestendattel: [[0, 0, 0.25, 1, 0.82, 'rund'], [-0.46, 0.18, 0.1, 0.62, 0.56, 'busch'], [0.48, -0.12, 0.14, 0.66, 0.54, 'busch']],
-  schirmakazie: [[0, 0, 0.68, 1, 1.0, 'schirm'], [-0.6, 0.12, 0.56, 0.86, 0.72, 'schirm'], [0.58, -0.14, 0.58, 0.88, 0.7, 'schirm']]
+  schirmakazie: [[0, 0, 0.68, 1, 1.0, 'schirm'], [-0.6, 0.12, 0.56, 0.86, 0.72, 'schirm'], [0.58, -0.14, 0.58, 0.88, 0.7, 'schirm']],
+  sakura: [[0, 0, 0.45, 1, 0.92, 'schirm'], [-0.52, 0.14, 0.26, 0.7, 0.68, 'schirm'], [0.5, -0.16, 0.3, 0.74, 0.64, 'schirm'], [0.04, 0.46, 0.2, 0.62, 0.56, 'busch']]
 };
 const waldKoerper = (T, t, H) => {
   const W = WALD[t.k], s0 = W.stamm * H, R = Math.max(0.3, W.breit * H), rT = 0.018 + 0.017 * H, rnd = kroneRnd(131 + (+t.id.slice(1) || 1) * 977), oben = s0 + (H - s0) * 0.45, base = new THREE.Vector3(0, s0 * 0.85, 0);
@@ -14127,7 +14133,7 @@ const waldKoerper = (T, t, H) => {
   if (W.laub) { const n = 7; for (let i = 0; i < n; i++) { const a = i * 2.4, h = 0.3 + 0.6 * i / n, p = new THREE.Vector3(0, s0 * 0.7 + (oben - s0 * 0.7) * h, 0), v = new THREE.Vector3(Math.cos(a) * 0.8, 0.9, Math.sin(a) * 0.8).normalize(), l = Math.min(R * 1.05, (H - p.y) * 0.8); T.g.add(stick(T.barkM, p, v, l, rT * 0.35)); T.segs.push([p.x, p.y, p.z, p.x + v.x * l, p.y + v.y * l, p.z + v.z * l, rT * 0.35, rT * 0.15, 'b']); } }
   if (t.k === 'birke') [0.16, 0.34, 0.55, 0.8].forEach((f, i) => { const m = stick(T.wsM, new THREE.Vector3(0, s0 * f, 0), UP, 0.035, rT * (1.03 - 0.4 * s0 * f / oben)); m.rotation.y = i; T.g.add(m); T.segs.push([0, s0 * f, 0, 0, s0 * f + 0.04, 0, rT * 0.95, rT * 0.95, 'w']); });
 };
-const waldMat = (T, k) => { const W = WALD[k]; T.barkM.color.set(W.rinde ? STYLE.topf[W.rinde] : OBSTK.rinde); T.wsM.color.set(STYLE.topf.kohle); T.blosM.color.set(STYLE.topf.stroh); };
+const waldMat = (T, k) => { const W = WALD[k]; T.barkM.color.set(W.rinde ? STYLE.topf[W.rinde] : OBSTK.rinde); T.wsM.color.set(STYLE.topf.kohle); T.blosM.color.set(W.bluetenFarbe ? STYLE.topf[W.bluetenFarbe] : STYLE.topf.stroh); };
 const waldLook = (T, k, d) => {
   const W = WALD[k], lf = waldLaub(k, d), base = STYLE.topf[W.farbe], jung = W.laub ? 1 - SS(jt(W.laub[0], 's'), jt(W.laub[0], 's') + 35, d) : 0, col = W.laub && d > jt(200, 'm') + 50 ? lerpC(STYLE.topf[W.herbst], base, SS(0.75, 1, waldLaub(k, d + 14))) : lerpC(base, OBSTK.laubJung, 0.6 * jung), sc = lf < 0.05 ? 0 : W.laub ? 0.6 + 0.4 * lf : 1;
   T.crownM.color.set(col); T.lightM.color.set(col).multiplyScalar(1.18); T.balls.forEach((b) => { b.visible = sc > 0; b.scale.setScalar(b.userData.s * sc); });

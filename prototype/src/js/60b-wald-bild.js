@@ -16,7 +16,8 @@ const WALDKRONE = {
   steineiche: [[0, 0, 0, 1, 1, 'kugel']],
   gummiakazie: [[0, 0, 0.55, 1, 0.9, 'schirm'], [-0.52, 0.14, 0.34, 0.68, 0.64, 'schirm'], [0.48, -0.16, 0.4, 0.72, 0.6, 'schirm']],
   wuestendattel: [[0, 0, 0.25, 1, 0.82, 'rund'], [-0.46, 0.18, 0.1, 0.62, 0.56, 'busch'], [0.48, -0.12, 0.14, 0.66, 0.54, 'busch']],
-  schirmakazie: [[0, 0, 0.68, 1, 1.0, 'schirm'], [-0.6, 0.12, 0.56, 0.86, 0.72, 'schirm'], [0.58, -0.14, 0.58, 0.88, 0.7, 'schirm']]
+  schirmakazie: [[0, 0, 0.68, 1, 1.0, 'schirm'], [-0.6, 0.12, 0.56, 0.86, 0.72, 'schirm'], [0.58, -0.14, 0.58, 0.88, 0.7, 'schirm']],
+  sakura: [[0, 0, 0.45, 1, 0.92, 'schirm'], [-0.52, 0.14, 0.26, 0.7, 0.68, 'schirm'], [0.5, -0.16, 0.3, 0.74, 0.64, 'schirm'], [0.04, 0.46, 0.2, 0.62, 0.56, 'busch']]
 };
 const waldKoerper = (T, t, H) => {
   const W = WALD[t.k], s0 = W.stamm * H, R = Math.max(0.3, W.breit * H), rT = 0.018 + 0.017 * H, rnd = kroneRnd(131 + (+t.id.slice(1) || 1) * 977), oben = s0 + (H - s0) * 0.45, base = new THREE.Vector3(0, s0 * 0.85, 0);
@@ -28,7 +29,7 @@ const waldKoerper = (T, t, H) => {
   if (W.laub) { const n = 7; for (let i = 0; i < n; i++) { const a = i * 2.4, h = 0.3 + 0.6 * i / n, p = new THREE.Vector3(0, s0 * 0.7 + (oben - s0 * 0.7) * h, 0), v = new THREE.Vector3(Math.cos(a) * 0.8, 0.9, Math.sin(a) * 0.8).normalize(), l = Math.min(R * 1.05, (H - p.y) * 0.8); T.g.add(stick(T.barkM, p, v, l, rT * 0.35)); T.segs.push([p.x, p.y, p.z, p.x + v.x * l, p.y + v.y * l, p.z + v.z * l, rT * 0.35, rT * 0.15, 'b']); } }
   if (t.k === 'birke') [0.16, 0.34, 0.55, 0.8].forEach((f, i) => { const m = stick(T.wsM, new THREE.Vector3(0, s0 * f, 0), UP, 0.035, rT * (1.03 - 0.4 * s0 * f / oben)); m.rotation.y = i; T.g.add(m); T.segs.push([0, s0 * f, 0, 0, s0 * f + 0.04, 0, rT * 0.95, rT * 0.95, 'w']); });
 };
-const waldMat = (T, k) => { const W = WALD[k]; T.barkM.color.set(W.rinde ? STYLE.topf[W.rinde] : OBSTK.rinde); T.wsM.color.set(STYLE.topf.kohle); T.blosM.color.set(STYLE.topf.stroh); };
+const waldMat = (T, k) => { const W = WALD[k]; T.barkM.color.set(W.rinde ? STYLE.topf[W.rinde] : OBSTK.rinde); T.wsM.color.set(STYLE.topf.kohle); T.blosM.color.set(W.bluetenFarbe ? STYLE.topf[W.bluetenFarbe] : STYLE.topf.stroh); };
 const waldLook = (T, k, d) => {
   const W = WALD[k], lf = waldLaub(k, d), base = STYLE.topf[W.farbe], jung = W.laub ? 1 - SS(jt(W.laub[0], 's'), jt(W.laub[0], 's') + 35, d) : 0, col = W.laub && d > jt(200, 'm') + 50 ? lerpC(STYLE.topf[W.herbst], base, SS(0.75, 1, waldLaub(k, d + 14))) : lerpC(base, OBSTK.laubJung, 0.6 * jung), sc = lf < 0.05 ? 0 : W.laub ? 0.6 + 0.4 * lf : 1;
   T.crownM.color.set(col); T.lightM.color.set(col).multiplyScalar(1.18); T.balls.forEach((b) => { b.visible = sc > 0; b.scale.setScalar(b.userData.s * sc); });
