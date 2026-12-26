@@ -237,3 +237,19 @@ test('Grundstück erweitern: Nach jedem Schritt geht es von selbst weiter, bis d
     if (a) expect(a, region).toEqual([[[0, true], [1, true], [2, true], [3, true]], true]);
   }
 });
+
+test('Baustelle: Restzeit am Schild, bei den Aufgaben und im Fenster; das neue Land zeigt den ganzen Weg, gesperrtes Land sagt, worauf man wartet', async ({ page }) => {
+  for (const region of REGIONEN) {
+    const r = JSON.parse(rechner({ region }).jetzt((s) => window.__E(s), `(() => { const o = {}; st.mode = 'cozy'; st.tut = null; if (!landDef()) return 'null';
+      PROFILE.stufen = true; PROFILE.gs = 0; PROFILE.erf = {}; st.goals = {}; o.zu = landWarum(); PROFILE.stufen = false;
+      st.day = 141; resim(); if (schlammAn()) GARD.kanal = { y: st.year, v: 0, m: REG.schlamm.max }; resim(); o.los = CMD.land(); const P = landPlan(); o.plan = P.every((d, i) => d > (i ? P[i - 1] : 141));
+      // Tag für Tag durchspielen: Das Land ist genau an dem Tag fertig, den der Plan am Anfang nennt
+      let d = 141; for (; d < 366 && !landFertig() && landDa() < 1; d++) { st.day = d; resim(); buildTick(); if (!GARD.build && !landFertig() && landDa() < 1) { ACTS.push({ t: 'schoepf', b: 'ufer', d, y: st.year }, { t: 'schoepf', b: 'ufer', d, y: st.year }); resim(); CMD.land(); } } o.ab = [d - 1 - P[3]]; return JSON.stringify(o); })()`));
+    if (!r) continue; expect([region, r.zu, r.los, r.plan]).toEqual([region, 'Frei ab Stufe Selbstversorger: noch 15 Ziele, spätestens im 3. Gartenjahr.', true, true]); if (region !== 'xoc') expect([region, ...r.ab]).toEqual([region, 0]); // dort kann Schlamm fehlen
+  }
+  const errors = await open(page, { stufe: 'cozy' });
+  await page.evaluate(() => window.__api.tx((o) => { window.__st.speed = 0; window.__st.day = 150; o.refresh(true); o.CMD.build({ k: 'craft', item: 'scare', steps: [['any', 1, 'Kreuz aus Latten'], ['any', 1, 'Alte Kleider und Hut']] }); o.refresh(true); }));
+  const schild = page.locator('.bauLbl'); await expect(schild).toHaveText('noch 2 Tage'); await expect(page.locator('#secPlant .bauK, .bauK').first()).toContainText('noch 2 Tage');
+  await schild.click(); await expect(page.locator('#dlg')).toContainText('Fertig etwa am'); await page.click('#dlg [data-bs]'); await expect(schild).toBeHidden();
+  await page.evaluate(() => window.__api.tx((o) => o.landDialog())); await expect(page.locator('#dlg .bSteps li')).toHaveCount(4); expect(errors).toEqual([]);
+});

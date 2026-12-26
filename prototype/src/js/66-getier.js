@@ -640,7 +640,7 @@ const updFauna = (d) => {
   crackM.visible = SIM.cap[dI(d)] < TANK; if (TANK) tankStand(Math.min(1, SIM.tank[dI(d)] / TANK)); // Tonne: gerissen, leer
   const ps = st.roots ? [] : catPoops(d);
   poopM.forEach((m, i) => { const e = ps[i]; if (!e) { m.visible = false; m.userData.e = null; return; } const c = cells[e.k]; m.userData.e = e; m.userData.cell = c; m.userData.face = e.d % 2 ? 1 : -1; m.userData.x = c.x + ((e.d * 7) % 5 - 2) * 0.025; m.userData.z = c.z + ((e.d * 3) % 5 - 2) * 0.02; });
-  twigG.visible = !st.roots; updDog(d); updBoar(d); sturmTick(d); zaunTick(); landTick(); haltTickBild(); schneeTick(); formTick(); huelleBild(d, st.roots);
+  twigG.visible = !st.roots; updDog(d); updBoar(d); sturmTick(d); zaunTick(); landTick(); steckTick(); haltTickBild(); schneeTick(); formTick(); huelleBild(d, st.roots);
 };
 let faunaErr = 0;
 const animFauna = (t, dt) => {

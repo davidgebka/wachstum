@@ -157,7 +157,7 @@ const czGarden = (d) => {
   const mehr = st.tut != null ? 0 : czTasksAll(d).length - ts.length;
   h += ts.length ? (zwei ? karten(tP) + '<h3>Das machst du selbst</h3>' + karten(tS) : karten(ts)) + (mehr > 0 ? '<p class="czUnd">und ' + (mehr === 1 ? 'eine weitere, sie rückt' : mehr + ' weitere, sie rücken') + ' nach</p>' : '')
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
-  h += landKarte() + winterCard(d);
+  h += bauKarte() + winterCard(d);
   h += (tutS() && tutS().k === 'wuenschen' ? '' : wishCard(d)) + saatKarte(d) + mowCard() + wishLine() + nbWunschK();
   if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG(UIC.akzent) + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p>' + tunKnopf('Jahr abschließen', 'data-act="czYear"') + '</div>';
   if (tutS() && tutS().k === 'wuenschen') h = h.replace('<div class="czKopf">', wishCard(d) + '<div class="czKopf">');

@@ -99,3 +99,6 @@ Jedes Zeichen bedeutet überall dasselbe. Der Code schreibt das Wort in den Knop
 Dazu kommen die Zeichen der Aufgaben (`TUNZ`, gleiche Datei). Ein Wort bleibt, wo etwas verloren geht, wo die Handlung selten ist oder wo sie nur an dieser Stelle vorkommt. Neue Zeichen erst hier und in `KNOPFZ` eintragen.
 
 **Schnellsuche (`92b-suche.js`):** Neues in „Bauen“ kommt in `bauenItems`, Neues im Menü in `smItems`, dann ist es auch in der Suche. Fenster, die man sonst nur an einem Ding im Garten öffnet, in `sucheListe` eintragen; verwandte Wörter in `SUCHW`.
+
+## Warten
+Wo man wartet, steht immer, worauf und wie lange noch. Baustellen: Restzeit in Tagen („noch 4 Tage“, bei Regen oder Frost „Pause, noch etwa 5 Tage“) am Schild, bei den Aufgaben und im Fenster, alles aus `bauStand()`; das Datum steht nur im Fenster. Gesperrtes nennt die Stufe, die fehlenden Ziele und den spätesten Termin (`landWarum()`).

@@ -47,7 +47,7 @@ const buildTick = () => {
 };
 // Es gibt immer nur eine Baustelle. Solange sie läuft, sagen alle Bau-Knöpfe überall dasselbe (Spieletest 7, Punkt 110):
 // am Knopf, ab wann es wieder geht, darüber einmal, woran gerade gearbeitet wird, mit dem Weg dorthin
-const bauFrei = () => { const e = GARD.build ? buildEta(GARD.build) : 0; return e ? 'Frei ab ' + fmt(Math.min(366, e + 1)) : 'Frei im neuen Jahr'; };
+const bauFrei = () => { const e = GARD.build ? bauStand().eta : 0; return e ? 'Frei ab ' + fmt(Math.min(366, e + 1)) : 'Frei im neuen Jahr'; };
 const bauKnopf = (wort) => (GARD.build ? bauFrei() : wort);
 const bauGrund = () => 'Erst wird die andere Baustelle fertig: ' + buildName(GARD.build) + '. ' + bauFrei() + '.';
 const bauNotiz = () => (GARD.build ? '<div class="bauNotiz"><div class="note"><b>Gerade wird gebaut.</b> ' + esc(buildLine(GARD.build)) + '</div><button class="btn ghost" data-act="baustelle">Zur Baustelle</button></div>' : '');

@@ -13,7 +13,7 @@ const bauenItems = () => {
       darf('perma') && GIBT.jauche && ['Jauche', GARD.jauche ? jaucheZeile(d) : 'Flüssiger Dünger aus Brennnesseln oder Beinwell', run(() => jaucheDialog())],
       darf('perma') && gabEs('garten:zonen') && ['Zonen im Garten', 'Was nah ' + anTuer() + ' liegen sollte und was weiter weg', run(() => zonenDialog())],
       KAN && darf('stege') ? ['Brücke bauen', stegNein() || 'Quer über den Kanal, von Beet zu Beet', run(() => stegPlatz()), !!stegNein()] : null,
-      landDef() && (darf('land') || landFertig()) ? ['Grundstück erweitern', landDef().n + ': ' + landZeile(), run(() => landDialog())] : null,
+      landDef() ? ['Grundstück erweitern', landDef().n + ': ' + landZeile(), run(() => landDialog())] : null,
       GIBT.speicher && darf('tonne2') && !tankMass().frei && [GARD.tank2 ? regLbl('tank2Del', 'Zweite Regentonne abbauen') : regLbl('tank2Add', 'Zweite Regentonne aufstellen'), 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Steht. Jetzt kommt doppelt so viel Regen zusammen.' : 'Abgebaut.'); })]
     ].filter(Boolean)],
     ['Bäume & Natur', [
@@ -30,8 +30,8 @@ const bauenItems = () => {
     ].filter(Boolean)],
     nutzArten().length && darf('nutz') ? ['Nutztiere', nutzItems(run)] : null,
     [SHN().n + (regCan('power') ? ' & Strom' : ''), [
-      GIBT.huette && [GARD.build ? 'Baustelle ansehen' : SHN().n + ' gestalten', GARD.build ? buildLine(GARD.build) : 'Dach, Farbe, Fenster und Stil anpassen', run(() => shedKitDialog())],
-      GARD.build ? ['Baustelle abbrechen', 'Laufendes Bauvorhaben beenden', run(() => CMD.buildStop())] : null,
+      GARD.build ? ['Baustelle ansehen', buildName(GARD.build) + ': ' + bauRest(bauStand()), run(() => bauDialog())] : null,
+      GIBT.huette && !GARD.build && [SHN().n + ' gestalten', 'Dach, Farbe, Fenster und Stil anpassen', run(() => shedKitDialog())],
       GIBT.huette && darf('ausbau') && [SHN().n + ' ausbauen', GIBT.speicher ? 'Werkbank, Dachrinne und Erweiterungen' : 'Werkbank und Werkzeugwand', run(() => shedKitDialog('ausbau'))],
       !GIBT.huette && GIBT.wasser && wasserAlle().length && ['Mehr Wasser', 'Ausbauten zum Gießen und Speichern', run(() => wasserDialog())],
       !GARD.build && !amHaus() ? [SHN().n + ' verschieben', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,

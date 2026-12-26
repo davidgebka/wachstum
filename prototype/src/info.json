@@ -1,16 +1,25 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.95",
+  "version": "0.96",
   "datum": "2026-12-26",
   "neu": [
-    "Am Handy sind Tempo und Modus oben je ein Knopf. Ein Tipp klappt darunter die Auswahl auf. Steht die Zeit, ist der Knopf farbig.",
-    "Jeder Garten sagt gleich, worum es geht: beim Ankommen, oben bei den Aufgaben und auf der Weltkarte.",
-    "Wichtiges bleibt stehen: Ein Zettel am Rand des Gartens wartet, bis du ihn schließt. Alles zum Nachlesen liegt im Briefkasten bei den Aufgaben.",
-    "Das Tutorial begleitet dich in kurzen Kapiteln durch die erste Saison. Unter „Was du schon kannst“ im Menü lässt sich jedes Kapitel wiederholen.",
-    "Neue Spiele: Du suchst deine Figur gleich am Anfang aus, und die Weltkarte öffnet sich am Ende der ersten Saison.",
-    "Das Vogelbuch hat einen eigenen Reiter im Gartenbuch."
+    "Baustellen tragen ein Schild mit der Restzeit. Antippen zeigt alle Schritte und wann es fertig ist",
+    "Bei Regen oder Frost steht dabei, warum die Arbeit ruht",
+    "Das Land nebenan ist abgesteckt: Antippen sagt, was es bringt und ab wann es frei wird"
   ],
   "frueher": [
+    {
+      "version": "0.95",
+      "datum": "2026-12-26",
+      "neu": [
+        "Am Handy sind Tempo und Modus oben je ein Knopf. Ein Tipp klappt darunter die Auswahl auf. Steht die Zeit, ist der Knopf farbig.",
+        "Jeder Garten sagt gleich, worum es geht: beim Ankommen, oben bei den Aufgaben und auf der Weltkarte.",
+        "Wichtiges bleibt stehen: Ein Zettel am Rand des Gartens wartet, bis du ihn schließt. Alles zum Nachlesen liegt im Briefkasten bei den Aufgaben.",
+        "Das Tutorial begleitet dich in kurzen Kapiteln durch die erste Saison. Unter „Was du schon kannst“ im Menü lässt sich jedes Kapitel wiederholen.",
+        "Neue Spiele: Du suchst deine Figur gleich am Anfang aus, und die Weltkarte öffnet sich am Ende der ersten Saison.",
+        "Das Vogelbuch hat einen eigenen Reiter im Gartenbuch."
+      ]
+    },
     {
       "version": "0.94",
       "datum": "2026-12-26",
