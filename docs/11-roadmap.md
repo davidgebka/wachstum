@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 26. Dezember 2026, `v0.90`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 26. Dezember 2026, `v0.99`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
