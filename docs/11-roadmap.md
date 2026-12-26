@@ -29,7 +29,7 @@
 | **Q** | [Aus dem vierten Spieletest](#etappe-q--aus-dem-vierten-spieletest) | ✅ 25.12. |
 | **9** | Xochimilco, Chinampas (1490) | ✅ 26.12. (`v0.88`), Davids Spieltest steht aus |
 | **K** | [Aus dem siebten Spieletest](#etappe-k--aus-dem-siebten-spieletest) (95–128) in vier Teilen | ✅ `v0.91` bis `v0.94` |
-| **10–14** | Levante, Kenia 2070, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
+| **10–17** | Havanna 2000, Levante, Widou 2010, Kerala 1960, Kenia 2070, Anden, Aotearoa; vorgemerkt: Amazonas 1950er ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
 
@@ -168,7 +168,7 @@ Grundlage sind die Punkte 54 bis 73 in [spieletest-3.md](spieletest-3.md) (Handy
 
 **T4, Musik (`v0.82`) ✅:** alle Regionen gleich laut, mit Prüfung (70). Je Region drei eigene Weisen mit Instrumenten, Tonleiter und Rhythmus der Gegend, dazu eine passende Begleitung (71); was belegt ist und was frei gewählt, steht in `docs/modell.md`. Der Hinweis auf den Klang kommt schon am fünften Tag. Offen: Davids Urteil zu den Hörproben.
 
-**Entschieden (E36):** Startjahre: Süddeutschland 2020, Ligurien 1990, Tōhoku 1980, New York 1970, Südisland 2030, Levante 1010, Waikato 1660, Xochimilco 1490, Kerala 1930, Kenia 2070. Angefangene Gärten springen in der Anzeige mit. Maßstab für Dinge ist, ob es sie technisch geben konnte, nicht der Handel. Anden 800 (E38).
+**Entschieden (E36):** Startjahre: Süddeutschland 2020, Ligurien 1990, Tōhoku 1980, New York 1970, Südisland 2030, Levante 1010, Waikato 1660, Xochimilco 1490, Kerala 1930 (seit E40: 1960), Kenia 2070. Angefangene Gärten springen in der Anzeige mit. Maßstab für Dinge ist, ob es sie technisch geben konnte, nicht der Handel. Anden 800 (E38).
 
 **Entschieden (E37):** Man hat immer nur einen Roboter; alle Formen können dasselbe und nutzen dieselben sechs Farben.
 
@@ -273,13 +273,16 @@ Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELW
 | 7 | **Island**, Gróðurhús ✅ | 2030 | man spielt drinnen; Klima unter Dach, Erdwärme, Kunstlicht |
 | 8 | **New York**, Community Garden ✅ | 1970 | Brachfläche, Kisten, Hydrant; Schutt räumen, Boden aufbauen, mit Nachbarn teilen und tauschen. Das Klima ähnelt Süddeutschland und trägt das Spiel nicht allein |
 | 9 | **Xochimilco**, Chinampas ✅ | 1490 | Inselbeete im Kanal, Schlamm als Dünger, fast kein Gießen |
-| 10 | **Levante**, syrisch-orthodoxer Klostergarten | 1010 | Hochtal mit kaltem Winter und wenig Regen; Wasser aus dem Kanal nur an bestimmten Tagen, damit es kein zweites Ligurien wird |
-| 11 | **Kenia** | 2070 | Solarpunk, in Kenia verwurzelt: zwei Regenzeiten, Solardächer über den Beeten (Strom und Schatten gegen Licht), Pflanztürme, Wasser aus Nebel und Sand, Teilen mit der Nachbarschaft |
-| 12 | **Kerala** | 1930 | Stockwerke: Palme, Banane, Pfeffer, Gemüse |
-| 13 | **Anden**, am Ufer des Titicacasees | 800 (Tiwanaku) | Hochbeete zwischen Wassergräben (*waru waru*), die nachts vor Frost schützen; **neue Wassermechanik:** Der See speist die Gräben, sein Stand steigt und fällt übers Jahr (zu wenig Wasser: kein Frostschutz, zu viel: Beete überflutet); Sorten mischen statt wetten; *chuño* (Kartoffeln gefriertrocknen); gegenseitige Hilfe (*ayni*); eine Ernte im Jahr, Südhalbkugel |
-| 14 | **Aotearoa**, Māra Kai | 1660 | Südhalbkugel, Steinmulch, Lagergrube, Mondkalender |
+| 10 | **Havanna**, Dachgarten | 2000 | Kreislauf auf dem Dach: Küchenreste, Kaninchen, Hühner, Würmer, Töpfe. Grenze ist die Traglast des Dachs, Gegner die Sommerhitze; Ziel ist der Tausch im Haus |
+| 11 | **Levante**, syrisch-orthodoxer Klostergarten | 1010 | Hochtal mit kaltem Winter und wenig Regen; Wasser aus dem Kanal nur an bestimmten Tagen, damit es kein zweites Ligurien wird |
+| 12 | **Widou Thiengoly**, Senegal | 2010 | Gemeinschaftsgarten von Frauen im Sahel an der Grünen Mauer: ein Tiefbrunnen für Beete und Herden, Wasser teilen |
+| 13 | **Kerala** | 1960 | Stockwerke: Palme, Banane, Pfeffer, Gemüse |
+| 14 | **Kenia** | 2070 | Solarpunk, in Kenia verwurzelt: zwei Regenzeiten, Solardächer über den Beeten (Strom und Schatten gegen Licht), Pflanztürme, Wasser aus Nebel und Sand, Teilen mit der Nachbarschaft |
+| 15 | **Anden**, am Ufer des Titicacasees | 800 (Tiwanaku) | Hochbeete zwischen Wassergräben (*waru waru*), die nachts vor Frost schützen; **neue Wassermechanik:** Der See speist die Gräben, sein Stand steigt und fällt übers Jahr (zu wenig Wasser: kein Frostschutz, zu viel: Beete überflutet); Sorten mischen statt wetten; *chuño* (Kartoffeln gefriertrocknen); gegenseitige Hilfe (*ayni*); eine Ernte im Jahr, Südhalbkugel |
+| 16 | **Aotearoa**, Māra Kai | 1660 | Südhalbkugel, Steinmulch, Lagergrube, Mondkalender |
+| 17, *vorgemerkt* | **Amazonas**, Flussgarten auf Stelzen, Brasilien | 1950er, *offen* | Der Fluss steigt und fällt jedes Jahr um mehrere Meter: Kräuter in alten Kanus und Kästen auf Pfählen, Aussaat am Ufer bei Niedrigwasser. **Nur eine Idee, noch keine Quelle gelesen** |
 
-Mit den Anden sind es elf Regionen, dabei soll es bleiben (E34). Die Mechaniken sind Ideen und werden vor jedem Bau nachgeforscht.
+Das sind 13 Regionen, mit dem vorgemerkten Amazonas 14 (E40, ersetzt die Grenze von elf aus E34). Von 1960 bis 2030 hat jedes Jahrzehnt einen Garten, mit dem Amazonas ab 1950. Die Reihenfolge ist ein Vorschlag, David hat sie noch nicht bestätigt. Die Mechaniken sind Ideen und werden vor jedem Bau nachgeforscht.
 
 ### Island (Etappe 7) ✅
 
@@ -292,8 +295,12 @@ Glashaus in Hveragerði im Jahr 2030, mit heißem Wasser aus der Erde, rosa Lamp
 Baulücke auf der Lower East Side im Jahr 1970: Schutt räumen und daraus Hochbeete mauern, Blei im alten Boden, fünf Nachbarn mit Wünschen, Hydrant, Samenbomben, belebter Bürgersteig, Blockfest. Dazu Casita, rundes Beet, Autobeet, Wandbild, Pachtvertrag und Tauben. Entscheidungen und Stand im [Dossier](regionen/newyork.txt), Zahlen in [modell.md](modell.md).
 
 ### Vorher zu klären
+- **Amazonas:** erst prüfen, dann fest einplanen. Gibt es Quellen zu Hausgärten am Fluss in den 1950ern, sonst welches Jahr? Genauer Ort, Pflanzen, Höhe und Takt des Hochwassers, Abstand zu Xochimilco (Wasser) und Kerala (Stockwerke).
+- **Havanna:** Saatzeiten sind durch das kubanische Handbuch von 2007 belegt. Offen: Leben auf den Dächern genau im Jahr 2000. Vietnam entfällt, weil es denselben Kreislauf nutzt.
+- **Widou:** Die genauen Beschreibungen stammen von 2013 und 2014, das Startjahr 2010 liegt am Anfang des Gartens. Saatkalender, Namen auf Pulaar und Rezepte fehlen. 2023 waren die Gärten weitgehend verfallen, das gehört in den Begleittext.
+- **Kerala:** Quellen zu Hausgärten um 1960 fehlen noch. Kaste und Landbesitz nicht verschweigen.
 - **Kenia:** Leitbild ist „Africanfuturism“ (Nnedi Okorafor): Die Zukunft wächst aus dem, was es dort gibt (heimisches Gemüse, Hirse, Lehmbau, Stoffe, Swahili und Kikuyu, Baumpflanz-Bewegung), kein Fantasie-Afrika. Draußen, gemeinschaftlich und sonnig, damit es sich von Südisland unterscheidet. Erfundene Technik wird als erfunden gekennzeichnet. Frage an David: heutiges Klima (E11) oder ein heißeres 2075?
-- **Anden:** genauer Ort am Ufer, wie stark der Seestand im Jahr und zwischen den Jahren schwankt, ob und wie man den Zulauf der Gräben regelte, Sprache der Sprechblasen (Aymara ist naheliegend, für die Zeit um 800 aber nicht gesichert), Name auf der Karte. Nach der Zeitregel fehlen dicke Bohnen, Charango, Schafe, Rinder und Hühner; Bronze, Panflöte, *ayni* und Pachamama für diese Zeit prüfen. Danach kommt die Region auf die Weltkarte (E8). Ein Dossier fehlt, ebenso für New York, Kenia und Kerala.
+- **Anden:** genauer Ort am Ufer, wie stark der Seestand im Jahr und zwischen den Jahren schwankt, ob und wie man den Zulauf der Gräben regelte, Sprache der Sprechblasen (Aymara ist naheliegend, für die Zeit um 800 aber nicht gesichert), Name auf der Karte. Nach der Zeitregel fehlen dicke Bohnen, Charango, Schafe, Rinder und Hühner; Bronze, Panflöte, *ayni* und Pachamama für diese Zeit prüfen. Danach kommt die Region auf die Weltkarte (E8). Ein Dossier fehlt, ebenso für Havanna, Widou, Kenia, Kerala und den Amazonas.
 - **Levante:** Standort (an-Nabk oder Homs), Niederschlagsreihe, Schriftbild der Inschriften, Umfang der Liturgie, Quellen nacharbeiten. Sprechblasen Arabisch, Inschriften Syrisch.
 
 ### Was jede Region mitbringt
@@ -350,6 +357,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | **E33** | Zeit bei allem (24.12.) | Erweitert E10: Ort und Zeit einer Region gelten für **alles**, was dort vorkommt; „gibt es ab“ zählt je Weltgegend ([Regelwerk](regionen/REGELWERK.md), Regel 5). Keine Anachronismen, außer bei Spaß-Zugaben, die der Spieler selbst wählt und die nichts an Ernte und Zielen ändern. |
 | **E34** | Regionen und Reihenfolge (24.12.) | New York → Xochimilco → Levante → Kenia → Kerala → Anden → Aotearoa. **Kenia spielt 2070** (E36), Kerala in den 1930ern, die **Anden** kommen neu dazu und spielen **um 800**, als älteste Region. Alpenraum, Kanada, Brasilien, Costa Rica und Wüstenrand entfallen: zu nah an vorhandenen oder geplanten Regionen. |
 | **E35** | Zweck der Ernte (24.12.) | **Kein Geld**, auch nicht auf Island; dort ist Strom das Maß. **Kein Verlust bei Mangel:** Fehlt etwas, geht es nur langsamer. **Andere Gärten stehen still**, solange man nicht dort ist. Jeder Garten hat ein Ziel, ein Maß dafür und eine Grenze, die man überwinden kann. |
+| **E40** | Neue Regionen (26.12.) | **Havanna 2000** und **Widou 2010** kommen dazu, **Kerala spielt 1960** statt 1930, Kenia 2070 und die Levante bleiben. **Amazonas in den 1950ern** nur mit Bleistift: erst Quellen prüfen. Ersetzt in E34 die Grenze von elf Regionen und für diese Orte die Absage an Brasilien und Wüstenrand. |
 
 ## Was fertig ist
 
