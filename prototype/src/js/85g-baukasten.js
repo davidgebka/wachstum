@@ -12,6 +12,8 @@ const shedFits = (size) => {
   if (GARD.pond) { const [w, d] = pondWD(); if (hit(GARD.pond.x, GARD.pond.z, w / 2 + 0.1, d / 2 + 0.1)) return false; }
   return [GARD.heap, GARD.heap2].every((h) => !h || !hit(h.x, h.z, 0.45, 0.45));
 };
+// Ginge die Länge in diesem Garten jemals? Das Grundstück lässt sich höchstens auf GARD.land.d verlängern; was nie geht, steht gar nicht zur Wahl
+const verandaJe = (k) => ENGAWA[k].w <= GARD.land.d - oberes() - 1.6;
 const KITTAB = [['form', 'Form'], ['dach', 'Dach'], ['tuer', 'Tür und Fenster'], ['farbe', 'Farben'], ['ausbau', 'Ausbau']];
 const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (Schuppenmenü „Ausbauen“)
   if (!GIBT.huette) return;
@@ -25,7 +27,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
   const gebaut = () => { dlg.close(); if (GARD.build) toast(buildLine(GARD.build)); }; // Auftrag erteilt: Fenster zu, der Stand steht in der Meldung
   const redraw = () => { const r = shedBuild(G, kit, 1 / 3); tank.position.set((r.W / 2 + tankMass().off) / 3, 0, 0.1); };
   const KT = KITTAB.map(([k, t]) => [k, k === 'tuer' && amHaus() ? 'Tür und Geländer' : t]), seg = (id, items, cur) => '<div class="cseg" id="' + id + '" role="group">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
-  const row = (lab, k, items) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + items.map(([v, t, off]) => '<button class="chipb" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + ((k === 'stil' ? stilOf(kit) : kit[k]) === v) + '"' + (off ? ' disabled title="' + esc(off) + '"' : '') + '>' + t + '</button>').join('') + '</div></div>';
+  const row = (lab, k, items) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + items.map(([v, t, off]) => '<button class="chipb" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + ((k === 'stil' ? stilOf(kit) : kit[k]) === v) + '"' + (off ? ' disabled' : '') + '>' + t + '</button>').join('') + '</div>' + [...new Set(items.map((q) => q[2]).filter(Boolean))].map((w) => '<p class="sperr">' + esc(items.filter((q) => q[2] === w).map((q) => q[1].split(' · ')[0]).join(', ')) + ': ' + esc(w) + '</p>').join('') + '</div>';
   // Farben je Teil ohne Doppelte: verglichen wird, was zu sehen ist (nach der Palette), nicht der Eintrag im Paket
   const zeig = (k, c) => c || (k === 'wall' ? (kit.wall === 'holz' ? BKC.vorschauHolz : kit.wall === 'blech' ? BKC.vorschauBlech : BKC.vorschauPutz) : SHEDCOVER[kit.cover].c);
   const farben = (k) => { const seen = new Set(); return SHEDCOL[k].map((c) => [c, zeig(k, c)]).filter(([, s]) => { const q = String(palSnap(s)); if (seen.has(q)) return false; seen.add(q); return true; }); };
@@ -35,7 +37,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
       + (kit.solar ? ' ' + kit.solar + (kit.solar === 1 ? ' Solarmodul' : ' Solarmodule') + ', ' + pvLage(kit).t + '.' : ''); };
   const opts = (el) => {
     const box = el.querySelector('#kitOpts'); let h = '';
-    if (tab === 'form' && amHaus()) h = row('Länge', 'size', Object.entries(ENGAWA).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist das Grundstück zu kurz' : '']));
+    if (tab === 'form' && amHaus()) h = row('Länge', 'size', Object.entries(ENGAWA).filter(([k]) => verandaJe(k) || k === kit.size).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist das Grundstück gerade zu kurz' : '']));
     else if (tab === 'form') h = (SHEDSTIL[regF('shedStyle')].haus ? '' : row('Bauart', 'stil', Object.entries(SHEDSTIL).filter(([, A]) => !A.haus).filter(([k]) => stilFrei(k)).map(([k, A]) => [k, A.n])) + (() => { const z = Object.entries(SHEDSTIL).filter(([k, A]) => !A.haus && !stilFrei(k) && gabEs('stil:' + k)).map(([, A]) => A.n); return z.length ? '<p class="sperr"><b>Ab Stufe Beetkenner:</b> ' + esc(z.join(', ')) + '</p>' : ''; })()) + row('Größe', 'size', Object.entries(SHEDSIZE).map(([k, S]) => [k, S.n + ' · ' + S.real, !shedFits(k) && k !== kit.size ? 'Dafür ist neben dem Schuppen kein Platz' : ''])) + row('Wand', 'wall', Object.entries(SHEDWALL).filter(([k]) => shedOk('wall').includes(k))) + row('Dachform', 'roof', Object.entries(SHEDROOF).filter(([k]) => shedOk('roof').includes(k)));
     if (tab === 'dach') h = row('Eindeckung', 'cover', Object.entries(SHEDCOVER).filter(([k]) => shedOk('cover').includes(k)).map(([k, C]) => [k, C.n])) + (stromArt() !== 'solar' ? '' : row('Solarmodule', 'solar', Array.from({ length: solarMax(kit) + 1 }, (_, i) => [i, i ? String(i) : 'keine'])));
     if (tab === 'tuer') h = row('Tür', 'door', (amHaus() ? [['einfach', 'Papiertüren (Shōji)'], ['doppel', 'Holzläden (Amado)']] : [['einfach', 'Einfache Tür'], ['doppel', 'Doppeltür']]).filter(([k]) => shedOk('door').includes(k))) + row(amHaus() ? 'Geländer' : 'Fenster', 'win', (amHaus() ? [['kein', 'Kein Geländer'], ['klein', 'An den Seiten'], ['gross', 'Rundum']] : [['kein', 'Kein Fenster'], ['klein', 'Klein'], ['gross', 'Groß']]).filter(([k]) => shedOk('win').includes(k)));

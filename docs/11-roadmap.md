@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 26. Dezember 2026, `v0.88`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 26. Dezember 2026, `v0.89`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -196,6 +196,8 @@ Grundlage sind die Punkte 74 bis 84 in [spieletest-4.md](spieletest-4.md). Von D
 **Q5, Echte Rezepte (`v0.87`, Spieletest 5, Punkt 85) ✅:** Jeder Garten hat 24 bis 26 Rezepte (`recipes`), jedes mit Zutaten, Mengen, Schritten und geprüfter Quelle (`kueche` im Paket). Beides ist Pflicht im Schema, auch für neue Regionen. Die Liste von Süddeutschland steht jetzt in seinem Paket. Dazu steht die Suche am breiten Bildschirm als Feld da.
 
 **Q6, Regeln für neue Regionen (Spieletest 5, Punkt 86) ✅:** [Ablauf](regionen/ABLAUF.md) und [Regelwerk](regionen/REGELWERK.md) neu gefasst und gekürzt, mit Ansehen in Bewegung, ersten zehn Minuten am Handy und „David spielt“ als fester Phase. `tests/knoepfe.spec.js` drückt in jeder Region jeden Knopf in jedem Fenster. Probelauf auf dem Papier mit Xochimilco: Spieltests liefen für Pakete im Bau gar nicht (jetzt mit `BAU=<k>`), Rezepte aus alter Zeit und Sprachen mit wenig Quellen waren nicht geregelt; im Dossier fehlen vor dem Bau noch fast alle Klimawerte, die meisten Saat- und Erntezeiten und belegte Sätze auf Nahuatl.
+
+**Q7, Spieletest 6, „Zuerst“ (`v0.89`) ✅:** Nistkasten und Futterhaus stehen ohne tragende Wand auf einem Pfahl (89), kein Schnee mehr auf der nahen Dachseite des Glashauses (92), runde Schneeflocken, die mit dem Zoom kleiner werden (94), Leute im Fenster von vorn (88), Verandalängen, die nie passen, stehen nicht mehr da, bei vorübergehenden Gründen steht der Grund sichtbar darunter (91). Noch nicht eingeplant: Pausenplätze (93), Klettern (90), Wandbild (87), siehe [Sammlung](spieletest-6.md).
 
 **Entschieden (E39):** Das Spiel bleibt privat und kostenlos, ohne Spenden, Werbung oder Verkauf. Ein Impressum gibt es deshalb nicht (Einschätzung, keine Rechtsberatung); ändert sich das, neu prüfen. Neue Dienste, Schriften oder Bibliotheken gehören in `ACT.recht` (`85k-mehr.js`), und beim Laden geht nichts an fremde Server.
 

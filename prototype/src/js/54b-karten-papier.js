@@ -199,7 +199,7 @@ const resteKarten = () => {
   else if (K.G.laubhaufen) kSicht(K.G.laubhaufen, false);
   // Nistkasten
   const nv = nestBox.visible && !st.roots;
-  if (nv) { const gr = kGr('nistkasten'), sig = 'n' + nestBox.position.x.toFixed(2) + nestBox.position.y.toFixed(2) + nestBox.position.z.toFixed(2) + nestBox.rotation.y.toFixed(2); if (gr.sig !== sig || kStale(gr)) { gr.sig = sig; const r = kRect('nistkasten', () => kNistkasten(128, GT)), w = 0.2; kSetze(gr, [{ r, p: [nestBox.position.x + cd[0] * 0.5, nestBox.position.y, nestBox.position.z + cd[2] * 0.5], b: [-w / 2, 0, w / 2, w * 1.45], lit: 0 }]); } kSicht(gr, true); }
+  if (nv) { const gr = kGr('nistkasten'), sig = 'n' + nestBox.position.x.toFixed(2) + nestBox.position.y.toFixed(2) + nestBox.position.z.toFixed(2) + nestBox.rotation.y.toFixed(2) + nestPole.visible; if (gr.sig !== sig || kStale(gr)) { gr.sig = sig; const r = kRect('nistkasten', () => kNistkasten(128, GT)), w = 0.2; kSetze(gr, (nestPole.visible ? [{ r: kImgBand(), p: [nestBox.position.x, nestBox.position.y + 0.04, nestBox.position.z], e: [nestBox.position.x, 0, nestBox.position.z], w0: 0.045, w1: 0.06, tint: kTint(GT.futterPfahl), lit: 0 }] : []).concat([{ r, p: [nestBox.position.x + cd[0] * 0.5, nestBox.position.y, nestBox.position.z + cd[2] * 0.5], b: [-w / 2, 0, w / 2, w * 1.45], lit: 0 }])); } kSicht(gr, true); }
   else if (K.G.nistkasten) kSicht(K.G.nistkasten, false);
   // Futterhaus (Seil nach oben oder Pfahl nach unten als Band)
   const fv = feeder.visible && !st.roots;

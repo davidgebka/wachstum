@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { open, gaertnern, startCozy, ruhe, bauen, reiter, startTake, menue, tapFor } = require('./helpers');
 const { rechner } = require('./rechnen');
+const { REGIONEN } = require('./pruefregionen');
 
 const stehend = async (page) => { const e = await startCozy(page); await page.evaluate(() => { window.__st.speed = 0; }); return e; };
 const vorRegion = (k) => (p) => p.addInitScript((r) => { if (!localStorage.getItem('wachstum-profil')) localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: r, st: {} })); }, k);
@@ -389,4 +390,13 @@ test('Auf den Roboter getippt: Das Fenster steht gleich bei ihm, auch beim zweit
     await page.click('#dlg [data-x=close]');
   }
   expect(errors).toEqual([]);
+});
+
+test('Nistkasten und Futterhaus ohne Baum: Sie hängen an einer Wand oder stehen auf einem Pfahl, nie in der Luft', async () => {
+  for (const region of REGIONEN) {
+    const r = await rechner({ region }).evaluate(() => { const E = window.__E; if (!E('GIBT.nest')) return null; E('GARD.trees = [], GARD.nest = st.year, GARD.feeder = true, placeNest(), placeFeeder(5), 0');
+      return E('({ wand: GIBT.huette && !amHaus() && SHED.h > nestBox.position.y + 0.2, pfahl: nestPole.visible, futter: feedPole.visible, frei: [nestBox, feeder].map((g) => gIdx(g.position.x, g.position.z)).map((q) => q >= 0 && !!GRID.free[q]), weit: Math.hypot(nestBox.position.x - feeder.position.x, nestBox.position.z - feeder.position.z) })'); });
+    if (!r) continue;
+    expect(r.wand !== r.pfahl, region + ' ' + JSON.stringify(r)).toBe(true); expect(r.futter && r.frei[1], region).toBe(true); if (r.pfahl) { expect(r.frei[0], region).toBe(true); expect(r.weit, region).toBeGreaterThan(1); }
+  }
 });

@@ -247,18 +247,27 @@ const nestBox = new THREE.Group(); propsG.add(nestBox); nestBox.visible = false;
   const rf = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.025, 0.18), dark); rf.position.set(0, 0.235, 0.015); rf.rotation.x = 0.25; nestBox.add(rf);
   const hole = new THREE.Mesh(new THREE.CircleGeometry(0.027, 16), new THREE.MeshBasicMaterial({ color: GETC.nistLoch })); hole.position.set(0, 0.15, 0.0655); nestBox.add(hole);
   const perch = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.05, 6), dark); perch.rotation.x = Math.PI / 2; perch.position.set(0, 0.1, 0.085); nestBox.add(perch); }
-// Nistkasten hängt am Baum mit Wicklern, sonst am ersten Baum, ohne Baum am Schuppen
+// Nistkasten hängt am Baum mit Wicklern, sonst am ersten Baum, ohne Baum an der Schuppenwand. Trägt ihn dort nichts (Werkzeugkiste, offene Veranda), steht er auf einem Pfahl
+const nestPole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, 1.65, 8), lam(GETC.futterPfahl)); nestPole.position.y = -0.825; nestBox.add(nestPole);
+// Platz für einen Pfahl: frei, am Rand, wo niemand läuft, mit Abstand zum Schuppen und zum anderen Pfahl. n: 0 Nistkasten, 1 Futterhaus
+const PFAHL = { key: '', p: [] };
+const pfahlOrt = (n) => {
+  buildGrid(); const key = GRID.key + JSON.stringify(GARD.shed);
+  if (PFAHL.key !== key) { PFAHL.key = key; PFAHL.p = []; for (let i = 0; i < 2; i++) { const a = PFAHL.p[0], q = nearestFree(GARD.shed.x, GARD.shed.z, (x, z) => 2 * Math.min(LAWN.w / 2 - Math.abs(x - LAWN.x), LAWN.d / 2 - Math.abs(z - LAWN.z)) + (nearShed(x, z, 0.5) || (a && Math.hypot(x - a[0], z - a[1]) < 1.2) ? 50 : 0)); PFAHL.p.push(q >= 0 ? gPos(q) : shedW(-SHED.w / 2 - 0.3 - i, SHED.d / 2 + 0.6)); } }
+  return PFAHL.p[n];
+};
 const nestTree = () => GARD.trees.find((q) => OBST[q.art].wick) || GARD.trees[0];
 const NEST = { x: 0, y: 0, z: 0, nx: 0, nz: 1 }; // Einflugloch und Blickrichtung
 const placeNest = () => {
   nestBox.visible = !!GARD.nest;
-  const t = nestTree();
+  const t = nestTree(); nestPole.visible = !t && (!GIBT.huette || amHaus());
   if (t) { const a = Math.atan2(1, -1), r = Math.min(0.16, 0.035 + 0.009 * t.s.age) + 0.05, y = Math.max(0.6, ulOf(t.art, t.ul).stem * 0.8); nestBox.position.set(t.x + Math.sin(a) * r, y, t.z + Math.cos(a) * r); nestBox.rotation.set(0, a, 0); }
+  else if (nestPole.visible) { const [x, z] = pfahlOrt(0); nestBox.position.set(x, 1.65, z); nestBox.rotation.set(0, Math.atan2(LAWN.x - x, LAWN.z - z), 0); }
   else { const [nx, nz] = shedW(0.26 * SHED.w, SHED.d / 2 + 0.12); nestBox.position.set(nx, 1.65, nz); nestBox.rotation.set(0, shedAngle(), 0); }
   const r = nestBox.rotation.y; NEST.nx = Math.sin(r); NEST.nz = Math.cos(r); NEST.x = nestBox.position.x + NEST.nx * 0.09; NEST.y = nestBox.position.y + 0.12; NEST.z = nestBox.position.z + NEST.nz * 0.09;
 };
 // ---------- Futterhaus ----------
-// Hängt an einem Ast (am zweiten Baum, sonst gegenüber dem Nistkasten), ohne Baum steht es auf einem Pfahl am Schuppen.
+// Hängt an einem Ast (am zweiten Baum, sonst gegenüber dem Nistkasten), ohne Baum steht es auf einem Pfahl in der Nähe des Schuppens.
 // Gefüttert wird von November bis März; eine Füllung reicht etwa eine Woche. Voll lockt es Körnerfresser an, auch
 // Wintergäste. Reine Darstellung: das Futterhaus ändert nichts an der Rechnung des Gartens.
 // fortlaufender Tag über Jahre; ohne Angabe der Augenblick (mit Tagesbruchteil, für die Wiese)
@@ -280,7 +289,7 @@ const placeFeeder = (d) => {
   feeder.visible = !!GARD.feeder; feedSeed.visible = feedFull(d);
   const t = feedTree();
   if (t) { const a = t === nestTree() ? Math.atan2(-1, 1) : Math.atan2(1, 1), y = Math.max(1.0, ulOf(t.art, t.ul).stem * 0.95); feeder.position.set(t.x + Math.sin(a) * 0.42, y, t.z + Math.cos(a) * 0.42); feedPole.visible = false; feedRope.visible = true; }
-  else { const [fx, fz] = shedW(-SHED.w / 2 - 0.3, SHED.d / 2 + 0.6); feeder.position.set(fx, 1.5, fz); feedPole.visible = true; feedRope.visible = false; }
+  else { const [fx, fz] = pfahlOrt(1); feeder.position.set(fx, 1.5, fz); feedPole.visible = true; feedRope.visible = false; }
   FEED.x = feeder.position.x; FEED.y = feeder.position.y + 0.035; FEED.z = feeder.position.z;
 };
 const twigG = new THREE.Group(); propsG.add(twigG); let twigKey = '';

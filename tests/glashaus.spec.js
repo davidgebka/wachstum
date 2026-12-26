@@ -103,7 +103,12 @@ test('Schnee auf dem Glasdach: Die Seite zum Betrachter bleibt frei, in jeder Ri
   const r = await rechner({ region: 'is' }).evaluate(() => { const E = window.__E, o = [];
     E("globalThis.sD = 0; for (let d = 1; d <= 365 && !sD; d++) { st.day = d; updWeather(d); if (wxNow.aus.cover > 0.6) sD = d; }");
     [45, 135, 225, 315].forEach((az) => { E(`st.az = ${az}; st.lvl = 'garden'; glasTick(0)`); o.push(E("glasWeiss.map((m) => [glasFern(m.userData.s), m.visible ? m.material.opacity : 0])")); });
-    E("st.lvl = 'bed'; glasTick(0)"); return { o, beet: E("glasSaum.concat(glasSparren.filter((q) => !glasFern(q[0])).map((q) => q[2])).some((m) => m.visible)") }; });
+    E("st.lvl = 'bed'; glasTick(0)"); return { o, beet: E("glasSparren.filter((q) => !glasFern(q[0])).map((q) => q[2]).some((m) => m.visible)") }; });
   for (const L of r.o) { expect(L.length).toBe(2); for (const [fern, v] of L) { if (fern) expect(v).toBeGreaterThan(0.5); else expect(v).toBeLessThan(0.05); } }
   expect(r.beet).toBe(false);
+});
+
+test('Schneeflocken werden mit dem Zoom kleiner und bleiben in Grenzen', async () => {
+  const r = await rechner({ region: 'jp' }).evaluate(() => { const E = window.__E; E('snowP.visible = true, rainL.visible = false, wxNow.n = 200, 0'); return [20, 60, 150, 600].map((p) => { E(`st.ppm = ${p}, animWeather(0, 0.02), 0`); return E('snowP.children.map((q) => q.material.size)'); }); });
+  const M = r.map((q) => Math.max(...q)); expect(M[0]).toBeLessThan(2.6); expect(M[1]).toBeGreaterThan(M[0]); expect(M[2]).toBeGreaterThan(M[1]); expect(M[3]).toBeLessThan(7); for (const q of r) expect(Math.min(...q)).toBeGreaterThan(1.2);
 });

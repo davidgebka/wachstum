@@ -2,8 +2,13 @@
 const NDROP = 420;
 const rainPos = new Float32Array(NDROP * 6), rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
 const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: STYLE.c('regen'), transparent: true, opacity: 0.78, depthWrite: false })); rainL.frustumCulled = false; rainL.visible = false; scene.add(rainL);
-const snowPos = new Float32Array(NDROP * 3), snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
-const snowP = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: STYLE.c('flocke'), size: 4.4, sizeAttenuation: false, transparent: true, opacity: 0.96, depthWrite: false })); snowP.frustumCulled = false; snowP.visible = false; scene.add(snowP);
+// Schnee: drei Sorten Flocken (fein, mittel, groß), jede mit eigenem gemalten Bild. Die Größe geht mit dem Zoom mit: weit weg feine Punkte, nah etwa 5 Bildpunkte
+const flockeBild = (n) => { const N = 32, t = spriteTex(N, N, (g) => { g.fillStyle = TOPF.schnee; g.globalAlpha = 0.012; g.fillRect(0, 0, N, N); g.globalAlpha = 1; /* Hauch von Weiß, sonst bekommt die verkleinerte Flocke einen grauen Rand */ g.translate(N / 2, N / 2); g.beginPath();
+  if (n < 2) g.arc(0, 0, 14, 0, 7); else for (let i = 0; i < 14; i++) { const a = i * Math.PI / 7, r = i % 2 ? 12 : 15; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } // groß: wie mit der Schere geschnitten
+  g.fill(); }); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; return t; };
+const FLOCKEN = [[0.72, 0.75], [1, 0.88], [1.35, 0.98]], snowP = new THREE.Group(); scene.add(snowP); snowP.visible = false; // [Größe, Deckkraft]
+FLOCKEN.forEach(([, o], n) => { const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NDROP), 3)); const p = new THREE.Points(G, new THREE.PointsMaterial({ map: flockeBild(n), size: 3, sizeAttenuation: false, transparent: true, opacity: o, depthWrite: false })); p.frustumCulled = false; snowP.add(p); });
+const flockeMass = () => Math.max(1.8, Math.min(5, 1.2 + 0.016 * curPPM()));
 const DROPS = []; { let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let q = 0; q < NDROP; q++) DROPS.push({ u: r(), v: r(), y: r() * 3, p: r() }); }
 // rain, snow, cover gelten im Garten; aus: dasselbe draußen. Beides ist nur in einem Garten unter Glas verschieden (GEL.innen):
 // Dort fällt nichts herein, Licht, Hügel, Klang und Scheiben (glasTick) richten sich trotzdem nach draußen.
@@ -27,7 +32,7 @@ const updWeather = (d) => {
   const solo = st.roots; rainL.visible = !!freiWx().rain && !solo; snowP.visible = !!freiWx().snow && !solo; if (hofBodenC) { hofBodenM.color.copy(hofBodenC).lerp(tmpC.copy(WHITE).lerp(NACHTBLAU, eveK * 0.3), wxNow.aus.cover * 0.95); } // Schnee im Dunkeln bläulich
   if (GEL.hof) hofTick(Math.floor(st.day), wxNow.aus.cover);
   { const F = freiWx(); wxNow.n = Math.round((NDROP * Math.max(F.rain, F.snow * 0.8) + (F.rain || F.snow ? 60 : 0)) * (GEL.hof ? 0.6 : 1)); } wxNow.n = Math.min(NDROP, wxNow.n);
-  rainGeo.setDrawRange(0, wxNow.n * 2); snowGeo.setDrawRange(0, wxNow.n);
+  rainGeo.setDrawRange(0, wxNow.n * 2); snowP.children.forEach((p, k) => p.geometry.setDrawRange(0, Math.floor((wxNow.n + 2 - k) / 3)));
   if (SIM && SIM.beck) gelG.traverse((m) => { if (m.userData.vasca) m.visible = SIM.beck[dd] > 15; });
   sndUpd(); schneeTick();
   if (SIM && SIM.heap && GARD.heap2) { const r = SIM.heap.raw[dd], m = SIM.heap.mat[dd]; heapMound.visible = r > 10; heapMound.scale.set(1, Math.max(0.05, Math.min(0.55, r / 500)), 1); heapMound.material.color.set(STYLE.c('kompostRohNeu')); heapMound2.visible = m > 10; heapMound2.scale.set(1, Math.max(0.05, Math.min(0.55, m / 500)), 1); }
@@ -37,14 +42,14 @@ const animWeather = (t, dt) => {
   glasTick(t);
   if (!rainL.visible && !snowP.visible) return;
   const g = st.lvl === 'garden' || !!GEL.hof, bx = g ? LAWN.x : BEDS[st.bed].x, bz = GEL.hof ? hofZ() + GEL.hof.d / 2 : g ? LAWN.z : BEDS[st.bed].z, w = g ? LAWN.w : 3, dp = GEL.hof ? GEL.hof.d - 0.1 : g ? LAWN.d : 2.4, top = g ? 3.2 : 1.8;
-  const n = wxNow.n, rain = rainL.visible;
+  const n = wxNow.n, rain = rainL.visible, F = snowP.children; if (!rain) { const s = flockeMass(); F.forEach((p, k) => { p.material.size = s * FLOCKEN[k][0]; }); }
   for (let q = 0; q < n; q++) {
     const o = DROPS[q]; o.y -= (rain ? 5.8 + o.p * 2 : 0.45 + o.p * 0.3) * dt; if (o.y < 0) { o.y += top; o.u = (o.u + 0.618) % 1; }
     const x = bx + (o.u - 0.5) * w + (rain ? 0 : Math.sin(t * 0.001 + o.p * 9) * 0.11), z = bz + (o.v - 0.5) * dp;
     if (rain) { const i = q * 6; rainPos[i] = x; rainPos[i + 1] = o.y + 0.24; rainPos[i + 2] = z; rainPos[i + 3] = x + 0.045; rainPos[i + 4] = o.y; rainPos[i + 5] = z; }
-    else { const i = q * 3; snowPos[i] = x; snowPos[i + 1] = o.y; snowPos[i + 2] = z; }
+    else F[q % 3].geometry.attributes.position.setXYZ((q - q % 3) / 3, x, o.y, z);
   }
-  if (rain) rainGeo.attributes.position.needsUpdate = true; else snowGeo.attributes.position.needsUpdate = true;
+  if (rain) rainGeo.attributes.position.needsUpdate = true; else F.forEach((p) => { p.geometry.attributes.position.needsUpdate = true; });
 };
 // Geräusche (aus, bis man sie einschaltet): Regenrauschen und Vogelstimmen, alles im Browser erzeugt
 let AC = null, rainG = null, birdT = 0, AMB = null; // AMB: Sammelschiene aller Geräusche (Lautstärke)

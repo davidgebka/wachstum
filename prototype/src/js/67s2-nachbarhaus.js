@@ -7,7 +7,8 @@ const nhWer = (q) => { // Aussehen je Fenster aus fester Zahl, die Großmutter w
   if (q.k === FENS.oma) Object.assign(c, { hair: CHR.hair.indexOf('dutt'), hairC: hellstesHaar(), glasses: 'rund', beard: 'keiner', topArt: 'hemd' }); return c;
 };
 const hellstesHaar = () => { let b = 0, v = -1; CHR.hairC.forEach((c, i) => { const k = new THREE.Color(c), s = Math.min(k.r, k.g, k.b); if (s > v) { v = s; b = i; } }); return b; };
-const nhTex = (q, f) => { const id = q.k + '.' + f; if (NHAUS.F[id]) return NHAUS.F[id]; const ch = q.ch || (q.ch = nhWer(q)), t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, ch, 'idle', f, false, false, { angle: 's' === q.ang ? 's' : 'q' }); }); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.repeat.set(1, NH_AUS); t.offset.set(0, 1 - NH_AUS); return (NHAUS.F[id] = t); };
+// Von vorn gemalt und flach in der Flucht der Wand (Spieletest 6, 88): schräg oder im Profil wirken die Leute im Fenster schief
+const nhTex = (q, f) => { const id = q.k + '.' + f; if (NHAUS.F[id]) return NHAUS.F[id]; const ch = q.ch || (q.ch = nhWer(q)), t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, ch, 'idle', f, false, false, { angle: 'f' }); }); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.repeat.set(1, NH_AUS); t.offset.set(0, 1 - NH_AUS); return (NHAUS.F[id] = t); };
 const nhBau = () => {
   const G = FENS.G; NHAUS.G = G; NHAUS.W = []; NHAUS.L = []; NHAUS.next = 0; if (!G) return;
   NHAUS.dunkel = lam(TOPF.schieferblau); NHAUS.licht = new THREE.MeshBasicMaterial({ color: TOPF.ocker }); const T = bauTeile(G), M = (w, h, m, x, y, z) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.position.set(x, y, z); G.add(o); return o; };
@@ -25,7 +26,7 @@ const nhBau = () => {
     [['papier', 0.3, 0.42], ['meer', 0.24, 0.3], ['ocker', 0.26, 0.5], ['zinnober', 0.22, 0.3], ['papier', 0.34, 0.36]].forEach(([c, w, h], i) => { const u = (i + 0.7) / 5.6, o = new THREE.Mesh(new THREE.PlaneGeometry(w, h).translate(0, -h / 2, 0), new THREE.MeshLambertMaterial({ color: TOPF[c], side: THREE.DoubleSide })); o.position.set(x0 + (x1 - x0) * u, Y(u), z); G.add(o); NHAUS.W.push(o); }); }
   T.fertig();
 };
-const nhRuf = (q, t, ms) => { if (!q || !q.m || q.wer > t) return; q.wer = t + ms; q.ang = Math.random() < 0.5 ? 's' : 'q'; };
+const nhRuf = (q, t, ms) => { if (!q || !q.m || q.wer > t) return; q.wer = t + ms; };
 const nhTick = (t, dt) => {
   if (!FENS.G) return; if (NHAUS.G !== FENS.G) nhBau(); if (!FENS.G.visible || !BRANDS.N || !FENS.G.parent) return;
   const nass = wxNow && wxNow.rain > 0.6, kalt = wxNow && wxNow.tmax < 4, abend = eveL > 0.2; NHAUS.W.forEach((o, i) => { o.visible = !nass && !kalt; if (!REDUCE) o.rotation.x = 0.12 * Math.sin(t / 700 + i * 1.3) + 0.05 * Math.sin(t / 310 + i); });

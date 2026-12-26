@@ -422,3 +422,8 @@ test('Neues Beet: an der Ecke ziehen ändert die Größe, das Beet entsteht gena
   expect(b[0]).toBe(n + 1); const m = nach.match(/([\d,]+)\s×\s([\d,]+)/).slice(1).map((v) => parseFloat(v.replace(',', '.'))); expect(m[0]).toBeCloseTo(b[1], 1); expect(m[1]).toBeCloseTo(b[2], 1);
   expect(errors).toEqual([]);
 });
+
+test('Veranda: Eine Länge, die in diesem Garten nie geht, steht nicht zur Wahl', async () => {
+  const r = await rechner({ region: 'jp' }).evaluate(() => { const E = window.__E, w = () => E("Object.keys(ENGAWA).filter(verandaJe).join()"); const o = []; [9, 10].forEach((d) => { E(`GARD.land.d = ${d}, 0`); o.push(w()); }); return o; });
+  expect(r).toEqual(['klein,mittel', 'klein,mittel,gross']);
+});
