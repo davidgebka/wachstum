@@ -155,11 +155,18 @@ for (const [k, R] of Object.entries(REGIONS)) {
     if (typeof R.g0 !== 'function') bad(`${k}: missing g0()`);
     else {
       const g0 = R.g0();
+      if (!g0.shed || !Number.isFinite(g0.shed.x) || !Number.isFinite(g0.shed.z)) bad(`${k}: g0() missing valid shed { x, z }`);
+      if (!g0.heap || !Number.isFinite(g0.heap.x) || !Number.isFinite(g0.heap.z)) bad(`${k}: g0() missing valid heap { x, z }`);
+      if (!g0.loc || !g0.name) bad(`${k}: g0() missing loc or name`);
+      if (!Array.isArray(g0.paths) || g0.paths.some((p) => !Array.isArray(p) || p.length !== 4 || !p.every(Number.isFinite))) bad(`${k}: g0().paths must be [x, z, w, d] tuples`);
       if (!g0.deko || !g0.deko.length) bad(`${k}: g0() has no starting deko`);
       g0.trees.forEach((t) => { if (!obstKeys.has(t.art)) bad(`${k}: g0 tree unknown art '${t.art}'`); });
-      g0.beds.forEach((b) => b.rows.forEach((row) => [...row].forEach((ch) => {
-        if (ch !== '.' && !cropKeys.has(ch)) bad(`${k}: g0 bed '${b.id}' unknown crop '${ch}'`);
-      })));
+      g0.beds.forEach((b) => {
+        if (!b.name || !b.type) bad(`${k}: g0 bed '${b.id}' missing name or type`);
+        b.rows.forEach((row) => [...row].forEach((ch) => {
+          if (ch !== '.' && !cropKeys.has(ch)) bad(`${k}: g0 bed '${b.id}' unknown crop '${ch}'`);
+        }));
+      });
       ok(`${k}: g0() layout, trees (${g0.trees.map((t) => t.art).join(', ')}), and ${g0.beds.length} beds valid`);
     }
     if (Array.isArray(R.recipes)) { // Anzahl und Anleitungen prüft das Schema

@@ -7875,13 +7875,14 @@ REGDEF.wid = (S) => ({
   edge: {},
   start: { w: [12, 16], d: [10, 14], beete: [3, 5], baeume: [2, 5], abstand: 0.5, weg: 0.6, suedfrei: true },
   g0: () => ({
+    name: 'Widou Thiengoly', loc: 'widou',
     lawn: { w: 14, d: 12 },
-    paths: [{ x: 1.5, z: -4.5, w: 0.8, d: 9.2 }, { x: -4.8, z: 2.2, w: 9.2, d: 0.8 }],
+    paths: [[1.5, -4.5, 0.8, 9.2], [-4.8, 2.2, 9.2, 0.8]],
     beds: [
-      { id: 'b1', n: 'Niébé', x: 3.8, z: -3.4, w: 4, d: 1.2, rows: ['àààà', 'àààà'] },
-      { id: 'b2', n: 'Bissap', x: 3.8, z: -1.2, w: 4, d: 1.2, rows: ['îîîî', 'ââââ'] },
-      { id: 'b3', n: 'Jaxatu', x: 3.8, z: 1.0, w: 4, d: 1.2, rows: ['êêêê', 'èèèè'] },
-      { id: 'b4', n: 'Pépinière', x: 3.8, z: 3.2, w: 3, d: 1.0, rows: ['ZZZZ', 'TTTT'] }
+      { id: 'b1', name: 'Niébé', type: 'boden', x: 3.8, z: -3.4, h: 0.12, rows: ['àààà', 'àààà'] },
+      { id: 'b2', name: 'Bissap', type: 'boden', x: 3.8, z: -1.2, h: 0.12, rows: ['îîîî', 'ââââ'] },
+      { id: 'b3', name: 'Jaxatu', type: 'boden', x: 3.8, z: 1.0, h: 0.12, rows: ['êêêê', 'èèèè'] },
+      { id: 'b4', name: 'Pépinière', type: 'boden', x: 3.8, z: 3.2, h: 0.12, rows: ['ZZZZ', 'TTTT'] }
     ],
     trees: [
       widBaum('mango', 'boukodi', 'saemling', -5.2, -2.6),
@@ -7889,7 +7890,7 @@ REGDEF.wid = (S) => ({
       widBaum('jujube', 'jaabi', 'saemling', -5.2, 0.2),
       widBaum('limette', 'citronvert', 'saemling', -3.0, 0.2)
     ],
-    compost: { x: 5.4, z: -4.8 },
+    heap: { x: 5.4, z: -4.8 },
     shed: { x: -4.6, z: 4.5, kit: { wall: 'wood', roof: 'gable', cover: 'tin', door: 'single', win: 'none' } },
     deko: [{ k: 'holzbank', x: -0.6, z: 2.6, r: 0 }, { k: 'brunnen', x: -1.0, z: -4.6, r: 0 }]
   }),
