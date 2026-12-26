@@ -27344,7 +27344,7 @@ ACT.jour = openJour;
 let dlNS = null; (async () => { try { dlNS = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dlNS = null; } })();
 const download = async (filename, data, type) => {
   if (dlNS) { try { await dlNS.save({ filename, data }); return true; } catch (e) { return false; } }
-  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); return true; } catch (e) { return false; }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 60000); return true; } catch (e) { return false; }
 };
 const isoDay = (y, d) => { const [dd, m] = dm(Math.min(365, d)), t = new Date(Date.UTC(jahrVon(y, m), m, dd + Math.max(0, Math.floor(d) - 365))); return t.toISOString().slice(0, 10).replace(/-/g, ''); };
 const csvQ = (v) => '"' + String(v).replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""') + '"';
