@@ -108,7 +108,6 @@ const czHead = (d) => {
 };
 // Vorräte des Gartens: Regentonne und reifer Kompost aus dem Modell
 const heapLeft = (d) => (SIM.heap ? SIM.heap.mat[dI(d)] : 0);
-const compNeed = (b) => (REG.schlamm ? REG.schlamm.beet : 3) * b.w * b.d;
 const tankWord = (d) => { const v = TANK ? SIM.tank[dI(d)] / TANK : 0; return v > 0.75 ? 'voll' : v > 0.4 ? 'halb voll' : v > 0.08 ? 'fast leer' : 'leer'; };
 const heapWord = (d) => { const n = Math.floor(heapLeft(d) / (BEDS.reduce((s, b) => s + compNeed(b), 0) / BEDS.length)); return n >= 6 ? 'reichlich' : n >= 2 ? 'reicht für ' + n + ' Beete' : n === 1 ? 'reicht für ein Beet' : 'aufgebraucht'; };
 const czStores = (d) => (!GIBT.speicher && !DUENGER ? '' : '<div class="czStores">' + (!GIBT.speicher ? '' : '<span><i class="ico tank"></i>' + regLbl('tank', 'Regentonne') + ' ' + tankWord(d) + (st.lupe ? ' (' + Math.round(SIM.tank[dI(d)]) + ' l)' : '') + '</span>') + (!DUENGER ? '' : '<span><i class="ico heap"></i>' + DW.wo + ' ' + heapWord(d) + (st.lupe ? ' (' + Math.round(heapLeft(d)) + ' l)' : '') + '</span>') + schuttZeile() + '</div>');

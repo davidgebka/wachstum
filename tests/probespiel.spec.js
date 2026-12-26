@@ -5,15 +5,20 @@ const { REGIONEN } = require('./pruefregionen');
 const { imSpiel, bauen, saeen, zielen } = require('./probespieler');
 const heute = '2026-07-01T12:00:00', neu = (region) => rechner({ region, heute });
 
+// Ein Garten, in dem alles gebaut und in diesem Jahr alles getan wurde, muss sich wieder öffnen lassen (Spieletest 8 und 9, Punkte 131 und 135)
+const gehtAuf = (p) => {
+  p.jetzt((s) => window.__E(s), "(() => { const b = BEDS[0].id; Object.keys(BEDTUN).concat('schoepf', 'schlammweg', 'lueft', 'zu').forEach((t) => ACTS.push({ t, b, d: Math.max(1, Math.floor(st.day) - 1), y: st.year })); save(); })()");
+  expect(p.neuLaden().jetzt((s) => window.__E(s), "BEDS.length > 0 && !!SIM")).toBe(true);
+};
 for (const region of REGIONEN) {
   test(region + ': alles, was es gibt, lässt sich fertig bauen', async () => {
-    const r = await imSpiel(neu(region), bauen); expect(r.fehl).toEqual([]); expect(r.da.length).toBeGreaterThan(10);
+    const p = neu(region), r = await imSpiel(p, bauen); expect(r.fehl).toEqual([]); expect(r.da.length).toBeGreaterThan(10); gehtAuf(p);
   });
   test(region + ': jede Kultur geht in ihrem Fenster auf und trägt', async () => {
     const r = await imSpiel(neu(region), saeen); expect(r.fehl).toEqual([]);
   });
   test(region + ': jedes Ziel ist zu schaffen', async () => {
-    test.setTimeout(240000); const r = await imSpiel(neu(region), zielen); expect(r.wo).toEqual([]);
+    test.setTimeout(240000); const p = neu(region), r = await imSpiel(p, zielen); expect(r.wo).toEqual([]); gehtAuf(p);
     expect(r.offen.filter((g) => !['wetter', 'tagebuch'].includes(g))).toEqual([]); // die beiden brauchen das Netz und ein Formular
   });
 }
