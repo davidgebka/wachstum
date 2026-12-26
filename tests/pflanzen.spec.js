@@ -405,3 +405,38 @@ test('Neue Kulturen: wachsen, blühen, tragen; Minze wuchert, Erbse bringt Stick
   // Panel und Erklärung kennen die neuen Kulturen
   expect(await page.evaluate(() => window.__api.tx((o) => o.CROP.H.n + '|' + o.CROP.c.n))).toMatch(/Erbse.*\|Schnittlauch/);
 });
+
+// ---- Weniger Mühe im Beet (Spieletest 7, Punkte 96, 99, 101, 122) ----
+const LEER = 'packGarden(); GARD.beds.forEach((b) => { b.cells = b.cells.map(() => []); }); applyGarden(false); st.day = 125;';
+test('Alle freien Felder mit Kürbis: steht im richtigen Abstand; zu dichte Beete lassen sich ausdünnen, ein Schritt nimmt alles zurück', () => {
+  const r = rechner({ region: 'sued' }).jetzt((s) => window.__E(s), `(() => { ${LEER} st.day = 145; const b = BEDS.slice().sort((x, y) => y.cells.length - x.cells.length)[0], n = () => b.cells.filter((c) => phaseOf(c, st.day)).length, o = {};
+    window.__api.uiMode('cozy'); st.sel = b.cells[0].k; st.bed = b.n; st.brush = 'Q'; czBedAll(); o.passt = [n(), duennPlan(BEDS[b.n], st.day).weg.length]; o.mehr = czBedAll();
+    const B = BEDS[b.n]; pushUndo(); B.cells.forEach((c) => { c.plan = [mkPhase('Q', st.day - 20)]; }); afterPlan(); const P = duennPlan(B, st.day); o.dicht = [B.cells.length, P.weg.length + P.bleibt.length]; CMD.raeumen(P.weg.map((c) => c.k)); o.danach = [BEDS[b.n].cells.filter((c) => phaseOf(c, st.day)).length === P.bleibt.length, duennPlan(BEDS[b.n], st.day).weg.length];
+    undo(); o.zurueck = BEDS[b.n].cells.filter((c) => phaseOf(c, st.day)).length; return o; })()`);
+  expect(r.passt[0]).toBeGreaterThan(0); expect(r.passt[0]).toBeLessThan(r.dicht[0] / 3); expect(r.passt[1]).toBe(0); expect(r.mehr).toBe(0);
+  expect(r.dicht[1]).toBe(r.dicht[0]); expect(r.danach).toEqual([true, 0]); expect(r.zurueck).toBe(r.dicht[0]);
+});
+
+test('Abräumen: Feld, Reihe, Art oder ganzes Beet; Mehrjähriges bleibt stehen', () => {
+  const r = rechner({ region: 'sued' }).jetzt((s) => window.__E(s), `(() => { ${LEER} const b = BEDS[0], per = CANDS.find((k) => k !== '.' && isPerennial(k)); b.cells.forEach((c, i) => { c.plan = [mkPhase(i === 0 ? per : i < b.nx ? 'S' : 'C', 100)]; }); afterPlan();
+    const O = raeumWahl(b.cells[1], st.day), g = O[O.length - 1]; CMD.raeumen(g[1].map((c) => c.k)); return [O.map((o) => o[0].split(':')[0]), BEDS[0].cells.filter((c) => phaseOf(c, st.day)).map((c) => phaseOf(c, st.day).k === per), raeumWahl(BEDS[0].cells[0], st.day).length]; })()`);
+  expect(r[0]).toContain('Ganzes Beet'); expect(r[0][0]).toBe('Dieses Feld'); expect(r[1]).toEqual([true]); expect(r[2]).toBe(1);
+});
+
+test('Empfehlung pflanzen: in jedem Garten übers Jahr passende Mischungen, ohne schlechte Nachbarn und nicht zu eng', () => {
+  for (const region of REGIONEN) {
+    const r = rechner({ region }).jetzt((s) => window.__E(s), `(() => { const F = []; let da = 0; for (const d of [125, 210]) { ${LEER} st.day = d; const b = BEDS[0], M = mischung(b, d, 0); if (!M) continue; da++;
+      M.ks.forEach((x, i) => { if (winIn(x, b)[1] < d) F.push(d + ' ' + x + ' zu spät'); M.ks.slice(i + 1).forEach((y) => { const q = compat(x, y); if (q && q[0] < 0) F.push(d + ' ' + x + y + ' mögen sich nicht'); }); });
+      CMD.mische(M); if (duennPlan(BEDS[0], d).weg.length) F.push(d + ' zu eng'); if (!Object.keys(harvestByK(BEDS[0].cells, d, 366)).length) F.push(d + ' keine Ernte'); }
+      st.empf = true; ${LEER} const t = empfTasks(st.day).length; st.empf = false; return [da, F, t, empfTasks(st.day).length]; })()`);
+    expect(r[0], region).toBeGreaterThan(0); expect(r[1], region).toEqual([]); expect(r[2], region).toBeGreaterThan(0); expect(r[3]).toBe(0);
+  }
+});
+
+test('Beet: Pflege steht in drei Stufen mit Grund, Übriges hinter „Mehr“', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' });
+  await page.evaluate(() => window.__api.tx((o) => { o.st.day = 150; o.runSim(); window.__api.focusBed(0); })); if (await page.locator('[data-act=kurzAuf]').count()) await page.locator('[data-act=kurzAuf]').first().click();
+  const feld = page.locator('#secPlant'), mehr = feld.locator('.czMehr'); await expect(mehr).toBeVisible(); const vor = await feld.locator('.czAct').count();
+  await mehr.click(); expect(await feld.locator('.czAct').count()).toBeGreaterThan(vor); await expect(feld.locator('.czGut, .czActs.noetig').first()).toBeVisible();
+  expect(errors).toEqual([]);
+});

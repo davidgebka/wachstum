@@ -108,11 +108,39 @@ const toolGeht = (t, b) => bedKann(b, t) && !hasAct(t, b.id, today()) && !(t ===
 const toolSetz = (t) => {
   if (t && !BEDS.some((b) => toolGeht(t, b))) { toolArm = null; if (BEDS.length === 1) toolUse(t, BEDS[0]); else if (t === 'comp' && heapLeft(today()) < Math.min(...BEDS.map(compNeed))) toolUse(t, BEDS.find((b) => bedKann(b, t)) || BEDS[0]); else toast(t === 'water' ? 'Alle Beete sind heute schon gegossen.' : DW.alle); return; }
   if (t && treePlace) treePlaceEnd(); if (t && st.lvl !== 'garden') goGarden();
-  toolArm = t || null; document.body.classList.toggle('beetwahl', !!toolArm); const el = $('#placeBar'); if (!treePlace) el.style.display = toolArm ? 'flex' : 'none';
-  if (toolArm) { $('#placeDreh').hidden = $('#placeGo').hidden = true; $('#placeT').textContent = t === 'water' ? 'Welches Beet soll Wasser bekommen?' : 'Welches Beet bekommt Kompost?'; bubble.hidden = true; } applyCam();
+  toolArm = t || null; toolZug = null; document.body.classList.toggle('beetwahl', !!toolArm); const el = $('#placeBar'); if (!treePlace) el.style.display = toolArm ? 'flex' : 'none'; $('#placeAlle').hidden = !toolArm; $('#placeOff').textContent = toolArm ? 'Fertig' : 'Abbrechen';
+  if (toolArm) { $('#placeDreh').hidden = $('#placeGo').hidden = true; toolSatz(); bubble.hidden = true; } applyCam();
 };
-// Antippen im Garten mit gewähltem Werkzeug (aus der Kamera-Eingabe)
-const toolTap = (c) => { if (!toolArm) return false; const t = toolArm; if (c && toolUse(t, c.b)) toolSetz(null); return true; };
+// Über mehrere Beete ziehen (Spieletest 7, Punkt 95): Jedes berührte kommt dazu, beim Loslassen wird gearbeitet. Das Werkzeug bleibt in der Hand bis „Fertig“.
+let toolZug = null; // { id, bs, x, y }
+const toolSatz = () => {
+  const n = toolZug ? toolZug.bs.length : 0, l = n ? toolZug.bs.reduce((s, b) => s + compNeed(b), 0) : 0, da = Math.floor(heapLeft(today()));
+  $('#placeT').innerHTML = n ? (n === 1 ? 'Ein Beet' : n + ' Beete') + (toolArm === 'comp' ? '<small>' + Math.round(l) + ' von ' + da + ' l</small>' : '') : (toolArm === 'water' ? 'Gießen' : 'Düngen') + '<small>Beete antippen oder darüberziehen</small>';
+};
+// Passt das Beet noch dazu? Kompost reicht nur für das, was im Haufen liegt
+const toolDazu = (bs, b) => { if (!b || bs.includes(b) || !toolGeht(toolArm, b) || (toolArm === 'comp' && bs.concat(b).reduce((s, q) => s + compNeed(q), 0) > heapLeft(today()))) return false; bs.push(b); return true; };
+const zugAn = (e) => { if (!toolArm || !isCozy() || st.lvl !== 'garden' || ptrs.size || toolZug || e.button === 2 || e.shiftKey) return false; toolZug = { id: e.pointerId, bs: [], x: e.offsetX, y: e.offsetY }; zugWeiter(e); return true; };
+const zugWeiter = (e) => { if (!toolZug || e.pointerId !== toolZug.id) return false; toolZug.x = e.offsetX; toolZug.y = e.offsetY; const c = pick(e.offsetX, e.offsetY); if (c && toolDazu(toolZug.bs, c.b)) { toolSatz(); applyCam(); } return true; };
+// Ein zweiter Finger heißt: den Garten verschieben oder zoomen, nicht auswählen
+const zugZwei = () => { if (!toolZug) return; ptrs.set(toolZug.id, { x: toolZug.x, y: toolZug.y }); toolZug = null; toolSatz(); applyCam(); };
+const zugEnde = (e) => { if (!toolZug || e.pointerId !== toolZug.id) return false; const bs = toolZug.bs; toolZug = null; if (bs.length) toolViele(bs); else { const c = pick(e.offsetX, e.offsetY); toolUse(toolArm, c && c.b); toolSatz(); applyCam(); } return true; };
+const toolViele = (bs) => {
+  const t = toolArm, n = CMD.actAlle(t, bs.map((b) => b.id)); if (!n) return; figReihe(bs.map((b) => [bedSpot(b), POSE[t], LINE[t], FX[t], t]));
+  undoToast((n === 1 ? beetN(bs[0]) : n + ' Beete') + (t === 'water' ? ' gegossen' : ' gedüngt')); if (BEDS.some((b) => toolGeht(t, b))) { toolSatz(); applyCam(); } else toolSetz(null);
+};
+CMD.actAlle = (t, ids) => { const d = today(), L = ids.filter((id) => beetGeht(id, t) && !hasAct(t, id, d)); if (!L.length) return 0; pushUndo(); L.forEach((b) => ACTS.push(Object.assign({ t, b, d, y: st.year }, t === 'water' ? { mm: 10 } : {}))); resim(); workGoal(); return L.length; };
+// Die Figur geht die Beete nacheinander ab
+let figNach = [];
+const figReihe = (L) => { figNach = L.slice(1); figDo(...L[0]); if (figNach.length) setTimeout(figNaechst, 300); };
+const figNaechst = () => { if (!figNach.length) return; if (st.speed >= 1 || !isCozy()) { figNach = []; return; } if (FIG.path.length || FIG.queue || FIG.act) { setTimeout(figNaechst, 300); return; } figDo(...figNach.shift()); setTimeout(figNaechst, 300); };
+// „Alle, die es brauchen“: die mit dem größten Mangel zuerst, solange der Vorrat reicht
+const toolAlle = () => {
+  const t = toolArm, d = today(), not = (b) => Math.min(...b.cells.map((c) => { const p = phaseOf(c, d); return !p ? 1 : t === 'water' ? wstressAt(c, d, 3) : YLD[p.k] && !LEGUM[p.k] ? nNeed(c, d) : 1; })), L = BEDS.filter((b) => toolGeht(t, b) && not(b) < 0.9).sort((p, q) => not(p) - not(q)), bs = []; L.forEach((b) => toolDazu(bs, b));
+  if (!bs.length) { toast(t === 'water' ? 'Gerade hat kein Beet Durst.' : 'Gerade braucht kein Beet Dünger.'); return; } toolViele(bs);
+  if (bs.length < L.length) toast('Der Kompost reicht für ' + bs.length + ' von ' + L.length + ' Beeten.');
+};
+// Antippen am Beetschild mit gewähltem Werkzeug
+const toolTap = (c) => { if (!toolArm) return false; const bs = []; if (c && toolDazu(bs, c.b)) toolViele(bs); else toolUse(toolArm, c && c.b); return true; };
 
 // ---------- Ernte: Früchte fliegen in den Korb, Rekorde, Kiste am Schuppen ----------
 const korbEl = $('#czKorb');

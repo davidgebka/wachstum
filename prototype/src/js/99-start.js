@@ -47,7 +47,7 @@ $('#wheelTog').onclick = () => { setWheelMin(!st.wheelMin); save(); }; if (st.wh
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && n2.classList.contains('open')) ansicht(false); });
   if (typeof updTabBadge === 'function') updTabBadge();
 }
-$('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#placeGo').onclick = () => treePlaceGo(); $('#placeOff').onclick = () => (toolArm ? toolSetz(null) : treePlaceEnd()); $('#placeDreh').onclick = () => pzDreh(); $('#brushRow').onclick = () => czRow(); $('#brushAll').onclick = () => czBedAll(); updBrushBar();
+$('#brushOff').onclick = () => { st.brush = null; updBrushBar(); renderPanel(); }; $('#placeGo').onclick = () => treePlaceGo(); $('#placeOff').onclick = () => (toolArm ? toolSetz(null) : treePlaceEnd()); $('#placeAlle').onclick = () => toolAlle(); $('#placeDreh').onclick = () => pzDreh(); $('#brushRow').onclick = () => czRow(); $('#brushAll').onclick = () => czBedAll(); updBrushBar();
 czTempoMark();
 requestAnimationFrame(loop);
 if (gardReset) { save(); setTimeout(() => toast('Neuer Standardgarten: dein Garten wurde einmalig auf die neue Vorlage gesetzt. Tagebuch, Ziele und Figur bleiben.'), 600); }

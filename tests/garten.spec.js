@@ -234,7 +234,7 @@ test('Abräumen lässt sich rückgängig machen', async ({ page }) => {
   await page.evaluate(() => window.__api.focusBed(0));
   await ruhe(page);
   const before = await page.evaluate(() => window.__api.modelData());
-  await page.click('[data-act=czClear]');
+  await page.click('[data-act=czClear]'); await page.locator('#dlg [data-r="0"]').click();
   expect(await page.evaluate(() => window.__api.modelData())).not.toBe(before);
   await rueckgaengig(page);
   await ruhe(page);
@@ -273,7 +273,12 @@ test('Am Komposthaufen „auf ein Beet“ wählen, dann Beet antippen', async ({
   await page.mouse.click(to.x, to.y);
   await ruhe(page);
   expect(JSON.parse(await page.evaluate(() => window.__api.modelData())).acts.some((a) => a.t === 'comp' && a.b === 'III')).toBeTruthy();
-  await expect(page.locator('#placeBar')).toBeHidden();
+  // Das Werkzeug bleibt in der Hand (Spieletest 7, Punkt 95): über zwei Beete ziehen gießt beide, einmal Rückgängig gilt für beide
+  await page.click('#placeOff'); await expect(page.locator('#placeBar')).toBeHidden(); await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
+  await page.evaluate(() => window.__api.objOpen('tonne')); await page.click('#objMenu [data-o=water]'); const [a, b] = await page.evaluate(() => [window.__api.bedXY(0), window.__api.bedXY(1)]);
+  const nass = () => page.evaluate(() => JSON.parse(window.__api.modelData()).acts.filter((x) => x.t === 'water').map((x) => x.b).sort());
+  const vor = await nass(); await page.mouse.move(a.x, a.y); await page.mouse.down(); await page.mouse.move(b.x, b.y, { steps: 6 }); await expect(page.locator('#placeT')).toContainText('2 Beete'); await page.mouse.up();
+  expect(await nass()).toHaveLength(vor.length + 2); await rueckgaengig(page); expect(await nass()).toEqual(vor);
   expect(errors).toEqual([]);
 });
 

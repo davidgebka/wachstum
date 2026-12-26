@@ -56,22 +56,29 @@ const thFuell = (d0, d1) => {
   if (!THAUS) return 0; let n = 0; for (let d = d0; d <= d1; d++) { thRinnen().forEach((b) => { if ((b.form.y < st.year || b.form.d <= d) && naehrBis(b, d) < d) { ACTS.push({ t: 'naehr', b: b.id, d, y: st.year }); n++; } }); if (hummelBis(d) < d && thHaus().some((b) => thBlueht(b, d))) { ACTS.push({ t: 'hummel', b: 'haus', d, y: st.year }); n++; } } return n;
 };
 // ---- Anzeige an der Wand ----
-const thDialog = () => {
-  if (!THAUS) return;
+// Zuerst ein Satz und ein Knopf (Spieletest 7, Punkt 119); Lampen und Hummeln stehen hinter „Mehr einstellen“
+const thSatz = (d, luft, L) => {
+  const pfl = L.some((b) => thBedarf(b, d) > 0), dunkel = L.filter((b) => thHelligkeit(b, d) != null && thHelligkeit(b, d) < 0.7);
+  return (!pfl ? 'Noch wächst hier nichts.' : luft[1] < 13 ? 'Deinen Pflanzen ist es nachts zu kalt.' : dunkel.length ? 'Deine Pflanzen haben zu wenig Licht.' : thBluehtOhne(d) ? 'Es blüht, aber nichts bestäubt.' : 'Deinen Pflanzen geht es gut.') + ' <small>Drinnen heute ' + thGrad(luft[0]) + ', nachts ' + thGrad(luft[1]) + '. Draußen ' + thGrad(WX.tmax[dI(d)]) + '.</small>';
+};
+const thBluehtOhne = (d) => hummelBis(d) < d && thHaus().some((b) => thBlueht(b, d));
+const thDialog = (mehr) => {
+  if (!THAUS) return; let auf = mehr === true;
   const draw = (el) => {
     const d = today(), dd = dI(d), w = thWaermeAt(d), n = thEinheiten(), frei = n - w[0] - w[1] - w[2], L = thHaus(), LI = thLicht(), K = (L.find((b) => !thKuehl(b)) || {})._hk, luft = K ? [K.tx[dd], K.tn[dd]] : thLuft(WX, dd, w, false), std = LI.sum[dd], knapp = LI.will[dd] > LI.ganz + 0.5, q = thWarnung(d);
+    const V = thVorschlag(d), gleich = V.w.join() === w.join() && V.l.every(([id, l]) => thLampeAt(BEDS.find((x) => x.id === id), d) === l);
     const wt = ['Tagsüber bis ' + thGrad(luft[0]) + ', nachts ' + thGrad(luft[1]), w[1] ? 'Warme Wurzeln: schnelleres Wachstum, solange es draußen kalt ist' : 'Rohre in den Beeten, hilft vor allem im Winter', topfOrt() ? (w[2] ? 'Das Wasser hat ' + topfGrad(d) + ' °C' : 'Kalt, zum Baden braucht er eine Einheit') : ''];
     el.querySelector('#thBox').innerHTML = (thAus(d) ? '<div class="note"><b>Stromausfall.</b> Lampen, Pumpen und Roboterarme stehen still. Das heiße Wasser kommt von allein aus der Erde.</div>' : q ? '<div class="note"><b>Sturm am ' + fmt(q) + '.</b> Der Strom fällt wahrscheinlich aus.</div>' : '')
-      + '<div class="pwrTop"><div><b>' + thGrad(luft[0]) + '</b><span>heute drinnen</span></div><div><b>' + thGrad(WX.tmax[dd]) + '</b><span>heute draußen</span></div><div><b>' + Math.round(std) + '/' + LI.ganz + ' h</b><span>Lampen&shy;stunden</span></div></div>'
+      + '<p class="thSatz">' + thSatz(d, luft, L) + '</p>' + (gleich ? '<div class="note">So würde es deine Figur auch einteilen.</div>' : '<div class="btnrow"><button class="btn" data-th="ein">Für mich einteilen</button></div>')
       + '<h3>Heißes Wasser</h3><div class="note">' + n + ' Einheiten am Tag aus der Erde. ' + (frei > 0 ? 'Noch frei: ' + frei + '.' : 'Alles ist verteilt.') + '</div><div class="pwrList">'
       + THW.n.map((t, i) => (i === 2 && !topfOrt() ? '' : '<div class="pwrRow"><div class="pwrTx"><b>' + t + '</b><small>' + w[i] + ' von ' + THW.max[i] + '</small><span>' + wt[i] + '</span></div><div class="thPm"><button data-tw="' + i + '" data-v="-1" aria-label="' + t + ' weniger"' + (w[i] > 0 ? '' : ' disabled') + '>−</button><button data-tw="' + i + '" data-v="1" aria-label="' + t + ' mehr"' + (w[i] < THW.max[i] && frei > 0 ? '' : ' disabled') + '>+</button></div></div>')).join('') + '</div>'
-      + (frei > 0 || !ausbau('schirm') ? '' : ausbauWarum() + ausbau('schirm')) + '<h3>Pflanzenlampen</h3><div class="note">' + (thSonne(dd) < 8 ? 'Draußen ist es zu dunkel zum Wachsen. ' : 'Die Sonne hilft mit, die Lampen gehen von allein aus, wenn sie reicht. ') + (knapp ? '<b>Die Stunden reichen nicht für alle:</b> Jedes Beet bekommt weniger, als eingestellt ist.' : 'Alle Beete teilen sich ' + LI.ganz + ' Stunden am Tag.') + '</div>'
+      + (frei > 0 || !ausbau('schirm') ? '' : ausbauWarum() + ausbau('schirm')) + '<button class="btn ghost czMehr" data-th="mehr" aria-expanded="' + auf + '">' + (auf ? 'Weniger' : 'Mehr einstellen') + '</button>' + (!auf ? '' : '<h3>Pflanzenlampen</h3><div class="note">' + (thSonne(dd) < 8 ? 'Draußen ist es zu dunkel zum Wachsen. ' : 'Die Sonne hilft mit, die Lampen gehen von allein aus, wenn sie reicht. ') + (knapp ? '<b>Die Stunden reichen nicht für alle:</b> Jedes Beet bekommt weniger, als eingestellt ist.' : Math.round(std) + ' von ' + LI.ganz + ' Lampenstunden sind verteilt.') + '</div>'
       + L.map((b) => { const s = thLampeAt(b, d), ks = [...new Set(b.cells.map((c) => phaseOf(c, d)).filter(Boolean).map((p) => nmK(p.k)))]; return '<div class="chrRow"><span>' + beetN(b) + (ks.length ? ': ' + esc(ks.slice(0, 3).join(', ')) : '') + ' · ' + thHellW(thHelligkeit(b, d)) + '</span><div class="chrOpts">' + THL.n.map((t, i) => '<button class="chipb" data-tl="' + b.id + '" data-v="' + i + '" aria-pressed="' + (s === i) + '">' + t + '</button>').join('') + '</div></div>'; }).join('') + (knapp || std > LI.ganz * 0.85 ? ausbau('stromkreis') : '')
-      + '<h3>Hummeln</h3><div class="act"><p>' + (hummelBis(d) >= d ? '<b>Der Kasten summt</b><br>Das Volk bestäubt noch etwa ' + Math.max(1, Math.round((hummelBis(d) - d) / 7)) + ' Wochen.' : '<b>Kein Kasten im Haus</b><br>Tomaten, Paprika, Gurken und Erdbeeren tragen ohne Bestäubung wenig. Ein Volk lebt etwa zehn Wochen, ein Pinsel hilft ein paar Tage.') + '</p>' + (hummelBis(d) >= d ? '' : '<button class="btn" data-th="hummel">Aufstellen</button>') + '</div>';
+      + '<h3>Hummeln</h3><div class="act"><p>' + (hummelBis(d) >= d ? '<b>Der Kasten summt</b><br>Das Volk bestäubt noch etwa ' + Math.max(1, Math.round((hummelBis(d) - d) / 7)) + ' Wochen.' : '<b>Kein Kasten im Haus</b><br>Tomaten, Paprika, Gurken und Erdbeeren tragen ohne Bestäubung wenig. Ein Volk lebt etwa zehn Wochen, ein Pinsel hilft ein paar Tage.') + '</p>' + (hummelBis(d) >= d ? '' : '<button class="btn" data-th="hummel">Aufstellen</button>') + '</div>');
     el.querySelectorAll('[data-tw]').forEach((b) => { b.onclick = () => { const v = thWaermeAt(d); v[+b.dataset.tw] += +b.dataset.v; CMD.waerme(v); draw(el); }; });
     el.querySelectorAll('[data-tl]').forEach((b) => { b.onclick = () => { CMD.lampe(b.dataset.tl, +b.dataset.v); draw(el); }; });
     ausbauKlick(el, () => draw(el));
-    const h = el.querySelector('[data-th]'); if (h) h.onclick = () => { zuDlg(); hummelNeu(); };
+    const e = el.querySelector('[data-th=ein]'); if (e) e.onclick = () => { thRegeln(d); draw(el); }; el.querySelector('[data-th=mehr]').onclick = () => { auf = !auf; draw(el); }; const h = el.querySelector('[data-th=hummel]'); if (h) h.onclick = () => { zuDlg(); hummelNeu(); };
   };
   modal('<div class="kicker">Glashaus</div><h2 id="dlgT">Wärme und Licht</h2><div id="thBox"></div>', (el) => { draw(el); dlgFertig(); });
 };

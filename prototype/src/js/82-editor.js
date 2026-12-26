@@ -74,16 +74,20 @@ const paintCell = (c, pt) => {
 const paintDone = (pt) => { afterPlan(); goal('pinsel'); if (isCozy()) { goal('plan'); if (pt && pt.done.size) { const c = [...pt.done].pop(); figDo(c, 'kneel', LINE.plant, FX.plant, 'plant'); } } };
 const updBrushBar = () => {
   const bb = $('#brushBar'); if (!bb) return; bb.style.display = st.brush && st.lvl !== 'garden' ? 'flex' : 'none'; $('#brushRow').hidden = $('#brushAll').hidden = !isCozy();
-  if (st.brush) $('#brushT').textContent = isCozy() ? 'Samentüte ' + nmK(st.brush) + ': über freie Felder wischen' : 'Pinsel: ' + (st.brush === '.' ? 'Mulch' : nmK(st.brush)) + ' · über Felder ziehen';
+  if (st.brush) $('#brushT').textContent = isCozy() ? 'Samentüte ' + nmK(st.brush) + (SPC[st.brush] ? ' braucht ' + SPC[st.brush] + ' Felder' : '') + ': über freie Felder wischen' : 'Pinsel: ' + (st.brush === '.' ? 'Mulch' : nmK(st.brush)) + ' · über Felder ziehen';
 };
 // Cozy: die ganze Reihe entlang der langen Seite des Beets, nur freie Felder
 // Mehrere Felder auf einmal (Reihe, alle freien Felder): einmal rechnen, dann eine Meldung mit Rückgängig.
 // Passiert nichts, sagt die Meldung warum.
 const czFill = (list, where) => {
   const x = st.brush; if (!x || !list.length) return 0; const pt = { done: new Set(), many: true }, why = { busy: 0, late: 0 };
-  const d = Math.floor(st.day); list.forEach((c) => { const ph = phaseOf(c, d); if (ph && ph.k === x) return; const r = paintCell(c, pt); if (why[r] != null) why[r]++; });
+  const d = Math.floor(st.day), b = list[0].b, L0 = list.filter((c) => { const ph = phaseOf(c, d); return !(ph && ph.k === x); }), frei = L0.filter((c) => czFree(c, d)), eng = isCozy() && SPC[x];
+  // Große Pflanzen von selbst im richtigen Abstand (Spieletest 7, Punkt 99); Feld für Feld geht es weiterhin enger
+  const pr = eng && frei[0] && newPlanFor(frei[0], x, 'now', d), bed = pr ? rankPlatz(b, pr.find((p) => p.k === x)) : 0, passt = bed ? platzWahl(b, frei, bed, b.cells.map((c) => [c, phaseOf(c, d)]).filter((e) => e[1] && SPC[e[1].k]).map(([c, p]) => [c, rankPlatz(b, p)])) : null;
+  if (passt && !passt.length) { toast('Mehr ' + nmK(x) + ' passt nicht, sonst steht alles zu eng.'); return 0; }
+  (passt || L0).forEach((c) => { const r = paintCell(c, pt); if (why[r] != null) why[r]++; }); const luecke = passt ? frei.length - passt.length : 0;
   const n = pt.done.size, nm = nmK(x);
-  if (n) { const c = [...pt.done].pop(); st.sel = c.k; runSim({ bed: c.b.n }); refresh(true, true); paintDone(pt); undoToast(nm + ': ' + n + (n === 1 ? ' Feld ' : ' Felder ') + where + (why.busy ? ' (' + why.busy + ' belegt)' : '')); }
+  if (n) { const c = [...pt.done].pop(); st.sel = c.k; runSim({ bed: c.b.n }); refresh(true, true); paintDone(pt); undoToast(nm + ': ' + n + (n === 1 ? ' Feld ' : ' Felder ') + where + (why.busy ? ' (' + why.busy + ' belegt)' : '') + (luecke ? ', mit genug Abstand' : '')); }
   else if (why.late) toast(nm + ' passt dieses Jahr nicht mehr: ' + (SOWN[x] ? 'Aussaat' : 'Pflanzung') + ' bis ' + fmt(winIn(x, list[0].b)[1]) + '.');
   else toast(where === 'in der Reihe' ? 'In dieser Reihe ist kein Feld mehr frei.' : 'In diesem Beet ist kein Feld mehr frei.');
   return n;

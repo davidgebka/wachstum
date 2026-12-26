@@ -231,6 +231,8 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 @media (min-width:821px){.czActs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.czAct{height:auto;min-height:44px;padding:4px 6px;font-size:var(--s-neben);white-space:normal;text-align:center;align-items:center}.czAct small{font-size:var(--s-klein)}}
 .czAct.need{background:color-mix(in srgb,var(--c) 34%,var(--panel));animation:needP 1.6s ease-in-out infinite}
 .czAct:disabled{opacity:.5}
+.czActs.noetig{display:grid;grid-template-columns:1fr}.czActs.noetig .czAct{height:auto;min-height:52px;padding:8px 15px;align-items:flex-start;text-align:left;font-size:var(--s-text)}@media (min-width:821px){.czActs.noetig{grid-template-columns:1fr 1fr}}.czGut{margin:12px 0 4px;font-weight:600}.czMehr{margin-top:8px}
+.beetBild{margin:12px 0;pointer-events:none}.beetBild .czCell{background:color-mix(in srgb,var(--c) 70%,var(--panel))}.beetBild .czCell.weg{opacity:.25}.empfL{display:flex;align-items:center;gap:8px}.empfL i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
 @keyframes needP{50%{background:color-mix(in srgb,var(--c) 18%,var(--panel))}}
 @media (prefers-reduced-motion:reduce){.czAct.need{animation:none}}
 .czRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -874,7 +876,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <div id="objMenu" hidden role="dialog" aria-label="Was tun?"></div>
 <div id="seedSheet" hidden role="dialog" aria-label="Samentüten"></div>
 <div id="vorhPill" role="status" hidden></div>
-<div id="placeBar" class="bar2"><span id="placeT"></span><button id="placeDreh" hidden>Drehen</button><button id="placeGo" hidden>Hier pflanzen</button><button id="placeOff">Abbrechen</button></div>
+<div id="placeBar" class="bar2"><span id="placeT"></span><button id="placeDreh" hidden>Drehen</button><button id="placeGo" hidden>Hier pflanzen</button><button id="placeAlle" hidden>Alle, die es brauchen</button><button id="placeOff">Abbrechen</button></div>
 <div id="brushBar"><span id="brushT"></span><button id="brushRow">Ganze Reihe</button><button id="brushAll">Alle freien</button><button id="brushOff">Fertig</button></div>
 <div id="nogl">Dieser Browser zeigt kein WebGL. Der Prototyp braucht es für die 3D-Ansicht.</div>
 </main>

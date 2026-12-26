@@ -446,7 +446,7 @@ const showFade = (o, mats) => { const f = Math.min(o.fade, o.fw == null ? 1 : o.
 // wird alles andere etwas blasser. Ziel: { b: Beet-ID } | { bs: [Beet-IDs] } | { tr: Baum-ID } | { x: 'tonne' | 'heap' | 'heap2' | 'shed' }
 const SELDIM = 0.55;
 let hoverT = null, selOff = false; // selOff: Vorschaubilder im Zeitstreifen ohne Hervorhebung
-const selTarget = () => selOff ? null : hoverT || (toolArm ? { bs: BEDS.filter((b) => toolGeht(toolArm, b)).map((b) => b.id) } : st.watch || (isCozy() && st.roots) ? null : st.tsel ? { tr: st.tsel } : st.lvl !== 'garden' && BEDS[st.bed] ? { b: BEDS[st.bed].id } : null);
+const selTarget = () => selOff ? null : hoverT || (toolArm ? { bs: toolZug && toolZug.bs.length ? toolZug.bs.map((b) => b.id) : BEDS.filter((b) => toolGeht(toolArm, b)).map((b) => b.id) } : st.watch || (isCozy() && st.roots) ? null : st.tsel ? { tr: st.tsel } : st.lvl !== 'garden' && BEDS[st.bed] ? { b: BEDS[st.bed].id } : null);
 const setHover = (t) => { if (JSON.stringify(t) === JSON.stringify(hoverT)) return; hoverT = t; applyCam(); };
 const updFade = () => {
   const dir = camDir(st.az, st.el), on = st.lvl !== 'garden', sel = selTarget(), dim = (hit) => (sel && !hit ? SELDIM : 1);

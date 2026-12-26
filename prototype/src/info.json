@@ -1,20 +1,33 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.92",
+  "version": "0.93",
   "datum": "2026-12-26",
   "neu": [
-    "Tempo: Pause, Spielen und Schnell sind jetzt drei Knöpfe, und du siehst sofort, was gilt.",
-    "Wie du gärtnern willst, wählst du in einer Übersicht. Zu jeder Art steht ein Satz.",
-    "Aufgaben sind sortiert: oben, was deine Figur mit „Alles pflegen“ erledigt, darunter, was du selbst machst. Weitere rücken nach.",
-    "Reife Beete tragen einen Korb am Schild. Im Beet steht, woran du die Reife an der echten Pflanze erkennst.",
-    "Große Pflanzen zeigen in Worten, ob sie genug Platz haben. Was dieses Jahr zu spät ist, steht grau dabei, mit dem Tag, ab dem es wieder geht.",
-    "Grundstück erweitern: Einmal beauftragen genügt, die Schritte folgen von selbst. Anhalten geht jederzeit.",
-    "Wird schon gebaut, steht am Knopf, ab wann der nächste Bau möglich ist, und du kommst direkt zur Baustelle.",
-    "Die Suche versteht jetzt auch Sätze wie „neues Beet bauen“ oder „Bäume fällen“.",
-    "„Woher wissen wir das?“ erklärt an einer Stelle, was gut belegt ist und was eine alte Gärtnerregel ist.",
-    "Überall heißt es jetzt „Verschieben“, auch bei Hügelbeet, Kräuterspirale und Schlüssellochbeet."
+    "Im Beet siehst du auf einen Blick, was jetzt nötig ist und warum. Was nur hilft, steht darunter, der Rest hinter „Mehr“.",
+    "Gießen und düngen: Zieh über mehrere Beete, oder tippe auf „Alle, die es brauchen“. Das Werkzeug bleibt in der Hand, bis du fertig bist.",
+    "Abräumen geht jetzt für ein Feld, eine Reihe, eine Pflanzenart oder das ganze Beet. Reifes kommt vorher in den Korb.",
+    "Kürbis, Tomate und andere Große stehen beim Säen in Reihe oder Beet von selbst weit genug auseinander.",
+    "Steht etwas zu eng, hilft „Ausdünnen“: Die kräftigsten Pflanzen bleiben.",
+    "Am leeren Beet gibt es „Empfehlung pflanzen“: eine Mischung, die jetzt passt und sich verträgt. Auf Wunsch schlägt deine Figur für jedes freie Beet etwas vor.",
+    "Südisland: „Wärme und Licht“ sagt zuerst in einem Satz, was fehlt, und teilt auf Wunsch alles für dich ein."
   ],
   "frueher": [
+    {
+      "version": "0.92",
+      "datum": "2026-12-26",
+      "neu": [
+        "Tempo: Pause, Spielen und Schnell sind jetzt drei Knöpfe, und du siehst sofort, was gilt.",
+        "Wie du gärtnern willst, wählst du in einer Übersicht. Zu jeder Art steht ein Satz.",
+        "Aufgaben sind sortiert: oben, was deine Figur mit „Alles pflegen“ erledigt, darunter, was du selbst machst. Weitere rücken nach.",
+        "Reife Beete tragen einen Korb am Schild. Im Beet steht, woran du die Reife an der echten Pflanze erkennst.",
+        "Große Pflanzen zeigen in Worten, ob sie genug Platz haben. Was dieses Jahr zu spät ist, steht grau dabei, mit dem Tag, ab dem es wieder geht.",
+        "Grundstück erweitern: Einmal beauftragen genügt, die Schritte folgen von selbst. Anhalten geht jederzeit.",
+        "Wird schon gebaut, steht am Knopf, ab wann der nächste Bau möglich ist, und du kommst direkt zur Baustelle.",
+        "Die Suche versteht jetzt auch Sätze wie „neues Beet bauen“ oder „Bäume fällen“.",
+        "„Woher wissen wir das?“ erklärt an einer Stelle, was gut belegt ist und was eine alte Gärtnerregel ist.",
+        "Überall heißt es jetzt „Verschieben“, auch bei Hügelbeet, Kräuterspirale und Schlüssellochbeet."
+      ]
+    },
     {
       "version": "0.91",
       "datum": "2026-12-26",

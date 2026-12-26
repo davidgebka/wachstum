@@ -213,7 +213,7 @@ Grundlage sind die Punkte 95 bis 128 in [spieletest-7.md](spieletest-7.md). Von 
 
 **K2, Klarheit (`v0.92`) ✅:** Drei Knöpfe für das Tempo (127), Auswahl der Art zu gärtnern mit je einem Satz (103), Platz großer Pflanzen in Worten und als Ring (120), zu späte Tüten grau mit Datum (117), „Frei ab …“ und „Zur Baustelle“ an jedem Bauknopf (110), Aufgaben in zwei Gruppen (111), Beleglage nur noch, wo sie schwach ist, erklärt in „Woher wissen wir das?“ (108), Suche mit Tätigkeiten (98), überall „Verschieben“ (113), Korb am Beetschild und Reifezeichen (97), Erweitern läuft durch (116).
 
-**K3, Weniger Mühe im Beet (`v0.93`):** 96, 95, 101, 99, 122, 119.
+**K3, Weniger Mühe im Beet (`v0.93`) ✅:** Pflege in drei Stufen mit Grund: „Jetzt nötig“, „Hilft“, „Mehr“ (96). Gießkanne und Kompost bleiben in der Hand, über mehrere Beete ziehen oder „Alle, die es brauchen“ (95). Abräumen nach Feld, Reihe, Art oder ganzem Beet (101). Große Pflanzen stehen beim Säen in Reihe oder Beet von selbst im richtigen Abstand, zu dichte Beete lassen sich ausdünnen (99). „Empfehlung pflanzen“ am leeren Beet, auf Wunsch schlägt die Figur für jedes freie Beet etwas vor (122). „Wärme und Licht“ beginnt mit einem Satz und „Für mich einteilen“ (119). Code: `83b-beethilfe.js`. **Offen gelassen:** junge Pflanzen in ein anderes Beet umsetzen, „Was isst du gern?“ für den ganzen Garten, „Dafür anbauen“ am Rezept.
 
 **K4, An die Hand nehmen (`v0.94`):** 114, 115, 106, 100, 102, 107.
 

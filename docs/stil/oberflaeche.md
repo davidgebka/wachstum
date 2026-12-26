@@ -64,6 +64,10 @@ Mit dem Finger ist jedes Ziel mindestens 44 px groß.
 
 Schriftstärken: 400, 600, 800. Ausnahmen sind nur der Druck, Schrift in gezeichneten Karten und Diagrammen und der Abendhimmel.
 
+## Pflege im Beet: drei Stufen
+
+`pflegeStufen` (`83-cozy.js`) ordnet jeden Handgriff ein. **Jetzt nötig** heißt: Ohne ihn wächst es schlechter, der Grund steht am Knopf („Lauch: durstig“). **Hilft** nützt gerade, ist aber nicht dringend. Alles andere steht hinter **Mehr**. Ein neuer Handgriff gehört in `HILFTA` oder `HILFTF`, sonst landet er unter „Mehr“. Ist nichts nötig, steht dort „Dem Beet geht es gut.“
+
 ## Ein Name, ein Ort
 
 - Ein Beet heißt überall wie auf seinem Schild: `beetN(b)` als Name, `beetQ(b)` im Satz („Beet „Gemüsebeet““). Namen in der Landessprache tragen eine kleine deutsche Bedeutung (`beetDe` im Paket); die deutschen Aufgaben benutzen sie. Die Figur sagt den Namen in ihrer Sprache.

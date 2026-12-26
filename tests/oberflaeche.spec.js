@@ -28,7 +28,7 @@ test('Einmalige Hinweise, immer nur einer, und nie ein zweites Mal', async ({ pa
 test('Sterne haben eine Erklärung, Warnung und Rezepttipp tragen verschiedene Zeichen, Fachwörter im Ziel sind erklärt', async ({ page }) => {
   const errors = await open(page, { stufe: 'cozy' });
   // im Testgarten ist alles belegt: ein Feld im Mai frei machen
-  await page.evaluate(() => window.__api.focus(0)); await page.locator('.czCell').first().click(); await page.click('#secPlant [data-act=czClear]');
+  await page.evaluate(() => window.__api.focus(0)); await page.locator('.czCell').first().click(); await page.click('#secPlant [data-act=czClear]'); await page.click('#dlg [data-r="0"]');
   await page.click('#secPlant [data-act=czPick]'); await expect(page.locator('#seedSheet .pkLeg')).toContainText('trägt hier reichlich');
   const all = page.locator('#seedSheet [data-act=czAll]'); if (await all.count()) await all.click();
   const [b, r] = await page.evaluate(() => ['.pkB', '.pkR'].map((q) => { const e = document.querySelector('#seedSheet ' + q); return e && { z: e.querySelector('path').getAttribute('d'), f: getComputedStyle(e).color }; }));
@@ -303,13 +303,13 @@ test.describe('Teil 3a C3, C4 am Rechner', () => {
     await page.click('#tGarten'); await expect(page.locator('#secPlant')).toBeHidden();
     await stufe(page, 'plan'); await reiter(page, 'zeit'); await expect(page.locator('#wheel')).toBeVisible();
   });
-  test('Beetpanel: Handgriffe in höchstens zwei Reihen, Würfel über den Beetbeschriftungen, Zellenraster erreichbar', async ({ page }) => {
+  test('Beetpanel: Handgriffe je Stufe in höchstens zwei Reihen, Würfel über den Beetbeschriftungen, Zellenraster erreichbar', async ({ page }) => {
     await openCozy(page);
     await page.evaluate(() => window.__api.focus(0));
     await ruhe(page);
-    const tops = await page.evaluate(() => { document.querySelector('#secPlant').scrollTop = 0; return [...new Set([...document.querySelectorAll('.czAct')].map((e) => Math.round(e.getBoundingClientRect().top)))]; });
-    expect(tops.length).toBeGreaterThan(1);
-    expect(tops.length).toBeLessThanOrEqual(2);
+    const tops = await page.evaluate(() => { document.querySelector('#secPlant').scrollTop = 0; return [...document.querySelectorAll('#secPlant .czActs')].map((g) => new Set([...g.children].map((e) => Math.round(e.getBoundingClientRect().top))).size); });
+    expect(tops.length).toBeGreaterThan(0); // je Stufe („Jetzt nötig“, „Hilft“) höchstens zwei Reihen
+    expect(Math.max(...tops)).toBeLessThanOrEqual(2);
     const ende = await page.evaluate(() => { const sp = document.querySelector('#secPlant'); sp.scrollTop = 99999; const g = document.querySelector('.czGrid').getBoundingClientRect(), r = sp.getBoundingClientRect(); return { gridUnten: g.bottom, panelUnten: r.bottom }; });
     expect(ende.gridUnten).toBeLessThanOrEqual(ende.panelUnten + 1);
     expect(ende.panelUnten).toBeLessThanOrEqual(800);
