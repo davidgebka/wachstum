@@ -77,14 +77,18 @@ const trJahr = (y = st.year) => {
   });
   return { mist, flick };
 };
+const trKurz = () => {
+  if (!trAn()) return '';
+  const r = trTag(today());
+  return r ? `${r.start} l · Tränke ${r.zuTraenke}/${r.wunsch} l · Beete ${r.fuerBeete} l${r.leck ? ' · Schlauch undicht' : ''}` : '';
+};
 ZWECK.traenke = {
   an: trAn,
   san: sanTraenke,
   akt: TRACT,
   zeile: () => {
-    if (!trAn()) return '';
-    const r = trTag(today());
-    return r ? `<button class="note" data-act="traenke" style="display:block;width:100%;text-align:left;cursor:pointer;margin:0 0 6px"><strong>Becken &amp; Tränke</strong> · ${r.start} l · Tränke ${r.zuTraenke}/${r.wunsch} l · Beete ${r.fuerBeete} l${r.leck ? ' · <b>Schlauch undicht</b>' : ''}</button>` : '';
+    const t = trKurz();
+    return t ? `<button class="note" data-act="traenke" style="display:block;width:100%;text-align:left;cursor:pointer;margin:0 0 6px"><strong>Becken &amp; Tränke</strong> · ${t}</button>` : '';
   },
   tag: () => {},
   jahr: (y) => {

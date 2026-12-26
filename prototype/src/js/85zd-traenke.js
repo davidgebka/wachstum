@@ -99,5 +99,5 @@ ACT.traenke = () => trDialog();
 Object.assign(ZWECK.traenke, {
   tasks: trTasks,
   tun: (t) => { const a = typeof t === 'string' ? t : t && t.act; return a === 'trflick' ? trFlickTun() : a === 'trmist' ? trMistTun() : trDialog(); },
-  karte: (run) => ['Becken & Tränke', ZWECK.traenke.zeile(), run(() => trDialog())]
+  karte: (run) => ['Becken & Tränke', trKurz(), run(() => trDialog())]
 });
