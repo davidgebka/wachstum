@@ -10,6 +10,7 @@ const NEUES = {
   baeume: { s: 1, n: 'Bäume und Hecken', x: 'Obstbaum, Schattenbaum oder Hecke pflanzen', da: () => baumArten().length || waldArten().length, el: ['[data-act=addTree]', '[data-act=czTreeShop]'], ziel: ['baum', 'schnitt', 'duenn', 'obst1', 'veredelt', 'familie', 'hecke'], vorh: ['hecke'], f: () => ACT.bauen('Bäume & Natur') },
   welt: { s: 1, n: 'Die Weltkarte', x: 'Ein zweiter Garten an einem anderen Ort. Dieser hier bleibt, wie er ist', el: ['#gdWelt', '.wkH', '.wkList', '[data-nbt=karte]'], hab: () => Object.keys(PROFILE.erf).some((r) => r !== REGK), f: () => weltDialog() },
   umbau: { s: 1, n: 'Garten umbauen', x: 'Beete umformen, Garten vergrößern', el: ['#gdBau'], ziel: ['bauen', 'wetter'], f: () => ACT.bauen('Beete & Boden') },
+  stege: { s: 1, n: 'Brücken', x: 'Ein kurzer Weg von Beet zu Beet, quer über den Kanal', da: () => !!KAN, hab: () => !!GARD.stege, f: () => ACT.bauen('Beete & Boden') },
   tonne2: { s: 1, n: 'Mehr Regenwasser', x: 'Ein zweiter Behälter fängt doppelt so viel auf', da: () => GIBT.speicher, el: ['[data-o=tank2]', '[data-act=tank2]', '[data-t2]'], ziel: ['tonne2'], vorh: ['wasser'], hab: () => !!GARD.tank2, f: () => ACT.bauen('Beete & Boden') },
   planen: { s: 2, n: 'Der Modus „Planen“', x: 'Beetplan, erwartete Ernte und alle Zahlen', el: ['[data-kenn=planen]'], ziel: ['pinsel', 'tagebuch', 'abhaken'], f: () => setStufe('plan') },
   glas: { s: 2, n: 'Frühbeet und Gewächshaus', x: 'Früher säen, länger ernten', da: () => !THAUS, vorh: ['glas'], f: () => ACT.bauen('Beete & Boden') },
@@ -19,7 +20,7 @@ const NEUES = {
   ausbau: { s: 2, n: 'Werkbank und Ausbauten', x: 'Wasserhahn, Dachrinne, Werkbank', da: () => GIBT.huette, el: ['[data-o=shedUps]', '[data-v=ausbau]', '[data-o=wasserRat]', '[data-act=wasserRat]'], vorh: ['tonne500'], f: () => shedKitDialog('ausbau') },
   nutz: { s: 2, n: 'Nutztiere', x: 'Stall bauen und Tiere einziehen lassen', da: () => nutzArten().length > 0, hab: () => nutzAlle().length > 0, vorh: ['tier'], f: () => ACT.bauen('Nutztiere') },
   perma: { s: 3, n: 'Permakultur', x: 'Hügelbeet, Kräuterspirale, Jauche und Zonen', eigen: () => !!THAUS, el: ['[data-o=jauche]', '[data-act=jauche]'], f: () => ACT.bauen('Beete & Boden') },
-  land: { s: 3, n: 'Mehr Land', x: 'Das Grundstück wächst um ein Stück', da: () => !!landDef(), hab: () => landStand() > 0, vorh: ['land'], f: () => landDialog() },
+  land: { s: 3, n: 'Mehr Land', x: 'Das Grundstück wächst um ein Stück', da: () => !!landDef(), hab: () => landStand() + landDa() > 0, vorh: ['land'], f: () => landDialog() },
   solar: { s: 3, n: 'Strom vom Dach', x: 'Solarmodule und ein Akku', da: () => regCan('power') && stromArt() === 'solar', eigen: () => !!THAUS, hab: () => solarN() > 0, el: ['[data-o=power]', '[data-act=power]'], f: () => powerDialog() },
   robo: { s: 4, n: 'Ein Roboter', x: 'Er nimmt dir einen Handgriff ab', da: () => roboArten().length > 0, eigen: () => !!THAUS, hab: () => !!GARD.robo, f: () => ACT.bauen('Roboter') }
 };

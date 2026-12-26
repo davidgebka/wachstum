@@ -64,8 +64,10 @@ const BOGEN = {
   },
   figur: async (B) => { // Zeichnung der Figur selbst: alle Ansichten, dann jeder Hut der Region auf kurzem, langem und ohne Haar
     const s = await seite('pc'); const D = await s.E(`(() => {
-      const mal = (ch, pose, f, back, angle) => { const c = document.createElement('canvas'); c.width = CW * 2; c.height = CH * 2; const g = c.getContext('2d'); g.fillStyle = '#d9e0cc'; g.fillRect(0, 0, c.width, c.height); g.scale(2, 2); drawChr(g, ch, pose, f, back, false, angle ? { angle } : null); return c.toDataURL('image/jpeg', 0.9); }, C = st.chr, out = [];
+      const mal = (ch, pose, f, back, angle, ex) => { const c = document.createElement('canvas'); c.width = CW * 2; c.height = CH * 2; const g = c.getContext('2d'); g.fillStyle = '#d9e0cc'; g.fillRect(0, 0, c.width, c.height); g.scale(2, 2); drawChr(g, ch, pose, f, back, false, Object.assign(angle ? { angle } : {}, ex)); return c.toDataURL('image/jpeg', 0.9); }, C = st.chr, out = [];
       [['vorn', 'idle', 0, false], ['Seite', 'idle', 0, false, 's'], ['hinten', 'idle', 0, true], ['Laufen', 'walk', 1, false, 's'], ['Gießen', 'water', 0, false, 's'], ['Sitzen', 'sit', 0, false]].forEach(([n, ...a]) => out.push([n, mal(C, ...a)]));
+      [['Regen', { wear: 'regen', feet: 'gummi' }], ['Kälte', { wear: 'kalt' }], ['Schnee', { wear: 'schnee', feet: 'gummi' }], ['Hitze', { wear: 'heiss' }]].forEach(([n, w]) => [['', false], [', hinten', true]].forEach(([m, b]) => out.push([n + m, mal(Object.assign({}, C, w), 'idle', 0, b)])));
+      REG.pause.trinken.forEach((k) => out.push(['Pause: ' + k, mal(C, 'sit', 0, false, null, { rast: k + '|' })])); REG.pause.essen.forEach((k) => out.push(['Pause: ' + k, mal(C, 'sit', 3, false, null, { rast: '|' + k })]));
       const H = (REG.chr && REG.chr.hats || []).map((h) => (Array.isArray(h) ? h[0] : h));
       H.forEach((h) => ['glatze', 'kurz', 'lang'].forEach((hair) => [['', false], [', Seite', false, 's'], [', hinten', true]].forEach(([n, b, a]) => out.push([h + ', ' + hair + n, mal(Object.assign({}, C, { hat: h, hair }), 'idle', 0, b, a)])))); return out; })()`);
     D.forEach(([n, u]) => B.push([n, Buffer.from(u.split(',')[1], 'base64')])); await s.zu();

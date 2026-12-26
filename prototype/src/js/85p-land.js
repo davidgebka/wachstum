@@ -9,16 +9,16 @@ const landSchritt = () => {
   packGarden(); const [dx, dz] = landDazu(); undoStack.length = 0; if (KAN && E.wald) { const q = kanalPlan().streifen.slice(-1)[0]; [0.35, 0.75].forEach((v) => (GARD.wald = GARD.wald || []).push({ k: E.wald, x: +(q.x0 + 0.2).toFixed(2), z: +(q.z0 + (q.z1 - q.z0) * v).toFixed(2), y: st.year, d: today() })); } applyGarden(false); landTick();
   FIG.x += dx; FIG.z += dz; FIG.path = []; FIG.queue = null; buildGrid();
   if (E.bild === 'insel') goal('insel');
-  toast(E.n + ': fertig! Dein Grundstück misst jetzt ' + m1(GARD.lawn.w) + ' × ' + m1(GARD.lawn.d) + ' m.');
+  toast(E.n + ': fertig! Dein Grundstück misst jetzt ' + m1(GARD.lawn.w) + ' × ' + m1(GARD.lawn.d) + ' m.' + (landFertig() ? '' : ' Daneben ist noch Platz für eine weitere Insel.'));
 };
 // Arbeitsplatz am Rand zum neuen Land
 const landPlatz = () => { if (KAN) return { x: GARD.lawn.w / 2 - 0.5, z: kanalPlan().u - 0.5 }; const L = GARD.lawn, o = landDef() && landDef().seite === 'O'; return { x: o ? L.w / 2 - 0.5 : -0.15, z: o ? 0.6 : -0.2 - L.d / 2 + 0.9 }; };
-const landZeile = () => (landFertig() ? landDef() ? landDef().n + ' gehört dazu' : '' : !landOffen() ? stufWort(NEUES.land.s) : GARD.build && GARD.build.k === 'land' ? buildLine(GARD.build) : landStand() + ' von ' + LANDZAHL + ' Abschnitten geschafft');
+const landZeile = () => (landFertig() ? landDef() ? landDef().n + ' gehört dazu' : '' : !landOffen() ? stufWort(NEUES.land.s) : GARD.build && GARD.build.k === 'land' ? buildLine(GARD.build) : (landMal() > 1 ? 'Insel ' + (landDa() + 1) + ' von ' + landMal() + ', ' : '') + landStand() + ' von ' + LANDZAHL + ' Abschnitten geschafft');
 const landDialog = () => {
   const E = landDef(); if (!E) return;
   const n = landStand(), B = GARD.build, an = B && B.k === 'land', fertig = landFertig(), s = E.schritte[n], eta = !fertig && !B && landOffen() ? planEta({ k: 'land', steps: [s] }) : 0;
   const liste = '<ol class="bSteps">' + E.schritte.map(([r, t, name], i) => '<li' + (i < n ? ' style="opacity:.6"' : '') + '>' + (i === n && !fertig ? '<b>' + esc(name) + '</b>' : esc(name)) + ' <small>' + (i < n ? 'geschafft' : t + ' Tage' + (BRULE[r] ? ', ' + BRULE[r] : '')) + '</small></li>').join('') + '</ol>';
-  modal('<div class="kicker">Grundstück erweitern</div><h2 id="dlgT">' + esc(E.n) + '</h2><p>' + esc(E.t) + '</p>' + liste
+  modal('<div class="kicker">Grundstück erweitern</div><h2 id="dlgT">' + esc(E.n) + '</h2><p>' + esc(E.t) + '</p>' + (landMal() > 1 && !fertig ? '<p><b>Insel ' + (landDa() + 1) + ' von ' + landMal() + '</b></p>' : '') + liste
     + (fertig ? '<div class="note">Alles geschafft: Das Land gehört zu deinem Garten.</div>' : !landOffen() ? '<div class="note">Nach der ersten Saison geht es los, ab dem zweiten Gartenjahr.</div>'
       : an ? '<div class="note bNow">' + esc(buildLine(B)) + '</div><div class="btnrow"><button class="btn ghost" data-l="stop">Abschnitt abbrechen</button></div>'
       : B ? '<div class="note bNow">Erst muss die andere Baustelle fertig werden. ' + esc(buildLine(B)) + '</div>'

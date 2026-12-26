@@ -105,6 +105,7 @@ const sanGard = () => {
   if (g.feeder) g.feeder = true; else delete g.feeder;
   if (g.tank2) g.tank2 = true; else delete g.tank2;
   sanNutz(g); // 28n-nutztiere.js
+  { const r = KAN ? sanStege(g.stege) : []; if (r.length) g.stege = r; else delete g.stege; } // Brücken: 29k-kanal.js
   { const r = sanRobo(g.robo); if (r) g.robo = r; else delete g.robo; } // 28r-roboter.js
   sanSchutt(g); // 28s-schutt.js
   { const w = sanWand(g.wandbild); if (w) g.wandbild = w; else delete g.wandbild; } // 85z5-wandbild.js

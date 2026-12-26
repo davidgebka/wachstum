@@ -12,6 +12,7 @@ const bauenItems = () => {
       darf('perma') && [formTitel(), !formArten().length ? 'Mais, Bohnen und Kürbis in einem Beet' : (THAUS && THAUS.rinne ? 'Rinne mit Nährlösung, ' : '') + formArten().map((k) => FORM[k].n).join(', ') + ', drei Schwestern', run(() => formDialog())],
       darf('perma') && GIBT.jauche && ['Jauche', GARD.jauche ? jaucheZeile(d) : 'Flüssiger Dünger aus Brennnesseln oder Beinwell', run(() => jaucheDialog())],
       darf('perma') && gabEs('garten:zonen') && ['Zonen im Garten', 'Was nah ' + anTuer() + ' liegen sollte und was weiter weg', run(() => zonenDialog())],
+      KAN && darf('stege') ? ['Brücke bauen', stegNein() || 'Quer über den Kanal, von Beet zu Beet', run(() => stegPlatz()), !!stegNein()] : null,
       landDef() && (darf('land') || landFertig()) ? ['Grundstück erweitern', landDef().n + ': ' + landZeile(), run(() => landDialog())] : null,
       GIBT.speicher && darf('tonne2') && !tankMass().frei && [GARD.tank2 ? regLbl('tank2Del', 'Zweite Regentonne abbauen') : regLbl('tank2Add', 'Zweite Regentonne aufstellen'), 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Steht. Jetzt kommt doppelt so viel Regen zusammen.' : 'Abgebaut.'); })]
     ].filter(Boolean)],

@@ -13,7 +13,7 @@ const nutzArten = () => Object.keys(NUTZ).filter((k) => nutzDef(k));
 const nutzAlle = () => GARD.nutz || [];
 const nutzRunden = () => nutzAlle().filter((o) => !NUTZ[o.k].ohneRunde); // Arten, die bei der Stallrunde dran sind
 const nutzVon = (k) => nutzAlle().find((o) => o.k === k) || null;
-const nutzMax = () => 2 + (landDef() && landFertig() ? 1 : 0); // zwei Arten, eine dritte mit dem neuen Land
+const nutzMax = () => 2 + (landDef() && landDa() ? 1 : 0); // zwei Arten, eine dritte mit dem neuen Land
 const nutzBau = () => (GARD.build && GARD.build.k === 'stall' ? GARD.build.nutz : null);
 const nutzStellen = () => nutzAlle().concat(nutzBau() || []); // auch die Baustelle belegt schon ihren Platz
 const nutzIn = (x, z, m) => nutzStellen().some((o) => Math.abs(x - o.x) < o.b / 2 + m && Math.abs(z - o.z) < o.t / 2 + m);

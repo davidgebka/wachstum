@@ -13,10 +13,10 @@ REGDEF.xoc = (S) => ({
       kakao: { n: 'Kakao', preis: 12, t: 'Bohnen von weit im Süden. Schaumig geschlagen ein Getränk für besondere Tage, und Kleingeld auf dem Markt.', frei: [] }
     },
     stufen: [[10, 'Das erste volle Boot', 'Am Kanal spricht sich herum, was hier wächst.'], [40, 'Ein fester Platz auf dem Markt', 'Wer Chili will, fragt jetzt nach dir.'], [100, 'Körbe für das ganze Viertel', 'Aus deinem Garten essen viele Familien.'], [220, 'Der Garten, den alle kennen', 'Wenn dein Boot kommt, machen die anderen Platz.']] },
-  erweiterung: { n: 'Ein neuer Streifen im See', t: 'Neben den drei Beeten ist noch Platz im flachen Wasser. Pfähle, eine Matte aus Rohr und viel Schlamm: So wächst Land aus dem See.', seite: 'O', m: 4.8, bild: 'insel', wald: 'ahuejote',
+  erweiterung: { n: 'Eine neue Insel im See', t: 'Neben den Beeten ist noch Platz im flachen Wasser. Pfähle, eine Matte aus Rohr und viel Schlamm: So wächst Land aus dem See.', seite: 'O', m: 4.8, mal: 3, bild: 'insel', wald: 'ahuejote',
     schritte: [['any', 3, 'Pfähle setzen, Rand flechten'], ['any', 2, 'Matte aus Rohr legen'], ['any', 4, 'Schlamm auffüllen', 240], ['any', 2, 'Weiden pflanzen']] },
   nutz: { truthahn: { rasse: 'Truthühner (huexolotl und totolin)', t: 'Das einzige Geflügel im Hochtal, seit mehr als tausend Jahren am Haus. Der Hahn schlägt Rad und kollert, sobald jemand vorbeifährt. Die Federn sind so begehrt wie die Eier.', zaun: 'rohr', farben: [['dunkelholz', 'bronze'], ['tinte', 'terrakotta'], ['holz', 'ocker']], namen: ['Totolin', 'Xochitl', 'Ihuitl', 'Huexolotl', 'Tlapalli', 'Cozamalotl'] } },
-  cats: [], hedges: [], trees: ['capulin', 'avocado'], wald: { ahuejote: {} }, waldMax: 8,
+  cats: [], hedges: [], trees: ['capulin', 'avocado'], wald: { ahuejote: {} }, waldMax: 14,
   crops: ['l', 'B', 'Q', 'T', 'é', 'õ', 'ã', 'ï', 'ç', 'ë', 'ŕ', 'ì', 'p', 'đ', 'ć', 'ĉ', 'ź', 'ñ'], rankhilfen: ['pyramide'], gesten: S.gesten.filter((g) => !['phone', 'buch', 'notiz', 'werkzeug'].includes(g.k)), water: { quellen: [{ k: 'kanal', n: 'Kanal', art: 'kanal', foerder: 'keine', t: 'Aus dem Kanal nebenan, mit der Schale geschöpft.' }], geraete: [{ k: 'kanne', n: 'Schale', foerder: 'hand', eff: 1, quellen: ['kanal'] }] },
   grund: { rasen: 'Jeder Fußbreit ist Beet oder Ufer.', strom: 'Es ist das Jahr 1490.', hahn: 'Das Wasser liegt gleich nebenan im Kanal.', speicher: 'Der Kanal ist immer voll.', kompost: 'Pflanzenreste gehen in den Kanal und kommen als Schlamm zurück.', hecken: 'Am Ufer stehen Weiden.', katzen: 'Hauskatzen gibt es in Amerika noch nicht.', igel: 'In Amerika gibt es keine Igel.' },
   // Fenster für das Hochtal: Mais ab Mitte März, bevor der Regen kommt; Frost nur in klaren Winternächten (docs/regionen/xochimilco.txt)
@@ -42,7 +42,7 @@ REGDEF.xoc = (S) => ({
   },
   huelle: { kasten: { farbe: 'dunkelholz' }, tunnel: { farbe: 'papier' }, haus: { form: 'rohr', farbe: 'dunkelholz' } },
   labels: { tank: 'Wasserkrug', tankPl: 'Wasserkrüge', tankCrack: ' Der Krug hat einen Riss.', tankAus: 'aus dem Wasserkrug', tank2Add: 'Zweiten Krug aufstellen', tank2Del: 'Zweiten Krug abbauen',
-    giesser: ['Die Nachbarn haben gerade die Beete gegossen', 'Die Nachbarn machen das', 'Die Nachbarn', 'Nachbarn gießen mit', 'Die Nachbarn gießen, wenn es zu trocken wird', 'Gießen'] },
+    huette: 1, giesser: ['Die Nachbarn haben gerade die Beete gegossen', 'Die Nachbarn machen das', 'Die Nachbarn', 'Nachbarn gießen mit', 'Die Nachbarn gießen, wenn es zu trocken wird', 'Gießen'] },
   unkraut: { stark: 1.2, arten: [
     { n: 'Portulak (verdolaga)', form: 'teppich', c: 'maigruen', von: 80, bis: 320, t: 'Wächst schneller, als man jäten kann. Dafür schmeckt er: Was hier ausgerupft wird, kommt in den Topf.' },
     { n: 'Wilder Amaranth (quintonil)', form: 'kraut', c: 'waldgruen', von: 100, bis: 290, t: 'Als junges Blatt ein Gemüse, als großes Kraut nimmt er dem Mais das Licht.' },

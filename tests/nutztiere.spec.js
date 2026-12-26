@@ -17,8 +17,8 @@ test('Ohne Tiere rechnet der Garten wie immer, mit Hühnern kommt Mist auf den K
   await p.evaluate(setzen, { k: 'huhn' }); const mit = await p.evaluate(lies);
   expect(mit[1]).toBe(leer[1]); expect(mit[2]).toBeGreaterThan(leer[2] + 50);
 });
-test('Hühner: rund 180 Eier im Jahr, wenige im Winter, ohne Runde viel weniger', async () => {
-  for (const region of REGIONEN) {
+test('Hühner: rund 180 Eier im Jahr, wenige im Winter, ohne Runde viel weniger (in Amerika gab es 1490 keine)', async () => {
+  for (const region of REGIONEN.filter((k) => k !== 'xoc')) {
     const p = rechner(region === 'sued' ? {} : { region });
     await p.evaluate(setzen, { k: 'huhn' });
     const [jahr, dez, juni, vorrat] = await p.evaluate(() => window.__api.tx((o) => { const e = o.sim().nutz.huhn.ei, s = (a, b) => Array.from(e.slice(a, b)).reduce((x, y) => x + y, 0); return [s(1, 367) / 4, s(336, 366), s(152, 182), o.nutzVorrat('ei')]; }));

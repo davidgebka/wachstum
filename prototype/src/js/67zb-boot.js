@@ -16,7 +16,7 @@ const kanuFahrt = (art, satz, danach) => {
 const kanuHalt = () => { if (!KANU.st) return; const p = kanuPlatz(), f = KANU.danach; KANU.st = ''; KANU.danach = null; if (FIG.act === KANU.act) FIG.act = null; FIG.tief = 0; FIG.weg = false; FIG.x = p.x; FIG.z = p.z; FIG.look = p.look; KANU.u = 0; kanuSetz(0); if (f) f(); };
 const KANUSTELL = { schoepf: 4.6 }; // so weit draußen wird geschöpft
 const kanuTick = (t) => {
-  if (!KAN) return; schlammTick(); besuchTick(t);
+  if (!KAN) return; schlammTick(); stegTick(t); besuchTick(t);
   if (!KANU.st) { const o = kanuOrt(); kanuG.position.set(o[0], o[1] + (REDUCE ? 0 : 0.012 * Math.sin(t / 900)), o[2]); kanuG.rotation.set(0, 0, REDUCE ? 0 : 0.012 * Math.sin(t / 1300)); kanuG.scale.setScalar(1); kanuG.visible = true; return; }
   if (FIG.act !== KANU.act || t > KANU.act.until - 60 || st.speed >= 1 || st.lvl !== 'garden') { const p = FIG.path, q = FIG.queue; kanuHalt(); if (q || p.length) FIG.queue = q; return; } // fertig, oder ein Auftrag geht vor
   const e = (t - KANU.t0) / KANU.ms, w = (v) => { const k = Math.max(0, Math.min(1, v)); return k * k * (3 - 2 * k); }, L = KANU.st === 'markt' ? kanuEnde() + 0.4 : KANUSTELL.schoepf, h = KANU.st === 'markt' ? [0.4, 0.55] : [0.28, 0.74];

@@ -121,4 +121,9 @@ test('Zeit (E33): Ort und Jahr zusammen entscheiden, was es gibt; gezeigt wird d
   expect([alt.jahr, alt.T, alt.folie, alt.kohl, alt.formen, alt.tank, alt.roboter]).toEqual(['1300/01', false, false, false, [], false, false]);
   expect(alt.hut).not.toContain('basecap'); expect(alt.wahl).not.toContain('basecap'); expect(alt.wahl).toContain('stroh'); // auch der Editor zeigt nur, was es gab
   expect([heute.jahr, heute.T, heute.folie, heute.roboter]).toEqual(['2026/27', true, true, true]); expect(heute.formen.length).toBeGreaterThan(1);
+  // Xochimilco 1490: Eine Figur aus einem anderen Garten legt ab, was es dort nicht gab
+  const x = await rechner({ region: 'xoc' }).evaluate(() => window.__api.tx((o) => { const E = (s) => window.__E(s), c = E("kleidZeit({ glasses: 'rund', hat: 'basecap', topArt: 'pulli', pants: 'schlag', over: 'mantel' }, REG.chr.def)");
+    return { c, brillen: E("zeitKleid('glasses', Object.keys(PUP_KAT.glasses.items))"), matte: E("dekoFree(DEKO_KAT.holzbank)") !== undefined && E("gabEs('deko:holzbank')"), wuerfel: Array.from({ length: 40 }, () => E('chrRandom()')).filter((q) => q.glasses && q.glasses !== 'keine').length, vlies: E('VLIES') }; }));
+  expect(x.c).toMatchObject({ glasses: 'keine', topArt: 'hemd', pants: 'rock' }); expect(x.c.hat).not.toBe('basecap'); expect(x.brillen).toEqual(['keine']); expect([x.matte, x.wuerfel]).toEqual([true, 0]);
+  expect(x.vlies).toBe('Rohrgeflecht');
 });

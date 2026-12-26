@@ -5188,14 +5188,15 @@ const ZEIT = Object.assign({
   ['obst', 'wald', 'nutz'].forEach((p) => Object.entries(Z[p]).forEach(([k, v]) => setz(p + ':' + k, v)));
 });
 // Gab es das in dieser Region? Ohne Eintrag gilt ja: Dann fehlt er im Katalog, und die Prüfung meldet es
-const gabEs = (id, R = REG) => { const z = ZEIT[id], j = Number.isFinite(R.jahr) ? R.jahr : 2026; if (z === undefined) return true; const v = typeof z === 'number' ? z : z[R.welt] != null ? z[R.welt] : z.alle; return v != null && j >= v; };
+// Eine Region kann eine Bank durch eine Sitzmatte ersetzen: die gab es immer
+const gabEs = (id, R = REG) => { const z = id.startsWith('deko:') && R.deko && (R.deko[id.slice(5)] || {}).form === 'matte' ? undefined : ZEIT[id], j = Number.isFinite(R.jahr) ? R.jahr : 2026; if (z === undefined) return true; const v = typeof z === 'number' ? z : z[R.welt] != null ? z[R.welt] : z.alle; return v != null && j >= v; };
 const zeitListe = (pre, ks) => ks.filter((k) => gabEs(pre + k)); // Schlüssel eines Katalogs, die es hier gibt
 const zeitKat = (pre, K) => Object.fromEntries(Object.entries(K).filter(([k]) => gabEs(pre + k)));
 Object.entries(MAZEIT.kleid).forEach(([k, da]) => Object.keys(k === 'topArt' ? PUP_KAT.top.items : k === 'pants' ? PUP_KAT.bottom.items : k === 'bootArt' ? PUP_KAT.boots.items : PUP_KAT[k].items).forEach((v) => {
   const id = k + ':' + v, z = ZEIT[id], a = da.split(' ').includes(v) ? 0 : Math.max(1525, typeof z === 'number' ? z : (z && z.alle) || 0); ZEIT[id] = Object.assign({}, z && typeof z === 'object' ? z : { alle: z || 0 }, { mesoamerika: a }); }));
 const zeitKleid = (k, L) => L.filter((v) => gabEs(k + ':' + v)); // was es an Kleidung hier gab: für Auswahl, Würfel und erste Figur
 // Eine Figur mit Stücken, die es hier noch nicht gab (aus einem früheren Spielstand): Sie trägt stattdessen das Übliche der Region
-const kleidZeit = (c, def) => { let o = c; ['glasses', 'hat', 'topArt', 'pants', 'bootArt', 'over', 'pattern'].forEach((k) => { if (c[k] != null && !gabEs(k + ':' + c[k])) { if (o === c) o = Object.assign({}, c); o[k] = gabEs(k + ':' + def[k]) ? def[k] : { glasses: 'keine', hat: 'keiner', over: 'keins', pattern: 'uni' }[k] || def[k]; } });
+const kleidZeit = (c, def) => { let o = c; ['glasses', 'hat', 'topArt', 'pants', 'bootArt', 'over', 'pattern'].forEach((k) => { if (c[k] != null && !gabEs(k + ':' + c[k])) { if (o === c) o = Object.assign({}, c); o[k] = def[k] != null && gabEs(k + ':' + def[k]) ? def[k] : { glasses: 'keine', hat: 'keiner', over: 'keins', pattern: 'uni' }[k] || def[k]; } });
   if (c.extra && c.extra !== 'keins') { const L = extraListe(c.extra).filter((v) => gabEs('extra:' + v)), x = extraVon(L); if (JSON.stringify(x) !== JSON.stringify(c.extra)) { if (o === c) o = Object.assign({}, c); o.extra = x; } } return o; };
 // ---------- Kennungen: jede Funktion, die das Tutorial einführt, hat eine Kennung (docs/archiv/roadmap-bis-v0.45.md, D4) ----------
 // Das Tutorial zeigt nie auf feste Knöpfe, sondern auf Kennungen. Dieses Verzeichnis ordnet jeder Kennung ihre Bedienelemente zu.
@@ -5349,6 +5350,7 @@ const NEUES = {
   baeume: { s: 1, n: 'Bäume und Hecken', x: 'Obstbaum, Schattenbaum oder Hecke pflanzen', da: () => baumArten().length || waldArten().length, el: ['[data-act=addTree]', '[data-act=czTreeShop]'], ziel: ['baum', 'schnitt', 'duenn', 'obst1', 'veredelt', 'familie', 'hecke'], vorh: ['hecke'], f: () => ACT.bauen('Bäume & Natur') },
   welt: { s: 1, n: 'Die Weltkarte', x: 'Ein zweiter Garten an einem anderen Ort. Dieser hier bleibt, wie er ist', el: ['#gdWelt', '.wkH', '.wkList', '[data-nbt=karte]'], hab: () => Object.keys(PROFILE.erf).some((r) => r !== REGK), f: () => weltDialog() },
   umbau: { s: 1, n: 'Garten umbauen', x: 'Beete umformen, Garten vergrößern', el: ['#gdBau'], ziel: ['bauen', 'wetter'], f: () => ACT.bauen('Beete & Boden') },
+  stege: { s: 1, n: 'Brücken', x: 'Ein kurzer Weg von Beet zu Beet, quer über den Kanal', da: () => !!KAN, hab: () => !!GARD.stege, f: () => ACT.bauen('Beete & Boden') },
   tonne2: { s: 1, n: 'Mehr Regenwasser', x: 'Ein zweiter Behälter fängt doppelt so viel auf', da: () => GIBT.speicher, el: ['[data-o=tank2]', '[data-act=tank2]', '[data-t2]'], ziel: ['tonne2'], vorh: ['wasser'], hab: () => !!GARD.tank2, f: () => ACT.bauen('Beete & Boden') },
   planen: { s: 2, n: 'Der Modus „Planen“', x: 'Beetplan, erwartete Ernte und alle Zahlen', el: ['[data-kenn=planen]'], ziel: ['pinsel', 'tagebuch', 'abhaken'], f: () => setStufe('plan') },
   glas: { s: 2, n: 'Frühbeet und Gewächshaus', x: 'Früher säen, länger ernten', da: () => !THAUS, vorh: ['glas'], f: () => ACT.bauen('Beete & Boden') },
@@ -5358,7 +5360,7 @@ const NEUES = {
   ausbau: { s: 2, n: 'Werkbank und Ausbauten', x: 'Wasserhahn, Dachrinne, Werkbank', da: () => GIBT.huette, el: ['[data-o=shedUps]', '[data-v=ausbau]', '[data-o=wasserRat]', '[data-act=wasserRat]'], vorh: ['tonne500'], f: () => shedKitDialog('ausbau') },
   nutz: { s: 2, n: 'Nutztiere', x: 'Stall bauen und Tiere einziehen lassen', da: () => nutzArten().length > 0, hab: () => nutzAlle().length > 0, vorh: ['tier'], f: () => ACT.bauen('Nutztiere') },
   perma: { s: 3, n: 'Permakultur', x: 'Hügelbeet, Kräuterspirale, Jauche und Zonen', eigen: () => !!THAUS, el: ['[data-o=jauche]', '[data-act=jauche]'], f: () => ACT.bauen('Beete & Boden') },
-  land: { s: 3, n: 'Mehr Land', x: 'Das Grundstück wächst um ein Stück', da: () => !!landDef(), hab: () => landStand() > 0, vorh: ['land'], f: () => landDialog() },
+  land: { s: 3, n: 'Mehr Land', x: 'Das Grundstück wächst um ein Stück', da: () => !!landDef(), hab: () => landStand() + landDa() > 0, vorh: ['land'], f: () => landDialog() },
   solar: { s: 3, n: 'Strom vom Dach', x: 'Solarmodule und ein Akku', da: () => regCan('power') && stromArt() === 'solar', eigen: () => !!THAUS, hab: () => solarN() > 0, el: ['[data-o=power]', '[data-act=power]'], f: () => powerDialog() },
   robo: { s: 4, n: 'Ein Roboter', x: 'Er nimmt dir einen Handgriff ab', da: () => roboArten().length > 0, eigen: () => !!THAUS, hab: () => !!GARD.robo, f: () => ACT.bauen('Roboter') }
 };
@@ -8094,10 +8096,10 @@ REGDEF.xoc = (S) => ({
       kakao: { n: 'Kakao', preis: 12, t: 'Bohnen von weit im Süden. Schaumig geschlagen ein Getränk für besondere Tage, und Kleingeld auf dem Markt.', frei: [] }
     },
     stufen: [[10, 'Das erste volle Boot', 'Am Kanal spricht sich herum, was hier wächst.'], [40, 'Ein fester Platz auf dem Markt', 'Wer Chili will, fragt jetzt nach dir.'], [100, 'Körbe für das ganze Viertel', 'Aus deinem Garten essen viele Familien.'], [220, 'Der Garten, den alle kennen', 'Wenn dein Boot kommt, machen die anderen Platz.']] },
-  erweiterung: { n: 'Ein neuer Streifen im See', t: 'Neben den drei Beeten ist noch Platz im flachen Wasser. Pfähle, eine Matte aus Rohr und viel Schlamm: So wächst Land aus dem See.', seite: 'O', m: 4.8, bild: 'insel', wald: 'ahuejote',
+  erweiterung: { n: 'Eine neue Insel im See', t: 'Neben den Beeten ist noch Platz im flachen Wasser. Pfähle, eine Matte aus Rohr und viel Schlamm: So wächst Land aus dem See.', seite: 'O', m: 4.8, mal: 3, bild: 'insel', wald: 'ahuejote',
     schritte: [['any', 3, 'Pfähle setzen, Rand flechten'], ['any', 2, 'Matte aus Rohr legen'], ['any', 4, 'Schlamm auffüllen', 240], ['any', 2, 'Weiden pflanzen']] },
   nutz: { truthahn: { rasse: 'Truthühner (huexolotl und totolin)', t: 'Das einzige Geflügel im Hochtal, seit mehr als tausend Jahren am Haus. Der Hahn schlägt Rad und kollert, sobald jemand vorbeifährt. Die Federn sind so begehrt wie die Eier.', zaun: 'rohr', farben: [['dunkelholz', 'bronze'], ['tinte', 'terrakotta'], ['holz', 'ocker']], namen: ['Totolin', 'Xochitl', 'Ihuitl', 'Huexolotl', 'Tlapalli', 'Cozamalotl'] } },
-  cats: [], hedges: [], trees: ['capulin', 'avocado'], wald: { ahuejote: {} }, waldMax: 8,
+  cats: [], hedges: [], trees: ['capulin', 'avocado'], wald: { ahuejote: {} }, waldMax: 14,
   crops: ['l', 'B', 'Q', 'T', 'é', 'õ', 'ã', 'ï', 'ç', 'ë', 'ŕ', 'ì', 'p', 'đ', 'ć', 'ĉ', 'ź', 'ñ'], rankhilfen: ['pyramide'], gesten: S.gesten.filter((g) => !['phone', 'buch', 'notiz', 'werkzeug'].includes(g.k)), water: { quellen: [{ k: 'kanal', n: 'Kanal', art: 'kanal', foerder: 'keine', t: 'Aus dem Kanal nebenan, mit der Schale geschöpft.' }], geraete: [{ k: 'kanne', n: 'Schale', foerder: 'hand', eff: 1, quellen: ['kanal'] }] },
   grund: { rasen: 'Jeder Fußbreit ist Beet oder Ufer.', strom: 'Es ist das Jahr 1490.', hahn: 'Das Wasser liegt gleich nebenan im Kanal.', speicher: 'Der Kanal ist immer voll.', kompost: 'Pflanzenreste gehen in den Kanal und kommen als Schlamm zurück.', hecken: 'Am Ufer stehen Weiden.', katzen: 'Hauskatzen gibt es in Amerika noch nicht.', igel: 'In Amerika gibt es keine Igel.' },
   // Fenster für das Hochtal: Mais ab Mitte März, bevor der Regen kommt; Frost nur in klaren Winternächten (docs/regionen/xochimilco.txt)
@@ -8123,7 +8125,7 @@ REGDEF.xoc = (S) => ({
   },
   huelle: { kasten: { farbe: 'dunkelholz' }, tunnel: { farbe: 'papier' }, haus: { form: 'rohr', farbe: 'dunkelholz' } },
   labels: { tank: 'Wasserkrug', tankPl: 'Wasserkrüge', tankCrack: ' Der Krug hat einen Riss.', tankAus: 'aus dem Wasserkrug', tank2Add: 'Zweiten Krug aufstellen', tank2Del: 'Zweiten Krug abbauen',
-    giesser: ['Die Nachbarn haben gerade die Beete gegossen', 'Die Nachbarn machen das', 'Die Nachbarn', 'Nachbarn gießen mit', 'Die Nachbarn gießen, wenn es zu trocken wird', 'Gießen'] },
+    huette: 1, giesser: ['Die Nachbarn haben gerade die Beete gegossen', 'Die Nachbarn machen das', 'Die Nachbarn', 'Nachbarn gießen mit', 'Die Nachbarn gießen, wenn es zu trocken wird', 'Gießen'] },
   unkraut: { stark: 1.2, arten: [
     { n: 'Portulak (verdolaga)', form: 'teppich', c: 'maigruen', von: 80, bis: 320, t: 'Wächst schneller, als man jäten kann. Dafür schmeckt er: Was hier ausgerupft wird, kommt in den Topf.' },
     { n: 'Wilder Amaranth (quintonil)', form: 'kraut', c: 'waldgruen', von: 100, bis: 290, t: 'Als junges Blatt ein Gemüse, als großes Kraut nimmt er dem Mais das Licht.' },
@@ -9286,7 +9288,7 @@ const umbauStrom = (g, kit0) => {
 // Die Figur schafft einen Arbeitstag am Tag; mit Werkzeugwand ein Viertel mehr, mit Werkbank und Licht im Schuppen
 // (Lampe mit Strom) abends noch einen halben dazu. Fertig gebaut gilt die neue Form, vorher bleibt die alte.
 const UPS = {
-  bench: { n: 'Werkbank', t: 'Eine Werkbank unter dem Dachüberstand. Hier ' + (gabEs('garten:nest') ? 'entstehen Vogelscheuche und Nistkasten' : 'entsteht die Vogelscheuche') + '; mit Licht im Schuppen geht es abends weiter (Bauen schneller).', steps: [['any', 2, 'Werkbank']] },
+  bench: { n: 'Werkbank', t: 'Eine Werkbank unter dem Dachüberstand. Hier ' + (gabEs('garten:nest') ? 'entstehen Vogelscheuche und Nistkasten' : 'entsteht die Vogelscheuche') + '; mit Licht geht es abends weiter (Bauen schneller).', steps: [['any', 2, 'Werkbank']] },
   tools: { n: 'Werkzeugwand', t: 'Jedes Werkzeug hat seinen Platz: Die Figur arbeitet beim Bauen ein Viertel schneller.', steps: [['any', 1, 'Werkzeugwand']] },
   pump: { n: 'Pumpe mit Schlauch', t: 'Eine kleine Tauchpumpe in der Regentonne, der Schlauch auf einer Trommel daneben. Gießen ohne zu laufen, mit demselben Wasser aus der Tonne. Läuft mit Strom (Verbraucher „Pumpe“), ohne Strom bleibt es bei der Kanne.', steps: [['any', 1, 'Pumpe und Schlauch anschließen']] },
   hahn: { n: 'Wasserhahn (Wasseranschluss)', t: 'Ein Hahn an der Schuppenwand mit Leitungswasser ohne Ende. Der Gartenschlauch hängt daran: Gießen ist nicht mehr an die Tonne gebunden. Leitungswasser wird getrennt vom Regenwasser gezählt.', steps: [['frost', 1, 'Leitung legen'], ['any', 1, 'Hahn anschließen']] },
@@ -9307,10 +9309,11 @@ const werkLicht = (d) => stromArt() === 'ohne' || powOk('lamp', d);
 const BRULE = { frost: 'nicht bei Frost', dry: 'nicht bei Regen', any: '' };
 const sanUps = (u) => { const o = {}; if (u && typeof u === 'object') Object.keys(UPS).forEach((k) => { if (u[k]) o[k] = true; }); return o; };
 const sanBuild = (b) => {
-  if (!b || typeof b !== 'object' || !['kit', 'up', 'craft', 'land', 'stall', 'huelle', 'form', 'arm', 'robo', 'hoch', 'deko', 'wand', 'tisch', 'platz'].includes(b.k)) return null;
+  if (!b || typeof b !== 'object' || !['kit', 'up', 'craft', 'land', 'stall', 'huelle', 'form', 'arm', 'robo', 'hoch', 'deko', 'wand', 'tisch', 'platz', 'steg'].includes(b.k)) return null;
   const steps = (Array.isArray(b.steps) ? b.steps : []).slice(0, 8).filter((s) => Array.isArray(s) && BRULE[s[0]] != null).map((s) => [s[0], Math.max(1, Math.min(10, Math.round(+s[1] || 1))), String(s[2] || '').replace(/[<>"'`]/g, '').slice(0, 30)]);
   if (!steps.length) return null;
   const o = { k: b.k, y: Math.round(fin(b.y, 2000, 2200, 2026)), d: Math.round(fin(b.d, 1, 366, 1)), steps };
+  if (b.k === 'steg') { o.steg = KAN && sanStege([b.steg])[0]; if (!o.steg) return null; return o; }
   if (b.k === 'hoch') { if (!REG.altboden || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.bed = b.bed; const m = b.mat || {}; o.mat = { z: Math.round(fin(m.z, 0, 999, 0)), b: Math.round(fin(m.b, 0, 99, 0)) }; } else if (b.k === 'deko') { const q = b.deko; if (!q || typeof q.k !== 'string' || !/^[a-z]{2,16}$/.test(q.k) || !Number.isFinite(q.x) || !Number.isFinite(q.z)) return null; o.deko = { k: q.k, x: fin(q.x, -16, 16, 0), z: fin(q.z, -16, 16, 0), r: [1, 2, 3].includes(q.r) ? q.r : 0 }; const m = b.mat || {}; o.mat = { z: Math.round(fin(m.z, 0, 999, 0)), b: Math.round(fin(m.b, 0, 99, 0)) }; } else if (b.k === 'tisch') { if (!REG.tisch || !TISCHG[b.s]) return null; o.s = b.s; o.mat = Object.assign({}, TISCHG[b.s].mat); } else if (b.k === 'platz') { if (!REG.vorrat || !REG.vorrat.platz[b.art]) return null; o.art = b.art; } else if (b.k === 'wand') { o.wand = sanWand(b.wand); if (!o.wand) return null; } else if (b.k === 'robo') { o.robo = sanRobo(b.robo); if (!o.robo) return null; } else if (b.k === 'arm') { if (!THAUS || !THAUS.arm || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.bed = b.bed; } else if (b.k === 'form') { if (!FORM[b.art] || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; } else if (b.k === 'huelle') { if (!(HUELLE[b.art] || b.art === 'auto') || !/^[A-Za-z0-9]{1,5}$/.test(b.bed || '')) return null; o.art = b.art; o.bed = b.bed; o.s = [0, 1, 2, 3].includes(b.s) ? b.s : 0; } else if (b.k === 'stall') { o.nutz = sanNutzEins(b.nutz); if (!o.nutz) return null; } else if (b.k === 'land') { if (!REG.erweiterung) return null; } else if (b.k === 'kit') o.kit = sanKit(b.kit); else if (b.k === 'craft') { if (!CRAFT[b.item]) return null; o.item = b.item; } else { if (!UPS[b.up]) return null; o.up = b.up; o.on = !!b.on; }
   return o;
 };
@@ -9994,7 +9997,7 @@ const nutzArten = () => Object.keys(NUTZ).filter((k) => nutzDef(k));
 const nutzAlle = () => GARD.nutz || [];
 const nutzRunden = () => nutzAlle().filter((o) => !NUTZ[o.k].ohneRunde); // Arten, die bei der Stallrunde dran sind
 const nutzVon = (k) => nutzAlle().find((o) => o.k === k) || null;
-const nutzMax = () => 2 + (landDef() && landFertig() ? 1 : 0); // zwei Arten, eine dritte mit dem neuen Land
+const nutzMax = () => 2 + (landDef() && landDa() ? 1 : 0); // zwei Arten, eine dritte mit dem neuen Land
 const nutzBau = () => (GARD.build && GARD.build.k === 'stall' ? GARD.build.nutz : null);
 const nutzStellen = () => nutzAlle().concat(nutzBau() || []); // auch die Baustelle belegt schon ihren Platz
 const nutzIn = (x, z, m) => nutzStellen().some((o) => Math.abs(x - o.x) < o.b / 2 + m && Math.abs(z - o.z) < o.t / 2 + m);
@@ -10709,7 +10712,7 @@ const gelSperre = (() => { let k = null, tr, v, b; return (x, z, key) => {
   if (hofWand(x, z) || (KAN && !landStueck(x, z, 0.16) && !aufSteg(x, z))) return true;
   return !!GEL.bach && !(tr && z < tr.zEdge) && Math.abs(x - bachX(z)) < BACHB + 0.12 && Math.abs(z - b) > BRUECKE - 0.12;
 }; })();
-const gelKey = () => (GEL.hof ? JSON.stringify([hofZ(), hofTuer()]) : GEL.terrasse || BREIT ? JSON.stringify([terrasse(), veranda(), BREIT && wegZ(), GARD.lawn.w, GARD.ost].concat(KAN ? GARD.lawn.d : [])) : '');
+const gelKey = () => (GEL.hof ? JSON.stringify([hofZ(), hofTuer()]) : GEL.terrasse || BREIT ? JSON.stringify([terrasse(), veranda(), BREIT && wegZ(), GARD.lawn.w, GARD.ost].concat(KAN ? [GARD.lawn.d, GARD.stege] : [])) : '');
 // Fläche, auf der Beete, Bäume und Kompost stehen dürfen (ab der Veranda; der Bach ist in vonMauer und nurUnten ausgenommen)
 const gRect = () => { const L = GARD.lawn; return { x0: -L.w / 2 + westRand(), x1: L.w / 2, z0: -0.2 - L.d / 2, z1: -0.2 + L.d / 2 }; };
 // Bäume, Teich, Kompost und Schuppen stehen unterhalb der Terrasse: oben ist der Boden dafür zu flach, und Wurzeln drücken die Trockenmauer heraus
@@ -10803,7 +10806,7 @@ const shedVorn = () => { const S = shedDim(), [x, z] = amHaus() ? shedW(-S.w / 2
 const rostLok = (n) => { const S = shedDim(); return [S.w * 0.24 + n * 0.86, S.d / 2 + 0.75]; }; // Platz des n-ten Trockenrosts vor der Hütte
 const werkbankLok = () => { const S = shedDim(); return amHaus() ? [S.w / 2 - 1.05, -S.d / 2 + 0.42] : [-S.w / 2 - 0.42, 0]; };
 const bodenY = () => (amHaus() ? GEL.veranda.y : 0);
-const SHN = () => (amHaus() ? { n: 'Veranda', am: 'an der Veranda', dach: 'Verandadach' } : GIBT.huette ? { n: 'Schuppen', am: 'am Schuppen', dach: 'Schuppendach' } : { n: 'Werkzeugkiste', am: 'an der Werkzeugkiste', dach: 'Werkzeugkiste' });
+const SHN = () => (amHaus() ? { n: 'Veranda', am: 'an der Veranda', dach: 'Verandadach' } : GIBT.huette ? (REG.labels || {}).huette ? { n: 'Hütte', am: 'an der Hütte', dach: 'Hüttendach' } : { n: 'Schuppen', am: 'am Schuppen', dach: 'Schuppendach' } : { n: 'Werkzeugkiste', am: 'an der Werkzeugkiste', dach: 'Werkzeugkiste' });
 // ---------- Grundstück erweitern (Etappe F6, Punkt 17): neues Land kostet Arbeit ----------
 // REG.erweiterung sagt, welches Land in der Region dazukommt: { n, t, seite: 'O' | 'N' | 'S' | 'W', m (Meter), bild, schritte: [[Regel, Arbeitstage, Name], …] }.
 // Süddeutschland bekommt den Nachbarstreifen im Osten, Japan das Land jenseits des Bachs, Ligurien eine dritte Terrasse im Norden.
@@ -10814,6 +10817,8 @@ const T3H = 0.6, T3TIEF = 1; // dritte Terrasse: Höhe über der zweiten, Länge
 const landDef = () => REG.erweiterung || null;
 const landT3 = () => !!GEL.terrasse && landDef().seite === 'N'; // über einer Terrasse wird das neue Land die dritte Ebene
 const landStand = () => (GARD.land && GARD.land.n) || 0;
+// Im See geht es mehrmals (erweiterung.mal): GARD.land.mal zählt die fertigen Inseln, danach beginnt die Arbeit von vorn
+const landMal = () => (landDef() && landDef().mal) || 1, landDa = () => (GARD.land && GARD.land.mal) || (landStand() >= LANDZAHL ? 1 : 0);
 const landFertig = () => !landDef() || landStand() >= LANDZAHL;
 const landOffen = () => !landFertig() && darf('land'); // Gärtner-Stufen: 12d-stufen.js
 const t3Tiefe = (g) => ((g || GARD).land && (g || GARD).land.t3) || 0;
@@ -10821,6 +10826,7 @@ const t3Tiefe = (g) => ((g || GARD).land && (g || GARD).land.t3) || 0;
 const sanLand = (g, d) => {
   const o = g.land && typeof g.land === 'object' ? g.land : {}, n = landDef() ? Math.round(fin(o.n, 0, LANDZAHL, 0)) : 0;
   g.land = { n, w: Math.max(g.lawn.w, d.lawn.w, fin(o.w, 3, LANDW, 0)), d: Math.max(g.lawn.d, d.lawn.d, fin(o.d, 3, LANDD, 0)) };
+  if (landMal() > 1) { g.land.mal = Math.round(fin(o.mal, 0, landMal(), n === LANDZAHL ? 1 : 0)); if (n === LANDZAHL && g.land.mal < landMal()) g.land.n = 0; }
   if (n === LANDZAHL && landT3() && o.t3) g.land.t3 = fin(o.t3, 2, 6, landDef().m);
 };
 // alles, was im Garten steht, um dx, dz verschieben (der Bezugspunkt liegt in der Mitte des Grundstücks); fest: Dinge, die nicht mitgehen
@@ -10831,10 +10837,11 @@ const schieben = (dx, dz, wege) => {
 // letzter Abschnitt fertig: Das Grundstück wächst um den Streifen, alles Vorhandene bleibt an seinem Ort. Gibt die Verschiebung des Bezugspunkts zurück.
 const landDazu = () => {
   const E = landDef(), L = GARD.lawn, alt = { w: L.w, d: L.d };
-  const quer = E.seite === 'O' || E.seite === 'W'; if (quer) L.w = Math.min(LANDW, L.w + E.m); else L.d = Math.min(LANDD, L.d + E.m);
+  const quer = E.seite === 'O' || E.seite === 'W'; if (quer) L.w = Math.min(LANDW, Math.round((L.w + E.m) * 10) / 10); else L.d = Math.min(LANDD, Math.round((L.d + E.m) * 10) / 10);
   const dw = L.w - alt.w, dd = L.d - alt.d;
   const dx = E.seite === 'O' ? -dw / 2 : dw / 2, dz = E.seite === 'S' ? -dd / 2 : dd / 2;
   if (GEL.bach && E.seite === 'O') GARD.ost = Math.max(1.1, (GARD.ost || OST0) + dw); if (landT3()) GARD.land.t3 = dd; landSchieben(dx, dz);
+  if (landMal() > 1) { GARD.land.mal = (GARD.land.mal || 0) + 1; if (GARD.land.mal < landMal()) GARD.land.n = 0; }
   GARD.land.w = Math.max(GARD.land.w, L.w); GARD.land.d = Math.max(GARD.land.d, L.d);
   return [dx, dz];
 };
@@ -10920,7 +10927,13 @@ const kanalPlan = (() => { let k = '', P = null; return () => {
 // Landstück, auf dem dieser Punkt mit Abstand m zum Wasser liegt; am Außenrand des Ufers zählt der Abstand nicht, dort ist kein Wasser
 const landStueck = (x, z, m) => kanalPlan().land.find((q) => (q.ufer ? z <= q.z1 - m : x >= q.x0 + m && x <= q.x1 - m && z >= q.z0 + m && z <= q.z1 - m)) || null;
 const imWasser = (x, z, m) => !!KAN && !landStueck(x, z, m || 0);
-const aufSteg = (x, z) => !!KAN && kanalPlan().stege.some((s) => Math.abs(x - s.x) < STEGB && z > s.z0 && z < s.z1);
+// Selbst gebaute Brücken von Streifen zu Streifen: GARD.stege = [{ i: Kanal zwischen Streifen i und i + 1, v: Abstand vom oberen Ende (m) }].
+// Die Liste wird bei jeder Änderung ersetzt, nie verändert (daran erkennt querStege, dass neu zu rechnen ist)
+const STEGMAX = 2, STEGAB = 1.5; // höchstens so viele Brücken je Kanal, so weit auseinander
+const sanStege = (L) => (Array.isArray(L) ? L : []).filter((s) => s && Number.isInteger(s.i) && s.i >= 0 && s.i < 6 && Number.isFinite(s.v)).map((s) => ({ i: s.i, v: Math.round(Math.max(0.5, Math.min(20, s.v)) * 20) / 20 })).filter((s, n, A) => A.slice(0, n).filter((q) => q.i === s.i).length < STEGMAX);
+const querVon = (s) => { const S = kanalPlan().streifen, a = S[s.i], b = S[s.i + 1]; return a && b ? { i: s.i, x0: a.x1 - 0.3, x1: b.x0 + 0.3, x: (a.x1 + b.x0) / 2, z: Math.min(a.z0 + s.v, a.z1 - 0.5) } : null; };
+const querStege = (() => { let L, P, R = []; return () => { const K = kanalPlan(); if (L !== GARD.stege || P !== K) { L = GARD.stege; P = K; R = (L || []).map(querVon).filter(Boolean); } return R; }; })();
+const aufSteg = (x, z) => !!KAN && (kanalPlan().stege.some((s) => Math.abs(x - s.x) < STEGB && z > s.z0 && z < s.z1) || querStege().some((s) => Math.abs(z - s.z) < STEGB && x > s.x0 && x < s.x1));
 // Beet (halbe Maße hw, hd) ganz auf das nächste Landstück rücken, auf das es passt
 const vonKanal = (o, hw, hd) => {
   if (!KAN) return o; const m = 0.2, L = GARD.lawn; let best = null, bv = Infinity;
@@ -11177,6 +11190,7 @@ const sanGard = () => {
   if (g.feeder) g.feeder = true; else delete g.feeder;
   if (g.tank2) g.tank2 = true; else delete g.tank2;
   sanNutz(g); // 28n-nutztiere.js
+  { const r = KAN ? sanStege(g.stege) : []; if (r.length) g.stege = r; else delete g.stege; } // Brücken: 29k-kanal.js
   { const r = sanRobo(g.robo); if (r) g.robo = r; else delete g.robo; } // 28r-roboter.js
   sanSchutt(g); // 28s-schutt.js
   { const w = sanWand(g.wandbild); if (w) g.wandbild = w; else delete g.wandbild; } // 85z5-wandbild.js
@@ -14008,7 +14022,7 @@ const KRONE = kat('KRONE', {
   kugel: { art: 'huelle', profil: [[0, 0.55], [0.18, 0.88], [0.46, 1], [0.74, 0.84], [0.93, 0.44]], lappen: 3, tiefe: 0.035, breit: 0.95, tief: 0.12 }, // Zitrone: dicht und fast glatt
   busch: { art: 'huelle', profil: [[0, 0.7], [0.2, 0.96], [0.5, 1], [0.76, 0.76], [0.92, 0.5]], lappen: 6, tiefe: 0.11, breit: 0.95, tief: 0.2, hoch: 0.1 }, // Yuzu: dicht verzweigt, bis unten belaubt
   glocke: { art: 'huelle', profil: [[0, 0.92], [0.14, 1], [0.4, 0.94], [0.7, 0.74], [0.93, 0.36]], lappen: 5, tiefe: 0.05, breit: 1.02, tief: 0.22 }, // Avocado: dichte Glocke, unten am breitesten
-  luftig: { art: 'huelle', profil: [[0, 0.34], [0.16, 0.66], [0.38, 0.9], [0.62, 1], [0.86, 0.6]], lappen: 6, tiefe: 0.13, breit: 0.92, hoch: 0.16, zacken: 0.08 }, // Kapulin: locker, oben am breitesten
+  luftig: { art: 'huelle', profil: [[0, 0.34], [0.16, 0.66], [0.38, 0.9], [0.62, 1], [0.86, 0.6]], lappen: 6, tiefe: 0.07, breit: 0.92, hoch: 0.16 }, // Kapulin: locker, oben am breitesten
   wolken: { art: 'polster', orte: [[0.92, 1.15], [0.5, 0.8]], flach: 0.72, profil: [[0, 0.62], [0.22, 0.98], [0.52, 1], [0.82, 0.66]] }, // Olive: lockere, silbrige Polster
   etagen: { art: 'polster', orte: [[0.96, 1.25], [0.52, 0.95]], flach: 0.4, profil: [[0, 0.85], [0.3, 1], [0.7, 0.78]] }, // Ume: flache Etagen
   schalen: { art: 'polster', orte: [[0.95, 1.35]], flach: 0.62, profil: [[0, 0.9], [0.25, 1], [0.6, 0.86], [0.88, 0.5]] } // Feige: wenige breite Schirme
@@ -15813,12 +15827,14 @@ const rastHand = (g, hx, hy2, kit, f, skin) => {
   const ell = (x, y, rx, ry, col) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
   const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
   const [dr, fo] = (kit || '|').split('|'), glass = dr === 'apfelsaft', moka = dr === 'moka', ocha = dr === 'ocha';
+  const wieTisch = (k) => { g.save(); g.translate(hx - 1, hy2 - 3); g.scale(1.55, 1.55); RASTDRAW[k](g, 0, 0); g.restore(); }; // alles ohne eigene Zeichnung sieht in der Hand aus wie auf dem Tablett (91b-rast.js)
   if (f === 3 || f === 2 && fo === 'radi') {
     if (fo === 'brezel') { g.strokeStyle = FIGC.brezel; g.lineWidth = 4; g.beginPath(); g.ellipse(hx - 2, hy2 - 7, 8, 6, 0, 0, 7); g.stroke(); g.fillStyle = FIGC.brezelSalz; [[-6, -10], [1, -13], [4, -4]].forEach(([a, b]) => g.fillRect(hx + a, hy2 + b, 1.6, 1.6)); }
     else if (fo === 'radi') { circ(hx - 2, hy2 - 8, 6.5, FIGC.radi); ell(hx - 2, hy2 - 3, 2.4, 3.6, FIGC.radiWeiss); g.strokeStyle = FIGC.radiGruen; g.lineWidth = 2; g.beginPath(); g.moveTo(hx - 2, hy2 - 14); g.lineTo(hx + 1, hy2 - 20); g.stroke(); }
     else if (fo === 'focaccia') { rr(hx - 11, hy2 - 12, 24, 10, 4, '#d9b372'); rr(hx - 10, hy2 - 12, 22, 4, 2, '#e8cb8e'); [[-5, -9], [2, -7], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1.1, '#5e784c')); }
     else if (fo === 'onigiri') { g.fillStyle = '#f7f4ec'; g.beginPath(); g.moveTo(hx, hy2 - 18); g.lineTo(hx + 10, hy2 - 2); g.lineTo(hx - 10, hy2 - 2); g.closePath(); g.fill(); rr(hx - 6, hy2 - 9, 12, 7, 1.5, '#28312b'); }
     else if (fo === 'hoshigaki') { ell(hx, hy2 - 9, 8.5, 6.5, '#c86022'); ell(hx, hy2 - 10.5, 6.5, 4, '#de7a32'); }
+    else if (fo !== 'brot' && RASTDRAW[fo]) wieTisch(fo);
     else { rr(hx - 10, hy2 - 14, 22, 12, 5, FIGC.brot); rr(hx - 10, hy2 - 14, 22, 4, 3, FIGC.brotKruste); [[-4, -8], [3, -6], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1, FIGC.brotKorn)); }
     circ(hx + 5, hy2 + 1, 5, skin);
   } else if (moka) {
@@ -15827,6 +15843,7 @@ const rastHand = (g, hx, hy2, kit, f, skin) => {
   } else if (ocha) {
     rr(hx - 6, hy2 - 11, 13, 12, 3, '#6a5b4e'); rr(hx - 5, hy2 - 10, 11, 3, 1.5, '#8fa64a');
     circ(hx - 6, hy2 + 1, 4.6, skin);
+  } else if (dr !== 'most' && !glass && RASTDRAW[dr]) { wieTisch(dr); circ(hx - 6, hy2 + 1, 4.6, skin);
   } else {
     rr(hx - 7, hy2 - 12, 14, 16, 3, glass ? FIGC.glas : FIGC.flaschenBecher); rr(hx - 6, hy2 - 9, 12, 10, 2, FIGC.saft); if (!glass) rr(hx - 7, hy2 - 14, 14, 4, 2, FIGC.schaum);
     g.strokeStyle = glass ? FIGC.glasRand : FIGC.becherRand; g.lineWidth = 2.4; g.beginPath(); g.arc(hx + 8, hy2 - 5, 4.5, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);
@@ -18946,7 +18963,7 @@ const kanuFahrt = (art, satz, danach) => {
 const kanuHalt = () => { if (!KANU.st) return; const p = kanuPlatz(), f = KANU.danach; KANU.st = ''; KANU.danach = null; if (FIG.act === KANU.act) FIG.act = null; FIG.tief = 0; FIG.weg = false; FIG.x = p.x; FIG.z = p.z; FIG.look = p.look; KANU.u = 0; kanuSetz(0); if (f) f(); };
 const KANUSTELL = { schoepf: 4.6 }; // so weit draußen wird geschöpft
 const kanuTick = (t) => {
-  if (!KAN) return; schlammTick(); besuchTick(t);
+  if (!KAN) return; schlammTick(); stegTick(t); besuchTick(t);
   if (!KANU.st) { const o = kanuOrt(); kanuG.position.set(o[0], o[1] + (REDUCE ? 0 : 0.012 * Math.sin(t / 900)), o[2]); kanuG.rotation.set(0, 0, REDUCE ? 0 : 0.012 * Math.sin(t / 1300)); kanuG.scale.setScalar(1); kanuG.visible = true; return; }
   if (FIG.act !== KANU.act || t > KANU.act.until - 60 || st.speed >= 1 || st.lvl !== 'garden') { const p = FIG.path, q = FIG.queue; kanuHalt(); if (q || p.length) FIG.queue = q; return; } // fertig, oder ein Auftrag geht vor
   const e = (t - KANU.t0) / KANU.ms, w = (v) => { const k = Math.max(0, Math.min(1, v)); return k * k * (3 - 2 * k); }, L = KANU.st === 'markt' ? kanuEnde() + 0.4 : KANUSTELL.schoepf, h = KANU.st === 'markt' ? [0.4, 0.55] : [0.28, 0.74];
@@ -21614,7 +21631,7 @@ ACT.bedNm = (el) => { const b = bedById(el.dataset.id); if (!b) return; const au
 const SZPC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 let treePlace = null; // { art, v, ul, pick: {x, z, shade} }
 // weitere Dinge im Garten, die Platz brauchen (Vogelscheuche …): Liste von { x, z, r }
-const gardenThings = () => (GARD.scare ? [{ x: GARD.scare.x, z: GARD.scare.z, r: 0.3 }] : []).concat(GARD.pond ? [{ x: GARD.pond.x, z: GARD.pond.z, r: Math.max(...pondWD()) / 2 }] : []).concat(GARD.robo ? [{ x: GARD.robo.x, z: GARD.robo.z, r: 0.45 }] : []);
+const gardenThings = () => (GARD.scare ? [{ x: GARD.scare.x, z: GARD.scare.z, r: 0.3 }] : []).concat(GARD.pond ? [{ x: GARD.pond.x, z: GARD.pond.z, r: Math.max(...pondWD()) / 2 }] : []).concat(GARD.robo ? [{ x: GARD.robo.x, z: GARD.robo.z, r: 0.45 }] : []).concat(KAN ? querStege().flatMap((s) => [{ x: s.x0, z: s.z, r: 0.4 }, { x: s.x1, z: s.z, r: 0.4 }]) : []); // vor einer Brücke bleibt der Weg frei
 const extraBlocked = (x, z, r) => gardenThings().some((o) => Math.hypot(x - o.x, z - o.z) < r + o.r) || nutzIn(x, z, r) || hSperrt(x, z, r) || schuttListe().some((o) => Math.hypot(x - o.x, z - o.z) < r + schuttR(o));
 const tpG = new THREE.Group(); tpG.visible = false; scene.add(tpG);
 const tpOkM = new THREE.MeshBasicMaterial({ color: SZPC.platzOk, depthTest: false });
@@ -23170,10 +23187,11 @@ CMD.buildStop = () => { if (GARD.build && GARD.build.mat) matMinus(GARD.build.ma
 CMD.ups = (u) => { const o = sanUps(u); if (Object.keys(o).length) GARD.ups = o; else delete GARD.ups; placeProps(); resim(); };
 // Schlauch am Wasserhahn: 'hahn' (Standard, Leitungswasser) oder 'tonne' (erst die Tonne leeren)
 CMD.hose = (v) => { if (v === 'tonne' && hahnOn()) GARD.hose = 'tonne'; else delete GARD.hose; resim(); };
-const buildName = (B) => (B.k === 'platz' ? REG.vorrat.platz[B.art][0] : B.k === 'tisch' ? TISCHG[B.s].n + ' am Zaun' : B.k === 'deko' ? dekoBauName(B) : B.k === 'wand' ? 'Wandbild' : B.k === 'hoch' ? hochBauName(B) : B.k === 'robo' ? ROBO[B.robo.k].n : B.k === 'arm' ? armBauName(B) : B.k === 'form' ? formBauName(B) : B.k === 'huelle' ? hBauName(B) : B.k === 'stall' ? NUTZ[B.nutz.k].bau || 'Stall für ' + NUTZ[B.nutz.k].n : B.k === 'land' ? landDef().n : B.k === 'kit' ? 'Umbau ' + SHN().am : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
+const buildName = (B) => (B.k === 'steg' ? 'Brücke über den Kanal' : B.k === 'platz' ? REG.vorrat.platz[B.art][0] : B.k === 'tisch' ? TISCHG[B.s].n + ' am Zaun' : B.k === 'deko' ? dekoBauName(B) : B.k === 'wand' ? 'Wandbild' : B.k === 'hoch' ? hochBauName(B) : B.k === 'robo' ? ROBO[B.robo.k].n : B.k === 'arm' ? armBauName(B) : B.k === 'form' ? formBauName(B) : B.k === 'huelle' ? hBauName(B) : B.k === 'stall' ? NUTZ[B.nutz.k].bau || 'Stall für ' + NUTZ[B.nutz.k].n : B.k === 'land' ? landDef().n : B.k === 'kit' ? 'Umbau ' + SHN().am : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
 const buildFinish = () => {
   const B = GARD.build; if (!B) return; const was = buildName(B); delete GARD.build;
-  if (B.k !== 'up' || B.on) jourBau(figN() + ' hat gebaut: ' + was + '.', B.k === 'platz' ? shedVorn() : B.k === 'tisch' ? tischOrt() : B.k === 'deko' ? dekoBauOrt(B) : B.k === 'wand' ? wandOrt() : B.k === 'hoch' ? hochBauOrt(B) : B.k === 'robo' ? B.robo : B.k === 'arm' ? armBauOrt(B) : B.k === 'form' ? formBauOrt(B) : B.k === 'huelle' ? hBauOrt(B) : B.k === 'stall' ? B.nutz : B.k === 'land' ? { x: LAWN.x, z: LAWN.z, w: LAWN.w * 0.8 } : GARD.shed);
+  if (B.k !== 'up' || B.on) jourBau(figN() + ' hat gebaut: ' + was + '.', B.k === 'steg' ? stegOrt(B.steg) : B.k === 'platz' ? shedVorn() : B.k === 'tisch' ? tischOrt() : B.k === 'deko' ? dekoBauOrt(B) : B.k === 'wand' ? wandOrt() : B.k === 'hoch' ? hochBauOrt(B) : B.k === 'robo' ? B.robo : B.k === 'arm' ? armBauOrt(B) : B.k === 'form' ? formBauOrt(B) : B.k === 'huelle' ? hBauOrt(B) : B.k === 'stall' ? B.nutz : B.k === 'land' ? { x: LAWN.x, z: LAWN.z, w: LAWN.w * 0.8 } : GARD.shed);
+  if (B.k === 'steg') { buildKey = ''; stegFertig(B); return; }
   if (B.k === 'deko') { buildKey = ''; dekoFertig(B); return; }
   if (B.k === 'platz') { buildKey = ''; platzFertig(B); return; }
   if (B.k === 'tisch') { buildKey = ''; tischFertig(B); return; }
@@ -23202,7 +23220,7 @@ const buildTick = () => {
   const d = today();
   if (isCozy() && st.speed > 0 && st.speed < 1 && d !== buildWorkD && d > GARD.build.d && !FIG.queue && !FIG.act && !FIG.path.length) {
     buildWorkD = d;
-    figDo(GARD.build.k === 'platz' ? shedVorn() : GARD.build.k === 'tisch' ? tischOrt() : GARD.build.k === 'deko' ? dekoBauOrt(GARD.build) : GARD.build.k === 'wand' ? wandOrt() : GARD.build.k === 'hoch' ? hochBauOrt(GARD.build) : GARD.build.k === 'robo' ? { x: GARD.build.robo.x, z: GARD.build.robo.z + 0.5 } : GARD.build.k === 'arm' ? armBauOrt(GARD.build) : GARD.build.k === 'form' ? formBauOrt(GARD.build) : GARD.build.k === 'huelle' ? hBauOrt(GARD.build) : GARD.build.k === 'stall' ? nTor(GARD.build.nutz) : GARD.build.k === 'land' ? landPlatz() : shedSpot(), 'kneel', sayV(r.wait ? 'build_wait' : GARD.build.k === 'form' ? 'form_bau' : GARD.build.k === 'huelle' ? 'huelle_bau' : 'build_go'));
+    figDo(GARD.build.k === 'steg' ? stegOrt(GARD.build.steg) : GARD.build.k === 'platz' ? shedVorn() : GARD.build.k === 'tisch' ? tischOrt() : GARD.build.k === 'deko' ? dekoBauOrt(GARD.build) : GARD.build.k === 'wand' ? wandOrt() : GARD.build.k === 'hoch' ? hochBauOrt(GARD.build) : GARD.build.k === 'robo' ? { x: GARD.build.robo.x, z: GARD.build.robo.z + 0.5 } : GARD.build.k === 'arm' ? armBauOrt(GARD.build) : GARD.build.k === 'form' ? formBauOrt(GARD.build) : GARD.build.k === 'huelle' ? hBauOrt(GARD.build) : GARD.build.k === 'stall' ? nTor(GARD.build.nutz) : GARD.build.k === 'land' ? landPlatz() : shedSpot(), 'kneel', sayV(r.wait ? 'build_wait' : GARD.build.k === 'form' ? 'form_bau' : GARD.build.k === 'huelle' ? 'huelle_bau' : 'build_go'));
   }
 };
 // Text für Menü und Baukasten
@@ -23238,7 +23256,7 @@ const visTick = () => {
     const wb = bankAn(buildG), bx = 0, bz = 0, by = 0.37;
     if (B.item === 'nest') { gAdd(wb, new THREE.BoxGeometry(0.09, 0.11, 0.08), woodM, bx, by + 0.055, bz + 0.05); gAdd(wb, new THREE.BoxGeometry(0.1, 0.012, 0.1), woodD, bx, by + 0.006, bz - 0.12); }
     else { gAdd(wb, new THREE.BoxGeometry(0.03, 0.02, 0.46), woodM, bx, by + 0.01, bz); gAdd(wb, new THREE.BoxGeometry(0.22, 0.02, 0.03), woodM, bx, by + 0.03, bz + 0.12); gAdd(wb, new THREE.BoxGeometry(0.1, 0.04, 0.1), lam(BAUC.nistBrett), bx, by + 0.02, bz - 0.18); }
-  } else if (B && B.k !== 'land' && B.k !== 'stall' && B.k !== 'form' && B.k !== 'huelle' && B.k !== 'arm' && B.k !== 'robo' && B.k !== 'hoch' && B.k !== 'deko' && B.k !== 'wand' && B.k !== 'tisch') {
+  } else if (B && B.k !== 'steg' && B.k !== 'land' && B.k !== 'stall' && B.k !== 'form' && B.k !== 'huelle' && B.k !== 'arm' && B.k !== 'robo' && B.k !== 'hoch' && B.k !== 'deko' && B.k !== 'wand' && B.k !== 'tisch') {
     // Bretter und Ziegel vor der linken Ecke
     const st0 = an(buildG, -W / 2 - 0.3, D / 2 + 0.75, [2.4, 2, 2.4]), px = 0, pz = 0;
     for (let i = 0; i < 4; i++) gAdd(st0, new THREE.BoxGeometry(0.5, 0.03, 0.09), i % 2 ? woodD : woodM, px, 0.02 + i * 0.032, pz + (i % 2) * 0.01, 0.12 * (i % 3 - 1));
@@ -23500,6 +23518,7 @@ const bauenItems = () => {
       darf('perma') && [formTitel(), !formArten().length ? 'Mais, Bohnen und Kürbis in einem Beet' : (THAUS && THAUS.rinne ? 'Rinne mit Nährlösung, ' : '') + formArten().map((k) => FORM[k].n).join(', ') + ', drei Schwestern', run(() => formDialog())],
       darf('perma') && GIBT.jauche && ['Jauche', GARD.jauche ? jaucheZeile(d) : 'Flüssiger Dünger aus Brennnesseln oder Beinwell', run(() => jaucheDialog())],
       darf('perma') && gabEs('garten:zonen') && ['Zonen im Garten', 'Was nah ' + anTuer() + ' liegen sollte und was weiter weg', run(() => zonenDialog())],
+      KAN && darf('stege') ? ['Brücke bauen', stegNein() || 'Quer über den Kanal, von Beet zu Beet', run(() => stegPlatz()), !!stegNein()] : null,
       landDef() && (darf('land') || landFertig()) ? ['Grundstück erweitern', landDef().n + ': ' + landZeile(), run(() => landDialog())] : null,
       GIBT.speicher && darf('tonne2') && !tankMass().frei && [GARD.tank2 ? regLbl('tank2Del', 'Zweite Regentonne abbauen') : regLbl('tank2Add', 'Zweite Regentonne aufstellen'), 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Steht. Jetzt kommt doppelt so viel Regen zusammen.' : 'Abgebaut.'); })]
     ].filter(Boolean)],
@@ -23936,6 +23955,7 @@ const dekoIcon = (k, c, c2) => {
   const s = 'fill="' + esc(c) + '" stroke="' + esc(c2 || c) + '" stroke-width="1.6" stroke-linejoin="round"';
   if (k === 'plastikstuhl' || k === 'monobloc') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="6" width="16" height="12" rx="3" ' + s + '/><rect x="8" y="18" width="20" height="4" rx="1.5" ' + s + '/><path d="M10 22l-1 9M26 22l1 9M12 18v-6M24 18v-6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2" stroke-linecap="round"/></svg>';
   if (k === 'gelbebank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 12l5-3h25v6l-4 3H3z" ' + s + '/><path d="M3 12h26l4-3M29 12v6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="1.2"/><path d="M6 18h4L7 29H3zM23 18h4l3 11h-4z" ' + s + '/></svg>';
+  if (k === 'holzbank' && bankArt() === BANKART.matte) return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M9 13h24l-6 11H3z" ' + s + '/><path d="M14 13l-6 11M20 13l-6 11M26 13l-6 11" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="1.2"/></svg>';
   if (k === 'holzbank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="10" width="28" height="6" rx="2" ' + s + '/><rect x="3" y="19" width="30" height="4" rx="1.5" ' + s + '/><path d="M7 23v8M29 23v8M7 16v3M29 16v3" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2.4" stroke-linecap="round"/></svg>';
   if (k === 'samenkasten') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 22v11M26 22v11" stroke="' + esc(c2 || c) + '" stroke-width="2.6"/><path d="M4 10L32 6v4H4z" ' + s + '/><rect x="6" y="10" width="24" height="14" ' + s + '/><path d="M10 13h4v7h-4zM16 13h4v7h-4zM22 13h4v7h-4z" fill="' + TOPF.creme + '"/></svg>';
   if (k === 'temazcal') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 30a14 17 0 0 1 28 0z" ' + s + '/><path d="M13 30v-9h10v9z" fill="' + TOPF.tinte + '"/></svg>';
@@ -24423,16 +24443,16 @@ const landSchritt = () => {
   packGarden(); const [dx, dz] = landDazu(); undoStack.length = 0; if (KAN && E.wald) { const q = kanalPlan().streifen.slice(-1)[0]; [0.35, 0.75].forEach((v) => (GARD.wald = GARD.wald || []).push({ k: E.wald, x: +(q.x0 + 0.2).toFixed(2), z: +(q.z0 + (q.z1 - q.z0) * v).toFixed(2), y: st.year, d: today() })); } applyGarden(false); landTick();
   FIG.x += dx; FIG.z += dz; FIG.path = []; FIG.queue = null; buildGrid();
   if (E.bild === 'insel') goal('insel');
-  toast(E.n + ': fertig! Dein Grundstück misst jetzt ' + m1(GARD.lawn.w) + ' × ' + m1(GARD.lawn.d) + ' m.');
+  toast(E.n + ': fertig! Dein Grundstück misst jetzt ' + m1(GARD.lawn.w) + ' × ' + m1(GARD.lawn.d) + ' m.' + (landFertig() ? '' : ' Daneben ist noch Platz für eine weitere Insel.'));
 };
 // Arbeitsplatz am Rand zum neuen Land
 const landPlatz = () => { if (KAN) return { x: GARD.lawn.w / 2 - 0.5, z: kanalPlan().u - 0.5 }; const L = GARD.lawn, o = landDef() && landDef().seite === 'O'; return { x: o ? L.w / 2 - 0.5 : -0.15, z: o ? 0.6 : -0.2 - L.d / 2 + 0.9 }; };
-const landZeile = () => (landFertig() ? landDef() ? landDef().n + ' gehört dazu' : '' : !landOffen() ? stufWort(NEUES.land.s) : GARD.build && GARD.build.k === 'land' ? buildLine(GARD.build) : landStand() + ' von ' + LANDZAHL + ' Abschnitten geschafft');
+const landZeile = () => (landFertig() ? landDef() ? landDef().n + ' gehört dazu' : '' : !landOffen() ? stufWort(NEUES.land.s) : GARD.build && GARD.build.k === 'land' ? buildLine(GARD.build) : (landMal() > 1 ? 'Insel ' + (landDa() + 1) + ' von ' + landMal() + ', ' : '') + landStand() + ' von ' + LANDZAHL + ' Abschnitten geschafft');
 const landDialog = () => {
   const E = landDef(); if (!E) return;
   const n = landStand(), B = GARD.build, an = B && B.k === 'land', fertig = landFertig(), s = E.schritte[n], eta = !fertig && !B && landOffen() ? planEta({ k: 'land', steps: [s] }) : 0;
   const liste = '<ol class="bSteps">' + E.schritte.map(([r, t, name], i) => '<li' + (i < n ? ' style="opacity:.6"' : '') + '>' + (i === n && !fertig ? '<b>' + esc(name) + '</b>' : esc(name)) + ' <small>' + (i < n ? 'geschafft' : t + ' Tage' + (BRULE[r] ? ', ' + BRULE[r] : '')) + '</small></li>').join('') + '</ol>';
-  modal('<div class="kicker">Grundstück erweitern</div><h2 id="dlgT">' + esc(E.n) + '</h2><p>' + esc(E.t) + '</p>' + liste
+  modal('<div class="kicker">Grundstück erweitern</div><h2 id="dlgT">' + esc(E.n) + '</h2><p>' + esc(E.t) + '</p>' + (landMal() > 1 && !fertig ? '<p><b>Insel ' + (landDa() + 1) + ' von ' + landMal() + '</b></p>' : '') + liste
     + (fertig ? '<div class="note">Alles geschafft: Das Land gehört zu deinem Garten.</div>' : !landOffen() ? '<div class="note">Nach der ersten Saison geht es los, ab dem zweiten Gartenjahr.</div>'
       : an ? '<div class="note bNow">' + esc(buildLine(B)) + '</div><div class="btnrow"><button class="btn ghost" data-l="stop">Abschnitt abbrechen</button></div>'
       : B ? '<div class="note bNow">Erst muss die andere Baustelle fertig werden. ' + esc(buildLine(B)) + '</div>'
@@ -26151,6 +26171,48 @@ const marktDialog = () => {
 };
 ACT.markt = () => marktDialog();
 Object.assign(ZWECK.markt, { zeile: () => zweckMass(marktMass(), 'markt'), tasks: marktTasks, tun: marktTun, tag: () => {}, karte: (run) => [REG.markt.n, marktKurz(), run(() => marktDialog())] });
+// ---------- Brücken quer über den Kanal, selbst gebaut (Regeln: 29k-kanal.js) ----------
+// Zwei Tage Arbeit, dann liegt die Brücke. Kommt ein Boot durch den Kanal, klappt sie hoch und danach wieder herunter.
+const STEGSCHRITTE = [['any', 1, 'Stämme spalten'], ['any', 1, 'Über den Kanal legen']];
+const stegOrt = (s) => { const q = querVon(s); return q ? { x: q.x0 - 0.15, z: q.z, look: { x: q.x, z: q.z } } : kanuPlatz(); };
+const stegFreiKanal = () => { const S = kanalPlan().streifen, L = GARD.stege || []; return S.slice(1).some((q, i) => L.filter((s) => s.i === i).length < STEGMAX); };
+const stegNein = () => (GARD.build ? (GARD.build.k === 'steg' ? 'Eine Brücke entsteht gerade.' : 'Erst muss die andere Baustelle fertig sein.') : !stegFreiKanal() ? 'Über jeden Kanal führen schon genug Brücken.' : '');
+// Platz am nächsten Kanal; an beiden Enden müssen Beete, Bäume und Möbel den Weg frei lassen
+const stegPlatzAt = (x, z) => {
+  const S = kanalPlan().streifen, L = GARD.stege || []; let i = -1; S.slice(1).forEach((q, k) => { if (Math.abs(x - (S[k].x1 + q.x0) / 2) < KAN.kanal / 2 + 0.5) i = k; });
+  if (i < 0 || z < S[0].z0 + 0.5 || z > S[0].z1 - 0.5) return null; const s = { i, v: Math.round((z - S[0].z0) * 20) / 20 }, q = querVon(s);
+  if (L.filter((o) => o.i === i).length >= STEGMAX || L.some((o) => o.i === i && Math.abs(o.v - s.v) < STEGAB)) return null;
+  if (blockers().some(([t, bx, bz, a, b]) => [q.x0, q.x1].some((e) => Math.abs(bx - e) < a + 0.14 && Math.abs(bz - q.z) < (t === 'r' ? b : a) + STEGB - 0.05))) return null;
+  return { x: q.x, z: q.z, i, v: s.v };
+};
+CMD.steg = (s) => { const q = KAN && sanStege([s])[0], p = q && querVon(q); if (!p || stegNein() || !stegPlatzAt(p.x, p.z)) return false; CMD.build({ k: 'steg', steg: q, steps: STEGSCHRITTE }); return true; };
+const stegSetz = (L) => { if (L.length) GARD.stege = L; else delete GARD.stege; buildGrid(); save(); };
+CMD.stegWeg = (n) => { const L = GARD.stege || [], s = L[n], q = s && querVon(s); if (!q) return false; pushUndo(); FIG.path = []; if (Math.abs(FIG.z - q.z) < 0.6 && FIG.x > q.x0 && FIG.x < q.x1) { FIG.x = q.x0 - 0.1; FIG.z = q.z; } stegSetz(L.filter((o, i) => i !== n)); return true; };
+const stegFertig = (B) => { stegSetz(sanStege((GARD.stege || []).concat([B.steg]))); toast('Die Brücke liegt. Kommt ein Boot, klappt sie hoch.', null, null, 6000); if (isCozy()) say(sayV('build_done'), 3200); };
+const stegPlatz = () => {
+  if (stegNein()) { toast(stegNein()); return; } if (st.lvl !== 'garden') goGarden(); objClose(); const zu = (s) => querVon(s);
+  treePlace = { pick: null, gen: {
+    spotAt: stegPlatzAt, rect: (p) => { const q = zu(p); return [q.x0, q.x1, q.z - STEGB, q.z + STEGB]; },
+    draw: (G, p) => { if (!p) return; const H = new THREE.Group(); stegBau(H, zu(p), 5); G.add(H); },
+    text: (p) => (p ? 'Hier führt die Brücke hinüber. Zwei Tage Arbeit.' : 'Tippe auf den Kanal, über den die Brücke führen soll'), go: 'Hier bauen', no: 'Dort passt keine Brücke: An beiden Ufern muss der Weg frei sein.',
+    done: (p) => { if (!CMD.steg({ i: p.i, v: p.v })) { toast(stegNein() || 'Dort passt keine Brücke.'); return; } const e = buildEta(GARD.build); toast('Die Stämme liegen bereit.' + (e ? ' Fertig etwa am ' + fmt(e) + '.' : '')); if (isCozy()) figDo(stegOrt(p), 'kneel', sayV('build_go')); renderPanel(); }
+  } };
+  holdTime(); tpBuild(); tpBar();
+};
+// ---- Bild: halbe Stämme wie bei den Stegen vom Ufer, Drehpunkt am linken Ufer ----
+const stegBau = (G, q, n) => {
+  const T = bauTeile(G), l = q.x1 - q.x0; G.position.set(q.x0, 0.02, q.z);
+  for (let i = 0; i < n; i++) T.rund(0.085, 0.085, l + (i % 2) * 0.12, 7, kf(KANF.steg[i % KANF.steg.length]), l / 2, 0, (i - 2) * 0.165, 0, 0, Math.PI / 2);
+  if (n > 4) [0.1, l - 0.1].forEach((x) => T.rund(0.05, 0.05, 2 * STEGB, 6, kf(KANF.pfahl), x, -0.02, 0, Math.PI / 2, 0, 0)); T.fertig();
+};
+const stegG = new THREE.Group(); scene.add(stegG); let stegK = '', stegT = 0;
+const stegTick = (t) => {
+  const B = GARD.build && GARD.build.k === 'steg' ? querVon(GARD.build.steg) : null, Q = st.roots ? [] : querStege(), key = st.roots ? '' : JSON.stringify([Q, B, B && buildNow().step]);
+  if (key !== stegK) { stegK = key; stegG.children.slice().forEach((g) => { teileWeg(g); stegG.remove(g); }); Q.concat(B && !st.roots ? [B] : []).forEach((q, n) => { const g = new THREE.Group(); g.userData = { i: q.i, bau: n >= Q.length }; stegBau(g, q, n < Q.length ? 5 : 1 + 2 * Math.min(1, buildNow().step)); stegG.add(g); }); }
+  const dt = Math.min(0.1, (t - stegT) / 1000); stegT = t;
+  stegG.children.forEach((g) => { const auf = (g.userData.i === 0 && KANU.st) || (g.userData.i === 1 && BESUCH.st) ? 1.3 : 0, r = g.rotation.z; g.rotation.z = REDUCE ? auf : r + Math.max(-dt, Math.min(dt, auf - r)); });
+};
+for (let n = 0; n < STEGMAX * 5; n++) OBJX.push({ k: 'steg' + n, mesh: () => { const g = KAN && stegG.children[n]; return g && !g.userData.bau ? g : null; }, def: () => ({ t: 'Brücke', i: 'Ein kurzer Weg von Beet zu Beet. Kommt ein Boot, klappt sie hoch.', a: [['weg', 'Abbauen', true]] }), run: () => { objClose(); if (CMD.stegWeg(n)) toast('Die Brücke ist abgebaut.', () => undo()); } });
 // ---------- Gartentagebuch und Export ----------
 // Hat die Figur etwas gebaut, steht es im Tagebuch, mit einem kleinen Bild der Stelle. Nur die letzten acht Bilder bleiben, damit der Spielstand klein ist.
 const JBILDER = 8;

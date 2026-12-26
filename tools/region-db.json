@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.87",
-    "generatedAt": "2026-12-26T06:59:48.141Z",
+    "generatedAt": "2026-12-26T07:13:44.049Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -18892,6 +18892,7 @@
         "tankAus": "aus dem Wasserkrug",
         "tank2Add": "Zweiten Krug aufstellen",
         "tank2Del": "Zweiten Krug abbauen",
+        "huette": 1,
         "giesser": [
           "Die Nachbarn haben gerade die Beete gegossen",
           "Die Nachbarn machen das",
@@ -19239,10 +19240,11 @@
         }
       },
       "erweiterung": {
-        "n": "Ein neuer Streifen im See",
-        "t": "Neben den drei Beeten ist noch Platz im flachen Wasser. Pfähle, eine Matte aus Rohr und viel Schlamm: So wächst Land aus dem See.",
+        "n": "Eine neue Insel im See",
+        "t": "Neben den Beeten ist noch Platz im flachen Wasser. Pfähle, eine Matte aus Rohr und viel Schlamm: So wächst Land aus dem See.",
         "seite": "O",
         "m": 4.8,
+        "mal": 3,
         "bild": "insel",
         "wald": "ahuejote",
         "schritte": [
@@ -21808,7 +21810,7 @@
           ]
         ]
       },
-      "waldMax": 8,
+      "waldMax": 14,
       "grund": {
         "rasen": "Jeder Fußbreit ist Beet oder Ufer.",
         "strom": "Es ist das Jahr 1490.",

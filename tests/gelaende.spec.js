@@ -188,9 +188,22 @@ for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'], is:
     return Object.assign(out, { L0, L: k(L), da: Math.abs(Math.max(...l0.map((a, i) => Math.hypot(a[0] - lage()[i][0], a[1] - lage()[i][1])))) , h0, h: o.BEDS.map((b) => b.y0), fest: JSON.stringify(k(G())) === JSON.stringify(c), weg: e ? Math.hypot(e[0] - ziel[0], e[1] - ziel[1]) : 99, ende: o.landOffen(), n: G().land.n });
   }));
   expect(r.vorher).toBe(false); expect(r.gesperrt).toBeFalsy(); expect(r.offen).toBe(true); expect(r.halb).toBe(false); expect(r.zufrueh).toBeUndefined();
-  r.tage.forEach((t) => expect(t).toBeGreaterThanOrEqual(2)); expect(r.n).toBe(4); expect(r.ende).toBe(false); expect(r.fest).toBe(true);
+  r.tage.forEach((t) => expect(t).toBeGreaterThanOrEqual(2)); expect([r.n, r.ende]).toEqual(region === 'xoc' ? [0, true] : [4, false]); /* im See geht es weiter: noch zwei Inseln */ expect(r.fest).toBe(true);
   expect(seite === 'O' ? [r.L.d, r.L.w > r.L0.w * 1.25] : [r.L.w, r.L.d > r.L0.d * 1.4]).toEqual([seite === 'O' ? r.L0.d : r.L0.w, true]);
   expect(r.da).toBeLessThanOrEqual(2); expect(r.h).toEqual(r.h0); expect(r.weg).toBeLessThan(0.6);
+});
+
+test('Im See: drei neue Inseln nacheinander, eigene Brücken von Streifen zu Streifen, kürzerer Weg, abbaubar und im Spielstand', async () => {
+  const r = await rechner({ region: 'xoc' }).evaluate(() => window.__api.tx((o) => {
+    const E = (s) => window.__E(s), out = {}; E("st.t0 = [st.year - 2, 100]; st.day = 150; st.speed = 0");
+    const lang = () => { o.buildGrid(); const B = o.BEDS.slice().sort((a, b) => a.x - b.x), v = (b) => o.nearestFree(b.x, b.z + b.d / 2 + 0.6), p = o.astar(v(B[0]), v(B[1])); return p.reduce((s, q, i) => (i ? s + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0), 0); };
+    out.vorher = lang(); const q = E('(() => { const S = kanalPlan().streifen; for (let v = 6; v > 1; v -= 0.25) { const p = stegPlatzAt((S[0].x1 + S[1].x0) / 2, S[0].z0 + v); if (p) return p; } return null; })()');
+    out.los = E('CMD.steg')({ i: q.i, v: q.v }); out.zuVoll = E('CMD.steg')({ i: 1, v: 3 }); out.tage = o.buildAt(o.GARD.build, 366).doneDay - 150; o.buildFinish(); out.n = o.GARD.stege.length; out.nachher = lang();
+    out.zuNah = E('CMD.steg')({ i: q.i, v: q.v - 0.5 }); E('GARD = JSON.parse(JSON.stringify(GARD)); applyGarden(false)'); out.fest = o.GARD.stege; out.q = { i: q.i, v: q.v };
+    out.breit = [o.GARD.lawn.w]; for (let k = 0; k < 3; k++) { window.__st.day += 20; [8, 6, 4, 2].forEach((d) => o.ACTS.push({ t: 'schoepf', b: 'gabe', d: window.__st.day - d, y: window.__st.year })); o.runSim(); for (let i = 0; i < 4; i++) { E('CMD.land')(); if (o.GARD.build) o.buildFinish(); } out.breit.push(o.GARD.lawn.w); }
+    out.inseln = E('kanalPlan().streifen.length'); out.voll = o.landOffen(); out.danach = lang(); out.weg = E('CMD.stegWeg')(0); out.ohne = o.GARD.stege; out.zurueck = lang(); return out; }));
+  expect(r).toMatchObject({ los: true, zuVoll: false, tage: 2, n: 1, zuNah: false, inseln: 6, voll: false, weg: true }); expect(r.fest).toEqual([r.q]); expect(r.ohne).toBeUndefined();
+  expect(r.breit).toEqual([0, 1, 2, 3].map((n) => r.breit[0] + n * 4.8)); expect(r.nachher).toBeLessThan(r.vorher * 0.6); expect(r.danach).toBeCloseTo(r.nachher, 0); expect(r.zurueck).toBeGreaterThan(r.nachher * 1.5);
 });
 
 test('Dritte Terrasse: Beete stehen oben auf eigener Höhe, Überschuss sickert zur mittleren Terrasse', async () => {

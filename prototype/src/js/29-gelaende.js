@@ -74,7 +74,7 @@ const gelSperre = (() => { let k = null, tr, v, b; return (x, z, key) => {
   if (hofWand(x, z) || (KAN && !landStueck(x, z, 0.16) && !aufSteg(x, z))) return true;
   return !!GEL.bach && !(tr && z < tr.zEdge) && Math.abs(x - bachX(z)) < BACHB + 0.12 && Math.abs(z - b) > BRUECKE - 0.12;
 }; })();
-const gelKey = () => (GEL.hof ? JSON.stringify([hofZ(), hofTuer()]) : GEL.terrasse || BREIT ? JSON.stringify([terrasse(), veranda(), BREIT && wegZ(), GARD.lawn.w, GARD.ost].concat(KAN ? GARD.lawn.d : [])) : '');
+const gelKey = () => (GEL.hof ? JSON.stringify([hofZ(), hofTuer()]) : GEL.terrasse || BREIT ? JSON.stringify([terrasse(), veranda(), BREIT && wegZ(), GARD.lawn.w, GARD.ost].concat(KAN ? [GARD.lawn.d, GARD.stege] : [])) : '');
 // Fläche, auf der Beete, Bäume und Kompost stehen dürfen (ab der Veranda; der Bach ist in vonMauer und nurUnten ausgenommen)
 const gRect = () => { const L = GARD.lawn; return { x0: -L.w / 2 + westRand(), x1: L.w / 2, z0: -0.2 - L.d / 2, z1: -0.2 + L.d / 2 }; };
 // Bäume, Teich, Kompost und Schuppen stehen unterhalb der Terrasse: oben ist der Boden dafür zu flach, und Wurzeln drücken die Trockenmauer heraus
@@ -168,4 +168,4 @@ const shedVorn = () => { const S = shedDim(), [x, z] = amHaus() ? shedW(-S.w / 2
 const rostLok = (n) => { const S = shedDim(); return [S.w * 0.24 + n * 0.86, S.d / 2 + 0.75]; }; // Platz des n-ten Trockenrosts vor der Hütte
 const werkbankLok = () => { const S = shedDim(); return amHaus() ? [S.w / 2 - 1.05, -S.d / 2 + 0.42] : [-S.w / 2 - 0.42, 0]; };
 const bodenY = () => (amHaus() ? GEL.veranda.y : 0);
-const SHN = () => (amHaus() ? { n: 'Veranda', am: 'an der Veranda', dach: 'Verandadach' } : GIBT.huette ? { n: 'Schuppen', am: 'am Schuppen', dach: 'Schuppendach' } : { n: 'Werkzeugkiste', am: 'an der Werkzeugkiste', dach: 'Werkzeugkiste' });
+const SHN = () => (amHaus() ? { n: 'Veranda', am: 'an der Veranda', dach: 'Verandadach' } : GIBT.huette ? (REG.labels || {}).huette ? { n: 'Hütte', am: 'an der Hütte', dach: 'Hüttendach' } : { n: 'Schuppen', am: 'am Schuppen', dach: 'Schuppendach' } : { n: 'Werkzeugkiste', am: 'an der Werkzeugkiste', dach: 'Werkzeugkiste' });

@@ -14,7 +14,13 @@ const kanalPlan = (() => { let k = '', P = null; return () => {
 // Landstück, auf dem dieser Punkt mit Abstand m zum Wasser liegt; am Außenrand des Ufers zählt der Abstand nicht, dort ist kein Wasser
 const landStueck = (x, z, m) => kanalPlan().land.find((q) => (q.ufer ? z <= q.z1 - m : x >= q.x0 + m && x <= q.x1 - m && z >= q.z0 + m && z <= q.z1 - m)) || null;
 const imWasser = (x, z, m) => !!KAN && !landStueck(x, z, m || 0);
-const aufSteg = (x, z) => !!KAN && kanalPlan().stege.some((s) => Math.abs(x - s.x) < STEGB && z > s.z0 && z < s.z1);
+// Selbst gebaute Brücken von Streifen zu Streifen: GARD.stege = [{ i: Kanal zwischen Streifen i und i + 1, v: Abstand vom oberen Ende (m) }].
+// Die Liste wird bei jeder Änderung ersetzt, nie verändert (daran erkennt querStege, dass neu zu rechnen ist)
+const STEGMAX = 2, STEGAB = 1.5; // höchstens so viele Brücken je Kanal, so weit auseinander
+const sanStege = (L) => (Array.isArray(L) ? L : []).filter((s) => s && Number.isInteger(s.i) && s.i >= 0 && s.i < 6 && Number.isFinite(s.v)).map((s) => ({ i: s.i, v: Math.round(Math.max(0.5, Math.min(20, s.v)) * 20) / 20 })).filter((s, n, A) => A.slice(0, n).filter((q) => q.i === s.i).length < STEGMAX);
+const querVon = (s) => { const S = kanalPlan().streifen, a = S[s.i], b = S[s.i + 1]; return a && b ? { i: s.i, x0: a.x1 - 0.3, x1: b.x0 + 0.3, x: (a.x1 + b.x0) / 2, z: Math.min(a.z0 + s.v, a.z1 - 0.5) } : null; };
+const querStege = (() => { let L, P, R = []; return () => { const K = kanalPlan(); if (L !== GARD.stege || P !== K) { L = GARD.stege; P = K; R = (L || []).map(querVon).filter(Boolean); } return R; }; })();
+const aufSteg = (x, z) => !!KAN && (kanalPlan().stege.some((s) => Math.abs(x - s.x) < STEGB && z > s.z0 && z < s.z1) || querStege().some((s) => Math.abs(z - s.z) < STEGB && x > s.x0 && x < s.x1));
 // Beet (halbe Maße hw, hd) ganz auf das nächste Landstück rücken, auf das es passt
 const vonKanal = (o, hw, hd) => {
   if (!KAN) return o; const m = 0.2, L = GARD.lawn; let best = null, bv = Infinity;

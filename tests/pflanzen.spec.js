@@ -85,6 +85,7 @@ test('Pflanzabstand: eng trägt mehr und zehrt mehr, weit umgekehrt; bleibt beim
 for (const reg of REGIONEN) test('Unkraut ' + reg + ': nie rückwirkend, kostet nur an gelebten Tagen, Jäten und Mulch helfen, ein sauberes Jahr zahlt sich aus', async () => {
   const r = await rechner({ region: reg }).evaluate(() => window.__api.tx((o) => {
     const sum = () => o.cells.reduce((a, c) => a + (c.yf || []).reduce((t, v) => t + v, 0), 0), mittel = (d) => o.BEDS.reduce((s, b) => s + o.ukBeet(b, d), 0) / o.BEDS.length, y = o.st.year, tag = Math.floor(o.st.day), out = {};
+    o.cells.forEach((c) => { c.mulch = false; }); // überall mit offenem Boden beginnen: manche Startgärten sind schon zu drei Vierteln gemulcht
     out.seit = [o.GARD.unkraut.y === y, o.GARD.unkraut.d === tag]; out.vorher = mittel(tag - 5);
     // Vergleichswerte ganz ohne Unkraut am selben Tag: unter Glas hängt der Ertrag auch daran, bis wann bestäubt wurde
     const ohne = (d) => { o.GARD.unkraut = { y, d: 999 }; o.st.day = d; o.runSim(); return sum(); }; out.start = ohne(80); out.ende = ohne(365);
