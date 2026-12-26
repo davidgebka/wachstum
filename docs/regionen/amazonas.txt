@@ -1,5 +1,5 @@
 STECKBRIEF, ENTWURF (26.12.2026)
-Arbeitskürzel: ama. Stand: mit Bleistift vorgemerkt (David, 26.12.2026), Platz am Ende der Reihe.
+Arbeitskürzel: ama. Stand: eingeplant als letzte Region (E41, 26.12.2026), vorher mit Bleistift vorgemerkt.
 Kennzeichen: [B] belegt, Seite gelesen · [S] nur Suchtreffer, Seite nicht gelesen · [G] geschätzt oder eigene Idee · [U] ungeklärt. Es ist Vorarbeit (Phase 1 aus ABLAUF.md): keine Fragerunde, kein Bau.
 
 Idee: Ein Garten am großen Fluss, um 1953. Der Fluss steigt acht Monate und fällt vier; du folgst dem Wasser mit den Beeten, und wenn es kommt, zieht der Garten auf Stelzen.
@@ -101,7 +101,8 @@ Kautschukzeit und Schuldsystem der Händler; Armut und Krankheit (nicht romantis
 10 ÜBERSCHNEIDUNG
 Xochimilco hat ebenfalls Wasser, Boot und Schlamm. Der Unterschied: Dort steht das Wasser still, hier wandert es 12 Meter. Die Regionen sollten nicht nacheinander kommen; das ist durch den Platz am Ende gegeben.
 
-11 FRAGEN AN DAVID, mit Empfehlung
+11 ENTSCHEIDUNGEN (Fragen an David, mit Empfehlung)
+Stand 26.12.2026: David hat die Empfehlungen grundsätzlich bestätigt (E41). Sie gelten für den Bau; Einzelnes kann sich dort noch ändern.
 1 Startjahr 1952, damit 1953 im zweiten Jahr kommt? Empfehlung: ja, als Höhepunkt mit Vorwarnung, nicht als Strafe.
 2 Ort Careiro (Fluss, Pegel, Bäume belegt) oder Itá (Alltag belegt)? Empfehlung: Careiro, Alltag aus Itá übernehmen und das im Gartenbuch sagen.
 3 Kommt im ersten Jahr nur eine normale Flut? Empfehlung: ja, Höhe wechselt danach leicht.
