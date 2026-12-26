@@ -1,8 +1,7 @@
 // ---------- Pflege der Haustiere (I15) ----------
 // Jede Art hat höchstens einen Handgriff, und nur in ihrer Zeit: Fellwechsel bei Hund und Katze, das Bad der Schildkröte nach dem Winterschlaf,
 // Futter und feuchte Erde beim Nashornkäfer. Gespeichert als Eingriff „ppflege“ mit der Kennung der Art (PETSP.id). Wer nichts tut, verliert nichts.
-// Ausgekämmte Haare gehen auf den Kompost (28d-kompost.js): viel Stickstoff, aber nur eine Handvoll (HAAR in Litern, geschätzt).
-const HAAR = 0.5;
+// Ausgekämmte Haare gehen auf den Kompost (28d-kompost.js, dort steht HAAR): viel Stickstoff, aber nur eine Handvoll.
 const haarZeit = (d) => (d >= jt(65, 's') && d <= jt(130, 's')) || (d >= jt(260, 'a') && d <= jt(315, 'a'));
 const pflegeZuletzt = (sp, d) => actsOf('ppflege', PETSP[sp].id, st.year).reduce((m, e) => (e.d <= d ? Math.max(m, e.d) : m), -99);
 const TIERPFLEGE = {

@@ -9381,6 +9381,7 @@ const ukJahr = () => {
   GARD.unkraut.bank = bank;
 };
 const KP = { k: 0.0062, kueche: 0.6, braunL: 30, wasserL: 20, umAbstand: 14, start: [160, 90, 0.45, 0.6] };
+const HAAR = 0.5; // ausgekämmte Tierhaare in Litern (67e-tierpflege.js), hier deklariert damit heapSim beim Laden nie vor der Definition darauf zugreift
 const KPART = {
   latten: { luft: 0.45, regen: 0.7, warm: 0.7, t: 'Luftig. Bei Dauerregen abdecken oder Braunes zugeben.' },
   draht: { luft: 0.6, regen: 1, warm: 0.45, t: 'Viel Luft, trocknet im Sommer schnell aus und bleibt kühler.' },
@@ -17511,7 +17512,6 @@ const animEich = (t, dt) => {
   else { if (E.st === 'eat') { pose = 'eat'; f = Math.floor(t / 180) % 2; if (t > E.t0 + 2400) E.st = 'sit'; } if (t > E.next && E.st === 'sit') { const a = Math.random() * 6.28, r = 0.4 + Math.random() * 1.5; E.next = t + 3000; if (pcatGo(E, B.x + Math.cos(a) * r, B.z + Math.sin(a) * r) && E.path.length) E.st = 'go'; } }
   showFlat(E.m, E.x, terraceY(E.x, E.z) + 0.004, E.z, ehTex(pose, f));
 };
-const HAAR = 0.5;
 const haarZeit = (d) => (d >= jt(65, 's') && d <= jt(130, 's')) || (d >= jt(260, 'a') && d <= jt(315, 'a'));
 const pflegeZuletzt = (sp, d) => actsOf('ppflege', PETSP[sp].id, st.year).reduce((m, e) => (e.d <= d ? Math.max(m, e.d) : m), -99);
 const TIERPFLEGE = {

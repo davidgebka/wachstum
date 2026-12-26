@@ -3,6 +3,7 @@
 // Die Rotte läuft am schnellsten bei etwa halb/halb, feucht wie ein ausgedrückter Schwamm und mit Luft (Umsetzen). Dann erhitzt sie sich.
 // Fehler kosten Zeit und Kompost: zu grün oder zu nass fault, zu braun oder zu trocken bleibt liegen. Belegt ist die Richtung, die Zahlen sind geschätzt.
 const KP = { k: 0.0062, kueche: 0.6, braunL: 30, wasserL: 20, umAbstand: 14, start: [160, 90, 0.45, 0.6] };
+const HAAR = 0.5; // ausgekämmte Tierhaare in Litern (67e-tierpflege.js), hier deklariert damit heapSim beim Laden nie vor der Definition darauf zugreift
 // luft = was der Bau ohne Umsetzen hält, regen = Anteil des Regens, der hineinfällt, warm = Dämmung, gaer = gärt luftdicht, wurm = Kompostwürmer
 const KPART = {
   latten: { luft: 0.45, regen: 0.7, warm: 0.7, t: 'Luftig. Bei Dauerregen abdecken oder Braunes zugeben.' },
