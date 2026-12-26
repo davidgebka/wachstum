@@ -47,10 +47,32 @@ const jourHTML = () => {
   h += jForm('harvest', null, null);
   const all = ents.map(([j, i]) => ({ d: j.d, html: '<b>' + JT[j.t] + (j.t === 'harvest' ? ': ' + nmK(j.k) + ' ' + kg(+j.kg) + ' kg' : '') + '</b>' + (j.b ? ' · ' + beetQ(j.b) : '') + (j.txt ? '<span>' + esc(j.txt) + '</span>' : '') + (j.pic ? '<img src="' + j.pic + '" width="248" height="150" alt="Bild vom fertigen Bau">' : ''), i })).concat(acts.map((a) => ({ d: a.d, html: '<b>' + a.txt + '</b>' + a.b + '<span>aus dem Spiel</span>' })));
   all.sort((a, b) => b.d - a.d);
+  h += '<div class="btnrow"><button class="btn ghost" data-postkarte="1">Postkarte speichern (PNG)</button></div>';
+  const VORS = [['', 'Kein Vorsatz'], ['wasser', 'Wasserspar-Sommer'], ['voegel', '10+ Vögel entdecken'], ['sorten', 'Sortenretter']];
+  h += '<h3>Jahresvorsatz (freiwillig)</h3><div class="seg" role="group" aria-label="Jahresvorsatz">' + VORS.map(([k, n]) => '<button data-vors="' + k + '" aria-pressed="' + ((st.vorsatz || '') === k) + '">' + n + '</button>').join('') + '</div>';
   h += '<h3>Einträge</h3>' + (all.length ? '<ul class="jlist">' + all.map((e) => '<li><em>' + fmt(e.d) + '</em><div>' + e.html + '</div>' + (e.i != null ? '<button class="mini" data-jdel="' + e.i + '" aria-label="Eintrag löschen">×</button>' : '') + '</li>').join('') + '</ul>' : '<div class="note">Noch keine Einträge.</div>');
   return h;
 };
-const openJour = () => modal(jourHTML(), (el) => { bindJForm(el, openJour); el.querySelectorAll('[data-jdel]').forEach((b) => { b.onclick = () => { JOUR.splice(+b.dataset.jdel, 1); save(); refresh(true); openJour(); }; }); });
+const postkarteExport = () => {
+  try {
+    const src = gartenBild(0, 0, Math.max(GARD.lawn.w, GARD.lawn.d) * 1.25), im = new Image();
+    im.onload = () => {
+      const c = document.createElement('canvas'); c.width = 640; c.height = 440; const g = c.getContext('2d');
+      g.fillStyle = TOPF.papier; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(im, 24, 24, 592, 358);
+      g.fillStyle = TOPF.tinte; g.font = 'bold 20px Manrope, sans-serif'; g.fillText((GARD.name || REG.n) + ' · ' + jahrT(st.year), 24, 414);
+      g.font = '14px Manrope, sans-serif'; g.fillStyle = TOPF.schiefer; g.fillText(fmt(Math.floor(st.day)) + ' · ' + REG.n, 440, 413);
+      c.toBlob((b) => { if (b) download('wachstum-postkarte.png', b, 'image/png'); toast('Postkarte gespeichert.'); });
+    };
+    im.src = src;
+  } catch (e) { toast('Postkarte konnte gerade nicht erstellt werden.'); }
+};
+const openJour = () => modal(jourHTML(), (el) => {
+  bindJForm(el, openJour);
+  el.querySelectorAll('[data-jdel]').forEach((b) => { b.onclick = () => { JOUR.splice(+b.dataset.jdel, 1); save(); refresh(true); openJour(); }; });
+  el.querySelectorAll('[data-vors]').forEach((b) => { b.onclick = () => { st.vorsatz = b.dataset.vors || null; save(); openJour(); }; });
+  const pk = el.querySelector('[data-postkarte]'); if (pk) pk.onclick = () => postkarteExport();
+});
 ACT.jour = openJour;
 // ---------- Export ----------
 let dlNS = null; (async () => { try { dlNS = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dlNS = null; } })();

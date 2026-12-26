@@ -25,6 +25,11 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:var(--s-text)/1.45 Manrope,system-ui,sans-serif;overflow:hidden}
+body.grossText{--s-klein:14px;--s-neben:15px;--s-text:16px;--s-gross:18px;--s-titel:22px;--s-kopf:26px}
+body.ruhig *,body.ruhig *::before,body.ruhig *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+body.cbPat .meter i u,body.cbPat .tankbar i{background-image:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,.35) 4px,rgba(255,255,255,.35) 7px)}
+.warumC{display:inline-block;margin:2px 0}.warumC summary{cursor:pointer;color:var(--ink);font-weight:600;list-style:none}.warumC summary::-webkit-details-marker{display:none}.warumC summary::before{content:"▸ ";color:var(--haupt)}.warumC[open] summary::before{content:"▾ "}.warumC>div{margin:4px 0 6px;padding:6px 10px;border-radius:var(--e-klein);background:var(--karte)}
+.eineFehlt{display:block;color:var(--haupt);font-weight:800;font-size:var(--s-klein);margin-top:2px}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
 body{--pw:clamp(388px,29vw,436px)}#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) var(--pw)}
@@ -14643,7 +14648,7 @@ const toolM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, 
 const chrTool = new THREE.Mesh(chrGeo, toolM); chrTool.visible = false; scene.add(chrTool); STYLE.brett(chrTool);
 const toolTx = {};
 const texTool = (k, m) => { const tk = k + m; return toolTx[tk] || (toolTx[tk] = spriteTex(CW, CH, (g) => drawTool(g, k, m))); };
-const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHRH = 1.95; // Bildhöhe in Metern mit Platz für den Hut; die Figur selbst misst rund 1,70 m (Etappe F2)
 const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0, carry: null, jacket: false, ia: null, mow: null, iaT: 0, walked: 0 };
 let figRec = null; // Rundgang: Arbeiten erst sammeln, dann nacheinander zeigen
@@ -18272,7 +18277,7 @@ const nNote = (c, d, p) => {
   const k = p.k, pi = c.plan.indexOf(p), yf = c.yf[pi], sp = SPREAD[k] != null ? SPREAD[k] : 0.12;
   const share = [...new Set(c.nb.filter(([o]) => phaseOf(o, d)).map(([o]) => nmK(phaseOf(o, d).k)))];
   let t = '';
-  if (YLD[k]) t += '<strong>Ertrag ' + pct(yf) + ' vom möglichen:</strong> ' + yieldWhy(c, pi) + '.' + ok('Modell') + ' ';
+  if (YLD[k]) { const why = yieldWhy(c, pi); t += '<details class="warumC"><summary>Warum? <b>' + pct(yf) + '</b> vom möglichen Ertrag</summary><div>' + why + '.' + ok('Modell') + '</div></details> '; }
   { const y = c.ys && c.ys[pi]; if (SPC[k] && y && y.room != null) t += '<strong>Platz:</strong> ' + (y.room * SPC[k]).toFixed(1).replace('.', ',') + ' von ' + SPC[k] + ' Feldern, ' + nmK(k) + ' braucht ' + SPCT[k] + (y.room < 0.85 ? '. Freie oder niedrig bepflanzte Nachbarfelder geben ihr Raum' : '') + '.' + ok('plausibel') + ' '; }
   if (BIRDL[k]) { const y = c.ys && c.ys[pi], lo = y && y.bi != null ? 1 - y.bi : 0; t += '<strong>' + rolePl('beere') + ':</strong> holen ohne Schutz ' + (BIRDL[k] < 0.15 ? 'ein paar der reifen Beeren' : 'etwa ein Viertel der reifen Beeren') + (c.b.net ? '; das Netz hält sie ab' : GARD.scare && scareEff(c.x, c.z, Math.floor(d)) > 0.05 ? '; die Vogelscheuche schreckt sie noch ab' : '') + '. Hier: ' + pct(lo) + ' Verlust.' + ok('plausibel') + ' '; }
   if (POLL[k]) t += (k === 'Q' || k === 'U' || k === 'Y' || k === 'W' ? (k === 'W' ? 'Melonen' : k === 'Q' ? 'Kürbis' : k === 'U' ? 'Gurken' : 'Zucchini') + 'blüten sind nur einen Vormittag offen und brauchen Hummeln oder Bienen.' : 'Gut bestäubte Erdbeeren werden größer und gleichmäßiger.') + ' Bestäuber fliegen bei Wärme und ohne Regen; Ringelblume, Phacelia und Basilikum locken mehr davon an.' + ok('belegt') + ' ';
@@ -18837,7 +18842,8 @@ const plS = () => {
   if (!P.ks.includes(st.sel) || P.ks.some((k) => !cells[k] || cells[k].b !== c.b)) P.ks = plFeld(c, P.wie);
   return P;
 };
-const plOrt = (P, b) => { const n = P.ks.length; return beetN(b) + ', ' + (n === b.cells.length ? 'ganz' : n + (n === 1 ? ' Feld' : ' Felder')); };
+const zehrerTxt = (k) => (!k || !NREQ[k] ? '' : NREQ[k] >= 12 ? 'Starkzehrer' : NREQ[k] >= 6 ? 'Mittelzehrer' : 'Schwachzehrer');
+const plOrt = (P, b) => { const n = P.ks.length, z = P.x ? zehrerTxt(P.x) : ''; return beetN(b) + ', ' + (n === b.cells.length ? 'ganz' : n + (n === 1 ? ' Feld' : ' Felder')) + (z ? ' · ' + z : ''); };
 const planAb = (c, x, a, o) => {
   const out = []; c.plan.forEach((p) => { if (endOf(p) <= a) out.push(p); else if (p.a < a) out.push(Object.assign({}, p, { stop: a })); });
   if (x === '.') return out;
@@ -19428,7 +19434,8 @@ const URGENT = ['nschwarm', 'hauf', 'harvest', 'water', 'fleece', 'leaf', 'slug'
 const harvFirst = (t) => { const id = t.tr || (BEDS[t.b] && BEDS[t.b].id); return (t.ks || []).some((k) => !st.pick.some((p) => p.y === st.year && p.b === id && p.k === k)); };
 const harvLast = (t, d) => { if (t.tr) { const r = TSIM[t.tr]; return !r || !r.grp.length || d + 3 >= Math.max(...r.grp.map((q) => q.hw[1])) + 5; } const b = BEDS[t.b]; return !b || (t.ks || []).some((k) => !b.cells.some((c) => c.plan.some((p) => p.k === k && endOf(p) + 5 > d + 3))); };
 const czRepeat = (t) => { const b = BEDS[t.b], d = Math.floor(st.day); return !!b && ['slug', 'leaf', 'spray'].includes(t.act) && ACTS.some((e) => e.t === t.act && e.b === b.id && (e.y || Y0) === st.year && d - e.d > 0 && d - e.d <= 14); };
-const czUrgent = (t) => (t.act === 'harvest' || t.act === 'harvestT' ? harvFirst(t) || harvLast(t, Math.floor(st.day)) : (URGENT.includes(t.act) && !czRepeat(t)) || (treeTask(t) && /^T:(fleeceT|waterT)/.test(t.act)));
+const skipStopPref = () => Object.assign({ ernte: true, frost: true, vogel: true }, PROFILE.skipStop || {});
+const czUrgent = (t) => { const sp = skipStopPref(); return (t.act === 'harvest' || t.act === 'harvestT' ? (sp.ernte && harvFirst(t)) || harvLast(t, Math.floor(st.day)) : t.act === 'fleece' || t.act === 'T:fleeceT' ? sp.frost : (URGENT.includes(t.act) && !czRepeat(t)) || (treeTask(t) && /^T:waterT/.test(t.act))); };
 const czSkipStart = (week) => { toastFrisch(); const d = Math.floor(st.day); czSkip = { seen: czSigs(d), from: d, y: st.year, pend: null, until: week ? d + 7 : 0, sp0: czSkip ? czSkip.sp0 : st.speed }; setSpeed(6); };
 const czSkipStop = (t) => { const m = czSkip && czSkip.mom, s0 = czSkip ? czSkip.sp0 : 0; czSkip = null; setSpeed(s0 > 0 && s0 < 6 ? s0 : 0); toastFrisch(); if (t) toast(t, null, null, 5000, true); momTell(m); }; // der Grund steht vorn, Ziele und Neues kommen danach
 const czDay = (d) => { czNewDay(d); czSkipDay(d); };
@@ -21848,11 +21855,30 @@ const darstHtml = () => {
       + '<h3>Farbwerte bearbeiten (' + baseCols.length + ')</h3><div class="dsEditGrid" id="dsEdit">' + swEdit + '</div>'
       + '<div class="dsActions"><button type="button" class="btn" id="dsApply">Übernehmen &amp; neu laden</button><button type="button" class="btn ghost" id="dsReset">Zurücksetzen</button><button type="button" class="btn ghost" id="dsCopy">JSON kopieren</button></div>' : '')
     + '<p class="dsHint">Jede Region hat ihre eigenen Farben; Garten, Kleidung und Oberfläche richten sich danach. Eine andere Palette gilt in allen Regionen. Änderungen speichern den Garten und laden die Seite neu.</p>'
+    + '<h3>Lesbarkeit &amp; Bewegung</h3>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsRuhig"' + (PROFILE.ruhig ? ' checked' : '') + '><span>Ruhige Bewegung</span></label>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsGross"' + (PROFILE.grossText ? ' checked' : '') + '><span>Größere Schrift</span></label>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsCb"' + (PROFILE.cbPat ? ' checked' : '') + '><span>Farbenblind-Muster bei Ansichten</span></label>'
+    + '<h3>Kurz anhalten beim Vorspulen</h3>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkE"' + (skipStopPref().ernte ? ' checked' : '') + '><span>Erste Ernte</span></label>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkF"' + (skipStopPref().frost ? ' checked' : '') + '><span>Frostwarnung</span></label>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsTft"' + (st.tagFuerTag ? ' checked' : '') + '><span>Tag für Tag (hält nach jedem Tag an)</span></label>'
     + '<h3>Technik</h3><p class="dsHint" id="dsTechnik">' + esc(darstTechnik()) + '</p></div>';
 };
+const applyA11y = () => {
+  REDUCE = !!PROFILE.ruhig || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.toggle('ruhig', !!PROFILE.ruhig);
+  document.body.classList.toggle('grossText', !!PROFILE.grossText);
+  document.body.classList.toggle('cbPat', !!PROFILE.cbPat);
+};
+applyA11y();
 ACT.darst = () => modal(darstHtml(), (el) => {
   const draftCustom = Object.assign({}, STYLE.paletteCustom || {});
   let draftN = STYLE.paletteMaxN || 0;
+  const sw = (id, key) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE[key] = c.checked; applyA11y(); save(); }; };
+  sw('#dsRuhig', 'ruhig'); sw('#dsGross', 'grossText'); sw('#dsCb', 'cbPat');
+  [['#dsSkE', 'ernte'], ['#dsSkF', 'frost']].forEach(([id, k]) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE.skipStop = Object.assign(skipStopPref(), { [k]: c.checked }); save(); }; });
+  const tft = el.querySelector('#dsTft'); if (tft) tft.onchange = () => { st.tagFuerTag = tft.checked; save(); };
   el.querySelectorAll('#dsBild button').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') darstNeu(() => { if (b.dataset.v) localStorage.setItem('wachstum-bild', b.dataset.v); else localStorage.removeItem('wachstum-bild'); }); }; });
   el.querySelectorAll('#dsPal button').forEach((b) => {
     b.onclick = () => {
@@ -24024,8 +24050,18 @@ const tischDialog = () => {
   if (sc) { dlg.scrollTop = sc; $('#dlgIn').scrollTop = sc; }
 };
 ACT.tisch = () => tischDialog();
-const rcpKarte = (own, [id, nm, z]) => { const ok = !!st.rcp[id], K = ok && REG.kueche && REG.kueche[id], n = (GARD.koch || {})[id]; return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + (zutatDa(own, k, q) || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('') + '</span>' + (n ? '<small>' + n + '-mal gekocht</small>' : '') + (K ? '<button class="btn ghost" data-act="rezept" data-swap data-id="' + id + '">Nachkochen</button>' : '') + '</div>'; };
-const rezeptDialog = (id) => { const K = REG.kueche && REG.kueche[id]; if (!K) return; modal('<div class="kicker">Zum Nachkochen, für vier Personen</div><h2 id="dlgT">' + esc(rcpName(id)) + '</h2><h3>Zutaten</h3><ul class="rezL">' + K[0].map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul><h3>So geht es</h3><ol class="rezL">' + K[1].map((t) => '<li>' + esc(t) + '</li>').join('') + '</ol><div class="btnrow"><button class="btn ghost" data-act="coll" data-swap>Alle Rezepte</button></div>'); };
+const rcpKarte = (own, [id, nm, z]) => {
+  const ok = !!st.rcp[id], K = ok && REG.kueche && REG.kueche[id], n = (GARD.koch || {})[id];
+  const miss = Object.entries(z).filter(([k, q]) => !zutatDa(own, k, q)).map(([k]) => nmK(k));
+  return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + (zutatDa(own, k, q) || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('') + '</span>' + (miss.length === 1 ? '<small class="eineFehlt">Nur 1 Zutat fehlt: ' + esc(miss[0]) + '</small>' : '') + (n ? '<small>' + n + '-mal gekocht</small>' : '') + (K ? '<button class="btn ghost" data-act="rezept" data-swap data-id="' + id + '">Nachkochen</button>' : '') + '</div>';
+};
+const rezeptDialog = (id) => {
+  const K = REG.kueche && REG.kueche[id], R0 = rcpVon(id); if (!K) return;
+  const planK = R0 ? Object.keys(R0[2] || {}).find((k) => CROP[k] && !isPerennial(k) && vorratVon(k) < (R0[2][k] || 0) - 0.001) : null;
+  modal('<div class="kicker">Zum Nachkochen, für vier Personen</div><h2 id="dlgT">' + esc(rcpName(id)) + '</h2><h3>Zutaten</h3><ul class="rezL">' + K[0].map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul><h3>So geht es</h3><ol class="rezL">' + K[1].map((t) => '<li>' + esc(t) + '</li>').join('') + '</ol><div class="btnrow">' + (planK && isCozy() ? '<button class="btn" data-plan="' + esc(planK) + '">' + esc(nmK(planK)) + ' im nächsten Beet einplanen</button>' : '') + '<button class="btn ghost" data-act="coll" data-swap>Alle Rezepte</button></div>', (el) => {
+    const bp = el.querySelector('[data-plan]'); if (bp) bp.onclick = () => { zuDlg(); ACT.czWishGo({ dataset: { ch: bp.dataset.plan } }); };
+  });
+};
 ACT.rezept = (el) => rezeptDialog(el.dataset.id);
 OBJX.push({ k: 'tisch', mesh: () => (tischDa() && !st.roots && tischB.children.length ? tischB : null), def: () => (tischDa() ? { t: REG.tisch.n, i: tischVoll() ? tellerTxt(tischVoll()) + ' stehen bereit.' : 'Gerade leer.', a: [['auf', 'Decken', true]] } : null), tipp: () => tischDialog() });
 const sorteK = (id) => sorteDef(id).n, sorteArt = (s) => (s.rk != null ? rankName(s.k) : nmK(s.k)), tueTxt = (n) => n + ' Tütchen';
@@ -24442,10 +24478,32 @@ const jourHTML = () => {
   h += jForm('harvest', null, null);
   const all = ents.map(([j, i]) => ({ d: j.d, html: '<b>' + JT[j.t] + (j.t === 'harvest' ? ': ' + nmK(j.k) + ' ' + kg(+j.kg) + ' kg' : '') + '</b>' + (j.b ? ' · ' + beetQ(j.b) : '') + (j.txt ? '<span>' + esc(j.txt) + '</span>' : '') + (j.pic ? '<img src="' + j.pic + '" width="248" height="150" alt="Bild vom fertigen Bau">' : ''), i })).concat(acts.map((a) => ({ d: a.d, html: '<b>' + a.txt + '</b>' + a.b + '<span>aus dem Spiel</span>' })));
   all.sort((a, b) => b.d - a.d);
+  h += '<div class="btnrow"><button class="btn ghost" data-postkarte="1">Postkarte speichern (PNG)</button></div>';
+  const VORS = [['', 'Kein Vorsatz'], ['wasser', 'Wasserspar-Sommer'], ['voegel', '10+ Vögel entdecken'], ['sorten', 'Sortenretter']];
+  h += '<h3>Jahresvorsatz (freiwillig)</h3><div class="seg" role="group" aria-label="Jahresvorsatz">' + VORS.map(([k, n]) => '<button data-vors="' + k + '" aria-pressed="' + ((st.vorsatz || '') === k) + '">' + n + '</button>').join('') + '</div>';
   h += '<h3>Einträge</h3>' + (all.length ? '<ul class="jlist">' + all.map((e) => '<li><em>' + fmt(e.d) + '</em><div>' + e.html + '</div>' + (e.i != null ? '<button class="mini" data-jdel="' + e.i + '" aria-label="Eintrag löschen">×</button>' : '') + '</li>').join('') + '</ul>' : '<div class="note">Noch keine Einträge.</div>');
   return h;
 };
-const openJour = () => modal(jourHTML(), (el) => { bindJForm(el, openJour); el.querySelectorAll('[data-jdel]').forEach((b) => { b.onclick = () => { JOUR.splice(+b.dataset.jdel, 1); save(); refresh(true); openJour(); }; }); });
+const postkarteExport = () => {
+  try {
+    const src = gartenBild(0, 0, Math.max(GARD.lawn.w, GARD.lawn.d) * 1.25), im = new Image();
+    im.onload = () => {
+      const c = document.createElement('canvas'); c.width = 640; c.height = 440; const g = c.getContext('2d');
+      g.fillStyle = TOPF.papier; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(im, 24, 24, 592, 358);
+      g.fillStyle = TOPF.tinte; g.font = 'bold 20px Manrope, sans-serif'; g.fillText((GARD.name || REG.n) + ' · ' + jahrT(st.year), 24, 414);
+      g.font = '14px Manrope, sans-serif'; g.fillStyle = TOPF.schiefer; g.fillText(fmt(Math.floor(st.day)) + ' · ' + REG.n, 440, 413);
+      c.toBlob((b) => { if (b) download('wachstum-postkarte.png', b, 'image/png'); toast('Postkarte gespeichert.'); });
+    };
+    im.src = src;
+  } catch (e) { toast('Postkarte konnte gerade nicht erstellt werden.'); }
+};
+const openJour = () => modal(jourHTML(), (el) => {
+  bindJForm(el, openJour);
+  el.querySelectorAll('[data-jdel]').forEach((b) => { b.onclick = () => { JOUR.splice(+b.dataset.jdel, 1); save(); refresh(true); openJour(); }; });
+  el.querySelectorAll('[data-vors]').forEach((b) => { b.onclick = () => { st.vorsatz = b.dataset.vors || null; save(); openJour(); }; });
+  const pk = el.querySelector('[data-postkarte]'); if (pk) pk.onclick = () => postkarteExport();
+});
 ACT.jour = openJour;
 let dlNS = null; (async () => { try { dlNS = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dlNS = null; } })();
 const download = async (filename, data, type) => {
@@ -24685,7 +24743,12 @@ const mintSpread = (y) => {
 const checkDaily = (d) => {
   if (!SIM) return;
   const hk = harvestByK(cells, NSTART, d), tot = Object.values(hk).reduce((s, v) => s + v, 0);
-  Object.keys(hk).forEach((k) => { if (CROP[k] && hk[k] > 0.02 && !st.seeds[k]) { st.seeds[k] = st.year; toast('Neu in deiner Samensammlung: ' + nmK(k)); } });
+  Object.keys(hk).forEach((k) => { if (CROP[k] && hk[k] > 0.02) { if (!st.seeds[k]) { st.seeds[k] = st.year; toast('Neu in deiner Samensammlung: ' + nmK(k)); } else { st.seedGen = st.seedGen && typeof st.seedGen === 'object' ? st.seedGen : {}; const g = st.seedGen[k] || [st.seeds[k], 1]; if (st.year > g[0]) st.seedGen[k] = [st.year, g[1] + 1]; } } });
+  { const b0 = st.beob && typeof st.beob === 'object' ? st.beob : (st.beob = {}), di = dI(d);
+    if (!b0.blight && cells.some((c) => c.hs[di] > 0.03)) b0.blight = st.year;
+    if (!b0.drought && cells.some((c) => wAt(c, d) < 0.28)) b0.drought = st.year;
+    if (!b0.louse && BEDS.some((b) => b._ap && b._ap[di] > 0.25)) b0.louse = st.year;
+    if (!b0.slug && cells.some((c) => c.sd[di] > 0.1 && phaseOf(c, d))) b0.slug = st.year; }
   cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k]) st.seeds[p.k] = st.year; }));
   if (tot > 0.05) goal('ernte1'); if ((hk.T || 0) > 0.05) goal('tomate'); if (tot >= 10) goal('kg10'); if (tot >= 40) goal('kg40');
   const dd = dI(d); if (d > seas('tonneZielVon') && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd]) goal('tonne');
@@ -24699,7 +24762,7 @@ const checkDaily = (d) => {
 const collAll = () => {
   const ks = ORDALL.filter((k) => CROP[k] && kultListe().includes(k)), got = ks.filter((k) => st.seeds[k]);
   let h = '<div class="kicker">' + got.length + ' von ' + ks.length + ' Kulturen · ' + Object.keys(st.goals).length + ' von ' + GOALS.length + ' Zielen</div><h2 id="dlgT">Samensammlung und Ziele</h2><div class="seeds">';
-  ks.forEach((k) => { const has = st.seeds[k], c = CROP[k], w = WIN[k]; h += '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><b>' + (has ? c.n : '???') + '</b>' + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>Licht: ' + (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten') + '</span><span>' + (SEEDNOTE[k] || '') + '</span>' + (VAR[k] ? '<span class="vnote">Neue Sorten: ' + VAR[k].map((v) => v.n.replace(/^[^‚]*‚|‘$/g, '')).join(', ') + '</span>' : '') + '<em>seit ' + has + '</em>' : '<span>noch nicht geerntet</span>' + (VAR[k] ? '<span>Die Samentüte bringt ' + VAR[k].length + ' neue ' + (VAR[k].length > 1 ? 'Sorten' : 'Sorte') + '</span>' : '')) + '</div>'; });
+  ks.forEach((k) => { const has = st.seeds[k], gen = has && st.seedGen && st.seedGen[k] ? st.seedGen[k][1] : 1, c = CROP[k], w = WIN[k]; h += '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><b>' + (has ? c.n : '???') + '</b>' + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>Licht: ' + (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten') + '</span><span>' + (SEEDNOTE[k] || '') + '</span>' + (VAR[k] ? '<span class="vnote">Neue Sorten: ' + VAR[k].map((v) => v.n.replace(/^[^‚]*‚|‘$/g, '')).join(', ') + '</span>' : '') + '<em>' + (gen > 1 ? 'Eigene Saat · ' + gen + '. Gen.' : 'seit ' + has) + '</em>' : '<span>noch nicht geerntet</span>' + (VAR[k] ? '<span>Die Samentüte bringt ' + VAR[k].length + ' neue ' + (VAR[k].length > 1 ? 'Sorten' : 'Sorte') + '</span>' : '')) + '</div>'; });
   h += '</div><div class="btnrow"><button class="btn ghost" data-act="gaeste">Aus deinen anderen Gärten</button></div>' + reiserBank() + '<h3>Ziele</h3><ul class="czQ ch">' + GOALS.map((g) => czGoalLi(g[0])).join('') + '</ul>';
   modal(h);
 };
@@ -25072,6 +25135,9 @@ const nbBody = (tab, x) => {
     const done = list.filter((g) => !!st.goals[g[0]]).length;
     h += '<h3>' + esc(label) + ' · ' + done + ' von ' + list.length + '</h3><small class="nbSub">' + esc(sub) + '</small><ul class="czQ ch">' + list.map((g) => czGoalLi(g[0])).join('') + '</ul>';
   });
+  const bMap = [['blight', 'Krautfäule beobachtet', 'Feuchte Blätter bei 15–25 °C fördern Pilzsporen; frühes Abzupfen bremst sie.'], ['drought', 'Trockenheit beobachtet', 'Mulch hält die Feuchte länger im Boden und schützt die Wurzeln.'], ['louse', 'Blattläuse beobachtet', 'Nützlinge wie Marienkäfer folgen mit etwas Verzug; Blühpflanzen locken sie an.'], ['slug', 'Schneckenfraß beobachtet', 'Abends absammeln, trocken halten oder Igel einladen hilft dauerhaft.']];
+  const bDone = bMap.filter(([k]) => st.beob && st.beob[k]);
+  if (bDone.length) h += '<h3>Beobachtet im Garten · ' + bDone.length + ' von ' + bMap.length + '</h3><ul class="czQ ch">' + bDone.map(([k, t, x]) => '<li class="yes"><i></i><div><b>' + esc(t) + '</b><span>' + esc(x) + '</span></div></li>').join('') + '</ul>';
   return h;
 };
 const naturBuch = (tab, x) => {
@@ -26414,6 +26480,7 @@ const sfx = (what, pose) => {
   else if (k === 'pick') { noise(t, 0.15, 'lowpass', 600, 0.8, 0.08); tone(t, 150, 90, 0.12, 0.06); }
   else if (k === 'clank') [523, 1361, 2207, 3011].forEach((f, i) => tone(t + (i % 2) * 0.01, f, f * 0.99, 0.5 - i * 0.08, 0.025, 'sine', 0.002));
 };
+const sndPlatz = () => { if (!st.sound || !AC || AC.state !== 'running') return; const t = AC.currentTime; tone(t, 145, 78, 0.09, 0.045, 'triangle', 0.003); noise(t, 0.06, 'lowpass', 480, 0.7, 0.035); };
 let catT = 0, catVis = false;
 const klangTick = (t) => {
   if (!AC) return; musTick();
@@ -26972,7 +27039,7 @@ const loop = (now) => {
   const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; // das erste Bild kann einen Zeitstempel von vor dem Start tragen: nie rückwärts, sonst springt der Tag
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
   if (st.speed > 0 && !wDrag && tourI < 0) { const mit = isCozy() || amHeute(); st.day += st.speed * dt * festTakt(); if (st.day >= 366) { st.day = 1; holdTime(); newYear(); } else if (mit) heutSetz(); }
-  if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; const vorTag = lastDay; lastDay = Math.floor(st.day); updWheel(); if (tourI < 0) nutzTag(lastDay, first || vorTag > lastDay); if (st.speed > 0 && !first && tourI < 0) { ukNeuerTag(lastDay); hNeuerTag(lastDay); thTag(lastDay); roboTag(lastDay); nbTag(lastDay); zweckTag(lastDay); haltTick(); checkDaily(lastDay); festTag(lastDay); geschTag(lastDay); ereigTag(lastDay); if (isCozy()) czDay(lastDay); else if (czSkip) czSkipDay(lastDay); raffTag(lastDay); } }
+  if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; const vorTag = lastDay; lastDay = Math.floor(st.day); updWheel(); if (tourI < 0) nutzTag(lastDay, first || vorTag > lastDay); if (st.speed > 0 && !first && tourI < 0) { ukNeuerTag(lastDay); hNeuerTag(lastDay); thTag(lastDay); roboTag(lastDay); nbTag(lastDay); zweckTag(lastDay); haltTick(); checkDaily(lastDay); festTag(lastDay); geschTag(lastDay); ereigTag(lastDay); if (isCozy()) czDay(lastDay); else if (czSkip) czSkipDay(lastDay); raffTag(lastDay); if (st.tagFuerTag && !czSkip && st.speed > 0 && st.speed < 1) setSpeed(0); } }
   if (holdSp != null) holdCheck(); tempoZeig(); updScare(); updGriffe(); if (typeof updDeko === 'function') updDeko(); if (objAt) { if ((st.lvl !== 'garden' && !(objAt.k === 'fig' && isCozy())) || st.gedit) objClose(); else objPlace(); }
   refresh(); try { czFrame(); } catch (e) { if (!czErr++) console.error(e); }
   if (now - lastSave > 5000) { lastSave = now; save(); }

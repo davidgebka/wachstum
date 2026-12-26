@@ -310,6 +310,8 @@ const sfx = (what, pose) => {
   else if (k === 'pick') { noise(t, 0.15, 'lowpass', 600, 0.8, 0.08); tone(t, 150, 90, 0.12, 0.06); }
   else if (k === 'clank') [523, 1361, 2207, 3011].forEach((f, i) => tone(t + (i % 2) * 0.01, f, f * 0.99, 0.5 - i * 0.08, 0.025, 'sine', 0.002));
 };
+// Leises Aufsetzgeräusch beim Stellen und Verschieben (A6)
+const sndPlatz = () => { if (!st.sound || !AC || AC.state !== 'running') return; const t = AC.currentTime; tone(t, 145, 78, 0.09, 0.045, 'triangle', 0.003); noise(t, 0.06, 'lowpass', 480, 0.7, 0.035); };
 // in jedem Bild: Musik planen, Katze, Hummeln, Mäher
 let catT = 0, catVis = false;
 const klangTick = (t) => {

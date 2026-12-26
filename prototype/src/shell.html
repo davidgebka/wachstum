@@ -18,6 +18,11 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:var(--s-text)/1.45 Manrope,system-ui,sans-serif;overflow:hidden}
+body.grossText{--s-klein:14px;--s-neben:15px;--s-text:16px;--s-gross:18px;--s-titel:22px;--s-kopf:26px}
+body.ruhig *,body.ruhig *::before,body.ruhig *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+body.cbPat .meter i u,body.cbPat .tankbar i{background-image:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,.35) 4px,rgba(255,255,255,.35) 7px)}
+.warumC{display:inline-block;margin:2px 0}.warumC summary{cursor:pointer;color:var(--ink);font-weight:600;list-style:none}.warumC summary::-webkit-details-marker{display:none}.warumC summary::before{content:"▸ ";color:var(--haupt)}.warumC[open] summary::before{content:"▾ "}.warumC>div{margin:4px 0 6px;padding:6px 10px;border-radius:var(--e-klein);background:var(--karte)}
+.eineFehlt{display:block;color:var(--haupt);font-weight:800;font-size:var(--s-klein);margin-top:2px}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
 body{--pw:clamp(388px,29vw,436px)}#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) var(--pw)}

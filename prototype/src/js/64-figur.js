@@ -458,7 +458,7 @@ const toolM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, 
 const chrTool = new THREE.Mesh(chrGeo, toolM); chrTool.visible = false; scene.add(chrTool); STYLE.brett(chrTool);
 const toolTx = {};
 const texTool = (k, m) => { const tk = k + m; return toolTx[tk] || (toolTx[tk] = spriteTex(CW, CH, (g) => drawTool(g, k, m))); };
-const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHRH = 1.95; // Bildhöhe in Metern mit Platz für den Hut; die Figur selbst misst rund 1,70 m (Etappe F2)
 const FIG = { x: 0, z: 0, path: [], face: 1, back: false, pose: 'idle', t: 0, goal: '', look: null, act: null, queue: null, ripeT: 0, idle: 0, slow: false, blink: 0, carry: null, jacket: false, ia: null, mow: null, iaT: 0, walked: 0 };
 // Arbeit zeigen: hinlaufen, dann die passende Haltung. Die Wirkung kam vorher schon über CMD.

@@ -96,7 +96,17 @@ const tischDialog = () => {
 };
 ACT.tisch = () => tischDialog();
 // ---- Rezeptkarte (Vorratskorb und Gartenbuch) und das Rezept zum Nachkochen zu Hause ----
-const rcpKarte = (own, [id, nm, z]) => { const ok = !!st.rcp[id], K = ok && REG.kueche && REG.kueche[id], n = (GARD.koch || {})[id]; return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + (zutatDa(own, k, q) || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('') + '</span>' + (n ? '<small>' + n + '-mal gekocht</small>' : '') + (K ? '<button class="btn ghost" data-act="rezept" data-swap data-id="' + id + '">Nachkochen</button>' : '') + '</div>'; };
-const rezeptDialog = (id) => { const K = REG.kueche && REG.kueche[id]; if (!K) return; modal('<div class="kicker">Zum Nachkochen, für vier Personen</div><h2 id="dlgT">' + esc(rcpName(id)) + '</h2><h3>Zutaten</h3><ul class="rezL">' + K[0].map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul><h3>So geht es</h3><ol class="rezL">' + K[1].map((t) => '<li>' + esc(t) + '</li>').join('') + '</ol><div class="btnrow"><button class="btn ghost" data-act="coll" data-swap>Alle Rezepte</button></div>'); };
+const rcpKarte = (own, [id, nm, z]) => {
+  const ok = !!st.rcp[id], K = ok && REG.kueche && REG.kueche[id], n = (GARD.koch || {})[id];
+  const miss = Object.entries(z).filter(([k, q]) => !zutatDa(own, k, q)).map(([k]) => nmK(k));
+  return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + (zutatDa(own, k, q) || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('') + '</span>' + (miss.length === 1 ? '<small class="eineFehlt">Nur 1 Zutat fehlt: ' + esc(miss[0]) + '</small>' : '') + (n ? '<small>' + n + '-mal gekocht</small>' : '') + (K ? '<button class="btn ghost" data-act="rezept" data-swap data-id="' + id + '">Nachkochen</button>' : '') + '</div>';
+};
+const rezeptDialog = (id) => {
+  const K = REG.kueche && REG.kueche[id], R0 = rcpVon(id); if (!K) return;
+  const planK = R0 ? Object.keys(R0[2] || {}).find((k) => CROP[k] && !isPerennial(k) && vorratVon(k) < (R0[2][k] || 0) - 0.001) : null;
+  modal('<div class="kicker">Zum Nachkochen, für vier Personen</div><h2 id="dlgT">' + esc(rcpName(id)) + '</h2><h3>Zutaten</h3><ul class="rezL">' + K[0].map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul><h3>So geht es</h3><ol class="rezL">' + K[1].map((t) => '<li>' + esc(t) + '</li>').join('') + '</ol><div class="btnrow">' + (planK && isCozy() ? '<button class="btn" data-plan="' + esc(planK) + '">' + esc(nmK(planK)) + ' im nächsten Beet einplanen</button>' : '') + '<button class="btn ghost" data-act="coll" data-swap>Alle Rezepte</button></div>', (el) => {
+    const bp = el.querySelector('[data-plan]'); if (bp) bp.onclick = () => { zuDlg(); ACT.czWishGo({ dataset: { ch: bp.dataset.plan } }); };
+  });
+};
 ACT.rezept = (el) => rezeptDialog(el.dataset.id);
 OBJX.push({ k: 'tisch', mesh: () => (tischDa() && !st.roots && tischB.children.length ? tischB : null), def: () => (tischDa() ? { t: REG.tisch.n, i: tischVoll() ? tellerTxt(tischVoll()) + ' stehen bereit.' : 'Gerade leer.', a: [['auf', 'Decken', true]] } : null), tipp: () => tischDialog() });

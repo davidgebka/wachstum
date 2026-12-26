@@ -15,7 +15,8 @@ const plS = () => {
   if (!P.ks.includes(st.sel) || P.ks.some((k) => !cells[k] || cells[k].b !== c.b)) P.ks = plFeld(c, P.wie);
   return P;
 };
-const plOrt = (P, b) => { const n = P.ks.length; return beetN(b) + ', ' + (n === b.cells.length ? 'ganz' : n + (n === 1 ? ' Feld' : ' Felder')); };
+const zehrerTxt = (k) => (!k || !NREQ[k] ? '' : NREQ[k] >= 12 ? 'Starkzehrer' : NREQ[k] >= 6 ? 'Mittelzehrer' : 'Schwachzehrer');
+const plOrt = (P, b) => { const n = P.ks.length, z = P.x ? zehrerTxt(P.x) : ''; return beetN(b) + ', ' + (n === b.cells.length ? 'ganz' : n + (n === 1 ? ' Feld' : ' Felder')) + (z ? ' · ' + z : ''); };
 // Neuer Plan für ein Feld: x ab Tag a. Was dann noch wächst, wird abgeräumt; was erst nach der neuen Kultur beginnt, bleibt.
 const planAb = (c, x, a, o) => {
   const out = []; c.plan.forEach((p) => { if (endOf(p) <= a) out.push(p); else if (p.a < a) out.push(Object.assign({}, p, { stop: a })); });

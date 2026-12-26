@@ -46,11 +46,30 @@ const darstHtml = () => {
       + '<h3>Farbwerte bearbeiten (' + baseCols.length + ')</h3><div class="dsEditGrid" id="dsEdit">' + swEdit + '</div>'
       + '<div class="dsActions"><button type="button" class="btn" id="dsApply">Übernehmen &amp; neu laden</button><button type="button" class="btn ghost" id="dsReset">Zurücksetzen</button><button type="button" class="btn ghost" id="dsCopy">JSON kopieren</button></div>' : '')
     + '<p class="dsHint">Jede Region hat ihre eigenen Farben; Garten, Kleidung und Oberfläche richten sich danach. Eine andere Palette gilt in allen Regionen. Änderungen speichern den Garten und laden die Seite neu.</p>'
+    + '<h3>Lesbarkeit &amp; Bewegung</h3>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsRuhig"' + (PROFILE.ruhig ? ' checked' : '') + '><span>Ruhige Bewegung</span></label>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsGross"' + (PROFILE.grossText ? ' checked' : '') + '><span>Größere Schrift</span></label>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsCb"' + (PROFILE.cbPat ? ' checked' : '') + '><span>Farbenblind-Muster bei Ansichten</span></label>'
+    + '<h3>Kurz anhalten beim Vorspulen</h3>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkE"' + (skipStopPref().ernte ? ' checked' : '') + '><span>Erste Ernte</span></label>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkF"' + (skipStopPref().frost ? ' checked' : '') + '><span>Frostwarnung</span></label>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="dsTft"' + (st.tagFuerTag ? ' checked' : '') + '><span>Tag für Tag (hält nach jedem Tag an)</span></label>'
     + '<h3>Technik</h3><p class="dsHint" id="dsTechnik">' + esc(darstTechnik()) + '</p></div>';
 };
+const applyA11y = () => {
+  REDUCE = !!PROFILE.ruhig || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.toggle('ruhig', !!PROFILE.ruhig);
+  document.body.classList.toggle('grossText', !!PROFILE.grossText);
+  document.body.classList.toggle('cbPat', !!PROFILE.cbPat);
+};
+applyA11y();
 ACT.darst = () => modal(darstHtml(), (el) => {
   const draftCustom = Object.assign({}, STYLE.paletteCustom || {});
   let draftN = STYLE.paletteMaxN || 0;
+  const sw = (id, key) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE[key] = c.checked; applyA11y(); save(); }; };
+  sw('#dsRuhig', 'ruhig'); sw('#dsGross', 'grossText'); sw('#dsCb', 'cbPat');
+  [['#dsSkE', 'ernte'], ['#dsSkF', 'frost']].forEach(([id, k]) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE.skipStop = Object.assign(skipStopPref(), { [k]: c.checked }); save(); }; });
+  const tft = el.querySelector('#dsTft'); if (tft) tft.onchange = () => { st.tagFuerTag = tft.checked; save(); };
   el.querySelectorAll('#dsBild button').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') darstNeu(() => { if (b.dataset.v) localStorage.setItem('wachstum-bild', b.dataset.v); else localStorage.removeItem('wachstum-bild'); }); }; });
   el.querySelectorAll('#dsPal button').forEach((b) => {
     b.onclick = () => {
