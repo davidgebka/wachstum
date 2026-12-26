@@ -231,6 +231,13 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   if (!P.fehler.length) console.log(`  OK  Farbtopf: ${P.anzahl} Farben, keine festen Topffarben außerhalb`);
 }
 
+// Jeder Waldbaum in WALD braucht eine Kronenform in WALDKRONE (60b-wald-bild.js)
+{
+  const wb = read('60b-wald-bild.js'), m = wb.match(/const WALDKRONE = \{([\s\S]*?)\n\};/), wk = new Set([...(m ? m[1] : '').matchAll(/^\s*([a-z0-9_]+):/gm)].map((x) => x[1])), fehlt = keys('WALD').filter((k) => !wk.has(k));
+  if (fehlt.length) bad(`WALDKRONE missing WALD entries: ${fehlt.join(', ')}`);
+  else ok(`WALDKRONE covers all ${keys('WALD').length} WALD trees`);
+}
+
 // Kein Code außerhalb der Pakete kennt eine Region beim Namen (Etappe Y3): Was anders aussieht oder wirkt, steht als Feld im Paket oder als Form
 // in einem Katalog. Ausgenommen sind die Weltkarte, das Feld reg der Standorte und Süddeutschland als Grundlage, von der alle erben.
 {

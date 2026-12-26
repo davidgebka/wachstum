@@ -14112,7 +14112,10 @@ const WALDKRONE = {
   goetterbaum: [[0, 0, 0.42, 1, 0.8, 'schirm'], [-0.48, 0.2, 0.1, 0.62, 0.58, 'schirm'], [0.5, -0.16, 0.2, 0.72, 0.56, 'schirm']],
   gleditschie: [[0, 0, 0.35, 1, 0.85, 'schirm'], [-0.5, -0.1, 0.05, 0.5, 0.6, 'haenge'], [0.5, 0.2, 0.1, 0.55, 0.6, 'haenge']],
   ahuejote: [[0, 0, 0, 0.42, 0.95, 'busch'], [0, 0, 0.26, 0.7, 1, 'busch'], [0, 0, 0.54, 0.9, 0.86, 'oval'], [0, 0, 0.76, 1, 0.5, 'kegel']],
-  steineiche: [[0, 0, 0, 1, 1, 'kugel']]
+  steineiche: [[0, 0, 0, 1, 1, 'kugel']],
+  gummiakazie: [[0, 0, 0.55, 1, 0.9, 'schirm'], [-0.52, 0.14, 0.34, 0.68, 0.64, 'schirm'], [0.48, -0.16, 0.4, 0.72, 0.6, 'schirm']],
+  wuestendattel: [[0, 0, 0.25, 1, 0.82, 'rund'], [-0.46, 0.18, 0.1, 0.62, 0.56, 'busch'], [0.48, -0.12, 0.14, 0.66, 0.54, 'busch']],
+  schirmakazie: [[0, 0, 0.68, 1, 1.0, 'schirm'], [-0.6, 0.12, 0.56, 0.86, 0.72, 'schirm'], [0.58, -0.14, 0.58, 0.88, 0.7, 'schirm']]
 };
 const waldKoerper = (T, t, H) => {
   const W = WALD[t.k], s0 = W.stamm * H, R = Math.max(0.3, W.breit * H), rT = 0.018 + 0.017 * H, rnd = kroneRnd(131 + (+t.id.slice(1) || 1) * 977), oben = s0 + (H - s0) * 0.45, base = new THREE.Vector3(0, s0 * 0.85, 0);
@@ -14138,7 +14141,7 @@ const waldBau = (T, t, H) => {
 };
 const waldZeigen = (d) => waldListe().flatMap((t) => {
   const T = TREES3[t.id] || baumTraeger(t), H = waldGeo(t, d).H, key = [t.k, Math.round(H * 20), st.year - t.y < 3].join(); T.t = t; T.g.position.set(t.x, terraceY(t.x, t.z), t.z);
-  if (key !== T.key) { T.key = key; waldBau(T, t, H); } waldLook(T, t.k, d);
+  if (key !== T.key) { waldBau(T, t, H); T.key = key; } waldLook(T, t.k, d);
   return waldKugeln(d).filter((q) => q[0] === t.x && q[1] === t.z).map(([x, z, cy, r]) => ({ x, z, cy, r, H, T }));
 });
 const waldModell = (k) => { const m = () => new THREE.MeshPhongMaterial({ flatShading: true, shininess: 0, specular: SZC.ohneGlanz }), T = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.rinde), crownM: m(), lightM: m(), blosM: lam(OBSTK.rinde) }; waldBau(T, { id: 'W5', k }, 6); waldLook(T, k, 200); T.g.scale.setScalar(0.2); return T.g; };
