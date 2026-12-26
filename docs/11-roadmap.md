@@ -29,7 +29,7 @@
 | **Q** | [Aus dem vierten Spieletest](#etappe-q--aus-dem-vierten-spieletest) | ✅ 25.12. |
 | **9** | Xochimilco, Chinampas (1490) | ✅ 26.12. (`v0.88`), Davids Spieltest steht aus |
 | **K** | [Aus dem siebten Spieletest](#etappe-k--aus-dem-siebten-spieletest) (95–128) in vier Teilen | ✅ `v0.91` bis `v0.94` |
-| **10–17** | Havanna 2000, Levante, Widou 2010, Kerala 1960, Kenia 2070, Anden, Aotearoa, Amazonas 1952 ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
+| **10–17** | Widou 2010, Levante, Havanna 2000, Kerala 1960, Kenia 2070, Anden, Aotearoa, Amazonas 1952 ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
 
@@ -273,16 +273,16 @@ Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELW
 | 7 | **Island**, Gróðurhús ✅ | 2030 | man spielt drinnen; Klima unter Dach, Erdwärme, Kunstlicht |
 | 8 | **New York**, Community Garden ✅ | 1970 | Brachfläche, Kisten, Hydrant; Schutt räumen, Boden aufbauen, mit Nachbarn teilen und tauschen. Das Klima ähnelt Süddeutschland und trägt das Spiel nicht allein |
 | 9 | **Xochimilco**, Chinampas ✅ | 1490 | Inselbeete im Kanal, Schlamm als Dünger, fast kein Gießen |
-| 10 | **Havanna**, Dachgarten | 2000 | Kreislauf auf dem Dach: Küchenreste, Kaninchen, Hühner, Würmer, Töpfe. Grenze ist die Traglast des Dachs, Gegner die Sommerhitze; Ziel ist der Tausch im Haus |
+| 10 | **Widou Thiengoly**, Senegal | 2010 | Gemeinschaftsgarten von Frauen im Sahel an der Grünen Mauer: ein Tiefbrunnen für Beete und Herden, Wasser teilen |
 | 11 | **Levante**, syrisch-orthodoxer Klostergarten | 1010 | Hochtal mit kaltem Winter und wenig Regen; Wasser aus dem Kanal nur an bestimmten Tagen, damit es kein zweites Ligurien wird |
-| 12 | **Widou Thiengoly**, Senegal | 2010 | Gemeinschaftsgarten von Frauen im Sahel an der Grünen Mauer: ein Tiefbrunnen für Beete und Herden, Wasser teilen |
+| 12 | **Havanna**, Dachgarten | 2000 | Kreislauf auf dem Dach: Küchenreste, Kaninchen, Hühner, Würmer, Töpfe. Grenze ist die Traglast des Dachs, Gegner die Sommerhitze; Ziel ist der Tausch im Haus |
 | 13 | **Kerala** | 1960 | Stockwerke: Palme, Banane, Pfeffer, Gemüse |
 | 14 | **Kenia** | 2070 | Solarpunk, in Kenia verwurzelt: zwei Regenzeiten, Solardächer über den Beeten (Strom und Schatten gegen Licht), Pflanztürme, Wasser aus Nebel und Sand, Teilen mit der Nachbarschaft |
 | 15 | **Anden**, am Ufer des Titicacasees | 800 (Tiwanaku) | Hochbeete zwischen Wassergräben (*waru waru*), die nachts vor Frost schützen; **neue Wassermechanik:** Der See speist die Gräben, sein Stand steigt und fällt übers Jahr (zu wenig Wasser: kein Frostschutz, zu viel: Beete überflutet); Sorten mischen statt wetten; *chuño* (Kartoffeln gefriertrocknen); gegenseitige Hilfe (*ayni*); eine Ernte im Jahr, Südhalbkugel |
 | 16 | **Aotearoa**, Māra Kai | 1660 | Südhalbkugel, Steinmulch, Lagergrube, Mondkalender |
 | 17 | **Amazonas**, Flussgarten auf Stelzen, Brasilien | 1952 | Der Fluss steigt und fällt jedes Jahr um mehrere Meter: Kräuter in alten Kanus und Kästen auf Pfählen, Aussaat am Ufer bei Niedrigwasser. Quellen geprüft (26.12.): Die 1950er tragen |
 
-Das sind 14 Regionen (E40 und E41, ersetzt die Grenze von elf aus E34). Von 1960 bis 2030 hat jedes Jahrzehnt einen Garten, mit dem Amazonas schon ab 1950. **Die Reihenfolge hat David am 26.12. bestätigt.** Für alle acht liegt ein Dossier vor ([Übersicht](regionen/README.md)). Die Empfehlungen darin sind grundsätzlich bestätigt (E41); vor dem Bau wird nur noch gefragt, was neu auftaucht.
+Das sind 14 Regionen (E40 und E41, ersetzt die Grenze von elf aus E34). Von 1960 bis 2030 hat jedes Jahrzehnt einen Garten, mit dem Amazonas schon ab 1950. **Die Reihenfolge hat David am 26.12. bestätigt**, danach Widou und Havanna getauscht. Für alle acht liegt ein Dossier vor ([Übersicht](regionen/README.md)). Die Empfehlungen darin sind grundsätzlich bestätigt (E41); vor dem Bau wird nur noch gefragt, was neu auftaucht.
 
 ### Island (Etappe 7) ✅
 
