@@ -120,7 +120,8 @@ const toolSatz = () => {
 // Passt das Beet noch dazu? Kompost reicht nur für das, was im Haufen liegt
 const toolDazu = (bs, b) => { if (!b || bs.includes(b) || !toolGeht(toolArm, b) || (toolArm === 'comp' && bs.concat(b).reduce((s, q) => s + compNeed(q), 0) > heapLeft(today()))) return false; bs.push(b); return true; };
 const zugAn = (e) => { if (!toolArm || !isCozy() || st.lvl !== 'garden' || ptrs.size || toolZug || e.button === 2 || e.shiftKey) return false; toolZug = { id: e.pointerId, bs: [], x: e.offsetX, y: e.offsetY }; zugWeiter(e); return true; };
-const zugWeiter = (e) => { if (!toolZug || e.pointerId !== toolZug.id) return false; toolZug.x = e.offsetX; toolZug.y = e.offsetY; const c = pick(e.offsetX, e.offsetY); if (c && toolDazu(toolZug.bs, c.b)) { toolSatz(); applyCam(); } return true; };
+const zugWeiter = (e) => { if (!toolZug || e.pointerId !== toolZug.id) return false; const { x, y } = toolZug, dx = e.offsetX - x, dy = e.offsetY - y, n = Math.max(1, Math.min(16, Math.ceil(Math.hypot(dx, dy) / 14))); let neu = false; // auch, was ein schneller Wisch überspringt
+  for (let i = 1; i <= n; i++) { const c = pick(x + dx * i / n, y + dy * i / n); if (c && toolDazu(toolZug.bs, c.b)) neu = true; } toolZug.x = e.offsetX; toolZug.y = e.offsetY; if (neu) { toolSatz(); applyCam(); } return true; };
 // Ein zweiter Finger heißt: den Garten verschieben oder zoomen, nicht auswählen
 const zugZwei = () => { if (!toolZug) return; ptrs.set(toolZug.id, { x: toolZug.x, y: toolZug.y }); toolZug = null; toolSatz(); applyCam(); };
 const zugEnde = (e) => { if (!toolZug || e.pointerId !== toolZug.id) return false; const bs = toolZug.bs; toolZug = null; if (bs.length) toolViele(bs); else { const c = pick(e.offsetX, e.offsetY); toolUse(toolArm, c && c.b); toolSatz(); applyCam(); } return true; };
