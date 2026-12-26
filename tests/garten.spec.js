@@ -269,6 +269,7 @@ test('Am Komposthaufen „auf ein Beet“ wählen, dann Beet antippen', async ({
   await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
   await page.evaluate(() => window.__api.objOpen('heap')); await page.click('#objMenu [data-o=comp]');
   await expect(page.locator('#placeBar')).toBeVisible();
+  await ruhe(page); // das Menü geht zu, der Garten gleitet nach
   const to = await page.evaluate(() => window.__api.bedXY(2));
   await page.mouse.click(to.x, to.y);
   await ruhe(page);
