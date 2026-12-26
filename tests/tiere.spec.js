@@ -87,9 +87,9 @@ test('Tiere sind gezeichnet und zu sehen, die Katze lässt sich über ihr Menü 
   await tapAt(page, await page.evaluate(() => window.__api.faunaAt('cat')));
   // Antippen öffnet das Katzenmenü (Willy ist verschmust)
   await expect(page.locator('#objMenu')).toContainText('Willy');
-  await page.click('#objMenu [data-o=cpet]');
-  await expect.poll(() => page.evaluate(() => window.__api.fauna().cat.st)).toMatch(/wait|pet/);
-  await expect.poll(() => page.evaluate(() => window.__api.fauna().cat.st), { timeout: 9000 }).toBe('pet');
+  // in jedem Bild nachsehen, schon vor dem Klick: mit schneller Uhr dauert das Streicheln keine Sekunde
+  const gekrault = page.waitForFunction(() => window.__api.fauna().cat.st === 'pet', null, { polling: 'raf', timeout: 9000 });
+  await page.click('#objMenu [data-o=cpet]'); await gekrault;
   expect(await page.evaluate(() => !!window.__st.goals.katze)).toBeTruthy();
   expect(errors).toEqual([]);
 });
