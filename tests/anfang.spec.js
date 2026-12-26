@@ -138,8 +138,8 @@ test('Tutorial „Vesper machen“: Schritt zeigt den Garten, Tipp auf die Figur
   expect(await page.evaluate(() => window.__st.lvl)).toBe('garden');
   await ruhe(page);
   const vesper = page.locator('#objMenu button', { hasText: 'Vesper machen' });
-  // die Figur kann zwischen Zielen und Tippen weitergehen: dann neu zielen
-  await expect(async () => { const q = await figPunkt(page); expect(q).not.toBeNull(); await page.mouse.click(q[0], q[1]); await expect(vesper).toBeVisible({ timeout: 1500 }); }).toPass({ timeout: 20000 });
+  // der pulsierende Ring liegt über der Figur und öffnet ihr Menü; geht sie zwischen Zielen und Tippen weiter: neu zielen
+  await expect(async () => { const q = await page.locator('#figZeig').boundingBox({ timeout: 1000 }); await page.mouse.click(q.x + q.width / 2, q.y + q.height / 2); await expect(vesper).toBeVisible({ timeout: 1500 }); }).toPass({ timeout: 20000 });
   // auch im Zeitraffer: der Befehl stellt auf langsam und die Figur macht Pause, das Tutorial geht weiter
   await page.evaluate(() => { window.__st.speed = 1; });
   await vesper.click({ force: true }); // Knopf pulsiert im Tutorial
