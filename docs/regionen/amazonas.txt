@@ -1,0 +1,123 @@
+STECKBRIEF, ENTWURF (26.12.2026)
+Arbeitskürzel: ama. Stand: mit Bleistift vorgemerkt (David, 26.12.2026), Platz am Ende der Reihe.
+Kennzeichen: [B] belegt, Seite gelesen · [S] nur Suchtreffer, Seite nicht gelesen · [G] geschätzt oder eigene Idee · [U] ungeklärt. Es ist Vorarbeit (Phase 1 aus ABLAUF.md): keine Fragerunde, kein Bau.
+
+Idee: Ein Garten am großen Fluss, um 1953. Der Fluss steigt acht Monate und fällt vier; du folgst dem Wasser mit den Beeten, und wenn es kommt, zieht der Garten auf Stelzen.
+Ort und Zeit: Flussinsel im Überschwemmungsland (várzea) des Amazonas bei Manaus, Vorbild Ilha do Careiro. Startjahr-Vorschlag 1952: Das zweite Spieljahr bringt dann das Rekordhochwasser von 1953.
+Trägt das Jahrzehnt? Ja. Drei Belege greifen ineinander: Wagleys Feldforschung von 1948 (Alltag, Kräuterkasten auf Stelzen), die Pegelreihe Manaus (1953) und die Aufsätze über die Gärten auf Careiro.
+Grundriss (Entwurf): vorn Ufer und Boot, dann hohe Uferkrone mit Haus auf Pfählen und Obstbäumen, dahinter fallendes Land in drei Stufen bis zur nassen Weide. Kein Zaun ums Ganze.
+Eigene Mechanik: 1. Der Pegel ist die Uhr: Land taucht Streifen für Streifen auf und wird gleich bepflanzt. 2. Der jirau, ein Kasten auf Stelzen, trägt Kräuter und Setzlinge durch die Flut. 3. Das Hochwasser düngt.
+Wer nichts tut: Unreifes in der untersten Stufe wird vom Wasser geholt; was du hochgestellt hast, bleibt. Kein Verlust an Haus, Tier oder Mensch.
+Zweck der Ernte: Essen, Hausapotheke, Tausch mit dem Händlerboot und ein Heiligenfest, für das alle etwas mitbringen. Kein Geld; im Begleittext steht, dass viele beim Händler verschuldet waren.
+
+1 FLUSS UND LAND
+- Auf Careiro steigt das Wasser 8 Monate und fällt 4. Höchststand meist zweite Juniwoche, Tiefststand September bis Dezember [B: Guillaumet u. a. 1993].
+- Rekorde am Pegel Manaus 1903–1999: Hochwasser 1953 mit 29,69 m, damals das höchste; Tiefstand 1963 mit 13,65 m. 1953 schwankte der Pegel um 12,62 m, 1952 um 12,44 m [B: Nunes de Mello und Barros 2001]. Spätere Jahre lagen höher, die Reihe endet 1999.
+- 1953 zerstörte auf Careiro einen großen Teil der Pflanzungen, vor allem der Dauerkulturen [B: Bahri 1993]. Das gehört in den Begleittext.
+- Stufen auf Careiro [B: Guillaumet u. a. 1993]:
+
+| Stufe | trocken im Jahr | was dort wächst |
+|---|---|---|
+| Uferkrone | meist immer | Haus, Obstgarten, Küchenbeete, Kräuter, Hühner, Mehlhaus |
+| 25–27 m | 11 Monate | Maniok, dazu Bohne, Kürbis, Gurke, Okra |
+| unter 25 m | 8–10 Monate | Weide |
+| unterste Stufe | unter 8 Monate | Mais, Strandbohne, Gemüse, Jute |
+
+- Bananen stehen am Rand des Obstgartens, brauchen Licht und sterben bei hoher Flut zuerst. Kakao, Kautschukbaum, Açaí, Genipapo und Ingá vertragen Wasser besser; Avocado ist sehr empfindlich und steht teils auf künstlichen Hügeln [B: Bahri 1993].
+- Der Fluss bricht Ufer ab und baut neues Land an [B: ebenda]. Im Spiel höchstens als Erzählung [G].
+
+2 DER GARTEN AUF STELZEN
+- 1948 stand hinter fast jedem Haus in Itá ein flacher Kasten auf Stelzen, jirau genannt, mit Heilkräutern: „die Hausapotheke“ [B: Wagley 1953, S. 249]. Itá ist ein Deckname für eine Kleinstadt am unteren Amazonas, nicht Careiro.
+- Heute heißt er auch canteiro suspenso: 1,0–1,2 m breit, 20 cm tief, Länge frei, Löcher im Boden, so hoch wie die höchste Flut; gefüllt mit Flusserde und Mist oder morschem Holz (paú) [B: Kano und Gentil 2017].
+- Darin: Frühlingszwiebel, Koriander, Langer Koriander (chicória, Eryngium foetidum), Blattkohl, Maxixe-Gurke, Chili, Salat, Paprika, Tomate [B: ebenda, heutige Liste].
+- Manioksteckhölzer kommen über die Flut auf hohes Land oder auf ein Gestell auf Pfählen; trotzdem geht oft etwas verloren [B: Guillaumet].
+- Alte Kanus dienen als Beet, am Boden oder aufgehängt [B: Portal Amazônia, heutiger Text]. Für die 1950er: [U].
+
+3 GARTENJAHR (Várzea) [B: Kano und Gentil; Guillaumet; dazu eigene Zuordnung G]
+
+| Zeit | Wasser | Arbeit |
+|---|---|---|
+| Aug–Okt | fällt | ab August Aussaat im Kasten, dann Reihe um Reihe hinter dem Wasser her auspflanzen; Mais, Süßkartoffel, Bohnen |
+| Nov–Jan | niedrig | Haupternte Gemüse, weiter nachsäen |
+| Feb–Apr | steigt | Maniok und Mais ernten, bevor das Wasser da ist; Stecklinge hochlegen |
+| Mai–Jul | hoch | Kräuter und Gemüse im Kasten, Obst, Fischen, Mehl rösten, Feste |
+
+Auf der höheren terra firme ist es umgekehrt: Brandrodung Juni bis August, brennen September/Oktober, pflanzen Ende Oktober bis Dezember [B: Wagley S. 67–68]. Nicht vermischen.
+
+4 KLIMA MANAUS, 1991–2020
+| | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Mittel °C | 26,6 | 26,6 | 26,6 | 26,7 | 27,0 | 27,3 | 27,5 | 28,2 | 28,6 | 28,5 | 28,0 | 27,2 |
+| Höchst °C | 31,3 | 31,1 | 31,2 | 31,3 | 31,5 | 31,9 | 32,5 | 33,6 | 34,1 | 34,0 | 33,0 | 32,0 |
+| Tiefst °C | 23,6 | 23,6 | 23,7 | 23,7 | 23,9 | 23,8 | 23,7 | 24,1 | 24,5 | 24,6 | 24,4 | 24,0 |
+| Regen mm | 306 | 297 | 321 | 331 | 233 | 117 | 67 | 56 | 79 | 114 | 188 | 254 |
+| Feuchte % (Raster) | 87 | 89 | 89 | 89 | 89 | 89 | 86 | 80 | 74 | 73 | 78 | 84 |
+| Wind m/s in 2 m (Raster) | 0,6 | 0,7 | 0,7 | 0,6 | 0,6 | 0,7 | 0,7 | 0,7 | 0,7 | 0,6 | 0,6 | 0,6 |
+| Sonnenenergie kWh/m² am Tag (Raster) | 4,4 | 4,4 | 4,4 | 4,3 | 4,2 | 4,6 | 4,9 | 5,2 | 5,2 | 5,0 | 4,6 | 4,3 |
+| Verdunstung mm am Tag (gerechnet) | 3,3 | 3,3 | 3,3 | 3,2 | 3,0 | 3,2 | 3,5 | 3,8 | 4,1 | 4,0 | 3,6 | 3,3 |
+Station: Wetterdienst INMET, gelesen in https://en.wikipedia.org/wiki/Manaus. Raster: NASA POWER, Mittel 1991–2020 (https://power.larc.nasa.gov, Abruf 26.12.2026), Rasterwerte, keine Messstation. Die Verdunstung (Grasverdunstung ET0) habe ich daraus nach Penman-Monteith gerechnet [G]. Vor dem Bau mit Open-Meteo und PVGIS abgleichen; beide waren am 26.12. nicht nutzbar (Tagesgrenze, gesperrte Umleitung).
+Vergleichsorte: Parintins (1981–2010, https://en.wikipedia.org/wiki/Parintins), Santarém nur Raster.
+Achtung: Regenzeit und Hochwasser fallen nicht zusammen. Es regnet am meisten im April, das Wasser steht im Juni am höchsten.
+
+5 PFLANZEN
+| Pflanze | Name | Saat / Pflanzung | Ernte | Beleg |
+|---|---|---|---|---|
+| Maniok | mandioca, macaxeira | Steckholz, sobald Land frei ist | 4–6 Monate (várzea) | Guillaumet |
+| Mais | milho | hinter dem Wasser her | „4–6 Monate“ | Guillaumet |
+| Süßkartoffel | batata-doce | gleich nach dem Wasser, auf Dämmen | [U] | Guillaumet |
+| Augenbohne | feijão-caupi | wie Süßkartoffel | [U] | Guillaumet |
+| Kürbis | jerimum | Aug–Okt [G] | [U] | Guillaumet, Wagley |
+| Wassermelone | melancia | Aug–Okt [G] | [U] | Guillaumet, Wagley |
+| Maxixe | maxixe | Aug–Okt [G] | [U] | Guillaumet, Kano |
+| Okra | quiabo | Aug–Okt [G] | [U] | Guillaumet |
+| Frühlingszwiebel | cebolinha | Kasten, ganzjährig | laufend | Kano |
+| Koriander | coentro | Kasten, ganzjährig | [U] | Kano |
+| Langer Koriander | chicória | Kasten, ganzjährig | laufend | Kano |
+| Chili | pimenta | Kasten, Beet | [U] | Kano, Wagley |
+| Basilikum | manjericão | Kasten | laufend | Wagley |
+
+Bäume auf Careiro, gezählt in sechs Gärten [B: Bahri, Tabelle 1]: Kakao, Açaí, Kautschukbaum, Mango, Cashew, Zitrus, Guave, Cupuaçu, Stachelannone (graviola), Kokos, Jambo, Ingá, Avocado, Abiu, Bacaba, Biribá, Kalebassenbaum (cuia), Genipapo, Papaya, Pitomba, Pfirsichpalme (pupunha), Taperebá, Urucum. Zählung um 1989, Arten für die 1950er plausibel [G].
+Größere Gemüseflächen für den Markt in Manaus sind laut Guillaumet eine junge Entwicklung. 1948 bemerkte Wagley, dass in Itá kaum Gemüse für den eigenen Tisch angebaut wurde, fast nur Maniok, dazu „nebenbei“ Bohnen, Kürbis, Chili, Melonen (S. 282–283). Ein bunter Hausgarten ist also eine freundliche Zuspitzung, der Kräuterkasten nicht.
+
+6 TIERE
+Häufige Vögel heute (GBIF, Umkreis Manaus): Rabengeier, Bischofstangare, Trauerkönigstyrann, Bentevi, Palmentangare, Hauszaunkönig, Gelbbürzelkassike, Rotbauchara, Weißbrusttukan, Glattschnabelani, Fahlbrustdrossel, Mangrovereiher. Aga-Kröte. Säuger: Dreifingerfaultier, Amazonasdelfin, Mantelaffe (Manaus).
+Am Haus um 1948: einzelne Hühner, selten Enten, wenige Schweine [B: Wagley S. 283].
+Blattschneiderameisen als Gartenplage nennt Wagley [B]. Weitere Schädlinge: Lourd u. a. 1993 über Pflanzenkrankheiten auf Careiro liegt vor (archive.org amazoniana-12-3-4-565-576), noch nicht ausgewertet.
+
+7 ALLTAG, FEST, KÜCHE [B: Wagley 1953, wenn nicht anders vermerkt]
+- Hängematten statt Betten; Hütten mit Palmdach; kleine Petroleumlampen; Kaffee in kleinen Tassen; Nähmaschine als Stolz des Hauses; oft barfuß. In kleinen Orten kaum Strom.
+- Sommer (trocken) ist Zeit für Garten, Besuch und Feste; Winter hält die Leute im Haus.
+- Feste: heiliger Antonius im Juni, heiliger Benedikt im Dezember, das größte. Tanz die ganze Nacht, Kinder schlafen in Hängematten am Rand. Nachbarn helfen sich reihum beim Roden, der Gastgeber gibt das Essen.
+- Seit 1943 sprühte der Gesundheitsdienst DDT gegen Malaria. Nur im Begleittext.
+- Maniokmehl (farinha): schälen, reiben, im langen Korbschlauch (tipiti) auspressen, sieben, auf der Kupferplatte rösten; ein Paar braucht für 30 kg einen Tag. Roh ist bittere Maniok giftig: immer sagen.
+Gerichte mit Beleg: farinha, beiju (Maniokfladen), Ente in tucupi, Açaí-Saft, Süßes und Kaffee zum Fest (Wagley); tacacá mit jambu und Trockengarnelen, gewürzt mit alfavaca und chicória (https://en.wikipedia.org/wiki/Tucupi). Es fehlen rund 18 Rezepte mit Mengen und geprüfter Quelle.
+
+8 GAB ES DORT NOCH NICHT / GEHÖRT NICHT HINEIN
+Folie, PET-Flaschen, Schattennetz, Motorpumpe, Hydroponik (alles in heutigen Texten der Quellen) [G]; Verbundbrücken und Schnellstraßen; Handy. Außenbordmotoren: [U]. Jute wird seit dem Krieg angebaut, stark 1950–1970 [B: Guillaumet].
+
+9 HEIKLES
+Kautschukzeit und Schuldsystem der Händler; Armut und Krankheit (nicht romantisieren); Menschen gemischter Herkunft, die Bezeichnung caboclo kann abwertend sein [G]; Wagleys Wortwahl zu Herkunft und Klasse ist von 1953 und wird nicht übernommen. Heilkräuter nie mit Heilversprechen. Faultier, Delfin und Ara werden nicht gehalten.
+
+10 ÜBERSCHNEIDUNG
+Xochimilco hat ebenfalls Wasser, Boot und Schlamm. Der Unterschied: Dort steht das Wasser still, hier wandert es 12 Meter. Die Regionen sollten nicht nacheinander kommen; das ist durch den Platz am Ende gegeben.
+
+11 FRAGEN AN DAVID, mit Empfehlung
+1 Startjahr 1952, damit 1953 im zweiten Jahr kommt? Empfehlung: ja, als Höhepunkt mit Vorwarnung, nicht als Strafe.
+2 Ort Careiro (Fluss, Pegel, Bäume belegt) oder Itá (Alltag belegt)? Empfehlung: Careiro, Alltag aus Itá übernehmen und das im Gartenbuch sagen.
+3 Kommt im ersten Jahr nur eine normale Flut? Empfehlung: ja, Höhe wechselt danach leicht.
+4 Hauptsache Kasten oder wandernde Beete? Empfehlung: wandernde Beete, der Kasten rettet durch den Winter.
+5 Mehlhaus mit tipiti als Bauteil? Empfehlung: ja, das ist die Verwertung dieser Region.
+6 Bleibt die Region? Empfehlung: ja. Die Belege sind besser als erwartet.
+
+12 OFFEN
+Erntezeiten fast aller Gemüse; Rezepte; Sprüche in amazonischem Portugiesisch; Schädlinge; Sternbergs Buch über Careiro („A água e o homem na várzea do Careiro“, 1956) ist die wichtigste ungelesene Quelle; Museu Goeldi und UFAM-Arbeiten noch nicht gelesen.
+
+QUELLEN (gelesen, wenn nicht anders vermerkt; lange Texte in Auszügen)
+Wagley, C. (1953): Amazon Town. https://archive.org/details/in.gov.ignca.7708 (automatisch erkannter Text, Tippfehler möglich)
+Guillaumet, J.-L. u. a. (1993): Os sistemas agrícolas na Ilha do Careiro. Amazoniana 12, 527–550. https://archive.org/details/amazoniana-12-3-4-527-550
+Bahri, S. (1993): Les systèmes agroforestiers de l'île de Careiro. Amazoniana 12, 551–563. https://archive.org/details/amazoniana-12-3-4-551-563
+Nunes de Mello, J. A. und Barros, W. G. (2001): Pegel des Rio Negro 1903–1999, Zusammenfassung. https://www.scielo.br/j/aa/a/KH8cBzrnZSQTSppFSB55Bjg/?lang=pt
+Kano, C. und Gentil, D. (2017): Cultivo de hortaliças em várzeas amazônicas. https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1084229/1/4900.pdf
+Embrapa, Documentos 156: Gemüsebau im Amazonasgebiet. https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1138597/1/Doc156.pdf
+Portal Amazônia: Fünf Arten von Hausgärten. https://portalamazonia.com/amazonia/conheca-cinco-tipos-de-hortas-caseiras/
+Vogel- und Tierzahlen: https://www.gbif.org, Abfrage über api.gbif.org, 26.12.2026

@@ -5,6 +5,29 @@ STATUS: Rohfassung aus Google Docs, 17. Dezember 2026. Offen vor Einbau:
 - Entscheidungen 14.1 bis 14.4 (Standort, Niederschlag, Schriftbild, Liturgie-Umfang)
 - Arabische Sätze durch arabischsprachige Redaktion prüfen
 
+NACHGETRAGEN AM 26.12.2026 (Kennzeichen: [B] belegt, [G] geschätzt, [U] ungeklärt)
+Die Monatswerte für an-Nabk, die bisher fehlten, stehen jetzt hier. FAO-Werte, Zeitraum dort nicht genannt, nicht als 1991–2020 gesichert.
+| | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Mittel °C an-Nabk, 1.333 m | 3,0 | 4,1 | 7,0 | 11,3 | 15,5 | 20,2 | 22,2 | 22,2 | 18,3 | 14,3 | 9,1 | 5,3 |
+| Höchst °C an-Nabk | 7,9 | 9,5 | 13,1 | 17,7 | 22,7 | 27,8 | 30,2 | 30,6 | 26,3 | 21,5 | 15,0 | 10,6 |
+| Tiefst °C an-Nabk | -1,2 | -0,7 | 1,2 | 4,5 | 8,1 | 12,0 | 13,8 | 14,3 | 11,1 | 8,0 | 4,1 | 1,0 |
+| Regen mm an-Nabk | 26 | 21 | 13 | 16 | 11 | 1 | 0 | 0 | 2 | 12 | 18 | 24 |
+| Höchst °C Homs 1952–2004 | 11,1 | 13,0 | 16,6 | 21,6 | 27,0 | 30,8 | 32,3 | 32,8 | 31,3 | 26,9 | 19,1 | 12,5 |
+| Tiefst °C Homs 1952–2004 | 2,8 | 3,3 | 5,6 | 9,2 | 13,0 | 17,1 | 19,8 | 20,1 | 17,5 | 12,7 | 7,0 | 3,8 |
+| Regen mm Homs 1952–2004 | 95 | 76 | 56 | 33 | 13 | 3 | 0 | 0 | 2 | 21 | 48 | 81 |
+| Feuchte % (Raster) | 74 | 69 | 62 | 52 | 43 | 34 | 32 | 36 | 41 | 48 | 60 | 72 |
+| Wind m/s in 2 m (Raster) | 2,3 | 2,3 | 2,4 | 2,2 | 2,3 | 2,4 | 2,3 | 1,9 | 1,9 | 1,8 | 1,9 | 2,1 |
+| Sonnenenergie kWh/m² am Tag (Raster) | 2,4 | 3,2 | 4,7 | 6,0 | 7,2 | 8,0 | 7,9 | 7,2 | 6,0 | 4,4 | 3,1 | 2,3 |
+| Verdunstung mm am Tag (gerechnet) | 1,1 | 1,6 | 2,6 | 3,9 | 5,5 | 6,9 | 7,3 | 6,3 | 4,9 | 3,2 | 1,8 | 1,1 |
+Quellen: https://en.wikipedia.org/wiki/Al-Nabek (nach FAO), https://en.wikipedia.org/wiki/Homs (nach WMO). Rasterzeilen: an-Nabk. Raster: NASA POWER, Mittel 1991–2020 (https://power.larc.nasa.gov, Abruf 26.12.2026), Rasterwerte, keine Messstation. Die Verdunstung (Grasverdunstung ET0) habe ich daraus nach Penman-Monteith gerechnet [G]. Vor dem Bau mit Open-Meteo und PVGIS abgleichen; beide waren am 26.12. nicht nutzbar (Tagesgrenze, gesperrte Umleitung).
+Jahressummen: an-Nabk 144 mm, Homs 429 mm. Damit klärt sich 14.2: Für Homs gilt die feuchtere Größenordnung (WMO), die trockene Reihe (208–239 mm) passt nicht zur WMO-Tabelle.
+Empfehlung zu 14.1: an-Nabk. Wenig Regen, Winterfrost und kühle Nächte machen Zisterne und Wasserzeit zur Hauptsache; das Kloster Mar Musa mit den Fresken liegt dort.
+Empfehlung zu 14.3: Estrangela, wie im Dossier für die Fresken in Mar Musa beschrieben. Vor dem Bau eine Inschrift mit Abbildung suchen [U].
+Empfehlung zu 14.4: Fasten- und Marienfeste zeigen sich in Küche und Kalender, sie verbieten und erzwingen nichts.
+Häufige Vögel heute (GBIF, nur 3.208 Funde, also dünn): Haubenlerche, Isabellsteinschmätzer, Grünfink, Bluthänfling, Nebelkrähe, Wiedehopf, Turmfalke, Steinkauz, Amsel, Steinsperling, Grauammer, Brillengrasmücke; auf dem Zug Schwarzstorch und Schreiadler. Lurche: Seefrosch.
+Weiter offen: Belegspalte in Abschnitt 3, schwache Quellen, arabische Sätze, Wortlaut der Inschriften, Rezepte mit Mengen.
+
 Recherche-Dossier: Syrisch-orthodoxer Klostergarten im mittelalterlichen Levante
 Dieses Dossier dokumentiert die historische, klimatische, botanische und alltagskulturelle Grundlage für einen syrisch-orthodoxen Klostergarten im Gartenspiel (Arbeitstitel „wachstum“). Als Ziel-Epoche wird das frühe bis hohe Mittelalter von ca. 1000 bis 1250 (späte Abbasiden- über Zangiden- bis Ayyubidenzeit) festgelegt, da für diesen Zeitraum die stärkste Überlieferung syrisch-orthodoxer Klöster, Wandmalereien und Inschriften im syrischen Kernland vorliegt. Als konkrete Referenzstandorte dienen das Qalamoun-Gebirge (Raum an-Nabk / Dayr Mār Mūsā al-Ḥabašī), das Damaskus-Umland (als Klimareferenz und Wasserbau-Vergleich) sowie der Raum Homs. Aussagen ohne direkten Quellenbeleg sind ausdrücklich als „(nicht belegt)“ gekennzeichnet; neu formulierte Spieltexte tragen die Markierung „[Eigene Formulierung]“.
 0. Kurzfassung und Leitidee

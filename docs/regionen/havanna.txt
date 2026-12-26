@@ -1,0 +1,142 @@
+STECKBRIEF, ENTWURF (26.12.2026)
+Arbeitskürzel: hav. Stand: Vorarbeit. Platz 1 der neuen Regionen (E40), als Nächstes nach Xochimilco.
+Kennzeichen: [B] belegt, Seite gelesen · [S] nur Suchtreffer, Seite nicht gelesen · [G] geschätzt oder eigene Idee · [U] ungeklärt. Es ist Vorarbeit (Phase 1 aus ABLAUF.md): keine Fragerunde, kein Bau.
+
+Idee: Ein flaches Dach in Havanna, 2000. In alten Behältern wachsen Kräuter, Gemüse und Wein; Kaninchen und Hühner fressen Reste aus der Nachbarschaft, ihr Mist füllt die Töpfe.
+Ort und Zeit: Dach eines Wohnhauses im Stadtteil Cerro, Startjahr 2000. Das Dach ist erfunden, die Vorbilder sind echt.
+Grundriss (Entwurf): Dachfläche wie bei Nelson, 136 m² [B: LEISA 2005], also etwa 8 × 17 m [G]. Vorn an der Mauer Tröge und Töpfe, in der Mitte Weinlaube mit Tisch, an der Schattenseite Ställe, eine schwache Ecke, die leer bleibt, Treppe oder Leiter, Wassertank.
+Eigene Mechanik: 1. Der Kreis: Reste von Nachbarn → Futter → Mist → Wurmkiste → Erde → Ernte → Nachbarn. 2. Das Dach trägt nur ein bestimmtes Gewicht, nasse Erde wiegt mehr. 3. Hitze: Laube und Ranken geben Schatten.
+Wer nichts tut: Der Kreis stockt, Töpfe werden mager. Zu Schweres lässt sich einfach nicht hinstellen. Vor dem Sturm Töpfe in den Windschatten, sonst knickt etwas und wird neu gesät.
+Zweck der Ernte: Tausch im Haus und einmal im Monat gemeinsames Kochen. Maß: wie viele Nachbarn etwas bringen und etwas mitnehmen. Kein Geld.
+Gilt hier nicht: Rasen, Obstwiese, Boden umgraben, Teich, Frost, Heizen.
+
+FRAGEN AN DAVID, mit Empfehlung
+1 Gewicht des Daches zeigen? Empfehlung: ja, als einfache Tragkarte in drei Farben, ohne Kilo.
+2 Tiere: Kaninchen, Meerschweinchen, Hühner? Empfehlung: Kaninchen und Hühner, sonst wird das Dach voll.
+3 Was geschieht mit den Kaninchen? Empfehlung: im Spiel nur Mist und Gesellschaft, das Gartenbuch sagt, dass sie dort gegessen wurden.
+4 Hurrikan? Empfehlung: ja, selten, mit einem Tag Vorwarnung und Nachbarschaftshilfe.
+5 Wasser: Tank füllt sich nur an manchen Tagen? Empfehlung: ja, das ist die ehrliche Grenze der Stadt.
+6 Politik? Empfehlung: Mangel im Gartenbuch erklären, keine Parolen.
+7 Ausflug zu den Parzellen am Meer? Empfehlung: später.
+
+NACHGETRAGEN AM 26.12.2026
+Klima Havanna (Casa Blanca), 1991–2020
+| | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Mittel °C | 22,2 | 22,4 | 23,7 | 24,8 | 26,1 | 27,0 | 27,6 | 27,9 | 27,4 | 26,1 | 24,5 | 23,0 |
+| Höchst °C | 26,5 | 27,2 | 28,5 | 29,8 | 30,8 | 31,6 | 32,3 | 32,4 | 31,8 | 30,5 | 28,6 | 27,2 |
+| Tiefst °C | 19,3 | 19,4 | 20,3 | 21,6 | 23,0 | 24,1 | 24,4 | 24,5 | 24,1 | 23,4 | 21,8 | 20,3 |
+| Regen mm | 56 | 59 | 54 | 58 | 120 | 168 | 125 | 145 | 176 | 140 | 82 | 58 |
+| Feuchte % (Station) | 78 | 77 | 76 | 74 | 76 | 79 | 79 | 79 | 81 | 80 | 79 | 79 |
+| Feuchte % (Raster) | 75 | 72 | 68 | 66 | 67 | 73 | 72 | 74 | 77 | 77 | 75 | 76 |
+| Wind m/s in 2 m (Raster) | 3,7 | 3,6 | 3,8 | 3,6 | 3,3 | 2,9 | 2,8 | 2,8 | 2,8 | 3,5 | 3,8 | 3,6 |
+| Sonnenenergie kWh/m² am Tag (Raster) | 3,7 | 4,6 | 5,6 | 6,4 | 6,5 | 6,1 | 6,4 | 6,1 | 5,4 | 4,6 | 3,8 | 3,5 |
+| Verdunstung mm am Tag (gerechnet) | 3,2 | 3,8 | 4,8 | 5,7 | 5,8 | 5,3 | 5,6 | 5,3 | 4,6 | 4,0 | 3,5 | 3,0 |
+Für die Feuchte gilt die Station. Raster: NASA POWER, Mittel 1991–2020 (https://power.larc.nasa.gov, Abruf 26.12.2026), Rasterwerte, keine Messstation. Die Verdunstung (Grasverdunstung ET0) habe ich daraus nach Penman-Monteith gerechnet [G]. Vor dem Bau mit Open-Meteo und PVGIS abgleichen; beide waren am 26.12. nicht nutzbar (Tagesgrenze, gesperrte Umleitung).
+Häufige Vögel heute (GBIF, Havanna): Haussperling, Kubatrupial (Dives atroviolaceus), Türkentaube, Rotfußdrossel, Truthahngeier, Spottdrossel, Kubasmaragdkolibri, Sperlingstäubchen, Kubasegler, im Winter Palmenwaldsänger und Schnäpperwaldsänger, Buntfalke, Glattschnabelani, Braunpelikan. Lurche: Kubalaubfrosch, Gewächshausfrosch. Fledermäuse häufig. Türkentaube um 2000 in Havanna: Einwanderung ab den 1990ern [G], prüfen.
+Gab es dort 2000 noch nicht oder kaum: Smartphone, WLAN-Plätze, LED-Lampen, Solarpaneele auf Wohnhäusern, bunte Neuwagen [G]; privates Handy [U].
+
+OFFEN
+Leben auf den Dächern genau im Jahr 2000; Haus, Möbel und Kleidung mit Bildquelle; zweite Quelle für den Klub der Dachgärtner; 22–26 Rezepte mit Mengen (sechs Gerichte sind belegt, zwei geschätzt); Gewicht nasser Erde und Tragkraft; kubanische Redensarten; zwei weitere Klimastandorte.
+
+AUSFÜHRLICHES DOSSIER (Stand Bericht „Gartenkulturen heute“, 26.12.2026)
+
+**Warum das Jahr 2000?** Die schlimmste Not war vorbei, die Gärten blieben. In Havanna gab es im November 2000 noch 7944 kleine Parzellen; viele Leute hatten aufgehört, weil es wieder mehr zu kaufen gab [B: [Cruz und Sánchez 2001/2003](https://idrc-crdi.ca/sites/default/files/openebooks/104-3/index.html)]. Das Buch der kubanischen Stiftung FANJ ist meine wichtigste Quelle.
+
+**Wer und wozu?** Zwei echte Dächer sind das Vorbild:
+- **Justo** lernte Mitte der 1990er bei der FANJ Permakultur (Gärtnern in Kreisläufen) und gründete 1997 mit anderen den *Club de los Azoteros*, den Klub der Dachgärtner. Anfangs waren es etwa 15 Dächer, 2010 waren es 23. Sie teilen Saatgut, Wissen und Futter [B: [GrowingWiser 2010](https://wiseupworld.blogspot.com/2010/06/cuba-patio-de-justo-2.html), ein Blog nach einem Besuch; keine zweite Quelle gefunden].
+- **Nelson Aguilar** hält im Cerro auf 136 m² Dach Kaninchen, Meerschweinchen und 15 Hühner und zieht Gemüse und Kräuter [B: [LEISA 2005](https://leisa-al.org/web/revista/volumen-21-numero-03/granja-diversificada-en-una-azotea-de-la-habana/), Nelson ist Mitautor].
+
+**Achtung beim Jahr:** Nelsons Tierhaltung begann erst Ende 2002. Für 2000 belegt ist der Klub, nicht dieser genaue Kreislauf. Beete und Geflügel auf einem Dach gab es schon 1992 [B: CNPE S. 27, siehe unten]. Das Dach im Spiel ist erfunden [G].
+
+**Mechanik: Der Kreis auf dem Dach.** Küchenreste, Orangenschalen vom Markt und Gras aus Nachbargärten werden Futter. Die Meerschweinchen fressen, was bei den Kaninchen herunterfällt. Mist düngt die Töpfe und füttert Würmer, die Würmer füttern die Hühner. Übriger Mist geht an andere Gärtner [B: LEISA 2005].
+- *Die Grenze ist das Dach.* Bei Justo ist die hintere Hälfte zu schwach und bleibt leer; Architekten hatten vor schweren Bäumen auf altem Mauerwerk gewarnt [B: GrowingWiser]. Im Spiel trägt jede Fläche nur ein bestimmtes Gewicht, nasse Erde wiegt mehr [G]. Zu viel geht einfach nicht, nichts stürzt ein.
+- *Der Gegner ist die Sommerhitze.* Rankende Maracuja kühlt die Ställe [B: LEISA]. Stadtgärten spannen Schattennetze auf, die man vor einem Hurrikan schnell abnimmt [B: Handbuch S. 84, für 2000 nicht gesichert]. Justos Weinlaube soll das Haus darunter um bis zu 8 °C kühlen [B: GrowingWiser, Eigenangabe].
+- *Was misslingt:* Fehlt ein Nachbar als Futterquelle, stockt der Kreis. Du suchst eine andere, wie Nelson.
+- *Sturm:* Gemüse, Bohnen, Mais und Bananen knicken fast immer, Maniok oft. Süßkartoffel und Okra halten besser, Guave und Orange am besten. Kleine Stadtgärten verloren 2017 bei Irma alles und säten schnell neu [B: [Vázquez 2021](https://celia.agroeco.org/wp-content/uploads/2021/11/Vazquez-21-ResilienciaAE-huracan-Irma.pdf)]. Töpfe kannst du vorher in den Windschatten ziehen [G].
+
+**Zweck und Maß.** Der **Tausch im Haus**: Wie viele Nachbarn bringen etwas und nehmen etwas mit? Belegt sind Eier als Geschenk, Tausch gegen Hilfe und Mist für andere Gärtner [B: LEISA]. Der Klub lud jeden Monat zum Probieren ein und erreichte über das Kochen auch Leute, die sich für Permakultur nicht interessierten [B: GrowingWiser]. Das ergibt ein Fest pro Monat.
+
+**Ausflugsziel: die Parzellen „El Paraíso“ am Meer.** In Habana del Este bebauen im Jahr 2000 53 Leute 40 Parzellen, 8,6 ha Staatsland, kostenlos zur Nutzung. Aus gesammelten Steinen bauten sie etwa 5 km Mauern. Wegen Salz, Wind und wenig Wasser wachsen dort vor allem Obst, Kochbananen und Maniok. Sie tauschen und verschenken lieber, als zu verkaufen; Maniok und Kochbanane bleiben zu Neujahr zuerst in der Familie [B: Cruz und Sánchez].
+
+**Bauen aus dem, was da ist.** Beete aus Ziegeln, Holz oder Dachpfannen [B: CNPE S. 27], Pflanzrinnen „vor allem auf Dächern“ [B: Handbuch S. 16], Hüllen alter Rettungsinseln als Tröge [B: GrowingWiser], Ställe, Tränken und Futtermühle selbst gebaut [B: LEISA]. Wurmkisten für Küchenreste stehen im Haus oder Hof [B: Handbuch S. 172].
+
+**Zwei Bücher, die ich als PDF von dir habe, deshalb ohne Link:**
+- **Handbuch:** „Manual técnico para organopónicos, huertos intensivos y organoponía semiprotegida“, INIFAT und ACTAF, Havanna, 6. Auflage 2007. Anbaubuch für Stadtgärten vom staatlichen Agrarinstitut. Die erste Auflage erschien 2000, also im Spieljahr (S. 11). Ob die Zahlen dort schon gleich waren: [U]. Es rechnet mit Beeten von 30 cm Tiefe (S. 16), nicht mit Töpfen.
+- **CNPE:** „Con nuestros propios esfuerzos“, Sammelbuch der kubanischen Streitkräfte, Dezember 1992. Erfolge darin sind Eigenangaben.
+
+**Gute Nachbarn** [B: Handbuch S. 80 und 89]. Mischkultur und Fruchtfolge gibt es im Spiel schon. Für Kuba passen diese Paare:
+
+| Pflanze | verträgt sich mit | verträgt sich nicht mit |
+|---|---|---|
+| Tomate | Zwiebel, Petersilie, Möhre, Salat, Radieschen, Mangold, Schnittlauch | Kopfkohl |
+| Gurke | Salat, Radieschen, Zwiebel, Bohne | – |
+| Bohne | Möhre, Gurke, Kohl und den meisten Gemüsen | Knoblauch, Zwiebel |
+| Knoblauch, Zwiebel | Rote Bete, Salat, Tomate | Bohnen, Erbsen |
+
+Zwischen langsame Pflanzen wie Kohl oder Möhre kommen schnelle wie Salat und Radieschen. An die Beetenden setzt man Studentenblumen, Basilikum und Oregano gegen Schädlinge (S. 84).
+
+**Gartenjahr.** Hauptzeit für Gemüse ist November bis April [B: Cruz und Sánchez]. Saat und Pflanzung folgen dem Handbuch (S. 34–73) [B]. Hitze, Trauben, Hurrikanhilfe und Feste habe ich dazugesetzt [G].
+
+| Monat | Arbeit | Monat | Arbeit |
+|---|---|---|---|
+| Jan | Tomaten und Knoblauch ernten, Salat nachsäen | Jul | letzte gute Zeit für Okra, Laube gibt Schatten |
+| Feb | Tomaten ernten, letzter Blattkohl | Aug | lange Bohnen säen, Trauben, Saatgut trocknen |
+| Mär | Okra und lange Bohnen beginnen | Sep | Anzucht, erster Salat, Töpfe sichern |
+| Apr | beste Zeit für Gurken beginnt | Okt | beste Zeit: Tomate, Knoblauch, Salat, Blattkohl |
+| Mai | letzter gewöhnlicher Salat, Regen beginnt | Nov | Knoblauch bis Monatsmitte, Tomaten pflanzen |
+| Jun | Gurken, Sommersalat eng säen | Dez | reiche Ernte, Fest zum Jahresende |
+
+**Klima Havanna, Casa Blanca, 1991–2020** [B: [Wikipedia-Klimatabelle](https://en.wikipedia.org/wiki/Havana); die Seite des Wetterdienstes INSMET war nicht erreichbar]
+
+| | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Mittel °C | 22,2 | 22,4 | 23,7 | 24,8 | 26,1 | 27,0 | 27,6 | 27,9 | 27,4 | 26,1 | 24,5 | 23,0 |
+| Regen mm | 56 | 59 | 54 | 58 | 120 | 168 | 125 | 145 | 176 | 140 | 83 | 58 |
+
+Sturm im Rückblick: Irene brachte Havanna am 14. Oktober 1999 Böen bis 126 km/h und 120 mm Regen [B: [Wikipedia](https://en.wikipedia.org/wiki/Hurricane_Irene_(1999))]. Kaltfronten im Winter [G].
+
+**Pflanzen.** Vorkommen auf Dächern [B]: **J** Justo, **N** Nelson, **C** Dach von 1992 (CNPE); ohne Buchstaben [G]. **Zeiten mit ✓ stehen im Handbuch (S. 34–73) [B]**, in Klammern die beste Zeit. Die Sorten unterscheiden sich, ich nenne die übliche Spanne. Ohne ✓ sind Zeiten [G].
+
+| Pflanze | Name | Saat oder Pflanzung | Ernte | Q |
+|---|---|---|---|---|
+| Salat | lechuga | ✓ Sep–Mai (Okt–Dez), hitzefeste Sorten ganzjährig | ✓ nach 35–65 Tagen | J |
+| Tomate | tomate | ✓ Sep–Feb (Okt–Dez) | ✓ nach 90–140 Tagen | J, N |
+| Mangold | acelga | ✓ ganzjährig, mag es kühl | ✓ mehrere Schnitte | N |
+| Blattkohl | berza | ✓ Sep–Feb (Okt–Jan) | ✓ nach 70–75 Tagen | N |
+| Milder Chili | ají cachucha | ✓ ganzjährig (Okt–Jan) | ✓ nach 70–80 Tagen | J, N, C |
+| Schnittlauch | cebollino | ✓ ganzjährig (Sorte INIFAT C-1) | ✓ Schnitt alle 30 Tage | J, N, C |
+| Knoblauch | ajo | ✓ 1. Okt–15. Nov | ✓ nach 100–150 Tagen | N, C |
+| Gurke | pepino | ✓ ganzjährig (je nach Sorte, zwei davon Apr–Jun) | ✓ ab 45–50 Tagen | C |
+| Lange Bohne | habichuela china | ✓ ganzjährig (Mär–Aug) | ✓ ab 45–50 Tagen | C |
+| Okra | quimbombó | ✓ ganzjährig (Mär–Jul) | ✓ ab 45–60 Tagen | |
+| Koriander | cilantro | ✓ Sep–Apr | ✓ nach 60 Tagen | C |
+| Kuba-Oregano | orégano francés | ✓ Steckling, ganzjährig | ✓ erster Schnitt nach 7–9 Monaten | J, N, C (Art offen) |
+| Basilikum | albahaca | Okt–Apr | laufend | J, N |
+| Aloe | sábila | Ableger | ganzjährig | N |
+| Zwergzitrone, Guave | limón, guayaba | Kübel | mehrmals | J |
+| Wein | uva | Laube | Jun–Aug | J |
+| Maracuja | maracuyá | Ranke | Jun–Okt | N |
+
+**Tiere.** Kaninchen, Meerschweinchen, Hühner [B: LEISA], Würmer; Eidechsen, Kolibris, Spatzen; Blattläuse, Weiße Fliege, Marienkäfer [G]. In Wirklichkeit werden die Kaninchen gegessen und verkauft. Im Spiel geben sie nur Mist, der Begleittext sagt es ehrlich.
+
+**Acht Gerichte.** Aus CNPE S. 58–66 [B]: Kroketten aus Portulak (aus Havanna), Congrí mit Portulak, Rührei mit Fuchsschwanzblättern, Süßkartoffelbrot, Pizza mit Teig aus Maniok oder Kürbis, Kürbisflan. Dazu Yuca con mojo (Knoblauch-Zitrus-Soße) und Ajiaco (Eintopf mit Knollen) [G].
+
+**Alltag.** Leiter aufs Dach, Hühner im Hof, Kinder spielen unten Baseball, im Haus ist es hoch, dunkel und kühl [B: GrowingWiser]. Viele fahren Rad [B: Cruz und Sánchez]. T-Shirt, Kappe, kleiner süßer Kaffee, Domino, Radio, Händlerrufe; Son und Punto cubano als neue eigene Aufnahmen [G].
+
+**Sprache.** Kubanisches Spanisch, gut prüfbar [G].
+
+**Drei Klischees**
+1. *Oldtimer, Zigarren, Salsa.* Zeigen: Dach, Leiter, Futtermühle, Weinlaube.
+2. *Öko-Paradies.* Auf den großen Staatsflächen wurden auch Obstbäume gefällt und Böden nicht gepflegt, das Buch nennt diese Nutzung „räuberisch“ [B: Cruz und Sánchez].
+3. *Nur Zerfall.* Zeigen: Können, Reparieren, Witz.
+
+**Heikles**
+- *Zeigen:* Wassermangel. In Havanna ging mehr als die Hälfte des Leitungswassers verloren, vor allem durch Lecks [B: Cruz und Sánchez].
+- *Ansprechen:* Mangel und Rationierung; Diebstahl war ein Grund aufzuhören [B: ebenda]. In „El Paraíso“ waren die meisten Gärtner pensionierte Angehörige von Armee und Innenministerium und nur zwei von 53 Frauen [B: ebenda]. Das gehört in den Begleittext, wenn der Ort vorkommt.
+- *Ansprechen:* Private Gärtner standen zwischen eigenen Zielen, Behörden, die Verhalten und Ernte überwachten, und ausländischen Hilfsgruppen. Manche verkauften ihre Ernte illegal [B, aus zweiter Hand: Scarpaci 2013, eine Besprechung von Adriana Premats Buch „Sowing Change“; PDF von dir, DOI 10.1017/S0022216X13001107]. Im Spiel wird nur getauscht, der Begleittext nennt den Rest.
+- *Umstritten:* amtliche Erntemengen, etwa bei [IPS im Februar 2000](https://ipsnoticias.net/2000/02/repeticionciudades-de-america-latina-agricultura-de-la-huerta-a-la-mesa-y-en-medio-de-la-ciudad/). Laut Cruz und Sánchez sind viele Erträge geschätzt, nicht gewogen [B]. Deshalb keine Tonnenzahlen im Spiel.
+- *Lassen:* Parolen, Parteizeichen, Santería als Dekoration, Heilversprechen für Kräuter.
+
+**Lebt das heute noch?** Stadtgärten ja: Eine Studie von 2021 beschreibt vier Gärten in Habana del Este nach dem Hurrikan Irma, darunter „El Pedregal“, der schon im Buch von 2001 vorkommt [B: Vázquez 2021]. Was aus dem Klub der Dachgärtner nach 2010 wurde: [U].
+

@@ -1,0 +1,134 @@
+STECKBRIEF, ENTWURF (26.12.2026)
+Arbeitskürzel: wid. Stand: Vorarbeit. Platz 3 der neuen Regionen (E40).
+Kennzeichen: [B] belegt, Seite gelesen · [S] nur Suchtreffer, Seite nicht gelesen · [G] geschätzt oder eigene Idee · [U] ungeklärt. Es ist Vorarbeit (Phase 1 aus ABLAUF.md): keine Fragerunde, kein Bau.
+
+Idee: Ein Frauengarten im trockenen Weideland des Ferlo, Senegal, 2010. Alles Wasser kommt aus einem Tiefbrunnen, und auch die Herden müssen trinken.
+Ort und Zeit: Widou Thiengoly, Startjahr 2010. Entlang der Grünen Mauer gab es 2010 drei und 2011 zwei weitere Dorfgärten, zusammen fünf; Einnahmen sind seit 2008 verzeichnet [B: Alsobrook 2015, Tabelle 1]. Welches Jahr genau für Widou gilt: [U]. Die genauen Beschreibungen stammen von 2013 und 2014.
+Grundriss (Entwurf): eine Parzelle im eingezäunten Garten von 7 ha, Wasserbecken, Leitung zum Brunnen und zur Tränke, junge Bäume als Windschutz, Schattenbaum mit Matte, Baumschule.
+Eigene Mechanik: 1. Wasser teilen: jeden Morgen zwischen Beet und Tränke. 2. Zwei Zeiten: Gemüse in Wochen, Bäume in Jahren. 3. Mist von den Herden macht Sand fruchtbar.
+Wer nichts tut: weniger Hilfe und weniger Mist an diesem Tag. Kein Tier stirbt, kein Mensch dürstet.
+Zweck der Ernte: gerechte Anteile, ein Korb je Frau und einer für die Gemeinschaft. Kein Geld.
+Gilt hier nicht: Rasen, Teich, Frost, Regentonne in der Trockenzeit.
+
+FRAGEN AN DAVID, mit Empfehlung
+1 Herden als Mitnutzer des Wassers zeigen? Empfehlung: ja, das ist der Kern.
+2 Tropfschläuche oder Kannen? Empfehlung: mit Schläuchen beginnen, die mit der Zeit undicht werden; Flicken lohnt sich.
+3 Bäume: wie langsam? Empfehlung: echt langsam, erst nach Jahren Schatten, dafür jedes Jahr ein sichtbares Zeichen.
+4 Das Ende des echten Gartens erzählen? Empfehlung: ja, ein Satz im Gartenbuch.
+5 Wer spielt? Empfehlung: eine Frau der Montagsgruppe, die anderen kommen als Besuch.
+6 Pulaar-Sprüche, wenn niemand aus dem Ferlo prüft? Empfehlung: nur einzelne belegte Wörter, sonst Deutsch mit Hinweis; widerspricht E7/E9, muss David entscheiden.
+
+NACHGETRAGEN AM 26.12.2026
+Klima Linguère (nächste Station), Vergleich Matam
+| | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Höchst °C Linguère | 32,7 | 35,5 | 37,4 | 39,7 | 40,8 | 39,2 | 35,8 | 34,2 | 34,5 | 37,2 | 36,1 | 33,1 |
+| Tiefst °C Linguère | 16,1 | 17,8 | 18,9 | 21,1 | 22,6 | 24,0 | 24,2 | 24,1 | 23,8 | 22,8 | 19,7 | 16,7 |
+| Regen mm Linguère 1991–2020 | 1 | 1 | 0 | 0 | 1 | 18 | 87 | 152 | 130 | 30 | 0 | 1 |
+| Höchst °C Matam 1991–2020 | 33,8 | 36,6 | 40,0 | 42,7 | 43,7 | 41,6 | 37,5 | 35,4 | 35,9 | 39,3 | 38,3 | 34,9 |
+| Tiefst °C Matam 1991–2020 | 16,4 | 18,8 | 21,5 | 24,8 | 27,6 | 27,9 | 26,0 | 25,0 | 24,8 | 24,8 | 20,8 | 17,5 |
+| Regen mm Matam 1991–2020 | 0 | 0 | 0 | 0 | 2 | 22 | 95 | 147 | 99 | 19 | 0 | 0 |
+| Feuchte % (Raster) | 27 | 27 | 30 | 36 | 38 | 47 | 58 | 67 | 69 | 54 | 37 | 31 |
+| Wind m/s in 2 m (Raster) | 3,5 | 3,7 | 3,7 | 4,1 | 4,2 | 3,9 | 3,6 | 2,8 | 2,3 | 2,2 | 2,7 | 3,2 |
+| Sonnenenergie kWh/m² am Tag (Raster) | 5,3 | 5,9 | 6,7 | 7,1 | 7,0 | 6,6 | 6,3 | 6,1 | 5,9 | 5,8 | 5,3 | 4,9 |
+| Verdunstung mm am Tag (gerechnet) | 6,3 | 7,1 | 7,9 | 8,6 | 8,9 | 8,1 | 6,8 | 5,7 | 5,3 | 5,6 | 5,8 | 5,9 |
+Stationen gelesen in https://en.wikipedia.org/wiki/Lingu%C3%A8re (Regen 1991–2020 von NCEI, Zeitraum der Temperaturen dort nicht angegeben) und https://en.wikipedia.org/wiki/Matam,_Senegal. Rasterzeilen: Widou selbst. Raster: NASA POWER, Mittel 1991–2020 (https://power.larc.nasa.gov, Abruf 26.12.2026), Rasterwerte, keine Messstation. Die Verdunstung (Grasverdunstung ET0) habe ich daraus nach Penman-Monteith gerechnet [G]. Vor dem Bau mit Open-Meteo und PVGIS abgleichen; beide waren am 26.12. nicht nutzbar (Tagesgrenze, gesperrte Umleitung).
+Häufige Vögel heute (GBIF, nördlicher Ferlo): Rohrweihe (Wintergast, viele Senderdaten), Kaptäubchen, Palmtaube, Weißkehlspint, Senegalracke, Rotbauchglanzstar, Alektoweber, Braunrücken-Goldsperling, Wiedehopf, Rußheckensänger, Afrikasilberschnabel, Rotschnabeltoko, Rotkopfwürger, Dotterweber. Säuger: Husarenaffe, Kaphase, Blassfuchs, Nil-Grasratte, Goldschakal.
+Angabe aus einer Studie über die Niayes an der Küste: Gemüse in kühler Nebensaison etwa November bis Februar, heiße Nebensaison März bis Juni [S].
+
+OFFEN
+Saatkalender aus einer senegalesischen Beratungsstelle (etwa ISRA oder ANCAR); Pulaar-Namen; Rezepte mit Mengen; Schädlinge; Startjahr des Gartens in Widou; Foto- und Kleidungsbelege um 2010; Grundriss.
+
+AUSFÜHRLICHES DOSSIER (Stand Bericht „Gartenkulturen heute“, 26.12.2026; geschrieben für das Jahr 2013)
+
+**Idee.** Mitten im trockenen Weideland des nördlichen Senegal baut eine Frauengruppe Gemüse an. Alles Wasser kommt aus einem einzigen Tiefbrunnen, und auch die Herden müssen trinken.
+
+Der Garten gehört zur **Grünen Mauer**, einem 2007 beschlossenen Vorhaben elf afrikanischer Staaten gegen die Verödung am Südrand der Sahara. Widou liegt nicht in der Sahara, sondern im **Sahel**, dem trockenen Übergangsland südlich davon. Ich habe 2013 gewählt, weil eine Forscherin den Garten im Juni und Juli dieses Jahres genau beschrieben hat [B: [Alsobrook 2015](https://jsd-africa.com/Jsda/V17No2-Spr15B/PDF/The%20Social%20Impacts%20of%20the%20Great%20Green%20Wall.Anna%20%20Alsobrook.pdf)]. Von Februar bis April 2014 untersuchte Léa Billen dort und in drei Nachbardörfern dieselben Gärten [B: [Billen 2015](https://doi.org/10.3917/pour.225.0167)]. Beide zusammen zeigen kühle und heiße Zeit.
+
+**Wer, wozu, wem gehört das Land?**
+- Die Frauen sind in Tagesgruppen eingeteilt. Bis zu 20 kommen am Morgen für ein bis zwei Stunden, einmal im Monat treffen sich alle. Vorsitz, Schriftführung und Kasse werden gewählt, einen Gartenleiter stellt das Projekt [B: Alsobrook].
+- **Widerspruch zur Ernte:** Laut Alsobrook nimmt jede Frau einen Anteil mit, der Rest geht auf den Wochenmarkt. Laut Billen wird nichts verschenkt: Fast alles kaufen die Frauen der Gruppe selbst, etwa zum halben Marktpreis. Sicher ist, dass die Einnahmen in eine gemeinsame Kasse fließen. Daraus erhalten Frauen reihum kleine Kredite (*Tontine*), etwa für eigene Schafe [B: Billen].
+- Für viele zählt vor allem die Gemeinschaft: Sie kommen gern, um zusammen zu arbeiten und danach zu reden [B: Billen]. Die Frauengruppen sind älter als die Grüne Mauer, sie entstanden ab den 1970er-Jahren [B: Billen].
+- Die Wege sind weit. Die Karte bei Billen zeigt Wohnorte in bis zu 13 km Entfernung vom Garten. Vorher lag der nächste Markt mit frischem Gemüse rund 50 km entfernt [B: [Living on Earth 2012](https://loe.org/shows/segments.html?programID=12-P13-00013&segmentID=3)].
+- Weideland gilt den Hirten als offen für alle. Eingezäunte Flächen empfinden viele als Wegnahme [B: Alsobrook]. Die Gartenfläche beantragten die Frauen gemeinsam beim Gemeinderat [B: Billen]. Welches Recht sie daran genau haben: [U].
+- In den eingezäunten Baumflächen darf in der knappen Zeit von Mai bis Juli Stroh geerntet werden. Stroh und Gärten brachten 2014–2015 entlang der ganzen senegalesischen Strecke zusammen rund 30 000 € ein [B: [Macia u. a. 2023](https://doi.org/10.5751/ES-13937-280131)].
+
+**Mechanik: Wasser gerecht teilen.** Nachts füllt die Pumpe ein Becken. Am Morgen entscheidest du, wie viel in die Beete geht und wie viel an die Tränke.
+- *Was man tut:* Becken füllen, Tropfschläuche flicken oder mit Kannen gießen, Mist holen, Sand an Kartoffeln häufeln, Bäume als Windschutz setzen, Zaun prüfen, Ernte in Anteile legen.
+- *Was misslingt:* Zu durstige Beete leeren das Becken. Dann warten die Herden, und du bekommst an diesem Tag weniger Hilfe und Mist. Nichts stirbt.
+- *Was man lernt:* Tropfen statt Gießen, Schatten, Mulch, durstige Kulturen in die kühle Zeit legen, vor der Hitze ernten.
+- *Belegt:* Die Pumpe versorgte die Forststation alle zwei Nächte zwei bis drei Stunden lang. Die Tropfschläuche waren 2013 kaputt, die Frauen gossen von Hand. Manche Menschen warteten bis zu drei Tage auf Wasser [B: Alsobrook]. Das Kartoffel-Häufeln und die Karotten sind in der Radioreportage beschrieben [B: Living on Earth]. Die Verbindung von Tränke, Hilfe und Mist ist meine Spielidee.
+
+**Zweites Zeitmaß: Bäume.** Gemüse wächst in Wochen, Bäume brauchen Jahre. Sichtbar verändert sich die Landschaft erst nach sieben bis zehn Jahren, die Zäune blieben meist neun bis elf Jahre stehen [B: Macia]. Das Spiel sollte deshalb **keine schnell grünende Wüste** zeigen: Du pflanzt jedes Jahr wenige Bäume, manche gehen nicht an, und der Lohn kommt spät. Zum Tempo widersprechen sich die Quellen: Macia nennt für die meisten Arten der Region 8–13 cm in drei Jahren, die Radioreportage sah nach vier Jahren hüfthohe Akazien.
+
+**Gartenjahr** [G, bis auf die Einträge mit B]
+
+| Monat | Arbeit | Monat | Arbeit |
+|---|---|---|---|
+| Jan | kühle Nächte, Kohl, Karotten, Salat | Jul | **Zwiebeln werden in Anteile geteilt [B]**, Ende des Monats erster Regen [B] |
+| Feb | Haupternte, Tomaten, Kartoffeln | Aug | stärkster Regen, **Bäume pflanzen [B]**, Kuhbohnen |
+| Mär | **Okra und Auberginen ernten [B]**, mulchen | Sep | **Bäume pflanzen [B]**, Bissap, Gras wächst |
+| Apr | große Hitze, Mangos, sparsam gießen | Okt | Regen endet, Saatbeete, Kuhbohnen ernten |
+| Mai | Wasser am knappsten, **Stroh holen [B]**, Schläuche flicken | Nov | auspflanzen, Bissap ernten |
+| Jun | **Baumsetzlinge vorbereiten [B]**, Mist verteilen | Dez | Karotten, Kartoffeln, erste Tomaten |
+
+Belege: Zwiebeln Alsobrook; Okra und Auberginen Billen (Foto vom 14. März 2014 aus dem Nachbargarten Mbar Toubab); Regenbeginn und Setzlinge [TIME/Le Monde 2011](https://time.com/archive/6934934/the-great-green-wall-of-the-sahara-inside-the-fight-to-stop-a-deserts-sprawl/); Stroh Macia; Baumpflanzung im August und September Macia und [Santé publique France 2024](https://www.santepubliquefrance.fr/sites/default/files/rdd/document/796573_spf00005800.pdf).
+
+**Zweck und Maß.** Gerechte **Anteile**: ein Korb für jede Frau der Gruppe und einer für die Gemeinschaft. Grenze: das Wasser einer Nacht. Weil es im Spiel kein Geld gibt, fällt der verbilligte Verkauf weg. Der Begleittext sollte ihn nennen. Aus der Tontine kann ein geldloser Brauch werden: Reihum hilft die Gruppe einer Frau bei ihrem Vorhaben.
+
+**Klima 1991–2020.** Regen aus Linguère [B: [WMO/NOAA](https://www.nodc.noaa.gov/archive/arc0216/0253808/2.2/data/0-data/Region-1-WMO-Normals-9120/Senegal/CSV/Linguere_61627.csv)]. Dort fehlen Temperaturen, deshalb stehen hier die aus Ranérou im östlichen Ferlo [B: [WMO/NOAA](https://www.nodc.noaa.gov/archive/arc0216/0253808/2.2/data/0-data/Region-1-WMO-Normals-9120/Senegal/CSV/Ranerou_380060.csv)]. Eine Messreihe aus Widou selbst habe ich nicht gefunden.
+
+| | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Höchst °C | 33,4 | 36,1 | 39,2 | 41,6 | 42,5 | 40,1 | 36,1 | 34,3 | 34,5 | 38,2 | 37,8 | 34,6 |
+| Tiefst °C | 17,1 | 19,6 | 22,5 | 25,0 | 26,8 | 26,6 | 25,4 | 24,6 | 24,1 | 23,9 | 20,5 | 17,7 |
+| Regen mm | 1 | 1 | 1 | 0 | 1 | 18 | 87 | 152 | 130 | 30 | 0 | 1 |
+
+Zusammen sind das 422 mm. Widou ist wahrscheinlich trockener [G]: Die Radioreportage spricht für die Gegend von Jahren mit nur etwa 150 mm. Die Trockenzeit dauert acht bis zehn Monate. Buschfeuer sind häufig, deshalb gibt es breite Schneisen [B: Macia]. Weitere Ereignisse: Staubwind, erster Regen, Dürrejahr [G].
+
+**Pflanzen.** Vorkommen: **A** Alsobrook, **T** TIME, **M** Garten Mbar Toubab bei Billen, **L** Living on Earth (Radiobeitrag und [Blog](https://loe.org/blog/blogs.html?blogID=2&seriesID=55)), alle [B]. Saat und Ernte sind [G]. Namen auf Pulaar, der Sprache der Peul, sind [G] und müssen alle geprüft werden; „–“ heißt nicht gefunden.
+
+| Pflanze | Pulaar | Saat | Ernte | | Pflanze | Pulaar | Saat | Ernte | |
+|---|---|---|---|---|---|---|---|---|---|
+| Zwiebel | basalle | Nov–Mär | Mär–Jul | A, L | Wassermelone | dende | Jul, Jan | Okt, Apr | L |
+| Tomate | tamaate | Okt–Dez | Jan–Apr | A, T, L | Kuhbohne | ñebbe | Jul–Aug | Sep–Okt | [B: [Studie 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10590973/)] |
+| Aubergine | – | Okt–Dez | Jan–Mai | A, M | Bissap | foolere | Jul | Okt–Nov | A |
+| Bohne | – | Nov–Jan | Jan–Mär | A | Limette | – | Baum | mehrmals | A |
+| Kohl | – | Okt–Dez | Jan–Mär | L | Mango | mango | Baum | Apr–Jul | A |
+| Karotte | – | Nov–Jan | Feb–Apr | L | Gummi-Akazie | pattuki | Baum, Aug | Harz, Trockenzeit | T |
+| Kartoffel | – | Nov–Dez | Feb–Mär | T, L | Wüstendattel | murtooki | Baum, Aug | Trockenzeit | T |
+| Salat | – | Nov–Jan | Dez–Mär | T | Jujube | jaabi | Baum, Aug | Trockenzeit | T |
+| Melone | – | Nov–Jan | Feb–Apr | T | Okra | – | Dez–Jan, Jul | Mär–Apr, Sep | M |
+
+Bei den Bäumen nennt Macia dieselben Arten und dazu drei weitere Akazien (*Acacia raddiana, seyal, nilotica*) [B].
+
+**Bauten.** Der ganze Garten misst rund 7 ha und ist eingezäunt. Zaun, Leitung und Tropfschläuche stellte das Projekt, ebenso Betriebsmittel, Wasser und einen Gartenberater [B: Billen]. Es gibt offene Wasserbecken, Rohre vom Wasserturm und Tropfschläuche [B: Alsobrook]. Dazu die Baumschule mit Setzlingen in kleinen Beuteln [B: TIME]. Im Spiel pflegst du nur eine Parzelle. Sandige Wege, Matte im Schatten einer Akazie, Sitzbank aus Ästen [G].
+
+**Tiere.** Weiße Buckelrinder mit großen Hörnern, Ziegen, Pferde vor Karren [B: Living on Earth, Alsobrook]. Im Schutzgebiet der Region leben wieder Dorkasgazellen [B: Santé publique France]. Reiher, Glanzstare, Heuschrecken, Blattläuse, Eidechsen [G].
+
+**Acht Gerichte.** Grundlage in Widou sind Milch, Kuhbohnen, Reis und Hirse [B: Studie 2023]. Als Gerichte der Peul allgemein belegt sind 1 bis 3 [B: [Wikipedia](https://en.wikipedia.org/wiki/Fula_people)], die übrigen sind [G]:
+1. Couscous mit Sauermilch (*latchiiri*)
+2. Fester Getreidebrei (*nyiiri*) mit Tomaten-Zwiebel-Soße
+3. Flüssiger Brei aus Getreide und Milch (*gāri*)
+4. Kuhbohnen mit Zwiebeln
+5. Reis mit Kohl und Karotten
+6. Auberginen in Tomatensoße
+7. Salat mit Limette
+8. Bissap-Getränk
+
+Milch, Hirse und Reis kommen von der Herde oder vom Markt.
+
+**Alltag.** Frauen in langen Kleidern mit Kopftuch und Flipflops, Männer in langen grünen und blauen Gewändern [B: Living on Earth]. Das Foto bei Billen zeigt kräftig gemusterte Tücher in Blau, Rosa, Grün und Rot, die Ernte liegt im Schatten eines Baumes auf dem Boden, daneben steht ein Eselkarren. Handyempfang gibt es seit 2011 [B: Alsobrook]. Strom und fließendes Wasser fehlen, Solaranlagen sind sehr selten; viele fahren mit Karren [B: Macia]. Zum Tag gehören Hüten, Melken, Wasserholen, Holzsammeln, Kochen und der Wochenmarkt [B: Macia]. Pause mit süßem Tee; Wochenmarkt, Ende des Ramadan, Rückkehr der Herden [G]. Klang: Pumpe, Rinder, Lachen bei der Arbeit, Wind. Musik mit Hirtenflöte und Laute (*hoddu*) [G].
+
+**Sprache.** Pulaar, dazu etwas Wolof und Französisch. Prüfbarkeit mittel: Die Sprache ist groß, ihre Dialekte unterscheiden sich, es braucht jemanden aus dem Ferlo [G]. Die Studie überliefert ein Sprichwort, hier aus dem Englischen übersetzt: Ein Mann kann erst sagen, was er denkt, wenn seine Herde getrunken hat [B: Alsobrook]. Den Wortlaut auf Pulaar habe ich nicht.
+
+**Drei Klischees**
+1. *Eine Mauer aus Bäumen hält die Wüste auf.* Der damalige Leiter der senegalesischen Behörde lehnte dieses Bild selbst ab [B: TIME]. Die großen Dürren im Sahel gehen nach heutigem Stand vor allem auf die Erwärmung der Meere zurück, nicht auf die Hirten [B: Macia]. Tatsächlich ist die Grüne Mauer ein Flickenteppich aus Pflanzungen, Zäunen und Gärten.
+2. *Leere Wüste, die auf Rettung wartet.* Es ist genutztes Weideland mit eigenen Regeln [B: Alsobrook].
+3. *Reine Erfolgsgeschichte.* Siehe unten.
+
+**Heikles**
+- *Zeigen:* den Stolz der Frauen und den Ärger der Hirten. Frauen lobten den Garten, Männer beklagten Wassermangel und verlorene Weide [B: Alsobrook].
+- *Ansprechen:* Billen warnte schon 2015: Bleibt der Preis niedrig, reicht die Kasse kaum, um ohne Fördergeld weiterzumachen. Von den Krediten hatten eher die Wohlhabenderen etwas. Der Garten hat sich dann offenbar nicht gehalten. Dürre und Corona setzten den Gärten stark zu [B: Santé publique France]. Eine Studentin fand sie 2023 „alle mehr oder weniger in Ruinen“ [B: [Vert 2026](https://vert.eco/climat/une-grande-muraille-verte-pour-stopper-lavancee-du-desert-au-senegal-autopsie-dune-fausse-bonne-idee-qui-se-heurte-au-reel/), Aussage aus einer unveröffentlichten Arbeit]. Ein Satz im Begleittext muss das sagen.
+- *Umstritten:* Wem gehört die Idee? Macia u. a. beschreiben ein von afrikanischen Staaten erdachtes Programm mit Beteiligung der Menschen vor Ort. Neokolonial nennen sie erst das große Geldpaket westlicher Staaten von 2021. Alsobrook und Vert schildern dagegen Entscheidungen von oben. Billen liegt dazwischen: anfangs stark von außen gewollt, aber eine Gruppe, die gegenüber Gemeinde und Brunnenkomitee eigene Forderungen stellt. Zu beachten: Ein Mitautor bei Macia arbeitet für die senegalesische Behörde der Grünen Mauer. Zum Zustand der Gärten nach 2015 sagt die Studie nichts.
+- *Lassen:* Gesichtstätowierungen als Schmuck, Hunger als Kulisse, Uniformen, Werbung für das Projekt.

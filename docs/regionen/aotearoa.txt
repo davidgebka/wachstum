@@ -1,3 +1,15 @@
+NACHGETRAGEN AM 26.12.2026 ([B] belegt, [G] geschätzt, [U] ungeklärt)
+Ergänzung zum Klima in diesem Dossier (NIWA 1991–2020 bleibt maßgeblich), Raum Hamilton:
+| | Jan | Feb | Mär | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Dez |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Feuchte % (Raster) | 76 | 76 | 78 | 81 | 84 | 86 | 86 | 85 | 83 | 81 | 78 | 78 |
+| Wind m/s in 2 m (Raster) | 3,8 | 3,5 | 3,6 | 3,6 | 3,9 | 4,1 | 4,1 | 4,1 | 4,2 | 4,5 | 4,4 | 4,1 |
+| Sonnenenergie kWh/m² am Tag (Raster) | 6,4 | 5,6 | 4,6 | 3,3 | 2,3 | 1,9 | 2,1 | 2,8 | 3,7 | 4,8 | 5,8 | 6,1 |
+| Verdunstung mm am Tag (gerechnet) | 4,1 | 3,7 | 2,9 | 1,9 | 1,3 | 0,9 | 1,0 | 1,3 | 1,9 | 2,5 | 3,3 | 3,7 |
+Raster: NASA POWER, Mittel 1991–2020 (https://power.larc.nasa.gov, Abruf 26.12.2026), Rasterwerte, keine Messstation. Die Verdunstung (Grasverdunstung ET0) habe ich daraus nach Penman-Monteith gerechnet [G]. Vor dem Bau mit Open-Meteo und PVGIS abgleichen; beide waren am 26.12. nicht nutzbar (Tagesgrenze, gesperrte Umleitung).
+Häufige Vögel heute (GBIF, Raum Hamilton), nach Herkunft sortiert [G]. Um 1660 möglich: Graufächerschwanz (pīwakawaka), Tūī, Māori-Gerygone (riroriro), Pūkeko, Götzenliest (kōtare), Sumpfweihe (kāhu, Ankunftszeit [U]). Nicht vorhanden: Haussperling, Amsel, Hirtenmaina, Star, Distelfink, Singdrossel, Buchfink, Grünfink, Flötenkrähenstar, Stockente, Perlhalstaube, Buntsittich, Felsentaube (von Europäern gebracht). Erst später von selbst gekommen: Graumantel-Brillenvogel, Glücksschwalbe, Maskenkiebitz. Säuger heute (Kaninchen, Hase, Schwein, Fuchskusu, Igel) fehlen um 1660 alle; es gab kiore (Pazifische Ratte), kurī (Hund) und Fledermäuse.
+Weiter offen: te-reo-Lektorat (Abschnitt 15), Rezepte mit Mengen.
+
 # Recherche-Dossier: Traditioneller Māori-Garten (māra kai) im vorkolonialen Aotearoa (ca. 1650–1750 n. Chr.)
 
 Dieses Dossier liefert eine quellenbasierte Arbeitsgrundlage für das Gartenspiel „Wachstum“ zur Gestaltung eines ruhigen, offenen *māra kai* in einer unbefestigten Gartensiedlung (*kāinga*) der späten Klassischen Periode (ca. 1650–1750 n. Chr., vor dem europäischen Kontakt 1769). Als Hauptstandort wird das **Waikato-Becken** (Raum Kirikiriroa/Hamilton am Waikato River) empfohlen, da dort ein ausgeprägter Vier-Jahreszeiten-Rhythmus mit spürbaren Winterfrösten und der archäologisch herausragend dokumentierte *Waikato Horticultural Complex* (Kies- und Sand-Bodenverbesserung aus *borrow pits*, anthropogene *Tamahere*-Böden) spielmechanisch einzigartige Tiefe bieten1.
