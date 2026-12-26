@@ -375,7 +375,7 @@ const dressFor = (ch, w, wet) => {
   if (w === 'regen') o.hat = 'kapuze'; else if (w === 'kalt' || w === 'schnee') o.hat = o.hat === 'woll' ? 'woll' : 'muetze'; else if (w === 'heiss' && (o.hat === 'muetze' || o.hat === 'woll')) o.hat = 'stroh';
   return o;
 };
-const chrWorn = () => { const ch = chrNow(); if (FIG.bade) return badeKleid(ch); if (ch.wetter === false) return ch; const x = wearOf(st.day); return dressFor(ch, x.w, x.wet); };
+const chrWorn = () => { const ch = festZieh(chrNow()); if (FIG.bade) return badeKleid(ch); if (ch.wetter === false) return ch; const x = wearOf(st.day); return dressFor(ch, x.w, x.wet); };
 const texChr = (pose, f, back, blink, ex) => {
   const key = JSON.stringify(chrWorn()); if (key !== chrKey) { Object.values(chrTex).forEach((t) => t.dispose()); chrTex = {}; chrKey = key; }
   const k = pose + f + (back ? 'b' : 'f') + (ex && ex.angle || '') + (blink ? 'z' : '') + (ex && ex.jacket ? 'j' : '') + (ex && ex.hold || '') + (ex && ex.tool || '') + (ex && ex.rast || '') + (ex && ex.boden ? 'u' : '') + (ex && ex.leiter ? 'l' : ''); if (chrTex[k]) return chrTex[k];

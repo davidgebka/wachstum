@@ -32,7 +32,7 @@ Neue Tests kommen in die Datei ihres Themas, nie in eine Datei je Etappe oder Sp
 | Regionen | `regionen` (Klima, Schema, Vergleichsstand), `neue-regionen` (hält das Spiel eine unbekannte Region aus?), `gelaende` (Maßstab, Startgärten, Terrassen, Bach, Land), `farben` |
 | Garten | `garten` (Beet, Planen, Ernten, Speichern), `pflanzen`, `obst`, `wasser` (auch Strom), `bauen`, `glashaus`, `schutt` |
 | Figur und Tiere | `figur`, `tiere`, `nutztiere`, `roboter`, `nachbarn` |
-| Spielverlauf | `anfang` (Startfragen, Tutorial), `aufgaben` (Karten, Rundgang, Vorspulen, Ziele), `stufen`, `vorhaben`, `zweck` |
+| Spielverlauf | `anfang` (Startfragen, Tutorial), `aufgaben` (Karten, Rundgang, Vorspulen, Ziele), `stufen`, `vorhaben`, `zweck` (auch Feste und Geschichte) |
 | Bedienung | `oberflaeche` (Fenster, Hinweise, Kamera, Wörter), `knoepfe` (jeder Knopf in jedem Fenster), `treffer` (Antippen), `suche`, `gartenbuch`, `weltkarte`, `klang`, `handy`, `mobil` |
 
 ## Feste Daten

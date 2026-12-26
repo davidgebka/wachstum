@@ -192,7 +192,7 @@ const czFrame = () => {
   const cz = isCozy(); if (cz !== crateCoz) { crateCoz = cz; crate.visible = cz; tutShow(); }
   if (!cz) return;
   const [kx, kz] = amHaus() ? shedW(-SHED.w / 2 + 1.15, -SHED.d / 2 + 0.4) : rastShed(0.36 * SHED.w, SHED.d / 2 + 0.36); crate.position.set(kx, bodenY(), kz); crate.rotation.y = shedAngle(); // wandert mit dem Schuppen
-  updKorb(); rgTick(); tutTick(); einmalTick(performance.now()); zeitAnst();
+  updKorb(); rgTick(); tutTick(); einmalTick(performance.now()); zeitAnst(); zeitFest();
 };
 
 // ---------- Rezepte: Geerntetes schaltet Rezeptkarten frei ----------
@@ -221,11 +221,11 @@ const CZNAME = { plan: ['Erste eigene Aussaat', 'Selbst etwas gesät oder gepfla
 const czGoal = (id) => { const g = zielDa(id) && GOALS.find((x) => x[0] === id); return !g ? undefined : CZNAME[id] ? [id, ...CZNAME[id]] : g; };
 // kapitelFolge: Die Kapitel sind eine Geschichte und keine Jahreszeiten. Es geht weiter, sobald höchstens ein Ziel offen ist
 const kapFolge = () => { const offen = CZCH.map(([, ids]) => ids.filter((id) => czGoal(id) && !st.goals[id]).length), i = offen.findIndex((n) => n > 1); return i >= 0 ? i : Math.max(0, offen.findIndex((n) => n > 0)); };
-const czChapter = (d) => (REG.kapitelFolge ? kapFolge() : jahrlos() ? Math.min(3, Math.floor((d - 1) / 91.5)) : d < seas('winterEnde') || d >= seas('kapitelWinterVon') ? 3 : d < seas('fruehlingEnde') ? 0 : d < seas('sommerEnde') ? 1 : 2);
+const czChapter = (d) => (REG.geschichte ? kapAuf() : REG.kapitelFolge ? kapFolge() : jahrlos() ? Math.min(3, Math.floor((d - 1) / 91.5)) : d < seas('winterEnde') || d >= seas('kapitelWinterVon') ? 3 : d < seas('fruehlingEnde') ? 0 : d < seas('sommerEnde') ? 1 : 2);
 const czGoalLi = (id) => { const g = czGoal(id); if (!g) return ''; const [, t, ds] = g, hat = Object.values(HATGOAL).includes(id), ok = !!st.goals[id]; return '<li class="' + (ok ? 'yes' : '') + '" data-ziel="' + id + '"><i></i><div><b><button class="zielB" aria-expanded="' + (zielAuf === id) + '">' + t + '</button></b><span>' + ds + (hat ? (ok ? ' · neuer Hut' : ' · bringt einen neuen Hut') : '') + '</span>' + zielWie(id) + '</div></li>'; };
 const czQuests = () => {
   const c = czChapter(st.day), [nm, rawIds] = CZCH[c], ids = rawIds.filter((id) => !!czGoal(id)), done = ids.filter((id) => st.goals[id]).length;
-  let h = '<h3>Ziele: ' + nm + ' · ' + done + ' von ' + ids.length + '</h3>';
+  let h = (GESCH ? '<div class="czKopf">' : '') + '<h3>Ziele: ' + nm + ' · ' + done + ' von ' + ids.length + '</h3>' + (GESCH ? '<button class="btn ghost sm" data-act="gesch">Geschichte</button></div>' : '');
   if (done === ids.length) { const [, i2] = CZCH[(c + 1) % CZCH.length], rest = [...new Set(i2.concat(GOALS.map((g) => g[0])))].filter((id) => czGoal(id) && !st.goals[id] && !NZIELE.includes(id)).slice(0, 3); return h + '<div class="note">Alles geschafft!' + (rest.length ? ' Das wartet noch auf dich:' : '') + '</div><ul class="czQ">' + rest.map(czGoalLi).join('') + '</ul>'; }
   // offene zuerst, erledigte abgehakt darunter
   return h + '<ul class="czQ ch">' + ids.filter((id) => !st.goals[id]).concat(ids.filter((id) => st.goals[id])).map(czGoalLi).join('') + '</ul>';

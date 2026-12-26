@@ -197,7 +197,7 @@ const jet = [0, 1, 2, 3, 4, 5, 6, 7].map(() => { const m = new THREE.Mesh(blosGe
 // Reines Bild: Die Rechnung nimmt immer den ganzen Tag. Drinnen bleibt es heller als am Himmel (eveL), damit Beete lesbar sind.
 const dunkelK = () => { const u = (REG.scene || {}).uhr; return u == null || st.sun || st.roots ? 0 : Math.max(0, Math.min(1, (0.12 - sunAt(Math.floor(st.day), u).el) / 0.3)); };
 const eveTick = (t, dt) => {
-  const dk = dunkelK(), sanft = Math.min(1, dt * 2.5); eveK += ((eveOn ? 1 : dk) - eveK) * sanft; eveL += ((eveOn ? 1 : dk * 0.34) - eveL) * sanft;
+  const dk = dunkelK(), sanft = Math.min(1, dt * 2.5); eveK += ((eveOn ? 1 : dk) - eveK) * sanft; eveL += ((eveOn ? (ABRUNDE.an ? 0.62 : 1) : dk * 0.34) - eveL) * sanft;
   hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveL; hemi.color.copy(hemi0).lerp(hemiEve, eveL); sunL.color.copy(sun0).lerp(sunEve, eveL); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveL);
   eveSky.style.opacity = eveK.toFixed(3);
   if (polarG && eveK > 0.02) { const [v, b] = REG.scene.polarlicht, q = Math.floor(st.day), an = (v > b ? q >= v || q <= b : q >= v && q <= b) && !freiWx().rain && !freiWx().snow; polarG.style.opacity = an ? (REDUCE ? 0.85 : 0.75 + 0.2 * Math.sin(t / 1900)).toFixed(3) : 0; }

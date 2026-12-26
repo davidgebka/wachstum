@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 26. Dezember 2026, `v0.99`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 26. Dezember 2026, `v0.100`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -29,6 +29,9 @@
 | **Q** | [Aus dem vierten Spieletest](#etappe-q--aus-dem-vierten-spieletest) | ✅ 25.12. |
 | **9** | Xochimilco, Chinampas (1490) | ✅ 26.12. (`v0.88`), Davids Spieltest steht aus |
 | **K** | [Aus dem siebten Spieletest](#etappe-k--aus-dem-siebten-spieletest) (95–128) in vier Teilen | ✅ `v0.91` bis `v0.94` |
+| **G** | [Feste und Geschichte](#etappe-g--feste-und-geschichte) (137, 138) in vier Teilen | G1 und G2 ✅ (`v0.100`), Davids Spieltest von New York steht aus |
+| **H** | [Aus dem elften Spieletest](#etappe-h--aus-dem-elften-spieletest) (139–147) | geplant, wartet auf Davids Startzeichen; Vorschlag: vor G3 |
+| **J** | [Schneller und schlanker](#etappe-j--schneller-und-schlanker) aus dem Code-Audit | geplant, wartet auf Davids Startzeichen; Vorschlag: nach H |
 | **10–14** | Levante, Kenia 2070, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
@@ -229,6 +232,37 @@ Grundlage sind die Punkte 95 bis 128 in [spieletest-7.md](spieletest-7.md). Von 
 
 **Später:** ganz eigener Garten von Grund auf (112). **So lassen:** Aufgaben unten (105), Wasser am Glasdach (128).
 
+## Etappe G – Feste und Geschichte
+Grundlage sind die Punkte 137 und 138 in [spieletest-10.md](spieletest-10.md). Von David am 26.12. mit allen Empfehlungen freigegeben (E40).
+
+**G1, Feste ankündigen (`v0.100`) ✅:** Kalender im Gartenbuch und Zeile unter „Zeit“, Ansage vier Tage vorher, Briefkasten für Verpasstes, langsamer Festtag (`88c-feste.js`). Wirkt in jedem Garten mit `feste`: New York, Südisland, Xochimilco. Süddeutschland, Ligurien und Tōhoku haben noch keine.
+
+**G2, New York als Probe (`v0.100`) ✅:** sieben Feste sichtbar im Garten aus wiederverwendbaren Teilen (`FESTBAU` in `67t2-festbau.js`), Mitbringen, Festkleidung, Andenken im Tagebuch; Geschichte in vier Kapiteln (`88d-geschichte.js`), Nachbarn erinnern sich, Sommerbilder im Jahresrückblick. **Danach spielt David, erst dann G3.**
+
+**G3, die anderen fünf Gärten:** Geschichte, Bekannte und Feste, jeder Garten einzeln veröffentlicht. Bräuche vorher an Quellen prüfen.
+
+**G4, zufällige Ereignisse:** Wanderhändler, Besuch, Zugvögel. Höchstens eins im Monat, gutartig, ohne Zeitdruck.
+
+## Etappe H – Aus dem elften Spieletest
+Grundlage sind die Punkte 139 bis 147 in [spieletest-11.md](spieletest-11.md), gespielt auf `v0.99`. 139, 140, 147 und die Textstellen in 146 sind am Code bestätigt, der Rest ist noch nachzustellen.
+
+**H1, Fehler und Texte:** Obstbaum-Karten nennen das Gartenjahr (139), „Pflanze abspülen“ gießt das richtige Beet (140), Rangtext nach „Alles freischalten“ (145), veraltete, doppelte und nicht regionale Texte und der Seitentitel (146), `.filter(Boolean)` in zwei Tiermenüs (147). Schrift mit 403 (141): Auf der veröffentlichten Seite antwortet die Datei, also zuerst klären, ob nur der lokale Testserver sie sperrte.
+
+**H2, nichts verdeckt etwas:** Tooltips, Zettel, Toasts und „Was tun?“ am Rechner (142), Weltkarte, Beet-Schild im Tutorial, Fellvorschau, Fenster und Ansicht-Menü (143). Als gemeinsame Regel lösen, nicht Stelle für Stelle.
+
+**H3, Tutorial:** Es wartet, bis man fertig ist, schneidet die Figur nicht ab und endet mit laufendem Spiel (144).
+
+## Etappe J – Schneller und schlanker
+Grundlage ist das externe [Code-Audit](code-audit.md) vom 26.12. (Stand `v0.99`). Die genannten Stellen sind am Code geprüft und bestätigt. Vor und nach jedem Teil messen (Bildzeit am Handy, Startzeit, Dateigröße); was nichts bringt, bleibt weg. I22 gehört thematisch hierher.
+
+**J1, je Bild und je Tipp (P1):** `refresh()` in zwei Schlüssel teilen, Welt und Tag getrennt von Auswahl und Ansicht; `STYLE.karteTick()` durchläuft die Szene nicht mehr in jedem Bild. Vorsicht: Der Schatten von Bewegtem und die Ansicht je Beet (`roots`, Sonnenbogen) hängen daran, darum mit Bildvergleich.
+
+**J2, Aufräumen (P2):** sechs unbenutzte Deklarationen, zwei Stilregeln, fünf CSS-Variablen, doppelte Schlüssel in `window.__api.tx`. Bleiben: `KULTKEY`, `WELTGEGEND` und `BEDTUN`, die Tests und Werkzeuge brauchen.
+
+**J3, kleineres Paket (P2):** Kommentare beim Bauen entfernen. Vorher die Ersparnis gepackt messen und prüfen, dass Tests, `tools/kern.js` und der Abgleich in der CI damit zurechtkommen; ein neues Werkzeug zum Verkleinern nur, wenn das nicht reicht.
+
+**J4, Feinschliff (P3):** Hintergrundfarbe nur bei Änderung setzen, `structuredClone()` wo es passt, Weltkarte und Tierdaten erst bei Bedarf auswerten, seltener zeichnen in der Pause.
+
 ## Später oder nur bei Bedarf
 Von David am 23.12. so eingeordnet, noch ohne Termin.
 
@@ -350,6 +384,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | **E33** | Zeit bei allem (24.12.) | Erweitert E10: Ort und Zeit einer Region gelten für **alles**, was dort vorkommt; „gibt es ab“ zählt je Weltgegend ([Regelwerk](regionen/REGELWERK.md), Regel 5). Keine Anachronismen, außer bei Spaß-Zugaben, die der Spieler selbst wählt und die nichts an Ernte und Zielen ändern. |
 | **E34** | Regionen und Reihenfolge (24.12.) | New York → Xochimilco → Levante → Kenia → Kerala → Anden → Aotearoa. **Kenia spielt 2070** (E36), Kerala in den 1930ern, die **Anden** kommen neu dazu und spielen **um 800**, als älteste Region. Alpenraum, Kanada, Brasilien, Costa Rica und Wüstenrand entfallen: zu nah an vorhandenen oder geplanten Regionen. |
 | **E35** | Zweck der Ernte (24.12.) | **Kein Geld**, auch nicht auf Island; dort ist Strom das Maß. **Kein Verlust bei Mangel:** Fehlt etwas, geht es nur langsamer. **Andere Gärten stehen still**, solange man nicht dort ist. Jeder Garten hat ein Ziel, ein Maß dafür und eine Grenze, die man überwinden kann. |
+| **E40** | Feste und Geschichte (26.12.) | Die Geschichte folgt den vier Stufen des Gartenziels, nicht der Jahreszeit; bisher Geschafftes zählt. Nur das letzte Kapitel endet an einem Fest. Große Feste (zwei je Garten) bremsen das Spiel von selbst, abschaltbar. Mitmachen ist freiwillig, Festkleidung nur ein Angebot. Religiöse Feste: Bräuche in Garten und Küche, keine Gottesdienste. |
 
 ## Was fertig ist
 

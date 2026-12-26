@@ -112,7 +112,7 @@ Was `region-stand.js` unter „4. Stellen“ nennt, einzeln durchgehen: Dort ken
 ## Phase 5: Paket
 - Reihenfolge: Rahmen und Standort, Startgarten und Kamera, Farben, Bauten, Pflanzen, Tiere, Figur, Pause, Klang, Sprache, Rezepte, Ziele.
 - **Sprache:** Jeder Spruch wird in der Landessprache **gedacht**, nicht übersetzt: kurz, warm, wie jemand im Garten vor sich hin spricht. Zwei bis vier Fassungen je Anlass.
-- **Ziele und Kapitel** folgen dem Jahr dieser Region, nicht vier europäischen Jahreszeiten; bei einer Geschichte `kapitelFolge`.
+- **Ziele und Kapitel** folgen dem Jahr dieser Region, nicht vier europäischen Jahreszeiten; bei einer Geschichte `kapitelFolge`. Feste und die Geschichte in vier Kapiteln nach Regel 19 im Regelwerk (Vorlage: New York).
 - **Einführung** in drei Schritten: Wo bin ich, was ist hier anders, was mache ich zuerst.
 - Pflanzen, die nur hier wachsen, bekommen in allen anderen Regionen einen Eintrag in `gaeste`.
 

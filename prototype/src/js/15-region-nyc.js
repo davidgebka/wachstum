@@ -181,15 +181,32 @@ wege: [
   props: { dielen: [TOPF.lehm, TOPF.holz, TOPF.sand], wallStones: [TOPF.terrakotta, TOPF.holz, TOPF.schiefer], barrel: TOPF.schieferblau, scareCoats: [TOPF.meer, TOPF.zinnober, TOPF.ocker], scareHats: [TOPF.ocker, TOPF.zinnober] },
   well: 'oelschoepf', werkzeug: 'gebraucht', scheuche: 'disco', schneemann: { kugeln: 3 },
   momente: [[80, 'Aufräumtag im Frühling'], [105, 'Letzter Frost'], [185, 'Unabhängigkeitstag'], [230, 'Blockfest'], [304, 'Halloween'], [320, 'Erster Frost']],
+  // Feste (28y-feste.js, 88c-feste.js; Schmuck: 67t2-festbau.js). Bewegliche Tage wie 1970: Neujahr des Hundes 6. Februar, Parade am zweiten Sonntag im Juni, Thanksgiving 26. November
   feste: [
-    { d: 6, n: 'Dreikönigstag (Día de Reyes)', t: 'Die Kinder stellen einen Schuhkarton mit Gras für die Kamele vors Bett. Das Gras kommt aus dem Garten.', say: 'Feliz Día de Reyes, everybody!' },
-    { d: 34, n: 'Chinesisches Neujahr', t: 'Ein paar Blocks weiter südlich tanzen die Löwen, und die Straße ist rot von Papierschnipseln.', say: 'Hear those firecrackers?' },
-    { d: 161, n: 'Puerto Rican Day Parade', t: 'Am zweiten Sonntag im Juni zieht die Parade die Fifth Avenue hinauf. Auf jeder Feuerleiter hängt eine Fahne.', say: 'Everybody is up on Fifth today.' },
-    { d: 185, n: 'Unabhängigkeitstag (Fourth of July)', t: 'Wassermelone auf der Treppe und abends Feuerwerk über dem East River.', say: 'Save me a spot on the roof tonight.' },
-    { d: 230, n: 'Blockfest (block party)', bild: 'block', t: 'Die Straße ist gesperrt, Wimpel hängen von Haus zu Haus, und am langen Tisch isst der ganze Block.', say: 'Block party! Bring a plate!' },
-    { d: 304, n: 'Halloween', t: 'Geister und Superhelden ziehen von Tür zu Tür. Der größte Kürbis steht am Gartentor.', say: 'Trick or treat!' },
-    { d: 326, n: 'Erntedank (Thanksgiving)', t: 'Süßkartoffeln, Blattkohl und Maisbrot: Der Garten steht mit auf dem Tisch.', say: 'Plenty to be thankful for.' }
+    { d: 6, n: 'Dreikönigstag (Día de Reyes)', bau: ['kartons', 'sterne'], t: 'Die Kinder stellen Schuhkartons mit Gras für die Kamele ans Tor. Das Gras kommt aus dem Garten.', vor: 'The kids need grass for the camels.', say: 'Feliz Día de Reyes, everybody!' },
+    { d: 37, n: 'Chinesisches Neujahr', bau: ['laternen', 'schnipsel'], farben: ['zinnober'], t: 'Mrs. Wong hat Laternen an den Zaun gehängt. Vor dem Tor liegen rote Papierschnipsel von den Knallfröschen.', vor: 'Mrs. Wong is hanging lanterns this week.', say: 'Hear those firecrackers?' },
+    { d: 165, n: 'Puerto Rican Day Parade', bau: ['fahnen'], fahne: { streifen: ['zinnober', 'schnee', 'zinnober', 'schnee', 'zinnober'], keil: 'schieferblau', stern: 'schnee' }, t: 'Heute zieht die Parade die Fifth Avenue hinauf. Doña Rosa hat den ganzen Zaun mit Fahnen geschmückt.', vor: 'Doña Rosa is ironing her flags.', say: 'Everybody is up on Fifth today.' },
+    { d: 185, n: 'Unabhängigkeitstag (Fourth of July)', bau: ['wimpel', 'melonen'], farben: ['zinnober', 'schnee', 'schieferblau'], feuerwerk: true, t: 'Am Tor gibt es Wassermelone, und abends steigt Feuerwerk über dem East River auf.', vor: 'Fireworks this weekend. Get the melons cold!', say: 'Save me a spot on the roof tonight.' },
+    { d: 230, n: 'Blockfest (block party)', gross: true, bild: 'block', kleid: { n: 'Festkleidung', an: { hat: 'stirnband', glasses: 'sonnenbrille', extra: 'halstuch' } }, t: 'Die Straße ist gesperrt, Wimpel hängen von Haus zu Haus, und am langen Tisch isst der ganze Block.', vor: 'Block party soon. What are we cooking?', say: 'Block party! Bring a plate!', dank: 'Now that is what I call a table!' },
+    { d: 304, n: 'Halloween', bau: ['kuerbisse'], kostuem: true, kleid: { n: 'Piratenkostüm', an: { hat: 'kopftuch', pattern: 'streifen', topArt: 'tee', extra: 'halstuch' } }, t: 'Geister und Kürbisse ziehen von Tür zu Tür. Am Gartentor leuchten geschnitzte Gesichter.', vor: 'We need pumpkins for the gate!', say: 'Trick or treat!' },
+    { d: 330, n: 'Erntedank (Thanksgiving)', gross: true, bau: ['tafel', 'wimpel'], farben: ['terrakotta', 'ocker', 'holz', 'waldgruen'], kleid: { n: 'Sonntagshemd', an: { topArt: 'hemd', pattern: 'uni', pants: 'hose', hat: 'keiner', extra: 'keins' } }, t: 'Eine lange Tafel steht am Zaun. Süßkartoffeln, Blattkohl und Maisbrot: Der Garten steht mit auf dem Tisch.', vor: 'Thanksgiving is coming. Save some greens!', say: 'Plenty to be thankful for.', dank: 'Pass it down, there is enough for everybody.' }
   ],
+  // Die Geschichte des Gartens (88d-geschichte.js): Titel der Kapitel stehen in chapters, jedes endet mit einer Stufe von tisch.stufen, das letzte am Blockfest
+  geschichte: {
+    n: 'Aus einer Baulücke wird ein Garten für alle', ende: 'block', fertig: 'Der Garten gehört zum Block', warte: 'Der ganze Block isst mit. Das wird auf der Straße gefeiert, sobald der Sommer da ist.',
+    kapitel: [
+      { auf: 'Hier stand ein Haus, jetzt liegt hier Schutt. Doña Rosa sagt: Wenn etwas wächst, stell es an den Zaun. Dann kommen die Leute.', t: 'Die erste Runde am Zaun', zu: 'Dreißig Teller, und keiner blieb übrig. Mr. Earl hat Klappstühle gebracht. Sie bleiben stehen.', bau: ['stuehle'],
+        sagt: [['rosa', 'You see, mi amor? They come.'], ['earl', 'Brought some chairs. A man cannot eat standing up.'], ['denise', 'Last year this was a dump. Look at it now!'], ['rosa', 'Tomorrow I bring my big pot.']] },
+      { auf: 'Der Asphalt glüht, und im Haus ist es zu heiß zum Schlafen. Abends sitzen alle draußen. Bau Hochbeete und koch für das ganze Haus.', t: 'Ein Abend mit Licht', zu: 'Das ganze Haus hat mitgegessen, bis es dunkel war. Manny hat Glühbirnen über den Tisch gespannt.', bau: ['gluehbirnen'],
+        sagt: [['manny', 'I hung them up all by myself!'], ['rosa', 'Now we can eat until midnight.'], ['earl', 'Too hot to sleep anyhow.'], ['wong', 'Very pretty. Very good soup.']] },
+      { auf: 'Jetzt fragen auch Leute von gegenüber, ob sie helfen dürfen. Räumt den letzten Schutt weg und bringt Farbe an die Wand.', t: 'Die Straße blüht', zu: 'Die ganze Straßenseite saß am Zaun. Am Morgen danach standen bemalte Blumenkisten da, für jede Familie eine.', bau: ['blumenkisten'],
+        sagt: [['denise', 'Everybody painted one. The blue one is mine.'], ['wong', 'I put scallions in it. Flowers you cannot eat.'], ['manny', 'Mine has a worm in it!'], ['earl', 'I have not seen this block smile in years.']] },
+      { auf: 'Denise schreibt Briefe an die Stadt. Ein Garten, der den ganzen Block satt macht, lässt sich nicht einfach zubauen.', t: 'Unser Garten', zu: 'Beim Blockfest haben alle zusammen den Torbogen aufgestellt. Seitdem steht dort, wie der Garten heißt.', bau: ['torbogen'],
+        sagt: [['denise', 'We did this. All of us.'], ['earl', 'That sign is going to outlive me.'], ['rosa', 'Mi amor, this is home now.'], ['manny', 'Can we do it again next year?'], ['wong', 'Next year, more cucumbers.']] }
+    ]
+  },
+  // Was Nachbarn sagen, wenn sie im Vorjahr etwas bekommen haben
+  erinnern: { satz: ['Your {k} last year! I still talk about them.', 'I still remember your {k} from last summer.', 'Nobody has {k} like yours. I told my sister.'], gericht: 'home-cooked plates', wort: { ù: 'sweet peppers', é: 'chilies', I: 'peppers', T: 'tomatoes', ò: 'greens', è: 'okra pods', B: 'beans', ì: 'sweet potatoes', S: 'salads', E: 'salad greens', R: 'strawberries', U: 'cucumbers', l: 'ears of corn', g: 'mustard greens', n: 'scallions' } },
   frei: { n: 'New York', was: ['hat:stirnband'] },
   deko: {
     casita: { n: 'Casita', c: TOPF.meer, c2: TOPF.ocker },
@@ -338,10 +355,10 @@ wege: [
   ],
   kapitelFolge: true,
   chapters: [
-    ['Schutt und Ideen', ['schutt1', 'plan', 'nachbar1', 'hydrant', 'katze']],
-    ['Heißer Sommer', ['hochbeet', 'ernte1', 'tisch', 'tomate', 'topf1']],
-    ['Der Block hilft mit', ['satt2', 'bombe', 'folge', 'schuttweg', 'nachbarn', 'wandbild']],
-    ['Wir bleiben', ['satt4', 'rezepte', 'obst1', 'casita', 'pacht', 'jahr2']]
+    ['Schutt und Ideen', ['schutt1', 'plan', 'hydrant', 'tisch', 'ernte1']],
+    ['Heißer Sommer', ['hochbeet', 'nachbar1', 'topf1', 'tomate', 'katze', 'satt2']],
+    ['Der Block hilft mit', ['bombe', 'folge', 'schuttweg', 'nachbarn', 'wandbild', 'rezepte']],
+    ['Wir bleiben', ['casita', 'obst1', 'pacht', 'satt4', 'jahr2']]
   ],
   amb: [{ k: 'verkehr', von: 1, bis: 366, p: 1.4 }, { k: 'hochbahn', von: 1, bis: 366, p: 0.5 }, { k: 'fensterradio', von: 100, bis: 290, p: 0.4 }, { k: 'eiswagen', von: 135, bis: 265, p: 0.25 }, { k: 'zikade', von: 190, bis: 255, p: 0.5 }],
   music: { // Loisaida 1970: Salsa und Soul, dorisch, mit Congas und Clave

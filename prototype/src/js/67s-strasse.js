@@ -38,13 +38,13 @@ const latTick = () => {
 };
 const autoTick = () => {
   latTick();
-  const L = GARD.lawn, i = Math.floor((st.year * 365 + Math.floor(st.day)) / 3), A = st.roots || blockfest() ? null : AUTOS[(i * 5) % AUTOS.length], key = [L.w, L.d, A].join(); if (key === autoK) return; autoK = key; autoArt = A ? A[0] : ''; teileWeg(autoG); while (autoG.children.length) autoG.children.pop(); if (!A) return;
+  const L = GARD.lawn, i = Math.floor((st.year * 365 + Math.floor(st.day)) / 3), A = st.roots || festHeute() ? null : AUTOS[(i * 5) % AUTOS.length], key = [L.w, L.d, A].join(); if (key === autoK) return; autoK = key; autoArt = A ? A[0] : ''; teileWeg(autoG); while (autoG.children.length) autoG.children.pop(); if (!A) return;
   const T = bauTeile(autoG); autoBild(T, ...A); T.fertig(); autoG.position.set(-L.w / 2 + 3.6, -0.14, strZ() + STR.gehweg + 0.16 + 0.8);
 };
 
 // ---- Passanten ----
 const PASSANT = { max: 3, fest: 8, L: [], next: 0 };
-const passantTex = (p, pose, f, ang) => { const k = pose + f + ang; if (p.tex[k]) return p.tex[k]; const t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, p.ch, pose, f, false, false, { angle: ang, hold: p.ch.hold, tool: p.tool }); if (p.ch.hold) drawTool(g, p.ch.hold, '', TOPF[p.ch.mantel]); }); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return (p.tex[k] = t); };
+const passantTex = (p, pose, f, ang) => { const k = pose + f + ang; if (p.tex[k]) return p.tex[k]; const t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, p.ch, pose, f, false, false, { angle: ang, hold: p.ch.hold, tool: p.tool }); if (p.kost) kostuem(g, p.kost, ang); if (p.ch.hold) drawTool(g, p.ch.hold, '', TOPF[p.ch.mantel]); }); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return (p.tex[k] = t); };
 // Bei Regen und Kälte zieht jeder etwas Eigenes an: Mantel und Stiefel in anderen Farben als die eigene Figur, bei Regen spannt etwa jeder Dritte nur einen Schirm auf
 const MANTEL = ['schieferblau', 'zinnober', 'meer', 'waldgruen', 'terrakotta', 'schiefer', 'ocker'], STIEFEL = ['tinte', 'holz', 'schieferblau', 'waldgruen', 'zinnober'];
 const passantKleid = (p) => {
@@ -58,22 +58,22 @@ const passantChr = (r) => {
   return c;
 };
 const passantNeu = (t) => {
-  let p = PASSANT.L.find((q) => !q.da); if (!p) { if (PASSANT.L.length >= (blockfest() ? PASSANT.fest : PASSANT.max)) return null; p = { m: mkFlat(1, 1), tex: {} }; PASSANT.L.push(p); }
-  const r = Math.random, kind = r() < 0.22, s = r() < 0.5 ? 1 : -1, W = GARD.lawn.w / 2 + 0.4; const wu = nbWunsch(), frei = nbListe().filter((q) => nbDa(q) && !PASSANT.L.some((x) => x.da && x.nb === q)); p.nb = wu && frei.includes(wu.q) ? wu.q : frei.length && r() < 0.15 ? frei[Math.floor(r() * frei.length)] : null; p.bas = p.nb ? nbChr(p.nb) : passantChr(r); p.tag = -1; p.warte = 0;
-  const brett = kind && !p.nb && !(wxNow && wxNow.rain > 0.6) && r() < 0.5; Object.assign(p, { isst: false, brett, da: true, s, x: -s * W, z: strZ() + 0.45 + r() * (STR.gehweg - 1.15), v: (0.7 + 0.5 * r()) * (kind ? 1.15 : 1), h: kind ? 0.68 + 0.1 * r() : 0.94 + 0.12 * r(), walk: 0, st: 'geh', halt: r() < 0.35 ? (r() - 0.5) * W * 1.3 : null, t0: t }); if (p.nb) { p.h = p.nb.klein ? 0.76 : 0.98; p.halt = strX('tor') + 0.35; p.z = strZ() + 0.4; p.warte = wu && wu.q === p.nb ? 26000 : 8000; }
+  let p = PASSANT.L.find((q) => !q.da); if (!p) { if (PASSANT.L.length >= (festVoll() ? PASSANT.fest : PASSANT.max)) return null; p = { m: mkFlat(1, 1), tex: {} }; PASSANT.L.push(p); }
+  const r = Math.random, kost = festKostuem(), kind = r() < (kost ? 0.75 : 0.22), s = r() < 0.5 ? 1 : -1, W = GARD.lawn.w / 2 + 0.4; const wu = nbWunsch(), frei = nbListe().filter((q) => nbDa(q) && !PASSANT.L.some((x) => x.da && x.nb === q)); p.nb = wu && frei.includes(wu.q) ? wu.q : frei.length && r() < 0.15 ? frei[Math.floor(r() * frei.length)] : null; p.bas = p.nb ? nbChr(p.nb) : passantChr(r); p.tag = -1; p.warte = 0;
+  const brett = kind && !p.nb && !kost && !(wxNow && wxNow.rain > 0.6) && r() < 0.5; Object.assign(p, { kost: kost && kind && !p.nb ? 1 + Math.floor(r() * 3) : 0, isst: false, brett, da: true, s, x: -s * W, z: strZ() + 0.45 + r() * (STR.gehweg - 1.15), v: (0.7 + 0.5 * r()) * (kind ? 1.15 : 1), h: kind ? 0.68 + 0.1 * r() : 0.94 + 0.12 * r(), walk: 0, st: 'geh', halt: r() < 0.35 ? (r() - 0.5) * W * 1.3 : null, t0: t }); if (p.nb) { p.h = p.nb.klein ? 0.76 : 0.98; p.halt = strX('tor') + 0.35; p.z = strZ() + 0.4; p.warte = wu && wu.q === p.nb ? 26000 : 8000; }
   if (brett) { p.v = 2 + 0.5 * r(); p.halt = null; if (!p.b) { p.b = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.025, 0.15), lam(TOPF.zinnober)); scene.add(p.b); } }
-  else if (blockfest() && !p.nb) { const F = festTisch(); p.z = F.z + (r() < 0.5 ? -0.62 : 0.66); p.halt = F.x + (r() - 0.5) * F.l * 0.9; p.warte = 20000 + 30000 * r(); } // sucht sich einen Platz am Tisch
+  else if (festTafel() && !p.nb) { const F = festTafel(); p.z = F.z + (blockfest() && r() < 0.5 ? -0.62 : 0.66); p.halt = F.x + (r() - 0.5) * F.l * 0.9; p.warte = 20000 + 30000 * r(); } // sucht sich einen Platz am Tisch
   else if (tischDa()) { p.z = Math.max(p.z, tischZ() + 0.62); if (GARD.tisch.L.length && !brett && (p.nb || r() < 0.65)) { p.halt = tischX() + (r() - 0.5) * tischG().l; p.warte = Math.max(p.warte, 7000 + 6000 * r()); p.isst = true; } } // am Tisch vorbei, mancher bleibt und nimmt sich etwas
   return p;
 };
 const animStrasse = (t, dt) => {
   schuttTick(); bombTick(); rufTick(t); hydTick(t); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick(); wandTick(); autoTick(); festTick(); haubeTick(t); nhTick(t, dt);
-  const an = !st.roots && !eveL, fest = blockfest(), voll = wxNow && wxNow.rain > 0.6 ? 1 : fest ? PASSANT.fest : PASSANT.max;
+  const an = !st.roots && !eveL, fest = festVoll(), voll = wxNow && wxNow.rain > 0.6 ? 1 : fest ? PASSANT.fest : PASSANT.max;
   if (an && t > PASSANT.next) { if (PASSANT.L.filter((p) => p.da).length < voll) passantNeu(t); PASSANT.next = t + (fest ? 500 : 2500) + Math.random() * 6500; }
   const cd = camDir(st.az, st.el), rx = cd.z; // Bildrichtung rechts in Weltkoordinaten (x-Anteil)
   PASSANT.L.forEach((p) => {
     if (!p.da) return; if (st.roots) { passantWeg(p); return; }
-    const tag = st.year * 400 + Math.floor(st.day); if (p.tag !== tag) { p.tag = tag; p.ch = passantKleid(p); Object.values(p.tex).forEach((x) => x.dispose()); p.tex = {}; } // zieht sich um, wenn der Tag wechselt
+    const tag = st.year * 400 + Math.floor(st.day); if (p.tag !== tag) { p.tag = tag; if (!festKostuem()) p.kost = 0; p.ch = passantKleid(p); Object.values(p.tex).forEach((x) => x.dispose()); p.tex = {}; } // zieht sich um, wenn der Tag wechselt
     let pose = p.brett ? 'idle' : 'walk', f = Math.floor(p.walk / 0.17) % 4, ang = 's', flip = p.s * rx > 0 ? 1 : -1;
     if (p.st === 'geh') { p.x += p.s * p.v * dt; p.walk += p.v * dt; if (p.halt != null && (p.x - p.halt) * p.s > 0) { p.st = 'schau'; p.t0 = t; p.halt = null; if (p.nb || Math.random() < (p.isst ? 0.7 : 0.4)) passantRuf(p); } if (Math.abs(p.x) > GARD.lawn.w / 2 + 0.5) { passantWeg(p); return; } }
     else { pose = 'idle'; f = Math.floor(t / 520) % 2; ang = 'q'; if (t - p.t0 > (p.warte || 5200)) { p.st = 'geh'; p.warte = 0; } }

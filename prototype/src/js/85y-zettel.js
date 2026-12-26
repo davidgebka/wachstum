@@ -6,7 +6,7 @@ const benutzt = (id) => { PROFILE.nutzt[id] = Math.min(9999, (PROFILE.nutzt[id] 
 const zetEl = $('#zettel'), BRIEFMAX = 14; let zetAn = null; // der Eintrag, der gerade steht
 const briefe = () => PROFILE.brief.filter((e) => e.r === REGK);
 // Wohin der Knopf führt: gespeichert wird nur die Kennung, das Ziel kommt immer aus den Tabellen
-const zetF = (id) => { const e = EINMAL.concat(HINWEIS).find((q) => q.id === id); return e ? e.f : { stufe: () => stufenDialog(), dank: () => zweckAuf() }[id] || null; };
+const zetF = (id) => { const e = EINMAL.concat(HINWEIS).find((q) => q.id === id); return e ? e.f : { stufe: () => stufenDialog(), dank: () => zweckAuf(), fest: () => festDialog(), runde: () => (st.gesch.k > 3 && festHeute() === geschFest() ? festDialog() : rundeStart()), kapitel: () => geschDialog() }[id] || null; };
 const zetZeig = (e) => {
   zetAn = e; e.o = 1; const f = zetF(e.i), hin = HINWEIS.some((q) => q.id === e.i);
   zetEl.innerHTML = '<button class="ztX" aria-label="Schließen">×</button><span>' + esc(e.k) + '</span><b>' + esc(e.t) + '</b><p>' + esc(e.x) + '</p>' + (f ? '<div class="coachB"><button data-einmal="' + e.i + '">' + esc(e.b) + '</button>' + (hin ? '<button class="ztK">Kenne ich schon</button>' : '') + '</div>' : '');

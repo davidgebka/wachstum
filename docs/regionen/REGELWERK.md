@@ -38,6 +38,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 16. **Gleiche Tiefe überall:** Jede neue Funktion bekommt in jeder spielbaren Region einen eigenen, passenden Wert, bevor sie erscheint. Was in einer Region gut ankommt, kommt in alle, oder es steht da, warum nicht. Rezepte: 22 bis 26 je Region, jedes zum Nachkochen (`kueche`).
 17. **Zweck der Ernte (E35):** Jeder Garten hat ein **Ziel**, ein **Maß** dafür und eine **Grenze**, die man überwinden kann (Süddeutschland: Sorten weitergeben, Gärten im Ort, Platz und Mischung; die anderen in Abschnitt 4). Er trägt sich in `ZWECK` ein (`28ta-zweck.js`), der übrige Code fragt nur dort. Sachangaben sind belegt (`modell.md`). Kein Geld. Fehlt etwas, geht es langsamer, nie geht etwas verloren. Jede Region nennt ihr Ziel in `ziel` mit einem Satz, den man ohne Vorwissen versteht: Er schließt die Begrüßung ab und steht auf der Weltkarte. Jede erreichte Stufe meldet `zweckDank`.
 18. **Wege (Spieletest 9):** Jeder Garten bringt mindestens zwei eigene Beläge mit (`wege`), aus Material, das es dort und damals gab, mit Quelle im Dossier oder in `docs/modell.md`. Farben aus der Palette der Region.
+19. **Feste und Geschichte (E40):** Jede neue Region bringt mindestens vier Feste mit (`feste`), davon mindestens zwei im Garten sichtbar (`bau`) und zwei große (`gross`), dazu eine Geschichte in vier Kapiteln (`geschichte`), die den Stufen des Ziels folgt und nach jedem Kapitel etwas stehen lässt. Bräuche mit Quelle im Dossier, passend zu Ort und Jahr. Keine Frist, kein Verlieren, keine Gottesdienste.
 
 **Gärtner-Stufen:** Was einen Ort ausmacht (Schutt, Glashaus, seine Technik), ist dort nie gesperrt (`eigen` in `NEUES`, `12d-stufen.js`). Jedes Paket braucht genug Ziele, die ohne höhere Stufe gehen; `tests/stufen.spec.js` prüft das für jede Region.
 
@@ -252,7 +253,9 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | `listSep` | außer Süd | Wort für „und“ in Aufzählungen |
 | `bloomMsg` | außer Süd | Meldungen zur ersten Blüte |
 | `momente` | ja, eigener Wert | Anlässe im Zeitstreifen (Planen): sechs Augenblicke, an denen man das Jahr hier erkennt, `[Gartentag, Name]`, nach Tagen geordnet, Name höchstens 24 Zeichen |
-| `feste` | freiwillig | Festtage (`88c-feste.js`): Gartentag, Name, ein deutscher Satz, Spruch der Figur; `bild: block` baut an dem Tag Tisch und Wimpel auf der Straße auf (`67t-blockfest.js`) |
+| `feste` | freiwillig | Festtage (`88c-feste.js`): Gartentag, Name, ein deutscher Satz, Spruch der Figur am Tag (`say`) und vier Tage vorher (`vor`). `bau` = Schmuck aus `FESTBAU` (`67t2-festbau.js`) mit `farben` und `fahne`, `bild: block` = Tisch und Wimpel auf der Straße (`67t-blockfest.js`). `gross` = eins der zwei großen Feste: Das Spiel wird langsam, man kann etwas mitbringen (`dank`). `kleid` = Festkleidung zum Anbieten |
+| `geschichte` | freiwillig | Die Geschichte des Gartens (`88d-geschichte.js`): vier Kapitel mit den Namen aus `chapters`. `auf` eröffnet, `t` und `zu` schließen ab, `bau` bleibt danach im Garten stehen, `sagt` sprechen die Bekannten am Abend. `ende` = Fest, an dem das letzte Kapitel endet |
+| `erinnern` | freiwillig | Was Nachbarn sagen, die im Vorjahr etwas bekommen haben: Sätze mit `{k}`, dazu die Namen der Kulturen in der Sprache des Gartens |
 | `haltbar` | freiwillig | Ernte haltbar machen (`28f-haltbar.js`): `ort` offen in der Sonne, unter dem Dach oder im Glashaus (`glas`), `sachen` mit Kultur, Menge, Tagen und Jahreszeit, `art` trocken (Standard), gaer (Steintopf), glas (einkochen) oder schnee (eingegraben), `mahl` Wintertage je Portion (`vorrat`). Fehlt das Feld, gibt es keine Verarbeitung. In Rezepten heißt Getrocknetes `h:id` |
 
 ### Tiere

@@ -91,3 +91,41 @@ test('Markt ohne Geld: Körbe werden zu Ware; Saatwürfel ohne Pikieren, veredel
   expect(J('marktLad()')).toBeGreaterThan(3); expect(J('!!CMD.markt()')).toBe(true); expect(J('marktV().w.salz')).toBeGreaterThan(0); expect(J('[marktLad(), st.goals.markt1 != null]')).toEqual([0, true]);
   expect(J("[herkArten('T'), Object.keys(PIK).length, ANZ.n]")).toEqual([['s', 'j'], 0, 'Saatwürfel']);
 });
+
+// Feste (88c-feste.js) und die Geschichte des Gartens (88d-geschichte.js)
+test('Feste: Ankündigung, Brief, langsamer Festtag, etwas mitbringen', async () => {
+  const r = await rechner({ region: 'nyc' }).evaluate(() => { const E = window.__E, o = {}, J = (x) => JSON.parse(JSON.stringify(E(x))), tag = (d, sp) => E('st.day = ' + d + ' + 0.5; st.speed = ' + sp + '; festTag(' + d + ')');
+    E("st.tut = null; st.mode = 'cozy'; st.gesch.an = 4; PROFILE.brief = []; globalThis.FTAG = festD(FESTTAG)"); const b = E('FTAG');
+    E('st.day = FTAG - 12'); o.naechst = J('[festN(festNaechst().f), festNaechst().n]'); o.jahr = J('[festNaechst(364).n, FESTE.length]');
+    tag(b, 1); o.gross = J('[st.speed, festTakt(), PROFILE.brief.length]'); tag(b + 1, 0.05); o.danach = J('[st.speed, festTakt()]');
+    tag(6, 1); o.klein = J('[st.speed, PROFILE.brief.map((q) => q.t)]');
+    E('st.festRuh = false'); tag(b, 1); o.aus = J('[st.speed, festTakt(), PROFILE.brief.length]'); E('st.festRuh = true');
+    E('PROFILE.brief = []; festWeg(1, 200)'); o.weg = J('PROFILE.brief.length');
+    E("st.day = FTAG + 0.5; tischSetz(1); st.pick = [{ y: st.year, d: FTAG, b: 'I', k: 'T', kg: 5 }]"); o.leer = E("CMD.mitbringen('?')"); o.mit = J("[haltDa('T'), CMD.mitbringen('T'), haltDa('T'), tellerJahr(), CMD.mitbringen('T')]");
+    E('st.festK = [st.year, FTAG]'); o.kleid = J('[festKleidAn(), (st.day++, festKleidAn())]'); return o; });
+  expect(r.naechst).toEqual(['Blockfest', 12]); expect(r.jahr[0]).toBeGreaterThan(0); expect(r.jahr[1]).toBe(7);
+  expect(r.gross).toEqual([0.05, 0.25, 1]); expect(r.danach).toEqual([1, 1]); expect(r.klein).toEqual([1, ['Dreikönigstag', 'Blockfest']]); expect(r.aus).toEqual([1, 1, 2]); expect(r.weg).toBe(3);
+  expect(r.leer).toBe(0); expect(r.mit[1]).toBeGreaterThan(0); expect(r.mit[0] - r.mit[2]).toBeCloseTo(1, 3); expect(r.mit.slice(3)).toEqual([r.mit[1], 0]); expect(r.kleid).toEqual([true, false]);
+});
+
+test('Geschichte: drei Kapitel mit den Stufen, das vierte am Blockfest; alte Gärten steigen dort ein, wo sie stehen', async () => {
+  const R = rechner({ region: 'nyc' }), r = await R.evaluate(() => { const E = window.__E, o = { k: [] }, J = (x) => JSON.parse(JSON.stringify(E(x)));
+    E("st.tut = null; st.mode = 'cozy'; tischSetz(2); globalThis.FTAG = festD(FESTTAG); st.day = 150.5; geschTag(150)"); o.auf = J('[st.gesch.k, st.gesch.an]');
+    [0, 1, 2, 3].forEach((i) => { E('GARD.tisch.j[st.year] = REG.tisch.stufen[' + i + '][0]; zetZu(); geschTag(151); geschTag(152)'); o.k.push(E('st.gesch.k')); });
+    o.bau = J('festVoll ? GESCH.kapitel.slice(0, 3).map((K) => K.bau[0]) : []'); o.rest = E('geschMass()(true, null, 1).rest'); E('st.day = FTAG + 0.5; geschTag(FTAG)'); o.ende = E('st.gesch.k'); o.note = E("JOUR.filter((j) => (j.txt || '').startsWith('Kapitel ')).length"); E('geschDialog()'); return o; });
+  expect(r.auf).toEqual([0, 1]); expect(r.k).toEqual([1, 2, 3, 3]); expect(r.rest).toContain('Blockfest'); expect(r.ende).toBe(4); expect(r.note).toBe(4);
+  const alt = await R.neuLaden((g) => { expect(g.st.gesch.k).toBe(4); delete g.st.gesch; delete g.st.fest; delete g.st.festK; }).evaluate(() => window.__E('[st.gesch.k, st.gesch.an, JSON.stringify(st.fest)]')); expect([...alt]).toEqual([3, 3, '{}']);
+  const kaputt = await R.neuLaden((g) => { g.st.gesch = { k: 'x', p: { 1: 'javascript:alert(1)' }, j: 5 }; g.st.fest = [1]; g.st.festK = 'a'; }).evaluate(() => window.__E('JSON.stringify([st.gesch.p, st.gesch.j, st.fest, st.festK])')); expect(kaputt).toBe('[{},{},{},null]');
+});
+
+test('Feste und Geschichte: jeder Schmuck lässt sich bauen, und der Kalender nennt alle Feste', async () => {
+  for (const k of REGIONEN) { const r = await rechner({ region: k }).evaluate(() => { const E = window.__E; E("st.tut = null; st.mode = 'cozy'"); const n = E('FESTE.length'); let voll = 0;
+    E('FESTE.map((f) => festD(f))').forEach((d) => { E('st.day = ' + d + ' + 0.5; festSchmuckTick(performance.now()); festDialog()'); if (E('festHeute() && festHeute().bau ? schmuckG.children.length : 1')) voll++; });
+    E("if (GESCH) { st.gesch.k = 4; st.day = 200.5; festSchmuckTick(performance.now()); }"); E("naturBuch('kalender')"); return { n, voll, liste: (E('festKal()').match(/data-fest=/g) || []).length }; });
+    expect(r.voll, k).toBe(r.n); expect(r.liste, k).toBe(r.n); }
+});
+
+test('Nachbarn erinnern sich an die Ernte vom Vorjahr', async () => {
+  const r = await rechner({ region: 'nyc' }).evaluate(() => { const E = window.__E; E("Math.random = () => 0.2; st.nb = { rosa: { f: 2, l: 0, w: null, g: { k: 'T', y: st.year - 1 } } }"); const s = E("nbErinnert(nbListe().find((q) => q.id === 'rosa'))"); E('st.nb.rosa.g.y = st.year'); return [s, E("nbErinnert(nbListe().find((q) => q.id === 'rosa'))")]; });
+  expect([].concat(r[0]).join(' ')).toMatch(/tomato/i); expect(r[1]).toBeFalsy();
+});

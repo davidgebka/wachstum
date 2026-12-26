@@ -22,7 +22,9 @@ const rufTick = (t) => RUF.L.forEach((r) => {
 // ---- Tor: Wege zwischen Garten und Bürgersteig (walkTo in 64-figur.js) ----
 const torWeg = () => (STR ? [[strX('tor'), GARD.lawn.d / 2 - 0.2 - 0.45], [strX('tor'), strZ() + 0.45]] : null);
 // ---- Passanten: antippen, dann grüßen beide; wer am Zaun stehen bleibt, sagt manchmal von selbst etwas ----
-const passantRuf = (p) => { const w = p.nb && nbWunsch(); ruf(p.m, p.nb ? wahl(w && w.q === p.nb ? p.nb.say.wunsch : p.nb.say.gruss) : wahl(p.isst && tischDa() ? REG.tisch.say : REG.passanten)); };
+// Bekannte erinnern sich, was sie im Vorjahr aus dem Garten bekommen haben (REG.erinnern)
+const nbErinnert = (q) => { const R = REG.erinnern, g = nbSt(q.id).g; if (!R || !g || g.y >= st.year || Math.random() > 0.5) return null; const w = istKoch(g.k) ? R.gericht : R.wort[g.k]; return w ? R.satz.map((s) => s.replace('{k}', w)) : null; };
+const passantRuf = (p) => { const w = p.nb && nbWunsch(); ruf(p.m, p.nb ? wahl(w && w.q === p.nb ? p.nb.say.wunsch : nbErinnert(p.nb) || p.nb.say.gruss) : wahl(p.isst && tischDa() ? REG.tisch.say : REG.passanten)); };
 const passantTipp = (p, t = performance.now()) => { if (p.nb) { nbDialog(p.nb.id); return; } p.st = 'schau'; p.t0 = t; passantRuf(p); if (!FIG.act && !FIG.path.length && !FIG.queue) { FIG.look = { x: p.x, z: p.z }; FIG.act = { pose: 'reach', until: t + 1200, t0: t }; say(sayV('nb_gruss'), 2600); } };
 const fensterTipp = (q) => { const n = nbListe().find((x) => x.fenster != null && FENS.L[x.fenster === 'oma' ? FENS.oma : x.fenster] === q); if (n && nbDa(n)) { nbDialog(n.id); return; } if (q.wer < performance.now()) { nhRuf(q, performance.now(), 6000); return; } ruf(q.m, wahl(REG.passanten)); };
 [0, 1, 2, 3].forEach((i) => OBJX.push({ k: 'leute' + i, mesh: () => { const p = PASSANT.L[i]; return p && p.da ? p.m : null; }, def: () => null, tipp: () => passantTipp(PASSANT.L[i]) }));
@@ -45,7 +47,7 @@ const nbKarren = (n) => { let i = 0; for (; i < n && schuttRest(); i++) { const 
 CMD.schenken = (id) => {
   const w = nbWunsch(); if (!w || w.q.id !== id || !nbHat(w)) return null;
   if (istKoch(w.k)) CMD.kochen(w.k.slice(2), true); else verbrauch(w.k, w.kg);
-  const f = nbSt(id).f + 1; st.nb = Object.assign({}, st.nb, { [id]: { f, l: tagNr(st.year, today()) + NBPAUSE, w: null } });
+  const f = nbSt(id).f + 1; st.nb = Object.assign({}, st.nb, { [id]: { f, l: tagNr(st.year, today()) + NBPAUSE, w: null, g: { k: w.k, y: st.year } } });
   const i = NBDANK.indexOf(f), g = i >= 0 && w.q.dank[i]; if (g) nbDanke(g); goal('nachbar1'); if (nbListe().every((q) => nbSt(q.id).f > 0)) goal('nachbarn');
   JOUR.push({ t: 'note', y: st.year, d: today(), txt: w.q.n + ' bekam ' + nbWas(w) + (g ? ' und bedankt sich: ' + nbDankTxt(g) : '') + '.' }); save(); return { q: w.q, f, g: g || null };
 };
@@ -57,10 +59,10 @@ const nbSchenken = (id) => {
 const nbTag = (d) => {
   if (!nbListe().length) return; const t = tagNr(st.year, d), w = nbWunsch(); pachtTag();
   if (schuttAn() && !schuttRest() && t % SPERR === 0) { const m = matVon(); GARD.mat = Object.assign({}, m, { z: m.z + 10, b: m.b + 3 }); if (st.speed < 1) toast('Sperrmüll am Bordstein: 10 Ziegel und 3 Bretter sind noch gut.'); }
-  if (w) { if (t - tagNr(w.y, w.d) > NBWUNSCH) st.nb[w.q.id] = { f: nbSt(w.q.id).f, l: t + NBPAUSE, w: null }; }
+  if (w) { if (t - tagNr(w.y, w.d) > NBWUNSCH) st.nb[w.q.id] = Object.assign({}, nbSt(w.q.id), { l: t + NBPAUSE, w: null }); }
   else if (d >= jt(120, 's') && d <= jt(310, 'a')) {
     const L = nbListe().filter((q) => nbDa(q) && nbSt(q.id).l <= t).map((q) => ({ q, k: nbKann(q, d), r: nbKochWunsch(q) })).filter((e) => e.k.length || e.r.length).sort((a, b) => nbSt(a.q.id).f - nbSt(b.q.id).f || nbSt(a.q.id).l - nbSt(b.q.id).l)[0];
-    if (L) { const W = L.r.length && (t % 2 || !L.k.length) ? L.r.map((id) => 'r:' + id) : L.k, k = W[t % W.length]; st.nb = Object.assign({}, st.nb, { [L.q.id]: { f: nbSt(L.q.id).f, l: 0, w: { k, kg: istKoch(k) ? 1 : nbMenge(k), y: st.year, d } } }); if (Object.values(st.nb).every((e) => e.l === 0 || e.l > t + 1)) nbKommt(L.q); }
+    if (L) { const W = L.r.length && (t % 2 || !L.k.length) ? L.r.map((id) => 'r:' + id) : L.k, k = W[t % W.length]; st.nb = Object.assign({}, st.nb, { [L.q.id]: { ...nbSt(L.q.id), l: 0, w: { k, kg: istKoch(k) ? 1 : nbMenge(k), y: st.year, d } } }); if (Object.values(st.nb).every((e) => e.l === 0 || e.l > t + 1)) nbKommt(L.q); }
   }
   const fr = nbListe().filter((q) => nbSt(q.id).f >= NBDANK[1]); if (fr.length && t % NBHILF === 0 && WX.rain[dI(d)] < 4 && schuttAn() && schuttRest()) { nbKarren(1); if (st.speed < 1) toast(fr[t % fr.length].n + ' war da und hat eine Karre Schutt weggeräumt.'); }
 };

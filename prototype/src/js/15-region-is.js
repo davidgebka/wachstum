@@ -155,12 +155,12 @@ wege: [
   jahr: 2030, welt: 'nordeuropa', well: 'heisswasser', werkzeug: 'leicht', scheuche: 'peysa',
   momente: [[40, 'Das Licht kommt zurück'], [113, 'Erster Sommertag'], [172, 'Mittsommer'], [225, 'Haupternte'], [283, 'Die Lampen gehen an'], [355, 'Kürzester Tag']],
   feste: [
-    { d: 22, n: 'Þorrablót', t: 'Ende Januar beginnt der alte Wintermonat Þorri. Man isst zusammen, was der Herbst haltbar gemacht hat.', say: 'Er til rúgbrauð?' },
-    { d: 113, n: 'Erster Sommertag', t: 'Sumardagurinn fyrsti ist ein Feiertag, auch wenn noch Schnee liegt.', say: 'Gleðilegt sumar!' },
-    { d: 168, n: 'Nationalfeiertag', t: 'Am 17. Juni ziehen alle mit Fähnchen durch die Straßen.', say: 'Gleðilega þjóðhátíð!' },
-    { d: 175, n: 'Mittsommer (Jónsmessa)', t: 'Heute Nacht wird es gar nicht richtig dunkel. Früher wälzte man sich im Morgentau.', say: 'Hver þarf að sofa í júní?' },
-    { d: 346, n: 'Der erste Weihnachtsgeselle', t: 'Bis Heiligabend kommt jede Nacht einer der dreizehn jólasveinar aus den Bergen und stellt etwas an.', say: 'Hver tók skyrið mitt?' },
-    { d: 358, n: 'Heiligabend', t: 'Wer nichts Neues zum Anziehen bekommt, den holt die Weihnachtskatze (jólakötturinn).', say: 'Gleðileg jól!' }
+    { d: 22, vor: 'Það styttist í þorrablót.', n: 'Þorrablót', t: 'Ende Januar beginnt der alte Wintermonat Þorri. Man isst zusammen, was der Herbst haltbar gemacht hat.', say: 'Er til rúgbrauð?' },
+    { d: 113, vor: 'Sumarið er alveg að koma!', n: 'Erster Sommertag', t: 'Sumardagurinn fyrsti ist ein Feiertag, auch wenn noch Schnee liegt.', say: 'Gleðilegt sumar!' },
+    { d: 168, vor: 'Bráðum er þjóðhátíð.', n: 'Nationalfeiertag', t: 'Am 17. Juni ziehen alle mit Fähnchen durch die Straßen.', say: 'Gleðilega þjóðhátíð!' },
+    { d: 175, vor: 'Bráðum er Jónsmessa.', n: 'Mittsommer (Jónsmessa)', t: 'Heute Nacht wird es gar nicht richtig dunkel. Früher wälzte man sich im Morgentau.', say: 'Hver þarf að sofa í júní?' },
+    { d: 346, vor: 'Bráðum koma jólasveinarnir!', n: 'Der erste Weihnachtsgeselle', t: 'Bis Heiligabend kommt jede Nacht einer der dreizehn jólasveinar aus den Bergen und stellt etwas an.', say: 'Hver tók skyrið mitt?' },
+    { d: 358, vor: 'Bráðum koma jólin!', n: 'Heiligabend', t: 'Wer nichts Neues zum Anziehen bekommt, den holt die Weihnachtskatze (jólakötturinn).', say: 'Gleðileg jól!' }
   ],
   frei: { n: 'Island', was: ['pattern:passe'] },
   deko: {

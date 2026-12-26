@@ -2,7 +2,7 @@
 // Hat die Figur etwas gebaut, steht es im Tagebuch, mit einem kleinen Bild der Stelle. Nur die letzten acht Bilder bleiben, damit der Spielstand klein ist.
 const JBILDER = 8;
 const gartenBild = (x, z, weite) => {
-  const k = document.createElement('canvas'); k.width = TW; k.height = TH; const g = k.getContext('2d'), img = g.createImageData(TW, TH), bg = new THREE.Color(getComputedStyle(stageEl).backgroundColor);
+  const k = document.createElement('canvas'); k.width = TW; k.height = TH; const g = k.getContext('2d'), img = g.createImageData(TW, TH), bg = new THREE.Color(eveOn ? TOPF.indigo : getComputedStyle(stageEl).backgroundColor);
   setOrtho(tcam, TW, TH, TW / weite, new THREE.Vector3(x, terraceY(x, z) + 0.5, z), st.az, Math.min(st.el, 60)); // dieselbe Richtung wie im Bild, sonst stehen Pflanzen schräg
   R.setRenderTarget(rt); R.setClearColor(bg, 1); R.clear(); R.render(scene, tcam); R.readRenderTargetPixels(rt, 0, 0, TW, TH, tbuf); R.setRenderTarget(null);
   for (let y = 0; y < TH; y++) img.data.set(tbuf.subarray((TH - 1 - y) * TW * 4, (TH - y) * TW * 4), y * TW * 4);

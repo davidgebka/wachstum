@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.99",
-    "generatedAt": "2026-12-26T15:33:49.381Z",
+    "version": "0.100",
+    "generatedAt": "2026-12-26T17:47:48.909Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -6493,36 +6493,42 @@
       "feste": [
         {
           "d": 22,
+          "vor": "Það styttist í þorrablót.",
           "n": "Þorrablót",
           "t": "Ende Januar beginnt der alte Wintermonat Þorri. Man isst zusammen, was der Herbst haltbar gemacht hat.",
           "say": "Er til rúgbrauð?"
         },
         {
           "d": 113,
+          "vor": "Sumarið er alveg að koma!",
           "n": "Erster Sommertag",
           "t": "Sumardagurinn fyrsti ist ein Feiertag, auch wenn noch Schnee liegt.",
           "say": "Gleðilegt sumar!"
         },
         {
           "d": 168,
+          "vor": "Bráðum er þjóðhátíð.",
           "n": "Nationalfeiertag",
           "t": "Am 17. Juni ziehen alle mit Fähnchen durch die Straßen.",
           "say": "Gleðilega þjóðhátíð!"
         },
         {
           "d": 175,
+          "vor": "Bráðum er Jónsmessa.",
           "n": "Mittsommer (Jónsmessa)",
           "t": "Heute Nacht wird es gar nicht richtig dunkel. Früher wälzte man sich im Morgentau.",
           "say": "Hver þarf að sofa í júní?"
         },
         {
           "d": 346,
+          "vor": "Bráðum koma jólasveinarnir!",
           "n": "Der erste Weihnachtsgeselle",
           "t": "Bis Heiligabend kommt jede Nacht einer der dreizehn jólasveinar aus den Bergen und stellt etwas an.",
           "say": "Hver tók skyrið mitt?"
         },
         {
           "d": 358,
+          "vor": "Bráðum koma jólin!",
           "n": "Heiligabend",
           "t": "Wer nichts Neues zum Anziehen bekommt, den holt die Weihnachtskatze (jólakötturinn).",
           "say": "Gleðileg jól!"
@@ -18569,47 +18575,275 @@
         {
           "d": 6,
           "n": "Dreikönigstag (Día de Reyes)",
-          "t": "Die Kinder stellen einen Schuhkarton mit Gras für die Kamele vors Bett. Das Gras kommt aus dem Garten.",
+          "bau": [
+            "kartons",
+            "sterne"
+          ],
+          "t": "Die Kinder stellen Schuhkartons mit Gras für die Kamele ans Tor. Das Gras kommt aus dem Garten.",
+          "vor": "The kids need grass for the camels.",
           "say": "Feliz Día de Reyes, everybody!"
         },
         {
-          "d": 34,
+          "d": 37,
           "n": "Chinesisches Neujahr",
-          "t": "Ein paar Blocks weiter südlich tanzen die Löwen, und die Straße ist rot von Papierschnipseln.",
+          "bau": [
+            "laternen",
+            "schnipsel"
+          ],
+          "farben": [
+            "zinnober"
+          ],
+          "t": "Mrs. Wong hat Laternen an den Zaun gehängt. Vor dem Tor liegen rote Papierschnipsel von den Knallfröschen.",
+          "vor": "Mrs. Wong is hanging lanterns this week.",
           "say": "Hear those firecrackers?"
         },
         {
-          "d": 161,
+          "d": 165,
           "n": "Puerto Rican Day Parade",
-          "t": "Am zweiten Sonntag im Juni zieht die Parade die Fifth Avenue hinauf. Auf jeder Feuerleiter hängt eine Fahne.",
+          "bau": [
+            "fahnen"
+          ],
+          "fahne": {
+            "streifen": [
+              "zinnober",
+              "schnee",
+              "zinnober",
+              "schnee",
+              "zinnober"
+            ],
+            "keil": "schieferblau",
+            "stern": "schnee"
+          },
+          "t": "Heute zieht die Parade die Fifth Avenue hinauf. Doña Rosa hat den ganzen Zaun mit Fahnen geschmückt.",
+          "vor": "Doña Rosa is ironing her flags.",
           "say": "Everybody is up on Fifth today."
         },
         {
           "d": 185,
           "n": "Unabhängigkeitstag (Fourth of July)",
-          "t": "Wassermelone auf der Treppe und abends Feuerwerk über dem East River.",
+          "bau": [
+            "wimpel",
+            "melonen"
+          ],
+          "farben": [
+            "zinnober",
+            "schnee",
+            "schieferblau"
+          ],
+          "feuerwerk": true,
+          "t": "Am Tor gibt es Wassermelone, und abends steigt Feuerwerk über dem East River auf.",
+          "vor": "Fireworks this weekend. Get the melons cold!",
           "say": "Save me a spot on the roof tonight."
         },
         {
           "d": 230,
           "n": "Blockfest (block party)",
+          "gross": true,
           "bild": "block",
+          "kleid": {
+            "n": "Festkleidung",
+            "an": {
+              "hat": "stirnband",
+              "glasses": "sonnenbrille",
+              "extra": "halstuch"
+            }
+          },
           "t": "Die Straße ist gesperrt, Wimpel hängen von Haus zu Haus, und am langen Tisch isst der ganze Block.",
-          "say": "Block party! Bring a plate!"
+          "vor": "Block party soon. What are we cooking?",
+          "say": "Block party! Bring a plate!",
+          "dank": "Now that is what I call a table!"
         },
         {
           "d": 304,
           "n": "Halloween",
-          "t": "Geister und Superhelden ziehen von Tür zu Tür. Der größte Kürbis steht am Gartentor.",
+          "bau": [
+            "kuerbisse"
+          ],
+          "kostuem": true,
+          "kleid": {
+            "n": "Piratenkostüm",
+            "an": {
+              "hat": "kopftuch",
+              "pattern": "streifen",
+              "topArt": "tee",
+              "extra": "halstuch"
+            }
+          },
+          "t": "Geister und Kürbisse ziehen von Tür zu Tür. Am Gartentor leuchten geschnitzte Gesichter.",
+          "vor": "We need pumpkins for the gate!",
           "say": "Trick or treat!"
         },
         {
-          "d": 326,
+          "d": 330,
           "n": "Erntedank (Thanksgiving)",
-          "t": "Süßkartoffeln, Blattkohl und Maisbrot: Der Garten steht mit auf dem Tisch.",
-          "say": "Plenty to be thankful for."
+          "gross": true,
+          "bau": [
+            "tafel",
+            "wimpel"
+          ],
+          "farben": [
+            "terrakotta",
+            "ocker",
+            "holz",
+            "waldgruen"
+          ],
+          "kleid": {
+            "n": "Sonntagshemd",
+            "an": {
+              "topArt": "hemd",
+              "pattern": "uni",
+              "pants": "hose",
+              "hat": "keiner",
+              "extra": "keins"
+            }
+          },
+          "t": "Eine lange Tafel steht am Zaun. Süßkartoffeln, Blattkohl und Maisbrot: Der Garten steht mit auf dem Tisch.",
+          "vor": "Thanksgiving is coming. Save some greens!",
+          "say": "Plenty to be thankful for.",
+          "dank": "Pass it down, there is enough for everybody."
         }
       ],
+      "geschichte": {
+        "n": "Aus einer Baulücke wird ein Garten für alle",
+        "ende": "block",
+        "fertig": "Der Garten gehört zum Block",
+        "warte": "Der ganze Block isst mit. Das wird auf der Straße gefeiert, sobald der Sommer da ist.",
+        "kapitel": [
+          {
+            "auf": "Hier stand ein Haus, jetzt liegt hier Schutt. Doña Rosa sagt: Wenn etwas wächst, stell es an den Zaun. Dann kommen die Leute.",
+            "t": "Die erste Runde am Zaun",
+            "zu": "Dreißig Teller, und keiner blieb übrig. Mr. Earl hat Klappstühle gebracht. Sie bleiben stehen.",
+            "bau": [
+              "stuehle"
+            ],
+            "sagt": [
+              [
+                "rosa",
+                "You see, mi amor? They come."
+              ],
+              [
+                "earl",
+                "Brought some chairs. A man cannot eat standing up."
+              ],
+              [
+                "denise",
+                "Last year this was a dump. Look at it now!"
+              ],
+              [
+                "rosa",
+                "Tomorrow I bring my big pot."
+              ]
+            ]
+          },
+          {
+            "auf": "Der Asphalt glüht, und im Haus ist es zu heiß zum Schlafen. Abends sitzen alle draußen. Bau Hochbeete und koch für das ganze Haus.",
+            "t": "Ein Abend mit Licht",
+            "zu": "Das ganze Haus hat mitgegessen, bis es dunkel war. Manny hat Glühbirnen über den Tisch gespannt.",
+            "bau": [
+              "gluehbirnen"
+            ],
+            "sagt": [
+              [
+                "manny",
+                "I hung them up all by myself!"
+              ],
+              [
+                "rosa",
+                "Now we can eat until midnight."
+              ],
+              [
+                "earl",
+                "Too hot to sleep anyhow."
+              ],
+              [
+                "wong",
+                "Very pretty. Very good soup."
+              ]
+            ]
+          },
+          {
+            "auf": "Jetzt fragen auch Leute von gegenüber, ob sie helfen dürfen. Räumt den letzten Schutt weg und bringt Farbe an die Wand.",
+            "t": "Die Straße blüht",
+            "zu": "Die ganze Straßenseite saß am Zaun. Am Morgen danach standen bemalte Blumenkisten da, für jede Familie eine.",
+            "bau": [
+              "blumenkisten"
+            ],
+            "sagt": [
+              [
+                "denise",
+                "Everybody painted one. The blue one is mine."
+              ],
+              [
+                "wong",
+                "I put scallions in it. Flowers you cannot eat."
+              ],
+              [
+                "manny",
+                "Mine has a worm in it!"
+              ],
+              [
+                "earl",
+                "I have not seen this block smile in years."
+              ]
+            ]
+          },
+          {
+            "auf": "Denise schreibt Briefe an die Stadt. Ein Garten, der den ganzen Block satt macht, lässt sich nicht einfach zubauen.",
+            "t": "Unser Garten",
+            "zu": "Beim Blockfest haben alle zusammen den Torbogen aufgestellt. Seitdem steht dort, wie der Garten heißt.",
+            "bau": [
+              "torbogen"
+            ],
+            "sagt": [
+              [
+                "denise",
+                "We did this. All of us."
+              ],
+              [
+                "earl",
+                "That sign is going to outlive me."
+              ],
+              [
+                "rosa",
+                "Mi amor, this is home now."
+              ],
+              [
+                "manny",
+                "Can we do it again next year?"
+              ],
+              [
+                "wong",
+                "Next year, more cucumbers."
+              ]
+            ]
+          }
+        ]
+      },
+      "erinnern": {
+        "satz": [
+          "Your {k} last year! I still talk about them.",
+          "I still remember your {k} from last summer.",
+          "Nobody has {k} like yours. I told my sister."
+        ],
+        "gericht": "home-cooked plates",
+        "wort": {
+          "ù": "sweet peppers",
+          "é": "chilies",
+          "I": "peppers",
+          "T": "tomatoes",
+          "ò": "greens",
+          "è": "okra pods",
+          "B": "beans",
+          "ì": "sweet potatoes",
+          "S": "salads",
+          "E": "salad greens",
+          "R": "strawberries",
+          "U": "cucumbers",
+          "l": "ears of corn",
+          "g": "mustard greens",
+          "n": "scallions"
+        }
+      },
       "bloomMsg": {
         "T": "First tomato blossoms!",
         "I": "The peppers are in bloom.",
@@ -18781,40 +19015,40 @@
           [
             "schutt1",
             "plan",
-            "nachbar1",
             "hydrant",
-            "katze"
+            "tisch",
+            "ernte1"
           ]
         ],
         [
           "Heißer Sommer",
           [
             "hochbeet",
-            "ernte1",
-            "tisch",
+            "nachbar1",
+            "topf1",
             "tomate",
-            "topf1"
+            "katze",
+            "satt2"
           ]
         ],
         [
           "Der Block hilft mit",
           [
-            "satt2",
             "bombe",
             "folge",
             "schuttweg",
             "nachbarn",
-            "wandbild"
+            "wandbild",
+            "rezepte"
           ]
         ],
         [
           "Wir bleiben",
           [
-            "satt4",
-            "rezepte",
-            "obst1",
             "casita",
+            "obst1",
             "pacht",
+            "satt4",
             "jahr2"
           ]
         ]

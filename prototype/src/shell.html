@@ -587,6 +587,7 @@ body.watch #czKorb,body.watch #czVogel,body.watch #seedSheet{display:none!import
 .nbTabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;border-bottom:1.5px solid var(--line);padding-bottom:8px}
 .nbTabs button{min-height:38px;padding:0 14px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-weight:600;font-size:var(--s-neben);cursor:pointer}
 .nbTabs button[aria-selected=true]{background:var(--wahl);color:var(--on-wahl);border-color:var(--wahl)}
+.festP{display:block;width:100%;max-width:420px;height:auto;border-radius:var(--e-karte);margin:0 0 8px}.geschT{margin:0 0 10px}.bildP{display:flex;gap:10px}.bildP figure{flex:1;min-width:0;margin:0}.bildP img{display:block;width:100%;height:auto;border-radius:var(--e-karte)}.bildP figcaption{font-size:var(--s-klein);color:var(--mute);text-align:center}.nbKal .nbFs{fill:var(--haupt)}
 .nbSub{display:block;font-size:var(--s-klein);color:var(--mute);margin:-4px 0 6px}
 .wkTipp{display:none}
 .grDat{display:none}.dZ{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dateLine{max-width:100%}
@@ -675,7 +676,7 @@ body.cozy.imBeet .czBack{margin:0}body.cozy.imBeet .czBack b{font-size:var(--s-g
  #zentr{bottom:84px}
  .czKopf{display:flex;align-items:center;justify-content:space-between;gap:8px}.czKopf .czRund{width:auto;margin:0;padding:4px 14px 4px 8px;min-height:44px}.czKopf .czRund small{display:none}
  .czBed.kennZeig{order:-1}
- #zeitAnst{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:8px 0;padding:6px 12px;border:1.5px solid var(--line);border-radius:var(--e-karte);background:var(--soft);color:var(--ink);font:inherit;font-size:var(--s-text);font-weight:600;text-align:left}#zeitAnst span{flex:1}#zeitAnst small{display:block;font-size:var(--s-klein);color:var(--mute)}#zeitAnst[hidden]{display:none}
+ :is(#zeitAnst,#zeitFest){display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:8px 0;padding:6px 12px;border:1.5px solid var(--line);border-radius:var(--e-karte);background:var(--soft);color:var(--ink);font:inherit;font-size:var(--s-text);font-weight:600;text-align:left}:is(#zeitAnst,#zeitFest) span{flex:1}:is(#zeitAnst,#zeitFest) small{display:block;font-size:var(--s-klein);color:var(--mute)}:is(#zeitAnst,#zeitFest)[hidden]{display:none}
  .czTreeAdd{min-height:44px}
  .dekoCard{flex-wrap:wrap;row-gap:8px}.dekoCard>div{flex:1 1 55%}.dekoCard>.btn{margin-left:auto}
 #griffe .griff{position:absolute;left:0;top:0;width:44px;height:44px;padding:0;border:0;background:none;z-index:5;cursor:grab;touch-action:none;display:grid;place-items:center}#griffe .griff::before{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--panel);border:1.5px solid var(--rand)}#griffe .griff svg{position:relative;width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#griffe .griff:active{cursor:grabbing}
@@ -908,6 +909,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <section class="sec" id="secPlant"></section>
 <section class="sec" id="secTime">
 <button id="zeitAnst" hidden></button>
+<button id="zeitFest" hidden></button>
 <div id="czTime"></div>
 <button id="wheelTog" aria-expanded="true" aria-controls="wheel" aria-label="Jahresrad einklappen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="wheelRow">
