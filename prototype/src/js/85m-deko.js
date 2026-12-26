@@ -270,10 +270,10 @@ const dekoPlaceStart = (k, moveId) => {
   if (st.lvl !== 'garden') goGarden();
   let r = moveId ? dekoById(moveId).r || 0 : 0; // Vierteldrehungen, vor dem Hinstellen wählbar
   treePlace = {
-    gen: {
-      dreh: () => { r = (r + 1) % 4; }, rect: (p) => pzMitte(...dekoHalb({ k, r }))(p), go: moveId ? 'Hierher setzen' : 'Hier aufstellen',
+    heim: moveId ? { n: v.n, o: dekoById(moveId) } : null, gen: {
+      dreh: () => { r = (r + 1) % 4; }, rect: (p) => pzMitte(...dekoHalb({ k, r }))(p), go: moveId ? 'Hierher verschieben' : 'Hier aufstellen',
       no: 'Dort geht es nicht: stell es auf eine freie Stelle.',
-      text: (p) => (p ? v.n + ' hier aufstellen?' : v.n + ': freien Platz antippen'),
+      text: (p) => (p ? v.n + (moveId ? ' hierher verschieben?' : ' hier aufstellen?') : v.n + ': freien Platz antippen'),
       spotAt: (x, z) => {
         if (moveId) {
           const keep = GARD.deko;
@@ -293,7 +293,7 @@ const dekoPlaceStart = (k, moveId) => {
         const alt = moveId && dekoMeshes.get(moveId); if (alt) alt.visible = false;
       },
       done: (p) => {
-        if (moveId) { CMD.dekoMove(moveId, p.x, p.z, r); toast(v.n + ' verschoben.'); }
+        if (moveId) { pushUndo(); CMD.dekoMove(moveId, p.x, p.z, r); undoToast(v.n + ' verschoben'); }
         else if (DEKO_KAT[k].schritte) { if (!CMD.dekoBau(k, p.x, p.z, r)) return; const eta = buildEta(GARD.build); toast('Der Platz ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); renderPanel(); }
         else { CMD.dekoAdd(k, p.x, p.z, r); toast(v.n + ' steht im Garten.'); }
         if (isCozy()) figDo({ x: p.x, z: p.z + dekoHalb({ k, r })[1] + 0.35 }, 'kneel', sayV('deko'), heart);

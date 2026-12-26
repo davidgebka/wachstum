@@ -38,8 +38,12 @@ const pzZeichne = (liste, rect) => {
   [pzNeinM, pzWarnM, pzFreiM, pzRandM].forEach((m, k) => { if (!G[k].length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(G[k], 3)); const o = new THREE.Mesh(g, m); o.renderOrder = k === 3 ? 2 : 1; pzG.add(o); });
   pzG.visible = true;
 };
+// Verschieben (Spieletest 8, Punkt 133): Das Stück liegt zuerst da, wo es steht. Ziehen und loslassen setzt es hin, ein Tipp auf einen anderen Platz auch, dann mit Knopf.
+// Die Startfunktionen setzen treePlace.heim = { n: Name, o: das Stück }
+const heimPick = (tp) => { const { o } = tp.heim, A = pzArt(tp), am = tp.gen ? tp.gen.spotAt : A.frei; return (tp.gen && tp.gen.start && tp.gen.start(tp.liste)) || am(o.x, o.z) || Object.assign({ shade: [] }, o, { x: o.x, z: o.z }); };
+const daheim = () => { const tp = treePlace, h = tp && tp.heim, p = tp && tp.pick; return !!h && !tp.gedreht && !!p && Math.hypot(p.x - h.o.x, p.z - h.o.z) < 0.04 && (p.b == null || h.o.b == null || (p.b === h.o.b && p.t === h.o.t)); };
 // Beginn der Platzwahl: einmal rechnen, dann bleibt die Schattierung stehen
-const pzStart = () => { const tp = treePlace, A = tp && pzArt(tp); tp.liste = A ? pzListe(A.frei) : null; if (A) pzZeichne(tp.liste, A.rect); if (tp.gen && tp.gen.start) tp.pick = tp.gen.start(tp.liste); else if (!tp.pick && tp.liste) tp.pick = pzVorschlag(tp.liste, A); };
+const pzStart = () => { const tp = treePlace, A = tp && pzArt(tp); tp.liste = A ? pzListe(A.frei) : null; if (A) pzZeichne(tp.liste, A.rect); if (tp.heim) tp.pick = heimPick(tp); else if (tp.gen && tp.gen.start) tp.pick = tp.gen.start(tp.liste); else if (!tp.pick && tp.liste) tp.pick = pzVorschlag(tp.liste, A); };
 // Luft um das neue Stück: Abstand zu Beeten, Ställen, Bäumen und großer Deko, mehr als ein Meter zählt nicht. Sonst klebt alles in der Mitte aneinander.
 const pzDinge = () => BEDS.map((b) => [b.x, b.z, b.w / 2, b.d / 2]).concat(nutzAlle().map((o) => [o.x, o.z, (o.b || 1) / 2, (o.t || 1) / 2]), GARD.trees.map((t) => [t.x, t.z, 0.6, 0.6]), dekoList().filter((o) => DEKO_KAT[o.k] && DEKO_KAT[o.k].schritte).map((o) => [o.x, o.z, ...dekoHalb(o)]));
 const pzLuft = ([x0, x1, z0, z1], D) => D.reduce((m, [x, z, w, d]) => Math.min(m, Math.max(x0 - x - w, x - w - x1, z0 - z - d, z - d - z1)), 1);
@@ -51,7 +55,7 @@ const pzVorschlag = (L, A) => {
 };
 // Vor dem Hinstellen drehen (gen.dreh): Die Schattierung gilt danach für den gedrehten Grundriss, die Vorschau bleibt möglichst liegen
 const pzDreh = () => {
-  const tp = treePlace, g = tp && tp.gen; if (!g || !g.dreh) return; const p = tp.pick, A = pzArt(tp), vor = p && A.rect(p).map((v, i) => v - (i < 2 ? p.x : p.z)); let n = 0; do { g.dreh(); tp.liste = pzListe(A.frei); n++; } while (!tp.liste.length && n < 4); /* Richtungen ohne Platz überspringen */ pzZeichne(tp.liste, A.rect);
+  const tp = treePlace, g = tp && tp.gen; if (!g || !g.dreh) return; tp.gedreht = 1; const p = tp.pick, A = pzArt(tp), vor = p && A.rect(p).map((v, i) => v - (i < 2 ? p.x : p.z)); let n = 0; do { g.dreh(); tp.liste = pzListe(A.frei); n++; } while (!tp.liste.length && n < 4); /* Richtungen ohne Platz überspringen */ pzZeichne(tp.liste, A.rect);
   tp.pick = p && tp.liste.length ? pzNahe(p.x, p.z) || tp.liste.reduce((a, q) => (Math.hypot(q.x - p.x, q.z - p.z) < Math.hypot(a.x - p.x, a.z - p.z) ? q : a)) : pzVorschlag(tp.liste, A); tpBuild(); tpBar(); if (n === 4) toast(vor ? 'Gedreht ist hier nirgends genug Platz.' : g.no || 'Hier ist kein Platz.');
 };
 // Platz am Punkt oder der nächste erlaubte daneben: Wer in die grüne Fläche tippt, bekommt immer einen Platz
@@ -65,17 +69,21 @@ const pzNahe = (x, z, halt) => { // halt: beim Verschieben bleibt die Größe, n
 let pzZug = null;
 const pzRect = () => (treePlace && treePlace.pick && pzArt(treePlace) ? pzArt(treePlace).rect(treePlace.pick) : null);
 const pzPunkt = (e) => { const r = stageEl.getBoundingClientRect(); return groundAt(e.clientX - r.left, e.clientY - r.top); };
+// Mit dem Finger oder der Maus malen (gen.mal, für Wege): jeder Strich beginnt, wo man drückt; ein zweiter Finger heißt Garten verschieben
+const pzZwei = () => { if (!pzZug || !pzZug.mal) return; const z = pzZug; pzZug = null; treePlace.gen.zurueck(z.vor); ptrs.set(z.id, { x: z.ox, y: z.oy }); };
 const pzGreif = (e) => { // Finger auf der Vorschau: sie wandert mit, sonst bewegt sich wie immer der Garten
+  if (treePlace.gen && treePlace.gen.mal) { const g = pzPunkt(e); if (!g || e.button === 2 || e.shiftKey) return false; pzZug = { id: e.pointerId, mal: g, vor: treePlace.pick, weit: 0, x: e.clientX, y: e.clientY, ox: e.offsetX, oy: e.offsetY }; return true; }
   const R = pzRect(), g = R && pzPunkt(e); if (!g) return false; const m = 14 / curPPM(); if (g.x < R[0] - m || g.x > R[1] + m || g.z < R[2] - m || g.z > R[3] + m) return false;
   const p = treePlace.pick; pzZug = { id: e.pointerId, dx: p.x - g.x, dz: p.z - g.z, weit: 0, x: e.clientX, y: e.clientY }; return true;
 };
 const pzZieh = (e) => {
   if (!pzZug || e.pointerId !== pzZug.id) return false; if (!treePlace) { pzZug = null; return true; }
   pzZug.weit = Math.max(pzZug.weit, Math.hypot(e.clientX - pzZug.x, e.clientY - pzZug.y)); if (pzZug.weit < 6) return true;
+  if (pzZug.mal) { const g = pzPunkt(e); pzZug.ox = e.offsetX; pzZug.oy = e.offsetY; if (g) { treePlace.gen.mal(pzZug.mal, g); pzZug.mal = g; } return true; }
   const g = pzPunkt(e), q = g && (pzZug.ecke ? treePlace.gen.zieh(pzZug.p0, g.x + pzZug.dx, g.z + pzZug.dz, pzZug.ecke) : pzNahe(g.x + pzZug.dx, g.z + pzZug.dz, true)); if (q) { treePlace.pick = q; tpBuild(); tpBar(); } return true;
 };
 // ein Tipp auf den Vorschlag selbst (ohne Ziehen) rückt ihn dorthin, wie ein Tipp daneben
-const pzEnde = (e) => { if (!pzZug || e.pointerId !== pzZug.id) return false; const z = pzZug; pzZug = null; if (e.type === 'pointerup' && z.weit < 6 && !z.ecke && treePlace && treePlace.gen && !treePlace.gen.zieh) tpTap(e.offsetX, e.offsetY); return true; };
+const pzEnde = (e) => { if (!pzZug || e.pointerId !== pzZug.id) return false; const z = pzZug; pzZug = null; if (treePlace && treePlace.heim && !z.ecke && (z.hand || (z.weit >= 6 && !(treePlace.gen && treePlace.gen.zieh)))) { handZug = !!z.hand; if (e.type === 'pointerup' && z.weit >= 6 && !daheim()) treePlaceGo(); else if (z.hand) treePlaceEnd(); handZug = false; return true; } if (e.type === 'pointerup' && z.weit < 6 && !z.ecke && treePlace && treePlace.gen && !treePlace.gen.zieh) tpTap(e.offsetX, e.offsetY); return true; };
 // ---- Griffe an den Ecken ----
 const grBox = $('#griffe'), GRECK = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 grBox.innerHTML = GRECK.map((q, i) => '<button class="griff" data-g="' + i + '" aria-label="Ecke ziehen: Größe ändern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M9 7.5l-4.5 4.5L9 16.5M15 7.5l4.5 4.5-4.5 4.5"/></svg></button>').join('');
@@ -114,6 +122,6 @@ const pzFuer = (w) => {
   const fest = (o, cl) => { const x = o.x, z = o.z; cl(o); return Math.abs(o.x - x) < 1e-6 && Math.abs(o.z - z) < 1e-6; };
   if (w === 'shed') return amHaus() ? null : { frei: shedSpotAt, rect: (p) => { const f = shedFoot(p.x, p.z); return [f.x0, f.x1, f.z0, f.z1]; } };
   if (typeof w === 'string') return { frei: (x, z) => (fest({ x, z }, (o) => clampPt(o, 0.5)) && !onPath(x, z) && !nearShed(x, z, 0.5) && !GARD.beds.some((b) => Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + 0.55 && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + 0.55) && !GARD.trees.some((t) => Math.hypot(t.x - x, t.z - z) < 0.7) && !['heap', 'heap2'].some((k) => k !== w && GARD[k] && Math.hypot(GARD[k].x - x, GARD[k].z - z) < 1) && !extraBlocked(x, z, 0.5) ? { x, z } : null), rect: pzMitte(0.5) };
-  if (w.tree) { const t = w.tree; return { frei: (x, z) => (fest({ x, z }, (o) => clampPt(o, 0.5)) && !GARD.beds.some((b) => Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + 0.3 && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + 0.3) && !hSperrt(x, z, 0.2) && !GARD.trees.some((o) => o !== t && Math.hypot(o.x - x, o.z - z) < 0.7) ? { x, z } : null), rect: pzMitte(0.3) }; }
+  if (w.tree) { const t = w.tree; return { frei: (x, z) => (fest({ x, z }, (o) => clampPt(o, 0.5)) && !GARD.beds.some((b) => Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + 0.3 && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + 0.3) && !hSperrt(x, z, 0.2) && !wegIn(x, z, 0.3, 0.3) && !GARD.trees.some((o) => o !== t && Math.hypot(o.x - x, o.z - z) < 0.7) ? { x, z } : null), rect: pzMitte(0.3) }; }
   const s = w.spec; return { frei: (x, z) => { const o = { id: s.id, x, z, nx: w.nx, nz: w.nz }; return fest(o, clampBed) && !bedBlocked(o, s, w.gang) && (!w.gang || wegFrei(x, z, w.nx * CELL / 2, w.nz * CELL / 2, s.id ? s : null)) ? { x, z } : null; }, rect: pzMitte(w.nx * CELL / 2, w.nz * CELL / 2) };
 };

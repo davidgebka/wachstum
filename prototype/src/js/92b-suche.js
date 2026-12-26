@@ -58,7 +58,7 @@ const sucheListe = () => {
     if (rgList(d).length) dazu('Aufgabe', 'Alles pflegen', 'Gießen, jäten, düngen und mehr auf einmal', zu(() => ACT.czRund()), 'Rundgang alle Aufgaben erledigen');
     BEDS.forEach((b) => { const ks = inB(b); [['water', 'gießen'], ['comp', 'düngen']].forEach(([t, v]) => { if (toolGeht(t, b)) dazu('Handgriff', beetN(b) + ' ' + v, namen(ks), zu(() => toolUse(t, b)), alleN(ks)); }); });
   }
-  bauenItems().forEach(([g, items]) => { if (g !== 'Gibt es hier nicht') items.forEach(([t, s, f, gesperrt]) => dazu(g, t, gesperrt ? '' : s, f, '', gesperrt ? { zu: s.replace('Gesperrt: ', '') } : null)); });
+  bauenItems().forEach(([g, items]) => { if (g !== 'Gibt es hier nicht') items.forEach(([t, s, f, gesperrt]) => dazu(g, t, gesperrt ? '' : s, f, t === 'Weg anlegen' ? 'Pfad Gehweg Platten Pflaster Trittsteine' : '', gesperrt ? { zu: s.replace('Gesperrt: ', '') } : null)); });
   Object.entries(NEUES).forEach(([id, W]) => { if (!darf(id)) dazu('Kommt noch', W.n, '', null, W.x, { zu: W.zu || 'Ab Stufe ' + GSTUFE[W.s] }); });
   smItems().forEach(([g, items]) => items.forEach(([k, t, s]) => dazu(g, t.replace(' · Neu!', ''), s, () => smLos(k))));
   dazu('Klang & Musik', st.music ? 'Musik ausschalten' : 'Musik einschalten', '', zu(() => { setMusic(!st.music); navBtns(); })); dazu('Klang & Musik', st.sound ? 'Geräusche ausschalten' : 'Geräusche einschalten', 'Vögel, Arbeit, Wetter', zu(() => { setAmb(!st.sound); navBtns(); }));

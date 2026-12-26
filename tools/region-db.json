@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.96",
-    "generatedAt": "2026-12-26T12:36:27.530Z",
+    "version": "0.97",
+    "generatedAt": "2026-12-26T12:59:53.067Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -740,6 +740,39 @@
           ]
         }
       },
+      "wege": [
+        {
+          "k": "mulch",
+          "n": "Rindenmulch",
+          "t": "Weich und günstig. Verrottet mit der Zeit.",
+          "bild": "mulch",
+          "f": [
+            "#8c5432",
+            "#543222"
+          ]
+        },
+        {
+          "k": "kies",
+          "n": "Kies",
+          "t": "Regen läuft einfach durch.",
+          "bild": "kies",
+          "f": [
+            "#d9ccb0",
+            "#fae0c8",
+            "#9a9690"
+          ]
+        },
+        {
+          "k": "ziegel",
+          "n": "Alte Ziegel",
+          "t": "Vom alten Dach oder aus der Scheuer, dicht an dicht gelegt.",
+          "bild": "ziegel",
+          "f": [
+            "#d45c2a",
+            "#8c5432"
+          ]
+        }
+      ],
       "erweiterung": {
         "n": "Nachbarstreifen",
         "t": "Der Streifen im Osten liegt seit Jahren brach. Die Nachbarn geben ihn gern her, aber die Brombeeren haben ihn fest im Griff.",
@@ -3649,6 +3682,31 @@
           ]
         }
       },
+      "wege": [
+        {
+          "k": "bohlen",
+          "n": "Holzbohlen",
+          "t": "Trockene Füße unter Glas.",
+          "bild": "bohlen",
+          "wo": "innen",
+          "f": [
+            "#8c5432",
+            "#d9ccb0"
+          ]
+        },
+        {
+          "k": "lava",
+          "n": "Lavakies",
+          "t": "Rote Schlacke aus dem Vulkan, draußen vor dem Glashaus.",
+          "bild": "kies",
+          "wo": "aussen",
+          "f": [
+            "#d45c2a",
+            "#eb3626",
+            "#2b2422"
+          ]
+        }
+      ],
       "erweiterung": {
         "n": "Kühles Haus",
         "t": "Östlich am Glashaus liegt bemooste Lava. Wer sie abträgt, kann einen zweiten, kühleren Raum anbauen: gut für Wasabi, Rüben, Kohl und Salat, die es nicht so warm mögen.",
@@ -7671,6 +7729,29 @@
           "leg": 0.85
         }
       },
+      "wege": [
+        {
+          "k": "tritt",
+          "n": "Trittsteine (飛石)",
+          "t": "Einzelne Steine mit Abstand, dazwischen bleibt es grün.",
+          "bild": "tritt",
+          "f": [
+            "#9a9690",
+            "#d9ccb0"
+          ]
+        },
+        {
+          "k": "kies",
+          "n": "Kies",
+          "t": "Heller Kies, der Schuhe sauber hält.",
+          "bild": "kies",
+          "f": [
+            "#9a9690",
+            "#f5ebd2",
+            "#d9ccb0"
+          ]
+        }
+      ],
       "erweiterung": {
         "n": "Land jenseits des Bachs",
         "t": "Hinter dem Ufer beginnt dichtes Bambusgras (Sasa). Die Brücke steht schon. Wer die Wurzeln gründlich ausgräbt, gewinnt dort Platz für Beete und Bäume.",
@@ -11531,6 +11612,30 @@
           ]
         }
       },
+      "wege": [
+        {
+          "k": "platten",
+          "n": "Natursteinplatten",
+          "t": "Flache Steine, wie sie auch in den Trockenmauern liegen.",
+          "bild": "platten",
+          "f": [
+            "#d9ccb0",
+            "#9a9690",
+            "#f5ebd2"
+          ]
+        },
+        {
+          "k": "creuza",
+          "n": "Crêuza",
+          "t": "Ein Streifen Ziegel zwischen Kieseln, wie auf den alten Wegen bei Genua.",
+          "bild": "creuza",
+          "f": [
+            "#d45c2a",
+            "#9a9690",
+            "#f5ebd2"
+          ]
+        }
+      ],
       "erweiterung": {
         "n": "Dritte Terrasse",
         "t": "Über der Nordmauer lag früher noch eine Fascia. Die Macchia hat sie überwachsen, die Mauer ist längst eingestürzt. Stein für Stein lässt sie sich zurückholen.",
@@ -15308,6 +15413,28 @@
           ]
         }
       },
+      "wege": [
+        {
+          "k": "ziegel",
+          "n": "Ziegel vom Schutt",
+          "t": "Aus den Häusern, die hier einmal standen.",
+          "bild": "ziegel",
+          "f": [
+            "#d45c2a",
+            "#8c5432"
+          ]
+        },
+        {
+          "k": "beton",
+          "n": "Betonplatten",
+          "t": "Bruchstücke vom alten Hof, wieder gerade gelegt.",
+          "bild": "beton",
+          "f": [
+            "#9a9690",
+            "#d9ccb0"
+          ]
+        }
+      ],
       "erweiterung": {
         "n": "Grundstück nebenan",
         "t": "Östlich liegt noch eine Baulücke, voller Schutt und Sperrmüll. Die Stadt hat sie längst vergessen. Gemeinsam mit der Nachbarschaft lässt sie sich räumen.",
@@ -19236,6 +19363,28 @@
           ]
         }
       },
+      "wege": [
+        {
+          "k": "erde",
+          "n": "Gestampfte Erde",
+          "t": "Fest getreten wie der Boden im Haus.",
+          "bild": "erde",
+          "f": [
+            "#d45c2a",
+            "#8c5432"
+          ]
+        },
+        {
+          "k": "matte",
+          "n": "Rohrmatten",
+          "t": "Aus dem Rohr am See geflochten, für den weichen Boden am Ufer.",
+          "bild": "matte",
+          "f": [
+            "#f0c49b",
+            "#f4c030"
+          ]
+        }
+      ],
       "erweiterung": {
         "n": "Eine neue Insel im See",
         "t": "Neben den Beeten ist noch Platz im flachen Wasser. Pfähle, eine Matte aus Rohr und viel Schlamm: So wächst Land aus dem See.",

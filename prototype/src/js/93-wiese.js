@@ -17,7 +17,7 @@ const growSince = (a, b) => { // Wachstum zwischen zwei fortlaufenden Tagen
 };
 const grassH = (i, now) => 1 - Math.exp(-growSince(MEAD.cut[i], now) / 22); // 0 frisch gemäht, gegen 1 hohe Wiese
 const inLawn = (x, z, m) => { const hw = LAWN.w / 2 - m, hd = LAWN.d / 2 - m, r = Math.max(0, LAWN.r - m), dx = Math.abs(x - LAWN.x), dz = Math.abs(z - LAWN.z); if (dx > hw || dz > hd || imWasser(x, z, Math.max(0, m))) return false; if (dx > hw - r && dz > hd - r) return Math.hypot(dx - (hw - r), dz - (hd - r)) <= r; return true; };
-const onPath = (x, z) => PATHR.some((p) => { const a = -p.a * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = x - p.x, dz = z - p.z, u = dx * c + dz * s, v = -dx * s + dz * c; return Math.abs(u) < p.w / 2 + 0.05 && Math.abs(v) < p.d / 2 + 0.05; });
+const onPath = (x, z) => !!wegAn(x, z) || PATHR.some((p) => { const a = -p.a * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = x - p.x, dz = z - p.z, u = dx * c + dz * s, v = -dx * s + dz * c; return Math.abs(u) < p.w / 2 + 0.05 && Math.abs(v) < p.d / 2 + 0.05; });
 // Grashalm-Büschel: drei schmale Halme über Kreuz
 const tuftGeo = (() => { // fünf schmale Halme, nach außen geneigt; Normalen nach oben, damit sie wie der Rasen beleuchtet werden; Spitzen heller
   const pos = [], col = [], nrm = []; for (let q = 0; q < 5; q++) { const a = q * 2.4, c = Math.cos(a), s = Math.sin(a), ox = 0.22 * c, oz = 0.22 * s, w = 0.09, lx = 0.35 * c + 0.1, lz = 0.35 * s;
@@ -35,7 +35,7 @@ const WTXT = () => (kraut() ? { tun: 'Wildkräuter sicheln', kurz: 'Sicheln', in
 const wieseOk = (x, z, j) => !imBach(x, z, 0.1) && !(terraceY(x, z) > 0 && !(GEL.terrasse && z <= nordKante())) && !aufTreppe(x, z) && (!kraut() || (0.5 + 0.28 * Math.sin(x * 1.9 + 0.7) * Math.sin(z * 2.3) + (j - 0.5) * 0.7 > 1 - KRAUT.dicht && !gelSperre(x, z, gelKey())));
 const meadowBuild = () => {
   if (!hasLawn()) return;
-  buildGrid(); const bl = blockers(), bd = bareDiscs(Math.floor(st.day)), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR, bd, gelKey()]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
+  buildGrid(); const bl = blockers(), bd = bareDiscs(Math.floor(st.day)), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR, GARD.wege, bd, gelKey()]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
   const s = MEAD.s; MEAD.x0 = LAWN.x - LAWN.w / 2 + s / 2; MEAD.z0 = LAWN.z - LAWN.d / 2 + s / 2; MEAD.nx = Math.max(1, Math.floor(LAWN.w / s)); MEAD.nz = Math.max(1, Math.floor(LAWN.d / s));
   const N = MEAD.nx * MEAD.nz; MEAD.ok = new Uint8Array(N); MEAD.cut = new Float64Array(N); MEAD.wear = new Float32Array(N); MEAD.jit = new Float32Array(N * 4); MEAD.y = new Float32Array(N);
   let r = 11; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };

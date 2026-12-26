@@ -20,12 +20,12 @@ const roboFertig = (r) => {
 };
 const roboPlatz = (k, um, f) => {
   if (st.lvl !== 'garden') goGarden(); objClose(); const nm = 'Ladestation', alt = GARD.robo; let r = null;
-  treePlace = { pick: null, gen: {
+  treePlace = { pick: null, heim: um ? { n: nm, o: alt } : null, gen: {
     spotAt: roboSpotAt, rect: pzMitte(rbHalb), go: um ? 'Hierher verschieben' : 'Hier bauen', no: 'Dort passt die Station nicht hin: Sie braucht freien Boden' + (GEL.innen ? ' unter Glas' : '') + ' und vorn Platz zum Herausfahren.',
     text: (p) => (p ? nm + ' hier ' + (um ? 'aufstellen?' : 'bauen?') + ' ' + roboNachbar(p) : nm + ': freien Platz antippen'), wert: um ? (p) => (Math.hypot(p.x - alt.x, p.z - alt.z) < 0.6 ? 100 : 0) : (p) => Math.abs(Math.hypot(p.x - st.tx, p.z - st.tz) - 1.8) - Math.hypot(p.x, p.z - LAWN.z), // neben der Bildmitte, also sicher im Bild
     draw: (G, p) => { if (!p) return; const c = um ? alt.c : ROBO[k].c; r = roboStation(k, c); r.position.set(p.x, terraceY(p.x, p.z), p.z); G.add(r); const m = roboModell(k, c, um ? alt.f : f); m.position.set(p.x, terraceY(p.x, p.z) + 0.03, p.z); G.add(m); },
     done: (p) => {
-      if (um) { CMD.roboSet({ x: p.x, z: p.z }); toast('Die Ladestation steht jetzt hier.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.5 }, 'kneel', sayV('deko'), heart); renderPanel(); return; }
+      if (um) { pushUndo(); CMD.roboSet({ x: p.x, z: p.z }); undoToast('Ladestation verschoben'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.5 }, 'kneel', sayV('deko'), heart); renderPanel(); return; }
       if (!CMD.roboBau(k, p.x, p.z, f)) return; const eta = buildEta(GARD.build); toast('Die Teile liegen bereit.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo({ x: p.x, z: p.z + 0.5 }, 'kneel', sayV('build_go'), heart); renderPanel();
     }
   } };

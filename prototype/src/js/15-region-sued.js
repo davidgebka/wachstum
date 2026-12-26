@@ -89,6 +89,11 @@ REGIONS.sued = {
     schaf: { rasse: 'Ouessant-Schafe', t: 'Die kleinste Schafrasse Europas, kaum kniehoch und leicht genug für einen Garten. Zwei Tiere halten die Wiese kurz.', horn: 1, zaun: 'weide', farben: [['dunkelholz', 'tinte'], ['sand', 'bronze'], ['kohle', 'tinte']], namen: ['Liesel', 'Flöckle', 'Bruno', 'Rosa', 'Moritz', 'Wolke'] },
     huhn: { rasse: 'Sundheimer Hühner', t: 'Eine alte Rasse aus Baden: weiß mit schwarzem Hals und Schwanz, ruhig und zutraulich. Die Eier sind hellbraun.', farben: [['schnee', 'tinte', 'altrosa']], ei: 'sand', stall: 'holz', zaun: 'draht', feind: 'ein Marder', namen: ['Berta', 'Frieda', 'Hilde', 'Lotte', 'Elfriede', 'Gerda', 'Trude', 'Paula'] }
   },
+wege: [
+    { k: 'mulch', n: 'Rindenmulch', t: 'Weich und günstig. Verrottet mit der Zeit.', bild: 'mulch', f: [TOPF.holz, TOPF.dunkelholz] },
+    { k: 'kies', n: 'Kies', t: 'Regen läuft einfach durch.', bild: 'kies', f: [TOPF.sand, TOPF.creme, TOPF.schiefer] },
+    { k: 'ziegel', n: 'Alte Ziegel', t: 'Vom alten Dach oder aus der Scheuer, dicht an dicht gelegt.', bild: 'ziegel', f: [TOPF.terrakotta, TOPF.holz] }
+  ],
   erweiterung: {
     n: 'Nachbarstreifen', t: 'Der Streifen im Osten liegt seit Jahren brach. Die Nachbarn geben ihn gern her, aber die Brombeeren haben ihn fest im Griff.', seite: 'O', m: 6, bild: 'brombeeren',
     schritte: [['any', 3, 'Brombeeren roden'], ['frost', 4, 'Wurzeln ausgraben'], ['frost', 3, 'Boden lockern und ebnen'], ['frost', 2, 'Rasen ansäen']]

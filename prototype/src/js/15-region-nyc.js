@@ -95,6 +95,10 @@ REGDEF.nyc = (S) => ({
     biene: { rasse: 'Italienische Bienen', t: 'Gelb und sanft, die übliche Biene in den USA. In der Stadt finden sie von den Linden bis zu den Fensterkästen immer etwas.', kasten: 'bunt', fleiss: 1.05, kraft: 1, schwarm: [0.35, 0.8], milben: 0, tracht: [[100, 135, 0.7], [140, 165, 0.9], [168, 195, 1], [196, 250, 0.4], [251, 285, 0.5]], ernte: [[172, 198], [235, 262]] },
     taube: { rasse: 'Brieftauben und Tippler', t: 'Auf den Dächern der Lower East Side halten viele Leute Tauben. Der Schlag steht im Garten, der Schwarm kreist abends über dem Block.', farben: [['schiefer', 'meer'], ['schnee', 'schnee'], ['terrakotta', 'sand'], ['kohle', 'meer']], namen: ['Smokin’ Joe', 'Blanca', 'Ali', 'Duchess', 'Chico', 'Satin', 'Domino', 'Queenie'] }
   },
+wege: [
+    { k: 'ziegel', n: 'Ziegel vom Schutt', t: 'Aus den Häusern, die hier einmal standen.', bild: 'ziegel', f: [TOPF.terrakotta, TOPF.holz] },
+    { k: 'beton', n: 'Betonplatten', t: 'Bruchstücke vom alten Hof, wieder gerade gelegt.', bild: 'beton', f: [TOPF.schiefer, TOPF.sand] }
+  ],
   erweiterung: {
     n: 'Grundstück nebenan', t: 'Östlich liegt noch eine Baulücke, voller Schutt und Sperrmüll. Die Stadt hat sie längst vergessen. Gemeinsam mit der Nachbarschaft lässt sie sich räumen.', seite: 'O', m: 5, bild: 'bauschutt',
     schritte: [['any', 3, 'Sperrmüll zur Straße tragen'], ['any', 5, 'Ziegel und Mörtel wegkarren'], ['frost', 3, 'Boden ebnen'], ['frost', 3, 'Zaun setzen, Erde verteilen']]

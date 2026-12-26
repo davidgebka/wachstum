@@ -456,3 +456,46 @@ test('Platzwahl beginnt frei: Die alte Meldung verschwindet, eine neue bleibt kl
   await page.evaluate(() => window.__api.tx((o) => o.toast('Dort passt das Beet nicht hin'))); await expect(page.locator('#toast')).toHaveClass(/\bon\b/);
   expect((await page.locator('#toast').boundingBox()).height).toBeLessThan(120); expect(errors).toEqual([]);
 });
+
+test('Verschieben: gedrückt halten und ziehen, im Menü dann ziehen und loslassen, Rückgängig stellt zurück; Festes sagt, warum', async ({ page }) => {
+  const errors = await openCozy(page); await page.evaluate(() => { window.__st.speed = 0; window.__st.follow = false; window.__api.tx((o) => o.toastWeg && o.toastWeg()); });
+  const bank = () => page.evaluate(() => window.__api.tx((o) => [o.GARD.heap.x, o.GARD.heap.z])), xy = (x, z) => page.evaluate(([x, z]) => window.__api.xyOf(x, z), [x, z]);
+  const frei = await page.evaluate(() => window.__api.tx((o) => { const b = o.GARD.heap, A = o.pzFuer('heap'); for (let r = 0.6; r < 3; r += 0.2) for (let i = 0; i < 16; i++) { const x = b.x + r * Math.cos(i * 0.39), z = b.z + r * Math.sin(i * 0.39); if (A.frei(x, z)) return [x, z]; } return null; }));
+  await ruhe(page); expect(frei).not.toBeNull(); const a = await bank(), p = await xy(...a), q = await xy(...frei);
+  // kurz drücken und ziehen schwenkt nur den Garten; gehalten wandert der Kompost mit und liegt beim Loslassen
+  await page.mouse.move(p.x, p.y); await page.mouse.down(); await expect.poll(() => page.evaluate(() => window.__api.tx((o) => !!o.treePlace()))).toBe(true);
+  await page.mouse.move((p.x + q.x) / 2, (p.y + q.y) / 2, { steps: 3 }); await page.mouse.move(q.x, q.y, { steps: 3 }); await page.mouse.up();
+  await expect(page.locator('#placeBar')).toBeHidden(); const b = await bank(); expect(Math.hypot(b[0] - frei[0], b[1] - frei[1])).toBeLessThan(0.35); await expect(page.locator('#toast')).toContainText('verschoben');
+  await page.locator('#toast button').click(); await expect.poll(bank).toEqual(a);
+  // aus dem Menü: das Stück liegt zuerst, wo es steht; ziehen und loslassen setzt es
+  await page.evaluate(() => window.__api.tx((o) => o.CMD.scare(o.GARD.lawn.w / 2 - 1.2, 1.4))); const s = await page.evaluate(() => window.__api.tx((o) => [o.GARD.scare.x, o.GARD.scare.z]));
+  await page.evaluate(() => { window.__api.objOpen('scare'); }); await page.click('#objMenu [data-o=smove]'); await expect(page.locator('#placeT')).toContainText('Ziehen und loslassen'); await expect(page.locator('#placeGo')).toBeHidden(); await ruhe(page);
+  const s0 = await xy(...s), s1 = await xy(s[0] - 0.8, s[1] - 0.2); await page.mouse.move(s0.x, s0.y); await page.mouse.down(); await page.mouse.move(s1.x, s1.y, { steps: 4 }); await page.mouse.up(); await expect(page.locator('#placeBar')).toBeHidden();
+  expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.scare.x))).toBeLessThan(s[0] - 0.4);
+  await page.evaluate(() => window.__api.objOpen('tonne')); await expect(page.locator('#objMenu')).toContainText('kommt der Behälter mit'); expect(errors).toEqual([]);
+});
+
+test('Eigene Wege: jede Region hat ihre Beläge, sie sperren Beete und Gras, wandern mit neuem Land mit und überstehen das Speichern; die Figur geht darauf', () => {
+  for (const region of REGIONEN) {
+    const R = rechner({ region }), r = JSON.parse(R.jetzt((s) => window.__E(s), `(() => { buildGrid(); const o = {}, k = wegArten()[0].k, F = wegFeld(); let P = null;
+      for (let x = -6; x < 4 && !P; x += 0.4) for (let z = -3; z < 4 && !P; z += 0.4) { const L = Array.from({ length: 6 }, (q, i) => [F.x(F.i(x) + i), F.z(F.j(z))]); if (L.every((p) => wegGeht(p[0], p[1], k)) && L.every((p) => !drinnen(p[0], p[1]) === !drinnen(x, z))) P = L; }
+      o.los = CMD.weg(k, P); o.n = GARD.wege.length; const m = P[3], b = { id: 'zz', x: m[0], z: m[1], nx: 4, nz: 2 }; o.beet = bedBlocked(b, null); o.gras = onPath(m[0], m[1]); o.doppelt = CMD.weg(k, P);
+      const v = GARD.wege[0].slice(); schieben(-1.5, 0.25); o.mit = Math.abs(GARD.wege[0][1] - v[1] + 1.5) < 0.01 && !!wegAn(v[1] - 1.5, v[2] + 0.25); schieben(1.5, -0.25); save(); return JSON.stringify(o); })()`));
+    expect([region, r]).toEqual([region, { los: true, n: 6, beet: true, gras: true, doppelt: false, mit: true }]); R.neuLaden(); expect([region, R.jetzt((s) => window.__E(s), 'GARD.wege.length + (GARD.paths || []).length')]).toEqual([region, R.jetzt((s) => window.__E(s), '6 + (GARD.paths || []).length')]);
+  }
+  // Umweg über den Weg statt quer über den Rasen
+  const auf = JSON.parse(rechner({}).jetzt((s) => window.__E(s), `(() => { GARD.beds = []; GARD.trees = []; GARD.paths = []; applyGarden(false); buildGrid(); const k = wegArten()[0].k, a = [-2.4, 2], b = [2.4, 2], L = []; for (let x = -2.4; x < 2.5; x += 0.4) L.push([x, 1.2]); L.push([-2.4, 1.6], [2.4, 1.6]);
+    const los = CMD.weg(k, L), W = astar(nearestFree(...a), nearestFree(...b)); return JSON.stringify([los, W.some((p) => Math.abs(p[1] - 1.2) < 0.25 && Math.abs(p[0]) < 2.3)]); })()`)); expect(auf).toEqual([true, true]);
+});
+
+test('Weg malen: ziehen legt Platten, ein Tipp nimmt eine weg; antippen verlängert, verschiebt und nimmt weg', async ({ page }) => {
+  const errors = await openCozy(page); await page.evaluate(() => { window.__st.speed = 0; });
+  await page.evaluate(() => window.__api.tx((o) => o.wegStart(o.wegArten()[0].k))); await expect(page.locator('#placeT')).toContainText('ziehen'); await expect(page.locator('#placeGo')).toBeHidden(); await ruhe(page);
+  const O = await page.evaluate(() => window.__api.tx((o) => { const k = o.wegArten()[0].k; for (let z = 4; z > 0; z -= 0.4) for (let x = -2.8; x < 3; x += 0.4) if ([0, 1, 2, 3, 4].every((i) => o.wegGeht(x + i * 0.4, z, k) && o.wegGeht(x + i * 0.4, z + 0.4, k))) return [x, z]; return null; })); const xy = (i, j) => page.evaluate(([x, z]) => window.__api.xyOf(x, z), [O[0] + i * 0.4, O[1] + (j || 0) * 0.4]);
+  const a = await xy(0), b = await xy(4); await page.mouse.move(a.x, a.y); await page.mouse.down(); await page.mouse.move(b.x, b.y, { steps: 3 }); await page.mouse.up(); await expect(page.locator('#placeT')).toContainText('2,0 m');
+  await page.mouse.click(b.x, b.y); await expect(page.locator('#placeT')).toContainText('1,6 m'); await page.click('#placeGo'); const n = () => page.evaluate(() => window.__api.tx((o) => (o.GARD.wege || []).length)); expect(await n()).toBe(4);
+  await ruhe(page); const c = await xy(1); await page.mouse.click(c.x, c.y); await expect(page.locator('#objMenu')).toContainText('1,6 m'); await page.click('#objMenu [data-o=wegUm]'); await ruhe(page);
+  const d = await xy(1), e = await xy(1, 1); await page.mouse.move(d.x, d.y); await page.mouse.down(); await page.mouse.move(e.x, e.y, { steps: 4 }); await page.mouse.up(); await expect(page.locator('#placeBar')).toBeHidden();
+  expect(await page.evaluate(([x, z]) => window.__api.tx((o) => [!!o.wegAn(x, z), !!o.wegAn(x, z + 0.4)]), O)).toEqual([false, true]);
+  await ruhe(page); const f = await xy(1, 1); await page.mouse.click(f.x, f.y); await page.click('#objMenu [data-o=wegAb]'); expect(await n()).toBe(0); await rueckgaengig(page); expect(await n()).toBe(4); expect(errors).toEqual([]);
+});

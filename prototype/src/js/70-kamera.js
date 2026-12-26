@@ -139,9 +139,13 @@ const pickMovable = (x, y) => {
 let tippStart = null;
 document.addEventListener('pointerdown', (e) => { tippStart = e.target; }, true);
 document.addEventListener('click', (e) => { if (e.detail > 0 && tippStart === canvas && e.target !== canvas) { e.stopImmediatePropagation(); e.preventDefault(); } tippStart = null; }, true);
+// Mit der Maus gedrückt halten und ziehen verschiebt, was darunter steht (Spieletest 8, Punkt 133)
+let haltZug = 0; const haltAus = () => { clearTimeout(haltZug); haltZug = 0; };
 canvas.addEventListener('pointerdown', (e) => {
+  haltAus(); if (e.pointerType === 'mouse' && e.button === 0 && !e.shiftKey && !treePlace && !st.brush && !st.gedit && !st.watch && !toolArm && st.lvl === 'garden' && !st.roots) { const { pointerId, offsetX, offsetY, clientX, clientY } = e; haltZug = setTimeout(() => { haltZug = 0; if (ptrs.has(pointerId) && moved < 6 && !treePlace) handGreif({ pointerId, offsetX, offsetY, clientX, clientY }); }, 380); }
   if (st.brush && st.lvl !== 'garden' && ptrs.size === 0) { const c = pick(e.offsetX, e.offsetY); if (c && c.b.n === st.bed && (!isCozy() || czFree(c, Math.floor(st.day)))) { canvas.setPointerCapture(e.pointerId); paintS = { id: e.pointerId, done: new Set() }; paintCell(c, paintS); e.preventDefault(); return; } }
   if (zugAn(e)) { canvas.setPointerCapture(e.pointerId); return; } zugZwei();
+  if (pzZug && pzZug.mal) pzZwei();
   if (treePlace && ptrs.size === 0 && pzGreif(e)) { canvas.setPointerCapture(e.pointerId); return; }
   if (st.gedit && !treePlace && st.lvl === 'garden' && ptrs.size === 0) { const w = pickMovable(e.offsetX, e.offsetY), g = groundAt(e.offsetX, e.offsetY); if (w && g) { canvas.setPointerCapture(e.pointerId); const o = typeof w === 'string' ? GARD[w] : w.spec; drag = { id: e.pointerId, w, o, x0: o.x, z0: o.z, gx: g.x, gz: g.z, A: pzFuer(w) }; gselect(w); return; } }
  ptrs.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = 0; anim = null; camBack = null; gest = ptrs.size === 1 ? (e.button === 2 || e.shiftKey || isCozy() ? 'pan' : 'rot') : 'two'; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; gest = { d: Math.hypot(a.x - b.x, a.y - b.y), ang: Math.atan2(b.y - a.y, b.x - a.x), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; } });
@@ -155,10 +159,10 @@ canvas.addEventListener('pointermove', (e) => {
   // Planung: Ziehen nach rechts dreht den Garten mit nach rechts
   if (ptrs.size === 1) { if (gest === 'rot') { st.az += dx * 0.4; st.el = Math.max(0, Math.min(90, st.el + dy * 0.35)); } else panBy(dx, dy); }
   else if (ptrs.size === 2 && typeof gest === 'object') { const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; st.ppm = zoomClamp(curPPM() * d / gest.d); if (!isCozy()) st.az -= (ang - gest.ang) * 180 / Math.PI; panBy(mx - gest.mx, my - gest.my); gest = { d, ang, mx, my }; }
-  if (moved >= 6) folgePause();
+  if (moved >= 6) { haltAus(); folgePause(); }
   applyCam();
 });
-const endPtr = (e) => {
+const endPtr = (e) => { haltAus();
   if (paintS && e.pointerId === paintS.id) { const p = paintS; paintS = null; paintDone(p); return; }
   if (drag && e.pointerId === drag.id) { const d = drag; drag = null; pzWeg(); moveDone(d); return; }
   if (pzEnde(e) || zugEnde(e)) return;

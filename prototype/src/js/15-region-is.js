@@ -120,6 +120,10 @@ REGDEF.is = (S) => ({
     schaf: { rasse: 'Isländische Schafe', t: 'Seit der Besiedlung nicht eingekreuzt. Die Wolle hat zwei Schichten: außen Regen abweisend, innen weich. Daraus wird der Lopapeysa.', horn: 1, zaun: 'weide', farben: [['schnee', 'sand'], ['schiefer', 'kohle'], ['dunkelholz', 'tinte']], namen: ['Frosti', 'Birta', 'Grána', 'Móra', 'Hvítur', 'Flekka'] },
     ziege: { rasse: 'Isländische Ziegen (geitur)', t: 'Eine der seltensten Rassen Europas, um 1960 gab es weniger als hundert. Unter dem langen Haar wächst feine Kaschmirwolle.', zaun: 'draht', milch: 0.8, farben: [['schnee', 'schiefer'], ['bronze', 'tinte'], ['kohle', 'schnee']], namen: ['Ronja', 'Aska', 'Stjarna', 'Blóma', 'Huppa', 'Casanova'] }
   },
+wege: [
+    { k: 'bohlen', n: 'Holzbohlen', t: 'Trockene Füße unter Glas.', bild: 'bohlen', wo: 'innen', f: [TOPF.holz, TOPF.sand] },
+    { k: 'lava', n: 'Lavakies', t: 'Rote Schlacke aus dem Vulkan, draußen vor dem Glashaus.', bild: 'kies', wo: 'aussen', f: [TOPF.terrakotta, TOPF.zinnober, TOPF.kohle] }
+  ],
   erweiterung: {
     n: 'Kühles Haus', t: 'Östlich am Glashaus liegt bemooste Lava. Wer sie abträgt, kann einen zweiten, kühleren Raum anbauen: gut für Wasabi, Rüben, Kohl und Salat, die es nicht so warm mögen.', seite: 'O', m: 5, bild: 'lavafeld',
     schritte: [['any', 3, 'Moos abheben und versetzen'], ['any', 5, 'Lavabrocken wegräumen'], ['frost', 4, 'Sockel mauern, Heizrohr legen'], ['dry', 4, 'Rahmen stellen und verglasen']]

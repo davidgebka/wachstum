@@ -94,7 +94,7 @@ const nutzPlaceStart = (k) => {
   const S = NUTZ[k], self = nutzVon(k), dehn = S.mass[0] !== S.mass[2] || S.mass[1] !== S.mass[3];
   if (!self && !nutzFindet(k)) { toast('Dafür ist gerade nirgends Platz: ' + m1(S.mass[0]) + ' × ' + m1(S.mass[1]) + ' m freier Rasen fehlen. Unter „Beete & Gartengröße“ kannst du etwas umstellen oder den Garten vergrößern.', null, null, 7000); return; }
   if (st.lvl !== 'garden') goGarden(); objClose();
-  treePlace = { pick: null, gen: {
+  treePlace = { pick: null, heim: self ? { n: S.bau || 'Gehege', o: self } : null, gen: {
     spotAt: (x, z, halt) => { const p = treePlace.pick; return (p && nutzNahe(k, x, z, self, [p.b, p.t])) || (halt ? null : nutzNahe(k, x, z, self)); },
     frei: (x, z) => nutzPlatz(k, x, z, S.mass[0], S.mass[1], self), rect: (p) => [p.x - p.b / 2, p.x + p.b / 2, p.z - p.t / 2, p.z + p.t / 2], zieh: dehn ? (p, x, z, ecke) => nutzZieh(k, p, x, z, self, ecke) : null,
     start: (L) => { if (self) return nutzPlatz(k, self.x, self.z, self.b, self.t, self); let best = null; const D = pzDinge(), w = new Map(L.map((p) => [p, Math.hypot(p.x, p.z) - 6 * pzLuft(pzMitte(S.start[0] / 2, S.start[1] / 2)(p), D)])); for (const m of L.slice().sort((a, b) => w.get(a) - w.get(b))) { const q = nutzPlatz(k, m.x, m.z, S.start[0], S.start[1]); if (q) return q; best = best || m; } return best; },
@@ -105,7 +105,7 @@ const nutzPlaceStart = (k) => {
     text: (p) => (!p ? S.n + ': Platz im Rasen antippen' : (S.platzText ? S.platzText(p) : m1(p.b) + ' × ' + m1(p.t) + ' m, Platz für ' + S.platz(p) + ' ' + S.n) + (dehn ? '. Ziehen verschiebt, die Ecken ändern die Größe' : '')),
     go: self ? 'Hierher verschieben' : 'Hier bauen', no: S.platzNein || 'Dort ist zu wenig Platz: Das Gehege braucht freien Rasen, Abstand zu Beeten, Bäumen und Wegen und ein Tor, an das du herankommst.',
     done: (p) => {
-      if (self) { pushUndo(); const n = S.zahl ? Math.min(self.tiere.length, S.platz(p)) : 0; CMD.nutzSet(k, Object.assign({}, p, n ? { tiere: self.tiere.slice(0, n) } : {})); undoToast((S.bau || 'Das Gehege') + ' ist umgezogen.'); return; }
+      if (self) { pushUndo(); const n = S.zahl ? Math.min(self.tiere.length, S.platz(p)) : 0; CMD.nutzSet(k, Object.assign({}, p, n ? { tiere: self.tiere.slice(0, n) } : {})); undoToast((S.bau || 'Gehege') + ' verschoben'); return; }
       const n = S.zahl ? Math.min(S.platz(p), S.zahl[2] || 9) : 0, o = Object.assign({ k, y: st.year, d: today() }, p); if (n) { const F = (nutzDef(k).farben || [0]).length; o.tiere = nutzNamen(k, Math.min(n, S.zahl[2] || n)).map((nm, i) => ({ n: nm, f: i % F, y: st.year })); }
       if (CMD.stall(o)) { const eta = buildEta(GARD.build); toast('Die Baustelle ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(nTor(nutzBau()), 'kneel', sayV('nt_bau'), heart); renderPanel(); }
     }

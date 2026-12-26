@@ -49,11 +49,12 @@ const tankSpotAt = (x, z, k) => {
 };
 const tankPlaceStart = (k) => {
   if (st.lvl !== 'garden') goGarden(); objClose(); const A = TANKART[k];
-  treePlace = { pick: null, gen: {
-    spotAt: (x, z) => tankSpotAt(x, z, k), rect: pzMitte(A.hw), go: 'Hier aufstellen', no: 'Dort ist kein Platz: Der Ring ist zwei Meter breit und braucht freien Boden ohne Beete, Bäume und Mauern.',
+  const um = tankArtK() === k && GARD.tankAt;
+  treePlace = { pick: null, heim: um ? { n: A.n, o: GARD.tankAt } : null, gen: {
+    spotAt: (x, z) => tankSpotAt(x, z, k), rect: pzMitte(A.hw), go: um ? 'Hierher verschieben' : 'Hier aufstellen', no: 'Dort ist kein Platz: Der Ring ist zwei Meter breit und braucht freien Boden ohne Beete, Bäume und Mauern.',
     text: (p) => (p ? A.n + ' hier aufstellen?' : A.n + ': freien Platz antippen'),
     draw: (g, p) => { if (!p) return; const G = new THREE.Group(); tankModell(G, k); G.position.set(p.x, 0, p.z); g.add(G); },
-    done: (p) => { CMD.tankArt(k, p); undoToast(A.n + ' steht. Das Fallrohr läuft unter der Erde hin.'); }
+    done: (p) => { CMD.tankArt(k, p); undoToast(um ? A.n + ' verschoben' : A.n + ' steht. Das Fallrohr läuft unter der Erde hin.'); }
   } };
   holdTime(); tpBuild(); tpBar();
 };

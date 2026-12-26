@@ -21,7 +21,7 @@ const treeSpotAt = (x, z, art, ul) => {
   // Pflanzabstand: die ausgewachsenen Kronen dürfen sich nur wenig überlappen
   const u = ulOf(art, ul);
   if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < Math.max(1.2, 0.8 * (ulOf(t.art, t.ul).R + u.R)))) return null;
-  if (extraBlocked(x, z, 0.9)) return null;
+  if (extraBlocked(x, z, 0.9) || wegIn(x, z, 0.3, 0.3)) return null;
   // Schatten grob: Mittagssonne April bis August (Sonnenhöhe 50–64°) wirft ihn 0,5–0,85 × Höhe nach Norden (−z), auf der Südhalbkugel nach Süden, dazu die Krone
   const reach = 0.7 * u.H + 0.3 * u.R;
   const shade = BEDS.filter((b) => { const v = LAT < 0 ? -1 : 1, zs = v * b.z + b.d / 2; return zs < v * z + 0.3 && v * z - zs < reach && Math.abs(b.x - x) < b.w / 2 + 0.7 * u.R; }).map((b) => b.id);
@@ -44,18 +44,19 @@ const tpBuild = () => {
   if (p) kronenBild(tpG, p);
   tpG.visible = true;
 };
-let platzVor = false;
+let platzVor = false, handZug = false; // handZug: direkt mit der Maus gezogen, die Kamera bleibt stehen
 // Erster Satz groß, der Rest als kleiner Hinweis darunter
 const placeText = (s) => { const i = s.indexOf('. '); $('#placeT').innerHTML = i < 0 ? esc(s) : esc(s.slice(0, i)) + ' <small>' + esc(s.slice(i + 2)) + '</small>'; };
 const tpBar = () => {
   const el = $('#placeBar'); el.style.display = treePlace ? 'flex' : 'none';
   // am Handy macht beim Platzwählen alles andere Platz: der ganze Garten ist frei zum Antippen
-  if (document.body.classList.toggle('platzwahl', !!treePlace) !== platzVor) { platzVor = !!treePlace; if (platzVor && !dlg.open) toastWeg(); { resize(); if (st.lvl === 'garden') { goGarden(); if (platzVor) pzBlick(); } } }
+  if (document.body.classList.toggle('platzwahl', !!treePlace) !== platzVor) { platzVor = !!treePlace; if (platzVor && !dlg.open) toastWeg(); if (!handZug) { resize(); if (st.lvl === 'garden') { goGarden(); if (platzVor) pzBlick(); } } }
   if (!treePlace) return; if (objAt) objClose();
   $('#placeDreh').hidden = !(treePlace.gen && treePlace.gen.dreh);
   const p = treePlace.pick;
+  if (daheim()) { placeText(treePlace.heim.n + ' verschieben. Ziehen und loslassen, oder den neuen Platz antippen.'); $('#placeGo').hidden = true; return; }
   if (treePlace.gen) { placeText(treePlace.gen.text(p)); $('#placeGo').textContent = treePlace.gen.go; $('#placeGo').hidden = !p; return; }
-  if (treePlace.scare) { const cov = p ? scareCovers(p.x, p.z) : []; placeText(!p ? 'Vogelscheuche: Platz im Rasen antippen' : cov.length ? 'Schützt ' + cov.join(', ') : 'Im Kreis sind keine Erdbeeren oder Kirschen'); $('#placeGo').textContent = 'Hier aufstellen'; $('#placeGo').hidden = !p; return; }
+  if (treePlace.scare) { const cov = p ? scareCovers(p.x, p.z) : []; placeText(!p ? 'Vogelscheuche: Platz im Rasen antippen' : cov.length ? 'Schützt ' + cov.join(', ') : 'Im Kreis sind keine Erdbeeren oder Kirschen'); $('#placeGo').textContent = treePlace.heim ? 'Hierher verschieben' : 'Hier aufstellen'; $('#placeGo').hidden = !p; return; }
   $('#placeGo').textContent = 'Hier pflanzen';
   const nm = OBST[treePlace.art].baum;
   placeText(p ? (p.shade.length ? 'Schatten auf ' + beetQs(p.shade) : 'Kein Schatten auf Beete') : nm + ': Platz antippen');

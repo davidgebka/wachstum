@@ -122,6 +122,7 @@ const bedBlocked = (s, self, gang) => { const g = gang || 0.15;
   if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + g + hRand(o) && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + g + hRand(o))) return true;
   if (GARD.trees.concat(waldListe()).some((t) => Math.abs(t.x - s.x) < w + 0.3 && Math.abs(t.z - s.z) < d + 0.3)) return true;
   { const [hw, hd] = shedHalb(); if (!amHaus() && Math.abs(GARD.shed.x - s.x) < w + hw + Math.max(0.25, gang || 0) && Math.abs(GARD.shed.z - s.z) < d + hd + Math.max(0.25, gang || 0)) return true; }
+  if (wegIn(s.x, s.z, w, d)) return true;
   if (gang && GEL.hof && Math.abs(s.z - hofZ()) < d + gang) return true; // Glaswand
   if (schuttListe().some((o) => Math.abs(o.x - s.x) < w + schuttR(o) && Math.abs(o.z - s.z) < d + schuttR(o))) return true;
   if (!gelBeet(s.x, s.z, w, d) || (m > 0.1 && [[-1, -1], [1, -1], [-1, 1], [1, 1]].some(([a, b]) => !inLawn(s.x + a * w, s.z + b * d, 0)))) return true;

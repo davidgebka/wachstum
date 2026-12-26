@@ -18,12 +18,12 @@ const waldPlatz = (x, z, k, von) => {
 const waldFrei = (k) => { let b = null, bs = 1e9; const L = GARD.lawn; for (let x = 0.7 - L.w / 2; x < L.w / 2; x += 0.35) for (let z = 0.5 - L.d / 2; z < L.d / 2; z += 0.35) { const p = waldPlatz(x, z, k), s = p && p.shade.length * 20 + p.z; if (p && s < bs) { bs = s; b = p; } } return b; };
 const waldPlaceStart = (k, von) => {
   if (st.lvl !== 'garden') goGarden(); objClose(); buildGrid();
-  treePlace = { pick: von ? null : waldFrei(k), gen: {
+  treePlace = { pick: von ? null : waldFrei(k), heim: von && waldPlatz(waldById(von).x, waldById(von).z, k, von) ? { n: waldName(k), o: waldById(von) } : null, gen: {
     spotAt: (x, z) => waldPlatz(x, z, k, von), rect: (p) => [p.x - p.R, p.x + p.R, p.z - p.R, p.z + p.R],
     draw: (G, p) => { if (!p) return; const y = terraceY(p.x, p.z), set = (g, M, sx, sy, dy, dz) => { const m = new THREE.Mesh(g, M); m.scale.set(sx, sy, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, y + dy, p.z + dz); G.add(m); }; const l = 0.7 * p.H; set(TPG.plane, tpShadeM, 2 * p.R, l, 0.022, -l / 2); set(TPG.circ, tpCrownM, p.R, p.R, 0.025, 0); set(TPG.ring, tpRingM, p.R, p.R, 0.03, 0); set(TPG.dot, tpOkM, 1, 1, 0.034, 0); },
     text: (p) => (p ? (p.shade.length ? 'In 10 Jahren Schatten auf ' + beetQs(p.shade) : 'Auch in 10 Jahren kein Schatten auf Beete') + '. Der Kreis zeigt die Krone in 10 Jahren, etwa ' + m1t(p.H) + ' m hoch.' : waldName(k) + ': Platz antippen'),
     go: von ? 'Hierher verschieben' : 'Hier pflanzen', no: 'Dort ist kein Platz: Abstand zu Beeten, Wegen, Bäumen und Schuppen fehlt.',
-    done: (p) => { const id = CMD.waldPflanz(k, p.x, p.z, von); if (!id) return; toast(waldName(k) + (von ? ' verschoben' : ' gepflanzt') + '. Bis zum großen Baum dauert es Jahre.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.55 }, 'kneel', sayV('wald_pflanz'), null, 'plant'); renderPanel(); }
+    done: (p) => { const id = CMD.waldPflanz(k, p.x, p.z, von); if (!id) return; if (von) undoToast(waldName(k) + ' verschoben'); else toast(waldName(k) + ' gepflanzt. Bis zum großen Baum dauert es Jahre.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.55 }, 'kneel', sayV('wald_pflanz'), null, 'plant'); renderPanel(); }
   } };
   holdTime(); tpBuild(); tpBar();
 };

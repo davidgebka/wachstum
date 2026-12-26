@@ -532,7 +532,8 @@ const nearestFree = (x, z, score) => { let best = -1, bv = 1e9; for (let q = 0; 
 const losFree = (a, b) => { const [ax, az] = gPos(a), [bx, bz] = gPos(b), n = Math.ceil(Math.hypot(bx - ax, bz - az) / (GRID.s * 0.5)); for (let k = 1; k < n; k++) { const q = gIdx(ax + (bx - ax) * k / n, az + (bz - az) * k / n); if (q < 0 || !GRID.free[q]) return false; } return true; };
 const astar = (a, b) => {
   if (a < 0 || b < 0) return null; const N = GRID.free.length, nx = GRID.nx, gs = new Float32Array(N).fill(Infinity), from = new Int32Array(N).fill(-1), closed = new Uint8Array(N);
-  const [bx, bz] = gPos(b), hh = (q) => { const [x, z] = gPos(q), dx = Math.abs(x - bx), dz = Math.abs(z - bz); return Math.max(dx, dz) + 0.414 * Math.min(dx, dz); };
+  const [bx, bz] = gPos(b), hh = (q) => { const [x, z] = gPos(q), dx = Math.abs(x - bx), dz = Math.abs(z - bz); return (Math.max(dx, dz) + 0.414 * Math.min(dx, dz)) * (GARD.wege ? WEGLEICHT : 1); };
+  const W = gridWeg(); // eigene Wege: dort geht es sich leichter
   const heap = [[hh(a), a]], push = (v) => { heap.push(v); let i = heap.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
   const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
   gs[a] = 0;
@@ -543,13 +544,13 @@ const astar = (a, b) => {
       if (!di && !dj) continue; const ii = i + di, jj = j + dj; if (ii < 0 || jj < 0 || ii >= nx || jj >= GRID.nz) continue;
       const n = jj * nx + ii; if (!GRID.free[n] || closed[n]) continue;
       if (di && dj && (!GRID.free[j * nx + ii] || !GRID.free[jj * nx + i])) continue; // keine Ecken schneiden
-      const g2 = gs[q] + (di && dj ? 1.414 : 1) * GRID.s; if (g2 < gs[n]) { gs[n] = g2; from[n] = q; push([g2 + hh(n), n]); }
+      const g2 = gs[q] + (di && dj ? 1.414 : 1) * GRID.s * (W && W[n] ? WEGLEICHT : 1); if (g2 < gs[n]) { gs[n] = g2; from[n] = q; push([g2 + hh(n), n]); }
     }
   }
   if (!closed[b]) return null;
   const raw = []; for (let q = b; q >= 0; q = from[q]) raw.push(q); raw.reverse();
   // Weg glätten: nur Punkte behalten, zwischen denen keine freie Sichtlinie besteht
-  const out = [raw[0]]; let k = 0; while (k < raw.length - 1) { let m = raw.length - 1; while (m > k + 1 && !losFree(raw[k], raw[m])) m--; out.push(raw[m]); k = m; }
+  const out = [raw[0]]; let k = 0; while (k < raw.length - 1) { let m = raw.length - 1; while (m > k + 1 && !(losFree(raw[k], raw[m]) && (!W || aufWeg(W, raw, k, m)))) m--; out.push(raw[m]); k = m; }
   return out.map(gPos);
 };
 const erreichbar = (a) => { const S = new Uint8Array(GRID.free.length), L = [a], N = GRID.nx; S[a] = 1; while (L.length) { const q = L.pop(), i = q % N; for (const n of [i ? q - 1 : -1, i < N - 1 ? q + 1 : -1, q - N, q + N]) if (n >= 0 && n < S.length && GRID.free[n] && !S[n]) { S[n] = 1; L.push(n); } } return S; };

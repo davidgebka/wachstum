@@ -37,6 +37,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 15. **Weltkarte (E8):** Alle geplanten Regionen stehen darauf, benannt in der Landessprache; anklickbar erst, wenn gebaut.
 16. **Gleiche Tiefe überall:** Jede neue Funktion bekommt in jeder spielbaren Region einen eigenen, passenden Wert, bevor sie erscheint. Was in einer Region gut ankommt, kommt in alle, oder es steht da, warum nicht. Rezepte: 22 bis 26 je Region, jedes zum Nachkochen (`kueche`).
 17. **Zweck der Ernte (E35):** Jeder Garten hat ein **Ziel**, ein **Maß** dafür und eine **Grenze**, die man überwinden kann (Süddeutschland: Sorten weitergeben, Gärten im Ort, Platz und Mischung; die anderen in Abschnitt 4). Er trägt sich in `ZWECK` ein (`28ta-zweck.js`), der übrige Code fragt nur dort. Sachangaben sind belegt (`modell.md`). Kein Geld. Fehlt etwas, geht es langsamer, nie geht etwas verloren. Jede Region nennt ihr Ziel in `ziel` mit einem Satz, den man ohne Vorwissen versteht: Er schließt die Begrüßung ab und steht auf der Weltkarte. Jede erreichte Stufe meldet `zweckDank`.
+18. **Wege (Spieletest 9):** Jeder Garten bringt mindestens zwei eigene Beläge mit (`wege`), aus Material, das es dort und damals gab, mit Quelle im Dossier oder in `docs/modell.md`. Farben aus der Palette der Region.
 
 **Gärtner-Stufen:** Was einen Ort ausmacht (Schutt, Glashaus, seine Technik), ist dort nie gesperrt (`eigen` in `NEUES`, `12d-stufen.js`). Jedes Paket braucht genug Ziele, die ohne höhere Stufe gehen; `tests/stufen.spec.js` prüft das für jede Region.
 
@@ -73,6 +74,15 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | `can` | ja, darf erben | Schalter: `lawn` Rasen und Mähen, `power` Strom (woher: `strom`), `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)` |
 | `grund` | freiwillig | Warum es etwas hier nicht gibt, je ein deutscher Satz; Pflicht für alles, was fehlt (`rasen`, `strom`, `hahn`, `huette`, `kompost`, `speicher`, `baeume`, `hecken`, `katzen`, `tiere`). Steht im Spiel unter „Bauen“ |
 | `erweiterung` | ja, eigener Wert | Neues Land ab dem zweiten Gartenjahr: Seite, Breite in Metern und vier Arbeitsabschnitte (`29b-land.js`), am Kanal mit Litern Schlamm als vierter Angabe; `wald` = Baum, der dabei an die Kante kommt |
+
+### Bauten
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `wege` | ja, eigener Wert | Beläge für selbst angelegte Wege (`29w-wege.js`), mindestens zwei, wie es sie dort und damals gab: `n` Name im Menü, `t` ein Satz, `bild` Muster aus `WEGMALER`, `f` Farben, `wo` nur unter Glas oder nur draußen |
+
+### Schalter
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
 | `strom` | freiwillig | Woher der Strom kommt: `solar` Module auf dem Dach mit Akku (Standard), `netz` fester Anschluss am Haus. Gar keinen Strom gibt es mit `can.power: false`. Abfrage nur über `stromArt()` |
 | `water` | ja, darf erben | Wasserquellen und Gießgeräte mit Wirkungsgrad; `art: bach` oder `hydrant` ersetzt das Leitungswasser als zweite Quelle, `becken` (Liter, offene m²) ist ein Überlaufbecken oberhalb des Speichers |
 | `tanks` | ja, darf erben | Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2. `[]` = hier gibt es keinen |

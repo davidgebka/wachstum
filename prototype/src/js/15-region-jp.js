@@ -162,6 +162,10 @@ REGDEF.jp = (S) => ({
     seide: { rasse: 'Seidenraupen (お蚕さま)', t: 'O-kaiko-sama, „ehrwürdige Raupen“: Auf vielen Höfen in Tōhoku lebten sie bis in die 80er unter dem Dach. Nachts hört man sie fressen, es klingt wie Regen.' },
     huhn: { rasse: 'Hinai-Hühner (比内鶏)', t: 'Das Hinai-Huhn stammt aus Akita im Norden von Tōhoku: rotbraun mit schwarzem Schwanz und robust im Winter. Es legt etwas weniger als andere Rassen.', farben: [['bronze', 'terrakotta', 'ocker', 'tinte']], ei: 'lehm', stall: 'brett', zaun: 'bambus', feind: 'ein Marderhund', namen: ['Hana', 'Kiku', 'Ume', 'Fuku', 'Momo', 'Haru', 'Koto', 'Suzu'], leg: 0.85 }
   },
+wege: [
+    { k: 'tritt', n: 'Trittsteine (飛石)', t: 'Einzelne Steine mit Abstand, dazwischen bleibt es grün.', bild: 'tritt', f: [TOPF.schiefer, TOPF.sand] },
+    { k: 'kies', n: 'Kies', t: 'Heller Kies, der Schuhe sauber hält.', bild: 'kies', f: [TOPF.schiefer, TOPF.papier, TOPF.sand] }
+  ],
   erweiterung: {
     n: 'Land jenseits des Bachs', t: 'Hinter dem Ufer beginnt dichtes Bambusgras (Sasa). Die Brücke steht schon. Wer die Wurzeln gründlich ausgräbt, gewinnt dort Platz für Beete und Bäume.', seite: 'O', m: 7, bild: 'bambusgras',
     schritte: [['any', 3, 'Bambusgras mähen'], ['frost', 5, 'Wurzelgeflecht ausgraben'], ['frost', 3, 'Boden lockern und ebnen'], ['any', 2, 'Zaun versetzen']]

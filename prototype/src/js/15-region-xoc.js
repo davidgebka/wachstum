@@ -13,6 +13,10 @@ REGDEF.xoc = (S) => ({
       kakao: { n: 'Kakao', preis: 12, t: 'Bohnen von weit im Süden. Schaumig geschlagen ein Getränk für besondere Tage, und Kleingeld auf dem Markt.', frei: [] }
     },
     stufen: [[10, 'Das erste volle Boot', 'Am Kanal spricht sich herum, was hier wächst.'], [40, 'Ein fester Platz auf dem Markt', 'Wer Chili will, fragt jetzt nach dir.'], [100, 'Körbe für das ganze Viertel', 'Aus deinem Garten essen viele Familien.'], [220, 'Der Garten, den alle kennen', 'Wenn dein Boot kommt, machen die anderen Platz.']] },
+wege: [
+    { k: 'erde', n: 'Gestampfte Erde', t: 'Fest getreten wie der Boden im Haus.', bild: 'erde', f: [TOPF.terrakotta, TOPF.holz] },
+    { k: 'matte', n: 'Rohrmatten', t: 'Aus dem Rohr am See geflochten, für den weichen Boden am Ufer.', bild: 'matte', f: [TOPF.stroh, TOPF.ocker] }
+  ],
   erweiterung: { n: 'Eine neue Insel im See', t: 'Neben den Beeten ist noch Platz im flachen Wasser. Pfähle, eine Matte aus Rohr und viel Schlamm: So wächst Land aus dem See.', seite: 'O', m: 4.8, mal: 3, bild: 'insel', wald: 'ahuejote',
     schritte: [['any', 3, 'Pfähle setzen, Rand flechten'], ['any', 2, 'Matte aus Rohr legen'], ['any', 4, 'Schlamm auffüllen', 240], ['any', 2, 'Weiden pflanzen']] },
   nutz: { truthahn: { rasse: 'Truthühner (huexolotl und totolin)', t: 'Das einzige Geflügel im Hochtal, seit mehr als tausend Jahren am Haus. Der Hahn schlägt Rad und kollert, sobald jemand vorbeifährt. Die Federn sind so begehrt wie die Eier.', zaun: 'rohr', farben: [['dunkelholz', 'bronze'], ['tinte', 'terrakotta'], ['holz', 'ocker']], namen: ['Totolin', 'Xochitl', 'Ihuitl', 'Huexolotl', 'Tlapalli', 'Cozamalotl'] } },

@@ -145,12 +145,12 @@ const bathSpotAt = (x, z) => {
 };
 const bathPlaceStart = () => {
   if (st.lvl !== 'garden') goGarden(); const moving = !!GARD.bath;
-  treePlace = { pick: null, gen: {
+  treePlace = { pick: null, heim: moving ? { n: 'Wasserschale', o: GARD.bath } : null, gen: {
     spotAt: (x, z) => bathSpotAt(x, z), rect: pzMitte(0.25),
     draw: (G, p) => { if (!p) return; const f = new THREE.Mesh(TPG.circ, pondPrevM), r = new THREE.Mesh(TPG.ring, tpRingM); [f, r].forEach((m, i) => { m.scale.set(0.22, 0.22, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.03 + i * 0.003, p.z); m.renderOrder = 3; G.add(m); }); },
     text: (p) => (p ? 'Wasserschale hier' : 'Wasserschale: Platz im Rasen antippen, gern mit Blick ins Freie'),
     go: moving ? 'Hierher verschieben' : 'Hier aufstellen', no: 'Dort ist kein Platz: nicht auf dem Weg und mit etwas Abstand zu Beeten, Bäumen und Schuppen.',
-    done: (p) => { CMD.bath({ x: p.x, z: p.z }); if (!moving) CMD.act('bathfill', 'bath'); toast(moving ? 'Die Wasserschale ist verschoben.' : 'Die Wasserschale steht und ist gefüllt. Im Sommer jeden Tag frisch machen, dann baden die Vögel darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.35 }, 'water', moving ? sayV('bath_move') : sayV('bath'), heart, 'water'); }
+    done: (p) => { if (moving) pushUndo(); CMD.bath({ x: p.x, z: p.z }); if (!moving) CMD.act('bathfill', 'bath'); if (moving) undoToast('Wasserschale verschoben'); else toast('Die Wasserschale steht und ist gefüllt. Im Sommer jeden Tag frisch machen, dann baden die Vögel darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.35 }, 'water', moving ? sayV('bath_move') : sayV('bath'), heart, 'water'); }
   } };
   holdTime(); tpBuild(); tpBar();
 };

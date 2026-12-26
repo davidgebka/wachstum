@@ -4,6 +4,7 @@
 const objEl = $('#objMenu');
 let objAt = null; // { k, o: Object3D, y }
 const OBJRUN = {}; // weitere Knöpfe in den festen Menüs: Aktion → Funktion(k)
+OBJRUN.heapWeg = (k) => heapPlaceStart(k);
 const OBJX = []; // weitere antippbare Objekte: { k, mesh: () => Object3D|null, title, info, acts }
 const objCands = () => [[heap, 'heap'], [barrel, 'tonne'], [shedG, 'shed']]
   .concat(GARD.heap2 ? [[heap2, 'heap2']] : []).concat(GARD.tank2 ? [[barrel2, 'tonne']] : [])
@@ -25,25 +26,27 @@ const rayHit = (rc, o) => { for (const h of rc.intersectObject(o, true)) { const
 let tippPkt = null; // Trefferpunkt des letzten Tipps
 const objPick = (sx, sy, ohneTiere) => {
   const ndc = new THREE.Vector2(sx / vp.w * 2 - 1, -(sy / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam);
-  let best = null; objCands().forEach(([o, k]) => { if (ohneTiere && /^(cat|dog|pcat)/.test(k)) return; const h = rayHit(rc, o); if (h && (!best || h.distance < best.d)) best = { d: h.distance, p: h.point, k, o: k === 'schutt' ? schuttWahl(h.point) : o }; });
+  let best = null; objCands().forEach(([o, k]) => { if (ohneTiere && /^(cat|dog|pcat)/.test(k)) return; const h = rayHit(rc, o); if (h && (!best || h.distance < best.d)) best = { d: h.distance, p: h.point, k, o: k === 'schutt' ? schuttWahl(h.point) : k === 'weg' ? wegPunkt(h.point) : o }; });
   if (best) tippPkt = best.p; return best;
 };
 // Aufgaben, die gerade zu diesem Objekt gehören (Umsetzen, Tonne leeren, Riss flicken)
 const OBJTASK = { heap: HEAPACT, heap2: HEAPACT, tonne: ['empty', 'mend'] };
 const objTasks = (k, d) => (OBJTASK[k] ? czTasksAll(d).filter((t) => OBJTASK[k].includes(t.act)) : []);
+// Was fest an der Hütte steht, sagt es und nennt den Weg
+const tankFest = () => (amHaus() || !GIBT.huette ? 'Das Wasser kommt vom Fallrohr, deshalb bleibt der Behälter hier stehen.' : 'Hängt am Fallrohr. Verschiebst du ' + SHN().den + ', kommt der Behälter mit.');
 const objDef = (k) => {
   const d = Math.floor(st.day), q = dI(d), cz = isCozy();
   if (k === 'heap' || k === 'heap2') {
     const raw = SIM.heap ? Math.round(SIM.heap.raw[q]) : 0, mat = Math.round(heapLeft(d));
     return { t: 'Komposthaufen', i: 'Reifer Kompost: ' + heapWord(d) + ' (' + mat + ' l). Noch in der Rotte: ' + raw + ' l. ' + heapStand(d)[1] + (cz && !st.lupe ? '' : ' ' + heapWerte(d) + '.'),
-      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0, 'Noch ist nichts reif.'] : null, ].concat(HEAPACT.map((t) => (heapNeu(t, d) && !objTasks(k, d).some((x) => x.act === t) ? [t, HEAPTXT[t][0] + (heapStand(d)[2] === t ? ' (hilft jetzt)' : ''), true] : null))).concat(typeof grassActs === 'function' ? grassActs(k) : []).concat([['jauche', GARD.jauche ? 'Jauche ansehen' : 'Jauche ansetzen', true], ['kompArt', 'Kompost gestalten', true]]).filter(Boolean) };
+      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0, 'Noch ist nichts reif.'] : null, ['heapWeg', 'Verschieben', true]].concat(HEAPACT.map((t) => (heapNeu(t, d) && !objTasks(k, d).some((x) => x.act === t) ? [t, HEAPTXT[t][0] + (heapStand(d)[2] === t ? ' (hilft jetzt)' : ''), true] : null))).concat(typeof grassActs === 'function' ? grassActs(k) : []).concat([['jauche', GARD.jauche ? 'Jauche ansehen' : 'Jauche ansetzen', true], ['kompArt', 'Kompost gestalten', true]]).filter(Boolean) };
   }
   if (k === 'tonne') {
     const v = Math.round(SIM.tank[q]), cap = Math.round(SIM.cap ? SIM.cap[q] : TANK);
     const AT = tankMass(), eig = AT.k === regF('tanks')[0], nm1 = eig ? regLbl('tank', 'Regentonne') : AT.n, nm2 = eig ? regLbl('tankPl', 'Regentonnen') : 'Zwei Speicher: ' + AT.n;
     const crk = regLbl('tankCrack', ' Die Tonne hat einen Frostriss.');
     const t2a = eig ? regLbl('tank2Add', 'Zweite Tonne aufstellen') : 'Zweiten Speicher aufstellen', t2d = eig ? regLbl('tank2Del', 'Zweite Tonne abbauen') : 'Zweiten Speicher abbauen';
-    return { t: GARD.tank2 ? nm2 : nm1, i: tankWord(d)[0].toUpperCase() + tankWord(d).slice(1) + ': ' + v + ' von ' + cap + ' l.' + (GARD.crack ? crk : ''),
+    return { t: GARD.tank2 ? nm2 : nm1, i: tankWord(d)[0].toUpperCase() + tankWord(d).slice(1) + ': ' + v + ' von ' + cap + ' l.' + (GARD.crack ? crk : '') + (AT.frei || THAUS ? '' : ' ' + tankFest()),
       a: [cz ? ['water', 'Gießkanne füllen', v > 5, 'Es ist zu wenig Wasser da.'] : null, cz && heissJetzt(20) && WASSER.tonne() ? ['kuehl', 'Kurz abkühlen', true] : null, AT.frei ? ['tankWeg', 'Verschieben', true] : ['tank2', GARD.tank2 ? t2d : t2a, true], wasserAlle().some((k) => k !== 'tonne2') ? ['wasserRat', 'Mehr Wasser', true] : null, ['tankArt', 'Anderer Regenspeicher', true]].filter(Boolean) };
   }
   if (k === 'shed') {
@@ -55,7 +58,7 @@ const objDef = (k) => {
           GIBT.huette && ['shedKit', GARD.build ? 'Baustelle ansehen' : SHN().n + ' gestalten', true],
           GARD.build ? ['buildStop', 'Baustelle abbrechen', true] : null,
           GIBT.huette ? ['shedUps', 'Ausbauen', true] : GIBT.wasser && wasserAlle().length ? ['wasserRat', 'Mehr Wasser', true] : null,
-          !GARD.build && !amHaus() ? ['shedMove', SHN().n + ' umsetzen', true] : null,
+          !GARD.build && !amHaus() ? ['shedMove', 'Verschieben', true] : null,
           regCan('power') && ['power', netz() ? (THAUS ? 'Strom' : 'Hausstrom') : solarN() ? 'Strom und Akku' : 'Strom vom Dach', true]
         ]),
         grp('Garten', [

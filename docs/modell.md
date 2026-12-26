@@ -423,3 +423,11 @@ Alles wird im Browser erzeugt. Die Weisen sind für das Spiel geschrieben und zi
 - Tōhoku: https://en.wikipedia.org/wiki/In_scale, https://www.senzoku-online.jp/traditional/English/contents/07-tsugaru.html, https://sites.google.com/view/akitaminy/home
 - New York: https://carnegiehall.org/Explore/Articles/2024/12/20/Salsas-New-York-History, https://www.latinxproject.nyu.edu/intervenxions/where-we-were-safe-mapping-resilience-in-the-1970s-salsa-scene, https://nyfolklore.org/voices-archives/2011/37-1-2/VOICES-ss2011-37-1-2_24-31-jottar.pdf
 - Südisland: https://en.wikipedia.org/wiki/Langspil, https://en.wikipedia.org/wiki/Icelandic_folk_music
+
+**Eigene Wege**
+- Süddeutschland, Rindenmulch und Kies: https://www.gartenjournal.net/gartenweg-rindenmulch, https://www.obi.de/magazin/garten/gartengestaltung/gartenweg-mit-rindenmulch-anlegen; alte Ziegel ohne eigene Quelle für die Gegend.
+- Ligurien, Crêuza (Ziegelstreifen zwischen Kieseln): Universität Genua, https://iris.unige.it/handle/11567/1096564; Platten aus dem Stein der Trockenmauern ohne eigene Quelle.
+- Tōhoku, Trittsteine: https://projects.mcah.columbia.edu/jaanus/node/646, https://japanesegardens.jp/elements/japanese-garden-paths-part-2/
+- New York, Ziegel, Beton und Schiefer aus Abbruchhäusern: https://sideways.nyc/2014/06/clinton-garden/. Holzhackschnitzel sind für 1970 nicht belegt und fehlen deshalb.
+- Xochimilco, gestampfte Böden: INAH, https://www.revistas.inah.gob.mx/index.php/arqueologia/article/download/22391/23909/48597. Rohrmatten sind belegt (Dossier, Inselbau), als Wegbelag aber angenommen.
+- Südisland, Holzbohlen und rote Schlacke (rauðamöl): keine Quelle gefunden, angenommen.

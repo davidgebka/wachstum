@@ -13,7 +13,7 @@ const bedPlaceStart = (id, hoch) => { // hoch: danach gleich die Bauanleitung zu
   if (!s && GARD.beds.length >= MAXBEDS) { toast('Mehr als ' + MAXBEDS + ' Beete passen nicht in den Garten.'); return; }
   if (st.lvl !== 'garden' || treeSel()) goGarden(); objClose();
   let r = 0, nx = s ? s.nx : 4, nz = s ? s.nz : 2; const n = s ? BEDS.find((b) => b.id === id) : null, A = () => pzFuer({ id: s ? id : '', spec: s || { id: '' }, nx, nz, gang: GANG }), nm = s ? beetQ(id) : 'Neues Beet';
-  treePlace = { pick: null, gen: {
+  treePlace = { pick: null, heim: s ? { n: beetN(n), o: s } : null, gen: {
     ...(s && (s.huelle || (s.form && FORM[s.form.k].haus)) ? {} : { dreh: () => { [nx, nz] = [nz, nx]; r = (r + 1) % 4; } }),
     ...(s ? {} : { zieh: (p, x, z, ecke) => {
       const q = bedZieh(p, x, z, ecke), i = Math.round(q.b / CELL), j = Math.round(q.t / CELL); if (i === nx && j === nz) { if (treePlace.pick && treePlace.pick.eng !== q.eng) { treePlace.pick.eng = q.eng; tpBar(); } return null; } [nx, nz] = [i, j];
@@ -30,10 +30,18 @@ const bedPlaceStart = (id, hoch) => { // hoch: danach gleich die Bauanleitung zu
   } };
   umRest();
 };
+// Komposthaufen verschieben, mit derselben Prüfung wie in „Garten bearbeiten“
+const heapPlaceStart = (k) => {
+  const o = GARD[k]; if (!o) return; if (st.lvl !== 'garden') goGarden(); objClose(); const A = pzFuer(k), mesh = k === 'heap2' ? heap2 : heap;
+  treePlace = { pick: null, heim: { n: 'Kompost', o }, gen: { spotAt: (x, z) => A.frei(Math.round(x * 20) / 20, Math.round(z * 20) / 20), rect: A.rect, go: 'Hierher verschieben', no: 'Dort ist kein Platz: nicht auf dem Weg und mit etwas Abstand zu Beeten, Bäumen und Schuppen.',
+    draw: (G, p) => { mesh.visible = !p; if (!p) return; const c = mesh.clone(); c.visible = true; c.position.set(p.x, terraceY(p.x, p.z), p.z); G.add(c); }, ende: () => { mesh.visible = true; }, text: () => 'Kompost hierher verschieben?',
+    done: (p) => { pushUndo(); o.x = p.x; o.z = p.z; applyGarden(false); undoToast('Kompost verschoben'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.8 }, 'kneel', sayV('deko'), heart); renderPanel(); } } };
+  umRest();
+};
 const treeMoveStart = (id) => {
   const t = treeById(id); if (!t) return; if (st.lvl !== 'garden' || treeSel()) goGarden(); objClose();
   const ohne = (f) => { const alt = GARD.trees; GARD.trees = alt.filter((o) => o !== t); try { return f(); } finally { GARD.trees = alt; } };
-  treePlace = { pick: null, gen: {
+  treePlace = { pick: null, heim: { n: treeName(t), o: t }, gen: {
     spotAt: (x, z) => ohne(() => treeSpotAt(x, z, t.art, t.ul)), rect: pzMitte(0.3), wert: (p) => (Math.hypot(p.x - t.x, p.z - t.z) < 0.6 ? 100 : 0),
     draw: (G, p) => { if (p) kronenBild(G, p); const T = TREES3[id]; if (T) { T.g.visible = !p; if (p) { const c = T.g.clone(); c.visible = true; c.position.set(p.x, terraceY(p.x, p.z), p.z); G.add(c); } } },
     ende: () => { const T = TREES3[id]; if (T) T.g.visible = true; },
