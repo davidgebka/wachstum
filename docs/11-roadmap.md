@@ -209,6 +209,8 @@ Grundlage sind die Punkte 95 bis 128 in [spieletest-7.md](spieletest-7.md). Von 
 
 **K1, Fehler (`v0.91`) ✅:** Meldung füllt beim Platzieren nicht mehr das Bild (123). Neue Beete lassen beim Ziehen einen Gang frei, `wegFrei` prüft, dass kein Platz abgeschnitten wird; jeder Abbruch nennt seinen Grund (124, mit der Maus auf Südisland und in New York nachgestellt). Die Figur bleibt auf der richtigen Seite der Scheibe (126). Bewegliche Tore und Klappen an allen Gehegen (104). „Beere“ nur noch bei Beeren (125), Innenwand der Fässer (121), Katzen und Hunde im richtigen Maß (118), Drehen für alle Beete, auch beim Verschieben (109).
 
+**Dringend aus dem achten Spieletest (mit `v0.91`) ✅:** Punkte 131 und 132 aus [spieletest-8.md](spieletest-8.md). Südisland mit Hydroponik und Stromausfall lädt wieder: `hasAct` steht jetzt vor der ersten Rechnung. Startet ein Garten doch einmal nicht, wird nichts überschrieben, und das Fehlerfenster bietet die anderen Gärten und eine Sicherung an. Die Platzwahl für Wasserbehälter baut die Laufkarte nur noch einmal (unter 50 Millisekunden statt bis zu 20 Sekunden), und der alte Platz zählt nicht mehr als belegt. **Noch nicht entschieden:** 129, 130, 133.
+
 **K2, Klarheit (`v0.92`):** 127, 103, 120, 117, 110, 111, 108, 98, 113, 97, 116.
 
 **K3, Weniger Mühe im Beet (`v0.93`):** 96, 95, 101, 99, 122, 119.

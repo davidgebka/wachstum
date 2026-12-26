@@ -3,7 +3,6 @@
 // Planungs- und Cozy-Modus rufen dieselben Befehle mit denselben Argumenten auf:
 // so rechnet die Simulation in beiden Modi mit genau denselben Eingaben.
 const today = () => Math.floor(st.day);
-const hasAct = (t, b, d) => ACTS.some((e) => e.t === t && e.b === b && e.d === d && (e.y || Y0) === st.year);
 // Zuletzt gesät: n zählt, was wirklich in die Erde kam, b ist das Beet, ab der Tag, wenn nur vorgemerkt wurde
 const SAAT = { n: 0, b: 0, ab: 0 };
 // Schranke für jeden Handgriff: Was es an diesem Beet nicht gibt (bedKann, 28j-form.js), wird nirgends eingetragen

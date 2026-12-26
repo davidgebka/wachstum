@@ -10,4 +10,4 @@
 // als Funktion (S) => Paket; 15-region.js legt sie an, sobald alle Dateien geladen sind (die Dateien liegen alphabetisch vor Süddeutschland).
 const regMon = (on, v, off) => Array.from({ length: 12 }, (_, m) => (on.includes(m + 1) ? v : off || 0));
 const regYr = (s, w) => regMon([1, 2, 3, 11, 12], w, s); // Sommerwert s, Winterwert w (November bis März)
-const REGIONS = {}, REGDEF = {};
+const REGIONS = {}, REGDEF = {}; globalThis.__regionen = REGIONS; // das Fehlerfenster in shell.html nennt die Gärten beim Namen, auch wenn das Spiel nicht startet

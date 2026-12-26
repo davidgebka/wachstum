@@ -112,3 +112,11 @@ test('Schneeflocken werden mit dem Zoom kleiner und bleiben in Grenzen', async (
   const r = await rechner({ region: 'jp' }).evaluate(() => { const E = window.__E; E('snowP.visible = true, rainL.visible = false, wxNow.n = 200, 0'); return [20, 60, 150, 600].map((p) => { E(`st.ppm = ${p}, animWeather(0, 0.02), 0`); return E('snowP.children.map((q) => q.material.size)'); }); });
   const M = r.map((q) => Math.max(...q)); expect(M[0]).toBeLessThan(2.6); expect(M[1]).toBeGreaterThan(M[0]); expect(M[2]).toBeGreaterThan(M[1]); expect(M[3]).toBeLessThan(7); for (const q of r) expect(Math.min(...q)).toBeGreaterThan(1.2);
 });
+
+// Spieletest 8, Punkt 131: Hydroponik und ein Stromausfall im selben Jahr, und das Spiel ging nicht mehr auf
+test('Stromausfall mit Hydroponik: der gespeicherte Garten öffnet sich wieder', () => {
+  const r = rechner({ region: 'is' });
+  const a = r.jetzt(() => { const E = window.__E; for (let y = 0; y < 30 && !E('[...thAusfaelle()].some((v) => v)'); y++) E('st.year++; WX = genWX(st.year, GARD.loc); 0'); E("packGarden(); { const s = GARD.beds[0]; s.nx = 8; s.nz = 3; s.form = { k: 'rinne', y: st.year, d: 1 }; s.cells = Array.from({ length: 24 }, () => []); } applyGarden(false); save(); 0"); return E('[st.year, thAusfaelle().filter((v) => v).length, BEDS[0].form && BEDS[0].form.k]'); });
+  expect(a[1]).toBeGreaterThan(0); expect(a[2]).toBe('rinne');
+  expect(r.neuLaden().jetzt(() => window.__E('[st.year, thAusfaelle().filter((v) => v).length, BEDS[0].form && BEDS[0].form.k]'))).toEqual(a);
+});

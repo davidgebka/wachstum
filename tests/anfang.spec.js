@@ -268,3 +268,14 @@ test('Selbst anlegen: leere Beete Ende März, Säen bringt das Tutorial weiter',
   expect(await page.evaluate(() => window.__st.day)).toBeLessThan(120);
   expect(errors).toEqual([]);
 });
+
+// Spieletest 8, Punkt 131: Startet ein Garten nicht, muss man trotzdem weiterspielen und sichern können
+test('Fehler beim Laden: in einen anderen Garten wechseln und alles sichern', async ({ page }) => {
+  await page.addInitScript(() => { window.__testBild = 8; }); await page.addInitScript(require('./ohne-grafik'));
+  await page.addInitScript(() => { if (sessionStorage.getItem('fl')) return; sessionStorage.setItem('fl', '1'); localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: 'is', st: { tour: 1 } })); localStorage.setItem('wachstum-garten-is', '{"v":2,"merk":1}'); });
+  let kaputt = true; await page.route('**/index.html*', async (r) => { const a = await r.fetch(), t = await a.text(); await r.fulfill({ response: a, body: kaputt ? t.replace('window.__api = {', 'throw new Error("Probe"); window.__api = {') : t }); });
+  await page.goto('/index.html'); const f = page.locator('#bootErr'); await expect(f).toContainText('Deine Gärten sind noch gespeichert');
+  const [d] = await Promise.all([page.waitForEvent('download'), page.click('#beSich')]); expect(require('fs').readFileSync(await d.path(), 'utf8')).toContain('wachstum-garten-is');
+  kaputt = false; await expect(page.locator('#beG-sued')).toHaveText('Süddeutschland öffnen'); await page.click('#beG-sued'); await page.waitForFunction(() => window.__api); expect(await page.evaluate(() => [window.__api.profilReg(), !!localStorage.getItem('wachstum-garten-is')])).toEqual(['sued', true]);
+  await expect(f).toHaveCount(0);
+});

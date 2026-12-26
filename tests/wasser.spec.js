@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { open, ruhe, reiter, startTake, tapFor, amZiel } = require('./helpers');
 const { rechner } = require('./rechnen');
+const { REGIONEN } = require('./pruefregionen');
 
 const tick = (page, txt) => page.locator('.tasks li', { hasText: txt }).locator('.tick').first().click();
 
@@ -249,4 +250,15 @@ test('„Mehr Wasser“ während einer Baustelle: Grund steht einmal oben, Text 
   expect(Z.length).toBeGreaterThan(0);
   for (const z of Z) { expect(z.t).toMatch(/^Bauen, \d+ Tage?$/); expect(z.zu).toBe(true); expect(z.p).toBeGreaterThan(220); expect(z.frei && z.drin).toBe(true); }
   expect(errors).toEqual([]);
+});
+
+// Spieletest 8, Punkt 132: Für jeden Platz wurde die Laufkarte neu gebaut, das Spiel stand bis zu zwanzig Sekunden
+test('Wasserbehälter verschieben: alle Plätze sind in unter einer Sekunde geprüft, auch im größeren Garten', () => {
+  for (const region of REGIONEN) {
+    const lang = rechner({ region }).jetzt((s) => window.__E(s), `(() => { const lang = [], alle = (k) => { const o = [], w = LAWN.w / 2, d = LAWN.d / 2; for (let x = -w; x <= w; x += 0.25) for (let z = LAWN.z - d; z <= LAWN.z + d; z += 0.25) { const p = tankSpotAt(x, z, k); if (p) o.push(p); } return o; };
+      if (!GIBT.speicher) return lang; for (const m of [0, 4]) { packGarden(); GARD.lawn.w += m; applyGarden(false);
+      Object.keys(TANKART).filter((k) => TANKART[k].frei && tankFrei(k)).forEach((k) => { const p = alle(k); if (!p.length) return; const q = p[Math.floor(p.length / 2)]; CMD.tankArt(k, q);
+        const t = performance.now(), n = alle(k), ms = performance.now() - t; if (ms > 1000) lang.push(k + ' ' + Math.round(ms) + ' ms'); if (!n.some((a) => Math.hypot(a.x - q.x, a.z - q.z) < 0.3)) lang.push(k + ': der eigene Platz gilt als belegt'); }); } return lang; })()`);
+    expect(lang, region).toEqual([]);
+  }
 });

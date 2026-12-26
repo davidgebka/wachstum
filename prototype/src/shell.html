@@ -916,6 +916,17 @@ window.addEventListener('error', function (e) {
   d.style.cssText = 'position:fixed;inset:auto 12px 12px 12px;z-index:9999;background:#fff4ee;color:#1c1716;border:2px solid #eb3626;border-radius:12px;padding:12px 14px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.22)';
   d.innerHTML = '<b>Fehler beim Laden</b><div style="margin:4px 0 8px;word-break:break-word;font-family:monospace;font-size:12px">' + msg.replace(/</g, '&lt;') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="beCache" style="padding:7px 12px;border-radius:8px;border:0;background:#1c1716;color:#fff;font-weight:700">Cache leeren &amp; neu laden</button><button id="beClose" style="padding:7px 12px;border-radius:8px;border:1px solid #9a9690;background:#fff;color:#1c1716;font-weight:700">Schließen</button></div>';
   (document.body || document.documentElement).appendChild(d);
+  // Startet ein Garten nicht, kommt man trotzdem in die anderen und kann alles als Datei sichern (Spieletest 8, Punkt 131)
+  if (!window.__api) window.__fehlstart = true;
+  if (!window.__api) try {
+    var R = window.__regionen || {}, P = JSON.parse(localStorage.getItem('wachstum-profil') || '{}') || {}, jetzt = P.reg || 'sued', z = d.lastChild;
+    var kn = function (id, t, f) { var b = document.createElement('button'); b.id = id; b.textContent = t; b.style.cssText = 'padding:7px 12px;border-radius:8px;border:1px solid #9a9690;background:#fff;color:#1c1716;font-weight:700'; b.onclick = f; z.insertBefore(b, z.lastChild); };
+    var da = Object.keys(R).filter(function (k) { return k !== jetzt && !R[k].wip && localStorage.getItem(k === 'sued' ? 'wachstum-prototyp-v1' : 'wachstum-garten-' + k); });
+    if (!da.length) da = [jetzt === 'sued' ? Object.keys(R).filter(function (k) { return k !== 'sued' && !R[k].wip; })[0] : 'sued'];
+    da.forEach(function (k) { if (k) kn('beG-' + k, (R[k] && R[k].n || 'Anderen Garten') + ' öffnen', function () { P.v = 1; P.reg = k; localStorage.setItem('wachstum-profil', JSON.stringify(P)); location.reload(); }); });
+    kn('beSich', 'Gärten sichern', function () { var o = {}; Object.keys(localStorage).forEach(function (k) { if (k.indexOf('wachstum-') === 0) o[k] = localStorage.getItem(k); }); var l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: 'application/json' })); l.download = 'wachstum-gaerten.json'; l.click(); });
+    var h = document.createElement('div'); h.style.margin = '0 0 8px'; h.textContent = 'Deine Gärten sind noch gespeichert. Du kannst in einem anderen weiterspielen, bis das behoben ist.'; d.insertBefore(h, z);
+  } catch (x) { /* ohne Speicher */ }
   d.querySelector('#beClose').onclick = function () { d.remove(); };
   d.querySelector('#beCache').onclick = function () {
     Promise.resolve()

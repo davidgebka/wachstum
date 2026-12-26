@@ -33,13 +33,19 @@ const kompostDialog = () => {
     (el) => el.querySelectorAll('[data-art]').forEach((q) => { q.onclick = () => { const k = q.dataset.art; dlgClose = null; dlg.close(); CMD.kompArt(k); undoToast(KOMPART[k].n + ' steht im Garten.'); }; }));
 };
 // Freier Speicher: Platz antippen. Der ganze Kreis muss begehbarer Rasen auf der unteren Ebene sein.
+// Laufkarte ohne den alten Behälter: Sein Platz zählt nicht als belegt. Einmal gebaut und für alle Plätze gemerkt; für jeden Platz neu gebaut
+// stand das Spiel bis zu zwanzig Sekunden (Spieletest 8, Punkt 132)
+let tankK = null;
+const tankKarte = () => {
+  buildGrid(); if (tankK && tankK.key === GRID.key) return tankK; const key = GRID.key, x = [BARREL.x, BARREL2.x];
+  BARREL.x = BARREL2.x = 1e4; try { const bl = blockers(); buildGrid(); tankK = { key, bl, frei: GRID.free }; } finally { [BARREL.x, BARREL2.x] = x; buildGrid(); } // buildGrid legt immer eine neue Liste an, die gemerkte bleibt heil
+  return tankK;
+};
 const tankSpotAt = (x, z, k) => {
-  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const r = TANKART[k].hw, alt = GARD.tankAt, artAlt = GARD.tankArt; let ok = true;
-  if (alt) { delete GARD.tankAt; delete GARD.tankArt; } // der alte Platz desselben Speichers zählt nicht als belegt
-  const bl = blockers(); buildGrid();
-  for (let i = 0; ok && i < 24; i++) for (const f of [0, 0.5, 1]) { const a = i / 24 * Math.PI * 2, px = x + Math.sin(a) * (r + 0.12) * f, pz = z + Math.cos(a) * (r + 0.12) * f, q = gIdx(px, pz); if (q < 0 || !inLawn(px, pz, 0) || terraceY(px, pz) > 0 || !GRID.free[q]) { ok = false; break; } }
+  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const r = TANKART[k].hw, { frei, bl } = tankKarte(); let ok = true;
+  for (let i = 0; ok && i < 24; i++) for (const f of [0, 0.5, 1]) { const a = i / 24 * Math.PI * 2, px = x + Math.sin(a) * (r + 0.12) * f, pz = z + Math.cos(a) * (r + 0.12) * f, q = gIdx(px, pz); if (q < 0 || !inLawn(px, pz, 0) || terraceY(px, pz) > 0 || !frei[q]) { ok = false; break; } }
   if (ok && bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.hypot(Math.max(0, Math.abs(x - bx) - a), Math.max(0, Math.abs(z - bz) - b)) : Math.hypot(x - bx, z - bz) - a) < r)) ok = false;
-  if (alt) { GARD.tankAt = alt; GARD.tankArt = artAlt; } buildGrid(); return ok ? { x, z } : null;
+  return ok ? { x, z } : null;
 };
 const tankPlaceStart = (k) => {
   if (st.lvl !== 'garden') goGarden(); objClose(); const A = TANKART[k];

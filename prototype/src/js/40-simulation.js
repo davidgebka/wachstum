@@ -110,6 +110,7 @@ function st0() { return Object.assign({ year: Y0 }, HOT.st || {}); }
 let ACTS = (HOT.acts || []).slice(), autoWater = HOT.autoWater != null ? HOT.autoWater : true, simVer = 0, SIM = null;
 let CARRY = HOT.carry || {}, HIST = HOT.hist || {};
 const actsOf = (t, bid, y) => ACTS.filter((e) => e.t === t && (bid == null || e.b === bid) && (e.y || Y0) === y);
+const hasAct = (t, b, d) => ACTS.some((e) => e.t === t && e.b === b && e.d === d && (e.y || Y0) === st.year); // steht hier, weil schon die Rechnung beim Laden danach fragt (Spieletest 8, Punkt 131)
 const cellKey = (c) => c.b.id + ':' + c.i + ',' + c.j;
 // Fruchtfolge: gleiche Familie auf diesem Feld in den letzten Jahren
 const rotOf = (c, k, y) => {
