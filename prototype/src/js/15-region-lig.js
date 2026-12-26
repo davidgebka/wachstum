@@ -250,7 +250,7 @@ REGDEF.lig = (S) => ({
   ],
   // Regionale Pause (A5): Mokka & Focaccia im Schatten der Pergola & Oliven
   pause: {
-    n: 'Mokka-Pause', kopf: 'Mokka trinken', ort: ['bank', 'stuhl', 'mauer', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['baum', 'mauer', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 24, dauer: [24, 46],
+    nur: { 1: 'schatten', 3: 'warm' }, n: 'Mokka-Pause', kopf: 'Mokka trinken', ort: ['bank', 'stuhl', 'mauer', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['baum', 'mauer', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 24, dauer: [24, 46],
     essen: ['focaccia', 'kaese'], trinken: ['moka'],
     sprueche: [
       'Un bel caffè dalla moka, ci vuole proprio.',

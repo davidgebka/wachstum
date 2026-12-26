@@ -93,7 +93,7 @@ const NATIV_PUP = (() => {
     const bob = pose === 'walk' ? (f % 2 ? -2.2 : 0.8) : (pose === 'idle' && f % 2 ? -1.0 : 0);
     const kneel = pose === 'kneel' ? 24 : (pose === 'sit' ? (ex && ex.boden ? 58 : 22) : 0);
     const scrape = pose === 'scrape' ? [0, 1, 0.3, -0.8][f % 4] : 0; // ein Fuß scharrt vor und zurück
-    return { muetzC: rgCol(ch.muetze, ''), P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, falten, wangen, belt, neckScarf, hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, badeCol, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', rast: (ex && ex.rast) || '' };
+    return { muetzC: rgCol(ch.muetze, ''), P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, falten, wangen, belt, neckScarf, hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, badeCol, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', leiter: !!(ex && ex.leiter), rast: (ex && ex.rast) || '' };
   };
 
   const drawBezList = (g, list, roleMap, opts) => {
@@ -570,9 +570,13 @@ const NATIV_PUP = (() => {
       g.beginPath(); g.moveTo(cx + 8, ty + 32); g.lineTo(rx, 224); g.stroke();
       g.strokeStyle = TOOLC.zinken; g.lineWidth = 4; g.beginPath(); g.moveTo(rx - 13, 224); g.lineTo(rx + 13, 224); g.stroke();
       g.lineWidth = 2; for (let q = -11; q <= 11; q += 5.5) { g.beginPath(); g.moveTo(rx + q, 224); g.lineTo(rx + q - 1.5, 230); g.stroke(); }
+    } else if (c.pose === 'reach' && c.tool === 'schere') {
+      const [ax, ay] = steigArm(c, 1), x = cx + ax + 1, y = ty + ay - 5, o = c.f % 2 ? 2 : 6;
+      g.lineCap = 'round'; g.strokeStyle = TOOLC.zinken; g.lineWidth = 3.4; [-1, 1].forEach((s) => { g.beginPath(); g.moveTo(x, y - 4); g.lineTo(x + s * o, y - 19); g.stroke(); });
+      g.strokeStyle = P.red; g.lineWidth = 3.6; [-1, 1].forEach((s) => { g.beginPath(); g.moveTo(x, y - 4); g.lineTo(x - s * o * 0.7, y + 7); g.stroke(); });
     } else if (c.pose === 'reach' && c.tool === 'pick') {
-      g.fillStyle = P.red; g.beginPath(); g.arc(cx + 22, ty - 26, 6.5, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = P.green; g.lineWidth = 1.6; g.beginPath(); g.moveTo(cx + 22, ty - 31); g.lineTo(cx + 25, ty - 36); g.stroke();
+      const [ax, ay] = steigArm(c, 1), x = cx + ax + 1, y = ty + ay - 9; g.fillStyle = P.red; g.beginPath(); g.arc(x, y, 6.5, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = P.green; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y - 5); g.lineTo(x + 3, y - 10); g.stroke();
     }
   };
 
@@ -587,6 +591,14 @@ const NATIV_PUP = (() => {
     g.fillStyle = c.top === 'winter' ? c.P.leather : sk; g.beginPath(); g.arc(hx, hy2, 5.6, 0, Math.PI * 2); g.fill();
     g.restore();
   };
+  // Auf der Leiter (Spieletest 6, 90): Hände an den Holmen vor dem Körper, Ellbogen hängen nach außen unten. Bild 0 und 2: eine Hand greift höher und das
+  // andere Knie hebt sich, 1 und 3: Körper hochgedrückt. Oben (reach) hält links fest, rechts arbeitet; ohne Leiter hängt der linke Arm herunter
+  const HOLM = 27, KNIE = 26;
+  const steigArm = (c, sd) => { const f = Math.floor(Math.abs(c.f)) % 4;
+    if (c.pose === 'climb') return [HOLM, f % 2 ? (sd > 0) === (f === 1) ? -14 : 2 : (sd > 0) === (f === 0) ? -30 : 6];
+    if (c.pose === 'reach') return sd > 0 ? [HOLM + 3 + (f % 2) * 3, -46 + (f % 2) * 6] : c.leiter ? [HOLM, -4] : null; return null; };
+  const steigBein = (c, i) => (c.pose === 'climb' ? (Math.floor(Math.abs(c.f)) % 4 === (i ? 2 : 0) ? KNIE : 0) : 0);
+  const drawSteigArm = (g, c, cx, ty, ax, sd, q) => { const hx = cx + sd * q[0], hy = ty + q[1], d = Math.hypot(hx - ax, hy - ty - 14); armTo(g, c, ax, ty + 14, hx, hy, sd * Math.sqrt(Math.max(16, 20 * 20 - d * d / 4)), false); };
   // Welche Haltung nimmt den rechten Arm für einen Griff? Punkte passen zu drawTool (64-figur.js): Schirmstock und Mähergriff
   const GRIFF = { schirm: [46.5, 90], push: [38, 136] };
   const griffArt = (c) => (['walk', 'idle', 'look', 'scrape'].includes(c.pose) ? (c.hold === 'schirm' || c.hold === 'push' ? c.hold : '') : ['phone', 'buch', 'notiz', 'werkzeug', 'ferne'].includes(c.pose) && c.angle !== 'b' && c.angle !== 'qb' ? c.pose : '');
@@ -914,7 +926,8 @@ const NATIV_PUP = (() => {
         const ax = armX[idx];
         if (sd < 0 && griffArt(c) === 'push') { armTo(g, c, ax, ty + 14, cx + 33, 138, 6, true); return; }
         if (sd < 0 && ['buch', 'notiz'].includes(griffArt(c))) { armTo(g, c, ax, ty + 14, cx + (c.pose === 'buch' ? -11 : -6), ty + 26, 8, true); return; }
-        const liftR = (c.pose === 'reach' || c.pose === 'climb') ? -2.35 * sd : c.pose === 'stretch' ? (c.f % 2 ? -2.45 : -2.75) * sd : (c.pose === 'water' && sd > 0 ? -0.9 : (c.pose === 'basket' ? -0.45 * sd : (c.pose === 'dig' && sd > 0 ? -0.18 : c.pose === 'rake' ? -0.42 * sd : 0)));
+        const sa = steigArm(c, sd); if (sa) { drawSteigArm(g, c, cx, ty, ax, sd, sa); return; }
+        const liftR = c.pose === 'stretch' ? (c.f % 2 ? -2.45 : -2.75) * sd : (c.pose === 'water' && sd > 0 ? -0.9 : (c.pose === 'basket' ? -0.45 * sd : (c.pose === 'dig' && sd > 0 ? -0.18 : c.pose === 'rake' ? -0.42 * sd : 0)));
         const swing = c.pose === 'walk' ? sd * c.stride * 0.35 : 0;
         const rot = (sd < 0 ? 0.14 : -0.14) + liftR + swing;
         g.save(); g.translate(ax, ty + 14); g.rotate(rot);
@@ -951,7 +964,7 @@ const NATIV_PUP = (() => {
         drawFoot(g, cx + 18, fy, 1, true, c);
       } else {
         legPos.forEach(([ox, dyFoot, fdir], i) => {
-          const lx = cx + ox + (i ? c.scrape * 5 : 0), wLift = c.pose === 'walk' ? (i ? -c.stride * 4.5 : c.stride * 4.5) : i && c.scrape ? -2 : 0;
+          const lx = cx + ox + (i ? c.scrape * 5 : 0), wLift = steigBein(c, i) ? -KNIE : c.pose === 'walk' ? (i ? -c.stride * 4.5 : c.stride * 4.5) : i && c.scrape ? -2 : 0;
           const far = (isQ && i === 1) || (isQb && i === 0);
           if (c.bottom === 'shorts' || c.bottom === 'rock') {
             const slip = c.bade === 'slip', bo = slip ? by + 6 : syBot - 5, bw = slip ? 11 : 7.5;
@@ -981,7 +994,7 @@ const NATIV_PUP = (() => {
       } else if (c.pose !== 'kneel' && c.pose !== 'sit') {
         [-11.5, 11.5].forEach((ox, i) => {
           const lx = cx + ox + (i ? c.scrape * 2.5 : 0), far = (isQ && i === 1) || (isQb && i === 0);
-          const wLift = c.pose === 'walk' ? (i ? -c.stride * 4.5 : c.stride * 4.5) : i && c.scrape ? -2 : 0;
+          const wLift = steigBein(c, i) ? -KNIE : c.pose === 'walk' ? (i ? -c.stride * 4.5 : c.stride * 4.5) : i && c.scrape ? -2 : 0;
           g.fillStyle = far ? botD : c.bottomCol;
           if (c.bottom === 'latz') {
             g.beginPath(); g.moveTo(lx - 11, by + 2); g.lineTo(lx + 11, by + 2); g.lineTo(lx + 11.5, by + 42);

@@ -15,7 +15,7 @@ const taubenFlug = () => {
 NMENU.taube = {
   acts: ['nflug'],
   lage: (o, d) => o.tiere.length + ' Tauben. ' + (hasAct('nflug', 'taube', d) ? 'Sie sind heute geflogen.' : taubeNein(d) || 'Sie sitzen auf dem Dach und warten.') + (nutzLucke(d) > RUNDE.satt ? ' Das Futter ist knapp.' : ''),
-  knoepfe: (o, d) => [['nflug', 'Fliegen lassen', !taubeNein(d)]],
+  knoepfe: (o, d) => [['nflug', 'Fliegen lassen', !taubeNein(d), taubeNein(d)]],
   tun: (a) => { if (a === 'nflug') taubenFlug(); },
   aufgaben: (o, d) => (d % 3 === 0 && !taubeNein(d) && WX.tmax[dI(d)] > 8 ? [{ key: 'nflug|' + st.year + '|' + d, b: -1, act: 'nflug', icon: 'ok', btn: 'Los', w: 1.5, sig: 'nflug', line: 'Gutes Flugwetter: Tauben fliegen lassen' }] : [])
 };

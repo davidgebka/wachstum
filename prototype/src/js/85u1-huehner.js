@@ -13,7 +13,7 @@ const putzWahl = () => {
 NMENU.huhn = {
   acts: ['nhusch'],
   lage: (o, d) => { const E = SIM.nutz && SIM.nutz.huhn, q = dI(d), n = nutzLiegt('ei'), l = nutzLucke(d), p = putzJetzt(d); return o.tiere.length + ' Hühner. ' + (n ? 'Im Nest ' + (n === 1 ? 'liegt ein Ei.' : 'liegen ' + n + ' Eier.') : 'Das Nest ist leer.') + (E && E.schreck[q] ? ' Nachts war ' + nutzDef('huhn').feind + ' da: Vor Schreck legen sie ein paar Tage kaum.' : l > RUNDE.satt ? ' Futter und Wasser sind knapp, sie legen weniger.' : d >= HUHN.mauser[0] && d <= HUHN.mauser[1] ? ' Sie sind in der Mauser und legen kaum.' : taglicht(d) < 10 ? ' Die Tage sind kurz, da legen sie wenig.' : '') + (p ? ' Sie räumen ' + beetQ(p) + ' auf.' : huhnFrei(d) ? ' Sie laufen frei im Garten.' : ''); },
-  knoepfe: (o, d) => [['nfrei', huhnFrei(d) ? 'Im Auslauf lassen' : 'Frei laufen lassen', true], ['nputz', 'Leeres Beet aufräumen lassen', putzBeete(d).length > 0 && !putzJetzt(d)]],
+  knoepfe: (o, d) => [['nfrei', huhnFrei(d) ? 'Im Auslauf lassen' : 'Frei laufen lassen', true], ['nputz', 'Leeres Beet aufräumen lassen', putzBeete(d).length > 0 && !putzJetzt(d), putzJetzt(d) ? 'Sie sind schon dabei.' : 'Gerade ist kein Beet leer.']],
   tun(a, o, t) {
     const d = today();
     if (a === 'nfrei') { const an = !huhnFrei(d), J = an ? huhnJung(d) : []; CMD.nutzSchalter('nfrei', 'huhn', an); toast(an ? 'Die Hühner laufen frei und suchen Schnecken.' + (J.length ? ' In ' + beetQs(J) + ' stehen junge Pflanzen: besser einzäunen.' : '') : 'Die Hühner bleiben im Auslauf.', J.length ? () => nutzHerdeDialog('huhn') : null, 'Einzäunen', J.length ? 8000 : 0); if (isCozy()) figDo(nTor(o), 'kneel', sayV(an ? 'nt_frei' : 'nt_rein'), heart, 'nfrei'); return; }

@@ -49,6 +49,7 @@ const MAZEIT = {
 const zeitSpalten = (pre, T) => Object.fromEntries(Object.entries(T).map(([k, a]) => [pre + k, Object.fromEntries(['mitteleuropa', 'nordeuropa', 'mittelmeer', 'ostasien'].map((w, i) => [w, a[i]]))]));
 const ZEIT = Object.assign({
   // Regenspeicher, Kompost, Rankhilfen
+  schere: { mesoamerika: 1525, alle: 0 }, // Baumschere aus Eisen
   hotel: { ostasien: 1945, alle: MODERN }, // Nisthilfe für Mauerbienen: in Japans Obstgärten seit den 1940ern
   'tank:tonne': 0, 'tank:fass': 0, 'tank:zisterne': 0, 'tank:ibc': 1980, 'tank:amamizu': 1960, 'tank:ring': 1920, 'tank:oelfass': 1905,
   'komp:latten': 0, 'komp:draht': 1870, 'komp:thermo': 1955, 'komp:miete': 0, 'komp:bokashi': MODERN, 'komp:wurm': MODERN,

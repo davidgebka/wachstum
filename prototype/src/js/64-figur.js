@@ -378,7 +378,7 @@ const dressFor = (ch, w, wet) => {
 const chrWorn = () => { const ch = chrNow(); if (FIG.bade) return badeKleid(ch); if (ch.wetter === false) return ch; const x = wearOf(st.day); return dressFor(ch, x.w, x.wet); };
 const texChr = (pose, f, back, blink, ex) => {
   const key = JSON.stringify(chrWorn()); if (key !== chrKey) { Object.values(chrTex).forEach((t) => t.dispose()); chrTex = {}; chrKey = key; }
-  const k = pose + f + (back ? 'b' : 'f') + (ex && ex.angle || '') + (blink ? 'z' : '') + (ex && ex.jacket ? 'j' : '') + (ex && ex.hold || '') + (ex && ex.tool || '') + (ex && ex.rast || '') + (ex && ex.boden ? 'u' : ''); if (chrTex[k]) return chrTex[k];
+  const k = pose + f + (back ? 'b' : 'f') + (ex && ex.angle || '') + (blink ? 'z' : '') + (ex && ex.jacket ? 'j' : '') + (ex && ex.hold || '') + (ex && ex.tool || '') + (ex && ex.rast || '') + (ex && ex.boden ? 'u' : '') + (ex && ex.leiter ? 'l' : ''); if (chrTex[k]) return chrTex[k];
   const ch = chrWorn();
   if (NATIV_PUP_AN) {
     const t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, ch, pose, f, back, blink, ex); });
@@ -569,7 +569,7 @@ const figPlace = (c) => { buildGrid(); const q = nearestFree(c ? c.x : shedVorn(
 // ---------- Arbeit sichtbar: Spaten, Rechen, Gießkanne, Leiter (Roadmap Phase 5.1) ----------
 // Mit großem Werkzeug in der Hand wird aus der allgemeinen Haltung die passende Bewegung; die Rechnung lief vorher über CMD.
 const WORKF = { dig: 260, rake: 200, water: 170, sit: 1500 }; // ms je Bild (sit: Pause, Bild 0 Schoß, 1 Trinken, 2 Schoß, 3 Bissen)
-const CLIMBT = [500, 1900, 4500, 5800]; // Leiter: anlehnen, hochsteigen, in der Krone arbeiten, herunter (ms)
+const CLIMBT = [500, 2100, 4700, 6200], SPROSSE = 0.28; // Leiter: anlehnen, hochsteigen, in der Krone arbeiten, herunter (ms)
 const nearTree = (x, z) => { let b = null, bd = 3.4; GARD.trees.forEach((t) => { const d = Math.hypot(t.x - x, t.z - z); if (d < bd) { bd = d; b = t; } }); return b; };
 const startWork = (q, t) => {
   const c = FIG.carry, p = c === 'spaten' || c === 'gabel' || (c === 'karre' && q.what === 'schutt') ? 'dig' : c === 'rechen' ? 'rake' : q.pose;
@@ -581,7 +581,7 @@ const startWork = (q, t) => {
     // Anlehnung davor, auf der Seite, von der die Figur kommt. Nicht die Krone bestimmt den Abstand, sondern der Stamm.
     const h = Math.max(0.35, Math.min(1.4, bot - 0.9)), ty = h + CHRH * 0.8, rr = trunkR(tr, ty), lean = 0.35 + h * 0.35;
     let ux = FIG.x - tr.x, uz = FIG.z - tr.z; const L = Math.hypot(ux, uz) || 1; ux /= L; uz /= L;
-    FIG.climb = { h, pick: q.what === 'Tpick' || q.pose === 'basket', fx: q.fx && fxOk(q), popped: false, sx: FIG.x, sz: FIG.z, x: tr.x + ux * (rr + lean), z: tr.z + uz * (rr + lean), top: [tr.x + ux * rr, ty, tr.z + uz * rr] };
+    FIG.climb = { h, schere: q.what === 'Tcut' || q.what === 'Tthin', pick: q.what === 'Tpick' || q.pose === 'basket', fx: q.fx && fxOk(q), popped: false, sx: FIG.x, sz: FIG.z, x: tr.x + ux * (rr + lean), z: tr.z + uz * (rr + lean), top: [tr.x + ux * rr, ty, tr.z + uz * rr] };
     FIG.look = { x: tr.x, z: tr.z }; FIG.act = { pose: 'climb', until: t + CLIMBT[3], t0: t }; return;
   }
   FIG.act = { pose: p, until: t + (q.ms || (p === 'dig' ? 3200 : p === 'rake' ? 2800 : 2200)), t0: t, what: q.what }; if (q.fx) popFx(FIG.x, FIG.z, fxOk(q));
@@ -591,11 +591,13 @@ const startWork = (q, t) => {
 // Bild auf der Leiter: [Haltung, Bild, Höhe der Füße]
 const climbAt = (e, C) => {
   const [a, b, c, d] = CLIMBT, h = C.h;
-  if (e < a) { FIG.x = C.sx + (C.x - C.sx) * e / a; FIG.z = C.sz + (C.z - C.sz) * e / a; return ['climb', 0, 0]; } // zum Fuß der Leiter
+  if (e < a) { FIG.x = C.sx + (C.x - C.sx) * e / a; FIG.z = C.sz + (C.z - C.sz) * e / a; return ['walk', Math.floor(e / 130) % 4, 0]; } // zum Fuß der Leiter gehen
+  // Sprosse für Sprosse: erst greift die Hand und das Knie hebt sich, dann drückt sich der Körper hoch
+  const n = Math.max(2, Math.round(h / SPROSSE)), tritt = (k) => { const i = Math.min(n - 1, Math.floor(k * n)), u = k * n - i, q = Math.max(0, Math.min(1, (u - 0.35) / 0.6)); return ['climb', (i % 2) * 2 + (u < 0.5 ? 0 : 1), h * (i + q * q * (3 - 2 * q)) / n]; };
   FIG.x = C.x; FIG.z = C.z;
-  if (e < b) return ['climb', Math.floor(e / 220) % 4, h * (e - a) / (b - a)];
+  if (e < b) return tritt((e - a) / (b - a));
   if (e < c) { if (!C.popped) { C.popped = true; if (C.fx) popFx(FIG.x, FIG.z, C.fx, h + CHRH * 1.1); } return ['reach', Math.floor(e / 300) % 4, h]; }
-  return ['climb', Math.floor(e / 220) % 4, h * Math.max(0, 1 - (e - c) / (d - c))];
+  return tritt(Math.max(0, Math.min(1, 1 - (e - c) / (d - c))));
 };
 // die Leiter selbst: echtes 3D, vom Standplatz schräg an den Stamm gelehnt (Einheitslänge, wird gestreckt)
 const ladM = (() => {
@@ -604,12 +606,16 @@ const ladM = (() => {
   for (let k = 1; k < 8; k++) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.022, 0.022), m2); r.position.set(0, k / 8, 0); g.add(r); }
   g.visible = false; scene.add(g); return g;
 })();
-const ladUp = new THREE.Vector3(0, 1, 0), ladV = new THREE.Vector3();
+const ladV = new THREE.Vector3(), ladX = new THREE.Vector3(), ladZ = new THREE.Vector3(), ladMat = new THREE.Matrix4();
+// Neigung der Leiter im Bild (Bogenmaß): so weit lehnt sich auch die Figur
+const ladNeig = (C) => { const cd = camDir(st.az, st.el), n = Math.hypot(cd.x, cd.z) || 1, dx = C.top[0] - C.x, dz = C.top[2] - C.z, tan = Math.tan(st.el * Math.PI / 180); return -Math.atan2((dx * cd.z - dz * cd.x) / n, C.top[1] - (dx * cd.x + dz * cd.z) / n * tan); };
 // Leiter von C (Standplatz) bis C.top; die Figur steht beim Steigen auf der Leiter
 const ladderAt = (C) => {
   ladM.visible = !!C; if (!C) return;
   ladV.set(C.top[0] - C.x, C.top[1], C.top[2] - C.z); const L = ladV.length();
-  ladM.position.set(C.x, 0, C.z); ladM.quaternion.setFromUnitVectors(ladUp, ladV.normalize()); ladM.scale.set(1.5, L, 1.3);
+  // Die Sprossen liegen quer zum Blick, wie die Figur immer zur Kamera steht: so fassen die Hände wirklich an die Holme
+  const cd = camDir(st.az, st.el); ladV.normalize(); ladX.set(cd.z, 0, -cd.x).addScaledVector(ladV, -(cd.z * ladV.x - cd.x * ladV.z)).normalize(); ladZ.crossVectors(ladX, ladV); ladMat.makeBasis(ladX, ladV, ladZ);
+  ladM.position.set(C.x, 0, C.z); ladM.quaternion.setFromRotationMatrix(ladMat); ladM.scale.set(1.75, L, 1.3);
 };
 const onLadder = (C, y) => { const k = Math.min(1, y / C.top[1]); return [C.x + (C.top[0] - C.x) * k, C.z + (C.top[2] - C.z) * k]; };
 // Schutt aufgeladen: mit der vollen Karre durch das Tor auf den Bürgersteig und dort auskippen; das Wegbringen danach macht figTick
@@ -656,16 +662,16 @@ const figTick = (t, dt) => {
   if (act === 'climb' && FIG.climb) [pose, f, lift] = climbAt(t - FIG.act.t0, FIG.climb), back = true;
   const blink = (pose === 'idle' || pose === 'sit') && !FIG.back && !REDUCE && t % 3900 < 140;
   const hold = FIG.carry === 'schirm' ? (rainWear() === 'schirm' ? 'schirm' : '') : (FIG.carry === 'maeher' && (moving || FIG.mow) && !kraut()) || (FIG.carry === 'karre' && moving) ? 'push' : '';
-  const tool = pose === 'rake' && KANU.st ? 'stake' : pose === 'dig' ? (FIG.carry === 'karre' ? 'spaten' : FIG.carry) : pose === 'water' && FIG.carry === 'schlauch' ? 'hose' : pose === 'reach' && FIG.climb && FIG.climb.pick ? 'pick' : '';
+  const tool = pose === 'rake' && KANU.st ? 'stake' : pose === 'dig' ? (FIG.carry === 'karre' ? 'spaten' : FIG.carry) : pose === 'water' && FIG.carry === 'schlauch' ? 'hose' : pose === 'reach' && FIG.climb ? (FIG.climb.pick ? 'pick' : FIG.climb.schere && gabEs('schere') ? 'schere' : '') : '';
   const puppe = PUPPE.an && !PUPPE.fehler; // Vektorpuppe statt Sprite (nur Stil mit puppeAn)
   const angLive = NATIV_PUP_AN ? (back ? (moving && Math.abs(Math.sin(FIG.dir)) < 0.85 ? 'qb' : 'b') : (moving && Math.abs(Math.sin(FIG.dir)) < 0.62 ? 's' : 'q')) : '';
-  const tx = puppe ? null : texChr(pose, f, back, blink, { jacket: FIG.jacket && rainWear() !== '', hold, tool, rast: pose === 'sit' ? RAST.kit : '', boden: pose === 'sit' && !FIG.seat, angle: angLive || undefined }); if (tx && chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
+  const tx = puppe ? null : texChr(pose, f, back, blink, { jacket: FIG.jacket && rainWear() !== '', hold, tool, leiter: !!FIG.climb, rast: pose === 'sit' ? RAST.kit : '', boden: pose === 'sit' && !FIG.seat, angle: angLive || undefined }); if (tx && chrM.map !== tx) { chrM.map = tx; chrM.needsUpdate = true; }
   const sc = CHRH * (st.lvl === 'garden' ? 1 : 1);
   const breathe = pose === 'idle' && !REDUCE ? 1 + 0.012 * Math.sin(t / 650) : 1;
   chr.scale.set(FIG.face * sc * CW / CH, breathe * sc / Math.max(0.5, Math.cos(st.el * Math.PI / 180)), 1);
   const cd = camDir(st.az, st.el); chr.rotation.set(0, Math.atan2(cd.x, cd.z), 0);
   const gy = terraceY(FIG.x, FIG.z);
-  if (lift && FIG.climb) { const [lx, lz] = onLadder(FIG.climb, lift); chr.position.set(lx + cd.x * 0.08, terraceY(lx, lz) + 0.004 + lift, lz + cd.z * 0.08); } else chr.position.set(FIG.x, gy + 0.004 + (FIG.tief || 0), FIG.z);
+  if (act === 'climb' && FIG.climb && pose !== 'walk') { const [lx, lz] = onLadder(FIG.climb, lift), v = 0.6; chr.rotation.z = ladNeig(FIG.climb); chr.position.set(lx + cd.x * v, terraceY(lx, lz) + 0.004 + lift + cd.y * v, lz + cd.z * v); /* auf der Sichtlinie nach vorn, sonst schneidet die Leiter durch die Figur */ } else chr.position.set(FIG.x, gy + 0.004 + (FIG.tief || 0), FIG.z);
   // Auf Bank oder Stuhl: auf Sitzhöhe; ein Stück auf der Sichtlinie zur Kamera (von vorn) oder von ihr weg (von hinten).
   // Das ändert das Bild nicht (Parallelprojektion), verhindert aber, dass Sitz und Lehne durch die Figur schneiden.
   if (FIG.seat && pose === 'sit') { const s = FIG.seat, v = s.fx * cd.x + s.fz * cd.z > 0 ? 0.9 : -0.5, h = Math.min(1, (t - (s.t0 || (s.t0 = t))) / 420), hop = REDUCE ? 0 : (1 - h) * (1 - h) * 0.16; chr.position.set(FIG.x + cd.x * v, gy + s.y + hop + cd.y * v, FIG.z + cd.z * v); }

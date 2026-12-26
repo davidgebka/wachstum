@@ -44,7 +44,7 @@ const bauenItems = () => {
       return [v.n, ok ? v.desc + (n ? ' · ' + n + ' im Garten' : '') : 'Gesperrt: ' + unlockHint(v.unlock), run(() => dekoPlaceStart(k)), !ok, dekoIcon(k, v.c, v.c2)];
     }).concat([
       ...zwecke().map((z) => z.karte(run)),
-      wandDa() ? ['Wandbild malen', wandZeile(), run(() => wandDialog()), !!wandNein()] : null,
+      wandDa() ? [GARD.wandbild ? 'Wandbild ändern' : 'Wandbild malen', wandZeile(), run(() => wandDialog()), !!wandNein()] : null,
       dekoList().length ? ['Aufgestelltes ansehen', dekoList().length + ' von ' + DEKO_MAX + ' Teilen stehen im Garten, hier auch abbauen', run(() => dekoDialog())] : null,
       hasLawn() && !FIG.mow ? [WTXT().tun, WTXT().info, run(() => { startMow(); })] : null
     ].filter(Boolean))],

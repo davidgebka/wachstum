@@ -47,6 +47,8 @@ Mit dem Finger ist jedes Ziel mindestens 44 px groß.
 
 **Geht ein Fenster unten weiter,** blendet sein Rand aus und ein Pfeil zeigt nach unten (`.mehr`, setzt sich in `88-sammeln.js` von selbst).
 
+**Was nie geht, steht nicht da; was gerade nicht geht, nennt seinen Grund.** Passt etwas in diesem Garten grundsätzlich nicht, fehlt es in der Auswahl. Ist es nur im Moment gesperrt, bleibt der Knopf stehen und der Grund steht sichtbar dabei: im Menü an einem Ding als vierter Wert `[id, Text, an, Grund]`, in Fenstern als `<p class="sperr">`.
+
 **Noch Gesperrtes** steht nicht als blasse Karte in der Auswahl. `data-sperr="Ab Jahr 2"` an der Karte genügt: `modal` fasst sie am Ende in eine Zeile, „Ab Jahr 2: Holzfass, Zisterne“.
 
 ## Maße

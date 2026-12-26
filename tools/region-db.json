@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.89",
-    "generatedAt": "2026-12-26T08:32:12.845Z",
+    "version": "0.90",
+    "generatedAt": "2026-12-26T09:20:43.342Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -8985,6 +8985,10 @@
         ]
       ],
       "pause": {
+        "nur": {
+          "3": "warm",
+          "5": "schwelle"
+        },
         "n": "Tee-Pause",
         "kopf": "Tee trinken",
         "ort": [
@@ -12811,6 +12815,10 @@
         ]
       ],
       "pause": {
+        "nur": {
+          "1": "schatten",
+          "3": "warm"
+        },
         "n": "Mokka-Pause",
         "kopf": "Mokka trinken",
         "ort": [

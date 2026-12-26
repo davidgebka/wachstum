@@ -27,7 +27,7 @@ const seatOf = (dk) => {
 const tableAt = (tables, dk) => { const t = tables.slice().sort((u, v) => Math.hypot(u.x - dk.x, u.z - dk.z) - Math.hypot(v.x - dk.x, v.z - dk.z))[0]; return t && Math.hypot(t.x - dk.x, t.z - dk.z) < 2.2 ? t : null; };
 // Tasse und Brotzeit: auf dem Tisch, sonst neben der Figur auf der Bank, beim Stuhl auf dem Boden daneben
 const seatSpot = (k, dk, s, t) => {
-  const bank = k === 'bank', side = bank ? 0.48 : 0.5, near = GARD.trees.some((T) => Math.hypot(T.x - dk.x, T.z - dk.z) < 1.8);
+  const bank = k === 'bank', side = bank ? 0.48 : 0.5, near = GARD.trees.some((T) => Math.hypot(T.x - dk.x, T.z - dk.z) < 1.8 && schattenBaum(T));
   return { k, x: s.ax, z: s.az, seat: s, tx: t ? t.x : dk.x + s.fz * side, tz: t ? t.z : dk.z - s.fx * side, ty: t ? 0.74 : bank ? s.h : 0, roof: 0, shade: near ? 1 : 0, hasTable: !!t };
 };
 // Pausenplätze: x, z = wo die Figur sitzt; tx, tz, ty = wo Tasse und Brotzeit stehen; roof = unter dem Dach; shade = im Schatten
@@ -36,41 +36,32 @@ const RASTSPOT = {
   schwelle: () => { if (amHaus()) { const [x, z] = shedW(0.9, 0.3), [tx, tz] = shedW(1.4, 0.35); return { k: 'schwelle', x, z, tx, tz, ty: bodenY(), roof: 1, shade: 1 }; } const [x, z] = rastShed(-0.18 * SHED.w, SHED.d / 2 + 0.4), [tx, tz] = rastShed(-0.18 * SHED.w + 0.5, SHED.d / 2 + 0.45); return { k: 'schwelle', x, z, tx, tz, ty: 0, roof: +GIBT.huette, shade: +GIBT.huette }; },
   rasenrand: () => ({ k: 'rasenrand', x: LAWN.x + LAWN.w * 0.12, z: LAWN.z + LAWN.d / 2 - 0.45, tx: LAWN.x + LAWN.w * 0.12 + 0.32, tz: LAWN.z + LAWN.d / 2 - 0.4, ty: 0, roof: 0, shade: 0 }),
   mauer: () => (edgeSeiten('trockenmauer').some((s) => s === 'S' || s === 'W') ? { k: 'mauer', x: LAWN.x - LAWN.w / 2 + 0.6, z: LAWN.z + LAWN.d / 2 - 0.5, tx: LAWN.x - LAWN.w / 2 + 0.9, tz: LAWN.z + LAWN.d / 2 - 0.45, ty: 0, roof: 0, shade: 0 } : null),
-  baum: () => { const T = GARD.trees.slice().sort((a, b) => Math.hypot(a.x - SHED.x, a.z - SHED.z) - Math.hypot(b.x - SHED.x, b.z - SHED.z))[0]; return T ? { k: 'baum', x: T.x + 0.1, z: T.z + 0.6, tx: T.x + 0.6, tz: T.z + 0.65, ty: 0, roof: 0, shade: 1 } : null; },
+  baum: () => { const T = GARD.trees.slice().sort((a, b) => schattenBaum(b) - schattenBaum(a) || Math.hypot(a.x - SHED.x, a.z - SHED.z) - Math.hypot(b.x - SHED.x, b.z - SHED.z))[0]; return T ? { k: 'baum', x: T.x + 0.1, z: T.z + 0.6, tx: T.x + 0.6, tz: T.z + 0.65, ty: 0, roof: 0, shade: 1 } : null; },
   casita: () => { const o = (GARD.deko || []).find((q) => q.k === 'casita'); if (!o) return null; const [fx, fz] = seatDir(o), v = dekoHalb({ k: 'casita', r: 0 })[1] + 0.18; return { k: 'casita', x: o.x + fx * v, z: o.z + fz * v, tx: o.x + fx * v + fz * 0.5, tz: o.z + fz * v - fx * 0.5, ty: 0, roof: 1, shade: 1 }; },
-  bank: () => {
-    const ds = GARD.deko || [], tables = ds.filter((d) => TISCHE.includes(d.k));
-    let best = null, bd = Infinity;
-    ds.filter((d) => SITZBANK.includes(d.k)).forEach((b) => {
-      const s = seatOf(b); if (!s) return;
-      const t = tableAt(tables, b), td = t ? Math.hypot(t.x - b.x, t.z - b.z) : Infinity;
-      if (!best || td < bd) { bd = td; best = seatSpot('bank', b, s, t); }
-    });
-    return best;
-  },
-  stuhl: () => {
-    const ds = GARD.deko || [], ch = ds.find((d) => (d.k === 'plastikstuhl' || d.k === 'monobloc') && seatOf(d));
-    return ch ? seatSpot('stuhl', ch, seatOf(ch), tableAt(ds.filter((d) => TISCHE.includes(d.k)), ch)) : null;
-  }
+  bank: () => sitze(['holzbank', 'gelbebank'])[0] || null,
+  stuhl: () => sitze(['plastikstuhl', 'monobloc'])[0] || null
 };
-const rastSpot = (d) => {
-  const P = REG.pause, q = dI(d), hot = WX.tmax[q] >= P.schatten, rain = wxNow.rain > 0 || wxNow.snow > 0;
-  const sunny = !rain && (WX.sun ? WX.sun[q] >= 4 : WX.rain[q] < 1);
-  const get = (list) => list.map((k) => RASTSPOT[k] && RASTSPOT[k]()).filter(Boolean);
-  const bank = RASTSPOT.bank(), baum = RASTSPOT.baum(), stuhl = RASTSPOT.stuhl();
-  // Schnee fällt oder liegt: auf eine Bank, einen Stuhl oder unter ein Dach, nie auf den Boden unter dem Baum
-  if (wxNow.snow > 0 || schneeDa()) { const w = bank || stuhl || RASTSPOT.casita() || get(['werkbank', 'schwelle']).find((x) => x.roof); if (w) return w; }
-  // Bei Regen: lieber unter einen Baum stellen/setzen; sonst Dachüberstand/Werkbank
-  if (rain) return RASTSPOT.casita() || baum || get(P.regen || ['werkbank', 'schwelle']).filter((x) => x.roof)[0] || get(P.ort)[0] || null;
-  // Bei Bank + Tisch hat die Bank immer Vorrang (außer es ist heiß/sonnig und die Bank steht in der prallen Sonne)
-  if (bank && bank.hasTable && (!hot || bank.shade)) return bank;
-  // Sonnig oder heiß: Schatten suchen (schattige Bank, schattiger Stuhl, Baum, Werkbank/Schwelle)
-  if (sunny || hot) {
-    const sh = get(['bank', 'stuhl', 'baum', 'casita', 'werkbank', 'schwelle']).filter((x) => x.shade);
-    if (sh.length) return sh[0];
-  }
-  return bank || stuhl || baum || get(P.ort)[0] || null;
+// Baum, unter dem man wirklich sitzt: breite Krone, belaubt und mit Platz darunter; eine junge Staude zählt nicht
+const schattenBaum = (T) => { const g = treeGeoAt(T, Math.floor(st.day)); return g.R >= 0.9 && g.leaf > 0.3 && 2 * g.cy - g.H > 0.5; };
+// Alle erreichbaren Sitzmöbel, das beste zuerst: mit Tisch daneben, sonst mit Tisch in der Nähe. Der Schatten entscheidet nur zwischen mehreren (bei Hitze zuerst)
+const sitze = (arten, sonne, heiss) => {
+  const ds = GARD.deko || [], tables = ds.filter((d) => TISCHE.includes(d.k));
+  return ds.filter((d) => arten.includes(d.k)).map((b) => { const s = seatOf(b); return s && seatSpot(SITZBANK.includes(b.k) ? 'bank' : 'stuhl', b, s, tableAt(tables, b)); }).filter(Boolean).map((sp) => {
+    const td = Math.min(9, ...tables.map((t) => Math.hypot(t.x - sp.seat.x, t.z - sp.seat.z)));
+    return [sp, (sp.hasTable ? 3 : td < 3.5 ? 2 : 0) + (sp.k === 'bank' ? 0.5 : 0) + (sp.shade ? heiss ? 9 : sonne ? 1 : 0 : 0) - td * 0.01]; }).sort((a, b) => b[1] - a[1]).map((q) => q[0]);
 };
+// Wo die Pause hingeht, in dieser Reihenfolge (Spieletest 6, 93): Bank oder Stuhl; der Platz der Region (Schwelle, Mauer, Casita); erst dann der Boden,
+// unter einen Baum nur bei Wärme und wenn er groß genug ist. Bei Regen zuerst ein Dach, bei richtiger Hitze (3 °C über pause.schatten) zuerst Schatten. rastStart nimmt den ersten, zu dem ein Weg führt.
+const rastListe = (d) => {
+  const P = REG.pause, q = dI(d), hot = WX.tmax[q] >= P.schatten + 3, nass = wxNow.rain > 0 || wxNow.snow > 0, sunny = !nass && (WX.sun ? WX.sun[q] >= 4 : WX.rain[q] < 1);
+  const get = (list) => list.filter((k) => k !== 'bank' && k !== 'stuhl' && RASTSPOT[k]).map((k) => RASTSPOT[k]()).filter(Boolean), dach = (L) => L.filter((x) => x.roof);
+  const sitz = sitze([...SITZBANK, 'plastikstuhl', 'monobloc'], sunny, hot), ort = get(P.ort), eigen = ort.filter((x) => x.k !== 'rasenrand' && (x.k !== 'schwelle' || x.roof)), boden = ort.filter((x) => !eigen.includes(x)), baum = GARD.trees.some(schattenBaum) ? RASTSPOT.baum() : null, B = baum ? [baum] : [];
+  if (wxNow.snow > 0 || schneeDa()) return sitz.concat(dach(eigen), dach(get(['casita', 'werkbank', 'schwelle'])), ort);
+  if (nass) return dach(get(['casita'].concat(P.regen, ['werkbank', 'schwelle']))).concat(B, sitz, ort);
+  if (hot) return sitz.filter((x) => x.shade).concat(get(P.heiss.filter((k) => k !== 'baum' || baum)).filter((x) => x.shade), B, sitz, eigen, boden);
+  return sitz.concat(eigen, WX.tmax[q] >= 18 && sunny ? B : [], boden, B);
+};
+const rastSpot = (d) => rastListe(d)[0] || null;
 // Dauer in Millisekunden: am Wochenende oder bei Regen unter dem Dach die lange (zweite) Zahl
 const rastMs = (d, sp) => { const P = REG.pause, wd = wdOf(st.year, d), long = wd === 'Sa' || wd === 'So' || (wxNow.rain > 0 && sp.roof); return P.dauer[long ? 1 : 0] * 1000 * (0.85 + 0.3 * Math.random()); };
 // Beim Start: Getränk und zwei Sachen zum Essen aus dem Paket (nach Tag gemischt, damit es nicht jedes Mal dasselbe ist)
@@ -84,15 +75,16 @@ const rastFit = (sp) => {
   const o = c[0] || [0.32, 0.04];
   sp.tx = sp.x + o[0]; sp.tz = sp.z + o[1];
 };
+// Spruch zum Platz: pause.nur nennt je Spruch (Nummer ab 0), wann er passt: schatten, warm oder ein Platz wie schwelle
+const rastSpruch = () => { const P = REG.pause, N = P.nur || {}, s = RAST.spot || {}, ok = (w) => !w || (w === 'schatten' ? !!s.shade : w === 'warm' ? WX.tmax[dI(st.day)] >= P.schatten : s.k === w); let x = ''; for (let i = 0; i < 12; i++) { x = sayV('rast'); if (ok(N[P.sprueche.indexOf(x)])) return x; } return x; };
 // wahl: ein bestimmter Platz („Hier hinsetzen“ an Bank und Stuhl), sonst sucht sie selbst
 const rastStart = (t, manual, wahl) => {
   if (wahl && RAST.on) rastEnd(t);
   if (RAST.on || !REG.pause) return false;
   if (!isCozy() || !chr.visible || tourI >= 0 || st.speed >= 1) return false;
-  const d = Math.floor(st.day), sp = wahl || rastSpot(d); if (!sp) return false;
+  const d = Math.floor(st.day); let sp = null; const L = wahl ? [wahl] : rastListe(d); if (!L.length) return false;
   FIG.ia = null; FIG.mow = null; FIG.carry = null; FIG.slow = false;
-  rastFit(sp);
-  if (!walkTo(sp.x, sp.z)) return false;
+  for (const q of L) { rastFit(q); if (walkTo(q.x, q.z)) { sp = q; break; } } if (!sp) return false; // der erste Platz, zu dem ein Weg führt
   FIG.look = { x: sp.tx, z: sp.tz };
   RAST.n++; RAST.on = true; RAST.phase = 'go'; RAST.spot = sp; RAST.t0 = t; RAST.kit = rastKitOf(d); RAST.ign = new Set(manual ? rastUrgent() : []); RAST.said = 0; RAST.said2 = 0; RAST.chk2 = t + 1500;
   RAST.q = FIG.queue = { pose: 'sit', ms: rastMs(d, sp), rast: true };
@@ -105,7 +97,7 @@ const rastSat = (t) => {
   if (sp.seat) { const s = sp.seat; FIG.seat = s; FIG.x = s.x; FIG.z = s.z; FIG.look = { x: s.x + s.fx, z: s.z + s.fz }; } // auf das Möbel, Blick nach vorn
   RAST.t0 = t; RAST.until = FIG.act.until;
   RAST.trace = { y: st.year, d: Math.floor(st.day), x: sp.tx, z: sp.tz, h: sp.ty, kit: RAST.kit };
-  say(sayV('rast'), 3400); RAST.said = 1; RAST.birdsUntil = t + (RAST.until - t) + 14000;
+  say(rastSpruch(), 3400); RAST.said = 1; RAST.birdsUntil = t + (RAST.until - t) + 14000;
 };
 // Wer ein Möbel bewegt, auf dem die Figur sitzt (oder zu dem sie geht), lässt sie vorher aufstehen
 const sitzFrei = (o) => { const s = o && RAST.on && RAST.spot && RAST.spot.seat; if (s && Math.hypot(s.x - o.x, s.z - o.z) < 1) rastEnd(performance.now()); };
@@ -125,7 +117,7 @@ const rastGuard = (t) => {
     RAST.chk2 = t + 1500; const d = Math.floor(st.day);
     if (rastStorm(d)) { rastEnd(t, sayV('rast_ende') || 'Gewitter! Ab ins Trockene.'); return; }
     const nu = rastUrgent().find((k) => !RAST.ign.has(k)); if (nu) { rastEnd(t, sayV('rast_durst') || 'Da hat jemand Durst, ich muss los.'); return; }
-    if (!RAST.said2 && t - RAST.t0 > (RAST.until - RAST.t0) * 0.5 && t > sayUntil + 1500) { RAST.said2 = 1; say(sayV('rast'), 3000); }
+    if (!RAST.said2 && t - RAST.t0 > (RAST.until - RAST.t0) * 0.5 && t > sayUntil + 1500) { RAST.said2 = 1; say(rastSpruch(), 3000); }
   }
 };
 // Von selbst: wenn nichts zu tun ist, ab und zu, nicht gleich nach der letzten Arbeit und nie zu oft

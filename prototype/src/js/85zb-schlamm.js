@@ -27,10 +27,10 @@ const kanalDialog = () => {
 ACT.kanal = () => kanalDialog();
 const kanalInfo = () => 'Der Kanal ist ' + kanalWort(today()) + '. Am Ufer liegen ' + Math.round(heapLeft(today())) + ' l Schlamm.';
 OBJX.push({ k: 'boot', mesh: () => (KAN && !KANU.st ? kanuG : null),
-  def: () => ({ t: 'Boot', i: (schlammAn() ? kanalInfo() : '') + (marktAn() ? ' ' + marktKurz() : ''), a: [schlammAn() ? ['schoepf', schoepfNein() && schoepfHeute() ? 'Heute schon geschöpft' : 'Schlamm schöpfen', !schoepfNein()] : null, marktAn() ? ['markt', 'Für den Markt beladen', true] : null, heissJetzt(20) && WASSER.kanal() ? ['kbad', 'Im Kanal baden', true] : null].filter(Boolean) }),
+  def: () => ({ t: 'Boot', i: (schlammAn() ? kanalInfo() : '') + (marktAn() ? ' ' + marktKurz() : ''), a: [schlammAn() ? ['schoepf', 'Schlamm schöpfen', !schoepfNein(), schoepfNein()] : null, marktAn() ? ['markt', 'Für den Markt beladen', true] : null, heissJetzt(20) && WASSER.kanal() ? ['kbad', 'Im Kanal baden', true] : null].filter(Boolean) }),
   run: (a) => { objClose(); if (a === 'schoepf') schoepfTun(); if (a === 'markt') marktDialog(); if (a === 'kbad') CMD.spass('kanal'); } });
 OBJX.push({ k: 'schlamm', mesh: () => (schlammAn() && schlammG.children.length ? schlammG : null),
-  def: () => ({ t: 'Schlammplatz', i: Math.round(heapLeft(today())) + ' von ' + REG.schlamm.max + ' l. ' + REG.schlamm.t, a: [isCozy() ? ['comp', 'Schlamm auf ein Beet', heapLeft(today()) > 0] : null, ['schoepf', 'Schlamm schöpfen', !schoepfNein()]].filter(Boolean) }),
+  def: () => ({ t: 'Schlammplatz', i: Math.round(heapLeft(today())) + ' von ' + REG.schlamm.max + ' l. ' + REG.schlamm.t, a: [isCozy() ? ['comp', 'Schlamm auf ein Beet', heapLeft(today()) > 0, 'Es liegt keiner bereit.'] : null, ['schoepf', 'Schlamm schöpfen', !schoepfNein(), schoepfNein()]].filter(Boolean) }),
   run: (a) => { objClose(); if (a === 'schoepf') schoepfTun(); } });
 // ---- Baden im Kanal, wenn es heiß ist; ins Dampfbad, wenn es kalt ist (Ablauf: 91d-winter-wasser.js) ----
 const kaltJetzt = () => { const q = dI(st.day); return WX.tmin[q] < 8 || WX.tmax[q] < 17; };

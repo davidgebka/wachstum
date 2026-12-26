@@ -88,7 +88,7 @@ test('Figur macht im Leerlauf Pause (Haltung sit), ein Befehl beendet sie, die T
   expect(await page.evaluate(() => window.__api.tx((o) => o.RAST.on))).toBe(true);
   await page.waitForFunction(() => window.__api.tx((o) => o.RAST.phase === 'sit' && o.FIG.act && o.FIG.act.pose === 'sit'), null, { timeout: 90000 });
   const sit = await page.evaluate(() => window.__api.tx((o) => ({ kit: o.RAST.kit, k: o.RAST.spot.k, trace: o.RAST.trace && [o.RAST.trace.x, o.RAST.trace.z], d: o.RAST.trace && o.RAST.trace.d, vis: o.rastTraceM.visible })));
-  expect(sit.k).toBe('baum'); // Testgarten ohne Bank und Stuhl: im Schatten des Baums
+  expect(sit.k).toBe('bank'); // die Bank im Startgarten kommt vor Schatten und Boden
   expect(sit.kit).toMatch(/^(most|apfelsaft)\|/);
   expect(sit.vis).toBe(true);
   // ein Befehl der Spielenden beendet die Pause sofort
@@ -116,8 +116,9 @@ test('Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraffer und Hitz
     out.bilder = [0, 1, 2, 3].map((f) => A.chrImg('sit', f, { rast: 'most|brot' }));
     // Zeitraffer: keine Pause
     window.__st.speed = 1; out.schnell = A.tx((o) => o.rastStart(performance.now(), true)); window.__st.speed = 0;
-    // Plätze: unter dem Baum; ohne Baum an Werkbank oder Schwelle, auch bei Regen unter dem Dach; bei Hitze im Schatten
+    // Plätze: Bank zuerst; ohne Bank an Werkbank oder Schwelle, auch bei Regen unter dem Dach; bei Hitze im Schatten
     out.ohne = A.tx((o) => o.rastSpot(Math.floor(o.st.day)).k);
+    A.tx((o) => { o.GARD.deko = []; });
     A.cmd('ups', { bench: true });
     // bei trübem Wetter und bei Regen, wenn kein Baum da ist: Werkbank bzw. Schwelle unter dem Dach
     const T = A.tx((o) => o.GARD.trees); A.tx((o) => { o.GARD.trees = []; });
@@ -138,8 +139,8 @@ test('Pause von Hand anstoßen (Befehl und Menü der Figur), Zeitraffer und Hitz
   expect(r.satz).toBe(true);
   expect(new Set(r.bilder).size).toBe(4);
   expect(r.schnell).toBe(false);
-  expect(r.ohne).toBe('baum'); expect(r.bench).toBe('werkbank'); expect(r.schwelle).toBe('schwelle');
-  expect(r.heiss[1]).toBeTruthy(); expect(r.regen[0]).toBe('baum'); expect(r.dach[1]).toBeTruthy();
+  expect(r.ohne).toBe('bank'); expect(r.bench).toBe('werkbank'); expect(r.schwelle).toBe('schwelle');
+  expect(r.heiss[1]).toBeTruthy(); expect(r.regen[0]).toBe('schwelle'); expect(r.regen[1]).toBeTruthy(); expect(r.dach[1]).toBeTruthy();
   expect(r.dauer.wk[0]).toBe('Mo'); expect(r.dauer.we[0]).toBe('Sa');
   expect(r.dauer.we[1]).toBeGreaterThan(r.dauer.wk[1] * 1.2);
   // Befehl „Vesper machen“ (wie im Menü): die Figur geht hin und setzt sich
@@ -263,6 +264,26 @@ test('Gesten nach Region, Wetter und Uhrzeit: Handy nur in Süddeutschland, im R
   expect(sued.alle).toContain('phone');
   for (const r of [lig, jp]) { expect(r.alle).not.toContain('phone'); expect(r.alle).toContain('buch'); expect(r.regen.length).toBeGreaterThan(0); expect(r.regen).not.toContain('buch'); expect(r.regen).not.toContain('notiz'); expect(r.mitZeichnung).toBe(true); }
   expect(jp.alle).toContain('notiz');
+});
+
+test('Pause: Steht eine Bank oder ein Stuhl bereit, sitzt bei mildem Wetter niemand auf dem Boden, in jeder Region', async () => {
+  for (const region of REGIONEN) {
+    const r = await rechner({ region }).evaluate(() => window.__E(`(() => {
+      const d = Math.floor(st.day), q = dI(d), arten = [...SITZBANK, 'plastikstuhl', 'monobloc'], ort = (tmax, regen) => { WX.tmax[q] = tmax; WX.rain[q] = regen; wxNow.rain = regen; wxNow.snow = 0; const s = rastSpot(d); return s && s.k; };
+      const x = [], frei = GARD.deko.filter((b) => !arten.includes(b.k)); let platz = null; GARD.deko = frei;
+      for (let i = -30; i <= 30 && !platz; i++) for (let j = -30; j <= 30 && !platz; j++) { GARD.deko = frei.concat({ id: 'pr', k: 'gelbebank', x: i / 5, z: j / 5, r: 0 }); if (dekoSitz(GARD.deko[frei.length])) platz = [i, j]; }
+      const mild = ort(17, 0), warm = ort(22, 0); GARD.deko = frei; const ohne = ort(12, 0); GARD.trees.forEach((t) => { t.s.age = 1; });
+      return { platz: !!platz, mild, warm, ohne, hatBaumplatz: ohne === 'baum' }; })()`));
+    expect(r, region).toMatchObject({ platz: true, mild: 'bank', warm: 'bank', hatBaumplatz: false });
+  }
+});
+
+test('Klettern: erst zur Leiter gehen, dann Sprosse für Sprosse; oben hält eine Hand fest', async () => {
+  const r = await rechner({}).evaluate(() => window.__E(`(() => { const C = { h: 1.2, sx: 0, sz: 0, x: 1, z: 0 }, L = []; for (let e = 0; e < CLIMBT[3]; e += 50) L.push([e, ...climbAt(e, C)]); return { L, T: CLIMBT }; })()`));
+  const [a, b, c] = r.T, geh = r.L.filter((x) => x[0] < a), hoch = r.L.filter((x) => x[0] >= a && x[0] < b), oben = r.L.filter((x) => x[0] >= b && x[0] < c);
+  expect(geh.every((x) => x[1] === 'walk' && x[3] === 0)).toBe(true); expect(hoch.every((x) => x[1] === 'climb')).toBe(true); expect(oben.every((x) => x[1] === 'reach')).toBe(true);
+  expect(new Set(hoch.map((x) => x[2]))).toEqual(new Set([0, 1, 2, 3])); // beide Hände und beide Knie im Wechsel
+  const stufen = hoch.map((x, i) => (i ? x[3] - hoch[i - 1][3] : 0)); expect(Math.min(...stufen)).toBeGreaterThanOrEqual(0); expect(stufen.filter((s) => s < 0.001).length).toBeGreaterThan(5); // steigt in Schritten, nicht gleichmäßig
 });
 
 test('Namenswürfel: Namen der Region, nie zweimal derselbe', async () => {

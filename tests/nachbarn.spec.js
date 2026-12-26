@@ -59,6 +59,17 @@ test('Zuschauen bei „Schnell“: Handgriffe des Tages gebündelt, sonst bleibt
     o.langsam = lauf(0.05); o.schnell = lauf(1); return o; });
   expect(r.langsam).toBe(0); expect(r.schnell).toBeGreaterThan(2);
 });
+test('Wandbild: alte Bilder laden, ein einzelnes Motiv ist schneller getauscht, dasselbe Bild malt niemand noch einmal', async () => {
+  const r = await rechner({ region: 'nyc' }).evaluate(() => window.__E(`(() => {
+    const alt = { h: 'tag', m: ['blume', 'sonne', 'taube'] }, neu = sanWand(alt); st.nb = { [nbListe()[0].id]: { f: 1, l: 0, w: null } }; GARD.build = null;
+    const tage = (w) => { GARD.build = null; const ok = CMD.wandbild(w), n = ok ? buildDays(GARD.build.steps) : 0; GARD.build = null; return n; };
+    const out = { neu, unsinn: sanWand({ h: 'tag', m: ['blume', 'x', 'taube'] }), fremd: sanWand(Object.assign({}, alt, { a: 'x', s: 3 })).a, erst: tage(alt) }; GARD.wandbild = alt;
+    return Object.assign(out, { gleich: tage(alt), eins: tage({ h: 'tag', m: ['blume', 'hahn', 'taube'] }), schrift: tage(Object.assign({}, alt, { t: 'paz' })), ganz: tage(Object.assign({}, alt, { g: 'wasser' })),
+      gross: tage(Object.assign({}, alt, { a: 'gross' })), wurf: Array.from({ length: 40 }, wandWurf).every(Boolean), alle: WANDK.m.every((k) => WANDM[k]) && ['a', 'g', 's', 'h', 't'].every((k) => WANDK[k].every((v) => WANDREIHE[k][1][v])) }); })()`));
+  expect(r).toMatchObject({ neu: { h: 'tag', m: ['blume', 'sonne', 'taube'], a: 'drei', g: 'huegel', s: 'flach', t: '' }, unsinn: null, fremd: 'drei', gleich: 0, wurf: true, alle: true });
+  expect(r.eins).toBeGreaterThan(0); expect(r.eins).toBe(r.schrift); expect(r.eins).toBeLessThan(r.ganz); expect(r.gross).toBe(r.erst);
+});
+
 test('Tisch am Zaun: bauen, kochen verbraucht die Ernte, der Block isst, wer satt ist, hilft; ein leerer Tisch kostet nichts', async () => {
   const r = await rechner({ region: 'nyc' }).evaluate(() => { const E = window.__E, o = {}, J = (x) => JSON.parse(E('JSON.stringify(' + x + ')'));
     E("st.day = 215; st.tut = null; st.pick = []; st.rcp = {}; st.nb = undefined; delete GARD.build; GARD.mat = { z: 0, b: 0 }"); o.ohne = J("[CMD.tisch(), CMD.kochen('gumbo'), CMD.auftischen('T'), tischTasks(215).length, tischZeile()]");

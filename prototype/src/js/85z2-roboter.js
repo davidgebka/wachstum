@@ -90,7 +90,7 @@ const roboKasten = () => {
 // ---- Antippen: Roboter und Station ----
 ['robo', 'robost'].forEach((key) => OBJX.push({
   k: key, mesh: () => (key === 'robo' ? RB.G : GARD.robo ? RB.S : null),
-  def: () => { const o = GARD.robo; return o && { t: o.n + ' · ' + roboArtN(o), i: roboSatz(today()), a: [o.k === 'helfer' && isCozy() ? ['rhallo', 'Begrüßen', roboWach(today())] : null, ['rset', 'Einstellen', true], ['rum', 'Station umsetzen', true]].filter(Boolean) }; },
+  def: () => { const o = GARD.robo; return o && { t: o.n + ' · ' + roboArtN(o), i: roboSatz(today()), a: [o.k === 'helfer' && isCozy() ? ['rhallo', 'Begrüßen', roboWach(today()), 'Er schläft, ihm fehlt Strom.'] : null, ['rset', 'Einstellen', true], ['rum', 'Station umsetzen', true]].filter(Boolean) }; },
   run: (a) => {
     const o = GARD.robo; objClose(); if (!o) return; if (a === 'rset') roboDialog(o.k); if (a === 'rum') roboPlatz(o.k, true);
     if (a === 'rhallo') { const dx = FIG.x - RB.x, dz = FIG.z - RB.z, L = Math.hypot(dx, dz) || 1; walkTo(RB.x + dx / L * 0.55, RB.z + dz / L * 0.55); FIG.look = { x: RB.x, z: RB.z }; FIG.queue = { pose: 'kneel', line: sayV('robo_hallo', o.n), fx: heartSm }; RB.job = null; RB.path = []; RB.st = 'gruss'; RB.t0 = performance.now() + 1200; RB.heartT = RB.t0; }

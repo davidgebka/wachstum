@@ -3,9 +3,10 @@
 // dank: was sie nach 1, 3 und 6 Geschenken mitbringen, { art: 'mat', z, b } | { art: 'karren', n } | { art: 'samen', k } | { art: 'kabel' }.
 // st.nb = { id: { f: Geschenke, l: Tagnummer, ab der wieder ein Wunsch kommt, w: { k, kg, y, d } | null } }. Es wünscht sich immer nur einer etwas,
 // und immer etwas, das im Garten wächst. Ein Wunsch, der liegen bleibt, vergeht ohne Folgen.
-// Wandbild (85z5-wandbild.js): Himmel und drei Motive
-const WANDK = { h: ['tag', 'abend', 'nacht'], m: ['sonne', 'blume', 'taube', 'tomate', 'hand', 'conga', 'herz', 'falter', 'mais'] };
-const sanWand = (w) => (w && typeof w === 'object' && WANDK.h.includes(w.h) && Array.isArray(w.m) && w.m.length === 3 && w.m.every((k) => WANDK.m.includes(k)) ? { h: w.h, m: w.m.slice() } : null);
+// Wandbild (85z5-wandbild.js): h Farben, m drei Motive, a Aufbau, g Hintergrund, s Stil, t Schriftzug ('' = keiner). Der erste Wert von a, g, s und t gilt, wenn das Feld fehlt (alte Bilder)
+const WANDK = { h: ['tag', 'abend', 'nacht', 'markt', 'park', 'plakat'], a: ['drei', 'gross', 'viele', 'muster'], g: ['huegel', 'haeuser', 'wasser', 'strahlen', 'uni'], s: ['flach', 'umriss', 'schablone'], t: ['', 'block', 'jardin', 'grow', 'paz', 'love', 'tierra'],
+  m: ['sonne', 'blume', 'taube', 'tomate', 'hand', 'conga', 'herz', 'falter', 'mais', 'hahn', 'hydrant', 'leiter', 'skyline', 'schirm', 'gitarre', 'tanz', 'katze', 'kuerbis', 'paprika'] };
+const sanWand = (w) => (w && typeof w === 'object' && WANDK.h.includes(w.h) && Array.isArray(w.m) && w.m.length === 3 && w.m.every((k) => WANDK.m.includes(k)) ? Object.assign({ h: w.h, m: w.m.slice() }, ...['a', 'g', 's', 't'].map((k) => ({ [k]: WANDK[k].includes(w[k]) ? w[k] : WANDK[k][0] }))) : null);
 const SPERR = 14; // alle zwei Wochen steht Sperrmüll am Bordstein, sobald der eigene Schutt weg ist
 const NBWUNSCH = 24, NBPAUSE = 9, NBDANK = [1, 3, 6], NBHILF = 10; // Tage, die ein Wunsch gilt; Ruhe danach; Geschenke je Dank; Tage zwischen zwei Hilfen
 const nbListe = () => REG.nachbarn || [], nbVon = (id) => nbListe().find((q) => q.id === id), nbSt = (id) => (st.nb && st.nb[id]) || { f: 0, l: 0, w: null };

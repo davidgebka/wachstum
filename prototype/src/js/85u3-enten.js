@@ -11,7 +11,7 @@ const entenFuehr = (b) => { if (entenBeet(today())) return; CMD.act('nfuehr', b.
 NMENU.ente = {
   acts: ['nfuehr'],
   lage: (o, d) => { const b = entenBeet(d), n = nutzLiegt('entenei'), w = entenWasser(o.x, o.z); return o.tiere.length + ' Laufenten. ' + (b ? 'Heute suchen sie ' + beetQ(b.id) + ' ab.' : inSnow() ? 'Bei Schnee bleiben sie am Haus.' : 'Sie drehen ihre Runde und baden im ' + (w && w.art === 'bach' ? 'Bach' : 'Teich') + '.') + (n ? ' Im Nest ' + (n === 1 ? 'liegt ein Ei.' : 'liegen ' + n + ' Eier.') : '') + (nutzLucke(d) > RUNDE.satt ? ' Das Futter ist knapp.' : ''); },
-  knoepfe: (o, d) => [['nfuehr', 'In ein Beet führen', !entenBeet(d) && !inSnow()]],
+  knoepfe: (o, d) => [['nfuehr', 'In ein Beet führen', !entenBeet(d) && !inSnow(), entenBeet(d) ? 'Heute waren sie schon in einem.' : 'Bei Schnee bleiben sie am Haus.']],
   tun(a, o, t) { if (a !== 'nfuehr') return; const b = t && t.bed != null ? BEDS[t.bed] : null; if (b) entenFuehr(b); else entenWahl(); },
   // Sind Schnecken unterwegs und ein Beet passt, steht das Führen auf der Liste
   aufgaben: (o, d) => { if (entenBeet(d) || d % 2) return []; const war = (b) => actsOf('nfuehr', b.id, st.year).some((e) => d >= e.d && d < e.d + ENTE.beet[1]), wert = (b) => b.cells.reduce((s, c) => { const p = phaseOf(c, d); return s + (p ? (SLUG[p.k] || 0) * (d - p.a < 50 ? 1 : 0.4) : 0); }, 0), b = BEDS.filter((x) => !war(x) && !entenWarum(x, d) && wert(x) > 1).sort((x, y) => wert(y) - wert(x))[0]; return b && WX.rain[dI(d - 2)] + WX.rain[dI(d - 1)] > 1 ? [{ key: 'nfuehr|' + st.year + '|' + d, b: -1, bed: b.n, act: 'nfuehr', icon: 'slug', btn: 'Hinführen', w: 4, sig: 'nfuehr', line: 'Schneckenwetter: Enten in ' + beetQ(b.id) + ' führen' }] : []; }

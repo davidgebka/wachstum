@@ -90,7 +90,7 @@ const hydTick = (t) => {
 };
 const hydZeig = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.75, 8), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); scene.add(hydZeig);
 OBJX.push({ k: 'hydrant', mesh: () => { const o = hydOrt(); hydZeig.visible = !!o && !st.roots; if (!o) return null; hydZeig.position.set(o.look.x, 0.36, o.look.z); hydZeig.updateMatrixWorld(); return hydZeig; },
-  def: () => { const d = today(), da = hasAct('hydrant', 'tonne', d); return { t: 'Hydrant', i: hydOk(d) ? 'Mit dem großen Schlüssel aufdrehen: Das Wasser reicht für alle Fässer.' : 'Bei Frost ist er abgestellt.', a: [['hyd', da ? 'Fässer sind heute gefüllt' : 'Fässer füllen', hydOk(d) && !da], isCozy() && heissJetzt(24) && ['hydk', 'Abkühlen', true]].filter(Boolean) }; },
+  def: () => { const d = today(), da = hasAct('hydrant', 'tonne', d); return { t: 'Hydrant', i: hydOk(d) ? 'Mit dem großen Schlüssel aufdrehen: Das Wasser reicht für alle Fässer.' : 'Bei Frost ist er abgestellt.', a: [['hyd', da ? 'Fässer sind heute gefüllt' : 'Fässer füllen', hydOk(d) && !da, da ? '' : 'Bei Frost ist er abgestellt.'], isCozy() && heissJetzt(24) && ['hydk', 'Abkühlen', true]].filter(Boolean) }; },
   run: (a) => { objClose(); if (a === 'hyd') hydFuellen(); else CMD.spass('hydrant'); renderPanel(); } });
 // ---- Samenbomben ----
 const bombNein = (d) => (!STR ? 'Hier gibt es keinen kahlen Streifen.' : bombListe().length >= BOMBMAX ? 'Am Zaun blüht es schon überall.' : !bombZeit(d) ? 'Geworfen wird im Frühling oder im Herbst.' : !Object.keys(st.seeds).length ? 'Dafür brauchst du erst eigene Samen.' : bombListe().some((o) => o.y === st.year && Math.abs(o.d - d) < 20) ? 'Die letzte ist noch frisch. In ein paar Wochen geht es weiter.' : '');

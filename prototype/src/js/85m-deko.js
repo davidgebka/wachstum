@@ -327,8 +327,8 @@ const openDekoObj = (id) => {
         if (!cur || !cv) return null;
         const acts = [];
         if (isCozy() && dekoSitz(cur)) acts.push(['dsit', 'Hier hinsetzen', true]);
-        if (isCozy() && cur.k === 'dusche') acts.push(['dspass', 'Duschen', heissJetzt(15)]);
-        if (isCozy() && cur.k === 'temazcal') acts.push(['ddampf', kaltJetzt() ? 'Ins Dampfbad gehen' : 'Ins Dampfbad (nur wenn es kalt ist)', kaltJetzt()]);
+        if (isCozy() && cur.k === 'dusche') acts.push(['dspass', 'Duschen', heissJetzt(15), 'Heute ist es zu kühl dafür.']);
+        if (isCozy() && cur.k === 'temazcal') acts.push(['ddampf', 'Ins Dampfbad gehen', kaltJetzt(), 'Erst, wenn es kalt ist.']);
         if (cur.k === 'cuexcomatl') acts.push(['dvorrat', 'Haltbar machen', true]);
         if (cur.k === 'radio') acts.push(['dradio', st.music ? 'Musik aus' : 'Musik an', true]);
         if (cur.k === 'samenkasten') acts.push(['dsamen', 'Sorten ansehen', true]);
@@ -340,7 +340,8 @@ const openDekoObj = (id) => {
         }
         acts.push(['drot', 'Drehen', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
         const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
-        return { t: cv.n, i: cv.desc + curTree, a: acts.filter((q) => !DEKO_KAT[cv.k].einmal || q[0] !== 'dcat') };
+        const zugestellt = isCozy() && (SITZBANK.includes(cur.k) || cur.k === 'plastikstuhl' || cur.k === 'monobloc') && !dekoSitz(cur) ? ' Davor ist kein Platz frei, deshalb kann sich hier niemand hinsetzen.' : '';
+        return { t: cv.n, i: cv.desc + curTree + zugestellt, a: acts.filter((q) => !DEKO_KAT[cv.k].einmal || q[0] !== 'dcat') };
       },
       run: (a) => {
         const cur = dekoById(id); if (!cur) return;

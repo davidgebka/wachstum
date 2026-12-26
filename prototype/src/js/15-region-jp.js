@@ -241,7 +241,7 @@ REGDEF.jp = (S) => ({
   ],
   // Regionale Pause (A5): Onigiri, getrocknete Kaki (Hoshigaki) und grüner Tee
   pause: {
-    n: 'Tee-Pause', kopf: 'Tee trinken', ort: ['bank', 'stuhl', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['baum', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 25, dauer: [24, 46],
+    nur: { 3: 'warm', 5: 'schwelle' }, n: 'Tee-Pause', kopf: 'Tee trinken', ort: ['bank', 'stuhl', 'werkbank', 'schwelle', 'rasenrand'], heiss: ['baum', 'schwelle'], regen: ['werkbank', 'schwelle'], schatten: 25, dauer: [24, 46],
     essen: ['onigiri', 'hoshigaki'], trinken: ['ocha'],
     sprueche: [
       'お茶を飲んでひと休み。',

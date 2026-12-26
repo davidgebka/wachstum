@@ -1,15 +1,26 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.89",
+  "version": "0.90",
   "datum": "2026-12-26",
   "neu": [
-    "Schneeflocken sind jetzt rund und werden kleiner, wenn du herauszoomst.",
-    "Südisland: Der weiße Streifen auf der vorderen Dachkante ist weg.",
-    "New York: Wer aus dem Fenster schaut, ist jetzt von vorn zu sehen.",
-    "Behoben: Ohne Baum schwebte der Nistkasten über der Werkzeugkiste. Jetzt steht er auf einem Pfahl.",
-    "Tōhoku: Bei der Veranda stehen nur noch Längen zur Wahl, die auf dein Grundstück passen können. Geht eine Größe gerade nicht, steht der Grund darunter."
+    "New York: Das Wandbild hat zehn neue Motive, vom Hahn bis zum offenen Hydranten. Aufbau, Hintergrund, Farben, Stil und ein kurzer Schriftzug sind frei wählbar, alles mit kleinen Bildern. Wer keine Idee hat, würfelt.",
+    "Ein einzelnes Motiv lässt sich austauschen, das geht schneller als die ganze Wand.",
+    "Pause wird auf der Bank gemacht, wenn eine da ist. Auf den Boden setzt sich nur noch, wer nichts anderes hat. Bei großer Hitze geht Schatten vor, bei Regen ein Dach.",
+    "Auf der Leiter klettert die Figur jetzt Sprosse für Sprosse und hält sich fest.",
+    "Ist ein Knopf im Menü gerade gesperrt, steht der Grund dabei. Auch wenn vor einer Bank kein Platz ist."
   ],
   "frueher": [
+    {
+      "version": "0.89",
+      "datum": "2026-12-26",
+      "neu": [
+        "Schneeflocken sind jetzt rund und werden kleiner, wenn du herauszoomst.",
+        "Südisland: Der weiße Streifen auf der vorderen Dachkante ist weg.",
+        "New York: Wer aus dem Fenster schaut, ist jetzt von vorn zu sehen.",
+        "Behoben: Ohne Baum schwebte der Nistkasten über der Werkzeugkiste. Jetzt steht er auf einem Pfahl.",
+        "Tōhoku: Bei der Veranda stehen nur noch Längen zur Wahl, die auf dein Grundstück passen können. Geht eine Größe gerade nicht, steht der Grund darunter."
+      ]
+    },
     {
       "version": "0.88",
       "datum": "2026-12-26",

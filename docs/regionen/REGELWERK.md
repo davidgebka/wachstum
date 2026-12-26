@@ -190,7 +190,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | `names` | ja, eigener Wert | Namensliste der Figur für den Namenswürfel, passend zu Region und Zeit |
 | `schneemann` | freiwillig | Schneemann aus zwei oder drei Kugeln; fehlt das Feld, sind es drei (`91d-winter-wasser.js`) |
 | `gesten` | ja, darf erben | Leerlauf-Gesten mit Gewicht `p`, Uhrzeit `von`/`bis`, Wetter und Ort. Handy (`phone`) nur in der Gegenwart (E10) |
-| `pause` | ja, eigener Wert | Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche |
+| `pause` | ja, eigener Wert | Pause: Orte, Essen und Trinken (`RASTDRAW`), Dauer, Sprüche; `nur`: Sprüche (Nummer ab 0), die nur im `schatten`, wenn es `warm` ist oder an einem Platz passen |
 
 ### Bauten
 | Feld | Pflicht | Bedeutung |

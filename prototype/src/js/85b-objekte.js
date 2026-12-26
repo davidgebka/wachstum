@@ -36,7 +36,7 @@ const objDef = (k) => {
   if (k === 'heap' || k === 'heap2') {
     const raw = SIM.heap ? Math.round(SIM.heap.raw[q]) : 0, mat = Math.round(heapLeft(d));
     return { t: 'Komposthaufen', i: 'Reifer Kompost: ' + heapWord(d) + ' (' + mat + ' l). Noch in der Rotte: ' + raw + ' l. ' + heapStand(d)[1] + (cz && !st.lupe ? '' : ' ' + heapWerte(d) + '.'),
-      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0] : null, ].concat(HEAPACT.map((t) => (heapNeu(t, d) && !objTasks(k, d).some((x) => x.act === t) ? [t, HEAPTXT[t][0] + (heapStand(d)[2] === t ? ' (hilft jetzt)' : ''), true] : null))).concat(typeof grassActs === 'function' ? grassActs(k) : []).concat([['jauche', GARD.jauche ? 'Jauche ansehen' : 'Jauche ansetzen', true], ['kompArt', 'Kompost gestalten', true]]).filter(Boolean) };
+      a: [cz ? ['comp', 'Kompost auf ein Beet', mat > 0, 'Noch ist nichts reif.'] : null, ].concat(HEAPACT.map((t) => (heapNeu(t, d) && !objTasks(k, d).some((x) => x.act === t) ? [t, HEAPTXT[t][0] + (heapStand(d)[2] === t ? ' (hilft jetzt)' : ''), true] : null))).concat(typeof grassActs === 'function' ? grassActs(k) : []).concat([['jauche', GARD.jauche ? 'Jauche ansehen' : 'Jauche ansetzen', true], ['kompArt', 'Kompost gestalten', true]]).filter(Boolean) };
   }
   if (k === 'tonne') {
     const v = Math.round(SIM.tank[q]), cap = Math.round(SIM.cap ? SIM.cap[q] : TANK);
@@ -44,7 +44,7 @@ const objDef = (k) => {
     const crk = regLbl('tankCrack', ' Die Tonne hat einen Frostriss.');
     const t2a = eig ? regLbl('tank2Add', 'Zweite Tonne aufstellen') : 'Zweiten Speicher aufstellen', t2d = eig ? regLbl('tank2Del', 'Zweite Tonne abbauen') : 'Zweiten Speicher abbauen';
     return { t: GARD.tank2 ? nm2 : nm1, i: tankWord(d)[0].toUpperCase() + tankWord(d).slice(1) + ': ' + v + ' von ' + cap + ' l.' + (GARD.crack ? crk : ''),
-      a: [cz ? ['water', 'Gießkanne füllen', v > 5] : null, cz && heissJetzt(20) && WASSER.tonne() ? ['kuehl', 'Kurz abkühlen', true] : null, AT.frei ? ['tankWeg', 'Umsetzen', true] : ['tank2', GARD.tank2 ? t2d : t2a, true], wasserAlle().some((k) => k !== 'tonne2') ? ['wasserRat', 'Mehr Wasser', true] : null, ['tankArt', 'Anderer Regenspeicher', true]].filter(Boolean) };
+      a: [cz ? ['water', 'Gießkanne füllen', v > 5, 'Es ist zu wenig Wasser da.'] : null, cz && heissJetzt(20) && WASSER.tonne() ? ['kuehl', 'Kurz abkühlen', true] : null, AT.frei ? ['tankWeg', 'Umsetzen', true] : ['tank2', GARD.tank2 ? t2d : t2a, true], wasserAlle().some((k) => k !== 'tonne2') ? ['wasserRat', 'Mehr Wasser', true] : null, ['tankArt', 'Anderer Regenspeicher', true]].filter(Boolean) };
   }
   if (k === 'shed') {
     const grp = (lbl, items) => { const f = items.filter(Boolean); return f.length ? [['_h', lbl]].concat(f) : []; };
@@ -73,7 +73,7 @@ const objRender = () => {
   const d = Math.floor(st.day), ts = objTasks(objAt.k, d);
   objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><button class="omX" data-o="x" aria-label="Schließen">×</button></div><p>' + esc(df.i) + '</p>'
     + ts.map((t) => '<button class="omB need" data-o="task" data-k="' + esc(t.key) + '">' + esc(t.line) + '</button>').join('')
-    + df.a.map(([a, txt, on]) => a === '_h' ? '<div class="omSec">' + esc(txt) + '</div>' : '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + '</button>').join('');
+    + df.a.map(([a, txt, on, warum]) => /* warum: Grund einer Sperre, steht sichtbar im Knopf */ a === '_h' ? '<div class="omSec">' + esc(txt) + '</div>' : '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + (!on && warum ? '<small>' + esc(warum) + '</small>' : '') + '</button>').join('');
   objEl.hidden = false; document.body.classList.add('menue'); objPlace(); toastLage(); /* am Handy wartet eine offene Karte, bis das Menü zu ist */
 };
 // Handy: Das Menü ist ein Blatt am unteren Rand und liegt genau über der Schublade, damit immer nur eins vorn ist
