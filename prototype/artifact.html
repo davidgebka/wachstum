@@ -7721,7 +7721,7 @@ REGDEF.wid = (S) => ({
   can: { lawn: false, power: false, tap: false },
   tanks: [], komposte: ['miete'], hedges: [], cats: [],
   shedStyle: 'kiste',
-  shed: { wall: ['wood'], roof: ['gable'], cover: ['tin'], door: ['single'], win: ['none'], col: { wall: [TOPF.holz], roof: [TOPF.lehm], door: [TOPF.dunkelholz], trim: [TOPF.ocker] }, kit: { wall: 'wood' } },
+  shed: { wall: ['holz'], roof: ['pult'], cover: ['well'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.holz], roof: [TOPF.lehm], door: [TOPF.dunkelholz], frame: [TOPF.ocker] }, kit: { wall: 'holz', roof: 'pult', cover: 'well', door: 'einfach', win: 'kein', col: { wall: TOPF.holz, roof: TOPF.lehm, door: TOPF.dunkelholz, frame: TOPF.ocker } } },
   anker: [{ k: 'baum', max: 6 }, { k: 'pfosten', max: 6 }],
   haltbar: { ort: 'sonne', n: 'Sonnentrocknen', t: 'In der heißen Trockenzeit trocknen Bissapkelche, Kuhbohnen, Okra und Jujuben rasch auf Matten in der Sonne.', sachen: [
     { id: 'bissap', n: 'Getrockneter Bissap', t: 'Rote Kelche für den tiefroten Tee.', k: 'î', kg: 0.2, tage: 4, von: 120, bis: 300, c: 'zinnober', form: 'bund', say: 'Prêt pour le bissap !' },
@@ -7891,7 +7891,7 @@ REGDEF.wid = (S) => ({
       widBaum('limette', 'citronvert', 'saemling', -3.0, 0.2)
     ],
     heap: { x: 5.4, z: -4.8 },
-    shed: { x: -4.6, z: 4.5, kit: { wall: 'wood', roof: 'gable', cover: 'tin', door: 'single', win: 'none' } },
+    shed: { x: -4.6, z: 4.5, kit: { wall: 'holz', roof: 'pult', cover: 'well', door: 'einfach', win: 'kein', col: { wall: TOPF.holz, roof: TOPF.lehm, door: TOPF.dunkelholz, frame: TOPF.ocker } } },
     deko: [{ k: 'holzbank', x: -0.6, z: 2.6, r: 0 }, { k: 'brunnen', x: -1.0, z: -4.6, r: 0 }]
   }),
   beetDe: { 'Niébé': 'Kuhbohnen', 'Bissap': 'Hibiskus & Melonen', 'Jaxatu': 'Bittere Aubergine & Okra', 'Pépinière': 'Saatbeet' },

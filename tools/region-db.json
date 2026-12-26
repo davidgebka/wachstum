@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.101",
-    "generatedAt": "2026-12-26T22:03:00.647Z",
+    "generatedAt": "2026-12-26T22:05:20.578Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -20624,19 +20624,19 @@
       "shedStyle": "kiste",
       "shed": {
         "wall": [
-          "wood"
+          "holz"
         ],
         "roof": [
-          "gable"
+          "pult"
         ],
         "cover": [
-          "tin"
+          "well"
         ],
         "door": [
-          "single"
+          "einfach"
         ],
         "win": [
-          "none"
+          "kein"
         ],
         "col": {
           "wall": [
@@ -20648,12 +20648,22 @@
           "door": [
             "#543222"
           ],
-          "trim": [
+          "frame": [
             "#f4c030"
           ]
         },
         "kit": {
-          "wall": "wood"
+          "wall": "holz",
+          "roof": "pult",
+          "cover": "well",
+          "door": "einfach",
+          "win": "kein",
+          "col": {
+            "wall": "#8c5432",
+            "roof": "#dba074",
+            "door": "#543222",
+            "frame": "#f4c030"
+          }
         }
       },
       "can": {
@@ -23509,11 +23519,17 @@
           "x": -4.6,
           "z": 4.5,
           "kit": {
-            "wall": "wood",
-            "roof": "gable",
-            "cover": "tin",
-            "door": "single",
-            "win": "none"
+            "wall": "holz",
+            "roof": "pult",
+            "cover": "well",
+            "door": "einfach",
+            "win": "kein",
+            "col": {
+              "wall": "#8c5432",
+              "roof": "#dba074",
+              "door": "#543222",
+              "frame": "#f4c030"
+            }
           }
         },
         "deko": [
