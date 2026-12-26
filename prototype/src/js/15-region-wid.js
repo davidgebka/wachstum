@@ -26,6 +26,12 @@ REGDEF.wid = (S) => ({
     igel: 'Im Sahel gibt es keine Igel.'
   },
   hitzeplus: { S: 7, 'ô': 7, P: 7, C: 7, T: 4, B: 4 },
+  traenke: {
+    nacht: 300, beckenMax: 600, beckenGross: 1200,
+    wunsch: [120, 140, 160, 200, 240, 160, 40, 0, 0, 40, 80, 100], // Jan..Dez (widou.txt Abschn. 3)
+    eff: [0.6, 0.9], leckTage: 21, stoss: [[10, 13], [16, 17]],
+    t: 'Nachts füllt die Pumpe 300 l ins Becken. Morgens teilst du es zwischen den Beeten und der Viehtränke. Ist die Tränke satt, kommen am nächsten Tag Mist und Hilfe.'
+  },
   seas: { eisVon: 0, eisBis: 0, regenVon: 1, regenBis: 105 },
   wege: [
     { k: 'sand', n: 'Gestampfter Sand', t: 'Fest getretene Wege zwischen den Beeten und unter den Bäumen.', bild: 'erde', f: [TOPF.lehm, TOPF.holz] },

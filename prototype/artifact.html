@@ -7735,6 +7735,12 @@ REGDEF.wid = (S) => ({
     igel: 'Im Sahel gibt es keine Igel.'
   },
   hitzeplus: { S: 7, 'ô': 7, P: 7, C: 7, T: 4, B: 4 },
+  traenke: {
+    nacht: 300, beckenMax: 600, beckenGross: 1200,
+    wunsch: [120, 140, 160, 200, 240, 160, 40, 0, 0, 40, 80, 100], // Jan..Dez (widou.txt Abschn. 3)
+    eff: [0.6, 0.9], leckTage: 21, stoss: [[10, 13], [16, 17]],
+    t: 'Nachts füllt die Pumpe 300 l ins Becken. Morgens teilst du es zwischen den Beeten und der Viehtränke. Ist die Tränke satt, kommen am nächsten Tag Mist und Hilfe.'
+  },
   seas: { eisVon: 0, eisBis: 0, regenVon: 1, regenBis: 105 },
   wege: [
     { k: 'sand', n: 'Gestampfter Sand', t: 'Fest getretene Wege zwischen den Beeten und unter den Bäumen.', bild: 'erde', f: [TOPF.lehm, TOPF.holz] },
@@ -10256,6 +10262,89 @@ const marktLad = () => marktV().L.reduce((s, e) => s + e[1], 0);
 const marktPlatz = (d) => { const v = kanalZu(d); return Math.max(2, Math.round(REG.markt.platz * (v <= KANALTRUEB ? 1 : 1 - 0.6 * (v - KANALTRUEB) / (1 - KANALTRUEB)))); };
 const marktIn = (d) => { const a = REG.markt.alle, r = tagNr(st.year, d) % a; return r ? a - r : 0; }; // Tage bis zum nächsten Markttag
 ZWECK.markt = { an: marktAn, san: sanMarkt, akt: ['laden', 'markt'] };
+const TRACT = ['trteil', 'trflick', 'trmist'];
+const trAn = () => !!REG.traenke;
+const trNeu = () => ({ y: 0, anteil: 0.5, flickD: 1, gross: false, mist: 0, koerbe: 0 });
+const trV = () => (GARD.traenke && typeof GARD.traenke === 'object' ? GARD.traenke : trNeu());
+const sanTraenke = (g) => {
+  if (!trAn()) { delete g.traenke; return; }
+  const v = g.traenke;
+  if (!v || typeof v !== 'object') { delete g.traenke; return; }
+  g.traenke = {
+    y: Math.round(fin(v.y, 0, 2200, 0)),
+    anteil: fin(v.anteil, 0, 1, 0.5),
+    flickD: Math.round(fin(v.flickD, -366, 366, 1)),
+    gross: !!v.gross,
+    mist: Math.round(fin(v.mist, 0, 5000, 0)),
+    koerbe: Math.round(fin(v.koerbe, 0, 999, 0))
+  };
+};
+const trCap = () => { const T = REG.traenke; return T ? (trV().gross ? T.beckenGross : T.beckenMax) : 0; };
+const trWunsch = (d = today()) => {
+  const T = REG.traenke;
+  if (!T) return 0;
+  const [, m] = dm(d);
+  return T.wunsch[m] || 0;
+};
+const trLetztFlick = (d = today()) => {
+  const v = trV();
+  let last = v.flickD || 1;
+  ACTS.forEach((e) => {
+    if (e.t === 'trflick' && (e.y || Y0) === st.year && e.d <= d && e.d > last) last = e.d;
+  });
+  return last;
+};
+const trLeck = (d = today()) => {
+  const T = REG.traenke;
+  if (!T) return false;
+  return d - trLetztFlick(d) >= T.leckTage;
+};
+const trEff = (d = today()) => {
+  const T = REG.traenke;
+  if (!T) return 1;
+  return trLeck(d) ? T.eff[0] : T.eff[1];
+};
+const trStoss = (h) => {
+  const T = REG.traenke;
+  if (!T) return false;
+  return (T.stoss || []).some(([a, b]) => h >= a && h < b);
+};
+const trTag = (d = today()) => {
+  const T = REG.traenke;
+  if (!T) return null;
+  const v = trV(), cap = trCap(), wunsch = trWunsch(d);
+  const start = Math.min(cap, T.nacht);
+  const zuTraenke = Math.round(Math.min(wunsch, start * v.anteil));
+  const fuerBeete = Math.max(0, start - zuTraenke);
+  const satt = wunsch === 0 || zuTraenke >= wunsch * 0.75;
+  const halb = wunsch > 0 && zuTraenke >= wunsch * 0.4 && !satt;
+  return { cap, start, wunsch, zuTraenke, fuerBeete, satt, halb, leck: trLeck(d), eff: trEff(d), anteil: v.anteil };
+};
+const trJahr = (y = st.year) => {
+  const v = trV();
+  let mist = v.mist, flick = v.flickD;
+  ACTS.forEach((e) => {
+    if ((e.y || Y0) !== y) return;
+    if (e.t === 'trmist') mist = Math.min(5000, mist + 40);
+    if (e.t === 'trflick') flick = e.d;
+  });
+  return { mist, flick };
+};
+ZWECK.traenke = {
+  an: trAn,
+  san: sanTraenke,
+  akt: TRACT,
+  zeile: () => {
+    if (!trAn()) return '';
+    const r = trTag(today());
+    return r ? `Becken ${r.start} l · Tränke ${r.zuTraenke}/${r.wunsch} l · Beete ${r.fuerBeete} l${r.leck ? ' · Schlauch undicht' : ''}` : '';
+  },
+  tag: () => {},
+  jahr: (y) => {
+    const J = trJahr(y), v = trV();
+    GARD.traenke = { y: y + 1, anteil: v.anteil, flickD: Math.max(-30, J.flick - 365), gross: v.gross, mist: J.mist, koerbe: v.koerbe };
+  }
+};
 const GEL = REG.gelaende || {};
 const TERR = { st: 1.1, tief: 0.72 }; // Treppe der Terrasse: Breite und Länge in Metern
 const HAUSREST = { w: 0.3, bach: 5 }; // Streifen vor der Veranda, Streifen mit Bach und dem Ufer dahinter im Osten
@@ -24862,6 +24951,109 @@ const stegTick = (t) => {
   stegG.children.forEach((g) => { const auf = (g.userData.i === 0 && KANU.st) || (g.userData.i === 1 && BESUCH.st) ? 1.3 : 0, r = g.rotation.z; g.rotation.z = REDUCE ? auf : r + Math.max(-dt, Math.min(dt, auf - r)); });
 };
 for (let n = 0; n < STEGMAX * 5; n++) OBJX.push({ k: 'steg' + n, mesh: () => { const g = KAN && stegG.children[n]; return g && !g.userData.bau ? g : null; }, def: () => ({ t: 'Brücke', i: 'Ein kurzer Weg von Beet zu Beet. Kommt ein Boot, klappt sie hoch.', a: [['weg', 'Abbauen', true]] }), run: () => { objClose(); if (CMD.stegWeg(n)) toast('Die Brücke ist abgebaut.', () => undo()); } });
+const trTeilenHeute = (d = today()) => ACTS.some((e) => e.t === 'trteil' && e.d === d && (e.y || Y0) === st.year);
+const trMistHeute = (d = today()) => ACTS.some((e) => e.t === 'trmist' && e.d === d && (e.y || Y0) === st.year);
+
+CMD.trTeilen = (anteil) => {
+  if (!trAn()) return false;
+  const g = trV();
+  g.anteil = Math.max(0, Math.min(1, +anteil || 0));
+  GARD.traenke = g;
+  ACTS.push({ t: 'trteil', b: 'traenke', d: today(), y: st.year, v: Math.round(g.anteil * 100) });
+  resim(); workGoal(); save();
+  return true;
+};
+
+CMD.trFlicken = () => {
+  if (!trAn() || !trLeck(today())) return false;
+  const g = trV();
+  g.flickD = today();
+  GARD.traenke = g;
+  ACTS.push({ t: 'trflick', b: 'traenke', d: today(), y: st.year });
+  resim(); workGoal(); save();
+  return true;
+};
+
+CMD.trMist = () => {
+  if (!trAn()) return false;
+  const r = trTag(today());
+  if (!r || !r.satt || trMistHeute(today())) return false;
+  const g = trV();
+  g.mist = Math.min(5000, (g.mist || 0) + 40);
+  GARD.traenke = g;
+  ACTS.push({ t: 'trmist', b: 'traenke', d: today(), y: st.year });
+  resim(); workGoal(); save();
+  return true;
+};
+
+const trFlickTun = () => {
+  if (!CMD.trFlicken()) { toast('Die Tropfschläuche sind dicht.'); return; }
+  if (isCozy()) say(sayV('mend'), 2800);
+  toast('Tropfschlauch geflickt: Wirkungsgrad wieder ' + Math.round(REG.traenke.eff[1] * 100) + ' %.');
+  renderPanel();
+};
+
+const trMistTun = () => {
+  if (!CMD.trMist()) { toast('Heute liegt noch kein frischer Mist bereit.'); return; }
+  if (isCozy()) say(sayV('poop'), 2800);
+  toast('40 l Mist von der Herde geholt.');
+  renderPanel();
+};
+
+const trTasks = (d = today()) => {
+  if (!trAn()) return [];
+  const r = trTag(d), out = [];
+  if (!r) return out;
+  if (r.leck) {
+    out.push({ key: 'trflick|' + st.year + '|' + d, b: -1, act: 'trflick', icon: 'hurt', btn: 'Flicken', w: 5.5, sig: 'trflick', line: 'Tropfschlauch ist undicht: flicken spart Wasser' });
+  }
+  if (r.wunsch > 0 && !trTeilenHeute(d)) {
+    out.push({ key: 'trteil|' + st.year + '|' + d, b: -1, act: 'trteil', icon: 'dry', btn: 'Teilen', w: r.satt ? 2.5 : 4.5, sig: 'trteil', line: 'Morgenwasser teilen: Tränke wünscht ' + r.wunsch + ' l' });
+  }
+  if (r.satt && r.wunsch > 0 && !trMistHeute(d)) {
+    out.push({ key: 'trmist|' + st.year + '|' + d, b: -1, act: 'trmist', icon: 'hungry', btn: 'Mist holen', w: 2.2, sig: 'trmist', line: 'Die Tränke war voll: Mist von der Herde abholen' });
+  }
+  return out;
+};
+
+const trDialog = () => {
+  if (!trAn()) return;
+  const d = today(), r = trTag(d), stoss = trStoss(new Date().getHours());
+  const pct = Math.round(r.anteil * 100);
+  modal(
+    '<div class="kicker">Eine Nacht Wasser</div><h2 id="dlgT">Becken und Tränke</h2>'
+    + zweckMass({ kopf: r.satt ? 'Die Tränke ist heute satt' : r.halb ? 'Die Tränke ist halb voll' : 'Die Herde wartet auf Wasser', rest: r.zuTraenke + ' / ' + r.wunsch + ' l Tränke · ' + r.fuerBeete + ' l Beete', p: r.wunsch ? Math.min(1, r.zuTraenke / r.wunsch) : 1 })
+    + '<div class="note">' + esc(REG.traenke.t) + '</div>'
+    + '<div class="note">Becken: ' + r.start + ' von ' + r.cap + ' l · Schläuche: ' + (r.leck ? 'undicht (' + Math.round(r.eff * 100) + ' %)' : 'dicht (' + Math.round(r.eff * 100) + ' %)') + (stoss ? ' · Gerade Stoßzeit an der Tränke.' : '') + '</div>'
+    + '<div class="btnrow">'
+    + [25, 50, 75, 100].map((p) => '<button class="btn' + (Math.abs(pct - p) < 13 ? ' on' : '') + '" data-trp="' + (p / 100) + '">' + p + ' % Tränke</button>').join('')
+    + '</div>'
+    + '<div class="btnrow">'
+    + (r.leck ? '<button class="btn" data-trf="1">Schlauch flicken</button>' : '')
+    + (r.satt && r.wunsch > 0 && !trMistHeute(d) ? '<button class="btn" data-trm="1">Mist holen</button>' : '')
+    + '</div>',
+    (el) => {
+      el.querySelectorAll('[data-trp]').forEach((b) => {
+        b.onclick = () => {
+          CMD.trTeilen(+b.dataset.trp);
+          if (isCozy()) say(sayV(trTag(today()).satt ? 'water' : 'empty'), 2600);
+          zuDlg(); renderPanel();
+        };
+      });
+      const f = el.querySelector('[data-trf]');
+      if (f) f.onclick = () => { zuDlg(); trFlickTun(); };
+      const m = el.querySelector('[data-trm]');
+      if (m) m.onclick = () => { zuDlg(); trMistTun(); };
+    }
+  );
+};
+
+ACT.traenke = () => trDialog();
+Object.assign(ZWECK.traenke, {
+  tasks: trTasks,
+  tun: (a) => (a === 'trflick' ? trFlickTun() : a === 'trmist' ? trMistTun() : trDialog()),
+  karte: (run) => ['Becken & Tränke', ZWECK.traenke.zeile(), run(() => trDialog())]
+});
 const WEGMALER = {
   flach: (T, x, y, z, c, h) => T.kasten(WEGC + 0.004, h || 0.012, WEGC + 0.004, c, x, y + (h || 0.012) / 2, z),
   kies: (T, w, f, r) => { WEGMALER.flach(T, w.x, w.y, w.z, f[0]); for (let i = 0; i < 7; i++) { const s = 0.03 + r() * 0.035; T.kasten(s, 0.016, s * 0.8, f[1 + (i % (f.length - 1))], w.x + (r() - 0.5) * 0.34, w.y + 0.014, w.z + (r() - 0.5) * 0.34, 0, r() * 3); } },

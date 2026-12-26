@@ -115,6 +115,11 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 |---|---|---|
 | `schlamm` | freiwillig | Schlamm aus dem Kanal statt Kompost (`28zb-schlamm.js`): Liter je Bootsfahrt, Liter je m² Beet, Platz am Ufer; `gast` = Tier, das sich im klaren Wasser zeigt (`67zc-axolotl.js`). Braucht `gelaende.kanal` |
 
+### Schalter
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `traenke` | freiwillig | Wasser teilen zwischen Beeten und Viehtränke (`28zd-traenke.js`): `nacht` = nächtlicher Zufluss in Litern, `beckenMax`/`beckenGross` = Fassungsvermögen, `wunsch` = täglicher Wunsch der Tränke (Jan–Dez, Liter), `eff` = [undicht, dicht], `leckTage` = Tage bis zum nächsten Schlauchleck, `stoss` = Stoßzeiten [[von, bis], …] |
+
 ### Sprache und Ziele
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
