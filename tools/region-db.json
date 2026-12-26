@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.100",
-    "generatedAt": "2026-12-26T21:55:30.891Z",
+    "generatedAt": "2026-12-26T21:58:05.914Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -20973,79 +20973,102 @@
       ],
       "say": {
         "cover": [
-          "On couvre un peu."
+          "On couvre un peu.",
+          "Un peu d’ombre ne fait pas de mal."
         ],
         "empty": [
-          "Ndiyam alaa."
+          "Ndiyam alaa.",
+          "Il faut attendre la nuit."
         ],
         "mend": [
-          "Plus une goutte perdue."
+          "Plus une goutte perdue.",
+          "Voilà, le tuyau est réparé."
         ],
         "poop": [
-          "Merci, les vaches."
+          "Merci, les vaches.",
+          "Du bon fumier pour le sable."
         ],
         "net": [
-          "On protège la récolte."
+          "On protège la récolte.",
+          "Contre les oiseaux."
         ],
         "twigs": [
-          "Du petit bois."
+          "Du petit bois.",
+          "Pour le feu du thé."
         ],
         "nest": [
           "Pour les oiseaux."
         ],
         "water": [
-          "Ndiyam nani."
+          "Ndiyam nani.",
+          "Goutte à goutte, ça suffit.",
+          "Le sable avait soif."
         ],
         "spray": [
-          "Un peu de soin ce soir."
+          "Un peu de soin ce soir.",
+          "Pas en plein soleil."
         ],
         "comp": [
-          "Du bon fumier pour le sable."
+          "Du bon fumier pour le sable.",
+          "Ça nourrit bien la terre."
         ],
         "leaf": [
-          "Des feuilles pour le paillage."
+          "Des feuilles pour le paillage.",
+          "Bien couvert contre le vent."
         ],
         "braun": [
-          "Les feuilles sèchent."
+          "Les feuilles sèchent.",
+          "Trop de chaleur aujourd’hui."
         ],
         "kwasser": [
-          "Ndiyam nani."
+          "Ndiyam nani.",
+          "L’eau est arrivée !"
         ],
         "weed": [
-          "Ça, c’est pour la chèvre."
+          "Ça, c’est pour la chèvre.",
+          "Les chèvres vont aimer."
         ],
         "slug": [
           "Hop, dehors."
         ],
         "tie": [
-          "Bien attaché contre le vent."
+          "Bien attaché contre le vent.",
+          "Prêt pour le vent sec."
         ],
         "fleece": [
           "Protégé pour la nuit."
         ],
         "turn": [
-          "On retourne le tas."
+          "On retourne le tas.",
+          "Ça respire mieux."
         ],
         "roof": [
           "À l’ombre sous le toit."
         ],
         "cut": [
-          "Une petite taille."
+          "Une petite taille.",
+          "Plus de lumière."
         ],
         "plant": [
-          "Allez, la pluie arrive."
+          "Allez, la pluie arrive.",
+          "Une graine, une promesse.",
+          "Bien en place dans le sable."
         ],
         "clear": [
-          "On fait de la place."
+          "On fait de la place.",
+          "Prêt pour la suite."
         ],
         "pile": [
           "Bien rangé."
         ],
         "done": [
-          "A jaaraama."
+          "A jaaraama.",
+          "Ça, c’est fait.",
+          "Bien travaillé !"
         ],
         "pre": [
-          "Les semis partent !"
+          "Les semis partent !",
+          "Tout doucement dans la pépinière."
         ],
         "Tcut": [
           "On éclaire la couronne."
@@ -21054,10 +21077,12 @@
           "Moins de fruits, plus beaux."
         ],
         "TwaterT": [
-          "Ndiyam nani."
+          "Ndiyam nani.",
+          "Pour les jeunes arbres."
         ],
         "Tdisc": [
-          "La cuvette est prête."
+          "La cuvette est prête.",
+          "Pour garder l’eau de pluie."
         ],
         "Tstuetz": [
           "Bien soutenu."
@@ -21069,7 +21094,8 @@
           "Protégé des oiseaux."
         ],
         "TmulchT": [
-          "La paille garde la fraîcheur."
+          "La paille garde la fraîcheur.",
+          "Bon pour les racines."
         ],
         "TfleeceT": [
           "Contre le vent sec."
@@ -21102,7 +21128,8 @@
           "L’échelle est prête."
         ],
         "tool_spaten": [
-          "Ko golle mawɗe."
+          "Ko golle mawɗe.",
+          "Encore un petit coin."
         ],
         "tool_gabel": [
           "Pour aérer le sable."
@@ -21117,10 +21144,12 @@
           "La caisse à outils."
         ],
         "tool_schlauch": [
-          "Goutte à goutte, ça suffit."
+          "Goutte à goutte, ça suffit.",
+          "Économisons chaque goutte."
         ],
         "tool_kanne": [
-          "Ndiyam nani."
+          "Ndiyam nani.",
+          "Un peu d’eau fraîche."
         ],
         "tool_schirm": [
           "Un peu d’ombre."
@@ -21129,16 +21158,21 @@
           "Pas de pelouse ici."
         ],
         "pick": [
-          "Un panier pour chacune."
+          "Un panier pour chacune.",
+          "La récolte est belle !",
+          "A jaaraama."
         ],
         "pet_own": [
-          "Jam waali?"
+          "Jam waali?",
+          "Jam tan."
         ],
         "pet_dog": [
-          "Viens, Bilo."
+          "Viens, Bilo.",
+          "Bon chien, Bilo."
         ],
         "build_go": [
-          "Njehen!"
+          "Njehen!",
+          "On commence !"
         ],
         "build_wait": [
           "Il faut attendre un peu."
@@ -21159,7 +21193,8 @@
           "Bonne nourriture pour les plantes."
         ],
         "wald_pflanz": [
-          "Un arbre pour l’ombre."
+          "Un arbre pour l’ombre.",
+          "Dans quelques années, on sera bien en dessous."
         ],
         "huelle_bau": [
           "Un abri léger."
@@ -21180,34 +21215,44 @@
           "On continue !"
         ],
         "build_done": [
-          "A jaaraama."
+          "A jaaraama.",
+          "Ça, c’est fait."
         ],
         "pet": [
           "Un bon compagnon."
         ],
         "th_gen": [
-          "No mbaɗ-ɗaa e liggey?"
+          "No mbaɗ-ɗaa e liggey?",
+          "Jam tan.",
+          "Quelle belle journée !"
         ],
         "th_rain": [
-          "La pluie est là !"
+          "La pluie est là !",
+          "Enfin l’hivernage !"
         ],
         "th_hot": [
-          "Hannde ne wuli no feewi."
+          "Hannde ne wuli no feewi.",
+          "Vite, à l’ombre !"
         ],
         "th_cold": [
-          "Hannde ene jaangi no feewi."
+          "Hannde ene jaangi no feewi.",
+          "Le matin est frais."
         ],
         "th_spr": [
-          "La saison fraîche arrive."
+          "La saison fraîche arrive.",
+          "Dabbunde arii."
         ],
         "th_sum": [
-          "Hannde ne wuli no feewi."
+          "Hannde ne wuli no feewi.",
+          "N’oublions pas l’eau."
         ],
         "th_aut": [
-          "Dabbunde arii."
+          "Dabbunde arii.",
+          "Enfin un peu de fraîcheur."
         ],
         "th_win": [
-          "Dabbunde arii."
+          "Dabbunde arii.",
+          "La bonne saison des légumes."
         ],
         "th_cat": [
           "Pas de chat ici."
@@ -21216,19 +21261,23 @@
           "Les abeilles travaillent."
         ],
         "th_bird": [
-          "Écoute les oiseaux."
+          "Écoute les oiseaux.",
+          "Les tisserins chantent."
         ],
         "th_mor": [
-          "Jam waali?"
+          "Jam waali?",
+          "Bonjour, mes petites plantes."
         ],
         "th_eve": [
-          "Yaa tawoy jam!"
+          "Yaa tawoy jam!",
+          "Le soir est doux."
         ],
         "th_tall": [
           "Les arbres grandissent doucement."
         ],
         "th_wet": [
-          "Le sable a bien bu."
+          "Le sable a bien bu.",
+          "Humide et bon."
         ],
         "th_phone": [
           "Pas de réseau ici en 2010."
@@ -21237,7 +21286,8 @@
           "Tout est net."
         ],
         "rast_ende": [
-          "Njehen!"
+          "Njehen!",
+          "Retour au jardin !"
         ],
         "feed": [
           "À manger !"
@@ -21279,7 +21329,8 @@
           "Bienvenue !"
         ],
         "nt_runde": [
-          "Jam ñalli e mon!"
+          "Jam ñalli e mon!",
+          "Tout va bien ?"
         ],
         "nt_ei": [
           "Les œufs du matin."
@@ -21396,10 +21447,13 @@
           "Quelle fraîcheur !"
         ],
         "nb_gruss": [
-          "Jam ñalli e mon!"
+          "Jam ñalli e mon!",
+          "Jam waali?",
+          "Bisimilla! Joodo!"
         ],
         "nb_dank": [
-          "A jaaraama."
+          "A jaaraama.",
+          "Merci beaucoup !"
         ],
         "bombe": [
           "Des graines partout !"
@@ -21441,13 +21495,15 @@
           "Pas de neige ici."
         ],
         "dusche": [
-          "Un peu d’eau fraîche !"
+          "Un peu d’eau fraîche !",
+          "Ça rafraîchit bien."
         ],
         "baden": [
           "Quelle fraîcheur !"
         ],
         "abkuehl": [
-          "Vite, à l’ombre !"
+          "Vite, à l’ombre !",
+          "Un peu d’eau sur les bras."
         ]
       },
       "water": {
@@ -21887,6 +21943,15 @@
             "û": 0.2,
             "Mg": 0.2
           }
+        ],
+        [
+          "erdnuesse",
+          "Geröstete Erdnüsse",
+          {
+            "ž": 0.4,
+            "Lm": 0.08,
+            "é": 0.02
+          }
         ]
       ],
       "kueche": {
@@ -22212,17 +22277,31 @@
             "Warm mit reifer Mango essen."
           ],
           "https://au-senegal.com/beignets-dougoup,15786.html"
+        ],
+        "erdnuesse": [
+          [
+            "400 g Erdnüsse (ungeschält oder roh)",
+            "1 Limette",
+            "1 Prise Salz",
+            "1 kleiner Chili nach Geschmack"
+          ],
+          [
+            "Erdnüsse in einer trockenen Pfanne unter Rühren goldbraun rösten.",
+            "Warm mit Salz und fein gehacktem Chili mischen.",
+            "Mit Limettensaft beträufeln und gemeinsam knabbern."
+          ],
+          "https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf"
         ]
       },
       "haltbar": {
         "ort": "sonne",
         "n": "Sonnentrocknen",
-        "t": "Bissapkelche und Kuhbohnen trocknen in der Sonne.",
+        "t": "In der heißen Trockenzeit trocknen Bissapkelche, Kuhbohnen, Okra und Jujuben rasch auf Matten in der Sonne.",
         "sachen": [
           {
             "id": "bissap",
             "n": "Getrockneter Bissap",
-            "t": "Rote Kelche für Tee.",
+            "t": "Rote Kelche für den tiefroten Tee.",
             "k": "î",
             "kg": 0.2,
             "tage": 4,
@@ -22231,6 +22310,44 @@
             "c": "zinnober",
             "form": "bund",
             "say": "Prêt pour le bissap !"
+          },
+          {
+            "id": "niebe",
+            "n": "Getrocknete Kuhbohnen",
+            "t": "Nach der Ernte getrocknet und vor dem Kochen eingeweicht.",
+            "k": "à",
+            "kg": 0.4,
+            "tage": 6,
+            "von": 50,
+            "bis": 200,
+            "c": "papier",
+            "form": "kugel",
+            "say": "Un panier de niébé sec."
+          },
+          {
+            "id": "okra",
+            "n": "Okra-Ringe",
+            "t": "In dünne Scheiben geschnitten, für Soßen in der langen Hitze.",
+            "k": "è",
+            "kg": 0.3,
+            "tage": 5,
+            "von": 180,
+            "bis": 320,
+            "c": "maigruen",
+            "form": "ring",
+            "say": "Bien sec pour les sauces."
+          },
+          {
+            "id": "jujube",
+            "n": "Getrocknete Jujuben",
+            "t": "Kleine süß-säuerliche Früchte, wie Äpfel im Ferlo.",
+            "kg": 0.25,
+            "tage": 7,
+            "von": 130,
+            "bis": 290,
+            "c": "ocker",
+            "form": "scheibe",
+            "say": "Les pommes du Sahel."
           }
         ]
       },
@@ -22697,6 +22814,363 @@
         "Jaxatu": "Bittere Aubergine & Okra",
         "Pépinière": "Saatbeet"
       },
+      "nachbarn": [
+        {
+          "id": "kumba",
+          "n": "Kumba",
+          "wer": "Vorsitzende der Montagsgruppe, zählt die Körbe",
+          "ab": 0,
+          "mag": [
+            "à",
+            "Z",
+            "T",
+            "ô"
+          ],
+          "t": "Sie hält die Gruppe zusammen und achtet darauf, dass jeder Korb gleich voll ist.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "à"
+            },
+            {
+              "art": "samen",
+              "k": "Z"
+            },
+            {
+              "art": "samen",
+              "k": "T"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Jam waali?",
+              "Jam ñalli e mon!",
+              "On travaille ensemble."
+            ],
+            "wunsch": [
+              "Il manque du niébé.",
+              "On partage au panier ?"
+            ],
+            "danke": [
+              "A jaaraama!",
+              "Un panier pour chacune."
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 1,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 1,
+            "over": "keins",
+            "overC": 0,
+            "pants": "rock",
+            "pantsC": 0
+          }
+        },
+        {
+          "id": "penda",
+          "n": "Penda",
+          "wer": "Großmutter, erzählt von Hirse und alten Tümpeln",
+          "ab": 0,
+          "mag": [
+            "û",
+            "ž",
+            "î",
+            "â"
+          ],
+          "t": "Sie kennt noch die alten Hirsegerichte von vor der großen Dürre 1972/73.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "û"
+            },
+            {
+              "art": "samen",
+              "k": "ž"
+            },
+            {
+              "art": "samen",
+              "k": "î"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Jam tan.",
+              "Bisimilla! Joodo!"
+            ],
+            "wunsch": [
+              "As-tu du mil ?",
+              "Du bissap pour le thé ?"
+            ],
+            "danke": [
+              "Mi haarii.",
+              "A jaaraama!"
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 2,
+            "hairC": 3,
+            "topArt": "hemd",
+            "top": 4,
+            "over": "keins",
+            "overC": 0,
+            "pants": "rock",
+            "pantsC": 2
+          }
+        },
+        {
+          "id": "demba",
+          "n": "Demba",
+          "wer": "Brunnenwächter mit Heft am Wasserturm",
+          "ab": 2,
+          "mag": [
+            "ê",
+            "è",
+            "C",
+            "W"
+          ],
+          "t": "Er führt Buch über die Pumpe und öffnet morgens den Schieber fürs Becken.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "ê"
+            },
+            {
+              "art": "samen",
+              "k": "è"
+            },
+            {
+              "art": "samen",
+              "k": "W"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Ndiyam nani.",
+              "No mbaɗ-ɗaa e liggey?"
+            ],
+            "wunsch": [
+              "Un peu de jaxatu ?",
+              "De la carotte fraîche ?"
+            ],
+            "danke": [
+              "A jaaraama!",
+              "Bien noté dans le cahier."
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 0,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 3,
+            "over": "keins",
+            "overC": 0,
+            "pants": "hose",
+            "pantsC": 1
+          }
+        },
+        {
+          "id": "aissata",
+          "n": "Aissata",
+          "wer": "Kommt mit dem Eselkarren aus einem Lager",
+          "ab": 3,
+          "mag": [
+            "â",
+            "î",
+            "P",
+            "B"
+          ],
+          "t": "Sie fährt weite Wege in die Lager und bringt Nachrichten vom Dienstagsmarkt.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "â"
+            },
+            {
+              "art": "samen",
+              "k": "P"
+            },
+            {
+              "art": "samen",
+              "k": "B"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Jam ñalli e mon!",
+              "Mardi, jour de louma !"
+            ],
+            "wunsch": [
+              "De la pastèque pour la route ?",
+              "Un peu de bissap ?"
+            ],
+            "danke": [
+              "Yaa tawoy jam!",
+              "A jaaraama!"
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 1,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 2,
+            "over": "keins",
+            "overC": 0,
+            "pants": "rock",
+            "pantsC": 3
+          }
+        },
+        {
+          "id": "samba",
+          "n": "Samba",
+          "wer": "Hirte, bringt Mist von der Herde",
+          "ab": 3,
+          "mag": [
+            "à",
+            "m",
+            "l",
+            "Q"
+          ],
+          "t": "Er zieht mit den Buckelrindern zur Tränke und tauscht Mist gegen frische Blätter.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "m"
+            },
+            {
+              "art": "samen",
+              "k": "Q"
+            },
+            {
+              "art": "samen",
+              "k": "l"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Jam waali?",
+              "Merci pour l’eau."
+            ],
+            "wunsch": [
+              "De la menthe pour l’ataaye ?",
+              "Des fanes pour les chèvres ?"
+            ],
+            "danke": [
+              "A jaaraama!",
+              "Merci, les vaches."
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 0,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 0,
+            "over": "keins",
+            "overC": 0,
+            "pants": "hose",
+            "pantsC": 2
+          }
+        }
+      ],
+      "erinnern": {
+        "satz": [
+          "Tes {k} de l’année dernière ! On en parle encore.",
+          "Je me souviens encore de tes {k}.",
+          "Personne n’a des {k} comme toi."
+        ],
+        "gericht": "plats partagés sous l’acacia",
+        "wort": {
+          "à": "niébés",
+          "â": "pastèques",
+          "ê": "jaxatu",
+          "î": "bissap",
+          "ô": "choux",
+          "û": "mil",
+          "ž": "arachides",
+          "T": "tomates",
+          "Z": "oignons",
+          "C": "carottes",
+          "P": "pommes de terre",
+          "è": "gombos",
+          "B": "haricots",
+          "m": "menthe"
+        }
+      },
+      "kultNamen": {
+        "à": "Kuhbohne (ñebbe)",
+        "î": "Bissap (Roselle)",
+        "ê": "Jaxatu",
+        "û": "Perlhirse (gawri)",
+        "ž": "Erdnuss",
+        "â": "Wassermelone",
+        "ô": "Kohlkopf"
+      },
+      "pflText": {
+        "à": {
+          "l": "Vigna unguiculata",
+          "h": "Westafrika",
+          "t": "Auf Pulaar ñebbe. Die wichtigste Regenzeit-Frucht im Ferlo: Blätter und Schoten geben Kraft, und die Wurzeln düngen den Sandboden."
+        },
+        "î": {
+          "l": "Hibiscus sabdariffa",
+          "h": "Westafrika",
+          "t": "Aus den roten Kelchen entsteht der tiefe Bissap-Trank; die jungen Blätter kochen mit Okra und Erdnuss in der Soße."
+        },
+        "û": {
+          "l": "Cenchrus americanus",
+          "h": "Sahel",
+          "t": "Auf Pulaar gawri. Ältere erinnern sich, wie das ganze Dorf Hirse für Couscous und ñiiri anbaute, bevor der Reis kam."
+        },
+        "ê": {
+          "l": "Solanum aethiopicum",
+          "h": "Westafrika",
+          "t": "Kleine gerippte, bittere Auberginen. Sie vertragen die Hitze im Sahel deutlich besser als europäische Sorten."
+        },
+        "â": {
+          "l": "Citrullus lanatus",
+          "h": "Afrika",
+          "t": "Wächst mit dem Regen über den Sand und spendet in der heißen Zeit viel Wasser."
+        },
+        "ž": {
+          "l": "Arachis hypogaea",
+          "h": "Südamerika, seit 1600 im Senegal",
+          "t": "Die Hülsen reifen unter dem lockeren Sand. Grundlage für domoda, mbahaal und ngalakh."
+        },
+        "è": {
+          "t": "Im Ferlo oft getrocknet und in Scheiben für die Soßen der langen Trockenzeit aufbewahrt."
+        }
+      },
+      "buch": {
+        "rezepte": [
+          [
+            "Gemeinsam teilen",
+            "In Widou gibt es kein Geld im Spiel: Statt verbilligtem Verkauf und Tontine-Kasse legen alle Frauen gleiche Körbe zusammen und helfen sich reihum."
+          ],
+          [
+            "Nachbarküchen",
+            "Einige Rezepte (domoda, mbahaal, laro) stammen aus den Nachbarregionen Gambia, Mali und Niger. Sie werden hier ebenso gekocht und sind als solche benannt."
+          ],
+          [
+            "Sicherheit in der Küche",
+            "Getrocknete Kuhbohnen immer ganz durchkochen. Wasser für Bissap und Ataaye abkochen, Milch vor dem Säuern erhitzen."
+          ]
+        ],
+        "freunde": [
+          [
+            "Über diesen Garten",
+            "Der echte Frauengarten in Widou Thiengoly wurde 2010 an der Grünen Mauer angelegt (Billen 2016). Die Beschreibungen stammen von 2013/2014 und 2019 (Alsobrook, Durand). Nach Dürren und Corona waren viele dieser Gärten 2023 weitgehend verfallen."
+          ],
+          [
+            "So spricht man hier",
+            "Die Frauen sprechen untereinander Pulaar. Im Spiel stehen 18 belegte Sätze aus dem Peace Corps Pulaar Manual (1987); geprüft hat sie noch niemand aus dem Ferlo. Die übrigen Sprüche sind auf Französisch, der Amtssprache des Senegal."
+          ]
+        ]
+      },
       "goals": [
         [
           "plan",
@@ -22709,6 +23183,11 @@
           "Das erste Gemüse ist reif"
         ],
         [
+          "korb",
+          "Erster Korb",
+          "Die erste Ernte im Korb"
+        ],
+        [
           "folge",
           "Kein leeres Beet",
           "Eine Folgekultur angehängt"
@@ -22717,6 +23196,11 @@
           "tomate",
           "Ernte in der Kühle",
           "Die erste Tomate ist reif"
+        ],
+        [
+          "duenn",
+          "Platz zum Wachsen",
+          "Ein dichtes Beet ausgedünnt"
         ],
         [
           "bienen",
@@ -22729,6 +23213,11 @@
           "Genug für ein Gericht geerntet"
         ],
         [
+          "koch8",
+          "Gemeinsame Küche",
+          "Acht Gerichte der Gruppe gekocht"
+        ],
+        [
           "kg10",
           "Zehn Kilo",
           "10 kg in einem Jahr geerntet"
@@ -22739,14 +23228,29 @@
           "Fünf Rezepte freigeschaltet"
         ],
         [
-          "obst1",
-          "Früchte der Bäume",
-          "Das erste Obst ist reif"
+          "vogel5",
+          "Erste Vögel",
+          "Fünf Vogelarten am Zaun gesehen"
         ],
         [
           "vogel12",
           "Vögel am Zaun",
           "Zwölf Vogelarten in einem Jahr gesehen"
+        ],
+        [
+          "baum",
+          "Schatten pflanzen",
+          "Einen neuen Baum gepflanzt"
+        ],
+        [
+          "schnitt",
+          "Luft in der Krone",
+          "Einen Baum geschnitten"
+        ],
+        [
+          "obst1",
+          "Früchte der Bäume",
+          "Das erste Obst ist reif"
         ],
         [
           "samen",
@@ -22764,6 +23268,21 @@
           "Vierzig Arbeiten im Garten erledigt"
         ],
         [
+          "besser",
+          "Schlauer Sand",
+          "Kompost oder Mist eingearbeitet"
+        ],
+        [
+          "nt_ei100",
+          "Volle Schale",
+          "Eier der Dorfhühner gesammelt"
+        ],
+        [
+          "tagebuch",
+          "Heft des Gartens",
+          "Einen Eintrag im Tagebuch geschrieben"
+        ],
+        [
           "kg40",
           "Volle Körbe",
           "40 kg in einem Jahr geerntet"
@@ -22772,6 +23291,11 @@
           "jahr2",
           "Zweites Jahr",
           "Ein ganzes Jahr in Widou gegärtnert"
+        ],
+        [
+          "jahr4",
+          "Schatten über der Matte",
+          "Vier Jahre im Ferlo gegärtnert"
         ]
       ],
       "chapters": [
@@ -22780,7 +23304,9 @@
           [
             "plan",
             "ernte1",
-            "bienen"
+            "korb",
+            "bienen",
+            "vogel5"
           ]
         ],
         [
@@ -22788,7 +23314,9 @@
           [
             "folge",
             "tomate",
-            "rezept1"
+            "duenn",
+            "rezept1",
+            "besser"
           ]
         ],
         [
@@ -22796,18 +23324,29 @@
           [
             "kg10",
             "rezepte",
+            "koch8",
             "fleiss",
             "korbT"
           ]
         ],
         [
+          "Die lange Hitze",
+          [
+            "tagebuch",
+            "samen",
+            "nt_ei100",
+            "vogel12",
+            "kg40"
+          ]
+        ],
+        [
           "Bäume brauchen Jahre",
           [
+            "baum",
+            "schnitt",
             "obst1",
-            "vogel12",
-            "samen",
-            "kg40",
-            "jahr2"
+            "jahr2",
+            "jahr4"
           ]
         ]
       ],
@@ -41846,13 +42385,13 @@
           "id": "recipes",
           "label": "recipes (≥22)",
           "status": "ok",
-          "detail": "23 Rezepte"
+          "detail": "24 Rezepte"
         },
         {
           "id": "goals",
           "label": "goals + chapters",
           "status": "ok",
-          "detail": "15 Ziele, 4 Kapitel"
+          "detail": "25 Ziele, 5 Kapitel"
         },
         {
           "id": "say",
