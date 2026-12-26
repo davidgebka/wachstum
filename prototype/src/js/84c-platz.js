@@ -51,8 +51,8 @@ const pzVorschlag = (L, A) => {
 };
 // Vor dem Hinstellen drehen (gen.dreh): Die Schattierung gilt danach für den gedrehten Grundriss, die Vorschau bleibt möglichst liegen
 const pzDreh = () => {
-  const tp = treePlace, g = tp && tp.gen; if (!g || !g.dreh) return; const p = tp.pick, A = pzArt(tp); let n = 0; do { g.dreh(); tp.liste = pzListe(A.frei); } while (!tp.liste.length && ++n < 4); /* Richtungen ohne Platz überspringen */ pzZeichne(tp.liste, A.rect);
-  tp.pick = p && tp.liste.length ? pzNahe(p.x, p.z) || tp.liste.reduce((a, q) => (Math.hypot(q.x - p.x, q.z - p.z) < Math.hypot(a.x - p.x, a.z - p.z) ? q : a)) : pzVorschlag(tp.liste, A); tpBuild(); tpBar();
+  const tp = treePlace, g = tp && tp.gen; if (!g || !g.dreh) return; const p = tp.pick, A = pzArt(tp), vor = p && A.rect(p).map((v, i) => v - (i < 2 ? p.x : p.z)); let n = 0; do { g.dreh(); tp.liste = pzListe(A.frei); n++; } while (!tp.liste.length && n < 4); /* Richtungen ohne Platz überspringen */ pzZeichne(tp.liste, A.rect);
+  tp.pick = p && tp.liste.length ? pzNahe(p.x, p.z) || tp.liste.reduce((a, q) => (Math.hypot(q.x - p.x, q.z - p.z) < Math.hypot(a.x - p.x, a.z - p.z) ? q : a)) : pzVorschlag(tp.liste, A); tpBuild(); tpBar(); if (n === 4) toast(vor ? 'Gedreht ist hier nirgends genug Platz.' : g.no || 'Hier ist kein Platz.');
 };
 // Platz am Punkt oder der nächste erlaubte daneben: Wer in die grüne Fläche tippt, bekommt immer einen Platz
 const pzNahe = (x, z, halt) => { // halt: beim Verschieben bleibt die Größe, notfalls bleibt es liegen
@@ -90,6 +90,24 @@ const updGriffe = () => {
   const eng = Math.min(...L.map((q, i) => Math.hypot(q[0] - L[(i + 1) % 4][0], q[1] - L[(i + 1) % 4][1]))), f = Math.min(2.4, Math.max(1, 46 / eng)); // kleine Stücke: Griffe weiter hinaus, damit sie sich nicht überdecken
   [...grBox.children].forEach((b, i) => { const x = M[0] + L[i][0] * f, z = M[1] + L[i][1] * f; b.style.transform = 'translate(' + (x - 22).toFixed(1) + 'px,' + (z - 22).toFixed(1) + 'px)'; b.firstChild.style.transform = 'rotate(' + Math.round(Math.atan2(L[i][1], L[i][0]) * 180 / Math.PI) + 'deg)'; });
 };
+// Kommt die Figur noch überall hin, wenn hier ein Beet steht (Grundriss hw × hd um x, z)? Ist der Weg ringsum frei, schneidet es nichts ab;
+// sonst wird vom Schuppen aus nachgesehen, ob ein Platz neben einem Beet verloren geht.
+let wegK = '', wegV = null;
+const wegBasis = (self) => {
+  buildGrid(); const key = GRID.key + (self ? self.id : ''); if (key === wegK) return wegV; const N = GRID.nx, F = GRID.free.slice(), nah = new Uint8Array(F.length);
+  if (self) for (let q = 0; q < F.length; q++) { const [px, pz] = gPos(q); if (Math.abs(px - self.x) < self.nx * CELL / 2 + 0.18 && Math.abs(pz - self.z) < self.nz * CELL / 2 + 0.18) F[q] = 1; }
+  BEDS.forEach((b) => { if (self && b.id === self.id) return; for (let q = 0; q < F.length; q++) if (F[q]) { const [px, pz] = gPos(q); if (Math.abs(px - b.x) < b.w / 2 + 0.45 && Math.abs(pz - b.z) < b.d / 2 + 0.45) nah[q] = 1; } });
+  const v = shedVorn(), a = nearestFree(v.x, v.z), flut = (zu) => { const S = new Uint8Array(F.length), L = [a]; if (a < 0) return S; let st0 = a; if (zu(a)) { st0 = F.findIndex((f, q) => f && !zu(q) && Math.abs(q % N - a % N) + Math.abs(Math.floor(q / N) - Math.floor(a / N)) < 12); if (st0 < 0) return S; L[0] = st0; } S[st0] = 1;
+    while (L.length) { const q = L.pop(), i = q % N; for (const n of [i ? q - 1 : -1, i < N - 1 ? q + 1 : -1, q - N, q + N]) if (n >= 0 && n < F.length && F[n] && !S[n] && !zu(n)) { S[n] = 1; L.push(n); } } return S; };
+  wegK = key; return (wegV = { F, nah, flut, alt: flut(() => false) });
+};
+const wegFrei = (x, z, hw, hd, self) => {
+  const V = wegBasis(self), s = GRID.s, w = hw + 0.18, d = hd + 0.18, i0 = Math.floor((x - w - GRID.x0) / s), i1 = Math.ceil((x + w - GRID.x0) / s), j0 = Math.floor((z - d - GRID.z0) / s), j1 = Math.ceil((z + d - GRID.z0) / s), an = (i, j) => i >= 0 && j >= 0 && i < GRID.nx && j < GRID.nz && V.F[j * GRID.nx + i];
+  let rund = true; for (let i = i0; i <= i1 && rund; i++) rund = an(i, j0) && an(i, j1); for (let j = j0; j <= j1 && rund; j++) rund = an(i0, j) && an(i1, j); if (rund) return true;
+  const zu = (q) => { const i = q % GRID.nx, j = (q - i) / GRID.nx; return i > i0 && i < i1 && j > j0 && j < j1; }, S = V.flut(zu); let am = false;
+  for (let q = 0; q < S.length; q++) { if (V.nah[q] && V.alt[q] && !S[q] && !zu(q)) return false; if (S[q] && !am) { const [px, pz] = gPos(q); am = Math.abs(px - x) < hw + 0.4 && Math.abs(pz - z) < hd + 0.4; } }
+  return am;
+};
 // ---- Garten bearbeiten: beim Ziehen eines Beets, Baums, Komposts oder Schuppens dieselbe Schattierung ----
 const pzFuer = (w) => {
   packGarden(); // frische Gärten beschreiben ihre Beete noch als Zeilen: erst danach stimmen nx und nz
@@ -97,5 +115,5 @@ const pzFuer = (w) => {
   if (w === 'shed') return amHaus() ? null : { frei: shedSpotAt, rect: (p) => { const f = shedFoot(p.x, p.z); return [f.x0, f.x1, f.z0, f.z1]; } };
   if (typeof w === 'string') return { frei: (x, z) => (fest({ x, z }, (o) => clampPt(o, 0.5)) && !onPath(x, z) && !nearShed(x, z, 0.5) && !GARD.beds.some((b) => Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + 0.55 && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + 0.55) && !GARD.trees.some((t) => Math.hypot(t.x - x, t.z - z) < 0.7) && !['heap', 'heap2'].some((k) => k !== w && GARD[k] && Math.hypot(GARD[k].x - x, GARD[k].z - z) < 1) && !extraBlocked(x, z, 0.5) ? { x, z } : null), rect: pzMitte(0.5) };
   if (w.tree) { const t = w.tree; return { frei: (x, z) => (fest({ x, z }, (o) => clampPt(o, 0.5)) && !GARD.beds.some((b) => Math.abs(b.x - x) < (b.nx || 4) * CELL / 2 + 0.3 && Math.abs(b.z - z) < (b.nz || 3) * CELL / 2 + 0.3) && !hSperrt(x, z, 0.2) && !GARD.trees.some((o) => o !== t && Math.hypot(o.x - x, o.z - z) < 0.7) ? { x, z } : null), rect: pzMitte(0.3) }; }
-  const s = w.spec; return { frei: (x, z) => { const o = { id: s.id, x, z, nx: w.nx, nz: w.nz }; return fest(o, clampBed) && !bedBlocked(o, s) ? { x, z } : null; }, rect: pzMitte(w.nx * CELL / 2, w.nz * CELL / 2) };
+  const s = w.spec; return { frei: (x, z) => { const o = { id: s.id, x, z, nx: w.nx, nz: w.nz }; return fest(o, clampBed) && !bedBlocked(o, s, w.gang) && (!w.gang || wegFrei(x, z, w.nx * CELL / 2, w.nz * CELL / 2, s.id ? s : null)) ? { x, z } : null; }, rect: pzMitte(w.nx * CELL / 2, w.nz * CELL / 2) };
 };

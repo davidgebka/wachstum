@@ -25,7 +25,7 @@ canvas.addEventListener('pointerleave', () => { mausXY = null; if (!tipFest) tip
 let perTab = false, tempoVor = '0.05';
 document.addEventListener('pointerdown', () => { perTab = false; }, true);
 const tastZoom = (f) => { anim = null; folgePause(); animTo({ ppm: zoomClamp(curPPM() * f) }, 180); setTimeout(autoLevel, 220); };
-document.addEventListener('keydown', (e) => {
+document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey && !dlg.open && treePlace && !$('#placeDreh').hidden) { e.preventDefault(); $('#placeDreh').click(); return; }
   if (e.key === 'Tab') perTab = true;
   const t = e.target; if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || dlg.open || tourI >= 0 || treePlace || (t.closest && t.closest('input,select,textarea,[contenteditable],[role=slider],[role=gridcell]'))) return;
   const druck = (s) => { const b = document.querySelector(s); if (b) b.click(); };

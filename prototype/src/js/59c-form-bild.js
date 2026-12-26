@@ -3,7 +3,7 @@
 const formErdeGeo = (b) => {
   const a = formAlter(b, st.year), W = b.w, D = b.d, pos = [], uv = [], quad = (x0, x1, y0, y1, H) => { const p = [[x0, y0, H[0]], [x1, y0, H[1]], [x1, y1, H[2]], [x0, y0, H[0]], [x1, y1, H[2]], [x0, y1, H[3]]]; p.forEach((q) => { pos.push(...q); uv.push((q[0] + W / 2) / W, (q[1] + D / 2) / D); }); };
   if (b.form.k === 'rinne') for (let j = 0; j < b.nz; j++) { const y = -D / 2 + (j + 0.5) * CELL, g = CELL * 0.27; quad(-W / 2 + 0.03, W / 2 - 0.03, y - g, y + g, [RINNEH, RINNEH, RINNEH, RINNEH]); } // je Reihe eine schmale Rinne
-  else if (b.form.k === 'spirale') { const R = spiralRang(b.nx, b.nz); for (let j = 0; j < b.nz; j++) for (let i = 0; i < b.nx; i++) { const h = 0.6 * R[j * b.nx + i], x = -W / 2 + i * CELL, y = -D / 2 + j * CELL; quad(x, x + CELL, y, y + CELL, [h, h, h, h]); } } else {
+  else if (b.form.k === 'spirale') { const R = spiralRang(b.nx, b.nz, b.form.r); for (let j = 0; j < b.nz; j++) for (let i = 0; i < b.nx; i++) { const h = 0.6 * R[j * b.nx + i], x = -W / 2 + i * CELL, y = -D / 2 + j * CELL; quad(x, x + CELL, y, y + CELL, [h, h, h, h]); } } else {
     const n = 4, nx = b.nx * n, nz = b.nz * n, s = CELL / n, h = (x, y) => formDh(b, x, -y, a);
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = -W / 2 + i * s, y = -D / 2 + j * s; quad(x, x + s, y, y + s, [h(x, y), h(x + s, y), h(x + s, y + s), h(x, y + s)]); }
   }
@@ -38,7 +38,7 @@ const formTeile = (b, hb) => {
     [-1, 1].forEach((e) => { A.kasten(0.4, 0.3, 2 * t + 0.1, C, e * (l + 0.2), y - 0.12, 0); A.kasten(0.38, 0.02, 2 * t + 0.02, C + '|1.08', e * (l + 0.2), y + 0.04, 0, 0, 0, -e * 0.05); A.kasten(0.09, 0.09, 2 * t + 0.16, T.schnee, e * (l + 0.44), y - 0.27, 0); [-1, 1].forEach((s) => (e > 0 ? A.rund(0.065, 0.065, 0.03, 12, T.papier, l + 0.41, y - 0.1, s * (t - 0.12), 0, 0, Math.PI / 2) : A.kasten(0.02, 0.09, 0.18, T.zinnober, -l - 0.41, y - 0.1, s * (t - 0.12)))); });
     A.kasten(0.02, 0.1, 2 * t * 0.5, T.kohle, l + 0.405, y - 0.1, 0); A.stab([l - 0.05, y, -t], [l - 0.22, y + 0.34, -t + 0.06], 0.016, T.schiefer, 5); A.stab([l - 0.05, y, t], [l - 0.22, y + 0.34, t - 0.06], 0.016, T.schiefer, 5); A.stab([l - 0.22, y + 0.34, -t + 0.06], [l - 0.22, y + 0.34, t - 0.06], 0.016, T.schiefer, 5); A.vor = null; A.fertig(); G.children.forEach((m) => { m.castShadow = true; }); return G;
   } else if (k === 'spirale') {
-    const R = spiralRang(b.nx, b.nz), h = (i, j) => (i < 0 || j < 0 || i >= b.nx || j >= b.nz ? -hb : 0.6 * R[j * b.nx + i]);
+    const R = spiralRang(b.nx, b.nz, b.form.r), h = (i, j) => (i < 0 || j < 0 || i >= b.nx || j >= b.nz ? -hb : 0.6 * R[j * b.nx + i]);
     for (let j = 0; j < b.nz; j++) for (let i = 0; i < b.nx; i++) { const o = h(i, j), x = -W + (i + 0.5) * CELL, z = D - (j + 0.5) * CELL, c = CELL / 2; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, e]) => { const u = h(i + a, j + e); if (o - u < 0.05) return; const px = x + a * c, pz = z - e * c; mauer(a ? px : x - c, a ? z - c : pz, a ? px : x + c, a ? z + c : pz, Math.max(0, hb + u - 0.03), hb + o + 0.035, 0.07); }); }
   } else if (k === 'keyhole') {
     const y1 = hb + 0.07, luecke = 0.3; mauer(-W - 0.04, -D - 0.04, W + 0.04, -D - 0.04, 0, y1, 0.12); mauer(-W - 0.04, -D, -W - 0.04, D, 0, y1, 0.12); mauer(W + 0.04, -D, W + 0.04, D, 0, y1, 0.12); mauer(-W - 0.04, D + 0.04, -luecke, D + 0.04, 0, y1, 0.12); mauer(luecke, D + 0.04, W + 0.04, D + 0.04, 0, y1, 0.12);
@@ -49,7 +49,7 @@ const formTeile = (b, hb) => {
   } else { // Hügelbeet: an den Enden schauen in den ersten Jahren die Äste heraus
     const a = formAlter(b, st.year), quer = b.nx >= b.nz, L = []; if (a < 4) [-1, 1].forEach((s) => [[-0.22, 0.07], [0.02, 0.09], [0.24, 0.06], [-0.09, 0.2]].slice(0, a < 2 ? 4 : 3).forEach(([q, y], i) => { const e = (quer ? W : D) + 0.05 + 0.07 * r(), f = e - 0.4, w = (y0) => (quer ? [s * y0, y, q] : [q, y, s * y0]); L.push([w(f), w(e), 0.045 + 0.018 * (i % 3)]); })); formRund(G, L, T.dunkelholz);
   }
-  F.forEach((f, i) => formQuader(G, S[i], f)); return G;
+  F.forEach((f, i) => formQuader(G, S[i], f)); if (k === 'keyhole') G.children.forEach((m) => { const V = new THREE.Group(); V.rotation.y = (b.form.r || 0) * Math.PI / 2; G.add(V); V.add(m); }); return G;
 };
 // Baustelle: Schnur an vier Pflöcken und daneben das Material
 const formBaustelle = (b, art, stufe) => {
@@ -58,9 +58,9 @@ const formBaustelle = (b, art, stufe) => {
   return G;
 };
 // Kleines Modell fürs Auswahlfenster
-const formModell = (k) => {
-  const F = FORM[k], b = { nx: k === 'huegel' ? 7 : F.nx, nz: F.nz, form: { k, y: st.year } }; b.w = b.nx * CELL; b.d = b.nz * CELL; const hb = 0.1, G = formTeile(b, hb), e = new THREE.Mesh(formErdeGeo(b), lam(SZC.wurzelSeite)); e.rotation.x = -Math.PI / 2; e.position.y = hb; G.add(e);
-  const gr = [], r = formRng(5); for (let q = 0; q < (k === 'spirale' ? 16 : 18); q++) { const i = Math.floor(r() * b.nx), j = Math.floor(r() * b.nz), x = (i + 0.5) * CELL - b.w / 2, z = b.d / 2 - (j + 0.5) * CELL, y = hb + (k === 'rinne' ? RINNEH : k === 'spirale' ? 0.6 * spiralRang(b.nx, b.nz)[j * b.nx + i] : formDh(b, x, z, 0)); if (k === 'keyhole' && Math.hypot(x, z) < 0.3) continue; gr.push([x, y + 0.06, z, 0.13, 0.13, 0.13, r() * 3, 0.5]); }
+const formModell = (k, q9) => {
+  const F = FORM[k], b = { nx: k === 'huegel' ? 7 : F.nx, nz: F.nz, form: { k, y: st.year, r: q9 } }; b.w = b.nx * CELL; b.d = b.nz * CELL; const hb = 0.1, G = formTeile(b, hb), e = new THREE.Mesh(formErdeGeo(b), lam(SZC.wurzelSeite)); e.rotation.x = -Math.PI / 2; e.position.y = hb; G.add(e);
+  const gr = [], r = formRng(5); for (let q = 0; q < (k === 'spirale' ? 16 : 18); q++) { const i = Math.floor(r() * b.nx), j = Math.floor(r() * b.nz), x = (i + 0.5) * CELL - b.w / 2, z = b.d / 2 - (j + 0.5) * CELL, y = hb + (k === 'rinne' ? RINNEH : k === 'spirale' ? 0.6 * spiralRang(b.nx, b.nz, b.form.r)[j * b.nx + i] : formDh(b, x, z, 0)); if (k === 'keyhole' && Math.hypot(x, z) < 0.3) continue; gr.push([x, y + 0.06, z, 0.13, 0.13, 0.13, r() * 3, 0.5]); }
   formQuader(G, gr, STYLE.topf.blattgruen); return G;
 };
 // Totholzhecke: zwei Reihen Pfähle, dazwischen Äste, nach oben dünner; Länge entlang x

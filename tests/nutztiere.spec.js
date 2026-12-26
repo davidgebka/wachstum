@@ -138,3 +138,8 @@ for (const [region, arten] of [['sued', ['biene', 'ente', 'schaf']], ['lig', ['z
   }
   expect(err).toEqual([]);
 });
+test('Tor am Gehege: zu, wenn alle drin sind; offen, solange ein Tier draußen ist', async () => {
+  const p = rechner({}); await p.evaluate(setzen, { k: 'ente', tag: 160 });
+  const r = await p.evaluate(() => window.__E(`(() => { const o = GARD.nutz[0], soll = {}; nutzBaue(); const H = nutzHerde(o); H.t.forEach((P) => { P.x = o.x; P.z = o.z; P.m.visible = true; }); const lies = () => { nutzTore((k, L, s) => { soll[k] = s; }, () => false); return soll.nente; }; const zu = lies(); H.t[0].x = o.x + 4; return [!!nutzG.children[0].userData.tor, zu, lies()]; })()`));
+  expect(r).toEqual([true, 0, 1]);
+});

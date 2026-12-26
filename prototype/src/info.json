@@ -1,15 +1,29 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.90",
+  "version": "0.91",
   "datum": "2026-12-26",
   "neu": [
-    "New York: Das Wandbild hat zehn neue Motive, vom Hahn bis zum offenen Hydranten. Aufbau, Hintergrund, Farben, Stil und ein kurzer Schriftzug sind frei wählbar, alles mit kleinen Bildern. Wer keine Idee hat, würfelt.",
-    "Ein einzelnes Motiv lässt sich austauschen, das geht schneller als die ganze Wand.",
-    "Pause wird auf der Bank gemacht, wenn eine da ist. Auf den Boden setzt sich nur noch, wer nichts anderes hat. Bei großer Hitze geht Schatten vor, bei Regen ein Dach.",
-    "Auf der Leiter klettert die Figur jetzt Sprosse für Sprosse und hält sich fest.",
-    "Ist ein Knopf im Menü gerade gesperrt, steht der Grund dabei. Auch wenn vor einer Bank kein Platz ist."
+    "Neue Beete lassen beim Großziehen immer einen Weg frei, damit deine Figur überall hinkommt. Wird es zu eng, steht es dabei.",
+    "Beete lassen sich auch beim Verschieben drehen, dazu Hügelbeet, Kräuterspirale und Schlüssellochbeet. Am Rechner geht das auch mit der Taste R.",
+    "Gewächshaus: Deine Figur bleibt drinnen, wenn sie an einem Beet nah am Glas arbeitet.",
+    "Das Tor am Gehege geht auf, wenn du hineingehst, und Hühner und Enten haben eine Klappe am Stall.",
+    "Katzen und Hunde sind größer und passen jetzt zur Figur.",
+    "Behoben: Eine Meldung konnte beim Platzieren am Rechner den halben Garten verdecken.",
+    "Klappt etwas beim Bauen nicht, sagt eine kurze Meldung, warum.",
+    "New York: Die Ölfässer am Fallrohr sind innen nicht mehr durchsichtig. Südisland: Auf der Rosentüte steht „Blüten“ statt „Beere“."
   ],
   "frueher": [
+    {
+      "version": "0.90",
+      "datum": "2026-12-26",
+      "neu": [
+        "New York: Das Wandbild hat zehn neue Motive, vom Hahn bis zum offenen Hydranten. Aufbau, Hintergrund, Farben, Stil und ein kurzer Schriftzug sind frei wählbar, alles mit kleinen Bildern. Wer keine Idee hat, würfelt.",
+        "Ein einzelnes Motiv lässt sich austauschen, das geht schneller als die ganze Wand.",
+        "Pause wird auf der Bank gemacht, wenn eine da ist. Auf den Boden setzt sich nur noch, wer nichts anderes hat. Bei großer Hitze geht Schatten vor, bei Regen ein Dach.",
+        "Auf der Leiter klettert die Figur jetzt Sprosse für Sprosse und hält sich fest.",
+        "Ist ein Knopf im Menü gerade gesperrt, steht der Grund dabei. Auch wenn vor einer Bank kein Platz ist."
+      ]
+    },
     {
       "version": "0.89",
       "datum": "2026-12-26",

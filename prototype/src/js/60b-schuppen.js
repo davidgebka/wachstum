@@ -86,7 +86,8 @@ const innenRaum = (T, W, D, f, H) => {
 const tuerSetz = (L, auf) => (L || []).forEach((g) => { const t = g.userData.tuer; if (t.dreh) g.rotation.y = t.dreh * auf; if (t.schieb) g.position.x = t.x + t.schieb * auf; });
 const hofT = { g: null }, TUERST = { hof: 0, shed: 0 };
 const tuerTick = (dt) => {
-  const F = freiWx(), tx = WX.tmax[dI(st.day)], trocken = !F.rain && !F.snow && !eveOn, nah = (x, z, r) => [FIG].concat(DOG.m.visible ? [DOG] : [], CAT.m.visible ? [CAT] : []).some((o) => Math.hypot(o.x - x, o.z - z) < r), zu = (k, L, soll) => { const v = TUERST[k]; if (Math.abs(v - soll) < 0.002 && L[0] && L[0].userData.auf === v) return; TUERST[k] = Math.abs(v - soll) < 0.01 || REDUCE ? soll : v + (soll - v) * Math.min(1, dt * 4); tuerSetz(L, TUERST[k]); if (L[0]) L[0].userData.auf = TUERST[k]; };
+  const F = freiWx(), tx = WX.tmax[dI(st.day)], trocken = !F.rain && !F.snow && !eveOn, nah = (x, z, r) => [FIG].concat(DOG.m.visible ? [DOG] : [], CAT.m.visible ? [CAT] : []).some((o) => Math.hypot(o.x - x, o.z - z) < r), zu = (k, L, soll) => { const v = TUERST[k] || 0; if (Math.abs(v - soll) < 0.002 && L[0] && L[0].userData.auf === v) return; TUERST[k] = Math.abs(v - soll) < 0.01 || REDUCE ? soll : v + (soll - v) * Math.min(1, dt * 4); tuerSetz(L, TUERST[k]); if (L[0]) L[0].userData.auf = TUERST[k]; };
+  nutzTore(zu, nah);
   if (hofT.g) zu('hof', [hofT.g], nah(hofTuer(), hofZ(), 1.15) || (trocken && tx >= 13 && dunkelK() === 0) ? 1 : 0); // Glashaus: offen, wenn jemand hindurchgeht oder zum Lüften an warmen Tagen
   const L = shedBody.userData.tueren; if (L && L.length && shedBody.visible) { const t = L[0].userData.tuer, [px, pz] = shedW(t.x, SHED.d / 2 + 0.3); zu('shed', L, nah(px, pz, 1) || (trocken && tx >= 8) ? 1 : 0); }
 };

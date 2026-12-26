@@ -30,6 +30,11 @@ const bindGardenEditor = () => {
   document.querySelectorAll('.bName').forEach((el) => { el.onchange = () => { const b = bedById(el.dataset.bid); pushUndo(); b.spec.name = el.value.trim().slice(0, 30); applyGarden(false); }; });
 };
 const specOf = (id) => GARD.beds.find((s) => s.id === id);
+// Ein Beet um 90 Grad drehen: Die Felder wandern mit, bei Spirale und Schlüsselloch auch die Seite, zu der sie sich öffnen
+const bedDreh = (s) => {
+  const c = s.cells, a = s.nx, b = s.nz, n = []; for (let j = 0; j < a; j++) for (let i = 0; i < b; i++) n.push(c[(b - 1 - i) * a + j]);
+  s.cells = n; s.nx = b; s.nz = a; if (s.form && FORM[s.form.k].dreh) s.form = sanForm(Object.assign({}, s.form, { r: (s.form.r || 0) + 1 }));
+};
 const resizeBed = (id, nx, nz) => {
   packGarden(); const s = specOf(id); if (!s) return; nx = Math.max(2, Math.min(20, nx)); nz = Math.max(1, Math.min(10, nz));
   const old = s.cells, ox = s.nx, cellsN = [];
@@ -110,11 +115,14 @@ ACT.realwx = async () => {
 // Verschieben im Bild
 const gselect = (w) => { st.gsel = typeof w === 'string' ? w : w.id; refresh(true); };
 // Beet darf keine anderen Beete, den Stamm oder den Schuppen überdecken
-const bedBlocked = (s, self) => {
+// gang: beim Hinstellen bleibt rundum ein Weg frei, auf dem die Figur läuft (Spieletest 7, Punkt 124)
+const GANG = 0.42;
+const bedBlocked = (s, self, gang) => { const g = gang || 0.15;
   const m = hRand(self || s), w = s.nx * CELL / 2 + m, d = s.nz * CELL / 2 + m; // mit Folientunnel oder Gewächshaus darüber braucht es ringsum Platz
-  if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + 0.15 + hRand(o) && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + 0.15 + hRand(o))) return true;
+  if (GARD.beds.some((o) => o !== self && o.id !== s.id && Math.abs(o.x - s.x) < w + (o.nx || 4) * CELL / 2 + g + hRand(o) && Math.abs(o.z - s.z) < d + (o.nz || 3) * CELL / 2 + g + hRand(o))) return true;
   if (GARD.trees.concat(waldListe()).some((t) => Math.abs(t.x - s.x) < w + 0.3 && Math.abs(t.z - s.z) < d + 0.3)) return true;
-  { const [hw, hd] = shedHalb(); if (!amHaus() && Math.abs(GARD.shed.x - s.x) < w + hw + 0.25 && Math.abs(GARD.shed.z - s.z) < d + hd + 0.25) return true; }
+  { const [hw, hd] = shedHalb(); if (!amHaus() && Math.abs(GARD.shed.x - s.x) < w + hw + Math.max(0.25, gang || 0) && Math.abs(GARD.shed.z - s.z) < d + hd + Math.max(0.25, gang || 0)) return true; }
+  if (gang && GEL.hof && Math.abs(s.z - hofZ()) < d + gang) return true; // Glaswand
   if (schuttListe().some((o) => Math.abs(o.x - s.x) < w + schuttR(o) && Math.abs(o.z - s.z) < d + schuttR(o))) return true;
   if (!gelBeet(s.x, s.z, w, d) || (m > 0.1 && [[-1, -1], [1, -1], [-1, 1], [1, 1]].some(([a, b]) => !inLawn(s.x + a * w, s.z + b * d, 0)))) return true;
   return false;

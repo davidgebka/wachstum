@@ -3,27 +3,28 @@ const umRest = () => { holdTime(); tpBuild(); tpBar(); };
 // Neues Beet an der Ecke größer oder kleiner ziehen: Die Ecke gegenüber bleibt liegen, gerechnet wird in ganzen Feldern; Grenzen wie resizeBed
 const bedZieh = (p, x, z, [a, c]) => {
   const fx = p.x - a * p.b / 2, fz = p.z - c * p.t / 2, n = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v / CELL))), nx = n(a * (x - fx), 2, 20), nz = n(c * (z - fz), 1, 10), x0 = Math.round(p.b / CELL), z0 = Math.round(p.t / CELL);
-  const geht = (i, j) => { const q = { x: fx + a * i * CELL / 2, z: fz + c * j * CELL / 2 }; return pzFuer({ id: '', spec: { id: '' }, nx: i, nz: j }).frei(q.x, q.z) ? Object.assign(q, { b: i * CELL, t: j * CELL }) : null; };
+  const geht = (i, j) => { const q = { x: fx + a * i * CELL / 2, z: fz + c * j * CELL / 2 }; return pzFuer({ id: '', spec: { id: '' }, nx: i, nz: j, gang: GANG }).frei(q.x, q.z) ? Object.assign(q, { b: i * CELL, t: j * CELL }) : null; };
   let i = x0, j = z0, q = p; for (let weiter = true; weiter;) { weiter = false; const si = i + Math.sign(nx - i), sj = j + Math.sign(nz - j); let w; if (si !== i && (w = geht(si, j))) { i = si; q = w; weiter = true; } if (sj !== j && (w = geht(i, sj))) { j = sj; q = w; weiter = true; } }
-  return q;
+  return Object.assign(q, { eng: i !== nx || j !== nz });
 };
 // ohne id: ein neues Beet (4 × 2 Felder, drehbar, an den Ecken in der Größe zu ziehen), sonst das vorhandene
 const bedPlaceStart = (id, hoch) => { // hoch: danach gleich die Bauanleitung zum Hochbeet (85z3-schutt.js)
   packGarden(); const s = id && GARD.beds.find((q) => q.id === id); if (id && !s) return;
   if (!s && GARD.beds.length >= MAXBEDS) { toast('Mehr als ' + MAXBEDS + ' Beete passen nicht in den Garten.'); return; }
   if (st.lvl !== 'garden' || treeSel()) goGarden(); objClose();
-  let nx = s ? s.nx : 4, nz = s ? s.nz : 2; const n = s ? BEDS.find((b) => b.id === id) : null, A = () => pzFuer({ id: s ? id : '', spec: s || { id: '' }, nx, nz }), nm = s ? beetQ(id) : 'Neues Beet';
+  let r = 0, nx = s ? s.nx : 4, nz = s ? s.nz : 2; const n = s ? BEDS.find((b) => b.id === id) : null, A = () => pzFuer({ id: s ? id : '', spec: s || { id: '' }, nx, nz, gang: GANG }), nm = s ? beetQ(id) : 'Neues Beet';
   treePlace = { pick: null, gen: {
-    ...(s ? {} : { dreh: () => { [nx, nz] = [nz, nx]; }, zieh: (p, x, z, ecke) => {
-      const q = bedZieh(p, x, z, ecke), i = Math.round(q.b / CELL), j = Math.round(q.t / CELL); if (i === nx && j === nz) return null; [nx, nz] = [i, j];
+    ...(s && (s.huelle || (s.form && FORM[s.form.k].haus)) ? {} : { dreh: () => { [nx, nz] = [nz, nx]; r = (r + 1) % 4; } }),
+    ...(s ? {} : { zieh: (p, x, z, ecke) => {
+      const q = bedZieh(p, x, z, ecke), i = Math.round(q.b / CELL), j = Math.round(q.t / CELL); if (i === nx && j === nz) { if (treePlace.pick && treePlace.pick.eng !== q.eng) { treePlace.pick.eng = q.eng; tpBar(); } return null; } [nx, nz] = [i, j];
       treePlace.liste = pzListe(A().frei); pzZeichne(treePlace.liste, A().rect); return q; } }),
     spotAt: (x, z) => { const q = A().frei(Math.round(x * 20) / 20, Math.round(z * 20) / 20); return q && Object.assign(q, { b: nx * CELL, t: nz * CELL }); }, rect: (p) => A().rect(p),
     wert: s ? (p) => (Math.hypot(p.x - s.x, p.z - s.z) < 0.6 ? 100 : 0) + Math.hypot(p.x - s.x, p.z - s.z) : null,
     draw: (G, p) => { if (!p) return; const y = terraceY(p.x, p.z), w = nx * CELL, d = nz * CELL, h = Math.max(0.1, n ? n.hh : 0.1), k = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), n && !n.form ? n.box.material : BEDS[0].top.material); k.position.set(p.x, y + h / 2, p.z); G.add(k); },
-    text: (p) => (p ? nm + (s ? ' hierher umsetzen?' : ', ' + m1t(nx * CELL) + '\u00a0×\u00a0' + m1t(nz * CELL) + '\u00a0m. An den Ecken ziehen ändert die Größe.') : nm + ': freien Platz antippen'),
+    text: (p) => (p ? nm + (s ? ' hierher umsetzen?' : ', ' + m1t(nx * CELL) + '\u00a0×\u00a0' + m1t(nz * CELL) + '\u00a0m. ' + (p.eng ? 'Hier braucht es Platz zum Laufen.' : REG.altboden ? 'Alter Boden: gut für Tomaten und Bohnen, Salat braucht ein Hochbeet.' : 'An den Ecken ziehen ändert die Größe.')) : nm + ': freien Platz antippen'),
     go: s ? 'Hierher umsetzen' : 'Hier anlegen', no: 'Dort passt das Beet nicht hin: Es braucht Abstand zu Beeten, Bäumen und Wegen.',
     done: (p) => {
-      if (s) { CMD.bedMove(id, p.x, p.z); undoToast(nm + ' umgesetzt'); } else { const neu = CMD.bedNew(p.x, p.z, nx, nz); if (!neu) return; st.gsel = neu; undoToast('Neues Beet angelegt' + (REG.altboden ? '. Es liegt im alten Boden: für Tomaten und Bohnen gut, für Salat und Wurzeln erst als Hochbeet' : '')); }
+      if (s) { CMD.bedMove(id, p.x, p.z, r); undoToast(nm + ' umgesetzt'); } else { const neu = CMD.bedNew(p.x, p.z, nx, nz); if (!neu) { toast('Mehr als ' + MAXBEDS + ' Beete passen nicht in den Garten.'); return; } st.gsel = neu; undoToast('Neues Beet angelegt'); }
       if (isCozy()) figDo({ x: p.x, z: p.z + nz * CELL / 2 + 0.4 }, 'kneel', sayV('deko'), heart); renderPanel(); if (hoch) { const b = BEDS.find((q) => q.id === st.gsel); if (b) hochDialog(b); }
     }
   } };

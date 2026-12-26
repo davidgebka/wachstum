@@ -68,6 +68,7 @@ dlg.addEventListener('close', () => { if (!dlg.open) dlgZu(); });
 // Eine Meldung mit Knopf („Rückgängig“ …) wird nicht überschrieben: was währenddessen kommt, wartet dahinter
 let toastT = 0, toastUndo = false, toastAt = 0, toastHold = 0, toastQT = 0; const toastQ = [];
 const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; toastHold = 0; if (toastQ.length) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 250); } };
+const toastWeg = () => { toastQ.length = 0; toastEnd(); }; // die Platzwahl beginnt frei: Was noch stand, ist gelesen
 const toastLage = () => {
   const el = $('#toast'), unten = (s) => { const b = $(s); if (!b) return 0; const r = b.getBoundingClientRect(); return r.height > 1 && r.top < innerHeight / 3 && getComputedStyle(b).visibility !== 'hidden' ? r.bottom : 0; /* am Handy stehen die Ansichten unten */ };
   // Handy: Meldungen haben oben ihren festen Platz, unter Ort und Datum. Unten liegen Leiste, Menü und Knöpfe, da wären sie im Weg.

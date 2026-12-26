@@ -10,6 +10,7 @@ const nTor = (o) => ({ x: o.x - o.ex * o.b * 0.15, z: o.z - o.ez * (o.t / 2 + 0.
 // Zaun aus gleichen Feldern; das Tor sitzt gegenüber dem Stall
 const nZaun = (T, art, b, t, tor) => {
   const F = FT, h = art === 'steck' ? 0.5 : art === 'weide' ? 0.95 : 0.85, seite = (x0, z0, x1, z1, mitTor) => {
+    if (mitTor) { const t = x0 + (x1 - x0) * tor; seite(x0, z0, t - 0.32, z1); seite(t + 0.32, z0, x1, z1); return; } // das Tor bekommt eine Lücke
     const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / (art === 'bambus' ? 0.9 : 1.1))), P = (u) => [x0 + (x1 - x0) * u, z0 + (z1 - z0) * u];
     const pf = art === 'draht' || art === 'weide' ? F.holz : art === 'rohr' ? F.dunkelholz : F.bronze;
     for (let i = 0; i <= n; i++) { const [x, z] = P(i / n); T.rund(0.028, 0.032, h + 0.08, 6, pf, x, h / 2, z); }
@@ -18,9 +19,15 @@ const nZaun = (T, art, b, t, tor) => {
     else if (art === 'weide') [0.3, 0.6, 0.9].forEach((y) => q(y, 0.008, F.papier));
     else if (art === 'rohr') { [0.25, 0.65].forEach((y) => q(y, 0.014, F.holz)); for (let i = 1; i < L / 0.09; i++) { const [x, z] = P(i * 0.09 / L); T.rund(0.014, 0.017, h * (0.92 + 0.12 * ((i * 7) % 5) / 5), 5, i % 3 ? F.lehm : F.stroh, x, h * 0.47, z); } }
     else { (art === 'steck' ? [0.14, 0.42] : [0.2, 0.48, 0.76]).forEach((y) => q(y, 0.016, F.ocker + '|0.85')); for (let i = 1; i < L / 0.3; i++) { const [x, z] = P(i * 0.3 / L); T.rund(0.015, 0.015, h, 6, F.ocker, x, h / 2, z); } }
-    if (mitTor) { const [x, z] = P(tor); T.kasten(0.62, h + 0.02, 0.035, pf + '|1.12', x, h / 2 + 0.02, z); T.kasten(0.5, h - 0.16, 0.05, pf + '|0.85', x, h / 2 + 0.02, z); T.kasten(0.05, 0.04, 0.07, F.kohle, x + 0.22, h * 0.6, z); }
   };
   const x = b / 2, z = t / 2; seite(-x, z, x, z, true); seite(-x, -z, x, -z); seite(-x, -z, -x, z); seite(x, -z, x, z);
+  return { x: -x + b * tor, z, h, c: art === 'draht' || art === 'weide' ? F.holz : art === 'rohr' ? F.dunkelholz : F.bronze };
+};
+// Torflügel mit Angel links; auf und zu macht ihn tuerTick (60b-schuppen.js)
+const nTorBau = (G, V, q) => {
+  const g = new THREE.Group(), T = bauTeile(g), P = new THREE.Vector3(q.x - 0.31, 0, q.z).applyMatrix4(V), A = new THREE.Group(); A.position.copy(P); A.rotation.setFromRotationMatrix(V); g.userData.tuer = { dreh: -1.45 };
+  T.kasten(0.62, q.h + 0.02, 0.035, q.c + '|1.12', 0.31, q.h / 2 + 0.02, 0); T.kasten(0.5, q.h - 0.16, 0.05, q.c + '|0.85', 0.31, q.h / 2 + 0.02, 0); T.kasten(0.05, 0.04, 0.07, FT.kohle, 0.53, q.h * 0.6, 0);
+  T.fertig(); A.add(g); G.add(A); G.userData.tor = g;
 };
 const nutzBaue = () => {
   while (nutzG.children.length) { const c = nutzG.children[0]; nutzG.remove(c); c.children.forEach((q) => { if (q.userData.hit) q.geometry.dispose(); }); teileWeg(c); }
@@ -33,8 +40,8 @@ const nutzBaue = () => {
       const [sx, sz] = nStallOrt(o); for (let i = 0; i < 5; i++) T.kasten(0.9, 0.04, 0.12, i % 2 ? FT.holz : FT.bronze, sx - o.x, 0.03 + i * 0.042, sz - o.z + (i % 2) * 0.03, 0, 0.1 * (i % 3 - 1)); T.kasten(0.3, 0.2, 0.22, FT.terrakotta, sx - o.x - 0.2 * o.ex, 0.1, sz - o.z - 0.45 * o.ez);
       T.fertig(); return;
     }
-    if (B.zaun !== null) { const V = new THREE.Matrix4().makeRotationY(kante < 0 ? Math.PI : 0); T.vor = V; nZaun(T, (D && D.zaun) || B.zaun || 'draht', o.b, o.t, 0.5 - 0.15 * o.ex * kante); T.vor = null; }
-    const [sx, sz] = nStallOrt(o); T.vor = new THREE.Matrix4().makeRotationY(kante < 0 ? Math.PI : 0).setPosition(sx - o.x, 0, sz - o.z); B.stall(T, o, D); T.vor = null;
+    if (B.zaun !== null) { const V = new THREE.Matrix4().makeRotationY(kante < 0 ? Math.PI : 0); T.vor = V; const q = nZaun(T, (D && D.zaun) || B.zaun || 'draht', o.b, o.t, 0.5 - 0.15 * o.ex * kante); T.vor = null; nTorBau(G, V, q); }
+    const [sx, sz] = nStallOrt(o); T.vor = new THREE.Matrix4().makeRotationY(kante < 0 ? Math.PI : 0).setPosition(sx - o.x, 0, sz - o.z); B.stall(T, o, D); if (B.klappe) { const kg = new THREE.Group(), K = bauTeile(kg, T.vor); B.klappe(K, D); K.fertig(); kg.visible = false; G.add(kg); G.userData.klappe = kg; } T.vor = null;
     T.fertig(); if (B.extra) B.extra(G, o, D);
     const hit = new THREE.Mesh(new THREE.PlaneGeometry(o.b, o.t), nutzHitM); hit.rotation.x = -Math.PI / 2; hit.position.y = 0.012; hit.userData.hit = 1; G.add(hit); // Tipp ins Gehege
   };
@@ -70,6 +77,12 @@ const animNutz = (t, dt) => {
   if (st.roots || !SIM || !SIM.nutz) return;
   nutzAlle().forEach((o) => { const B = NBILD[o.k]; if (B.zeichne) { const H = nutzHerde(o); B.anim(o, H, t, dt, st.speed >= 0.9 || !!czSkip); } if (B.tick) B.tick(o, t, dt); });
 };
+// Tore: offen, wenn jemand hindurchgeht oder Tiere draußen unterwegs sind; die Klappe am Stall schließt, wenn abends alle drin sind
+const nutzTore = (zu, nah) => nutzG.children.forEach((G) => {
+  const k = G.userData.nutz, o = k && nutzVon(k); if (!o) return; const T = nTor(o), L = NHERDE[k] ? NHERDE[k].t.filter((P) => P.m.visible) : [];
+  if (G.userData.tor) zu('n' + k, [G.userData.tor], nah(T.x, T.z, 0.9) || L.some((P) => Math.hypot(P.x - T.x, P.z - T.z) < 0.7 || (!eveOn && (Math.abs(P.x - o.x) > o.b / 2 || Math.abs(P.z - o.z) > o.t / 2))) ? 1 : 0);
+  if (G.userData.klappe) G.userData.klappe.visible = eveOn && !L.length;
+});
 // Tier streicheln: Figur geht hin, Herz über dem Tier
 const nutzStreicheln = (k, i) => {
   const o = nutzVon(k), H = NHERDE[k], P = H && H.t[i], a = o && o.tiere && o.tiere[i]; if (!P || !a) return;

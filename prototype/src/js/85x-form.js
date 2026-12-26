@@ -5,31 +5,31 @@ const formBauOrt = (B) => { const b = BEDS.find((q) => q.id === B.bed); return b
 const formBauFertig = (B) => {
   const b = BEDS.find((q) => q.id === B.bed); if (!b) return; packGarden();
   if ((b.huelle && !b.huelle.raum) || !formPasst(b.nx, b.nz, B.art)) { toast(FORM[B.art].n + ' passt nicht mehr auf ' + beetQ(b) + '.'); return; }
-  CMD.form(b.id, { k: B.art, y: st.year, d: today() }); toast(FORM[B.art].n + ' ist fertig. ' + ({ huegel: 'In den ersten zwei Jahren gedeihen darauf Starkzehrer wie Kürbis, Tomaten und Kohl.', spirale: 'Oben mögen es Thymian und Rosmarin, unten Minze und Schnittlauch.', keyhole: 'Küchenabfälle kommen jetzt auch in den Korb.', rinne: 'Salat, Kräuter und Erdbeeren sind hier richtig.', ring: 'In die Mitte passt, was es warm und trocken mag.', auto: 'Kräuter, Salat und Blumen fühlen sich hinter den Scheinwerfern wohl.' })[B.art], null, null, 8000); if (isCozy()) say(sayV('build_done'), 3200);
+  CMD.form(b.id, { k: B.art, y: st.year, d: today(), r: B.r }); toast(FORM[B.art].n + ' ist fertig. ' + ({ huegel: 'In den ersten zwei Jahren gedeihen darauf Starkzehrer wie Kürbis, Tomaten und Kohl.', spirale: 'Oben mögen es Thymian und Rosmarin, unten Minze und Schnittlauch.', keyhole: 'Küchenabfälle kommen jetzt auch in den Korb.', rinne: 'Salat, Kräuter und Erdbeeren sind hier richtig.', ring: 'In die Mitte passt, was es warm und trocken mag.', auto: 'Kräuter, Salat und Blumen fühlen sich hinter den Scheinwerfern wohl.' })[B.art], null, null, 8000); if (isCozy()) say(sayV('build_done'), 3200);
 };
 // Form setzen oder wegnehmen (null); ein Beet mit Form ist immer ein Bodenbeet
 CMD.form = (id, f) => { packGarden(); const s = specOf(id); if (!s) return false; if (f) { s.form = sanForm(f); s.type = 'boden'; s.h = 0.1; delete s.rank; delete s.roof; } else delete s.form; applyGarden(false); save(); return true; };
 // Bauen: auf einem leeren Beet (id) oder als neues Beet am Platz (x, z)
-CMD.formBau = (k, id, x, z) => {
-  const F = FORM[k]; if (!F || GARD.build) return false; let s = id && specOf(id);
-  if (!id) { if (GARD.beds.length >= MAXBEDS) return false; pushUndo(); packGarden(); s = { id: ROMAN.find((r) => !GARD.beds.some((q) => q.id === r)), name: F.n, x, z, type: 'boden', h: 0.1, nx: F.nx, nz: F.nz, cells: Array.from({ length: F.nx * F.nz }, () => ['.', 0, []]) }; GARD.beds.push(s); applyGarden(false); } else { const b = BEDS.find((q) => q.id === id); if (!b || formNein(b, k)) return false; }
-  CMD.build({ k: 'form', bed: s.id, art: k, steps: F.schritte }); return s.id;
+CMD.formBau = (k, id, x, z, r) => {
+  const F = FORM[k], q9 = !F.dreh && r % 2, nx = q9 ? F.nz : F.nx, nz = q9 ? F.nx : F.nz; if (GARD.build) return false; let s = id && specOf(id);
+  if (!id) { if (GARD.beds.length >= MAXBEDS) return false; pushUndo(); packGarden(); s = { id: ROMAN.find((r) => !GARD.beds.some((q) => q.id === r)), name: F.n, x, z, type: 'boden', h: 0.1, nx, nz, cells: Array.from({ length: nx * nz }, () => ['.', 0, []]) }; GARD.beds.push(s); applyGarden(false); } else { const b = BEDS.find((q) => q.id === id); if (!b || formNein(b, k)) return false; }
+  CMD.build({ k: 'form', bed: s.id, art: k, r: F.dreh && r, steps: F.schritte }); return s.id;
 };
 const bedLeer = (b, d) => !b.cells.some((c) => c.plan.some((p) => endOf(p) > d));
 // Warum die Form auf diesem Beet nicht geht, sonst leer
 const formNein = (b, k) => (b.form ? 'Das Beet hat schon eine Form.' : b.huelle && !b.huelle.raum ? 'Über dem Beet steht ' + hName(b.huelle.k) + '.' : !formPasst(b.nx, b.nz, k) ? 'Braucht ' + (k === 'huegel' ? 'mindestens 1,5 × 0,9 m und höchstens 1,8 m Breite' : k === 'spirale' ? '1,2 bis 1,8 m in Breite und Tiefe' : k === 'rinne' ? 'mindestens 1,2 × 0,6 m und höchstens 1,2 m Breite' : k === 'ring' ? '1,8 bis 3 m und eine gerade Zahl von Feldern' : k === 'auto' ? 'mindestens 2,1 × 1,2 m und höchstens 1,5 m Breite' : '1,2 bis 2,4 m und eine gerade Zahl von Feldern') + '.' : !bedLeer(b, today()) ? 'Erst muss das Beet leer sein.' : '');
 const formPlaceStart = (k) => {
   if (GARD.beds.length >= MAXBEDS) { toast('Mehr als ' + MAXBEDS + ' Beete gehen nicht. Entferne eins oder baue auf einem leeren Beet.'); return; }
-  if (st.lvl !== 'garden') goGarden(); objClose(); buildGrid(); packGarden(); const F = FORM[k], A = pzFuer({ spec: { id: '' }, nx: F.nx, nz: F.nz }), w = F.nx * CELL / 2, d = F.nz * CELL / 2;
+  if (st.lvl !== 'garden') goGarden(); objClose(); buildGrid(); packGarden(); const F = FORM[k]; let r = 0, nx, nz, A, w, d; const setz = () => { const q = !F.dreh && r % 2; nx = q ? F.nz : F.nx; nz = q ? F.nx : F.nz; A = pzFuer({ spec: { id: '' }, nx, nz, gang: GANG }); w = nx * CELL / 2; d = nz * CELL / 2; }; setz();
   const frei = (x, z) => { x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; return !(terraceY(x, z) > 0) && !onPath(x, z) && ![[-w, 0], [w, 0], [0, -d], [0, d], [-w, -d], [w, d], [-w, d], [w, -d]].some(([a, b]) => onPath(x + a, z + b) || extraBlocked(x + a, z + b, 0.1) || nutzIn(x + a, z + b, 0.1) || nearShed(x + a, z + b, 0.35) || tankNah(x + a, z + b, 0.2)) && !dekoList().some((o) => Math.abs(o.x - x) < w + 0.3 && Math.abs(o.z - z) < d + 0.3) && ![GARD.heap, GARD.heap2].some((h) => h && Math.abs(h.x - x) < w + 0.55 && Math.abs(h.z - z) < d + 0.55) ? A.frei(x, z) : null; };
   treePlace = { pick: null, gen: {
-    spotAt: frei, rect: (p) => [p.x - w, p.x + w, p.z - d, p.z + d], draw: (G, p) => { if (!p) return; const M = formModell(k); if (k === 'huegel') M.scale.x = F.nx / 7; M.position.set(p.x, terraceY(p.x, p.z), p.z); G.add(M); },
-    text: (p) => (p ? F.n + ', ' + m1(2 * w) + ' × ' + m1(2 * d) + ' m' : F.n + ': freien Platz antippen'), go: 'Hier bauen', no: 'Dort ist kein Platz für ' + m1(2 * w) + ' × ' + m1(2 * d) + ' m.', done: (p) => formLos(k, null, p)
+    spotAt: frei, dreh: () => { r = (r + 1) % 4; setz(); }, rect: (p) => [p.x - w, p.x + w, p.z - d, p.z + d], draw: (G, p) => { if (!p) return; const M = formModell(k, F.dreh && r); if (k === 'huegel') { M.scale.x = F.nx / 7; M.rotation.y = r * Math.PI / 2; } M.position.set(p.x, terraceY(p.x, p.z), p.z); G.add(M); },
+    text: (p) => (p ? F.n + ', ' + m1(2 * w) + ' × ' + m1(2 * d) + ' m' : F.n + ': freien Platz antippen'), go: 'Hier bauen', no: 'Dort ist kein Platz für ' + m1(2 * w) + ' × ' + m1(2 * d) + ' m.', done: (p) => formLos(k, null, p, r)
   } };
   holdTime(); tpBuild(); tpBar();
   if (treePlace && !treePlace.liste.length) toast('Gerade ist kein Platz für ' + m1(2 * w) + ' × ' + m1(2 * d) + ' m frei. Ein leeres Beet geht auch: im Planen unter „Beetform“.', null, null, 7000);
 };
-const formLos = (k, b, p) => { const id = CMD.formBau(k, b && b.id, p && p.x, p && p.z); if (!id) return; const eta = buildEta(GARD.build); toast('Der Platz ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(formBauOrt(GARD.build), 'kneel', sayV('form_bau'), heart); renderPanel(); };
+const formLos = (k, b, p, r) => { const id = CMD.formBau(k, b && b.id, p && p.x, p && p.z, r); if (!id) { toast(GARD.build ? 'Es läuft schon eine Baustelle: ' + buildLine(GARD.build) : b ? formNein(b, k) || 'Das geht hier gerade nicht.' : 'Mehr als ' + MAXBEDS + ' Beete passen nicht in den Garten.'); return; } const eta = buildEta(GARD.build); toast('Der Platz ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(formBauOrt(GARD.build), 'kneel', sayV('form_bau'), heart); renderPanel(); };
 // Eine Karte je Bauart; b: für dieses Beet, sonst neues Beet mit Platzwahl
 const formArten = () => zeitListe('form:', Object.keys(FORM)).filter((k) => !FORM[k].haus);
 const formTitel = () => (!formArten().length ? 'Drei Schwestern' : THAUS && THAUS.rinne ? 'Hydroponik und Permakultur' : 'Permakultur-Beete');

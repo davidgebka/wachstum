@@ -9,10 +9,10 @@ const FORM = kat('FORM', {
   huegel: { n: 'Hügelbeet', dat: 'einem Hügelbeet', nx: 8, nz: 5, min: 3, max: 6, lang: 5, beleg: 'belegt',
     t: 'Unten Äste, darüber Laub, Kompost und Erde. Das verrottet: Es wärmt und düngt in den ersten Jahren, sackt zusammen und braucht mehr Wasser.',
     schritte: [['frost', 1, 'Mulde ausheben'], ['any', 2, 'Holz und Laub schichten'], ['frost', 1, 'Erde auftragen']] },
-  spirale: { n: 'Kräuterspirale', dat: 'einer Kräuterspirale', nx: 5, nz: 5, min: 4, max: 6, lang: 4, beleg: 'belegt',
+  spirale: { n: 'Kräuterspirale', dat: 'einer Kräuterspirale', nx: 5, nz: 5, dreh: 1, min: 4, max: 6, lang: 4, beleg: 'belegt',
     t: 'Eine Mauer dreht sich nach oben. Oben ist es trocken für Thymian und Rosmarin, unten feucht für Minze und Schnittlauch.',
     schritte: [['frost', 1, 'Schotter auffüllen'], ['frost', 2, 'Steine setzen'], ['any', 1, 'Erde einfüllen']] },
-  keyhole: { n: 'Schlüssellochbeet', dat: 'einem Schlüssellochbeet', nx: 6, nz: 6, min: 4, max: 8, lang: 4, gerade: true, beleg: 'plausibel',
+  keyhole: { n: 'Schlüssellochbeet', dat: 'einem Schlüssellochbeet', nx: 6, nz: 6, dreh: 1, min: 4, max: 8, lang: 4, gerade: true, beleg: 'plausibel',
     t: 'In der Mitte steht ein Korb für Küchenabfälle. Von dort sickern Wasser und Nährstoffe ins Beet. Hilfsorganisationen bauen solche Beete vor allem in Afrika, wo Wasser knapp ist.',
     schritte: [['any', 1, 'Korb flechten'], ['frost', 2, 'Steine setzen'], ['any', 1, 'Erde einfüllen']] },
   rinne: { n: 'Hydroponik', dat: 'Hydroponik', nx: 8, nz: 3, min: 2, max: 4, lang: 4, haus: 'rinne', beleg: 'plausibel',
@@ -30,7 +30,7 @@ const bedStatt = (b, was) => (bedKann(b, was) ? was : (bedFeld(b, 'statt') || {}
 const bedArt = (b) => bedFeld(b, 'art') || SOIL[b.type].lbl;
 const RINNEH = FORM.rinne.dh; // so hoch liegen die Rinnen der Hydroponik über dem Boden
 const HUEGELH = [0.5, 0.42, 0.35, 0.29, 0.24, 0.2], HUEGELN = [0.065, 0.055, 0.035, 0.022, 0.012, 0.006]; // Höhe in m und Stickstoff je Jahr seit dem Bau; danach ist es ein normales Beet
-const sanForm = (f) => (f && FORM[f.k] ? { k: f.k, y: Math.round(Math.max(2000, Math.min(2200, +f.y || 2026))), d: Math.round(Math.max(1, Math.min(366, +f.d || 1))) } : null);
+const sanForm = (f) => (f && FORM[f.k] ? { k: f.k, y: Math.round(Math.max(2000, Math.min(2200, +f.y || 2026))), d: Math.round(Math.max(1, Math.min(366, +f.d || 1))), ...(FORM[f.k].dreh && +f.r % 4 ? { r: Math.round(+f.r) % 4 } : {}) } : null); // r: Vierteldrehungen, nur bei Formen mit einer Seite zum Öffnen
 const formAlter = (b, y) => Math.max(0, y - b.form.y);
 // Höhe über der Beetkante am Ort (x, z), gemessen von der Beetmitte: Hügel und Schlüssellochbeet sind glatt, die Spirale hat Stufen
 const RINGR = [0.36, 0.94], AUTOH = 0.42; // Halbmesser der beiden Ziegelringe als Anteil der halben Breite; Höhe der Erde im Auto
@@ -43,14 +43,15 @@ const formDh = (b, x, z, alter) => {
   return 0;
 };
 // Rang eines Feldes in der Spirale: 0 am Fuß (Nordwestecke), 1 in der Mitte ganz oben
-const spiralRang = (nx, nz) => {
+const spiralRang = (nx, nz, r) => {
   const o = new Float32Array(nx * nz), n = nx * nz; let i0 = 0, i1 = nx - 1, j0 = 0, j1 = nz - 1, q = 0; const setz = (i, j) => { o[j * nx + i] = n > 1 ? q++ / (n - 1) : 1; };
   while (i0 <= i1 && j0 <= j1) { for (let i = i0; i <= i1; i++) setz(i, j1); for (let j = j1 - 1; j >= j0; j--) setz(i1, j); if (j0 < j1) for (let i = i1 - 1; i >= i0; i--) setz(i, j0); if (i0 < i1) for (let j = j0 + 1; j < j1; j++) setz(i0, j); i0++; i1--; j0++; j1--; }
-  return o;
+  let e = o; if (nx === nz) for (let t = 0; t < (r || 0); t++) { const v = e; e = new Float32Array(n); for (let j = 0; j < nx; j++) for (let i = 0; i < nx; i++) e[j * nx + i] = v[(nx - 1 - i) * nx + j]; }
+  return e;
 };
 const formFelder = (b) => {
   if (!b.form) return; let y = b.form.y; try { y = st.year; } catch (e) { /* beim ersten Aufbau gibt es den Spielstand noch nicht, runSim rechnet nach */ }
-  const a = formAlter(b, y), k = b.form.k, R = k === 'spirale' ? spiralRang(b.nx, b.nz) : null; b.formSig = k + (k === 'huegel' ? Math.min(6, a) : '');
+  const a = formAlter(b, y), k = b.form.k, R = k === 'spirale' ? spiralRang(b.nx, b.nz, b.form.r) : null; b.formSig = k + (k === 'huegel' ? Math.min(6, a) : b.form.r || '');
   b.cells.forEach((c, q) => {
     if (k === 'rinne') { c.dh = FORM.rinne.dh; c.wc = FORM.rinne.wc; return; }
     if (R) { c.ft = R[q]; c.dh = 0.6 * c.ft; c.wc = b.wc * (1.12 - 0.55 * c.ft); return; }

@@ -28,6 +28,7 @@
 | **T** | [Aus dem dritten Spieltest](#etappe-t--aus-dem-dritten-spieltest) (54–73): Fehler, Jahre und Weltkarte, Figur, Tiere und Roboter, Musik | von David am 25.12. freigegeben, in Arbeit |
 | **Q** | [Aus dem vierten Spieletest](#etappe-q--aus-dem-vierten-spieletest) | ✅ 25.12. |
 | **9** | Xochimilco, Chinampas (1490) | ✅ 26.12. (`v0.88`), Davids Spieltest steht aus |
+| **K** | [Aus dem siebten Spieletest](#etappe-k--aus-dem-siebten-spieletest) (95–128) in vier Teilen | von David am 26.12. freigegeben, in Arbeit |
 | **10–14** | Levante, Kenia 2070, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
@@ -202,6 +203,19 @@ Grundlage sind die Punkte 74 bis 84 in [spieletest-4.md](spieletest-4.md). Von D
 **Q8, Spieletest 6, der Rest (`v0.90`) ✅:** Pausenplätze in allen Regionen: erst Bank oder Stuhl, dann der Platz der Region, zuletzt der Boden; große Hitze sucht Schatten, Regen ein Dach (93). Klettern Sprosse für Sprosse, die Figur lehnt sich mit der Leiter (90). Wandbild mit 19 Motiven, Aufbau, Hintergrund, Farben, Stil und Schriftzug, ein einzelnes Motiv ist in zwei Tagen getauscht (87). Gesperrte Knöpfe nennen in allen Menüs sichtbar ihren Grund (91).
 
 **Entschieden (E39):** Das Spiel bleibt privat und kostenlos, ohne Spenden, Werbung oder Verkauf. Ein Impressum gibt es deshalb nicht (Einschätzung, keine Rechtsberatung); ändert sich das, neu prüfen. Neue Dienste, Schriften oder Bibliotheken gehören in `ACT.recht` (`85k-mehr.js`), und beim Laden geht nichts an fremde Server.
+
+## Etappe K – Aus dem siebten Spieletest
+Grundlage sind die Punkte 95 bis 128 in [spieletest-7.md](spieletest-7.md). Von David am 26.12. ganz freigegeben, alle Fragen nach Empfehlung entschieden.
+
+**K1, Fehler (`v0.91`) ✅:** Meldung füllt beim Platzieren nicht mehr das Bild (123). Neue Beete lassen beim Ziehen einen Gang frei, `wegFrei` prüft, dass kein Platz abgeschnitten wird; jeder Abbruch nennt seinen Grund (124, mit der Maus auf Südisland und in New York nachgestellt). Die Figur bleibt auf der richtigen Seite der Scheibe (126). Bewegliche Tore und Klappen an allen Gehegen (104). „Beere“ nur noch bei Beeren (125), Innenwand der Fässer (121), Katzen und Hunde im richtigen Maß (118), Drehen für alle Beete, auch beim Verschieben (109).
+
+**K2, Klarheit (`v0.92`):** 127, 103, 120, 117, 110, 111, 108, 98, 113, 97, 116.
+
+**K3, Weniger Mühe im Beet (`v0.93`):** 96, 95, 101, 99, 122, 119.
+
+**K4, An die Hand nehmen (`v0.94`):** 114, 115, 106, 100, 102, 107.
+
+**Später:** ganz eigener Garten von Grund auf (112). **So lassen:** Aufgaben unten (105), Wasser am Glasdach (128).
 
 ## Später oder nur bei Bedarf
 Von David am 23.12. so eingeordnet, noch ohne Termin.

@@ -21,7 +21,7 @@ PETSP.katze.draw = (g, p) => withCatPal(p.fur, () => drawCat(g, 'sit', 0));
 
 // Laufzustand je eigener Katze, in der Reihenfolge der Katzen in GARD.pets
 const PCAT = [];
-const pcatOf = (i) => PCAT[i] || (PCAT[i] = { m: mkFlat(0.38, 0.285), x: 0, z: 0, st: 'sit', act: null, path: [], walk: 0, t0: 0, next: 0, day: -1, todo: [], heartT: 0 });
+const pcatOf = (i) => PCAT[i] || (PCAT[i] = { m: mkFlat(...KATZG), x: 0, z: 0, st: 'sit', act: null, path: [], walk: 0, t0: 0, next: 0, day: -1, todo: [], heartT: 0 });
 const pcatGo = (P, x, z) => { buildGrid(); let a = gIdx(P.x, P.z); if (a < 0 || !GRID.free[a]) a = nearestFree(P.x, P.z); const b = nearestFree(x, z), p = astar(a, b); P.path = p ? p.slice(1) : []; return !!p; };
 const pcatStep = (P, dt, sp) => {
   if (!P.path.length) return false; const [tx, tz] = P.path[0], dx = tx - P.x, dz = tz - P.z, dist = Math.hypot(dx, dz), step = sp * dt;
@@ -50,9 +50,9 @@ const animPetCats = (t, dt) => {
     if (fast) { P.path = []; if (P.st !== 'sleep') { P.st = 'sleep'; P.t0 = t; } pose = 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2); }
     else if (P.st === 'go') { if (!pcatStep(P, dt, 0.5)) { P.st = P.act || 'sit'; P.t0 = t; P.act = null; } pose = 'walk' + (Math.floor(P.walk / 0.06) % 4); }
     else if (P.st === 'dig') { pose = 'dig' + (Math.floor((t - P.t0) / 230) % 2); if (t - P.t0 > 3200) { P.st = 'sit'; P.next = t + 1500; } }
-    else if (P.st === 'pet') { pose = 'belly' + (Math.floor((t - P.t0) / 380) % 2); if (t > P.heartT) { P.heartT = t + 650; popAt(P.x, 0.32, P.z, heartSm); } if (t - P.t0 > 3600) { P.st = 'sleep'; P.t0 = t; } }
+    else if (P.st === 'pet') { pose = 'belly' + (Math.floor((t - P.t0) / 380) % 2); if (t > P.heartT) { P.heartT = t + 650; popAt(P.x, 0.5, P.z, heartSm); } if (t - P.t0 > 3600) { P.st = 'sleep'; P.t0 = t; } }
     else if (P.st === 'rast') { // Pause der Figur: die eigene Katze setzt sich dazu
-      pose = (t % 4200) < 160 ? 'blink0' : 'sit0'; if (t > P.heartT && Math.random() < dt * 0.4) { P.heartT = t + 4000; popAt(P.x, 0.32, P.z, heartSm); } if (!RAST.on) { P.st = 'sit'; P.next = t + 3000; }
+      pose = (t % 4200) < 160 ? 'blink0' : 'sit0'; if (t > P.heartT && Math.random() < dt * 0.4) { P.heartT = t + 4000; popAt(P.x, 0.5, P.z, heartSm); } if (!RAST.on) { P.st = 'sit'; P.next = t + 3000; }
     }
     else if (P.st === 'reit') { // sitzt auf dem Helfer und fährt mit (67r-roboter.js)
       if (!roboSitz() || t - P.t0 > 26000) { const q = nearestFree(P.x + 0.4, P.z + 0.3); if (q >= 0) [P.x, P.z] = gPos(q); P.st = 'sit'; P.next = t + 9000; } else [P.x, P.z] = roboSitz(); pose = (t % 4200) < 160 ? 'blink0' : 'sit0';
@@ -78,7 +78,7 @@ const animPetCats = (t, dt) => {
 };
 const petOwnCat = (i) => {
   const P = pcatOf(i), pet = ownCats()[i]; if (!pet) return;
-  if (isCozy() && chr.visible) { const dx = FIG.x - P.x, dz = FIG.z - P.z, L = Math.hypot(dx, dz) || 1; walkTo(P.x + dx / L * 0.36, P.z + dz / L * 0.36); FIG.look = { x: P.x, z: P.z }; FIG.queue = { pose: 'kneel', line: sayV('pet_own', pet.n), fx: heartSm }; }
+  if (isCozy() && chr.visible) { const dx = FIG.x - P.x, dz = FIG.z - P.z, L = Math.hypot(dx, dz) || 1; walkTo(P.x + dx / L * 0.48, P.z + dz / L * 0.48); FIG.look = { x: P.x, z: P.z }; FIG.queue = { pose: 'kneel', line: sayV('pet_own', pet.n), fx: heartSm }; }
   P.path = []; P.st = 'pet'; P.t0 = performance.now(); P.heartT = 0; purr(3);
 };
 const callOwnCat = (i) => { const P = pcatOf(i); pcatGo(P, FIG.x + 0.35, FIG.z + 0.1); P.st = 'go'; P.act = 'sit'; };

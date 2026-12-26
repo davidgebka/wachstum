@@ -327,7 +327,8 @@ const catNear = (x, z, r) => threats().some(([tx, tz, w]) => w === 'cat' && Math
 const inSnow = () => wxNow.cover > 0.4;
 
 // ---------- Katze ----------
-const CAT = { m: mkFlat(0.38, 0.285), x: 0, y: 0, z: 0, st: 'off', path: [], walk: 0, day: -1, dug: -1, t0: 0, until: 0, rest: null, dig: null, hop: null, heartT: 0 };
+const KATZG = [0.62, 0.465]; // Bild der Katze in Metern: sitzend gut 40 cm hoch, laufend 55 cm mit Schwanz (Spieletest 7, Punkt 118)
+const CAT = { m: mkFlat(...KATZG), x: 0, y: 0, z: 0, st: 'off', path: [], walk: 0, day: -1, dug: -1, t0: 0, until: 0, rest: null, dig: null, hop: null, heartT: 0 };
 const sightRay = new THREE.Raycaster(); // Ebene 1: Träger der Baumkarten (C3-5b)
 const seenFromCam = (x, z) => { if (kAn()) sightRay.layers.enable(1); else sightRay.layers.disable(1); sightRay.set(new THREE.Vector3(x, 0.15, z), camDir(st.az, st.el)); return !sightRay.intersectObjects([heap, shedG, barrel].concat(Object.values(TREES3).map((T) => T.g.children[0]).filter(Boolean), BEDS.map((b) => b.box)), true).length; };
 const catEntry = () => { buildGrid(); const q = nearestFree(LAWN.x - LAWN.w / 2 + 0.1, LAWN.z - LAWN.d / 2 + 0.3 + frnd() * LAWN.d * 0.5); return q >= 0 ? gPos(q) : [LAWN.x - LAWN.w / 2 + 0.3, LAWN.z]; };
@@ -395,7 +396,7 @@ const animCat = (t, dt) => {
     if ((!FIG.path.length && Math.hypot(FIG.x - CAT.x, FIG.z - CAT.z) < 0.7) || t - CAT.t0 > 6000) { CAT.st = 'pet'; CAT.t0 = t; purr(3); }
   } else if (CAT.st === 'pet') {
     pose = 'belly' + (Math.floor((t - CAT.t0) / 380) % 2);
-    if (t > CAT.heartT) { CAT.heartT = t + 650; popAt(CAT.x, CAT.y + 0.32, CAT.z, heartSm); }
+    if (t > CAT.heartT) { CAT.heartT = t + 650; popAt(CAT.x, CAT.y + 0.5, CAT.z, heartSm); }
     if (t - CAT.t0 > 3600) { CAT.st = 'sleep'; CAT.t0 = t; }
   } else if (CAT.st === 'sit') { pose = (t % 4200) < 160 ? 'blink0' : 'sit0'; if (t - CAT.t0 > 7000) { CAT.st = 'sleep'; CAT.t0 = t; } }
   else if (CAT.st === 'sleep') pose = 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2);
@@ -414,7 +415,7 @@ const petCat = () => {
   CAT.path = []; goal('katze');
   if (isCozy() && chr.visible) {
     const dx = FIG.x - CAT.x, dz = FIG.z - CAT.z, L = Math.hypot(dx, dz) || 1;
-    walkTo(CAT.x + dx / L * 0.36, CAT.z + dz / L * 0.36); FIG.look = { x: CAT.x, z: CAT.z }; FIG.slow = false; FIG.queue = { pose: 'kneel', line: sayV('pet'), fx: heartSm };
+    walkTo(CAT.x + dx / L * 0.48, CAT.z + dz / L * 0.48); FIG.look = { x: CAT.x, z: CAT.z }; FIG.slow = false; FIG.queue = { pose: 'kneel', line: sayV('pet'), fx: heartSm };
     CAT.st = 'wait'; CAT.t0 = performance.now(); return '';
   }
   CAT.st = 'pet'; CAT.t0 = performance.now(); purr(3); return 'Prrr. Die Nachbarskatze lässt sich gern kraulen.';
@@ -674,10 +675,10 @@ const birdLine = (B) => (!REGULAR.includes(B.k) ? (birdOf(B.k) || {}).t || '' : 
 const tapList = () => {
   const o = [], d = Math.floor(st.day), dd = dI(d);
   const gl = st.lvl === 'garden'; // Tiermenüs nur in der Gartenansicht (sonst schließt sie das nächste Bild wieder)
-  if (gl && CAT.m.visible) o.push([CAT.m, 0.2, 0.28, () => { objOpen('cat', CAT.m); return ''; }]);
-  if (gl && DOG.m.visible) o.push([DOG.m, 0.18, 0.32, () => { objOpen('dog', DOG.m); return ''; }]);
+  if (gl && CAT.m.visible) o.push([CAT.m, 0.26, 0.42, () => { objOpen('cat', CAT.m); return ''; }]);
+  if (gl && DOG.m.visible) o.push([DOG.m, 0.26, 0.45, () => { objOpen('dog', DOG.m); return ''; }]);
   if (gl && TORT.m.visible) o.push([TORT.m, 0.1, 0.24, () => { objOpen('tort', TORT.m); return ''; }]);
-  PCAT.forEach((P, i) => { if (gl && P.m.visible) o.push([P.m, 0.18, 0.28, () => { objOpen('pcat' + i, P.m); return ''; }]); });
+  PCAT.forEach((P, i) => { if (gl && P.m.visible) o.push([P.m, 0.26, 0.42, () => { objOpen('pcat' + i, P.m); return ''; }]); });
   if (EHOERN.m.visible) o.push([EHOERN.m, 0.1, 0.2, () => 'Ein Eichhörnchen. Im Herbst versteckt es Vorräte im Boden. Was es nicht wiederfindet, keimt im Frühjahr.']);
   if (gl) o.push(...sturmTaps());
   if (BOAR.m.visible) [BOAR].concat(BOAR.trupp).forEach((q) => o.push([q.m, 0.1, 0.25, () => REG.wild.n + ': ' + REG.wild.t]));

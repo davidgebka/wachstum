@@ -427,3 +427,32 @@ test('Veranda: Eine Länge, die in diesem Garten nie geht, steht nicht zur Wahl'
   const r = await rechner({ region: 'jp' }).evaluate(() => { const E = window.__E, w = () => E("Object.keys(ENGAWA).filter(verandaJe).join()"); const o = []; [9, 10].forEach((d) => { E(`GARD.land.d = ${d}, 0`); o.push(w()); }); return o; });
   expect(r).toEqual(['klein,mittel', 'klein,mittel,gross']);
 });
+
+// Neue Beete so groß wie möglich: Die Figur kommt danach an jedes Beet, im Glashaus ohne durch die Scheibe zu greifen
+test('Neue Beete, groß gezogen: jedes Beet bleibt erreichbar, die Figur steht auf der richtigen Seite der Scheibe', async () => {
+  for (const { region, w } of REGIONEN.map((k) => ({ region: k, w: rechner({ region: k }) }))) {
+    const r = await w.evaluate(() => { const E = window.__E; return E(`(() => {
+      const schlecht = [], alle = () => { buildGrid(); return BEDS.filter((b) => ![[b.cells[0]], [b.cells[b.cells.length - 1]]].some(([c]) => { figPlace(null); return walkTo(c.x, c.z, c) && Math.hypot(...(FIG.path.length ? FIG.path[FIG.path.length - 1] : [FIG.x, FIG.z]).map((v, i) => Math.max(0, Math.abs(v - [b.x, b.z][i]) - [b.w, b.d][i] / 2))) < 0.75 && (!FIG.path.length || drinnen(...FIG.path[FIG.path.length - 1]) === drinnen(b.x, b.z)); })).map((b) => b.id); };
+      const vorher = alle(); let neu = 0; for (let n = 0; n < 2; n++) {
+        const A = pzFuer({ id: '', spec: { id: '' }, nx: 4, nz: 2, gang: GANG }), L = pzListe(A.frei); if (!L.length) break; treePlace = {};
+        let p = Object.assign({}, pzVorschlag(L, A), { b: 4 * CELL, t: 2 * CELL }); treePlace = null; p = bedZieh(p, p.x + 5, p.z + 5, [1, 1]); p = bedZieh(p, p.x - 5, p.z - 5, [-1, -1]);
+        CMD.bedNew(p.x, p.z, Math.round(p.b / CELL), Math.round(p.t / CELL)); neu++; alle().filter((q) => !vorher.includes(q)).forEach((q) => schlecht.push(q)); }
+      return [neu, schlecht]; })()`); });
+    expect(r[1], region).toEqual([]); expect(r[0], region).toBeGreaterThan(0);
+  }
+});
+
+test('Drehen: beim Versetzen wandern die Felder mit, Permakultur-Beete entstehen gedreht, vier Drehungen sind keine', async () => {
+  const r = await rechner({}).evaluate(() => { const E = window.__E; return E(`(() => {
+    const b = BEDS[0].id, s = () => (packGarden(), specOf(b)), bild = () => JSON.stringify([s().nx, s().nz, s().cells]), v = bild(), [nx, nz] = [s().nx, s().nz]; CMD.bedMove(b, s().x, s().z, 1); const eins = [s().nx, s().nz, bild() !== v]; CMD.bedMove(b, s().x, s().z, 3);
+    const o = { nx, nz, eins, vier: bild() === v }; const h = CMD.formBau('huegel', null, 0, 0, 1); o.huegel = [specOf(h).nx, specOf(h).nz]; delete GARD.build; const k = CMD.formBau('keyhole', null, 2, 0, 3); o.r = GARD.build.r; formBauFertig(GARD.build); o.form = specOf(k).form.r; return o; })()`); });
+  expect(r.eins).toEqual([r.nz, r.nx, true]); expect(r.vier).toBe(true); expect(r.huegel).toEqual([5, 8]); expect([r.r, r.form]).toEqual([3, 3]);
+});
+
+test('Platzwahl beginnt frei: Die alte Meldung verschwindet, eine neue bleibt klein; „R“ dreht das Hügelbeet', async ({ page }) => {
+  const errors = await open(page, { stufe: 'cozy' }); await page.setViewportSize({ width: 1366, height: 820 });
+  await page.evaluate(() => { window.__api.tx((o) => { o.toast('Neues Beet angelegt', () => {}, 'Rückgängig', 6000); o.formPlaceStart('huegel'); }); });
+  await expect(page.locator('#toast')).not.toHaveClass(/\bon\b/); const t = await page.locator('#placeT').innerText(); await page.keyboard.press('r'); await expect(page.locator('#placeT')).not.toHaveText(t);
+  await page.evaluate(() => window.__api.tx((o) => o.toast('Dort passt das Beet nicht hin'))); await expect(page.locator('#toast')).toHaveClass(/\bon\b/);
+  expect((await page.locator('#toast').boundingBox()).height).toBeLessThan(120); expect(errors).toEqual([]);
+});

@@ -14,7 +14,7 @@
 const PETMAX = 3;
 const HAUSC = STYLE.g('haustiere'); // Fellfarben im Stil-Paket (00b-stil-tiere.js)
 const DOGFUR = HAUSC.hundFell;
-const DOGM = 1.1; // eine Größe für alle Hunde (Etappe F2); das Feld „size“ alter Spielstände fällt beim Laden weg
+const DOGM = 1.55; // eine Größe für alle Hunde (Etappe F2); das Feld „size“ alter Spielstände fällt beim Laden weg
 const DOG0 = { n: 'Fiete', fur: 'braun', ears: 'schlapp', tail: 'rute' };
 const DOGTAIL = [['rute', 'Rute'], ['ringel', 'Ringelschwanz'], ['buschig', 'buschig'], ['stummel', 'Stummel']];
 const sanDog = (o) => (o && typeof o === 'object' ? { n: cleanTxt(o.n, 18) || petDef('hund').n, fur: DOGFUR[o.fur] ? o.fur : petDef('hund').fur, ears: o.ears === 'steh' ? 'steh' : 'schlapp', tail: DOGTAIL.some(([k]) => k === o.tail) ? o.tail : petDef('hund').tail } : null);

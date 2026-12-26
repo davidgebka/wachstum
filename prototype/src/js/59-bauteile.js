@@ -23,6 +23,8 @@ const bauTeile = (G, vor) => {
   };
   return T;
 };
+// Innenwand für alles, was oben offen ist: eine Röhre, deren Flächen nach innen zeigen (sonst schaut man hindurch)
+const innenRund = (r, h, n) => { const g = new THREE.CylinderGeometry(r, r, h, n || 20, 1, true).toNonIndexed(), p = g.attributes.position.array, q = g.attributes.normal.array; for (let i = 0; i < p.length; i += 9) for (let k = 0; k < 3; k++) { const a = p[i + 3 + k]; p[i + 3 + k] = p[i + 6 + k]; p[i + 6 + k] = a; const b = q[i + 3 + k]; q[i + 3 + k] = q[i + 6 + k]; q[i + 6 + k] = b; } for (let i = 0; i < q.length; i++) q[i] = -q[i]; return g; };
 // Gruppe leeren und die eigenen Geometrien, Materialien und Texturen freigeben
 const teileWeg = (G) => { G.traverse((o) => { if (!o.userData.own) return; if (o.geometry) o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!m) return; if (m.map && m.map !== solarTex) m.map.dispose(); m.dispose(); }); }); while (G.children.length) G.remove(G.children[0]); };
 
@@ -59,7 +61,7 @@ const tankModell = (G, art) => {
     T.rund(0.018, 0.018, 0.08, 8, FT.ocker, 0, 0.2, hd + 0.03, Math.PI / 2);
     const w = wasser(new THREE.BoxGeometry(0.03, 1, 0.035)); w.position.set(hw * 0.4, 0, hd + 0.012); T.kasten(0.05, h * 0.8, 0.012, FT.schnee, hw * 0.4, 0.1 + h * 0.4, hd + 0.004); stand = (f) => { const v = Math.max(0.001, f * h * 0.78); w.scale.y = v; w.position.y = 0.11 + v / 2; }; // Schauglas
   } else if (M.k === 'oelfass') { // zwei Stahlfässer mit Sicken, dahinter das Fallrohr
-    const r = hd * 0.96, WS = []; [-1, 1].forEach((s) => { const x = s * hw * 0.5, c = s < 0 ? FT.schieferblau : FT.zinnober; T.geo(new THREE.CylinderGeometry(r, r, h, 20, 1, true), c, x, h / 2, 0); T.rund(r * 0.97, r * 0.97, 0.03, 20, FT.dunkelholz, x, 0.03, 0); [0.02, 0.34, 0.66, 0.99].forEach((v) => T.geo(new THREE.TorusGeometry(r, 0.014, 6, 20), c + '|0.85', x, h * v, 0, Math.PI / 2)); T.rund(r * 0.94, r * 0.94, 0.02, 20, FT.kohle, x, h * 0.3, 0); const w = wasser(new THREE.CylinderGeometry(r * 0.95, r * 0.95, 0.02, 20)); w.position.x = x; WS.push(w); });
+    const r = hd * 0.96, WS = []; [-1, 1].forEach((s) => { const x = s * hw * 0.5, c = s < 0 ? FT.schieferblau : FT.zinnober; T.geo(new THREE.CylinderGeometry(r, r, h, 20, 1, true), c, x, h / 2, 0); T.geo(innenRund(r - 0.02, h), c + '|0.6', x, h / 2, 0); T.geo(new THREE.RingGeometry(r - 0.022, r, 20), c, x, h - 0.002, 0, -Math.PI / 2); T.rund(r * 0.97, r * 0.97, 0.03, 20, FT.dunkelholz, x, 0.03, 0); [0.02, 0.34, 0.66, 0.99].forEach((v) => T.geo(new THREE.TorusGeometry(r, 0.014, 6, 20), c + '|0.85', x, h * v, 0, Math.PI / 2)); T.rund(r * 0.94, r * 0.94, 0.02, 20, FT.kohle, x, h * 0.3, 0); const w = wasser(new THREE.CylinderGeometry(r * 0.95, r * 0.95, 0.02, 20)); w.position.x = x; WS.push(w); });
     T.stab([0, 3.3, -hd - 0.02], [0, 1.15, -hd - 0.02], 0.045, FT.schiefer, 8); T.stab([0, 1.17, -hd - 0.02], [-hw * 0.4, 0.95, 0], 0.045, FT.schiefer, 8);
     stand = (f) => WS.forEach((w) => { w.visible = f > 0.01; w.position.y = 0.05 + f * (h - 0.13); });
   } else { // ring: zwei Betonringe übereinander, offen

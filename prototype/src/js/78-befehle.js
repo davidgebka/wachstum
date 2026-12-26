@@ -47,7 +47,7 @@ const CMD = {
   power(o) { GARD.power = sanPower(o); resim(); },
   shedKit(k) { if (k) GARD.shed.kit = sanKit(k); else delete GARD.shed.kit; if (amHaus()) schuppenAnsHaus(); shedTick(); resim(); },
   shedMove(o) { if (amHaus()) return false; pushUndo(); GARD.shed.x = o.x; GARD.shed.z = o.z; if (o.rot != null) { if (o.rot) GARD.shed.rot = o.rot; else delete GARD.shed.rot; } applyGarden(false); },
-  bedMove(id, x, z) { packGarden(); const s = GARD.beds.find((q) => q.id === id); if (!s) return false; pushUndo(); s.x = x; s.z = z; applyGarden(false); goal('bauen'); return true; },
+  bedMove(id, x, z, dreh) { packGarden(); const s = GARD.beds.find((q) => q.id === id); if (!s) return false; pushUndo(); for (let q = 0; q < (dreh || 0) % 4; q++) bedDreh(s); s.x = x; s.z = z; applyGarden(false); goal('bauen'); return true; },
   bedNew(x, z, nx, nz) { if (GARD.beds.length >= MAXBEDS) return null; pushUndo(); packGarden(); const s = Object.assign(neuesBeet(), { x, z, nx, nz, cells: Array.from({ length: nx * nz }, () => ['.', 1, []]) }); GARD.beds.push(s); applyGarden(false); goal('bauen'); return s.id; },
   treeMove(id, x, z) { const t = treeById(id); if (!t) return false; pushUndo(); t.x = x; t.z = z; applyGarden(false); return true; },
   bath(o) { GARD.bath = o ? { x: o.x, z: o.z } : null; applyGarden(false); },

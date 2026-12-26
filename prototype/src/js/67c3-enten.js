@@ -19,6 +19,7 @@ NBILD.ente = {
     if (jp) { T.kasten(W + 0.2, 0.035, L + 0.22, F.schiefer, 0, y0 + h + 0.07, 0, 0.12); } else [-1, 1].forEach((s) => T.kasten(W + 0.14, 0.035, 0.46, s > 0 ? F.ziegel || F.terrakotta : (F.ziegel || F.terrakotta) + '|0.86', 0, y0 + h + 0.09, s * 0.19, s * 0.5));
     if (!jp) T.kasten(W, 0.12, 0.36, wand + '|0.94', 0, y0 + h + 0.04, 0); T.kasten(0.34, 0.025, 0.4, F.bronze, 0, 0.075, L / 2 + 0.2, 0.32);
   },
+  klappe(T, D) { T.kasten(0.36, 0.33, 0.02, D.stall === 'brett' ? FT.holz : FT.bronze, 0, 0.29, 0.345); T.kasten(0.3, 0.03, 0.03, FT.dunkelholz, 0, 0.33, 0.355); },
   extra(G, o) { const T = bauTeile(G), x = -o.ex * (o.b / 2 - 0.5), z = o.ez * (o.t / 2 - 0.5); T.rund(0.3, 0.26, 0.14, 14, FT.schiefer, x, 0.07, z); T.rund(0.26, 0.26, 0.02, 14, FT.meer + '|1.1', x, 0.135, z); T.fertig(); },
   anim(o, H, t, dt, schnell) {
     const d = Math.floor(st.day), q = dI(d), nacht = eveOn, kalt = inSnow(), bt = entenBeet(d), wa = entenWasser(o.x, o.z), offen = !kalt && WX.tmax[q] > 2 && wa, wo = nacht ? 'stall' : bt ? 'beet' + bt.id + d : offen ? (Math.floor(t / 42000) % 3 === 2 ? 'hof' : Math.floor(t / 42000) % 3 ? 'wasser' : 'weg') : 'hof', n = o.tiere.length, V = H.t[0];

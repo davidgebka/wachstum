@@ -552,6 +552,7 @@ const astar = (a, b) => {
   const out = [raw[0]]; let k = 0; while (k < raw.length - 1) { let m = raw.length - 1; while (m > k + 1 && !losFree(raw[k], raw[m])) m--; out.push(raw[m]); k = m; }
   return out.map(gPos);
 };
+const erreichbar = (a) => { const S = new Uint8Array(GRID.free.length), L = [a], N = GRID.nx; S[a] = 1; while (L.length) { const q = L.pop(), i = q % N; for (const n of [i ? q - 1 : -1, i < N - 1 ? q + 1 : -1, q - N, q + N]) if (n >= 0 && n < S.length && GRID.free[n] && !S[n]) { S[n] = 1; L.push(n); } } return S; };
 // Ziel: der freie Platz am Beetrand, der dem Feld am nächsten liegt
 const walkTo = (x, z, look) => {
   buildGrid(); FIG.slow = false; const T = torWeg(), aus = T && FIG.z > strZ() - 0.1, hin = T && z > strZ() - 0.1; // Bürgersteig: durch das Tor hinaus und wieder herein
@@ -559,8 +560,9 @@ const walkTo = (x, z, look) => {
   let a = gIdx(FIG.x, FIG.z); if (a < 0 || !GRID.free[a]) { a = nearestFree(FIG.x, FIG.z); if (a >= 0) [FIG.x, FIG.z] = gPos(a); }
   // an Beeten lieber auf der Seite zur Kamera stehen, damit die Figur nicht hinter den Pflanzen verschwindet
   const cd = camDir(st.az, st.el), front = look && !(amHaus() && terraceY(x, z) > 0) ? (st.lvl === 'garden' ? 1.6 : -2.4) : 0; // im Beetbild umgekehrt: vorn würde sie das Beet verdecken // auf der Veranda genau dorthin
-  const b = nearestFree(x, z, (px, pz) => 0.12 * Math.hypot(px - FIG.x, pz - FIG.z) - front * Math.max(-0.9, Math.min(0.9, (px - x) * cd.x + (pz - z) * cd.z)));
-  const p = astar(a, b); FIG.path = p ? p.slice(aus ? 0 : 1) : []; FIG.look = look || null;
+  const wert = (px, pz) => (drinnen(px, pz) !== drinnen(x, z) ? 50 : 0) /* nie durch die Scheibe arbeiten */ + 0.12 * Math.hypot(px - FIG.x, pz - FIG.z) - front * Math.max(-0.9, Math.min(0.9, (px - x) * cd.x + (pz - z) * cd.z)); const b = nearestFree(x, z, wert);
+  let p = astar(a, b); if (!p && a >= 0) { const R = erreichbar(a), B = look && look.b, c = nearestFree(x, z, (px, pz) => (R[gIdx(px, pz)] ? 0 : 1000) + (drinnen(px, pz) !== drinnen(x, z) ? 50 : 0) + (B ? 20 * Math.max(0, Math.hypot(Math.max(0, Math.abs(px - B.x) - B.w / 2), Math.max(0, Math.abs(pz - B.z) - B.d / 2)) - 0.6) : 0) + 0.02 * Math.hypot(px - FIG.x, pz - FIG.z)); if (c >= 0 && R[c]) p = astar(a, c); } // der nächste Platz ist abgeschnitten: der nächste, zu dem ein Weg führt
+  FIG.path = p ? p.slice(aus ? 0 : 1) : []; FIG.look = look || null;
   if (aus) { [FIG.x, FIG.z] = von; FIG.path.unshift(T[1]); } if (hin && p) FIG.path.push(T[1], ziel);
   return !!p;
 };
