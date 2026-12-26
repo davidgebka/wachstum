@@ -1,21 +1,37 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.91",
+  "version": "0.92",
   "datum": "2026-12-26",
   "neu": [
-    "Dringend behoben: Südisland startet wieder, auch mit Hydroponik und Stromausfall. Dein Garten ist noch da.",
-    "Behoben: Beim Verschieben von Wasserbehältern bleibt das Spiel nicht mehr stehen.",
-    "Lässt sich ein Garten einmal nicht öffnen, kannst du jetzt in einen anderen wechseln oder alle Gärten als Datei sichern.",
-    "Neue Beete lassen beim Großziehen immer einen Weg frei, damit deine Figur überall hinkommt. Wird es zu eng, steht es dabei.",
-    "Beete lassen sich auch beim Verschieben drehen, dazu Hügelbeet, Kräuterspirale und Schlüssellochbeet. Am Rechner geht das auch mit der Taste R.",
-    "Gewächshaus: Deine Figur bleibt drinnen, wenn sie an einem Beet nah am Glas arbeitet.",
-    "Das Tor am Gehege geht auf, wenn du hineingehst, und Hühner und Enten haben eine Klappe am Stall.",
-    "Katzen und Hunde sind größer und passen jetzt zur Figur.",
-    "Behoben: Eine Meldung konnte beim Platzieren am Rechner den halben Garten verdecken.",
-    "Klappt etwas beim Bauen nicht, sagt eine kurze Meldung, warum.",
-    "New York: Die Ölfässer am Fallrohr sind innen nicht mehr durchsichtig. Südisland: Auf der Rosentüte steht „Blüten“ statt „Beere“."
+    "Tempo: Pause, Spielen und Schnell sind jetzt drei Knöpfe, und du siehst sofort, was gilt.",
+    "Wie du gärtnern willst, wählst du in einer Übersicht. Zu jeder Art steht ein Satz.",
+    "Aufgaben sind sortiert: oben, was deine Figur mit „Alles pflegen“ erledigt, darunter, was du selbst machst. Weitere rücken nach.",
+    "Reife Beete tragen einen Korb am Schild. Im Beet steht, woran du die Reife an der echten Pflanze erkennst.",
+    "Große Pflanzen zeigen in Worten, ob sie genug Platz haben. Was dieses Jahr zu spät ist, steht grau dabei, mit dem Tag, ab dem es wieder geht.",
+    "Grundstück erweitern: Einmal beauftragen genügt, die Schritte folgen von selbst. Anhalten geht jederzeit.",
+    "Wird schon gebaut, steht am Knopf, ab wann der nächste Bau möglich ist, und du kommst direkt zur Baustelle.",
+    "Die Suche versteht jetzt auch Sätze wie „neues Beet bauen“ oder „Bäume fällen“.",
+    "„Woher wissen wir das?“ erklärt an einer Stelle, was gut belegt ist und was eine alte Gärtnerregel ist.",
+    "Überall heißt es jetzt „Verschieben“, auch bei Hügelbeet, Kräuterspirale und Schlüssellochbeet."
   ],
   "frueher": [
+    {
+      "version": "0.91",
+      "datum": "2026-12-26",
+      "neu": [
+        "Dringend behoben: Südisland startet wieder, auch mit Hydroponik und Stromausfall. Dein Garten ist noch da.",
+        "Behoben: Beim Verschieben von Wasserbehältern bleibt das Spiel nicht mehr stehen.",
+        "Lässt sich ein Garten einmal nicht öffnen, kannst du jetzt in einen anderen wechseln oder alle Gärten als Datei sichern.",
+        "Neue Beete lassen beim Großziehen immer einen Weg frei, damit deine Figur überall hinkommt. Wird es zu eng, steht es dabei.",
+        "Beete lassen sich auch beim Verschieben drehen, dazu Hügelbeet, Kräuterspirale und Schlüssellochbeet. Am Rechner geht das auch mit der Taste R.",
+        "Gewächshaus: Deine Figur bleibt drinnen, wenn sie an einem Beet nah am Glas arbeitet.",
+        "Das Tor am Gehege geht auf, wenn du hineingehst, und Hühner und Enten haben eine Klappe am Stall.",
+        "Katzen und Hunde sind größer und passen jetzt zur Figur.",
+        "Behoben: Eine Meldung konnte beim Platzieren am Rechner den halben Garten verdecken.",
+        "Klappt etwas beim Bauen nicht, sagt eine kurze Meldung, warum.",
+        "New York: Die Ölfässer am Fallrohr sind innen nicht mehr durchsichtig. Südisland: Auf der Rosentüte steht „Blüten“ statt „Beere“."
+      ]
+    },
     {
       "version": "0.90",
       "datum": "2026-12-26",

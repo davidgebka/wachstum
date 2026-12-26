@@ -53,7 +53,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
   // Ausbau: je Stufe ein Knopf; es läuft immer nur eine Baustelle
   const upsHtml = () => { const U = GARD.ups || {}, B = GARD.build;
     return Object.entries(UPS).filter(([k]) => U[k] || upFrei(k)).map(([k, X]) => { const busy = B && B.k === 'up' && B.up === k, n = buildDays(X.steps);
-      return '<div class="upRow"><div><b>' + X.n + '</b>' + (U[k] ? ' <small>vorhanden</small>' : '') + '<span>' + X.t + '</span></div><button class="btn' + (U[k] && !busy ? ' weg' : '') + '" data-up="' + k + '"' + (B ? ' disabled' : '') + '>' + (busy ? 'im Bau' : U[k] ? 'Abbauen' : 'Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button></div>'
+      return '<div class="upRow"><div><b>' + X.n + '</b>' + (U[k] ? ' <small>vorhanden</small>' : '') + '<span>' + X.t + '</span></div><button class="btn' + (U[k] && !busy ? ' weg' : '') + '" data-up="' + k + '"' + (B ? ' disabled' : '') + '>' + (busy ? 'im Bau' : B ? bauFrei() : U[k] ? 'Abbauen' : 'Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button></div>'
         + (k === 'hahn' && U.hahn ? '<div class="upRow"><div><b>Schlauch am Wasserhahn</b><span>' + (hoseTap() ? 'Gießen mit dem Schlauch nimmt Leitungswasser; die Tonne bleibt voll für trockene Wochen.' : 'Erst die Tonne leeren, dann Leitungswasser.') + '</span></div><button class="btn ghost" data-hose="' + (hoseTap() ? 'tonne' : 'hahn') + '">' + (hoseTap() ? 'Erst Tonne' : 'Nur Leitung') + '</button></div>' : ''); }).join(''); };
   // Plan und Baustelle: was zu tun ist, wann es fertig wäre
   const plan = (el) => {

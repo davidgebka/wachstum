@@ -67,7 +67,7 @@ Schriftstärken: 400, 600, 800. Ausnahmen sind nur der Druck, Schrift in gezeich
 ## Ein Name, ein Ort
 
 - Ein Beet heißt überall wie auf seinem Schild: `beetN(b)` als Name, `beetQ(b)` im Satz („Beet „Gemüsebeet““). Namen in der Landessprache tragen eine kleine deutsche Bedeutung (`beetDe` im Paket); die deutschen Aufgaben benutzen sie. Die Figur sagt den Namen in ihrer Sprache.
-- Oben links steht der Gartenname (Weltkarte) in einer Reihe mit den runden Knöpfen, darunter Tempo-Knopf und Wetter. Der Tempo-Knopf (`#tempoBtn`) zeigt, was gerade gilt, und geht Pause, Spielen, Schnell durch. Alle vier Tempi stehen im Bereich „Zeit“.
+- Oben links steht der Gartenname (Weltkarte) in einer Reihe mit den runden Knöpfen, darunter Tempo, Art zu gärtnern, Suche und Wetter. Das Tempo (`#tempoBtn`) sind drei Knöpfe nebeneinander: Pause, Spielen, Schnell; der geltende ist hervorgehoben. Der Modus-Knopf öffnet eine Auswahl mit je einem Satz (`modeDialog`). Alle vier Tempi stehen im Bereich „Zeit“.
 - Handy und Rechner haben dieselbe Oberfläche (seit `v0.81`): fünf Zeichen unten, darüber eine kurze Karte (`#kurz`), alles Weitere im Blatt. Neues wird einmal gebaut und nur anders gelegt:
   - **schmal** (`max-width:820px` und hochkant, `schmal`/`mq` im Code): Das Blatt kommt von unten und hat einen Griff.
   - **breit** (Rechner, Tablet, Handy quer): Die Zeichen stehen in einer kurzen Leiste unten in der Mitte, das Blatt schwebt rechts und schließt mit ×, Esc oder einem zweiten Klick. Der Garten rückt zur Seite (`vp.s`), Meldungen und die Figur sprechen oben in der Mitte.
@@ -81,7 +81,7 @@ Jedes Zeichen bedeutet überall dasselbe. Der Code schreibt das Wort in den Knop
 |---|---|
 | Haken | Fertig, erledigt. Grün: alles ist schon gespeichert |
 | × | Schließen, ohne dass etwas offen ist |
-| Vier Pfeile | an einen anderen Platz umsetzen |
+| Vier Pfeile | an einen anderen Platz verschieben |
 | Kreispfeil | drehen (rechts herum, gespiegelt links herum) |
 | Pfeil zurück | letzten Schritt rückgängig |
 | Würfel | neu würfeln |

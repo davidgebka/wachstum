@@ -234,12 +234,13 @@ const nbPick = (d0, d1) => {
   if (Object.keys(got).length) { refresh(true); save(); }
   return got;
 };
-// ---------- Rundgang: alle kleinen Pflichten auf einmal ----------
+// ---------- Rundgang („Alles pflegen“): alle kleinen Pflichten auf einmal ----------
 // Jeder Handgriff läuft über denselben Weg wie sein eigener Knopf (czRun → CMD); die Figur zeigt danach die Stationen nacheinander.
 // Ausgelassen wird, was eine Entscheidung braucht: säen, Bäume schneiden oder veredeln, reine Hinweise.
 // Mit Figur (Gärtnern, Mithilfe) bleiben auch Ernten und geplante Saaten beim Spieler (E30); dafür mäht der Rundgang die hohe Wiese mit.
 const rgIcon = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19c3-1 4-5 7-5s3 3 7 2" stroke="' + UIC.ertragMit + '" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="1 3.4"/><circle cx="5" cy="19" r="2.4" fill="' + UIC.ertragMit + '"/><path d="M19 4l1.6 3.4L24 8l-2.6 2.4.7 3.6L19 12.3 15.9 14l.7-3.6L14 8l3.4-.6z" fill="' + UIC.stern + '"/></svg>';
-const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && !zweckAkt(t.act) && !t.gut && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)) && !(isCozy() && (/^harvest/.test(t.act || '') || t.saat)));
+const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && t.act !== 'land' && !zweckAkt(t.act) && !t.gut && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)) && !(isCozy() && (/^harvest/.test(t.act || '') || t.saat)));
+const rgKurz = (t) => (/^harvest/.test(t.act || '') ? listK(t.ks.slice(0, 2).map(nmK)) + ' ernten' : t.line); // so heißt die Aufgabe in der Meldung danach
 const rgMaeht = () => isCozy() && !!mowCard();
 let rgQ = [], rgMow = false;
 ACT.czRund = () => {
@@ -250,7 +251,8 @@ ACT.czRund = () => {
     // gleiche Stelle nur einmal, höchstens sechs Stationen; Werkzeuge holt sie trotzdem
     const seen = new Set(); rgQ = an.filter((a) => { const k = a[0] ? Math.round(a[0].x * 2) + ',' + Math.round(a[0].z * 2) : '-'; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6); }
   rgMow = mow; // gemäht wird zum Schluss
-  toast('Rundgang: ' + (n ? n + (n === 1 ? ' Handgriff' : ' Handgriffe') + ' erledigt' + (n > n0 ? ', ' + (n - n0) + (n - n0 === 1 ? ' kam' : ' kamen') + ' unterwegs dazu' : '') : '') + (mow ? (n ? ', zum Schluss' : 'Jetzt') + ' wird gemäht' : '') + '.', null, null, 7000, true); // vor den Ziel- und Rezept-Meldungen, die der Rundgang auslöst
+  const bleibt = czTasksAll(d).filter((t) => !t.gut && !rgList(d).some((x) => x.key === t.key)).map(rgKurz);
+  toast((n ? n + (n === 1 ? ' Handgriff' : ' Handgriffe') + ' erledigt' : '') + (mow ? (n ? ', zum Schluss' : 'Jetzt') + ' wird gemäht' : '') + '.' + (bleibt.length ? ' Für dich ' + (bleibt.length === 1 ? 'bleibt' : 'bleiben') + ': ' + listK(bleibt.length > 3 ? bleibt.slice(0, 2).concat((bleibt.length - 2) + ' weitere') : bleibt) + '.' : ''), null, null, 7000, true); // vor den Ziel- und Rezept-Meldungen, die der Rundgang auslöst
   refresh(true);
 };
 const rgTick = () => { if ((!rgQ.length && !rgMow) || FIG.path.length || FIG.act || FIG.queue || !isCozy()) return; if (rgQ.length) vonSelbst(() => figDo(...rgQ.shift())); /* ein weiterer Schritt ist kein neuer Auftrag: die Kamera bleibt, wo man sie hingeschoben hat */ else { rgMow = false; if (rgMaeht()) startMow(); } };

@@ -9,8 +9,8 @@ const until = async (page, fn, ms, arg) => { const t0 = Date.now(); for (;;) { c
 // ein Feld wählen, auf dem nichts wächst, aber später etwas geplant ist
 const plannedFree = (page) => page.evaluate(() => window.__api.tx((o) => { const d = Math.floor(window.__st.day); const c = o.cells.find((c) => !o.phaseOf(c, d) && c.plan.some((p) => p.a > d)); return c ? { k: c.k, b: c.b.n } : null; }));
 const speed = (page) => page.evaluate(() => window.__st.speed);
-const uhr = async (page, v) => { for (let i = 0; i < 3 && (await speed(page)) !== v; i++) await page.click('#tempoBtn'); expect(await speed(page)).toBe(v); };
-// im Beet: der Tempo-Knopf oben wechselt reihum (der Bereich „Zeit“ führt zurück in den Garten)
+const uhr = async (page, v) => { await page.click('#tempoBtn [data-t="' + [0, 0.05, 1].indexOf(v) + '"]'); expect(await speed(page)).toBe(v); };
+// im Beet: die drei Tempo-Knöpfe oben (der Bereich „Zeit“ führt zurück in den Garten)
 // Tüten auf und zu; ist das Blatt nach dem Säen zu, führt „Mehr“ in der Kurzleiste zum Beet
 const tueten = async (page) => { const b = page.locator('[data-act=czPick]').first(); if (!(await b.isVisible())) await page.click('#kurz [aria-label="Alles zum Beet"]'); await b.click(); };
 // Cozy mit dem übernommenen Garten (Mitte Mai, Beete bepflanzt, einiges erst geplant)
@@ -100,7 +100,7 @@ test('Rundgang erledigt die kleinen Pflichten auf einmal, Entscheidungen bleiben
   const errors = await open(page);
   await cozy(page, { day: 175, chrAuto: 0 });
   await ruhe(page);
-  await expect(page.locator('.czRund')).toBeVisible();
+  await expect(page.locator('.czRund')).toBeVisible(); await expect(page.locator('#secPlant')).toContainText('Das machst du selbst'); // Pflege und eigene Entscheidungen stehen getrennt
   const before = await page.evaluate(() => window.__api.rg().length);
   expect(before).toBeGreaterThan(1);
   const a0 = await page.evaluate(() => window.__api.tx((o) => o.TACTS.length));
@@ -114,7 +114,7 @@ test('Rundgang erledigt die kleinen Pflichten auf einmal, Entscheidungen bleiben
   expect(await page.evaluate(() => window.__api.tx((o) => o.TACTS.length))).toBeGreaterThan(a0);
   // Schnitt am Baum ist eine Entscheidung und bleibt stehen
   expect(await page.evaluate(() => window.__api.tx((o) => o.TACTS.filter((e) => e.t === 'cut' && e.y === window.__st.year && e.d === 175).length))).toBe(0);
-  await expect(page.locator('#toast')).toContainText('Rundgang', { timeout: 15000 });
+  await expect(page.locator('#toast')).toContainText(/Handgriffe erledigt.*Für dich bleib/, { timeout: 15000 });
   // die Figur zeigt die Stationen nacheinander
   await page.waitForFunction(() => window.__fig().n > 0, null, { timeout: 8000 });
   expect(errors).toEqual([]);
@@ -268,7 +268,7 @@ test('Nach den Samentüten läuft die Zeit weiter; eine eigene Pause bleibt', as
   await tueten(page);
   await ruhe(page);
   expect(await speed(page)).toBe(0);
-  await expect(page.locator('#tempoBtn')).toHaveAttribute('aria-label', /Tempo: Pause/);
+  await expect(page.locator('#tempoBtn [aria-pressed=true]')).toHaveAttribute('aria-label', 'Pause');
   await uhr(page, 0.05);
   expect(await speed(page)).toBe(0.05);
   expect(errors).toEqual([]);

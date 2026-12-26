@@ -105,7 +105,7 @@ const plWerte = (c, P, d) => {
     h += '<div class="note">Tipp: In der Nahansicht lassen sich einzelne Triebe antippen.</div>';
   }
   return h + plAuf(P, 'werte', 'Genaue Werte der Pflanze', '<div class="grid4"><div class="m"><span>Höhe</span><b>' + Math.round(heightOf(lk) * 100) + ' cm</b></div><div class="m"><span>Wurzeltiefe</span><b>' + root + ' cm</b></div><div class="m"><span>Wärmesumme</span><b>' + gdd(p.a, d) + ' °Cd</b></div><div class="m"><span>Sonne heute</span><b>' + sun + '</b></div>' + nTiles(c, d, p) + '</div>' + nNote(c, d, p)
-    + '<div class="rel">' + (REL[p.k] || REL[c.ch] || []).map(([t, e]) => '<div><span>' + t + '</span><em style="color:' + EVC[e] + '">' + e + '</em></div>').join('') + '</div>');
+    + '<div class="rel">' + (REL[p.k] || REL[c.ch] || []).map(([t, e]) => '<div><span>' + t + '</span>' + (e === 'belegt' ? '' : '<em>' + (EVWORT[e] || e) + '</em>') + '</div>').join('') + '</div>' + wissenK());
 };
 const plSchritt1 = (c, P, d) => {
   const b = c.b, p = phaseOf(c, d), i = c.plan.indexOf(p), name = p ? p.n : (c.mulch ? 'Mulch' : 'Freies Feld');

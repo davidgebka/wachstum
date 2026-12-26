@@ -81,6 +81,6 @@ const refresh = (force, quiet, keepPanel) => {
   groundG.visible = propsG.visible = !solo;
   const sc = cells[st.sel]; selRing.position.set(sc.x, sc.h + 0.006, sc.z); selRing.visible = !quiet && sc.show;
   { const p = phaseOf(sc, Math.floor(d)), pi = p ? sc.plan.indexOf(p) : -1, y = pi >= 0 && sc.ys && sc.ys[pi]; spaceRing.visible = !quiet && sc.show && st.lvl !== 'garden' && !!p && !!SPC[p.k];
-    if (spaceRing.visible) { const r = Math.sqrt(SPC[p.k] * CELL * CELL / Math.PI); spaceRing.scale.set(r, r, 1); spaceRing.position.set(sc.x, sc.h + 0.008, sc.z); spaceRing.material.color.set(y && y.room < 0.85 ? SZAC.ringEng : SZAC.ringGut); } }
+    if (spaceRing.visible) { const r = Math.sqrt(SPC[p.k] * CELL * CELL / Math.PI); spaceRing.scale.set(r, r, 1); spaceRing.position.set(sc.x, sc.h + 0.008, sc.z); const a = y && y.room != null ? platzArt(sc, p, y.room) : ''; spaceRing.geometry = a === 'eng' ? ringStrich : ringGanz; spaceRing.material.color.set(a === 'eng' ? SZAC.ringEng : a ? SZAC.ringRand : SZAC.ringGut); } }
   if (!quiet && !keepPanel) { renderPanel(); updTitle(); }
 };

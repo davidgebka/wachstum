@@ -12,9 +12,9 @@ const nbSteck = (k) => {
   const b = PFLBUCH[k], baum = !CROP[k], w = WIN[k], da = !baum && st.seeds[k], z = [];
   if (baum) { const steht = GARD.trees.filter((t) => t.art === k).length; z.push(['Im Garten', steht ? steht + (steht > 1 ? ' Bäume' : ' Baum') : 'noch keiner'], ['Sorten', OSORT[k].map((s) => s.n).join(', ')]); }
   else {
-    const nb = COMPAT.filter((e) => e[0] !== e[1] && e.includes(k) && kultListe().includes(e[0] === k ? e[1] : e[0])), nn = (v) => nb.filter((e) => e[2] === v).map((e) => nmK(e[0] === k ? e[1] : e[0]) + ' (' + e[3] + ')').join(', ');
+    const nb = COMPAT.filter((e) => e[0] !== e[1] && e.includes(k) && kultListe().includes(e[0] === k ? e[1] : e[0])), nn = (v) => nb.filter((e) => e[2] === v).map((e) => nmK(e[0] === k ? e[1] : e[0]) + (EVWORT[e[3]] ? ' (' + EVWORT[e[3]] + ')' : '')).join(', ');
     z.push(['Familie', FAM[k]], [isPerennial(k) ? 'Anbau' : SOWN[k] ? 'Aussaat' : 'Pflanzung', isPerennial(k) ? 'mehrjährig' : fmt(w[0]) + ' bis ' + fmt(w[1])], ['Licht', nbLicht(k)], ['Wasser', nbWasser(k)]);
-    if (nn(1)) z.push(['Gute Nachbarn', nn(1)]); if (nn(-1)) z.push(['Schlechte Nachbarn', nn(-1)]); if (SEEDNOTE[k]) z.push(['Samen', SEEDNOTE[k]]); z.push(['Samensammlung', da ? 'dabei seit ' + da : 'kommt mit der ersten Ernte']);
+    if (nn(1)) z.push(['Gute Nachbarn', nn(1)]); if (nn(-1)) z.push(['Schlechte Nachbarn', nn(-1)]); if (SEEDNOTE[k]) z.push(['Samen', SEEDNOTE[k]]); if (REIF[k]) z.push(['Reif', REIF[k]]); z.push(['Samensammlung', da ? 'dabei seit ' + da : 'kommt mit der ersten Ernte']);
   }
   return '<button class="btn ghost" data-nbk="">‹ Alle Pflanzen</button><div class="nbKopf" style="--c:' + (baum ? OBST[k].col : COL[k] || UIC.kulturStandard) + '"><h3>' + esc(nbName(k)) + '</h3><i>' + esc(b.l) + '</i><span>Heimat: ' + esc(b.h) + '</span></div><p class="nbText">' + esc(b.t) + '</p><dl class="nbDl">' + z.map(([a, t]) => '<dt>' + a + '</dt><dd>' + esc(t) + '</dd>').join('') + '</dl>';
 };
@@ -91,7 +91,7 @@ const nbBody = (tab, x) => {
 const naturBuch = (tab, x) => {
   const q = NBALT[tab] || tab, t = nbTabs.some(([k]) => k === q) ? q : 'pflanzen';
   const nav = '<div class="nbTabs" role="tablist" aria-label="Gartenbuch">' + nbTabs.map(([k, lbl]) => '<button role="tab" data-nbt="' + k + '" aria-selected="' + (k === t) + '">' + lbl + '</button>').join('') + '</div>';
-  const h = '<div class="kicker">' + esc(REG.n) + ' · Jahr ' + jahrT(st.year) + '</div><h2 id="dlgT">Gartenbuch</h2>' + nav + '<div class="nbPane">' + nbBody(t, x) + '</div>';
+  const h = '<div class="kicker">' + esc(REG.n) + ' · Jahr ' + jahrT(st.year) + '</div><h2 id="dlgT">Gartenbuch</h2>' + nav + '<div class="nbPane">' + nbBody(t, x) + '</div>' + (t === 'pflanzen' ? wissenK() : '');
   modal(h, (el) => {
     dlg.classList.add('wide'); const auf = (s, fn) => el.querySelectorAll('[' + s + ']').forEach((b) => { b.onclick = () => fn(b.getAttribute(s)); });
     auf('data-nbt', (k) => naturBuch(k)); auf('data-nbk', (k) => naturBuch('pflanzen', k)); auf('data-nbz', (k) => naturBuch('pflanzen', k)); auf('data-nbm', (m) => naturBuch('kalender', +m));

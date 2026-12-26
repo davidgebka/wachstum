@@ -30,7 +30,10 @@ $('#sunR').oninput = (e) => { st.hour = +e.target.value; const h = Math.floor(st
 // ---------- Titel ----------
 const esc = (t) => String(t).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const pct = (v) => Math.round(v * 100) + ' %';
-const ok = (t) => ' <em style="font-style:normal;font-weight:800;white-space:nowrap;color:' + EVC[t] + '">Beleglage: ' + t + '</em>';
+// Wie gut ist das gesichert? Die Einstufung steht an jeder Aussage im Code. Zu lesen ist sie nur, wo sie für die Entscheidung zählt (Spieletest 7, Punkt 108); den Rest erklärt „Woher wissen wir das?“.
+const EVSATZ = { Überlieferung: 'Alte Gärtnerregel, nicht sicher bewiesen.', schwach: 'Dafür gibt es bisher nur schwache Hinweise.' };
+const ok = (t) => (EVSATZ[t] ? ' <em class="evS">' + EVSATZ[t] + '</em>' : '');
+const wissenK = () => '<button class="wissenK" data-act="wissen">Woher wissen wir das?</button>';
 const updTitle = () => {
   const b = BEDS[st.bed], tr = st.lvl === 'garden' ? treeSel() : null;
   // deutlicher Weg zurück: in jeder herangezoomten Ansicht und bei einem gewählten Baum
@@ -49,7 +52,7 @@ const updDate = () => {
   const d = Math.floor(st.day), [dd, m] = dm(d), b = BEDS[st.bed];
   const r = WX.rain[dI(d)], tx = WX.tmax[dI(d)], tn = WX.tmin[dI(d)], wx = fmtDeg(tx) + ' °C' + (tn < 0.5 ? '<span class="grDat"> / Nacht ' + fmtDeg(tn) + ' °C</span>' : '') + ', ' + (r >= 0.5 ? wxWord(r, tx) + ' ' + r.toFixed(0) + ' mm' : 'trocken') + (THAUS ? '<span class="grDat"> · drinnen ' + fmtDeg(thDrinnen(dI(d))[0]) + ' °C</span>' : '');
   // genau zwei Zeilen (Tag, Wetter), damit nichts springt, wenn sich das Wetter ändert
-  $('#dateLine').innerHTML = '<span class="dZ">' + wdOf(st.year, d) + ' ' + dd + '. ' + (MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + jahrZ(jahrVon(st.year, m)) + '</span><span class="dZ">' + wx + '</span>';
+  $('#dateLine').innerHTML = '<span class="dZ"><span class="dW">' + wdOf(st.year, d) + ' </span>' + dd + '. ' + (MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + jahrZ(jahrVon(st.year, m)) + '</span><span class="dZ">' + wx + '</span>';
   const bd = $('#badge'), t = tod(); bd.style.display = d === t ? 'none' : 'block';
   bd.textContent = st.year > HEUT.y ? 'Plan · Gartenjahr ' + jahrT(st.year) : st.year < HEUT.y ? 'Rückblick · ' + jahrT(st.year) : d > t ? 'Vorschau · ' + (d - t) + (d - t === 1 ? ' Tag' : ' Tage') + ' voraus' : 'Rückblick · vor ' + (t - d) + (t - d === 1 ? ' Tag' : ' Tagen');
 };
@@ -193,7 +196,7 @@ const renderGarden = (d) => {
   const tasks = tasksAt(d);
   h += '<h3>Aufgaben diese Woche</h3>' + (tasks.length ? '<ul class="tasks">' + tasks.map((t) => '<li' + (t.done ? ' class="done"' : '') + '><span class="czIco">' + moodSVG(czTaskOf(t).icon, 30) + '</span><div><span>' + t.t + '</span><small>' + (t.n && !t.done ? '<b class="eilt">eilt</b> · ' : '') + esc(aufgWo(t)) + (t.e != null && t.e < 366 && t.e >= d ? ' · bis ' + fmt(t.e) : '') + '</small></div><button class="tick" data-act="taskDone" data-k="' + esc(t.key) + '" data-t="' + esc(t.t) + '" data-b="' + (t.bs ? t.bs.join(',') : t.b >= 0 && BEDS[t.b] ? BEDS[t.b].id : '') + '" data-a="' + (t.act || '') + '" data-tr="' + (t.tr || '') + '" aria-pressed="' + t.done + '" aria-label="' + (t.done ? 'Erledigt, zurücknehmen: ' : 'Als erledigt abhaken: ') + esc(t.t) + '"></button></li>').join('') + '</ul>' : '<div class="note">Nichts Dringendes. Zeit für eine Tasse Tee im Garten.</div>');
   // Dieselben Handgriffe wie in Gärtnern (B3): die Stufen unterscheiden sich in der Tiefe, nicht darin, was geht
-  h += '<div class="btnrow"><button class="btn ghost" data-act="czRund"' + (rgList(d).length ? '' : ' disabled') + '>Rundgang</button><button class="btn ghost" data-act="czWish">Wünsche</button>' + (hasLawn() ? '<button class="btn ghost" data-act="czMow">' + WTXT().tun + '</button>' : '') + '</div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="czRund"' + (rgList(d).length ? '' : ' disabled') + '>Alles pflegen</button><button class="btn ghost" data-act="czWish">Wünsche</button>' + (hasLawn() ? '<button class="btn ghost" data-act="czMow">' + WTXT().tun + '</button>' : '') + '</div>';
   h += fcStrip(d);
   if (d >= seas('jahrAbschlussVon')) h += actRow('Gartenjahr abschließen', 'Bilanz ziehen und das Jahr ' + jahrT(st.year + 1) + ' planen. Der Boden merkt sich Stickstoff und Fruchtfolge.', 'nextYear', 'Nächstes Jahr');
   return h;

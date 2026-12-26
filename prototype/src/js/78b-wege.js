@@ -15,7 +15,7 @@ const WEGE = {
   baumPflanzen: { g: [['ort', 'Schuppenmenü'], ['liste', 'Gartenkarte „Baum pflanzen“'], ['liste', 'Mehr: Garten bearbeiten']], p: [['ort', 'Schuppenmenü'], ['liste', 'Panelknopf „Obstbaum pflanzen“'], ['liste', 'Garten bearbeiten']] },
   maehen: { g: [['ort', 'Schuppenmenü „Rasen mähen“'], ['liste', 'Gartenkarte „Mähen“']], p: [['liste', 'Panelknopf „Rasen mähen“']] },
   wuensche: { g: [['liste', 'Gartenkarte „Wünschen“']], p: [['liste', 'Panelknopf „Wünsche“']] },
-  rundgang: { g: [['liste', 'Gartenkarte „Rundgang“']], p: [['liste', 'Panelknopf „Rundgang“']] },
+  rundgang: { g: [['liste', 'Gartenkarte „Alles pflegen“']], p: [['liste', 'Panelknopf „Alles pflegen“']] },
   tagebuch: { g: [['liste', 'Mehr: Tagebuch']], p: [['liste', 'Panelknopf „Tagebuch“']] },
   fruchtfolge: { g: [['liste', 'Mehr: Fruchtfolge']], p: [['liste', 'Panelknopf „Fruchtfolge“']] },
   gartenbau: { g: [['liste', 'Mehr: Garten bearbeiten']], p: [['liste', 'Panelknopf „Garten bearbeiten“']] },

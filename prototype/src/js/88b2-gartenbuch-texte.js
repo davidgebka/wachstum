@@ -60,6 +60,18 @@ const PFLBUCH = kat('PFLBUCH', {
   l: { l: 'Zea mays convar. saccharata', h: 'Mexiko', t: 'Oben sitzen die männlichen Blüten, die Kolben sind die weiblichen. Jeder Faden führt zu einem Korn: Bleibt er unbestäubt, fehlt dort das Korn.' }
 });
 // Was eine Region über eine Pflanze anders weiß (REG.pflText): Art, Herkunft, Text, s = Samenhinweis
+// Woran man in echt sieht, dass es Zeit zum Ernten ist (Spieletest 7, Punkt 97). Quellen in docs/modell.md, „Reife“; ohne Quelle kein Eintrag
+const REIF = kat('REIF', {
+  T: 'rundum ausgefärbt', b: 'ganze Triebspitzen, bevor es blüht', B: 'Hülsen so dick wie ein Bleistift, sie brechen knackig', K: 'so groß wie ein Tennisball, größer wird er holzig', C: 'oben 2 bis 3 cm dick', Z: 'das Laub ist umgeknickt',
+  S: 'große Blätter ab 10 bis 15 cm Länge', P: 'das Kraut ist braun und abgestorben', Q: 'der Stiel ist verholzt, der Fingernagel ritzt die Schale nicht mehr', R: 'ausgefärbt und leicht glasig', L: 'der Schaft ist 1 bis 4 cm dick', E: 'die Rosette ist groß und innen hell',
+  U: 'jung, Salatgurken mit 15 bis 20 cm', Y: 'jung, mit 15 bis 20 cm', W: 'der Stiel löst sich leicht von der Frucht', D: '1 bis 5 cm dick, größer werden sie pelzig', N: 'große Blätter ab 10 bis 15 cm Länge', J: 'die äußeren Stiele zuerst, ab 8 bis 12 cm', A: 'immer die äußeren Blätter zuerst',
+  H: 'die Hülse ist noch grün, die Erbsen zeichnen sich ab', V: 'die Knolle ist 3 bis 5 cm dick', I: 'volle Größe, dann ausgefärbt', c: 'am besten kurz vor der Blüte', t: 'weiche Triebspitzen, kurz vor der Blüte', s: 'junge, weiche Blätter von den Spitzen', m: 'Triebspitzen von 10 bis 15 cm, vor der Blüte',
+  h: 'ab dem zweiten Jahr die dicksten Stangen, herausdrehen statt schneiden', u: 'von Oktober bis in den Frühling, solange der Boden offen ist', q: 'kräftig gefärbt, sie löst sich leicht vom Zapfen', l: 'die Fäden sind braun und trocken, die Körner geben milchigen Saft', a: 'die Knospe ist 5 bis 10 cm groß und noch fest geschlossen',
+  f: 'die Knolle ist 5 bis 8 cm dick', e: 'die Schale glänzt noch, matte Früchte schmecken bitter', o: 'vor, während und nach der Blüte', d: 'die Blätter sind länger als 20 cm', y: 'die Hülsen sind prall, grün und 5 bis 8 cm lang', i: 'Blätter, bevor sich Blütenknospen zeigen', 'ü': 'der Kopf ist fest', 'é': 'volle Größe, dann ausgefärbt und glänzend',
+  'ó': '10 bis 13 cm dick, am besten nach dem ersten leichten Frost', 'á': 'immer die äußeren Blätter zuerst', 'ò': 'äußere Blätter mit 20 bis 25 cm', 'è': 'jung, mit 5 bis 8 cm, sonst wird sie holzig', 'ì': 'kurz vor dem ersten Frost', 'ñ': 'die Rückseite des Korbs ist gelbbraun', 'õ': 'die Frucht füllt ihre Hülle ganz aus',
+  'ã': 'die Körner rieseln, wenn man den Blütenstand reibt', 'ï': 'die meisten Blütenblätter sind abgefallen, die Hüllen braun', 'ç': '10 bis 15 cm groß, die Schale noch zart', 'ë': 'junge Triebe und zarte Blätter'
+});
+if (REG.reif) Object.assign(REIF, REG.reif);
 Object.entries(REG.pflText || {}).forEach(([k, o]) => { if (PFLBUCH[k]) PFLBUCH[k] = Object.assign({}, PFLBUCH[k], o); if (o.s) SEEDNOTE[k] = o.s; });
 const TIERBUCH = [
   ['Regenwurm', 'Zieht Laub in den Boden und verwandelt es in Krümel, die Wasser und Nährstoffe halten. Seine Gänge lüften die Erde. Unter Mulch fühlt er sich am wohlsten.'],

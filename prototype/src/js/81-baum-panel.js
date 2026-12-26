@@ -108,7 +108,7 @@ const renderTree = (t, d) => {
   const r = TSIM[t.id], sp = OBST[t.art], v = sortOf(t.art, t.v), ul = ulOf(t.art, t.ul), G = groupsAt(t, d), geo = treeGeoAt(t, d);
   if (tGrp >= G.length || G[tGrp].L <= 0.03) tGrp = G.findIndex((g) => g.L > 0.03);
   let h = '<div class="kicker">' + sp.baum + ' · ' + t.s.age + ' Jahre · Unterlage ' + esc(ul.n) + '</div><h2>' + esc(treeName(t)) + '</h2>';
-  h += '<p class="tstage">' + esc(treeStage(t, d)) + '</p><div class="btnrow"><button class="btn ghost" data-act="treeMove" data-id="' + t.id + '">Umsetzen</button></div>';
+  h += '<p class="tstage">' + esc(treeStage(t, d)) + '</p><div class="btnrow"><button class="btn ghost" data-act="treeMove" data-id="' + t.id + '">Verschieben</button></div>';
   if (!r) return h;
   const hk = r.grp.reduce((a, q) => a + q.kg * cl01((d - q.hw[0]) / Math.max(1, q.hw[1] - q.hw[0])), 0);
   h += '<div class="grid4"><div class="m"><span>Ernte ' + jahrT(st.year) + (isFut(d) || d < Math.max(...r.grp.map((q) => q.hw[1])) ? ' (erwartet)' : '') + '</span><b>' + kg(r.kg) + ' kg</b></div>'
@@ -152,7 +152,7 @@ const pollBox = (t, r) => {
   if (v.sf < 1) h += dn.length ? 'Pollenspender im Garten: ' + dn.map(esc).join(', ') + '. ' : 'Im Garten blüht keine passende Sorte zur selben Zeit; die Bienen bringen Pollen aus Nachbargärten mit, etwa ' + pct(sp.neigh) + ' Ansatz. ';
   h += 'In der Blüte waren ' + (r.fly || 0) + ' von ' + (r.bloomDays || 0) + ' Tagen gutes Flugwetter für Bienen (ab ' + (GARD.hotel ? '11 °C mit Mauerbienen' : '13 °C') + ').' + ok('belegt') + '</div>';
   if (!GARD.hotel && gabEs('hotel')) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="hotel">Nisthilfe für Mauerbienen aufhängen</button></div>';
-  if (!GARD.nest && GIBT.nest && sp.wick) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="nest"' + (GARD.build ? ' disabled' : '') + '>Nistkasten für ' + rolePl('laus') + ' ' + (GARD.ups && GARD.ups.bench ? 'an der Werkbank bauen' : 'aufhängen') + '</button></div>' + (GARD.build ? '<p class="sperr">Erst muss die andere Baustelle fertig sein.</p>' : '');
+  if (!GARD.nest && GIBT.nest && sp.wick) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="nest"' + (GARD.build ? ' disabled' : '') + '>Nistkasten für ' + rolePl('laus') + ' ' + (GARD.ups && GARD.ups.bench ? 'an der Werkbank bauen' : 'aufhängen') + '</button></div>' + (GARD.build ? '<p class="sperr">' + esc(bauGrund()) + '</p>' : '');
   return h;
 };
 const graftBox = (t, d, G) => {
@@ -252,7 +252,7 @@ const scabNote = (t, d, geht) => {
 ACT.czResist = (el) => { pArt = el.dataset.art; pV = el.dataset.v; pUl = ''; treeChoose(); };
 const czTree = (t, d) => {
   const r = TSIM[t.id], m = treeMood(t, d), q = Math.floor(d), sp = OBST[t.art];
-  let h = czHead(d) + '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + esc(treeName(t)) + '</b><button class="btn ghost" data-act="treeMove" data-id="' + t.id + '">Umsetzen</button></div>';
+  let h = czHead(d) + '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + esc(treeName(t)) + '</b><button class="btn ghost" data-act="treeMove" data-id="' + t.id + '">Verschieben</button></div>';
   const stars = r ? starsN(r.capKg > 0 ? Math.min(1, r.kg / (0.7 * r.capKg)) : 0) : -1;
   h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + esc(treeShort(t)) + '</b><span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' + (t.s.age + 1 >= ulOf(t.art, t.ul).ff ? starSVG(stars) : '') + '<span class="czSt">' + esc(treeStage(t, d)) + '</span>' + (st.lupe ? '<small>' + esc(m.why) + (r ? ' · Ernte ' + kg(r.kg) + ' kg' : '') + '</small>' : '') + '</div></div>';
   // Pflege: dieselben Prüfungen wie im Planungsmodus, nur was heute geht

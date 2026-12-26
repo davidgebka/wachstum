@@ -38,7 +38,7 @@ Object.assign(STYLE.stile.klassisch, {
     // 66-getier.js
     fassLeer: 0x2b383c, fassDeckel: 0x3c6c8a,
     // 65-aktualisieren.js
-    ringEng: 0xd9761f, ringGut: 0x2f7a3f,
+    ringEng: 0xd9761f, ringRand: 0xe0b03a, ringGut: 0x2f7a3f,
     // 93-wiese.js
     blumeWeiss: 0xffffff, blumeGelb: 0xf6e27a, blumeLila: 0xb9a3e3, blumeRosa: 0xf2a7c3, wieseGruen: 0x6f9e4c, wieseHoch: 0xcfc27c, wieseDuerr: 0x9a8a5a,
     // 70-kamera.js

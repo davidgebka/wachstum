@@ -390,6 +390,8 @@ const selRing = (() => { const o = CELL / 2 - 0.006, i = o - 0.018, sh = new THR
 scene.add(selRing);
 // Platzbedarf der gewählten Pflanze als Kreis (Fläche wie empfohlener Abstand)
 const spaceRing = new THREE.Mesh(new THREE.RingGeometry(0.94, 1, 56), new THREE.MeshBasicMaterial({ color: SZC.ringGut, transparent: true, opacity: 0.8, depthWrite: false }));
+// Zu eng: derselbe Kreis gestrichelt, damit er nicht nur an der Farbe zu erkennen ist
+const ringGanz = spaceRing.geometry, ringStrich = ringGanz.clone(); ringStrich.setIndex([...ringGanz.index.array].filter((_, i) => Math.floor(i / 6) % 4 < 2));
 spaceRing.rotation.x = -Math.PI / 2; spaceRing.visible = false; scene.add(spaceRing);
 // Sonne
 const sunVec = (s) => new THREE.Vector3(Math.sin(s.az) * Math.cos(s.el), Math.sin(s.el), -Math.cos(s.az) * Math.cos(s.el));

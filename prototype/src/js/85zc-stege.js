@@ -3,7 +3,7 @@
 const STEGSCHRITTE = [['any', 1, 'Stämme spalten'], ['any', 1, 'Über den Kanal legen']];
 const stegOrt = (s) => { const q = querVon(s); return q ? { x: q.x0 - 0.15, z: q.z, look: { x: q.x, z: q.z } } : kanuPlatz(); };
 const stegFreiKanal = () => { const S = kanalPlan().streifen, L = GARD.stege || []; return S.slice(1).some((q, i) => L.filter((s) => s.i === i).length < STEGMAX); };
-const stegNein = () => (GARD.build ? (GARD.build.k === 'steg' ? 'Eine Brücke entsteht gerade.' : 'Erst muss die andere Baustelle fertig sein.') : !stegFreiKanal() ? 'Über jeden Kanal führen schon genug Brücken.' : '');
+const stegNein = () => (GARD.build ? (GARD.build.k === 'steg' ? 'Eine Brücke entsteht gerade.' : bauGrund()) : !stegFreiKanal() ? 'Über jeden Kanal führen schon genug Brücken.' : '');
 // Platz am nächsten Kanal; an beiden Enden müssen Beete, Bäume und Möbel den Weg frei lassen
 const stegPlatzAt = (x, z) => {
   const S = kanalPlan().streifen, L = GARD.stege || []; let i = -1; S.slice(1).forEach((q, k) => { if (Math.abs(x - (S[k].x1 + q.x0) / 2) < KAN.kanal / 2 + 0.5) i = k; });

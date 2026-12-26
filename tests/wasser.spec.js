@@ -248,7 +248,7 @@ test('„Mehr Wasser“ während einer Baustelle: Grund steht einmal oben, Text 
   await expect(page.locator('#waBox [data-bw]')).toHaveCount(1); await expect(page.locator('#waBox [data-bw]')).toContainText('Gerade wird gebaut: ');
   const Z = await page.evaluate(() => { const D = document.querySelector('#dlgIn').getBoundingClientRect(); return [...document.querySelectorAll('#waBox .act')].filter((z) => z.querySelector('[data-ub]')).map((z) => { const b = z.querySelector('button'), q = b.getBoundingClientRect(), p = z.querySelector('p').getBoundingClientRect(); return { t: b.textContent, zu: b.disabled, p: p.width, frei: q.top >= p.bottom - 1, drin: q.right <= D.right }; }); });
   expect(Z.length).toBeGreaterThan(0);
-  for (const z of Z) { expect(z.t).toMatch(/^Bauen, \d+ Tage?$/); expect(z.zu).toBe(true); expect(z.p).toBeGreaterThan(220); expect(z.frei && z.drin).toBe(true); }
+  for (const z of Z) { expect(z.t).toMatch(/^Frei ab \d+\. /); expect(z.zu).toBe(true); expect(z.p).toBeGreaterThan(220); expect(z.frei && z.drin).toBe(true); }
   expect(errors).toEqual([]);
 });
 

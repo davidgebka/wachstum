@@ -3,9 +3,10 @@ CMD.land = () => { if (!landOffen() || GARD.build || landSchlamm()) return false
 // Manche Abschnitte brauchen Schlamm vom Kanal (vierte Angabe im Schritt): was davon noch fehlt, in Litern
 const landSchlamm = () => { const l = schlammAn() && !landFertig() ? landDef().schritte[landStand()][3] || 0 : 0; return Math.max(0, Math.ceil(l - heapLeft(today()))); };
 // Abschnitt fertig (aus buildFinish)
+// Die Arbeit läuft von selbst durch alle Abschnitte (Spieletest 7, Punkt 116). Nur wenn Schlamm fehlt, wartet sie und steht so lange als Aufgabe da
 const landSchritt = () => {
   const E = landDef(); if (!E || landFertig()) return; GARD.land.n++;
-  if (landStand() < LANDZAHL) { landTick(); toast(E.schritte[landStand() - 1][2] + ': geschafft. Als Nächstes: ' + E.schritte[landStand()][2] + '.', () => landDialog(), 'Weiter'); return; }
+  if (landStand() < LANDZAHL) { landTick(); const an = CMD.land(); toast(E.schritte[landStand() - 1][2] + ': geschafft. ' + (an ? 'Weiter geht es mit: ' + E.schritte[landStand()][2] + '.' : 'Für den nächsten Schritt fehlen ' + landSchlamm() + ' l Schlamm.'), () => landDialog(), 'Ansehen'); return; }
   packGarden(); const [dx, dz] = landDazu(); undoStack.length = 0; if (KAN && E.wald) { const q = kanalPlan().streifen.slice(-1)[0]; [0.35, 0.75].forEach((v) => (GARD.wald = GARD.wald || []).push({ k: E.wald, x: +(q.x0 + 0.2).toFixed(2), z: +(q.z0 + (q.z1 - q.z0) * v).toFixed(2), y: st.year, d: today() })); } applyGarden(false); landTick();
   FIG.x += dx; FIG.z += dz; FIG.path = []; FIG.queue = null; buildGrid();
   if (E.bild === 'insel') goal('insel');
@@ -13,6 +14,10 @@ const landSchritt = () => {
 };
 // Arbeitsplatz am Rand zum neuen Land
 const landPlatz = () => { if (KAN) return { x: GARD.lawn.w / 2 - 0.5, z: kanalPlan().u - 0.5 }; const L = GARD.lawn, o = landDef() && landDef().seite === 'O'; return { x: o ? L.w / 2 - 0.5 : -0.15, z: o ? 0.6 : -0.2 - L.d / 2 + 0.9 }; };
+// Aufgabe, solange die angefangene Erweiterung stillsteht (Schlamm fehlt oder angehalten)
+const landTasks = () => (landDef() && landOffen() && !landFertig() && landStand() > 0 && !GARD.build ? [{ key: 'land|' + landStand(), b: -1, act: 'land', icon: 'ok', btn: landSchlamm() ? 'Ansehen' : 'Weiter', w: 2.5, sig: 'land|' + landStand(), line: 'Grundstück erweitern: ' + landDef().schritte[landStand()][2] + ', Schritt ' + (landStand() + 1) + ' von ' + LANDZAHL + (landSchlamm() ? '. Es fehlen ' + landSchlamm() + ' l Schlamm' : '') }] : []);
+// Karte, solange gearbeitet wird: wie weit, und bei Frost oder Regen, worauf sie wartet
+const landKarte = () => { const B = GARD.build; if (!B || B.k !== 'land') return ''; const r = buildNow(), n = landStand(); return '<div class="czCard"><span class="czIco">' + moodSVG('ok', 34) + '</span><p>Grundstück erweitern: ' + esc(landDef().schritte[n][2]) + '<small>Schritt ' + (n + 1) + ' von ' + LANDZAHL + (r && r.wait ? '. ' + esc(r.wait) : '') + '</small></p>' + tunKnopf('Ansehen', 'data-act="land"') + '</div>'; };
 const landZeile = () => (landFertig() ? landDef() ? landDef().n + ' gehört dazu' : '' : !landOffen() ? stufWort(NEUES.land.s) : GARD.build && GARD.build.k === 'land' ? buildLine(GARD.build) : (landMal() > 1 ? 'Insel ' + (landDa() + 1) + ' von ' + landMal() + ', ' : '') + landStand() + ' von ' + LANDZAHL + ' Abschnitten geschafft');
 const landDialog = () => {
   const E = landDef(); if (!E) return;
@@ -20,10 +25,10 @@ const landDialog = () => {
   const liste = '<ol class="bSteps">' + E.schritte.map(([r, t, name], i) => '<li' + (i < n ? ' style="opacity:.6"' : '') + '>' + (i === n && !fertig ? '<b>' + esc(name) + '</b>' : esc(name)) + ' <small>' + (i < n ? 'geschafft' : t + ' Tage' + (BRULE[r] ? ', ' + BRULE[r] : '')) + '</small></li>').join('') + '</ol>';
   modal('<div class="kicker">Grundstück erweitern</div><h2 id="dlgT">' + esc(E.n) + '</h2><p>' + esc(E.t) + '</p>' + (landMal() > 1 && !fertig ? '<p><b>Insel ' + (landDa() + 1) + ' von ' + landMal() + '</b></p>' : '') + liste
     + (fertig ? '<div class="note">Alles geschafft: Das Land gehört zu deinem Garten.</div>' : !landOffen() ? '<div class="note">Nach der ersten Saison geht es los, ab dem zweiten Gartenjahr.</div>'
-      : an ? '<div class="note bNow">' + esc(buildLine(B)) + '</div><div class="btnrow"><button class="btn ghost" data-l="stop">Abschnitt abbrechen</button></div>'
+      : an ? '<div class="note bNow">' + esc(buildLine(B)) + '</div><div class="btnrow"><button class="btn ghost" data-l="stop">Anhalten</button></div>'
       : B ? '<div class="note bNow">Erst muss die andere Baustelle fertig werden. ' + esc(buildLine(B)) + '</div>'
       : landSchlamm() ? '<div class="note bNow">Dafür fehlen noch ' + landSchlamm() + ' l Schlamm. Schöpf ihn aus dem Kanal.</div><div class="btnrow"><button class="btn" data-act="kanal">Zum Kanal</button></div>'
-      : '<div class="note">' + (s[3] ? 'Dafür braucht es ' + s[3] + ' l Schlamm. ' : '') + (eta ? 'Fertig wäre der Abschnitt am ' + fmt(eta) + '.' : 'Dieses Jahr wird der Abschnitt nicht mehr fertig.') + '</div><div class="btnrow"><button class="btn" data-l="los">' + esc(s[2]) + '</button></div>'),
+      : '<div class="note">' + (s[3] ? 'Dafür braucht es ' + s[3] + ' l Schlamm. ' : '') + (eta ? 'Fertig wäre der Abschnitt am ' + fmt(eta) + '.' : 'Dieses Jahr wird der Abschnitt nicht mehr fertig.') + (n ? '' : ' Danach geht es von selbst mit dem nächsten weiter.') + '</div><div class="btnrow"><button class="btn" data-l="los">' + esc(s[2]) + '</button></div>'),
   (el) => {
     const zu = (f) => { dlgClose = null; dlg.close(); f(); refresh(true); }, a = el.querySelector('[data-l=los]'), b = el.querySelector('[data-l=stop]');
     if (a) a.onclick = () => zu(() => { if (CMD.land()) toast(E.schritte[n][2] + ': Morgen geht es los.'); });

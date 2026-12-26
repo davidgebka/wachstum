@@ -93,7 +93,7 @@ test.describe('A2 gleiche Regel auf allen Wegen', () => {
 });
 
 // Eine geladene Seite für alle Wortprüfungen
-test('Wörter: Nisthilfe, Versetzen, Vesper machen, Verben auf den Karten, Samentüten und Ziele, Nahansicht, ‹ Garten', async ({ page }) => {
+test('Wörter: Nisthilfe, Verschieben, Vesper machen, Verben auf den Karten, Samentüten und Ziele, Nahansicht, ‹ Garten', async ({ page }) => {
   test.setTimeout(90000);
   const errors = await open(page);
   // Planen: Nisthilfe am Baum, Bücher, Nahansicht
@@ -124,11 +124,11 @@ test('Wörter: Nisthilfe, Versetzen, Vesper machen, Verben auf den Karten, Samen
   const t = await page.locator('.czCard .czGo').evaluateAll((L) => L.map((b) => b.getAttribute('aria-label')));
   expect(t.length).toBeGreaterThan(0);
   for (const x of t) expect(['Machen', 'Gut', ''], x).not.toContain(x.trim());
-  await expect(page.locator('#secPlant')).toContainText('Aufgaben heute');
-  // Objektmenüs: Versetzen für Scheuche, Teich und Wasserschale, Umsetzen nur beim Kompost; die Figur macht Vesper, die Zeit Pause
+  await expect(page.locator('#secPlant')).toContainText(/Aufgaben heute|Das machst du selbst/);
+  // Objektmenüs: Verschieben für Scheuche, Teich und Wasserschale, Umsetzen nur beim Kompost; die Figur macht Vesper, die Zeit Pause
   await page.evaluate(() => { window.__api.cmd('scare', 4.5, -3.5); window.__api.cmd('pond', { x: 4.5, z: 3.5, size: 'mittel', kind: 'natur' }); window.__api.cmd('bath', { x: -4, z: 4 }); });
   const menu = async (k) => { await page.evaluate((k) => window.__api.objOpen(k), k); await expect(page.locator('#objMenu')).toBeVisible(); return page.locator('#objMenu').innerText(); };
-  for (const k of ['scare', 'pond', 'bath']) { const m = await menu(k); expect(m, k).toContain('Versetzen'); expect(m, k).not.toContain('Umsetzen'); }
+  for (const k of ['scare', 'pond', 'bath']) { const m = await menu(k); expect(m, k).toContain('Verschieben'); expect(m, k).not.toContain('Umsetzen'); }
   expect(await menu('heap')).toContain('Umsetzen');
   const f = await menu('fig'); expect(f).toContain('Vesper machen'); expect(f).not.toContain('Pause machen');
   expect(await page.locator('.tempo button').first().textContent()).toBe('Pause');
@@ -172,7 +172,7 @@ test.describe('A5 Tutorial', () => {
     expect(await page.locator('.czCard .czGo[data-a="T:hotel"]').first().getAttribute('class')).toContain('gesperrt');
     expect(await page.locator('[data-act=czRund]').getAttribute('class')).toContain('gesperrt');
     await page.evaluate(() => document.querySelector('[data-act=czRund]').click());
-    await expect(page.locator('#toast')).toContainText('Das kommt im Tutorial: Rundgang');
+    await expect(page.locator('#toast')).toContainText('Das kommt im Tutorial: Alles pflegen');
     // Zeit und Vorspulen bleiben frei
     expect(await page.locator('.tempo button:not(.gesperrt)').count()).toBeGreaterThanOrEqual(4);
     // neu gezeichnete Karten sind sofort gesperrt, nicht erst ein Bild später
@@ -692,7 +692,7 @@ test.describe('am Handy', () => {
     // Hammer, dann der Eintrag: Der Editor muss wirklich im Bild sein, ein zweites Mal schaltet nicht aus
     for (let i = 0; i < 2; i++) { await page.evaluate(() => document.querySelector('#tBauen').click()); await page.locator('#dlg button', { hasText: 'Gartengröße bearbeiten' }).tap(); await expect(page.locator('#gName')).toBeInViewport(); }
     await page.tap('[data-act=geditEnde]'); await expect(page.locator('#gName')).toHaveCount(0);
-    const L = []; for (let i = 0; i < 4; i++) { await page.tap('#modeBtn'); L.push((await page.textContent('#toast')).split(':')[0]); await page.waitForFunction(() => !document.querySelector('#modeBtn').classList.contains('wartet')); }
+    const L = []; for (const m of ['watch', 'hilf', 'cozy', 'plan']) { await page.tap('#modeBtn'); await page.tap('.mdB[data-md=' + m + ']'); L.push((await page.getAttribute('#modeBtn', 'aria-label')).match(/Gärtnern|Mithilfe|Planen|Zuschauen/)[0]); }
     expect(L.sort()).toEqual(['Gärtnern', 'Mithilfe', 'Planen', 'Zuschauen']); expect(errors).toEqual([]);
   });
 });

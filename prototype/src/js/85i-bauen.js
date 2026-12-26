@@ -12,7 +12,7 @@ CMD.hose = (v) => { if (v === 'tonne' && hahnOn()) GARD.hose = 'tonne'; else del
 const buildName = (B) => (B.k === 'steg' ? 'Brücke über den Kanal' : B.k === 'platz' ? REG.vorrat.platz[B.art][0] : B.k === 'tisch' ? TISCHG[B.s].n + ' am Zaun' : B.k === 'deko' ? dekoBauName(B) : B.k === 'wand' ? 'Wandbild' : B.k === 'hoch' ? hochBauName(B) : B.k === 'robo' ? ROBO[B.robo.k].n : B.k === 'arm' ? armBauName(B) : B.k === 'form' ? formBauName(B) : B.k === 'huelle' ? hBauName(B) : B.k === 'stall' ? NUTZ[B.nutz.k].bau || 'Stall für ' + NUTZ[B.nutz.k].n : B.k === 'land' ? landDef().n : B.k === 'kit' ? 'Umbau ' + SHN().am : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
 const buildFinish = () => {
   const B = GARD.build; if (!B) return; const was = buildName(B); delete GARD.build;
-  if (B.k !== 'up' || B.on) jourBau(figN() + ' hat gebaut: ' + was + '.', B.k === 'steg' ? stegOrt(B.steg) : B.k === 'platz' ? shedVorn() : B.k === 'tisch' ? tischOrt() : B.k === 'deko' ? dekoBauOrt(B) : B.k === 'wand' ? wandOrt() : B.k === 'hoch' ? hochBauOrt(B) : B.k === 'robo' ? B.robo : B.k === 'arm' ? armBauOrt(B) : B.k === 'form' ? formBauOrt(B) : B.k === 'huelle' ? hBauOrt(B) : B.k === 'stall' ? B.nutz : B.k === 'land' ? { x: LAWN.x, z: LAWN.z, w: LAWN.w * 0.8 } : GARD.shed);
+  if (B.k !== 'up' || B.on) jourBau(figN() + ' hat gebaut: ' + was + '.', B.k === 'land' ? { x: LAWN.x, z: LAWN.z, w: LAWN.w * 0.8 } : bauOrt(B));
   if (B.k === 'steg') { buildKey = ''; stegFertig(B); return; }
   if (B.k === 'deko') { buildKey = ''; dekoFertig(B); return; }
   if (B.k === 'platz') { buildKey = ''; platzFertig(B); return; }
@@ -45,10 +45,18 @@ const buildTick = () => {
     figDo(GARD.build.k === 'steg' ? stegOrt(GARD.build.steg) : GARD.build.k === 'platz' ? shedVorn() : GARD.build.k === 'tisch' ? tischOrt() : GARD.build.k === 'deko' ? dekoBauOrt(GARD.build) : GARD.build.k === 'wand' ? wandOrt() : GARD.build.k === 'hoch' ? hochBauOrt(GARD.build) : GARD.build.k === 'robo' ? { x: GARD.build.robo.x, z: GARD.build.robo.z + 0.5 } : GARD.build.k === 'arm' ? armBauOrt(GARD.build) : GARD.build.k === 'form' ? formBauOrt(GARD.build) : GARD.build.k === 'huelle' ? hBauOrt(GARD.build) : GARD.build.k === 'stall' ? nTor(GARD.build.nutz) : GARD.build.k === 'land' ? landPlatz() : shedSpot(), 'kneel', sayV(r.wait ? 'build_wait' : GARD.build.k === 'form' ? 'form_bau' : GARD.build.k === 'huelle' ? 'huelle_bau' : 'build_go'));
   }
 };
+// Es gibt immer nur eine Baustelle. Solange sie läuft, sagen alle Bau-Knöpfe überall dasselbe (Spieletest 7, Punkt 110):
+// am Knopf, ab wann es wieder geht, darüber einmal, woran gerade gearbeitet wird, mit dem Weg dorthin
+const bauFrei = () => { const e = GARD.build ? buildEta(GARD.build) : 0; return e ? 'Frei ab ' + fmt(Math.min(366, e + 1)) : 'Frei im neuen Jahr'; };
+const bauKnopf = (wort) => (GARD.build ? bauFrei() : wort);
+const bauGrund = () => 'Erst wird die andere Baustelle fertig: ' + buildName(GARD.build) + '. ' + bauFrei() + '.';
+const bauNotiz = () => (GARD.build ? '<div class="bauNotiz"><div class="note"><b>Gerade wird gebaut.</b> ' + esc(buildLine(GARD.build)) + '</div><button class="btn ghost" data-act="baustelle">Zur Baustelle</button></div>' : '');
+const bauOrt = (B) => (B.k === 'steg' ? stegOrt(B.steg) : B.k === 'platz' ? shedVorn() : B.k === 'tisch' ? tischOrt() : B.k === 'deko' ? dekoBauOrt(B) : B.k === 'wand' ? wandOrt() : B.k === 'hoch' ? hochBauOrt(B) : B.k === 'robo' ? B.robo : B.k === 'arm' ? armBauOrt(B) : B.k === 'form' ? formBauOrt(B) : B.k === 'huelle' ? hBauOrt(B) : B.k === 'stall' ? B.nutz : B.k === 'land' ? landPlatz() : GARD.shed || shedVorn());
+ACT.baustelle = () => { const B = GARD.build; if (dlg.open) zuDlg(); if (!B) return; if (st.lvl !== 'garden') goGarden(); const o = bauOrt(B); folgePause(); animTo({ tx: o.x, tz: o.z, ppm: fitGarden() * 1.7 }, 700); toast(buildLine(B), null, null, 6000, true); };
 // Text für Menü und Baukasten
 const buildLine = (B) => {
   const r = buildNow() || buildAt(B, today()), s = B.steps[r.step], eta = buildEta(B), n = B.steps.length;
-  return buildName(B) + ': Schritt ' + Math.min(n, r.step + 1) + ' von ' + n + (s ? ' (' + s[2] + (BRULE[s[0]] ? ', ' + BRULE[s[0]] : '') + ')' : '') + '. '
+  return buildName(B) + ': Schritt ' + (B.k === 'land' ? landStand() + 1 : Math.min(n, r.step + 1)) + ' von ' + (B.k === 'land' ? LANDZAHL : n) + (s ? ' (' + s[2] + (BRULE[s[0]] ? ', ' + BRULE[s[0]] : '') + ')' : '') + '. '
     + (r.wait ? r.wait + ' ' : '') + (eta ? 'Fertig voraussichtlich am ' + fmt(eta) + '.' : 'Dieses Jahr wird es nicht mehr fertig.');
 };
 const stepsHtml = (steps) => '<ol class="bSteps">' + steps.map(([r, n, t]) => '<li>' + esc(t) + ' <small>' + n + (n === 1 ? ' Tag' : ' Tage') + (BRULE[r] ? ', ' + BRULE[r] : '') + '</small></li>').join('') + '</ol>';
@@ -154,7 +162,7 @@ const sprTick = (t) => {
     m.visible = true; m.position.set(G.position.x + Math.sin(a) * r, G.position.y + 0.14 + 0.3 * 4 * u * (1 - u), G.position.z - Math.cos(a) * r);
   });
 };
-// ---------- Schuppen umsetzen (Cozy, Objektmenü) ----------
+// ---------- Schuppen verschieben (Cozy, Objektmenü) ----------
 // Der Schuppen mit Tonnen und Werkbank braucht Rasen, mit Abstand zu Beeten, Bäumen, Kompost und Teich.
 // Die Vorschau sagt, wie viele Felder dort im Juni eine Stunde Sonne oder mehr verlieren (dasselbe Lichtmodell wie die Hecke).
 const shedFoot = (x, z, rot) => shedRect(-SHED.w / 2 - (GARD.ups && GARD.ups.bench ? 0.75 : 0.15), SHED.w / 2 + tankRaum(), -SHED.d / 2 - 0.15, SHED.d / 2 + 0.4, x, z, rot);
@@ -177,7 +185,7 @@ const shedPlaceStart = () => {
     draw: (G, p) => { teile.forEach((m) => { m.visible = !p; }); if (!p) return; const W = new THREE.Group(), I = new THREE.Group(); W.position.set(p.x, 0, p.z); W.rotation.y = (rot - (GARD.shed.rot || 0)) * Math.PI / 180; I.position.set(-SHED.x, 0, -SHED.z); teile.forEach((m) => { const c = m.clone(); c.visible = true; I.add(c); }); W.add(I); G.add(W);
       const f = shedFoot(p.x, p.z, rot), m = new THREE.Mesh(shedPrevG, pondPrevM); m.scale.set(f.x1 - f.x0, f.z1 - f.z0, 1); m.rotation.x = -Math.PI / 2; m.position.set((f.x0 + f.x1) / 2, 0.03, (f.z0 + f.z1) / 2); m.renderOrder = 3; G.add(m); },
     text: (p) => { if (!p) return 'Schuppen: neuen Platz im Rasen antippen'; const h = shedShadeEst(p.x, p.z, rot), b = [...new Set(h.map((c) => c.b.id))]; return (h.length ? 'Hier nimmt er ' + h.length + ' Feldern (' + beetQs(b) + mj(') im Juni eine Stunde Sonne oder mehr') : 'Hier wirft er keinen Schatten auf die Beete') + '. Tür nach ' + TUERNACH[rot]; },
-    wert: (p) => shedShadeEst(p.x, p.z, rot).length + (Math.hypot(p.x - SHED.x, p.z - SHED.z) < 1.2 ? 100 : 0) /* nicht dort, wo er schon steht */, go: 'Hierher umsetzen', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen und Abstand zu Beeten, Bäumen, Kompost und Teich.',
+    wert: (p) => shedShadeEst(p.x, p.z, rot).length + (Math.hypot(p.x - SHED.x, p.z - SHED.z) < 1.2 ? 100 : 0) /* nicht dort, wo er schon steht */, go: 'Hierher verschieben', no: 'Dort ist kein Platz: Der Schuppen mit Tonne braucht Rasen und Abstand zu Beeten, Bäumen, Kompost und Teich.',
     done: (p) => { CMD.shedMove({ x: p.x, z: p.z, rot }); toast('Der Schuppen steht jetzt an seinem neuen Platz, Tonne und Werkzeug sind mit umgezogen.'); if (isCozy()) figDo(shedVorn(), 'kneel', sayV('done'), heart, 'clear'); }
   } };
   holdTime(); tpBuild(); tpBar();

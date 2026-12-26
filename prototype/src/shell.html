@@ -145,7 +145,7 @@ body.cozy #czVogel{display:flex;align-items:center;gap:4px;position:absolute;rig
 .czWhy[aria-expanded=true]{background:var(--wahl);color:var(--on-wahl);border-color:var(--ink)}
 
 .czCard small.czNew{color:var(--mute);font-size:var(--s-klein);line-height:1.3}.czNew b{color:var(--mute)}
-.pkR{font-size:var(--s-klein);color:var(--ink);font-weight:600}.pkR svg,.pkB svg{vertical-align:-2px;margin-right:3px}.pkLeg{margin:0 0 6px}.pkLeg .stars{vertical-align:-3px}
+.pk.spaet{opacity:.6}.czRing{display:block;font-size:var(--s-klein);font-weight:600;color:var(--mute)}.czRing.eng{color:var(--eilt)}.bauNotiz{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.pkR{font-size:var(--s-klein);color:var(--ink);font-weight:600}.pkR svg,.pkB svg{vertical-align:-2px;margin-right:3px}.pkLeg{margin:0 0 6px}.pkLeg .stars{vertical-align:-3px}
 .czQ .zielWie.wort{color:var(--mute)}.gdOrt{margin:10px 0 0}
 .czQ li.yes i{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 .czQ li.yes b{color:var(--mute)}
@@ -347,7 +347,7 @@ h3{margin:4px 0 0;font-size:var(--s-text);font-weight:800}
 .tasks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .tasks li{display:flex;gap:8px;align-items:baseline;font-size:var(--s-text)}
 .tasks li{align-items:center;background:var(--tw);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:8px 14px 8px 10px}.tasks li.done{background:none;box-shadow:none}.tasks .czIco{flex:none}.tasks li>div{flex:1;font-size:var(--s-text);font-weight:600;line-height:1.3}.tasks small{display:block;margin-top:2px;font-size:var(--s-klein);font-weight:600;color:var(--mute)}.tasks .eilt{color:var(--eilt);font-weight:800}.tasks li.hl{background:var(--soft);border-radius:var(--e-knopf);box-shadow:0 0 0 4px var(--soft)}
-.bedLbl{transition:opacity .2s}.bedLbl.dim{opacity:.45}
+.bedLbl{transition:opacity .2s}.bedLbl.dim{opacity:.45}.lbN{display:inline}.lbK{display:none;font-style:normal;vertical-align:-5px;margin-left:5px}.lbK svg{width:26px;height:23px}.bedLbl.reif .lbK{display:inline-block}.lbB{font-weight:600}@media(max-width:900px){.lbB{display:none}}.reifZ{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:var(--s-neben);color:var(--mute)}.reifZ b{color:var(--ink);font-weight:600}.reifZ svg{flex:none;width:22px;height:19px}.evS{font-style:normal;color:var(--mute)}.czUnd{margin:4px 2px 0;font-size:var(--s-klein);color:var(--mute)}.wissenK{display:block;min-height:44px;padding:0;margin:8px 0 0;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--s-klein);text-decoration:underline;cursor:pointer}
 .tasks li.done div>span{text-decoration:line-through;color:var(--mute)}
 .tick{flex:none;position:relative;width:22px;height:22px;border-radius:var(--e-klein);border:2px solid var(--line);background:var(--panel);padding:0}
 .tick::before{content:"";position:absolute;inset:-11px}
@@ -664,6 +664,7 @@ body.cozy.imBeet .czBack{margin:0}body.cozy.imBeet .czBack b{font-size:var(--s-g
 body.platzwahl .bedLbl{display:none!important}#stage{user-select:none;-webkit-user-select:none}
 .bedLbl{transition:opacity .25s}.bedLbl.leise{opacity:.12}
 body.cozy .bedLbl.still{opacity:0;pointer-events:none}
+ body.cozy .bedLbl.still.reif{opacity:1;pointer-events:auto}body.cozy .bedLbl.still.reif .lbN{display:none}body.cozy .bedLbl.still.reif .lbK{margin:0}
 body.beetwahl :is(#coach,#zentr,#figPfeil),body.beetwahl .blase{display:none!important}
 /* Beetnamen sind Schildchen am Stab, keine Knöpfe: eckig, ohne Rahmen und Schatten; die Tippfläche bleibt groß */
 .bedLbl{touch-action:none;background:none;border:0;box-shadow:none;border-radius:0;height:44px;padding:0 9px 12px;font-size:var(--s-klein);font-weight:600;isolation:isolate}
@@ -679,23 +680,21 @@ body.beetwahl :is(#coach,#zentr,#figPfeil),body.beetwahl .blase{display:none!imp
 body:not(.imGarten) #weltBtn,body.guiding #weltBtn{display:none}body.imGarten #title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Zweite Zeile links oben: Tempo und Wetter. Am Rechner steht das Tempo in der Seitenleiste; den Knopf gibt es dort nur beim Zuschauen, wo sie fehlt */
 #wetterZ{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%}#wetterZ #dateLine{min-width:0}
-#tempoBtn{display:none;pointer-events:auto;flex:none;width:44px;height:44px;padding:0;place-items:center;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--flaeche);color:var(--ink)}
-#tempoBtn svg{width:20px;height:20px}#tempoBtn.steht{background:var(--wahl);color:var(--on-wahl)}#vLinks{display:none!important}
-#tempoBtn{display:grid}
+#tempoBtn{display:flex;pointer-events:auto;flex:none;height:44px;border-radius:var(--e-knopf);background:var(--flaeche);color:var(--ink)}#tempoBtn button{width:44px;height:44px;padding:0;border:0;display:grid;place-items:center;background:none;color:inherit}
+#tempoBtn svg{width:19px;height:19px}#tempoBtn button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);clip-path:var(--schnitt)}#vLinks{display:none!important}
 #suchBtn{display:grid;pointer-events:auto;flex:none;width:44px;height:44px;padding:0;place-items:center;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--flaeche);color:var(--ink)}#suchBtn svg{width:20px;height:20px}body.guiding #suchBtn,body.platzwahl #suchBtn,#stage.eve #suchBtn{display:none}
 #suIn::-webkit-search-cancel-button{display:none}#dlg .nurVor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#dlg.suche .in{padding-top:12px}#suIn{width:calc(100% - 44px);height:48px;border:1.5px solid var(--line);border-radius:var(--e-karte);background:var(--panel);color:var(--ink);padding:0 14px;font:inherit;font-size:var(--s-gross)}#suL{display:flex;flex-direction:column;gap:2px}
 .suR{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 12px;border:0;border-radius:var(--e-karte);background:none;color:var(--ink);text-align:left}.suR span{flex:1;min-width:0}.suR b{display:block;font-size:var(--s-text)}.suR small{display:block;font-size:var(--s-klein);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.suR em{flex:none;font-style:normal;font-size:var(--s-klein);color:var(--mute)}.suR[aria-selected=true]{background:var(--soft)}.suR:disabled{opacity:.6}
 .kz{width:22px;height:22px;flex:none;vertical-align:-5px}.kzW .kz{width:18px;height:18px;margin-right:8px;vertical-align:-3px}.nurZ>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.btn.nurZ{min-width:48px;padding:0 12px}.btnrow .btn.ghost.nurZ{flex:0 0 auto}.nurZ .kz{vertical-align:middle}#objMenu .nurZ,#placeBar .nurZ{text-align:center;padding:0 12px}@media not all and (max-width:820px) and (max-aspect-ratio:5/4){#objMenu{display:grid;grid-template-columns:1fr 1fr;align-content:start}#objMenu>:not(.nurZ){grid-column:1/-1}}
 #dlg.suche{align-self:start;margin-top:max(12px,8dvh)}#dlg.suche .in{position:relative;max-height:min(76dvh,640px);overflow:hidden;box-sizing:border-box}#dlg.suche .dlgHead{position:absolute;right:22px;top:18px;min-height:0}#suL{overflow:auto;min-height:0}
-body.watch #tempoBtn{display:grid}
-/* Handy: ein Knopf für die Stufe statt einer eigenen Zeile. Er zeigt beim Antippen die nächste Stufe und schaltet erst um, wenn man kurz wartet */
+/* Ein Knopf für den Modus, er öffnet die Auswahl; am breiten Bildschirm steht der Name dabei */
 #modeBtn{display:none;pointer-events:auto;flex:none;width:44px;height:44px;padding:0;place-items:center;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--flaeche);color:var(--ink)}
-#modeBtn svg{width:23px;height:23px}#modeBtn.wartet{background:var(--wahl);color:var(--on-wahl)}
+#modeBtn svg{width:23px;height:23px}#modeBtn span{display:none}.mdL{display:flex;flex-direction:column;gap:6px}.mdB{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;border:0;border-radius:var(--e-karte);background:var(--soft);color:var(--ink);text-align:left}.mdB svg{width:26px;height:26px;flex:none}.mdB b{display:block;font-size:var(--s-gross)}.mdB small{display:block;font-size:var(--s-klein);color:var(--mute)}.mdB[aria-current]{background:var(--wahl);color:var(--on-wahl)}.mdB[aria-current] small{color:inherit}.mdB:disabled :is(svg,b,small:not(.mdZu)){opacity:.5}.mdB .mdZu{color:var(--ink);font-weight:600}
 #modeBtn{display:grid}.asHead{display:none!important}#czNav #infoBtn{width:46px;height:46px}#czNav{gap:5px}body.cozy .top,body.watch .top{right:12px}.top{pointer-events:none}
 body.platzwahl #modeBtn,#stage.eve #modeBtn{display:none}
 body.guiding #tempoBtn,body.platzwahl #tempoBtn,#stage.eve #tempoBtn{display:none}
 #czL{display:none!important}#czNav2 #vLinks{display:flex!important}#weltBtn{height:46px;max-width:calc(100vw - 235px)}#wetterZ{max-width:calc(100vw - 32px)}
-@media (max-width:380px){#weltBtn .pf{display:none}}
+@media (max-width:500px){#wetterZ{gap:4px}#wetterZ #dateLine{padding:4px 8px}}@media (max-width:380px){#weltBtn .pf,.dW{display:none}#wetterZ{gap:2px}#wetterZ #dateLine{padding:4px 5px;font-size:var(--s-klein)}}
 /* Runde Knöpfe im Garten: alle in einer Form */
 
 input[type=range]{accent-color:var(--ok)}
@@ -816,6 +815,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 }
 /* Breiter Bildschirm: die Suche steht als Feld da, die Treffer klappen an derselben Stelle auf */
 @media (min-width:1100px) and (min-height:501px){
+ #modeBtn{display:flex;width:auto;padding:0 14px 0 10px;align-items:center;gap:8px}#modeBtn span{display:inline;font-weight:600;font-size:var(--s-text)}
  #suchBtn{display:flex;order:1;width:230px;align-items:center;gap:10px;padding:0 14px;font-weight:400;cursor:text}#suchBtn::before{content:"Suchen";order:1}#suchBtn::after{content:attr(data-taste);order:2;margin-left:auto;font-size:var(--s-neben);opacity:.75}
  dialog#dlg.suche{position:fixed;inset:var(--sy,66px) auto auto var(--sx,16px);margin:0;width:420px;border-width:0;background:var(--flaeche);-webkit-backdrop-filter:var(--weichG);backdrop-filter:var(--weichG)}dialog#dlg.suche::backdrop{background:transparent}
  #dlg.suche .in{padding:0 8px 12px;gap:6px}#dlg.suche #suIn{height:44px;width:calc(100% - 40px);border:0;outline:0;background:transparent;padding:0 6px;font-size:var(--s-text)}#dlg.suche .dlgHead{background:none;right:8px;top:2px;padding:0;margin:0}#dlg.suche .dlgX{margin:0}#dlg.suche .in::before{content:"";position:absolute;left:14px;right:14px;top:44px;border-top:1.5px solid var(--line)}
@@ -836,7 +836,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <button id="backG" hidden>‹ Garten</button>
 <h1 id="title">Unser Garten</h1>
 <button id="weltBtn" aria-label="Vorrat, Name und Weltkarte" title="Vorrat, Name und Weltkarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span id="ortN"></span><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
-<div id="wetterZ"><button id="tempoBtn" aria-label="Tempo"></button><button id="modeBtn" aria-label="Stufe"></button><button id="suchBtn" aria-label="Alles durchsuchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button><div class="sub" id="dateLine"></div></div>
+<div id="wetterZ"><div id="tempoBtn" role="group" aria-label="Tempo"></div><button id="modeBtn" aria-label="Stufe"></button><button id="suchBtn" aria-label="Alles durchsuchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button><div class="sub" id="dateLine"></div></div>
 <div id="badge">Vorschau</div>
 <div id="coach" hidden aria-live="polite"></div>
 <div class="chips">

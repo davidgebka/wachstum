@@ -211,7 +211,7 @@ Grundlage sind die Punkte 95 bis 128 in [spieletest-7.md](spieletest-7.md). Von 
 
 **Dringend aus dem achten Spieletest (mit `v0.91`) ✅:** Punkte 131 und 132 aus [spieletest-8.md](spieletest-8.md). Südisland mit Hydroponik und Stromausfall lädt wieder: `hasAct` steht jetzt vor der ersten Rechnung. Startet ein Garten doch einmal nicht, wird nichts überschrieben, und das Fehlerfenster bietet die anderen Gärten und eine Sicherung an. Die Platzwahl für Wasserbehälter baut die Laufkarte nur noch einmal (unter 50 Millisekunden statt bis zu 20 Sekunden), und der alte Platz zählt nicht mehr als belegt. **Noch nicht entschieden:** 129, 130, 133.
 
-**K2, Klarheit (`v0.92`):** 127, 103, 120, 117, 110, 111, 108, 98, 113, 97, 116.
+**K2, Klarheit (`v0.92`) ✅:** Drei Knöpfe für das Tempo (127), Auswahl der Art zu gärtnern mit je einem Satz (103), Platz großer Pflanzen in Worten und als Ring (120), zu späte Tüten grau mit Datum (117), „Frei ab …“ und „Zur Baustelle“ an jedem Bauknopf (110), Aufgaben in zwei Gruppen (111), Beleglage nur noch, wo sie schwach ist, erklärt in „Woher wissen wir das?“ (108), Suche mit Tätigkeiten (98), überall „Verschieben“ (113), Korb am Beetschild und Reifezeichen (97), Erweitern läuft durch (116).
 
 **K3, Weniger Mühe im Beet (`v0.93`):** 96, 95, 101, 99, 122, 119.
 

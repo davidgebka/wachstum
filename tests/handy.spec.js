@@ -1,19 +1,19 @@
 // Spielbarkeit am Handy und im Tutorial (v0.43): Fehler, die beim großen Durchspielen aufgefallen sind.
 const { test, expect } = require('@playwright/test');
-const { open, stufe, ruhe } = require('./helpers');
+const { open, stufe, modus, ruhe } = require('./helpers');
 test.use({ viewport: { width: 393, height: 727 }, hasTouch: true, isMobile: true });
 
-test('Handy: der Modus-Knopf schaltet durch die vier Stufen, gilt nach kurzer Pause und bleibt überall an derselben Stelle; quer bleibt Platz für den Inhalt', async ({ page }) => {
+test('Handy: der Modus-Knopf öffnet die Auswahl der vier Modi und bleibt überall an derselben Stelle; quer bleibt Platz für den Inhalt', async ({ page }) => {
   const errors = await open(page, { raffer: 4 }), ort = async () => { const b = await page.locator('#modeBtn').boundingBox(); return [Math.round(b.x), Math.round(b.y)]; };
   await expect(page.locator('#modeSeg')).toBeHidden(); const jetzt = () => page.evaluate(() => window.__api.stufe());
   const start = await ort();
   for (const zu of [0, 1]) for (const m of ['watch', 'hilf', 'cozy', 'plan']) {
-    await page.tap('#modeBtn'); await expect.poll(jetzt).toBe(m);
+    await modus(page, m); await expect.poll(jetzt).toBe(m);
     if (zu && m === 'cozy') await page.tap('#tHeute'); // auch mit offenem Blatt
     expect(await ort(), m + zu).toEqual(start);
   }
-  // zweimal schnell: die übersprungene Stufe wird nie eingeschaltet
-  await page.evaluate(() => { const b = document.querySelector('#modeBtn'); b.click(); b.click(); }); expect(await jetzt()).toBe('plan'); await expect.poll(jetzt).toBe('hilf'); await stufe(page, 'plan');
+  // jeder Modus sagt in einem Satz, wer was macht; der jetzige ist markiert, Schließen ändert nichts
+  await page.tap('#modeBtn'); await expect(page.locator('.mdB small')).toHaveCount(4); await expect(page.locator('.mdB[aria-current]')).toHaveAttribute('data-md', 'plan'); await page.keyboard.press('Escape'); expect(await jetzt()).toBe('plan');
   // Wetter und Datum oben dürfen den Garten nicht verschieben
   const mitte = (d) => page.evaluate((t) => { window.__st.day = t; window.__api.tx((o) => o.refresh(true)); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => { const p = window.__api.xyOf(0, 0); r([Math.round(p.x), Math.round(p.y)]); }))); }, d);
   let m0; await expect.poll(async () => { const m = await mitte(20), g = String(m) === String(m0); m0 = m; return g; }, { intervals: [500] }).toBe(true); // die Kamera ist angekommen
@@ -74,14 +74,14 @@ test('Rangfolge: Menü deckt die Schublade ab, Meldung steht oben, feste Knöpfe
   await expect.poll(async () => { const t = await r('#toast'); return t.y > n.y + n.height && t.y + t.height < m.y; }).toBe(true);
   await page.tap('#objMenu .omX'); await expect(page.locator('.sideTabs')).toBeVisible(); await expect(page.locator('#away')).toBeVisible(); expect(errors).toEqual([]);
 });
-test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo und Wetter; der Tempo-Knopf geht Pause, Spielen, Schnell durch', async ({ page }) => {
-  const errors = await open(page, { raffer: 4, stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox(), tempo = () => page.evaluate(() => window.__st.speed), b = page.locator('#tempoBtn');
+test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo und Wetter; Pause, Spielen und Schnell sind drei Knöpfe, der aktive ist markiert', async ({ page }) => {
+  const errors = await open(page, { raffer: 4, stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox(), tempo = () => page.evaluate(() => window.__st.speed), b = (i) => page.locator('#tempoBtn [data-t="' + i + '"]'), an = page.locator('#tempoBtn [aria-pressed=true]');
   const n = await r('#weltBtn'), h = await r('#czHome'), t = await r('#tempoBtn'), w = await r('#dateLine');
   expect(Math.abs(n.y + n.height / 2 - h.y - h.height / 2)).toBeLessThan(2); expect(n.x + n.width).toBeLessThan(h.x); expect(t.y).toBeGreaterThanOrEqual(n.y + n.height); expect(w.x).toBeGreaterThan(t.x + t.width);
-  await expect(b).toHaveClass('steht'); const war = [];
-  for (let q = 0; q < 3; q++) { await b.tap(); war.push(await tempo()); } expect(war).toEqual([0.05, 1, 0]);
+  await expect(an).toHaveAttribute('data-t', '0'); const war = [];
+  for (const q of [1, 2, 0]) { await b(q).tap(); war.push(await tempo()); await expect(an).toHaveAttribute('data-t', String(q)); } expect(war).toEqual([0.05, 1, 0]);
   // auch beim Zuschauen bleibt die Zeit stehen, wenn man sie anhält
-  await stufe(page, 'watch'); await expect.poll(tempo).toBe(0.05); await b.tap(); await b.tap(); await page.waitForTimeout(4000); expect(await tempo()).toBe(0);
+  await stufe(page, 'watch'); await expect.poll(tempo).toBe(0.05); await b(0).tap(); await page.waitForTimeout(4000); expect(await tempo()).toBe(0);
   await page.click('#czViewTog'); const az = () => page.evaluate(() => window.__st.az), a = await az(); await page.tap('#vLinks'); await expect.poll(az).not.toBe(a); expect(errors).toEqual([]);
 });
 

@@ -45,7 +45,7 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   await reiter(page, 'garten'); await page.locator('.czBed:not(:has(em))').first().click();
   await expect(page.locator('.czAct[data-t=water].gesperrt').first()).toBeHidden();
   for (const m of ['plan', 'watch']) await expect(page.locator('#modeSeg [data-m=' + m + ']')).toHaveClass(/gesperrt/);
-  await page.click('#modeBtn'); await page.waitForTimeout(900);
+  await page.click('#modeBtn'); await expect(page.locator('.mdB[data-md=plan]')).toBeDisabled(); await expect(page.locator('.mdB[data-md=plan]')).toContainText('Tutorial'); await page.keyboard.press('Escape');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy');
   // 1 säen, wie ein Mensch
   await page.locator('.czCell[aria-label^="frei"]').first().click();

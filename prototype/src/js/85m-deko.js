@@ -200,7 +200,7 @@ const buildDekoMesh = (o) => {
   return g;
 };
 // Große Stücke (DEKO_KAT: schritte, kostet) entstehen auf einer Baustelle und kosten Material aus dem Schutt (28s-schutt.js)
-const dekoBauNein = (k) => { const D = DEKO_KAT[k]; return !D.schritte ? '' : GARD.build ? 'Erst muss die andere Baustelle fertig sein.' : D.einmal && dekoList().some((o) => o.k === k) ? 'Das steht schon im Garten.' : D.kostet && !hochReicht(D.kostet) ? 'Es fehlt Material: ' + matTxt(D.kostet) + ' braucht es, im Vorrat sind ' + matTxt(matVon()) + '.' : ''; };
+const dekoBauNein = (k) => { const D = DEKO_KAT[k]; return !D.schritte ? '' : GARD.build ? bauGrund() : D.einmal && dekoList().some((o) => o.k === k) ? 'Das steht schon im Garten.' : D.kostet && !hochReicht(D.kostet) ? 'Es fehlt Material: ' + matTxt(D.kostet) + ' braucht es, im Vorrat sind ' + matTxt(matVon()) + '.' : ''; };
 CMD.dekoBau = (k, x, z, r) => { const D = DEKO_KAT[k]; if (!D || !D.schritte || dekoBauNein(k)) return false; if (D.kostet) matMinus(D.kostet); CMD.build({ k: 'deko', deko: { k, x, z, r: r || 0 }, mat: D.kostet, steps: D.schritte }); buildGrid(); return true; };
 const dekoBauName = (B) => dekoVar(B.deko.k).n, dekoBauOrt = (B) => ({ x: B.deko.x, z: B.deko.z + dekoHalb(B.deko)[1] + 0.35 });
 const dekoFertig = (B) => { CMD.dekoAdd(B.deko.k, B.deko.x, B.deko.z, B.deko.r); buildGrid(); resim(); const v = dekoVar(B.deko.k); if (B.deko.k === 'casita') goal('casita'); toast(v.n + ' ist fertig.'); if (isCozy()) say(sayV('build_done'), 3200); };
@@ -293,7 +293,7 @@ const dekoPlaceStart = (k, moveId) => {
         const alt = moveId && dekoMeshes.get(moveId); if (alt) alt.visible = false;
       },
       done: (p) => {
-        if (moveId) { CMD.dekoMove(moveId, p.x, p.z, r); toast(v.n + ' umgesetzt.'); }
+        if (moveId) { CMD.dekoMove(moveId, p.x, p.z, r); toast(v.n + ' verschoben.'); }
         else if (DEKO_KAT[k].schritte) { if (!CMD.dekoBau(k, p.x, p.z, r)) return; const eta = buildEta(GARD.build); toast('Der Platz ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); renderPanel(); }
         else { CMD.dekoAdd(k, p.x, p.z, r); toast(v.n + ' steht im Garten.'); }
         if (isCozy()) figDo({ x: p.x, z: p.z + dekoHalb({ k, r })[1] + 0.35 }, 'kneel', sayV('deko'), heart);
@@ -338,7 +338,7 @@ const openDekoObj = (id) => {
           ts.forEach((tk) => { const sp = typeof OBST !== 'undefined' && OBST[tk]; if (sp) acts.push(['dtree:' + tk, (cur.tree === tk ? '✓ ' : '') + sp.n + ' setzen', true]); });
           if (cur.tree) acts.push(['dtree:', 'Bäumchen entfernen', true]);
         }
-        acts.push(['drot', 'Drehen', true], ['dmove', 'Umsetzen', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
+        acts.push(['drot', 'Drehen', true], ['dmove', 'Verschieben', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
         const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
         const zugestellt = isCozy() && (SITZBANK.includes(cur.k) || cur.k === 'plastikstuhl' || cur.k === 'monobloc') && !dekoSitz(cur) ? ' Davor ist kein Platz frei, deshalb kann sich hier niemand hinsetzen.' : '';
         return { t: cv.n, i: cv.desc + curTree + zugestellt, a: acts.filter((q) => !DEKO_KAT[cv.k].einmal || q[0] !== 'dcat') };

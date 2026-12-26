@@ -85,4 +85,6 @@ const tapAt = async (page, x, z, y) => { const xy = await page.evaluate(([x, z, 
 // auf ein Ding im Garten tippen, bis sein Menü den Text zeigt; ein paar Punkte daneben, falls gerade ein Tier davorsteht
 const tapFor = async (page, x, z, y, txt) => { const m = page.locator('#objMenu'); for (let i = 0; i < 6; i++) { await tapAt(page, x + (i % 3) * 0.12, z - (i % 3) * 0.1, y); await page.waitForTimeout(i < 3 ? 250 : 600); if (await m.isVisible() && (await m.innerText().catch(() => '')).includes(txt)) return; } };
 const panelText = (page) => page.evaluate(() => document.querySelector('#secPlant').innerText);
-module.exports = { open, panelText, reiter, menue, bauen, ansicht, stufe, tempo, rueckgaengig, amZiel, ruhe, startCozy, startTake, inRegion, tapAt, tapFor, cozy, gaertnern, openCozy, frisch, mitAnleitung };
+// Modus über das Fenster hinter dem Modus-Knopf wählen, wie von Hand
+const modus = async (page, m) => { await page.locator('#modeBtn').click(); await page.locator('.mdB[data-md=' + m + ']').click(); };
+module.exports = { modus, open, panelText, reiter, menue, bauen, ansicht, stufe, tempo, rueckgaengig, amZiel, ruhe, startCozy, startTake, inRegion, tapAt, tapFor, cozy, gaertnern, openCozy, frisch, mitAnleitung };

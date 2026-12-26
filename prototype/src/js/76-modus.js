@@ -8,13 +8,18 @@ const MODUSTXT = {
   watch: () => 'Zuschauen: ' + figN() + ' macht alles allein.', hilf: () => 'Mithilfe: ' + figN() + ' pflegt, du säst und erntest.',
   cozy: () => 'Gärtnern: Du machst alles selbst.', plan: () => 'Planen: Beete planen und Werte ansehen.'
 };
+// Dasselbe in der Auswahl (modeDialog in 83-cozy.js), ein Satz mehr
+const MODUSSATZ = {
+  watch: () => figN() + ' macht alles allein, baut auch und stellt um. Du siehst zu.', hilf: () => figN() + ' gießt, jätet und düngt. Du säst, erntest und entscheidest.',
+  cozy: () => 'Du machst alle Handgriffe selbst.', plan: () => 'Alles auf einen Blick: Beete, Fruchtfolge und Termine im Einzelnen.'
+};
 const modusSagt = (s) => toast(MODUSTXT[s](), null, null, 0, true);
-const setStufe = (s) => { const war = st.watch; stufeSetz(s); vorhZeig(); if (war && !st.watch) vorhBericht(); };
-const stufeSetz = (s) => {
+const setStufe = (s, still) => { const war = st.watch; stufeSetz(s, still); vorhZeig(); if (war && !st.watch) vorhBericht(); };
+const stufeSetz = (s, still) => { // still: gerade in der Auswahl gelesen
   if (s === stufeOf()) return; if (toolArm) toolSetz(null);
   if (s === 'plan' && !darf('planen')) { toast('„Planen“ kommt mit der Stufe Beetkenner dazu.'); return; }
   if ((s === 'watch' || s === 'hilf') && !frei('zuschauen')) { toast((s === 'watch' ? 'Zuschauen' : 'Mithilfe') + ' kommt im Tutorial.'); return; }
-  modusSagt(s);
+  if (!still) modusSagt(s);
   if (s === 'plan') { if (st.watch) folgeVorher(); st.watch = st.hilf = false; setUiMode('plan'); return; }
   if (!isCozy()) setUiMode('cozy');
   st.hilf = s === 'hilf';

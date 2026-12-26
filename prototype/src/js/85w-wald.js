@@ -1,4 +1,4 @@
-// ---------- Bäume ohne Obst: aussuchen, Platz wählen, ansehen, umsetzen, fällen (Rechnung: 28m-wald.js) ----------
+// ---------- Bäume ohne Obst: aussuchen, Platz wählen, ansehen, verschieben, fällen (Rechnung: 28m-wald.js) ----------
 CMD.waldPflanz = (k, x, z, von) => {
   if (!WALD[k] || (!von && waldListe().length >= WALDMAX)) return null; pushUndo(); GARD.wald = waldListe().slice(); let t = von && waldById(von);
   if (t) { GARD.wald = GARD.wald.map((q) => (q.id === von ? (t = Object.assign({}, q, { x, z })) : q)); } else { let n = 1; while (waldById('W' + n)) n++; t = { id: 'W' + n, k, x, z, y: st.year, d: today() }; GARD.wald.push(t); }
@@ -22,8 +22,8 @@ const waldPlaceStart = (k, von) => {
     spotAt: (x, z) => waldPlatz(x, z, k, von), rect: (p) => [p.x - p.R, p.x + p.R, p.z - p.R, p.z + p.R],
     draw: (G, p) => { if (!p) return; const y = terraceY(p.x, p.z), set = (g, M, sx, sy, dy, dz) => { const m = new THREE.Mesh(g, M); m.scale.set(sx, sy, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, y + dy, p.z + dz); G.add(m); }; const l = 0.7 * p.H; set(TPG.plane, tpShadeM, 2 * p.R, l, 0.022, -l / 2); set(TPG.circ, tpCrownM, p.R, p.R, 0.025, 0); set(TPG.ring, tpRingM, p.R, p.R, 0.03, 0); set(TPG.dot, tpOkM, 1, 1, 0.034, 0); },
     text: (p) => (p ? (p.shade.length ? 'In 10 Jahren Schatten auf ' + beetQs(p.shade) : 'Auch in 10 Jahren kein Schatten auf Beete') + '. Der Kreis zeigt die Krone in 10 Jahren, etwa ' + m1t(p.H) + ' m hoch.' : waldName(k) + ': Platz antippen'),
-    go: von ? 'Hierher umsetzen' : 'Hier pflanzen', no: 'Dort ist kein Platz: Abstand zu Beeten, Wegen, Bäumen und Schuppen fehlt.',
-    done: (p) => { const id = CMD.waldPflanz(k, p.x, p.z, von); if (!id) return; toast(waldName(k) + (von ? ' umgesetzt' : ' gepflanzt') + '. Bis zum großen Baum dauert es Jahre.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.55 }, 'kneel', sayV('wald_pflanz'), null, 'plant'); renderPanel(); }
+    go: von ? 'Hierher verschieben' : 'Hier pflanzen', no: 'Dort ist kein Platz: Abstand zu Beeten, Wegen, Bäumen und Schuppen fehlt.',
+    done: (p) => { const id = CMD.waldPflanz(k, p.x, p.z, von); if (!id) return; toast(waldName(k) + (von ? ' verschoben' : ' gepflanzt') + '. Bis zum großen Baum dauert es Jahre.'); if (isCozy()) figDo({ x: p.x, z: p.z + 0.55 }, 'kneel', sayV('wald_pflanz'), null, 'plant'); renderPanel(); }
   } };
   holdTime(); tpBuild(); tpBar();
 };
@@ -38,8 +38,8 @@ const waldInfo = (t) => {
   const d = today(), W = WALD[t.k], a = st.year - t.y, jung = a < WALDFEST, brut = !jung && d >= seas('heckeSchnittBis') && d < seas('heckeWildVon'), hemm = W.hemmt ? BEDS.filter((b) => b.cells.some((c) => waldWurzel(t, c) > 0.1)).map((b) => b.id) : [], trink = BEDS.filter((b) => b.cells.some((c) => waldWurzel(t, c) > 0.15)).map((b) => b.id);
   modal('<div class="kicker">Baum ohne Obst</div><h2 id="dlgT">' + esc(waldName(t.k)) + '</h2><div class="note">' + waldZeile(t, d) + '. ' + esc(((REG.wald || {})[t.k] || {}).t || W.t) + '</div>'
     + (hemm.length ? '<div class="note"><b>' + beetQs(hemm) + '</b>: Tomaten, Kartoffeln und Paprika bringen hier weniger.' + ok('schwach') + '</div>' : trink.length ? '<div class="note">Die Wurzeln reichen bis ' + beetQs(trink) + ' und trinken dort mit.</div>' : '')
-    + (jung ? '' : '<div class="note">Zum Umsetzen ist der Baum zu groß.' + (brut ? mj(' Fällen geht erst ab Oktober, bis dahin können Vögel in ihm brüten.') : '') + '</div>')
-    + '<div class="btnrow">' + (jung ? '<button class="btn" data-wx="um">Umsetzen</button>' : '') + '<button class="btn weg" data-wx="weg"' + (brut ? ' disabled' : '') + '>' + (jung ? 'Ausgraben' : 'Fällen') + '</button></div>',
+    + (jung ? '' : '<div class="note">Zum Verschieben ist der Baum zu groß.' + (brut ? mj(' Fällen geht erst ab Oktober, bis dahin können Vögel in ihm brüten.') : '') + '</div>')
+    + '<div class="btnrow">' + (jung ? '<button class="btn" data-wx="um">Verschieben</button>' : '') + '<button class="btn weg" data-wx="weg"' + (brut ? ' disabled' : '') + '>' + (jung ? 'Ausgraben' : 'Fällen') + '</button></div>',
   (el) => el.querySelectorAll('[data-wx]').forEach((q) => { q.onclick = () => { dlgClose = null; dlg.close(); if (q.dataset.wx === 'um') waldPlaceStart(t.k, t.id); else if (CMD.waldWeg(t.id)) { undoToast(waldName(t.k) + (jung ? ' ausgegraben' : ' gefällt')); renderPanel(); } }; }));
 };
 ACT.wald = () => waldDialog(); ACT.waldInfo = (el) => { const t = waldById(el.dataset.id); if (t) waldInfo(t); };

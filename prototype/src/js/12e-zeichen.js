@@ -24,7 +24,7 @@ const tunKnopf = (wort, attr, art) => '<button class="czGo' + (art ? ' ' + art :
 // für Vorleseprogramme, Maus und langes Drücken. Was etwas entfernt (.weg), behält sein Wort und bekommt die Tonne dazu. Liste: docs/stil/oberflaeche.md
 const KNOPFZ = {
   haken: [TUNZ.haken[0], ['Fertig']],
-  schieben: ['<path d="M12 3v18M3 12h18M9.500 5.500L12 3l2.500 2.500M9.500 18.500L12 21l2.500-2.500M5.500 9.500L3 12l2.500 2.500M18.500 9.500L21 12l-2.500 2.500"/>', ['Umsetzen', 'Station umsetzen']],
+  schieben: ['<path d="M12 3v18M3 12h18M9.500 5.500L12 3l2.500 2.500M9.500 18.500L12 21l2.500-2.500M5.500 9.500L3 12l2.500 2.500M18.500 9.500L21 12l-2.500 2.500"/>', ['Verschieben', 'Station verschieben']],
   drehen: ['<path d="M20 12a8 8 0 1 1-2.500-5.800M18.500 2.500v4h-4"/>', ['Drehen', 'Drehen ›']],
   drehenL: ['<path d="M4 12a8 8 0 1 0 2.500-5.800M5.500 2.500v4h4"/>', ['‹ Drehen']],
   zurueck: ['<path d="M8.500 4L3.500 9l5 5M4 9h10.500a5.500 5.500 0 0 1 0 11H9"/>', ['Rückgängig', 'Letzten Schnitt zurück']],

@@ -80,15 +80,15 @@ test('Handy: Modus-Knopf und Tutorial-Hinweis passen', async ({ page }) => {
   await ruhe(page);
   const w = page.viewportSize().width;
   const r = await page.locator('#modeBtn').boundingBox(); expect(r.x).toBeGreaterThanOrEqual(0); expect(r.x + r.width).toBeLessThanOrEqual(w); expect(r.height).toBeGreaterThanOrEqual(44); await expect(page.locator('#modeBtn')).toHaveAttribute('aria-label', /Gärtnern/); await expect(page.locator('#infoBtn')).toBeVisible(); // Menü bleibt auch in der Einführung erreichbar
-  // gesperrt: ein Tipp auf „Planen“ tut nichts und sagt, woran es liegt
-  await page.locator('#modeBtn').click({ force: true });
-  await expect(page.locator('#toast')).toContainText('nach dem Tutorial');
+  // gesperrt: „Planen“ steht da und sagt, woran es liegt
+  await page.locator('#modeBtn').click({ force: true }); await expect(page.locator('.mdB[data-md=plan]')).toBeDisabled();
+  await expect(page.locator('.mdB[data-md=plan]')).toContainText('Tutorial'); await page.keyboard.press('Escape');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy');
   const c = await page.locator('#coach').boundingBox();
   expect(c.x).toBeGreaterThanOrEqual(0); expect(c.x + c.width).toBeLessThanOrEqual(w);
   await page.evaluate(() => { window.__st.tut = { i: 7, fr: ['saeen', 'giessen', 'wetter', 'rast', 'ernten', 'kompost', 'baeume', 'planen'] }; document.body.appendChild(document.createElement('i')); });
   await ruhe(page);
-  await page.locator('#modeBtn').click(); await expect.poll(() => page.evaluate(() => [window.__api.stufe(), window.__api.tut().tut])).toEqual(['plan', null]);
+  await page.locator('#modeBtn').click(); await page.locator('.mdB[data-md=plan]').click(); await expect.poll(() => page.evaluate(() => [window.__api.stufe(), window.__api.tut().tut])).toEqual(['plan', null]);
   expect(errors).toEqual([]);
 });
 

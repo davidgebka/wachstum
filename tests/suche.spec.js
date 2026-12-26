@@ -23,6 +23,12 @@ test('Suche: Tippfehler, Wortteile, Umlaute und verwandte Wörter', () => {
   const nichts = T('qwxzv'); expect(nichts[0][0]).toContain('Nichts'); expect(nichts[0][1]).toHaveLength(3);
 });
 
+// Spieletest 7, Punkt 98: so, wie man es sagt. Links die Eingabe, rechts einer der ersten drei Treffer
+test('Suche: Tätigkeiten gelten als gleich, das Hauptwort zählt', () => {
+  const r = rechner({ region: 'sued' }), falsch = JSON.parse(r.jetzt((s) => window.__E(s), `JSON.stringify(${JSON.stringify([['Beet bauen', 'Neues Beet anlegen'], ['neues Beet bauen', 'Neues Beet anlegen'], ['Beet hinzufügen', 'Neues Beet anlegen'], ['Beet erstellen', 'Neues Beet anlegen'], ['mehr Beete', 'Neues Beet anlegen'], ['Baum setzen', 'Obstbaum pflanzen'], ['Bäume fällen', 'fällen'], ['Haus umbauen', 'Schuppen gestalten'], ['Schuppen ändern', 'Schuppen gestalten'], ['Hund kaufen', 'Tiere'], ['Zaun bauen', 'Hecke'], ['Bank aufstellen', 'Holzbank'], ['Blumen pflanzen', 'Ringelblume'], ['Beet versetzen', 'verschieben'], ['Baum umsetzen', 'verschieben']])}.map(([q, z]) => { const G = suTreffer(sucheListe(), q); return [q, z, G[0][0], G.flatMap((g) => g[1]).slice(0, 3).map((e) => e.t).join(' | ')]; }).filter(([q, z, k, t]) => k || !t.includes(z)))`));
+  expect(falsch).toEqual([]);
+});
+
 test('Suche: Gesperrtes nennt die Stufe, die es freischaltet', () => {
   const r = rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: 'sued', st: {}, stufen: true, unlocks: { allFree: false, items: {} } }) } });
   const zu = r.jetzt(() => window.__E("sucheListe().filter((e) => e.zu).map((e) => e.zu)"));

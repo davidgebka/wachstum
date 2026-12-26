@@ -6,7 +6,7 @@ const vorratTag = (d) => {
   if (T.i > vor) { JOUR.push({ t: 'note', y: st.year, d, txt: 'Der Vorrat reicht ' + T.da[1] + '. ' + T.da[2] }); toast('Dein Vorrat reicht ' + T.da[1] + '. ' + T.da[2], () => haltDialog(), 'Ansehen', 9000); }
 };
 // ---- Platz schaffen ----
-const platzNein = (a) => (!vorratAn() || !REG.vorrat.platz[a] || (vorratV().p[a] || 0) >= PLATZMAX ? 'Mehr geht nicht.' : GARD.build ? 'Erst muss die andere Baustelle fertig sein.' : '');
+const platzNein = (a) => (!vorratAn() || !REG.vorrat.platz[a] || (vorratV().p[a] || 0) >= PLATZMAX ? 'Mehr geht nicht.' : GARD.build ? bauGrund() : '');
 CMD.platz = (a) => { if (platzNein(a)) return false; CMD.build({ k: 'platz', art: a, steps: [['any', 2, REG.vorrat.platz[a][0]]] }); return true; };
 const platzFertig = (B) => { const p = vorratV().p; p[B.art] = Math.min(PLATZMAX, (p[B.art] || 0) + 1); toast(REG.vorrat.platz[B.art][0] + ' ist fertig: ' + PLATZPLUS + ' Plätze mehr.', () => haltDialog(), 'Ansehen'); if (isCozy()) say(sayV('build_done'), 3200); save(); };
 // ---- Aufgaben: einlegen, was gerade geht; Platz schaffen, wenn alles voll ist ----

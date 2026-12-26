@@ -226,3 +226,14 @@ test('Pflanzen mitnehmen: nur was dort geerntet ist und hier ins Klima passt; es
   const zwei = await r.neuLaden().evaluate(() => window.__api.tx((o) => ({ mit: window.__st.mit, kult: o.kultListe().includes('e'), wahl: o.CANDS.includes('e'), fenster: o.WIN.e, baum: o.baumArten().includes('feige'), glas: window.__st.glas })));
   expect(zwei).toEqual({ mit: { e: 'lig', feige: 'lig' }, kult: true, wahl: true, fenster: [142, 165], baum: true, glas: { origano: 1 } });
 });
+
+// Spieletest 7, Punkt 116: Ein Auftrag reicht, die Schritte folgen aufeinander
+test('Grundstück erweitern: Nach jedem Schritt geht es von selbst weiter, bis das Land fertig ist', () => {
+  for (const region of REGIONEN) {
+    const a = rechner({ region }).jetzt((s) => window.__E(s), `(() => { if (!landDef() || KAN) return null; packGarden(); st.day = 105; delete GARD.build; const L = []; // Kanalgarten: eigener Test, die Schritte warten auf Schlamm
+      if (!CMD.land()) return null;
+      for (let i = 0; i < 4; i++) { L.push([landStand(), !!(GARD.build && GARD.build.k === 'land')]); let d = st.day; while (d < 366 && !buildAt(GARD.build, d).done) d++; st.day = Math.min(d, 300); delete GARD.build; landSchritt(); }
+      return [L, landFertig()]; })()`);
+    if (a) expect(a, region).toEqual([[[0, true], [1, true], [2, true], [3, true]], true]);
+  }
+});

@@ -388,7 +388,7 @@ test('Schuppen umsetzen über das Menü; Werkbank baut Vogelscheuche und Nistkas
   await expect(page.locator('#placeBar')).toBeVisible();
   const s = spots[0], xy = await page.evaluate((s) => window.__api.xyOf(s.x, s.z), s);
   await page.mouse.click(xy.x, xy.y);
-  await expect(page.locator('#placeGo')).toHaveText('Hierher umsetzen');
+  await expect(page.locator('#placeGo')).toHaveText('Hierher verschieben');
   await expect(page.locator('#placeT')).toContainText(/Schatten|Feldern/);
   await page.click('#placeGo');
   const n = await page.evaluate(() => window.__api.tx((o) => [o.GARD.shed.x, o.GARD.shed.z]));

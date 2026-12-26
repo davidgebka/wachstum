@@ -165,15 +165,19 @@ addEventListener('pointermove', (e) => {
 // Beschriftungen neu, sobald sich die Beete ändern (Löschen, Hinzufügen, Umbenennen)
 let lbls = [];
 let lblVer = ''; // Namen folgen der Bepflanzung
-const buildLbls = () => { lblVer = planVer + '|' + Math.floor(st.day);
-  lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '">' + (beetDe(b.title) ? esc(b.title) + '<small>' + beetDe(b.title) + '</small>' : beetN(b)) + '</button>').join('');
+// Beetschild: Name, dazu ein Korb, sobald etwas reif ist, sonst auf breiten Bildschirmen, was in den nächsten Tagen kommt (Spieletest 7, Punkt 97)
+let reifK = '';
+const lblText = (b) => { const d = Math.floor(st.day), de = beetDe(b.title), bald = isCozy() && st.speed < 0.5 && baldReif(b, d); return '<span class="lbN">' + (de ? esc(b.title) + '<small>' + de + '</small>' : beetN(b)) + (bald && !ripeIn(b, d).length ? '<small class="lbB">' + esc(nmK(bald[0]) + (bald[1] === 1 ? ' morgen' : ' in etwa ' + bald[1] + ' Tagen')) + '</small>' : '') + '</span>' + '<i class="lbK">' + basketSVG(UIC.akzent) + '</i>'; };
+const lblReif = () => { const d = Math.floor(st.day), k = [d, simVer, planVer, st.pick.length, st.year, isCozy(), st.speed < 0.5].join('|'); if (k === reifK) return; reifK = k; lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; if (!b) return; const r = isCozy() && ripeIn(b, d).length > 0; el.innerHTML = lblText(b); el.classList.toggle('reif', r); if (r) el.setAttribute('aria-label', beetN(b) + ': reif zum Ernten'); else el.removeAttribute('aria-label'); }); };
+const buildLbls = () => { reifK = ''; lblVer = planVer + '|' + Math.floor(st.day);
+  lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '"><span class="lbN">' + beetN(b) + '</span></button>').join(''); // Korb und Vorschau kommen mit lblReif im nächsten Bild: Hier ist der neue Garten noch nicht gerechnet
   lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => { if (toolTap({ b: BEDS[+el.dataset.bed] })) return; if (blattAuf() && st.lvl === 'garden') setSheet(SH_MIN); focusBed(+el.dataset.bed); }; });
 };
 buildLbls();
 const NODE = [[-18, -1], [-27, 1], [-36, -1]];
 const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * vp.w, (1 - v.y) / 2 * vp.h]; };
 const placeOverlay = () => {
-  if (lblVer !== planVer + '|' + Math.floor(st.day)) { lblVer = planVer + '|' + Math.floor(st.day); lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; if (b && !beetEigen(b)) el.innerHTML = beetN(b); }); }
+  lblReif();
   lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; el.classList.toggle('dim', !!(b && b.sdim)); });
   const garden = st.lvl === 'garden' && !st.roots;
   const stR = stageEl.getBoundingClientRect();

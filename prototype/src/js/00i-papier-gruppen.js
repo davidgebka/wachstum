@@ -395,6 +395,7 @@ Object.assign(STYLE.stile.papier, {
     ringGut: '@G#',
     fassLeer: '@Bu.d#',
     ringEng: '@Or#',
+    ringRand: '@Y#',
     blumeWeiss: '@Weiss#',
     blumeGelb: '@BlueteGelb#',
     blumeLila: '@BlueteLila#',

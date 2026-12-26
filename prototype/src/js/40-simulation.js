@@ -501,6 +501,8 @@ const roomOf = (c, p) => {
   }
   return n ? sum / n / need : 1;
 };
+// Reicht der Platz? '' = ja, 'rand' = nur der Beetrand nimmt etwas weg (in Ordnung), 'eng' = andere Pflanzen stehen zu nah. Bloß Anzeige.
+const platzArt = (c, p, room) => { const need = rankPlatz(c.b, p); if (!need || room >= 0.85) return ''; let r = 1; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) if (di || dj) r += cellAt(c.b, c.i + di, c.j + dj) ? 1 : 0.5; return room < Math.min(need, r) / need - 0.08 ? 'eng' : 'rand'; };
 const dI = (d) => Math.max(1, Math.min(366, Math.floor(d)));
 const nAt = (c, d) => c.ns[dI(d)];
 const wAt = (c, d) => c.ws[dI(d)] / c.wc;

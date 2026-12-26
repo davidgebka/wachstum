@@ -33,7 +33,8 @@ test('Stufen am Handy: Anfang ohne „Planen“, Aufstieg mit Karte, danach steh
   const errors = await open(page, { keepTour: true, stufen: true });
   await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]');
   await expect(page.locator('#coach')).toContainText('1 von 8'); await page.evaluate(() => { window.__st.chrAuto = false; }); await page.click('#coachX');
-  for (const n of ['Zuschauen', 'Mithilfe', 'Gärtnern']) { await page.click('#modeBtn'); await expect(page.locator('#modeBtn')).toHaveAttribute('aria-label', new RegExp(n)); } // einmal herum, ohne Planen
+  await page.click('#modeBtn'); await expect(page.locator('.mdB[data-md=plan]')).toBeDisabled(); await expect(page.locator('.mdB[data-md=plan]')).toContainText('Beetkenner'); await page.click('.mdB[data-md=hilf]'); await expect(page.locator('#modeBtn')).toHaveAttribute('aria-label', /Mithilfe/);
+  await page.click('#modeBtn'); await page.click('.mdB[data-md=cozy]'); await expect(page.locator('#modeBtn')).toHaveAttribute('aria-label', /Gärtnern/);
   await page.click('#weltBtn'); await expect(page.locator('#dlg .stufZ')).toContainText('Neugierig'); await expect(page.locator('#gdWelt')).toBeHidden(); await page.keyboard.press('Escape');
   await page.evaluate(() => ['plan', 'korb', 'katze', 'rezept1'].forEach((id) => { window.__st.goals[id] = [window.__st.year, 100]; }));
   await expect(page.locator('#away')).toContainText('Hobbygärtner', { timeout: 40000 }); await page.click('#away [data-stufen]');

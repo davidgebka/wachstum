@@ -28,7 +28,7 @@ test('Planen in drei Schritten: wischen, Kästchen, Zeitleiste, Nachkultur, Maß
   await page.click('.plF .btn');
   // 2 Was: ein Kästchen wählt die Kultur und erklärt sich, ein zweiter Tipp klappt nur die Erklärung zu
   await page.click('[data-act=plAlle]'); const K = page.locator('.plK.wahl[data-ch=B]');
-  await K.locator('.plC').first().click(); await expect(K.locator('.plI')).toContainText('Beleglage'); await expect(K).toHaveClass(/ on/); await expect(page.locator('.plF .btn')).toBeEnabled();
+  await K.locator('.plC').first().click(); await expect(K.locator('.plI')).toBeVisible(); await expect(K.locator('.plI')).not.toContainText('Beleglage'); await expect(K).toHaveClass(/ on/); await expect(page.locator('.plF .btn')).toBeEnabled();
   await K.locator('.plC').first().click(); await expect(K.locator('.plI')).toHaveCount(0); await expect(K).toHaveClass(/ on/); await page.click('.plF .btn');
   // 3 Wann: Regler bleibt in der Saatzeit
   const ziehen = (v) => page.evaluate((q) => { const r = document.querySelector('#plR'); r.value = q; for (const e of ['input', 'change']) r.dispatchEvent(new Event(e, { bubbles: true })); return window.__st.pl.a; }, v);

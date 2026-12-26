@@ -53,4 +53,4 @@ Hinweise zu Knöpfen (`93-tooltip.js`): Maus kurz ruhen lassen, mit der Tastatur
 - In der Beetansicht sind Katze und Hund nicht antippbar.
 - `tests/treffer.spec.js` verlangt mindestens 90 % richtige Treffer.
 
-Für jeden Handgriff gilt: eine Stelle, höchstens drei Wege dorthin, überall dieselben Wörter. „Umsetzen“ gibt es nur beim Kompost (wenden), sonst heißt es „Versetzen“.
+Für jeden Handgriff gilt: eine Stelle, höchstens drei Wege dorthin, überall dieselben Wörter. „Umsetzen“ gibt es nur beim Kompost (wenden), sonst heißt es überall „Verschieben“.

@@ -5,7 +5,7 @@ const nutzMenge = (id) => NWARE[id].z(nutzVorrat(id));
 const nutzZeile = () => { const L = Object.keys(NWARE).filter((id) => nutzVon(NWARE[id].art) && nutzVorrat(id) > 0); return L.length ? '<div class="note"><b>Von deinen Tieren:</b> ' + L.map((id) => esc(nutzMenge(id))).join(', ') + '</div>' : ''; };
 const nutzWarum = (k) => { // Grund, warum es gerade nicht geht, sonst ''
   const S = NUTZ[k]; if (nutzVon(k)) return 'schon da'; if (!abStufe(S.jahr + 1)) return stufWort(S.jahr + 1);
-  if (GARD.build) return nutzBau() && nutzBau().k === k ? 'wird gerade gebaut' : 'erst die Baustelle fertig machen';
+  if (GARD.build) return nutzBau() && nutzBau().k === k ? 'wird gerade gebaut' : bauFrei();
   if (nutzAlle().length >= nutzMax()) return nutzMax() < 3 && landDef() ? 'Platz für zwei Arten; mit dem neuen Land passt eine dritte' : 'mehr Arten passen nicht in den Garten';
   return S.braucht ? S.braucht() : '';
 };
@@ -103,7 +103,7 @@ const nutzPlaceStart = (k) => {
       if (S.stall) { const [sx, sz] = nStallOrt(Object.assign({ k }, p)); set(new THREE.Mesh(TPG.plane, tpRingM), sx, sz, S.stall[0], S.stall[1], 0.036); }
       if (S.vorschau) S.vorschau(G, p, set); },
     text: (p) => (!p ? S.n + ': Platz im Rasen antippen' : (S.platzText ? S.platzText(p) : m1(p.b) + ' × ' + m1(p.t) + ' m, Platz für ' + S.platz(p) + ' ' + S.n) + (dehn ? '. Ziehen verschiebt, die Ecken ändern die Größe' : '')),
-    go: self ? 'Hierher versetzen' : 'Hier bauen', no: S.platzNein || 'Dort ist zu wenig Platz: Das Gehege braucht freien Rasen, Abstand zu Beeten, Bäumen und Wegen und ein Tor, an das du herankommst.',
+    go: self ? 'Hierher verschieben' : 'Hier bauen', no: S.platzNein || 'Dort ist zu wenig Platz: Das Gehege braucht freien Rasen, Abstand zu Beeten, Bäumen und Wegen und ein Tor, an das du herankommst.',
     done: (p) => {
       if (self) { pushUndo(); const n = S.zahl ? Math.min(self.tiere.length, S.platz(p)) : 0; CMD.nutzSet(k, Object.assign({}, p, n ? { tiere: self.tiere.slice(0, n) } : {})); undoToast((S.bau || 'Das Gehege') + ' ist umgezogen.'); return; }
       const n = S.zahl ? Math.min(S.platz(p), S.zahl[2] || 9) : 0, o = Object.assign({ k, y: st.year, d: today() }, p); if (n) { const F = (nutzDef(k).farben || [0]).length; o.tiere = nutzNamen(k, Math.min(n, S.zahl[2] || n)).map((nm, i) => ({ n: nm, f: i % F, y: st.year })); }
@@ -138,7 +138,7 @@ const nutzHerdeDialog = (k) => {
   h += '<div class="btnrow nKn">' + M.knoepfe(o, d).filter(Boolean).map(([a, t, an, warum]) => '<button class="btn ghost" data-na="' + a + '"' + (an ? '' : ' disabled') + '>' + esc(t) + (!an && warum ? '<small>' + esc(warum) + '</small>' : '') + '</button>').join('') + '</div>';
   if (o.tiere) h += '<h3>' + o.tiere.length + ' von ' + S.platz(o) + ' Plätzen</h3>' + o.tiere.map((a, i) => { const alt = st.year - a.y; return '<label class="nTier">' + nutzBild(k + ':' + a.f, 56) + '<input type="text" maxlength="18" value="' + esc(a.n) + '" data-nn="' + i + '" aria-label="Name"><small>' + (alt < 1 ? 'dieses Jahr eingezogen' : alt === 1 ? 'seit einem Jahr da' : 'seit ' + alt + ' Jahren da') + '</small>' + (o.tiere.length > S.zahl[0] ? '<button class="mini" data-nx="' + i + '" aria-label="' + esc(a.n) + ' abgeben">Abgeben</button>' : '') + '</label>'; }).join('') + (o.tiere.length < Math.min(S.platz(o), S.zahl[1]) ? '<div class="btnrow"><button class="btn ghost" data-np="1">' + esc(S.dazu || S.ein + ' dazuholen') + '</button></div>' : '');
   if (M.herde) h += M.herde(o, d);
-  h += '<div class="btnrow"><button class="btn ghost" data-nm="1">' + esc(S.bau || 'Gehege') + ' versetzen' + (S.mass[0] !== S.mass[2] ? ' oder ändern' : '') + '</button><button class="btn weg" data-nw="1">Abschaffen</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-nm="1">' + esc(S.bau || 'Gehege') + ' verschieben' + (S.mass[0] !== S.mass[2] ? ' oder ändern' : '') + '</button><button class="btn weg" data-nw="1">Abschaffen</button></div>';
   modal(h, (el) => {
     nutzMale(el);
     { const r = el.querySelector('[data-nr]'); if (r) r.onclick = () => { zuDlg(); nutzRundeZeigen(); renderPanel(); }; }

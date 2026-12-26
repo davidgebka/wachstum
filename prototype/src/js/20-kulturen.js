@@ -96,7 +96,7 @@ const REL = kat('REL', {
   j: [['trägt am besten an zwei- und dreijährigem Holz: nach der Ernte alte Triebe herausschneiden', 'belegt'], ['Amseln holen die reifen Beeren: Netz auflegen', 'belegt']],
   q: [['abgetragene Ruten nach der Ernte bodennah abschneiden, sie tragen nicht noch einmal', 'belegt'], ['macht Ausläufer in die Nachbarfelder', 'belegt']], l: [['im Block säen, mindestens drei Reihen: Der Wind bestäubt ihn', 'belegt'], ['Stangenbohnen klettern an ihm hoch, Kürbis deckt den Boden zu: die drei Schwestern', 'belegt'], ['Starkzehrer: vorher Kompost geben', 'belegt']]
 });
-const EVC = { belegt: 'var(--ok)', plausibel: 'var(--warn)', Modell: 'var(--ok)', schwach: 'var(--warn)', Überlieferung: 'var(--mute)' };
+const EVWORT = { plausibel: 'wahrscheinlich, wenig untersucht', Modell: 'so rechnet das Spiel', schwach: 'nur schwache Hinweise', Überlieferung: 'alte Gärtnerregel, nicht sicher bewiesen' };
 // ---------- Kulturvorlagen: Termine relativ zur Pflanzung ----------
 // Jede Kultur einmal, aus dem Beispielplan abgeleitet. Ein Feld trägt eine Liste von Pflanzungen (c.plan),
 // jede mit eigenem Datum; Entwicklungsstadien und Erntefenster verschieben sich mit.

@@ -34,7 +34,7 @@ const bauenItems = () => {
       GARD.build ? ['Baustelle abbrechen', 'Laufendes Bauvorhaben beenden', run(() => CMD.buildStop())] : null,
       GIBT.huette && darf('ausbau') && [SHN().n + ' ausbauen', GIBT.speicher ? 'Werkbank, Dachrinne und Erweiterungen' : 'Werkbank und Werkzeugwand', run(() => shedKitDialog('ausbau'))],
       !GIBT.huette && GIBT.wasser && wasserAlle().length && ['Mehr Wasser', 'Ausbauten zum Gießen und Speichern', run(() => wasserDialog())],
-      !GARD.build && !amHaus() ? [SHN().n + ' umsetzen', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,
+      !GARD.build && !amHaus() ? [SHN().n + ' verschieben', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,
       regCan('power') && darf('solar') && [netz() ? (THAUS || kabelDa() ? 'Strom' : 'Hausstrom') : solarN() ? 'Strom und Akku' : 'Strom vom Dach', netz() ? 'Verbraucher ein- und ausschalten' : 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
       ['Abend ansehen', stromDa() ? 'Licht ' + SHN().am + ' bei Dämmerung zeigen' : 'Den Garten in der Dämmerung zeigen', run(() => eveSet(true))]
     ].filter(Boolean)],
@@ -80,6 +80,13 @@ ACT.recht = () => modal('<h2 id="dlgT">Datenschutz & Quellen</h2><div class="rec
   + '<h3>Quellen und Lizenzen</h3><ul class="infoList"><li>' + wetterQ() + ', für das Spiel gemittelt und gerundet. Grundlage der Klimawerte: ERA5 und ERA5-Land, Copernicus Climate Change Service</li>'
   + '<li>Weltkarte: ' + linkA('https://www.naturalearthdata.com/', 'Natural Earth') + ', gemeinfrei</li><li>Schrift: Manrope, ' + linkA('lib/manrope-LICENSE.txt', 'SIL Open Font License') + '</li><li>3D-Bild: three.js, ' + linkA('lib/three-LICENSE.txt', 'MIT-Lizenz') + '</li>'
   + '<li>Pflanzen, Böden und Ernten: ' + linkA('https://github.com/davidgebka/wachstum/blob/claude/vigilant-curie-2dicyl/docs/modell.md', 'alle Quellen im Einzelnen') + '</li></ul></div>');
+// Wie sicher ist, was das Spiel sagt? An einer Stelle, mit den wichtigsten Quellen (Spieletest 7, Punkt 108)
+ACT.wissen = () => modal('<h2 id="dlgT">Woher wissen wir das?</h2><div class="recht">'
+  + '<p>Fast alles stammt aus Messungen von Versuchsgärten, Hochschulen und Ämtern. Steht nichts dabei, ist es gut belegt oder folgt aus der Rechnung im Spiel.</p>'
+  + '<h3>Wahrscheinlich, wenig untersucht</h3><p>Die Erklärung passt zu dem, was man über Pflanzen weiß, gemessen wurde es aber selten. Zum Beispiel, dass Katzen Beete mit kurzen Stäben zwischen den Reihen meiden.</p>'
+  + '<h3>Alte Gärtnerregel</h3><p>Viele machen es so, bewiesen ist es nicht. Manche Mischkultur gehört dazu.</p>'
+  + '<h3>So rechnet das Spiel</h3><p>Wachstum, Wasser und Nährstoffe rechnet das Spiel jeden Tag aus Wetter, Boden und Pflanze aus. Das ist vereinfacht: Dein echter Garten kann abweichen.</p>'
+  + '<h3>Quellen</h3><ul class="infoList"><li>Wasserbedarf: FAO, Bewässerung und Verdunstung (Heft 56)</li><li>Nährstoffe: Düngeverordnung, Leibniz-Institut für Gemüse- und Zierpflanzenbau, Bayerische Landesanstalt für Landwirtschaft</li><li>Reife: Beratungsdienste der Universitäten Iowa, Michigan, New Mexico und Purdue</li><li>' + linkA('https://github.com/davidgebka/wachstum/blob/claude/vigilant-curie-2dicyl/docs/modell.md', 'Alle Quellen im Einzelnen') + '</li></ul></div>');
 // Einträge des Menüs: [Bereich, [[Kennung, Name, Zeile darunter]]]; daraus entstehen das Fenster und die Schnellsuche (92b-suche.js)
 const smItems = () => { const neu = !!st.infoSeen && st.infoSeen !== INFO.version; return [
   ['Figur & Aussehen', [['chrEdit', 'Figur anpassen', 'Aussehen, Kleidung und Name von ' + chrNow().name], tierGibt() ? ['tiere', tierTitel(), 'Aufnehmen, Namen geben, aussuchen, wie sie aussehen'] : null, ['darst', 'Darstellung', 'Farbpalette und Technik']]],
