@@ -219,7 +219,7 @@ const swapPairs = () => { const out = []; BEDS.forEach((a, i) => BEDS.forEach((b
 const rotConflicts = () => { const out = []; BEDS.forEach((b) => { const f = new Set(); b.cells.forEach((c) => c.plan.forEach((p) => { const r = rotOf(c, p.k, st.year); if (r[1]) f.add(nmK(p.k)); })); if (f.size) out.push([b, [...f]]); }); return out; };
 // zwei Beete tauschen (aus dem Jahresrückblick)
 const swapBeds = (a, b) => { pushUndo(); packGarden(); const A = specOf(a), B = specOf(b), t = A.cells; A.cells = B.cells; B.cells = t; applyGarden(false); dlg.close(); toast('Beet ' + a + ' und ' + b + ' getauscht'); };
-const EFFN = { water: 'das Gießen', comp: 'der Kompost', slug: 'das Schneckensammeln', leaf: 'das Blätterabzupfen', spray: 'das Läuseabspritzen', fleece: 'das Vlies', tie: 'das Anbinden', turn: 'das Kompostumsetzen', braun: 'das Braune im Kompost', kwasser: 'das Wasser im Kompost', weed: 'das Jäten', jauche: 'die Jauche', thl: 'das Pflanzenlicht', thw: 'die Wärme', hummel: 'der Hummelkasten', pinsel: 'das Bestäuben', naehr: 'die Nährlösung', T: 'die Baumpflege' };
+const EFFN = { water: 'das Gießen', comp: 'der Kompost', slug: 'das Schneckensammeln', leaf: 'das Blätterabzupfen', spray: 'das Läuseabspritzen', fleece: 'das ' + VLIES, tie: 'das Anbinden', turn: 'das Kompostumsetzen', braun: 'das Braune im Kompost', kwasser: 'das Wasser im Kompost', weed: 'das Jäten', jauche: 'die Jauche', thl: 'das Pflanzenlicht', thw: 'die Wärme', hummel: 'der Hummelkasten', pinsel: 'das Bestäuben', naehr: 'die Nährlösung', T: 'die Baumpflege' };
 // Wirkung der eigenen Arbeit: Vergleich mit derselben Rechnung ohne die Eingriffe des Jahres
 const effLine = (r, plain) => {
   if (!r || r.kg0 == null) return '';

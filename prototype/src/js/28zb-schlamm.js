@@ -5,7 +5,7 @@
 // REG.schlamm = { fahrt: Liter je Fahrt, beet: Liter je m², max: Platz am Ufer, t }. Zahlen und Belege: docs/modell.md
 // ACTS 'schoepf' (b 'kanal' = selbst geholt, b 'gabe' = geschenkt), 'schlammweg' (l Liter für den Inselbau). GARD.kanal = { y, v, m }: Stand am Jahresanfang
 const KANACT = ['schoepf', 'schlammweg'], KANALZU = 1 / 420, KANALKLAR = 0.11, KANALTRUEB = 0.55; // zu je Tag, klarer je Fahrt; ab hier trübe
-const VONUNTEN = { ziel: 0.72, zuZiel: 0.34, rate: 0.3, zuRate: 0.6, frost: 1.5 }; // Kapillarwasser: Ziel als Anteil des Speichers, Tagesrate; was Schlamm davon nimmt; Frostschutz in °C
+const VONUNTEN = { ziel: 0.35, zuZiel: 0.2, rate: 0.1, zuRate: 0.7, frost: 1.5 }; // Kapillarwasser: Ziel als Anteil des Speichers, Tagesrate; was Schlamm davon nimmt; Frostschutz in °C
 const schlammAn = () => !!REG.schlamm && !!KAN;
 const kanalNeu = () => ({ y: 0, v: 0.35, m: 2 * REG.schlamm.fahrt }), kanalV = () => GARD.kanal || kanalNeu();
 const sanKanal = (g) => { if (!schlammAn()) { delete g.kanal; return; } const v = g.kanal; if (!v || typeof v !== 'object') { delete g.kanal; return; } g.kanal = { y: Math.round(fin(v.y, 0, 2200, 0)), v: fin(v.v, 0, 1, 0.35), m: fin(v.m, 0, REG.schlamm.max, 0) }; };

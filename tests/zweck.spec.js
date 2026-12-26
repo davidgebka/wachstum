@@ -3,10 +3,10 @@ const { test, expect } = require('@playwright/test');
 const { rechner } = require('./rechnen');
 const { REGIONEN } = require('./pruefregionen');
 
-test('Jede Region hat höchstens einen Zweck, und er bringt alles mit, was der Rahmen fragt', async () => {
+test('Jede Region hat höchstens zwei Zwecke (Xochimilco: Kanal und Markt), und jeder bringt alles mit, was der Rahmen fragt', async () => {
   for (const region of REGIONEN) {
     const r = await rechner({ region }).evaluate(() => { const E = window.__E; return [E('zwecke().length'), E("zwecke().every((z) => ['san', 'zeile', 'tasks', 'tun', 'tag', 'karte'].every((k) => typeof z[k] === 'function') && z.akt.length > 0)"), E("Object.values(ZWECK).flatMap((z) => z.akt).length === new Set(Object.values(ZWECK).flatMap((z) => z.akt)).size")]; });
-    expect(r[0], region).toBeLessThan(2); expect(r.slice(1), region).toEqual([true, true]);
+    expect(r[0], region).toBeLessThan(region === 'xoc' ? 3 : 2); expect(r.slice(1), region).toEqual([true, true]);
   }
 });
 test('Alte Sorten: Samen stehen lassen kostet Ernte, reift, übersteht das Speichern und macht den Ort reicher', async () => {
@@ -78,4 +78,16 @@ test('Grüne Kiste: nur Frisches aus der dunklen Zeit, der Strom zählt mit, Spa
   E('kistenTag(320)'); const e = J('kistenV().e'); expect(e).toBeGreaterThan(3); expect(e).toBeLessThan(9);
   const h = J('thStunden()'); E("st.year++; Object.assign(GARD.kisten, { n: 60, e: 400 }); st.day = 59; kistenTag(59)"); expect(J('[kistenV().z, thStunden() - ' + h + ', st.goals.spar1 != null]')).toEqual([2, 16, true]);
   E("GARD.kisten = { n: 'x', z: 99, h: [1] }; sanGard()"); expect(J('[GARD.kisten.n, GARD.kisten.z, GARD.kisten.h]')).toEqual([0, 3, null]);
+});
+test('Kanal: Schöpfen macht ihn klar, im klaren Wasser zeigt sich der Gast, vernachlässigt kommt weniger Wasser an', async () => {
+  const p = rechner({ region: 'xoc' }), J = (x) => p.jetzt((s) => JSON.parse(window.__E('JSON.stringify(' + s + ') || "null"')), x), E = (x) => p.jetzt((s) => { window.__E(s); }, x);
+  E("st.tut = null; autoWater = false; st.day = 130; runSim(); window.__naß = wAt(cells[0], 130)"); const zu = J('kanalZu(130)'); expect(zu).toBeGreaterThan(0.5); expect(J('[axoTag(130), CMD.axolotl()]')).toEqual([false, false]);
+  E("for (let d = 10; d < 130; d += 10) ACTS.push({ t: 'schoepf', b: 'kanal', d, y: st.year }); resim()"); expect(J('kanalZu(130)')).toBeLessThan(0.1); expect(J('wAt(cells[0], 130) > window.__naß')).toBe(true);
+  expect(J('[CMD.schoepfen(), CMD.schoepfen()]')).toEqual([true, false]); expect(J('Array.from({ length: 12 }, (_, i) => axoTag(120 + i)).some(Boolean)')).toBe(true); // eine Fahrt am Tag
+});
+test('Markt ohne Geld: Körbe werden zu Ware; Saatwürfel ohne Pikieren, veredelt gibt es 1490 nicht', async () => {
+  const p = rechner({ region: 'xoc' }), J = (x) => p.jetzt((s) => JSON.parse(window.__E('JSON.stringify(' + s + ') || "null"')), x), E = (x) => p.jetzt((s) => { window.__E(s); }, x);
+  E("st.tut = null; st.day = 200; while (marktIn(today())) st.day++; st.pick.push({ k: 'é', kg: 2, d: today(), y: st.year, b: BEDS[0].id }, { k: 'T', kg: 6, d: today(), y: st.year, b: BEDS[0].id }); CMD.marktWare('salz'); marktSelbst(today())");
+  expect(J('marktLad()')).toBeGreaterThan(3); expect(J('!!CMD.markt()')).toBe(true); expect(J('marktV().w.salz')).toBeGreaterThan(0); expect(J('[marktLad(), st.goals.markt1 != null]')).toEqual([0, true]);
+  expect(J("[herkArten('T'), Object.keys(PIK).length, ANZ.n]")).toEqual([['s', 'j'], 0, 'Saatwürfel']);
 });

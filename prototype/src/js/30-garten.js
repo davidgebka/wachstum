@@ -196,17 +196,17 @@ const evOfBed = (b) => {
 let taskCache = null;
 const genTasks = () => {
   if (taskCache && taskCache.v === planVer) return taskCache.t;
-  const out = [{ a: seas('eisVon'), e: seas('eisBis'), b: -1, t: 'Eisheiligen: Vlies für die Nacht bereitlegen' }, { a: 70, e: 100, b: -1, t: 'Komposthaufen umsetzen: lockert, bringt Luft, die Rotte geht schneller', act: 'turn', heap: 1 }].filter((t) => (t.heap ? GIBT.kompost : t.a > 0)), seen = {};
+  const out = [{ a: seas('eisVon'), e: seas('eisBis'), b: -1, t: 'Eisheiligen: ' + VLIES + ' für die Nacht bereitlegen' }, { a: 70, e: 100, b: -1, t: 'Komposthaufen umsetzen: lockert, bringt Luft, die Rotte geht schneller', act: 'turn', heap: 1 }].filter((t) => (t.heap ? GIBT.kompost : t.a > 0)), seen = {};
   const add = (t) => { const id = t.b + t.t + Math.round(t.a / 5); if (seen[id]) return; seen[id] = 1; out.push(t); };
   BEDS.forEach((b) => b.cells.forEach((c) => c.plan.forEach((p, pi) => {
     const nm = nmK(p.k), anc = { a: p.a, m: p.m, null: 0 };
     if (!isPerennial(p.k)) add({ a: p.a - 4, e: p.a + 3, b: b.n, c: p.k, t: nm + ' ' + (VERB[p.k] || (SOWN[p.k] ? 'säen' : 'pflanzen')) });
     (TT[p.k] || []).forEach(([a0, o0, a1, o1, t, x]) => add(Object.assign({ a: anc[a0] + o0, e: Math.min(endOf(p), anc[a1] + o1), b: b.n, c: p.k, t }, x || {})));
     if (!NOHARV[p.k]) { const [h0, h1] = p.hw || [p.m, p.e]; add({ a: h0, e: Math.min(h1, endOf(p)), b: b.n, c: p.k, h: 1, t: HARV[p.k] || nm + ' ernten' }); }
-    if (p.hk === 'j' || p.hk === 'v') add({ a: p.a - 5, e: p.a - 1, b: -1, c: p.k, pre: 1, t: nm + ' in der Gärtnerei holen' + (GEL.innen ? '' : ' und ein paar Tage abhärten') });
+    if (p.hk === 'j' || p.hk === 'v') add({ a: p.a - 5, e: p.a - 1, b: -1, c: p.k, pre: 1, t: nm + (ANZ.wuerfel ? ' beim Nachbarn holen' : ' in der Gärtnerei holen') + (GEL.innen || ANZ.wuerfel ? '' : ' und ein paar Tage abhärten') });
     if (preOf(p) && p.a - PRE[p.k] >= 1) { // Vorkultur im Haus
       const s = p.a - PRE[p.k];
-      add({ a: s - 3, e: s + 3, b: -1, c: p.k, pre: 1, t: p.k === 'P' ? 'Pflanzkartoffeln hell und kühl vorkeimen' : nm + ' auf der Fensterbank säen' });
+      add({ a: s - 3, e: s + 3, b: -1, c: p.k, pre: 1, t: p.k === 'P' ? 'Pflanzkartoffeln hell und kühl vorkeimen' : nm + ' ' + ANZ.auf + ' säen' });
       if (PIK[p.k]) add({ a: s + 14, e: s + 21, b: -1, c: p.k, pre: 1, t: nm + '-Sämlinge pikieren' });
       if (HARDEN[p.k] && !GEL.innen) add({ a: p.a - 8, e: p.a - 1, b: -1, c: p.k, pre: 1, t: nm + ' abhärten: tagsüber nach draußen' });
     }

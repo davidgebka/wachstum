@@ -109,7 +109,7 @@ const umbauStrom = (g, kit0) => {
 // Die Figur schafft einen Arbeitstag am Tag; mit Werkzeugwand ein Viertel mehr, mit Werkbank und Licht im Schuppen
 // (Lampe mit Strom) abends noch einen halben dazu. Fertig gebaut gilt die neue Form, vorher bleibt die alte.
 const UPS = {
-  bench: { n: 'Werkbank', t: 'Eine Werkbank unter dem Dachüberstand. Hier entstehen Vogelscheuche und Nistkasten; mit Licht im Schuppen geht es abends weiter (Bauen schneller).', steps: [['any', 2, 'Werkbank']] },
+  bench: { n: 'Werkbank', t: 'Eine Werkbank unter dem Dachüberstand. Hier ' + (gabEs('garten:nest') ? 'entstehen Vogelscheuche und Nistkasten' : 'entsteht die Vogelscheuche') + '; mit Licht im Schuppen geht es abends weiter (Bauen schneller).', steps: [['any', 2, 'Werkbank']] },
   tools: { n: 'Werkzeugwand', t: 'Jedes Werkzeug hat seinen Platz: Die Figur arbeitet beim Bauen ein Viertel schneller.', steps: [['any', 1, 'Werkzeugwand']] },
   pump: { n: 'Pumpe mit Schlauch', t: 'Eine kleine Tauchpumpe in der Regentonne, der Schlauch auf einer Trommel daneben. Gießen ohne zu laufen, mit demselben Wasser aus der Tonne. Läuft mit Strom (Verbraucher „Pumpe“), ohne Strom bleibt es bei der Kanne.', steps: [['any', 1, 'Pumpe und Schlauch anschließen']] },
   hahn: { n: 'Wasserhahn (Wasseranschluss)', t: 'Ein Hahn an der Schuppenwand mit Leitungswasser ohne Ende. Der Gartenschlauch hängt daran: Gießen ist nicht mehr an die Tonne gebunden. Leitungswasser wird getrennt vom Regenwasser gezählt.', steps: [['frost', 1, 'Leitung legen'], ['any', 1, 'Hahn anschließen']] },

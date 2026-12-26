@@ -121,6 +121,9 @@ const LEGUM = kat('LEGUM', { B: 1, H: 1, y: 1 });
 // Vorkultur: so viele Tage vor dem Auspflanzen wird auf der Fensterbank gesät (Mittelwerte aus Aussaatkalendern); Kartoffeln werden vorgekeimt
 const PRE = kat('PRE', { W: 30, L: 70, T: 56, b: 42, K: 35, E: 35, S: 28, P: 28, Q: 25, U: 25, Y: 25, I: 70, e: 65, n: 55 });
 const PIK = kat('PIK', { T: 1, b: 1, K: 1, E: 1, L: 1, S: 1, I: 1, e: 1 }), HARDEN = kat('HARDEN', { T: 1, W: 1, b: 1, Q: 1, U: 1, Y: 1, I: 1, e: 1 });
+// Wo Jungpflanzen gezogen werden (REG.anzucht), sonst auf der Fensterbank. wuerfel: draußen in Würfeln aus Schlamm, ohne Pikieren und Abhärten
+const ANZ = Object.assign({ n: 'Fensterbank', auf: 'auf der Fensterbank', fuer: 'für die Fensterbank', stueck: ['Topf', 'Töpfe', 'Töpfen'], t: '', herk: {}, veredelt: true, wuerfel: false }, REG.anzucht);
+if (ANZ.wuerfel) [PIK, HARDEN].forEach((o) => Object.keys(o).forEach((k) => delete o[k]));
 // Sorten: d = Tage früher/später reif, y = Ertrag, bl = Anfälligkeit für Krautfäule (1 = wie Standardsorte). Freigeschaltet mit der Samentüte der Kultur.
 const VAR = kat('VAR', {
   T: [{ id: 'h', n: 'Tomate ‚Harzfeuer‘', d: -12, y: 0.75, bl: 1, note: 'früh, robust im Freiland, kleinere Früchte' }, { id: 'p', n: 'Tomate ‚Phantasia‘', d: -4, y: 0.9, bl: 0.35, note: 'krautfäuletolerant (F1)' }],
@@ -185,4 +188,6 @@ const TT = kat('TT', {
 const HARV = kat('HARV', { A: 'Mangold: äußere Blätter abschneiden', H: 'Erbsen pflücken, solange die Hülsen prall und grün sind', V: 'Rote Bete mit 5–8 cm ziehen', I: 'Paprika grün oder rot ernten', c: 'Schnittlauch handbreit über dem Boden schneiden', t: 'Thymianzweige schneiden', s: 'Salbeiblätter zupfen', m: 'Minzetriebe schneiden', U: 'Gurken jung ernten, alle 2–3 Tage', Y: 'Zucchini mit etwa 20 cm ernten', W: 'Melonen ernten, wenn sie duften und sich der Stiel löst', D: 'Radieschen ernten, bevor sie pelzig werden', N: 'Spinat vor dem Schossen ernten', J: 'Petersilie außen abschneiden', X: 'Dillspitzen laufend ernten', B: 'Bohnen alle 2–3 Tage pflücken', R: 'Erdbeeren pflücken', K: 'Kohlrabi ernten, bevor er holzig wird', P: 'Kartoffeln ernten, wenn das Kraut welkt', Q: 'Kürbisse ernten, wenn der Stiel verkorkt', L: 'Lauch nach Bedarf ernten', b: 'Basilikum laufend entspitzen und ernten', C: 'Möhren nach Bedarf ziehen', h: 'Rhabarberstangen herausdrehen, nicht abschneiden, höchstens die Hälfte', u: 'Topinambur ausgraben, so viel du brauchst', j: 'Johannisbeeren mit der ganzen Rispe pflücken', q: 'Himbeeren pflücken, wenn sie sich leicht lösen', l: 'Maiskolben ernten, wenn die Fäden braun sind und die Körner milchig' });
 const NOHARV = kat('NOHARV', { M: 1, G: 1 });
 // Namen, die eine Region anders sagt (REG.kultNamen)
-Object.entries(REG.kultNamen || {}).forEach(([k, n]) => { if (CROP[k]) CROP[k].n = n; if (NM2[k]) NM2[k] = n; if (NM[k]) NM[k] = n; });
+Object.entries(REG.kultNamen || {}).forEach(([k, n]) => { if (CROP[k]) CROP[k].n = n; if (NM2[k]) NM2[k] = n; if (NM[k]) NM[k] = n; (PLAN[k] || []).forEach((p) => { if (!p.k) p.n = n; }); });
+// Folgekulturen, die es hier und damals nicht gab, fallen aus dem Plan (12a-zeit.js)
+Object.keys(PLAN).forEach((k) => { if (PLAN[k].some((p) => p.k && !gabEs('kult:' + p.k))) PLAN[k] = PLAN[k].filter((p) => !p.k || gabEs('kult:' + p.k)); });

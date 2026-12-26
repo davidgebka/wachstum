@@ -15,7 +15,7 @@ const gesteWo = () => (FIG.look && FIG.look.plan ? 'beet' : GARD.trees.some((T) 
 const gestenJetzt = (std = new Date().getHours()) => {
   const tx = WX.tmax[dI(Math.floor(st.day))], nass = wxNow.rain > 0 || wxNow.snow > 0, wo = gesteWo(), wt = { regen: nass, trocken: !nass, heiss: !nass && tx > 26, kalt: tx < 5 };
   const frei = (g) => (!g.wetter || wt[g.wetter]) && (!g.ort || g.ort === wo) && (g.von == null || std >= g.von) && (g.bis == null || std < g.bis) && !(nass && (g.k === 'buch' || g.k === 'notiz')) && !(FIG.carry && !['look', 'scrape'].includes(g.k));
-  const c = (REG.gesten || GESTE0).filter(frei).map((g) => [g.k, g.p != null ? g.p : 1]); return c.length ? c : [['look', 1]];
+  const c = (REG.gesten || GESTE0).filter((g) => gabEs('geste:' + g.k) && frei(g)).map((g) => [g.k, g.p != null ? g.p : 1]); return c.length ? c : [['look', 1]];
 };
 const idleFrame = (t) => {
   const a = FIG.ia, el = t - a.t0; if (el > IA[a.k]) { FIG.ia = null; return null; }

@@ -7,7 +7,7 @@ const MOODS = {
   bloom: ['blüht', UIC.stimmungBluete], heavy: ['trägt schwer', UIC.stimmungSchwer], dense: ['zu dicht', UIC.stimmungDicht], weeds: ['überwuchert', UIC.stimmungDicht], rest: ['ruht', UIC.stimmungRuht]
 };
 // was hilft: kurze Hinweise; traurig schaut nur, wem man gerade helfen kann
-const TIP = { dry: GIBT.wasser ? 'Gießen hilft.' : 'Hier hilft nur Regen; Mulch hält die Feuchte im Boden.', hungry: DUENGER ? DW.hilft : 'Jauche hilft.', sick: 'Kranke Blätter abzupfen.', weeds: 'Jäten hilft, Mulch beugt vor.', aphid: 'Läuse abspritzen.', cold: 'Vlies auflegen.', hurt: 'Schnecken absammeln.', pee: 'Gleich mit der Gießkanne abspülen.', ripe: 'Ernten!', tight: 'Nächstes Mal mit mehr Abstand pflanzen.', heal: 'Erholt sich von allein.', young: 'Wächst gerade an.', cared: 'Das tut gut.' };
+const TIP = { dry: GIBT.wasser ? 'Gießen hilft.' : 'Hier hilft nur Regen; Mulch hält die Feuchte im Boden.', hungry: DUENGER ? DW.hilft : 'Jauche hilft.', sick: 'Kranke Blätter abzupfen.', weeds: 'Jäten hilft, Mulch beugt vor.', aphid: 'Läuse abspritzen.', cold: VLIES + ' auflegen.', hurt: 'Schnecken absammeln.', pee: 'Gleich mit der Gießkanne abspülen.', ripe: 'Ernten!', tight: 'Nächstes Mal mit mehr Abstand pflanzen.', heal: 'Erholt sich von allein.', young: 'Wächst gerade an.', cared: 'Das tut gut.' };
 const SADM = ['dry', 'hungry', 'sick', 'cold', 'aphid', 'hurt', 'pee', 'weeds', 'ripe'];
 const MOODACT = { dry: 'water', hungry: 'comp', sick: 'leaf', aphid: 'spray', cold: 'fleece', hurt: 'slug', pee: 'water', weeds: 'weed', ripe: 'harvest' };
 const recent = (t, b, d, n) => actsOf(t, b.id, st.year).some((e) => e.d <= d && e.d > d - n);
@@ -55,7 +55,7 @@ const czStage = (c, d) => { const p = phaseOf(c, d), nx = c.plan.find((q) => q.a
 const listK = (ks) => (ks.length < 2 ? ks.join('') : ks.slice(0, -1).join(', ') + ' und ' + ks[ks.length - 1]);
 // ---------- Aufgaben ----------
 // Alle Aufgaben des Modells (dieselben wie in der Planung) plus „reif zum Einsammeln“; jede bekommt eine Handlung der Figur
-const CZT = { comp: 'hat Hunger: ' + DW.geben, water: 'ist durstig: gießen', leaf: 'kranke Blätter abzupfen', slug: 'Schnecken absammeln', weed: 'Unkraut jäten', fleece: 'Frost droht: Vlies auflegen', tie: 'Sturm kommt: anbinden', spray: 'Blattläuse abspritzen', poop: 'hatte Besuch: Katzenhaufen wegräumen', cover: 'für den Winter mit Laub abdecken' }, CZTV = { comp: 1, water: 1, poop: 1 };
+const CZT = { comp: 'hat Hunger: ' + DW.geben, water: 'ist durstig: gießen', leaf: 'kranke Blätter abzupfen', slug: 'Schnecken absammeln', weed: 'Unkraut jäten', fleece: 'Frost droht: ' + VLIES + ' auflegen', tie: 'Sturm kommt: anbinden', spray: 'Blattläuse abspritzen', poop: 'hatte Besuch: Katzenhaufen wegräumen', cover: 'für den Winter mit Laub abdecken' }, CZTV = { comp: 1, water: 1, poop: 1 };
 // Baumaufgaben: act 'T:Art:…', tr: Baum
 const TMOODK = { cut: 'dense', thin: 'heavy', waterT: 'dry', fleeceT: 'cold', rake: 'sick', monilia: 'sick', hotel: 'bloom' };
 const treeTask = (t) => t.act && t.act.slice(0, 2) === 'T:';
@@ -118,7 +118,7 @@ const czGarden = (d) => {
       + '<button class="bookCard" data-act="nbuch"><b>Gartenbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
       + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span></button>'
       + '<button class="bookCard" data-act="rot"><b>Fruchtfolge</b><span>Nächstes Jahr planen</span></button>'
-      + '<button class="bookCard" data-act="shop"><b>Einkaufsliste</b><span>Saatgut & Bedarf</span></button>'
+      + '<button class="bookCard" data-act="shop"><b>' + LISTEN + '</b><span>Saatgut & Bedarf</span></button>'
       + (nbListe().length ? '<button class="bookCard" data-act="nachbarn"><b>Nachbarn</b><span>' + nbListe().filter((q) => nbSt(q.id).f).length + ' von ' + nbListe().length + ' beschenkt</span></button>' : '')
       + '<button class="bookCard" data-act="export"><b>Exportieren</b><span>Druck, CSV & Kalender</span></button>'
       + '</div><div class="btnrow"><button class="btn ghost" data-act="collAll">Samensammlung und Ziele</button></div>';
@@ -193,7 +193,7 @@ const czBed = (c, d) => {
   acts += thKnoepfe(b, fd, need, btn);
   if (altBoden(b)) acts += btn('hochbau', 'Hochbeet', UIC.erde, false, false, GARD.build && GARD.build.bed === b.id ? 'im Bau' : 'bauen');
   if (stormAhead(b, d) || tieOnAt(b, d)) acts += btn('tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', UIC.vlies, tieOnAt(b, d));
-  if (frostAhead(b, d) || fleeceOnAt(b, d)) acts += btn('fleece', fleeceOnAt(b, d) ? 'Vlies liegt' : 'Vlies auflegen', UIC.vlies, fleeceOnAt(b, d));
+  if (frostAhead(b, d) || fleeceOnAt(b, d)) acts += btn('fleece', fleeceOnAt(b, d) ? VLIES + ' liegt' : VLIES + ' auflegen', UIC.vlies, fleeceOnAt(b, d));
   if (sick) acts += btn('leaf', 'Blätter abzupfen', UIC.erde);
   if (b._ap && b._ap[dd] > 0.2) acts += btn('spray', 'Läuse abspritzen', UIC.wasser);
   if (catPoops(fd).some((e) => e.b === b.id)) acts += btn('poop', 'Haufen wegräumen', UIC.erde);
@@ -217,7 +217,7 @@ const pkFrost = (x) => {
   const d = Math.floor(st.day), h = frostHorizon(d); let tn = 9;
   for (let q = d; q <= Math.min(366, d + h); q++) tn = Math.min(tn, WX.tmin[q]);
   if (tn >= 0) return '';
-  return FROSTK[x] >= 0.5 ? '<span class="pkB">Frost möglich: Vlies bereithalten</span>' : isPerennial(x) || !FROSTK[x] ? '<span class="pkG">verträgt Frost</span>' : '';
+  return FROSTK[x] >= 0.5 ? '<span class="pkB">Frost möglich: ' + VLIES + ' bereithalten</span>' : isPerennial(x) || !FROSTK[x] ? '<span class="pkG">verträgt Frost</span>' : '';
 };
 // Warnung: Dreieck in der Farbe für „eilt“; Rezept: Topf in ruhiger Schrift. So sehen „lieber nicht“ und „gute Idee“ nicht gleich aus.
 const pkIco = (d) => '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
@@ -445,7 +445,7 @@ const hatFalten = (c) => (c.falten === undefined ? c.face === 'reif' : !!c.falte
 // Reihen „m“: mehrere Teile zugleich, jeder Knopf schaltet eins an oder ab
 const CHRM = {
   beard: { alle: () => BARTTEIL, hat: (c, v) => bartTeile(c.beard).includes(v), um: (c, v) => { const L = bartTeile(c.beard); c.beard = bartVon(L.includes(v) ? L.filter((x) => x !== v) : L.concat(v)); }, nur: (v) => ({ beard: bartVon([v]) }) },
-  extra: { alle: () => ['halstuch'].concat(isFrei('extra:seidentuch') ? ['seidentuch'] : [], ['guertel']), hat: (c, v) => extraListe(c.extra).includes(v), um: (c, v) => { const L = extraListe(c.extra); c.extra = extraVon(L.includes(v) ? L.filter((x) => x !== v) : L.filter((x) => v === 'guertel' || x === 'guertel').concat(v)); }, nur: (v) => ({ extra: v }) },
+  extra: { alle: () => zeitKleid('extra', ['halstuch', 'seidentuch', 'guertel']).filter((v) => v !== 'seidentuch' || isFrei('extra:seidentuch')), hat: (c, v) => extraListe(c.extra).includes(v), um: (c, v) => { const L = extraListe(c.extra); c.extra = extraVon(L.includes(v) ? L.filter((x) => x !== v) : L.filter((x) => v === 'guertel' || x === 'guertel').concat(v)); }, nur: (v) => ({ extra: v }) },
   freckles: { alle: () => ['sommersprossen', 'falten', 'wangen'], hat: (c, v) => (v === 'falten' ? hatFalten(c) : v === 'wangen' ? c.wangen !== false : !!c.freckles), nur: (v) => ({ freckles: v === 'sommersprossen', falten: v === 'falten', wangen: v === 'wangen' }),
     um: (c, v) => { if (v === 'falten') c.falten = !hatFalten(c); else if (v === 'wangen') { if (c.wangen === false) delete c.wangen; else c.wangen = false; } else if (c.freckles) delete c.freckles; else c.freckles = true; } }
 };
@@ -483,7 +483,7 @@ const chrEdit = (first) => {
     + '<div class="chrIcons"><button id="chrView" title="Ansicht wechseln"></button><button id="chrWx" title="Wetter zum Anprobieren"></button><button id="chrDice" aria-label="Aussehen würfeln" title="Aussehen würfeln">' + chrIc.hemd + '</button><button id="chrUndo" aria-label="Rückgängig" title="Rückgängig" disabled>' + chrIc.undo + '</button></div></div>'
     + '<div class="chrSet"><label class="chrRow"><span>Name</span><span class="chrNm"><input id="chrName" maxlength="18" value="' + esc(ch.name) + '"><button type="button" class="btn ghost" id="chrNmDice" aria-label="Namen würfeln" title="Namen würfeln">' + chrIc.wuerfel + '</button></span></label>'
     + seg('chrTabs', CHRTAB.map(([v, t]) => [v, t]), tab, 'Bereiche') + '<div id="chrOptsBox"></div>'
-    + '<label class="chrRow chrWet"><input type="checkbox" id="chrWet"' + (ch.wetter !== false ? ' checked' : '') + '><span>Kleidung nach Wetter: Gummistiefel bei Regen, Mütze und Jacke im Winter, Sandalen im Sommer</span></label><div class="chrHint" id="chrHint" aria-live="polite"></div></div></div>'
+    + '<label class="chrRow chrWet"><input type="checkbox" id="chrWet"' + (ch.wetter !== false ? ' checked' : '') + '><span>Kleidung nach Wetter: ' + (gabEs('bootArt:gummi') ? 'Gummistiefel bei Regen, Mütze und Jacke im Winter, Sandalen im Sommer' : 'Umhang aus Palmblättern bei Regen, warmer Umhang an kalten Tagen') + '</span></label><div class="chrHint" id="chrHint" aria-live="polite"></div></div></div>'
     + '<div class="note">Die Figur ist nur zum Ansehen. Sie läuft dorthin, wo du hinschaust, und hilft bei der Arbeit; die Rechnung des Gartens bleibt dieselbe.</div>';
   // Wer Badesachen wählt, sieht sie gleich an der Figur; bei allem anderen wieder die Alltagskleidung
   const wxZeig = (bade) => { if (bade === (wx === 'baden')) return; wx = bade ? 'baden' : ''; reihum(); };
@@ -493,9 +493,9 @@ const chrEdit = (first) => {
   const opts = () => {
     const box = $('#chrOptsBox'); if (!box) return;
     const rows = CHRTAB.find((x) => x[0] === tab)[2];
-    const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : k === 'over' ? chrOverNow() : k === 'pattern' ? CHR.pattern.filter((v) => { const u = PUP_KAT.pattern.get(v).unlock; return !u || isFrei(u); }) : CHRM[k] ? CHRM[k].alle() : k === 'topArt' || k === 'pants' ? CHR[k].filter((v) => !['badeanzug', 'bade'].includes(v) || ch[k] === v) : CHR[k]); // Badesachen haben eine eigene Zeile
+    const itemsOf = (k) => (k === 'hat' && typeof chrHatsNow === 'function' ? chrHatsNow() : k === 'over' ? chrOverNow() : k === 'pattern' ? CHR.pattern.filter((v) => { const u = PUP_KAT.pattern.get(v).unlock; return !u || isFrei(u); }) : CHRM[k] ? CHRM[k].alle() : k === 'topArt' || k === 'pants' ? zeitKleid(k, CHR[k]).filter((v) => !['badeanzug', 'bade'].includes(v) || ch[k] === v) : k === 'bade' || k === 'badeC' ? (gabEs('topArt:badeanzug') ? CHR[k] : []) : k === 'glasses' || k === 'bootArt' ? zeitKleid(k, CHR[k]) : CHR[k]); // Badesachen haben eine eigene Zeile
     box.innerHTML = rows.map(([k, kind, crop, ord]) => {
-      const list = itemsOf(k);
+      const list = itemsOf(k); if (list.length < (kind === 'th' ? 2 : 1)) return ''; // nichts zu wählen
       return '<div class="chrRow"><span>' + CHRL[k] + '</span><div class="chrOpts">' + (ord || list.map((v, i) => i)).map((i) => {
         const v = list[i], val = chrIdx(k) ? i : v, on = kind === 'm' ? CHRM[k].hat(ch, v) : (k === 'bade' ? badeArt(ch) : k === 'badeC' ? badeFarbe(ch) : ch[k]) === val;
         if (kind === 'sw' && !on && list.some((x, j) => x === v && (j < i || (k === 'badeC' ? badeFarbe(ch) : ch[k]) === j))) return ''; // gleiche Farbe nur einmal

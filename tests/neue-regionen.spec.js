@@ -119,6 +119,6 @@ test('Zeit (E33): Ort und Jahr zusammen entscheiden, was es gibt; gezeigt wird d
   const lies = (region, felder) => rechner({ region, felder }).evaluate(() => { const E = window.__E, g = (i) => E('gabEs')(i); return { jahr: E('jahrT(st.year)'), T: g('kult:T'), folie: g('huelle:tunnel'), kohl: g('kult:K'), formen: Object.keys(E('FORM')).filter((k) => E('formFrei')(k)), tank: E('tankFrei')('ibc'), hut: E("zeitKleid('hat', CHR.hat)"), wahl: E('chrHatsNow()'), roboter: g('robo:maeher') }; });
   const alt = await lies('prsued', { prsued: "jahr: 1300, welt: 'mitteleuropa'" }), heute = await lies('prsued', { prsued: "jahr: 2026, welt: 'mitteleuropa'" });
   expect([alt.jahr, alt.T, alt.folie, alt.kohl, alt.formen, alt.tank, alt.roboter]).toEqual(['1300/01', false, false, false, [], false, false]);
-  expect(alt.hut).not.toContain('basecap'); expect(alt.wahl).toContain('basecap'); // Spaß bleibt wählbar, kommt aber nicht von allein
+  expect(alt.hut).not.toContain('basecap'); expect(alt.wahl).not.toContain('basecap'); expect(alt.wahl).toContain('stroh'); // auch der Editor zeigt nur, was es gab
   expect([heute.jahr, heute.T, heute.folie, heute.roboter]).toEqual(['2026/27', true, true, true]); expect(heute.formen.length).toBeGreaterThan(1);
 });

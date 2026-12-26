@@ -69,12 +69,13 @@ const NATIV_PUP = (() => {
     // Regenkleidung der Region (REG.chr.regen): Farbe aus dem Farbtopf und Schnitt
     const rg = (typeof REG !== 'undefined' && REG && REG.chr && REG.chr.regen) || {}, rgCol = (n, fb) => (n && STYLE.topf && STYLE.topf[n] ? palSnap(STYLE.topf[n]) : fb);
     if (w === 'regen' || (ex && ex.jacket && !w)) /* die geholte Jacke nur, wenn das Wetter nicht schon etwas vorgibt */ { top = 'regen'; topCol = rgCol(ch.mantel || rg.farbe, P.yellow); }
-    else if (w === 'kalt' || w === 'schnee') { top = 'winter'; topCol = rgCol(ch.mantel, P.green); }
-    if (ch.feet === 'gummi') { boots = 'gummi'; bootCol = rgCol(ch.stiefel || rg.stiefel, P.yellow); }
+    else if ((w === 'kalt' || w === 'schnee') && rg.schnitt !== 'matte') { top = 'winter'; topCol = rgCol(ch.mantel, P.green); }
+    if (ch.feet === 'gummi' && rg.schnitt === 'matte') boots = 'sandale'; else if (ch.feet === 'gummi') { boots = 'gummi'; bootCol = rgCol(ch.stiefel || rg.stiefel, P.yellow); }
     else if (ch.feet === 'sandale') { boots = 'sandale'; }
-    if (w === 'regen') hat = 'kapuze';
+    if (w === 'regen' && rg.schnitt !== 'matte') hat = 'kapuze'; // matte: Umhang aus Palmblättern, ohne Kapuze
 
     // zweite Schicht: nicht unter Regenjacke und Wintermantel; bei Hitze bleiben nur leichte Stücke an
+    if (rg.schnitt === 'matte' && (w === 'kalt' || w === 'schnee')) ch = Object.assign({}, ch, { over: 'tilma' }); // statt Wintermantel der warme Umhang
     const ueb = PUP_KAT.over.get(ch.over), mitUeb = ueb && ch.over !== 'keins' && top !== 'regen' && top !== 'winter' && !(w === 'heiss' && !ueb.leicht);
     const over = mitUeb ? ch.over : 'keins', overCol = pickIdx(CHR.overC, ch.overC, topCol), aLong = !!((PUP_KAT.top.get(top) || {}).long || (mitUeb && ueb.long)), aCol = mitUeb && ueb.long ? overCol : (PUP_KAT.top.get(top) || {}).haut ? skin : topCol;
     // Badesachen (badeKleid in 50-zustand.js): bade 'hose' = Badeshorts mit Bund, Kordel und Punkten, 'slip' = Unterteil von Badeanzug und Zweiteiler, in einer Farbe mit dem Oberteil
@@ -157,6 +158,8 @@ const NATIV_PUP = (() => {
   // Kappe: Kuppel mit Rand, der hinten tief in den Nacken reicht (tl, tr: wie weit links und rechts unter die Stirnlinie y0)
   const kuppel = (g, x, y0, r, tl, tr) => { g.beginPath(); g.moveTo(x - r + tl * 0.12, y0 + tl); g.lineTo(x - r, y0); g.arc(x, y0, r, Math.PI, 0); g.lineTo(x + r - tr * 0.12, y0 + tr); g.quadraticCurveTo(x, y0 + (tl + tr) / 2 + (tl && tr ? 4 : 0), x - r + tl * 0.12, y0 + tl); g.closePath(); g.fill(); };
   // Um wie viel ein Hut tiefer sitzt als seine Zeichnung; das Haar wird auf derselben Höhe abgeschnitten
+  // Regenumhang aus Palmblättern: drei Lagen Halme übereinander, die gezackten Säume dunkel abgesetzt
+  const halme = (g, cx, ty, c, w) => { const D = dk(c.topCol, 0.2), L = lt(c.topCol, 0.18); g.lineCap = 'round'; [[0, 26, D], [22, 49, D], [45, 70, D]].forEach(([a, b, f], q) => { for (let i = -7; i <= 7; i++) { const x = cx + i * w / 7 * (0.55 + 0.15 * q), x0 = cx + i * w / 7 * (0.42 + 0.14 * q); g.strokeStyle = i % 2 ? f : L; g.lineWidth = i % 2 ? 1.5 : 2.4; g.beginPath(); g.moveTo(x0, ty + a + 2); g.lineTo(x, ty + b + (i % 2 ? 0 : 3) - 5); g.stroke(); } }); };
   const hutTief = (c) => { const h = c.hat, a = c.angle, hinten = a === 'b' || a === 'qb'; return h === 'kapuze' || h === 'kranz' || h === 'stirnband' ? 0 : h === 'kappe' || h === 'basecap' ? 1.5 : h === 'muetze' || h === 'woll' || h === 'basken' || h === 'kopftuch' ? (hinten ? 7 : a === 's' ? 3 : 1) : hinten ? 4 : 0; };
   // Haar unter dem Hut: neben ihm fällt volles Haar rund ab, nicht wie mit dem Lineal geschnitten
   const hutClip = (g, cx, c) => { const y0 = 83 - 14.5 + hutTief(c), u = y0 + 120; g.beginPath(); g.moveTo(cx - 52, u); g.lineTo(cx - 52, y0 + 26); g.quadraticCurveTo(cx - 42, y0 + 2, cx - 24, y0); g.lineTo(cx + 24, y0); g.quadraticCurveTo(cx + 42, y0 + 2, cx + 52, y0 + 26); g.lineTo(cx + 52, u); g.closePath(); g.clip(); };
@@ -876,6 +879,7 @@ const NATIV_PUP = (() => {
       }
       g.closePath(); g.fillStyle = c.topCol; g.fill();
       g.save(); g.clip();
+      if (c.top === 'regen' && c.schnitt === 'matte') halme(g, cx + 2, ty, c, 32);
       if (c.pattern === 'passe' && PASSETOP[c.top]) rundpasse(g, P, cx + 1, ty, 18);
       if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = ty + 4; y < by + 3; y += 8.2) g.fillRect(cx - 26, y, 52, 3.5); }
       else if ((c.top === 'tee' || c.top === 'hemd' || c.top === 'jacke') && c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let x = cx - 22; x < cx + 22; x += 10) g.fillRect(x, ty, 3.5, 52); for (let y = ty + 4; y < by + 3; y += 10) g.fillRect(cx - 26, y, 52, 3.5); }
@@ -1042,6 +1046,7 @@ const NATIV_PUP = (() => {
         }
       } else if (c.top === 'pulli') {
         g.fillStyle = topD; rrect(g, cx - tw, by - 6, tw * 2, 8.5, 2.5); g.fill();
+      } else if (c.top === 'regen' && c.schnitt === 'matte') { halme(g, cx, ty, c, 40);
       } else if (c.top === 'regen' && !isBack) {
         g.strokeStyle = topD; g.lineWidth = 1.6; g.beginPath(); g.moveTo(cx, ty + 8); g.lineTo(cx, ty + 70); g.stroke();
         if (c.schnitt === 'wachs') { g.fillStyle = P.leather; g.beginPath(); g.moveTo(cx - 14, ty - 1); g.lineTo(cx + 14, ty - 1); g.lineTo(cx + 9, ty + 12); g.lineTo(cx, ty + 7); g.lineTo(cx - 9, ty + 12); g.closePath(); g.fill(); [22, 34, 46, 58].forEach((y) => { g.fillStyle = P.brass; g.beginPath(); g.arc(cx + 3, ty + y, 1.6, 0, Math.PI * 2); g.fill(); }); }

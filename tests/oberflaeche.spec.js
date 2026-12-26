@@ -514,7 +514,7 @@ test('„Während du weg warst“ sperrt nichts: Garten und Leiste bleiben bedie
 });
 
 test('Startkamera mit freier Sicht auf den Garten, in jeder Region', async () => {
-  for (const [region, az] of jeRegion({ sued: [225], lig: [135], jp: [135], is: [135], nyc: [135] })) {
+  for (const [region, az] of jeRegion({ sued: [225], lig: [135], jp: [135], is: [135], nyc: [135], xoc: [135] })) {
     const p = await lebend({ region, startgarten: true }); await p.evaluate(() => { window.__st.chrAuto = 0; window.__api.uiMode('cozy'); }); await p.waitForTimeout(1300); // auch nach der Kamerafahrt; gedreht wird in cozy.spec.js
     expect(await p.evaluate(() => window.__st.az), region).toBe(az);
   }

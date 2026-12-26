@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.87",
-    "generatedAt": "2026-12-25T23:03:12.919Z",
+    "generatedAt": "2026-12-26T06:59:48.141Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -18891,7 +18891,15 @@
         "tankCrack": " Der Krug hat einen Riss.",
         "tankAus": "aus dem Wasserkrug",
         "tank2Add": "Zweiten Krug aufstellen",
-        "tank2Del": "Zweiten Krug abbauen"
+        "tank2Del": "Zweiten Krug abbauen",
+        "giesser": [
+          "Die Nachbarn haben gerade die Beete gegossen",
+          "Die Nachbarn machen das",
+          "Die Nachbarn",
+          "Nachbarn gießen mit",
+          "Die Nachbarn gießen, wenn es zu trocken wird",
+          "Gießen"
+        ]
       },
       "gaeste": {
         "b": "Kommt erst mit den Spaniern über das Meer",
@@ -19101,15 +19109,6 @@
           "p": 0.4
         },
         {
-          "k": "werkzeug",
-          "p": 0.6
-        },
-        {
-          "k": "notiz",
-          "p": 0.5,
-          "ort": "beet"
-        },
-        {
           "k": "ferne",
           "p": 0.5,
           "wetter": "trocken"
@@ -19265,7 +19264,7 @@
           ],
           [
             "any",
-            1,
+            2,
             "Weiden pflanzen"
           ]
         ]
@@ -19514,7 +19513,7 @@
         ],
         "regen": {
           "farbe": "stroh",
-          "schnitt": "knebel",
+          "schnitt": "matte",
           "stiefel": "dunkelholz"
         },
         "def": {
@@ -20984,7 +20983,7 @@
             "450 g Tomatillos",
             "1 bis 2 grüne Chilis",
             "3/4 TL Salz",
-            "einige Zweige Epazote oder Koriander"
+            "einige Zweige Epazote"
           ],
           [
             "Tomatillos aus der Hülle lösen und die klebrige Schicht abwaschen.",
@@ -21743,7 +21742,7 @@
           "t": "Der kleine Falke rüttelt über den Beeten und holt sich Heuschrecken."
         }
       ],
-      "wip": true,
+      "wip": false,
       "ownLook": true,
       "startTag": 50,
       "schlamm": {
@@ -21820,9 +21819,72 @@
         "katzen": "Hauskatzen gibt es in Amerika noch nicht.",
         "igel": "In Amerika gibt es keine Igel."
       },
+      "anzucht": {
+        "n": "Saatwürfel",
+        "auf": "in Saatwürfeln",
+        "fuer": "für die Saatwürfel",
+        "stueck": [
+          "Würfel",
+          "Würfel",
+          "Würfeln"
+        ],
+        "wuerfel": true,
+        "veredelt": false,
+        "t": "Eine Schicht Kanalschlamm ausstreichen, in Würfel schneiden und in jeden einen Samen drücken. Später kommt der ganze Würfel ins Beet, und keine Wurzel reißt.",
+        "herk": {
+          "s": {
+            "lang": "Im Schlammwürfel gezogen",
+            "y": 1.03,
+            "kr": 0.8,
+            "t": "Der Samen keimt in einem Würfel aus Kanalschlamm. Er kommt samt Würfel ins Beet und wächst dort ohne Pause weiter. Schnecken schaden ihm weniger."
+          },
+          "j": {
+            "lang": "Jungpflanze vom Nachbarn",
+            "t": "Würfel aus dem Saatbeet nebenan. Sie kommen sofort ins Beet, sind aber noch klein und weich."
+          }
+        }
+      },
       "kultNamen": {
         "l": "Mais",
-        "B": "Bohne"
+        "B": "Bohne",
+        "T": "Tomate",
+        "Q": "Kürbis",
+        "p": "Feigenkaktus (nopalli)"
+      },
+      "pflText": {
+        "l": {
+          "l": "Zea mays",
+          "h": "Mexiko, gezüchtet aus dem Wildgras Teosinte",
+          "t": "Auf Nahuatl heißt der reife Kolben centli, die junge Pflanze toctli. Oben sitzen die männlichen Blüten. Jeder Faden am Kolben führt zu einem Korn: Bleibt er unbestäubt, fehlt dort das Korn.",
+          "s": "die schönsten Kolben am Stängel trocknen lassen"
+        },
+        "B": {
+          "h": "Mexiko und Anden",
+          "t": "Auf Nahuatl etl. Bakterien an den Wurzeln holen Stickstoff aus der Luft. Roh ist sie giftig, erst gekocht wird sie bekömmlich."
+        },
+        "Q": {
+          "l": "Cucurbita pepo",
+          "h": "Mexiko",
+          "t": "Auf Nahuatl ayotli, eine der ältesten Kulturpflanzen Mexikos. Gegessen wird alles: das Fleisch, die Blüten, die jungen Ranken und vor allem die Kerne."
+        },
+        "T": {
+          "t": "Auf Nahuatl xitomatl. Von hier kam sie im 16. Jahrhundert nach Europa. Die Blüten bestäuben sich selbst, Hummeln helfen durch Rütteln nach. Blätter und Stängel sind giftig."
+        },
+        "ì": {
+          "t": "Auf Nahuatl camotli. Keine Kartoffel, sondern eine Winde. Nach der Ernte liegt sie zwei Wochen warm, erst dann wird sie süß."
+        },
+        "p": {
+          "t": "Auf Nahuatl nopalli, die Frucht heißt nochtli. Was wie Blätter aussieht, sind flache Sprosse; jung isst man sie als Gemüse. Die Früchte tragen feine Borsten, die man vor dem Essen abreibt."
+        },
+        "ź": {
+          "t": "Wächst im Hochland auch wild. Blüht vom Beginn der Regenzeit bis zum ersten Frost in fast jeder Farbe."
+        },
+        "ĉ": {
+          "t": "Wächst wild auf den Wiesen des Hochtals und braucht kaum Pflege. Finken holen sich im Herbst die Samen."
+        },
+        "ñ": {
+          "t": "Auf Nahuatl chimalxochitl, Schildblume. Die Kerne isst man geröstet."
+        }
       },
       "feste": [
         {
@@ -21850,6 +21912,40 @@
           "say": "Huelic in huauhtli!"
         }
       ],
+      "buch": {
+        "rezepte": [
+          [
+            "Jeden Tag",
+            "Mais in allen Formen, dazu Bohnen, Kürbis, Chili, Tomaten und Kräuter vom Beetrand. Fett zum Braten gab es kaum: Man kochte, dämpfte und röstete."
+          ],
+          [
+            "Aus dem See",
+            "Kleine Fische, Flusskrebse, Frösche und Wasservögel. Auch der Axolotl wurde gegessen. Heute ist er fast ausgestorben und streng geschützt. Eine blaugrüne Alge vom Wasser trocknete man zu Fladen (tecuitlatl)."
+          ],
+          [
+            "Tiere vom Haus",
+            "Truthühner und Hunde. Haarlose Hunde zog man auch für Festessen auf. Fleisch war aber selten."
+          ],
+          [
+            "Insekten",
+            "Geröstete Heuschrecken, Agavenraupen und die Eier von Wasserwanzen (ahuauhtli). Sie waren beliebt und sind es in Mexiko bis heute."
+          ],
+          [
+            "Getränke",
+            "Wasser, Maisgetränke und Chíawasser. Kakao tranken vor allem Vornehme. Pulque (octli) aus vergorenem Agavensaft gab es bei Festen, vor allem für Ältere. Sich zu betrinken galt als Schande."
+          ],
+          [
+            "In deiner Küche",
+            "Die Rezepte sind für heute geschrieben. Zwiebel, Knoblauch, Schmalz, Käse, Limette und Zimt fehlen, weil sie erst nach 1519 kamen. Beim Puffmais hilft ein Löffel Öl, das hatte man damals nicht."
+          ]
+        ],
+        "freunde": [
+          [
+            "So spricht man hier",
+            "Alle sprechen Nahuatl, die Sprache des Hochtals. Über eine Million Menschen sprechen heute eine ihrer Formen. Die Sätze stammen aus Quellen des 16. Jahrhunderts oder sind aus belegten Wörtern gebaut. Geprüft hat sie noch niemand, der die Sprache spricht. Fehler sind also möglich."
+          ]
+        ]
+      },
       "nachbarn": [
         {
           "id": "teyacapan",
@@ -22393,7 +22489,7 @@
         "name": "Nochinan",
         "loc": "xochimilco",
         "lawn": {
-          "w": 14.4,
+          "w": 14.5,
           "d": 13.5
         },
         "trees": [
@@ -22489,29 +22585,29 @@
           {
             "id": "I",
             "name": "Milpa",
-            "x": -4.65,
+            "x": -4.6,
             "z": 2.4,
             "type": "boden",
             "h": 0.12,
             "rows": [
-              ".l..l..l",
-              "B..B..B.",
-              "........",
-              ".l..l..l",
-              "...Q....",
-              "........",
-              ".l..l..l",
-              "B..B..B.",
-              "........",
-              ".l..l..l",
-              "....Q...",
-              "........"
+              "l..l..l",
+              "B.B..B.",
+              ".......",
+              "l..l..l",
+              "...Q...",
+              ".......",
+              "l..l..l",
+              ".B..B.B",
+              ".......",
+              "l..l..l",
+              "...Q...",
+              "......."
             ]
           },
           {
             "id": "II",
             "name": "Chilli",
-            "x": 0.1,
+            "x": 0.2,
             "z": 2.35,
             "type": "boden",
             "h": 0.12,
@@ -22531,7 +22627,7 @@
           {
             "id": "III",
             "name": "Xochitl",
-            "x": 4.9,
+            "x": 5,
             "z": 2.3,
             "type": "boden",
             "h": 0.12,
@@ -23910,7 +24006,7 @@
         "col": "#b73334",
         "unripe": "#3d862c",
         "blos": "#9ec466",
-        "krone": "kugel",
+        "krone": "glocke",
         "n": "Avocado",
         "baum": "Avocadobaum",
         "pl": "Avocados",
@@ -23935,7 +24031,7 @@
         "sorten": [
           {
             "id": "criollo",
-            "n": "Bergavocado (Criollo)",
+            "n": "Bergavocado",
             "bl": 0,
             "pl": 2,
             "sf": 0.6,
@@ -23984,7 +24080,7 @@
         "col": "#b73334",
         "unripe": "#f16f5d",
         "blos": "#f5ebd2",
-        "krone": "oval",
+        "krone": "luftig",
         "n": "Kapulinkirsche",
         "baum": "Kapulinbaum",
         "pl": "Kapulinkirschen",

@@ -5,7 +5,7 @@
 // x Kultur, a Starttag, ab frühester Tag einer Nachkultur, m Maßnahme, r Wiederholung, info geöffnete Erklärung.
 const PLWIE = [['feld', 'Felder'], ['reihe', 'Reihe'], ['beet', 'Ganzes Beet']];
 // Maßnahmen mit Termin: w = auch wöchentlich, b = auch bei Bedarf (nach der Rechnung des Modells)
-const PLMASS = { water: { n: 'Gießen', w: 1, b: 1 }, comp: { n: DW.geben }, weed: { n: 'Jäten', w: 1, b: 1 }, slug: { n: 'Schnecken absammeln', w: 1, b: 1 }, fleece: { n: 'Vlies auflegen' }, tie: { n: 'Anbinden' } };
+const PLMASS = { water: { n: 'Gießen', w: 1, b: 1 }, comp: { n: DW.geben }, weed: { n: 'Jäten', w: 1, b: 1 }, slug: { n: 'Schnecken absammeln', w: 1, b: 1 }, fleece: { n: VLIES + ' auflegen' }, tie: { n: 'Anbinden' } };
 const plFeld = (c, wie) => { const b = c.b, long = b.nx >= b.nz; return b.cells.filter((o) => (wie === 'beet' ? true : wie === 'reihe' ? (long ? o.j === c.j : o.i === c.i) : o === c)).map((o) => o.k); };
 const plNeu = (wie) => ({ s: 1, ks: [], bed: null, wie: wie || 'feld', art: 'kultur', x: null, a: null, ab: null, ed: null, m: null, r: 'einmal', alle: false, info: null, auf: {} });
 const plS = () => {

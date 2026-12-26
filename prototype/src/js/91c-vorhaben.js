@@ -117,13 +117,13 @@ Object.assign(VORH, {
   },
   nest: {
     n: 'Nistkasten aufhängen', tage: 1, fertig: 'Am Baum hängt jetzt ein Nistkasten.',
-    such: (d) => { if (GARD.nest || (d > jt(95, 's') && d < jt(250, 'm')) || !GARD.trees.length) return null; const t = GARD.trees.slice().sort((a, b) => ulOf(b.art, b.ul).H - ulOf(a.art, a.ul).H)[0]; return { x: t.x, z: t.z, g: 'Meisen holen Blattläuse und Raupen, ihnen fehlt nur ein Platz zum Brüten.' }; },
+    such: (d) => { if (GARD.nest || !GIBT.nest || (d > jt(95, 's') && d < jt(250, 'm')) || !GARD.trees.length) return null; const t = GARD.trees.slice().sort((a, b) => ulOf(b.art, b.ul).H - ulOf(a.art, a.ul).H)[0]; return { x: t.x, z: t.z, g: 'Meisen holen Blattläuse und Raupen, ihnen fehlt nur ein Platz zum Brüten.' }; },
     ok: () => !GARD.nest && !!GARD.trees.length, tu: () => { GARD.nest = today() <= 105 ? st.year : st.year + 1; resim(); }, weg: () => { delete GARD.nest; resim(); return true; }
   },
   teich: {
     n: 'Kleinen Teich anlegen', tage: 4, gross: true, fertig: 'Der kleine Naturteich ist angelegt.',
     such: (d) => {
-      if (GARD.pond || d < jt(80, 's') || d > jt(290, 'a') || !(schneckZahl() >= 3 || gartenJahr() >= 2)) return null;
+      if (GARD.pond || !GIBT.teich || d < jt(80, 's') || d > jt(290, 'a') || !(schneckZahl() >= 3 || gartenJahr() >= 2)) return null;
       const p = vorhBeste(vorhListe((x, z) => pondSpotAt(x, z, 'klein')), (c) => -Math.abs(vorhSonne(c.x, c.z, 0.1) - 0.7) - 0.25 * vorhRand(c));
       return p ? { x: p.x, z: p.z, g: schneckZahl() >= 3 ? 'Viele Schnecken dieses Jahr: Frösche und Molche fressen sie.' : 'Für Frösche, Molche und Libellen fehlt noch ein Teich.' } : null;
     },

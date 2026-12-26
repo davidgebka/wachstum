@@ -46,7 +46,7 @@ const birdBook = () => {
     return '<div class="vb' + (ey ? ' yes' : '') + '"><canvas width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas><b>' + (ever ? b.n : '?') + '</b><small>'
       + (ey ? 'gesehen am ' + fmt(ey[1]) : ever ? 'zuletzt ' + e[e.length - 1][0] : birdMonths(b)) + ' · ' + b.pt + ' P.' + (b.wg ? ' · Wintergast' : '') + '</small></div>';
   }).join('') + '</div>';
-  if (!GARD.feeder) h += '<div class="btnrow"><button class="btn ghost" id="vbFeeder">Futterhaus aufhängen</button></div>';
+  if (!GARD.feeder && GIBT.futterhaus) h += '<div class="btnrow"><button class="btn ghost" id="vbFeeder">Futterhaus aufhängen</button></div>';
   modal(h, (el) => {
     dlg.classList.add('wide');
     el.querySelectorAll('canvas[data-k]').forEach((cv) => drawVb(cv, cv.dataset.k, cv.dataset.s === '1'));

@@ -11,11 +11,11 @@ CMD.herkunft = (k, i, h, all) => {
   (all ? c.b.cells : [c]).forEach((q) => { q.plan.forEach((x, n) => { if (x.k !== p.k || (all ? Math.abs(x.a - p.a) > 7 : x !== p)) return; const v = saat !== p.a ? x.a + (saat - p.a) : x.a; q.plan[n] = mkPhase(x.k, v, { v: x.v, ab: x.ab, hk: h }); }); fixOverlap(q.plan); q.ch = mainK(q); });
   st.hpick[p.k] = h; afterPlan(!!all); return saat;
 };
-ACT.herk = (el) => { const c = cells[st.sel], p = c.plan[+el.dataset.i], k = p && p.k, vor = p && p.a, a = CMD.herkunft(st.sel, +el.dataset.i, el.dataset.h, !!el.dataset.all); if (a && a !== vor) undoToast(nmK(k) + ' steht jetzt auf der Fensterbank und kommt am ' + fmt(a) + ' ins Beet.'); renderPanel(); };
+ACT.herk = (el) => { const c = cells[st.sel], p = c.plan[+el.dataset.i], k = p && p.k, vor = p && p.a, a = CMD.herkunft(st.sel, +el.dataset.i, el.dataset.h, !!el.dataset.all); if (a && a !== vor) undoToast(nmK(k) + ' steht jetzt ' + ANZ.auf + ' und kommt am ' + fmt(a) + ' ins Beet.'); renderPanel(); };
 const herkInfo = (k) => {
   const pkt = (n) => '<span class="hkP" role="img" aria-label="' + ['wenig', 'mittel', 'viel'][n - 1] + '">' + '●'.repeat(n) + '<i>' + '●'.repeat(3 - n) + '</i></span>', A = k ? herkArten(k) : ['s', 'j', 'v'];
   modal('<div class="kicker">' + (k ? esc(nmK(k)) : 'Beete & Boden') + '</div><h2 id="dlgT">Samen, Jungpflanze oder veredelt?</h2><table class="shop hkT"><thead><tr><th></th>' + A.map((h) => '<th>' + HERK[h].n + '</th>').join('') + '</tr></thead><tbody>' + [['Preis', 'preis'], ['Arbeit', 'arbeit'], ['Risiko', 'risiko'], ['Robust', 'robust']].map(([n, f]) => '<tr><td>' + n + '</td>' + A.map((h) => '<td>' + pkt(HERK[h][f]) + '</td>').join('') + '</tr>').join('') + '</tbody></table>'
-    + A.map((h) => '<div class="note"><b>' + HERK[h].n + (h === 's' && k ? ', ' + PRE[k] + ' Tage Fensterbank' : '') + ':</b> ' + HERK[h].t + ok(HERK[h].beleg) + '</div>').join('') + (k ? '' : '<div class="note">Veredelt gibt es Tomate, Paprika, Aubergine, Gurke und Melone. Du wählst im Beet, direkt nach dem Pflanzen, oder beim Planen.</div>'));
+    + A.map((h) => '<div class="note"><b>' + HERK[h].n + (h === 's' && k ? ', ' + PRE[k] + ' Tage ' + ANZ.n : '') + ':</b> ' + HERK[h].t + ok(HERK[h].beleg) + '</div>').join('') + (k ? '' : '<div class="note">Veredelt gibt es Tomate, Paprika, Aubergine, Gurke und Melone. Du wählst im Beet, direkt nach dem Pflanzen, oder beim Planen.</div>'));
 };
 ACT.herkInfo = (el) => herkInfo(el.dataset.k);
 ACT.plHerk = (el) => { const P = plS(); P.hk = el.dataset.h; st.hpick[P.x] = P.hk; if (P.hk === 's') { const a = herkSaat(cells[st.sel], P.x, today()); if (a) P.a = Math.max(P.a, a); } refresh(true); };

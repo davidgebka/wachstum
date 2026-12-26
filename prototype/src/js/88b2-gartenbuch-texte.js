@@ -59,12 +59,14 @@ const PFLBUCH = kat('PFLBUCH', {
   ume: { l: 'Prunus mume', h: 'China', t: 'Blüht schon im Spätwinter, oft bei Schnee. Die Früchte isst man nicht roh, sondern eingelegt oder als Sirup.' }, 
   l: { l: 'Zea mays convar. saccharata', h: 'Mexiko', t: 'Oben sitzen die männlichen Blüten, die Kolben sind die weiblichen. Jeder Faden führt zu einem Korn: Bleibt er unbestäubt, fehlt dort das Korn.' }
 });
+// Was eine Region über eine Pflanze anders weiß (REG.pflText): Art, Herkunft, Text, s = Samenhinweis
+Object.entries(REG.pflText || {}).forEach(([k, o]) => { if (PFLBUCH[k]) PFLBUCH[k] = Object.assign({}, PFLBUCH[k], o); if (o.s) SEEDNOTE[k] = o.s; });
 const TIERBUCH = [
   ['Regenwurm', 'Zieht Laub in den Boden und verwandelt es in Krümel, die Wasser und Nährstoffe halten. Seine Gänge lüften die Erde. Unter Mulch fühlt er sich am wohlsten.'],
   ['Marienkäfer', 'Käfer und Larven fressen Blattläuse. Die graublauen Larven sehen ganz anders aus als die Käfer: nicht absammeln.'],
   ['Schwebfliege', 'Sieht aus wie eine Wespe, sticht aber nicht. Sie steht in der Luft still. Bei vielen Arten fressen die Larven Blattläuse.'],
-  ['Hummel', 'Fliegt schon bei etwa 8 °C, wenn Honigbienen noch im Stock bleiben. Rüttelt durch Brummen den Blütenstaub aus Tomatenblüten.'],
-  ['Mauerbiene', 'Lebt allein, ohne Volk und ohne Honig, und fliegt zur Obstblüte. In Nordjapan bestäubt eine verwandte Art ganze Apfelgärten.'],
+  ['Hummel', 'Fliegt schon bei etwa 8 °C' + (gabEs('nutz:biene') ? ', wenn Honigbienen noch im Stock bleiben' : '') + '. Rüttelt durch Brummen den Blütenstaub aus Tomatenblüten.'],
+  ['Mauerbiene', 'Lebt allein, ohne Volk und ohne Honig, und fliegt zur Obstblüte.' + (gabEs('obst:apfel') ? ' In Nordjapan bestäubt eine verwandte Art ganze Apfelgärten.' : '')],
   ['Blattlaus', 'Saugt Pflanzensaft und vermehrt sich im Frühjahr ohne Männchen. Ameisen schützen sie, weil sie den süßen Honigtau ernten.'],
   ['Nacktschnecke', 'Frisst nachts und bei Regen, am liebsten junge Pflanzen. Abends gießen lockt sie an, morgens gießen weniger.'],
   ['Frosch', 'Frisst Schnecken, Fliegen und Würmer. Zum Laichen braucht er Wasser, danach lebt er meist im hohen Gras.']

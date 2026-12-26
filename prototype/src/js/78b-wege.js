@@ -10,7 +10,7 @@ const WEGE = {
   jaeten: { g: [['ort', 'Beetkarte „Blätter abzupfen“'], ['liste', 'Aufgabenkarte „Abzupfen“']], p: [['ort', 'Maßnahme im Beet'], ['liste', 'Aufgabe in der Liste']] },
   kompost: { g: [['ort', 'Beetkarte „Düngen“'], ['liste', 'Aufgabenkarte „Düngen“'], ['werkzeug', 'Kompost-Werkzeug']], p: [['ort', 'Maßnahme im Beet'], ['liste', 'Aufgabe in der Liste']] },
   umsetzen: { g: [['ort', 'Haufenmenü'], ['liste', 'Aufgabenkarte „Umsetzen“']], p: [['ort', 'Haufenmenü'], ['liste', 'Aufgabe in der Liste'], ['liste', 'Karte „Komposthaufen“']] },
-  vlies: { g: [['ort', 'Beetkarte „Vlies“'], ['liste', 'Aufgabenkarte „Auflegen“']], p: [['ort', 'Maßnahme im Beet'], ['liste', 'Aufgabe in der Liste']] },
+  vlies: { g: [['ort', 'Beetkarte „' + VLIES + '“'], ['liste', 'Aufgabenkarte „Auflegen“']], p: [['ort', 'Maßnahme im Beet'], ['liste', 'Aufgabe in der Liste']] },
   schnecken: { g: [['ort', 'Beetkarte „Schnecken sammeln“'], ['ort', 'Schnecke antippen'], ['liste', 'Aufgabenkarte „Sammeln“']], p: [['ort', 'Maßnahme im Beet'], ['ort', 'Schnecke antippen'], ['liste', 'Aufgabe in der Liste']] },
   baumPflanzen: { g: [['ort', 'Schuppenmenü'], ['liste', 'Gartenkarte „Baum pflanzen“'], ['liste', 'Mehr: Garten bearbeiten']], p: [['ort', 'Schuppenmenü'], ['liste', 'Panelknopf „Obstbaum pflanzen“'], ['liste', 'Garten bearbeiten']] },
   maehen: { g: [['ort', 'Schuppenmenü „Rasen mähen“'], ['liste', 'Gartenkarte „Mähen“']], p: [['liste', 'Panelknopf „Rasen mähen“']] },

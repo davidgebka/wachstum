@@ -33,11 +33,11 @@ const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 3, hairC: 2, beard: 'keiner', 
 // Badesachen: gewählt im Editor (ch.bade, ch.badeC); ohne Wahl nach Kleidung und Bart, in der Farbe des Oberteils
 const badeArt = (ch) => (CHR.bade.includes(ch.bade) ? ch.bade : ch.topArt === 'badeanzug' ? 'badeanzug' : ch.topArt === 'ohne' || (ch.beard && ch.beard !== 'keiner') ? 'badehose' : 'badeanzug');
 const badeFarbe = (ch) => (Number.isInteger(ch.badeC) ? ch.badeC : ch.top);
-const badeKleid = (ch) => Object.assign({}, ch, { topArt: badeArt(ch) === 'badehose' ? 'ohne' : badeArt(ch), top: badeFarbe(ch), badet: true, pants: 'bade', pattern: 'uni', over: 'keins', hat: 'keiner', extra: 'keins', wear: '', feet: 'sandale', bootArt: 'sandale' });
+const badeKleid = (ch) => (!gabEs('topArt:badeanzug') ? Object.assign({}, ch, { badet: true, over: 'keins', hat: 'keiner', extra: 'keins', wear: '', feet: '' }) : Object.assign({}, ch, { topArt: badeArt(ch) === 'badehose' ? 'ohne' : badeArt(ch), top: badeFarbe(ch), badet: true, pants: 'bade', pattern: 'uni', over: 'keins', hat: 'keiner', extra: 'keins', wear: '', feet: 'sandale', bootArt: 'sandale' })); // ohne Badesachen: im leichten Unterzeug
 const chrHatsNow = () => {
   const base = CHR.hat.concat(['woll', 'stirnband'].filter((h) => isFrei('hat:' + h))), rH = typeof REG !== 'undefined' && REG && REG.chr && Array.isArray(REG.chr.hats) ? REG.chr.hats : [];
   rH.forEach((h) => { if (!base.includes(h)) base.push(h); });
-  return base;
+  return zeitKleid('hat', base);
 };
 // Überzieher zur Auswahl: alle allgemeinen und die freigeschalteten Stücke der Regionen
 const chrOverNow = () => CHR.over.filter((k) => { const u = PUP_KAT.over.get(k).unlock; return !u || isFrei(u); });

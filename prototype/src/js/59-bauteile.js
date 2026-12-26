@@ -117,6 +117,8 @@ const KRONE = kat('KRONE', {
   schirm: { art: 'huelle', profil: [[0, 0.62], [0.22, 1], [0.5, 0.96], [0.78, 0.7], [0.95, 0.34]], lappen: 6, tiefe: 0.08, breit: 1.12 }, // Kaki: breit und flach gewölbt
   kugel: { art: 'huelle', profil: [[0, 0.55], [0.18, 0.88], [0.46, 1], [0.74, 0.84], [0.93, 0.44]], lappen: 3, tiefe: 0.035, breit: 0.95, tief: 0.12 }, // Zitrone: dicht und fast glatt
   busch: { art: 'huelle', profil: [[0, 0.7], [0.2, 0.96], [0.5, 1], [0.76, 0.76], [0.92, 0.5]], lappen: 6, tiefe: 0.11, breit: 0.95, tief: 0.2, hoch: 0.1 }, // Yuzu: dicht verzweigt, bis unten belaubt
+  glocke: { art: 'huelle', profil: [[0, 0.92], [0.14, 1], [0.4, 0.94], [0.7, 0.74], [0.93, 0.36]], lappen: 5, tiefe: 0.05, breit: 1.02, tief: 0.22 }, // Avocado: dichte Glocke, unten am breitesten
+  luftig: { art: 'huelle', profil: [[0, 0.34], [0.16, 0.66], [0.38, 0.9], [0.62, 1], [0.86, 0.6]], lappen: 6, tiefe: 0.13, breit: 0.92, hoch: 0.16, zacken: 0.08 }, // Kapulin: locker, oben am breitesten
   wolken: { art: 'polster', orte: [[0.92, 1.15], [0.5, 0.8]], flach: 0.72, profil: [[0, 0.62], [0.22, 0.98], [0.52, 1], [0.82, 0.66]] }, // Olive: lockere, silbrige Polster
   etagen: { art: 'polster', orte: [[0.96, 1.25], [0.52, 0.95]], flach: 0.4, profil: [[0, 0.85], [0.3, 1], [0.7, 0.78]] }, // Ume: flache Etagen
   schalen: { art: 'polster', orte: [[0.95, 1.35]], flach: 0.62, profil: [[0, 0.9], [0.25, 1], [0.6, 0.86], [0.88, 0.5]] } // Feige: wenige breite Schirme

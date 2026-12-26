@@ -3,7 +3,7 @@
 //   eine Zahl = überall ab diesem Jahr (Technik) · { gegend: Jahr, …, alle: Jahr } = je Weltgegend, alle = überall sonst · 0 = seit alter Zeit
 // Fehlt die Weltgegend, gab es das Ding dort nicht; tests/check-regions.js meldet die Lücke für jede spielbare Region.
 // Was es nicht gab, taucht in keiner Auswahl auf. Was schon im Garten steht (alter Spielstand), bleibt stehen.
-// Kleidung ist die Ausnahme: Sie bleibt wählbar, aber niemand trägt sie dort von allein (zeitKleid).
+// Für Kleidung gilt dasselbe (David, 26.12.2026, „Brille zb“): Auch der Figureneditor zeigt nur, was es dort gab (zeitKleid, kleidZeit).
 // Quellen und was davon geschätzt ist: docs/modell.md, „Zeit“. Jahre heißen „spätestens“: Sie sperren nur das Unmögliche.
 const WELTGEGEND = ['mitteleuropa', 'nordeuropa', 'mittelmeer', 'levante', 'ostasien', 'nordamerika', 'mesoamerika', 'ostafrika', 'suedasien', 'ozeanien'];
 // Maßstab (E36): ob es damals technisch möglich war, nicht, ab wann es das Produkt im Handel gab. MODERN steht für Gartenideen, die nur Handarbeit brauchen,
@@ -42,7 +42,9 @@ const MAZEIT = {
   kult: { heimisch: 'TBQlIépñìùźĉõãïçëŕđć', spanier: 'bMKCZSLUDNJXAHVctsmhjqWróáöoefP', d: HANDEL, y: HANDEL, i: HANDEL, n: HANDEL, g: HANDEL, G: HANDEL, E: 1525, F: 1530, a: 1550, u: HANDEL, R: 1600, Y: 1900, ú: HANDEL, ü: HANDEL, ò: 1525, è: 1600 },
   obst: { apfel: 1530, birne: 1530, kirsche: 1560, zwetschge: 1560, feige: 1525, olive: 1530, zitrone: 1525, kaki: HANDEL, yuzu: HANDEL, ume: HANDEL, banane: 1530, pfirsich: 1530, maulbeere: 1535, avocado: 0, capulin: 0 },
   wald: { linde: HANDEL, birke: HANDEL, eiche: 0, walnuss: 1550, kiefer: 0, ahorn: HANDEL, pinie: HANDEL, zypresse: HANDEL, steineiche: HANDEL, goetterbaum: HANDEL, gleditschie: HANDEL, ahuejote: 0 },
-  nutz: { huhn: 1525, biene: 1760, ente: 0, truthahn: 0, schaf: 1525, ziege: 1525, seide: 1535, taube: 1525 }
+  nutz: { huhn: 1525, biene: 1760, ente: 0, truthahn: 0, schaf: 1525, ziege: 1525, seide: 1535, taube: 1525 },
+  // Kleidung: nur diese Stücke gab es vor den Spaniern; Brille, Hose, Knöpfe, Filz und Strick kamen mit ihnen
+  kleid: { glasses: 'keine', hat: 'keiner kranz stirnband kopftuch', topArt: 'hemd ohne', pants: 'rock', bootArt: 'sandale', over: 'keins huipil tilma', extra: 'keins sommersprossen', pattern: 'uni streifen karo' }
 };
 const zeitSpalten = (pre, T) => Object.fromEntries(Object.entries(T).map(([k, a]) => [pre + k, Object.fromEntries(['mitteleuropa', 'nordeuropa', 'mittelmeer', 'ostasien'].map((w, i) => [w, a[i]]))]));
 const ZEIT = Object.assign({
@@ -52,14 +54,14 @@ const ZEIT = Object.assign({
   'komp:latten': 0, 'komp:draht': 1870, 'komp:thermo': 1955, 'komp:miete': 0, 'komp:bokashi': MODERN, 'komp:wurm': MODERN,
   'rank:bambus': { ostasien: 0, alle: 1850 }, 'rank:canne': { mittelmeer: 0, alle: 1950 }, 'rank:spalier': 0, 'rank:pyramide': 0, 'rank:spirale': 1960,
   // Schuppen: Bauart, Wand, Dach
-  'stil:gartenhaus': 0, 'stil:rustico': 0, 'stil:naya': 0, 'stil:engawa': 0, 'stil:xacalli': 0, 'stil:kiste': 0,
+  'stil:gartenhaus': { mesoamerika: 1525, alle: 0 }, 'stil:rustico': { mesoamerika: 1525, alle: 0 }, 'stil:naya': { mesoamerika: 1525, alle: 0 }, 'stil:engawa': 0, 'stil:xacalli': 0, 'stil:kiste': 0,
   // unter Glas und Folie, Beetformen
   'huelle:kasten': { mitteleuropa: 1600, nordeuropa: 1850, mittelmeer: 1600, alle: 1850 }, 'huelle:tunnel': 1955, 'huelle:haus': 1850, 'huelle:auto': 1960,
   'form:huegel': MODERN, 'form:spirale': MODERN, 'form:keyhole': MODERN, 'form:rinne': 1970, 'form:ring': { nordamerika: 1970, alle: NIE }, 'form:auto': { nordamerika: 1970, alle: NIE },
   // Ausbauten mit Technik
   'up:bench': 0, 'up:tools': 0, 'up:pump': 1950, 'up:hahn': 1880, 'up:sprinkler': 1900, 'up:gefaelle': 1965, 'up:tank500': 0, 'up:schirm': 1970, 'up:stromkreis': 1900, solar: 1990,
   // Möbel
-  'deko:plastikstuhl': 1960, 'deko:holzbank': 0, 'deko:gelbebank': 0, 'deko:metalltisch': 1850, 'deko:seidenlaterne': { ostasien: 0, alle: 1870 }, 'deko:dusche': 1900, 'deko:monobloc': 1960, 'deko:regal': 1900, 'deko:brunnen': 0, 'deko:kuebel': 0,
+  'deko:plastikstuhl': 1960, 'deko:holzbank': { mesoamerika: 1525, alle: 0 }, 'deko:gelbebank': { mesoamerika: 1525, alle: 0 }, 'deko:metalltisch': 1850, 'deko:seidenlaterne': { ostasien: 0, alle: 1870 }, 'deko:dusche': 1900, 'deko:monobloc': 1960, 'deko:regal': 1900, 'deko:brunnen': 0, 'deko:kuebel': 0,
   'deko:samenkasten': { mitteleuropa: 0, alle: NIE }, 'deko:casita': { nordamerika: 1960, alle: NIE }, 'deko:kabelrolle': { nordamerika: 1920, alle: NIE }, 'deko:stumpf': { nordamerika: 0, alle: NIE }, 'deko:schild': { nordamerika: 0, alle: NIE }, 'deko:temazcal': { mesoamerika: 0, alle: NIE }, 'deko:cuexcomatl': { mesoamerika: 0, alle: NIE }, 'deko:comal': { mesoamerika: 0, alle: NIE }, 'deko:erntekorb': { mesoamerika: 0, alle: NIE }, 'deko:radio': { nordamerika: 1955, alle: NIE },
   // Tiere
   'pet:hund': 0, 'pet:katze': 0, 'pet:schildkroete': { mittelmeer: 0, levante: 0, alle: 1850 },
@@ -67,7 +69,9 @@ const ZEIT = Object.assign({
   'nutz:schaf': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:ziege': { mitteleuropa: 0, nordeuropa: 900, mittelmeer: 0, ostasien: 1870 }, 'nutz:seide': { mitteleuropa: 1750, nordeuropa: HANDEL, mittelmeer: 1200, ostasien: 0 }, 'nutz:taube': { alle: 0 },
   // Leerlauf und Kleidung; was hier nicht steht (Hemd, Rock, Strohhut …), ist alt
   'pants:schlag': 1965, 'hat:stirnband': 0, 'hat:kopftuch': 0,
-  'geste:phone': 2005,
+  'geste:phone': 2005, 'geste:buch': { mesoamerika: 1525, alle: 0 }, 'geste:notiz': { mesoamerika: 1525, alle: 0 }, 'geste:werkzeug': { mesoamerika: 1525, alle: 0 },
+  // Gartenideen und Hilfsmittel
+  'garten:nest': { mesoamerika: 1900, alle: 0 }, 'garten:futterhaus': { mesoamerika: 1950, alle: 1850 }, 'garten:teich': { mesoamerika: 1525, alle: 0 }, 'garten:zonen': MODERN, 'garten:jauche': { mesoamerika: 1525, alle: 0 }, 'garten:vlies': MODERN, 'garten:leim': 1850,
   'hat:kappe': 1850, 'hat:basecap': 1950, 'hat:basken': 1850, 'hat:fischer': 1900, 'hat:sugegasa': { ostasien: 0, alle: 1950 }, 'topArt:tee': 1920, 'topArt:pulli': 1890, 'topArt:badeanzug': 1900, 'pants:latz': 1890, 'pants:shorts': 1930,
   'bootArt:gummi': 1855, 'glasses:rund': 1300, 'glasses:eckig': 1900, 'glasses:sonnenbrille': 1930, 'over:huipil': { mesoamerika: 0, alle: 1950 }, 'over:tilma': { mesoamerika: 0, alle: 1950 }, 'over:hanten': { ostasien: 1700, alle: 1950 }, 'pattern:passe': { nordeuropa: 1950, alle: 1960 },
   // Roboter: 1995 kam der erste Mähroboter in den Handel; der Helfer auf Rollen ist nahe Zukunft
@@ -83,4 +87,9 @@ const ZEIT = Object.assign({
 const gabEs = (id, R = REG) => { const z = ZEIT[id], j = Number.isFinite(R.jahr) ? R.jahr : 2026; if (z === undefined) return true; const v = typeof z === 'number' ? z : z[R.welt] != null ? z[R.welt] : z.alle; return v != null && j >= v; };
 const zeitListe = (pre, ks) => ks.filter((k) => gabEs(pre + k)); // Schlüssel eines Katalogs, die es hier gibt
 const zeitKat = (pre, K) => Object.fromEntries(Object.entries(K).filter(([k]) => gabEs(pre + k)));
-const zeitKleid = (k, L) => L.filter((v) => gabEs(k + ':' + v)); // was die Figur von allein anzieht (Würfel, erste Figur)
+Object.entries(MAZEIT.kleid).forEach(([k, da]) => Object.keys(k === 'topArt' ? PUP_KAT.top.items : k === 'pants' ? PUP_KAT.bottom.items : k === 'bootArt' ? PUP_KAT.boots.items : PUP_KAT[k].items).forEach((v) => {
+  const id = k + ':' + v, z = ZEIT[id], a = da.split(' ').includes(v) ? 0 : Math.max(1525, typeof z === 'number' ? z : (z && z.alle) || 0); ZEIT[id] = Object.assign({}, z && typeof z === 'object' ? z : { alle: z || 0 }, { mesoamerika: a }); }));
+const zeitKleid = (k, L) => L.filter((v) => gabEs(k + ':' + v)); // was es an Kleidung hier gab: für Auswahl, Würfel und erste Figur
+// Eine Figur mit Stücken, die es hier noch nicht gab (aus einem früheren Spielstand): Sie trägt stattdessen das Übliche der Region
+const kleidZeit = (c, def) => { let o = c; ['glasses', 'hat', 'topArt', 'pants', 'bootArt', 'over', 'pattern'].forEach((k) => { if (c[k] != null && !gabEs(k + ':' + c[k])) { if (o === c) o = Object.assign({}, c); o[k] = gabEs(k + ':' + def[k]) ? def[k] : { glasses: 'keine', hat: 'keiner', over: 'keins', pattern: 'uni' }[k] || def[k]; } });
+  if (c.extra && c.extra !== 'keins') { const L = extraListe(c.extra).filter((v) => gabEs('extra:' + v)), x = extraVon(L); if (JSON.stringify(x) !== JSON.stringify(c.extra)) { if (o === c) o = Object.assign({}, c); o.extra = x; } } return o; };

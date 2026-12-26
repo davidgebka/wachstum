@@ -175,13 +175,14 @@ for (const reg of REGIONEN.concat(GEMISCHT)) test('Startgärten würfeln ' + reg
   expect(r.out).toEqual([]); expect(r.fehl).toBe(0); expect(r.n).toBeGreaterThan(35);
 });
 
-for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'], is: ['O'], nyc: ['O'] })) test('Neues Land ' + region + ': erst ab Stufe Selbstversorger, vier Abschnitte Arbeit, danach größer und alles an seinem Platz', async () => {
+for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'], is: ['O'], nyc: ['O'], xoc: ['O'] })) test('Neues Land ' + region + ': erst ab Stufe Selbstversorger, vier Abschnitte Arbeit, danach größer und alles an seinem Platz', async () => {
   const r = await rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: region, st: {}, stufen: true }) } }).evaluate(() => window.__api.tx((o) => {
     const G = () => o.GARD, k = (x) => JSON.parse(JSON.stringify(x)), A = window.__api, s = window.__st, out = { vorher: o.landOffen(), gesperrt: A.cmd('land') };
     s.t0 = [s.year - 2, 100]; s.day = 150;
     // Abstände aller Dinge zum ersten Beet: Nach der Erweiterung sind sie dieselben
     const lage = () => { const b = G().beds[0], q = G().beds.concat(G().trees, [G().heap], o.amHaus() ? [] : [G().shed], (G().deko || []).filter((d) => !(d.y > 0))); return q.map((d) => [Math.round((d.x - b.x) * 100), Math.round((d.z - b.z) * 100)]); };
     const L0 = k(G().lawn), l0 = lage(), h0 = o.BEDS.map((b) => b.y0); out.offen = o.landOffen(); out.tage = [];
+    window.__E("if (schlammAn()) { [140, 142, 144, 146].forEach((d) => ACTS.push({ t: 'schoepf', b: 'gabe', d, y: st.year })); resim(); }"); // im See kostet das Auffüllen Schlamm
     for (let i = 0; i < 4; i++) { A.cmd('land'); out.tage.push(o.buildAt(G().build, 366).doneDay - s.day); if (i === 0) out.halb = o.buildAt(G().build, s.day + 1).done; o.buildFinish(); if (i < 3 && JSON.stringify(G().lawn) !== JSON.stringify(L0)) out.zufrueh = i; }
     const c = k(G()); o.gardSet(k(c)); o.buildGrid(); const v = o.shedVorn(), von = o.nearestFree(v.x, v.z), L = G().lawn, ziel = o.landDef().seite === 'O' ? [L.w / 2 - 1.5, -0.2] : [2, -0.2 - L.d / 2 + 1.8], q = o.nearestFree(...ziel), p = o.astar(von, q), e = p && p[p.length - 1];
     return Object.assign(out, { L0, L: k(L), da: Math.abs(Math.max(...l0.map((a, i) => Math.hypot(a[0] - lage()[i][0], a[1] - lage()[i][1])))) , h0, h: o.BEDS.map((b) => b.y0), fest: JSON.stringify(k(G())) === JSON.stringify(c), weg: e ? Math.hypot(e[0] - ziel[0], e[1] - ziel[1]) : 99, ende: o.landOffen(), n: G().land.n });

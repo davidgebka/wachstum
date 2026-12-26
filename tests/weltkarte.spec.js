@@ -30,9 +30,9 @@ test('Weltkarte zeigt alle geplanten Regionen in Landessprache und markiert WIP'
   for (const name of ['Süddeutschland', 'Liguria', '東北', 'Suðurland', 'New York', 'بلاد الشام', 'Kenya ya Kati', 'കേരളം', 'Xochimilco', 'Waikato']) {
     expect(labels).toContain(name);
   }
-  // Ligurien, Japan, Island und New York sind spielbar, Xochimilco ist geplant
-  for (const k of ['lig', 'jp', 'is', 'nyc']) { await page.locator('.wkPin[data-wk="' + k + '"] .wkLbl').click(); await expect(page.locator('#wkGo')).toBeVisible(); }
-  await page.locator('.wkPin[data-wk="xoc"] .wkLbl').click();
+  // Ligurien, Japan, Island, New York und Xochimilco sind spielbar, die Levante ist geplant
+  for (const k of ['lig', 'jp', 'is', 'nyc', 'xoc']) { await page.locator('.wkPin[data-wk="' + k + '"] .wkLbl').click(); await expect(page.locator('#wkGo')).toBeVisible(); }
+  await page.locator('.wkPin[data-wk="lev"] .wkLbl').click();
   await expect(page.locator('.wkBadge.geplant')).toContainText('Geplant');
   await expect(page.locator('#wkGo')).toHaveCount(0);
 });
@@ -47,7 +47,7 @@ test('Heute ist der Tag, bis zu dem gespielt wurde; nur wer vorausschaut, sieht 
 });
 
 test('Jede Region hat ihr Startjahr, ein Garten von früher behält Tag und Gartenjahr und zeigt das neue Jahr', () => {
-  const jahre = { sued: 2020, lig: 1990, jp: 1980, nyc: 1970, is: 2030 };
+  const jahre = { sued: 2020, lig: 1990, jp: 1980, nyc: 1970, is: 2030, xoc: 1490 };
   for (const [region, j] of Object.entries(jahre)) {
     const page = rechner({ region }), lies = () => JSON.parse(page.jetzt(() => window.__E('JSON.stringify([jahrZ(st.year), gartenJahr(), Math.floor(st.day), weltJahr(WELT_REG.find((r) => r.k === REGK))])')));
     expect(lies().filter((_, i) => i !== 2)).toEqual([j, 1, j]);

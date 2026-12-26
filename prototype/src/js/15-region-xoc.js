@@ -4,7 +4,7 @@
 const XOALT = 'Kommt erst mit den Spaniern über das Meer', XOOST = 'Wächst in Ostasien, von dort kommt noch niemand', xoAlle = (L, t) => Object.fromEntries(L.map((k) => [k, t]));
 const xoCapulin = () => { const t = maulbeere0(), J = JSON.parse(JSON.stringify(t.s).replace(/"weiss"/g, '"capulin"')); return Object.assign(t, { art: 'capulin', v: 'capulin', ul: 'saemling', x: 1, z: -4.5, s: J }); };
 REGDEF.xoc = (S) => ({
-  ...S, wip: true, ownLook: true, n: 'Xochimilco', gardenName: 'Nochinan', loc0: 'xochimilco', jahr: 1490, startTag: 50, welt: 'mesoamerika', robo: {}, sorten: undefined,
+  ...S, wip: false, ownLook: true, n: 'Xochimilco', gardenName: 'Nochinan', loc0: 'xochimilco', jahr: 1490, startTag: 50, welt: 'mesoamerika', robo: {}, sorten: undefined,
   can: { lawn: false, power: false, tap: false }, tanks: [], komposte: [], schlamm: { fahrt: 80, beet: 6, max: 320, t: 'Der Schlamm vom Grund des Kanals macht die Beete satt und wird zu neuem Land.', gast: { n: 'Axolotl', t: 'Ein Axolotl. Er lebt nur in diesem See, atmet durch rote Kiemen und lässt verlorene Beine nachwachsen. Er zeigt sich, wenn der Kanal klar ist.' } },
   markt: { n: 'Boot zum Markt', t: 'Jeden fünften Tag ist großer Markt in Tlatelolco. Geld gibt es keines: Körbe voller Ernte und Blumen gegen das, was hier nicht wächst.', alle: 5, platz: 12,
     waren: {
@@ -14,20 +14,35 @@ REGDEF.xoc = (S) => ({
     },
     stufen: [[10, 'Das erste volle Boot', 'Am Kanal spricht sich herum, was hier wächst.'], [40, 'Ein fester Platz auf dem Markt', 'Wer Chili will, fragt jetzt nach dir.'], [100, 'Körbe für das ganze Viertel', 'Aus deinem Garten essen viele Familien.'], [220, 'Der Garten, den alle kennen', 'Wenn dein Boot kommt, machen die anderen Platz.']] },
   erweiterung: { n: 'Ein neuer Streifen im See', t: 'Neben den drei Beeten ist noch Platz im flachen Wasser. Pfähle, eine Matte aus Rohr und viel Schlamm: So wächst Land aus dem See.', seite: 'O', m: 4.8, bild: 'insel', wald: 'ahuejote',
-    schritte: [['any', 3, 'Pfähle setzen, Rand flechten'], ['any', 2, 'Matte aus Rohr legen'], ['any', 4, 'Schlamm auffüllen', 240], ['any', 1, 'Weiden pflanzen']] },
+    schritte: [['any', 3, 'Pfähle setzen, Rand flechten'], ['any', 2, 'Matte aus Rohr legen'], ['any', 4, 'Schlamm auffüllen', 240], ['any', 2, 'Weiden pflanzen']] },
   nutz: { truthahn: { rasse: 'Truthühner (huexolotl und totolin)', t: 'Das einzige Geflügel im Hochtal, seit mehr als tausend Jahren am Haus. Der Hahn schlägt Rad und kollert, sobald jemand vorbeifährt. Die Federn sind so begehrt wie die Eier.', zaun: 'rohr', farben: [['dunkelholz', 'bronze'], ['tinte', 'terrakotta'], ['holz', 'ocker']], namen: ['Totolin', 'Xochitl', 'Ihuitl', 'Huexolotl', 'Tlapalli', 'Cozamalotl'] } },
   cats: [], hedges: [], trees: ['capulin', 'avocado'], wald: { ahuejote: {} }, waldMax: 8,
-  crops: ['l', 'B', 'Q', 'T', 'é', 'õ', 'ã', 'ï', 'ç', 'ë', 'ŕ', 'ì', 'p', 'đ', 'ć', 'ĉ', 'ź', 'ñ'], rankhilfen: ['pyramide'], gesten: S.gesten.filter((g) => g.k !== 'phone'), water: { quellen: [{ k: 'kanal', n: 'Kanal', art: 'kanal', foerder: 'keine', t: 'Aus dem Kanal nebenan, mit der Schale geschöpft.' }], geraete: [{ k: 'kanne', n: 'Schale', foerder: 'hand', eff: 1, quellen: ['kanal'] }] },
+  crops: ['l', 'B', 'Q', 'T', 'é', 'õ', 'ã', 'ï', 'ç', 'ë', 'ŕ', 'ì', 'p', 'đ', 'ć', 'ĉ', 'ź', 'ñ'], rankhilfen: ['pyramide'], gesten: S.gesten.filter((g) => !['phone', 'buch', 'notiz', 'werkzeug'].includes(g.k)), water: { quellen: [{ k: 'kanal', n: 'Kanal', art: 'kanal', foerder: 'keine', t: 'Aus dem Kanal nebenan, mit der Schale geschöpft.' }], geraete: [{ k: 'kanne', n: 'Schale', foerder: 'hand', eff: 1, quellen: ['kanal'] }] },
   grund: { rasen: 'Jeder Fußbreit ist Beet oder Ufer.', strom: 'Es ist das Jahr 1490.', hahn: 'Das Wasser liegt gleich nebenan im Kanal.', speicher: 'Der Kanal ist immer voll.', kompost: 'Pflanzenreste gehen in den Kanal und kommen als Schlamm zurück.', hecken: 'Am Ufer stehen Weiden.', katzen: 'Hauskatzen gibt es in Amerika noch nicht.', igel: 'In Amerika gibt es keine Igel.' },
   // Fenster für das Hochtal: Mais ab Mitte März, bevor der Regen kommt; Frost nur in klaren Winternächten (docs/regionen/xochimilco.txt)
   win: { l: [66, 120], B: [66, 220], Q: [66, 150], T: [75, 195], é: [80, 180], õ: [66, 220], ã: [85, 190], ï: [125, 205], ç: [60, 150], ë: [50, 270], ŕ: [195, 300], ì: [75, 180], p: [60, 300], đ: [70, 165], ć: [140, 215], ĉ: [75, 220], ź: [75, 220], ñ: [66, 200] },
-  kultNamen: { l: 'Mais', B: 'Bohne' },
+  // Chapines: Würfel von etwa 7 cm aus feuchtem Kanalschlamm, nach zwei bis drei Wochen kommen sie samt Wurzelballen ins Beet. Zahlen geschätzt
+  anzucht: { n: 'Saatwürfel', auf: 'in Saatwürfeln', fuer: 'für die Saatwürfel', stueck: ['Würfel', 'Würfel', 'Würfeln'], wuerfel: true, veredelt: false, t: 'Eine Schicht Kanalschlamm ausstreichen, in Würfel schneiden und in jeden einen Samen drücken. Später kommt der ganze Würfel ins Beet, und keine Wurzel reißt.',
+    herk: { s: { lang: 'Im Schlammwürfel gezogen', y: 1.03, kr: 0.8, t: 'Der Samen keimt in einem Würfel aus Kanalschlamm. Er kommt samt Würfel ins Beet und wächst dort ohne Pause weiter. Schnecken schaden ihm weniger.' }, j: { lang: 'Jungpflanze vom Nachbarn', t: 'Würfel aus dem Saatbeet nebenan. Sie kommen sofort ins Beet, sind aber noch klein und weich.' } } },
+  kultNamen: { l: 'Mais', B: 'Bohne', T: 'Tomate', Q: 'Kürbis', p: 'Feigenkaktus (nopalli)' },
+  pflText: { // was hier anders ist als in den Texten für alle: andere Art, eigener Name
+    l: { l: 'Zea mays', h: 'Mexiko, gezüchtet aus dem Wildgras Teosinte', t: 'Auf Nahuatl heißt der reife Kolben centli, die junge Pflanze toctli. Oben sitzen die männlichen Blüten. Jeder Faden am Kolben führt zu einem Korn: Bleibt er unbestäubt, fehlt dort das Korn.', s: 'die schönsten Kolben am Stängel trocknen lassen' },
+    B: { h: 'Mexiko und Anden', t: 'Auf Nahuatl etl. Bakterien an den Wurzeln holen Stickstoff aus der Luft. Roh ist sie giftig, erst gekocht wird sie bekömmlich.' },
+    Q: { l: 'Cucurbita pepo', h: 'Mexiko', t: 'Auf Nahuatl ayotli, eine der ältesten Kulturpflanzen Mexikos. Gegessen wird alles: das Fleisch, die Blüten, die jungen Ranken und vor allem die Kerne.' },
+    T: { t: 'Auf Nahuatl xitomatl. Von hier kam sie im 16. Jahrhundert nach Europa. Die Blüten bestäuben sich selbst, Hummeln helfen durch Rütteln nach. Blätter und Stängel sind giftig.' },
+    ì: { t: 'Auf Nahuatl camotli. Keine Kartoffel, sondern eine Winde. Nach der Ernte liegt sie zwei Wochen warm, erst dann wird sie süß.' },
+    p: { t: 'Auf Nahuatl nopalli, die Frucht heißt nochtli. Was wie Blätter aussieht, sind flache Sprosse; jung isst man sie als Gemüse. Die Früchte tragen feine Borsten, die man vor dem Essen abreibt.' },
+    ź: { t: 'Wächst im Hochland auch wild. Blüht vom Beginn der Regenzeit bis zum ersten Frost in fast jeder Farbe.' },
+    ĉ: { t: 'Wächst wild auf den Wiesen des Hochtals und braucht kaum Pflege. Finken holen sich im Herbst die Samen.' },
+    ñ: { t: 'Auf Nahuatl chimalxochitl, Schildblume. Die Kerne isst man geröstet.' }
+  },
   gaeste: {
     ...xoAlle([...'bMKCZSLUWDNJXAHVcmtshjqaferoEFóáöò'], XOALT), ...xoAlle([...'dyingúü'], XOOST), ...xoAlle(['apfel', 'birne', 'kirsche', 'zwetschge', 'olive', 'feige', 'zitrone', 'banane', 'pfirsich', 'maulbeere'], XOALT), ...xoAlle(['kaki', 'yuzu', 'ume'], XOOST),
     I: 'Große süße Paprika gibt es noch nicht, hier wachsen scharfe Chilis', P: 'Wächst weit im Süden in den Anden und kam nie bis hierher', R: 'Gartenerdbeeren entstehen erst viel später aus zwei Wildarten', Y: 'Zucchini züchtet man erst viel später in Italien', u: 'Wächst weit im Norden und kam nie bis hierher', G: 'Wächst wild weit im Norden, hier sät sie niemand', è: 'Kommt aus Afrika und erst mit den Schiffen über das Meer', ù: [100, 190]
   },
   huelle: { kasten: { farbe: 'dunkelholz' }, tunnel: { farbe: 'papier' }, haus: { form: 'rohr', farbe: 'dunkelholz' } },
-  labels: { tank: 'Wasserkrug', tankPl: 'Wasserkrüge', tankCrack: ' Der Krug hat einen Riss.', tankAus: 'aus dem Wasserkrug', tank2Add: 'Zweiten Krug aufstellen', tank2Del: 'Zweiten Krug abbauen' },
+  labels: { tank: 'Wasserkrug', tankPl: 'Wasserkrüge', tankCrack: ' Der Krug hat einen Riss.', tankAus: 'aus dem Wasserkrug', tank2Add: 'Zweiten Krug aufstellen', tank2Del: 'Zweiten Krug abbauen',
+    giesser: ['Die Nachbarn haben gerade die Beete gegossen', 'Die Nachbarn machen das', 'Die Nachbarn', 'Nachbarn gießen mit', 'Die Nachbarn gießen, wenn es zu trocken wird', 'Gießen'] },
   unkraut: { stark: 1.2, arten: [
     { n: 'Portulak (verdolaga)', form: 'teppich', c: 'maigruen', von: 80, bis: 320, t: 'Wächst schneller, als man jäten kann. Dafür schmeckt er: Was hier ausgerupft wird, kommt in den Topf.' },
     { n: 'Wilder Amaranth (quintonil)', form: 'kraut', c: 'waldgruen', von: 100, bis: 290, t: 'Als junges Blatt ein Gemüse, als großes Kraut nimmt er dem Mais das Licht.' },
@@ -74,7 +89,7 @@ REGDEF.xoc = (S) => ({
     temazcal: { n: 'Dampfbad (temazcalli)', c: TOPF.papier, c2: TOPF.zinnober }, cuexcomatl: { n: 'Maisspeicher (cuezcomatl)', c: TOPF.ocker, c2: TOPF.stroh },
     comal: { n: 'Feuerstelle mit Comalli', c: TOPF.terrakotta, c2: TOPF.dunkelholz }, erntekorb: { n: 'Erntekorb (chiquihuitl)', c: TOPF.stroh, c2: TOPF.zinnober }
   },
-  chr: { hats: ['stirnband'], regen: { farbe: 'stroh', schnitt: 'knebel', stiefel: 'dunkelholz' }, def: { skin: 3, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'huipil', overC: 0, pants: 'rock', pantsC: 3, boots: 0, bootArt: 'sandale', hat: 'keiner', extra: 'keins' } },
+  chr: { hats: ['stirnband'], regen: { farbe: 'stroh', schnitt: 'matte', stiefel: 'dunkelholz' }, def: { skin: 3, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'huipil', overC: 0, pants: 'rock', pantsC: 3, boots: 0, bootArt: 'sandale', hat: 'keiner', extra: 'keins' } },
   frei: { n: 'Xochimilco', was: ['over:huipil', 'over:tilma', 'hat:stirnband', 'deko:temazcal', 'deko:cuexcomatl'] },
   intro: [
     ['Willkommen in Xochimilco', 'Hochtal von Mexiko, 1490. Die Beete liegen als schmale Streifen im See, gebaut aus Rohr und Schlamm. Auf Spanisch heißen sie später Chinampas.'],
@@ -102,6 +117,18 @@ REGDEF.xoc = (S) => ({
     { id: 'chia', n: 'Chíasamen (chian)', t: 'Aus den trockenen Rispen geklopft.', k: 'ï', kg: 0.05, tage: 4, von: 280, bis: 350, c: 'tinte', form: 'kugel', say: 'Tepiton, cenca cualli.' },
     { id: 'kirschen', n: 'Getrocknete Kapulinkirschen (capolin)', t: 'Schrumpfen zu süßen schwarzen Rosinen.', k: 'Kp', kg: 0.5, tage: 7, von: 150, bis: 235, c: 'tinte', form: 'kugel', say: 'Tzopelic!' }
   ] },
+  // Was man damals aß und trank, vollständig und sachlich (David); Belege: docs/regionen/xochimilco.txt
+  buch: {
+    rezepte: [
+      ['Jeden Tag', 'Mais in allen Formen, dazu Bohnen, Kürbis, Chili, Tomaten und Kräuter vom Beetrand. Fett zum Braten gab es kaum: Man kochte, dämpfte und röstete.'],
+      ['Aus dem See', 'Kleine Fische, Flusskrebse, Frösche und Wasservögel. Auch der Axolotl wurde gegessen. Heute ist er fast ausgestorben und streng geschützt. Eine blaugrüne Alge vom Wasser trocknete man zu Fladen (tecuitlatl).'],
+      ['Tiere vom Haus', 'Truthühner und Hunde. Haarlose Hunde zog man auch für Festessen auf. Fleisch war aber selten.'],
+      ['Insekten', 'Geröstete Heuschrecken, Agavenraupen und die Eier von Wasserwanzen (ahuauhtli). Sie waren beliebt und sind es in Mexiko bis heute.'],
+      ['Getränke', 'Wasser, Maisgetränke und Chíawasser. Kakao tranken vor allem Vornehme. Pulque (octli) aus vergorenem Agavensaft gab es bei Festen, vor allem für Ältere. Sich zu betrinken galt als Schande.'],
+      ['In deiner Küche', 'Die Rezepte sind für heute geschrieben. Zwiebel, Knoblauch, Schmalz, Käse, Limette und Zimt fehlen, weil sie erst nach 1519 kamen. Beim Puffmais hilft ein Löffel Öl, das hatte man damals nicht.']
+    ],
+    freunde: [['So spricht man hier', 'Alle sprechen Nahuatl, die Sprache des Hochtals. Über eine Million Menschen sprechen heute eine ihrer Formen. Die Sätze stammen aus Quellen des 16. Jahrhunderts oder sind aus belegten Wörtern gebaut. Geprüft hat sie noch niemand, der die Sprache spricht. Fehler sind also möglich.']]
+  },
   recipes: [
     ['tlaxcalli', 'Maisfladen (tlaxcalli)', { l: 0.6 }],
     ['etzalli', 'Etzalli, Mais mit Bohnen', { l: 0.4, B: 0.3 }],
@@ -162,7 +189,7 @@ REGDEF.xoc = (S) => ({
       ['Bohnen verlesen und über Nacht einweichen, das Wasser abgießen.', 'In frischem Wasser zehn Minuten sprudelnd kochen, dann bei kleiner Hitze ein bis zwei Stunden.', 'Erst wenn sie weich sind, Salz, Epazote und Chilis zugeben und 15 Minuten weiterkochen.', 'Mit der Brühe servieren.'], 'grupoanimal.mx, masterclass.com'],
     tomachilli: [['500 g Tomaten', '1 bis 2 frische Chilis', '1/2 TL Salz'],
       ['Tomaten und Chilis in einer trockenen heißen Pfanne rundum rösten, bis die Haut schwarze Flecken hat.', 'Chilis mit dem Salz im Mörser zerreiben.', 'Tomaten zugeben und grob zerdrücken.'], 'foodnetwork.com, ranchogordo.com'],
-    xoxoctic: [['450 g Tomatillos', '1 bis 2 grüne Chilis', '3/4 TL Salz', 'einige Zweige Epazote oder Koriander'],
+    xoxoctic: [['450 g Tomatillos', '1 bis 2 grüne Chilis', '3/4 TL Salz', 'einige Zweige Epazote'],
       ['Tomatillos aus der Hülle lösen und die klebrige Schicht abwaschen.', 'Chilis mit Salz und Kräutern im Mörser zerreiben.', 'Tomatillos klein schneiden, zugeben und zerdrücken. Die Soße soll nicht ganz glatt sein.'], 'sbs.com.au, jamesbeard.org'],
     pipian: [['150 g geschälte Kürbiskerne', '400 g Tomatillos', '2 grüne Chilis', '500 ml Brühe', '2 Zweige Epazote', '600 g gekochtes Putenfleisch', 'Salz'],
       ['Kerne in der trockenen Pfanne rösten, bis sie aufspringen, und abkühlen lassen.', 'Tomatillos und Chilis zehn Minuten in Wasser kochen und abgießen.', 'Alles mit der Hälfte der Brühe fein mixen.', 'Mit der übrigen Brühe 15 Minuten leise köcheln und oft rühren. Epazote und Fleisch darin heiß werden lassen.'], 'uchealth.org, wttw.com'],
@@ -435,14 +462,14 @@ REGDEF.xoc = (S) => ({
     nt_zaun: ['Ca ye cualli.', 'Aocmo calaquizque.']
   },
   g0: () => ({
-    name: 'Nochinan', loc: 'xochimilco', lawn: { w: 14.4, d: 13.5 }, trees: [xoCapulin()],
+    name: 'Nochinan', loc: 'xochimilco', lawn: { w: 14.5, d: 13.5 }, trees: [xoCapulin()],
     shed: { x: -4.7, z: -5.05, kit: { size: 'mittel', wall: 'rohr', roof: 'sattel', cover: 'stroh', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.papier, door: TOPF.indigo, frame: TOPF.tinte }, solar: 0 } },
     heap: { x: 6.2, z: -5.9 }, paths: [],
     wald: [[-6.3, 5.4], [-6.3, 3], [-6.3, 0.6], [-1.5, -0.1], [3.3, -0.1], [3.3, 5.4], [-6.75, -2.4]].map(([x, z], i) => ({ k: 'ahuejote', x, z, y: 2016 - (i * 3) % 4, d: 100 })),
     beds: [
-      { id: 'I', name: 'Milpa', x: -4.65, z: 2.4, type: 'boden', h: 0.12, rows: ['.l..l..l', 'B..B..B.', '........', '.l..l..l', '...Q....', '........', '.l..l..l', 'B..B..B.', '........', '.l..l..l', '....Q...', '........'] },
-      { id: 'II', name: 'Chilli', x: 0.1, z: 2.35, type: 'boden', h: 0.12, rows: ['é..é..é', '.......', '.......', 'é..é..é', '.......', '.......', '.T...T.', '.......', '.......', 'ñ.....ñ'] },
-      { id: 'III', name: 'Xochitl', x: 4.9, z: 2.3, type: 'boden', h: 0.12, rows: ['ź.ź.ź.ź', '.......', 'ĉ.ĉ.ĉ.ĉ', '.......', 'ź.ź.ź.ź', '.......', 'ĉ.ĉ.ĉ.ĉ'] }
+      { id: 'I', name: 'Milpa', x: -4.6, z: 2.4, type: 'boden', h: 0.12, rows: ['l..l..l', 'B.B..B.', '.......', 'l..l..l', '...Q...', '.......', 'l..l..l', '.B..B.B', '.......', 'l..l..l', '...Q...', '.......'] },
+      { id: 'II', name: 'Chilli', x: 0.2, z: 2.35, type: 'boden', h: 0.12, rows: ['é..é..é', '.......', '.......', 'é..é..é', '.......', '.......', '.T...T.', '.......', '.......', 'ñ.....ñ'] },
+      { id: 'III', name: 'Xochitl', x: 5, z: 2.3, type: 'boden', h: 0.12, rows: ['ź.ź.ź.ź', '.......', 'ĉ.ĉ.ĉ.ĉ', '.......', 'ź.ź.ź.ź', '.......', 'ĉ.ĉ.ĉ.ĉ'] }
     ], deko: [{ id: 'd1', k: 'temazcal', x: 3.4, z: -5.55, r: 0 }, { id: 'd2', k: 'cuexcomatl', x: -1.6, z: -5.7, r: 0 }]
   }),
   shedStyle: 'xacalli',

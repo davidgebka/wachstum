@@ -122,9 +122,9 @@ test('Hütte und Kompost: jede Region eigene Bauart, jede Kombination baubar, Ko
       if (!w.every(Number.isFinite) || b.min.y < -0.2 || b.max.y > 4 || G.userData.solar.length !== solar || !G.children.some((m) => m.userData.winGlow) || !(r.top > r.H - 0.2)) feh.push([stil, size, wall, roof, door, w.map((x) => +x.toFixed(2)), r.top, r.H].join()); o.teileWeg(G); })))));
     const vor = JSON.stringify([...o.SIM.tank]); window.__api.cmd('kompArt', Object.keys(o.KOMPART).find((k) => k !== o.kompArtK())); return { stil: o.stilOf(k0), komp: o.kompArtK(), gleich: vor === JSON.stringify([...o.SIM.tank]), n, feh };
   }));
-  const R = await Promise.all(REGIONEN.map(lies)), stil = jeRegion({ sued: ['gartenhaus'], lig: ['rustico'], jp: ['engawa'], is: ['kiste'], nyc: ['kiste'] });
+  const R = await Promise.all(REGIONEN.map(lies)), stil = jeRegion({ sued: ['gartenhaus'], lig: ['rustico'], jp: ['engawa'], is: ['kiste'], nyc: ['kiste'], xoc: ['xacalli'] });
   expect(R.map((r) => r.stil)).toEqual(stil.map((q) => q[1]));
-  for (const r of R) { if (r.stil !== 'kiste') expect(r.feh).toEqual([]); expect(r.n).toBe(108); expect(r.gleich).toBe(true); } // Werkzeugkiste: hier gibt es keine Hütte zu bauen
+  for (const r of R) { if (!['kiste', 'xacalli'].includes(r.stil)) expect(r.feh).toEqual([]); expect(r.n).toBe(108); expect(r.gleich).toBe(true); } // Werkzeugkiste und Strohhütte: andere Bauarten stehen hier nicht zur Wahl
 });
 
 test('Gelbe Bank: 160 × 25 cm, Sitzhöhe 48 cm, zum Sitzen da; Landschildkröte ab Jahr 2 auch anderswo; Kronen verschieden', async () => {

@@ -11,7 +11,7 @@ const wurfPlan = (g) => {
   if (!v) s += kasten(g.shed.x, g.shed.z, K.w, K.d, F.terrakotta, 'Schuppen');
   g.beds.forEach((b) => { s += kasten(b.x, b.z, b.rows[0].length * CELL, b.rows.length * CELL, F.dunkelholz || F.holz, b.id); }); s += kasten(g.heap.x, g.heap.z, 0.9, 0.9, F.holz, 'K');
   g.trees.forEach((t) => { s += '<circle cx="' + X(t.x) + '" cy="' + Z(t.z) + '" r="' + k + '" fill="' + F.waldgruen + '" opacity=".9"/>'; });
-  return s + '</svg><div class="note">' + m1(W) + ' × ' + m1(D) + ' m, ' + g.beds.length + ' Beete, ' + g.trees.length + (g.trees.length === 1 ? ' Baum' : ' Bäume') + '. K ist der Kompost, Norden ist oben.</div>';
+  return s + '</svg><div class="note">' + m1(W) + ' × ' + m1(D) + ' m, ' + g.beds.length + ' Beete, ' + g.trees.length + (g.trees.length === 1 ? ' Baum' : ' Bäume') + '. K ist ' + (GIBT.kompost ? 'der Kompost' : 'der Schlammplatz') + ', Norden ist oben.</div>';
 };
 const wurfDialog = () => {
   WURF = wuerfeln(Math.floor(Math.random() * 1e6));

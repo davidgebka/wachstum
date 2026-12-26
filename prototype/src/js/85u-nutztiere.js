@@ -34,7 +34,7 @@ const nutzRundeZeigen = () => {
   const got = nutzRunde(); if (!got) return; const L = nutzGot(got);
   toast(L.length ? 'Stallrunde: ' + listK(L) + ' geholt, alle sind versorgt.' : 'Stallrunde: Alle haben frisches Futter und Wasser.');
   if (!isCozy()) return;
-  nutzRunden().filter((o) => !(NUTZ[o.k].ruht && NUTZ[o.k].ruht(o, today()))).forEach((o, i) => { const T = nTor(o), a = [{ x: T.x, z: T.z }, i ? 'kneel' : 'basket', i ? null : got.ei ? sayV('nt_ei') : sayV('nt_runde'), heart, 'nrunde']; if (figRec || !i) figDo(...a); else rgQ.push(a); });
+  nutzRunden().filter((o) => !(NUTZ[o.k].ruht && NUTZ[o.k].ruht(o, today()))).forEach((o, i) => { const T = nTor(o), a = [{ x: T.x, z: T.z }, i ? 'kneel' : 'basket', i ? null : got.ei || got.putenei ? sayV('nt_ei') : sayV('nt_runde'), heart, 'nrunde']; if (figRec || !i) figDo(...a); else rgQ.push(a); });
 };
 // Von allein: in Planen, beim schnellen Vorspulen, wenn die Figur selbst arbeitet, und für übersprungene Tage
 const nutzFuell = (d0, d1) => { // eine Runde alle drei Tage von d0 bis d1, dazu die festen Termine der Arten

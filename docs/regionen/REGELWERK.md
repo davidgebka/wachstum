@@ -252,6 +252,17 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | `recipes` | ja, eigener Wert | Rezepte der Gegend, 22 bis 26: [Kennung, Name, { Kultur: kg }]. Jedes braucht einen Eintrag in `kueche` |
 | `goals` | außer Süd | Ziele, mit den Hut-Zielen `korbT`, `folge`, `fleiss` |
 | `kapitelFolge` | freiwillig | Kapitel folgen aufeinander statt den Jahreszeiten: weiter geht es, sobald höchstens ein Ziel offen ist |
+
+### Garten
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `anzucht` | freiwillig | Wo Jungpflanzen gezogen werden, wenn nicht auf der Fensterbank (`ANZ` in `20-kulturen.js`): Namen in Fällen, `wuerfel` = in Schlammwürfeln ohne Pikieren und Abhärten, `herk` = eigene Worte und Werte für `HERK` (`28k-herkunft.js`) |
+
+### Sprache und Ziele
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `buch` | freiwillig | Kurze Texte zu Ort und Zeit im Gartenbuch, je Reiter [Titel, Text] |
+| `pflText` | freiwillig | Steckbriefe im Gartenbuch, die hier anders lauten: Art, Herkunft, Text, Samenhinweis |
 | `kultNamen` | freiwillig | Namen von Kulturen, die man hier anders sagt |
 | `chapters` | außer Süd | Kapitel aus gültigen Ziel-Kennungen; Pflicht, sobald es `goals` gibt |
 <!-- SCHEMA ENDE -->

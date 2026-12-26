@@ -31,7 +31,8 @@ const formPlaceStart = (k) => {
 };
 const formLos = (k, b, p) => { const id = CMD.formBau(k, b && b.id, p && p.x, p && p.z); if (!id) return; const eta = buildEta(GARD.build); toast('Der Platz ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(formBauOrt(GARD.build), 'kneel', sayV('form_bau'), heart); renderPanel(); };
 // Eine Karte je Bauart; b: für dieses Beet, sonst neues Beet mit Platzwahl
-const formTitel = () => (THAUS && THAUS.rinne ? 'Hydroponik und Permakultur' : 'Permakultur-Beete');
+const formArten = () => zeitListe('form:', Object.keys(FORM)).filter((k) => !FORM[k].haus);
+const formTitel = () => (!formArten().length ? 'Drei Schwestern' : THAUS && THAUS.rinne ? 'Hydroponik und Permakultur' : 'Permakultur-Beete');
 const formDialog = (b) => {
   if (b && b.form) { formInfo(b); return; } const ks = Object.keys(FORM).sort((x, y) => !!FORM[y].haus - !!FORM[x].haus).filter((k) => formFrei(k) && (!b || !FORM[k].haus || (b.huelle && b.huelle.raum))), B = GARD.build, d = today(), bild = artBilder(ks, (G, k) => G.add(formModell(k))), drei = b ? !!dreiPlan(b, d) && bedLeer(b, d) : BEDS.some((q) => dreiPlan(q, d) && bedLeer(q, d));
   modal('<div class="kicker">' + (b ? beetN(b) : 'Beete & Boden') + '</div><h2 id="dlgT">' + formTitel() + '</h2><div class="note">' + (b ? 'Auf diesem Beet bauen. Es muss leer sein und die richtige Größe haben.' : 'Du suchst einen freien Platz aus, gebaut wird in ein paar Tagen.') + '</div>' + (B ? '<div class="note"><b>Es läuft schon eine Baustelle.</b> ' + esc(buildLine(B)) + '</div>' : '') + '<div class="dekoGrid">'

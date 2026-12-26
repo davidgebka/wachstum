@@ -352,12 +352,12 @@ const chrBase = () => Object.assign({}, CHR0, (typeof REG !== 'undefined' && REG
 const figN = (mitten) => { const n = chrNow().name; return /^Gärtner(in)?$/.test(n) ? (mitten ? 'die' : 'Die') + ' Figur' : n; };
 const chrNow = () => {
   const base = chrBase();
-  if (!st.chr) return base;
+  if (!st.chr) return kleidZeit(base, base);
   // Regionale Standardkleidung greift automatisch, solange das Outfit nicht manuell geändert wurde
   if (typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def && !st.chr.own && (st.chrAuto || (st.chr.topArt === CHR0.topArt && st.chr.pants === CHR0.pants && st.chr.bootArt === CHR0.bootArt && st.chr.extra === CHR0.extra))) {
-    return Object.assign({}, st.chr, REG.chr.def);
+    return kleidZeit(Object.assign({}, st.chr, REG.chr.def), base);
   }
-  return Object.assign({}, base, st.chr);
+  return kleidZeit(Object.assign({}, base, st.chr), base);
 };
 // ---------- Kleidung nach Wetter ----------
 // Das Wetter des Tages zieht der gewählten Figur etwas über; gespeichert bleibt ihre Wahl. Abschaltbar im Charaktermenü.
@@ -368,6 +368,7 @@ const wearOf = (d) => { if (drinnen(FIG.x, FIG.z)) return { w: '', wet: false };
 const dressFor = (ch, w, wet) => {
   if (!w && !wet) return ch;
   const o = Object.assign({}, ch, { wear: w, feet: wet ? 'gummi' : w === 'heiss' ? 'sandale' : '' });
+  const R = REG.chr && REG.chr.regen; if (R && R.schnitt === 'matte' && w !== 'heiss') return o; // Umhang aus Palmblättern: der eigene Hut bleibt auf
   if (w === 'regen') o.hat = 'kapuze'; else if (w === 'kalt' || w === 'schnee') o.hat = o.hat === 'woll' ? 'woll' : 'muetze'; else if (w === 'heiss' && (o.hat === 'muetze' || o.hat === 'woll')) o.hat = 'stroh';
   return o;
 };

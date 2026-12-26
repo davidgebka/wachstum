@@ -61,7 +61,7 @@ test('Hühner anschaffen: Platz antippen, ziehen, bauen, einziehen, Runde machen
   await page.evaluate(() => window.__api.objOpen('nutz_huhn')); await page.click('#objMenu [data-o=nherde], [data-o=nherde]'); await page.fill('[data-nn="0"]', 'Mathilde'); await page.press('[data-nn="0"]', 'Tab');
   expect(await page.evaluate(() => window.__api.tx((o) => o.nutzVon('huhn').tiere[0].n))).toBe('Mathilde'); expect(err).toEqual([]);
 });
-const MITBIENEN = REGIONEN.filter((k) => k !== 'is'); // Island hält statt Bienen einen Hummelkasten
+const MITBIENEN = REGIONEN.filter((k) => !['is', 'xoc'].includes(k)); // Island hält statt Bienen einen Hummelkasten, in Amerika gibt es 1490 keine Honigbienen
 test('Bienen: Honig nach Pflege und Region, Bestäubung, Schwarm wird zweites Volk, kein Volk stirbt', async () => {
   for (const [region, von, bis] of jeRegion({ sued: [12, 40], lig: [15, 45], jp: [2, 10], nyc: [12, 45] }, MITBIENEN)) {
     const p = rechner(region === 'sued' ? {} : { region }); await p.evaluate(setzen, { k: 'biene', runde: 0 });
