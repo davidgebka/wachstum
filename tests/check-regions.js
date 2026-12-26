@@ -206,13 +206,15 @@ for (const [k, R] of Object.entries(REGIONS)) {
   }
 }
 
-// 5. Keine hartkodierten deutschen figDo()-Strings
+// 5. Keine hartkodierten deutschen figDo()-Strings und kein rohes st.year in UI-Texten
 for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   read(f).split('\n').forEach((ln, i) => {
     if (/\bfigDo\([^)]*['"][A-ZÄÖÜ]/.test(ln)) bad(`Hardcoded German figDo in ${f}:${i + 1}: ${ln.trim()}`);
     // Sprechblasen nur aus dem Paket: kein fester Satz in say(…) oder in line: … (sayV('…') || 'Satz' bleibt als Rückfall erlaubt)
     if (f !== '86-tagebuch.js' && /(^|[^.\w])say\((?!sayV)[^)]*['"`][A-ZÄÖÜ][a-zäöü]+ /.test(ln)) bad(`Hardcoded speech in ${f}:${i + 1}: ${ln.trim().slice(0, 160)}`);
     if (/FIG\.queue = \{[^}]*line: (?!sayV)[^}]*' ?,/.test(ln)) bad(`Hardcoded FIG line in ${f}:${i + 1}: ${ln.trim().slice(0, 160)}`);
+    // Anzeigejahr muss über jahrT(st.year) laufen (Spieletest 11, #139); ausgenommen ICS-Kalenderexport
+    if (/^[89]/.test(f) && !/ICS-Datei|jahrT\(/.test(ln) && /['"][A-ZÄÖÜ][^'"]*['"]\s*\+\s*st\.year\b/.test(ln)) bad(`Raw st.year in UI text (use jahrT(st.year)) in ${f}:${i + 1}: ${ln.trim().slice(0, 140)}`);
   });
 }
 
