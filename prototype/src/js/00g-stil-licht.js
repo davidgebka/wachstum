@@ -219,24 +219,27 @@ STYLE._brettAbgleich = function (e) {
 STYLE.karteTick = function (R, scene, sunL, hoch) {
   const K = this.karte; if (!K) return;
   sunL.castShadow = hoch;
-  let hart = false, weich = false, h = 0, n = 0;
-  K.bretter.forEach((e) => { const r = this._brettAbgleich(e); if (r === 2) hart = true; else if (r === 1) weich = true; });
-  scene.traverseVisible((o) => {
-    if (!o.isMesh || o.userData.brettP) return;
-    if (!o.userData.stilSchatten) {
-      const ms = [].concat(o.material), lit = ms.some((m) => m && (m.isMeshLambertMaterial || m.isMeshPhongMaterial)), tr = ms.some((m) => m && m.transparent);
-      o.receiveShadow = lit; o.castShadow = lit && !tr; o.userData.stilSchatten = 1;
-    }
-    if (!o.castShadow) return;
-    const e = o.matrixWorld.elements; n++;
-    h = Math.imul(h ^ Math.round(e[12] * 300), 16777619); h = Math.imul(h ^ Math.round(e[13] * 300), 16777619); h = Math.imul(h ^ Math.round(e[14] * 300), 16777619);
-    h = Math.imul(h ^ Math.round((e[0] + e[5] + e[10]) * 300), 16777619); h = Math.imul(h ^ Math.round((e[1] + e[2] + e[4] + e[6] + e[8] + e[9]) * 300), 16777619);
-  });
-  h = Math.imul(h ^ n, 16777619);
-  if (h !== K.h) { K.h = h; hart = true; }
-  const sv = sunL.position, d = sv.angleTo(K.sun);
-  if (d > K.sonne || K.hoch !== hoch) { hart = true; }
+  let hart = false, weich = false;
   K.n++;
+  const sv = sunL.position, d = sv.angleTo(K.sun), sunNeu = d > K.sonne || K.hoch !== hoch;
+  if (sunNeu) hart = true;
+  K.bretter.forEach((e) => { const r = this._brettAbgleich(e); if (r === 2) hart = true; else if (r === 1) weich = true; });
+  if (sunNeu || K.n - K.letzte <= 1 || K.n % 12 === 0) {
+    let h = 0, n = 0;
+    scene.traverseVisible((o) => {
+      if (!o.isMesh || o.userData.brettP) return;
+      if (!o.userData.stilSchatten) {
+        const ms = [].concat(o.material), lit = ms.some((m) => m && (m.isMeshLambertMaterial || m.isMeshPhongMaterial)), tr = ms.some((m) => m && m.transparent);
+        o.receiveShadow = lit; o.castShadow = lit && !tr; o.userData.stilSchatten = 1;
+      }
+      if (!o.castShadow) return;
+      const e = o.matrixWorld.elements; n++;
+      h = Math.imul(h ^ Math.round(e[12] * 300), 16777619); h = Math.imul(h ^ Math.round(e[13] * 300), 16777619); h = Math.imul(h ^ Math.round(e[14] * 300), 16777619);
+      h = Math.imul(h ^ Math.round((e[0] + e[5] + e[10]) * 300), 16777619); h = Math.imul(h ^ Math.round((e[1] + e[2] + e[4] + e[6] + e[8] + e[9]) * 300), 16777619);
+    });
+    h = Math.imul(h ^ n, 16777619);
+    if (h !== K.h) { K.h = h; hart = true; }
+  }
   const seit = K.n - K.letzte;
   if (hart || seit >= K.alle || ((weich || K.offen) && seit >= K.weich)) {
     const az = Math.atan2(sv.x, sv.z);

@@ -9,9 +9,9 @@ const tipZu = () => { clearTimeout(tipT); tipBei = null; tipFest = ''; if (hinwE
 const tipAuf = (el, html, key) => {
   const r = el.getBoundingClientRect(); if (!r.width) return;
   tipZu(); tipBei = el; tipFest = key || ''; hinwEl.innerHTML = html; hinwEl.classList.toggle('fest', !!key); hinwEl.showPopover();
-  const w = hinwEl.offsetWidth, h = hinwEl.offsetHeight, oben = r.top - h - 8;
+  const w = hinwEl.offsetWidth, h = hinwEl.offsetHeight, oben = r.top - h - 10;
   hinwEl.style.left = Math.round(Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2))) + 'px';
-  hinwEl.style.top = Math.round(oben >= 8 ? oben : Math.min(innerHeight - h - 8, r.bottom + 8)) + 'px';
+  hinwEl.style.top = Math.round(oben >= 8 ? oben : Math.min(innerHeight - h - 8, r.bottom + 10)) + 'px';
 };
 const tipNorm = (s) => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
 const tipZiel = (t) => (t && t.closest ? t.closest('button,[role=button],[role=slider],[data-tip],[title],input[aria-label]') : null);
@@ -20,8 +20,9 @@ const tipText = (el) => {
   const t = el.dataset.tip || el.getAttribute('aria-label') || '', neu = t && (el.classList.contains('nurZ') || !tipNorm(el.innerText).includes(tipNorm(t))) ? t : '', k = el.dataset.taste;
   return k && MAUS.matches ? (neu || t || el.innerText.trim()).replace(/\.$/, '') + ' (Taste ' + k + ')' : neu;
 };
-const tipPlan = (el, ms) => { clearTimeout(tipT); const t = tipText(el); if (t) tipT = setTimeout(() => { if (el.isConnected) tipAuf(el, esc(tipText(el))); }, ms); };
+const tipPlan = (el, ms) => { clearTimeout(tipT); const t = tipText(el); if (t) tipT = setTimeout(() => { if (el.isConnected && el.getClientRects().length) tipAuf(el, esc(tipText(el))); }, ms); };
 document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse' || tipFest) return; const el = tipZiel(e.target); if (el === tipBei && el) return; tipZu(); if (el && !e.buttons) tipPlan(el, TIPMS); });
+document.addEventListener('pointerout', (e) => { if (e.pointerType !== 'mouse' || tipFest) return; if (tipBei && e.target === tipBei && (!e.relatedTarget || !tipBei.contains(e.relatedTarget))) tipZu(); });
 document.addEventListener('pointerdown', (e) => {
   const w = e.target.closest && e.target.closest('.czWhy'); tipZuletzt = tipFest && w && w.dataset.k === tipFest ? tipFest : ''; tipZu();
   const el = e.pointerType !== 'mouse' && tipZiel(e.target); if (!el || !tipText(el)) return;
@@ -33,7 +34,7 @@ document.addEventListener('pointerdown', (e) => {
 // nach langem Drücken löst das Loslassen den Knopf nicht aus; der Hinweis bleibt noch kurz lesbar
 const tipLos = () => { if (tipLangBis !== Infinity) return; tipLangBis = performance.now() + 400; const el = tipBei; setTimeout(() => { if (tipBei === el && !tipFest) tipZu(); }, 2600); };
 document.addEventListener('pointerup', tipLos, true); document.addEventListener('pointercancel', tipLos, true);
-document.addEventListener('click', (e) => { if (performance.now() < tipLangBis) { tipLangBis = 0; e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener('click', (e) => { if (performance.now() < tipLangBis) { tipLangBis = 0; e.preventDefault(); e.stopPropagation(); return; } if (tipBei && !tipFest) tipZu(); }, true);
 document.addEventListener('contextmenu', (e) => { if (tipLangBis && tipZiel(e.target)) e.preventDefault(); });
 document.addEventListener('focusin', (e) => { const el = tipZiel(e.target); if (el && el.matches(':focus-visible') && !el.matches('input')) tipPlan(el, TIPMS); });
 document.addEventListener('focusout', () => { if (!tipFest) tipZu(); });

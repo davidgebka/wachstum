@@ -108,10 +108,23 @@ wege: [
   },
   feste: [
     { d: 112, n: 'Huey Tozoztli', t: 'Junge Maispflanzen stehen geschmückt in jedem Haus, und das Saatgut für dieses Jahr wird gesegnet.', say: 'Ye huitz in centli!' },
-    { d: 157, n: 'Etzalcualiztli, das Fest des Maisbreis', t: 'Der Regen ist da. In jedem Haus kocht Etzalli, ein Brei aus Mais und Bohnen, und man teilt ihn mit allen, die vorbeikommen.', say: 'Xihualhuian, titlacuazque!' },
-    { d: 205, n: 'Tlaxochimaco, das Blumenfest', t: 'Alle sammeln Blumen von den Feldern und binden lange Girlanden.', say: 'Cenca miec in xochitl!' },
-    { d: 296, n: 'Tepeilhuitl, das Fest der Berge', t: 'Aus Amaranthteig entstehen kleine Berge. Am Ende werden sie gemeinsam aufgegessen.', say: 'Huelic in huauhtli!' }
+    { d: 157, n: 'Etzalcualiztli, das Fest des Maisbreis', gross: true, bild: 'block', bau: ['tafel', 'wimpel'], farben: ['ocker', 'waldgruen', 'zinnober'], kleid: { n: 'Festhemd', an: { topArt: 'hemd', pattern: 'uni', extra: 'halstuch' } }, t: 'Der Regen ist da. In jedem Haus kocht Etzalli, ein Brei aus Mais und Bohnen, und man teilt ihn mit allen, die vorbeikommen.', say: 'Xihualhuian, titlacuazque!', dank: 'Tlazohcamati! Cenca huelic.' },
+    { d: 205, n: 'Tlaxochimaco, das Blumenfest', gross: true, bau: ['wimpel', 'laternen'], farben: ['terrakotta', 'ocker', 'zinnober'], kleid: { n: 'Festhemd', an: { topArt: 'hemd', pattern: 'uni', extra: 'halstuch' } }, t: 'Alle sammeln Blumen von den Feldern und binden lange Girlanden.', say: 'Cenca miec in xochitl!', dank: 'Cualli in xochitl!' },
+    { d: 296, n: 'Tepeilhuitl, das Fest der Berge', bau: ['kuerbisse'], farben: ['terrakotta', 'ocker'], t: 'Aus Amaranthteig entstehen kleine Berge. Am Ende werden sie gemeinsam aufgegessen.', say: 'Huelic in huauhtli!' }
   ],
+  geschichte: {
+    n: 'Die Chinampa trägt durchs ganze Jahr', ende: 'Etzalcualiztli', fertig: 'Der Streifen nährt die Nachbarschaft', warte: 'Der Boden ist reich und feucht. Zu Etzalcualiztli teilen wir das Mais-Bohnen-Essen.',
+    kapitel: [
+      { auf: 'Die Kanäle glänzen, der Boden wartet auf frischen Schlamm. Pflanz die ersten drei Schwestern.', t: 'Frischer Schlamm, neues Leben', zu: 'Das erste Grün wächst kräftig. Am Ufer stehen nun zwei Stühle im Schatten.', bau: ['stuehle'],
+        sagt: [['nachbar', 'Cualli in centli!'], ['nachbar', 'Cenca cualli in tlalli.']] },
+      { auf: 'Wenn der Regen kommt, wächst alles zugleich. Ernte Bohnen, Chili und Squash und teile sie.', t: 'Lichter am Kanal', zu: 'Abends spiegeln sich warme Lichter im ruhigen Wasser der Chinampa.', bau: ['gluehbirnen'],
+        sagt: [['nachbar', 'Tlazohcamati ic in etl.'], ['nachbar', 'Cualli in yohualli.']] },
+      { auf: 'Sammle Blumen für das Fest und trockne Mais und Chilis in der warmen Sonne des Hochtals.', t: 'Blumen am Ufer', zu: 'Entlang des Streifens stehen nun Blumenkisten voller Studentenblumen.', bau: ['blumenkisten'],
+        sagt: [['nachbar', 'Cenca cualli in cempohualxochitl!'], ['nachbar', 'Miec in xochitl.']] },
+      { auf: 'Die Vorräte sind voll, die Kanäle klar. Die Chinampa trägt wie seit jeher.', t: 'Nochinan', zu: 'Zu Etzalcualiztli steht ein Holzbogen am Steg. Das Wasser und die Erde arbeiten zusammen.', bau: ['torbogen'],
+        sagt: [['nachbar', 'Xihualhuian, titlacuazque!'], ['nachbar', 'Ma cualli xochitla!']] }
+    ]
+  },
   momente: [[66, 'Mais auf die Streifen'], [128, 'Der Regen beginnt'], [157, 'Fest des Maisbreis'], [225, 'Junger Mais'], [295, 'Studentenblumen'], [325, 'Pelikane kommen']],
   // Mengen und Tage geschätzt
   haltbar: { ort: 'sonne', n: 'Vorräte', t: 'Trocknen in der Sonne des Hochtals. Mais und Bohnen kommen danach in den Speicher.', sachen: [

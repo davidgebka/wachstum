@@ -1,13 +1,23 @@
 // ---------- Aktualisieren ----------
 const SZAC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
 const setVis = (c) => { const elOn = st.el > 60 ? Math.min(1, (st.el - 60) / 15) : 0, fd = c.b.fade; const on = !!c.look && c.show; c.spr.material.opacity = (1 - elOn) * fd; c.topm.material.opacity = elOn * fd; if (c.stake) { c.stake.material.transparent = fd < 1; c.stake.material.opacity = fd; } c.topm.visible = elOn > 0.01 && on; c.spr.visible = elOn < 0.99 && on; c.blob.material.opacity = 1 - elOn * 0.6; };
-let lastDay = -1, lastKey = '';
+let lastDay = -1, lastKey = '', lastSelKey = '';
 const domeOf = () => (st.lvl === 'garden' ? { c: new THREE.Vector3(0, 0, LAWN.z), r: Math.max(LAWN.w, LAWN.d) * 0.55, s: 0.62 } : { c: new THREE.Vector3(BEDS[st.bed].x, BEDS[st.bed].h, BEDS[st.bed].z), r: 2.4, s: 0.34 });
 // keepPanel: Bild wiederherstellen, Panel stehen lassen (es zeigt schon den richtigen Stand)
 const refresh = (force, quiet, keepPanel) => {
   const d = st.day, big = st.lvl !== 'garden' && curPPM() > 280;
-  const key = Math.floor(d) + '|' + cutVer + '|' + st.sun + '|' + st.soil + '|' + st.water + '|' + st.health + '|' + planVer + '|' + st.year + '|' + simVer + '|' + st.hour + '|' + st.roots + '|' + st.sel + '|' + st.bed + '|' + st.lvl + '|' + big;
-  if (!force && key === lastKey) return; lastKey = key;
+  const key = Math.floor(d) + '|' + cutVer + '|' + st.sun + '|' + st.soil + '|' + st.water + '|' + st.health + '|' + planVer + '|' + st.year + '|' + simVer + '|' + st.hour + '|' + (st.roots ? 'r' + st.bed : '') + '|' + big;
+  const selKey = st.sel + '|' + st.bed + '|' + st.lvl + '|' + (quiet ? 1 : 0);
+  if (!force && key === lastKey) {
+    if (selKey === lastSelKey) return;
+    lastSelKey = selKey;
+    const sc = cells[st.sel]; selRing.position.set(sc.x, sc.h + 0.006, sc.z); selRing.visible = !quiet && sc.show;
+    { const p = phaseOf(sc, Math.floor(d)), pi = p ? sc.plan.indexOf(p) : -1, y = pi >= 0 && sc.ys && sc.ys[pi]; spaceRing.visible = !quiet && sc.show && st.lvl !== 'garden' && !!p && !!SPC[p.k];
+      if (spaceRing.visible) { const r = Math.sqrt(SPC[p.k] * CELL * CELL / Math.PI); spaceRing.scale.set(r, r, 1); spaceRing.position.set(sc.x, sc.h + 0.008, sc.z); const a = y && y.room != null ? platzArt(sc, p, y.room) : ''; spaceRing.geometry = a === 'eng' ? ringStrich : ringGanz; spaceRing.material.color.set(a === 'eng' ? SZAC.ringEng : a ? SZAC.ringRand : SZAC.ringGut); } }
+    if (!quiet && !keepPanel) { renderPanel(); updTitle(); }
+    return;
+  }
+  lastKey = key; lastSelKey = selKey;
   const solo = st.roots ? BEDS[st.bed] : null;
   cells.forEach((c) => {
     const lk = lookOf(c, d); c.look = lk; c.show = !solo || c.b === solo;
@@ -74,6 +84,7 @@ const refresh = (force, quiet, keepPanel) => {
     });
     shadeNow = cells.map((c) => s.el > 0.02 && (treeBlocks(c.x, c.h, c.z, v.x, v.y, v.z) || (HSn.length > 0 && hedgeHit(HSn, c.x, c.h, c.z, v.x, v.y, v.z))));
   } else { wallShadow.visible = false; cells.forEach((c) => { c.shadow.visible = false; }); Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); sunHours = null; shadeNow = null; }
+  if (LIC.schattenArt === 'karte') { Object.values(TREES3).forEach((T) => { T.shadow.visible = false; }); wallShadow.visible = false; }
   BEDS.forEach((b) => drawSoil(b, big));
   if (solo) drawRoots(solo, d);
   BEDS.forEach((b) => { const vis = !solo || b === solo; b.box.visible = vis && !solo; b.top.visible = vis; b.rootBox.visible = b === solo; b.formM.visible = vis && !solo; b.roofM.visible = b.roof && !solo; b.collarRing.visible = b.collar && !solo; });

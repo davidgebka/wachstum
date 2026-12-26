@@ -133,7 +133,7 @@ const weltMapSVG = (selK, pal, drei) => {
     + reihe.map((i) => '<g transform="translate(' + i * WELT_W + ',0)"' + (i === mitte ? '' : ' aria-hidden="true"') + '>' + pinsVon(i === mitte) + '</g>').join('') + '</svg></div>';
 };
 // am Handy ist die Karte breiter als das Fenster und lässt sich schieben: sie beginnt bei der gewählten Region
-const weltMitte = (el, k) => { const w = el.querySelector('.wkRoll'), r = WELT_REG.find((x) => x.k === k); if (!w || !r) return; const n = w.classList.contains('rund') ? 3 : 1, W = w.scrollWidth / n; w.scrollLeft = (n > 1 ? W : 0) + weltXY(r.lat, r.lon)[0] / WELT_W * W - w.clientWidth / 2; };
+const weltMitte = (el, k, offX) => { const w = el.querySelector('.wkRoll'), r = WELT_REG.find((x) => x.k === k); if (!w || !r) return; const n = w.classList.contains('rund') ? 3 : 1, W = w.scrollWidth / n; w.scrollLeft = (n > 1 ? W : 0) + weltXY(r.lat, r.lon)[0] / WELT_W * W - w.clientWidth / 2 - (offX || 0); };
 // Ohne Ende: Kommt der Rand der drei Karten in Sicht, springt der Ausschnitt unbemerkt um eine Kartenbreite zurück. Während zwei Finger zoomen, nicht
 const weltRund = (el) => { const w = el.querySelector('.wkRoll.rund'); if (w) w.addEventListener('scroll', () => { const W = w.scrollWidth / 3, x = w.scrollLeft; if (w.scrollWidth <= w.clientWidth + 2) return; if (x < W * 0.2) w.scrollLeft = x + W; else if (x + w.clientWidth > W * 2.8) w.scrollLeft = x - W; }, { passive: true }); };
 
@@ -195,7 +195,7 @@ const weltDialog = (selK, showMine, showInfo) => {
   h += '</div>';
 
   modal(h, (el) => {
-    dlg.classList.add('wide'); gartenGeh(el); if (!showMine) weltZoom(el); requestAnimationFrame(() => { weltMitte(el, sel.k); weltRund(el); });
+    dlg.classList.add('wide'); gartenGeh(el); if (!showMine) weltZoom(el); requestAnimationFrame(() => { weltMitte(el, sel.k, infoOn && !showMine && !mq.matches ? 140 : 0); weltRund(el); });
     el.querySelectorAll('[data-wk]').forEach((node) => {
       const pick = () => weltDialog(node.dataset.wk, false, true);
       node.onclick = pick;

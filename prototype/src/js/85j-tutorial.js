@@ -87,6 +87,7 @@ const tutEnd = (done) => {
   if (st.tut == null) return;
   const last = st.tut.i >= tutWeg(st.tut.v).length - 1, kap = istKap(st.tut.v) && KAPITEL.find((k) => k[0] === st.tut.v); if (done || (last && !kap)) PROFILE.kap[kap ? kap[0] : 'start'] = 1; einmalZuletzt = performance.now() - 25000; // eine Viertelminute Ruhe, dann darf der nächste Zettel kommen
   st.tut = null; tutB = null; tutTxt = ''; tutWart = 0; figZeig();
+  if (!kap && (done || last) && st.speed === 0) setSpeed(1);
   tutShow(); kennApply(); renderPanel(); save();
   if (kap) { if (done) toast('Geschafft: „' + kap[1] + '“'); } else toast(done || last ? 'Viel Freude im Garten!' : (stufenAn() ? '' : 'Alles ist frei. ') + 'Das Tutorial findest du jederzeit im Menü wieder.');
 };
@@ -100,7 +101,9 @@ const tutTick = () => {
   const t = performance.now();
   if (!tutWart) { if (!S.done(tutB, tutNow())) return; if (!S.gut) { if (S.k !== 'rast') { tutNext(); return; } } tutWart = tutRuhe = t; if (S.gut) tutShow(); return; }
   if (S.k === 'rast' ? RAST.phase !== 'sit' && RAST.on : FIG.path.length || FIG.act || FIG.queue || FIG.carry) tutRuhe = t;
-  if (t - tutRuhe > (S.k === 'rast' ? 2500 : 700) || t - tutWart > 12000) tutNext();
+  // Im Beet bleibt der Schritt stehen, bis man „Weiter“ tippt oder selbst zurück in den Garten geht (144)
+  if ((S.k === 'saeen' || S.k === 'giessen') && st.lvl === 'bed') return;
+  if (t - tutRuhe > (S.k === 'rast' ? 2500 : 1200) || t - tutWart > 12000) tutNext();
 };
 // Pause: ein Ring um die Figur zeigt, wen man antippt, und macht sie auch am Handy leicht zu treffen
 const figRing = $('#figZeig');

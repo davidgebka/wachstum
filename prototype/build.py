@@ -4,7 +4,7 @@
 import base64, glob, hashlib, json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 shell = open('src/shell.html', encoding='utf-8').read()
-js = ''.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob('src/js/*.js')))
+js = ''.join(l for f in sorted(glob.glob('src/js/*.js')) for l in open(f, encoding='utf-8') if not l.lstrip().startswith('//'))
 # Version, Neuerungen und Plan für den Info-Knopf (src/info.json), als Konstante INFO vor allen Modulen
 info = json.load(open('src/info.json', encoding='utf-8')); info.pop('_hinweis', None)
 js = 'const INFO = ' + json.dumps(info, ensure_ascii=False) + ';\n' + js

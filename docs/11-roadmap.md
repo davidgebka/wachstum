@@ -29,9 +29,9 @@
 | **Q** | [Aus dem vierten Spieletest](#etappe-q--aus-dem-vierten-spieletest) | ✅ 25.12. |
 | **9** | Xochimilco, Chinampas (1490) | ✅ 26.12. (`v0.88`), Davids Spieltest steht aus |
 | **K** | [Aus dem siebten Spieletest](#etappe-k--aus-dem-siebten-spieletest) (95–128) in vier Teilen | ✅ `v0.91` bis `v0.94` |
-| **G** | [Feste und Geschichte](#etappe-g--feste-und-geschichte) (137, 138) in vier Teilen | G1 und G2 ✅ (`v0.100`), Davids Spieltest von New York steht aus |
-| **H** | [Aus dem elften Spieletest](#etappe-h--aus-dem-elften-spieletest) (139–147) | geplant, wartet auf Davids Startzeichen; Vorschlag: vor G3 |
-| **J** | [Schneller und schlanker](#etappe-j--schneller-und-schlanker) aus dem Code-Audit | geplant, wartet auf Davids Startzeichen; Vorschlag: nach H |
+| **G** | [Feste und Geschichte](#etappe-g--feste-und-geschichte) (137, 138) in vier Teilen | ✅ 26.12. (G1–G4, alle sechs Regionen; inkl. Kirschblüte in Tōhoku) |
+| **H** | [Aus dem elften Spieletest](#etappe-h--aus-dem-elften-spieletest) (139–147) | ✅ 26.12. (H1–H3) |
+| **J** | [Schneller und schlanker](#etappe-j--schneller-und-schlanker) aus dem Code-Audit | ✅ 26.12. (J1–J4) |
 | **10–14** | Levante, Kenia 2070, Kerala, Anden, Aotearoa ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).

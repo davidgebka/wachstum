@@ -201,7 +201,7 @@ wege: [
   },
   ground: { soil: [TOPF.dunkelholz, TOPF.dunkelholz], path: TOPF.schiefer, lawn: { win: TOPF.schiefer, spr: TOPF.maigruen, sum: TOPF.blattgruen, dry: TOPF.maigruen, aut: TOPF.schiefer, side: TOPF.waldgruen } },
   scene: {
-    sky: [TOPF.schnee, TOPF.kohle], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.waldgruen, TOPF.kohle], haze: TOPF.schnee,
+    sky: [TOPF.schnee, TOPF.kohle], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.waldgruen, TOPF.kohle], haze: TOPF.schnee, sakura: [95, 118],
     hills: [
       { d: 'M0 174 Q140 128 290 150 Q450 112 610 142 Q790 98 1000 138 L1000 300 L0 300 Z', fill: TOPF.maigruen, eve: TOPF.kohle, win: TOPF.sand, rain: TOPF.schiefer },
       { d: 'M0 202 Q180 156 370 182 Q570 138 760 170 Q890 148 1000 168 L1000 300 L0 300 Z', fill: TOPF.schiefer, eve: TOPF.kohle, win: TOPF.sand, rain: TOPF.schiefer },
@@ -209,6 +209,27 @@ wege: [
     ],
   },
   props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.kohle, TOPF.schieferblau, TOPF.bronze], scareHats: [TOPF.stroh, TOPF.schieferblau] },
+  feste: [
+    { d: 1, n: 'Shōgatsu (Neujahr)', bau: ['laternen'], farben: ['zinnober', 'schnee'], t: 'Stilles Neujahr im Schnee. Die Vorräte aus dem Herbst liegen sicher im Haus.', vor: 'もうすぐお正月。', say: 'あけましておめでとう！' },
+    { d: 34, n: 'Setsubun', bau: ['sterne'], farben: ['ocker', 'papier'], t: 'Der Tag vor dem Frühlingsanfang: man wirft geröstete Sojabohnen und wünscht sich ein gutes Jahr.', vor: 'もうすぐ節分だね。', say: '福は内！' },
+    { d: 105, n: 'Hanami (Kirschblüte)', gross: true, bild: 'block', bau: ['wimpel', 'laternen'], farben: ['kirschbluete', 'schnee', 'zinnober'], kleid: { n: 'Festjacke', an: { over: 'hanten', pattern: 'uni' } }, t: 'Wenn der Schnee endlich schmilzt, blühen die Kirschen (sakura-zensen). Für die Landwirtschaft in Tōhoku zeigt die Blüte: der Boden erwärmt sich, frühe Bestäuber fliegen, und die Frühjahrssaat kann beginnen.', vor: '桜がもうすぐ咲くよ。', say: 'お花見日和だね！', dank: '春のごちそうだね。' },
+    { d: 188, n: 'Tanabata', bau: ['wimpel'], farben: ['indigo', 'kirschbluete', 'ocker', 'schnee'], t: 'Das Sternenfest im Juli: bunte Papierstreifen mit Wünschen hängen im Wind.', vor: 'もうすぐ七夕。願い事、書いた？', say: '今夜、天の川が見えるかな。' },
+    { d: 227, n: 'Obon', gross: true, bau: ['laternen', 'tafel'], farben: ['zinnober', 'ocker', 'papier'], feuerwerk: true, kleid: { n: 'Festjacke', an: { over: 'hanten', pattern: 'uni' } }, t: 'Mittsommer in Tōhoku: Abends leuchten Laternen am Bach, und man erinnert sich bei gemeinsamem Essen an die Familie.', vor: 'もうすぐお盆。提灯の準備をしよう。', say: 'いい夏の夜だね。', dank: 'みんなで食べるとおいしいね。' },
+    { d: 263, n: 'Tsukimi (Mondfest)', bau: ['laternen'], farben: ['ocker', 'papier'], t: 'Die klare Herbstnacht lädt zum Mondschauen mit Taro und Tee ein.', vor: 'もうすぐお月見だね。', say: '月がきれいだね。' }
+  ],
+  geschichte: {
+    n: 'Ein ganzes Jahr im Schnee-Tal', ende: 'Obon', fertig: 'Der Hof kommt gut durch den Winter', warte: 'Die Vorräte sind gefüllt. Zu Obon leuchten die Laternen am Bach.',
+    kapitel: [
+      { auf: 'Kaum ist der Schnee weg, beginnt die kurze Saison. Säe früh und richte die ersten Beete her.', t: 'Nach dem Schnee', zu: 'Das erste Grün ist da. Zwei Klappstühle stehen vor der Veranda.', bau: ['stuehle'],
+        sagt: [['nachbar', 'やっと春が来たね。'], ['nachbar', '今年の畑、楽しみだね。']] },
+      { auf: 'Der Sommer ist kurz und warm. Ernte und trockne, was die Sonne hergibt.', t: 'Lichter am Bach', zu: 'Abends schimmern warme Lampen über der Engawa, während die Frösche singen.', bau: ['gluehbirnen'],
+        sagt: [['nachbar', 'カエルの声がいいね。'], ['nachbar', 'お茶、もう一杯どう？']] },
+      { auf: 'Der Herbst ist die wichtigste Zeit: einlegen, trocknen, lagern für die langen Schneetage.', t: 'Kisten vor dem Haus', zu: 'Vor der Engawa stehen nun bunte Kisten mit Kräutern und Blumen.', bau: ['blumenkisten'],
+        sagt: [['nachbar', '冬支度、ばっちりだね。'], ['nachbar', 'この大根、すごく甘いよ。']] },
+      { auf: 'Mit vollen Fässern und ruhigem Gewissen darf der erste Schnee fallen.', t: 'Unser Tal im Winter', zu: 'Zum Obon-Fest steht ein kleiner Holzbogen am Weg. Das Jahr hat sich gerundet.', bau: ['torbogen'],
+        sagt: [['nachbar', 'これで冬も安心だね。'], ['nachbar', 'また来年もよろしくね。']] }
+    ]
+  },
   jahr: 1980, welt: 'ostasien', robo: {}, // Roboter gab es noch nicht
   monobloc: true,
   hedges: ['kamelie', 'tee', 'azalee', 'tot'],

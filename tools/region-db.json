@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.100",
-    "generatedAt": "2026-12-26T17:47:48.909Z",
+    "generatedAt": "2026-12-26T18:05:49.404Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1375,6 +1375,203 @@
           "So ein Vesper schmeckt im Garten am besten.",
           "Pause muss sein, die Beete laufen nicht davon.",
           "Mei, ist das schön hier. Jetzt erst mal Brotzeit."
+        ]
+      },
+      "feste": [
+        {
+          "d": 6,
+          "n": "Dreikönig",
+          "bau": [
+            "sterne"
+          ],
+          "farben": [
+            "ocker",
+            "papier"
+          ],
+          "t": "An Dreikönig hängen Papiersterne am Zaun, und man schaut, wie das neue Gartenjahr wird.",
+          "vor": "Bald ist Dreikönig, hol die Sterne raus.",
+          "say": "Segen fürs neue Gartenjahr!"
+        },
+        {
+          "d": 102,
+          "n": "Osterzeit im Garten",
+          "bau": [
+            "wimpel"
+          ],
+          "farben": [
+            "ocker",
+            "maigruen",
+            "schnee"
+          ],
+          "t": "Der Frühling ist da. Bunte Bänder flattern am Zaun, und die ersten Radieschen keimen.",
+          "vor": "Bald ist Ostern, die ersten Beete werden grün.",
+          "say": "Frohe Ostern im Stückle!"
+        },
+        {
+          "d": 175,
+          "n": "Johannistag",
+          "gross": true,
+          "bild": "block",
+          "bau": [
+            "laternen",
+            "wimpel"
+          ],
+          "farben": [
+            "ocker",
+            "zinnober",
+            "waldgruen"
+          ],
+          "kleid": {
+            "n": "Sonntagshemd",
+            "an": {
+              "topArt": "hemd",
+              "pattern": "uni",
+              "pants": "hose",
+              "hat": "keiner",
+              "extra": "keins"
+            }
+          },
+          "t": "Sommersonnenwende: Nach Johanni sticht man keinen Spargel mehr und pflanzt keinen Rhabarber. Abends leuchten Laternen am Zaun.",
+          "vor": "Bald ist Johanni. Letzte Spargelzeit!",
+          "say": "Schöner Johannisabend heute.",
+          "dank": "Das schmeckt nach richtigem Sommer!"
+        },
+        {
+          "d": 277,
+          "n": "Erntedank",
+          "gross": true,
+          "bau": [
+            "tafel",
+            "kuerbisse"
+          ],
+          "farben": [
+            "terrakotta",
+            "ocker",
+            "holz"
+          ],
+          "kleid": {
+            "n": "Sonntagshemd",
+            "an": {
+              "topArt": "hemd",
+              "pattern": "uni",
+              "pants": "hose",
+              "hat": "keiner",
+              "extra": "keins"
+            }
+          },
+          "t": "Kürbisse, Äpfel und eingekochte Gläser stehen auf dem Tisch. Das Stückle hat uns durchs Jahr getragen.",
+          "vor": "Bald ist Erntedank. Hol die Kürbisse!",
+          "say": "Schau mal, was alles gewachsen ist.",
+          "dank": "Ein gutes Jahr fürs Stückle."
+        },
+        {
+          "d": 315,
+          "n": "Martinstag",
+          "bau": [
+            "laternen"
+          ],
+          "farben": [
+            "ocker",
+            "terrakotta"
+          ],
+          "t": "Abends ziehen Kinder mit Laternen den Weg entlang. Am Zaun brennt ein warmes Licht.",
+          "vor": "Bald ist St. Martin, die Laternen warten.",
+          "say": "Laterne, Laterne, Sonne, Mond und Sterne."
+        },
+        {
+          "d": 365,
+          "n": "Silvester",
+          "bau": [
+            "sterne"
+          ],
+          "farben": [
+            "ocker",
+            "schnee"
+          ],
+          "feuerwerk": true,
+          "t": "Das Jahr geht zu Ende. Im Beet schläft der Boden unter Laub und Frost.",
+          "vor": "Bald ist Jahreswechsel. Gut abdecken!",
+          "say": "Einen guten Rutsch ins neue Gartenjahr!"
+        }
+      ],
+      "geschichte": {
+        "n": "Vom kargen Stückle zum lebendigen Dorf-Garten",
+        "ende": "Johannistag",
+        "fertig": "Das Stückle ist ein Schatz für den Ort",
+        "warte": "Die alten Sorten sind im ganzen Städtle unterwegs. Das feiern wir an Johanni.",
+        "kapitel": [
+          {
+            "auf": "Die ersten Beete warten auf Saat und Kompost. Zieh dir die alten Sorten vor und teile ein Tütchen mit den Nachbarn.",
+            "t": "Die ersten Tütchen",
+            "zu": "Die Nachbarn haben sich gefreut und Stühle an den Zaun gestellt. Man redet schon über die Bohnen.",
+            "bau": [
+              "stuehle"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "So gute Bohnen hatte ich lange nicht."
+              ],
+              [
+                "nachbar",
+                "Nächstes Jahr sät meine Tochter auch mit."
+              ]
+            ]
+          },
+          {
+            "auf": "Der Sommer ist warm. Bring die Ernte auf den Tisch und koch sie ein, bevor alles auf einmal reif wird.",
+            "t": "Abend unterm Apfelbaum",
+            "zu": "Am Abend hängen die ersten warmen Lichter über der Bank. Ein Stückle, in dem man gern sitzen bleibt.",
+            "bau": [
+              "gluehbirnen"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "Hier sitzt man wie im Urlaub."
+              ],
+              [
+                "nachbar",
+                "Noch ein Glas Apfelsaft?"
+              ]
+            ]
+          },
+          {
+            "auf": "Lass die schönsten Pflanzen für Samen stehen. Bald blüht es nicht nur in deinem Beet, sondern auch vor den Häusern.",
+            "t": "Blumenkisten am Zaun",
+            "zu": "Aus den Tütchen sind ganze Fensterbänke und Kisten geworden. Das halbe Städtle kennt deine Sorten.",
+            "bau": [
+              "blumenkisten"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "Die Ringelblumen leuchten bis zur Straße."
+              ],
+              [
+                "nachbar",
+                "Ich hab deine Tomaten geteilt."
+              ]
+            ]
+          },
+          {
+            "auf": "Zum großen Sommerfest kommen alle noch einmal zusammen. Das Stückle gehört längst zur Geschichte des Orts.",
+            "t": "Unser Stückle",
+            "zu": "Am Torbogen steht nun der Name des Gartens. Die alten Sorten gehen so schnell nicht mehr verloren.",
+            "bau": [
+              "torbogen"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "Das bleibt für die nächste Generation."
+              ],
+              [
+                "nachbar",
+                "Bis zum nächsten Jahr!"
+              ]
+            ]
+          }
         ]
       },
       "sorten": {
@@ -5124,6 +5321,180 @@
           "Hlustaðu á regnið á glerinu."
         ]
       },
+      "feste": [
+        {
+          "d": 22,
+          "vor": "Það styttist í þorrablót.",
+          "n": "Þorrablót",
+          "t": "Ende Januar beginnt der alte Wintermonat Þorri. Man isst zusammen, was der Herbst haltbar gemacht hat.",
+          "say": "Er til rúgbrauð?"
+        },
+        {
+          "d": 113,
+          "vor": "Sumarið er alveg að koma!",
+          "n": "Erster Sommertag",
+          "t": "Sumardagurinn fyrsti ist ein Feiertag, auch wenn noch Schnee liegt.",
+          "say": "Gleðilegt sumar!"
+        },
+        {
+          "d": 168,
+          "vor": "Bráðum er þjóðhátíð.",
+          "n": "Nationalfeiertag",
+          "t": "Am 17. Juni ziehen alle mit Fähnchen durch die Straßen.",
+          "say": "Gleðilega þjóðhátíð!"
+        },
+        {
+          "d": 175,
+          "vor": "Bráðum er Jónsmessa.",
+          "n": "Mittsommer (Jónsmessa)",
+          "gross": true,
+          "bild": "block",
+          "bau": [
+            "laternen",
+            "wimpel"
+          ],
+          "farben": [
+            "ocker",
+            "meer",
+            "schnee"
+          ],
+          "kleid": {
+            "n": "Sonntagshemd",
+            "an": {
+              "topArt": "hemd",
+              "pattern": "uni",
+              "pants": "hose",
+              "hat": "keiner",
+              "extra": "keins"
+            }
+          },
+          "t": "Heute Nacht wird es gar nicht richtig dunkel. Früher wälzte man sich im Morgentau.",
+          "say": "Hver þarf að sofa í júní?",
+          "dank": "Takk fyrir góðan mat!"
+        },
+        {
+          "d": 346,
+          "vor": "Bráðum koma jólasveinarnir!",
+          "n": "Der erste Weihnachtsgeselle",
+          "bau": [
+            "sterne"
+          ],
+          "farben": [
+            "ocker",
+            "schnee"
+          ],
+          "t": "Bis Heiligabend kommt jede Nacht einer der dreizehn jólasveinar aus den Bergen und stellt etwas an.",
+          "say": "Hver tók skyrið mitt?"
+        },
+        {
+          "d": 358,
+          "vor": "Bráðum koma jólin!",
+          "n": "Heiligabend",
+          "gross": true,
+          "bau": [
+            "laternen",
+            "tafel"
+          ],
+          "farben": [
+            "zinnober",
+            "ocker",
+            "schnee"
+          ],
+          "kleid": {
+            "n": "Festpullover",
+            "an": {
+              "topArt": "pulli",
+              "pattern": "passe",
+              "pants": "hose",
+              "hat": "keiner",
+              "extra": "keins"
+            }
+          },
+          "t": "Wer nichts Neues zum Anziehen bekommt, den holt die Weihnachtskatze (jólakötturinn).",
+          "say": "Gleðileg jól!",
+          "dank": "Þetta yljar í skammdeginu!"
+        }
+      ],
+      "geschichte": {
+        "n": "Ein warmes Haus im kalten Norden",
+        "ende": "Mittsommer",
+        "fertig": "Die grüne Kiste versorgt das Dorf",
+        "warte": "Das Glashaus läuft rund. Zu Jónsmessa feiern wir im hellen Sommer.",
+        "kapitel": [
+          {
+            "auf": "Draußen fegt der Wind, drinnen wärmt die Erde. Säe die ersten schnellen Kulturen und prüfe das heiße Wasser.",
+            "t": "Das erste Grün",
+            "zu": "Die ersten Kisten sind voll. Zwei Stühle warten am Eingang für eine kurze Kaffeepause.",
+            "bau": [
+              "stuehle"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "Fræin eru komin upp!"
+              ],
+              [
+                "nachbar",
+                "Kaffi úti í sól?"
+              ]
+            ]
+          },
+          {
+            "auf": "Die Tage werden lang. Nutz das echte Sonnenlicht, spar bei den Lampen und ernte reichlich.",
+            "t": "Licht ohne Nacht",
+            "zu": "Warme Lampen hängen über dem Hof, auch wenn der Himmel gar nicht mehr dunkel wird.",
+            "bau": [
+              "gluehbirnen"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "Þetta er eins og sumar alla nótt."
+              ],
+              [
+                "nachbar",
+                "Frábært grænmeti!"
+              ]
+            ]
+          },
+          {
+            "auf": "Im Herbst werden die Tage kurz. Bereite die grüne Kiste und deine Winterbeleuchtung gut vor.",
+            "t": "Grün im grauen Wind",
+            "zu": "Vor dem Glashaus stehen geschützte Blumenkisten. Im Ort spricht man von deinem Gemüse.",
+            "bau": [
+              "blumenkisten"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "Við erum svo þakklát fyrir kassann."
+              ],
+              [
+                "nachbar",
+                "Bestu tómatar á Suðurlandi."
+              ]
+            ]
+          },
+          {
+            "auf": "Wenn das Jahr sich schließt, ist das Glashaus der warme Treffpunkt für das ganze Dorf.",
+            "t": "Gróðurhúsið",
+            "zu": "Zu Jónsmessa steht ein kleiner Bogen am Hof. Das Licht brennt das ganze Jahr weiter.",
+            "bau": [
+              "torbogen"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "Gleðilega Jónsmessu!"
+              ],
+              [
+                "nachbar",
+                "Sjáumst á næsta ári!"
+              ]
+            ]
+          }
+        ]
+      },
       "recipes": [
         [
           "tomatsupa",
@@ -6490,50 +6861,6 @@
           }
         }
       },
-      "feste": [
-        {
-          "d": 22,
-          "vor": "Það styttist í þorrablót.",
-          "n": "Þorrablót",
-          "t": "Ende Januar beginnt der alte Wintermonat Þorri. Man isst zusammen, was der Herbst haltbar gemacht hat.",
-          "say": "Er til rúgbrauð?"
-        },
-        {
-          "d": 113,
-          "vor": "Sumarið er alveg að koma!",
-          "n": "Erster Sommertag",
-          "t": "Sumardagurinn fyrsti ist ein Feiertag, auch wenn noch Schnee liegt.",
-          "say": "Gleðilegt sumar!"
-        },
-        {
-          "d": 168,
-          "vor": "Bráðum er þjóðhátíð.",
-          "n": "Nationalfeiertag",
-          "t": "Am 17. Juni ziehen alle mit Fähnchen durch die Straßen.",
-          "say": "Gleðilega þjóðhátíð!"
-        },
-        {
-          "d": 175,
-          "vor": "Bráðum er Jónsmessa.",
-          "n": "Mittsommer (Jónsmessa)",
-          "t": "Heute Nacht wird es gar nicht richtig dunkel. Früher wälzte man sich im Morgentau.",
-          "say": "Hver þarf að sofa í júní?"
-        },
-        {
-          "d": 346,
-          "vor": "Bráðum koma jólasveinarnir!",
-          "n": "Der erste Weihnachtsgeselle",
-          "t": "Bis Heiligabend kommt jede Nacht einer der dreizehn jólasveinar aus den Bergen und stellt etwas an.",
-          "say": "Hver tók skyrið mitt?"
-        },
-        {
-          "d": 358,
-          "vor": "Bráðum koma jólin!",
-          "n": "Heiligabend",
-          "t": "Wer nichts Neues zum Anziehen bekommt, den holt die Weihnachtskatze (jólakötturinn).",
-          "say": "Gleðileg jól!"
-        }
-      ],
       "bloomMsg": {
         "T": "Tómatarnir eru farnir að blómstra!",
         "R": "Hvít blóm á jarðarberjunum.",
@@ -8046,6 +8373,10 @@
           "#2b2422"
         ],
         "haze": "#e8ecee",
+        "sakura": [
+          95,
+          118
+        ],
         "hills": [
           {
             "d": "M0 174 Q140 128 290 150 Q450 112 610 142 Q790 98 1000 138 L1000 300 L0 300 Z",
@@ -9209,6 +9540,198 @@
           "風鈴の音、涼しいな。",
           "ちょっと一息つくべ。",
           "縁側でのんびりしよう。"
+        ]
+      },
+      "feste": [
+        {
+          "d": 1,
+          "n": "Shōgatsu (Neujahr)",
+          "bau": [
+            "laternen"
+          ],
+          "farben": [
+            "zinnober",
+            "schnee"
+          ],
+          "t": "Stilles Neujahr im Schnee. Die Vorräte aus dem Herbst liegen sicher im Haus.",
+          "vor": "もうすぐお正月。",
+          "say": "あけましておめでとう！"
+        },
+        {
+          "d": 34,
+          "n": "Setsubun",
+          "bau": [
+            "sterne"
+          ],
+          "farben": [
+            "ocker",
+            "papier"
+          ],
+          "t": "Der Tag vor dem Frühlingsanfang: man wirft geröstete Sojabohnen und wünscht sich ein gutes Jahr.",
+          "vor": "もうすぐ節分だね。",
+          "say": "福は内！"
+        },
+        {
+          "d": 105,
+          "n": "Hanami (Kirschblüte)",
+          "gross": true,
+          "bild": "block",
+          "bau": [
+            "wimpel",
+            "laternen"
+          ],
+          "farben": [
+            "kirschbluete",
+            "schnee",
+            "zinnober"
+          ],
+          "kleid": {
+            "n": "Festjacke",
+            "an": {
+              "over": "hanten",
+              "pattern": "uni"
+            }
+          },
+          "t": "Wenn der Schnee endlich schmilzt, blühen die Kirschen (sakura-zensen). Für die Landwirtschaft in Tōhoku zeigt die Blüte: der Boden erwärmt sich, frühe Bestäuber fliegen, und die Frühjahrssaat kann beginnen.",
+          "vor": "桜がもうすぐ咲くよ。",
+          "say": "お花見日和だね！",
+          "dank": "春のごちそうだね。"
+        },
+        {
+          "d": 188,
+          "n": "Tanabata",
+          "bau": [
+            "wimpel"
+          ],
+          "farben": [
+            "indigo",
+            "kirschbluete",
+            "ocker",
+            "schnee"
+          ],
+          "t": "Das Sternenfest im Juli: bunte Papierstreifen mit Wünschen hängen im Wind.",
+          "vor": "もうすぐ七夕。願い事、書いた？",
+          "say": "今夜、天の川が見えるかな。"
+        },
+        {
+          "d": 227,
+          "n": "Obon",
+          "gross": true,
+          "bau": [
+            "laternen",
+            "tafel"
+          ],
+          "farben": [
+            "zinnober",
+            "ocker",
+            "papier"
+          ],
+          "feuerwerk": true,
+          "kleid": {
+            "n": "Festjacke",
+            "an": {
+              "over": "hanten",
+              "pattern": "uni"
+            }
+          },
+          "t": "Mittsommer in Tōhoku: Abends leuchten Laternen am Bach, und man erinnert sich bei gemeinsamem Essen an die Familie.",
+          "vor": "もうすぐお盆。提灯の準備をしよう。",
+          "say": "いい夏の夜だね。",
+          "dank": "みんなで食べるとおいしいね。"
+        },
+        {
+          "d": 263,
+          "n": "Tsukimi (Mondfest)",
+          "bau": [
+            "laternen"
+          ],
+          "farben": [
+            "ocker",
+            "papier"
+          ],
+          "t": "Die klare Herbstnacht lädt zum Mondschauen mit Taro und Tee ein.",
+          "vor": "もうすぐお月見だね。",
+          "say": "月がきれいだね。"
+        }
+      ],
+      "geschichte": {
+        "n": "Ein ganzes Jahr im Schnee-Tal",
+        "ende": "Obon",
+        "fertig": "Der Hof kommt gut durch den Winter",
+        "warte": "Die Vorräte sind gefüllt. Zu Obon leuchten die Laternen am Bach.",
+        "kapitel": [
+          {
+            "auf": "Kaum ist der Schnee weg, beginnt die kurze Saison. Säe früh und richte die ersten Beete her.",
+            "t": "Nach dem Schnee",
+            "zu": "Das erste Grün ist da. Zwei Klappstühle stehen vor der Veranda.",
+            "bau": [
+              "stuehle"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "やっと春が来たね。"
+              ],
+              [
+                "nachbar",
+                "今年の畑、楽しみだね。"
+              ]
+            ]
+          },
+          {
+            "auf": "Der Sommer ist kurz und warm. Ernte und trockne, was die Sonne hergibt.",
+            "t": "Lichter am Bach",
+            "zu": "Abends schimmern warme Lampen über der Engawa, während die Frösche singen.",
+            "bau": [
+              "gluehbirnen"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "カエルの声がいいね。"
+              ],
+              [
+                "nachbar",
+                "お茶、もう一杯どう？"
+              ]
+            ]
+          },
+          {
+            "auf": "Der Herbst ist die wichtigste Zeit: einlegen, trocknen, lagern für die langen Schneetage.",
+            "t": "Kisten vor dem Haus",
+            "zu": "Vor der Engawa stehen nun bunte Kisten mit Kräutern und Blumen.",
+            "bau": [
+              "blumenkisten"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "冬支度、ばっちりだね。"
+              ],
+              [
+                "nachbar",
+                "この大根、すごく甘いよ。"
+              ]
+            ]
+          },
+          {
+            "auf": "Mit vollen Fässern und ruhigem Gewissen darf der erste Schnee fallen.",
+            "t": "Unser Tal im Winter",
+            "zu": "Zum Obon-Fest steht ein kleiner Holzbogen am Weg. Das Jahr hat sich gerundet.",
+            "bau": [
+              "torbogen"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "これで冬も安心だね。"
+              ],
+              [
+                "nachbar",
+                "また来年もよろしくね。"
+              ]
+            ]
+          }
         ]
       },
       "recipes": [
@@ -13105,6 +13628,204 @@
           "Acqua preziosa, caffè forte, orto tranquillo."
         ]
       },
+      "feste": [
+        {
+          "d": 6,
+          "n": "Epifania",
+          "bau": [
+            "sterne"
+          ],
+          "farben": [
+            "ocker",
+            "schnee"
+          ],
+          "t": "Die Wintertage sind mild über dem Meer. Sterne hängen an der Pergola.",
+          "vor": "Tra poco è la Befana.",
+          "say": "Buona Epifania!"
+        },
+        {
+          "d": 78,
+          "n": "San Giuseppe",
+          "bau": [
+            "wimpel"
+          ],
+          "farben": [
+            "ocker",
+            "terrakotta",
+            "maigruen"
+          ],
+          "t": "Frühlingsanfang in Ligurien: die dicken Bohnen stehen schon in Blüte.",
+          "vor": "Tra poco è San Giuseppe.",
+          "say": "Che bella primavera sulle fasce!"
+        },
+        {
+          "d": 175,
+          "n": "San Giovanni",
+          "gross": true,
+          "bild": "block",
+          "bau": [
+            "laternen",
+            "wimpel"
+          ],
+          "farben": [
+            "ocker",
+            "zinnober",
+            "waldgruen"
+          ],
+          "kleid": {
+            "n": "Sonntagshemd",
+            "an": {
+              "topArt": "hemd",
+              "pattern": "uni",
+              "pants": "hose",
+              "hat": "keiner",
+              "extra": "keins"
+            }
+          },
+          "t": "Der längste Tag des Jahres über dem Meer. Man sammelt Kräuter im Morgentau und isst spät unter den Oliven.",
+          "vor": "San Giovanni arriva! Preparate le erbe.",
+          "say": "Buon San Giovanni a tutti!",
+          "dank": "Un profumo d’estate!"
+        },
+        {
+          "d": 227,
+          "n": "Ferragosto",
+          "gross": true,
+          "bau": [
+            "tafel",
+            "melonen"
+          ],
+          "farben": [
+            "zinnober",
+            "schnee",
+            "meer"
+          ],
+          "feuerwerk": true,
+          "kleid": {
+            "n": "Sommerhemd",
+            "an": {
+              "topArt": "hemd",
+              "pattern": "uni",
+              "pants": "hose",
+              "hat": "stroh",
+              "extra": "halstuch"
+            }
+          },
+          "t": "Hochsommer: alle sitzen im Schatten der Pergola, teilen Focaccia und Wassermelone und schauen aufs Feuerwerk.",
+          "vor": "Tra poco è Ferragosto. Metti in fresco il melone!",
+          "say": "Buon Ferragosto!",
+          "dank": "Che tavola bellissima!"
+        },
+        {
+          "d": 288,
+          "n": "Vendemmia",
+          "bau": [
+            "kuerbisse"
+          ],
+          "farben": [
+            "terrakotta",
+            "ocker",
+            "holz"
+          ],
+          "t": "Herbstzeit auf den Terrassen: die Trauben und Oliven reifen, die Abende werden frisch.",
+          "vor": "Si avvicina il raccolto d’autunno.",
+          "say": "Buon raccolto!"
+        },
+        {
+          "d": 305,
+          "n": "Castagnata",
+          "bau": [
+            "laternen"
+          ],
+          "farben": [
+            "terrakotta",
+            "bronze"
+          ],
+          "t": "Im November röstet man Kastanien in den Bergen hinter dem Dorf.",
+          "vor": "Presto si fanno le castagne.",
+          "say": "Che buone le caldarroste!"
+        }
+      ],
+      "geschichte": {
+        "n": "Die alten Terrassen erwachen wieder",
+        "ende": "San Giovanni",
+        "fertig": "Die Fascia hält wieder zusammen",
+        "warte": "Die Mauern stehen wieder fest. Zu San Giovanni wird am Hang gefeiert.",
+        "kapitel": [
+          {
+            "auf": "Die unterste Trockenmauer bröckelt. Setz die ersten Steine zurück und gieß deine ersten Pflanzen aus der Zisterne.",
+            "t": "Die ersten Steine",
+            "zu": "Das erste Stück Mauer hält. Zwei Stühle stehen jetzt im Schatten der Olive.",
+            "bau": [
+              "stuehle"
+            ],
+            "sagt": [
+              [
+                "vecchio",
+                "Un bel lavoro, davvero."
+              ],
+              [
+                "vecchio",
+                "La pietra si ricorda come si sta."
+              ]
+            ]
+          },
+          {
+            "auf": "Im Sommer brennt die Sonne. Mulche die Beete, ernte Tomaten und koch für die Helfer ein gutes Vesper.",
+            "t": "Sommerabend am Hang",
+            "zu": "Abends leuchten warme Lampen unter der Pergola. Man hört das Meer bis hier herauf.",
+            "bau": [
+              "gluehbirnen"
+            ],
+            "sagt": [
+              [
+                "vecchio",
+                "Qui si sta meglio che in piazza."
+              ],
+              [
+                "vecchio",
+                "Passami la focaccia."
+              ]
+            ]
+          },
+          {
+            "auf": "Im Herbst kommen die großen Arbeiten. Sammle Samen, häng den Igelhaufen an und repariere weitere Meter.",
+            "t": "Kräuter in allen Fugen",
+            "zu": "Neben den Mauern stehen jetzt bunte Blumenkisten. Die Terrassen blühen wieder.",
+            "bau": [
+              "blumenkisten"
+            ],
+            "sagt": [
+              [
+                "vecchio",
+                "Guarda che colori sulle fasce!"
+              ],
+              [
+                "vecchio",
+                "Il rosmarino profuma tutto."
+              ]
+            ]
+          },
+          {
+            "auf": "Wenn das Jahr sich rundet, sind die Terrassen wieder ein stolzer Orto über dem Meer.",
+            "t": "Orto sulla fascia",
+            "zu": "Zum Fest von San Giovanni steht ein kleiner Torbogen am Eingang. Alle kennen den Weg hierher.",
+            "bau": [
+              "torbogen"
+            ],
+            "sagt": [
+              [
+                "vecchio",
+                "Le fasce sono salve."
+              ],
+              [
+                "vecchio",
+                "Ci vediamo all’anno prossimo!"
+              ]
+            ]
+          }
+        ]
+      },
       "recipes": [
         [
           "pesto",
@@ -16945,6 +17666,254 @@
           "Listen to this city hum."
         ]
       },
+      "feste": [
+        {
+          "d": 6,
+          "n": "Dreikönigstag (Día de Reyes)",
+          "bau": [
+            "kartons",
+            "sterne"
+          ],
+          "t": "Die Kinder stellen Schuhkartons mit Gras für die Kamele ans Tor. Das Gras kommt aus dem Garten.",
+          "vor": "The kids need grass for the camels.",
+          "say": "Feliz Día de Reyes, everybody!"
+        },
+        {
+          "d": 37,
+          "n": "Chinesisches Neujahr",
+          "bau": [
+            "laternen",
+            "schnipsel"
+          ],
+          "farben": [
+            "zinnober"
+          ],
+          "t": "Mrs. Wong hat Laternen an den Zaun gehängt. Vor dem Tor liegen rote Papierschnipsel von den Knallfröschen.",
+          "vor": "Mrs. Wong is hanging lanterns this week.",
+          "say": "Hear those firecrackers?"
+        },
+        {
+          "d": 165,
+          "n": "Puerto Rican Day Parade",
+          "bau": [
+            "fahnen"
+          ],
+          "fahne": {
+            "streifen": [
+              "zinnober",
+              "schnee",
+              "zinnober",
+              "schnee",
+              "zinnober"
+            ],
+            "keil": "schieferblau",
+            "stern": "schnee"
+          },
+          "t": "Heute zieht die Parade die Fifth Avenue hinauf. Doña Rosa hat den ganzen Zaun mit Fahnen geschmückt.",
+          "vor": "Doña Rosa is ironing her flags.",
+          "say": "Everybody is up on Fifth today."
+        },
+        {
+          "d": 185,
+          "n": "Unabhängigkeitstag (Fourth of July)",
+          "bau": [
+            "wimpel",
+            "melonen"
+          ],
+          "farben": [
+            "zinnober",
+            "schnee",
+            "schieferblau"
+          ],
+          "feuerwerk": true,
+          "t": "Am Tor gibt es Wassermelone, und abends steigt Feuerwerk über dem East River auf.",
+          "vor": "Fireworks this weekend. Get the melons cold!",
+          "say": "Save me a spot on the roof tonight."
+        },
+        {
+          "d": 230,
+          "n": "Blockfest (block party)",
+          "gross": true,
+          "bild": "block",
+          "kleid": {
+            "n": "Festkleidung",
+            "an": {
+              "hat": "stirnband",
+              "glasses": "sonnenbrille",
+              "extra": "halstuch"
+            }
+          },
+          "t": "Die Straße ist gesperrt, Wimpel hängen von Haus zu Haus, und am langen Tisch isst der ganze Block.",
+          "vor": "Block party soon. What are we cooking?",
+          "say": "Block party! Bring a plate!",
+          "dank": "Now that is what I call a table!"
+        },
+        {
+          "d": 304,
+          "n": "Halloween",
+          "bau": [
+            "kuerbisse"
+          ],
+          "kostuem": true,
+          "kleid": {
+            "n": "Piratenkostüm",
+            "an": {
+              "hat": "kopftuch",
+              "pattern": "streifen",
+              "topArt": "tee",
+              "extra": "halstuch"
+            }
+          },
+          "t": "Geister und Kürbisse ziehen von Tür zu Tür. Am Gartentor leuchten geschnitzte Gesichter.",
+          "vor": "We need pumpkins for the gate!",
+          "say": "Trick or treat!"
+        },
+        {
+          "d": 330,
+          "n": "Erntedank (Thanksgiving)",
+          "gross": true,
+          "bau": [
+            "tafel",
+            "wimpel"
+          ],
+          "farben": [
+            "terrakotta",
+            "ocker",
+            "holz",
+            "waldgruen"
+          ],
+          "kleid": {
+            "n": "Sonntagshemd",
+            "an": {
+              "topArt": "hemd",
+              "pattern": "uni",
+              "pants": "hose",
+              "hat": "keiner",
+              "extra": "keins"
+            }
+          },
+          "t": "Eine lange Tafel steht am Zaun. Süßkartoffeln, Blattkohl und Maisbrot: Der Garten steht mit auf dem Tisch.",
+          "vor": "Thanksgiving is coming. Save some greens!",
+          "say": "Plenty to be thankful for.",
+          "dank": "Pass it down, there is enough for everybody."
+        }
+      ],
+      "geschichte": {
+        "n": "Aus einer Baulücke wird ein Garten für alle",
+        "ende": "block",
+        "fertig": "Der Garten gehört zum Block",
+        "warte": "Der ganze Block isst mit. Das wird auf der Straße gefeiert, sobald der Sommer da ist.",
+        "kapitel": [
+          {
+            "auf": "Hier stand ein Haus, jetzt liegt hier Schutt. Doña Rosa sagt: Wenn etwas wächst, stell es an den Zaun. Dann kommen die Leute.",
+            "t": "Die erste Runde am Zaun",
+            "zu": "Dreißig Teller, und keiner blieb übrig. Mr. Earl hat Klappstühle gebracht. Sie bleiben stehen.",
+            "bau": [
+              "stuehle"
+            ],
+            "sagt": [
+              [
+                "rosa",
+                "You see, mi amor? They come."
+              ],
+              [
+                "earl",
+                "Brought some chairs. A man cannot eat standing up."
+              ],
+              [
+                "denise",
+                "Last year this was a dump. Look at it now!"
+              ],
+              [
+                "rosa",
+                "Tomorrow I bring my big pot."
+              ]
+            ]
+          },
+          {
+            "auf": "Der Asphalt glüht, und im Haus ist es zu heiß zum Schlafen. Abends sitzen alle draußen. Bau Hochbeete und koch für das ganze Haus.",
+            "t": "Ein Abend mit Licht",
+            "zu": "Das ganze Haus hat mitgegessen, bis es dunkel war. Manny hat Glühbirnen über den Tisch gespannt.",
+            "bau": [
+              "gluehbirnen"
+            ],
+            "sagt": [
+              [
+                "manny",
+                "I hung them up all by myself!"
+              ],
+              [
+                "rosa",
+                "Now we can eat until midnight."
+              ],
+              [
+                "earl",
+                "Too hot to sleep anyhow."
+              ],
+              [
+                "wong",
+                "Very pretty. Very good soup."
+              ]
+            ]
+          },
+          {
+            "auf": "Jetzt fragen auch Leute von gegenüber, ob sie helfen dürfen. Räumt den letzten Schutt weg und bringt Farbe an die Wand.",
+            "t": "Die Straße blüht",
+            "zu": "Die ganze Straßenseite saß am Zaun. Am Morgen danach standen bemalte Blumenkisten da, für jede Familie eine.",
+            "bau": [
+              "blumenkisten"
+            ],
+            "sagt": [
+              [
+                "denise",
+                "Everybody painted one. The blue one is mine."
+              ],
+              [
+                "wong",
+                "I put scallions in it. Flowers you cannot eat."
+              ],
+              [
+                "manny",
+                "Mine has a worm in it!"
+              ],
+              [
+                "earl",
+                "I have not seen this block smile in years."
+              ]
+            ]
+          },
+          {
+            "auf": "Denise schreibt Briefe an die Stadt. Ein Garten, der den ganzen Block satt macht, lässt sich nicht einfach zubauen.",
+            "t": "Unser Garten",
+            "zu": "Beim Blockfest haben alle zusammen den Torbogen aufgestellt. Seitdem steht dort, wie der Garten heißt.",
+            "bau": [
+              "torbogen"
+            ],
+            "sagt": [
+              [
+                "denise",
+                "We did this. All of us."
+              ],
+              [
+                "earl",
+                "That sign is going to outlive me."
+              ],
+              [
+                "rosa",
+                "Mi amor, this is home now."
+              ],
+              [
+                "manny",
+                "Can we do it again next year?"
+              ],
+              [
+                "wong",
+                "Next year, more cucumbers."
+              ]
+            ]
+          }
+        ]
+      },
       "recipes": [
         [
           "sofrito",
@@ -18570,254 +19539,6 @@
       },
       "schneemann": {
         "kugeln": 3
-      },
-      "feste": [
-        {
-          "d": 6,
-          "n": "Dreikönigstag (Día de Reyes)",
-          "bau": [
-            "kartons",
-            "sterne"
-          ],
-          "t": "Die Kinder stellen Schuhkartons mit Gras für die Kamele ans Tor. Das Gras kommt aus dem Garten.",
-          "vor": "The kids need grass for the camels.",
-          "say": "Feliz Día de Reyes, everybody!"
-        },
-        {
-          "d": 37,
-          "n": "Chinesisches Neujahr",
-          "bau": [
-            "laternen",
-            "schnipsel"
-          ],
-          "farben": [
-            "zinnober"
-          ],
-          "t": "Mrs. Wong hat Laternen an den Zaun gehängt. Vor dem Tor liegen rote Papierschnipsel von den Knallfröschen.",
-          "vor": "Mrs. Wong is hanging lanterns this week.",
-          "say": "Hear those firecrackers?"
-        },
-        {
-          "d": 165,
-          "n": "Puerto Rican Day Parade",
-          "bau": [
-            "fahnen"
-          ],
-          "fahne": {
-            "streifen": [
-              "zinnober",
-              "schnee",
-              "zinnober",
-              "schnee",
-              "zinnober"
-            ],
-            "keil": "schieferblau",
-            "stern": "schnee"
-          },
-          "t": "Heute zieht die Parade die Fifth Avenue hinauf. Doña Rosa hat den ganzen Zaun mit Fahnen geschmückt.",
-          "vor": "Doña Rosa is ironing her flags.",
-          "say": "Everybody is up on Fifth today."
-        },
-        {
-          "d": 185,
-          "n": "Unabhängigkeitstag (Fourth of July)",
-          "bau": [
-            "wimpel",
-            "melonen"
-          ],
-          "farben": [
-            "zinnober",
-            "schnee",
-            "schieferblau"
-          ],
-          "feuerwerk": true,
-          "t": "Am Tor gibt es Wassermelone, und abends steigt Feuerwerk über dem East River auf.",
-          "vor": "Fireworks this weekend. Get the melons cold!",
-          "say": "Save me a spot on the roof tonight."
-        },
-        {
-          "d": 230,
-          "n": "Blockfest (block party)",
-          "gross": true,
-          "bild": "block",
-          "kleid": {
-            "n": "Festkleidung",
-            "an": {
-              "hat": "stirnband",
-              "glasses": "sonnenbrille",
-              "extra": "halstuch"
-            }
-          },
-          "t": "Die Straße ist gesperrt, Wimpel hängen von Haus zu Haus, und am langen Tisch isst der ganze Block.",
-          "vor": "Block party soon. What are we cooking?",
-          "say": "Block party! Bring a plate!",
-          "dank": "Now that is what I call a table!"
-        },
-        {
-          "d": 304,
-          "n": "Halloween",
-          "bau": [
-            "kuerbisse"
-          ],
-          "kostuem": true,
-          "kleid": {
-            "n": "Piratenkostüm",
-            "an": {
-              "hat": "kopftuch",
-              "pattern": "streifen",
-              "topArt": "tee",
-              "extra": "halstuch"
-            }
-          },
-          "t": "Geister und Kürbisse ziehen von Tür zu Tür. Am Gartentor leuchten geschnitzte Gesichter.",
-          "vor": "We need pumpkins for the gate!",
-          "say": "Trick or treat!"
-        },
-        {
-          "d": 330,
-          "n": "Erntedank (Thanksgiving)",
-          "gross": true,
-          "bau": [
-            "tafel",
-            "wimpel"
-          ],
-          "farben": [
-            "terrakotta",
-            "ocker",
-            "holz",
-            "waldgruen"
-          ],
-          "kleid": {
-            "n": "Sonntagshemd",
-            "an": {
-              "topArt": "hemd",
-              "pattern": "uni",
-              "pants": "hose",
-              "hat": "keiner",
-              "extra": "keins"
-            }
-          },
-          "t": "Eine lange Tafel steht am Zaun. Süßkartoffeln, Blattkohl und Maisbrot: Der Garten steht mit auf dem Tisch.",
-          "vor": "Thanksgiving is coming. Save some greens!",
-          "say": "Plenty to be thankful for.",
-          "dank": "Pass it down, there is enough for everybody."
-        }
-      ],
-      "geschichte": {
-        "n": "Aus einer Baulücke wird ein Garten für alle",
-        "ende": "block",
-        "fertig": "Der Garten gehört zum Block",
-        "warte": "Der ganze Block isst mit. Das wird auf der Straße gefeiert, sobald der Sommer da ist.",
-        "kapitel": [
-          {
-            "auf": "Hier stand ein Haus, jetzt liegt hier Schutt. Doña Rosa sagt: Wenn etwas wächst, stell es an den Zaun. Dann kommen die Leute.",
-            "t": "Die erste Runde am Zaun",
-            "zu": "Dreißig Teller, und keiner blieb übrig. Mr. Earl hat Klappstühle gebracht. Sie bleiben stehen.",
-            "bau": [
-              "stuehle"
-            ],
-            "sagt": [
-              [
-                "rosa",
-                "You see, mi amor? They come."
-              ],
-              [
-                "earl",
-                "Brought some chairs. A man cannot eat standing up."
-              ],
-              [
-                "denise",
-                "Last year this was a dump. Look at it now!"
-              ],
-              [
-                "rosa",
-                "Tomorrow I bring my big pot."
-              ]
-            ]
-          },
-          {
-            "auf": "Der Asphalt glüht, und im Haus ist es zu heiß zum Schlafen. Abends sitzen alle draußen. Bau Hochbeete und koch für das ganze Haus.",
-            "t": "Ein Abend mit Licht",
-            "zu": "Das ganze Haus hat mitgegessen, bis es dunkel war. Manny hat Glühbirnen über den Tisch gespannt.",
-            "bau": [
-              "gluehbirnen"
-            ],
-            "sagt": [
-              [
-                "manny",
-                "I hung them up all by myself!"
-              ],
-              [
-                "rosa",
-                "Now we can eat until midnight."
-              ],
-              [
-                "earl",
-                "Too hot to sleep anyhow."
-              ],
-              [
-                "wong",
-                "Very pretty. Very good soup."
-              ]
-            ]
-          },
-          {
-            "auf": "Jetzt fragen auch Leute von gegenüber, ob sie helfen dürfen. Räumt den letzten Schutt weg und bringt Farbe an die Wand.",
-            "t": "Die Straße blüht",
-            "zu": "Die ganze Straßenseite saß am Zaun. Am Morgen danach standen bemalte Blumenkisten da, für jede Familie eine.",
-            "bau": [
-              "blumenkisten"
-            ],
-            "sagt": [
-              [
-                "denise",
-                "Everybody painted one. The blue one is mine."
-              ],
-              [
-                "wong",
-                "I put scallions in it. Flowers you cannot eat."
-              ],
-              [
-                "manny",
-                "Mine has a worm in it!"
-              ],
-              [
-                "earl",
-                "I have not seen this block smile in years."
-              ]
-            ]
-          },
-          {
-            "auf": "Denise schreibt Briefe an die Stadt. Ein Garten, der den ganzen Block satt macht, lässt sich nicht einfach zubauen.",
-            "t": "Unser Garten",
-            "zu": "Beim Blockfest haben alle zusammen den Torbogen aufgestellt. Seitdem steht dort, wie der Garten heißt.",
-            "bau": [
-              "torbogen"
-            ],
-            "sagt": [
-              [
-                "denise",
-                "We did this. All of us."
-              ],
-              [
-                "earl",
-                "That sign is going to outlive me."
-              ],
-              [
-                "rosa",
-                "Mi amor, this is home now."
-              ],
-              [
-                "manny",
-                "Can we do it again next year?"
-              ],
-              [
-                "wong",
-                "Next year, more cucumbers."
-              ]
-            ]
-          }
-        ]
       },
       "erinnern": {
         "satz": [
@@ -21087,6 +21808,158 @@
           "Zan nitlachia."
         ]
       },
+      "feste": [
+        {
+          "d": 112,
+          "n": "Huey Tozoztli",
+          "t": "Junge Maispflanzen stehen geschmückt in jedem Haus, und das Saatgut für dieses Jahr wird gesegnet.",
+          "say": "Ye huitz in centli!"
+        },
+        {
+          "d": 157,
+          "n": "Etzalcualiztli, das Fest des Maisbreis",
+          "gross": true,
+          "bild": "block",
+          "bau": [
+            "tafel",
+            "wimpel"
+          ],
+          "farben": [
+            "ocker",
+            "waldgruen",
+            "zinnober"
+          ],
+          "kleid": {
+            "n": "Festhemd",
+            "an": {
+              "topArt": "hemd",
+              "pattern": "uni",
+              "extra": "halstuch"
+            }
+          },
+          "t": "Der Regen ist da. In jedem Haus kocht Etzalli, ein Brei aus Mais und Bohnen, und man teilt ihn mit allen, die vorbeikommen.",
+          "say": "Xihualhuian, titlacuazque!",
+          "dank": "Tlazohcamati! Cenca huelic."
+        },
+        {
+          "d": 205,
+          "n": "Tlaxochimaco, das Blumenfest",
+          "gross": true,
+          "bau": [
+            "wimpel",
+            "laternen"
+          ],
+          "farben": [
+            "terrakotta",
+            "ocker",
+            "zinnober"
+          ],
+          "kleid": {
+            "n": "Festhemd",
+            "an": {
+              "topArt": "hemd",
+              "pattern": "uni",
+              "extra": "halstuch"
+            }
+          },
+          "t": "Alle sammeln Blumen von den Feldern und binden lange Girlanden.",
+          "say": "Cenca miec in xochitl!",
+          "dank": "Cualli in xochitl!"
+        },
+        {
+          "d": 296,
+          "n": "Tepeilhuitl, das Fest der Berge",
+          "bau": [
+            "kuerbisse"
+          ],
+          "farben": [
+            "terrakotta",
+            "ocker"
+          ],
+          "t": "Aus Amaranthteig entstehen kleine Berge. Am Ende werden sie gemeinsam aufgegessen.",
+          "say": "Huelic in huauhtli!"
+        }
+      ],
+      "geschichte": {
+        "n": "Die Chinampa trägt durchs ganze Jahr",
+        "ende": "Etzalcualiztli",
+        "fertig": "Der Streifen nährt die Nachbarschaft",
+        "warte": "Der Boden ist reich und feucht. Zu Etzalcualiztli teilen wir das Mais-Bohnen-Essen.",
+        "kapitel": [
+          {
+            "auf": "Die Kanäle glänzen, der Boden wartet auf frischen Schlamm. Pflanz die ersten drei Schwestern.",
+            "t": "Frischer Schlamm, neues Leben",
+            "zu": "Das erste Grün wächst kräftig. Am Ufer stehen nun zwei Stühle im Schatten.",
+            "bau": [
+              "stuehle"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "Cualli in centli!"
+              ],
+              [
+                "nachbar",
+                "Cenca cualli in tlalli."
+              ]
+            ]
+          },
+          {
+            "auf": "Wenn der Regen kommt, wächst alles zugleich. Ernte Bohnen, Chili und Squash und teile sie.",
+            "t": "Lichter am Kanal",
+            "zu": "Abends spiegeln sich warme Lichter im ruhigen Wasser der Chinampa.",
+            "bau": [
+              "gluehbirnen"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "Tlazohcamati ic in etl."
+              ],
+              [
+                "nachbar",
+                "Cualli in yohualli."
+              ]
+            ]
+          },
+          {
+            "auf": "Sammle Blumen für das Fest und trockne Mais und Chilis in der warmen Sonne des Hochtals.",
+            "t": "Blumen am Ufer",
+            "zu": "Entlang des Streifens stehen nun Blumenkisten voller Studentenblumen.",
+            "bau": [
+              "blumenkisten"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "Cenca cualli in cempohualxochitl!"
+              ],
+              [
+                "nachbar",
+                "Miec in xochitl."
+              ]
+            ]
+          },
+          {
+            "auf": "Die Vorräte sind voll, die Kanäle klar. Die Chinampa trägt wie seit jeher.",
+            "t": "Nochinan",
+            "zu": "Zu Etzalcualiztli steht ein Holzbogen am Steg. Das Wasser und die Erde arbeiten zusammen.",
+            "bau": [
+              "torbogen"
+            ],
+            "sagt": [
+              [
+                "nachbar",
+                "Xihualhuian, titlacuazque!"
+              ],
+              [
+                "nachbar",
+                "Ma cualli xochitla!"
+              ]
+            ]
+          }
+        ]
+      },
       "recipes": [
         [
           "tlaxcalli",
@@ -22430,32 +23303,6 @@
           "t": "Auf Nahuatl chimalxochitl, Schildblume. Die Kerne isst man geröstet."
         }
       },
-      "feste": [
-        {
-          "d": 112,
-          "n": "Huey Tozoztli",
-          "t": "Junge Maispflanzen stehen geschmückt in jedem Haus, und das Saatgut für dieses Jahr wird gesegnet.",
-          "say": "Ye huitz in centli!"
-        },
-        {
-          "d": 157,
-          "n": "Etzalcualiztli, das Fest des Maisbreis",
-          "t": "Der Regen ist da. In jedem Haus kocht Etzalli, ein Brei aus Mais und Bohnen, und man teilt ihn mit allen, die vorbeikommen.",
-          "say": "Xihualhuian, titlacuazque!"
-        },
-        {
-          "d": 205,
-          "n": "Tlaxochimaco, das Blumenfest",
-          "t": "Alle sammeln Blumen von den Feldern und binden lange Girlanden.",
-          "say": "Cenca miec in xochitl!"
-        },
-        {
-          "d": 296,
-          "n": "Tepeilhuitl, das Fest der Berge",
-          "t": "Aus Amaranthteig entstehen kleine Berge. Am Ende werden sie gemeinsam aufgegessen.",
-          "say": "Huelic in huauhtli!"
-        }
-      ],
       "buch": {
         "rezepte": [
           [

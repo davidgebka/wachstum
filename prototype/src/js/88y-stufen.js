@@ -2,8 +2,8 @@
 const stufRest = () => { const s = gstufe(); return s > 3 ? 0 : Math.max(1, GAB[s + 1] - erfN()); };
 const zielZ = (n) => (n === 1 ? 'ein Ziel' : n + ' Ziele');
 const stufZeile = () => {
-  const s = gstufe(), von = GAB[s], bis = GAB[s + 1], p = s > 3 ? 1 : Math.min(1, Math.max(0.04, (erfN() - von) / (bis - von)));
-  return '<button class="stufZ" data-act="stufen" data-swap><span><b>' + GSTUFE[s] + '</b><small>' + (s > 3 ? 'Höchste Stufe erreicht' : 'Noch ' + zielZ(stufRest()) + ' bis „' + GSTUFE[s + 1] + '“') + '</small></span><i class="stufB"><i style="width:' + Math.round(p * 100) + '%"></i></i></button>';
+  const s = gstufe(), an = stufenAn(), von = GAB[s], bis = GAB[s + 1], p = !an || s > 3 ? 1 : Math.min(1, Math.max(0.04, (erfN() - von) / (bis - von)));
+  return '<button class="stufZ" data-act="stufen" data-swap><span><b>' + GSTUFE[s] + '</b><small>' + (!an ? 'Alles freigeschaltet' : s > 3 ? 'Höchste Stufe erreicht' : 'Noch ' + zielZ(stufRest()) + ' bis „' + GSTUFE[s + 1] + '“') + '</small></span><i class="stufB"><i style="width:' + Math.round(p * 100) + '%"></i></i></button>';
 };
 const stufenDialog = () => {
   const s = gstufe(), an = stufenAn(), L = []; for (let i = s; i > 0; i--) if (neuesVon(i).length) L.push(i);
@@ -18,7 +18,7 @@ const stufenDialog = () => {
   });
 };
 ACT.stufen = () => stufenDialog();
-const stufenSetz = (an) => { PROFILE.stufen = !!an; PROFILE.gsGez = gstufe(); if (!darf('planen') && !isCozy()) setStufe('cozy'); stufenCss(); updModeSeg(); refresh(true); save(); };
+const stufenSetz = (an) => { PROFILE.stufen = !!an; PROFILE.gsGez = gstufe(); if (!darf('planen') && !isCozy()) setStufe('cozy'); stufenCss(); updModeSeg(); refresh(true); renderPanel(); save(); };
 // Knöpfe, die noch nicht dran sind, verschwinden über eine einzige Stilregel: Das gilt auch für alles, was später gezeichnet wird
 const stufSt = document.head.appendChild(document.createElement('style')); let stufKey = null;
 const stufenCss = () => { const zu = Object.keys(NEUES).filter((k) => NEUES[k].el && !darf(k)), key = zu.join(); if (key === stufKey) return; stufKey = key; stufSt.textContent = zu.length ? zu.flatMap((k) => NEUES[k].el).join(',') + '{display:none!important}' : ''; };

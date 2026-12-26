@@ -74,8 +74,8 @@ const toastLage = () => {
   // Handy: Meldungen haben oben ihren festen Platz, unter Ort und Datum. Unten liegen Leiste, Menü und Knöpfe, da wären sie im Weg.
   const oben = !dlg.open, B = dlg.open ? null : stageEl.getBoundingClientRect(); el.classList.toggle('oben', oben);
   el.style.left = B ? Math.round(B.left + B.width / 2) + 'px' : ''; el.style.maxWidth = B ? Math.round(Math.min(B.width - 32, 560)) + 'px' : ''; // mittig über dem Garten, nie über der Seitenleiste
-  if (oben) { el.style.bottom = ''; el.style.top = Math.round(Math.max(56, ...['#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#zettel', '#away', '.chips'].map(unten)) + 10) + 'px'; return; }
-  el.style.top = ''; let bot = Math.round(innerHeight - dlg.getBoundingClientRect().bottom + 16); /* im Fenster, sonst schneidet sein Rand sie ab */ ['#brushBar', '#placeBar', '#legBar', '#sunBar'].forEach((q) => { const b = $(q); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
+  if (oben) { el.style.bottom = ''; el.style.top = Math.round(Math.max(56, ...['.top', '#suchBtn', '#backG', '#dateLine', '#weltBtn', '#badge', '#coach', '#zettel', '#away', '.chips'].map(unten)) + 10) + 'px'; return; }
+  el.style.top = ''; let bot = Math.round(innerHeight - dlg.getBoundingClientRect().bottom + 16); /* im Fenster, sonst schneidet sein Rand sie ab */ ['#brushBar', '#placeBar', '#legBar', '#sunBar', '#dlg .dlgFoot', '#dlg .saveBar', '#dlg .chrFoot'].forEach((q) => { const b = $(q); if (b && getComputedStyle(b).display !== 'none') { const r = b.getBoundingClientRect(); if (r.height > 1) bot = Math.max(bot, Math.round(innerHeight - r.top + 10)); } });
   el.style.bottom = bot ? bot + 'px' : '';
 };
 const toast = (t, fn, label, ms, vorn) => { // ms 0: nicht unter „Zuletzt gemeldet“ merken · vorn: sofort zeigen (Antwort auf den eigenen Knopf), was wartet, kommt danach

@@ -234,6 +234,27 @@ wege: [
       'Mei, ist das schön hier. Jetzt erst mal Brotzeit.'
     ]
   },
+  feste: [
+    { d: 6, n: 'Dreikönig', bau: ['sterne'], farben: ['ocker', 'papier'], t: 'An Dreikönig hängen Papiersterne am Zaun, und man schaut, wie das neue Gartenjahr wird.', vor: 'Bald ist Dreikönig, hol die Sterne raus.', say: 'Segen fürs neue Gartenjahr!' },
+    { d: 102, n: 'Osterzeit im Garten', bau: ['wimpel'], farben: ['ocker', 'maigruen', 'schnee'], t: 'Der Frühling ist da. Bunte Bänder flattern am Zaun, und die ersten Radieschen keimen.', vor: 'Bald ist Ostern, die ersten Beete werden grün.', say: 'Frohe Ostern im Stückle!' },
+    { d: 175, n: 'Johannistag', gross: true, bild: 'block', bau: ['laternen', 'wimpel'], farben: ['ocker', 'zinnober', 'waldgruen'], kleid: { n: 'Sonntagshemd', an: { topArt: 'hemd', pattern: 'uni', pants: 'hose', hat: 'keiner', extra: 'keins' } }, t: 'Sommersonnenwende: Nach Johanni sticht man keinen Spargel mehr und pflanzt keinen Rhabarber. Abends leuchten Laternen am Zaun.', vor: 'Bald ist Johanni. Letzte Spargelzeit!', say: 'Schöner Johannisabend heute.', dank: 'Das schmeckt nach richtigem Sommer!' },
+    { d: 277, n: 'Erntedank', gross: true, bau: ['tafel', 'kuerbisse'], farben: ['terrakotta', 'ocker', 'holz'], kleid: { n: 'Sonntagshemd', an: { topArt: 'hemd', pattern: 'uni', pants: 'hose', hat: 'keiner', extra: 'keins' } }, t: 'Kürbisse, Äpfel und eingekochte Gläser stehen auf dem Tisch. Das Stückle hat uns durchs Jahr getragen.', vor: 'Bald ist Erntedank. Hol die Kürbisse!', say: 'Schau mal, was alles gewachsen ist.', dank: 'Ein gutes Jahr fürs Stückle.' },
+    { d: 315, n: 'Martinstag', bau: ['laternen'], farben: ['ocker', 'terrakotta'], t: 'Abends ziehen Kinder mit Laternen den Weg entlang. Am Zaun brennt ein warmes Licht.', vor: 'Bald ist St. Martin, die Laternen warten.', say: 'Laterne, Laterne, Sonne, Mond und Sterne.' },
+    { d: 365, n: 'Silvester', bau: ['sterne'], farben: ['ocker', 'schnee'], feuerwerk: true, t: 'Das Jahr geht zu Ende. Im Beet schläft der Boden unter Laub und Frost.', vor: 'Bald ist Jahreswechsel. Gut abdecken!', say: 'Einen guten Rutsch ins neue Gartenjahr!' }
+  ],
+  geschichte: {
+    n: 'Vom kargen Stückle zum lebendigen Dorf-Garten', ende: 'Johannistag', fertig: 'Das Stückle ist ein Schatz für den Ort', warte: 'Die alten Sorten sind im ganzen Städtle unterwegs. Das feiern wir an Johanni.',
+    kapitel: [
+      { auf: 'Die ersten Beete warten auf Saat und Kompost. Zieh dir die alten Sorten vor und teile ein Tütchen mit den Nachbarn.', t: 'Die ersten Tütchen', zu: 'Die Nachbarn haben sich gefreut und Stühle an den Zaun gestellt. Man redet schon über die Bohnen.', bau: ['stuehle'],
+        sagt: [['nachbar', 'So gute Bohnen hatte ich lange nicht.'], ['nachbar', 'Nächstes Jahr sät meine Tochter auch mit.']] },
+      { auf: 'Der Sommer ist warm. Bring die Ernte auf den Tisch und koch sie ein, bevor alles auf einmal reif wird.', t: 'Abend unterm Apfelbaum', zu: 'Am Abend hängen die ersten warmen Lichter über der Bank. Ein Stückle, in dem man gern sitzen bleibt.', bau: ['gluehbirnen'],
+        sagt: [['nachbar', 'Hier sitzt man wie im Urlaub.'], ['nachbar', 'Noch ein Glas Apfelsaft?']] },
+      { auf: 'Lass die schönsten Pflanzen für Samen stehen. Bald blüht es nicht nur in deinem Beet, sondern auch vor den Häusern.', t: 'Blumenkisten am Zaun', zu: 'Aus den Tütchen sind ganze Fensterbänke und Kisten geworden. Das halbe Städtle kennt deine Sorten.', bau: ['blumenkisten'],
+        sagt: [['nachbar', 'Die Ringelblumen leuchten bis zur Straße.'], ['nachbar', 'Ich hab deine Tomaten geteilt.']] },
+      { auf: 'Zum großen Sommerfest kommen alle noch einmal zusammen. Das Stückle gehört längst zur Geschichte des Orts.', t: 'Unser Stückle', zu: 'Am Torbogen steht nun der Name des Gartens. Die alten Sorten gehen so schnell nicht mehr verloren.', bau: ['torbogen'],
+        sagt: [['nachbar', 'Das bleibt für die nächste Generation.'], ['nachbar', 'Bis zum nächsten Jahr!']] }
+    ]
+  },
   // Alte Sorten weitergeben (28x-sorten.js): Zweck der Ernte. Herkunft und Geschichten belegt, Quellen je Sorte in docs/modell.md; d, y, bl sind geschätzt
   sorten: {
     n: 'Alte Sorten', t: 'Viele alte Gemüsesorten gibt es nur noch, weil Leute sie im Garten weiterziehen. Lass die schönsten Pflanzen für Samen stehen und gib Tütchen im Ort weiter.',

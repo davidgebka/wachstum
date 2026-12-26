@@ -20,7 +20,7 @@ const OST0 = (GEL.bach && GEL.bach.ost) || 4.2, bachMitte = (g) => (g || GARD).l
 const BREIT = !!(GEL.veranda || GEL.bach || GEL.kanal), landMax = () => (BREIT ? 24 : LAWNMAX); // Veranda und Bach nehmen Platz weg: das Grundstück darf breiter sein
 const LANDMIN = BREIT ? 11 : GEL.terrasse ? 8 : 6;
 const BACHZ = 0.8; // so weit bleibt links und rechts der Bachmitte alles frei
-const verandaTief = () => (GEL.veranda ? GEL.veranda.d : 0), westRand = () => (GEL.veranda ? GEL.veranda.d + HAUSREST.w : 0); // so viel fehlt den Beeten im Westen
+const westRand = () => (GEL.veranda ? GEL.veranda.d + HAUSREST.w : 0); // so viel fehlt den Beeten im Westen
 const terrasse = () => {
   const h = GEL.terrasse; if (!h) return null;
   // t3: Tiefe der dritten Terrasse, die nach der Erweiterung im Norden dazukommt (29b-land.js), sonst 0. Dann ist z0 die Kante zur dritten Terrasse.

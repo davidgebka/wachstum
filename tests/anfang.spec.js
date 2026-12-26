@@ -52,6 +52,8 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   await page.locator('.czCell[aria-label^="frei"]').first().click();
   await page.click('[data-act=czPick]:visible');
   await page.locator('.pk').first().click();
+  await expect(page.locator('#coach')).toContainText('Gut so!');
+  await page.click('#coachOk');
   await page.waitForFunction(() => window.__api.tut().tut && window.__api.tut().tut.i === 1);
   s = await tut(page); expect(s.frei).toEqual(['saeen', 'wetter']); await expect(page.locator('#coach')).toContainText('Wetter lesen');
   // 2 Wetter lesen (Etappe X, X2: vor dem Gießen): „Weiter“, bei Regen laufen die Tage bis zum nächsten trockenen
@@ -63,6 +65,8 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   expect((await tut(page)).zeig.length).toBe(1);
   // 3 gießen: das Gießen ist jetzt frei
   await page.evaluate(() => { const b = window.__api.tx((o) => o.BEDS[0].id); window.__api.cmd('act', 'water', b); });
+  await expect(page.locator('#coach')).toContainText('Gut so!');
+  await page.click('#coachOk');
   await page.waitForFunction(() => window.__api.tut().tut.i === 3);
   // 4 Pause, 5 Schluss: Mehr will das Ankommen nicht (Spieletest 7, Punkt 106), der Rest kommt später als Kapitel
   s = await tut(page); expect(s.frei).toEqual(['saeen', 'wetter', 'giessen', 'rast']);
@@ -225,6 +229,8 @@ test('Garten übernehmen: bepflanzt im Mai, Tutorial mit angepasstem ersten Schr
   await expect(page.locator('#toast')).toContainText('ist vorgemerkt');
   await page.waitForTimeout(1200); expect(await page.evaluate(() => window.__st.tut.i)).toBe(0);
   await page.click('[data-act=czPick]:visible'); await page.locator('.pk.kennZeig').click();
+  await expect(page.locator('#coach')).toContainText('Gut so!');
+  await page.click('#coachOk');
   await page.waitForFunction(() => window.__st.tut && window.__st.tut.i === 1);
   await expect(page.locator('#coach')).toContainText('Wetter lesen');
   // Überspringen: alles frei, in den ersten zwei Wochen drei Aufgaben
@@ -249,6 +255,8 @@ test('Selbst anlegen: leere Beete Ende März, Säen bringt das Tutorial weiter',
   await page.locator('.czCell[aria-label^="frei"]').first().click();
   await page.click('[data-act=czPick]:visible');
   await page.locator('.pk').first().click();
+  await expect(page.locator('#coach')).toContainText('Gut so!');
+  await page.click('#coachOk');
   await page.waitForFunction(() => window.__st.tut && window.__st.tut.i === 1);
   await expect(page.locator('#coach')).toContainText('Wetter lesen');
   expect(await page.evaluate(() => Object.keys(window.__st.goals))).toContain('plan');

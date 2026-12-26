@@ -9,13 +9,17 @@ const flockeBild = (n) => { const N = 32, t = spriteTex(N, N, (g) => { g.fillSty
 const FLOCKEN = [[0.72, 0.75], [1, 0.88], [1.35, 0.98]], snowP = new THREE.Group(); scene.add(snowP); snowP.visible = false; // [Größe, Deckkraft]
 FLOCKEN.forEach(([, o], n) => { const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NDROP), 3)); const p = new THREE.Points(G, new THREE.PointsMaterial({ map: flockeBild(n), size: 3, sizeAttenuation: false, transparent: true, opacity: o, depthWrite: false })); p.frustumCulled = false; snowP.add(p); });
 const flockeMass = () => Math.max(1.8, Math.min(5, 1.2 + 0.016 * curPPM()));
+const NSAK = 85, sakGeo = new THREE.BufferGeometry(); sakGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NSAK * 3), 3));
+const sakBild = spriteTex(24, 24, (g) => { g.fillStyle = TOPF.kirschbluete; g.translate(12, 12); g.rotate(0.4); g.beginPath(); g.ellipse(0, 0, 8, 4.5, 0, 0, Math.PI * 2); g.fill(); });
+const sakuraP = new THREE.Points(sakGeo, new THREE.PointsMaterial({ map: sakBild, size: 6, sizeAttenuation: false, transparent: true, opacity: 0.9, depthWrite: false })); sakuraP.frustumCulled = false; sakuraP.visible = false; scene.add(sakuraP);
+const sakAn = (d) => { const s = REG.scene && REG.scene.sakura; return !!s && d >= s[0] && d <= s[1]; };
 const DROPS = []; { let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let q = 0; q < NDROP; q++) DROPS.push({ u: r(), v: r(), y: r() * 3, p: r() }); }
 // rain, snow, cover gelten im Garten; aus: dasselbe draußen. Beides ist nur in einem Garten unter Glas verschieden (GEL.innen):
 // Dort fällt nichts herein, Licht, Hügel, Klang und Scheiben (glasTick) richten sich trotzdem nach draußen.
 const wxNow = { rain: 0, snow: 0, cover: 0, n: 0, aus: { rain: 0, snow: 0, cover: 0 } };
 schneeLiegt = () => !st.roots && wxNow.cover > 0.12;
 // Draußen im Garten: überall, wo kein Glas ist; vor einem Glashaus der Hof (gelaende.hof), dort fällt das Wetter von wxNow.aus
-const freiWx = () => (GEL.hof ? wxNow.aus : wxNow), hofWx = (x, z) => (GEL.hof && !drinnen(x, z) ? wxNow.aus : wxNow);
+const freiWx = () => (GEL.hof ? wxNow.aus : wxNow);
 // Schneedecke: Schnee fällt bei Höchstwerten unter 2 °C, taut ab 3 °C mit etwa 4 mm Wasser je Grad und Tag
 const snowCover = (d) => { let c = 0; for (let q = Math.max(1, d - 40); q <= d; q++) { const tx = WX.tmax[q]; if (tx < 2 && WX.rain[q] > 0.3) c += WX.rain[q]; else if (tx > 3) c = Math.max(0, c - 4 * (tx - 3)); } return Math.min(1, c / 12); };
 // Rasenfarbe: Frühjahr frisch, Hochsommer bei Trockenheit strohig, Herbst matt, Winter grau
@@ -29,7 +33,7 @@ const updWeather = (d) => {
   const drought = cl01((e14 - r14 - 25) / 35), u = (a, b) => SS(a, b, dd);
   const S = SEAS(); tmpC.copy(LAWNC.win).lerp(LAWNC.spr, u(S.rasenGruenVon, S.rasenGruenBis)); if (dd > S.rasenSommerVon) tmpC.lerp(LAWNC.sum, u(S.rasenSommerVon, S.rasenSommerBis)); if (dd > S.rasenSommerVon && dd < S.rasenTrockenBis) tmpC.lerp(LAWNC.dry, drought * 0.85); if (dd > S.rasenHerbstVon) tmpC.lerp(LAWNC.aut, u(S.rasenHerbstVon, S.rasenHerbstBis)); if (dd > S.rasenWinterVon) tmpC.lerp(LAWNC.win, u(S.rasenWinterVon, S.rasenWinterBis));
   tmpC.lerp(WHITE, wxNow.cover * 0.9); lawnMats[0].color.copy(tmpC); lawnMats[1].color.copy(SIDEC).lerp(WHITE, wxNow.cover * 0.3);
-  const solo = st.roots; rainL.visible = !!freiWx().rain && !solo; snowP.visible = !!freiWx().snow && !solo; if (hofBodenC) { hofBodenM.color.copy(hofBodenC).lerp(tmpC.copy(WHITE).lerp(NACHTBLAU, eveK * 0.3), wxNow.aus.cover * 0.95); } // Schnee im Dunkeln bläulich
+  const solo = st.roots; rainL.visible = !!freiWx().rain && !solo; snowP.visible = !!freiWx().snow && !solo; sakuraP.visible = !rainL.visible && !snowP.visible && !solo && sakAn(dd); if (hofBodenC) { hofBodenM.color.copy(hofBodenC).lerp(tmpC.copy(WHITE).lerp(NACHTBLAU, eveK * 0.3), wxNow.aus.cover * 0.95); } // Schnee im Dunkeln bläulich
   if (GEL.hof) hofTick(Math.floor(st.day), wxNow.aus.cover);
   { const F = freiWx(); wxNow.n = Math.round((NDROP * Math.max(F.rain, F.snow * 0.8) + (F.rain || F.snow ? 60 : 0)) * (GEL.hof ? 0.6 : 1)); } wxNow.n = Math.min(NDROP, wxNow.n);
   rainGeo.setDrawRange(0, wxNow.n * 2); snowP.children.forEach((p, k) => p.geometry.setDrawRange(0, Math.floor((wxNow.n + 2 - k) / 3)));
@@ -40,8 +44,19 @@ const updWeather = (d) => {
 };
 const animWeather = (t, dt) => {
   glasTick(t); if (REG.wind) animWind(t);
-  if (!rainL.visible && !snowP.visible) return;
+  if (!rainL.visible && !snowP.visible && !sakuraP.visible) return;
   const g = st.lvl === 'garden' || !!GEL.hof, bx = g ? LAWN.x : BEDS[st.bed].x, bz = GEL.hof ? hofZ() + GEL.hof.d / 2 : g ? LAWN.z : BEDS[st.bed].z, w = g ? LAWN.w : 3, dp = GEL.hof ? GEL.hof.d - 0.1 : g ? LAWN.d : 2.4, top = g ? 3.2 : 1.8;
+  if (sakuraP.visible) {
+    sakuraP.material.size = Math.max(4, Math.min(9, 3 + 0.024 * curPPM()));
+    const sp = sakGeo.attributes.position;
+    for (let q = 0; q < NSAK; q++) {
+      const o = DROPS[q]; o.y -= (0.28 + o.p * 0.16) * dt; if (o.y < 0) { o.y += top; o.u = (o.u + 0.618) % 1; }
+      const x = bx + (o.u - 0.5) * w + Math.sin(t * 0.0008 + o.p * 11) * 0.28, z = bz + (o.v - 0.5) * dp + Math.cos(t * 0.0006 + o.p * 7) * 0.14;
+      sp.setXYZ(q, x, o.y, z);
+    }
+    sp.needsUpdate = true;
+    return;
+  }
   const n = wxNow.n, rain = rainL.visible, F = snowP.children; if (!rain) { const s = flockeMass(); F.forEach((p, k) => { p.material.size = s * FLOCKEN[k][0]; }); }
   for (let q = 0; q < n; q++) {
     const o = DROPS[q]; o.y -= (rain ? 5.8 + o.p * 2 : 0.45 + o.p * 0.3) * dt; if (o.y < 0) { o.y += top; o.u = (o.u + 0.618) % 1; }

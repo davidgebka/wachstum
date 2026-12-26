@@ -123,7 +123,7 @@ const mergeGeo = (parts) => { // parts: [Geometrie, Matrix4, Materialgruppe]
   [0, 1].forEach((mi) => { const a = pos.length / 3; parts.filter((p) => p[2] === mi).forEach(([geo, M]) => { const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.applyMatrix4(M); pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); g.dispose(); }); grp.push([a, pos.length / 3 - a, mi]); });
   const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); grp.forEach(([a, n, m]) => out.addGroup(a, n, m)); return out;
 };
-const bP = new THREE.Vector3(), bQ = new THREE.Quaternion(), bS = new THREE.Vector3(), bE = new THREE.Euler(), bM = new THREE.Matrix4();
+const bP = new THREE.Vector3(), bQ = new THREE.Quaternion(), bS = new THREE.Vector3(), bM = new THREE.Matrix4();
 // Einen Laubkörper als Mesh in die Krone setzen; nB = Zahl der Blütentupfen, blos und frucht sind Punkte auf der Oberfläche (Maßstab 1)
 const kroneMesh = (T, K, x, z, nB, rnd) => {
   const m = new THREE.Mesh(K.geo, [T.crownM, T.lightM]); T.geos.push(K.geo); m.position.set(x, K.mid, z); m.scale.setScalar(K.s); m.userData.s = K.s;

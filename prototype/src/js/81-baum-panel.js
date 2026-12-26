@@ -204,7 +204,7 @@ ACT.tBoerse = () => { const t = treeSel(); if (t && CMD.tact('reiser', 'boerse',
 ACT.tProj = () => { tShowProj = true; renderPanel(); };
 ACT.tDel = () => { const t = treeSel(); if (!t) return; if (!tDel) { tDel = true; renderPanel(); return; } tDel = false; CMD.removeTree(t.id); goGarden(); };
 // Zeilen im Gartenpanel
-const treeRows = (d) => GARD.trees.map((t) => { const r = TSIM[t.id]; return '<button class="bedRow" data-act="tree" data-tr="' + t.id + '"><b>' + esc(treeName(t)) + '</b><span class="crops"><span><i style="background:' + OBST[t.art].col + '"></i>' + esc(treeStage(t, d)) + '</span></span><span class="yl">' + (r ? 'Ernte ' + st.year + ' ' + kg(r.kg) + ' kg' + (r.kg > 0.1 ? ', ab ' + fmt(Math.min(...r.grp.map((q) => q.hw[0]))) : '') : '') + '</span></button>'; }).join('');
+const treeRows = (d) => GARD.trees.map((t) => { const r = TSIM[t.id]; return '<button class="bedRow" data-act="tree" data-tr="' + t.id + '"><b>' + esc(treeName(t)) + '</b><span class="crops"><span><i style="background:' + OBST[t.art].col + '"></i>' + esc(treeStage(t, d)) + '</span></span><span class="yl">' + (r ? 'Ernte ' + jahrT(st.year) + ' ' + kg(r.kg) + ' kg' + (r.kg > 0.1 ? ', ab ' + fmt(Math.min(...r.grp.map((q) => q.hw[0]))) : '') : '') + '</span></button>'; }).join('');
 // ---------- Garten bearbeiten: Bäume pflanzen und roden ----------
 let pArt = 'apfel', pV = '', pUl = '';
 const freeTreeSpot = () => {

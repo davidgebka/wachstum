@@ -223,6 +223,27 @@ wege: [
     ['Willkommen in Ligurien', 'Dein Orto liegt auf einer Steinterrasse, der Fascia, hoch über dem Meer. Trockenmauern halten den Boden fest.'],
     ['Wasser ist knapp', 'Im Sommer regnet es oft wochenlang kaum, und die Zisterne wird leer. Gieße sparsam und decke den Boden mit Mulch ab. Dafür ist Frost selten.']
   ],
+  feste: [
+    { d: 6, n: 'Epifania', bau: ['sterne'], farben: ['ocker', 'schnee'], t: 'Die Wintertage sind mild über dem Meer. Sterne hängen an der Pergola.', vor: 'Tra poco è la Befana.', say: 'Buona Epifania!' },
+    { d: 78, n: 'San Giuseppe', bau: ['wimpel'], farben: ['ocker', 'terrakotta', 'maigruen'], t: 'Frühlingsanfang in Ligurien: die dicken Bohnen stehen schon in Blüte.', vor: 'Tra poco è San Giuseppe.', say: 'Che bella primavera sulle fasce!' },
+    { d: 175, n: 'San Giovanni', gross: true, bild: 'block', bau: ['laternen', 'wimpel'], farben: ['ocker', 'zinnober', 'waldgruen'], kleid: { n: 'Sonntagshemd', an: { topArt: 'hemd', pattern: 'uni', pants: 'hose', hat: 'keiner', extra: 'keins' } }, t: 'Der längste Tag des Jahres über dem Meer. Man sammelt Kräuter im Morgentau und isst spät unter den Oliven.', vor: 'San Giovanni arriva! Preparate le erbe.', say: 'Buon San Giovanni a tutti!', dank: 'Un profumo d’estate!' },
+    { d: 227, n: 'Ferragosto', gross: true, bau: ['tafel', 'melonen'], farben: ['zinnober', 'schnee', 'meer'], feuerwerk: true, kleid: { n: 'Sommerhemd', an: { topArt: 'hemd', pattern: 'uni', pants: 'hose', hat: 'stroh', extra: 'halstuch' } }, t: 'Hochsommer: alle sitzen im Schatten der Pergola, teilen Focaccia und Wassermelone und schauen aufs Feuerwerk.', vor: 'Tra poco è Ferragosto. Metti in fresco il melone!', say: 'Buon Ferragosto!', dank: 'Che tavola bellissima!' },
+    { d: 288, n: 'Vendemmia', bau: ['kuerbisse'], farben: ['terrakotta', 'ocker', 'holz'], t: 'Herbstzeit auf den Terrassen: die Trauben und Oliven reifen, die Abende werden frisch.', vor: 'Si avvicina il raccolto d’autunno.', say: 'Buon raccolto!' },
+    { d: 305, n: 'Castagnata', bau: ['laternen'], farben: ['terrakotta', 'bronze'], t: 'Im November röstet man Kastanien in den Bergen hinter dem Dorf.', vor: 'Presto si fanno le castagne.', say: 'Che buone le caldarroste!' }
+  ],
+  geschichte: {
+    n: 'Die alten Terrassen erwachen wieder', ende: 'San Giovanni', fertig: 'Die Fascia hält wieder zusammen', warte: 'Die Mauern stehen wieder fest. Zu San Giovanni wird am Hang gefeiert.',
+    kapitel: [
+      { auf: 'Die unterste Trockenmauer bröckelt. Setz die ersten Steine zurück und gieß deine ersten Pflanzen aus der Zisterne.', t: 'Die ersten Steine', zu: 'Das erste Stück Mauer hält. Zwei Stühle stehen jetzt im Schatten der Olive.', bau: ['stuehle'],
+        sagt: [['vecchio', 'Un bel lavoro, davvero.'], ['vecchio', 'La pietra si ricorda come si sta.']] },
+      { auf: 'Im Sommer brennt die Sonne. Mulche die Beete, ernte Tomaten und koch für die Helfer ein gutes Vesper.', t: 'Sommerabend am Hang', zu: 'Abends leuchten warme Lampen unter der Pergola. Man hört das Meer bis hier herauf.', bau: ['gluehbirnen'],
+        sagt: [['vecchio', 'Qui si sta meglio che in piazza.'], ['vecchio', 'Passami la focaccia.']] },
+      { auf: 'Im Herbst kommen die großen Arbeiten. Sammle Samen, häng den Igelhaufen an und repariere weitere Meter.', t: 'Kräuter in allen Fugen', zu: 'Neben den Mauern stehen jetzt bunte Blumenkisten. Die Terrassen blühen wieder.', bau: ['blumenkisten'],
+        sagt: [['vecchio', 'Guarda che colori sulle fasce!'], ['vecchio', 'Il rosmarino profuma tutto.']] },
+      { auf: 'Wenn das Jahr sich rundet, sind die Terrassen wieder ein stolzer Orto über dem Meer.', t: 'Orto sulla fascia', zu: 'Zum Fest von San Giovanni steht ein kleiner Torbogen am Eingang. Alle kennen den Weg hierher.', bau: ['torbogen'],
+        sagt: [['vecchio', 'Le fasce sono salve.'], ['vecchio', 'Ci vediamo all’anno prossimo!']] }
+    ]
+  },
   // Wildtiere der ligurischen Terrassen (Mauereidechse an der Trockenmauer, Riccio/Igel, Sommer-Zikaden)
   fauna: {
     schnecke: { k: 'igel', n: 'Riccio (Igel)', pl: 'Igel', a: 'Ein', d: 'Der', t: 'Der Igel (riccio) streift nachts unter der Trockenmauer und den Oliven herum und frisst Schnecken.' },

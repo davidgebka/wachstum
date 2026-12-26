@@ -158,10 +158,23 @@ wege: [
     { d: 22, vor: 'Það styttist í þorrablót.', n: 'Þorrablót', t: 'Ende Januar beginnt der alte Wintermonat Þorri. Man isst zusammen, was der Herbst haltbar gemacht hat.', say: 'Er til rúgbrauð?' },
     { d: 113, vor: 'Sumarið er alveg að koma!', n: 'Erster Sommertag', t: 'Sumardagurinn fyrsti ist ein Feiertag, auch wenn noch Schnee liegt.', say: 'Gleðilegt sumar!' },
     { d: 168, vor: 'Bráðum er þjóðhátíð.', n: 'Nationalfeiertag', t: 'Am 17. Juni ziehen alle mit Fähnchen durch die Straßen.', say: 'Gleðilega þjóðhátíð!' },
-    { d: 175, vor: 'Bráðum er Jónsmessa.', n: 'Mittsommer (Jónsmessa)', t: 'Heute Nacht wird es gar nicht richtig dunkel. Früher wälzte man sich im Morgentau.', say: 'Hver þarf að sofa í júní?' },
-    { d: 346, vor: 'Bráðum koma jólasveinarnir!', n: 'Der erste Weihnachtsgeselle', t: 'Bis Heiligabend kommt jede Nacht einer der dreizehn jólasveinar aus den Bergen und stellt etwas an.', say: 'Hver tók skyrið mitt?' },
-    { d: 358, vor: 'Bráðum koma jólin!', n: 'Heiligabend', t: 'Wer nichts Neues zum Anziehen bekommt, den holt die Weihnachtskatze (jólakötturinn).', say: 'Gleðileg jól!' }
+    { d: 175, vor: 'Bráðum er Jónsmessa.', n: 'Mittsommer (Jónsmessa)', gross: true, bild: 'block', bau: ['laternen', 'wimpel'], farben: ['ocker', 'meer', 'schnee'], kleid: { n: 'Sonntagshemd', an: { topArt: 'hemd', pattern: 'uni', pants: 'hose', hat: 'keiner', extra: 'keins' } }, t: 'Heute Nacht wird es gar nicht richtig dunkel. Früher wälzte man sich im Morgentau.', say: 'Hver þarf að sofa í júní?', dank: 'Takk fyrir góðan mat!' },
+    { d: 346, vor: 'Bráðum koma jólasveinarnir!', n: 'Der erste Weihnachtsgeselle', bau: ['sterne'], farben: ['ocker', 'schnee'], t: 'Bis Heiligabend kommt jede Nacht einer der dreizehn jólasveinar aus den Bergen und stellt etwas an.', say: 'Hver tók skyrið mitt?' },
+    { d: 358, vor: 'Bráðum koma jólin!', n: 'Heiligabend', gross: true, bau: ['laternen', 'tafel'], farben: ['zinnober', 'ocker', 'schnee'], kleid: { n: 'Festpullover', an: { topArt: 'pulli', pattern: 'passe', pants: 'hose', hat: 'keiner', extra: 'keins' } }, t: 'Wer nichts Neues zum Anziehen bekommt, den holt die Weihnachtskatze (jólakötturinn).', say: 'Gleðileg jól!', dank: 'Þetta yljar í skammdeginu!' }
   ],
+  geschichte: {
+    n: 'Ein warmes Haus im kalten Norden', ende: 'Mittsommer', fertig: 'Die grüne Kiste versorgt das Dorf', warte: 'Das Glashaus läuft rund. Zu Jónsmessa feiern wir im hellen Sommer.',
+    kapitel: [
+      { auf: 'Draußen fegt der Wind, drinnen wärmt die Erde. Säe die ersten schnellen Kulturen und prüfe das heiße Wasser.', t: 'Das erste Grün', zu: 'Die ersten Kisten sind voll. Zwei Stühle warten am Eingang für eine kurze Kaffeepause.', bau: ['stuehle'],
+        sagt: [['nachbar', 'Fræin eru komin upp!'], ['nachbar', 'Kaffi úti í sól?']] },
+      { auf: 'Die Tage werden lang. Nutz das echte Sonnenlicht, spar bei den Lampen und ernte reichlich.', t: 'Licht ohne Nacht', zu: 'Warme Lampen hängen über dem Hof, auch wenn der Himmel gar nicht mehr dunkel wird.', bau: ['gluehbirnen'],
+        sagt: [['nachbar', 'Þetta er eins og sumar alla nótt.'], ['nachbar', 'Frábært grænmeti!']] },
+      { auf: 'Im Herbst werden die Tage kurz. Bereite die grüne Kiste und deine Winterbeleuchtung gut vor.', t: 'Grün im grauen Wind', zu: 'Vor dem Glashaus stehen geschützte Blumenkisten. Im Ort spricht man von deinem Gemüse.', bau: ['blumenkisten'],
+        sagt: [['nachbar', 'Við erum svo þakklát fyrir kassann.'], ['nachbar', 'Bestu tómatar á Suðurlandi.']] },
+      { auf: 'Wenn das Jahr sich schließt, ist das Glashaus der warme Treffpunkt für das ganze Dorf.', t: 'Gróðurhúsið', zu: 'Zu Jónsmessa steht ein kleiner Bogen am Hof. Das Licht brennt das ganze Jahr weiter.', bau: ['torbogen'],
+        sagt: [['nachbar', 'Gleðilega Jónsmessu!'], ['nachbar', 'Sjáumst á næsta ári!']] }
+    ]
+  },
   frei: { n: 'Island', was: ['pattern:passe'] },
   deko: {
     plastikstuhl: { n: 'Klappstuhl', c: TOPF.schnee, c2: TOPF.schiefer },

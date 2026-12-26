@@ -302,7 +302,7 @@ const treeProject = (t, years, care) => {
   return out;
 };
 // Jahreswechsel: Endzustand wird Startzustand
-const treesNewYear = () => { treesRun(true); GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (r) t.s = JSON.parse(JSON.stringify(r.end)); }); tKey = ''; };
+const treesNewYear = () => { treesRun(true); GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (r) t.s = structuredClone(r.end); }); tKey = ''; };
 // Vorschläge für den Schnitt, nach Dringlichkeit; jede Zeile: [Art, Gruppe, Grund]
 const pruneSuggest = (t, d) => {
   if (OBST[t.art].staude) return [];

@@ -71,9 +71,9 @@ const growGard = (g) => {
   deko.forEach((o) => { if (!(o.y > 0)) setzen(o, rund(DR[o.k] || 0.42, o.k === 'holzbank' && !(o.r % 2) ? 0.4 : 0), 0.05, true); });
 };
 // Tests können für Süddeutschland einen festen Garten vorgeben (tests/helpers.js), damit ein neuer Startgarten keine Rechenwerte verschiebt.
-const G0 = () => (window.__testGarten && REGK === 'sued' ? JSON.parse(JSON.stringify(window.__testGarten)) : Object.assign(REG.g0 ? REG.g0(G00) : G00(), { mass: MASS }));
+const G0 = () => (window.__testGarten && REGK === 'sued' ? structuredClone(window.__testGarten) : Object.assign(REG.g0 ? REG.g0(G00) : G00(), { mass: MASS }));
 const HOT = window.claude?.hot?.data || {};
-let GARD = HOT.gard ? JSON.parse(JSON.stringify(HOT.gard)) : neuerGarten();
+let GARD = HOT.gard ? structuredClone(HOT.gard) : neuerGarten();
 const BEDS = [], cells = [];
 let AREA = 0, planVer = 0;
 const nmK = (k) => (k.slice(0, 2) === 'n:' ? (NWARE[k.slice(2)] || { n: k }).n : k.slice(0, 2) === 'h:' ? (haltDef(k.slice(2)) || { n: k }).n : k.slice(0, 2) === 'r:' ? ((REG.recipes || []).find((r) => r[0] === k.slice(2)) || ['', k])[1] : CROP[k] ? CROP[k].n.split(' ‚')[0] : NM2[k] || k);

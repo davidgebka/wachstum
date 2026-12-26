@@ -30,4 +30,3 @@ const vonKanal = (o, hw, hd) => {
   }
   if (best && bv > 0.001) { o.x = Math.round(best[0] * 1000) / 1000; o.z = Math.round(best[1] * 1000) / 1000; } return o;
 };
-const passtAufLand = (x, z, hw, hd) => { const o = vonKanal({ x, z }, hw, hd); return o.x === x && o.z === z && [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([a, b]) => landStueck(x + a * hw, z + b * hd, 0.1)); };

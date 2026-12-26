@@ -88,7 +88,7 @@ let snapDays = [];
 const buildStrip = () => {
   const ev = evList(), all = ev.concat(tod() ? [[tod(), 'heute']] : []).sort((a, b) => a[0] - b[0]);
   snapDays = all.map((e) => e[0]);
-  strip.innerHTML = '<span class="lbl">Zeitstreifen</span>' + all.map(([d, t]) => '<button class="snapB" data-d="' + d + '"><canvas width="' + TW + '" height="' + TH + '"></canvas><b>' + fmt(d) + (d === tod() ? ' · heute' : '') + '</b><span>' + t + '</span></button>').join('');
+  strip.innerHTML = '<span class="lbl">Zeitstreifen</span>' + all.map(([d, t]) => '<button class="snapB" data-d="' + d + '"><canvas width="' + TW + '" height="' + TH + '"></canvas><b>' + fmt(d) + (d === tod() && t !== 'heute' ? ' · heute' : '') + '</b><span>' + t + '</span></button>').join('');
   strip.querySelectorAll('.snapB').forEach((el) => { el.onclick = () => { st.day = +el.dataset.d; updWheel(); refresh(true); }; });
 };
 const updStrip = () => { let cur = -1; snapDays.forEach((d, i) => { if (d <= st.day + 0.5) cur = i; }); strip.querySelectorAll('.snapB').forEach((el, i) => el.setAttribute('aria-current', i === cur)); };

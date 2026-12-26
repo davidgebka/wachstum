@@ -88,7 +88,7 @@ const loadState = (o) => {
   const mode0 = st.mode, s = o.st || {};
   GARD = o.gard; ACTS = o.acts || []; TACTS = o.tacts || []; CARRY = o.carry || {}; HIST = o.hist || {}; JOUR = o.jour || []; autoWater = o.autoWater !== false;
   Object.keys(REALWX).forEach((k) => delete REALWX[k]); Object.assign(REALWX, o.realwx || {});
-  STKEYS.forEach((q) => { const v = s[q] != null ? s[q] : S0[q]; st[q] = v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v != null ? v : null; });
+  STKEYS.forEach((q) => { const v = s[q] != null ? s[q] : S0[q]; st[q] = v && typeof v === 'object' ? structuredClone(v) : v != null ? v : null; });
   st.tsel = null; st.pl = null; st.gedit = false;
   setCalendar(!!st.realCal); st.day = fin(o.day, 1, 365, st.day); sanData();
   undoStack.length = 0; applyGarden(true);
