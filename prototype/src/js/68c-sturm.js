@@ -1,21 +1,24 @@
 // ---------- Sturm am Obstbaum: Stützen und heruntergefallenes Obst (Etappe V, I4) ----------
 // Gerechnet wird in 45-baum.js (sturmObst, stuetzAm). Hier: Stangen unter den schweren Ästen, nach einem Bruch liegen sie zerbrochen da, und Früchte im Gras.
 const sturmG = new THREE.Group(); scene.add(sturmG); let sturmKey = '';
-const STURMTXT = { steht: 'Stützen unter den schweren Ästen. Bei Sturm fallen so weniger Früchte.', bruch: 'Der Sturm hat die Stützen zerbrochen. Vor dem nächsten braucht der Baum neue.', obst: 'Vom Sturm abgeworfen. Aufsammeln, was noch gut ist.' };
+const STURMTXT = { steht: WX.storm ? 'Stützen unter den schweren Ästen. Bei Sturm fallen so weniger Früchte.' : 'Stützen unter den schweren Ästen. So bricht keiner unter der Last.', ast: 'Der Ast ist unter der Last der Früchte gebrochen. Mit Stützen oder nach dem Ausdünnen hält er.', bruch: 'Der Sturm hat die Stützen zerbrochen. Vor dem nächsten braucht der Baum neue.', obst: 'Vom Sturm abgeworfen. Aufsammeln, was noch gut ist.' };
 const sturmTaps = () => sturmG.children.filter((m) => m.userData.txt).map((m) => [m, 0, 0.12, () => STURMTXT[m.userData.txt]]);
 // Unterseite der Krone über einem Punkt (dort greift die Gabel); kahle Krone: null
 const kronenUnten = (T, x, z) => { let y = null; T.balls.forEach((b) => { if (!b.visible) return; b.updateWorldMatrix(true, false); const h = new THREE.Raycaster(new THREE.Vector3(x, 0.05, z), new THREE.Vector3(0, 1, 0)); const alt = b.material.side; b.material.side = THREE.DoubleSide; const q = h.intersectObject(b, false)[0]; b.material.side = alt; if (q && (y == null || q.point.y < y)) y = q.point.y; }); return y; };
-const stuetzM = lam(STYLE.topf.holz), stuetzB = lam(STYLE.topf.stroh), sturmFM = {};
+const stuetzM = lam(STYLE.topf.holz), stuetzB = lam(STYLE.topf.stroh), sturmLaub = lam(STYLE.topf.oliv), sturmFM = {};
 const sturmTick = (d) => {
   const L = st.roots ? [] : GARD.trees.map((t) => { const r = TSIM[t.id]; if (!r) return null; const q = Math.floor(d), ev = tactsOf(t.id, st.year), hat = ev.filter((e) => e.t === 'stuetz' && e.d <= q).pop(), hEnd = r.grp.length ? Math.max(...r.grp.map((g) => g.hw[1])) : 0;
     let bruch = 0; if (hat) for (let x = hat.d; x <= q && !bruch; x++) if (sturmTag(WX, x) && stuetzBricht(x, st.year)) bruch = x;
     const f = r.sturm.find((s) => q >= s.d && q - s.d <= STURMOBST.liegt && s.kg > 0.02 && !ev.some((e) => e.t === 'sturmobst' && e.d >= s.d && e.d <= q));
-    return { t, st: !hat || q > hEnd + 5 ? '' : !bruch ? 'steht' : q - bruch < 14 ? 'bruch' : '', f: f ? Math.min(16, Math.max(3, Math.round(f.kg / 0.12))) : 0, reif: f ? f.reif : 0 }; }).filter((o) => o && (o.st || o.f));
-  const key = JSON.stringify([L.map((o) => [o.t.id, o.t.x, o.t.z, o.st, o.f]), Math.floor(d), simVer]); if (key === sturmKey) return; sturmKey = key;
+    const br = r.bruch && q >= r.bruch.d && q - r.bruch.d < SCHWER.liegt ? r.bruch : null;
+    return { t, br, st: !hat || q > hEnd + 5 ? '' : !bruch ? 'steht' : q - bruch < 14 ? 'bruch' : '', f: f ? Math.min(16, Math.max(3, Math.round(f.kg / 0.12))) : 0, reif: f ? f.reif : 0 }; }).filter((o) => o && (o.st || o.f || o.br));
+  const key = JSON.stringify([L.map((o) => [o.t.id, o.t.x, o.t.z, o.st, o.f, o.br ? o.br.az : 0]), Math.floor(d), simVer]); if (key === sturmKey) return; sturmKey = key;
   sturmG.children.slice().forEach((m) => { sturmG.remove(m); if (m.geometry !== unitFruit) m.geometry.dispose(); });
-  L.forEach(({ t, st: s, f, reif }) => {
+  L.forEach(({ t, st: s, f, reif, br }) => {
     const g = treeGeoAt(t, d), y0 = terraceY(t.x, t.z), h = Math.max(0.7, g.cy - 0.1), R = Math.max(0.35, g.R * 0.62), up = new THREE.Vector3(0, 1, 0);
-    const stange = (a, b, r) => { const v = b.clone().sub(a), m = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.85, r, v.length(), 6), stuetzM); m.position.copy(a).addScaledVector(v, 0.5); m.quaternion.setFromUnitVectors(up, v.normalize()); m.castShadow = true; m.userData.txt = s; sturmG.add(m); };
+    const stange = (a, b, r) => { const v = b.clone().sub(a), m = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.85, r, v.length(), 6), stuetzM); m.position.copy(a).addScaledVector(v, 0.5); m.quaternion.setFromUnitVectors(up, v.normalize()); m.castShadow = true; m.userData.txt = s || 'ast'; sturmG.add(m); };
+    if (br) { const w = br.az * Math.PI / 180, c = Math.cos(w), z = Math.sin(w), an = new THREE.Vector3(t.x + c * 0.12, y0 + Math.max(0.5, h * 0.8), t.z + z * 0.12), en = new THREE.Vector3(t.x + c * (R + 0.45), y0 + 0.06, t.z + z * (R + 0.45)); stange(an, en, 0.045); // hängt noch am Stamm, die Spitze liegt im Gras
+      [[0.55, 1], [0.7, -1], [0.85, 1]].forEach(([k, q]) => { const p = an.clone().lerp(en, k), e = new THREE.Vector3(p.x - z * q * 0.32 + c * 0.1, Math.max(y0 + 0.05, p.y - 0.12), p.z + c * q * 0.32 + z * 0.1); stange(p, e, 0.02); const l = new THREE.Mesh(new THREE.IcosahedronGeometry(0.13, 1), sturmLaub); l.scale.set(1.2, 0.55, 1.2); l.position.copy(e); l.castShadow = true; l.userData.txt = 'ast'; sturmG.add(l); }); }
     if (s) for (let i = 0; i < 3; i++) { const w = 0.5 + i * 2.09, c = Math.cos(w), z = Math.sin(w);
       if (s === 'steht') { const x = t.x + c * R, zz = t.z + z * R, u = TREES3[t.id] ? kronenUnten(TREES3[t.id], x, zz) : null, kopf = new THREE.Vector3(x, u == null ? y0 + h : Math.max(y0 + 0.5, u - 0.16), zz), fuss = new THREE.Vector3(t.x + c * (R + 0.3), y0, t.z + z * (R + 0.3)); stange(fuss, kopf, 0.03); // oben eine Gabel mit Strohseil, gut sichtbar unter der Krone
         [1, -1].forEach((q) => stange(kopf, new THREE.Vector3(kopf.x - z * q * 0.13, kopf.y + 0.22, kopf.z + c * q * 0.13), 0.022)); const seil = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.07, 8), stuetzB); seil.position.copy(kopf).lerp(fuss, 0.03); seil.userData.txt = s; sturmG.add(seil); }

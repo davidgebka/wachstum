@@ -23,6 +23,10 @@ const stuetzBricht = (d, y) => ((d * 7919 + y * 104729) >>> 0) % 100 < STURMOBST
 const stuetzAm = (ev, d, wx, y) => { const e = ev.filter((q) => q.t === 'stuetz' && q.d <= d).pop(); if (!e) return ''; for (let q = e.d; q < d; q++) if (sturmTag(wx, q) && stuetzBricht(q, y)) return ''; return sturmTag(wx, d) && stuetzBricht(d, y) ? 'bricht' : 'steht'; };
 // [Tag, Anteil der hängenden Früchte, der fällt, Reife 0 bis 1, Stützen]
 const sturmObst = (ev, wx, y, b, h0, h1) => { const out = []; if (!wx.storm) return out; for (let d = Math.floor(b) + 35; d < h1 && d <= 365; d++) { if (!sturmTag(wx, d)) continue; const reif = SS(h0 - 60, h0, d), s = stuetzAm(ev, d, wx, y); out.push([d, (STURMOBST.roh + STURMOBST.reif * reif) * (s === 'steht' ? STURMOBST.haelt : s === 'bricht' ? STURMOBST.bricht : 1), reif, s]); } return out; };
+// Schwerer Behang (I26): Äpfel und Birnen (OBST[…].bruch) brechen im guten Jahr unter der eigenen Last. Ab SCHWER.ab Behang (1 = voll) und SCHWER.kg am
+// Baum bricht kurz vor der Ernte der schwerste Leitast, wenn weder gestützt noch ausgedünnt ist: Er verliert die Hälfte seiner Früchte und ein Stück Länge.
+// Die Richtung ist belegt, Schwelle und Verlust sind geschätzt (docs/modell.md).
+const SCHWER = { ab: 0.6, kg: 5, tage: 20, weg: 0.5, kurz: 0.75, liegt: 21 };
 const CUTK = {
   ws: ['Wasserschosse entfernen', 'senkrechte Triebe aus dem Holz; im Winter geschnitten treiben sie neu, im Sommer ausgerissen kaum'],
   comp: ['Konkurrenztrieb entfernen', 'steiler Trieb neben der Mitte: macht die Krone dicht und hoch'],
@@ -74,7 +78,7 @@ const treeYear = (t, o) => {
   const sp = OBST[t.art], ul = ulOf(t.art, t.ul), y = o.y, wx = o.wx, wxp = o.wxp, ev = o.ev || [], s0 = o.s || t.s, G = s0.G.map((g) => Object.assign({}, g)), age = s0.age;
   const comp = t.art === 'birne' && ul.id === 'quitte' && G.some((g) => sortOf(t.art, g.v).q === false) ? 0.7 : 1; // unverträglich ohne Zwischenveredlung
   const SE = SEAS();
-  const R = { id: t.id, y, leaf: new Float32Array(368), geo: { R: new Float32Array(368), H: new Float32Array(368), cy: new Float32Array(368), r: new Float32Array(368) }, ws: new Float32Array(368), scab: new Float32Array(368), snaps: [], notes: [], graft: [], infect: [], frost: [], laus: new Float32Array(368), sturm: [], affe: [] };
+  const R = { id: t.id, y, leaf: new Float32Array(368), geo: { R: new Float32Array(368), H: new Float32Array(368), cy: new Float32Array(368), r: new Float32Array(368) }, ws: new Float32Array(368), scab: new Float32Array(368), snaps: [], notes: [], graft: [], infect: [], frost: [], laus: new Float32Array(368), sturm: [], affe: [], schwer: false, bruch: null };
   // Kältesumme ab 1. November des Vorjahrs, danach Wärmesumme (Basis 4,5 °C)
   let ch = 0; for (let d = 305; d <= 365; d++) ch += chillH(wxp.tmin[d], wxp.tmax[d]);
   let chillDay = 0; const gc = new Float32Array(368); let gs = 0;
@@ -178,6 +182,9 @@ const treeYear = (t, o) => {
     if (d === bMain + 40) G.forEach((g, i) => { F[i] = F[i] - 0.35 * Math.max(0, F[i] - 1) - 0.08 * F[i]; });
     if (thinned === d) G.forEach((g, i) => { F[i] = Math.min(F[i], 0.8); });
     if (d === bMain + 50) G.forEach((g, i) => { Leff[i] = thinned != null && thinned <= bMain + 50 ? F[i] : 0.5 * fp[i] + 0.5 * F[i]; });
+    // Schwerer Behang: gestützt oder ausgedünnt hält der Baum, sonst bricht der schwerste Leitast
+    if (sp.bruch && d === bMain + 51) { const L = G.reduce((a, g, i) => a + F[i] * grpW(g, i), 0) / Math.max(0.01, G.reduce((a, g, i) => a + grpW(g, i), 0)); R.schwer = L >= SCHWER.ab && capKg * L >= SCHWER.kg; R.bruchTag = Math.round(B[0] + sorts[0].h) - SCHWER.tage; }
+    if (R.schwer && d === R.bruchTag && thinned == null && !stuetzAm(ev, d, wx, y)) { const i = [1, 2, 3].filter((q) => G[q] && G[q].L > 0.3).sort((a, q) => F[q] * G[q].L - F[a] * G[a].L)[0]; if (i) { G[i].L *= SCHWER.kurz; R.bruch = { d, g: i, az: G[i].az, kg: 0 }; R.snaps.push([d, G.map((g) => Object.assign({}, g))]); } }
     // Schorf: Infektionen nach Blattnässe und Temperatur (Primärinfektionen bis Ende Juni, danach Konidien von vorhandenen Flecken)
     if (sp.scab && d >= bb && d <= SE.baumSchorfBis) {
       const li = lightInOf(G), wet = wx.hum[d] * (1 + 0.25 * (1 - li));
@@ -226,9 +233,9 @@ const treeYear = (t, o) => {
     const mf = Math.max(0.6, Math.min(1.25, 1 / (1 + sp.sizeK * (Lr - 0.8)))) * (0.7 + 0.3 * wf) * (0.88 + 0.12 * li), Sf = Math.min(0.9, 1.1 * S[i]);
     const h0 = Math.min(345, B[i] + v.h), h1 = Math.min(360, h0 + v.hl), bird = birdTree(t, ev, h0, h1);
     // Sturm und Makaken der Reihe nach: Verlust als Anteil der ganzen Ernte dieser Astgruppe; gepflückte Früchte trifft es nicht mehr
-    const weg = []; let rest = 1; sturmObst(ev, wx, y, B[i], h0, h1).concat(affenObst(ev, h0, h1)).sort((a, q) => a[0] - q[0]).forEach(([d, a, reif, s]) => { const f = Math.max(0, rest - cl01((d - h0) / Math.max(1, h1 - h0))) * a; rest -= f; weg.push({ d, f, reif, s, affe: reif == null }); });
+    const weg = []; let rest = 1; if (R.bruch && R.bruch.g === i) { rest = 1 - SCHWER.weg; weg.push({ d: R.bruch.d, f: SCHWER.weg, bruch: 1 }); } sturmObst(ev, wx, y, B[i], h0, h1).concat(affenObst(ev, h0, h1)).sort((a, q) => a[0] - q[0]).forEach(([d, a, reif, s]) => { const f = Math.max(0, rest - cl01((d - h0) / Math.max(1, h1 - h0))) * a; rest -= f; weg.push({ d, f, reif, s, affe: reif == null }); });
     const vor = (1 - 0.45 * Sf) * (1 - 0.8 * W2) * (1 - monF) * (1 - bird) * (1 - 0.35 * lausM) * reif, usable = vor * rest, kgv = capB * sh * Lr * mf * usable;
-    weg.forEach((q) => { const L = q.affe ? R.affe : R.sturm, o = L.find((x) => x.d === q.d) || (L.push({ d: q.d, kg: 0, reif: 0, s: q.s }), L[L.length - 1]); o.kg += capB * sh * Lr * mf * vor * q.f * (rindeOffen(t) ? SCHAF.rinde : 1); o.reif = Math.max(o.reif, q.reif || 0); });
+    weg.forEach((q) => { if (q.bruch) { R.bruch.kg += capB * sh * Lr * mf * vor * q.f; return; } const L = q.affe ? R.affe : R.sturm, o = L.find((x) => x.d === q.d) || (L.push({ d: q.d, kg: 0, reif: 0, s: q.s }), L[L.length - 1]); o.kg += capB * sh * Lr * mf * vor * q.f * (rindeOffen(t) ? SCHAF.rinde : 1); o.reif = Math.max(o.reif, q.reif || 0); });
     return { v: v.id, sh, fp: fp[i], F: Lr, Leff: Leff[i], mf, Sf, surv: surv[i], pol: R.pol ? R.pol[i] : 0, mon: monD[i], kg: rindeOffen(t) ? kgv * SCHAF.rinde : kgv, n: Math.round(capB * sh * Lr / v.m), hw: [h0, h1], usable, bird, weg, rest, reif };
   });
   R.kg = R.grp.reduce((a, q) => a + q.kg, 0); R.wick = W2; R.monF = monF; R.lightIn = li; R.wf = wf; R.thinned = thinned; R.band = band; R.lausM = lausM; R.lausMax = lausMax; R.ants = antDays; R.leim = leimOnEv(ev, o.prevEv, 366) || leimOnEv(ev, o.prevEv, 1);
@@ -353,6 +360,7 @@ const treeTasks = (d) => {
     { const hEnd = Math.max(...r.grp.map((q) => q.hw[1])), h0 = Math.min(...r.grp.map((q) => q.hw[0])), A = wildArt();
       if (A && A.obst && !BIRDTREE[t.art] && r.kg > 0.3 && !GARD.zaun && !ev.some((e) => e.t === 'netT') && d >= h0 - 20 && d < hEnd) { const e = boarDays().find((q) => q.d >= d && q.d - d <= BOARWARN && q.d < hEnd); if (e) out.push({ b: -1, tr: t.id, act: 'T:netT', n: true, t: nm + ': Netz über die Krone, Makaken sind in der Nähe' }); }
       if (WX.storm && r.kg > 0.3 && !treeCan('stuetz', t.id, {}, d)) { const h = frostHorizon(d); for (let q = d; q <= Math.min(hEnd, d + h); q++) if (sturmTag(WX, q)) { out.push({ b: -1, tr: t.id, act: 'T:stuetz', n: true, t: nm + ': Sturm am ' + fmt(q) + '. Stützen unter die schweren Äste stellen' }); break; } }
+      if (!WX.storm && r.schwer && !treeCan('stuetz', t.id, {}, d)) out.push({ a: r.bloom + 60, e: r.bruchTag, b: -1, tr: t.id, act: 'T:stuetz', n: true, t: nm + ' trägt schwer. Stützen unter die Äste stellen, sonst bricht vor der Ernte einer' });
       if (sturmLiegt(t, d)) out.push({ b: -1, tr: t.id, act: 'T:sturmobst', n: true, t: nm + ': Der Sturm hat Früchte abgeworfen. Aufsammeln, die guten kommen in den Korb' }); }
     // Wickler
     if (sp.wick && !r.band && d >= seas('guertelVon') && d <= seas('guertelBis')) out.push({ a: seas('guertelVon'), e: seas('guertelBis'), b: -1, tr: t.id, act: 'T:band', t: nm + ': Wellpappgürtel um den Stamm, darin verpuppen sich die Raupen des ' + sp.wick + 's' });
@@ -392,7 +400,7 @@ const treeCan = (t, tr, o, d) => {
   if (t === 'monilia') return sp.mon === 'bluete' && d > bl && d <= bl + 60 ? '' : 'nur nach der Blüte, bei Monilia';
   if (t === 'waterT') return d >= seas('baumWasserVon') && d <= seas('baumWasserBis') ? '' : 'im Winter braucht der Baum kein Wasser';
   if (t === 'disc') return d >= seas('scheibeVon') && d <= seas('scheibeBis') ? (discAt(TACTS.filter((e) => e.tr === tr && e.y === st.year), d) ? 'die Baumscheibe ist schon frei' : '') : 'Gras und Kräuter wachsen jetzt nicht';
-  if (t === 'stuetz') { if (!WX.storm || !r || !r.grp.length) return 'hier gibt es kaum Stürme'; const e = Math.max(...r.grp.map((q) => q.hw[1])); return d < bl + 35 || d > e || r.kg < 0.1 ? 'Stützen lohnen sich, wenn Früchte an den Ästen hängen' : stuetzAm(TACTS.filter((q) => q.tr === tr && q.y === st.year), d, WX, st.year) === 'steht' ? 'die Stützen stehen schon' : ''; }
+  if (t === 'stuetz') { if (!r || !r.grp.length || (!WX.storm && !r.schwer)) return 'der Baum trägt nicht so schwer, dass Äste brechen'; if (!WX.storm && r.thinned != null) return 'ausgedünnt trägt er die Last allein'; if (!WX.storm && d > r.bruchTag) return r.bruch ? 'der Ast ist schon gebrochen' : 'die Ernte ist nah, die Äste halten'; const e = Math.max(...r.grp.map((q) => q.hw[1])); return d < bl + 35 || d > e || r.kg < 0.1 ? 'Stützen lohnen sich, wenn Früchte an den Ästen hängen' : stuetzAm(TACTS.filter((q) => q.tr === tr && q.y === st.year), d, WX, st.year) === 'steht' ? 'die Stützen stehen schon' : ''; }
   if (t === 'sturmobst') return sturmLiegt(tree, d) ? '' : 'jetzt liegt kein Obst vom Sturm da';
   if (t === 'netT' && !BIRDTREE[tree.art] && netzBaum(tree.art)) { const e = r && r.grp.length ? Math.max(...r.grp.map((q) => q.hw[1])) : 0; return d < bl + 40 || d > e ? 'das Netz kommt drauf, wenn die Früchte reifen' : TACTS.some((q) => q.t === 'netT' && q.tr === tr && q.y === st.year) ? 'das Netz liegt schon' : ''; }
   if (t === 'netT') return !BIRDTREE[tree.art] ? 'nur Kirschen werden so stark von Staren geplündert' : d >= bl + 20 && d <= bl + 95 ? (TACTS.some((e) => e.t === 'netT' && e.tr === tr && e.y === st.year) ? 'das Netz liegt schon' : '') : mj('das Netz kommt drauf, wenn die Kirschen sich färben (Juni)');

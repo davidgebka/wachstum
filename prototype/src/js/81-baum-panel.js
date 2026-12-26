@@ -43,6 +43,7 @@ const treeLoss = (t) => {
   add('Monilia', r.monF + w((q) => q.mon), 'plausibel');
   add('Trockenheit', 0.3 * (1 - r.wf), 'Modell');
   add('Sturm', r.sturm.reduce((a, q) => a + q.kg, 0) / Math.max(0.01, r.kg + r.sturm.concat(r.affe).reduce((a, q) => a + q.kg, 0)), 'plausibel');
+  if (r.bruch) add('Ast gebrochen', r.bruch.kg / Math.max(0.01, r.kg + r.bruch.kg), 'plausibel');
   add('Makaken', r.affe.reduce((a, q) => a + q.kg, 0) / Math.max(0.01, r.kg + r.sturm.concat(r.affe).reduce((a, q) => a + q.kg, 0)), 'plausibel');
   add('Schatten in der Krone', 0.12 * (1 - r.lightIn), 'Modell');
   return out.sort((a, b) => b[1] - a[1]);

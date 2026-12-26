@@ -171,6 +171,17 @@ test('Sturm: wirft Obst ab, Stützen halten es, gebrochene kaum; das Aufgesammel
   expect(await s.neuLaden().evaluate(() => window.__st.pick.filter((p) => p.b === 'sturm').length)).toBe(1);
 });
 
+test('Schwerer Behang: ohne Stütze bricht ein Ast, gestützt oder ausgedünnt hält der Baum, und die Aufgabe kommt rechtzeitig', async () => {
+  const r = await tx(rechner(), (o) => {
+    const st = window.__st, t = o.GARD.trees.find((q) => q.art === 'apfel'), C = (...a) => window.__api.cmd(...a), Q = () => o.TSIM[t.id], out = {};
+    out.leicht = [Q().schwer, o.treeCan('stuetz', t.id, {}, 200)]; t.s.G.forEach((g) => { g.bud = 1.3; }); o.treesRun(true); const bd = Q().bruchTag;
+    out.bruch = [Q().schwer, Q().bruch && Q().bruch.d === bd, Q().bruch.kg > 0.3, Q().kg]; st.day = bd - 25; out.aufgabe = o.treeTasks(st.day).filter((q) => q.act === 'T:stuetz').length;
+    out.an = C('tact', 'stuetz', t.id, {}); o.treesRun(true); out.stuetz = [Q().bruch, Q().kg]; out.fertig = o.treeTasks(st.day).filter((q) => q.act === 'T:stuetz').length; C('untact', 'stuetz', t.id, st.day);
+    st.day = Q().bloom + 40; C('tact', 'thin', t.id, {}); o.treesRun(true); out.duenn = Q().bruch; return out; });
+  expect(r.leicht[0]).toBe(false); expect(r.leicht[1]).toContain('nicht so schwer'); expect(r.bruch.slice(0, 3)).toEqual([true, true, true]); expect(r.aufgabe).toBe(1); expect(r.an).toBe(true);
+  expect(r.stuetz[0]).toBeNull(); expect(r.stuetz[1]).toBeGreaterThan(r.bruch[3] * 1.08); expect(r.fertig).toBe(0); expect(r.duenn).toBeNull();
+});
+
 test('Bäume ohne Obst: wachsen über Jahre, werfen Schatten, trinken mit; Walnuss hemmt Tomaten, Linde blüht für Bienen, der Stand übersteht das Laden', async () => {
   const s = rechner({}), r = await s.evaluate(() => window.__api.tx((o) => {
     const st = window.__st, y = st.year, b = o.BEDS[0], c = b.cells[0], out = {}, C = (...a) => window.__api.cmd(...a); b.cells.forEach((q) => { q.plan = []; }); c.plan = o.unpackPlan([['T', 140]]);
