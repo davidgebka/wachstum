@@ -221,13 +221,13 @@ wege: [
   geschichte: {
     n: 'Ein ganzes Jahr im Schnee-Tal', ende: 'Obon', fertig: 'Der Hof kommt gut durch den Winter', warte: 'Die Vorräte sind gefüllt. Zu Obon leuchten die Laternen am Bach.',
     kapitel: [
-      { auf: 'Kaum ist der Schnee weg, beginnt die kurze Saison. Säe früh und richte die ersten Beete her.', t: 'Nach dem Schnee', zu: 'Das erste Grün ist da. Zwei Klappstühle stehen vor der Veranda.', bau: ['stuehle'],
+      { auf: 'Kaum ist der Schnee weg, beginnt die kurze Saison. Säe früh und richte die ersten Beete her.', t: 'Nach dem Schnee', zu: 'Das erste Grün ist da. Eine niedrige Zedernbank steht vor der Veranda.', bau: ['holzbaenke'],
         sagt: [['nachbar', 'やっと春が来たね。'], ['nachbar', '今年の畑、楽しみだね。']] },
-      { auf: 'Der Sommer ist kurz und warm. Ernte und trockne, was die Sonne hergibt.', t: 'Lichter am Bach', zu: 'Abends schimmern warme Lampen über der Engawa, während die Frösche singen.', bau: ['gluehbirnen'],
+      { auf: 'Der Sommer ist kurz und warm. Ernte und trockne, was die Sonne hergibt.', t: 'Lichter am Bach', zu: 'Abends schimmern warme Papierlaternen entlang des Weges, während die Frösche singen.', bau: ['laternen'], farben: ['papier', 'zinnober'],
         sagt: [['nachbar', 'カエルの声がいいね。'], ['nachbar', 'お茶、もう一杯どう？']] },
-      { auf: 'Der Herbst ist die wichtigste Zeit: einlegen, trocknen, lagern für die langen Schneetage.', t: 'Kisten vor dem Haus', zu: 'Vor der Engawa stehen nun bunte Kisten mit Kräutern und Blumen.', bau: ['blumenkisten'],
+      { auf: 'Der Herbst ist die wichtigste Zeit: einlegen, trocknen, lagern für die langen Schneetage.', t: 'Kisten vor dem Haus', zu: 'Vor der Engawa stehen nun Zedernkisten mit Kräutern und Blumen.', bau: ['holzkisten'], farben: ['kirschbluete', 'schnee', 'ocker', 'indigo'],
         sagt: [['nachbar', '冬支度、ばっちりだね。'], ['nachbar', 'この大根、すごく甘いよ。']] },
-      { auf: 'Mit vollen Fässern und ruhigem Gewissen darf der erste Schnee fallen.', t: 'Unser Tal im Winter', zu: 'Zum Obon-Fest steht ein kleiner Holzbogen am Weg. Das Jahr hat sich gerundet.', bau: ['torbogen'],
+      { auf: 'Mit vollen Fässern und ruhigem Gewissen darf der erste Schnee fallen.', t: 'Unser Tal im Winter', zu: 'Zum Obon-Fest steht ein kleiner Holzbogen am Weg. Das Jahr hat sich gerundet.', bau: ['holzbogen'],
         sagt: [['nachbar', 'これで冬も安心だね。'], ['nachbar', 'また来年もよろしくね。']] }
     ]
   },
