@@ -163,15 +163,61 @@ Alltag: Fisch, getrocknet oder geräuchert, kommt auch im Ferlo auf den Tisch; e
 | 20 | Bissapgetränk | Zutaten [B: Wikipedia, Senegalese cuisine], Mengen fehlen |
 | 21 | Hirse mit Erdnuss und Baobab (ngalakh) | wie 20 |
 | 22 | Tee in drei Runden (ataaye) | Ablauf [B: Senego], Mengen fehlen |
-Damit haben 11 Gerichte volle Mengen, 5 haben Anteile, 6 fehlen noch. Mindestens 22 sind nötig, das reicht genau. Gerichte aus Gambia, Mali und Niger sind Nachbarküche und werden im Kochbuch so genannt. Das Rezeptheft des senegalesischen Gesundheitsministeriums ist der beste Nachschub, die Seite brach jedes Mal ab.
+| 23 | Krapfen vom Markt (beignets) | Zutaten [B: Durand], Mengen fehlen |
+Damit haben 11 Gerichte volle Mengen, 5 haben Anteile, 7 fehlen noch. Mindestens 22 sind nötig. Gerichte aus Gambia, Mali und Niger sind Nachbarküche und werden im Kochbuch so genannt. Das Rezeptheft des senegalesischen Gesundheitsministeriums ist der beste Nachschub, die Seite brach jedes Mal ab.
+
+I. Alltag der Frauen nach Sarah Durand (PDF von David, ganz ausgewertet am 26.12.2026)
+Feldarbeit im März und April 2019, Gespräche auf Pulaar mit Übersetzer. Alles [B: Durand], wenn nicht anders vermerkt. Die Arbeit beschreibt 2019, das Spiel beginnt 2010.
+
+**Garten**
+- Es gibt keine eigenen Parzellen, alles gehört der Gruppe. Gegossen wird morgens und nachmittags; „die Eifrigsten sind jeden Tag da“. Meist übernehmen das die Frauen aus dem Dorf, denn für die Lager ist der Weg weit (Karte: 5,6 bis 13 km).
+- Die Ernte wird an alle Frauen zum gleichen Preis verkauft, egal wie viel jede gearbeitet hat. Das stützt Billen gegen Alsobrook. Niemand wird bestraft oder belohnt. Passt zum Spiel: gleiche Körbe für alle.
+- Ein zweiter Garten nebenan gehört 20 Frauen und dem staatlichen Beratungsdienst ANCAR: Aubergine, Kohl, Futterpflanzen. Saatgut und Schulung kommen vom Dienst. 2010 vermutlich noch nicht da [U].
+- In der Regenzeit bauen einige daheim an: Bissap, Kuhbohne und Melonen, gern innerhalb eines Zauns.
+- Wüstendatteln werden zu Sirup, Seife und Bonbons; die Maschine gab die FAO. Die Zeit davor ist belegt als Sammeln und Verkauf der rohen Früchte. Für 2010 also Sirup von Hand [G].
+
+**Jahr**
+- Regenzeit Juli bis Oktober: leichter. Tümpel überall, Vieh nahe am Haus, viel Milch, Schulferien, die wandernden Herden kommen heim.
+- Danach blühen die Bäume; im ersten Monat der Trockenzeit reifen die wilden Früchte (wohl Jujube und Wüstendattel [G]).
+- Trockenzeit: schwer. Weite Wege, lange Schlangen am Brunnen, Futter muss dazugegeben werden.
+- Milch: 2 Liter je Kuh am Tag in der Regenzeit, unter 1 Liter in der Trockenzeit. In der Regenzeit wird zweimal am Tag gemolken, sonst einmal.
+
+**Tag und Woche**
+- Morgens Vieh tränken und hinaustreiben, Frühstück, gegen 8 Uhr Wasser holen. Gedränge am Brunnen 10–13 und 16–17 Uhr. Mittagessen erst am mittleren Nachmittag, abends wenig oder Reste. Vor der Nacht Tiere zählen, tränken, melken.
+- Dienstag ist Markt, Sonntag ruhiger.
+- Alte Frauen hüten Enkel, erzählen Geschichten, sammeln Holz und Früchte. Ihr Scherz: Ihre Hauptarbeit sei schlafen und mit den Enkeln raufen. Guter Ton für Besuch im Garten.
+
+**Brunnen**
+- Ein Wächter schreibt auf, wer kommt, und achtet darauf, dass niemand Wasser verschwendet. Die Pumpe läuft morgens bis etwa 12 Uhr und nachmittags. In großer Hitze fällt sie manchmal aus.
+- Wasser reist auf Eselkarren in gelben 20-Liter-Kanistern und in schwarzen Autoschläuchen. Eine Fuhre: 20 Kanister, also 400 Liter, reicht einer Familie 2–3 Tage.
+- Der Verbrauch „55 Liter am Tag, 44 wenn es kühler ist“ (Wächter) kann nicht für den ganzen Brunnen gelten; Einheit unklar [U]. Nicht verwenden.
+- Gebühr 6.000 Francs im Monat; Schmiedefamilien sind in der Trockenzeit befreit. Im Spiel weglassen (kein Geld).
+- **Für das Spiel:** Der Wächter wird eine Figur am Becken, Herden und Karren kommen zu den beiden Stoßzeiten. Wer vorher gießt, stört niemanden [G]. 2010 war es am Brunnen voller als 2019: Erst um 2016 kamen in der Gegend weitere Brunnen dazu.
+
+**Essen**
+- Früher Hirse und Milch, rund ein Dutzend Gerichte, am häufigsten Hirsecouscous mit Soße. Heute oft Reis, weil er nicht gestampft werden muss. Alte Frauen kochen die Hirsegerichte weiter, um sich zu erinnern.
+- Auf dem Markt: Reis aus dem Flusstal (maro Waalo), Hirse und Kuhbohnen aus dem Saloum, Maniok, Aubergine, Karotte und Süßkartoffel aus Richard Toll, grüner Tee aus China, selbst gebackene Krapfen (beignets) aus Mehl, Zucker und Öl, Erdnüsse.
+- Damit ist das 23. Gericht belegt: Krapfen vom Dienstagsmarkt, Zutaten ja, Mengen fehlen.
+- Die Großeltern bauten Kuhbohne, Bissap, Erdnuss, Mais und „déné“ (ein Kürbisgewächs) an, bis zur Dürre von 1972/73. Schöner Anlass für ein Beet der Erinnerung [G].
+
+**Was man sieht (Fotos in der Arbeit)**
+- Runder Wasserturm auf hohen Beinen, blassgelb mit türkisem Rand; sein Schatten fällt auf weiße und dunkle Buckelrinder mit langen Hörnern. Boden: gelber bis rötlicher Sand.
+- Zweirädrige Holzkarren mit grauen Eseln, gelbe Kanister, schwarze Schläuche, nasser dunkler Boden an der Zapfstelle.
+- Zelt oder Hütte aus Stroh auf krummen, grauen Ästen, dahinter Lehmhäuser und ein gelb-rotes Haus; breite Akazien.
+- Marktstoffe in kräftigem Grün, Orange, Rot, Blau und Violett, Kopftücher passend. Männer in langen Gewändern, blau, türkis, grün, weiß. Weiße Ziegen und Schafe mit dunklen Köpfen.
+- Futter für Ziegen: geringelte, blassgelbe Akazienschoten in einer Wanne.
+
+**Heikles:** Für die Gruppe brauchen viele Frauen die Erlaubnis des Mannes. Das gehört in einen Satz des Begleittexts, nicht in die Handlung [G].
+
+**Pulaar** aus der Arbeit: jom galle Familienoberhaupt, galle Hof, louma Wochenmarkt (französische Schreibung).
 
 NOCH OFFEN NACH DER ZWEITEN RUNDE
-1. Fördermenge und Beckengröße; für das Spiel reicht „eine Nacht füllt das Becken“ [G].
-2. Mengen für sechs Rezepte.
+1. Fördermenge und Beckengröße; auch Durand nennt nichts Brauchbares. Für das Spiel reicht „eine Nacht füllt das Becken“ [G].
+2. Mengen für sechs Rezepte (mit Krapfen sieben). Beste Quelle: Abdou Ka, „Manger à Widou Thiengoly (Nord-Sénégal), de l’abondance remémorée à la dépendance au marché“, Doktorarbeit 2016, mit einem Dutzend Hirse- und Milchgerichten.
 3. Pulaar-Namen für sechs Gemüse und die Bäume; Prüfung durch jemanden aus dem Ferlo.
-4. Genaues Gründungsjahr des Gartens in Widou: 2010 nennt nur ein Radiobeitrag [S: RTS, Suchtreffer, 248 Frauen]; TotalEnergies zählt Einnahmen seit 2011 [S].
-5. Grundriss: kein Plan gefunden, Anordnung bleibt Entwurf. Beetmaße aus C.
-6. Bilder um 2010 für Kleidung und Haus: CNRS-Archiv ansehen (nur als Vorlage, keine Bilder ins Repo).
+4. Genaues Gründungsjahr des Gartens in Widou (die Grüne Mauer begann hier im August 2008 [B: Durand]): 2010 nennt nur ein Radiobeitrag [S: RTS, Suchtreffer, 248 Frauen]; TotalEnergies zählt Einnahmen seit 2011 [S].
+5. Grundriss: kein Plan gefunden, Anordnung bleibt Entwurf. Beste Quelle: Léa Billen, „Des jardins féminins à l’ombre de la Grande Muraille Verte : une étude comparée des jardins polyvalents villageois. De Widou-Thiengoly, Mbar Toubab, Suer et Tessékéré (Louga, Sénégal)“, Masterarbeit 2014, 157 Seiten, ganz über diese Gärten. Dazu Adèle Cabrol, „L’influence de la Grande Muraille Verte sur le rôle socio-économique de la femme à Widou Thiengoly“, 2017. Beetmaße aus C.
+6. Bilder: für Kleidung, Brunnen, Karren und Haus jetzt gut (Durand, 2019). Aus dem Garten selbst fehlen sie. CNRS-Archiv ansehen (nur als Vorlage, keine Bilder ins Repo).
 
 QUELLEN DER ZWEITEN RUNDE (gelesen, lange Texte in Auszügen)
 FAO Crop Calendar, Senegal: https://cropcalendar.apps.fao.org/ (Daten über die Schnittstelle abgerufen)
@@ -186,7 +232,8 @@ My Gambia: https://www.my-gambia.com/mymagazine/traditional-recipe-latchiri/ und
 International Cuisine: https://www.internationalcuisine.com/ndambe/ und https://www.internationalcuisine.com/thiakry/
 Senego: https://senego.com/services/recettes-senegalaises
 CNRS, Bild des Brunnens: https://images.cnrs.fr/en/photo/20110001_1248
-Nicht lesbar (Sperre oder Abbruch): Sarah Durand, „La pluriactivité féminine à Widou Thiengoly dans le Ferlo sénégalais : quel rôle des femmes âgées dans l’organisation des activités ?“, Masterarbeit (Master 1), 2019, https://dumas.ccsd.cnrs.fr/dumas-02301456 (Titel aus der Suche); „L’alimentation des Peuls du Sénégal“, Autrepart 2008, RTS, Artikel von A. Ka, Rezeptheft des Gesundheitsministeriums.
+Sarah Durand, „La pluriactivité féminine à Widou Thiengoly dans le Ferlo sénégalais : quel rôle des femmes âgées dans l’organisation des activités ?“, Masterarbeit (Master 1), 2019, https://dumas.ccsd.cnrs.fr/dumas-02301456, Universität Paris Nanterre, 99 Seiten (als PDF gelesen)
+Nicht lesbar (Sperre oder Abbruch): „L’alimentation des Peuls du Sénégal“, Autrepart 2008, RTS, Artikel von A. Ka, Rezeptheft des Gesundheitsministeriums.
 
 AUSFÜHRLICHES DOSSIER (Stand Bericht „Gartenkulturen heute“, 26.12.2026; geschrieben für das Jahr 2013)
 
