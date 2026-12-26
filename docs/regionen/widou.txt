@@ -1,5 +1,5 @@
 STECKBRIEF, ENTWURF (26.12.2026)
-Arbeitskürzel: wid. Stand: Vorarbeit. Platz 1 der neuen Regionen (E40), als Nächstes nach Xochimilco.
+Arbeitskürzel: wid. Stand: Vorarbeit mit Bauplan und vorgezogener Fragerunde. Platz 1 der neuen Regionen (E40), als Nächstes nach Xochimilco.
 Kennzeichen: [B] belegt, Seite gelesen · [S] nur Suchtreffer, Seite nicht gelesen · [G] geschätzt oder eigene Idee · [U] ungeklärt. Es ist Vorarbeit (Phase 1 aus ABLAUF.md): keine Fragerunde, kein Bau.
 
 Idee: Ein Frauengarten im trockenen Weideland des Ferlo, Senegal, 2010. Alles Wasser kommt aus einem Tiefbrunnen, und auch die Herden müssen trinken.
@@ -18,6 +18,177 @@ Stand 26.12.2026: David hat die Empfehlungen grundsätzlich bestätigt (E41). Si
 4 Das Ende des echten Gartens erzählen? Empfehlung: ja, ein Satz im Gartenbuch.
 5 Wer spielt? Empfehlung: eine Frau der Montagsgruppe, die anderen kommen als Besuch.
 6 Pulaar-Sprüche, wenn niemand aus dem Ferlo prüft? Empfehlung: nur einzelne belegte Wörter, sonst Deutsch mit Hinweis; Ausnahme von E7 (Sprechblasen in der Landessprache), mit E41 bestätigt. NEU: Es gibt nun 18 ganze belegte Sätze, siehe Abschnitt G. David, 26.12.: Alle 18 kommen in die Sprechblasen. Die übrigen Sprüche nicht auf Deutsch, sondern in einer anderen Sprache des Landes; Wahl: Französisch (Begründung in G).
+
+BAUPLAN (26.12.2026, Entwurf; Abgleich mit Schema und Katalogen des Spiels, Stand v0.99)
+Alle Zahlen ohne Beleg sind [G]. Noch kein Spielcode. Startzeichen und Antworten auf die Fragerunde fehlen.
+
+1. Die ersten zehn Minuten
+Juli 2010. Der Zaun steht, das Becken ist voll, der Boden ist nackter Sand. Drei Beete, sechs Setzlinge von Bäumen, eine Matte im Schatten. Zuerst sät man Kuhbohnen in den ersten Regen. Im Oktober kommt die Nachricht: Die Saat aus Dakar ist da, die Zeit der Tropfschläuche beginnt.
+Ziel in einem Satz: „Teil das Wasser mit den Herden und leg jeder Frau der Gruppe einen Korb hin.“
+
+2. Gartenjahr
+Empfehlung: `jahrAb: 7`, das Jahr läuft vom 1. Juli bis 30. Juni und heißt 2010/11. Grund: Zwiebeln stehen von Oktober bis Mai im Beet. Beginnt das Jahr im Januar, zerschneidet der Jahreswechsel die Hauptzeit.
+**Vorsicht beim Bau:** Das Feld ist bisher nur für die Südhalbkugel gedacht. `mj()` dreht Monatsnamen in den Texten des Kerns um sechs Monate; in Widou wäre das falsch, denn der Juni ist hier wirklich heiß. Sonnenstand und Klimalisten rechnen über das echte Datum und sollten stimmen. Braucht einen Schalter und einen Rechentest auf 15° Nord.
+Gartentage bei `jahrAb: 7`: 1. Jul = 1 · 1. Aug = 32 · 1. Sep = 63 · 1. Okt = 93 · 1. Nov = 124 · 1. Dez = 154 · 1. Jan = 185 · 1. Feb = 216 · 1. Mär = 244 · 1. Apr = 275 · 1. Mai = 305 · 1. Jun = 336.
+
+3. Mechanik: Eine Nacht Wasser
+Regel ohne Region: Ein Speicher füllt sich nachts um eine feste Menge. Am Morgen teilen sich Beete und Tränke den Inhalt.
+| Größe | Wert |
+|---|--:|
+| Zufluss je Nacht | 300 l |
+| Becken am Anfang, nach Ausbau | 600 l, 1.200 l |
+| Tropfschlauch, Wirkungsgrad | 0,9; undicht 0,6 |
+| Gießkanne | 0,75 |
+| Mulch aus Stroh | 20 % weniger Bedarf |
+| Schattendach aus Matten | 25 % weniger Bedarf |
+
+Probe mit der Verdunstung von oben, mittlerem Kulturfaktor 0,85 und 18 m² Beet (drei Beete zu 4 × 1,2 m und Saatbeet), in Litern am Tag:
+| | Jul | Aug | Sep | Okt | Nov | Dez | Jan | Feb | Mär | Apr | Mai | Jun |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Beete mit Schlauch | 75 | 26 | 29 | 81 | 99 | 100 | 107 | 120 | 134 | 146 | 151 | 129 |
+| Beete mit Kanne | 90 | 31 | 35 | 97 | 118 | 120 | 128 | 144 | 161 | 175 | 181 | 155 |
+| Beete mit Schlauch und Mulch | 60 | 21 | 24 | 65 | 79 | 80 | 85 | 96 | 107 | 117 | 121 | 103 |
+| Wunsch der Tränke | 40 | 0 | 0 | 40 | 80 | 100 | 120 | 140 | 160 | 200 | 240 | 160 |
+| Bleibt für Beete | 260 | 300 | 300 | 260 | 220 | 200 | 180 | 160 | 140 | 100 | 60 | 140 |
+Ergebnis: Bis März reicht es mit dichten Schläuchen gerade, mit Kannen wird es im März knapp. Im April und Mai reicht es auch mit Mulch nicht für alle Beete. Dann erntet man rechtzeitig ab, lässt ein Beet ruhen oder gießt nur das Schattenbeet. Genau das beschreibt Billen. Bäume sind noch nicht eingerechnet: sechs Setzlinge zu 10 l alle drei Tage sind 20 l am Tag.
+- **Tränke satt:** Am nächsten Tag kommt Mist und ein Helfer nimmt eine Arbeit ab.
+- **Tränke halb leer:** weniger Mist, kein Helfer. Die Herde zieht weiter zur großen Tränke im Dorf. Kein Tier leidet.
+- **Schläuche:** werden alle paar Wochen undicht; Flicken ist ein Handgriff mit Aufgabe.
+- **Stoßzeiten** 10–13 und 16–17 Uhr: Karren und Herden sind zu sehen. Nur Bild, keine Strafe.
+- **Zuschauen und Mithilfe:** Der Garten teilt von selbst so, dass die Tränke zu drei Vierteln voll wird.
+Vorhandenes nutzen: `REG.water` mit `quellen` und `becken`, Wirkungsgrad der Geräte, Mulch, Mist aus `28n-nutztiere.js`, Aufgaben, Rahmen `ZWECK`. Neu: das Teilen, die Tränke, die fremde Herde.
+**Strom:** `can.power: false`. Das Wasser kommt mit Druck aus dem Turm, der Garten braucht keinen Strom.
+
+4. Zweck der Ernte: Körbe für die Gruppe
+Vorbild im Code: `28z-kisten.js` und `28zc-markt.js`. Alle vier Wochen ist Teiltag. Die Ernte wird in gleiche Körbe gelegt.
+Stufen nach Körben in einem Jahr: 7 „die Montagsgruppe“ · 15 „und die Großmütter“ · 25 „auch die Lager draußen“ · 40 „das ganze Dorf schaut vorbei“. Die Grenze ist das Wasser einer Nacht; größeres Becken, Mulch und Schatten schieben sie hinaus.
+Aus der Tontine wird ein Brauch ohne Geld: Zu jedem Teiltag ist eine andere Frau dran, und die Gruppe hilft ihr bei einem Wunsch (Zaun, Mangobaum, Schattendach, Karren).
+
+5. Grundriss
+Grundstück 14 × 12 m, Zaun ringsum aus Draht an krummen Astpfosten, Tor im Süden. Drei Fassungen sind gezeichnet (Skizze an David, nicht im Repo). Empfehlung A: Becken hinten in der Mitte, Leitung von Norden, dahinter jenseits des Zauns die Tränke; rechts drei Beete 4 × 1,2 m und ein Saatbeet 3 × 1 m im halben Schatten; links zwei Reihen Obstbäume im Abstand von rund 2,5 m; vorn der große Schattenbaum mit Matte; in den Ecken Baumschule sowie Mist und Stroh. Mitten der Bauteile (x nach Osten, z nach Süden): Becken −1 / −4,6 · Beete 3,8 / −3,4, −1,2 und 1,0 · Saatbeet 3,8 / 3,2 · Bäume −5,6 und −3,2 / −2,6, 0 und 2,6 · Matte −0,6 / 2,6 · Baumschule −4,9 / 4,9 · Mist 5,6 / −5,2.
+Echte Mangobäume brauchen mehr Platz als 2,5 m; im Spiel wird verkleinert.
+Neues Land: nach Osten, vier Abschnitte: Pfosten setzen, Draht spannen, Schlauch legen, Sand mit Mist mischen.
+
+6. Was jedes Teil tut
+Becken: Wasser teilen, schöpfen, an heißen Tagen Füße und Gesicht kühlen · Schläuche: tropfen, flicken · Tränke: Herden, Mist, Besuch · Saatbeet: Zwiebeln, Kohl und Tomaten anziehen · Baumschule: Akazien in kleinen Beuteln ziehen, im August abgeben · Matte unterm Baum: Tee, Teiltag, Pause · Mist- und Strohplatz: düngen, mulchen, Kompost · Zaun: prüfen, damit keine Ziege kommt · Bäume: Obst, Schatten, Windschutz.
+
+7. Was es hier nicht gibt, mit Satz für `grund`
+| Feld | Satz |
+|---|---|
+| rasen | Hier wächst Gras nur in der Regenzeit, und das fressen die Herden. |
+| strom | Der Garten braucht keinen: Das Wasser kommt mit Druck aus dem Wasserturm. |
+| hahn | Alles Wasser kommt nachts durch eine Leitung ins Becken. |
+| speicher | Regen fällt nur von Juli bis Oktober. Das Becken ersetzt die Tonne. |
+| huette | Werkzeug liegt in einer Kiste im Schatten. |
+| hecken | Der Zaun hält die Ziegen ab, dahinter stehen Akazien. |
+Weiter weg: Frost, Schnee, Vlies, Gewächshaus, Frühbeet, Igel, Schnecken als Plage, Teich, Regentonne, Roboter, Handy. Zuckerfest und Opferfest haben 2010/11 feste Daten, wandern aber jedes Jahr; siehe Frage 12.
+Ersatz für den Schneemann: bei Hitze Wasser aus der Schale über Kopf und Arme gießen.
+
+8. Pflanzen
+| Schon im Spiel (Schlüssel) | Neu zu zeichnen |
+|---|---|
+| Tomate T, Zwiebel Z, Aubergine e, Karotte C, Kartoffel P, Salat S, Okra è, Chili é, Melone W, Süßkartoffel ì, Kürbis Q, Grüne Bohne B, Mais l, Minze m | Kuhbohne, Wassermelone, bittere Aubergine (jaxatu), Bissap, Kohlkopf, Perlhirse, Erdnuss |
+Das sind 21 Kulturen, vergleichbar mit Xochimilco (18). Perlhirse und Erdnuss gehören zum Beet der Erinnerung. Mais, Minze, Kürbis und Süßkartoffel sind nicht für diesen Garten belegt, nur für die Gegend oder die Küche.
+Obst: Mango, Orange und Jujube neu; Limette aus der vorhandenen Zitrone als Vorlage. Wald: Gummi-Akazie, Wüstendattel und Schirmakazie neu, Baumkrone flach.
+Saatfenster in Gartentagen (aus Tabelle B): Kuhbohne 1–31, Bissap 1–46, Erdnuss 1–31, Wassermelone 1–62, Perlhirse 325–355, Zwiebel im Saatbeet 93–184, Kohl im Saatbeet 124–184, Karotte 138–184, Kartoffel 138–199, Bohne 138–168, Melone 124–215, Tomate 93–200, Aubergine 93–200, Salat 124–243, Okra 185–230 und 1–40 (die letzten vier Zeilen [G] aus „ganzjährig, am besten …“).
+**Hitze, nachgerechnet (26.12.2026).** Formel des Kerns (`heatDmg` in `40-simulation.js`) außerhalb des Spiels angewendet, mit den Monatsmitteln von Linguère und einer angenommenen Tagesstreuung von 2 °C. Ab Schaden 1 ist die Pflanze ganz verloren.
+| Kultur, Pflanzung | Grenze heute | Schaden | Grenze + 4 °C | Grenze + 7 °C |
+|---|--:|--:|--:|--:|
+| Tomate, 15. Okt | 34 | 1,7 | 0,1 | 0,0 |
+| Salat, 1. Dez | 29 | 2,4 | 0,7 | 0,1 |
+| Karotte, 20. Nov | 32 | 2,5 | 0,4 | 0,0 |
+| Kartoffel, 20. Nov | 30 | 2,9 | 0,7 | 0,1 |
+| Kohl (wie Schlüssel K), 15. Nov | 30 | 2,9 | 0,7 | 0,1 |
+| Grüne Bohne, 20. Nov | 32 | 1,5 | 0,1 | 0,0 |
+| Melone, 15. Nov | 38 | 0,1 | 0,0 | 0,0 |
+| Okra, 10. Jan | 42 | 0,0 | 0,0 | 0,0 |
+Ohne Änderung ginge also fast alles Gemüse ein, das in Widou nachweislich wächst. Zwiebel und Aubergine haben im Kern gar keine Hitzegrenze.
+Vorschlag: ein Feld `hitzeplus` im Paket hebt die Grenze für angepasste Sorten: + 7 °C für Salat, Kohl, Kartoffel und Karotte, + 4 °C für Tomate und Bohne. Dann gelingt die kühle Zeit, und ab April wird es von selbst zu heiß; das Schattenbeet verlängert um einige Wochen. Andere Regionen bleiben unverändert. Beim Bau im echten Spiel nachrechnen.
+
+9. Tiere
+Vögel (Rollen [G]): Senegalracke, Weißkehlspint, Wiedehopf, Rotschnabeltoko, Dotterweber, Alektoweber, Rotbauchglanzstar, Palmtaube, Kaptäubchen, Afrikasilberschnabel, Braunrücken-Goldsperling, Rotkopfwürger, Rußheckensänger, Rohrweihe (nur November bis März); dazu Kuhreiher bei den Rindern [G]. Das sind 15, die geforderte Zahl. Wiedehopf und Spint gibt es im Spiel ähnlich schon.
+Nützling: Marienkäfer. Laut: Grillen. Wilder Gast: eine Ziege durchs Zaunloch, dazu das Erdhörnchen, das Saat ausgräbt (als Plage im Lehrbuch genannt; eine Hörnchenart hat der Kern schon).
+Eigene Tiere: zwei Ziegen, später Hühner. Haustier: Hund. Fremde Herde: weiße und dunkle Buckelrinder, Schafe, Esel mit Karren.
+
+10. Figur, Pause, Klang, Farben
+Kleidung: langes Kleid, gemusterter Wickelrock, Kopftuch, Schleier, Flipflops; Männer weites langes Gewand, Turban. Werkzeug: kurze Hacke, grüne Gießkanne, Schale, Eimer.
+Pause: Tee in drei Runden, Kuhbohnen aus der Schale, Sauermilch, Wassermelone, Krapfen am Dienstag. Tee wird aus der Höhe eingegossen.
+Klang: ferne Pumpe, Rinder, Eselruf, Lachen, Wind im trockenen Gras, Grillen, Mörser am Morgen. Musik: Flöte und Laute (hoddu), drei eigene Weisen.
+Farben aus dem Farbtopf, ohne neue Töne: Hintergrund `creme`, Sand `lehm`, feuchte Erde `holz`, Becken `indigo`, Turm `ocker` und `meer`, Zaun `schiefer`, Bäume `oliv` und `waldgruen`, junge Blätter `maigruen`, Stoffe `zinnober`, `ocker`, `indigo`, `altrosa`, Himmel bei Staub `sand`.
+
+11. Jahr im Garten
+| Gartentag | Ereignis |
+|--:|---|
+| 10 | Erster Regen, alle säen |
+| 45 | Bäume pflanzen an der Grünen Mauer |
+| 80 | Die Herden sind da, viel Milch |
+| 100 | Die Saat aus Dakar ist da |
+| 145 | Wilde Früchte werden reif |
+| 160 | Bissap pflücken |
+| 215 | Große Ernte, Teiltag |
+| 255 | Mangoblüte, Staubwind |
+| 310 | Die heißesten Wochen, das Wasser ist knapp |
+| 345 | Stroh holen, Setzlinge gießen |
+
+12. Kapitel und Ziele (26)
+- **Erster Regen:** erste Saat · erste Kuhbohnen · ein Setzling in der Baumschule · Tränke zum ersten Mal voll · erster Besuch beim Tee
+- **Die Saat ist da:** Saatbeet anlegen · Zwiebeln verpflanzen · Schlauch flicken · Mist einarbeiten · erster Teiltag
+- **Körbe für alle:** sieben Körbe · erstes Gericht · Bissap trocknen · alle vier Wochen geteilt · fünfzehn Körbe
+- **Die lange Hitze:** ein Beet ruhen lassen · Schattenbeet · Mulch auf allen Beeten · kein Tag mit leerer Tränke im Mai · Stroh geholt
+- **Bäume brauchen Jahre:** zehn Setzlinge abgegeben · erste Limette · erste Mango · Beet der Erinnerung mit Hirse · zwölf Vögel · zweites Jahr
+
+13. Leute (Namen erfunden, im Senegal üblich)
+Kumba, Vorsitzende der Gruppe, zählt die Körbe · Penda, Großmutter, erzählt von Hirse und Tümpeln · Demba, Brunnenwächter mit Heft · Aissata, kommt mit dem Eselkarren aus einem Lager · Samba, Hirte, bringt Mist. Alle zeigen eigene Launen, niemand braucht Rettung.
+
+14. Sprache: wo die 18 Sätze sitzen, Beispiele fürs Französische
+| Anlass | Pulaar | Französisch, Vorschlag |
+|---|---|---|
+| Gruß | Jam waali? · Jam tan. | Bonjour, mes petites plantes. |
+| gießen | Ndiyam nani. | Goutte à goutte, ça suffit. |
+| Beet trocken | Leydi ndii leppaani. | Le sable a déjà tout bu. |
+| Becken leer | Ndiyam alaa. | Il faut attendre la nuit. |
+| Hitze | Hannde ne wuli no feewi. | Vite, à l’ombre ! |
+| kühle Zeit | Dabbunde arii. | Enfin un peu de fraîcheur. |
+| umgraben | Ko golle mawɗe. | Encore un petit coin. |
+| Pause | Fad ataaye! · Ndaa kaas maa. | Le premier verre est amer, le dernier est doux. |
+| Essen | Mi haarii. | Les niébés du jardin, rien de meilleur. |
+| säen | – | Allez, la pluie arrive. |
+| ernten | – | Un panier pour chacune. |
+| jäten | – | Ça, c’est pour la chèvre. |
+| Mist | – | Merci, les vaches. |
+| Schlauch flicken | – | Voilà, plus une goutte perdue. |
+| Läuse | – | Coccinelles, à table ! |
+| fertig | A jaaraama. | Ça, c’est fait. |
+Der Kern kennt 160 Anlässe. Rund 100 gelten hier. Vlies, Frost, Schnecken und Ähnliches werden trotzdem übersetzt, weil die Prüfung Vollständigkeit verlangt.
+
+15. Rezeptwahl
+23 Gerichte stehen in Abschnitt H. Vor dem Bau auf vier Personen umrechnen und in eigenen Worten schreiben. Warnhinweise: getrocknete Kuhbohnen ganz durchkochen, Wasser für Getränke abkochen, Milch erhitzen.
+
+16. Reihenfolge und Risiken
+Reihenfolge: `hitzeplus` und Gartenjahr mit Rechentests → erstes Bild → Wasser teilen → sieben Kulturen → Bäume → Herde und Karren → Paket, Sprache, Rezepte → Selbstabnahme.
+| Risiko | Gegenmittel |
+|---|---|
+| Gemüse geht im Modell durch die Hitze ein (nachgerechnet) | Feld `hitzeplus`, siehe Punkt 8 |
+| `jahrAb: 7` auf der Nordhalbkugel | Schalter für die Monatsnamen, Test |
+| Sand wirkt leer | Baumschatten, Spuren, Schläuche, Strohhaufen, Staublicht |
+| fremde Herde kostet Rechenzeit | höchstens sechs Rinder, nur jenseits des Zauns |
+| neue Weltgegend `westafrika` | Jahreszahlen für jeden Eintrag im Zeitkatalog nachtragen |
+
+17. FRAGERUNDE (vorgezogen; „wie empfohlen“ genügt)
+1 Grundriss A, B oder C? Empfehlung A: Man sieht Wasser, Beete und Bäume getrennt.
+2 Beginn im Juli mit dem ersten Regen oder im Oktober mit der Saat? Empfehlung Juli: Es beginnt leicht und grün, die Knappheit kommt später.
+3 Wie streng ist das Wasser? a) sanft, nur im Mai knapp b) wie gerechnet, ab April knapp c) immer knapp. Empfehlung b.
+4 Wer verteilt? a) jeden Morgen von Hand b) einmal einstellen, gilt bis zur Änderung. Empfehlung b, sonst wird es lästig.
+5 Wasserturm sichtbar hinter dem Zaun? In Xochimilco wolltest du den Hintergrund ohne Kulisse. Empfehlung: ja, aber nur Turm und Tränke, direkt am Zaun, sonst nichts.
+6 Herde wirklich zeigen? Empfehlung: vier bis sechs Rinder zu den Stoßzeiten.
+7 Bäume: 2010 nur kniehohe Setzlinge, dazu ein alter Schattenbaum? Empfehlung ja.
+8 Wie schnell wachsen sie? Empfehlung: echte Jahre; Limette trägt im dritten, Mango im vierten Jahr, jedes Jahr ein sichtbarer Schritt.
+9 Wer spielt? Empfehlung: Frau der Montagsgruppe als Vorschlag, Aussehen frei wählbar wie überall.
+10 Haustier: Hund, Ziege oder keines? Empfehlung: eine zahme junge Ziege, wenn der Aufwand passt, sonst Hund.
+11 Musik: ruhige Flöte oder fröhlicher Marktklang? Empfehlung: Flöte und Laute, dienstags etwas Markt.
+12 Religion: Gruß, Zuckerfest und Opferfest zeigen? Empfehlung: Gruß ja, dazu ein Fest am Ende des Fastens mit Essen und neuen Kleidern, sonst nichts.
+13 Stimmung: Früher Morgen mit staubigem Licht oder klarer blauer Himmel? Empfehlung: warmes, blasses Morgenlicht, in der Regenzeit klar und grün.
+14 Hast du Bilder, die du magst, oder etwas, das auf keinen Fall vorkommen soll?
 
 NACHGETRAGEN AM 26.12.2026
 Klima Linguère (nächste Station), Vergleich Matam
@@ -161,10 +332,10 @@ Alltag: Fisch, getrocknet oder geräuchert, kommt auch im Ferlo auf den Tisch; e
 | 18 | Bissapblätter mit Okra | Schritte [B: My Gambia], Mengen fehlen |
 | 19 | Fester Brei (ñiiri) mit Soße | Gericht belegt [B: Lehrbuch], Mengen fehlen |
 | 20 | Bissapgetränk | Zutaten [B: Wikipedia, Senegalese cuisine], Mengen fehlen |
-| 21 | Hirse mit Erdnuss und Baobab (ngalakh) | wie 20 |
+| 21 | Hirse mit Erdnuss und Baobab (ngalakh) | Mengen für 6–8: 250 g Hirsegrieß, 125 g Erdnussmus, 125 g Zucker, 100 g Baobabpulver [B: Senego] |
 | 22 | Tee in drei Runden (ataaye) | Ablauf [B: Senego], Mengen fehlen |
 | 23 | Krapfen vom Markt (beignets) | Zutaten [B: Durand], Mengen fehlen |
-Damit haben 11 Gerichte volle Mengen, 5 haben Anteile, 7 fehlen noch. Mindestens 22 sind nötig. Gerichte aus Gambia, Mali und Niger sind Nachbarküche und werden im Kochbuch so genannt. Das Rezeptheft des senegalesischen Gesundheitsministeriums ist der beste Nachschub, die Seite brach jedes Mal ab.
+Damit haben 12 Gerichte volle Mengen, 5 haben Anteile, 6 fehlen noch. Mindestens 22 sind nötig. Gerichte aus Gambia, Mali und Niger sind Nachbarküche und werden im Kochbuch so genannt. Das Rezeptheft des senegalesischen Gesundheitsministeriums ist der beste Nachschub, die Seite brach jedes Mal ab.
 
 I. Alltag der Frauen nach Sarah Durand (PDF von David, ganz ausgewertet am 26.12.2026)
 Feldarbeit im März und April 2019, Gespräche auf Pulaar mit Übersetzer. Alles [B: Durand], wenn nicht anders vermerkt. Die Arbeit beschreibt 2019, das Spiel beginnt 2010.
@@ -228,7 +399,7 @@ Kurzer Artikel mit einem Foto aus dem Garten in Widou vom 8. März 2014. Alles [
 
 NOCH OFFEN NACH DER ZWEITEN RUNDE
 1. Fördermenge und Beckengröße; auch Durand nennt nichts Brauchbares. Für das Spiel reicht „eine Nacht füllt das Becken“ [G].
-2. Mengen für sechs Rezepte (mit Krapfen sieben). Beste Quelle: Abdou Ka, „Manger à Widou Thiengoly (Nord-Sénégal), de l’abondance remémorée à la dépendance au marché“, Doktorarbeit 2016, mit einem Dutzend Hirse- und Milchgerichten.
+2. Mengen für sechs Rezepte. Beste Quelle: Abdou Ka, „Manger à Widou Thiengoly (Nord-Sénégal), de l’abondance remémorée à la dépendance au marché“, Doktorarbeit 2016, mit einem Dutzend Hirse- und Milchgerichten.
 3. Pulaar-Namen für sechs Gemüse und die Bäume; Prüfung durch jemanden aus dem Ferlo.
 4. Gründungsjahr: erledigt, 2010 [B: Billen 2016].
 5. Grundriss: kein Plan gefunden, aber ein Foto der Baumreihen (Abschnitt J); Beete und Becken bleiben Entwurf. Beste Quelle: Léa Billen, „Des jardins féminins à l’ombre de la Grande Muraille Verte : une étude comparée des jardins polyvalents villageois. De Widou-Thiengoly, Mbar Toubab, Suer et Tessékéré (Louga, Sénégal)“, Masterarbeit 2014, 157 Seiten, ganz über diese Gärten. Kürzer und nur über diesen Garten: Abdou Ka, „Le jardin polyvalent de Widou : une organisation de femmes dans un réseau globalisé“, Les Cahiers de l’Observatoire International Homme-Milieux Tessékéré, Nr. 3, 2013, S. 57–63. Dazu Adèle Cabrol, „L’influence de la Grande Muraille Verte sur le rôle socio-économique de la femme à Widou Thiengoly“, 2017. Beetmaße aus C.
@@ -245,6 +416,7 @@ Prynne und Paul, Food Composition Table for The Gambia, 2011, Anhang 3: https://
 FAO, Sorghum and millets in human nutrition, Rezeptanhang: https://www.fao.org/4/t0818e/t0818e0k.htm
 My Gambia: https://www.my-gambia.com/mymagazine/traditional-recipe-latchiri/ und https://www.my-gambia.com/mymagazine/recipe_bissap-side-sauce/
 International Cuisine: https://www.internationalcuisine.com/ndambe/ und https://www.internationalcuisine.com/thiakry/
+Senego, Ngalakh: https://senego.com/ngalakh-senegalais-savourez-cette-recette-traditionnelle-de-paques-aux-arachides-et-millet_1537912.html
 Senego: https://senego.com/services/recettes-senegalaises
 CNRS, Bild des Brunnens: https://images.cnrs.fr/en/photo/20110001_1248
 Sarah Durand, „La pluriactivité féminine à Widou Thiengoly dans le Ferlo sénégalais : quel rôle des femmes âgées dans l’organisation des activités ?“, Masterarbeit (Master 1), 2019, https://dumas.ccsd.cnrs.fr/dumas-02301456, Universität Paris Nanterre, 99 Seiten (als PDF gelesen)
