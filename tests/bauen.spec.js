@@ -200,6 +200,14 @@ test('Teich anlegen über den Schuppen: Art und Größe wählen, Platz antippen,
   expect(errors).toEqual([]);
 });
 
+test('Mehrere Teiche: jeder mit eigenen Tieren und Algen, Frösche trotz Goldfischen nebenan, höchstens drei, Löschen und Laden lassen die anderen in Ruhe', async () => {
+  const p = rechner(), r = await p.jetzt((q) => window.__E(q), `(() => { const o = {}; st.day = 60; CMD.pond(null); let F = null; for (let x = -6; x < 6 && !F; x += 0.25) for (let z = -4; z < 6 && !F; z += 0.25) F = pondSpotAt(x, z, 'klein'); CMD.pond({ x: F.x, z: F.z, size: 'klein', kind: 'fisch' }); o.fisch = (st.year += 2, pondAmph(200)); CMD.pond({ x: -2.2, z: 2.6, size: 'klein', kind: 'natur' }, 'neu'); st.year += 2; o.beide = pondAmph(200);
+    o.platz = [!!pondSpotAt(F.x, F.z, 'klein', 'neu'), !!pondSpotAt(F.x, F.z, 'klein', 'pond')]; for (let d = 190; d < 204; d++) { st.day = d; CMD.act('fishfeed', 'pond'); } resim(); o.alg = [pondAlg(GARD.pond, 204) > 0.3, pondAlg(GARD.ponds[0], 204) < 0.1];
+    CMD.pond({ x: 2.4, z: 2.6, size: 'klein', kind: 'natur' }, 'neu'); CMD.pond({ x: 4, z: 0, size: 'klein', kind: 'natur' }, 'neu'); o.ids = teiche().map(teichId); CMD.pond(null, 'pond'); o.rest = teiche().map(teichId); window.__api.save(); return o; })()`);
+  expect(r.fisch).toBeLessThan(0.2); expect(r.beide).toBe(1); expect(r.platz).toEqual([false, true]); expect(r.alg).toEqual([true, true]); expect(r.ids).toEqual(['pond', 'pond2', 'pond3']); expect(r.rest).toEqual(['pond2', 'pond3']);
+  expect(await p.neuLaden().jetzt((q) => window.__E(q), 'teiche().map((q) => [teichId(q), q.x, q.kind])')).toEqual([['pond2', -2.2, 'natur'], ['pond3', 2.4, 'natur']]);
+});
+
 test('Naturteich: Frösche ziehen zur Laichzeit ein und fressen Schnecken; Fischteich: zu viel Futter macht grünes Wasser', async () => {
   const page = rechner();
   const r = await page.evaluate(() => {

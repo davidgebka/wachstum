@@ -41,7 +41,10 @@ const CMD = {
   dogCorner() { const [x, z] = dogCornerSpot(); GARD.dogCorner = { x: +x.toFixed(2), z: +z.toFixed(2) }; resim(); },
   // Vogelscheuche aufstellen oder umsetzen (frischt die Wirkung auf), null = abbauen; Kleidung nur zum Ansehen
   // Teich anlegen, umsetzen (x, z), Art wechseln oder zuschütten (null)
-  pond(o) { if (!o) GARD.pond = null; else { const p = GARD.pond, d = today(); GARD.pond = { x: o.x, z: o.z, size: o.size || (p && p.size) || 'mittel', kind: o.kind || (p && p.kind) || 'natur', y: p ? p.y : st.year, d: p ? p.d : d, ky: p && (!o.kind || o.kind === p.kind) ? p.ky : st.year, kd: p && (!o.kind || o.kind === p.kind) ? p.kd : d, fountain: !!(p && p.fountain) }; } applyGarden(false); },
+  // id: welcher Teich (ohne: der erste), 'neu': ein weiterer
+  pond(o, id) { const L = teiche(), i = id === 'neu' ? L.length : Math.max(0, L.findIndex((q) => teichId(q) === (id || 'pond')));
+    if (!o) L.splice(i, 1); else if (i < TEICHMAX) { const p = L[i], d = today(), frei = p ? teichId(p) : TEICHIDS.find((k) => !teichVon(k)); L[i] = Object.assign({ x: o.x, z: o.z, size: o.size || (p && p.size) || 'mittel', kind: o.kind || (p && p.kind) || 'natur', y: p ? p.y : st.year, d: p ? p.d : d, ky: p && (!o.kind || o.kind === p.kind) ? p.ky : st.year, kd: p && (!o.kind || o.kind === p.kind) ? p.kd : d, fountain: !!(p && p.fountain) }, frei !== 'pond' ? { id: frei } : {}); }
+    GARD.pond = L[0] || null; if (L.length > 1) GARD.ponds = L.slice(1); else delete GARD.ponds; applyGarden(false); },
   hedge(side, kind) { const o = (GARD.hedges || []).filter((H) => H.s !== side); if (kind) o.push({ s: side, k: kind, y: st.year, d: today() }); GARD.hedges = o.length ? o : undefined; if (!kind) ACTS = ACTS.filter((e) => !(e.t === 'hedgecut' && e.b === 'h' + side)); applyGarden(false); },
   power(o) { GARD.power = sanPower(o); resim(); },
   shedKit(k) { if (k) GARD.shed.kit = sanKit(k); else delete GARD.shed.kit; if (amHaus()) schuppenAnsHaus(); shedTick(); resim(); },
@@ -50,7 +53,7 @@ const CMD = {
   bedNew(x, z, nx, nz) { if (GARD.beds.length >= MAXBEDS) return null; pushUndo(); packGarden(); const s = Object.assign(neuesBeet(), { x, z, nx, nz, cells: Array.from({ length: nx * nz }, () => ['.', 1, []]) }); GARD.beds.push(s); applyGarden(false); goal('bauen'); return s.id; },
   treeMove(id, x, z) { const t = treeById(id); if (!t) return false; pushUndo(); t.x = x; t.z = z; applyGarden(false); return true; },
   bath(o) { GARD.bath = o ? { x: o.x, z: o.z } : null; applyGarden(false); },
-  pondKind(kind) { const p = GARD.pond; if (!p || p.kind === kind) return; p.kind = kind; p.ky = st.year; p.kd = today(); resim(); },
+  pondKind(kind, id) { const p = id ? teichVon(id) : GARD.pond; if (!p || p.kind === kind) return; p.kind = kind; p.ky = st.year; p.kd = today(); resim(); },
   scare(x, z) { if (x == null) GARD.scare = null; else GARD.scare = { x, z, y: st.year, d: today(), hat: GARD.scare ? GARD.scare.hat : 0, coat: GARD.scare ? GARD.scare.coat : 0 }; resim(); },
   scareDress(coat, hat) { if (!GARD.scare) return; GARD.scare.coat = coat; GARD.scare.hat = hat; save(); },
   dekoAdd(k, x, z, r) { if (typeof DEKO_KAT === 'undefined' || !DEKO_KAT[k]) return null; const list = Array.isArray(GARD.deko) ? GARD.deko.slice() : []; const id = 'dk' + Date.now().toString(36).slice(-4) + Math.floor(Math.random() * 99); list.push({ id, k, x, z, r: r || 0 }); GARD.deko = list; if (typeof updDeko === 'function') updDeko(); save(); return id; },

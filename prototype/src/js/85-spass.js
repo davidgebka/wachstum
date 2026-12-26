@@ -28,8 +28,9 @@ const GLOSS = [
   ['mumien', /mumien|faule früchte/i, 'Fruchtmumien: eingetrocknete, faule Früchte am Baum. Aus ihnen kommt im Frühjahr der Pilz zurück.'],
   ['leim', /leimring|ameisen/i, 'Leimring: ein Klebeband um den Stamm. Ameisen kommen nicht mehr hoch und können die Läuse nicht mehr gegen Marienkäfer verteidigen.'],
   ['schutt', /schutt/i, 'Schutt: Reste eines abgerissenen Hauses. Ganze Ziegel und Bretter kommen zur Seite, daraus werden Beetkanten.'],
+  REG.wind ? ['wind', new RegExp(REG.wind.n, 'i'), REG.wind.t] : null,
   ['laeuse', /läuse/i, 'Blattläuse: Ein Wasserstrahl spült sie ab. Marienkäfer und Meisen fressen sie auch.']
-];
+].filter(Boolean);
 const glossOf = (txt) => GLOSS.find((g) => g[1].test(txt));
 // zwei Tage lang steht die Erklärung als „Neu:“ direkt an der Aufgabe
 const glossNew = (txt) => {

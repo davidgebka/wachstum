@@ -6,7 +6,7 @@ NWARE.entenei = { n: 'Enteneier', e: 'Entenei', art: 'ente', z: (n) => n + (n ==
 NZIEL.push(['nt_ente', 'Watschelparade', 'Laufenten sind eingezogen', 'ente'], ['nt_fuehr', 'Im Gänsemarsch', 'Die Enten in ein Beet geführt', 'ente'], ['nt_schneck', 'Schneckenpolizei', 'Die Enten waren in einem Jahr zehnmal in den Beeten', 'ente']);
 // Wasser für die Enten: nächster Punkt am Teich oder Bach
 const entenWasser = (x, z) => {
-  const L = []; if (GARD.pond) { const [w, d] = pondWD(), p = GARD.pond; L.push({ x: p.x, z: p.z, rx: w / 2 - 0.25, rz: d / 2 - 0.2, art: 'teich', n: Math.max(0, Math.hypot(Math.max(0, Math.abs(x - p.x) - w / 2), Math.max(0, Math.abs(z - p.z) - d / 2))) }); }
+  const L = []; teiche().forEach((p) => { const [w, d] = pondWD(p); L.push({ x: p.x, z: p.z, rx: w / 2 - 0.25, rz: d / 2 - 0.2, art: 'teich', n: Math.max(0, Math.hypot(Math.max(0, Math.abs(x - p.x) - w / 2), Math.max(0, Math.abs(z - p.z) - d / 2))) }); });
   if (GEL.bach) L.push({ x: bachX(z), z, rx: 0.12, rz: 0.9, art: 'bach', n: Math.max(0, Math.abs(x - bachX(z)) - BACHB) }); return L.sort((a, b) => a.n - b.n)[0] || null;
 };
 const entenSalat = kat('entenSalat', { S: 1, E: 1, F: 0.6, K: 0.5 }); // was sie jung anknabbern

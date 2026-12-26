@@ -9,7 +9,7 @@ const shedFits = (size) => {
   const hit = (cx, cz, hw, hd) => cx + hw > x0 && cx - hw < x1 && cz + hd > z0 && cz - hd < z1;
   if (BEDS.some((b) => hit(b.x, b.z, b.w / 2 + 0.04, b.d / 2 + 0.04))) return false;
   if (GARD.trees.concat(waldListe()).some((t) => hit(t.x, t.z, 0.15, 0.15))) return false;
-  if (GARD.pond) { const [w, d] = pondWD(); if (hit(GARD.pond.x, GARD.pond.z, w / 2 + 0.1, d / 2 + 0.1)) return false; }
+  if (teiche().some((p) => { const [w, d] = pondWD(p); return hit(p.x, p.z, w / 2 + 0.1, d / 2 + 0.1); })) return false;
   return [GARD.heap, GARD.heap2].every((h) => !h || !hit(h.x, h.z, 0.45, 0.45));
 };
 // Ginge die Länge in diesem Garten jemals? Das Grundstück lässt sich höchstens auf GARD.land.d verlängern; was nie geht, steht gar nicht zur Wahl

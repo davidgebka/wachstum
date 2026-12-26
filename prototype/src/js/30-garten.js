@@ -1,6 +1,8 @@
 // ---------- Garten und Beete ----------
 // Der Garten ist ein Datensatz (GARD): Rasenfläche, Standort, Obstbäume, Schuppen, Kompost und Beete mit ihren Feldern.
 // Daraus entstehen BEDS und cells; Bearbeiten ändert GARD und baut neu.
+// Teiche des Gartens (42-teich.js): der erste in GARD.pond, weitere in GARD.ponds
+const TEICHMAX = 3, TEICHIDS = ['pond', 'pond2', 'pond3'], teiche = () => [GARD.pond].concat(GARD.ponds || []).filter(Boolean), teichId = (p) => p.id || 'pond', teichVon = (id) => teiche().find((p) => teichId(p) === id) || null;
 const CELL = 0.3, RD = 1.15;
 const SOIL = {
   hoch: { lbl: 'Hochbeet', wc: 40, n0: 12, minr: 0.11, h: 0.4, note: 'Kompostfüllung: viel Stickstoff, trocknet schnell' },
@@ -121,7 +123,8 @@ const sanGard = () => {
   // Haustiere: GARD.pets; ein alter Stand mit GARD.dog bringt seinen Hund als erstes Tier mit, „kein Hund“ (false) wird zur leeren Liste
   sanPetsGard(g);
   // Teich (42-teich.js): Lage, Größe, Art und seit wann
-  { const p = g.pond; g.pond = p && typeof p === 'object' ? { x: fin(p.x, -16, 16, 0), z: fin(p.z, -16, 16, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain } : null; }
+  { const teich = (p, i) => (p && typeof p === 'object' ? Object.assign({ x: fin(p.x, -16, 16, 0), z: fin(p.z, -16, 16, 0), size: ['klein', 'mittel', 'gross'].includes(p.size) ? p.size : 'mittel', kind: p.kind === 'fisch' ? 'fisch' : 'natur', y: Math.round(fin(p.y, 2000, 2200, 2026)), d: Math.round(fin(p.d, 1, 366, 1)), ky: Math.round(fin(p.ky, 2000, 2200, fin(p.y, 2000, 2200, 2026))), kd: Math.round(fin(p.kd, 1, 366, fin(p.d, 1, 366, 1))), fountain: !!p.fountain }, TEICHIDS.indexOf(p.id) > 0 || i ? { id: TEICHIDS.includes(p.id) ? p.id : TEICHIDS[i] } : {}) : null), da = {};
+    const T = [g.pond].concat(Array.isArray(g.ponds) ? g.ponds : []).slice(0, TEICHMAX).map(teich).filter((p) => p && !da[teichId(p)] && (da[teichId(p)] = 1)); g.pond = T[0] || null; if (T.length > 1) g.ponds = T.slice(1); else delete g.ponds; }
   { const seen = {}; g.hedges = (Array.isArray(g.hedges) ? g.hedges : []).filter((H) => H && ['N', 'W', 'O', 'S'].includes(H.s) && !seen[H.s] && (seen[H.s] = 1)).map((H) => ({ s: H.s, k: HEDGE[H.k] ? H.k : 'wild', y: Math.round(fin(H.y, 2000, 2200, 2026)), d: Math.round(fin(H.d, 1, 366, 1)) })); if (!g.hedges.length) delete g.hedges; }
   if (GEL.bach && g.ost != null) g.ost = fin(g.ost, 1.1, Math.max(1.1, g.lawn.w - 8), OST0); else delete g.ost; // Abstand des Bachs vom Ostrand (29-gelaende.js)
   if (g.zaun && typeof g.zaun === 'object') g.zaun = { y: Math.round(fin(g.zaun.y, 2000, 2200, 2026)), d: Math.round(fin(g.zaun.d, 1, 366, 1)) }; else delete g.zaun; // Zaun gegen wilde Gäste (67b-wildschwein.js)

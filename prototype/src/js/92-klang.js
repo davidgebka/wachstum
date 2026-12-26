@@ -117,7 +117,7 @@ const musEnv = () => {
   const eve = Math.max(0, Math.min(1, typeof eveK !== 'undefined' ? eveK : 0));
   const q = typeof dI === 'function' ? dI(Math.floor(st.day)) : 0;
   const tmax = typeof WX !== 'undefined' && WX && WX.tmax ? (WX.tmax[q] ?? 18) : 18;
-  const storm = !!(typeof WX !== 'undefined' && WX && WX.storm && WX.storm[q]);
+  const storm = windAm(Math.floor(st.day)) || !!(typeof WX !== 'undefined' && WX && WX.storm && WX.storm[q]);
   const hot = !rain && !snow && tmax >= 29;
   const frost = !rain && !snow && tmax <= 3;
   const snowAmt = Math.max(snow, cover * 0.7);

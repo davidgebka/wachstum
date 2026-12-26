@@ -69,7 +69,8 @@ const thinkTick = (t) => {
   if (CAT.m.visible) c.push(['cat', 3]); if (HUM.some((m) => m.visible)) c.push(['bee', 2]); if (BIRDS.some((B) => B.m.visible)) c.push(['bird', 1.5]);
   if (hr >= 5 && hr < 10) c.push(['mor', 1.2]); if (hr >= 19) c.push(['eve', 1.2]);
   if (meadowAvg() > MOWH) c.push(['tall', 2.5]);
-  lastThought = sayV('th_' + wpick(c)); say(lastThought, 4200);
+  if (windAm(d)) c.push(['wind', 4]);
+  { const k = wpick(c); lastThought = k === 'wind' ? REG.wind.say[Math.floor(Math.random() * REG.wind.say.length)] : sayV('th_' + k); } say(lastThought, 4200);
 };
 // Kamera folgt der Figur nur, wenn der Folgen-Knopf aktiv ist (F1)
 const following = () => isCozy() && !eveOn && !!st.follow && !folgeP;

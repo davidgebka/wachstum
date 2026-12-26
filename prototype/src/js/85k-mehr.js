@@ -22,7 +22,7 @@ const bauenItems = () => {
       darf('baeume') && GARD.trees.length < 6 && baumArten().length ? ['Obstbaum pflanzen', GARD.trees.length + ' von 6 Bäumen · ' + (treePlantTime(d) ? 'jetzt ist Pflanzzeit' : 'Standort frei wählen'), run(() => treeChoose())] : null,
       darf('baeume') && waldArten().length ? ['Baum ohne Obst pflanzen', waldListe().length ? waldListe().length + ' von ' + WALDMAX + ' Bäumen' : 'Schatten, Laub und Tiere: ' + waldArten().slice(0, 3).map(waldName).join(', '), run(() => waldDialog())] : null,
       darf('baeume') && GIBT.hecken && (GARD.hedges || []).length < 4 ? ['Hecke pflanzen', 'Windschutz, Lebensraum und Laub', run(() => hedgeDialog())] : null,
-      !GARD.pond && GIBT.teich && darf('teich') ? ['Teich anlegen', 'Frösche, Libellen und kühles Mikroklima', run(() => pondDialog())] : null,
+      teiche().length < TEICHMAX && GIBT.teich && darf('teich') ? [GARD.pond ? 'Weiteren Teich anlegen' : 'Teich anlegen', GARD.pond ? teiche().length + ' von ' + TEICHMAX + ' · Frösche und Goldfische vertragen sich nur in getrennten Teichen' : 'Frösche, Libellen und kühles Mikroklima', run(() => pondDialog())] : null,
       STR ? ['Samenbombe werfen', bombNein(d) || 'Blumen für den kahlen Streifen am Zaun, sie locken Bestäuber an', run(() => bombWerfen()), !!bombNein(d)] : null,
       !GARD.bath ? ['Wasserschale aufstellen', 'Tränke für Vögel und Insekten', run(() => bathPlaceStart())] : null,
       GIBT.igel && darf('natur') && !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => CMD.pile())] : null,

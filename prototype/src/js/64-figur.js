@@ -502,7 +502,7 @@ const blockers = () => {
   );
   if (GARD.heap2) out.push(['r', GARD.heap2.x, GARD.heap2.z, 0.58, 0.58]);
   if (GARD.pile) out.push(['c', GARD.heap.x + 0.75, GARD.heap.z + 0.05, 0.34]);
-  if (GARD.pond) { const [w, d] = pondWD(); out.push(['r', GARD.pond.x, GARD.pond.z, w / 2 + 0.08, d / 2 + 0.08]); }
+  teiche().forEach((p) => { const [w, d] = pondWD(p); out.push(['r', p.x, p.z, w / 2 + 0.08, d / 2 + 0.08]); });
   nutzStellen().forEach((o) => out.push(['r', o.x, o.z, o.b / 2 + 0.12, o.t / 2 + 0.12]));
   if (GARD.scare) out.push(['c', GARD.scare.x, GARD.scare.z, 0.2]);
   if (GARD.bath) out.push(['c', GARD.bath.x, GARD.bath.z, 0.2]);

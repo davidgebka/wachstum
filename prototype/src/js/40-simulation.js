@@ -80,7 +80,7 @@ const genWX = (year, loc) => {
   const rain = new Float32Array(368), et0 = new Float32Array(368), tmax = new Float32Array(368);
   const dry0 = year === Y0 && loc === 'ulm' ? 188 : 160 + Math.floor(rnd() * 70), dryL = year === Y0 && loc === 'ulm' ? 18 : 8 + Math.floor(rnd() * 14);
   if (year === Y0 && loc === 'ulm') seed = 2026;
-  if (L.clim) { const w = wxMonths(L.clim, rnd); return realOver(w, rw); } // Standort mit Monatswerten (39-klima.js)
+  if (L.clim) { const w = wxMonths(L.clim, rnd); if (L.clim.wind) windWetter(w, L.clim.wind, year * 101 + L.lat * 1000 | 0); return realOver(w, rw); } // Standort mit Monatswerten (39-klima.js)
   for (let d = 1; d <= 366; d++) {
     const s = Math.sin(2 * Math.PI * (d - 110) / 365), dry = d >= dry0 && d <= dry0 + dryL, a = rnd(), b2 = rnd(), c2 = rnd();
     rain[d] = !dry && a < 0.36 + 0.06 * s ? -Math.log(1 - b2 * 0.995) * (4.2 + 2.8 * Math.max(0, s)) * L.r : 0;
@@ -101,6 +101,7 @@ const genWX = (year, loc) => {
 // Gemessenes Wetter (Open-Meteo) über das Beispielwetter legen, soweit es reicht
 const realOver = (w, rw) => {
   const { rain, et0, tmax, tmin, hum } = w;
+  if (rw && w.wind) for (let d = 1; d <= rw.to; d++) w.wind[d] = 0; // gemessene Tage bringen keinen Wind mit
   if (rw) for (let d = 1; d <= 366; d++) { const g = (a) => (a && a[d - 1] != null ? a[d - 1] : null); if (g(rw.rain) != null) rain[d] = g(rw.rain); if (g(rw.tmax) != null) tmax[d] = g(rw.tmax); if (g(rw.et0) != null) et0[d] = g(rw.et0); if (g(rw.tmin) != null) tmin[d] = g(rw.tmin); if (g(rw.hum) != null) hum[d] = g(rw.hum); }
   return Object.assign(w, { real: !!rw, realTo: rw ? rw.to : 0, fcTo: rw && rw.fc ? rw.fc : 0 });
 };
@@ -403,7 +404,7 @@ const rechneJahr = (o) => {
     }
     beds.forEach((b, bi) => { const lf = leaf[d] && leaf[d].some((e) => e.b === b.id); b._kp = kp * (hosts[bi][0] && hosts[bi][1] ? 1.35 : 1) + (b._spr ? SPRKP : 0); b._lf = lf; b._jt = !!jaet[d] && jaet[d].some((e) => e.b === b.id); });
     list.forEach((c, q) => {
-      const b = c.b, cap = c.wc, pi = phaseIdx(c, d), KT = b._hk && b._hk.th ? b._hk : null, et0 = KT ? KT.et[d] : (b.y0 > 0 ? etTag * HANGET : etTag) * (b._hd ? (b._hs ? 0.8 : 0.65) : 1);
+      const b = c.b, cap = c.wc, pi = phaseIdx(c, d), KT = b._hk && b._hk.th ? b._hk : null, et0 = KT ? KT.et[d] : (b.y0 > 0 ? etTag * HANGET : etTag) * (b._hd ? (b._hs ? 0.8 : 0.65) : WX.wind ? windF(b, d) : 1);
       const mu = c.mulch || gmUntil[b.id] >= d; if (KT && KT.rinne) thRinneTag(b, d, heute, W, N, q, cap);
       if (pi < 0) { ukGeh(q, b, d, 0, mu); const ev = et0 * (mu ? 0.15 : 0.35) * Math.min(1, W[q] / (0.5 * cap)); W[q] = Math.max(0, W[q] - ev); sev[q] = 0; return; }
       const p = c.plan[pi], k = p.k, g = SS(p.a, p.m, d), uw = ukGeh(q, b, d, g, mu);
@@ -476,7 +477,7 @@ const rechneJahr = (o) => {
   if (o.bed == null) {
     for (let d = 0; d < NSTART; d++) { tankA[d] = Math.min(160, capAt(NSTART)); capA[d] = capAt(NSTART); }
     const NS = NW ? nutzSim() : null; if (SIM) SIM.nutz = NS;
-    SIM = { nutz: NS, nutzEv: NW ? NW.ev : null, beck: BK ? beckA : null, spr: sprB, tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, boar: boars, dog: ddigs, mark: dmarks, pond: pondSim() };
+    SIM = { nutz: NS, nutzEv: NW ? NW.ev : null, beck: BK ? beckA : null, spr: sprB, tank: tankA, cap: capA, crack: crackNew, tap: tapA, from: fromA, kp: kpA, sp: spA, nEnd: list.map((c, q) => N[q]), heap: heapSim(), cat: digs, boar: boars, dog: ddigs, mark: dmarks, pond: pondSim(GARD.pond), teich: Object.fromEntries(teiche().map((p) => [teichId(p), pondSim(p)])) };
   }
   simVer++;
   return yf;

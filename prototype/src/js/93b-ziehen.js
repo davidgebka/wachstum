@@ -11,7 +11,7 @@ const schiebFuer = (h) => {
   if (k === 'tonne') return tankMass().frei ? () => tankPlaceStart(tankArtK()) : THAUS ? null : () => toast(tankFest(), null, null, 6000, true);
   if (k === 'robo' || k === 'robost') return GARD.robo ? () => roboPlatz(GARD.robo.k, true) : null;
   if (k === 'weg') { wegNimm(); return () => wegSchieb(); }
-  return n && nutzVon(n[1]) ? () => nutzPlaceStart(n[1]) : { scare: () => scarePlaceStart(), pond: () => pondPlaceStart(GARD.pond.size, GARD.pond.kind), bath: () => bathPlaceStart() }[k] || null;
+  return n && nutzVon(n[1]) ? () => nutzPlaceStart(n[1]) : { scare: () => scarePlaceStart(), pond: () => teichZieh(k), pond2: () => teichZieh(k), pond3: () => teichZieh(k), bath: () => bathPlaceStart() }[k] || null;
 };
 const handGreif = (e) => {
   const f = schiebFuer(hitAt(e.offsetX, e.offsetY)); if (!f) return; const g = groundAt(e.offsetX, e.offsetY); if (!g) return;

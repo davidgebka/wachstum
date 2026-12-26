@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.97",
-    "generatedAt": "2026-12-26T13:58:36.016Z",
+    "version": "0.98",
+    "generatedAt": "2026-12-26T14:03:52.391Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -14175,6 +14175,17 @@
           "N": "hang",
           "S": "klippe"
         }
+      },
+      "wind": {
+        "n": "Tramontana",
+        "aus": "N",
+        "t": "Tramontana: kalter, trockener Nordwind aus den Bergen, vor allem von Herbst bis Frühling. Der Himmel ist klar, der Boden trocknet schneller aus. Eine Mauer oder Hecke im Norden hält ihn ab.",
+        "say": [
+          "Senti che tramontana!",
+          "Con la tramontana si vede lontano.",
+          "La tramontana asciuga tutto.",
+          "Meglio stare dietro il muro oggi."
+        ]
       },
       "waterCap": 1200,
       "roofCatch": 0.8,

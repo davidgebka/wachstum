@@ -451,3 +451,13 @@ test('Regionen-Paket: Saatfenster und Vögel kommen aus Süddeutschland', async 
   expect(r.win).not.toContain('moench');
   expect(r.sum.length).toBeGreaterThan(5);
 });
+
+test('Wind in Ligurien: kühl, klar und trocken im Winterhalbjahr, die Monatsmittel bleiben; Hecke im Norden oder Mauer halten ihn ab, anderswo weht nichts', async () => {
+  const s = rechner({ region: 'lig' }), r = await s.jetzt((q) => window.__E(q), `(() => { const o = { zahl: 0, sommer: 0, nass: 0 }, W = [], alt = KLIMA.imperia.wind, L = LOCS.imperia.clim, mit = L.wind;
+    for (let y = 2001; y < 2021; y++) { const w = genWX(y, 'imperia'); W.push(w); for (let d = 1; d <= 365; d++) if (w.wind[d]) { o.zahl += 1 / 20; if (d > 152 && d < 244) o.sommer += 1 / 20; if (w.rain[d] >= 0.5) o.nass++; } }
+    delete L.wind; const m = (F) => W.map((w, i) => F(w) - F(genWX(2001 + i, 'imperia'))).reduce((a, b) => Math.max(Math.abs(a), Math.abs(b)), 0); const sum = (k) => (w) => { let q = 0; for (let d = 1; d <= 366; d++) q += w[k][d]; return q / 366; }; o.diff = ['tmax', 'tmin', 'et0', 'rain'].map((k) => m(sum(k))); L.wind = mit;
+    const b = BEDS.find((q) => mauerW(q) === 0), d = Array.from(WX.wind).indexOf(1); o.offen = windF(b, d); GARD.hedges = [{ s: 'N', k: 'zypresse', y: st.year - 4, d: 100 }]; o.hecke = windF(b, d); GARD.hedges = [{ s: 'S', k: 'zypresse', y: st.year - 4, d: 100 }]; o.falsch = windF(b, d); const x = BEDS.find((q) => mauerW(q) > 0); o.mauer = x ? windF(x, d) : 0.8; st.day = d; updDate(); o.zeile = document.querySelector('#dateLine') ? 1 : 0; o.bald = windBald(d - 2) === d; return o; })()`);
+  expect(r.zahl).toBeGreaterThan(10); expect(r.zahl).toBeLessThan(45); expect(r.sommer).toBeLessThan(r.zahl * 0.12); expect(r.nass).toBe(0); r.diff.forEach((v) => expect(v).toBeLessThan(0.12));
+  expect(r.offen).toBe(1); expect(r.hecke).toBeLessThan(0.85); expect(r.falsch).toBe(1); expect(r.mauer).toBeLessThan(0.9); expect(r.bald).toBe(true);
+  expect(await rechner({}).jetzt((q) => window.__E(q), 'windAm(20) || windBald(20) || !!WX.wind')).toBe(false);
+});

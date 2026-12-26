@@ -159,6 +159,8 @@ wege: [
   },
   jahr: 1990, welt: 'mittelmeer', robo: {}, // Roboter gab es noch nicht
   monobloc: true,
+  wind: { n: 'Tramontana', aus: 'N', t: 'Tramontana: kalter, trockener Nordwind aus den Bergen, vor allem von Herbst bis Frühling. Der Himmel ist klar, der Boden trocknet schneller aus. Eine Mauer oder Hecke im Norden hält ihn ab.',
+    say: ['Senti che tramontana!', 'Con la tramontana si vede lontano.', 'La tramontana asciuga tutto.', 'Meglio stare dietro il muro oggi.'] },
   hedges: ['rosmarin', 'oleander', 'zypresse', 'tot'],
   well: 'pozzo',
   werkzeug: 'terrakotta',

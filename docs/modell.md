@@ -185,6 +185,10 @@ Gilt nur für Regionen mit `gelaende.innen` und `treibhaus`, bisher Island.
 - **Das Bild hat keine Tageszeit:** Gerechnet wird in ganzen Tagen, gezeigt wird immer etwa anderthalb Stunden nach dem Höchststand. Bei „Spielen“ dauert ein Tag 20 Sekunden, ein Wechsel von Tag und Nacht würde flackern. Regionen mit `scene.uhr` (Südisland: 18 Uhr) zeigen das ganze Jahr diese Uhrzeit; der Himmel wird dann nach dem Sonnenstand hell oder dunkel (`dunkelK`, `85h-strom.js`). Auf Ernte, Licht am Beet und Arbeit hat das keinen Einfluss.
 - Jahreszeiten sind Namen statt fester Tage (`47-jahreszeiten.js`), damit der Frühling in Genua früher beginnt als in Ulm.
 
+**Wind (`39b-wind.js`, bisher Ligurien):** Die Tramontana weht vor allem von Spätherbst bis Frühlingsanfang, kalt und trocken bei klarem Himmel (belegt). Häufigkeit je Ort (etwa 15 bis 30 Tage im Jahr, bei Genua am meisten) und Wirkung sind geschätzt: 40 % mehr Verdunstung, 3 bis 3,5 °C kühler, Laub bleibt trocken. Die übrigen Tage gleichen das aus, die Monatsmittel ändern sich nicht. Eine Trockenmauer im Rücken oder eine Hecke auf der Windseite nimmt 70 % der Mehrverdunstung weg, bis zehn Heckenhöhen weit (dass Hecken 5 bis 10 Höhen weit die Verdunstung senken, ist belegt). Gemessenes Wetter bringt keinen Wind mit.
+
+**Mehrere Teiche:** höchstens drei. Für den Garten zählt der am besten besiedelte; Goldfische stören nur im eigenen Teich.
+
 ## 4. Obstbäume
 
 Ein Baum hat Alter, fünf Astgruppen und vier Werte, die ins nächste Jahr tragen: Wuchsreiz, Schorf im Falllaub, Wicklerbestand, Monilia. `treeYear` (`45-baum.js`) rechnet daraus Tag für Tag ein Jahr.
@@ -385,6 +389,10 @@ Alles wird im Browser erzeugt. Die Weisen sind für das Spiel geschrieben und zi
 - Gurke: https://www.plantura.garden/gemuese/gurken/gurken-ausgeizen. Paprika: https://www.gartenakademie.sachsen.de/download/12_Fachtext_Paprika_GWH_Soe.pdf, https://www.gartenjournal.net/koenigsbluete. Kürbis: https://www.gartenjournal.net/kuerbis-ausgeizen
 - Wurmhumus: https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/balkon-und-garten/pflege/duengung/24146.html, https://wikifarmer.com/library/de/article/was-ist-wurmkompost-verschiedene-arten-und-wie-man-sie-ueberwacht
 - Stützen und Ausdünnen: https://www.gartenjournal.net/apfelbaum-abstuetzen, https://www.schwaebische.de/regional/ostalb/ellwangen/jetzt-muss-ausgeduennt-werden-275440
+
+**Wind**
+- Tramontana: https://www.meteoweb.eu/2012/11/la-tramontana-il-famoso-vento-ligure-che-accompagna-i-travasi-di-aria-fredda-padana-verso-il-golfo-di-genova-portando-persino-la-neve-sulle-coste/161575/
+- Hecken: https://pure.mpg.de/pubman/item/item_1773312_4/component/file_3047949/Annalen-Meteorologie-27-1992-146.pdf, https://noe.gv.at/noe/Agrarstruktur-Bodenreform/Bodenschutzanlagen_(Windschutzhecken__Mehrnutzenhecken).html
 
 **Mischkultur**
 - Brooker et al. (2015): *New Phytologist* 206.

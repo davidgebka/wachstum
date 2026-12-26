@@ -1,14 +1,25 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.97",
+  "version": "0.98",
   "datum": "2026-12-26",
   "neu": [
-    "Verschieben geht überall gleich: antippen, „Verschieben“, dann ziehen und loslassen. Grün zeigt, wo es hinpasst",
-    "Am Rechner reicht gedrückt halten und ziehen",
-    "Eigene Wege: unter Bauen, Beete & Boden einfach über den Boden ziehen. Jeder Garten hat seine eigenen Beläge",
-    "Wege lassen sich antippen, verlängern, verschieben und wegnehmen. Die Figur geht lieber auf ihnen"
+    "Süddeutschland: Trägt ein Apfel- oder Birnbaum schwer, stell rechtzeitig Stützen unter die Äste, sonst bricht einer",
+    "Ausgeizen in der Nahansicht geht jetzt auch bei Gurke, Paprika und Kürbis, jeweils zu ihrer Zeit",
+    "Wurmfarm neben dem Kompost: alle drei Monate ein kräftiger Dünger für drei Beete",
+    "Ligurien: An kalten, klaren Tagen weht die Tramontana und trocknet die Beete aus. Mauer oder Hecke im Norden helfen",
+    "Bis zu drei Teiche: So haben Goldfische und Frösche jeder ihren eigenen"
   ],
   "frueher": [
+    {
+      "version": "0.97",
+      "datum": "2026-12-26",
+      "neu": [
+        "Verschieben geht überall gleich: antippen, „Verschieben“, dann ziehen und loslassen. Grün zeigt, wo es hinpasst",
+        "Am Rechner reicht gedrückt halten und ziehen",
+        "Eigene Wege: unter Bauen, Beete & Boden einfach über den Boden ziehen. Jeder Garten hat seine eigenen Beläge",
+        "Wege lassen sich antippen, verlängern, verschieben und wegnehmen. Die Figur geht lieber auf ihnen"
+      ]
+    },
     {
       "version": "0.96",
       "datum": "2026-12-26",

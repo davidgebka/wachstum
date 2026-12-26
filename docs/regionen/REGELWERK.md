@@ -83,6 +83,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 ### Schalter
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
+| `wind` | freiwillig | Kalter, trockener Wind der Gegend (`39b-wind.js`): Name, Windseite, Erklärung, Gedanken der Figur in ihrer Sprache. Wie oft er weht, steht am Standort (`KLIMA…wind`, Windlagen je Monat) |
 | `strom` | freiwillig | Woher der Strom kommt: `solar` Module auf dem Dach mit Akku (Standard), `netz` fester Anschluss am Haus. Gar keinen Strom gibt es mit `can.power: false`. Abfrage nur über `stromArt()` |
 | `water` | ja, darf erben | Wasserquellen und Gießgeräte mit Wirkungsgrad; `art: bach` oder `hydrant` ersetzt das Leitungswasser als zweite Quelle, `becken` (Liter, offene m²) ist ein Überlaufbecken oberhalb des Speichers |
 | `tanks` | ja, darf erben | Regenspeicher von Anfang an (Katalog `TANKART`), der erste steht im Startgarten; alle anderen ab Jahr 2. `[]` = hier gibt es keinen |

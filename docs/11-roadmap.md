@@ -223,7 +223,7 @@ Grundlage sind die Punkte 95 bis 128 in [spieletest-7.md](spieletest-7.md). Von 
 
 **Ziehen und eigene Wege (`v0.97`) ✅:** Verschieben geht überall gleich: antippen, „Verschieben“, ziehen, loslassen; am Rechner auch gedrückt halten und direkt ziehen (`93b-ziehen.js`). Die Kamera bleibt dabei stehen, Fest-Hängendes nennt den Grund. Eigene Wege unter Bauen → Beete & Boden (`29w-wege.js` Regeln, `85zd-wege.js` Bild und Bedienung), Beläge je Region im Feld `wege`, gespeichert in `GARD.wege`.
 
-**Kleine Ideen 1 (`v0.98`) ✅:** Stützen unter schwer tragende Äpfel und Birnen (I26), Ausgeizen auch bei Gurke, Paprika und Kürbis (I18), Wurmfarm mit Wurmhumus (I8).
+**Kleine Ideen (`v0.98`) ✅:** Stützen unter schwer tragende Äpfel und Birnen (I26), Ausgeizen auch bei Gurke, Paprika und Kürbis (I18), Wurmfarm mit Wurmhumus (I8), Tramontana in Ligurien (I17), bis zu drei Teiche (8).
 
 **Später:** ganz eigener Garten von Grund auf (112). **So lassen:** Aufgaben unten (105), Wasser am Glasdach (128).
 
@@ -233,7 +233,6 @@ Von David am 23.12. so eingeordnet, noch ohne Termin.
 | Nr. | Idee | Wann |
 |---|---|---|
 | **I15** | **Mehr Haustiere** (Kaninchen, Nashornkäfer im Terrarium), Rassen, Pflegeaufgaben | später |
-| **I17** | **Wind:** Tramontana in Ligurien kühlt und trocknet | später |
 | **I20** | **Eigener Malstil je Region**, etwa Holzschnitt in Japan, Aquarell in Ligurien | erst nach der neuen Palette |
 | **I21** | **Regionswechsel ohne Neuladen** der Seite | später |
 | **I22** | **Leistung am Handy:** Pflanzen früher vereinfachen, Tafeln nur in einer Auflösung | nur bei Rucklern |
