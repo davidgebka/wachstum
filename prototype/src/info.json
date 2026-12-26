@@ -1,16 +1,28 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.94",
+  "version": "0.95",
   "datum": "2026-12-26",
   "neu": [
-    "Jeder Garten sagt jetzt gleich, worum es geht: beim Ankommen, oben bei den Aufgaben und auf der Weltkarte. Aufgaben für dein Ziel tragen eine kleine Fahne.",
+    "Am Handy sind Tempo und Modus oben je ein Knopf. Ein Tipp klappt darunter die Auswahl auf. Steht die Zeit, ist der Knopf farbig.",
+    "Jeder Garten sagt gleich, worum es geht: beim Ankommen, oben bei den Aufgaben und auf der Weltkarte.",
     "Wichtiges bleibt stehen: Ein Zettel am Rand des Gartens wartet, bis du ihn schließt. Alles zum Nachlesen liegt im Briefkasten bei den Aufgaben.",
-    "Das Tutorial begleitet dich in kurzen Kapiteln durch die erste Saison, dazwischen spielst du frei. Unter „Was du schon kannst“ im Menü lässt sich jedes Kapitel wiederholen.",
-    "Neue Spiele: Du suchst deine Figur gleich am Anfang aus. Die Weltkarte öffnet sich am Ende der ersten Saison. Wer schon mehrere Gärten hat, behält sie.",
-    "Das Vogelbuch hat einen eigenen Reiter im Gartenbuch, und die Suche findet es.",
-    "Ab und zu ein Hinweis auf etwas, das du noch nie benutzt hast, höchstens einer je Sitzung."
+    "Das Tutorial begleitet dich in kurzen Kapiteln durch die erste Saison. Unter „Was du schon kannst“ im Menü lässt sich jedes Kapitel wiederholen.",
+    "Neue Spiele: Du suchst deine Figur gleich am Anfang aus, und die Weltkarte öffnet sich am Ende der ersten Saison.",
+    "Das Vogelbuch hat einen eigenen Reiter im Gartenbuch."
   ],
   "frueher": [
+    {
+      "version": "0.94",
+      "datum": "2026-12-26",
+      "neu": [
+        "Jeder Garten sagt jetzt gleich, worum es geht: beim Ankommen, oben bei den Aufgaben und auf der Weltkarte. Aufgaben für dein Ziel tragen eine kleine Fahne.",
+        "Wichtiges bleibt stehen: Ein Zettel am Rand des Gartens wartet, bis du ihn schließt. Alles zum Nachlesen liegt im Briefkasten bei den Aufgaben.",
+        "Das Tutorial begleitet dich in kurzen Kapiteln durch die erste Saison, dazwischen spielst du frei. Unter „Was du schon kannst“ im Menü lässt sich jedes Kapitel wiederholen.",
+        "Neue Spiele: Du suchst deine Figur gleich am Anfang aus. Die Weltkarte öffnet sich am Ende der ersten Saison. Wer schon mehrere Gärten hat, behält sie.",
+        "Das Vogelbuch hat einen eigenen Reiter im Gartenbuch, und die Suche findet es.",
+        "Ab und zu ein Hinweis auf etwas, das du noch nie benutzt hast, höchstens einer je Sitzung."
+      ]
+    },
     {
       "version": "0.93",
       "datum": "2026-12-26",

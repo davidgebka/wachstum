@@ -418,8 +418,23 @@ const TEMPO = [['Pause', '<path d="M8 5v14M16 5v14"/>'], ['Spielen', '<path d="M
 const tempoN = () => { const s = holdSp == null ? st.speed : holdSp; return czSkip || s >= 1 ? 2 : s > 0 ? 1 : 0; };
 let tempoWar = -1;
 $('#tempoBtn').innerHTML = TEMPO.map(([n, z], i) => '<button data-t="' + i + '" aria-label="' + n + '" title="' + n + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + z + '</svg></button>').join('');
-const tempoZeig = () => { const n = tempoN(); if (n === tempoWar) return; tempoWar = n; $('#tempoBtn').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === n)); };
-$('#tempoBtn').onclick = (e) => { const b = e.target.closest('[data-t]'); if (!b) return; const n = +b.dataset.t; if (czSkip) czSkipStop(); holdSp = null; setSpeed([0, st.realCal ? REALSPEED : 0.05, 1][n]); };
+// Am Handy je ein Knopf für Tempo und Modus; darunter klappt die Auswahl auf (Spieletest 9, Punkt 136). Tipp daneben, Esc oder noch ein Tipp auf den Knopf schließt.
+const klappEl = $('#klapp'), klappBox = klappEl.firstElementChild; let klappVon = null, klappT = 0;
+const klappZu = () => { clearTimeout(klappT); if (klappVon) { klappVon.setAttribute('aria-expanded', 'false'); if (!klappEl.classList.contains('satz')) klappVon.focus({ preventScroll: true }); } klappVon = null; klappEl.hidden = true; klappEl.classList.remove('satz'); };
+const klappAuf = (b, h, run) => {
+  if (!klappEl.hidden && klappVon === b && !klappEl.classList.contains('satz')) { klappZu(); return; }
+  klappZu(); klappVon = b; klappBox.innerHTML = h; klappEl.hidden = false; b.setAttribute('aria-expanded', 'true');
+  const r = b.getBoundingClientRect(); klappBox.style.top = r.bottom + 6 + 'px'; klappBox.style.left = Math.max(12, Math.min(r.left, innerWidth - klappBox.offsetWidth - 12)) + 'px';
+  if (run) { run(klappBox); const a = klappBox.querySelector('[aria-current]') || klappBox.querySelector('button'); if (a) a.focus({ preventScroll: true }); }
+};
+const klappSatz = (b, t) => { klappAuf(b, '<p role="status">' + esc(t) + '</p>'); klappEl.classList.add('satz'); b.setAttribute('aria-expanded', 'false'); klappT = setTimeout(klappZu, 1800); }; // kurze Antwort, der Garten bleibt bedienbar
+klappEl.onclick = (e) => { if (e.target === klappEl) klappZu(); }; addEventListener('resize', () => { if (!klappEl.hidden) klappZu(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !klappEl.hidden) { e.stopImmediatePropagation(); klappZu(); } }, true);
+const tempoEin = $('#tempoEin'), svgT = (z) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + z + '</svg>';
+const tempoSetz = (n) => { if (czSkip) czSkipStop(); holdSp = null; setSpeed([0, st.realCal ? REALSPEED : 0.05, 1][n]); };
+tempoEin.onclick = () => klappAuf(tempoEin, '<div class="mdL">' + TEMPO.map(([n, z], i) => '<button class="mdB" data-t="' + i + '"' + (i === tempoN() ? ' aria-current="true"' : '') + '>' + svgT(z) + '<b>' + n + '</b></button>').join('') + '</div>', (el) => el.querySelectorAll('[data-t]').forEach((b) => { b.onclick = () => { const n = +b.dataset.t; klappZu(); tempoSetz(n); klappSatz(tempoEin, ['Zeit angehalten', 'Zeit läuft', 'Zeit läuft schnell'][n]); }; }));
+const tempoZeig = () => { const n = tempoN(); if (n === tempoWar) return; tempoWar = n; tempoEin.innerHTML = svgT(TEMPO[n][1]); tempoEin.classList.toggle('steht', !n); tempoEin.dataset.n = n; tempoEin.setAttribute('aria-label', 'Tempo: ' + TEMPO[n][0] + '. Antippen zum Ändern'); $('#tempoBtn').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === n)); };
+$('#tempoBtn').onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) tempoSetz(+b.dataset.t); };
 const czTempoMark = () => { document.querySelectorAll('.tempo button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skip ? !!czSkip : !czSkip && +x.dataset.s === st.speed)); tempoZeig(); };
 // Zeit für einen Dialog anhalten (Samentüten, Gießfrage, Jahresbilanz): Ist man fertig, läuft sie im Tempo von vorher weiter.
 // Wer selbst ein Tempo wählt, hebt das Anhalten auf.
@@ -465,8 +480,9 @@ const STUFEN = [['watch', 'Zuschauen', '<circle cx="6.500" cy="16" r="4"/><circl
 const modeZeig = () => { const k = stufeOf(), n = STUFEN.findIndex((q) => q[0] === k), b = $('#modeBtn');
   if (b.dataset.k !== k) { b.dataset.k = k; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STUFEN[n][2] + '</svg><span>' + STUFEN[n][1] + '</span>'; } b.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Antippen zum Wechseln'); };
 const modeZu = (k) => (k === 'plan' && !darf('planen') ? stufWort(NEUES.planen.s) : frei({ watch: 'zuschauen', hilf: 'zuschauen', plan: 'planen' }[k]) || k === 'cozy' ? '' : 'Kommt im Tutorial');
-const modeDialog = () => (benutzt('modus'), modal('<h2 id="dlgT">Wer macht was?</h2><div class="mdL">' + STUFEN.map(([k, n, z]) => { const da = k === stufeOf(), zu = modeZu(k); return '<button class="mdB" data-md="' + k + '"' + (da ? ' aria-current="true"' : '') + (zu ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + z + '</svg><span><b>' + n + '</b><small>' + esc(MODUSSATZ[k]()) + '</small>' + (zu ? '<small class="mdZu">' + zu + '</small>' : '') + '</span></button>'; }).join('') + '</div>',
-  (el) => el.querySelectorAll('[data-md]').forEach((b) => { b.onclick = () => { dlg.close(); setStufe(b.dataset.md, true); modeZeig(); }; })));
+const modeListe = () => '<div class="mdL">' + STUFEN.map(([k, n, z]) => { const da = k === stufeOf(), zu = modeZu(k); return '<button class="mdB" data-md="' + k + '"' + (da ? ' aria-current="true"' : '') + (zu ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + z + '</svg><span><b>' + n + '</b><small>' + esc(MODUSSATZ[k]()) + '</small>' + (zu ? '<small class="mdZu">' + zu + '</small>' : '') + '</span></button>'; }).join('') + '</div>';
+const modeRun = (zu) => (el) => el.querySelectorAll('[data-md]').forEach((b) => { b.onclick = () => { zu(); setStufe(b.dataset.md, true); modeZeig(); }; });
+const modeDialog = () => { benutzt('modus'); if (schmal.matches) klappAuf($('#modeBtn'), modeListe(), modeRun(klappZu)); else modal('<h2 id="dlgT">Wer macht was?</h2>' + modeListe(), modeRun(() => dlg.close())); };
 $('#modeBtn').onclick = modeDialog;
 const updModeSeg = () => { modeZeig(); const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
 // ---------- Charakter-Editor ----------

@@ -74,14 +74,17 @@ test('Rangfolge: Menü deckt die Schublade ab, Meldung steht oben, feste Knöpfe
   await expect.poll(async () => { const t = await r('#toast'); return t.y > n.y + n.height && t.y + t.height < m.y; }).toBe(true);
   await page.tap('#objMenu .omX'); await expect(page.locator('.sideTabs')).toBeVisible(); await expect(page.locator('#away')).toBeVisible(); expect(errors).toEqual([]);
 });
-test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo und Wetter; Pause, Spielen und Schnell sind drei Knöpfe, der aktive ist markiert', async ({ page }) => {
-  const errors = await open(page, { raffer: 4, stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox(), tempo = () => page.evaluate(() => window.__st.speed), b = (i) => page.locator('#tempoBtn [data-t="' + i + '"]'), an = page.locator('#tempoBtn [aria-pressed=true]');
-  const n = await r('#weltBtn'), h = await r('#czHome'), t = await r('#tempoBtn'), w = await r('#dateLine');
+test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo und Wetter; Tempo und Modus sind je ein Knopf, der nach unten aufklappt', async ({ page }) => {
+  const errors = await open(page, { raffer: 4, stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox(), tempo = () => page.evaluate(() => window.__st.speed), ein = page.locator('#tempoEin'), feld = page.locator('#klapp'), wahl = async (i) => { await ein.tap(); await page.locator('#klapp [data-t="' + i + '"]').tap(); };
+  const n = await r('#weltBtn'), h = await r('#czHome'), t = await r('#tempoEin'), w = await r('#dateLine');
   expect(Math.abs(n.y + n.height / 2 - h.y - h.height / 2)).toBeLessThan(2); expect(n.x + n.width).toBeLessThan(h.x); expect(t.y).toBeGreaterThanOrEqual(n.y + n.height); expect(w.x).toBeGreaterThan(t.x + t.width);
-  await expect(an).toHaveAttribute('data-t', '0'); const war = [];
-  for (const q of [1, 2, 0]) { await b(q).tap(); war.push(await tempo()); await expect(an).toHaveAttribute('data-t', String(q)); } expect(war).toEqual([0.05, 1, 0]);
+  await expect(page.locator('#tempoBtn')).toBeHidden(); await expect(ein).toHaveClass(/steht/); const war = [];
+  for (const q of [1, 2, 0]) { await wahl(q); war.push(await tempo()); await expect(ein).toHaveAttribute('data-n', String(q)); await expect(feld).toContainText(['Zeit angehalten', 'Zeit läuft', 'Zeit läuft schnell'][q]); } expect(war).toEqual([0.05, 1, 0]);
+  // aufgeklappt: was gilt, ist markiert; ein Tipp daneben, noch einer auf den Knopf oder Esc schließt und ändert nichts
+  await ein.tap(); await expect(feld.locator('[aria-current]')).toHaveText('Pause'); const f = await r('#klapp > div'); expect(f.y).toBeGreaterThanOrEqual(t.y + t.height); await page.touchscreen.tap(200, 600); await expect(feld).toBeHidden();
+  await page.tap('#modeBtn'); await expect(feld.locator('.mdB')).toHaveCount(4); await expect(page.locator('#dlg')).toBeHidden(); await page.keyboard.press('Escape'); await expect(feld).toBeHidden(); expect(await page.evaluate(() => [window.__api.stufe(), window.__st.lvl, window.__st.speed])).toEqual(['cozy', 'garden', 0]);
   // auch beim Zuschauen bleibt die Zeit stehen, wenn man sie anhält
-  await stufe(page, 'watch'); await expect.poll(tempo).toBe(0.05); await b(0).tap(); await page.waitForTimeout(4000); expect(await tempo()).toBe(0);
+  await stufe(page, 'watch'); await expect.poll(tempo).toBe(0.05); await wahl(0); await page.waitForTimeout(4000); expect(await tempo()).toBe(0);
   await page.click('#czViewTog'); const az = () => page.evaluate(() => window.__st.az), a = await az(); await page.tap('#vLinks'); await expect.poll(az).not.toBe(a); expect(errors).toEqual([]);
 });
 

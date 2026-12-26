@@ -217,6 +217,8 @@ Grundlage sind die Punkte 95 bis 128 in [spieletest-7.md](spieletest-7.md). Von 
 
 **K4, An die Hand nehmen (`v0.94`) ✅:** Jeder Garten nennt sein Ziel beim Ankommen, oben bei den Aufgaben und auf der Weltkarte; Aufgaben dafür tragen dasselbe Zeichen, jede erreichte Stufe bekommt einen Dank (114). Wichtiges steht als Zettel am Rand, bis man ihn schließt, und liegt danach im Briefkasten (115). Das Tutorial begleitet in Kapiteln durch die erste Saison, danach öffnet sich die Weltkarte (106). Die Figur sucht man gleich beim Start aus (100). Vögel haben einen eigenen Reiter mit Zähler (102). Hinweise auf nie Benutztes, höchstens einer je Sitzung (107). Code: `85y-zettel.js`, `85z-einmal.js`. **Offen gelassen:** neue Kleidung als Belohnung mit „Anprobieren“, Frostwarnung als Zettel (steht als Aufgabe da).
 
+**Spieletest 9 (`v0.95`):** 135 Xochimilco öffnet sich nach dem Düngen wieder, das Probespiel speichert und lädt jeden Garten neu (`v0.93.1`) ✅. 136 Tempo und Modus sind am Handy je ein Knopf zum Aufklappen ✅. Nicht entschieden: 129, 130, 133 (Spieletest 8) und 134.
+
 **Später:** ganz eigener Garten von Grund auf (112). **So lassen:** Aufgaben unten (105), Wasser am Glasdach (128).
 
 ## Später oder nur bei Bedarf

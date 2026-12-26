@@ -708,7 +708,12 @@ body:not(.imGarten) #weltBtn,body.guiding #weltBtn{display:none}body.imGarten #t
 #modeBtn svg{width:23px;height:23px}#modeBtn span{display:none}.mdL{display:flex;flex-direction:column;gap:6px}.mdB{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;border:0;border-radius:var(--e-karte);background:var(--soft);color:var(--ink);text-align:left}.mdB svg{width:26px;height:26px;flex:none}.mdB b{display:block;font-size:var(--s-gross)}.mdB small{display:block;font-size:var(--s-klein);color:var(--mute)}.mdB[aria-current]{background:var(--wahl);color:var(--on-wahl)}.mdB[aria-current] small{color:inherit}.mdB:disabled :is(svg,b,small:not(.mdZu)){opacity:.5}.mdB .mdZu{color:var(--ink);font-weight:600}
 #modeBtn{display:grid}.asHead{display:none!important}#czNav #infoBtn{width:46px;height:46px}#czNav{gap:5px}body.cozy .top,body.watch .top{right:12px}.top{pointer-events:none}
 body.platzwahl #modeBtn,#stage.eve #modeBtn{display:none}
-body.guiding #tempoBtn,body.platzwahl #tempoBtn,#stage.eve #tempoBtn{display:none}
+body.guiding :is(#tempoBtn,#tempoEin),body.platzwahl :is(#tempoBtn,#tempoEin),#stage.eve :is(#tempoBtn,#tempoEin){display:none!important}
+/* Am Handy je ein Knopf für Tempo und Modus, darunter klappt die Auswahl auf (83-cozy.js) */
+#tempoEin{display:none;pointer-events:auto;flex:none;width:44px;height:44px;padding:0;place-items:center;border:1.5px solid var(--rand);border-radius:var(--e-knopf);background:var(--flaeche);color:var(--ink)}#tempoEin svg{width:21px;height:21px}#tempoEin.steht{background:var(--haupt);color:var(--on-haupt)}
+#klapp{position:fixed;inset:0;z-index:30}#klapp[hidden]{display:none}#klapp>div{position:absolute;max-width:min(340px,calc(100vw - 24px));padding:8px;border-radius:var(--e-karte);background:var(--panel);color:var(--ink);max-height:calc(100dvh - 130px);overflow:auto}#klapp .mdB{min-height:48px;padding:8px 14px}#klapp .mdB[data-t]{min-width:150px}
+#klapp.satz{pointer-events:none}#klapp.satz>div{background:var(--wahl);color:var(--on-wahl);padding:6px}body:has(#klapp:not([hidden],.satz)) #zettel{visibility:hidden}#klapp p{margin:4px 8px;font-size:var(--s-text);font-weight:600}
+@media (max-width:820px) and (max-aspect-ratio:5/4){#tempoBtn{display:none}#tempoEin{display:grid}}
 #czL{display:none!important}#czNav2 #vLinks{display:flex!important}#weltBtn{height:46px;max-width:calc(100vw - 235px)}#wetterZ{max-width:calc(100vw - 32px)}
 @media (max-width:500px){#wetterZ{gap:4px}#wetterZ #dateLine{padding:4px 8px}}@media (max-width:380px){#weltBtn .pf,.dW{display:none}#wetterZ{gap:2px}#wetterZ #dateLine{padding:4px 5px;font-size:var(--s-klein)}}
 /* Runde Knöpfe im Garten: alle in einer Form */
@@ -786,8 +791,8 @@ body.menue #figPfeil,body.platzwahl #figPfeil,body.guiding #figPfeil,#stage.eve 
  #zentr{bottom:calc(var(--blatt,64px) + var(--kurz,0px) + 12px)}#vorhPill{bottom:calc(var(--blatt,0px) + 14px)}#eveBtn{bottom:28px}body:has(#stage.eve) aside,body.beetwahl aside{display:none}aside.ctx .sideTabs{opacity:1}body.cozy:not(.imGarten) .top #title{display:none}
 .jlist li div span{display:block}.jlist img{display:block;width:100%;max-width:248px;height:auto;margin:6px 0 2px;border-radius:var(--e-knopf);border:1.5px solid var(--rand)}
 /* Papier (S2c): kein Rand, kein Schatten. Was im Garten schwebt, scheint durch und ist weich dahinter; Knöpfe und Karten sind wie mit der Schere geschnitten. Drei Schnitte, damit nicht alle gleich aussehen */
-:is(#weltBtn,#backG,#tempoBtn,#modeBtn,#suchBtn,#czNav button,.chip,#zentr,#figPfeil,.blase,#toast,.top h1,#dateLine:not(:empty),#legBar,#sunBar,#placeBar,#brushBar,#vorhPill,#czKorb,#czVogel){-webkit-backdrop-filter:var(--weich);backdrop-filter:var(--weich)}
-:is(#weltBtn,#backG,#tempoBtn,#modeBtn,#suchBtn,#czNav button,#czNav2 button,.chip,#zentr,#figPfeil,.btn:not(.leise),.czBig,.czAct,.czWhy,.czLupe,.omB,.omX,.ssX,.chipb,.nbTabs button,.vkB,#infoBtn,#toast button,#placeBar button,#brushBar button,#vorhPill button,#tourBox button,#coach button){clip-path:var(--schnitt)}
+:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,.chip,#zentr,#figPfeil,.blase,#toast,.top h1,#dateLine:not(:empty),#legBar,#sunBar,#placeBar,#brushBar,#vorhPill,#czKorb,#czVogel){-webkit-backdrop-filter:var(--weich);backdrop-filter:var(--weich)}
+:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,#czNav2 button,.chip,#zentr,#figPfeil,.btn:not(.leise),.czBig,.czAct,.czWhy,.czLupe,.omB,.omX,.ssX,.chipb,.nbTabs button,.vkB,#infoBtn,#toast button,#placeBar button,#brushBar button,#vorhPill button,#tourBox button,#coach button){clip-path:var(--schnitt)}
 :is(#czNav,#czNav2,.btnrow,.kzR,.czActs,.nbTabs,#wetterZ) button:nth-child(even){clip-path:var(--schnitt2)}
 :is(dialog#dlg,dialog#away,#dateLine:not(:empty),#toast,#legBar,#vorhPill,.bookCard,.czCard){clip-path:var(--schnittG)}
 dialog,dialog .in{outline:none}#stage.eve #dateLine{-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -852,7 +857,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <button id="backG" hidden>‹ Garten</button>
 <h1 id="title">Unser Garten</h1>
 <button id="weltBtn" aria-label="Vorrat, Name und Weltkarte" title="Vorrat, Name und Weltkarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span id="ortN"></span><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
-<div id="wetterZ"><div id="tempoBtn" role="group" aria-label="Tempo"></div><button id="modeBtn" aria-label="Stufe"></button><button id="suchBtn" aria-label="Alles durchsuchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button><div class="sub" id="dateLine"></div></div>
+<div id="wetterZ"><button id="tempoEin" aria-haspopup="true" aria-expanded="false"></button><div id="tempoBtn" role="group" aria-label="Tempo"></div><button id="modeBtn" aria-label="Stufe"></button><button id="suchBtn" aria-label="Alles durchsuchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button><div class="sub" id="dateLine"></div></div>
 <div id="badge">Vorschau</div>
 <div id="coach" hidden aria-live="polite"></div>
 <div class="chips">
@@ -920,6 +925,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <dialog id="away" aria-labelledby="awayT"><div class="in" id="awayIn"></div></dialog>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="in" id="dlgIn"></div></dialog>
 <div id="tipp" popover="manual" role="tooltip"></div>
+<div id="klapp" hidden><div></div></div>
 <div id="zettel" hidden role="region" aria-label="Wichtige Nachricht" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="tour" hidden role="dialog" aria-labelledby="tourT"><div id="tourHole"></div><div id="tourBox"><b id="tourT"></b><p id="tourX"></p><span id="tourN"></span><button id="tourSkip">Überspringen</button><button id="tourNext">Weiter</button></div></div>
