@@ -491,7 +491,7 @@ const modeZeig = () => {
   b.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Antippen zum Wechseln');
   if (c) c.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Klicken für nächsten Modus');
 };
-const modeZu = (k) => (k === 'plan' && !darf('planen') ? stufWort(NEUES.planen.s) : frei({ watch: 'zuschauen', hilf: 'zuschauen', plan: 'planen' }[k]) || k === 'cozy' ? '' : 'Kommt im Tutorial');
+const modeZu = (k) => (k === 'plan' && !darf('planen') ? stufWort(NEUES.planen.s) : k === 'watch' && frei('zuschauen') && !watchFrei() ? 'Erst kurz selbst gärtnern' : frei({ watch: 'zuschauen', hilf: 'zuschauen', plan: 'planen' }[k]) || k === 'cozy' ? '' : 'Kommt im Tutorial');
 const modeListe = () => '<div class="mdL">' + STUFEN.map(([k, n, z]) => { const da = k === stufeOf(), zu = modeZu(k); return '<button class="mdB" data-md="' + k + '"' + (da ? ' aria-current="true"' : '') + (zu ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + z + '</svg><span><b>' + n + '</b><small>' + esc(MODUSSATZ[k]()) + '</small>' + (zu ? '<small class="mdZu">' + zu + '</small>' : '') + '</span></button>'; }).join('') + '</div>';
 const modeRun = (zu) => (el) => el.querySelectorAll('[data-md]').forEach((b) => { b.onclick = () => { zu(); setStufe(b.dataset.md, true); modeZeig(); }; });
 const modeAnchor = () => (!schmal.matches && $('#modeCycle') && $('#modeCycle').offsetWidth ? $('#modeSplit') : $('#modeBtn'));
@@ -632,7 +632,7 @@ const chrEdit = (first) => {
 ACT.chrEdit = () => chrEdit(false);
 // ---------- Sprechblase über der Figur ----------
 // Nur Stimmung, kein Knopf (B6): Im Garten die wichtigste Aufgabe, im Beet wie es der Pflanze geht. Gehandelt wird am Ort, in der Aufgabenliste oder mit dem Werkzeug.
-const bubble = $('#bubble'); let sayTxt = '', sayUntil = 0, bubKey = '', bubTxt = '';
+const bubble = $('#bubble'); let sayTxt = '', sayUntil = 0, bubKey = '', bubTxt = '', bubIcon = '';
 const say = (t, ms) => { sayTxt = t; sayUntil = performance.now() + (ms || 2800); };
 const MOODLINE = { dry: 'hat Durst.', hungry: 'hat Hunger.', sick: 'sieht krank aus.', aphid: 'hat Läuse.', cold: 'friert.', hurt: 'wird von Schnecken angeknabbert.', pee: 'riecht nach Hund.', ripe: 'ist reif!' };
 const TMOODLINE = { dry: 'hat Durst.', cold: 'friert in der Blüte.', bloom: 'blüht!', heavy: 'trägt schwer.', sick: 'hat Schorf.', ripe: 'hängt voller reifer Früchte!', dense: 'ist ganz schön dicht.' };
@@ -648,17 +648,17 @@ const bubbleTick = (t) => {
   const d = Math.floor(st.day);
   // Inhalt nur neu, wenn sich etwas geändert hat
   const key = d + '|' + simVer + '|' + planVer + '|' + st.lvl + '|' + st.sel + '|' + st.tsel + '|' + Object.keys(st.done).length + '|' + st.pick.length + '|' + czPick;
-  if (key !== bubKey) { bubKey = key; bubTxt = '';
+  if (key !== bubKey) { bubKey = key; bubTxt = ''; bubIcon = '';
     const trS = st.lvl === 'garden' ? treeSel() : null;
-    if (trS) { const m = treeMood(trS, d); const tl = (REG.treeMoodLine && REG.treeMoodLine[m.k]) || TMOODLINE[m.k]; if (tl) bubTxt = ((REG.treeSay && REG.treeSay[trS.art]) || treeShort(trS)) + ' ' + tl; }
+    if (trS) { const m = treeMood(trS, d); const tl = (REG.treeMoodLine && REG.treeMoodLine[m.k]) || TMOODLINE[m.k]; if (tl) { bubTxt = ((REG.treeSay && REG.treeSay[trS.art]) || treeShort(trS)) + ' ' + tl; if (MOODS[m.k]) bubIcon = m.k; } }
     else if (st.lvl !== 'garden') { const c = cells[st.sel], p = phaseOf(c, d), m = moodOf(c, d);
-      if (p && MOODLINE[m.k]) bubTxt = nmSay(p.k) + ' ' + ((REG.moodLine && REG.moodLine[m.k]) || MOODLINE[m.k]);
+      if (p && MOODLINE[m.k]) { bubTxt = nmSay(p.k) + ' ' + ((REG.moodLine && REG.moodLine[m.k]) || MOODLINE[m.k]); bubIcon = m.k; }
       else if (!p && !czPick && !c.plan.some((q) => q.a > d)) bubTxt = sayV('free_spot') || 'Hier ist noch Platz.'; } }
-  const talk = t < sayUntil, txt = talk ? sayTxt : FIG.path.length || FIG.act ? '' : bubTxt;
+  const talk = t < sayUntil, txt = talk ? sayTxt : FIG.path.length || FIG.act ? '' : bubTxt, ico = talk ? '' : bubIcon;
   if (!txt || toolArm) { bubble.hidden = true; return; }
-  // Über den Beeten verdeckte die Blase, was man antippen will. Sie steht oben im freien Streifen, mit dem Namen davor
+  // Über den Beeten verdeckte die Blase, was man antippen will. Sie steht oben im freien Streifen, mit dem Namen davor; bei Stimmungen hilft ein kleines Zeichen (E45 #12)
   const wer = chrNow().name;
-  const html = '<p>' + (!/^Gärtner(in)?$/.test(wer) ? '<b>' + esc(wer) + ':</b> ' : '') + esc(txt) + '</p>';
+  const html = '<p>' + (ico && MOODS[ico] ? '<span class="bubIco" aria-hidden="true">' + moodSVG(ico, 16) + '</span> ' : '') + (!/^Gärtner(in)?$/.test(wer) ? '<b>' + esc(wer) + ':</b> ' : '') + esc(txt) + '</p>';
   if (bubble.dataset.h !== html) { bubble.innerHTML = html; bubble.dataset.h = html; }
   const [sx] = proj(FIG.x, 1, FIG.z), [, fy] = proj(FIG.x, 0, FIG.z);
   bubble.hidden = sx < 0 || sx > vp.w || fy < vp.t || $('#toast').classList.contains('on') || karteEl.open || !$('#coach').hidden; bubble.style.left = (vp.w - vp.zs) / 2 + 'px'; bubble.style.top = '116px';

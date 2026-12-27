@@ -196,6 +196,9 @@ for (const [k, R] of Object.entries(REGIONS)) {
     const missingSay = sayKeys.filter((sk) => !R.say || !R.say[sk]);
     if (missingSay.length) bad(`${k}: missing say keys: ${missingSay.join(', ')}`);
     else ok(`${k}: 100% SAYS coverage (${sayKeys.length}/${sayKeys.length} + rast from pause)`);
+    const mlKeys = keys('MOODLINE'), missML = mlKeys.filter((mk) => !R.moodLine || !R.moodLine[mk]);
+    if (missML.length) bad(`${k}: missing moodLine keys: ${missML.join(', ')}`);
+    else ok(`${k}: 100% moodLine coverage (${mlKeys.length}/${mlKeys.length})`);
   }
 }
 

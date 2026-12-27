@@ -39,7 +39,7 @@ const gstufe = () => {
 const stufenAn = () => !!PROFILE.stufen;
 // Die erste Saison bleibt man an einem Ort (Spieletest 7, Punkt 106); Spielstände von vorher (ohne PROFILE.saison) behalten ihre Karte
 const saisonUm = () => gartenJahr() >= 2 || st.day >= seas('jahrAbschlussVon');
-const darf = (id) => { const W = NEUES[id]; return !W || !stufenAn() || (W.da && !W.da()) || (W.erst ? W.erst() : gstufe() >= W.s) || !!(W.eigen && W.eigen()) || !!(W.hab && W.hab()); };
+const darf = (id) => { const W = NEUES[id]; return !W || !stufenAn() || (id === 'planen' && !!PROFILE.planFrei) || (W.da && !W.da()) || (W.erst ? W.erst() : gstufe() >= W.s) || !!(W.eigen && W.eigen()) || !!(W.hab && W.hab()); };
 const abStufe = (s) => !stufenAn() || gstufe() >= s, stufWort = (s) => 'Ab Stufe ' + GSTUFE[s];
 const nach = (feld) => { const o = {}; Object.keys(NEUES).forEach((k) => (NEUES[k][feld] || []).forEach((x) => { o[x] = k; })); return o; };
 const AKTVON = nach('akt'), ZIELVON = nach('ziel'), VORHVON = nach('vorh');

@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.102",
-    "generatedAt": "2026-12-27T09:29:58.545Z",
+    "generatedAt": "2026-12-27T09:53:48.972Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -23454,6 +23454,10 @@
         "hot": "hannde ne wuli.",
         "wet": "trop d’eau.",
         "hungry": "a faim de fumier.",
+        "sick": "a besoin de soin.",
+        "aphid": "a des pucerons.",
+        "hurt": "est grignotée.",
+        "pee": "sent le chien.",
         "weedy": "trop d’herbes.",
         "lush": "bien vert !",
         "ripe": "prêt à cueillir !"

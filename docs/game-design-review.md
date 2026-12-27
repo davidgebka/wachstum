@@ -312,6 +312,40 @@ If the answer to "What did you decide?" is a shrug, D5, D7 and D8 come before ev
 
 ---
 
+## Merged canon & decisions (`E45`, 27 December 2026)
+
+Reconciles this review with an independent second audit of `v0.102` (`b5ad927`), locking in David's 15 strategic decisions:
+
+| # | Decision | Rule |
+|---|---|---|
+| **1b** | Two equal front doors | Welcome screen offers **"Gemütlich gärtnern"** and **"Echten Garten planen"** (`Planen`, real weather, CSV/ICS/print unlocked immediately, never gated behind Level 2). |
+| **2 b+c** | One-sentence promise | **Global, historical gardens + calm, non-punishing play** (with honest botany as the backbone). |
+| **3** | `Zuschauen` earned | Remove `Zuschauen` from the Welcome screen; unlock it once the player has acted a bit (active play). |
+| **4b** | Gentle ecological forks | Keep `E35` (no money, no death, no timers), *plus* real visible forks (`wid`/`is` style: big vs. many fruits, shade vs. early harvest, seed vs. dinner). |
+| **5** | Visual round / gesture | `"Alles pflegen"` stays a **visual round / tactile swipe gesture** (`D16`/`A1`), pulling 4–6 yearly forks out (`D8`). |
+| **6b** | Sowing redesign | **Three packets, three reasons** + qualitative trait chips (easy · space-hungry · N-fixer · heirloom · recipe match) + `"Alle Tüten"`. |
+| **7** | Unobtrusive harvest choice | Compact inline choice with a **recommended default** that auto-applies after a couple seconds (cook · preserve · seed · gift). |
+| **8** | Winter | Both: quick **"Bis zum Frühling"** skip *and* a distinct, cozy winter-table season. |
+| **9** | Widou (`E44`) | **Keep hidden** (`wip: true`) for now while fixing cross-region bugs quietly underneath. |
+| **10 a+b** | Unfreeze Regions 8–14 only when | **Both:** 2 real newcomers pass the test (**#14**) *and* all live regions reach full parity (working finales, quiet neighbors, proofreading, zero overlap). |
+| **11** | Year-1 layering, never delete | Hide obscure crops, goals and redundant build items behind `"Alle…"` in Year 1 instead of cutting researched content. |
+| **12** | `E7` mood icons | Keep untranslated foreign speech bubbles pure; add a **small mood/need icon** beside plant-mood bubbles. |
+| **13** | Quiet neighbors everywhere | Give `sued`, `lig`, `jp`, `is` **1–2 named neighbors** (fewer than NYC's 5, visiting less often) with gentle memory and **no** fetch-quest lists. |
+| **14** | Realistic playtest | **2 newcomers** (not 5) on their own phones before lifting the region freeze. |
+| **15** | One canon | Single merged plan continuing from this branch. |
+
+### Additional verified live findings folded in from the second audit
+
+- **B1/B2 (`88d-geschichte.js`):** `rundeGeht()` hard-required `!!STR` (NYC-only), so *"Zum Abend"* / *"Mitfeiern"* silently failed in 6 of 7 regions; lines 9 & 53 leaked NYC table copy; `28y-feste.js` capped chapter count at 4 (orphaning `wid` Ch. 5). *(Fixed in Wave A.)*
+- **B4 (`85j-tutorial.js:141`, `95-tour.js:23`):** Hardcoded `st.day = 80` / *"Ende März"* breaks for `jahrAb !== 1` regions (`wid`: Sept 18). *(Fixed in Wave A.)*
+- **B5 (`15-region-wid.js:361`):** `wid.moodLine` missed `sick`, `aphid`, `hurt`, `pee` (silently falling back to German, violating `E7`). *(Fixed in Wave A + checked by `check-regions.js`.)*
+- **B6 (`95-tour.js:19,53-57`):** Welcome Skip button was labeled `"Alles gleich freischalten"` and silently turned off progression. *(Fixed in Wave A.)*
+- **B7 (`40-simulation.js:476`, `80-panel.js:130`):** `c.ys` / `yieldWhy()` omitted `vy`, `jaucheF`, `geizF`, grafted override, `rk`, and `bo`. *(Fixed in Wave A; yield math unchanged.)*
+- **B8 (`12a-zeit.js:4,102`):** Header comment contradicted `gabEs()` default (`true` when missing, caught by `check-regions.js`). *(Fixed in Wave A.)*
+- **Note on `gstufe()` (`12d-stufen.js:36`):** Jumping Year 1 → Level 2 in Year 2 is *intentional* per roadmap S3 (`Planen` by Year 2 at latest, verified by `tests/stufen.spec.js:23`). With **1b**, real gardeners no longer wait until Year 2.
+
+---
+
 ## Sources
 
 Read in full or in large part, unless noted.

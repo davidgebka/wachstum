@@ -346,6 +346,7 @@ dialog#dlg.wide{max-width:min(720px,calc(100vw - 24px))}
 @media (prefers-reduced-motion:reduce){.fx{animation-duration:.01s}}
 .blase p{margin:0;font-weight:600;font-size:var(--s-text);line-height:1.3}
 #bubble button{height:38px;padding:0 14px;border-radius:var(--e-knopf);border:0;background:var(--ok);color:var(--on-ok);font-weight:800;flex:none}
+.bubIco{display:inline-flex;vertical-align:-3px;line-height:0}
 .dsMenu h3{margin:14px 0 6px;font-size:var(--s-text)}.dsPalGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:4px 0 8px}.dsPalBtn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:62px;padding:8px 10px;border-radius:var(--e-karte);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-weight:800;font-size:var(--s-neben);text-align:left}.dsPalBtn[aria-pressed=true]{border:2.5px solid var(--wahl);background:var(--soft);box-shadow:none}.dsSw{display:flex;gap:4px}.dsSw i{width:16px;height:16px;border-radius:50%;border:1px solid var(--rand);display:block}.dsHint{font-size:var(--s-neben);color:var(--mute);font-weight:600;margin:6px 0}
 .dsEditGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin:6px 0 10px}
 .dsEditSw{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;border:1.5px solid var(--line);border-radius:var(--e-knopf);background:var(--soft);cursor:pointer;font-size:var(--s-klein);font-weight:600;color:var(--mute)}
@@ -4848,7 +4849,7 @@ const PROFILE = (() => {
   const u = p && p.unlocks && typeof p.unlocks === 'object' && !Array.isArray(p.unlocks)
     ? { allFree: !!p.unlocks.allFree, items: p.unlocks.items && typeof p.unlocks.items === 'object' && !Array.isArray(p.unlocks.items) ? p.unlocks.items : {} }
     : { allFree: !!(p && p.st && (p.st.tut === null || p.st.year > 1)), items: {} };
-  return { reg: p && typeof p.reg === 'string' && /^[a-z]{2,8}$/.test(p.reg) ? p.reg : 'sued', st: p && p.st && typeof p.st === 'object' && !Array.isArray(p.st) ? p.st : null, unlocks: u, stufen: !!(p && p.stufen) && !window.__testAlles, gs: p && p.gs >= 0 && p.gs <= 4 ? Math.floor(p.gs) : 0, gsGez: p && Number.isInteger(p.gsGez) ? p.gsGez : null,
+  return { reg: p && typeof p.reg === 'string' && /^[a-z]{2,8}$/.test(p.reg) ? p.reg : 'sued', st: p && p.st && typeof p.st === 'object' && !Array.isArray(p.st) ? p.st : null, unlocks: u, stufen: !!(p && p.stufen) && !window.__testAlles, planFrei: !!(p && p.planFrei), watchFrei: !!(p && p.watchFrei), gs: p && p.gs >= 0 && p.gs <= 4 ? Math.floor(p.gs) : 0, gsGez: p && Number.isInteger(p.gsGez) ? p.gsGez : null,
     nutzt: profObj(p, 'nutzt', (v) => v > 0), kap: profObj(p, 'kap', (v) => v === 1), hinw: profObj(p, 'hinw', (v) => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite)), saison: !!(p && p.saison), // Kapitel, Benutztes und Hinweise (85y-zettel.js, 85z-einmal.js)
     brief: p && Array.isArray(p.brief) ? p.brief.filter((e) => e && ['r', 'i', 'k', 't', 'x'].every((q) => typeof e[q] === 'string') && e.y > 0 && e.d > 0).slice(0, 60) : [],
     erf: p && p.erf && typeof p.erf === 'object' && !Array.isArray(p.erf) ? Object.fromEntries(Object.entries(p.erf).filter(([, L]) => Array.isArray(L)).map(([k, L]) => [k, L.filter((x) => typeof x === 'string').slice(0, 200)])) : {} };
@@ -5085,7 +5086,7 @@ const gstufe = () => {
 };
 const stufenAn = () => !!PROFILE.stufen;
 const saisonUm = () => gartenJahr() >= 2 || st.day >= seas('jahrAbschlussVon');
-const darf = (id) => { const W = NEUES[id]; return !W || !stufenAn() || (W.da && !W.da()) || (W.erst ? W.erst() : gstufe() >= W.s) || !!(W.eigen && W.eigen()) || !!(W.hab && W.hab()); };
+const darf = (id) => { const W = NEUES[id]; return !W || !stufenAn() || (id === 'planen' && !!PROFILE.planFrei) || (W.da && !W.da()) || (W.erst ? W.erst() : gstufe() >= W.s) || !!(W.eigen && W.eigen()) || !!(W.hab && W.hab()); };
 const abStufe = (s) => !stufenAn() || gstufe() >= s, stufWort = (s) => 'Ab Stufe ' + GSTUFE[s];
 const nach = (feld) => { const o = {}; Object.keys(NEUES).forEach((k) => (NEUES[k][feld] || []).forEach((x) => { o[x] = k; })); return o; };
 const AKTVON = nach('akt'), ZIELVON = nach('ziel'), VORHVON = nach('vorh');
@@ -8074,7 +8075,7 @@ REGDEF.wid = (S) => ({
     beignets: [['200 g Hirsemehl', '200 g Weizenmehl', '300 ml Wasser', '100 g Zucker, Öl zum Ausbacken'], ['Mehl, Zucker und Wasser zu glattem Teig rühren.', 'Kleine Kugeln in heißem Öl goldbraun backen.', 'Warm mit reifer Mango essen.'], 'https://au-senegal.com/beignets-dougoup,15786.html'],
     erdnuesse: [['400 g Erdnüsse (ungeschält oder roh)', '1 Limette', '1 Prise Salz', '1 kleiner Chili nach Geschmack'], ['Erdnüsse in einer trockenen Pfanne unter Rühren goldbraun rösten.', 'Warm mit Salz und fein gehacktem Chili mischen.', 'Mit Limettensaft beträufeln und gemeinsam knabbern.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf']
   },
-  moodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', hot: 'hannde ne wuli.', wet: 'trop d’eau.', hungry: 'a faim de fumier.', weedy: 'trop d’herbes.', lush: 'bien vert !', ripe: 'prêt à cueillir !' },
+  moodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', hot: 'hannde ne wuli.', wet: 'trop d’eau.', hungry: 'a faim de fumier.', sick: 'a besoin de soin.', aphid: 'a des pucerons.', hurt: 'est grignotée.', pee: 'sent le chien.', weedy: 'trop d’herbes.', lush: 'bien vert !', ripe: 'prêt à cueillir !' },
   treeMoodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', bloom: 'en fleurs !', heavy: 'lourd de fruits.', sick: 'a besoin de soin.', ripe: 'les fruits sont mûrs !', dense: 'besoin de lumière.' },
   treeSay: { mango: 'Le manguier', orange: 'L’oranger', jujube: 'Le jujubier', limette: 'Le citronnier' },
   bedSay: '{x}',
@@ -10271,16 +10272,17 @@ const sanFest = (s) => {
   const o = {}, v = s.fest; if (v && typeof v === 'object') FESTE.forEach((f) => { const y = +v[festN(f)]; if (y >= 1000 && y <= 2200) o[festN(f)] = Math.round(y); }); s.fest = o; s.festRuh = s.festRuh !== false;
   const k = s.festK; s.festK = Array.isArray(k) && k.length === 2 && k.every(Number.isFinite) ? k : null;
 };
+const geschMax = () => Math.max(4, (REG.geschichte && Array.isArray(REG.geschichte.kapitel) && REG.geschichte.kapitel.length) || 4);
 const geschStufe = (gs) => {
   if (!REG.geschichte) return 0;
   if (typeof tischAn === 'function' && tischAn()) return blockStufe();
-  const ch = REG.chapters || [], gO = gs || (typeof st !== 'undefined' && st && st.goals) || {};
-  let n = 0; for (let i = 0; i < 4; i++) { const g = (ch[i] && ch[i][1]) || []; if (g.length && g.filter((id) => gO[id]).length >= Math.max(1, Math.ceil(g.length / 2))) n = i + 1; else break; } return n;
+  const ch = REG.chapters || [], gO = gs || (typeof st !== 'undefined' && st && st.goals) || {}, maxK = geschMax();
+  let n = 0; for (let i = 0; i < maxK; i++) { const g = (ch[i] && ch[i][1]) || []; if (g.length && g.filter((id) => gO[id]).length >= Math.max(1, Math.ceil(g.length / 2))) n = i + 1; else break; } return n;
 };
 const sanGesch = (s) => {
-  const g = s.gesch, bild = (o) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, v]) => /^\d{1,4}$/.test(k) && typeof v === 'string' && JPIC.test(v) && v.length < 40000).slice(-5));
-  const k = g && Number.isFinite(g.k) ? Math.round(fin(g.k, 0, 4, 0)) : Math.min(3, geschStufe(s.goals || {})); // ein Garten von früher steigt dort ein, wo er steht
-  s.gesch = { k, an: g && Number.isFinite(g.an) ? Math.round(fin(g.an, 0, 4, 0)) : k, p: bild(g && g.p), j: bild(g && g.j) };
+  const g = s.gesch, maxK = geschMax(), bild = (o) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, v]) => /^\d{1,4}$/.test(k) && typeof v === 'string' && JPIC.test(v) && v.length < 40000).slice(-5));
+  const k = g && Number.isFinite(g.k) ? Math.round(fin(g.k, 0, maxK, 0)) : Math.min(maxK - 1, geschStufe(s.goals || {})); // ein Garten von früher steigt dort ein, wo er steht
+  s.gesch = { k, an: g && Number.isFinite(g.an) ? Math.round(fin(g.an, 0, maxK, 0)) : k, p: bild(g && g.p), j: bild(g && g.j) };
 };
 const PLATZMAX = 2, PLATZPLUS = 2; // Ausbauten je Art und Plätze je Ausbau
 const vorratAn = () => !!REG.vorrat && !!REG.haltbar, vorratNeu = () => ({ w: 0, n: 0, b: 0, o: '', r: 0, p: {} }), vorratV = () => GARD.vorrat || (GARD.vorrat = vorratNeu());
@@ -11459,7 +11461,7 @@ const rechneJahr = (o) => {
   list.forEach((c, q) => {
     for (let d = 0; d < NSTART; d++) { ns[q][d] = ns[q][NSTART]; ws[q][d] = ws[q][NSTART]; }
     Object.assign(c, { ns: ns[q], nst: nst[q], ws: ws[q], wst: wst[q], ls: ls[q], hs: hs[q], sd: sd[q], us: us[q], vig: vig[q], rl: LT.get(c), yf: yf[q] });
-    c.ys = pa[q].map((A, i) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf, wk: c.plan[i].wq ?? 1, rk: A.rk, he: A.he, al: dauerF(c.plan[i]), wa: waldHemm(c, c.plan[i]), fo: formErtrag(c, c.plan[i]), ma: maisF(c, c.plan[i]), bo: altF(c.b, c.plan[i].k) } : null));
+    c.ys = pa[q].map((A, i) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, hr: herkRot(c.plan[i], A.rot), p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf, wk: c.plan[i].wq ?? 1, vy: c.plan[i].vy || 1, jf: jaucheF(c, c.plan[i]), gf: geizF(c, c.plan[i]), rk: A.rk, he: A.he, al: dauerF(c.plan[i]), wa: waldHemm(c, c.plan[i]), fo: formErtrag(c, c.plan[i]), ma: maisF(c, c.plan[i]), bo: altF(c.b, c.plan[i].k) } : null));
   });
   if (!dry) beds.forEach((b, bi) => { b._ap = apS[bi]; b._ld = ldS[bi];
   });
@@ -12377,7 +12379,7 @@ const save = () => {
   if (!store || window.__fehlstart) return; // halb gestartet (shell.html): den gespeicherten Garten nicht anfassen
   if (typeof unlockCheckAll === 'function') unlockCheckAll();
   figSync();
-  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, ruht: REGNEXT ? 1 : undefined, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, hpick: st.hpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, hilf: !!st.hilf, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: st.sheetMin, infoSeen: st.infoSeen, tut: st.tut, darre: st.darre, glas: st.glas, verbr: st.verbr, mit: st.mit, sm: st.sm || undefined, nb: st.nb, fest: st.fest, festK: st.festK, gesch: st.gesch } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, unlocks: PROFILE.unlocks, stufen: PROFILE.stufen, gs: PROFILE.gs, gsGez: PROFILE.gsGez, erf: PROFILE.erf, nutzt: PROFILE.nutzt, kap: PROFILE.kap, hinw: PROFILE.hinw, brief: PROFILE.brief, saison: PROFILE.saison, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { if (!saveWarned && e && (e.name === 'QuotaExceededError' || e.code === 22) && typeof toast === 'function') { saveWarned = true; toast('Speicher im Browser ist voll – Änderungen können nicht dauerhaft gesichert werden.'); } }
+  try { const s = snapState(); store.setItem(SKEY, JSON.stringify({ v: 2, gv: GV, ruht: REGNEXT ? 1 : undefined, t: Date.now(), day: st.day, speed: st.speed, seen: st.seen, autoWater, gard: s.gard, acts: ACTS, tacts: TACTS, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX, st: { year: st.year, seenY: st.seenY, realCal: st.realCal, done: st.done, vpick: st.vpick, hpick: st.hpick, rotNext: st.rotNext, heap0: st.heap0, wheelMin: !!st.wheelMin, mode: st.mode, chr: st.chr, pick: st.pick, hedgehog: st.hedgehog, tour: st.tour, yrs: st.yrs, goals: st.goals, seeds: st.seeds, reiser: st.reiser, hour: st.hour, wAsk: st.wAsk, chrAuto: st.chrAuto, gloss: st.gloss, rcp: st.rcp, rec: st.rec, t0: st.t0, wish: st.wish, grass: st.grass, sound: !!st.sound, music: !!st.music, vol: st.vol, follow: !!st.follow, watch: !!st.watch, hilf: !!st.hilf, meadow: st.meadow, vb: st.vb, feed: st.feed, sheetMin: st.sheetMin, infoSeen: st.infoSeen, tut: st.tut, darre: st.darre, glas: st.glas, verbr: st.verbr, mit: st.mit, sm: st.sm || undefined, nb: st.nb, fest: st.fest, festK: st.festK, gesch: st.gesch } })); store.setItem(PKEY, JSON.stringify({ v: 1, reg: REGNEXT || REGK, unlocks: PROFILE.unlocks, stufen: PROFILE.stufen, planFrei: PROFILE.planFrei, watchFrei: PROFILE.watchFrei, gs: PROFILE.gs, gsGez: PROFILE.gsGez, erf: PROFILE.erf, nutzt: PROFILE.nutzt, kap: PROFILE.kap, hinw: PROFILE.hinw, brief: PROFILE.brief, saison: PROFILE.saison, st: Object.fromEntries(PROF.map((k) => [k, st[k]])) })); } catch (e) { if (!saveWarned && e && (e.name === 'QuotaExceededError' || e.code === 22) && typeof toast === 'function') { saveWarned = true; toast('Speicher im Browser ist voll – Änderungen können nicht dauerhaft gesichert werden.'); } }
 };
 if (neuBegonnen) save();
 window.claude?.hot?.snapshot?.(snapState);
@@ -17855,7 +17857,7 @@ const tafelBau = (T, F, C) => {
 const festMitTafel = () => { const f = festHeute(); return !!(f && f.bau && f.bau.includes('tafel')); };
 const festTafel = () => (!STR || st.roots ? null : blockfest() ? festTisch() : festMitTafel() ? { x: tischX() + (strX('tor') < 0 ? 2.8 : -2.8), z: strZ() + STR.gehweg * 0.68, l: 3, y: -0.02 } : null);
 const festVoll = () => !!festTafel(), festKostuem = () => { const f = festHeute(); return !!(f && f.kostuem); };
-const festPlatz = () => festTafel() || (STR ? { x: tischX(), z: tischZ(), l: tischDa() ? tischG().l : 1.1, y: -0.02 } : null);
+const festPlatz = () => festTafel() || (STR ? { x: tischX(), z: tischZ(), l: tischDa() ? tischG().l : 1.1, y: -0.02 } : { x: 0, z: Math.min(GARD.lawn.d * 0.25, 2.2), l: 1.8, y: 0 });
 const festSchmuckTick = (t) => {
   const f = st.roots ? null : festHeute(), K = REG.geschichte && !st.roots ? REG.geschichte.kapitel.slice(0, st.gesch.k) : [], d = Math.floor(st.day), A = GARD.lawn, zeit = K.length > 2 ? Math.floor(d / 20) : 0, key = [A.w, A.d, st.roots, f && f.d, K.length, zeit, GARD.name, STR && tischDa() ? GARD.tisch.s : 0].join();
   if (key !== schmuckK) {
@@ -18495,10 +18497,12 @@ const MODUSSATZ = {
 };
 const modusSagt = (s) => toast(MODUSTXT[s](), null, null, 0, true);
 const setStufe = (s, still) => { const war = st.watch; stufeSetz(s, still); vorhZeig(); if (war && !st.watch) vorhBericht(); };
+const watchFrei = () => { if (!stufenAn() || PROFILE.watchFrei || gartenJahr() >= 2 || (typeof ownPicks === 'function' && ownPicks().length > 0) || (typeof ACTS !== 'undefined' && ACTS.length >= 3)) { if (stufenAn()) PROFILE.watchFrei = true; return true; } return false; };
 const stufeSetz = (s, still) => { // still: gerade in der Auswahl gelesen
   if (s === stufeOf()) return; if (toolArm) toolSetz(null);
   if (s === 'plan' && !darf('planen')) { toast('„Planen“ kommt mit der Stufe Beetkenner dazu.'); return; }
   if ((s === 'watch' || s === 'hilf') && !frei('zuschauen')) { toast((s === 'watch' ? 'Zuschauen' : 'Mithilfe') + ' kommt im Tutorial.'); return; }
+  if (s === 'watch' && !watchFrei()) { toast('Zuschauen wird frei, sobald du ein paar Handgriffe selbst gemacht hast.'); return; }
   benutzt('m_' + s); if (!still) modusSagt(s);
   if (s === 'plan') { if (st.watch) folgeVorher(); st.watch = st.hilf = false; setUiMode('plan'); return; }
   if (!isCozy()) setUiMode('cozy');
@@ -18793,9 +18797,11 @@ const openTasks = (d) => tasksAt(d).filter((t) => !t.done);
 const bedById = (id) => BEDS.find((b) => b.id === id);
 const yieldWhy = (c, pi) => {
   const y = c.ys && c.ys[pi]; if (!y) return '';
-  const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schäden durch Schnecken, Frost und Tiere', y.s], ['Fruchtfolge', y.r], [c.plan[pi] && c.plan[pi].ug ? 'junger oder ungeschnittener Stock' : 'der Stock ist noch jung', y.al == null ? 1 : y.al], ['Walnuss in der Nähe', y.wa == null ? 1 : y.wa], ['falscher Platz in der Kräuterspirale', y.fo == null ? 1 : y.fo], ['zu wenig Mais daneben für den Wind', y.ma == null ? 1 : y.ma], ['Platz', y.p == null ? 1 : y.p], ['Blattläuse', y.a == null ? 1 : y.a], ['Bestäubung', y.po == null ? 1 : y.po], ['Vögel', y.bi == null ? 1 : y.bi], ['zu kühl zum Reifen', y.wk == null ? 1 : y.wk]].filter(([, v]) => v < 0.985);
+  const rF = y.hr == null ? y.r : y.hr;
+  const parts = [['Stickstoff', 0.5 + 0.5 * y.n], ['Wasser', 0.5 + 0.5 * y.w], ['Licht', y.l], ['Krautfäule', y.h], ['Schäden durch Schnecken, Frost und Tiere', y.s], ['Fruchtfolge', rF], ['Rankhilfe', y.rk == null ? 1 : y.rk], ['Altlasten im Boden', y.bo == null ? 1 : y.bo], ['Sorte', y.vy == null ? 1 : y.vy], [c.plan[pi] && c.plan[pi].ug ? 'junger oder ungeschnittener Stock' : 'der Stock ist noch jung', y.al == null ? 1 : y.al], ['Walnuss in der Nähe', y.wa == null ? 1 : y.wa], ['falscher Platz in der Kräuterspirale', y.fo == null ? 1 : y.fo], ['zu wenig Mais daneben für den Wind', y.ma == null ? 1 : y.ma], ['Platz', y.p == null ? 1 : y.p], ['Blattläuse', y.a == null ? 1 : y.a], ['Bestäubung', y.po == null ? 1 : y.po], ['Vögel', y.bi == null ? 1 : y.bi], ['zu kühl zum Reifen', y.wk == null ? 1 : y.wk]].filter(([, v]) => v < 0.985);
+  const plus = (n, v) => (v > 1.005 ? ', ' + n + ' +' + Math.round((v - 1) * 100) + ' %' : '');
   const ab = c.plan[pi] && c.plan[pi].ab, av = ab ? Math.round((ABST[ab].y - 1) * 100) : 0;
-  return (parts.length ? parts.map(([n, v]) => n + ' −' + Math.round((1 - v) * 100) + ' %').join(', ') : 'nichts bremst') + (ab ? ', ' + ab + ' gepflanzt ' + (av > 0 ? '+' : '−') + Math.abs(av) + ' %' : '') + (y.he > 1.005 ? ', längere Ernte unter Glas und Folie +' + Math.round((y.he - 1) * 100) + ' %' : '');
+  return (parts.length ? parts.map(([n, v]) => n + ' −' + Math.round((1 - v) * 100) + ' %').join(', ') : 'nichts bremst') + (ab ? ', ' + ab + ' gepflanzt ' + (av > 0 ? '+' : '−') + Math.abs(av) + ' %' : '') + plus('Sorte', y.vy) + plus('Jauche', y.jf) + plus('Ausgeizen', y.gf) + plus('längere Ernte unter Glas und Folie', y.he);
 };
 const wxIcon = (r, tx, wind) => { const sun = '<circle cx="12" cy="11" r="4.2" fill="' + UIC.sonneIcon + '"/>', cloud = '<path d="M7 17h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 7 17z" fill="' + UIC.wolkeIcon + '"/>', drops = '<path d="M9 19l-1 2.5M13 19l-1 2.5M17 19l-1 2.5" stroke="' + UIC.regenIcon + '" stroke-width="1.8" stroke-linecap="round"/>', flocken = [[8, 19.6], [12, 21.4], [16, 19.6]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="1.4" fill="' + UIC.regenIcon + '"/>').join(''); return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + (wind ? '<path d="M3 9h10a2.6 2.6 0 1 0-2.6-2.6M3 13h15a2.6 2.6 0 1 1-2.6 2.6M3 17h7a2.2 2.2 0 1 1-2.2 2.2" fill="none" stroke="' + UIC.regenIcon + '" stroke-width="1.8" stroke-linecap="round"/>' : r >= 1 ? cloud + (wxWord(r, tx) === 'Schnee' ? flocken : drops) : r >= 0.2 || tx < 8 ? sun + cloud : sun) + '</svg>'; };
 const fcStrip = (d) => {
@@ -20175,7 +20181,7 @@ const modeZeig = () => {
   b.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Antippen zum Wechseln');
   if (c) c.setAttribute('aria-label', 'Modus: ' + STUFEN[n][1] + '. Klicken für nächsten Modus');
 };
-const modeZu = (k) => (k === 'plan' && !darf('planen') ? stufWort(NEUES.planen.s) : frei({ watch: 'zuschauen', hilf: 'zuschauen', plan: 'planen' }[k]) || k === 'cozy' ? '' : 'Kommt im Tutorial');
+const modeZu = (k) => (k === 'plan' && !darf('planen') ? stufWort(NEUES.planen.s) : k === 'watch' && frei('zuschauen') && !watchFrei() ? 'Erst kurz selbst gärtnern' : frei({ watch: 'zuschauen', hilf: 'zuschauen', plan: 'planen' }[k]) || k === 'cozy' ? '' : 'Kommt im Tutorial');
 const modeListe = () => '<div class="mdL">' + STUFEN.map(([k, n, z]) => { const da = k === stufeOf(), zu = modeZu(k); return '<button class="mdB" data-md="' + k + '"' + (da ? ' aria-current="true"' : '') + (zu ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + z + '</svg><span><b>' + n + '</b><small>' + esc(MODUSSATZ[k]()) + '</small>' + (zu ? '<small class="mdZu">' + zu + '</small>' : '') + '</span></button>'; }).join('') + '</div>';
 const modeRun = (zu) => (el) => el.querySelectorAll('[data-md]').forEach((b) => { b.onclick = () => { zu(); setStufe(b.dataset.md, true); modeZeig(); }; });
 const modeAnchor = () => (!schmal.matches && $('#modeCycle') && $('#modeCycle').offsetWidth ? $('#modeSplit') : $('#modeBtn'));
@@ -20302,7 +20308,7 @@ const chrEdit = (first) => {
   }, () => { cancelAnimationFrame(raf); dlg.classList.remove('wide'); keep(); st.chrAuto = 0; if (isCozy()) renderPanel(); });
 };
 ACT.chrEdit = () => chrEdit(false);
-const bubble = $('#bubble'); let sayTxt = '', sayUntil = 0, bubKey = '', bubTxt = '';
+const bubble = $('#bubble'); let sayTxt = '', sayUntil = 0, bubKey = '', bubTxt = '', bubIcon = '';
 const say = (t, ms) => { sayTxt = t; sayUntil = performance.now() + (ms || 2800); };
 const MOODLINE = { dry: 'hat Durst.', hungry: 'hat Hunger.', sick: 'sieht krank aus.', aphid: 'hat Läuse.', cold: 'friert.', hurt: 'wird von Schnecken angeknabbert.', pee: 'riecht nach Hund.', ripe: 'ist reif!' };
 const TMOODLINE = { dry: 'hat Durst.', cold: 'friert in der Blüte.', bloom: 'blüht!', heavy: 'trägt schwer.', sick: 'hat Schorf.', ripe: 'hängt voller reifer Früchte!', dense: 'ist ganz schön dicht.' };
@@ -20316,16 +20322,16 @@ const bubbleTick = (t) => {
   if (!isCozy() || tourI >= 0 || introI >= 0 || st.tut != null || dlg.open || !chr.visible) { bubble.hidden = true; return; }
   const d = Math.floor(st.day);
   const key = d + '|' + simVer + '|' + planVer + '|' + st.lvl + '|' + st.sel + '|' + st.tsel + '|' + Object.keys(st.done).length + '|' + st.pick.length + '|' + czPick;
-  if (key !== bubKey) { bubKey = key; bubTxt = '';
+  if (key !== bubKey) { bubKey = key; bubTxt = ''; bubIcon = '';
     const trS = st.lvl === 'garden' ? treeSel() : null;
-    if (trS) { const m = treeMood(trS, d); const tl = (REG.treeMoodLine && REG.treeMoodLine[m.k]) || TMOODLINE[m.k]; if (tl) bubTxt = ((REG.treeSay && REG.treeSay[trS.art]) || treeShort(trS)) + ' ' + tl; }
+    if (trS) { const m = treeMood(trS, d); const tl = (REG.treeMoodLine && REG.treeMoodLine[m.k]) || TMOODLINE[m.k]; if (tl) { bubTxt = ((REG.treeSay && REG.treeSay[trS.art]) || treeShort(trS)) + ' ' + tl; if (MOODS[m.k]) bubIcon = m.k; } }
     else if (st.lvl !== 'garden') { const c = cells[st.sel], p = phaseOf(c, d), m = moodOf(c, d);
-      if (p && MOODLINE[m.k]) bubTxt = nmSay(p.k) + ' ' + ((REG.moodLine && REG.moodLine[m.k]) || MOODLINE[m.k]);
+      if (p && MOODLINE[m.k]) { bubTxt = nmSay(p.k) + ' ' + ((REG.moodLine && REG.moodLine[m.k]) || MOODLINE[m.k]); bubIcon = m.k; }
       else if (!p && !czPick && !c.plan.some((q) => q.a > d)) bubTxt = sayV('free_spot') || 'Hier ist noch Platz.'; } }
-  const talk = t < sayUntil, txt = talk ? sayTxt : FIG.path.length || FIG.act ? '' : bubTxt;
+  const talk = t < sayUntil, txt = talk ? sayTxt : FIG.path.length || FIG.act ? '' : bubTxt, ico = talk ? '' : bubIcon;
   if (!txt || toolArm) { bubble.hidden = true; return; }
   const wer = chrNow().name;
-  const html = '<p>' + (!/^Gärtner(in)?$/.test(wer) ? '<b>' + esc(wer) + ':</b> ' : '') + esc(txt) + '</p>';
+  const html = '<p>' + (ico && MOODS[ico] ? '<span class="bubIco" aria-hidden="true">' + moodSVG(ico, 16) + '</span> ' : '') + (!/^Gärtner(in)?$/.test(wer) ? '<b>' + esc(wer) + ':</b> ' : '') + esc(txt) + '</p>';
   if (bubble.dataset.h !== html) { bubble.innerHTML = html; bubble.dataset.h = html; }
   const [sx] = proj(FIG.x, 1, FIG.z), [, fy] = proj(FIG.x, 0, FIG.z);
   bubble.hidden = sx < 0 || sx > vp.w || fy < vp.t || $('#toast').classList.contains('on') || karteEl.open || !$('#coach').hidden; bubble.style.left = (vp.w - vp.zs) / 2 + 'px'; bubble.style.top = '116px';
@@ -22347,8 +22353,9 @@ document.addEventListener('click', (e) => {
 }, true);
 let kennQ = 0;
 new MutationObserver(() => { if (kennQ || (st.tut == null && !document.querySelector('.gesperrt,.kennZeig'))) return; kennQ = requestAnimationFrame(() => { kennQ = 0; kennApply(); }); }).observe(document.body, { childList: true, subtree: true });
+const freshDay = () => (REG.jahrAb && REG.jahrAb !== 1 ? 10 : 80);
 const tutBegin = (fresh) => {
-  if (fresh) { CMD.fresh(); st.day = 80; st.seen = 80; lastDay = 80; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = beetN(b); }); }
+  if (fresh) { const fd = freshDay(); CMD.fresh(); st.day = fd; st.seen = fd; lastDay = fd; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = beetN(b); }); }
   st.tut = tutAt(0, fresh ? 'fresh' : undefined); st.t0 = [st.year, Math.floor(st.day)]; tutB = null; tutTxt = ''; czSkip = null; setSpeed(0);
   if (st.lvl !== 'garden') goGarden();
   updWheel(); refresh(true); tutShow(); save(); tab('plant');
@@ -25950,37 +25957,38 @@ const naturBuch = (tab, x) => {
 };
 ACT.nbuch = (tab) => naturBuch(typeof tab === 'string' ? tab : 'pflanzen');
 const GESCH = REG.geschichte || null, geschFest = () => (GESCH ? FESTE.find((f) => f.bild === GESCH.ende || festN(f) === GESCH.ende) : null);
-const kapName = (i) => CZCH[i][0], kapAuf = () => Math.min(3, st.gesch.k);
-const geschDank = (s) => { if (!GESCH || st.gesch.k > 3) return false; if (s >= 4) { const f = geschFest(); zweckDank('Als Nächstes: ' + festN(f), GESCH.warte, () => festDialog(f)); } return true; };
-const geschMass = () => (!GESCH ? null : (voll, E, j) => { const k = st.gesch.k, v = k === 3 && geschStufe() >= 4 ? geschFest() : null; return { kopf: k > 3 ? GESCH.fertig : 'Kapitel ' + (k + 1) + ' von 4: ' + kapName(k), rest: v ? 'Als Nächstes: ' + festN(v) + ', ' + festWann(festIn(v, Math.floor(st.day))) : voll ? j + ' Teller in diesem Jahr' : 'Als Nächstes: ' + E[1] + ' versorgen, noch ' + (E[0] - j) + ' Teller' }; });
+const geschLen = () => (GESCH && Array.isArray(GESCH.kapitel) ? GESCH.kapitel.length : 4);
+const kapName = (i) => (CZCH[i] && CZCH[i][0]) || (GESCH && GESCH.kapitel[i] && GESCH.kapitel[i].t) || ('Kapitel ' + (i + 1)), kapAuf = () => Math.min(geschLen() - 1, st.gesch.k);
+const geschDank = (s) => { if (!GESCH || st.gesch.k >= geschLen()) return false; if (s >= geschLen()) { const f = geschFest(); zweckDank('Als Nächstes: ' + festN(f), GESCH.warte, () => festDialog(f)); } return true; };
+const geschMass = () => (!GESCH ? null : (voll, E, j) => { const k = st.gesch.k, len = geschLen(), v = k === len - 1 && geschStufe() >= len ? geschFest() : null; return { kopf: k >= len ? GESCH.fertig : 'Kapitel ' + (k + 1) + ' von ' + len + ': ' + kapName(k), rest: v ? 'Als Nächstes: ' + festN(v) + ', ' + festWann(festIn(v, Math.floor(st.day))) : voll ? (tischAn() ? j + ' Teller in diesem Jahr' : GESCH.fertig) : (tischAn() ? 'Als Nächstes: ' + E[1] + ' versorgen, noch ' + (E[0] - j) + ' Teller' : 'Als Nächstes: ' + (E[1] || kapName(k))) }; });
 const geschTag = (d) => {
-  sommerBild(d); if (!GESCH || st.tut != null) return; const g = st.gesch, s = geschStufe(), f = festHeute();
-  if (g.k < 3 && s > g.k) { kapitelEnde(); return; }
-  if (g.k === 3 && s >= 4 && f && f === geschFest()) { kapitelEnde(); return; }
-  if (g.k < 4 && g.an <= g.k && !zetAn) { g.an = g.k + 1; const K = GESCH.kapitel[g.k]; if (isCozy() && !st.watch) zettel({ i: 'kapitel', k: 'Kapitel ' + (g.k + 1) + ' von 4', t: kapName(g.k), x: K.auf, b: 'Ansehen' }); else toast('Kapitel ' + (g.k + 1) + ': ' + kapName(g.k), () => geschDialog(), 'Ansehen', 8000); save(); }
+  sommerBild(d); if (!GESCH || st.tut != null) return; const g = st.gesch, s = geschStufe(), f = festHeute(), len = geschLen();
+  if (g.k < len - 1 && s > g.k) { kapitelEnde(); return; }
+  if (g.k === len - 1 && s >= len && f && f === geschFest()) { kapitelEnde(); return; }
+  if (g.k < len && g.an <= g.k && !zetAn) { g.an = g.k + 1; const K = GESCH.kapitel[g.k]; if (isCozy() && !st.watch) zettel({ i: 'kapitel', k: 'Kapitel ' + (g.k + 1) + ' von ' + len, t: kapName(g.k), x: K.auf, b: 'Ansehen' }); else toast('Kapitel ' + (g.k + 1) + ': ' + kapName(g.k), () => geschDialog(), 'Ansehen', 8000); save(); }
 };
 const kapitelEnde = () => {
-  const g = st.gesch, i = g.k, K = GESCH.kapitel[i]; g.k = i + 1; JOUR.push({ t: 'note', y: st.year, d: Math.floor(st.day), txt: 'Kapitel ' + (i + 1) + ', ' + kapName(i) + ': ' + K.zu });
+  const g = st.gesch, i = g.k, len = geschLen(), K = GESCH.kapitel[i]; g.k = i + 1; JOUR.push({ t: 'note', y: st.year, d: Math.floor(st.day), txt: 'Kapitel ' + (i + 1) + ', ' + kapName(i) + ': ' + K.zu });
   if (czSkip) czSkipStop(); if (st.speed >= 0.5 && st.festRuh !== false && !st.watch) setSpeed(0.05);
-  if (isCozy() && !st.watch) zettel({ i: 'runde', k: i < 3 ? 'Kapitel ' + (i + 1) + ' ist geschafft' : 'Die Geschichte dieses Gartens', t: K.t, x: K.zu, b: i < 3 ? 'Zum Abend' : 'Mitfeiern' }); else { toast(K.t + '. ' + K.zu, () => geschDialog(), 'Ansehen', 9000); kapBild(i); } save();
+  if (isCozy() && !st.watch) zettel({ i: 'runde', k: i < len - 1 ? 'Kapitel ' + (i + 1) + ' ist geschafft' : 'Die Geschichte dieses Gartens', t: K.t, x: K.zu, b: i < len - 1 ? 'Zum Abend' : 'Mitfeiern' }); else { toast(K.t + '. ' + K.zu, () => geschDialog(), 'Ansehen', 9000); kapBild(i); } save();
 };
 const kapBild = (i) => { const o = festPlatz() || { x: 0, z: 0 }; setTimeout(() => { try { const s = gartenBild(o.x, o.z, 8); if (JPIC.test(s) && s.length < 40000) { st.gesch.p[i + 1] = s; save(); } } catch (e) { /* ohne Bild geht es auch */ } }, 700); };
 const ABRUNDE = { an: false, L: [], next: 0, i: 0, txt: [], kap: -1 };
-const rundeGeht = () => !!STR && !st.roots && isCozy() && !eveOn && !GEL.innen;
+const rundeGeht = () => !st.roots && isCozy() && !eveOn && !GEL.innen;
 const rundeStart = (f) => {
-  if (!rundeGeht()) return; if (st.lvl !== 'garden') goGarden(); const o = festPlatz(), k = GESCH && (!f || (f === geschFest() && st.gesch.k > 3 && !st.gesch.p[4])) ? Math.max(0, st.gesch.k - 1) : -1 /* der Abend am letzten Fest schließt die Geschichte ab */, wer = nbListe().filter((q) => nbDa(q)).slice(0, 5), S = k >= 0 ? GESCH.kapitel[k].sagt : wer.map((q) => [q.id, wahl(f && f.dank ? q.say.danke : q.say.gruss)]);
-  eveSet(true); ABRUNDE.an = true; ABRUNDE.o = o; ABRUNDE.kap = k; ABRUNDE.txt = S.slice(); ABRUNDE.next = performance.now() + 2600; PASSANT.L.forEach((p) => { if (p.da) passantWeg(p); }); if (haubeP && haubeP.da) passantWeg(haubeP);
+  if (!rundeGeht()) return; if (st.lvl !== 'garden') goGarden(); const o = festPlatz(), len = geschLen(), k = GESCH && (!f || (f === geschFest() && st.gesch.k >= len && !st.gesch.p[len])) ? Math.max(0, Math.min(len - 1, st.gesch.k - 1)) : -1 /* der Abend am letzten Fest schließt die Geschichte ab */, wer = nbListe().filter((q) => nbDa(q)).slice(0, 5), S = k >= 0 ? GESCH.kapitel[k].sagt : wer.map((q) => [q.id, wahl(f && f.dank ? q.say.danke : q.say.gruss)]);
+  eveSet(true); ABRUNDE.an = true; ABRUNDE.o = o; ABRUNDE.kap = k; ABRUNDE.txt = (S || []).slice(); ABRUNDE.next = performance.now() + 2600; if (typeof PASSANT !== 'undefined' && PASSANT.L) PASSANT.L.forEach((p) => { if (p.da) passantWeg(p); }); if (typeof haubeP !== 'undefined' && haubeP && haubeP.da) passantWeg(haubeP);
   const hoch = f && f.feuerwerk; animTo({ tx: o.x, tz: o.z, ty: hoch ? 3.4 : 0.75, ppm: Math.min(vp.w / 6.2, vp.h / (hoch ? 10 : 5.6)), az: 150, el: hoch ? 12 : 20 }, 1);
   const lang = o.l > 2.5, mitte = Math.floor(wer.length / 2), platz = (i) => o.x + (i - wer.length / 2) * 0.72; ABRUNDE.L.forEach(passantWeg); /* an der langen Tafel in einer Reihe dahinter, man selbst mittendrin */ wer.forEach((q, i) => { let p = ABRUNDE.L[i]; if (!p) ABRUNDE.L[i] = p = { m: mkFlat(1, 1), tex: {} }; const links = i % 2 ? 1 : -1, r = Math.floor(i / 2); Object.assign(p, { da: true, nb: q, bas: nbChr(q), h: q.klein ? 0.76 : 0.98, x: lang ? platz(i < mitte ? i : i + 1) : o.x + links * (o.l / 2 + 0.36 + r * 0.42), z: lang ? o.z - 0.66 : o.z + (r % 2 ? 0.46 : -0.05), s: lang ? (i < mitte ? 1 : -1) : -links }); p.ch = passantKleid(p); });
-  FIG.path = []; FIG.queue = null; FIG.act = { pose: 'idle', until: performance.now() + 9e8, t0: performance.now() }; FIG.x = lang ? platz(mitte) : o.x + 0.3; FIG.z = o.z + (lang ? -0.62 : 0.62); FIG.look = { x: FIG.x, z: o.z };
-  if (f) setTimeout(() => { if (eveOn) jourBau(festN(f) + ': am Abend mit dem Block', { x: o.x, z: o.z, w: 7 }); }, 2600); if (k >= 0) kapBild(k);
+  FIG.path = []; FIG.queue = null; FIG.act = { pose: 'idle', until: performance.now() + 9e8, t0: performance.now() }; FIG.x = wer.length && lang ? platz(mitte) : o.x + 0.3; FIG.z = o.z + (wer.length && lang ? -0.62 : 0.62); FIG.look = { x: FIG.x, z: o.z };
+  if (f) setTimeout(() => { if (eveOn) jourBau(festN(f) + (STR ? ': am Abend mit dem Block' : ': am Abend im Garten'), { x: o.x, z: o.z, w: 7 }); }, 2600); if (k >= 0) kapBild(k);
 };
 const rundeG = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: glowTex, color: MOESC.lichtWarm, transparent: true, depthWrite: false, opacity: 0, blending: THREE.AdditiveBlending })); rundeG.rotation.x = -Math.PI / 2; rundeG.renderOrder = 2; rundeG.visible = false; scene.add(rundeG); // Kerzen und Lampen am Tisch: warmer Schein am Boden
 const rundeTick = (t) => {
   rundeG.visible = ABRUNDE.an && eveK > 0.05; if (rundeG.visible) { const o = ABRUNDE.o; rundeG.position.set(o.x, 0.03, o.z); rundeG.scale.set(o.l + 5, 5, 1); rundeG.material.opacity = 0.55 * eveK; }
   if (!ABRUNDE.an) return; if (!eveOn) { ABRUNDE.an = false; FIG.act = null; ABRUNDE.L.forEach(passantWeg); return; }
-  const rx = camDir(st.az, st.el).z; ABRUNDE.L.forEach((p, i) => { if (!p.da) return; const h = CHRH * p.h; Object.assign(p.m.userData, { w: h * CW / CH, h, face: p.s * rx > 0 ? 1 : -1 }); showFlat(p.m, p.x, p.z > strZ() + STR.gehweg ? -0.12 : -0.016, p.z, passantTex(p, 'idle', Math.floor(t / 520 + i * 0.5) % 2, 'q')); });
-  if (ABRUNDE.txt.length && t > ABRUNDE.next) { const [id, s] = ABRUNDE.txt.shift(), p = ABRUNDE.L.find((q) => q.da && q.nb.id === id); ABRUNDE.next = t + (p ? 3900 : 0); if (p) ruf(p.m, s, 3700); }
+  const rx = camDir(st.az, st.el).z; ABRUNDE.L.forEach((p, i) => { if (!p.da) return; const h = CHRH * p.h; Object.assign(p.m.userData, { w: h * CW / CH, h, face: p.s * rx > 0 ? 1 : -1 }); showFlat(p.m, p.x, STR && p.z > strZ() + STR.gehweg ? -0.12 : -0.016, p.z, passantTex(p, 'idle', Math.floor(t / 520 + i * 0.5) % 2, 'q')); });
+  if (ABRUNDE.txt.length && t > ABRUNDE.next) { const [id, s] = ABRUNDE.txt.shift(), p = ABRUNDE.L.find((q) => q.da && q.nb.id === id); ABRUNDE.next = t + (p ? 3900 : 3500); if (p) ruf(p.m, s, 3700); else if (isCozy()) say(s, 3300); }
 };
 [0, 1, 2, 3, 4].forEach((i) => OBJX.push({ k: 'gast' + i, mesh: () => { const p = ABRUNDE.an && ABRUNDE.L[i]; return p && p.da ? p.m : null; }, def: () => null, tipp: () => ruf(ABRUNDE.L[i].m, wahl(ABRUNDE.L[i].nb.say.gruss)) }));
 const sommerBild = (d) => { if (d !== jt(196, 'm') || st.gesch.j[st.year]) return; const y = st.year; try { const s = gartenBild(0, 0, Math.max(GARD.lawn.w, GARD.lawn.d) * 1.25); if (JPIC.test(s) && s.length < 40000) { st.gesch.j[y] = s; Object.keys(st.gesch.j).slice(0, -3).forEach((k) => { delete st.gesch.j[k]; }); } } catch (e) { /* ohne Bild geht es auch */ } };
@@ -25991,9 +25999,9 @@ const jahrPaar = (y) => {
   return '<h3>Dein Garten, damals und jetzt</h3><div class="bildSlider"><img src="' + J[L[0]] + '" alt="' + jahrT(L[0]) + '"><img class="top" src="' + J[L[1]] + '" alt="' + jahrT(L[1]) + '"><input type="range" min="0" max="100" value="50" aria-label="Vergleich damals und heute" oninput="this.previousElementSibling.style.clipPath=\'inset(0 0 0 \' + this.value + \'%)\'"></div><div class="bildCap"><span>' + jahrT(L[0]) + '</span><span>' + jahrT(L[1]) + '</span></div>';
 };
 const geschDialog = () => {
-  if (!GESCH) return; const g = st.gesch, y = st.gesch.j[st.year] ? st.year : st.year - 1; let jetzt = ''; try { jetzt = gartenBild(0, 0, Math.max(GARD.lawn.w, GARD.lawn.d) * 1.25); } catch (e) { /* ohne Bild geht es auch */ }
+  if (!GESCH) return; const g = st.gesch, len = geschLen(), y = st.gesch.j[st.year] ? st.year : st.year - 1; let jetzt = ''; try { jetzt = gartenBild(0, 0, Math.max(GARD.lawn.w, GARD.lawn.d) * 1.25); } catch (e) { /* ohne Bild geht es auch */ }
   modal('<div class="kicker">' + esc(REG.n) + '</div><h2 id="dlgT">' + esc(GESCH.n) + '</h2>' + GESCH.kapitel.map((K, i) => (i > g.k ? '' : '<h3>' + (i + 1) + '. ' + esc(kapName(i)) + '</h3>' + (g.p[i + 1] ? '<img class="festP" src="' + g.p[i + 1] + '" alt="' + esc(K.t) + '">' : i === g.k && JPIC.test(jetzt) ? '<img class="festP" src="' + jetzt + '" alt="Der Garten heute">' : '') + '<p class="geschT">' + esc(i < g.k ? K.zu : K.auf) + '</p>')).join('')
-    + (g.k < 4 ? tischZeile().replace(/^<button/, '<button data-gz="1"') : '<div class="note">' + esc(GESCH.fertig) + '. Der Garten bleibt, und der Block kommt weiter zum Essen.</div>') + jahrPaar(y), (el) => { const b = el.querySelector('[data-gz]'); if (b) b.onclick = () => tischDialog(); });
+    + (g.k < len ? (tischAn() ? tischZeile().replace(/^<button/, '<button data-gz="1"') : '<div class="note">' + esc(zweckKurz()) + '</div>') : '<div class="note">' + esc(GESCH.fertig) + '. ' + esc(GESCH.endeText || (STR ? 'Der Garten bleibt, und der Block kommt weiter zum Essen.' : 'Der Garten bleibt und wächst weiter.')) + '</div>') + jahrPaar(y), (el) => { const b = el.querySelector('[data-gz]'); if (b) b.onclick = () => tischDialog(); });
 };
 ACT.gesch = () => geschDialog();
 const EREIGNISSE = [
@@ -27786,21 +27794,22 @@ const tourShow = () => {
   const ov = $('#tour'), TL = tourList(); if (tourI < 0 || tourI >= TL.length) { ov.hidden = true; return; }
   if (tourAsk) { // erste Fragen: wie spielen, und im Cozy-Modus: wie anfangen?
     ov.hidden = false; const hole = $('#tourHole'); Object.assign(hole.style, { left: '50%', top: '50%', width: '0px', height: '0px' });
-    $('#tourN').textContent = ''; $('#tourNext').hidden = true; $('#tourSkip').textContent = 'Alles gleich freischalten';
+    $('#tourN').textContent = ''; $('#tourNext').hidden = true; $('#tourSkip').textContent = 'Überspringen';
     if (tourAsk === 'start') {
       $('#tourT').textContent = 'Wie fängst du an?';
       if (!figW) { figW = [Object.assign({}, chrNow())]; for (let i = 0; i < 40 && figW.length < 3; i++) { const n = chrNameNeu(chrNow().name); if (i > 30 || !figW.some((f) => f.name === n)) figW.push(sanChr(chrRandom(n, true))); } }
-      $('#tourX').innerHTML = (REG.ziel ? '<span class="tourZ">' + ZIELIC + esc(REG.ziel) + '</span>' : '') + '<b class="tourFrage">Wer gärtnert hier?</b><span class="tourF">' + figW.map((f, i) => '<button data-f="' + i + '" aria-pressed="' + (i === figWn) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + '</small></button>').join('') + '<button data-f="9" aria-pressed="' + (figWn === 9) + '"><i>' + chrIc.hemd + '</i><small>Selbst gestalten</small></button></span>' + mj('<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>Ende März. ') + leerText() + ' Du säst und pflanzt alles selbst, neue Handgriffe kommen nach und nach dazu.</span></button></span>';
+      const freshLabel = REG.jahrAb && REG.jahrAb !== 1 ? 'Ab ' + fmt(freshDay()) + '.' : mj('Ende März.');
+      $('#tourX').innerHTML = (REG.ziel ? '<span class="tourZ">' + ZIELIC + esc(REG.ziel) + '</span>' : '') + '<b class="tourFrage">Wer gärtnert hier?</b><span class="tourF">' + figW.map((f, i) => '<button data-f="' + i + '" aria-pressed="' + (i === figWn) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + '</small></button>').join('') + '<button data-f="9" aria-pressed="' + (figWn === 9) + '"><i>' + chrIc.hemd + '</i><small>Selbst gestalten</small></button></span>' + mj('<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>') + freshLabel + ' ' + leerText() + ' Du säst und pflanzt alles selbst, neue Handgriffe kommen nach und nach dazu.</span></button></span>';
       $('#tourX').querySelectorAll('[data-f]').forEach((b) => { const i = +b.dataset.f; if (figW[i]) chrCrop(b.querySelector('canvas'), (g) => drawChr(g, figW[i], 'idle', 0, false), 48, 40, 104, 104); b.onclick = () => { figWn = i; if (figW[i]) { st.chr = sanChr(figW[i]); st.chr.own = true; st.chrAuto = 0; } $('#tourX').querySelectorAll('[data-f]').forEach((q) => q.setAttribute('aria-pressed', q === b)); }; });
       $('#tourX').querySelectorAll('[data-g]').forEach((b) => { b.onclick = () => { PROFILE.saison = true; if (figWn === 9) setTimeout(() => chrEdit(false), 400); tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; einmalMerken('neu'); stufenSetz(!window.__testAlles); tutBegin(b.dataset.g === 'fresh'); }; });
     } else {
       $('#tourT').textContent = 'Willkommen im Garten';
-      $('#tourX').innerHTML = 'Du säst, pflegst und erntest, Tag für Tag durchs Gartenjahr. Verlieren kannst du nicht' + (fluechtig() ? '.' + fluechtigTxt() : ', und gespeichert wird von selbst, nur in einem privaten Tab nicht.') + '<b class="tourFrage">Wie möchtest du gärtnern?</b><span class="tourPick"><button data-m="cozy"><b>Gärtnern</b><span>Du machst die Handgriffe selbst, mit Hinweisen</span></button><button data-m="watch"><b>Zuschauen</b><span>Die Figur macht alles allein, baut auch und stellt\u00a0um</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span><button class="tourR" data-recht="1">Datenschutz & Quellen</button>';
+      $('#tourX').innerHTML = 'Du säst, pflegst und erntest, Tag für Tag durchs Gartenjahr. Verlieren kannst du nicht' + (fluechtig() ? '.' + fluechtigTxt() : ', und gespeichert wird von selbst, nur in einem privaten Tab nicht.') + '<b class="tourFrage">Wie möchtest du starten?</b><span class="tourPick"><button data-m="cozy"><b>Gemütlich gärtnern</b><span>Mit Figur und kurzen Hinweisen, ganz in Ruhe</span></button><button data-m="plan"><b>Echten Garten planen</b><span>Sofort alle Beete, Fruchtfolge, Wetter und Export</span></button></span><span class="note">Umschalten geht jederzeit, der Garten bleibt derselbe.</span><button class="tourR" data-recht="1">Datenschutz & Quellen</button>';
       $('#tourX').querySelectorAll('button').forEach((b) => { b.onclick = () => {
         if (b.dataset.kopie) { linkKopie(b); return; }
         if (b.dataset.recht) { ACT.recht(); return; }
         if (b.dataset.m === 'cozy') { tourAsk = 'start'; tourShow(); return; }
-        if (b.dataset.m === 'watch' || b.dataset.m === 'hilf') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tourPrev = null; einmalMerken('neu'); PROFILE.saison = true; stufenSetz(!window.__testAlles); setStufe(b.dataset.m); save(); return; } }; });
+        if (b.dataset.m === 'plan') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tourPrev = null; einmalMerken('neu'); PROFILE.saison = true; PROFILE.planFrei = true; stufenSetz(!window.__testAlles); setStufe('plan', true); save(); return; } }; });
     }
     const bx = $('#tourBox'), bw = Math.min(innerHeight < 500 ? 640 : 380, innerWidth - 24); bx.style.width = bw + 'px'; bx.style.left = (innerWidth - bw) / 2 + 'px'; bx.style.top = Math.max(12, innerHeight / 2 - bx.offsetHeight / 2) + 'px'; $('#tourX button').focus(); return;
   }
@@ -27821,7 +27830,7 @@ const tourStart = (ask) => {
 };
 const tourEnd = () => {
   const asked = tourAsk; tourI = -1; tourAsk = false; $('#tourNext').hidden = false; tourShow(); st.tour = 1;
-  if (asked) einmalMerken('neu'); tourPrev = null; save(); tab('plant'); setSheet(SH_MIN);
+  if (asked) { einmalMerken('neu'); PROFILE.saison = true; stufenSetz(!window.__testAlles); } tourPrev = null; save(); tab('plant'); setSheet(SH_MIN);
 };
 $('#tourNext').onclick = () => { tourI++; if (tourI >= tourList().length) tourEnd(); else tourShow(); };
 $('#tourSkip').onclick = tourEnd;
