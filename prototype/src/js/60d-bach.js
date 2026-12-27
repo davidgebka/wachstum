@@ -51,23 +51,29 @@ const bachRandBuild = () => {
     T.rund(0.08, 0.12, h * 0.5, 6, F.holz + '|0.82', px, h * 0.25 - 0.02, pzN);
     T.geo(new THREE.ConeGeometry(r, h, 7), (sn ? F.schnee : (i % 3 ? F.waldgruen : F.maigruen)) + '|0.84', px, h * 0.55, pzN, 0, rnd() * 6, 0);
   }
-  // Südrand: zwei gestufte Reisfelder (tanbo) über die volle Breite bis vor das Bauernhaus
+  // Südrand: zwei gestufte Reisfelder (tanbo) über die volle Breite bis vor das Bauernhaus, ohne Lücken
   const paddyC = pz === 'spr' ? F.schieferblau + '|1.05' : pz === 'sum' ? F.maigruen + '|0.9' : pz === 'aut' ? F.ocker + '|0.88' : sn ? F.schnee + '|0.96' : F.schiefer + '|0.92';
   const bundC = sn ? F.schnee + '|0.9' : F.holz + '|0.84';
-  const bx = bachX(z1);
-  [0, 1].forEach((ti) => {
-    const dT = M / 2 - 0.1, cz = z1 + ti * (M / 2) + dT / 2 + 0.08, yy = -0.08 - ti * 0.12;
-    T.kasten(spanW, 0.16, dT, bundC, cxAll, yy - 0.08, cz);
-    T.kasten(spanW - 0.6, 0.04, dT - 0.32, paddyC, cxAll, yy + 0.005, cz);
-    for (let k = 0; k <= 5; k++) T.kasten(0.18, 0.09, dT, bundC, xMin + 0.25 + k * (spanW - 0.5) / 5, yy + 0.015, cz);
-  });
-  // Sichtbarer Wasserzulauf: Bach -> Wehr (suimon) -> oberes Reisfeld -> Querrinne -> unteres Reisfeld
   const waterC = (sn ? F.schnee : F.schieferblau) + '|0.96';
-  T.kasten(BACHB * 2.0, 0.06, 0.95, waterC, bx, -0.025, z1 + 0.34); // Einlauf durch den oberen Damm
-  [-BACHB - 0.08, BACHB + 0.08].forEach((ox) => T.kasten(0.08, 0.34, 0.14, F.dunkelholz + '|0.9', bx + ox, 0.08, z1 + 0.12)); // Holz-Wehrpfosten
-  T.kasten(Math.min(spanW * 0.72, 12.0), 0.05, 0.24, waterC, bx - Math.min(spanW * 0.36, 6.0), -0.032, z1 + 0.34); // Querrinne ins obere Feld
-  T.kasten(BACHB * 1.5, 0.08, 0.75, waterC, bx - 0.8, -0.11, z1 + M / 2 + 0.12); // Überlauf ins untere Reisfeld
-  [-0.3, 0.3].forEach((ox) => T.kasten(0.07, 0.26, 0.12, F.dunkelholz + '|0.9', bx - 0.8 + ox, -0.05, z1 + M / 2 + 0.1));
+  const bx = bachX(z1);
+  // Durchgehende Erde-Terrasse unter Rinne und beiden Reisfeldern (keine rosa Spalten)
+  T.kasten(spanW, 0.28, M + 0.16, bundC, cxAll, -0.24, z1 + M / 2 + 0.04);
+  // Voller Bewässerungsgraben (yōsuiro) zwischen Gartenrand und oberem Reisfeld
+  const rz = z1 + 0.22;
+  T.kasten(spanW, 0.06, 0.36, waterC, cxAll, -0.045, rz);
+  T.kasten(BACHB * 2.0, 0.06, 0.52, waterC, bx, -0.032, z1 + 0.12); // Einlauf vom Bach
+  [-BACHB - 0.08, BACHB + 0.08].forEach((ox) => T.kasten(0.08, 0.3, 0.12, F.dunkelholz + '|0.9', bx + ox, 0.05, z1 + 0.06)); // Holz-Wehrpfosten
+  // Zwei dicht anschließende Reisfeld-Terrassen
+  const zP0 = z1 + 0.4, dT = (M - 0.4) / 2;
+  [0, 1].forEach((ti) => {
+    const cz = zP0 + ti * dT + dT / 2, yy = -0.06 - ti * 0.1;
+    T.kasten(spanW, 0.12, dT, bundC, cxAll, yy - 0.06, cz);
+    T.kasten(spanW - 0.4, 0.04, dT - 0.24, paddyC, cxAll, yy + 0.005, cz);
+    for (let k = 0; k <= 5; k++) T.kasten(0.16, 0.055, dT - 0.04, bundC, xMin + 0.2 + k * (spanW - 0.4) / 5, yy + 0.01, cz);
+  });
+  // Überlauf-Wehr vom oberen ins untere Reisfeld
+  T.kasten(BACHB * 1.4, 0.07, 0.52, waterC, bx - 0.8, -0.1, zP0 + dT);
+  [-0.28, 0.28].forEach((ox) => T.kasten(0.07, 0.22, 0.1, F.dunkelholz + '|0.9', bx - 0.8 + ox, -0.04, zP0 + dT));
   T.fertig();
   bachRandG.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; } });
 };
