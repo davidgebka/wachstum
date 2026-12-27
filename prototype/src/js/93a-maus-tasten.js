@@ -22,7 +22,7 @@ canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') r
 canvas.addEventListener('pointerleave', () => { mausXY = null; if (!tipFest) tipZu(); });
 // Tasten: Leertaste hält die Zeit an, Pfeile drehen, + und − zoomen, 1 bis 4 wählen die Stufe. Sie drücken die sichtbaren Knöpfe,
 // damit Sperren des Tutorials auch hier gelten. In Feldern, Reglern und Fenstern gehören die Tasten dem Element.
-let perTab = false, tempoVor = '0.05';
+let perTab = false, tempoVor = '1';
 document.addEventListener('pointerdown', () => { perTab = false; }, true);
 const tastZoom = (f) => { anim = null; folgePause(); animTo({ ppm: zoomClamp(curPPM() * f) }, 180); setTimeout(autoLevel, 220); };
 document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey && !dlg.open && treePlace && !$('#placeDreh').hidden) { e.preventDefault(); $('#placeDreh').click(); return; }
@@ -31,7 +31,7 @@ document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' &&
   const druck = (s) => { const b = document.querySelector(s); if (b) b.click(); };
   if (e.key === ' ') {
     if (perTab && t.closest && t.closest('button,summary,a,[role=button],[tabindex]')) return; // mit Tab angesteuert: die Leertaste drückt den Knopf
-    if (st.speed > 0) { tempoVor = st.speed === 1 ? '1' : '0.05'; druck('.tempo [data-s="0"]'); } else druck('.tempo [data-s="' + tempoVor + '"]');
+    if (st.speed > 0) { tempoVor = st.speed === 1 ? '2' : '1'; druck('#tempoBtn [data-t="0"]'); } else druck('#tempoBtn [data-t="' + tempoVor + '"]');
   } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (t.closest && t.closest('[role=tab]')) return; druck(e.key === 'ArrowLeft' ? '#czL' : '#czR'); }
   else if (e.key === '+' || e.key === '=') tastZoom(1.25);
   else if (e.key === '-') tastZoom(0.8);
@@ -39,4 +39,4 @@ document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' &&
   else return;
   e.preventDefault();
 });
-[['#czL', '←'], ['#czR', '→'], ['.tempo [data-s="0"]', 'Leertaste'], ...[1, 2, 3, 4].map((n) => ['#modeSeg button:nth-child(' + n + ')', n])].forEach(([s, k]) => { $(s).dataset.taste = k; });
+[['#czL', '←'], ['#czR', '→'], ['#tempoBtn [data-t="0"]', 'Leertaste'], ...[1, 2, 3, 4].map((n) => ['#modeSeg button:nth-child(' + n + ')', n])].forEach(([s, k]) => { $(s).dataset.taste = k; });

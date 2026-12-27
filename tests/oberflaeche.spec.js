@@ -132,7 +132,8 @@ test('Wörter: Nisthilfe, Verschieben, Vesper machen, Verben auf den Karten, Sam
   for (const k of ['scare', 'pond', 'bath']) { const m = await menu(k); expect(m, k).toContain('Verschieben'); expect(m, k).not.toContain('Umsetzen'); }
   expect(await menu('heap')).toContain('Umsetzen');
   const f = await menu('fig'); expect(f).toContain('Vesper machen'); expect(f).not.toContain('Pause machen');
-  expect(await page.locator('.tempo button').first().textContent()).toBe('Pause');
+  expect(await page.locator('#tempoBtn button').first().getAttribute('aria-label')).toBe('Pause');
+  expect(await page.locator('.tempo button').first().textContent()).toBe('Vorspulen');
   expect(errors).toEqual([]);
 });
 
@@ -175,7 +176,8 @@ test.describe('A5 Tutorial', () => {
     await page.evaluate(() => document.querySelector('[data-act=czRund]').click());
     await expect(page.locator('#toast')).toContainText('Das kommt im Tutorial: Alles pflegen');
     // Zeit und Vorspulen bleiben frei
-    expect(await page.locator('.tempo button:not(.gesperrt)').count()).toBeGreaterThanOrEqual(4);
+    expect(await page.locator('#tempoBtn button:not(.gesperrt)').count()).toBe(3);
+    expect(await page.locator('.tempo button:not(.gesperrt)').count()).toBe(1);
     // neu gezeichnete Karten sind sofort gesperrt, nicht erst ein Bild später
     expect(await page.evaluate(() => { window.__api.render(); return document.querySelectorAll('#secPlant .czGo.gesperrt').length; })).toBeGreaterThan(0);
     // Beete stehen im Reiter „Garten“ ganz oben, im sichtbaren Bereich
@@ -192,13 +194,13 @@ test.describe('Teil 3a B1 Zeitbedienung', () => {
       if (m === 'watch') { await expect(page.locator('#secPlant')).toBeHidden(); await expect(page.locator('.tempo')).toBeHidden(); await expect(page.locator('#modeBtn')).toBeVisible(); await expect(page.locator('#infoBtn')).toBeVisible(); continue; } // ruhiger Modus: vom Panel bleiben nur Stufen und Menü
       await reiter(page, 'zeit');
       const t = await page.locator('.tempo button').evaluateAll((b) => b.map((x) => [x.textContent.trim(), x.getBoundingClientRect().width > 0]));
-      expect(t, m).toEqual([['Pause', true], ['Spielen', true], ['Schnell', true], ['Vorspulen', true]]);
+      expect(t, m).toEqual([['Vorspulen', true]]);
       expect(await page.locator('#wheel').isVisible(), m).toBe(m === 'plan');
       expect(await page.locator('#doAway').isVisible(), m).toBe(m === 'plan');
-      await page.click('.tempo [data-s="0.05"]'); expect(await page.evaluate(() => window.__st.speed), m).toBe(0.05);
-      await expect(page.locator('.tempo [data-s="0.05"]')).toHaveAttribute('aria-pressed', 'true');
-      await page.click('.tempo [data-s="1"]'); expect(await page.evaluate(() => window.__st.speed), m).toBe(1);
-      await page.click('.tempo [data-s="0"]'); expect(await page.evaluate(() => window.__st.speed), m).toBe(0);
+      await page.click('#tempoBtn [data-t="1"]'); expect(await page.evaluate(() => window.__st.speed), m).toBe(0.05);
+      await expect(page.locator('#tempoBtn [data-t="1"]')).toHaveAttribute('aria-pressed', 'true');
+      await page.click('#tempoBtn [data-t="2"]'); expect(await page.evaluate(() => window.__st.speed), m).toBe(1);
+      await page.click('#tempoBtn [data-t="0"]'); expect(await page.evaluate(() => window.__st.speed), m).toBe(0);
       // gleich beim Klick lesen: das Vorspulen hält von selbst an, sobald etwas ansteht
       const v = await page.evaluate(() => { const b = document.querySelector('.tempo [data-skip="1"]'); b.click(); return [b.getAttribute('aria-pressed'), window.__api.skip() !== null, window.__st.speed]; });
       expect(v, m).toEqual(['true', true, 6]);

@@ -14,13 +14,13 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* Rollen und Maße (docs/stil/oberflaeche.md): Regeln unten nennen nur diese Namen, nie Farbwerte oder eigene Größen. Regionen dürfen Rollen in farben.ui umlegen (15c-oberflaeche.js) */
 :root{--haupt:var(--acc);--on-haupt:#fff;--haupt-text:var(--acc-ink);--weg:var(--acc-ink);--eilt:var(--acc-ink);--wahl:var(--ink);--on-wahl:var(--bg);--fokus:var(--acc);
---s-klein:12px;--s-neben:13px;--s-text:14px;--s-gross:16px;--s-titel:20px;--s-kopf:24px;--e-klein:3px;--e-knopf:4px;--e-karte:5px;--e-fenster:7px;--e-rund:99px;--rand:transparent;
+--s-klein:14px;--s-neben:14px;--s-text:14px;--s-gross:16px;--s-titel:20px;--s-kopf:24px;--e-klein:3px;--e-knopf:4px;--e-karte:5px;--e-fenster:7px;--e-rund:99px;--rand:transparent;
 --karte:color-mix(in srgb,var(--soft) 58%,var(--panel));--knopf:light-dark(color-mix(in srgb,var(--soft) 98%,var(--ink)),color-mix(in srgb,var(--soft) 88%,var(--ink)));--flaeche:color-mix(in srgb,var(--panel) 80%,transparent);--flaeche-fest:color-mix(in srgb,var(--panel) 94%,transparent);--weich:blur(7px) saturate(1.15);--weichG:blur(16px) saturate(1.15);
 --schnitt:polygon(0 2px,42% 0,100% 1.5px,calc(100% - 1.5px) 100%,56% calc(100% - 1.5px),1.5px calc(100% - .5px));--schnitt2:polygon(1.5px 0,60% 1.5px,calc(100% - 1.5px) 0,100% calc(100% - 2px),44% 100%,0 calc(100% - 1.5px));--schnittG:polygon(0 3px,36% 0,71% 2.5px,100% .5px,calc(100% - 2px) calc(100% - 2px),63% 100%,29% calc(100% - 2px),2px 100%)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:var(--s-text)/1.45 Manrope,system-ui,sans-serif;overflow:hidden}
-body.grossText{--s-klein:14px;--s-neben:15px;--s-text:16px;--s-gross:18px;--s-titel:22px;--s-kopf:26px}
+body.grossText{--s-klein:15px;--s-neben:16px;--s-text:16px;--s-gross:18px;--s-titel:22px;--s-kopf:26px}
 body.ruhig *,body.ruhig *::before,body.ruhig *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 body.cbPat .meter i u,body.cbPat .tankbar i{background-image:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,.35) 4px,rgba(255,255,255,.35) 7px)}
 .warumC{display:inline-block;margin:2px 0}.warumC summary{cursor:pointer;color:var(--ink);font-weight:600;list-style:none}.warumC summary::-webkit-details-marker{display:none}.warumC summary::before{content:"▸ ";color:var(--haupt)}.warumC[open] summary::before{content:"▾ "}.warumC>div{margin:4px 0 6px;padding:6px 10px;border-radius:var(--e-klein);background:var(--karte)}
@@ -83,7 +83,7 @@ dialog#away{border:2px solid var(--rand);border-radius:var(--e-fenster);padding:
 /* Bericht „Während du weg warst“: Karte neben dem Garten, sperrt nichts (nicht modal; Gesamtkonzept in F7) */
 dialog#away[open]{position:fixed;inset:auto auto 84px 16px;margin:0;z-index:25;width:min(380px,calc(100vw - 24px))}#away .in{max-height:min(62vh,520px)}#away .in>*{flex:none}
 @media (max-width:820px) and (max-aspect-ratio:5/4){dialog#away[open]{inset:112px 12px auto 12px;width:auto}#away .in{max-height:36vh}}
-#away,#away .in{outline:none}#away .in{border-radius:var(--e-karte);padding:20px 22px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+#away,#away .in{outline:none}#away .in{border-radius:var(--e-karte);padding:16px 22px 20px;display:flex;flex-direction:column;gap:12px;overflow:auto}
 #away h2{font-size:var(--s-kopf);margin:0}
 #away .rows,#dlg .rows{display:flex;flex-direction:column;gap:8px}
 #away .row,#dlg .row{display:flex;gap:10px;align-items:flex-start;font-size:var(--s-text);line-height:1.4}
@@ -259,12 +259,14 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .pkChips{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
 .pkChip{font-size:var(--s-klein);font-weight:600;padding:1px 6px;border-radius:var(--e-rund);background:var(--soft);color:var(--ink)}
 .pkChip.g{background:color-mix(in srgb,var(--ok) 18%,var(--karte))}.pkChip.r{background:color-mix(in srgb,var(--haupt) 16%,var(--karte))}.pkChip.t{background:color-mix(in srgb,var(--wahl) 18%,var(--karte))}
-#ernteWahl{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:24;background:var(--panel);border:2px solid var(--rand);border-radius:var(--e-karte);padding:8px 12px 10px;display:flex;flex-direction:column;gap:6px;max-width:calc(100vw - 24px);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.14)}
+#ernteWahl{position:fixed;left:50%;bottom:calc(var(--blatt,82px) + var(--kurz,0px) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:24;background:var(--flaeche-fest);color:var(--ink);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 24px);overflow:hidden;transition:bottom .2s}
+body:has(#toast.on) #ernteWahl{bottom:calc(var(--blatt,82px) + var(--kurz,0px) + 74px + env(safe-area-inset-bottom))}
+body:is(.menue,.platzwahl,.beetwahl,.guiding,.printing) #ernteWahl,body:has(#stage.eve) #ernteWahl,body:has(#away[open]) #ernteWahl,body:has(#tour:not([hidden])) #ernteWahl{display:none}
 #ernteWahl span{font-size:var(--s-neben);font-weight:600}
-#ernteWahl .ewB{display:flex;gap:6px;flex-wrap:wrap}
+#ernteWahl .ewB{display:flex;gap:8px;flex-wrap:wrap}
 #ernteWahl button{min-height:44px;padding:0 14px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-weight:800;font-size:var(--s-neben)}
-#ernteWahl button.hi{border-color:var(--ok);background:var(--ok);color:var(--on-ok)}
-#ernteWahl .ewBar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ok);transform-origin:left;animation:ewCount 5s linear forwards}
+#ernteWahl button.hi{border-color:var(--haupt);background:var(--haupt);color:var(--on-haupt)}
+#ernteWahl .ewBar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--haupt);transform-origin:left;animation:ewCount 5s linear forwards}
 @keyframes ewCount{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .pk b{font-size:var(--s-text);font-weight:800;line-height:1.15}
 .pkN{font-size:var(--s-klein);color:var(--mute);font-weight:600}.pkG{font-size:var(--s-klein);color:var(--ok);font-weight:800}.pkB{font-size:var(--s-klein);color:var(--eilt);font-weight:800}
@@ -411,7 +413,7 @@ h3{margin:4px 0 0;font-size:var(--s-text);font-weight:800}
 .harv svg{width:100%;height:auto;display:block;cursor:pointer;touch-action:none}
 .wheelRow{display:flex;gap:14px;align-items:center}
 #wheel{width:220px;height:220px;flex:none;touch-action:none;cursor:grab}
-.tempo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:3px}
+.tempo{display:grid;grid-template-columns:1fr;gap:4px;background:var(--soft);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:3px}
 .tempo button{height:38px;border-radius:var(--e-knopf);border:none;background:transparent;font-size:var(--s-neben);font-weight:600;white-space:nowrap;padding:0 4px;display:flex;align-items:center;justify-content:center}
 .tempo button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);box-shadow:none;font-weight:800}
 .legend{display:flex;flex-direction:column;gap:4px;font-size:var(--s-neben);font-weight:600;padding-right:28px}.legend>div{white-space:nowrap}
@@ -420,7 +422,8 @@ h3{margin:4px 0 0;font-size:var(--s-text);font-weight:800}
 #nogl{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;font-weight:600}
 dialog#dlg{border:2px solid var(--rand);border-radius:var(--e-fenster);padding:0;max-width:min(520px,calc(100vw - 24px));width:100%;background:var(--panel);color:var(--ink)}
 dialog#dlg::backdrop{background:rgba(24,20,28,.45)}
-#dlg .in{padding:20px 22px;display:flex;flex-direction:column;gap:12px;max-height:84vh;overflow:auto}
+#dlg .in{padding:16px 22px 20px;display:flex;flex-direction:column;gap:12px;max-height:84vh;overflow:auto}
+:is(#dlg,#away) .in>.kicker{line-height:1.15;margin-bottom:-6px}
 #dlg h2{font-size:var(--s-kopf);margin:0}.dlgHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.dlgHead:has(h2){min-height:36px}.dlgX{flex:none;margin:-4px -8px 0 auto;width:40px;height:40px;border-radius:var(--e-knopf);border:0;background:transparent;font-size:var(--s-kopf);line-height:1;font-weight:600;color:var(--mute)}.dlgX:hover{background:var(--soft)}#dlg .in>.btn,#away .in>.btn{align-self:flex-end}#dlg h3{margin:4px 0 0;font-size:var(--s-gross)}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .btnrow .btn{flex:1 1 auto}.btn[data-swap]{white-space:normal;height:auto;min-height:44px;padding-block:8px}
@@ -822,11 +825,11 @@ body.menue #figPfeil,body.platzwahl #figPfeil,body.guiding #figPfeil,#stage.eve 
  #zentr{bottom:calc(var(--blatt,64px) + var(--kurz,0px) + 12px)}#vorhPill{bottom:calc(var(--blatt,0px) + 14px)}#eveBtn{bottom:28px}body:has(#stage.eve) aside,body.beetwahl aside{display:none}aside.ctx .sideTabs{opacity:1}body.cozy:not(.imGarten) .top #title{display:none}
 .jlist li div span{display:block}.jlist img{display:block;width:100%;max-width:248px;height:auto;margin:6px 0 2px;border-radius:var(--e-knopf);border:1.5px solid var(--rand)}
 /* Papier (S2c): kein Rand, kein Schatten. Was im Garten schwebt, scheint durch und ist weich dahinter; Knöpfe und Karten sind wie mit der Schere geschnitten. Drei Schnitte, damit nicht alle gleich aussehen */
-:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,.chip,#zentr,#figPfeil,.blase,#toast,.top h1,#dateLine:not(:empty),#legBar,#sunBar,#placeBar,#brushBar,#vorhPill,#czKorb,#czVogel,#objMenu,#zettel,#coach,#tourBox,#tipp){background-color:var(--flaeche-fest)}
+:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,.chip,#zentr,#figPfeil,.blase,#toast,.top h1,#dateLine:not(:empty),#legBar,#sunBar,#placeBar,#brushBar,#vorhPill,#czKorb,#czVogel,#objMenu,#zettel,#coach,#tourBox,#tipp,#ernteWahl){background-color:var(--flaeche-fest)}
 @media (pointer:coarse){aside,#kurz,#klapp>div{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--flaeche-fest)}}
-:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,#czNav2 button,.chip,#zentr,#figPfeil,.btn:not(.leise),.czBig,.czAct,.czWhy,.czLupe,.omB,.omX,.ssX,.chipb,.nbTabs button,.vkB,#infoBtn,#toast button,#placeBar button,#brushBar button,#vorhPill button,#tourBox button,#coach button,.mdB,.stufZ,#tipp){clip-path:var(--schnitt)}
+:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,#czNav2 button,.chip,#zentr,#figPfeil,.btn:not(.leise),.czBig,.czAct,.czWhy,.czLupe,.omB,.omX,.ssX,.chipb,.nbTabs button,.vkB,#infoBtn,#toast button,#placeBar button,#brushBar button,#vorhPill button,#tourBox button,#coach button,.mdB,.stufZ,#tipp,#ernteWahl button){clip-path:var(--schnitt)}
 :is(#czNav,#czNav2,.btnrow,.kzR,.czActs,.nbTabs,#wetterZ) button:nth-child(even){clip-path:var(--schnitt2)}
-:is(dialog#dlg,dialog#away,#dateLine:not(:empty),#toast,#legBar,#vorhPill,.bookCard,.czCard,#objMenu,#zettel,#coach,#tourBox){clip-path:var(--schnittG)}
+:is(dialog#dlg,dialog#away,#dateLine:not(:empty),#toast,#legBar,#vorhPill,.bookCard,.czCard,#objMenu,#zettel,#coach,#tourBox,#ernteWahl){clip-path:var(--schnittG)}
 dialog,dialog .in{outline:none}#stage.eve #dateLine{-webkit-backdrop-filter:none;backdrop-filter:none}
 .stufZ{flex:none;display:flex;flex-direction:column;gap:7px;width:100%;height:auto!important;min-height:56px;margin:10px 0 4px;padding:9px 13px 12px;border:0;border-radius:var(--e-karte);background:var(--karte);color:var(--ink);text-align:left;cursor:pointer}.stufZ span{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}.stufZ b{font-size:var(--s-gross);font-weight:800}.stufZ small{font-size:var(--s-neben)}
 .tischD summary::after{content:'›';margin-left:8px;transition:transform .15s}.tischD[open] summary::after{transform:rotate(90deg)}.act .czGo{background:none;border:0;padding:0;height:44px}.samS{flex-wrap:wrap;margin-bottom:8px}.samS p{flex:1 1 100%}.samS small{display:block;font-size:var(--s-klein);color:var(--mute)}.samS details{flex:1}.samS details[open]{flex-basis:100%}.samS summary{font-weight:400!important;font-size:var(--s-neben)}
@@ -953,10 +956,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <svg id="wheel" viewBox="-120 -120 240 240" role="slider" aria-label="Jahresrad: Datum ziehen" aria-valuemin="1" aria-valuemax="365" aria-valuenow="141" tabindex="0"></svg>
 <div class="legend" id="legend"></div>
 </div>
-<div class="tempo" role="group" aria-label="Tempo">
-<button data-s="0" aria-label="Pause: die Zeit steht">Pause</button>
-<button data-s="0.05" aria-label="Spielen: gemütliches Tempo">Spielen</button>
-<button data-s="1" aria-label="Schnell: ein Tag pro Sekunde">Schnell</button>
+<div class="tempo" role="group" aria-label="Vorspulen">
 <button data-skip="1" aria-label="Vorspulen, bis etwas Wichtiges zu tun ist (mit Umschalt: eine Woche)">Vorspulen</button>
 </div>
 <div class="timeFoot" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="note" style="min-width:0">Wachstum stark vereinfacht, Werte sind Beispiele.</span><span style="display:flex;gap:6px;flex:none"><button class="btn ghost sm" id="doAway">Rückblick</button><button class="btn ghost sm" id="toToday">Heute</button></span></div>
@@ -9211,7 +9211,7 @@ const sanTrees = (g) => {
     while (G.length < 5) G.push({ az: [0, 60, 180, 300, 200][G.length], a: 30, L: 0, d: 0, ws: 0, fw: 0, v, bud: 0 });
     const S = { age: Math.round(fin(s.age, 0, 999, 0)), stim: fin(s.stim, 0, 1, 0), inoc: fin(s.inoc, 0.1, 2, 0.6), pop: fin(s.pop, 0.1, 2, 0.6), mon: fin(s.mon, 0.1, 2, 0.5),
       G: G.map((q, i) => ({ az: fin(q && q.az, -360, 720, [0, 60, 180, 300, 200][i]), a: fin(q && q.a, 0, 95, 30), L: fin(q && q.L, 0, 6, 0), d: fin(q && q.d, 0, 2.5, 0), ws: Math.round(10 * fin(q && q.ws, 0, 15, 0)) / 10, fw: fin(q && q.fw, 0, 30, 0), v: q && sortOf(art, q.v).id === q.v ? q.v : v, bud: fin(q && q.bud, 0, 2, 0) })) };
-    return { id, art, v, ul, x: fin(t.x, -16, 16, -3), z: fin(t.z, -16, 16, 0), py: Math.round(fin(t.py, 1400, 2200, Y0BASE)), s: S, ...(t.rs ? { rs: 1 } : {}) };
+    return { id, art, v, ul, x: fin(t.x, -16, 16, -3), z: fin(t.z, -16, 16, 0), py: Math.round(fin(t.py, 1400, 2200, Y0BASE)), s: S, ...(t.rs ? { rs: 1 } : {}), ...(t.alt ? { alt: 1 } : {}) };
   });
   g.hotel = !!g.hotel; // g.nest (Nistkasten, Einzugsjahr) prüft sanGard
 };
@@ -18696,7 +18696,7 @@ const CMD = {
   untact(t, tr, d, g, k, v) { if (t === 'sturmobst') sturmPick(tr, d, false); const n = TACTS.length; TACTS = TACTS.filter((e) => !(e.t === t && e.tr === tr && e.d === d && e.y === st.year && (g == null || e.g === g) && (k == null || e.k === k) && (v == null || e.v === v))); if (TACTS.length !== n) resim(); },
   structure(k) { if (k === 'nest') return this.nest(); if (k !== 'hotel' || GARD[k] || !gabEs('hotel')) return; GARD[k] = true; placeProps(); resim(); goal('mauerbiene'); },
   plantTree(art, v, ul, x, z) {
-    if (!OBST[art] || GARD.trees.length >= 6) return null; pushUndo();
+    if (!OBST[art] || GARD.trees.filter((t) => !t.alt).length >= 6) return null; pushUndo();
     let n = 1; while (GARD.trees.some((t) => t.id === 'O' + n)) n++;
     const t = { id: 'O' + n, art, v: sortOf(art, v).id, ul: ulOf(art, ul).id, x, z, py: st.year, s: newTreeState(sortOf(art, v).id) };
     GARD.trees.push(t); if (st.reiser) st.reiser[t.v] = st.reiser[t.v] || st.year; applyGarden(false); goal('baum'); return t.id;
@@ -20761,7 +20761,7 @@ const tpBar = () => {
   $('#placeGo').hidden = !p;
 };
 const treePlaceStart = (art, v, ul) => {
-  if (GARD.trees.length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
+  if (GARD.trees.filter((t) => !t.alt).length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
   treePlace = { art, v, ul: ul || ulOf(art).id, pick: null };
   if (!treeSpots(art, treePlace.ul).length) { treePlace = null; toast('Für diesen Baum ist kein Platz mehr frei.'); return; }
   if (st.lvl !== 'garden' || treeSel()) goGarden();
@@ -20786,7 +20786,7 @@ const treePlaceGo = () => {
 const czUl = (k) => OUL[k].slice().sort((a, b) => a.H - b.H).find((u) => u.H >= 3) || OUL[k][0];
 const treeChoose = () => {
   if (!baumArten().length) return;
-  if (GARD.trees.length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
+  if (GARD.trees.filter((t) => !t.alt).length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
   const cz = isCozy();
   const draw = (focus) => {
     if (!baumArten().includes(pArt)) { pArt = baumArten()[0]; pV = pUl = ''; } // der Vorschlag muss es in dieser Region geben
@@ -20812,7 +20812,7 @@ const treeChoose = () => {
 const treePlantTime = (d) => (d >= seas('pflanzHerbstVon') && d <= seas('pflanzHerbstBis')) || (d >= seas('pflanzFruehVon') && d <= seas('pflanzFruehBis'));
 ACT.czTreeShop = () => treeChoose();
 ACT.addTree = () => treeChoose();
-const czTreePlantCard = (d) => (GARD.trees.length >= 6 || !baumArten().length ? '' : treePlantTime(d)
+const czTreePlantCard = (d) => (GARD.trees.filter((t) => !t.alt).length >= 6 || !baumArten().length ? '' : treePlantTime(d)
   ? '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="11" y="12" width="2.4" height="9" rx="1" fill="' + UIC.iconStamm + '"/><circle cx="12" cy="9" r="6.5" fill="' + UIC.iconLaub + '"/><circle cx="9.5" cy="8" r="1.2" fill="' + UIC.iconApfel + '"/><circle cx="14.5" cy="10.5" r="1.2" fill="' + UIC.iconApfel + '"/></svg></span><p>Pflanzzeit für Obstbäume<small>Einen Baum aussuchen und den Platz im Garten wählen</small></p>' + tunKnopf('Baum pflanzen', 'data-act="czTreeShop"') + '</div>'
   : '<button class="btn ghost czTreeAdd" data-act="czTreeShop">Obstbaum pflanzen</button>');
 const PLATZS = 0.25; // Raster der Schattierung in Metern
@@ -21123,11 +21123,17 @@ const pling = () => {
   if (!st.sound || !AC) return; const t0 = AC.currentTime;
   [784, 1047, 1319].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + i * 0.08; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.35); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + 0.4); });
 };
+const bedPop = (b) => {
+  if (!b || !b.cells || REDUCE || !isCozy()) return;
+  const el = typeof lbls !== 'undefined' && lbls[b.n];
+  if (el && el.animate) el.animate([{ transform: 'translate(-50%,-100%) scale(1)' }, { transform: 'translate(-50%,-112%) scale(1.12)' }, { transform: 'translate(-50%,-100%) scale(1)' }], { duration: 280, easing: 'cubic-bezier(.2,.9,.3,1.2)' });
+};
 const czPickShow = (b, k, from) => {
   const isT = !b.cells, n0 = st.pick.length, r = ripeOf(b, today()).map(([x]) => x).filter((x) => !k || x === k), kg0 = CMD.harvest(b.id, k);
   if (!kg0) return 0;
   const got = {}; st.pick.slice(n0).forEach((p) => { got[p.k] = (got[p.k] || 0) + p.kg; });
   const pos = from || { x: b.x, z: b.z }, cols = Object.keys(got).map((x) => COL[x] || MOEBS.ballStandard);
+  if (!isT) bedPop(b);
   flyFruit(pos.x, isT ? 1.4 : b.h + 0.15, pos.z, cols, Math.min(9, 3 + Math.round(kg0 * (isT ? 0.6 : 1.5)))); pling();
   figDo(from || (isT ? treeSpot(b) : bedSpot(b)), 'basket', pickSay(kg0, r), '<span class="fxB">' + basketSVG(cols[0], isT) + '</span>' + fxWort(Object.keys(got).length === 1 ? kg(kg0) + ' kg ' + nmK(Object.keys(got)[0]) : kg(kg0) + ' kg geerntet'), isT ? 'Tpick' : undefined);
   wishHarvest(got);
@@ -23584,7 +23590,7 @@ const landSchritt = () => {
       while (GARD.trees.some((t) => t.id === 'O' + idx)) idx++;
       const age = alter[i % alter.length];
       base.id = 'O' + idx; base.x = Math.round(tx * 10) / 10; base.z = Math.round(tz * 10) / 10;
-      base.py = Math.max(1400, st.year - age); base.s.age = age;
+      base.py = Math.max(1400, st.year - age); base.s.age = age; base.alt = true;
       GARD.trees.push(base);
       gesetzt++;
     }
@@ -27809,7 +27815,7 @@ const sucheListe = () => {
   dazu('Klang & Musik', st.music ? 'Musik ausschalten' : 'Musik einschalten', '', zu(() => { setMusic(!st.music); navBtns(); })); dazu('Klang & Musik', st.sound ? 'Geräusche ausschalten' : 'Geräusche einschalten', 'Vögel, Arbeit, Wetter', zu(() => { setAmb(!st.sound); navBtns(); }));
   dazu('Einstellungen', 'Menü & Einstellungen', 'Klang, Figur, Hilfe', () => ACT.sysMenu());
   STUFEN.forEach(([k, n], i) => { if (k !== stufeOf() && frei(i < 2 ? 'zuschauen' : i === 3 ? 'planen' : '') | i === 2) dazu('Modus', n, $('#modeSeg [data-m=' + k + ']').dataset.tip, zu(() => setStufe(k))); });
-  [['0', 'Pause', 'Die Zeit anhalten'], ['0.05', 'Spielen', 'Die Zeit läuft gemütlich'], ['1', 'Schnell', 'Die Zeit läuft schnell']].forEach(([s, t, x]) => { const b = document.querySelector('.tempo [data-s="' + s + '"]'); if (b) dazu('Zeit', t, x, klick(b)); });
+  [['0', 'Pause', 'Die Zeit anhalten'], ['1', 'Spielen', 'Die Zeit läuft gemütlich'], ['2', 'Schnell', 'Die Zeit läuft schnell']].forEach(([t0, t, x]) => { const b = document.querySelector('#tempoBtn [data-t="' + t0 + '"]'); if (b) dazu('Zeit', t, x, klick(b)); });
   document.querySelectorAll('.chips .chip').forEach((b) => dazu('Ansicht', b.textContent.trim(), b.getAttribute('aria-pressed') === 'true' ? 'Ansicht ausschalten' : 'Ansicht einschalten', klick(b)));
   document.querySelectorAll('#czNav button,#czNav2 button').forEach((b) => { if (['vLinks', 'infoBtn', 'czSnd', 'czEve', 'czViewTog'].includes(b.id) || b.classList.contains(isCozy() ? 'nurPlan' : 'nurSpiel')) return; const t = b.getAttribute('aria-label') || b.textContent.trim(); dazu('Ansicht', t, '', klick(b)); });
   BEDS.forEach((b) => { const ks = inB(b); dazu('Beet', beetN(b), ks.length ? namen(ks) : 'noch leer', zu(() => focusBed(b.n)), b.title + ' ' + beetDe(b.title) + ' ' + alleN(ks)); dazu('Beete & Boden', beetN(b) + ' verschieben', 'Neuen Platz im Garten wählen', zu(() => bedPlaceStart(b.id)), 'Beet ' + b.title); });
@@ -28084,7 +28090,7 @@ const mausSchau = () => {
 };
 canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; mausXY = [e.offsetX, e.offsetY, e.clientX, e.clientY]; if (!tipFest) tipZu(); if (!mausT) mausT = setTimeout(mausSchau, 90); });
 canvas.addEventListener('pointerleave', () => { mausXY = null; if (!tipFest) tipZu(); });
-let perTab = false, tempoVor = '0.05';
+let perTab = false, tempoVor = '1';
 document.addEventListener('pointerdown', () => { perTab = false; }, true);
 const tastZoom = (f) => { anim = null; folgePause(); animTo({ ppm: zoomClamp(curPPM() * f) }, 180); setTimeout(autoLevel, 220); };
 document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey && !dlg.open && treePlace && !$('#placeDreh').hidden) { e.preventDefault(); $('#placeDreh').click(); return; }
@@ -28093,7 +28099,7 @@ document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' &&
   const druck = (s) => { const b = document.querySelector(s); if (b) b.click(); };
   if (e.key === ' ') {
     if (perTab && t.closest && t.closest('button,summary,a,[role=button],[tabindex]')) return; // mit Tab angesteuert: die Leertaste drückt den Knopf
-    if (st.speed > 0) { tempoVor = st.speed === 1 ? '1' : '0.05'; druck('.tempo [data-s="0"]'); } else druck('.tempo [data-s="' + tempoVor + '"]');
+    if (st.speed > 0) { tempoVor = st.speed === 1 ? '2' : '1'; druck('#tempoBtn [data-t="0"]'); } else druck('#tempoBtn [data-t="' + tempoVor + '"]');
   } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (t.closest && t.closest('[role=tab]')) return; druck(e.key === 'ArrowLeft' ? '#czL' : '#czR'); }
   else if (e.key === '+' || e.key === '=') tastZoom(1.25);
   else if (e.key === '-') tastZoom(0.8);
@@ -28101,7 +28107,7 @@ document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' &&
   else return;
   e.preventDefault();
 });
-[['#czL', '←'], ['#czR', '→'], ['.tempo [data-s="0"]', 'Leertaste'], ...[1, 2, 3, 4].map((n) => ['#modeSeg button:nth-child(' + n + ')', n])].forEach(([s, k]) => { $(s).dataset.taste = k; });
+[['#czL', '←'], ['#czR', '→'], ['#tempoBtn [data-t="0"]', 'Leertaste'], ...[1, 2, 3, 4].map((n) => ['#modeSeg button:nth-child(' + n + ')', n])].forEach(([s, k]) => { $(s).dataset.taste = k; });
 const GRASSW = { heap: 'auf den Kompost', bed: 'als Mulch aufs Beet', tree: 'auf die Baumscheibe', lawn: 'liegen lassen' };
 const grassLitres = (h0) => (MEAD.n ? Math.round(MEAD.n * MEAD.s * MEAD.s * Math.max(0, h0) * (kraut() ? 0.5 : 0.8)) : 0);
 const grassBed = (d) => {
@@ -28198,7 +28204,7 @@ const tourShow = () => {
       $('#tourT').textContent = 'Wie fängst du an?';
       if (!figW) { figW = [Object.assign({}, chrNow())]; for (let i = 0; i < 40 && figW.length < 3; i++) { const n = chrNameNeu(chrNow().name); if (i > 30 || !figW.some((f) => f.name === n)) figW.push(sanChr(chrRandom(n, true))); } }
       const freshLabel = REG.jahrAb && REG.jahrAb !== 1 ? 'Ab ' + fmt(freshDay()) + '.' : mj('Ende März.');
-      $('#tourX').innerHTML = '<b class="tourFrage">Wer gärtnert hier?</b><span class="tourF">' + figW.map((f, i) => '<button data-f="' + i + '" aria-pressed="' + (i === figWn) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + '</small></button>').join('') + '<button data-f="9" aria-pressed="' + (figWn === 9) + '"><i>' + chrIc.hemd + '</i><small>Selbst gestalten</small></button></span>' + mj('<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>') + freshLabel + ' ' + leerText() + ' Du säst und pflanzt alles selbst, neue Handgriffe kommen nach und nach dazu.</span></button></span>' + (REG.ziel ? '<span class="tourZ">' + ZIELIC + esc(REG.ziel) + '</span>' : '');
+      $('#tourX').innerHTML = mj('<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>') + freshLabel + ' ' + leerText() + ' Du säst und pflanzt alles selbst, neue Handgriffe kommen nach und nach dazu.</span></button></span><b class="tourFrage">Wer gärtnert hier? <small>(optional)</small></b><span class="tourF">' + figW.map((f, i) => '<button data-f="' + i + '" aria-pressed="' + (i === figWn) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + '</small></button>').join('') + '<button data-f="9" aria-pressed="' + (figWn === 9) + '"><i>' + chrIc.hemd + '</i><small>Selbst gestalten</small></button></span>' + (REG.ziel ? '<span class="tourZ">' + ZIELIC + esc(REG.ziel) + '</span>' : '');
       $('#tourX').querySelectorAll('[data-f]').forEach((b) => { const i = +b.dataset.f; if (figW[i]) chrCrop(b.querySelector('canvas'), (g) => drawChr(g, figW[i], 'idle', 0, false), 48, 40, 104, 104); b.onclick = () => { figWn = i; if (figW[i]) { st.chr = sanChr(figW[i]); st.chr.own = true; st.chrAuto = 0; } $('#tourX').querySelectorAll('[data-f]').forEach((q) => q.setAttribute('aria-pressed', q === b)); }; });
       $('#tourX').querySelectorAll('[data-g]').forEach((b) => { b.onclick = () => { PROFILE.saison = true; if (figWn === 9) setTimeout(() => chrEdit(false), 400); tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; einmalMerken('neu'); stufenSetz(!window.__testAlles); tutBegin(b.dataset.g === 'fresh'); }; });
     } else {

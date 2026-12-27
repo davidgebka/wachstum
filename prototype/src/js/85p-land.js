@@ -24,7 +24,7 @@ const landSchritt = () => {
       while (GARD.trees.some((t) => t.id === 'O' + idx)) idx++;
       const age = alter[i % alter.length];
       base.id = 'O' + idx; base.x = Math.round(tx * 10) / 10; base.z = Math.round(tz * 10) / 10;
-      base.py = Math.max(1400, st.year - age); base.s.age = age;
+      base.py = Math.max(1400, st.year - age); base.s.age = age; base.alt = true;
       GARD.trees.push(base);
       gesetzt++;
     }

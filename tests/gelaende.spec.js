@@ -180,7 +180,8 @@ for (const [region, seite] of jeRegion({ sued: ['O'], lig: ['N'], jp: ['O'], is:
     const G = () => o.GARD, k = (x) => JSON.parse(JSON.stringify(x)), A = window.__api, s = window.__st, out = { vorher: o.landOffen(), gesperrt: A.cmd('land') };
     s.t0 = [s.year - 2, 100]; s.day = 150;
     // Abstände aller Dinge zum ersten Beet: Nach der Erweiterung sind sie dieselben
-    const lage = () => { const b = G().beds[0], q = G().beds.concat(G().trees, [G().heap], o.amHaus() ? [] : [G().shed], (G().deko || []).filter((d) => !(d.y > 0))); return q.map((d) => [Math.round((d.x - b.x) * 100), Math.round((d.z - b.z) * 100)]); };
+    const nT0 = G().trees.length;
+    const lage = () => { const b = G().beds[0], q = G().beds.concat(G().trees.slice(0, nT0), [G().heap], o.amHaus() ? [] : [G().shed], (G().deko || []).filter((d) => !(d.y > 0))); return q.map((d) => [Math.round((d.x - b.x) * 100), Math.round((d.z - b.z) * 100)]); };
     const L0 = k(G().lawn), l0 = lage(), h0 = o.BEDS.map((b) => b.y0); out.offen = o.landOffen(); out.tage = [];
     window.__E("if (schlammAn()) { [140, 142, 144, 146].forEach((d) => ACTS.push({ t: 'schoepf', b: 'gabe', d, y: st.year })); resim(); }"); // im See kostet das Auffüllen Schlamm
     for (let i = 0; i < 4; i++) { A.cmd('land'); out.tage.push(o.buildAt(G().build, 366).doneDay - s.day); if (i === 0) out.halb = o.buildAt(G().build, s.day + 1).done; o.buildFinish(); if (i < 3 && JSON.stringify(G().lawn) !== JSON.stringify(L0)) out.zufrueh = i; }

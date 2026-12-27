@@ -63,7 +63,7 @@ const tpBar = () => {
   $('#placeGo').hidden = !p;
 };
 const treePlaceStart = (art, v, ul) => {
-  if (GARD.trees.length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
+  if (GARD.trees.filter((t) => !t.alt).length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
   treePlace = { art, v, ul: ul || ulOf(art).id, pick: null };
   if (!treeSpots(art, treePlace.ul).length) { treePlace = null; toast('Für diesen Baum ist kein Platz mehr frei.'); return; }
   if (st.lvl !== 'garden' || treeSel()) goGarden();
@@ -91,7 +91,7 @@ const treePlaceGo = () => {
 const czUl = (k) => OUL[k].slice().sort((a, b) => a.H - b.H).find((u) => u.H >= 3) || OUL[k][0];
 const treeChoose = () => {
   if (!baumArten().length) return;
-  if (GARD.trees.length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
+  if (GARD.trees.filter((t) => !t.alt).length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
   const cz = isCozy();
   const draw = (focus) => {
     if (!baumArten().includes(pArt)) { pArt = baumArten()[0]; pV = pUl = ''; } // der Vorschlag muss es in dieser Region geben
@@ -118,6 +118,6 @@ const treeChoose = () => {
 const treePlantTime = (d) => (d >= seas('pflanzHerbstVon') && d <= seas('pflanzHerbstBis')) || (d >= seas('pflanzFruehVon') && d <= seas('pflanzFruehBis'));
 ACT.czTreeShop = () => treeChoose();
 ACT.addTree = () => treeChoose();
-const czTreePlantCard = (d) => (GARD.trees.length >= 6 || !baumArten().length ? '' : treePlantTime(d)
+const czTreePlantCard = (d) => (GARD.trees.filter((t) => !t.alt).length >= 6 || !baumArten().length ? '' : treePlantTime(d)
   ? '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="11" y="12" width="2.4" height="9" rx="1" fill="' + UIC.iconStamm + '"/><circle cx="12" cy="9" r="6.5" fill="' + UIC.iconLaub + '"/><circle cx="9.5" cy="8" r="1.2" fill="' + UIC.iconApfel + '"/><circle cx="14.5" cy="10.5" r="1.2" fill="' + UIC.iconApfel + '"/></svg></span><p>Pflanzzeit für Obstbäume<small>Einen Baum aussuchen und den Platz im Garten wählen</small></p>' + tunKnopf('Baum pflanzen', 'data-act="czTreeShop"') + '</div>'
   : '<button class="btn ghost czTreeAdd" data-act="czTreeShop">Obstbaum pflanzen</button>');
