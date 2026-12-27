@@ -26,7 +26,15 @@ const SHEDCOVER = {
 // Erlaubte Teile und Farben stehen im Paket der Region (REG.shed, R7); die Kataloge oben kennen alle Teile
 const SHEDCOL = { get wall() { return regF('shed').col.wall; }, get roof() { return regF('shed').col.roof; }, get door() { return regF('shed').col.door; }, get frame() { return regF('shed').col.frame; } };
 const shedOk = (k) => regF('shed')[k];
-const KIT0 = () => Object.assign({ size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein', col: { wall: null, roof: null, door: SHDC.tuer, frame: SHDC.rahmen }, solar: 0 }, JSON.parse(JSON.stringify(regF('shed').kit || {})));
+let _kit0Src = null, _kit0Base = null;
+const KIT0 = () => {
+  const src = regF('shed').kit;
+  if (!_kit0Base || src !== _kit0Src) {
+    _kit0Src = src;
+    _kit0Base = Object.assign({ size: 'mittel', wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein', col: { wall: null, roof: null, door: SHDC.tuer, frame: SHDC.rahmen }, solar: 0 }, JSON.parse(JSON.stringify(src || {})));
+  }
+  return Object.assign({}, _kit0Base, { col: Object.assign({}, _kit0Base.col) });
+};
 const okCol = (v, list) => (list.includes(v) ? v : null);
 const sanKit = (k) => {
   const d = KIT0(); if (!k || typeof k !== 'object') return d;

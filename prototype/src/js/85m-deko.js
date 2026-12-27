@@ -247,7 +247,15 @@ const dekoBaustelle = (o, bs, B) => {
 const updDeko = () => {
   const list = dekoList();
   const B = GARD.build && GARD.build.k === 'deko' ? GARD.build : null, bs = B ? buildNow() : null;
-  const key = JSON.stringify(list) + (B ? JSON.stringify(B.deko) + bs.step : '') + '|' + (typeof st !== 'undefined' ? st.roots : 0) + '|' + list.map((o) => (o.k === 'kuebel' && OBST[o.tree] ? Object.values(topfBaum(o.tree, Math.floor(st.day))).join() : '')).join('');
+  const d = Math.floor(st.day);
+  let key = list.length + '|' + (typeof st !== 'undefined' ? st.roots : 0) + '|';
+  for (let i = 0; i < list.length; i++) {
+    const o = list[i];
+    for (const p in o) { const v = o[p]; key += p + ':' + (v && typeof v === 'object' ? JSON.stringify(v) : v) + ','; }
+    if (o.k === 'kuebel' && OBST[o.tree]) { const tb = topfBaum(o.tree, d); for (const p in tb) key += tb[p] + ','; }
+    key += ';';
+  }
+  if (B) { const bd = B.deko; key += '|B:' + bs.step + ':'; for (const p in bd) key += p + ':' + bd[p] + ','; }
   if (key === dekoKey) return;
   dekoKey = key;
   dekoG.children.slice().forEach((c) => dekoG.remove(c));

@@ -104,7 +104,10 @@ const sprSpot = (b) => {
   return Math.abs(dx) / (b.w / 2) > Math.abs(dz) / (b.d / 2) ? [b.x + Math.sign(dx) * (b.w / 2 + 0.16), b.z + cl(dz, b.d / 4)] : [b.x + cl(dx, b.w / 4), b.z + Math.sign(dz) * (b.d / 2 + 0.16)];
 };
 const visTick = () => {
-  const B = GARD.build, k = JSON.stringify([B ? [B.k, B.steps.length, B.kit && B.kit.size, B.kit && B.kit.roof] : 0, GARD.ups || 0, SHED.x, SHED.z, SHED.w, SHED.d, SHED.h, (GARD.shed && GARD.shed.rot) || 0, GARD.ups && GARD.ups.sprinkler ? BEDS.map((b) => [b.x, b.z, b.d, b.h]) : 0, gelKey()]);
+  const B = GARD.build, U0 = GARD.ups;
+  let uk = ''; if (U0) for (const key0 in U0) if (U0[key0]) uk += key0 + ',';
+  let bk = ''; if (U0 && U0.sprinkler) for (let i = 0; i < BEDS.length; i++) { const b = BEDS[i]; bk += b.x + ',' + b.z + ',' + b.d + ',' + b.h + ';'; }
+  const k = (B ? B.k + ',' + B.steps.length + ',' + (B.kit ? B.kit.size + ',' + B.kit.roof : '') : '0') + '|' + uk + '|' + SHED.x + ',' + SHED.z + ',' + SHED.w + ',' + SHED.d + ',' + SHED.h + ',' + ((GARD.shed && GARD.shed.rot) || 0) + '|' + bk + '|' + gelKey();
   if (k === buildVis) return; buildVis = k; gClear(buildG); gClear(upsG);
   const x = SHED.x, z = SHED.z, W = SHED.w, D = SHED.d, H = SHED.h, wbl = werkbankLok();
   const an = (G, lx, lz, s, ry) => { const [px, pz] = shedW(lx, lz), o = gGrp(G, px, pz, s); o.rotation.y = shedAngle() + (ry || 0); return o; }, bankAn = (G) => { const o = an(G, wbl[0], wbl[1], WERKB.s, amHaus() ? -Math.PI / 2 : 0); o.position.y = bodenY(); return o; };

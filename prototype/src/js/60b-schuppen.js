@@ -202,5 +202,9 @@ const shedApply = () => {
 const shedSock = (k) => ({ kl: [-SHED.w / 2 - 0.12, SHED.h - 0.04, SHED.d / 2 + 0.34], kr: [SHED.w / 2 + 0.12, SHED.h - 0.04, SHED.d / 2 + 0.34], kb: [-SHED.w / 2, SHED.h, SHED.d / 2 + 0.34], hl: [-SHED.w / 2, SHED.h, -SHED.d / 2 - 0.1], hr: [SHED.w / 2, SHED.h, -SHED.d / 2 - 0.1], hn: [SHED.w / 2 - 0.8, 0.55, SHED.d / 2] })[k]; // hn: Wasserhahn an der Vorderwand rechts, unter der Werkzeugwand
 const shedPt = (k) => { const [lx, ly, lz] = shedSock(k); return new THREE.Vector3(lx, ly, lz).applyAxisAngle(new THREE.Vector3(0, 1, 0), shedAngle()).add(new THREE.Vector3(SHED.x, 0, SHED.z)); };
 let shedKey = '';
-const shedTick = () => { const key = JSON.stringify([kitOf(), shedDim(), amHaus() && veranda().stufen, tankArtK(), !!(GARD.ups && GARD.ups.tank500)]); if (key === shedKey) return; shedKey = key; shedApply(); if (typeof placeProps === 'function') placeProps(); };
+const shedTick = () => {
+  const k = kitOf(), c = k.col, S = shedDim(k), v = amHaus() ? veranda().stufen : '';
+  const key = (k.stil || '') + '|' + k.size + '|' + k.wall + '|' + k.roof + '|' + k.cover + '|' + k.door + '|' + k.win + '|' + (k.solar || 0) + '|' + (c.wall || '') + ',' + (c.roof || '') + ',' + (c.door || '') + ',' + (c.frame || '') + '|' + S.w + ',' + S.d + ',' + S.h + '|' + v + '|' + tankArtK() + '|' + (GARD.ups && GARD.ups.tank500 ? 1 : 0);
+  if (key === shedKey) return; shedKey = key; shedApply(); if (typeof placeProps === 'function') placeProps();
+};
 shedTick();

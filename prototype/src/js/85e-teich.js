@@ -52,7 +52,14 @@ POND3.forEach((T) => { T.frog = mkFlat(0.16, 0.12); T.flies = [mkFlat(0.14, 0.09
 const pondRipple = (x, z, big, p) => { p = p || GARD.pond; const T = teichPlatz(teichId(p)); if (!T.G) return; const m = new THREE.Mesh(TPG.ring, T.rm); m.rotation.x = -Math.PI / 2; m.position.set(x - p.x, 0.017, z - p.z); m.userData.t0 = performance.now(); m.userData.big = big ? 1.6 : 1; m.renderOrder = 3; T.G.add(m); T.rip.push(m); };
 const pondWarm = (d) => WX.tmax[d] > 12 && d > seas('teichWarmVon') && d < seas('teichWarmBis');
 const animPond = (t, dt) => {
-  const key = JSON.stringify(teiche()) + st.roots;
+  const ts = teiche();
+  let key = (st.roots ? '1' : '0') + '|' + ts.length + '|';
+  for (let i = 0; i < ts.length; i++) {
+    const p = ts[i];
+    if (!p) { key += ';'; continue; }
+    for (const k in p) { const v = p[k]; key += k + ':' + (v && typeof v === 'object' ? JSON.stringify(v) : v) + ','; }
+    key += ';';
+  }
   if (key !== pondKey) { pondKey = key; TEICHIDS.forEach((id, i) => buildPond(POND3[i], teichVon(id))); }
   TEICHIDS.forEach((id, i) => animTeich(POND3[i], teichVon(id), i, t, dt));
 };

@@ -63,7 +63,7 @@ const hedgeAt = (y, d, extra) => (GARD.hedges || []).concat(extra || []).map((H)
 // Trifft der Strahl von (px, py, pz) Richtung Sonne (ex, ey, ez) eine Hecke?
 const hedgeHit = (HS, px, py, pz, ex, ey, ez) => {
   for (let u = 0; u < HS.length; u++) {
-    const [ax, az, bx, bz, h] = HS[u];
+    const s = HS[u], ax = s[0], az = s[1], bx = s[2], bz = s[3], h = s[4];
     if (az === bz) { if (Math.abs(ez) < 1e-4) continue; const t = (az - pz) / ez; if (t <= 0) continue; const x = px + ex * t; if (x >= ax && x <= bx && py + ey * t < h) return true; }
     else { if (Math.abs(ex) < 1e-4) continue; const t = (ax - px) / ex; if (t <= 0) continue; const z = pz + ez * t; if (z >= az && z <= bz && py + ey * t < h) return true; }
   }
