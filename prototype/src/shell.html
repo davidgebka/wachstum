@@ -814,7 +814,7 @@ body.menue #figPfeil,body.platzwahl #figPfeil,body.guiding #figPfeil,#stage.eve 
  body:not(.cozy):not(.sheetMin):not(.sheetFull) aside,body.imBeet:not(.cozy):not(.sheetMin):not(.sheetFull) aside{height:52vh}
  #secPlant{flex:0 1 auto}body:not(.cozy) #secPlant{flex:1}
  .sideTabs,body.cozy.imBeet .sideTabs,body.imBeet:not(.cozy) .sideTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;order:9;padding:6px 10px calc(8px + env(safe-area-inset-bottom));border:0;background:none;opacity:1}
- .sideTabs button,:where(#tBauen){display:grid;place-items:center;height:50px;padding:0;border-radius:var(--e-karte);color:var(--ink);position:relative}.sideTabs svg{display:block;width:26px;height:26px}.sideTabs .rN,.sideTabs .tabN{display:none}
+ .sideTabs button,#tBauen{display:grid;place-items:center;height:50px;padding:0;border-radius:var(--e-karte);color:var(--ink);position:relative}.sideTabs svg{display:block;width:26px;height:26px}.sideTabs .rN,.sideTabs .tabN{display:none}#tBauen[aria-selected=true]{color:var(--on-wahl)}
  body.sheetMin .sideTabs button[aria-selected=true],aside.ctx .sideTabs button[aria-selected=true]{background:none;color:var(--ink)}
 .czCard .czGo{min-width:44px}.switch{min-height:44px}
  #kurz{display:block;position:absolute;left:12px;right:12px;bottom:calc(var(--blatt,64px) + 6px);z-index:3;border-radius:var(--e-fenster);background:var(--flaeche);-webkit-backdrop-filter:var(--weich);backdrop-filter:var(--weich);clip-path:var(--schnittG)}#kurz[hidden],body:not(.sheetMin) #kurz,body.menue #kurz,body.platzwahl #kurz,body.sheetOn #kurz{display:none}
