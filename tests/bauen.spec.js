@@ -151,9 +151,9 @@ test('Veranda: ersetzt in Japan den Schuppen, sitzt fest am Haus, sammelt Regen 
 
 test('Bauen: ein flacher Katalog mit Suche und Filter stellt eine Bank direkt auf', async ({ page }) => {
   const errors = await open(page); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__api.open('bauen'); });
-  const da = page.locator('#dlg [data-bg]:visible'), alle = await da.count(); expect(alle).toBeGreaterThan(20);
+  const da = page.locator('#secPlant [data-bg]:visible'), alle = await da.count(); expect(alle).toBeGreaterThan(20);
   await page.click('[data-bf="Möbel & Deko"]'); expect(await da.count()).toBeLessThan(alle); await page.fill('#bauSuch', 'xyz'); await expect(page.locator('#bauLeer')).toBeVisible();
-  await page.fill('#bauSuch', 'holzbank'); await expect(da).toHaveCount(1); await da.click(); await expect(page.locator('#dlg')).toBeHidden(); await expect(page.locator('#placeBar')).toBeVisible();
+  await page.fill('#bauSuch', 'holzbank'); await expect(da).toHaveCount(1); await da.click(); await expect(page.locator('#placeBar')).toBeVisible();
   expect(errors).toEqual([]);
 });
 

@@ -412,10 +412,13 @@ const renderPanel = () => {
       document.querySelectorAll('.sideTabs [data-st]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.st === 'heute')));
     }
   }
-  sec.innerHTML = tr ? (isCozy() ? czTree(tr, d) : renderTree(tr, d)) : isCozy() ? czPanel(d) : st.lvl === 'garden' ? renderGarden(d) : renderPlant(cells[st.sel], d);
+  const isBau = !tr && !st.gedit && st.lvl === 'garden' && st.sideTab === 'bauen' && typeof bauenHtml === 'function';
+  sec.innerHTML = isBau ? (isCozy() ? czHead(d) : '') + bauenHtml() : tr ? (isCozy() ? czTree(tr, d) : renderTree(tr, d)) : isCozy() ? czPanel(d) : st.lvl === 'garden' ? renderGarden(d) : renderPlant(cells[st.sel], d);
+  if (isBau) bauenBind(sec);
   sec.scrollTop = top; seedSheet();
   if (typeof updTabBadge === 'function') updTabBadge();
   if (st.tut != null) kennApply(); // neu gezeichnete Karten sind sofort gesperrt
+  if (isBau) return;
   if (isCozy() || tr) { if (isCozy() && st.gedit && st.lvl === 'garden') bindGardenEditor(); return; }
   bindHarvest(); if (st.gedit) bindGardenEditor();
 };

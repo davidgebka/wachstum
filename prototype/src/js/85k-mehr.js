@@ -53,23 +53,47 @@ const bauenItems = () => {
     fehltHier().length ? ['Gibt es hier nicht', fehltHier().map(([n, t]) => [n, 'Gesperrt: ' + t, () => {}, true])] : null
   ].filter(Boolean);
 };
-// Ein flacher Katalog (R2-4.5): alles in einer Liste, oben Suche und Schnellfilter. gruppe: gleich mit diesem Filter öffnen
+// Ein flacher Katalog (R2-4.5): im selben Blatt rechts (bzw. unten am Handy) wie Aufgaben, Garten, Bücher und Zeit
+let bauFil0 = '', bauSuch0 = '', bauSecs = [];
+const bauenHtml = () => {
+  bauSecs = bauenItems();
+  const G = bauSecs.map((x) => x[0]);
+  if (bauFil0 && !G.includes(bauFil0)) bauFil0 = '';
+  return '<div class="bauDrawer"><h3>Bauen & Gestalten</h3>'
+    + '<input type="text" enterkeyhint="search" id="bauSuch" value="' + esc(bauSuch0) + '" placeholder="Suchen, zum Beispiel Bank" aria-label="Im Katalog suchen">'
+    + '<div class="bauFil" role="group" aria-label="Filter">' + [''].concat(G).map((g) => '<button class="chipb" data-bf="' + esc(g) + '">' + (g ? esc(g) : 'Alles') + '</button>').join('') + '</div>'
+    + bauSecs.map(([g, items], gi) => '<section data-g="' + esc(g) + '"><div class="mehrGrp">' + esc(g) + '</div><div class="tourPick">'
+      + items.map(([t, s, , zu, ico], ii) => '<button data-bg="' + gi + '" data-bi="' + ii + '"' + (zu ? ' disabled data-sperr="' + esc(s.replace('Gesperrt: ', '')) + '"' : '') + (ico ? ' class="mitIco"' : '') + '>' + (ico ? '<i>' + ico + '</i>' : '') + '<b>' + esc(t) + '</b><span>' + esc(s) + '</span></button>').join('') + '</div></section>').join('')
+    + '<div class="note" id="bauLeer" hidden>Nichts gefunden.</div></div>';
+};
+const bauenBind = (el) => {
+  const root = el.querySelector('.bauDrawer'); if (!root) return;
+  const secs = bauSecs, E = secs.map(([g, items]) => items.map(([t, x]) => ({ t, s: x, g })));
+  const zeig = () => {
+    let n = 0;
+    root.querySelectorAll('section').forEach((s) => {
+      let m = 0;
+      s.querySelectorAll('[data-bg]').forEach((b) => {
+        const an = (!bauFil0 || s.dataset.g === bauFil0) && (!bauSuch0 || suWert(E[+b.dataset.bg][+b.dataset.bi], bauSuch0) > 0);
+        b.hidden = !an; if (an) m++;
+      });
+      s.hidden = !m; n += m;
+    });
+    const leer = root.querySelector('#bauLeer'); if (leer) leer.hidden = n > 0;
+    root.querySelectorAll('[data-bf]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.bf === bauFil0));
+  };
+  const inp = root.querySelector('#bauSuch');
+  if (inp) inp.oninput = (e) => { bauSuch0 = e.target.value.trim(); if (bauSuch0) bauFil0 = ''; zeig(); };
+  root.querySelectorAll('[data-bf]').forEach((b) => { b.onclick = () => { bauFil0 = b.dataset.bf; bauSuch0 = ''; if (inp) inp.value = ''; zeig(); }; });
+  root.querySelectorAll('[data-bg]').forEach((b) => { b.onclick = secs[+b.dataset.bg][1][+b.dataset.bi][2]; });
+  zeig();
+};
 ACT.bauen = (gruppe) => {
   benutzt('bauen');
-  const secs = bauenItems(), G = secs.map((x) => x[0]); let fil = G.includes(gruppe) ? gruppe : '', such = '';
-  const h = '<h2 id="dlgT">Bauen & Gestalten</h2><input type="text" enterkeyhint="search" id="bauSuch" placeholder="Suchen, zum Beispiel Bank" aria-label="Im Katalog suchen"><div class="bauFil" role="group" aria-label="Filter">' + [''].concat(G).map((g) => '<button class="chipb" data-bf="' + esc(g) + '">' + (g ? esc(g) : 'Alles') + '</button>').join('') + '</div>'
-    + secs.map(([g, items], gi) => '<section data-g="' + esc(g) + '"><div class="mehrGrp">' + esc(g) + '</div><div class="tourPick">'
-      + items.map(([t, s, , zu, ico], ii) => '<button data-bg="' + gi + '" data-bi="' + ii + '"' + (zu ? ' disabled data-sperr="' + esc(s.replace('Gesperrt: ', '')) + '"' : '') + (ico ? ' class="mitIco"' : '') + '>' + (ico ? '<i>' + ico + '</i>' : '') + '<b>' + esc(t) + '</b><span>' + esc(s) + '</span></button>').join('') + '</div></section>').join('') + '<div class="note" id="bauLeer" hidden>Nichts gefunden.</div>';
-  modal(h, (el) => {
-    const E = secs.map(([g, items]) => items.map(([t, x]) => ({ t, s: x, g }))); // dieselbe unscharfe Suche wie überall (92b-suche.js)
-    const zeig = () => {
-      let n = 0; el.querySelectorAll('section').forEach((s) => { let m = 0; s.querySelectorAll('[data-bg]').forEach((b) => { const an = (!fil || s.dataset.g === fil) && (!such || suWert(E[+b.dataset.bg][+b.dataset.bi], such) > 0); b.hidden = !an; if (an) m++; }); s.querySelectorAll('.sperr').forEach((p) => { p.hidden = !!such && !suNorm(p.textContent).includes(suNorm(such)); if (!p.hidden && (!fil || s.dataset.g === fil)) m++; }); s.hidden = !m; n += m; });
-      el.querySelector('#bauLeer').hidden = n > 0; el.querySelectorAll('[data-bf]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.bf === fil));
-    };
-    el.querySelector('#bauSuch').oninput = (e) => { such = e.target.value.trim(); if (such) fil = ''; zeig(); };
-    el.querySelectorAll('[data-bf]').forEach((b) => { b.onclick = () => { fil = b.dataset.bf; such = el.querySelector('#bauSuch').value = ''; zeig(); }; });
-    el.querySelectorAll('[data-bg]').forEach((b) => { b.onclick = secs[+b.dataset.bg][1][+b.dataset.bi][2]; }); zeig();
-  });
+  bauFil0 = typeof gruppe === 'string' ? gruppe : ''; bauSuch0 = '';
+  if (dlg.open) dlg.close();
+  if (st.lvl !== 'garden') goGarden();
+  tab('bauen'); setSheet(SH_HALF); $('#secPlant').scrollTop = 0;
 };
 // Datenschutz, Quellen und Lizenzen (Spieletest 4, Punkt 82). Kommt ein Dienst oder eine Bibliothek dazu, gehört sie hier hinein.
 const linkA = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + '</a>';

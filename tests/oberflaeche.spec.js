@@ -695,7 +695,7 @@ test.describe('am Handy', () => {
     await page.locator('#dlgIn [data-act=rezept]').first().tap(); await expect(page.locator('#dlgIn')).toContainText('So geht es');
     await page.tap('#dlgIn [data-act=coll]'); await expect(titel).toHaveText(/Vorratskorb|Rezepte/); await page.keyboard.press('Escape');
     // Hammer, dann der Eintrag: Der Editor muss wirklich im Bild sein, ein zweites Mal schaltet nicht aus
-    for (let i = 0; i < 2; i++) { await page.evaluate(() => document.querySelector('#tBauen').click()); await page.locator('#dlg button', { hasText: 'Gartengröße bearbeiten' }).tap(); await expect(page.locator('#gName')).toBeInViewport(); }
+    for (let i = 0; i < 2; i++) { await page.evaluate(() => document.querySelector('#tBauen').click()); await page.locator('#secPlant button', { hasText: 'Gartengröße bearbeiten' }).tap(); await expect(page.locator('#gName')).toBeInViewport(); }
     await page.tap('[data-act=geditEnde]'); await expect(page.locator('#gName')).toHaveCount(0);
     const L = []; for (const m of ['watch', 'hilf', 'cozy', 'plan']) { await page.tap('#modeBtn'); await page.tap('.mdB[data-md=' + m + ']'); L.push((await page.getAttribute('#modeBtn', 'aria-label')).match(/Gärtnern|Mithilfe|Planen|Zuschauen/)[0]); }
     expect(L.sort()).toEqual(['Gärtnern', 'Mithilfe', 'Planen', 'Zuschauen']); expect(errors).toEqual([]);

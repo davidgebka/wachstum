@@ -31,7 +31,6 @@ const kurzZeig = () => {
 };
 ACT.kurzAuf = () => { if (!nahDran()) tab('heute'); setSheet(SH_HALF); };
 kurzEl.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && ACT[b.dataset.act]) { ACT[b.dataset.act](b); kurzZeig(); } });
-$('#tBauen').onclick = () => { setSheet(SH_MIN); ACT.bauen(); };
 // Wie viel unten verdeckt ist: Der Garten reicht unter Navigation und Blatt, die Kamera zentriert auf den freien Teil.
 // Ob im Garten gerade eine Karte steht, ändert nichts, sonst rutschte das Bild bei jeder erledigten Aufgabe.
 const blattMess = () => {
