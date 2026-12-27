@@ -442,7 +442,9 @@ test.describe('Teil 3b', () => {
     const errors = await openCozy(page);
     await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
     await reiter(page, 'buecher');
-    for (const a of ['nbuch', 'jour', 'rot', 'shop']) { await page.click('#secPlant [data-act=' + a + ']'); expect(await dlgOpen(page), a).toBe(true); await page.keyboard.press('Escape'); }
+    for (const a of ['nbuch', 'jour']) { await page.click('#secPlant [data-act=' + a + ']'); expect(await dlgOpen(page), a).toBe(true); await page.keyboard.press('Escape'); }
+    await page.click('#secPlant details.tischD summary');
+    for (const a of ['rot', 'shop']) { await page.click('#secPlant [data-act=' + a + ']'); expect(await dlgOpen(page), a).toBe(true); await page.keyboard.press('Escape'); }
     await bauen(page, 'Beete & Gartengröße bearbeiten');
     await ruhe(page);
     expect(await page.evaluate(() => window.__st.gedit)).toBe(true);
