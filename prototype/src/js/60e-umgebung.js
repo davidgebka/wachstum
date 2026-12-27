@@ -28,7 +28,9 @@ const landAktiv = () => {
   const aktiv = (typeof landStand === 'function' && landStand() > 0) || (GARD.build && GARD.build.k === 'land');
   return aktiv ? E : null;
 };
+const UMG_BOX = { x0: 0, x1: 0, z0: 0, z1: 0, on: false };
 const umgPlatte = (G, x0, x1, z0, z1, r, h, yTop, topCol, sideCol) => {
+  Object.assign(UMG_BOX, { x0, x1, z0, z1, on: true });
   const w = Math.max(1, x1 - x0), d = Math.max(1, z1 - z0), rr = Math.min(r || 1.0, w / 2 - 0.05, d / 2 - 0.05);
   const sh = rrect(w, d, rr), geo = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 10 });
   const m = new THREE.Mesh(geo, [matFarbe(topCol), matFarbe(sideCol || topCol)]);
@@ -268,7 +270,7 @@ const umgNycBuild = () => {
 const umgTick = (t) => {
   const art = GEL.umgebung || (GEL.strasse ? 'strasse' : GEL.terrasse && !GEL.bach ? 'terrasse' : '');
   if (!art || st.roots) {
-    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgBoot = null; umgDampf.length = 0; umgK = ''; }
+    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgBoot = null; umgDampf.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
     return;
   }
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
