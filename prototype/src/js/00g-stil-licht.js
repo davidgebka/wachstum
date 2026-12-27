@@ -81,7 +81,8 @@ if (uSonneAn > .5) {
   }
 }
 if (uSonneAn > .5) c = mix(c, uJahr.rgb * uLit, uJahr.a) + uTag;
-c += kornW(q) * uKorn;
+float kl = 0.35 + 0.65 * clamp(dot(c, vec3(0.299, 0.587, 0.114)), 0., 1.);
+c += kornW(q) * uKorn * kl;
 gl_FragColor.rgb = c;
 #include <fog_fragment>`;
 const NACH_ENDE = `vec3 c = gl_FragColor.rgb, dc = diffuseColor.rgb; vec2 q = gl_FragCoord.xy;
@@ -92,7 +93,9 @@ if (uBasic < .5 && uSonneAn > .5) {
   sm = getShadowMask();
   #endif
   if (uUeber > .5) {
-    float dark = ((sm < 0.5 || ndl < uUeberSch) ? 1.0 : 0.0) * uWetterSh;
+    float sMask = smoothstep(0.65, 0.35, sm);
+    float nMask = smoothstep(uUeberSch + 0.04, uUeberSch - 0.04, ndl);
+    float dark = max(sMask, nMask) * uWetterSh;
     c = mix(dc, dc * uUeberF, dark * uUeberS) * uLit;
   } else {
     float fq = uStufen > .5 ? floor(ndl * uStufen + .5) / uStufen : ndl;
@@ -100,7 +103,8 @@ if (uBasic < .5 && uSonneAn > .5) {
   }
 }
 if (uBasic < .5 && uSonneAn > .5) c = mix(c, uJahr.rgb * uLit, uJahr.a) + uTag;
-c += kornW(q) * uKorn;
+float kl = 0.35 + 0.65 * clamp(dot(c, vec3(0.299, 0.587, 0.114)), 0., 1.);
+c += kornW(q) * uKorn * kl;
 gl_FragColor.rgb = c;
 #include <fog_fragment>`;
 

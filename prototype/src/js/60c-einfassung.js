@@ -313,44 +313,33 @@ const buildGelaende = () => {
   const t3 = t3Tiefe(), zN = -0.2 - ld / 2, z0 = zN + t3, z1 = -0.2 + ld / 2; // z0: Nordkante der zweiten Terrasse; dahinter liegt nach der Erweiterung die dritte
   const ty = h ? h.y : 0, tD = h ? h.d : 0, kx = lw / 10.2; // kx: Büschel und Becken wandern mit der Breite des Gartens
   const zEdge = z0 + tD; // Front edge of upper fascia
-  const addBox = (parent, bw, bh, bd, col, x, y, z, rx, rz, ry) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), lam(col));
-    m.position.set(x, y, z);
-    if (rx) m.rotation.x = rx; if (rz) m.rotation.z = rz; if (ry) m.rotation.y = ry;
-    parent.add(m); return m;
-  };
+  const TG = bauTeile(gelG);
+  const addBox = (T, bw, bh, bd, col, x, y, z, rx, rz, ry) => T.kasten(bw, bh, bd, col, x, y, z, rx, ry, rz);
   const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || [TOPF.sand, TOPF.sand, TOPF.sand, TOPF.lehm, TOPF.sand, TOPF.lehm];
   let q = 421; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
-  const addStoneRow = (parent, xA, xB, zFace, yBot, rowH, depth) => {
+  const addStoneRow = (T, xA, xB, zFace, yBot, rowH, depth) => {
     for (let x = xA; x < xB;) {
       const bw = Math.min(0.42 + rr() * 0.42, xB - x);
       if (bw < 0.08) break;
       const col = stones[Math.floor(rr() * stones.length)];
-      addBox(parent, bw - 0.012, rowH * (0.88 + rr() * 0.14), depth * (0.94 + rr() * 0.12), col, x + bw / 2, yBot + rowH / 2, zFace + (rr() - 0.5) * 0.02);
+      addBox(T, bw - 0.012, rowH * (0.88 + rr() * 0.14), depth * (0.94 + rr() * 0.12), col, x + bw / 2, yBot + rowH / 2, zFace + (rr() - 0.5) * 0.02);
       x += bw;
     }
   };
-  const addTuft = (parent, x, y, z, col, s) => {
-    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.11 * (s || 1), 0), lam(col));
-    m.scale.set(1.3, 0.72, 0.95);
-    m.position.set(x, y, z);
-    m.rotation.set(rr(), rr(), rr());
-    parent.add(m);
+  const addTuft = (T, x, y, z, col, s) => {
+    const g = new THREE.IcosahedronGeometry(0.11 * (s || 1), 0); g.scale(1.3, 0.72, 0.95);
+    T.geo(g, col, x, y, z, rr(), rr(), rr());
   };
-  const addPot = (parent, x, y, z, s) => {
+  const addPot = (T, x, y, z, s) => {
     const sc = s || 1;
-    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * sc, 0.12 * sc, 0.28 * sc, 10), lam(TOPF.bronze));
-    pot.position.set(x, y + 0.14 * sc, z); parent.add(pot);
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.20 * sc, 0.19 * sc, 0.05 * sc, 10), lam(TOPF.holz));
-    rim.position.set(x, y + 0.27 * sc, z); parent.add(rim);
-    const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.21 * sc, 0), lam(TOPF.waldgruen));
-    leaf.scale.set(1, 0.92, 1); leaf.position.set(x, y + 0.44 * sc, z); parent.add(leaf);
+    T.rund(0.18 * sc, 0.12 * sc, 0.28 * sc, 10, TOPF.bronze, x, y + 0.14 * sc, z);
+    T.rund(0.20 * sc, 0.19 * sc, 0.05 * sc, 10, TOPF.holz, x, y + 0.27 * sc, z);
+    const leaf = new THREE.IcosahedronGeometry(0.21 * sc, 0); leaf.scale(1, 0.92, 1);
+    T.geo(leaf, TOPF.waldgruen, x, y + 0.44 * sc, z);
     // Winzige Zitronen im Laub
     for (let i = 0; i < 3; i++) {
       const a = i * 2.1 + rr() * 0.5;
-      const lm = new THREE.Mesh(new THREE.IcosahedronGeometry(0.036 * sc, 0), lam(TOPF.ocker));
-      lm.position.set(x + Math.cos(a) * 0.15 * sc, y + 0.42 * sc + (i % 2) * 0.06, z + Math.sin(a) * 0.15 * sc);
-      parent.add(lm);
+      T.geo(new THREE.IcosahedronGeometry(0.036 * sc, 0), TOPF.ocker, x + Math.cos(a) * 0.15 * sc, y + 0.42 * sc + (i % 2) * 0.06, z + Math.sin(a) * 0.15 * sc);
     }
   };
 
@@ -358,85 +347,88 @@ const buildGelaende = () => {
   const stX = -0.15, stW = TERR.st;
   if (h) {
   // 1. Obere Terrasse (fascia alta) mit warmem Schotter/Erde-Belag & Ardesia-Randplatten
-  addBox(gelG, lw, ty, tD, TOPF.sand, 0, ty / 2, z0 + tD / 2);
+  addBox(TG, lw, ty, tD, TOPF.sand, 0, ty / 2, z0 + tD / 2);
   // Schiefer-/Ardesia-Bodenplatten unter der Pergola-Sitzecke im Osten
-  { const pg = REG.pergola || { x: 2.55 * kx, w: 2.9, d: 1.5 }; addBox(gelG, pg.w + 0.2, 0.025, Math.min(tD - 0.3, pg.d + 0.1), TOPF.lehm, pg.x, ty + 0.012, z0 + tD / 2 + 0.05); }
+  { const pg = REG.pergola || { x: 2.55 * kx, w: 2.9, d: 1.5 }; addBox(TG, pg.w + 0.2, 0.025, Math.min(tD - 0.3, pg.d + 0.1), TOPF.lehm, pg.x, ty + 0.012, z0 + tD / 2 + 0.05); }
   // Niedrige Trockenmauer-Stützkante vorn an der oberen Terrasse (mit Lücke für die Steintreppe)
-  addStoneRow(gelG, -lw / 2, stX - stW / 2, zEdge, 0, ty * 0.54, 0.24);
-  addStoneRow(gelG, -lw / 2, stX - stW / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
-  addStoneRow(gelG, stX + stW / 2, lw / 2, zEdge, 0, ty * 0.54, 0.24);
-  addStoneRow(gelG, stX + stW / 2, lw / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
+  addStoneRow(TG, -lw / 2, stX - stW / 2, zEdge, 0, ty * 0.54, 0.24);
+  addStoneRow(TG, -lw / 2, stX - stW / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
+  addStoneRow(TG, stX + stW / 2, lw / 2, zEdge, 0, ty * 0.54, 0.24);
+  addStoneRow(TG, stX + stW / 2, lw / 2, zEdge, ty * 0.52, ty * 0.5, 0.22);
   // Flache Stein-Deckplatten (Kopfsteine)
-  addBox(gelG, (stX - stW / 2) - (-lw / 2), 0.045, 0.28, TOPF.sand, (-lw / 2 + (stX - stW / 2)) / 2, ty + 0.02, zEdge);
-  addBox(gelG, (lw / 2) - (stX + stW / 2), 0.045, 0.28, TOPF.sand, (lw / 2 + (stX + stW / 2)) / 2, ty + 0.02, zEdge);
+  addBox(TG, (stX - stW / 2) - (-lw / 2), 0.045, 0.28, TOPF.sand, (-lw / 2 + (stX - stW / 2)) / 2, ty + 0.02, zEdge);
+  addBox(TG, (lw / 2) - (stX + stW / 2), 0.045, 0.28, TOPF.sand, (lw / 2 + (stX + stW / 2)) / 2, ty + 0.02, zEdge);
 
   // 2. Flache, rustikale Naturstein-Trittstufen (scaletta) hinunter zur unteren Arbeits-Terrasse
   for (let s = 0; s < 3; s++) {
     const sy = ty * ((3 - s) / 3);
     const sz = zEdge + 0.1 + s * 0.28;
-    const sc = s % 2 ? TOPF.schiefer : TOPF.schiefer;
+    const sc = TOPF.schiefer;
     // Unterbau (trocken verlegte Steinkante) + flache überstehende Trittplatte
-    addBox(gelG, stW - 0.04, sy - 0.03, 0.22, TOPF.schiefer, stX, (sy - 0.03) / 2, sz);
-    addBox(gelG, stW + 0.06, 0.045, 0.30, sc, stX, sy - 0.015, sz, 0, 0, (s - 1) * 0.012);
+    addBox(TG, stW - 0.04, sy - 0.03, 0.22, TOPF.schiefer, stX, (sy - 0.03) / 2, sz);
+    addBox(TG, stW + 0.06, 0.045, 0.30, sc, stX, sy - 0.015, sz, 0, 0, (s - 1) * 0.012);
   }
   // Rosmarin- & Kapernbüschel an der inneren Stützmauer
   [-3.8, -2.6, -1.2, 0.9, 2.2, 3.6].forEach((tx, i) => {
-    tx *= kx; addTuft(gelG, tx, ty - 0.04, zEdge + 0.14, i % 2 ? TOPF.waldgruen : TOPF.waldgruen, 0.85 + rr() * 0.35);
-    if (i % 2 === 0) addTuft(gelG, tx + 0.18, ty - 0.12, zEdge + 0.15, TOPF.papier, 0.28); // kleine weiße Kapernblüte
+    tx *= kx; addTuft(TG, tx, ty - 0.04, zEdge + 0.14, TOPF.waldgruen, 0.85 + rr() * 0.35);
+    if (i % 2 === 0) addTuft(TG, tx + 0.18, ty - 0.12, zEdge + 0.15, TOPF.papier, 0.28); // kleine weiße Kapernblüte
   });
 
   }
 
   // 3. Hohe Trockenmauer (muro a secco) als Rückhalt für einen Hang: l lang, Fuß bei by, Lage bz; dazwischen: was vor dem Bewuchs entsteht
-  const hang = (G, l, by, bz, dazwischen) => {
+  const hang = (T, l, by, bz, dazwischen) => {
     const nwH = 1.25, kx = l / 10.2;
-    for (let r = 0; r < 5; r++) addStoneRow(G, -l / 2 - 0.25, l / 2 + 0.25, bz, by + r * (nwH / 5), nwH / 5, 0.42 - r * 0.025);
-    addBox(G, l + 0.6, 0.07, 0.38, TOPF.sand, 0, by + nwH + 0.03, bz);
+    for (let r = 0; r < 5; r++) addStoneRow(T, -l / 2 - 0.25, l / 2 + 0.25, bz, by + r * (nwH / 5), nwH / 5, 0.42 - r * 0.025);
+    addBox(T, l + 0.6, 0.07, 0.38, TOPF.sand, 0, by + nwH + 0.03, bz);
     if (dazwischen) dazwischen();
     // Überhängender Rosmarin und Kapern, zuletzt Polster in der Mitte
-    [-4.4, -3.5, -2.4, 1.8, 3.2, 4.3].forEach((tx) => addTuft(G, tx * kx, by + nwH + 0.06, bz + 0.15, TOPF.waldgruen, 1.1 + rr() * 0.35));
-    [-1.25, -0.35, 0.55].forEach((tx, i) => { addTuft(G, tx, by + nwH + 0.06, bz + 0.16, TOPF.waldgruen, 1.05 + rr() * 0.3); if (i === 1) addTuft(G, tx + 0.12, by + nwH * 0.58, bz + 0.22, TOPF.papier, 0.3); });
+    [-4.4, -3.5, -2.4, 1.8, 3.2, 4.3].forEach((tx) => addTuft(T, tx * kx, by + nwH + 0.06, bz + 0.15, TOPF.waldgruen, 1.1 + rr() * 0.35));
+    [-1.25, -0.35, 0.55].forEach((tx, i) => { addTuft(T, tx, by + nwH + 0.06, bz + 0.16, TOPF.waldgruen, 1.05 + rr() * 0.3); if (i === 1) addTuft(T, tx + 0.12, by + nwH * 0.58, bz + 0.22, TOPF.papier, 0.3); });
   };
   // Tiefe Schürze an einer Kliffkante (zeigt den steilen Hang) mit niedriger Brüstung, die den Blick freilässt
-  const klippe = (G, l, z) => {
-    const skH = 0.92, kx = l / 10.2; for (let r = 0; r < 4; r++) addStoneRow(G, -l / 2, l / 2, z, -skH + r * (skH / 4), skH / 4, 0.28);
-    addBox(G, l + 0.06, 0.12, 0.26, TOPF.sand, 0, 0.06, z);
-    [-4.2, -2.5, -0.6, 1.4, 3.3, 4.4].forEach((tx, i) => addTuft(G, tx * kx, 0.02, z + 0.12, i % 2 ? TOPF.waldgruen : TOPF.schiefer, 0.8 + rr() * 0.35));
+  const klippe = (T, l, z) => {
+    const skH = 0.92, kx = l / 10.2; for (let r = 0; r < 4; r++) addStoneRow(T, -l / 2, l / 2, z, -skH + r * (skH / 4), skH / 4, 0.28);
+    addBox(T, l + 0.06, 0.12, 0.26, TOPF.sand, 0, 0.06, z);
+    [-4.2, -2.5, -0.6, 1.4, 3.3, 4.4].forEach((tx, i) => addTuft(T, tx * kx, 0.02, z + 0.12, i % 2 ? TOPF.waldgruen : TOPF.schiefer, 0.8 + rr() * 0.35));
   };
   const by = t3 ? ty + T3H : ty;
   const ebene3 = () => {
   if (t3) { // dritte Terrasse: Boden, Stützmauer mit Lücke und Treppe
-    addBox(gelG, lw, by, t3, TOPF.sand, 0, by / 2, zN + t3 / 2);
-    [[-lw / 2, stX - stW / 2], [stX + stW / 2, lw / 2]].forEach(([a, b]) => { for (let r = 0; r < 3; r++) addStoneRow(gelG, a, b, z0, ty + r * T3H / 3, T3H / 3, 0.24 - r * 0.01); addBox(gelG, b - a, 0.045, 0.28, TOPF.sand, (a + b) / 2, by + 0.02, z0); });
-    for (let s = 0; s < 4; s++) { const sy = T3H * (4 - s) / 4, sz = z0 + 0.12 + s * 0.26; addBox(gelG, stW - 0.04, sy - 0.03, 0.24, TOPF.schiefer, stX, ty + (sy - 0.03) / 2, sz); addBox(gelG, stW + 0.06, 0.045, 0.3, TOPF.schiefer, stX, ty + sy - 0.015, sz, 0, 0, (s % 2 - 0.5) * 0.02); }
-    [-4.1, -1.9, 1.5, 3.9].forEach((tx, i) => addTuft(gelG, tx * kx, by - 0.05, z0 + 0.15, TOPF.waldgruen, 0.8 + (i % 2) * 0.3));
+    addBox(TG, lw, by, t3, TOPF.sand, 0, by / 2, zN + t3 / 2);
+    [[-lw / 2, stX - stW / 2], [stX + stW / 2, lw / 2]].forEach(([a, b]) => { for (let r = 0; r < 3; r++) addStoneRow(TG, a, b, z0, ty + r * T3H / 3, T3H / 3, 0.24 - r * 0.01); addBox(TG, b - a, 0.045, 0.28, TOPF.sand, (a + b) / 2, by + 0.02, z0); });
+    for (let s = 0; s < 4; s++) { const sy = T3H * (4 - s) / 4, sz = z0 + 0.12 + s * 0.26; addBox(TG, stW - 0.04, sy - 0.03, 0.24, TOPF.schiefer, stX, ty + (sy - 0.03) / 2, sz); addBox(TG, stW + 0.06, 0.045, 0.3, TOPF.schiefer, stX, ty + sy - 0.015, sz, 0, 0, (s % 2 - 0.5) * 0.02); }
+    [-4.1, -1.9, 1.5, 3.9].forEach((tx, i) => addTuft(TG, tx * kx, by - 0.05, z0 + 0.15, TOPF.waldgruen, 0.8 + (i % 2) * 0.3));
   }
   };
-  if (W.N === 'hang') hang(gelG, lw, by, zN - 0.18, ebene3); else ebene3();
+  if (W.N === 'hang') hang(TG, lw, by, zN - 0.18, ebene3); else ebene3();
   if (h) {
   // 5. Eingebaute steinerne Vasca (Wasserbecken an der Nordmauer westlich der Treppe)
   if (h.becken) {
   const vx = -2.95 * kx, vz = (z0 - 0.18) + 0.55, vw = 1.48, vd = 0.78, vh = 0.52;
-  addBox(gelG, vw, vh, vd, TOPF.sand, vx, ty + vh / 2, vz);
-  addBox(gelG, vw + 0.06, 0.06, vd + 0.06, TOPF.sand, vx, ty + vh + 0.02, vz);
-  const vascaW = addBox(gelG, vw - 0.18, 0.04, vd - 0.18, TOPF.schieferblau, vx, ty + vh + 0.032, vz);
+  addBox(TG, vw, vh, vd, TOPF.sand, vx, ty + vh / 2, vz);
+  addBox(TG, vw + 0.06, 0.06, vd + 0.06, TOPF.sand, vx, ty + vh + 0.02, vz);
+  const vascaW = new THREE.Mesh(new THREE.BoxGeometry(vw - 0.18, 0.04, vd - 0.18), lam(TOPF.schieferblau));
+  vascaW.position.set(vx, ty + vh + 0.032, vz);
   vascaW.material.roughness = 0.25; vascaW.userData.vasca = 1; // leer ist es ohne Wasserspiegel (63-wetter.js)
-
+  gelG.add(vascaW);
   }
   // 6. Terrakotta-Zitronentöpfe (conche) an Vasca, Treppe & Pergola
   if (h.toepfe) {
-  addPot(gelG, -1.75 * kx, ty, (z0 - 0.18) + 0.45, 0.98);
-  addPot(gelG, 0.72, ty, (z0 - 0.18) + 0.45, 0.92);
-  addPot(gelG, stX - stW / 2 - 0.26, ty, zEdge - 0.16, 0.85);
-  addPot(gelG, stX + stW / 2 + 0.26, ty, zEdge - 0.16, 0.85);
+  addPot(TG, -1.75 * kx, ty, (z0 - 0.18) + 0.45, 0.98);
+  addPot(TG, 0.72, ty, (z0 - 0.18) + 0.45, 0.92);
+  addPot(TG, stX - stW / 2 - 0.26, ty, zEdge - 0.16, 0.85);
+  addPot(TG, stX + stW / 2 + 0.26, ty, zEdge - 0.16, 0.85);
   }
   }
-  if (W.S === 'klippe') klippe(gelG, lw, z1 + 0.04);
+  if (W.S === 'klippe') klippe(TG, lw, z1 + 0.04);
+  TG.fertig();
   // Alle anderen Seiten: dieselben Mauern in einer gedrehten Gruppe, Hang nach außen, Schürze nach außen
   Object.keys(W).forEach((s) => {
-    const A = MAUERART[W[s]]; if (A && !A.aussen) { brandmauer(s, W[s]); return; } if (!A || (s === 'N' && W[s] === 'hang') || (s === 'S' && W[s] === 'klippe')) return; const quer = s === 'W' || s === 'O', l = quer ? ld : lw, G = new THREE.Group();
+    const A = MAUERART[W[s]]; if (A && !A.aussen) { brandmauer(s, W[s]); return; } if (!A || (s === 'N' && W[s] === 'hang') || (s === 'S' && W[s] === 'klippe')) return; const quer = s === 'W' || s === 'O', l = quer ? ld : lw, G = new THREE.Group(), TS = bauTeile(G);
     G.position.set(0, 0, -0.2); G.rotation.y = { S: 0, O: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 }[s] + (A.aussen < 0 ? Math.PI : 0); gelG.add(G);
-    const r = (quer ? lw : ld) / 2; if (A.aussen < 0) hang(G, l, 0, -r - 0.18); else klippe(G, l, r + 0.04);
+    const r = (quer ? lw : ld) / 2; if (A.aussen < 0) hang(TS, l, 0, -r - 0.18); else klippe(TS, l, r + 0.04);
+    TS.fertig();
   });
 };
 // Glasdach über dem ganzen Garten (gelaende.innen): Rahmen und First über den Beeten, die Scheiben fast unsichtbar, damit der Blick frei bleibt

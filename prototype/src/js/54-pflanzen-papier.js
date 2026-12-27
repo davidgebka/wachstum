@@ -111,6 +111,7 @@ varying vec2 vUv; varying float vOp; varying vec4 vSh; varying vec3 vTint; varyi
 float h12(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float kornW(vec2 q) { return uKornArt > .5 ? (texture2D(uKornTex, q / 192.).r - .5) * 2. : (h12(floor(q / uKornPx)) - .5); }
 float brettSm() {
+  if (vLit < .5) return 1.;
   vec3 sc = vSh.xyz / vSh.w;
   if (uShAn < .5 || sc.x < 0. || sc.x > 1. || sc.y < 0. || sc.y > 1. || sc.z > 1.) return 1.;
   float z = sc.z + uShBias, s = step(z, unpackRGBAToDepth(texture2D(uShMap, sc.xy)));
@@ -126,15 +127,16 @@ void main() {
   if (uSonneAn > .5) {
     vec3 lit = mix(uLit, vec3(1.), uBrettP.z);
     if (uUeber > .5) {
-      float sm = mix(1., mix(1., brettSm(), vLit), uWetterSh);
+      float sm = mix(1., brettSm(), uWetterSh);
       c = mix(dc, dc * uUeberF, (1. - sm) * uUeberS * uBrettP.y) * lit;
     } else {
       float face = clamp(uSonne.y, 0., 1.), fq = uStufen > .5 ? floor(face * uStufen + .5) / uStufen : face;
-      c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y * uWetterSh, 1., mix(1., brettSm(), vLit))) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
+      c = mix(dc * uSchattenTon * lit, dc * uLichtTon * lit, mix(1. - uBrettP.y * uWetterSh, 1., brettSm())) * mix(1., mix(uStufenTief, 1., fq), uBrettP.x);
     }
   }
   if (uSonneAn > .5) c = mix(c, uJahr.rgb * uLit, uJahr.a) + uTag;
-  c += kornW(q) * uKorn;
+  float kl = 0.35 + 0.65 * clamp(dot(c, vec3(0.299, 0.587, 0.114)), 0., 1.);
+  c += kornW(q) * uKorn * kl;
   gl_FragColor = vec4(c, 1.);
 }`;
 const PB_BFS = `uniform sampler2D uMap; uniform float uGOp; varying vec2 vUv; varying float vOp; varying vec4 vSh;
@@ -190,8 +192,23 @@ const pbTick = () => {
     pbShaderOk();
     cam.updateMatrixWorld(); const E = cam.matrixWorld.elements; PB.uR.value.set(E[0], E[1], E[2]); PB.uU.value.set(E[4], E[5], E[6]);
     kartenVor(); // Bäume, Hecke, Wiese und Reste (54c-karten-papier.js, C3-5b): Karten in die gemeinsame Tafel schreiben
-    const pr = R.getPixelRatio(), pp = curPPM() * pr, merk = PPAP.merkmal; let stufen = [0, 0, 0, 0];
-        const lisAusSeiten = new Map(); // Seite -> { nm, n }
+    const pr = R.getPixelRatio(), pp = curPPM() * pr;
+    let sig = pflId + '|' + Math.round(pp) + '|' + cells.length;
+    for (let ci = 0; ci < cells.length; ci++) {
+      const c = cells[ci], lk = c.look;
+      if (!lk || !c.show) { sig += '|0'; continue; }
+      const so = c.spr.visible ? Math.round(c.spr.material.opacity * 100) : 0;
+      const to = c.topm.visible ? Math.round(c.topm.material.opacity * 100) : 0;
+      const bo = c.blob.visible ? Math.round(c.blob.material.opacity * 100) : 0;
+      sig += '|' + lk.key + ':' + so + ',' + to + ',' + bo + ',' + (lk.p && lk.p.ab || '') + ',' + Math.round(c.spr.scale.x * 100) + ',' + Math.round(c.spr.scale.y * 100);
+    }
+    if (sig === PB._sig && !PB.tauschen && PB.netze.length) {
+      PB.seiten.forEach((s) => { if (s.dirty) { s.t.needsUpdate = true; s.dirty = false; } });
+      return;
+    }
+    PB._sig = sig;
+    let stufen = [0, 0, 0, 0];
+    const lisAusSeiten = new Map(); // Seite -> { nm, n }
     const slot = (s) => { let q = lisAusSeiten.get(s); if (!q) { let nm = PB.netze.find((x) => !x.used && x.s === s); if (!nm) { nm = pbNetz(s, false); nm.s = s; PB.netze.push(nm); } nm.used = true; q = { nm, n: 0 }; lisAusSeiten.set(s, q); } return q; };
     PB.netze.forEach((x) => { x.used = false; }); PB.neu = 0; PB.tauschen = false;
     cells.forEach((c) => {
@@ -226,6 +243,6 @@ const pbTick = () => {
     pbFertig(b, nb);
     PB.seiten.forEach((s) => { if (s.dirty) { s.t.needsUpdate = true; s.dirty = false; } });
     PB.stat.quads = tot; PB.stat.stufen = stufen; PB.stat.seiten = PB.seiten.length;
-    if (PB.tauschen && !PB.nochmal) { PB.nochmal = true; try { pbTick(); } finally { PB.nochmal = false; } } // eine Seite wurde geleert: Bilder neu legen
+    if (PB.tauschen && !PB.nochmal) { PB._sig = ''; PB.nochmal = true; try { pbTick(); } finally { PB.nochmal = false; } } // eine Seite wurde geleert: Bilder neu legen
   } catch (e) { pbAus(e); }
 };

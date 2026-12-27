@@ -65,6 +65,7 @@ const buildGround = () => {
   // eigene Wege stehen in Metern im Datensatz; die alten Standardwege wachsen mit dem Rasen mit
   const own = !!GARD.paths, fx = own ? 1 : LAWN.w / 7.8, fz = own ? 1 : LAWN.d / 5.6;
   PATHR.length = 0;
+  const TG = bauTeile(groundG);
   (GARD.paths || [[0.4, -0.13, 6.4, 0.55], [0, 1.15, 0.55, 2.55]]).forEach(([x, z, w, d, a]) => {
     const px = x * fx, pz = LAWN.z + (z - LAWN.z) * fz, pw = w * (w > d ? fx : 1), pd = d * (d > w ? fz : 1);
     PATHR.push({ x: px, z: pz, w: pw, d: pd, a: a || 0 });
@@ -73,13 +74,12 @@ const buildGround = () => {
       const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || [TOPF.schiefer, TOPF.schiefer, TOPF.schiefer, TOPF.schiefer];
       let q = Math.round(Math.abs(px * 97 + pz * 53)) + 17; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
       const dielen = REG.props && REG.props.dielen; // Bohlenweg quer zur Laufrichtung (Glashaus)
-      if (dielen) { const quer = pw >= pd, l = quer ? pw : pd, nd = Math.max(2, Math.round(l / 0.2)); for (let i = 0; i < nd; i++) { const p = ((i + 0.5) / nd - 0.5) * l, b = l / nd - 0.018, m = new THREE.Mesh(new THREE.BoxGeometry(quer ? b : pw, 0.03, quer ? pd : b), lam(dielen[Math.floor(rr() * dielen.length)])); m.position.set(px + (quer ? p : 0), 0.015, pz + (quer ? 0 : p)); m.receiveShadow = true; groundG.add(m); } return; }
+      if (dielen) { const quer = pw >= pd, l = quer ? pw : pd, nd = Math.max(2, Math.round(l / 0.2)); for (let i = 0; i < nd; i++) { const p = ((i + 0.5) / nd - 0.5) * l, b = l / nd - 0.018; TG.kasten(quer ? b : pw, 0.03, quer ? pd : b, dielen[Math.floor(rr() * dielen.length)], px + (quer ? p : 0), 0.015, pz + (quer ? 0 : p)); } return; }
       const horiz = pw >= pd, step = horiz ? 0.56 : 0.44, n = Math.max(2, Math.floor((horiz ? pw : pd) / step));
       for (let i = 0; i < n; i++) {
         const t = (i + 0.5) / n - 0.5, sw = horiz ? step * (0.72 + rr() * 0.14) : pw * (0.68 + rr() * 0.18), sd = horiz ? pd * (0.68 + rr() * 0.18) : step * (0.72 + rr() * 0.14);
         const sx = px + (horiz ? t * pw : (rr() - 0.5) * 0.08), sz = pz + (horiz ? (rr() - 0.5) * 0.08 : t * pd);
-        const m = new THREE.Mesh(new THREE.BoxGeometry(sw, 0.022, sd), lam(stones[Math.floor(rr() * stones.length)]));
-        m.position.set(sx, 0.011, sz); m.rotation.y = (rr() - 0.5) * 0.16; m.receiveShadow = true; groundG.add(m);
+        TG.kasten(sw, 0.022, sd, stones[Math.floor(rr() * stones.length)], sx, 0.011, sz, 0, (rr() - 0.5) * 0.16, 0);
       }
     } else {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), pathMat); m.rotation.x = -Math.PI / 2; if (a) m.rotation.z = -a * Math.PI / 180; m.position.set(px, 0.003, pz); groundG.add(m);
@@ -93,10 +93,12 @@ const buildGround = () => {
       const rx = LAWN.x + (rrn() - 0.5) * (LAWN.w - 0.8), rz = LAWN.z + (rrn() - 0.35) * (LAWN.d - 0.8);
       if (BEDS.some((b) => Math.abs(rx - b.x) < b.w / 2 + 0.25 && Math.abs(rz - b.z) < b.d / 2 + 0.25)) continue;
       if (rz < LAWN.z - LAWN.d / 2 + 1.8) continue;
-      const rm = new THREE.Mesh(new THREE.DodecahedronGeometry(0.055 + rrn() * 0.065, 0), lam(rocks[Math.floor(rrn() * rocks.length)]));
-      rm.scale.set(1.25, 0.42, 0.95); rm.position.set(rx, 0.016, rz); rm.rotation.set(0, rrn() * 6, 0); groundG.add(rm);
+      const g = new THREE.DodecahedronGeometry(0.055 + rrn() * 0.065, 0); g.scale(1.25, 0.42, 0.95);
+      TG.geo(g, rocks[Math.floor(rrn() * rocks.length)], rx, 0.016, rz, 0, rrn() * 6, 0);
     }
   }
+  TG.fertig();
+  groundG.children.forEach((m) => { if (m.userData.own) m.receiveShadow = true; });
   const x0 = LAWN.x - LAWN.w / 2, x1 = LAWN.x + LAWN.w / 2, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2;
   // Himmelsrichtungen am Rand, aber nicht unter Beeten, Kompost oder Schuppen: sonst die nächste freie Stelle
   const hid = (x, z) => imWasser(x, z, 0.2) || BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || tankNah(x, z, 0.1) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (amHaus() ? x < gRect().x0 || imBach(x, z, 0.15) : Math.abs(x - GARD.shed.x) < (GARD.shed.rot % 180 ? 0.7 : 1.5) && Math.abs(z - GARD.shed.z) < (GARD.shed.rot % 180 ? 1.5 : 0.7));
@@ -120,7 +122,7 @@ const gDir = (g) => { const a = g.a * Math.PI / 180, az = g.az * Math.PI / 180; 
 const lowBall = new THREE.IcosahedronGeometry(1, 0), blosGeo = new THREE.IcosahedronGeometry(1, 0);
 const mergeGeo = (parts) => { // parts: [Geometrie, Matrix4, Materialgruppe]
   const pos = [], nor = [], grp = [];
-  [0, 1].forEach((mi) => { const a = pos.length / 3; parts.filter((p) => p[2] === mi).forEach(([geo, M]) => { const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.applyMatrix4(M); pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); g.dispose(); }); grp.push([a, pos.length / 3 - a, mi]); });
+  [0, 1].forEach((mi) => { const a = pos.length / 3; parts.filter((p) => p[2] === mi).forEach(([geo, M]) => { const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.applyMatrix4(M); const p = g.attributes.position.array, n = g.attributes.normal.array; for (let i = 0; i < p.length; i++) { pos.push(p[i]); nor.push(n[i]); } g.dispose(); }); grp.push([a, pos.length / 3 - a, mi]); });
   const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); grp.forEach(([a, n, m]) => out.addGroup(a, n, m)); return out;
 };
 const bP = new THREE.Vector3(), bQ = new THREE.Quaternion(), bS = new THREE.Vector3(), bM = new THREE.Matrix4();
@@ -147,7 +149,7 @@ const placeBlos = (T) => { let n = 0; T.balls.forEach((b) => { if (!b.visible) r
 const trunkR0 = (t) => Math.min(0.16, 0.035 + 0.009 * t.s.age);
 const trunkR = (t, y) => trunkR0(t) * (1 - 0.45 * Math.max(0, Math.min(1, y / (ulOf(t.art, t.ul).stem + 0.12))));
 const OBSTK = STYLE.g('obst'); // Farben des Baums im Stil-Paket (00a-stil-pflanzen.js)
-const baumTraeger = (t) => { const T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.wasserschoss), crownM: new THREE.MeshPhongMaterial({ color: OBSTK.laub, flatShading: true, shininess: 0, specular: SZC.ohneGlanz }), lightM: new THREE.MeshPhongMaterial({ color: OBSTK.kroneHell, flatShading: true, shininess: 0, specular: SZC.ohneGlanz }), blosM: lam(OBSTK.blueteStart), fruitM: lam(OBSTK.fruchtStart), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SZC.schattenBaum, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; return T; };
+const baumTraeger = (t) => { const T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.wasserschoss), crownM: lam(OBSTK.laub), lightM: lam(OBSTK.kroneHell), blosM: lam(OBSTK.blueteStart), fruitM: lam(OBSTK.fruchtStart), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SZC.schattenBaum, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; return T; };
 const buildTree3 = (t, G) => {
   let T = TREES3[t.id];
   if (!T) T = baumTraeger(t);
@@ -204,7 +206,7 @@ const treeLook3 = (t, d) => {
   const show = n > 0 ? Math.min(36, Math.max(1, Math.round(n > 36 ? 12 + Math.sqrt(n) : n))) : 0, grow = SS(r.bloom + 25, r.bloom + 25 + 0.7 * (r.grp[0].hw[0] - r.bloom - 25), q);
   T.fruitM.color.set(lerpC(sp.unripe, sp.col, ripe));
   { const fk = Math.max(0.55, sc); T.fruits.forEach((f) => { f.p.copy(f.b).addScaledVector(f.v, fk); f.m.position.copy(f.p); }); } // im Herbst wird die Krone kleiner, die Früchte bleiben an ihr
-  { const nf = Math.min(show, T.fruits.length), fsy = sp.fruitSy || (t.art === 'birne' ? 1.3 : 1); bQ.identity(); for (let i = 0; i < nf; i++) { const f = T.fruits[i], s2 = f.s * (0.35 + 0.65 * grow), s3 = s2 * fsy; bS.set(s2, s3, s2); T.fruitI.setMatrixAt(i, bM.compose(f.p, bQ, bS)); f.m.scale.set(s2, s3, s2); } T.fruitI.count = nf; T.fruitI.instanceMatrix.needsUpdate = true; T.fruitN = nf; fruitMode(T); }
+  { const nf = Math.min(show, T.fruits.length), fsy = sp.fruitSy || (t.art === 'birne' ? 1.3 : 1); if (nf > 0 || T.fruitN !== 0) { bQ.identity(); for (let i = 0; i < nf; i++) { const f = T.fruits[i], s2 = f.s * (0.35 + 0.65 * grow), s3 = s2 * fsy; bS.set(s2, s3, s2); T.fruitI.setMatrixAt(i, bM.compose(f.p, bQ, bS)); f.m.scale.set(s2, s3, s2); } T.fruitI.count = nf; T.fruitI.instanceMatrix.needsUpdate = true; } T.fruitN = nf; fruitMode(T); }
   T.ws.forEach((w) => { w.visible = true; });
   const g = treeGeoAt(t, q); return { x: t.x, z: t.z, cy: g.cy, r: g.r * (lf > 0.02 ? 0.75 + 0.25 * lf : 0), H: g.H, T };
 };
@@ -220,7 +222,7 @@ const SHED = { x: GARD.shed.x, z: GARD.shed.z, w: 3, d: 2.4, h: 2.07, top: 2.9 }
 const shedG = new THREE.Group(); shedG.position.set(SHED.x, 0, SHED.z); propsG.add(shedG);
 // Der Schuppen selbst entsteht in 60b-schuppen.js aus dem Baukasten (GARD.shed.kit)
 // Topf mit Pflanze neben der Tür
-const potG = new THREE.Group(); { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.12, 12), lam(SZC.topf)); pot.position.y = 0.06; potG.add(pot); const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), new THREE.MeshPhongMaterial({ color: SZC.topfPflanze, flatShading: true, shininess: 0 })); bush.position.y = 0.19; potG.add(bush); potG.scale.setScalar(2); shedG.add(potG); }
+const potG = new THREE.Group(); { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.12, 12), lam(SZC.topf)); pot.position.y = 0.06; potG.add(pot); const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 0), lam(SZC.topfPflanze)); bush.position.y = 0.19; potG.add(bush); potG.scale.setScalar(2); shedG.add(potG); }
 // Nisthilfe für Mauerbienen am Schuppen: Kasten mit hohlen Stängeln
 const hotelM = new THREE.Group(); { const bx = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.08), lam(SZC.hotelKasten)); hotelM.add(bx); const tube = lam(SZC.hotelRoehre); for (let q = 0; q < 9; q++) { const c = new THREE.Mesh(new THREE.CircleGeometry(0.022, 10), tube); c.position.set(-0.08 + (q % 3) * 0.08, -0.06 + Math.floor(q / 3) * 0.06, 0.041); hotelM.add(c); } } hotelM.scale.setScalar(1.6); hotelM.visible = false; propsG.add(hotelM);
 // Regenspeicher: Bauart aus dem Katalog TANKART (28b-speicher.js), gebaut in 59-bauteile.js; der zweite steht dahinter an der Schuppenwand, unten verbunden
@@ -249,7 +251,7 @@ const buildBedMeshes = () => {
     b.box.position.set(b.x, b.y0 + b.hh / 2 - 0.002, b.z); b.box.userData.bed = b; scene.add(b.box);
     if (isStein) {
       const rockCols = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || [TOPF.sand, TOPF.lehm, TOPF.sand, TOPF.schiefer];
-      const rimG = new THREE.Group();
+      const rimG = new THREE.Group(), TR = bauTeile(rimG);
       const rh = b.type === 'hoch' ? b.hh : Math.max(0.075, b.hh + 0.02);
       const rows = b.type === 'hoch' ? Math.max(2, Math.round(b.hh / 0.14)) : 1;
       let qb = Math.round(Math.abs(b.x * 131 + b.z * 71)) + 9;
@@ -260,8 +262,7 @@ const buildBedMeshes = () => {
         for (let i = 0; i < cnt; i++) {
           const t = (i + 0.5) / cnt, stL = len / cnt * (0.86 + rrb() * 0.12);
           const sx = x0 + (x1 - x0) * t, sz = z0 + (z1 - z0) * t;
-          const m = new THREE.Mesh(new THREE.BoxGeometry(horiz ? stL : 0.11, rH * (0.84 + rrb() * 0.24), horiz ? 0.11 : stL), lam(rockCols[Math.floor(rrb() * rockCols.length)]));
-          m.position.set(sx, y0 + rH * 0.48, sz); m.rotation.y = (rrb() - 0.5) * 0.1; rimG.add(m);
+          TR.kasten(horiz ? stL : 0.11, rH * (0.84 + rrb() * 0.24), horiz ? 0.11 : stL, rockCols[Math.floor(rrb() * rockCols.length)], sx, y0 + rH * 0.48, sz, 0, (rrb() - 0.5) * 0.1, 0);
         }
       };
       for (let ry = 0; ry < rows; ry++) {
@@ -271,6 +272,7 @@ const buildBedMeshes = () => {
         putRow(b.x - b.w / 2 - 0.04, b.z - b.d / 2, b.x - b.w / 2 - 0.04, b.z + b.d / 2, y0, rH);
         putRow(b.x + b.w / 2 + 0.04, b.z - b.d / 2, b.x + b.w / 2 + 0.04, b.z + b.d / 2, y0, rH);
       }
+      TR.fertig();
       scene.add(rimG); bedObjs.push(rimG);
     }
     if (!b.form && (b.border === 'ziegel' || b.border === 'bretter')) { const R = beetRand(b); scene.add(R); bedObjs.push(R); }
@@ -278,11 +280,7 @@ const buildBedMeshes = () => {
     b.soilT = new THREE.CanvasTexture(b.soilCv); b.soilT.anisotropy = 4;
     b.top = new THREE.Mesh(b.form ? formErdeGeo(b) : new THREE.PlaneGeometry(b.w, b.d), bedFeld(b, 'erde') === false ? lam(STYLE.topf.papier) : lam(SZC.ohneTon, { map: b.soilT })); b.fadeMats.push(b.top.material);
     b.top.rotation.x = -Math.PI / 2; b.top.position.set(b.x, b.h + 0.001, b.z); b.top.userData.bed = b; scene.add(b.top);
-    b.rootCv = [0, 1, 2, 3].map((q) => { const c = document.createElement('canvas'); c.width = (q < 2 ? b.nz : b.nx) * 128; c.height = 512; return c; });
-    b.rootT = b.rootCv.map((c) => new THREE.CanvasTexture(c));
-    const rm = b.rootT.map((t) => lam(SZC.ohneTon, { map: t }));
-    b.rootBox = new THREE.Mesh(new THREE.BoxGeometry(b.w, RD, b.d), [rm[0], rm[1], lam(SZC.wurzelSeite), lam(SZC.wurzelBoden), rm[2], rm[3]]);
-    b.rootBox.position.set(b.x, b.h - RD / 2 - 0.003, b.z); b.rootBox.visible = false; scene.add(b.rootBox);
+    b.rootCv = null; b.rootT = null; b.rootBox = null;
     // Regendach über Tomaten und Schneckenkragen als sichtbare Zeichen
     b.roofM = new THREE.Group(); b.roofM.visible = b.roof; scene.add(b.roofM);
     const pm = lam(SZC.beetScheibe, { transparent: true, opacity: 0.45, side: THREE.DoubleSide }), postM = lam(SZC.beetPfosten);
@@ -291,7 +289,7 @@ const buildBedMeshes = () => {
     const ring = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(b.w + 0.12, 0.05, b.d + 0.12)), new THREE.LineBasicMaterial({ color: SZC.beetLinie })); ring.position.set(b.x, b.h + 0.025, b.z); b.collarRing = ring; ring.visible = b.collar; scene.add(ring);
     // Hügelbeet, Kräuterspirale, Schlüssellochbeet (59c-form-bild.js): Steine und Hölzer statt Bretterrahmen
     { const B = b.form ? null : formBau(b); b.formGez = b.form ? b.formSig : B ? 'bau' + B : ''; b.formM = b.form ? formTeile(b, b.hh) : B ? formBaustelle(b, B[0], B[1]) : new THREE.Group(); b.formM.position.set(b.x, b.y0, b.z); scene.add(b.formM); if (b.form) b.box.material = lam(bedFeld(b, 'erde') === false ? TOPF.schiefer : SZC.wurzelSeite); }
-    bedObjs.push(b.box, b.top, b.rootBox, ring, b.roofM, b.formM);
+    bedObjs.push(b.box, b.top, ring, b.roofM, b.formM);
     b.faceCols = faceColsOf(b);
   });
 };
@@ -347,7 +345,17 @@ const drawRoot = (g, k, p, d, x0, cw, pxm, col, a, sel) => {
   if ((k === 'B' || k === 'B2' || k === 'B2p') && d > 160) { g.fillStyle = BEETK.wurzelBohne; for (let s = 0; s < 8; s++) { g.beginPath(); g.arc(x0 + (s % 2 ? 1 : -1) * (8 + s * 5), dep * (0.18 + s * 0.08), 4.5, 0, 7); g.fill(); } }
   g.globalAlpha = 1;
 };
+const ensureRootBox = (b) => {
+  if (b.rootBox) return;
+  b.rootCv = [0, 1, 2, 3].map((q) => { const c = document.createElement('canvas'); c.width = (q < 2 ? b.nz : b.nx) * 128; c.height = 512; return c; });
+  b.rootT = b.rootCv.map((c) => new THREE.CanvasTexture(c));
+  const rm = b.rootT.map((t) => lam(SZC.ohneTon, { map: t }));
+  b.rootBox = new THREE.Mesh(new THREE.BoxGeometry(b.w, RD, b.d), [rm[0], rm[1], lam(SZC.wurzelSeite), lam(SZC.wurzelBoden), rm[2], rm[3]]);
+  b.rootBox.position.set(b.x, b.h - RD / 2 - 0.003, b.z); b.rootBox.visible = false; scene.add(b.rootBox);
+  bedObjs.push(b.rootBox);
+};
 const drawRoots = (b, d) => {
+  ensureRootBox(b);
   b.rootCv.forEach((c, q) => {
     const g = c.getContext('2d'), W = c.width, H = c.height, pxm = H / RD, cols = b.faceCols[q], cw = W / cols.length;
     [[0, 0.25, BEETK.erde0], [0.25, 0.55, BEETK.erde1], [0.55, 0.85, BEETK.erde2], [0.85, RD, BEETK.erde3]].forEach(([a, bb, col]) => { g.fillStyle = col; g.fillRect(0, a * pxm, W, (bb - a) * pxm + 1); });

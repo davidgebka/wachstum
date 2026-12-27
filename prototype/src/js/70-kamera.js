@@ -208,8 +208,14 @@ const cube = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), [['O', SZKC.wuerfelS
 cube.material[2].map.center.set(0.5, 0.5); cube.material[2].map.rotation = Math.PI; cScene.add(cube);
 const ringM = new THREE.Mesh(new THREE.RingGeometry(1.74, 1.92, 64), new THREE.MeshBasicMaterial({ color: SZKC.kompassRing || SZKC.wuerfelRand, side: THREE.DoubleSide })); ringM.rotation.x = -Math.PI / 2; ringM.position.y = -1.05; cScene.add(ringM);
 const hl = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), new THREE.MeshBasicMaterial({ color: SZKC.kompassPunkt || STYLE.c('akzent'), transparent: true, opacity: 0.9, depthTest: false })); hl.visible = false; cScene.add(hl);
-const cubeSize = () => { const r = cubeC.getBoundingClientRect(); CR.setSize(r.width, r.height, false); };
-const renderCube = () => { cCam.position.copy(camDir(st.az, st.el).multiplyScalar(5)); cCam.up.set(0, 1, 0); cCam.lookAt(0, 0, 0); cCam.zoom = 0.72; cCam.updateProjectionMatrix(); CR.render(cScene, cCam); };
+let _cubeKey = '';
+const cubeSize = () => { const r = cubeC.getBoundingClientRect(); CR.setSize(r.width, r.height, false); _cubeKey = ''; };
+const renderCube = () => {
+  const k = st.az.toFixed(2) + '|' + st.el.toFixed(2) + '|' + (hl.visible ? hl.position.x + ',' + hl.position.y + ',' + hl.position.z : '0');
+  if (k === _cubeKey) return;
+  _cubeKey = k;
+  cCam.position.copy(camDir(st.az, st.el).multiplyScalar(5)); cCam.up.set(0, 1, 0); cCam.lookAt(0, 0, 0); cCam.zoom = 0.72; cCam.updateProjectionMatrix(); CR.render(cScene, cCam);
+};
 const cubeHit = (e) => { const r = cubeC.getBoundingClientRect(), ndc = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cCam); const h = rc.intersectObject(cube)[0]; if (!h) return null; const p = h.point; return [p.x, p.y, p.z].map((q) => (Math.abs(q) > 0.55 ? Math.sign(q) : 0)); };
 cubeC.addEventListener('pointermove', (e) => { const v = cubeHit(e); hl.visible = !!v; if (v) hl.position.set(v[0] * 1.02, v[1] * 1.02, v[2] * 1.02); });
 cubeC.addEventListener('pointerleave', () => { hl.visible = false; });

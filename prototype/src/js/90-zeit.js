@@ -168,61 +168,100 @@ let lblVer = ''; // Namen folgen der Bepflanzung
 // Beetschild: Name, dazu ein Korb, sobald etwas reif ist, sonst auf breiten Bildschirmen, was in den nächsten Tagen kommt (Spieletest 7, Punkt 97)
 let reifK = '';
 const lblText = (b) => { const d = Math.floor(st.day), de = beetDe(b.title), bald = isCozy() && st.speed < 0.5 && baldReif(b, d); return '<span class="lbN">' + (de ? esc(b.title) + '<small>' + de + '</small>' : beetN(b)) + (bald && !ripeIn(b, d).length ? '<small class="lbB">' + esc(nmK(bald[0]) + (bald[1] === 1 ? ' morgen' : ' in etwa ' + bald[1] + ' Tagen')) + '</small>' : '') + '</span>' + '<i class="lbK">' + basketSVG(UIC.akzent) + '</i>'; };
-const lblReif = () => { const d = Math.floor(st.day), k = [d, simVer, planVer, st.pick.length, st.year, isCozy(), st.speed < 0.5].join('|'); if (k === reifK) return; reifK = k; lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; if (!b) return; const r = isCozy() && ripeIn(b, d).length > 0; el.innerHTML = lblText(b); el.classList.toggle('reif', r); if (r) el.setAttribute('aria-label', beetN(b) + ': reif zum Ernten'); else el.removeAttribute('aria-label'); }); };
+const lblReif = () => { const d = Math.floor(st.day), k = [d, simVer, planVer, st.pick.length, st.year, isCozy(), st.speed < 0.5].join('|'); if (k === reifK) return; reifK = k; lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; if (!b) return; const r = isCozy() && ripeIn(b, d).length > 0; el.innerHTML = lblText(b); el.classList.toggle('reif', r); if (r) el.setAttribute('aria-label', beetN(b) + ': reif zum Ernten'); else el.removeAttribute('aria-label'); el._w = 0; el._h = 0; }); };
 const buildLbls = () => { reifK = ''; lblVer = planVer + '|' + Math.floor(st.day);
   lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '"><span class="lbN">' + beetN(b) + '</span></button>').join(''); // Korb und Vorschau kommen mit lblReif im nächsten Bild: Hier ist der neue Garten noch nicht gerechnet
   lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => { if (toolTap({ b: BEDS[+el.dataset.bed] })) return; if (blattAuf() && st.lvl === 'garden') setSheet(SH_MIN); focusBed(+el.dataset.bed); }; }); lblBox.appendChild(bauSchild);
 };
 buildLbls();
-const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) / 2 * vp.w, (1 - v.y) / 2 * vp.h]; };
+const _projV = new THREE.Vector3();
+const proj = (x, y, z) => { _projV.set(x, y, z).project(cam); return [(_projV.x + 1) / 2 * vp.w, (1 - _projV.y) / 2 * vp.h]; };
+let _ovAvoid = [], _ovAvoidK = '', _ovAvoidT = 0;
+const _ovSet = (el, disp, l, t) => {
+  if (el._disp !== disp) { el._disp = disp; el.style.display = disp; }
+  if (disp === 'none') return;
+  if (l != null && el._lx !== l) { el._lx = l; el.style.left = l; }
+  if (t != null && el._ty !== t) { el._ty = t; el.style.top = t; }
+};
+const _ovAvoidGet = (now) => {
+  const k = vp.w + '|' + vp.h + '|' + vp.t + '|' + vp.b + '|' + vp.s + '|' + st.lvl + '|' + st.sheetMin + '|' + (st.watch ? 1 : 0) + '|' + document.body.className;
+  if (k === _ovAvoidK && now - _ovAvoidT < 250) return _ovAvoid;
+  _ovAvoidK = k; _ovAvoidT = now;
+  const stR = stageEl.getBoundingClientRect();
+  const out = [];
+  const pushEl = (e) => { if (!e || getComputedStyle(e).display === 'none') return; const r = e.getBoundingClientRect(); if (r.width > 1 && r.height > 1) out.push({ l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 }); };
+  document.querySelectorAll('.top > :not(.chips)').forEach(pushEl);
+  ['#cubeBox', '#czNav', '#czNav2', '#zentr', '#kurz'].forEach((s) => pushEl(document.querySelector(s)));
+  pushEl(document.querySelector('.chips'));
+  return (_ovAvoid = out);
+};
 const placeOverlay = () => {
   lblReif();
-  lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; el.classList.toggle('dim', !!(b && b.sdim)); });
+  const now = performance.now();
+  lbls.forEach((el) => { const b = BEDS[+el.dataset.bed], dim = !!(b && b.sdim); if (el._dim !== dim) { el._dim = dim; el.classList.toggle('dim', dim); } });
   const garden = st.lvl === 'garden' && !st.roots;
-  const stR = stageEl.getBoundingClientRect();
-  const avoid = [...document.querySelectorAll('.top > :not(.chips)'), ...['#cubeBox', '#czNav', '#czNav2', '#zentr', '#kurz'].map((s) => document.querySelector(s))].map((e) => { if (!e || getComputedStyle(e).display === 'none') return null; const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? { l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 } : null; }).filter(Boolean);
-  { const ch = document.querySelector('.chips'); if (ch && getComputedStyle(ch).display !== 'none') { const r = ch.getBoundingClientRect(); if (r.width > 1 && r.height > 1) avoid.push({ l: r.left - stR.left - 6, t: r.top - stR.top - 4, r: r.right - stR.left + 6, b: r.bottom - stR.top + 6 }); } }
+  const avoid = garden ? _ovAvoidGet(now) : [];
   const placed = [];
-  lbls.forEach((el, n) => {
-    const b = BEDS[n]; if (!garden || !b) { el.style.display = 'none'; return; }
-    let best = null; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { const q = proj(b.x + sx * b.w / 2, b.h, b.z + sz * b.d / 2); if (!best || q[1] < best[1]) best = q; });
-    el.style.display = 'block';
-    const w = el.offsetWidth || 84, h = el.offsetHeight || 30;
-    let cx = proj(b.x, b.h, b.z)[0], top = best[1] - 2;
-    { const cy = proj(b.x, b.h, b.z)[1]; if (cx < -10 || cx > vp.w + 10 || cy < 0 || cy > vp.h + 10) { el.style.display = 'none'; return; } } // Beet nicht im Bild: kein Schild am Rand
-    cx = Math.max(w / 2 + 8, Math.min(vp.w - w / 2 - 8, cx));
-    top = Math.max(h + 8, Math.min(vp.h - 8, top));
-    for (const A of avoid.concat(placed)) {
-      const l = cx - w / 2, r = cx + w / 2, t = top - h, bt = top;
+  const B = !bubble.hidden ? [parseFloat(bubble.style.left) || 0, parseFloat(bubble.style.top) || 0, bubble._w || (bubble._w = bubble.offsetWidth), bubble._h || (bubble._h = bubble.offsetHeight), bubble.classList.contains('below')] : (bubble._w = 0, bubble._h = 0, null);
+  const by = B && (B[4] ? B[1] : B[1] - B[3] - 10);
+  const F = garden && chr.visible && isCozy() && st.watch ? proj(FIG.x, CHRH / 2, FIG.z) : null;
+  const stillOn = !toolArm && st.tut == null && (st.watch || isCozy()) && now - tippT > 6000;
+  // Pass 1: compute coordinates & read any uncached label sizes once
+  const plans = lbls.map((el, n) => {
+    const b = BEDS[n]; if (!garden || !b) return null;
+    const center = proj(b.x, b.h, b.z);
+    if (center[0] < -10 || center[0] > vp.w + 10 || center[1] < 0 || center[1] > vp.h + 10) return null;
+    let bestY = Infinity; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => { const q = proj(b.x + sx * b.w / 2, b.h, b.z + sz * b.d / 2); if (q[1] < bestY) bestY = q[1]; });
+    return { el, cx: center[0], top: bestY - 2 };
+  });
+  // Ensure displayed labels have cached dimensions without interleaved read/write reflow
+  plans.forEach((p) => { if (p && p.el._disp !== 'block') { p.el._disp = 'block'; p.el.style.display = 'block'; p.el._w = 0; p.el._h = 0; } });
+  plans.forEach((p) => { if (p && (!p.el._w || !p.el._h)) { p.el._w = p.el.offsetWidth || 84; p.el._h = p.el.offsetHeight || 30; } });
+  // Pass 2: collision resolution & write only changed styles
+  plans.forEach((p, n) => {
+    if (!p) { _ovSet(lbls[n], 'none'); return; }
+    const el = p.el, w = el._w, h = el._h;
+    let cx = Math.max(w / 2 + 8, Math.min(vp.w - w / 2 - 8, p.cx));
+    let top = Math.max(h + 8, Math.min(vp.h - 8, p.top));
+    for (let ai = 0; ai < avoid.length; ai++) {
+      const A = avoid[ai], l = cx - w / 2, r = cx + w / 2, t = top - h, bt = top;
       if (l < A.r && r > A.l && t < A.b && bt > A.t) {
-        if (A.t > vp.h / 2 && !placed.includes(A)) top = A.t - 4; // Schnellknöpfe unten: Schild darüber
-        else if (A.t - 4 >= h + 8 && !placed.includes(A)) top = A.b + h + 4;
-        else if (placed.includes(A) && A.t - 4 >= h + 8) top = A.t - 4;
+        if (A.t > vp.h / 2) top = A.t - 4;
+        else if (A.t - 4 >= h + 8) top = A.b + h + 4;
+        else if (A.b + h + 4 < vp.h - 40) top = A.b + h + 4;
+        else cx = Math.max(w / 2 + 8, A.l - w / 2 - 4);
+      }
+    }
+    for (let pi = 0; pi < placed.length; pi++) {
+      const A = placed[pi], l = cx - w / 2, r = cx + w / 2, t = top - h, bt = top;
+      if (l < A.r && r > A.l && t < A.b && bt > A.t) {
+        if (A.t - 4 >= h + 8) top = A.t - 4;
         else if (A.b + h + 4 < vp.h - 40) top = A.b + h + 4;
         else cx = Math.max(w / 2 + 8, A.l - w / 2 - 4);
       }
     }
     top = Math.max(h + 8, Math.min(vp.h - 8, top));
-    if (avoid.some((A) => cx - w / 2 < A.r - 6 && cx + w / 2 > A.l + 6 && top - h + 7 < A.b - 6 && top > A.t + 4)) { el.style.display = 'none'; return; } // kein Schild unter festen Knöpfen
+    if (avoid.some((A) => cx - w / 2 < A.r - 6 && cx + w / 2 > A.l + 6 && top - h + 7 < A.b - 6 && top > A.t + 4)) { _ovSet(el, 'none'); return; }
     placed.push({ l: cx - w / 2 - 2, t: top - h - 2, r: cx + w / 2 + 2, b: top + 2 });
-    el.style.left = r1(cx) + 'px'; el.style.top = r1(top) + 'px';
-    { const l = cx - w / 2, o = top - h, F = chr.visible && isCozy() ? proj(FIG.x, CHRH / 2, FIG.z) : null, B = bubble.hidden ? null : [parseFloat(bubble.style.left) || 0, parseFloat(bubble.style.top) || 0, bubble.offsetWidth, bubble.offsetHeight, bubble.classList.contains('below')], by = B && (B[4] ? B[1] : B[1] - B[3] - 10);
-      el.classList.toggle('leise', !!((B && l < B[0] + B[2] / 2 && l + w > B[0] - B[2] / 2 && o < by + B[3] && top > by) || (F && st.watch && F[0] > l && F[0] < l + w && F[1] > o && F[1] < top)));
-      el.classList.toggle('still', !toolArm && st.tut == null && (st.watch || isCozy()) && performance.now() - tippT > 6000); }
+    _ovSet(el, 'block', r1(cx) + 'px', r1(top) + 'px');
+    const l = cx - w / 2, o = top - h;
+    const leise = !!((B && l < B[0] + B[2] / 2 && l + w > B[0] - B[2] / 2 && o < by + B[3] && top > by) || (F && F[0] > l && F[0] < l + w && F[1] > o && F[1] < top));
+    if (el._leise !== leise) { el._leise = leise; el.classList.toggle('leise', leise); }
+    if (el._still !== stillOn) { el._still = stillOn; el.classList.toggle('still', stillOn); }
   });
   { const an = garden && !document.body.classList.contains('platzwahl') && bauSchildZeig(); let zu = !an; // Schild an der Baustelle
-    if (an) { const b = bauOrt(GARD.build), amS = b === GARD.shed && GIBT.huette, o = amS ? shedVorn() : b, q = proj(o.x, (amS ? 0.1 : 1.1) /* vor der Tür, damit der Schuppen antippbar bleibt */ + (typeof terraceY === 'function' ? terraceY(o.x, o.z) : 0), o.z); bauSchild.style.display = 'block'; const w = bauSchild.offsetWidth || 90, h = bauSchild.offsetHeight || 44; let t = q[1]; const x = Math.max(w / 2 + 8, Math.min(vp.w - w / 2 - 8, q[0]));
-      if (q[0] < -10 || q[0] > vp.w + 10 || t < 0 || t > vp.h) zu = true; else { for (const A of placed) if (x - w / 2 < A.r && x + w / 2 > A.l && t - h < A.b && t > A.t) t = A.t - 2; zu = t < h || avoid.some((A) => x - w / 2 < A.r - 6 && x + w / 2 > A.l + 6 && t - h + 7 < A.b - 6 && t > A.t + 4); bauSchild.style.left = r1(x) + 'px'; bauSchild.style.top = r1(t) + 'px'; } }
-    if (zu) bauSchild.style.display = 'none'; }
+    if (an) { const b = bauOrt(GARD.build), amS = b === GARD.shed && GIBT.huette, o = amS ? shedVorn() : b, q = proj(o.x, (amS ? 0.1 : 1.1) /* vor der Tür, damit der Schuppen antippbar bleibt */ + (typeof terraceY === 'function' ? terraceY(o.x, o.z) : 0), o.z); if (bauSchild._disp !== 'block') { bauSchild._disp = 'block'; bauSchild.style.display = 'block'; bauSchild._w = 0; bauSchild._h = 0; } const w = bauSchild._w || (bauSchild._w = bauSchild.offsetWidth || 90), h = bauSchild._h || (bauSchild._h = bauSchild.offsetHeight || 44); let t = q[1]; const x = Math.max(w / 2 + 8, Math.min(vp.w - w / 2 - 8, q[0]));
+      if (q[0] < -10 || q[0] > vp.w + 10 || t < 0 || t > vp.h) zu = true; else { for (const A of placed) if (x - w / 2 < A.r && x + w / 2 > A.l && t - h < A.b && t > A.t) t = A.t - 2; zu = t < h || avoid.some((A) => x - w / 2 < A.r - 6 && x + w / 2 > A.l + 6 && t - h + 7 < A.b - 6 && t > A.t + 4); _ovSet(bauSchild, 'block', r1(x) + 'px', r1(t) + 'px'); } }
+    if (zu) _ovSet(bauSchild, 'none'); }
   const c = cells[st.sel], lk = c.look, tag = $('#tag'), p = curPPM();
-  if (garden || !lk || !c.spr.visible) { tag.style.display = 'none'; hots.forEach((b) => { b.style.display = 'none'; }); return; }
+  if (garden || !lk || !c.spr.visible) { _ovSet(tag, 'none'); hots.forEach((b) => _ovSet(b, 'none')); return; }
   const [sx, sy] = proj(c.x, c.h, c.z), hpx = c.spr.scale.y * p;
-  const ty = sy - hpx * (lk.k === 'T' ? 76 / 88 : 0.86) - 8; tag.style.display = ty - 30 < vp.t ? 'none' : 'block'; tag.style.left = sx + 'px'; tag.style.top = ty + 'px';
-  const ph = phaseOf(c, st.day); tag.textContent = ph ? nmK(ph.k) : '';
+  const ty = sy - hpx * (lk.k === 'T' ? 76 / 88 : 0.86) - 8; _ovSet(tag, ty - 30 < vp.t ? 'none' : 'block', sx + 'px', ty + 'px');
+  const ph = phaseOf(c, st.day), tn = ph ? nmK(ph.k) : ''; if (tag._txt !== tn) { tag._txt = tn; tag.textContent = tn; }
   const G = GEIZ[lk.p.k], show = G && lk.mask && (p > 480 || st.lvl === 'plant') && st.el < 60, vb = show ? PFL_VB(lk, false) : null, ky = show ? c.spr.scale.y / (vb[3] / 100) : 1;
   hots.forEach((b, q) => {
-    const m = lk.mask ? lk.mask[q] : 0; if (!show || !m) { b.style.display = 'none'; return; }
+    const m = lk.mask ? lk.mask[q] : 0; if (!show || !m) { _ovSet(b, 'none'); return; }
     const [y, sd] = G.node[q], sa = sd > 0 ? -62 : -118, o = lk.p.k === 'I' ? [0, 0] : lk.p.k === 'Q' ? [[-33, 30, -16][q], 0] : pol(sa, m === 2 ? 13 : 6), kx = c.spr.scale.x / (vb[2] / 100);
-    b.style.display = 'block'; b.style.left = (sx + o[0] / 100 * kx * p) + 'px'; b.style.top = (sy + (y - 1 + o[1]) / 100 * ky * p) + 'px';
+    _ovSet(b, 'block', (sx + o[0] / 100 * kx * p) + 'px', (sy + (y - 1 + o[1]) / 100 * ky * p) + 'px');
   });
 };

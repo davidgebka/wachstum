@@ -174,16 +174,18 @@ const lightsPlaceStart = () => {
   } };
   holdTime(); tpBuild(); tpBar();
 };
+let _lightGlows = [], _lightBulbs = [], _eveWinCol = null, _eveWinVec = new THREE.Vector3(), _eveWinList = [], _eveWinVer = -1, _eveSkyOp = '', _rainWashOp = '', _eveLastK = -1;
 const buildLights = () => {
   lightsG.children.slice().forEach((o) => { lightsG.remove(o); if (o.geometry && o.geometry !== blosGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  _lightGlows = []; _lightBulbs = [];
   if (!stromDa() || !pwrOf().on.lights) return;
   const L = pwrOf().lights, [a, b, sag] = lightsPath(L), pts = lightsPts(a, b, sag);
   lightsAnker(L).forEach((q) => { if (q.k === 'pfosten') lightsG.add(lightPole(q.p)); });
   lightsG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: MOESC.draht })));
   const cols = LCOL[L.col];
   pts.forEach((p, i) => { if (i % 2) return; const col = cols[(i / 2) % cols.length];
-    const bulb = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: MOESC.lampeAus })); bulb.scale.setScalar(0.016); bulb.position.copy(p).add(new THREE.Vector3(0, -0.02, 0)); bulb.userData.col = col; lightsG.add(bulb);
-    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); gl.scale.setScalar(0.22); gl.position.copy(bulb.position); gl.userData.glow = 1; lightsG.add(gl); });
+    const bulb = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: MOESC.lampeAus })); bulb.scale.setScalar(0.016); bulb.position.copy(p).add(new THREE.Vector3(0, -0.02, 0)); bulb.userData.col = col; lightsG.add(bulb); _lightBulbs.push(bulb);
+    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); gl.scale.setScalar(0.22); gl.position.copy(bulb.position); gl.userData.glow = 1; lightsG.add(gl); _lightGlows.push(gl); });
 };
 const mothTex = (f) => hiTex(32, 24, (g) => { g.fillStyle = MOESC.mottenFluegel; const wy = f ? 8 : 12; g.beginPath(); g.ellipse(10, wy, 8, 5, -0.4, 0, 7); g.fill(); g.beginPath(); g.ellipse(22, wy, 8, 5, 0.4, 0, 7); g.fill(); fE(g, 16, 13, 2.5, 6, MOESC.mottenLeib); });
 const batTex = (f) => hiTex(64, 32, (g) => { g.fillStyle = MOESC.fledermaus; g.beginPath(); g.moveTo(32, 14); if (f) { g.quadraticCurveTo(18, 2, 2, 8); g.quadraticCurveTo(14, 14, 32, 20); g.quadraticCurveTo(50, 14, 62, 8); g.quadraticCurveTo(46, 2, 32, 14); } else { g.quadraticCurveTo(16, 18, 4, 26); g.quadraticCurveTo(16, 20, 32, 20); g.quadraticCurveTo(48, 20, 60, 26); g.quadraticCurveTo(48, 18, 32, 14); } g.fill(); fE(g, 32, 16, 4, 5, MOESC.fledermaus); });
@@ -196,13 +198,18 @@ const jet = [0, 1, 2, 3, 4, 5, 6, 7].map(() => { const m = new THREE.Mesh(blosGe
 // Dunkelheit im Jahreslauf: Das Bild kennt keine Tageszeit. Mit REG.scene.uhr zeigt es das ganze Jahr dieselbe Uhrzeit, der Himmel folgt dem Sonnenstand dort (0 hell, 1 Nacht).
 // Reines Bild: Die Rechnung nimmt immer den ganzen Tag. Drinnen bleibt es heller als am Himmel (eveL), damit Beete lesbar sind.
 const dunkelK = () => { const u = (REG.scene || {}).uhr; return u == null || st.sun || st.roots ? 0 : Math.max(0, Math.min(1, (0.12 - sunAt(Math.floor(st.day), u).el) / 0.3)); };
+const _lightsSig = () => {
+  const pw = pwrOf(), L = pw.lights, tr = GARD.trees;
+  let ts = ''; for (let i = 0; i < tr.length; i++) ts += tr[i].id + ':' + tr[i].x + ',' + tr[i].z + ';';
+  return (stromDa() ? 1 : 0) + '|' + (pw.on.lights ? 1 : 0) + '|' + (L.a || '') + '|' + (L.b || '') + '|' + (L.col || '') + '|' + SHED.x + ',' + SHED.z + ',' + SHED.w + ',' + SHED.h + ',' + SHED.d + ',' + (GARD.shed.rot || 0) + '|' + GARD.lawn.w + 'x' + GARD.lawn.d + '|' + BEDS.length + '|' + ts;
+};
 const eveTick = (t, dt) => {
   const dk = dunkelK(), sanft = Math.min(1, dt * 2.5); eveK += ((eveOn ? 1 : dk) - eveK) * sanft; eveL += ((eveOn ? (ABRUNDE.an ? 0.62 : 1) : dk * 0.34) - eveL) * sanft;
   hemi.intensity = STYLE.c('hemiStaerke') - STYLE.c('hemiAbendMinus') * eveL; hemi.color.copy(hemi0).lerp(hemiEve, eveL); sunL.color.copy(sun0).lerp(sunEve, eveL); sunL.intensity = (sunL.userData.base != null ? sunL.userData.base : STYLE.c('sonneStaerke')) * (1 - STYLE.c('sonneAbendMinus') * eveL);
-  eveSky.style.opacity = eveK.toFixed(3);
+  const ekS = eveK.toFixed(3); if (ekS !== _eveSkyOp) { _eveSkyOp = ekS; eveSky.style.opacity = ekS; }
   if (polarG && eveK > 0.02) { const [v, b] = REG.scene.polarlicht, q = Math.floor(st.day), an = (v > b ? q >= v || q <= b : q >= v && q <= b) && !freiWx().rain && !freiWx().snow; polarG.style.opacity = an ? (REDUCE ? 0.85 : 0.75 + 0.2 * Math.sin(t / 1900)).toFixed(3) : 0; }
   jahrTick(st.day, sunL.userData.hoch != null ? sunL.userData.hoch : 1);
-  if (REGEN_SCHLEIER) rainWash.style.opacity = (wxNow.aus.rain * 0.72 * (1 - eveK)).toFixed(3);
+  if (REGEN_SCHLEIER) { const rwS = (wxNow.aus.rain * 0.72 * (1 - eveK)).toFixed(3); if (rwS !== _rainWashOp) { _rainWashOp = rwS; rainWash.style.opacity = rwS; } }
   if (typeof bgHillPaths !== 'undefined' && bgHillPaths.length) {
     const hk = eveK.toFixed(2) + '|' + wxNow.aus.cover.toFixed(2) + '|' + wxNow.aus.rain.toFixed(2);
     if (hk !== hillLastK) {
@@ -213,27 +220,38 @@ const eveTick = (t, dt) => {
       });
     }
   }
-  let winWorld = null;
-  if (typeof shedBody !== 'undefined') shedBody.traverse((o) => { if (o.userData.winGlow && o.material) { if (!o.userData.w0) o.userData.w0 = o.material.color.clone(); o.material.color.copy(o.userData.w0).lerp(new THREE.Color(MOESC.lichtWarm), eveK * 0.95); if (o.material.emissive) { o.material.emissive.set(MOESC.lichtWarm); o.material.emissiveIntensity = eveK * 0.9; } if (!winWorld) { winWorld = new THREE.Vector3(); o.getWorldPosition(winWorld); } } });
-  if (ABEND_DEKO && winWorld && eveK > 0.04) { winGlowSp.visible = true; winGlowSp.position.copy(winWorld); winGlowSp.material.opacity = eveK * (0.55 + 0.08 * Math.sin(t / 420)); } else winGlowSp.visible = false;
-  const d = Math.floor(st.day), q = dI(d), key = JSON.stringify([pwrOf(), stromDa(), SHED.x, SHED.z, SHED.w, SHED.h, SHED.d, GARD.shed.rot || 0, GARD.trees.map((x) => [x.x, x.z, x.id]), GARD.lawn, BEDS.length]);
+  if (!_eveWinCol) _eveWinCol = new THREE.Color(MOESC.lichtWarm);
+  if (typeof shedBody !== 'undefined' && shedBody.children.length !== _eveWinVer) {
+    _eveWinVer = shedBody.children.length; _eveWinList = [];
+    shedBody.traverse((o) => { if (o.userData.winGlow && o.material) { if (!o.userData.w0) o.userData.w0 = o.material.color.clone(); _eveWinList.push(o); } });
+  }
+  if (_eveWinList.length && (Math.abs(eveK - _eveLastK) > 0.002 || (eveK > 0.04 && ABEND_DEKO))) {
+    _eveLastK = eveK;
+    for (let i = 0; i < _eveWinList.length; i++) {
+      const o = _eveWinList[i]; o.material.color.copy(o.userData.w0).lerp(_eveWinCol, eveK * 0.95);
+      if (o.material.emissive) { o.material.emissive.copy(_eveWinCol); o.material.emissiveIntensity = eveK * 0.9; }
+    }
+    if (ABEND_DEKO && eveK > 0.04) { _eveWinList[0].getWorldPosition(_eveWinVec); winGlowSp.visible = true; winGlowSp.position.copy(_eveWinVec); winGlowSp.material.opacity = eveK * (0.55 + 0.08 * Math.sin(t / 420)); } else winGlowSp.visible = false;
+  } else if (winGlowSp.visible && eveK <= 0.04) winGlowSp.visible = false;
+  const d = Math.floor(st.day), q = dI(d), key = _lightsSig();
   if (key !== lightsKey) { lightsKey = key; buildLights(); }
   const lit = eveK > 0.05 && powOk('lights', q), gk = lit ? eveK : 0;
-  lightsG.children.forEach((o) => { if (o.userData.glow) o.material.opacity = 0.9 * gk * (0.85 + 0.15 * Math.sin(t / 300 + o.position.x * 9)); else if (o.userData.col != null) o.material.color.set(gk > 0.1 ? o.userData.col : MOESC.lampeAus); });
+  for (let i = 0; i < _lightGlows.length; i++) { const o = _lightGlows[i]; o.material.opacity = gk ? 0.9 * gk * (0.85 + 0.15 * Math.sin(t / 300 + o.position.x * 9)) : 0; }
+  for (let i = 0; i < _lightBulbs.length; i++) { const o = _lightBulbs[i], col = gk > 0.1 ? o.userData.col : MOESC.lampeAus; if (o.userData._lc !== col) { o.userData._lc = col; o.material.color.set(col); } }
   const ffOn = ABEND_DEKO && eveK > 0.12 && d >= seas('mottenVon') && d <= seas('mottenBis') && WX.tmin[q] >= 6 && !wxNow.rain;
   fireflies.forEach((sp) => {
-    if (!ffOn) { sp.visible = false; return; }
+    if (!ffOn) { if (sp.visible) sp.visible = false; return; }
     const u = sp.userData, tt = t / 1000 * u.sp + u.ph;
     sp.visible = true;
     sp.position.set(LAWN.x + (u.u - 0.5) * LAWN.w * 0.85 + Math.sin(tt * 0.7) * 0.25, u.h + Math.sin(tt * 1.1) * 0.12, LAWN.z + (u.v - 0.5) * LAWN.d * 0.85 + Math.cos(tt * 0.55) * 0.22);
     sp.material.opacity = eveK * (0.25 + 0.65 * Math.max(0, Math.sin(tt * 2.1)));
   });
-  const nm = lit && !REDUCE ? mothsAt(q) : 0, bulbs = lightsG.children.filter((o) => o.userData.glow);
-  moths.forEach((m, i) => { if (i >= nm || !bulbs.length) { m.visible = false; return; } const c = bulbs[(i * 3) % bulbs.length].position, u = t / 1000 * (2.2 + i * 0.3) + i;
+  const nm = lit && !REDUCE ? mothsAt(q) : 0;
+  moths.forEach((m, i) => { if (i >= nm || !_lightGlows.length) { if (m.visible) m.visible = false; return; } const c = _lightGlows[(i * 3) % _lightGlows.length].position, u = t / 1000 * (2.2 + i * 0.3) + i;
     showFlat(m, c.x + Math.cos(u) * 0.12, c.y + Math.sin(u * 1.7) * 0.07, c.z + Math.sin(u) * 0.1, ltex('moth' + (Math.floor(t / 70 + i) % 2), () => mothTex(Math.floor(t / 70 + i) % 2))); });
-  if (nm >= 2 && d >= seas('fledermausVon') && d <= seas('fledermausBis') && bulbs.length) { const c = bulbs[Math.floor(bulbs.length / 2)].position, u = t / 1000 * 0.9; bat.userData.face = Math.cos(u) > 0 ? 1 : -1; showFlat(bat, c.x + Math.sin(u) * 0.9, c.y + 0.5 + Math.sin(u * 2.3) * 0.15, c.z + Math.cos(u) * 0.6, ltex('bat' + (Math.floor(t / 110) % 2), () => batTex(Math.floor(t / 110) % 2))); } else bat.visible = false;
+  if (nm >= 2 && d >= seas('fledermausVon') && d <= seas('fledermausBis') && _lightGlows.length) { const c = _lightGlows[Math.floor(_lightGlows.length / 2)].position, u = t / 1000 * 0.9; bat.userData.face = Math.cos(u) > 0 ? 1 : -1; showFlat(bat, c.x + Math.sin(u) * 0.9, c.y + 0.5 + Math.sin(u * 2.3) * 0.15, c.z + Math.cos(u) * 0.6, ltex('bat' + (Math.floor(t / 110) % 2), () => batTex(Math.floor(t / 110) % 2))); } else if (bat.visible) bat.visible = false;
   // Springbrunnen: ein kleiner Strahl in der Teichmitte
   const p = GARD.pond, fon = p && !st.roots && fountainOn(q) && WX.tmax[q] > 0 && !REDUCE;
-  jet.forEach((m, i) => { if (!fon) { m.visible = false; return; } const k = ((t / 900 + i / jet.length) % 1), a = i * 2.4; m.visible = true; m.position.set(p.x + Math.cos(a) * 0.12 * k, 0.02 + 0.32 * 4 * k * (1 - k), p.z + Math.sin(a) * 0.12 * k); });
+  jet.forEach((m, i) => { if (!fon) { if (m.visible) m.visible = false; return; } const k = ((t / 900 + i / jet.length) % 1), a = i * 2.4; m.visible = true; m.position.set(p.x + Math.cos(a) * 0.12 * k, 0.02 + 0.32 * 4 * k * (1 - k), p.z + Math.sin(a) * 0.12 * k); });
   if (fon && Math.random() < dt * 3 && typeof pondRipple === 'function') pondRipple(p.x + (Math.random() - 0.5) * 0.25, p.z + (Math.random() - 0.5) * 0.2);
 };
