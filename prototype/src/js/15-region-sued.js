@@ -380,6 +380,19 @@ wege: [
     { id: 'zwetschgenglas', n: 'Eingemachte Zwetschgen', t: 'Mit etwas Zimt im Glas.', k: 'Zw', kg: 1, tage: 1, von: 200, bis: 300, art: 'glas', c: 'indigo', form: 'kugel', say: 'Deckel zu, der Winter kann kommen.' },
     { id: 'tomatenglas', n: 'Tomatensoße im Glas', t: 'Eingekocht, bis der Löffel stehen bleibt.', k: 'T', kg: 1.5, tage: 1, von: 195, bis: 300, art: 'glas', c: 'zinnober', form: 'kugel', say: 'Rühren, rühren, bloß nicht anbrennen.' }
   ] },
+  // Ruhige Nachbarn am Zaun (E45 #13): seltener als in New York, keine Aufgabenflut
+  nbPause: 27,
+  nachbarn: [
+    { id: 'helga', n: 'Helga', wer: 'Nachbarin von nebenan, zieht seit Jahrzehnten eigene Bohnen', ab: 2, mag: ['B', 'T', 'S'], t: 'Seit vierzig Jahren gärtnert Helga gleich hinter dem Zaun. Wenn etwas übrig ist, tauscht sie gern Saatgut.',
+      dank: [{ art: 'samen', k: 'B' }, { art: 'samen', k: 'Z' }, { art: 'samen', k: 'Q' }],
+      say: { gruss: ['Grüß Gott! Schön wächst es bei dir.', 'Die Bohnen mögen das warme Wetter.', 'Hajo, man muss nur Geduld haben.'], wunsch: ['Hättest du ein paar frische Bohnen oder Tomaten für meine Küche?', 'Ein schöner Salatkopf würde heute gut passen.'], danke: ['Vergelt’s Gott! So frisch schmeckt es nirgends.', 'Ich leg dir demnächst ein Tütchen Samen ans Tor.'] },
+      chr: { skin: 1, hair: 4, hairC: 4, glasses: 'rund', topArt: 'hemd', top: 2, pants: 'rock', pantsC: 1 } },
+    { id: 'jonas', n: 'Jonas', wer: 'Junger Vater von gegenüber mit zwei neugierigen Kindern', ab: 3, mag: ['R', 'H', 'C'], t: 'Jonas und seine Kinder bleiben auf dem Weg zum Bäcker gern stehen und staunen über die Beete.',
+      dank: [{ art: 'samen', k: 'D' }, { art: 'samen', k: 'H' }, { art: 'samen', k: 'M' }],
+      say: { gruss: ['Hallo! Die Kinder schauen jeden Tag nach den Erdbeeren.', 'Richtig schön ruhig bei dir im Stückle.', 'Brauchst du mal Hilfe mit dem Kompost?'], wunsch: ['Gibt es schon reife Erdbeeren oder Zuckererbsen?', 'Ein paar knackige Möhren würden uns den Nachmittag retten.'], danke: ['Große Klasse, danke! Die sind bestimmt sofort weg.', 'Beim nächsten Spaziergang bring ich dir ein paar Blumensamen mit.'] },
+      chr: { skin: 1, hair: 1, hairC: 1, beard: 'stoppel', topArt: 'tee', top: 0, pants: 'hose', pantsC: 2 } }
+  ],
+  erinnern: { satz: ['Deine {k} vom letzten Jahr — davon schwärmen wir immer noch.', 'Die {k} aus deinem Garten waren ein Gedicht!', 'So gute {k} wie deine hatten wir lange nicht.'], gericht: 'Küche', wort: { B: 'Bohnen', T: 'Tomaten', S: 'Salate', R: 'Erdbeeren', H: 'Erbsen', C: 'Möhren' } },
   // Wilder Gast (41-schaeden.js): frisst an, was Kaninchen mögen (Wunsch David, 23.12.2026)
   wild: { k: 'kaninchen', n: 'Wildkaninchen', t: 'Kommt in der Dämmerung und frisst am liebsten Salat, Möhrengrün, Kohlrabi, Bohnen und Petersilie.' },
   birds: [

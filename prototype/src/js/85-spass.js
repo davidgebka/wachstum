@@ -170,7 +170,29 @@ const czPickShow = (b, k, from) => {
   // Rekord: die größte Ernte einer Sorte auf einmal (erst ab der zweiten Ernte)
   wishHarvest(got);
   Object.entries(got).forEach(([x, v]) => { const pr = st.rec[x]; if (pr && pr >= 0.3 && v > pr + 0.1) toast('Rekord: ' + kg(v) + ' kg ' + nmK(x) + ' auf einmal!'); if (!pr || v > pr) st.rec[x] = +v.toFixed(2); });
-  updKorb(); save(); return kg0;
+  updKorb(); save();
+  const firstK = Object.keys(got).find((x) => !ewSeen.has(st.year + '|' + x));
+  if (isCozy() && st.tut == null && !st.watch && firstK) { ewSeen.add(st.year + '|' + firstK); ernteWahl(firstK, kg0); }
+  return kg0;
+};
+const ewSeen = new Set(); let ewTimer = null, ewEl = null;
+const ewClose = () => { if (ewTimer) { clearTimeout(ewTimer); ewTimer = null; } if (ewEl) { ewEl.remove(); ewEl = null; } };
+const ernteWahl = (k, kg0) => {
+  ewClose();
+  const opts = [];
+  const hasCook = typeof RCP !== 'undefined' && RCP.find(([id, , ing]) => ing && ing[k] && st.rcp[id] && !rcpFehlt(id).length);
+  const isErb = typeof erbTueten === 'function' && erbTueten(k).length > 0;
+  const hi = isErb ? 'samen' : hasCook ? 'koch' : 'korb';
+  opts.push(['korb', 'Korb', () => {}]);
+  if (hasCook) opts.push(['koch', 'Kochen', () => (typeof tischDialog === 'function' && tischAn() ? tischDialog() : typeof rcpDialog === 'function' ? rcpDialog(hasCook[0]) : naturBuch('rezepte'))]);
+  if (REG.haltbar && typeof haltDialog === 'function') opts.push(['halt', 'Haltbar', () => haltDialog()]);
+  if (typeof sortenAn === 'function' && sortenAn() && typeof samDialog === 'function') opts.push(['samen', 'Samen', () => samDialog()]);
+  if (opts.length < 2) return;
+  ewEl = document.createElement('div'); ewEl.id = 'ernteWahl'; ewEl.setAttribute('role', 'status');
+  ewEl.innerHTML = '<span><b>' + esc(nmK(k)) + '</b> (' + kg(kg0) + ' kg) · Standard: Korb</span><div class="ewB">' + opts.slice(0, 4).map(([id, lbl]) => '<button data-ew="' + id + '"' + (id === hi ? ' class="hi"' : '') + '>' + lbl + '</button>').join('') + '</div><i class="ewBar"></i>';
+  document.body.appendChild(ewEl);
+  ewEl.querySelectorAll('[data-ew]').forEach((b) => { b.onclick = () => { const f = opts.find(([id]) => id === b.dataset.ew); ewClose(); if (f) f[2](); }; });
+  ewTimer = setTimeout(ewClose, 5000);
 };
 const czTapRipe = (c) => {
   const p = phaseOf(c, st.day); if (!p || moodOf(c, st.day).k !== 'ripe') return false;
@@ -262,23 +284,71 @@ const nbPick = (d0, d1) => {
 // Ausgelassen wird, was eine Entscheidung braucht: säen, Bäume schneiden oder veredeln, reine Hinweise.
 // Mit Figur (Gärtnern, Mithilfe) bleiben auch Ernten und geplante Saaten beim Spieler (E30); dafür mäht der Rundgang die hohe Wiese mit.
 const rgIcon = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19c3-1 4-5 7-5s3 3 7 2" stroke="' + UIC.ertragMit + '" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="1 3.4"/><circle cx="5" cy="19" r="2.4" fill="' + UIC.ertragMit + '"/><path d="M19 4l1.6 3.4L24 8l-2.6 2.4.7 3.6L19 12.3 15.9 14l.7-3.6L14 8l3.4-.6z" fill="' + UIC.stern + '"/></svg>';
-const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && t.act !== 'land' && !zweckAkt(t.act) && !t.gut && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)) && !(isCozy() && (/^harvest/.test(t.act || '') || t.saat)));
+// D8: Ökologische Gabelungen bleiben beim Spieler — die Runde entscheidet sie nie still im Hintergrund
+const FORK_RE = /^(T:thin|duenn|cut|fleece|sam)/;
+const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && t.act !== 'land' && !zweckAkt(t.act) && !t.gut && !FORK_RE.test(t.act || '') && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)) && !(isCozy() && (/^harvest/.test(t.act || '') || t.saat)));
 const rgKurz = (t) => (/^harvest/.test(t.act || '') ? listK(t.ks.slice(0, 2).map(nmK)) + ' ernten' : t.line); // so heißt die Aufgabe in der Meldung danach
 const rgMaeht = () => isCozy() && !!mowCard();
-let rgQ = [], rgMow = false;
+let rgQ = [], rgTasks = [], rgMow = false, rgDone = 0;
 ACT.czRund = () => {
   const d = Math.floor(st.day), list = rgList(d), mow = rgMaeht(); if (!list.length && !mow) return;
-  figRec = []; let n = 0; const n0 = list.length;
-  // manche Aufgaben rücken erst nach, wenn andere erledigt sind: bis zu drei Durchgänge
-  try { const done = new Set(); let l = list; for (let pass = 0; pass < 3 && l.length; pass++) { l.forEach((t) => { done.add(t.key); czRun(t); n++; }); l = rgList(d).filter((t) => !done.has(t.key)); } } finally { const an = figRec; figRec = null;
-    // gleiche Stelle nur einmal, höchstens sechs Stationen; Werkzeuge holt sie trotzdem
-    const seen = new Set(); rgQ = an.filter((a) => { const k = a[0] ? Math.round(a[0].x * 2) + ',' + Math.round(a[0].z * 2) : '-'; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6); }
-  rgMow = mow; // gemäht wird zum Schluss
+  rgQ = []; rgTasks = list.slice(0, 6); rgDone = 0; rgMow = mow;
   const bleibt = czTasksAll(d).filter((t) => !t.gut && !rgList(d).some((x) => x.key === t.key)).map(rgKurz);
-  toast((n ? n + (n === 1 ? ' Handgriff' : ' Handgriffe') + ' erledigt' : '') + (mow ? (n ? ', zum Schluss' : 'Jetzt') + ' wird gemäht' : '') + '.' + (bleibt.length ? ' Für dich ' + (bleibt.length === 1 ? 'bleibt' : 'bleiben') + ': ' + listK(bleibt.length > 3 ? bleibt.slice(0, 2).concat((bleibt.length - 2) + ' weitere') : bleibt) + '.' : ''), null, null, 7000, true); // vor den Ziel- und Rezept-Meldungen, die der Rundgang auslöst
-  refresh(true);
+  toast(list.length ? ('Runde gestartet (' + rgTasks.length + ' ' + (rgTasks.length === 1 ? 'Station' : 'Stationen') + ').' + (bleibt.length ? ' Für dich bleibt: ' + listK(bleibt.slice(0, 2)) + '.' : '')) : 'Jetzt wird gemäht.', () => { rgTasks = []; rgQ = []; rgMow = false; toast('Runde angehalten.'); }, 'Stopp', 5000, true);
+  rgTick();
 };
-const rgTick = () => { if ((!rgQ.length && !rgMow) || FIG.path.length || FIG.act || FIG.queue || !isCozy()) return; if (rgQ.length) vonSelbst(() => figDo(...rgQ.shift())); /* ein weiterer Schritt ist kein neuer Auftrag: die Kamera bleibt, wo man sie hingeschoben hat */ else { rgMow = false; if (rgMaeht()) startMow(); } };
+const rgTick = () => {
+  if ((!rgTasks.length && !rgQ.length && !rgMow) || FIG.path.length || FIG.act || FIG.queue || !isCozy()) return;
+  if (rgTasks.length) { const tk = rgTasks.shift(); vonSelbst(() => { figRec = []; try { czRun(tk); rgDone++; } finally { const an = figRec; figRec = null; if (an && an.length) figDo(...an[0]); } }); refresh(true); return; }
+  if (rgQ.length) { vonSelbst(() => figDo(...rgQ.shift())); return; }
+  rgMow = false; if (rgMaeht()) startMow(); else if (rgDone) { toast('Runde fertig: ' + rgDone + (rgDone === 1 ? ' Handgriff.' : ' Handgriffe.')); rgDone = 0; }
+};
+// D8: Sechs ehrliche Gabelungen ohne „falsche“ Antwort
+const FORKS = {
+  thin: ['Früchte ausdünnen', 'Weniger, aber größere Früchte — oder viele kleinere?', 'Ausdünnen', 'Weniger Stück, größer & süßer', 'Dranlassen', 'Mehr Gewicht, kleinere Früchte'],
+  cut: ['Ausgeizen', 'Seitentriebe brechen für frühere Ernte — oder dichteres Laub?', 'Ausgeizen', 'Früher reif, mehr Luft', 'Wachsen lassen', 'Mehr Schatten & Blattwerk'],
+  bolt: ['Salat ernten oder blühen lassen', 'Heute zarte Blätter — oder Blüten für Bienen & eigene Saat?', 'Ernten', 'Heute frischer Salat im Korb', 'Blühen lassen', 'Nektar für Bienen, später Saat'],
+  fleece: ['Nachtfrost im Blick', 'Mit Vlies schützen für längere Saison — oder heute schon ernten?', 'Abdecken', 'Bleibt geschützt im Beet', 'Jetzt ernten', 'Sofort in den Korb'],
+  mow: ['Wiese mähen', 'Kurz für Mulch und Wege — oder Wildblumen stehen lassen?', 'Mähen', 'Schnittgut & ordentliche Wege', 'Stehen lassen', 'Blüten & Insekten profitieren'],
+  sam: ['Saatgut oder Ernte', 'Eine Pflanze für eigene Saat stehen lassen — oder alles essen?', 'Samen ziehen', 'Eigene Sorte für nächstes Jahr', 'Alles ernten', 'Volle Schüssel heute']
+};
+const forkDialog = (kind, onA, onB) => {
+  const F = FORKS[kind]; if (!F) return;
+  modal('<div class="kicker">Deine Entscheidung</div><h2 id="dlgT">' + esc(F[0]) + '</h2><p class="note">' + esc(F[1]) + '</p><div class="tourPick"><button data-fk="a"><b>' + esc(F[2]) + '</b><span>' + esc(F[3]) + '</span></button><button data-fk="b"><b>' + esc(F[4]) + '</b><span>' + esc(F[5]) + '</span></button></div>', (el) => {
+    const ba = el.querySelector('[data-fk=a]'), bb = el.querySelector('[data-fk=b]');
+    if (ba) ba.onclick = () => { zuDlg(); if (onA) onA(); };
+    if (bb) bb.onclick = () => { zuDlg(); if (onB) onB(); };
+  });
+};
+ACT.fork = (el) => {
+  const k = el && el.dataset ? el.dataset.k : '';
+  const b = BEDS[st.bed];
+  if (k === 'mow') forkDialog('mow', () => startMow(), () => toast('Die Wiese bleibt wild und blüht weiter.'));
+  else if (k === 'bolt' && b) forkDialog('bolt', () => czPickShow(b, 'S'), () => { toast('Der Salat darf für Bienen blühen.'); });
+  else if (FORKS[k]) forkDialog(k);
+};
+// E45 #8 / D14: Ruhiger Winterabend am Tisch mit Abendlicht, Vorräten, Saatgut, Rückblick und Wünschen
+ACT.winterAbend = () => {
+  holdTime();
+  if (typeof eveSet === 'function') eveSet(true);
+  const w = wishOn(), wTxt = w && w.k.length ? listK(w.k.map(nmK)) : 'noch keine gewählt';
+  const gN = st.glas ? Object.values(st.glas).reduce((s, v) => s + (v || 0), 0) : 0;
+  const sN = Object.keys(st.seeds || {}).length;
+  let h = '<div class="kicker">Winterzeit · ' + jahrT(st.year) + '</div><h2 id="dlgT">Winterabend am Tisch</h2>';
+  h += '<p class="note">Draußen ruht der Garten. Eine gute Zeit für Tee, ein Blick ins Vorratsregal und drei Wünsche für den nächsten Frühling.</p>';
+  h += '<div class="act"><p><b>Wünsche fürs neue Jahr</b><br>' + esc(wTxt) + '</p><button class="btn ghost" id="waWish">Wünsche wählen</button></div>';
+  if (REG.haltbar && typeof haltDialog === 'function') h += '<div class="act"><p><b>Vorräte & Eingemachtes</b><br>' + (gN ? gN + ' Gläser und Bündel im Regal' : 'Noch nichts eingemacht') + '</p><button class="btn ghost" id="waHalt">Ansehen</button></div>';
+  h += '<div class="act"><p><b>Samensammlung</b><br>' + sN + ' Kulturen entdeckt</p><button class="btn ghost" id="waSam">' + (typeof sortenAn === 'function' && sortenAn() ? 'Samenkasten' : 'Sammlung') + '</button></div>';
+  if (typeof jahrPaar === 'function') h += jahrPaar(st.year);
+  h += '<div class="btnrow"><button class="btn" id="waSpring">Bis zum Frühling</button><button class="btn ghost" data-x="close">Noch etwas bleiben</button></div>';
+  modal(h, (el) => {
+    const bw = el.querySelector('#waWish'), bh = el.querySelector('#waHalt'), bs = el.querySelector('#waSam'), bsp = el.querySelector('#waSpring');
+    if (bw) bw.onclick = () => { zuDlg(); ACT.czWish(); };
+    if (bh) bh.onclick = () => { zuDlg(); haltDialog(); };
+    if (bs) bs.onclick = () => { zuDlg(); if (typeof sortenAn === 'function' && sortenAn() && typeof samDialog === 'function') samDialog(); else collAll(); };
+    if (bsp) bsp.onclick = () => { zuDlg(); if (typeof eveSet === 'function') eveSet(false); ACT.czYear(); };
+  });
+};
 // ---------- Wunschgemüse: drei Wünsche fürs Jahr, Erinnerung zur Säzeit, Feier bei der ersten Ernte ----------
 const WISHK = kat('WISHK', ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N', 'A', 'H', 'V', 'I']);
 const wishOn = () => st.wish && st.wish.y === st.year ? st.wish : null;

@@ -258,6 +258,19 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .pks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1.5px solid var(--rand);border-radius:var(--e-knopf) var(--e-knopf) var(--e-karte) var(--e-karte);background:var(--karte);padding:0 9px 9px;overflow:hidden;min-height:92px}
 .pk i{display:block;height:24px;margin:0 -9px 3px;align-self:stretch;background:var(--c);border-bottom:3px dotted rgba(255,255,255,.55)}
+.pkPic{display:block;width:100%;height:52px;margin:2px 0;object-fit:contain;background:color-mix(in srgb,var(--c) 12%,var(--karte));border-radius:var(--e-karte);padding:3px}
+.pks3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.pk3 .pkGrund{font-size:var(--s-klein);font-weight:800;color:var(--ok);letter-spacing:.02em;padding-top:6px}
+.pkChips{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
+.pkChip{font-size:var(--s-klein);font-weight:600;padding:1px 6px;border-radius:var(--e-rund);background:var(--soft);color:var(--ink)}
+.pkChip.g{background:color-mix(in srgb,var(--ok) 18%,var(--karte))}.pkChip.r{background:color-mix(in srgb,var(--haupt) 16%,var(--karte))}.pkChip.t{background:color-mix(in srgb,var(--wahl) 18%,var(--karte))}
+#ernteWahl{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:24;background:var(--panel);border:2px solid var(--rand);border-radius:var(--e-karte);padding:8px 12px 10px;display:flex;flex-direction:column;gap:6px;max-width:calc(100vw - 24px);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.14)}
+#ernteWahl span{font-size:var(--s-neben);font-weight:600}
+#ernteWahl .ewB{display:flex;gap:6px;flex-wrap:wrap}
+#ernteWahl button{height:34px;padding:0 12px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-weight:800;font-size:var(--s-neben)}
+#ernteWahl button.hi{border-color:var(--ok);background:var(--ok);color:var(--on-ok)}
+#ernteWahl .ewBar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ok);transform-origin:left;animation:ewCount 5s linear forwards}
+@keyframes ewCount{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .pk b{font-size:var(--s-text);font-weight:800;line-height:1.15}
 .pkN{font-size:var(--s-klein);color:var(--mute);font-weight:600}.pkG{font-size:var(--s-klein);color:var(--ok);font-weight:800}.pkB{font-size:var(--s-klein);color:var(--eilt);font-weight:800}
 .czGrid{display:grid;gap:4px}
@@ -5623,6 +5636,18 @@ wege: [
     poop_clean: ['Oj, tökum þetta upp. Ekki í moltuna.'], hedge_plant: ['Skjól fyrir vindinum.'], hedge_cut: ['Bein og fín.'], craft_scare: ['Tvö prik og gömul lopapeysa.'],
     craft_nest: ['Passleg stærð fyrir lítinn fugl.'], fish_feed: ['Bara smávegis, takk.']
   },
+  nbPause: 27,
+  nachbarn: [
+    { id: 'sigridur', n: 'Sigríður', wer: 'Nachbarin vom nächsten Hof, liebt warme Tomaten aus dem Glashaus', ab: 2, mag: ['R', 'T', 'b'], t: 'Sigríður kommt manchmal auf eine Tasse Kaffee vorbei, wenn es draußen stürmt und im Glashaus warm duftet.',
+      dank: [{ art: 'samen', k: 'F' }, { art: 'samen', k: 'á' }, { art: 'samen', k: 'ö' }],
+      say: { gruss: ['Góðan daginn! Hér er svo hlýtt og notalegt.', 'Allt grær vel undir glerinu.', 'Góður dagur fyrir smá kaffi.'], wunsch: ['Áttu kannski nokkra tómata eða jarðarber í skálina?', 'Ný basilíka myndi lykta dásamlega í eldhúsinu.'], danke: ['Takk kærlega! Þetta bragðast eins og sumar.', 'Ég kem með fræ næst þegar ég kíki við.'] },
+      chr: { skin: 0, hair: 4, hairC: 4, glasses: 'rund', topArt: 'hemd', top: 1, pants: 'hose', pantsC: 2 } },
+    { id: 'jon', n: 'Jón', wer: 'Bäcker aus dem Ort, mag knackiges Grünzeug aufs Brot', ab: 3, mag: ['S', 'D', 'U'], t: 'Jón bringt im Winter selten frisches Grün in seinen Laden und staunt gern über das warme Haus.',
+      dank: [{ art: 'samen', k: 'ó' }, { art: 'samen', k: 'N' }, { art: 'samen', k: 'c' }],
+      say: { gruss: ['Sæll! Það er gott að kíkja hingað inn.', 'Ljósið í húsinu sést langt að.', 'Flott uppskera á leiðinni.'], wunsch: ['Væri hægt að fá smá salat eða radísur á brauðið?', 'Ein fersk gúrka kæmi sér vel í dag.'], danke: ['Frábært, takk fyrir! Þetta verður ljúffengt.', 'Ég skildi eftir fræ handa þér við dyrnar.'] },
+      chr: { skin: 0, hair: 1, hairC: 2, beard: 'voll', topArt: 'tee', top: 3, pants: 'hose', pantsC: 0 } }
+  ],
+  erinnern: { satz: ['Ég man enn eftir {k} frá því í fyrra!', '{k} frá þér voru alveg ótrúlega góð.', 'Enginn ræktar {k} eins vel og þú.'], gericht: 'matnum', wort: { R: 'jarðarberjunum', T: 'tómötunum', b: 'basilíkunni', S: 'salatinu', D: 'radísunum', U: 'gúrkunum' } },
   treeSay: { avocado: 'Avókadótréð ', capulin: 'Kapúlíntréð ', pfirsich: 'Ferskjutréð ', maulbeere: 'Mórberjatréð ', banane: 'Bananatréð ', feige: 'Fíkjutréð ', zitrone: 'Sítrónutréð ', apfel: 'Eplatréð ', birne: 'Perutréð ', kirsche: 'Kirsuberjatréð ', zwetschge: 'Plómutréð ', olive: 'Ólífutréð ', kaki: 'Kakítréð ', yuzu: 'Yuzutréð ', ume: 'Úmetréð ' },
   treeMoodLine: { dry: 'er þyrst.', cold: 'finnur fyrir kuldanum.', bloom: 'er í blóma!', heavy: 'ber of marga ávexti.', sick: 'er lasið.', ripe: 'er með þroskaða ávexti!', dense: 'er orðið of þétt.' },
   beetDe: { 'Tómatar & basilíka': 'Tomaten & Basilikum', 'Salat & kryddjurtir': 'Salat & Kräuter', 'Rófur & kartöflur': 'Rüben & Kartoffeln', 'Jarðarber & eldpipar': 'Erdbeeren & Chili' },
@@ -6216,6 +6241,18 @@ wege: [
     craft_nest: ['シジュウカラにぴったりの大きさだね。'],
     fish_feed: ['ごはんは少しだけでいいよ。']
   },
+  nbPause: 27,
+  nachbarn: [
+    { id: 'sato', n: 'Sato-san (佐藤さん)', wer: 'Älterer Nachbar vom Ende des Wegs, teilt gern Saatgut', ab: 2, mag: ['d', 'n', 'g'], t: 'Sato-san legt viel Wert auf gepflegten Boden und kommt nur gelegentlich für ein kurzes Gespräch am Zaun vorbei.',
+      dank: [{ art: 'samen', k: 'd' }, { art: 'samen', k: 'i' }, { art: 'samen', k: 'g' }],
+      say: { gruss: ['こんにちは。いい畑になりましたね。', '今日は気持ちのいい風ですね。', '土がとてもいい色をしています。'], wunsch: ['もし余っていたら、大根かねぎを少し分けてもらえますか？', '小松菜が少しあると味噌汁にうれしいです。'], danke: ['ありがとうございます！今夜の夕飯が楽しみです。', '今度、うちの種をおすそ分けしますね。'] },
+      chr: { skin: 1, hair: 0, hairC: 4, glasses: 'rund', topArt: 'hemd', top: 3, pants: 'hose', pantsC: 1 } },
+    { id: 'yui', n: 'Yui (結衣)', wer: 'Nachbarin vom Bach, liebt Edamame und Erdbeeren', ab: 3, mag: ['y', 'U', 'R'], t: 'Yui geht abends gern am Bach entlang und freut sich über ein paar frische Schoten oder Beeren aus dem Dorf.',
+      dank: [{ art: 'samen', k: 'y' }, { art: 'samen', k: 'Q' }, { art: 'samen', k: 'M' }],
+      say: { gruss: ['こんにちは！いつもきれいに育てていますね。', '川の方から涼しい風がきますね。', 'また見に寄ってもいいですか？'], wunsch: ['枝豆かきゅうりが採れたら、少し分けてほしいです。', '甘いいちごがあったらうれしいな。'], danke: ['わあ、ありがとう！とても新鮮ですね。', 'お礼に花の種を置いておきますね。'] },
+      chr: { skin: 1, hair: 8, hairC: 0, topArt: 'tee', top: 2, pants: 'rock', pantsC: 0 } }
+  ],
+  erinnern: { satz: ['去年の{k}、今でも覚えていますよ。', 'あの{k}は本当においしかったですね。', 'また{k}が育つのを楽しみにしています。'], gericht: 'お料理', wort: { d: '大根', n: 'ねぎ', g: '小松菜', y: '枝豆', U: 'きゅうり', R: 'いちご' } },
   treeSay: { avocado: 'アボカドの木、', capulin: 'カプリンの木、', pfirsich: '桃の木、', maulbeere: '桑の木、', banane: 'バナナの木、', birne: '梨の木、', kirsche: 'さくらんぼの木、', zwetschge: 'すももの木、', kaki: '柿の木、', yuzu: '柚子の木、', ume: '梅の木、', apfel: 'りんごの木、' }, beetDe: { '大根 & 小松菜': 'Rettich & Senfspinat', '枝豆 & 紫蘇': 'Edamame & Shiso' }, bedSay: '{x}の畑、', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'のどがかわいてる。', cold: '花が寒そう。', bloom: '花が咲いてるよ！', heavy: '実が多すぎて重そう。', sick: '黒星病みたい。', ripe: '実が食べごろだよ！', dense: '枝が混みすぎてるね。' },
   moodLine: { dry: 'お水がほしいみたい。', hungry: 'お腹がすいてるかも。', sick: '元気がなさそう。', aphid: 'アブラムシがいるよ。', cold: '寒そうにしてる。', hurt: 'ナメクジにかじられてる。', pee: 'わんちゃんのにおいがする。', ripe: '食べごろだよ！' },
@@ -6810,6 +6847,18 @@ wege: [
     craft_nest: ['Foro da 28 mm, perfetto per le cince.'],
     fish_feed: ['Basta un pizzico.']
   },
+  nbPause: 27,
+  nachbarn: [
+    { id: 'lina', n: 'Nonna Lina', wer: 'Nachbarin von der oberen Terrasse, kennt jedes Wildkraut', ab: 2, mag: ['T', 'b', 'a'], t: 'Nonna Lina trocknet Kräuter über dem Steinbogen und hat immer einen ruhigen Satz für heiße Nachmittage.',
+      dank: [{ art: 'samen', k: 'b' }, { art: 'samen', k: 'f' }, { art: 'samen', k: 'o' }],
+      say: { gruss: ['Ciao! Che bel profumo di basilico.', 'L’orto sulla fascia è sempre più bello.', 'Con questo sole i pomodori cantano.'], wunsch: ['Avresti un po’ di basilico o pomodori maturi per il pesto?', 'Un carciofo fresco sarebbe una meraviglia oggi.'], danke: ['Grazie mille! Questo sì che sa di casa.', 'Ti porto i miei semi migliori la prossima volta.'] },
+      chr: { skin: 2, hair: 4, hairC: 4, glasses: 'rund', topArt: 'hemd', top: 0, pants: 'rock', pantsC: 2 } },
+    { id: 'marco', n: 'Marco', wer: 'Nachbar vom Weg zum Meer, mag schlichte Sommerküche', ab: 3, mag: ['Y', 'U', 'e'], t: 'Marco kommt auf dem Rückweg vom Hafen vorbei und schätzt Schatten, kühles Wasser und gute Zucchini.',
+      dank: [{ art: 'samen', k: 'Y' }, { art: 'samen', k: 'W' }, { art: 'samen', k: 'M' }],
+      say: { gruss: ['Buongiorno! Che aria dal mare stamattina.', 'Stanno crescendo bene le zucchine!', 'Piano piano si fa tutto.'], wunsch: ['Hai qualche zucchina o melanzana per la cena?', 'Un cetriolo fresco dopo il caldo ci starebbe proprio bene.'], danke: ['Che bontà, grazie!', 'Domani ti lascio qualche seme vicino al muretto.'] },
+      chr: { skin: 2, hair: 1, hairC: 0, topArt: 'tee', top: 1, pants: 'shorts', pantsC: 0 } }
+  ],
+  erinnern: { satz: ['I tuoi {k} dell’anno scorso erano indimenticabili.', 'Ricordo ancora il profumo dei tuoi {k}!', 'Nessuno sul poggio ha {k} come i tuoi.'], gericht: 'piatti', wort: { T: 'pomodori', b: 'basilico', a: 'carciofi', Y: 'zucchine', U: 'cetrioli', e: 'melanzane' } },
   treeSay: { avocado: 'L\'avocado', capulin: 'Il capulin', pfirsich: 'Il pesco', maulbeere: 'Il gelso', banane: 'Il banano', kaki: 'Il cachi', yuzu: 'Lo yuzu', ume: 'L\'ume', zwetschge: 'Il prugno', apfel: 'Il melo', kirsche: 'Il ciliegio', olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, beetDe: { 'Basilico & Pomodori': 'Basilikum & Tomaten', 'Carciofi & Zucchini': 'Artischocken & Zucchini', 'Erbe & Carciofi': 'Kräuter & Artischocken' }, bedSay: 'L\'aiuola «{x}»', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'ha sete.', cold: 'ha freddo in fiore.', bloom: 'è in fiore!', heavy: 'è troppo carico.', sick: 'ha la ticchiolatura.', ripe: 'è pieno di frutti maturi!', dense: 'ha la chioma troppo fitta.' },
   moodLine: { dry: 'ha sete.', hungry: 'ha fame.', sick: 'sembra malata.', aphid: 'ha gli afidi.', cold: 'ha freddo.', hurt: 'rosicchiata dalle lumache.', pee: 'sa di cane.', ripe: 'è matura!' },
@@ -6946,6 +6995,7 @@ wege: [
   feigePacken: true,
   pacht: { kurz: 'ein Dollar im Monat.', t: 'Die Stadt New York verpachtet das Grundstück an die Gärtnerinnen und Gärtner vom Block, für einen Dollar im Monat. Alle Nachbarn haben unterschrieben. Einen solchen Vertrag hat es in dieser Stadt noch nie gegeben.' },
   schutt: { karre: [20, 2], tag: 3 },
+  nbPause: 9,
   nachbarn: [
     { id: 'rosa', n: 'Doña Rosa', wer: 'Großmutter im Haus dahinter, an der Feuerleiter', fenster: 'oma', ab: 0, isst: ['sofrito', 'habichuelas', 'frittata'], mag: ['ù', 'é', 'I', 'T'], t: 'Sie ist in Ponce auf Puerto Rico aufgewachsen und kocht für das halbe Haus. Auf ihrer Feuerleiter stehen Töpfe mit Kräutern.',
       dank: [{ art: 'samen', k: 'ù' }, { art: 'mat', z: 20, b: 6 }, { art: 'kabel' }],
@@ -7694,6 +7744,18 @@ wege: [
     { id: 'zwetschgenglas', n: 'Eingemachte Zwetschgen', t: 'Mit etwas Zimt im Glas.', k: 'Zw', kg: 1, tage: 1, von: 200, bis: 300, art: 'glas', c: 'indigo', form: 'kugel', say: 'Deckel zu, der Winter kann kommen.' },
     { id: 'tomatenglas', n: 'Tomatensoße im Glas', t: 'Eingekocht, bis der Löffel stehen bleibt.', k: 'T', kg: 1.5, tage: 1, von: 195, bis: 300, art: 'glas', c: 'zinnober', form: 'kugel', say: 'Rühren, rühren, bloß nicht anbrennen.' }
   ] },
+  nbPause: 27,
+  nachbarn: [
+    { id: 'helga', n: 'Helga', wer: 'Nachbarin von nebenan, zieht seit Jahrzehnten eigene Bohnen', ab: 2, mag: ['B', 'T', 'S'], t: 'Seit vierzig Jahren gärtnert Helga gleich hinter dem Zaun. Wenn etwas übrig ist, tauscht sie gern Saatgut.',
+      dank: [{ art: 'samen', k: 'B' }, { art: 'samen', k: 'Z' }, { art: 'samen', k: 'Q' }],
+      say: { gruss: ['Grüß Gott! Schön wächst es bei dir.', 'Die Bohnen mögen das warme Wetter.', 'Hajo, man muss nur Geduld haben.'], wunsch: ['Hättest du ein paar frische Bohnen oder Tomaten für meine Küche?', 'Ein schöner Salatkopf würde heute gut passen.'], danke: ['Vergelt’s Gott! So frisch schmeckt es nirgends.', 'Ich leg dir demnächst ein Tütchen Samen ans Tor.'] },
+      chr: { skin: 1, hair: 4, hairC: 4, glasses: 'rund', topArt: 'hemd', top: 2, pants: 'rock', pantsC: 1 } },
+    { id: 'jonas', n: 'Jonas', wer: 'Junger Vater von gegenüber mit zwei neugierigen Kindern', ab: 3, mag: ['R', 'H', 'C'], t: 'Jonas und seine Kinder bleiben auf dem Weg zum Bäcker gern stehen und staunen über die Beete.',
+      dank: [{ art: 'samen', k: 'D' }, { art: 'samen', k: 'H' }, { art: 'samen', k: 'M' }],
+      say: { gruss: ['Hallo! Die Kinder schauen jeden Tag nach den Erdbeeren.', 'Richtig schön ruhig bei dir im Stückle.', 'Brauchst du mal Hilfe mit dem Kompost?'], wunsch: ['Gibt es schon reife Erdbeeren oder Zuckererbsen?', 'Ein paar knackige Möhren würden uns den Nachmittag retten.'], danke: ['Große Klasse, danke! Die sind bestimmt sofort weg.', 'Beim nächsten Spaziergang bring ich dir ein paar Blumensamen mit.'] },
+      chr: { skin: 1, hair: 1, hairC: 1, beard: 'stoppel', topArt: 'tee', top: 0, pants: 'hose', pantsC: 2 } }
+  ],
+  erinnern: { satz: ['Deine {k} vom letzten Jahr — davon schwärmen wir immer noch.', 'Die {k} aus deinem Garten waren ein Gedicht!', 'So gute {k} wie deine hatten wir lange nicht.'], gericht: 'Küche', wort: { B: 'Bohnen', T: 'Tomaten', S: 'Salate', R: 'Erdbeeren', H: 'Erbsen', C: 'Möhren' } },
   wild: { k: 'kaninchen', n: 'Wildkaninchen', t: 'Kommt in der Dämmerung und frisst am liebsten Salat, Möhrengrün, Kohlrabi, Bohnen und Petersilie.' },
   birds: [
     { k: 'spatz', n: 'Haussperling', p: regYr(0.7, 0.8), wo: 'boden', fh: 1, pt: 1, t: 'Der Haussperling lebt gesellig in Gruppen und nistet unter Dachziegeln. Er badet gern im Staub.' },
@@ -7930,6 +7992,7 @@ REGDEF.wid = (S) => ({
     { d: 140, n: 'Tabaski', gross: true, bau: ['tafel', 'laternen'], farben: ['creme', 'zinnober', 'indigo'], t: 'Die Großfamilie trifft sich, es wird geteilt und bis in den Abend erzählt.', say: 'Bisimilla! Joodo!', dank: 'Mi haarii.' },
     { d: 215, n: 'Großer Teiltag', bau: ['wimpel', 'melonen'], farben: ['ocker', 'maigruen'], t: 'Zwiebeln, Kohl und Tomaten sind reif: Jede Frau nimmt ihren gleichen Korb mit.', say: 'Un panier pour chacune.' }
   ],
+  nbPause: 9,
   nachbarn: [
     { id: 'kumba', n: 'Kumba', wer: 'Vorsitzende der Montagsgruppe, zählt die Körbe', ab: 0, mag: ['à', 'Z', 'T', 'ô'], t: 'Sie hält die Gruppe zusammen und achtet darauf, dass jeder Korb gleich voll ist.',
       dank: [{ art: 'samen', k: 'à' }, { art: 'samen', k: 'Z' }, { art: 'samen', k: 'T' }],
@@ -8354,6 +8417,7 @@ wege: [
     tzoalli: [['150 g gepuffter Amaranth', '150 ml Agavensirup', '3 EL geröstete Kürbiskerne', '1 Prise Salz'],
       ['Sirup mit dem Salz bei mittlerer Hitze etwa acht Minuten einkochen, bis ein Tropfen im kalten Wasser fest wird. Vorsicht, er ist sehr heiß.', 'Vom Herd nehmen und Amaranth und Kerne unterrühren.', 'In eine mit Backpapier ausgelegte Form fest andrücken.', 'Noch lauwarm in Riegel schneiden und auskühlen lassen.'], 'directoalpaladar.com, mexconnect.com']
   },
+  nbPause: 9,
   nachbarn: [
     { id: 'teyacapan', n: 'Teyacapan', wer: 'Weberin vom Streifen gegenüber', ab: 0, mag: ['đ', 'ź', 'ĉ', 'õ'], t: 'Sie webt Baumwolle am Gürtelwebstuhl und stellt sich gern eine Blume daneben. Der Name heißt: die Erstgeborene.',
       dank: [{ art: 'samen', k: 'đ' }, { art: 'schlamm', n: 1 }, { art: 'schlamm', n: 2 }],
@@ -8376,6 +8440,7 @@ wege: [
       say: { gruss: ['Xihuallauh, onca tamalli!', 'Moztla tianquiztli.', 'Totonqui tamalli!'], wunsch: ['Nicnequi in tomatl.', 'Onca quilitl?'], danke: ['Tlazocamati! Xitlacua!', 'Cenca huelic in tamalli yez.'] },
       chr: { skin: 3, hair: 1, hairC: 0, topArt: 'hemd', top: 5, over: 'huipil', overC: 2, pants: 'rock', pantsC: 5 } }
   ],
+  erinnern: { satz: ['Niquilnamiqui mo{k}!', 'Cenca huelic catca mo{k}!', 'Aic niquilcahua mo{k}.'], gericht: 'tlacual', wort: { T: 'xitomatl', é: 'chilli', õ: 'tomatl', B: 'etl', l: 'elotl', Q: 'ayohtli', đ: 'xochitl', ź: 'xochitl', ĉ: 'xochitl', ã: 'huauhtli', ë: 'epazotl', p: 'nochtli', ì: 'camohtli', ç: 'chayohtli', ŕ: 'quilitl' } },
   bloomMsg: { T: 'Ye cueponi in xitomatl!', é: 'Ye cueponi in chilli.', õ: 'Ye cueponi in tomatl.', B: 'Ye cueponi in etl.', l: 'Ye miahuati in centli!', Q: 'Coztic xochitl!', đ: 'Cenca huey xochitl!', ć: 'Coztic, coztic!', ĉ: 'Ye cueponi in xochitl!', ź: 'Miec xochitl!', ñ: 'Xiquitta, quen huey!', ï: 'Texotic xochitl.', p: 'Ye cueponi in nopalli!' },
   goals: [
     ['schlamm1', 'Schwarzes Gold', 'Den ersten Schlamm aus dem Kanal geschöpft'],
@@ -19251,7 +19316,7 @@ ACT.tGrp = (el) => { tGrp = +el.dataset.g; if (tCut && tCut.k !== 'ws' && tCut.k
 ACT.tCut = (el) => { tCut = { k: el.dataset.k, g: +el.dataset.g }; if (tCut.g >= 0) tGrp = tCut.g; renderPanel(); };
 ACT.tCutX = () => { tCut = null; renderPanel(); };
 ACT.tCutDo = () => { const t = treeSel(); if (!t || !tCut) return; const c = tCut; if (CMD.tact('cut', t.id, { g: c.g, k: c.k })) { tCut = null; figDo(treeSpot(t), 'kneel', TLINE.cut, null, 'Tcut'); toast(CUTK[c.k][0] + ': erledigt'); } };
-ACT.tAct = (el) => { const t = treeSel(), k = el.dataset.t; if (!t || el.getAttribute('aria-pressed') === 'true') return; if (CMD.tact(k, t.id, {})) figDo(treeSpot(t), POSE[k === 'waterT' ? 'water' : 'kneel'], TLINE[k], null, 'T' + k); };
+ACT.tAct = (el) => { const t = treeSel(), k = el.dataset.t; if (!t || el.getAttribute('aria-pressed') === 'true') return; const run = () => { if (CMD.tact(k, t.id, {})) figDo(treeSpot(t), POSE[k === 'waterT' ? 'water' : 'kneel'], TLINE[k], null, 'T' + k); }; if (k === 'thin' && isCozy() && typeof forkDialog === 'function') forkDialog('thin', run, () => toast('Die Früchte bleiben dran — mehr Gewicht, etwas kleiner.')); else run(); };
 ACT.tUn = (el) => CMD.untact(el.dataset.t, el.dataset.tr, +el.dataset.d, el.dataset.g === '' ? null : +el.dataset.g, el.dataset.k || null, el.dataset.v || null);
 ACT.tStruct = (el) => { if (el.dataset.k === 'nest' && GARD.ups && GARD.ups.bench) { CMD.craft('nest'); toast('An der Werkbank entsteht ein Nistkasten: zwei Tage, dann hängt er am Baum.'); renderPanel(); return; } CMD.structure(el.dataset.k); };
 ACT.tGv = (el) => { tGv = el.value; renderPanel(); };
@@ -19893,7 +19958,8 @@ const czGarden = (d) => {
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
   h += bauKarte() + winterCard(d);
   h += (tutS() && tutS().k === 'wuenschen' ? '' : wishCard(d)) + saatKarte(d) + mowCard() + wishLine() + nbWunschK();
-  if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG(UIC.akzent) + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p>' + tunKnopf('Jahr abschließen', 'data-act="czYear"') + '</div>';
+  if (d >= seas('jahrAbschlussCozyVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG(UIC.akzent) + '</span><p>Das Gartenjahr geht zu Ende.<small>Bilanz ziehen und ins neue Jahr starten</small></p><div class="czRow">' + tunKnopf('Winterabend am Tisch', 'data-act="winterAbend"') + '<button class="btn ghost" data-act="czYear">Bis zum Frühling</button></div></div>';
+  else if (typeof winterList === 'function' && d >= seas('winterfestVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG(UIC.akzent) + '</span><p>Ruhige Winterzeit.<small>Vorräte sichten, Samen prüfen, Wünsche fürs neue Jahr</small></p>' + tunKnopf('Winterabend am Tisch', 'data-act="winterAbend"') + '</div>';
   if (tutS() && tutS().k === 'wuenschen') h = h.replace('<div class="czKopf">', wishCard(d) + '<div class="czKopf">');
   if (tutS() && (tutS().k === 'saeen' || tutS().k === 'giessen')) h = h.replace('<div class="czKopf">', bedsH + '<div class="czKopf">');
   h += (st.tut != null ? '' : czQuests() + stufZeile() + nutzQuests());
@@ -19916,7 +19982,7 @@ const czBed = (c, d) => {
   const pi = p ? c.plan.indexOf(p) : -1;
   h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + (p ? nmK(p.k) : c.mulch ? 'Freies Feld mit Mulch' : 'Freies Feld') + '</b>' + (p ? '<span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' : '') + (p && YLD[p.k] ? starSVG(starsN(c.yf[pi])) : '') + '<span class="czSt">' + esc(czStage(c, d)) + '</span>' + (p && SPC[p.k] && c.ys && c.ys[pi] && c.ys[pi].room != null ? platzZeile(c, p, c.ys[pi].room) : '') + (TIP[m.k] ? '<span class="czTip">' + (m.k === 'tight' && !duennPlan(b, d).weg.length ? 'Nächstes Mal mit mehr Abstand pflanzen.' : bedKann(b, MOODACT[m.k]) ? TIP[m.k] : bedFeld(b, 'tip') || '') + '</span>' : '') + (st.lupe ? '<small>' + esc(m.why) + '</small>' : '') + '</div></div>';
   const ripe = ripeIn(b, fd);
-  if (ripe.length) h += '<div class="czRow"><button class="czBig pickb" data-act="czHarvest">' + basketSVG(UIC.weiss) + 'Ernten: ' + listK(ripe.map(([k]) => nmK(k))) + '</button></div>' + reifZeile(ripe.map(([k]) => k));
+  if (ripe.length) h += '<div class="czRow"><button class="czBig pickb" data-act="czHarvest">' + basketSVG(UIC.weiss) + 'Ernten: ' + listK(ripe.map(([k]) => nmK(k))) + '</button>' + (ripe.some(([k]) => k === 'S') ? '<button class="btn ghost" data-act="fork" data-k="bolt">Blühen lassen?</button>' : '') + '</div>' + reifZeile(ripe.map(([k]) => k));
   else { const x = baldReif(b, fd); if (x) h += '<p class="reifZ">' + basketSVG(UIC.akzent) + '<span>' + esc(baldWort(x)) + '</span></p>'; }
   const need = new Set(b.cells.map((q) => bedStatt(b, MOODACT[moodOf(q, d).k])).filter(Boolean).concat(czTasks(fd).filter((t) => t.b === b.n).map((t) => t.act)));
   const A = [], btn = (act, t, col, on, dis, sub) => { A.push({ act, t, col, on, dis, sub }); return ''; };
@@ -19963,10 +20029,55 @@ const PKW = pkIco('M12 4L2.5 20h19zM12 10v4.5M12 17.4v.01'), PKR = pkIco('M4 10h
 const ohneErnte = (x) => (x === 'G' ? 'Gründüngung' : 'Blüten'); // was nichts zu essen bringt
 const pkPlatz = (x) => { if (!SPC[x]) return ''; const c = cells[st.sel], pl = newPlanFor(c, x, 'now', Math.floor(st.day)), p = pl && pl.find((q) => q.k === x), n = p ? rankPlatz(c.b, p) : SPC[x], r = p ? roomOf(c, p) : 1, a = p ? platzArt(c, p, r) : ''; return '<span class="' + (a === 'eng' ? 'pkB' : 'pkN') + '">' + (a === 'eng' ? PKW + 'zu eng, ' : 'braucht ') + (a ? 'hier ' + (a === 'eng' ? '' : n + ' Felder, hier ') + Math.round(r * n) + (a === 'eng' ? ' von ' + n + ' Feldern' : '') : n + ' Felder') + '</span>'; };
 const pkSpaet = (x, b) => '<div class="pk spaet" style="--c:' + (COL[x] || UIC.kulturStandard) + '"><i></i><b>' + nmK(x) + '</b><span class="pkN">wieder ab ' + fmt(winIn(x, b)[0]) + '</span></div>';
+const ICONIC_K = ['T', 'B', 'Y', 'S', 'C', 'K', 'R', 'P', 'E', 'U', 'Q', 'b', 'Z'];
+const pkBild = (x) => {
+  try {
+    if (typeof SHAPES === 'undefined' || !SHAPES[x]) return '';
+    const raw = SHAPES[x]({ fruit: 'red', fl: 1, fr: 1, mask: [0, 0, 0] });
+    const shapes = paint(raw, { pal: PAL2, shade: PFLC.formSchatten, over: Object.assign({ stake: 'none' }, OVER[x] || {}) });
+    const vb = PFL_VB({ k: x }, false);
+    return '<svg class="pkPic" viewBox="' + vb.join(' ') + '" aria-hidden="true">' + shapes.map((s) => '<path d="' + s.d + '" fill="' + (s.f || 'none') + '"' + (s.st && s.st !== 'none' && s.sw ? ' stroke="' + s.st + '" stroke-width="' + s.sw + '" stroke-linecap="round" stroke-linejoin="round"' : '') + '/>').join('') + '</svg>';
+  } catch (e) { return ''; }
+};
+const pkTraits = (x, e, v) => {
+  const T = [];
+  if (v) T.push(['alte Sorte', 't']);
+  if (e && e.own != null && e.own >= 0.72) T.push(['leicht', 'g']);
+  if (SPC[x]) T.push(['viel Platz', 'n']);
+  if (LEGUM[x]) T.push(['N-Spender', 'g']);
+  if (e && e.good && e.good.length && !e.bad.length && !e.rot) T.push(['mag Nachbarn', 'g']);
+  if (rcpHint(x)) T.push(['Rezept', 'r']);
+  if (!T.length && !YLD[x]) T.push([ohneErnte(x), 'n']);
+  return T.slice(0, 3).map(([l, c]) => '<span class="pkChip ' + c + '">' + l + '</span>').join('');
+};
+const pkPick3 = (list) => {
+  const avail = list.filter((it) => !it[3] && it[1] && !it[1].bad.length && !it[1].rot && it[1].alt !== 0);
+  const pool = avail.length >= 3 ? avail : list.filter((it) => !it[3]).length >= 3 ? list.filter((it) => !it[3]) : list;
+  const used = new Set(), out = [], take = (n, fn, grund) => { if (out.length >= n) return; const f = pool.find((it) => !used.has(it[0]) && fn(it)); if (f) { used.add(f[0]); out.push([f, grund]); } };
+  const firstSow = (typeof tutSaet === 'function' && tutSaet()) || (typeof SAAT !== 'undefined' && SAAT.n < 2);
+  const wOn = wishOn() ? wishOn().k : [], nbW = typeof nbWunsch === 'function' ? nbWunsch() : null;
+  if (firstSow) take(1, ([x, e]) => ICONIC_K.includes(x) && (e.own == null || e.own >= 0.5), 'Zuverlässig');
+  take(1, ([x, e]) => !firstSow && (e.own == null || e.own >= 0.72), 'Zuverlässig');
+  take(1, ([x]) => ICONIC_K.includes(x), 'Zuverlässig');
+  take(1, () => true, 'Zuverlässig');
+  take(2, ([x]) => (typeof erbTueten === 'function' && erbTueten(x).length > 0) || wOn.includes(x) || (nbW && nbW.k === x), 'Für dein Ziel');
+  take(2, ([x]) => !!LEGUM[x], 'Bodenpfleger');
+  take(2, ([x]) => ICONIC_K.includes(x), 'Für dein Ziel');
+  take(2, () => true, 'Für dein Ziel');
+  take(3, ([x]) => !!rcpHint(x) && (!firstSow || ICONIC_K.includes(x)), 'Für die Küche');
+  take(3, ([x]) => !!rcpHint(x), 'Für die Küche');
+  take(3, ([x]) => ICONIC_K.includes(x), 'Für die Küche');
+  take(3, () => true, 'Für die Küche');
+  return out.slice(0, 3);
+};
+const czCard3 = ([x, e, a, ex], grund) => {
+  const vs = typeof erbTueten === 'function' ? erbTueten(x) : [], v = grund === 'Für dein Ziel' && vs.length ? vs[0] : null;
+  return '<button class="pk pk3" data-act="' + a + '" data-ch="' + x + '" data-v="' + (v ? v.id : '') + '"' + (/ab /.test(ex) ? ' data-ab="1"' : '') + ' style="--c:' + (COL[x] || UIC.kulturStandard) + '"><span class="pkGrund">' + grund + '</span>' + (pkBild(x) || '<i></i>') + '<b>' + (v ? esc(v.n) : nmK(x)) + '</b><div class="pkChips">' + pkTraits(x, e, v) + '</div>' + (ex ? '<span class="pkN">' + ex + '</span>' : '') + pkFrost(x) + '</button>';
+};
 const czPacket = (x, e, act, extra, v) => {
   if (!e || e.late) return '';
   const ok = e.good.length && !e.bad.length && !e.rot, warn = e.bad.length || e.rot;
-  return '<button class="pk" data-act="' + act + '" data-ch="' + x + '" data-v="' + (v ? v.id : '') + '"' + (/ab /.test(extra) ? ' data-ab="1"' : '') + ' style="--c:' + (COL[x] || UIC.kulturStandard) + '"><i></i><b>' + (v ? esc(v.n) : nmK(x)) + '</b>' + (v ? '<span class="pkN">' + sorteArt(v) + ', alte Sorte</span>' : '') + (YLD[x] ? starSVG(starsN(e.own)) : '<span class="pkN">' + ohneErnte(x) + '</span>') + (extra ? '<span class="pkN">' + extra + '</span>' : '') + (e.alt === 0 ? '<span class="pkB">' + PKW + 'hier nicht essbar</span>' : '') + (warn ? '<span class="pkB">' + PKW + (e.rot ? 'stand hier zuletzt' : 'mag ' + e.bad[0][0] + ' nicht') + '</span>' : ok ? '<span class="pkG">mag die Nachbarn</span>' : '') + pkPlatz(x) + pkFrost(x) + (rcpHint(x) ? '<span class="pkR">' + PKR + rcpHint(x) + '</span>' : '') + (st.lupe && e.own != null ? '<small>' + pct(e.own) + ' vom möglichen Ertrag</small>' : '') + '</button>';
+  return '<button class="pk" data-act="' + act + '" data-ch="' + x + '" data-v="' + (v ? v.id : '') + '"' + (/ab /.test(extra) ? ' data-ab="1"' : '') + ' style="--c:' + (COL[x] || UIC.kulturStandard) + '">' + (pkBild(x) || '<i></i>') + '<b>' + (v ? esc(v.n) : nmK(x)) + '</b>' + (v ? '<span class="pkN">' + sorteArt(v) + ', alte Sorte</span>' : '') + (YLD[x] ? starSVG(starsN(e.own)) : '<span class="pkN">' + ohneErnte(x) + '</span>') + (extra ? '<span class="pkN">' + extra + '</span>' : '') + (e.alt === 0 ? '<span class="pkB">' + PKW + 'hier nicht essbar</span>' : '') + (warn ? '<span class="pkB">' + PKW + (e.rot ? 'stand hier zuletzt' : 'mag ' + e.bad[0][0] + ' nicht') + '</span>' : ok ? '<span class="pkG">mag die Nachbarn</span>' : '') + pkPlatz(x) + pkFrost(x) + (rcpHint(x) ? '<span class="pkR">' + PKR + rcpHint(x) + '</span>' : '') + (st.lupe && e.own != null ? '<small>' + pct(e.own) + ' vom möglichen Ertrag</small>' : '') + '</button>';
 };
 const pkScore = (x, e) => (e.bad.length || e.rot || e.alt === 0 ? -2 : 0) + (e.own != null ? e.own * 3 : 1.2) + (e.good.length ? 0.4 : 0) - (SPC[x] ? 0.6 : 0);
 const czSeeds = (c, d) => {
@@ -19983,8 +20094,11 @@ const czSeedList = (c, d) => {
   const ev = evalCands(c, fd, 'now');
   let list = p ? Object.keys(ev.fol).map((x) => [x, ev.fol[x], 'czFollow', 'ab ' + fmt(ev.fol[x].a)]) : CANDS.filter((x) => x !== '.' && ev.out[x] && !ev.out[x].late).map((x) => { const a = Math.max(fd, winIn(x, c.b)[0]); return [x, ev.out[x], 'czPlant', a > fd + 2 ? 'vormerken, ab ' + fmt(a) : '']; });
   list = list.sort((u, v) => pkScore(v[0], v[1]) + (v[0] === czWant ? 9 : 0) - pkScore(u[0], u[1]) - (u[0] === czWant ? 9 : 0) + (tutSaet() ? (u[3] ? 9 : 0) - (v[3] ? 9 : 0) : 0)); // im Tutorial zuerst, was heute in die Erde kann
-  const spaet = p ? [] : CANDS.filter((x) => x !== '.' && WIN[x] && ev.out[x] && ev.out[x].late), n = list.length + spaet.length, shown = czAll ? list : list.slice(0, 6), pk = shown.map(([x, e, a, ex]) => { const E = erbTueten(x).map((s) => czPacket(x, e, a, ex, s)), g = czPacket(x, e, a, ex); return istErb(x, st.vpick[x]) ? E.join('') + g : g + E.join(''); }).join('');
-  h += '<div class="ssHead"><h3>' + (p ? 'Danach säen oder pflanzen' : 'Samentüten') + '<small>' + beetN(c.b) + (p ? ' · nach ' + esc(nmK(p.k)) : ' · freies Feld') + '</small></h3><button class="ssX" data-act="czPick" aria-label="Samentüten zuklappen">×</button></div>' + (pk ? '<div class="note pkLeg">' + starSVG(3) + ' trägt hier reichlich, ' + starSVG(1) + ' nur wenig. Samen hast du immer genug.</div><div class="pks">' + pk + '</div>' + (czAll && spaet.length ? '<h3>Dieses Jahr zu spät</h3><div class="pks">' + spaet.map((x) => pkSpaet(x, c.b)).join('') + '</div>' : '') + (n > Math.min(6, list.length) ? '<button class="btn ghost czMore" data-act="czAll">' + (czAll ? 'Weniger Tüten' : 'Alle ' + n + ' Tüten') + '</button>' : '') : '<div class="note">Für dieses Jahr passt hier nichts mehr. Im Frühjahr geht es weiter.</div><div class="pks">' + spaet.map((x) => pkSpaet(x, c.b)).join('') + '</div>');
+  const spaet = p ? [] : CANDS.filter((x) => x !== '.' && WIN[x] && ev.out[x] && ev.out[x].late), n = list.length + spaet.length;
+  const kurz3 = !czAll && !p && list.length >= 3;
+  const shown = czAll ? list : list.slice(0, 6);
+  const pk = kurz3 ? pkPick3(list).map(([it, g]) => czCard3(it, g)).join('') : shown.map(([x, e, a, ex]) => { const E = erbTueten(x).map((s) => czPacket(x, e, a, ex, s)), g = czPacket(x, e, a, ex); return istErb(x, st.vpick[x]) ? E.join('') + g : g + E.join(''); }).join('');
+  h += '<div class="ssHead"><h3>' + (p ? 'Danach säen oder pflanzen' : 'Samentüten') + '<small>' + beetN(c.b) + (p ? ' · nach ' + esc(nmK(p.k)) : ' · freies Feld') + '</small></h3><button class="ssX" data-act="czPick" aria-label="Samentüten zuklappen">×</button></div>' + (pk ? '<div class="note pkLeg">' + (kurz3 ? 'Drei Ideen für diesen Platz. Samen hast du immer genug.' : starSVG(3) + ' trägt hier reichlich, ' + starSVG(1) + ' nur wenig. Samen hast du immer genug.') + '</div><div class="pks' + (kurz3 ? ' pks3' : '') + '">' + pk + '</div>' + (czAll && spaet.length ? '<h3>Dieses Jahr zu spät</h3><div class="pks">' + spaet.map((x) => pkSpaet(x, c.b)).join('') + '</div>' : '') + (n > (kurz3 ? 3 : Math.min(6, list.length)) ? '<button class="btn ghost czMore" data-act="czAll">' + (czAll ? 'Weniger Tüten' : 'Alle ' + n + ' Tüten') + '</button>' : '') : '<div class="note">Für dieses Jahr passt hier nichts mehr. Im Frühjahr geht es weiter.</div><div class="pks">' + spaet.map((x) => pkSpaet(x, c.b)).join('') + '</div>');
   const rt = !p && shown.find(([x, e]) => e.rot), alt = rt && rotFree(rt[0], fd, c.b);
   if (alt) h += '<button class="btn ghost czAlt" data-act="czGoAlt" data-ch="' + rt[0] + '" data-b="' + alt.b.n + '" data-k="' + alt.k + '">' + nmK(rt[0]) + ' lieber in ' + beetQ(alt.b) + ' säen: dort stand die Familie zuletzt nicht</button>';
   return h;
@@ -20008,8 +20122,9 @@ const pflegeStufen = (b, d, A, need, grow, reif) => {
   const S = [[], [], [], []]; A.forEach((x) => S[beetStufe(x, b, d, need)].push(x));
   const kn = (x, s) => { const g = s === 1 ? notGrund(x.act, b, d) : ''; return '<button class="czAct' + (s === 1 ? ' need' : '') + '" data-act="czAct" data-t="' + x.act + '"' + (x.on ? ' aria-pressed="true"' : '') + (x.dis ? ' disabled' : '') + ' style="--c:' + x.col + '">' + x.t + (g || x.sub ? '<small>' + (g || x.sub) + '</small>' : '') + '</button>'; };
   const teil = (s) => '<div class="czActs' + (s === 1 ? ' noetig' : '') + '">' + S[s].map((x) => kn(x, s)).join('') + '</div>', auf = czMehrB === b.id || st.tut != null;
-  return (S[1].length ? '<h3>Jetzt nötig</h3>' + teil(1) : grow && !reif ? '<p class="czGut">Dem Beet geht es gut.</p>' : '') + (S[2].length ? '<h3>Hilft</h3>' + teil(2) : '')
-    + (S[3].length ? '<button class="btn ghost czMehr" data-act="czMehr" aria-expanded="' + auf + '">' + (auf ? 'Weniger' : 'Mehr') + '</button>' + (auf ? teil(3) : '') : '');
+  const frisch = b.cells.some((q) => { const pp = phaseOf(q, d); return pp && d - pp.a < 5; }) && !recent('water', b, Math.floor(d), 2);
+  return (S[1].length ? '<h3>Jetzt nötig</h3>' + teil(1) : grow && !reif ? '<p class="czGut">' + (frisch ? 'Frisch gesät: gleich gießen.' : 'Dem Beet geht es gut.') + '</p>' : '') + (S[2].length ? '<h3>Hilft</h3>' + teil(2) : '')
+    + (S[3].length ? '<button class="btn ghost czMehr" data-act="czMehr" aria-expanded="' + auf + '">' + (auf ? 'Weniger zeigen' : 'Mehr Handgriffe') + '</button>' + (auf ? teil(3) : '') : '');
 };
 ACT.czMehr = () => { const b = cells[st.sel].b; czMehrB = czMehrB === b.id ? null : b.id; renderPanel(); };
 const czPanel = (d) => (st.lvl === 'garden' ? (st.gedit ? czEdit() : czGarden(d)) : czBed(cells[st.sel], d));
@@ -20051,7 +20166,7 @@ const czRun = (t) => {
   if (!was) figDo(spot, POSE[t.act] || 'kneel', (t.act === 'cut' ? geizSag(t.c) : LINE[t.act]) || (t.pre ? sayV('pre') : /säen|pflanzen|legen|stecken/.test(t.t) ? sayV('plant') : sayV('done')), FX[t.act] || heart, t.act || (/säen|pflanzen|legen|stecken/.test(t.t || '') ? 'plant' : undefined));
 };
 ACT.czDo = (el) => { const t = czTasks(Math.floor(st.day)).find((x) => x.key === el.dataset.k); if (t) czRun(t); };
-const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'thlicht') { thDialog(true); return; } if (t === 'duenn') { duennDialog(c.b); return; } if (t === 'sam') { samCare(c.b); return; } if (t === 'hochbau') { hochDialog(c.b); return; } if (t === 'armbau') { armDialog(c.b); return; } if (t === 'rank') { rankDialog(c.b); return; } if (t === 'huelle') { hInfo(c.b); return; } if (t === 'form') { formInfo(c.b); return; } if (t === 'jauche') { jaucheGiessen(c.b); return; } if (t === 'wurm') { wurmGeben(c.b); return; } if (t === 'hluft') { hLuftZeigen(c.b); renderPanel(); return; } if (t === 'schutz') { CMD.schutz(c.b.n); if (c.b.schutz) figDo(c, 'kneel', sayV('nt_zaun'), heart); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'net') CMD.net(c.b.n); else if (t === 'cut') { const k = c.look.p.k; CMD.cut(c.k); figDo(c, POSE.cut, geizSag(k), FX.cut, 'cut'); return; } else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs) && (t !== 'net' || c.b.net)) figDo(c, POSE[t], LINE[t], FX[t], t); };
+const czCare = (t) => { const c = cells[st.sel], on = hasAct(t, c.b.id, Math.floor(st.day)); if (t === 'harvest') { czHarvestBed(c.b); return; } if (t === 'thlicht') { thDialog(true); return; } if (t === 'duenn') { duennDialog(c.b); return; } if (t === 'sam') { samCare(c.b); return; } if (t === 'hochbau') { hochDialog(c.b); return; } if (t === 'armbau') { armDialog(c.b); return; } if (t === 'rank') { rankDialog(c.b); return; } if (t === 'huelle') { hInfo(c.b); return; } if (t === 'form') { formInfo(c.b); return; } if (t === 'jauche') { jaucheGiessen(c.b); return; } if (t === 'wurm') { wurmGeben(c.b); return; } if (t === 'hluft') { hLuftZeigen(c.b); renderPanel(); return; } if (t === 'schutz') { CMD.schutz(c.b.n); if (c.b.schutz) figDo(c, 'kneel', sayV('nt_zaun'), heart); return; } if (t === 'roof') CMD.roof(c.b.n); else if (t === 'twigs') CMD.twigs(c.b.n); else if (t === 'net') CMD.net(c.b.n); else if (t === 'cut') { const k = c.look.p.k, run = () => { CMD.cut(c.k); figDo(c, POSE.cut, geizSag(k), FX.cut, 'cut'); }; if (isCozy() && typeof forkDialog === 'function') forkDialog('cut', run, () => toast('Die Seitentriebe bleiben dran — mehr Schatten und Laub.')); else run(); return; } else if (t === 'fleece' && !on) { const run = () => { CMD.act('fleece', c.b.id); figDo(c, POSE.fleece, LINE.fleece, FX.fleece, 'fleece'); }; if (isCozy() && typeof forkDialog === 'function') forkDialog('fleece', run, () => { if (ripeIn(c.b, Math.floor(st.day)).length) czPickShow(c.b); else toast('Heute bleibt das Beet noch ohne Vlies.'); }); else run(); return; } else if (!on) CMD.act(t, c.b.id); else return; if ((t !== 'roof' || c.b.roof) && (t !== 'twigs' || c.b.twigs) && (t !== 'net' || c.b.net)) figDo(c, POSE[t], LINE[t], FX[t], t); };
 ACT.czAct = (el) => czCare(el.dataset.t);
 ACT.czHarvest = () => czHarvestBed(cells[st.sel].b);
 ACT.czSel = (el) => { st.sel = +el.dataset.k; czPick = false; refresh(true); const s = $('#secPlant'); if (s.scrollTop > 40) s.scrollTop = 0; }; // was mit dem Feld geht, steht oben
@@ -20966,7 +21081,29 @@ const czPickShow = (b, k, from) => {
   figDo(from || (isT ? treeSpot(b) : bedSpot(b)), 'basket', pickSay(kg0, r), '<span class="fxB">' + basketSVG(cols[0], isT) + '</span>' + fxWort(Object.keys(got).length === 1 ? kg(kg0) + ' kg ' + nmK(Object.keys(got)[0]) : kg(kg0) + ' kg geerntet'), isT ? 'Tpick' : undefined);
   wishHarvest(got);
   Object.entries(got).forEach(([x, v]) => { const pr = st.rec[x]; if (pr && pr >= 0.3 && v > pr + 0.1) toast('Rekord: ' + kg(v) + ' kg ' + nmK(x) + ' auf einmal!'); if (!pr || v > pr) st.rec[x] = +v.toFixed(2); });
-  updKorb(); save(); return kg0;
+  updKorb(); save();
+  const firstK = Object.keys(got).find((x) => !ewSeen.has(st.year + '|' + x));
+  if (isCozy() && st.tut == null && !st.watch && firstK) { ewSeen.add(st.year + '|' + firstK); ernteWahl(firstK, kg0); }
+  return kg0;
+};
+const ewSeen = new Set(); let ewTimer = null, ewEl = null;
+const ewClose = () => { if (ewTimer) { clearTimeout(ewTimer); ewTimer = null; } if (ewEl) { ewEl.remove(); ewEl = null; } };
+const ernteWahl = (k, kg0) => {
+  ewClose();
+  const opts = [];
+  const hasCook = typeof RCP !== 'undefined' && RCP.find(([id, , ing]) => ing && ing[k] && st.rcp[id] && !rcpFehlt(id).length);
+  const isErb = typeof erbTueten === 'function' && erbTueten(k).length > 0;
+  const hi = isErb ? 'samen' : hasCook ? 'koch' : 'korb';
+  opts.push(['korb', 'Korb', () => {}]);
+  if (hasCook) opts.push(['koch', 'Kochen', () => (typeof tischDialog === 'function' && tischAn() ? tischDialog() : typeof rcpDialog === 'function' ? rcpDialog(hasCook[0]) : naturBuch('rezepte'))]);
+  if (REG.haltbar && typeof haltDialog === 'function') opts.push(['halt', 'Haltbar', () => haltDialog()]);
+  if (typeof sortenAn === 'function' && sortenAn() && typeof samDialog === 'function') opts.push(['samen', 'Samen', () => samDialog()]);
+  if (opts.length < 2) return;
+  ewEl = document.createElement('div'); ewEl.id = 'ernteWahl'; ewEl.setAttribute('role', 'status');
+  ewEl.innerHTML = '<span><b>' + esc(nmK(k)) + '</b> (' + kg(kg0) + ' kg) · Standard: Korb</span><div class="ewB">' + opts.slice(0, 4).map(([id, lbl]) => '<button data-ew="' + id + '"' + (id === hi ? ' class="hi"' : '') + '>' + lbl + '</button>').join('') + '</div><i class="ewBar"></i>';
+  document.body.appendChild(ewEl);
+  ewEl.querySelectorAll('[data-ew]').forEach((b) => { b.onclick = () => { const f = opts.find(([id]) => id === b.dataset.ew); ewClose(); if (f) f[2](); }; });
+  ewTimer = setTimeout(ewClose, 5000);
 };
 const czTapRipe = (c) => {
   const p = phaseOf(c, st.day); if (!p || moodOf(c, st.day).k !== 'ripe') return false;
@@ -21042,21 +21179,68 @@ const nbPick = (d0, d1) => {
   return got;
 };
 const rgIcon = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19c3-1 4-5 7-5s3 3 7 2" stroke="' + UIC.ertragMit + '" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="1 3.4"/><circle cx="5" cy="19" r="2.4" fill="' + UIC.ertragMit + '"/><path d="M19 4l1.6 3.4L24 8l-2.6 2.4.7 3.6L19 12.3 15.9 14l.7-3.6L14 8l3.4-.6z" fill="' + UIC.stern + '"/></svg>';
-const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && t.act !== 'land' && !zweckAkt(t.act) && !t.gut && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)) && !(isCozy() && (/^harvest/.test(t.act || '') || t.saat)));
+const FORK_RE = /^(T:thin|duenn|cut|fleece|sam)/;
+const rgList = (d) => czTasksAll(d).filter((t) => t.act !== 'follow' && t.act !== 'land' && !zweckAkt(t.act) && !t.gut && !FORK_RE.test(t.act || '') && !(t.act && /^T:(cut|graft|reiser)/.test(t.act)) && !(isCozy() && (/^harvest/.test(t.act || '') || t.saat)));
 const rgKurz = (t) => (/^harvest/.test(t.act || '') ? listK(t.ks.slice(0, 2).map(nmK)) + ' ernten' : t.line); // so heißt die Aufgabe in der Meldung danach
 const rgMaeht = () => isCozy() && !!mowCard();
-let rgQ = [], rgMow = false;
+let rgQ = [], rgTasks = [], rgMow = false, rgDone = 0;
 ACT.czRund = () => {
   const d = Math.floor(st.day), list = rgList(d), mow = rgMaeht(); if (!list.length && !mow) return;
-  figRec = []; let n = 0; const n0 = list.length;
-  try { const done = new Set(); let l = list; for (let pass = 0; pass < 3 && l.length; pass++) { l.forEach((t) => { done.add(t.key); czRun(t); n++; }); l = rgList(d).filter((t) => !done.has(t.key)); } } finally { const an = figRec; figRec = null;
-    const seen = new Set(); rgQ = an.filter((a) => { const k = a[0] ? Math.round(a[0].x * 2) + ',' + Math.round(a[0].z * 2) : '-'; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6); }
-  rgMow = mow; // gemäht wird zum Schluss
+  rgQ = []; rgTasks = list.slice(0, 6); rgDone = 0; rgMow = mow;
   const bleibt = czTasksAll(d).filter((t) => !t.gut && !rgList(d).some((x) => x.key === t.key)).map(rgKurz);
-  toast((n ? n + (n === 1 ? ' Handgriff' : ' Handgriffe') + ' erledigt' : '') + (mow ? (n ? ', zum Schluss' : 'Jetzt') + ' wird gemäht' : '') + '.' + (bleibt.length ? ' Für dich ' + (bleibt.length === 1 ? 'bleibt' : 'bleiben') + ': ' + listK(bleibt.length > 3 ? bleibt.slice(0, 2).concat((bleibt.length - 2) + ' weitere') : bleibt) + '.' : ''), null, null, 7000, true); // vor den Ziel- und Rezept-Meldungen, die der Rundgang auslöst
-  refresh(true);
+  toast(list.length ? ('Runde gestartet (' + rgTasks.length + ' ' + (rgTasks.length === 1 ? 'Station' : 'Stationen') + ').' + (bleibt.length ? ' Für dich bleibt: ' + listK(bleibt.slice(0, 2)) + '.' : '')) : 'Jetzt wird gemäht.', () => { rgTasks = []; rgQ = []; rgMow = false; toast('Runde angehalten.'); }, 'Stopp', 5000, true);
+  rgTick();
 };
-const rgTick = () => { if ((!rgQ.length && !rgMow) || FIG.path.length || FIG.act || FIG.queue || !isCozy()) return; if (rgQ.length) vonSelbst(() => figDo(...rgQ.shift())); /* ein weiterer Schritt ist kein neuer Auftrag: die Kamera bleibt, wo man sie hingeschoben hat */ else { rgMow = false; if (rgMaeht()) startMow(); } };
+const rgTick = () => {
+  if ((!rgTasks.length && !rgQ.length && !rgMow) || FIG.path.length || FIG.act || FIG.queue || !isCozy()) return;
+  if (rgTasks.length) { const tk = rgTasks.shift(); vonSelbst(() => { figRec = []; try { czRun(tk); rgDone++; } finally { const an = figRec; figRec = null; if (an && an.length) figDo(...an[0]); } }); refresh(true); return; }
+  if (rgQ.length) { vonSelbst(() => figDo(...rgQ.shift())); return; }
+  rgMow = false; if (rgMaeht()) startMow(); else if (rgDone) { toast('Runde fertig: ' + rgDone + (rgDone === 1 ? ' Handgriff.' : ' Handgriffe.')); rgDone = 0; }
+};
+const FORKS = {
+  thin: ['Früchte ausdünnen', 'Weniger, aber größere Früchte — oder viele kleinere?', 'Ausdünnen', 'Weniger Stück, größer & süßer', 'Dranlassen', 'Mehr Gewicht, kleinere Früchte'],
+  cut: ['Ausgeizen', 'Seitentriebe brechen für frühere Ernte — oder dichteres Laub?', 'Ausgeizen', 'Früher reif, mehr Luft', 'Wachsen lassen', 'Mehr Schatten & Blattwerk'],
+  bolt: ['Salat ernten oder blühen lassen', 'Heute zarte Blätter — oder Blüten für Bienen & eigene Saat?', 'Ernten', 'Heute frischer Salat im Korb', 'Blühen lassen', 'Nektar für Bienen, später Saat'],
+  fleece: ['Nachtfrost im Blick', 'Mit Vlies schützen für längere Saison — oder heute schon ernten?', 'Abdecken', 'Bleibt geschützt im Beet', 'Jetzt ernten', 'Sofort in den Korb'],
+  mow: ['Wiese mähen', 'Kurz für Mulch und Wege — oder Wildblumen stehen lassen?', 'Mähen', 'Schnittgut & ordentliche Wege', 'Stehen lassen', 'Blüten & Insekten profitieren'],
+  sam: ['Saatgut oder Ernte', 'Eine Pflanze für eigene Saat stehen lassen — oder alles essen?', 'Samen ziehen', 'Eigene Sorte für nächstes Jahr', 'Alles ernten', 'Volle Schüssel heute']
+};
+const forkDialog = (kind, onA, onB) => {
+  const F = FORKS[kind]; if (!F) return;
+  modal('<div class="kicker">Deine Entscheidung</div><h2 id="dlgT">' + esc(F[0]) + '</h2><p class="note">' + esc(F[1]) + '</p><div class="tourPick"><button data-fk="a"><b>' + esc(F[2]) + '</b><span>' + esc(F[3]) + '</span></button><button data-fk="b"><b>' + esc(F[4]) + '</b><span>' + esc(F[5]) + '</span></button></div>', (el) => {
+    const ba = el.querySelector('[data-fk=a]'), bb = el.querySelector('[data-fk=b]');
+    if (ba) ba.onclick = () => { zuDlg(); if (onA) onA(); };
+    if (bb) bb.onclick = () => { zuDlg(); if (onB) onB(); };
+  });
+};
+ACT.fork = (el) => {
+  const k = el && el.dataset ? el.dataset.k : '';
+  const b = BEDS[st.bed];
+  if (k === 'mow') forkDialog('mow', () => startMow(), () => toast('Die Wiese bleibt wild und blüht weiter.'));
+  else if (k === 'bolt' && b) forkDialog('bolt', () => czPickShow(b, 'S'), () => { toast('Der Salat darf für Bienen blühen.'); });
+  else if (FORKS[k]) forkDialog(k);
+};
+ACT.winterAbend = () => {
+  holdTime();
+  if (typeof eveSet === 'function') eveSet(true);
+  const w = wishOn(), wTxt = w && w.k.length ? listK(w.k.map(nmK)) : 'noch keine gewählt';
+  const gN = st.glas ? Object.values(st.glas).reduce((s, v) => s + (v || 0), 0) : 0;
+  const sN = Object.keys(st.seeds || {}).length;
+  let h = '<div class="kicker">Winterzeit · ' + jahrT(st.year) + '</div><h2 id="dlgT">Winterabend am Tisch</h2>';
+  h += '<p class="note">Draußen ruht der Garten. Eine gute Zeit für Tee, ein Blick ins Vorratsregal und drei Wünsche für den nächsten Frühling.</p>';
+  h += '<div class="act"><p><b>Wünsche fürs neue Jahr</b><br>' + esc(wTxt) + '</p><button class="btn ghost" id="waWish">Wünsche wählen</button></div>';
+  if (REG.haltbar && typeof haltDialog === 'function') h += '<div class="act"><p><b>Vorräte & Eingemachtes</b><br>' + (gN ? gN + ' Gläser und Bündel im Regal' : 'Noch nichts eingemacht') + '</p><button class="btn ghost" id="waHalt">Ansehen</button></div>';
+  h += '<div class="act"><p><b>Samensammlung</b><br>' + sN + ' Kulturen entdeckt</p><button class="btn ghost" id="waSam">' + (typeof sortenAn === 'function' && sortenAn() ? 'Samenkasten' : 'Sammlung') + '</button></div>';
+  if (typeof jahrPaar === 'function') h += jahrPaar(st.year);
+  h += '<div class="btnrow"><button class="btn" id="waSpring">Bis zum Frühling</button><button class="btn ghost" data-x="close">Noch etwas bleiben</button></div>';
+  modal(h, (el) => {
+    const bw = el.querySelector('#waWish'), bh = el.querySelector('#waHalt'), bs = el.querySelector('#waSam'), bsp = el.querySelector('#waSpring');
+    if (bw) bw.onclick = () => { zuDlg(); ACT.czWish(); };
+    if (bh) bh.onclick = () => { zuDlg(); haltDialog(); };
+    if (bs) bs.onclick = () => { zuDlg(); if (typeof sortenAn === 'function' && sortenAn() && typeof samDialog === 'function') samDialog(); else collAll(); };
+    if (bsp) bsp.onclick = () => { zuDlg(); if (typeof eveSet === 'function') eveSet(false); ACT.czYear(); };
+  });
+};
 const WISHK = kat('WISHK', ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N', 'A', 'H', 'V', 'I']);
 const wishOn = () => st.wish && st.wish.y === st.year ? st.wish : null;
 const wPlanned = (k) => cells.some((c) => c.plan.some((p) => p.k === k));
@@ -24489,7 +24673,7 @@ const nbKarren = (n) => { let i = 0; for (; i < n && schuttRest(); i++) { const 
 CMD.schenken = (id) => {
   const w = nbWunsch(); if (!w || w.q.id !== id || !nbHat(w)) return null;
   if (istKoch(w.k)) CMD.kochen(w.k.slice(2), true); else verbrauch(w.k, w.kg);
-  const f = nbSt(id).f + 1; st.nb = Object.assign({}, st.nb, { [id]: { f, l: tagNr(st.year, today()) + NBPAUSE, w: null, g: { k: w.k, y: st.year } } });
+  const f = nbSt(id).f + 1; st.nb = Object.assign({}, st.nb, { [id]: { f, l: tagNr(st.year, today()) + (REG.nbPause || NBPAUSE), w: null, g: { k: w.k, y: st.year } } });
   const i = NBDANK.indexOf(f), g = i >= 0 && w.q.dank[i]; if (g) nbDanke(g); goal('nachbar1'); if (nbListe().every((q) => nbSt(q.id).f > 0)) goal('nachbarn');
   JOUR.push({ t: 'note', y: st.year, d: today(), txt: w.q.n + ' bekam ' + nbWas(w) + (g ? ' und bedankt sich: ' + nbDankTxt(g) : '') + '.' }); save(); return { q: w.q, f, g: g || null };
 };
@@ -24500,7 +24684,7 @@ const nbSchenken = (id) => {
 const nbTag = (d) => {
   if (!nbListe().length) return; const t = tagNr(st.year, d), w = nbWunsch(); pachtTag();
   if (schuttAn() && !schuttRest() && t % SPERR === 0) { const m = matVon(); GARD.mat = Object.assign({}, m, { z: m.z + 10, b: m.b + 3 }); if (st.speed < 1) toast('Sperrmüll am Bordstein: 10 Ziegel und 3 Bretter sind noch gut.'); }
-  if (w) { if (t - tagNr(w.y, w.d) > NBWUNSCH) st.nb[w.q.id] = Object.assign({}, nbSt(w.q.id), { l: t + NBPAUSE, w: null }); }
+  if (w) { if (t - tagNr(w.y, w.d) > NBWUNSCH) st.nb[w.q.id] = Object.assign({}, nbSt(w.q.id), { l: t + (REG.nbPause || NBPAUSE), w: null }); }
   else if (d >= jt(120, 's') && d <= jt(310, 'a')) {
     const L = nbListe().filter((q) => nbDa(q) && nbSt(q.id).l <= t).map((q) => ({ q, k: nbKann(q, d), r: nbKochWunsch(q) })).filter((e) => e.k.length || e.r.length).sort((a, b) => nbSt(a.q.id).f - nbSt(b.q.id).f || nbSt(a.q.id).l - nbSt(b.q.id).l)[0];
     if (L) { const W = L.r.length && (t % 2 || !L.k.length) ? L.r.map((id) => 'r:' + id) : L.k, k = W[t % W.length]; st.nb = Object.assign({}, st.nb, { [L.q.id]: { ...nbSt(L.q.id), l: 0, w: { k, kg: istKoch(k) ? 1 : nbMenge(k), y: st.year, d } } }); if (Object.values(st.nb).every((e) => e.l === 0 || e.l > t + 1)) nbKommt(L.q); }
@@ -24828,7 +25012,7 @@ const samKnopf = (b, c, d, need, btn) => {
   const e = F.find((q) => q.c.plan[q.i].sa != null) || F[0], p = e.c.plan[e.i]; if (p.sa != null) return btn('sam', samGeerntet(e.c, p) ? 'Samen geerntet' : 'Trägt Samen', UIC.ertragMit, true, samGeerntet(e.c, p), samGeerntet(e.c, p) ? '' : 'bis ' + fmt(samReif(p)));
   const f = F.find((q) => !samNein(q.c, q.i, d)); return f ? btn('sam', 'Für Samen', UIC.ertragMit, false, false, 'stehen lassen') : '';
 };
-const samCare = (b) => { const d = Math.floor(st.day); if (samBereit(d).some((e) => e.c.b === b)) { samErnten(); return; } const F = [cells[st.sel]].concat(b.cells).map((c) => ({ c, i: phaseIdx(c, d) })).filter((e) => e.i >= 0), an = F.find((e) => e.c.plan[e.i].sa != null && !samGeerntet(e.c, e.c.plan[e.i])), f = F.find((e) => !samNein(e.c, e.i, d)); if (an) { CMD.samWeg(an.c.k, an.i); undoToast('Diese Pflanzen kommen wieder in den Korb.'); renderPanel(); } else if (f) samLass(f.c, f.i); };
+const samCare = (b) => { const d = Math.floor(st.day); if (samBereit(d).some((e) => e.c.b === b)) { samErnten(); return; } const F = [cells[st.sel]].concat(b.cells).map((c) => ({ c, i: phaseIdx(c, d) })).filter((e) => e.i >= 0), an = F.find((e) => e.c.plan[e.i].sa != null && !samGeerntet(e.c, e.c.plan[e.i])), f = F.find((e) => !samNein(e.c, e.i, d)); if (an) { CMD.samWeg(an.c.k, an.i); undoToast('Diese Pflanzen kommen wieder in den Korb.'); renderPanel(); } else if (f) { if (isCozy() && typeof forkDialog === 'function') forkDialog('sam', () => samLass(f.c, f.i), () => toast('Alles bleibt für den Korb und die Küche.')); else samLass(f.c, f.i); } };
 const mTxt = (m) => (Math.round(m * 10) / 10).toString().replace('.', ',') + ' m';
 CMD.steine = (d = today()) => { if (!mauernAn() || steinNein(d)) return false; const M = mauerV(); M.s = +Math.min(STEINVOLL, M.s + STEINFUHRE).toFixed(1); M.c = tagNr(st.year, d); save(); return true; };
 const mauerOrt = () => ({ x: 1.2, z: -0.2 - GARD.lawn.d / 2 + 0.7, look: { x: 1.2, z: -0.2 - GARD.lawn.d / 2 } });
@@ -25530,7 +25714,12 @@ const mintSpread = (y) => {
 const checkDaily = (d) => {
   if (!SIM) return;
   const hk = harvestByK(cells, NSTART, d), tot = Object.values(hk).reduce((s, v) => s + v, 0);
-  Object.keys(hk).forEach((k) => { if (CROP[k] && hk[k] > 0.02) { if (!st.seeds[k]) { st.seeds[k] = st.year; toast('Neu in deiner Samensammlung: ' + nmK(k)); } else { st.seedGen = st.seedGen && typeof st.seedGen === 'object' ? st.seedGen : {}; const g = st.seedGen[k] || [st.seeds[k], 1]; if (st.year > g[0]) st.seedGen[k] = [st.year, g[1] + 1]; } } });
+  const ownHk = {}, ownL = typeof ownPicks === 'function' ? ownPicks().filter((p) => (p.y || Y0) === st.year) : [];
+  ownL.forEach((p) => { ownHk[p.k] = (ownHk[p.k] || 0) + p.kg; });
+  const ownTot = Object.values(ownHk).reduce((s, v) => s + v, 0);
+  const ownAct = (ts) => ACTS.some((e) => !e.nb && ts.includes(e.t));
+  const ownAny = ownTot > 0.01 || ACTS.some((e) => !e.nb && (e.y || Y0) === st.year);
+  Object.keys(ownHk).forEach((k) => { if (CROP[k] && ownHk[k] > 0.02) { if (!st.seeds[k]) { st.seeds[k] = st.year; toast('Neu in deiner Samensammlung: ' + nmK(k)); } else { st.seedGen = st.seedGen && typeof st.seedGen === 'object' ? st.seedGen : {}; const g = st.seedGen[k] || [st.seeds[k], 1]; if (st.year > g[0]) st.seedGen[k] = [st.year, g[1] + 1]; } } });
   { const b0 = st.beob && typeof st.beob === 'object' ? st.beob : (st.beob = {}), di = dI(d);
     if (!b0.blight && cells.some((c) => c.hs[di] > 0.03)) b0.blight = st.year;
     if (!b0.drought && cells.some((c) => wAt(c, d) < 0.28)) b0.drought = st.year;
@@ -25540,23 +25729,34 @@ const checkDaily = (d) => {
     if (!e0.bluete && cells.some((c) => blooms(c, d))) { e0.bluete = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erste Blüte des Jahres im Garten.' }); }
     if (!e0.regen && WX.rain[di] >= 3) { e0.regen = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erster kräftiger Regen des Jahres.' }); }
     if (!e0.frost && WX.tmin[di] < 0) { e0.frost = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erster Frosttag des Jahres.' }); }
-    if (!e0.beere && tot > 0.02) { e0.beere = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erste eigene Ernte des Jahres.' }); } }
-  cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k]) st.seeds[p.k] = st.year; }));
-  if (tot > 0.05) goal('ernte1'); if ((hk.T || 0) > 0.05) goal('tomate'); if (tot >= 10) goal('kg10'); if (tot >= 40) goal('kg40');
-  const dd = dI(d); if (d > seas('tonneZielVon') && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd]) goal('tonne');
-  if (cells.filter((c) => blooms(c, d)).length >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel'); if (titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) goal('meisen');
+    if (!e0.beere && tot > 0.02) { e0.beere = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erste Ernte reif im Garten.' }); }
+    if (!e0.igel && st.hedgehog) { e0.igel = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Ein Igel war heute im Garten unterwegs.' }); }
+    if (!e0.meisen && titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) { e0.meisen = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Meisen ziehen Junge im Nistkasten auf.' }); } }
+  if (ownAny) cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k] && ownAct(['plant', 'water', 'comp'])) st.seeds[p.k] = st.year; }));
+  if (ownTot > 0.05) goal('ernte1'); if ((ownHk.T || 0) > 0.05) goal('tomate'); if (ownTot >= 10) goal('kg10'); if (ownTot >= 40) goal('kg40');
+  const dd = dI(d); if (d > seas('tonneZielVon') && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd] && (ownAct(['water']) || !!GARD.tank2)) goal('tonne');
+  if (cells.filter((c) => blooms(c, d)).length >= 6 && ownAny) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog && ownAct(['pile'])) goal('igel'); if (titsOn() && d >= seas('brutVon') && d <= seas('brutBis') && ownAct(['nest'])) goal('meisen');
   if (Object.keys(st.seeds).length >= 8) goal('samen');
-  if (thRinnen().length) goal('gh_rinne'); if (BEDS.some((b) => b.arm)) goal('gh_arm'); if (ACTS.some((e) => e.t === 'hummel')) goal('gh_hummel');
-  if (d >= seas('winterfestVon') && winterList(d).every((x) => x[1])) goal('winterfest');
-  if (fruitTo(d) > 0.2) goal('obst1');
+  if (thRinnen().length) goal('gh_rinne'); if (BEDS.some((b) => b.arm)) goal('gh_arm'); if (ACTS.some((e) => !e.nb && e.t === 'hummel')) goal('gh_hummel');
+  if (d >= seas('winterfestVon') && winterList(d).every((x) => x[1]) && ownAny) goal('winterfest');
+  const obstKs = typeof OBST !== 'undefined' ? new Set(Object.values(OBST).map((o) => o.k)) : null;
+  if (ownL.some((p) => obstKs && obstKs.has(p.k))) goal('obst1');
   GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const okG = r.graft.filter((q) => q.ok && q.show <= d); if (okG.length) goal('veredelt'); const vs = new Set(t.s.G.filter((g) => g.L > 0.2).map((g) => g.v)); okG.forEach((q) => vs.add(q.v)); if (vs.size >= 3) goal('familie'); vs.forEach((v) => { if (!st.reiser[v]) st.reiser[v] = st.year; }); });
 };
+let collShowAll = false;
 const collAll = () => {
   const ks = ORDALL.filter((k) => CROP[k] && kultListe().includes(k)), got = ks.filter((k) => st.seeds[k]);
-  let h = '<div class="kicker">' + got.length + ' von ' + ks.length + ' Kulturen · ' + Object.keys(st.goals).length + ' von ' + GOALS.length + ' Zielen</div><h2 id="dlgT">Samensammlung und Ziele</h2><div class="seeds">';
-  ks.forEach((k) => { const has = st.seeds[k], gen = has && st.seedGen && st.seedGen[k] ? st.seedGen[k][1] : 1, c = CROP[k], w = WIN[k]; h += '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><b>' + (has ? c.n : '???') + '</b>' + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>Licht: ' + (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten') + '</span><span>' + (SEEDNOTE[k] || '') + '</span>' + (VAR[k] ? '<span class="vnote">Neue Sorten: ' + VAR[k].map((v) => v.n.replace(/^[^‚]*‚|‘$/g, '')).join(', ') + '</span>' : '') + '<em>' + (gen > 1 ? 'Eigene Saat · ' + gen + '. Gen.' : 'seit ' + has) + '</em>' : '<span>noch nicht geerntet</span>' + (VAR[k] ? '<span>Die Samentüte bringt ' + VAR[k].length + ' neue ' + (VAR[k].length > 1 ? 'Sorten' : 'Sorte') + '</span>' : '')) + '</div>'; });
-  h += '</div><div class="btnrow"><button class="btn ghost" data-act="gaeste">Aus deinen anderen Gärten</button></div>' + reiserBank() + '<h3>Ziele</h3><ul class="czQ ch">' + GOALS.map((g) => czGoalLi(g[0])).join('') + '</ul>';
-  modal(h);
+  const lay = st.year === Y0 && !collShowAll;
+  const showKs = lay ? got : ks;
+  const chIds = typeof CZCH !== 'undefined' && typeof czChapter === 'function' ? (CZCH[czChapter(st.day)] || ['', []])[1].filter((id) => typeof czGoal === 'function' && czGoal(id)) : [];
+  const showGs = lay ? [...new Set(chIds.concat(Object.keys(st.goals)))].map((id) => GOALS.find((g) => g[0] === id)).filter(Boolean) : GOALS;
+  let h = '<div class="kicker">' + got.length + ' von ' + ks.length + ' Kulturen · ' + Object.keys(st.goals).length + ' von ' + GOALS.length + ' Zielen</div><h2 id="dlgT">Samensammlung und Ziele</h2>';
+  if (lay) h += '<div class="note">Im ersten Jahr zeigen wir deine entdeckten Kulturen und die Ziele dieses Abschnitts. Alles andere liegt bereit.</div>';
+  h += '<div class="seeds">';
+  showKs.forEach((k) => { const has = st.seeds[k], gen = has && st.seedGen && st.seedGen[k] ? st.seedGen[k][1] : 1, c = CROP[k], w = WIN[k]; h += '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><b>' + (has ? c.n : '???') + '</b>' + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>Licht: ' + (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten') + '</span><span>' + (SEEDNOTE[k] || '') + '</span>' + (VAR[k] ? '<span class="vnote">Neue Sorten: ' + VAR[k].map((v) => v.n.replace(/^[^‚]*‚|‘$/g, '')).join(', ') + '</span>' : '') + '<em>' + (gen > 1 ? 'Eigene Saat · ' + gen + '. Gen.' : 'seit ' + has) + '</em>' : '<span>noch nicht geerntet</span>' + (VAR[k] ? '<span>Die Samentüte bringt ' + VAR[k].length + ' neue ' + (VAR[k].length > 1 ? 'Sorten' : 'Sorte') + '</span>' : '')) + '</div>'; });
+  h += '</div>' + (lay && !showKs.length ? '<div class="note">Sobald du deine erste Pflanze erntest, erscheint sie hier.</div>' : '');
+  h += '<div class="btnrow">' + (lay ? '<button class="btn ghost" id="collToggleAll">Alle ' + ks.length + ' Sorten und ' + GOALS.length + ' Ziele</button>' : '') + '<button class="btn ghost" data-act="gaeste">Aus deinen anderen Gärten</button></div>' + reiserBank() + '<h3>' + (lay ? 'Ziele dieses Abschnitts' : 'Ziele') + '</h3><ul class="czQ ch">' + showGs.map((g) => czGoalLi(g[0])).join('') + '</ul>';
+  modal(h, (el) => { const b = el.querySelector('#collToggleAll'); if (b) b.onclick = () => { collShowAll = true; collAll(); }; });
 };
 ACT.coll = () => (isCozy() ? czColl() : collAll());
 ACT.collAll = () => collAll();
@@ -27665,7 +27865,7 @@ const startMow = () => {
 const MOWH = 0.55; // ab dieser mittleren Höhe schlägt die Figur das Mähen vor
 const mowCard = () => (isCozy() && MEAD.mesh && !FIG.mow && meadowAvg() > MOWH && (kraut() ? st.day > KRAUT.bluete[1] && st.day < 300 : st.day > jt(100, 's') && st.day < jt(310, 'a')) ? '<div class="czCard mow"><span class="czIco">' + mowIco + '</span><p>' + WTXT().hoch + '<small>' + WTXT().wahl + '</small></p>' + tunKnopf(WTXT().kurz, 'data-act="czMow"') + '</div>' : '');
 const mowIco = '<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 26c2-6 3-12 3-16M9 26c1-5 3-9 6-12M14 26c0-4 1-8 1-13M19 26c1-5 3-8 6-10M24 26c0-3 1-6 3-8" stroke="' + UIC.iconGras + '" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="15" cy="12" r="2.4" fill="' + UIC.iconBluete + '"/><circle cx="25" cy="15" r="2" fill="' + UIC.iconWeiss + '"/></svg>';
-ACT.czMow = () => { if (startMow()) renderPanel(); };
+ACT.czMow = () => { const run = () => { if (startMow()) renderPanel(); }; if (isCozy() && !FIG.mow && typeof forkDialog === 'function') forkDialog('mow', run, () => toast('Die Wiese bleibt wild und blüht weiter.')); else run(); };
 const mausName = (h) => {
   if (h.k === 'obj') { const f = objDef(h.ref.k); return f ? f.t : ''; }
   if (h.k === 'figur') return chrNow().name;

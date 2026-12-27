@@ -344,6 +344,17 @@ Reconciles this review with an independent second audit of `v0.102` (`b5ad927`),
 - **B8 (`12a-zeit.js:4,102`):** Header comment contradicted `gabEs()` default (`true` when missing, caught by `check-regions.js`). *(Fixed in Wave A.)*
 - **Note on `gstufe()` (`12d-stufen.js:36`):** Jumping Year 1 → Level 2 in Year 2 is *intentional* per roadmap S3 (`Planen` by Year 2 at latest, verified by `tests/stufen.spec.js:23`). With **1b**, real gardeners no longer wait until Year 2.
 
+### Wave B implementation (`E45`, 27 Dec 2026)
+
+- **D4 (`88-sammeln.js`):** Passive observations (`igel`, `meisen`, first bloom/rain/frost/harvest) log as `JOUR` diary entries; goals and discovered seeds require real player actions/picks. Verified: an untouched full year in `sued` yields `0` goals and `0` seeds before year-end (`["jahr2"]` after `newYear`).
+- **D5 (`83-cozy.js`, `shell.html`):** First-sowing & default view shows **3 packets, 3 distinct reasons** (*Zuverlässig*, *Für dein Ziel* / *Bodenpfleger*, *Für die Küche*) with inline SVG plant illustrations (`pkBild`), qualitative trait chips (no stars), prioritizing iconic veggies on first sowing; full list & stars stay behind `"Alle N Tüten"`.
+- **D7 (`85-spass.js`, `shell.html`):** First harvest of each crop per season shows a non-blocking 5-second floating strip (`#ernteWahl`) with smart highlight (`Samen` heirloom / `Kochen` cookable / `Korb`) defaulting safely to `Korb`.
+- **D8/D16 (`85-spass.js`, `81-baum-panel.js`, `83-cozy.js`, `85z7-sorten.js`, `93-wiese.js`):** `"Alles pflegen"` visibly walks stop-by-stop (≤6 stops, interruptible via `"Stopp"`) and excludes `FORK_RE` (`/^(T:thin|duenn|cut|fleece|sam)/`). All 6 ecological forks (`thin`, `cut`, `bolt`, `fleece`, `mow`, `sam`) are wired with gentle two-choice Cozy dialogs keeping existing defaults intact (`tests/vergleich-sued.json` untouched).
+- **D9 (`83-cozy.js`):** Hide `'Schnecken sammeln'` on empty beds; fresh-sown beds say `'Frisch gesät: gleich gießen.'`; rename `'Weniger'` / `'Mehr'` → `'Weniger zeigen'` / `'Mehr Handgriffe'`.
+- **D14 (`83-cozy.js`, `85-spass.js`):** `"Winterabend am Tisch"` (`ACT.winterAbend`) offered alongside quick `"Bis zum Frühling"` skip, with warm dusk lighting, wishes, preserves, seed box/collection, and summer comparison.
+- **D18 (`88-sammeln.js`):** `collAll()` layers Year 1 to discovered seeds + active chapter goals behind `"Alle N Sorten und M Ziele"` (full categorized list remains in Gartenbuch).
+- **D17 (`tools/region-schema.js`, `85z4-nachbarn.js`, `15-region-{sued,lig,jp,is,xoc,nyc,wid}.js`):** Added optional `nbPause` (27d quiet cadence on `sued`, `lig`, `jp`, `is`; explicit 9d preserved on `nyc`, `xoc`, `wid`), 2 localized quiet neighbors + `erinnern` lines in `sued` (Helga, Jonas), `lig` (Nonna Lina, Marco), `jp` (Sato-san, Yui), and `is` (Sigríður, Jón), plus Nahuatl `erinnern` in `xoc`.
+
 ---
 
 ## Sources

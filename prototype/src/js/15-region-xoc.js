@@ -231,6 +231,7 @@ wege: [
     tzoalli: [['150 g gepuffter Amaranth', '150 ml Agavensirup', '3 EL geröstete Kürbiskerne', '1 Prise Salz'],
       ['Sirup mit dem Salz bei mittlerer Hitze etwa acht Minuten einkochen, bis ein Tropfen im kalten Wasser fest wird. Vorsicht, er ist sehr heiß.', 'Vom Herd nehmen und Amaranth und Kerne unterrühren.', 'In eine mit Backpapier ausgelegte Form fest andrücken.', 'Noch lauwarm in Riegel schneiden und auskühlen lassen.'], 'directoalpaladar.com, mexconnect.com']
   },
+  nbPause: 9,
   nachbarn: [
     { id: 'teyacapan', n: 'Teyacapan', wer: 'Weberin vom Streifen gegenüber', ab: 0, mag: ['đ', 'ź', 'ĉ', 'õ'], t: 'Sie webt Baumwolle am Gürtelwebstuhl und stellt sich gern eine Blume daneben. Der Name heißt: die Erstgeborene.',
       dank: [{ art: 'samen', k: 'đ' }, { art: 'schlamm', n: 1 }, { art: 'schlamm', n: 2 }],
@@ -253,6 +254,7 @@ wege: [
       say: { gruss: ['Xihuallauh, onca tamalli!', 'Moztla tianquiztli.', 'Totonqui tamalli!'], wunsch: ['Nicnequi in tomatl.', 'Onca quilitl?'], danke: ['Tlazocamati! Xitlacua!', 'Cenca huelic in tamalli yez.'] },
       chr: { skin: 3, hair: 1, hairC: 0, topArt: 'hemd', top: 5, over: 'huipil', overC: 2, pants: 'rock', pantsC: 5 } }
   ],
+  erinnern: { satz: ['Niquilnamiqui mo{k}!', 'Cenca huelic catca mo{k}!', 'Aic niquilcahua mo{k}.'], gericht: 'tlacual', wort: { T: 'xitomatl', é: 'chilli', õ: 'tomatl', B: 'etl', l: 'elotl', Q: 'ayohtli', đ: 'xochitl', ź: 'xochitl', ĉ: 'xochitl', ã: 'huauhtli', ë: 'epazotl', p: 'nochtli', ì: 'camohtli', ç: 'chayohtli', ŕ: 'quilitl' } },
   bloomMsg: { T: 'Ye cueponi in xitomatl!', é: 'Ye cueponi in chilli.', õ: 'Ye cueponi in tomatl.', B: 'Ye cueponi in etl.', l: 'Ye miahuati in centli!', Q: 'Coztic xochitl!', đ: 'Cenca huey xochitl!', ć: 'Coztic, coztic!', ĉ: 'Ye cueponi in xochitl!', ź: 'Miec xochitl!', ñ: 'Xiquitta, quen huey!', ï: 'Texotic xochitl.', p: 'Ye cueponi in nopalli!' },
   goals: [
     ['schlamm1', 'Schwarzes Gold', 'Den ersten Schlamm aus dem Kanal geschöpft'],

@@ -109,6 +109,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `nachbarn` | freiwillig | Feste Nachbarn (`28t-nachbarn.js`): wer sie sind, ab wie vielen Beeten sie kommen, was sie sich wünschen, was sie nach 1, 3 und 6 Geschenken mitbringen, was sie in der Landessprache sagen |
+| `nbPause` | freiwillig | Ruhezeit in Tagen zwischen zwei Nachbarwünschen (Standard: `NBPAUSE` = 9 Tage; ruhige Regionen nutzen 27) |
 
 ### Pflanzen
 | Feld | Pflicht | Bedeutung |

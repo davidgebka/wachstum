@@ -192,7 +192,7 @@ ACT.tGrp = (el) => { tGrp = +el.dataset.g; if (tCut && tCut.k !== 'ws' && tCut.k
 ACT.tCut = (el) => { tCut = { k: el.dataset.k, g: +el.dataset.g }; if (tCut.g >= 0) tGrp = tCut.g; renderPanel(); };
 ACT.tCutX = () => { tCut = null; renderPanel(); };
 ACT.tCutDo = () => { const t = treeSel(); if (!t || !tCut) return; const c = tCut; if (CMD.tact('cut', t.id, { g: c.g, k: c.k })) { tCut = null; figDo(treeSpot(t), 'kneel', TLINE.cut, null, 'Tcut'); toast(CUTK[c.k][0] + ': erledigt'); } };
-ACT.tAct = (el) => { const t = treeSel(), k = el.dataset.t; if (!t || el.getAttribute('aria-pressed') === 'true') return; if (CMD.tact(k, t.id, {})) figDo(treeSpot(t), POSE[k === 'waterT' ? 'water' : 'kneel'], TLINE[k], null, 'T' + k); };
+ACT.tAct = (el) => { const t = treeSel(), k = el.dataset.t; if (!t || el.getAttribute('aria-pressed') === 'true') return; const run = () => { if (CMD.tact(k, t.id, {})) figDo(treeSpot(t), POSE[k === 'waterT' ? 'water' : 'kneel'], TLINE[k], null, 'T' + k); }; if (k === 'thin' && isCozy() && typeof forkDialog === 'function') forkDialog('thin', run, () => toast('Die Früchte bleiben dran — mehr Gewicht, etwas kleiner.')); else run(); };
 ACT.tUn = (el) => CMD.untact(el.dataset.t, el.dataset.tr, +el.dataset.d, el.dataset.g === '' ? null : +el.dataset.g, el.dataset.k || null, el.dataset.v || null);
 ACT.tStruct = (el) => { if (el.dataset.k === 'nest' && GARD.ups && GARD.ups.bench) { CMD.craft('nest'); toast('An der Werkbank entsteht ein Nistkasten: zwei Tage, dann hängt er am Baum.'); renderPanel(); return; } CMD.structure(el.dataset.k); };
 ACT.tGv = (el) => { tGv = el.value; renderPanel(); };

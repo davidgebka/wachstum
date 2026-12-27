@@ -251,6 +251,19 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .pks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1.5px solid var(--rand);border-radius:var(--e-knopf) var(--e-knopf) var(--e-karte) var(--e-karte);background:var(--karte);padding:0 9px 9px;overflow:hidden;min-height:92px}
 .pk i{display:block;height:24px;margin:0 -9px 3px;align-self:stretch;background:var(--c);border-bottom:3px dotted rgba(255,255,255,.55)}
+.pkPic{display:block;width:100%;height:52px;margin:2px 0;object-fit:contain;background:color-mix(in srgb,var(--c) 12%,var(--karte));border-radius:var(--e-karte);padding:3px}
+.pks3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.pk3 .pkGrund{font-size:var(--s-klein);font-weight:800;color:var(--ok);letter-spacing:.02em;padding-top:6px}
+.pkChips{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
+.pkChip{font-size:var(--s-klein);font-weight:600;padding:1px 6px;border-radius:var(--e-rund);background:var(--soft);color:var(--ink)}
+.pkChip.g{background:color-mix(in srgb,var(--ok) 18%,var(--karte))}.pkChip.r{background:color-mix(in srgb,var(--haupt) 16%,var(--karte))}.pkChip.t{background:color-mix(in srgb,var(--wahl) 18%,var(--karte))}
+#ernteWahl{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:24;background:var(--panel);border:2px solid var(--rand);border-radius:var(--e-karte);padding:8px 12px 10px;display:flex;flex-direction:column;gap:6px;max-width:calc(100vw - 24px);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.14)}
+#ernteWahl span{font-size:var(--s-neben);font-weight:600}
+#ernteWahl .ewB{display:flex;gap:6px;flex-wrap:wrap}
+#ernteWahl button{height:34px;padding:0 12px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-weight:800;font-size:var(--s-neben)}
+#ernteWahl button.hi{border-color:var(--ok);background:var(--ok);color:var(--on-ok)}
+#ernteWahl .ewBar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ok);transform-origin:left;animation:ewCount 5s linear forwards}
+@keyframes ewCount{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .pk b{font-size:var(--s-text);font-weight:800;line-height:1.15}
 .pkN{font-size:var(--s-klein);color:var(--mute);font-weight:600}.pkG{font-size:var(--s-klein);color:var(--ok);font-weight:800}.pkB{font-size:var(--s-klein);color:var(--eilt);font-weight:800}
 .czGrid{display:grid;gap:4px}

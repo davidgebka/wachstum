@@ -626,6 +626,18 @@ wege: [
     craft_nest: ['Foro da 28 mm, perfetto per le cince.'],
     fish_feed: ['Basta un pizzico.']
   },
+  nbPause: 27,
+  nachbarn: [
+    { id: 'lina', n: 'Nonna Lina', wer: 'Nachbarin von der oberen Terrasse, kennt jedes Wildkraut', ab: 2, mag: ['T', 'b', 'a'], t: 'Nonna Lina trocknet Kräuter über dem Steinbogen und hat immer einen ruhigen Satz für heiße Nachmittage.',
+      dank: [{ art: 'samen', k: 'b' }, { art: 'samen', k: 'f' }, { art: 'samen', k: 'o' }],
+      say: { gruss: ['Ciao! Che bel profumo di basilico.', 'L’orto sulla fascia è sempre più bello.', 'Con questo sole i pomodori cantano.'], wunsch: ['Avresti un po’ di basilico o pomodori maturi per il pesto?', 'Un carciofo fresco sarebbe una meraviglia oggi.'], danke: ['Grazie mille! Questo sì che sa di casa.', 'Ti porto i miei semi migliori la prossima volta.'] },
+      chr: { skin: 2, hair: 4, hairC: 4, glasses: 'rund', topArt: 'hemd', top: 0, pants: 'rock', pantsC: 2 } },
+    { id: 'marco', n: 'Marco', wer: 'Nachbar vom Weg zum Meer, mag schlichte Sommerküche', ab: 3, mag: ['Y', 'U', 'e'], t: 'Marco kommt auf dem Rückweg vom Hafen vorbei und schätzt Schatten, kühles Wasser und gute Zucchini.',
+      dank: [{ art: 'samen', k: 'Y' }, { art: 'samen', k: 'W' }, { art: 'samen', k: 'M' }],
+      say: { gruss: ['Buongiorno! Che aria dal mare stamattina.', 'Stanno crescendo bene le zucchine!', 'Piano piano si fa tutto.'], wunsch: ['Hai qualche zucchina o melanzana per la cena?', 'Un cetriolo fresco dopo il caldo ci starebbe proprio bene.'], danke: ['Che bontà, grazie!', 'Domani ti lascio qualche seme vicino al muretto.'] },
+      chr: { skin: 2, hair: 1, hairC: 0, topArt: 'tee', top: 1, pants: 'shorts', pantsC: 0 } }
+  ],
+  erinnern: { satz: ['I tuoi {k} dell’anno scorso erano indimenticabili.', 'Ricordo ancora il profumo dei tuoi {k}!', 'Nessuno sul poggio ha {k} come i tuoi.'], gericht: 'piatti', wort: { T: 'pomodori', b: 'basilico', a: 'carciofi', Y: 'zucchine', U: 'cetrioli', e: 'melanzane' } },
   treeSay: { avocado: 'L\'avocado', capulin: 'Il capulin', pfirsich: 'Il pesco', maulbeere: 'Il gelso', banane: 'Il banano', kaki: 'Il cachi', yuzu: 'Lo yuzu', ume: 'L\'ume', zwetschge: 'Il prugno', apfel: 'Il melo', kirsche: 'Il ciliegio', olive: 'L\'ulivo', feige: 'Il fico', zitrone: 'Il limone', birne: 'Il pero' }, beetDe: { 'Basilico & Pomodori': 'Basilikum & Tomaten', 'Carciofi & Zucchini': 'Artischocken & Zucchini', 'Erbe & Carciofi': 'Kräuter & Artischocken' }, bedSay: 'L\'aiuola «{x}»', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'ha sete.', cold: 'ha freddo in fiore.', bloom: 'è in fiore!', heavy: 'è troppo carico.', sick: 'ha la ticchiolatura.', ripe: 'è pieno di frutti maturi!', dense: 'ha la chioma troppo fitta.' },
   moodLine: { dry: 'ha sete.', hungry: 'ha fame.', sick: 'sembra malata.', aphid: 'ha gli afidi.', cold: 'ha freddo.', hurt: 'rosicchiata dalle lumache.', pee: 'sa di cane.', ripe: 'è matura!' },

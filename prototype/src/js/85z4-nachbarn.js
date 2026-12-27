@@ -47,7 +47,7 @@ const nbKarren = (n) => { let i = 0; for (; i < n && schuttRest(); i++) { const 
 CMD.schenken = (id) => {
   const w = nbWunsch(); if (!w || w.q.id !== id || !nbHat(w)) return null;
   if (istKoch(w.k)) CMD.kochen(w.k.slice(2), true); else verbrauch(w.k, w.kg);
-  const f = nbSt(id).f + 1; st.nb = Object.assign({}, st.nb, { [id]: { f, l: tagNr(st.year, today()) + NBPAUSE, w: null, g: { k: w.k, y: st.year } } });
+  const f = nbSt(id).f + 1; st.nb = Object.assign({}, st.nb, { [id]: { f, l: tagNr(st.year, today()) + (REG.nbPause || NBPAUSE), w: null, g: { k: w.k, y: st.year } } });
   const i = NBDANK.indexOf(f), g = i >= 0 && w.q.dank[i]; if (g) nbDanke(g); goal('nachbar1'); if (nbListe().every((q) => nbSt(q.id).f > 0)) goal('nachbarn');
   JOUR.push({ t: 'note', y: st.year, d: today(), txt: w.q.n + ' bekam ' + nbWas(w) + (g ? ' und bedankt sich: ' + nbDankTxt(g) : '') + '.' }); save(); return { q: w.q, f, g: g || null };
 };
@@ -59,7 +59,7 @@ const nbSchenken = (id) => {
 const nbTag = (d) => {
   if (!nbListe().length) return; const t = tagNr(st.year, d), w = nbWunsch(); pachtTag();
   if (schuttAn() && !schuttRest() && t % SPERR === 0) { const m = matVon(); GARD.mat = Object.assign({}, m, { z: m.z + 10, b: m.b + 3 }); if (st.speed < 1) toast('Sperrmüll am Bordstein: 10 Ziegel und 3 Bretter sind noch gut.'); }
-  if (w) { if (t - tagNr(w.y, w.d) > NBWUNSCH) st.nb[w.q.id] = Object.assign({}, nbSt(w.q.id), { l: t + NBPAUSE, w: null }); }
+  if (w) { if (t - tagNr(w.y, w.d) > NBWUNSCH) st.nb[w.q.id] = Object.assign({}, nbSt(w.q.id), { l: t + (REG.nbPause || NBPAUSE), w: null }); }
   else if (d >= jt(120, 's') && d <= jt(310, 'a')) {
     const L = nbListe().filter((q) => nbDa(q) && nbSt(q.id).l <= t).map((q) => ({ q, k: nbKann(q, d), r: nbKochWunsch(q) })).filter((e) => e.k.length || e.r.length).sort((a, b) => nbSt(a.q.id).f - nbSt(b.q.id).f || nbSt(a.q.id).l - nbSt(b.q.id).l)[0];
     if (L) { const W = L.r.length && (t % 2 || !L.k.length) ? L.r.map((id) => 'r:' + id) : L.k, k = W[t % W.length]; st.nb = Object.assign({}, st.nb, { [L.q.id]: { ...nbSt(L.q.id), l: 0, w: { k, kg: istKoch(k) ? 1 : nbMenge(k), y: st.year, d } } }); if (Object.values(st.nb).every((e) => e.l === 0 || e.l > t + 1)) nbKommt(L.q); }
