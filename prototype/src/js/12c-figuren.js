@@ -18,13 +18,15 @@ const regFigMerken = () => { if (typeof PROFILE !== 'undefined' && st.figId) { P
 const regFigDialog = () => {
   if (typeof modal !== 'function' || typeof chrRandom !== 'function') return;
   const cur = Object.assign({}, chrNow()), opts = [cur];
+  const curFig = Array.isArray(st.figs) ? st.figs.find((f) => f.id === st.figId) : null;
+  const isVisitor = !!(curFig && curFig.r && curFig.r !== REGK);
   for (let i = 0; i < 40 && opts.length < 3; i++) {
     const n = chrNameNeu(cur.name);
     if (i > 30 || !opts.some((f) => f.name === n)) opts.push(sanChr(chrRandom(n, true)));
   }
   const h = '<h2 id="dlgT">Wer gärtnert hier?</h2>'
     + '<p class="note">Du bist in <b>' + esc(REG.n) + '</b>. Nimm deine Figur mit oder fang mit jemandem aus der Gegend an. Alle bleiben im Freundschaftsbuch.</p>'
-    + '<div class="tourF">' + opts.map((f, i) => '<button data-rf="' + i + '" aria-pressed="' + (i === 0) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + (i === 0 ? ' (zu Besuch)' : '') + '</small></button>').join('')
+    + '<div class="tourF">' + opts.map((f, i) => '<button data-rf="' + i + '" aria-pressed="' + (i === 0) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + (i === 0 && isVisitor ? ' (zu Besuch)' : '') + '</small></button>').join('')
     + '<button data-rf="9"><i>' + (typeof chrIc !== 'undefined' ? chrIc.hemd : '') + '</i><small>Selbst gestalten</small></button></div>';
   modal(h, (el) => {
     el.querySelectorAll('[data-rf]').forEach((b) => {
@@ -46,6 +48,8 @@ const regFigMaybe = () => {
   if (typeof window === 'undefined' || typeof dlg === 'undefined' || window.__testAlles || !isCozy() || st.tour !== 1 || tourI >= 0 || dlg.open || !st.figs || !st.figs.length) return;
   PROFILE.regFig = PROFILE.regFig || {};
   if (PROFILE.regFig[REGK]) return;
+  const curFig = st.figs.find((f) => f.id === st.figId);
+  if (curFig && curFig.r === REGK) { PROFILE.regFig[REGK] = curFig.id; return; }
   PROFILE.regFig[REGK] = st.figId || 1;
   setTimeout(() => { if (!dlg.open && tourI < 0) regFigDialog(); }, 1600);
 };
