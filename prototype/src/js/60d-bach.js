@@ -32,35 +32,40 @@ const bachRandBuild = () => {
   const sn = wxNow.cover > 0.18 ? 1 : 0, d = Math.floor(st.day), pz = sn ? 'win' : d < 145 ? 'spr' : d < 245 ? 'sum' : d < 310 ? 'aut' : 'win';
   const key = GEL.bach && !GEL.terrasse ? [LAWN.w, LAWN.d, GARD.ost || 0, pz, st.roots].join('|') : '';
   if (key === bachRandK) return; bachRandK = key; teileWeg(bachRandG); if (!key || st.roots) return;
-  const L = LAWN, F = STYLE.topf, M = 5, x0 = -L.w / 2, x1 = L.w / 2, z0 = L.z - L.d / 2, z1 = L.z + L.d / 2, T = bauTeile(bachRandG), rnd = kroneRnd(319);
-  // Nordrand: ruhiger Waldboden, Zeder-/Buchen-Silhouetten und weiterlaufendes Bachbett
-  T.kasten(L.w + 2, 0.08, M, (sn ? F.schnee : F.waldgruen) + '|0.86', 0, -0.06, z0 - M / 2);
+  const L = LAWN, F = STYLE.topf, M = 5, W = GEL.veranda ? 4.4 : 1.0, x0 = -L.w / 2, x1 = L.w / 2, xMin = x0 - W, xMax = x1 + 1.2, spanW = xMax - xMin, cxAll = (xMin + xMax) / 2, z0 = L.z - L.d / 2, z1 = L.z + L.d / 2, T = bauTeile(bachRandG), rnd = kroneRnd(319);
+  // Fester Boden unter dem Bauernhaus (Westseite) bündig zwischen Nordwald und Reisfeldern
+  if (GEL.veranda) {
+    T.kasten(W + 0.2, 0.24, L.d + 0.4, (sn ? F.schnee : F.waldgruen) + '|0.86', x0 - W / 2, -0.14, L.z);
+    T.kasten(W - 0.1, 0.05, L.d - 0.1, (sn ? F.schnee : F.schiefer) + '|0.84', x0 - W / 2, -0.015, L.z);
+  }
+  // Nordrand: ruhiger Waldboden (bis hinter das Bauernhaus), Zeder-/Buchen-Silhouetten und weiterlaufendes Bachbett
+  T.kasten(spanW, 0.2, M, (sn ? F.schnee : F.waldgruen) + '|0.86', cxAll, -0.12, z0 - M / 2);
   for (let i = 0; i < 20; i++) {
     const zA = z0 - M + M * i / 20, zB = z0 - M + M * (i + 1) / 20, xm = (bachX(zA) + bachX(zB)) / 2;
     T.kasten(BACHB * 2.1, 0.02, M / 20 + 0.04, F.schieferblau + '|0.92', xm, -0.012, (zA + zB) / 2);
   }
-  for (let i = 0; i < 14; i++) {
-    const px = x0 - 0.5 + (L.w + 1) * (i + rnd() * 0.6) / 14, pzN = z0 - 1.1 - rnd() * (M - 1.6);
+  for (let i = 0; i < 18; i++) {
+    const px = xMin + 0.6 + (spanW - 1.2) * (i + rnd() * 0.5) / 18, pzN = z0 - 1.1 - rnd() * (M - 1.6);
     if (Math.abs(px - bachX(pzN)) < 1.1) continue;
     const h = 1.6 + rnd() * 1.4, r = 0.52 + rnd() * 0.35;
     T.rund(0.08, 0.12, h * 0.5, 6, F.holz + '|0.82', px, h * 0.25 - 0.02, pzN);
     T.geo(new THREE.ConeGeometry(r, h, 7), (sn ? F.schnee : (i % 3 ? F.waldgruen : F.maigruen)) + '|0.84', px, h * 0.55, pzN, 0, rnd() * 6, 0);
   }
-  // Südrand: zwei gestufte Reisfelder (tanbo) mit Dämmen (aze), gespeist über sichtbares Wehr und Bewässerungsgraben
+  // Südrand: zwei gestufte Reisfelder (tanbo) über die volle Breite bis vor das Bauernhaus
   const paddyC = pz === 'spr' ? F.schieferblau + '|1.05' : pz === 'sum' ? F.maigruen + '|0.9' : pz === 'aut' ? F.ocker + '|0.88' : sn ? F.schnee + '|0.96' : F.schiefer + '|0.92';
   const bundC = sn ? F.schnee + '|0.9' : F.holz + '|0.84';
   const bx = bachX(z1);
   [0, 1].forEach((ti) => {
     const dT = M / 2 - 0.1, cz = z1 + ti * (M / 2) + dT / 2 + 0.08, yy = -0.08 - ti * 0.12;
-    T.kasten(L.w + 1.2, 0.1, dT, bundC, 0, yy - 0.05, cz);
-    T.kasten(L.w + 0.6, 0.04, dT - 0.32, paddyC, 0, yy + 0.005, cz);
-    for (let k = -2; k <= 2; k++) T.kasten(0.18, 0.09, dT, bundC, k * (L.w / 4.2), yy + 0.015, cz);
+    T.kasten(spanW, 0.16, dT, bundC, cxAll, yy - 0.08, cz);
+    T.kasten(spanW - 0.6, 0.04, dT - 0.32, paddyC, cxAll, yy + 0.005, cz);
+    for (let k = 0; k <= 5; k++) T.kasten(0.18, 0.09, dT, bundC, xMin + 0.25 + k * (spanW - 0.5) / 5, yy + 0.015, cz);
   });
   // Sichtbarer Wasserzulauf: Bach -> Wehr (suimon) -> oberes Reisfeld -> Querrinne -> unteres Reisfeld
   const waterC = (sn ? F.schnee : F.schieferblau) + '|0.96';
   T.kasten(BACHB * 2.0, 0.06, 0.95, waterC, bx, -0.025, z1 + 0.34); // Einlauf durch den oberen Damm
   [-BACHB - 0.08, BACHB + 0.08].forEach((ox) => T.kasten(0.08, 0.34, 0.14, F.dunkelholz + '|0.9', bx + ox, 0.08, z1 + 0.12)); // Holz-Wehrpfosten
-  T.kasten(Math.min(L.w * 0.72, 9.5), 0.05, 0.24, waterC, bx - Math.min(L.w * 0.36, 4.75), -0.032, z1 + 0.34); // Querrinne ins obere Feld
+  T.kasten(Math.min(spanW * 0.72, 12.0), 0.05, 0.24, waterC, bx - Math.min(spanW * 0.36, 6.0), -0.032, z1 + 0.34); // Querrinne ins obere Feld
   T.kasten(BACHB * 1.5, 0.08, 0.75, waterC, bx - 0.8, -0.11, z1 + M / 2 + 0.12); // Überlauf ins untere Reisfeld
   [-0.3, 0.3].forEach((ox) => T.kasten(0.07, 0.26, 0.12, F.dunkelholz + '|0.9', bx - 0.8 + ox, -0.05, z1 + M / 2 + 0.1));
   T.fertig();
