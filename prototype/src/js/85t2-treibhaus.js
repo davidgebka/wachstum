@@ -89,7 +89,7 @@ ACT.naehr = () => { const b = cells[st.sel].b; CMD.act('naehr', b.id); figDo(bed
 // ---- Roboterarm ----
 const armWas = (b) => listK([bedStatt(b, 'water') === 'naehr' ? 'füllt die Nährlösung nach' : bedKann(b, 'water') ? 'gießt' : '', bedKann(b, 'weed') ? 'jätet' : '', 'erntet'].filter(Boolean));
 const armNein = (b) => (b.arm ? 'Hier arbeitet schon einer.' : !b.huelle || !b.huelle.raum ? 'Nur drinnen im Glashaus.' : '');
-CMD.armBau = (id) => { const b = BEDS.find((q) => q.id === id); if (!THAUS || !THAUS.arm || !b || armNein(b) || GARD.build) return false; CMD.build({ k: 'arm', bed: id, steps: ARMBAU }); return true; };
+CMD.armBau = (id) => { const b = BEDS.find((q) => q.id === id); if (!THAUS || !THAUS.arm || !b || armNein(b) || (GARD.build && bqList().length >= BQUEUE_MAX) || (GARD.build && GARD.build.k === 'arm' && GARD.build.bed === id) || bqList().some((q) => q.k === 'arm' && q.bed === id)) return false; CMD.build({ k: 'arm', bed: id, steps: ARMBAU }); return true; };
 CMD.arm = (id, an) => { packGarden(); const s = specOf(id); if (!s) return false; if (an) s.arm = true; else delete s.arm; applyGarden(false); save(); return true; };
 const armBauOrt = (B) => { const b = BEDS.find((q) => q.id === B.bed); return b ? { x: b.x, z: b.z + b.d / 2 + 0.4 } : shedSpot(); };
 const armBauName = (B) => 'Roboterarm' + (BEDS.find((b) => b.id === B.bed) ? ' für ' + beetQ(B.bed) : '');
@@ -98,7 +98,7 @@ const armInfo = (b) => modal('<div class="kicker">' + beetN(b) + '</div><h2 id="
 const armDialog = (nur) => {
   if (nur && nur.arm) { armInfo(nur); return; } const B = GARD.build;
   modal('<div class="kicker">Glashaus</div><h2 id="dlgT">Roboterarm bauen</h2><div class="note">Ein kleiner Arm auf einer Schiene. Er gießt, jätet und erntet ein Beet, in der Hydroponik füllt er die Nährlösung nach. Säen und planen bleibt bei dir. Er kostet zwei Lampenstunden Strom am Tag. ' + buildDays(ARMBAU) + ' Arbeitstage.</div>' + bauNotiz() + stepsHtml(ARMBAU)
-    + (nur ? [nur] : thHaus()).map((b) => { const nein = armNein(b); return '<div class="act"><p><b>' + beetN(b) + '</b>' + (nein ? '<br>' + nein : '') + '</p><button class="btn" data-ab="' + b.id + '"' + (nein || B ? ' disabled' : '') + '>' + bauKnopf('Hier bauen') + '</button></div>'; }).join(''),
+    + (nur ? [nur] : thHaus()).map((b) => { const nein = armNein(b); return '<div class="act"><p><b>' + beetN(b) + '</b>' + (nein ? '<br>' + nein : '') + '</p><button class="btn" data-ab="' + b.id + '"' + (nein || (B && bqList().length >= BQUEUE_MAX) ? ' disabled' : '') + '>' + bauKnopf('Hier bauen') + '</button></div>'; }).join(''),
   (el) => el.querySelectorAll('[data-ab]').forEach((q) => { q.onclick = () => { zuDlg(); if (!CMD.armBau(q.dataset.ab)) return; const eta = buildEta(GARD.build); toast('Die Teile liegen bereit.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(armBauOrt(GARD.build), 'kneel', sayV('build_go'), heart); renderPanel(); }; }));
 };
 ACT.armbau = () => armDialog(cells[st.sel].b);

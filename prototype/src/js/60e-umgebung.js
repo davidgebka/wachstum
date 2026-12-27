@@ -21,41 +21,54 @@ const umgFadeTex = (() => {
   };
 })();
 
+// Einheitlicher, abgerundeter Sockel für die gesamte sichtbare Landschaft einer Region (wie LAWN mit rrect + ExtrudeGeometry)
+const landAktiv = () => {
+  const E = typeof landDef === 'function' ? landDef() : null;
+  if (!E || typeof landFertig !== 'function' || landFertig()) return null;
+  const aktiv = (typeof landStand === 'function' && landStand() > 0) || (GARD.build && GARD.build.k === 'land');
+  return aktiv ? E : null;
+};
+const umgPlatte = (G, x0, x1, z0, z1, r, h, yTop, topCol, sideCol) => {
+  const w = Math.max(1, x1 - x0), d = Math.max(1, z1 - z0), rr = Math.min(r || 1.0, w / 2 - 0.05, d / 2 - 0.05);
+  const sh = rrect(w, d, rr), geo = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 10 });
+  const m = new THREE.Mesh(geo, [matFarbe(topCol), matFarbe(sideCol || topCol)]);
+  m.rotation.x = Math.PI / 2;
+  m.position.set((x0 + x1) / 2, yTop, (z0 + z1) / 2);
+  m.castShadow = false; m.receiveShadow = true; m.userData.own = 1;
+  G.add(m);
+  return m;
+};
+
 const umgBahnBuild = () => {
-  const L = LAWN, M = 5, x0 = -L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
+  const L = LAWN, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
+  const E = landAktiv(), ostBau = E && E.seite === 'O' ? E.m : 0;
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(411);
   const grasC = sn ? F.schnee + '|0.95' : F.maigruen + '|0.88';
-  // Ruhiger Grundrahmen mit weichem Randverlauf
-  const skirt = new THREE.Mesh(
-    new THREE.PlaneGeometry(L.w + 2 * M + 2, L.d + 2 * M + 2),
-    new THREE.MeshBasicMaterial({ map: umgFadeTex(), color: sn ? F.schnee : (F.maigruen || F.oliv), transparent: true, opacity: sn ? 0.55 : 0.45, depthWrite: false })
-  );
-  skirt.rotation.x = -Math.PI / 2; skirt.position.set(0, -0.04, L.z); umgG.add(skirt);
-  // Bahndamm im Norden (hinter dem Jägerzaun): begrünte Böschung, Schotterbett, Holzschwellen, Doppelschiene
-  const bz = zN - 2.9, bl = L.w + 2 * M + 4;
-  // Begrünte Böschung zwischen Gartenzaun und Schotterbett (sanft ansteigender Bahndamm)
-  T.kasten(bl, 0.16, 1.55, sn ? F.schnee + '|0.92' : F.waldgruen + '|0.84', 0, -0.01, zN - 0.85, 0.18);
-  T.kasten(bl, 0.2, 1.25, sn ? F.schnee + '|0.94' : F.maigruen + '|0.84', 0, 0.06, zN - 1.55, 0.22);
-  // Niedrige Grasbüschel entlang der Böschung
+  // Ein sauberer, abgerundeter Gesamtsockel rund um Garten, Nachbargarten, Erweiterung und Bahndamm
+  const px0 = x0 - 4.9, px1 = x1 + ostBau + 1.0, pz0 = zN - 4.2, pz1 = zS + 0.6;
+  const bl = px1 - px0 - 1.2, bcx = (px0 + px1) / 2;
+  umgPlatte(umgG, px0, px1, pz0, pz1, 1.1, 0.24, -0.025, grasC, sn ? F.schiefer + '|0.9' : F.holz + '|0.82');
+  // Bahndamm im Norden (hinter dem Jägerzaun), bündig innerhalb des runden Sockels
+  const bz = zN - 2.85;
+  T.kasten(bl, 0.16, 1.55, sn ? F.schnee + '|0.92' : F.waldgruen + '|0.84', bcx, -0.01, zN - 0.85, 0.18);
+  T.kasten(bl, 0.2, 1.25, sn ? F.schnee + '|0.94' : F.maigruen + '|0.84', bcx, 0.06, zN - 1.55, 0.22);
   if (!sn) for (let i = 0; i < 12; i++) {
-    const gx = x0 - 3 + i * (L.w + 6) / 11 + (rnd() - 0.5) * 0.4;
+    const gx = px0 + 1.0 + i * (bl - 0.8) / 11 + (rnd() - 0.5) * 0.3;
     T.geo(new THREE.DodecahedronGeometry(0.16 + rnd() * 0.06, 0).scale(1.3, 0.7, 1.0), (i % 2 ? F.waldgruen : F.maigruen) + '|0.82', gx, 0.12, zN - 1.15 - rnd() * 0.45, 0, rnd() * 6, 0);
   }
-  T.kasten(bl, 0.28, 2.5, sn ? F.schnee + '|0.88' : F.schiefer + '|0.94', 0, 0.02, bz);
-  T.kasten(bl, 0.14, 1.7, sn ? F.schnee + '|0.9' : F.sand + '|0.9', 0, 0.17, bz);
+  T.kasten(bl, 0.28, 2.35, sn ? F.schnee + '|0.88' : F.schiefer + '|0.94', bcx, 0.02, bz);
+  T.kasten(bl, 0.14, 1.65, sn ? F.schnee + '|0.9' : F.sand + '|0.9', bcx, 0.17, bz);
   const schN = Math.round(bl / 0.58);
-  for (let i = 0; i < schN; i++) T.kasten(0.11, 0.05, 1.25, F.holz + '|0.86', -bl / 2 + 0.3 + i * 0.58, 0.26, bz);
-  [-0.42, 0.42].forEach((rz) => T.kasten(bl, 0.06, 0.055, F.schiefer + '|0.72', 0, 0.31, bz + rz));
+  for (let i = 0; i < schN; i++) T.kasten(0.11, 0.05, 1.25, F.holz + '|0.86', bcx - bl / 2 + 0.3 + i * 0.58, 0.26, bz);
+  [-0.42, 0.42].forEach((rz) => T.kasten(bl, 0.06, 0.055, F.schiefer + '|0.72', bcx, 0.31, bz + rz));
   // Kleine warme Steinhaufen am Schotterfuß (Eidechsen-Streifen)
   for (let i = 0; i < 6; i++) {
     const sx = x0 + 0.8 + i * (L.w - 1.6) / 5 + (rnd() - 0.5) * 0.4;
     T.geo(new THREE.DodecahedronGeometry(0.14 + rnd() * 0.06, 0).scale(1.3, 0.55, 1), (sn ? F.schnee : F.sand) + '|0.9', sx, 0.1, zN - 1.4, 0, rnd() * 6, 0);
   }
-  // Nachbargarten im Westen (bewegt sich nicht bei Ost-Erweiterung): liebevoller Schrebergarten
+  // Nachbargarten im Westen (bewegt sich nicht bei Ost-Erweiterung): liebevoller Schrebergarten (liegt auf dem runden Gesamtsockel)
   const nx = x0 - 2.7;
-  // Rasenfläche läuft nach Norden bündig bis an den Bahndamm (keine ausgeschnittene NW-Ecke)
-  T.kasten(4.4, 0.06, L.d + 2.0, grasC, nx, -0.03, L.z - 0.7);
   // Schmaler Kies- und Trittsteinweg von der Laube nach Süden
   T.kasten(0.58, 0.025, L.d - 2.1, sn ? F.schnee + '|0.92' : F.sand + '|0.88', nx - 0.55, 0.006, L.z + 0.6);
   for (let i = 0; i < 6; i++) {
@@ -154,29 +167,22 @@ const umgLavaBuild = () => {
   const L = LAWN, M = 5, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(503); umgDampf.length = 0;
-  const E = typeof landDef === 'function' ? landDef() : null;
-  const ostBau = E && E.seite === 'O' && typeof landFertig === 'function' && !landFertig() && ((typeof landStand === 'function' && landStand() > 0) || (GARD.build && GARD.build.k === 'land')) ? E.m + 0.6 : 0;
-  // Feste Basalt- und Moosplatten im Osten und Norden — inklusive NW- und NE-Ecke, ohne ausgeschnittene Ecken
-  const ox = x1 + ostBau + M / 2 + 0.1;
-  const xWest = x0 - 4.5, xEast = x1 + ostBau + M + 0.1, nW = xEast - xWest, nX = (xWest + xEast) / 2;
+  const E = landAktiv(), ostBau = E && E.seite === 'O' ? E.m : 0;
+  const px0 = x0 - 4.5, px1 = x1 + ostBau + 4.8, pz0 = zN - 5.0, pz1 = zS + 0.6;
   const topC = sn ? F.schnee + '|0.94' : F.oliv + '|0.86';
-  T.kasten(M, 0.24, L.d + M + 0.3, F.schiefer + '|0.9', ox, -0.14, L.z - M / 2 - 0.05);
-  T.kasten(M - 0.3, 0.05, L.d + M - 0.2, topC, ox, -0.005, L.z - M / 2 - 0.05);
-  T.kasten(nW, 0.24, M, F.schiefer + '|0.9', nX, -0.14, zN - M / 2 - 0.1);
-  T.kasten(nW - 0.3, 0.05, M - 0.3, topC, nX, -0.005, zN - M / 2 - 0.1);
-  // Bemooste Lavabrocken fest auf den Basaltplatten (auch in den Ecken)
+  // Ein einziger abgerundeter Basalt-Sockel unter Schafweide, Garten, Erweiterung und Lavafeld (keine Gräben mehr)
+  umgPlatte(umgG, px0, px1, pz0, pz1, 1.1, 0.24, -0.025, topC, F.schiefer + '|0.9');
+  // Bemooste Lavabrocken fest auf dem Sockel (Osten und Norden)
   for (let i = 0; i < 20; i++) {
-    const east = i < 12, px = east ? x1 + ostBau + 0.9 + rnd() * (M - 1.5) : xWest + 0.6 + rnd() * (nW - 1.2);
-    const pz = east ? zN - M + 0.9 + rnd() * (L.d + M - 1.4) : zN - 0.9 - rnd() * (M - 1.6);
+    const east = i < 12, px = east ? x1 + ostBau + 0.9 + rnd() * 3.1 : px0 + 0.8 + rnd() * (px1 - px0 - 1.6);
+    const pz = east ? pz0 + 0.9 + rnd() * (pz1 - pz0 - 1.8) : zN - 0.9 - rnd() * (M - 1.8);
     const r = 0.32 + rnd() * 0.36;
     T.geo(new THREE.DodecahedronGeometry(r, 0).scale(1.2, 0.55 + rnd() * 0.28, 1.0), (i % 2 ? F.kohle : F.schiefer) + '|0.9', px, r * 0.2, pz, 0, rnd() * 6, 0);
     T.geo(new THREE.DodecahedronGeometry(r * 0.85, 0).scale(1.05, 0.24, 0.95), topC, px, r * 0.44, pz, 0, rnd() * 6, 0);
   }
-  // Schafweide im Westen: feste Grasplatte bündig bis zur Nordplatte, umlaufender Holzzaun, Tränke & 2 Schafe mit Beinen
-  const wx = x0 - 2.4, pw = 4.2, pd = L.d + 0.2, pzC = L.z;
-  T.kasten(pw, 0.22, pd, F.holz + '|0.86', wx, -0.13, pzC);
-  T.kasten(pw - 0.12, 0.06, pd - 0.12, sn ? F.schnee + '|0.95' : F.maigruen + '|0.88', wx, -0.005, pzC);
-  // Zaunpfosten & Riegel entlang Ost-, Nord- und Westseite der Weide
+  // Schafweide im Westen: Gras-Fläche auf dem gemeinsamen Sockel, Holzzaun, Tränke & 2 Schafe mit Beinen
+  const wx = x0 - 2.35, pw = 3.7, pd = L.d - 0.2, pzC = L.z;
+  T.kasten(pw, 0.03, pd, sn ? F.schnee + '|0.95' : F.maigruen + '|0.88', wx, -0.008, pzC);
   const zP0 = pzC - pd / 2 + 0.45, zP1 = pzC + pd / 2 - 0.35;
   for (let i = 0; i <= 3; i++) {
     const pz = zP0 + i * (zP1 - zP0) / 3;
@@ -188,10 +194,8 @@ const umgLavaBuild = () => {
     T.kasten(0.04, 0.05, zP1 - zP0, F.holz + '|0.86', wx - pw / 2 + 0.12, oy, pzC);
     T.kasten(pw - 0.24, 0.05, 0.04, F.holz + '|0.86', wx, oy, zP0);
   });
-  // Kleine Holztränke mit Wasser
   T.kasten(0.95, 0.28, 0.42, F.dunkelholz + '|0.88', wx - 0.85, 0.16, zP0 + 0.65);
   T.kasten(0.82, 0.06, 0.3, (sn ? F.schnee : F.schieferblau) + '|0.92', wx - 0.85, 0.29, zP0 + 0.65);
-  // Zwei Islandschafe mit Beinen, Körper und Kopf
   [[wx - 0.35, pzC - 0.35, 0.35], [wx + 0.55, pzC + 1.15, -0.55]].forEach(([sx, sz, ry]) => {
     const cs = Math.cos(ry), snR = Math.sin(ry);
     [[-0.18, -0.11], [0.18, -0.11], [-0.18, 0.11], [0.18, 0.11]].forEach(([lx, lz]) =>
@@ -201,7 +205,6 @@ const umgLavaBuild = () => {
     T.kasten(0.15, 0.15, 0.15, F.kohle + '|0.9', sx + 0.34 * cs, 0.46, sz - 0.34 * snR);
   });
   T.fertig(); umgSchatten(umgG);
-  // 3 langsame Erdwärme-Dampfwolken über dem Lavafeld
   if (typeof glowTex !== 'undefined') {
     [[x1 + ostBau + 2.2, zN + 2.4], [x1 + ostBau + 3.1, zS - 3.0], [x0 + 3.0, zN - 2.4]].forEach(([dx, dz], i) => {
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: F.schnee, transparent: true, depthWrite: false, opacity: 0 }));
@@ -212,17 +215,15 @@ const umgLavaBuild = () => {
 
 let umgBoot = null;
 const umgChinampaBuild = () => {
-  const L = LAWN, M = 5, x0 = -L.w / 2, x1 = L.w / 2, zS = L.z + L.d / 2, K = typeof KANT === 'number' ? KANT : 0.42;
+  const L = LAWN, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2, K = typeof KANT === 'number' ? KANT : 0.42;
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
+  const E = landAktiv(), ostBau = E && E.seite === 'O' ? E.m : 0;
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(607);
-  // Weiterlaufender See mit weicher Ausblendung
   const wCol = (REG.farben && REG.farben.ui && F[REG.farben.ui.wasser]) || F.schieferblau;
-  const see = new THREE.Mesh(
-    new THREE.PlaneGeometry(L.w + 2 * M + 2, L.d + M + 4),
-    new THREE.MeshBasicMaterial({ map: umgFadeTex(), color: wCol, transparent: true, opacity: 0.5, depthWrite: false })
-  );
-  see.rotation.x = -Math.PI / 2; see.position.set(0, -K + 0.01, L.z + 1.5); umgG.add(see);
-  // Nachbar-Chinampas im offenen Wasser (südlich des Ufers und frei von einer laufenden Ost-Erweiterung)
+  // Ein einziger abgerundeter See-Sockel rund um Chinampas, Erweiterung und Marktboot
+  const px0 = x0 - 4.4, px1 = x1 + ostBau + 4.4, pz0 = zN - 0.8, pz1 = zS + 2.6;
+  umgPlatte(umgG, px0, px1, pz0, pz1, 1.1, 0.24, -K - 0.01, wCol, F.tinte + '|0.9');
+  // Nachbar-Chinampas im offenen Wasser (sauber innerhalb des runden See-Sockels)
   const blume = [F.ocker + '|0.86', F.terrakotta + '|0.84', F.altrosa + '|0.88', F.zinnober + '|0.8'];
   const insel = (cx, cz, w, d) => {
     T.kasten(w, K + 0.14, d, F.tinte + '|0.9', cx, -K / 2 - 0.05, cz);
@@ -233,14 +234,11 @@ const umgChinampaBuild = () => {
     }
     T.geo(new THREE.ConeGeometry(0.42, 1.4, 6), (sn ? F.schnee : F.waldgruen) + '|0.84', cx + w / 2 - 0.35, 0.75, cz - d / 2 + 0.4, 0, rnd() * 6, 0);
   };
-  const E = typeof landDef === 'function' ? landDef() : null;
-  const ostBau = E && E.seite === 'O' && typeof landFertig === 'function' && !landFertig() && ((typeof landStand === 'function' && landStand() > 0) || (GARD.build && GARD.build.k === 'land')) ? E.m + 0.8 : 0;
   const ufer = typeof KAN === 'object' && KAN ? KAN.ufer : 3.2;
-  const zW = L.z - L.d / 2 + ufer + 1.0, insD = Math.max(3.6, (L.z + L.d / 2) - zW), czW = zW + insD / 2;
-  insel(x1 + ostBau + 2.8, czW, 2.4, insD);
-  insel(x0 - 2.9, czW + 0.2, 2.3, Math.max(3.4, insD - 0.4));
+  const zW = zN + ufer + 1.0, insD = Math.max(3.6, zS - zW), czW = zW + insD / 2;
+  insel(x1 + ostBau + 2.4, czW, 2.2, insD);
+  insel(x0 - 2.4, czW + 0.2, 2.2, Math.max(3.4, insD - 0.4));
   T.fertig(); umgSchatten(umgG);
-  // Bunte Trajinera (Marktboot) im südlichen Außenkanal
   if (typeof kanuBau === 'function') {
     const B = new THREE.Group(); kanuBau(B, true);
     const TB = bauTeile(B);
@@ -249,31 +247,47 @@ const umgChinampaBuild = () => {
     TB.kasten(1.62, 0.18, 0.06, F.ocker, 0, 0.98, 0.48);
     TB.kasten(1.62, 0.18, 0.06, F.altrosa, 0, 0.98, -0.48);
     TB.fertig(); umgSchatten(B);
-    B.position.set(0, -K + 0.05, zS + 1.65); umgDynG.add(B); umgBoot = B;
+    B.position.set(0, -K + 0.05, zS + 1.55); umgDynG.add(B); umgBoot = B;
   }
 };
 
+// Sauberer abgerundeter Sockel für Ligurien (Steinterrasse/Klippe) und New York (Baulücke + Eckhaus + Straße)
+const umgLigBuild = () => {
+  const L = LAWN, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
+  const E = landAktiv(), nordBau = E && E.seite === 'N' ? E.m : 0;
+  const F = STYLE.topf, sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
+  umgPlatte(umgG, x0 - 0.6, x1 + 0.6, zN - nordBau - 0.6, zS + 1.2, 1.0, 0.28, -0.22, sn ? F.schnee + '|0.9' : F.sand + '|0.86', F.holz + '|0.84');
+};
+const umgNycBuild = () => {
+  const L = LAWN, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
+  const E = landAktiv(), ostBau = E && E.seite === 'O' ? E.m : 0;
+  const F = STYLE.topf, B = STR.gehweg, Fa = STR.fahrbahn;
+  umgPlatte(umgG, x0 - 3.6, x1 + ostBau + 2.0, zN - 2.0, zS + B + 0.16 + Fa + 1.25, 1.0, 0.26, -0.14, F.schiefer + '|0.9', F.kohle + '|0.92');
+};
+
 const umgTick = (t) => {
-  const art = GEL.umgebung || '';
+  const art = GEL.umgebung || (GEL.strasse ? 'strasse' : GEL.terrasse && !GEL.bach ? 'terrasse' : '');
   if (!art || st.roots) {
     if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgBoot = null; umgDampf.length = 0; umgK = ''; }
     return;
   }
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
-  const landS = (art === 'chinampa' || art === 'lava') && typeof landStand === 'function' ? landStand() + (GARD.build && GARD.build.k === 'land' ? 'b' : '') : '';
+  const landS = typeof landStand === 'function' ? landStand() + (GARD.build && GARD.build.k === 'land' ? 'b' : '') : '';
   const key = [art, LAWN.w, LAWN.d, st.roots, REGK, landS, sn].join('|');
   if (key !== umgK) {
     umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgBoot = null; umgDampf.length = 0;
     if (art === 'bahn') umgBahnBuild();
     else if (art === 'lava') umgLavaBuild();
     else if (art === 'chinampa') umgChinampaBuild();
+    else if (art === 'terrasse') umgLigBuild();
+    else if (art === 'strasse') umgNycBuild();
   }
   if (art === 'bahn' && umgZug) {
     if (REDUCE) { umgZug.visible = false; return; }
-    const cyc = 70000, u = (t % cyc) / 14000; // 14 s Durchfahrt, dann Pause
+    const cyc = 70000, u = (t % cyc) / 14000;
     umgZug.visible = u >= 0 && u <= 1;
     if (umgZug.visible) {
-      const span = LAWN.w + 26;
+      const span = LAWN.w + 8;
       umgZug.position.x = -span / 2 + u * span;
     }
   } else if (art === 'lava' && umgDampf.length) {
@@ -289,7 +303,7 @@ const umgTick = (t) => {
     const cyc = 52000, u = (t % cyc) / 26000;
     umgBoot.visible = u >= 0 && u <= 1;
     if (umgBoot.visible) {
-      const span = LAWN.w + 18;
+      const span = LAWN.w + 10;
       umgBoot.position.x = -span / 2 + u * span;
       umgBoot.position.y = -(typeof KANT === 'number' ? KANT : 0.42) + 0.05 + 0.012 * Math.sin(t / 900);
     }

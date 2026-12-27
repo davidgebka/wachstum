@@ -30,22 +30,27 @@ const bachBuild = () => {
 // Satoyama-Rand (~5 m, ruhig & blasser): im Norden Wald mit Bachquelle, im Süden Reisfelder (tanbo) mit Jahreszeiten
 const bachRandBuild = () => {
   const sn = wxNow.cover > 0.18 ? 1 : 0, d = Math.floor(st.day), pz = sn ? 'win' : d < 145 ? 'spr' : d < 245 ? 'sum' : d < 310 ? 'aut' : 'win';
-  const key = GEL.bach && !GEL.terrasse ? [LAWN.w, LAWN.d, GARD.ost || 0, pz, st.roots].join('|') : '';
+  const E = typeof landAktiv === 'function' ? landAktiv() : null, ostBau = E && E.seite === 'O' ? E.m : 0;
+  const key = GEL.bach && !GEL.terrasse ? [LAWN.w, LAWN.d, GARD.ost || 0, ostBau, pz, st.roots].join('|') : '';
   if (key === bachRandK) return; bachRandK = key; teileWeg(bachRandG); if (!key || st.roots) return;
-  const L = LAWN, F = STYLE.topf, M = 5, W = GEL.veranda ? 4.4 : 1.0, x0 = -L.w / 2, x1 = L.w / 2, xMin = x0 - W, xMax = x1 + 1.2, spanW = xMax - xMin, cxAll = (xMin + xMax) / 2, z0 = L.z - L.d / 2, z1 = L.z + L.d / 2, T = bauTeile(bachRandG), rnd = kroneRnd(319);
-  // Fester Boden unter dem Bauernhaus (Westseite) bündig zwischen Nordwald und Reisfeldern
+  const L = LAWN, F = STYLE.topf, M = 5, W = GEL.veranda ? 4.4 : 1.0, x0 = -L.w / 2, x1 = L.w / 2, z0 = L.z - L.d / 2, z1 = L.z + L.d / 2;
+  const px0 = x0 - W, px1 = x1 + ostBau + 0.5, pz0 = z0 - M, pz1 = z1 + M;
+  const xMin = px0 + 0.4, xMax = px1 - 0.4, spanW = xMax - xMin, cxAll = (xMin + xMax) / 2;
+  const T = bauTeile(bachRandG), rnd = kroneRnd(319);
+  const waldC = (sn ? F.schnee : F.waldgruen) + '|0.86';
+  // Ein einziger abgerundeter Gesamtsockel rund um Bauernhaus, Garten, Erweiterung, Nordwald und Reisfelder
+  if (typeof umgPlatte === 'function') umgPlatte(bachRandG, px0, px1, pz0, pz1, 1.1, 0.24, -0.025, waldC, sn ? F.schiefer + '|0.9' : F.holz + '|0.82');
+  // Fester Steinplatz unter dem Bauernhaus (Westseite) bündig innerhalb des Sockels
   if (GEL.veranda) {
-    T.kasten(W + 0.2, 0.24, L.d + 0.4, (sn ? F.schnee : F.waldgruen) + '|0.86', x0 - W / 2, -0.14, L.z);
-    T.kasten(W - 0.1, 0.05, L.d - 0.1, (sn ? F.schnee : F.schiefer) + '|0.84', x0 - W / 2, -0.015, L.z);
+    T.kasten(W - 0.5, 0.03, L.d - 0.2, (sn ? F.schnee : F.schiefer) + '|0.84', x0 - W / 2 + 0.15, -0.012, L.z);
   }
-  // Nordrand: ruhiger Waldboden (bis hinter das Bauernhaus), Zeder-/Buchen-Silhouetten und weiterlaufendes Bachbett
-  T.kasten(spanW, 0.2, M, (sn ? F.schnee : F.waldgruen) + '|0.86', cxAll, -0.12, z0 - M / 2);
+  // Nordrand: ruhiger Waldboden, Zeder-/Buchen-Silhouetten und weiterlaufendes Bachbett
   for (let i = 0; i < 20; i++) {
-    const zA = z0 - M + M * i / 20, zB = z0 - M + M * (i + 1) / 20, xm = (bachX(zA) + bachX(zB)) / 2;
-    T.kasten(BACHB * 2.1, 0.02, M / 20 + 0.04, F.schieferblau + '|0.92', xm, -0.012, (zA + zB) / 2);
+    const zA = z0 - M + 0.35 + (M - 0.35) * i / 20, zB = z0 - M + 0.35 + (M - 0.35) * (i + 1) / 20, xm = (bachX(zA) + bachX(zB)) / 2;
+    T.kasten(BACHB * 2.1, 0.02, (M - 0.35) / 20 + 0.04, F.schieferblau + '|0.92', xm, -0.012, (zA + zB) / 2);
   }
   for (let i = 0; i < 18; i++) {
-    const px = xMin + 0.6 + (spanW - 1.2) * (i + rnd() * 0.5) / 18, pzN = z0 - 1.1 - rnd() * (M - 1.6);
+    const px = xMin + 0.5 + (spanW - 1.0) * (i + rnd() * 0.5) / 18, pzN = z0 - 1.1 - rnd() * (M - 1.75);
     if (Math.abs(px - bachX(pzN)) < 1.1) continue;
     const h = 1.6 + rnd() * 1.4, r = 0.52 + rnd() * 0.35;
     T.rund(0.08, 0.12, h * 0.5, 6, F.holz + '|0.82', px, h * 0.25 - 0.02, pzN);
@@ -58,30 +63,28 @@ const bachRandBuild = () => {
   const grasS = sn ? F.schnee + '|0.94' : F.maigruen + '|0.86';
   const wegS = sn ? F.schnee + '|0.96' : F.sand + '|0.86';
   const bx = bachX(z1);
-  // Durchgehende Erde-Terrasse unter Grünstreifen, Rinne und beiden Reisfeldern (keine Lücken)
-  T.kasten(spanW, 0.28, M + 0.16, bundC, cxAll, -0.24, z1 + M / 2 + 0.04);
-  // Grünstreifen (0,85 m) mit schmalem Pfad zwischen Grundstücksgrenze/Zaun und Rinne
+  // Grünstreifen (0,85 m) mit schmalem Pfad zwischen Grundstücksgrenze/Zaun und Rinne (bündig im runden Sockel)
   const gD = 0.85;
-  T.kasten(spanW, 0.08, gD, grasS, cxAll, -0.04, z1 + gD / 2);
+  T.kasten(spanW, 0.04, gD, grasS, cxAll, -0.015, z1 + gD / 2);
   T.kasten(spanW, 0.024, 0.36, wegS, cxAll, 0.008, z1 + 0.44);
   // Bach-Durchlass unter dem Pfad (kleine flache Steinbrücke) zum Bewässerungsgraben
-  T.kasten(BACHB * 2.0, 0.06, gD + 0.26, waterC, bx, -0.025, z1 + gD / 2 + 0.04);
+  T.kasten(BACHB * 2.0, 0.05, gD + 0.26, waterC, bx, -0.012, z1 + gD / 2 + 0.04);
   T.kasten(BACHB * 2.4, 0.045, 0.46, sn ? F.schnee + '|0.95' : F.schiefer + '|0.9', bx, 0.018, z1 + 0.44);
   [-BACHB - 0.08, BACHB + 0.08].forEach((ox) => T.kasten(0.08, 0.26, 0.12, F.dunkelholz + '|0.9', bx + ox, 0.06, z1 + gD + 0.02)); // Holz-Wehrpfosten am Einlauf
   // Voller Bewässerungsgraben (yōsuiro) sauber außerhalb des Grünstreifens
   const rz = z1 + gD + 0.2, rD = 0.4;
-  T.kasten(spanW, 0.06, rD - 0.04, waterC, cxAll, -0.045, rz);
-  // Zwei dicht anschließende Reisfeld-Terrassen
-  const zP0 = z1 + gD + rD, dT = (M - gD - rD) / 2;
+  T.kasten(spanW, 0.03, rD - 0.04, waterC, cxAll, -0.014, rz);
+  // Zwei dicht anschließende Reisfeld-Terrassen (innen im abgerundeten Sockel)
+  const zP0 = z1 + gD + rD, dT = (M - gD - rD - 0.45) / 2;
   [0, 1].forEach((ti) => {
-    const cz = zP0 + ti * dT + dT / 2, yy = -0.06 - ti * 0.1;
-    T.kasten(spanW, 0.12, dT, bundC, cxAll, yy - 0.06, cz);
-    T.kasten(spanW - 0.4, 0.04, dT - 0.24, paddyC, cxAll, yy + 0.005, cz);
-    for (let k = 0; k <= 5; k++) T.kasten(0.16, 0.055, dT - 0.04, bundC, xMin + 0.2 + k * (spanW - 0.4) / 5, yy + 0.01, cz);
+    const cz = zP0 + ti * dT + dT / 2, wT = ti === 1 ? Math.max(2, spanW - 0.9) : spanW, yy = -0.015 - ti * 0.025;
+    T.kasten(wT, 0.05, dT, bundC, cxAll, yy, cz);
+    T.kasten(wT - 0.4, 0.04, dT - 0.24, paddyC, cxAll, yy + 0.014, cz);
+    for (let k = 0; k <= 5; k++) T.kasten(0.16, 0.055, dT - 0.04, bundC, cxAll - (wT - 0.4) / 2 + k * (wT - 0.4) / 5, yy + 0.018, cz);
   });
   // Überlauf-Wehr vom oberen ins untere Reisfeld
-  T.kasten(BACHB * 1.4, 0.07, 0.52, waterC, bx - 0.8, -0.1, zP0 + dT);
-  [-0.28, 0.28].forEach((ox) => T.kasten(0.07, 0.22, 0.1, F.dunkelholz + '|0.9', bx - 0.8 + ox, -0.04, zP0 + dT));
+  T.kasten(BACHB * 1.4, 0.04, 0.52, waterC, bx - 0.8, 0.005, zP0 + dT);
+  [-0.28, 0.28].forEach((ox) => T.kasten(0.07, 0.22, 0.1, F.dunkelholz + '|0.9', bx - 0.8 + ox, 0.04, zP0 + dT));
   T.fertig();
   bachRandG.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; } });
 };

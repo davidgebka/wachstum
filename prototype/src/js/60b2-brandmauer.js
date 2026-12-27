@@ -26,17 +26,59 @@ const brandmauer = (s, art) => {
 const nachbarTreppe = (T, l, H, d, f) => {
   const stepC = TOPF.sand + '|0.9', cheekC = TOPF.schiefer + '|0.92', railC = TOPF.tinte, wallC = TOPF.terrakotta + '|0.86', trimC = TOPF.sand + '|0.94';
   const ox = -l / 2; // Südende an der Straße (Welt: +z Bürgersteig)
-  const wW = 2.15, cz = -d / 2 - wW / 2; // Westlich außerhalb der Brandwand (Welt: -x, frei von +f Mural)
-  const houseD = Math.min(l, 4.4); // volle Seitenwand des Nachbarhauses hinter dem Stoop
+  const wW = 2.65, cz = -d / 2 - wW / 2; // Westlich außerhalb der Brandwand (Welt: -x, frei von +f Mural)
+  const houseD = Math.min(l, 5.4); // volles Eckhaus-Volumen hinter dem Stoop
+  const hcx = ox + houseD / 2;
   // Vollständige Nachbarhaus-Ecke (Wand, Dachkante, Gesims)
-  T.kasten(houseD, H + 0.46, wW, wallC, ox + houseD / 2, H / 2 - 0.23, cz);
-  T.kasten(houseD + 0.14, 0.14, wW + 0.16, cheekC, ox + houseD / 2 - 0.04, H + 0.07, cz);
+  T.kasten(houseD, H + 0.46, wW, wallC, hcx, H / 2 - 0.23, cz);
+  T.kasten(houseD + 0.14, 0.14, wW + 0.16, cheekC, hcx - 0.04, H + 0.07, cz);
   T.kasten(0.14, 0.12, wW + 0.12, trimC, ox - 0.03, H - 0.18, cz); // Gesimsband vorn
+  // Flachdach (Teer & Kies), niedrige Brüstung (Parapet) und Dachausstieg (Bulkhead)
+  T.kasten(houseD - 0.18, 0.08, wW - 0.18, TOPF.kohle + '|0.9', hcx, H + 0.11, cz);
+  const pH = 0.34, pT = 0.18;
+  T.kasten(houseD, pH, pT, wallC, hcx, H + 0.14 + pH / 2, cz - wW / 2 + pT / 2);
+  T.kasten(houseD, pH, pT, wallC, hcx, H + 0.14 + pH / 2, cz + wW / 2 - pT / 2);
+  T.kasten(pT, pH, wW, wallC, ox + pT / 2, H + 0.14 + pH / 2, cz);
+  T.kasten(pT, pH, wW, wallC, ox + houseD - pT / 2, H + 0.14 + pH / 2, cz);
+  // Helle Abdeckkappe auf der Brüstung
+  T.kasten(houseD + 0.04, 0.06, pT + 0.04, trimC, hcx, H + 0.14 + pH + 0.03, cz - wW / 2 + pT / 2);
+  T.kasten(houseD + 0.04, 0.06, pT + 0.04, trimC, hcx, H + 0.14 + pH + 0.03, cz + wW / 2 - pT / 2);
+  T.kasten(pT + 0.04, 0.06, wW + 0.04, trimC, ox + pT / 2, H + 0.14 + pH + 0.03, cz);
+  T.kasten(pT + 0.04, 0.06, wW + 0.04, trimC, ox + houseD - pT / 2, H + 0.14 + pH + 0.03, cz);
+  // Kleiner Dachausstieg / Treppenhaus-Aufbau
+  const bx = ox + houseD - 1.05, bz = cz + 0.55;
+  T.kasten(1.05, 0.92, 0.95, TOPF.schiefer + '|0.92', bx, H + 0.15 + 0.46, bz);
+  T.kasten(1.13, 0.08, 1.03, TOPF.kohle, bx, H + 0.15 + 0.96, bz);
+  T.kasten(0.05, 0.68, 0.42, TOPF.dunkelholz, bx - 0.53, H + 0.15 + 0.36, bz);
+  // Ikonischer hölzerner New-York-Wasserturm auf dem Dach (Zedernholz-Fass, Eisenreifen, Stahlgerüst)
+  const tx = ox + 1.95, tz = cz - 0.25, ty0 = H + 0.15, legH = 1.45, tankH = 1.38, tankR = 0.66;
+  const legs = [[-0.44, -0.44], [0.44, -0.44], [0.44, 0.44], [-0.44, 0.44]];
+  legs.forEach(([lx, lz]) => {
+    T.stab([tx + lx, ty0, tz + lz], [tx + lx * 0.8, ty0 + legH, tz + lz * 0.8], 0.045, TOPF.tinte, 6);
+  });
+  // Querverstrebungen am Stahlgestell
+  for (let i = 0; i < 4; i++) {
+    const [ax, az] = legs[i], [cxL, czL] = legs[(i + 1) % 4];
+    T.stab([tx + ax * 0.9, ty0 + legH * 0.5, tz + az * 0.9], [tx + cxL * 0.9, ty0 + legH * 0.5, tz + czL * 0.9], 0.022, TOPF.kohle, 5);
+    T.stab([tx + ax, ty0 + 0.08, tz + az], [tx + cxL * 0.8, ty0 + legH - 0.06, tz + czL * 0.8], 0.016, TOPF.kohle, 5);
+  }
+  // Fassboden + Zedernholz-Dauben-Zylinder + 3 Eisenreifen + Kegeldach aus Blech
+  T.kasten(1.18, 0.1, 1.18, TOPF.dunkelholz, tx, ty0 + legH, tz);
+  T.rund(tankR, tankR, tankH, 14, TOPF.holz + '|0.92', tx, ty0 + legH + 0.05 + tankH / 2, tz);
+  [0.24, 0.66, 1.12].forEach((hy) => T.rund(tankR + 0.018, tankR + 0.018, 0.045, 14, TOPF.tinte, tx, ty0 + legH + 0.05 + hy, tz));
+  T.geo(new THREE.ConeGeometry(tankR + 0.12, 0.68, 14), TOPF.kohle + '|0.92', tx, ty0 + legH + 0.05 + tankH + 0.34, tz);
+  T.rund(0.03, 0.03, 0.18, 6, TOPF.tinte, tx, ty0 + legH + 0.05 + tankH + 0.72, tz);
   // Obergeschoss-Fenster mit Sturz, Bank & dunkler Scheibe
   if (H > 3.2) {
     T.kasten(0.06, 0.92, 0.72, TOPF.kohle + '|0.9', ox - 0.01, 3.02, cz);
     T.kasten(0.14, 0.1, 0.88, trimC, ox - 0.04, 3.52, cz);
     T.kasten(0.16, 0.09, 0.9, trimC, ox - 0.05, 2.52, cz);
+    // Seitenfenster nach Westen (Straßenfront)
+    [ox + 1.55, ox + 3.55].forEach((fx) => {
+      T.kasten(0.72, 0.92, 0.06, TOPF.kohle + '|0.9', fx, 3.02, cz - wW / 2 - 0.01);
+      T.kasten(0.88, 0.1, 0.14, trimC, fx, 3.52, cz - wW / 2 - 0.04);
+      T.kasten(0.9, 0.09, 0.16, trimC, fx, 2.52, cz - wW / 2 - 0.05);
+    });
   }
   // Sockelband unten
   T.kasten(0.1, 0.78, wW + 0.04, cheekC, ox - 0.02, 0.39, cz);
@@ -101,3 +143,19 @@ const gasseBild = (s) => {
   [[-0.24, -1.05], [0.24, -1.3]].forEach(([a, c]) => { T.rund(0.2, 0.17, 0.56, 14, TOPF.schiefer + '|1.1', x + a, 0.26, z0 + c); T.rund(0.22, 0.22, 0.05, 14, TOPF.schiefer, x + a, 0.56, z0 + c); T.rund(0.04, 0.04, 0.05, 8, TOPF.kohle, x + a, 0.6, z0 + c); }); T.fertig();
 };
 const brandTick = () => { const cd = camDir(st.az, st.el); Object.entries(BRANDS).forEach(([s, G]) => { const v = HNORM[s][0] * cd.x + HNORM[s][1] * cd.z > 0.05; const y = v ? 0.09 : 1; if (G.scale.y !== y) { G.scale.y = y; G.userData.zier.visible = !v; } }); };
+// Wasserturm auf dem Eckhaus als kleines Stück Stadtgeschichte (anklickbar in New York)
+let turmTag = -1;
+const turmHit = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 3.2, 8), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); scene.add(turmHit);
+if (typeof setTimeout === 'function') setTimeout(() => {
+  if (typeof OBJX === 'undefined') return;
+  OBJX.push({ k: 'wasserturm', mesh: () => {
+    const G = BRANDS.W; if (typeof STR === 'undefined' || !STR || st.roots || !G || !G.userData.zier || !G.userData.zier.visible) return null;
+    const L = GARD.lawn, H = BRANDH, bz = -0.2 + L.d / 2 + 0.4;
+    turmHit.position.set(-L.w / 2 - 2.23, H + 1.9, bz - 1.95); turmHit.updateMatrixWorld(); return turmHit;
+  },
+  def: () => {
+    const d = today(), ok = turmTag !== tagNr(st.year, d);
+    return { t: 'Alter Wasserturm', i: 'Zedernholz und Eisenreifen über der Lower East Side. Seit fast hundert Jahren speichert er den Druck für das Eckhaus — und wacht still über die Baulücke daneben.', a: [['note', ok ? 'Im Tagebuch notieren' : 'Heute schon bewundert', ok, '']] };
+  },
+  run: () => { objClose(); turmTag = tagNr(st.year, today()); JOUR.push({ t: 'note', y: st.year, d: today(), txt: 'Den alten Zedernholz-Wasserturm über dem Eckhaus bewundert — ein stilles Wahrzeichen des Blocks.' }); toast('Der alte Wasserturm wacht über den Block.'); } });
+}, 0);

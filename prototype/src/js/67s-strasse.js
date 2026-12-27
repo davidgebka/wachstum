@@ -3,38 +3,40 @@
 // ---- Bürgersteig und Fahrbahn ----
 const strG = new THREE.Group(); scene.add(strG); let strK = '';
 const strBau = () => {
-  const L = GARD.lawn, key = [L.w, L.d, st.roots].join(); if (key === strK) return; strK = key; while (strG.children.length) { const m = strG.children.pop(); m.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); } if (st.roots) return;
-  const T = bauTeile(strG), z0 = strZ(), l = L.w + 1.1, B = STR.gehweg, F = STR.fahrbahn, y = -0.02, M = 5, tot = l + 2 * M;
-  // Durchgehender Bürgersteig (Mitte + 5 m je Seite) mit gleichmäßigen Plattenfugen
-  T.kasten(tot, 0.4, B, TOPF.sand, 0, y - 0.2, z0 + B / 2);
-  const n = Math.round(tot / 1.5);
-  for (let i = 1; i < n; i++) T.kasten(0.025, 0.004, B, TOPF.schiefer, -tot / 2 + tot * i / n, y + 0.001, z0 + B / 2);
-  T.kasten(tot, 0.004, 0.025, TOPF.schiefer, 0, y + 0.001, z0 + B / 2);
-  // Durchgehender Bordstein & Asphaltfahrbahn
-  T.kasten(tot, 0.44, 0.16, TOPF.schiefer, 0, y - 0.2, z0 + B + 0.08);
-  T.kasten(tot, 0.3, F, TOPF.kohle, 0, y - 0.27, z0 + B + 0.16 + F / 2);
+  const L = GARD.lawn, E = typeof landAktiv === 'function' ? landAktiv() : null, ostBau = E && E.seite === 'O' ? E.m : 0;
+  const key = [L.w, L.d, ostBau, st.roots].join(); if (key === strK) return; strK = key; while (strG.children.length) { const m = strG.children.pop(); m.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); } if (st.roots) return;
+  const T = bauTeile(strG), z0 = strZ(), x0 = -L.w / 2, x1 = L.w / 2, B = STR.gehweg, F = STR.fahrbahn, y = -0.02;
+  const px0 = x0 - 3.6, px1 = x1 + ostBau + 2.0, ins = 0.35, sx0 = px0 + ins, sx1 = px1 - ins, tot = sx1 - sx0, cx = (sx0 + sx1) / 2;
+  // Durchgehender Bürgersteig sauber innerhalb des abgerundeten Sockels mit gleichmäßigen Plattenfugen
+  T.kasten(tot, 0.24, B, TOPF.sand, cx, y - 0.12, z0 + B / 2);
+  const n = Math.max(2, Math.round(tot / 1.5));
+  for (let i = 1; i < n; i++) T.kasten(0.025, 0.004, B, TOPF.schiefer, sx0 + tot * i / n, y + 0.001, z0 + B / 2);
+  T.kasten(tot, 0.004, 0.025, TOPF.schiefer, cx, y + 0.001, z0 + B / 2);
+  // Durchgehender Bordstein & Asphaltfahrbahn (bündig innerhalb des Sockels)
+  T.kasten(tot, 0.26, 0.16, TOPF.schiefer, cx, y - 0.11, z0 + B + 0.08);
+  T.kasten(tot, 0.14, F, TOPF.kohle, cx, y - 0.17, z0 + B + 0.16 + F / 2);
   // Gelbe Straßenlinie durchgehend + weiße gestrichelte Mittellinie + Zebrastreifen-Andeutung
-  T.kasten(tot, 0.005, 0.07, TOPF.ocker, 0, y - 0.118, z0 + B + 0.16 + F - 0.22);
-  for (let x = -tot / 2 + 0.9; x < tot / 2 - 0.6; x += 2.2) T.kasten(0.95, 0.005, 0.05, TOPF.papier + '|0.85', x, y - 0.118, z0 + B + 0.16 + F * 0.42);
-  const cxW = -l / 2 - 2.6;
-  for (let i = 0; i < 4; i++) T.kasten(1.15, 0.006, 0.28, TOPF.papier + '|0.82', cxW, y - 0.117, z0 + B + 0.48 + i * 0.56);
+  T.kasten(tot - 0.4, 0.005, 0.07, TOPF.ocker, cx, y - 0.098, z0 + B + 0.16 + F - 0.22);
+  for (let x = sx0 + 0.9; x < sx1 - 0.6; x += 2.2) T.kasten(0.95, 0.005, 0.05, TOPF.papier + '|0.85', x, y - 0.098, z0 + B + 0.16 + F * 0.42);
+  const cxW = sx0 + 1.55;
+  for (let i = 0; i < 4; i++) T.kasten(1.1, 0.006, 0.28, TOPF.papier + '|0.82', cxW, y - 0.097, z0 + B + 0.48 + i * 0.56);
   // Kanaldeckel auf der Fahrbahn
-  T.rund(0.28, 0.28, 0.014, 14, TOPF.schiefer + '|0.9', l * 0.18, y - 0.116, z0 + B + 0.16 + F * 0.56);
+  T.rund(0.28, 0.28, 0.014, 14, TOPF.schiefer + '|0.9', L.w * 0.18, y - 0.096, z0 + B + 0.16 + F * 0.56);
   // Gully, Hydrant
-  const hx = strX('hydrant'), hz = z0 + B - 0.32; T.kasten(0.6, 0.01, 0.26, TOPF.tinte, hx + 1.4, y - 0.116, z0 + B + 0.34);
+  const hx = strX('hydrant'), hz = z0 + B - 0.32; T.kasten(0.6, 0.01, 0.26, TOPF.tinte, hx + 1.4, y - 0.096, z0 + B + 0.34);
   T.rund(0.13, 0.16, 0.08, 12, TOPF.kohle, hx, y + 0.04, hz); T.rund(0.105, 0.115, 0.46, 12, TOPF.zinnober, hx, y + 0.3, hz); T.rund(0.135, 0.135, 0.05, 12, TOPF.zinnober, hx, y + 0.52, hz); T.geo(new THREE.SphereGeometry(0.11, 12, 6, 0, 6.3, 0, 1.6), TOPF.zinnober, hx, y + 0.54, hz); T.rund(0.03, 0.03, 0.07, 6, TOPF.schnee, hx, y + 0.67, hz);
   [[0, 1], [1, 0], [-1, 0]].forEach(([a, b]) => T.rund(0.05, 0.05, 0.1, 10, TOPF.schnee, hx + a * 0.13, y + 0.38, hz + b * 0.13, b ? Math.PI / 2 : 0, 0, a ? Math.PI / 2 : 0));
   // Laterne
   const lx = -L.w / 2 + 0.9; T.rund(0.045, 0.07, 3.4, 8, TOPF.waldgruen, lx, 1.7, hz); T.stab([lx, 3.35, hz], [lx, 3.62, hz - 0.7], 0.03, TOPF.waldgruen, 6); T.kasten(0.16, 0.08, 0.34, TOPF.waldgruen, lx, 3.6, hz - 0.8);
-  // Lokaler Flair auf dem westlichen Bürgersteig: Baumscheibe mit jungem Straßenbaum + kleiner Mülleimer
-  const tx = -l / 2 - 3.6, tz = z0 + B - 0.52;
-  T.kasten(0.92, 0.025, 0.72, TOPF.dunkelholz + '|0.9', tx, y + 0.005, tz);
+  // Lokaler Flair auf dem westlichen Bürgersteig: Baumscheibe mit jungem Straßenbaum + kleiner Mülleimer (sauber im Sockel)
+  const tx = sx0 + 0.78, tz = z0 + B - 0.52;
+  T.kasten(0.86, 0.025, 0.68, TOPF.dunkelholz + '|0.9', tx, y + 0.005, tz);
   T.rund(0.05, 0.07, 1.65, 7, TOPF.holz + '|0.88', tx, y + 0.82, tz);
-  T.geo(new THREE.DodecahedronGeometry(0.62, 0).scale(1.1, 0.95, 1.0), TOPF.waldgruen + '|0.88', tx, y + 1.85, tz, 0, 0.4, 0);
-  T.rund(0.16, 0.14, 0.56, 10, TOPF.schiefer + '|0.9', -l / 2 - 2.35, y + 0.28, tz);
-  T.rund(0.17, 0.17, 0.04, 10, TOPF.tinte, -l / 2 - 2.35, y + 0.56, tz);
-  // Gegenüberliegender schmaler Bürgersteigstreifen (bündig)
-  T.kasten(tot, 0.36, 1.2, TOPF.sand + '|0.92', 0, y - 0.22, z0 + B + 0.16 + F + 0.6);
+  T.geo(new THREE.DodecahedronGeometry(0.58, 0).scale(1.1, 0.95, 1.0), TOPF.waldgruen + '|0.88', tx, y + 1.85, tz, 0, 0.4, 0);
+  T.rund(0.16, 0.14, 0.56, 10, TOPF.schiefer + '|0.9', sx0 + 1.68, y + 0.28, tz);
+  T.rund(0.17, 0.17, 0.04, 10, TOPF.tinte, sx0 + 1.68, y + 0.56, tz);
+  // Gegenüberliegender schmaler Bürgersteigstreifen (bündig innerhalb der abgerundeten Südecke)
+  T.kasten(tot - 1.1, 0.16, 0.95, TOPF.sand + '|0.92', cx, y - 0.14, z0 + B + 0.16 + F + 0.48);
   T.fertig();
 };
 // ---- Parkende Autos: alle paar Tage steht ein anderes da, manchmal keins ----
@@ -116,7 +118,7 @@ const stoopTick = (t) => {
   // Nachmittags/abends (15–20 Uhr) bei Wärme sitzen bis zu 2 da, sonst meist 0–1 (wechselt sanft)
   const warm = wxNow && wxNow.tmax >= 18, peak = std >= 15 && std <= 20;
   const soll = warm && peak ? 2 : (Math.floor(t / 45000 + tag) % 3 === 0 ? 0 : 1);
-  const L = GARD.lawn, bz = -0.2 + L.d / 2 + 0.4, doorX = -L.w / 2 - 1.72;
+  const L = GARD.lawn, bz = -0.2 + L.d / 2 + 0.4, doorX = -L.w / 2 - 1.98;
   STOOP.L.forEach((s, i) => {
     if (!s.da || !s.nb || i >= soll) { if (s.m) s.m.visible = false; return; }
     if (PASSANT.L.some((p) => p.da && p.nb === s.nb)) { s.m.visible = false; return; }
