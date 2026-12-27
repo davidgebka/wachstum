@@ -22,7 +22,7 @@ canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') r
 canvas.addEventListener('pointerleave', () => { mausXY = null; if (!tipFest) tipZu(); });
 // Tasten: Leertaste hält die Zeit an, Pfeile drehen, + und − zoomen, 1 bis 4 wählen die Stufe. Sie drücken die sichtbaren Knöpfe,
 // damit Sperren des Tutorials auch hier gelten. In Feldern, Reglern und Fenstern gehören die Tasten dem Element.
-let perTab = false, tempoVor = '0.05';
+let perTab = false, tempoVor = '1';
 document.addEventListener('pointerdown', () => { perTab = false; }, true);
 const tastZoom = (f) => { anim = null; folgePause(); animTo({ ppm: zoomClamp(curPPM() * f) }, 180); setTimeout(autoLevel, 220); };
 document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey && !dlg.open && treePlace && !$('#placeDreh').hidden) { e.preventDefault(); $('#placeDreh').click(); return; }
