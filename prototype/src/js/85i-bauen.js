@@ -72,7 +72,7 @@ const bauKnopf = (wort) => (GARD.build ? (bqList().length < BQUEUE_MAX ? 'Danach
 const bauGrund = () => 'Erst wird die andere Baustelle fertig: ' + buildName(GARD.build) + '. ' + bauFrei() + '.';
 const bauNotiz = () => {
   if (!GARD.build) return '';
-  const L = bqList(), qh = L.length ? '<div class="note"><b>Bauliste (' + L.length + '):</b> ' + L.map((q, i) => esc(buildName(q)) + (i > 0 ? ' <button class="mini" data-act="bqUp" data-i="' + i + '">↑</button>' : '') + ' <button class="mini" data-act="bqDel" data-i="' + i + '">×</button>').join(' · ') + '</div>' : '';
+  const L = bqList(), qh = L.length ? '<div class="note bauListe"><b>Bauliste (' + L.length + '):</b> ' + L.map((q, i) => '<span class="bauItem">' + esc(buildName(q)) + (i > 0 ? ' <button class="omX" data-act="bqUp" data-i="' + i + '" aria-label="Nach oben">↑</button>' : '') + ' <button class="omX" data-act="bqDel" data-i="' + i + '" aria-label="Aus der Bauliste streichen">×</button></span>').join(' · ') + '</div>' : '';
   return '<div class="bauNotiz"><div class="note"><b>Gerade wird gebaut.</b> ' + esc(buildLine(GARD.build)) + '</div>' + qh + '<button class="btn ghost" data-act="baustelle">Zur Baustelle</button></div>';
 };
 ACT.bqDel = (el) => { CMD.bqDel(+(el && el.dataset ? el.dataset.i : -1)); renderPanel(); };
