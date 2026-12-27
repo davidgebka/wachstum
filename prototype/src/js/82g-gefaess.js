@@ -14,8 +14,16 @@ const GEFAESS = kat('GEFAESS', {
   tragnetz: { n: 'Tragnetz aus Agavenfaser', form: 'sack', c: 'stroh', hinten: [['M5 12C7 1 25 1 27 12', 'bronze', 1.6]], teile: [['M5 11c-3 8 2 16 11 16s14-8 11-16z', 'bronze'], ['M5 12l14 14.500M10 11l14 13M17 11l10 9M27 12L13 26.500M22 11L8 24M15 11L5 20', 'papier', 1.1], ['M5 11.300h22', 'papier', 1.8]] }
 });
 const gefaessArt = (baum) => { const G = REG.gefaess || {}; return GEFAESS[baum && G.baum || G.beet] ? baum && G.baum || G.beet : 'weidenkorb'; };
+// 154: Gefäß richtet sich innerhalb eines Gartens nach der geernteten Kultur
+const gefaessFuer = (k, baum) => {
+  if (baum || !k) return gefaessArt(baum);
+  const f = typeof FAM !== 'undefined' ? FAM[k] || '' : '';
+  if (/^(K|G|P|SW|TA|ZW|SN)$/.test(k) || /Lauch|Kartoffel|Wurzel/.test(f)) return (REG.gefaess && REG.gefaess.baum === 'tragnetz') ? 'tragnetz' : 'sack';
+  if (/^(T|A|Z|CU|SQ|ME)$/.test(k) || /Nachtschatten|Kürbis/.test(f)) return gefaessArt(true) === 'weidenkorb' ? 'holzkiste' : gefaessArt(true);
+  return gefaessArt(false);
+};
 const gefTeil = ([d, c, w]) => '<path d="' + d + '" ' + (w ? 'fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="' + w + '" stroke="' : 'fill="') + TOPF[c] + '"/>';
-const basketSVG = (col, baum) => { const G = GEFAESS[gefaessArt(baum)]; return '<svg viewBox="0 0 32 28" width="30" height="26" aria-hidden="true">' + (G.hinten || []).map(gefTeil).join('') + '<circle cx="11" cy="9" r="4.5" fill="' + col + '"/><circle cx="18" cy="7.5" r="4.5" fill="' + col + '"/><circle cx="23" cy="10" r="4" fill="' + col + '" opacity=".85"/>' + G.teile.map(gefTeil).join('') + '</svg>'; };
+const basketSVG = (col, baum, k) => { const G = GEFAESS[gefaessFuer(k, baum)]; return '<svg viewBox="0 0 32 28" width="30" height="26" aria-hidden="true">' + (G.hinten || []).map(gefTeil).join('') + '<circle cx="11" cy="9" r="4.5" fill="' + col + '"/><circle cx="18" cy="7.5" r="4.5" fill="' + col + '"/><circle cx="23" cy="10" r="4" fill="' + col + '" opacity=".85"/>' + G.teile.map(gefTeil).join('') + '</svg>'; };
 // Vor dem Bauch der Figur (00n2-puppe-zeichnen.js): x = Mitte, y = Oberkante
 const gefaessMalen = (g, art, x, y, s, F) => {
   const G = GEFAESS[art] || GEFAESS.weidenkorb, zug = ([d, c, w]) => { const p = new Path2D(d); if (w) { g.strokeStyle = TOPF[c]; g.lineWidth = w; g.stroke(p); } else { g.fillStyle = TOPF[c]; g.fill(p); } };
