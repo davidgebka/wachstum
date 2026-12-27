@@ -421,7 +421,21 @@ const buildGelaende = () => {
   addPot(TG, stX + stW / 2 + 0.26, ty, zEdge - 0.16, 0.85);
   }
   }
-  if (W.S === 'klippe') klippe(TG, lw, z1 + 0.04);
+  if (W.S === 'klippe') {
+    klippe(TG, lw, z1 + 0.04);
+    // Sichtbare tiefere Terrasse (Fascia) unterhalb der Südkante — ruhig & gedämpft, ohne Schattenwurf auf den Garten
+    const LG = new THREE.Group(); LG.userData.ruhig = 1; gelG.add(LG);
+    const TL = bauTeile(LG), lW = lw + 1.6, lD = 4.2, lTop = -0.92, lZ = z1 + 0.16 + lD / 2;
+    addBox(TL, lW, 0.24, lD, TOPF.lehm + '|0.9', 0, lTop - 0.12, lZ);
+    for (let r = 0; r < 3; r++) addStoneRow(TL, -lW / 2, lW / 2, z1 + 0.16 + lD, lTop - 0.72 + r * 0.24, 0.24, 0.26);
+    addBox(TL, lW + 0.06, 0.08, 0.24, TOPF.sand + '|0.88', 0, lTop + 0.04, z1 + 0.16 + lD);
+    // Dezente Oliven-Tupfer an den Seiten, damit die Sichtachse zum Meer frei bleibt
+    [-lW / 2 + 1.2, -lW / 2 + 2.8, lW / 2 - 2.8, lW / 2 - 1.2].forEach((ox, i) => {
+      addTuft(TL, ox, lTop + 0.05, z1 + 1.2 + (i % 2) * 1.4, (i % 2 ? TOPF.oliv : TOPF.waldgruen) + '|0.84', 0.9 + rr() * 0.25);
+      TL.geo(new THREE.IcosahedronGeometry(0.42, 0).scale(1.2, 0.65, 1.0), TOPF.oliv + '|0.82', ox + (i < 2 ? -0.3 : 0.3), lTop + 0.62, z1 + 2.5, 0, rr() * 6, 0);
+    });
+    TL.fertig(); LG.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; } });
+  }
   TG.fertig();
   // Alle anderen Seiten: dieselben Mauern in einer gedrehten Gruppe, Hang nach außen, Schürze nach außen
   Object.keys(W).forEach((s) => {
