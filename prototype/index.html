@@ -25404,7 +25404,7 @@ const roboSpotAt = (x, z) => {
     buildGrid(); const q = gIdx(x, z + 0.5); return q >= 0 && GRID.free[q] ? { x, z } : null; // davor muss er herausfahren können
   } finally { if (alt) GARD.robo = alt; }
 };
-CMD.roboBau = (k, x, z, f) => { if (!roboArten().includes(k) || GARD.robo || (GARD.build && bqList().length >= BQUEUE_MAX) || !stromDa()) return false; CMD.build({ k: 'robo', robo: { k, x, z, f, n: roboNamen(k)[0], y: st.year, d: today() }, steps: ROBO[k].schritte }); buildGrid(); return true; };
+CMD.roboBau = (k, x, z, f) => { if (!roboArten().includes(k) || GARD.robo || (GARD.build && GARD.build.k === 'robo' && GARD.build.robo.k === k) || bqList().some((q) => q.k === 'robo' && q.robo && q.robo.k === k) || (GARD.build && bqList().length >= BQUEUE_MAX) || !stromDa()) return false; CMD.build({ k: 'robo', robo: { k, x, z, f, n: roboNamen(k)[0], y: st.year, d: today() }, steps: ROBO[k].schritte }); buildGrid(); return true; };
 CMD.roboSet = (o) => { if (!GARD.robo) return; GARD.robo = sanRobo(Object.assign({}, GARD.robo, o)); if ('x' in o) buildGrid(); if ('ecken' in o || 'takt' in o) resim(); else save(); MEAD.dirty = true; };
 CMD.roboWeg = () => { delete GARD.robo; buildGrid(); resim(); };
 const roboFertig = (r) => {
