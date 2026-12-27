@@ -50,7 +50,7 @@ const jourHTML = () => {
   h += '<div class="btnrow"><button class="btn ghost" data-postkarte="1">Postkarte speichern (PNG)</button></div>';
   const VORS = [['', 'Kein Vorsatz'], ['wasser', 'Wasserspar-Sommer'], ['voegel', '10+ Vögel entdecken'], ['sorten', 'Sortenretter']];
   h += '<h3>Jahresvorsatz (freiwillig)</h3><div class="seg" role="group" aria-label="Jahresvorsatz">' + VORS.map(([k, n]) => '<button data-vors="' + k + '" aria-pressed="' + ((st.vorsatz || '') === k) + '">' + n + '</button>').join('') + '</div>';
-  h += '<h3>Einträge</h3>' + (all.length ? '<ul class="jlist">' + all.map((e) => '<li><em>' + fmt(e.d) + '</em><div>' + e.html + '</div>' + (e.i != null ? '<button class="mini" data-jdel="' + e.i + '" aria-label="Eintrag löschen">×</button>' : '') + '</li>').join('') + '</ul>' : '<div class="note">Noch keine Einträge.</div>');
+  h += '<h3>Einträge</h3>' + (all.length ? '<ul class="jlist">' + all.map((e) => '<li><em>' + fmt(e.d) + '</em><div>' + e.html + '</div>' + (e.i != null ? '<button class="omX" data-jdel="' + e.i + '" aria-label="Eintrag löschen">×</button>' : '') + '</li>').join('') + '</ul>' : '<div class="note">Noch keine Einträge.</div>');
   return h;
 };
 const postkarteExport = () => {
