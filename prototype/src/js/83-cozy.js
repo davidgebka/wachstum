@@ -119,14 +119,16 @@ const czGarden = (d) => {
     const vn = typeof vbYear === 'function' ? vbYear(st.year).length : 0, vt = REG.birds ? REG.birds.length : 0;
     const sn = Object.keys(st.seeds || {}).length, gn = Object.keys(st.goals || {}).length, gt = typeof GOALS !== 'undefined' ? GOALS.length : 0;
     const rn = Object.keys(st.rcp || {}).length, rt = typeof RCP !== 'undefined' ? RCP.length : 0;
-    h += '<h3>Bücher & Planung</h3><div class="bookGrid">'
-      + '<button class="bookCard" data-act="nbuch"><b>Gartenbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
+    const subG = (vn || sn) ? (vn ? vn + ' Vögel' : '') + (vn && sn ? ' · ' : '') + (sn ? sn + ' Samen' : '') : 'Pflanzen, Vögel & Rezepte';
+    h += '<h3>Bücher & Vorrat</h3><div class="bookGrid">'
+      + '<button class="bookCard" data-act="nbuch"><b>Gartenbuch</b><span>' + subG + '</span><em>Entdeckungen &amp; Ziele</em></button>'
       + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span></button>'
+      + (nbListe().length ? '<button class="bookCard" data-act="nachbarn"><b>Nachbarn</b><span>' + nbListe().filter((q) => nbSt(q.id).f).length + ' von ' + nbListe().length + ' beschenkt</span></button>' : '')
+      + '</div><details class="tischD"><summary>Planer-Werkzeuge (Fruchtfolge, ' + LISTEN + ', Export)</summary><div class="bookGrid">'
       + '<button class="bookCard" data-act="rot"><b>Fruchtfolge</b><span>Nächstes Jahr planen</span></button>'
       + '<button class="bookCard" data-act="shop"><b>' + LISTEN + '</b><span>Saatgut & Bedarf</span></button>'
-      + (nbListe().length ? '<button class="bookCard" data-act="nachbarn"><b>Nachbarn</b><span>' + nbListe().filter((q) => nbSt(q.id).f).length + ' von ' + nbListe().length + ' beschenkt</span></button>' : '')
       + '<button class="bookCard" data-act="export"><b>Exportieren</b><span>Druck, CSV & Kalender</span></button>'
-      + '</div><div class="btnrow"><button class="btn ghost" data-act="collAll">Samensammlung und Ziele</button></div>';
+      + '</div></details><div class="btnrow"><button class="btn ghost" data-act="collAll">Samensammlung und Ziele</button></div>';
     return h;
   }
   const bedsH = '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
@@ -148,7 +150,8 @@ const czGarden = (d) => {
   if (rg >= 2 && rgL.length && !nP && ts.length > 1) ts[ts.length - 1] = rgL[0];
   const tP = ts.filter((t) => pfl.has(t.key)), tS = ts.filter((t) => !pfl.has(t.key)), zwei = tP.length > 0 && tS.length > 0;
   if (st.tut == null) h += zweckZeile();
-  h += vorhKarte() + '<div class="czKopf"><h3>' + (zwei ? 'Pflege' : 'Aufgaben heute') + '</h3>' + (rg >= 2 ? '<button class="czRund" data-act="czRund">' + rgIcon + '<span>Alles pflegen<small>' + rg + ' Handgriffe auf einmal</small></span></button>' : '') + '</div>';
+  const reifN = BEDS.filter((b) => ripeIn(b, d).length).length;
+  h += vorhKarte() + '<div class="czKopf"><h3>' + (zwei ? 'Pflege' : 'Aufgaben heute') + '</h3>' + (reifN >= 2 ? '<button class="btn ghost" data-act="ernteWisch">' + basketSVG(UIC.akzent) + 'Ernten (Wischen)</button>' : '') + (rg >= 2 ? '<button class="czRund" data-act="czRund">' + rgIcon + '<span>Alles pflegen<small>' + rg + ' Handgriffe auf einmal</small></span></button>' : '') + '</div>';
   let gl = st.lupe; // höchstens eine neue Erklärung auf einmal
   const karten = (L) => '<div class="czCards">' + L.map((t) => { const why = st.lupe ? '' : czWhy(t), gn = gl ? '' : glossNew(t.line + ' ' + (t.t || '')); if (gn) gl = true;
     return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + (zweckAkt(t.act) ? '<span class="zielT" title="Dient deinem Ziel">' + ZIELIC + '</span>' : '') + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + gn + '</p>'
@@ -163,7 +166,7 @@ const czGarden = (d) => {
   if (tutS() && tutS().k === 'wuenschen') h = h.replace('<div class="czKopf">', wishCard(d) + '<div class="czKopf">');
   // Tutorial, Säen und Gießen: die Beete stehen oben, nicht unter den Aufgabenkarten
   if (tutS() && (tutS().k === 'saeen' || tutS().k === 'giessen')) h = h.replace('<div class="czKopf">', bedsH + '<div class="czKopf">');
-  h += (st.tut != null ? '' : czQuests() + stufZeile() + nutzQuests());
+  h += (st.tut != null ? '' : czQuests() + nutzQuests());
   return h;
 };
 // Vorratskorb: nur, was selbst eingesammelt wurde

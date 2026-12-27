@@ -355,6 +355,15 @@ Reconciles this review with an independent second audit of `v0.102` (`b5ad927`),
 - **D18 (`88-sammeln.js`):** `collAll()` layers Year 1 to discovered seeds + active chapter goals behind `"Alle N Sorten und M Ziele"` (full categorized list remains in Gartenbuch).
 - **D17 (`tools/region-schema.js`, `85z4-nachbarn.js`, `15-region-{sued,lig,jp,is,xoc,nyc,wid}.js`):** Added optional `nbPause` (27d quiet cadence on `sued`, `lig`, `jp`, `is`; explicit 9d preserved on `nyc`, `xoc`, `wid`), 2 localized quiet neighbors + `erinnern` lines in `sued` (Helga, Jonas), `lig` (Nonna Lina, Marco), `jp` (Sato-san, Yui), and `is` (Sigríður, Jón), plus Nahuatl `erinnern` in `xoc`.
 
+### Wave C implementation (`E45`, 27 Dec 2026)
+
+- **D6 (`83-cozy.js`):** Removed duplicate `stufZeile()` from Cozy's `heute` tab (stays in Gartenbuch/Ziele and Weltkarte) and cleaned up the `0/25 Vögel` subtitle when nothing has been discovered yet.
+- **D10 (`95-tour.js`):** Moved the regional `REG.ziel` line after the figure and start-choice buttons on the Cozy start screen so players pick how to start before reading goals.
+- **D11 (`85l-darstellung.js`, `85k-mehr.js`):** Added a dedicated **"Bequem spielen"** entry (`ACT.bequem`: font size, reduced motion, colour-blind patterns, pauses) in `Einstellungen` (searchable via `92b-suche.js`) and inside `Darstellung`, moving the colour-value editor into a collapsed `<details class="tischD">` at the end.
+- **D12 (`83-cozy.js`):** Tucked `Fruchtfolge`, `Einkaufsliste`, and `Exportieren` inside a collapsed `<details class="tischD">` (*Planer-Werkzeuge*) in Cozy's `buecher` tab.
+- **D13 (`85-spass.js`):** Added `ernteGrund(b, got)` — once per crop per year on harvest in Cozy, shows a short causal `"Because you…"` note (previous-year legume, `jauche`, `geiz`, glass/foil, variety fit, drought, or rotation) as a toast and `JOUR` diary entry.
+- **D16 swipe harvest (`85-spass.js`, `83-cozy.js`):** Extended `toolArm` / `toolGeht` / `toolUse` / `toolSatz` / `toolViele` / `toolAlle` with `'harvest'` and added `ACT.ernteWisch` (**"Ernten (Wischen)"**) on Cozy's `heute` tab when ≥2 beds are ripe.
+
 ---
 
 ## Sources

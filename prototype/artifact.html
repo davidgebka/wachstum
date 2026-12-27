@@ -19921,14 +19921,16 @@ const czGarden = (d) => {
     const vn = typeof vbYear === 'function' ? vbYear(st.year).length : 0, vt = REG.birds ? REG.birds.length : 0;
     const sn = Object.keys(st.seeds || {}).length, gn = Object.keys(st.goals || {}).length, gt = typeof GOALS !== 'undefined' ? GOALS.length : 0;
     const rn = Object.keys(st.rcp || {}).length, rt = typeof RCP !== 'undefined' ? RCP.length : 0;
-    h += '<h3>Bücher & Planung</h3><div class="bookGrid">'
-      + '<button class="bookCard" data-act="nbuch"><b>Gartenbuch</b><span>' + vn + '/' + vt + ' Vögel · ' + sn + ' Samen</span><em>' + gn + '/' + gt + ' Ziele · ' + rn + '/' + rt + ' Rezepte</em></button>'
+    const subG = (vn || sn) ? (vn ? vn + ' Vögel' : '') + (vn && sn ? ' · ' : '') + (sn ? sn + ' Samen' : '') : 'Pflanzen, Vögel & Rezepte';
+    h += '<h3>Bücher & Vorrat</h3><div class="bookGrid">'
+      + '<button class="bookCard" data-act="nbuch"><b>Gartenbuch</b><span>' + subG + '</span><em>Entdeckungen &amp; Ziele</em></button>'
       + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span></button>'
+      + (nbListe().length ? '<button class="bookCard" data-act="nachbarn"><b>Nachbarn</b><span>' + nbListe().filter((q) => nbSt(q.id).f).length + ' von ' + nbListe().length + ' beschenkt</span></button>' : '')
+      + '</div><details class="tischD"><summary>Planer-Werkzeuge (Fruchtfolge, ' + LISTEN + ', Export)</summary><div class="bookGrid">'
       + '<button class="bookCard" data-act="rot"><b>Fruchtfolge</b><span>Nächstes Jahr planen</span></button>'
       + '<button class="bookCard" data-act="shop"><b>' + LISTEN + '</b><span>Saatgut & Bedarf</span></button>'
-      + (nbListe().length ? '<button class="bookCard" data-act="nachbarn"><b>Nachbarn</b><span>' + nbListe().filter((q) => nbSt(q.id).f).length + ' von ' + nbListe().length + ' beschenkt</span></button>' : '')
       + '<button class="bookCard" data-act="export"><b>Exportieren</b><span>Druck, CSV & Kalender</span></button>'
-      + '</div><div class="btnrow"><button class="btn ghost" data-act="collAll">Samensammlung und Ziele</button></div>';
+      + '</div></details><div class="btnrow"><button class="btn ghost" data-act="collAll">Samensammlung und Ziele</button></div>';
     return h;
   }
   const bedsH = '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {
@@ -19948,7 +19950,8 @@ const czGarden = (d) => {
   if (rg >= 2 && rgL.length && !nP && ts.length > 1) ts[ts.length - 1] = rgL[0];
   const tP = ts.filter((t) => pfl.has(t.key)), tS = ts.filter((t) => !pfl.has(t.key)), zwei = tP.length > 0 && tS.length > 0;
   if (st.tut == null) h += zweckZeile();
-  h += vorhKarte() + '<div class="czKopf"><h3>' + (zwei ? 'Pflege' : 'Aufgaben heute') + '</h3>' + (rg >= 2 ? '<button class="czRund" data-act="czRund">' + rgIcon + '<span>Alles pflegen<small>' + rg + ' Handgriffe auf einmal</small></span></button>' : '') + '</div>';
+  const reifN = BEDS.filter((b) => ripeIn(b, d).length).length;
+  h += vorhKarte() + '<div class="czKopf"><h3>' + (zwei ? 'Pflege' : 'Aufgaben heute') + '</h3>' + (reifN >= 2 ? '<button class="btn ghost" data-act="ernteWisch">' + basketSVG(UIC.akzent) + 'Ernten (Wischen)</button>' : '') + (rg >= 2 ? '<button class="czRund" data-act="czRund">' + rgIcon + '<span>Alles pflegen<small>' + rg + ' Handgriffe auf einmal</small></span></button>' : '') + '</div>';
   let gl = st.lupe; // höchstens eine neue Erklärung auf einmal
   const karten = (L) => '<div class="czCards">' + L.map((t) => { const why = st.lupe ? '' : czWhy(t), gn = gl ? '' : glossNew(t.line + ' ' + (t.t || '')); if (gn) gl = true;
     return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + (zweckAkt(t.act) ? '<span class="zielT" title="Dient deinem Ziel">' + ZIELIC + '</span>' : '') + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + gn + '</p>'
@@ -19962,7 +19965,7 @@ const czGarden = (d) => {
   else if (typeof winterList === 'function' && d >= seas('winterfestVon')) h += '<div class="czCard year"><span class="czIco">' + basketSVG(UIC.akzent) + '</span><p>Ruhige Winterzeit.<small>Vorräte sichten, Samen prüfen, Wünsche fürs neue Jahr</small></p>' + tunKnopf('Winterabend am Tisch', 'data-act="winterAbend"') + '</div>';
   if (tutS() && tutS().k === 'wuenschen') h = h.replace('<div class="czKopf">', wishCard(d) + '<div class="czKopf">');
   if (tutS() && (tutS().k === 'saeen' || tutS().k === 'giessen')) h = h.replace('<div class="czKopf">', bedsH + '<div class="czKopf">');
-  h += (st.tut != null ? '' : czQuests() + stufZeile() + nutzQuests());
+  h += (st.tut != null ? '' : czQuests() + nutzQuests());
   return h;
 };
 const czPantry = (d) => {
@@ -21016,14 +21019,15 @@ let toolArm = null;
 const toolUse = (t, b) => {
   const d = today();
   if (!b) { toast('Das war kein Beet.'); return false; }
+  if (t === 'harvest') { if (!ripeIn(b, d).length) { toast('In ' + beetQ(b.id) + ' ist gerade nichts reif.'); return false; } return !!czPickShow(b); }
   if (!bedKann(b, t)) { toast(bedFeld(b, 'boden') || 'Das geht an diesem Beet nicht.'); return false; }
   if (hasAct(t, b.id, d)) { toast(t === 'water' ? beetQ(b.id) + ' ist heute schon gegossen.' : 'In ' + beetQ(b.id) + ' liegt schon frischer Kompost.'); return false; }
   if (t === 'comp' && heapLeft(d) < compNeed(b)) { say(sayV('comp_empty') || DW.leerS); return false; }
   CMD.act(t, b.id); figDo(bedSpot(b), POSE[t], LINE[t], FX[t], t); return true;
 };
-const toolGeht = (t, b) => bedKann(b, t) && !hasAct(t, b.id, today()) && !(t === 'comp' && heapLeft(today()) < compNeed(b));
+const toolGeht = (t, b) => t === 'harvest' ? ripeIn(b, today()).length > 0 : bedKann(b, t) && !hasAct(t, b.id, today()) && !(t === 'comp' && heapLeft(today()) < compNeed(b));
 const toolSetz = (t) => {
-  if (t && !BEDS.some((b) => toolGeht(t, b))) { toolArm = null; if (BEDS.length === 1) toolUse(t, BEDS[0]); else if (t === 'comp' && heapLeft(today()) < Math.min(...BEDS.map(compNeed))) toolUse(t, BEDS.find((b) => bedKann(b, t)) || BEDS[0]); else toast(t === 'water' ? 'Alle Beete sind heute schon gegossen.' : DW.alle); return; }
+  if (t && !BEDS.some((b) => toolGeht(t, b))) { toolArm = null; if (t === 'harvest') toast('Gerade ist in keinem Beet etwas reif.'); else if (BEDS.length === 1) toolUse(t, BEDS[0]); else if (t === 'comp' && heapLeft(today()) < Math.min(...BEDS.map(compNeed))) toolUse(t, BEDS.find((b) => bedKann(b, t)) || BEDS[0]); else toast(t === 'water' ? 'Alle Beete sind heute schon gegossen.' : DW.alle); return; }
   if (t && treePlace) treePlaceEnd(); if (t && st.lvl !== 'garden') goGarden();
   toolArm = t || null; toolZug = null; document.body.classList.toggle('beetwahl', !!toolArm); const el = $('#placeBar'); if (!treePlace) el.style.display = toolArm ? 'flex' : 'none'; $('#placeAlle').hidden = !toolArm; $('#placeOff').textContent = toolArm ? 'Fertig' : 'Abbrechen';
   if (toolArm) { $('#placeDreh').hidden = $('#placeGo').hidden = true; toolSatz(); bubble.hidden = true; } applyCam();
@@ -21031,7 +21035,9 @@ const toolSetz = (t) => {
 let toolZug = null; // { id, bs, x, y }
 const toolSatz = () => {
   const n = toolZug ? toolZug.bs.length : 0, l = n ? toolZug.bs.reduce((s, b) => s + compNeed(b), 0) : 0, da = Math.floor(heapLeft(today()));
-  $('#placeT').innerHTML = n ? (n === 1 ? 'Ein Beet' : n + ' Beete') + (toolArm === 'comp' ? '<small>' + Math.round(l) + ' von ' + da + ' l</small>' : '') : (toolArm === 'water' ? 'Gießen' : 'Düngen') + '<small>Beete antippen oder darüberziehen</small>';
+  const lbl = toolArm === 'harvest' ? 'Ernten' : toolArm === 'water' ? 'Gießen' : 'Düngen';
+  const sub = toolArm === 'harvest' ? 'Reife Beete antippen oder darüberziehen' : 'Beete antippen oder darüberziehen';
+  $('#placeT').innerHTML = n ? (n === 1 ? 'Ein Beet' : n + ' Beete') + (toolArm === 'comp' ? '<small>' + Math.round(l) + ' von ' + da + ' l</small>' : '') : lbl + '<small>' + sub + '</small>';
 };
 const toolDazu = (bs, b) => { if (!b || bs.includes(b) || !toolGeht(toolArm, b) || (toolArm === 'comp' && bs.concat(b).reduce((s, q) => s + compNeed(q), 0) > heapLeft(today()))) return false; bs.push(b); return true; };
 const zugAn = (e) => { if (!toolArm || !isCozy() || st.lvl !== 'garden' || ptrs.size || toolZug || e.button === 2 || e.shiftKey) return false; toolZug = { id: e.pointerId, bs: [], x: e.offsetX, y: e.offsetY }; zugWeiter(e); return true; };
@@ -21040,7 +21046,14 @@ const zugWeiter = (e) => { if (!toolZug || e.pointerId !== toolZug.id) return fa
 const zugZwei = () => { if (!toolZug) return; ptrs.set(toolZug.id, { x: toolZug.x, y: toolZug.y }); toolZug = null; toolSatz(); applyCam(); };
 const zugEnde = (e) => { if (!toolZug || e.pointerId !== toolZug.id) return false; const bs = toolZug.bs; toolZug = null; if (bs.length) toolViele(bs); else { const c = pick(e.offsetX, e.offsetY); toolUse(toolArm, c && c.b); toolSatz(); applyCam(); } return true; };
 const toolViele = (bs) => {
-  const t = toolArm, n = CMD.actAlle(t, bs.map((b) => b.id)); if (!n) return; figReihe(bs.map((b) => [bedSpot(b), POSE[t], LINE[t], FX[t], t]));
+  const t = toolArm;
+  if (t === 'harvest') {
+    let tot = 0, n = 0; bs.forEach((b) => { const g = czPickShow(b); if (g) { tot += g; n++; } });
+    if (n > 1) toast(n + ' Beete geerntet (' + kg(tot) + ' kg)');
+    if (BEDS.some((b) => toolGeht(t, b))) { toolSatz(); applyCam(); } else toolSetz(null);
+    return;
+  }
+  const n = CMD.actAlle(t, bs.map((b) => b.id)); if (!n) return; figReihe(bs.map((b) => [bedSpot(b), POSE[t], LINE[t], FX[t], t]));
   undoToast((n === 1 ? beetN(bs[0]) : n + ' Beete') + (t === 'water' ? ' gegossen' : ' gedüngt')); if (BEDS.some((b) => toolGeht(t, b))) { toolSatz(); applyCam(); } else toolSetz(null);
 };
 CMD.actAlle = (t, ids) => { const d = today(), L = ids.filter((id) => beetGeht(id, t) && !hasAct(t, id, d)); if (!L.length) return 0; pushUndo(); L.forEach((b) => ACTS.push(Object.assign({ t, b, d, y: st.year }, t === 'water' ? { mm: 10 } : {}))); resim(); workGoal(); return L.length; };
@@ -21048,11 +21061,14 @@ let figNach = [];
 const figReihe = (L) => { figNach = L.slice(1); figDo(...L[0]); if (figNach.length) setTimeout(figNaechst, 300); };
 const figNaechst = () => { if (!figNach.length) return; if (st.speed >= 1 || !isCozy()) { figNach = []; return; } if (FIG.path.length || FIG.queue || FIG.act) { setTimeout(figNaechst, 300); return; } figDo(...figNach.shift()); setTimeout(figNaechst, 300); };
 const toolAlle = () => {
-  const t = toolArm, d = today(), not = (b) => Math.min(...b.cells.map((c) => { const p = phaseOf(c, d); return !p ? 1 : t === 'water' ? wstressAt(c, d, 3) : YLD[p.k] && !LEGUM[p.k] ? nNeed(c, d) : 1; })), L = BEDS.filter((b) => toolGeht(t, b) && not(b) < 0.9).sort((p, q) => not(p) - not(q)), bs = []; L.forEach((b) => toolDazu(bs, b));
+  const t = toolArm;
+  if (t === 'harvest') { const bs = BEDS.filter((b) => toolGeht(t, b)); if (!bs.length) { toast('Gerade ist in keinem Beet etwas reif.'); return; } toolViele(bs); return; }
+  const d = today(), not = (b) => Math.min(...b.cells.map((c) => { const p = phaseOf(c, d); return !p ? 1 : t === 'water' ? wstressAt(c, d, 3) : YLD[p.k] && !LEGUM[p.k] ? nNeed(c, d) : 1; })), L = BEDS.filter((b) => toolGeht(t, b) && not(b) < 0.9).sort((p, q) => not(p) - not(q)), bs = []; L.forEach((b) => toolDazu(bs, b));
   if (!bs.length) { toast(t === 'water' ? 'Gerade hat kein Beet Durst.' : 'Gerade braucht kein Beet Dünger.'); return; } toolViele(bs);
   if (bs.length < L.length) toast('Der Kompost reicht für ' + bs.length + ' von ' + L.length + ' Beeten.');
 };
 const toolTap = (c) => { if (!toolArm) return false; const bs = []; if (c && toolDazu(bs, c.b)) toolViele(bs); else toolUse(toolArm, c && c.b); return true; };
+ACT.ernteWisch = () => toolSetz('harvest');
 
 const korbEl = $('#czKorb');
 korbEl.onclick = () => ACT.coll();
@@ -21082,11 +21098,38 @@ const czPickShow = (b, k, from) => {
   wishHarvest(got);
   Object.entries(got).forEach(([x, v]) => { const pr = st.rec[x]; if (pr && pr >= 0.3 && v > pr + 0.1) toast('Rekord: ' + kg(v) + ' kg ' + nmK(x) + ' auf einmal!'); if (!pr || v > pr) st.rec[x] = +v.toFixed(2); });
   updKorb(); save();
+  if (isCozy() && st.tut == null && !st.watch && !isT) ernteGrund(b, got);
   const firstK = Object.keys(got).find((x) => !ewSeen.has(st.year + '|' + x));
   if (isCozy() && st.tut == null && !st.watch && firstK) { ewSeen.add(st.year + '|' + firstK); ernteWahl(firstK, kg0); }
   return kg0;
 };
-const ewSeen = new Set(); let ewTimer = null, ewEl = null;
+const ewSeen = new Set(), egSeen = new Set(); let ewTimer = null, ewEl = null;
+const ernteGrund = (b, got) => {
+  if (!b || !b.cells) return;
+  for (const k of Object.keys(got)) {
+    const key = st.year + '|' + k; if (egSeen.has(key)) continue;
+    let best = null;
+    for (const c of b.cells) {
+      const pi = c.plan.findIndex((p) => p.k === k && c.ys && c.ys[c.plan.indexOf(p)]);
+      if (pi < 0) continue; const y = c.ys[pi]; if (!y) continue;
+      const prev = typeof HIST !== 'undefined' && HIST[cellKey(c)] && HIST[cellKey(c)].find((e) => e[0] === st.year - 1);
+      const nm = nmK(k);
+      if (prev && /Hülsenfrüchte/.test(prev[1]) && !LEGUM[k]) { best = 'Gute ' + nm + ': hier standen letztes Jahr Hülsenfrüchte.'; break; }
+      if (y.jf > 1.04) { best = 'Kräftige ' + nm + ': die Jauche hat geholfen.'; break; }
+      if (y.gf > 1.04) { best = 'Frühe ' + nm + ': das Ausgeizen hat sich gelohnt.'; break; }
+      if (y.he > 1.04) { best = 'Lange Ernte bei ' + nm + ': Schutz durch Glas oder Folie wirkt.'; break; }
+      if (y.vy > 1.05) { best = 'Reiche ' + nm + ': diese Sorte passt gut hierher.'; break; }
+      if (y.w < 0.82 && !best) best = 'Etwas kleinere ' + nm + ': bei Trockenheit öfter gießen.';
+      else if (y.r < 0.88 && !best) best = 'Weniger ' + nm + ': diese Familie stand hier zuletzt schon.';
+    }
+    if (best) {
+      egSeen.add(key);
+      if (typeof JOUR !== 'undefined') JOUR.push({ t: 'note', y: st.year, d: today(), txt: best });
+      setTimeout(() => toast(best, null, null, 6000), 1200);
+      return;
+    }
+  }
+};
 const ewClose = () => { if (ewTimer) { clearTimeout(ewTimer); ewTimer = null; } if (ewEl) { ewEl.remove(); ewEl = null; } };
 const ernteWahl = (k, kg0) => {
   ewClose();
@@ -22648,7 +22691,7 @@ ACT.wissen = () => modal('<h2 id="dlgT">Woher wissen wir das?</h2><div class="re
   + '<h3>Quellen</h3><ul class="infoList"><li>Wasserbedarf: FAO, Bewässerung und Verdunstung (Heft 56)</li><li>Nährstoffe: Düngeverordnung, Leibniz-Institut für Gemüse- und Zierpflanzenbau, Bayerische Landesanstalt für Landwirtschaft</li><li>Reife: Beratungsdienste der Universitäten Iowa, Michigan, New Mexico und Purdue</li><li>' + linkA('https://github.com/davidgebka/wachstum/blob/claude/vigilant-curie-2dicyl/docs/modell.md', 'Alle Quellen im Einzelnen') + '</li></ul></div>');
 const smItems = () => { const neu = !!st.infoSeen && st.infoSeen !== INFO.version; return [
   ['Figur & Aussehen', [['chrEdit', 'Figur anpassen', 'Aussehen, Kleidung und Name von ' + chrNow().name], tierGibt() ? ['tiere', tierTitel(), 'Aufnehmen, Namen geben, aussuchen, wie sie aussehen'] : null, rauchWahl().length > 1 ? ['rauch', 'Rauchen: ' + rauchN(), 'Ab 18, nur ein Bild: Die Figur raucht ab und zu im Stehen. Tippen zum Umschalten'] : null, ['darst', 'Darstellung', 'Farbpalette und Technik']]],
-  ['Einstellungen', [['stufen', 'Gärtner-Stufe: ' + GSTUFE[gstufe()], stufenAn() ? 'Was dazugekommen ist, was als Nächstes kommt, alles freischalten' : 'Alles ist frei. Hier kannst du mit Stufen spielen'],
+  ['Einstellungen', [['bequem', 'Bequem spielen', 'Schrift, Bewegung, Farbenblind-Muster und Pausen'], ['stufen', 'Gärtner-Stufe: ' + GSTUFE[gstufe()], stufenAn() ? 'Was dazugekommen ist, was als Nächstes kommt, alles freischalten' : 'Alles ist frei. Hier kannst du mit Stufen spielen'],
     GIBT.wasser ? ['autoW', autoWater ? GIESSER[3] : 'Ich gieße selbst', 'Tippen zum Umschalten'] : null,
     ['realwx', 'Echtes Wetter laden', 'Messwerte und Vorhersage für ' + locNow().n + ' von Open-Meteo. Gesendet wird nur die Lage des Orts'], ['realCal', 'Echter Kalender ' + (st.realCal ? '(an)' : '(aus)'), 'Das Gartenjahr folgt dem heutigen Datum']]],
   ['Hilfe & Info', [['tour', isCozy() ? 'Was du schon kannst' : 'Kurze Tour starten', isCozy() ? 'Jedes Kapitel des Tutorials noch einmal zeigen' : 'Die wichtigsten Handgriffe noch einmal zeigen'], ['info', 'Version ' + INFO.version + (neu ? ' · Neu!' : ''), 'Neuerungen, frühere Versionen und Pläne'],
@@ -22696,6 +22739,24 @@ const darstTechnik = () => {
   if (PB.msg || K.msg) t.push('Fehler: ' + (PB.msg || K.msg)); if (gpu) t.push('GPU: ' + gpu); t.push('Pixel ' + R.getPixelRatio().toFixed(2));
   return t.join(' · ');
 };
+const bequemHtml = () => '<h2 id="dlgT">Bequem spielen</h2><div class="dsMenu">'
+  + '<h3>Lesbarkeit &amp; Bewegung</h3>'
+  + '<label class="chrRow chrWet"><input type="checkbox" id="dsRuhig"' + (PROFILE.ruhig ? ' checked' : '') + '><span>Ruhige Bewegung</span></label>'
+  + '<label class="chrRow chrWet"><input type="checkbox" id="dsGross"' + (PROFILE.grossText ? ' checked' : '') + '><span>Größere Schrift</span></label>'
+  + '<label class="chrRow chrWet"><input type="checkbox" id="dsCb"' + (PROFILE.cbPat ? ' checked' : '') + '><span>Farbenblind-Muster bei Ansichten</span></label>'
+  + '<h3>Kurz anhalten beim Vorspulen</h3>'
+  + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkE"' + (skipStopPref().ernte ? ' checked' : '') + '><span>Erste Ernte</span></label>'
+  + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkF"' + (skipStopPref().frost ? ' checked' : '') + '><span>Frostwarnung</span></label>'
+  + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkS"' + (skipStopPref().sturm ? ' checked' : '') + '><span>Sturmwarnung</span></label>'
+  + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkV"' + (skipStopPref().vogel ? ' checked' : '') + '><span>Neuer Vogel</span></label>'
+  + '<label class="chrRow chrWet"><input type="checkbox" id="dsTft"' + (st.tagFuerTag ? ' checked' : '') + '><span>Tag für Tag (hält nach jedem Tag an)</span></label></div>';
+const bindBequem = (el) => {
+  const sw = (id, key) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE[key] = c.checked; applyA11y(); save(); }; };
+  sw('#dsRuhig', 'ruhig'); sw('#dsGross', 'grossText'); sw('#dsCb', 'cbPat');
+  [['#dsSkE', 'ernte'], ['#dsSkF', 'frost'], ['#dsSkS', 'sturm'], ['#dsSkV', 'vogel']].forEach(([id, k]) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE.skipStop = Object.assign(skipStopPref(), { [k]: c.checked }); save(); }; });
+  const tft = el.querySelector('#dsTft'); if (tft) tft.onchange = () => { st.tagFuerTag = tft.checked; save(); };
+};
+ACT.bequem = () => modal(bequemHtml(), bindBequem);
 const darstHtml = () => {
   const pal = STYLE.paletteName || 'standard';
   const maxN = STYLE.paletteMaxN || 0;
@@ -22718,21 +22779,14 @@ const darstHtml = () => {
     + '<h3>Bild</h3><div class="cseg" id="dsBild" role="group" aria-label="Bild"><button type="button" data-v="" aria-pressed="' + !STYLE.abstrakt + '">Darstellend</button><button type="button" data-v="abstrakt" aria-pressed="' + STYLE.abstrakt + '">Abstrakt</button></div>'
     + '<p class="dsHint">Abstrakt zeigt den Garten in sechs Druckfarben, ohne Zwischentöne und mit farbigem Rasen.</p>'
     + '<h3>Farbpalette</h3><div class="dsPalGrid" id="dsPal" role="group" aria-label="Farbpalette wählen">' + cards + '</div>'
-    + (baseCols.length ? '<h3>Farbanzahl (Reduktion)</h3><div class="cseg" id="dsCount" role="group" aria-label="Anzahl Farben">' + countBtns + '</div>'
-      + '<h3>Farbwerte bearbeiten (' + baseCols.length + ')</h3><div class="dsEditGrid" id="dsEdit">' + swEdit + '</div>'
-      + '<div class="dsActions"><button type="button" class="btn" id="dsApply">Übernehmen &amp; neu laden</button><button type="button" class="btn ghost" id="dsReset">Zurücksetzen</button><button type="button" class="btn ghost" id="dsCopy">JSON kopieren</button></div>' : '')
     + '<p class="dsHint">Jede Region hat ihre eigenen Farben; Garten, Kleidung und Oberfläche richten sich danach. Eine andere Palette gilt in allen Regionen. Änderungen speichern den Garten und laden die Seite neu.</p>'
-    + '<h3>Lesbarkeit &amp; Bewegung</h3>'
-    + '<label class="chrRow chrWet"><input type="checkbox" id="dsRuhig"' + (PROFILE.ruhig ? ' checked' : '') + '><span>Ruhige Bewegung</span></label>'
-    + '<label class="chrRow chrWet"><input type="checkbox" id="dsGross"' + (PROFILE.grossText ? ' checked' : '') + '><span>Größere Schrift</span></label>'
-    + '<label class="chrRow chrWet"><input type="checkbox" id="dsCb"' + (PROFILE.cbPat ? ' checked' : '') + '><span>Farbenblind-Muster bei Ansichten</span></label>'
-    + '<h3>Kurz anhalten beim Vorspulen</h3>'
-    + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkE"' + (skipStopPref().ernte ? ' checked' : '') + '><span>Erste Ernte</span></label>'
-    + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkF"' + (skipStopPref().frost ? ' checked' : '') + '><span>Frostwarnung</span></label>'
-    + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkS"' + (skipStopPref().sturm ? ' checked' : '') + '><span>Sturmwarnung</span></label>'
-    + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkV"' + (skipStopPref().vogel ? ' checked' : '') + '><span>Neuer Vogel</span></label>'
-    + '<label class="chrRow chrWet"><input type="checkbox" id="dsTft"' + (st.tagFuerTag ? ' checked' : '') + '><span>Tag für Tag (hält nach jedem Tag an)</span></label>'
-    + '<h3>Technik</h3><p class="dsHint" id="dsTechnik">' + esc(darstTechnik()) + '</p></div>';
+    + '<div class="btnrow"><button type="button" class="btn ghost" id="dsGoBequem">Bequem spielen (Schrift, Bewegung, Pausen)</button></div>'
+    + '<h3>Technik</h3><p class="dsHint" id="dsTechnik">' + esc(darstTechnik()) + '</p>'
+    + (baseCols.length ? '<details class="tischD"><summary>Farbwerte bearbeiten (' + baseCols.length + ')</summary>'
+      + '<h3>Farbanzahl (Reduktion)</h3><div class="cseg" id="dsCount" role="group" aria-label="Anzahl Farben">' + countBtns + '</div>'
+      + '<div class="dsEditGrid" id="dsEdit">' + swEdit + '</div>'
+      + '<div class="dsActions"><button type="button" class="btn" id="dsApply">Übernehmen &amp; neu laden</button><button type="button" class="btn ghost" id="dsReset">Zurücksetzen</button><button type="button" class="btn ghost" id="dsCopy">JSON kopieren</button></div></details>' : '')
+    + '</div>';
 };
 const applyA11y = () => {
   REDUCE = !!PROFILE.ruhig || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22744,10 +22798,8 @@ applyA11y();
 ACT.darst = () => modal(darstHtml(), (el) => {
   const draftCustom = Object.assign({}, STYLE.paletteCustom || {});
   let draftN = STYLE.paletteMaxN || 0;
-  const sw = (id, key) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE[key] = c.checked; applyA11y(); save(); }; };
-  sw('#dsRuhig', 'ruhig'); sw('#dsGross', 'grossText'); sw('#dsCb', 'cbPat');
-  [['#dsSkE', 'ernte'], ['#dsSkF', 'frost'], ['#dsSkS', 'sturm'], ['#dsSkV', 'vogel']].forEach(([id, k]) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE.skipStop = Object.assign(skipStopPref(), { [k]: c.checked }); save(); }; });
-  const tft = el.querySelector('#dsTft'); if (tft) tft.onchange = () => { st.tagFuerTag = tft.checked; save(); };
+  const gb = el.querySelector('#dsGoBequem'); if (gb) gb.onclick = () => { zuDlg(); ACT.bequem(); };
+  bindBequem(el);
   el.querySelectorAll('#dsBild button').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') darstNeu(() => { if (b.dataset.v) localStorage.setItem('wachstum-bild', b.dataset.v); else localStorage.removeItem('wachstum-bild'); }); }; });
   el.querySelectorAll('#dsPal button').forEach((b) => {
     b.onclick = () => {
@@ -28002,7 +28054,7 @@ const tourShow = () => {
       $('#tourT').textContent = 'Wie fängst du an?';
       if (!figW) { figW = [Object.assign({}, chrNow())]; for (let i = 0; i < 40 && figW.length < 3; i++) { const n = chrNameNeu(chrNow().name); if (i > 30 || !figW.some((f) => f.name === n)) figW.push(sanChr(chrRandom(n, true))); } }
       const freshLabel = REG.jahrAb && REG.jahrAb !== 1 ? 'Ab ' + fmt(freshDay()) + '.' : mj('Ende März.');
-      $('#tourX').innerHTML = (REG.ziel ? '<span class="tourZ">' + ZIELIC + esc(REG.ziel) + '</span>' : '') + '<b class="tourFrage">Wer gärtnert hier?</b><span class="tourF">' + figW.map((f, i) => '<button data-f="' + i + '" aria-pressed="' + (i === figWn) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + '</small></button>').join('') + '<button data-f="9" aria-pressed="' + (figWn === 9) + '"><i>' + chrIc.hemd + '</i><small>Selbst gestalten</small></button></span>' + mj('<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>') + freshLabel + ' ' + leerText() + ' Du säst und pflanzt alles selbst, neue Handgriffe kommen nach und nach dazu.</span></button></span>';
+      $('#tourX').innerHTML = '<b class="tourFrage">Wer gärtnert hier?</b><span class="tourF">' + figW.map((f, i) => '<button data-f="' + i + '" aria-pressed="' + (i === figWn) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + '</small></button>').join('') + '<button data-f="9" aria-pressed="' + (figWn === 9) + '"><i>' + chrIc.hemd + '</i><small>Selbst gestalten</small></button></span>' + mj('<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>') + freshLabel + ' ' + leerText() + ' Du säst und pflanzt alles selbst, neue Handgriffe kommen nach und nach dazu.</span></button></span>' + (REG.ziel ? '<span class="tourZ">' + ZIELIC + esc(REG.ziel) + '</span>' : '');
       $('#tourX').querySelectorAll('[data-f]').forEach((b) => { const i = +b.dataset.f; if (figW[i]) chrCrop(b.querySelector('canvas'), (g) => drawChr(g, figW[i], 'idle', 0, false), 48, 40, 104, 104); b.onclick = () => { figWn = i; if (figW[i]) { st.chr = sanChr(figW[i]); st.chr.own = true; st.chrAuto = 0; } $('#tourX').querySelectorAll('[data-f]').forEach((q) => q.setAttribute('aria-pressed', q === b)); }; });
       $('#tourX').querySelectorAll('[data-g]').forEach((b) => { b.onclick = () => { PROFILE.saison = true; if (figWn === 9) setTimeout(() => chrEdit(false), 400); tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; einmalMerken('neu'); stufenSetz(!window.__testAlles); tutBegin(b.dataset.g === 'fresh'); }; });
     } else {

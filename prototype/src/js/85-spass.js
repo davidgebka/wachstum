@@ -93,15 +93,16 @@ let toolArm = null;
 const toolUse = (t, b) => {
   const d = today();
   if (!b) { toast('Das war kein Beet.'); return false; }
+  if (t === 'harvest') { if (!ripeIn(b, d).length) { toast('In ' + beetQ(b.id) + ' ist gerade nichts reif.'); return false; } return !!czPickShow(b); }
   if (!bedKann(b, t)) { toast(bedFeld(b, 'boden') || 'Das geht an diesem Beet nicht.'); return false; }
   if (hasAct(t, b.id, d)) { toast(t === 'water' ? beetQ(b.id) + ' ist heute schon gegossen.' : 'In ' + beetQ(b.id) + ' liegt schon frischer Kompost.'); return false; }
   if (t === 'comp' && heapLeft(d) < compNeed(b)) { say(sayV('comp_empty') || DW.leerS); return false; }
   CMD.act(t, b.id); figDo(bedSpot(b), POSE[t], LINE[t], FX[t], t); return true;
 };
 // Beet wählen (Spieletest 2, Punkt 53): Was geht, bleibt kräftig, alles andere verblasst (selTarget). Ein Tipp daneben ändert nichts, beendet wird mit „Abbrechen“.
-const toolGeht = (t, b) => bedKann(b, t) && !hasAct(t, b.id, today()) && !(t === 'comp' && heapLeft(today()) < compNeed(b));
+const toolGeht = (t, b) => t === 'harvest' ? ripeIn(b, today()).length > 0 : bedKann(b, t) && !hasAct(t, b.id, today()) && !(t === 'comp' && heapLeft(today()) < compNeed(b));
 const toolSetz = (t) => {
-  if (t && !BEDS.some((b) => toolGeht(t, b))) { toolArm = null; if (BEDS.length === 1) toolUse(t, BEDS[0]); else if (t === 'comp' && heapLeft(today()) < Math.min(...BEDS.map(compNeed))) toolUse(t, BEDS.find((b) => bedKann(b, t)) || BEDS[0]); else toast(t === 'water' ? 'Alle Beete sind heute schon gegossen.' : DW.alle); return; }
+  if (t && !BEDS.some((b) => toolGeht(t, b))) { toolArm = null; if (t === 'harvest') toast('Gerade ist in keinem Beet etwas reif.'); else if (BEDS.length === 1) toolUse(t, BEDS[0]); else if (t === 'comp' && heapLeft(today()) < Math.min(...BEDS.map(compNeed))) toolUse(t, BEDS.find((b) => bedKann(b, t)) || BEDS[0]); else toast(t === 'water' ? 'Alle Beete sind heute schon gegossen.' : DW.alle); return; }
   if (t && treePlace) treePlaceEnd(); if (t && st.lvl !== 'garden') goGarden();
   toolArm = t || null; toolZug = null; document.body.classList.toggle('beetwahl', !!toolArm); const el = $('#placeBar'); if (!treePlace) el.style.display = toolArm ? 'flex' : 'none'; $('#placeAlle').hidden = !toolArm; $('#placeOff').textContent = toolArm ? 'Fertig' : 'Abbrechen';
   if (toolArm) { $('#placeDreh').hidden = $('#placeGo').hidden = true; toolSatz(); bubble.hidden = true; } applyCam();
@@ -110,7 +111,9 @@ const toolSetz = (t) => {
 let toolZug = null; // { id, bs, x, y }
 const toolSatz = () => {
   const n = toolZug ? toolZug.bs.length : 0, l = n ? toolZug.bs.reduce((s, b) => s + compNeed(b), 0) : 0, da = Math.floor(heapLeft(today()));
-  $('#placeT').innerHTML = n ? (n === 1 ? 'Ein Beet' : n + ' Beete') + (toolArm === 'comp' ? '<small>' + Math.round(l) + ' von ' + da + ' l</small>' : '') : (toolArm === 'water' ? 'Gießen' : 'Düngen') + '<small>Beete antippen oder darüberziehen</small>';
+  const lbl = toolArm === 'harvest' ? 'Ernten' : toolArm === 'water' ? 'Gießen' : 'Düngen';
+  const sub = toolArm === 'harvest' ? 'Reife Beete antippen oder darüberziehen' : 'Beete antippen oder darüberziehen';
+  $('#placeT').innerHTML = n ? (n === 1 ? 'Ein Beet' : n + ' Beete') + (toolArm === 'comp' ? '<small>' + Math.round(l) + ' von ' + da + ' l</small>' : '') : lbl + '<small>' + sub + '</small>';
 };
 // Passt das Beet noch dazu? Kompost reicht nur für das, was im Haufen liegt
 const toolDazu = (bs, b) => { if (!b || bs.includes(b) || !toolGeht(toolArm, b) || (toolArm === 'comp' && bs.concat(b).reduce((s, q) => s + compNeed(q), 0) > heapLeft(today()))) return false; bs.push(b); return true; };
@@ -121,7 +124,14 @@ const zugWeiter = (e) => { if (!toolZug || e.pointerId !== toolZug.id) return fa
 const zugZwei = () => { if (!toolZug) return; ptrs.set(toolZug.id, { x: toolZug.x, y: toolZug.y }); toolZug = null; toolSatz(); applyCam(); };
 const zugEnde = (e) => { if (!toolZug || e.pointerId !== toolZug.id) return false; const bs = toolZug.bs; toolZug = null; if (bs.length) toolViele(bs); else { const c = pick(e.offsetX, e.offsetY); toolUse(toolArm, c && c.b); toolSatz(); applyCam(); } return true; };
 const toolViele = (bs) => {
-  const t = toolArm, n = CMD.actAlle(t, bs.map((b) => b.id)); if (!n) return; figReihe(bs.map((b) => [bedSpot(b), POSE[t], LINE[t], FX[t], t]));
+  const t = toolArm;
+  if (t === 'harvest') {
+    let tot = 0, n = 0; bs.forEach((b) => { const g = czPickShow(b); if (g) { tot += g; n++; } });
+    if (n > 1) toast(n + ' Beete geerntet (' + kg(tot) + ' kg)');
+    if (BEDS.some((b) => toolGeht(t, b))) { toolSatz(); applyCam(); } else toolSetz(null);
+    return;
+  }
+  const n = CMD.actAlle(t, bs.map((b) => b.id)); if (!n) return; figReihe(bs.map((b) => [bedSpot(b), POSE[t], LINE[t], FX[t], t]));
   undoToast((n === 1 ? beetN(bs[0]) : n + ' Beete') + (t === 'water' ? ' gegossen' : ' gedüngt')); if (BEDS.some((b) => toolGeht(t, b))) { toolSatz(); applyCam(); } else toolSetz(null);
 };
 CMD.actAlle = (t, ids) => { const d = today(), L = ids.filter((id) => beetGeht(id, t) && !hasAct(t, id, d)); if (!L.length) return 0; pushUndo(); L.forEach((b) => ACTS.push(Object.assign({ t, b, d, y: st.year }, t === 'water' ? { mm: 10 } : {}))); resim(); workGoal(); return L.length; };
@@ -131,12 +141,15 @@ const figReihe = (L) => { figNach = L.slice(1); figDo(...L[0]); if (figNach.leng
 const figNaechst = () => { if (!figNach.length) return; if (st.speed >= 1 || !isCozy()) { figNach = []; return; } if (FIG.path.length || FIG.queue || FIG.act) { setTimeout(figNaechst, 300); return; } figDo(...figNach.shift()); setTimeout(figNaechst, 300); };
 // „Alle, die es brauchen“: die mit dem größten Mangel zuerst, solange der Vorrat reicht
 const toolAlle = () => {
-  const t = toolArm, d = today(), not = (b) => Math.min(...b.cells.map((c) => { const p = phaseOf(c, d); return !p ? 1 : t === 'water' ? wstressAt(c, d, 3) : YLD[p.k] && !LEGUM[p.k] ? nNeed(c, d) : 1; })), L = BEDS.filter((b) => toolGeht(t, b) && not(b) < 0.9).sort((p, q) => not(p) - not(q)), bs = []; L.forEach((b) => toolDazu(bs, b));
+  const t = toolArm;
+  if (t === 'harvest') { const bs = BEDS.filter((b) => toolGeht(t, b)); if (!bs.length) { toast('Gerade ist in keinem Beet etwas reif.'); return; } toolViele(bs); return; }
+  const d = today(), not = (b) => Math.min(...b.cells.map((c) => { const p = phaseOf(c, d); return !p ? 1 : t === 'water' ? wstressAt(c, d, 3) : YLD[p.k] && !LEGUM[p.k] ? nNeed(c, d) : 1; })), L = BEDS.filter((b) => toolGeht(t, b) && not(b) < 0.9).sort((p, q) => not(p) - not(q)), bs = []; L.forEach((b) => toolDazu(bs, b));
   if (!bs.length) { toast(t === 'water' ? 'Gerade hat kein Beet Durst.' : 'Gerade braucht kein Beet Dünger.'); return; } toolViele(bs);
   if (bs.length < L.length) toast('Der Kompost reicht für ' + bs.length + ' von ' + L.length + ' Beeten.');
 };
 // Antippen am Beetschild mit gewähltem Werkzeug
 const toolTap = (c) => { if (!toolArm) return false; const bs = []; if (c && toolDazu(bs, c.b)) toolViele(bs); else toolUse(toolArm, c && c.b); return true; };
+ACT.ernteWisch = () => toolSetz('harvest');
 
 // ---------- Ernte: Früchte fliegen in den Korb, Rekorde, Kiste am Schuppen ----------
 const korbEl = $('#czKorb');
@@ -171,11 +184,38 @@ const czPickShow = (b, k, from) => {
   wishHarvest(got);
   Object.entries(got).forEach(([x, v]) => { const pr = st.rec[x]; if (pr && pr >= 0.3 && v > pr + 0.1) toast('Rekord: ' + kg(v) + ' kg ' + nmK(x) + ' auf einmal!'); if (!pr || v > pr) st.rec[x] = +v.toFixed(2); });
   updKorb(); save();
+  if (isCozy() && st.tut == null && !st.watch && !isT) ernteGrund(b, got);
   const firstK = Object.keys(got).find((x) => !ewSeen.has(st.year + '|' + x));
   if (isCozy() && st.tut == null && !st.watch && firstK) { ewSeen.add(st.year + '|' + firstK); ernteWahl(firstK, kg0); }
   return kg0;
 };
-const ewSeen = new Set(); let ewTimer = null, ewEl = null;
+const ewSeen = new Set(), egSeen = new Set(); let ewTimer = null, ewEl = null;
+const ernteGrund = (b, got) => {
+  if (!b || !b.cells) return;
+  for (const k of Object.keys(got)) {
+    const key = st.year + '|' + k; if (egSeen.has(key)) continue;
+    let best = null;
+    for (const c of b.cells) {
+      const pi = c.plan.findIndex((p) => p.k === k && c.ys && c.ys[c.plan.indexOf(p)]);
+      if (pi < 0) continue; const y = c.ys[pi]; if (!y) continue;
+      const prev = typeof HIST !== 'undefined' && HIST[cellKey(c)] && HIST[cellKey(c)].find((e) => e[0] === st.year - 1);
+      const nm = nmK(k);
+      if (prev && /Hülsenfrüchte/.test(prev[1]) && !LEGUM[k]) { best = 'Gute ' + nm + ': hier standen letztes Jahr Hülsenfrüchte.'; break; }
+      if (y.jf > 1.04) { best = 'Kräftige ' + nm + ': die Jauche hat geholfen.'; break; }
+      if (y.gf > 1.04) { best = 'Frühe ' + nm + ': das Ausgeizen hat sich gelohnt.'; break; }
+      if (y.he > 1.04) { best = 'Lange Ernte bei ' + nm + ': Schutz durch Glas oder Folie wirkt.'; break; }
+      if (y.vy > 1.05) { best = 'Reiche ' + nm + ': diese Sorte passt gut hierher.'; break; }
+      if (y.w < 0.82 && !best) best = 'Etwas kleinere ' + nm + ': bei Trockenheit öfter gießen.';
+      else if (y.r < 0.88 && !best) best = 'Weniger ' + nm + ': diese Familie stand hier zuletzt schon.';
+    }
+    if (best) {
+      egSeen.add(key);
+      if (typeof JOUR !== 'undefined') JOUR.push({ t: 'note', y: st.year, d: today(), txt: best });
+      setTimeout(() => toast(best, null, null, 6000), 1200);
+      return;
+    }
+  }
+};
 const ewClose = () => { if (ewTimer) { clearTimeout(ewTimer); ewTimer = null; } if (ewEl) { ewEl.remove(); ewEl = null; } };
 const ernteWahl = (k, kg0) => {
   ewClose();
