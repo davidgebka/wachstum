@@ -151,9 +151,9 @@ test('Veranda: ersetzt in Japan den Schuppen, sitzt fest am Haus, sammelt Regen 
 
 test('Bauen: ein flacher Katalog mit Suche und Filter stellt eine Bank direkt auf', async ({ page }) => {
   const errors = await open(page); await page.evaluate(() => { window.__api.uiMode('cozy'); window.__api.open('bauen'); });
-  const da = page.locator('#dlg [data-bg]:visible'), alle = await da.count(); expect(alle).toBeGreaterThan(20);
+  const da = page.locator('#secPlant [data-bg]:visible'), alle = await da.count(); expect(alle).toBeGreaterThan(20);
   await page.click('[data-bf="Möbel & Deko"]'); expect(await da.count()).toBeLessThan(alle); await page.fill('#bauSuch', 'xyz'); await expect(page.locator('#bauLeer')).toBeVisible();
-  await page.fill('#bauSuch', 'holzbank'); await expect(da).toHaveCount(1); await da.click(); await expect(page.locator('#dlg')).toBeHidden(); await expect(page.locator('#placeBar')).toBeVisible();
+  await page.fill('#bauSuch', 'holzbank'); await expect(da).toHaveCount(1); await da.click(); await expect(page.locator('#placeBar')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -174,7 +174,7 @@ test('Teich anlegen über den Schuppen: Art und Größe wählen, Platz antippen,
   const sh = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
   await tapFor(page, sh.x, sh.z, 1.5, 'Schuppen');
   await page.click('#objMenu [data-o=bauen]');
-  await page.locator('#dlg .tourPick button', { hasText: 'Teich anlegen' }).click();
+  await page.locator('#secPlant .tourPick button', { hasText: 'Teich anlegen' }).click();
   await page.click('#dlg [data-pk=fisch]');
   await page.click('#dlg [data-ps=klein]');
   await page.click('#dlg [data-x=pondGo]');
@@ -239,7 +239,7 @@ test('Hecke: Art und Seite wählen, Schatten im Lichtmodell, Formschnitt erst na
   const sh = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
   await tapFor(page, sh.x, sh.z, 1.5, 'Schuppen');
   await page.click('#objMenu [data-o=bauen]');
-  await page.locator('#dlg .tourPick button', { hasText: 'Hecke pflanzen' }).click();
+  await page.locator('#secPlant .tourPick button', { hasText: 'Hecke pflanzen' }).click();
   await page.click('#dlg [data-hk=hainbuche]');
   await page.click('#dlg [data-hs=W]');
   await expect(page.locator('#hedgeShade')).toContainText('abends');
@@ -411,7 +411,7 @@ test('Schuppen umsetzen über das Menü; Werkbank baut Vogelscheuche und Nistkas
   await page.evaluate(() => document.querySelector('#objMenu [data-o=x]') && document.querySelector('#objMenu [data-o=x]').click());
   await tapFor(page, sh2.x, sh2.z, 1.5, 'Schuppen');
   await page.click('#objMenu [data-o=bauen]');
-  await page.locator('#dlg .tourPick button', { hasText: 'Vogelscheuche aufstellen' }).click();
+  await page.locator('#secPlant .tourPick button', { hasText: 'Vogelscheuche aufstellen' }).click();
   await expect(page.locator('#placeBar')).toBeVisible(); await page.click('#placeOff'); // fertige Scheuche: gleich zur Platzwahl
   await bauen(page, 'Nistkasten aufhängen'); // mit Werkbank wird er dort gebaut
   await page.evaluate(() => { window.__st.day = 150; });

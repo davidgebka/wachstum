@@ -35,7 +35,7 @@ const open = async (page, opt = {}) => {
 // heute, garten, buecher, zeit; ein zweiter Tipp schließt das Blatt, deshalb nur tippen, wenn der Bereich noch nicht offen ist
 const reiter = async (page, k) => { if (!(await page.evaluate((q) => window.__st.sheetMin !== 1 && window.__st.lvl === 'garden' && document.querySelector('.sideTabs [data-st=' + q + ']').getAttribute('aria-selected') === 'true', k))) await page.click('.sideTabs [data-st=' + k + ']'); };
 const menue = async (page, k) => { await page.click('#infoBtn'); await page.click('#dlg [data-sm=' + k + ']'); }; // „⋯“: chrEdit, darst, autoW, info …
-const bauen = async (page, titel) => { await reiter(page, 'garten'); await page.click('#secPlant [data-act=bauen]'); await page.locator('#dlg .tourPick button', { has: page.locator('b', { hasText: titel }) }).first().click(); };
+const bauen = async (page, titel) => { await reiter(page, 'garten'); await page.click('#secPlant [data-act=bauen]'); await page.locator('#secPlant .tourPick button', { has: page.locator('b', { hasText: titel }) }).first().click(); };
 const ansicht = async (page) => { if (!(await page.locator('#czNav2').isVisible())) await page.click('#czViewTog'); }; // Folgen, Klang, Abend
 // Stufe wechseln: Auf dem Schirm steht der eine Modus-Knopf (Durchschalten geprüft in handy.spec.js); hier direkt zur gewünschten Stufe
 const stufe = async (page, m) => { const b = page.locator('#modeSeg [data-m=' + m + ']'); if (await b.isVisible()) await b.click(); else await b.evaluate((e) => e.click()); };

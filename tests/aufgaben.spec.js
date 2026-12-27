@@ -31,7 +31,7 @@ test('Ein Ziel antippen zeigt den Weg und springt dorthin', async ({ page }) => 
   await li.locator('.zielB').click();
   await expect(li).toContainText('unter „Bauen“'); await expect(li.locator('.zielB')).toBeFocused();
   await li.locator('[data-zielhin]').click();
-  await expect(page.locator('#dlg')).toContainText('Nistkasten aufhängen');
+  await expect(page.locator('#secPlant')).toContainText('Nistkasten aufhängen');
   expect(errors).toEqual([]);
 });
 

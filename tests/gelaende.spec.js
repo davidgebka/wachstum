@@ -53,8 +53,8 @@ test('Ligurien hat keinen Rasen, sondern eine Trockenwiese (F5): kein Mäher, ni
   await expect(page.locator('#dlg')).toBeVisible(); expect(await page.locator('#dlg').innerText()).not.toMatch(/Rasen/); await page.keyboard.press('Escape'); await expect(page.locator('#dlg')).toBeHidden();
   await expect(page.locator('.czCard.mow', { hasText: 'Rasen' })).toHaveCount(0);
   await reiter(page, 'garten'); await page.click('#secPlant [data-act=bauen]');
-  await expect(page.locator('#dlg .tourPick button').first()).toBeVisible();
-  await expect(page.locator('#dlg', { hasText: 'Rasen mähen' })).toHaveCount(0);
+  await expect(page.locator('#secPlant .tourPick button').first()).toBeVisible();
+  await expect(page.locator('#secPlant', { hasText: 'Rasen mähen' })).toHaveCount(0);
   await page.evaluate(() => window.__api.save()); // Speichern geht auch ohne Wiese
   expect(errors).toEqual([]);
 });

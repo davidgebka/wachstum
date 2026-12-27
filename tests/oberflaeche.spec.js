@@ -567,7 +567,7 @@ test.describe('Handy', () => {
     const errors = await open(page); await page.evaluate(() => window.__api.uiMode('cozy'));
     const b = await page.locator('#tBauen').boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2, c = await page.context().newCDPSession(page);
     await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await expect(page.locator('#tipp')).toHaveText('Bauen und gestalten'); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await page.waitForTimeout(500); await expect(page.locator('#dlg')).toBeHidden(); await page.touchscreen.tap(x, y); await expect(page.locator('#dlgT')).toHaveText('Bauen & Gestalten'); expect(errors).toEqual([]);
+    await page.waitForTimeout(500); await expect(page.locator('#secPlant .bauDrawer')).toBeHidden(); await page.touchscreen.tap(x, y); await expect(page.locator('#secPlant .bauDrawer h3')).toHaveText('Bauen & Gestalten'); expect(errors).toEqual([]);
   });
 });
 
@@ -637,7 +637,7 @@ test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen',
   await tapFor(page, g.shed.x, g.shed.z, 1.5, 'Schuppen');
   await expect(page.locator('#objMenu')).toContainText('Schuppen');
   await page.click('#objMenu [data-o=bauen]');
-  await page.locator('#dlg .tourPick button', { hasText: 'Obstbaum pflanzen' }).click();
+  await page.locator('#secPlant .tourPick button', { hasText: 'Obstbaum pflanzen' }).click();
   await expect(page.locator('#dlg')).toContainText('Welcher Baum');
   await page.click('#dlg [data-x=close]');
   await ruhe(page);
@@ -695,7 +695,7 @@ test.describe('am Handy', () => {
     await page.locator('#dlgIn [data-act=rezept]').first().tap(); await expect(page.locator('#dlgIn')).toContainText('So geht es');
     await page.tap('#dlgIn [data-act=coll]'); await expect(titel).toHaveText(/Vorratskorb|Rezepte/); await page.keyboard.press('Escape');
     // Hammer, dann der Eintrag: Der Editor muss wirklich im Bild sein, ein zweites Mal schaltet nicht aus
-    for (let i = 0; i < 2; i++) { await page.evaluate(() => document.querySelector('#tBauen').click()); await page.locator('#dlg button', { hasText: 'Gartengröße bearbeiten' }).tap(); await expect(page.locator('#gName')).toBeInViewport(); }
+    for (let i = 0; i < 2; i++) { await page.evaluate(() => document.querySelector('#tBauen').click()); await page.locator('#secPlant button', { hasText: 'Gartengröße bearbeiten' }).tap(); await expect(page.locator('#gName')).toBeInViewport(); }
     await page.tap('[data-act=geditEnde]'); await expect(page.locator('#gName')).toHaveCount(0);
     const L = []; for (const m of ['watch', 'hilf', 'cozy', 'plan']) { await page.tap('#modeBtn'); await page.tap('.mdB[data-md=' + m + ']'); L.push((await page.getAttribute('#modeBtn', 'aria-label')).match(/Gärtnern|Mithilfe|Planen|Zuschauen/)[0]); }
     expect(L.sort()).toEqual(['Gärtnern', 'Mithilfe', 'Planen', 'Zuschauen']); expect(errors).toEqual([]);

@@ -613,7 +613,7 @@ body.watch #czKorb,body.watch #czVogel,body.watch #seedSheet{display:none!import
 
 @media (max-width:420px){.asHead{gap:5px}}
 .czCard{position:relative}.czCard:has(.czGo){cursor:pointer}.czCard .czGo{background:none;border:0;box-shadow:none;padding:0}.czGo>i{display:grid;place-items:center;width:52px;height:44px;border-radius:var(--e-knopf);background:var(--wahl);color:var(--on-wahl);clip-path:var(--schnitt)}.czGo svg{width:25px;height:25px}.czCard .czGo::after{content:"";position:absolute;inset:0;border-radius:var(--e-karte)}.czCard .czGo:focus-visible{outline:0}.czCard .czGo:focus-visible::after{outline:3px solid var(--fokus)}.czCard:has(.czGo:not(.gesperrt)):hover{background:var(--soft)}.czCard button:not(.czGo){position:relative;z-index:1}
-#bauSuch{flex:none;height:44px;border-radius:var(--e-karte);border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:0 14px;font:inherit;font-size:var(--s-gross);width:100%}.bauFil{display:flex;flex-wrap:wrap;gap:6px}#dlg .tourPick button[hidden],#dlg section[hidden]{display:none!important}#dlg .tourPick button.mitIco{display:grid;grid-template-columns:44px 1fr;column-gap:12px}#dlg .mitIco i{grid-row:1/3;align-self:center}#dlg .mitIco i svg{width:44px;height:44px;display:block}#dlg .mitIco b{grid-column:2!important}#dlg .mitIco span{grid-column:2}#dlg .tourPick button:disabled{opacity:.55}
+#bauSuch{flex:none;height:44px;border-radius:var(--e-karte);border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:0 14px;font:inherit;font-size:var(--s-gross);width:100%}.bauFil{display:flex;flex-wrap:wrap;gap:6px}.bauDrawer{display:flex;flex-direction:column;gap:10px}.bauDrawer h3{margin:0}.bauDrawer .tourPick{display:flex;flex-direction:column;gap:6px}.bauDrawer .tourPick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:1.5px solid var(--rand);border-radius:var(--e-karte);background:var(--karte);color:var(--ink);padding:10px 14px;clip-path:var(--schnittG)}.bauDrawer .tourPick button b{font-size:var(--s-text);font-weight:800}.bauDrawer .tourPick button span{font-size:var(--s-neben);color:var(--mute);font-weight:600;line-height:1.3}:is(#dlg,#secPlant) .tourPick button[hidden],:is(#dlg,#secPlant) section[hidden]{display:none!important}:is(#dlg,#secPlant) .tourPick button.mitIco{display:grid;grid-template-columns:44px 1fr;column-gap:12px}:is(#dlg,#secPlant) .mitIco i{grid-row:1/3;align-self:center}:is(#dlg,#secPlant) .mitIco i svg{width:44px;height:44px;display:block}:is(#dlg,#secPlant) .mitIco b{grid-column:2!important}:is(#dlg,#secPlant) .mitIco span{grid-column:2}:is(#dlg,#secPlant) .tourPick button:disabled{opacity:.55}
 .nbKopf{border-left:8px solid var(--c);padding:4px 0 4px 12px;margin:12px 0 8px;display:grid;gap:2px}.nbKopf h3{margin:0;font-size:var(--s-titel)}.nbKopf span{color:var(--mute);font-size:var(--s-neben)}.nbText{font-size:var(--s-gross);line-height:1.5;margin:0 0 12px;max-width:62ch}.nbDl{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:6px 14px;margin:0 0 12px;font-size:var(--s-text)}.nbDl dt{font-weight:600;color:var(--mute)}.nbDl dd{margin:0}.nbChips{display:flex;flex-wrap:wrap;gap:6px}
 .nbListe{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0 12px}.nbListe>*{background:var(--soft);color:var(--ink);border:0;border-radius:var(--e-karte);padding:10px 12px;display:grid;gap:3px;align-content:start;text-align:left;font-size:var(--s-neben);line-height:1.4}.nbListe button{cursor:pointer}button.seed{border:0;color:var(--ink);text-align:left;cursor:pointer}.vb p{margin:4px 0 0;font-size:var(--s-klein);line-height:1.35;color:var(--mute)}
 .nbKal{overflow-x:auto;background:var(--soft);border-radius:var(--e-karte);padding:6px}.nbKal svg{display:block;width:100%;min-width:560px;height:auto}.nbKal text{fill:var(--ink);font-size:var(--s-klein)}.nbKal .nbBeet{font-weight:600}.nbKal .nbMon{fill:var(--mute)}.nbKal .nbLin{stroke:var(--line);stroke-width:.7}.nbKal .nbHeute{stroke:var(--haupt);stroke-width:2}.nbMonW{display:flex;align-items:center;gap:10px;margin:10px 0 4px}.nbMonW h3{margin:0;min-width:110px;text-align:center}
@@ -950,7 +950,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <aside data-tab="heute">
 <button id="sheetTog" aria-expanded="true" aria-label="Leiste einklappen"><span class="grip" aria-hidden="true"></span><span class="sheetLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Leiste zeigen</span></button>
 <div class="asHead"><div id="modeSeg" class="modeSeg" role="group" aria-label="Modus: wie viel willst du steuern?"><button data-m="watch" data-tip="Die Figur macht alles allein, baut auch und stellt um." data-kenn="zuschauen" aria-pressed="false">Zuschauen</button><button data-m="hilf" data-kenn="zuschauen" data-tip="Die Figur pflegt und schlägt Vorhaben vor. Du säst, erntest und entscheidest." aria-pressed="false">Mithilfe</button><button data-m="cozy" data-tip="Du machst alle Handgriffe selbst." aria-pressed="false">Gärtnern</button><button data-m="plan" data-tip="Beete, Fruchtfolge und Termine im Einzelnen planen." data-kenn="planen" aria-pressed="true">Planen</button></div><button id="infoBtn" aria-label="Menü: Figur, Darstellung, Klang, Einstellungen und Info" title="Menü & Info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-<div class="sideTabs" role="tablist" aria-label="Bereiche"><button role="tab" id="tHeute" data-st="heute" aria-label="Aufgaben" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3.500 6l1.200 1.200L7 4.800M3.500 12l1.200 1.200L7 10.800M3.500 18l1.200 1.200L7 16.800"/></svg><span class="rN">Aufgaben</span></button><button role="tab" id="tGarten" data-st="garten" aria-label="Garten" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4.500 3-7.500 8-7.500 0 4.500-3 7.500-8 7.500zM12 15.500c0-3.500-2.500-6-7-6 0 3.500 2.500 6 7 6z"/></svg><span class="rN">Garten</span></button><button id="tBauen" aria-label="Bauen und gestalten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 9.500L4 18l2 2 8.500-8.500M9.500 6.500L13 3l8 8-3 3-3-3-1 .5-2-2z"/></svg></button><button role="tab" id="tBuecher" data-st="buecher" aria-label="Bücher" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-1.700-4.700-2.200-8.500-2v13c3.800-.2 6.500.3 8.500 2 2-1.700 4.700-2.200 8.500-2V5c-3.800-.2-6.500.3-8.500 2zM12 7v13"/></svg><span class="rN">Bücher</span><span class="tabN" id="tBuecherN"></span></button><button role="tab" id="tTime" data-st="zeit" aria-label="Zeit" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg><span class="rN">Zeit</span></button></div>
+<div class="sideTabs" role="tablist" aria-label="Bereiche"><button role="tab" id="tHeute" data-st="heute" aria-label="Aufgaben" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3.500 6l1.200 1.200L7 4.800M3.500 12l1.200 1.200L7 10.800M3.500 18l1.200 1.200L7 16.800"/></svg><span class="rN">Aufgaben</span></button><button role="tab" id="tGarten" data-st="garten" aria-label="Garten" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4.500 3-7.500 8-7.500 0 4.500-3 7.500-8 7.500zM12 15.500c0-3.500-2.500-6-7-6 0 3.500 2.500 6 7 6z"/></svg><span class="rN">Garten</span></button><button role="tab" id="tBauen" data-st="bauen" aria-label="Bauen und gestalten" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 9.500L4 18l2 2 8.500-8.500M9.500 6.500L13 3l8 8-3 3-3-3-1 .5-2-2z"/></svg></button><button role="tab" id="tBuecher" data-st="buecher" aria-label="Bücher" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-1.700-4.700-2.200-8.500-2v13c3.800-.2 6.500.3 8.500 2 2-1.700 4.700-2.200 8.500-2V5c-3.800-.2-6.500.3-8.500 2zM12 7v13"/></svg><span class="rN">Bücher</span><span class="tabN" id="tBuecherN"></span></button><button role="tab" id="tTime" data-st="zeit" aria-label="Zeit" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg><span class="rN">Zeit</span></button></div>
 <section class="sec" id="secPlant"></section>
 <section class="sec" id="secTime">
 <button id="zeitAnst" hidden></button>
@@ -19171,10 +19171,13 @@ const renderPanel = () => {
       document.querySelectorAll('.sideTabs [data-st]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.st === 'heute')));
     }
   }
-  sec.innerHTML = tr ? (isCozy() ? czTree(tr, d) : renderTree(tr, d)) : isCozy() ? czPanel(d) : st.lvl === 'garden' ? renderGarden(d) : renderPlant(cells[st.sel], d);
+  const isBau = !tr && !st.gedit && st.lvl === 'garden' && st.sideTab === 'bauen' && typeof bauenHtml === 'function';
+  sec.innerHTML = isBau ? (isCozy() ? czHead(d) : '') + bauenHtml() : tr ? (isCozy() ? czTree(tr, d) : renderTree(tr, d)) : isCozy() ? czPanel(d) : st.lvl === 'garden' ? renderGarden(d) : renderPlant(cells[st.sel], d);
+  if (isBau) bauenBind(sec);
   sec.scrollTop = top; seedSheet();
   if (typeof updTabBadge === 'function') updTabBadge();
   if (st.tut != null) kennApply(); // neu gezeichnete Karten sind sofort gesperrt
+  if (isBau) return;
   if (isCozy() || tr) { if (isCozy() && st.gedit && st.lvl === 'garden') bindGardenEditor(); return; }
   bindHarvest(); if (st.gedit) bindGardenEditor();
 };
@@ -22719,22 +22722,46 @@ const bauenItems = () => {
     fehltHier().length ? ['Gibt es hier nicht', fehltHier().map(([n, t]) => [n, 'Gesperrt: ' + t, () => {}, true])] : null
   ].filter(Boolean);
 };
+let bauFil0 = '', bauSuch0 = '', bauSecs = [];
+const bauenHtml = () => {
+  bauSecs = bauenItems();
+  const G = bauSecs.map((x) => x[0]);
+  if (bauFil0 && !G.includes(bauFil0)) bauFil0 = '';
+  return '<div class="bauDrawer"><h3>Bauen & Gestalten</h3>'
+    + '<input type="text" enterkeyhint="search" id="bauSuch" value="' + esc(bauSuch0) + '" placeholder="Suchen, zum Beispiel Bank" aria-label="Im Katalog suchen">'
+    + '<div class="bauFil" role="group" aria-label="Filter">' + [''].concat(G).map((g) => '<button class="chipb" data-bf="' + esc(g) + '">' + (g ? esc(g) : 'Alles') + '</button>').join('') + '</div>'
+    + bauSecs.map(([g, items], gi) => '<section data-g="' + esc(g) + '"><div class="mehrGrp">' + esc(g) + '</div><div class="tourPick">'
+      + items.map(([t, s, , zu, ico], ii) => '<button data-bg="' + gi + '" data-bi="' + ii + '"' + (zu ? ' disabled data-sperr="' + esc(s.replace('Gesperrt: ', '')) + '"' : '') + (ico ? ' class="mitIco"' : '') + '>' + (ico ? '<i>' + ico + '</i>' : '') + '<b>' + esc(t) + '</b><span>' + esc(s) + '</span></button>').join('') + '</div></section>').join('')
+    + '<div class="note" id="bauLeer" hidden>Nichts gefunden.</div></div>';
+};
+const bauenBind = (el) => {
+  const root = el.querySelector('.bauDrawer'); if (!root) return;
+  const secs = bauSecs, E = secs.map(([g, items]) => items.map(([t, x]) => ({ t, s: x, g })));
+  const zeig = () => {
+    let n = 0;
+    root.querySelectorAll('section').forEach((s) => {
+      let m = 0;
+      s.querySelectorAll('[data-bg]').forEach((b) => {
+        const an = (!bauFil0 || s.dataset.g === bauFil0) && (!bauSuch0 || suWert(E[+b.dataset.bg][+b.dataset.bi], bauSuch0) > 0);
+        b.hidden = !an; if (an) m++;
+      });
+      s.hidden = !m; n += m;
+    });
+    const leer = root.querySelector('#bauLeer'); if (leer) leer.hidden = n > 0;
+    root.querySelectorAll('[data-bf]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.bf === bauFil0));
+  };
+  const inp = root.querySelector('#bauSuch');
+  if (inp) inp.oninput = (e) => { bauSuch0 = e.target.value.trim(); if (bauSuch0) bauFil0 = ''; zeig(); };
+  root.querySelectorAll('[data-bf]').forEach((b) => { b.onclick = () => { bauFil0 = b.dataset.bf; bauSuch0 = ''; if (inp) inp.value = ''; zeig(); }; });
+  root.querySelectorAll('[data-bg]').forEach((b) => { b.onclick = secs[+b.dataset.bg][1][+b.dataset.bi][2]; });
+  zeig();
+};
 ACT.bauen = (gruppe) => {
   benutzt('bauen');
-  const secs = bauenItems(), G = secs.map((x) => x[0]); let fil = G.includes(gruppe) ? gruppe : '', such = '';
-  const h = '<h2 id="dlgT">Bauen & Gestalten</h2><input type="text" enterkeyhint="search" id="bauSuch" placeholder="Suchen, zum Beispiel Bank" aria-label="Im Katalog suchen"><div class="bauFil" role="group" aria-label="Filter">' + [''].concat(G).map((g) => '<button class="chipb" data-bf="' + esc(g) + '">' + (g ? esc(g) : 'Alles') + '</button>').join('') + '</div>'
-    + secs.map(([g, items], gi) => '<section data-g="' + esc(g) + '"><div class="mehrGrp">' + esc(g) + '</div><div class="tourPick">'
-      + items.map(([t, s, , zu, ico], ii) => '<button data-bg="' + gi + '" data-bi="' + ii + '"' + (zu ? ' disabled data-sperr="' + esc(s.replace('Gesperrt: ', '')) + '"' : '') + (ico ? ' class="mitIco"' : '') + '>' + (ico ? '<i>' + ico + '</i>' : '') + '<b>' + esc(t) + '</b><span>' + esc(s) + '</span></button>').join('') + '</div></section>').join('') + '<div class="note" id="bauLeer" hidden>Nichts gefunden.</div>';
-  modal(h, (el) => {
-    const E = secs.map(([g, items]) => items.map(([t, x]) => ({ t, s: x, g }))); // dieselbe unscharfe Suche wie überall (92b-suche.js)
-    const zeig = () => {
-      let n = 0; el.querySelectorAll('section').forEach((s) => { let m = 0; s.querySelectorAll('[data-bg]').forEach((b) => { const an = (!fil || s.dataset.g === fil) && (!such || suWert(E[+b.dataset.bg][+b.dataset.bi], such) > 0); b.hidden = !an; if (an) m++; }); s.querySelectorAll('.sperr').forEach((p) => { p.hidden = !!such && !suNorm(p.textContent).includes(suNorm(such)); if (!p.hidden && (!fil || s.dataset.g === fil)) m++; }); s.hidden = !m; n += m; });
-      el.querySelector('#bauLeer').hidden = n > 0; el.querySelectorAll('[data-bf]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.bf === fil));
-    };
-    el.querySelector('#bauSuch').oninput = (e) => { such = e.target.value.trim(); if (such) fil = ''; zeig(); };
-    el.querySelectorAll('[data-bf]').forEach((b) => { b.onclick = () => { fil = b.dataset.bf; such = el.querySelector('#bauSuch').value = ''; zeig(); }; });
-    el.querySelectorAll('[data-bg]').forEach((b) => { b.onclick = secs[+b.dataset.bg][1][+b.dataset.bi][2]; }); zeig();
-  });
+  bauFil0 = typeof gruppe === 'string' ? gruppe : ''; bauSuch0 = '';
+  if (dlg.open) dlg.close();
+  if (st.lvl !== 'garden') goGarden();
+  tab('bauen'); setSheet(SH_HALF); $('#secPlant').scrollTop = 0;
 };
 const linkA = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + '</a>';
 const wetterQ = () => 'Wetterdaten: ' + linkA('https://open-meteo.com/', 'Open-Meteo.com') + ', ' + linkA('https://creativecommons.org/licenses/by/4.0/deed.de', 'CC BY 4.0');
@@ -26659,7 +26686,7 @@ const placeStrip = () => { $('#czNav').appendChild(infoBtn); $('#secTime').inser
 $('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribute('aria-pressed', st.strip); layoutBars(); if (st.strip) scheduleThumbs(50); };
 const aside = document.querySelector('aside');
 const reiterEl = document.querySelector('.sideTabs');
-const SIDE_TABS = ['heute', 'garten', 'buecher', 'zeit'];
+const SIDE_TABS = ['heute', 'garten', 'bauen', 'buecher', 'zeit'];
 const updTabBadge = () => {
   const el = $('#tBuecherN'); if (!el) return;
   const n = typeof vbYear === 'function' ? vbYear(st.year).length : 0;
@@ -27714,7 +27741,8 @@ const klangTick = (t) => {
 };
 const kurzEl = $('#kurz');
 const navTipp = (k) => {
-  if (blattAuf() && st.sideTab === k && !nahDran()) { setSheet(SH_MIN); return; }
+  if (blattAuf() && st.sideTab === k && !nahDran() && !st.gedit) { setSheet(SH_MIN); return; }
+  if (st.gedit) st.gedit = false;
   if (nahDran()) goGarden();
   tab(k); setSheet(SH_HALF); $('#secPlant').scrollTop = $('#secTime').scrollTop = 0;
 };
@@ -27742,7 +27770,6 @@ const kurzZeig = () => {
 };
 ACT.kurzAuf = () => { if (!nahDran()) tab('heute'); setSheet(SH_HALF); };
 kurzEl.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && ACT[b.dataset.act]) { ACT[b.dataset.act](b); kurzZeig(); } });
-$('#tBauen').onclick = () => { setSheet(SH_MIN); ACT.bauen(); };
 const blattMess = () => {
   if (pzZug && pzZug.hand) return; // mit der Maus gegriffen: Der Garten bleibt unter ihr liegen, auch wenn die Leisten weichen
   const br = !mq.matches, tueten = $('#seedSheet').offsetHeight, a = br ? (tueten ? tueten + 16 : reiterEl.offsetHeight ? reiterEl.offsetHeight + 16 : 0) : aside.offsetHeight ? aside.offsetHeight + (parseFloat(getComputedStyle(aside).bottom) || 0) : 0, k = kurzEl.hidden ? 0 : kurzEl.offsetHeight + 8, S = document.body.style;

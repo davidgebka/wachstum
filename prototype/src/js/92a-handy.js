@@ -3,7 +3,8 @@
 // Alles Weitere öffnet das Blatt (die Seitenleiste, 69-leiste-info.js). Die Knöpfe der Karte sind dieselben wie im Blatt, mit derselben Wirkung.
 const kurzEl = $('#kurz');
 const navTipp = (k) => {
-  if (blattAuf() && st.sideTab === k && !nahDran()) { setSheet(SH_MIN); return; }
+  if (blattAuf() && st.sideTab === k && !nahDran() && !st.gedit) { setSheet(SH_MIN); return; }
+  if (st.gedit) st.gedit = false;
   if (nahDran()) goGarden();
   tab(k); setSheet(SH_HALF); $('#secPlant').scrollTop = $('#secTime').scrollTop = 0;
 };
@@ -31,7 +32,6 @@ const kurzZeig = () => {
 };
 ACT.kurzAuf = () => { if (!nahDran()) tab('heute'); setSheet(SH_HALF); };
 kurzEl.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && ACT[b.dataset.act]) { ACT[b.dataset.act](b); kurzZeig(); } });
-$('#tBauen').onclick = () => { setSheet(SH_MIN); ACT.bauen(); };
 // Wie viel unten verdeckt ist: Der Garten reicht unter Navigation und Blatt, die Kamera zentriert auf den freien Teil.
 // Ob im Garten gerade eine Karte steht, ändert nichts, sonst rutschte das Bild bei jeder erledigten Aufgabe.
 const blattMess = () => {

@@ -117,7 +117,7 @@ test('Unten fünf Zeichen: ein Tipp öffnet das Blatt, derselbe oder ein Tipp in
   await expect(blatt).toBeHidden(); await expect(karte.locator('.czGo')).toBeVisible(); await expect(karte.locator('.czGo svg')).toBeVisible(); await expect(karte.locator('.czGo')).toHaveAttribute('aria-label', /^[A-ZÄÖÜ]/);
   await page.tap('#tHeute'); await expect(blatt).toBeVisible(); await expect(karte).toBeHidden(); await page.tap('#tHeute'); await expect(blatt).toBeHidden();
   await page.tap('#tGarten'); await expect(page.locator('#secPlant .czBed').first()).toBeVisible(); await page.touchscreen.tap(12, 330); await expect(blatt).toBeHidden();
-  await page.tap('#tBauen'); await expect(page.locator('#dlgT')).toHaveText('Bauen & Gestalten'); await page.keyboard.press('Escape');
+  await page.tap('#tBauen'); await expect(page.locator('#secPlant .bauDrawer h3')).toHaveText('Bauen & Gestalten'); await page.tap('#tBauen');
   // am Beet: Name, Handgriffe, „Mehr“ öffnet alles; „Aufgaben“ führt zurück in den Garten
   await page.evaluate(() => window.__api.focus(0)); await expect(karte.locator('.kzH b')).toBeVisible(); await expect(blatt).toBeHidden();
   const da = await karte.locator('.czAct').count(); expect(da).toBeGreaterThan(0); expect(da).toBeLessThanOrEqual(3);

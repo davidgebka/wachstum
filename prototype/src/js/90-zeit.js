@@ -129,7 +129,7 @@ $('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribu
 // 4-Tab-Seitenleiste (Desktop & Handy): Heute · Garten · Bücher · Zeit
 const aside = document.querySelector('aside');
 const reiterEl = document.querySelector('.sideTabs');
-const SIDE_TABS = ['heute', 'garten', 'buecher', 'zeit'];
+const SIDE_TABS = ['heute', 'garten', 'bauen', 'buecher', 'zeit'];
 const updTabBadge = () => {
   const el = $('#tBuecherN'); if (!el) return;
   const n = typeof vbYear === 'function' ? vbYear(st.year).length : 0;
