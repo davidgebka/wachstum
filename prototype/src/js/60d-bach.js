@@ -3,20 +3,26 @@
 const bachG = new THREE.Group(); scene.add(bachG); let bachK = ''; const BACHW = [];
 const bachRandG = new THREE.Group(); bachRandG.userData.ruhig = 1; scene.add(bachRandG); let bachRandK = '';
 const bachBuild = () => {
-  const bDa = brueckeDa(), key = GEL.bach ? gelKey() + GARD.lawn.d + st.roots + '|' + (bDa ? 1 : 0) : ''; if (key === bachK) return; bachK = key; teileWeg(bachG); BACHW.length = 0; if (!key || st.roots) return;
+  const inBau = !!(GARD.build && GARD.build.k === 'land' && typeof landStand === 'function' && landStand() === 0);
+  const bDa = brueckeDa(), key = GEL.bach ? gelKey() + GARD.lawn.d + st.roots + '|' + (bDa ? 1 : 0) + (inBau ? 'b' : '') : ''; if (key === bachK) return; bachK = key; teileWeg(bachG); BACHW.length = 0; if (!key || st.roots) return;
   const L = LAWN, z0 = bachAb(), z1 = L.z + L.d / 2, T = bauTeile(bachG), n = Math.ceil((z1 - z0) / 0.2), F = STYLE.topf, rnd = kroneRnd(73);
   const band = (hb, y, c) => { const pos = [], idx = []; for (let i = 0; i <= n; i++) { const z = z0 + (z1 - z0) * i / n, x = bachX(z); pos.push(x - hb, y, z, x + hb, y, z); if (i) { const a = 2 * i - 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, matFarbe(c)); m.userData.own = 1; bachG.add(m); };
   band(BACHB + 0.1, 0.005, F.holz); band(BACHB, 0.009, F.schieferblau); band(BACHB * 0.5, 0.012, F.schieferblau + '|1.12');
   for (let z = z0 + 0.1; z < z1; z += 0.24 + rnd() * 0.1) [-1, 1].forEach((s) => { if (Math.abs(z - wegZ()) < BRUECKE + 0.05) return; const r = 0.08 + rnd() * 0.07; T.geo(new THREE.DodecahedronGeometry(r, 0).scale(1.2, 0.7, 1), rnd() < 0.3 ? F.schiefer + '|0.85' : F.schiefer, bachX(z) + s * (BACHB + 0.06 + rnd() * 0.05), r * 0.25, z, 0, rnd() * 6, 0); });
   for (let z = z0 + 0.5; z < z1; z += 0.9 + rnd() * 0.7) { if (Math.abs(z - wegZ()) < 0.8) continue; const s = rnd() < 0.5 ? -1 : 1, x = bachX(z) + s * (BACHB + 0.2); for (let i = 0; i < 6; i++) { const a = i * 1.05, h = 0.2 + rnd() * 0.16; T.kasten(0.018, h, 0.018, i % 2 ? F.waldgruen : F.maigruen, x + Math.cos(a) * 0.05, h / 2, z + Math.sin(a) * 0.05, Math.sin(a) * 0.3, 0, -Math.cos(a) * 0.3); } } // Farne und Seggen
-  // Vor Bauschritt 1: schlichter Bohlensteg auf Ufersteinen; danach die volle Bogenbrücke
+  // Vor Bauschritt 1: nur ein einzelnes, schlichtes Holzbrett über dem Bach; erst danach die volle Bogenbrücke
   const bz = wegZ(), xm = bachX(bz), hb = BACHB + 0.45, hy = (u) => 0.14 * (1 - u * u);
   if (bDa) {
     for (let i = 0; i < 11; i++) { const u = -1 + (i + 0.5) * 2 / 11, a = Math.atan(-0.28 * u / hb); T.kasten(2 * hb / 11 - 0.012, 0.045, 2 * BRUECKE, i % 3 ? F.bronze : F.bronze + '|0.9', xm + u * hb, hy(u) - 0.012, bz, 0, 0, a); }
     [-1, 1].forEach((s) => { for (let i = 0; i < 6; i++) { const u0 = -1 + i / 3, u1 = u0 + 1 / 3; T.stab([xm + u0 * hb, hy(u0) - 0.03, bz + s * (BRUECKE - 0.03)], [xm + u1 * hb, hy(u1) - 0.03, bz + s * (BRUECKE - 0.03)], 0.045, F.dunkelholz); } });
   } else {
-    [-1, 1].forEach((s) => T.kasten(0.28, 0.14, 2 * BRUECKE, F.schiefer, xm + s * (BACHB + 0.24), 0.04, bz));
-    [-0.18, 0.18].forEach((oz) => T.kasten(2 * hb, 0.04, 0.28, F.bronze + '|0.86', xm, 0.09, bz + oz));
+    // Einzelnes altes Brett (leicht schräg), eindeutig noch keine Brücke
+    T.kasten(2 * hb + 0.15, 0.036, 0.24, F.holz + '|0.84', xm, 0.042, bz, 0, 0.07, 0);
+    if (inBau) {
+      // Bau-Pflöcke am Ufer während Schritt 1 (Brückenbau läuft)
+      [-1, 1].forEach((s) => [-0.42, 0.42].forEach((oz) => T.kasten(0.06, 0.42, 0.06, F.dunkelholz + '|0.9', xm + s * (BACHB + 0.28), 0.21, bz + oz)));
+      T.kasten(0.56, 0.04, 0.12, F.bronze + '|0.86', xm - BACHB - 0.34, 0.36, bz - 0.42, 0, 0.3, 0);
+    }
   }
   T.fertig();
   const hell = matFarbe(F.schieferblau + '|1.75'); for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.014 + 0.008 * (i % 3), 0.09 + 0.05 * (i % 4)), hell); m.rotation.x = -Math.PI / 2; m.userData.own = 1; m.userData.u = rnd(); m.userData.s = (rnd() - 0.5) * 1.6 * BACHB; bachG.add(m); BACHW.push(m); }
@@ -28,7 +34,7 @@ const bachRandBuild = () => {
   if (key === bachRandK) return; bachRandK = key; teileWeg(bachRandG); if (!key || st.roots) return;
   const L = LAWN, F = STYLE.topf, M = 5, x0 = -L.w / 2, x1 = L.w / 2, z0 = L.z - L.d / 2, z1 = L.z + L.d / 2, T = bauTeile(bachRandG), rnd = kroneRnd(319);
   // Nordrand: ruhiger Waldboden, Zeder-/Buchen-Silhouetten und weiterlaufendes Bachbett
-  T.kasten(L.w + 2, 0.08, M, F.waldgruen + '|0.86', 0, -0.06, z0 - M / 2);
+  T.kasten(L.w + 2, 0.08, M, (sn ? F.schnee : F.waldgruen) + '|0.86', 0, -0.06, z0 - M / 2);
   for (let i = 0; i < 20; i++) {
     const zA = z0 - M + M * i / 20, zB = z0 - M + M * (i + 1) / 20, xm = (bachX(zA) + bachX(zB)) / 2;
     T.kasten(BACHB * 2.1, 0.02, M / 20 + 0.04, F.schieferblau + '|0.92', xm, -0.012, (zA + zB) / 2);
@@ -38,19 +44,25 @@ const bachRandBuild = () => {
     if (Math.abs(px - bachX(pzN)) < 1.1) continue;
     const h = 1.6 + rnd() * 1.4, r = 0.52 + rnd() * 0.35;
     T.rund(0.08, 0.12, h * 0.5, 6, F.holz + '|0.82', px, h * 0.25 - 0.02, pzN);
-    T.geo(new THREE.ConeGeometry(r, h, 7), (i % 3 ? F.waldgruen : F.maigruen) + '|0.8', px, h * 0.55, pzN, 0, rnd() * 6, 0);
+    T.geo(new THREE.ConeGeometry(r, h, 7), (sn ? F.schnee : (i % 3 ? F.waldgruen : F.maigruen)) + '|0.84', px, h * 0.55, pzN, 0, rnd() * 6, 0);
   }
-  // Südrand: zwei gestufte Reisfelder (tanbo) mit Dämmen (aze), gespeist vom Bach
+  // Südrand: zwei gestufte Reisfelder (tanbo) mit Dämmen (aze), gespeist über sichtbares Wehr und Bewässerungsgraben
   const paddyC = pz === 'spr' ? F.schieferblau + '|1.05' : pz === 'sum' ? F.maigruen + '|0.9' : pz === 'aut' ? F.ocker + '|0.88' : sn ? F.schnee + '|0.96' : F.schiefer + '|0.92';
   const bundC = sn ? F.schnee + '|0.9' : F.holz + '|0.84';
+  const bx = bachX(z1);
   [0, 1].forEach((ti) => {
     const dT = M / 2 - 0.1, cz = z1 + ti * (M / 2) + dT / 2 + 0.08, yy = -0.08 - ti * 0.12;
     T.kasten(L.w + 1.2, 0.1, dT, bundC, 0, yy - 0.05, cz);
     T.kasten(L.w + 0.6, 0.04, dT - 0.32, paddyC, 0, yy + 0.005, cz);
     for (let k = -2; k <= 2; k++) T.kasten(0.18, 0.09, dT, bundC, k * (L.w / 4.2), yy + 0.015, cz);
   });
-  // Einlaufgraben vom Bach ins obere Reisfeld
-  T.kasten(BACHB * 1.9, 0.04, 0.7, F.schieferblau + '|0.95', bachX(z1), -0.04, z1 + 0.25);
+  // Sichtbarer Wasserzulauf: Bach -> Wehr (suimon) -> oberes Reisfeld -> Querrinne -> unteres Reisfeld
+  const waterC = (sn ? F.schnee : F.schieferblau) + '|0.96';
+  T.kasten(BACHB * 2.0, 0.06, 0.95, waterC, bx, -0.025, z1 + 0.34); // Einlauf durch den oberen Damm
+  [-BACHB - 0.08, BACHB + 0.08].forEach((ox) => T.kasten(0.08, 0.34, 0.14, F.dunkelholz + '|0.9', bx + ox, 0.08, z1 + 0.12)); // Holz-Wehrpfosten
+  T.kasten(Math.min(L.w * 0.72, 9.5), 0.05, 0.24, waterC, bx - Math.min(L.w * 0.36, 4.75), -0.032, z1 + 0.34); // Querrinne ins obere Feld
+  T.kasten(BACHB * 1.5, 0.08, 0.75, waterC, bx - 0.8, -0.11, z1 + M / 2 + 0.12); // Überlauf ins untere Reisfeld
+  [-0.3, 0.3].forEach((ox) => T.kasten(0.07, 0.26, 0.12, F.dunkelholz + '|0.9', bx - 0.8 + ox, -0.05, z1 + M / 2 + 0.1));
   T.fertig();
   bachRandG.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; } });
 };
