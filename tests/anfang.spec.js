@@ -116,7 +116,7 @@ test('Tutorial: alter Spielstand und Profil ohne Tutorialfeld gelten als „alle
 test('Tutorial: findet ein Element über seine Kennung, auch wenn es im DOM verschoben wurde', async ({ page }) => {
   const errors = await open(page);
   await stufe(page, 'cozy');
-  expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ parent: 'wetterZ' });
+  expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ parent: 'modeSplit' });
   // der Knopf zieht um: in ein ganz anderes Element
   await page.evaluate(() => { const d = document.createElement('div'); d.id = 'umzug'; document.body.appendChild(d); d.appendChild(document.querySelector('#modeSeg [data-m=plan]')); });
   expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ m: 'plan', parent: 'umzug' });

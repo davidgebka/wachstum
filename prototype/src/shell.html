@@ -224,7 +224,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czQ i{width:20px;height:20px;border-radius:var(--e-rund);border:2px dashed var(--mute);flex:none}
 .czQ.done i{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 .czPantry.big{margin:4px 0}
-.czQ li[data-ziel]{cursor:pointer}.czQ li[data-ziel]>div{flex:1}.czQ li[data-ziel]::after{content:"";width:7px;height:7px;margin:0 4px;flex:none;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.czQ li[data-ziel]:has([aria-expanded=true])::after{transform:rotate(-135deg)}.czQ .zielB{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.czQ .zielWie{margin:6px 0 0;font-size:var(--s-neben);font-weight:600;line-height:1.4}.czQ .btn{margin-top:8px}
+.czQ li[data-ziel]{cursor:pointer}.czQ li[data-ziel]>div{flex:1}.czQ li[data-ziel]::after{content:"";width:7px;height:7px;margin:0 4px;flex:none;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.czQ li[data-ziel]:has([aria-expanded=true])::after{transform:rotate(-135deg)}.czQ .zielB{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}.czQ .zielWie{margin:6px 0 0;font-size:var(--s-neben);font-weight:600;line-height:1.4}.czQ .btn{margin-top:8px}
 .czQ b{display:block;font-size:var(--s-text)}.czQ span{font-size:var(--s-neben);color:var(--mute);font-weight:600}
 .czBack{display:flex;align-items:center;gap:10px}.czBack .btn{height:38px;padding:0 12px}.czBack b{font-size:var(--s-gross);flex:1;min-width:0}
 .czPlant{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:var(--e-fenster);padding:12px}
@@ -831,7 +831,7 @@ dialog,dialog .in{outline:none}#stage.eve #dateLine{-webkit-backdrop-filter:none
 button:focus-visible,.kennZeig{clip-path:none!important}
 @media (prefers-reduced-transparency:reduce){:root{--flaeche:var(--panel)}}
 body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));clip-path:var(--schnittG)}body.sheetMin .sideTabs,body.cozy.imBeet.sheetMin .sideTabs{padding:6px 8px}
- #czNav{gap:4px}#weltBtn{max-width:calc(100vw - 220px)}
+ #czNav{gap:4px}#weltBtn{max-width:calc(100vw - 235px)}
 /* Schmal (Handy hochkant): Menü am Ding, Platzwahl und Samentüten liegen als Blatt am unteren Rand */
 @media (max-width:820px) and (max-aspect-ratio:5/4){
  body:not(.sheetFull) .czCard .czNew{display:none}

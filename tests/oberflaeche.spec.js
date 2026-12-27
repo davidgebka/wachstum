@@ -270,7 +270,7 @@ test.describe('Teil 3a B5 Dialoge', () => {
     const errors = await openCozy(page);
     await page.evaluate(() => window.__api.objOpen('heap'));
     await expect(page.locator('#objMenu .omHead b')).toBeVisible();
-    await page.click('#objMenu .omX');
+    await page.click('#objMenu .omX[data-o=x]');
     await expect(page.locator('#objMenu')).toBeHidden();
     await page.evaluate(() => window.__api.objOpen('heap'));
     await expect(page.locator('#objMenu')).toBeVisible();
