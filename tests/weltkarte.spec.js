@@ -27,7 +27,12 @@ test('Weltkarte zeigt genau die spielbaren Gärten in Landessprache, keine gepla
   await expect(page.locator('.wkMap')).toBeVisible();
   const labels = await page.locator('.wkPin .wkLbl').allTextContents();
   expect([...new Set(labels)].sort()).toEqual(['Süddeutschland', 'Liguria', '東北', 'Suðurland', 'New York', 'Xochimilco'].sort());
-  for (const k of ['lig', 'jp', 'is', 'nyc', 'xoc']) { await page.locator('.wkPin[data-wk="' + k + '"] .wkLbl').click(); await expect(page.locator('#wkGo')).toBeVisible(); }
+  await expect(page.locator('.wkZ-lush')).toHaveCount(1);
+  await expect(page.locator('.wkZ-dry')).toHaveCount(1);
+  await expect(page.locator('.wkZ-ice')).toHaveCount(1);
+  await expect(page.locator('.wkBerge > g').first()).toHaveCount(1);
+  await expect(page.locator('.wkInfoPop .wkKlima')).toBeVisible();
+  for (const k of ['lig', 'jp', 'is', 'nyc', 'xoc']) { await page.locator('.wkPin[data-wk="' + k + '"] .wkLbl').click(); await expect(page.locator('#wkGo')).toBeVisible(); await expect(page.locator('.wkInfoPop .wkKlima')).toBeVisible(); }
 });
 
 test('Ein ruhender Garten (wip) steht in keiner Karte und keiner Liste, auch wenn er angefangen ist; sein Spielstand bleibt, und wer dort ist, kommt weg', () => {
