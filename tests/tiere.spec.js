@@ -328,7 +328,7 @@ test('Wasserschale: aufstellen, frisches Wasser hält im Sommer nur kurz, Vögel
   const sh = await page.evaluate(() => window.__api.tx((o) => o.GARD.shed));
   await tapFor(page, sh.x, sh.z, 1.5, 'Schuppen');
   await page.click('#objMenu [data-o=bauen]');
-  await page.locator('#dlg .tourPick button', { hasText: 'Wasserschale aufstellen' }).click();
+  await page.locator('#secPlant .tourPick button', { hasText: 'Wasserschale aufstellen' }).click();
   await expect(page.locator('#placeBar')).toBeVisible();
   const s = await page.evaluate(() => window.__api.tx((o) => { for (let x = -1; x <= 2; x += 0.25) for (let z = 1.5; z <= 2.6; z += 0.25) { const b = o.bathSpotAt(x, z); if (b) return b; } return null; }));
   expect(s).not.toBe(null);

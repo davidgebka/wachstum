@@ -637,7 +637,7 @@ test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen',
   await tapFor(page, g.shed.x, g.shed.z, 1.5, 'Schuppen');
   await expect(page.locator('#objMenu')).toContainText('Schuppen');
   await page.click('#objMenu [data-o=bauen]');
-  await page.locator('#dlg .tourPick button', { hasText: 'Obstbaum pflanzen' }).click();
+  await page.locator('#secPlant .tourPick button', { hasText: 'Obstbaum pflanzen' }).click();
   await expect(page.locator('#dlg')).toContainText('Welcher Baum');
   await page.click('#dlg [data-x=close]');
   await ruhe(page);
