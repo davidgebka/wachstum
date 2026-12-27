@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.102",
-    "generatedAt": "2026-12-26T23:04:29.751Z",
+    "generatedAt": "2026-12-27T12:58:21.283Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -2696,6 +2696,127 @@
             "say": "Rühren, rühren, bloß nicht anbrennen."
           }
         ]
+      },
+      "nbPause": 27,
+      "nachbarn": [
+        {
+          "id": "helga",
+          "n": "Helga",
+          "wer": "Nachbarin von nebenan, zieht seit Jahrzehnten eigene Bohnen",
+          "ab": 2,
+          "mag": [
+            "B",
+            "T",
+            "S"
+          ],
+          "t": "Seit vierzig Jahren gärtnert Helga gleich hinter dem Zaun. Wenn etwas übrig ist, tauscht sie gern Saatgut.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "B"
+            },
+            {
+              "art": "samen",
+              "k": "Z"
+            },
+            {
+              "art": "samen",
+              "k": "Q"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Grüß Gott! Schön wächst es bei dir.",
+              "Die Bohnen mögen das warme Wetter.",
+              "Hajo, man muss nur Geduld haben."
+            ],
+            "wunsch": [
+              "Hättest du ein paar frische Bohnen oder Tomaten für meine Küche?",
+              "Ein schöner Salatkopf würde heute gut passen."
+            ],
+            "danke": [
+              "Vergelt’s Gott! So frisch schmeckt es nirgends.",
+              "Ich leg dir demnächst ein Tütchen Samen ans Tor."
+            ]
+          },
+          "chr": {
+            "skin": 1,
+            "hair": 4,
+            "hairC": 4,
+            "glasses": "rund",
+            "topArt": "hemd",
+            "top": 2,
+            "pants": "rock",
+            "pantsC": 1
+          }
+        },
+        {
+          "id": "jonas",
+          "n": "Jonas",
+          "wer": "Junger Vater von gegenüber mit zwei neugierigen Kindern",
+          "ab": 3,
+          "mag": [
+            "R",
+            "H",
+            "C"
+          ],
+          "t": "Jonas und seine Kinder bleiben auf dem Weg zum Bäcker gern stehen und staunen über die Beete.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "D"
+            },
+            {
+              "art": "samen",
+              "k": "H"
+            },
+            {
+              "art": "samen",
+              "k": "M"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Hallo! Die Kinder schauen jeden Tag nach den Erdbeeren.",
+              "Richtig schön ruhig bei dir im Stückle.",
+              "Brauchst du mal Hilfe mit dem Kompost?"
+            ],
+            "wunsch": [
+              "Gibt es schon reife Erdbeeren oder Zuckererbsen?",
+              "Ein paar knackige Möhren würden uns den Nachmittag retten."
+            ],
+            "danke": [
+              "Große Klasse, danke! Die sind bestimmt sofort weg.",
+              "Beim nächsten Spaziergang bring ich dir ein paar Blumensamen mit."
+            ]
+          },
+          "chr": {
+            "skin": 1,
+            "hair": 1,
+            "hairC": 1,
+            "beard": "stoppel",
+            "topArt": "tee",
+            "top": 0,
+            "pants": "hose",
+            "pantsC": 2
+          }
+        }
+      ],
+      "erinnern": {
+        "satz": [
+          "Deine {k} vom letzten Jahr — davon schwärmen wir immer noch.",
+          "Die {k} aus deinem Garten waren ein Gedicht!",
+          "So gute {k} wie deine hatten wir lange nicht."
+        ],
+        "gericht": "Küche",
+        "wort": {
+          "B": "Bohnen",
+          "T": "Tomaten",
+          "S": "Salate",
+          "R": "Erdbeeren",
+          "H": "Erbsen",
+          "C": "Möhren"
+        }
       },
       "wild": {
         "k": "kaninchen",
@@ -6209,6 +6330,127 @@
             "say": "Þetta verður sterkt!"
           }
         ]
+      },
+      "nbPause": 27,
+      "nachbarn": [
+        {
+          "id": "sigridur",
+          "n": "Sigríður",
+          "wer": "Nachbarin vom nächsten Hof, liebt warme Tomaten aus dem Glashaus",
+          "ab": 2,
+          "mag": [
+            "R",
+            "T",
+            "b"
+          ],
+          "t": "Sigríður kommt manchmal auf eine Tasse Kaffee vorbei, wenn es draußen stürmt und im Glashaus warm duftet.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "F"
+            },
+            {
+              "art": "samen",
+              "k": "á"
+            },
+            {
+              "art": "samen",
+              "k": "ö"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Góðan daginn! Hér er svo hlýtt og notalegt.",
+              "Allt grær vel undir glerinu.",
+              "Góður dagur fyrir smá kaffi."
+            ],
+            "wunsch": [
+              "Áttu kannski nokkra tómata eða jarðarber í skálina?",
+              "Ný basilíka myndi lykta dásamlega í eldhúsinu."
+            ],
+            "danke": [
+              "Takk kærlega! Þetta bragðast eins og sumar.",
+              "Ég kem með fræ næst þegar ég kíki við."
+            ]
+          },
+          "chr": {
+            "skin": 0,
+            "hair": 4,
+            "hairC": 4,
+            "glasses": "rund",
+            "topArt": "hemd",
+            "top": 1,
+            "pants": "hose",
+            "pantsC": 2
+          }
+        },
+        {
+          "id": "jon",
+          "n": "Jón",
+          "wer": "Bäcker aus dem Ort, mag knackiges Grünzeug aufs Brot",
+          "ab": 3,
+          "mag": [
+            "S",
+            "D",
+            "U"
+          ],
+          "t": "Jón bringt im Winter selten frisches Grün in seinen Laden und staunt gern über das warme Haus.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "ó"
+            },
+            {
+              "art": "samen",
+              "k": "N"
+            },
+            {
+              "art": "samen",
+              "k": "c"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Sæll! Það er gott að kíkja hingað inn.",
+              "Ljósið í húsinu sést langt að.",
+              "Flott uppskera á leiðinni."
+            ],
+            "wunsch": [
+              "Væri hægt að fá smá salat eða radísur á brauðið?",
+              "Ein fersk gúrka kæmi sér vel í dag."
+            ],
+            "danke": [
+              "Frábært, takk fyrir! Þetta verður ljúffengt.",
+              "Ég skildi eftir fræ handa þér við dyrnar."
+            ]
+          },
+          "chr": {
+            "skin": 0,
+            "hair": 1,
+            "hairC": 2,
+            "beard": "voll",
+            "topArt": "tee",
+            "top": 3,
+            "pants": "hose",
+            "pantsC": 0
+          }
+        }
+      ],
+      "erinnern": {
+        "satz": [
+          "Ég man enn eftir {k} frá því í fyrra!",
+          "{k} frá þér voru alveg ótrúlega góð.",
+          "Enginn ræktar {k} eins vel og þú."
+        ],
+        "gericht": "matnum",
+        "wort": {
+          "R": "jarðarberjunum",
+          "T": "tómötunum",
+          "b": "basilíkunni",
+          "S": "salatinu",
+          "D": "radísunum",
+          "U": "gúrkunum"
+        }
       },
       "wild": {
         "k": "maus",
@@ -10527,6 +10769,126 @@
           }
         ]
       },
+      "nbPause": 27,
+      "nachbarn": [
+        {
+          "id": "sato",
+          "n": "Sato-san (佐藤さん)",
+          "wer": "Älterer Nachbar vom Ende des Wegs, teilt gern Saatgut",
+          "ab": 2,
+          "mag": [
+            "d",
+            "n",
+            "g"
+          ],
+          "t": "Sato-san legt viel Wert auf gepflegten Boden und kommt nur gelegentlich für ein kurzes Gespräch am Zaun vorbei.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "d"
+            },
+            {
+              "art": "samen",
+              "k": "i"
+            },
+            {
+              "art": "samen",
+              "k": "g"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "こんにちは。いい畑になりましたね。",
+              "今日は気持ちのいい風ですね。",
+              "土がとてもいい色をしています。"
+            ],
+            "wunsch": [
+              "もし余っていたら、大根かねぎを少し分けてもらえますか？",
+              "小松菜が少しあると味噌汁にうれしいです。"
+            ],
+            "danke": [
+              "ありがとうございます！今夜の夕飯が楽しみです。",
+              "今度、うちの種をおすそ分けしますね。"
+            ]
+          },
+          "chr": {
+            "skin": 1,
+            "hair": 0,
+            "hairC": 4,
+            "glasses": "rund",
+            "topArt": "hemd",
+            "top": 3,
+            "pants": "hose",
+            "pantsC": 1
+          }
+        },
+        {
+          "id": "yui",
+          "n": "Yui (結衣)",
+          "wer": "Nachbarin vom Bach, liebt Edamame und Erdbeeren",
+          "ab": 3,
+          "mag": [
+            "y",
+            "U",
+            "R"
+          ],
+          "t": "Yui geht abends gern am Bach entlang und freut sich über ein paar frische Schoten oder Beeren aus dem Dorf.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "y"
+            },
+            {
+              "art": "samen",
+              "k": "Q"
+            },
+            {
+              "art": "samen",
+              "k": "M"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "こんにちは！いつもきれいに育てていますね。",
+              "川の方から涼しい風がきますね。",
+              "また見に寄ってもいいですか？"
+            ],
+            "wunsch": [
+              "枝豆かきゅうりが採れたら、少し分けてほしいです。",
+              "甘いいちごがあったらうれしいな。"
+            ],
+            "danke": [
+              "わあ、ありがとう！とても新鮮ですね。",
+              "お礼に花の種を置いておきますね。"
+            ]
+          },
+          "chr": {
+            "skin": 1,
+            "hair": 8,
+            "hairC": 0,
+            "topArt": "tee",
+            "top": 2,
+            "pants": "rock",
+            "pantsC": 0
+          }
+        }
+      ],
+      "erinnern": {
+        "satz": [
+          "去年の{k}、今でも覚えていますよ。",
+          "あの{k}は本当においしかったですね。",
+          "また{k}が育つのを楽しみにしています。"
+        ],
+        "gericht": "お料理",
+        "wort": {
+          "d": "大根",
+          "n": "ねぎ",
+          "g": "小松菜",
+          "y": "枝豆",
+          "U": "きゅうり",
+          "R": "いちご"
+        }
+      },
       "wild": {
         "k": "saru",
         "n": "Japanmakaken (ニホンザル)",
@@ -14604,6 +14966,126 @@
             "say": "Che profumo, l’origano!"
           }
         ]
+      },
+      "nbPause": 27,
+      "nachbarn": [
+        {
+          "id": "lina",
+          "n": "Nonna Lina",
+          "wer": "Nachbarin von der oberen Terrasse, kennt jedes Wildkraut",
+          "ab": 2,
+          "mag": [
+            "T",
+            "b",
+            "a"
+          ],
+          "t": "Nonna Lina trocknet Kräuter über dem Steinbogen und hat immer einen ruhigen Satz für heiße Nachmittage.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "b"
+            },
+            {
+              "art": "samen",
+              "k": "f"
+            },
+            {
+              "art": "samen",
+              "k": "o"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Ciao! Che bel profumo di basilico.",
+              "L’orto sulla fascia è sempre più bello.",
+              "Con questo sole i pomodori cantano."
+            ],
+            "wunsch": [
+              "Avresti un po’ di basilico o pomodori maturi per il pesto?",
+              "Un carciofo fresco sarebbe una meraviglia oggi."
+            ],
+            "danke": [
+              "Grazie mille! Questo sì che sa di casa.",
+              "Ti porto i miei semi migliori la prossima volta."
+            ]
+          },
+          "chr": {
+            "skin": 2,
+            "hair": 4,
+            "hairC": 4,
+            "glasses": "rund",
+            "topArt": "hemd",
+            "top": 0,
+            "pants": "rock",
+            "pantsC": 2
+          }
+        },
+        {
+          "id": "marco",
+          "n": "Marco",
+          "wer": "Nachbar vom Weg zum Meer, mag schlichte Sommerküche",
+          "ab": 3,
+          "mag": [
+            "Y",
+            "U",
+            "e"
+          ],
+          "t": "Marco kommt auf dem Rückweg vom Hafen vorbei und schätzt Schatten, kühles Wasser und gute Zucchini.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "Y"
+            },
+            {
+              "art": "samen",
+              "k": "W"
+            },
+            {
+              "art": "samen",
+              "k": "M"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Buongiorno! Che aria dal mare stamattina.",
+              "Stanno crescendo bene le zucchine!",
+              "Piano piano si fa tutto."
+            ],
+            "wunsch": [
+              "Hai qualche zucchina o melanzana per la cena?",
+              "Un cetriolo fresco dopo il caldo ci starebbe proprio bene."
+            ],
+            "danke": [
+              "Che bontà, grazie!",
+              "Domani ti lascio qualche seme vicino al muretto."
+            ]
+          },
+          "chr": {
+            "skin": 2,
+            "hair": 1,
+            "hairC": 0,
+            "topArt": "tee",
+            "top": 1,
+            "pants": "shorts",
+            "pantsC": 0
+          }
+        }
+      ],
+      "erinnern": {
+        "satz": [
+          "I tuoi {k} dell’anno scorso erano indimenticabili.",
+          "Ricordo ancora il profumo dei tuoi {k}!",
+          "Nessuno sul poggio ha {k} come i tuoi."
+        ],
+        "gericht": "piatti",
+        "wort": {
+          "T": "pomodori",
+          "b": "basilico",
+          "a": "carciofi",
+          "Y": "zucchine",
+          "U": "cetrioli",
+          "e": "melanzane"
+        }
       },
       "wild": {
         "k": "cinghiale",
@@ -18715,6 +19197,324 @@
           }
         ]
       },
+      "nbPause": 9,
+      "nachbarn": [
+        {
+          "id": "rosa",
+          "n": "Doña Rosa",
+          "wer": "Großmutter im Haus dahinter, an der Feuerleiter",
+          "fenster": "oma",
+          "ab": 0,
+          "isst": [
+            "sofrito",
+            "habichuelas",
+            "frittata"
+          ],
+          "mag": [
+            "ù",
+            "é",
+            "I",
+            "T"
+          ],
+          "t": "Sie ist in Ponce auf Puerto Rico aufgewachsen und kocht für das halbe Haus. Auf ihrer Feuerleiter stehen Töpfe mit Kräutern.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "ù"
+            },
+            {
+              "art": "mat",
+              "z": 20,
+              "b": 6
+            },
+            {
+              "art": "kabel"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Hola, mi amor! Looking good down there.",
+              "My mother had a garden like this in Ponce.",
+              "Eat something, you are too thin!"
+            ],
+            "wunsch": [
+              "Ay, what I would give for a good sofrito tonight.",
+              "You got something fresh for my pot, mi amor?"
+            ],
+            "danke": [
+              "Ay, bendito! Now that is a pepper!",
+              "You come up later, I save you a plate."
+            ]
+          },
+          "chr": {
+            "skin": 3,
+            "hair": 4,
+            "hairC": 4,
+            "glasses": "rund",
+            "topArt": "hemd",
+            "top": 1,
+            "pants": "rock",
+            "pantsC": 3
+          }
+        },
+        {
+          "id": "earl",
+          "n": "Mr. Earl",
+          "wer": "Rentner aus dem Erdgeschoss, früher Farmer in South Carolina",
+          "ab": 0,
+          "isst": [
+            "greens",
+            "succotash",
+            "yams",
+            "cobbler"
+          ],
+          "mag": [
+            "ò",
+            "è",
+            "B",
+            "ì"
+          ],
+          "t": "Er kam 1946 mit dem Zug aus South Carolina und weiß mehr über Bohnen als jedes Buch.",
+          "dank": [
+            {
+              "art": "karren",
+              "n": 2
+            },
+            {
+              "art": "samen",
+              "k": "ò"
+            },
+            {
+              "art": "mat",
+              "z": 40,
+              "b": 4
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Afternoon. That soil needs more manure.",
+              "Back home we planted by the moon.",
+              "You keep at it now, hear?"
+            ],
+            "wunsch": [
+              "Been a long time since I had greens from a garden.",
+              "A mess of beans would do me fine."
+            ],
+            "danke": [
+              "Well, I will be. Tastes like home.",
+              "Much obliged. I will bring my shovel."
+            ]
+          },
+          "chr": {
+            "skin": 5,
+            "hair": 0,
+            "hairC": 4,
+            "beard": "schnurrbart",
+            "topArt": "hemd",
+            "top": 3,
+            "pants": "latz",
+            "pantsC": 0
+          }
+        },
+        {
+          "id": "denise",
+          "n": "Denise",
+          "wer": "Studiert abends am City College, wohnt gegenüber",
+          "ab": 3,
+          "isst": [
+            "blt",
+            "gurkensalat",
+            "okra"
+          ],
+          "mag": [
+            "S",
+            "E",
+            "R",
+            "U"
+          ],
+          "t": "Tagsüber arbeitet Denise in der Bücherei, abends sitzt sie im Seminar. Von ihr stammt das Schild am Zaun.",
+          "dank": [
+            {
+              "art": "mat",
+              "z": 10,
+              "b": 8
+            },
+            {
+              "art": "karren",
+              "n": 3
+            },
+            {
+              "art": "mat",
+              "z": 30,
+              "b": 8
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Right on! This block needed some green.",
+              "I am telling everybody about this place.",
+              "You know this whole lot was a dump last year?"
+            ],
+            "wunsch": [
+              "Save me something for a salad, will you?",
+              "I got a lunch box and nothing to put in it."
+            ],
+            "danke": [
+              "Far out! Fresh from Houston Street.",
+              "You are beautiful. See you Saturday!"
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 10,
+            "hairC": 0,
+            "topArt": "tee",
+            "top": 0,
+            "pants": "schlag",
+            "pantsC": 3,
+            "extra": "keins"
+          }
+        },
+        {
+          "id": "manny",
+          "n": "Manny",
+          "wer": "Elf Jahre, immer mit dem Rad unterwegs",
+          "klein": true,
+          "ab": 3,
+          "isst": [
+            "maiskolben",
+            "shortcake",
+            "piepie"
+          ],
+          "mag": [
+            "R",
+            "l",
+            "T"
+          ],
+          "t": "Manny kennt jede Baulücke zwischen hier und dem Fluss. Gemüse mag er nur, wenn er es selbst pflücken darf.",
+          "dank": [
+            {
+              "art": "mat",
+              "z": 15,
+              "b": 3
+            },
+            {
+              "art": "karren",
+              "n": 2
+            },
+            {
+              "art": "mat",
+              "z": 25,
+              "b": 10
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Hey! Can I dig something?",
+              "Is that a real worm? Cool!",
+              "Mira, my bike has a new seat!"
+            ],
+            "wunsch": [
+              "You got any of the red ones?",
+              "I am so hungry I could eat a vegetable."
+            ],
+            "danke": [
+              "Wow, thanks! It is still warm from the sun!",
+              "I found you some bricks!"
+            ]
+          },
+          "chr": {
+            "skin": 3,
+            "hair": 0,
+            "hairC": 0,
+            "topArt": "tee",
+            "top": 1,
+            "pattern": "streifen",
+            "pants": "shorts",
+            "pantsC": 0
+          }
+        },
+        {
+          "id": "wong",
+          "n": "Mrs. Wong",
+          "wer": "Näht in einer Werkstatt an der Canal Street",
+          "ab": 4,
+          "isst": [
+            "wongsuppe",
+            "gurkensalat"
+          ],
+          "mag": [
+            "U",
+            "g",
+            "n"
+          ],
+          "t": "Mrs. Wong zieht auf dem Fensterbrett Frühlingszwiebeln in Konservendosen. Sie sagt wenig und sieht alles.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "g"
+            },
+            {
+              "art": "mat",
+              "z": 20,
+              "b": 8
+            },
+            {
+              "art": "karren",
+              "n": 4
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Good morning. Too close, those plants.",
+              "Water in the morning, not at noon.",
+              "Very nice. Very nice."
+            ],
+            "wunsch": [
+              "Cucumber ready soon? I can wait.",
+              "My soup needs something green."
+            ],
+            "danke": [
+              "Thank you. Very fresh. Very good.",
+              "Next time I bring you soup."
+            ]
+          },
+          "chr": {
+            "skin": 1,
+            "hair": 5,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 2,
+            "pants": "hose",
+            "pantsC": 2
+          }
+        }
+      ],
+      "erinnern": {
+        "satz": [
+          "Your {k} last year! I still talk about them.",
+          "I still remember your {k} from last summer.",
+          "Nobody has {k} like yours. I told my sister."
+        ],
+        "gericht": "home-cooked plates",
+        "wort": {
+          "ù": "sweet peppers",
+          "é": "chilies",
+          "I": "peppers",
+          "T": "tomatoes",
+          "ò": "greens",
+          "è": "okra pods",
+          "B": "beans",
+          "ì": "sweet potatoes",
+          "S": "salads",
+          "E": "salad greens",
+          "R": "strawberries",
+          "U": "cucumbers",
+          "l": "ears of corn",
+          "g": "mustard greens",
+          "n": "scallions"
+        }
+      },
       "wild": {
         "k": "hoernchen",
         "n": "Grauhörnchen (gray squirrel)",
@@ -19286,298 +20086,6 @@
         ],
         "tag": 3
       },
-      "nachbarn": [
-        {
-          "id": "rosa",
-          "n": "Doña Rosa",
-          "wer": "Großmutter im Haus dahinter, an der Feuerleiter",
-          "fenster": "oma",
-          "ab": 0,
-          "isst": [
-            "sofrito",
-            "habichuelas",
-            "frittata"
-          ],
-          "mag": [
-            "ù",
-            "é",
-            "I",
-            "T"
-          ],
-          "t": "Sie ist in Ponce auf Puerto Rico aufgewachsen und kocht für das halbe Haus. Auf ihrer Feuerleiter stehen Töpfe mit Kräutern.",
-          "dank": [
-            {
-              "art": "samen",
-              "k": "ù"
-            },
-            {
-              "art": "mat",
-              "z": 20,
-              "b": 6
-            },
-            {
-              "art": "kabel"
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Hola, mi amor! Looking good down there.",
-              "My mother had a garden like this in Ponce.",
-              "Eat something, you are too thin!"
-            ],
-            "wunsch": [
-              "Ay, what I would give for a good sofrito tonight.",
-              "You got something fresh for my pot, mi amor?"
-            ],
-            "danke": [
-              "Ay, bendito! Now that is a pepper!",
-              "You come up later, I save you a plate."
-            ]
-          },
-          "chr": {
-            "skin": 3,
-            "hair": 4,
-            "hairC": 4,
-            "glasses": "rund",
-            "topArt": "hemd",
-            "top": 1,
-            "pants": "rock",
-            "pantsC": 3
-          }
-        },
-        {
-          "id": "earl",
-          "n": "Mr. Earl",
-          "wer": "Rentner aus dem Erdgeschoss, früher Farmer in South Carolina",
-          "ab": 0,
-          "isst": [
-            "greens",
-            "succotash",
-            "yams",
-            "cobbler"
-          ],
-          "mag": [
-            "ò",
-            "è",
-            "B",
-            "ì"
-          ],
-          "t": "Er kam 1946 mit dem Zug aus South Carolina und weiß mehr über Bohnen als jedes Buch.",
-          "dank": [
-            {
-              "art": "karren",
-              "n": 2
-            },
-            {
-              "art": "samen",
-              "k": "ò"
-            },
-            {
-              "art": "mat",
-              "z": 40,
-              "b": 4
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Afternoon. That soil needs more manure.",
-              "Back home we planted by the moon.",
-              "You keep at it now, hear?"
-            ],
-            "wunsch": [
-              "Been a long time since I had greens from a garden.",
-              "A mess of beans would do me fine."
-            ],
-            "danke": [
-              "Well, I will be. Tastes like home.",
-              "Much obliged. I will bring my shovel."
-            ]
-          },
-          "chr": {
-            "skin": 5,
-            "hair": 0,
-            "hairC": 4,
-            "beard": "schnurrbart",
-            "topArt": "hemd",
-            "top": 3,
-            "pants": "latz",
-            "pantsC": 0
-          }
-        },
-        {
-          "id": "denise",
-          "n": "Denise",
-          "wer": "Studiert abends am City College, wohnt gegenüber",
-          "ab": 3,
-          "isst": [
-            "blt",
-            "gurkensalat",
-            "okra"
-          ],
-          "mag": [
-            "S",
-            "E",
-            "R",
-            "U"
-          ],
-          "t": "Tagsüber arbeitet Denise in der Bücherei, abends sitzt sie im Seminar. Von ihr stammt das Schild am Zaun.",
-          "dank": [
-            {
-              "art": "mat",
-              "z": 10,
-              "b": 8
-            },
-            {
-              "art": "karren",
-              "n": 3
-            },
-            {
-              "art": "mat",
-              "z": 30,
-              "b": 8
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Right on! This block needed some green.",
-              "I am telling everybody about this place.",
-              "You know this whole lot was a dump last year?"
-            ],
-            "wunsch": [
-              "Save me something for a salad, will you?",
-              "I got a lunch box and nothing to put in it."
-            ],
-            "danke": [
-              "Far out! Fresh from Houston Street.",
-              "You are beautiful. See you Saturday!"
-            ]
-          },
-          "chr": {
-            "skin": 4,
-            "hair": 10,
-            "hairC": 0,
-            "topArt": "tee",
-            "top": 0,
-            "pants": "schlag",
-            "pantsC": 3,
-            "extra": "keins"
-          }
-        },
-        {
-          "id": "manny",
-          "n": "Manny",
-          "wer": "Elf Jahre, immer mit dem Rad unterwegs",
-          "klein": true,
-          "ab": 3,
-          "isst": [
-            "maiskolben",
-            "shortcake",
-            "piepie"
-          ],
-          "mag": [
-            "R",
-            "l",
-            "T"
-          ],
-          "t": "Manny kennt jede Baulücke zwischen hier und dem Fluss. Gemüse mag er nur, wenn er es selbst pflücken darf.",
-          "dank": [
-            {
-              "art": "mat",
-              "z": 15,
-              "b": 3
-            },
-            {
-              "art": "karren",
-              "n": 2
-            },
-            {
-              "art": "mat",
-              "z": 25,
-              "b": 10
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Hey! Can I dig something?",
-              "Is that a real worm? Cool!",
-              "Mira, my bike has a new seat!"
-            ],
-            "wunsch": [
-              "You got any of the red ones?",
-              "I am so hungry I could eat a vegetable."
-            ],
-            "danke": [
-              "Wow, thanks! It is still warm from the sun!",
-              "I found you some bricks!"
-            ]
-          },
-          "chr": {
-            "skin": 3,
-            "hair": 0,
-            "hairC": 0,
-            "topArt": "tee",
-            "top": 1,
-            "pattern": "streifen",
-            "pants": "shorts",
-            "pantsC": 0
-          }
-        },
-        {
-          "id": "wong",
-          "n": "Mrs. Wong",
-          "wer": "Näht in einer Werkstatt an der Canal Street",
-          "ab": 4,
-          "isst": [
-            "wongsuppe",
-            "gurkensalat"
-          ],
-          "mag": [
-            "U",
-            "g",
-            "n"
-          ],
-          "t": "Mrs. Wong zieht auf dem Fensterbrett Frühlingszwiebeln in Konservendosen. Sie sagt wenig und sieht alles.",
-          "dank": [
-            {
-              "art": "samen",
-              "k": "g"
-            },
-            {
-              "art": "mat",
-              "z": 20,
-              "b": 8
-            },
-            {
-              "art": "karren",
-              "n": 4
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Good morning. Too close, those plants.",
-              "Water in the morning, not at noon.",
-              "Very nice. Very nice."
-            ],
-            "wunsch": [
-              "Cucumber ready soon? I can wait.",
-              "My soup needs something green."
-            ],
-            "danke": [
-              "Thank you. Very fresh. Very good.",
-              "Next time I bring you soup."
-            ]
-          },
-          "chr": {
-            "skin": 1,
-            "hair": 5,
-            "hairC": 0,
-            "topArt": "hemd",
-            "top": 2,
-            "pants": "hose",
-            "pantsC": 2
-          }
-        }
-      ],
       "tisch": {
         "n": "Tisch am Zaun",
         "schild": "FREE FOOD",
@@ -19653,31 +20161,6 @@
       },
       "schneemann": {
         "kugeln": 3
-      },
-      "erinnern": {
-        "satz": [
-          "Your {k} last year! I still talk about them.",
-          "I still remember your {k} from last summer.",
-          "Nobody has {k} like yours. I told my sister."
-        ],
-        "gericht": "home-cooked plates",
-        "wort": {
-          "ù": "sweet peppers",
-          "é": "chilies",
-          "I": "peppers",
-          "T": "tomatoes",
-          "ò": "greens",
-          "è": "okra pods",
-          "B": "beans",
-          "ì": "sweet potatoes",
-          "S": "salads",
-          "E": "salad greens",
-          "R": "strawberries",
-          "U": "cucumbers",
-          "l": "ears of corn",
-          "g": "mustard greens",
-          "n": "scallions"
-        }
       },
       "bloomMsg": {
         "T": "First tomato blossoms!",
@@ -22430,6 +22913,294 @@
           }
         ]
       },
+      "nbPause": 9,
+      "nachbarn": [
+        {
+          "id": "kumba",
+          "n": "Kumba",
+          "wer": "Vorsitzende der Montagsgruppe, zählt die Körbe",
+          "ab": 0,
+          "mag": [
+            "à",
+            "Z",
+            "T",
+            "ô"
+          ],
+          "t": "Sie hält die Gruppe zusammen und achtet darauf, dass jeder Korb gleich voll ist.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "à"
+            },
+            {
+              "art": "samen",
+              "k": "Z"
+            },
+            {
+              "art": "samen",
+              "k": "T"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Jam waali?",
+              "Jam ñalli e mon!",
+              "On travaille ensemble."
+            ],
+            "wunsch": [
+              "Il manque du niébé.",
+              "On partage au panier ?"
+            ],
+            "danke": [
+              "A jaaraama!",
+              "Un panier pour chacune."
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 1,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 1,
+            "over": "keins",
+            "overC": 0,
+            "pants": "rock",
+            "pantsC": 0
+          }
+        },
+        {
+          "id": "penda",
+          "n": "Penda",
+          "wer": "Großmutter, erzählt von Hirse und alten Tümpeln",
+          "ab": 0,
+          "mag": [
+            "û",
+            "ž",
+            "î",
+            "â"
+          ],
+          "t": "Sie kennt noch die alten Hirsegerichte von vor der großen Dürre 1972/73.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "û"
+            },
+            {
+              "art": "samen",
+              "k": "ž"
+            },
+            {
+              "art": "samen",
+              "k": "î"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Jam tan.",
+              "Bisimilla! Joodo!"
+            ],
+            "wunsch": [
+              "As-tu du mil ?",
+              "Du bissap pour le thé ?"
+            ],
+            "danke": [
+              "Mi haarii.",
+              "A jaaraama!"
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 2,
+            "hairC": 3,
+            "topArt": "hemd",
+            "top": 4,
+            "over": "keins",
+            "overC": 0,
+            "pants": "rock",
+            "pantsC": 2
+          }
+        },
+        {
+          "id": "demba",
+          "n": "Demba",
+          "wer": "Brunnenwächter mit Heft am Wasserturm",
+          "ab": 2,
+          "mag": [
+            "ê",
+            "è",
+            "C",
+            "W"
+          ],
+          "t": "Er führt Buch über die Pumpe und öffnet morgens den Schieber fürs Becken.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "ê"
+            },
+            {
+              "art": "samen",
+              "k": "è"
+            },
+            {
+              "art": "samen",
+              "k": "W"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Ndiyam nani.",
+              "No mbaɗ-ɗaa e liggey?"
+            ],
+            "wunsch": [
+              "Un peu de jaxatu ?",
+              "De la carotte fraîche ?"
+            ],
+            "danke": [
+              "A jaaraama!",
+              "Bien noté dans le cahier."
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 0,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 3,
+            "over": "keins",
+            "overC": 0,
+            "pants": "hose",
+            "pantsC": 1
+          }
+        },
+        {
+          "id": "aissata",
+          "n": "Aissata",
+          "wer": "Kommt mit dem Eselkarren aus einem Lager",
+          "ab": 3,
+          "mag": [
+            "â",
+            "î",
+            "P",
+            "B"
+          ],
+          "t": "Sie fährt weite Wege in die Lager und bringt Nachrichten vom Dienstagsmarkt.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "â"
+            },
+            {
+              "art": "samen",
+              "k": "P"
+            },
+            {
+              "art": "samen",
+              "k": "B"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Jam ñalli e mon!",
+              "Mardi, jour de louma !"
+            ],
+            "wunsch": [
+              "De la pastèque pour la route ?",
+              "Un peu de bissap ?"
+            ],
+            "danke": [
+              "Yaa tawoy jam!",
+              "A jaaraama!"
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 1,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 2,
+            "over": "keins",
+            "overC": 0,
+            "pants": "rock",
+            "pantsC": 3
+          }
+        },
+        {
+          "id": "samba",
+          "n": "Samba",
+          "wer": "Hirte, bringt Mist von der Herde",
+          "ab": 3,
+          "mag": [
+            "à",
+            "m",
+            "l",
+            "Q"
+          ],
+          "t": "Er zieht mit den Buckelrindern zur Tränke und tauscht Mist gegen frische Blätter.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "m"
+            },
+            {
+              "art": "samen",
+              "k": "Q"
+            },
+            {
+              "art": "samen",
+              "k": "l"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Jam waali?",
+              "Merci pour l’eau."
+            ],
+            "wunsch": [
+              "De la menthe pour l’ataaye ?",
+              "Des fanes pour les chèvres ?"
+            ],
+            "danke": [
+              "A jaaraama!",
+              "Merci, les vaches."
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 0,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 0,
+            "over": "keins",
+            "overC": 0,
+            "pants": "hose",
+            "pantsC": 2
+          }
+        }
+      ],
+      "erinnern": {
+        "satz": [
+          "Tes {k} de l’année dernière ! On en parle encore.",
+          "Je me souviens encore de tes {k}.",
+          "Personne n’a des {k} comme toi."
+        ],
+        "gericht": "plats partagés sous l’acacia",
+        "wort": {
+          "à": "niébés",
+          "â": "pastèques",
+          "ê": "jaxatu",
+          "î": "bissap",
+          "ô": "choux",
+          "û": "mil",
+          "ž": "arachides",
+          "T": "tomates",
+          "Z": "oignons",
+          "C": "carottes",
+          "P": "pommes de terre",
+          "è": "gombos",
+          "B": "haricots",
+          "m": "menthe"
+        }
+      },
       "birds": [
         {
           "k": "senegalracke",
@@ -22797,7 +23568,7 @@
           "t": "Sucht mit langem Schnabel im lockeren Sand."
         }
       ],
-      "wip": false,
+      "wip": true,
       "ownLook": true,
       "jahrAb": 7,
       "nordjahr": true,
@@ -22911,293 +23682,6 @@
         "Bissap": "Hibiskus & Melonen",
         "Jaxatu": "Bittere Aubergine & Okra",
         "Pépinière": "Saatbeet"
-      },
-      "nachbarn": [
-        {
-          "id": "kumba",
-          "n": "Kumba",
-          "wer": "Vorsitzende der Montagsgruppe, zählt die Körbe",
-          "ab": 0,
-          "mag": [
-            "à",
-            "Z",
-            "T",
-            "ô"
-          ],
-          "t": "Sie hält die Gruppe zusammen und achtet darauf, dass jeder Korb gleich voll ist.",
-          "dank": [
-            {
-              "art": "samen",
-              "k": "à"
-            },
-            {
-              "art": "samen",
-              "k": "Z"
-            },
-            {
-              "art": "samen",
-              "k": "T"
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Jam waali?",
-              "Jam ñalli e mon!",
-              "On travaille ensemble."
-            ],
-            "wunsch": [
-              "Il manque du niébé.",
-              "On partage au panier ?"
-            ],
-            "danke": [
-              "A jaaraama!",
-              "Un panier pour chacune."
-            ]
-          },
-          "chr": {
-            "skin": 4,
-            "hair": 1,
-            "hairC": 0,
-            "topArt": "hemd",
-            "top": 1,
-            "over": "keins",
-            "overC": 0,
-            "pants": "rock",
-            "pantsC": 0
-          }
-        },
-        {
-          "id": "penda",
-          "n": "Penda",
-          "wer": "Großmutter, erzählt von Hirse und alten Tümpeln",
-          "ab": 0,
-          "mag": [
-            "û",
-            "ž",
-            "î",
-            "â"
-          ],
-          "t": "Sie kennt noch die alten Hirsegerichte von vor der großen Dürre 1972/73.",
-          "dank": [
-            {
-              "art": "samen",
-              "k": "û"
-            },
-            {
-              "art": "samen",
-              "k": "ž"
-            },
-            {
-              "art": "samen",
-              "k": "î"
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Jam tan.",
-              "Bisimilla! Joodo!"
-            ],
-            "wunsch": [
-              "As-tu du mil ?",
-              "Du bissap pour le thé ?"
-            ],
-            "danke": [
-              "Mi haarii.",
-              "A jaaraama!"
-            ]
-          },
-          "chr": {
-            "skin": 4,
-            "hair": 2,
-            "hairC": 3,
-            "topArt": "hemd",
-            "top": 4,
-            "over": "keins",
-            "overC": 0,
-            "pants": "rock",
-            "pantsC": 2
-          }
-        },
-        {
-          "id": "demba",
-          "n": "Demba",
-          "wer": "Brunnenwächter mit Heft am Wasserturm",
-          "ab": 2,
-          "mag": [
-            "ê",
-            "è",
-            "C",
-            "W"
-          ],
-          "t": "Er führt Buch über die Pumpe und öffnet morgens den Schieber fürs Becken.",
-          "dank": [
-            {
-              "art": "samen",
-              "k": "ê"
-            },
-            {
-              "art": "samen",
-              "k": "è"
-            },
-            {
-              "art": "samen",
-              "k": "W"
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Ndiyam nani.",
-              "No mbaɗ-ɗaa e liggey?"
-            ],
-            "wunsch": [
-              "Un peu de jaxatu ?",
-              "De la carotte fraîche ?"
-            ],
-            "danke": [
-              "A jaaraama!",
-              "Bien noté dans le cahier."
-            ]
-          },
-          "chr": {
-            "skin": 4,
-            "hair": 0,
-            "hairC": 0,
-            "topArt": "hemd",
-            "top": 3,
-            "over": "keins",
-            "overC": 0,
-            "pants": "hose",
-            "pantsC": 1
-          }
-        },
-        {
-          "id": "aissata",
-          "n": "Aissata",
-          "wer": "Kommt mit dem Eselkarren aus einem Lager",
-          "ab": 3,
-          "mag": [
-            "â",
-            "î",
-            "P",
-            "B"
-          ],
-          "t": "Sie fährt weite Wege in die Lager und bringt Nachrichten vom Dienstagsmarkt.",
-          "dank": [
-            {
-              "art": "samen",
-              "k": "â"
-            },
-            {
-              "art": "samen",
-              "k": "P"
-            },
-            {
-              "art": "samen",
-              "k": "B"
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Jam ñalli e mon!",
-              "Mardi, jour de louma !"
-            ],
-            "wunsch": [
-              "De la pastèque pour la route ?",
-              "Un peu de bissap ?"
-            ],
-            "danke": [
-              "Yaa tawoy jam!",
-              "A jaaraama!"
-            ]
-          },
-          "chr": {
-            "skin": 4,
-            "hair": 1,
-            "hairC": 0,
-            "topArt": "hemd",
-            "top": 2,
-            "over": "keins",
-            "overC": 0,
-            "pants": "rock",
-            "pantsC": 3
-          }
-        },
-        {
-          "id": "samba",
-          "n": "Samba",
-          "wer": "Hirte, bringt Mist von der Herde",
-          "ab": 3,
-          "mag": [
-            "à",
-            "m",
-            "l",
-            "Q"
-          ],
-          "t": "Er zieht mit den Buckelrindern zur Tränke und tauscht Mist gegen frische Blätter.",
-          "dank": [
-            {
-              "art": "samen",
-              "k": "m"
-            },
-            {
-              "art": "samen",
-              "k": "Q"
-            },
-            {
-              "art": "samen",
-              "k": "l"
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Jam waali?",
-              "Merci pour l’eau."
-            ],
-            "wunsch": [
-              "De la menthe pour l’ataaye ?",
-              "Des fanes pour les chèvres ?"
-            ],
-            "danke": [
-              "A jaaraama!",
-              "Merci, les vaches."
-            ]
-          },
-          "chr": {
-            "skin": 4,
-            "hair": 0,
-            "hairC": 0,
-            "topArt": "hemd",
-            "top": 0,
-            "over": "keins",
-            "overC": 0,
-            "pants": "hose",
-            "pantsC": 2
-          }
-        }
-      ],
-      "erinnern": {
-        "satz": [
-          "Tes {k} de l’année dernière ! On en parle encore.",
-          "Je me souviens encore de tes {k}.",
-          "Personne n’a des {k} comme toi."
-        ],
-        "gericht": "plats partagés sous l’acacia",
-        "wort": {
-          "à": "niébés",
-          "â": "pastèques",
-          "ê": "jaxatu",
-          "î": "bissap",
-          "ô": "choux",
-          "û": "mil",
-          "ž": "arachides",
-          "T": "tomates",
-          "Z": "oignons",
-          "C": "carottes",
-          "P": "pommes de terre",
-          "è": "gombos",
-          "B": "haricots",
-          "m": "menthe"
-        }
       },
       "kultNamen": {
         "à": "Kuhbohne (ñebbe)",
@@ -23454,6 +23938,10 @@
         "hot": "hannde ne wuli.",
         "wet": "trop d’eau.",
         "hungry": "a faim de fumier.",
+        "sick": "a besoin de soin.",
+        "aphid": "a des pucerons.",
+        "hurt": "est grignotée.",
+        "pee": "sent le chien.",
         "weedy": "trop d’herbes.",
         "lush": "bien vert !",
         "ripe": "prêt à cueillir !"
@@ -26239,6 +26727,301 @@
           }
         ]
       },
+      "nbPause": 9,
+      "nachbarn": [
+        {
+          "id": "teyacapan",
+          "n": "Teyacapan",
+          "wer": "Weberin vom Streifen gegenüber",
+          "ab": 0,
+          "mag": [
+            "đ",
+            "ź",
+            "ĉ",
+            "õ"
+          ],
+          "t": "Sie webt Baumwolle am Gürtelwebstuhl und stellt sich gern eine Blume daneben. Der Name heißt: die Erstgeborene.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "đ"
+            },
+            {
+              "art": "schlamm",
+              "n": 1
+            },
+            {
+              "art": "schlamm",
+              "n": 2
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Ximopanolti!",
+              "Tlein yancuic onca?",
+              "Cualli mochinan."
+            ],
+            "wunsch": [
+              "Onca xochitl?",
+              "Nicnequi in xochitl."
+            ],
+            "danke": [
+              "Tlazocamati, nocniuh!",
+              "Cenca cualli xochitl!"
+            ]
+          },
+          "chr": {
+            "skin": 3,
+            "hair": 4,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 3,
+            "over": "huipil",
+            "overC": 0,
+            "pants": "rock",
+            "pantsC": 4
+          }
+        },
+        {
+          "id": "cuauhtli",
+          "n": "Cuauhtli",
+          "wer": "Fischer, jeden Morgen mit dem Netz auf dem Kanal",
+          "ab": 0,
+          "mag": [
+            "é",
+            "T",
+            "õ",
+            "ë"
+          ],
+          "t": "Cuauhtli kennt jede flache Stelle. Fisch hat er immer, nur nichts dazu. Der Name heißt Adler.",
+          "dank": [
+            {
+              "art": "schlamm",
+              "n": 1
+            },
+            {
+              "art": "samen",
+              "k": "ë"
+            },
+            {
+              "art": "schlamm",
+              "n": 2
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Cualli atl axcan.",
+              "Miec michin!",
+              "Ye tlathui, ye nitequiti."
+            ],
+            "wunsch": [
+              "Nicnequi in chilli.",
+              "Onca michin, amo onca chilli."
+            ],
+            "danke": [
+              "Cenca huelic yez!",
+              "Tlazocamati. Moztla oc ceppa."
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 0,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 1,
+            "over": "tilma",
+            "overC": 0,
+            "pants": "rock",
+            "pantsC": 0
+          }
+        },
+        {
+          "id": "ozomatli",
+          "n": "Ozomatli",
+          "wer": "Alter Gärtner, baut seit fünfzig Jahren Streifen im See",
+          "ab": 3,
+          "mag": [
+            "l",
+            "B",
+            "Q",
+            "ã"
+          ],
+          "t": "Er hat die Weiden an diesem Kanal gepflanzt, als er noch ein Kind war.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "ã"
+            },
+            {
+              "art": "schlamm",
+              "n": 2
+            },
+            {
+              "art": "schlamm",
+              "n": 3
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Cualli tlalli, cualli zoquitl.",
+              "Zan ihuian, nocniuh.",
+              "Cenca huey in ahuexotl!"
+            ],
+            "wunsch": [
+              "Onca elotl?",
+              "Nicnequi in etl."
+            ],
+            "danke": [
+              "Ca ye cualli. Tlazocamati.",
+              "Cualli tequitl!"
+            ]
+          },
+          "chr": {
+            "skin": 4,
+            "hair": 0,
+            "hairC": 4,
+            "falten": true,
+            "topArt": "hemd",
+            "top": 0,
+            "over": "tilma",
+            "overC": 4,
+            "pants": "rock",
+            "pantsC": 1
+          }
+        },
+        {
+          "id": "xoco",
+          "n": "Xoco",
+          "wer": "Neun Jahre, die Jüngste von sechs Geschwistern",
+          "klein": true,
+          "ab": 3,
+          "mag": [
+            "l",
+            "p",
+            "ì"
+          ],
+          "t": "Xoco heißt einfach: die Jüngste. Sie stakt schon ihr eigenes Boot und zählt die Axolotl.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "ñ"
+            },
+            {
+              "art": "schlamm",
+              "n": 1
+            },
+            {
+              "art": "schlamm",
+              "n": 1
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Xiquitta! Axolotl!",
+              "Cenca huey in cueyatl!",
+              "Onca papalotl!"
+            ],
+            "wunsch": [
+              "Onca nochtli?",
+              "Nicnequi in elotl!"
+            ],
+            "danke": [
+              "Tzopelic! Tlazocamati!",
+              "Cenca nipaqui!"
+            ]
+          },
+          "chr": {
+            "skin": 3,
+            "hair": 8,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 2,
+            "over": "huipil",
+            "overC": 1,
+            "pants": "rock",
+            "pantsC": 3
+          }
+        },
+        {
+          "id": "papan",
+          "n": "Papan",
+          "wer": "Verkauft Tamales auf dem Markt",
+          "ab": 4,
+          "mag": [
+            "ç",
+            "ŕ",
+            "é",
+            "õ",
+            "T"
+          ],
+          "t": "Vor jedem Markttag steht sie die halbe Nacht am Mahlstein. Was frisch ist, nimmt sie sofort.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "ŕ"
+            },
+            {
+              "art": "schlamm",
+              "n": 2
+            },
+            {
+              "art": "schlamm",
+              "n": 2
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Xihuallauh, onca tamalli!",
+              "Moztla tianquiztli.",
+              "Totonqui tamalli!"
+            ],
+            "wunsch": [
+              "Nicnequi in tomatl.",
+              "Onca quilitl?"
+            ],
+            "danke": [
+              "Tlazocamati! Xitlacua!",
+              "Cenca huelic in tamalli yez."
+            ]
+          },
+          "chr": {
+            "skin": 3,
+            "hair": 1,
+            "hairC": 0,
+            "topArt": "hemd",
+            "top": 5,
+            "over": "huipil",
+            "overC": 2,
+            "pants": "rock",
+            "pantsC": 5
+          }
+        }
+      ],
+      "erinnern": {
+        "satz": [
+          "Niquilnamiqui mo{k}!",
+          "Cenca huelic catca mo{k}!",
+          "Aic niquilcahua mo{k}."
+        ],
+        "gericht": "tlacual",
+        "wort": {
+          "T": "xitomatl",
+          "é": "chilli",
+          "õ": "tomatl",
+          "B": "etl",
+          "l": "elotl",
+          "Q": "ayohtli",
+          "đ": "xochitl",
+          "ź": "xochitl",
+          "ĉ": "xochitl",
+          "ã": "huauhtli",
+          "ë": "epazotl",
+          "p": "nochtli",
+          "ì": "camohtli",
+          "ç": "chayohtli",
+          "ŕ": "quilitl"
+        }
+      },
       "wild": {
         "k": "waschbaer",
         "n": "Waschbär (mapachitli)",
@@ -26923,275 +27706,6 @@
           ]
         ]
       },
-      "nachbarn": [
-        {
-          "id": "teyacapan",
-          "n": "Teyacapan",
-          "wer": "Weberin vom Streifen gegenüber",
-          "ab": 0,
-          "mag": [
-            "đ",
-            "ź",
-            "ĉ",
-            "õ"
-          ],
-          "t": "Sie webt Baumwolle am Gürtelwebstuhl und stellt sich gern eine Blume daneben. Der Name heißt: die Erstgeborene.",
-          "dank": [
-            {
-              "art": "samen",
-              "k": "đ"
-            },
-            {
-              "art": "schlamm",
-              "n": 1
-            },
-            {
-              "art": "schlamm",
-              "n": 2
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Ximopanolti!",
-              "Tlein yancuic onca?",
-              "Cualli mochinan."
-            ],
-            "wunsch": [
-              "Onca xochitl?",
-              "Nicnequi in xochitl."
-            ],
-            "danke": [
-              "Tlazocamati, nocniuh!",
-              "Cenca cualli xochitl!"
-            ]
-          },
-          "chr": {
-            "skin": 3,
-            "hair": 4,
-            "hairC": 0,
-            "topArt": "hemd",
-            "top": 3,
-            "over": "huipil",
-            "overC": 0,
-            "pants": "rock",
-            "pantsC": 4
-          }
-        },
-        {
-          "id": "cuauhtli",
-          "n": "Cuauhtli",
-          "wer": "Fischer, jeden Morgen mit dem Netz auf dem Kanal",
-          "ab": 0,
-          "mag": [
-            "é",
-            "T",
-            "õ",
-            "ë"
-          ],
-          "t": "Cuauhtli kennt jede flache Stelle. Fisch hat er immer, nur nichts dazu. Der Name heißt Adler.",
-          "dank": [
-            {
-              "art": "schlamm",
-              "n": 1
-            },
-            {
-              "art": "samen",
-              "k": "ë"
-            },
-            {
-              "art": "schlamm",
-              "n": 2
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Cualli atl axcan.",
-              "Miec michin!",
-              "Ye tlathui, ye nitequiti."
-            ],
-            "wunsch": [
-              "Nicnequi in chilli.",
-              "Onca michin, amo onca chilli."
-            ],
-            "danke": [
-              "Cenca huelic yez!",
-              "Tlazocamati. Moztla oc ceppa."
-            ]
-          },
-          "chr": {
-            "skin": 4,
-            "hair": 0,
-            "hairC": 0,
-            "topArt": "hemd",
-            "top": 1,
-            "over": "tilma",
-            "overC": 0,
-            "pants": "rock",
-            "pantsC": 0
-          }
-        },
-        {
-          "id": "ozomatli",
-          "n": "Ozomatli",
-          "wer": "Alter Gärtner, baut seit fünfzig Jahren Streifen im See",
-          "ab": 3,
-          "mag": [
-            "l",
-            "B",
-            "Q",
-            "ã"
-          ],
-          "t": "Er hat die Weiden an diesem Kanal gepflanzt, als er noch ein Kind war.",
-          "dank": [
-            {
-              "art": "samen",
-              "k": "ã"
-            },
-            {
-              "art": "schlamm",
-              "n": 2
-            },
-            {
-              "art": "schlamm",
-              "n": 3
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Cualli tlalli, cualli zoquitl.",
-              "Zan ihuian, nocniuh.",
-              "Cenca huey in ahuexotl!"
-            ],
-            "wunsch": [
-              "Onca elotl?",
-              "Nicnequi in etl."
-            ],
-            "danke": [
-              "Ca ye cualli. Tlazocamati.",
-              "Cualli tequitl!"
-            ]
-          },
-          "chr": {
-            "skin": 4,
-            "hair": 0,
-            "hairC": 4,
-            "falten": true,
-            "topArt": "hemd",
-            "top": 0,
-            "over": "tilma",
-            "overC": 4,
-            "pants": "rock",
-            "pantsC": 1
-          }
-        },
-        {
-          "id": "xoco",
-          "n": "Xoco",
-          "wer": "Neun Jahre, die Jüngste von sechs Geschwistern",
-          "klein": true,
-          "ab": 3,
-          "mag": [
-            "l",
-            "p",
-            "ì"
-          ],
-          "t": "Xoco heißt einfach: die Jüngste. Sie stakt schon ihr eigenes Boot und zählt die Axolotl.",
-          "dank": [
-            {
-              "art": "samen",
-              "k": "ñ"
-            },
-            {
-              "art": "schlamm",
-              "n": 1
-            },
-            {
-              "art": "schlamm",
-              "n": 1
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Xiquitta! Axolotl!",
-              "Cenca huey in cueyatl!",
-              "Onca papalotl!"
-            ],
-            "wunsch": [
-              "Onca nochtli?",
-              "Nicnequi in elotl!"
-            ],
-            "danke": [
-              "Tzopelic! Tlazocamati!",
-              "Cenca nipaqui!"
-            ]
-          },
-          "chr": {
-            "skin": 3,
-            "hair": 8,
-            "hairC": 0,
-            "topArt": "hemd",
-            "top": 2,
-            "over": "huipil",
-            "overC": 1,
-            "pants": "rock",
-            "pantsC": 3
-          }
-        },
-        {
-          "id": "papan",
-          "n": "Papan",
-          "wer": "Verkauft Tamales auf dem Markt",
-          "ab": 4,
-          "mag": [
-            "ç",
-            "ŕ",
-            "é",
-            "õ",
-            "T"
-          ],
-          "t": "Vor jedem Markttag steht sie die halbe Nacht am Mahlstein. Was frisch ist, nimmt sie sofort.",
-          "dank": [
-            {
-              "art": "samen",
-              "k": "ŕ"
-            },
-            {
-              "art": "schlamm",
-              "n": 2
-            },
-            {
-              "art": "schlamm",
-              "n": 2
-            }
-          ],
-          "say": {
-            "gruss": [
-              "Xihuallauh, onca tamalli!",
-              "Moztla tianquiztli.",
-              "Totonqui tamalli!"
-            ],
-            "wunsch": [
-              "Nicnequi in tomatl.",
-              "Onca quilitl?"
-            ],
-            "danke": [
-              "Tlazocamati! Xitlacua!",
-              "Cenca huelic in tamalli yez."
-            ]
-          },
-          "chr": {
-            "skin": 3,
-            "hair": 1,
-            "hairC": 0,
-            "topArt": "hemd",
-            "top": 5,
-            "over": "huipil",
-            "overC": 2,
-            "pants": "rock",
-            "pantsC": 5
-          }
-        }
-      ],
       "bloomMsg": {
         "T": "Ye cueponi in xitomatl!",
         "é": "Ye cueponi in chilli.",
@@ -28985,7 +29499,7 @@
         "col": "#d45c2a",
         "unripe": "#3d862c",
         "blos": "#f16f5d",
-        "krone": "glocke",
+        "krone": "mangokrone",
         "n": "Mango",
         "baum": "Mangobaum",
         "pl": "Mangos",
@@ -29059,7 +29573,7 @@
         "col": "#d45c2a",
         "unripe": "#9ec466",
         "blos": "#f5ebd2",
-        "krone": "glocke",
+        "krone": "orangekrone",
         "n": "Orange",
         "baum": "Orangenbaum",
         "pl": "Orangen",
@@ -29133,7 +29647,7 @@
         "col": "#a74d36",
         "unripe": "#9ec466",
         "blos": "#f4c030",
-        "krone": "luftig",
+        "krone": "jujubekrone",
         "n": "Jujube",
         "baum": "Jujubenbaum",
         "pl": "Jujuben",
@@ -29206,7 +29720,7 @@
         "col": "#9ec466",
         "unripe": "#3d862c",
         "blos": "#f5ebd2",
-        "krone": "glocke",
+        "krone": "limettekrone",
         "n": "Limette",
         "baum": "Limettenbaum",
         "pl": "Limetten",

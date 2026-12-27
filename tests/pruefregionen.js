@@ -47,7 +47,7 @@ const PRUEF = Object.keys(PAKET);
 const GEMISCHT = PRUEF.filter((k) => PAKET[k].includes('gelaende: {')); // mit Bausteinen im Gelände
 const istPruef = (k) => PRUEF.includes(k);
 // Marken im gebauten Skript: Pakete vor dem Anlegen, Standorte hinten an LOCS. felder: { Region: 'feld: Wert, …' } überschreibt für einen Test
-const M1 = '// ---------- Aktive Region ----------', M2 = 'Object.values(LOCS).forEach((l) => { l.reg = ', M0 = 'const NEU = {};';
+const M1 = 'Object.keys(REGDEF).forEach((k) => { REGIONS[k] = REGDEF[k](REGIONS.sued); });', M2 = 'Object.values(LOCS).forEach((l) => { l.reg = ', M0 = 'const NEU = {};';
 const einbauen = (js, felder = {}) => {
   for (const m of [M0, M1, M2]) if (js.split(m).length !== 2) throw new Error('Prüfregionen: Marke im Skript nicht genau einmal gefunden: ' + m);
   const pak = PRUEF.map((k) => `REGDEF.${k} = (S) => ({ ...REGDEF.jp(S), wip: false, momente: [[60, 'Eins'], [150, 'Zwei'], [240, 'Drei'], [330, 'Vier']], n: '${k}', loc0: '${k}', g0: () => ({ ...REGDEF.lig(S).g0(), loc: '${k}' }), ${PAKET[k]}${felder[k] ? ', ' + felder[k] : ''} });`).join('\n');

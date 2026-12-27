@@ -616,6 +616,18 @@ wege: [
     craft_nest: ['シジュウカラにぴったりの大きさだね。'],
     fish_feed: ['ごはんは少しだけでいいよ。']
   },
+  nbPause: 27,
+  nachbarn: [
+    { id: 'sato', n: 'Sato-san (佐藤さん)', wer: 'Älterer Nachbar vom Ende des Wegs, teilt gern Saatgut', ab: 2, mag: ['d', 'n', 'g'], t: 'Sato-san legt viel Wert auf gepflegten Boden und kommt nur gelegentlich für ein kurzes Gespräch am Zaun vorbei.',
+      dank: [{ art: 'samen', k: 'd' }, { art: 'samen', k: 'i' }, { art: 'samen', k: 'g' }],
+      say: { gruss: ['こんにちは。いい畑になりましたね。', '今日は気持ちのいい風ですね。', '土がとてもいい色をしています。'], wunsch: ['もし余っていたら、大根かねぎを少し分けてもらえますか？', '小松菜が少しあると味噌汁にうれしいです。'], danke: ['ありがとうございます！今夜の夕飯が楽しみです。', '今度、うちの種をおすそ分けしますね。'] },
+      chr: { skin: 1, hair: 0, hairC: 4, glasses: 'rund', topArt: 'hemd', top: 3, pants: 'hose', pantsC: 1 } },
+    { id: 'yui', n: 'Yui (結衣)', wer: 'Nachbarin vom Bach, liebt Edamame und Erdbeeren', ab: 3, mag: ['y', 'U', 'R'], t: 'Yui geht abends gern am Bach entlang und freut sich über ein paar frische Schoten oder Beeren aus dem Dorf.',
+      dank: [{ art: 'samen', k: 'y' }, { art: 'samen', k: 'Q' }, { art: 'samen', k: 'M' }],
+      say: { gruss: ['こんにちは！いつもきれいに育てていますね。', '川の方から涼しい風がきますね。', 'また見に寄ってもいいですか？'], wunsch: ['枝豆かきゅうりが採れたら、少し分けてほしいです。', '甘いいちごがあったらうれしいな。'], danke: ['わあ、ありがとう！とても新鮮ですね。', 'お礼に花の種を置いておきますね。'] },
+      chr: { skin: 1, hair: 8, hairC: 0, topArt: 'tee', top: 2, pants: 'rock', pantsC: 0 } }
+  ],
+  erinnern: { satz: ['去年の{k}、今でも覚えていますよ。', 'あの{k}は本当においしかったですね。', 'また{k}が育つのを楽しみにしています。'], gericht: 'お料理', wort: { d: '大根', n: 'ねぎ', g: '小松菜', y: '枝豆', U: 'きゅうり', R: 'いちご' } },
   treeSay: { avocado: 'アボカドの木、', capulin: 'カプリンの木、', pfirsich: '桃の木、', maulbeere: '桑の木、', banane: 'バナナの木、', birne: '梨の木、', kirsche: 'さくらんぼの木、', zwetschge: 'すももの木、', kaki: '柿の木、', yuzu: '柚子の木、', ume: '梅の木、', apfel: 'りんごの木、' }, beetDe: { '大根 & 小松菜': 'Rettich & Senfspinat', '枝豆 & 紫蘇': 'Edamame & Shiso' }, bedSay: '{x}の畑、', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'のどがかわいてる。', cold: '花が寒そう。', bloom: '花が咲いてるよ！', heavy: '実が多すぎて重そう。', sick: '黒星病みたい。', ripe: '実が食べごろだよ！', dense: '枝が混みすぎてるね。' },
   moodLine: { dry: 'お水がほしいみたい。', hungry: 'お腹がすいてるかも。', sick: '元気がなさそう。', aphid: 'アブラムシがいるよ。', cold: '寒そうにしてる。', hurt: 'ナメクジにかじられてる。', pee: 'わんちゃんのにおいがする。', ripe: '食べごろだよ！' },

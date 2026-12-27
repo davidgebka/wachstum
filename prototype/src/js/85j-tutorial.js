@@ -87,7 +87,7 @@ const tutEnd = (done) => {
   if (st.tut == null) return;
   const last = st.tut.i >= tutWeg(st.tut.v).length - 1, kap = istKap(st.tut.v) && KAPITEL.find((k) => k[0] === st.tut.v); if (done || (last && !kap)) PROFILE.kap[kap ? kap[0] : 'start'] = 1; einmalZuletzt = performance.now() - 25000; // eine Viertelminute Ruhe, dann darf der nächste Zettel kommen
   st.tut = null; tutB = null; tutTxt = ''; tutWart = 0; figZeig();
-  if (!kap && (done || last) && st.speed === 0) setSpeed(1);
+  if (!kap && (done || last) && st.speed === 0) tempoSetz(1); // 1 = „Spielen“, nicht „Schnell“
   tutShow(); kennApply(); renderPanel(); save();
   if (kap) { if (done) toast('Geschafft: „' + kap[1] + '“'); } else toast(done || last ? 'Viel Freude im Garten!' : (stufenAn() ? '' : 'Alles ist frei. ') + 'Das Tutorial findest du jederzeit im Menü wieder.');
 };
@@ -137,8 +137,9 @@ document.addEventListener('click', (e) => {
 let kennQ = 0;
 new MutationObserver(() => { if (kennQ || (st.tut == null && !document.querySelector('.gesperrt,.kennZeig'))) return; kennQ = requestAnimationFrame(() => { kennQ = 0; kennApply(); }); }).observe(document.body, { childList: true, subtree: true });
 // Start: neues Spiel oder „Kurze Tour“ in Gärtnern. fresh: leere Beete Ende März, sonst der bepflanzte Garten wie er ist.
+const freshDay = () => (REG.jahrAb && REG.jahrAb !== 1 ? 10 : 80);
 const tutBegin = (fresh) => {
-  if (fresh) { CMD.fresh(); st.day = 80; st.seen = 80; lastDay = 80; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = beetN(b); }); }
+  if (fresh) { const fd = freshDay(); CMD.fresh(); st.day = fd; st.seen = fd; lastDay = fd; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = beetN(b); }); }
   st.tut = tutAt(0, fresh ? 'fresh' : undefined); st.t0 = [st.year, Math.floor(st.day)]; tutB = null; tutTxt = ''; czSkip = null; setSpeed(0);
   if (st.lvl !== 'garden') goGarden();
   updWheel(); refresh(true); tutShow(); save(); tab('plant');

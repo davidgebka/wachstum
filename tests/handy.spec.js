@@ -73,7 +73,7 @@ test('Rangfolge: Menü deckt die Schublade ab, Meldung steht oben, feste Knöpfe
   expect(m.y).toBeLessThanOrEqual(a.y + 2); expect(Math.abs(m.y + m.height - page.viewportSize().height)).toBeLessThan(3); expect([m.x, m.width]).toEqual([0, 393]);
   for (const s of ['#kurz', '#bubble', '#zentr', '#away']) await expect(page.locator(s)).toBeHidden();
   await expect.poll(async () => { const t = await r('#toast'); return t.y > n.y + n.height && t.y + t.height < m.y; }).toBe(true);
-  await page.tap('#objMenu .omX'); await expect(page.locator('.sideTabs')).toBeVisible(); await expect(page.locator('#away')).toBeVisible(); expect(errors).toEqual([]);
+  await page.tap('#objMenu .omX[data-o=x]'); await expect(page.locator('.sideTabs')).toBeVisible(); await expect(page.locator('#away')).toBeVisible(); expect(errors).toEqual([]);
 });
 test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo und Wetter; Tempo und Modus sind je ein Knopf, der nach unten aufklappt', async ({ page }) => {
   const errors = await open(page, { raffer: 4, stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox(), tempo = () => page.evaluate(() => window.__st.speed), ein = page.locator('#tempoEin'), feld = page.locator('#klapp'), wahl = async (i) => { await ein.tap(); await page.locator('#klapp [data-t="' + i + '"]').tap(); };

@@ -109,6 +109,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `nachbarn` | freiwillig | Feste Nachbarn (`28t-nachbarn.js`): wer sie sind, ab wie vielen Beeten sie kommen, was sie sich wünschen, was sie nach 1, 3 und 6 Geschenken mitbringen, was sie in der Landessprache sagen |
+| `nbPause` | freiwillig | Ruhezeit in Tagen zwischen zwei Nachbarwünschen (Standard: `NBPAUSE` = 9 Tage; ruhige Regionen nutzen 27) |
 
 ### Pflanzen
 | Feld | Pflicht | Bedeutung |
@@ -310,3 +311,4 @@ Geplante Regionen stehen in der [Roadmap](../11-roadmap.md#neue-regionen), Zahle
 | **Südisland** (`is`, 2030) | Garten unter Glas mit Erdwärme, Lampen und Strom; Hydroponik, Roboterarm | frische Kisten in der dunklen Zeit | Glashaus im Schnee, Basalt, rosa Licht, heißer Topf |
 | **New York** (`nyc`, 1970) | Schutt räumen und daraus Hochbeete mauern, Blei im alten Boden, Nachbarn mit Wünschen, Hydrant | den Block satt machen, Tisch am Zaun | Baulücke zwischen Ziegelwänden, belebter Gehweg, Wandbild, Tauben |
 | **Xochimilco** (`xoc`, 1490) | Inselbeete im See: Schlamm schöpfen als Dünger und Baustoff, Wasser von unten, Saatwürfel, neue Inseln und eigene Brücken | das Boot zum Markt beladen und tauschen | ockerfarbenes Ufer, geflochtene Ränder, Weiden, Strohhütte, Dampfbad, Boot |
+| **Widou Thiengoly** (`wid`, 1986, *wip: ausgeblendet*) | Trockenzeit-Bewässerung mit der Viehtränke teilen, Schlauchlecks, Harmattan-Wind | den Familiengarten durch die Trockenzeit bringen | Laterit-Sand, Wellblech/Akazie, runder Speicher, Esel & Rinder |

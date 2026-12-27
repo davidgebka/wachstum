@@ -28,11 +28,13 @@ test('Sterne haben eine Erklärung, Warnung und Rezepttipp tragen verschiedene Z
   const errors = await open(page, { stufe: 'cozy' });
   // im Testgarten ist alles belegt: ein Feld im Mai frei machen
   await page.evaluate(() => window.__api.focus(0)); await page.locator('.czCell').first().click(); await page.click('#secPlant [data-act=czClear]'); await page.click('#dlg [data-r="0"]');
-  await page.click('#secPlant [data-act=czPick]'); await expect(page.locator('#seedSheet .pkLeg')).toContainText('trägt hier reichlich');
+  await page.click('#secPlant [data-act=czPick]'); await expect(page.locator('#seedSheet .pkLeg')).toContainText('Drei Ideen');
   const all = page.locator('#seedSheet [data-act=czAll]'); if (await all.count()) await all.click();
+  await expect(page.locator('#seedSheet .pkLeg')).toContainText('trägt hier reichlich');
   const [b, r] = await page.evaluate(() => ['.pkB', '.pkR'].map((q) => { const e = document.querySelector('#seedSheet ' + q); return e && { z: e.querySelector('path').getAttribute('d'), f: getComputedStyle(e).color }; }));
   if (b && r) { expect(b.z).not.toBe(r.z); expect(b.f).not.toBe(r.f); }
   await page.click('#seedSheet .ssX'); await page.evaluate(() => window.__api.tx((o) => o.ACT.collAll()));
+  const tog = page.locator('#collToggleAll'); if (await tog.count()) await tog.click();
   await page.locator('#dlg li[data-ziel=folgefrei] .zielB').click(); await expect(page.locator('#dlg li[data-ziel=folgefrei]')).toContainText('laugt den Boden');
   expect(errors).toEqual([]);
 });
@@ -268,7 +270,7 @@ test.describe('Teil 3a B5 Dialoge', () => {
     const errors = await openCozy(page);
     await page.evaluate(() => window.__api.objOpen('heap'));
     await expect(page.locator('#objMenu .omHead b')).toBeVisible();
-    await page.click('#objMenu .omX');
+    await page.click('#objMenu .omX[data-o=x]');
     await expect(page.locator('#objMenu')).toBeHidden();
     await page.evaluate(() => window.__api.objOpen('heap'));
     await expect(page.locator('#objMenu')).toBeVisible();
@@ -440,7 +442,9 @@ test.describe('Teil 3b', () => {
     const errors = await openCozy(page);
     await page.evaluate(() => window.__api.goGarden()); await ruhe(page);
     await reiter(page, 'buecher');
-    for (const a of ['nbuch', 'jour', 'rot', 'shop']) { await page.click('#secPlant [data-act=' + a + ']'); expect(await dlgOpen(page), a).toBe(true); await page.keyboard.press('Escape'); }
+    for (const a of ['nbuch', 'jour']) { await page.click('#secPlant [data-act=' + a + ']'); expect(await dlgOpen(page), a).toBe(true); await page.keyboard.press('Escape'); }
+    await page.click('#secPlant details.tischD summary');
+    for (const a of ['rot', 'shop']) { await page.click('#secPlant [data-act=' + a + ']'); expect(await dlgOpen(page), a).toBe(true); await page.keyboard.press('Escape'); }
     await bauen(page, 'Beete & Gartengröße bearbeiten');
     await ruhe(page);
     expect(await page.evaluate(() => window.__st.gedit)).toBe(true);
@@ -638,7 +642,7 @@ test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen',
   // nach dem Umsetzen steht die Figur am Haufen: am Rand antippen
   await tapFor(page, g.heap.x + 0.3, g.heap.z - 0.3, 0.6, 'Komposthaufen');
   await expect(page.locator('#objMenu')).toBeVisible();
-  await page.locator('#objMenu .omX').click();
+  await page.locator('#objMenu .omX[data-o=x]').click();
   await expect(page.locator('#objMenu')).toBeHidden();
   expect(errors).toEqual([]);
 });

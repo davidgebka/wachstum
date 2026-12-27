@@ -6,7 +6,7 @@
 const WID_ALLE = (L, t) => Object.fromEntries(L.map((k) => [k, t]));
 const widBaum = (art, v, ul, x, z) => { const t = maulbeere0(), J = JSON.parse(JSON.stringify(t.s).replace(/"weiss"/g, JSON.stringify(v))); return Object.assign(t, { art, v, ul, x, z, s: J }); };
 REGDEF.wid = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'Ferlo', gardenName: 'Widou Thiengoly', loc0: 'widou',
+  ...S, wip: true, ownLook: true, n: 'Ferlo', gardenName: 'Widou Thiengoly', loc0: 'widou',
   jahr: 2010, jahrAb: 7, nordjahr: true, startTag: 1, welt: 'westafrika',
   robo: {}, sorten: undefined, wild: undefined,
   can: { lawn: false, power: false, tap: false },
@@ -211,6 +211,7 @@ REGDEF.wid = (S) => ({
     { d: 140, n: 'Tabaski', gross: true, bau: ['tafel', 'laternen'], farben: ['creme', 'zinnober', 'indigo'], t: 'Die Großfamilie trifft sich, es wird geteilt und bis in den Abend erzählt.', say: 'Bisimilla! Joodo!', dank: 'Mi haarii.' },
     { d: 215, n: 'Großer Teiltag', bau: ['wimpel', 'melonen'], farben: ['ocker', 'maigruen'], t: 'Zwiebeln, Kohl und Tomaten sind reif: Jede Frau nimmt ihren gleichen Korb mit.', say: 'Un panier pour chacune.' }
   ],
+  nbPause: 9,
   nachbarn: [
     { id: 'kumba', n: 'Kumba', wer: 'Vorsitzende der Montagsgruppe, zählt die Körbe', ab: 0, mag: ['à', 'Z', 'T', 'ô'], t: 'Sie hält die Gruppe zusammen und achtet darauf, dass jeder Korb gleich voll ist.',
       dank: [{ art: 'samen', k: 'à' }, { art: 'samen', k: 'Z' }, { art: 'samen', k: 'T' }],
@@ -358,7 +359,7 @@ REGDEF.wid = (S) => ({
     erdnuesse: [['400 g Erdnüsse (ungeschält oder roh)', '1 Limette', '1 Prise Salz', '1 kleiner Chili nach Geschmack'], ['Erdnüsse in einer trockenen Pfanne unter Rühren goldbraun rösten.', 'Warm mit Salz und fein gehacktem Chili mischen.', 'Mit Limettensaft beträufeln und gemeinsam knabbern.'], 'https://www.alimenterre.org/system/files/2024-10/RECETTES%20CUISINE%20version%20revue.pdf']
   },
   // 159/159 SAYS: 18 bestätigte Pulaar-Sätze (Peace Corps 1987) + Französisch (mit mehreren Varianten)
-  moodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', hot: 'hannde ne wuli.', wet: 'trop d’eau.', hungry: 'a faim de fumier.', weedy: 'trop d’herbes.', lush: 'bien vert !', ripe: 'prêt à cueillir !' },
+  moodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', hot: 'hannde ne wuli.', wet: 'trop d’eau.', hungry: 'a faim de fumier.', sick: 'a besoin de soin.', aphid: 'a des pucerons.', hurt: 'est grignotée.', pee: 'sent le chien.', weedy: 'trop d’herbes.', lush: 'bien vert !', ripe: 'prêt à cueillir !' },
   treeMoodLine: { dry: 'ndiyam alaa.', cold: 'hannde ene jaangi.', bloom: 'en fleurs !', heavy: 'lourd de fruits.', sick: 'a besoin de soin.', ripe: 'les fruits sont mûrs !', dense: 'besoin de lumière.' },
   treeSay: { mango: 'Le manguier', orange: 'L’oranger', jujube: 'Le jujubier', limette: 'Le citronnier' },
   bedSay: '{x}',

@@ -122,7 +122,7 @@ const zielDazu = (...L) => L.forEach((g) => { if (!GOALS.some((q) => q[0] === g[
 if (REG.schutt) zielDazu(['schutt1', 'Erste Karre', 'Eine Karre Schutt weggeräumt', 'garten'], ['schuttweg', 'Freie Fläche', 'Den ganzen Schutt weggeräumt', 'garten']);
 if (REG.sorten) zielDazu(['sam1', 'Eigene Samen', 'Samen einer alten Sorte geerntet', 'garten'], ['samgeb', 'Weitergereicht', 'Ein Tütchen im Dorf verschenkt', 'garten'], ['sicher', 'Gesichert', 'Eine alte Sorte wächst in drei anderen Gärten', 'garten'], ['dorf', 'Das ganze Dorf', 'In jedem Garten im Dorf wächst eine Sorte von dir', 'garten']);
 if (REG.altboden) zielDazu(['hochbeet', 'Aus Trümmern gebaut', 'Ein Hochbeet aus Ziegeln und Brettern gebaut', 'garten']);
-if (REG.nachbarn) zielDazu(['nachbar1', 'Über den Zaun', 'Jemandem aus der Nachbarschaft Ernte geschenkt', 'garten'], ['nachbarn', 'Ein ganzer Block', 'Alle Nachbarn mindestens einmal beschenkt', 'garten']);
+if (REG.nachbarn) { zielDazu(['nachbar1', 'Über den Zaun', 'Jemandem aus der Nachbarschaft Ernte geschenkt', 'garten']); if (REG.nachbarn.length >= 3) zielDazu(['nachbarn', 'Ein ganzer Block', 'Alle Nachbarn mindestens einmal beschenkt', 'garten']); }
 if (((REG.gelaende || {}).strasse || {}).hydrant != null) zielDazu(['hydrant', 'Wasser marsch', 'Die Fässer am Hydranten gefüllt', 'garten'], ['bombe', 'Grüne Kugel', 'Eine Samenbombe geworfen', 'garten']);
 // Ziele, für die in dieser Region etwas fehlt, gibt es nicht (28a-gibt.js); dieselbe Tabelle prüft die Pakete (check-regions.js)
 const ZIELBRAUCHT = { tonne: 'speicher', tonne2: 'speicher', katze: 'katzen', baum: 'baeume', schnitt: 'baeume', duenn: 'baeume', obst1: 'baeume', veredelt: 'baeume', familie: 'baeume', mauerbiene: 'baeume', hecke: 'hecken', igel0: 'igel', igel: 'igel', winterfest: 'igel' };
@@ -143,7 +143,12 @@ const mintSpread = (y) => {
 const checkDaily = (d) => {
   if (!SIM) return;
   const hk = harvestByK(cells, NSTART, d), tot = Object.values(hk).reduce((s, v) => s + v, 0);
-  Object.keys(hk).forEach((k) => { if (CROP[k] && hk[k] > 0.02) { if (!st.seeds[k]) { st.seeds[k] = st.year; toast('Neu in deiner Samensammlung: ' + nmK(k)); } else { st.seedGen = st.seedGen && typeof st.seedGen === 'object' ? st.seedGen : {}; const g = st.seedGen[k] || [st.seeds[k], 1]; if (st.year > g[0]) st.seedGen[k] = [st.year, g[1] + 1]; } } });
+  const ownHk = {}, ownL = typeof ownPicks === 'function' ? ownPicks().filter((p) => (p.y || Y0) === st.year) : [];
+  ownL.forEach((p) => { ownHk[p.k] = (ownHk[p.k] || 0) + p.kg; });
+  const ownTot = Object.values(ownHk).reduce((s, v) => s + v, 0);
+  const ownAct = (ts) => ACTS.some((e) => !e.nb && ts.includes(e.t));
+  const ownAny = ownTot > 0.01 || ACTS.some((e) => !e.nb && (e.y || Y0) === st.year);
+  Object.keys(ownHk).forEach((k) => { if (CROP[k] && ownHk[k] > 0.02) { if (!st.seeds[k]) { st.seeds[k] = st.year; toast('Neu in deiner Samensammlung: ' + nmK(k)); } else { st.seedGen = st.seedGen && typeof st.seedGen === 'object' ? st.seedGen : {}; const g = st.seedGen[k] || [st.seeds[k], 1]; if (st.year > g[0]) st.seedGen[k] = [st.year, g[1] + 1]; } } });
   { const b0 = st.beob && typeof st.beob === 'object' ? st.beob : (st.beob = {}), di = dI(d);
     if (!b0.blight && cells.some((c) => c.hs[di] > 0.03)) b0.blight = st.year;
     if (!b0.drought && cells.some((c) => wAt(c, d) < 0.28)) b0.drought = st.year;
@@ -153,25 +158,36 @@ const checkDaily = (d) => {
     if (!e0.bluete && cells.some((c) => blooms(c, d))) { e0.bluete = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erste Blüte des Jahres im Garten.' }); }
     if (!e0.regen && WX.rain[di] >= 3) { e0.regen = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erster kräftiger Regen des Jahres.' }); }
     if (!e0.frost && WX.tmin[di] < 0) { e0.frost = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erster Frosttag des Jahres.' }); }
-    if (!e0.beere && tot > 0.02) { e0.beere = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erste eigene Ernte des Jahres.' }); } }
-  cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k]) st.seeds[p.k] = st.year; }));
-  if (tot > 0.05) goal('ernte1'); if ((hk.T || 0) > 0.05) goal('tomate'); if (tot >= 10) goal('kg10'); if (tot >= 40) goal('kg40');
-  const dd = dI(d); if (d > seas('tonneZielVon') && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd]) goal('tonne');
-  // aus dem Modell zählen, nicht aus dem Bild: das hängt an Ansicht und Zeitpunkt
-  if (cells.filter((c) => blooms(c, d)).length >= 6) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog) goal('igel'); if (titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) goal('meisen');
+    if (!e0.beere && tot > 0.02) { e0.beere = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Erste Ernte reif im Garten.' }); }
+    if (!e0.igel && st.hedgehog) { e0.igel = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Ein Igel war heute im Garten unterwegs.' }); }
+    if (!e0.meisen && titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) { e0.meisen = d; JOUR.push({ t: 'note', y: st.year, d, txt: 'Meisen ziehen Junge im Nistkasten auf.' }); } }
+  if (ownAny) cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k] && ownAct(['plant', 'water', 'comp'])) st.seeds[p.k] = st.year; }));
+  if (ownTot > 0.05) goal('ernte1'); if ((ownHk.T || 0) > 0.05) goal('tomate'); if (ownTot >= 10) goal('kg10'); if (ownTot >= 40) goal('kg40');
+  const dd = dI(d); if (d > seas('tonneZielVon') && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd] && (ownAct(['water']) || !!GARD.tank2)) goal('tonne');
+  // aus dem Modell zählen, nur wenn die Person auch selbst etwas im Garten getan hat (D4)
+  if (cells.filter((c) => blooms(c, d)).length >= 6 && ownAny) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog && (GARD.pile || ownAct(['pile']))) goal('igel'); if (titsOn() && d >= seas('brutVon') && d <= seas('brutBis') && (GARD.nest || ownAct(['nest']))) goal('meisen');
   if (Object.keys(st.seeds).length >= 8) goal('samen');
-  if (thRinnen().length) goal('gh_rinne'); if (BEDS.some((b) => b.arm)) goal('gh_arm'); if (ACTS.some((e) => e.t === 'hummel')) goal('gh_hummel');
-  if (d >= seas('winterfestVon') && winterList(d).every((x) => x[1])) goal('winterfest');
-  // Obstbäume: erste Ernte, angewachsene Veredlung, Familienbaum, Reiserbank
-  if (fruitTo(d) > 0.2) goal('obst1');
+  if (thRinnen().length) goal('gh_rinne'); if (BEDS.some((b) => b.arm)) goal('gh_arm'); if (ACTS.some((e) => !e.nb && e.t === 'hummel')) goal('gh_hummel');
+  if (d >= seas('winterfestVon') && winterList(d).every((x) => x[1]) && ownAny) goal('winterfest');
+  // Obstbäume: erste eigene Ernte, angewachsene Veredlung, Familienbaum, Reiserbank
+  const obstKs = typeof OBST !== 'undefined' ? new Set(Object.values(OBST).map((o) => o.k)) : null;
+  if (ownL.some((p) => obstKs && obstKs.has(p.k))) goal('obst1');
   GARD.trees.forEach((t) => { const r = TSIM[t.id]; if (!r) return; const okG = r.graft.filter((q) => q.ok && q.show <= d); if (okG.length) goal('veredelt'); const vs = new Set(t.s.G.filter((g) => g.L > 0.2).map((g) => g.v)); okG.forEach((q) => vs.add(q.v)); if (vs.size >= 3) goal('familie'); vs.forEach((v) => { if (!st.reiser[v]) st.reiser[v] = st.year; }); });
 };
+let collShowAll = false;
 const collAll = () => {
   const ks = ORDALL.filter((k) => CROP[k] && kultListe().includes(k)), got = ks.filter((k) => st.seeds[k]);
-  let h = '<div class="kicker">' + got.length + ' von ' + ks.length + ' Kulturen · ' + Object.keys(st.goals).length + ' von ' + GOALS.length + ' Zielen</div><h2 id="dlgT">Samensammlung und Ziele</h2><div class="seeds">';
-  ks.forEach((k) => { const has = st.seeds[k], gen = has && st.seedGen && st.seedGen[k] ? st.seedGen[k][1] : 1, c = CROP[k], w = WIN[k]; h += '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><b>' + (has ? c.n : '???') + '</b>' + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>Licht: ' + (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten') + '</span><span>' + (SEEDNOTE[k] || '') + '</span>' + (VAR[k] ? '<span class="vnote">Neue Sorten: ' + VAR[k].map((v) => v.n.replace(/^[^‚]*‚|‘$/g, '')).join(', ') + '</span>' : '') + '<em>' + (gen > 1 ? 'Eigene Saat · ' + gen + '. Gen.' : 'seit ' + has) + '</em>' : '<span>noch nicht geerntet</span>' + (VAR[k] ? '<span>Die Samentüte bringt ' + VAR[k].length + ' neue ' + (VAR[k].length > 1 ? 'Sorten' : 'Sorte') + '</span>' : '')) + '</div>'; });
-  h += '</div><div class="btnrow"><button class="btn ghost" data-act="gaeste">Aus deinen anderen Gärten</button></div>' + reiserBank() + '<h3>Ziele</h3><ul class="czQ ch">' + GOALS.map((g) => czGoalLi(g[0])).join('') + '</ul>';
-  modal(h);
+  const lay = st.year === Y0 && !collShowAll;
+  const showKs = lay ? got : ks;
+  const chIds = typeof CZCH !== 'undefined' && typeof czChapter === 'function' ? (CZCH[czChapter(st.day)] || ['', []])[1].filter((id) => typeof czGoal === 'function' && czGoal(id)) : [];
+  const showGs = lay ? [...new Set(chIds.concat(Object.keys(st.goals)))].map((id) => GOALS.find((g) => g[0] === id)).filter(Boolean) : GOALS;
+  let h = '<div class="kicker">' + got.length + ' von ' + ks.length + ' Kulturen · ' + Object.keys(st.goals).length + ' von ' + GOALS.length + ' Zielen</div><h2 id="dlgT">Samensammlung und Ziele</h2>';
+  if (lay) h += '<div class="note">Im ersten Jahr zeigen wir deine entdeckten Kulturen und die Ziele dieses Abschnitts. Alles andere liegt bereit.</div>';
+  h += '<div class="seeds">';
+  showKs.forEach((k) => { const has = st.seeds[k], gen = has && st.seedGen && st.seedGen[k] ? st.seedGen[k][1] : 1, c = CROP[k], w = WIN[k]; h += '<div class="seed' + (has ? '' : ' no') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><b>' + (has ? c.n : '???') + '</b>' + (has ? '<span>' + FAM[k] + ' · ' + (isPerennial(k) ? 'mehrjährig' : (SOWN[k] ? 'Aussaat ' : 'Pflanzung ') + fmt(w[0]) + '–' + fmt(w[1])) + '</span><span>Licht: ' + (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten') + '</span><span>' + (SEEDNOTE[k] || '') + '</span>' + (VAR[k] ? '<span class="vnote">Neue Sorten: ' + VAR[k].map((v) => v.n.replace(/^[^‚]*‚|‘$/g, '')).join(', ') + '</span>' : '') + '<em>' + (gen > 1 ? 'Eigene Saat · ' + gen + '. Gen.' : 'seit ' + has) + '</em>' : '<span>noch nicht geerntet</span>' + (VAR[k] ? '<span>Die Samentüte bringt ' + VAR[k].length + ' neue ' + (VAR[k].length > 1 ? 'Sorten' : 'Sorte') + '</span>' : '')) + '</div>'; });
+  h += '</div>' + (lay && !showKs.length ? '<div class="note">Sobald du deine erste Pflanze erntest, erscheint sie hier.</div>' : '');
+  h += '<div class="btnrow">' + (lay ? '<button class="btn ghost" id="collToggleAll">Alle ' + ks.length + ' Sorten und ' + GOALS.length + ' Ziele</button>' : '') + '<button class="btn ghost" data-act="gaeste">Aus deinen anderen Gärten</button></div>' + reiserBank() + '<h3>' + (lay ? 'Ziele dieses Abschnitts' : 'Ziele') + '</h3><ul class="czQ ch">' + showGs.map((g) => czGoalLi(g[0])).join('') + '</ul>';
+  modal(h, (el) => { const b = el.querySelector('#collToggleAll'); if (b) b.onclick = () => { collShowAll = true; collAll(); }; });
 };
 ACT.coll = () => (isCozy() ? czColl() : collAll());
 ACT.collAll = () => collAll();

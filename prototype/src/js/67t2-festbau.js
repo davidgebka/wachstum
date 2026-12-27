@@ -51,7 +51,7 @@ const festMitTafel = () => { const f = festHeute(); return !!(f && f.bau && f.ba
 const festTafel = () => (!STR || st.roots ? null : blockfest() ? festTisch() : festMitTafel() ? { x: tischX() + (strX('tor') < 0 ? 2.8 : -2.8), z: strZ() + STR.gehweg * 0.68, l: 3, y: -0.02 } : null);
 const festVoll = () => !!festTafel(), festKostuem = () => { const f = festHeute(); return !!(f && f.kostuem); };
 // Ort des Fests für Bild und Abend
-const festPlatz = () => festTafel() || (STR ? { x: tischX(), z: tischZ(), l: tischDa() ? tischG().l : 1.1, y: -0.02 } : null);
+const festPlatz = () => festTafel() || (STR ? { x: tischX(), z: tischZ(), l: tischDa() ? tischG().l : 1.1, y: -0.02 } : { x: 0, z: Math.min(GARD.lawn.d * 0.25, 2.2), l: 1.8, y: 0 });
 const festSchmuckTick = (t) => {
   const f = st.roots ? null : festHeute(), K = REG.geschichte && !st.roots ? REG.geschichte.kapitel.slice(0, st.gesch.k) : [], d = Math.floor(st.day), A = GARD.lawn, zeit = K.length > 2 ? Math.floor(d / 20) : 0, key = [A.w, A.d, st.roots, f && f.d, K.length, zeit, GARD.name, STR && tischDa() ? GARD.tisch.s : 0].join();
   if (key !== schmuckK) {

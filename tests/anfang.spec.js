@@ -22,17 +22,21 @@ test('Begrüßung nennt Ziel und Jahr, die Uhr steht bei den Fragen, das Tutoria
   await expect(page.locator('#coach')).toContainText('der Garten gehört dir'); await expect(page.locator('#coachX')).toHaveCount(0);
   await page.click('#coachOk');
   await expect(page.locator('#coach')).toBeHidden();
-  expect(await page.evaluate(() => [window.__st.tut, window.__st.mode])).toEqual([null, 'cozy']);
+  expect(await page.evaluate(() => [window.__st.tut, window.__st.mode, window.__st.speed])).toEqual([null, 'cozy', 0.05]); // „Spielen“: 20 Sekunden je Tag, nicht „Schnell“
   expect(errors).toEqual([]);
 });
 
-test('Startfragen: Gärtnern oder Zuschauen, alles andere kommt später; Zuschauen startet im Garten ohne Tutorial', async ({ page }) => {
-  const errors = await open(page, { keepTour: true, before: frisch });
+test('Startfragen: Gärtnern oder Planen als gleichwertige Türen; Zuschauen schaltet sich nach aktivem Spielen frei (E45 #1b/#3)', async ({ page }) => {
+  const errors = await open(page, { keepTour: true, stufen: true, before: frisch });
   await page.waitForSelector('.tourPick [data-m=cozy]');
   await expect(page.locator('.tourPick [data-m]')).toHaveCount(2);
-  await page.click('.tourPick [data-m=watch]');
+  await expect(page.locator('.tourPick [data-m=plan]')).toBeVisible();
+  await expect(page.locator('.tourPick [data-m=watch]')).toHaveCount(0);
+  await page.click('.tourPick [data-m=plan]');
   await expect(page.locator('#tour')).toBeHidden();
-  expect(await page.evaluate(() => [window.__api.stufe(), window.__st.tour, window.__api.tut().tut])).toEqual(['watch', 1, null]);
+  expect(await page.evaluate(() => [window.__api.stufe(), window.__st.tour, window.__api.tx((o) => o.watchFrei())])).toEqual(['plan', 1, false]);
+  await page.evaluate(() => window.__api.tx((o) => { o.ACTS.push({ t: 'water', b: o.BEDS[0].id, d: 100, y: o.st.year }, { t: 'comp', b: o.BEDS[0].id, d: 101, y: o.st.year }, { t: 'weed', b: o.BEDS[0].id, d: 102, y: o.st.year }); }));
+  expect(await page.evaluate(() => window.__api.tx((o) => o.watchFrei()))).toBe(true);
   expect(errors).toEqual([]);
 });
 
@@ -112,7 +116,7 @@ test('Tutorial: alter Spielstand und Profil ohne Tutorialfeld gelten als „alle
 test('Tutorial: findet ein Element über seine Kennung, auch wenn es im DOM verschoben wurde', async ({ page }) => {
   const errors = await open(page);
   await stufe(page, 'cozy');
-  expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ parent: 'wetterZ' });
+  expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ parent: 'modeSplit' });
   // der Knopf zieht um: in ein ganz anderes Element
   await page.evaluate(() => { const d = document.createElement('div'); d.id = 'umzug'; document.body.appendChild(d); d.appendChild(document.querySelector('#modeSeg [data-m=plan]')); });
   expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ m: 'plan', parent: 'umzug' });

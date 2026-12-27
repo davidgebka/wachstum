@@ -473,7 +473,7 @@ const rechneJahr = (o) => {
   list.forEach((c, q) => {
     for (let d = 0; d < NSTART; d++) { ns[q][d] = ns[q][NSTART]; ws[q][d] = ws[q][NSTART]; }
     Object.assign(c, { ns: ns[q], nst: nst[q], ws: ws[q], wst: wst[q], ls: ls[q], hs: hs[q], sd: sd[q], us: us[q], vig: vig[q], rl: LT.get(c), yf: yf[q] });
-    c.ys = pa[q].map((A, i) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf, wk: c.plan[i].wq ?? 1, rk: A.rk, he: A.he, al: dauerF(c.plan[i]), wa: waldHemm(c, c.plan[i]), fo: formErtrag(c, c.plan[i]), ma: maisF(c, c.plan[i]), bo: altF(c.b, c.plan[i].k) } : null));
+    c.ys = pa[q].map((A, i) => (A.w > 0 ? { n: A.sn / A.w, w: A.sw / A.w, nw: 0.15 + 0.85 * A.s / A.w, l: A.l / A.lw, h: A.hw ? A.h / A.hw : 1, s: A.est != null ? A.est : 1, r: A.rot, hr: herkRot(c.plan[i], A.rot), p: A.sp, room: A.room, a: A.af, po: A.pf, bi: A.bf, wk: c.plan[i].wq ?? 1, vy: c.plan[i].vy || 1, jf: jaucheF(c, c.plan[i]), gf: geizF(c, c.plan[i]), rk: A.rk, he: A.he, al: dauerF(c.plan[i]), wa: waldHemm(c, c.plan[i]), fo: formErtrag(c, c.plan[i]), ma: maisF(c, c.plan[i]), bo: altF(c.b, c.plan[i].k) } : null));
   });
   if (!dry) beds.forEach((b, bi) => { b._ap = apS[bi]; b._ld = ldS[bi];
   });

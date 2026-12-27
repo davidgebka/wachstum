@@ -444,7 +444,7 @@ test('Empfehlung pflanzen: in jedem Garten übers Jahr passende Mischungen, ohne
 
 test('Beet: Pflege steht in drei Stufen mit Grund, Übriges hinter „Mehr“', async ({ page }) => {
   const errors = await open(page, { stufe: 'cozy' });
-  await page.evaluate(() => window.__api.tx((o) => { o.st.day = 150; o.runSim(); window.__api.focusBed(0); })); if (await page.locator('[data-act=kurzAuf]').count()) await page.locator('[data-act=kurzAuf]').first().click();
+  await page.evaluate(() => window.__api.tx((o) => { o.st.day = 150; o.runSim(); window.__api.focusBed(0); })); if (await page.locator('[data-act=kurzAuf]:visible').count()) await page.locator('[data-act=kurzAuf]:visible').first().click();
   const feld = page.locator('#secPlant'), mehr = feld.locator('.czMehr'); await expect(mehr).toBeVisible(); const vor = await feld.locator('.czAct').count();
   await mehr.click(); expect(await feld.locator('.czAct').count()).toBeGreaterThan(vor); await expect(feld.locator('.czGut, .czActs.noetig').first()).toBeVisible();
   expect(errors).toEqual([]);

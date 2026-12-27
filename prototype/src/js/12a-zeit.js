@@ -1,7 +1,7 @@
 // ---------- Was es wann und wo gab (Etappe R, E33) ----------
 // Regel (docs/regionen/REGELWERK.md, 5): Ort und Jahr zählen zusammen. Jede Region nennt REG.jahr und REG.welt, der Katalog ein „gibt es ab“:
 //   eine Zahl = überall ab diesem Jahr (Technik) · { gegend: Jahr, …, alle: Jahr } = je Weltgegend, alle = überall sonst · 0 = seit alter Zeit
-// Fehlt die Weltgegend, gab es das Ding dort nicht; tests/check-regions.js meldet die Lücke für jede spielbare Region.
+// Fehlt die Weltgegend im Katalog, gilt zur Laufzeit „ja“ (damit nichts versehentlich verschwindet); tests/check-regions.js meldet die Lücke für jede spielbare Region.
 // Was es nicht gab, taucht in keiner Auswahl auf. Was schon im Garten steht (alter Spielstand), bleibt stehen.
 // Für Kleidung gilt dasselbe (David, 26.12.2026, „Brille zb“): Auch der Figureneditor zeigt nur, was es dort gab (zeitKleid, kleidZeit).
 // Quellen und was davon geschätzt ist: docs/modell.md, „Zeit“. Jahre heißen „spätestens“: Sie sperren nur das Unmögliche.

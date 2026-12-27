@@ -123,6 +123,7 @@ wege: [
   feigePacken: true,
   pacht: { kurz: 'ein Dollar im Monat.', t: 'Die Stadt New York verpachtet das Grundstück an die Gärtnerinnen und Gärtner vom Block, für einen Dollar im Monat. Alle Nachbarn haben unterschrieben. Einen solchen Vertrag hat es in dieser Stadt noch nie gegeben.' },
   schutt: { karre: [20, 2], tag: 3 },
+  nbPause: 9,
   nachbarn: [
     { id: 'rosa', n: 'Doña Rosa', wer: 'Großmutter im Haus dahinter, an der Feuerleiter', fenster: 'oma', ab: 0, isst: ['sofrito', 'habichuelas', 'frittata'], mag: ['ù', 'é', 'I', 'T'], t: 'Sie ist in Ponce auf Puerto Rico aufgewachsen und kocht für das halbe Haus. Auf ihrer Feuerleiter stehen Töpfe mit Kräutern.',
       dank: [{ art: 'samen', k: 'ù' }, { art: 'mat', z: 20, b: 6 }, { art: 'kabel' }],

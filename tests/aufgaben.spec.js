@@ -44,7 +44,7 @@ test('Der Rundgang lässt Ernten und Säen übrig und mäht mit; in „Planen“
   // hohe Wiese: gehört dazu und wird nach den anderen Stationen gemäht
   await page.evaluate(() => window.__api.tx((o) => { o.MEAD.cut.fill(-400); }));
   await expect(page.locator('.czCard.mow')).toBeVisible({ timeout: 15000 });
-  await page.click('.czRund'); await expect(page.locator('#toast')).toContainText('wird gemäht');
+  await page.click('.czRund'); await expect(page.locator('#toast')).toContainText(/Runde gestartet|wird gemäht/);
   await amZiel(page, () => window.__api.life().mow != null); // erst die anderen Stationen, dann das Gras
   await page.evaluate(() => window.__api.uiMode('plan'));
   expect((await arten()).some((a) => /^harvest/.test(a))).toBe(true);
@@ -103,18 +103,17 @@ test('Rundgang erledigt die kleinen Pflichten auf einmal, Entscheidungen bleiben
   await expect(page.locator('.czRund')).toBeVisible(); await expect(page.locator('#secPlant')).toContainText('Das machst du selbst'); // Pflege und eigene Entscheidungen stehen getrennt
   const before = await page.evaluate(() => window.__api.rg().length);
   expect(before).toBeGreaterThan(1);
-  const a0 = await page.evaluate(() => window.__api.tx((o) => o.TACTS.length));
+  const a0 = await page.evaluate(() => window.__api.tx((o) => o.ACTS.length + o.TACTS.length));
   const k0 = await page.evaluate(() => window.__st.pick.length);
   await page.click('.czRund');
   await ruhe(page);
-  expect(await page.evaluate(() => window.__api.rg().length)).toBe(0);
+  await expect(page.locator('#toast')).toContainText(/Runde gestartet.*Für dich bleib/, { timeout: 15000 });
   // seit Etappe X (E30) bleibt das Ernten in „Gärtnern“ beim Spieler: Der Korb ist wie vorher, die reifen Beete stehen weiter auf der Liste
   expect(await page.evaluate(() => window.__st.pick.length)).toBe(k0);
   await expect(page.locator('[data-act=czDo][data-a=harvest]').first()).toBeVisible();
-  expect(await page.evaluate(() => window.__api.tx((o) => o.TACTS.length))).toBeGreaterThan(a0);
+  await expect.poll(() => page.evaluate(() => window.__api.tx((o) => o.ACTS.length + o.TACTS.length)), { timeout: 40000 }).toBeGreaterThan(a0);
   // Schnitt am Baum ist eine Entscheidung und bleibt stehen
   expect(await page.evaluate(() => window.__api.tx((o) => o.TACTS.filter((e) => e.t === 'cut' && e.y === window.__st.year && e.d === 175).length))).toBe(0);
-  await expect(page.locator('#toast')).toContainText(/Handgriffe erledigt.*Für dich bleib/, { timeout: 15000 });
   // die Figur zeigt die Stationen nacheinander
   await page.waitForFunction(() => window.__fig().n > 0, null, { timeout: 8000 });
   expect(errors).toEqual([]);
@@ -188,6 +187,7 @@ test('Wiese wächst, Mähen kürzt sie, Laufen tritt Pfade, die Rechnung bleibt 
   const m0 = (await life(page)).meadow; expect(m0).toBeGreaterThan(0.55);
   await expect(page.locator('.czCard.mow [data-act=czMow]')).toBeVisible();
   await page.click('.czCard.mow [data-act=czMow]');
+  await page.click('#dlg [data-fk=a]');
   expect((await life(page)).mow).toBeGreaterThan(2);
   // Die Figur mäht in Echtzeit, die ganze Wiese dauert Minuten: hier bleibt nur ein Streifen hoch (die ersten Bahnen), der Rest gilt als gemäht
   const hoch = await page.evaluate(() => window.__api.tx((o) => {

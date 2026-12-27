@@ -7,16 +7,12 @@ const WELT_REG = [
   { k: 'jp', local: '東北', de: 'Tōhoku', land: 'Japan', status: 'gebaut', lat: 39.7, lon: 141.1, lx: 1372, ly: 280, al: 'end', note: 'Bergdorf-Garten mit Bambuszaun, Kaki/Yuzu/Ume, Tsuyu-Regenzeit, Schneewinter und Onigiri-Tee-Pause.' },
   { k: 'is', local: 'Suðurland', de: 'Südisland', land: 'Island', status: 'gebaut', lat: 64.1, lon: -21.9, lx: 656, ly: 118, al: 'end', pal: ['#d9e5ec', '#7c96a8', '#e8e6e0', '#485058', '#c46f3b'], note: 'Gewächshaus mit Erdwärme, Lüftung und Pflanzenlicht im dunklen Winter.' },
   { k: 'nyc', local: 'New York', de: 'New York', land: 'USA', status: 'gebaut', lat: 40.7, lon: -74.0, lx: 422, ly: 282, al: 'end', pal: ['#d8dee2', '#7d8a93', '#d9ccb8', '#4f463d', '#b85c3e'], note: 'Baulücke in der Lower East Side: Schutt räumen, Hochbeete mauern und den ganzen Block versorgen.' },
-  { k: 'lev', local: 'بلاد الشام', de: 'Levante', land: 'Syrien', jahr: 1010, status: 'geplant', lat: 34.03, lon: 36.73, lx: 1016, ly: 348, al: 'start', pal: ['#e3ebe4', '#8f9b78', '#ead7b4', '#6e5638', '#a85232'], note: 'Syrisch-orthodoxer Klostergarten bei an-Nabk: Mauern, Zisterne, Heilkräuter und Kanalwasser an festen Tagen.' },
-  { k: 'ke', local: 'Kenya ya Kati', de: 'Zentralkenia', land: 'Kenia', jahr: 2070, status: 'geplant', lat: -1.3, lon: 36.8, lx: 1016, ly: 526, al: 'start', pal: ['#e9e4d3', '#9e8c6b', '#d9bc8e', '#5a4332', '#b34c2e'], note: 'Ein Garten der Zukunft: Solardächer, Pflanztürme und Regenwasser für die ganze Nachbarschaft.' },
-  { k: 'kl', local: 'കേരളം', de: 'Kerala', land: 'Indien', jahr: 1960, status: 'geplant', lat: 10.0, lon: 76.3, lx: 1188, ly: 484, al: 'start', pal: ['#d4e6e4', '#5c9382', '#c8d6a8', '#4e3c28', '#c45b2c'], note: 'Mehrstöckiger Agroforst-Hausgarten mit Kokospalme, Banane und Pfeffer.' },
   { k: 'xoc', local: 'Xochimilco', de: 'Xochimilco', land: 'Mexiko', status: 'gebaut', lat: 19.3, lon: -99.1, lx: 318, ly: 430, al: 'end', pal: ['#cfe4e2', '#4f8b7a', '#c9d6b2', '#3d3328', '#d47c2a'], note: 'Beetstreifen im See: Schlamm schöpfen, mit dem Boot zum Markt und ein Axolotl im klaren Kanal.' },
-  { k: 'aot', local: 'Waikato', de: 'Waikato', land: 'Neuseeland', jahr: 1660, status: 'geplant', lat: -37.8, lon: 175.3, lx: 1545, ly: 675, al: 'end', pal: ['#d5e4e8', '#5c7f67', '#cfd6c0', '#36332c', '#b88a2e'], note: 'Traditioneller Māori-Garten (māra kai) mit Kies-/Steinmulch, puke-Erdhügeln, rua-kūmara-Grube und Maramataka-Mondkalender.' },
-  { k: 'wid', local: 'Widou Thiengoly', de: 'Ferlo', land: 'Senegal', jahr: 2010, status: 'gebaut', lat: 15.99, lon: -15.32, lx: 740, ly: 432, al: 'end', pal: ['#f0e6d2', '#c8a97e', '#e8d8b8', '#4a3d2e', '#2f4c7a'], note: 'Frauengarten im Sahel an der Grünen Mauer: Wasser aus dem Tiefbrunnen mit den Herden teilen, Tropfschläuche flicken und Bäume über Jahre ziehen.' },
-  { k: 'hav', local: 'Cerro, La Habana', de: 'Havanna', land: 'Kuba', jahr: 2000, status: 'geplant', lat: 23.11, lon: -82.38, lx: 435, ly: 400, al: 'start', pal: ['#dce6e8', '#6f8f99', '#e5d4b7', '#4a3e32', '#c45b2c'], note: 'Dachgarten im Kreislauf: Küchenreste, Kaninchen, Hühner, Würmer und Töpfe unter der Weinlaube; Grenze ist die Traglast.' },
-  { k: 'and', local: 'Tiwanaku', de: 'Titicacasee', land: 'Bolivien', jahr: 800, status: 'geplant', lat: -16.55, lon: -68.67, lx: 495, ly: 585, al: 'end', pal: ['#d4e0e6', '#5c7a8a', '#d9cbb2', '#3d342a', '#a85232'], note: 'Hochbeete zwischen Wassergräben (waru waru) am Titicacasee: das Wasser schützt vor Frost, und kleine Kartoffeln werden zu chuño.' },
-  { k: 'ama', local: 'Ilha do Careiro', de: 'Amazonas', land: 'Brasilien', jahr: 1952, status: 'geplant', lat: -3.12, lon: -59.82, lx: 560, ly: 520, al: 'start', pal: ['#d2e4de', '#4f8274', '#c5d4a8', '#3c3328', '#c47c2a'], note: 'Flussgarten auf Stelzen (várzea) bei Manaus: Kräuterkästen über der Flut, Beete am Ufer bei Niedrigwasser.' }
+  { k: 'wid', local: 'Widou Thiengoly', de: 'Ferlo', land: 'Senegal', jahr: 2010, status: 'wip', lat: 15.99, lon: -15.32, lx: 740, ly: 432, al: 'end', pal: ['#f0e6d2', '#c8a97e', '#e8d8b8', '#4a3d2e', '#2f4c7a'], note: 'Frauengarten im Sahel an der Grünen Mauer: Wasser aus dem Tiefbrunnen mit den Herden teilen, Tropfschläuche flicken und Bäume über Jahre ziehen.' }
 ];
+
+// Ruht ein Garten (`wip` im Paket), zeigt ihn keine Karte und keine Liste, auch wenn er schon angefangen ist: Sein Spielstand bleibt liegen. Nur wer gerade dort ist, sieht ihn noch.
+const weltListe = () => WELT_REG.filter((r) => r.k === REGK || !REGIONS[r.k].wip);
 
 // Ein Name je Garten, überall nach demselben Muster: die Region, nie nur ein Land oder eine Stadt. Groß in der Landessprache (`local`),
 // Auf der Karte steht nur er. Infokarte und Listen nennen dazu deutsch Region und Land („Ligurien, Italien“); wo beide Namen gleich sind, nur das Land. In Sätzen und Kopfzeilen steht `de` (= `REG.n`).
@@ -104,7 +100,7 @@ const weltMapSVG = (selK, pal, drei) => {
     + '</g>';
 
   // Pins & saubere Hilfslinien (ohne Klassenname „act“, damit globale Button-Stile nicht stören)
-  const pinsVon = (echt) => WELT_REG.map((r) => {
+  const pinsVon = (echt) => weltListe().map((r) => {
     const [x, y] = weltXY(r.lat, r.lon);
     const active = r.k === activeK;
     const play = weltPlayable(r);
@@ -146,7 +142,7 @@ const gartenListe = (selK, karte1) => { // karte1: in der Weltkarte steht „Mei
   const karte = (r) => { const m = weltGardenMeta(r.k), play = weltPlayable(r), hier = m.active;
     const sub = hier ? m.year + '. Gartenjahr' + ' · ' + season(m.day) + ' · ' + m.beds + (m.beds === 1 ? ' Beet' : ' Beete') : m.saved ? m.year + '. Gartenjahr' + (m.beds ? ' · ' + m.beds + (m.beds === 1 ? ' Beet' : ' Beete') : '') : '';
     return '<button class="wkCard' + (hier ? ' is-act' : '') + (r.k === selK ? ' sel' : '') + (play ? '' : ' dim') + '" ' + (hier ? 'aria-current="true" ' : '') + (play && !hier ? 'data-geh' : 'data-wk') + '="' + r.k + '"><div><b>' + esc(r.local) + ' <small>' + esc(weltDe(r)) + '</small></b><span>' + esc(weltJahr(r) + (sub ? ' · ' + sub : '')) + '</span>' + (play && REGIONS[r.k].ziel ? '<span class="wkZiel">' + ZIELIC + esc(REGIONS[r.k].ziel) + '</span>' : '') + '</div><em class="wkTag ' + r.status + '">' + (hier ? 'Du bist hier' : !play ? 'Geplant' : m.saved ? 'Öffnen' : 'Anfangen') + '</em></button>'; };
-  const L = WELT_REG.filter((r) => weltPlayable(r) || weltGardenMeta(r.k).saved), alt = L.filter((r) => weltGardenMeta(r.k).saved), neu = L.filter((r) => !alt.includes(r));
+  const L = weltListe().filter((r) => weltPlayable(r) || weltGardenMeta(r.k).saved), alt = L.filter((r) => weltGardenMeta(r.k).saved), neu = L.filter((r) => !alt.includes(r));
   alt.sort((a, b) => (b.k === REGK) - (a.k === REGK));
   return (karte1 ? '' : '<h3 class="wkH">Deine Gärten</h3>') + (alt.length > 1 ? '<div class="note">Wo du nicht bist, steht die Zeit still. Dort wartet alles auf dich.</div>' : '') + '<div class="wkList">' + alt.map(karte).join('') + '</div>' + (neu.length ? '<h3 class="wkH">Neue Orte</h3><div class="wkList">' + neu.map(karte).join('') + '</div>' : '');
 };

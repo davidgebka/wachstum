@@ -4,6 +4,8 @@
 
 ## Recherche
 
+**⏸ Neue Regionen ruhen seit dem 27.12.2026** (Roadmap, E44). Widou ist gebaut, aber ausgeblendet (`wip: true`); die übrigen Dossiers bleiben als Vorarbeit.
+
 Rohdossiers für die Regionspakete ([Roadmap](../11-roadmap.md), „Neue Regionen“). Erstellt am 17. Dezember 2026 von einem Recherche-Agenten mit Websuche, nach den Aufträgen mit fester Gliederung. Exportiert als Text aus Google Docs: Tabellen stehen als eine Zelle je Zeile, eine neue Zeile der Tabelle beginnt ohne Tabulator.
 
 | Datei | Region | Abschnitte | Stand |

@@ -500,6 +500,18 @@ wege: [
     poop_clean: ['Oj, tökum þetta upp. Ekki í moltuna.'], hedge_plant: ['Skjól fyrir vindinum.'], hedge_cut: ['Bein og fín.'], craft_scare: ['Tvö prik og gömul lopapeysa.'],
     craft_nest: ['Passleg stærð fyrir lítinn fugl.'], fish_feed: ['Bara smávegis, takk.']
   },
+  nbPause: 27,
+  nachbarn: [
+    { id: 'sigridur', n: 'Sigríður', wer: 'Nachbarin vom nächsten Hof, liebt warme Tomaten aus dem Glashaus', ab: 2, mag: ['R', 'T', 'b'], t: 'Sigríður kommt manchmal auf eine Tasse Kaffee vorbei, wenn es draußen stürmt und im Glashaus warm duftet.',
+      dank: [{ art: 'samen', k: 'F' }, { art: 'samen', k: 'á' }, { art: 'samen', k: 'ö' }],
+      say: { gruss: ['Góðan daginn! Hér er svo hlýtt og notalegt.', 'Allt grær vel undir glerinu.', 'Góður dagur fyrir smá kaffi.'], wunsch: ['Áttu kannski nokkra tómata eða jarðarber í skálina?', 'Ný basilíka myndi lykta dásamlega í eldhúsinu.'], danke: ['Takk kærlega! Þetta bragðast eins og sumar.', 'Ég kem með fræ næst þegar ég kíki við.'] },
+      chr: { skin: 0, hair: 4, hairC: 4, glasses: 'rund', topArt: 'hemd', top: 1, pants: 'hose', pantsC: 2 } },
+    { id: 'jon', n: 'Jón', wer: 'Bäcker aus dem Ort, mag knackiges Grünzeug aufs Brot', ab: 3, mag: ['S', 'D', 'U'], t: 'Jón bringt im Winter selten frisches Grün in seinen Laden und staunt gern über das warme Haus.',
+      dank: [{ art: 'samen', k: 'ó' }, { art: 'samen', k: 'N' }, { art: 'samen', k: 'c' }],
+      say: { gruss: ['Sæll! Það er gott að kíkja hingað inn.', 'Ljósið í húsinu sést langt að.', 'Flott uppskera á leiðinni.'], wunsch: ['Væri hægt að fá smá salat eða radísur á brauðið?', 'Ein fersk gúrka kæmi sér vel í dag.'], danke: ['Frábært, takk fyrir! Þetta verður ljúffengt.', 'Ég skildi eftir fræ handa þér við dyrnar.'] },
+      chr: { skin: 0, hair: 1, hairC: 2, beard: 'voll', topArt: 'tee', top: 3, pants: 'hose', pantsC: 0 } }
+  ],
+  erinnern: { satz: ['Ég man enn eftir {k} frá því í fyrra!', '{k} frá þér voru alveg ótrúlega góð.', 'Enginn ræktar {k} eins vel og þú.'], gericht: 'matnum', wort: { R: 'jarðarberjunum', T: 'tómötunum', b: 'basilíkunni', S: 'salatinu', D: 'radísunum', U: 'gúrkunum' } },
   treeSay: { avocado: 'Avókadótréð ', capulin: 'Kapúlíntréð ', pfirsich: 'Ferskjutréð ', maulbeere: 'Mórberjatréð ', banane: 'Bananatréð ', feige: 'Fíkjutréð ', zitrone: 'Sítrónutréð ', apfel: 'Eplatréð ', birne: 'Perutréð ', kirsche: 'Kirsuberjatréð ', zwetschge: 'Plómutréð ', olive: 'Ólífutréð ', kaki: 'Kakítréð ', yuzu: 'Yuzutréð ', ume: 'Úmetréð ' },
   treeMoodLine: { dry: 'er þyrst.', cold: 'finnur fyrir kuldanum.', bloom: 'er í blóma!', heavy: 'ber of marga ávexti.', sick: 'er lasið.', ripe: 'er með þroskaða ávexti!', dense: 'er orðið of þétt.' },
   beetDe: { 'Tómatar & basilíka': 'Tomaten & Basilikum', 'Salat & kryddjurtir': 'Salat & Kräuter', 'Rófur & kartöflur': 'Rüben & Kartoffeln', 'Jarðarber & eldpipar': 'Erdbeeren & Chili' },

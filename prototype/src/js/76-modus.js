@@ -15,10 +15,12 @@ const MODUSSATZ = {
 };
 const modusSagt = (s) => toast(MODUSTXT[s](), null, null, 0, true);
 const setStufe = (s, still) => { const war = st.watch; stufeSetz(s, still); vorhZeig(); if (war && !st.watch) vorhBericht(); };
+const watchFrei = () => { if (!stufenAn() || PROFILE.watchFrei || gartenJahr() >= 2 || (typeof ownPicks === 'function' && ownPicks().length > 0) || (typeof ACTS !== 'undefined' && ACTS.length >= 3)) { if (stufenAn()) PROFILE.watchFrei = true; return true; } return false; };
 const stufeSetz = (s, still) => { // still: gerade in der Auswahl gelesen
   if (s === stufeOf()) return; if (toolArm) toolSetz(null);
   if (s === 'plan' && !darf('planen')) { toast('„Planen“ kommt mit der Stufe Beetkenner dazu.'); return; }
   if ((s === 'watch' || s === 'hilf') && !frei('zuschauen')) { toast((s === 'watch' ? 'Zuschauen' : 'Mithilfe') + ' kommt im Tutorial.'); return; }
+  if (s === 'watch' && !watchFrei()) { toast('Zuschauen wird frei, sobald du ein paar Handgriffe selbst gemacht hast.'); return; }
   benutzt('m_' + s); if (!still) modusSagt(s);
   if (s === 'plan') { if (st.watch) folgeVorher(); st.watch = st.hilf = false; setUiMode('plan'); return; }
   if (!isCozy()) setUiMode('cozy');

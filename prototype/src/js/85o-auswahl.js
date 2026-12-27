@@ -42,7 +42,8 @@ const tankKarte = () => {
   return tankK;
 };
 const tankSpotAt = (x, z, k) => {
-  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const r = TANKART[k].hw, { frei, bl } = tankKarte(); let ok = true;
+  const A = TANKART[k || tankArtK()]; if (!A) return null;
+  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const r = A.hw, { frei, bl } = tankKarte(); let ok = true;
   for (let i = 0; ok && i < 24; i++) for (const f of [0, 0.5, 1]) { const a = i / 24 * Math.PI * 2, px = x + Math.sin(a) * (r + 0.12) * f, pz = z + Math.cos(a) * (r + 0.12) * f, q = gIdx(px, pz); if (q < 0 || !inLawn(px, pz, 0) || terraceY(px, pz) > 0 || !frei[q]) { ok = false; break; } }
   if (ok && bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.hypot(Math.max(0, Math.abs(x - bx) - a), Math.max(0, Math.abs(z - bz) - b)) : Math.hypot(x - bx, z - bz) - a) < r)) ok = false;
   return ok ? { x, z } : null;
