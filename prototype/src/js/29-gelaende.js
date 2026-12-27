@@ -39,7 +39,9 @@ const bachX = (z) => bachMitte() + 0.15 * Math.sin(z * 1.05 + 0.6) + 0.05 * Math
 const BACHB = 0.34, BRUECKE = 0.5; // halbe Breite von Bach und Brücke
 // Mit einer Terrasse entspringt der Bach am Fuß ihrer Mauer, sonst kommt er vom Nordrand
 const bachDa = (z) => !!GEL.bach && !(GEL.terrasse && z < nordKante());
-const aufBruecke = (x, z) => bachDa(z) && Math.abs(z - wegZ()) < BRUECKE && Math.abs(x - bachX(z)) < BACHB + 0.45;
+// Bei einer Erweiterung über den Bach nach Osten entsteht die Holzbrücke erst mit dem ersten Bauschritt
+const brueckeDa = () => { if (!GEL.bach) return false; if (typeof landDef !== 'function' || typeof landStand !== 'function') return true; const E = landDef(); if (!E || E.seite !== 'O') return true; return (typeof landFertig === 'function' && landFertig()) || landStand() >= 1; };
+const aufBruecke = (x, z) => brueckeDa() && bachDa(z) && Math.abs(z - wegZ()) < BRUECKE && Math.abs(x - bachX(z)) < BACHB + 0.45;
 const imBach = (x, z, m) => imWasser(x, z, m) || bachDa(z) && Math.abs(x - bachX(z)) < BACHB + (m || 0);
 const terraceY = (x, z) => {
   const tr = terrasse();
