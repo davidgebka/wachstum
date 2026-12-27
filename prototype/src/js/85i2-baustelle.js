@@ -27,7 +27,7 @@ const bauDialog = () => {
 // Schild an der Baustelle, gesetzt mit den Beetschildern (90-zeit.js)
 const bauSchild = document.createElement('button'); bauSchild.className = 'bedLbl bauLbl'; let bauSK = '';
 bauSchild.onclick = () => bauDialog();
-const bauSchildZeig = () => { const o = bauStand(), k = o ? bauRest(o) + '|' + r1(o.p * 100) : ''; if (k === bauSK) return !!o; bauSK = k; if (o) { bauSchild.innerHTML = '<span class="lbN">' + ringSvg(o.p, 18) + bauRest(o) + '</span>'; bauSchild.setAttribute('aria-label', buildName(GARD.build) + ': ' + bauRest(o)); } return !!o; };
+const bauSchildZeig = () => { const o = bauStand(), k = o ? bauRest(o) + '|' + r1(o.p * 100) : ''; if (k === bauSK) return !!o; bauSK = k; if (o) { bauSchild.innerHTML = '<span class="lbN">' + ringSvg(o.p, 18) + bauRest(o) + '</span>'; bauSchild.setAttribute('aria-label', buildName(GARD.build) + ': ' + bauRest(o)); bauSchild.dataset.tip = buildName(GARD.build); } return !!o; };
 // ---- Das Grundstück nebenan ist abgesteckt: zwei Pflöcke mit Schnur. Antippen sagt, was dort geht und worauf man wartet ----
 const landWarum = () => {
   if (landOffen()) return ''; const s = NEUES.land.s, z = Math.max(1, GAB[s] - erfN()), j = s - gartenJahr();

@@ -7,10 +7,34 @@ const landSchlamm = () => { const l = schlammAn() && !landFertig() ? landDef().s
 const landSchritt = () => {
   const E = landDef(); if (!E || landFertig()) return; GARD.land.n++;
   if (landStand() < LANDZAHL) { landTick(); const an = CMD.land(); toast(E.schritte[landStand() - 1][2] + ': geschafft. ' + (an ? 'Weiter geht es mit: ' + E.schritte[landStand()][2] + '.' : 'Für den nächsten Schritt fehlen ' + landSchlamm() + ' l Schlamm.'), () => landDialog(), 'Ansehen'); return; }
-  packGarden(); const [dx, dz] = landDazu(); undoStack.length = 0; if (KAN && E.wald) { const q = kanalPlan().streifen.slice(-1)[0]; [0.35, 0.75].forEach((v) => (GARD.wald = GARD.wald || []).push({ k: E.wald, x: +(q.x0 + 0.2).toFixed(2), z: +(q.z0 + (q.z1 - q.z0) * v).toFixed(2), y: st.year, d: today() })); } applyGarden(false); landTick();
+  packGarden(); const [dx, dz] = landDazu(); undoStack.length = 0; if (KAN && E.wald) { const q = kanalPlan().streifen.slice(-1)[0]; [0.35, 0.75].forEach((v) => (GARD.wald = GARD.wald || []).push({ k: E.wald, x: +(q.x0 + 0.2).toFixed(2), z: +(q.z0 + (q.z1 - q.z0) * v).toFixed(2), y: st.year, d: today() })); }
+  let baumTxt = '';
+  if (E.baum && typeof OBST !== 'undefined' && OBST[E.baum] && typeof olive0 === 'function') {
+    const nBaum = Math.max(1, Math.min(10, E.baumN || 1));
+    const alter = [210, 285, 340, 410, 260, 320, 380, 240, 360, 300];
+    let gesetzt = 0;
+    for (let i = 0; i < nBaum; i++) {
+      const base = E.baum === 'olive' ? olive0() : null;
+      if (!base) break;
+      const u = nBaum === 1 ? 0.5 : i / (nBaum - 1);
+      const quer = E.seite === 'O' || E.seite === 'W';
+      const tx = quer ? (E.seite === 'O' ? GARD.lawn.w / 2 - E.m / 2 : -GARD.lawn.w / 2 + E.m / 2) + (i % 2 ? 0.45 : -0.45) : -GARD.lawn.w / 2 + 1.2 + u * (GARD.lawn.w - 2.4);
+      const tz = quer ? -0.2 - GARD.lawn.d / 2 + 1.2 + u * (GARD.lawn.d - 2.4) : (E.seite === 'N' ? -0.2 - GARD.lawn.d / 2 + E.m / 2 : -0.2 + GARD.lawn.d / 2 - E.m / 2) + (i % 2 ? 0.35 : -0.35);
+      let idx = GARD.trees.length + 1;
+      while (GARD.trees.some((t) => t.id === 'O' + idx)) idx++;
+      const age = alter[i % alter.length];
+      base.id = 'O' + idx; base.x = Math.round(tx * 10) / 10; base.z = Math.round(tz * 10) / 10;
+      base.py = Math.max(1400, st.year - age); base.s.age = age;
+      GARD.trees.push(base);
+      gesetzt++;
+    }
+    if (gesetzt === 1) baumTxt = ' Ein jahrhundertealter ' + OBST[E.baum].n + '-Baum dort lässt sich jetzt ernten.';
+    else if (gesetzt > 1) baumTxt = ' ' + gesetzt + ' jahrhundertealte ' + OBST[E.baum].n + '-Bäume dort lassen sich jetzt ernten.';
+  }
+  applyGarden(false); landTick();
   FIG.x += dx; FIG.z += dz; FIG.path = []; FIG.queue = null; buildGrid();
   if (E.bild === 'insel') goal('insel');
-  toast(E.n + ': fertig! Dein Grundstück misst jetzt ' + m1(GARD.lawn.w) + ' × ' + m1(GARD.lawn.d) + ' m.' + (landFertig() ? '' : ' Daneben ist noch Platz für eine weitere Insel.'));
+  toast(E.n + ': fertig! Dein Grundstück misst jetzt ' + m1(GARD.lawn.w) + ' × ' + m1(GARD.lawn.d) + ' m.' + baumTxt + (landFertig() ? '' : ' Daneben ist noch Platz für eine weitere Insel.'));
 };
 // Arbeitsplatz am Rand zum neuen Land
 const landPlatz = () => { if (KAN) return { x: GARD.lawn.w / 2 - 0.5, z: kanalPlan().u - 0.5 }; const L = GARD.lawn, o = landDef() && landDef().seite === 'O'; return { x: o ? L.w / 2 - 0.5 : -0.15, z: o ? 0.6 : -0.2 - L.d / 2 + 0.9 }; };

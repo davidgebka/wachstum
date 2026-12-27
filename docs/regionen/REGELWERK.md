@@ -84,7 +84,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 |---|---|---|
 | `can` | ja, darf erben | Schalter: `lawn` Rasen und Mähen, `power` Strom (woher: `strom`), `tap` Wasserhahn als Rückfall. Abfrage nur über `regCan(…)` |
 | `grund` | freiwillig | Warum es etwas hier nicht gibt, je ein deutscher Satz; Pflicht für alles, was fehlt (`rasen`, `strom`, `hahn`, `huette`, `kompost`, `speicher`, `baeume`, `hecken`, `katzen`, `tiere`). Steht im Spiel unter „Bauen“ |
-| `erweiterung` | ja, eigener Wert | Neues Land ab dem zweiten Gartenjahr: Seite, Breite in Metern und vier Arbeitsabschnitte (`29b-land.js`), am Kanal mit Litern Schlamm als vierter Angabe; `wald` = Baum, der dabei an die Kante kommt |
+| `erweiterung` | ja, eigener Wert | Neues Land ab dem zweiten Gartenjahr: Seite, Breite in Metern und vier Arbeitsabschnitte (`29b-land.js`), am Kanal mit Litern Schlamm als vierter Angabe; `wald` = Baum, der dabei an die Kante kommt; `baum` / `baumN` = alte Obstbäume, die auf dem neuen Stück schon stehen |
 
 ### Bauten
 | Feld | Pflicht | Bedeutung |

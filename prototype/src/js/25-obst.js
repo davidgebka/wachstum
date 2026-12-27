@@ -216,15 +216,15 @@ const sanTrees = (g) => {
   if (!Array.isArray(g.trees)) g.trees = g.tree ? (g.tree.on === false ? [] : [Object.assign(tree0(), { x: g.tree.x, z: g.tree.z })]) : [tree0()];
   delete g.tree;
   const seen = {};
-  g.trees = g.trees.slice(0, 6).filter((t) => t && typeof t === 'object' && OBST[t.art]).map((t, n) => {
+  g.trees = g.trees.slice(0, 12).filter((t) => t && typeof t === 'object' && OBST[t.art]).map((t, n) => {
     let id = typeof t.id === 'string' && /^O[0-9]{1,3}$/.test(t.id) ? t.id : 'O' + (n + 1);
     while (seen[id]) id = 'O' + (+id.slice(1) + 1); seen[id] = 1;
     const art = t.art, v = sortOf(art, t.v).id, ul = ulOf(art, t.ul).id, s = t.s && typeof t.s === 'object' ? t.s : newTreeState(v);
     const G = (Array.isArray(s.G) ? s.G : []).slice(0, 5);
     while (G.length < 5) G.push({ az: [0, 60, 180, 300, 200][G.length], a: 30, L: 0, d: 0, ws: 0, fw: 0, v, bud: 0 });
-    const S = { age: Math.round(fin(s.age, 0, 80, 0)), stim: fin(s.stim, 0, 1, 0), inoc: fin(s.inoc, 0.1, 2, 0.6), pop: fin(s.pop, 0.1, 2, 0.6), mon: fin(s.mon, 0.1, 2, 0.5),
+    const S = { age: Math.round(fin(s.age, 0, 999, 0)), stim: fin(s.stim, 0, 1, 0), inoc: fin(s.inoc, 0.1, 2, 0.6), pop: fin(s.pop, 0.1, 2, 0.6), mon: fin(s.mon, 0.1, 2, 0.5),
       G: G.map((q, i) => ({ az: fin(q && q.az, -360, 720, [0, 60, 180, 300, 200][i]), a: fin(q && q.a, 0, 95, 30), L: fin(q && q.L, 0, 6, 0), d: fin(q && q.d, 0, 2.5, 0), ws: Math.round(10 * fin(q && q.ws, 0, 15, 0)) / 10, fw: fin(q && q.fw, 0, 30, 0), v: q && sortOf(art, q.v).id === q.v ? q.v : v, bud: fin(q && q.bud, 0, 2, 0) })) };
-    return { id, art, v, ul, x: fin(t.x, -16, 16, -3), z: fin(t.z, -16, 16, 0), py: Math.round(fin(t.py, 1950, 2200, Y0BASE)), s: S, ...(t.rs ? { rs: 1 } : {}) };
+    return { id, art, v, ul, x: fin(t.x, -16, 16, -3), z: fin(t.z, -16, 16, 0), py: Math.round(fin(t.py, 1400, 2200, Y0BASE)), s: S, ...(t.rs ? { rs: 1 } : {}) };
   });
   g.hotel = !!g.hotel; // g.nest (Nistkasten, Einzugsjahr) prüft sanGard
 };

@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.102",
-    "generatedAt": "2026-12-27T12:58:21.283Z",
+    "generatedAt": "2026-12-27T14:06:31.505Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -12756,10 +12756,12 @@
       ],
       "erweiterung": {
         "n": "Dritte Terrasse",
-        "t": "Über der Nordmauer lag früher noch eine Fascia. Die Macchia hat sie überwachsen, die Mauer ist längst eingestürzt. Stein für Stein lässt sie sich zurückholen.",
+        "t": "Über der Nordmauer lag früher noch eine Fascia mit sieben jahrhundertealten Olivenbäumen. Die Macchia hat sie überwachsen, die Mauer ist längst eingestürzt. Stein für Stein lässt sie sich zurückholen.",
         "seite": "N",
         "m": 4,
         "bild": "macchia",
+        "baum": "olive",
+        "baumN": 7,
         "schritte": [
           [
             "any",

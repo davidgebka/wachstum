@@ -751,7 +751,8 @@ body.guiding :is(#tempoBtn,#tempoEin),body.platzwahl :is(#tempoBtn,#tempoEin),#s
 input[type=range]{accent-color:var(--ok)}
 /* Rechner: Knöpfe antworten auf die Maus, Fenster nutzen den Platz */
 @media (hover:hover){
- button:not(:disabled):not(.gesperrt):not(.czGo):hover,.chip:hover,.bookCard:hover,.bedRow:hover{background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent) 0 0)}
+ button:not(:disabled):not(.gesperrt):not(.czGo):not(.bedLbl):hover,.chip:hover,.bookCard:hover,.bedRow:hover{background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent) 0 0)}
+ .bedLbl:not(:disabled):hover::before{background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent) 0 0)}
 }
 @media (min-width:900px) and (min-height:560px){
  dialog#dlg:has(.tourPick>button:nth-of-type(4),.pondKinds,.dekoGrid,.plan,table){max-width:min(820px,calc(100vw - 48px))}
@@ -6367,7 +6368,7 @@ wege: [
     { k: 'creuza', n: 'Crêuza', t: 'Ein Streifen Ziegel zwischen Kieseln, wie auf den alten Wegen bei Genua.', bild: 'creuza', f: [TOPF.terrakotta, TOPF.schiefer, TOPF.papier] }
   ],
   erweiterung: {
-    n: 'Dritte Terrasse', t: 'Über der Nordmauer lag früher noch eine Fascia. Die Macchia hat sie überwachsen, die Mauer ist längst eingestürzt. Stein für Stein lässt sie sich zurückholen.', seite: 'N', m: 4, bild: 'macchia',
+    n: 'Dritte Terrasse', t: 'Über der Nordmauer lag früher noch eine Fascia mit sieben jahrhundertealten Olivenbäumen. Die Macchia hat sie überwachsen, die Mauer ist längst eingestürzt. Stein für Stein lässt sie sich zurückholen.', seite: 'N', m: 4, bild: 'macchia', baum: 'olive', baumN: 7,
     schritte: [['any', 3, 'Macchia roden'], ['any', 3, 'Steine sammeln'], ['frost', 7, 'Trockenmauer aufsetzen'], ['dry', 3, 'Hang abtragen, Erde füllen']]
   },
   shedStyle: 'rustico', // Bauart (SHEDSTIL)
@@ -9202,15 +9203,15 @@ const sanTrees = (g) => {
   if (!Array.isArray(g.trees)) g.trees = g.tree ? (g.tree.on === false ? [] : [Object.assign(tree0(), { x: g.tree.x, z: g.tree.z })]) : [tree0()];
   delete g.tree;
   const seen = {};
-  g.trees = g.trees.slice(0, 6).filter((t) => t && typeof t === 'object' && OBST[t.art]).map((t, n) => {
+  g.trees = g.trees.slice(0, 12).filter((t) => t && typeof t === 'object' && OBST[t.art]).map((t, n) => {
     let id = typeof t.id === 'string' && /^O[0-9]{1,3}$/.test(t.id) ? t.id : 'O' + (n + 1);
     while (seen[id]) id = 'O' + (+id.slice(1) + 1); seen[id] = 1;
     const art = t.art, v = sortOf(art, t.v).id, ul = ulOf(art, t.ul).id, s = t.s && typeof t.s === 'object' ? t.s : newTreeState(v);
     const G = (Array.isArray(s.G) ? s.G : []).slice(0, 5);
     while (G.length < 5) G.push({ az: [0, 60, 180, 300, 200][G.length], a: 30, L: 0, d: 0, ws: 0, fw: 0, v, bud: 0 });
-    const S = { age: Math.round(fin(s.age, 0, 80, 0)), stim: fin(s.stim, 0, 1, 0), inoc: fin(s.inoc, 0.1, 2, 0.6), pop: fin(s.pop, 0.1, 2, 0.6), mon: fin(s.mon, 0.1, 2, 0.5),
+    const S = { age: Math.round(fin(s.age, 0, 999, 0)), stim: fin(s.stim, 0, 1, 0), inoc: fin(s.inoc, 0.1, 2, 0.6), pop: fin(s.pop, 0.1, 2, 0.6), mon: fin(s.mon, 0.1, 2, 0.5),
       G: G.map((q, i) => ({ az: fin(q && q.az, -360, 720, [0, 60, 180, 300, 200][i]), a: fin(q && q.a, 0, 95, 30), L: fin(q && q.L, 0, 6, 0), d: fin(q && q.d, 0, 2.5, 0), ws: Math.round(10 * fin(q && q.ws, 0, 15, 0)) / 10, fw: fin(q && q.fw, 0, 30, 0), v: q && sortOf(art, q.v).id === q.v ? q.v : v, bud: fin(q && q.bud, 0, 2, 0) })) };
-    return { id, art, v, ul, x: fin(t.x, -16, 16, -3), z: fin(t.z, -16, 16, 0), py: Math.round(fin(t.py, 1950, 2200, Y0BASE)), s: S, ...(t.rs ? { rs: 1 } : {}) };
+    return { id, art, v, ul, x: fin(t.x, -16, 16, -3), z: fin(t.z, -16, 16, 0), py: Math.round(fin(t.py, 1400, 2200, Y0BASE)), s: S, ...(t.rs ? { rs: 1 } : {}) };
   });
   g.hotel = !!g.hotel; // g.nest (Nistkasten, Einzugsjahr) prüft sanGard
 };
@@ -14268,7 +14269,7 @@ const brandmauer = (s, art) => {
   const nW = gasse('W'), nO = gasse('O'), n = Object.values(GEL.mauer || {}).includes('rueck');
   const a = quer ? -0.2 - L.d / 2 - (n ? 1.9 : 0.1) : -L.w / 2 - 0.55 + nW, b = quer ? -0.2 + L.d / 2 + 0.4 : L.w / 2 + 0.55 - nO, l = b - a;
   G.position.set(quer ? (s === 'W' ? -1 : 1) * (L.w / 2 + 0.05 + d / 2) : (a + b) / 2, 0, quer ? (a + b) / 2 : -0.2 - L.d / 2 - 0.05 - d / 2); G.rotation.y = { N: 0, W: Math.PI / 2, O: -Math.PI / 2 }[s];
-  const hell = !rueck, seite = lam(TOPF.holz), wand = new THREE.Mesh(new THREE.BoxGeometry(l, H + 0.46, d), [ziegelM(d, H, hell), ziegelM(d, H, hell), seite, seite, ziegelM(l, H, hell), seite]); wand.position.y = H / 2 - 0.23; wand.receiveShadow = true; G.add(wand, Z); G.userData.zier = Z; G.userData.mass = { l, f: d / 2 + 0.012 };
+  const hell = !rueck, seite = lam(TOPF.holz), wand = new THREE.Mesh(new THREE.BoxGeometry(l, H + 0.46, d), [ziegelM(d, H, hell), ziegelM(d, H, hell), seite, seite, ziegelM(l, H, hell), seite]); wand.position.y = H / 2 - 0.23; wand.receiveShadow = true; G.add(wand, Z); G.userData.zier = Z; G.userData.wand = wand; G.userData.mass = { l, f: d / 2 + 0.012 };
   const f = d / 2 + 0.012; if (rueck) rueckseite(T, Z, l, H, d, f); else brandspuren(T, l, H, d, f, s);
   T.fertig(); BRANDS[s] = G; gelG.add(G); if (!quer && nW + nO) gasseBild(nW ? 'W' : 'O');
 };
@@ -22506,7 +22507,7 @@ const bauDialog = () => {
 };
 const bauSchild = document.createElement('button'); bauSchild.className = 'bedLbl bauLbl'; let bauSK = '';
 bauSchild.onclick = () => bauDialog();
-const bauSchildZeig = () => { const o = bauStand(), k = o ? bauRest(o) + '|' + r1(o.p * 100) : ''; if (k === bauSK) return !!o; bauSK = k; if (o) { bauSchild.innerHTML = '<span class="lbN">' + ringSvg(o.p, 18) + bauRest(o) + '</span>'; bauSchild.setAttribute('aria-label', buildName(GARD.build) + ': ' + bauRest(o)); } return !!o; };
+const bauSchildZeig = () => { const o = bauStand(), k = o ? bauRest(o) + '|' + r1(o.p * 100) : ''; if (k === bauSK) return !!o; bauSK = k; if (o) { bauSchild.innerHTML = '<span class="lbN">' + ringSvg(o.p, 18) + bauRest(o) + '</span>'; bauSchild.setAttribute('aria-label', buildName(GARD.build) + ': ' + bauRest(o)); bauSchild.dataset.tip = buildName(GARD.build); } return !!o; };
 const landWarum = () => {
   if (landOffen()) return ''; const s = NEUES.land.s, z = Math.max(1, GAB[s] - erfN()), j = s - gartenJahr();
   return 'Frei ab Stufe ' + GSTUFE[s] + ': noch ' + zielZ(z) + ', spätestens im ' + (j <= 1 ? 'nächsten' : s + '.') + ' Gartenjahr.';
@@ -23566,10 +23567,34 @@ const landSchlamm = () => { const l = schlammAn() && !landFertig() ? landDef().s
 const landSchritt = () => {
   const E = landDef(); if (!E || landFertig()) return; GARD.land.n++;
   if (landStand() < LANDZAHL) { landTick(); const an = CMD.land(); toast(E.schritte[landStand() - 1][2] + ': geschafft. ' + (an ? 'Weiter geht es mit: ' + E.schritte[landStand()][2] + '.' : 'Für den nächsten Schritt fehlen ' + landSchlamm() + ' l Schlamm.'), () => landDialog(), 'Ansehen'); return; }
-  packGarden(); const [dx, dz] = landDazu(); undoStack.length = 0; if (KAN && E.wald) { const q = kanalPlan().streifen.slice(-1)[0]; [0.35, 0.75].forEach((v) => (GARD.wald = GARD.wald || []).push({ k: E.wald, x: +(q.x0 + 0.2).toFixed(2), z: +(q.z0 + (q.z1 - q.z0) * v).toFixed(2), y: st.year, d: today() })); } applyGarden(false); landTick();
+  packGarden(); const [dx, dz] = landDazu(); undoStack.length = 0; if (KAN && E.wald) { const q = kanalPlan().streifen.slice(-1)[0]; [0.35, 0.75].forEach((v) => (GARD.wald = GARD.wald || []).push({ k: E.wald, x: +(q.x0 + 0.2).toFixed(2), z: +(q.z0 + (q.z1 - q.z0) * v).toFixed(2), y: st.year, d: today() })); }
+  let baumTxt = '';
+  if (E.baum && typeof OBST !== 'undefined' && OBST[E.baum] && typeof olive0 === 'function') {
+    const nBaum = Math.max(1, Math.min(10, E.baumN || 1));
+    const alter = [210, 285, 340, 410, 260, 320, 380, 240, 360, 300];
+    let gesetzt = 0;
+    for (let i = 0; i < nBaum; i++) {
+      const base = E.baum === 'olive' ? olive0() : null;
+      if (!base) break;
+      const u = nBaum === 1 ? 0.5 : i / (nBaum - 1);
+      const quer = E.seite === 'O' || E.seite === 'W';
+      const tx = quer ? (E.seite === 'O' ? GARD.lawn.w / 2 - E.m / 2 : -GARD.lawn.w / 2 + E.m / 2) + (i % 2 ? 0.45 : -0.45) : -GARD.lawn.w / 2 + 1.2 + u * (GARD.lawn.w - 2.4);
+      const tz = quer ? -0.2 - GARD.lawn.d / 2 + 1.2 + u * (GARD.lawn.d - 2.4) : (E.seite === 'N' ? -0.2 - GARD.lawn.d / 2 + E.m / 2 : -0.2 + GARD.lawn.d / 2 - E.m / 2) + (i % 2 ? 0.35 : -0.35);
+      let idx = GARD.trees.length + 1;
+      while (GARD.trees.some((t) => t.id === 'O' + idx)) idx++;
+      const age = alter[i % alter.length];
+      base.id = 'O' + idx; base.x = Math.round(tx * 10) / 10; base.z = Math.round(tz * 10) / 10;
+      base.py = Math.max(1400, st.year - age); base.s.age = age;
+      GARD.trees.push(base);
+      gesetzt++;
+    }
+    if (gesetzt === 1) baumTxt = ' Ein jahrhundertealter ' + OBST[E.baum].n + '-Baum dort lässt sich jetzt ernten.';
+    else if (gesetzt > 1) baumTxt = ' ' + gesetzt + ' jahrhundertealte ' + OBST[E.baum].n + '-Bäume dort lassen sich jetzt ernten.';
+  }
+  applyGarden(false); landTick();
   FIG.x += dx; FIG.z += dz; FIG.path = []; FIG.queue = null; buildGrid();
   if (E.bild === 'insel') goal('insel');
-  toast(E.n + ': fertig! Dein Grundstück misst jetzt ' + m1(GARD.lawn.w) + ' × ' + m1(GARD.lawn.d) + ' m.' + (landFertig() ? '' : ' Daneben ist noch Platz für eine weitere Insel.'));
+  toast(E.n + ': fertig! Dein Grundstück misst jetzt ' + m1(GARD.lawn.w) + ' × ' + m1(GARD.lawn.d) + ' m.' + baumTxt + (landFertig() ? '' : ' Daneben ist noch Platz für eine weitere Insel.'));
 };
 const landPlatz = () => { if (KAN) return { x: GARD.lawn.w / 2 - 0.5, z: kanalPlan().u - 0.5 }; const L = GARD.lawn, o = landDef() && landDef().seite === 'O'; return { x: o ? L.w / 2 - 0.5 : -0.15, z: o ? 0.6 : -0.2 - L.d / 2 + 0.9 }; };
 const landTasks = () => (landDef() && landOffen() && !landFertig() && landStand() > 0 && !GARD.build ? [{ key: 'land|' + landStand(), b: -1, act: 'land', icon: 'ok', btn: landSchlamm() ? 'Ansehen' : 'Weiter', w: 2.5, sig: 'land|' + landStand(), line: 'Grundstück erweitern: ' + landDef().schritte[landStand()][2] + ', Schritt ' + (landStand() + 1) + ' von ' + LANDZAHL + (landSchlamm() ? '. Es fehlen ' + landSchlamm() + ' l Schlamm' : '') }] : []);
@@ -24937,7 +24962,18 @@ const wandDialog = () => {
     el.querySelector('[data-wl]').onclick = () => { zuDlg(); if (!CMD.wandbild(w)) return; const eta = buildEta(GARD.build); toast('Die Eimer stehen bereit.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(wandOrt(), 'reach', sayV('build_go'), heart); renderPanel(); }; });
   dlg.classList.add('wide');
 };
-OBJX.push({ k: 'wandbild', mesh: () => (WANDB.m && WANDB.m.parent && WANDB.m.parent.visible && !GARD.build ? WANDB.m : null), def: () => (GARD.wandbild ? { t: 'Wandbild', i: (GARD.wandbild.a === 'gross' ? [GARD.wandbild.m[1]] : GARD.wandbild.m).map((k) => WANDM[k][0]).join(', ') + '. Gemalt mit den Nachbarn.', a: [['neu', 'Wandbild ändern', !wandNein(), wandNein()]] } : null), run: () => { objClose(); wandDialog(); } });
+OBJX.push({ k: 'wandbild', mesh: () => {
+  if (!wandDa()) return null;
+  if (WANDB.m && WANDB.m.parent && WANDB.m.parent.visible) return WANDB.m;
+  const G = BRANDS[wandSeite()];
+  return G && G.userData.zier && G.userData.zier.visible && G.userData.wand ? G.userData.wand : null;
+}, def: () => {
+  if (!wandDa()) return null;
+  const nein = wandNein();
+  return GARD.wandbild
+    ? { t: 'Wandbild', i: (GARD.wandbild.a === 'gross' ? [GARD.wandbild.m[1]] : GARD.wandbild.m).map((k) => WANDM[k][0]).join(', ') + '. Gemalt mit den Nachbarn.', a: [['neu', 'Wandbild ändern', !nein, nein]] }
+    : { t: 'Brandwand', i: 'Die kahle Wand lässt sich mit den Nachbarn bemalen.', a: [['neu', 'Wandbild malen', !nein, nein]] };
+}, run: () => { objClose(); wandDialog(); } });
 const rcpVon = (id) => RCP.find((r) => r[0] === id), rcpName = (id) => (rcpVon(id) || ['', id])[1];
 const vorratVon = (k) => (k.slice(0, 2) === 'h:' ? st.glas[k.slice(2)] || 0 : k.slice(0, 2) === 'n:' ? Math.max(0, nutzVorrat(k.slice(2)) - ((st.verbr && st.verbr.y === st.year && st.verbr.k[k]) || 0)) : haltDa(k));
 const verbrauch = (k, q) => { if (k.slice(0, 2) === 'h:') { st.glas[k.slice(2)] -= q; if (st.glas[k.slice(2)] < 1) delete st.glas[k.slice(2)]; return; } if (!st.verbr || st.verbr.y !== st.year) st.verbr = { y: st.year, k: {} }; st.verbr.k[k] = +((st.verbr.k[k] || 0) + q).toFixed(3); };
@@ -26831,10 +26867,30 @@ const watchTick = (t) => {
 };
 const vonSelbst = (fn) => { selbst = true; try { return fn(); } finally { selbst = false; } };
 const saatNein = {};
+const watchSaatBonus = (k, d) => {
+  let b = 0;
+  const aktiv = cells.filter((q) => q.plan.some((p) => p.k === k && p.a <= d && p.e >= d)).length;
+  if (aktiv === 0) b += 2.2;
+  else if (aktiv <= 4) b += 0.6;
+  else b -= Math.min(2.5, (aktiv - 4) * 0.2);
+  if (typeof RCP !== 'undefined' && Array.isArray(RCP)) {
+    const koch = GARD.koch || {};
+    RCP.forEach(([id, , zut]) => {
+      if (!zut || !zut[k]) return;
+      const offen = !st.rcp || !st.rcp[id], ungekocht = !koch[id];
+      if (!offen && !ungekocht) return;
+      const fehlt = Object.entries(zut).filter(([rk, rq]) => rk.indexOf(':') < 0 && (typeof vorratVon === 'function' ? vorratVon(rk) < rq - 0.001 : true)).length;
+      const w = (ungekocht ? 1.0 : 0.6) + (fehlt === 1 ? 1.2 : fehlt === 2 ? 0.5 : 0);
+      if (typeof vorratVon !== 'function' || vorratVon(k) < zut[k] - 0.001) b += w;
+    });
+  }
+  return b;
+};
 const watchSaat = (d) => {
   const R = new Map(); for (const c of cells) if (Math.abs(tagNr(st.year, d) - (saatNein[c.b.id + '|' + c.j] ?? -99)) >= 7 && czFree(c, d) && !c.plan.some((p) => p.a > d) && !R.has(c.b.id + '|' + c.j)) R.set(c.b.id + '|' + c.j, c); const c = [...R.values()][0], ev = {}; if (!c) return null;
   CANDS.forEach((k) => { if (k === '.' || SPC[k] || isPerennial(k)) return; const w = winIn(k, c.b); if (!w || w[0] > d || w[1] < d) return; const pl = newPlanFor(c, k, 'now', d); if (pl) ev[k] = evalPlan(c, pl, k); });
-  const x = Object.keys(ev).filter((k) => !ev[k].late && !ev[k].rot && !ev[k].bad.length && ev[k].own > 0.5).sort((a, b) => pkScore(b, ev[b]) - pkScore(a, ev[a]))[0]; const nein = () => { saatNein[c.b.id + '|' + c.j] = tagNr(st.year, d); return null; }; if (!x) return nein();
+  const score = (k) => pkScore(k, ev[k]) + watchSaatBonus(k, d);
+  const x = Object.keys(ev).filter((k) => !ev[k].late && !ev[k].rot && !ev[k].bad.length && ev[k].own > 0.5).sort((a, b) => score(b) - score(a))[0]; const nein = () => { saatNein[c.b.id + '|' + c.j] = tagNr(st.year, d); return null; }; if (!x) return nein();
   if (!c.b.cells.filter((q) => q.j === c.j && czFree(q, d) && !q.plan.some((p) => p.a > d)).slice(0, 4).map((q) => CMD.plant(q.k, x, 'now')).some(Boolean)) return nein();
   if (st.lvl !== 'garden') goGarden(); vonSelbst(() => figDo(c, 'kneel', LINE.plant, FX.plant, 'plant')); return x;
 };

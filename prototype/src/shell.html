@@ -749,7 +749,8 @@ body.guiding :is(#tempoBtn,#tempoEin),body.platzwahl :is(#tempoBtn,#tempoEin),#s
 input[type=range]{accent-color:var(--ok)}
 /* Rechner: Knöpfe antworten auf die Maus, Fenster nutzen den Platz */
 @media (hover:hover){
- button:not(:disabled):not(.gesperrt):not(.czGo):hover,.chip:hover,.bookCard:hover,.bedRow:hover{background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent) 0 0)}
+ button:not(:disabled):not(.gesperrt):not(.czGo):not(.bedLbl):hover,.chip:hover,.bookCard:hover,.bedRow:hover{background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent) 0 0)}
+ .bedLbl:not(:disabled):hover::before{background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent) 0 0)}
 }
 @media (min-width:900px) and (min-height:560px){
  dialog#dlg:has(.tourPick>button:nth-of-type(4),.pondKinds,.dekoGrid,.plan,table){max-width:min(820px,calc(100vw - 48px))}

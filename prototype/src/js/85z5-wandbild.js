@@ -109,4 +109,15 @@ const wandDialog = () => {
     el.querySelector('[data-wl]').onclick = () => { zuDlg(); if (!CMD.wandbild(w)) return; const eta = buildEta(GARD.build); toast('Die Eimer stehen bereit.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(wandOrt(), 'reach', sayV('build_go'), heart); renderPanel(); }; });
   dlg.classList.add('wide');
 };
-OBJX.push({ k: 'wandbild', mesh: () => (WANDB.m && WANDB.m.parent && WANDB.m.parent.visible && !GARD.build ? WANDB.m : null), def: () => (GARD.wandbild ? { t: 'Wandbild', i: (GARD.wandbild.a === 'gross' ? [GARD.wandbild.m[1]] : GARD.wandbild.m).map((k) => WANDM[k][0]).join(', ') + '. Gemalt mit den Nachbarn.', a: [['neu', 'Wandbild ändern', !wandNein(), wandNein()]] } : null), run: () => { objClose(); wandDialog(); } });
+OBJX.push({ k: 'wandbild', mesh: () => {
+  if (!wandDa()) return null;
+  if (WANDB.m && WANDB.m.parent && WANDB.m.parent.visible) return WANDB.m;
+  const G = BRANDS[wandSeite()];
+  return G && G.userData.zier && G.userData.zier.visible && G.userData.wand ? G.userData.wand : null;
+}, def: () => {
+  if (!wandDa()) return null;
+  const nein = wandNein();
+  return GARD.wandbild
+    ? { t: 'Wandbild', i: (GARD.wandbild.a === 'gross' ? [GARD.wandbild.m[1]] : GARD.wandbild.m).map((k) => WANDM[k][0]).join(', ') + '. Gemalt mit den Nachbarn.', a: [['neu', 'Wandbild ändern', !nein, nein]] }
+    : { t: 'Brandwand', i: 'Die kahle Wand lässt sich mit den Nachbarn bemalen.', a: [['neu', 'Wandbild malen', !nein, nein]] };
+}, run: () => { objClose(); wandDialog(); } });

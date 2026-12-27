@@ -105,10 +105,32 @@ const watchTick = (t) => {
 const vonSelbst = (fn) => { selbst = true; try { return fn(); } finally { selbst = false; } };
 // Eine Reihe zu prüfen kostet Rechenzeit (für jede Kultur eine Proberechnung). Deshalb nur, was gerade Saatzeit hat, und nur eine Reihe am Tag. Passt dort nichts, fragt sie erst nach einer Woche wieder.
 const saatNein = {};
+const watchSaatBonus = (k, d) => {
+  let b = 0;
+  // Vielfalt: Kulturen bevorzugen, die gerade noch wenig oder gar nicht im Garten wachsen
+  const aktiv = cells.filter((q) => q.plan.some((p) => p.k === k && p.a <= d && p.e >= d)).length;
+  if (aktiv === 0) b += 2.2;
+  else if (aktiv <= 4) b += 0.6;
+  else b -= Math.min(2.5, (aktiv - 4) * 0.2);
+  // Rezepte & Ziele: Zutaten für noch nicht freigeschaltete oder noch nicht gekochte Rezepte priorisieren
+  if (typeof RCP !== 'undefined' && Array.isArray(RCP)) {
+    const koch = GARD.koch || {};
+    RCP.forEach(([id, , zut]) => {
+      if (!zut || !zut[k]) return;
+      const offen = !st.rcp || !st.rcp[id], ungekocht = !koch[id];
+      if (!offen && !ungekocht) return;
+      const fehlt = Object.entries(zut).filter(([rk, rq]) => rk.indexOf(':') < 0 && (typeof vorratVon === 'function' ? vorratVon(rk) < rq - 0.001 : true)).length;
+      const w = (ungekocht ? 1.0 : 0.6) + (fehlt === 1 ? 1.2 : fehlt === 2 ? 0.5 : 0);
+      if (typeof vorratVon !== 'function' || vorratVon(k) < zut[k] - 0.001) b += w;
+    });
+  }
+  return b;
+};
 const watchSaat = (d) => {
   const R = new Map(); for (const c of cells) if (Math.abs(tagNr(st.year, d) - (saatNein[c.b.id + '|' + c.j] ?? -99)) >= 7 && czFree(c, d) && !c.plan.some((p) => p.a > d) && !R.has(c.b.id + '|' + c.j)) R.set(c.b.id + '|' + c.j, c); const c = [...R.values()][0], ev = {}; if (!c) return null;
   CANDS.forEach((k) => { if (k === '.' || SPC[k] || isPerennial(k)) return; const w = winIn(k, c.b); if (!w || w[0] > d || w[1] < d) return; const pl = newPlanFor(c, k, 'now', d); if (pl) ev[k] = evalPlan(c, pl, k); });
-  const x = Object.keys(ev).filter((k) => !ev[k].late && !ev[k].rot && !ev[k].bad.length && ev[k].own > 0.5).sort((a, b) => pkScore(b, ev[b]) - pkScore(a, ev[a]))[0]; const nein = () => { saatNein[c.b.id + '|' + c.j] = tagNr(st.year, d); return null; }; if (!x) return nein();
+  const score = (k) => pkScore(k, ev[k]) + watchSaatBonus(k, d);
+  const x = Object.keys(ev).filter((k) => !ev[k].late && !ev[k].rot && !ev[k].bad.length && ev[k].own > 0.5).sort((a, b) => score(b) - score(a))[0]; const nein = () => { saatNein[c.b.id + '|' + c.j] = tagNr(st.year, d); return null; }; if (!x) return nein();
   if (!c.b.cells.filter((q) => q.j === c.j && czFree(q, d) && !q.plan.some((p) => p.a > d)).slice(0, 4).map((q) => CMD.plant(q.k, x, 'now')).some(Boolean)) return nein();
   if (st.lvl !== 'garden') goGarden(); vonSelbst(() => figDo(c, 'kneel', LINE.plant, FX.plant, 'plant')); return x;
 };

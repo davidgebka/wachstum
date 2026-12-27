@@ -111,7 +111,7 @@ wege: [
     { k: 'creuza', n: 'Crêuza', t: 'Ein Streifen Ziegel zwischen Kieseln, wie auf den alten Wegen bei Genua.', bild: 'creuza', f: [TOPF.terrakotta, TOPF.schiefer, TOPF.papier] }
   ],
   erweiterung: {
-    n: 'Dritte Terrasse', t: 'Über der Nordmauer lag früher noch eine Fascia. Die Macchia hat sie überwachsen, die Mauer ist längst eingestürzt. Stein für Stein lässt sie sich zurückholen.', seite: 'N', m: 4, bild: 'macchia',
+    n: 'Dritte Terrasse', t: 'Über der Nordmauer lag früher noch eine Fascia mit sieben jahrhundertealten Olivenbäumen. Die Macchia hat sie überwachsen, die Mauer ist längst eingestürzt. Stein für Stein lässt sie sich zurückholen.', seite: 'N', m: 4, bild: 'macchia', baum: 'olive', baumN: 7,
     schritte: [['any', 3, 'Macchia roden'], ['any', 3, 'Steine sammeln'], ['frost', 7, 'Trockenmauer aufsetzen'], ['dry', 3, 'Hang abtragen, Erde füllen']]
   },
   shedStyle: 'rustico', // Bauart (SHEDSTIL)
