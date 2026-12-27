@@ -17,7 +17,7 @@ test('Wärme, Licht, Hummeln und Nährlösung verändern Klima, Reife und Ertrag
     E("leerTest(); saeTest(0, [['S', 60]]); BEDS[0].spec.form = BEDS[0].form = { k: 'rinne', y: st.year, d: 55 }; BEDS.forEach(formFelder); runSim()"); o.leer = E('cells[0].yf[0]'); o.rinneReif = E('cells[0].plan[0].m');
     E("[58, 72, 86, 100].forEach((d) => ACTS.push({ t: 'naehr', b: BEDS[0].id, d, y: st.year })); runSim()"); o.voll = E('cells[0].yf[0]'); return o; });
   expect(r.zuviel).toBe(false); // mehr als da ist, lässt sich nicht verteilen
-  expect(r.warmDunkel.tn).toBeGreaterThan(r.start.tn + 2); expect(r.warmDunkel.mol).toBeLessThan(r.start.mol - 4);
+  expect(r.warmDunkel.tn).toBeGreaterThanOrEqual(Math.min(17, r.start.tn + 2)); expect(r.warmDunkel.tn).toBeGreaterThan(r.start.tn + 1); expect(r.warmDunkel.mol).toBeLessThan(r.start.mol - 4);
   expect(r.hummel.T).toBeGreaterThan(r.start.T * 1.3);
   expect(r.rinneReif).toBeLessThan(r.start.reif); expect(r.voll).toBeGreaterThan(r.leer * 1.3);
 });

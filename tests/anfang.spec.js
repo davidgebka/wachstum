@@ -27,7 +27,7 @@ test('Begrüßung nennt Ziel und Jahr, die Uhr steht bei den Fragen, das Tutoria
 });
 
 test('Startfragen: Gärtnern oder Planen als gleichwertige Türen; Zuschauen schaltet sich nach aktivem Spielen frei (E45 #1b/#3)', async ({ page }) => {
-  const errors = await open(page, { keepTour: true, before: frisch });
+  const errors = await open(page, { keepTour: true, stufen: true, before: frisch });
   await page.waitForSelector('.tourPick [data-m=cozy]');
   await expect(page.locator('.tourPick [data-m]')).toHaveCount(2);
   await expect(page.locator('.tourPick [data-m=plan]')).toBeVisible();

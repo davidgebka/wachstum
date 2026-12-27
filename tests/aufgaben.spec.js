@@ -103,7 +103,7 @@ test('Rundgang erledigt die kleinen Pflichten auf einmal, Entscheidungen bleiben
   await expect(page.locator('.czRund')).toBeVisible(); await expect(page.locator('#secPlant')).toContainText('Das machst du selbst'); // Pflege und eigene Entscheidungen stehen getrennt
   const before = await page.evaluate(() => window.__api.rg().length);
   expect(before).toBeGreaterThan(1);
-  const a0 = await page.evaluate(() => window.__api.tx((o) => o.TACTS.length));
+  const a0 = await page.evaluate(() => window.__api.tx((o) => o.ACTS.length + o.TACTS.length));
   const k0 = await page.evaluate(() => window.__st.pick.length);
   await page.click('.czRund');
   await ruhe(page);
@@ -111,7 +111,7 @@ test('Rundgang erledigt die kleinen Pflichten auf einmal, Entscheidungen bleiben
   // seit Etappe X (E30) bleibt das Ernten in „Gärtnern“ beim Spieler: Der Korb ist wie vorher, die reifen Beete stehen weiter auf der Liste
   expect(await page.evaluate(() => window.__st.pick.length)).toBe(k0);
   await expect(page.locator('[data-act=czDo][data-a=harvest]').first()).toBeVisible();
-  await expect.poll(() => page.evaluate(() => window.__api.tx((o) => o.TACTS.length)), { timeout: 40000 }).toBeGreaterThan(a0);
+  await expect.poll(() => page.evaluate(() => window.__api.tx((o) => o.ACTS.length + o.TACTS.length)), { timeout: 40000 }).toBeGreaterThan(a0);
   // Schnitt am Baum ist eine Entscheidung und bleibt stehen
   expect(await page.evaluate(() => window.__api.tx((o) => o.TACTS.filter((e) => e.t === 'cut' && e.y === window.__st.year && e.d === 175).length))).toBe(0);
   // die Figur zeigt die Stationen nacheinander
