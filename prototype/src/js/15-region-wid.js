@@ -6,7 +6,7 @@
 const WID_ALLE = (L, t) => Object.fromEntries(L.map((k) => [k, t]));
 const widBaum = (art, v, ul, x, z) => { const t = maulbeere0(), J = JSON.parse(JSON.stringify(t.s).replace(/"weiss"/g, JSON.stringify(v))); return Object.assign(t, { art, v, ul, x, z, s: J }); };
 REGDEF.wid = (S) => ({
-  ...S, wip: false, ownLook: true, n: 'Ferlo', gardenName: 'Widou Thiengoly', loc0: 'widou',
+  ...S, wip: true, ownLook: true, n: 'Ferlo', gardenName: 'Widou Thiengoly', loc0: 'widou',
   jahr: 2010, jahrAb: 7, nordjahr: true, startTag: 1, welt: 'westafrika',
   robo: {}, sorten: undefined, wild: undefined,
   can: { lawn: false, power: false, tap: false },

@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.102",
-    "generatedAt": "2026-12-26T23:04:29.751Z",
+    "generatedAt": "2026-12-27T09:29:58.545Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -22797,7 +22797,7 @@
           "t": "Sucht mit langem Schnabel im lockeren Sand."
         }
       ],
-      "wip": false,
+      "wip": true,
       "ownLook": true,
       "jahrAb": 7,
       "nordjahr": true,

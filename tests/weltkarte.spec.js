@@ -7,7 +7,7 @@ const HANDY = { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile:
 
 test('Karte (E31): jeder Garten heißt nach seiner Region, die Infokarte nennt deutsch Region und Land', async () => {
   const n = await rechner().evaluate(() => window.__api.tx((o) => Object.fromEntries(o.WELT_REG.map((r) => [r.k, o.weltDe(r)]))));
-  expect(n).toMatchObject({ sued: 'Deutschland', lig: 'Ligurien, Italien', jp: 'Tōhoku, Japan', is: 'Südisland, Island', nyc: 'USA', ke: 'Zentralkenia, Kenia', aot: 'Neuseeland' });
+  expect(n).toMatchObject({ sued: 'Deutschland', lig: 'Ligurien, Italien', jp: 'Tōhoku, Japan', is: 'Südisland, Island', nyc: 'USA', xoc: 'Mexiko' });
 });
 
 test('Der Gartenname führt zum eigenen Garten, umbenennen gilt sofort, von dort geht es zur Weltkarte', async ({ page }) => {
@@ -20,21 +20,23 @@ test('Der Gartenname führt zum eigenen Garten, umbenennen gilt sofort, von dort
   expect(errors).toEqual([]);
 });
 
-test('Weltkarte zeigt alle geplanten Regionen in Landessprache und markiert WIP', async ({ page }) => {
+test('Weltkarte zeigt genau die spielbaren Gärten in Landessprache, keine geplanten', async ({ page }) => {
   await openCozy(page);
   await page.evaluate(() => window.__api.open('welt'));
   await expect(page.locator('#dlg')).toBeVisible();
   await expect(page.locator('.wkMap')).toBeVisible();
-  // Alle geplanten Regionen (E8) stehen auf der Karte
   const labels = await page.locator('.wkPin .wkLbl').allTextContents();
-  for (const name of ['Süddeutschland', 'Liguria', '東北', 'Suðurland', 'New York', 'بلاد الشام', 'Kenya ya Kati', 'കേരളം', 'Xochimilco', 'Waikato']) {
-    expect(labels).toContain(name);
-  }
-  // Ligurien, Japan, Island, New York und Xochimilco sind spielbar, die Levante ist geplant
+  expect([...new Set(labels)].sort()).toEqual(['Süddeutschland', 'Liguria', '東北', 'Suðurland', 'New York', 'Xochimilco'].sort());
   for (const k of ['lig', 'jp', 'is', 'nyc', 'xoc']) { await page.locator('.wkPin[data-wk="' + k + '"] .wkLbl').click(); await expect(page.locator('#wkGo')).toBeVisible(); }
-  await page.locator('.wkPin[data-wk="lev"] .wkLbl').click();
-  await expect(page.locator('.wkBadge.geplant')).toContainText('Geplant');
-  await expect(page.locator('#wkGo')).toHaveCount(0);
+});
+
+test('Ein ruhender Garten (wip) steht in keiner Karte und keiner Liste, auch wenn er angefangen ist; sein Spielstand bleibt, und wer dort ist, kommt weg', () => {
+  const orte = "JSON.stringify(weltListe().map((r) => r.k))", listen = "gartenListe('sued') + nbKarte()";
+  const dort = rechner({ region: 'wid' }), lies = (p, x) => p.jetzt((q) => window.__E(q), x);
+  expect(JSON.parse(lies(dort, orte))).toContain('wid'); expect(lies(dort, listen)).toContain('Du bist hier'); expect(lies(dort, listen)).toContain('data-geh="sued"');
+  const alt = JSON.stringify({ st: { year: 2020, day: 200 }, day: 200, gard: { beds: [{}] } }), p = rechner({ speicher: { 'wachstum-garten-wid': alt } });
+  expect(JSON.parse(lies(p, orte))).toEqual(['sued', 'lig', 'jp', 'is', 'nyc', 'xoc']); expect(lies(p, listen)).not.toContain('Widou');
+  lies(p, 'save()'); expect(lies(p, "store.getItem('wachstum-garten-wid')")).toBe(alt);
 });
 
 test('Heute ist der Tag, bis zu dem gespielt wurde; nur wer vorausschaut, sieht eine Vorschau', async ({ page }) => {
@@ -62,7 +64,7 @@ test.describe('Weltkarte am Handy', () => {
     const errors = await open(page, { stufe: 'cozy' }), D = page.locator('#dlg'), roll = () => page.evaluate(() => { const w = document.querySelector('.wkRoll'); return [w.scrollLeft, w.scrollWidth / 3]; });
     const passt = () => page.evaluate(() => ['#dlg', '#dlgIn'].every((s) => { const e = document.querySelector(s); return e.scrollHeight <= e.clientHeight + 1; }));
     await page.evaluate(() => { window.__api.open('welt'); }); await expect(D.locator('.wkInfoPop')).toBeInViewport({ ratio: 1 });
-    expect(await passt()).toBe(true); await expect(D).not.toContainText(/bald/i); await expect(D.locator('[data-wk][tabindex="0"]')).toHaveCount(10);
+    expect(await passt()).toBe(true); await expect(D).not.toContainText(/bald/i); await expect(D.locator('[data-wk][tabindex="0"]')).toHaveCount(6);
     for (let i = 0; i < 6; i++) { await page.evaluate(() => { document.querySelector('.wkRoll').scrollLeft -= 700; }); await page.waitForTimeout(120); const [x, w] = await roll(); expect(x).toBeGreaterThan(0); expect(x).toBeLessThan(2 * w + 1); }
     await page.tap('#wkMineBtn'); await expect(page.locator('#dlgT')).toHaveText('Meine Gärten'); expect(await passt()).toBe(true);
     await expect(D.locator('.wkCard').first()).toContainText('2020'); await expect(D.getByText('Meine Gärten')).toHaveCount(1); expect(errors).toEqual([]);

@@ -32,7 +32,7 @@
 | **G** | [Feste und Geschichte](#etappe-g--feste-und-geschichte) (137, 138) in vier Teilen | ✅ 26.12. (G1–G4, alle sechs Regionen; inkl. Kirschblüte in Tōhoku) |
 | **H** | [Aus dem elften Spieletest](#etappe-h--aus-dem-elften-spieletest) (139–147) | ✅ 26.12. (H1–H3) |
 | **J** | [Schneller und schlanker](#etappe-j--schneller-und-schlanker) aus dem Code-Audit | ✅ 26.12. (J1–J4) |
-| **10–17** | Widou 2010, Levante, Havanna 2000, Kerala 1960, Kenia 2070, Anden, Aotearoa, Amazonas 1952 ([Reihenfolge und Begründung](#neue-regionen)) | nach T, einzeln, auf Davids Startzeichen |
+| **10–17** | Widou 2010, Levante, Havanna 2000, Kerala 1960, Kenia 2070, Anden, Aotearoa, Amazonas 1952 ([Reihenfolge und Begründung](#neue-regionen)) | ⏸ **ruht** seit 27.12. (E44); Widou ist gebaut, aber ausgeblendet |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
 
@@ -300,6 +300,8 @@ Grundlage ist ein Versuch vom 23.12.: vier ausgedachte Regionen (Tropen, Südhal
 
 ## Neue Regionen
 
+**⏸ Ruht seit dem 27.12.2026 (E44).** Zuerst werden die sechs spielbaren Gärten besser. Die geplanten Orte stehen nicht mehr auf der Weltkarte. Widou ist gebaut, David ist damit aber nicht zufrieden: Das Paket steht auf `wip: true` und ist nirgends wählbar, angefangene Spielstände bleiben liegen. Zum Wiederaufnehmen im Paket `wip: false` und in `WELT_REG` (`85n-weltkarte.js`) `status: 'gebaut'` setzen; die Karteneinträge der übrigen Orte stehen in der Git-Geschichte bis `v0.102`. Was folgt, gilt weiter als Vorarbeit.
+
 Grundlage sind der [Ablauf](regionen/ABLAUF.md), das [Regelwerk](regionen/REGELWERK.md) und die Dossiers in [`regionen/`](regionen/README.md).
 
 | Reihenfolge | Region | Zeit | Spielgefühl und neue Technik |
@@ -395,6 +397,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | **E41** | Neue Regionen (26.12.) | **Havanna 2000** und **Widou 2010** kommen dazu, **Kerala spielt 1960** statt 1930, Kenia 2070 und die Levante bleiben. **Amazonas in den 1950ern** nur mit Bleistift: erst Quellen prüfen. Ersetzt in E34 die Grenze von elf Regionen und für diese Orte die Absage an Brasilien und Wüstenrand. |
 | **E42** | Empfehlungen zu den neuen Regionen (26.12.) | **Grundsätzlich bestätigt**, je Region im Dossier ([Übersicht](regionen/README.md)). Damit ist der **Amazonas eingeplant** (Careiro, Start 1952, letzter Platz). Kenia 2070 behält das heutige Klima (E11). In **Widou** 18 belegte ganze Sätze auf Pulaar, die übrigen Sprüche auf Französisch (geändert am 26.12., vorher: einzelne Wörter, sonst Deutsch). Jeder Bau beginnt weiter erst auf Davids Startzeichen. |
 | **E43** | Widou, Fragerunde (26.12.) | Alle 14 Fragen **wie empfohlen**: Grundriss A, Beginn im Juli 2010, Wasser ab April knapp und einmal eingeteilt, Wasserturm und Tränke hinter dem Zaun sichtbar, junge Ziege als Haustier, ein Fest am Ende des Fastens. Liste im [Dossier](regionen/widou.txt). Der Bau wartet auf Davids Startzeichen. |
+| **E44** | Neue Regionen ruhen (27.12.) | Kein weiterer Ausbau der Regionen, vorerst ohne Termin. Geplante Orte sind **von der Weltkarte genommen**, **Widou ist ausgeblendet** und wird vielleicht später überarbeitet. Setzt die Reihenfolge aus E34, E41 und E42 aus. |
 
 ## Was fertig ist
 

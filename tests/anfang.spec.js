@@ -22,7 +22,7 @@ test('Begrüßung nennt Ziel und Jahr, die Uhr steht bei den Fragen, das Tutoria
   await expect(page.locator('#coach')).toContainText('der Garten gehört dir'); await expect(page.locator('#coachX')).toHaveCount(0);
   await page.click('#coachOk');
   await expect(page.locator('#coach')).toBeHidden();
-  expect(await page.evaluate(() => [window.__st.tut, window.__st.mode])).toEqual([null, 'cozy']);
+  expect(await page.evaluate(() => [window.__st.tut, window.__st.mode, window.__st.speed])).toEqual([null, 'cozy', 0.05]); // „Spielen“: 20 Sekunden je Tag, nicht „Schnell“
   expect(errors).toEqual([]);
 });
 

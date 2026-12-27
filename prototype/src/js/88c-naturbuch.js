@@ -57,7 +57,7 @@ const nbKalender = (mon) => {
     + festKal() + '<div class="btnrow"><button class="btn ghost" data-act="jour">Tagebuch</button><button class="btn ghost" data-act="rot">Fruchtfolge</button><button class="btn ghost" data-act="shop">' + LISTEN + '</button></div>';
 };
 const nbKarte = () => {
-  const m = WELT_REG.filter((r) => weltPlayable(r) || weltGardenMeta(r.k).saved);
+  const m = weltListe().filter((r) => weltPlayable(r) || weltGardenMeta(r.k).saved);
   return '<div class="nbWelt">' + weltMapSVG(REGK, weltPalette(REGK)) + '</div><h3>Deine Gärten</h3><div class="nbListe">' + m.map((r) => { const g = weltGardenMeta(r.k); return '<button data-nbw="' + r.k + '"><b>' + esc(r.local) + ' <small>' + esc(weltDe(r)) + '</small></b><span>' + (g.active ? 'Hier bist du gerade, Jahr ' + g.year : g.saved ? 'Jahr ' + g.year + (g.beds ? ', ' + g.beds + ' Beete' : '') : 'Noch nicht begonnen') + '</span></button>'; }).join('') + '</div>';
 };
 const nbFreunde = () => {

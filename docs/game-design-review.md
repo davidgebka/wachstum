@@ -4,6 +4,8 @@
 
 Nothing here is scheduled. The [roadmap](11-roadmap.md) stays the only valid plan. The numbers P1, F1 and D1 count only within this document.
 
+**Done since (27 December):** D1, the clock now runs at normal speed after the tutorial. D3, new regions are shelved: the planned ones are off the map and Widou is hidden (roadmap, E44). The review below describes the state before that.
+
 ## In short
 
 1. **The garden is lovely and the first impression is strong.** Place, light, figure, seasons and the promise that you cannot lose are already better than much of the genre.

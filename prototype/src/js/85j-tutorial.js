@@ -87,7 +87,7 @@ const tutEnd = (done) => {
   if (st.tut == null) return;
   const last = st.tut.i >= tutWeg(st.tut.v).length - 1, kap = istKap(st.tut.v) && KAPITEL.find((k) => k[0] === st.tut.v); if (done || (last && !kap)) PROFILE.kap[kap ? kap[0] : 'start'] = 1; einmalZuletzt = performance.now() - 25000; // eine Viertelminute Ruhe, dann darf der nächste Zettel kommen
   st.tut = null; tutB = null; tutTxt = ''; tutWart = 0; figZeig();
-  if (!kap && (done || last) && st.speed === 0) setSpeed(1);
+  if (!kap && (done || last) && st.speed === 0) tempoSetz(1); // 1 = „Spielen“, nicht „Schnell“
   tutShow(); kennApply(); renderPanel(); save();
   if (kap) { if (done) toast('Geschafft: „' + kap[1] + '“'); } else toast(done || last ? 'Viel Freude im Garten!' : (stufenAn() ? '' : 'Alles ist frei. ') + 'Das Tutorial findest du jederzeit im Menü wieder.');
 };
