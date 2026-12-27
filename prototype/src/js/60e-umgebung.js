@@ -93,10 +93,10 @@ const umgTick = (t) => {
 };
 
 // Leichte Alltags-Begegnung am Nachbargarten (keine neue Währung, kein Eingriff in vergleich-sued.json)
-const umgNbHit = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.0, 1.4), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); scene.add(umgNbHit);
+const umgNbHit = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.45, 0.9), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); scene.add(umgNbHit);
 if (typeof setTimeout === 'function') setTimeout(() => {
   if (typeof OBJX === 'undefined') return;
-  OBJX.push({ k: 'nachbarZaun', mesh: () => { if (GEL.umgebung !== 'bahn' || st.roots) return null; umgNbHit.position.set(-LAWN.w / 2 - 1.1, 0.5, LAWN.z); umgNbHit.updateMatrixWorld(); return umgNbHit; },
+  OBJX.push({ k: 'nachbarZaun', mesh: () => { if (GEL.umgebung !== 'bahn' || st.roots) return null; umgNbHit.position.set(-LAWN.w / 2 - 2.4, 0.22, LAWN.z - 1.4); umgNbHit.updateMatrixWorld(); return umgNbHit; },
     def: () => {
       const d = today(), ok = umgNBTag !== tagNr(st.year, d);
       return { t: 'Nachbargarten', i: ok ? 'Über den Zaun tauscht du gern ein paar Samen oder einen guten Tipp.' : 'Heute habt ihr schon kurz geplaudert.', a: [['swap', ok ? 'Kurz rüberwinken' : 'Schon geplaudert', ok, '']] };

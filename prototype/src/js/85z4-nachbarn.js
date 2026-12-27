@@ -28,6 +28,7 @@ const passantRuf = (p) => { const w = p.nb && nbWunsch(); ruf(p.m, p.nb ? wahl(w
 const passantTipp = (p, t = performance.now()) => { if (p.nb) { nbDialog(p.nb.id); return; } p.st = 'schau'; p.t0 = t; passantRuf(p); if (!FIG.act && !FIG.path.length && !FIG.queue) { FIG.look = { x: p.x, z: p.z }; FIG.act = { pose: 'reach', until: t + 1200, t0: t }; say(sayV('nb_gruss'), 2600); } };
 const fensterTipp = (q) => { const n = nbListe().find((x) => x.fenster != null && FENS.L[x.fenster === 'oma' ? FENS.oma : x.fenster] === q); if (n && nbDa(n)) { nbDialog(n.id); return; } if (q.wer < performance.now()) { nhRuf(q, performance.now(), 6000); return; } ruf(q.m, wahl(REG.passanten)); };
 [0, 1, 2, 3].forEach((i) => OBJX.push({ k: 'leute' + i, mesh: () => { const p = PASSANT.L[i]; return p && p.da ? p.m : null; }, def: () => null, tipp: () => passantTipp(PASSANT.L[i]) }));
+[0, 1].forEach((i) => OBJX.push({ k: 'stoop' + i, mesh: () => { const s = typeof STOOP !== 'undefined' && STOOP.L[i]; return s && s.da && s.m && s.m.visible ? s.m : null; }, def: () => null, tipp: () => { const s = STOOP.L[i]; if (s && s.nb) nbDialog(s.nb.id); return true; } }));
 OBJX.push({ k: 'haube', mesh: () => (haubeP && haubeP.da ? haubeP.m : null), def: () => null, tipp: () => ruf(haubeP.m, wahl(REG.passanten)) });
 OBJX.push({ k: 'fenster', mesh: () => (FENS.G && FENS.G.visible && FENS.G.parent ? FENS.G : null), def: () => null, tipp: () => { const p = tippPkt, N = FENS.G.getWorldPosition(new THREE.Vector3()); if (!p) return false; const q = FENS.L.find((f) => f.m && Math.abs(p.x - N.x - f.x) < FENB * 0.65 && p.y > f.y - 0.1 && p.y < f.y + FENH + 0.1); if (!q) return false; fensterTipp(q); return true; } });
 // ---- Nachbarn: Wunsch, Geschenk, Dank ----
@@ -52,8 +53,10 @@ CMD.schenken = (id) => {
   JOUR.push({ t: 'note', y: st.year, d: today(), txt: w.q.n + ' bekam ' + nbWas(w) + (g ? ' und bedankt sich: ' + nbDankTxt(g) : '') + '.' }); save(); return { q: w.q, f, g: g || null };
 };
 const nbSchenken = (id) => {
-  const r = CMD.schenken(id); if (!r) return false; const T = torWeg(); if (isCozy()) figDo(T ? { x: T[0][0], z: T[0][1] } : besuchPlatz(), 'basket', sayV('nb_dank'), heart, 'nb');
-  const p = PASSANT.L.find((x) => x.da && x.nb === r.q) || (BESUCH.st && BESUCH.p.nb === r.q ? BESUCH.p : null); if (p) ruf(p.m, wahl(r.q.say.danke), 5000); toast(r.q.n + (r.g ? ' bedankt sich: ' + nbDankTxt(r.g) + '.' : ' freut sich.'), null, null, 7000); renderPanel(); return true;
+  const r = CMD.schenken(id); if (!r) return false;
+  const stp = typeof STOOP !== 'undefined' ? STOOP.L.find((x) => x.da && x.nb === r.q && x.m && x.m.visible) : null;
+  const T = torWeg(); if (isCozy()) figDo(stp ? { x: -GARD.lawn.w / 2 + 0.9, z: strZ() + 0.45 } : T ? { x: T[0][0], z: T[0][1] } : besuchPlatz(), 'basket', sayV('nb_dank'), heart, 'nb');
+  const p = stp || PASSANT.L.find((x) => x.da && x.nb === r.q) || (BESUCH.st && BESUCH.p.nb === r.q ? BESUCH.p : null); if (p) ruf(p.m, wahl(r.q.say.danke), 5000); toast(r.q.n + (r.g ? ' bedankt sich: ' + nbDankTxt(r.g) + '.' : ' freut sich.'), null, null, 7000); renderPanel(); return true;
 };
 // jeder gelebte Tag: Wünsche kommen und vergehen, gute Freunde packen mit an; beim Zuschauen verschenkt die Figur selbst
 const nbTag = (d) => {
