@@ -1,5 +1,5 @@
 // ---------- Sichtbares Wetter: Regen, Schnee, Jahreszeit und Geräusche ----------
-const NDROP = 420;
+const NDROP = 720;
 const rainPos = new Float32Array(NDROP * 6), rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
 const rainL = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: STYLE.c('regen'), transparent: true, opacity: 0.78, depthWrite: false })); rainL.frustumCulled = false; rainL.visible = false; scene.add(rainL);
 // Schnee: drei Sorten Flocken (fein, mittel, groß), jede mit eigenem gemalten Bild. Die Größe geht mit dem Zoom mit: weit weg feine Punkte, nah etwa 5 Bildpunkte
@@ -9,7 +9,7 @@ const flockeBild = (n) => { const N = 32, t = spriteTex(N, N, (g) => { g.fillSty
 const FLOCKEN = [[0.72, 0.75], [1, 0.88], [1.35, 0.98]], snowP = new THREE.Group(); scene.add(snowP); snowP.visible = false; // [Größe, Deckkraft]
 FLOCKEN.forEach(([, o], n) => { const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NDROP), 3)); const p = new THREE.Points(G, new THREE.PointsMaterial({ map: flockeBild(n), size: 3, sizeAttenuation: false, transparent: true, opacity: o, depthWrite: false })); p.frustumCulled = false; snowP.add(p); });
 const flockeMass = () => Math.max(1.8, Math.min(5, 1.2 + 0.016 * curPPM()));
-const NSAK = 85, sakGeo = new THREE.BufferGeometry(); sakGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NSAK * 3), 3));
+const NSAK = 130, sakGeo = new THREE.BufferGeometry(); sakGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NSAK * 3), 3));
 const sakBild = spriteTex(24, 24, (g) => { g.fillStyle = TOPF.kirschbluete; g.translate(12, 12); g.rotate(0.4); g.beginPath(); g.ellipse(0, 0, 8, 4.5, 0, 0, Math.PI * 2); g.fill(); });
 const sakuraP = new THREE.Points(sakGeo, new THREE.PointsMaterial({ map: sakBild, size: 6, sizeAttenuation: false, transparent: true, opacity: 0.9, depthWrite: false })); sakuraP.frustumCulled = false; sakuraP.visible = false; scene.add(sakuraP);
 const sakAn = (d) => { const s = REG.scene && REG.scene.sakura; return !!s && d >= s[0] && d <= s[1]; };
@@ -45,7 +45,9 @@ const updWeather = (d) => {
 const animWeather = (t, dt) => {
   glasTick(t); if (REG.wind) animWind(t);
   if (!rainL.visible && !snowP.visible && !sakuraP.visible) return;
-  const g = st.lvl === 'garden' || !!GEL.hof, bx = g ? LAWN.x : BEDS[st.bed].x, bz = GEL.hof ? hofZ() + GEL.hof.d / 2 : g ? LAWN.z : BEDS[st.bed].z, w = g ? LAWN.w : 3, dp = GEL.hof ? GEL.hof.d - 0.1 : g ? LAWN.d : 2.4, top = g ? 3.2 : 1.8;
+  const g = st.lvl === 'garden' || !!GEL.hof, uB = g && !GEL.hof && typeof UMG_BOX === 'object' && UMG_BOX.on ? UMG_BOX : null;
+  const bx = uB ? (uB.x0 + uB.x1) / 2 : g ? LAWN.x : BEDS[st.bed].x, bz = GEL.hof ? hofZ() + GEL.hof.d / 2 : uB ? (uB.z0 + uB.z1) / 2 : g ? LAWN.z : BEDS[st.bed].z;
+  const w = uB ? uB.x1 - uB.x0 - 0.4 : g ? LAWN.w : 3, dp = GEL.hof ? GEL.hof.d - 0.1 : uB ? uB.z1 - uB.z0 - 0.4 : g ? LAWN.d : 2.4, top = g ? 3.2 : 1.8;
   if (sakuraP.visible) {
     sakuraP.material.size = Math.max(4, Math.min(9, 3 + 0.024 * curPPM()));
     const sp = sakGeo.attributes.position;

@@ -73,7 +73,7 @@ const roboDialog = (k) => {
     const B = GARD.build, box = el.querySelector('#roboBox'), S = ROBO[k], ohne = !stromDa();
     const draw = () => {
       box.innerHTML = '<div class="note">' + S.text + '</div>' + (k === 'helfer' ? roboFormen(S.c, f) + '<div class="note">Die Form ändert nur das Aussehen, und du kannst sie jederzeit wechseln.</div>' : '') + '<div class="note">' + S.strom + ' ' + buildDays(S.schritte) + ' Arbeitstage.</div>' + (B ? bauNotiz() : ohne ? '<div class="note"><b>Noch kein Strom.</b> Erst müssen Solarmodule aufs Dach ' + SHN().am + '.</div>' : '') + stepsHtml(S.schritte)
-        + '<div class="btnrow">' + (ohne && !B ? '<button class="btn" data-rb="solar">Solarmodule planen</button>' : '<button class="btn" data-rb="platz"' + (B ? ' disabled' : '') + '>' + bauKnopf('Platz für die Station wählen') + '</button>') + '</div>';
+        + '<div class="btnrow">' + (ohne && !B ? '<button class="btn" data-rb="solar">Solarmodule planen</button>' : '<button class="btn" data-rb="platz"' + (B && bqList().length >= BQUEUE_MAX ? ' disabled' : '') + '>' + bauKnopf('Platz für die Station wählen') + '</button>') + '</div>';
       box.querySelectorAll('[data-rk]').forEach((b) => { b.onclick = () => { f = b.dataset.rv; draw(); }; });
       box.querySelector('[data-rb]').onclick = (e) => { zuDlg(); if (e.currentTarget.dataset.rb === 'solar') shedKitDialog(); else roboPlatz(k, false, k === 'helfer' ? f : undefined); };
     }; draw();
