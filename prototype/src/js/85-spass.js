@@ -171,6 +171,11 @@ const pling = () => {
   if (!st.sound || !AC) return; const t0 = AC.currentTime;
   [784, 1047, 1319].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + i * 0.08; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.35); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + 0.4); });
 };
+const bedPop = (b) => {
+  if (!b || !b.cells || REDUCE || !isCozy()) return;
+  const el = typeof lbls !== 'undefined' && lbls[b.n];
+  if (el && el.animate) el.animate([{ transform: 'translate(-50%,-100%) scale(1)' }, { transform: 'translate(-50%,-112%) scale(1.12)' }, { transform: 'translate(-50%,-100%) scale(1)' }], { duration: 280, easing: 'cubic-bezier(.2,.9,.3,1.2)' });
+};
 // Ernte einsammeln und zeigen: aus dem Beet oder von einer angetippten Pflanze
 const czPickShow = (b, k, from) => {
   // b: Beet oder Obstbaum (Bäume pflückt die Figur von der Leiter)
@@ -178,6 +183,7 @@ const czPickShow = (b, k, from) => {
   if (!kg0) return 0;
   const got = {}; st.pick.slice(n0).forEach((p) => { got[p.k] = (got[p.k] || 0) + p.kg; });
   const pos = from || { x: b.x, z: b.z }, cols = Object.keys(got).map((x) => COL[x] || MOEBS.ballStandard);
+  if (!isT) bedPop(b);
   flyFruit(pos.x, isT ? 1.4 : b.h + 0.15, pos.z, cols, Math.min(9, 3 + Math.round(kg0 * (isT ? 0.6 : 1.5)))); pling();
   figDo(from || (isT ? treeSpot(b) : bedSpot(b)), 'basket', pickSay(kg0, r), '<span class="fxB">' + basketSVG(cols[0], isT) + '</span>' + fxWort(Object.keys(got).length === 1 ? kg(kg0) + ' kg ' + nmK(Object.keys(got)[0]) : kg(kg0) + ' kg geerntet'), isT ? 'Tpick' : undefined);
   // Rekord: die größte Ernte einer Sorte auf einmal (erst ab der zweiten Ernte)

@@ -14,13 +14,13 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* Rollen und Maße (docs/stil/oberflaeche.md): Regeln unten nennen nur diese Namen, nie Farbwerte oder eigene Größen. Regionen dürfen Rollen in farben.ui umlegen (15c-oberflaeche.js) */
 :root{--haupt:var(--acc);--on-haupt:#fff;--haupt-text:var(--acc-ink);--weg:var(--acc-ink);--eilt:var(--acc-ink);--wahl:var(--ink);--on-wahl:var(--bg);--fokus:var(--acc);
---s-klein:12px;--s-neben:13px;--s-text:14px;--s-gross:16px;--s-titel:20px;--s-kopf:24px;--e-klein:3px;--e-knopf:4px;--e-karte:5px;--e-fenster:7px;--e-rund:99px;--rand:transparent;
+--s-klein:14px;--s-neben:14px;--s-text:14px;--s-gross:16px;--s-titel:20px;--s-kopf:24px;--e-klein:3px;--e-knopf:4px;--e-karte:5px;--e-fenster:7px;--e-rund:99px;--rand:transparent;
 --karte:color-mix(in srgb,var(--soft) 58%,var(--panel));--knopf:light-dark(color-mix(in srgb,var(--soft) 98%,var(--ink)),color-mix(in srgb,var(--soft) 88%,var(--ink)));--flaeche:color-mix(in srgb,var(--panel) 80%,transparent);--flaeche-fest:color-mix(in srgb,var(--panel) 94%,transparent);--weich:blur(7px) saturate(1.15);--weichG:blur(16px) saturate(1.15);
 --schnitt:polygon(0 2px,42% 0,100% 1.5px,calc(100% - 1.5px) 100%,56% calc(100% - 1.5px),1.5px calc(100% - .5px));--schnitt2:polygon(1.5px 0,60% 1.5px,calc(100% - 1.5px) 0,100% calc(100% - 2px),44% 100%,0 calc(100% - 1.5px));--schnittG:polygon(0 3px,36% 0,71% 2.5px,100% .5px,calc(100% - 2px) calc(100% - 2px),63% 100%,29% calc(100% - 2px),2px 100%)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:var(--s-text)/1.45 Manrope,system-ui,sans-serif;overflow:hidden}
-body.grossText{--s-klein:14px;--s-neben:15px;--s-text:16px;--s-gross:18px;--s-titel:22px;--s-kopf:26px}
+body.grossText{--s-klein:15px;--s-neben:16px;--s-text:16px;--s-gross:18px;--s-titel:22px;--s-kopf:26px}
 body.ruhig *,body.ruhig *::before,body.ruhig *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 body.cbPat .meter i u,body.cbPat .tankbar i{background-image:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,.35) 4px,rgba(255,255,255,.35) 7px)}
 .warumC{display:inline-block;margin:2px 0}.warumC summary{cursor:pointer;color:var(--ink);font-weight:600;list-style:none}.warumC summary::-webkit-details-marker{display:none}.warumC summary::before{content:"▸ ";color:var(--haupt)}.warumC[open] summary::before{content:"▾ "}.warumC>div{margin:4px 0 6px;padding:6px 10px;border-radius:var(--e-klein);background:var(--karte)}
@@ -21123,11 +21123,17 @@ const pling = () => {
   if (!st.sound || !AC) return; const t0 = AC.currentTime;
   [784, 1047, 1319].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = t0 + i * 0.08; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.35); o.connect(g); g.connect(AMB); o.start(t); o.stop(t + 0.4); });
 };
+const bedPop = (b) => {
+  if (!b || !b.cells || REDUCE || !isCozy()) return;
+  const el = typeof lbls !== 'undefined' && lbls[b.n];
+  if (el && el.animate) el.animate([{ transform: 'translate(-50%,-100%) scale(1)' }, { transform: 'translate(-50%,-112%) scale(1.12)' }, { transform: 'translate(-50%,-100%) scale(1)' }], { duration: 280, easing: 'cubic-bezier(.2,.9,.3,1.2)' });
+};
 const czPickShow = (b, k, from) => {
   const isT = !b.cells, n0 = st.pick.length, r = ripeOf(b, today()).map(([x]) => x).filter((x) => !k || x === k), kg0 = CMD.harvest(b.id, k);
   if (!kg0) return 0;
   const got = {}; st.pick.slice(n0).forEach((p) => { got[p.k] = (got[p.k] || 0) + p.kg; });
   const pos = from || { x: b.x, z: b.z }, cols = Object.keys(got).map((x) => COL[x] || MOEBS.ballStandard);
+  if (!isT) bedPop(b);
   flyFruit(pos.x, isT ? 1.4 : b.h + 0.15, pos.z, cols, Math.min(9, 3 + Math.round(kg0 * (isT ? 0.6 : 1.5)))); pling();
   figDo(from || (isT ? treeSpot(b) : bedSpot(b)), 'basket', pickSay(kg0, r), '<span class="fxB">' + basketSVG(cols[0], isT) + '</span>' + fxWort(Object.keys(got).length === 1 ? kg(kg0) + ' kg ' + nmK(Object.keys(got)[0]) : kg(kg0) + ' kg geerntet'), isT ? 'Tpick' : undefined);
   wishHarvest(got);
@@ -28198,7 +28204,7 @@ const tourShow = () => {
       $('#tourT').textContent = 'Wie fängst du an?';
       if (!figW) { figW = [Object.assign({}, chrNow())]; for (let i = 0; i < 40 && figW.length < 3; i++) { const n = chrNameNeu(chrNow().name); if (i > 30 || !figW.some((f) => f.name === n)) figW.push(sanChr(chrRandom(n, true))); } }
       const freshLabel = REG.jahrAb && REG.jahrAb !== 1 ? 'Ab ' + fmt(freshDay()) + '.' : mj('Ende März.');
-      $('#tourX').innerHTML = '<b class="tourFrage">Wer gärtnert hier?</b><span class="tourF">' + figW.map((f, i) => '<button data-f="' + i + '" aria-pressed="' + (i === figWn) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + '</small></button>').join('') + '<button data-f="9" aria-pressed="' + (figWn === 9) + '"><i>' + chrIc.hemd + '</i><small>Selbst gestalten</small></button></span>' + mj('<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>') + freshLabel + ' ' + leerText() + ' Du säst und pflanzt alles selbst, neue Handgriffe kommen nach und nach dazu.</span></button></span>' + (REG.ziel ? '<span class="tourZ">' + ZIELIC + esc(REG.ziel) + '</span>' : '');
+      $('#tourX').innerHTML = mj('<span class="tourPick"><button data-g="take"><b>Garten übernehmen</b><span>Mitte Mai. Die Beete sind bepflanzt, bald gibt es die erste Ernte. Du lernst Schritt für Schritt, was jetzt zu tun ist.</span></button><button data-g="fresh"><b>Selbst anlegen</b><span>') + freshLabel + ' ' + leerText() + ' Du säst und pflanzt alles selbst, neue Handgriffe kommen nach und nach dazu.</span></button></span><b class="tourFrage">Wer gärtnert hier? <small>(optional)</small></b><span class="tourF">' + figW.map((f, i) => '<button data-f="' + i + '" aria-pressed="' + (i === figWn) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + '</small></button>').join('') + '<button data-f="9" aria-pressed="' + (figWn === 9) + '"><i>' + chrIc.hemd + '</i><small>Selbst gestalten</small></button></span>' + (REG.ziel ? '<span class="tourZ">' + ZIELIC + esc(REG.ziel) + '</span>' : '');
       $('#tourX').querySelectorAll('[data-f]').forEach((b) => { const i = +b.dataset.f; if (figW[i]) chrCrop(b.querySelector('canvas'), (g) => drawChr(g, figW[i], 'idle', 0, false), 48, 40, 104, 104); b.onclick = () => { figWn = i; if (figW[i]) { st.chr = sanChr(figW[i]); st.chr.own = true; st.chrAuto = 0; } $('#tourX').querySelectorAll('[data-f]').forEach((q) => q.setAttribute('aria-pressed', q === b)); }; });
       $('#tourX').querySelectorAll('[data-g]').forEach((b) => { b.onclick = () => { PROFILE.saison = true; if (figWn === 9) setTimeout(() => chrEdit(false), 400); tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; einmalMerken('neu'); stufenSetz(!window.__testAlles); tutBegin(b.dataset.g === 'fresh'); }; });
     } else {

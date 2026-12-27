@@ -363,6 +363,7 @@ Reconciles this review with an independent second audit of `v0.102` (`b5ad927`),
 - **D12 (`83-cozy.js`):** Tucked `Fruchtfolge`, `Einkaufsliste`, and `Exportieren` inside a collapsed `<details class="tischD">` (*Planer-Werkzeuge*) in Cozy's `buecher` tab.
 - **D13 (`85-spass.js`):** Added `ernteGrund(b, got)` — once per crop per year on harvest in Cozy, shows a short causal `"Because you…"` note (previous-year legume, `jauche`, `geiz`, glass/foil, variety fit, drought, or rotation) as a toast and `JOUR` diary entry.
 - **D16 swipe harvest (`85-spass.js`, `83-cozy.js`):** Extended `toolArm` / `toolGeht` / `toolUse` / `toolSatz` / `toolViele` / `toolAlle` with `'harvest'` and added `ACT.ernteWisch` (**"Ernten (Wischen)"**) on Cozy's `heute` tab when ≥2 beds are ripe.
+- **Polish pass (`shell.html`, `95-tour.js`, `85-spass.js`):** Raised default `--s-klein` / `--s-neben` floor to `14px` (with `grossText` at `15px`/`16px`); put `Garten übernehmen` / `Selbst anlegen` ahead of the optional `.tourF` figure picker on Screen 2 (keeping `tests/anfang.spec.js:290` green); added `bedPop(b)` tactile bounce on harvested bed labels (respecting `REDUCE`).
 
 ---
 
