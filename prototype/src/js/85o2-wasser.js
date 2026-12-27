@@ -1,9 +1,9 @@
 // ---------- Ausbauten dort anbieten, wo sie fehlen; Fenster „Mehr Wasser“ ----------
 // ausbau(k): Zeile mit Bauen-Knopf für einen Ausbau aus UPS (28-schuppen.js); ausbauKlick verdrahtet alle Knöpfe eines Fensters.
-const ausbau = (k, grund) => { if ((GARD.ups || {})[k] || !upFrei(k)) return ''; const B = GARD.build, X = UPS[k], n = buildDays(X.steps), baut = B && B.k === 'up' && B.up === k; return '<div class="act"><p><b>' + X.n + '</b><br>' + (baut ? 'Wird gerade gebaut.' : (grund ? grund + ' ' : '') + X.t) + '</p>' + (baut ? '' : '<button class="btn" data-ub="' + k + '"' + (B ? ' disabled' : '') + '>' + bauKnopf('Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button>') + '</div>'; };
-// Läuft schon eine Baustelle, sind die Knöpfe gesperrt; warum, steht einmal darüber
-const ausbauWarum = () => (GARD.build ? '<div class="note" data-bw="1"><b>Gerade wird gebaut: ' + esc(buildName(GARD.build)) + '.</b> Danach geht es hier weiter.</div>' : '');
-const ausbauKlick = (el, neu) => el.querySelectorAll('[data-ub]').forEach((b) => { b.onclick = () => { const k = b.dataset.ub; if (GARD.build) return; CMD.build({ k: 'up', up: k, on: true, steps: UPS[k].steps }); neu(); renderPanel(); }; });
+const ausbau = (k, grund) => { if ((GARD.ups || {})[k] || !upFrei(k)) return ''; const B = GARD.build, X = UPS[k], n = buildDays(X.steps), baut = B && B.k === 'up' && B.up === k, wartet = bqList().some((q) => q.k === 'up' && q.up === k), voll = B && bqList().length >= BQUEUE_MAX; return '<div class="act"><p><b>' + X.n + '</b><br>' + (baut ? 'Wird gerade gebaut.' : wartet ? 'Steht in der Bauliste.' : (grund ? grund + ' ' : '') + X.t) + '</p>' + (baut || wartet ? '' : '<button class="btn" data-ub="' + k + '"' + (voll ? ' disabled' : '') + '>' + bauKnopf('Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button>') + '</div>'; };
+// Läuft schon eine Baustelle, reihen sich weitere in die Bauliste ein
+const ausbauWarum = () => (GARD.build ? '<div class="note" data-bw="1"><b>Gerade wird gebaut: ' + esc(buildName(GARD.build)) + '.</b> ' + (bqList().length < BQUEUE_MAX ? 'Weitere Bauten kannst du mit „Danach bauen“ einreihen.' : bauFrei() + '.') + '</div>' : '');
+const ausbauKlick = (el, neu) => el.querySelectorAll('[data-ub]').forEach((b) => { b.onclick = () => { const k = b.dataset.ub; if (GARD.build && bqList().length >= BQUEUE_MAX) return; CMD.build({ k: 'up', up: k, on: true, steps: UPS[k].steps }); neu(); renderPanel(); }; });
 // Wasser wird knapp: der Speicher stand WLEER Tage leer, oder WHAND Mal wurde dieses Jahr von Hand gegossen
 const WLEER = 10, WHAND = 12;
 const wasserHand = (d) => ACTS.filter((e) => e.t === 'water' && !e.arm && (e.y || Y0) === st.year && e.d <= d && BEDS.some((b) => b.id === e.b)).length;
