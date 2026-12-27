@@ -5858,8 +5858,8 @@ wege: [
     { k: 'kies', n: 'Kies', t: 'Heller Kies, der Schuhe sauber hält.', bild: 'kies', f: [TOPF.schiefer, TOPF.papier, TOPF.sand] }
   ],
   erweiterung: {
-    n: 'Land jenseits des Bachs', t: 'Der Bach bildet die alte Ostgrenze. Dahinter beginnt dichtes Bambusgras (Sasa). Zuerst baust du die Holzbrücke hinüber, dann gewinnst du dort Platz für Beete und Bäume.', seite: 'O', m: 7, bild: 'bambusgras',
-    schritte: [['any', 3, 'Brücke über den Bach bauen'], ['any', 3, 'Bambusgras mähen'], ['frost', 5, 'Wurzelgeflecht ausgraben'], ['any', 3, 'Boden ebnen und Zaun versetzen']]
+    n: 'Land jenseits des Bachs', t: 'Der Bach bildet die alte Ostgrenze, nur ein schmaler Bohlensteg führt hinüber. Zuerst baust du eine richtige Holzbrücke, dann räumst du das Bambusgras (Sasa) für mehr Platz.', seite: 'O', m: 7, bild: 'bambusgras',
+    schritte: [['any', 3, 'Holzbrücke über den Bach bauen'], ['any', 3, 'Bambusgras mähen'], ['frost', 5, 'Wurzelgeflecht ausgraben'], ['any', 3, 'Boden ebnen und Zaun versetzen']]
   },
   shedStyle: 'engawa', // Bauart (SHEDSTIL)
   shed: {
@@ -10573,7 +10573,7 @@ const bachX = (z) => bachMitte() + 0.15 * Math.sin(z * 1.05 + 0.6) + 0.05 * Math
 const BACHB = 0.34, BRUECKE = 0.5; // halbe Breite von Bach und Brücke
 const bachDa = (z) => !!GEL.bach && !(GEL.terrasse && z < nordKante());
 const brueckeDa = () => { if (!GEL.bach) return false; if (typeof landDef !== 'function' || typeof landStand !== 'function') return true; const E = landDef(); if (!E || E.seite !== 'O') return true; return (typeof landFertig === 'function' && landFertig()) || landStand() >= 1; };
-const aufBruecke = (x, z) => brueckeDa() && bachDa(z) && Math.abs(z - wegZ()) < BRUECKE && Math.abs(x - bachX(z)) < BACHB + 0.45;
+const aufBruecke = (x, z) => bachDa(z) && Math.abs(z - wegZ()) < BRUECKE && Math.abs(x - bachX(z)) < BACHB + 0.45;
 const imBach = (x, z, m) => imWasser(x, z, m) || bachDa(z) && Math.abs(x - bachX(z)) < BACHB + (m || 0);
 const terraceY = (x, z) => {
   const tr = terrasse();
@@ -10604,7 +10604,7 @@ const gelSperre = (() => { let k = null, tr, v, b; return (x, z, key) => {
     if (x < v.x0 + 0.45 && z > v.z0 && z < v.z1) return true; // direkt an der Hauswand
   }
   if (hofWand(x, z) || (KAN && !landStueck(x, z, 0.16) && !aufSteg(x, z))) return true;
-  return !!GEL.bach && !(tr && z < tr.zEdge) && Math.abs(x - bachX(z)) < BACHB + 0.12 && (!brueckeDa() || Math.abs(z - b) > BRUECKE - 0.12);
+  return !!GEL.bach && !(tr && z < tr.zEdge) && Math.abs(x - bachX(z)) < BACHB + 0.12 && Math.abs(z - b) > BRUECKE - 0.12;
 }; })();
 const gelKey = () => (GEL.hof ? JSON.stringify([hofZ(), hofTuer()]) : GEL.terrasse || BREIT ? JSON.stringify([terrasse(), veranda(), BREIT && wegZ(), GARD.lawn.w, GARD.ost].concat(KAN ? [GARD.lawn.d, GARD.stege] : [])) : '');
 const gRect = () => { const L = GARD.lawn; return { x0: -L.w / 2 + westRand(), x1: L.w / 2, z0: -0.2 - L.d / 2, z1: -0.2 + L.d / 2 }; };
@@ -14869,6 +14869,7 @@ const bachBuild = () => {
     [-1, 1].forEach((s) => { for (let i = 0; i < 6; i++) { const u0 = -1 + i / 3, u1 = u0 + 1 / 3; T.stab([xm + u0 * hb, hy(u0) - 0.03, bz + s * (BRUECKE - 0.03)], [xm + u1 * hb, hy(u1) - 0.03, bz + s * (BRUECKE - 0.03)], 0.045, F.dunkelholz); } });
   } else {
     [-1, 1].forEach((s) => T.kasten(0.28, 0.14, 2 * BRUECKE, F.schiefer, xm + s * (BACHB + 0.24), 0.04, bz));
+    [-0.18, 0.18].forEach((oz) => T.kasten(2 * hb, 0.04, 0.28, F.bronze + '|0.86', xm, 0.09, bz + oz));
   }
   T.fertig();
   const hell = matFarbe(F.schieferblau + '|1.75'); for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.014 + 0.008 * (i % 3), 0.09 + 0.05 * (i % 4)), hell); m.rotation.x = -Math.PI / 2; m.userData.own = 1; m.userData.u = rnd(); m.userData.s = (rnd() - 0.5) * 1.6 * BACHB; bachG.add(m); BACHW.push(m); }

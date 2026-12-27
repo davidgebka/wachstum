@@ -41,7 +41,7 @@ const BACHB = 0.34, BRUECKE = 0.5; // halbe Breite von Bach und Brücke
 const bachDa = (z) => !!GEL.bach && !(GEL.terrasse && z < nordKante());
 // Bei einer Erweiterung über den Bach nach Osten entsteht die Holzbrücke erst mit dem ersten Bauschritt
 const brueckeDa = () => { if (!GEL.bach) return false; if (typeof landDef !== 'function' || typeof landStand !== 'function') return true; const E = landDef(); if (!E || E.seite !== 'O') return true; return (typeof landFertig === 'function' && landFertig()) || landStand() >= 1; };
-const aufBruecke = (x, z) => brueckeDa() && bachDa(z) && Math.abs(z - wegZ()) < BRUECKE && Math.abs(x - bachX(z)) < BACHB + 0.45;
+const aufBruecke = (x, z) => bachDa(z) && Math.abs(z - wegZ()) < BRUECKE && Math.abs(x - bachX(z)) < BACHB + 0.45;
 const imBach = (x, z, m) => imWasser(x, z, m) || bachDa(z) && Math.abs(x - bachX(z)) < BACHB + (m || 0);
 const terraceY = (x, z) => {
   const tr = terrasse();
@@ -74,7 +74,7 @@ const gelSperre = (() => { let k = null, tr, v, b; return (x, z, key) => {
     if (x < v.x0 + 0.45 && z > v.z0 && z < v.z1) return true; // direkt an der Hauswand
   }
   if (hofWand(x, z) || (KAN && !landStueck(x, z, 0.16) && !aufSteg(x, z))) return true;
-  return !!GEL.bach && !(tr && z < tr.zEdge) && Math.abs(x - bachX(z)) < BACHB + 0.12 && (!brueckeDa() || Math.abs(z - b) > BRUECKE - 0.12);
+  return !!GEL.bach && !(tr && z < tr.zEdge) && Math.abs(x - bachX(z)) < BACHB + 0.12 && Math.abs(z - b) > BRUECKE - 0.12;
 }; })();
 const gelKey = () => (GEL.hof ? JSON.stringify([hofZ(), hofTuer()]) : GEL.terrasse || BREIT ? JSON.stringify([terrasse(), veranda(), BREIT && wegZ(), GARD.lawn.w, GARD.ost].concat(KAN ? [GARD.lawn.d, GARD.stege] : [])) : '');
 // Fläche, auf der Beete, Bäume und Kompost stehen dürfen (ab der Veranda; der Bach ist in vonMauer und nurUnten ausgenommen)

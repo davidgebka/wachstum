@@ -9,13 +9,14 @@ const bachBuild = () => {
   band(BACHB + 0.1, 0.005, F.holz); band(BACHB, 0.009, F.schieferblau); band(BACHB * 0.5, 0.012, F.schieferblau + '|1.12');
   for (let z = z0 + 0.1; z < z1; z += 0.24 + rnd() * 0.1) [-1, 1].forEach((s) => { if (Math.abs(z - wegZ()) < BRUECKE + 0.05) return; const r = 0.08 + rnd() * 0.07; T.geo(new THREE.DodecahedronGeometry(r, 0).scale(1.2, 0.7, 1), rnd() < 0.3 ? F.schiefer + '|0.85' : F.schiefer, bachX(z) + s * (BACHB + 0.06 + rnd() * 0.05), r * 0.25, z, 0, rnd() * 6, 0); });
   for (let z = z0 + 0.5; z < z1; z += 0.9 + rnd() * 0.7) { if (Math.abs(z - wegZ()) < 0.8) continue; const s = rnd() < 0.5 ? -1 : 1, x = bachX(z) + s * (BACHB + 0.2); for (let i = 0; i < 6; i++) { const a = i * 1.05, h = 0.2 + rnd() * 0.16; T.kasten(0.018, h, 0.018, i % 2 ? F.waldgruen : F.maigruen, x + Math.cos(a) * 0.05, h / 2, z + Math.sin(a) * 0.05, Math.sin(a) * 0.3, 0, -Math.cos(a) * 0.3); } } // Farne und Seggen
-  // Brücke erst ab Bauschritt 1 der Erweiterung; davor zwei Ufersteine als Ansatzstelle
+  // Vor Bauschritt 1: schlichter Bohlensteg auf Ufersteinen; danach die volle Bogenbrücke
   const bz = wegZ(), xm = bachX(bz), hb = BACHB + 0.45, hy = (u) => 0.14 * (1 - u * u);
   if (bDa) {
     for (let i = 0; i < 11; i++) { const u = -1 + (i + 0.5) * 2 / 11, a = Math.atan(-0.28 * u / hb); T.kasten(2 * hb / 11 - 0.012, 0.045, 2 * BRUECKE, i % 3 ? F.bronze : F.bronze + '|0.9', xm + u * hb, hy(u) - 0.012, bz, 0, 0, a); }
     [-1, 1].forEach((s) => { for (let i = 0; i < 6; i++) { const u0 = -1 + i / 3, u1 = u0 + 1 / 3; T.stab([xm + u0 * hb, hy(u0) - 0.03, bz + s * (BRUECKE - 0.03)], [xm + u1 * hb, hy(u1) - 0.03, bz + s * (BRUECKE - 0.03)], 0.045, F.dunkelholz); } });
   } else {
     [-1, 1].forEach((s) => T.kasten(0.28, 0.14, 2 * BRUECKE, F.schiefer, xm + s * (BACHB + 0.24), 0.04, bz));
+    [-0.18, 0.18].forEach((oz) => T.kasten(2 * hb, 0.04, 0.28, F.bronze + '|0.86', xm, 0.09, bz + oz));
   }
   T.fertig();
   const hell = matFarbe(F.schieferblau + '|1.75'); for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.014 + 0.008 * (i % 3), 0.09 + 0.05 * (i % 4)), hell); m.rotation.x = -Math.PI / 2; m.userData.own = 1; m.userData.u = rnd(); m.userData.s = (rnd() - 0.5) * 1.6 * BACHB; bachG.add(m); BACHW.push(m); }
