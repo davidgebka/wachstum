@@ -104,7 +104,7 @@ const CMD = {
   structure(k) { if (k === 'nest') return this.nest(); if (k !== 'hotel' || GARD[k] || !gabEs('hotel')) return; GARD[k] = true; placeProps(); resim(); goal('mauerbiene'); },
   // Obstbaum pflanzen (Art, Sorte, Unterlage, Platz) und entfernen
   plantTree(art, v, ul, x, z) {
-    if (!OBST[art] || GARD.trees.length >= 6) return null; pushUndo();
+    if (!OBST[art] || GARD.trees.filter((t) => !t.alt).length >= 6) return null; pushUndo();
     let n = 1; while (GARD.trees.some((t) => t.id === 'O' + n)) n++;
     const t = { id: 'O' + n, art, v: sortOf(art, v).id, ul: ulOf(art, ul).id, x, z, py: st.year, s: newTreeState(sortOf(art, v).id) };
     GARD.trees.push(t); if (st.reiser) st.reiser[t.v] = st.reiser[t.v] || st.year; applyGarden(false); goal('baum'); return t.id;
