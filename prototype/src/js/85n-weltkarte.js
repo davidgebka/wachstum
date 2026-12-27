@@ -75,49 +75,60 @@ const weltKlimaPal = (k, basePal) => {
   return { lush, dry, ice, hasGreen: !!greens[0], hasDry: !!drys[0] };
 };
 
-// Grobe Scherenschnitt-Klimazonen in (Breite, Länge) — werden an der Küstenlinie (WELT_LAND_D) ausgeschnitten.
+// Organische, weich gerundete Klimazonen in (Breite, Länge) — werden mit weltSmoothPoly() als Bezierkurven gezeichnet und an der Küstenlinie ausgeschnitten.
+const weltSmoothPoly = (pts) => {
+  const P = pts.map(([a, b]) => weltXY(a, b)), n = P.length;
+  if (n < 3) return '';
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let m0 = mid(P[n - 1], P[0]), d = 'M' + Math.round(m0[0]) + ' ' + Math.round(m0[1]);
+  for (let i = 0; i < n; i++) {
+    const p = P[i], m = mid(p, P[(i + 1) % n]);
+    d += 'Q' + Math.round(p[0]) + ' ' + Math.round(p[1]) + ' ' + Math.round(m[0]) + ' ' + Math.round(m[1]);
+  }
+  return d + 'Z';
+};
 const WELT_KLIMA = {
   lush: [
     // Amazonas & nördliches Südamerika
-    [[8, -78], [10, -60], [2, -48], [-12, -44], [-22, -48], [-16, -66], [-4, -78]],
-    // Kongo & feuchtes Zentralafrika
-    [[8, -14], [10, 12], [6, 34], [-6, 36], [-12, 22], [-4, 8], [2, -6]],
-    // Mitteleuropa & Südskandinavien
-    [[44, -8], [58, -4], [64, 18], [60, 40], [48, 38], [43, 18]],
+    [[9, -78], [11, -68], [8, -58], [3, -50], [-4, -42], [-12, -40], [-20, -44], [-25, -52], [-22, -62], [-14, -70], [-6, -77], [2, -79]],
+    // Kongo & feuchtes West-/Zentralafrika
+    [[11, -16], [11, -4], [9, 8], [8, 22], [5, 35], [-2, 39], [-9, 36], [-13, 28], [-11, 16], [-5, 8], [2, 0], [5, -12]],
+    // Mitteleuropa, Atlantik & Südskandinavien
+    [[43, -10], [49, -6], [56, -6], [62, 6], [64, 18], [62, 32], [56, 42], [49, 40], [45, 30], [43, 20], [42, 8], [41, -2]],
     // Östliches Nordamerika
-    [[26, -82], [30, -96], [46, -96], [56, -72], [44, -64], [32, -74]],
+    [[25, -81], [29, -90], [31, -98], [38, -100], [46, -96], [52, -88], [56, -74], [51, -62], [43, -65], [36, -74], [29, -79]],
     // Pazifischer Nordwesten
-    [[40, -126], [58, -138], [60, -124], [44, -118]],
+    [[39, -125], [46, -128], [54, -134], [61, -140], [60, -126], [52, -120], [44, -118], [38, -121]],
     // Mittelamerika & Xochimilco-Hochland
-    [[22, -106], [22, -88], [8, -78], [8, -88], [16, -102]],
+    [[23, -106], [23, -96], [20, -87], [14, -82], [8, -77], [7, -84], [12, -92], [17, -101]],
     // Ostasien (inkl. Japan & Südchina)
-    [[20, 104], [44, 114], [48, 146], [30, 148], [20, 124]],
+    [[21, 102], [29, 104], [38, 110], [45, 118], [49, 134], [46, 148], [36, 148], [28, 142], [22, 126], [19, 112]],
     // Südasien & Südostasien (Monsun)
-    [[26, 74], [24, 98], [16, 116], [-10, 124], [-8, 96], [6, 76]],
+    [[26, 72], [29, 84], [26, 98], [21, 108], [14, 120], [4, 128], [-6, 128], [-11, 116], [-8, 100], [0, 88], [6, 76], [16, 72]],
     // Ostaustralien & Neuseeland
-    [[-16, 142], [-22, 156], [-42, 178], [-48, 166], [-38, 144]]
+    [[-14, 142], [-20, 152], [-28, 158], [-38, 174], [-46, 176], [-48, 166], [-40, 152], [-34, 142], [-24, 144]]
   ],
   dry: [
     // Sahara & Sahel
-    [[34, -10], [32, 34], [22, 42], [12, 34], [14, -18], [26, -18]],
+    [[34, -12], [35, 2], [33, 18], [31, 34], [24, 42], [16, 40], [11, 30], [13, 16], [13, -2], [15, -18], [24, -18], [30, -14]],
     // Arabien & Iran
-    [[36, 34], [38, 62], [24, 62], [12, 48], [14, 38]],
+    [[34, 34], [39, 46], [38, 62], [30, 64], [22, 60], [13, 50], [14, 38], [24, 34]],
     // Zentralasien / Gobi
-    [[46, 56], [48, 110], [36, 110], [34, 62]],
+    [[45, 52], [49, 68], [49, 92], [46, 110], [38, 112], [34, 96], [33, 76], [36, 60], [40, 52]],
     // Südwesten Nordamerikas
-    [[40, -120], [40, -102], [22, -100], [22, -116]],
+    [[41, -120], [42, -108], [38, -100], [28, -98], [21, -104], [22, -114], [31, -118]],
     // Australisches Outback
-    [[-18, 120], [-20, 142], [-34, 140], [-34, 114]],
+    [[-18, 120], [-18, 134], [-22, 144], [-30, 144], [-34, 134], [-34, 116], [-26, 112]],
     // Namib & Kalahari
-    [[-16, 12], [-18, 26], [-32, 24], [-30, 14]],
+    [[-14, 12], [-17, 24], [-24, 28], [-32, 26], [-32, 16], [-24, 12]],
     // Atacama & Patagonien
-    [[-18, -72], [-28, -66], [-50, -68], [-50, -74], [-28, -72]]
+    [[-16, -72], [-22, -68], [-32, -66], [-42, -66], [-51, -68], [-50, -75], [-38, -74], [-26, -73]]
   ],
   ice: [
-    // Grönland & hoher Norden Europas/Asiens
-    [[64, -72], [75, -72], [75, 180], [67, 180], [65, 22], [62, -26]],
+    // Grönland & hoher Norden Europas/Asiens (sanfte Wellenlinie)
+    [[64, -74], [75, -74], [75, 180], [66, 180], [68, 142], [65, 98], [67, 56], [64, 26], [63, -8], [62, -32], [63, -58]],
     // Arktisches Nordamerika
-    [[67, -172], [75, -172], [75, -62], [66, -68]]
+    [[66, -172], [75, -172], [75, -60], [66, -68], [65, -96], [68, -128], [66, -156]]
   ]
 };
 
@@ -207,9 +218,9 @@ const weltMapSVG = (selK, pal, drei) => {
   const lushFill = kp.hasGreen ? kp.lush : 'url(#wkPatLush)';
   const dryFill = kp.hasDry ? kp.dry : 'url(#wkPatDry)';
   const klimaLayer = '<g clip-path="url(#wkLandClip)">'
-    + '<g class="wkZ wkZ-lush" opacity="' + zOp('lush') + '" fill="' + lushFill + '">' + WELT_KLIMA.lush.map((p) => '<path d="' + weltPoly(p) + '"/>').join('') + '</g>'
-    + '<g class="wkZ wkZ-dry" opacity="' + zOp('dry') + '" fill="' + dryFill + '">' + WELT_KLIMA.dry.map((p) => '<path d="' + weltPoly(p) + '"/>').join('') + '</g>'
-    + '<g class="wkZ wkZ-ice" opacity="' + (selKlima === 'ice' ? 0.88 : selKlima ? 0.52 : 0.72) + '" fill="' + kp.ice + '">' + WELT_KLIMA.ice.map((p) => '<path d="' + weltPoly(p) + '"/>').join('') + '</g>'
+    + '<g class="wkZ wkZ-lush" opacity="' + zOp('lush') + '" fill="' + lushFill + '">' + WELT_KLIMA.lush.map((p) => '<path d="' + weltSmoothPoly(p) + '"/>').join('') + '</g>'
+    + '<g class="wkZ wkZ-dry" opacity="' + zOp('dry') + '" fill="' + dryFill + '">' + WELT_KLIMA.dry.map((p) => '<path d="' + weltSmoothPoly(p) + '"/>').join('') + '</g>'
+    + '<g class="wkZ wkZ-ice" opacity="' + (selKlima === 'ice' ? 0.88 : selKlima ? 0.52 : 0.72) + '" fill="' + kp.ice + '">' + WELT_KLIMA.ice.map((p) => '<path d="' + weltSmoothPoly(p) + '"/>').join('') + '</g>'
     + '</g>';
   const bergeLayer = '<g class="wkBerge" aria-hidden="true">' + WELT_BERGE.map((b) => weltBergSVG(b, cInk, cMid, cLand)).join('') + '</g>';
 

@@ -23,41 +23,52 @@ const umgFadeTex = (() => {
 
 const umgBahnBuild = () => {
   const L = LAWN, M = 5, x0 = -L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
+  const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(411);
+  const grasC = sn ? F.schnee + '|0.95' : F.maigruen + '|0.88';
   // Ruhiger Grundrahmen mit weichem Randverlauf
   const skirt = new THREE.Mesh(
     new THREE.PlaneGeometry(L.w + 2 * M + 2, L.d + 2 * M + 2),
-    new THREE.MeshBasicMaterial({ map: umgFadeTex(), color: F.maigruen || F.oliv, transparent: true, opacity: 0.45, depthWrite: false })
+    new THREE.MeshBasicMaterial({ map: umgFadeTex(), color: sn ? F.schnee : (F.maigruen || F.oliv), transparent: true, opacity: sn ? 0.55 : 0.45, depthWrite: false })
   );
   skirt.rotation.x = -Math.PI / 2; skirt.position.set(0, -0.04, L.z); umgG.add(skirt);
-  // Bahndamm im Norden (hinter dem Jägerzaun): Schotterbett, Holzschwellen, Doppelschiene
+  // Bahndamm im Norden (hinter dem Jägerzaun): begrünte Böschung, Schotterbett, Holzschwellen, Doppelschiene
   const bz = zN - 2.9, bl = L.w + 2 * M + 4;
-  T.kasten(bl, 0.22, 2.5, F.schiefer + '|0.94', 0, -0.02, bz);
-  T.kasten(bl, 0.14, 1.7, F.sand + '|0.9', 0, 0.12, bz);
+  // Begrünte Böschung zwischen Gartenzaun und Schotterbett (sanft ansteigender Bahndamm)
+  T.kasten(bl, 0.16, 1.55, sn ? F.schnee + '|0.92' : F.waldgruen + '|0.84', 0, -0.01, zN - 0.85, 0.18);
+  T.kasten(bl, 0.2, 1.25, sn ? F.schnee + '|0.94' : F.maigruen + '|0.84', 0, 0.06, zN - 1.55, 0.22);
+  // Niedrige Grasbüschel entlang der Böschung
+  if (!sn) for (let i = 0; i < 12; i++) {
+    const gx = x0 - 3 + i * (L.w + 6) / 11 + (rnd() - 0.5) * 0.4;
+    T.geo(new THREE.DodecahedronGeometry(0.16 + rnd() * 0.06, 0).scale(1.3, 0.7, 1.0), (i % 2 ? F.waldgruen : F.maigruen) + '|0.82', gx, 0.12, zN - 1.15 - rnd() * 0.45, 0, rnd() * 6, 0);
+  }
+  T.kasten(bl, 0.28, 2.5, sn ? F.schnee + '|0.88' : F.schiefer + '|0.94', 0, 0.02, bz);
+  T.kasten(bl, 0.14, 1.7, sn ? F.schnee + '|0.9' : F.sand + '|0.9', 0, 0.17, bz);
   const schN = Math.round(bl / 0.58);
-  for (let i = 0; i < schN; i++) T.kasten(0.11, 0.05, 1.25, F.holz + '|0.86', -bl / 2 + 0.3 + i * 0.58, 0.21, bz);
-  [-0.42, 0.42].forEach((rz) => T.kasten(bl, 0.06, 0.055, F.schiefer + '|0.72', 0, 0.26, bz + rz));
+  for (let i = 0; i < schN; i++) T.kasten(0.11, 0.05, 1.25, F.holz + '|0.86', -bl / 2 + 0.3 + i * 0.58, 0.26, bz);
+  [-0.42, 0.42].forEach((rz) => T.kasten(bl, 0.06, 0.055, F.schiefer + '|0.72', 0, 0.31, bz + rz));
   // Kleine warme Steinhaufen am Schotterfuß (Eidechsen-Streifen)
   for (let i = 0; i < 6; i++) {
     const sx = x0 + 0.8 + i * (L.w - 1.6) / 5 + (rnd() - 0.5) * 0.4;
-    T.geo(new THREE.DodecahedronGeometry(0.14 + rnd() * 0.06, 0).scale(1.3, 0.55, 1), F.sand + '|0.88', sx, 0.04, zN - 1.4, 0, rnd() * 6, 0);
+    T.geo(new THREE.DodecahedronGeometry(0.14 + rnd() * 0.06, 0).scale(1.3, 0.55, 1), (sn ? F.schnee : F.sand) + '|0.9', sx, 0.1, zN - 1.4, 0, rnd() * 6, 0);
   }
   // Nachbargarten im Westen (bewegt sich nicht bei Ost-Erweiterung): liebevoller Schrebergarten
   const nx = x0 - 2.7;
   // Rasenfläche läuft nach Norden bündig bis an den Bahndamm (keine ausgeschnittene NW-Ecke)
-  T.kasten(4.4, 0.06, L.d + 2.0, F.maigruen + '|0.88', nx, -0.03, L.z - 0.7);
+  T.kasten(4.4, 0.06, L.d + 2.0, grasC, nx, -0.03, L.z - 0.7);
   // Schmaler Kies- und Trittsteinweg von der Laube nach Süden
-  T.kasten(0.58, 0.025, L.d - 2.1, F.sand + '|0.88', nx - 0.55, 0.006, L.z + 0.6);
+  T.kasten(0.58, 0.025, L.d - 2.1, sn ? F.schnee + '|0.92' : F.sand + '|0.88', nx - 0.55, 0.006, L.z + 0.6);
   for (let i = 0; i < 6; i++) {
-    T.kasten(0.36, 0.032, 0.24, F.schiefer + '|0.88', nx - 0.55 + (i % 2 ? 0.05 : -0.05), 0.012, zN + 2.4 + i * 0.92);
+    T.kasten(0.36, 0.032, 0.24, sn ? F.schnee + '|0.96' : F.schiefer + '|0.88', nx - 0.55 + (i % 2 ? 0.05 : -0.05), 0.012, zN + 2.4 + i * 0.92);
   }
   // Zwei eingefasste Beete mit Holzrand, Eckpfosten, Erde und echten Pflanzenreihen
   const beet = (cx, cz, w, len, art) => {
     T.kasten(w, 0.16, len, F.holz + '|0.88', cx, 0.08, cz);
-    T.kasten(w - 0.18, 0.15, len - 0.18, F.dunkelholz + '|0.9', cx, 0.095, cz);
+    T.kasten(w - 0.18, 0.15, len - 0.18, sn ? F.schnee + '|0.95' : F.dunkelholz + '|0.9', cx, 0.095, cz);
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) =>
       T.kasten(0.08, 0.22, 0.08, F.dunkelholz + '|0.86', cx + sx * (w / 2 - 0.04), 0.11, cz + sz * (len / 2 - 0.04))
     );
+    if (sn) return; // im Winter liegen die Beete unter Schnee
     const cols = 3, rows = 4;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const px = cx - (w / 2 - 0.36) + c * (w - 0.72) / (cols - 1);
@@ -66,12 +77,10 @@ const umgBahnBuild = () => {
         T.geo(new THREE.DodecahedronGeometry(0.11 + (r % 2) * 0.02, 0).scale(1.15, 0.65, 1.1), (c + r) % 2 ? F.blattgruen + '|0.9' : F.maigruen + '|0.9', px, 0.21, pz, 0, rnd() * 3, 0);
       } else {
         if (r < 2) {
-          // Stangen/Tomaten mit Ranken & kleinen roten Früchten
           T.rund(0.018, 0.022, 0.72, 5, F.holz + '|0.86', px, 0.48, pz);
           T.geo(new THREE.DodecahedronGeometry(0.12, 0).scale(0.95, 1.3, 0.95), F.waldgruen + '|0.86', px, 0.44, pz, 0, rnd() * 3, 0);
           if ((r + c) % 2 === 0) T.geo(new THREE.SphereGeometry(0.036, 6, 5), F.zinnober + '|0.88', px + 0.09, 0.46, pz + 0.06);
         } else {
-          // Kräuter- / Blumenreihe
           T.geo(new THREE.DodecahedronGeometry(0.085, 0).scale(1.1, 0.7, 1.1), F.blattgruen + '|0.88', px, 0.2, pz, 0, rnd() * 3, 0);
           if ((r + c) % 2) T.geo(new THREE.SphereGeometry(0.035, 6, 5), (c === 1 ? F.ocker : F.terrakotta) + '|0.9', px, 0.28, pz);
         }
@@ -86,37 +95,37 @@ const umgBahnBuild = () => {
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) =>
     T.kasten(0.1, lh + 0.06, 0.1, F.dunkelholz + '|0.86', lx + sx * (lw / 2 - 0.03), lh / 2, lz + sz * (ld / 2 - 0.03))
   );
-  // Satteldach aus zwei geneigten Ziegel-Hälften + Firstbalken
+  // Satteldach aus zwei geneigten Ziegel-Hälften + Firstbalken (im Winter verschneit)
   [-1, 1].forEach((s) =>
-    T.kasten(lw + 0.36, 0.09, ld * 0.66, F.terrakotta + '|0.86', lx, lh + 0.24, lz + s * ld * 0.26, s * 0.46)
+    T.kasten(lw + 0.36, 0.09, ld * 0.66, (sn ? F.schnee : F.terrakotta) + '|0.9', lx, lh + 0.24, lz + s * ld * 0.26, s * 0.46)
   );
-  T.kasten(lw + 0.4, 0.1, 0.12, F.dunkelholz + '|0.84', lx, lh + 0.47, lz);
+  T.kasten(lw + 0.4, 0.1, 0.12, sn ? F.schnee + '|0.94' : F.dunkelholz + '|0.84', lx, lh + 0.47, lz);
   // Tür (nach Süden zum Weg) + Fenster (nach Osten zum Garten) + Blumenkasten
   T.kasten(0.56, 1.05, 0.05, F.dunkelholz + '|0.88', lx - 0.28, 0.54, lz + ld / 2 + 0.01);
   T.kasten(0.66, 0.08, 0.09, F.sand + '|0.86', lx - 0.28, 1.1, lz + ld / 2 + 0.03);
   T.kasten(0.05, 0.48, 0.52, F.schieferblau + '|0.78', lx + lw / 2 + 0.01, 0.82, lz + 0.08);
   T.kasten(0.08, 0.07, 0.62, F.sand + '|0.88', lx + lw / 2 + 0.03, 0.55, lz + 0.08);
   T.kasten(0.16, 0.13, 0.56, F.terrakotta + '|0.86', lx + lw / 2 + 0.1, 0.52, lz + 0.08);
-  [-0.14, 0.08, 0.3].forEach((oz, i) => T.geo(new THREE.SphereGeometry(0.055, 6, 5), (i % 2 ? F.ocker : F.zinnober) + '|0.9', lx + lw / 2 + 0.1, 0.64, lz + oz));
+  if (!sn) [-0.14, 0.08, 0.3].forEach((oz, i) => T.geo(new THREE.SphereGeometry(0.055, 6, 5), (i % 2 ? F.ocker : F.zinnober) + '|0.9', lx + lw / 2 + 0.1, 0.64, lz + oz));
   // Regenfass neben der Laube
   T.rund(0.24, 0.26, 0.58, 10, F.schieferblau + '|0.88', lx + lw / 2 + 0.32, 0.29, lz - 0.52);
-  T.rund(0.25, 0.25, 0.04, 10, F.kohle + '|0.82', lx + lw / 2 + 0.32, 0.58, lz - 0.52);
+  T.rund(0.25, 0.25, 0.04, 10, (sn ? F.schnee : F.kohle) + '|0.9', lx + lw / 2 + 0.32, 0.58, lz - 0.52);
   // Kleine Holzbank + Tontopf am Weg
-  T.kasten(0.36, 0.05, 0.96, F.holz + '|0.9', nx - 1.38, 0.32, L.z + 0.8);
+  T.kasten(0.36, 0.05, 0.96, (sn ? F.schnee : F.holz) + '|0.92', nx - 1.38, 0.32, L.z + 0.8);
   [-0.36, 0.36].forEach((oz) => T.kasten(0.28, 0.3, 0.07, F.dunkelholz + '|0.88', nx - 1.38, 0.15, L.z + 0.8 + oz));
   T.rund(0.11, 0.08, 0.18, 7, F.terrakotta + '|0.88', nx - 1.38, 0.09, L.z + 1.48);
-  T.geo(new THREE.DodecahedronGeometry(0.1, 0), F.blattgruen + '|0.88', nx - 1.38, 0.24, L.z + 1.48);
-  // Kleiner Apfelbaum in der Südwestecke
+  T.geo(new THREE.DodecahedronGeometry(0.1, 0), (sn ? F.schnee : F.blattgruen) + '|0.9', nx - 1.38, 0.24, L.z + 1.48);
+  // Kleiner Apfelbaum in der Südwestecke (im Winter verschneite Krone)
   const tx = nx - 1.28, tz = zS - 1.15;
   T.rund(0.08, 0.12, 1.05, 7, F.holz + '|0.86', tx, 0.52, tz);
-  T.geo(new THREE.DodecahedronGeometry(0.68, 0).scale(1.12, 0.88, 1.05), F.waldgruen + '|0.85', tx, 1.38, tz, 0, 0.7, 0);
-  T.geo(new THREE.DodecahedronGeometry(0.46, 0), F.blattgruen + '|0.86', tx + 0.26, 1.56, tz - 0.18, 0, 1.4, 0);
-  [[0.36, 1.42, 0.28], [-0.28, 1.52, 0.34], [0.06, 1.72, -0.22]].forEach(([ax, ay, az]) =>
+  T.geo(new THREE.DodecahedronGeometry(0.68, 0).scale(1.12, 0.88, 1.05), (sn ? F.schnee : F.waldgruen) + '|0.88', tx, 1.38, tz, 0, 0.7, 0);
+  T.geo(new THREE.DodecahedronGeometry(0.46, 0), (sn ? F.schnee : F.blattgruen) + '|0.9', tx + 0.26, 1.56, tz - 0.18, 0, 1.4, 0);
+  if (!sn) [[0.36, 1.42, 0.28], [-0.28, 1.52, 0.34], [0.06, 1.72, -0.22]].forEach(([ax, ay, az]) =>
     T.geo(new THREE.SphereGeometry(0.052, 6, 5), F.zinnober + '|0.88', tx + ax, ay, tz + az)
   );
   // Kompostkiste in der Nordostecke (neben der Laube)
   T.kasten(0.76, 0.52, 0.76, F.holz + '|0.86', nx + 1.18, 0.26, zN + 0.88);
-  T.kasten(0.64, 0.48, 0.64, F.dunkelholz + '|0.92', nx + 1.18, 0.28, zN + 0.88);
+  T.kasten(0.64, 0.48, 0.64, sn ? F.schnee + '|0.94' : F.dunkelholz + '|0.92', nx + 1.18, 0.28, zN + 0.88);
   // Niedriger Holzzaun am Westrand des Nachbargartens
   for (let i = 0; i <= 4; i++) {
     T.kasten(0.07, 0.58, 0.07, F.holz + '|0.84', nx - 2.1, 0.29, zN + 0.2 + i * (L.d - 0.4) / 4);
@@ -143,28 +152,30 @@ const umgBahnBuild = () => {
 const umgDampf = [];
 const umgLavaBuild = () => {
   const L = LAWN, M = 5, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
+  const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(503); umgDampf.length = 0;
   const E = typeof landDef === 'function' ? landDef() : null;
   const ostBau = E && E.seite === 'O' && typeof landFertig === 'function' && !landFertig() && ((typeof landStand === 'function' && landStand() > 0) || (GARD.build && GARD.build.k === 'land')) ? E.m + 0.6 : 0;
   // Feste Basalt- und Moosplatten im Osten und Norden — inklusive NW- und NE-Ecke, ohne ausgeschnittene Ecken
   const ox = x1 + ostBau + M / 2 + 0.1;
   const xWest = x0 - 4.5, xEast = x1 + ostBau + M + 0.1, nW = xEast - xWest, nX = (xWest + xEast) / 2;
+  const topC = sn ? F.schnee + '|0.94' : F.oliv + '|0.86';
   T.kasten(M, 0.24, L.d + M + 0.3, F.schiefer + '|0.9', ox, -0.14, L.z - M / 2 - 0.05);
-  T.kasten(M - 0.3, 0.05, L.d + M - 0.2, F.oliv + '|0.86', ox, -0.005, L.z - M / 2 - 0.05);
+  T.kasten(M - 0.3, 0.05, L.d + M - 0.2, topC, ox, -0.005, L.z - M / 2 - 0.05);
   T.kasten(nW, 0.24, M, F.schiefer + '|0.9', nX, -0.14, zN - M / 2 - 0.1);
-  T.kasten(nW - 0.3, 0.05, M - 0.3, F.oliv + '|0.86', nX, -0.005, zN - M / 2 - 0.1);
+  T.kasten(nW - 0.3, 0.05, M - 0.3, topC, nX, -0.005, zN - M / 2 - 0.1);
   // Bemooste Lavabrocken fest auf den Basaltplatten (auch in den Ecken)
   for (let i = 0; i < 20; i++) {
     const east = i < 12, px = east ? x1 + ostBau + 0.9 + rnd() * (M - 1.5) : xWest + 0.6 + rnd() * (nW - 1.2);
     const pz = east ? zN - M + 0.9 + rnd() * (L.d + M - 1.4) : zN - 0.9 - rnd() * (M - 1.6);
     const r = 0.32 + rnd() * 0.36;
     T.geo(new THREE.DodecahedronGeometry(r, 0).scale(1.2, 0.55 + rnd() * 0.28, 1.0), (i % 2 ? F.kohle : F.schiefer) + '|0.9', px, r * 0.2, pz, 0, rnd() * 6, 0);
-    T.geo(new THREE.DodecahedronGeometry(r * 0.85, 0).scale(1.05, 0.24, 0.95), F.oliv + '|0.86', px, r * 0.44, pz, 0, rnd() * 6, 0);
+    T.geo(new THREE.DodecahedronGeometry(r * 0.85, 0).scale(1.05, 0.24, 0.95), topC, px, r * 0.44, pz, 0, rnd() * 6, 0);
   }
   // Schafweide im Westen: feste Grasplatte bündig bis zur Nordplatte, umlaufender Holzzaun, Tränke & 2 Schafe mit Beinen
   const wx = x0 - 2.4, pw = 4.2, pd = L.d + 0.2, pzC = L.z;
   T.kasten(pw, 0.22, pd, F.holz + '|0.86', wx, -0.13, pzC);
-  T.kasten(pw - 0.12, 0.06, pd - 0.12, F.maigruen + '|0.88', wx, -0.005, pzC);
+  T.kasten(pw - 0.12, 0.06, pd - 0.12, sn ? F.schnee + '|0.95' : F.maigruen + '|0.88', wx, -0.005, pzC);
   // Zaunpfosten & Riegel entlang Ost-, Nord- und Westseite der Weide
   const zP0 = pzC - pd / 2 + 0.45, zP1 = pzC + pd / 2 - 0.35;
   for (let i = 0; i <= 3; i++) {
@@ -179,15 +190,15 @@ const umgLavaBuild = () => {
   });
   // Kleine Holztränke mit Wasser
   T.kasten(0.95, 0.28, 0.42, F.dunkelholz + '|0.88', wx - 0.85, 0.16, zP0 + 0.65);
-  T.kasten(0.82, 0.06, 0.3, F.schieferblau + '|0.92', wx - 0.85, 0.29, zP0 + 0.65);
+  T.kasten(0.82, 0.06, 0.3, (sn ? F.schnee : F.schieferblau) + '|0.92', wx - 0.85, 0.29, zP0 + 0.65);
   // Zwei Islandschafe mit Beinen, Körper und Kopf
   [[wx - 0.35, pzC - 0.35, 0.35], [wx + 0.55, pzC + 1.15, -0.55]].forEach(([sx, sz, ry]) => {
-    const cs = Math.cos(ry), sn = Math.sin(ry);
+    const cs = Math.cos(ry), snR = Math.sin(ry);
     [[-0.18, -0.11], [0.18, -0.11], [-0.18, 0.11], [0.18, 0.11]].forEach(([lx, lz]) =>
-      T.kasten(0.06, 0.24, 0.06, F.kohle + '|0.9', sx + lx * cs - lz * sn, 0.14, sz + lx * sn + lz * cs)
+      T.kasten(0.06, 0.24, 0.06, F.kohle + '|0.9', sx + lx * cs - lz * snR, 0.14, sz + lx * snR + lz * cs)
     );
     T.geo(new THREE.DodecahedronGeometry(0.28, 0).scale(1.3, 0.85, 0.85), F.schnee + '|0.92', sx, 0.38, sz, 0, ry, 0);
-    T.kasten(0.15, 0.15, 0.15, F.kohle + '|0.9', sx + 0.34 * cs, 0.46, sz - 0.34 * sn);
+    T.kasten(0.15, 0.15, 0.15, F.kohle + '|0.9', sx + 0.34 * cs, 0.46, sz - 0.34 * snR);
   });
   T.fertig(); umgSchatten(umgG);
   // 3 langsame Erdwärme-Dampfwolken über dem Lavafeld
@@ -202,6 +213,7 @@ const umgLavaBuild = () => {
 let umgBoot = null;
 const umgChinampaBuild = () => {
   const L = LAWN, M = 5, x0 = -L.w / 2, x1 = L.w / 2, zS = L.z + L.d / 2, K = typeof KANT === 'number' ? KANT : 0.42;
+  const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(607);
   // Weiterlaufender See mit weicher Ausblendung
   const wCol = (REG.farben && REG.farben.ui && F[REG.farben.ui.wasser]) || F.schieferblau;
@@ -214,12 +226,12 @@ const umgChinampaBuild = () => {
   const blume = [F.ocker + '|0.86', F.terrakotta + '|0.84', F.altrosa + '|0.88', F.zinnober + '|0.8'];
   const insel = (cx, cz, w, d) => {
     T.kasten(w, K + 0.14, d, F.tinte + '|0.9', cx, -K / 2 - 0.05, cz);
-    T.kasten(w - 0.18, 0.08, d - 0.18, F.dunkelholz + '|0.88', cx, 0.02, cz);
+    T.kasten(w - 0.18, 0.08, d - 0.18, (sn ? F.schnee : F.dunkelholz) + '|0.9', cx, 0.02, cz);
     const cols = Math.max(2, Math.floor((w - 0.4) / 0.85));
     for (let i = 0; i < cols; i++) {
-      T.kasten(0.55, 0.12, d - 0.7, blume[(i + Math.abs(Math.round(cx))) % blume.length], cx - (w - 0.8) / 2 + i * (w - 0.8) / Math.max(1, cols - 1), 0.12, cz);
+      T.kasten(0.55, 0.12, d - 0.7, sn ? F.schnee + '|0.94' : blume[(i + Math.abs(Math.round(cx))) % blume.length], cx - (w - 0.8) / 2 + i * (w - 0.8) / Math.max(1, cols - 1), 0.12, cz);
     }
-    T.geo(new THREE.ConeGeometry(0.42, 1.4, 6), F.waldgruen + '|0.82', cx + w / 2 - 0.35, 0.75, cz - d / 2 + 0.4, 0, rnd() * 6, 0);
+    T.geo(new THREE.ConeGeometry(0.42, 1.4, 6), (sn ? F.schnee : F.waldgruen) + '|0.84', cx + w / 2 - 0.35, 0.75, cz - d / 2 + 0.4, 0, rnd() * 6, 0);
   };
   const E = typeof landDef === 'function' ? landDef() : null;
   const ostBau = E && E.seite === 'O' && typeof landFertig === 'function' && !landFertig() && ((typeof landStand === 'function' && landStand() > 0) || (GARD.build && GARD.build.k === 'land')) ? E.m + 0.8 : 0;
@@ -247,8 +259,9 @@ const umgTick = (t) => {
     if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgBoot = null; umgDampf.length = 0; umgK = ''; }
     return;
   }
+  const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const landS = (art === 'chinampa' || art === 'lava') && typeof landStand === 'function' ? landStand() + (GARD.build && GARD.build.k === 'land' ? 'b' : '') : '';
-  const key = [art, LAWN.w, LAWN.d, st.roots, REGK, landS].join('|');
+  const key = [art, LAWN.w, LAWN.d, st.roots, REGK, landS, sn].join('|');
   if (key !== umgK) {
     umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgBoot = null; umgDampf.length = 0;
     if (art === 'bahn') umgBahnBuild();

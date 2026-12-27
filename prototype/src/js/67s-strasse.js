@@ -4,25 +4,37 @@
 const strG = new THREE.Group(); scene.add(strG); let strK = '';
 const strBau = () => {
   const L = GARD.lawn, key = [L.w, L.d, st.roots].join(); if (key === strK) return; strK = key; while (strG.children.length) { const m = strG.children.pop(); m.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); } if (st.roots) return;
-  const T = bauTeile(strG), z0 = strZ(), l = L.w + 1.1, B = STR.gehweg, F = STR.fahrbahn, y = -0.02;
-  T.kasten(l, 0.4, B, TOPF.sand, 0, y - 0.2, z0 + B / 2); const n = Math.round(l / 1.5); for (let i = 1; i < n; i++) T.kasten(0.025, 0.004, B, TOPF.schiefer, -l / 2 + l * i / n, y + 0.001, z0 + B / 2); T.kasten(l, 0.004, 0.025, TOPF.schiefer, 0, y + 0.001, z0 + B / 2);
-  T.kasten(l, 0.44, 0.16, TOPF.schiefer, 0, y - 0.2, z0 + B + 0.08); T.kasten(l, 0.3, F, TOPF.kohle, 0, y - 0.27, z0 + B + 0.16 + F / 2); T.kasten(l, 0.004, 0.07, TOPF.ocker, 0, y - 0.118, z0 + B + 0.16 + F - 0.22);
-  // Gully, Bordsteinabsenkung, Hydrant
+  const T = bauTeile(strG), z0 = strZ(), l = L.w + 1.1, B = STR.gehweg, F = STR.fahrbahn, y = -0.02, M = 5, tot = l + 2 * M;
+  // Durchgehender Bürgersteig (Mitte + 5 m je Seite) mit gleichmäßigen Plattenfugen
+  T.kasten(tot, 0.4, B, TOPF.sand, 0, y - 0.2, z0 + B / 2);
+  const n = Math.round(tot / 1.5);
+  for (let i = 1; i < n; i++) T.kasten(0.025, 0.004, B, TOPF.schiefer, -tot / 2 + tot * i / n, y + 0.001, z0 + B / 2);
+  T.kasten(tot, 0.004, 0.025, TOPF.schiefer, 0, y + 0.001, z0 + B / 2);
+  // Durchgehender Bordstein & Asphaltfahrbahn
+  T.kasten(tot, 0.44, 0.16, TOPF.schiefer, 0, y - 0.2, z0 + B + 0.08);
+  T.kasten(tot, 0.3, F, TOPF.kohle, 0, y - 0.27, z0 + B + 0.16 + F / 2);
+  // Gelbe Straßenlinie durchgehend + weiße gestrichelte Mittellinie + Zebrastreifen-Andeutung
+  T.kasten(tot, 0.005, 0.07, TOPF.ocker, 0, y - 0.118, z0 + B + 0.16 + F - 0.22);
+  for (let x = -tot / 2 + 0.9; x < tot / 2 - 0.6; x += 2.2) T.kasten(0.95, 0.005, 0.05, TOPF.papier + '|0.85', x, y - 0.118, z0 + B + 0.16 + F * 0.42);
+  const cxW = -l / 2 - 2.6;
+  for (let i = 0; i < 4; i++) T.kasten(1.15, 0.006, 0.28, TOPF.papier + '|0.82', cxW, y - 0.117, z0 + B + 0.48 + i * 0.56);
+  // Kanaldeckel auf der Fahrbahn
+  T.rund(0.28, 0.28, 0.014, 14, TOPF.schiefer + '|0.9', l * 0.18, y - 0.116, z0 + B + 0.16 + F * 0.56);
+  // Gully, Hydrant
   const hx = strX('hydrant'), hz = z0 + B - 0.32; T.kasten(0.6, 0.01, 0.26, TOPF.tinte, hx + 1.4, y - 0.116, z0 + B + 0.34);
   T.rund(0.13, 0.16, 0.08, 12, TOPF.kohle, hx, y + 0.04, hz); T.rund(0.105, 0.115, 0.46, 12, TOPF.zinnober, hx, y + 0.3, hz); T.rund(0.135, 0.135, 0.05, 12, TOPF.zinnober, hx, y + 0.52, hz); T.geo(new THREE.SphereGeometry(0.11, 12, 6, 0, 6.3, 0, 1.6), TOPF.zinnober, hx, y + 0.54, hz); T.rund(0.03, 0.03, 0.07, 6, TOPF.schnee, hx, y + 0.67, hz);
   [[0, 1], [1, 0], [-1, 0]].forEach(([a, b]) => T.rund(0.05, 0.05, 0.1, 10, TOPF.schnee, hx + a * 0.13, y + 0.38, hz + b * 0.13, b ? Math.PI / 2 : 0, 0, a ? Math.PI / 2 : 0));
   // Laterne
   const lx = -L.w / 2 + 0.9; T.rund(0.045, 0.07, 3.4, 8, TOPF.waldgruen, lx, 1.7, hz); T.stab([lx, 3.35, hz], [lx, 3.62, hz - 0.7], 0.03, TOPF.waldgruen, 6); T.kasten(0.16, 0.08, 0.34, TOPF.waldgruen, lx, 3.6, hz - 0.8);
-  // Ruhiger, blasser Rand (ca. 5 m je Seite): bündig auf gleicher Höhe ohne Stufe
-  const M = 5;
-  [-1, 1].forEach((dir) => {
-    const cx = dir * (l / 2 + M / 2);
-    T.kasten(M, 0.4, B, TOPF.sand + '|0.94', cx, y - 0.2, z0 + B / 2);
-    T.kasten(M, 0.44, 0.16, TOPF.schiefer + '|0.92', cx, y - 0.2, z0 + B + 0.08);
-    T.kasten(M, 0.3, F, TOPF.kohle + '|0.94', cx, y - 0.27, z0 + B + 0.16 + F / 2);
-  });
-  // Gegenüberliegender schmaler Bürgersteigstreifen (angedeutet, bündig)
-  T.kasten(l + 2 * M, 0.36, 1.2, TOPF.sand + '|0.92', 0, y - 0.22, z0 + B + 0.16 + F + 0.6);
+  // Lokaler Flair auf dem westlichen Bürgersteig: Baumscheibe mit jungem Straßenbaum + kleiner Mülleimer
+  const tx = -l / 2 - 3.6, tz = z0 + B - 0.52;
+  T.kasten(0.92, 0.025, 0.72, TOPF.dunkelholz + '|0.9', tx, y + 0.005, tz);
+  T.rund(0.05, 0.07, 1.65, 7, TOPF.holz + '|0.88', tx, y + 0.82, tz);
+  T.geo(new THREE.DodecahedronGeometry(0.62, 0).scale(1.1, 0.95, 1.0), TOPF.waldgruen + '|0.88', tx, y + 1.85, tz, 0, 0.4, 0);
+  T.rund(0.16, 0.14, 0.56, 10, TOPF.schiefer + '|0.9', -l / 2 - 2.35, y + 0.28, tz);
+  T.rund(0.17, 0.17, 0.04, 10, TOPF.tinte, -l / 2 - 2.35, y + 0.56, tz);
+  // Gegenüberliegender schmaler Bürgersteigstreifen (bündig)
+  T.kasten(tot, 0.36, 1.2, TOPF.sand + '|0.92', 0, y - 0.22, z0 + B + 0.16 + F + 0.6);
   T.fertig();
 };
 // ---- Parkende Autos: alle paar Tage steht ein anderes da, manchmal keins ----
@@ -76,12 +88,19 @@ const passantNeu = (t) => {
   else if (tischDa()) { p.z = Math.max(p.z, tischZ() + 0.62); if (GARD.tisch.L.length && !brett && (p.nb || r() < 0.65)) { p.halt = tischX() + (r() - 0.5) * tischG().l; p.warte = Math.max(p.warte, 7000 + 6000 * r()); p.isst = true; } } // am Tisch vorbei, mancher bleibt und nimmt sich etwas
   return p;
 };
-// ---- Nachbarn auf der Treppe (Stoop): bis zu 2 bekannte Nachbarn sitzen und grüßen ----
-const STOOP = { L: [], tag: -1, rufT: 0 };
+// ---- Nachbarn auf der Treppe (Stoop): sitzen je nach Wetter & Tageszeit, und gehen gelegentlich durch die Tür ----
+const STOOP = { L: [], tag: -1, rufT: 0, door: null, doorT: 0 };
 const stoopWeg = () => STOOP.L.forEach((s) => { s.da = false; if (s.m) s.m.visible = false; Object.values(s.tex || {}).forEach((x) => x.dispose()); s.tex = {}; });
 const stoopTick = (t) => {
-  const G = BRANDS.W, an = !!STR && !st.roots && !eveL && !!G && G.userData.zier && G.userData.zier.visible && !(wxNow && (wxNow.rain > 0.6 || wxNow.tmax < 4));
-  if (!an) { STOOP.L.forEach((s) => { if (s.m) s.m.visible = false; }); return; }
+  const G = BRANDS.W, std = typeof st.day === 'number' ? (st.day % 1) * 24 : 12;
+  const gutWetter = !(wxNow && (wxNow.rain > 0.35 || wxNow.tmax < 10));
+  const zeitOk = !eveL && (std >= 9 && std <= 20 || std < 0.01); // 0.01 = Tagesanfang ohne Uhrzeit
+  const an = !!STR && !st.roots && !!G && G.userData.zier && G.userData.zier.visible && gutWetter && zeitOk;
+  if (!an) {
+    STOOP.L.forEach((s) => { if (s.m) s.m.visible = false; });
+    if (STOOP.door && STOOP.door.m) STOOP.door.m.visible = false;
+    return;
+  }
   const tag = st.year * 400 + Math.floor(st.day);
   if (STOOP.tag !== tag) {
     STOOP.tag = tag; stoopWeg();
@@ -94,16 +113,36 @@ const stoopTick = (t) => {
       const bas = nbChr(nb); Object.assign(s, { nb, bas, ch: passantKleid({ bas, nb }), da: true, tex: {} });
     });
   }
-  const L = GARD.lawn, bz = -0.2 + L.d / 2 + 0.4;
+  // Nachmittags/abends (15–20 Uhr) bei Wärme sitzen bis zu 2 da, sonst meist 0–1 (wechselt sanft)
+  const warm = wxNow && wxNow.tmax >= 18, peak = std >= 15 && std <= 20;
+  const soll = warm && peak ? 2 : (Math.floor(t / 45000 + tag) % 3 === 0 ? 0 : 1);
+  const L = GARD.lawn, bz = -0.2 + L.d / 2 + 0.4, doorX = -L.w / 2 - 1.72;
   STOOP.L.forEach((s, i) => {
-    if (!s.da || !s.nb) { if (s.m) s.m.visible = false; return; }
+    if (!s.da || !s.nb || i >= soll) { if (s.m) s.m.visible = false; return; }
     if (PASSANT.L.some((p) => p.da && p.nb === s.nb)) { s.m.visible = false; return; }
     const f = Math.floor(t / 1200 + i) % 2, tex = passantTex(s, 'sit', f, 'q'), h = CHRH * (s.nb.klein ? 0.76 : 0.96);
     s.m.userData.w = h * CW / CH; s.m.userData.h = h; s.m.userData.face = 1;
-    // Zwei Plätze auf den Stufen der außen liegenden Haustreppe (westlich der Brandwand)
-    const sx = -L.w / 2 - 1.32 - i * 0.48, sy = 0.48 - i * 0.16, sz = bz + 1.05 + i * 0.28;
+    // Zwei Plätze sauber auf den Stufen der außen liegenden Haustreppe
+    const sx = doorX + 0.24 - i * 0.46, sy = 0.48 - i * 0.16, sz = bz + 1.05 + i * 0.28;
     showFlat(s.m, sx, sy, sz, tex);
   });
+  // Gelegentlich nutzt jemand die Haustür (kommt heraus oder geht hinein)
+  if (!STOOP.door && t > STOOP.doorT && Math.random() < 0.02) {
+    const out = Math.random() < 0.5, nb = nbListe().find((q) => nbDa(q));
+    const bas = nb ? nbChr(nb) : passantChr(Math.random);
+    STOOP.door = { m: mkFlat(1, 1), tex: {}, bas, ch: passantKleid({ bas }), out, t0: t, dur: 4200, h: 0.94 };
+    STOOP.doorT = t + 24000 + Math.random() * 20000;
+  }
+  if (STOOP.door) {
+    const d = STOOP.door, u = Math.max(0, Math.min(1, (t - d.t0) / d.dur));
+    if (u >= 1) { if (d.m) { scene.remove(d.m); d.m.visible = false; } Object.values(d.tex).forEach((x) => x.dispose()); STOOP.door = null; }
+    else {
+      const k = d.out ? u : 1 - u, sz = bz + 0.22 + k * 1.95, sy = k < 0.35 ? 0.72 : k < 0.85 ? 0.72 * (1 - (k - 0.35) / 0.5) : 0;
+      const f = Math.floor(u * 10) % 4, tex = passantTex(d, 'walk', f, 'q'), h = CHRH * d.h;
+      d.m.userData.w = h * CW / CH; d.m.userData.h = h; d.m.userData.face = d.out ? 1 : -1;
+      showFlat(d.m, doorX, sy, sz, tex);
+    }
+  }
   if (t > STOOP.rufT && STOOP.L.some((s) => s.da && s.m.visible)) {
     const da = STOOP.L.filter((s) => s.da && s.m.visible), s = da[Math.floor(Math.random() * da.length)];
     if (s) { const w = nbWunsch(); ruf(s.m, wahl(w && w.q === s.nb ? s.nb.say.wunsch : nbErinnert(s.nb) || s.nb.say.gruss), 4200); }
