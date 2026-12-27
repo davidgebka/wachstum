@@ -20,14 +20,24 @@ for (const region of PRUEF) test('Prüfregion ' + region + ': ein Jahr, alle Fen
   expect(vor[1]).toBe(r.y + 1); expect(await p.neuLaden(() => {}).evaluate(lies)).toEqual(vor);
 });
 
-// zwei Tests, damit einer allein auch auf einem vollen Rechner in die Zeit passt
-for (const [welche, L] of [['Jede Region (mit echter Grafik)', REGIONEN], ['Jede Prüfregion', PRUEF]]) test(welche + ' zeichnet Garten, Haus und Figur ohne Fehler', async ({ browser }) => {
-  const html = einbauen(fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html'), 'utf8'));
-  for (const region of L) { // eigener Speicher je Region: beim Verlassen schreibt das Spiel sein Profil
+// jede echte Region als eigener Test, damit CI sie parallel über Shards/Worker verteilen kann
+const webglHtml = () => einbauen(fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html'), 'utf8'));
+for (const region of REGIONEN) test('Region ' + region + ' (mit echter Grafik) zeichnet Garten, Haus und Figur ohne Fehler', async ({ page }) => {
+  const html = webglHtml();
+  await page.route(/index\.html/, (r) => r.fulfill({ contentType: 'text/html', body: html }));
+  await page.addInitScript((k) => localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: k, st: {} })), region);
+  const err = await open(page, { grafik: true, startgarten: true, path: process.env.PW_PORT ? `http://localhost:${process.env.PW_PORT}/index.html` : 'http://localhost:4173/index.html' });
+  const r = await page.evaluate(() => [200, 15].map((d) => { window.__st.day = d; window.__api.tx((o) => o.refresh(true)); return window.__api.renderInfo(); }));
+  expect(await page.evaluate(() => window.__api.region().k)).toBe(region);
+  r.forEach((q) => expect(JSON.stringify(q), region).toMatch(/[1-9]\d{2,}/)); expect(err, region).toEqual([]);
+});
+test('Jede Prüfregion zeichnet Garten, Haus und Figur ohne Fehler', async ({ browser }) => {
+  const html = webglHtml();
+  for (const region of PRUEF) { // eigener Speicher je Region: beim Verlassen schreibt das Spiel sein Profil
     const c = await browser.newContext({ serviceWorkers: 'block' }), page = await c.newPage();
     await page.route(/index\.html/, (r) => r.fulfill({ contentType: 'text/html', body: html }));
     await page.addInitScript((k) => localStorage.setItem('wachstum-profil', JSON.stringify({ v: 1, reg: k, st: {} })), region);
-    const err = await open(page, { grafik: REGIONEN.includes(region), startgarten: true, path: process.env.PW_PORT ? `http://localhost:${process.env.PW_PORT}/index.html` : 'http://localhost:4173/index.html' });
+    const err = await open(page, { grafik: false, startgarten: true, path: process.env.PW_PORT ? `http://localhost:${process.env.PW_PORT}/index.html` : 'http://localhost:4173/index.html' });
     const r = await page.evaluate(() => [200, 15].map((d) => { window.__st.day = d; window.__api.tx((o) => o.refresh(true)); return window.__api.renderInfo(); }));
     expect(await page.evaluate(() => window.__api.region().k)).toBe(region);
     r.forEach((q) => expect(JSON.stringify(q), region).toMatch(/[1-9]\d{2,}/)); expect(err, region).toEqual([]);

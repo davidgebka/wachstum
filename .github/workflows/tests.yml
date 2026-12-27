@@ -5,9 +5,24 @@ on:
     branches: [claude/vigilant-curie-2dicyl]
   pull_request:
 jobs:
+  node:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Seite bauen und prüfen, dass sie aktuell ist
+        working-directory: .
+        run: python3 prototype/build.py && git diff --exit-code -- prototype/index.html prototype/artifact.html prototype/sw.js
+      - run: npm ci
+      - run: PW_NODE=1 npm test
   e2e:
     runs-on: ubuntu-latest
-    # vier Rechner teilen sich die Tests; ein Fehler auf einem bricht die anderen nicht ab
+    # vier Rechner teilen sich die Browser-Tests; ein Fehler auf einem bricht die anderen nicht ab
     strategy:
       fail-fast: false
       matrix:
@@ -25,4 +40,4 @@ jobs:
         run: python3 prototype/build.py && git diff --exit-code -- prototype/index.html prototype/artifact.html prototype/sw.js
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm test -- --shard=${{ matrix.teil }}/4
+      - run: npm test -- --project=desktop --project=mobil --shard=${{ matrix.teil }}/4

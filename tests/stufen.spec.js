@@ -30,7 +30,7 @@ test('Stufen: alte Spielstände und „Alles gleich freischalten“ sperren nich
 
 test('Stufen am Handy: Anfang ohne „Planen“, Aufstieg mit Karte, danach steht das Neue bereit', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 760 });
-  const errors = await open(page, { keepTour: true, stufen: true });
+  const errors = await open(page, { keepTour: true, stufen: true, raffer: 10 });
   await page.click('.tourPick [data-m=cozy]'); await page.click('.tourPick [data-g=take]');
   await expect(page.locator('#coach')).toContainText('1 von 5'); await page.evaluate(() => { window.__st.chrAuto = false; }); await page.click('#coachX');
   await page.click('#modeBtn'); await expect(page.locator('.mdB[data-md=plan]')).toBeDisabled(); await expect(page.locator('.mdB[data-md=plan]')).toContainText('Beetkenner'); await page.click('.mdB[data-md=hilf]'); await expect(page.locator('#modeBtn')).toHaveAttribute('aria-label', /Mithilfe/);
