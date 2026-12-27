@@ -567,7 +567,7 @@ test.describe('Handy', () => {
     const errors = await open(page); await page.evaluate(() => window.__api.uiMode('cozy'));
     const b = await page.locator('#tBauen').boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2, c = await page.context().newCDPSession(page);
     await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await expect(page.locator('#tipp')).toHaveText('Bauen und gestalten'); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await page.waitForTimeout(500); await expect(page.locator('#dlg')).toBeHidden(); await page.touchscreen.tap(x, y); await expect(page.locator('#dlgT')).toHaveText('Bauen & Gestalten'); expect(errors).toEqual([]);
+    await page.waitForTimeout(500); await expect(page.locator('#secPlant .bauDrawer')).toBeHidden(); await page.touchscreen.tap(x, y); await expect(page.locator('#secPlant .bauDrawer h3')).toHaveText('Bauen & Gestalten'); expect(errors).toEqual([]);
   });
 });
 

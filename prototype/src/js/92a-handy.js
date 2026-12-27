@@ -3,7 +3,8 @@
 // Alles Weitere öffnet das Blatt (die Seitenleiste, 69-leiste-info.js). Die Knöpfe der Karte sind dieselben wie im Blatt, mit derselben Wirkung.
 const kurzEl = $('#kurz');
 const navTipp = (k) => {
-  if (blattAuf() && st.sideTab === k && !nahDran()) { setSheet(SH_MIN); return; }
+  if (blattAuf() && st.sideTab === k && !nahDran() && !st.gedit) { setSheet(SH_MIN); return; }
+  if (st.gedit) st.gedit = false;
   if (nahDran()) goGarden();
   tab(k); setSheet(SH_HALF); $('#secPlant').scrollTop = $('#secTime').scrollTop = 0;
 };
