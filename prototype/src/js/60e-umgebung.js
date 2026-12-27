@@ -44,8 +44,8 @@ const umgBahnBuild = () => {
   }
   // Nachbargarten im Westen (bewegt sich nicht bei Ost-Erweiterung): liebevoller Schrebergarten
   const nx = x0 - 2.7;
-  // Rasenfläche mit zarter Kies-Einfassung
-  T.kasten(4.4, 0.06, L.d + 0.6, F.maigruen + '|0.88', nx, -0.03, L.z);
+  // Rasenfläche läuft nach Norden bündig bis an den Bahndamm (keine ausgeschnittene NW-Ecke)
+  T.kasten(4.4, 0.06, L.d + 2.0, F.maigruen + '|0.88', nx, -0.03, L.z - 0.7);
   // Schmaler Kies- und Trittsteinweg von der Laube nach Süden
   T.kasten(0.58, 0.025, L.d - 2.1, F.sand + '|0.88', nx - 0.55, 0.006, L.z + 0.6);
   for (let i = 0; i < 6; i++) {
@@ -146,26 +146,27 @@ const umgLavaBuild = () => {
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(503); umgDampf.length = 0;
   const E = typeof landDef === 'function' ? landDef() : null;
   const ostBau = E && E.seite === 'O' && typeof landFertig === 'function' && !landFertig() && ((typeof landStand === 'function' && landStand() > 0) || (GARD.build && GARD.build.k === 'land')) ? E.m + 0.6 : 0;
-  // Feste Basalt- und Moosplatten im Osten und Norden, damit kein Stein in der Luft schwebt
+  // Feste Basalt- und Moosplatten im Osten und Norden — inklusive NW- und NE-Ecke, ohne ausgeschnittene Ecken
   const ox = x1 + ostBau + M / 2 + 0.1;
-  T.kasten(M, 0.24, L.d + 0.4, F.schiefer + '|0.9', ox, -0.14, L.z);
-  T.kasten(M - 0.3, 0.05, L.d - 0.2, F.oliv + '|0.86', ox, -0.005, L.z);
-  T.kasten(L.w + 0.4, 0.24, M, F.schiefer + '|0.9', 0, -0.14, zN - M / 2 - 0.1);
-  T.kasten(L.w - 0.2, 0.05, M - 0.3, F.oliv + '|0.86', 0, -0.005, zN - M / 2 - 0.1);
-  // Bemooste Lavabrocken fest auf den Basaltplatten
-  for (let i = 0; i < 18; i++) {
-    const east = i < 11, px = east ? x1 + ostBau + 0.9 + rnd() * (M - 1.5) : x0 + 0.5 + rnd() * (L.w - 1);
-    const pz = east ? zN + 0.5 + rnd() * (L.d - 1) : zN - 0.9 - rnd() * (M - 1.6);
+  const xWest = x0 - 4.5, xEast = x1 + ostBau + M + 0.1, nW = xEast - xWest, nX = (xWest + xEast) / 2;
+  T.kasten(M, 0.24, L.d + M + 0.3, F.schiefer + '|0.9', ox, -0.14, L.z - M / 2 - 0.05);
+  T.kasten(M - 0.3, 0.05, L.d + M - 0.2, F.oliv + '|0.86', ox, -0.005, L.z - M / 2 - 0.05);
+  T.kasten(nW, 0.24, M, F.schiefer + '|0.9', nX, -0.14, zN - M / 2 - 0.1);
+  T.kasten(nW - 0.3, 0.05, M - 0.3, F.oliv + '|0.86', nX, -0.005, zN - M / 2 - 0.1);
+  // Bemooste Lavabrocken fest auf den Basaltplatten (auch in den Ecken)
+  for (let i = 0; i < 20; i++) {
+    const east = i < 12, px = east ? x1 + ostBau + 0.9 + rnd() * (M - 1.5) : xWest + 0.6 + rnd() * (nW - 1.2);
+    const pz = east ? zN - M + 0.9 + rnd() * (L.d + M - 1.4) : zN - 0.9 - rnd() * (M - 1.6);
     const r = 0.32 + rnd() * 0.36;
     T.geo(new THREE.DodecahedronGeometry(r, 0).scale(1.2, 0.55 + rnd() * 0.28, 1.0), (i % 2 ? F.kohle : F.schiefer) + '|0.9', px, r * 0.2, pz, 0, rnd() * 6, 0);
     T.geo(new THREE.DodecahedronGeometry(r * 0.85, 0).scale(1.05, 0.24, 0.95), F.oliv + '|0.86', px, r * 0.44, pz, 0, rnd() * 6, 0);
   }
-  // Schafweide im Westen: feste Grasplatte, umlaufender Holzzaun, Tränke & 2 Schafe mit Beinen
-  const wx = x0 - 2.4, pw = 4.2, pd = Math.min(L.d * 0.68, 6.2), pzC = L.z + 0.9;
+  // Schafweide im Westen: feste Grasplatte bündig bis zur Nordplatte, umlaufender Holzzaun, Tränke & 2 Schafe mit Beinen
+  const wx = x0 - 2.4, pw = 4.2, pd = L.d + 0.2, pzC = L.z;
   T.kasten(pw, 0.22, pd, F.holz + '|0.86', wx, -0.13, pzC);
   T.kasten(pw - 0.12, 0.06, pd - 0.12, F.maigruen + '|0.88', wx, -0.005, pzC);
   // Zaunpfosten & Riegel entlang Ost-, Nord- und Westseite der Weide
-  const zP0 = pzC - pd / 2 + 0.15, zP1 = pzC + pd / 2 - 0.15;
+  const zP0 = pzC - pd / 2 + 0.45, zP1 = pzC + pd / 2 - 0.35;
   for (let i = 0; i <= 3; i++) {
     const pz = zP0 + i * (zP1 - zP0) / 3;
     T.kasten(0.08, 0.68, 0.08, F.holz + '|0.86', wx + pw / 2 - 0.12, 0.34, pz);
