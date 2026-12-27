@@ -192,11 +192,11 @@ test('Samentüten mit Sternen, Pflanzen und Folgekultur', async ({ page }) => {
   // ein freies Feld wählen
   await page.locator('.czCell[aria-label^="frei"]').first().click();
   await page.click('[data-act=czPick]:visible');
-  await expect(page.locator('.pks .pk').first()).toBeVisible();
-  expect(await page.locator('.pks .stars').count()).toBeGreaterThan(3);
+  await expect(page.locator('.pks .pk')).toHaveCount(3);
+  await expect(page.locator('.pks .pk3 .pkGrund')).toHaveCount(3);
   const before = await page.evaluate(() => window.__api.modelData());
-  // sortiert: die besten Tüten zuerst, die übrigen hinter „Alle … Tüten“
-  if (!(await page.locator('.pk[data-ch=K]').count())) await page.click('[data-act=czAll]');
+  await page.click('[data-act=czAll]');
+  expect(await page.locator('.pks .stars').count()).toBeGreaterThan(3);
   await page.click('.pk[data-ch=K]');
   await expect(page.locator('.czPlant b')).toHaveText('Kohlrabi');
   // nach dem Kohlrabi noch etwas anhängen

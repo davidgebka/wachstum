@@ -260,7 +260,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 #ernteWahl{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:24;background:var(--panel);border:2px solid var(--rand);border-radius:var(--e-karte);padding:8px 12px 10px;display:flex;flex-direction:column;gap:6px;max-width:calc(100vw - 24px);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.14)}
 #ernteWahl span{font-size:var(--s-neben);font-weight:600}
 #ernteWahl .ewB{display:flex;gap:6px;flex-wrap:wrap}
-#ernteWahl button{height:34px;padding:0 12px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-weight:800;font-size:var(--s-neben)}
+#ernteWahl button{min-height:44px;padding:0 14px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-weight:800;font-size:var(--s-neben)}
 #ernteWahl button.hi{border-color:var(--ok);background:var(--ok);color:var(--on-ok)}
 #ernteWahl .ewBar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ok);transform-origin:left;animation:ewCount 5s linear forwards}
 @keyframes ewCount{from{transform:scaleX(1)}to{transform:scaleX(0)}}

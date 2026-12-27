@@ -28,11 +28,13 @@ test('Sterne haben eine Erklärung, Warnung und Rezepttipp tragen verschiedene Z
   const errors = await open(page, { stufe: 'cozy' });
   // im Testgarten ist alles belegt: ein Feld im Mai frei machen
   await page.evaluate(() => window.__api.focus(0)); await page.locator('.czCell').first().click(); await page.click('#secPlant [data-act=czClear]'); await page.click('#dlg [data-r="0"]');
-  await page.click('#secPlant [data-act=czPick]'); await expect(page.locator('#seedSheet .pkLeg')).toContainText('trägt hier reichlich');
+  await page.click('#secPlant [data-act=czPick]'); await expect(page.locator('#seedSheet .pkLeg')).toContainText('Drei Ideen');
   const all = page.locator('#seedSheet [data-act=czAll]'); if (await all.count()) await all.click();
+  await expect(page.locator('#seedSheet .pkLeg')).toContainText('trägt hier reichlich');
   const [b, r] = await page.evaluate(() => ['.pkB', '.pkR'].map((q) => { const e = document.querySelector('#seedSheet ' + q); return e && { z: e.querySelector('path').getAttribute('d'), f: getComputedStyle(e).color }; }));
   if (b && r) { expect(b.z).not.toBe(r.z); expect(b.f).not.toBe(r.f); }
   await page.click('#seedSheet .ssX'); await page.evaluate(() => window.__api.tx((o) => o.ACT.collAll()));
+  const tog = page.locator('#collToggleAll'); if (await tog.count()) await tog.click();
   await page.locator('#dlg li[data-ziel=folgefrei] .zielB').click(); await expect(page.locator('#dlg li[data-ziel=folgefrei]')).toContainText('laugt den Boden');
   expect(errors).toEqual([]);
 });
@@ -638,7 +640,7 @@ test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen',
   // nach dem Umsetzen steht die Figur am Haufen: am Rand antippen
   await tapFor(page, g.heap.x + 0.3, g.heap.z - 0.3, 0.6, 'Komposthaufen');
   await expect(page.locator('#objMenu')).toBeVisible();
-  await page.locator('#objMenu .omX').click();
+  await page.locator('#objMenu .omX[data-o=x]').click();
   await expect(page.locator('#objMenu')).toBeHidden();
   expect(errors).toEqual([]);
 });

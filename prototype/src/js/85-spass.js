@@ -243,7 +243,7 @@ const CZNAME = { plan: ['Erste eigene Aussaat', 'Selbst etwas gesät oder gepfla
 const czGoal = (id) => { const g = zielDa(id) && GOALS.find((x) => x[0] === id); return !g ? undefined : CZNAME[id] ? [id, ...CZNAME[id]] : g; };
 // kapitelFolge: Die Kapitel sind eine Geschichte und keine Jahreszeiten. Es geht weiter, sobald höchstens ein Ziel offen ist
 const kapFolge = () => { const offen = CZCH.map(([, ids]) => ids.filter((id) => czGoal(id) && !st.goals[id]).length), i = offen.findIndex((n) => n > 1); return i >= 0 ? i : Math.max(0, offen.findIndex((n) => n > 0)); };
-const czChapter = (d) => (REG.geschichte ? kapAuf() : REG.kapitelFolge ? kapFolge() : jahrlos() ? Math.min(3, Math.floor((d - 1) / 91.5)) : d < seas('winterEnde') || d >= seas('kapitelWinterVon') ? 3 : d < seas('fruehlingEnde') ? 0 : d < seas('sommerEnde') ? 1 : 2);
+const czChapter = (d) => (REG.kapitelFolge ? (REG.geschichte ? kapAuf() : kapFolge()) : jahrlos() ? Math.min(3, Math.floor((d - 1) / 91.5)) : d < seas('winterEnde') || d >= seas('kapitelWinterVon') ? 3 : d < seas('fruehlingEnde') ? 0 : d < seas('sommerEnde') ? 1 : 2);
 const czGoalLi = (id) => { const g = czGoal(id); if (!g) return ''; const [, t, ds] = g, hat = Object.values(HATGOAL).includes(id), ok = !!st.goals[id]; return '<li class="' + (ok ? 'yes' : '') + '" data-ziel="' + id + '"><i></i><div><b><button class="zielB" aria-expanded="' + (zielAuf === id) + '">' + t + '</button></b><span>' + ds + (hat ? (ok ? ' · neuer Hut' : ' · bringt einen neuen Hut') : '') + '</span>' + zielWie(id) + '</div></li>'; };
 const czQuests = () => {
   const c = czChapter(st.day), [nm, rawIds] = CZCH[c], ids = rawIds.filter((id) => !!czGoal(id)), done = ids.filter((id) => st.goals[id]).length;
@@ -330,6 +330,8 @@ ACT.fork = (el) => {
 // E45 #8 / D14: Ruhiger Winterabend am Tisch mit Abendlicht, Vorräten, Saatgut, Rückblick und Wünschen
 ACT.winterAbend = () => {
   holdTime();
+  const wasEve = typeof eveL !== 'undefined' && !!eveL;
+  let keepEve = false;
   if (typeof eveSet === 'function') eveSet(true);
   const w = wishOn(), wTxt = w && w.k.length ? listK(w.k.map(nmK)) : 'noch keine gewählt';
   const gN = st.glas ? Object.values(st.glas).reduce((s, v) => s + (v || 0), 0) : 0;
@@ -343,11 +345,11 @@ ACT.winterAbend = () => {
   h += '<div class="btnrow"><button class="btn" id="waSpring">Bis zum Frühling</button><button class="btn ghost" data-x="close">Noch etwas bleiben</button></div>';
   modal(h, (el) => {
     const bw = el.querySelector('#waWish'), bh = el.querySelector('#waHalt'), bs = el.querySelector('#waSam'), bsp = el.querySelector('#waSpring');
-    if (bw) bw.onclick = () => { zuDlg(); ACT.czWish(); };
-    if (bh) bh.onclick = () => { zuDlg(); haltDialog(); };
-    if (bs) bs.onclick = () => { zuDlg(); if (typeof sortenAn === 'function' && sortenAn() && typeof samDialog === 'function') samDialog(); else collAll(); };
-    if (bsp) bsp.onclick = () => { zuDlg(); if (typeof eveSet === 'function') eveSet(false); ACT.czYear(); };
-  });
+    if (bw) bw.onclick = () => { keepEve = true; zuDlg(); ACT.czWish(); };
+    if (bh) bh.onclick = () => { keepEve = true; zuDlg(); haltDialog(); };
+    if (bs) bs.onclick = () => { keepEve = true; zuDlg(); if (typeof sortenAn === 'function' && sortenAn() && typeof samDialog === 'function') samDialog(); else collAll(); };
+    if (bsp) bsp.onclick = () => { keepEve = true; zuDlg(); if (typeof eveSet === 'function') eveSet(false); ACT.czYear(); };
+  }, () => { if (!keepEve && typeof eveSet === 'function') eveSet(wasEve); });
 };
 // ---------- Wunschgemüse: drei Wünsche fürs Jahr, Erinnerung zur Säzeit, Feier bei der ersten Ernte ----------
 const WISHK = kat('WISHK', ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N', 'A', 'H', 'V', 'I']);

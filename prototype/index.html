@@ -267,7 +267,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 #ernteWahl{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:24;background:var(--panel);border:2px solid var(--rand);border-radius:var(--e-karte);padding:8px 12px 10px;display:flex;flex-direction:column;gap:6px;max-width:calc(100vw - 24px);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.14)}
 #ernteWahl span{font-size:var(--s-neben);font-weight:600}
 #ernteWahl .ewB{display:flex;gap:6px;flex-wrap:wrap}
-#ernteWahl button{height:34px;padding:0 12px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-weight:800;font-size:var(--s-neben)}
+#ernteWahl button{min-height:44px;padding:0 14px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-weight:800;font-size:var(--s-neben)}
 #ernteWahl button.hi{border-color:var(--ok);background:var(--ok);color:var(--on-ok)}
 #ernteWahl .ewBar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ok);transform-origin:left;animation:ewCount 5s linear forwards}
 @keyframes ewCount{from{transform:scaleX(1)}to{transform:scaleX(0)}}
@@ -21146,7 +21146,7 @@ const CZCH = (typeof REG !== 'undefined' && Array.isArray(REG.chapters) && REG.c
 const CZNAME = { plan: ['Erste eigene Aussaat', 'Selbst etwas gesät oder gepflanzt'] };
 const czGoal = (id) => { const g = zielDa(id) && GOALS.find((x) => x[0] === id); return !g ? undefined : CZNAME[id] ? [id, ...CZNAME[id]] : g; };
 const kapFolge = () => { const offen = CZCH.map(([, ids]) => ids.filter((id) => czGoal(id) && !st.goals[id]).length), i = offen.findIndex((n) => n > 1); return i >= 0 ? i : Math.max(0, offen.findIndex((n) => n > 0)); };
-const czChapter = (d) => (REG.geschichte ? kapAuf() : REG.kapitelFolge ? kapFolge() : jahrlos() ? Math.min(3, Math.floor((d - 1) / 91.5)) : d < seas('winterEnde') || d >= seas('kapitelWinterVon') ? 3 : d < seas('fruehlingEnde') ? 0 : d < seas('sommerEnde') ? 1 : 2);
+const czChapter = (d) => (REG.kapitelFolge ? (REG.geschichte ? kapAuf() : kapFolge()) : jahrlos() ? Math.min(3, Math.floor((d - 1) / 91.5)) : d < seas('winterEnde') || d >= seas('kapitelWinterVon') ? 3 : d < seas('fruehlingEnde') ? 0 : d < seas('sommerEnde') ? 1 : 2);
 const czGoalLi = (id) => { const g = czGoal(id); if (!g) return ''; const [, t, ds] = g, hat = Object.values(HATGOAL).includes(id), ok = !!st.goals[id]; return '<li class="' + (ok ? 'yes' : '') + '" data-ziel="' + id + '"><i></i><div><b><button class="zielB" aria-expanded="' + (zielAuf === id) + '">' + t + '</button></b><span>' + ds + (hat ? (ok ? ' · neuer Hut' : ' · bringt einen neuen Hut') : '') + '</span>' + zielWie(id) + '</div></li>'; };
 const czQuests = () => {
   const c = czChapter(st.day), [nm, rawIds] = CZCH[c], ids = rawIds.filter((id) => !!czGoal(id)), done = ids.filter((id) => st.goals[id]).length;
@@ -21222,6 +21222,8 @@ ACT.fork = (el) => {
 };
 ACT.winterAbend = () => {
   holdTime();
+  const wasEve = typeof eveL !== 'undefined' && !!eveL;
+  let keepEve = false;
   if (typeof eveSet === 'function') eveSet(true);
   const w = wishOn(), wTxt = w && w.k.length ? listK(w.k.map(nmK)) : 'noch keine gewählt';
   const gN = st.glas ? Object.values(st.glas).reduce((s, v) => s + (v || 0), 0) : 0;
@@ -21235,11 +21237,11 @@ ACT.winterAbend = () => {
   h += '<div class="btnrow"><button class="btn" id="waSpring">Bis zum Frühling</button><button class="btn ghost" data-x="close">Noch etwas bleiben</button></div>';
   modal(h, (el) => {
     const bw = el.querySelector('#waWish'), bh = el.querySelector('#waHalt'), bs = el.querySelector('#waSam'), bsp = el.querySelector('#waSpring');
-    if (bw) bw.onclick = () => { zuDlg(); ACT.czWish(); };
-    if (bh) bh.onclick = () => { zuDlg(); haltDialog(); };
-    if (bs) bs.onclick = () => { zuDlg(); if (typeof sortenAn === 'function' && sortenAn() && typeof samDialog === 'function') samDialog(); else collAll(); };
-    if (bsp) bsp.onclick = () => { zuDlg(); if (typeof eveSet === 'function') eveSet(false); ACT.czYear(); };
-  });
+    if (bw) bw.onclick = () => { keepEve = true; zuDlg(); ACT.czWish(); };
+    if (bh) bh.onclick = () => { keepEve = true; zuDlg(); haltDialog(); };
+    if (bs) bs.onclick = () => { keepEve = true; zuDlg(); if (typeof sortenAn === 'function' && sortenAn() && typeof samDialog === 'function') samDialog(); else collAll(); };
+    if (bsp) bsp.onclick = () => { keepEve = true; zuDlg(); if (typeof eveSet === 'function') eveSet(false); ACT.czYear(); };
+  }, () => { if (!keepEve && typeof eveSet === 'function') eveSet(wasEve); });
 };
 const WISHK = kat('WISHK', ['T', 'S', 'C', 'K', 'B', 'P', 'Q', 'Z', 'L', 'E', 'F', 'b', 'U', 'Y', 'D', 'N', 'A', 'H', 'V', 'I']);
 const wishOn = () => st.wish && st.wish.y === st.year ? st.wish : null;
@@ -23412,7 +23414,8 @@ const tankKarte = () => {
   return tankK;
 };
 const tankSpotAt = (x, z, k) => {
-  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const r = TANKART[k].hw, { frei, bl } = tankKarte(); let ok = true;
+  const A = TANKART[k || tankArtK()]; if (!A) return null;
+  x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const r = A.hw, { frei, bl } = tankKarte(); let ok = true;
   for (let i = 0; ok && i < 24; i++) for (const f of [0, 0.5, 1]) { const a = i / 24 * Math.PI * 2, px = x + Math.sin(a) * (r + 0.12) * f, pz = z + Math.cos(a) * (r + 0.12) * f, q = gIdx(px, pz); if (q < 0 || !inLawn(px, pz, 0) || terraceY(px, pz) > 0 || !frei[q]) { ok = false; break; } }
   if (ok && bl.some(([t, bx, bz, a, b]) => (t === 'r' ? Math.hypot(Math.max(0, Math.abs(x - bx) - a), Math.max(0, Math.abs(z - bz) - b)) : Math.hypot(x - bx, z - bz) - a) < r)) ok = false;
   return ok ? { x, z } : null;
@@ -24685,7 +24688,7 @@ const nbTag = (d) => {
   if (!nbListe().length) return; const t = tagNr(st.year, d), w = nbWunsch(); pachtTag();
   if (schuttAn() && !schuttRest() && t % SPERR === 0) { const m = matVon(); GARD.mat = Object.assign({}, m, { z: m.z + 10, b: m.b + 3 }); if (st.speed < 1) toast('Sperrmüll am Bordstein: 10 Ziegel und 3 Bretter sind noch gut.'); }
   if (w) { if (t - tagNr(w.y, w.d) > NBWUNSCH) st.nb[w.q.id] = Object.assign({}, nbSt(w.q.id), { l: t + (REG.nbPause || NBPAUSE), w: null }); }
-  else if (d >= jt(120, 's') && d <= jt(310, 'a')) {
+  else if (d >= jt(120, 's') && d <= (REG.nbPause >= 20 && typeof kistenAn === 'function' && kistenAn() ? jt(250, 'm') : jt(310, 'a'))) {
     const L = nbListe().filter((q) => nbDa(q) && nbSt(q.id).l <= t).map((q) => ({ q, k: nbKann(q, d), r: nbKochWunsch(q) })).filter((e) => e.k.length || e.r.length).sort((a, b) => nbSt(a.q.id).f - nbSt(b.q.id).f || nbSt(a.q.id).l - nbSt(b.q.id).l)[0];
     if (L) { const W = L.r.length && (t % 2 || !L.k.length) ? L.r.map((id) => 'r:' + id) : L.k, k = W[t % W.length]; st.nb = Object.assign({}, st.nb, { [L.q.id]: { ...nbSt(L.q.id), l: 0, w: { k, kg: istKoch(k) ? 1 : nbMenge(k), y: st.year, d } } }); if (Object.values(st.nb).every((e) => e.l === 0 || e.l > t + 1)) nbKommt(L.q); }
   }
@@ -25696,7 +25699,7 @@ const zielDazu = (...L) => L.forEach((g) => { if (!GOALS.some((q) => q[0] === g[
 if (REG.schutt) zielDazu(['schutt1', 'Erste Karre', 'Eine Karre Schutt weggeräumt', 'garten'], ['schuttweg', 'Freie Fläche', 'Den ganzen Schutt weggeräumt', 'garten']);
 if (REG.sorten) zielDazu(['sam1', 'Eigene Samen', 'Samen einer alten Sorte geerntet', 'garten'], ['samgeb', 'Weitergereicht', 'Ein Tütchen im Dorf verschenkt', 'garten'], ['sicher', 'Gesichert', 'Eine alte Sorte wächst in drei anderen Gärten', 'garten'], ['dorf', 'Das ganze Dorf', 'In jedem Garten im Dorf wächst eine Sorte von dir', 'garten']);
 if (REG.altboden) zielDazu(['hochbeet', 'Aus Trümmern gebaut', 'Ein Hochbeet aus Ziegeln und Brettern gebaut', 'garten']);
-if (REG.nachbarn) zielDazu(['nachbar1', 'Über den Zaun', 'Jemandem aus der Nachbarschaft Ernte geschenkt', 'garten'], ['nachbarn', 'Ein ganzer Block', 'Alle Nachbarn mindestens einmal beschenkt', 'garten']);
+if (REG.nachbarn) { zielDazu(['nachbar1', 'Über den Zaun', 'Jemandem aus der Nachbarschaft Ernte geschenkt', 'garten']); if (REG.nachbarn.length >= 3) zielDazu(['nachbarn', 'Ein ganzer Block', 'Alle Nachbarn mindestens einmal beschenkt', 'garten']); }
 if (((REG.gelaende || {}).strasse || {}).hydrant != null) zielDazu(['hydrant', 'Wasser marsch', 'Die Fässer am Hydranten gefüllt', 'garten'], ['bombe', 'Grüne Kugel', 'Eine Samenbombe geworfen', 'garten']);
 const ZIELBRAUCHT = { tonne: 'speicher', tonne2: 'speicher', katze: 'katzen', baum: 'baeume', schnitt: 'baeume', duenn: 'baeume', obst1: 'baeume', veredelt: 'baeume', familie: 'baeume', mauerbiene: 'baeume', hecke: 'hecken', igel0: 'igel', igel: 'igel', winterfest: 'igel' };
 for (let i = GOALS.length - 1; i >= 0; i--) { const g = ZIELBRAUCHT[GOALS[i][0]]; if (g && !GIBT[g]) GOALS.splice(i, 1); }
@@ -25735,7 +25738,7 @@ const checkDaily = (d) => {
   if (ownAny) cells.forEach((c) => c.plan.forEach((p) => { if (!YLD[p.k] && d >= p.m && d < endOf(p) && !st.seeds[p.k] && ownAct(['plant', 'water', 'comp'])) st.seeds[p.k] = st.year; }));
   if (ownTot > 0.05) goal('ernte1'); if ((ownHk.T || 0) > 0.05) goal('tomate'); if (ownTot >= 10) goal('kg10'); if (ownTot >= 40) goal('kg40');
   const dd = dI(d); if (d > seas('tonneZielVon') && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd] && (ownAct(['water']) || !!GARD.tank2)) goal('tonne');
-  if (cells.filter((c) => blooms(c, d)).length >= 6 && ownAny) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog && ownAct(['pile'])) goal('igel'); if (titsOn() && d >= seas('brutVon') && d <= seas('brutBis') && ownAct(['nest'])) goal('meisen');
+  if (cells.filter((c) => blooms(c, d)).length >= 6 && ownAny) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog && (GARD.pile || ownAct(['pile']))) goal('igel'); if (titsOn() && d >= seas('brutVon') && d <= seas('brutBis') && (GARD.nest || ownAct(['nest']))) goal('meisen');
   if (Object.keys(st.seeds).length >= 8) goal('samen');
   if (thRinnen().length) goal('gh_rinne'); if (BEDS.some((b) => b.arm)) goal('gh_arm'); if (ACTS.some((e) => !e.nb && e.t === 'hummel')) goal('gh_hummel');
   if (d >= seas('winterfestVon') && winterList(d).every((x) => x[1]) && ownAny) goal('winterfest');

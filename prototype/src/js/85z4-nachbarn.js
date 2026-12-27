@@ -60,7 +60,7 @@ const nbTag = (d) => {
   if (!nbListe().length) return; const t = tagNr(st.year, d), w = nbWunsch(); pachtTag();
   if (schuttAn() && !schuttRest() && t % SPERR === 0) { const m = matVon(); GARD.mat = Object.assign({}, m, { z: m.z + 10, b: m.b + 3 }); if (st.speed < 1) toast('Sperrmüll am Bordstein: 10 Ziegel und 3 Bretter sind noch gut.'); }
   if (w) { if (t - tagNr(w.y, w.d) > NBWUNSCH) st.nb[w.q.id] = Object.assign({}, nbSt(w.q.id), { l: t + (REG.nbPause || NBPAUSE), w: null }); }
-  else if (d >= jt(120, 's') && d <= jt(310, 'a')) {
+  else if (d >= jt(120, 's') && d <= (REG.nbPause >= 20 && typeof kistenAn === 'function' && kistenAn() ? jt(250, 'm') : jt(310, 'a'))) {
     const L = nbListe().filter((q) => nbDa(q) && nbSt(q.id).l <= t).map((q) => ({ q, k: nbKann(q, d), r: nbKochWunsch(q) })).filter((e) => e.k.length || e.r.length).sort((a, b) => nbSt(a.q.id).f - nbSt(b.q.id).f || nbSt(a.q.id).l - nbSt(b.q.id).l)[0];
     if (L) { const W = L.r.length && (t % 2 || !L.k.length) ? L.r.map((id) => 'r:' + id) : L.k, k = W[t % W.length]; st.nb = Object.assign({}, st.nb, { [L.q.id]: { ...nbSt(L.q.id), l: 0, w: { k, kg: istKoch(k) ? 1 : nbMenge(k), y: st.year, d } } }); if (Object.values(st.nb).every((e) => e.l === 0 || e.l > t + 1)) nbKommt(L.q); }
   }

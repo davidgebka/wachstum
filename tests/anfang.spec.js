@@ -26,13 +26,17 @@ test('Begrüßung nennt Ziel und Jahr, die Uhr steht bei den Fragen, das Tutoria
   expect(errors).toEqual([]);
 });
 
-test('Startfragen: Gärtnern oder Zuschauen, alles andere kommt später; Zuschauen startet im Garten ohne Tutorial', async ({ page }) => {
+test('Startfragen: Gärtnern oder Planen als gleichwertige Türen; Zuschauen schaltet sich nach aktivem Spielen frei (E45 #1b/#3)', async ({ page }) => {
   const errors = await open(page, { keepTour: true, before: frisch });
   await page.waitForSelector('.tourPick [data-m=cozy]');
   await expect(page.locator('.tourPick [data-m]')).toHaveCount(2);
-  await page.click('.tourPick [data-m=watch]');
+  await expect(page.locator('.tourPick [data-m=plan]')).toBeVisible();
+  await expect(page.locator('.tourPick [data-m=watch]')).toHaveCount(0);
+  await page.click('.tourPick [data-m=plan]');
   await expect(page.locator('#tour')).toBeHidden();
-  expect(await page.evaluate(() => [window.__api.stufe(), window.__st.tour, window.__api.tut().tut])).toEqual(['watch', 1, null]);
+  expect(await page.evaluate(() => [window.__api.stufe(), window.__st.tour, window.__api.tx((o) => o.watchFrei())])).toEqual(['plan', 1, false]);
+  await page.evaluate(() => window.__api.tx((o) => { o.ACTS.push({ t: 'water', b: o.BEDS[0].id, d: 100, y: o.st.year }, { t: 'comp', b: o.BEDS[0].id, d: 101, y: o.st.year }, { t: 'weed', b: o.BEDS[0].id, d: 102, y: o.st.year }); }));
+  expect(await page.evaluate(() => window.__api.tx((o) => o.watchFrei()))).toBe(true);
   expect(errors).toEqual([]);
 });
 

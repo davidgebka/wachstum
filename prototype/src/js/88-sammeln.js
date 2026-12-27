@@ -122,7 +122,7 @@ const zielDazu = (...L) => L.forEach((g) => { if (!GOALS.some((q) => q[0] === g[
 if (REG.schutt) zielDazu(['schutt1', 'Erste Karre', 'Eine Karre Schutt weggeräumt', 'garten'], ['schuttweg', 'Freie Fläche', 'Den ganzen Schutt weggeräumt', 'garten']);
 if (REG.sorten) zielDazu(['sam1', 'Eigene Samen', 'Samen einer alten Sorte geerntet', 'garten'], ['samgeb', 'Weitergereicht', 'Ein Tütchen im Dorf verschenkt', 'garten'], ['sicher', 'Gesichert', 'Eine alte Sorte wächst in drei anderen Gärten', 'garten'], ['dorf', 'Das ganze Dorf', 'In jedem Garten im Dorf wächst eine Sorte von dir', 'garten']);
 if (REG.altboden) zielDazu(['hochbeet', 'Aus Trümmern gebaut', 'Ein Hochbeet aus Ziegeln und Brettern gebaut', 'garten']);
-if (REG.nachbarn) zielDazu(['nachbar1', 'Über den Zaun', 'Jemandem aus der Nachbarschaft Ernte geschenkt', 'garten'], ['nachbarn', 'Ein ganzer Block', 'Alle Nachbarn mindestens einmal beschenkt', 'garten']);
+if (REG.nachbarn) { zielDazu(['nachbar1', 'Über den Zaun', 'Jemandem aus der Nachbarschaft Ernte geschenkt', 'garten']); if (REG.nachbarn.length >= 3) zielDazu(['nachbarn', 'Ein ganzer Block', 'Alle Nachbarn mindestens einmal beschenkt', 'garten']); }
 if (((REG.gelaende || {}).strasse || {}).hydrant != null) zielDazu(['hydrant', 'Wasser marsch', 'Die Fässer am Hydranten gefüllt', 'garten'], ['bombe', 'Grüne Kugel', 'Eine Samenbombe geworfen', 'garten']);
 // Ziele, für die in dieser Region etwas fehlt, gibt es nicht (28a-gibt.js); dieselbe Tabelle prüft die Pakete (check-regions.js)
 const ZIELBRAUCHT = { tonne: 'speicher', tonne2: 'speicher', katze: 'katzen', baum: 'baeume', schnitt: 'baeume', duenn: 'baeume', obst1: 'baeume', veredelt: 'baeume', familie: 'baeume', mauerbiene: 'baeume', hecke: 'hecken', igel0: 'igel', igel: 'igel', winterfest: 'igel' };
@@ -165,7 +165,7 @@ const checkDaily = (d) => {
   if (ownTot > 0.05) goal('ernte1'); if ((ownHk.T || 0) > 0.05) goal('tomate'); if (ownTot >= 10) goal('kg10'); if (ownTot >= 40) goal('kg40');
   const dd = dI(d); if (d > seas('tonneZielVon') && SIM.from[dd] > 100 && SIM.from[dd] > SIM.tap[dd] && (ownAct(['water']) || !!GARD.tank2)) goal('tonne');
   // aus dem Modell zählen, nur wenn die Person auch selbst etwas im Garten getan hat (D4)
-  if (cells.filter((c) => blooms(c, d)).length >= 6 && ownAny) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog && ownAct(['pile'])) goal('igel'); if (titsOn() && d >= seas('brutVon') && d <= seas('brutBis') && ownAct(['nest'])) goal('meisen');
+  if (cells.filter((c) => blooms(c, d)).length >= 6 && ownAny) goal('bienen'); if (BEDS.some((b) => b.roof)) goal('dach'); if (st.hedgehog && (GARD.pile || ownAct(['pile']))) goal('igel'); if (titsOn() && d >= seas('brutVon') && d <= seas('brutBis') && (GARD.nest || ownAct(['nest']))) goal('meisen');
   if (Object.keys(st.seeds).length >= 8) goal('samen');
   if (thRinnen().length) goal('gh_rinne'); if (BEDS.some((b) => b.arm)) goal('gh_arm'); if (ACTS.some((e) => !e.nb && e.t === 'hummel')) goal('gh_hummel');
   if (d >= seas('winterfestVon') && winterList(d).every((x) => x[1]) && ownAny) goal('winterfest');
