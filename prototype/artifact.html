@@ -275,7 +275,7 @@ body:is(.menue,.platzwahl,.beetwahl,.guiding,.printing) #ernteWahl,body:has(#sta
 #zettel{position:fixed;left:16px;top:122px;width:min(340px,calc(100vw - 24px));z-index:4;background:var(--panel);color:var(--ink);border-radius:var(--e-karte);padding:14px 16px;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .12s}#zettel[hidden]{display:none}
 #zettel span{display:flex;align-items:center;font-size:var(--s-klein);font-weight:800;color:var(--mute)}#zettel b{display:block;font-size:var(--s-gross);font-weight:800;margin:2px 40px 0 0}#zettel p{margin:4px 0 10px;font-size:var(--s-text);line-height:1.4}
 #zettel .coachB{display:flex;gap:8px;flex-wrap:wrap}#zettel .coachB button{min-height:44px;padding:0 16px;border:0;border-radius:var(--e-knopf);background:var(--haupt);color:var(--on-haupt);font-weight:800;font-size:var(--s-text);clip-path:var(--schnitt)}#zettel .coachB .ztK{background:none;color:var(--mute);padding:0 8px}
-#zettel .ztX{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:var(--s-kopf);line-height:1}
+#zettel .ztX{position:absolute;right:6px;top:6px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:var(--e-knopf);background:var(--knopf);color:var(--ink);font-size:var(--s-kopf);font-weight:600;line-height:1}#zettel .ztX:hover{background:var(--soft)}
 @media (max-width:820px) and (max-aspect-ratio:5/4){#zettel{left:12px;right:12px;top:112px;width:auto;padding:10px 14px}#zettel p{margin-bottom:8px}}
 body:is(.menue,.platzwahl,.beetwahl,.guiding,.printing) #zettel,body:has(#stage.eve) #zettel,body:has(#away[open]) #zettel,body:has(#tour:not([hidden])) #zettel{display:none}body.zettelAn #bubble:not(:has(button)){display:none}
 body:not(.cozy) #zettel{top:172px}
@@ -423,8 +423,8 @@ h3{margin:4px 0 0;font-size:var(--s-text);font-weight:800}
 dialog#dlg{border:2px solid var(--rand);border-radius:var(--e-fenster);padding:0;max-width:min(520px,calc(100vw - 24px));width:100%;background:var(--panel);color:var(--ink)}
 dialog#dlg::backdrop{background:rgba(24,20,28,.45)}
 #dlg .in{padding:16px 22px 20px;display:flex;flex-direction:column;gap:12px;max-height:84vh;overflow:auto}
-:is(#dlg,#away) .in>.kicker{line-height:1.15;margin-bottom:-6px}
-#dlg h2{font-size:var(--s-kopf);margin:0}.dlgHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.dlgHead:has(h2){min-height:36px}.dlgX{flex:none;margin:-4px -8px 0 auto;width:40px;height:40px;border-radius:var(--e-knopf);border:0;background:transparent;font-size:var(--s-kopf);line-height:1;font-weight:600;color:var(--mute)}.dlgX:hover{background:var(--soft)}#dlg .in>.btn,#away .in>.btn{align-self:flex-end}#dlg h3{margin:4px 0 0;font-size:var(--s-gross)}
+:is(#dlg,#away) .in>.kicker{line-height:1.25;margin-bottom:0}
+#dlg h2{font-size:var(--s-kopf);margin:0}.dlgHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.dlgHead:has(h2){min-height:36px}.dlgX{flex:none;margin:-4px -4px 0 auto;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:var(--e-knopf);border:0;background:var(--knopf);font-size:var(--s-kopf);line-height:1;font-weight:600;color:var(--ink)}.dlgX:hover{background:var(--soft)}#dlg .in>.btn,#away .in>.btn{align-self:flex-end}#dlg h3{margin:4px 0 0;font-size:var(--s-gross)}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .btnrow .btn{flex:1 1 auto}.btn[data-swap]{white-space:normal;height:auto;min-height:44px;padding-block:8px}
 h4{margin:2px 0 -2px;font-size:var(--s-text);font-weight:800}
@@ -559,7 +559,7 @@ body.watch #czKorb,body.watch #czVogel,body.watch #seedSheet{display:none!import
 .wkInfoPop{left:12px;bottom:12px;width:min(320px,calc(100% - 24px));padding:8px 11px}
 .wkMinePop{right:12px;top:12px;width:min(340px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
 .wkPopHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:22px}
-.wkPopX{position:absolute;top:6px;right:8px;border:0;background:transparent;color:var(--ink);font-size:var(--s-titel);line-height:1;cursor:pointer;padding:2px 4px}
+.wkPopX{position:absolute;top:6px;right:8px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--e-knopf);background:var(--knopf);color:var(--ink);font-size:var(--s-titel);font-weight:600;line-height:1;cursor:pointer;padding:0}.wkPopX:hover{background:var(--soft)}
 .wkInfoPop p{margin:4px 0 6px;font-size:var(--s-neben);color:var(--mute)}
 .wkInfoPop p.wkKlima{color:var(--ink);font-weight:600;margin:3px 0;font-size:var(--s-klein)}
 .wkZ{transition:opacity .25s ease}
@@ -829,7 +829,7 @@ body.menue #figPfeil,body.platzwahl #figPfeil,body.guiding #figPfeil,#stage.eve 
 /* Papier (S2c): kein Rand, kein Schatten. Was im Garten schwebt, scheint durch und ist weich dahinter; Knöpfe und Karten sind wie mit der Schere geschnitten. Drei Schnitte, damit nicht alle gleich aussehen */
 :is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,.chip,#zentr,#figPfeil,.blase,#toast,.top h1,#dateLine:not(:empty),#legBar,#sunBar,#placeBar,#brushBar,#vorhPill,#czKorb,#czVogel,#objMenu,#zettel,#coach,#tourBox,#tipp,#ernteWahl){background-color:var(--flaeche-fest)}
 @media (pointer:coarse){aside,#kurz,#klapp>div{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--flaeche-fest)}}
-:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,#czNav2 button,.chip,#zentr,#figPfeil,.btn:not(.leise),.czBig,.czAct,.czWhy,.czLupe,.omB,.omX,.ssX,.chipb,.nbTabs button,.vkB,#infoBtn,#toast button,#placeBar button,#brushBar button,#vorhPill button,#tourBox button,#coach button,.mdB,.stufZ,#tipp,#ernteWahl button){clip-path:var(--schnitt)}
+:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,#czNav2 button,.chip,#zentr,#figPfeil,.btn:not(.leise),.czBig,.czAct,.czWhy,.czLupe,.omB,.omX,.ssX,.dlgX,.ztX,.wkPopX,.chipb,.nbTabs button,.vkB,#infoBtn,#toast button,#placeBar button,#brushBar button,#vorhPill button,#tourBox button,#coach button,.mdB,.stufZ,#tipp,#ernteWahl button){clip-path:var(--schnitt)}
 :is(#czNav,#czNav2,.btnrow,.kzR,.czActs,.nbTabs,#wetterZ) button:nth-child(even){clip-path:var(--schnitt2)}
 :is(dialog#dlg,dialog#away,#dateLine:not(:empty),#toast,#legBar,#vorhPill,.bookCard,.czCard,#objMenu,#zettel,#coach,#tourBox,#ernteWahl){clip-path:var(--schnittG)}
 dialog,dialog .in{outline:none}#stage.eve #dateLine{-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -20069,7 +20069,7 @@ const renderTree = (t, d) => {
   h += '<h3>Veredeln</h3>' + graftBox(t, d, G);
   h += '<h3>Die nächsten zehn Jahre</h3>' + (tShowProj ? projBox(t) : '<div class="btnrow"><button class="btn ghost" data-act="tProj">Wachstum und Ertrag vorausrechnen</button></div>');
   const ev = TACTS.filter((e) => e.y === st.year && (e.tr === t.id || (e.tr === 'boerse' && sortArt(e.v) === t.art))).sort((a, b) => a.d - b.d);
-  if (ev.length) h += '<h3>Eingriffe ' + jahrT(st.year) + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="mini" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">×</button></li>').join('') + '</ul>';
+  if (ev.length) h += '<h3>Eingriffe ' + jahrT(st.year) + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="omX" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">×</button></li>').join('') + '</ul>';
   h += '<h3>Sorte und Unterlage</h3><div class="note"><b>' + esc(v.n) + '</b>: ' + esc(v.note) + (v.lager ? ' Lager: ' + esc(v.lager) + '.' : '') + '<br><b>' + esc(ul.n) + '</b>: ' + esc(ul.note) + ' Erste Früchte nach etwa ' + ul.ff + ' Jahren.' + ok('Überlieferung') + '</div>';
   h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn weg" data-act="tDel">' + (tDel ? 'Wirklich roden?' : 'Baum roden') + '</button></div>';
   return h;
@@ -20143,7 +20143,7 @@ const freeTreeSpot = () => {
 };
 const treeEditor = () => {
   let h = '<h3>Obstbäume</h3>';
-  h += GARD.trees.length ? GARD.trees.map((t) => '<div class="stp"><span>' + esc(treeName(t)) + ' · ' + esc(ulOf(t.art, t.ul).n) + '</span><button class="mini" data-act="delTree" data-id="' + t.id + '" aria-label="' + esc(treeName(t)) + ' roden">×</button></div>').join('') : '<div class="note">Noch kein Obstbaum.</div>';
+  h += GARD.trees.length ? GARD.trees.map((t) => '<div class="stp"><span>' + esc(treeName(t)) + ' · ' + esc(ulOf(t.art, t.ul).n) + '</span><button class="omX" data-act="delTree" data-id="' + t.id + '" aria-label="' + esc(treeName(t)) + ' roden">×</button></div>').join('') : '<div class="note">Noch kein Obstbaum.</div>';
   const spot = freeTreeSpot();
   h += '<div class="btnrow"><button class="btn ghost" data-act="addTree"' + (GARD.trees.length >= 6 || !spot ? ' disabled' : '') + '>' + (spot ? 'Baum pflanzen' : 'Kein Platz mehr frei') + '</button></div>';
   return h;
@@ -21356,7 +21356,7 @@ const gardenEditor = () => {
   { const hs = GARD.hedges || []; h += '<h3>Hecke und Wasserschale</h3><div class="note">' + (hs.length ? hs.map((H) => HEDGE[H.k].n + ' im ' + HSIDE[H.s] + ', ' + m1(hedgeH(H, st.year, Math.floor(st.day))) + ' m').join('; ') + '. ' : 'Eine Hecke am Rand gibt Vögeln Nistplätze und Beeren. Im Westen oder Osten nimmt sie den Beeten etwas Sonne. ') + (GARD.bath ? 'Die Wasserschale steht.' : 'Eine Wasserschale lockt im Sommer badende Vögel an.') + '</div><div class="btnrow">' + (hs.length < 4 ? '<button class="btn ghost" data-act="hedgeNew">Hecke pflanzen</button>' : '') + '<button class="btn ghost" data-act="bathNew">' + (GARD.bath ? 'Wasserschale verschieben' : 'Wasserschale aufstellen') + '</button></div>'; }
   h += zaunHtml() + '<h3>Beete</h3>';
   BEDS.forEach((b) => {
-    h += '<div class="bedEd' + (gs === b.id ? ' sel' : '') + '"><div class="bh"><b>' + b.id + '</b><input data-bid="' + b.id + '" class="bName" maxlength="30" value="' + esc(b.title) + '" aria-label="Name von ' + beetQ(b.id) + '"><button class="mini" data-act="delBed" data-id="' + b.id + '" aria-label="' + beetQ(b.id) + ' entfernen">×</button></div>';
+    h += '<div class="bedEd' + (gs === b.id ? ' sel' : '') + '"><div class="bh"><b>' + b.id + '</b><input data-bid="' + b.id + '" class="bName" maxlength="30" value="' + esc(b.title) + '" aria-label="Name von ' + beetQ(b.id) + '"><button class="omX" data-act="delBed" data-id="' + b.id + '" aria-label="' + beetQ(b.id) + ' entfernen">×</button></div>';
     if (b.form) { h += '<div class="note" style="margin:0">' + formZeile(b) + '</div><div class="btnrow"><button class="btn ghost" data-act="formInfo" data-id="' + b.id + '">Ansehen</button><button class="btn ghost" data-act="bedMove" data-id="' + b.id + '">Verschieben</button></div></div>'; return; }
     if (REG.altboden) h += altBoden(b) ? '<div class="btnrow"><button class="btn ghost" data-act="hochbau" data-id="' + b.id + '">Hochbeet bauen</button></div>' : ''; else h += '<div class="seg" role="group" aria-label="Art"><button data-act="bedType" data-id="' + b.id + '" data-v="hoch" aria-pressed="' + (b.type === 'hoch') + '">Hochbeet</button><button data-act="bedType" data-id="' + b.id + '" data-v="boden" aria-pressed="' + (b.type === 'boden') + '">Bodenbeet</button></div>';
     h += stepper('Breite', 'bedW', m1(b.w), 'm', b.id) + stepper('Tiefe', 'bedD', m1(b.d), 'm', b.id) + (b.type === 'hoch' ? stepper('Höhe', 'bedH', Math.round(b.hh * 100), 'cm', b.id) : '');
@@ -26599,7 +26599,7 @@ const jourHTML = () => {
   h += '<div class="btnrow"><button class="btn ghost" data-postkarte="1">Postkarte speichern (PNG)</button></div>';
   const VORS = [['', 'Kein Vorsatz'], ['wasser', 'Wasserspar-Sommer'], ['voegel', '10+ Vögel entdecken'], ['sorten', 'Sortenretter']];
   h += '<h3>Jahresvorsatz (freiwillig)</h3><div class="seg" role="group" aria-label="Jahresvorsatz">' + VORS.map(([k, n]) => '<button data-vors="' + k + '" aria-pressed="' + ((st.vorsatz || '') === k) + '">' + n + '</button>').join('') + '</div>';
-  h += '<h3>Einträge</h3>' + (all.length ? '<ul class="jlist">' + all.map((e) => '<li><em>' + fmt(e.d) + '</em><div>' + e.html + '</div>' + (e.i != null ? '<button class="mini" data-jdel="' + e.i + '" aria-label="Eintrag löschen">×</button>' : '') + '</li>').join('') + '</ul>' : '<div class="note">Noch keine Einträge.</div>');
+  h += '<h3>Einträge</h3>' + (all.length ? '<ul class="jlist">' + all.map((e) => '<li><em>' + fmt(e.d) + '</em><div>' + e.html + '</div>' + (e.i != null ? '<button class="omX" data-jdel="' + e.i + '" aria-label="Eintrag löschen">×</button>' : '') + '</li>').join('') + '</ul>' : '<div class="note">Noch keine Einträge.</div>');
   return h;
 };
 const postkarteExport = () => {

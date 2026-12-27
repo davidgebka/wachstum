@@ -142,7 +142,7 @@ const renderTree = (t, d) => {
   h += '<h3>Die nächsten zehn Jahre</h3>' + (tShowProj ? projBox(t) : '<div class="btnrow"><button class="btn ghost" data-act="tProj">Wachstum und Ertrag vorausrechnen</button></div>');
   // Eingriffe dieses Jahr
   const ev = TACTS.filter((e) => e.y === st.year && (e.tr === t.id || (e.tr === 'boerse' && sortArt(e.v) === t.art))).sort((a, b) => a.d - b.d);
-  if (ev.length) h += '<h3>Eingriffe ' + jahrT(st.year) + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="mini" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">×</button></li>').join('') + '</ul>';
+  if (ev.length) h += '<h3>Eingriffe ' + jahrT(st.year) + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="omX" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">×</button></li>').join('') + '</ul>';
   h += '<h3>Sorte und Unterlage</h3><div class="note"><b>' + esc(v.n) + '</b>: ' + esc(v.note) + (v.lager ? ' Lager: ' + esc(v.lager) + '.' : '') + '<br><b>' + esc(ul.n) + '</b>: ' + esc(ul.note) + ' Erste Früchte nach etwa ' + ul.ff + ' Jahren.' + ok('Überlieferung') + '</div>';
   h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn weg" data-act="tDel">' + (tDel ? 'Wirklich roden?' : 'Baum roden') + '</button></div>';
   return h;
@@ -219,7 +219,7 @@ const freeTreeSpot = () => {
 };
 const treeEditor = () => {
   let h = '<h3>Obstbäume</h3>';
-  h += GARD.trees.length ? GARD.trees.map((t) => '<div class="stp"><span>' + esc(treeName(t)) + ' · ' + esc(ulOf(t.art, t.ul).n) + '</span><button class="mini" data-act="delTree" data-id="' + t.id + '" aria-label="' + esc(treeName(t)) + ' roden">×</button></div>').join('') : '<div class="note">Noch kein Obstbaum.</div>';
+  h += GARD.trees.length ? GARD.trees.map((t) => '<div class="stp"><span>' + esc(treeName(t)) + ' · ' + esc(ulOf(t.art, t.ul).n) + '</span><button class="omX" data-act="delTree" data-id="' + t.id + '" aria-label="' + esc(treeName(t)) + ' roden">×</button></div>').join('') : '<div class="note">Noch kein Obstbaum.</div>';
   const spot = freeTreeSpot();
   h += '<div class="btnrow"><button class="btn ghost" data-act="addTree"' + (GARD.trees.length >= 6 || !spot ? ' disabled' : '') + '>' + (spot ? 'Baum pflanzen' : 'Kein Platz mehr frei') + '</button></div>';
   return h;
