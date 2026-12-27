@@ -264,12 +264,14 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .pkChips{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
 .pkChip{font-size:var(--s-klein);font-weight:600;padding:1px 6px;border-radius:var(--e-rund);background:var(--soft);color:var(--ink)}
 .pkChip.g{background:color-mix(in srgb,var(--ok) 18%,var(--karte))}.pkChip.r{background:color-mix(in srgb,var(--haupt) 16%,var(--karte))}.pkChip.t{background:color-mix(in srgb,var(--wahl) 18%,var(--karte))}
-#ernteWahl{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:24;background:var(--panel);border:2px solid var(--rand);border-radius:var(--e-karte);padding:8px 12px 10px;display:flex;flex-direction:column;gap:6px;max-width:calc(100vw - 24px);overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.14)}
+#ernteWahl{position:fixed;left:50%;bottom:calc(var(--blatt,82px) + var(--kurz,0px) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:24;background:var(--flaeche-fest);color:var(--ink);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 24px);overflow:hidden;transition:bottom .2s}
+body:has(#toast.on) #ernteWahl{bottom:calc(var(--blatt,82px) + var(--kurz,0px) + 74px + env(safe-area-inset-bottom))}
+body:is(.menue,.platzwahl,.beetwahl,.guiding,.printing) #ernteWahl,body:has(#stage.eve) #ernteWahl,body:has(#away[open]) #ernteWahl,body:has(#tour:not([hidden])) #ernteWahl{display:none}
 #ernteWahl span{font-size:var(--s-neben);font-weight:600}
-#ernteWahl .ewB{display:flex;gap:6px;flex-wrap:wrap}
+#ernteWahl .ewB{display:flex;gap:8px;flex-wrap:wrap}
 #ernteWahl button{min-height:44px;padding:0 14px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-weight:800;font-size:var(--s-neben)}
-#ernteWahl button.hi{border-color:var(--ok);background:var(--ok);color:var(--on-ok)}
-#ernteWahl .ewBar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ok);transform-origin:left;animation:ewCount 5s linear forwards}
+#ernteWahl button.hi{border-color:var(--haupt);background:var(--haupt);color:var(--on-haupt)}
+#ernteWahl .ewBar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--haupt);transform-origin:left;animation:ewCount 5s linear forwards}
 @keyframes ewCount{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .pk b{font-size:var(--s-text);font-weight:800;line-height:1.15}
 .pkN{font-size:var(--s-klein);color:var(--mute);font-weight:600}.pkG{font-size:var(--s-klein);color:var(--ok);font-weight:800}.pkB{font-size:var(--s-klein);color:var(--eilt);font-weight:800}
@@ -828,11 +830,11 @@ body.menue #figPfeil,body.platzwahl #figPfeil,body.guiding #figPfeil,#stage.eve 
  #zentr{bottom:calc(var(--blatt,64px) + var(--kurz,0px) + 12px)}#vorhPill{bottom:calc(var(--blatt,0px) + 14px)}#eveBtn{bottom:28px}body:has(#stage.eve) aside,body.beetwahl aside{display:none}aside.ctx .sideTabs{opacity:1}body.cozy:not(.imGarten) .top #title{display:none}
 .jlist li div span{display:block}.jlist img{display:block;width:100%;max-width:248px;height:auto;margin:6px 0 2px;border-radius:var(--e-knopf);border:1.5px solid var(--rand)}
 /* Papier (S2c): kein Rand, kein Schatten. Was im Garten schwebt, scheint durch und ist weich dahinter; Knöpfe und Karten sind wie mit der Schere geschnitten. Drei Schnitte, damit nicht alle gleich aussehen */
-:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,.chip,#zentr,#figPfeil,.blase,#toast,.top h1,#dateLine:not(:empty),#legBar,#sunBar,#placeBar,#brushBar,#vorhPill,#czKorb,#czVogel,#objMenu,#zettel,#coach,#tourBox,#tipp){background-color:var(--flaeche-fest)}
+:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,.chip,#zentr,#figPfeil,.blase,#toast,.top h1,#dateLine:not(:empty),#legBar,#sunBar,#placeBar,#brushBar,#vorhPill,#czKorb,#czVogel,#objMenu,#zettel,#coach,#tourBox,#tipp,#ernteWahl){background-color:var(--flaeche-fest)}
 @media (pointer:coarse){aside,#kurz,#klapp>div{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--flaeche-fest)}}
-:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,#czNav2 button,.chip,#zentr,#figPfeil,.btn:not(.leise),.czBig,.czAct,.czWhy,.czLupe,.omB,.omX,.ssX,.chipb,.nbTabs button,.vkB,#infoBtn,#toast button,#placeBar button,#brushBar button,#vorhPill button,#tourBox button,#coach button,.mdB,.stufZ,#tipp){clip-path:var(--schnitt)}
+:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,#czNav2 button,.chip,#zentr,#figPfeil,.btn:not(.leise),.czBig,.czAct,.czWhy,.czLupe,.omB,.omX,.ssX,.chipb,.nbTabs button,.vkB,#infoBtn,#toast button,#placeBar button,#brushBar button,#vorhPill button,#tourBox button,#coach button,.mdB,.stufZ,#tipp,#ernteWahl button){clip-path:var(--schnitt)}
 :is(#czNav,#czNav2,.btnrow,.kzR,.czActs,.nbTabs,#wetterZ) button:nth-child(even){clip-path:var(--schnitt2)}
-:is(dialog#dlg,dialog#away,#dateLine:not(:empty),#toast,#legBar,#vorhPill,.bookCard,.czCard,#objMenu,#zettel,#coach,#tourBox){clip-path:var(--schnittG)}
+:is(dialog#dlg,dialog#away,#dateLine:not(:empty),#toast,#legBar,#vorhPill,.bookCard,.czCard,#objMenu,#zettel,#coach,#tourBox,#ernteWahl){clip-path:var(--schnittG)}
 dialog,dialog .in{outline:none}#stage.eve #dateLine{-webkit-backdrop-filter:none;backdrop-filter:none}
 .stufZ{flex:none;display:flex;flex-direction:column;gap:7px;width:100%;height:auto!important;min-height:56px;margin:10px 0 4px;padding:9px 13px 12px;border:0;border-radius:var(--e-karte);background:var(--karte);color:var(--ink);text-align:left;cursor:pointer}.stufZ span{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}.stufZ b{font-size:var(--s-gross);font-weight:800}.stufZ small{font-size:var(--s-neben)}
 .tischD summary::after{content:'›';margin-left:8px;transition:transform .15s}.tischD[open] summary::after{transform:rotate(90deg)}.act .czGo{background:none;border:0;padding:0;height:44px}.samS{flex-wrap:wrap;margin-bottom:8px}.samS p{flex:1 1 100%}.samS small{display:block;font-size:var(--s-klein);color:var(--mute)}.samS details{flex:1}.samS details[open]{flex-basis:100%}.samS summary{font-weight:400!important;font-size:var(--s-neben)}
