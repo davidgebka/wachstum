@@ -36,7 +36,11 @@ const landWarum = () => {
 const steckG = new THREE.Group(); scene.add(steckG); let steckK = '';
 const steckTick = () => {
   const E = landDef(), da = E && !landFertig() && !st.roots && !(landStand() > 0 || (GARD.build && GARD.build.k === 'land')), L = GARD.lawn, key = da ? [L.w, L.d, E.seite, REGK].join('|') : ''; if (key === steckK) return; steckK = key; teileWeg(steckG); if (!da) return;
-  const T = bauTeile(steckG), F = STYLE.topf, p = landPlatz(), quer = E.seite === 'N' || E.seite === 'S', v = E.seite === 'W' || E.seite === 'N' ? -1 : 1, x = quer ? p.x : v * (L.w / 2 + 0.22), z = quer ? -0.2 + v * (L.d / 2 - 0.25) : p.z, y = E.seite === 'N' && GEL.terrasse ? GEL.terrasse.y : 0;
+  const T = bauTeile(steckG), F = STYLE.topf, p = landPlatz(), quer = E.seite === 'N' || E.seite === 'S', v = E.seite === 'W' || E.seite === 'N' ? -1 : 1;
+  const vorBach = !quer && E.seite === 'O' && GEL.bach && typeof brueckeDa === 'function' && !brueckeDa();
+  const z = vorBach ? wegZ() : (quer ? -0.2 + v * (L.d / 2 - 0.25) : p.z);
+  const x = vorBach ? bachX(z) - BACHB - 0.55 : (quer ? p.x : v * (L.w / 2 + 0.22));
+  const y = E.seite === 'N' && GEL.terrasse ? GEL.terrasse.y : 0;
   [-0.7, 0.7].forEach((q) => T.rund(0.045, 0.035, 0.95, 6, F.holz, x + (quer ? q : 0), y + 0.33, z + (quer ? 0 : q)));
   T.kasten(quer ? 1.4 : 0.03, 0.03, quer ? 0.03 : 1.4, F.papier, x, y + 0.66, z); T.kasten(quer ? 0.3 : 0.02, 0.2, quer ? 0.02 : 0.3, F.zinnober, x, y + 0.55, z); T.fertig();
 };
