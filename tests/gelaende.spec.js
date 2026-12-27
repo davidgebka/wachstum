@@ -37,7 +37,7 @@ const GRUNDRISS = `(o) => {
     B.slice(i + 1).forEach((b) => { if (Math.abs(a[1] - b[1]) < a[3] + b[3] - 0.01 && Math.abs(a[2] - b[2]) < a[4] + b[4] - 0.01) out.push(a[0] + ' / ' + b[0]); });
   });
   o.buildGrid(); const s = o.shedVorn(), von = o.nearestFree(s.x, s.z);
-  o.BEDS.map((b) => ['Beet ' + b.id, b.x, b.z, Math.max(b.w, b.d) / 2 + 0.7]).concat(G.trees.map((t, i) => ['Baum ' + i, t.x, t.z, 0.9]), [['Kompost', G.heap.x, G.heap.z, 1.1], ['Schuppen', s.x, s.z, 0.6]], tr ? [['oben', 1.5, tr.z0 + 1.8, 0.5], ['unten', 0, 2, 0.8]] : [], v ? [['jenseits des Bachs', L.w / 2 - 1, -2.5, 0.8], ['Werkbankplatz', ...o.shedW(o.shedDim().w / 2 - 1.05, 0.3), 0.5]] : []).forEach(([n, x, z, m]) => {
+  o.BEDS.map((b) => ['Beet ' + b.id, b.x, b.z, Math.max(b.w, b.d) / 2 + 0.7]).concat(G.trees.map((t, i) => ['Baum ' + i, t.x, t.z, 0.9]), [['Kompost', G.heap.x, G.heap.z, 1.1], ['Schuppen', s.x, s.z, 0.6]], tr ? [['oben', 1.5, tr.z0 + 1.8, 0.5], ['unten', 0, 2, 0.8]] : [], v ? [['Werkbankplatz', ...o.shedW(o.shedDim().w / 2 - 1.05, 0.3), 0.5]] : []).forEach(([n, x, z, m]) => {
     const q = o.nearestFree(x, z), p = o.astar(von, q), e = p && p[p.length - 1]; if (!p || Math.hypot(e[0] - x, e[1] - z) > m) out.push(n + ' ist nicht erreichbar'); });
   return out;
 }`;
@@ -143,13 +143,17 @@ test('Trockenwiese: Ligurien hat Kräuter statt Rasen und mäht erst nach der Bl
   expect(s).toMatchObject({ k: false, wiese: true, rasen: true }); expect(s.anteil).toBe(1);
 });
 
-test('Bach: am Ufer dahinter ist Platz für Beete und Bäume; ein größeres Grundstück wächst dort, der Bach bleibt an seiner Stelle', async () => {
+test('Bach: im Startgarten bildet er die Ostgrenze; ein größeres Grundstück wächst dahinter, der Bach bleibt an seiner Stelle', async () => {
   const r = await rechner({ region: 'jp' }).evaluate(() => window.__api.tx((o) => {
     const L = o.GARD.lawn, m = o.bachMitte(), frei = (x) => o.gelBeet(x, -0.3, 0.6, 0.45), haus = -L.w / 2, d0 = m - haus, b0 = o.GARD.beds[0].x - haus, u0 = L.w / 2 - m;
-    const a = { diesseits: frei(m - 2), bach: frei(m), jenseits: frei(m + 2.2), breit: u0 - o.BACHZ }; o.GARD.land.w = L.w + 2; for (let i = 0; i < 4; i++) o.ACT.lawn({ dataset: { id: 'w', dl: 1 } });
-    const h1 = -o.GARD.lawn.w / 2; return Object.assign(a, { dw: o.GARD.lawn.w + 2 * haus, d0, d1: o.bachMitte() - h1, b0, b1: o.GARD.beds[0].x - h1, u: o.GARD.lawn.w / 2 - o.bachMitte() - u0 }); }));
-  expect(r).toMatchObject({ diesseits: true, bach: false, jenseits: true }); expect(r.breit).toBeGreaterThan(3);
-  expect(r.dw).toBe(2); expect(r.d1).toBeCloseTo(r.d0, 5); expect(r.b1).toBeCloseTo(r.b0, 5); expect(r.u).toBeCloseTo(2, 5);
+    const a = { diesseits: frei(m - 2), bach: frei(m), jenseitsVorher: frei(m + 2.2), ostVorher: u0 };
+    o.GARD.land.w = L.w + 4; for (let i = 0; i < 8; i++) o.ACT.lawn({ dataset: { id: 'w', dl: 1 } });
+    const h1 = -o.GARD.lawn.w / 2, m1 = o.bachMitte();
+    return Object.assign(a, { dw: o.GARD.lawn.w + 2 * haus, d0, d1: m1 - h1, b0, b1: o.GARD.beds[0].x - h1, u: o.GARD.lawn.w / 2 - m1 - u0, jenseitsNachher: frei(m1 + 2.2), breit: o.GARD.lawn.w / 2 - m1 - o.BACHZ });
+  }));
+  expect(r).toMatchObject({ diesseits: true, bach: false, jenseitsVorher: false, jenseitsNachher: true });
+  expect(r.ostVorher).toBeCloseTo(1.1, 2); expect(r.breit).toBeGreaterThan(3);
+  expect(r.dw).toBe(4); expect(r.d1).toBeCloseTo(r.d0, 5); expect(r.b1).toBeCloseTo(r.b0, 5); expect(r.u).toBeCloseTo(4, 5);
 });
 
 test('Japan im Browser: Figur steigt auf die Veranda, Menü und Baukasten passen, Schnee deckt Dach und Beete zu', async ({ page }) => {

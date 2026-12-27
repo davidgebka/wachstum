@@ -35,20 +35,20 @@ REGDEF.jp = (S) => ({
   // Tee-Ecke auf der Veranda und japanische Beete mit Daikon, Komatsuna, Edamame, Shiso & Negi.
   g0: () => ({
     name: '東北の畑',
-    lawn: { w: 21.5, d: 9 },
+    lawn: { w: 18.4, d: 9 },
     loc: 'komori',
     trees: [
       Object.assign(kaki0(), { x: -2.65, z: -2.2 }),
-      Object.assign(yuzu0(), { x: 9.3, z: -2.2 })
+      Object.assign(yuzu0(), { x: 6.3, z: -2.2 })
     ],
-    wald: [{ k: 'sakura', x: 5.4, z: -2.9, y: 1974, d: 100 }],
+    wald: [{ k: 'sakura', x: 4.3, z: -2.8, y: 1974, d: 100 }],
     shed: {
-      x: -9.65, z: -0.2, // fest am Haus (schuppenAnsHaus)
+      x: -8.1, z: -0.2, // fest am Haus (schuppenAnsHaus)
       kit: { size: 'mittel', wall: 'holz', roof: 'pult', cover: 'kawara', door: 'einfach', win: 'kein', col: { wall: TOPF.sand, roof: TOPF.schieferblau, door: TOPF.dunkelholz, frame: TOPF.dunkelholz }, solar: 0 }
     },
-    heap: { x: -7.35, z: 3.3 },
+    heap: { x: -5.8, z: 3.3 },
     paths: [
-      [0.95, 1.3, 19, 0.7], // von der Veranda über die Brücke
+      [0.9, 1.3, 15.8, 0.7], // von der Veranda bis zur Brücke am Ostrand
       [-1.35, -1.0, 0.8, 4.3]
     ],
     beds: [
@@ -56,8 +56,8 @@ REGDEF.jp = (S) => ({
       { id: 'II', name: '枝豆 & 紫蘇', x: 2.65, z: -0.3, type: 'boden', h: 0.12, wc: 58, n0: 8, minr: 0.06, rows: ['yy.yy', 'ii.TT', 'bb.nn'] }
     ],
     deko: [
-      { id: 'dk_jp1', k: 'holzbank', x: -9.8, z: -0.1, y: 0.32, r: 1 },
-      { id: 'dk_jp2', k: 'metalltisch', x: -9.75, z: -1.3, y: 0.32, r: 0 }
+      { id: 'dk_jp1', k: 'holzbank', x: -8.25, z: -0.1, y: 0.32, r: 1 },
+      { id: 'dk_jp2', k: 'metalltisch', x: -8.2, z: -1.3, y: 0.32, r: 0 }
     ]
   }),
   // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter
@@ -156,7 +156,7 @@ REGDEF.jp = (S) => ({
   ],
   // Hütte: warmes Zedernholz, weißer Shikkui-Putz & schiefergraue Kawara-Ziegel
   // Seit Etappe F5 gibt es keinen freistehenden Schuppen: die Veranda am Haus übernimmt seine Aufgaben (wall: Holz der Dielen, frame: Pfosten, win: Geländer)
-  start: { w: [20, 23], d: [9, 10], beete: [2, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true }, // Startgarten würfeln (29c-wuerfeln.js)
+  start: { w: [17, 20], d: [9, 10], beete: [2, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true }, // Startgarten würfeln (29c-wuerfeln.js)
   momente: [[110, 'Kirschblüte'], [142, 'Pflanzzeit'], [166, 'Die Regenzeit beginnt'], [226, 'Obon'], [297, 'Buntes Laub'], [326, 'Erster Schnee']], // Anlässe im Zeitstreifen
   // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
   nutz: {
@@ -188,7 +188,7 @@ wege: [
   view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   edge: {},
   house: { bild: 'bauernhaus', seite: 'W', w: 4.8, d: 1.7 }, // w, d in Bastelgröße (HOUSEM)
-  gelaende: { veranda: { y: 0.32, d: 2.2 }, bach: { ost: 4.2 } }, // Meter
+  gelaende: { veranda: { y: 0.32, d: 2.2 }, bach: { ost: 1.1 } }, // Meter
   style: 'papier',
   // Farben (Etappe F3): Indigo, Kirschblüte, Zinnober und Holz
   farben: {
