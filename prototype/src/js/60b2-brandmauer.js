@@ -19,7 +19,34 @@ const brandmauer = (s, art) => {
   G.position.set(quer ? (s === 'W' ? -1 : 1) * (L.w / 2 + 0.05 + d / 2) : (a + b) / 2, 0, quer ? (a + b) / 2 : -0.2 - L.d / 2 - 0.05 - d / 2); G.rotation.y = { N: 0, W: Math.PI / 2, O: -Math.PI / 2 }[s];
   const hell = !rueck, seite = lam(TOPF.holz), wand = new THREE.Mesh(new THREE.BoxGeometry(l, H + 0.46, d), [ziegelM(d, H, hell), ziegelM(d, H, hell), seite, seite, ziegelM(l, H, hell), seite]); wand.position.y = H / 2 - 0.23; wand.receiveShadow = true; G.add(wand, Z); G.userData.zier = Z; G.userData.wand = wand; G.userData.mass = { l, f: d / 2 + 0.012 };
   const f = d / 2 + 0.012; if (rueck) rueckseite(T, Z, l, H, d, f); else brandspuren(T, l, H, d, f, s);
+  if (s === 'W' && typeof STR !== 'undefined' && STR) nachbarTreppe(T, l, H, d, f);
   T.fertig(); BRANDS[s] = G; gelG.add(G); if (!quer && nW + nO) gasseBild(nW ? 'W' : 'O');
+};
+// Hauseingang mit Treppe (Stoop) am Straßenende des linken Nachbarhauses — hängt in Z, verschwindet mit brandTick() hinter der Kamera
+const nachbarTreppe = (T, l, H, d, f) => {
+  const sx = -l / 2 + 0.9, sz = f + 0.02; // Welt: Westseite, vorn am Bürgersteig
+  const stepC = TOPF.sand + '|0.88', railC = TOPF.tinte, wallC = TOPF.terrakotta + '|0.85';
+  // Sockel / Wangen und 4 Stufen zur Eingangstür
+  T.kasten(1.65, 0.72, 0.95, stepC, sx, 0.36, sz + 0.45);
+  for (let i = 0; i < 4; i++) {
+    const h = 0.16 * (i + 1), dd = 0.28;
+    T.kasten(1.32, h, dd, stepC, sx, h / 2, sz + 0.95 + (3 - i) * dd);
+  }
+  // Geländer links und rechts der Treppe
+  [-0.72, 0.72].forEach((ox) => {
+    T.kasten(0.08, 0.76, 1.0, TOPF.schiefer + '|0.9', sx + ox, 0.38, sz + 1.48);
+    T.stab([sx + ox, 0.76, sz + 1.9], [sx + ox, 1.18, sz + 0.9], 0.025, railC, 6);
+    T.stab([sx + ox, 0.76, sz + 1.9], [sx + ox, 0.42, sz + 1.9], 0.025, railC, 6);
+  });
+  // Eingangstür + Sturz + Flurfenster darüber
+  T.kasten(0.92, 1.82, 0.08, TOPF.holz + '|0.88', sx, 1.63, f + 0.01);
+  T.kasten(1.08, 0.12, 0.14, stepC, sx, 2.58, f + 0.05);
+  T.kasten(0.76, 0.92, 0.05, TOPF.kohle + '|0.9', sx + 2.2, 1.48, f + 0.01);
+  T.kasten(0.92, 0.09, 0.14, stepC, sx + 2.2, 0.98, f + 0.04);
+  T.kasten(0.76, 0.92, 0.05, TOPF.kohle + '|0.9', sx + 2.2, 2.75, f + 0.01);
+  T.kasten(0.92, 0.09, 0.14, stepC, sx + 2.2, 2.25, f + 0.04);
+  // Warme Ziegelrahmung an der Hausecke
+  T.kasten(0.18, H + 0.1, d + 0.06, wallC, -l / 2 + 0.09, H / 2, 0);
 };
 // Brandwand: Abdruck des abgerissenen Hauses, Decken, Zimmer mit Resten von Farbe und Tapete, der Kaminzug und eine verblasste Reklame
 const brandspuren = (T, l, H, d, f, s) => {

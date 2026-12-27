@@ -14313,7 +14313,29 @@ const brandmauer = (s, art) => {
   G.position.set(quer ? (s === 'W' ? -1 : 1) * (L.w / 2 + 0.05 + d / 2) : (a + b) / 2, 0, quer ? (a + b) / 2 : -0.2 - L.d / 2 - 0.05 - d / 2); G.rotation.y = { N: 0, W: Math.PI / 2, O: -Math.PI / 2 }[s];
   const hell = !rueck, seite = lam(TOPF.holz), wand = new THREE.Mesh(new THREE.BoxGeometry(l, H + 0.46, d), [ziegelM(d, H, hell), ziegelM(d, H, hell), seite, seite, ziegelM(l, H, hell), seite]); wand.position.y = H / 2 - 0.23; wand.receiveShadow = true; G.add(wand, Z); G.userData.zier = Z; G.userData.wand = wand; G.userData.mass = { l, f: d / 2 + 0.012 };
   const f = d / 2 + 0.012; if (rueck) rueckseite(T, Z, l, H, d, f); else brandspuren(T, l, H, d, f, s);
+  if (s === 'W' && typeof STR !== 'undefined' && STR) nachbarTreppe(T, l, H, d, f);
   T.fertig(); BRANDS[s] = G; gelG.add(G); if (!quer && nW + nO) gasseBild(nW ? 'W' : 'O');
+};
+const nachbarTreppe = (T, l, H, d, f) => {
+  const sx = -l / 2 + 0.9, sz = f + 0.02; // Welt: Westseite, vorn am Bürgersteig
+  const stepC = TOPF.sand + '|0.88', railC = TOPF.tinte, wallC = TOPF.terrakotta + '|0.85';
+  T.kasten(1.65, 0.72, 0.95, stepC, sx, 0.36, sz + 0.45);
+  for (let i = 0; i < 4; i++) {
+    const h = 0.16 * (i + 1), dd = 0.28;
+    T.kasten(1.32, h, dd, stepC, sx, h / 2, sz + 0.95 + (3 - i) * dd);
+  }
+  [-0.72, 0.72].forEach((ox) => {
+    T.kasten(0.08, 0.76, 1.0, TOPF.schiefer + '|0.9', sx + ox, 0.38, sz + 1.48);
+    T.stab([sx + ox, 0.76, sz + 1.9], [sx + ox, 1.18, sz + 0.9], 0.025, railC, 6);
+    T.stab([sx + ox, 0.76, sz + 1.9], [sx + ox, 0.42, sz + 1.9], 0.025, railC, 6);
+  });
+  T.kasten(0.92, 1.82, 0.08, TOPF.holz + '|0.88', sx, 1.63, f + 0.01);
+  T.kasten(1.08, 0.12, 0.14, stepC, sx, 2.58, f + 0.05);
+  T.kasten(0.76, 0.92, 0.05, TOPF.kohle + '|0.9', sx + 2.2, 1.48, f + 0.01);
+  T.kasten(0.92, 0.09, 0.14, stepC, sx + 2.2, 0.98, f + 0.04);
+  T.kasten(0.76, 0.92, 0.05, TOPF.kohle + '|0.9', sx + 2.2, 2.75, f + 0.01);
+  T.kasten(0.92, 0.09, 0.14, stepC, sx + 2.2, 2.25, f + 0.04);
+  T.kasten(0.18, H + 0.1, d + 0.06, wallC, -l / 2 + 0.09, H / 2, 0);
 };
 const brandspuren = (T, l, H, d, f, s) => {
   T.kasten(l + 0.06, 0.12, d + 0.12, TOPF.schiefer, 0, H + 0.06, 0); const z = s === 'W' ? 1 : -1, x0 = -l / 2, zi = [[0.2, 0.42, 0, TOPF.meer], [0.43, 0.62, 0, TOPF.ocker], [0.2, 0.36, 1, TOPF.lehm], [0.37, 0.62, 1, TOPF.terrakotta]];
@@ -15013,16 +15035,16 @@ const umgTick = (t) => {
 };
 
 let umgWeideTag = -1, umgBootTag = -1;
-const umgNbHit = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.0, 1.4), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); scene.add(umgNbHit);
+const umgNbHit = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.45, 0.9), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); scene.add(umgNbHit);
 if (typeof setTimeout === 'function') setTimeout(() => {
   if (typeof OBJX === 'undefined') return;
-  OBJX.push({ k: 'nachbarZaun', mesh: () => { if (GEL.umgebung !== 'bahn' || st.roots) return null; umgNbHit.position.set(-LAWN.w / 2 - 1.1, 0.5, LAWN.z); umgNbHit.updateMatrixWorld(); return umgNbHit; },
+  OBJX.push({ k: 'nachbarZaun', mesh: () => { if (GEL.umgebung !== 'bahn' || st.roots) return null; umgNbHit.position.set(-LAWN.w / 2 - 2.4, 0.22, LAWN.z - 1.4); umgNbHit.updateMatrixWorld(); return umgNbHit; },
     def: () => {
       const d = today(), ok = umgNBTag !== tagNr(st.year, d);
       return { t: 'Nachbargarten', i: ok ? 'Über den Zaun tauscht du gern ein paar Samen oder einen guten Tipp.' : 'Heute habt ihr schon kurz geplaudert.', a: [['swap', ok ? 'Kurz rüberwinken' : 'Schon geplaudert', ok, '']] };
     },
     run: () => { objClose(); umgNBTag = tagNr(st.year, today()); JOUR.push({ t: 'note', y: st.year, d: today(), txt: 'Über den Zaun mit dem Nachbargarten geplaudert.' }); toast('Schönen Tag noch aus dem Nachbargarten!'); } });
-  OBJX.push({ k: 'nachbarWeide', mesh: () => { if (GEL.umgebung !== 'lava' || st.roots) return null; umgNbHit.position.set(-LAWN.w / 2 - 0.8, 0.5, LAWN.z + 1.0); umgNbHit.updateMatrixWorld(); return umgNbHit; },
+  OBJX.push({ k: 'nachbarWeide', mesh: () => { if (GEL.umgebung !== 'lava' || st.roots) return null; umgNbHit.position.set(-LAWN.w / 2 - 2.4, 0.22, LAWN.z + 1.0); umgNbHit.updateMatrixWorld(); return umgNbHit; },
     def: () => {
       const d = today(), ok = umgWeideTag !== tagNr(st.year, d);
       return { t: 'Schafweide nebenan', i: ok ? 'Der Nachbarhof teilt gern etwas Wolle oder Mist zum Mulchen.' : 'Heute hast du schon vorbeigeschaut.', a: [['swap', ok ? 'Wolle & Mist holen' : 'Heute schon geholt', ok, '']] };
@@ -18009,6 +18031,29 @@ const strBau = () => {
   T.rund(0.13, 0.16, 0.08, 12, TOPF.kohle, hx, y + 0.04, hz); T.rund(0.105, 0.115, 0.46, 12, TOPF.zinnober, hx, y + 0.3, hz); T.rund(0.135, 0.135, 0.05, 12, TOPF.zinnober, hx, y + 0.52, hz); T.geo(new THREE.SphereGeometry(0.11, 12, 6, 0, 6.3, 0, 1.6), TOPF.zinnober, hx, y + 0.54, hz); T.rund(0.03, 0.03, 0.07, 6, TOPF.schnee, hx, y + 0.67, hz);
   [[0, 1], [1, 0], [-1, 0]].forEach(([a, b]) => T.rund(0.05, 0.05, 0.1, 10, TOPF.schnee, hx + a * 0.13, y + 0.38, hz + b * 0.13, b ? Math.PI / 2 : 0, 0, a ? Math.PI / 2 : 0));
   const lx = -L.w / 2 + 0.9; T.rund(0.045, 0.07, 3.4, 8, TOPF.waldgruen, lx, 1.7, hz); T.stab([lx, 3.35, hz], [lx, 3.62, hz - 0.7], 0.03, TOPF.waldgruen, 6); T.kasten(0.16, 0.08, 0.34, TOPF.waldgruen, lx, 3.6, hz - 0.8);
+  const M = 5;
+  [-1, 1].forEach((dir) => {
+    const cx = dir * (l / 2 + M / 2);
+    T.kasten(M, 0.38, B, TOPF.sand + '|0.92', cx, y - 0.21, z0 + B / 2);
+    T.kasten(M, 0.42, 0.16, TOPF.schiefer + '|0.9', cx, y - 0.21, z0 + B + 0.08);
+    T.kasten(M, 0.28, F, TOPF.kohle + '|0.92', cx, y - 0.28, z0 + B + 0.16 + F / 2);
+  });
+  T.kasten(l + 2 * M, 0.36, 1.2, TOPF.sand + '|0.9', 0, y - 0.22, z0 + B + 0.16 + F + 0.6);
+  const fTex = (() => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 256, 0);
+    gr.addColorStop(0, 'rgba(255,255,255,0)');
+    gr.addColorStop(0.22, 'rgba(255,255,255,0.45)');
+    gr.addColorStop(0.78, 'rgba(255,255,255,0.45)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 64);
+    return new THREE.CanvasTexture(c);
+  })();
+  const fadeM = new THREE.Mesh(
+    new THREE.PlaneGeometry(l + 2 * M + 2, 1.4),
+    new THREE.MeshBasicMaterial({ map: fTex, color: TOPF.papier, transparent: true, opacity: 0.4, depthWrite: false })
+  );
+  fadeM.rotation.x = -Math.PI / 2; fadeM.position.set(0, y - 0.11, z0 + B + 0.16 + F + 1.5); strG.add(fadeM);
   T.fertig();
 };
 const AUTOS = [['limo', 'schieferblau', 'papier'], ['limo', 'waldgruen', 'waldgruen'], ['bus', 'schieferblau', 'papier'], null, ['limo', 'terrakotta', 'terrakotta'], ['limo', 'ocker', 'ocker'], ['bus', 'zinnober', 'papier'], ['limo', 'meer', 'papier']];
@@ -18056,8 +18101,40 @@ const passantNeu = (t) => {
   else if (tischDa()) { p.z = Math.max(p.z, tischZ() + 0.62); if (GARD.tisch.L.length && !brett && (p.nb || r() < 0.65)) { p.halt = tischX() + (r() - 0.5) * tischG().l; p.warte = Math.max(p.warte, 7000 + 6000 * r()); p.isst = true; } } // am Tisch vorbei, mancher bleibt und nimmt sich etwas
   return p;
 };
+const STOOP = { L: [], tag: -1, rufT: 0 };
+const stoopWeg = () => STOOP.L.forEach((s) => { s.da = false; if (s.m) s.m.visible = false; Object.values(s.tex || {}).forEach((x) => x.dispose()); s.tex = {}; });
+const stoopTick = (t) => {
+  const G = BRANDS.W, an = !!STR && !st.roots && !eveL && !!G && G.userData.zier && G.userData.zier.visible && !(wxNow && (wxNow.rain > 0.6 || wxNow.tmax < 4));
+  if (!an) { STOOP.L.forEach((s) => { if (s.m) s.m.visible = false; }); return; }
+  const tag = st.year * 400 + Math.floor(st.day);
+  if (STOOP.tag !== tag) {
+    STOOP.tag = tag; stoopWeg();
+    const wu = nbWunsch();
+    const pool = nbListe().filter((q) => nbDa(q) && !PASSANT.L.some((p) => p.da && p.nb === q));
+    if (wu && pool.includes(wu.q)) { pool.splice(pool.indexOf(wu.q), 1); pool.unshift(wu.q); }
+    const pick = pool.slice(0, Math.min(2, pool.length));
+    pick.forEach((nb, i) => {
+      let s = STOOP.L[i]; if (!s) { s = { m: mkFlat(1, 1), tex: {} }; STOOP.L.push(s); }
+      const bas = nbChr(nb); Object.assign(s, { nb, bas, ch: passantKleid({ bas, nb }), da: true, tex: {} });
+    });
+  }
+  const L = GARD.lawn, bz = -0.2 + L.d / 2 + 0.4;
+  STOOP.L.forEach((s, i) => {
+    if (!s.da || !s.nb) { if (s.m) s.m.visible = false; return; }
+    if (PASSANT.L.some((p) => p.da && p.nb === s.nb)) { s.m.visible = false; return; }
+    const f = Math.floor(t / 1200 + i) % 2, tex = passantTex(s, 'sit', f, 'q'), h = CHRH * (s.nb.klein ? 0.76 : 0.96);
+    s.m.userData.w = h * CW / CH; s.m.userData.h = h; s.m.userData.face = 1;
+    const sx = -L.w / 2 + 0.75 + i * 0.46, sy = 0.28 + i * 0.16, sz = bz - 0.55 - i * 0.28;
+    showFlat(s.m, sx, sy, sz, tex);
+  });
+  if (t > STOOP.rufT && STOOP.L.some((s) => s.da && s.m.visible)) {
+    const da = STOOP.L.filter((s) => s.da && s.m.visible), s = da[Math.floor(Math.random() * da.length)];
+    if (s) { const w = nbWunsch(); ruf(s.m, wahl(w && w.q === s.nb ? s.nb.say.wunsch : nbErinnert(s.nb) || s.nb.say.gruss), 4200); }
+    STOOP.rufT = t + 18000 + Math.random() * 14000;
+  }
+};
 const animStrasse = (t, dt) => {
-  schuttTick(); bombTick(); rufTick(t); hydTick(t); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick(); wandTick(); autoTick(); festTick(); haubeTick(t); nhTick(t, dt);
+  schuttTick(); bombTick(); rufTick(t); hydTick(t); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick(); wandTick(); autoTick(); festTick(); haubeTick(t); nhTick(t, dt); stoopTick(t);
   const an = !st.roots && !eveL, fest = festVoll(), voll = wxNow && wxNow.rain > 0.6 ? 1 : fest ? PASSANT.fest : PASSANT.max;
   if (an && t > PASSANT.next) { if (PASSANT.L.filter((p) => p.da).length < voll) passantNeu(t); PASSANT.next = t + (fest ? 500 : 2500) + Math.random() * 6500; }
   const cd = camDir(st.az, st.el), rx = cd.z; // Bildrichtung rechts in Weltkoordinaten (x-Anteil)
@@ -25130,6 +25207,7 @@ const passantRuf = (p) => { const w = p.nb && nbWunsch(); ruf(p.m, p.nb ? wahl(w
 const passantTipp = (p, t = performance.now()) => { if (p.nb) { nbDialog(p.nb.id); return; } p.st = 'schau'; p.t0 = t; passantRuf(p); if (!FIG.act && !FIG.path.length && !FIG.queue) { FIG.look = { x: p.x, z: p.z }; FIG.act = { pose: 'reach', until: t + 1200, t0: t }; say(sayV('nb_gruss'), 2600); } };
 const fensterTipp = (q) => { const n = nbListe().find((x) => x.fenster != null && FENS.L[x.fenster === 'oma' ? FENS.oma : x.fenster] === q); if (n && nbDa(n)) { nbDialog(n.id); return; } if (q.wer < performance.now()) { nhRuf(q, performance.now(), 6000); return; } ruf(q.m, wahl(REG.passanten)); };
 [0, 1, 2, 3].forEach((i) => OBJX.push({ k: 'leute' + i, mesh: () => { const p = PASSANT.L[i]; return p && p.da ? p.m : null; }, def: () => null, tipp: () => passantTipp(PASSANT.L[i]) }));
+[0, 1].forEach((i) => OBJX.push({ k: 'stoop' + i, mesh: () => { const s = typeof STOOP !== 'undefined' && STOOP.L[i]; return s && s.da && s.m && s.m.visible ? s.m : null; }, def: () => null, tipp: () => { const s = STOOP.L[i]; if (s && s.nb) nbDialog(s.nb.id); return true; } }));
 OBJX.push({ k: 'haube', mesh: () => (haubeP && haubeP.da ? haubeP.m : null), def: () => null, tipp: () => ruf(haubeP.m, wahl(REG.passanten)) });
 OBJX.push({ k: 'fenster', mesh: () => (FENS.G && FENS.G.visible && FENS.G.parent ? FENS.G : null), def: () => null, tipp: () => { const p = tippPkt, N = FENS.G.getWorldPosition(new THREE.Vector3()); if (!p) return false; const q = FENS.L.find((f) => f.m && Math.abs(p.x - N.x - f.x) < FENB * 0.65 && p.y > f.y - 0.1 && p.y < f.y + FENH + 0.1); if (!q) return false; fensterTipp(q); return true; } });
 const NBW = KAN ? { am: 'Am Kanal', kommt: 'kommt mit dem Boot und hat einen Wunsch.', reich: 'ins Boot reichen', schau: 'Fährt manchmal mit dem Boot vorbei.', da: 'Wer etwas aus dem Garten bekommt, bringt beim nächsten Mal etwas mit.' }
@@ -25152,8 +25230,10 @@ CMD.schenken = (id) => {
   JOUR.push({ t: 'note', y: st.year, d: today(), txt: w.q.n + ' bekam ' + nbWas(w) + (g ? ' und bedankt sich: ' + nbDankTxt(g) : '') + '.' }); save(); return { q: w.q, f, g: g || null };
 };
 const nbSchenken = (id) => {
-  const r = CMD.schenken(id); if (!r) return false; const T = torWeg(); if (isCozy()) figDo(T ? { x: T[0][0], z: T[0][1] } : besuchPlatz(), 'basket', sayV('nb_dank'), heart, 'nb');
-  const p = PASSANT.L.find((x) => x.da && x.nb === r.q) || (BESUCH.st && BESUCH.p.nb === r.q ? BESUCH.p : null); if (p) ruf(p.m, wahl(r.q.say.danke), 5000); toast(r.q.n + (r.g ? ' bedankt sich: ' + nbDankTxt(r.g) + '.' : ' freut sich.'), null, null, 7000); renderPanel(); return true;
+  const r = CMD.schenken(id); if (!r) return false;
+  const stp = typeof STOOP !== 'undefined' ? STOOP.L.find((x) => x.da && x.nb === r.q && x.m && x.m.visible) : null;
+  const T = torWeg(); if (isCozy()) figDo(stp ? { x: -GARD.lawn.w / 2 + 0.9, z: strZ() + 0.45 } : T ? { x: T[0][0], z: T[0][1] } : besuchPlatz(), 'basket', sayV('nb_dank'), heart, 'nb');
+  const p = stp || PASSANT.L.find((x) => x.da && x.nb === r.q) || (BESUCH.st && BESUCH.p.nb === r.q ? BESUCH.p : null); if (p) ruf(p.m, wahl(r.q.say.danke), 5000); toast(r.q.n + (r.g ? ' bedankt sich: ' + nbDankTxt(r.g) + '.' : ' freut sich.'), null, null, 7000); renderPanel(); return true;
 };
 const nbTag = (d) => {
   if (!nbListe().length) return; const t = tagNr(st.year, d), w = nbWunsch(); pachtTag();

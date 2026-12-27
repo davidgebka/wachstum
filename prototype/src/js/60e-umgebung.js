@@ -188,16 +188,16 @@ const umgTick = (t) => {
 
 // Leichte Alltags-Begegnungen am Rand (keine neue Währung, kein Eingriff in vergleich-sued.json)
 let umgWeideTag = -1, umgBootTag = -1;
-const umgNbHit = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.0, 1.4), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); scene.add(umgNbHit);
+const umgNbHit = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.45, 0.9), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); scene.add(umgNbHit);
 if (typeof setTimeout === 'function') setTimeout(() => {
   if (typeof OBJX === 'undefined') return;
-  OBJX.push({ k: 'nachbarZaun', mesh: () => { if (GEL.umgebung !== 'bahn' || st.roots) return null; umgNbHit.position.set(-LAWN.w / 2 - 1.1, 0.5, LAWN.z); umgNbHit.updateMatrixWorld(); return umgNbHit; },
+  OBJX.push({ k: 'nachbarZaun', mesh: () => { if (GEL.umgebung !== 'bahn' || st.roots) return null; umgNbHit.position.set(-LAWN.w / 2 - 2.4, 0.22, LAWN.z - 1.4); umgNbHit.updateMatrixWorld(); return umgNbHit; },
     def: () => {
       const d = today(), ok = umgNBTag !== tagNr(st.year, d);
       return { t: 'Nachbargarten', i: ok ? 'Über den Zaun tauscht du gern ein paar Samen oder einen guten Tipp.' : 'Heute habt ihr schon kurz geplaudert.', a: [['swap', ok ? 'Kurz rüberwinken' : 'Schon geplaudert', ok, '']] };
     },
     run: () => { objClose(); umgNBTag = tagNr(st.year, today()); JOUR.push({ t: 'note', y: st.year, d: today(), txt: 'Über den Zaun mit dem Nachbargarten geplaudert.' }); toast('Schönen Tag noch aus dem Nachbargarten!'); } });
-  OBJX.push({ k: 'nachbarWeide', mesh: () => { if (GEL.umgebung !== 'lava' || st.roots) return null; umgNbHit.position.set(-LAWN.w / 2 - 0.8, 0.5, LAWN.z + 1.0); umgNbHit.updateMatrixWorld(); return umgNbHit; },
+  OBJX.push({ k: 'nachbarWeide', mesh: () => { if (GEL.umgebung !== 'lava' || st.roots) return null; umgNbHit.position.set(-LAWN.w / 2 - 2.4, 0.22, LAWN.z + 1.0); umgNbHit.updateMatrixWorld(); return umgNbHit; },
     def: () => {
       const d = today(), ok = umgWeideTag !== tagNr(st.year, d);
       return { t: 'Schafweide nebenan', i: ok ? 'Der Nachbarhof teilt gern etwas Wolle oder Mist zum Mulchen.' : 'Heute hast du schon vorbeigeschaut.', a: [['swap', ok ? 'Wolle & Mist holen' : 'Heute schon geholt', ok, '']] };
