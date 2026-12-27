@@ -185,7 +185,7 @@ const czPickShow = (b, k, from) => {
   const pos = from || { x: b.x, z: b.z }, cols = Object.keys(got).map((x) => COL[x] || MOEBS.ballStandard);
   if (!isT) bedPop(b);
   flyFruit(pos.x, isT ? 1.4 : b.h + 0.15, pos.z, cols, Math.min(9, 3 + Math.round(kg0 * (isT ? 0.6 : 1.5)))); pling();
-  figDo(from || (isT ? treeSpot(b) : bedSpot(b)), 'basket', pickSay(kg0, r), '<span class="fxB">' + basketSVG(cols[0], isT) + '</span>' + fxWort(Object.keys(got).length === 1 ? kg(kg0) + ' kg ' + nmK(Object.keys(got)[0]) : kg(kg0) + ' kg geerntet'), isT ? 'Tpick' : undefined);
+  figDo(from || (isT ? treeSpot(b) : bedSpot(b)), 'basket', pickSay(kg0, r), '<span class="fxB">' + basketSVG(cols[0], isT, Object.keys(got)[0]) + '</span>' + fxWort(Object.keys(got).length === 1 ? kg(kg0) + ' kg ' + nmK(Object.keys(got)[0]) : kg(kg0) + ' kg geerntet'), isT ? 'Tpick' : undefined);
   // Rekord: die größte Ernte einer Sorte auf einmal (erst ab der zweiten Ernte)
   wishHarvest(got);
   Object.entries(got).forEach(([x, v]) => { const pr = st.rec[x]; if (pr && pr >= 0.3 && v > pr + 0.1) toast('Rekord: ' + kg(v) + ' kg ' + nmK(x) + ' auf einmal!'); if (!pr || v > pr) st.rec[x] = +v.toFixed(2); });

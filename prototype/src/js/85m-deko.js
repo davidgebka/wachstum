@@ -200,13 +200,53 @@ const buildDekoMesh = (o) => {
   return g;
 };
 // Große Stücke (DEKO_KAT: schritte, kostet) entstehen auf einer Baustelle und kosten Material aus dem Schutt (28s-schutt.js)
-const dekoBauNein = (k) => { const D = DEKO_KAT[k]; return !D.schritte ? '' : GARD.build ? bauGrund() : D.einmal && dekoList().some((o) => o.k === k) ? 'Das steht schon im Garten.' : D.kostet && !hochReicht(D.kostet) ? 'Es fehlt Material: ' + matTxt(D.kostet) + ' braucht es, im Vorrat sind ' + matTxt(matVon()) + '.' : ''; };
+const dekoBauNein = (k) => { const D = DEKO_KAT[k]; return !D.schritte ? '' : (GARD.build && bqList().length >= BQUEUE_MAX) ? bauGrund() : D.einmal && (dekoList().some((o) => o.k === k) || (GARD.build && GARD.build.k === 'deko' && GARD.build.deko.k === k) || bqList().some((q) => q.k === 'deko' && q.deko.k === k)) ? 'Das steht schon im Garten oder ist schon geplant.' : D.kostet && !hochReicht(D.kostet) ? 'Es fehlt Material: ' + matTxt(D.kostet) + ' braucht es, im Vorrat sind ' + matTxt(matVon()) + '.' : ''; };
 CMD.dekoBau = (k, x, z, r) => { const D = DEKO_KAT[k]; if (!D || !D.schritte || dekoBauNein(k)) return false; if (D.kostet) matMinus(D.kostet); CMD.build({ k: 'deko', deko: { k, x, z, r: r || 0 }, mat: D.kostet, steps: D.schritte }); buildGrid(); return true; };
 const dekoBauName = (B) => dekoVar(B.deko.k).n, dekoBauOrt = (B) => ({ x: B.deko.x, z: B.deko.z + dekoHalb(B.deko)[1] + 0.35 });
-const dekoFertig = (B) => { CMD.dekoAdd(B.deko.k, B.deko.x, B.deko.z, B.deko.r); buildGrid(); resim(); const v = dekoVar(B.deko.k); if (B.deko.k === 'casita') goal('casita'); toast(v.n + ' ist fertig.'); if (isCozy()) say(sayV('build_done'), 3200); };
+const dekoFertig = (B) => { CMD.dekoAdd(B.deko.k, B.deko.x, B.deko.z, B.deko.r); buildGrid(); resim(); const v = dekoVar(B.deko.k); if (B.deko.k === 'casita') goal('casita'); toast(B.deko.k === 'casita' ? 'Die Casita ist fertig. Hier sitzt ihr jetzt im Trockenen.' : v.n + ' ist fertig.'); if (isCozy()) say(sayV('build_done'), 3200); };
+// 150: Gemeinsames Gerüst für große Dekobauten (statt gestauchtem Modell)
+const dekoBaustelle = (o, bs, B) => {
+  const [hw, hd] = DEKO_KAT[o.k].m, s = DEKO_KAT[o.k].s || 1, w = hw * 2, d = hd * 2, h = o.k === 'casita' ? 2.15 : 1.7;
+  const g = new THREE.Group(), gy = typeof terraceY === 'function' ? terraceY(o.x, o.z) : 0;
+  g.position.set(o.x, o.y != null && o.y > 0 ? Math.max(o.y, gy) : gy, o.z);
+  g.rotation.y = (o.r || 0) * Math.PI / 2;
+  const n = B.steps.length || 1, stp = bs ? bs.step : 0, frac = (stp + 0.5) / n;
+  const add = (geo, m, x, y, z, ry) => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); if (ry) q.rotation.y = ry; g.add(q); return q; };
+  const wood = typeof woodM !== 'undefined' ? woodM : dkMat(TOPF.holz), wood2 = typeof woodD !== 'undefined' ? woodD : dkMat(TOPF.dunkelholz);
+  const met = typeof metM !== 'undefined' ? metM : dkMat(TOPF.schiefer), tarp = typeof tarpM !== 'undefined' ? tarpM : dkMat(TOPF.papier);
+  const brick = dkMat(typeof BAUC !== 'undefined' ? BAUC.ziegel : TOPF.terrakotta);
+  // Fundament / abgesteckter Platz (immer sichtbar)
+  add(new THREE.BoxGeometry(w + 0.16, 0.16, d + 0.16), brick, 0, 0.08, 0);
+  // Holzstapel seitlich
+  for (let i = 0; i < 3; i++) add(new THREE.BoxGeometry(Math.min(0.9, w * 0.6), 0.06, 0.14), i % 2 ? wood2 : wood, -hw - 0.22, 0.04 + i * 0.065, 0, 0.08 * (i - 1));
+  if (frac < 0.72) {
+    // Rohbau: Pfosten und erste Wände / Plattform
+    const ph = frac < 0.35 ? h * 0.45 : h;
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => add(new THREE.BoxGeometry(0.12, ph, 0.12), wood, a * (hw - 0.08), ph / 2 + 0.16, b * (hd - 0.08)));
+    if (frac >= 0.35) {
+      add(new THREE.BoxGeometry(w - 0.16, h * 0.6, 0.08), wood2, 0, 0.16 + h * 0.3, -hd + 0.08);
+      add(new THREE.BoxGeometry(0.08, h * 0.6, d - 0.16), wood2, -hw + 0.08, 0.16 + h * 0.3, 0);
+      add(new THREE.BoxGeometry(0.08, h * 0.6, d - 0.16), wood2, hw - 0.08, 0.16 + h * 0.3, 0);
+    }
+  } else {
+    // Fast fertig: volles Modell ungestreckt + leichtes Arbeitsgerüst
+    const m = buildDekoMesh(o); if (m) { m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); m.scale.setScalar(s); g.add(m); }
+  }
+  // Gerüststangen rundum (wie beim Schuppen)
+  const ox = hw + 0.38, oz = hd + 0.38, top = h + 0.55;
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => add(new THREE.CylinderGeometry(0.025, 0.025, top, 6), met, a * ox, top / 2, b * oz));
+  const ly = frac < 0.35 ? h * 0.42 : h * 0.58;
+  add(new THREE.BoxGeometry(2 * ox, 0.04, 0.28), wood, 0, ly, oz);
+  add(new THREE.BoxGeometry(0.28, 0.04, 2 * oz), wood, ox, ly, 0);
+  add(new THREE.BoxGeometry(2 * ox, 0.025, 0.025), met, 0, ly + 0.48, oz);
+  if (frac >= 0.45 && frac < 0.72) {
+    const tp = add(new THREE.BoxGeometry(2 * ox, 0.015, 2 * oz), tarp, 0, top, 0); tp.rotation.z = 0.04;
+  }
+  return g;
+};
 const updDeko = () => {
   const list = dekoList();
-  const B = GARD.build && GARD.build.k === 'deko' ? GARD.build : null, bs = B ? buildNow() : null, stufe = bs ? (bs.step + 0.6) / B.steps.length : 0;
+  const B = GARD.build && GARD.build.k === 'deko' ? GARD.build : null, bs = B ? buildNow() : null;
   const key = JSON.stringify(list) + (B ? JSON.stringify(B.deko) + bs.step : '') + '|' + (typeof st !== 'undefined' ? st.roots : 0) + '|' + list.map((o) => (o.k === 'kuebel' && OBST[o.tree] ? Object.values(topfBaum(o.tree, Math.floor(st.day))).join() : '')).join('');
   if (key === dekoKey) return;
   dekoKey = key;
@@ -217,7 +257,7 @@ const updDeko = () => {
     const m = buildDekoMesh(o);
     if (m) { dekoG.add(m); dekoMeshes.set(o.id, m); }
   });
-  if (B) { const m = buildDekoMesh(B.deko); if (m) { m.scale.y *= Math.min(0.92, stufe); dekoG.add(m); } } // wächst mit jedem Schritt
+  if (B) dekoG.add(dekoBaustelle(B.deko, bs, B));
 };
 
 // Platzwahl über treePlace.gen (84b-baumplatz.js)
@@ -338,14 +378,17 @@ const openDekoObj = (id) => {
           ts.forEach((tk) => { const sp = typeof OBST !== 'undefined' && OBST[tk]; if (sp) acts.push(['dtree:' + tk, (cur.tree === tk ? '✓ ' : '') + sp.n + ' setzen', true]); });
           if (cur.tree) acts.push(['dtree:', 'Bäumchen entfernen', true]);
         }
+        if (cur.k === 'casita' && isCozy()) acts.push(['dcasita', 'Hinsetzen', true]);
         acts.push(['drot', 'Drehen', true], ['dmove', 'Verschieben', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
         const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
+        const casInfo = cur.k === 'casita' ? ' Schützt vor Regen und Sonne, das Blechdach sammelt Regenwasser für die Fässer. Abends brennt Licht auf der Veranda.' : '';
         const zugestellt = isCozy() && (SITZBANK.includes(cur.k) || cur.k === 'plastikstuhl' || cur.k === 'monobloc') && !dekoSitz(cur) ? ' Davor ist kein Platz frei, deshalb kann sich hier niemand hinsetzen.' : '';
-        return { t: cv.n, i: cv.desc + curTree + zugestellt, a: acts.filter((q) => !DEKO_KAT[cv.k].einmal || q[0] !== 'dcat') };
+        return { t: cv.n, i: cv.desc + casInfo + curTree + zugestellt, a: acts.filter((q) => !DEKO_KAT[cv.k].einmal || q[0] !== 'dcat') };
       },
       run: (a) => {
         const cur = dekoById(id); if (!cur) return;
         if (a === 'dsit') { objClose(); if (!CMD.sitz(id)) toast('Gerade kommt die Figur dort nicht hin.'); return; }
+        if (a === 'dcasita') { objClose(); const s = typeof RASTSPOT !== 'undefined' && RASTSPOT.casita ? RASTSPOT.casita() : null; if (s && typeof figDo === 'function') figDo(s, 'idle', sayV('deko'), heart); else toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dspass') { objClose(); if (!CMD.spass('dusche')) toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'ddampf') { objClose(); if (!CMD.spass('dampf')) toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dvorrat') { objClose(); haltDialog(); return; }
