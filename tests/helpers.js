@@ -45,7 +45,11 @@ const rueckgaengig = (page) => page.evaluate(() => document.querySelector('#toas
 const naeher = (page) => page.evaluate(() => window.__api.tx((o) => { const F = o.FIG, n = F.path.length; if (!n || F.mow) return; const [x, z] = F.path[n - 1], [a, b] = n > 1 ? F.path[n - 2] : [F.x, F.z], d = Math.hypot(x - a, z - b); if (n === 1 && d < 0.6) return; const k = Math.min(1, 0.5 / (d || 1)); F.x = x + (a - x) * k; F.z = z + (b - z) * k; F.path = [[x, z]]; }));
 const amZiel = async (page, fn, arg, ms = 90000) => { const t0 = Date.now(); for (;;) { if (await page.evaluate(fn, arg)) return; if (Date.now() - t0 > ms) throw new Error('Figur kommt nicht an: ' + fn); await naeher(page); await page.waitForTimeout(100); } };
 // Tempo: die Knöpfe stehen im Bereich „Zeit“ des Blatts
-const tempo = async (page, sel, opt) => { await reiter(page, 'zeit'); await page.click('.tempo ' + sel, opt); };
+const tempo = async (page, sel, opt) => {
+  const m = { '[data-s="0"]': '#tempoBtn [data-t="0"]', '[data-s="0.05"]': '#tempoBtn [data-t="1"]', '[data-s="1"]': '#tempoBtn [data-t="2"]' }[sel];
+  if (m) { await page.click(m, opt); return; }
+  await reiter(page, 'zeit'); await page.click('.tempo ' + sel, opt);
+};
 // Statt fester Wartezeit: bis das Spiel den letzten Befehl gezeigt hat. Mindestens vier Bilder, dann stehen Kamera, Blatt und Einblendungen still
 const ruhe = (page) => page.evaluate(() => new Promise((fertig) => {
   const t0 = Date.now(); let alt = '', still = 0;

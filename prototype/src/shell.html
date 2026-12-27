@@ -411,7 +411,7 @@ h3{margin:4px 0 0;font-size:var(--s-text);font-weight:800}
 .harv svg{width:100%;height:auto;display:block;cursor:pointer;touch-action:none}
 .wheelRow{display:flex;gap:14px;align-items:center}
 #wheel{width:220px;height:220px;flex:none;touch-action:none;cursor:grab}
-.tempo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:3px}
+.tempo{display:grid;grid-template-columns:1fr;gap:4px;background:var(--soft);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:3px}
 .tempo button{height:38px;border-radius:var(--e-knopf);border:none;background:transparent;font-size:var(--s-neben);font-weight:600;white-space:nowrap;padding:0 4px;display:flex;align-items:center;justify-content:center}
 .tempo button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);box-shadow:none;font-weight:800}
 .legend{display:flex;flex-direction:column;gap:4px;font-size:var(--s-neben);font-weight:600;padding-right:28px}.legend>div{white-space:nowrap}
@@ -954,10 +954,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <svg id="wheel" viewBox="-120 -120 240 240" role="slider" aria-label="Jahresrad: Datum ziehen" aria-valuemin="1" aria-valuemax="365" aria-valuenow="141" tabindex="0"></svg>
 <div class="legend" id="legend"></div>
 </div>
-<div class="tempo" role="group" aria-label="Tempo">
-<button data-s="0" aria-label="Pause: die Zeit steht">Pause</button>
-<button data-s="0.05" aria-label="Spielen: gemütliches Tempo">Spielen</button>
-<button data-s="1" aria-label="Schnell: ein Tag pro Sekunde">Schnell</button>
+<div class="tempo" role="group" aria-label="Vorspulen">
 <button data-skip="1" aria-label="Vorspulen, bis etwas Wichtiges zu tun ist (mit Umschalt: eine Woche)">Vorspulen</button>
 </div>
 <div class="timeFoot" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="note" style="min-width:0">Wachstum stark vereinfacht, Werte sind Beispiele.</span><span style="display:flex;gap:6px;flex:none"><button class="btn ghost sm" id="doAway">Rückblick</button><button class="btn ghost sm" id="toToday">Heute</button></span></div>

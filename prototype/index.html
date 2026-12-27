@@ -418,7 +418,7 @@ h3{margin:4px 0 0;font-size:var(--s-text);font-weight:800}
 .harv svg{width:100%;height:auto;display:block;cursor:pointer;touch-action:none}
 .wheelRow{display:flex;gap:14px;align-items:center}
 #wheel{width:220px;height:220px;flex:none;touch-action:none;cursor:grab}
-.tempo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:3px}
+.tempo{display:grid;grid-template-columns:1fr;gap:4px;background:var(--soft);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:3px}
 .tempo button{height:38px;border-radius:var(--e-knopf);border:none;background:transparent;font-size:var(--s-neben);font-weight:600;white-space:nowrap;padding:0 4px;display:flex;align-items:center;justify-content:center}
 .tempo button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);box-shadow:none;font-weight:800}
 .legend{display:flex;flex-direction:column;gap:4px;font-size:var(--s-neben);font-weight:600;padding-right:28px}.legend>div{white-space:nowrap}
@@ -961,10 +961,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <svg id="wheel" viewBox="-120 -120 240 240" role="slider" aria-label="Jahresrad: Datum ziehen" aria-valuemin="1" aria-valuemax="365" aria-valuenow="141" tabindex="0"></svg>
 <div class="legend" id="legend"></div>
 </div>
-<div class="tempo" role="group" aria-label="Tempo">
-<button data-s="0" aria-label="Pause: die Zeit steht">Pause</button>
-<button data-s="0.05" aria-label="Spielen: gemütliches Tempo">Spielen</button>
-<button data-s="1" aria-label="Schnell: ein Tag pro Sekunde">Schnell</button>
+<div class="tempo" role="group" aria-label="Vorspulen">
 <button data-skip="1" aria-label="Vorspulen, bis etwas Wichtiges zu tun ist (mit Umschalt: eine Woche)">Vorspulen</button>
 </div>
 <div class="timeFoot" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="note" style="min-width:0">Wachstum stark vereinfacht, Werte sind Beispiele.</span><span style="display:flex;gap:6px;flex:none"><button class="btn ghost sm" id="doAway">Rückblick</button><button class="btn ghost sm" id="toToday">Heute</button></span></div>
@@ -27823,7 +27820,7 @@ const sucheListe = () => {
   dazu('Klang & Musik', st.music ? 'Musik ausschalten' : 'Musik einschalten', '', zu(() => { setMusic(!st.music); navBtns(); })); dazu('Klang & Musik', st.sound ? 'Geräusche ausschalten' : 'Geräusche einschalten', 'Vögel, Arbeit, Wetter', zu(() => { setAmb(!st.sound); navBtns(); }));
   dazu('Einstellungen', 'Menü & Einstellungen', 'Klang, Figur, Hilfe', () => ACT.sysMenu());
   STUFEN.forEach(([k, n], i) => { if (k !== stufeOf() && frei(i < 2 ? 'zuschauen' : i === 3 ? 'planen' : '') | i === 2) dazu('Modus', n, $('#modeSeg [data-m=' + k + ']').dataset.tip, zu(() => setStufe(k))); });
-  [['0', 'Pause', 'Die Zeit anhalten'], ['0.05', 'Spielen', 'Die Zeit läuft gemütlich'], ['1', 'Schnell', 'Die Zeit läuft schnell']].forEach(([s, t, x]) => { const b = document.querySelector('.tempo [data-s="' + s + '"]'); if (b) dazu('Zeit', t, x, klick(b)); });
+  [['0', 'Pause', 'Die Zeit anhalten'], ['1', 'Spielen', 'Die Zeit läuft gemütlich'], ['2', 'Schnell', 'Die Zeit läuft schnell']].forEach(([t0, t, x]) => { const b = document.querySelector('#tempoBtn [data-t="' + t0 + '"]'); if (b) dazu('Zeit', t, x, klick(b)); });
   document.querySelectorAll('.chips .chip').forEach((b) => dazu('Ansicht', b.textContent.trim(), b.getAttribute('aria-pressed') === 'true' ? 'Ansicht ausschalten' : 'Ansicht einschalten', klick(b)));
   document.querySelectorAll('#czNav button,#czNav2 button').forEach((b) => { if (['vLinks', 'infoBtn', 'czSnd', 'czEve', 'czViewTog'].includes(b.id) || b.classList.contains(isCozy() ? 'nurPlan' : 'nurSpiel')) return; const t = b.getAttribute('aria-label') || b.textContent.trim(); dazu('Ansicht', t, '', klick(b)); });
   BEDS.forEach((b) => { const ks = inB(b); dazu('Beet', beetN(b), ks.length ? namen(ks) : 'noch leer', zu(() => focusBed(b.n)), b.title + ' ' + beetDe(b.title) + ' ' + alleN(ks)); dazu('Beete & Boden', beetN(b) + ' verschieben', 'Neuen Platz im Garten wählen', zu(() => bedPlaceStart(b.id)), 'Beet ' + b.title); });
@@ -28107,7 +28104,7 @@ document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' &&
   const druck = (s) => { const b = document.querySelector(s); if (b) b.click(); };
   if (e.key === ' ') {
     if (perTab && t.closest && t.closest('button,summary,a,[role=button],[tabindex]')) return; // mit Tab angesteuert: die Leertaste drückt den Knopf
-    if (st.speed > 0) { tempoVor = st.speed === 1 ? '1' : '0.05'; druck('.tempo [data-s="0"]'); } else druck('.tempo [data-s="' + tempoVor + '"]');
+    if (st.speed > 0) { tempoVor = st.speed === 1 ? '2' : '1'; druck('#tempoBtn [data-t="0"]'); } else druck('#tempoBtn [data-t="' + tempoVor + '"]');
   } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (t.closest && t.closest('[role=tab]')) return; druck(e.key === 'ArrowLeft' ? '#czL' : '#czR'); }
   else if (e.key === '+' || e.key === '=') tastZoom(1.25);
   else if (e.key === '-') tastZoom(0.8);
@@ -28115,7 +28112,7 @@ document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' &&
   else return;
   e.preventDefault();
 });
-[['#czL', '←'], ['#czR', '→'], ['.tempo [data-s="0"]', 'Leertaste'], ...[1, 2, 3, 4].map((n) => ['#modeSeg button:nth-child(' + n + ')', n])].forEach(([s, k]) => { $(s).dataset.taste = k; });
+[['#czL', '←'], ['#czR', '→'], ['#tempoBtn [data-t="0"]', 'Leertaste'], ...[1, 2, 3, 4].map((n) => ['#modeSeg button:nth-child(' + n + ')', n])].forEach(([s, k]) => { $(s).dataset.taste = k; });
 const GRASSW = { heap: 'auf den Kompost', bed: 'als Mulch aufs Beet', tree: 'auf die Baumscheibe', lawn: 'liegen lassen' };
 const grassLitres = (h0) => (MEAD.n ? Math.round(MEAD.n * MEAD.s * MEAD.s * Math.max(0, h0) * (kraut() ? 0.5 : 0.8)) : 0);
 const grassBed = (d) => {

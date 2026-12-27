@@ -37,7 +37,8 @@ test('Handy im Cozy-Modus: Panel, Jahreszeiten, Figuren-Editor passen', async ({
   expect(wide).toBeLessThanOrEqual(1);
   await page.locator('#tTime').click();
   await expect(page.locator('#czBar')).toBeVisible();
-  await page.click('.tempo [data-s="1"]');
+  await page.click('#tempoEin');
+  await page.click('#klapp [data-t="2"]');
   expect(await page.evaluate(() => window.__st.speed)).toBe(1);
   expect(errors).toEqual([]);
 });
