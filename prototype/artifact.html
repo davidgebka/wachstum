@@ -4992,6 +4992,42 @@ const sanFigs = (s) => {
     .map((f) => ({ id: f.id, c: Object.assign(sanChr(f.c), typeof f.c.hat === 'string' && /^[a-z0-9_-]{1,24}$/i.test(f.c.hat) ? { hat: f.c.hat } : {}), r: REGIONS[f.r] ? f.r : 'sued', y: Number.isFinite(+f.y) ? Math.max(2000, Math.min(2300, Math.round(+f.y))) : s.year }));
   s.figId = s.figs.some((f) => f.id === s.figId) ? s.figId : 0;
 };
+const regFigMerken = () => { if (typeof PROFILE !== 'undefined' && st.figId) { PROFILE.regFig = PROFILE.regFig || {}; PROFILE.regFig[REGK] = st.figId; } };
+const regFigDialog = () => {
+  if (typeof modal !== 'function' || typeof chrRandom !== 'function') return;
+  const cur = Object.assign({}, chrNow()), opts = [cur];
+  for (let i = 0; i < 40 && opts.length < 3; i++) {
+    const n = chrNameNeu(cur.name);
+    if (i > 30 || !opts.some((f) => f.name === n)) opts.push(sanChr(chrRandom(n, true)));
+  }
+  const h = '<h2 id="dlgT">Wer gärtnert hier?</h2>'
+    + '<p class="note">Du bist in <b>' + esc(REG.n) + '</b>. Nimm deine Figur mit oder fang mit jemandem aus der Gegend an. Alle bleiben im Freundschaftsbuch.</p>'
+    + '<div class="tourF">' + opts.map((f, i) => '<button data-rf="' + i + '" aria-pressed="' + (i === 0) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + (i === 0 ? ' (zu Besuch)' : '') + '</small></button>').join('')
+    + '<button data-rf="9"><i>' + (typeof chrIc !== 'undefined' ? chrIc.hemd : '') + '</i><small>Selbst gestalten</small></button></div>';
+  modal(h, (el) => {
+    el.querySelectorAll('[data-rf]').forEach((b) => {
+      const i = +b.dataset.rf;
+      if (opts[i] && typeof chrCrop === 'function') chrCrop(b.querySelector('canvas'), (g) => drawChr(g, opts[i], 'idle', 0, false), 48, 40, 104, 104);
+      b.onclick = () => {
+        if (i === 9) { if (typeof figNeu === 'function') figNeu(); regFigMerken(); zuDlg(); chrEdit(false); return; }
+        if (i > 0) {
+          if (typeof figSync === 'function') figSync();
+          st.chr = sanChr(opts[i]); st.chr.own = true; st.chrAuto = 0;
+          if (st.figs.length < FIGMAX) { const id = 1 + Math.max(0, ...st.figs.map((f) => f.id)); st.figs.push({ id, c: Object.assign({}, st.chr), r: REGK, y: st.year }); st.figId = id; }
+        }
+        regFigMerken(); save(); zuDlg(); toast(st.chr.name + ' gärtnert jetzt in ' + REG.n + '.');
+      };
+    });
+  });
+};
+const regFigMaybe = () => {
+  if (typeof window === 'undefined' || typeof dlg === 'undefined' || window.__testAlles || !isCozy() || st.tour !== 1 || tourI >= 0 || dlg.open || !st.figs || !st.figs.length) return;
+  PROFILE.regFig = PROFILE.regFig || {};
+  if (PROFILE.regFig[REGK]) return;
+  PROFILE.regFig[REGK] = st.figId || 1;
+  setTimeout(() => { if (!dlg.open && tourI < 0) regFigDialog(); }, 1600);
+};
+if (typeof window !== 'undefined' && typeof setTimeout === 'function') setTimeout(() => { if (typeof ACT !== 'undefined') ACT.regFig = () => regFigDialog(); regFigMaybe(); }, 200);
 const UNLOCKS = {};
 const unlockReg = (id, def) => {
   UNLOCKS[id] = Object.assign({ id, cat: 'deko', label: id, hint: '', defaultFree: true }, def || {});
@@ -5859,10 +5895,10 @@ wege: [
   },
   props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.kohle, TOPF.schieferblau, TOPF.bronze], scareHats: [TOPF.stroh, TOPF.schieferblau] },
   feste: [
-    { d: 1, n: 'Shōgatsu (Neujahr)', bau: ['laternen'], farben: ['zinnober', 'schnee'], t: 'Stilles Neujahr im Schnee. Die Vorräte aus dem Herbst liegen sicher im Haus.', vor: 'もうすぐお正月。', say: 'あけましておめでとう！' },
+    { d: 1, n: 'Shōgatsu (Neujahr)', bau: ['kadomatsu', 'laternen'], farben: ['zinnober', 'schnee'], t: 'Stilles Neujahr im Schnee. Die Vorräte aus dem Herbst liegen sicher im Haus.', vor: 'もうすぐお正月。', say: 'あけましておめでとう！' },
     { d: 34, n: 'Setsubun', bau: ['sterne'], farben: ['ocker', 'papier'], t: 'Der Tag vor dem Frühlingsanfang: man wirft geröstete Sojabohnen und wünscht sich ein gutes Jahr.', vor: 'もうすぐ節分だね。', say: '福は内！' },
     { d: 105, n: 'Hanami (Kirschblüte)', gross: true, bild: 'block', bau: ['wimpel', 'laternen'], farben: ['kirschbluete', 'schnee', 'zinnober'], kleid: { n: 'Festjacke', an: { over: 'hanten', pattern: 'uni' } }, t: 'Wenn der Schnee endlich schmilzt, blühen die Kirschen (sakura-zensen). Für die Landwirtschaft in Tōhoku zeigt die Blüte: der Boden erwärmt sich, frühe Bestäuber fliegen, und die Frühjahrssaat kann beginnen.', vor: '桜がもうすぐ咲くよ。', say: 'お花見日和だね！', dank: '春のごちそうだね。' },
-    { d: 188, n: 'Tanabata', bau: ['wimpel'], farben: ['indigo', 'kirschbluete', 'ocker', 'schnee'], t: 'Das Sternenfest im Juli: bunte Papierstreifen mit Wünschen hängen im Wind.', vor: 'もうすぐ七夕。願い事、書いた？', say: '今夜、天の川が見えるかな。' },
+    { d: 188, n: 'Tanabata', bau: ['tanabata'], farben: ['indigo', 'kirschbluete', 'ocker', 'schnee'], t: 'Das Sternenfest im Juli: bunte Papierstreifen mit Wünschen hängen im Wind.', vor: 'もうすぐ七夕。願い事、書いた？', say: '今夜、天の川が見えるかな。' },
     { d: 227, n: 'Obon', gross: true, bau: ['laternen', 'tafel'], farben: ['zinnober', 'ocker', 'papier'], feuerwerk: true, kleid: { n: 'Festjacke', an: { over: 'hanten', pattern: 'uni' } }, t: 'Mittsommer in Tōhoku: Abends leuchten Laternen am Bach, und man erinnert sich bei gemeinsamem Essen an die Familie.', vor: 'もうすぐお盆。提灯の準備をしよう。', say: 'いい夏の夜だね。', dank: 'みんなで食べるとおいしいね。' },
     { d: 263, n: 'Tsukimi (Mondfest)', bau: ['laternen'], farben: ['ocker', 'papier'], t: 'Die klare Herbstnacht lädt zum Mondschauen mit Taro und Tee ein.', vor: 'もうすぐお月見だね。', say: '月がきれいだね。' }
   ],
@@ -6476,7 +6512,7 @@ wege: [
     { d: 78, n: 'San Giuseppe', bau: ['wimpel'], farben: ['ocker', 'terrakotta', 'maigruen'], t: 'Frühlingsanfang in Ligurien: die dicken Bohnen stehen schon in Blüte.', vor: 'Tra poco è San Giuseppe.', say: 'Che bella primavera sulle fasce!' },
     { d: 175, n: 'San Giovanni', gross: true, bild: 'block', bau: ['laternen', 'wimpel'], farben: ['ocker', 'zinnober', 'waldgruen'], kleid: { n: 'Sonntagshemd', an: { topArt: 'hemd', pattern: 'uni', pants: 'hose', hat: 'keiner', extra: 'keins' } }, t: 'Der längste Tag des Jahres über dem Meer. Man sammelt Kräuter im Morgentau und isst spät unter den Oliven.', vor: 'San Giovanni arriva! Preparate le erbe.', say: 'Buon San Giovanni a tutti!', dank: 'Un profumo d’estate!' },
     { d: 227, n: 'Ferragosto', gross: true, bau: ['tafel', 'melonen'], farben: ['zinnober', 'schnee', 'meer'], feuerwerk: true, kleid: { n: 'Sommerhemd', an: { topArt: 'hemd', pattern: 'uni', pants: 'hose', hat: 'stroh', extra: 'halstuch' } }, t: 'Hochsommer: alle sitzen im Schatten der Pergola, teilen Focaccia und Wassermelone und schauen aufs Feuerwerk.', vor: 'Tra poco è Ferragosto. Metti in fresco il melone!', say: 'Buon Ferragosto!', dank: 'Che tavola bellissima!' },
-    { d: 288, n: 'Vendemmia', bau: ['kuerbisse'], farben: ['terrakotta', 'ocker', 'holz'], t: 'Herbstzeit auf den Terrassen: die Trauben und Oliven reifen, die Abende werden frisch.', vor: 'Si avvicina il raccolto d’autunno.', say: 'Buon raccolto!' },
+    { d: 288, n: 'Vendemmia', bau: ['kuerbisse'], gesicht: false, farben: ['terrakotta', 'ocker', 'holz'], t: 'Herbstzeit auf den Terrassen: die Trauben und Oliven reifen, die Abende werden frisch.', vor: 'Si avvicina il raccolto d’autunno.', say: 'Buon raccolto!' },
     { d: 305, n: 'Castagnata', bau: ['laternen'], farben: ['terrakotta', 'bronze'], t: 'Im November röstet man Kastanien in den Bergen hinter dem Dorf.', vor: 'Presto si fanno le castagne.', say: 'Che buone le caldarroste!' }
   ],
   geschichte: {
@@ -7614,7 +7650,7 @@ wege: [
     { d: 6, n: 'Dreikönig', bau: ['sterne'], farben: ['ocker', 'papier'], t: 'An Dreikönig hängen Papiersterne am Zaun, und man schaut, wie das neue Gartenjahr wird.', vor: 'Bald ist Dreikönig, hol die Sterne raus.', say: 'Segen fürs neue Gartenjahr!' },
     { d: 102, n: 'Osterzeit im Garten', bau: ['wimpel'], farben: ['ocker', 'maigruen', 'schnee'], t: 'Der Frühling ist da. Bunte Bänder flattern am Zaun, und die ersten Radieschen keimen.', vor: 'Bald ist Ostern, die ersten Beete werden grün.', say: 'Frohe Ostern im Stückle!' },
     { d: 175, n: 'Johannistag', gross: true, bild: 'block', bau: ['laternen', 'wimpel'], farben: ['ocker', 'zinnober', 'waldgruen'], kleid: { n: 'Sonntagshemd', an: { topArt: 'hemd', pattern: 'uni', pants: 'hose', hat: 'keiner', extra: 'keins' } }, t: 'Sommersonnenwende: Nach Johanni sticht man keinen Spargel mehr und pflanzt keinen Rhabarber. Abends leuchten Laternen am Zaun.', vor: 'Bald ist Johanni. Letzte Spargelzeit!', say: 'Schöner Johannisabend heute.', dank: 'Das schmeckt nach richtigem Sommer!' },
-    { d: 277, n: 'Erntedank', gross: true, bau: ['tafel', 'kuerbisse'], farben: ['terrakotta', 'ocker', 'holz'], kleid: { n: 'Sonntagshemd', an: { topArt: 'hemd', pattern: 'uni', pants: 'hose', hat: 'keiner', extra: 'keins' } }, t: 'Kürbisse, Äpfel und eingekochte Gläser stehen auf dem Tisch. Das Stückle hat uns durchs Jahr getragen.', vor: 'Bald ist Erntedank. Hol die Kürbisse!', say: 'Schau mal, was alles gewachsen ist.', dank: 'Ein gutes Jahr fürs Stückle.' },
+    { d: 277, n: 'Erntedank', gross: true, bau: ['tafel', 'kuerbisse'], gesicht: false, farben: ['terrakotta', 'ocker', 'holz'], kleid: { n: 'Sonntagshemd', an: { topArt: 'hemd', pattern: 'uni', pants: 'hose', hat: 'keiner', extra: 'keins' } }, t: 'Kürbisse, Äpfel und eingekochte Gläser stehen auf dem Tisch. Das Stückle hat uns durchs Jahr getragen.', vor: 'Bald ist Erntedank. Hol die Kürbisse!', say: 'Schau mal, was alles gewachsen ist.', dank: 'Ein gutes Jahr fürs Stückle.' },
     { d: 315, n: 'Martinstag', bau: ['laternen'], farben: ['ocker', 'terrakotta'], t: 'Abends ziehen Kinder mit Laternen den Weg entlang. Am Zaun brennt ein warmes Licht.', vor: 'Bald ist St. Martin, die Laternen warten.', say: 'Laterne, Laterne, Sonne, Mond und Sterne.' },
     { d: 365, n: 'Silvester', bau: ['sterne'], farben: ['ocker', 'schnee'], feuerwerk: true, t: 'Das Jahr geht zu Ende. Im Beet schläft der Boden unter Laub und Frost.', vor: 'Bald ist Jahreswechsel. Gut abdecken!', say: 'Einen guten Rutsch ins neue Gartenjahr!' }
   ],
@@ -8308,7 +8344,7 @@ wege: [
     { d: 112, n: 'Huey Tozoztli', t: 'Junge Maispflanzen stehen geschmückt in jedem Haus, und das Saatgut für dieses Jahr wird gesegnet.', say: 'Ye huitz in centli!' },
     { d: 157, n: 'Etzalcualiztli, das Fest des Maisbreis', gross: true, bild: 'block', bau: ['tafel', 'wimpel'], farben: ['ocker', 'waldgruen', 'zinnober'], kleid: { n: 'Festhemd', an: { topArt: 'hemd', pattern: 'uni', extra: 'halstuch' } }, t: 'Der Regen ist da. In jedem Haus kocht Etzalli, ein Brei aus Mais und Bohnen, und man teilt ihn mit allen, die vorbeikommen.', say: 'Xihualhuian, titlacuazque!', dank: 'Tlazohcamati! Cenca huelic.' },
     { d: 205, n: 'Tlaxochimaco, das Blumenfest', gross: true, bau: ['wimpel', 'laternen'], farben: ['terrakotta', 'ocker', 'zinnober'], kleid: { n: 'Festhemd', an: { topArt: 'hemd', pattern: 'uni', extra: 'halstuch' } }, t: 'Alle sammeln Blumen von den Feldern und binden lange Girlanden.', say: 'Cenca miec in xochitl!', dank: 'Cualli in xochitl!' },
-    { d: 296, n: 'Tepeilhuitl, das Fest der Berge', bau: ['kuerbisse'], farben: ['terrakotta', 'ocker'], t: 'Aus Amaranthteig entstehen kleine Berge. Am Ende werden sie gemeinsam aufgegessen.', say: 'Huelic in huauhtli!' }
+    { d: 296, n: 'Tepeilhuitl, das Fest der Berge', bau: ['kuerbisse'], gesicht: false, farben: ['terrakotta', 'ocker'], t: 'Aus Amaranthteig entstehen kleine Berge. Am Ende werden sie gemeinsam aufgegessen.', say: 'Huelic in huauhtli!' }
   ],
   geschichte: {
     n: 'Die Chinampa trägt durchs ganze Jahr', ende: 'Etzalcualiztli', fertig: 'Der Streifen nährt die Nachbarschaft', warte: 'Der Boden ist reich und feucht. Zu Etzalcualiztli teilen wir das Mais-Bohnen-Essen.',
@@ -17944,7 +17980,9 @@ const FESTBAU = kat('FESTBAU', {
   torbogen: (T, A) => { [-1, 1].forEach((s) => { T.rund(0.05, 0.06, 2.5, 8, TOPF.meer, A.tor + s * 0.78, 1.25, A.z); T.geo(new THREE.SphereGeometry(0.09, 10, 8), TOPF.ocker, A.tor + s * 0.78, 2.54, A.z); }); T.kasten(1.9, 0.44, 0.05, TOPF.zinnober, A.tor, 2.26, A.z); for (let i = 0; i < 7; i++) { const a = Math.PI * (i + 0.5) / 7; T.stab([A.tor + Math.cos(a) * 0.3, 2.48 + Math.sin(a) * 0.3, A.z], [A.tor + Math.cos(a) * 0.46, 2.48 + Math.sin(a) * 0.46, A.z], 0.025, TOPF.ocker, 5); } T.geo(new THREE.CylinderGeometry(0.25, 0.25, 0.05, 18, 1, false, -Math.PI / 2, Math.PI), TOPF.ocker, A.tor, 2.48, A.z, Math.PI / 2, 0, Math.PI); T.bild(1.8, 0.36, TOPF.zinnober, (GARD.name || REG.gardenName || REG.n).slice(0, 20), TOPF.schnee, A.tor, 2.26, A.z + 0.03); },
   holzbaenke: (T, A) => { const x = A.tisch + A.s * 1.9, z = A.z + 0.42; T.kasten(1.25, 0.05, 0.34, TOPF.holz, x, A.y + 0.42, z); [-0.46, 0.46].forEach((dx) => T.kasten(0.08, 0.4, 0.28, TOPF.dunkelholz, x + dx, A.y + 0.2, z)); T.kasten(0.42, 0.04, 0.32, TOPF.holz, x + A.s * 0.95, A.y + 0.36, z + 0.1); [-0.14, 0.14].forEach((dx) => T.kasten(0.06, 0.34, 0.24, TOPF.dunkelholz, x + A.s * 0.95 + dx, A.y + 0.17, z + 0.1)); },
   holzkisten: (T, A, W) => { const d = Math.floor(st.day), gruen = d > jt(85, 's') && d < jt(325, 'a'), bunt = d > jt(120, 's') && d < jt(305, 'a'), C = festFarben(W, ['kirschbluete', 'schnee', 'ocker', 'indigo']), K = ['holz', 'dunkelholz']; let i = 0; for (let x = A.x0 + 0.45; x < A.x1 - 0.25; x += 1.25) { if (Math.abs(x - A.tor) < 1.1 || Math.abs(x - A.tisch - A.s * 1.4) < 1.8) continue; const z = A.z + 0.22, r = zufall(i * 91 + 3); T.kasten(0.8, 0.24, 0.26, TOPF[K[i % 2]], x, A.y + 0.12, z); T.kasten(0.74, 0.02, 0.2, TOPF.dunkelholz, x, A.y + 0.245, z); if (gruen) for (let q = 0; q < 8; q++) { const bx = x + (r() - 0.5) * 0.66, bz = z + (r() - 0.5) * 0.16, h = 0.12 + r() * 0.14; T.geo(new THREE.DodecahedronGeometry(0.055, 0), q % 2 ? TOPF.waldgruen : TOPF.maigruen, bx, A.y + 0.26 + h * 0.5, bz); if (bunt) T.geo(new THREE.DodecahedronGeometry(0.04, 0), C[(q + i) % C.length], bx, A.y + 0.3 + h, bz); } i++; } },
-  holzbogen: (T, A, W) => { const C = festFarben(W, ['dunkelholz', 'holz', 'schiefer']); [-1, 1].forEach((s) => { T.kasten(0.16, 0.22, 0.16, C[2] || TOPF.schiefer, A.tor + s * 0.82, A.y + 0.11, A.z); T.rund(0.055, 0.068, 2.38, 8, C[0], A.tor + s * 0.82, A.y + 1.38, A.z); }); T.kasten(2.15, 0.11, 0.12, C[0], A.tor, A.y + 2.52, A.z); T.kasten(1.9, 0.075, 0.08, C[1] || C[0], A.tor, A.y + 2.18, A.z); T.bild(1.5, 0.28, C[0], (GARD.name || REG.gardenName || REG.n).slice(0, 18), TOPF.papier, A.tor, A.y + 2.35, A.z + 0.05); }
+  holzbogen: (T, A, W) => { const C = festFarben(W, ['dunkelholz', 'holz', 'schiefer']); [-1, 1].forEach((s) => { T.kasten(0.16, 0.22, 0.16, C[2] || TOPF.schiefer, A.tor + s * 0.82, A.y + 0.11, A.z); T.rund(0.055, 0.068, 2.38, 8, C[0], A.tor + s * 0.82, A.y + 1.38, A.z); }); T.kasten(2.15, 0.11, 0.12, C[0], A.tor, A.y + 2.52, A.z); T.kasten(1.9, 0.075, 0.08, C[1] || C[0], A.tor, A.y + 2.18, A.z); T.bild(1.5, 0.28, C[0], (GARD.name || REG.gardenName || REG.n).slice(0, 18), TOPF.papier, A.tor, A.y + 2.35, A.z + 0.05); },
+  tanabata: (T, A, W) => { const C = festFarben(W, ['indigo', 'kirschbluete', 'ocker', 'schnee']), x = A.tor + A.s * 1.15, z = A.vorn - 0.15; T.rund(0.032, 0.045, 2.45, 6, TOPF.maigruen, x, A.y + 1.22, z, 0, 0, 0.05); [[-0.45, 1.55], [0.42, 1.82], [-0.36, 2.08], [0.32, 2.28]].forEach(([dx, y], i) => { T.stab([x, y - 0.12, z], [x + dx, y + 0.18, z + (i % 2 ? 0.08 : -0.06)], 0.012, TOPF.waldgruen, 4); [0.45, 0.78, 1].forEach((u, k) => { const px = x + dx * u, py = y - 0.12 + 0.3 * u; T.kasten(0.065, 0.2, 0.008, C[(i + k) % C.length], px, py - 0.14, z + (i % 2 ? 0.08 : -0.06) * u, 0, 0.2 * (k - 1), 0); }); }); },
+  kadomatsu: (T, A) => { [-1.05, 1.05].forEach((dx) => { const x = A.tor + dx, z = A.vorn - 0.18; T.rund(0.18, 0.16, 0.34, 8, TOPF.stroh, x, A.y + 0.17, z); [[-0.06, 0.56, 0], [0.05, 0.48, 0.02], [0, 0.66, -0.03]].forEach(([ox, h, oz]) => T.rund(0.032, 0.035, h, 6, TOPF.maigruen, x + ox, A.y + 0.3 + h / 2, z + oz)); T.geo(new THREE.DodecahedronGeometry(0.14, 0), TOPF.waldgruen, x, A.y + 0.38, z + 0.04); }); }
 });
 const tafelBau = (T, F, C) => {
   const y = F.y, h = y + 0.76; T.kasten(F.l, 0.04, 0.7, TOPF.papier, F.x, y + 0.74, F.z); [-1, 1].forEach((s) => T.kasten(F.l, 0.2, 0.012, C[0], F.x, y + 0.64, F.z + s * 0.35)); [-1, 1].forEach((s) => [-1, 1].forEach((q) => T.kasten(0.05, 0.72, 0.05, TOPF.holz, F.x + s * (F.l / 2 - 0.2), y + 0.36, F.z + q * 0.26)));
@@ -19843,8 +19881,15 @@ const GEFAESS = kat('GEFAESS', {
   tragnetz: { n: 'Tragnetz aus Agavenfaser', form: 'sack', c: 'stroh', hinten: [['M5 12C7 1 25 1 27 12', 'bronze', 1.6]], teile: [['M5 11c-3 8 2 16 11 16s14-8 11-16z', 'bronze'], ['M5 12l14 14.500M10 11l14 13M17 11l10 9M27 12L13 26.500M22 11L8 24M15 11L5 20', 'papier', 1.1], ['M5 11.300h22', 'papier', 1.8]] }
 });
 const gefaessArt = (baum) => { const G = REG.gefaess || {}; return GEFAESS[baum && G.baum || G.beet] ? baum && G.baum || G.beet : 'weidenkorb'; };
+const gefaessFuer = (k, baum) => {
+  if (baum || !k) return gefaessArt(baum);
+  const f = typeof FAM !== 'undefined' ? FAM[k] || '' : '';
+  if (/^(K|G|P|SW|TA|ZW|SN)$/.test(k) || /Lauch|Kartoffel|Wurzel/.test(f)) return (REG.gefaess && REG.gefaess.baum === 'tragnetz') ? 'tragnetz' : 'sack';
+  if (/^(T|A|Z|CU|SQ|ME)$/.test(k) || /Nachtschatten|Kürbis/.test(f)) return gefaessArt(true) === 'weidenkorb' ? 'holzkiste' : gefaessArt(true);
+  return gefaessArt(false);
+};
 const gefTeil = ([d, c, w]) => '<path d="' + d + '" ' + (w ? 'fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="' + w + '" stroke="' : 'fill="') + TOPF[c] + '"/>';
-const basketSVG = (col, baum) => { const G = GEFAESS[gefaessArt(baum)]; return '<svg viewBox="0 0 32 28" width="30" height="26" aria-hidden="true">' + (G.hinten || []).map(gefTeil).join('') + '<circle cx="11" cy="9" r="4.5" fill="' + col + '"/><circle cx="18" cy="7.5" r="4.5" fill="' + col + '"/><circle cx="23" cy="10" r="4" fill="' + col + '" opacity=".85"/>' + G.teile.map(gefTeil).join('') + '</svg>'; };
+const basketSVG = (col, baum, k) => { const G = GEFAESS[gefaessFuer(k, baum)]; return '<svg viewBox="0 0 32 28" width="30" height="26" aria-hidden="true">' + (G.hinten || []).map(gefTeil).join('') + '<circle cx="11" cy="9" r="4.5" fill="' + col + '"/><circle cx="18" cy="7.5" r="4.5" fill="' + col + '"/><circle cx="23" cy="10" r="4" fill="' + col + '" opacity=".85"/>' + G.teile.map(gefTeil).join('') + '</svg>'; };
 const gefaessMalen = (g, art, x, y, s, F) => {
   const G = GEFAESS[art] || GEFAESS.weidenkorb, zug = ([d, c, w]) => { const p = new Path2D(d); if (w) { g.strokeStyle = TOPF[c]; g.lineWidth = w; g.stroke(p); } else { g.fillStyle = TOPF[c]; g.fill(p); } };
   g.save(); g.translate(x - 16 * s, y - 11 * s); g.scale(s, s); g.lineCap = g.lineJoin = 'round'; (G.hinten || []).forEach(zug);
@@ -21140,7 +21185,7 @@ const czPickShow = (b, k, from) => {
   const pos = from || { x: b.x, z: b.z }, cols = Object.keys(got).map((x) => COL[x] || MOEBS.ballStandard);
   if (!isT) bedPop(b);
   flyFruit(pos.x, isT ? 1.4 : b.h + 0.15, pos.z, cols, Math.min(9, 3 + Math.round(kg0 * (isT ? 0.6 : 1.5)))); pling();
-  figDo(from || (isT ? treeSpot(b) : bedSpot(b)), 'basket', pickSay(kg0, r), '<span class="fxB">' + basketSVG(cols[0], isT) + '</span>' + fxWort(Object.keys(got).length === 1 ? kg(kg0) + ' kg ' + nmK(Object.keys(got)[0]) : kg(kg0) + ' kg geerntet'), isT ? 'Tpick' : undefined);
+  figDo(from || (isT ? treeSpot(b) : bedSpot(b)), 'basket', pickSay(kg0, r), '<span class="fxB">' + basketSVG(cols[0], isT, Object.keys(got)[0]) + '</span>' + fxWort(Object.keys(got).length === 1 ? kg(kg0) + ' kg ' + nmK(Object.keys(got)[0]) : kg(kg0) + ' kg geerntet'), isT ? 'Tpick' : undefined);
   wishHarvest(got);
   Object.entries(got).forEach(([x, v]) => { const pr = st.rec[x]; if (pr && pr >= 0.3 && v > pr + 0.1) toast('Rekord: ' + kg(v) + ' kg ' + nmK(x) + ' auf einmal!'); if (!pr || v > pr) st.rec[x] = +v.toFixed(2); });
   updKorb(); save();
@@ -22320,33 +22365,54 @@ const eveTick = (t, dt) => {
   if (fon && Math.random() < dt * 3 && typeof pondRipple === 'function') pondRipple(p.x + (Math.random() - 0.5) * 0.25, p.z + (Math.random() - 0.5) * 0.2);
 };
 const BAUC = STYLE.g('bauten'); // Farben der Bauteile im Stil-Paket (00d-stil-bauten.js)
-CMD.build = (o) => { GARD.build = sanBuild(Object.assign({}, o, { y: st.year, d: today() })); if (!GARD.build) delete GARD.build; buildKey = ''; resim(); };
-CMD.craft = (item) => { if (!CRAFT[item] || !(GARD.ups && GARD.ups.bench) || GARD.build) return; CMD.build({ k: 'craft', item, steps: CRAFT[item].steps }); };
-CMD.buildStop = () => { if (GARD.build && GARD.build.mat) matMinus(GARD.build.mat, -1); /* das Material kommt zurück */ delete GARD.build; buildKey = ''; resim(); };
+const BQUEUE_MAX = 4;
+const bqList = () => (Array.isArray(GARD.bqueue) ? GARD.bqueue : []);
+CMD.build = (o) => {
+  const rec = sanBuild(Object.assign({}, o, { y: st.year, d: today() }));
+  if (!rec) { if (!GARD.build) delete GARD.build; buildKey = ''; resim(); return false; }
+  if (GARD.build) {
+    if (bqList().length >= BQUEUE_MAX) { toast('Die Bauliste ist voll (höchstens ' + BQUEUE_MAX + ' vorgemerkte Bauten).'); return false; }
+    GARD.bqueue = bqList().concat([rec]);
+    toast('Als Nächstes vorgemerkt: ' + buildName(rec) + '. ' + bauFrei() + '.');
+    resim(); return true;
+  }
+  GARD.build = rec; buildKey = ''; resim(); return true;
+};
+CMD.craft = (item) => { if (!CRAFT[item] || !(GARD.ups && GARD.ups.bench)) return; CMD.build({ k: 'craft', item, steps: CRAFT[item].steps }); };
+CMD.buildStop = () => { if (GARD.build && GARD.build.mat) matMinus(GARD.build.mat, -1); /* das Material kommt zurück */ delete GARD.build; buildKey = ''; const nx = bqList().shift(); if (nx) { GARD.bqueue.shift(); if (!GARD.bqueue.length) delete GARD.bqueue; GARD.build = sanBuild(Object.assign({}, nx, { y: st.year, d: today() })); } resim(); };
+CMD.bqDel = (i) => { const L = bqList(); if (i < 0 || i >= L.length) return; const [rem] = L.splice(i, 1); if (rem && rem.mat) matMinus(rem.mat, -1); if (!L.length) delete GARD.bqueue; toast('Aus der Bauliste gestrichen: ' + buildName(rem)); resim(); };
+CMD.bqUp = (i) => { const L = bqList(); if (i <= 0 || i >= L.length) return; const [it] = L.splice(i, 1); L.unshift(it); resim(); };
 CMD.ups = (u) => { const o = sanUps(u); if (Object.keys(o).length) GARD.ups = o; else delete GARD.ups; placeProps(); resim(); };
 CMD.hose = (v) => { if (v === 'tonne' && hahnOn()) GARD.hose = 'tonne'; else delete GARD.hose; resim(); };
 const buildName = (B) => (B.k === 'steg' ? 'Brücke über den Kanal' : B.k === 'platz' ? REG.vorrat.platz[B.art][0] : B.k === 'tisch' ? TISCHG[B.s].n + ' am Zaun' : B.k === 'deko' ? dekoBauName(B) : B.k === 'wand' ? 'Wandbild' : B.k === 'hoch' ? hochBauName(B) : B.k === 'robo' ? ROBO[B.robo.k].n : B.k === 'arm' ? armBauName(B) : B.k === 'form' ? formBauName(B) : B.k === 'huelle' ? hBauName(B) : B.k === 'stall' ? NUTZ[B.nutz.k].bau || 'Stall für ' + NUTZ[B.nutz.k].n : B.k === 'land' ? landDef().n : B.k === 'kit' ? 'Umbau ' + SHN().am : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
+const bqStartNext = () => {
+  const L = bqList(); if (!L.length || GARD.build) return;
+  const nx = L.shift(); if (!L.length) delete GARD.bqueue;
+  const rec = sanBuild(Object.assign({}, nx, { y: st.year, d: today() }));
+  if (rec) { GARD.build = rec; buildKey = ''; toast('Nächster Bau gestartet: ' + buildName(rec) + '.'); }
+};
 const buildFinish = () => {
   const B = GARD.build; if (!B) return; const was = buildName(B); delete GARD.build;
   if (B.k !== 'up' || B.on) jourBau(figN() + ' hat gebaut: ' + was + '.', B.k === 'land' ? { x: LAWN.x, z: LAWN.z, w: LAWN.w * 0.8 } : bauOrt(B));
-  if (B.k === 'steg') { buildKey = ''; stegFertig(B); return; }
-  if (B.k === 'deko') { buildKey = ''; dekoFertig(B); return; }
-  if (B.k === 'platz') { buildKey = ''; platzFertig(B); return; }
-  if (B.k === 'tisch') { buildKey = ''; tischFertig(B); return; }
-  if (B.k === 'wand') { buildKey = ''; wandFertig(B); return; }
-  if (B.k === 'hoch') { buildKey = ''; hochFertig(B); return; }
-  if (B.k === 'robo') { buildKey = ''; roboFertig(B.robo); return; }
-  if (B.k === 'arm') { buildKey = ''; armBauFertig(B); return; }
-  if (B.k === 'form') { buildKey = ''; formBauFertig(B); return; }
-  if (B.k === 'huelle') { buildKey = ''; hBauFertig(B); return; }
-  if (B.k === 'stall') { buildKey = ''; nutzEinzug(B.nutz); return; }
-  if (B.k === 'land') { buildKey = ''; landSchritt(); if (isCozy()) say(sayV('build_done'), 3200); return; }
-  if (B.k === 'craft') { const t = B.item === 'nest' ? 'Der Nistkasten ist fertig und hängt am Baum.' : 'Die Vogelscheuche ist fertig. Unter „Bauen“ kannst du sie aufstellen.'; if (B.item === 'nest') CMD.nest(); else { GARD.made = { scare: true }; resim(); } toast(t); if (isCozy()) say(sayV('build_done'), 3200); buildKey = ''; return; }
+  const fin = () => { bqStartNext(); };
+  if (B.k === 'steg') { buildKey = ''; stegFertig(B); fin(); return; }
+  if (B.k === 'deko') { buildKey = ''; dekoFertig(B); fin(); return; }
+  if (B.k === 'platz') { buildKey = ''; platzFertig(B); fin(); return; }
+  if (B.k === 'tisch') { buildKey = ''; tischFertig(B); fin(); return; }
+  if (B.k === 'wand') { buildKey = ''; wandFertig(B); fin(); return; }
+  if (B.k === 'hoch') { buildKey = ''; hochFertig(B); fin(); return; }
+  if (B.k === 'robo') { buildKey = ''; roboFertig(B.robo); fin(); return; }
+  if (B.k === 'arm') { buildKey = ''; armBauFertig(B); fin(); return; }
+  if (B.k === 'form') { buildKey = ''; formBauFertig(B); fin(); return; }
+  if (B.k === 'huelle') { buildKey = ''; hBauFertig(B); fin(); return; }
+  if (B.k === 'stall') { buildKey = ''; nutzEinzug(B.nutz); fin(); return; }
+  if (B.k === 'land') { buildKey = ''; landSchritt(); if (isCozy()) say(sayV('build_done'), 3200); fin(); return; }
+  if (B.k === 'craft') { const t = B.item === 'nest' ? 'Der Nistkasten ist fertig und hängt am Baum.' : 'Die Vogelscheuche ist fertig. Unter „Bauen“ kannst du sie aufstellen.'; if (B.item === 'nest') CMD.nest(); else { GARD.made = { scare: true }; resim(); } toast(t); if (isCozy()) say(sayV('build_done'), 3200); buildKey = ''; fin(); return; }
   if (B.k === 'kit') GARD.shed.kit = B.kit;
   else { const u = Object.assign({}, GARD.ups || {}); if (B.on) u[B.up] = true; else delete u[B.up]; if (Object.keys(u).length) GARD.ups = u; else delete GARD.ups; }
   shedTick(); placeProps(); buildGrid(); resim();
   const t = B.k === 'kit' ? 'Der Umbau ' + SHN().am + ' ist fertig.' : B.on ? UPS[B.up].n + ' ist fertig.' : UPS[B.up].n + ' ist abgebaut.';
-  toast(t); if (isCozy()) say(sayV('build_done'), 3200);
+  toast(t); if (isCozy()) say(sayV('build_done'), 3200); fin();
 };
 let buildKey = '', buildSt = null;
 const buildNow = () => { const B = GARD.build; if (!B) return null; const k = JSON.stringify(B) + '|' + today() + '|' + st.year; if (k !== buildKey) { buildKey = k; buildSt = buildAt(B, today()); } return buildSt; };
@@ -22361,9 +22427,15 @@ const buildTick = () => {
   }
 };
 const bauFrei = () => { const e = GARD.build ? bauStand().eta : 0; return e ? 'Frei ab ' + fmt(Math.min(366, e + 1)) : 'Frei im neuen Jahr'; };
-const bauKnopf = (wort) => (GARD.build ? bauFrei() : wort);
+const bauKnopf = (wort) => (GARD.build ? (bqList().length < BQUEUE_MAX ? 'Danach bauen' : bauFrei()) : wort);
 const bauGrund = () => 'Erst wird die andere Baustelle fertig: ' + buildName(GARD.build) + '. ' + bauFrei() + '.';
-const bauNotiz = () => (GARD.build ? '<div class="bauNotiz"><div class="note"><b>Gerade wird gebaut.</b> ' + esc(buildLine(GARD.build)) + '</div><button class="btn ghost" data-act="baustelle">Zur Baustelle</button></div>' : '');
+const bauNotiz = () => {
+  if (!GARD.build) return '';
+  const L = bqList(), qh = L.length ? '<div class="note"><b>Bauliste (' + L.length + '):</b> ' + L.map((q, i) => esc(buildName(q)) + (i > 0 ? ' <button class="mini" data-act="bqUp" data-i="' + i + '">↑</button>' : '') + ' <button class="mini" data-act="bqDel" data-i="' + i + '">×</button>').join(' · ') + '</div>' : '';
+  return '<div class="bauNotiz"><div class="note"><b>Gerade wird gebaut.</b> ' + esc(buildLine(GARD.build)) + '</div>' + qh + '<button class="btn ghost" data-act="baustelle">Zur Baustelle</button></div>';
+};
+ACT.bqDel = (el) => { CMD.bqDel(+(el && el.dataset ? el.dataset.i : -1)); renderPanel(); };
+ACT.bqUp = (el) => { CMD.bqUp(+(el && el.dataset ? el.dataset.i : -1)); renderPanel(); };
 const bauOrt = (B) => (B.k === 'steg' ? stegOrt(B.steg) : B.k === 'platz' ? shedVorn() : B.k === 'tisch' ? tischOrt() : B.k === 'deko' ? dekoBauOrt(B) : B.k === 'wand' ? wandOrt() : B.k === 'hoch' ? hochBauOrt(B) : B.k === 'robo' ? B.robo : B.k === 'arm' ? armBauOrt(B) : B.k === 'form' ? formBauOrt(B) : B.k === 'huelle' ? hBauOrt(B) : B.k === 'stall' ? B.nutz : B.k === 'land' ? landPlatz() : GARD.shed || shedVorn());
 ACT.baustelle = () => { const B = GARD.build; if (dlg.open) zuDlg(); if (!B) return; if (st.lvl !== 'garden') goGarden(); const o = bauOrt(B); folgePause(); animTo({ tx: o.x, tz: o.z, ppm: fitGarden() * 1.7 }, 700); toast(buildLine(B), null, null, 6000, true); };
 const buildLine = (B) => {
@@ -23105,13 +23177,47 @@ const buildDekoMesh = (o) => {
   g.userData.dekoId = o.id;
   return g;
 };
-const dekoBauNein = (k) => { const D = DEKO_KAT[k]; return !D.schritte ? '' : GARD.build ? bauGrund() : D.einmal && dekoList().some((o) => o.k === k) ? 'Das steht schon im Garten.' : D.kostet && !hochReicht(D.kostet) ? 'Es fehlt Material: ' + matTxt(D.kostet) + ' braucht es, im Vorrat sind ' + matTxt(matVon()) + '.' : ''; };
+const dekoBauNein = (k) => { const D = DEKO_KAT[k]; return !D.schritte ? '' : (GARD.build && bqList().length >= BQUEUE_MAX) ? bauGrund() : D.einmal && (dekoList().some((o) => o.k === k) || (GARD.build && GARD.build.k === 'deko' && GARD.build.deko.k === k) || bqList().some((q) => q.k === 'deko' && q.deko.k === k)) ? 'Das steht schon im Garten oder ist schon geplant.' : D.kostet && !hochReicht(D.kostet) ? 'Es fehlt Material: ' + matTxt(D.kostet) + ' braucht es, im Vorrat sind ' + matTxt(matVon()) + '.' : ''; };
 CMD.dekoBau = (k, x, z, r) => { const D = DEKO_KAT[k]; if (!D || !D.schritte || dekoBauNein(k)) return false; if (D.kostet) matMinus(D.kostet); CMD.build({ k: 'deko', deko: { k, x, z, r: r || 0 }, mat: D.kostet, steps: D.schritte }); buildGrid(); return true; };
 const dekoBauName = (B) => dekoVar(B.deko.k).n, dekoBauOrt = (B) => ({ x: B.deko.x, z: B.deko.z + dekoHalb(B.deko)[1] + 0.35 });
-const dekoFertig = (B) => { CMD.dekoAdd(B.deko.k, B.deko.x, B.deko.z, B.deko.r); buildGrid(); resim(); const v = dekoVar(B.deko.k); if (B.deko.k === 'casita') goal('casita'); toast(v.n + ' ist fertig.'); if (isCozy()) say(sayV('build_done'), 3200); };
+const dekoFertig = (B) => { CMD.dekoAdd(B.deko.k, B.deko.x, B.deko.z, B.deko.r); buildGrid(); resim(); const v = dekoVar(B.deko.k); if (B.deko.k === 'casita') goal('casita'); toast(B.deko.k === 'casita' ? 'Die Casita ist fertig. Hier sitzt ihr jetzt im Trockenen.' : v.n + ' ist fertig.'); if (isCozy()) say(sayV('build_done'), 3200); };
+const dekoBaustelle = (o, bs, B) => {
+  const [hw, hd] = DEKO_KAT[o.k].m, s = DEKO_KAT[o.k].s || 1, w = hw * 2, d = hd * 2, h = o.k === 'casita' ? 2.15 : 1.7;
+  const g = new THREE.Group(), gy = typeof terraceY === 'function' ? terraceY(o.x, o.z) : 0;
+  g.position.set(o.x, o.y != null && o.y > 0 ? Math.max(o.y, gy) : gy, o.z);
+  g.rotation.y = (o.r || 0) * Math.PI / 2;
+  const n = B.steps.length || 1, stp = bs ? bs.step : 0, frac = (stp + 0.5) / n;
+  const add = (geo, m, x, y, z, ry) => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); if (ry) q.rotation.y = ry; g.add(q); return q; };
+  const wood = typeof woodM !== 'undefined' ? woodM : dkMat(TOPF.holz), wood2 = typeof woodD !== 'undefined' ? woodD : dkMat(TOPF.dunkelholz);
+  const met = typeof metM !== 'undefined' ? metM : dkMat(TOPF.schiefer), tarp = typeof tarpM !== 'undefined' ? tarpM : dkMat(TOPF.papier);
+  const brick = dkMat(typeof BAUC !== 'undefined' ? BAUC.ziegel : TOPF.terrakotta);
+  add(new THREE.BoxGeometry(w + 0.16, 0.16, d + 0.16), brick, 0, 0.08, 0);
+  for (let i = 0; i < 3; i++) add(new THREE.BoxGeometry(Math.min(0.9, w * 0.6), 0.06, 0.14), i % 2 ? wood2 : wood, -hw - 0.22, 0.04 + i * 0.065, 0, 0.08 * (i - 1));
+  if (frac < 0.72) {
+    const ph = frac < 0.35 ? h * 0.45 : h;
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => add(new THREE.BoxGeometry(0.12, ph, 0.12), wood, a * (hw - 0.08), ph / 2 + 0.16, b * (hd - 0.08)));
+    if (frac >= 0.35) {
+      add(new THREE.BoxGeometry(w - 0.16, h * 0.6, 0.08), wood2, 0, 0.16 + h * 0.3, -hd + 0.08);
+      add(new THREE.BoxGeometry(0.08, h * 0.6, d - 0.16), wood2, -hw + 0.08, 0.16 + h * 0.3, 0);
+      add(new THREE.BoxGeometry(0.08, h * 0.6, d - 0.16), wood2, hw - 0.08, 0.16 + h * 0.3, 0);
+    }
+  } else {
+    const m = buildDekoMesh(o); if (m) { m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); m.scale.setScalar(s); g.add(m); }
+  }
+  const ox = hw + 0.38, oz = hd + 0.38, top = h + 0.55;
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => add(new THREE.CylinderGeometry(0.025, 0.025, top, 6), met, a * ox, top / 2, b * oz));
+  const ly = frac < 0.35 ? h * 0.42 : h * 0.58;
+  add(new THREE.BoxGeometry(2 * ox, 0.04, 0.28), wood, 0, ly, oz);
+  add(new THREE.BoxGeometry(0.28, 0.04, 2 * oz), wood, ox, ly, 0);
+  add(new THREE.BoxGeometry(2 * ox, 0.025, 0.025), met, 0, ly + 0.48, oz);
+  if (frac >= 0.45 && frac < 0.72) {
+    const tp = add(new THREE.BoxGeometry(2 * ox, 0.015, 2 * oz), tarp, 0, top, 0); tp.rotation.z = 0.04;
+  }
+  return g;
+};
 const updDeko = () => {
   const list = dekoList();
-  const B = GARD.build && GARD.build.k === 'deko' ? GARD.build : null, bs = B ? buildNow() : null, stufe = bs ? (bs.step + 0.6) / B.steps.length : 0;
+  const B = GARD.build && GARD.build.k === 'deko' ? GARD.build : null, bs = B ? buildNow() : null;
   const key = JSON.stringify(list) + (B ? JSON.stringify(B.deko) + bs.step : '') + '|' + (typeof st !== 'undefined' ? st.roots : 0) + '|' + list.map((o) => (o.k === 'kuebel' && OBST[o.tree] ? Object.values(topfBaum(o.tree, Math.floor(st.day))).join() : '')).join('');
   if (key === dekoKey) return;
   dekoKey = key;
@@ -23122,7 +23228,7 @@ const updDeko = () => {
     const m = buildDekoMesh(o);
     if (m) { dekoG.add(m); dekoMeshes.set(o.id, m); }
   });
-  if (B) { const m = buildDekoMesh(B.deko); if (m) { m.scale.y *= Math.min(0.92, stufe); dekoG.add(m); } } // wächst mit jedem Schritt
+  if (B) dekoG.add(dekoBaustelle(B.deko, bs, B));
 };
 
 const dekoHalb = (o) => { const [w, d] = DEKO_KAT[o.k].m; return (o.r || 0) % 2 ? [d, w] : [w, d]; };
@@ -23236,14 +23342,17 @@ const openDekoObj = (id) => {
           ts.forEach((tk) => { const sp = typeof OBST !== 'undefined' && OBST[tk]; if (sp) acts.push(['dtree:' + tk, (cur.tree === tk ? '✓ ' : '') + sp.n + ' setzen', true]); });
           if (cur.tree) acts.push(['dtree:', 'Bäumchen entfernen', true]);
         }
+        if (cur.k === 'casita' && isCozy()) acts.push(['dcasita', 'Hinsetzen', true]);
         acts.push(['drot', 'Drehen', true], ['dmove', 'Verschieben', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
         const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
+        const casInfo = cur.k === 'casita' ? ' Schützt vor Regen und Sonne, das Blechdach sammelt Regenwasser für die Fässer. Abends brennt Licht auf der Veranda.' : '';
         const zugestellt = isCozy() && (SITZBANK.includes(cur.k) || cur.k === 'plastikstuhl' || cur.k === 'monobloc') && !dekoSitz(cur) ? ' Davor ist kein Platz frei, deshalb kann sich hier niemand hinsetzen.' : '';
-        return { t: cv.n, i: cv.desc + curTree + zugestellt, a: acts.filter((q) => !DEKO_KAT[cv.k].einmal || q[0] !== 'dcat') };
+        return { t: cv.n, i: cv.desc + casInfo + curTree + zugestellt, a: acts.filter((q) => !DEKO_KAT[cv.k].einmal || q[0] !== 'dcat') };
       },
       run: (a) => {
         const cur = dekoById(id); if (!cur) return;
         if (a === 'dsit') { objClose(); if (!CMD.sitz(id)) toast('Gerade kommt die Figur dort nicht hin.'); return; }
+        if (a === 'dcasita') { objClose(); const s = typeof RASTSPOT !== 'undefined' && RASTSPOT.casita ? RASTSPOT.casita() : null; if (s && typeof figDo === 'function') figDo(s, 'idle', sayV('deko'), heart); else toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dspass') { objClose(); if (!CMD.spass('dusche')) toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'ddampf') { objClose(); if (!CMD.spass('dampf')) toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dvorrat') { objClose(); haltDialog(); return; }

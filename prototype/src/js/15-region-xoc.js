@@ -111,7 +111,7 @@ wege: [
     { d: 112, n: 'Huey Tozoztli', t: 'Junge Maispflanzen stehen geschmückt in jedem Haus, und das Saatgut für dieses Jahr wird gesegnet.', say: 'Ye huitz in centli!' },
     { d: 157, n: 'Etzalcualiztli, das Fest des Maisbreis', gross: true, bild: 'block', bau: ['tafel', 'wimpel'], farben: ['ocker', 'waldgruen', 'zinnober'], kleid: { n: 'Festhemd', an: { topArt: 'hemd', pattern: 'uni', extra: 'halstuch' } }, t: 'Der Regen ist da. In jedem Haus kocht Etzalli, ein Brei aus Mais und Bohnen, und man teilt ihn mit allen, die vorbeikommen.', say: 'Xihualhuian, titlacuazque!', dank: 'Tlazohcamati! Cenca huelic.' },
     { d: 205, n: 'Tlaxochimaco, das Blumenfest', gross: true, bau: ['wimpel', 'laternen'], farben: ['terrakotta', 'ocker', 'zinnober'], kleid: { n: 'Festhemd', an: { topArt: 'hemd', pattern: 'uni', extra: 'halstuch' } }, t: 'Alle sammeln Blumen von den Feldern und binden lange Girlanden.', say: 'Cenca miec in xochitl!', dank: 'Cualli in xochitl!' },
-    { d: 296, n: 'Tepeilhuitl, das Fest der Berge', bau: ['kuerbisse'], farben: ['terrakotta', 'ocker'], t: 'Aus Amaranthteig entstehen kleine Berge. Am Ende werden sie gemeinsam aufgegessen.', say: 'Huelic in huauhtli!' }
+    { d: 296, n: 'Tepeilhuitl, das Fest der Berge', bau: ['kuerbisse'], gesicht: false, farben: ['terrakotta', 'ocker'], t: 'Aus Amaranthteig entstehen kleine Berge. Am Ende werden sie gemeinsam aufgegessen.', say: 'Huelic in huauhtli!' }
   ],
   geschichte: {
     n: 'Die Chinampa trägt durchs ganze Jahr', ende: 'Etzalcualiztli', fertig: 'Der Streifen nährt die Nachbarschaft', warte: 'Der Boden ist reich und feucht. Zu Etzalcualiztli teilen wir das Mais-Bohnen-Essen.',

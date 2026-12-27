@@ -213,10 +213,10 @@ wege: [
   },
   props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.kohle, TOPF.schieferblau, TOPF.bronze], scareHats: [TOPF.stroh, TOPF.schieferblau] },
   feste: [
-    { d: 1, n: 'Shōgatsu (Neujahr)', bau: ['laternen'], farben: ['zinnober', 'schnee'], t: 'Stilles Neujahr im Schnee. Die Vorräte aus dem Herbst liegen sicher im Haus.', vor: 'もうすぐお正月。', say: 'あけましておめでとう！' },
+    { d: 1, n: 'Shōgatsu (Neujahr)', bau: ['kadomatsu', 'laternen'], farben: ['zinnober', 'schnee'], t: 'Stilles Neujahr im Schnee. Die Vorräte aus dem Herbst liegen sicher im Haus.', vor: 'もうすぐお正月。', say: 'あけましておめでとう！' },
     { d: 34, n: 'Setsubun', bau: ['sterne'], farben: ['ocker', 'papier'], t: 'Der Tag vor dem Frühlingsanfang: man wirft geröstete Sojabohnen und wünscht sich ein gutes Jahr.', vor: 'もうすぐ節分だね。', say: '福は内！' },
     { d: 105, n: 'Hanami (Kirschblüte)', gross: true, bild: 'block', bau: ['wimpel', 'laternen'], farben: ['kirschbluete', 'schnee', 'zinnober'], kleid: { n: 'Festjacke', an: { over: 'hanten', pattern: 'uni' } }, t: 'Wenn der Schnee endlich schmilzt, blühen die Kirschen (sakura-zensen). Für die Landwirtschaft in Tōhoku zeigt die Blüte: der Boden erwärmt sich, frühe Bestäuber fliegen, und die Frühjahrssaat kann beginnen.', vor: '桜がもうすぐ咲くよ。', say: 'お花見日和だね！', dank: '春のごちそうだね。' },
-    { d: 188, n: 'Tanabata', bau: ['wimpel'], farben: ['indigo', 'kirschbluete', 'ocker', 'schnee'], t: 'Das Sternenfest im Juli: bunte Papierstreifen mit Wünschen hängen im Wind.', vor: 'もうすぐ七夕。願い事、書いた？', say: '今夜、天の川が見えるかな。' },
+    { d: 188, n: 'Tanabata', bau: ['tanabata'], farben: ['indigo', 'kirschbluete', 'ocker', 'schnee'], t: 'Das Sternenfest im Juli: bunte Papierstreifen mit Wünschen hängen im Wind.', vor: 'もうすぐ七夕。願い事、書いた？', say: '今夜、天の川が見えるかな。' },
     { d: 227, n: 'Obon', gross: true, bau: ['laternen', 'tafel'], farben: ['zinnober', 'ocker', 'papier'], feuerwerk: true, kleid: { n: 'Festjacke', an: { over: 'hanten', pattern: 'uni' } }, t: 'Mittsommer in Tōhoku: Abends leuchten Laternen am Bach, und man erinnert sich bei gemeinsamem Essen an die Familie.', vor: 'もうすぐお盆。提灯の準備をしよう。', say: 'いい夏の夜だね。', dank: 'みんなで食べるとおいしいね。' },
     { d: 263, n: 'Tsukimi (Mondfest)', bau: ['laternen'], farben: ['ocker', 'papier'], t: 'Die klare Herbstnacht lädt zum Mondschauen mit Taro und Tee ein.', vor: 'もうすぐお月見だね。', say: '月がきれいだね。' }
   ],

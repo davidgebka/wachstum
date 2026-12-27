@@ -1,36 +1,57 @@
 // ---------- Bauen braucht Zeit und Wetter, Ausbaustufen (Roadmap Phase 6.4) ----------
 // Der Baukasten plant nur; gebaut wird Schritt für Schritt an Tagen, deren Wetter passt. Fertig gilt das Neue.
 const BAUC = STYLE.g('bauten'); // Farben der Bauteile im Stil-Paket (00d-stil-bauten.js)
-CMD.build = (o) => { GARD.build = sanBuild(Object.assign({}, o, { y: st.year, d: today() })); if (!GARD.build) delete GARD.build; buildKey = ''; resim(); };
-// an der Werkbank bauen: nur mit Werkbank und ohne andere Baustelle
-CMD.craft = (item) => { if (!CRAFT[item] || !(GARD.ups && GARD.ups.bench) || GARD.build) return; CMD.build({ k: 'craft', item, steps: CRAFT[item].steps }); };
-CMD.buildStop = () => { if (GARD.build && GARD.build.mat) matMinus(GARD.build.mat, -1); /* das Material kommt zurück */ delete GARD.build; buildKey = ''; resim(); };
+const BQUEUE_MAX = 4;
+const bqList = () => (Array.isArray(GARD.bqueue) ? GARD.bqueue : []);
+CMD.build = (o) => {
+  const rec = sanBuild(Object.assign({}, o, { y: st.year, d: today() }));
+  if (!rec) { if (!GARD.build) delete GARD.build; buildKey = ''; resim(); return false; }
+  if (GARD.build) {
+    if (bqList().length >= BQUEUE_MAX) { toast('Die Bauliste ist voll (höchstens ' + BQUEUE_MAX + ' vorgemerkte Bauten).'); return false; }
+    GARD.bqueue = bqList().concat([rec]);
+    toast('Als Nächstes vorgemerkt: ' + buildName(rec) + '. ' + bauFrei() + '.');
+    resim(); return true;
+  }
+  GARD.build = rec; buildKey = ''; resim(); return true;
+};
+// an der Werkbank bauen: mit Werkbank; läuft eine Baustelle, wird es eingereiht
+CMD.craft = (item) => { if (!CRAFT[item] || !(GARD.ups && GARD.ups.bench)) return; CMD.build({ k: 'craft', item, steps: CRAFT[item].steps }); };
+CMD.buildStop = () => { if (GARD.build && GARD.build.mat) matMinus(GARD.build.mat, -1); /* das Material kommt zurück */ delete GARD.build; buildKey = ''; const nx = bqList().shift(); if (nx) { GARD.bqueue.shift(); if (!GARD.bqueue.length) delete GARD.bqueue; GARD.build = sanBuild(Object.assign({}, nx, { y: st.year, d: today() })); } resim(); };
+CMD.bqDel = (i) => { const L = bqList(); if (i < 0 || i >= L.length) return; const [rem] = L.splice(i, 1); if (rem && rem.mat) matMinus(rem.mat, -1); if (!L.length) delete GARD.bqueue; toast('Aus der Bauliste gestrichen: ' + buildName(rem)); resim(); };
+CMD.bqUp = (i) => { const L = bqList(); if (i <= 0 || i >= L.length) return; const [it] = L.splice(i, 1); L.unshift(it); resim(); };
 // Ausbau sofort (Editor, Tests): ohne Baustelle
 CMD.ups = (u) => { const o = sanUps(u); if (Object.keys(o).length) GARD.ups = o; else delete GARD.ups; placeProps(); resim(); };
 // Schlauch am Wasserhahn: 'hahn' (Standard, Leitungswasser) oder 'tonne' (erst die Tonne leeren)
 CMD.hose = (v) => { if (v === 'tonne' && hahnOn()) GARD.hose = 'tonne'; else delete GARD.hose; resim(); };
 const buildName = (B) => (B.k === 'steg' ? 'Brücke über den Kanal' : B.k === 'platz' ? REG.vorrat.platz[B.art][0] : B.k === 'tisch' ? TISCHG[B.s].n + ' am Zaun' : B.k === 'deko' ? dekoBauName(B) : B.k === 'wand' ? 'Wandbild' : B.k === 'hoch' ? hochBauName(B) : B.k === 'robo' ? ROBO[B.robo.k].n : B.k === 'arm' ? armBauName(B) : B.k === 'form' ? formBauName(B) : B.k === 'huelle' ? hBauName(B) : B.k === 'stall' ? NUTZ[B.nutz.k].bau || 'Stall für ' + NUTZ[B.nutz.k].n : B.k === 'land' ? landDef().n : B.k === 'kit' ? 'Umbau ' + SHN().am : B.k === 'craft' ? CRAFT[B.item].n + ' an der Werkbank' : (B.on ? '' : 'Abbau: ') + UPS[B.up].n);
+const bqStartNext = () => {
+  const L = bqList(); if (!L.length || GARD.build) return;
+  const nx = L.shift(); if (!L.length) delete GARD.bqueue;
+  const rec = sanBuild(Object.assign({}, nx, { y: st.year, d: today() }));
+  if (rec) { GARD.build = rec; buildKey = ''; toast('Nächster Bau gestartet: ' + buildName(rec) + '.'); }
+};
 const buildFinish = () => {
   const B = GARD.build; if (!B) return; const was = buildName(B); delete GARD.build;
   if (B.k !== 'up' || B.on) jourBau(figN() + ' hat gebaut: ' + was + '.', B.k === 'land' ? { x: LAWN.x, z: LAWN.z, w: LAWN.w * 0.8 } : bauOrt(B));
-  if (B.k === 'steg') { buildKey = ''; stegFertig(B); return; }
-  if (B.k === 'deko') { buildKey = ''; dekoFertig(B); return; }
-  if (B.k === 'platz') { buildKey = ''; platzFertig(B); return; }
-  if (B.k === 'tisch') { buildKey = ''; tischFertig(B); return; }
-  if (B.k === 'wand') { buildKey = ''; wandFertig(B); return; }
-  if (B.k === 'hoch') { buildKey = ''; hochFertig(B); return; }
-  if (B.k === 'robo') { buildKey = ''; roboFertig(B.robo); return; }
-  if (B.k === 'arm') { buildKey = ''; armBauFertig(B); return; }
-  if (B.k === 'form') { buildKey = ''; formBauFertig(B); return; }
-  if (B.k === 'huelle') { buildKey = ''; hBauFertig(B); return; }
-  if (B.k === 'stall') { buildKey = ''; nutzEinzug(B.nutz); return; }
-  if (B.k === 'land') { buildKey = ''; landSchritt(); if (isCozy()) say(sayV('build_done'), 3200); return; }
-  if (B.k === 'craft') { const t = B.item === 'nest' ? 'Der Nistkasten ist fertig und hängt am Baum.' : 'Die Vogelscheuche ist fertig. Unter „Bauen“ kannst du sie aufstellen.'; if (B.item === 'nest') CMD.nest(); else { GARD.made = { scare: true }; resim(); } toast(t); if (isCozy()) say(sayV('build_done'), 3200); buildKey = ''; return; }
+  const fin = () => { bqStartNext(); };
+  if (B.k === 'steg') { buildKey = ''; stegFertig(B); fin(); return; }
+  if (B.k === 'deko') { buildKey = ''; dekoFertig(B); fin(); return; }
+  if (B.k === 'platz') { buildKey = ''; platzFertig(B); fin(); return; }
+  if (B.k === 'tisch') { buildKey = ''; tischFertig(B); fin(); return; }
+  if (B.k === 'wand') { buildKey = ''; wandFertig(B); fin(); return; }
+  if (B.k === 'hoch') { buildKey = ''; hochFertig(B); fin(); return; }
+  if (B.k === 'robo') { buildKey = ''; roboFertig(B.robo); fin(); return; }
+  if (B.k === 'arm') { buildKey = ''; armBauFertig(B); fin(); return; }
+  if (B.k === 'form') { buildKey = ''; formBauFertig(B); fin(); return; }
+  if (B.k === 'huelle') { buildKey = ''; hBauFertig(B); fin(); return; }
+  if (B.k === 'stall') { buildKey = ''; nutzEinzug(B.nutz); fin(); return; }
+  if (B.k === 'land') { buildKey = ''; landSchritt(); if (isCozy()) say(sayV('build_done'), 3200); fin(); return; }
+  if (B.k === 'craft') { const t = B.item === 'nest' ? 'Der Nistkasten ist fertig und hängt am Baum.' : 'Die Vogelscheuche ist fertig. Unter „Bauen“ kannst du sie aufstellen.'; if (B.item === 'nest') CMD.nest(); else { GARD.made = { scare: true }; resim(); } toast(t); if (isCozy()) say(sayV('build_done'), 3200); buildKey = ''; fin(); return; }
   if (B.k === 'kit') GARD.shed.kit = B.kit;
   else { const u = Object.assign({}, GARD.ups || {}); if (B.on) u[B.up] = true; else delete u[B.up]; if (Object.keys(u).length) GARD.ups = u; else delete GARD.ups; }
   shedTick(); placeProps(); buildGrid(); resim();
   const t = B.k === 'kit' ? 'Der Umbau ' + SHN().am + ' ist fertig.' : B.on ? UPS[B.up].n + ' ist fertig.' : UPS[B.up].n + ' ist abgebaut.';
-  toast(t); if (isCozy()) say(sayV('build_done'), 3200);
+  toast(t); if (isCozy()) say(sayV('build_done'), 3200); fin();
 };
 // einmal am Tag nachsehen, ob die Baustelle fertig ist; in Cozy arbeitet die Figur dann am Schuppen
 let buildKey = '', buildSt = null;
@@ -45,12 +66,17 @@ const buildTick = () => {
     figDo(GARD.build.k === 'steg' ? stegOrt(GARD.build.steg) : GARD.build.k === 'platz' ? shedVorn() : GARD.build.k === 'tisch' ? tischOrt() : GARD.build.k === 'deko' ? dekoBauOrt(GARD.build) : GARD.build.k === 'wand' ? wandOrt() : GARD.build.k === 'hoch' ? hochBauOrt(GARD.build) : GARD.build.k === 'robo' ? { x: GARD.build.robo.x, z: GARD.build.robo.z + 0.5 } : GARD.build.k === 'arm' ? armBauOrt(GARD.build) : GARD.build.k === 'form' ? formBauOrt(GARD.build) : GARD.build.k === 'huelle' ? hBauOrt(GARD.build) : GARD.build.k === 'stall' ? nTor(GARD.build.nutz) : GARD.build.k === 'land' ? landPlatz() : shedSpot(), 'kneel', sayV(r.wait ? 'build_wait' : GARD.build.k === 'form' ? 'form_bau' : GARD.build.k === 'huelle' ? 'huelle_bau' : 'build_go'));
   }
 };
-// Es gibt immer nur eine Baustelle. Solange sie läuft, sagen alle Bau-Knöpfe überall dasselbe (Spieletest 7, Punkt 110):
-// am Knopf, ab wann es wieder geht, darüber einmal, woran gerade gearbeitet wird, mit dem Weg dorthin
+// 149: Läuft eine Baustelle, lassen sich bis zu vier weitere einreihen („Danach bauen“).
 const bauFrei = () => { const e = GARD.build ? bauStand().eta : 0; return e ? 'Frei ab ' + fmt(Math.min(366, e + 1)) : 'Frei im neuen Jahr'; };
-const bauKnopf = (wort) => (GARD.build ? bauFrei() : wort);
+const bauKnopf = (wort) => (GARD.build ? (bqList().length < BQUEUE_MAX ? 'Danach bauen' : bauFrei()) : wort);
 const bauGrund = () => 'Erst wird die andere Baustelle fertig: ' + buildName(GARD.build) + '. ' + bauFrei() + '.';
-const bauNotiz = () => (GARD.build ? '<div class="bauNotiz"><div class="note"><b>Gerade wird gebaut.</b> ' + esc(buildLine(GARD.build)) + '</div><button class="btn ghost" data-act="baustelle">Zur Baustelle</button></div>' : '');
+const bauNotiz = () => {
+  if (!GARD.build) return '';
+  const L = bqList(), qh = L.length ? '<div class="note"><b>Bauliste (' + L.length + '):</b> ' + L.map((q, i) => esc(buildName(q)) + (i > 0 ? ' <button class="mini" data-act="bqUp" data-i="' + i + '">↑</button>' : '') + ' <button class="mini" data-act="bqDel" data-i="' + i + '">×</button>').join(' · ') + '</div>' : '';
+  return '<div class="bauNotiz"><div class="note"><b>Gerade wird gebaut.</b> ' + esc(buildLine(GARD.build)) + '</div>' + qh + '<button class="btn ghost" data-act="baustelle">Zur Baustelle</button></div>';
+};
+ACT.bqDel = (el) => { CMD.bqDel(+(el && el.dataset ? el.dataset.i : -1)); renderPanel(); };
+ACT.bqUp = (el) => { CMD.bqUp(+(el && el.dataset ? el.dataset.i : -1)); renderPanel(); };
 const bauOrt = (B) => (B.k === 'steg' ? stegOrt(B.steg) : B.k === 'platz' ? shedVorn() : B.k === 'tisch' ? tischOrt() : B.k === 'deko' ? dekoBauOrt(B) : B.k === 'wand' ? wandOrt() : B.k === 'hoch' ? hochBauOrt(B) : B.k === 'robo' ? B.robo : B.k === 'arm' ? armBauOrt(B) : B.k === 'form' ? formBauOrt(B) : B.k === 'huelle' ? hBauOrt(B) : B.k === 'stall' ? B.nutz : B.k === 'land' ? landPlatz() : GARD.shed || shedVorn());
 ACT.baustelle = () => { const B = GARD.build; if (dlg.open) zuDlg(); if (!B) return; if (st.lvl !== 'garden') goGarden(); const o = bauOrt(B); folgePause(); animTo({ tx: o.x, tz: o.z, ppm: fitGarden() * 1.7 }, 700); toast(buildLine(B), null, null, 6000, true); };
 // Text für Menü und Baukasten
