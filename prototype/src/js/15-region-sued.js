@@ -115,6 +115,7 @@ wege: [
   view: { az: 225 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   // Einfassung am Gartenrand: klassischer Jägerzaun nur entlang der Nordseite vor der Streuobstwiese
   edge: { N: 'jaegerzaun' },
+  gelaende: { umgebung: 'bahn' },
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
   style: 'papier',
   // Farben (Etappe F3): Auswahl aus dem Farbtopf (STYLE.topf), Hintergrund, abstrakter Modus und Kleidung
