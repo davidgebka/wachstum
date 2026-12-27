@@ -19841,7 +19841,7 @@ const pollBox = (t, r) => {
   if (v.sf < 1) h += dn.length ? 'Pollenspender im Garten: ' + dn.map(esc).join(', ') + '. ' : 'Im Garten blüht keine passende Sorte zur selben Zeit; die Bienen bringen Pollen aus Nachbargärten mit, etwa ' + pct(sp.neigh) + ' Ansatz. ';
   h += 'In der Blüte waren ' + (r.fly || 0) + ' von ' + (r.bloomDays || 0) + ' Tagen gutes Flugwetter für Bienen (ab ' + (GARD.hotel ? '11 °C mit Mauerbienen' : '13 °C') + ').' + ok('belegt') + '</div>';
   if (!GARD.hotel && gabEs('hotel')) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="hotel">Nisthilfe für Mauerbienen aufhängen</button></div>';
-  if (!GARD.nest && GIBT.nest && sp.wick) h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="nest"' + (GARD.build ? ' disabled' : '') + '>Nistkasten für ' + rolePl('laus') + ' ' + (GARD.ups && GARD.ups.bench ? 'an der Werkbank bauen' : 'aufhängen') + '</button></div>' + (GARD.build ? '<p class="sperr">' + esc(bauGrund()) + '</p>' : '');
+  if (!GARD.nest && GIBT.nest && sp.wick) { const voll = GARD.build && bqList().length >= BQUEUE_MAX; h += '<div class="btnrow"><button class="btn ghost" data-act="tStruct" data-k="nest"' + (voll ? ' disabled' : '') + '>' + bauKnopf('Nistkasten für ' + rolePl('laus') + ' ' + (GARD.ups && GARD.ups.bench ? 'an der Werkbank bauen' : 'aufhängen')) + '</button></div>' + (voll ? '<p class="sperr">' + esc(bauGrund()) + '</p>' : ''); }
   return h;
 };
 const graftBox = (t, d, G) => {
@@ -22864,7 +22864,7 @@ CMD.build = (o) => {
   GARD.build = rec; buildKey = ''; resim(); return true;
 };
 CMD.craft = (item) => { if (!CRAFT[item] || !(GARD.ups && GARD.ups.bench)) return; CMD.build({ k: 'craft', item, steps: CRAFT[item].steps }); };
-CMD.buildStop = () => { if (GARD.build && GARD.build.mat) matMinus(GARD.build.mat, -1); /* das Material kommt zurück */ delete GARD.build; buildKey = ''; const nx = bqList().shift(); if (nx) { GARD.bqueue.shift(); if (!GARD.bqueue.length) delete GARD.bqueue; GARD.build = sanBuild(Object.assign({}, nx, { y: st.year, d: today() })); } resim(); };
+CMD.buildStop = () => { if (GARD.build && GARD.build.mat) matMinus(GARD.build.mat, -1); /* das Material kommt zurück */ delete GARD.build; buildKey = ''; bqStartNext(); resim(); };
 CMD.bqDel = (i) => { const L = bqList(); if (i < 0 || i >= L.length) return; const [rem] = L.splice(i, 1); if (rem && rem.mat) matMinus(rem.mat, -1); if (!L.length) delete GARD.bqueue; toast('Aus der Bauliste gestrichen: ' + buildName(rem)); resim(); };
 CMD.bqUp = (i) => { const L = bqList(); if (i <= 0 || i >= L.length) return; const [it] = L.splice(i, 1); L.unshift(it); resim(); };
 CMD.ups = (u) => { const o = sanUps(u); if (Object.keys(o).length) GARD.ups = o; else delete GARD.ups; placeProps(); resim(); };
@@ -24277,9 +24277,9 @@ const tankPlaceStart = (k) => {
 };
 OBJRUN.tankArt = () => tankDialog(); OBJRUN.tankWeg = () => tankPlaceStart(tankArtK()); OBJRUN.kompArt = () => kompostDialog();
 ACT.tankArt = () => tankDialog(); ACT.kompArt = () => kompostDialog();
-const ausbau = (k, grund) => { if ((GARD.ups || {})[k] || !upFrei(k)) return ''; const B = GARD.build, X = UPS[k], n = buildDays(X.steps), baut = B && B.k === 'up' && B.up === k; return '<div class="act"><p><b>' + X.n + '</b><br>' + (baut ? 'Wird gerade gebaut.' : (grund ? grund + ' ' : '') + X.t) + '</p>' + (baut ? '' : '<button class="btn" data-ub="' + k + '"' + (B ? ' disabled' : '') + '>' + bauKnopf('Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button>') + '</div>'; };
-const ausbauWarum = () => (GARD.build ? '<div class="note" data-bw="1"><b>Gerade wird gebaut: ' + esc(buildName(GARD.build)) + '.</b> Danach geht es hier weiter.</div>' : '');
-const ausbauKlick = (el, neu) => el.querySelectorAll('[data-ub]').forEach((b) => { b.onclick = () => { const k = b.dataset.ub; if (GARD.build) return; CMD.build({ k: 'up', up: k, on: true, steps: UPS[k].steps }); neu(); renderPanel(); }; });
+const ausbau = (k, grund) => { if ((GARD.ups || {})[k] || !upFrei(k)) return ''; const B = GARD.build, X = UPS[k], n = buildDays(X.steps), baut = B && B.k === 'up' && B.up === k, wartet = bqList().some((q) => q.k === 'up' && q.up === k), voll = B && bqList().length >= BQUEUE_MAX; return '<div class="act"><p><b>' + X.n + '</b><br>' + (baut ? 'Wird gerade gebaut.' : wartet ? 'Steht in der Bauliste.' : (grund ? grund + ' ' : '') + X.t) + '</p>' + (baut || wartet ? '' : '<button class="btn" data-ub="' + k + '"' + (voll ? ' disabled' : '') + '>' + bauKnopf('Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button>') + '</div>'; };
+const ausbauWarum = () => (GARD.build ? '<div class="note" data-bw="1"><b>Gerade wird gebaut: ' + esc(buildName(GARD.build)) + '.</b> ' + (bqList().length < BQUEUE_MAX ? 'Weitere Bauten kannst du mit „Danach bauen“ einreihen.' : bauFrei() + '.') + '</div>' : '');
+const ausbauKlick = (el, neu) => el.querySelectorAll('[data-ub]').forEach((b) => { b.onclick = () => { const k = b.dataset.ub; if (GARD.build && bqList().length >= BQUEUE_MAX) return; CMD.build({ k: 'up', up: k, on: true, steps: UPS[k].steps }); neu(); renderPanel(); }; });
 const WLEER = 10, WHAND = 12;
 const wasserHand = (d) => ACTS.filter((e) => e.t === 'water' && !e.arm && (e.y || Y0) === st.year && e.d <= d && BEDS.some((b) => b.id === e.b)).length;
 const tonne2Da = () => GIBT.speicher && !GARD.tank2 && !tankMass().frei;
@@ -24722,11 +24722,13 @@ const nutzMenge = (id) => NWARE[id].z(nutzVorrat(id));
 const nutzZeile = () => { const L = Object.keys(NWARE).filter((id) => nutzVon(NWARE[id].art) && nutzVorrat(id) > 0); return L.length ? '<div class="note"><b>Von deinen Tieren:</b> ' + L.map((id) => esc(nutzMenge(id))).join(', ') + '</div>' : ''; };
 const nutzWarum = (k) => { // Grund, warum es gerade nicht geht, sonst ''
   const S = NUTZ[k]; if (nutzVon(k)) return 'schon da'; if (!abStufe(S.jahr + 1)) return stufWort(S.jahr + 1);
-  if (GARD.build) return nutzBau() && nutzBau().k === k ? 'wird gerade gebaut' : bauFrei();
+  if (nutzBau() && nutzBau().k === k) return 'wird gerade gebaut';
+  if (bqList().some((q) => q.k === 'stall' && q.nutz && q.nutz.k === k)) return 'steht in der Bauliste';
+  if (GARD.build && bqList().length >= BQUEUE_MAX) return bauFrei();
   if (nutzAlle().length >= nutzMax()) return nutzMax() < 3 && landDef() ? 'Platz für zwei Arten; mit dem neuen Land passt eine dritte' : 'mehr Arten passen nicht in den Garten';
   return S.braucht ? S.braucht() : '';
 };
-CMD.stall = (o) => { const q = sanNutzEins(o); if (!q || GARD.build || nutzVon(q.k) || nutzAlle().length >= nutzMax()) return false; pushUndo(); CMD.build({ k: 'stall', nutz: q, steps: NUTZ[q.k].schritte }); buildGrid(); return true; };
+CMD.stall = (o) => { const q = sanNutzEins(o); if (!q || (GARD.build && bqList().length >= BQUEUE_MAX) || nutzVon(q.k) || (nutzBau() && nutzBau().k === q.k) || bqList().some((x) => x.k === 'stall' && x.nutz && x.nutz.k === q.k) || nutzAlle().length >= nutzMax()) return false; pushUndo(); const ok = CMD.build({ k: 'stall', nutz: q, steps: NUTZ[q.k].schritte }); buildGrid(); return ok; };
 CMD.nutzSet = (k, patch) => { const o = nutzVon(k); if (!o) return false; GARD.nutz = GARD.nutz.map((q) => (q.k === k ? sanNutzEins(Object.assign({}, q, patch)) : q)); buildGrid(); resim(); return true; };
 CMD.nutzWeg = (k) => { if (!nutzVon(k)) return; pushUndo(); GARD.nutz = GARD.nutz.filter((o) => o.k !== k); if (!GARD.nutz.length) { delete GARD.nutz; } if (!nutzVon('huhn') && !nutzVon('ziege') && !(wildArt() && wildArt().beet)) { GARD.beds.forEach((b) => { delete b.schutz; }); BEDS.forEach((b) => { b.schutz = b.spec.schutz = false; }); } buildGrid(); resim(); };
 CMD.schutz = (bedN, an) => { const b = BEDS[bedN]; b.spec.schutz = b.schutz = an == null ? !b.schutz : !!an; resim(); };
@@ -24818,7 +24820,7 @@ const nutzPlaceStart = (k) => {
     done: (p) => {
       if (self) { pushUndo(); const n = S.zahl ? Math.min(self.tiere.length, S.platz(p)) : 0; CMD.nutzSet(k, Object.assign({}, p, n ? { tiere: self.tiere.slice(0, n) } : {})); undoToast((S.bau || 'Gehege') + ' verschoben'); return; }
       const n = S.zahl ? Math.min(S.platz(p), S.zahl[2] || 9) : 0, o = Object.assign({ k, y: st.year, d: today() }, p); if (n) { const F = (nutzDef(k).farben || [0]).length; o.tiere = nutzNamen(k, Math.min(n, S.zahl[2] || n)).map((nm, i) => ({ n: nm, f: i % F, y: st.year })); }
-      if (CMD.stall(o)) { const eta = buildEta(GARD.build); toast('Die Baustelle ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(nTor(nutzBau()), 'kneel', sayV('nt_bau'), heart); renderPanel(); }
+      if (CMD.stall(o)) { if (GARD.build && GARD.build.k === 'stall' && GARD.build.nutz && GARD.build.nutz.k === k) { const eta = buildEta(GARD.build); toast('Die Baustelle ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(nTor(nutzBau()), 'kneel', sayV('nt_bau'), heart); } renderPanel(); }
     }
   } };
   holdTime(); tpBuild(); tpBar();
@@ -24828,7 +24830,7 @@ const nutzMale = (el) => el.querySelectorAll('[data-nb]').forEach((c) => { const
 const nutzInfo = (k) => {
   const S = NUTZ[k], D = nutzDef(k), w = nutzWarum(k), eta = w ? 0 : planEta({ k: 'stall', nutz: { k, x: 0, z: 0, b: S.start[0], t: S.start[1] }, steps: S.schritte });
   modal('<div class="kicker">Nutztiere</div><h2 id="dlgT">' + esc(D.rasse || S.n) + '</h2><div class="nKopf">' + nutzBild(k, 192) + '<p>' + esc(D.t) + '</p></div>' + S.regeln.map(([a, t]) => '<div class="act"><p><b>' + esc(a) + '</b><br>' + esc(t) + '</p></div>').join('') + '<h3>Bauen</h3>' + stepsHtml(S.schritte)
-    + '<div class="note">' + (w ? esc(w.charAt(0).toUpperCase() + w.slice(1)) + '.' : eta ? 'Heute begonnen, fertig etwa am ' + fmt(eta) + '.' : 'Dieses Jahr wird der Bau nicht mehr fertig, er geht im neuen Jahr weiter.') + '</div><div class="btnrow"><button class="btn" data-x="go"' + (w ? ' disabled' : '') + '>Platz wählen</button><button class="btn ghost" data-x="zur">Zurück</button></div>',
+    + '<div class="note">' + (w ? esc(w.charAt(0).toUpperCase() + w.slice(1)) + '.' : GARD.build ? esc(buildName(GARD.build)) + ' wird gerade gebaut. Du kannst den Stall mit „Danach bauen“ einreihen.' : eta ? 'Heute begonnen, fertig etwa am ' + fmt(eta) + '.' : 'Dieses Jahr wird der Bau nicht mehr fertig, er geht im neuen Jahr weiter.') + '</div><div class="btnrow"><button class="btn" data-x="go"' + (w ? ' disabled' : '') + '>' + (w ? 'Platz wählen' : bauKnopf('Platz wählen')) + '</button><button class="btn ghost" data-x="zur">Zurück</button></div>',
   (el) => { nutzMale(el); el.querySelector('[data-x=go]').onclick = () => { dlgClose = null; dlg.close(); nutzPlaceStart(k); }; el.querySelector('[data-x=zur]').onclick = () => nutzDialog(); });
 };
 const nutzDialog = () => {
@@ -25068,7 +25070,7 @@ NMENU.kaninchen = {
 };
 CMD.huelle = (bedN, h) => { const b = BEDS[bedN]; if (!b) return false; if (h) b.spec.huelle = b.huelle = sanHuelle(h); else { delete b.spec.huelle; b.huelle = null; ACTS = ACTS.filter((e) => !(e.b === b.id && HACTS.includes(e.t) && (e.y || Y0) === st.year && e.d >= today())); } planVer++; buildGrid(); resim(); return true; };
 CMD.huelleBau = (bedN, k) => {
-  const b = BEDS[bedN]; if (!b || GARD.build) return false; if (k === 'auto') { if (!b.huelle || b.huelle.auto) return false; CMD.build({ k: 'huelle', bed: b.id, art: 'auto', steps: HAUTO.schritte }); return true; }
+  const b = BEDS[bedN]; if (!b || (GARD.build && bqList().length >= BQUEUE_MAX)) return false; if (k === 'auto') { if (!b.huelle || b.huelle.auto) return false; CMD.build({ k: 'huelle', bed: b.id, art: 'auto', steps: HAUTO.schritte }); return true; }
   const p = b.huelle ? { nein: 1 } : hPasst(b, k); if (p.nein) return false;
   if (p.weg) { packGarden(); b.spec.x = p.x; b.spec.z = p.z; applyGarden(false); } // das Beet rückt ein Stück, damit ringsum Platz ist
   CMD.build({ k: 'huelle', bed: b.id, art: k, s: p.s, steps: hSchritte(k) }); return true;
@@ -25098,7 +25100,7 @@ const hInfo = (b) => {
   const h = b.huelle, d = today(), H = HUELLE[h.k], w = ['T', 'S', 'C'].filter((k) => WIN[k] && CANDS.includes(k)).slice(0, 2), zu = () => { dlgClose = null; dlg.close(); };
   modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">' + esc(hName(h.k)) + '</h2><div class="note">' + esc(hLage(b, d)) + '</div>'
     + (h.auto ? '<div class="act"><p><b>Automatischer Fensteröffner</b><br>Gelüftet wird von selbst.</p></div>' : '<div class="act"><p><b>' + (hRegel(b, d) === 'zu' ? 'Bleibt zu' : 'Wird gelüftet') + '</b><br>' + (hRegel(b, d) === 'zu' ? 'Gut an kühlen Tagen. Ab etwa 30 °C drinnen fallen Blüten ab.' : 'Am Tag offen, in kühlen Nächten zu.') + '</p><button class="btn" data-hx="luft">' + (hRegel(b, d) === 'zu' ? 'Lüften' : 'Zumachen') + '</button></div>'
-      + '<div class="act"><p><b>' + HAUTO.n + '</b><br>' + HAUTO.t + '</p><button class="btn ghost" data-hx="auto"' + (GARD.build ? ' disabled' : '') + '>' + bauKnopf('Anbauen') + '</button></div>')
+      + '<div class="act"><p><b>' + HAUTO.n + '</b><br>' + HAUTO.t + '</p><button class="btn ghost" data-hx="auto"' + (GARD.build && bqList().length >= BQUEUE_MAX ? ' disabled' : '') + '>' + bauKnopf('Anbauen') + '</button></div>')
     + '<div class="note">Säen und pflanzen geht hier etwa ' + Math.round(H.frueh / 7) + ' Wochen früher' + (w.length ? ': ' + w.map((k) => nmK(k) + ' ab ' + fmt(winIn(k, b)[0])).join(', ') : '') + '. Regen, Vögel und Katzen bleiben draußen.</div>' + (h.raum ? '' : '<div class="btnrow"><button class="btn weg" data-hx="weg">Abbauen</button></div>'),
   (el) => el.querySelectorAll('[data-hx]').forEach((q) => { q.onclick = () => { zu(); const x = q.dataset.hx, n = BEDS[b.n]; if (x === 'luft') hLuftZeigen(n); else if (x === 'auto') { if (CMD.huelleBau(n.n, 'auto')) toast('Der Fensteröffner kommt morgen dran.'); } else { pushUndo(); CMD.huelle(n.n, null); undoToast(hName(h.k) + ' abgebaut'); } renderPanel(); }; }));
 };
@@ -25397,7 +25399,7 @@ const roboSpotAt = (x, z) => {
     buildGrid(); const q = gIdx(x, z + 0.5); return q >= 0 && GRID.free[q] ? { x, z } : null; // davor muss er herausfahren können
   } finally { if (alt) GARD.robo = alt; }
 };
-CMD.roboBau = (k, x, z, f) => { if (!roboArten().includes(k) || GARD.robo || GARD.build || !stromDa()) return false; CMD.build({ k: 'robo', robo: { k, x, z, f, n: roboNamen(k)[0], y: st.year, d: today() }, steps: ROBO[k].schritte }); buildGrid(); return true; };
+CMD.roboBau = (k, x, z, f) => { if (!roboArten().includes(k) || GARD.robo || (GARD.build && bqList().length >= BQUEUE_MAX) || !stromDa()) return false; CMD.build({ k: 'robo', robo: { k, x, z, f, n: roboNamen(k)[0], y: st.year, d: today() }, steps: ROBO[k].schritte }); buildGrid(); return true; };
 CMD.roboSet = (o) => { if (!GARD.robo) return; GARD.robo = sanRobo(Object.assign({}, GARD.robo, o)); if ('x' in o) buildGrid(); if ('ecken' in o || 'takt' in o) resim(); else save(); MEAD.dirty = true; };
 CMD.roboWeg = () => { delete GARD.robo; buildGrid(); resim(); };
 const roboFertig = (r) => {
@@ -25498,7 +25500,7 @@ OBJX.push({
 });
 const hochBett = (id) => BEDS.find((b) => b.id === id), hochNein = (b) => (!b || !altBoden(b) ? 'Hier gibt es nichts zu bauen.' : !hochReicht(hochPreis(b.nx, b.nz)) ? 'Es fehlt Material: noch ' + karrenFehlt(hochPreis(b.nx, b.nz)) + (karrenFehlt(hochPreis(b.nx, b.nz)) === 1 ? ' Karre' : ' Karren') + ' Schutt räumen.' : '');
 const matMinus = (P, f = 1) => { const m = matVon(); GARD.mat = Object.assign({}, m, { z: Math.max(0, m.z - f * P.z), b: Math.max(0, m.b - f * P.b) }); };
-CMD.hochBau = (id) => { const b = hochBett(id); if (GARD.build || hochNein(b)) return false; matMinus(hochPreis(b.nx, b.nz)); CMD.build({ k: 'hoch', bed: id, mat: hochPreis(b.nx, b.nz), steps: HOCHSOCKEL }); return true; };
+CMD.hochBau = (id) => { const b = hochBett(id); if ((GARD.build && bqList().length >= BQUEUE_MAX) || hochNein(b)) return false; matMinus(hochPreis(b.nx, b.nz)); CMD.build({ k: 'hoch', bed: id, mat: hochPreis(b.nx, b.nz), steps: HOCHSOCKEL }); return true; };
 const hochSetz = (id) => { packGarden(); const s = specOf(id); if (!s) return false; s.type = 'hoch'; s.h = 0.36; s.border = 'ziegel'; delete s.wc; delete s.n0; delete s.minr; applyGarden(false); return true; };
 const hochBauOrt = (B) => { const b = hochBett(B.bed); return b ? { x: b.x, z: b.z + b.d / 2 + 0.4 } : shedSpot(); };
 const hochBauName = (B) => 'Hochbeet' + (hochBett(B.bed) ? ' für ' + beetQ(B.bed) : '');
@@ -25951,7 +25953,7 @@ const vorratTag = (d) => {
   V.r--; V.n++; V.b = Math.max(V.b, V.n); goal('winter1'); if (V.b >= 60) goal('winter60'); const T = zweckStufe(REG.vorrat.stufen, V.b); if (!T.E) goal('winter4');
   if (T.i > vor) { JOUR.push({ t: 'note', y: st.year, d, txt: 'Der Vorrat reicht ' + T.da[1] + '. ' + T.da[2] }); zweckDank('Dein Vorrat reicht ' + T.da[1], T.da[2], () => haltDialog()); }
 };
-const platzNein = (a) => (!vorratAn() || !REG.vorrat.platz[a] || (vorratV().p[a] || 0) >= PLATZMAX ? 'Mehr geht nicht.' : GARD.build ? bauGrund() : '');
+const platzNein = (a) => (!vorratAn() || !REG.vorrat.platz[a] || (vorratV().p[a] || 0) >= PLATZMAX ? 'Mehr geht nicht.' : GARD.build && GARD.build.k === 'platz' && GARD.build.art === a ? 'Wird gerade gebaut.' : bqList().some((q) => q.k === 'platz' && q.art === a) ? 'Steht in der Bauliste.' : GARD.build && bqList().length >= BQUEUE_MAX ? bauGrund() : '');
 CMD.platz = (a) => { if (platzNein(a)) return false; CMD.build({ k: 'platz', art: a, steps: [['any', 2, REG.vorrat.platz[a][0]]] }); return true; };
 const platzFertig = (B) => { const p = vorratV().p; p[B.art] = Math.min(PLATZMAX, (p[B.art] || 0) + 1); toast(REG.vorrat.platz[B.art][0] + ' ist fertig: ' + PLATZPLUS + ' Plätze mehr.', () => haltDialog(), 'Ansehen'); if (isCozy()) say(sayV('build_done'), 3200); save(); };
 const vorratKann = (d) => REG.haltbar.sachen.filter((s) => s.mahl && !haltWarum(s, d)).sort((a, b) => (st.glas[a.id] || 0) - (st.glas[b.id] || 0) || b.mahl - a.mahl);

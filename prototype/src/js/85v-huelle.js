@@ -2,7 +2,7 @@
 CMD.huelle = (bedN, h) => { const b = BEDS[bedN]; if (!b) return false; if (h) b.spec.huelle = b.huelle = sanHuelle(h); else { delete b.spec.huelle; b.huelle = null; ACTS = ACTS.filter((e) => !(e.b === b.id && HACTS.includes(e.t) && (e.y || Y0) === st.year && e.d >= today())); } planVer++; buildGrid(); resim(); return true; };
 // Abbauen: Was nur dank der Hülle schon gepflanzt ist, bleibt stehen
 CMD.huelleBau = (bedN, k) => {
-  const b = BEDS[bedN]; if (!b || GARD.build) return false; if (k === 'auto') { if (!b.huelle || b.huelle.auto) return false; CMD.build({ k: 'huelle', bed: b.id, art: 'auto', steps: HAUTO.schritte }); return true; }
+  const b = BEDS[bedN]; if (!b || (GARD.build && bqList().length >= BQUEUE_MAX)) return false; if (k === 'auto') { if (!b.huelle || b.huelle.auto) return false; CMD.build({ k: 'huelle', bed: b.id, art: 'auto', steps: HAUTO.schritte }); return true; }
   const p = b.huelle ? { nein: 1 } : hPasst(b, k); if (p.nein) return false;
   if (p.weg) { packGarden(); b.spec.x = p.x; b.spec.z = p.z; applyGarden(false); } // das Beet rückt ein Stück, damit ringsum Platz ist
   CMD.build({ k: 'huelle', bed: b.id, art: k, s: p.s, steps: hSchritte(k) }); return true;
@@ -34,7 +34,7 @@ const hInfo = (b) => {
   const h = b.huelle, d = today(), H = HUELLE[h.k], w = ['T', 'S', 'C'].filter((k) => WIN[k] && CANDS.includes(k)).slice(0, 2), zu = () => { dlgClose = null; dlg.close(); };
   modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">' + esc(hName(h.k)) + '</h2><div class="note">' + esc(hLage(b, d)) + '</div>'
     + (h.auto ? '<div class="act"><p><b>Automatischer Fensteröffner</b><br>Gelüftet wird von selbst.</p></div>' : '<div class="act"><p><b>' + (hRegel(b, d) === 'zu' ? 'Bleibt zu' : 'Wird gelüftet') + '</b><br>' + (hRegel(b, d) === 'zu' ? 'Gut an kühlen Tagen. Ab etwa 30 °C drinnen fallen Blüten ab.' : 'Am Tag offen, in kühlen Nächten zu.') + '</p><button class="btn" data-hx="luft">' + (hRegel(b, d) === 'zu' ? 'Lüften' : 'Zumachen') + '</button></div>'
-      + '<div class="act"><p><b>' + HAUTO.n + '</b><br>' + HAUTO.t + '</p><button class="btn ghost" data-hx="auto"' + (GARD.build ? ' disabled' : '') + '>' + bauKnopf('Anbauen') + '</button></div>')
+      + '<div class="act"><p><b>' + HAUTO.n + '</b><br>' + HAUTO.t + '</p><button class="btn ghost" data-hx="auto"' + (GARD.build && bqList().length >= BQUEUE_MAX ? ' disabled' : '') + '>' + bauKnopf('Anbauen') + '</button></div>')
     + '<div class="note">Säen und pflanzen geht hier etwa ' + Math.round(H.frueh / 7) + ' Wochen früher' + (w.length ? ': ' + w.map((k) => nmK(k) + ' ab ' + fmt(winIn(k, b)[0])).join(', ') : '') + '. Regen, Vögel und Katzen bleiben draußen.</div>' + (h.raum ? '' : '<div class="btnrow"><button class="btn weg" data-hx="weg">Abbauen</button></div>'),
   (el) => el.querySelectorAll('[data-hx]').forEach((q) => { q.onclick = () => { zu(); const x = q.dataset.hx, n = BEDS[b.n]; if (x === 'luft') hLuftZeigen(n); else if (x === 'auto') { if (CMD.huelleBau(n.n, 'auto')) toast('Der Fensteröffner kommt morgen dran.'); } else { pushUndo(); CMD.huelle(n.n, null); undoToast(hName(h.k) + ' abgebaut'); } renderPanel(); }; }));
 };

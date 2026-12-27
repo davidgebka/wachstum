@@ -5,11 +5,13 @@ const nutzMenge = (id) => NWARE[id].z(nutzVorrat(id));
 const nutzZeile = () => { const L = Object.keys(NWARE).filter((id) => nutzVon(NWARE[id].art) && nutzVorrat(id) > 0); return L.length ? '<div class="note"><b>Von deinen Tieren:</b> ' + L.map((id) => esc(nutzMenge(id))).join(', ') + '</div>' : ''; };
 const nutzWarum = (k) => { // Grund, warum es gerade nicht geht, sonst ''
   const S = NUTZ[k]; if (nutzVon(k)) return 'schon da'; if (!abStufe(S.jahr + 1)) return stufWort(S.jahr + 1);
-  if (GARD.build) return nutzBau() && nutzBau().k === k ? 'wird gerade gebaut' : bauFrei();
+  if (nutzBau() && nutzBau().k === k) return 'wird gerade gebaut';
+  if (bqList().some((q) => q.k === 'stall' && q.nutz && q.nutz.k === k)) return 'steht in der Bauliste';
+  if (GARD.build && bqList().length >= BQUEUE_MAX) return bauFrei();
   if (nutzAlle().length >= nutzMax()) return nutzMax() < 3 && landDef() ? 'Platz für zwei Arten; mit dem neuen Land passt eine dritte' : 'mehr Arten passen nicht in den Garten';
   return S.braucht ? S.braucht() : '';
 };
-CMD.stall = (o) => { const q = sanNutzEins(o); if (!q || GARD.build || nutzVon(q.k) || nutzAlle().length >= nutzMax()) return false; pushUndo(); CMD.build({ k: 'stall', nutz: q, steps: NUTZ[q.k].schritte }); buildGrid(); return true; };
+CMD.stall = (o) => { const q = sanNutzEins(o); if (!q || (GARD.build && bqList().length >= BQUEUE_MAX) || nutzVon(q.k) || (nutzBau() && nutzBau().k === q.k) || bqList().some((x) => x.k === 'stall' && x.nutz && x.nutz.k === q.k) || nutzAlle().length >= nutzMax()) return false; pushUndo(); const ok = CMD.build({ k: 'stall', nutz: q, steps: NUTZ[q.k].schritte }); buildGrid(); return ok; };
 CMD.nutzSet = (k, patch) => { const o = nutzVon(k); if (!o) return false; GARD.nutz = GARD.nutz.map((q) => (q.k === k ? sanNutzEins(Object.assign({}, q, patch)) : q)); buildGrid(); resim(); return true; };
 CMD.nutzWeg = (k) => { if (!nutzVon(k)) return; pushUndo(); GARD.nutz = GARD.nutz.filter((o) => o.k !== k); if (!GARD.nutz.length) { delete GARD.nutz; } if (!nutzVon('huhn') && !nutzVon('ziege') && !(wildArt() && wildArt().beet)) { GARD.beds.forEach((b) => { delete b.schutz; }); BEDS.forEach((b) => { b.schutz = b.spec.schutz = false; }); } buildGrid(); resim(); };
 CMD.schutz = (bedN, an) => { const b = BEDS[bedN]; b.spec.schutz = b.schutz = an == null ? !b.schutz : !!an; resim(); };
@@ -107,7 +109,7 @@ const nutzPlaceStart = (k) => {
     done: (p) => {
       if (self) { pushUndo(); const n = S.zahl ? Math.min(self.tiere.length, S.platz(p)) : 0; CMD.nutzSet(k, Object.assign({}, p, n ? { tiere: self.tiere.slice(0, n) } : {})); undoToast((S.bau || 'Gehege') + ' verschoben'); return; }
       const n = S.zahl ? Math.min(S.platz(p), S.zahl[2] || 9) : 0, o = Object.assign({ k, y: st.year, d: today() }, p); if (n) { const F = (nutzDef(k).farben || [0]).length; o.tiere = nutzNamen(k, Math.min(n, S.zahl[2] || n)).map((nm, i) => ({ n: nm, f: i % F, y: st.year })); }
-      if (CMD.stall(o)) { const eta = buildEta(GARD.build); toast('Die Baustelle ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(nTor(nutzBau()), 'kneel', sayV('nt_bau'), heart); renderPanel(); }
+      if (CMD.stall(o)) { if (GARD.build && GARD.build.k === 'stall' && GARD.build.nutz && GARD.build.nutz.k === k) { const eta = buildEta(GARD.build); toast('Die Baustelle ist abgesteckt.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(nTor(nutzBau()), 'kneel', sayV('nt_bau'), heart); } renderPanel(); }
     }
   } };
   holdTime(); tpBuild(); tpBar();
@@ -118,7 +120,7 @@ const nutzMale = (el) => el.querySelectorAll('[data-nb]').forEach((c) => { const
 const nutzInfo = (k) => {
   const S = NUTZ[k], D = nutzDef(k), w = nutzWarum(k), eta = w ? 0 : planEta({ k: 'stall', nutz: { k, x: 0, z: 0, b: S.start[0], t: S.start[1] }, steps: S.schritte });
   modal('<div class="kicker">Nutztiere</div><h2 id="dlgT">' + esc(D.rasse || S.n) + '</h2><div class="nKopf">' + nutzBild(k, 192) + '<p>' + esc(D.t) + '</p></div>' + S.regeln.map(([a, t]) => '<div class="act"><p><b>' + esc(a) + '</b><br>' + esc(t) + '</p></div>').join('') + '<h3>Bauen</h3>' + stepsHtml(S.schritte)
-    + '<div class="note">' + (w ? esc(w.charAt(0).toUpperCase() + w.slice(1)) + '.' : eta ? 'Heute begonnen, fertig etwa am ' + fmt(eta) + '.' : 'Dieses Jahr wird der Bau nicht mehr fertig, er geht im neuen Jahr weiter.') + '</div><div class="btnrow"><button class="btn" data-x="go"' + (w ? ' disabled' : '') + '>Platz wählen</button><button class="btn ghost" data-x="zur">Zurück</button></div>',
+    + '<div class="note">' + (w ? esc(w.charAt(0).toUpperCase() + w.slice(1)) + '.' : GARD.build ? esc(buildName(GARD.build)) + ' wird gerade gebaut. Du kannst den Stall mit „Danach bauen“ einreihen.' : eta ? 'Heute begonnen, fertig etwa am ' + fmt(eta) + '.' : 'Dieses Jahr wird der Bau nicht mehr fertig, er geht im neuen Jahr weiter.') + '</div><div class="btnrow"><button class="btn" data-x="go"' + (w ? ' disabled' : '') + '>' + (w ? 'Platz wählen' : bauKnopf('Platz wählen')) + '</button><button class="btn ghost" data-x="zur">Zurück</button></div>',
   (el) => { nutzMale(el); el.querySelector('[data-x=go]').onclick = () => { dlgClose = null; dlg.close(); nutzPlaceStart(k); }; el.querySelector('[data-x=zur]').onclick = () => nutzDialog(); });
 };
 const nutzDialog = () => {

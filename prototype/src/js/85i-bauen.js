@@ -16,7 +16,7 @@ CMD.build = (o) => {
 };
 // an der Werkbank bauen: mit Werkbank; läuft eine Baustelle, wird es eingereiht
 CMD.craft = (item) => { if (!CRAFT[item] || !(GARD.ups && GARD.ups.bench)) return; CMD.build({ k: 'craft', item, steps: CRAFT[item].steps }); };
-CMD.buildStop = () => { if (GARD.build && GARD.build.mat) matMinus(GARD.build.mat, -1); /* das Material kommt zurück */ delete GARD.build; buildKey = ''; const nx = bqList().shift(); if (nx) { GARD.bqueue.shift(); if (!GARD.bqueue.length) delete GARD.bqueue; GARD.build = sanBuild(Object.assign({}, nx, { y: st.year, d: today() })); } resim(); };
+CMD.buildStop = () => { if (GARD.build && GARD.build.mat) matMinus(GARD.build.mat, -1); /* das Material kommt zurück */ delete GARD.build; buildKey = ''; bqStartNext(); resim(); };
 CMD.bqDel = (i) => { const L = bqList(); if (i < 0 || i >= L.length) return; const [rem] = L.splice(i, 1); if (rem && rem.mat) matMinus(rem.mat, -1); if (!L.length) delete GARD.bqueue; toast('Aus der Bauliste gestrichen: ' + buildName(rem)); resim(); };
 CMD.bqUp = (i) => { const L = bqList(); if (i <= 0 || i >= L.length) return; const [it] = L.splice(i, 1); L.unshift(it); resim(); };
 // Ausbau sofort (Editor, Tests): ohne Baustelle
