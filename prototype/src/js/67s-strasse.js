@@ -13,6 +13,32 @@ const strBau = () => {
   [[0, 1], [1, 0], [-1, 0]].forEach(([a, b]) => T.rund(0.05, 0.05, 0.1, 10, TOPF.schnee, hx + a * 0.13, y + 0.38, hz + b * 0.13, b ? Math.PI / 2 : 0, 0, a ? Math.PI / 2 : 0));
   // Laterne
   const lx = -L.w / 2 + 0.9; T.rund(0.045, 0.07, 3.4, 8, TOPF.waldgruen, lx, 1.7, hz); T.stab([lx, 3.35, hz], [lx, 3.62, hz - 0.7], 0.03, TOPF.waldgruen, 6); T.kasten(0.16, 0.08, 0.34, TOPF.waldgruen, lx, 3.6, hz - 0.8);
+  // Ruhiger, blasser Rand (ca. 5 m je Seite): Bürgersteig, Bordstein und Straße laufen weich aus
+  const M = 5;
+  [-1, 1].forEach((dir) => {
+    const cx = dir * (l / 2 + M / 2);
+    T.kasten(M, 0.38, B, TOPF.sand + '|0.92', cx, y - 0.21, z0 + B / 2);
+    T.kasten(M, 0.42, 0.16, TOPF.schiefer + '|0.9', cx, y - 0.21, z0 + B + 0.08);
+    T.kasten(M, 0.28, F, TOPF.kohle + '|0.92', cx, y - 0.28, z0 + B + 0.16 + F / 2);
+  });
+  // Gegenüberliegender schmaler Bürgersteigstreifen (angedeutet)
+  T.kasten(l + 2 * M, 0.36, 1.2, TOPF.sand + '|0.9', 0, y - 0.22, z0 + B + 0.16 + F + 0.6);
+  // Weiche Ausblend-Fläche rund um den 5-m-Rand (nur visuell, ohne Auswirkung auf Kamera-Rahmen)
+  const fTex = (() => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 256, 0);
+    gr.addColorStop(0, 'rgba(255,255,255,0)');
+    gr.addColorStop(0.22, 'rgba(255,255,255,0.45)');
+    gr.addColorStop(0.78, 'rgba(255,255,255,0.45)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 64);
+    return new THREE.CanvasTexture(c);
+  })();
+  const fadeM = new THREE.Mesh(
+    new THREE.PlaneGeometry(l + 2 * M + 2, 1.4),
+    new THREE.MeshBasicMaterial({ map: fTex, color: TOPF.papier, transparent: true, opacity: 0.4, depthWrite: false })
+  );
+  fadeM.rotation.x = -Math.PI / 2; fadeM.position.set(0, y - 0.11, z0 + B + 0.16 + F + 1.5); strG.add(fadeM);
   T.fertig();
 };
 // ---- Parkende Autos: alle paar Tage steht ein anderes da, manchmal keins ----
@@ -66,8 +92,42 @@ const passantNeu = (t) => {
   else if (tischDa()) { p.z = Math.max(p.z, tischZ() + 0.62); if (GARD.tisch.L.length && !brett && (p.nb || r() < 0.65)) { p.halt = tischX() + (r() - 0.5) * tischG().l; p.warte = Math.max(p.warte, 7000 + 6000 * r()); p.isst = true; } } // am Tisch vorbei, mancher bleibt und nimmt sich etwas
   return p;
 };
+// ---- Nachbarn auf der Treppe (Stoop): bis zu 2 bekannte Nachbarn sitzen und grüßen ----
+const STOOP = { L: [], tag: -1, rufT: 0 };
+const stoopWeg = () => STOOP.L.forEach((s) => { s.da = false; if (s.m) s.m.visible = false; Object.values(s.tex || {}).forEach((x) => x.dispose()); s.tex = {}; });
+const stoopTick = (t) => {
+  const G = BRANDS.W, an = !!STR && !st.roots && !eveL && !!G && G.userData.zier && G.userData.zier.visible && !(wxNow && (wxNow.rain > 0.6 || wxNow.tmax < 4));
+  if (!an) { STOOP.L.forEach((s) => { if (s.m) s.m.visible = false; }); return; }
+  const tag = st.year * 400 + Math.floor(st.day);
+  if (STOOP.tag !== tag) {
+    STOOP.tag = tag; stoopWeg();
+    const wu = nbWunsch();
+    const pool = nbListe().filter((q) => nbDa(q) && !PASSANT.L.some((p) => p.da && p.nb === q));
+    if (wu && pool.includes(wu.q)) { pool.splice(pool.indexOf(wu.q), 1); pool.unshift(wu.q); }
+    const pick = pool.slice(0, Math.min(2, pool.length));
+    pick.forEach((nb, i) => {
+      let s = STOOP.L[i]; if (!s) { s = { m: mkFlat(1, 1), tex: {} }; STOOP.L.push(s); }
+      const bas = nbChr(nb); Object.assign(s, { nb, bas, ch: passantKleid({ bas, nb }), da: true, tex: {} });
+    });
+  }
+  const L = GARD.lawn, bz = -0.2 + L.d / 2 + 0.4;
+  STOOP.L.forEach((s, i) => {
+    if (!s.da || !s.nb) { if (s.m) s.m.visible = false; return; }
+    if (PASSANT.L.some((p) => p.da && p.nb === s.nb)) { s.m.visible = false; return; }
+    const f = Math.floor(t / 1200 + i) % 2, tex = passantTex(s, 'sit', f, 'q'), h = CHRH * (s.nb.klein ? 0.76 : 0.96);
+    s.m.userData.w = h * CW / CH; s.m.userData.h = h; s.m.userData.face = 1;
+    // Zwei Plätze auf den Stufen der linken Haustreppe
+    const sx = -L.w / 2 + 0.75 + i * 0.46, sy = 0.28 + i * 0.16, sz = bz - 0.55 - i * 0.28;
+    showFlat(s.m, sx, sy, sz, tex);
+  });
+  if (t > STOOP.rufT && STOOP.L.some((s) => s.da && s.m.visible)) {
+    const da = STOOP.L.filter((s) => s.da && s.m.visible), s = da[Math.floor(Math.random() * da.length)];
+    if (s) { const w = nbWunsch(); ruf(s.m, wahl(w && w.q === s.nb ? s.nb.say.wunsch : nbErinnert(s.nb) || s.nb.say.gruss), 4200); }
+    STOOP.rufT = t + 18000 + Math.random() * 14000;
+  }
+};
 const animStrasse = (t, dt) => {
-  schuttTick(); bombTick(); rufTick(t); hydTick(t); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick(); wandTick(); autoTick(); festTick(); haubeTick(t); nhTick(t, dt);
+  schuttTick(); bombTick(); rufTick(t); hydTick(t); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick(); wandTick(); autoTick(); festTick(); haubeTick(t); nhTick(t, dt); stoopTick(t);
   const an = !st.roots && !eveL, fest = festVoll(), voll = wxNow && wxNow.rain > 0.6 ? 1 : fest ? PASSANT.fest : PASSANT.max;
   if (an && t > PASSANT.next) { if (PASSANT.L.filter((p) => p.da).length < voll) passantNeu(t); PASSANT.next = t + (fest ? 500 : 2500) + Math.random() * 6500; }
   const cd = camDir(st.az, st.el), rx = cd.z; // Bildrichtung rechts in Weltkoordinaten (x-Anteil)
