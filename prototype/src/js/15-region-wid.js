@@ -170,6 +170,7 @@ REGDEF.wid = (S) => ({
   },
   view: { az: 135 }, // Startkamera: von Südosten, freie Sicht auf Beete, Bäume und Matte
   edge: {},
+  gelaende: {},
   start: { w: [12, 16], d: [10, 14], beete: [3, 5], baeume: [2, 5], abstand: 0.5, weg: 0.6, suedfrei: true },
   g0: () => ({
     name: 'Widou Thiengoly', loc: 'widou',

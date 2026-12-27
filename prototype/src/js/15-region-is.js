@@ -133,7 +133,7 @@ wege: [
   shed: { wall: ['holz'], roof: ['pult'], cover: ['holz'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.schnee], roof: [TOPF.zinnober], door: [TOPF.schieferblau], frame: [TOPF.schnee] }, kit: { wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.schnee, roof: TOPF.zinnober, door: TOPF.schieferblau, frame: TOPF.schnee } } },
   view: { az: 135 },
   edge: { S: 'lavawall' },
-  gelaende: { innen: 'haus', rahmen: 'schnee', gruen: true, hof: { d: 3.2, tuer: 2.2, topf: 4.7, boden: 'maigruen', bluete: { c: 'schieferblau', von: 158, bis: 205 } } },
+  gelaende: { innen: 'haus', rahmen: 'schnee', gruen: true, umgebung: 'lava', hof: { d: 3.2, tuer: 2.2, topf: 4.7, boden: 'maigruen', bluete: { c: 'schieferblau', von: 158, bis: 205 } } },
   style: 'papier',
   // Farben: Basalt, Schnee, Moos, das rote Blechdach und das rosa Licht der Pflanzenlampen
   farben: {

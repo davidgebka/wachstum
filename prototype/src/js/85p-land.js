@@ -97,5 +97,14 @@ const landTick = () => {
     for (let v = -d / 2 + 0.3; v < d / 2; v += 0.32) T.kasten(w - 0.5, 0.05, 0.12, (F.lehm || F.holz) + '|0.82', cx, y + 0.012, cz + v); // geharkte Reihen
     if (hang && !REG.mauern) for (let k = 0; k < 4; k++) for (let x = -w / 2; x < w / 2; x += 0.5) T.kasten(0.47, 0.26, 0.34, k % 2 ? F.sand : F.papier, x + 0.25, y + 0.13 + k * 0.27, cz - d / 2 + 0.2); // neue Trockenmauer am Hang
   }
+  // Steintreppe hinauf zur Nordterrasse während der Erweiterung (n=2: Sockel, n=3: volle Stufen)
+  if (hang && n >= 2) {
+    const ty0 = GEL.terrasse ? GEL.terrasse.y : 0, stX = -0.15, stW = typeof TERR !== 'undefined' ? TERR.st : 1.1;
+    const zFront = -0.2 - L.d / 2, steps = n === 2 ? 2 : 4;
+    for (let s = 0; s < steps; s++) {
+      const sh = (y - ty0) * (s + 1) / 4;
+      T.kasten(stW, sh, 0.28, s % 2 ? F.schiefer : F.sand + '|0.92', stX, ty0 + sh / 2, zFront + 0.28 - s * 0.24);
+    }
+  }
   T.fertig();
 };

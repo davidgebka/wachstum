@@ -171,8 +171,8 @@ wege: [
     { k: 'kies', n: 'Kies', t: 'Heller Kies, der Schuhe sauber hält.', bild: 'kies', f: [TOPF.schiefer, TOPF.papier, TOPF.sand] }
   ],
   erweiterung: {
-    n: 'Land jenseits des Bachs', t: 'Hinter dem Ufer beginnt dichtes Bambusgras (Sasa). Die Brücke steht schon. Wer die Wurzeln gründlich ausgräbt, gewinnt dort Platz für Beete und Bäume.', seite: 'O', m: 7, bild: 'bambusgras',
-    schritte: [['any', 3, 'Bambusgras mähen'], ['frost', 5, 'Wurzelgeflecht ausgraben'], ['frost', 3, 'Boden lockern und ebnen'], ['any', 2, 'Zaun versetzen']]
+    n: 'Land jenseits des Bachs', t: 'Der Bach bildet die alte Ostgrenze, nur ein schmaler Bohlensteg führt hinüber. Zuerst baust du eine richtige Holzbrücke, dann räumst du das Bambusgras (Sasa) für mehr Platz.', seite: 'O', m: 7, bild: 'bambusgras',
+    schritte: [['any', 3, 'Holzbrücke über den Bach bauen'], ['any', 3, 'Bambusgras mähen'], ['frost', 5, 'Wurzelgeflecht ausgraben'], ['any', 3, 'Boden ebnen und Zaun versetzen']]
   },
   shedStyle: 'engawa', // Bauart (SHEDSTIL)
   shed: {
