@@ -13,32 +13,16 @@ const strBau = () => {
   [[0, 1], [1, 0], [-1, 0]].forEach(([a, b]) => T.rund(0.05, 0.05, 0.1, 10, TOPF.schnee, hx + a * 0.13, y + 0.38, hz + b * 0.13, b ? Math.PI / 2 : 0, 0, a ? Math.PI / 2 : 0));
   // Laterne
   const lx = -L.w / 2 + 0.9; T.rund(0.045, 0.07, 3.4, 8, TOPF.waldgruen, lx, 1.7, hz); T.stab([lx, 3.35, hz], [lx, 3.62, hz - 0.7], 0.03, TOPF.waldgruen, 6); T.kasten(0.16, 0.08, 0.34, TOPF.waldgruen, lx, 3.6, hz - 0.8);
-  // Ruhiger, blasser Rand (ca. 5 m je Seite): Bürgersteig, Bordstein und Straße laufen weich aus
+  // Ruhiger, blasser Rand (ca. 5 m je Seite): bündig auf gleicher Höhe ohne Stufe
   const M = 5;
   [-1, 1].forEach((dir) => {
     const cx = dir * (l / 2 + M / 2);
-    T.kasten(M, 0.38, B, TOPF.sand + '|0.92', cx, y - 0.21, z0 + B / 2);
-    T.kasten(M, 0.42, 0.16, TOPF.schiefer + '|0.9', cx, y - 0.21, z0 + B + 0.08);
-    T.kasten(M, 0.28, F, TOPF.kohle + '|0.92', cx, y - 0.28, z0 + B + 0.16 + F / 2);
+    T.kasten(M, 0.4, B, TOPF.sand + '|0.94', cx, y - 0.2, z0 + B / 2);
+    T.kasten(M, 0.44, 0.16, TOPF.schiefer + '|0.92', cx, y - 0.2, z0 + B + 0.08);
+    T.kasten(M, 0.3, F, TOPF.kohle + '|0.94', cx, y - 0.27, z0 + B + 0.16 + F / 2);
   });
-  // Gegenüberliegender schmaler Bürgersteigstreifen (angedeutet)
-  T.kasten(l + 2 * M, 0.36, 1.2, TOPF.sand + '|0.9', 0, y - 0.22, z0 + B + 0.16 + F + 0.6);
-  // Weiche Ausblend-Fläche rund um den 5-m-Rand (nur visuell, ohne Auswirkung auf Kamera-Rahmen)
-  const fTex = (() => {
-    const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
-    const gr = g.createLinearGradient(0, 0, 256, 0);
-    gr.addColorStop(0, 'rgba(255,255,255,0)');
-    gr.addColorStop(0.22, 'rgba(255,255,255,0.45)');
-    gr.addColorStop(0.78, 'rgba(255,255,255,0.45)');
-    gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 256, 64);
-    return new THREE.CanvasTexture(c);
-  })();
-  const fadeM = new THREE.Mesh(
-    new THREE.PlaneGeometry(l + 2 * M + 2, 1.4),
-    new THREE.MeshBasicMaterial({ map: fTex, color: TOPF.papier, transparent: true, opacity: 0.4, depthWrite: false })
-  );
-  fadeM.rotation.x = -Math.PI / 2; fadeM.position.set(0, y - 0.11, z0 + B + 0.16 + F + 1.5); strG.add(fadeM);
+  // Gegenüberliegender schmaler Bürgersteigstreifen (angedeutet, bündig)
+  T.kasten(l + 2 * M, 0.36, 1.2, TOPF.sand + '|0.92', 0, y - 0.22, z0 + B + 0.16 + F + 0.6);
   T.fertig();
 };
 // ---- Parkende Autos: alle paar Tage steht ein anderes da, manchmal keins ----
@@ -116,8 +100,8 @@ const stoopTick = (t) => {
     if (PASSANT.L.some((p) => p.da && p.nb === s.nb)) { s.m.visible = false; return; }
     const f = Math.floor(t / 1200 + i) % 2, tex = passantTex(s, 'sit', f, 'q'), h = CHRH * (s.nb.klein ? 0.76 : 0.96);
     s.m.userData.w = h * CW / CH; s.m.userData.h = h; s.m.userData.face = 1;
-    // Zwei Plätze auf den Stufen der linken Haustreppe
-    const sx = -L.w / 2 + 0.75 + i * 0.46, sy = 0.28 + i * 0.16, sz = bz - 0.55 - i * 0.28;
+    // Zwei Plätze auf den Stufen der außen liegenden Haustreppe (westlich der Brandwand)
+    const sx = -L.w / 2 - 1.32 - i * 0.48, sy = 0.48 - i * 0.16, sz = bz + 1.05 + i * 0.28;
     showFlat(s.m, sx, sy, sz, tex);
   });
   if (t > STOOP.rufT && STOOP.L.some((s) => s.da && s.m.visible)) {

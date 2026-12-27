@@ -42,16 +42,86 @@ const umgBahnBuild = () => {
     const sx = x0 + 0.8 + i * (L.w - 1.6) / 5 + (rnd() - 0.5) * 0.4;
     T.geo(new THREE.DodecahedronGeometry(0.14 + rnd() * 0.06, 0).scale(1.3, 0.55, 1), F.sand + '|0.88', sx, 0.04, zN - 1.4, 0, rnd() * 6, 0);
   }
-  // Nachbargarten im Westen (bewegt sich nicht bei Ost-Erweiterung): kleine Beete, Laube-Andeutung & Zaun
+  // Nachbargarten im Westen (bewegt sich nicht bei Ost-Erweiterung): liebevoller Schrebergarten
   const nx = x0 - 2.7;
-  T.kasten(4.2, 0.06, L.d + 0.6, F.maigruen + '|0.86', nx, -0.03, L.z);
-  [[-1.6, 2.2], [0.8, 2.2]].forEach(([cz, len]) => {
-    T.kasten(2.4, 0.16, len, F.holz + '|0.86', nx, 0.06, L.z + cz);
-    T.kasten(2.2, 0.18, len - 0.2, F.dunkelholz + '|0.84', nx, 0.07, L.z + cz);
-  });
-  // Kleines gedämpftes Nachbarlauben-Dach im Hintergrund
-  T.kasten(1.8, 1.35, 1.5, F.holz + '|0.84', nx - 0.9, 0.65, zN + 1.2);
-  T.kasten(2.05, 0.14, 1.75, F.terrakotta + '|0.82', nx - 0.9, 1.38, zN + 1.2, 0.12);
+  // Rasenfläche läuft nach Norden bündig bis an den Bahndamm (keine ausgeschnittene NW-Ecke)
+  T.kasten(4.4, 0.06, L.d + 2.0, F.maigruen + '|0.88', nx, -0.03, L.z - 0.7);
+  // Schmaler Kies- und Trittsteinweg von der Laube nach Süden
+  T.kasten(0.58, 0.025, L.d - 2.1, F.sand + '|0.88', nx - 0.55, 0.006, L.z + 0.6);
+  for (let i = 0; i < 6; i++) {
+    T.kasten(0.36, 0.032, 0.24, F.schiefer + '|0.88', nx - 0.55 + (i % 2 ? 0.05 : -0.05), 0.012, zN + 2.4 + i * 0.92);
+  }
+  // Zwei eingefasste Beete mit Holzrand, Eckpfosten, Erde und echten Pflanzenreihen
+  const beet = (cx, cz, w, len, art) => {
+    T.kasten(w, 0.16, len, F.holz + '|0.88', cx, 0.08, cz);
+    T.kasten(w - 0.18, 0.15, len - 0.18, F.dunkelholz + '|0.9', cx, 0.095, cz);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) =>
+      T.kasten(0.08, 0.22, 0.08, F.dunkelholz + '|0.86', cx + sx * (w / 2 - 0.04), 0.11, cz + sz * (len / 2 - 0.04))
+    );
+    const cols = 3, rows = 4;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const px = cx - (w / 2 - 0.36) + c * (w - 0.72) / (cols - 1);
+      const pz = cz - (len / 2 - 0.34) + r * (len - 0.68) / (rows - 1);
+      if (art === 'salat') {
+        T.geo(new THREE.DodecahedronGeometry(0.11 + (r % 2) * 0.02, 0).scale(1.15, 0.65, 1.1), (c + r) % 2 ? F.blattgruen + '|0.9' : F.maigruen + '|0.9', px, 0.21, pz, 0, rnd() * 3, 0);
+      } else {
+        if (r < 2) {
+          // Stangen/Tomaten mit Ranken & kleinen roten Früchten
+          T.rund(0.018, 0.022, 0.72, 5, F.holz + '|0.86', px, 0.48, pz);
+          T.geo(new THREE.DodecahedronGeometry(0.12, 0).scale(0.95, 1.3, 0.95), F.waldgruen + '|0.86', px, 0.44, pz, 0, rnd() * 3, 0);
+          if ((r + c) % 2 === 0) T.geo(new THREE.SphereGeometry(0.036, 6, 5), F.zinnober + '|0.88', px + 0.09, 0.46, pz + 0.06);
+        } else {
+          // Kräuter- / Blumenreihe
+          T.geo(new THREE.DodecahedronGeometry(0.085, 0).scale(1.1, 0.7, 1.1), F.blattgruen + '|0.88', px, 0.2, pz, 0, rnd() * 3, 0);
+          if ((r + c) % 2) T.geo(new THREE.SphereGeometry(0.035, 6, 5), (c === 1 ? F.ocker : F.terrakotta) + '|0.9', px, 0.28, pz);
+        }
+      }
+    }
+  };
+  beet(nx + 0.78, L.z - 0.85, 1.55, 2.0, 'tomate');
+  beet(nx + 0.78, L.z + 1.55, 1.55, 1.9, 'salat');
+  // Gemütliche Schrebergarten-Laube im Norden mit Satteldach, Tür, Fenster, Blumenkasten & Regenfass
+  const lx = nx - 0.68, lz = zN + 1.45, lw = 2.05, ld = 1.65, lh = 1.35;
+  T.kasten(lw, lh, ld, F.holz + '|0.88', lx, lh / 2, lz);
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) =>
+    T.kasten(0.1, lh + 0.06, 0.1, F.dunkelholz + '|0.86', lx + sx * (lw / 2 - 0.03), lh / 2, lz + sz * (ld / 2 - 0.03))
+  );
+  // Satteldach aus zwei geneigten Ziegel-Hälften + Firstbalken
+  [-1, 1].forEach((s) =>
+    T.kasten(lw + 0.36, 0.09, ld * 0.66, F.terrakotta + '|0.86', lx, lh + 0.24, lz + s * ld * 0.26, s * 0.46)
+  );
+  T.kasten(lw + 0.4, 0.1, 0.12, F.dunkelholz + '|0.84', lx, lh + 0.47, lz);
+  // Tür (nach Süden zum Weg) + Fenster (nach Osten zum Garten) + Blumenkasten
+  T.kasten(0.56, 1.05, 0.05, F.dunkelholz + '|0.88', lx - 0.28, 0.54, lz + ld / 2 + 0.01);
+  T.kasten(0.66, 0.08, 0.09, F.sand + '|0.86', lx - 0.28, 1.1, lz + ld / 2 + 0.03);
+  T.kasten(0.05, 0.48, 0.52, F.schieferblau + '|0.78', lx + lw / 2 + 0.01, 0.82, lz + 0.08);
+  T.kasten(0.08, 0.07, 0.62, F.sand + '|0.88', lx + lw / 2 + 0.03, 0.55, lz + 0.08);
+  T.kasten(0.16, 0.13, 0.56, F.terrakotta + '|0.86', lx + lw / 2 + 0.1, 0.52, lz + 0.08);
+  [-0.14, 0.08, 0.3].forEach((oz, i) => T.geo(new THREE.SphereGeometry(0.055, 6, 5), (i % 2 ? F.ocker : F.zinnober) + '|0.9', lx + lw / 2 + 0.1, 0.64, lz + oz));
+  // Regenfass neben der Laube
+  T.rund(0.24, 0.26, 0.58, 10, F.schieferblau + '|0.88', lx + lw / 2 + 0.32, 0.29, lz - 0.52);
+  T.rund(0.25, 0.25, 0.04, 10, F.kohle + '|0.82', lx + lw / 2 + 0.32, 0.58, lz - 0.52);
+  // Kleine Holzbank + Tontopf am Weg
+  T.kasten(0.36, 0.05, 0.96, F.holz + '|0.9', nx - 1.38, 0.32, L.z + 0.8);
+  [-0.36, 0.36].forEach((oz) => T.kasten(0.28, 0.3, 0.07, F.dunkelholz + '|0.88', nx - 1.38, 0.15, L.z + 0.8 + oz));
+  T.rund(0.11, 0.08, 0.18, 7, F.terrakotta + '|0.88', nx - 1.38, 0.09, L.z + 1.48);
+  T.geo(new THREE.DodecahedronGeometry(0.1, 0), F.blattgruen + '|0.88', nx - 1.38, 0.24, L.z + 1.48);
+  // Kleiner Apfelbaum in der Südwestecke
+  const tx = nx - 1.28, tz = zS - 1.15;
+  T.rund(0.08, 0.12, 1.05, 7, F.holz + '|0.86', tx, 0.52, tz);
+  T.geo(new THREE.DodecahedronGeometry(0.68, 0).scale(1.12, 0.88, 1.05), F.waldgruen + '|0.85', tx, 1.38, tz, 0, 0.7, 0);
+  T.geo(new THREE.DodecahedronGeometry(0.46, 0), F.blattgruen + '|0.86', tx + 0.26, 1.56, tz - 0.18, 0, 1.4, 0);
+  [[0.36, 1.42, 0.28], [-0.28, 1.52, 0.34], [0.06, 1.72, -0.22]].forEach(([ax, ay, az]) =>
+    T.geo(new THREE.SphereGeometry(0.052, 6, 5), F.zinnober + '|0.88', tx + ax, ay, tz + az)
+  );
+  // Kompostkiste in der Nordostecke (neben der Laube)
+  T.kasten(0.76, 0.52, 0.76, F.holz + '|0.86', nx + 1.18, 0.26, zN + 0.88);
+  T.kasten(0.64, 0.48, 0.64, F.dunkelholz + '|0.92', nx + 1.18, 0.28, zN + 0.88);
+  // Niedriger Holzzaun am Westrand des Nachbargartens
+  for (let i = 0; i <= 4; i++) {
+    T.kasten(0.07, 0.58, 0.07, F.holz + '|0.84', nx - 2.1, 0.29, zN + 0.2 + i * (L.d - 0.4) / 4);
+  }
+  [0.2, 0.42].forEach((ry) => T.kasten(0.04, 0.05, L.d - 0.4, F.holz + '|0.84', nx - 2.1, ry, L.z));
   T.fertig(); umgSchatten(umgG);
 
   // Dezenter Regionalzug (Lok + 2 Wagen), fährt ruhig alle ~70 s vorbei
@@ -74,33 +144,55 @@ const umgDampf = [];
 const umgLavaBuild = () => {
   const L = LAWN, M = 5, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(503); umgDampf.length = 0;
-  // Weiche, gedämpfte Basalt- und Moosfläche (ca. 5 m Rand)
-  const skirt = new THREE.Mesh(
-    new THREE.PlaneGeometry(L.w + 2 * M + 2, L.d + 2 * M + 2),
-    new THREE.MeshBasicMaterial({ map: umgFadeTex(), color: F.oliv || F.schiefer, transparent: true, opacity: 0.42, depthWrite: false })
-  );
-  skirt.rotation.x = -Math.PI / 2; skirt.position.set(0, -0.04, L.z); umgG.add(skirt);
-  // Bemooste Lavabrocken im Osten und Norden (verschiebt sich mit Erweiterung nach außen)
-  for (let i = 0; i < 18; i++) {
-    const east = i < 11, px = east ? x1 + 0.9 + rnd() * (M - 1.3) : x0 + rnd() * L.w;
-    const pz = east ? zN + rnd() * L.d : zN - 0.9 - rnd() * (M - 1.4);
-    const r = 0.35 + rnd() * 0.4;
-    T.geo(new THREE.DodecahedronGeometry(r, 0).scale(1.2, 0.55 + rnd() * 0.3, 1.0), (i % 2 ? F.kohle : F.schiefer) + '|0.9', px, r * 0.22, pz, 0, rnd() * 6, 0);
-    T.geo(new THREE.DodecahedronGeometry(r * 0.85, 0).scale(1.05, 0.25, 0.95), F.oliv + '|0.86', px, r * 0.48, pz, 0, rnd() * 6, 0);
+  const E = typeof landDef === 'function' ? landDef() : null;
+  const ostBau = E && E.seite === 'O' && typeof landFertig === 'function' && !landFertig() && ((typeof landStand === 'function' && landStand() > 0) || (GARD.build && GARD.build.k === 'land')) ? E.m + 0.6 : 0;
+  // Feste Basalt- und Moosplatten im Osten und Norden — inklusive NW- und NE-Ecke, ohne ausgeschnittene Ecken
+  const ox = x1 + ostBau + M / 2 + 0.1;
+  const xWest = x0 - 4.5, xEast = x1 + ostBau + M + 0.1, nW = xEast - xWest, nX = (xWest + xEast) / 2;
+  T.kasten(M, 0.24, L.d + M + 0.3, F.schiefer + '|0.9', ox, -0.14, L.z - M / 2 - 0.05);
+  T.kasten(M - 0.3, 0.05, L.d + M - 0.2, F.oliv + '|0.86', ox, -0.005, L.z - M / 2 - 0.05);
+  T.kasten(nW, 0.24, M, F.schiefer + '|0.9', nX, -0.14, zN - M / 2 - 0.1);
+  T.kasten(nW - 0.3, 0.05, M - 0.3, F.oliv + '|0.86', nX, -0.005, zN - M / 2 - 0.1);
+  // Bemooste Lavabrocken fest auf den Basaltplatten (auch in den Ecken)
+  for (let i = 0; i < 20; i++) {
+    const east = i < 12, px = east ? x1 + ostBau + 0.9 + rnd() * (M - 1.5) : xWest + 0.6 + rnd() * (nW - 1.2);
+    const pz = east ? zN - M + 0.9 + rnd() * (L.d + M - 1.4) : zN - 0.9 - rnd() * (M - 1.6);
+    const r = 0.32 + rnd() * 0.36;
+    T.geo(new THREE.DodecahedronGeometry(r, 0).scale(1.2, 0.55 + rnd() * 0.28, 1.0), (i % 2 ? F.kohle : F.schiefer) + '|0.9', px, r * 0.2, pz, 0, rnd() * 6, 0);
+    T.geo(new THREE.DodecahedronGeometry(r * 0.85, 0).scale(1.05, 0.24, 0.95), F.oliv + '|0.86', px, r * 0.44, pz, 0, rnd() * 6, 0);
   }
-  // Schafweide-Andeutung im Westen: einfacher Holzzaun & 2 ruhige Schaf-Silhouetten
-  const wx = x0 - 2.6;
-  T.kasten(4.2, 0.05, L.d * 0.65, F.maigruen + '|0.82', wx, -0.025, L.z + 1.0);
-  [-1.8, 0.2, 2.2, 4.2].forEach((oz) => T.kasten(0.08, 0.68, 0.08, F.holz + '|0.85', x0 - 0.65, 0.34, L.z + oz));
-  [0.24, 0.5].forEach((oy) => T.kasten(0.04, 0.05, 6.2, F.holz + '|0.85', x0 - 0.65, oy, L.z + 1.2));
-  [[wx - 0.4, L.z + 0.6, 0.4], [wx + 0.45, L.z + 2.2, -0.6]].forEach(([sx, sz, ry]) => {
-    T.geo(new THREE.DodecahedronGeometry(0.28, 0).scale(1.3, 0.85, 0.85), F.schnee + '|0.92', sx, 0.36, sz, 0, ry, 0);
-    T.kasten(0.14, 0.14, 0.14, F.kohle + '|0.9', sx + 0.34 * Math.cos(ry), 0.42, sz - 0.34 * Math.sin(ry));
+  // Schafweide im Westen: feste Grasplatte bündig bis zur Nordplatte, umlaufender Holzzaun, Tränke & 2 Schafe mit Beinen
+  const wx = x0 - 2.4, pw = 4.2, pd = L.d + 0.2, pzC = L.z;
+  T.kasten(pw, 0.22, pd, F.holz + '|0.86', wx, -0.13, pzC);
+  T.kasten(pw - 0.12, 0.06, pd - 0.12, F.maigruen + '|0.88', wx, -0.005, pzC);
+  // Zaunpfosten & Riegel entlang Ost-, Nord- und Westseite der Weide
+  const zP0 = pzC - pd / 2 + 0.45, zP1 = pzC + pd / 2 - 0.35;
+  for (let i = 0; i <= 3; i++) {
+    const pz = zP0 + i * (zP1 - zP0) / 3;
+    T.kasten(0.08, 0.68, 0.08, F.holz + '|0.86', wx + pw / 2 - 0.12, 0.34, pz);
+    T.kasten(0.08, 0.68, 0.08, F.holz + '|0.86', wx - pw / 2 + 0.12, 0.34, pz);
+  }
+  [0.24, 0.5].forEach((oy) => {
+    T.kasten(0.04, 0.05, zP1 - zP0, F.holz + '|0.86', wx + pw / 2 - 0.12, oy, pzC);
+    T.kasten(0.04, 0.05, zP1 - zP0, F.holz + '|0.86', wx - pw / 2 + 0.12, oy, pzC);
+    T.kasten(pw - 0.24, 0.05, 0.04, F.holz + '|0.86', wx, oy, zP0);
+  });
+  // Kleine Holztränke mit Wasser
+  T.kasten(0.95, 0.28, 0.42, F.dunkelholz + '|0.88', wx - 0.85, 0.16, zP0 + 0.65);
+  T.kasten(0.82, 0.06, 0.3, F.schieferblau + '|0.92', wx - 0.85, 0.29, zP0 + 0.65);
+  // Zwei Islandschafe mit Beinen, Körper und Kopf
+  [[wx - 0.35, pzC - 0.35, 0.35], [wx + 0.55, pzC + 1.15, -0.55]].forEach(([sx, sz, ry]) => {
+    const cs = Math.cos(ry), sn = Math.sin(ry);
+    [[-0.18, -0.11], [0.18, -0.11], [-0.18, 0.11], [0.18, 0.11]].forEach(([lx, lz]) =>
+      T.kasten(0.06, 0.24, 0.06, F.kohle + '|0.9', sx + lx * cs - lz * sn, 0.14, sz + lx * sn + lz * cs)
+    );
+    T.geo(new THREE.DodecahedronGeometry(0.28, 0).scale(1.3, 0.85, 0.85), F.schnee + '|0.92', sx, 0.38, sz, 0, ry, 0);
+    T.kasten(0.15, 0.15, 0.15, F.kohle + '|0.9', sx + 0.34 * cs, 0.46, sz - 0.34 * sn);
   });
   T.fertig(); umgSchatten(umgG);
   // 3 langsame Erdwärme-Dampfwolken über dem Lavafeld
   if (typeof glowTex !== 'undefined') {
-    [[x1 + 2.2, zN + 2.4], [x1 + 3.1, zS - 3.0], [x0 + 3.0, zN - 2.4]].forEach(([dx, dz], i) => {
+    [[x1 + ostBau + 2.2, zN + 2.4], [x1 + ostBau + 3.1, zS - 3.0], [x0 + 3.0, zN - 2.4]].forEach(([dx, dz], i) => {
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: F.schnee, transparent: true, depthWrite: false, opacity: 0 }));
       sp.position.set(dx, 0.4, dz); sp.scale.setScalar(1.2); sp.userData = { x: dx, z: dz, ph: i * 0.33 }; umgDynG.add(sp); umgDampf.push(sp);
     });
@@ -118,7 +210,7 @@ const umgChinampaBuild = () => {
     new THREE.MeshBasicMaterial({ map: umgFadeTex(), color: wCol, transparent: true, opacity: 0.5, depthWrite: false })
   );
   see.rotation.x = -Math.PI / 2; see.position.set(0, -K + 0.01, L.z + 1.5); umgG.add(see);
-  // Nachbar-Chinampas im Osten und Süden (gedämpfte Blumenbeete & Ahuejote-Grün)
+  // Nachbar-Chinampas im offenen Wasser (südlich des Ufers und frei von einer laufenden Ost-Erweiterung)
   const blume = [F.ocker + '|0.86', F.terrakotta + '|0.84', F.altrosa + '|0.88', F.zinnober + '|0.8'];
   const insel = (cx, cz, w, d) => {
     T.kasten(w, K + 0.14, d, F.tinte + '|0.9', cx, -K / 2 - 0.05, cz);
@@ -129,8 +221,12 @@ const umgChinampaBuild = () => {
     }
     T.geo(new THREE.ConeGeometry(0.42, 1.4, 6), F.waldgruen + '|0.82', cx + w / 2 - 0.35, 0.75, cz - d / 2 + 0.4, 0, rnd() * 6, 0);
   };
-  insel(x1 + 3.0, L.z + 1.4, 2.8, 7.6);
-  insel(x0 - 2.9, L.z + 1.8, 2.4, 6.2);
+  const E = typeof landDef === 'function' ? landDef() : null;
+  const ostBau = E && E.seite === 'O' && typeof landFertig === 'function' && !landFertig() && ((typeof landStand === 'function' && landStand() > 0) || (GARD.build && GARD.build.k === 'land')) ? E.m + 0.8 : 0;
+  const ufer = typeof KAN === 'object' && KAN ? KAN.ufer : 3.2;
+  const zW = L.z - L.d / 2 + ufer + 1.0, insD = Math.max(3.6, (L.z + L.d / 2) - zW), czW = zW + insD / 2;
+  insel(x1 + ostBau + 2.8, czW, 2.4, insD);
+  insel(x0 - 2.9, czW + 0.2, 2.3, Math.max(3.4, insD - 0.4));
   T.fertig(); umgSchatten(umgG);
   // Bunte Trajinera (Marktboot) im südlichen Außenkanal
   if (typeof kanuBau === 'function') {
@@ -151,7 +247,8 @@ const umgTick = (t) => {
     if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgBoot = null; umgDampf.length = 0; umgK = ''; }
     return;
   }
-  const key = [art, LAWN.w, LAWN.d, st.roots, REGK].join('|');
+  const landS = (art === 'chinampa' || art === 'lava') && typeof landStand === 'function' ? landStand() + (GARD.build && GARD.build.k === 'land' ? 'b' : '') : '';
+  const key = [art, LAWN.w, LAWN.d, st.roots, REGK, landS].join('|');
   if (key !== umgK) {
     umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgBoot = null; umgDampf.length = 0;
     if (art === 'bahn') umgBahnBuild();

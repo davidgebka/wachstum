@@ -7,4 +7,4 @@ NEU['ü'] = { PLAN: [{ n: 'Chinakohl', a: 215, m: 300, e: 345, s0: 0.5, s1: 1.5,
   TOPV: () => { const m = mk(); for (let q = 0; q < 8; q++) m.F(q % 2 ? 'leaf4' : 'leaf', leafD(0, 0, q * 45, 13, 9)); for (let q = 0; q < 6; q++) m.F('shoot', leafD(0, 0, q * 60 + 20, 7, 6)); m.F('bulb2', circ(0, 0, 1.8)); return m.s; } };
 
 // Japanische Bergkirsche (Yamazakura): blüht zur Hanami-Zeit zartrosa (Tage 95–118)
-NEU.sakura = { WALD: { n: 'Kirschblüte (ヤマザクラ)', rate: 0.35, max: 12, breit: 0.34, stamm: 0.28, dicht: 0.72, wurzel: 0.7, laub: [100, 305], bluete: [95, 118], bluetenFarbe: 'kirschbluete', streu: 0.85, farbe: 'waldgruen', herbst: 'terrakotta', t: 'Die Bergkirsche (Yamazakura) blüht im April zartrosa zur Hanami-Zeit und zeigt, dass der Boden warm genug für die Aussaat ist.' } };
+NEU.sakura = { WALD: { n: 'Kirschblüte (ヤマザクラ)', rate: 0.24, max: 5.2, breit: 0.26, stamm: 0.24, dicht: 0.72, wurzel: 0.55, laub: [100, 305], bluete: [95, 118], bluetenFarbe: 'kirschbluete', streu: 0.85, farbe: 'waldgruen', herbst: 'terrakotta', t: 'Die Bergkirsche (Yamazakura) blüht im April zartrosa zur Hanami-Zeit und zeigt, dass der Boden warm genug für die Aussaat ist.' } };
