@@ -63,7 +63,11 @@ const nutzHerde = (o) => {
 };
 // freier Punkt im Gehege, nicht im Stall
 const nHofPunkt = (o) => { const S = NUTZ[o.k].stall || [0, 0], [sx, sz] = nStallOrt(o); for (let q = 0; q < 12; q++) { const x = o.x + (frnd() - 0.5) * (o.b - 0.5), z = o.z + (frnd() - 0.5) * (o.t - 0.5); if (Math.abs(x - sx) > S[0] / 2 + 0.16 || Math.abs(z - sz) > S[1] / 2 + 0.16) return [x, z]; } return [o.x - o.ex * o.b * 0.25, o.z - o.ez * o.t * 0.25]; };
-const nLauf = (P, dt, sp) => pcatStep(P, dt, sp);
+const nLauf = (P, dt, sp) => {
+  if (P.path && P.path.length && typeof tierWinkel === 'function') P.ang = tierWinkel(P.path[0][0] - P.x, P.path[0][1] - P.z).angle;
+  return pcatStep(P, dt, sp);
+};
+const nGehPose = (P) => 'geh' + (P.ang && P.ang !== 's' ? '_' + P.ang : '');
 // Weg nach draußen und zurück führt durch das Tor
 const nGeh = (o, P, x, z) => {
   const drin = (a, b) => Math.abs(a - o.x) < o.b / 2 && Math.abs(b - o.z) < o.t / 2, T = nTor(o), innen = [T.x, o.z - o.ez * (o.t / 2 - 0.2)], a = drin(P.x, P.z), b = drin(x, z);

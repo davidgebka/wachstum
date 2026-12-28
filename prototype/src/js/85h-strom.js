@@ -95,7 +95,7 @@ const eveSet = (on) => {
   if (typeof navBtns === 'function') navBtns();
   refresh(true);
 };
-const NACHT = (REG.scene || {}).nacht || null; if (NACHT) eveSky.style.background = 'linear-gradient(' + NACHT.join(',') + ')'; // eigener Nachthimmel, von oben nach unten
+const NACHT = (REG.scene || {}).nacht || null; const _nachtCol = NACHT ? NACHT[0] : (STYLE && STYLE.pal && STYLE.pal.himmelNacht) || TOPF.tinte; eveSky.style.background = _nachtCol; stageEl.style.setProperty('--nacht', _nachtCol); // flacher Nachthimmel je Region
 const hemi0 = hemi.color.clone(), hemiEve = NACHT ? new THREE.Color(NACHT[NACHT.length - 2]).lerp(new THREE.Color(TOPF.schnee), 0.45) : new THREE.Color(STYLE.c('hemiAbend')), sunEve = NACHT ? new THREE.Color(TOPF.schnee) : new THREE.Color(STYLE.c('sonneAbend')), sun0 = sunL.color.clone();
 const hillTmp = new THREE.Color(), hillDay = [], hillEve = [], hillWin = [], hillRain = [];
 if (typeof HILLS_DATA !== 'undefined' && HILLS_DATA) HILLS_DATA.forEach((h) => { hillDay.push(new THREE.Color(h.fill)); hillEve.push(new THREE.Color(h.eve || h.fill)); hillWin.push(new THREE.Color(h.win || h.fill)); hillRain.push(new THREE.Color(h.rain || h.fill)); });

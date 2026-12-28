@@ -5,6 +5,24 @@ NBILD.kaninchen = {
   // farben im Paket: [Fell, Bauch und Blume, Fleck]; ohr: „haenge“ für Widder. Posen: steh, geh (hoppeln), pick (frisst), ruh (liegt), froh (Luftsprung)
   zeichne(g, f, pose, i, D) {
     const [c0, c1, c2] = D.farben[f] || D.farben[0], fell = FT[c0], hell = FT[c1], dk = nDunkel(fell, 0.16), rosa = FT.altrosa, auge = FT.tinte;
+    if (pose.startsWith('geh_')) {
+      const ang = pose.slice(4), hop = [0, -8, -11, -4][i % 4], haeng = D.ohr === 'haenge', ox = ang === 'q' || ang === 'qb' ? 6 : 0;
+      const ohr5 = (x, y, a, c) => { g.save(); g.translate(x, y); g.rotate(a); fE(g, 0, haeng ? 11 : -14, 5.2, 15.5, c); if (!haeng) fE(g, 0.4, -13, 2.3, 11, rosa); g.restore(); };
+      if (ang === 'f' || ang === 'q') {
+        fE(g, 64, 79 + hop, 22, 18, fell); fE(g, 64 + ox * 0.5, 82 + hop, 13, 12, hell);
+        fE(g, 52, 95 + hop, 7, 4.2, dk); fE(g, 76, 95 + hop, 7, 4.2, hell);
+        ohr5(64 + ox - (haeng ? 14 : 9), 56 + hop - (haeng ? 5 : 11), haeng ? 0.28 : -0.28, dk);
+        ohr5(64 + ox + (haeng ? 14 : 8), 56 + hop - (haeng ? 5 : 11), haeng ? -0.22 : 0.22, fell);
+        fE(g, 64 + ox, 56 + hop, 16, 13.5, fell); fE(g, 64 + ox * 1.2, 60.5 + hop, 9.5, 6.5, hell);
+        fE(g, 64 + ox * 1.3, 58.5 + hop, 2.5, 1.9, rosa); fE(g, 64 + ox * 1.3 + 0.6, 58.0 + hop, 0.8, 0.6, FT.papier);
+        [[58 + ox, 53.5 + hop], [71 + ox, 53.5 + hop]].forEach(([ex, ey]) => { fE(g, ex, ey, 2.6, 3.0, D.auge ? FT[D.auge] : auge); fE(g, ex + 0.9, ey - 1.1, 0.9, 0.9, FT.papier); });
+      } else {
+        fE(g, 64, 78 + hop, 22, 18, fell); ohr5(55, 45 + hop, haeng ? 0.28 : -0.28, dk); ohr5(73, 45 + hop, haeng ? -0.28 : 0.28, dk);
+        fE(g, 64 + ox, 56 + hop, 15.5, 13, fell);
+        fE(g, 64 - ox, 83 + hop, 11.5, 11, hell); fE(g, 62 - ox, 81 + hop, 6, 5.5, FT.papier);
+      }
+      return;
+    }
     if (pose === 'sit_q') { // Phase 4: Dreiviertel-Ansicht von vorn
       fE(g, 64, 79, 22, 18, fell); fE(g, 66, 82, 13, 12, hell);
       fE(g, 52, 95, 7, 4.2, dk); fE(g, 76, 95, 7, 4.2, hell);
@@ -57,7 +75,7 @@ NBILD.kaninchen = {
       let pose = 'steh', f = 0;
       if (eveOn && (schnell || !P.path.length)) { P.m.visible = false; return; } // nachts in der Schlafkammer
       if (schnell) { P.path = []; pose = i % 2 ? 'ruh' : 'pick'; }
-      else if (P.path.length) { nLauf(P, dt, 0.5); pose = 'geh'; f = Math.floor(P.walk / 0.07) % 4; if (!P.path.length) { P.st = frnd() < 0.65 ? 'pick' : 'steh'; P.t0 = t; P.next = t + 2200 + frnd() * 3800; } }
+      else if (P.path.length) { nLauf(P, dt, 0.5); pose = nGehPose(P); f = Math.floor(P.walk / 0.07) % 4; if (!P.path.length) { P.st = frnd() < 0.65 ? 'pick' : 'steh'; P.t0 = t; P.next = t + 2200 + frnd() * 3800; } }
       else if (P.st === 'froh') { const el = t - P.t0; pose = el < 900 ? 'froh' : 'pick'; f = Math.floor(el / 170) % 2; if (t > P.heartT) { P.heartT = t + 900; popAt(P.x, 0.4, P.z, heartSm); } if (el > 4200) P.st = 'steh'; }
       else {
         const nah = chr.visible && Math.hypot(FIG.x - P.x, FIG.z - P.z) < 2.0;

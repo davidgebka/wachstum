@@ -94,6 +94,13 @@ const CATTS = { willy: CATT };
 const catTex = (who0, pose) => {
   const who = CATOLD[who0] || who0;
   if (!CATTS[who]) { const keep = Object.assign({}, CATC), pal = CATPAL[who]; const T = {}; if (pal) { Object.assign(CATC, pal); CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) T[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); }); Object.keys(CATC).forEach((k) => delete CATC[k]); Object.assign(CATC, keep); } CATTS[who] = pal ? T : CATT; }
+  if (!CATTS[who][pose]) {
+    const p = pose.replace(/\d+$/, ''), f = +(pose.match(/\d+$/) || [0])[0];
+    const keep = Object.assign({}, CATC), pal = CATPAL[who];
+    if (pal) Object.assign(CATC, pal);
+    CATTS[who][pose] = hiTex(128, 96, (g) => drawCat(g, p, f));
+    if (pal) { Object.keys(CATC).forEach((k) => delete CATC[k]); Object.assign(CATC, keep); }
+  }
   return CATTS[who][pose];
 };
 // eingerollter Igel: Stachelkugel, nur die Nasenspitze schaut heraus
@@ -359,7 +366,7 @@ const catPlanDay = (d, t, fast) => {
 };
 const catStep = (dt, speed) => {
   if (!CAT.path.length) return false; const [tx, tz] = CAT.path[0], dx = tx - CAT.x, dz = tz - CAT.z, dist = Math.hypot(dx, dz), step = speed * dt;
-  faceTo(CAT.m, dx, dz); CAT.walk += Math.min(step, dist);
+  faceTo(CAT.m, dx, dz); if (typeof tierWinkel === 'function') CAT.ang = tierWinkel(dx, dz).angle; CAT.walk += Math.min(step, dist);
   if (dist <= step) { CAT.x = tx; CAT.z = tz; CAT.path.shift(); } else { CAT.x += dx / dist * step; CAT.z += dz / dist * step; }
   return true;
 };
@@ -392,7 +399,7 @@ const animCat = (t, dt) => {
     faceTo(CAT.m, CAT.hop.x1 - CAT.hop.x0, CAT.hop.z1 - CAT.hop.z0); pose = 'walk1';
     if (u >= 1) { const nx = CAT.hop.next; CAT.hop = null; nx(); }
   } else if (CAT.st === 'toDig' || CAT.st === 'toRest' || CAT.st === 'out') {
-    moving = catStep(dt, CAT.st === 'out' && CAT.flee ? 1.1 : 0.42); pose = 'walk' + (Math.floor(CAT.walk / 0.06) % 4);
+    moving = catStep(dt, CAT.st === 'out' && CAT.flee ? 1.1 : 0.42); pose = 'walk' + (CAT.ang && CAT.ang !== 's' ? '_' + CAT.ang : '') + (Math.floor(CAT.walk / 0.06) % 4);
     if (!moving) {
       if (CAT.st === 'out') { CAT.st = 'gone'; CAT.m.visible = false; return; }
       if (CAT.st === 'toDig' && CAT.dig) { const c = CAT.dig, b = c.b; CAT.hop = { t0: t, x0: CAT.x, z0: CAT.z, y0: terraceY(CAT.x, CAT.z), x1: c.x, z1: c.z, y1: b.h, next: () => { CAT.st = 'dig'; CAT.t0 = t; } }; }

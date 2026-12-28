@@ -3,6 +3,18 @@ NBILD.ente = {
   w: 0.44, h: 0.52, zaun: 'steck', laut: [[340, 260, 0.09, 'sawtooth', 0.9], [330, 250, 0.09, 'sawtooth', 0.9], [320, 220, 0.14, 'sawtooth', 0.8]],
   zeichne(g, f, pose, i, D) { // aufrecht wie eine Flasche; im Wasser liegt der Leib waagrecht
     const [c0, c1, c2] = D.farben[f] || D.farben[0], leib = FT[c0], kopf = FT[c1], dk = nDunkel(leib, 0.16), bein = FT.ocker, sn = FT[c2 || 'ocker'], auge = FT.tinte;
+    if (pose.startsWith('geh_')) {
+      const ang = pose.slice(4), sw = Math.sin(i / 4 * Math.PI * 2) * 5, wL = nDunkel(leib, 0.24), ox = ang === 'q' || ang === 'qb' ? 8 : 0;
+      [[56, sw * 0.4], [72, -sw * 0.4]].forEach(([x, s]) => { fL(g, bein, 4.4, [[x, 86], [x + s, 103]]); fP(g, bein, [[x + s - 7, 105], [x + s + 7, 105], [x + s, 100]]); });
+      fE(g, 64, 70, 20, 23, leib); fL(g, leib, 14, [[64, 54], [64 + ox, 22]]);
+      fE(g, 45, 72, 6, 14, wL, 0.15); fE(g, 83, 72, 6, 14, ang === 'f' || ang === 'q' ? dk : wL, -0.15);
+      fE(g, 64 + ox, 18, 11, 10, kopf);
+      if (ang === 'f' || ang === 'q') {
+        fE(g, 64 + ox, 23, 6.2, 4.2, sn);
+        [[59 + ox, 15], [69 + ox, 15]].forEach(([ex, ey]) => { fE(g, ex, ey, 2.1, 2.3, auge); fE(g, ex + 0.6, ey - 0.7, 0.75, 0.75, FT.papier); });
+      } else fP(g, dk, [[52, 82], [64, 96], [76, 82]]);
+      return;
+    }
     if (pose === 'schwimm') {
       fP(g, leib, [[14, 78], [28, 88], [50, 84]]);
       g.fillStyle = leib; g.beginPath(); g.moveTo(22, 88); g.quadraticCurveTo(36, 72, 70, 78); g.quadraticCurveTo(92, 82, 90, 96); g.quadraticCurveTo(80, 104, 52, 104); g.quadraticCurveTo(26, 104, 22, 88); g.fill();
@@ -54,9 +66,9 @@ NBILD.ente = {
       let pose = 'steh', f = 0, y = groundY(P.x, P.z) + 0.004; const zug = V.path.length > 0;
       if (schnell) { P.path = []; H.spur = []; if (bt) { P.x = bt.x + (i - (n - 1) / 2) * 0.26; P.z = bt.z + (i % 2 ? 0.12 : -0.1); pose = i % 2 ? 'pick' : 'steh'; } }
       else if (P.st === 'froh') { if (t > P.heartT) { P.heartT = t + 700; popAt(P.x, 0.5, P.z, heartSm); } if (t - P.t0 > 2600) P.st = 'steh'; pose = Math.floor((t - P.t0) / 220) % 2 ? 'steh' : 'pick'; }
-      else if (i === 0 && P.path.length) { nLauf(P, dt, 0.5); const s = H.spur[0]; if (!s || Math.hypot(s[0] - P.x, s[1] - P.z) > 0.04) H.spur.unshift([P.x, P.z]); if (H.spur.length > 60) H.spur.pop(); pose = 'geh'; f = Math.floor(P.walk / 0.06) % 4; }
-      else if (i && zug && !nacht) { const s = H.spur[Math.min(H.spur.length - 1, i * 8)]; if (s && Math.hypot(s[0] - P.x, s[1] - P.z) > 0.05) { P.path = [s]; nLauf(P, dt, 0.62); P.path = []; pose = 'geh'; f = Math.floor(P.walk / 0.06 + i) % 4; } }
-      else if (P.path.length) { nLauf(P, dt, 0.32); pose = 'geh'; f = Math.floor(P.walk / 0.05) % 4; }
+      else if (i === 0 && P.path.length) { nLauf(P, dt, 0.5); const s = H.spur[0]; if (!s || Math.hypot(s[0] - P.x, s[1] - P.z) > 0.04) H.spur.unshift([P.x, P.z]); if (H.spur.length > 60) H.spur.pop(); pose = nGehPose(P); f = Math.floor(P.walk / 0.06) % 4; }
+      else if (i && zug && !nacht) { const s = H.spur[Math.min(H.spur.length - 1, i * 8)]; if (s && Math.hypot(s[0] - P.x, s[1] - P.z) > 0.05) { P.path = [s]; nLauf(P, dt, 0.62); P.path = []; pose = nGehPose(P); f = Math.floor(P.walk / 0.06 + i) % 4; } }
+      else if (P.path.length) { nLauf(P, dt, 0.32); pose = nGehPose(P); f = Math.floor(P.walk / 0.05) % 4; }
       else { // angekommen: suchen, schwimmen, ruhen
         const imW = wo === 'wasser' && Math.abs(P.x - wa.x) < wa.rx + 0.12 && Math.abs(P.z - wa.z) < wa.rz + 0.12; pose = imW ? 'schwimm' : P.st === 'ruh' ? 'ruh' : Math.floor((t + i * 700) / 480) % 3 ? 'pick' : 'steh'; f = pose === 'ruh' && (t + i * 800) % 4800 > 1500 ? 1 : 0;
         if (t > P.next) { P.next = t + 1600 + frnd() * 3200; P.st = 'steh'; const e = (r) => (frnd() - 0.5) * r;

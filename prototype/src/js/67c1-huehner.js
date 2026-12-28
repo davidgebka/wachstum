@@ -5,6 +5,22 @@ NBILD.huhn = {
   // farben im Paket: [Leib, Hals und Schwanz, Beine]
   zeichne(g, f, pose, i, D) {
     const [c0, c1, c2, c3] = D.farben[f] || D.farben[0], leib = FT[c0], hals = FT[c1], bein = FT[c2 || 'ocker'], dk = nDunkel(leib, 0.16), rot = FT.zinnober, schn = FT.ocker, auge = FT.tinte;
+    if (pose.startsWith('geh_')) {
+      const ang = pose.slice(4), sw = Math.sin(i / 4 * Math.PI * 2) * 5, wL = nDunkel(leib, 0.24), ox = ang === 'q' || ang === 'qb' ? 8 : 0;
+      [[56, sw * 0.4], [72, -sw * 0.4]].forEach(([x, s]) => { fL(g, bein, 4, [[x, 82], [x + s, 103]]); fL(g, bein, 3, [[x + s - 5, 106], [x + s, 103], [x + s + 6, 106]]); });
+      if (ang === 'f' || ang === 'q') {
+        fP(g, FT[c3 || c1], [[52, 54], [64 - ox * 2, 28], [76, 54]]);
+        fE(g, 64, 70, 22, 22, leib); fE(g, 43, 70, 6.5, 14, wL, 0.2); fE(g, 85, 70, 6.5, 14, dk, -0.2);
+        fE(g, 64 + ox, 34, 11, 10, hals); fP(g, rot, [[58 + ox, 25], [61 + ox, 15], [65 + ox, 21], [68 + ox, 14], [71 + ox, 25]]);
+        fE(g, 64 + ox, 44, 3.8, 5.5, rot); fP(g, schn, [[60 + ox, 34], [68 + ox, 34], [64 + ox, 42]]);
+        [[59 + ox, 31], [69 + ox, 31]].forEach(([ex, ey]) => { fE(g, ex, ey, 2.0, 2.2, auge); fE(g, ex + 0.6, ey - 0.7, 0.7, 0.7, FT.papier); });
+      } else {
+        fE(g, 64, 70, 22, 22, leib); fE(g, 43, 70, 6.5, 14, wL, 0.2); fE(g, 85, 70, 6.5, 14, wL, -0.2);
+        fE(g, 64 + ox, 34, 11, 10, hals); fP(g, rot, [[59 + ox, 25], [64 + ox, 15], [69 + ox, 25]]);
+        fP(g, FT[c3 || c1], [[50, 62], [64, 24], [78, 62]]);
+      }
+      return;
+    }
     const ruh = pose === 'ruh', pick = pose === 'pick', y0 = ruh ? 14 : 0, geh = pose === 'geh' ? [7, 0, -7, 0][i % 4] : 0;
     if (!ruh) [[54, geh], [66, -geh]].forEach(([x, s]) => { fL(g, bein, 4, [[x, 80], [x + s, 103]]); fL(g, bein, 3, [[x + s - 5, 106], [x + s, 103], [x + s + 8, 106]]); });
     fP(g, FT[c3 || c1], [[34, 62 + y0], [8, 30 + y0], [17, 27 + y0], [22, 20 + y0], [31, 25 + y0], [38, 24 + y0], [52, 52 + y0]]); // Schwanz
@@ -56,7 +72,7 @@ NBILD.huhn = {
       if ((nacht && (schnell || !P.path.length)) || (kalt && i % 2)) { P.m.visible = false; return; } // im Stall
       let pose = 'steh', f = 0;
       if (schnell) { P.path = []; pose = i % 3 === 1 ? 'pick' : i % 3 === 2 ? 'ruh' : 'steh'; }
-      else if (P.path.length) { nLauf(P, dt, wo === 'hof' ? 0.32 : 0.55); pose = 'geh'; f = Math.floor(P.walk / 0.05) % 4; if (!P.path.length) { P.st = 'pick'; P.t0 = t; P.next = t + 1800 + frnd() * 2600; } }
+      else if (P.path.length) { nLauf(P, dt, wo === 'hof' ? 0.32 : 0.55); pose = nGehPose(P); f = Math.floor(P.walk / 0.05) % 4; if (!P.path.length) { P.st = 'pick'; P.t0 = t; P.next = t + 1800 + frnd() * 2600; } }
       else if (P.st === 'froh') { pose = Math.floor((t - P.t0) / 260) % 2 ? 'steh' : 'ruh'; if (t > P.heartT) { P.heartT = t + 700; popAt(P.x, 0.4, P.z, heartSm); } if (t - P.t0 > 2600) P.st = 'steh'; }
       else {
         pose = P.st === 'ruh' ? 'ruh' : P.st === 'pick' && Math.floor((t - P.t0) / 420) % 3 !== 2 ? 'pick' : 'steh'; f = pose === 'ruh' && (t + i * 900) % 5200 > 1500 ? 1 : 0;

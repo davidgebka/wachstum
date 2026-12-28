@@ -4,6 +4,20 @@
 const TORTWACH = [75, 315]; // Tage im Jahr, an denen sie wach ist
 const drawTort = (g, o, pose, f) => {
   const [pz, dk, hell] = HAUSC.schildPanzer[o.panzer] || HAUSC.schildPanzer.oliv, h = HAUSC.schildHaut, hd = HAUSC.schildHautDunkel, zu = pose === 'sleep', geh = pose === 'walk' ? [0, 3, 0, -3][f % 4] : 0, y = zu ? 4 : 0;
+  if (pose.startsWith('walk_')) {
+    const ang = pose.slice(5), gS = [0, 3, 0, -3][f % 4], ox = ang === 'q' ? 14 : ang === 'qb' ? -10 : 0, rx = ang === 'q' || ang === 'qb' ? 35 : 32;
+    fE(g, 40 - gS * 0.5, 83, 8, 7.5, hd); fE(g, 88 + gS * 0.5, 83, 8, 7.5, hd);
+    g.fillStyle = pz; g.beginPath(); g.moveTo(64 - rx, 80); g.bezierCurveTo(64 - rx + 2, 36, 64 - rx * 0.3, 32, 64, 32); g.bezierCurveTo(64 + rx * 0.3, 32, 64 + rx - 2, 36, 64 + rx, 80); g.closePath(); g.fill();
+    fP(g, dk, [[64 - rx * 0.4, 42], [64 + rx * 0.4, 42], [64 + rx * 0.52, 57], [64, 63], [64 - rx * 0.52, 57]]);
+    fP(g, pz, [[64 - rx * 0.25, 45], [64 + rx * 0.25, 45], [64 + rx * 0.32, 55], [64, 59], [64 - rx * 0.32, 55]]);
+    fL(g, hell, 1.8, [[64 - rx * 0.34, 42], [64 + rx * 0.34, 42]]);
+    fE(g, 64, 81, rx + 3, 5.5, hell);
+    if (ang === 'f' || ang === 'q') {
+      fE(g, 64 + ox, 76, 11, 9.5, h); fE(g, 64 + ox, 79, 7, 4.2, hell);
+      [[59 + ox, 74], [69 + ox, 74]].forEach(([ex, ey]) => { fE(g, ex, ey, 2.0, 2.2, HAUSC.hundTinte); fE(g, ex + 0.6, ey - 0.7, 0.7, 0.7, hell); });
+    } else fP(g, hd, [[60 + ox, 81], [68 + ox, 81], [64 + ox, 92]]);
+    return;
+  }
   if (!zu) { fE(g, 27, 79, 7, 3, hd, 0.3); [[38, geh], [82, -geh]].forEach(([x, a]) => { fE(g, x + a + 7, 82, 6.5, 7, hd); }); [[33, -geh], [77, geh]].forEach(([x, a]) => { fE(g, x + a, 83, 7.5, 7.5, h); fE(g, x + a + 2, 89, 6.5, 2.6, hd); }); }
   // Kopf: gestreckt beim Gehen und Fressen, sonst halb eingezogen
   if (!zu) {
@@ -45,7 +59,7 @@ const animTort = (t, dt) => {
   if (!T.m.visible) { const q = nearestFree(LAWN.x + LAWN.w * 0.12, LAWN.z + LAWN.d * 0.1); [T.x, T.z] = q >= 0 ? gPos(q) : [LAWN.x, LAWN.z]; T.path = []; T.st = 'sit'; T.next = t + 2500; }
   let pose = 'sit', f = 0;
   if (st.speed >= 0.9 || czSkip) { T.path = []; T.st = 'sit'; }
-  else if (T.st === 'go') { if (!pcatStep(T, dt, 0.08)) { T.st = Math.random() < 0.6 ? 'eat' : 'sit'; T.t0 = t; T.next = t + 9000 + Math.random() * 9000; } pose = 'walk'; f = Math.floor(T.walk / 0.018) % 4; }
+  else if (T.st === 'go') { if (T.path.length && typeof tierWinkel === 'function') T.ang = tierWinkel(T.path[0][0] - T.x, T.path[0][1] - T.z).angle; if (!pcatStep(T, dt, 0.08)) { T.st = Math.random() < 0.6 ? 'eat' : 'sit'; T.t0 = t; T.next = t + 9000 + Math.random() * 9000; } pose = 'walk' + (T.ang && T.ang !== 's' ? '_' + T.ang : ''); f = Math.floor(T.walk / 0.018) % 4; }
   else {
     if (T.st === 'pet' && t > T.heartT) { T.heartT = t + 900; popAt(T.x, 0.24, T.z, heartSm); }
     if (T.st === 'eat' || T.st === 'pet') { pose = 'eat'; f = Math.floor(t / 420) % 2; if (t - T.t0 > 4200) T.st = 'sit'; } else if (wxNow.rain > 0) pose = 'sleep'; else if (t % 5200 < 170) pose = 'blink';
