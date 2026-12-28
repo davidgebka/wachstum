@@ -15640,7 +15640,14 @@ const schneeTick = () => {
 };
 const umgG = new THREE.Group(); umgG.userData.ruhig = 1; scene.add(umgG);
 const umgDynG = new THREE.Group(); umgDynG.userData.ruhig = 1; scene.add(umgDynG);
-let umgK = '', umgZug = null, umgNBTag = -1;
+let umgK = '', umgZug = null, umgNbFig = null, umgGrasMat = null, umgSideMat = null, umgNBTag = -1;
+const umgClip = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 100), new THREE.Plane(new THREE.Vector3(-1, 0, 0), 100)];
+const umgApplyClip = (G) => G.traverse((q) => {
+  if (!q.isMesh || !q.material) return;
+  const ms = Array.isArray(q.material) ? q.material : [q.material];
+  const nm = ms.map((m) => { const c = m.clone(); c.clippingPlanes = umgClip; return c; });
+  q.material = Array.isArray(q.material) ? nm : nm[0];
+});
 
 const umgSchatten = (G) => G.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; } });
 const umgFadeTex = (() => {
@@ -15684,24 +15691,39 @@ const umgBahnBuild = () => {
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(411);
   const grasC = sn ? F.schnee + '|0.95' : F.maigruen + '|0.88';
   const px0 = x0 - 4.9, px1 = x1 + ostBau + 1.0, pz0 = zN - 4.2, pz1 = zS + 0.6;
-  const bl = px1 - px0 - 1.2, bcx = (px0 + px1) / 2;
-  umgPlatte(umgG, px0, px1, pz0, pz1, 1.1, 0.24, -0.025, grasC, sn ? F.schiefer + '|0.9' : F.holz + '|0.82');
-  const bz = zN - 2.85;
-  T.kasten(bl, 0.16, 1.55, sn ? F.schnee + '|0.92' : F.waldgruen + '|0.84', bcx, -0.01, zN - 0.85, 0.18);
-  T.kasten(bl, 0.2, 1.25, sn ? F.schnee + '|0.94' : F.maigruen + '|0.84', bcx, 0.06, zN - 1.55, 0.22);
-  if (!sn) for (let i = 0; i < 12; i++) {
-    const gx = px0 + 1.0 + i * (bl - 0.8) / 11 + (rnd() - 0.5) * 0.3;
-    T.geo(new THREE.DodecahedronGeometry(0.16 + rnd() * 0.06, 0).scale(1.3, 0.7, 1.0), (i % 2 ? F.waldgruen : F.maigruen) + '|0.82', gx, 0.12, zN - 1.15 - rnd() * 0.45, 0, rnd() * 6, 0);
+  const bl = px1 - px0 + 0.8, bcx = (px0 + px1) / 2;
+  if (typeof R !== 'undefined' && R) R.localClippingEnabled = true;
+  umgClip[0].constant = -px0;
+  umgClip[1].constant = px1;
+  const plM = umgPlatte(umgG, px0, px1, pz0, pz1, 1.1, 0.24, -0.025, grasC, sn ? F.schiefer + '|0.9' : F.holz + '|0.82');
+  if (typeof lawnMats !== 'undefined' && lawnMats[0] && plM && Array.isArray(plM.material)) {
+    umgGrasMat = plM.material[0];
+    umgSideMat = plM.material[1];
+    umgGrasMat.color.copy(lawnMats[0].color);
+    umgSideMat.color.copy(lawnMats[1].color);
   }
-  T.kasten(bl, 0.28, 2.35, sn ? F.schnee + '|0.88' : F.schiefer + '|0.94', bcx, 0.02, bz);
-  T.kasten(bl, 0.14, 1.65, sn ? F.schnee + '|0.9' : F.sand + '|0.9', bcx, 0.17, bz);
+  const skirt = new THREE.Mesh(new THREE.BoxGeometry(px1 - px0 - 0.1, 0.08, 1.45), umgGrasMat || matFarbe(grasC));
+  skirt.position.set(bcx, -0.052, zN - 0.55);
+  skirt.castShadow = false; skirt.receiveShadow = true;
+  umgG.add(skirt);
+  const bahnG = new THREE.Group(), TB = bauTeile(bahnG);
+  const bz = zN - 2.85;
+  TB.kasten(bl, 0.24, 1.85, sn ? F.schnee + '|0.92' : F.waldgruen + '|0.84', bcx, -0.015, zN - 0.72, 0.14);
+  TB.kasten(bl, 0.24, 1.35, sn ? F.schnee + '|0.94' : F.maigruen + '|0.84', bcx, 0.06, zN - 1.55, 0.22);
+  if (!sn) for (let i = 0; i < 12; i++) {
+    const gx = px0 + 0.6 + i * (px1 - px0 - 1.2) / 11 + (rnd() - 0.5) * 0.3;
+    TB.geo(new THREE.DodecahedronGeometry(0.16 + rnd() * 0.06, 0).scale(1.3, 0.7, 1.0), (i % 2 ? F.waldgruen : F.maigruen) + '|0.82', gx, 0.12, zN - 1.15 - rnd() * 0.45, 0, rnd() * 6, 0);
+  }
+  TB.kasten(bl, 0.28, 2.35, sn ? F.schnee + '|0.88' : F.schiefer + '|0.94', bcx, 0.02, bz);
+  TB.kasten(bl, 0.14, 1.65, sn ? F.schnee + '|0.9' : F.sand + '|0.9', bcx, 0.17, bz);
   const schN = Math.round(bl / 0.58);
-  for (let i = 0; i < schN; i++) T.kasten(0.11, 0.05, 1.25, F.holz + '|0.86', bcx - bl / 2 + 0.3 + i * 0.58, 0.26, bz);
-  [-0.42, 0.42].forEach((rz) => T.kasten(bl, 0.06, 0.055, F.schiefer + '|0.72', bcx, 0.31, bz + rz));
+  for (let i = 0; i < schN; i++) TB.kasten(0.11, 0.05, 1.25, F.holz + '|0.86', bcx - bl / 2 + 0.3 + i * 0.58, 0.26, bz);
+  [-0.42, 0.42].forEach((rz) => TB.kasten(bl, 0.06, 0.055, F.schiefer + '|0.72', bcx, 0.31, bz + rz));
   for (let i = 0; i < 6; i++) {
     const sx = x0 + 0.8 + i * (L.w - 1.6) / 5 + (rnd() - 0.5) * 0.4;
-    T.geo(new THREE.DodecahedronGeometry(0.14 + rnd() * 0.06, 0).scale(1.3, 0.55, 1), (sn ? F.schnee : F.sand) + '|0.9', sx, 0.1, zN - 1.4, 0, rnd() * 6, 0);
+    TB.geo(new THREE.DodecahedronGeometry(0.14 + rnd() * 0.06, 0).scale(1.3, 0.55, 1), (sn ? F.schnee : F.sand) + '|0.9', sx, 0.1, zN - 1.4, 0, rnd() * 6, 0);
   }
+  TB.fertig(); umgSchatten(bahnG); umgApplyClip(bahnG); umgG.add(bahnG);
   const nx = x0 - 2.7;
   T.kasten(0.58, 0.025, L.d - 2.1, sn ? F.schnee + '|0.92' : F.sand + '|0.88', nx - 0.55, 0.006, L.z + 0.6);
   for (let i = 0; i < 6; i++) {
@@ -15796,7 +15818,19 @@ const umgBahnBuild = () => {
     TZ.kasten(2.16, 0.1, 0.92, F.schiefer + '|0.9', wx, 1.13, 0);
     [-1, 1].forEach((side) => TZ.kasten(1.4, 0.25, 0.02, F.papier + '|0.86', wx, 0.84, side * 0.445));
   });
-  TZ.fertig(); umgSchatten(Z); Z.position.set(-bl, 0, bz); umgDynG.add(Z); umgZug = Z;
+  TZ.fertig(); umgSchatten(Z); umgApplyClip(Z); Z.position.set(-bl, 0, bz); umgDynG.add(Z); umgZug = Z;
+  const NF = new THREE.Group(), TN = bauTeile(NF);
+  TN.rund(0.11, 0.12, 0.34, 7, F.schieferblau + '|0.9', 0, 0.17, 0); // Hose
+  TN.rund(0.13, 0.11, 0.38, 7, F.terrakotta + '|0.9', 0, 0.52, 0); // Hemd/Jacke
+  TN.geo(new THREE.SphereGeometry(0.12, 8, 7), F.sand + '|0.92', 0, 0.84, 0); // Kopf
+  TN.rund(0.19, 0.19, 0.035, 9, F.stroh + '|0.9', 0, 0.93, 0); // Strohhut Krempe
+  TN.rund(0.1, 0.12, 0.09, 8, F.stroh + '|0.88', 0, 0.98, 0); // Strohhut Krone
+  TN.kasten(0.06, 0.28, 0.06, F.terrakotta + '|0.9', 0.17, 0.58, 0.04, 0, 0, -0.35); // winkender Arm
+  TN.kasten(0.06, 0.26, 0.06, F.terrakotta + '|0.9', -0.17, 0.48, 0, 0, 0, 0.2);
+  TN.fertig(); umgSchatten(NF);
+  NF.position.set(nx - 0.12, 0.0, L.z - 0.1);
+  NF.rotation.y = Math.PI * 0.45;
+  umgDynG.add(NF); umgNbFig = NF;
   void zS;
 };
 
@@ -15941,28 +15975,40 @@ const umgNycBuild = () => {
 const umgTick = (t) => {
   const art = GEL.umgebung || (GEL.strasse ? 'strasse' : GEL.terrasse && !GEL.bach ? 'terrasse' : '');
   if (!art || st.roots) {
-    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgBoot = null; umgDampf.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
+    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgBoot = null; umgDampf.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
     return;
   }
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const landS = typeof landStand === 'function' ? landStand() + (GARD.build && GARD.build.k === 'land' ? 'b' : '') : '';
   const key = [art, LAWN.w, LAWN.d, st.roots, REGK, landS, sn].join('|');
   if (key !== umgK) {
-    umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgBoot = null; umgDampf.length = 0;
+    umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgBoot = null; umgDampf.length = 0;
     if (art === 'bahn') umgBahnBuild();
     else if (art === 'lava') umgLavaBuild();
     else if (art === 'chinampa') umgChinampaBuild();
     else if (art === 'terrasse') umgLigBuild();
     else if (art === 'strasse') umgNycBuild();
   }
+  if (art === 'bahn' && umgGrasMat && typeof lawnMats !== 'undefined' && lawnMats[0]) {
+    umgGrasMat.color.copy(lawnMats[0].color);
+    if (umgSideMat && lawnMats[1]) umgSideMat.color.copy(lawnMats[1].color);
+  }
   if (art === 'bahn' && umgZug) {
-    if (REDUCE) { umgZug.visible = false; return; }
-    const cyc = 70000, u = (t % cyc) / 14000;
-    umgZug.visible = u >= 0 && u <= 1;
-    if (umgZug.visible) {
-      const span = LAWN.w + 8;
-      umgZug.position.x = -span / 2 + u * span;
+    if (REDUCE) { umgZug.visible = false; }
+    else {
+      const cyc = 70000, u = (t % cyc) / 16000;
+      umgZug.visible = u >= 0 && u <= 1;
+      if (umgZug.visible) {
+        const xMin = UMG_BOX.x0 - 2.0, xMax = UMG_BOX.x1 + 7.5;
+        umgZug.position.x = xMin + u * (xMax - xMin);
+      }
     }
+  }
+  if (art === 'bahn' && umgNbFig) {
+    const h = typeof st.hour === 'number' ? st.hour : 12;
+    const wet = wxNow && wxNow.rain > 0.35;
+    umgNbFig.visible = h >= 8 && h < 20 && !wet;
+    if (umgNbFig.visible && !REDUCE) umgNbFig.rotation.z = Math.sin(t / 1400) * 0.04;
   } else if (art === 'lava' && umgDampf.length) {
     umgDampf.forEach((sp) => {
       if (REDUCE) { sp.material.opacity = 0.22; return; }
