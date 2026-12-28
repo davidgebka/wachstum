@@ -5497,9 +5497,11 @@ const erfMerk = () => { const E = PROFILE.erf[REGK] || (PROFILE.erf[REGK] = []);
 const erfN = () => Object.values(PROFILE.erf).reduce((s, L) => s + L.length, 0);
 const gstufe = () => {
   if (typeof st === 'undefined' || !st) return PROFILE.gs || 0;
-  erfMerk(); const n = erfN(); let s = Math.min(4, Math.max(0, gartenJahr() - 1 ? gartenJahr() : 0)); while (s < 4 && n >= GAB[s + 1]) s++;
+  erfMerk(); const n = erfN(), d = Math.floor(st.day || 0), saisonS = gartenJahr() >= 2 ? 4 : d >= 250 ? 3 : d >= 180 ? 2 : d >= 120 ? 1 : 0;
+  let s = Math.min(4, Math.max(0, saisonS)); while (s < 4 && n >= GAB[s + 1]) s++;
   return (PROFILE.gs = Math.max(PROFILE.gs || 0, s));
 };
+const stufenAllesFrei = () => { PROFILE.stufen = false; PROFILE.planFrei = true; save(); if (typeof refresh === 'function') refresh(true); if (typeof renderPanel === 'function') renderPanel(); };
 const stufenAn = () => !!PROFILE.stufen;
 const saisonUm = () => gartenJahr() >= 2 || st.day >= seas('jahrAbschlussVon');
 const darf = (id) => { const W = NEUES[id]; return !W || !stufenAn() || (id === 'planen' && !!PROFILE.planFrei) || (W.da && !W.da()) || (W.erst ? W.erst() : gstufe() >= W.s) || !!(W.eigen && W.eigen()) || !!(W.hab && W.hab()); };
@@ -20513,7 +20515,7 @@ const renderGarden = (d) => {
     h += '<div style="display:flex;flex-direction:column;gap:8px">';
     h += treeRows(d);
     h += waldKarten(d);
-    if (GARD.trees.length < 6 && baumArten().length) h += '<button class="btn ghost" data-act="addTree">+ Obstbaum pflanzen' + (treePlantTime(d) ? ' (jetzt ist Pflanzzeit)' : '') + '</button>';
+    if (GARD.trees.length < (typeof baumMax === 'function' ? baumMax() : 6) && baumArten().length) h += '<button class="btn ghost" data-act="addTree">+ Obstbaum pflanzen' + (treePlantTime(d) ? ' (jetzt ist Pflanzzeit)' : '') + '</button>';
     BEDS.forEach((b) => {
       const cr = cropsIn(b.cells, d), lt = b.cells.reduce((s, c) => s + c.rl[dI(d)], 0) / b.cells.length;
       h += '<button class="bedRow" data-act="bed" data-bed="' + b.n + '"><b>' + beetN(b) + '</b><span class="crops">' + (cr.length ? cr.map(([n, col]) => '<span><i style="background:' + col + '"></i>' + n + '</span>').join('') : 'gerade leer') + '</span><span class="yl">' + (d === tod() ? 'Ernte bis heute ' : 'Ernte bis ' + fmt(d) + (isFut(d) ? ' (Prognose) ' : ' ')) + kg(bandAt(b.cells, d)[1]) + ' kg'
@@ -20883,7 +20885,7 @@ const renderTree = (t, d) => {
   const ev = TACTS.filter((e) => e.y === st.year && (e.tr === t.id || (e.tr === 'boerse' && sortArt(e.v) === t.art))).sort((a, b) => a.d - b.d);
   if (ev.length) h += '<h3>Eingriffe ' + jahrT(st.year) + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="omX" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">×</button></li>').join('') + '</ul>';
   h += '<h3>Sorte und Unterlage</h3><div class="note"><b>' + esc(v.n) + '</b>: ' + esc(v.note) + (v.lager ? ' Lager: ' + esc(v.lager) + '.' : '') + '<br><b>' + esc(ul.n) + '</b>: ' + esc(ul.note) + ' Erste Früchte nach etwa ' + ul.ff + ' Jahren.' + ok('Überlieferung') + '</div>';
-  h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn weg" data-act="tDel">' + (tDel ? 'Wirklich roden?' : 'Baum roden') + '</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn weg" data-act="tDel">' + (tDel ? 'Wirklich fällen?' : 'Baum fällen') + '</button></div>';
   return h;
 };
 const pollBox = (t, r) => {
@@ -22347,8 +22349,9 @@ const tpBar = () => {
   placeText(p ? (p.shade.length ? 'Schatten auf ' + beetQs(p.shade) : 'Kein Schatten auf Beete') : nm + ': Platz antippen');
   $('#placeGo').hidden = !p;
 };
+const baumMax = () => Math.max(6, Math.min(18, Math.round((GARD.lawn.w * GARD.lawn.d) / 10)));
 const treePlaceStart = (art, v, ul) => {
-  if (GARD.trees.filter((t) => !t.alt).length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
+  if (GARD.trees.filter((t) => !t.alt).length >= baumMax()) { toast('Im Garten ist Platz für höchstens ' + baumMax() + ' Obstbäume.'); return; }
   treePlace = { art, v, ul: ul || ulOf(art).id, pick: null };
   if (!treeSpots(art, treePlace.ul).length) { treePlace = null; toast('Für diesen Baum ist kein Platz mehr frei.'); return; }
   if (st.lvl !== 'garden' || treeSel()) goGarden();
@@ -22373,7 +22376,7 @@ const treePlaceGo = () => {
 const czUl = (k) => OUL[k].slice().sort((a, b) => a.H - b.H).find((u) => u.H >= 3) || OUL[k][0];
 const treeChoose = () => {
   if (!baumArten().length) return;
-  if (GARD.trees.filter((t) => !t.alt).length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
+  if (GARD.trees.filter((t) => !t.alt).length >= baumMax()) { toast('Im Garten ist Platz für höchstens ' + baumMax() + ' Obstbäume.'); return; }
   const cz = isCozy();
   const draw = (focus) => {
     if (!baumArten().includes(pArt)) { pArt = baumArten()[0]; pV = pUl = ''; } // der Vorschlag muss es in dieser Region geben
@@ -24309,7 +24312,7 @@ const bauenItems = () => {
       GIBT.speicher && darf('tonne2') && !tankMass().frei && [GARD.tank2 ? regLbl('tank2Del', 'Zweite Regentonne abbauen') : regLbl('tank2Add', 'Zweite Regentonne aufstellen'), 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Steht. Jetzt kommt doppelt so viel Regen zusammen.' : 'Abgebaut.'); })]
     ].filter(Boolean)],
     ['Bäume & Natur', [
-      darf('baeume') && GARD.trees.length < 6 && baumArten().length ? ['Obstbaum pflanzen', GARD.trees.length + ' von 6 Bäumen · ' + (treePlantTime(d) ? 'jetzt ist Pflanzzeit' : 'Standort frei wählen'), run(() => treeChoose())] : null,
+      darf('baeume') && GARD.trees.length < (typeof baumMax === 'function' ? baumMax() : 6) && baumArten().length ? ['Obstbaum pflanzen', GARD.trees.length + ' von ' + (typeof baumMax === 'function' ? baumMax() : 6) + ' Bäumen · ' + (treePlantTime(d) ? 'jetzt ist Pflanzzeit' : 'Standort frei wählen'), run(() => treeChoose())] : null,
       darf('baeume') && waldArten().length ? ['Baum ohne Obst pflanzen', waldListe().length ? waldListe().length + ' von ' + WALDMAX + ' Bäumen' : 'Schatten, Laub und Tiere: ' + waldArten().slice(0, 3).map(waldName).join(', '), run(() => waldDialog())] : null,
       darf('baeume') && GIBT.hecken && (GARD.hedges || []).length < 4 ? ['Hecke pflanzen', 'Windschutz, Lebensraum und Laub', run(() => hedgeDialog())] : null,
       teiche().length < TEICHMAX && GIBT.teich && darf('teich') ? [GARD.pond ? 'Weiteren Teich anlegen' : 'Teich anlegen', GARD.pond ? teiche().length + ' von ' + TEICHMAX + ' · Frösche und Goldfische vertragen sich nur in getrennten Teichen' : 'Frösche, Libellen und kühles Mikroklima', run(() => pondDialog())] : null,
@@ -29167,9 +29170,10 @@ const WASSER = {
   bach: () => { if (!GEL.bach || (wxNow.cover > 0.1)) return null; const z = LAWN.z + LAWN.d / 2 - 1.1, zz = Math.abs(z - wegZ()) < 1 ? wegZ() - 1.3 : z, x = bachX(zz); return { x, z: zz, ax: x - BACHZ, az: zz, y: -0.2, pose: 'scrape', bade: true, ms: 8000, tropf: 'spritz' }; },
   tonne: () => { if (!GIBT.speicher || SIM.tank[dI(st.day)] < 20) return null; const p = tankVor(); return { ax: p.x, az: p.z, pose: 'kneel', ms: 3200, tropf: 'spritz', look: BARREL }; }
 };
+WASSER.teich = () => { const p = GARD.pond; if (!p || wxNow.cover > 0.1 || WX.tmax[dI(st.day)] < 0) return null; const [w, dd] = pondWD(p); return { x: p.x, z: p.z, ax: p.x, az: p.z + dd / 2 + 0.4, y: -0.22, pose: 'scrape', bade: true, ms: 8000, tropf: 'spritz', look: p }; };
 WASSER.kanal = () => { if (!KAN) return null; const K = kanalPlan(), S = K.stege, i = S.length > 2 ? 1 : 0, x = S.length > 1 ? (S[i].x + S[i + 1].x) / 2 : S[0].x - 1.2; return { x, z: K.u + 0.5, ax: x, az: K.u - 0.4, y: -0.62, pose: 'scrape', bade: true, ms: 9000, tropf: 'spritz' }; };
 WASSER.dampf = () => { const o = dampfOrt(); return o && kaltJetzt() ? { x: o.x, z: o.z, ax: o.ax, az: o.az, y: 0, pose: 'sit', weg: true, ms: 12000, tropf: '' } : null; };
-const WASSERSATZ = { kanal: 'baden', dampf: 'dampf', dusche: 'dusche', bach: 'baden', tonne: 'abkuehl' };
+const WASSERSATZ = { teich: 'baden', kanal: 'baden', dampf: 'dampf', dusche: 'dusche', bach: 'baden', tonne: 'abkuehl' };
 const TROPF = [], tropfG = new THREE.Group(); scene.add(tropfG);
 const tropfTick = (t, art, x, y, z) => {
   if (!TROPF.length) { if (!art) return; const g = new THREE.SphereGeometry(0.026, 6, 5), m = new THREE.MeshBasicMaterial({ color: STYLE.c('regen') }); for (let i = 0; i < 22; i++) { const q = new THREE.Mesh(g, m); tropfG.add(q); TROPF.push(q); } }
@@ -29192,7 +29196,7 @@ const insWasser = (k) => {
   if (k === 'topf') goal('gh_topf'); if (k === 'dampf') goal('dampfbad'); if (k === 'kanal') goal('kanalbad');
   SPASS.ort = o; SPASS.weiter = null; FIG.look = o.look || null; return true;
 };
-const spassMenue = () => [schneeDa() && !smDa() ? ['schneemann', 'Schneemann bauen', true] : null].concat(WASSER.topf && WASSER.topf() ? [['topf', 'Im heißen Topf baden', true]] : []).concat(WASSER.dampf() ? [['dampf', 'Ins Dampfbad gehen', true]] : []).concat(heissJetzt(20) ? [['kanal', 'Im Kanal baden'], ['dusche', 'Duschen'], ['bach', 'Im Bach baden'], ['tonne', 'Am Regenspeicher abkühlen'], ['hydrant', 'Unter dem Hydranten abkühlen']].filter(([k]) => WASSER[k] && WASSER[k]()).map((q) => q.concat(true)) : []).filter(Boolean);
+const spassMenue = () => [schneeDa() && !smDa() ? ['schneemann', 'Schneemann bauen', true] : null].concat(WASSER.topf && WASSER.topf() ? [['topf', 'Im heißen Topf baden', true]] : []).concat(WASSER.dampf() ? [['dampf', 'Ins Dampfbad gehen', true]] : []).concat([['teich', 'Im Teich baden'], ['kanal', 'Im Kanal baden'], ['dusche', 'Duschen'], ['bach', 'Im Bach baden'], ['tonne', 'Am Regenspeicher abkühlen'], ['hydrant', 'Unter dem Hydranten abkühlen']].filter(([k]) => WASSER[k] && WASSER[k]()).map((q) => q.concat(true))).filter(Boolean);
 CMD.spass = (k) => { if (st.speed >= 1) setSpeed(0.05); if (st.lvl !== 'garden') goGarden(); if (RAST.on) rastEnd(performance.now()); return k === 'schneemann' ? baueSchneemann() : insWasser(k); };
 const spassAuto = (t) => {
   const S = SPASS; if (S.k || t < S.next || !rastOk(t) || RAST.on || st.tut != null || FIG.carry || t - FIG.idle < 4500) return false; S.next = t + 6000;

@@ -33,9 +33,11 @@ const erfN = () => Object.values(PROFILE.erf).reduce((s, L) => s + L.length, 0);
 // Stufe 0 bis 4; einmal erreicht, bleibt sie
 const gstufe = () => {
   if (typeof st === 'undefined' || !st) return PROFILE.gs || 0;
-  erfMerk(); const n = erfN(); let s = Math.min(4, Math.max(0, gartenJahr() - 1 ? gartenJahr() : 0)); while (s < 4 && n >= GAB[s + 1]) s++;
+  erfMerk(); const n = erfN(), d = Math.floor(st.day || 0), saisonS = gartenJahr() >= 2 ? 4 : d >= 250 ? 3 : d >= 180 ? 2 : d >= 120 ? 1 : 0;
+  let s = Math.min(4, Math.max(0, saisonS)); while (s < 4 && n >= GAB[s + 1]) s++;
   return (PROFILE.gs = Math.max(PROFILE.gs || 0, s));
 };
+const stufenAllesFrei = () => { PROFILE.stufen = false; PROFILE.planFrei = true; save(); if (typeof refresh === 'function') refresh(true); if (typeof renderPanel === 'function') renderPanel(); };
 const stufenAn = () => !!PROFILE.stufen;
 // Die erste Saison bleibt man an einem Ort (Spieletest 7, Punkt 106); Spielstände von vorher (ohne PROFILE.saison) behalten ihre Karte
 const saisonUm = () => gartenJahr() >= 2 || st.day >= seas('jahrAbschlussVon');
