@@ -196,8 +196,8 @@ const vorhKarte = () => {
   if (st.watch) return ''; const V = GARD.vorh || {}, q = st.hilf && V.frage, v = V.now, e = vorhNeu(60);
   const k = (t, g, b) => '<div class="czCard vorhK"><p>' + esc(t) + (g ? '<small>' + esc(g) + '</small>' : '') + '</p><div>' + b.map(([a, n, l]) => '<button class="vkB' + (l ? '' : ' ja') + '" data-act="' + a + '">' + n + '</button>').join('') + '</div></div>';
   const h = (q ? k(vorhN(q) + '?', q.g, [['vorhJa', 'Ja'], ['vorhSpaeter', 'Später', 1], ['vorhNein', 'Nein', 1]]) : '')
-    + (v ? k(vorhN(v), st.hilf ? v.g : 'Ruht. In Mithilfe oder Zuschauen geht es weiter.', [['vorhHalt', 'Anhalten', 1]]) : '') + (e ? k(vorhF(e), chrNow().name + ', ' + fmt(e.d), VORH[e.k].fest ? [] : [['vorhWeg', 'Zurück', 1]]) : '');
-  return h ? '<h3>' + (q ? 'Vorschlag' : 'Vorhaben') + '</h3><div class="czCards">' + h + '</div>' : '';
+    + (v ? k(vorhN(v), st.hilf ? v.g : 'Pausiert — wechsle zu „Mithilfe“ oder „Zuschauen“, damit weitergebaut wird.', [['vorhHalt', 'Anhalten', 1]]) : '') + (e ? k(vorhF(e), chrNow().name + ', ' + fmt(e.d), VORH[e.k].fest ? [] : [['vorhWeg', 'Zurück', 1]]) : '');
+  return h ? '<h3>' + (q ? 'Vorschlag' : 'Idee') + '</h3><div class="czCards">' + h + '</div>' : '';
 };
 // Bericht, wenn man vom Zuschauen in eine andere Stufe wechselt
 const vorhBericht = () => {

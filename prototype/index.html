@@ -3568,30 +3568,30 @@ const NATIV_PUP = (() => {
     const side = c.angle === 's', sx = side ? cx - 1 : cx + 21, sy = ty + 13;
     if (k === 'phone') {
       const hx = cx + (side ? 23 : 13), hy2 = ty + 29 + (c.f % 2);
-      g.fillStyle = c.P.ink; rrect(g, hx - 4, hy2 - 16, 9.5, 17, 2); g.fill(); g.fillStyle = '#6e8fae'; g.fillRect(hx - 2.6, hy2 - 14, 6.7, 12);
+      g.fillStyle = c.P.ink; rrect(g, hx - 4, hy2 - 16, 9.5, 17, 2); g.fill(); g.fillStyle = TOPF.meer; g.fillRect(hx - 2.6, hy2 - 14, 6.7, 12);
       armTo(g, c, sx, sy, hx, hy2, side ? 9 : -13); return;
     }
     if (k === 'buch' || k === 'notiz') {
       const mx = cx + (side ? 20 : 3), my = ty + 27, w = k === 'buch' ? 15 : 9, h = 15;
       g.save(); g.translate(mx, my); g.lineJoin = 'round';
       if (k === 'buch') { // aufgeschlagen, der Einband zu uns; Bild 1 blättert um
-        g.fillStyle = '#c85a46'; g.beginPath(); g.moveTo(-w, -h + 2); g.lineTo(0, -h + 5); g.lineTo(w, -h + 2); g.lineTo(w, 1); g.lineTo(0, 4); g.lineTo(-w, 1); g.closePath(); g.fill();
-        g.fillStyle = '#f2ead8'; g.beginPath(); g.moveTo(-w + 1.5, -h); g.lineTo(0, -h + 3); g.lineTo(w - 1.5, -h); g.lineTo(w - 1.5, -h + 2.2); g.lineTo(0, -h + 5.2); g.lineTo(-w + 1.5, -h + 2.2); g.closePath(); g.fill();
+        g.fillStyle = TOPF.terrakotta; g.beginPath(); g.moveTo(-w, -h + 2); g.lineTo(0, -h + 5); g.lineTo(w, -h + 2); g.lineTo(w, 1); g.lineTo(0, 4); g.lineTo(-w, 1); g.closePath(); g.fill();
+        g.fillStyle = TOPF.papier; g.beginPath(); g.moveTo(-w + 1.5, -h); g.lineTo(0, -h + 3); g.lineTo(w - 1.5, -h); g.lineTo(w - 1.5, -h + 2.2); g.lineTo(0, -h + 5.2); g.lineTo(-w + 1.5, -h + 2.2); g.closePath(); g.fill();
         if (c.f % 2) { g.beginPath(); g.moveTo(0, -h + 4); g.lineTo(6, -h - 5); g.lineTo(9, -h - 2); g.lineTo(3, -h + 4); g.closePath(); g.fill(); }
         g.strokeStyle = c.P.ink; g.lineWidth = 1; g.globalAlpha = 0.5; g.beginPath(); g.moveTo(0, -h + 5); g.lineTo(0, 4); g.stroke();
       } else {
-        g.rotate(-0.12); g.fillStyle = '#9a7a4e'; rrect(g, -w, -h + 2, w * 2, h + 2, 2); g.fill(); g.fillStyle = '#f2ead8'; rrect(g, -w + 1.5, -h + 4, w * 2 - 3, h - 2, 1); g.fill();
+        g.rotate(-0.12); g.fillStyle = TOPF.bronze; rrect(g, -w, -h + 2, w * 2, h + 2, 2); g.fill(); g.fillStyle = TOPF.papier; rrect(g, -w + 1.5, -h + 4, w * 2 - 3, h - 2, 1); g.fill();
         g.strokeStyle = c.P.ink; g.globalAlpha = 0.45; g.lineWidth = 1; [0, 1, 2].forEach((i) => { g.beginPath(); g.moveTo(-w + 4, -h + 7 + i * 3.4); g.lineTo(w - 5 - i * 2, -h + 7 + i * 3.4); g.stroke(); });
       }
       g.restore();
       if (k === 'buch') { armTo(g, c, sx, sy, mx + w - 1, my - 2, side ? 8 : -9); return; }
-      const px = mx + 5 + (c.f % 2) * 3, py = my - 5; g.strokeStyle = '#e0a83c'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(px - 3, py - 2); g.lineTo(px + 5, py - 10); g.stroke();
+      const px = mx + 5 + (c.f % 2) * 3, py = my - 5; g.strokeStyle = TOPF.ocker; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(px - 3, py - 2); g.lineTo(px + 5, py - 10); g.stroke();
       armTo(g, c, sx, sy, px + 3, py - 1, side ? 8 : -10); return;
     }
     if (k === 'werkzeug') { // Handschere vor den Augen drehen
       const hx = cx + (side ? 25 : 17), hy2 = ty + 17, a = c.f % 2 ? 0.5 : -0.1;
-      g.save(); g.translate(hx, hy2); g.rotate(a); g.lineCap = 'round'; g.strokeStyle = '#c85a46'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(-3, 7); g.lineTo(0, -3); g.moveTo(4, 7); g.lineTo(0, -3); g.stroke();
-      g.strokeStyle = '#8b98a0'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -4); g.lineTo(-3, -15); g.moveTo(0, -4); g.lineTo(4, -14); g.stroke(); g.restore();
+      g.save(); g.translate(hx, hy2); g.rotate(a); g.lineCap = 'round'; g.strokeStyle = TOPF.terrakotta; g.lineWidth = 3.4; g.beginPath(); g.moveTo(-3, 7); g.lineTo(0, -3); g.moveTo(4, 7); g.lineTo(0, -3); g.stroke();
+      g.strokeStyle = TOPF.schiefer; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -4); g.lineTo(-3, -15); g.moveTo(0, -4); g.lineTo(4, -14); g.stroke(); g.restore();
       armTo(g, c, sx, sy, hx, hy2 + 3, side ? 9 : -12); return;
     }
     if (k === 'rauch') { // Bild 0 Hand unten, 1 am Mund mit heller Glut, 2 und 3 Hand unten, Rauch steigt auf
@@ -14459,6 +14459,26 @@ const drawSoil = (b, big) => {
     if (st.sun && shadeNow && shadeNow[c.k]) { g.fillStyle = BEETK.schattenZelle; g.fillRect(x, y, w, w); }
     g.strokeStyle = BEETK.zellRand; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, w - 3);
     if (phaseOf(c, st.day) && ((st.health && krankAt(c) > KRANK) || (st.water && wAt(c, st.day) < 0.45))) { g.strokeStyle = BEETK.schriftDunkel; g.lineWidth = 9; g.strokeRect(x + 10, y + 10, w - 20, w - 20); } // hier fehlt etwas
+    if (!phaseOf(c, st.day) && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) {
+      const nx = c.plan && c.plan.find((q) => q.a > st.day);
+      if (nx) {
+        const left = b.cells.find((o) => o.i === c.i - 1 && o.j === c.j);
+        const lnx = left && !phaseOf(left, st.day) && left.plan && left.plan.find((q) => q.a > st.day);
+        if (!lnx || lnx.k !== nx.k || lnx.a !== nx.a) {
+          const stk = BEETK.stab || TOPF.holz;
+          const card = TOPF.papier;
+          const mx = x + w * 0.5, my = y + w * 0.58;
+          g.save();
+          g.strokeStyle = stk; g.lineWidth = 5; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(mx, my + 24); g.lineTo(mx, my - 4); g.stroke();
+          g.fillStyle = card; g.strokeStyle = TOPF.tinte; g.lineWidth = 2.5;
+          g.beginPath(); g.roundRect(mx - 17, my - 26, 34, 24, 4); g.fill(); g.stroke();
+          g.fillStyle = (typeof COL !== 'undefined' && COL[nx.k]) || TOPF.oliv;
+          g.beginPath(); g.arc(mx, my - 14, 7, 0, Math.PI * 2); g.fill();
+          g.restore();
+        }
+      }
+    }
     if (st.water && big) { const v = wAt(c, st.day); g.fillStyle = v > 0.55 ? BEETK.schriftHell : BEETK.schriftDunkel; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(Math.round(v * 100) + ' %', x + 10, y + w - 12); }
     if (st.soil && big) { const v = nAt(c, st.day); g.fillStyle = v > 9 ? BEETK.schriftHell : BEETK.schriftDunkel; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(v.toFixed(1).replace('.', ','), x + 10, y + w - 12); }
     if (st.sun && sunHours && big) { g.fillStyle = BEETK.schriftHell; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(sunHours[c.k].toFixed(1).replace('.', ',') + ' h', x + 10, y + w - 12); }
@@ -16208,9 +16228,9 @@ const rastHand = (g, hx, hy2, kit, f, skin) => {
   if (f === 3 || f === 2 && fo === 'radi') {
     if (fo === 'brezel') { g.strokeStyle = FIGC.brezel; g.lineWidth = 4; g.beginPath(); g.ellipse(hx - 2, hy2 - 7, 8, 6, 0, 0, 7); g.stroke(); g.fillStyle = FIGC.brezelSalz; [[-6, -10], [1, -13], [4, -4]].forEach(([a, b]) => g.fillRect(hx + a, hy2 + b, 1.6, 1.6)); }
     else if (fo === 'radi') { circ(hx - 2, hy2 - 8, 6.5, FIGC.radi); ell(hx - 2, hy2 - 3, 2.4, 3.6, FIGC.radiWeiss); g.strokeStyle = FIGC.radiGruen; g.lineWidth = 2; g.beginPath(); g.moveTo(hx - 2, hy2 - 14); g.lineTo(hx + 1, hy2 - 20); g.stroke(); }
-    else if (fo === 'focaccia') { rr(hx - 11, hy2 - 12, 24, 10, 4, '#d9b372'); rr(hx - 10, hy2 - 12, 22, 4, 2, '#e8cb8e'); [[-5, -9], [2, -7], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1.1, '#5e784c')); }
-    else if (fo === 'onigiri') { g.fillStyle = '#f7f4ec'; g.beginPath(); g.moveTo(hx, hy2 - 18); g.lineTo(hx + 10, hy2 - 2); g.lineTo(hx - 10, hy2 - 2); g.closePath(); g.fill(); rr(hx - 6, hy2 - 9, 12, 7, 1.5, '#28312b'); }
-    else if (fo === 'hoshigaki') { ell(hx, hy2 - 9, 8.5, 6.5, '#c86022'); ell(hx, hy2 - 10.5, 6.5, 4, '#de7a32'); }
+    else if (fo === 'focaccia') { rr(hx - 11, hy2 - 12, 24, 10, 4, TOPF.lehm); rr(hx - 10, hy2 - 12, 22, 4, 2, TOPF.stroh); [[-5, -9], [2, -7], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1.1, TOPF.oliv)); }
+    else if (fo === 'onigiri') { g.fillStyle = TOPF.schnee; g.beginPath(); g.moveTo(hx, hy2 - 18); g.lineTo(hx + 10, hy2 - 2); g.lineTo(hx - 10, hy2 - 2); g.closePath(); g.fill(); rr(hx - 6, hy2 - 9, 12, 7, 1.5, TOPF.kohle); }
+    else if (fo === 'hoshigaki') { ell(hx, hy2 - 9, 8.5, 6.5, TOPF.terrakotta); ell(hx, hy2 - 10.5, 6.5, 4, TOPF.ocker); }
     else if (fo !== 'brot' && RASTDRAW[fo]) wieTisch(fo);
     else { rr(hx - 10, hy2 - 14, 22, 12, 5, FIGC.brot); rr(hx - 10, hy2 - 14, 22, 4, 3, FIGC.brotKruste); [[-4, -8], [3, -6], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1, FIGC.brotKorn)); }
     circ(hx + 5, hy2 + 1, 5, skin);
@@ -20160,7 +20180,7 @@ const radZoom = (e) => { e.preventDefault(); anim = null; camBack = null; folgeP
 [canvas, $('#bedLbls')].forEach((el) => el.addEventListener('wheel', radZoom, { passive: false })); // auch über den Beetschildern
 const cubeC = $('#cube'), CR = new THREE.WebGLRenderer({ canvas: cubeC, antialias: LIC.antialias, alpha: true }); CR.setPixelRatio(Math.min(window.devicePixelRatio || 1, LIC.pixelMax));
 const cScene = new THREE.Scene(), cCam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, -10, 10);
-const faceTex = (t, bg) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const north = t === 'N', ink = SZKC.wuerfelRand || SZKC.wuerfelSchrift, acc = STYLE.c('akzent') || '#c84429', paper = bg || SZKC.wuerfelSeite; g.fillStyle = north ? acc : paper; g.fillRect(0, 0, 128, 128); g.strokeStyle = ink; g.lineWidth = 8; g.strokeRect(4, 4, 120, 120); g.strokeStyle = north ? 'rgba(247,242,231,0.55)' : 'rgba(28,23,22,0.18)'; g.lineWidth = 2; g.strokeRect(14, 14, 100, 100); if (t === 'Oben') { g.strokeStyle = ink; g.lineWidth = 2.5; g.beginPath(); g.arc(64, 64, 34, 0, Math.PI * 2); g.stroke(); g.fillStyle = acc; g.beginPath(); g.moveTo(64, 22); g.lineTo(72, 36); g.lineTo(56, 36); g.closePath(); g.fill(); } g.fillStyle = north ? (SZKC.wuerfelSeite || '#f7f2e7') : (SZKC.wuerfelSchrift || ink); g.font = '800 ' + (t.length > 4 ? 26 : t.length > 2 ? 32 : 48) + 'px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 64, 67); return new THREE.CanvasTexture(c); };
+const faceTex = (t, bg) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const north = t === 'N', ink = SZKC.wuerfelRand || SZKC.wuerfelSchrift, acc = STYLE.c('akzent') || TOPF.terrakotta, paper = bg || SZKC.wuerfelSeite; g.fillStyle = north ? acc : paper; g.fillRect(0, 0, 128, 128); g.strokeStyle = ink; g.lineWidth = 8; g.strokeRect(4, 4, 120, 120); g.strokeStyle = north ? 'rgba(247,242,231,0.55)' : 'rgba(28,23,22,0.18)'; g.lineWidth = 2; g.strokeRect(14, 14, 100, 100); if (t === 'Oben') { g.strokeStyle = ink; g.lineWidth = 2.5; g.beginPath(); g.arc(64, 64, 34, 0, Math.PI * 2); g.stroke(); g.fillStyle = acc; g.beginPath(); g.moveTo(64, 22); g.lineTo(72, 36); g.lineTo(56, 36); g.closePath(); g.fill(); } g.fillStyle = north ? (SZKC.wuerfelSeite || TOPF.papier) : (SZKC.wuerfelSchrift || ink); g.font = '800 ' + (t.length > 4 ? 26 : t.length > 2 ? 32 : 48) + 'px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 64, 67); return new THREE.CanvasTexture(c); };
 const cube = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), [['O', SZKC.wuerfelSeite], ['W', SZKC.wuerfelSeite], ['Oben', SZKC.wuerfelOben], ['Unten', SZKC.wuerfelUnten], ['S', SZKC.wuerfelSeite], ['N', SZKC.wuerfelSeite]].map(([t, b]) => new THREE.MeshBasicMaterial({ map: faceTex(t, b) })));
 cube.material[2].map.center.set(0.5, 0.5); cube.material[2].map.rotation = Math.PI; cScene.add(cube);
 const ringM = new THREE.Mesh(new THREE.RingGeometry(1.74, 1.92, 64), new THREE.MeshBasicMaterial({ color: SZKC.kompassRing || SZKC.wuerfelRand, side: THREE.DoubleSide })); ringM.rotation.x = -Math.PI / 2; ringM.position.y = -1.05; cScene.add(ringM);
@@ -23401,7 +23421,7 @@ const pondPlaceStart = (size, kind, id) => {
   if (st.lvl !== 'garden') goGarden(); const [w, d] = POND[size], alt = teichVon(id), moving = !!alt;
   treePlace = { pick: null, heim: moving ? { n: 'Teich', o: alt } : null, gen: {
     spotAt: (x, z) => pondSpotAt(x, z, size, id), rect: pzMitte(w / 2, d / 2),
-    draw: (G, p) => { if (!p) return; const f = new THREE.Mesh(TPG.circ, pondPrevM), r = new THREE.Mesh(TPG.ring, tpRingM); [f, r].forEach((m, i) => { m.scale.set(w / 2, d / 2, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.03 + i * 0.003, p.z); m.renderOrder = 3; G.add(m); }); },
+    draw: (G, p) => { if (!p) return; const rim = new THREE.Mesh(TPG.circ, lam(TOPF.sand, { transparent: true, opacity: 0.65 })), f = new THREE.Mesh(TPG.circ, pondPrevM), r = new THREE.Mesh(TPG.ring, tpRingM); rim.scale.set(w / 2 + 0.14, d / 2 + 0.14, 1); rim.rotation.x = -Math.PI / 2; rim.position.set(p.x, 0.024, p.z); rim.renderOrder = 2; G.add(rim); [f, r].forEach((m, i) => { m.scale.set(w / 2, d / 2, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.03 + i * 0.004, p.z); m.renderOrder = 3; G.add(m); }); },
     text: (p) => (p ? 'Teich hier, ' + m1(w) + ' × ' + m1(d) + ' m' : (kind === 'fisch' ? 'Fischteich' : 'Naturteich') + ': Platz im Rasen antippen'),
     go: moving ? 'Hierher verschieben' : 'Hier anlegen', no: 'Dort ist kein Platz: Der Teich braucht Rasen rundherum, Abstand zu Beeten, Weg, Schuppen und Bäumen.',
     done: (p) => { if (moving) pushUndo(); CMD.pond({ x: p.x, z: p.z, size, kind }, id); if (moving) undoToast('Teich verschoben'); else toast(kind === 'natur' ? 'Der Naturteich ist angelegt. Frösche und Molche kommen zur Laichzeit im Frühjahr.' : 'Der Fischteich ist angelegt, fünf Goldfische schwimmen darin.'); if (isCozy()) figDo({ x: p.x, z: p.z + d / 2 + 0.35 }, 'kneel', moving ? sayV('done') : sayV('pond'), heart, 'pond'); }
@@ -29015,11 +29035,11 @@ const RASTDRAW = kat('RASTDRAW', {
   kaese: (g, x, y) => { fP(g, SZRC.kaese, [[x - 6, y + 3], [x + 6, y + 3], [x + 5, y - 3], [x - 4, y - 3]]); fE(g, x - 2, y, 0.9, 0.9, SZRC.kaeseLoch); fE(g, x + 2, y - 0.4, 0.7, 0.7, SZRC.kaeseLoch); },
   most: (g, x, y) => { fP(g, SZRC.becher, [[x - 5, y - 9], [x + 5, y - 9], [x + 5.5, y], [x - 5.5, y]]); fE(g, x, y - 9, 5, 1.6, SZRC.becherSchaum); fL(g, SZRC.becherRand, 1.8, [[x + 5.5, y - 7], [x + 9, y - 5], [x + 5.5, y - 2]]); },
   apfelsaft: (g, x, y) => { fP(g, SZRC.glas, [[x - 4.6, y - 10], [x + 4.6, y - 10], [x + 4, y], [x - 4, y]]); fP(g, SZRC.saft, [[x - 4.2, y - 7], [x + 4.2, y - 7], [x + 3.8, y - 0.4], [x - 3.8, y - 0.4]]); },
-  focaccia: (g, x, y) => { fE(g, x, y, 8, 4.2, '#d9b372'); fE(g, x, y - 1.2, 7.6, 2.4, '#e8cb8e'); [[-3.5, -1.6], [0, -0.8], [3.5, -1.5], [-1.6, 0.8], [2.4, 0.7]].forEach(([a, b]) => fE(g, x + a, y + b, 1.0, 0.55, '#b88f4c')); fL(g, '#5e784c', 1.1, [[x - 2, y - 1.8], [x - 0.2, y - 2.6]]); fL(g, '#5e784c', 1.1, [[x + 2.2, y - 1.1], [x + 4, y - 2]]); },
-  moka: (g, x, y) => { fE(g, x, y + 0.5, 6.2, 1.8, '#e8e2d6'); fP(g, '#f4f0e8', [[x - 4.2, y - 7.5], [x + 4.2, y - 7.5], [x + 3.1, y], [x - 3.1, y]]); fE(g, x, y - 7.2, 3.8, 1.1, '#4a2f1e'); fL(g, '#d6cfc2', 1.6, [[x + 4.1, y - 6], [x + 6.8, y - 4.2], [x + 3.6, y - 1.6]]); },
-  onigiri: (g, x, y) => { fP(g, '#f7f4ec', [[x, y - 8], [x + 7.2, y + 2.6], [x - 7.2, y + 2.6]]); fP(g, '#28312b', [[x - 3.2, y - 1.6], [x + 3.2, y - 1.6], [x + 4.2, y + 2.6], [x - 4.2, y + 2.6]]); },
-  hoshigaki: (g, x, y) => { fE(g, x, y, 5.8, 4.2, '#c86022'); fE(g, x, y - 0.8, 4.8, 2.8, '#de7a32'); fL(g, '#f2e8dc', 0.9, [[x - 2.5, y - 0.2], [x + 2.5, y - 0.2]]); fL(g, '#4f3a2c', 1.2, [[x, y - 4], [x, y - 6.8]]); },
-  ocha: (g, x, y) => { fE(g, x, y + 0.6, 5.8, 1.6, '#c8c0b2'); fP(g, '#6a5b4e', [[x - 4.6, y - 7.4], [x + 4.6, y - 7.4], [x + 3.6, y + 0.2], [x - 3.6, y + 0.2]]); fE(g, x, y - 7.2, 4.2, 1.2, '#8fa64a'); }
+  focaccia: (g, x, y) => { fE(g, x, y, 8, 4.2, TOPF.lehm); fE(g, x, y - 1.2, 7.6, 2.4, TOPF.stroh); [[-3.5, -1.6], [0, -0.8], [3.5, -1.5], [-1.6, 0.8], [2.4, 0.7]].forEach(([a, b]) => fE(g, x + a, y + b, 1.0, 0.55, TOPF.bronze)); fL(g, TOPF.oliv, 1.1, [[x - 2, y - 1.8], [x - 0.2, y - 2.6]]); fL(g, TOPF.oliv, 1.1, [[x + 2.2, y - 1.1], [x + 4, y - 2]]); },
+  moka: (g, x, y) => { fE(g, x, y + 0.5, 6.2, 1.8, TOPF.sand); fP(g, TOPF.papier, [[x - 4.2, y - 7.5], [x + 4.2, y - 7.5], [x + 3.1, y], [x - 3.1, y]]); fE(g, x, y - 7.2, 3.8, 1.1, TOPF.dunkelholz); fL(g, TOPF.sand, 1.6, [[x + 4.1, y - 6], [x + 6.8, y - 4.2], [x + 3.6, y - 1.6]]); },
+  onigiri: (g, x, y) => { fP(g, TOPF.schnee, [[x, y - 8], [x + 7.2, y + 2.6], [x - 7.2, y + 2.6]]); fP(g, TOPF.kohle, [[x - 3.2, y - 1.6], [x + 3.2, y - 1.6], [x + 4.2, y + 2.6], [x - 4.2, y + 2.6]]); },
+  hoshigaki: (g, x, y) => { fE(g, x, y, 5.8, 4.2, TOPF.terrakotta); fE(g, x, y - 0.8, 4.8, 2.8, TOPF.ocker); fL(g, TOPF.papier, 0.9, [[x - 2.5, y - 0.2], [x + 2.5, y - 0.2]]); fL(g, TOPF.dunkelholz, 1.2, [[x, y - 4], [x, y - 6.8]]); },
+  ocha: (g, x, y) => { fE(g, x, y + 0.6, 5.8, 1.6, TOPF.sand); fP(g, TOPF.schiefer, [[x - 4.6, y - 7.4], [x + 4.6, y - 7.4], [x + 3.6, y + 0.2], [x - 3.6, y + 0.2]]); fE(g, x, y - 7.2, 4.2, 1.2, TOPF.oliv); }
 });
 const rastTraceTex = {};
 const rastTex = (kit) => rastTraceTex[kit] || (rastTraceTex[kit] = hiTex(56, 34, (g) => {
@@ -29241,8 +29261,8 @@ const vorhKarte = () => {
   if (st.watch) return ''; const V = GARD.vorh || {}, q = st.hilf && V.frage, v = V.now, e = vorhNeu(60);
   const k = (t, g, b) => '<div class="czCard vorhK"><p>' + esc(t) + (g ? '<small>' + esc(g) + '</small>' : '') + '</p><div>' + b.map(([a, n, l]) => '<button class="vkB' + (l ? '' : ' ja') + '" data-act="' + a + '">' + n + '</button>').join('') + '</div></div>';
   const h = (q ? k(vorhN(q) + '?', q.g, [['vorhJa', 'Ja'], ['vorhSpaeter', 'Später', 1], ['vorhNein', 'Nein', 1]]) : '')
-    + (v ? k(vorhN(v), st.hilf ? v.g : 'Ruht. In Mithilfe oder Zuschauen geht es weiter.', [['vorhHalt', 'Anhalten', 1]]) : '') + (e ? k(vorhF(e), chrNow().name + ', ' + fmt(e.d), VORH[e.k].fest ? [] : [['vorhWeg', 'Zurück', 1]]) : '');
-  return h ? '<h3>' + (q ? 'Vorschlag' : 'Vorhaben') + '</h3><div class="czCards">' + h + '</div>' : '';
+    + (v ? k(vorhN(v), st.hilf ? v.g : 'Pausiert — wechsle zu „Mithilfe“ oder „Zuschauen“, damit weitergebaut wird.', [['vorhHalt', 'Anhalten', 1]]) : '') + (e ? k(vorhF(e), chrNow().name + ', ' + fmt(e.d), VORH[e.k].fest ? [] : [['vorhWeg', 'Zurück', 1]]) : '');
+  return h ? '<h3>' + (q ? 'Vorschlag' : 'Idee') + '</h3><div class="czCards">' + h + '</div>' : '';
 };
 const vorhBericht = () => {
   const L = GARD.vorh ? GARD.vorh.log.filter((e) => e.u) : []; if (!L.length) return; L.forEach((e) => { delete e.u; }); save();
