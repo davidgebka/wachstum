@@ -662,7 +662,7 @@ const chrEdit = (first) => {
     if (nah > 0.001) { const s = 1 + 1.05 * nah; g.translate(CW / 2, CH / 2); g.scale(s, s); g.translate(-CW / 2, -(CH / 2 + (82 - CH / 2) * nah)); }
     g.fillStyle = UIC.vorschauBoden; g.beginPath(); g.ellipse(CW / 2, 231, 70, 11, 0, 0, 7); g.fill();
     const blink = !REDUCE && t % 3400 < 150, br = REDUCE ? 0 : Math.floor(t / 800) % 2;
-    if (view === 'walk') drawChr(g, cw, 'walk', REDUCE ? 1 : Math.floor(t / 130) % 4, false, false, { angle: 's' });
+    if (view === 'walk') drawChr(g, cw, 'walk', REDUCE ? 1 : Math.floor(t / 87) % 6, false, false, { angle: 's' });
     else if (view === 'side') drawChr(g, cw, 'idle', br, false, blink, { angle: 's' });
     else if (view === 'water') drawChr(g, cw, 'water', 0, false, blink, { angle: 's' });
     else drawChr(g, cw, 'idle', br, view === 'back', blink);

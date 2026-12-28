@@ -660,7 +660,7 @@ const figTick = (t, dt) => {
   const act = FIG.act && t < FIG.act.until ? FIG.act.pose : null; if (FIG.act && !act) { if (FIG.act.what === 'schutt' && FIG.carry === 'karre') karreWeg(); FIG.act = null; FIG.climb = null; }
   const ia = !moving && !act && FIG.ia ? idleFrame(t) : null; if (moving || act) FIG.ia = null;
   // im Stand: alle paar Sekunden Zwinkern; Atmen über die Höhe weiter unten
-  let pose = moving ? 'walk' : act || (ia ? ia[0] : 'idle'), f = moving ? Math.floor((t / (FIG.slow ? 190 : 130))) % 4 : ia ? ia[1] : 0, lift = 0, back = FIG.back;
+  let pose = moving ? 'walk' : act || (ia ? ia[0] : 'idle'), f = moving ? Math.floor((t / (FIG.slow ? 127 : 87))) % 6 : ia ? ia[1] : 0, lift = 0, back = FIG.back;
   if (act && WORKF[act]) f = REDUCE ? 0 : Math.floor((t - FIG.act.t0) / WORKF[act]) % 4;
   if (act === 'climb' && FIG.climb) [pose, f, lift] = climbAt(t - FIG.act.t0, FIG.climb), back = true;
   const blink = (pose === 'idle' || pose === 'sit') && !FIG.back && !REDUCE && t % 3900 < 140;

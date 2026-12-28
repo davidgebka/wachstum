@@ -74,6 +74,12 @@ const drawCat = (g, pose, f) => {
     catLeg(g, 74, 72, f ? -10 : 4, C.dark); fL(g, C.fur, 7.5, [[82, 74], [86 + (f ? 6 : -2), f ? 80 : 86]]); fE(g, 88 + (f ? 6 : -2), f ? 82 : 88, 5, 3, C.light);
     catHead(g, 92, 62, 'closed');
     if (f) [[18, 74], [24, 66], [14, 82], [28, 80], [20, 58]].forEach(([x, y], i) => fE(g, x, y, 2.2 - i * 0.2, 2 - i * 0.2, GETC.katzeKruemel));
+  } else if (pose === 'stretch') {
+    catTail(g, 30, 50, 18, 30 + f * 3, 24, 14);
+    fL(g, C.dark, 7, [[34, 52], [38, 86]]); fL(g, C.fur, 7, [[42, 52], [44, 86]]);
+    g.save(); g.translate(58, 66); g.rotate(0.45); fE(g, 0, 0, 26, 11, C.fur); fE(g, 0, 6, 18, 5, C.light); g.restore();
+    fL(g, C.fur, 7, [[72, 78], [96, 87]]); fE(g, 98, 87.5, 4.5, 3, C.light);
+    g.save(); g.translate(88, 67); g.rotate(0.18); g.scale(0.92, 0.92); catHead(g, 0, 0, 'closed'); g.restore();
   } else { // belly: auf dem Rücken, gestreichelt
     catTail(g, 28, 82, 8, 86 + f * 4, 8, 66 - f * 5);
     fL(g, C.dark, 7, [[40, 78], [32, 68], [27 + f * 2, 60]]); fE(g, 27 + f * 2, 58.5, 4.8, 3.6, C.light);
@@ -84,7 +90,7 @@ const drawCat = (g, pose, f) => {
     fL(g, C.fur, 7, [[80, 80], [88, 73], [93, 76]]); fE(g, 94, 76.5, 4.6, 3.6, C.light);
   }
 };
-const CATPOSES = [['walk', 4], ['sit', 1], ['sit_q', 2], ['blink', 1], ['sleep', 2], ['dig', 2], ['belly', 2]];
+const CATPOSES = [['walk', 4], ['sit', 1], ['sit_q', 2], ['blink', 1], ['sleep', 2], ['dig', 2], ['belly', 2], ['stretch', 2]];
 const CATT = {}; CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) CATT[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); });
 // die anderen Nachbarskatzen (41-schaeden.js): gleiche Zeichnung, eigenes Fell; erst gezeichnet, wenn sie kommen
 const CATPAL = GETC.katzenfelle;
@@ -175,9 +181,47 @@ const birdHead = (g, C, hx, hy, r) => {
   if (C.eye) fL(g, C.eye, 1.5, [[hx - 4.5, hy - 1.6], [hx + 5.5, hy - 1.4]]);
   if (C.neck) fE(g, hx - 2.5, hy + 5.5, 2.6, 1.7, C.neck);
 };
-const drawBird = (g, k, pose, f) => {
-  if (TIER_AN) { drawBirdP(g, BIRD[k], GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a); }
+const drawBird = (g, k, pose0, f) => {
+  const am = pose0.match(/^([a-z]+)_(f|q|qb|b)$/), pose = am ? am[1] : pose0, ang = am ? am[2] : 's';
+  if (TIER_AN && ang === 's') { drawBirdP(g, BIRD[k], GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a); }
   const C = BIRD[k], rnd = C.round ? 1.15 : 1, tl = C.tl || 1;
+  if (ang !== 's') {
+    const cx = 24, ox = ang === 'q' || ang === 'qb' ? 3 : 0, leg = C.leg || GETC.vogelBein, front = ang === 'f' || ang === 'q', peck = pose === 'peck';
+    if (pose === 'fly') {
+      const wy = f ? 11 : -11;
+      fP(g, C.wing || C.back, [[cx - 6, 20], [cx - 21, 20 + wy], [cx - 12, 24 + wy * 0.4]]);
+      fP(g, C.wing || C.back, [[cx + 6, 20], [cx + 21, 20 + wy], [cx + 12, 24 + wy * 0.4]]);
+      fE(g, cx, 21, 7.5 * rnd, 6.5 * rnd, C.body);
+      if (front) {
+        if (C.breast) fE(g, cx, 22, 5.5, 4.5, C.breast); else fE(g, cx, 23, 5.2, 3.8, C.belly);
+        fE(g, cx + ox, 16, 4.8, 4.5, C.head || C.body);
+        fP(g, C.beak, [[cx + ox - 2, 16], [cx + ox + 2, 16], [cx + ox, 20]]);
+      } else {
+        fP(g, C.tail, [[cx - 4, 24], [cx + 4, 24], [cx, 27 + 6 * Math.min(1.5, tl)]]);
+        fE(g, cx + ox, 16, 4.8, 4.5, C.head || C.body);
+      }
+      return;
+    }
+    fL(g, leg, 1.5, [[cx - 3.5, 29], [cx - 3.5, 38]]); fL(g, leg, 1.5, [[cx + 3.5, 29], [cx + 3.5, 38]]);
+    fL(g, leg, 1.3, [[cx - 6, 38], [cx - 1, 38]]); fL(g, leg, 1.3, [[cx + 1, 38], [cx + 6, 38]]);
+    if (!front) fP(g, C.tail, [[cx - 4, 26], [cx + 4, 26], [cx, 35]]);
+    fE(g, cx, peck ? 25 : 23, 8.8 * rnd, 7.8 * rnd, C.body);
+    fE(g, cx - 8.2 * rnd, 23, 2.5, 5.2, C.wing || C.back, 0.15);
+    fE(g, cx + 8.2 * rnd, 23, 2.5, 5.2, C.wing || C.back, -0.15);
+    if (front) {
+      fE(g, cx, 25.5, 5.8, 4.8, C.belly);
+      if (C.breast) fE(g, cx, 22.5, 5.2, 4.2, C.breast);
+      const hy = peck ? 21 + f * 2 : 14 - f;
+      fE(g, cx + ox, hy, 6.2, 5.8, C.head || C.body);
+      fP(g, C.beak, [[cx + ox - 2.1, hy + 0.5], [cx + ox + 2.1, hy + 0.5], [cx + ox, hy + (peck ? 6.5 : 4.2)]]);
+      [[cx + ox - 2.6, hy - 1.2], [cx + ox + 2.6, hy - 1.2]].forEach(([ex, ey]) => fE(g, ex, ey, 1.15, 1.15, GETC.vogelAuge));
+    } else {
+      const hy = peck ? 21 + f * 2 : 14 - f;
+      fE(g, cx + ox, hy, 6.2, 5.8, C.head || C.body);
+      fP(g, C.tail, [[cx - 3.5, 25], [cx + 3.5, 25], [cx, 33 + Math.min(4, tl * 2)]]);
+    }
+    return;
+  }
   const long = tl > 1.3; g.save(); if (long) { g.translate(7, 5.5); g.scale(0.85, 0.85); } // langer Schwanz: etwas kleiner und nach rechts, damit er ins Bild passt
   const tailP = (pts) => pts.map(([x, y], i) => (i === 1 || i === 2 ? [pts[0][0] + (x - pts[0][0]) * tl, pts[0][1] + (y - pts[0][1]) * tl] : [x, y]));
   if (pose === 'fly') {
@@ -209,6 +253,14 @@ const drawBird = (g, k, pose, f) => {
   g.restore();
 };
 const BIRDT = {}; Object.keys(BIRD).forEach((k) => { [['stand', 2], ['peck', 2], ['fly', 2]].forEach(([p, n]) => { for (let f = 0; f < n; f++) BIRDT[k + p + f] = hiTex(48, 40, (g) => drawBird(g, k, p, f)); }); });
+const birdTex = (k, tex) => {
+  const key = k + tex;
+  if (!BIRDT[key]) {
+    const p = tex.replace(/\d+$/, ''), f = +(tex.match(/\d+$/) || [0])[0];
+    BIRDT[key] = hiTex(48, 40, (g) => drawBird(g, k, p, f));
+  }
+  return BIRDT[key];
+};
 // Schwalben und Segler im Flug (56 × 28): Rauchschwalbe mit roter Kehle und Schwanzspießen, Mehlschwalbe mit weißem Bürzel,
 // Mauersegler ganz dunkel mit Sichelflügeln
 const AIR = { rauchschw: Object.assign({ fork: 1 }, GETC.luft.rauchschw), mehlschw: Object.assign({}, GETC.luft.mehlschw), segler: Object.assign({ sickle: 1 }, GETC.luft.segler) };
@@ -416,7 +468,7 @@ const animCat = (t, dt) => {
     pose = 'belly' + (Math.floor((t - CAT.t0) / 380) % 2);
     if (t > CAT.heartT) { CAT.heartT = t + 650; popAt(CAT.x, CAT.y + 0.5, CAT.z, heartSm); }
     if (t - CAT.t0 > 3600) { CAT.st = 'sleep'; CAT.t0 = t; }
-  } else if (CAT.st === 'sit') { const nah = chr.visible && Math.hypot(FIG.x - CAT.x, FIG.z - CAT.z) < 2.2; pose = (t % 4200) < 160 ? (nah ? 'sit_q1' : 'blink0') : (nah ? 'sit_q0' : 'sit0'); if (t - CAT.t0 > 7000) { CAT.st = 'sleep'; CAT.t0 = t; } }
+  } else if (CAT.st === 'sit') { const nah = chr.visible && Math.hypot(FIG.x - CAT.x, FIG.z - CAT.z) < 2.2, str = t - CAT.t0 > 5400; pose = str ? 'stretch' + (REDUCE ? 0 : Math.floor(t / 750) % 2) : (t % 4200) < 160 ? (nah ? 'sit_q1' : 'blink0') : (nah ? 'sit_q0' : 'sit0'); if (t - CAT.t0 > 7000) { CAT.st = 'sleep'; CAT.t0 = t; } }
   else if (CAT.st === 'sleep') pose = 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2);
   if (!CAT.hop && CAT.st !== 'dig') CAT.y = 0;
   showFlat(CAT.m, CAT.x, (CAT.hop || CAT.st === 'dig' ? CAT.y : terraceY(CAT.x, CAT.z)) + 0.004, CAT.z, catTex(CAT.who || 'willy', pose));

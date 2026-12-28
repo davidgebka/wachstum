@@ -3070,11 +3070,13 @@ const NATIV_PUP = (() => {
     if (pose === 'look' && (angle === 'q' || angle === 'f')) angle = ['q', 's', 'f', 'q'][f % 4]; else if (pose === 'look' && angle === 'b') angle = f % 2 ? 'qb' : 'b';
     const expr = (ex && ex.expr) || (blink ? 'blink' : pose === 'stretch' || (pose === 'sit' && ex && ex.rast) ? 'sleepy' : pose === 'basket' && (f % 2) ? 'laugh' : pose === 'basket' || pose === 'reach' ? 'happy' : pose === 'look' && typeof wxNow !== 'undefined' && wxNow.rain > 0.7 ? 'surprised' : pose === 'dig' || pose === 'rake' || pose === 'water' ? 'focused' : 'neutral');
 
-    const wk = pose === 'walk' ? [0.75, 0, -0.75, 0][f % 4] : 0;
-    const bob = pose === 'walk' ? (f % 2 ? -2.2 : 0.8) : (pose === 'idle' && f % 2 ? -1.0 : 0);
+    const wPh = (f % 6) / 6 * Math.PI * 2;
+    const wk = pose === 'walk' ? Math.sin(wPh) * 0.78 : 0;
+    const armSw = pose === 'walk' ? Math.sin(wPh - 0.38) * 0.36 : 0;
+    const bob = pose === 'walk' ? 0.9 - Math.abs(Math.cos(wPh)) * 3.0 : (pose === 'idle' && f % 2 ? -1.0 : 0);
     const kneel = pose === 'kneel' ? 24 : (pose === 'sit' ? (ex && ex.boden ? 58 : 22) : 0);
     const scrape = pose === 'scrape' ? [0, 1, 0.3, -0.8][f % 4] : 0; // ein Fuß scharrt vor und zurück
-    return { muetzC: rgCol(ch.muetze, ''), P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, falten, wangen, belt, neckScarf, blume: ch.extra === 'blume', hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, badeCol, bottomCol, boots, bootCol, stride: wk, armSwing: wk * 0.42, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', leiter: !!(ex && ex.leiter), rast: (ex && ex.rast) || '' };
+    return { muetzC: rgCol(ch.muetze, ''), P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, falten, wangen, belt, neckScarf, blume: ch.extra === 'blume', hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, badeCol, bottomCol, boots, bootCol, stride: wk, armSwing: armSw, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', leiter: !!(ex && ex.leiter), rast: (ex && ex.rast) || '' };
   };
 
   const drawBezList = (g, list, roleMap, opts) => {
@@ -3183,7 +3185,7 @@ const NATIV_PUP = (() => {
     } else if (hat === 'muetze' || hat === 'woll') {
       const col = c.muetzC || (hat === 'woll' ? FT.schieferblau : P.terracotta), y0 = hy - 12.5, r = isSide ? 23.5 : 25;
       g.fillStyle = col; g.beginPath(); g.arc(cx + sx, y0, r, Math.PI, 0); g.closePath(); g.fill();
-      g.fillStyle = P.cream; g.beginPath(); g.arc(cx + sx + (isSide ? -3 : 0), y0 - r - 2.5, 6.8, 0, Math.PI * 2); g.fill();
+      g.fillStyle = P.cream; g.beginPath(); g.arc(cx + sx + (isSide ? -3 : isQ ? -1.5 : isQb ? 1.5 : 0), y0 - r - 2.5, 6.8, 0, Math.PI * 2); g.fill();
       g.fillStyle = dk(col, 0.14); rrect(g, cx - r - 1.5 + sx, y0 - 5, (r + 1.5) * 2, 10.5, 4.5); g.fill();
       g.strokeStyle = dk(col, 0.28); g.lineWidth = 1.2;
       for (let x = -r + 4; x <= r - 4; x += 6) { g.beginPath(); g.moveTo(cx + x + sx, y0 - 4.2); g.lineTo(cx + x + sx, y0 + 4.8); g.stroke(); }
@@ -3675,9 +3677,10 @@ const NATIV_PUP = (() => {
       else if (c.over === 'schuerze' && !isBack) {
         g.fillStyle = D; rrect(g, cx - wu + 1, by - 2, wu * 2 - 2, 4.2, 2); g.fill();
         if (!isSide) {
-          tasche(cx - 14.5, by + 5, 10.5, 10);
-          tasche(cx + 4, by + 5, 10.5, 10);
-          g.save(); g.translate(cx + 10.5, by + 4.5); g.rotate(0.22);
+          const ox = c.angle === 'q' ? 2.2 : 0;
+          tasche(cx - 14.5 + ox, by + 5, 10.5, 10);
+          tasche(cx + 4 + ox * 0.7, by + 5, 10.5, 10);
+          g.save(); g.translate(cx + 10.5 + ox * 0.7, by + 4.5); g.rotate(0.22);
           g.fillStyle = T.holz; rrect(g, -2.1, -6.5, 4.2, 8.5, 1.5); g.fill();
           g.restore();
         }
@@ -3708,9 +3711,9 @@ const NATIV_PUP = (() => {
         zug(bw, band, auf);
         if (U.kragen) { g.fillStyle = L; g.strokeStyle = D; g.lineWidth = 0.8; g.beginPath(); g.moveTo(cx + s * 7, ty - 1); g.lineTo(cx + s * 15, ty + 1.5); g.lineTo(cx + s * 13.5, ty + 14); g.lineTo(cx + ox * 0.5 + s * 7.6, ty + 9); g.closePath(); g.fill(); g.stroke(); }
         if (U.knoepfe && s > 0) [14, 24, 34].forEach((y) => { g.fillStyle = c.P.leather; g.beginPath(); g.arc(cx + ox + 10.6, ty + y, 1.5, 0, Math.PI * 2); g.fill(); });
-        if (U.taschen) tasche(s < 0 ? cx - 20.5 : cx + 11.5, lang ? by + 1 : by - 13, 9, lang ? 10 : 9);
+        if (U.taschen) tasche(s < 0 ? cx - 20.5 + ox * 0.7 : cx + 11.5 + ox * 0.5, lang ? by + 1 : by - 13, 9, lang ? 10 : 9);
       });
-      if (U.taschen > 2) tasche(cx - 19.5, ty + 17, 8.5, 7.5);
+      if (U.taschen > 2) tasche(cx - 19.5 + ox * 0.7, ty + 17, 8.5, 7.5);
     }
     g.restore();
   };
@@ -4034,23 +4037,25 @@ const NATIV_PUP = (() => {
       if (c.top === 'badeanzug') traeger(g, c, cx, ty, 11); else if (c.top === 'zweiteiler') badeTop(g, c, cx, ty, 11);
       else if (c.top === 'ohne') { g.strokeStyle = dk(c.skin, 0.16); g.lineWidth = 1.4; g.lineCap = 'round'; [-1, 1].forEach((s) => { g.beginPath(); g.moveTo(cx + s * tw, ty + 18); g.quadraticCurveTo(cx + s * (tw + 0.5), ty + 34, cx + s * (tw - 1.5), by - 1); g.stroke(); if (!isBack) { g.beginPath(); g.moveTo(cx + s * 4, ty + 11); g.quadraticCurveTo(cx + s * 9, ty + 9, cx + s * 14, ty + 10); g.stroke(); } }); }
       if ((c.top === 'hemd' || c.top === 'hemd_hoch') && !isBack) {
-        g.fillStyle = topD; g.fillRect(cx - 1.5, ty + 8, 3, by - ty - 6);
-        for (let y = ty + 16; y < by - 4; y += 10) { g.fillStyle = P.leather; g.beginPath(); g.arc(cx, y, 1.7, 0, Math.PI * 2); g.fill(); }
-        g.fillStyle = topL; g.beginPath(); g.moveTo(cx, ty + 8); g.lineTo(cx - 12, ty + 2); g.lineTo(cx - 8, ty + 13); g.closePath(); g.fill();
-        g.beginPath(); g.moveTo(cx, ty + 8); g.lineTo(cx + 12, ty + 2); g.lineTo(cx + 8, ty + 13); g.closePath(); g.fill();
-        if (c.top === 'hemd_hoch') { g.fillStyle = topL; g.strokeStyle = topD; g.lineWidth = 1.0; rrect(g, cx + 6, ty + 19, 9.5, 8, 1.8); g.fill(); g.stroke(); }
+        const px = c.angle === 'q' ? 2 : 0;
+        g.fillStyle = topD; g.fillRect(cx - 1.5 + px, ty + 8, 3, by - ty - 6);
+        for (let y = ty + 16; y < by - 4; y += 10) { g.fillStyle = P.leather; g.beginPath(); g.arc(cx + px, y, 1.7, 0, Math.PI * 2); g.fill(); }
+        g.fillStyle = topL; g.beginPath(); g.moveTo(cx + px, ty + 8); g.lineTo(cx - 12 + px * 0.5, ty + 2); g.lineTo(cx - 8 + px * 0.5, ty + 13); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(cx + px, ty + 8); g.lineTo(cx + 12 + px * 0.3, ty + 2); g.lineTo(cx + 8 + px * 0.3, ty + 13); g.closePath(); g.fill();
+        if (c.top === 'hemd_hoch') { g.fillStyle = topL; g.strokeStyle = topD; g.lineWidth = 1.0; rrect(g, cx + 6 + px * 0.5, ty + 19, 9.5, 8, 1.8); g.fill(); g.stroke(); }
       } else if (c.top === 'jacke') {
         g.fillStyle = topD; rrect(g, cx - tw, by - 4, tw * 2, 6, 2); g.fill();
         if (!isBack) {
-          g.fillStyle = P.cream; g.beginPath(); g.moveTo(cx - 4, ty); g.lineTo(cx + 4, ty); g.lineTo(cx + 2, ty + 16); g.lineTo(cx - 2, ty + 16); g.closePath(); g.fill();
-          g.fillStyle = topD; g.fillRect(cx - 2, ty + 10, 4, by - ty - 9);
-          for (let y = ty + 17; y < by - 4; y += 10) { g.fillStyle = P.leather; g.beginPath(); g.arc(cx, y, 1.85, 0, Math.PI * 2); g.fill(); }
-          g.fillStyle = topL; g.beginPath(); g.moveTo(cx - 2, ty + 10); g.lineTo(cx - 13, ty + 2); g.lineTo(cx - 10, ty + 15); g.closePath(); g.fill();
-          g.beginPath(); g.moveTo(cx + 2, ty + 10); g.lineTo(cx + 13, ty + 2); g.lineTo(cx + 10, ty + 15); g.closePath(); g.fill();
+          const px = c.angle === 'q' ? 2 : 0;
+          g.fillStyle = P.cream; g.beginPath(); g.moveTo(cx - 4 + px * 0.6, ty); g.lineTo(cx + 4 + px * 0.6, ty); g.lineTo(cx + 2 + px, ty + 16); g.lineTo(cx - 2 + px, ty + 16); g.closePath(); g.fill();
+          g.fillStyle = topD; g.fillRect(cx - 2 + px, ty + 10, 4, by - ty - 9);
+          for (let y = ty + 17; y < by - 4; y += 10) { g.fillStyle = P.leather; g.beginPath(); g.arc(cx + px, y, 1.85, 0, Math.PI * 2); g.fill(); }
+          g.fillStyle = topL; g.beginPath(); g.moveTo(cx - 2 + px, ty + 10); g.lineTo(cx - 13 + px * 0.4, ty + 2); g.lineTo(cx - 10 + px * 0.4, ty + 15); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(cx + 2 + px, ty + 10); g.lineTo(cx + 13 + px * 0.2, ty + 2); g.lineTo(cx + 10 + px * 0.2, ty + 15); g.closePath(); g.fill();
           g.fillStyle = topL; g.strokeStyle = topD; g.lineWidth = 1.0;
-          rrect(g, cx - 17, ty + 18, 9, 8.5, 1.8); g.fill(); g.stroke();
-          rrect(g, cx - 17.5, by - 17, 11, 10, 2); g.fill(); g.stroke();
-          rrect(g, cx + 6.5, by - 17, 11, 10, 2); g.fill(); g.stroke();
+          rrect(g, cx - 17 + px * 0.8, ty + 18, 9, 8.5, 1.8); g.fill(); g.stroke();
+          rrect(g, cx - 17.5 + px * 0.8, by - 17, 11, 10, 2); g.fill(); g.stroke();
+          rrect(g, cx + 6.5 + px * 0.4, by - 17, 11, 10, 2); g.fill(); g.stroke();
         }
       } else if (c.top === 'pulli' || c.top === 'zopfstrick') {
         g.fillStyle = topD; rrect(g, cx - tw, by - 6, tw * 2, 8.5, 2.5); g.fill();
@@ -4910,6 +4915,26 @@ const NATIV_TIER = (() => {
       g.fillStyle = cfg.crumbCol || dk(roleCol('E', '#7a5a3a'), 0.1);
       [[105, 76], [112, 70], [100, 69]].forEach(([x, y], i) => {
         g.beginPath(); g.arc(x + (fi ? i * 2 : -i), y - (fi ? 3 : 0), 2.3 - i * 0.25, 0, Math.PI * 2); g.fill();
+      });
+    } else if (pose === 'stretch') { // Strecken: Vorderpfoten flach vorn, Rücken durchgebogen, Po hoch, Schwanz aufgestellt
+      drawTail(g, tail, 30, 48, fur, isCat ? dark : light, -1.48, fi ? 0.16 : -0.14);
+      drawLeg(g, 34, 52, 4, 88.5, fern, pawDark, isCat ? 7.4 : 8.2);
+      drawLeg(g, 42, 52, 2, 88.5, fur, pawLight, isCat ? 7.4 : 8.2);
+      drawLeg(g, 75, 76, 22 + fi * 1.5, 88.5, fern, pawDark, isCat ? 7.0 : 7.8);
+      g.save();
+      g.translate(58, 66);
+      g.rotate(0.46);
+      g.scale(spec.scaleX * 1.06, spec.scaleY * 0.92);
+      g.fillStyle = fur; g.fill(bodyP);
+      drawPattern(g, pat, bodyP, dark, light, cfg.spots, isCat && !cfg.spots);
+      g.fillStyle = light; g.fill(bellyP);
+      g.restore();
+      drawLeg(g, 71, 78, 25 + fi * 1.5, 89, fur, pawLight, isCat ? 7.0 : 7.8);
+      drawHead(g, spec, {
+        x: 89, y: isCat ? 67 + fi * 0.8 : 71, fur, dark, light,
+        earCol: isCat ? fur : dark, innerCol: cfg.innerCol, ink,
+        noseCol: cfg.noseCol, tongueCol: cfg.tongueCol, cheekCol: cfg.cheekCol, glanzCol: cfg.glanzCol,
+        ears, mood: 'closed', isCat, spots: cfg.spots, mask: pat === 'maske', rot: 0.18,
       });
     } else { // belly: auf dem Rücken, freut sich beim Streicheln
       drawTail(g, tail, 36, 80, fur, isCat ? dark : light, -0.78, fi ? 0.18 : -0.08);
@@ -16691,7 +16716,7 @@ const figTick = (t, dt) => {
   if (!moving && !FIG.act && FIG.look && FIG.look.plan && t > FIG.ripeT) { FIG.ripeT = t + 6500; if (moodOf(FIG.look, st.day).k === 'ripe') { FIG.act = { pose: 'basket', until: t + 1700 }; } }
   const act = FIG.act && t < FIG.act.until ? FIG.act.pose : null; if (FIG.act && !act) { if (FIG.act.what === 'schutt' && FIG.carry === 'karre') karreWeg(); FIG.act = null; FIG.climb = null; }
   const ia = !moving && !act && FIG.ia ? idleFrame(t) : null; if (moving || act) FIG.ia = null;
-  let pose = moving ? 'walk' : act || (ia ? ia[0] : 'idle'), f = moving ? Math.floor((t / (FIG.slow ? 190 : 130))) % 4 : ia ? ia[1] : 0, lift = 0, back = FIG.back;
+  let pose = moving ? 'walk' : act || (ia ? ia[0] : 'idle'), f = moving ? Math.floor((t / (FIG.slow ? 127 : 87))) % 6 : ia ? ia[1] : 0, lift = 0, back = FIG.back;
   if (act && WORKF[act]) f = REDUCE ? 0 : Math.floor((t - FIG.act.t0) / WORKF[act]) % 4;
   if (act === 'climb' && FIG.climb) [pose, f, lift] = climbAt(t - FIG.act.t0, FIG.climb), back = true;
   const blink = (pose === 'idle' || pose === 'sit') && !FIG.back && !REDUCE && t % 3900 < 140;
@@ -17159,6 +17184,12 @@ const drawCat = (g, pose, f) => {
     catLeg(g, 74, 72, f ? -10 : 4, C.dark); fL(g, C.fur, 7.5, [[82, 74], [86 + (f ? 6 : -2), f ? 80 : 86]]); fE(g, 88 + (f ? 6 : -2), f ? 82 : 88, 5, 3, C.light);
     catHead(g, 92, 62, 'closed');
     if (f) [[18, 74], [24, 66], [14, 82], [28, 80], [20, 58]].forEach(([x, y], i) => fE(g, x, y, 2.2 - i * 0.2, 2 - i * 0.2, GETC.katzeKruemel));
+  } else if (pose === 'stretch') {
+    catTail(g, 30, 50, 18, 30 + f * 3, 24, 14);
+    fL(g, C.dark, 7, [[34, 52], [38, 86]]); fL(g, C.fur, 7, [[42, 52], [44, 86]]);
+    g.save(); g.translate(58, 66); g.rotate(0.45); fE(g, 0, 0, 26, 11, C.fur); fE(g, 0, 6, 18, 5, C.light); g.restore();
+    fL(g, C.fur, 7, [[72, 78], [96, 87]]); fE(g, 98, 87.5, 4.5, 3, C.light);
+    g.save(); g.translate(88, 67); g.rotate(0.18); g.scale(0.92, 0.92); catHead(g, 0, 0, 'closed'); g.restore();
   } else { // belly: auf dem Rücken, gestreichelt
     catTail(g, 28, 82, 8, 86 + f * 4, 8, 66 - f * 5);
     fL(g, C.dark, 7, [[40, 78], [32, 68], [27 + f * 2, 60]]); fE(g, 27 + f * 2, 58.5, 4.8, 3.6, C.light);
@@ -17169,7 +17200,7 @@ const drawCat = (g, pose, f) => {
     fL(g, C.fur, 7, [[80, 80], [88, 73], [93, 76]]); fE(g, 94, 76.5, 4.6, 3.6, C.light);
   }
 };
-const CATPOSES = [['walk', 4], ['sit', 1], ['sit_q', 2], ['blink', 1], ['sleep', 2], ['dig', 2], ['belly', 2]];
+const CATPOSES = [['walk', 4], ['sit', 1], ['sit_q', 2], ['blink', 1], ['sleep', 2], ['dig', 2], ['belly', 2], ['stretch', 2]];
 const CATT = {}; CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) CATT[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); });
 const CATPAL = GETC.katzenfelle;
 const CATOLD = { mimi: 'willy', karlo: 'bo', paula: 'nala' };
@@ -17250,9 +17281,47 @@ const birdHead = (g, C, hx, hy, r) => {
   if (C.eye) fL(g, C.eye, 1.5, [[hx - 4.5, hy - 1.6], [hx + 5.5, hy - 1.4]]);
   if (C.neck) fE(g, hx - 2.5, hy + 5.5, 2.6, 1.7, C.neck);
 };
-const drawBird = (g, k, pose, f) => {
-  if (TIER_AN) { drawBirdP(g, BIRD[k], GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a); }
+const drawBird = (g, k, pose0, f) => {
+  const am = pose0.match(/^([a-z]+)_(f|q|qb|b)$/), pose = am ? am[1] : pose0, ang = am ? am[2] : 's';
+  if (TIER_AN && ang === 's') { drawBirdP(g, BIRD[k], GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a); }
   const C = BIRD[k], rnd = C.round ? 1.15 : 1, tl = C.tl || 1;
+  if (ang !== 's') {
+    const cx = 24, ox = ang === 'q' || ang === 'qb' ? 3 : 0, leg = C.leg || GETC.vogelBein, front = ang === 'f' || ang === 'q', peck = pose === 'peck';
+    if (pose === 'fly') {
+      const wy = f ? 11 : -11;
+      fP(g, C.wing || C.back, [[cx - 6, 20], [cx - 21, 20 + wy], [cx - 12, 24 + wy * 0.4]]);
+      fP(g, C.wing || C.back, [[cx + 6, 20], [cx + 21, 20 + wy], [cx + 12, 24 + wy * 0.4]]);
+      fE(g, cx, 21, 7.5 * rnd, 6.5 * rnd, C.body);
+      if (front) {
+        if (C.breast) fE(g, cx, 22, 5.5, 4.5, C.breast); else fE(g, cx, 23, 5.2, 3.8, C.belly);
+        fE(g, cx + ox, 16, 4.8, 4.5, C.head || C.body);
+        fP(g, C.beak, [[cx + ox - 2, 16], [cx + ox + 2, 16], [cx + ox, 20]]);
+      } else {
+        fP(g, C.tail, [[cx - 4, 24], [cx + 4, 24], [cx, 27 + 6 * Math.min(1.5, tl)]]);
+        fE(g, cx + ox, 16, 4.8, 4.5, C.head || C.body);
+      }
+      return;
+    }
+    fL(g, leg, 1.5, [[cx - 3.5, 29], [cx - 3.5, 38]]); fL(g, leg, 1.5, [[cx + 3.5, 29], [cx + 3.5, 38]]);
+    fL(g, leg, 1.3, [[cx - 6, 38], [cx - 1, 38]]); fL(g, leg, 1.3, [[cx + 1, 38], [cx + 6, 38]]);
+    if (!front) fP(g, C.tail, [[cx - 4, 26], [cx + 4, 26], [cx, 35]]);
+    fE(g, cx, peck ? 25 : 23, 8.8 * rnd, 7.8 * rnd, C.body);
+    fE(g, cx - 8.2 * rnd, 23, 2.5, 5.2, C.wing || C.back, 0.15);
+    fE(g, cx + 8.2 * rnd, 23, 2.5, 5.2, C.wing || C.back, -0.15);
+    if (front) {
+      fE(g, cx, 25.5, 5.8, 4.8, C.belly);
+      if (C.breast) fE(g, cx, 22.5, 5.2, 4.2, C.breast);
+      const hy = peck ? 21 + f * 2 : 14 - f;
+      fE(g, cx + ox, hy, 6.2, 5.8, C.head || C.body);
+      fP(g, C.beak, [[cx + ox - 2.1, hy + 0.5], [cx + ox + 2.1, hy + 0.5], [cx + ox, hy + (peck ? 6.5 : 4.2)]]);
+      [[cx + ox - 2.6, hy - 1.2], [cx + ox + 2.6, hy - 1.2]].forEach(([ex, ey]) => fE(g, ex, ey, 1.15, 1.15, GETC.vogelAuge));
+    } else {
+      const hy = peck ? 21 + f * 2 : 14 - f;
+      fE(g, cx + ox, hy, 6.2, 5.8, C.head || C.body);
+      fP(g, C.tail, [[cx - 3.5, 25], [cx + 3.5, 25], [cx, 33 + Math.min(4, tl * 2)]]);
+    }
+    return;
+  }
   const long = tl > 1.3; g.save(); if (long) { g.translate(7, 5.5); g.scale(0.85, 0.85); } // langer Schwanz: etwas kleiner und nach rechts, damit er ins Bild passt
   const tailP = (pts) => pts.map(([x, y], i) => (i === 1 || i === 2 ? [pts[0][0] + (x - pts[0][0]) * tl, pts[0][1] + (y - pts[0][1]) * tl] : [x, y]));
   if (pose === 'fly') {
@@ -17284,6 +17353,14 @@ const drawBird = (g, k, pose, f) => {
   g.restore();
 };
 const BIRDT = {}; Object.keys(BIRD).forEach((k) => { [['stand', 2], ['peck', 2], ['fly', 2]].forEach(([p, n]) => { for (let f = 0; f < n; f++) BIRDT[k + p + f] = hiTex(48, 40, (g) => drawBird(g, k, p, f)); }); });
+const birdTex = (k, tex) => {
+  const key = k + tex;
+  if (!BIRDT[key]) {
+    const p = tex.replace(/\d+$/, ''), f = +(tex.match(/\d+$/) || [0])[0];
+    BIRDT[key] = hiTex(48, 40, (g) => drawBird(g, k, p, f));
+  }
+  return BIRDT[key];
+};
 const AIR = { rauchschw: Object.assign({ fork: 1 }, GETC.luft.rauchschw), mehlschw: Object.assign({}, GETC.luft.mehlschw), segler: Object.assign({ sickle: 1 }, GETC.luft.segler) };
 const drawAir = (g, A, f) => {
   if (TIER_AN) { drawAirP(g, A, GETC, f); return PSC.tafel(g.canvas, g.getTransform().a); }
@@ -17474,7 +17551,7 @@ const animCat = (t, dt) => {
     pose = 'belly' + (Math.floor((t - CAT.t0) / 380) % 2);
     if (t > CAT.heartT) { CAT.heartT = t + 650; popAt(CAT.x, CAT.y + 0.5, CAT.z, heartSm); }
     if (t - CAT.t0 > 3600) { CAT.st = 'sleep'; CAT.t0 = t; }
-  } else if (CAT.st === 'sit') { const nah = chr.visible && Math.hypot(FIG.x - CAT.x, FIG.z - CAT.z) < 2.2; pose = (t % 4200) < 160 ? (nah ? 'sit_q1' : 'blink0') : (nah ? 'sit_q0' : 'sit0'); if (t - CAT.t0 > 7000) { CAT.st = 'sleep'; CAT.t0 = t; } }
+  } else if (CAT.st === 'sit') { const nah = chr.visible && Math.hypot(FIG.x - CAT.x, FIG.z - CAT.z) < 2.2, str = t - CAT.t0 > 5400; pose = str ? 'stretch' + (REDUCE ? 0 : Math.floor(t / 750) % 2) : (t % 4200) < 160 ? (nah ? 'sit_q1' : 'blink0') : (nah ? 'sit_q0' : 'sit0'); if (t - CAT.t0 > 7000) { CAT.st = 'sleep'; CAT.t0 = t; } }
   else if (CAT.st === 'sleep') pose = 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2);
   if (!CAT.hop && CAT.st !== 'dig') CAT.y = 0;
   showFlat(CAT.m, CAT.x, (CAT.hop || CAT.st === 'dig' ? CAT.y : terraceY(CAT.x, CAT.z)) + 0.004, CAT.z, catTex(CAT.who || 'willy', pose));
@@ -18487,7 +18564,7 @@ NBILD.huhn = {
         }
       }
       if (!schnell && i === 0 && frnd() < dt * 0.05) nutzLaut('huhn');
-      showFlat(P.m, P.x, groundY(P.x, P.z) + 0.004, P.z, nutzTex('huhn', a.f, pose, f));
+      showFlat(P.m, P.x, groundY(P.x, P.z) + 0.004, P.z, nutzTex('huhn', a.f, (a.jung ? 'kueken_' : '') + pose, f));
     });
   }
 };
@@ -21946,7 +22023,7 @@ const chrEdit = (first) => {
     if (nah > 0.001) { const s = 1 + 1.05 * nah; g.translate(CW / 2, CH / 2); g.scale(s, s); g.translate(-CW / 2, -(CH / 2 + (82 - CH / 2) * nah)); }
     g.fillStyle = UIC.vorschauBoden; g.beginPath(); g.ellipse(CW / 2, 231, 70, 11, 0, 0, 7); g.fill();
     const blink = !REDUCE && t % 3400 < 150, br = REDUCE ? 0 : Math.floor(t / 800) % 2;
-    if (view === 'walk') drawChr(g, cw, 'walk', REDUCE ? 1 : Math.floor(t / 130) % 4, false, false, { angle: 's' });
+    if (view === 'walk') drawChr(g, cw, 'walk', REDUCE ? 1 : Math.floor(t / 87) % 6, false, false, { angle: 's' });
     else if (view === 'side') drawChr(g, cw, 'idle', br, false, blink, { angle: 's' });
     else if (view === 'water') drawChr(g, cw, 'water', 0, false, blink, { angle: 's' });
     else drawChr(g, cw, 'idle', br, view === 'back', blink);

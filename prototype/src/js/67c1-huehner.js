@@ -85,7 +85,7 @@ NBILD.huhn = {
         }
       }
       if (!schnell && i === 0 && frnd() < dt * 0.05) nutzLaut('huhn');
-      showFlat(P.m, P.x, groundY(P.x, P.z) + 0.004, P.z, nutzTex('huhn', a.f, pose, f));
+      showFlat(P.m, P.x, groundY(P.x, P.z) + 0.004, P.z, nutzTex('huhn', a.f, (a.jung ? 'kueken_' : '') + pose, f));
     });
   }
 };
