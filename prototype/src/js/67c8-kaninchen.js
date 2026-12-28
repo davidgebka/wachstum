@@ -60,7 +60,8 @@ NBILD.kaninchen = {
       else if (P.path.length) { nLauf(P, dt, 0.5); pose = 'geh'; f = Math.floor(P.walk / 0.07) % 4; if (!P.path.length) { P.st = frnd() < 0.65 ? 'pick' : 'steh'; P.t0 = t; P.next = t + 2200 + frnd() * 3800; } }
       else if (P.st === 'froh') { const el = t - P.t0; pose = el < 900 ? 'froh' : 'pick'; f = Math.floor(el / 170) % 2; if (t > P.heartT) { P.heartT = t + 900; popAt(P.x, 0.4, P.z, heartSm); } if (el > 4200) P.st = 'steh'; }
       else {
-        pose = P.st === 'ruh' || P.st === 'pick' ? P.st : 'steh'; f = pose === 'ruh' ? ((t + i * 900) % 5200 > 1700 ? 1 : 0) : Math.floor(t / 210) % 2;
+        const nah = chr.visible && Math.hypot(FIG.x - P.x, FIG.z - P.z) < 2.0;
+        pose = P.st === 'ruh' || P.st === 'pick' ? P.st : (nah ? 'sit_q' : 'steh'); f = pose === 'ruh' ? ((t + i * 900) % 5200 > 1700 ? 1 : 0) : Math.floor(t / 210) % 2;
         if (t > P.next) {
           const r = frnd(); P.next = t + 2600 + frnd() * 5200; P.t0 = t;
           if (zahm && !P.nah) { P.nah = 1; P.path = [[Math.max(o.x - o.b / 2 + 0.25, Math.min(o.x + o.b / 2 - 0.25, FIG.x + (i - 0.5) * 0.34)), Math.max(o.z - o.t / 2 + 0.25, Math.min(o.z + o.t / 2 - 0.25, FIG.z))]]; }

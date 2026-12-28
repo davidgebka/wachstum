@@ -95,7 +95,9 @@ const nVieh = (k, o, H, t, dt, schnell, da) => {
     let pose = 'steh', f = 0, y = groundY(P.x, P.z) + 0.004;
     if (schnell) { P.path = []; pose = i % 2 ? 'steh' : 'pick'; } else if (P.path.length) { nLauf(P, dt, flucht && i === 0 ? 0.8 : 0.3); pose = 'geh'; f = Math.floor(P.walk / 0.07) % 4; if (!P.path.length) { P.st = 'pick'; P.t0 = t; P.next = t + 3500 + frnd() * 5000; } }
     else if (P.st === 'froh') { if (t > P.heartT) { P.heartT = t + 700; popAt(P.x, 0.65, P.z, heartSm); } if (t - P.t0 > 2600) P.st = 'steh'; }
-    else { pose = P.st; f = pose === 'ruh' && (t + i * 900) % 5200 > 1400 ? 1 : 0; if (pose === 'pick' && Math.floor((t - (P.t0 || 0)) / 1500) % 4 === 3) pose = 'steh';
+    else {
+      const nah = schaf && chr.visible && Math.hypot(FIG.x - P.x, FIG.z - P.z) < 2.2;
+      pose = P.st; f = pose === 'ruh' && (t + i * 900) % 5200 > 1400 ? 1 : 0; if (pose === 'pick' && Math.floor((t - (P.t0 || 0)) / 1500) % 4 === 3) pose = nah ? 'sit_q' : 'steh'; else if (pose === 'steh' && nah) pose = 'sit_q';
       if (t > P.next && !(i === 0 && flucht)) { const r = frnd(); P.t0 = t; P.next = t + 4000 + frnd() * 6000; if (!schaf && r < 0.25) P.path = [fels]; else if (r < 0.65) P.path = [nHofPunkt(o)]; else P.st = r < 0.8 ? 'ruh' : r < 0.92 ? 'pick' : 'steh'; } }
     if (!schaf && Math.abs(P.x - fels[0]) < 0.24 && Math.abs(P.z - fels[1]) < 0.2) { y += 0.4; if (pose === 'pick') pose = 'steh'; } else if (!schaf && Math.abs(P.x - fels[0]) < 0.42 && Math.abs(P.z - fels[1]) < 0.34) y += 0.2;
     if (!schnell && i === 0 && frnd() < dt * 0.025) nutzLaut(k); showFlat(P.m, P.x, y, P.z, nutzTex(k, o.tiere[i].f, pose, f + (nackt ? 10 : 0)));
