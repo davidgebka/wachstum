@@ -29,37 +29,54 @@ const OSORT = kat('OSORT', {
     { id: 'gravensteiner', n: 'Gravensteiner', bl: -4, pl: 3, sf: 0, sc: 0.55, alt: 1.3, m: 0.16, h: 118, hl: 12, lager: mj('bis Oktober'), note: 'früh, sehr aromatisch, blüht früh, triploid' },
     { id: 'rewena', n: 'Rewena', bl: 1, pl: 2, sf: 0, sc: 0.08, alt: 0.9, m: 0.17, h: 152, hl: 14, lager: mj('bis Februar'), note: 'Re-Sorte aus Dresden-Pillnitz: widerstandsfähig gegen Schorf, Mehltau und Feuerbrand' },
     { id: 'elstar', n: 'Elstar', bl: 0, pl: 2, sf: 0, sc: 0.85, alt: 1.3, m: 0.15, h: 138, hl: 12, lager: mj('bis Januar'), note: 'beliebt, aber schorfanfällig und alternierend' },
-    { id: 'santana', n: 'Santana', bl: 1, pl: 2, sf: 0, sc: 0.15, alt: 1.0, m: 0.16, h: 140, hl: 12, lager: mj('bis Dezember'), note: 'schorfresistent, für viele Apfelallergiker verträglich' }
+    { id: 'santana', n: 'Santana', bl: 1, pl: 2, sf: 0, sc: 0.15, alt: 1.0, m: 0.16, h: 140, hl: 12, lager: mj('bis Dezember'), note: 'schorfresistent, für viele Apfelallergiker verträglich' },
+    { id: 'berlepsch', n: 'Berlepsch', bl: 0, pl: 2, sf: 0, sc: 0.55, alt: 1.1, m: 0.14, h: 158, hl: 14, lager: mj('bis März'), note: 'aromatisch, viel Vitamin C, alte Sorte aus dem Rheinland' },
+    { id: 'bohnapfel', n: 'Rheinischer Bohnapfel', bl: 1, pl: 3, sf: 0, sc: 0.25, alt: 1.2, m: 0.13, h: 170, hl: 18, lager: mj('bis Mai'), note: 'sehr robuster Streuobst-Klassiker, hält bis ins Frühjahr' },
+    { id: 'fuji', n: 'Fuji', bl: 2, pl: 2, sf: 0, sc: 0.5, alt: 1.0, m: 0.2, h: 176, hl: 16, lager: mj('bis April'), note: 'sehr süß, knackig und lagerfähig (Japan)' },
+    { id: 'mcintosh', n: 'McIntosh', bl: -1, pl: 2, sf: 0, sc: 0.7, alt: 1.0, m: 0.16, h: 136, hl: 12, lager: mj('bis Januar'), note: 'klassische Sorte aus dem Nordosten Amerikas' }
   ],
   birne: [
     { id: 'williams', n: 'Williams Christ', bl: 0, pl: 2, sf: 0, sc: 0.5, alt: 1.0, m: 0.19, h: 118, hl: 10, lager: 'kaum lagerfähig', q: false, note: 'saftig und würzig. Auf Quitte nur mit Zwischenveredlung' },
     { id: 'conference', n: 'Conference', bl: 1, pl: 2, sf: 0.5, sc: 0.35, alt: 0.9, m: 0.18, h: 150, hl: 12, lager: mj('bis Dezember'), q: true, note: 'setzt auch ohne Befruchtung Früchte an (Jungfernfrüchte)' },
-    { id: 'guteluise', n: 'Gute Luise', bl: 0, pl: 2, sf: 0, sc: 0.85, alt: 1.0, m: 0.16, h: 132, hl: 12, lager: mj('bis Oktober'), q: true, note: 'feines Aroma, aber schorfanfällig' }
+    { id: 'guteluise', n: 'Gute Luise', bl: 0, pl: 2, sf: 0, sc: 0.85, alt: 1.0, m: 0.16, h: 132, hl: 12, lager: mj('bis Oktober'), q: true, note: 'feines Aroma, aber schorfanfällig' },
+    { id: 'gellerts', n: 'Gellerts Butterbirne', bl: 0, pl: 2, sf: 0, sc: 0.3, alt: 0.95, m: 0.2, h: 138, hl: 12, lager: mj('bis November'), q: true, note: 'robuste Tafelbirne mit schmelzendem Fruchtfleisch' },
+    { id: 'charneux', n: 'Köstliche von Charneux', bl: 1, pl: 2, sf: 0, sc: 0.45, alt: 1.0, m: 0.18, h: 154, hl: 14, lager: mj('bis Dezember'), q: true, note: 'fein-süßes Aroma, klassische Herbstbirne' },
+    { id: 'graefin', n: 'Gräfin von Paris', bl: 2, pl: 2, sf: 0, sc: 0.4, alt: 1.05, m: 0.17, h: 168, hl: 14, lager: mj('bis Februar'), q: true, note: 'späte Winterbirne, lagert bis ins neue Jahr' }
   ],
   kirsche: [
     { id: 'morellenfeuer', n: 'Morellenfeuer', bl: 0, pl: 2, sf: 1, sc: 0.45, alt: 0.6, m: 0.006, h: 80, hl: 12, lager: 'frisch oder eingekocht', note: 'selbstfruchtbar, weniger anfällig für Monilia als die Schattenmorelle' },
-    { id: 'schattenmorelle', n: 'Schattenmorelle', bl: 2, pl: 2, sf: 1, sc: 1.0, alt: 0.6, m: 0.005, h: 86, hl: 14, lager: 'frisch oder eingekocht', note: 'selbstfruchtbar, sehr anfällig für Monilia-Spitzendürre' }
+    { id: 'schattenmorelle', n: 'Schattenmorelle', bl: 2, pl: 2, sf: 1, sc: 1.0, alt: 0.6, m: 0.005, h: 86, hl: 14, lager: 'frisch oder eingekocht', note: 'selbstfruchtbar, sehr anfällig für Monilia-Spitzendürre' },
+    { id: 'koeroeser', n: 'Köröser Weichsel', bl: -1, pl: 2, sf: 0.2, sc: 0.5, alt: 0.7, m: 0.007, h: 78, hl: 12, lager: 'frisch oder als Saft', note: 'großfruchtig und sehr aromatisch, braucht Bestäuber' },
+    { id: 'achat', n: 'Achat', bl: -2, pl: 2, sf: 1, sc: 0.18, alt: 0.55, m: 0.0065, h: 72, hl: 12, lager: 'frisch oder eingekocht', note: 'sehr robust gegen Monilia, frühe Ernte' }
   ],
   zwetschge: [
     { id: 'hauszwetschge', n: 'Hauszwetschge', bl: 0, pl: 2, sf: 1, sc: 0.6, alt: 1.1, m: 0.03, h: 148, hl: 18, lager: 'zum Backen und Trocknen', note: 'selbstfruchtbar, die klassische Kuchenzwetschge' },
-    { id: 'ortenauer', n: 'Ortenauer', bl: -1, pl: 2, sf: 1, sc: 0.4, alt: 1.0, m: 0.035, h: 138, hl: 14, lager: 'zum Backen', note: 'selbstfruchtbar, robust, steinlösend' }
+    { id: 'ortenauer', n: 'Ortenauer', bl: -1, pl: 2, sf: 1, sc: 0.4, alt: 1.0, m: 0.035, h: 138, hl: 14, lager: 'zum Backen', note: 'selbstfruchtbar, robust, steinlösend' },
+    { id: 'buehler', n: 'Bühler Frühzwetschge', bl: -3, pl: 2, sf: 1, sc: 0.35, alt: 0.9, m: 0.028, h: 118, hl: 14, lager: 'frisch oder zum Backen', note: 'bewährte frühe Sorte aus Baden, robust' },
+    { id: 'hanita', n: 'Hanita', bl: 0, pl: 2, sf: 1, sc: 0.25, alt: 0.95, m: 0.04, h: 128, hl: 14, lager: 'vielseitig', note: 'Scharka-tolerant, ertragreich und aromatisch' },
+    { id: 'cacak', n: 'Cacaks Schöne', bl: -1, pl: 2, sf: 1, sc: 0.3, alt: 0.9, m: 0.042, h: 124, hl: 14, lager: 'zum Backen', note: 'großfruchtig, zuverlässig und steinlösend' }
   ],
   olive: [
     { id: 'taggiasca', n: 'Taggiasca', bl: 0, pl: 2, sf: 0.5, sc: 0.25, alt: 1.15, m: 0.003, h: 165, hl: 42, lager: 'eingelegt oder gepresst', note: 'die ligurische Hausolive: mildes Öl, kleine aromatische Früchte, liebt Steinterrassen' },
     { id: 'maurino', n: 'Maurino', bl: -2, pl: 2, sf: 0.4, sc: 0.2, alt: 0.9, m: 0.003, h: 155, hl: 35, lager: 'eingelegt oder gepresst', note: 'robuster Bestäuber für Taggiasca, etwas kältetoleranter' },
-    { id: 'pendolino', n: 'Pendolino', bl: 1, pl: 2, sf: 0.4, sc: 0.2, alt: 0.95, m: 0.0025, h: 160, hl: 35, lager: 'eingelegt oder gepresst', note: 'überhängender Wuchs, klassischer Pollenspender im Olivenhain' }
+    { id: 'pendolino', n: 'Pendolino', bl: 1, pl: 2, sf: 0.4, sc: 0.2, alt: 0.95, m: 0.0025, h: 160, hl: 35, lager: 'eingelegt oder gepresst', note: 'überhängender Wuchs, klassischer Pollenspender im Olivenhain' },
+    { id: 'lavagnina', n: 'Lavagnina', bl: 0, pl: 2, sf: 0.5, sc: 0.2, alt: 0.9, m: 0.003, h: 162, hl: 38, lager: 'eingelegt oder gepresst', note: 'robuste ligurische Küstensorte' },
+    { id: 'razzola', n: 'Razzola', bl: -1, pl: 2, sf: 0.4, sc: 0.22, alt: 0.95, m: 0.0032, h: 158, hl: 36, lager: 'eingelegt oder gepresst', note: 'kräuteriges Öl, widerstandsfähig gegen Wind' }
   ],
   feige: [
     { id: 'dottato', n: 'Dottato', bl: 0, pl: 2, sf: 1, sc: 0.15, alt: 0.7, m: 0.05, h: 112, hl: 30, lager: 'frisch oder getrocknet', note: 'honigsüß, hellgrüne Schale, verträgt Trockenheit auf der Terrasse' },
-    { id: 'brogiotto', n: 'Brogiotto Nero', bl: 2, pl: 2, sf: 1, sc: 0.2, alt: 0.75, m: 0.055, h: 122, hl: 28, lager: 'frisch genießen', note: 'dunkelviolette, sehr aromatische Herbstfeige aus Ligurien' }
+    { id: 'brogiotto', n: 'Brogiotto Nero', bl: 2, pl: 2, sf: 1, sc: 0.2, alt: 0.75, m: 0.055, h: 122, hl: 28, lager: 'frisch genießen', note: 'dunkelviolette, sehr aromatische Herbstfeige aus Ligurien' },
+    { id: 'brownturkey', n: 'Brown Turkey', bl: -1, pl: 2, sf: 1, sc: 0.15, alt: 0.7, m: 0.048, h: 108, hl: 28, lager: 'frisch genießen', note: 'kühltolerant, trägt auch in raueren Lagen zuverlässig' }
   ],
   zitrone: [
     { id: 'sfusato', n: 'Sfusato (Limone)', bl: 0, pl: 2, sf: 1, sc: 0.25, alt: 0.5, m: 0.14, h: 185, hl: 55, lager: 'lange am Baum', note: 'längliche, dicke, duftende Schale — frostempfindlich ab 0 °C' },
-    { id: 'chinotto', n: 'Chinotto di Savona', bl: 3, pl: 2, sf: 1, sc: 0.2, alt: 0.5, m: 0.055, h: 195, hl: 60, lager: 'kandiert oder eingelegt', note: 'ligurische Spezialität: kleine herb-aromatische Bitterorange' }
+    { id: 'chinotto', n: 'Chinotto di Savona', bl: 3, pl: 2, sf: 1, sc: 0.2, alt: 0.5, m: 0.055, h: 195, hl: 60, lager: 'kandiert oder eingelegt', note: 'ligurische Spezialität: kleine herb-aromatische Bitterorange' },
+    { id: 'meyer', n: 'Meyer', bl: -2, pl: 2, sf: 1, sc: 0.18, alt: 0.45, m: 0.12, h: 170, hl: 50, lager: 'lange am Baum', note: 'kompakt, etwas milder und kältetoleranter' }
   ],
   kaki: [
     { id: 'hiratanenashi', n: 'Hiratanenashi (渋柿)', bl: 0, pl: 2, sf: 1, sc: 0.15, alt: 0.85, m: 0.16, h: 162, hl: 28, lager: 'getrocknet als Hoshigaki', note: 'klassische herbe Kaki für Hoshigaki unterm Dachüberstand' },
-    { id: 'fuyu', n: 'Fuyū (富有柿)', bl: 2, pl: 2, sf: 0.8, sc: 0.15, alt: 0.8, m: 0.21, h: 168, hl: 26, lager: 'frisch oder kühl gelagert', note: 'süße, knackige Kaki zum Direktessen' }
+    { id: 'fuyu', n: 'Fuyū (富有柿)', bl: 2, pl: 2, sf: 0.8, sc: 0.15, alt: 0.8, m: 0.21, h: 168, hl: 26, lager: 'frisch oder kühl gelagert', note: 'süße, knackige Kaki zum Direktessen' },
+    { id: 'aizu', n: 'Aizu Mishirazu (会津身不知)', bl: 1, pl: 2, sf: 1, sc: 0.15, alt: 0.8, m: 0.18, h: 165, hl: 28, lager: 'nachgereift oder getrocknet', note: 'traditionelle Tōhoku-Sorte aus Aizu' }
   ],
   yuzu: [
     { id: 'kitou', n: 'Kitō-Yuzu (木頭柚子)', bl: 0, pl: 2, sf: 1, sc: 0.15, alt: 0.65, m: 0.11, h: 180, hl: 48, lager: 'lange am Baum', note: 'aromatische, kältetolerante japanische Zitrusfrucht' },
