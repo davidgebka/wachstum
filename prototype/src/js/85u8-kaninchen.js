@@ -5,7 +5,7 @@ Object.assign(NUTZ.kaninchen, {
 });
 NMENU.kaninchen = {
   acts: ['ngruen'],
-  lage: (o, d) => o.tiere.length + ' Kaninchen. ' + (st.goals.nt_zahm ? 'Sie kommen schon angehoppelt, wenn sie dich sehen.' : hasAct('ngruen', 'kaninchen', d) ? 'Sie mümmeln noch am Löwenzahn.' : 'Noch sind sie etwas scheu.') + (nutzLucke(d) > RUNDE.satt ? ' Heu und Wasser sind knapp.' : ''),
+  lage: (o, d) => o.tiere.length + ' Kaninchen. ' + (st.goals.nt_zahm ? 'Sie kommen schon angehoppelt, wenn sie dich sehen.' : hasAct('ngruen', 'kaninchen', d) ? 'Sie mümmeln noch am Löwenzahn.' : 'Noch sind sie etwas scheu.') + ' Ihr Mist macht den Kompost reich.' + (nutzLucke(d) > RUNDE.satt ? ' Heu und Wasser sind knapp.' : ''),
   knoepfe: (o, d) => [['ngruen', 'Grünfutter geben', !gruenNein(d), gruenNein(d)]],
   tun(a, o) {
     if (a !== 'ngruen' || gruenNein(today())) return; CMD.act('ngruen', 'kaninchen'); if (gruenZahl() >= KANIN.zahm) goal('nt_zahm');

@@ -88,10 +88,13 @@ ACT.darst = () => modal(darstHtml(), (el) => {
       darstNeu(() => { if (b.dataset.v === 'region') localStorage.removeItem('wachstum-palette'); else localStorage.setItem('wachstum-palette', b.dataset.v); localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n'); });
     };
   });
+  const markCount = () => { el.querySelectorAll('#dsEdit .dsEditSw').forEach((sw, i) => { const weg = draftN > 0 && i >= draftN; sw.style.opacity = weg ? '0.28' : '1'; sw.style.filter = weg ? 'grayscale(1)' : 'none'; }); };
+  markCount();
   el.querySelectorAll('#dsCount button').forEach((b) => {
     b.onclick = () => {
       draftN = parseInt(b.dataset.n, 10) || 0;
       el.querySelectorAll('#dsCount button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      markCount();
     };
   });
   el.querySelectorAll('#dsEdit input[type=color]').forEach((inp) => {
