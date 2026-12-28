@@ -3665,7 +3665,7 @@ const NATIV_PUP = (() => {
           g.beginPath(); g.moveTo(cx - 11, ty + 1); g.lineTo(cx + 10, by + 1); g.moveTo(cx + 11, ty + 1); g.lineTo(cx - 10, by + 1); g.stroke();
           clip(cx - 10, by + 1); clip(cx + 10, by + 1);
         } else {
-          const sx = isQ ? [-10, 9] : [-12, 12];
+          const sx = c.angle === 'q' ? [-10, 9] : [-12, 12];
           sx.forEach((ox) => { g.beginPath(); g.moveTo(cx + ox * 0.9, ty + 1); g.lineTo(cx + ox, by + 1); g.stroke(); clip(cx + ox, by + 1); });
         }
       }
