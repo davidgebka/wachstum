@@ -49,12 +49,22 @@ const bachRandBuild = () => {
     const zA = z0 - M + 0.35 + (M - 0.35) * i / 20, zB = z0 - M + 0.35 + (M - 0.35) * (i + 1) / 20, xm = (bachX(zA) + bachX(zB)) / 2;
     T.kasten(BACHB * 2.1, 0.02, (M - 0.35) / 20 + 0.04, F.schieferblau + '|0.92', xm, -0.012, (zA + zB) / 2);
   }
-  for (let i = 0; i < 18; i++) {
-    const px = xMin + 0.5 + (spanW - 1.0) * (i + rnd() * 0.5) / 18, pzN = z0 - 1.1 - rnd() * (M - 1.75);
-    if (Math.abs(px - bachX(pzN)) < 1.1) continue;
-    const h = 1.6 + rnd() * 1.4, r = 0.52 + rnd() * 0.35;
+  const kiefer = (px, pzN, h, r, cIdx) => {
     T.rund(0.08, 0.12, h * 0.5, 6, F.holz + '|0.82', px, h * 0.25 - 0.02, pzN);
-    T.geo(new THREE.ConeGeometry(r, h, 7), (sn ? F.schnee : (i % 3 ? F.waldgruen : F.maigruen)) + '|0.84', px, h * 0.55, pzN, 0, rnd() * 6, 0);
+    T.geo(new THREE.ConeGeometry(r, h, 7), (sn ? F.schnee : (cIdx % 3 ? F.waldgruen : F.maigruen)) + '|0.84', px, h * 0.55, pzN, 0, rnd() * 6, 0);
+  };
+  // Innerer, ruhiger Waldbereich
+  for (let i = 0; i < 18; i++) {
+    const px = xMin + 0.5 + (spanW - 1.0) * (i + rnd() * 0.5) / 18, pzN = z0 - 1.1 - rnd() * 2.1;
+    if (Math.abs(px - bachX(pzN)) < 1.1) continue;
+    kiefer(px, pzN, 1.55 + rnd() * 1.25, 0.5 + rnd() * 0.3, i);
+  }
+  // Dichterer Kiefern-/Zedern-Saum direkt am nördlichen Sockelrand
+  const nEdge = 24;
+  for (let i = 0; i < nEdge; i++) {
+    const px = xMin + 0.45 + (spanW - 0.9) * (i + rnd() * 0.45) / (nEdge - 1), pzN = z0 - M + 0.7 + rnd() * 1.35;
+    if (Math.abs(px - bachX(pzN)) < 0.95) continue;
+    kiefer(px, pzN, 2.0 + rnd() * 1.55, 0.58 + rnd() * 0.34, i + 1);
   }
   // Südrand: erst Grünstreifen mit schmalem Weg (Abstand zu Zaun/Kisten/Bank), dann Bewässerungsgraben (yōsuiro), dann zwei gestufte Reisfelder (tanbo)
   const paddyC = pz === 'spr' ? F.schieferblau + '|1.05' : pz === 'sum' ? F.maigruen + '|0.9' : pz === 'aut' ? F.ocker + '|0.88' : sn ? F.schnee + '|0.96' : F.schiefer + '|0.92';

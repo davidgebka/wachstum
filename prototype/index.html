@@ -15127,12 +15127,20 @@ const bachRandBuild = () => {
     const zA = z0 - M + 0.35 + (M - 0.35) * i / 20, zB = z0 - M + 0.35 + (M - 0.35) * (i + 1) / 20, xm = (bachX(zA) + bachX(zB)) / 2;
     T.kasten(BACHB * 2.1, 0.02, (M - 0.35) / 20 + 0.04, F.schieferblau + '|0.92', xm, -0.012, (zA + zB) / 2);
   }
-  for (let i = 0; i < 18; i++) {
-    const px = xMin + 0.5 + (spanW - 1.0) * (i + rnd() * 0.5) / 18, pzN = z0 - 1.1 - rnd() * (M - 1.75);
-    if (Math.abs(px - bachX(pzN)) < 1.1) continue;
-    const h = 1.6 + rnd() * 1.4, r = 0.52 + rnd() * 0.35;
+  const kiefer = (px, pzN, h, r, cIdx) => {
     T.rund(0.08, 0.12, h * 0.5, 6, F.holz + '|0.82', px, h * 0.25 - 0.02, pzN);
-    T.geo(new THREE.ConeGeometry(r, h, 7), (sn ? F.schnee : (i % 3 ? F.waldgruen : F.maigruen)) + '|0.84', px, h * 0.55, pzN, 0, rnd() * 6, 0);
+    T.geo(new THREE.ConeGeometry(r, h, 7), (sn ? F.schnee : (cIdx % 3 ? F.waldgruen : F.maigruen)) + '|0.84', px, h * 0.55, pzN, 0, rnd() * 6, 0);
+  };
+  for (let i = 0; i < 18; i++) {
+    const px = xMin + 0.5 + (spanW - 1.0) * (i + rnd() * 0.5) / 18, pzN = z0 - 1.1 - rnd() * 2.1;
+    if (Math.abs(px - bachX(pzN)) < 1.1) continue;
+    kiefer(px, pzN, 1.55 + rnd() * 1.25, 0.5 + rnd() * 0.3, i);
+  }
+  const nEdge = 24;
+  for (let i = 0; i < nEdge; i++) {
+    const px = xMin + 0.45 + (spanW - 0.9) * (i + rnd() * 0.45) / (nEdge - 1), pzN = z0 - M + 0.7 + rnd() * 1.35;
+    if (Math.abs(px - bachX(pzN)) < 0.95) continue;
+    kiefer(px, pzN, 2.0 + rnd() * 1.55, 0.58 + rnd() * 0.34, i + 1);
   }
   const paddyC = pz === 'spr' ? F.schieferblau + '|1.05' : pz === 'sum' ? F.maigruen + '|0.9' : pz === 'aut' ? F.ocker + '|0.88' : sn ? F.schnee + '|0.96' : F.schiefer + '|0.92';
   const bundC = sn ? F.schnee + '|0.9' : F.holz + '|0.84';
@@ -15401,6 +15409,42 @@ const umgChinampaBuild = () => {
   const wCol = (REG.farben && REG.farben.ui && F[REG.farben.ui.wasser]) || F.schieferblau;
   const px0 = x0 - 4.4, px1 = x1 + ostBau + 4.4, pz0 = zN - 0.8, pz1 = zS + 2.6;
   umgPlatte(umgG, px0, px1, pz0, pz1, 1.1, 0.24, -K - 0.01, wCol, F.tinte + '|0.9');
+  const ufer = typeof KAN === 'object' && KAN ? KAN.ufer : 3.2;
+  const uC = TOPF[REG.farben && REG.farben.abstrakt && REG.farben.abstrakt.rasen] || F.ocker;
+  const uS = (typeof KANF === 'object' && KANF && TOPF[KANF.ruten && KANF.ruten[0]]) || F.terrakotta;
+  const uW = px1 - px0, uD = (zN + ufer) - pz0, rr = 1.1;
+  const shU = new THREE.Shape();
+  shU.moveTo(-uW / 2, uD / 2); // Südwest (gerade)
+  shU.lineTo(uW / 2, uD / 2);  // Südost (gerade)
+  shU.lineTo(uW / 2, -uD / 2 + rr);
+  shU.quadraticCurveTo(uW / 2, -uD / 2, uW / 2 - rr, -uD / 2); // Nordost (rund)
+  shU.lineTo(-uW / 2 + rr, -uD / 2);
+  shU.quadraticCurveTo(-uW / 2, -uD / 2, -uW / 2, -uD / 2 + rr); // Nordwest (rund)
+  shU.closePath();
+  const uMesh = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(shU, { depth: K + 0.012, bevelEnabled: false, curveSegments: 10 }),
+    [matFarbe(uC), matFarbe(uS)]
+  );
+  uMesh.rotation.x = Math.PI / 2;
+  uMesh.position.set((px0 + px1) / 2, -0.002, (pz0 + zN + ufer) / 2);
+  uMesh.castShadow = false; uMesh.receiveShadow = true; uMesh.userData.own = 1;
+  umgG.add(uMesh);
+  const pf = (typeof KANF === 'object' && KANF && TOPF[KANF.pfahl]) || F.dunkelholz;
+  const ru = (typeof KANF === 'object' && KANF && KANF.ruten ? KANF.ruten : ['bronze', 'holz']).map((n) => TOPF[n] || F.bronze);
+  const randSeg = (ax, bx) => {
+    const l = bx - ax; if (l < 0.2) return;
+    const n = Math.max(1, Math.round(l / 0.5)), uz = zN + ufer + 0.02;
+    for (let i = 0; i <= n; i++) {
+      const ux = ax + l * i / n, h = K + 0.1 + rnd() * 0.08;
+      T.rund(0.04, 0.05, h, 6, pf, ux, h / 2 - K - 0.02, uz);
+    }
+    for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) {
+      const ux = ax + l * (i + 0.5) / n, s = (i + k) % 2 ? 0.02 : -0.02;
+      T.kasten(l / n + 0.03, 0.096, 0.045, ru[(i + k) % ru.length], ux, -K + 0.06 + k * 0.095, uz + s);
+    }
+  };
+  randSeg(px0 + 0.1, x0 + 0.05);
+  randSeg(x1 - 0.05, px1 - 0.1);
   const blume = [F.ocker + '|0.86', F.terrakotta + '|0.84', F.altrosa + '|0.88', F.zinnober + '|0.8'];
   const insel = (cx, cz, w, d) => {
     T.kasten(w, K + 0.14, d, F.tinte + '|0.9', cx, -K / 2 - 0.05, cz);
@@ -15411,7 +15455,6 @@ const umgChinampaBuild = () => {
     }
     T.geo(new THREE.ConeGeometry(0.42, 1.4, 6), (sn ? F.schnee : F.waldgruen) + '|0.84', cx + w / 2 - 0.35, 0.75, cz - d / 2 + 0.4, 0, rnd() * 6, 0);
   };
-  const ufer = typeof KAN === 'object' && KAN ? KAN.ufer : 3.2;
   const zW = zN + ufer + 1.0, insD = Math.max(3.6, zS - zW), czW = zW + insD / 2;
   insel(x1 + ostBau + 2.4, czW, 2.2, insD);
   insel(x0 - 2.4, czW + 0.2, 2.2, Math.max(3.4, insD - 0.4));
@@ -24640,14 +24683,8 @@ ACT.land = () => landDialog();
 OBJRUN.land = () => landDialog();
 const LANDBILD = kat('LANDBILD', { brombeeren: { tupf: TOPF.tinte }, macchia: { tupf: TOPF.ocker }, bambusgras: { halm: 1 }, lavafeld: { lava: 1 }, insel: {} });
 const inselBild = (n) => {
-  const L = GARD.lawn, K = kanalPlan(), T = bauTeile(landG), F = STYLE.topf, x0 = L.w / 2, m = landDef().m, a = x0 + KAN.rand, b = a + KAN.streifen, z0 = K.streifen[0].z0, z1 = K.streifen[0].z1, zv = -0.2 - L.d / 2, r = kroneRnd(31);
-  const uC = TOPF[REG.farben.abstrakt.rasen] || F.ocker, uW = m + 0.35, uX = x0 + (m - 0.35) / 2, uZ = zv + KAN.ufer / 2, uS = kf(KANF.ruten[0] || 'terrakotta');
-  T.kasten(uW, 0.07, KAN.ufer, uC, uX, -0.035, uZ);
-  T.kasten(uW, KANT + 0.05, KAN.ufer, uS, uX, -0.07 - (KANT + 0.05) / 2, uZ);
+  const L = GARD.lawn, K = kanalPlan(), T = bauTeile(landG), F = STYLE.topf, x0 = L.w / 2, a = x0 + KAN.rand, b = a + KAN.streifen, z0 = K.streifen[0].z0, z1 = K.streifen[0].z1, r = kroneRnd(31);
   const pf = kf(KANF.pfahl), ru = KANF.ruten.map(kf);
-  const uLen = m, uN = Math.max(1, Math.round(uLen / 0.5)), uzE = zv + KAN.ufer + 0.02;
-  for (let i = 0; i <= uN; i++) { const ux = x0 + uLen * i / uN, h = KANT + 0.1 + r() * 0.1; T.rund(0.04, 0.05, h, 6, pf, ux, h / 2 - KANT - 0.02, uzE); }
-  for (let i = 0; i < uN; i++) for (let k = 0; k < 4; k++) { const ux = x0 + uLen * (i + 0.5) / uN, s = (i + k) % 2 ? 0.02 : -0.02; T.kasten(uLen / uN + 0.03, 0.096, 0.045, ru[(KANF.muster ? Math.abs((i % 6) - 3) + k : i + k) % ru.length], ux, -KANT + 0.06 + k * 0.095, uzE + s); }
   const nx = 7, nz = Math.round((z1 - z0) / 0.55), P = []; for (let i = 0; i <= nx; i++) P.push([a + (b - a) * i / nx, z0], [a + (b - a) * i / nx, z1]); for (let i = 1; i < nz; i++) P.push([a, z0 + (z1 - z0) * i / nz], [b, z0 + (z1 - z0) * i / nz]);
   P.forEach(([x, z], i) => { if (n || i % 3 === 0) { const h = 0.62 + r() * 0.12; T.rund(0.04, 0.05, h, 6, pf, x, h / 2 - KANT - 0.05, z); } });
   if (n) for (let k = 0; k < Math.min(4, 1 + n); k++) { [z0, z1].forEach((z) => T.kasten(b - a, 0.09, 0.05, ru[k % ru.length], (a + b) / 2, -KANT + 0.06 + k * 0.095, z)); [a, b].forEach((x) => T.kasten(0.05, 0.09, z1 - z0, ru[(k + 1) % ru.length], x, -KANT + 0.06 + k * 0.095, (z0 + z1) / 2)); }

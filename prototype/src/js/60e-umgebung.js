@@ -241,6 +241,45 @@ const umgChinampaBuild = () => {
   // Ein einziger abgerundeter See-Sockel rund um Chinampas, Erweiterung und Marktboot
   const px0 = x0 - 4.4, px1 = x1 + ostBau + 4.4, pz0 = zN - 0.8, pz1 = zS + 2.6;
   umgPlatte(umgG, px0, px1, pz0, pz1, 1.1, 0.24, -K - 0.01, wCol, F.tinte + '|0.9');
+  // Durchgehendes gelbes Festland-Ufer über die gesamte Breite (keine schwebende Insel mehr!)
+  const ufer = typeof KAN === 'object' && KAN ? KAN.ufer : 3.2;
+  const uC = TOPF[REG.farben && REG.farben.abstrakt && REG.farben.abstrakt.rasen] || F.ocker;
+  const uS = (typeof KANF === 'object' && KANF && TOPF[KANF.ruten && KANF.ruten[0]]) || F.terrakotta;
+  const uW = px1 - px0, uD = (zN + ufer) - pz0, rr = 1.1;
+  // Shape in lokalen Koordinaten (Extrude nach -z nach Rotation +PI/2): runde Nordecken, gerade Südkante zum Kanal
+  const shU = new THREE.Shape();
+  shU.moveTo(-uW / 2, uD / 2); // Südwest (gerade)
+  shU.lineTo(uW / 2, uD / 2);  // Südost (gerade)
+  shU.lineTo(uW / 2, -uD / 2 + rr);
+  shU.quadraticCurveTo(uW / 2, -uD / 2, uW / 2 - rr, -uD / 2); // Nordost (rund)
+  shU.lineTo(-uW / 2 + rr, -uD / 2);
+  shU.quadraticCurveTo(-uW / 2, -uD / 2, -uW / 2, -uD / 2 + rr); // Nordwest (rund)
+  shU.closePath();
+  const uMesh = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(shU, { depth: K + 0.012, bevelEnabled: false, curveSegments: 10 }),
+    [matFarbe(uC), matFarbe(uS)]
+  );
+  uMesh.rotation.x = Math.PI / 2;
+  uMesh.position.set((px0 + px1) / 2, -0.002, (pz0 + zN + ufer) / 2);
+  uMesh.castShadow = false; uMesh.receiveShadow = true; uMesh.userData.own = 1;
+  umgG.add(uMesh);
+  // Geflochtener Uferrand links und rechts anschließend an den bestehenden Garten-Rand
+  const pf = (typeof KANF === 'object' && KANF && TOPF[KANF.pfahl]) || F.dunkelholz;
+  const ru = (typeof KANF === 'object' && KANF && KANF.ruten ? KANF.ruten : ['bronze', 'holz']).map((n) => TOPF[n] || F.bronze);
+  const randSeg = (ax, bx) => {
+    const l = bx - ax; if (l < 0.2) return;
+    const n = Math.max(1, Math.round(l / 0.5)), uz = zN + ufer + 0.02;
+    for (let i = 0; i <= n; i++) {
+      const ux = ax + l * i / n, h = K + 0.1 + rnd() * 0.08;
+      T.rund(0.04, 0.05, h, 6, pf, ux, h / 2 - K - 0.02, uz);
+    }
+    for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) {
+      const ux = ax + l * (i + 0.5) / n, s = (i + k) % 2 ? 0.02 : -0.02;
+      T.kasten(l / n + 0.03, 0.096, 0.045, ru[(i + k) % ru.length], ux, -K + 0.06 + k * 0.095, uz + s);
+    }
+  };
+  randSeg(px0 + 0.1, x0 + 0.05);
+  randSeg(x1 - 0.05, px1 - 0.1);
   // Nachbar-Chinampas im offenen Wasser (sauber innerhalb des runden See-Sockels)
   const blume = [F.ocker + '|0.86', F.terrakotta + '|0.84', F.altrosa + '|0.88', F.zinnober + '|0.8'];
   const insel = (cx, cz, w, d) => {
@@ -252,7 +291,6 @@ const umgChinampaBuild = () => {
     }
     T.geo(new THREE.ConeGeometry(0.42, 1.4, 6), (sn ? F.schnee : F.waldgruen) + '|0.84', cx + w / 2 - 0.35, 0.75, cz - d / 2 + 0.4, 0, rnd() * 6, 0);
   };
-  const ufer = typeof KAN === 'object' && KAN ? KAN.ufer : 3.2;
   const zW = zN + ufer + 1.0, insD = Math.max(3.6, zS - zW), czW = zW + insD / 2;
   insel(x1 + ostBau + 2.4, czW, 2.2, insD);
   insel(x0 - 2.4, czW + 0.2, 2.2, Math.max(3.4, insD - 0.4));

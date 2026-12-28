@@ -64,16 +64,8 @@ OBJRUN.land = () => landDialog();
 const LANDBILD = kat('LANDBILD', { brombeeren: { tupf: TOPF.tinte }, macchia: { tupf: TOPF.ocker }, bambusgras: { halm: 1 }, lavafeld: { lava: 1 }, insel: {} });
 // Ein neuer Streifen im See: Pfähle, Matte aus Rohr, Lagen von Schlamm. Das Ufer wächst ein Stück mit
 const inselBild = (n) => {
-  const L = GARD.lawn, K = kanalPlan(), T = bauTeile(landG), F = STYLE.topf, x0 = L.w / 2, m = landDef().m, a = x0 + KAN.rand, b = a + KAN.streifen, z0 = K.streifen[0].z0, z1 = K.streifen[0].z1, zv = -0.2 - L.d / 2, r = kroneRnd(31);
-  // Gelbes Ufer nahtlos an das bestehende Ufer anschließen (0,35 m überlappt die runde Ecke — keine Lücke, keine zweite Insel)
-  const uC = TOPF[REG.farben.abstrakt.rasen] || F.ocker, uW = m + 0.35, uX = x0 + (m - 0.35) / 2, uZ = zv + KAN.ufer / 2, uS = kf(KANF.ruten[0] || 'terrakotta');
-  T.kasten(uW, 0.07, KAN.ufer, uC, uX, -0.035, uZ);
-  T.kasten(uW, KANT + 0.05, KAN.ufer, uS, uX, -0.07 - (KANT + 0.05) / 2, uZ);
+  const L = GARD.lawn, K = kanalPlan(), T = bauTeile(landG), F = STYLE.topf, x0 = L.w / 2, a = x0 + KAN.rand, b = a + KAN.streifen, z0 = K.streifen[0].z0, z1 = K.streifen[0].z1, r = kroneRnd(31);
   const pf = kf(KANF.pfahl), ru = KANF.ruten.map(kf);
-  // Geflochtener Rand entlang der Südkante des verlängerten Ufers
-  const uLen = m, uN = Math.max(1, Math.round(uLen / 0.5)), uzE = zv + KAN.ufer + 0.02;
-  for (let i = 0; i <= uN; i++) { const ux = x0 + uLen * i / uN, h = KANT + 0.1 + r() * 0.1; T.rund(0.04, 0.05, h, 6, pf, ux, h / 2 - KANT - 0.02, uzE); }
-  for (let i = 0; i < uN; i++) for (let k = 0; k < 4; k++) { const ux = x0 + uLen * (i + 0.5) / uN, s = (i + k) % 2 ? 0.02 : -0.02; T.kasten(uLen / uN + 0.03, 0.096, 0.045, ru[(KANF.muster ? Math.abs((i % 6) - 3) + k : i + k) % ru.length], ux, -KANT + 0.06 + k * 0.095, uzE + s); }
   const nx = 7, nz = Math.round((z1 - z0) / 0.55), P = []; for (let i = 0; i <= nx; i++) P.push([a + (b - a) * i / nx, z0], [a + (b - a) * i / nx, z1]); for (let i = 1; i < nz; i++) P.push([a, z0 + (z1 - z0) * i / nz], [b, z0 + (z1 - z0) * i / nz]);
   P.forEach(([x, z], i) => { if (n || i % 3 === 0) { const h = 0.62 + r() * 0.12; T.rund(0.04, 0.05, h, 6, pf, x, h / 2 - KANT - 0.05, z); } });
   if (n) for (let k = 0; k < Math.min(4, 1 + n); k++) { [z0, z1].forEach((z) => T.kasten(b - a, 0.09, 0.05, ru[k % ru.length], (a + b) / 2, -KANT + 0.06 + k * 0.095, z)); [a, b].forEach((x) => T.kasten(0.05, 0.09, z1 - z0, ru[(k + 1) % ru.length], x, -KANT + 0.06 + k * 0.095, (z0 + z1) / 2)); }
