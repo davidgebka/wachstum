@@ -1,11 +1,18 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.108",
+  "version": "0.109",
   "datum": "2026-12-28",
   "neu": [
-    "Auf schmalen Bildschirmen überlappt der Gartentitel nicht mehr die Knöpfe rechts oben"
+    "Interne Verweise aus den Beschreibungen der neuen Deko-Objekte entfernt"
   ],
   "frueher": [
+    {
+      "version": "0.108",
+      "datum": "2026-12-28",
+      "neu": [
+        "Auf schmalen Bildschirmen überlappt der Gartentitel nicht mehr die Knöpfe rechts oben"
+      ]
+    },
     {
       "version": "0.107",
       "datum": "2026-12-28",

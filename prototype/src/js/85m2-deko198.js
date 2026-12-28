@@ -50,7 +50,7 @@ _d198('vogeltraenke', 'Vogeltränke', 'Flache Schale auf einem Sockel: lockt Sin
   }
 );
 
-_d198('haengematte', 'Hängematte', 'Zum Ausruhen und Lesen in der Sonne (Punkt 178).', [0.95, 0.42], 0.85, TOPF.papier, TOPF.holz, 0,
+_d198('haengematte', 'Hängematte', 'Zum Ausruhen und Lesen in der Sonne.', [0.95, 0.42], 0.85, TOPF.papier, TOPF.holz, 0,
   { defaultFree: false, year: 2, hint: 'Ab Stufe Beetkenner' },
   (T, c, c2) => {
     [-0.95, 0.95].forEach((x) => {
@@ -67,7 +67,7 @@ _d198('haengematte', 'Hängematte', 'Zum Ausruhen und Lesen in der Sonne (Punkt 
   }
 );
 
-_d198('feuerstelle', 'Feuerstelle', 'Wärmender Steinkreis mit Holz und sanfter Glut am Abend (Punkt 191).', [0.46, 0.46], 0.5, TOPF.schiefer, TOPF.zinnober, 0,
+_d198('feuerstelle', 'Feuerstelle', 'Wärmender Steinkreis mit Holz und sanfter Glut am Abend.', [0.46, 0.46], 0.5, TOPF.schiefer, TOPF.zinnober, 0,
   { defaultFree: false, year: 2, hint: 'Ab Stufe Beetkenner' },
   (T, c, c2) => {
     for (let i = 0; i < 10; i++) {
@@ -159,7 +159,7 @@ _d198('orci', 'Zitronenkübel (Orci)', 'Großer verzierter Terrakotta-Kübel.', 
     T.geo(new THREE.DodecahedronGeometry(0.18, 0), TOPF.waldgruen, 0, 0.64, 0);
   }
 );
-_d198('oellampe', 'Stein-Öllampe', 'Warmes Abendlicht aus Terrakotta und Naturstein (Punkt 191).', [0.22, 0.22], 0.25, TOPF.sand, TOPF.ocker, _Z_MM,
+_d198('oellampe', 'Stein-Öllampe', 'Warmes Abendlicht aus Terrakotta und Naturstein.', [0.22, 0.22], 0.25, TOPF.sand, TOPF.ocker, _Z_MM,
   { defaultFree: false, year: 2, hint: 'Ab Stufe Beetkenner' },
   (T, c, c2) => {
     T.rund(0.14, 0.17, 0.56, 8, c, 0, 0.28, 0);
@@ -206,7 +206,7 @@ _d198('tsukubai', 'Wasserbecken (Tsukubai)', 'Niedriges Steinbecken mit Bambuske
     T.kasten(0.46, 0.035, 0.04, c2, 0, 0.34, 0.14);
   }
 );
-_d198('chochin', 'Papierlaterne (Chōchin)', 'Warmes Abendlicht aus Holz und Papier (Punkt 191).', [0.24, 0.24], 0.28, TOPF.papier, TOPF.zinnober, _Z_OA,
+_d198('chochin', 'Papierlaterne (Chōchin)', 'Warmes Abendlicht aus Holz und Papier.', [0.24, 0.24], 0.28, TOPF.papier, TOPF.zinnober, _Z_OA,
   { defaultFree: false, year: 2, hint: 'Ab Stufe Beetkenner' },
   (T, c, c2) => {
     T.kasten(0.05, 1.25, 0.05, TOPF.dunkelholz, -0.14, 0.62, 0);
@@ -250,7 +250,7 @@ _d198('lavafindling', 'Lava-Findling', 'Markanter vulkanischer Gartenstein mit F
     T.geo(new THREE.DodecahedronGeometry(0.1, 0).scale(1.3, 0.45, 1.0), c2, 0.1, 0.42, 0.08);
   }
 );
-_d198('sturmlaterne', 'Sturmlaterne', 'Leuchtet warm in den langen Winterabenden (Punkt 191).', [0.22, 0.22], 0.24, TOPF.kohle, TOPF.ocker, _Z_NE,
+_d198('sturmlaterne', 'Sturmlaterne', 'Leuchtet warm in den langen Winterabenden.', [0.22, 0.22], 0.24, TOPF.kohle, TOPF.ocker, _Z_NE,
   { defaultFree: false, year: 2, hint: 'Ab Stufe Beetkenner' },
   (T, c, c2) => {
     T.kasten(0.06, 1.08, 0.06, c, 0, 0.54, 0);
@@ -295,7 +295,7 @@ _d198('mosaikplatte', 'Scherben-Mosaik', 'Buntes DIY-Kunstwerk als Gartenweg-Pla
     );
   }
 );
-_d198('laternenpfahl', 'DIY-Laternenpfahl', 'Warmes Abendlicht für den Block-Garten (Punkt 191).', [0.22, 0.22], 0.24, TOPF.schiefer, TOPF.ocker, _Z_NA,
+_d198('laternenpfahl', 'DIY-Laternenpfahl', 'Warmes Abendlicht für den Block-Garten.', [0.22, 0.22], 0.24, TOPF.schiefer, TOPF.ocker, _Z_NA,
   { defaultFree: false, year: 2, hint: 'Ab Stufe Beetkenner' },
   (T, c, c2) => {
     T.rund(0.045, 0.06, 1.55, 8, c, 0, 0.77, 0);
@@ -341,7 +341,7 @@ _d198('metate', 'Metate (Reibstein)', 'Traditioneller Stein zum Mahlen von Mais.
     T.rund(0.04, 0.04, 0.38, 7, c2, 0.04, 0.2, 0, Math.PI / 2, 0, 0);
   }
 );
-_d198('kienspan', 'Ton-Fackelhalter', 'Warmes Abendlicht aus gebranntem Ton (Punkt 191).', [0.22, 0.22], 0.25, TOPF.terrakotta, TOPF.ocker, _Z_MA,
+_d198('kienspan', 'Ton-Fackelhalter', 'Warmes Abendlicht aus gebranntem Ton.', [0.22, 0.22], 0.25, TOPF.terrakotta, TOPF.ocker, _Z_MA,
   { defaultFree: false, year: 2, hint: 'Ab Stufe Beetkenner' },
   (T, c, c2) => {
     T.rund(0.14, 0.1, 0.72, 8, c, 0, 0.36, 0);
