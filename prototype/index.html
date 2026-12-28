@@ -5502,7 +5502,7 @@ const erfMerk = () => { const E = PROFILE.erf[REGK] || (PROFILE.erf[REGK] = []);
 const erfN = () => Object.values(PROFILE.erf).reduce((s, L) => s + L.length, 0);
 const gstufe = () => {
   if (typeof st === 'undefined' || !st) return PROFILE.gs || 0;
-  erfMerk(); const n = erfN(), d = Math.floor(st.day || 0), saisonS = gartenJahr() >= 2 ? 4 : d >= 250 ? 3 : d >= 180 ? 2 : d >= 120 ? 1 : 0;
+  erfMerk(); const n = erfN(), d = Math.floor(st.day || 0), saisonS = gartenJahr() >= 2 ? 4 : d >= 300 ? 3 : d >= 230 ? 2 : d >= 170 ? 1 : 0;
   let s = Math.min(4, Math.max(0, saisonS)); while (s < 4 && n >= GAB[s + 1]) s++;
   return (PROFILE.gs = Math.max(PROFILE.gs || 0, s));
 };
