@@ -393,7 +393,7 @@ h3{margin:4px 0 0;font-size:var(--s-text);font-weight:800}
 .tasks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .tasks li{display:flex;gap:8px;align-items:baseline;font-size:var(--s-text)}
 .tasks li{align-items:center;background:var(--tw);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:8px 14px 8px 10px}.tasks li.done{background:none;box-shadow:none}.tasks .czIco{flex:none}.tasks li>div{flex:1;font-size:var(--s-text);font-weight:600;line-height:1.3}.tasks small{display:block;margin-top:2px;font-size:var(--s-klein);font-weight:600;color:var(--mute)}.tasks .eilt{color:var(--eilt);font-weight:800}.tasks li.hl{background:var(--soft);border-radius:var(--e-knopf);box-shadow:0 0 0 4px var(--soft)}
-.bedLbl{transition:opacity .2s}.bedLbl.dim{opacity:.45}.lbN{display:inline}.lbK{display:none;font-style:normal;vertical-align:-5px;margin-left:5px}.lbK svg{width:26px;height:23px}.bedLbl.reif .lbK{display:inline-block}.lbB{font-weight:600}@media(max-width:900px){.lbB{display:none}}.reifZ{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:var(--s-neben);color:var(--mute)}.reifZ b{color:var(--ink);font-weight:600}.reifZ svg{flex:none;width:22px;height:19px}.evS{font-style:normal;color:var(--mute)}.czUnd{margin:4px 2px 0;font-size:var(--s-klein);color:var(--mute)}.wissenK{display:block;min-height:44px;padding:0;margin:8px 0 0;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--s-klein);text-decoration:underline;cursor:pointer}
+.bedLbl{transition:opacity .2s}.bedLbl.dim{opacity:.45}.lbN{display:inline}.lbK{display:none;font-style:normal;vertical-align:-5px;margin-left:5px}.lbK svg{width:26px;height:23px}.bedLbl.reif .lbK{display:inline-block}.lbB{font-weight:600}.bauLbl .lbN{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:var(--e-knopf);background:var(--flaeche-fest);border:1.5px solid var(--ink);color:var(--ink);font-weight:800}@media(max-width:900px){.lbB{display:none}}.reifZ{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:var(--s-neben);color:var(--mute)}.reifZ b{color:var(--ink);font-weight:600}.reifZ svg{flex:none;width:22px;height:19px}.evS{font-style:normal;color:var(--mute)}.czUnd{margin:4px 2px 0;font-size:var(--s-klein);color:var(--mute)}.wissenK{display:block;min-height:44px;padding:0;margin:8px 0 0;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--s-klein);text-decoration:underline;cursor:pointer}
 .tasks li.done div>span{text-decoration:line-through;color:var(--mute)}
 .tick{flex:none;position:relative;width:22px;height:22px;border-radius:var(--e-klein);border:2px solid var(--line);background:var(--panel);padding:0}
 .tick::before{content:"";position:absolute;inset:-11px}
@@ -20851,7 +20851,7 @@ const cutPreview = (t, k, g, d) => {
   return h + '<div class="note">Vorschau mit demselben Modell und Wetter wie die Ernteprognose.' + ok('Modell') + '</div>';
 };
 const TACTN = { cut: 'Schnitt', thin: 'Ausgedünnt', waterT: 'Gegossen (100 l)', fleeceT: VLIES + ' über der Blüte', band: 'Wellpappgürtel angelegt', fall: 'Fallobst gesammelt', rake: 'Laub gerecht', mumien: 'Fruchtmumien entfernt', graft: 'Veredelt', reiser: 'Edelreiser geschnitten', monilia: 'Monilia-Triebe geschnitten', disc: 'Baumscheibe freigehalten', mulchT: 'Baumscheibe gemulcht', netT: 'Netz über die Krone', leim: 'Leimring angelegt', stuetz: 'Äste gestützt', sturmobst: 'Obst nach dem Sturm gesammelt' };
-const TCARE = [['thin', 'Ausdünnen', UIC.stimmungSchwer], ['waterT', 'Gießen, 100 l', UIC.wasser], ['fleeceT', VLIES + ' über die Blüte', UIC.vlies], ['band', 'Wellpappgürtel', UIC.wellpappe], ['fall', 'Fallobst sammeln', UIC.erde], ['rake', 'Laub rechen', UIC.laub], ['mumien', 'Fruchtmumien holen', UIC.mumien], ['monilia', 'Monilia-Triebe schneiden', UIC.erde], ['disc', 'Baumscheibe freihalten', UIC.scheibe], ['mulchT', 'Baumscheibe mulchen', UIC.mulch], ['netT', wildArt() && wildArt().obst ? 'Netz über die Krone' : 'Netz gegen Stare', UIC.netz], ['stuetz', 'Äste stützen', UIC.erde], ['sturmobst', 'Sturmobst aufsammeln', UIC.erde], ['leim', 'Leimring gegen Ameisen', UIC.leim]];
+const TCARE = [['thin', 'Früchte ausdünnen', UIC.stimmungSchwer], ['waterT', 'Gießen, 100 l', UIC.wasser], ['fleeceT', VLIES + ' über die Blüte', UIC.vlies], ['band', 'Wellpappgürtel (gegen Raupen)', UIC.wellpappe], ['fall', 'Fallobst sammeln', UIC.erde], ['rake', 'Laub rechen', UIC.laub], ['mumien', 'Fruchtmumien holen', UIC.mumien], ['monilia', 'Monilia-Triebe schneiden', UIC.erde], ['disc', 'Baumscheibe freihalten', UIC.scheibe], ['mulchT', 'Baumscheibe mulchen', UIC.mulch], ['netT', wildArt() && wildArt().obst ? 'Netz über die Krone' : 'Netz gegen Stare', UIC.netz], ['stuetz', 'Äste stützen', UIC.erde], ['sturmobst', 'Sturmobst aufsammeln', UIC.erde], ['leim', 'Leimring gegen Ameisen', UIC.leim]];
 const tactLine = (e, t) => TACTN[e.t] + (e.t === 'cut' ? ': ' + CUTK[e.k][0] + (e.g >= 0 && t ? ' (' + grpName(t.s.G[e.g] || {}, e.g) + ')' : '') : e.t === 'graft' ? ': ' + GRAFTM[e.k][0] + ' mit ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (t ? ' auf ' + grpName(t.s.G[e.g] || {}, e.g) : '') : e.t === 'reiser' ? ': ‚' + sortOf(sortArt(e.v), e.v).n + '‘' + (e.tr === 'boerse' ? ' von der Reiserbörse' : '') : '');
 const renderTree = (t, d) => {
   const r = TSIM[t.id], sp = OBST[t.art], v = sortOf(t.art, t.v), ul = ulOf(t.art, t.ul), G = groupsAt(t, d), geo = treeGeoAt(t, d);
@@ -22105,7 +22105,7 @@ CMD.raeumen = (ks) => {
 const beetBild = (b, f) => '<div class="czGrid beetBild" aria-hidden="true" style="grid-template-columns:repeat(' + b.nx + ',minmax(0,1fr))">' + b.cells.map((c) => { const k = f(c); return '<i class="czCell' + (k && k[1] ? ' weg' : '') + '" style="--c:' + (k ? COL[k[0]] || UIC.kulturKurz : 'transparent') + '"></i>'; }).join('') + '</div>';
 const duennDialog = (b) => {
   const d = today(), P = duennPlan(b, d), n = P.weg.length; if (!n) return; const W = new Set(P.weg);
-  modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">Ausdünnen</h2><p>' + (P.bleibt.length === 1 ? 'Eine bleibt' : P.bleibt.length + ' bleiben') + ' stehen, ' + (n === 1 ? 'eine kommt' : n + ' kommen') + ' weg. Die kräftigsten bleiben und haben dann genug Platz.</p>' + beetBild(b, (c) => { const p = phaseOf(c, d); return p && [p.k, W.has(c)]; }) + '<div class="btnrow"><button class="btn" id="duennJa">Ausdünnen</button></div>', (el) => { el.querySelector('#duennJa').onclick = () => { zuDlg(); if (CMD.raeumen(P.weg.map((c) => c.k))) { figDo(bedSpot(b), 'kneel', LINE.clear, heart, 'clear'); undoToast(beetN(b) + ' ist ausgedünnt'); } }; });
+  modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">Pflanzen vereinzeln</h2><p>Die Pflanzen stehen zu eng. Mit mehr Platz tragen die übrigen besser: <b>' + (P.bleibt.length === 1 ? 'Eine bleibt' : P.bleibt.length + ' bleiben') + '</b> stehen (kräftig), <b>' + (n === 1 ? 'eine kommt' : n + ' kommen') + '</b> weg (blass).</p>' + beetBild(b, (c) => { const p = phaseOf(c, d); return p && [p.k, W.has(c)]; }) + '<div class="btnrow"><button class="btn" id="duennJa">' + (n === 1 ? '1 Pflanze herausnehmen' : n + ' Pflanzen herausnehmen') + '</button></div>', (el) => { el.querySelector('#duennJa').onclick = () => { zuDlg(); if (CMD.raeumen(P.weg.map((c) => c.k))) { figDo(bedSpot(b), 'kneel', LINE.clear, heart, 'clear'); undoToast(beetN(b) + ' ist vereinzelt'); } }; });
 };
 const raeumWahl = (c, d) => {
   const b = c.b, p = phaseOf(c, d), da = b.cells.filter((q) => phaseOf(q, d)), ein = da.filter((q) => !isPerennial(phaseOf(q, d).k)), lang = b.nx >= b.nz, O = [['Dieses Feld', [c]]], neu = (n, L) => { if (L.length > 1 && !O.some((o) => o[1].length === L.length && o[1].every((x) => L.includes(x)))) O.push([n, L]); };
@@ -23689,7 +23689,7 @@ const pwrChart = () => {
 const consDa = (k) => (kabelDa() ? k === 'lights' : k === 'pump' ? !!(GARD.ups && GARD.ups.pump) : k === 'fountain' ? !!GARD.pond : k === 'lamp' ? !!(GARD.ups && GARD.ups.bench) : k === 'robo' ? !!GARD.robo : true);
 const consTxt = (k) => (k === 'robo' && GARD.robo ? { n: ROBO[GARD.robo.k].n + ' ' + esc(GARD.robo.n), t: ROBO[GARD.robo.k].strom } : CONS[k]);
 const consSpaeter = () => { const l = [upFrei('pump') && !consDa('pump') && 'eine Pumpe an der Regentonne (Ausbau ' + SHN().am + ')', !consDa('fountain') && 'ein Springbrunnen, sobald es einen Teich gibt', upFrei('bench') && !consDa('lamp') && 'eine Lampe an der Werkbank (Ausbau ' + SHN().am + ')'].filter(Boolean); return l.length ? '<div class="note">Später möglich: ' + l.join(', ') + '.</div>' : ''; };
-const lichtZeilen = (pw) => '<h3>Lichterkette</h3><div class="chrRow"><span>Ort</span><div class="chrOpts"><span style="align-self:center">' + (() => { const [a, b] = lightsAnker(pw.lights); return (a.n === b.n ? a.n : a.n + ' bis ' + b.n) + ', ' + a.p.distanceTo(b.p).toFixed(1).replace('.', ',') + ' m'; })() + '</span><button class="chipb" data-pw="ort">Umhängen</button></div></div>'
+const lichtZeilen = (pw) => '<h3>Lichterkette</h3><div class="note">Eine Kette spannt sich zwischen zwei Punkten (z. B. Hütte, Baum oder Pfosten). Über „Umhängen“ wählst du Anfang und Ende neu.</div><div class="chrRow"><span>Ort</span><div class="chrOpts"><span style="align-self:center">' + (() => { const [a, b] = lightsAnker(pw.lights); return (a.n === b.n ? a.n : a.n + ' bis ' + b.n) + ', ' + a.p.distanceTo(b.p).toFixed(1).replace('.', ',') + ' m'; })() + '</span><button class="chipb" data-pw="ort">Umhängen</button></div></div>'
   + '<div class="chrRow"><span>Licht</span><div class="chrOpts">' + [['warm', 'warmweiß'], ['kalt', 'kaltweiß'], ['bunt', 'bunt']].map(([v, t]) => '<button class="chipb" data-lc="' + v + '" aria-pressed="' + (pw.lights.col === v) + '">' + t + '</button>').join('') + '</div></div>'
   + '<label class="chrRow chrWet"><input type="checkbox" id="pwrTimer"' + (pw.lights.timer ? ' checked' : '') + '><span>Zeitschaltuhr: aus um 22 Uhr. Ohne sie leuchtet die Kette ' + (netz() ? 'die ganze Nacht' : ', bis der Akku leer ist,') + ' und lockt Nachtfalter weg von den Blüten.</span></label>'
   + (() => { let s = 0; for (let d = 150; d <= 250; d++) s += mothLoss(d); const ml = s / 101; return '<div class="note">' + (pw.on.lights && ml > 0.01 ? 'Nachtfalter fliegen zum Licht statt zu den Blüten: Kürbis, Gurken und Erdbeeren werden im Sommer um etwa ' + Math.max(1, Math.round(NIGHTP * ml * 100)) + ' % schlechter bestäubt.' : 'Die Nachtfalter bleiben bei den Blüten.') + '</div>'; })()
@@ -24522,10 +24522,13 @@ ACT.darst = () => modal(darstHtml(), (el) => {
       darstNeu(() => { if (b.dataset.v === 'region') localStorage.removeItem('wachstum-palette'); else localStorage.setItem('wachstum-palette', b.dataset.v); localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n'); });
     };
   });
+  const markCount = () => { el.querySelectorAll('#dsEdit .dsEditSw').forEach((sw, i) => { const weg = draftN > 0 && i >= draftN; sw.style.opacity = weg ? '0.28' : '1'; sw.style.filter = weg ? 'grayscale(1)' : 'none'; }); };
+  markCount();
   el.querySelectorAll('#dsCount button').forEach((b) => {
     b.onclick = () => {
       draftN = parseInt(b.dataset.n, 10) || 0;
       el.querySelectorAll('#dsCount button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      markCount();
     };
   });
   el.querySelectorAll('#dsEdit input[type=color]').forEach((inp) => {
@@ -24906,6 +24909,10 @@ const openDekoObj = (id) => {
           if (cur.tree) acts.push(['dtree:', 'Bäumchen entfernen', true]);
         }
         if (cur.k === 'casita' && isCozy()) acts.push(['dcasita', 'Hinsetzen', true]);
+        if (isCozy() && typeof TISCHE !== 'undefined' && TISCHE.includes(cur.k)) {
+          const stuhl = dekoList().filter((o) => (SITZBANK.includes(o.k) || o.k === 'plastikstuhl' || o.k === 'monobloc') && Math.hypot(o.x - cur.x, o.z - cur.z) < 2.2 && dekoSitz(o)).sort((a, b) => Math.hypot(a.x - cur.x, a.z - cur.z) - Math.hypot(b.x - cur.x, b.z - cur.z))[0];
+          if (stuhl) acts.push(['dtisch:' + stuhl.id, 'Hinsetzen', true]);
+        }
         acts.push(['drot', 'Drehen', true], ['dmove', 'Verschieben', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
         const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
         const casInfo = cur.k === 'casita' ? ' Schützt vor Regen und Sonne, das Blechdach sammelt Regenwasser für die Fässer. Abends brennt Licht auf der Veranda.' : '';
@@ -24914,6 +24921,7 @@ const openDekoObj = (id) => {
       },
       run: (a) => {
         const cur = dekoById(id); if (!cur) return;
+        if (a.startsWith('dtisch:')) { objClose(); if (!CMD.sitz(+a.slice(7))) toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dsit') { objClose(); if (!CMD.sitz(id)) toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dcasita') { objClose(); const s = typeof RASTSPOT !== 'undefined' && RASTSPOT.casita ? RASTSPOT.casita() : null; if (s && typeof figDo === 'function') figDo(s, 'idle', sayV('deko'), heart); else toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dspass') { objClose(); if (!CMD.spass('dusche')) toast('Gerade kommt die Figur dort nicht hin.'); return; }
@@ -25504,7 +25512,7 @@ const rankName = (k) => (k === 'B' ? 'Stangenbohne' : k === 'Y' ? 'Trompetenzucc
 const rankSatz = (b, d) => { const ks = [...new Set(rankPl(b, d).filter(klettert).map((p) => p.k))]; return ks.length ? listK(ks.map(rankName)) + (ks.length > 1 ? ' klettern' : ' klettert') + ' daran hoch: mehr Ertrag, weniger Bruch im Sturm.' : 'Hilft allen Klettersorten in diesem Beet.'; };
 const rankSorten = (b, d) => Object.keys(VAR).map((k) => { const v = VAR[k].find((x) => x.rk != null); if (!v) return null; const P = []; b.cells.forEach((c) => c.plan.forEach((p, i) => { if (p.k === k && p.a > d - 21 && endOf(p) > d) P.push([c, i, p]); })); return P.length ? { k, v, P, an: P.every(([, , p]) => p.v === v.id) } : null; }).filter(Boolean);
 const rankDialog = (b) => {
-  const d = Math.floor(st.day), F = [0, 1].flatMap((j) => [0, 1, 2].map((i) => [(i - 1) * CELL, (0.5 - j) * CELL, i, j])), bilder = artBilder(zeitListe('rank:', Object.keys(RANKART)), (G, k) => { G.add(rankNetz(k, F, CELL)); const h = new THREE.Mesh(new THREE.BoxGeometry(CELL * 3, k === 'pyramide' ? 2 : 1.75, CELL * 2)); h.position.y = 0.9; h.material.visible = false; G.add(h); });
+  const d = Math.floor(st.day), F = [0, 1].flatMap((j) => [0, 1, 2].map((i) => [(i - 1) * CELL, (0.5 - j) * CELL, i, j])), bilder = artBilder(zeitListe('rank:', Object.keys(RANKART)), (G, k) => { G.add(rankNetz(k, F, CELL)); const h = new THREE.Mesh(new THREE.BoxGeometry(CELL * 2.1, k === 'pyramide' ? 1.55 : 1.35, CELL * 1.4)); h.position.y = 0.72; h.material.visible = false; G.add(h); });
   const ks = [...new Set(rankPl(b, d).filter(klettert).map((p) => p.k))], sorten = rankSorten(b, d);
   const wirkt = (k) => { const g = ks.filter((q) => (RANKART[k].wirk[q] || 0) >= 0.6); return ks.length ? g.length ? ' Passt zu ' + listK(g.map(rankName)) + '.' : ' Bringt den Pflanzen in diesem Beet wenig.' : ''; };
   modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">Rankhilfe wählen</h2><div class="note">' + rankSatz(b, d) + ' Früh aufgestellt hilft sie am meisten.</div>'
@@ -25906,8 +25914,8 @@ const nutzMale = (el) => el.querySelectorAll('[data-nb]').forEach((c) => { const
 const nutzInfo = (k) => {
   const S = NUTZ[k], D = nutzDef(k), w = nutzWarum(k), eta = w ? 0 : planEta({ k: 'stall', nutz: { k, x: 0, z: 0, b: S.start[0], t: S.start[1] }, steps: S.schritte });
   modal('<div class="kicker">Nutztiere</div><h2 id="dlgT">' + esc(D.rasse || S.n) + '</h2><div class="nKopf">' + nutzBild(k, 192) + '<p>' + esc(D.t) + '</p></div>' + S.regeln.map(([a, t]) => '<div class="act"><p><b>' + esc(a) + '</b><br>' + esc(t) + '</p></div>').join('') + '<h3>Bauen</h3>' + stepsHtml(S.schritte)
-    + '<div class="note">' + (w ? esc(w.charAt(0).toUpperCase() + w.slice(1)) + '.' : GARD.build ? esc(buildName(GARD.build)) + ' wird gerade gebaut. Du kannst den Stall mit „Danach bauen“ einreihen.' : eta ? 'Heute begonnen, fertig etwa am ' + fmt(eta) + '.' : 'Dieses Jahr wird der Bau nicht mehr fertig, er geht im neuen Jahr weiter.') + '</div><div class="btnrow"><button class="btn" data-x="go"' + (w ? ' disabled' : '') + '>' + (w ? 'Platz wählen' : bauKnopf('Platz wählen')) + '</button><button class="btn ghost" data-x="zur">Zurück</button></div>',
-  (el) => { nutzMale(el); el.querySelector('[data-x=go]').onclick = () => { dlgClose = null; dlg.close(); nutzPlaceStart(k); }; el.querySelector('[data-x=zur]').onclick = () => nutzDialog(); });
+    + '<div class="note">' + (w ? esc(w.charAt(0).toUpperCase() + w.slice(1)) + '.' : GARD.build ? esc(buildName(GARD.build)) + ' wird gerade gebaut. Du kannst den Stall mit „Danach bauen“ einreihen.' : eta ? 'Heute begonnen, fertig etwa am ' + fmt(eta) + '.' : 'Dieses Jahr wird der Bau nicht mehr fertig, er geht im neuen Jahr weiter.') + '</div><div class="btnrow"><button class="btn" data-x="go"' + (w ? ' disabled' : '') + '>' + (w ? 'Platz wählen' : bauKnopf('Platz wählen')) + '</button>' + (w && /Teich/i.test(w) && typeof pondDialog === 'function' ? '<button class="btn ghost" data-x="teich">Teich bauen</button>' : '') + '<button class="btn ghost" data-x="zur">Zurück</button></div>',
+  (el) => { nutzMale(el); el.querySelector('[data-x=go]').onclick = () => { dlgClose = null; dlg.close(); nutzPlaceStart(k); }; const tb = el.querySelector('[data-x=teich]'); if (tb) tb.onclick = () => { dlgClose = null; dlg.close(); pondDialog(); }; el.querySelector('[data-x=zur]').onclick = () => nutzDialog(); });
 };
 const nutzDialog = () => {
   const A = nutzArten(), n = nutzAlle().length;
@@ -25935,15 +25943,15 @@ const nutzHerdeDialog = (k) => {
     el.querySelectorAll('[data-nx]').forEach((b) => { b.onclick = (e) => { e.preventDefault(); pushUndo(); const T = nutzVon(k).tiere, a = T[+b.dataset.nx]; CMD.nutzSet(k, { tiere: T.filter((x) => x !== a) }); neu(); toast(a.n + ' zieht zu einem Hof in der Nachbarschaft.', () => { undo(); renderPanel(); if (dlg.open) neu(); }); }; });
     const p = el.querySelector('[data-np]'); if (p) p.onclick = () => { const T = nutzVon(k).tiere, F = (D.farben || [0]).length, nm = nutzNamen(k, 1, T.map((a) => a.n))[0]; CMD.nutzSet(k, { tiere: T.concat([{ n: nm, f: T.length % F, y: st.year }]) }); neu(); toast(nm + ' ist eingezogen.'); };
     el.querySelector('[data-nm]').onclick = () => { dlgClose = null; dlg.close(); nutzPlaceStart(k); };
-    el.querySelector('[data-nw]').onclick = () => { dlgClose = null; dlg.close(); CMD.nutzWeg(k); undoToast((S.weg || 'Die Tiere ziehen auf einen Hof in der Nachbarschaft.') + ' ' + (S.bau || 'Das Gehege') + ' ist abgebaut.'); renderPanel(); };
+    const nw = el.querySelector('[data-nw]'); let nwArm = false; nw.onclick = () => { if (!nwArm) { nwArm = true; nw.textContent = 'Wirklich abgeben?'; return; } dlgClose = null; dlg.close(); CMD.nutzWeg(k); undoToast((S.weg || 'Die Tiere ziehen auf einen Hof in der Nachbarschaft.') + ' ' + (S.bau || 'Das Gehege') + ' ist abgebaut.'); renderPanel(); };
     if (M.bind) M.bind(el, o, neu);
   });
 };
 const nutzHitM = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
 Object.keys(NUTZ).forEach((k) => {
   OBJX.push({ k: 'nutz_' + k, mesh: () => (nutzVon(k) ? nutzG.children.find((G) => G.userData.nutz === k) || null : null),
-    def: () => { const o = nutzVon(k), d = today(); return o ? { t: NUTZ[k].n, i: NMENU[k].lage(o, d), a: (NUTZ[k].ohneRunde ? [] : [['nrunde', hasAct('nrunde', 'alle', d) ? 'Heute schon versorgt' : 'Stallrunde machen', !hasAct('nrunde', 'alle', d)]]).concat(NMENU[k].knoepfe(o, d).filter(Boolean), [['nherde', NUTZ[k].herdeN || 'Herde ansehen', true]]) } : null; },
-    run: (a) => { objClose(); if (a === 'nrunde') nutzRundeZeigen(); else if (a === 'nherde') nutzHerdeDialog(k); else NMENU[k].tun(a, nutzVon(k)); renderPanel(); } });
+    def: () => { const o = nutzVon(k), d = today(); return o ? { t: NUTZ[k].n, i: NMENU[k].lage(o, d), a: (NUTZ[k].ohneRunde ? [] : [['nrunde', hasAct('nrunde', 'alle', d) ? 'Heute schon versorgt' : 'Stallrunde machen', !hasAct('nrunde', 'alle', d)]]).concat(NMENU[k].knoepfe(o, d).filter(Boolean), [['nmove', 'Verschieben', true], ['nherde', NUTZ[k].herdeN || 'Herde ansehen', true]]) } : null; },
+    run: (a) => { objClose(); if (a === 'nrunde') nutzRundeZeigen(); else if (a === 'nmove') nutzPlaceStart(k); else if (a === 'nherde') nutzHerdeDialog(k); else NMENU[k].tun(a, nutzVon(k)); renderPanel(); } });
   if (NUTZ[k].zahl) for (let i = 0; i < NUTZ[k].zahl[1]; i++) OBJX.push({ k: 'ntier_' + k + '_' + i, mesh: () => { const P = NHERDE[k] && NHERDE[k].t[i]; return P && P.m.visible ? P.m : null; },
     def: () => { const o = nutzVon(k), a = o && o.tiere[i]; if (!a) return null; const alt = st.year - a.y; return { t: a.n, i: nutzDef(k).rasse + (alt < 1 ? ', dieses Jahr eingezogen.' : alt === 1 ? ', seit einem Jahr da.' : ', seit ' + alt + ' Jahren da.') + ' ' + (nutzLucke(today()) > RUNDE.satt ? 'Schaut ein bisschen vorwurfsvoll.' : 'Gut gelaunt.'), a: [['nstr', 'Streicheln', true], ['nherde', NUTZ[k].herdeN || 'Herde ansehen', true]] }; },
     run: (a) => { objClose(); if (a === 'nstr') nutzStreicheln(k, i); else nutzHerdeDialog(k); } });
@@ -26022,7 +26030,7 @@ const entenWahl = () => {
   const d = today(); modal('<div class="kicker">Laufenten</div><h2 id="dlgT">In welches Beet?</h2><div class="note">Sie suchen dort heute alles ab. Danach kommen etwa zwölf Tage lang kaum Schnecken.</div><div class="dekoGrid">' + BEDS.map((b) => { const w = entenWarum(b, d); return '<div class="dekoCard artCard"><span class="nPunkt" style="--c:' + (w ? UIC.sonneIcon : UIC.blatt || UIC.akzent) + '" aria-hidden="true"></span><div><b>' + beetN(b) + '</b><small>' + esc(w || 'Passt gut.') + '</small></div><button class="btn' + (w ? ' ghost' : '') + '" data-eb="' + b.n + '">Hinführen</button></div>'; }).join('') + '</div>',
     (el) => el.querySelectorAll('[data-eb]').forEach((q) => { q.onclick = () => { dlgClose = null; dlg.close(); entenFuehr(BEDS[+q.dataset.eb]); renderPanel(); }; }));
 };
-const entenFuehr = (b) => { if (entenBeet(today())) return; CMD.act('nfuehr', b.id); goal('nt_fuehr'); if (actsOf('nfuehr', null, st.year).length >= 10) goal('nt_schneck'); toast('Die Enten marschieren zu ' + beetQ(b.id) + '.'); if (isCozy()) figDo(b.cells[0], 'kneel', sayV('nt_fuehr'), heart, 'nfuehr'); };
+const entenFuehr = (b) => { if (entenBeet(today())) return; const w = entenWarum(b, today()); CMD.act('nfuehr', b.id); goal('nt_fuehr'); if (actsOf('nfuehr', null, st.year).length >= 10) goal('nt_schneck'); toast(w ? 'Achtung bei ' + beetQ(b.id) + ': ' + w : 'Gut so: Die Enten fressen Schnecken in ' + beetQ(b.id) + '.'); if (isCozy()) figDo(b.cells[0], 'kneel', sayV('nt_fuehr'), heart, 'nfuehr'); };
 NMENU.ente = {
   acts: ['nfuehr'],
   lage: (o, d) => { const b = entenBeet(d), n = nutzLiegt('entenei'), w = entenWasser(o.x, o.z); return o.tiere.length + ' Laufenten. ' + (b ? 'Heute suchen sie ' + beetQ(b.id) + ' ab.' : inSnow() ? 'Bei Schnee bleiben sie am Haus.' : 'Sie drehen ihre Runde und baden im ' + (w && w.art === 'bach' ? 'Bach' : 'Teich') + '.') + (n ? ' Im Nest ' + (n === 1 ? 'liegt ein Ei.' : 'liegen ' + n + ' Eier.') : '') + (nutzLucke(d) > RUNDE.satt ? ' Das Futter ist knapp.' : ''); },
@@ -26135,7 +26143,7 @@ Object.assign(NUTZ.kaninchen, {
 });
 NMENU.kaninchen = {
   acts: ['ngruen'],
-  lage: (o, d) => o.tiere.length + ' Kaninchen. ' + (st.goals.nt_zahm ? 'Sie kommen schon angehoppelt, wenn sie dich sehen.' : hasAct('ngruen', 'kaninchen', d) ? 'Sie mümmeln noch am Löwenzahn.' : 'Noch sind sie etwas scheu.') + (nutzLucke(d) > RUNDE.satt ? ' Heu und Wasser sind knapp.' : ''),
+  lage: (o, d) => o.tiere.length + ' Kaninchen. ' + (st.goals.nt_zahm ? 'Sie kommen schon angehoppelt, wenn sie dich sehen.' : hasAct('ngruen', 'kaninchen', d) ? 'Sie mümmeln noch am Löwenzahn.' : 'Noch sind sie etwas scheu.') + ' Ihr Mist macht den Kompost reich.' + (nutzLucke(d) > RUNDE.satt ? ' Heu und Wasser sind knapp.' : ''),
   knoepfe: (o, d) => [['ngruen', 'Grünfutter geben', !gruenNein(d), gruenNein(d)]],
   tun(a, o) {
     if (a !== 'ngruen' || gruenNein(today())) return; CMD.act('ngruen', 'kaninchen'); if (gruenZahl() >= KANIN.zahm) goal('nt_zahm');
@@ -29692,7 +29700,7 @@ ACT.suche = (q0) => {
   dlg.classList.add('suche'); $('#suIn').focus();
 };
 suchBtn.onclick = () => ACT.suche(); suchBtn.dataset.taste = /Mac|iP/.test(navigator.platform || '') ? '⌘K' : 'Strg+K';
-document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') { e.preventDefault(); if (tourI >= 0 || !suchBtn.offsetWidth) return; if (dlg.classList.contains('suche') && dlg.open) dlg.close(); else ACT.suche(); } });
+document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') { e.preventDefault(); if (tourI >= 0 || !suchBtn.offsetWidth) return; if (dlg.classList.contains('suche') && dlg.open) dlg.close(); else ACT.suche(); } else if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') && typeof undo === 'function' && typeof UNDO !== 'undefined' && UNDO.length) { e.preventDefault(); undo(); renderPanel(); toast('Letzter Schritt rückgängig gemacht.'); } });
 const hinwEl = $('#tipp'), MAUS = matchMedia('(hover:hover) and (pointer:fine)');
 const TIPMS = 450, TIPLANG = 550;
 let tipT = 0, tipBei = null, tipFest = '', tipZuletzt = '', tipLangBis = 0;

@@ -121,8 +121,8 @@ const nutzMale = (el) => el.querySelectorAll('[data-nb]').forEach((c) => { const
 const nutzInfo = (k) => {
   const S = NUTZ[k], D = nutzDef(k), w = nutzWarum(k), eta = w ? 0 : planEta({ k: 'stall', nutz: { k, x: 0, z: 0, b: S.start[0], t: S.start[1] }, steps: S.schritte });
   modal('<div class="kicker">Nutztiere</div><h2 id="dlgT">' + esc(D.rasse || S.n) + '</h2><div class="nKopf">' + nutzBild(k, 192) + '<p>' + esc(D.t) + '</p></div>' + S.regeln.map(([a, t]) => '<div class="act"><p><b>' + esc(a) + '</b><br>' + esc(t) + '</p></div>').join('') + '<h3>Bauen</h3>' + stepsHtml(S.schritte)
-    + '<div class="note">' + (w ? esc(w.charAt(0).toUpperCase() + w.slice(1)) + '.' : GARD.build ? esc(buildName(GARD.build)) + ' wird gerade gebaut. Du kannst den Stall mit „Danach bauen“ einreihen.' : eta ? 'Heute begonnen, fertig etwa am ' + fmt(eta) + '.' : 'Dieses Jahr wird der Bau nicht mehr fertig, er geht im neuen Jahr weiter.') + '</div><div class="btnrow"><button class="btn" data-x="go"' + (w ? ' disabled' : '') + '>' + (w ? 'Platz wählen' : bauKnopf('Platz wählen')) + '</button><button class="btn ghost" data-x="zur">Zurück</button></div>',
-  (el) => { nutzMale(el); el.querySelector('[data-x=go]').onclick = () => { dlgClose = null; dlg.close(); nutzPlaceStart(k); }; el.querySelector('[data-x=zur]').onclick = () => nutzDialog(); });
+    + '<div class="note">' + (w ? esc(w.charAt(0).toUpperCase() + w.slice(1)) + '.' : GARD.build ? esc(buildName(GARD.build)) + ' wird gerade gebaut. Du kannst den Stall mit „Danach bauen“ einreihen.' : eta ? 'Heute begonnen, fertig etwa am ' + fmt(eta) + '.' : 'Dieses Jahr wird der Bau nicht mehr fertig, er geht im neuen Jahr weiter.') + '</div><div class="btnrow"><button class="btn" data-x="go"' + (w ? ' disabled' : '') + '>' + (w ? 'Platz wählen' : bauKnopf('Platz wählen')) + '</button>' + (w && /Teich/i.test(w) && typeof pondDialog === 'function' ? '<button class="btn ghost" data-x="teich">Teich bauen</button>' : '') + '<button class="btn ghost" data-x="zur">Zurück</button></div>',
+  (el) => { nutzMale(el); el.querySelector('[data-x=go]').onclick = () => { dlgClose = null; dlg.close(); nutzPlaceStart(k); }; const tb = el.querySelector('[data-x=teich]'); if (tb) tb.onclick = () => { dlgClose = null; dlg.close(); pondDialog(); }; el.querySelector('[data-x=zur]').onclick = () => nutzDialog(); });
 };
 const nutzDialog = () => {
   const A = nutzArten(), n = nutzAlle().length;
@@ -150,7 +150,7 @@ const nutzHerdeDialog = (k) => {
     el.querySelectorAll('[data-nx]').forEach((b) => { b.onclick = (e) => { e.preventDefault(); pushUndo(); const T = nutzVon(k).tiere, a = T[+b.dataset.nx]; CMD.nutzSet(k, { tiere: T.filter((x) => x !== a) }); neu(); toast(a.n + ' zieht zu einem Hof in der Nachbarschaft.', () => { undo(); renderPanel(); if (dlg.open) neu(); }); }; });
     const p = el.querySelector('[data-np]'); if (p) p.onclick = () => { const T = nutzVon(k).tiere, F = (D.farben || [0]).length, nm = nutzNamen(k, 1, T.map((a) => a.n))[0]; CMD.nutzSet(k, { tiere: T.concat([{ n: nm, f: T.length % F, y: st.year }]) }); neu(); toast(nm + ' ist eingezogen.'); };
     el.querySelector('[data-nm]').onclick = () => { dlgClose = null; dlg.close(); nutzPlaceStart(k); };
-    el.querySelector('[data-nw]').onclick = () => { dlgClose = null; dlg.close(); CMD.nutzWeg(k); undoToast((S.weg || 'Die Tiere ziehen auf einen Hof in der Nachbarschaft.') + ' ' + (S.bau || 'Das Gehege') + ' ist abgebaut.'); renderPanel(); };
+    const nw = el.querySelector('[data-nw]'); let nwArm = false; nw.onclick = () => { if (!nwArm) { nwArm = true; nw.textContent = 'Wirklich abgeben?'; return; } dlgClose = null; dlg.close(); CMD.nutzWeg(k); undoToast((S.weg || 'Die Tiere ziehen auf einen Hof in der Nachbarschaft.') + ' ' + (S.bau || 'Das Gehege') + ' ist abgebaut.'); renderPanel(); };
     if (M.bind) M.bind(el, o, neu);
   });
 };
@@ -158,8 +158,8 @@ const nutzHerdeDialog = (k) => {
 const nutzHitM = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
 Object.keys(NUTZ).forEach((k) => {
   OBJX.push({ k: 'nutz_' + k, mesh: () => (nutzVon(k) ? nutzG.children.find((G) => G.userData.nutz === k) || null : null),
-    def: () => { const o = nutzVon(k), d = today(); return o ? { t: NUTZ[k].n, i: NMENU[k].lage(o, d), a: (NUTZ[k].ohneRunde ? [] : [['nrunde', hasAct('nrunde', 'alle', d) ? 'Heute schon versorgt' : 'Stallrunde machen', !hasAct('nrunde', 'alle', d)]]).concat(NMENU[k].knoepfe(o, d).filter(Boolean), [['nherde', NUTZ[k].herdeN || 'Herde ansehen', true]]) } : null; },
-    run: (a) => { objClose(); if (a === 'nrunde') nutzRundeZeigen(); else if (a === 'nherde') nutzHerdeDialog(k); else NMENU[k].tun(a, nutzVon(k)); renderPanel(); } });
+    def: () => { const o = nutzVon(k), d = today(); return o ? { t: NUTZ[k].n, i: NMENU[k].lage(o, d), a: (NUTZ[k].ohneRunde ? [] : [['nrunde', hasAct('nrunde', 'alle', d) ? 'Heute schon versorgt' : 'Stallrunde machen', !hasAct('nrunde', 'alle', d)]]).concat(NMENU[k].knoepfe(o, d).filter(Boolean), [['nmove', 'Verschieben', true], ['nherde', NUTZ[k].herdeN || 'Herde ansehen', true]]) } : null; },
+    run: (a) => { objClose(); if (a === 'nrunde') nutzRundeZeigen(); else if (a === 'nmove') nutzPlaceStart(k); else if (a === 'nherde') nutzHerdeDialog(k); else NMENU[k].tun(a, nutzVon(k)); renderPanel(); } });
   if (NUTZ[k].zahl) for (let i = 0; i < NUTZ[k].zahl[1]; i++) OBJX.push({ k: 'ntier_' + k + '_' + i, mesh: () => { const P = NHERDE[k] && NHERDE[k].t[i]; return P && P.m.visible ? P.m : null; },
     def: () => { const o = nutzVon(k), a = o && o.tiere[i]; if (!a) return null; const alt = st.year - a.y; return { t: a.n, i: nutzDef(k).rasse + (alt < 1 ? ', dieses Jahr eingezogen.' : alt === 1 ? ', seit einem Jahr da.' : ', seit ' + alt + ' Jahren da.') + ' ' + (nutzLucke(today()) > RUNDE.satt ? 'Schaut ein bisschen vorwurfsvoll.' : 'Gut gelaunt.'), a: [['nstr', 'Streicheln', true], ['nherde', NUTZ[k].herdeN || 'Herde ansehen', true]] }; },
     run: (a) => { objClose(); if (a === 'nstr') nutzStreicheln(k, i); else nutzHerdeDialog(k); } });

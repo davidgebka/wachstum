@@ -387,6 +387,10 @@ const openDekoObj = (id) => {
           if (cur.tree) acts.push(['dtree:', 'Bäumchen entfernen', true]);
         }
         if (cur.k === 'casita' && isCozy()) acts.push(['dcasita', 'Hinsetzen', true]);
+        if (isCozy() && typeof TISCHE !== 'undefined' && TISCHE.includes(cur.k)) {
+          const stuhl = dekoList().filter((o) => (SITZBANK.includes(o.k) || o.k === 'plastikstuhl' || o.k === 'monobloc') && Math.hypot(o.x - cur.x, o.z - cur.z) < 2.2 && dekoSitz(o)).sort((a, b) => Math.hypot(a.x - cur.x, a.z - cur.z) - Math.hypot(b.x - cur.x, b.z - cur.z))[0];
+          if (stuhl) acts.push(['dtisch:' + stuhl.id, 'Hinsetzen', true]);
+        }
         acts.push(['drot', 'Drehen', true], ['dmove', 'Verschieben', true], ['ddel', 'Abbauen', true], ['dcat', 'Anderes aufstellen', true]);
         const curTree = cur.tree && typeof OBST !== 'undefined' && OBST[cur.tree] ? ' · Bepflanzt mit ' + OBST[cur.tree].n + '.' : '';
         const casInfo = cur.k === 'casita' ? ' Schützt vor Regen und Sonne, das Blechdach sammelt Regenwasser für die Fässer. Abends brennt Licht auf der Veranda.' : '';
@@ -395,6 +399,7 @@ const openDekoObj = (id) => {
       },
       run: (a) => {
         const cur = dekoById(id); if (!cur) return;
+        if (a.startsWith('dtisch:')) { objClose(); if (!CMD.sitz(+a.slice(7))) toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dsit') { objClose(); if (!CMD.sitz(id)) toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dcasita') { objClose(); const s = typeof RASTSPOT !== 'undefined' && RASTSPOT.casita ? RASTSPOT.casita() : null; if (s && typeof figDo === 'function') figDo(s, 'idle', sayV('deko'), heart); else toast('Gerade kommt die Figur dort nicht hin.'); return; }
         if (a === 'dspass') { objClose(); if (!CMD.spass('dusche')) toast('Gerade kommt die Figur dort nicht hin.'); return; }
