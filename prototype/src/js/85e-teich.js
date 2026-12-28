@@ -49,7 +49,7 @@ const flyTex = (f) => hiTex(48, 32, (g) => {
 });
 const PTEX = {}; const ptex = (k, mk) => PTEX[k] || (PTEX[k] = mk());
 POND3.forEach((T) => { T.frog = mkFlat(0.16, 0.12); T.flies = [mkFlat(0.14, 0.09), mkFlat(0.14, 0.09)]; });
-const pondRipple = (x, z, big, p) => { p = p || GARD.pond; const T = teichPlatz(teichId(p)); if (!T.G) return; const m = new THREE.Mesh(TPG.ring, T.rm); m.rotation.x = -Math.PI / 2; m.position.set(x - p.x, 0.017, z - p.z); m.userData.t0 = performance.now(); m.userData.big = big ? 1.6 : 1; m.renderOrder = 3; T.G.add(m); T.rip.push(m); };
+const pondRipple = (x, z, big, p) => { p = p || GARD.pond; const T = teichPlatz(teichId(p)); if (!T.G) return; const [w, dd] = pondWD(p), lx = x - p.x, lz = z - p.z, e = Math.hypot(lx / (w * 0.5 || 1), lz / (dd * 0.5 || 1)), maxR = Math.max(0.03, (1 - Math.min(0.95, e)) * Math.min(w, dd) * 0.45); const m = new THREE.Mesh(TPG.ring, T.rm); m.rotation.x = -Math.PI / 2; m.position.set(lx, 0.017, lz); m.userData.t0 = performance.now(); m.userData.big = big ? 1.6 : 1; m.userData.maxR = maxR; m.renderOrder = 3; T.G.add(m); T.rip.push(m); };
 const pondWarm = (d) => WX.tmax[d] > 12 && d > seas('teichWarmVon') && d < seas('teichWarmBis');
 const animPond = (t, dt) => {
   const ts = teiche();
@@ -75,8 +75,8 @@ const animTeich = (T, p, nr, t, dt) => {
     if (L > 0.03) { m.position.x += dx / L * Math.min(sp, L); m.position.z += dz / L * Math.min(sp, L); m.rotation.z = -Math.atan2(dz, dx); }
     // im Becken halten
     const ex = m.position.x / (w * 0.4), ez = m.position.z / (dd * 0.4), e = Math.hypot(ex, ez); if (e > 1) { m.position.x /= e; m.position.z /= e; F.a += Math.PI * 0.7; } });
-  // Ringe auf dem Wasser
-  T.rip = T.rip.filter((m) => { const k = (t - m.userData.t0) / 1400; if (k > 1) { T.G.remove(m); return false; } m.scale.setScalar(0.03 + 0.16 * k * m.userData.big); T.rm.opacity = 0.6 * (1 - k); return true; });
+  // Ringe auf dem Wasser (nie größer als der Abstand zum Ufer)
+  T.rip = T.rip.filter((m) => { const k = (t - m.userData.t0) / 1400; if (k > 1) { T.G.remove(m); return false; } const rMax = m.userData.maxR || Math.min(w, dd) * 0.35; m.scale.setScalar(Math.min(rMax, 0.03 + 0.16 * k * m.userData.big)); T.rm.opacity = 0.6 * (1 - k); return true; });
   if (!REDUCE && !ice && Math.random() < dt * (WX.rain[q] > 1 ? 2.5 : 0.25)) pondRipple(p.x + (Math.random() - 0.5) * w * 0.6, p.z + (Math.random() - 0.5) * dd * 0.6, false, p);
   // Frosch am Ufer (Naturteich, warme Tage), ab und zu ein Sprung ins Wasser; quakt abends im Frühling
   const amph = pondAmph(d, p), pondFrog = T.frog, frog = amph > 0.2 && pondWarm(q) && isCozy();

@@ -190,7 +190,7 @@ const NATIV_PUP = (() => {
       g.beginPath(); g.moveTo(cx - cBot + 0.8 + sx, yb - 0.3); g.lineTo(cx - cBot + 2.4 + sx, yb - 7.4);
       g.lineTo(cx + cBot - 2.4 + sx, yb - 7.4); g.lineTo(cx + cBot - 0.8 + sx, yb - 0.3); g.closePath(); g.fill();
     } else if (hat === 'sonne') {
-      const col = lt(P.cream, 0.18), yb = hy - 14.5;
+      const col = lt(P.cream, 0.18), yb = hy - 10.5;
       const bw = isSide ? 41 : 46, cBot = isSide ? 21 : 23;
       g.fillStyle = dk(col, 0.14); g.beginPath(); g.ellipse(cx + sx, yb + 1.8, bw, isSide ? 5.5 : 6.8, isSide ? -0.06 : -0.03, 0, Math.PI * 2); g.fill();
       g.fillStyle = col; g.beginPath(); g.ellipse(cx + sx, yb, bw - 1, isSide ? 4.8 : 5.8, isSide ? -0.06 : -0.03, 0, Math.PI * 2); g.fill();

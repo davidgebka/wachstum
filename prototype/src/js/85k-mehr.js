@@ -25,9 +25,9 @@ const bauenItems = () => {
       teiche().length < TEICHMAX && GIBT.teich && darf('teich') ? [GARD.pond ? 'Weiteren Teich anlegen' : 'Teich anlegen', GARD.pond ? teiche().length + ' von ' + TEICHMAX + ' · Frösche und Goldfische vertragen sich nur in getrennten Teichen' : 'Frösche, Libellen und kühles Mikroklima', run(() => pondDialog())] : null,
       STR ? ['Samenbombe werfen', bombNein(d) || 'Blumen für den kahlen Streifen am Zaun, sie locken Bestäuber an', run(() => bombWerfen()), !!bombNein(d)] : null,
       !GARD.bath ? ['Wasserschale aufstellen', 'Tränke für Vögel und Insekten', run(() => bathPlaceStart())] : null,
-      GIBT.igel && darf('natur') && !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => CMD.pile())] : null,
-      !GARD.nest && GIBT.nest && darf('natur') ? ['Nistkasten aufhängen', 'Für ' + rolePl('laus') + ' gegen Raupen und Blattläuse', run(() => (GARD.ups && GARD.ups.bench && OBJRUN.craftNest && !GARD.build ? OBJRUN.craftNest() : CMD.nest()))] : null,
-      !GARD.feeder ? GIBT.futterhaus && darf('natur') && ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => CMD.feeder())] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => CMD.feed())] : null),
+      GIBT.igel && darf('natur') && !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => { CMD.pile(); toast('Laubhaufen im Garten angelegt.'); if (GARD.pile && isCozy()) figDo(GARD.pile, 'kneel', null, heart); })] : null,
+      !GARD.nest && GIBT.nest && darf('natur') ? ['Nistkasten aufhängen', 'Für ' + rolePl('laus') + ' gegen Raupen und Blattläuse', run(() => { if (GARD.ups && GARD.ups.bench && OBJRUN.craftNest && !GARD.build) { OBJRUN.craftNest(); return; } CMD.nest(); const t = typeof nestTree === 'function' ? nestTree() : null; toast(t ? 'Nistkasten am ' + OBST[t.art].baum + ' aufgehängt.' : 'Nistkasten aufgehängt.'); if (isCozy() && t) figDo(treeSpot(t), 'reach', null, heart); })] : null,
+      !GARD.feeder ? GIBT.futterhaus && darf('natur') && ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => { CMD.feeder(); toast('Futterhaus aufgehängt.'); if (GARD.feeder && isCozy()) figDo(GARD.feeder, 'reach', null, heart); })] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => { CMD.feed(); toast('Futterhaus nachgefüllt.'); if (GARD.feeder && isCozy()) figDo(GARD.feeder, 'reach', null, heart); })] : null),
       !GARD.scare && darf('natur') ? ['Vogelscheuche aufstellen', GIBT.nest ? 'Schützt reife Erdbeeren vor Vögeln' : 'Hält Vögel von der reifen Ernte fern', run(() => (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) && OBJRUN.craftScare && !GARD.build ? OBJRUN.craftScare() : scarePlaceStart()))] : null
     ].filter(Boolean)],
     nutzArten().length && darf('nutz') ? ['Nutztiere', nutzItems(run)] : null,
@@ -50,7 +50,7 @@ const bauenItems = () => {
       dekoList().length ? ['Aufgestelltes ansehen', dekoList().length + ' von ' + DEKO_MAX + ' Teilen stehen im Garten, hier auch abbauen', run(() => dekoDialog())] : null,
       hasLawn() && !FIG.mow ? [WTXT().tun, WTXT().info, run(() => { startMow(); })] : null
     ].filter(Boolean))],
-    fehltHier().length ? ['Gibt es hier nicht', fehltHier().map(([n, t]) => [n, 'Gesperrt: ' + t, () => {}, true])] : null
+    null
   ].filter(Boolean);
 };
 // Ein flacher Katalog (R2-4.5): im selben Blatt rechts (bzw. unten am Handy) wie Aufgaben, Garten, Bücher und Zeit

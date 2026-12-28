@@ -71,8 +71,8 @@ if (REGEN_SCHLEIER) stageEl.insertBefore(rainWash, bgHills ? bgHills.nextSibling
 const eveSky = document.createElement('div'); eveSky.id = 'eveSky';
 if (ABEND_DEKO) {
   let s = 1337, r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, stars = '';
-  for (let i = 0; i < 42; i++) { const x = (20 + r() * 960).toFixed(1), y = (12 + r() * 210).toFixed(1), rr = (0.9 + r() * 1.6).toFixed(1), op = (0.4 + r() * 0.5).toFixed(2); stars += '<circle cx="' + x + '" cy="' + y + '" r="' + rr + '" fill="#f6ecd1" opacity="' + op + '"/>'; }
-  eveSky.innerHTML = '<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + stars + '<circle cx="650" cy="88" r="44" fill="#f6ecd1" opacity=".13"/><circle cx="650" cy="88" r="22" fill="#f6ecd1" opacity=".94"/></svg>';
+  for (let i = 0; i < 42; i++) { const x = (20 + r() * 960).toFixed(1), y = (12 + r() * 210).toFixed(1), rr = (0.9 + r() * 1.6).toFixed(1), op = (0.4 + r() * 0.5).toFixed(2); stars += '<circle cx="' + x + '" cy="' + y + '" r="' + rr + '" fill="' + TOPF.papier + '" opacity="' + op + '"/>'; }
+  eveSky.innerHTML = '<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + stars + '<circle cx="650" cy="88" r="44" fill="' + TOPF.papier + '" opacity=".13"/><circle cx="650" cy="88" r="22" fill="' + TOPF.papier + '" opacity=".94"/></svg>';
 }
 // Polarlicht am Abendhimmel (REG.scene.polarlicht = [von, bis] als Gartentage über den Jahreswechsel): nur bei klarem Himmel
 const polarG = (() => { const P = (REG.scene || {}).polarlicht, svg = eveSky.querySelector('svg'); if (!P || !svg) return null;
@@ -105,7 +105,7 @@ const glowTex = (() => { const c = document.createElement('canvas'); c.width = c
 const winGlowSp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: MOESC.lichtWarm, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
 winGlowSp.scale.setScalar(0.95); scene.add(winGlowSp);
 const fireflies = ABEND_DEKO ? Array.from({ length: 14 }, (_, i) => {
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: '#ffe57f', blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: TOPF.stroh, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
   sp.scale.setScalar(0.11 + (i % 3) * 0.03);
   sp.userData = { u: (i * 0.618) % 1, v: (i * 0.381 + 0.17) % 1, h: 0.25 + (i % 5) * 0.18, ph: i * 1.7, sp: 0.7 + (i % 4) * 0.25 };
   sp.visible = false; scene.add(sp); return sp;
