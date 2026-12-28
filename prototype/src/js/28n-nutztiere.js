@@ -19,7 +19,7 @@ const nutzStellen = () => nutzAlle().concat(nutzBau() || []); // auch die Bauste
 const nutzIn = (x, z, m) => nutzStellen().some((o) => Math.abs(x - o.x) < o.b / 2 + m && Math.abs(z - o.z) < o.t / 2 + m);
 const nutzTagNr = (y, d) => y * 366 + d;
 const nutzDa = (o, d) => nutzTagNr(st.year, d) >= nutzTagNr(o.y, o.d);
-const nutzNamen = (k, n, ohne) => { const N = nutzDef(k).namen, frei = N.filter((x) => !(ohne || []).includes(x)), o = []; for (let i = 0; i < n; i++) o.push(frei[i % Math.max(1, frei.length)] || N[i % N.length]); return o; };
+const nutzNamen = (k, n, ohne) => { const N = nutzDef(k).namen, pool = N.filter((x) => !(ohne || []).includes(x)); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; } const o = []; for (let i = 0; i < n; i++) o.push(pool[i % Math.max(1, pool.length)] || N[i % N.length]); return o; };
 const sanNutzEins = (o) => {
   if (!o || typeof o !== 'object' || !nutzDef(o.k)) return null;
   const S = NUTZ[o.k], r2 = (v) => Math.round(v * 100) / 100;
