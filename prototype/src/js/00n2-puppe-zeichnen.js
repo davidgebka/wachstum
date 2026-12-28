@@ -501,26 +501,28 @@ const NATIV_PUP = (() => {
       g.globalAlpha = 1;
     }
     if (voll || hat('kinn') || hat('oberlippe') || hat('wangen')) {
+      const q = c.angle === 'q', lS = q ? 1.04 : 1, rS = q ? 0.58 : 1;
       if (voll) {
-        g.fillStyle = colD; g.beginPath(); g.moveTo(mx - 19 * mw, my - 7);
-        g.bezierCurveTo(mx - 22 * mw, my + 10, mx - 12 * mw, my + 19, mx, my + 20);
-        g.bezierCurveTo(mx + 12 * mw, my + 19, mx + 22 * mw, my + 10, mx + 19 * mw, my - 7);
-        g.quadraticCurveTo(mx + 12 * mw, my + 1, mx, my); g.quadraticCurveTo(mx - 12 * mw, my + 1, mx - 19 * mw, my - 7); g.closePath(); g.fill();
-        g.fillStyle = col; g.beginPath(); g.ellipse(mx, my + 8, 10 * mw, 7, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = colD; g.beginPath(); g.moveTo(mx - 19 * mw * lS, my - 7);
+        g.bezierCurveTo(mx - 22 * mw * lS, my + 10, mx - 12 * mw * lS, my + 19, mx, my + 20);
+        g.bezierCurveTo(mx + 12 * mw * rS, my + 19, mx + 22 * mw * rS, my + 10, mx + 19 * mw * rS, my - 7);
+        g.quadraticCurveTo(mx + 12 * mw * rS, my + 1, mx, my); g.quadraticCurveTo(mx - 12 * mw * lS, my + 1, mx - 19 * mw * lS, my - 7); g.closePath(); g.fill();
+        g.fillStyle = col; g.beginPath(); g.ellipse(mx - (q ? 2 : 0), my + 8, 10 * mw * (q ? 0.85 : 1), 7, 0, 0, Math.PI * 2); g.fill();
       }
       else if (hat('wangen')) [-1, 1].forEach((s) => {
-        g.fillStyle = colD; g.beginPath(); g.moveTo(mx + s * 19 * mw, my - 7); g.bezierCurveTo(mx + s * 22 * mw, my + 4, mx + s * 18 * mw, my + 13, mx + s * 10 * mw, my + 16.5);
-        g.quadraticCurveTo(mx + s * 9 * mw, my + 8, mx + s * 13 * mw, my + 1); g.quadraticCurveTo(mx + s * 16 * mw, my - 1, mx + s * 19 * mw, my - 7); g.closePath(); g.fill();
+        const sc = s < 0 ? lS : rS;
+        g.fillStyle = colD; g.beginPath(); g.moveTo(mx + s * 19 * mw * sc, my - 7); g.bezierCurveTo(mx + s * 22 * mw * sc, my + 4, mx + s * 18 * mw * sc, my + 13, mx + s * 10 * mw * sc, my + 16.5);
+        g.quadraticCurveTo(mx + s * 9 * mw * sc, my + 8, mx + s * 13 * mw * sc, my + 1); g.quadraticCurveTo(mx + s * 16 * mw * sc, my - 1, mx + s * 19 * mw * sc, my - 7); g.closePath(); g.fill();
       });
       if (hat('kinn') && !voll) {
-        g.fillStyle = colD; g.beginPath(); g.moveTo(mx - 6.5 * mw, my + 3); g.quadraticCurveTo(mx, my + 14, mx + 6.5 * mw, my + 3); g.closePath(); g.fill();
+        g.fillStyle = colD; g.beginPath(); g.moveTo(mx - 6.5 * mw * lS, my + 3); g.quadraticCurveTo(mx, my + 14, mx + 6.5 * mw * rS, my + 3); g.closePath(); g.fill();
       }
       if (!hat('oberlippe')) return;
       g.fillStyle = col; g.beginPath();
-      g.moveTo(mx, my - 3.6); g.bezierCurveTo(mx - 4 * mw, my - 5.5, mx - 11 * mw, my - 3.5, mx - 11.5 * mw, my + 1.2);
-      g.quadraticCurveTo(mx - 6 * mw, my + 0.6, mx, my - 1.2);
-      g.quadraticCurveTo(mx + 6 * mw, my + 0.6, mx + 11.5 * mw, my + 1.2);
-      g.bezierCurveTo(mx + 11 * mw, my - 3.5, mx + 4 * mw, my - 5.5, mx, my - 3.6); g.closePath(); g.fill();
+      g.moveTo(mx, my - 3.6); g.bezierCurveTo(mx - 4 * mw * lS, my - 5.5, mx - 11 * mw * lS, my - 3.5, mx - 11.5 * mw * lS, my + 1.2);
+      g.quadraticCurveTo(mx - 6 * mw * lS, my + 0.6, mx, my - 1.2);
+      g.quadraticCurveTo(mx + 6 * mw * rS, my + 0.6, mx + 11.5 * mw * rS, my + 1.2);
+      g.bezierCurveTo(mx + 11 * mw * rS, my - 3.5, mx + 4 * mw * rS, my - 5.5, mx, my - 3.6); g.closePath(); g.fill();
     }
   };
 
