@@ -141,11 +141,27 @@ const umgBahnBuild = () => {
   // Kompostkiste in der Nordostecke (neben der Laube)
   T.kasten(0.76, 0.52, 0.76, F.holz + '|0.86', nx + 1.18, 0.26, zN + 0.88);
   T.kasten(0.64, 0.48, 0.64, sn ? F.schnee + '|0.94' : F.dunkelholz + '|0.92', nx + 1.18, 0.28, zN + 0.88);
-  // Niedriger Holzzaun am Westrand des Nachbargartens
-  for (let i = 0; i <= 4; i++) {
-    T.kasten(0.07, 0.58, 0.07, F.holz + '|0.84', nx - 2.1, 0.29, zN + 0.2 + i * (L.d - 0.4) / 4);
-  }
-  [0.2, 0.42].forEach((ry) => T.kasten(0.04, 0.05, L.d - 0.4, F.holz + '|0.84', nx - 2.1, ry, L.z));
+  // Jägerzaun (passend zum Nordzaun): zwischen eigenem und Nachbargarten + am Nordrand des Nachbarn zur Bahn; Westrand bleibt offen
+  const jaeger = (ax, az, bx, bz) => {
+    const dx = bx - ax, dz = bz - az, len = Math.hypot(dx, dz), ang = Math.atan2(-dz, dx), ux = dx / len, uz = dz / len;
+    const h = 0.72, nP = Math.max(2, Math.round(len / 1.6));
+    for (let i = 0; i <= nP; i++) {
+      const u = len * i / nP, px = ax + ux * u, pz = az + uz * u;
+      T.kasten(0.075, h + 0.08, 0.075, F.holz, px, h / 2 + 0.04, pz, 0, ang, 0);
+      T.kasten(0.095, 0.03, 0.095, F.holz, px, h + 0.095, pz, 0, ang, 0);
+    }
+    [0.2, 0.56].forEach((y) => T.kasten(len, 0.05, 0.035, F.holz, (ax + bx) / 2, y, (az + bz) / 2, 0, ang, 0));
+    const pSp = 0.24, nS = Math.floor(len / pSp);
+    for (let i = 0; i <= nS; i++) {
+      const u = i * pSp + (len - nS * pSp) / 2;
+      if (u <= 0.08 || u >= len - 0.08) continue;
+      [0.48, -0.48].forEach((azR) =>
+        T.kasten(0.042, h * 1.06, 0.02, F.holz, ax + ux * u, h * 0.5, az + uz * u, 0, ang, azR)
+      );
+    }
+  };
+  jaeger(x0 - 0.12, zN - 0.04, x0 - 0.12, zS - 0.06); // Trennzaun zwischen unserem Garten und Nachbargarten
+  jaeger(px0 + 0.6, zN - 0.04, x0 - 0.12, zN - 0.04); // Nordzaun des Nachbarn zur Bahnlinie
   T.fertig(); umgSchatten(umgG);
 
   // Dezenter Regionalzug (Lok + 2 Wagen), fährt ruhig alle ~70 s vorbei

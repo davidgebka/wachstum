@@ -138,7 +138,7 @@ aside{background:var(--panel);border-left:1.5px solid var(--rand);display:flex;f
 #coach #coachX{border-color:transparent;background:none;color:var(--mute);padding:0 6px;text-decoration:underline;text-underline-offset:3px}
 .tourFrage{display:block;margin:12px 0 6px;color:var(--ink);font-size:var(--s-gross)}
 #coachX i{font-style:normal}#coachX i+i{display:none}
-#figZeig{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;padding:0;border:3px solid var(--fokus);border-radius:var(--e-rund);background:transparent;animation:coachP 1.4s ease-in-out infinite;z-index:5}
+#figZeig{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;padding:0;border:0;border-radius:var(--e-rund);background:transparent;animation:none;z-index:5}
 #figZeig[hidden]{display:none}
 body:has(#figZeig:not([hidden])) .bedLbl{opacity:.25;pointer-events:none}
 #coach button{height:32px;padding:0 12px;border-radius:var(--e-knopf);border:1.5px solid var(--rand);background:var(--knopf);color:var(--ink);font-weight:800;font-size:var(--s-neben)}
@@ -13846,8 +13846,12 @@ const buildGround = () => {
   clearG(groundG); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; LAWN.z = -0.2;
   const schicht = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].bodenSchichten);
   const sh = rrect(LAWN.w, LAWN.d, LAWN.r);
+  const hatSockel = !KAN && !!(GEL.umgebung || GEL.strasse || (GEL.bach && !GEL.terrasse) || (GEL.terrasse && !GEL.bach));
   if (KAN) kanalBoden(groundG);
-  else if (schicht) {
+  else if (hatSockel) {
+    const lawn = new THREE.Mesh(new THREE.PlaneGeometry(LAWN.w, LAWN.d), lawnMats[0]);
+    lawn.rotation.x = -Math.PI / 2; lawn.position.set(LAWN.x, 0, LAWN.z); lawn.receiveShadow = true; groundG.add(lawn);
+  } else if (schicht) {
     const cap = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false, curveSegments: 10 }), lawnMats);
     cap.rotation.x = -Math.PI / 2; cap.position.set(LAWN.x, -0.06, LAWN.z); groundG.add(cap);
     const mid = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelEnabled: false, curveSegments: 10 }), lawnMats[1]);
@@ -15304,10 +15308,26 @@ const umgBahnBuild = () => {
   );
   T.kasten(0.76, 0.52, 0.76, F.holz + '|0.86', nx + 1.18, 0.26, zN + 0.88);
   T.kasten(0.64, 0.48, 0.64, sn ? F.schnee + '|0.94' : F.dunkelholz + '|0.92', nx + 1.18, 0.28, zN + 0.88);
-  for (let i = 0; i <= 4; i++) {
-    T.kasten(0.07, 0.58, 0.07, F.holz + '|0.84', nx - 2.1, 0.29, zN + 0.2 + i * (L.d - 0.4) / 4);
-  }
-  [0.2, 0.42].forEach((ry) => T.kasten(0.04, 0.05, L.d - 0.4, F.holz + '|0.84', nx - 2.1, ry, L.z));
+  const jaeger = (ax, az, bx, bz) => {
+    const dx = bx - ax, dz = bz - az, len = Math.hypot(dx, dz), ang = Math.atan2(-dz, dx), ux = dx / len, uz = dz / len;
+    const h = 0.72, nP = Math.max(2, Math.round(len / 1.6));
+    for (let i = 0; i <= nP; i++) {
+      const u = len * i / nP, px = ax + ux * u, pz = az + uz * u;
+      T.kasten(0.075, h + 0.08, 0.075, F.holz, px, h / 2 + 0.04, pz, 0, ang, 0);
+      T.kasten(0.095, 0.03, 0.095, F.holz, px, h + 0.095, pz, 0, ang, 0);
+    }
+    [0.2, 0.56].forEach((y) => T.kasten(len, 0.05, 0.035, F.holz, (ax + bx) / 2, y, (az + bz) / 2, 0, ang, 0));
+    const pSp = 0.24, nS = Math.floor(len / pSp);
+    for (let i = 0; i <= nS; i++) {
+      const u = i * pSp + (len - nS * pSp) / 2;
+      if (u <= 0.08 || u >= len - 0.08) continue;
+      [0.48, -0.48].forEach((azR) =>
+        T.kasten(0.042, h * 1.06, 0.02, F.holz, ax + ux * u, h * 0.5, az + uz * u, 0, ang, azR)
+      );
+    }
+  };
+  jaeger(x0 - 0.12, zN - 0.04, x0 - 0.12, zS - 0.06); // Trennzaun zwischen unserem Garten und Nachbargarten
+  jaeger(px0 + 0.6, zN - 0.04, x0 - 0.12, zN - 0.04); // Nordzaun des Nachbarn zur Bahnlinie
   T.fertig(); umgSchatten(umgG);
 
   teileWeg(umgDynG);
@@ -24620,9 +24640,15 @@ ACT.land = () => landDialog();
 OBJRUN.land = () => landDialog();
 const LANDBILD = kat('LANDBILD', { brombeeren: { tupf: TOPF.tinte }, macchia: { tupf: TOPF.ocker }, bambusgras: { halm: 1 }, lavafeld: { lava: 1 }, insel: {} });
 const inselBild = (n) => {
-  const L = GARD.lawn, K = kanalPlan(), T = bauTeile(landG), F = STYLE.topf, x0 = L.w / 2, m = landDef().m, a = x0 + KAN.rand, b = a + KAN.streifen, z0 = K.streifen[0].z0, z1 = K.streifen[0].z1, zv = -0.2 - L.d / 2, mx = x0 + m / 2, r = kroneRnd(31);
-  T.kasten(m, 0.3, L.d, F[REG.farben.ui.wasser], mx, -KANT - 0.15, -0.2); T.kasten(m, KANT, KAN.ufer, TOPF[REG.farben.abstrakt.rasen] || F.ocker, mx, -KANT / 2 - 0.004, zv + KAN.ufer / 2);
-  const pf = kf(KANF.pfahl), ru = KANF.ruten.map(kf), nx = 7, nz = Math.round((z1 - z0) / 0.55), P = []; for (let i = 0; i <= nx; i++) P.push([a + (b - a) * i / nx, z0], [a + (b - a) * i / nx, z1]); for (let i = 1; i < nz; i++) P.push([a, z0 + (z1 - z0) * i / nz], [b, z0 + (z1 - z0) * i / nz]);
+  const L = GARD.lawn, K = kanalPlan(), T = bauTeile(landG), F = STYLE.topf, x0 = L.w / 2, m = landDef().m, a = x0 + KAN.rand, b = a + KAN.streifen, z0 = K.streifen[0].z0, z1 = K.streifen[0].z1, zv = -0.2 - L.d / 2, r = kroneRnd(31);
+  const uC = TOPF[REG.farben.abstrakt.rasen] || F.ocker, uW = m + 0.35, uX = x0 + (m - 0.35) / 2, uZ = zv + KAN.ufer / 2, uS = kf(KANF.ruten[0] || 'terrakotta');
+  T.kasten(uW, 0.07, KAN.ufer, uC, uX, -0.035, uZ);
+  T.kasten(uW, KANT + 0.05, KAN.ufer, uS, uX, -0.07 - (KANT + 0.05) / 2, uZ);
+  const pf = kf(KANF.pfahl), ru = KANF.ruten.map(kf);
+  const uLen = m, uN = Math.max(1, Math.round(uLen / 0.5)), uzE = zv + KAN.ufer + 0.02;
+  for (let i = 0; i <= uN; i++) { const ux = x0 + uLen * i / uN, h = KANT + 0.1 + r() * 0.1; T.rund(0.04, 0.05, h, 6, pf, ux, h / 2 - KANT - 0.02, uzE); }
+  for (let i = 0; i < uN; i++) for (let k = 0; k < 4; k++) { const ux = x0 + uLen * (i + 0.5) / uN, s = (i + k) % 2 ? 0.02 : -0.02; T.kasten(uLen / uN + 0.03, 0.096, 0.045, ru[(KANF.muster ? Math.abs((i % 6) - 3) + k : i + k) % ru.length], ux, -KANT + 0.06 + k * 0.095, uzE + s); }
+  const nx = 7, nz = Math.round((z1 - z0) / 0.55), P = []; for (let i = 0; i <= nx; i++) P.push([a + (b - a) * i / nx, z0], [a + (b - a) * i / nx, z1]); for (let i = 1; i < nz; i++) P.push([a, z0 + (z1 - z0) * i / nz], [b, z0 + (z1 - z0) * i / nz]);
   P.forEach(([x, z], i) => { if (n || i % 3 === 0) { const h = 0.62 + r() * 0.12; T.rund(0.04, 0.05, h, 6, pf, x, h / 2 - KANT - 0.05, z); } });
   if (n) for (let k = 0; k < Math.min(4, 1 + n); k++) { [z0, z1].forEach((z) => T.kasten(b - a, 0.09, 0.05, ru[k % ru.length], (a + b) / 2, -KANT + 0.06 + k * 0.095, z)); [a, b].forEach((x) => T.kasten(0.05, 0.09, z1 - z0, ru[(k + 1) % ru.length], x, -KANT + 0.06 + k * 0.095, (z0 + z1) / 2)); }
   if (n > 1) for (let z = z0 + 0.1, i = 0; z < z1; z += 0.2, i++) T.kasten(b - a - 0.06, 0.06, 0.17, i % 2 ? F.stroh : F.oliv, (a + b) / 2, -KANT + 0.06 + (n > 2 ? 0 : 0.05), z); // Matte aus Rohr und Wasserpflanzen

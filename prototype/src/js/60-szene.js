@@ -49,8 +49,12 @@ const buildGround = () => {
   clearG(groundG); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; LAWN.z = -0.2;
   const schicht = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].bodenSchichten);
   const sh = rrect(LAWN.w, LAWN.d, LAWN.r);
+  const hatSockel = !KAN && !!(GEL.umgebung || GEL.strasse || (GEL.bach && !GEL.terrasse) || (GEL.terrasse && !GEL.bach));
   if (KAN) kanalBoden(groundG);
-  else if (schicht) {
+  else if (hatSockel) {
+    const lawn = new THREE.Mesh(new THREE.PlaneGeometry(LAWN.w, LAWN.d), lawnMats[0]);
+    lawn.rotation.x = -Math.PI / 2; lawn.position.set(LAWN.x, 0, LAWN.z); lawn.receiveShadow = true; groundG.add(lawn);
+  } else if (schicht) {
     const cap = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false, curveSegments: 10 }), lawnMats);
     cap.rotation.x = -Math.PI / 2; cap.position.set(LAWN.x, -0.06, LAWN.z); groundG.add(cap);
     const mid = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelEnabled: false, curveSegments: 10 }), lawnMats[1]);
