@@ -97,6 +97,16 @@ const landTick = () => {
     for (let v = -d / 2 + 0.3; v < d / 2; v += 0.32) T.kasten(w - 0.5, 0.05, 0.12, (F.lehm || F.holz) + '|0.82', cx, y + 0.012, cz + v); // geharkte Reihen
     if (hang && !REG.mauern) for (let k = 0; k < 4; k++) for (let x = -w / 2; x < w / 2; x += 0.5) T.kasten(0.47, 0.26, 0.34, k % 2 ? F.sand : F.papier, x + 0.25, y + 0.13 + k * 0.27, cz - d / 2 + 0.2); // neue Trockenmauer am Hang
   }
+  // Bestehende Bäume (z. B. 7 Olivenbäume auf der dritten Terrasse in Ligurien) schon vor dem Freilegen sichtbar zeigen
+  if (E.baum && E.baumN) {
+    const nb = Math.max(1, Math.min(10, E.baumN)), cCol = E.baum === 'olive' ? F.schiefer : F.waldgruen;
+    for (let i = 0; i < nb; i++) {
+      const tx = o ? cx + (r() - 0.5) * 0.6 : cx - w / 2 + 1.0 + i * (w - 2.0) / Math.max(1, nb - 1);
+      const tz = o ? cz - d / 2 + 1.0 + i * (d - 2.0) / Math.max(1, nb - 1) : cz - 0.4 + (i % 2 ? 0.55 : -0.35);
+      T.rund(0.08, 0.11, 0.95, 6, F.holz + '|0.86', tx, y + 0.46, tz);
+      T.geo(new THREE.DodecahedronGeometry(0.52, 0).scale(1.15, 0.85, 1.05), cCol + '|0.9', tx, y + 1.15, tz, 0, i * 1.1, 0);
+    }
+  }
   // Steintreppe hinauf zur Nordterrasse während der Erweiterung (n=2: Sockel, n=3: volle Stufen)
   if (hang && n >= 2) {
     const ty0 = GEL.terrasse ? GEL.terrasse.y : 0, stX = -0.15, stW = typeof TERR !== 'undefined' ? TERR.st : 1.1;
