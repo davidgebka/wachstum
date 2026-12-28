@@ -15173,6 +15173,7 @@ const bachRandBuild = () => {
         const cols = Math.max(2, Math.floor(pwP / 0.56)), rows = 2;
         for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
           const sx = px0P + (c + 0.5) * pwP / cols + (rnd() - 0.5) * 0.05;
+          if (Math.abs(sx - bx) < BACHB + 0.34) continue;
           const sz = zF + (r + 0.5) * innerD / rows + (rnd() - 0.5) * 0.04;
           const sh = 0.34 + rnd() * 0.07;
           T.geo(new THREE.ConeGeometry(0.145, sh, 6), (c + r) % 2 ? F.stroh : F.ocker + '|0.9', sx, baseY + sh * 0.48, sz, 0, rnd() * 6, 0);
@@ -15183,16 +15184,40 @@ const bachRandBuild = () => {
         const rows = pSt === 'spr' ? 4 : 5, h = pSt === 'spr' ? 0.13 : pSt === 'sum' ? 0.29 : 0.31;
         const cA = pSt === 'spr' ? F.maigruen : pSt === 'sum' ? F.blattgruen : F.ocker;
         const cB = pSt === 'spr' ? F.blattgruen : pSt === 'sum' ? F.maigruen : F.stroh;
-        for (let r = 0; r < rows; r++) {
-          const sz = zF + (r + 0.5) * innerD / rows;
-          const segW = Math.max(0.2, pwP - 0.06), stripH = h * (0.88 + rnd() * 0.2);
-          T.kasten(segW, stripH, pSt === 'spr' ? 0.045 : 0.075, (r + k) % 2 ? cA : cB, (px0P + px1P) / 2, baseY + stripH * 0.48, sz, (rnd() - 0.5) * 0.12, 0, pSt === 'aut' ? (rnd() - 0.5) * 0.14 : 0);
-        }
+        const segParts = (px0P < bx - BACHB - 0.26 && px1P > bx + BACHB + 0.26)
+          ? [[px0P, bx - BACHB - 0.24], [bx + BACHB + 0.24, px1P]]
+          : (px1P > bx - BACHB - 0.24 && px0P < bx + BACHB + 0.24 ? [] : [[px0P, px1P]]);
+        segParts.forEach(([sa, sb]) => {
+          const sw = sb - sa - 0.04; if (sw < 0.18) return;
+          for (let r = 0; r < rows; r++) {
+            const sz = zF + (r + 0.5) * innerD / rows;
+            const stripH = h * (0.88 + rnd() * 0.2);
+            T.kasten(sw, stripH, pSt === 'spr' ? 0.045 : 0.075, (r + k) % 2 ? cA : cB, (sa + sb) / 2, baseY + stripH * 0.48, sz, (rnd() - 0.5) * 0.12, 0, pSt === 'aut' ? (rnd() - 0.5) * 0.14 : 0);
+          }
+        });
       }
     }
   });
-  T.kasten(BACHB * 1.4, 0.04, 0.52, waterC, bx - 0.8, 0.005, zP0 + dT);
-  [-0.28, 0.28].forEach((ox) => T.kasten(0.07, 0.22, 0.1, F.dunkelholz + '|0.9', bx - 0.8 + ox, 0.04, zP0 + dT));
+  const sZ0 = rz - 0.1, sZ1 = pz1 - 0.08, sL = sZ1 - sZ0, sZC = (sZ0 + sZ1) / 2;
+  T.kasten(BACHB * 2.0, 0.055, sL, waterC, bx, 0.008, sZC);
+  [-BACHB - 0.08, BACHB + 0.08].forEach((ox) => T.kasten(0.11, 0.075, sL, sn ? F.schnee + '|0.9' : F.schiefer + '|0.88', bx + ox, 0.015, sZC));
+  [zP0 + 0.18, zP0 + dT + 0.18].forEach((wz) => {
+    [-BACHB - 0.12, BACHB + 0.12].forEach((ox) => T.kasten(0.07, 0.22, 0.09, F.dunkelholz + '|0.9', bx + ox, 0.05, wz));
+  });
+  if (GEL.veranda) {
+    const pxP = x0 - W + 0.82, pzP = z1 + 0.48, pH = 4.05;
+    T.rund(0.11, 0.13, 0.72, 8, F.schiefer + '|0.9', pxP, 0.34, pzP); // Betonsockel
+    T.rund(0.072, 0.098, pH, 8, F.dunkelholz + '|0.9', pxP, pH / 2 - 0.02, pzP); // Holzmast
+    T.kasten(0.95, 0.075, 0.075, F.dunkelholz + '|0.92', pxP, 3.62, pzP); // Querträger
+    [-0.36, 0, 0.36].forEach((ox) => T.rund(0.036, 0.04, 0.09, 8, F.papier + '|0.95', pxP + ox, 3.7, pzP)); // Isolatoren
+    T.rund(0.14, 0.14, 0.34, 9, F.schiefer + '|0.88', pxP + 0.18, 3.16, pzP + 0.04); // kleiner Trafo
+    const cWire = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(pxP + 0.36, 3.7, pzP),
+      new THREE.Vector3((pxP + x0 - 2.3) / 2, 2.88, (pzP + z1 - 0.9) / 2),
+      new THREE.Vector3(x0 - 2.3, 2.95, z1 - 0.9)
+    ]);
+    T.geo(new THREE.TubeGeometry(cWire, 14, 0.015, 5, false), F.tinte, 0, 0, 0);
+  }
   T.fertig();
   bachRandG.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; } });
 };
