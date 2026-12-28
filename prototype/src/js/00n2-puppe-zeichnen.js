@@ -718,7 +718,18 @@ const NATIV_PUP = (() => {
       const schr = U.zu === 'schraeg', T = STYLE.topf, wL = isSide ? 17 : tw + sch, wu = isSide ? 19 : unten + 2, tief2 = schr && !isBack ? 12 : 0;
       const kante = (q) => [[cx - wu, hem - q], [cx, hem + 4 - q, cx + wu, hem - q - tief2]]; const pfad = () => { g.beginPath(); g.moveTo(cx - (isSide ? 9 : 13), ty); if (schr && !isBack) g.quadraticCurveTo(cx, ty + 9, cx + (isSide ? 7 : 13), ty); else g.quadraticCurveTo(cx, ty + 5, cx + (isSide ? 7 : 13), ty); g.quadraticCurveTo(cx + wL, ty + 1, cx + wL, ty + 18); g.lineTo(cx + wu, hem - tief2); g.quadraticCurveTo(cx, hem + 4, cx - wu, hem); g.lineTo(cx - wL, ty + 18); g.quadraticCurveTo(cx - wL, ty + 1, cx - (isSide ? 9 : 13), ty); g.closePath(); };
       g.fillStyle = col; pfad(); g.fill(); pfad(); g.clip(); const b1 = palSnap(col === palSnap(T.zinnober) ? T.ocker : T.zinnober), b2 = palSnap(col === palSnap(T.meer) ? T.papier : T.meer); zug(5, b1, kante(3)); zug(2.4, b2, kante(8.5));
-      if (schr) { zug(1.2, D, [[cx + 9, ty + 4], [cx - 2, ty + 20, cx - 12, hem - 9]]); g.fillStyle = b1; g.beginPath(); g.ellipse(cx + (isSide ? 4 : 11), ty + 4, 5, 3.6, -0.4, 0, Math.PI * 2); g.fill(); } else if (!isBack) { zug(3, b1, [[cx - 13, ty + 0.5], [cx, ty + 7, cx + 13, ty + 0.5]]); g.fillStyle = b2; rrect(g, cx - 4, ty + 8, 8, 9, 1); g.fill(); }
+      if (schr) { zug(1.2, D, [[cx + 9, ty + 4], [cx - 2, ty + 20, cx - 12, hem - 9]]); g.fillStyle = b1; g.beginPath(); g.ellipse(cx + (isSide ? 4 : 11), ty + 4, 5, 3.6, -0.4, 0, Math.PI * 2); g.fill(); }
+      else if (c.over === 'schuerze' && !isBack) {
+        g.fillStyle = D; rrect(g, cx - wu + 1, by - 2, wu * 2 - 2, 4.2, 2); g.fill();
+        if (!isSide) {
+          tasche(cx - 14.5, by + 5, 10.5, 10);
+          tasche(cx + 4, by + 5, 10.5, 10);
+          g.save(); g.translate(cx + 10.5, by + 4.5); g.rotate(0.22);
+          g.fillStyle = T.holz; rrect(g, -2.1, -6.5, 4.2, 8.5, 1.5); g.fill();
+          g.restore();
+        }
+      }
+      else if (!isBack) { zug(3, b1, [[cx - 13, ty + 0.5], [cx, ty + 7, cx + 13, ty + 0.5]]); g.fillStyle = b2; rrect(g, cx - 4, ty + 8, 8, 9, 1); g.fill(); }
       g.restore(); return;
     }
     if (isSide) {

@@ -3,14 +3,33 @@ NBILD.ente = {
   w: 0.44, h: 0.52, zaun: 'steck', laut: [[340, 260, 0.09, 'sawtooth', 0.9], [330, 250, 0.09, 'sawtooth', 0.9], [320, 220, 0.14, 'sawtooth', 0.8]],
   zeichne(g, f, pose, i, D) { // aufrecht wie eine Flasche; im Wasser liegt der Leib waagrecht
     const [c0, c1, c2] = D.farben[f] || D.farben[0], leib = FT[c0], kopf = FT[c1], dk = nDunkel(leib, 0.16), bein = FT.ocker, sn = FT[c2 || 'ocker'], auge = FT.tinte;
-    if (pose === 'schwimm') { fP(g, leib, [[14, 78], [28, 88], [50, 84]]); g.fillStyle = leib; g.beginPath(); g.moveTo(22, 88); g.quadraticCurveTo(36, 72, 70, 78); g.quadraticCurveTo(92, 82, 90, 96); g.quadraticCurveTo(80, 104, 52, 104); g.quadraticCurveTo(26, 104, 22, 88); g.fill(); fE(g, 54, 89, 19, 8, dk, 0.1); fL(g, leib, 13, [[80, 90], [84, 62]]); fE(g, 86, 54, 11, 10, kopf); fP(g, sn, [[94, 49], [112, 57], [94, 60]]); fE(g, 89, 52, 1.9, 1.9, auge); fL(g, nHell(FT.meer, 0.5), 3, [[12, 105], [104, 105]]); return; }
+    if (pose === 'schwimm') {
+      fP(g, leib, [[14, 78], [28, 88], [50, 84]]);
+      g.fillStyle = leib; g.beginPath(); g.moveTo(22, 88); g.quadraticCurveTo(36, 72, 70, 78); g.quadraticCurveTo(92, 82, 90, 96); g.quadraticCurveTo(80, 104, 52, 104); g.quadraticCurveTo(26, 104, 22, 88); g.fill();
+      const wingL = nDunkel(leib, 0.24);
+      fE(g, 54, 89, 19, 8, dk, 0.1);
+      fE(g, 48, 91, 13, 5.2, wingL, 0.14);
+      fL(g, leib, 13, [[80, 90], [84, 62]]);
+      fE(g, 86, 54, 11, 10, kopf);
+      fP(g, sn, [[94, 49], [112, 57], [94, 60]]);
+      fL(g, nHell(sn, 0.28), 1.4, [[96, 51.5], [107, 56]]);
+      fE(g, 89, 52, 2.2, 2.4, auge); fE(g, 89.7, 51.1, 0.8, 0.8, FT.papier);
+      fL(g, nHell(FT.meer, 0.5), 3, [[12, 105], [104, 105]]);
+      return;
+    }
     const pick = pose === 'pick', ruh = pose === 'ruh', geh = pose === 'geh' ? [8, 0, -8, 0][i % 4] : 0, y0 = ruh ? 16 : 0, k = pose === 'geh' ? [2, 0, -2, 0][i % 4] : 0;
     if (!ruh) [[50, geh], [60, -geh]].forEach(([x, s]) => { fL(g, bein, 4.4, [[x, 88], [x + s, 103]]); fP(g, bein, [[x + s - 3, 102], [x + s + 12, 107], [x + s - 5, 107]]); });
     fP(g, leib, [[34, 78 + y0], [18, 90 + y0], [24, 96 + y0], [48, 92 + y0]]);
     g.fillStyle = leib; g.beginPath(); g.moveTo(30, 82 + y0); g.quadraticCurveTo(32, 54 + y0, 58 + k, 42 + y0); g.quadraticCurveTo(80 + k, 46 + y0, 76, 74 + y0); g.quadraticCurveTo(68, 96 + y0, 46, 95 + y0); g.quadraticCurveTo(32, 93 + y0, 30, 82 + y0); g.fill();
     const kx = pick ? 98 : 74 + k, ky = pick ? 88 : 14 + y0; g.strokeStyle = leib; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(64, 56 + y0); if (pick) g.quadraticCurveTo(92, 48, kx - 2, ky - 6); else g.quadraticCurveTo(72 + k, 36 + y0, kx, ky + 4); g.stroke();
-    fE(g, 50, 73 + y0, 11, 20, dk, 0.5); fE(g, kx + (pick ? 0 : 2), ky, 11, 9.5, kopf); fP(g, sn, pick ? [[kx + 1, ky + 7], [kx + 9, ky + 2], [kx + 12, ky + 19]] : [[kx + 9, ky - 4], [kx + 29, ky + 5], [kx + 9, ky + 6]]);
-    if (ruh && i) fL(g, auge, 1.8, [[kx + 3, ky], [kx + 8, ky]]); else fE(g, kx + 5, ky - 2, 1.9, 1.9, auge);
+    const wingL = nDunkel(leib, 0.24);
+    fE(g, 50, 73 + y0, 11, 20, dk, 0.5);
+    [[42, 74], [38, 80], [45, 84]].forEach(([fx, fy]) => fE(g, fx, fy + y0, 5.2, 7.2, wingL, 0.45));
+    fE(g, kx + (pick ? 0 : 2), ky, 11, 9.5, kopf);
+    fP(g, sn, pick ? [[kx + 1, ky + 7], [kx + 9, ky + 2], [kx + 12, ky + 19]] : [[kx + 9, ky - 4], [kx + 29, ky + 5], [kx + 9, ky + 6]]);
+    fL(g, nHell(sn, 0.28), 1.4, pick ? [[kx + 4, ky + 6], [kx + 10, ky + 14]] : [[kx + 11, ky - 1.5], [kx + 24, ky + 3.5]]);
+    if (ruh && i) fL(g, auge, 1.8, [[kx + 3, ky], [kx + 8, ky]]);
+    else { fE(g, kx + 5, ky - 2, 2.2, 2.4, auge); fE(g, kx + 5.7, ky - 2.9, 0.8, 0.8, FT.papier); }
   },
   stall(T, o, D) { // niedriges Haus mit breiter Rampe
     const F = FT, jp = D.stall === 'brett', wand = jp ? F.dunkelholz : F.waldgruen, rand = jp ? F.holz : F.papier, W = 0.86, L = 0.66, h = 0.44, y0 = 0.12;
