@@ -98,6 +98,12 @@ const NATIV_TIER = (() => {
       g.fillStyle = innerCol;
       g.fill(p2d(TIER_FORMEN.ears[E.inner]));
     }
+    if (kind === 'katze') {
+      g.fillStyle = lt(col, 0.25);
+      g.beginPath();
+      g.moveTo(-2.5, -13); g.lineTo(-0.5, -19); g.lineTo(2, -13);
+      g.closePath(); g.fill();
+    }
     g.restore();
   };
 
@@ -176,10 +182,27 @@ const NATIV_TIER = (() => {
     g.save();
     g.translate(x, y);
     if (rot) g.rotate(rot);
-    if (BAND) { g.save(); g.translate(-6.5, 11.5); g.rotate(0.62); g.fillStyle = BAND; g.beginPath(); g.roundRect(-11.5, -2.8, 23, 5.6, 2.6); g.fill(); g.restore(); }
+    if (BAND) {
+      g.save(); g.translate(-6.5, 11.5); g.rotate(0.62);
+      g.fillStyle = BAND; g.beginPath(); g.roundRect(-11.5, -2.8, 23, 5.6, 2.6); g.fill();
+      g.fillStyle = roleCol('C', lt(BAND, 0.55));
+      g.beginPath(); g.arc(7.5, 4.6, 2.8, 0, Math.PI * 2); g.fill();
+      g.restore();
+    }
 
     // Fernes Ohr
-    drawEar(g, ears, earUp ? -6 : -7, earUp ? -9 : -5, dk(earCol, 0.14), dk(innerCol, 0.1), earUp ? -0.24 : 0.28);
+    drawEar(g, ears, earUp ? -6 : -7, earUp ? -9 : -5, dk(earCol, 0.18), dk(innerCol, 0.12), earUp ? -0.24 : 0.28);
+
+    // Weiche Wangenbüschel bei Katzen für eine lebendigere Papier-Silhouette
+    if (isCat) {
+      g.fillStyle = KOPF || fur;
+      g.beginPath();
+      g.moveTo(-11, -1); g.lineTo(-17.8, 3.2); g.lineTo(-10.5, 7.2);
+      g.closePath(); g.fill();
+      g.beginPath();
+      g.moveTo(-10, 4.5); g.lineTo(-15.5, 9.2); g.lineTo(-6.5, 10.5);
+      g.closePath(); g.fill();
+    }
 
     // Kopf-Außenkontur (flaches Papier ohne Rand)
     g.fillStyle = KOPF || fur;
@@ -218,12 +241,12 @@ const NATIV_TIER = (() => {
       g.beginPath(); g.ellipse(-2, 4, 3.3, 2.2, 0, 0, Math.PI * 2); g.fill();
     } else {
       g.fillStyle = ink;
-      g.beginPath(); g.ellipse(isCat ? 7.2 : 5.6, -2.8, isCat ? 2.4 : 2.3, isCat ? 3.2 : 2.8, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(isCat ? 7.2 : 5.6, -2.8, isCat ? 2.5 : 2.4, isCat ? 3.3 : 2.9, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = glanzCol;
-      g.beginPath(); g.arc(isCat ? 8.0 : 6.4, -3.9, 0.9, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(isCat ? 8.0 : 6.4, -3.9, 0.95, 0, Math.PI * 2); g.fill();
       if (isCat) {
         g.fillStyle = cheekCol;
-        g.beginPath(); g.ellipse(-1.5, 4.5, 3.0, 2.0, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(-1.5, 4.5, 3.2, 2.1, 0, 0, Math.PI * 2); g.fill();
       }
     }
 
@@ -231,6 +254,8 @@ const NATIV_TIER = (() => {
     if (isCat) {
       g.fillStyle = noseCol;
       g.beginPath(); g.moveTo(12.2, 1.8); g.lineTo(17.2, 1.8); g.lineTo(14.7, 5.1); g.closePath(); g.fill();
+      g.fillStyle = glanzCol;
+      g.beginPath(); g.arc(15.5, 2.7, 0.7, 0, Math.PI * 2); g.fill();
       g.strokeStyle = ink; g.lineWidth = 1.3; g.lineCap = 'round';
       g.beginPath(); g.moveTo(14.7, 5.1); g.lineTo(14.7, 6.8); g.quadraticCurveTo(12.4, 8.8, 10.6, 7.2); g.stroke();
       // Weiche Schnurrhaare
@@ -242,6 +267,8 @@ const NATIV_TIER = (() => {
     } else {
       g.fillStyle = noseCol;
       g.beginPath(); g.ellipse(20.6, 2.4, 3.6, 2.8, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = glanzCol;
+      g.beginPath(); g.ellipse(21.7, 1.5, 1.1, 0.7, -0.3, 0, Math.PI * 2); g.fill();
       if (mood === 'bark') {
         g.fillStyle = tongueCol;
         g.beginPath(); g.moveTo(12, 7.5); g.lineTo(21, 6.8); g.quadraticCurveTo(19, 14, 14.2, 13.4); g.closePath(); g.fill();

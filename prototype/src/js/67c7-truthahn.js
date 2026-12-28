@@ -10,10 +10,17 @@ NBILD.truthahn = {
     if (!ruh) [[54, geh], [66, -geh]].forEach(([x, s]) => { fL(g, bein, 4.4, [[x, 82], [x + s, 103]]); fL(g, bein, 3, [[x + s - 6, 106], [x + s, 103], [x + s + 9, 106]]); });
     if (!rad) { fP(g, schw, [[34, 58 + y0], [6, 74 + y0], [4, 84 + y0], [16, 88 + y0], [40, 78 + y0]]); fL(g, rand, 3.4, [[6, 74 + y0], [15, 88 + y0]]); }
     g.fillStyle = leib; g.beginPath(); g.moveTo(24, 66 + y0); g.quadraticCurveTo(30, 40 + y0, 64, 44 + y0); g.quadraticCurveTo(94, 48 + y0, 92, 70 + y0); g.quadraticCurveTo(84, 93 + y0, 56, 92 + y0); g.quadraticCurveTo(30, 90 + y0, 24, 66 + y0); g.fill();
-    fE(g, 50, 68 + y0, 21, 13, dk, 0.15); [0, 1, 2].forEach((q) => fL(g, rand, 1.8, [[36 + q * 9, 74 + y0], [40 + q * 9, 80 + y0]]));
+    fE(g, 50, 68 + y0, 21, 13, dk, 0.15);
+    const wingL = nDunkel(leib, 0.28);
+    [[37, 65], [32, 70], [39, 75]].forEach(([fx, fy]) => fE(g, fx, fy + y0, 6.8, 3.8, wingL, 0.2));
+    [0, 1, 2].forEach((q) => fL(g, rand, 1.8, [[36 + q * 9, 74 + y0], [40 + q * 9, 80 + y0]]));
     const kx = pick ? 106 : 92, ky = pick ? 88 : (ruh ? 40 : 24) + (pose === 'geh' && i % 2 ? 1 : 0); g.strokeStyle = blau; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, 56 + y0); if (pick) g.quadraticCurveTo(100, 56, kx - 2, ky - 6); else g.quadraticCurveTo(92, 46 + y0 * 0.6, kx, ky + 3); g.stroke();
-    fE(g, kx, ky, 8, 7.4, blau); fP(g, FT.ocker, pick ? [[kx + 1, ky + 5], [kx + 7, ky + 3], [kx + 7, ky + 15]] : [[kx + 6, ky - 2], [kx + 17, ky + 3], [kx + 6, ky + 4]]);
-    fE(g, kx + 3, ky + 10, 3.4, 7, rot); fE(g, kx + 7, ky - 6, 2.4, 4.4, rot, 0.5); if (ruh && i) fL(g, auge, 1.8, [[kx, ky - 1], [kx + 5, ky - 1]]); else fE(g, kx + 2, ky - 1.5, 1.8, 1.8, auge);
+    fE(g, kx, ky, 8, 7.4, blau);
+    fP(g, FT.ocker, pick ? [[kx + 1, ky + 5], [kx + 7, ky + 3], [kx + 7, ky + 15]] : [[kx + 6, ky - 2], [kx + 17, ky + 3], [kx + 6, ky + 4]]);
+    fL(g, nHell(FT.ocker, 0.25), 1.2, pick ? [[kx + 4, ky + 5], [kx + 6.5, ky + 11]] : [[kx + 8, ky - 0.8], [kx + 14.5, ky + 1.8]]);
+    fE(g, kx + 3, ky + 10, 3.4, 7, rot); fE(g, kx + 7, ky - 6, 2.4, 4.4, rot, 0.5);
+    if (ruh && i) fL(g, auge, 1.8, [[kx, ky - 1], [kx + 5, ky - 1]]);
+    else { fE(g, kx + 2, ky - 1.5, 2.1, 2.3, auge); fE(g, kx + 2.7, ky - 2.3, 0.75, 0.75, rand); }
   },
   stall(T, o, D) { // offener Unterstand: vier Pfähle, Rückwand aus Rohr, Strohdach, Sitzstange
     const F = FT, W = 0.92, L = 0.76, h = 0.86; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => T.rund(0.035, 0.04, b < 0 ? h : h + 0.12, 6, F.dunkelholz, a * (W / 2 - 0.04), (b < 0 ? h : h + 0.12) / 2, b * (L / 2 - 0.04)));

@@ -43,11 +43,22 @@ NBILD.ziege = {
   zeichne(g, f, pose, i, D) {
     const [c0, c1] = D.farben[f] || D.farben[0], fe = FT[c0], fl = FT[c1], dk = nDunkel(fe, 0.18), ho = FT.schiefer, ruh = pose === 'ruh', y = ruh ? 18 : 0, frisst = pose === 'pick';
     if (!ruh) nBeine(g, fe, pose === 'geh', i, 36, 74, 70, 105, 6, FT.tinte); fL(g, fe, 6, [[27, 54 + y], [19, 43 + y]]);
-    g.fillStyle = fe; g.beginPath(); g.moveTo(25, 54 + y); g.quadraticCurveTo(56, 44 + y, 88, 50 + y); g.quadraticCurveTo(94, 66 + y, 84, 76 + y); g.quadraticCurveTo(54, 90 + y, 32, 78 + y); g.quadraticCurveTo(22, 68 + y, 25, 54 + y); g.fill(); g.fillStyle = fl; g.beginPath(); g.ellipse(50, 66 + y, 15, 11, 0.2, 0, 7); g.fill(); if (!ruh) fE(g, 42, 84, 7, 5, FT.kirschbluete);
+    g.fillStyle = fe; g.beginPath(); g.moveTo(25, 54 + y); g.quadraticCurveTo(56, 44 + y, 88, 50 + y); g.quadraticCurveTo(94, 66 + y, 84, 76 + y); g.quadraticCurveTo(54, 90 + y, 32, 78 + y); g.quadraticCurveTo(22, 68 + y, 25, 54 + y); g.fill();
+    fE(g, 56, 51 + y, 20, 4.5, nHell(fe, 0.14), 0.04); // sanfter Rückenlichtsaum
+    g.fillStyle = fl; g.beginPath(); g.ellipse(50, 66 + y, 15, 11, 0.2, 0, 7); g.fill();
+    if (!ruh) fE(g, 42, 84, 7, 5, FT.kirschbluete);
     const kx = frisst ? 106 : 98, ky = frisst ? 88 : 30 + y; fP(g, fe, frisst ? [[78, 50], [92, 52], [kx + 3, ky - 4], [kx - 9, ky], [80, 72]] : [[74, 50 + y], [kx - 9, ky - 2], [kx + 4, ky + 6], [92, 64 + y], [80, 70 + y]]);
-    g.strokeStyle = ho; g.lineWidth = 4.4; g.lineCap = 'round'; [[-4, 0], [1, 2]].forEach(([a, b]) => { g.beginPath(); g.moveTo(kx + a, ky - 7); g.quadraticCurveTo(kx + a - 3, ky - 22 + b, kx + a - 15, ky - 24 + b); g.stroke(); });
-    fP(g, fe, [[kx - 8, ky - 8], [kx + 5, ky - 8], [kx + 19, ky + 6], [kx + 15, ky + 12], [kx - 5, ky + 9]]); fP(g, fl, [[kx + 6, ky - 7], [kx + 19, ky + 6], [kx + 16, ky + 10], [kx + 8, ky + 2]]); fE(g, kx - 13, ky - 2, 8, 3.8, dk, 0.35); fP(g, dk, [[kx + 6, ky + 10], [kx + 13, ky + 11], [kx + 7, ky + 23]]); // Ohr, Bart
-    if (ruh && i) fL(g, FT.tinte, 1.8, [[kx, ky - 2], [kx + 5, ky - 1]]); else fE(g, kx + 3, ky - 2, 2, 2, FT.tinte);
+    g.strokeStyle = ho; g.lineWidth = 4.6; g.lineCap = 'round';
+    [[-4, 0], [1, 2]].forEach(([a, b], hi) => {
+      g.beginPath(); g.moveTo(kx + a, ky - 7); g.quadraticCurveTo(kx + a - 3, ky - 22 + b, kx + a - 15, ky - 24 + b); g.stroke();
+      if (hi === 1) [[0.3, -4, -14], [0.55, -8, -20], [0.78, -12, -23]].forEach(([, rx, ry]) => fL(g, nHell(ho, 0.28), 1.4, [[kx + a + rx, ky + b + ry - 1.5], [kx + a + rx + 1.5, ky + b + ry + 1.5]]));
+    });
+    fP(g, fe, [[kx - 8, ky - 8], [kx + 5, ky - 8], [kx + 19, ky + 6], [kx + 15, ky + 12], [kx - 5, ky + 9]]);
+    fP(g, fl, [[kx + 6, ky - 7], [kx + 19, ky + 6], [kx + 16, ky + 10], [kx + 8, ky + 2]]);
+    fE(g, kx - 13, ky - 2, 8.2, 4.0, dk, 0.35);
+    fP(g, dk, [[kx + 6, ky + 10], [kx + 13.5, ky + 11], [kx + 8, ky + 24], [kx + 5, ky + 19]]); // Ohr, Bart
+    if (ruh && i) fL(g, FT.tinte, 1.8, [[kx, ky - 2], [kx + 5, ky - 1]]);
+    else { fE(g, kx + 3, ky - 2, 2.2, 2.3, FT.tinte); fE(g, kx + 3.7, ky - 2.8, 0.75, 0.75, FT.papier); }
   },
   stall(T, o, D) { // Unterstand aus Trockenmauer, vorn offen, mit Pultdach aus Ziegeln
     const F = FT, W = 1.1, L = 0.8, h = 0.85; T.kasten(W, h, 0.14, F.sand, 0, h / 2, -L / 2 + 0.07); [-1, 1].forEach((s) => T.kasten(0.14, h - 0.06, L, F.sand + '|0.95', s * (W / 2 - 0.07), h / 2 - 0.03, 0)); let q = 4; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
