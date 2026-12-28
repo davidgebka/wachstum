@@ -291,6 +291,7 @@ const dekoSpotAt = (x, z, k, r) => {
 };
 const dekoFree = (v) => gabEs('deko:' + v.k) && (!v.unlock || isFrei(v.unlock));
 const dekoIcon = (k, c, c2) => {
+  if (typeof DEKO_ICON === 'object' && DEKO_ICON[k]) return DEKO_ICON[k](c, c2 || c);
   const s = 'fill="' + esc(c) + '" stroke="' + esc(c2 || c) + '" stroke-width="1.6" stroke-linejoin="round"';
   if (k === 'plastikstuhl' || k === 'monobloc') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="6" width="16" height="12" rx="3" ' + s + '/><rect x="8" y="18" width="20" height="4" rx="1.5" ' + s + '/><path d="M10 22l-1 9M26 22l1 9M12 18v-6M24 18v-6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2" stroke-linecap="round"/></svg>';
   if (k === 'gelbebank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 12l5-3h25v6l-4 3H3z" ' + s + '/><path d="M3 12h26l4-3M29 12v6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="1.2"/><path d="M6 18h4L7 29H3zM23 18h4l3 11h-4z" ' + s + '/></svg>';

@@ -3,7 +3,7 @@
 // Kamera-Rahmen (homeView / fitGarden) bleibt streng am Garten verankert.
 const umgG = new THREE.Group(); umgG.userData.ruhig = 1; scene.add(umgG);
 const umgDynG = new THREE.Group(); umgDynG.userData.ruhig = 1; scene.add(umgDynG);
-let umgK = '', umgZug = null, umgNbFig = null, umgGrasMat = null, umgSideMat = null, umgNBTag = -1;
+let umgK = '', umgZug = null, umgNbFig = null, umgGrasMat = null, umgSideMat = null, umgDammMat1 = null, umgDammMat2 = null, umgNBTag = -1;
 const umgClip = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 100), new THREE.Plane(new THREE.Vector3(-1, 0, 0), 100)];
 const umgApplyClip = (G) => G.traverse((q) => {
   if (!q.isMesh || !q.material) return;
@@ -55,32 +55,39 @@ const umgBahnBuild = () => {
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(411);
   const grasC = sn ? F.schnee + '|0.95' : F.maigruen + '|0.88';
   // Ein sauberer, abgerundeter Gesamtsockel rund um Garten, Nachbargarten, Erweiterung und Bahndamm
-  const px0 = x0 - 4.9, px1 = x1 + ostBau + 1.0, pz0 = zN - 4.2, pz1 = zS + 0.6;
+  // pz0 weit genug nördlich (-5.15), damit die abgerundeten Ecken (r=1.1) hinter dem Schotter (zN - 4.025) enden
+  const px0 = x0 - 4.9, px1 = x1 + ostBau + 1.0, pz0 = zN - 5.15, pz1 = zS + 0.6;
   const bl = px1 - px0 + 0.8, bcx = (px0 + px1) / 2;
   if (typeof R !== 'undefined' && R) R.localClippingEnabled = true;
   umgClip[0].constant = -px0;
   umgClip[1].constant = px1;
   const plM = umgPlatte(umgG, px0, px1, pz0, pz1, 1.1, 0.24, -0.025, grasC, sn ? F.schiefer + '|0.9' : F.holz + '|0.82');
-  // Punkt 167: Umgebungswiese erbt die saisonale Farbe der Gartenwiese (etwas gedämpft)
+  // Punkt 167: Umgebungswiese erbt die saisonale Farbe der Gartenwiese
   if (typeof lawnMats !== 'undefined' && lawnMats[0] && plM && Array.isArray(plM.material)) {
     umgGrasMat = plM.material[0];
     umgSideMat = plM.material[1];
     umgGrasMat.color.copy(lawnMats[0].color);
     umgSideMat.color.copy(lawnMats[1].color);
   }
+  // Ton-in-Ton Böschungsmaterialien (passen sich laufend der Gartenwiese an)
+  umgDammMat1 = new THREE.MeshLambertMaterial({ color: lawnMats[0] ? lawnMats[0].color.clone().multiplyScalar(0.86) : F.waldgruen, clippingPlanes: umgClip });
+  umgDammMat2 = new THREE.MeshLambertMaterial({ color: lawnMats[0] ? lawnMats[0].color.clone().multiplyScalar(0.95) : F.maigruen, clippingPlanes: umgClip });
   // Punkt 181: dichter Gras-Übergangsstreifen unter dem nördlichen Gartenrand, damit kein schwarzer Spalt entsteht
-  const skirt = new THREE.Mesh(new THREE.BoxGeometry(px1 - px0 - 0.1, 0.08, 1.45), umgGrasMat || matFarbe(grasC));
-  skirt.position.set(bcx, -0.052, zN - 0.55);
+  const skirt = new THREE.Mesh(new THREE.BoxGeometry(px1 - px0 - 0.1, 0.08, 1.25), umgGrasMat || matFarbe(grasC));
+  skirt.position.set(bcx, -0.052, zN - 0.45);
   skirt.castShadow = false; skirt.receiveShadow = true;
   umgG.add(skirt);
-  // Bahndamm im Norden (hinter dem Jägerzaun), bis über den Rand gebaut und sauber am Sockelrand abgeschnitten (Punkt 199)
+  // Bahndamm im Norden (hinter dem Jägerzaun), bis über den Rand gebaut und sauber am geraden Sockelrand abgeschnitten (Punkt 199)
   const bahnG = new THREE.Group(), TB = bauTeile(bahnG);
   const bz = zN - 2.85;
-  TB.kasten(bl, 0.24, 1.85, sn ? F.schnee + '|0.92' : F.waldgruen + '|0.84', bcx, -0.015, zN - 0.72, 0.14);
-  TB.kasten(bl, 0.24, 1.35, sn ? F.schnee + '|0.94' : F.maigruen + '|0.84', bcx, 0.06, zN - 1.55, 0.22);
+  const slope1 = new THREE.Mesh(new THREE.BoxGeometry(bl, 0.24, 1.85), umgDammMat1);
+  slope1.position.set(bcx, -0.015, zN - 0.72); slope1.rotation.x = 0.14; slope1.receiveShadow = true; bahnG.add(slope1);
+  const slope2 = new THREE.Mesh(new THREE.BoxGeometry(bl, 0.24, 1.35), umgDammMat2);
+  slope2.position.set(bcx, 0.06, zN - 1.55); slope2.rotation.x = 0.22; slope2.receiveShadow = true; bahnG.add(slope2);
   if (!sn) for (let i = 0; i < 12; i++) {
     const gx = px0 + 0.6 + i * (px1 - px0 - 1.2) / 11 + (rnd() - 0.5) * 0.3;
-    TB.geo(new THREE.DodecahedronGeometry(0.16 + rnd() * 0.06, 0).scale(1.3, 0.7, 1.0), (i % 2 ? F.waldgruen : F.maigruen) + '|0.82', gx, 0.12, zN - 1.15 - rnd() * 0.45, 0, rnd() * 6, 0);
+    const tuft = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16 + rnd() * 0.06, 0).scale(1.3, 0.7, 1.0), i % 2 ? umgDammMat1 : umgDammMat2);
+    tuft.position.set(gx, 0.12, zN - 1.15 - rnd() * 0.45); tuft.rotation.y = rnd() * 6; tuft.receiveShadow = true; bahnG.add(tuft);
   }
   TB.kasten(bl, 0.28, 2.35, sn ? F.schnee + '|0.88' : F.schiefer + '|0.94', bcx, 0.02, bz);
   TB.kasten(bl, 0.14, 1.65, sn ? F.schnee + '|0.9' : F.sand + '|0.9', bcx, 0.17, bz);
@@ -92,7 +99,25 @@ const umgBahnBuild = () => {
     const sx = x0 + 0.8 + i * (L.w - 1.6) / 5 + (rnd() - 0.5) * 0.4;
     TB.geo(new THREE.DodecahedronGeometry(0.14 + rnd() * 0.06, 0).scale(1.3, 0.55, 1), (sn ? F.schnee : F.sand) + '|0.9', sx, 0.1, zN - 1.4, 0, rnd() * 6, 0);
   }
-  TB.fertig(); umgSchatten(bahnG); umgApplyClip(bahnG); umgG.add(bahnG);
+  TB.fertig(); umgSchatten(bahnG); umgApplyClip(bahnG);
+  // Geschlossene Stirnseiten genau an px0 / px1, damit der Bahndamm wie sauber abgeschnitten wirkt
+  const capMat = matFarbe(sn ? F.schiefer + '|0.9' : F.holz + '|0.84');
+  const schCapMat = matFarbe(sn ? F.schnee + '|0.9' : F.schiefer + '|0.92');
+  [px0, px1].forEach((cx) => {
+    const c1 = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 0.28), schCapMat);
+    c1.rotation.y = cx === px0 ? -Math.PI / 2 : Math.PI / 2;
+    c1.position.set(cx + (cx === px0 ? 0.002 : -0.002), 0.02, bz);
+    umgG.add(c1);
+    const c2 = new THREE.Mesh(new THREE.PlaneGeometry(1.65, 0.14), matFarbe(sn ? F.schnee + '|0.9' : F.sand + '|0.9'));
+    c2.rotation.y = cx === px0 ? -Math.PI / 2 : Math.PI / 2;
+    c2.position.set(cx + (cx === px0 ? 0.002 : -0.002), 0.17, bz);
+    umgG.add(c2);
+    const c3 = new THREE.Mesh(new THREE.PlaneGeometry(1.85, 0.26), capMat);
+    c3.rotation.y = cx === px0 ? -Math.PI / 2 : Math.PI / 2;
+    c3.position.set(cx + (cx === px0 ? 0.002 : -0.002), -0.02, zN - 0.8);
+    umgG.add(c3);
+  });
+  umgG.add(bahnG);
   // Nachbargarten im Westen (bewegt sich nicht bei Ost-Erweiterung): liebevoller Schrebergarten (liegt auf dem runden Gesamtsockel)
   const nx = x0 - 2.7;
   // Schmaler Kies- und Trittsteinweg von der Laube nach Süden
@@ -344,17 +369,19 @@ const umgChinampaBuild = () => {
   }
 };
 
-// Sauberer abgerundeter Sockel für Ligurien (Steinterrasse/Klippe) und New York (Baulücke + Eckhaus + Straße)
+// Sauberer abgerundeter Sockel für Ligurien (Steinterrasse/Klippe inkl. oberer Hangterrassen) und New York (Baulücke + Eckhaus + Straße)
 const umgLigBuild = () => {
   const L = LAWN, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
   const E = landAktiv(), nordBau = E && E.seite === 'N' ? E.m : 0, hatKlippe = !!(GEL.mauer && GEL.mauer.S === 'klippe');
+  const hMauer = typeof mauernAn === 'function' && mauernAn() && REG.mauern && Array.isArray(REG.mauern.stufen);
+  const hTiefe = hMauer ? (REG.mauern.stufen.length * (typeof HANGT === 'number' ? HANGT : 1.7) + 1.55) : 0;
   const F = STYLE.topf, sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
-  const zEnd = zS + (hatKlippe ? 4.35 : 1.0), yTop = hatKlippe ? -1.64 : -0.22;
-  umgPlatte(umgG, x0 - 0.65, x1 + 0.65, zN - nordBau - 0.65, zEnd, 1.05, 0.32, yTop, sn ? F.schnee + '|0.9' : F.sand + '|0.86', F.holz + '|0.84');
+  const zStart = zN - nordBau - hTiefe - 0.65, zEnd = zS + (hatKlippe ? 4.35 : 1.0), yTop = hatKlippe ? -1.64 : -0.22;
+  umgPlatte(umgG, x0 - 0.8, x1 + 0.8, zStart, zEnd, 1.05, 0.32, yTop, sn ? F.schnee + '|0.9' : F.sand + '|0.86', F.holz + '|0.84');
   if (hatKlippe) {
-    // Solider Steinsockel unter dem Hauptgarten, der beide Ebenen ohne Spalt verbindet
-    const TG = bauTeile(umgG), dG = zS - (zN - nordBau) + 0.1;
-    TG.kasten(L.w, 1.62, dG, F.sand + '|0.82', 0, -0.83, (zN - nordBau + zS) / 2);
+    // Solider Steinsockel unter dem Hauptgarten und den oberen Hangterrassen, verbindet alle Ebenen ohne Spalt
+    const TG = bauTeile(umgG), dG = zS - (zStart + 0.2) + 0.1;
+    TG.kasten(L.w + 0.5, 1.62, dG, F.sand + '|0.82', 0, -0.83, (zStart + 0.2 + zS) / 2);
     TG.fertig();
   }
 };
@@ -368,24 +395,26 @@ const umgNycBuild = () => {
 const umgTick = (t) => {
   const art = GEL.umgebung || (GEL.strasse ? 'strasse' : GEL.terrasse && !GEL.bach ? 'terrasse' : '');
   if (!art || st.roots) {
-    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgBoot = null; umgDampf.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
+    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
     return;
   }
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const landS = typeof landStand === 'function' ? landStand() + (GARD.build && GARD.build.k === 'land' ? 'b' : '') : '';
   const key = [art, LAWN.w, LAWN.d, st.roots, REGK, landS, sn].join('|');
   if (key !== umgK) {
-    umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgBoot = null; umgDampf.length = 0;
+    umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0;
     if (art === 'bahn') umgBahnBuild();
     else if (art === 'lava') umgLavaBuild();
     else if (art === 'chinampa') umgChinampaBuild();
     else if (art === 'terrasse') umgLigBuild();
     else if (art === 'strasse') umgNycBuild();
   }
-  // Punkt 167: Umgebungswiese bleibt saisonal synchron zur Gartenwiese
+  // Punkt 167: Umgebungswiese und Bahndamm-Böschung bleiben saisonal Ton in Ton mit der Gartenwiese
   if (art === 'bahn' && umgGrasMat && typeof lawnMats !== 'undefined' && lawnMats[0]) {
     umgGrasMat.color.copy(lawnMats[0].color);
     if (umgSideMat && lawnMats[1]) umgSideMat.color.copy(lawnMats[1].color);
+    if (umgDammMat1) umgDammMat1.color.copy(lawnMats[0].color).multiplyScalar(0.86);
+    if (umgDammMat2) umgDammMat2.color.copy(lawnMats[0].color).multiplyScalar(0.95);
   }
   if (art === 'bahn' && umgZug) {
     if (REDUCE) { umgZug.visible = false; }
