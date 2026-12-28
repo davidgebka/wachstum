@@ -393,7 +393,7 @@ h3{margin:4px 0 0;font-size:var(--s-text);font-weight:800}
 .tasks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .tasks li{display:flex;gap:8px;align-items:baseline;font-size:var(--s-text)}
 .tasks li{align-items:center;background:var(--tw);border:1.5px solid var(--rand);border-radius:var(--e-karte);padding:8px 14px 8px 10px}.tasks li.done{background:none;box-shadow:none}.tasks .czIco{flex:none}.tasks li>div{flex:1;font-size:var(--s-text);font-weight:600;line-height:1.3}.tasks small{display:block;margin-top:2px;font-size:var(--s-klein);font-weight:600;color:var(--mute)}.tasks .eilt{color:var(--eilt);font-weight:800}.tasks li.hl{background:var(--soft);border-radius:var(--e-knopf);box-shadow:0 0 0 4px var(--soft)}
-.bedLbl{transition:opacity .2s}.bedLbl.dim{opacity:.45}.lbN{display:inline}.lbK{display:none;font-style:normal;vertical-align:-5px;margin-left:5px}.lbK svg{width:26px;height:23px}.bedLbl.reif .lbK{display:inline-block}.lbB{font-weight:600}.bauLbl .lbN{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:var(--e-knopf);background:var(--flaeche-fest);border:1.5px solid var(--ink);color:var(--ink);font-weight:800}@media(max-width:900px){.lbB{display:none}}.reifZ{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:var(--s-neben);color:var(--mute)}.reifZ b{color:var(--ink);font-weight:600}.reifZ svg{flex:none;width:22px;height:19px}.evS{font-style:normal;color:var(--mute)}.czUnd{margin:4px 2px 0;font-size:var(--s-klein);color:var(--mute)}.wissenK{display:block;min-height:44px;padding:0;margin:8px 0 0;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--s-klein);text-decoration:underline;cursor:pointer}
+.bedLbl{transition:opacity .2s}.bedLbl.dim{opacity:.45}.lbN{display:inline}.lbK{display:none;font-style:normal;vertical-align:-5px;margin-left:5px}.lbK svg{width:26px;height:23px}.bedLbl.reif .lbK{display:inline-block}.lbB{font-weight:600}.bauLbl .lbN{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:800}@media(max-width:900px){.lbB{display:none}}.reifZ{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:var(--s-neben);color:var(--mute)}.reifZ b{color:var(--ink);font-weight:600}.reifZ svg{flex:none;width:22px;height:19px}.evS{font-style:normal;color:var(--mute)}.czUnd{margin:4px 2px 0;font-size:var(--s-klein);color:var(--mute)}.wissenK{display:block;min-height:44px;padding:0;margin:8px 0 0;border:0;background:none;color:var(--mute);font:inherit;font-size:var(--s-klein);text-decoration:underline;cursor:pointer}
 .tasks li.done div>span{text-decoration:line-through;color:var(--mute)}
 .tick{flex:none;position:relative;width:22px;height:22px;border-radius:var(--e-klein);border:2px solid var(--line);background:var(--panel);padding:0}
 .tick::before{content:"";position:absolute;inset:-11px}
@@ -15635,7 +15635,7 @@ const schneeTick = () => {
 };
 const umgG = new THREE.Group(); umgG.userData.ruhig = 1; scene.add(umgG);
 const umgDynG = new THREE.Group(); umgDynG.userData.ruhig = 1; scene.add(umgDynG);
-let umgK = '', umgZug = null, umgNbFig = null, umgGrasMat = null, umgSideMat = null, umgNBTag = -1;
+let umgK = '', umgZug = null, umgNbFig = null, umgGrasMat = null, umgSideMat = null, umgDammMat1 = null, umgDammMat2 = null, umgNBTag = -1;
 const umgClip = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 100), new THREE.Plane(new THREE.Vector3(-1, 0, 0), 100)];
 const umgApplyClip = (G) => G.traverse((q) => {
   if (!q.isMesh || !q.material) return;
@@ -15685,7 +15685,7 @@ const umgBahnBuild = () => {
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(411);
   const grasC = sn ? F.schnee + '|0.95' : F.maigruen + '|0.88';
-  const px0 = x0 - 4.9, px1 = x1 + ostBau + 1.0, pz0 = zN - 4.2, pz1 = zS + 0.6;
+  const px0 = x0 - 4.9, px1 = x1 + ostBau + 1.0, pz0 = zN - 5.15, pz1 = zS + 0.6;
   const bl = px1 - px0 + 0.8, bcx = (px0 + px1) / 2;
   if (typeof R !== 'undefined' && R) R.localClippingEnabled = true;
   umgClip[0].constant = -px0;
@@ -15697,17 +15697,22 @@ const umgBahnBuild = () => {
     umgGrasMat.color.copy(lawnMats[0].color);
     umgSideMat.color.copy(lawnMats[1].color);
   }
-  const skirt = new THREE.Mesh(new THREE.BoxGeometry(px1 - px0 - 0.1, 0.08, 1.45), umgGrasMat || matFarbe(grasC));
-  skirt.position.set(bcx, -0.052, zN - 0.55);
+  umgDammMat1 = new THREE.MeshLambertMaterial({ color: lawnMats[0] ? lawnMats[0].color.clone().multiplyScalar(0.86) : F.waldgruen, clippingPlanes: umgClip });
+  umgDammMat2 = new THREE.MeshLambertMaterial({ color: lawnMats[0] ? lawnMats[0].color.clone().multiplyScalar(0.95) : F.maigruen, clippingPlanes: umgClip });
+  const skirt = new THREE.Mesh(new THREE.BoxGeometry(px1 - px0 - 0.1, 0.08, 1.25), umgGrasMat || matFarbe(grasC));
+  skirt.position.set(bcx, -0.052, zN - 0.45);
   skirt.castShadow = false; skirt.receiveShadow = true;
   umgG.add(skirt);
   const bahnG = new THREE.Group(), TB = bauTeile(bahnG);
   const bz = zN - 2.85;
-  TB.kasten(bl, 0.24, 1.85, sn ? F.schnee + '|0.92' : F.waldgruen + '|0.84', bcx, -0.015, zN - 0.72, 0.14);
-  TB.kasten(bl, 0.24, 1.35, sn ? F.schnee + '|0.94' : F.maigruen + '|0.84', bcx, 0.06, zN - 1.55, 0.22);
+  const slope1 = new THREE.Mesh(new THREE.BoxGeometry(bl, 0.24, 1.85), umgDammMat1);
+  slope1.position.set(bcx, -0.015, zN - 0.72); slope1.rotation.x = 0.14; slope1.receiveShadow = true; bahnG.add(slope1);
+  const slope2 = new THREE.Mesh(new THREE.BoxGeometry(bl, 0.24, 1.35), umgDammMat2);
+  slope2.position.set(bcx, 0.06, zN - 1.55); slope2.rotation.x = 0.22; slope2.receiveShadow = true; bahnG.add(slope2);
   if (!sn) for (let i = 0; i < 12; i++) {
     const gx = px0 + 0.6 + i * (px1 - px0 - 1.2) / 11 + (rnd() - 0.5) * 0.3;
-    TB.geo(new THREE.DodecahedronGeometry(0.16 + rnd() * 0.06, 0).scale(1.3, 0.7, 1.0), (i % 2 ? F.waldgruen : F.maigruen) + '|0.82', gx, 0.12, zN - 1.15 - rnd() * 0.45, 0, rnd() * 6, 0);
+    const tuft = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16 + rnd() * 0.06, 0).scale(1.3, 0.7, 1.0), i % 2 ? umgDammMat1 : umgDammMat2);
+    tuft.position.set(gx, 0.12, zN - 1.15 - rnd() * 0.45); tuft.rotation.y = rnd() * 6; tuft.receiveShadow = true; bahnG.add(tuft);
   }
   TB.kasten(bl, 0.28, 2.35, sn ? F.schnee + '|0.88' : F.schiefer + '|0.94', bcx, 0.02, bz);
   TB.kasten(bl, 0.14, 1.65, sn ? F.schnee + '|0.9' : F.sand + '|0.9', bcx, 0.17, bz);
@@ -15718,7 +15723,24 @@ const umgBahnBuild = () => {
     const sx = x0 + 0.8 + i * (L.w - 1.6) / 5 + (rnd() - 0.5) * 0.4;
     TB.geo(new THREE.DodecahedronGeometry(0.14 + rnd() * 0.06, 0).scale(1.3, 0.55, 1), (sn ? F.schnee : F.sand) + '|0.9', sx, 0.1, zN - 1.4, 0, rnd() * 6, 0);
   }
-  TB.fertig(); umgSchatten(bahnG); umgApplyClip(bahnG); umgG.add(bahnG);
+  TB.fertig(); umgSchatten(bahnG); umgApplyClip(bahnG);
+  const capMat = matFarbe(sn ? F.schiefer + '|0.9' : F.holz + '|0.84');
+  const schCapMat = matFarbe(sn ? F.schnee + '|0.9' : F.schiefer + '|0.92');
+  [px0, px1].forEach((cx) => {
+    const c1 = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 0.28), schCapMat);
+    c1.rotation.y = cx === px0 ? -Math.PI / 2 : Math.PI / 2;
+    c1.position.set(cx + (cx === px0 ? 0.002 : -0.002), 0.02, bz);
+    umgG.add(c1);
+    const c2 = new THREE.Mesh(new THREE.PlaneGeometry(1.65, 0.14), matFarbe(sn ? F.schnee + '|0.9' : F.sand + '|0.9'));
+    c2.rotation.y = cx === px0 ? -Math.PI / 2 : Math.PI / 2;
+    c2.position.set(cx + (cx === px0 ? 0.002 : -0.002), 0.17, bz);
+    umgG.add(c2);
+    const c3 = new THREE.Mesh(new THREE.PlaneGeometry(1.85, 0.26), capMat);
+    c3.rotation.y = cx === px0 ? -Math.PI / 2 : Math.PI / 2;
+    c3.position.set(cx + (cx === px0 ? 0.002 : -0.002), -0.02, zN - 0.8);
+    umgG.add(c3);
+  });
+  umgG.add(bahnG);
   const nx = x0 - 2.7;
   T.kasten(0.58, 0.025, L.d - 2.1, sn ? F.schnee + '|0.92' : F.sand + '|0.88', nx - 0.55, 0.006, L.z + 0.6);
   for (let i = 0; i < 6; i++) {
@@ -15951,12 +15973,14 @@ const umgChinampaBuild = () => {
 const umgLigBuild = () => {
   const L = LAWN, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
   const E = landAktiv(), nordBau = E && E.seite === 'N' ? E.m : 0, hatKlippe = !!(GEL.mauer && GEL.mauer.S === 'klippe');
+  const hMauer = typeof mauernAn === 'function' && mauernAn() && REG.mauern && Array.isArray(REG.mauern.stufen);
+  const hTiefe = hMauer ? (REG.mauern.stufen.length * (typeof HANGT === 'number' ? HANGT : 1.7) + 1.55) : 0;
   const F = STYLE.topf, sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
-  const zEnd = zS + (hatKlippe ? 4.35 : 1.0), yTop = hatKlippe ? -1.64 : -0.22;
-  umgPlatte(umgG, x0 - 0.65, x1 + 0.65, zN - nordBau - 0.65, zEnd, 1.05, 0.32, yTop, sn ? F.schnee + '|0.9' : F.sand + '|0.86', F.holz + '|0.84');
+  const zStart = zN - nordBau - hTiefe - 0.65, zEnd = zS + (hatKlippe ? 4.35 : 1.0), yTop = hatKlippe ? -1.64 : -0.22;
+  umgPlatte(umgG, x0 - 0.8, x1 + 0.8, zStart, zEnd, 1.05, 0.32, yTop, sn ? F.schnee + '|0.9' : F.sand + '|0.86', F.holz + '|0.84');
   if (hatKlippe) {
-    const TG = bauTeile(umgG), dG = zS - (zN - nordBau) + 0.1;
-    TG.kasten(L.w, 1.62, dG, F.sand + '|0.82', 0, -0.83, (zN - nordBau + zS) / 2);
+    const TG = bauTeile(umgG), dG = zS - (zStart + 0.2) + 0.1;
+    TG.kasten(L.w + 0.5, 1.62, dG, F.sand + '|0.82', 0, -0.83, (zStart + 0.2 + zS) / 2);
     TG.fertig();
   }
 };
@@ -15970,14 +15994,14 @@ const umgNycBuild = () => {
 const umgTick = (t) => {
   const art = GEL.umgebung || (GEL.strasse ? 'strasse' : GEL.terrasse && !GEL.bach ? 'terrasse' : '');
   if (!art || st.roots) {
-    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgBoot = null; umgDampf.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
+    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
     return;
   }
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const landS = typeof landStand === 'function' ? landStand() + (GARD.build && GARD.build.k === 'land' ? 'b' : '') : '';
   const key = [art, LAWN.w, LAWN.d, st.roots, REGK, landS, sn].join('|');
   if (key !== umgK) {
-    umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgBoot = null; umgDampf.length = 0;
+    umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0;
     if (art === 'bahn') umgBahnBuild();
     else if (art === 'lava') umgLavaBuild();
     else if (art === 'chinampa') umgChinampaBuild();
@@ -15987,6 +16011,8 @@ const umgTick = (t) => {
   if (art === 'bahn' && umgGrasMat && typeof lawnMats !== 'undefined' && lawnMats[0]) {
     umgGrasMat.color.copy(lawnMats[0].color);
     if (umgSideMat && lawnMats[1]) umgSideMat.color.copy(lawnMats[1].color);
+    if (umgDammMat1) umgDammMat1.color.copy(lawnMats[0].color).multiplyScalar(0.86);
+    if (umgDammMat2) umgDammMat2.color.copy(lawnMats[0].color).multiplyScalar(0.95);
   }
   if (art === 'bahn' && umgZug) {
     if (REDUCE) { umgZug.visible = false; }
@@ -24899,6 +24925,7 @@ const dekoSpotAt = (x, z, k, r) => {
 };
 const dekoFree = (v) => gabEs('deko:' + v.k) && (!v.unlock || isFrei(v.unlock));
 const dekoIcon = (k, c, c2) => {
+  if (typeof DEKO_ICON === 'object' && DEKO_ICON[k]) return DEKO_ICON[k](c, c2 || c);
   const s = 'fill="' + esc(c) + '" stroke="' + esc(c2 || c) + '" stroke-width="1.6" stroke-linejoin="round"';
   if (k === 'plastikstuhl' || k === 'monobloc') return '<svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="6" width="16" height="12" rx="3" ' + s + '/><rect x="8" y="18" width="20" height="4" rx="1.5" ' + s + '/><path d="M10 22l-1 9M26 22l1 9M12 18v-6M24 18v-6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="2" stroke-linecap="round"/></svg>';
   if (k === 'gelbebank') return '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 12l5-3h25v6l-4 3H3z" ' + s + '/><path d="M3 12h26l4-3M29 12v6" fill="none" stroke="' + esc(c2 || c) + '" stroke-width="1.2"/><path d="M6 18h4L7 29H3zM23 18h4l3 11h-4z" ' + s + '/></svg>';
@@ -25409,6 +25436,193 @@ _d198('cempasuchil', 'Cempasúchil-Kranz', 'Leuchtender Blumenkranz aus Studente
     }
   }
 );
+
+const _dSvg = (body) => '<svg viewBox="0 0 36 36" aria-hidden="true">' + body + '</svg>';
+const DEKO_ICON = {
+  topfgruppe: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="14" rx="5.5" ry="4.5" fill="' + esc(c2) + '"/>'
+    + '<ellipse cx="10" cy="19" rx="4" ry="3.2" fill="' + esc(c2) + '"/>'
+    + '<ellipse cx="26" cy="20" rx="3.8" ry="3" fill="' + esc(TOPF.maigruen) + '"/>'
+    + '<path d="M13 18h10l-1.5 11h-7z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.4" stroke-linejoin="round"/>'
+    + '<path d="M6.5 22h7l-1 7h-5z" fill="' + esc(TOPF.ocker) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+    + '<path d="M22.5 23h7l-1 6h-5z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+  ),
+  holzstapel: (c, c2) => _dSvg(
+    '<path d="M5 11h26v19H5z" fill="none" stroke="' + esc(c2) + '" stroke-width="2" stroke-linejoin="round"/>'
+    + '<path d="M4 11l14-4 14 4" fill="none" stroke="' + esc(TOPF.schiefer) + '" stroke-width="2.4" stroke-linecap="round"/>'
+    + [15, 20, 25].map((y, r) => [10, 18, 26].map((x, i) => '<circle cx="' + (x + (r % 2 ? 0 : 0)) + '" cy="' + y + '" r="2.6" fill="' + esc((i + r) % 2 ? c : TOPF.sand) + '" stroke="' + esc(c2) + '" stroke-width="1"/>').join('')).join('')
+  ),
+  vogeltraenke: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="12" rx="11" ry="3.6" fill="' + esc(c2) + '" stroke="' + esc(c) + '" stroke-width="2"/>'
+    + '<path d="M7 12c2 5 7 6 11 6s9-1 11-6" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.1"/>'
+    + '<rect x="15.5" y="17" width="5" height="10" fill="' + esc(c) + '"/>'
+    + '<path d="M11 29h14v-2.5H11z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+  ),
+  haengematte: (c, c2) => _dSvg(
+    '<path d="M4 27L9 11M32 27L27 11M6 27h24" fill="none" stroke="' + esc(c2) + '" stroke-width="2.4" stroke-linecap="round"/>'
+    + '<path d="M8 14Q18 27 28 14" fill="' + esc(c) + '" stroke="' + esc(TOPF.terrakotta) + '" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<path d="M11 16Q18 23.5 25 16" fill="none" stroke="' + esc(TOPF.terrakotta) + '" stroke-width="1.5"/>'
+  ),
+  feuerstelle: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="25" rx="13" ry="5.5" fill="' + esc(TOPF.kohle) + '" stroke="' + esc(c) + '" stroke-width="2.4" stroke-dasharray="5 2.5"/>'
+    + '<path d="M12 24l12-3M12 21l12 3" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<path d="M18 8c4 4 6 8 4 12a4.5 4.5 0 0 1-8 0c-2-4 0-8 4-12z" fill="' + esc(TOPF.ocker) + '"/>'
+    + '<path d="M18 13c2 2.2 3 4.5 2 6.5a2.2 2.2 0 0 1-4 0c-1-2 0-4.3 2-6.5z" fill="' + esc(c2) + '"/>'
+  ),
+  milchkanne: (c, c2) => _dSvg(
+    '<circle cx="14" cy="10" r="2.8" fill="' + esc(TOPF.zinnober) + '"/><circle cx="22" cy="10" r="2.8" fill="' + esc(c2) + '"/><circle cx="18" cy="8" r="2.6" fill="' + esc(TOPF.papier) + '"/>'
+    + '<path d="M14 12h8l2 5v12H12V17z" fill="' + esc(c) + '" stroke="' + esc(TOPF.schiefer) + '" stroke-width="1.4" stroke-linejoin="round"/>'
+    + '<path d="M12 18h-2v6h2M24 18h2v6h-2" fill="none" stroke="' + esc(TOPF.schiefer) + '" stroke-width="1.5"/>'
+  ),
+  gartenzwerg: (c, c2) => _dSvg(
+    '<path d="M18 5l7 11H11z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+    + '<circle cx="18" cy="18" r="4" fill="' + esc(TOPF.sand) + '"/>'
+    + '<path d="M13 19.5Q18 27 23 19.5z" fill="' + esc(TOPF.papier) + '"/>'
+    + '<path d="M12 23h12l1 8H11z" fill="' + esc(c2) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+  ),
+  rosenkugel: (c, c2) => _dSvg(
+    '<path d="M18 16v15" stroke="' + esc(c2) + '" stroke-width="2.6" stroke-linecap="round"/>'
+    + '<circle cx="18" cy="12" r="7.5" fill="' + esc(c) + '" stroke="' + esc(TOPF.tinte) + '" stroke-width="1.2"/>'
+    + '<path d="M14 9a4 4 0 0 1 3-2" fill="none" stroke="' + esc(TOPF.papier) + '" stroke-width="1.8" stroke-linecap="round"/>'
+  ),
+  wagenrad: (c, c2) => _dSvg(
+    '<circle cx="18" cy="18" r="12" fill="none" stroke="' + esc(c) + '" stroke-width="3.2"/>'
+    + '<path d="M18 6v24M6 18h24M9.5 9.5l17 17M26.5 9.5l-17 17" stroke="' + esc(c2) + '" stroke-width="1.8"/>'
+    + '<circle cx="18" cy="18" r="3" fill="' + esc(c2) + '"/>'
+  ),
+  kraeuterschnecke: (c, c2) => _dSvg(
+    '<path d="M18 29c8 0 12-4.5 12-10S24 8 17 8 7 12 7 17s4 8 10 8 7-3 7-6.5-2.5-5-6-5-4.5 1.8-4.5 4" fill="none" stroke="' + esc(c) + '" stroke-width="3.2" stroke-linecap="round"/>'
+    + '<circle cx="18" cy="17.5" r="2.6" fill="' + esc(c2) + '"/><circle cx="11" cy="13" r="2" fill="' + esc(c2) + '"/><circle cx="25" cy="22" r="2" fill="' + esc(c2) + '"/>'
+  ),
+  amphore: (c, c2) => _dSvg(
+    '<path d="M14 7h8v3l4 8c1.5 5-1 11-5 12h-6c-4-1-6.5-7-5-12l4-8z" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<path d="M12 10c-3 0-4 3-2 6M24 10c3 0 4 3 2 6" fill="none" stroke="' + esc(c2) + '" stroke-width="1.6"/>'
+  ),
+  fliesenbank: (c, c2) => _dSvg(
+    '<rect x="6" y="18" width="6" height="12" fill="' + esc(TOPF.sand) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<rect x="24" y="18" width="6" height="12" fill="' + esc(TOPF.sand) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<rect x="4" y="13" width="28" height="6" rx="1" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<rect x="6" y="14.5" width="5" height="3" fill="' + esc(c2) + '"/><rect x="13" y="14.5" width="5" height="3" fill="' + esc(TOPF.ocker) + '"/><rect x="20" y="14.5" width="5" height="3" fill="' + esc(c2) + '"/>'
+  ),
+  orci: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="11" rx="6" ry="5" fill="' + esc(TOPF.waldgruen) + '"/>'
+    + '<path d="M9 15h18l-2.5 14h-13z" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.6" stroke-linejoin="round"/>'
+    + '<rect x="7.5" y="13.5" width="21" height="3" rx="1" fill="' + esc(c2) + '"/>'
+  ),
+  oellampe: (c, c2) => _dSvg(
+    '<rect x="13" y="17" width="10" height="13" rx="1" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.3"/>'
+    + '<path d="M11 17h14" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="2" stroke-linecap="round"/>'
+    + '<path d="M18 7c2.5 2.5 3.5 5 2 7.5a2.3 2.3 0 0 1-4 0c-1.5-2.5-.5-5 2-7.5z" fill="' + esc(c2) + '"/>'
+  ),
+  fischernetz: (c, c2) => _dSvg(
+    '<path d="M7 30V8M29 30V8M5 9h26" fill="none" stroke="' + esc(TOPF.holz) + '" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<path d="M7 10Q18 22 29 10v14Q18 14 7 24z" fill="' + esc(c) + '" fill-opacity="0.7" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<circle cx="11" cy="12" r="2.2" fill="' + esc(c2) + '"/><circle cx="18" cy="15" r="2.2" fill="' + esc(TOPF.terrakotta) + '"/><circle cx="25" cy="12" r="2.2" fill="' + esc(c2) + '"/>'
+  ),
+  trittsteine: (c, c2) => _dSvg(
+    '<ellipse cx="10" cy="24" rx="5.5" ry="3.5" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<ellipse cx="20" cy="17" rx="5.5" ry="3.5" fill="' + esc(TOPF.sand) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<ellipse cx="26" cy="26" rx="5" ry="3.2" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<circle cx="13" cy="12" r="2.6" fill="' + esc(c2) + '"/>'
+  ),
+  furin: (c, c2) => _dSvg(
+    '<path d="M10 30V8h13" fill="none" stroke="' + esc(c2) + '" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<circle cx="21" cy="14" r="4.8" fill="' + esc(c) + '" stroke="' + esc(TOPF.tinte) + '" stroke-width="1.1"/>'
+    + '<rect x="19" y="21" width="4" height="9" fill="' + esc(TOPF.papier) + '" stroke="' + esc(TOPF.zinnober) + '" stroke-width="1"/>'
+  ),
+  tsukubai: (c, c2) => _dSvg(
+    '<rect x="8" y="15" width="20" height="14" rx="6" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.3"/>'
+    + '<ellipse cx="18" cy="16" rx="7.5" ry="2.6" fill="' + esc(TOPF.meer) + '"/>'
+    + '<path d="M9 12h18" stroke="' + esc(c2) + '" stroke-width="2.4" stroke-linecap="round"/>'
+  ),
+  chochin: (c, c2) => _dSvg(
+    '<path d="M10 31V7h14" fill="none" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<ellipse cx="22" cy="18" rx="6.2" ry="7.5" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.6"/>'
+    + '<path d="M18 11h8M18 25h8" stroke="' + esc(c2) + '" stroke-width="2.4"/>'
+  ),
+  iwakura: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="25" rx="13" ry="5" fill="' + esc(c) + '"/>'
+    + '<path d="M11 24l4-14 7 2 2 12z" fill="' + esc(c2) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+    + '<ellipse cx="25" cy="22" rx="4" ry="2.8" fill="' + esc(TOPF.sand) + '"/>'
+  ),
+  varda: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="27" rx="9" ry="3.2" fill="' + esc(c) + '"/>'
+    + '<ellipse cx="18" cy="22" rx="6.8" ry="2.8" fill="' + esc(c2) + '"/>'
+    + '<ellipse cx="18" cy="17.2" rx="4.8" ry="2.4" fill="' + esc(c) + '"/>'
+    + '<ellipse cx="18" cy="13" rx="3" ry="2" fill="' + esc(c2) + '"/>'
+    + '<circle cx="18" cy="9.5" r="2" fill="' + esc(c) + '"/>'
+  ),
+  treibholz: (c, c2) => _dSvg(
+    '<path d="M6 19l24-3v5l-24 3z" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<rect x="8" y="22" width="5" height="7" fill="' + esc(c2) + '"/>'
+    + '<rect x="23" y="20" width="5" height="9" fill="' + esc(c2) + '"/>'
+  ),
+  lavafindling: (c, c2) => _dSvg(
+    '<path d="M7 27l3-13 9-5 9 6 2 12z" fill="' + esc(c) + '" stroke="' + esc(TOPF.tinte) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+    + '<ellipse cx="20" cy="13" rx="4.5" ry="2.2" fill="' + esc(c2) + '"/>'
+  ),
+  sturmlaterne: (c, c2) => _dSvg(
+    '<path d="M18 22v9" stroke="' + esc(c) + '" stroke-width="2.6" stroke-linecap="round"/>'
+    + '<rect x="13" y="12" width="10" height="10" rx="2" fill="' + esc(c2) + '" stroke="' + esc(c) + '" stroke-width="2"/>'
+    + '<path d="M11 12l7-5 7 5z" fill="' + esc(c) + '"/>'
+  ),
+  alfhol: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="26" rx="11" ry="4.5" fill="' + esc(TOPF.schiefer) + '"/>'
+    + '<rect x="11" y="15" width="14" height="10" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<rect x="16" y="19" width="4" height="6" fill="' + esc(TOPF.ocker) + '"/>'
+    + '<path d="M9 16l9-7 9 7z" fill="' + esc(c2) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+  ),
+  milchkiste: (c, c2) => _dSvg(
+    '<rect x="9" y="12" width="18" height="17" rx="2" fill="' + esc(c) + '" stroke="' + esc(TOPF.tinte) + '" stroke-width="1.4"/>'
+    + '<path d="M9 18h18M9 24h18M15 12v17M21 12v17" stroke="' + esc(TOPF.papier) + '" stroke-width="1.2"/>'
+    + '<rect x="8" y="10" width="20" height="3.5" rx="1" fill="' + esc(c2) + '"/>'
+  ),
+  reifenkuebel: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="14" rx="7" ry="4.5" fill="' + esc(c2) + '"/>'
+    + '<ellipse cx="18" cy="23" rx="12" ry="6.5" fill="' + esc(c) + '" stroke="' + esc(TOPF.tinte) + '" stroke-width="1.5"/>'
+    + '<ellipse cx="18" cy="21" rx="7.5" ry="3.2" fill="' + esc(TOPF.dunkelholz) + '"/>'
+  ),
+  mosaikplatte: (c, c2) => _dSvg(
+    '<rect x="7" y="7" width="22" height="22" rx="2" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.4"/>'
+    + '<rect x="10" y="10" width="6" height="6" fill="' + esc(c2) + '"/><rect x="20" y="10" width="6" height="6" fill="' + esc(TOPF.ocker) + '"/>'
+    + '<rect x="10" y="20" width="6" height="6" fill="' + esc(TOPF.terrakotta) + '"/><rect x="20" y="20" width="6" height="6" fill="' + esc(TOPF.blattgruen) + '"/>'
+    + '<circle cx="18" cy="18" r="2.6" fill="' + esc(TOPF.zinnober) + '"/>'
+  ),
+  laternenpfahl: (c, c2) => _dSvg(
+    '<path d="M13 31V7h11v3" fill="none" stroke="' + esc(c) + '" stroke-width="2.4" stroke-linecap="round"/>'
+    + '<circle cx="24" cy="13" r="4.5" fill="' + esc(c2) + '" stroke="' + esc(c) + '" stroke-width="1.4"/>'
+  ),
+  pinwand: (c, c2) => _dSvg(
+    '<path d="M9 31V10M27 31V10" stroke="' + esc(c) + '" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<rect x="7" y="8" width="22" height="16" fill="' + esc(TOPF.sand) + '" stroke="' + esc(c) + '" stroke-width="2.2"/>'
+    + '<rect x="10" y="11" width="5" height="6" fill="' + esc(c2) + '"/><rect x="17" y="12" width="5" height="5" fill="' + esc(TOPF.ocker) + '"/>'
+    + '<rect x="13" y="18" width="6" height="4" fill="' + esc(TOPF.meer) + '"/>'
+  ),
+  petate: (c, c2) => _dSvg(
+    '<path d="M5 24l6-12h20l-6 12z" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<path d="M10 14h20M8 18h20M6 22h20M14 12l-6 12M20 12l-6 12M26 12l-6 12" stroke="' + esc(c2) + '" stroke-width="0.9"/>'
+  ),
+  tonschalen: (c, c2) => _dSvg(
+    '<path d="M6 19h18l-3 9H9z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<path d="M18 14h12l-2 7h-8z" fill="' + esc(c2) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.3" stroke-linejoin="round"/>'
+  ),
+  metate: (c, c2) => _dSvg(
+    '<path d="M6 19l24-4v5L6 24z" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<rect x="9" y="23" width="4" height="6" fill="' + esc(c2) + '"/><rect x="23" y="20" width="4" height="9" fill="' + esc(c2) + '"/>'
+    + '<ellipse cx="18" cy="14" rx="6" ry="2.2" fill="' + esc(c2) + '"/>'
+  ),
+  kienspan: (c, c2) => _dSvg(
+    '<path d="M13 30l2-14h6l2 14z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<path d="M18 5c3 3 4 6 2.5 9a2.8 2.8 0 0 1-5 0C14 11 15 8 18 5z" fill="' + esc(c2) + '"/>'
+  ),
+  cempasuchil: (c, c2) => _dSvg(
+    '<circle cx="18" cy="18" r="10.5" fill="none" stroke="' + esc(c2) + '" stroke-width="4.5"/>'
+    + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+      const a = (i / 8) * Math.PI * 2;
+      return '<circle cx="' + (18 + Math.cos(a) * 10.5).toFixed(1) + '" cy="' + (18 + Math.sin(a) * 10.5).toFixed(1) + '" r="2.7" fill="' + esc(i % 2 ? c : TOPF.zinnober) + '"/>';
+    }).join('')
+  )
+};
 const WELT_REG = [
   { k: 'sued', local: 'Süddeutschland', de: 'Süddeutschland', land: 'Deutschland', status: 'gebaut', lat: 48.4, lon: 10.0, lx: 878, ly: 220, al: 'start', klima: 'lush', klimaText: 'Vier Jahreszeiten, genug Regen, kalter Winter.', note: 'Vier Jahreszeiten, Apfelbaum, Holzschuppen und eine Vesper dazwischen.' },
   { k: 'lig', local: 'Liguria', de: 'Ligurien', land: 'Italien', status: 'gebaut', lat: 44.4, lon: 8.9, lx: 750, ly: 318, al: 'end', klima: 'mid', klimaText: 'Milde Winter am Meer, trockene, heiße Sommer.', note: 'Steinterrassen (fasce), Trockenmauern, Mokka-Pause, 1.200-l-Zisterne und knapper Sommerregen.' },

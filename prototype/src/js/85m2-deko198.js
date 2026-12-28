@@ -359,3 +359,198 @@ _d198('cempasuchil', 'Cempasúchil-Kranz', 'Leuchtender Blumenkranz aus Studente
     }
   }
 );
+
+// ===== Passende Cutout-SVG-Icons für alle 35 neuen Deko-Objekte =====
+const _dSvg = (body) => '<svg viewBox="0 0 36 36" aria-hidden="true">' + body + '</svg>';
+const DEKO_ICON = {
+  // 5 gemeinsame Objekte
+  topfgruppe: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="14" rx="5.5" ry="4.5" fill="' + esc(c2) + '"/>'
+    + '<ellipse cx="10" cy="19" rx="4" ry="3.2" fill="' + esc(c2) + '"/>'
+    + '<ellipse cx="26" cy="20" rx="3.8" ry="3" fill="' + esc(TOPF.maigruen) + '"/>'
+    + '<path d="M13 18h10l-1.5 11h-7z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.4" stroke-linejoin="round"/>'
+    + '<path d="M6.5 22h7l-1 7h-5z" fill="' + esc(TOPF.ocker) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+    + '<path d="M22.5 23h7l-1 6h-5z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+  ),
+  holzstapel: (c, c2) => _dSvg(
+    '<path d="M5 11h26v19H5z" fill="none" stroke="' + esc(c2) + '" stroke-width="2" stroke-linejoin="round"/>'
+    + '<path d="M4 11l14-4 14 4" fill="none" stroke="' + esc(TOPF.schiefer) + '" stroke-width="2.4" stroke-linecap="round"/>'
+    + [15, 20, 25].map((y, r) => [10, 18, 26].map((x, i) => '<circle cx="' + (x + (r % 2 ? 0 : 0)) + '" cy="' + y + '" r="2.6" fill="' + esc((i + r) % 2 ? c : TOPF.sand) + '" stroke="' + esc(c2) + '" stroke-width="1"/>').join('')).join('')
+  ),
+  vogeltraenke: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="12" rx="11" ry="3.6" fill="' + esc(c2) + '" stroke="' + esc(c) + '" stroke-width="2"/>'
+    + '<path d="M7 12c2 5 7 6 11 6s9-1 11-6" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.1"/>'
+    + '<rect x="15.5" y="17" width="5" height="10" fill="' + esc(c) + '"/>'
+    + '<path d="M11 29h14v-2.5H11z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+  ),
+  haengematte: (c, c2) => _dSvg(
+    '<path d="M4 27L9 11M32 27L27 11M6 27h24" fill="none" stroke="' + esc(c2) + '" stroke-width="2.4" stroke-linecap="round"/>'
+    + '<path d="M8 14Q18 27 28 14" fill="' + esc(c) + '" stroke="' + esc(TOPF.terrakotta) + '" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<path d="M11 16Q18 23.5 25 16" fill="none" stroke="' + esc(TOPF.terrakotta) + '" stroke-width="1.5"/>'
+  ),
+  feuerstelle: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="25" rx="13" ry="5.5" fill="' + esc(TOPF.kohle) + '" stroke="' + esc(c) + '" stroke-width="2.4" stroke-dasharray="5 2.5"/>'
+    + '<path d="M12 24l12-3M12 21l12 3" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<path d="M18 8c4 4 6 8 4 12a4.5 4.5 0 0 1-8 0c-2-4 0-8 4-12z" fill="' + esc(TOPF.ocker) + '"/>'
+    + '<path d="M18 13c2 2.2 3 4.5 2 6.5a2.2 2.2 0 0 1-4 0c-1-2 0-4.3 2-6.5z" fill="' + esc(c2) + '"/>'
+  ),
+  // 1. Süddeutschland
+  milchkanne: (c, c2) => _dSvg(
+    '<circle cx="14" cy="10" r="2.8" fill="' + esc(TOPF.zinnober) + '"/><circle cx="22" cy="10" r="2.8" fill="' + esc(c2) + '"/><circle cx="18" cy="8" r="2.6" fill="' + esc(TOPF.papier) + '"/>'
+    + '<path d="M14 12h8l2 5v12H12V17z" fill="' + esc(c) + '" stroke="' + esc(TOPF.schiefer) + '" stroke-width="1.4" stroke-linejoin="round"/>'
+    + '<path d="M12 18h-2v6h2M24 18h2v6h-2" fill="none" stroke="' + esc(TOPF.schiefer) + '" stroke-width="1.5"/>'
+  ),
+  gartenzwerg: (c, c2) => _dSvg(
+    '<path d="M18 5l7 11H11z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+    + '<circle cx="18" cy="18" r="4" fill="' + esc(TOPF.sand) + '"/>'
+    + '<path d="M13 19.5Q18 27 23 19.5z" fill="' + esc(TOPF.papier) + '"/>'
+    + '<path d="M12 23h12l1 8H11z" fill="' + esc(c2) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+  ),
+  rosenkugel: (c, c2) => _dSvg(
+    '<path d="M18 16v15" stroke="' + esc(c2) + '" stroke-width="2.6" stroke-linecap="round"/>'
+    + '<circle cx="18" cy="12" r="7.5" fill="' + esc(c) + '" stroke="' + esc(TOPF.tinte) + '" stroke-width="1.2"/>'
+    + '<path d="M14 9a4 4 0 0 1 3-2" fill="none" stroke="' + esc(TOPF.papier) + '" stroke-width="1.8" stroke-linecap="round"/>'
+  ),
+  wagenrad: (c, c2) => _dSvg(
+    '<circle cx="18" cy="18" r="12" fill="none" stroke="' + esc(c) + '" stroke-width="3.2"/>'
+    + '<path d="M18 6v24M6 18h24M9.5 9.5l17 17M26.5 9.5l-17 17" stroke="' + esc(c2) + '" stroke-width="1.8"/>'
+    + '<circle cx="18" cy="18" r="3" fill="' + esc(c2) + '"/>'
+  ),
+  kraeuterschnecke: (c, c2) => _dSvg(
+    '<path d="M18 29c8 0 12-4.5 12-10S24 8 17 8 7 12 7 17s4 8 10 8 7-3 7-6.5-2.5-5-6-5-4.5 1.8-4.5 4" fill="none" stroke="' + esc(c) + '" stroke-width="3.2" stroke-linecap="round"/>'
+    + '<circle cx="18" cy="17.5" r="2.6" fill="' + esc(c2) + '"/><circle cx="11" cy="13" r="2" fill="' + esc(c2) + '"/><circle cx="25" cy="22" r="2" fill="' + esc(c2) + '"/>'
+  ),
+  // 2. Ligurien
+  amphore: (c, c2) => _dSvg(
+    '<path d="M14 7h8v3l4 8c1.5 5-1 11-5 12h-6c-4-1-6.5-7-5-12l4-8z" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<path d="M12 10c-3 0-4 3-2 6M24 10c3 0 4 3 2 6" fill="none" stroke="' + esc(c2) + '" stroke-width="1.6"/>'
+  ),
+  fliesenbank: (c, c2) => _dSvg(
+    '<rect x="6" y="18" width="6" height="12" fill="' + esc(TOPF.sand) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<rect x="24" y="18" width="6" height="12" fill="' + esc(TOPF.sand) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<rect x="4" y="13" width="28" height="6" rx="1" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<rect x="6" y="14.5" width="5" height="3" fill="' + esc(c2) + '"/><rect x="13" y="14.5" width="5" height="3" fill="' + esc(TOPF.ocker) + '"/><rect x="20" y="14.5" width="5" height="3" fill="' + esc(c2) + '"/>'
+  ),
+  orci: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="11" rx="6" ry="5" fill="' + esc(TOPF.waldgruen) + '"/>'
+    + '<path d="M9 15h18l-2.5 14h-13z" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.6" stroke-linejoin="round"/>'
+    + '<rect x="7.5" y="13.5" width="21" height="3" rx="1" fill="' + esc(c2) + '"/>'
+  ),
+  oellampe: (c, c2) => _dSvg(
+    '<rect x="13" y="17" width="10" height="13" rx="1" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.3"/>'
+    + '<path d="M11 17h14" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="2" stroke-linecap="round"/>'
+    + '<path d="M18 7c2.5 2.5 3.5 5 2 7.5a2.3 2.3 0 0 1-4 0c-1.5-2.5-.5-5 2-7.5z" fill="' + esc(c2) + '"/>'
+  ),
+  fischernetz: (c, c2) => _dSvg(
+    '<path d="M7 30V8M29 30V8M5 9h26" fill="none" stroke="' + esc(TOPF.holz) + '" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<path d="M7 10Q18 22 29 10v14Q18 14 7 24z" fill="' + esc(c) + '" fill-opacity="0.7" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<circle cx="11" cy="12" r="2.2" fill="' + esc(c2) + '"/><circle cx="18" cy="15" r="2.2" fill="' + esc(TOPF.terrakotta) + '"/><circle cx="25" cy="12" r="2.2" fill="' + esc(c2) + '"/>'
+  ),
+  // 3. Tōhoku
+  trittsteine: (c, c2) => _dSvg(
+    '<ellipse cx="10" cy="24" rx="5.5" ry="3.5" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<ellipse cx="20" cy="17" rx="5.5" ry="3.5" fill="' + esc(TOPF.sand) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<ellipse cx="26" cy="26" rx="5" ry="3.2" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<circle cx="13" cy="12" r="2.6" fill="' + esc(c2) + '"/>'
+  ),
+  furin: (c, c2) => _dSvg(
+    '<path d="M10 30V8h13" fill="none" stroke="' + esc(c2) + '" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<circle cx="21" cy="14" r="4.8" fill="' + esc(c) + '" stroke="' + esc(TOPF.tinte) + '" stroke-width="1.1"/>'
+    + '<rect x="19" y="21" width="4" height="9" fill="' + esc(TOPF.papier) + '" stroke="' + esc(TOPF.zinnober) + '" stroke-width="1"/>'
+  ),
+  tsukubai: (c, c2) => _dSvg(
+    '<rect x="8" y="15" width="20" height="14" rx="6" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.3"/>'
+    + '<ellipse cx="18" cy="16" rx="7.5" ry="2.6" fill="' + esc(TOPF.meer) + '"/>'
+    + '<path d="M9 12h18" stroke="' + esc(c2) + '" stroke-width="2.4" stroke-linecap="round"/>'
+  ),
+  chochin: (c, c2) => _dSvg(
+    '<path d="M10 31V7h14" fill="none" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<ellipse cx="22" cy="18" rx="6.2" ry="7.5" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.6"/>'
+    + '<path d="M18 11h8M18 25h8" stroke="' + esc(c2) + '" stroke-width="2.4"/>'
+  ),
+  iwakura: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="25" rx="13" ry="5" fill="' + esc(c) + '"/>'
+    + '<path d="M11 24l4-14 7 2 2 12z" fill="' + esc(c2) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+    + '<ellipse cx="25" cy="22" rx="4" ry="2.8" fill="' + esc(TOPF.sand) + '"/>'
+  ),
+  // 4. Südisland
+  varda: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="27" rx="9" ry="3.2" fill="' + esc(c) + '"/>'
+    + '<ellipse cx="18" cy="22" rx="6.8" ry="2.8" fill="' + esc(c2) + '"/>'
+    + '<ellipse cx="18" cy="17.2" rx="4.8" ry="2.4" fill="' + esc(c) + '"/>'
+    + '<ellipse cx="18" cy="13" rx="3" ry="2" fill="' + esc(c2) + '"/>'
+    + '<circle cx="18" cy="9.5" r="2" fill="' + esc(c) + '"/>'
+  ),
+  treibholz: (c, c2) => _dSvg(
+    '<path d="M6 19l24-3v5l-24 3z" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<rect x="8" y="22" width="5" height="7" fill="' + esc(c2) + '"/>'
+    + '<rect x="23" y="20" width="5" height="9" fill="' + esc(c2) + '"/>'
+  ),
+  lavafindling: (c, c2) => _dSvg(
+    '<path d="M7 27l3-13 9-5 9 6 2 12z" fill="' + esc(c) + '" stroke="' + esc(TOPF.tinte) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+    + '<ellipse cx="20" cy="13" rx="4.5" ry="2.2" fill="' + esc(c2) + '"/>'
+  ),
+  sturmlaterne: (c, c2) => _dSvg(
+    '<path d="M18 22v9" stroke="' + esc(c) + '" stroke-width="2.6" stroke-linecap="round"/>'
+    + '<rect x="13" y="12" width="10" height="10" rx="2" fill="' + esc(c2) + '" stroke="' + esc(c) + '" stroke-width="2"/>'
+    + '<path d="M11 12l7-5 7 5z" fill="' + esc(c) + '"/>'
+  ),
+  alfhol: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="26" rx="11" ry="4.5" fill="' + esc(TOPF.schiefer) + '"/>'
+    + '<rect x="11" y="15" width="14" height="10" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2"/>'
+    + '<rect x="16" y="19" width="4" height="6" fill="' + esc(TOPF.ocker) + '"/>'
+    + '<path d="M9 16l9-7 9 7z" fill="' + esc(c2) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+  ),
+  // 5. New York
+  milchkiste: (c, c2) => _dSvg(
+    '<rect x="9" y="12" width="18" height="17" rx="2" fill="' + esc(c) + '" stroke="' + esc(TOPF.tinte) + '" stroke-width="1.4"/>'
+    + '<path d="M9 18h18M9 24h18M15 12v17M21 12v17" stroke="' + esc(TOPF.papier) + '" stroke-width="1.2"/>'
+    + '<rect x="8" y="10" width="20" height="3.5" rx="1" fill="' + esc(c2) + '"/>'
+  ),
+  reifenkuebel: (c, c2) => _dSvg(
+    '<ellipse cx="18" cy="14" rx="7" ry="4.5" fill="' + esc(c2) + '"/>'
+    + '<ellipse cx="18" cy="23" rx="12" ry="6.5" fill="' + esc(c) + '" stroke="' + esc(TOPF.tinte) + '" stroke-width="1.5"/>'
+    + '<ellipse cx="18" cy="21" rx="7.5" ry="3.2" fill="' + esc(TOPF.dunkelholz) + '"/>'
+  ),
+  mosaikplatte: (c, c2) => _dSvg(
+    '<rect x="7" y="7" width="22" height="22" rx="2" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.4"/>'
+    + '<rect x="10" y="10" width="6" height="6" fill="' + esc(c2) + '"/><rect x="20" y="10" width="6" height="6" fill="' + esc(TOPF.ocker) + '"/>'
+    + '<rect x="10" y="20" width="6" height="6" fill="' + esc(TOPF.terrakotta) + '"/><rect x="20" y="20" width="6" height="6" fill="' + esc(TOPF.blattgruen) + '"/>'
+    + '<circle cx="18" cy="18" r="2.6" fill="' + esc(TOPF.zinnober) + '"/>'
+  ),
+  laternenpfahl: (c, c2) => _dSvg(
+    '<path d="M13 31V7h11v3" fill="none" stroke="' + esc(c) + '" stroke-width="2.4" stroke-linecap="round"/>'
+    + '<circle cx="24" cy="13" r="4.5" fill="' + esc(c2) + '" stroke="' + esc(c) + '" stroke-width="1.4"/>'
+  ),
+  pinwand: (c, c2) => _dSvg(
+    '<path d="M9 31V10M27 31V10" stroke="' + esc(c) + '" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<rect x="7" y="8" width="22" height="16" fill="' + esc(TOPF.sand) + '" stroke="' + esc(c) + '" stroke-width="2.2"/>'
+    + '<rect x="10" y="11" width="5" height="6" fill="' + esc(c2) + '"/><rect x="17" y="12" width="5" height="5" fill="' + esc(TOPF.ocker) + '"/>'
+    + '<rect x="13" y="18" width="6" height="4" fill="' + esc(TOPF.meer) + '"/>'
+  ),
+  // 6. Xochimilco
+  petate: (c, c2) => _dSvg(
+    '<path d="M5 24l6-12h20l-6 12z" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<path d="M10 14h20M8 18h20M6 22h20M14 12l-6 12M20 12l-6 12M26 12l-6 12" stroke="' + esc(c2) + '" stroke-width="0.9"/>'
+  ),
+  tonschalen: (c, c2) => _dSvg(
+    '<path d="M6 19h18l-3 9H9z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<path d="M18 14h12l-2 7h-8z" fill="' + esc(c2) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.3" stroke-linejoin="round"/>'
+  ),
+  metate: (c, c2) => _dSvg(
+    '<path d="M6 19l24-4v5L6 24z" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<rect x="9" y="23" width="4" height="6" fill="' + esc(c2) + '"/><rect x="23" y="20" width="4" height="9" fill="' + esc(c2) + '"/>'
+    + '<ellipse cx="18" cy="14" rx="6" ry="2.2" fill="' + esc(c2) + '"/>'
+  ),
+  kienspan: (c, c2) => _dSvg(
+    '<path d="M13 30l2-14h6l2 14z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<path d="M18 5c3 3 4 6 2.5 9a2.8 2.8 0 0 1-5 0C14 11 15 8 18 5z" fill="' + esc(c2) + '"/>'
+  ),
+  cempasuchil: (c, c2) => _dSvg(
+    '<circle cx="18" cy="18" r="10.5" fill="none" stroke="' + esc(c2) + '" stroke-width="4.5"/>'
+    + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+      const a = (i / 8) * Math.PI * 2;
+      return '<circle cx="' + (18 + Math.cos(a) * 10.5).toFixed(1) + '" cy="' + (18 + Math.sin(a) * 10.5).toFixed(1) + '" r="2.7" fill="' + esc(i % 2 ? c : TOPF.zinnober) + '"/>';
+    }).join('')
+  )
+};
