@@ -6,16 +6,17 @@ NBILD.kaninchen = {
   zeichne(g, f, pose, i, D) {
     const [c0, c1, c2] = D.farben[f] || D.farben[0], fell = FT[c0], hell = FT[c1], dk = nDunkel(fell, 0.16), rosa = FT.altrosa, auge = FT.tinte;
     const ruh = pose === 'ruh', hop = pose === 'geh' ? [0, -9, -13, -5][i % 4] : pose === 'froh' ? [0, -20][i % 2] : 0, lang = pose === 'geh' && i % 4 ? 1 : 0, y = hop + (ruh ? 5 : 0);
-    fE(g, 24, 82 + y, 9, 9, hell); // Blume
+    fE(g, 24, 82 + y, 9.5, 9.5, hell); fE(g, 22, 80 + y, 5, 5, FT.papier); // Blume mit Lichtpunkt
     if (lang) { fE(g, 26, 100 + y * 0.5, 13, 4.5, dk, 0.5); fE(g, 92, 99 + y * 0.6, 11, 4, dk, -0.5); } else if (!ruh) { fE(g, 48, 103 + hop, 16, 4.6, dk); fE(g, 84, 104 + hop, 9, 4, dk); }
     g.fillStyle = fell; g.beginPath(); g.moveTo(24, 88 + y); g.quadraticCurveTo(22, 54 + y, 54, 54 + y); g.quadraticCurveTo(80, 54 + y, 94, 72 + y); g.quadraticCurveTo(98, 103 + y - (ruh ? 3 : 0), 76, 103 + y - (ruh ? 3 : 0)); g.lineTo(38, 103 + y - (ruh ? 3 : 0)); g.quadraticCurveTo(25, 101 + y, 24, 88 + y); g.fill();
     if (c2) { fE(g, 50, 64 + y, 13, 8, FT[c2], -0.2); fE(g, 70, 74 + y, 6, 5, FT[c2]); }
-    fE(g, 45, 88 + y, 17, 14, dk, 0.1); fE(g, 86, 92 + y, 9, 8, hell);
+    fE(g, 45, 88 + y, 17, 14, dk, 0.1); fE(g, 86, 92 + y, 9.5, 8.2, hell);
     const kx = 94, ky = (pose === 'pick' ? 82 + (i % 2) * 2 : ruh ? 72 : 62) + y, ohr = (x, a, c) => { g.save(); g.translate(x, ky - 9); g.rotate(a); fE(g, 0, -15, 5.4, 17, c); fE(g, 0.6, -14, 2.4, 12, rosa); g.restore(); };
     const haeng = D.ohr === 'haenge'; if (!haeng) { ohr(kx - 7, lang ? -1 : -0.42, dk); }
-    fE(g, kx, ky, 14.5, 12.5, fell); fE(g, kx + 8, ky + 4, 7, 6, hell); if (c2) fE(g, kx - 2, ky - 7, 6, 4.5, FT[c2]);
+    fE(g, kx, ky, 14.5, 12.5, fell); fE(g, kx + 8, ky + 4, 7.5, 6.4, hell); if (c2) fE(g, kx - 2, ky - 7, 6, 4.5, FT[c2]);
     if (haeng) { g.save(); g.translate(kx - 6, ky - 6); g.rotate(lang ? 0.7 : 0.18); fE(g, 0, 11, 6, 16, dk); g.restore(); } else ohr(kx - 2, lang ? -0.8 : -0.12, fell);
-    fE(g, kx + 14, ky + 2, 2.4, 1.9, rosa); if (ruh && i) fL(g, auge, 1.9, [[kx + 2, ky - 2], [kx + 7, ky - 2]]); else { fE(g, kx + 5, ky - 2.5, 2.6, 3, D.auge ? FT[D.auge] : auge); fE(g, kx + 5.9, ky - 3.6, 0.9, 0.9, FT.papier); }
+    fE(g, kx + 14, ky + 2, 2.4, 1.9, rosa); fE(g, kx + 14.5, ky + 1.5, 0.8, 0.6, FT.papier);
+    if (ruh && i) fL(g, auge, 1.9, [[kx + 2, ky - 2], [kx + 7, ky - 2]]); else { fE(g, kx + 5, ky - 2.5, 2.7, 3.1, D.auge ? FT[D.auge] : auge); fE(g, kx + 6.0, ky - 3.7, 0.95, 0.95, FT.papier); }
     if (pose === 'pick') { fL(g, FT.blattgruen, 2.6, [[kx + 14, ky + 6], [kx + 22, ky + 1 + (i % 2) * 3]]); fE(g, kx + 23, ky + (i % 2) * 3, 4.4, 2.6, FT.maigruen, -0.5); }
   },
   stall(T, o, D) { // Holzstall auf Beinen: links Drahtfront, rechts die geschlossene Schlafkammer, davor eine Rampe

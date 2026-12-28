@@ -11,10 +11,17 @@ NBILD.huhn = {
     g.fillStyle = leib; g.beginPath(); g.moveTo(26, 52 + y0); g.quadraticCurveTo(30, 92 + y0, 62, 92 + y0); g.quadraticCurveTo(92, 90 + y0, 92, 58 + y0); g.quadraticCurveTo(74, 46 + y0, 52, 55 + y0); g.quadraticCurveTo(36, 58 + y0, 26, 52 + y0); g.fill(); // Leib
     const kx = pick ? 104 : 88, ky = pick ? 86 : (ruh ? 44 : 26) + (pose === 'geh' && i % 2 ? 1 : 0);
     g.fillStyle = hals; g.beginPath(); g.moveTo(68, 58 + y0); g.quadraticCurveTo(76, (pick ? 62 : 30) + y0 * 0.6, kx - 8, ky - 4); g.lineTo(kx + 8, ky + 6); g.quadraticCurveTo(100, (pick ? 78 : 60) + y0, 90, 72 + y0); g.quadraticCurveTo(76, 74 + y0, 68, 58 + y0); g.fill();
-    fE(g, 54, 68 + y0, 20, 12, dk, 0.12); fP(g, dk, [[38, 62 + y0], [26, 66 + y0], [40, 74 + y0]]); // Flügel
+    const wingL = nDunkel(leib, 0.24);
+    fE(g, 54, 68 + y0, 20, 12, dk, 0.12);
+    fE(g, 48, 70 + y0, 14, 7.5, wingL, 0.16);
+    [[39, 64], [34, 69], [41, 74]].forEach(([fx, fy]) => fE(g, fx, fy + y0, 7.5, 4.2, wingL, 0.2));
     fP(g, rot, [[kx - 9, ky - 7], [kx - 8, ky - 17], [kx - 3, ky - 12], [kx + 1, ky - 19], [kx + 4, ky - 12], [kx + 9, ky - 15], [kx + 8, ky - 5]]); // Kamm
-    fE(g, kx, ky, 10, 9.5, hals === FT.tinte && leib !== FT.tinte ? leib : nHell(hals, 0.08)); fP(g, schn, pick ? [[kx + 3, ky + 7], [kx + 9, ky + 4], [kx + 9, ky + 17]] : [[kx + 8, ky - 3], [kx + 19, ky + 2], [kx + 8, ky + 5]]);
-    fE(g, kx + 5, ky + 10, 3.4, 5.4, rot); if (ruh && i) fL(g, auge, 1.8, [[kx, ky - 1], [kx + 5, ky - 1]]); else fE(g, kx + 3, ky - 2, 1.9, 1.9, auge);
+    fE(g, kx, ky, 10, 9.5, hals === FT.tinte && leib !== FT.tinte ? leib : nHell(hals, 0.08));
+    fP(g, schn, pick ? [[kx + 3, ky + 7], [kx + 9, ky + 4], [kx + 9, ky + 17]] : [[kx + 8, ky - 3], [kx + 19, ky + 2], [kx + 8, ky + 5]]);
+    fL(g, nHell(schn, 0.25), 1.3, pick ? [[kx + 6, ky + 6], [kx + 8, ky + 12]] : [[kx + 9, ky - 1.4], [kx + 15.5, ky + 0.8]]);
+    fE(g, kx + 5, ky + 10, 3.4, 5.4, rot);
+    if (ruh && i) fL(g, auge, 1.8, [[kx, ky - 1], [kx + 5, ky - 1]]);
+    else { fE(g, kx + 3, ky - 2, 2.2, 2.4, auge); fE(g, kx + 3.7, ky - 2.9, 0.8, 0.8, FT.papier); }
   },
   stall(T, o, D) {
     const F = FT, W = 1.0, L = 0.78, y0 = 0.32, h = 0.55, stein = D.stall === 'stein', jp = D.stall === 'brett', wand = stein ? F.sand : jp ? F.dunkelholz : F.schieferblau, rand = stein ? F.schiefer : jp ? F.holz : F.papier;

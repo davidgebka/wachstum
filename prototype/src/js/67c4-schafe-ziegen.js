@@ -6,9 +6,21 @@ NBILD.schaf = {
   zeichne(g, f, pose, i, D) {
     const [c0, c1] = D.farben[f % D.farben.length], nackt = f >= D.farben.length || i >= 10, wo = nackt ? nHell(FT[c0], 0.35) : FT[c0], ge = FT[c1], ho = FT.dunkelholz, ruh = pose === 'ruh', y = ruh ? 18 : 0, frisst = pose === 'pick', fr = i % 10;
     if (!ruh) nBeine(g, ge, pose === 'geh', fr, 36, 72, 76, 105, 6, FT.tinte);
-    if (nackt) { g.fillStyle = wo; g.beginPath(); g.ellipse(56, 66 + y, 32, 17, 0, 0, 7); g.fill(); } else { [[34, 62, 17], [48, 54, 18], [64, 54, 18], [78, 60, 17], [40, 74, 17], [58, 76, 19], [75, 74, 16]].forEach(([a, b, r]) => fE(g, a, b + y, r, r * 0.92, wo)); [[42, 60], [58, 66], [72, 62], [50, 78]].forEach(([a, b]) => { g.strokeStyle = nDunkel(wo, 0.13); g.lineWidth = 2.4; g.beginPath(); g.arc(a, b + y, 6, 0.4, 2.8); g.stroke(); }); }
-    const kx = frisst ? 101 : 97, ky = frisst ? 90 : 46 + y; fL(g, nackt ? wo : ge, 13, [[84, 60 + y], [kx - 3, ky - 2]]); fP(g, ge, [[kx - 9, ky - 9], [kx + 4, ky - 9], [kx + 17, ky + 6], [kx + 12, ky + 12], [kx - 7, ky + 8]]); fE(g, kx - 12, ky - 3, 7, 3.6, nDunkel(ge, 0.18), 0.5); if (!nackt) fE(g, kx - 3, ky - 11, 9, 6, wo);
-    if (D.horn) { g.strokeStyle = ho; g.lineWidth = 4.4; g.lineCap = 'round'; g.beginPath(); g.arc(kx - 8, ky - 4, 8, -1.9, 1.7); g.stroke(); } if (ruh && fr) fL(g, FT.papier, 1.6, [[kx + 1, ky - 2], [kx + 6, ky - 1]]); else { fE(g, kx + 4, ky - 2, 2.3, 2.3, FT.papier); fE(g, kx + 4.5, ky - 2, 1.2, 1.2, FT.tinte); }
+    if (nackt) { g.fillStyle = wo; g.beginPath(); g.ellipse(56, 66 + y, 32, 17, 0, 0, 7); g.fill(); fE(g, 56, 74 + y, 24, 6, nDunkel(wo, 0.12)); }
+    else {
+      fE(g, 24, 68 + y, 8, 7, nDunkel(wo, 0.12)); // kleiner Schwanz
+      [[34, 62, 17], [48, 54, 18], [64, 54, 18], [78, 60, 17], [40, 74, 17], [58, 76, 19], [75, 74, 16]].forEach(([a, b, r]) => fE(g, a, b + y, r, r * 0.92, wo));
+      [[42, 60], [58, 66], [72, 62], [50, 78]].forEach(([a, b]) => { g.strokeStyle = nDunkel(wo, 0.14); g.lineWidth = 2.4; g.beginPath(); g.arc(a, b + y, 6, 0.4, 2.8); g.stroke(); });
+      [[48, 52, 9], [64, 51, 9]].forEach(([a, b, r]) => fE(g, a, b + y, r, r * 0.72, nHell(wo, 0.14))); // sanfter Lichtschein oben
+    }
+    const kx = frisst ? 101 : 97, ky = frisst ? 90 : 46 + y;
+    fL(g, nackt ? wo : ge, 13, [[84, 60 + y], [kx - 3, ky - 2]]);
+    fP(g, ge, [[kx - 9, ky - 9], [kx + 4, ky - 9], [kx + 17, ky + 6], [kx + 12, ky + 12], [kx - 7, ky + 8]]);
+    fE(g, kx - 12, ky - 3, 7, 3.6, nDunkel(ge, 0.18), 0.5);
+    if (!nackt) { fE(g, kx - 3, ky - 11, 9.5, 6.2, wo); fE(g, kx - 5, ky - 13, 5.5, 3.5, nHell(wo, 0.14)); }
+    if (D.horn) { g.strokeStyle = ho; g.lineWidth = 4.4; g.lineCap = 'round'; g.beginPath(); g.arc(kx - 8, ky - 4, 8, -1.9, 1.7); g.stroke(); }
+    if (ruh && fr) fL(g, FT.papier, 1.6, [[kx + 1, ky - 2], [kx + 6, ky - 1]]);
+    else { fE(g, kx + 4, ky - 2, 2.4, 2.4, FT.papier); fE(g, kx + 4.5, ky - 2, 1.3, 1.3, FT.tinte); fE(g, kx + 5.0, ky - 2.6, 0.55, 0.55, FT.papier); }
   },
   stall(T, o, D) { // Schäferkarren mit Tonnendach auf vier Rädern
     const F = FT, W = 1.0, L = 0.62, y0 = 0.24, h = 0.5; T.kasten(W, 0.05, L, F.dunkelholz, 0, y0, 0); T.kasten(W - 0.04, h, L - 0.04, F.meer, 0, y0 + h / 2, 0); for (let i = 1; i < 7; i++) T.kasten(0.012, h, L - 0.03, F.meer + '|0.84', -W / 2 + i * W / 7, y0 + h / 2, 0);
