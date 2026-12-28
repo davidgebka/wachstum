@@ -622,7 +622,7 @@ const NATIV_PUP = (() => {
     const side = c.angle === 's', sx = side ? cx - 1 : cx + 21, sy = ty + 13;
     if (k === 'phone') {
       const hx = cx + (side ? 23 : 13), hy2 = ty + 29 + (c.f % 2);
-      g.fillStyle = c.P.ink; rrect(g, hx - 4, hy2 - 16, 9.5, 17, 2); g.fill(); g.fillStyle = '#6e8fae'; g.fillRect(hx - 2.6, hy2 - 14, 6.7, 12);
+      g.fillStyle = c.P.ink; rrect(g, hx - 4, hy2 - 16, 9.5, 17, 2); g.fill(); g.fillStyle = TOPF.meer; g.fillRect(hx - 2.6, hy2 - 14, 6.7, 12);
       armTo(g, c, sx, sy, hx, hy2, side ? 9 : -13); return;
     }
     // Gesten aus REG.gesten (Etappe F4): Buch, Notizblock, Handschere prüfen, Hand über den Augen
@@ -630,23 +630,23 @@ const NATIV_PUP = (() => {
       const mx = cx + (side ? 20 : 3), my = ty + 27, w = k === 'buch' ? 15 : 9, h = 15;
       g.save(); g.translate(mx, my); g.lineJoin = 'round';
       if (k === 'buch') { // aufgeschlagen, der Einband zu uns; Bild 1 blättert um
-        g.fillStyle = '#c85a46'; g.beginPath(); g.moveTo(-w, -h + 2); g.lineTo(0, -h + 5); g.lineTo(w, -h + 2); g.lineTo(w, 1); g.lineTo(0, 4); g.lineTo(-w, 1); g.closePath(); g.fill();
-        g.fillStyle = '#f2ead8'; g.beginPath(); g.moveTo(-w + 1.5, -h); g.lineTo(0, -h + 3); g.lineTo(w - 1.5, -h); g.lineTo(w - 1.5, -h + 2.2); g.lineTo(0, -h + 5.2); g.lineTo(-w + 1.5, -h + 2.2); g.closePath(); g.fill();
+        g.fillStyle = TOPF.terrakotta; g.beginPath(); g.moveTo(-w, -h + 2); g.lineTo(0, -h + 5); g.lineTo(w, -h + 2); g.lineTo(w, 1); g.lineTo(0, 4); g.lineTo(-w, 1); g.closePath(); g.fill();
+        g.fillStyle = TOPF.papier; g.beginPath(); g.moveTo(-w + 1.5, -h); g.lineTo(0, -h + 3); g.lineTo(w - 1.5, -h); g.lineTo(w - 1.5, -h + 2.2); g.lineTo(0, -h + 5.2); g.lineTo(-w + 1.5, -h + 2.2); g.closePath(); g.fill();
         if (c.f % 2) { g.beginPath(); g.moveTo(0, -h + 4); g.lineTo(6, -h - 5); g.lineTo(9, -h - 2); g.lineTo(3, -h + 4); g.closePath(); g.fill(); }
         g.strokeStyle = c.P.ink; g.lineWidth = 1; g.globalAlpha = 0.5; g.beginPath(); g.moveTo(0, -h + 5); g.lineTo(0, 4); g.stroke();
       } else {
-        g.rotate(-0.12); g.fillStyle = '#9a7a4e'; rrect(g, -w, -h + 2, w * 2, h + 2, 2); g.fill(); g.fillStyle = '#f2ead8'; rrect(g, -w + 1.5, -h + 4, w * 2 - 3, h - 2, 1); g.fill();
+        g.rotate(-0.12); g.fillStyle = TOPF.bronze; rrect(g, -w, -h + 2, w * 2, h + 2, 2); g.fill(); g.fillStyle = TOPF.papier; rrect(g, -w + 1.5, -h + 4, w * 2 - 3, h - 2, 1); g.fill();
         g.strokeStyle = c.P.ink; g.globalAlpha = 0.45; g.lineWidth = 1; [0, 1, 2].forEach((i) => { g.beginPath(); g.moveTo(-w + 4, -h + 7 + i * 3.4); g.lineTo(w - 5 - i * 2, -h + 7 + i * 3.4); g.stroke(); });
       }
       g.restore();
       if (k === 'buch') { armTo(g, c, sx, sy, mx + w - 1, my - 2, side ? 8 : -9); return; }
-      const px = mx + 5 + (c.f % 2) * 3, py = my - 5; g.strokeStyle = '#e0a83c'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(px - 3, py - 2); g.lineTo(px + 5, py - 10); g.stroke();
+      const px = mx + 5 + (c.f % 2) * 3, py = my - 5; g.strokeStyle = TOPF.ocker; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(px - 3, py - 2); g.lineTo(px + 5, py - 10); g.stroke();
       armTo(g, c, sx, sy, px + 3, py - 1, side ? 8 : -10); return;
     }
     if (k === 'werkzeug') { // Handschere vor den Augen drehen
       const hx = cx + (side ? 25 : 17), hy2 = ty + 17, a = c.f % 2 ? 0.5 : -0.1;
-      g.save(); g.translate(hx, hy2); g.rotate(a); g.lineCap = 'round'; g.strokeStyle = '#c85a46'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(-3, 7); g.lineTo(0, -3); g.moveTo(4, 7); g.lineTo(0, -3); g.stroke();
-      g.strokeStyle = '#8b98a0'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -4); g.lineTo(-3, -15); g.moveTo(0, -4); g.lineTo(4, -14); g.stroke(); g.restore();
+      g.save(); g.translate(hx, hy2); g.rotate(a); g.lineCap = 'round'; g.strokeStyle = TOPF.terrakotta; g.lineWidth = 3.4; g.beginPath(); g.moveTo(-3, 7); g.lineTo(0, -3); g.moveTo(4, 7); g.lineTo(0, -3); g.stroke();
+      g.strokeStyle = TOPF.schiefer; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -4); g.lineTo(-3, -15); g.moveTo(0, -4); g.lineTo(4, -14); g.stroke(); g.restore();
       armTo(g, c, sx, sy, hx, hy2 + 3, side ? 9 : -12); return;
     }
     if (k === 'rauch') { // Bild 0 Hand unten, 1 am Mund mit heller Glut, 2 und 3 Hand unten, Rauch steigt auf

@@ -71,9 +71,9 @@ const rastHand = (g, hx, hy2, kit, f, skin) => {
   if (f === 3 || f === 2 && fo === 'radi') {
     if (fo === 'brezel') { g.strokeStyle = FIGC.brezel; g.lineWidth = 4; g.beginPath(); g.ellipse(hx - 2, hy2 - 7, 8, 6, 0, 0, 7); g.stroke(); g.fillStyle = FIGC.brezelSalz; [[-6, -10], [1, -13], [4, -4]].forEach(([a, b]) => g.fillRect(hx + a, hy2 + b, 1.6, 1.6)); }
     else if (fo === 'radi') { circ(hx - 2, hy2 - 8, 6.5, FIGC.radi); ell(hx - 2, hy2 - 3, 2.4, 3.6, FIGC.radiWeiss); g.strokeStyle = FIGC.radiGruen; g.lineWidth = 2; g.beginPath(); g.moveTo(hx - 2, hy2 - 14); g.lineTo(hx + 1, hy2 - 20); g.stroke(); }
-    else if (fo === 'focaccia') { rr(hx - 11, hy2 - 12, 24, 10, 4, '#d9b372'); rr(hx - 10, hy2 - 12, 22, 4, 2, '#e8cb8e'); [[-5, -9], [2, -7], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1.1, '#5e784c')); }
-    else if (fo === 'onigiri') { g.fillStyle = '#f7f4ec'; g.beginPath(); g.moveTo(hx, hy2 - 18); g.lineTo(hx + 10, hy2 - 2); g.lineTo(hx - 10, hy2 - 2); g.closePath(); g.fill(); rr(hx - 6, hy2 - 9, 12, 7, 1.5, '#28312b'); }
-    else if (fo === 'hoshigaki') { ell(hx, hy2 - 9, 8.5, 6.5, '#c86022'); ell(hx, hy2 - 10.5, 6.5, 4, '#de7a32'); }
+    else if (fo === 'focaccia') { rr(hx - 11, hy2 - 12, 24, 10, 4, TOPF.lehm); rr(hx - 10, hy2 - 12, 22, 4, 2, TOPF.stroh); [[-5, -9], [2, -7], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1.1, TOPF.oliv)); }
+    else if (fo === 'onigiri') { g.fillStyle = TOPF.schnee; g.beginPath(); g.moveTo(hx, hy2 - 18); g.lineTo(hx + 10, hy2 - 2); g.lineTo(hx - 10, hy2 - 2); g.closePath(); g.fill(); rr(hx - 6, hy2 - 9, 12, 7, 1.5, TOPF.kohle); }
+    else if (fo === 'hoshigaki') { ell(hx, hy2 - 9, 8.5, 6.5, TOPF.terrakotta); ell(hx, hy2 - 10.5, 6.5, 4, TOPF.ocker); }
     else if (fo !== 'brot' && RASTDRAW[fo]) wieTisch(fo);
     else { rr(hx - 10, hy2 - 14, 22, 12, 5, FIGC.brot); rr(hx - 10, hy2 - 14, 22, 4, 3, FIGC.brotKruste); [[-4, -8], [3, -6], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1, FIGC.brotKorn)); }
     circ(hx + 5, hy2 + 1, 5, skin);
