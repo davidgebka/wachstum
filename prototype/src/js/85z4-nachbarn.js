@@ -37,7 +37,7 @@ const NBW = KAN ? { am: 'Am Kanal', kommt: 'kommt mit dem Boot und hat einen Wun
   : { am: 'Am Zaun', kommt: 'steht am Zaun und hat einen Wunsch.', reich: 'über den Zaun reichen', schau: 'Schaut manchmal über den Zaun.', da: 'Mit jedem Beet trauen sich mehr Leute ans Tor. Wer etwas aus dem Garten bekommt, bringt beim nächsten Mal etwas mit.' };
 const nbHat = (w) => (istKoch(w.k) ? !kochNein(w.k.slice(2), true) : haltDa(w.k) >= w.kg - 0.001);
 const nbKg = (v) => (v < 1 ? Math.round(v * 1000) + ' g' : kg(v).replace(',0', '') + ' kg');
-const nbDankTxt = (g) => (g.art === 'mat' ? matTxt(g) : g.art === 'karren' ? 'hilft beim Schutt: ' + g.n + ' Karren sind weg' : g.art === 'samen' ? 'Samen: ' + nmK(g.k) : g.art === 'schlamm' ? 'bringt ' + g.n * REG.schlamm.fahrt + ' l Schlamm vom Kanal' : 'ein Verlängerungskabel aus dem Küchenfenster');
+const nbDankTxt = (g) => (g.art === 'mat' ? matTxt(g) : g.art === 'karren' ? 'hilft beim Schutt: ' + g.n + ' Karren sind weg' : g.art === 'samen' ? 'Samen: ' + nmK(g.k) + (st.seeds[g.k] ? ' (schon in deiner Sammlung)' : ' (neu: Sorten jetzt wählbar)') : g.art === 'schlamm' ? 'bringt ' + g.n * REG.schlamm.fahrt + ' l Schlamm vom Kanal' : 'ein Verlängerungskabel aus dem Küchenfenster');
 const nbDanke = (g) => {
   if (g.art === 'mat') { const m = matVon(); GARD.mat = Object.assign({}, m, { z: m.z + g.z, b: m.b + g.b }); }
   else if (g.art === 'karren') nbKarren(g.n);

@@ -12,8 +12,8 @@ const hexCss = (v) => (typeof v === 'number' ? '#' + v.toString(16).padStart(6, 
 // Arten der Vogelscheuche, die Region wählt eine (REG.scheuche). form: Zeichnung; krempe: halbe Breite des Huts; Farben als Rolle der Region oder fest
 const SCHEUCHE = kat('SCHEUCHE', {
   stroh: { form: 'mantel', krempe: 44 },
-  sonnenhut: { form: 'mantel', krempe: 50, schal: '#3f6b52' }, // breiter Hut gegen die Sonne
-  noragi: { form: 'noragi', pfahl: '#9c9258', schal: '#3b4a62', kopf: '#f0e7d2' } // Kakashi: Bambus, Arbeitsjacke, Riedhut
+  sonnenhut: { form: 'mantel', krempe: 50, schal: TOPF.waldgruen }, // breiter Hut gegen die Sonne
+  noragi: { form: 'noragi', pfahl: TOPF.oliv, schal: TOPF.indigo, kopf: TOPF.papier } // Kakashi: Bambus, Arbeitsjacke, Riedhut
 });
 const drawScare2D = (g, coatCol, hatCol) => {
   const art = SCHEUCHE[regF('scheuche')] || SCHEUCHE.stroh;
@@ -22,8 +22,8 @@ const drawScare2D = (g, coatCol, hatCol) => {
   const pal = (r, fb) => (rp[r] != null ? hexCss(rp[r]) : (typeof STYLE !== 'undefined' && STYLE.palette && STYLE.aufl && STYLE.palette.rollen && STYLE.palette.rollen[r] ? STYLE.aufl('@' + r) : fb));
   const dk = (hex, a = 0.2) => { const s = String(hex).replace('#', ''), n = parseInt(s.length === 3 ? s.replace(/(.)/g, '$1$1') : s, 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * (1 - a)))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-  const poleC = art.pfahl || pal('Holz', '#7a4a2a'), poleD = dk(poleC, 0.24), strawC = pal('Y', '#e8ad2e'), patchC = pal('C', '#ecd49a');
-  const scarfC = art.schal || pal('R', '#d93829'), scarfD = dk(scarfC, 0.2), headC = art.kopf || pal('C', '#e5cf9f'), cheekC = pal('P', TOPF.altrosa), inkC = pal('K', TOPF.tinte);
+  const poleC = art.pfahl || pal('Holz', TOPF.holz), poleD = dk(poleC, 0.24), strawC = pal('Y', TOPF.ocker), patchC = pal('C', TOPF.stroh);
+  const scarfC = art.schal || pal('R', TOPF.zinnober), scarfD = dk(scarfC, 0.2), headC = art.kopf || pal('C', TOPF.stroh), cheekC = pal('P', TOPF.altrosa), inkC = pal('K', TOPF.tinte);
   const cx = 100;
   // Pfahl + Querlatte (Bambus oder Holz)
   g.fillStyle = poleC; rr(g, cx - 5, 62, 10, 174, 4); g.fill();

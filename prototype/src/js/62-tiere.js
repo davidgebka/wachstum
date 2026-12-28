@@ -2,10 +2,10 @@
 const TIERC = STYLE.g('tiere'); // Farben der Kleintiere im Stil-Paket (00b-stil-tiere.js)
 const critG = new THREE.Group(); scene.add(critG);
 const spriteTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; };
-const beeT = spriteTex(128, 128, (g) => { g.scale(2, 2); g.fillStyle = TIERC.bieneFluegel; g.beginPath(); g.ellipse(24, 20, 12, 7.5, -0.5, 0, 7); g.ellipse(40, 20, 12, 7.5, 0.5, 0, 7); g.fill(); g.fillStyle = TIERC.bieneLeib; g.beginPath(); g.ellipse(32, 36, 15.5, 11.5, 0, 0, 7); g.fill(); g.fillStyle = TIERC.bieneStreifen; [24, 33].forEach((x) => { g.beginPath(); g.roundRect ? g.roundRect(x, 25, 4.5, 22, 2) : g.rect(x, 25, 4.5, 22); g.fill(); }); g.beginPath(); g.arc(47, 34, 5.5, 0, 7); g.fill(); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(48.5, 32.5, 1.6, 0, 7); g.fill(); });
+const beeT = spriteTex(128, 128, (g) => { g.scale(2, 2); g.fillStyle = TIERC.bieneFluegel; g.beginPath(); g.ellipse(24, 20, 12, 7.5, -0.5, 0, 7); g.ellipse(40, 20, 12, 7.5, 0.5, 0, 7); g.fill(); g.fillStyle = TIERC.bieneLeib; g.beginPath(); g.ellipse(32, 36, 15.5, 11.5, 0, 0, 7); g.fill(); g.fillStyle = TIERC.bieneStreifen; [24, 33].forEach((x) => { g.beginPath(); g.roundRect ? g.roundRect(x, 25, 4.5, 22, 2) : g.rect(x, 25, 4.5, 22); g.fill(); }); g.beginPath(); g.arc(47, 34, 5.5, 0, 7); g.fill(); g.fillStyle = TOPF.schnee; g.beginPath(); g.arc(48.5, 32.5, 1.6, 0, 7); g.fill(); });
 const hogT = KPAR ? kTex(128, 80, (g) => kIgel(g, TIERC)) : spriteTex(256, 160, (g) => { g.scale(2, 2); g.fillStyle = TIERC.igelFell; g.beginPath(); g.ellipse(58, 50, 44, 26, 0, Math.PI, 0); g.lineTo(102, 56); g.lineTo(14, 56); g.fill(); g.strokeStyle = TIERC.igelStachel; g.lineWidth = 3; for (let q = 0; q < 22; q++) { const a = Math.PI + q / 21 * Math.PI, x = 58 + Math.cos(a) * 40, y = 50 + Math.sin(a) * 23; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); g.stroke(); } g.fillStyle = TIERC.igelSchnauze; g.beginPath(); g.moveTo(96, 40); g.quadraticCurveTo(122, 48, 118, 56); g.lineTo(92, 58); g.fill(); g.fillStyle = TIERC.igelAuge; g.beginPath(); g.arc(119, 54, 3, 0, 7); g.arc(104, 46, 2.2, 0, 7); g.fill(); g.fillStyle = TIERC.igelStachel; [30, 50, 74, 90].forEach((x) => g.fillRect(x, 54, 6, 8)); });
 const BEES = []; for (let q = 0; q < 8; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: beeT, transparent: true, depthWrite: false })); s.scale.set(0.085, 0.085, 1); s.visible = false; critG.add(s); STYLE.brett(s); BEES.push(s); }
-const ladyT = spriteTex(96, 96, (g) => { g.scale(2, 2); g.fillStyle = TIERC.kaeferKopf; g.beginPath(); g.arc(24, 12, 6.2, 0, 7); g.fill(); g.fillStyle = TIERC.kaeferRot; g.beginPath(); g.arc(24, 27, 14.5, 0, 7); g.fill(); g.strokeStyle = TIERC.kaeferKopf; g.lineWidth = 2.2; g.beginPath(); g.moveTo(24, 13); g.lineTo(24, 41); g.stroke(); g.fillStyle = TIERC.kaeferPunkt; [[17, 22], [31, 22], [16, 33], [32, 33], [24, 18]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(21.5, 10, 1.3, 0, 7); g.arc(26.5, 10, 1.3, 0, 7); g.fill(); });
+const ladyT = spriteTex(96, 96, (g) => { g.scale(2, 2); g.fillStyle = TIERC.kaeferKopf; g.beginPath(); g.arc(24, 12, 6.2, 0, 7); g.fill(); g.fillStyle = TIERC.kaeferRot; g.beginPath(); g.arc(24, 27, 14.5, 0, 7); g.fill(); g.strokeStyle = TIERC.kaeferKopf; g.lineWidth = 2.2; g.beginPath(); g.moveTo(24, 13); g.lineTo(24, 41); g.stroke(); g.fillStyle = TIERC.kaeferPunkt; [[17, 22], [31, 22], [16, 33], [32, 33], [24, 18]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }); g.fillStyle = TOPF.schnee; g.beginPath(); g.arc(21.5, 10, 1.3, 0, 7); g.arc(26.5, 10, 1.3, 0, 7); g.fill(); });
 const LADY = []; for (let q = 0; q < 10; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ladyT, transparent: true, depthWrite: false })); s.scale.set(0.068, 0.068, 1); s.visible = false; critG.add(s); STYLE.brett(s); LADY.push(s); }
 const hog = new THREE.Sprite(new THREE.SpriteMaterial({ map: hogT, transparent: true, depthWrite: false })); hog.scale.set(0.36, 0.22, 1); hog.center.set(0.5, 0.1); hog.visible = false; critG.add(hog); STYLE.brett(hog, { art: 'sprite', schatten: true });
 // Laubhaufen
@@ -59,12 +59,12 @@ const animCritters = (t) => {
 // Regionale Mauereidechse (fauna.mauer, z. B. Podarcis muralis an der ligurischen Trockenmauer)
 const lizT = spriteTex(128, 56, (g) => {
   g.scale(2, 2);
-  g.strokeStyle = '#5c6b42'; g.lineWidth = 3.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(22, 15); g.quadraticCurveTo(10, 12, 3, 18); g.stroke();
-  g.fillStyle = '#6f824e'; g.beginPath(); g.ellipse(32, 15, 11, 4.5, 0, 0, 7); g.fill();
-  g.fillStyle = '#8fa064'; g.beginPath(); g.ellipse(32, 13.5, 8, 2.2, 0, 0, 7); g.fill();
-  g.fillStyle = '#5c6b42'; g.beginPath(); g.ellipse(44, 14, 5.2, 3.6, 0.05, 0, 7); g.fill();
-  g.fillStyle = '#1f2419'; g.beginPath(); g.arc(46, 12.8, 1.1, 0, 7); g.fill();
-  g.strokeStyle = '#58663f'; g.lineWidth = 2; [[26, 18, 23, 24], [38, 18, 41, 24], [27, 12, 25, 8], [38, 12, 40, 8]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); });
+  g.strokeStyle = TOPF.waldgruen; g.lineWidth = 3.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(22, 15); g.quadraticCurveTo(10, 12, 3, 18); g.stroke();
+  g.fillStyle = TOPF.oliv; g.beginPath(); g.ellipse(32, 15, 11, 4.5, 0, 0, 7); g.fill();
+  g.fillStyle = TOPF.oliv; g.beginPath(); g.ellipse(32, 13.5, 8, 2.2, 0, 0, 7); g.fill();
+  g.fillStyle = TOPF.waldgruen; g.beginPath(); g.ellipse(44, 14, 5.2, 3.6, 0.05, 0, 7); g.fill();
+  g.fillStyle = TOPF.tinte; g.beginPath(); g.arc(46, 12.8, 1.1, 0, 7); g.fill();
+  g.strokeStyle = TOPF.waldgruen; g.lineWidth = 2; [[26, 18, 23, 24], [38, 18, 41, 24], [27, 12, 25, 8], [38, 12, 40, 8]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); });
 });
 const lizard = new THREE.Sprite(new THREE.SpriteMaterial({ map: lizT, transparent: true, depthWrite: false }));
 lizard.scale.set(0.24, 0.1, 1); lizard.visible = false; critG.add(lizard); STYLE.brett(lizard, { art: 'sprite' });

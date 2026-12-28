@@ -10309,7 +10309,7 @@ const nutzStellen = () => nutzAlle().concat(nutzBau() || []); // auch die Bauste
 const nutzIn = (x, z, m) => nutzStellen().some((o) => Math.abs(x - o.x) < o.b / 2 + m && Math.abs(z - o.z) < o.t / 2 + m);
 const nutzTagNr = (y, d) => y * 366 + d;
 const nutzDa = (o, d) => nutzTagNr(st.year, d) >= nutzTagNr(o.y, o.d);
-const nutzNamen = (k, n, ohne) => { const N = nutzDef(k).namen, frei = N.filter((x) => !(ohne || []).includes(x)), o = []; for (let i = 0; i < n; i++) o.push(frei[i % Math.max(1, frei.length)] || N[i % N.length]); return o; };
+const nutzNamen = (k, n, ohne) => { const N = nutzDef(k).namen, pool = N.filter((x) => !(ohne || []).includes(x)); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; } const o = []; for (let i = 0; i < n; i++) o.push(pool[i % Math.max(1, pool.length)] || N[i % N.length]); return o; };
 const sanNutzEins = (o) => {
   if (!o || typeof o !== 'object' || !nutzDef(o.k)) return null;
   const S = NUTZ[o.k], r2 = (v) => Math.round(v * 100) / 100;
@@ -15967,10 +15967,10 @@ if (typeof setTimeout === 'function') setTimeout(() => {
 const TIERC = STYLE.g('tiere'); // Farben der Kleintiere im Stil-Paket (00b-stil-tiere.js)
 const critG = new THREE.Group(); scene.add(critG);
 const spriteTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return t; };
-const beeT = spriteTex(128, 128, (g) => { g.scale(2, 2); g.fillStyle = TIERC.bieneFluegel; g.beginPath(); g.ellipse(24, 20, 12, 7.5, -0.5, 0, 7); g.ellipse(40, 20, 12, 7.5, 0.5, 0, 7); g.fill(); g.fillStyle = TIERC.bieneLeib; g.beginPath(); g.ellipse(32, 36, 15.5, 11.5, 0, 0, 7); g.fill(); g.fillStyle = TIERC.bieneStreifen; [24, 33].forEach((x) => { g.beginPath(); g.roundRect ? g.roundRect(x, 25, 4.5, 22, 2) : g.rect(x, 25, 4.5, 22); g.fill(); }); g.beginPath(); g.arc(47, 34, 5.5, 0, 7); g.fill(); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(48.5, 32.5, 1.6, 0, 7); g.fill(); });
+const beeT = spriteTex(128, 128, (g) => { g.scale(2, 2); g.fillStyle = TIERC.bieneFluegel; g.beginPath(); g.ellipse(24, 20, 12, 7.5, -0.5, 0, 7); g.ellipse(40, 20, 12, 7.5, 0.5, 0, 7); g.fill(); g.fillStyle = TIERC.bieneLeib; g.beginPath(); g.ellipse(32, 36, 15.5, 11.5, 0, 0, 7); g.fill(); g.fillStyle = TIERC.bieneStreifen; [24, 33].forEach((x) => { g.beginPath(); g.roundRect ? g.roundRect(x, 25, 4.5, 22, 2) : g.rect(x, 25, 4.5, 22); g.fill(); }); g.beginPath(); g.arc(47, 34, 5.5, 0, 7); g.fill(); g.fillStyle = TOPF.schnee; g.beginPath(); g.arc(48.5, 32.5, 1.6, 0, 7); g.fill(); });
 const hogT = KPAR ? kTex(128, 80, (g) => kIgel(g, TIERC)) : spriteTex(256, 160, (g) => { g.scale(2, 2); g.fillStyle = TIERC.igelFell; g.beginPath(); g.ellipse(58, 50, 44, 26, 0, Math.PI, 0); g.lineTo(102, 56); g.lineTo(14, 56); g.fill(); g.strokeStyle = TIERC.igelStachel; g.lineWidth = 3; for (let q = 0; q < 22; q++) { const a = Math.PI + q / 21 * Math.PI, x = 58 + Math.cos(a) * 40, y = 50 + Math.sin(a) * 23; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); g.stroke(); } g.fillStyle = TIERC.igelSchnauze; g.beginPath(); g.moveTo(96, 40); g.quadraticCurveTo(122, 48, 118, 56); g.lineTo(92, 58); g.fill(); g.fillStyle = TIERC.igelAuge; g.beginPath(); g.arc(119, 54, 3, 0, 7); g.arc(104, 46, 2.2, 0, 7); g.fill(); g.fillStyle = TIERC.igelStachel; [30, 50, 74, 90].forEach((x) => g.fillRect(x, 54, 6, 8)); });
 const BEES = []; for (let q = 0; q < 8; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: beeT, transparent: true, depthWrite: false })); s.scale.set(0.085, 0.085, 1); s.visible = false; critG.add(s); STYLE.brett(s); BEES.push(s); }
-const ladyT = spriteTex(96, 96, (g) => { g.scale(2, 2); g.fillStyle = TIERC.kaeferKopf; g.beginPath(); g.arc(24, 12, 6.2, 0, 7); g.fill(); g.fillStyle = TIERC.kaeferRot; g.beginPath(); g.arc(24, 27, 14.5, 0, 7); g.fill(); g.strokeStyle = TIERC.kaeferKopf; g.lineWidth = 2.2; g.beginPath(); g.moveTo(24, 13); g.lineTo(24, 41); g.stroke(); g.fillStyle = TIERC.kaeferPunkt; [[17, 22], [31, 22], [16, 33], [32, 33], [24, 18]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(21.5, 10, 1.3, 0, 7); g.arc(26.5, 10, 1.3, 0, 7); g.fill(); });
+const ladyT = spriteTex(96, 96, (g) => { g.scale(2, 2); g.fillStyle = TIERC.kaeferKopf; g.beginPath(); g.arc(24, 12, 6.2, 0, 7); g.fill(); g.fillStyle = TIERC.kaeferRot; g.beginPath(); g.arc(24, 27, 14.5, 0, 7); g.fill(); g.strokeStyle = TIERC.kaeferKopf; g.lineWidth = 2.2; g.beginPath(); g.moveTo(24, 13); g.lineTo(24, 41); g.stroke(); g.fillStyle = TIERC.kaeferPunkt; [[17, 22], [31, 22], [16, 33], [32, 33], [24, 18]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); }); g.fillStyle = TOPF.schnee; g.beginPath(); g.arc(21.5, 10, 1.3, 0, 7); g.arc(26.5, 10, 1.3, 0, 7); g.fill(); });
 const LADY = []; for (let q = 0; q < 10; q++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ladyT, transparent: true, depthWrite: false })); s.scale.set(0.068, 0.068, 1); s.visible = false; critG.add(s); STYLE.brett(s); LADY.push(s); }
 const hog = new THREE.Sprite(new THREE.SpriteMaterial({ map: hogT, transparent: true, depthWrite: false })); hog.scale.set(0.36, 0.22, 1); hog.center.set(0.5, 0.1); hog.visible = false; critG.add(hog); STYLE.brett(hog, { art: 'sprite', schatten: true });
 const pile = new THREE.Group(); propsG.add(pile);
@@ -16019,12 +16019,12 @@ const animCritters = (t) => {
 };
 const lizT = spriteTex(128, 56, (g) => {
   g.scale(2, 2);
-  g.strokeStyle = '#5c6b42'; g.lineWidth = 3.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(22, 15); g.quadraticCurveTo(10, 12, 3, 18); g.stroke();
-  g.fillStyle = '#6f824e'; g.beginPath(); g.ellipse(32, 15, 11, 4.5, 0, 0, 7); g.fill();
-  g.fillStyle = '#8fa064'; g.beginPath(); g.ellipse(32, 13.5, 8, 2.2, 0, 0, 7); g.fill();
-  g.fillStyle = '#5c6b42'; g.beginPath(); g.ellipse(44, 14, 5.2, 3.6, 0.05, 0, 7); g.fill();
-  g.fillStyle = '#1f2419'; g.beginPath(); g.arc(46, 12.8, 1.1, 0, 7); g.fill();
-  g.strokeStyle = '#58663f'; g.lineWidth = 2; [[26, 18, 23, 24], [38, 18, 41, 24], [27, 12, 25, 8], [38, 12, 40, 8]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); });
+  g.strokeStyle = TOPF.waldgruen; g.lineWidth = 3.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(22, 15); g.quadraticCurveTo(10, 12, 3, 18); g.stroke();
+  g.fillStyle = TOPF.oliv; g.beginPath(); g.ellipse(32, 15, 11, 4.5, 0, 0, 7); g.fill();
+  g.fillStyle = TOPF.oliv; g.beginPath(); g.ellipse(32, 13.5, 8, 2.2, 0, 0, 7); g.fill();
+  g.fillStyle = TOPF.waldgruen; g.beginPath(); g.ellipse(44, 14, 5.2, 3.6, 0.05, 0, 7); g.fill();
+  g.fillStyle = TOPF.tinte; g.beginPath(); g.arc(46, 12.8, 1.1, 0, 7); g.fill();
+  g.strokeStyle = TOPF.waldgruen; g.lineWidth = 2; [[26, 18, 23, 24], [38, 18, 41, 24], [27, 12, 25, 8], [38, 12, 40, 8]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); });
 });
 const lizard = new THREE.Sprite(new THREE.SpriteMaterial({ map: lizT, transparent: true, depthWrite: false }));
 lizard.scale.set(0.24, 0.1, 1); lizard.visible = false; critG.add(lizard); STYLE.brett(lizard, { art: 'sprite' });
@@ -23110,8 +23110,8 @@ let scareMesh = null, scareKey = '';
 const hexCss = (v) => (typeof v === 'number' ? '#' + v.toString(16).padStart(6, '0') : v);
 const SCHEUCHE = kat('SCHEUCHE', {
   stroh: { form: 'mantel', krempe: 44 },
-  sonnenhut: { form: 'mantel', krempe: 50, schal: '#3f6b52' }, // breiter Hut gegen die Sonne
-  noragi: { form: 'noragi', pfahl: '#9c9258', schal: '#3b4a62', kopf: '#f0e7d2' } // Kakashi: Bambus, Arbeitsjacke, Riedhut
+  sonnenhut: { form: 'mantel', krempe: 50, schal: TOPF.waldgruen }, // breiter Hut gegen die Sonne
+  noragi: { form: 'noragi', pfahl: TOPF.oliv, schal: TOPF.indigo, kopf: TOPF.papier } // Kakashi: Bambus, Arbeitsjacke, Riedhut
 });
 const drawScare2D = (g, coatCol, hatCol) => {
   const art = SCHEUCHE[regF('scheuche')] || SCHEUCHE.stroh;
@@ -23120,8 +23120,8 @@ const drawScare2D = (g, coatCol, hatCol) => {
   const pal = (r, fb) => (rp[r] != null ? hexCss(rp[r]) : (typeof STYLE !== 'undefined' && STYLE.palette && STYLE.aufl && STYLE.palette.rollen && STYLE.palette.rollen[r] ? STYLE.aufl('@' + r) : fb));
   const dk = (hex, a = 0.2) => { const s = String(hex).replace('#', ''), n = parseInt(s.length === 3 ? s.replace(/(.)/g, '$1$1') : s, 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * (1 - a)))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
   const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-  const poleC = art.pfahl || pal('Holz', '#7a4a2a'), poleD = dk(poleC, 0.24), strawC = pal('Y', '#e8ad2e'), patchC = pal('C', '#ecd49a');
-  const scarfC = art.schal || pal('R', '#d93829'), scarfD = dk(scarfC, 0.2), headC = art.kopf || pal('C', '#e5cf9f'), cheekC = pal('P', TOPF.altrosa), inkC = pal('K', TOPF.tinte);
+  const poleC = art.pfahl || pal('Holz', TOPF.holz), poleD = dk(poleC, 0.24), strawC = pal('Y', TOPF.ocker), patchC = pal('C', TOPF.stroh);
+  const scarfC = art.schal || pal('R', TOPF.zinnober), scarfD = dk(scarfC, 0.2), headC = art.kopf || pal('C', TOPF.stroh), cheekC = pal('P', TOPF.altrosa), inkC = pal('K', TOPF.tinte);
   const cx = 100;
   g.fillStyle = poleC; rr(g, cx - 5, 62, 10, 174, 4); g.fill();
   g.fillStyle = poleD; rr(g, cx - 64, 104, 128, 10, 4); g.fill();
@@ -26628,7 +26628,7 @@ const NBW = KAN ? { am: 'Am Kanal', kommt: 'kommt mit dem Boot und hat einen Wun
   : { am: 'Am Zaun', kommt: 'steht am Zaun und hat einen Wunsch.', reich: 'über den Zaun reichen', schau: 'Schaut manchmal über den Zaun.', da: 'Mit jedem Beet trauen sich mehr Leute ans Tor. Wer etwas aus dem Garten bekommt, bringt beim nächsten Mal etwas mit.' };
 const nbHat = (w) => (istKoch(w.k) ? !kochNein(w.k.slice(2), true) : haltDa(w.k) >= w.kg - 0.001);
 const nbKg = (v) => (v < 1 ? Math.round(v * 1000) + ' g' : kg(v).replace(',0', '') + ' kg');
-const nbDankTxt = (g) => (g.art === 'mat' ? matTxt(g) : g.art === 'karren' ? 'hilft beim Schutt: ' + g.n + ' Karren sind weg' : g.art === 'samen' ? 'Samen: ' + nmK(g.k) : g.art === 'schlamm' ? 'bringt ' + g.n * REG.schlamm.fahrt + ' l Schlamm vom Kanal' : 'ein Verlängerungskabel aus dem Küchenfenster');
+const nbDankTxt = (g) => (g.art === 'mat' ? matTxt(g) : g.art === 'karren' ? 'hilft beim Schutt: ' + g.n + ' Karren sind weg' : g.art === 'samen' ? 'Samen: ' + nmK(g.k) + (st.seeds[g.k] ? ' (schon in deiner Sammlung)' : ' (neu: Sorten jetzt wählbar)') : g.art === 'schlamm' ? 'bringt ' + g.n * REG.schlamm.fahrt + ' l Schlamm vom Kanal' : 'ein Verlängerungskabel aus dem Küchenfenster');
 const nbDanke = (g) => {
   if (g.art === 'mat') { const m = matVon(); GARD.mat = Object.assign({}, m, { z: m.z + g.z, b: m.b + g.b }); }
   else if (g.art === 'karren') nbKarren(g.n);
