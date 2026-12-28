@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.102",
-    "generatedAt": "2026-12-27T14:06:31.505Z",
+    "version": "0.103",
+    "generatedAt": "2026-12-28T21:40:42.257Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -918,6 +918,9 @@
       "edge": {
         "N": "jaegerzaun"
       },
+      "gelaende": {
+        "umgebung": "bahn"
+      },
       "style": "papier",
       "farben": {
         "liste": [
@@ -1449,6 +1452,7 @@
             "tafel",
             "kuerbisse"
           ],
+          "gesicht": false,
           "farben": [
             "terrakotta",
             "ocker",
@@ -4188,6 +4192,23 @@
       },
       "edge": {
         "S": "lavawall"
+      },
+      "gelaende": {
+        "innen": "haus",
+        "rahmen": "schnee",
+        "gruen": true,
+        "umgebung": "lava",
+        "hof": {
+          "d": 3.2,
+          "tuer": 2.2,
+          "topf": 4.7,
+          "boden": "maigruen",
+          "bluete": {
+            "c": "schieferblau",
+            "von": 158,
+            "bis": 205
+          }
+        }
       },
       "style": "papier",
       "farben": {
@@ -7133,22 +7154,6 @@
         "sommerEnde": 243
       },
       "strom": "netz",
-      "gelaende": {
-        "innen": "haus",
-        "rahmen": "schnee",
-        "gruen": true,
-        "hof": {
-          "d": 3.2,
-          "tuer": 2.2,
-          "topf": 4.7,
-          "boden": "maigruen",
-          "bluete": {
-            "c": "schieferblau",
-            "von": 158,
-            "bis": 205
-          }
-        }
-      },
       "bloomMsg": {
         "T": "Tómatarnir eru farnir að blómstra!",
         "R": "Hvít blóm á jarðarberjunum.",
@@ -8286,8 +8291,8 @@
       },
       "start": {
         "w": [
-          20,
-          23
+          17,
+          20
         ],
         "d": [
           9,
@@ -8485,11 +8490,16 @@
       ],
       "erweiterung": {
         "n": "Land jenseits des Bachs",
-        "t": "Hinter dem Ufer beginnt dichtes Bambusgras (Sasa). Die Brücke steht schon. Wer die Wurzeln gründlich ausgräbt, gewinnt dort Platz für Beete und Bäume.",
+        "t": "Der Bach bildet die alte Ostgrenze, nur ein schmaler Bohlensteg führt hinüber. Zuerst baust du eine richtige Holzbrücke, dann räumst du das Bambusgras (Sasa) für mehr Platz.",
         "seite": "O",
         "m": 7,
         "bild": "bambusgras",
         "schritte": [
+          [
+            "any",
+            3,
+            "Holzbrücke über den Bach bauen"
+          ],
           [
             "any",
             3,
@@ -8501,14 +8511,9 @@
             "Wurzelgeflecht ausgraben"
           ],
           [
-            "frost",
-            3,
-            "Boden lockern und ebnen"
-          ],
-          [
             "any",
-            2,
-            "Zaun versetzen"
+            3,
+            "Boden ebnen und Zaun versetzen"
           ]
         ]
       },
@@ -8581,6 +8586,15 @@
         "az": 135
       },
       "edge": {},
+      "gelaende": {
+        "veranda": {
+          "y": 0.32,
+          "d": 2.2
+        },
+        "bach": {
+          "ost": 1.1
+        }
+      },
       "style": "papier",
       "farben": {
         "liste": [
@@ -9847,6 +9861,7 @@
           "d": 1,
           "n": "Shōgatsu (Neujahr)",
           "bau": [
+            "kadomatsu",
             "laternen"
           ],
           "farben": [
@@ -9901,7 +9916,7 @@
           "d": 188,
           "n": "Tanabata",
           "bau": [
-            "wimpel"
+            "tanabata"
           ],
           "farben": [
             "indigo",
@@ -11431,15 +11446,6 @@
         "w": 4.8,
         "d": 1.7
       },
-      "gelaende": {
-        "veranda": {
-          "y": 0.32,
-          "d": 2.2
-        },
-        "bach": {
-          "ost": 4.2
-        }
-      },
       "vorrat": {
         "n": "Durch den Schneewinter",
         "t": "Vier Monate liegt Schnee, im Beet wächst nichts. Was du trocknest, einlegst und im Schnee lagerst, isst das Haus den Winter über.",
@@ -11784,7 +11790,7 @@
       "_g0": {
         "name": "東北の畑",
         "lawn": {
-          "w": 21.5,
+          "w": 18.4,
           "d": 9
         },
         "loc": "komori",
@@ -11810,21 +11816,21 @@
               "age": 8,
               "G": []
             },
-            "x": 9.3,
+            "x": 6.3,
             "z": -2.2
           }
         ],
         "wald": [
           {
             "k": "sakura",
-            "x": 5.4,
-            "z": -2.9,
+            "x": 4.3,
+            "z": -2.8,
             "y": 1974,
             "d": 100
           }
         ],
         "shed": {
-          "x": -9.65,
+          "x": -8.1,
           "z": -0.2,
           "kit": {
             "size": "mittel",
@@ -11843,14 +11849,14 @@
           }
         },
         "heap": {
-          "x": -7.35,
+          "x": -5.8,
           "z": 3.3
         },
         "paths": [
           [
-            0.95,
+            0.9,
             1.3,
-            19,
+            15.8,
             0.7
           ],
           [
@@ -11898,7 +11904,7 @@
           {
             "id": "dk_jp1",
             "k": "holzbank",
-            "x": -9.8,
+            "x": -8.25,
             "z": -0.1,
             "y": 0.32,
             "r": 1
@@ -11906,7 +11912,7 @@
           {
             "id": "dk_jp2",
             "k": "metalltisch",
-            "x": -9.75,
+            "x": -8.2,
             "z": -1.3,
             "y": 0.32,
             "r": 0
@@ -12853,6 +12859,18 @@
         "az": 135
       },
       "edge": {},
+      "gelaende": {
+        "terrasse": {
+          "y": 0.34,
+          "d": 3.4,
+          "becken": true,
+          "toepfe": true
+        },
+        "mauer": {
+          "N": "hang",
+          "S": "klippe"
+        }
+      },
       "style": "papier",
       "farben": {
         "liste": [
@@ -14174,6 +14192,7 @@
           "bau": [
             "kuerbisse"
           ],
+          "gesicht": false,
           "farben": [
             "terrakotta",
             "ocker",
@@ -15621,18 +15640,6 @@
         "leaf": "#3d862c",
         "leaf2": "#9a9690"
       },
-      "gelaende": {
-        "terrasse": {
-          "y": 0.34,
-          "d": 3.4,
-          "becken": true,
-          "toepfe": true
-        },
-        "mauer": {
-          "N": "hang",
-          "S": "klippe"
-        }
-      },
       "wind": {
         "n": "Tramontana",
         "aus": "N",
@@ -17001,6 +17008,18 @@
       },
       "edge": {
         "S": "maschendraht"
+      },
+      "gelaende": {
+        "mauer": {
+          "N": "rueck",
+          "W": "brand"
+        },
+        "strasse": {
+          "gehweg": 2.3,
+          "fahrbahn": 1.7,
+          "hydrant": 9.4,
+          "tor": 3.1
+        }
       },
       "style": "papier",
       "farben": {
@@ -20149,18 +20168,6 @@
         "stoff": "Blei",
         "t": "Im alten Boden stecken Blei und Mörtel vom abgerissenen Haus: Alles trägt weniger, und Blatt- und Wurzelgemüse taugt nicht zum Essen."
       },
-      "gelaende": {
-        "mauer": {
-          "N": "rueck",
-          "W": "brand"
-        },
-        "strasse": {
-          "gehweg": 2.3,
-          "fahrbahn": 1.7,
-          "hydrant": 9.4,
-          "tor": 3.1
-        }
-      },
       "schneemann": {
         "kugeln": 3
       },
@@ -21229,6 +21236,7 @@
         "az": 135
       },
       "edge": {},
+      "gelaende": {},
       "style": "papier",
       "farben": {
         "liste": [
@@ -24655,6 +24663,34 @@
         "az": 135
       },
       "edge": {},
+      "gelaende": {
+        "umgebung": "chinampa",
+        "kanal": {
+          "ufer": 5,
+          "streifen": 3.4,
+          "kanal": 1.4,
+          "rand": 0.7,
+          "farben": {
+            "land": "tinte",
+            "pfahl": "tinte",
+            "ruten": [
+              "zinnober",
+              "ocker",
+              "terrakotta"
+            ],
+            "muster": true,
+            "steg": [
+              "zinnober",
+              "terrakotta"
+            ],
+            "glanz": "meer",
+            "boot": "zinnober",
+            "innen": "tinte",
+            "bug": "ocker",
+            "dach": "zinnober"
+          }
+        }
+      },
       "style": "papier",
       "farben": {
         "liste": [
@@ -25933,6 +25969,7 @@
           "bau": [
             "kuerbisse"
           ],
+          "gesicht": false,
           "farben": [
             "terrakotta",
             "ocker"
@@ -27951,33 +27988,6 @@
         "capulin": "capolin",
         "avocado": "ahuacatl"
       },
-      "gelaende": {
-        "kanal": {
-          "ufer": 5,
-          "streifen": 3.4,
-          "kanal": 1.4,
-          "rand": 0.7,
-          "farben": {
-            "land": "tinte",
-            "pfahl": "tinte",
-            "ruten": [
-              "zinnober",
-              "ocker",
-              "terrakotta"
-            ],
-            "muster": true,
-            "steg": [
-              "zinnober",
-              "terrakotta"
-            ],
-            "glanz": "meer",
-            "boot": "zinnober",
-            "innen": "tinte",
-            "bug": "ocker",
-            "dach": "zinnober"
-          }
-        }
-      },
       "_g0": {
         "name": "Nochinan",
         "loc": "xochimilco",
@@ -28276,6 +28286,62 @@
             "hl": 12,
             "lager": "bis Dezember",
             "note": "schorfresistent, für viele Apfelallergiker verträglich"
+          },
+          {
+            "id": "berlepsch",
+            "n": "Berlepsch",
+            "bl": 0,
+            "pl": 2,
+            "sf": 0,
+            "sc": 0.55,
+            "alt": 1.1,
+            "m": 0.14,
+            "h": 158,
+            "hl": 14,
+            "lager": "bis März",
+            "note": "aromatisch, viel Vitamin C, alte Sorte aus dem Rheinland"
+          },
+          {
+            "id": "bohnapfel",
+            "n": "Rheinischer Bohnapfel",
+            "bl": 1,
+            "pl": 3,
+            "sf": 0,
+            "sc": 0.25,
+            "alt": 1.2,
+            "m": 0.13,
+            "h": 170,
+            "hl": 18,
+            "lager": "bis Mai",
+            "note": "sehr robuster Streuobst-Klassiker, hält bis ins Frühjahr"
+          },
+          {
+            "id": "fuji",
+            "n": "Fuji",
+            "bl": 2,
+            "pl": 2,
+            "sf": 0,
+            "sc": 0.5,
+            "alt": 1,
+            "m": 0.2,
+            "h": 176,
+            "hl": 16,
+            "lager": "bis April",
+            "note": "sehr süß, knackig und lagerfähig (Japan)"
+          },
+          {
+            "id": "mcintosh",
+            "n": "McIntosh",
+            "bl": -1,
+            "pl": 2,
+            "sf": 0,
+            "sc": 0.7,
+            "alt": 1,
+            "m": 0.16,
+            "h": 136,
+            "hl": 12,
+            "lager": "bis Januar",
+            "note": "klassische Sorte aus dem Nordosten Amerikas"
           }
         ],
         "unterlagen": [
@@ -28423,6 +28489,51 @@
             "lager": "bis Oktober",
             "q": true,
             "note": "feines Aroma, aber schorfanfällig"
+          },
+          {
+            "id": "gellerts",
+            "n": "Gellerts Butterbirne",
+            "bl": 0,
+            "pl": 2,
+            "sf": 0,
+            "sc": 0.3,
+            "alt": 0.95,
+            "m": 0.2,
+            "h": 138,
+            "hl": 12,
+            "lager": "bis November",
+            "q": true,
+            "note": "robuste Tafelbirne mit schmelzendem Fruchtfleisch"
+          },
+          {
+            "id": "charneux",
+            "n": "Köstliche von Charneux",
+            "bl": 1,
+            "pl": 2,
+            "sf": 0,
+            "sc": 0.45,
+            "alt": 1,
+            "m": 0.18,
+            "h": 154,
+            "hl": 14,
+            "lager": "bis Dezember",
+            "q": true,
+            "note": "fein-süßes Aroma, klassische Herbstbirne"
+          },
+          {
+            "id": "graefin",
+            "n": "Gräfin von Paris",
+            "bl": 2,
+            "pl": 2,
+            "sf": 0,
+            "sc": 0.4,
+            "alt": 1.05,
+            "m": 0.17,
+            "h": 168,
+            "hl": 14,
+            "lager": "bis Februar",
+            "q": true,
+            "note": "späte Winterbirne, lagert bis ins neue Jahr"
           }
         ],
         "unterlagen": [
@@ -28521,6 +28632,34 @@
             "hl": 14,
             "lager": "frisch oder eingekocht",
             "note": "selbstfruchtbar, sehr anfällig für Monilia-Spitzendürre"
+          },
+          {
+            "id": "koeroeser",
+            "n": "Köröser Weichsel",
+            "bl": -1,
+            "pl": 2,
+            "sf": 0.2,
+            "sc": 0.5,
+            "alt": 0.7,
+            "m": 0.007,
+            "h": 78,
+            "hl": 12,
+            "lager": "frisch oder als Saft",
+            "note": "großfruchtig und sehr aromatisch, braucht Bestäuber"
+          },
+          {
+            "id": "achat",
+            "n": "Achat",
+            "bl": -2,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.18,
+            "alt": 0.55,
+            "m": 0.0065,
+            "h": 72,
+            "hl": 12,
+            "lager": "frisch oder eingekocht",
+            "note": "sehr robust gegen Monilia, frühe Ernte"
           }
         ],
         "unterlagen": [
@@ -28618,6 +28757,48 @@
             "hl": 14,
             "lager": "zum Backen",
             "note": "selbstfruchtbar, robust, steinlösend"
+          },
+          {
+            "id": "buehler",
+            "n": "Bühler Frühzwetschge",
+            "bl": -3,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.35,
+            "alt": 0.9,
+            "m": 0.028,
+            "h": 118,
+            "hl": 14,
+            "lager": "frisch oder zum Backen",
+            "note": "bewährte frühe Sorte aus Baden, robust"
+          },
+          {
+            "id": "hanita",
+            "n": "Hanita",
+            "bl": 0,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.25,
+            "alt": 0.95,
+            "m": 0.04,
+            "h": 128,
+            "hl": 14,
+            "lager": "vielseitig",
+            "note": "Scharka-tolerant, ertragreich und aromatisch"
+          },
+          {
+            "id": "cacak",
+            "n": "Cacaks Schöne",
+            "bl": -1,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.3,
+            "alt": 0.9,
+            "m": 0.042,
+            "h": 124,
+            "hl": 14,
+            "lager": "zum Backen",
+            "note": "großfruchtig, zuverlässig und steinlösend"
           }
         ],
         "unterlagen": [
@@ -28681,7 +28862,7 @@
         "chillMin": 120,
         "frostMin": -6,
         "evergreen": true,
-        "leafCol": "#7f9370",
+        "leafCol": "#9a9690",
         "fruitS": 0.022,
         "fruitSy": 1.25,
         "ykg": 1.8,
@@ -28735,6 +28916,34 @@
             "hl": 35,
             "lager": "eingelegt oder gepresst",
             "note": "überhängender Wuchs, klassischer Pollenspender im Olivenhain"
+          },
+          {
+            "id": "lavagnina",
+            "n": "Lavagnina",
+            "bl": 0,
+            "pl": 2,
+            "sf": 0.5,
+            "sc": 0.2,
+            "alt": 0.9,
+            "m": 0.003,
+            "h": 162,
+            "hl": 38,
+            "lager": "eingelegt oder gepresst",
+            "note": "robuste ligurische Küstensorte"
+          },
+          {
+            "id": "razzola",
+            "n": "Razzola",
+            "bl": -1,
+            "pl": 2,
+            "sf": 0.4,
+            "sc": 0.22,
+            "alt": 0.95,
+            "m": 0.0032,
+            "h": 158,
+            "hl": 36,
+            "lager": "eingelegt oder gepresst",
+            "note": "kräuteriges Öl, widerstandsfähig gegen Wind"
           }
         ],
         "unterlagen": [
@@ -28796,7 +29005,7 @@
         "chill": 150,
         "chillMin": 80,
         "frostMin": -10,
-        "leafCol": "#698a4c",
+        "leafCol": "#8b9440",
         "fruitS": 0.044,
         "fruitSy": 1.18,
         "ykg": 2.8,
@@ -28836,6 +29045,20 @@
             "hl": 28,
             "lager": "frisch genießen",
             "note": "dunkelviolette, sehr aromatische Herbstfeige aus Ligurien"
+          },
+          {
+            "id": "brownturkey",
+            "n": "Brown Turkey",
+            "bl": -1,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.15,
+            "alt": 0.7,
+            "m": 0.048,
+            "h": 108,
+            "hl": 28,
+            "lager": "frisch genießen",
+            "note": "kühltolerant, trägt auch in raueren Lagen zuverlässig"
           }
         ],
         "unterlagen": [
@@ -28886,7 +29109,7 @@
         "triebAb": 90,
         "frostMin": 0,
         "evergreen": true,
-        "leafCol": "#4c7b45",
+        "leafCol": "#3d862c",
         "fruitS": 0.048,
         "fruitSy": 1.28,
         "ykg": 2.4,
@@ -28926,6 +29149,20 @@
             "hl": 60,
             "lager": "kandiert oder eingelegt",
             "note": "ligurische Spezialität: kleine herb-aromatische Bitterorange"
+          },
+          {
+            "id": "meyer",
+            "n": "Meyer",
+            "bl": -2,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.18,
+            "alt": 0.45,
+            "m": 0.12,
+            "h": 170,
+            "hl": 50,
+            "lager": "lange am Baum",
+            "note": "kompakt, etwas milder und kältetoleranter"
           }
         ],
         "unterlagen": [
@@ -28988,7 +29225,7 @@
         "chill": 350,
         "chillMin": 200,
         "frostMin": -12,
-        "leafCol": "#5d8444",
+        "leafCol": "#3d862c",
         "fruitS": 0.048,
         "fruitSy": 0.92,
         "ykg": 3.1,
@@ -29028,6 +29265,20 @@
             "hl": 26,
             "lager": "frisch oder kühl gelagert",
             "note": "süße, knackige Kaki zum Direktessen"
+          },
+          {
+            "id": "aizu",
+            "n": "Aizu Mishirazu (会津身不知)",
+            "bl": 1,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.15,
+            "alt": 0.8,
+            "m": 0.18,
+            "h": 165,
+            "hl": 28,
+            "lager": "nachgereift oder getrocknet",
+            "note": "traditionelle Tōhoku-Sorte aus Aizu"
           }
         ],
         "unterlagen": [
@@ -29075,7 +29326,7 @@
         "chill": 150,
         "frostMin": -7,
         "evergreen": true,
-        "leafCol": "#3f6e3f",
+        "leafCol": "#3d862c",
         "fruitS": 0.044,
         "fruitSy": 0.95,
         "ykg": 2,
@@ -29161,7 +29412,7 @@
         "bloom": 78,
         "chill": 500,
         "frostMin": -15,
-        "leafCol": "#5a824a",
+        "leafCol": "#3d862c",
         "fruitS": 0.032,
         "fruitSy": 1,
         "ykg": 2.5,
