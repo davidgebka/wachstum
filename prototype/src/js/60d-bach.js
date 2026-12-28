@@ -29,7 +29,7 @@ const bachBuild = () => {
 };
 // Satoyama-Rand (~5 m, ruhig & blasser): im Norden Wald mit Bachquelle, im Süden Reisfelder (tanbo) mit Jahreszeiten
 const bachRandBuild = () => {
-  const sn = wxNow.cover > 0.18 ? 1 : 0, d = Math.floor(st.day), pz = sn ? 'win' : d < 145 ? 'spr' : d < 245 ? 'sum' : d < 310 ? 'aut' : 'win';
+  const sn = wxNow.cover > 0.18 ? 1 : 0, d = Math.floor(st.day), pz = sn ? 'win' : d < 145 ? 'spr' : d < 245 ? 'sum' : d < 278 ? 'aut' : d < 312 ? 'dry' : 'win';
   const E = typeof landAktiv === 'function' ? landAktiv() : null, ostBau = E && E.seite === 'O' ? E.m : 0;
   const key = GEL.bach && !GEL.terrasse ? [LAWN.w, LAWN.d, GARD.ost || 0, ostBau, pz, st.roots].join('|') : '';
   if (key === bachRandK) return; bachRandK = key; teileWeg(bachRandG); if (!key || st.roots) return;
@@ -67,7 +67,8 @@ const bachRandBuild = () => {
     kiefer(px, pzN, 2.0 + rnd() * 1.55, 0.58 + rnd() * 0.34, i + 1);
   }
   // Südrand: erst Grünstreifen mit schmalem Weg (Abstand zu Zaun/Kisten/Bank), dann Bewässerungsgraben (yōsuiro), dann zwei gestufte Reisfelder (tanbo)
-  const paddyC = pz === 'spr' ? F.schieferblau + '|1.05' : pz === 'sum' ? F.maigruen + '|0.9' : pz === 'aut' ? F.ocker + '|0.88' : sn ? F.schnee + '|0.96' : F.schiefer + '|0.92';
+  const pSt = sn ? 'win' : d < 145 ? 'spr' : d < 245 ? 'sum' : d < 278 ? 'aut' : d < 312 ? 'dry' : 'win';
+  const paddyC = pSt === 'spr' ? F.schieferblau + '|1.05' : pSt === 'sum' ? F.maigruen + '|0.9' : pSt === 'aut' ? F.ocker + '|0.88' : pSt === 'dry' ? F.dunkelholz + '|0.84' : sn ? F.schnee + '|0.96' : F.schiefer + '|0.92';
   const bundC = sn ? F.schnee + '|0.9' : F.holz + '|0.84';
   const waterC = (sn ? F.schnee : F.schieferblau) + '|0.96';
   const grasS = sn ? F.schnee + '|0.94' : F.maigruen + '|0.86';
@@ -84,13 +85,43 @@ const bachRandBuild = () => {
   // Voller Bewässerungsgraben (yōsuiro) sauber außerhalb des Grünstreifens
   const rz = z1 + gD + 0.2, rD = 0.4;
   T.kasten(spanW, 0.03, rD - 0.04, waterC, cxAll, -0.014, rz);
-  // Zwei dicht anschließende Reisfeld-Terrassen (innen im abgerundeten Sockel)
+  // Zwei dicht anschließende Reisfeld-Terrassen (innen im abgerundeten Sockel) mit jahreszeitlicher Vegetation
   const zP0 = z1 + gD + rD, dT = (M - gD - rD - 0.45) / 2;
   [0, 1].forEach((ti) => {
     const cz = zP0 + ti * dT + dT / 2, wT = ti === 1 ? Math.max(2, spanW - 0.9) : spanW, yy = -0.015 - ti * 0.025;
+    const innerW = wT - 0.4, innerD = dT - 0.24, xL = cxAll - innerW / 2, zF = cz - innerD / 2;
     T.kasten(wT, 0.05, dT, bundC, cxAll, yy, cz);
-    T.kasten(wT - 0.4, 0.04, dT - 0.24, paddyC, cxAll, yy + 0.014, cz);
-    for (let k = 0; k <= 5; k++) T.kasten(0.16, 0.055, dT - 0.04, bundC, cxAll - (wT - 0.4) / 2 + k * (wT - 0.4) / 5, yy + 0.018, cz);
+    T.kasten(innerW, 0.04, innerD, paddyC, cxAll, yy + 0.014, cz);
+    for (let k = 0; k <= 5; k++) {
+      T.kasten(0.16, 0.055, dT - 0.04, bundC, xL + k * innerW / 5, yy + 0.018, cz);
+      if (k === 5 || pSt === 'win') continue;
+      // Pflanzenreihen je Parzelle
+      const px0P = xL + k * innerW / 5 + 0.16, px1P = xL + (k + 1) * innerW / 5 - 0.16, pwP = px1P - px0P;
+      if (pwP < 0.25) continue;
+      const baseY = yy + 0.034;
+      if (pSt === 'dry') {
+        // Typische Iwate/Tōhoku-Reisgarben zum Trocknen (kuigake / kleine Strohkegel)
+        const cols = Math.max(2, Math.floor(pwP / 0.56)), rows = 2;
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          const sx = px0P + (c + 0.5) * pwP / cols + (rnd() - 0.5) * 0.05;
+          const sz = zF + (r + 0.5) * innerD / rows + (rnd() - 0.5) * 0.04;
+          const sh = 0.34 + rnd() * 0.07;
+          T.geo(new THREE.ConeGeometry(0.145, sh, 6), (c + r) % 2 ? F.stroh : F.ocker + '|0.9', sx, baseY + sh * 0.48, sz, 0, rnd() * 6, 0);
+          T.rund(0.06, 0.065, 0.045, 6, F.dunkelholz + '|0.9', sx, baseY + sh * 0.72, sz);
+          T.rund(0.016, 0.018, sh + 0.1, 5, F.dunkelholz, sx, baseY + (sh + 0.1) * 0.48, sz);
+        }
+      } else {
+        // Saubere Reihen: Frühling (junge Setzlinge), Sommer (dichtes Grün), Frühherbst (goldene Ähren)
+        const rows = pSt === 'spr' ? 4 : 5, h = pSt === 'spr' ? 0.13 : pSt === 'sum' ? 0.29 : 0.31;
+        const cA = pSt === 'spr' ? F.maigruen : pSt === 'sum' ? F.blattgruen : F.ocker;
+        const cB = pSt === 'spr' ? F.blattgruen : pSt === 'sum' ? F.maigruen : F.stroh;
+        for (let r = 0; r < rows; r++) {
+          const sz = zF + (r + 0.5) * innerD / rows;
+          const segW = Math.max(0.2, pwP - 0.06), stripH = h * (0.88 + rnd() * 0.2);
+          T.kasten(segW, stripH, pSt === 'spr' ? 0.045 : 0.075, (r + k) % 2 ? cA : cB, (px0P + px1P) / 2, baseY + stripH * 0.48, sz, (rnd() - 0.5) * 0.12, 0, pSt === 'aut' ? (rnd() - 0.5) * 0.14 : 0);
+        }
+      }
+    }
   });
   // Überlauf-Wehr vom oberen ins untere Reisfeld
   T.kasten(BACHB * 1.4, 0.04, 0.52, waterC, bx - 0.8, 0.005, zP0 + dT);
