@@ -2975,6 +2975,7 @@ const PUP_KAT = (() => {
       arbeit: { n: 'Arbeitsjacke', long: true, saum: 7, taschen: 3, kragen: true }, mantel: { n: 'Mantel', long: true, saum: 27, taschen: 2, kragen: true },
       walk: { n: 'Walkjacke', long: true, saum: 6, band: 'hell', taschen: 2, unlock: 'over:walk' }, leinen: { n: 'Leinenhemd', long: true, saum: 9, kragen: true, leicht: true, unlock: 'over:leinen' },
       hanten: { n: 'Hanten', long: true, saum: 12, band: 'breit', weit: true, unlock: 'over:hanten' },
+      schuerze: { n: 'Gartenschürze', zu: 'gerade', saum: 14, taschen: 2, leicht: true },
       huipil: { n: 'Huipil', zu: 'gerade', saum: 14, weit: true, leicht: true, unlock: 'over:huipil' }, tilma: { n: 'Umhang (Tilma)', zu: 'schraeg', saum: 16, weit: true, leicht: true, unlock: 'over:tilma' } }), // zu: vorn geschlossen, mit bunter Borte
     face: mk({ normal: { n: 'schlicht' }, wach: { n: 'wach' }, sanft: { n: 'sanft' }, markant: { n: 'markant' }, reif: { n: 'freundlich' }, voll: { n: 'voll' } }),
     pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' }, passe: { n: 'Lopapeysa', unlock: 'pattern:passe' } }),
@@ -3380,6 +3381,21 @@ const NATIV_PUP = (() => {
       });
       g.strokeStyle = darkSkin ? lt(c.skin, 0.45) : P.ink; g.lineWidth = 1.5;
       g.beginPath(); g.moveTo(mx - 3.6 * mw, my + 0.6); g.lineTo(mx + 3.6 * mw, my + 0.2); g.stroke();
+    } else if (c.expr === 'sleepy') {
+      g.strokeStyle = eyeLine; g.lineWidth = darkSkin ? 2.0 : 1.7;
+      F.eyes.forEach(([ex, ey]) => { g.beginPath(); g.moveTo(ex - 3.4, ey + 0.4); g.quadraticCurveTo(ex, ey + 2.6, ex + 3.4, ey + 0.4); g.stroke(); });
+      g.strokeStyle = darkSkin ? lt(c.skin, 0.45) : P.ink; g.lineWidth = 1.3;
+      g.beginPath(); g.moveTo(mx - 2.6 * mw, my + 0.6); g.quadraticCurveTo(mx, my + 1.8, mx + 2.6 * mw, my + 0.6); g.stroke();
+    } else if (c.expr === 'surprised') {
+      g.strokeStyle = darkSkin ? lt(c.hairCol, 0.28) : c.hairCol; g.lineWidth = 1.6;
+      F.eyes.forEach(([ex, ey]) => { g.beginPath(); g.arc(ex, ey - 5.2, 3.6, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); });
+      g.fillStyle = TOPF.holz; g.strokeStyle = darkSkin ? lt(c.skin, 0.4) : P.ink; g.lineWidth = 1.4;
+      g.beginPath(); g.ellipse(mx, my + 1.2, 2.7 * mw, 3.3, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    } else if (c.expr === 'laugh') {
+      g.strokeStyle = eyeLine; g.lineWidth = darkSkin ? 2.2 : 1.9;
+      F.eyes.forEach(([ex, ey]) => { g.beginPath(); g.moveTo(ex - 3.8, ey + 1.6); g.quadraticCurveTo(ex, ey - 4.0, ex + 3.8, ey + 1.6); g.stroke(); });
+      g.fillStyle = TOPF.holz; g.strokeStyle = darkSkin ? lt(c.skin, 0.4) : P.ink; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(mx - 6.0 * mw, my - 1.6); g.quadraticCurveTo(mx, my + 8.0, mx + 6.0 * mw, my - 1.6); g.closePath(); g.fill(); g.stroke();
     }
   };
 
@@ -4038,8 +4054,9 @@ const NATIV_PUP = (() => {
       g.quadraticCurveTo(nxNeck, ty + 9.2, nxNeck - 11.5, ty + 1.5);
       g.quadraticCurveTo(nxNeck - 7, ty + 1, nxNeck - 6.5, hy + 16); g.closePath(); g.fill();
       if (c.neckScarf && c.top !== 'winter') {
+        const sw = c.stride * 2.2;
         g.fillStyle = c.neckScarf; rrect(g, cx - 18, ty - 2, 36, 9.5, 4.5); g.fill();
-        if (!isBack) { g.beginPath(); g.moveTo(cx - 3, ty + 6); g.lineTo(cx + 6, ty + 18); g.lineTo(cx - 7, ty + 15); g.closePath(); g.fill(); }
+        if (!isBack) { g.beginPath(); g.moveTo(cx - 3, ty + 6); g.lineTo(cx + 6 + sw, ty + 18); g.lineTo(cx - 7 + sw, ty + 15); g.closePath(); g.fill(); }
       }
     }
 
@@ -4049,8 +4066,8 @@ const NATIV_PUP = (() => {
     g.save(); g.translate(0, dy);
     const skipFace = new Set();
     if (c.expr === 'blink') skipFace.add('eye');
-    else if (c.expr === 'happy') { skipFace.add('eye'); skipFace.add('mouth'); }
-    else if (c.expr === 'focused') { skipFace.add('brow'); skipFace.add('mouth'); }
+    else if (c.expr === 'happy' || c.expr === 'sleepy' || c.expr === 'laugh') { skipFace.add('eye'); skipFace.add('mouth'); }
+    else if (c.expr === 'focused' || c.expr === 'surprised') { skipFace.add('brow'); skipFace.add('mouth'); }
     if (c.beard.includes('kinn') && c.beard.includes('wangen') && c.expr === 'neutral') skipFace.add('mouth');
     if (!c.wangen) skipFace.add('cheek');
     const eigen = c.face !== 'normal' && !isBack && F;
@@ -16776,20 +16793,28 @@ const GETC = STYLE.g('getier'); // Farben der Tiere im Stil-Paket (00b-stil-tier
 const CATC = Object.assign({}, GETC.katze); // wird für andere Felle kurz getauscht
 const catHead = (g, x, y, mood) => {
   const C = CATC;
+  fP(g, C.dark, [[x + 1, y - 12], [x + 11, y - 24], [x + 14, y - 3]]); fP(g, C.pink, [[x + 4, y - 11], [x + 10, y - 19], [x + 11.5, y - 7]]);
   fP(g, C.fur, [[x - 14, y - 3], [x - 11, y - 23], [x - 1, y - 12]]); fP(g, C.pink, [[x - 11.5, y - 7], [x - 10, y - 17], [x - 4, y - 11]]);
-  fP(g, C.fur, [[x + 1, y - 12], [x + 11, y - 24], [x + 14, y - 3]]); fP(g, C.pink, [[x + 4, y - 11], [x + 10, y - 19], [x + 11.5, y - 7]]);
-  fE(g, x, y, 15, 13.5, C.fur);
-  fL(g, C.dark, 2.4, [[x - 4, y - 13], [x - 3, y - 7]]); fL(g, C.dark, 2.4, [[x + 1.5, y - 13.5], [x + 2, y - 7.5]]); fL(g, C.dark, 2.4, [[x - 14, y + 1], [x - 9, y + 1]]);
-  fE(g, x + 8, y + 5, 8.5, 6.5, C.light);
+  fP(g, C.light, [[x - 11, y - 19], [x - 12.5, y - 25], [x - 8, y - 19]]);
+  fP(g, C.fur, [[x - 12, y - 1], [x - 18.5, y + 3.5], [x - 11, y + 7.5]]);
+  fP(g, C.fur, [[x - 11, y + 5], [x - 16.5, y + 9.5], [x - 7, y + 11]]);
+  fE(g, x, y, 15.2, 13.5, C.fur);
+  fL(g, C.dark, 2.3, [[x - 4, y - 13], [x - 3, y - 7]]); fL(g, C.dark, 2.3, [[x + 1.5, y - 13.5], [x + 2, y - 7.5]]); fL(g, C.dark, 2.3, [[x - 14, y + 1], [x - 9, y + 1]]);
+  fE(g, x + 8, y + 5, 8.8, 6.8, C.light);
   g.strokeStyle = C.ink; g.lineWidth = 1.8;
-  if (mood === 'open') { fE(g, x + 0.5, y - 1.5, 2.6, 3.6, C.eye); fE(g, x + 10, y - 1.5, 2.3, 3.4, C.eye); fE(g, x + 1.3, y - 2.8, 0.9, 0.9, GETC.katzeGlanz); fE(g, x + 10.7, y - 2.8, 0.9, 0.9, GETC.katzeGlanz); }
-  else if (mood === 'happy') { [x + 0.5, x + 10].forEach((ex) => { g.beginPath(); g.arc(ex, y + 0.5, 3, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }); fE(g, x - 4, y + 5, 3, 2, GETC.katzeWange); }
+  if (mood === 'open') { fE(g, x + 0.5, y - 1.5, 2.7, 3.6, C.eye); fE(g, x + 10, y - 1.5, 2.4, 3.4, C.eye); fE(g, x + 1.4, y - 2.9, 1.0, 1.0, GETC.katzeGlanz); fE(g, x + 10.8, y - 2.9, 0.95, 0.95, GETC.katzeGlanz); }
+  else if (mood === 'happy') { [x + 0.5, x + 10].forEach((ex) => { g.beginPath(); g.arc(ex, y + 0.5, 3, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }); fE(g, x - 4, y + 5, 3.2, 2.2, GETC.katzeWange); }
   else { [x + 0.5, x + 10].forEach((ex) => { g.beginPath(); g.arc(ex, y - 2.5, 3, Math.PI * 0.15, Math.PI * 0.85); g.stroke(); }); }
   fP(g, C.pink, [[x + 12, y + 1.5], [x + 16.5, y + 1.5], [x + 14.3, y + 4.5]]);
   g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + 14.3, y + 4.5); g.lineTo(x + 14.3, y + 6.5); g.quadraticCurveTo(x + 12, y + 8.5, x + 10.5, y + 7); g.stroke();
   fL(g, GETC.katzeBart, 0.9, [[x + 15, y + 6], [x + 27, y + 3.5]]); fL(g, GETC.katzeBart, 0.9, [[x + 15, y + 7.5], [x + 27, y + 8.5]]);
 };
-const catTail = (g, x0, y0, cx, cy, x1, y1) => { fQ(g, CATC.fur, 7.5, x0, y0, cx, cy, x1, y1); const t = 0.8, px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1; fQ(g, CATC.dark, 7.5, px, py, (px + x1) / 2, (py + y1) / 2, x1, y1); };
+const catTail = (g, x0, y0, cx, cy, x1, y1) => {
+  fQ(g, CATC.fur, 8.2, x0, y0, cx, cy, x1, y1);
+  const t = 0.72, px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
+  fQ(g, CATC.dark, 7.6, px, py, (px + x1) / 2, (py + y1) / 2, x1, y1);
+  fE(g, x1, y1, 3.8, 3.8, CATC.light);
+};
 const catLeg = (g, x, y0, dx, col) => { fL(g, col, 7.5, [[x, y0], [x + dx * 0.5, y0 + 12], [x + dx, 89]]); fE(g, x + dx + 2, 90.5, 5.2, 3, CATC.light); };
 const catStripes = (g, xs, y, len, tilt) => xs.forEach((x, i) => (CATC.patch ? fE(g, x + 1, y + len * 0.55, 6.5, len * 0.55 + 2, CATC.patch[i % 2], (tilt || 0) * 0.08) : CATC.stripe === false ? null : fQ(g, CATC.dark, 3, x, y, x + 2 + (tilt || 0), y + len * 0.5, x - 1, y + len)));
 const drawCat = (g, pose, f) => {
@@ -17811,12 +17836,31 @@ const TORTWACH = [75, 315]; // Tage im Jahr, an denen sie wach ist
 const drawTort = (g, o, pose, f) => {
   const [pz, dk, hell] = HAUSC.schildPanzer[o.panzer] || HAUSC.schildPanzer.oliv, h = HAUSC.schildHaut, hd = HAUSC.schildHautDunkel, zu = pose === 'sleep', geh = pose === 'walk' ? [0, 3, 0, -3][f % 4] : 0, y = zu ? 4 : 0;
   if (!zu) { fE(g, 27, 79, 7, 3, hd, 0.3); [[38, geh], [82, -geh]].forEach(([x, a]) => { fE(g, x + a + 7, 82, 6.5, 7, hd); }); [[33, -geh], [77, geh]].forEach(([x, a]) => { fE(g, x + a, 83, 7.5, 7.5, h); fE(g, x + a + 2, 89, 6.5, 2.6, hd); }); }
-  if (!zu) { const kx = pose === 'eat' ? 107 : pose === 'walk' ? 106 : 102, ky = pose === 'eat' ? 80 + (f % 2) * 3 : 66; fL(g, h, 11, [[88, 76], [kx - 5, ky + 2]]); fE(g, kx, ky, 9.5, 7.5, h); fE(g, kx + 5.5, ky + 2.4, 4.4, 3.6, hell); if (pose === 'blink') fL(g, HAUSC.hundTinte, 1.4, [[kx, ky - 1.5], [kx + 4, ky - 1.5]]); else fE(g, kx + 2.4, ky - 1.8, 1.8, 2, HAUSC.hundTinte); }
+  if (!zu) {
+    const kx = pose === 'eat' ? 107 : pose === 'walk' ? 106 : 102, ky = pose === 'eat' ? 80 + (f % 2) * 3 : 66;
+    fL(g, h, 11.5, [[88, 76], [kx - 5, ky + 2]]);
+    fE(g, kx, ky, 9.8, 7.6, h);
+    fE(g, kx + 5.2, ky + 2.4, 4.6, 3.6, hell);
+    if (pose === 'blink') fL(g, HAUSC.hundTinte, 1.5, [[kx, ky - 1.5], [kx + 4, ky - 1.5]]);
+    else { fE(g, kx + 2.4, ky - 1.8, 2.0, 2.3, HAUSC.hundTinte); fE(g, kx + 3.1, ky - 2.6, 0.8, 0.8, hell); }
+  }
   g.fillStyle = pz; g.beginPath(); g.moveTo(20, 80 + y); g.bezierCurveTo(22, 36 + y, 48, 32 + y, 59, 32 + y); g.bezierCurveTo(74, 32 + y, 95, 40 + y, 96, 80 + y); g.closePath(); g.fill();
-  [[[45, 40], [70, 40], [76, 57], [58, 64], [39, 57]], [[33, 47], [36, 57], [31, 72], [24, 72], [27, 57]], [[82, 46], [89, 58], [92, 72], [85, 72], [79, 57]], [[39, 62], [56, 68], [55, 74], [35, 74]], [[61, 68], [77, 62], [81, 74], [61, 74]]].forEach((p) => { fP(g, dk, p.map(([a, b]) => [a, b + y])); });
-  fL(g, hell, 1.6, [[47, 43 + y], [68, 43 + y]]); fL(g, hell, 1.4, [[42, 65 + y], [54, 69 + y]]); fL(g, hell, 1.4, [[63, 69 + y], [75, 65 + y]]);
+  [
+    [[45, 40], [70, 40], [76, 56], [58, 63], [39, 56]],
+    [[33, 47], [36, 57], [31, 72], [24, 72], [27, 57]],
+    [[82, 46], [89, 58], [92, 72], [85, 72], [79, 57]],
+    [[39, 62], [56, 68], [55, 74], [35, 74]],
+    [[61, 68], [77, 62], [81, 74], [61, 74]]
+  ].forEach((p, idx) => {
+    fP(g, dk, p.map(([a, b]) => [a, b + y]));
+    if (idx === 0) fP(g, pz, [[49, 44 + y], [66, 44 + y], [70, 54 + y], [58, 59 + y], [45, 54 + y]]);
+  });
+  fL(g, hell, 1.8, [[47, 42 + y], [68, 42 + y]]);
+  fL(g, hell, 1.4, [[42, 65 + y], [54, 69 + y]]);
+  fL(g, hell, 1.4, [[63, 69 + y], [75, 65 + y]]);
   g.fillStyle = hell; g.beginPath(); g.moveTo(17, 77 + y); g.lineTo(99, 77 + y); g.quadraticCurveTo(98, 85 + y, 90, 85 + y); g.lineTo(26, 85 + y); g.quadraticCurveTo(18, 85 + y, 17, 77 + y); g.closePath(); g.fill();
   [30, 42, 54, 66, 78, 89].forEach((x) => fL(g, dk, 1.4, [[x, 78 + y], [x - 1, 84 + y]]));
+  if (zu) fE(g, 94, 80 + y, 6, 4.2, hd); // eingezogener Kopf im Schatten
 };
 PETSP.schildkroete.draw = (g, p) => drawTort(g, p, 'sit', 0);
 const TORTT = {};
@@ -18030,10 +18074,17 @@ NBILD.huhn = {
     g.fillStyle = leib; g.beginPath(); g.moveTo(26, 52 + y0); g.quadraticCurveTo(30, 92 + y0, 62, 92 + y0); g.quadraticCurveTo(92, 90 + y0, 92, 58 + y0); g.quadraticCurveTo(74, 46 + y0, 52, 55 + y0); g.quadraticCurveTo(36, 58 + y0, 26, 52 + y0); g.fill(); // Leib
     const kx = pick ? 104 : 88, ky = pick ? 86 : (ruh ? 44 : 26) + (pose === 'geh' && i % 2 ? 1 : 0);
     g.fillStyle = hals; g.beginPath(); g.moveTo(68, 58 + y0); g.quadraticCurveTo(76, (pick ? 62 : 30) + y0 * 0.6, kx - 8, ky - 4); g.lineTo(kx + 8, ky + 6); g.quadraticCurveTo(100, (pick ? 78 : 60) + y0, 90, 72 + y0); g.quadraticCurveTo(76, 74 + y0, 68, 58 + y0); g.fill();
-    fE(g, 54, 68 + y0, 20, 12, dk, 0.12); fP(g, dk, [[38, 62 + y0], [26, 66 + y0], [40, 74 + y0]]); // Flügel
+    const wingL = nDunkel(leib, 0.24);
+    fE(g, 54, 68 + y0, 20, 12, dk, 0.12);
+    fE(g, 48, 70 + y0, 14, 7.5, wingL, 0.16);
+    [[39, 64], [34, 69], [41, 74]].forEach(([fx, fy]) => fE(g, fx, fy + y0, 7.5, 4.2, wingL, 0.2));
     fP(g, rot, [[kx - 9, ky - 7], [kx - 8, ky - 17], [kx - 3, ky - 12], [kx + 1, ky - 19], [kx + 4, ky - 12], [kx + 9, ky - 15], [kx + 8, ky - 5]]); // Kamm
-    fE(g, kx, ky, 10, 9.5, hals === FT.tinte && leib !== FT.tinte ? leib : nHell(hals, 0.08)); fP(g, schn, pick ? [[kx + 3, ky + 7], [kx + 9, ky + 4], [kx + 9, ky + 17]] : [[kx + 8, ky - 3], [kx + 19, ky + 2], [kx + 8, ky + 5]]);
-    fE(g, kx + 5, ky + 10, 3.4, 5.4, rot); if (ruh && i) fL(g, auge, 1.8, [[kx, ky - 1], [kx + 5, ky - 1]]); else fE(g, kx + 3, ky - 2, 1.9, 1.9, auge);
+    fE(g, kx, ky, 10, 9.5, hals === FT.tinte && leib !== FT.tinte ? leib : nHell(hals, 0.08));
+    fP(g, schn, pick ? [[kx + 3, ky + 7], [kx + 9, ky + 4], [kx + 9, ky + 17]] : [[kx + 8, ky - 3], [kx + 19, ky + 2], [kx + 8, ky + 5]]);
+    fL(g, nHell(schn, 0.25), 1.3, pick ? [[kx + 6, ky + 6], [kx + 8, ky + 12]] : [[kx + 9, ky - 1.4], [kx + 15.5, ky + 0.8]]);
+    fE(g, kx + 5, ky + 10, 3.4, 5.4, rot);
+    if (ruh && i) fL(g, auge, 1.8, [[kx, ky - 1], [kx + 5, ky - 1]]);
+    else { fE(g, kx + 3, ky - 2, 2.2, 2.4, auge); fE(g, kx + 3.7, ky - 2.9, 0.8, 0.8, FT.papier); }
   },
   stall(T, o, D) {
     const F = FT, W = 1.0, L = 0.78, y0 = 0.32, h = 0.55, stein = D.stall === 'stein', jp = D.stall === 'brett', wand = stein ? F.sand : jp ? F.dunkelholz : F.schieferblau, rand = stein ? F.schiefer : jp ? F.holz : F.papier;
@@ -18178,9 +18229,21 @@ NBILD.schaf = {
   zeichne(g, f, pose, i, D) {
     const [c0, c1] = D.farben[f % D.farben.length], nackt = f >= D.farben.length || i >= 10, wo = nackt ? nHell(FT[c0], 0.35) : FT[c0], ge = FT[c1], ho = FT.dunkelholz, ruh = pose === 'ruh', y = ruh ? 18 : 0, frisst = pose === 'pick', fr = i % 10;
     if (!ruh) nBeine(g, ge, pose === 'geh', fr, 36, 72, 76, 105, 6, FT.tinte);
-    if (nackt) { g.fillStyle = wo; g.beginPath(); g.ellipse(56, 66 + y, 32, 17, 0, 0, 7); g.fill(); } else { [[34, 62, 17], [48, 54, 18], [64, 54, 18], [78, 60, 17], [40, 74, 17], [58, 76, 19], [75, 74, 16]].forEach(([a, b, r]) => fE(g, a, b + y, r, r * 0.92, wo)); [[42, 60], [58, 66], [72, 62], [50, 78]].forEach(([a, b]) => { g.strokeStyle = nDunkel(wo, 0.13); g.lineWidth = 2.4; g.beginPath(); g.arc(a, b + y, 6, 0.4, 2.8); g.stroke(); }); }
-    const kx = frisst ? 101 : 97, ky = frisst ? 90 : 46 + y; fL(g, nackt ? wo : ge, 13, [[84, 60 + y], [kx - 3, ky - 2]]); fP(g, ge, [[kx - 9, ky - 9], [kx + 4, ky - 9], [kx + 17, ky + 6], [kx + 12, ky + 12], [kx - 7, ky + 8]]); fE(g, kx - 12, ky - 3, 7, 3.6, nDunkel(ge, 0.18), 0.5); if (!nackt) fE(g, kx - 3, ky - 11, 9, 6, wo);
-    if (D.horn) { g.strokeStyle = ho; g.lineWidth = 4.4; g.lineCap = 'round'; g.beginPath(); g.arc(kx - 8, ky - 4, 8, -1.9, 1.7); g.stroke(); } if (ruh && fr) fL(g, FT.papier, 1.6, [[kx + 1, ky - 2], [kx + 6, ky - 1]]); else { fE(g, kx + 4, ky - 2, 2.3, 2.3, FT.papier); fE(g, kx + 4.5, ky - 2, 1.2, 1.2, FT.tinte); }
+    if (nackt) { g.fillStyle = wo; g.beginPath(); g.ellipse(56, 66 + y, 32, 17, 0, 0, 7); g.fill(); fE(g, 56, 74 + y, 24, 6, nDunkel(wo, 0.12)); }
+    else {
+      fE(g, 24, 68 + y, 8, 7, nDunkel(wo, 0.12)); // kleiner Schwanz
+      [[34, 62, 17], [48, 54, 18], [64, 54, 18], [78, 60, 17], [40, 74, 17], [58, 76, 19], [75, 74, 16]].forEach(([a, b, r]) => fE(g, a, b + y, r, r * 0.92, wo));
+      [[42, 60], [58, 66], [72, 62], [50, 78]].forEach(([a, b]) => { g.strokeStyle = nDunkel(wo, 0.14); g.lineWidth = 2.4; g.beginPath(); g.arc(a, b + y, 6, 0.4, 2.8); g.stroke(); });
+      [[48, 52, 9], [64, 51, 9]].forEach(([a, b, r]) => fE(g, a, b + y, r, r * 0.72, nHell(wo, 0.14))); // sanfter Lichtschein oben
+    }
+    const kx = frisst ? 101 : 97, ky = frisst ? 90 : 46 + y;
+    fL(g, nackt ? wo : ge, 13, [[84, 60 + y], [kx - 3, ky - 2]]);
+    fP(g, ge, [[kx - 9, ky - 9], [kx + 4, ky - 9], [kx + 17, ky + 6], [kx + 12, ky + 12], [kx - 7, ky + 8]]);
+    fE(g, kx - 12, ky - 3, 7, 3.6, nDunkel(ge, 0.18), 0.5);
+    if (!nackt) { fE(g, kx - 3, ky - 11, 9.5, 6.2, wo); fE(g, kx - 5, ky - 13, 5.5, 3.5, nHell(wo, 0.14)); }
+    if (D.horn) { g.strokeStyle = ho; g.lineWidth = 4.4; g.lineCap = 'round'; g.beginPath(); g.arc(kx - 8, ky - 4, 8, -1.9, 1.7); g.stroke(); }
+    if (ruh && fr) fL(g, FT.papier, 1.6, [[kx + 1, ky - 2], [kx + 6, ky - 1]]);
+    else { fE(g, kx + 4, ky - 2, 2.4, 2.4, FT.papier); fE(g, kx + 4.5, ky - 2, 1.3, 1.3, FT.tinte); fE(g, kx + 5.0, ky - 2.6, 0.55, 0.55, FT.papier); }
   },
   stall(T, o, D) { // Schäferkarren mit Tonnendach auf vier Rädern
     const F = FT, W = 1.0, L = 0.62, y0 = 0.24, h = 0.5; T.kasten(W, 0.05, L, F.dunkelholz, 0, y0, 0); T.kasten(W - 0.04, h, L - 0.04, F.meer, 0, y0 + h / 2, 0); for (let i = 1; i < 7; i++) T.kasten(0.012, h, L - 0.03, F.meer + '|0.84', -W / 2 + i * W / 7, y0 + h / 2, 0);
@@ -18346,16 +18409,17 @@ NBILD.kaninchen = {
   zeichne(g, f, pose, i, D) {
     const [c0, c1, c2] = D.farben[f] || D.farben[0], fell = FT[c0], hell = FT[c1], dk = nDunkel(fell, 0.16), rosa = FT.altrosa, auge = FT.tinte;
     const ruh = pose === 'ruh', hop = pose === 'geh' ? [0, -9, -13, -5][i % 4] : pose === 'froh' ? [0, -20][i % 2] : 0, lang = pose === 'geh' && i % 4 ? 1 : 0, y = hop + (ruh ? 5 : 0);
-    fE(g, 24, 82 + y, 9, 9, hell); // Blume
+    fE(g, 24, 82 + y, 9.5, 9.5, hell); fE(g, 22, 80 + y, 5, 5, FT.papier); // Blume mit Lichtpunkt
     if (lang) { fE(g, 26, 100 + y * 0.5, 13, 4.5, dk, 0.5); fE(g, 92, 99 + y * 0.6, 11, 4, dk, -0.5); } else if (!ruh) { fE(g, 48, 103 + hop, 16, 4.6, dk); fE(g, 84, 104 + hop, 9, 4, dk); }
     g.fillStyle = fell; g.beginPath(); g.moveTo(24, 88 + y); g.quadraticCurveTo(22, 54 + y, 54, 54 + y); g.quadraticCurveTo(80, 54 + y, 94, 72 + y); g.quadraticCurveTo(98, 103 + y - (ruh ? 3 : 0), 76, 103 + y - (ruh ? 3 : 0)); g.lineTo(38, 103 + y - (ruh ? 3 : 0)); g.quadraticCurveTo(25, 101 + y, 24, 88 + y); g.fill();
     if (c2) { fE(g, 50, 64 + y, 13, 8, FT[c2], -0.2); fE(g, 70, 74 + y, 6, 5, FT[c2]); }
-    fE(g, 45, 88 + y, 17, 14, dk, 0.1); fE(g, 86, 92 + y, 9, 8, hell);
+    fE(g, 45, 88 + y, 17, 14, dk, 0.1); fE(g, 86, 92 + y, 9.5, 8.2, hell);
     const kx = 94, ky = (pose === 'pick' ? 82 + (i % 2) * 2 : ruh ? 72 : 62) + y, ohr = (x, a, c) => { g.save(); g.translate(x, ky - 9); g.rotate(a); fE(g, 0, -15, 5.4, 17, c); fE(g, 0.6, -14, 2.4, 12, rosa); g.restore(); };
     const haeng = D.ohr === 'haenge'; if (!haeng) { ohr(kx - 7, lang ? -1 : -0.42, dk); }
-    fE(g, kx, ky, 14.5, 12.5, fell); fE(g, kx + 8, ky + 4, 7, 6, hell); if (c2) fE(g, kx - 2, ky - 7, 6, 4.5, FT[c2]);
+    fE(g, kx, ky, 14.5, 12.5, fell); fE(g, kx + 8, ky + 4, 7.5, 6.4, hell); if (c2) fE(g, kx - 2, ky - 7, 6, 4.5, FT[c2]);
     if (haeng) { g.save(); g.translate(kx - 6, ky - 6); g.rotate(lang ? 0.7 : 0.18); fE(g, 0, 11, 6, 16, dk); g.restore(); } else ohr(kx - 2, lang ? -0.8 : -0.12, fell);
-    fE(g, kx + 14, ky + 2, 2.4, 1.9, rosa); if (ruh && i) fL(g, auge, 1.9, [[kx + 2, ky - 2], [kx + 7, ky - 2]]); else { fE(g, kx + 5, ky - 2.5, 2.6, 3, D.auge ? FT[D.auge] : auge); fE(g, kx + 5.9, ky - 3.6, 0.9, 0.9, FT.papier); }
+    fE(g, kx + 14, ky + 2, 2.4, 1.9, rosa); fE(g, kx + 14.5, ky + 1.5, 0.8, 0.6, FT.papier);
+    if (ruh && i) fL(g, auge, 1.9, [[kx + 2, ky - 2], [kx + 7, ky - 2]]); else { fE(g, kx + 5, ky - 2.5, 2.7, 3.1, D.auge ? FT[D.auge] : auge); fE(g, kx + 6.0, ky - 3.7, 0.95, 0.95, FT.papier); }
     if (pose === 'pick') { fL(g, FT.blattgruen, 2.6, [[kx + 14, ky + 6], [kx + 22, ky + 1 + (i % 2) * 3]]); fE(g, kx + 23, ky + (i % 2) * 3, 4.4, 2.6, FT.maigruen, -0.5); }
   },
   stall(T, o, D) { // Holzstall auf Beinen: links Drahtfront, rechts die geschlossene Schlafkammer, davor eine Rampe
@@ -18399,12 +18463,32 @@ NBILD.kaninchen = {
 const EHOERN = { m: mkFlat(0.3, 0.225), x: 0, z: 0, st: 'sit', path: [], walk: 0, t0: 0, next: 0, da: -1, baum: null };
 const drawEich = (g, pose, f) => {
   const F = STYLE.topf, c = F.terrakotta, dk = F.bronze, geh = pose === 'walk', b = geh ? (f % 2 ? 4 : 0) : 0, grab = pose === 'eat' && f % 2 ? 3 : 0;
-  g.fillStyle = dk; g.beginPath(); // Schwanz: gebogene Fahne
-  if (geh) { g.moveTo(44, 72 - b); g.bezierCurveTo(24, 70 - b, 6, 60 - b, 6, 44 - b); g.bezierCurveTo(16, 34 - b, 34, 48 - b, 50, 60 - b); } else { g.moveTo(44, 84); g.bezierCurveTo(14, 84, 14, 52, 26, 34); g.bezierCurveTo(16, 24, 34, 12, 42, 26); g.bezierCurveTo(48, 44, 38, 60, 54, 70); } g.closePath(); g.fill();
-  if (geh) { fE(g, 60, 68 - b, 22, 12, c, -0.1); fL(g, dk, 6, [[46, 76 - b], [40 + b * 2, 90]]); fL(g, dk, 6, [[76, 74 - b], [84 - b * 2, 90]]); fE(g, 88, 56 - b, 11, 9, c); fP(g, dk, [[82, 50 - b], [82, 36 - b], [89, 48 - b]]); fE(g, 62, 75 - b, 14, 5, F.stroh); fE(g, 92, 54 - b, 2.2, 2.4, F.tinte); fE(g, 99, 58 - b, 2, 1.8, F.tinte); return; }
-  fE(g, 58, 70, 15, 19, c, 0.15); fE(g, 65, 70, 8, 13, F.stroh, 0.1); fE(g, 54, 86, 15, 6, dk); // sitzend, Vorderpfoten an der Nuss
-  fE(g, 70, 42 + grab, 12, 10.5, c); fP(g, dk, [[62, 36 + grab], [61, 19 + grab], [70, 32 + grab]]); fP(g, dk, [[70, 33 + grab], [73, 18 + grab], [78, 34 + grab]]);
-  fE(g, 74, 41 + grab, 2.4, 2.6, F.tinte); fE(g, 82, 45 + grab, 2, 1.8, F.tinte); fL(g, dk, 5, [[62, 60], [76, 57 + grab]]); if (pose === 'eat') fE(g, 79, 55 + grab, 4.5, 5, F.holz);
+  g.fillStyle = dk; g.beginPath();
+  if (geh) { g.moveTo(44, 72 - b); g.bezierCurveTo(22, 71 - b, 5, 59 - b, 5, 42 - b); g.bezierCurveTo(16, 31 - b, 35, 47 - b, 51, 60 - b); }
+  else { g.moveTo(44, 84); g.bezierCurveTo(12, 84, 12, 50, 25, 32); g.bezierCurveTo(14, 21, 35, 10, 44, 26); g.bezierCurveTo(50, 45, 39, 60, 55, 70); }
+  g.closePath(); g.fill();
+  g.fillStyle = c; g.beginPath();
+  if (geh) { g.moveTo(43, 69 - b); g.bezierCurveTo(26, 67 - b, 11, 56 - b, 12, 45 - b); g.bezierCurveTo(20, 39 - b, 34, 51 - b, 48, 61 - b); }
+  else { g.moveTo(42, 79); g.bezierCurveTo(18, 79, 19, 53, 29, 36); g.bezierCurveTo(22, 26, 34, 19, 40, 30); g.bezierCurveTo(44, 46, 37, 58, 50, 68); }
+  g.closePath(); g.fill();
+  if (geh) {
+    fE(g, 60, 68 - b, 22, 12.2, c, -0.1);
+    fL(g, dk, 6, [[46, 76 - b], [40 + b * 2, 90]]); fL(g, dk, 6, [[76, 74 - b], [84 - b * 2, 90]]);
+    fE(g, 88, 56 - b, 11.2, 9.2, c);
+    fP(g, dk, [[82, 50 - b], [82, 35 - b], [89, 48 - b]]);
+    fE(g, 62, 75 - b, 14, 5.2, F.stroh);
+    fE(g, 92, 54 - b, 2.3, 2.5, F.tinte); fE(g, 92.8, 53.1 - b, 0.85, 0.85, F.papier);
+    fE(g, 99, 58 - b, 2.1, 1.8, F.tinte);
+    return;
+  }
+  fE(g, 58, 70, 15.5, 19, c, 0.15); fE(g, 65.5, 70, 8.2, 13.5, F.stroh, 0.1); fE(g, 54, 86, 15, 6, dk);
+  fE(g, 70, 42 + grab, 12.2, 10.6, c);
+  fP(g, dk, [[62, 36 + grab], [60.5, 18 + grab], [70, 32 + grab]]);
+  fP(g, c, [[70, 33 + grab], [73.5, 18 + grab], [78, 34 + grab]]);
+  fE(g, 74, 41 + grab, 2.5, 2.7, F.tinte); fE(g, 74.9, 40.0 + grab, 0.9, 0.9, F.papier);
+  fE(g, 82, 45 + grab, 2.1, 1.8, F.tinte);
+  fL(g, dk, 5, [[62, 60], [76, 57 + grab]]);
+  if (pose === 'eat') { fE(g, 79, 56 + grab, 4.6, 5.2, F.holz); fE(g, 79, 52 + grab, 5.0, 2.5, dk); }
 };
 const EHT = {}, ehTex = (pose, f) => EHT[pose + f] || (EHT[pose + f] = hiTex(128, 96, (g) => drawEich(g, pose, f)));
 const ehBaum = (d) => { const t = waldListe().find((q) => WALD[q.k].nuss && waldH(q.k, waldAlt(q, d)) >= 4); if (!t) return null; const u = ((st.year * 7919 + Math.floor(d) * 104729) % 1000) / 1000; return u < (d > 240 && d < 330 ? 0.6 : 0.3) ? t : null; };

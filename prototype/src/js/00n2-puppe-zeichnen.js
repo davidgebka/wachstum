@@ -426,6 +426,21 @@ const NATIV_PUP = (() => {
       });
       g.strokeStyle = darkSkin ? lt(c.skin, 0.45) : P.ink; g.lineWidth = 1.5;
       g.beginPath(); g.moveTo(mx - 3.6 * mw, my + 0.6); g.lineTo(mx + 3.6 * mw, my + 0.2); g.stroke();
+    } else if (c.expr === 'sleepy') {
+      g.strokeStyle = eyeLine; g.lineWidth = darkSkin ? 2.0 : 1.7;
+      F.eyes.forEach(([ex, ey]) => { g.beginPath(); g.moveTo(ex - 3.4, ey + 0.4); g.quadraticCurveTo(ex, ey + 2.6, ex + 3.4, ey + 0.4); g.stroke(); });
+      g.strokeStyle = darkSkin ? lt(c.skin, 0.45) : P.ink; g.lineWidth = 1.3;
+      g.beginPath(); g.moveTo(mx - 2.6 * mw, my + 0.6); g.quadraticCurveTo(mx, my + 1.8, mx + 2.6 * mw, my + 0.6); g.stroke();
+    } else if (c.expr === 'surprised') {
+      g.strokeStyle = darkSkin ? lt(c.hairCol, 0.28) : c.hairCol; g.lineWidth = 1.6;
+      F.eyes.forEach(([ex, ey]) => { g.beginPath(); g.arc(ex, ey - 5.2, 3.6, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); });
+      g.fillStyle = TOPF.holz; g.strokeStyle = darkSkin ? lt(c.skin, 0.4) : P.ink; g.lineWidth = 1.4;
+      g.beginPath(); g.ellipse(mx, my + 1.2, 2.7 * mw, 3.3, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    } else if (c.expr === 'laugh') {
+      g.strokeStyle = eyeLine; g.lineWidth = darkSkin ? 2.2 : 1.9;
+      F.eyes.forEach(([ex, ey]) => { g.beginPath(); g.moveTo(ex - 3.8, ey + 1.6); g.quadraticCurveTo(ex, ey - 4.0, ex + 3.8, ey + 1.6); g.stroke(); });
+      g.fillStyle = TOPF.holz; g.strokeStyle = darkSkin ? lt(c.skin, 0.4) : P.ink; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(mx - 6.0 * mw, my - 1.6); g.quadraticCurveTo(mx, my + 8.0, mx + 6.0 * mw, my - 1.6); g.closePath(); g.fill(); g.stroke();
     }
   };
 
@@ -1123,8 +1138,9 @@ const NATIV_PUP = (() => {
       g.quadraticCurveTo(nxNeck, ty + 9.2, nxNeck - 11.5, ty + 1.5);
       g.quadraticCurveTo(nxNeck - 7, ty + 1, nxNeck - 6.5, hy + 16); g.closePath(); g.fill();
       if (c.neckScarf && c.top !== 'winter') {
+        const sw = c.stride * 2.2;
         g.fillStyle = c.neckScarf; rrect(g, cx - 18, ty - 2, 36, 9.5, 4.5); g.fill();
-        if (!isBack) { g.beginPath(); g.moveTo(cx - 3, ty + 6); g.lineTo(cx + 6, ty + 18); g.lineTo(cx - 7, ty + 15); g.closePath(); g.fill(); }
+        if (!isBack) { g.beginPath(); g.moveTo(cx - 3, ty + 6); g.lineTo(cx + 6 + sw, ty + 18); g.lineTo(cx - 7 + sw, ty + 15); g.closePath(); g.fill(); }
       }
     }
 
@@ -1136,8 +1152,8 @@ const NATIV_PUP = (() => {
     g.save(); g.translate(0, dy);
     const skipFace = new Set();
     if (c.expr === 'blink') skipFace.add('eye');
-    else if (c.expr === 'happy') { skipFace.add('eye'); skipFace.add('mouth'); }
-    else if (c.expr === 'focused') { skipFace.add('brow'); skipFace.add('mouth'); }
+    else if (c.expr === 'happy' || c.expr === 'sleepy' || c.expr === 'laugh') { skipFace.add('eye'); skipFace.add('mouth'); }
+    else if (c.expr === 'focused' || c.expr === 'surprised') { skipFace.add('brow'); skipFace.add('mouth'); }
     if (c.beard.includes('kinn') && c.beard.includes('wangen') && c.expr === 'neutral') skipFace.add('mouth');
     if (!c.wangen) skipFace.add('cheek');
     const eigen = c.face !== 'normal' && !isBack && F;

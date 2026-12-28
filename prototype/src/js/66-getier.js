@@ -18,20 +18,31 @@ const GETC = STYLE.g('getier'); // Farben der Tiere im Stil-Paket (00b-stil-tier
 const CATC = Object.assign({}, GETC.katze); // wird für andere Felle kurz getauscht
 const catHead = (g, x, y, mood) => {
   const C = CATC;
+  // Far ear shaded slightly darker for depth
+  fP(g, C.dark, [[x + 1, y - 12], [x + 11, y - 24], [x + 14, y - 3]]); fP(g, C.pink, [[x + 4, y - 11], [x + 10, y - 19], [x + 11.5, y - 7]]);
   fP(g, C.fur, [[x - 14, y - 3], [x - 11, y - 23], [x - 1, y - 12]]); fP(g, C.pink, [[x - 11.5, y - 7], [x - 10, y - 17], [x - 4, y - 11]]);
-  fP(g, C.fur, [[x + 1, y - 12], [x + 11, y - 24], [x + 14, y - 3]]); fP(g, C.pink, [[x + 4, y - 11], [x + 10, y - 19], [x + 11.5, y - 7]]);
-  fE(g, x, y, 15, 13.5, C.fur);
-  fL(g, C.dark, 2.4, [[x - 4, y - 13], [x - 3, y - 7]]); fL(g, C.dark, 2.4, [[x + 1.5, y - 13.5], [x + 2, y - 7.5]]); fL(g, C.dark, 2.4, [[x - 14, y + 1], [x - 9, y + 1]]);
-  fE(g, x + 8, y + 5, 8.5, 6.5, C.light);
+  // Ear tufts
+  fP(g, C.light, [[x - 11, y - 19], [x - 12.5, y - 25], [x - 8, y - 19]]);
+  // Cheek tufts for softer paper-cut silhouette
+  fP(g, C.fur, [[x - 12, y - 1], [x - 18.5, y + 3.5], [x - 11, y + 7.5]]);
+  fP(g, C.fur, [[x - 11, y + 5], [x - 16.5, y + 9.5], [x - 7, y + 11]]);
+  fE(g, x, y, 15.2, 13.5, C.fur);
+  fL(g, C.dark, 2.3, [[x - 4, y - 13], [x - 3, y - 7]]); fL(g, C.dark, 2.3, [[x + 1.5, y - 13.5], [x + 2, y - 7.5]]); fL(g, C.dark, 2.3, [[x - 14, y + 1], [x - 9, y + 1]]);
+  fE(g, x + 8, y + 5, 8.8, 6.8, C.light);
   g.strokeStyle = C.ink; g.lineWidth = 1.8;
-  if (mood === 'open') { fE(g, x + 0.5, y - 1.5, 2.6, 3.6, C.eye); fE(g, x + 10, y - 1.5, 2.3, 3.4, C.eye); fE(g, x + 1.3, y - 2.8, 0.9, 0.9, GETC.katzeGlanz); fE(g, x + 10.7, y - 2.8, 0.9, 0.9, GETC.katzeGlanz); }
-  else if (mood === 'happy') { [x + 0.5, x + 10].forEach((ex) => { g.beginPath(); g.arc(ex, y + 0.5, 3, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }); fE(g, x - 4, y + 5, 3, 2, GETC.katzeWange); }
+  if (mood === 'open') { fE(g, x + 0.5, y - 1.5, 2.7, 3.6, C.eye); fE(g, x + 10, y - 1.5, 2.4, 3.4, C.eye); fE(g, x + 1.4, y - 2.9, 1.0, 1.0, GETC.katzeGlanz); fE(g, x + 10.8, y - 2.9, 0.95, 0.95, GETC.katzeGlanz); }
+  else if (mood === 'happy') { [x + 0.5, x + 10].forEach((ex) => { g.beginPath(); g.arc(ex, y + 0.5, 3, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }); fE(g, x - 4, y + 5, 3.2, 2.2, GETC.katzeWange); }
   else { [x + 0.5, x + 10].forEach((ex) => { g.beginPath(); g.arc(ex, y - 2.5, 3, Math.PI * 0.15, Math.PI * 0.85); g.stroke(); }); }
   fP(g, C.pink, [[x + 12, y + 1.5], [x + 16.5, y + 1.5], [x + 14.3, y + 4.5]]);
   g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + 14.3, y + 4.5); g.lineTo(x + 14.3, y + 6.5); g.quadraticCurveTo(x + 12, y + 8.5, x + 10.5, y + 7); g.stroke();
   fL(g, GETC.katzeBart, 0.9, [[x + 15, y + 6], [x + 27, y + 3.5]]); fL(g, GETC.katzeBart, 0.9, [[x + 15, y + 7.5], [x + 27, y + 8.5]]);
 };
-const catTail = (g, x0, y0, cx, cy, x1, y1) => { fQ(g, CATC.fur, 7.5, x0, y0, cx, cy, x1, y1); const t = 0.8, px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1; fQ(g, CATC.dark, 7.5, px, py, (px + x1) / 2, (py + y1) / 2, x1, y1); };
+const catTail = (g, x0, y0, cx, cy, x1, y1) => {
+  fQ(g, CATC.fur, 8.2, x0, y0, cx, cy, x1, y1);
+  const t = 0.72, px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
+  fQ(g, CATC.dark, 7.6, px, py, (px + x1) / 2, (py + y1) / 2, x1, y1);
+  fE(g, x1, y1, 3.8, 3.8, CATC.light);
+};
 const catLeg = (g, x, y0, dx, col) => { fL(g, col, 7.5, [[x, y0], [x + dx * 0.5, y0 + 12], [x + dx, 89]]); fE(g, x + dx + 2, 90.5, 5.2, 3, CATC.light); };
 const catStripes = (g, xs, y, len, tilt) => xs.forEach((x, i) => (CATC.patch ? fE(g, x + 1, y + len * 0.55, 6.5, len * 0.55 + 2, CATC.patch[i % 2], (tilt || 0) * 0.08) : CATC.stripe === false ? null : fQ(g, CATC.dark, 3, x, y, x + 2 + (tilt || 0), y + len * 0.5, x - 1, y + len)));
 const drawCat = (g, pose, f) => {

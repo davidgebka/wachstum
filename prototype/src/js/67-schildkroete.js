@@ -6,13 +6,32 @@ const drawTort = (g, o, pose, f) => {
   const [pz, dk, hell] = HAUSC.schildPanzer[o.panzer] || HAUSC.schildPanzer.oliv, h = HAUSC.schildHaut, hd = HAUSC.schildHautDunkel, zu = pose === 'sleep', geh = pose === 'walk' ? [0, 3, 0, -3][f % 4] : 0, y = zu ? 4 : 0;
   if (!zu) { fE(g, 27, 79, 7, 3, hd, 0.3); [[38, geh], [82, -geh]].forEach(([x, a]) => { fE(g, x + a + 7, 82, 6.5, 7, hd); }); [[33, -geh], [77, geh]].forEach(([x, a]) => { fE(g, x + a, 83, 7.5, 7.5, h); fE(g, x + a + 2, 89, 6.5, 2.6, hd); }); }
   // Kopf: gestreckt beim Gehen und Fressen, sonst halb eingezogen
-  if (!zu) { const kx = pose === 'eat' ? 107 : pose === 'walk' ? 106 : 102, ky = pose === 'eat' ? 80 + (f % 2) * 3 : 66; fL(g, h, 11, [[88, 76], [kx - 5, ky + 2]]); fE(g, kx, ky, 9.5, 7.5, h); fE(g, kx + 5.5, ky + 2.4, 4.4, 3.6, hell); if (pose === 'blink') fL(g, HAUSC.hundTinte, 1.4, [[kx, ky - 1.5], [kx + 4, ky - 1.5]]); else fE(g, kx + 2.4, ky - 1.8, 1.8, 2, HAUSC.hundTinte); }
-  // Panzer: hohe Kuppel, helle Plattenränder, Saum
+  if (!zu) {
+    const kx = pose === 'eat' ? 107 : pose === 'walk' ? 106 : 102, ky = pose === 'eat' ? 80 + (f % 2) * 3 : 66;
+    fL(g, h, 11.5, [[88, 76], [kx - 5, ky + 2]]);
+    fE(g, kx, ky, 9.8, 7.6, h);
+    fE(g, kx + 5.2, ky + 2.4, 4.6, 3.6, hell);
+    if (pose === 'blink') fL(g, HAUSC.hundTinte, 1.5, [[kx, ky - 1.5], [kx + 4, ky - 1.5]]);
+    else { fE(g, kx + 2.4, ky - 1.8, 2.0, 2.3, HAUSC.hundTinte); fE(g, kx + 3.1, ky - 2.6, 0.8, 0.8, hell); }
+  }
+  // Panzer: hohe Kuppel mit gestuften sechseckigen Platten und warmem Lichtsaum
   g.fillStyle = pz; g.beginPath(); g.moveTo(20, 80 + y); g.bezierCurveTo(22, 36 + y, 48, 32 + y, 59, 32 + y); g.bezierCurveTo(74, 32 + y, 95, 40 + y, 96, 80 + y); g.closePath(); g.fill();
-  [[[45, 40], [70, 40], [76, 57], [58, 64], [39, 57]], [[33, 47], [36, 57], [31, 72], [24, 72], [27, 57]], [[82, 46], [89, 58], [92, 72], [85, 72], [79, 57]], [[39, 62], [56, 68], [55, 74], [35, 74]], [[61, 68], [77, 62], [81, 74], [61, 74]]].forEach((p) => { fP(g, dk, p.map(([a, b]) => [a, b + y])); });
-  fL(g, hell, 1.6, [[47, 43 + y], [68, 43 + y]]); fL(g, hell, 1.4, [[42, 65 + y], [54, 69 + y]]); fL(g, hell, 1.4, [[63, 69 + y], [75, 65 + y]]);
+  [
+    [[45, 40], [70, 40], [76, 56], [58, 63], [39, 56]],
+    [[33, 47], [36, 57], [31, 72], [24, 72], [27, 57]],
+    [[82, 46], [89, 58], [92, 72], [85, 72], [79, 57]],
+    [[39, 62], [56, 68], [55, 74], [35, 74]],
+    [[61, 68], [77, 62], [81, 74], [61, 74]]
+  ].forEach((p, idx) => {
+    fP(g, dk, p.map(([a, b]) => [a, b + y]));
+    if (idx === 0) fP(g, pz, [[49, 44 + y], [66, 44 + y], [70, 54 + y], [58, 59 + y], [45, 54 + y]]);
+  });
+  fL(g, hell, 1.8, [[47, 42 + y], [68, 42 + y]]);
+  fL(g, hell, 1.4, [[42, 65 + y], [54, 69 + y]]);
+  fL(g, hell, 1.4, [[63, 69 + y], [75, 65 + y]]);
   g.fillStyle = hell; g.beginPath(); g.moveTo(17, 77 + y); g.lineTo(99, 77 + y); g.quadraticCurveTo(98, 85 + y, 90, 85 + y); g.lineTo(26, 85 + y); g.quadraticCurveTo(18, 85 + y, 17, 77 + y); g.closePath(); g.fill();
   [30, 42, 54, 66, 78, 89].forEach((x) => fL(g, dk, 1.4, [[x, 78 + y], [x - 1, 84 + y]]));
+  if (zu) fE(g, 94, 80 + y, 6, 4.2, hd); // eingezogener Kopf im Schatten
 };
 PETSP.schildkroete.draw = (g, p) => drawTort(g, p, 'sit', 0);
 const TORTT = {};
