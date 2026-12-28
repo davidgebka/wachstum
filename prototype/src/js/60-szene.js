@@ -320,6 +320,27 @@ const drawSoil = (b, big) => {
     if (st.sun && shadeNow && shadeNow[c.k]) { g.fillStyle = BEETK.schattenZelle; g.fillRect(x, y, w, w); }
     g.strokeStyle = BEETK.zellRand; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, w - 3);
     if (phaseOf(c, st.day) && ((st.health && krankAt(c) > KRANK) || (st.water && wAt(c, st.day) < 0.45))) { g.strokeStyle = BEETK.schriftDunkel; g.lineWidth = 9; g.strokeRect(x + 10, y + 10, w - 20, w - 20); } // hier fehlt etwas
+    // Punkt 159: kleines Stecketikett auf leeren Feldern mit vorgemerkter Pflanze (bei gleichen Nachbarn links nur eins je Gruppe)
+    if (!phaseOf(c, st.day) && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) {
+      const nx = c.plan && c.plan.find((q) => q.a > st.day);
+      if (nx) {
+        const left = b.cells.find((o) => o.i === c.i - 1 && o.j === c.j);
+        const lnx = left && !phaseOf(left, st.day) && left.plan && left.plan.find((q) => q.a > st.day);
+        if (!lnx || lnx.k !== nx.k || lnx.a !== nx.a) {
+          const stk = BEETK.stab || TOPF.holz;
+          const card = TOPF.papier;
+          const mx = x + w * 0.5, my = y + w * 0.58;
+          g.save();
+          g.strokeStyle = stk; g.lineWidth = 5; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(mx, my + 24); g.lineTo(mx, my - 4); g.stroke();
+          g.fillStyle = card; g.strokeStyle = TOPF.tinte; g.lineWidth = 2.5;
+          g.beginPath(); g.roundRect(mx - 17, my - 26, 34, 24, 4); g.fill(); g.stroke();
+          g.fillStyle = (typeof COL !== 'undefined' && COL[nx.k]) || TOPF.oliv;
+          g.beginPath(); g.arc(mx, my - 14, 7, 0, Math.PI * 2); g.fill();
+          g.restore();
+        }
+      }
+    }
     if (st.water && big) { const v = wAt(c, st.day); g.fillStyle = v > 0.55 ? BEETK.schriftHell : BEETK.schriftDunkel; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(Math.round(v * 100) + ' %', x + 10, y + w - 12); }
     if (st.soil && big) { const v = nAt(c, st.day); g.fillStyle = v > 9 ? BEETK.schriftHell : BEETK.schriftDunkel; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(v.toFixed(1).replace('.', ','), x + 10, y + w - 12); }
     if (st.sun && sunHours && big) { g.fillStyle = BEETK.schriftHell; g.font = '700 26px Manrope, sans-serif'; g.textAlign = 'left'; g.fillText(sunHours[c.k].toFixed(1).replace('.', ',') + ' h', x + 10, y + w - 12); }
