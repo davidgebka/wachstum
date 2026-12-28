@@ -604,6 +604,26 @@ const NATIV_TIER = (() => {
       [[105, 76], [112, 70], [100, 69]].forEach(([x, y], i) => {
         g.beginPath(); g.arc(x + (fi ? i * 2 : -i), y - (fi ? 3 : 0), 2.3 - i * 0.25, 0, Math.PI * 2); g.fill();
       });
+    } else if (pose === 'stretch') { // Strecken: Vorderpfoten flach vorn, Rücken durchgebogen, Po hoch, Schwanz aufgestellt
+      drawTail(g, tail, 30, 48, fur, isCat ? dark : light, -1.48, fi ? 0.16 : -0.14);
+      drawLeg(g, 34, 52, 4, 88.5, fern, pawDark, isCat ? 7.4 : 8.2);
+      drawLeg(g, 42, 52, 2, 88.5, fur, pawLight, isCat ? 7.4 : 8.2);
+      drawLeg(g, 75, 76, 22 + fi * 1.5, 88.5, fern, pawDark, isCat ? 7.0 : 7.8);
+      g.save();
+      g.translate(58, 66);
+      g.rotate(0.46);
+      g.scale(spec.scaleX * 1.06, spec.scaleY * 0.92);
+      g.fillStyle = fur; g.fill(bodyP);
+      drawPattern(g, pat, bodyP, dark, light, cfg.spots, isCat && !cfg.spots);
+      g.fillStyle = light; g.fill(bellyP);
+      g.restore();
+      drawLeg(g, 71, 78, 25 + fi * 1.5, 89, fur, pawLight, isCat ? 7.0 : 7.8);
+      drawHead(g, spec, {
+        x: 89, y: isCat ? 67 + fi * 0.8 : 71, fur, dark, light,
+        earCol: isCat ? fur : dark, innerCol: cfg.innerCol, ink,
+        noseCol: cfg.noseCol, tongueCol: cfg.tongueCol, cheekCol: cfg.cheekCol, glanzCol: cfg.glanzCol,
+        ears, mood: 'closed', isCat, spots: cfg.spots, mask: pat === 'maske', rot: 0.18,
+      });
     } else { // belly: auf dem Rücken, freut sich beim Streicheln
       drawTail(g, tail, 36, 80, fur, isCat ? dark : light, -0.78, fi ? 0.18 : -0.08);
       drawLeg(g, 41, 78, -11 + fi * 2, 60, fern, pawDark, 7.2);
