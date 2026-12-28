@@ -342,6 +342,72 @@ const NATIV_TIER = (() => {
         noseCol: cfg.noseCol, tongueCol: cfg.tongueCol, cheekCol: cfg.cheekCol, glanzCol: cfg.glanzCol,
         ears, mood: 'open', isCat, spots: cfg.spots, mask: pat === 'maske',
       });
+    } else if (pose === 'sit_q') {
+      // Phase 4: Dreiviertel-Ansicht von vorn — Tier schaut den Spieler warm an
+      const cx = 64, hx = 66, hy = isCat ? 35 : 36;
+      drawTail(g, tail, cx - 18, 79, fur, isCat ? dark : light, -0.68, fi ? 0.14 : -0.04);
+      g.fillStyle = dk(fur, 0.08);
+      g.beginPath(); g.ellipse(cx - 12, 81, 14, 10, 0.15, 0, Math.PI * 2); g.fill();
+      g.save(); g.translate(cx, 66); g.scale(spec.scaleX * 0.94, spec.scaleY);
+      g.fillStyle = fur; g.beginPath(); g.ellipse(0, 0, 20, 24, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = light; g.beginPath(); g.ellipse(4, 3, 11.5, 17, 0, 0, Math.PI * 2); g.fill();
+      g.restore();
+      // Vorderpfoten nebeneinander
+      drawLeg(g, cx - 8, 69, -1, 89.5, fur, pawLight, isCat ? 7.6 : 8.4);
+      drawLeg(g, cx + 10, 69, 2, 89.5, fur, pawLight, isCat ? 7.6 : 8.4);
+      // Halsband mit kleinem Anhänger (Hund)
+      if (BAND) {
+        g.fillStyle = BAND; g.beginPath(); g.roundRect(cx - 13, 47, 28, 5.8, 2.8); g.fill();
+        g.fillStyle = roleCol('C', lt(BAND, 0.55)); g.beginPath(); g.arc(cx + 3, 55.5, 2.8, 0, Math.PI * 2); g.fill();
+      }
+      // Ohren (fernes Ohr leicht dunkler)
+      const earUp = ears === 'steh' || ears === 'katze' || ears === 'lang';
+      drawEar(g, ears, hx - 11, hy - (earUp ? 10 : 4), dk(isCat ? fur : dark, 0.18), dk(cfg.innerCol, 0.12), earUp ? -0.32 : 0.25);
+      drawEar(g, ears, hx + 11, hy - (earUp ? 9 : 4), isCat ? fur : dark, cfg.innerCol, earUp ? 0.22 : -0.25);
+      // Wangenbüschel (Katze)
+      if (isCat) {
+        g.fillStyle = fur;
+        g.beginPath(); g.moveTo(hx - 13, hy - 1); g.lineTo(hx - 20, hy + 3); g.lineTo(hx - 12, hy + 8); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(hx + 13, hy - 1); g.lineTo(hx + 19, hy + 3); g.lineTo(hx + 12, hy + 8); g.closePath(); g.fill();
+      }
+      // Runder 3/4-Kopf
+      g.fillStyle = KOPF || fur;
+      g.beginPath(); g.ellipse(hx, hy, isCat ? 16 : 15.5, isCat ? 14 : 13.5, 0, 0, Math.PI * 2); g.fill();
+      // Stirnstreifen (Katze)
+      if (isCat) {
+        g.fillStyle = dark;
+        [-4, 1, 6].forEach((sx) => { g.beginPath(); g.roundRect(hx + sx - 1, hy - 13, 2.4, 6.2, 1.2); g.fill(); });
+      }
+      // Helle Schnauze
+      g.fillStyle = light;
+      g.beginPath(); g.ellipse(hx + 2, hy + 5.5, isCat ? 8.5 : 9.2, isCat ? 6.2 : 6.8, 0, 0, Math.PI * 2); g.fill();
+      // Augen (beide sichtbar, mit Glanzpunkt)
+      if (fi) {
+        g.strokeStyle = ink; g.lineWidth = 1.8; g.lineCap = 'round';
+        [[hx - 5.2, hy - 1.5], [hx + 7.2, hy - 1.5]].forEach(([ex, ey]) => { g.beginPath(); g.arc(ex, ey, 2.6, Math.PI * 0.15, Math.PI * 0.85); g.stroke(); });
+      } else {
+        [[hx - 5.2, hy - 2.2], [hx + 7.2, hy - 2.2]].forEach(([ex, ey]) => {
+          g.fillStyle = ink; g.beginPath(); g.ellipse(ex, ey, isCat ? 2.4 : 2.3, isCat ? 3.2 : 2.8, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = cfg.glanzCol; g.beginPath(); g.arc(ex + 0.8, ey - 1.1, 0.9, 0, Math.PI * 2); g.fill();
+        });
+      }
+      if (isCat) {
+        g.fillStyle = cfg.cheekCol;
+        g.beginPath(); g.ellipse(hx - 8.5, hy + 4.5, 3.0, 2.0, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(hx + 10.5, hy + 4.5, 2.6, 1.8, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = cfg.noseCol; g.beginPath(); g.moveTo(hx - 0.5, hy + 2.2); g.lineTo(hx + 4.5, hy + 2.2); g.lineTo(hx + 2, hy + 5.2); g.closePath(); g.fill();
+        g.fillStyle = cfg.glanzCol; g.beginPath(); g.arc(hx + 2.9, hy + 3.0, 0.65, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = ink; g.lineWidth = 1.25; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(hx + 2, hy + 5.2); g.quadraticCurveTo(hx - 0.5, hy + 8.5, hx - 3, hy + 7.0); g.moveTo(hx + 2, hy + 5.2); g.quadraticCurveTo(hx + 4.5, hy + 8.5, hx + 6.8, hy + 7.0); g.stroke();
+        g.strokeStyle = lt(ink, 0.55); g.lineWidth = 0.9;
+        g.beginPath(); g.moveTo(hx - 6, hy + 5.2); g.lineTo(hx - 18, hy + 3.6); g.moveTo(hx - 6, hy + 7.0); g.lineTo(hx - 17, hy + 8.4);
+        g.moveTo(hx + 9, hy + 5.2); g.lineTo(hx + 21, hy + 3.6); g.moveTo(hx + 9, hy + 7.0); g.lineTo(hx + 20, hy + 8.4); g.stroke();
+      } else {
+        g.fillStyle = cfg.noseCol; g.beginPath(); g.ellipse(hx + 2, hy + 3.2, 3.8, 2.9, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = cfg.glanzCol; g.beginPath(); g.ellipse(hx + 3.2, hy + 2.2, 1.1, 0.7, -0.3, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = ink; g.lineWidth = 1.3; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(hx + 2, hy + 6.1); g.quadraticCurveTo(hx - 1, hy + 9.2, hx - 3.5, hy + 7.8); g.moveTo(hx + 2, hy + 6.1); g.quadraticCurveTo(hx + 5, hy + 9.2, hx + 7.5, hy + 7.8); g.stroke();
+      }
     } else if (pose === 'sit' || pose === 'bark' || pose === 'blink') {
       drawTail(g, tail, 40, 82, fur, isCat ? dark : light, -0.75, fi ? 0.12 : 0);
       g.save();

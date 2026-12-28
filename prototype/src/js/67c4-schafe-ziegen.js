@@ -5,6 +5,21 @@ NBILD.schaf = {
   key: (o) => { const d = today(); return (schafDa(d) ? Math.round((SIM && SIM.nutz && SIM.nutz.schaf ? SIM.nutz.schaf.gras[dI(d)] : 1) * 5) : 9) + '|' + GARD.trees.map((t) => (t.rs ? 1 : 0)).join(''); },
   zeichne(g, f, pose, i, D) {
     const [c0, c1] = D.farben[f % D.farben.length], nackt = f >= D.farben.length || i >= 10, wo = nackt ? nHell(FT[c0], 0.35) : FT[c0], ge = FT[c1], ho = FT.dunkelholz, ruh = pose === 'ruh', y = ruh ? 18 : 0, frisst = pose === 'pick', fr = i % 10;
+    if (pose === 'sit_q') { // Phase 4: Dreiviertel-Ansicht von vorn
+      fE(g, 64, 72, 26, 20, wo);
+      if (!nackt) {
+        [[46, 62, 16], [82, 62, 16], [56, 52, 15], [72, 52, 15], [50, 78, 14], [78, 78, 14]].forEach(([a, b, r]) => fE(g, a, b, r, r * 0.9, wo));
+        [[56, 50, 9], [72, 49, 9]].forEach(([a, b, r]) => fE(g, a, b, r, r * 0.72, nHell(wo, 0.14)));
+      }
+      fE(g, 52, 89, 5.5, 4.5, ge); fE(g, 76, 89, 5.5, 4.5, ge);
+      fE(g, 45, 52, 7.5, 3.8, nDunkel(ge, 0.18), -0.45);
+      fE(g, 83, 52, 7.5, 3.8, ge, 0.45);
+      fE(g, 64, 54, 13.5, 13, ge);
+      if (!nackt) { fE(g, 64, 41, 11, 6.5, wo); fE(g, 62, 39, 6.5, 3.5, nHell(wo, 0.14)); }
+      if (D.horn) { g.strokeStyle = ho; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.arc(49, 49, 6.5, 1.4, 4.2); g.stroke(); g.beginPath(); g.arc(79, 49, 6.5, -1.0, 1.8); g.stroke(); }
+      [[59, 53], [69, 53]].forEach(([ex, ey]) => { fE(g, ex, ey, 2.3, 2.3, FT.papier); fE(g, ex + 0.4, ey, 1.25, 1.25, FT.tinte); fE(g, ex + 0.9, ey - 0.6, 0.5, 0.5, FT.papier); });
+      return;
+    }
     if (!ruh) nBeine(g, ge, pose === 'geh', fr, 36, 72, 76, 105, 6, FT.tinte);
     if (nackt) { g.fillStyle = wo; g.beginPath(); g.ellipse(56, 66 + y, 32, 17, 0, 0, 7); g.fill(); fE(g, 56, 74 + y, 24, 6, nDunkel(wo, 0.12)); }
     else {
