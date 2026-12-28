@@ -1,11 +1,18 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.107",
+  "version": "0.108",
   "datum": "2026-12-28",
   "neu": [
-    "Datum und Wetter bleiben jetzt auch in der Beetansicht in der ersten Zeile direkt neben dem Zurück-Knopf"
+    "Auf schmalen Bildschirmen überlappt der Gartentitel nicht mehr die Knöpfe rechts oben"
   ],
   "frueher": [
+    {
+      "version": "0.107",
+      "datum": "2026-12-28",
+      "neu": [
+        "Datum und Wetter bleiben jetzt auch in der Beetansicht in der ersten Zeile direkt neben dem Zurück-Knopf"
+      ]
+    },
     {
       "version": "0.106",
       "datum": "2026-12-28",
