@@ -16,7 +16,7 @@ const rastShed = (lx, lz) => { const a = shedAngle(), c = Math.cos(a), s = Math.
 // Sitzmöbel: Sitzpunkt auf der Vorderkante, gedreht wie das Möbel (dk.r in Vierteldrehungen, vorn ist +z), Sitzhöhe je Möbel und Region.
 // Die Figur geht zu einem freien Feld davor und setzt sich erst dort hin. Ist davor kein Platz (Bank dicht am Beet), gilt der Sitz als unerreichbar.
 const TISCHE = ['metalltisch', 'kabelrolle'];
-const SITZBANK = ['holzbank', 'gelbebank'], SEATH = { get holzbank() { return bankArt().h; }, gelbebank: 0.48, stuhl: 0.46 }, SEATHIP = 0.42; // Oberkante der Sitzfläche; Gesäß über den Füßen im Bild „sit“
+const SITZBANK = ['holzbank', 'gelbebank', 'fliesenbank', 'haengematte'], SEATH = { get holzbank() { return bankArt().h; }, gelbebank: 0.48, fliesenbank: 0.46, haengematte: 0.5, stuhl: 0.46 }, SEATHIP = 0.42; // Oberkante der Sitzfläche; Gesäß über den Füßen im Bild „sit“
 const seatDir = (dk) => { const a = (dk.r || 0) * Math.PI / 2; return [Math.sin(a), Math.cos(a)]; };
 const seatOf = (dk) => {
   const [fx0, fz0] = seatDir(dk), bk = SITZBANK.includes(dk.k), sh = bk ? SEATH[dk.k] : SEATH.stuhl, vor = dk.k === 'gelbebank' ? 0.05 : 0.16; // schmales Brett: weiter hinten sitzen
@@ -177,7 +177,7 @@ const rastPetAt = (who) => { if (!RAST.on || RAST.phase !== 'sit' || !RAST.spot)
 // ---------- Befehl und Menü ----------
 CMD.rast = () => { if (st.speed >= 1) setSpeed(0.05); if (st.lvl !== 'garden') goGarden(); return rastStart(performance.now(), true); }; // im Zeitraffer erst langsam, sonst ginge der Befehl ins Leere; aus dem Beet zurück in den Garten, dort sitzt die Figur
 // Sitzmöbel antippen: „Hier hinsetzen“ (R2-5.2); null, wenn davor kein Platz ist
-const dekoSitz = (dk) => { const s = ['holzbank', 'gelbebank', 'plastikstuhl', 'monobloc'].includes(dk.k) ? seatOf(dk) : null; return s && seatSpot(SITZBANK.includes(dk.k) ? 'bank' : 'stuhl', dk, s, tableAt((GARD.deko || []).filter((d) => TISCHE.includes(d.k)), dk)); };
+const dekoSitz = (dk) => { const s = ['holzbank', 'gelbebank', 'fliesenbank', 'haengematte', 'plastikstuhl', 'monobloc', 'milchkiste'].includes(dk.k) ? seatOf(dk) : null; return s && seatSpot(SITZBANK.includes(dk.k) ? 'bank' : 'stuhl', dk, s, tableAt((GARD.deko || []).filter((d) => TISCHE.includes(d.k)), dk)); };
 CMD.sitz = (id) => { const dk = dekoById(id), sp = dk && dekoSitz(dk); if (!sp) return false; if (st.speed >= 1) setSpeed(0.05); return rastStart(performance.now(), true, sp); };
 CMD.rastEnd = () => rastEnd(performance.now());
 OBJX.push({
