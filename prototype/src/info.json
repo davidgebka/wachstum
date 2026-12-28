@@ -1,16 +1,26 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.103",
+  "version": "0.104",
   "datum": "2026-12-28",
   "neu": [
-    "35 neue Deko-Objekte mit Stufen-Freischaltung: fünf gemeinsame Stücke (Topfgruppe, Holzstapel, Vogeltränke, Hängematte zum Reinsetzen und Feuerstelle) sowie je fünf passende Stücke für jede Region",
-    "17 weitere historische und regionale Obstsorten für jede Gegend",
-    "Neuer Jahresrückblick zum Teilen als Bild (9:16) und freundlicher Garten-Vergleich",
-    "Lebendigere Umgebung in Süddeutschland: Die Wiese passt sich den Jahreszeiten an, der Spalt zum Bahndamm ist geschlossen, Gleise und Zug enden sauber am runden Rand, und der Nachbargarten ist tagsüber belebt",
-    "Vorgemerkte Pflanzen tragen jetzt kleine Stecketiketten im Beet; dazu viele Bedienverbesserungen (Rückgängig mit Strg+Z/Cmd+Z, direktes Verschieben von Ställen, verständlichere Hinweise und saubere Regionen-Filterung beim Bauen)",
-    "Flüssigere Gang-Animation der Figur, mehr Blickwinkel für Singvögel, neue Streck-Pose der Katze, Küken und einheitlichere Farbpalette"
+    "Eigene Symbole für alle 35 neuen Deko-Objekte im Bauen-Menü statt des Platzhalter-Topfs",
+    "Süddeutschland: Bahndamm-Böschungen färben sich jetzt Ton in Ton mit der Gartenwiese; Gleise und Schotter enden bündig an der geraden Sockelkante",
+    "Ligurien: Der abgerundete Sockel trägt jetzt auch alle oberen Hangterrassen ohne schwebende Kanten",
+    "Einheitliches Scherenschnitt-Styling für das Baustellen-Schild"
   ],
   "frueher": [
+    {
+      "version": "0.103",
+      "datum": "2026-12-28",
+      "neu": [
+        "35 neue Deko-Objekte mit Stufen-Freischaltung: fünf gemeinsame Stücke (Topfgruppe, Holzstapel, Vogeltränke, Hängematte zum Reinsetzen und Feuerstelle) sowie je fünf passende Stücke für jede Region",
+        "17 weitere historische und regionale Obstsorten für jede Gegend",
+        "Neuer Jahresrückblick zum Teilen als Bild (9:16) und freundlicher Garten-Vergleich",
+        "Lebendigere Umgebung in Süddeutschland: Die Wiese passt sich den Jahreszeiten an, der Spalt zum Bahndamm ist geschlossen, Gleise und Zug enden sauber am runden Rand, und der Nachbargarten ist tagsüber belebt",
+        "Vorgemerkte Pflanzen tragen jetzt kleine Stecketiketten im Beet; dazu viele Bedienverbesserungen (Rückgängig mit Strg+Z/Cmd+Z, direktes Verschieben von Ställen, verständlichere Hinweise und saubere Regionen-Filterung beim Bauen)",
+        "Flüssigere Gang-Animation der Figur, mehr Blickwinkel für Singvögel, neue Streck-Pose der Katze, Küken und einheitlichere Farbpalette"
+      ]
+    },
     {
       "version": "0.102",
       "datum": "2026-12-26",
