@@ -297,7 +297,7 @@ body:not(.cozy) #zettel{top:172px}
 .bNow{background:var(--tw);border-radius:var(--e-karte);padding:8px 10px}
 #bgHills{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #rainWash{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(rgba(116,128,142,.28) 0%,rgba(146,154,160,.16) 55%,rgba(166,170,172,.08) 100%);z-index:0}
-#eveSky{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(#1b2240 0%,#3a3d6b 38%,#8a5b6a 76%,#db986f 100%);z-index:0}
+#eveSky{position:absolute;inset:0;pointer-events:none;opacity:0;background:var(--nacht, #1b2240);z-index:0}
 #eveSky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #stage.eve #title,#stage.eve #dateLine{background:none!important;color:#f4efe6;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 #eveBtn{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:5}
@@ -727,6 +727,7 @@ body.beetwahl :is(#coach,#zentr,#figPfeil),body.beetwahl .blase{display:none!imp
 #weltBtn svg{width:19px;height:19px;flex:none}#weltBtn span{overflow:hidden;text-overflow:ellipsis}#weltBtn .pf{width:14px;height:14px;opacity:.6}#weltBtn::after{content:"";position:absolute;inset:-4px 0}
 body:not(.imGarten) #weltBtn,body.guiding #weltBtn{display:none}body.imGarten #title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Zweite Zeile links oben: Tempo und Wetter. Am Rechner steht das Tempo in der Seitenleiste; den Knopf gibt es dort nur beim Zuschauen, wo sie fehlt */
+#ortZ{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%}#ortZ #dateLine{min-width:0}
 #wetterZ{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%}#wetterZ #dateLine{min-width:0}
 #tempoBtn{display:flex;pointer-events:auto;flex:none;height:44px;border-radius:var(--e-knopf);background:var(--flaeche);color:var(--ink)}#tempoBtn button{width:44px;height:44px;padding:0;border:0;display:grid;place-items:center;background:none;color:inherit}
 #tempoBtn svg{width:19px;height:19px}#tempoBtn button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);clip-path:var(--schnitt)}#vLinks{display:none!important}
@@ -827,9 +828,9 @@ body.menue #figPfeil,body.platzwahl #figPfeil,body.guiding #figPfeil,#stage.eve 
 /* Papier (S2c): kein Rand, kein Schatten. Was im Garten schwebt, scheint durch und ist weich dahinter; Knöpfe und Karten sind wie mit der Schere geschnitten. Drei Schnitte, damit nicht alle gleich aussehen */
 :is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,.chip,#zentr,#figPfeil,.blase,#toast,.top h1,#dateLine:not(:empty),#legBar,#sunBar,#placeBar,#brushBar,#vorhPill,#czKorb,#czVogel,#objMenu,#zettel,#coach,#tourBox,#tipp,#ernteWahl){background-color:var(--flaeche-fest)}
 @media (pointer:coarse){aside,#kurz,#klapp>div{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--flaeche-fest)}}
-:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,#czNav2 button,.chip,#zentr,#figPfeil,.btn:not(.leise),.czBig,.czAct,.czWhy,.czLupe,.omB,.omX,.ssX,.dlgX,.ztX,.wkPopX,.chipb,.nbTabs button,.vkB,#infoBtn,#toast button,#placeBar button,#brushBar button,#vorhPill button,#tourBox button,#coach button,.mdB,.stufZ,#tipp,#ernteWahl button){clip-path:var(--schnitt)}
-:is(#czNav,#czNav2,.btnrow,.kzR,.czActs,.nbTabs,#wetterZ) button:nth-child(even){clip-path:var(--schnitt2)}
-:is(dialog#dlg,dialog#away,#dateLine:not(:empty),#toast,#legBar,#vorhPill,.bookCard,.czCard,#objMenu,#zettel,#coach,#tourBox,#ernteWahl){clip-path:var(--schnittG)}
+:is(#weltBtn,#backG,#tempoBtn,#tempoEin,#modeBtn,#suchBtn,#czNav button,#czNav2 button,.sideTabs button,#tBauen,.seg button,.cseg button,.mini,.bauBtn,.chip,#zentr,#figPfeil,.btn:not(.leise),.czBig,.czAct,.czWhy,.czLupe,.omB,.omX,.ssX,.dlgX,.ztX,.wkPopX,.chipb,.nbTabs button,.vkB,#infoBtn,#toast button,#placeBar button,#brushBar button,#vorhPill button,#tourBox button,#coach button,.mdB,.stufZ,#tipp,#ernteWahl button){clip-path:var(--schnitt)}
+:is(#czNav,#czNav2,.sideTabs,.btnrow,.kzR,.czActs,.nbTabs,#wetterZ) button:nth-child(even){clip-path:var(--schnitt2)}
+:is(dialog#dlg,dialog#away,#dateLine:not(:empty),#toast,#legBar,#vorhPill,.bookCard,.czCard,#objMenu,#zettel,#coach,#tourBox,#ernteWahl,.seg,.cseg){clip-path:var(--schnittG)}
 dialog,dialog .in{outline:none}#stage.eve #dateLine{-webkit-backdrop-filter:none;backdrop-filter:none}
 .stufZ{flex:none;display:flex;flex-direction:column;gap:7px;width:100%;height:auto!important;min-height:56px;margin:10px 0 4px;padding:9px 13px 12px;border:0;border-radius:var(--e-karte);background:var(--karte);color:var(--ink);text-align:left;cursor:pointer}.stufZ span{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px}.stufZ b{font-size:var(--s-gross);font-weight:800}.stufZ small{font-size:var(--s-neben)}
 .tischD summary::after{content:'›';margin-left:8px;transition:transform .15s}.tischD[open] summary::after{transform:rotate(90deg)}.act .czGo{background:none;border:0;padding:0;height:44px}.samS{flex-wrap:wrap;margin-bottom:8px}.samS p{flex:1 1 100%}.samS small{display:block;font-size:var(--s-klein);color:var(--mute)}.samS details{flex:1}.samS details[open]{flex-basis:100%}.samS summary{font-weight:400!important;font-size:var(--s-neben)}
@@ -899,8 +900,8 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <div class="top">
 <button id="backG" hidden>‹ Garten</button>
 <h1 id="title">Unser Garten</h1>
-<button id="weltBtn" aria-label="Vorrat, Name und Weltkarte" title="Vorrat, Name und Weltkarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span id="ortN"></span><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
-<div id="wetterZ"><button id="tempoEin" aria-haspopup="true" aria-expanded="false"></button><div id="tempoBtn" role="group" aria-label="Tempo"></div><div id="modeSplit"><button id="modeCycle" aria-label="Nächster Modus"></button><button id="modeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Stufe"></button></div><button id="suchBtn" aria-label="Alles durchsuchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button><div class="sub" id="dateLine"></div></div>
+<div id="ortZ"><button id="weltBtn" aria-label="Vorrat, Name und Weltkarte" title="Vorrat, Name und Weltkarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span id="ortN"></span><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="sub" id="dateLine"></div></div>
+<div id="wetterZ"><button id="tempoEin" aria-haspopup="true" aria-expanded="false"></button><div id="tempoBtn" role="group" aria-label="Tempo"></div><div id="modeSplit"><button id="modeCycle" aria-label="Nächster Modus"></button><button id="modeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Stufe"></button></div><button id="suchBtn" aria-label="Alles durchsuchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button></div>
 <div id="badge">Vorschau</div>
 <div id="coach" hidden aria-live="polite"></div>
 <div class="chips">

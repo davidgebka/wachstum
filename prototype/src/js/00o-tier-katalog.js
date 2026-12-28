@@ -5,6 +5,15 @@
 // Neue regionale Tiere (z. B. Fuchs, Kaninchen, Dackel, Shiba) entstehen als Preset in TIER_KAT.
 
 const NATIV_TIER_AN = true;
+// Gemeinsame 5-Winkel-Richtungswahl (f, q, s, qb, b + Spiegelung = 8 Richtungen) wie bei der Figur
+const tierWinkel = (dx, dz) => {
+  const a = Math.atan2(dx, dz), abs = Math.abs(a), flip = dx < 0;
+  if (abs < 0.39) return { angle: 'f', flip: false };
+  if (abs < 1.18) return { angle: 'q', flip };
+  if (abs < 1.96) return { angle: 's', flip };
+  if (abs < 2.75) return { angle: 'qb', flip };
+  return { angle: 'b', flip: false };
+};
 
 const TIER_KAT = (() => {
   const mk = (o) => ({ map: o, get: (k) => o[k], list: () => Object.keys(o) });
@@ -289,7 +298,10 @@ const NATIV_TIER = (() => {
     BAND = cfg.band || null; KOPF = cfg.kopf || null; cfgFell = cfg.fur;
     const spec = TIER_KAT.species.get(cfg.species) || TIER_KAT.species.get('dog');
     const isCat = !!cfg.isCat;
-    const pose = cfg.pose || 'walk';
+    const rawPose = cfg.pose || 'walk';
+    const angM = rawPose.match(/^(walk|sit)_(f|q|qb|b)$/);
+    const pose = angM ? angM[1] : rawPose;
+    const ang = cfg.angle || (angM ? angM[2] : 's');
     const fi = frameIdx(cfg.f, pose === 'walk' ? 4 : 2);
     const fur = cfg.fur, dark = cfg.dark, light = cfg.light, ink = cfg.ink;
     const ears = cfg.ears || spec.defaultEars || (isCat ? 'katze' : 'klapp');
@@ -301,6 +313,104 @@ const NATIV_TIER = (() => {
     const pawLight = light;
     const pawDark = dk(light, 0.14), fern = cfg.kopf ? dk(fur, 0.16) : dark; // Beine auf der abgewandten Seite
     const kurz = (1 - (spec.legH || 1)) * 24; // kurze Beine: Der Rumpf sitzt tiefer
+
+    // 5-Winkel-Ausbau (Batch A): f, q (walk), qb, b für alle NATIV_TIER-Vierbeiner
+    if (ang !== 's' && (pose === 'walk' || pose === 'sit') && rawPose !== 'sit_q') {
+      const lw = isCat ? 7.6 : 8.4, isW = pose === 'walk';
+      const sw = isW ? Math.sin(fi / 4 * Math.PI * 2) : 0;
+      const drawFace5 = (hx, hy, offX) => {
+        const earUp = ears === 'steh' || ears === 'katze' || ears === 'lang';
+        drawEar(g, ears, hx - 11, hy - (earUp ? 10 : 4), dk(isCat ? fur : dark, 0.18), dk(cfg.innerCol, 0.12), earUp ? -0.32 : 0.25);
+        drawEar(g, ears, hx + 11, hy - (earUp ? 9 : 4), isCat ? fur : dark, cfg.innerCol, earUp ? 0.22 : -0.25);
+        if (isCat) {
+          g.fillStyle = fur;
+          g.beginPath(); g.moveTo(hx - 13, hy - 1); g.lineTo(hx - 19.5, hy + 3); g.lineTo(hx - 12, hy + 8); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(hx + 13, hy - 1); g.lineTo(hx + 19.5, hy + 3); g.lineTo(hx + 12, hy + 8); g.closePath(); g.fill();
+        }
+        g.fillStyle = KOPF || fur;
+        g.beginPath(); g.ellipse(hx, hy, isCat ? 16 : 15.5, isCat ? 14 : 13.5, 0, 0, Math.PI * 2); g.fill();
+        if (isCat) { g.fillStyle = dark; [-4, 1, 6].forEach((sx) => { g.beginPath(); g.roundRect(hx + sx - 1.2 + offX * 0.3, hy - 13, 2.4, 6.2, 1.2); g.fill(); }); }
+        g.fillStyle = light; g.beginPath(); g.ellipse(hx + offX, hy + 5.5, isCat ? 8.5 : 9.2, isCat ? 6.2 : 6.8, 0, 0, Math.PI * 2); g.fill();
+        if (!isW && fi) {
+          g.strokeStyle = ink; g.lineWidth = 1.8; g.lineCap = 'round';
+          [hx - 5.2 + offX * 0.85, hx + 6.4 + offX * 0.85].forEach((ex) => { g.beginPath(); g.arc(ex, hy - 1.5, 2.6, Math.PI * 0.15, Math.PI * 0.85); g.stroke(); });
+        } else {
+          [hx - 5.2 + offX * 0.85, hx + 6.4 + offX * 0.85].forEach((ex) => {
+            g.fillStyle = ink; g.beginPath(); g.ellipse(ex, hy - 2.2, isCat ? 2.4 : 2.3, isCat ? 3.2 : 2.8, 0, 0, Math.PI * 2); g.fill();
+            g.fillStyle = cfg.glanzCol; g.beginPath(); g.arc(ex + 0.8, hy - 3.3, 0.9, 0, Math.PI * 2); g.fill();
+          });
+        }
+        if (isCat) {
+          g.fillStyle = cfg.cheekCol;
+          g.beginPath(); g.ellipse(hx - 8.5 + offX * 0.5, hy + 4.5, 3.0, 2.0, 0, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.ellipse(hx + 9.5 + offX * 0.5, hy + 4.5, 2.6, 1.8, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = cfg.noseCol; g.beginPath(); g.moveTo(hx - 2.4 + offX, hy + 2.2); g.lineTo(hx + 2.4 + offX, hy + 2.2); g.lineTo(hx + offX, hy + 5.2); g.closePath(); g.fill();
+          g.fillStyle = cfg.glanzCol; g.beginPath(); g.arc(hx + 0.9 + offX, hy + 3.0, 0.65, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = ink; g.lineWidth = 1.2; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(hx + offX, hy + 5.2); g.quadraticCurveTo(hx - 2.5 + offX, hy + 8.3, hx - 5 + offX, hy + 6.9);
+          g.moveTo(hx + offX, hy + 5.2); g.quadraticCurveTo(hx + 2.5 + offX, hy + 8.3, hx + 4.8 + offX, hy + 6.9); g.stroke();
+        } else {
+          g.fillStyle = cfg.noseCol; g.beginPath(); g.ellipse(hx + offX, hy + 3.2, 3.8, 2.9, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = cfg.glanzCol; g.beginPath(); g.ellipse(hx + 1.2 + offX, hy + 2.2, 1.1, 0.7, -0.3, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = ink; g.lineWidth = 1.25; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(hx + offX, hy + 6.1); g.quadraticCurveTo(hx - 3 + offX, hy + 9.0, hx - 5.2 + offX, hy + 7.6);
+          g.moveTo(hx + offX, hy + 6.1); g.quadraticCurveTo(hx + 3 + offX, hy + 9.0, hx + 5.2 + offX, hy + 7.6); g.stroke();
+        }
+        if (BAND) {
+          g.fillStyle = BAND; g.beginPath(); g.roundRect(hx - 13, hy + 12, 26, 5.4, 2.6); g.fill();
+          g.fillStyle = roleCol('C', lt(BAND, 0.55)); g.beginPath(); g.arc(hx + offX * 0.5, hy + 19.6, 2.8, 0, Math.PI * 2); g.fill();
+        }
+      };
+      g.save();
+      if (spec.gr) { g.translate(62, 90); g.scale(spec.gr, spec.gr); g.translate(-62, -90); }
+      g.lineJoin = 'round'; g.lineCap = 'round';
+      if (ang === 'f') {
+        const cx = 64, bobY = isW ? Math.abs(sw) * -1.2 : 0;
+        drawTail(g, tail, cx + 12, 78 + kurz, fur, isCat ? dark : light, 0.55, sw * 0.15);
+        drawLeg(g, cx - 13, 66 + kurz, -sw * 2, 89, fern, pawDark, lw * 0.9);
+        drawLeg(g, cx + 13, 66 + kurz, sw * 2, 89, fern, pawDark, lw * 0.9);
+        g.fillStyle = fur; g.beginPath(); g.ellipse(cx, 66 + kurz + bobY, 19 * spec.scaleX, 22 * spec.scaleY, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = light; g.beginPath(); g.ellipse(cx, 68 + kurz + bobY, 12, 16, 0, 0, Math.PI * 2); g.fill();
+        drawLeg(g, cx - 8, 69 + kurz, sw * 2.5, 90, fur, pawLight, lw);
+        drawLeg(g, cx + 8, 69 + kurz, -sw * 2.5, 90, fur, pawLight, lw);
+        drawFace5(cx, 36 + kurz + bobY, 0);
+      } else if (ang === 'q') {
+        const cx = 62;
+        drawTail(g, tail, cx - 19, 75 + kurz, fur, isCat ? dark : light, -0.68, sw * 0.14);
+        drawLeg(g, cx - 14, 64 + kurz, -sw * 5, 89, fern, pawDark, lw);
+        drawLeg(g, cx + 10, 64 + kurz, sw * 5, 89, fern, pawDark, lw);
+        g.fillStyle = fur; g.beginPath(); g.ellipse(cx - 2, 61 + kurz, 24 * spec.scaleX, 15.5 * spec.scaleY, -0.05, 0, Math.PI * 2); g.fill();
+        g.fillStyle = light; g.beginPath(); g.ellipse(cx + 4, 67 + kurz, 15, 7.5, 0, 0, Math.PI * 2); g.fill();
+        drawLeg(g, cx - 7, 66 + kurz, sw * 5, 89.5, fur, pawLight, lw);
+        drawLeg(g, cx + 16, 66 + kurz, -sw * 5, 89.5, fur, pawLight, lw);
+        drawFace5(cx + 15, 36 + kurz, 2.2);
+      } else if (ang === 'qb') {
+        const cx = 64, earUp = ears === 'steh' || ears === 'katze' || ears === 'lang';
+        drawLeg(g, cx + 12, 62 + kurz, sw * 5, 89, fern, pawDark, lw);
+        g.fillStyle = dk(KOPF || fur, 0.05); g.beginPath(); g.ellipse(cx + 16, 36 + kurz, 14.5, 12.5, 0, 0, Math.PI * 2); g.fill();
+        drawEar(g, ears, cx + 23, 27 + kurz, dk(isCat ? fur : dark, 0.12), dk(cfg.innerCol, 0.12), earUp ? 0.25 : -0.2);
+        if (BAND) { g.fillStyle = BAND; g.beginPath(); g.roundRect(cx + 5, 44 + kurz, 21, 5, 2.4); g.fill(); }
+        g.fillStyle = fur; g.beginPath(); g.ellipse(cx - 2, 62 + kurz, 23 * spec.scaleX, 16 * spec.scaleY, 0, 0, Math.PI * 2); g.fill();
+        if (isCat) { g.fillStyle = dark; [-10, -2, 6].forEach((sx) => { g.beginPath(); g.roundRect(cx + sx, 49 + kurz, 4, 11, 2); g.fill(); }); }
+        g.fillStyle = dk(fur, 0.08); g.beginPath(); g.ellipse(cx - 14, 68 + kurz, 12, 9, 0, 0, Math.PI * 2); g.fill();
+        drawLeg(g, cx - 14, 66 + kurz, -sw * 5, 89.5, fur, pawLight, lw);
+        drawLeg(g, cx + 4, 66 + kurz, sw * 5, 89.5, fur, pawLight, lw);
+        drawTail(g, tail, cx - 18, 63 + kurz, fur, isCat ? dark : light, -0.35, sw * 0.18);
+      } else { // 'b'
+        const cx = 64, earUp = ears === 'steh' || ears === 'katze' || ears === 'lang';
+        drawLeg(g, cx - 11, 66 + kurz, -sw * 2, 89.5, fern, pawDark, lw);
+        drawLeg(g, cx + 11, 66 + kurz, sw * 2, 89.5, fern, pawDark, lw);
+        g.fillStyle = fur; g.beginPath(); g.ellipse(cx, 66 + kurz, 20 * spec.scaleX, 22 * spec.scaleY, 0, 0, Math.PI * 2); g.fill();
+        if (isCat) { g.fillStyle = dark; [-12, -4, 4].forEach((dy) => { g.beginPath(); g.roundRect(cx - 12, 60 + kurz + dy, 24, 3.6, 1.8); g.fill(); }); }
+        drawEar(g, ears, cx - 11, 27 + kurz, dk(isCat ? fur : dark, 0.14), dk(cfg.innerCol, 0.12), earUp ? -0.3 : 0.25);
+        drawEar(g, ears, cx + 11, 27 + kurz, dk(isCat ? fur : dark, 0.14), dk(cfg.innerCol, 0.12), earUp ? 0.3 : -0.25);
+        g.fillStyle = KOPF || fur; g.beginPath(); g.ellipse(cx, 36 + kurz, 15.5, 13.5, 0, 0, Math.PI * 2); g.fill();
+        if (BAND) { g.fillStyle = BAND; g.beginPath(); g.roundRect(cx - 13, 47 + kurz, 26, 5.2, 2.4); g.fill(); }
+        drawTail(g, tail, cx + 6, 80 + kurz, dk(fur, 0.05), isCat ? dark : light, 0.35, sw * 0.2);
+      }
+      g.restore();
+      return;
+    }
 
     g.save();
     if (spec.gr) { g.translate(62, 90); g.scale(spec.gr, spec.gr); g.translate(-62, -90); }

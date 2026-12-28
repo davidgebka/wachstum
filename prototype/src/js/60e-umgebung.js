@@ -310,9 +310,16 @@ const umgChinampaBuild = () => {
 // Sauberer abgerundeter Sockel für Ligurien (Steinterrasse/Klippe) und New York (Baulücke + Eckhaus + Straße)
 const umgLigBuild = () => {
   const L = LAWN, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
-  const E = landAktiv(), nordBau = E && E.seite === 'N' ? E.m : 0;
+  const E = landAktiv(), nordBau = E && E.seite === 'N' ? E.m : 0, hatKlippe = !!(GEL.mauer && GEL.mauer.S === 'klippe');
   const F = STYLE.topf, sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
-  umgPlatte(umgG, x0 - 0.6, x1 + 0.6, zN - nordBau - 0.6, zS + 1.2, 1.0, 0.28, -0.22, sn ? F.schnee + '|0.9' : F.sand + '|0.86', F.holz + '|0.84');
+  const zEnd = zS + (hatKlippe ? 4.35 : 1.0), yTop = hatKlippe ? -1.64 : -0.22;
+  umgPlatte(umgG, x0 - 0.65, x1 + 0.65, zN - nordBau - 0.65, zEnd, 1.05, 0.32, yTop, sn ? F.schnee + '|0.9' : F.sand + '|0.86', F.holz + '|0.84');
+  if (hatKlippe) {
+    // Solider Steinsockel unter dem Hauptgarten, der beide Ebenen ohne Spalt verbindet
+    const TG = bauTeile(umgG), dG = zS - (zN - nordBau) + 0.1;
+    TG.kasten(L.w, 1.62, dG, F.sand + '|0.82', 0, -0.83, (zN - nordBau + zS) / 2);
+    TG.fertig();
+  }
 };
 const umgNycBuild = () => {
   const L = LAWN, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;

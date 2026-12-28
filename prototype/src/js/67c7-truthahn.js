@@ -5,6 +5,18 @@ NBILD.truthahn = {
   // farben im Paket: [Leib, Schwanz]; der Hahn (f = 0) schlägt manchmal ein Rad
   zeichne(g, f, pose, i, D) {
     const [c0, c1] = D.farben[f] || D.farben[0], leib = FT[c0], schw = FT[c1], dk = nDunkel(leib, 0.2), rand = FT.papier, rot = FT.zinnober, blau = FT.schieferblau || FT.meer, auge = FT.tinte, bein = FT.altrosa;
+    if (pose.startsWith('geh_')) {
+      const ang = pose.slice(4), sw = Math.sin(i / 4 * Math.PI * 2) * 5, ox = ang === 'q' || ang === 'qb' ? 10 : 0;
+      const fan = () => { for (let q = -4; q <= 4; q++) { const a = (-90 + q * 19) * Math.PI / 180, x = 64 + Math.cos(a) * 36, y = 58 + Math.sin(a) * 36; fL(g, q % 2 ? schw : dk, 11, [[64, 60], [x, y]]); fE(g, x + Math.cos(a) * 4, y + Math.sin(a) * 4, 6, 5, rand); fE(g, x, y, 5, 4, schw); } };
+      [[56, sw * 0.4], [72, -sw * 0.4]].forEach(([x, s]) => fL(g, bein, 4.4, [[x, 82], [x + s, 103]]));
+      if (ang === 'f' || ang === 'q') {
+        fan(); fE(g, 64, 68, 24, 22, leib); fE(g, 42, 68, 7, 14, dk, 0.2); fE(g, 86, 68, 7, 14, dk, -0.2);
+        fL(g, blau, 9.5, [[64 + ox * 0.4, 52], [64 + ox, 28]]); fE(g, 64 + ox, 26, 8.5, 8, blau); fE(g, 64 + ox, 36, 4.2, 8, rot);
+        fP(g, FT.ocker, [[61 + ox, 26], [67 + ox, 26], [64 + ox, 33]]);
+        [[60 + ox, 24], [68 + ox, 24]].forEach(([ex, ey]) => { fE(g, ex, ey, 1.9, 2.1, auge); fE(g, ex + 0.5, ey - 0.6, 0.65, 0.65, rand); });
+      } else { fE(g, 64, 68, 24, 22, leib); fan(); }
+      return;
+    }
     const ruh = pose === 'ruh', pick = pose === 'pick', rad = pose === 'rad', y0 = ruh ? 14 : 0, geh = pose === 'geh' ? [7, 0, -7, 0][i % 4] : 0;
     if (rad) { for (let q = -4; q <= 4; q++) { const a = (-90 + q * 19) * Math.PI / 180, x = 50 + Math.cos(a) * 34, y = 62 + Math.sin(a) * 36; fL(g, q % 2 ? schw : dk, 13, [[50, 64], [x, y]]); fE(g, x + Math.cos(a) * 5, y + Math.sin(a) * 5, 7, 6, rand); fE(g, x + Math.cos(a) * 1, y + Math.sin(a) * 1, 6, 4.5, schw); } }
     if (!ruh) [[54, geh], [66, -geh]].forEach(([x, s]) => { fL(g, bein, 4.4, [[x, 82], [x + s, 103]]); fL(g, bein, 3, [[x + s - 6, 106], [x + s, 103], [x + s + 9, 106]]); });
@@ -41,7 +53,7 @@ NBILD.truthahn = {
       let pose = 'steh', f = 0;
       if (eveOn && (schnell || !P.path.length)) { [P.x, P.z] = nStallOrt(o); P.x += (i - 1) * 0.24; pose = 'ruh'; f = 1; }
       else if (schnell) { P.path = []; pose = i % 3 === 1 ? 'pick' : i % 3 === 2 ? 'ruh' : 'steh'; }
-      else if (P.path.length) { nLauf(P, dt, wo === 'hof' ? 0.26 : 0.42); pose = 'geh'; f = Math.floor(P.walk / 0.06) % 4; if (!P.path.length) { P.st = frnd() < 0.2 && !a.f ? 'rad' : 'pick'; P.t0 = t; P.next = t + 2400 + frnd() * 2600; } }
+      else if (P.path.length) { nLauf(P, dt, wo === 'hof' ? 0.26 : 0.42); pose = nGehPose(P); f = Math.floor(P.walk / 0.06) % 4; if (!P.path.length) { P.st = frnd() < 0.2 && !a.f ? 'rad' : 'pick'; P.t0 = t; P.next = t + 2400 + frnd() * 2600; } }
       else if (P.st === 'froh') { pose = a.f ? (Math.floor((t - P.t0) / 260) % 2 ? 'steh' : 'ruh') : 'rad'; if (t > P.heartT) { P.heartT = t + 700; popAt(P.x, 0.5, P.z, heartSm); } if (t - P.t0 > 2600) P.st = 'steh'; }
       else {
         pose = P.st === 'ruh' || P.st === 'rad' ? P.st : P.st === 'pick' && Math.floor((t - P.t0) / 420) % 3 !== 2 ? 'pick' : 'steh'; f = pose === 'ruh' && (t + i * 900) % 5200 > 1500 ? 1 : 0;

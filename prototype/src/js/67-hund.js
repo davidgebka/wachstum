@@ -65,7 +65,7 @@ const dogTexFor = (pose) => {
 const dogGo = (x, z) => { buildGrid(); let a = gIdx(DOG.x, DOG.z); if (a < 0 || !GRID.free[a]) a = nearestFree(DOG.x, DOG.z); const b = nearestFree(x, z), p = astar(a, b); DOG.path = p ? p.slice(1) : []; return !!p; };
 const dogStep = (dt, sp) => {
   if (!DOG.path.length) return false; if (performance.now() < DOG.upT) return true; const [tx, tz] = DOG.path[0], dx = tx - DOG.x, dz = tz - DOG.z, dist = Math.hypot(dx, dz), step = sp * dt;
-  faceTo(DOG.m, dx, dz); DOG.walk += Math.min(step, dist);
+  faceTo(DOG.m, dx, dz); if (typeof tierWinkel === 'function') DOG.ang = tierWinkel(dx, dz).angle; DOG.walk += Math.min(step, dist);
   if (dist <= step) { DOG.x = tx; DOG.z = tz; DOG.path.shift(); } else { DOG.x += dx / dist * step; DOG.z += dz / dist * step; }
   return true;
 };
@@ -116,7 +116,7 @@ const animDog = (t, dt) => {
   // Lag er eben noch (auf dem Rücken oder auf dem Bauch), setzt er sich erst auf; dogStep wartet so lange
   if (DOG.low && !['pet', 'lie'].includes(DOG.st)) { DOG.low = false; DOG.upT = t + DOGUP; }
   if (DOG.st === 'chase') { if (t - DOG.t0 > 600 && !DOG.path.length) dogGo(CAT.x, CAT.z); dogStep(dt, 1.3); pose = (HUND.an ? 'run' : 'walk') + (Math.floor(DOG.walk / 0.07) % 4); }
-  else if (DOG.st === 'go') { if (!dogStep(dt, 0.75)) { const a = DOG.act; DOG.st = a || 'sit'; DOG.t0 = t; DOG.act = null; } pose = 'walk' + (Math.floor(DOG.walk / 0.07) % 4); }
+  else if (DOG.st === 'go') { if (!dogStep(dt, 0.75)) { const a = DOG.act; DOG.st = a || 'sit'; DOG.t0 = t; DOG.act = null; } pose = 'walk' + (DOG.ang && DOG.ang !== 's' ? '_' + DOG.ang : '') + (Math.floor(DOG.walk / 0.07) % 4); }
   else if (DOG.st === 'dig') { pose = 'dig' + (Math.floor((t - DOG.t0) / 200) % 2); if (t - DOG.t0 > 3500) { DOG.st = 'sit'; DOG.t0 = t; } }
   else if (DOG.st === 'bad') { const el = t - DOG.t0, xb = bachX(DOG.z); if (el < 60) DOG.ufer = DOG.x; const u = Math.min(1, el / 500) * Math.min(1, Math.max(0, 5600 - el) / 500); DOG.x = DOG.ufer + (xb - DOG.ufer) * u; tief = -0.1 * u; pose = u < 1 ? 'walk' + (Math.floor(t / 90) % 4) : (el % 1400 < 700 ? 'sit0' : 'bark0'); if (u === 1 && t > DOG.heartT) { DOG.heartT = t + 900; popAt(DOG.x, 0.2, DOG.z, drop); } if (el > 5600) { DOG.x = DOG.ufer; DOG.st = 'sit'; DOG.t0 = t; DOG.next = t + 2500; } }
   else if (DOG.st === 'pee') { pose = 'pee0'; if (t - DOG.t0 > 1800) { DOG.st = 'sit'; DOG.t0 = t; } }

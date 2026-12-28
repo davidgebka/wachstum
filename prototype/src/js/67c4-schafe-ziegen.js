@@ -5,6 +5,22 @@ NBILD.schaf = {
   key: (o) => { const d = today(); return (schafDa(d) ? Math.round((SIM && SIM.nutz && SIM.nutz.schaf ? SIM.nutz.schaf.gras[dI(d)] : 1) * 5) : 9) + '|' + GARD.trees.map((t) => (t.rs ? 1 : 0)).join(''); },
   zeichne(g, f, pose, i, D) {
     const [c0, c1] = D.farben[f % D.farben.length], nackt = f >= D.farben.length || i >= 10, wo = nackt ? nHell(FT[c0], 0.35) : FT[c0], ge = FT[c1], ho = FT.dunkelholz, ruh = pose === 'ruh', y = ruh ? 18 : 0, frisst = pose === 'pick', fr = i % 10;
+    if (pose.startsWith('geh_')) {
+      const ang = pose.slice(4), sw = Math.sin(fr / 4 * Math.PI * 2) * 5, ox = ang === 'q' || ang === 'qb' ? 10 : 0;
+      [[50, sw * 0.4], [57, -sw * 0.4], [71, -sw * 0.4], [78, sw * 0.4]].forEach(([x, dx]) => fL(g, ge, 6, [[x, 78], [x + dx, 102]]));
+      if (ang === 'f' || ang === 'q') {
+        fE(g, 64, 68, ang === 'q' ? 28 : 24, 20, wo);
+        if (!nackt) [[46, 62, 15], [82, 62, 15], [56, 52, 14], [72, 52, 14]].forEach(([a, b, r]) => fE(g, a, b, r, r * 0.9, wo));
+        fE(g, 45 + ox, 52, 7.5, 3.8, nDunkel(ge, 0.18), -0.45); fE(g, 83 + ox, 52, 7.5, 3.8, ge, 0.45);
+        fE(g, 64 + ox, 54, 13.5, 13, ge); if (!nackt) fE(g, 64 + ox, 41, 11, 6.5, wo);
+        if (D.horn) { g.strokeStyle = ho; g.lineWidth = 4; g.beginPath(); g.arc(49 + ox, 49, 6.5, 1.4, 4.2); g.stroke(); g.beginPath(); g.arc(79 + ox, 49, 6.5, -1.0, 1.8); g.stroke(); }
+        [[59 + ox, 53], [69 + ox, 53]].forEach(([ex, ey]) => { fE(g, ex, ey, 2.3, 2.3, FT.papier); fE(g, ex + 0.4, ey, 1.25, 1.25, FT.tinte); fE(g, ex + 0.9, ey - 0.6, 0.5, 0.5, FT.papier); });
+      } else {
+        fE(g, 46, 51, 7.5, 3.8, nDunkel(ge, 0.18), -0.45); fE(g, 82, 51, 7.5, 3.8, nDunkel(ge, 0.18), 0.45);
+        fE(g, 64, 66, ang === 'qb' ? 28 : 24, 20, wo); fE(g, 64 - ox * 0.8, 72, 9.5, 8.5, nDunkel(wo, 0.12));
+      }
+      return;
+    }
     if (pose === 'sit_q') { // Phase 4: Dreiviertel-Ansicht von vorn
       fE(g, 64, 72, 26, 20, wo);
       if (!nackt) {
@@ -57,6 +73,28 @@ NBILD.ziege = {
   key: () => (nutzLiegt('milch') >= 1 ? 1 : 0) + '|' + (ziegeWeg(today()) ? 1 : 0),
   zeichne(g, f, pose, i, D) {
     const [c0, c1] = D.farben[f] || D.farben[0], fe = FT[c0], fl = FT[c1], dk = nDunkel(fe, 0.18), ho = FT.schiefer, ruh = pose === 'ruh', y = ruh ? 18 : 0, frisst = pose === 'pick';
+    if (pose.startsWith('geh_')) {
+      const ang = pose.slice(4), sw = Math.sin(i / 4 * Math.PI * 2) * 5, ox = ang === 'q' || ang === 'qb' ? 12 : 0;
+      [[52, sw * 0.4], [58, -sw * 0.4], [70, -sw * 0.4], [76, sw * 0.4]].forEach(([x, dx]) => { fL(g, fe, 5.5, [[x, 72], [x + dx, 102]]); fL(g, FT.tinte, 5.5, [[x + dx, 99], [x + dx, 102]]); });
+      if (ang === 'f' || ang === 'q') {
+        fE(g, 64, 65, ang === 'q' ? 24 : 17, ang === 'q' ? 16 : 20, fe); fE(g, 64, 68, ang === 'q' ? 14 : 10, 13, fl);
+        g.strokeStyle = ho; g.lineWidth = 4.4; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(57 + ox, 30); g.quadraticCurveTo(48 + ox, 16, 42 + ox, 22); g.stroke();
+        g.beginPath(); g.moveTo(71 + ox, 30); g.quadraticCurveTo(80 + ox, 16, 86 + ox, 22); g.stroke();
+        fE(g, 46 + ox, 39, 8.5, 3.8, dk, -0.35); fE(g, 82 + ox, 39, 8.5, 3.8, fe, 0.35);
+        fP(g, fe, [[52 + ox, 32], [76 + ox, 32], [71 + ox, 56], [57 + ox, 56]]); fP(g, fl, [[59 + ox, 44], [69 + ox, 44], [67 + ox, 56], [61 + ox, 56]]);
+        fP(g, dk, [[61 + ox, 56], [67 + ox, 56], [64 + ox, 66]]);
+        [[58 + ox, 41], [70 + ox, 41]].forEach(([ex, ey]) => { fE(g, ex, ey, 2.2, 2.3, FT.tinte); fE(g, ex + 0.7, ey - 0.7, 0.75, 0.75, FT.papier); });
+      } else {
+        g.strokeStyle = ho; g.lineWidth = 4.4; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(57 + ox, 30); g.quadraticCurveTo(48 + ox, 16, 42 + ox, 22); g.stroke();
+        g.beginPath(); g.moveTo(71 + ox, 30); g.quadraticCurveTo(80 + ox, 16, 86 + ox, 22); g.stroke();
+        fE(g, 46 + ox, 39, 8.5, 3.8, dk, -0.35); fE(g, 82 + ox, 39, 8.5, 3.8, dk, 0.35);
+        fE(g, 64 + ox, 38, 13, 12, fe); fE(g, 64, 65, ang === 'qb' ? 24 : 17, ang === 'qb' ? 16 : 20, fe);
+        fP(g, nHell(fe, 0.14), [[60, 58], [68, 58], [64, 46]]);
+      }
+      return;
+    }
     if (!ruh) nBeine(g, fe, pose === 'geh', i, 36, 74, 70, 105, 6, FT.tinte); fL(g, fe, 6, [[27, 54 + y], [19, 43 + y]]);
     g.fillStyle = fe; g.beginPath(); g.moveTo(25, 54 + y); g.quadraticCurveTo(56, 44 + y, 88, 50 + y); g.quadraticCurveTo(94, 66 + y, 84, 76 + y); g.quadraticCurveTo(54, 90 + y, 32, 78 + y); g.quadraticCurveTo(22, 68 + y, 25, 54 + y); g.fill();
     fE(g, 56, 51 + y, 20, 4.5, nHell(fe, 0.14), 0.04); // sanfter Rückenlichtsaum
@@ -93,7 +131,7 @@ const nVieh = (k, o, H, t, dt, schnell, da) => {
     if (i >= o.tiere.length) return; if (!da || ((nacht || kalt) && !(i === 0 && flucht))) { P.m.visible = false; if (!da) P.neu = true; return; }
     if (P.neu) { P.neu = false; [P.x, P.z] = i === 0 && ziel ? [ziel.x, ziel.b.z + ziel.b.d / 2 + 0.25] : nHofPunkt(o); P.path = []; P.st = 'pick'; P.next = t + 1500 + i * 900; P.m.userData.face = i % 2 ? 1 : -1; }
     let pose = 'steh', f = 0, y = groundY(P.x, P.z) + 0.004;
-    if (schnell) { P.path = []; pose = i % 2 ? 'steh' : 'pick'; } else if (P.path.length) { nLauf(P, dt, flucht && i === 0 ? 0.8 : 0.3); pose = 'geh'; f = Math.floor(P.walk / 0.07) % 4; if (!P.path.length) { P.st = 'pick'; P.t0 = t; P.next = t + 3500 + frnd() * 5000; } }
+    if (schnell) { P.path = []; pose = i % 2 ? 'steh' : 'pick'; } else if (P.path.length) { nLauf(P, dt, flucht && i === 0 ? 0.8 : 0.3); pose = nGehPose(P); f = Math.floor(P.walk / 0.07) % 4; if (!P.path.length) { P.st = 'pick'; P.t0 = t; P.next = t + 3500 + frnd() * 5000; } }
     else if (P.st === 'froh') { if (t > P.heartT) { P.heartT = t + 700; popAt(P.x, 0.65, P.z, heartSm); } if (t - P.t0 > 2600) P.st = 'steh'; }
     else {
       const nah = schaf && chr.visible && Math.hypot(FIG.x - P.x, FIG.z - P.z) < 2.2;
