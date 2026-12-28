@@ -3067,7 +3067,7 @@ const NATIV_PUP = (() => {
     let angle = (ex && ex.angle) || (back ? 'b' : (ex && ex.side ? 's' : 'f'));
     if (!PUP_FORMEN || !PUP_FORMEN.V[angle]) angle = back ? 'b' : 'f';
     if (pose === 'look' && (angle === 'q' || angle === 'f')) angle = ['q', 's', 'f', 'q'][f % 4]; else if (pose === 'look' && angle === 'b') angle = f % 2 ? 'qb' : 'b';
-    const expr = (ex && ex.expr) || (blink ? 'blink' : pose === 'basket' || pose === 'reach' ? 'happy' : pose === 'stretch' ? 'blink' : pose === 'dig' || pose === 'rake' || pose === 'water' ? 'focused' : 'neutral');
+    const expr = (ex && ex.expr) || (blink ? 'blink' : pose === 'stretch' || (pose === 'sit' && ex && ex.rast) ? 'sleepy' : pose === 'basket' && (f % 2) ? 'laugh' : pose === 'basket' || pose === 'reach' ? 'happy' : pose === 'look' && typeof wxNow !== 'undefined' && wxNow.rain > 0.7 ? 'surprised' : pose === 'dig' || pose === 'rake' || pose === 'water' ? 'focused' : 'neutral');
 
     const wk = pose === 'walk' ? [0.75, 0, -0.75, 0][f % 4] : 0;
     const bob = pose === 'walk' ? (f % 2 ? -2.2 : 0.8) : (pose === 'idle' && f % 2 ? -1.0 : 0);
@@ -3347,7 +3347,7 @@ const NATIV_PUP = (() => {
   };
 
   const drawDarkSkinEyes = (g, c, F) => {
-    if (!F || luma(c.skin) >= 0.25 || c.expr === 'blink' || c.expr === 'happy') return;
+    if (!F || luma(c.skin) >= 0.25 || c.expr === 'blink' || c.expr === 'happy' || c.expr === 'sleepy' || c.expr === 'laugh') return;
     F.eyes.forEach(([ex, ey]) => {
       g.fillStyle = lt(c.skin, 0.5); g.beginPath(); g.ellipse(ex, ey, c.angle === 's' ? 2.1 : 3.1, 3.2, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = TOPF.tinte; g.beginPath(); g.arc(ex + (c.angle === 's' ? 0.8 : c.angle === 'q' ? 0.5 : 0), ey + 0.1, c.angle === 's' ? 1.5 : 2.1, 0, Math.PI * 2); g.fill();
@@ -4161,6 +4161,10 @@ const NATIV_PUP = (() => {
           g.beginPath(); g.ellipse(115.2, 84.5, 1.55, 3.75, 0, 0, Math.PI * 2); g.ellipse(115.2, 84.5, 0.75, 2.85, 0, 0, Math.PI * 2, true); g.fill('evenodd');
         } else {
           drawBezList(g, B.glasses, { K: P.ink }, { evenOdd: true });
+          if (F) {
+            g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 1.1; g.lineCap = 'round';
+            F.eyes.forEach(([ex, ey]) => { g.beginPath(); g.moveTo(ex - 3.6, ey - 2.6); g.lineTo(ex - 2.0, ey - 1.0); g.stroke(); });
+          }
         }
       } else if (c.glasses === 'eckig' && F) {
         g.strokeStyle = P.ink; g.lineWidth = 1.65;
@@ -4173,6 +4177,9 @@ const NATIV_PUP = (() => {
           rrect(g, x1 - w1 / 2 - (isQ ? 1 : 0), y1 - 5.4, w1, 10.6, 3); g.stroke();
           rrect(g, x2 - w2 / 2 - (isQ ? 0.5 : 0), y2 - 5.4, w2, 10.6, 3); g.stroke();
           g.beginPath(); g.moveTo(x1 + w1 / 2 - (isQ ? 1 : 0), y1 - 0.6); g.lineTo(x2 - w2 / 2 - (isQ ? 0.5 : 0), y2 - 0.6); g.stroke();
+          g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 1.1; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(x1 - 3.4 - (isQ ? 1 : 0), y1 - 3.2); g.lineTo(x1 - 1.8 - (isQ ? 1 : 0), y1 - 1.6);
+          g.moveTo(x2 - 2.8 - (isQ ? 0.5 : 0), y2 - 3.2); g.lineTo(x2 - 1.2 - (isQ ? 0.5 : 0), y2 - 1.6); g.stroke();
         }
       } else if (c.glasses === 'sonnenbrille' && F) {
         const lens = 'rgba(26,23,28,0.92)';
@@ -4554,6 +4561,63 @@ const NATIV_TIER = (() => {
         noseCol: cfg.noseCol, tongueCol: cfg.tongueCol, cheekCol: cfg.cheekCol, glanzCol: cfg.glanzCol,
         ears, mood: 'open', isCat, spots: cfg.spots, mask: pat === 'maske',
       });
+    } else if (pose === 'sit_q') {
+      const cx = 64, hx = 66, hy = isCat ? 35 : 36;
+      drawTail(g, tail, cx - 18, 79, fur, isCat ? dark : light, -0.68, fi ? 0.14 : -0.04);
+      g.fillStyle = dk(fur, 0.08);
+      g.beginPath(); g.ellipse(cx - 12, 81, 14, 10, 0.15, 0, Math.PI * 2); g.fill();
+      g.save(); g.translate(cx, 66); g.scale(spec.scaleX * 0.94, spec.scaleY);
+      g.fillStyle = fur; g.beginPath(); g.ellipse(0, 0, 20, 24, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = light; g.beginPath(); g.ellipse(4, 3, 11.5, 17, 0, 0, Math.PI * 2); g.fill();
+      g.restore();
+      drawLeg(g, cx - 8, 69, -1, 89.5, fur, pawLight, isCat ? 7.6 : 8.4);
+      drawLeg(g, cx + 10, 69, 2, 89.5, fur, pawLight, isCat ? 7.6 : 8.4);
+      if (BAND) {
+        g.fillStyle = BAND; g.beginPath(); g.roundRect(cx - 13, 47, 28, 5.8, 2.8); g.fill();
+        g.fillStyle = roleCol('C', lt(BAND, 0.55)); g.beginPath(); g.arc(cx + 3, 55.5, 2.8, 0, Math.PI * 2); g.fill();
+      }
+      const earUp = ears === 'steh' || ears === 'katze' || ears === 'lang';
+      drawEar(g, ears, hx - 11, hy - (earUp ? 10 : 4), dk(isCat ? fur : dark, 0.18), dk(cfg.innerCol, 0.12), earUp ? -0.32 : 0.25);
+      drawEar(g, ears, hx + 11, hy - (earUp ? 9 : 4), isCat ? fur : dark, cfg.innerCol, earUp ? 0.22 : -0.25);
+      if (isCat) {
+        g.fillStyle = fur;
+        g.beginPath(); g.moveTo(hx - 13, hy - 1); g.lineTo(hx - 20, hy + 3); g.lineTo(hx - 12, hy + 8); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(hx + 13, hy - 1); g.lineTo(hx + 19, hy + 3); g.lineTo(hx + 12, hy + 8); g.closePath(); g.fill();
+      }
+      g.fillStyle = KOPF || fur;
+      g.beginPath(); g.ellipse(hx, hy, isCat ? 16 : 15.5, isCat ? 14 : 13.5, 0, 0, Math.PI * 2); g.fill();
+      if (isCat) {
+        g.fillStyle = dark;
+        [-4, 1, 6].forEach((sx) => { g.beginPath(); g.roundRect(hx + sx - 1, hy - 13, 2.4, 6.2, 1.2); g.fill(); });
+      }
+      g.fillStyle = light;
+      g.beginPath(); g.ellipse(hx + 2, hy + 5.5, isCat ? 8.5 : 9.2, isCat ? 6.2 : 6.8, 0, 0, Math.PI * 2); g.fill();
+      if (fi) {
+        g.strokeStyle = ink; g.lineWidth = 1.8; g.lineCap = 'round';
+        [[hx - 5.2, hy - 1.5], [hx + 7.2, hy - 1.5]].forEach(([ex, ey]) => { g.beginPath(); g.arc(ex, ey, 2.6, Math.PI * 0.15, Math.PI * 0.85); g.stroke(); });
+      } else {
+        [[hx - 5.2, hy - 2.2], [hx + 7.2, hy - 2.2]].forEach(([ex, ey]) => {
+          g.fillStyle = ink; g.beginPath(); g.ellipse(ex, ey, isCat ? 2.4 : 2.3, isCat ? 3.2 : 2.8, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = cfg.glanzCol; g.beginPath(); g.arc(ex + 0.8, ey - 1.1, 0.9, 0, Math.PI * 2); g.fill();
+        });
+      }
+      if (isCat) {
+        g.fillStyle = cfg.cheekCol;
+        g.beginPath(); g.ellipse(hx - 8.5, hy + 4.5, 3.0, 2.0, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(hx + 10.5, hy + 4.5, 2.6, 1.8, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = cfg.noseCol; g.beginPath(); g.moveTo(hx - 0.5, hy + 2.2); g.lineTo(hx + 4.5, hy + 2.2); g.lineTo(hx + 2, hy + 5.2); g.closePath(); g.fill();
+        g.fillStyle = cfg.glanzCol; g.beginPath(); g.arc(hx + 2.9, hy + 3.0, 0.65, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = ink; g.lineWidth = 1.25; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(hx + 2, hy + 5.2); g.quadraticCurveTo(hx - 0.5, hy + 8.5, hx - 3, hy + 7.0); g.moveTo(hx + 2, hy + 5.2); g.quadraticCurveTo(hx + 4.5, hy + 8.5, hx + 6.8, hy + 7.0); g.stroke();
+        g.strokeStyle = lt(ink, 0.55); g.lineWidth = 0.9;
+        g.beginPath(); g.moveTo(hx - 6, hy + 5.2); g.lineTo(hx - 18, hy + 3.6); g.moveTo(hx - 6, hy + 7.0); g.lineTo(hx - 17, hy + 8.4);
+        g.moveTo(hx + 9, hy + 5.2); g.lineTo(hx + 21, hy + 3.6); g.moveTo(hx + 9, hy + 7.0); g.lineTo(hx + 20, hy + 8.4); g.stroke();
+      } else {
+        g.fillStyle = cfg.noseCol; g.beginPath(); g.ellipse(hx + 2, hy + 3.2, 3.8, 2.9, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = cfg.glanzCol; g.beginPath(); g.ellipse(hx + 3.2, hy + 2.2, 1.1, 0.7, -0.3, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = ink; g.lineWidth = 1.3; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(hx + 2, hy + 6.1); g.quadraticCurveTo(hx - 1, hy + 9.2, hx - 3.5, hy + 7.8); g.moveTo(hx + 2, hy + 6.1); g.quadraticCurveTo(hx + 5, hy + 9.2, hx + 7.5, hy + 7.8); g.stroke();
+      }
     } else if (pose === 'sit' || pose === 'bark' || pose === 'blink') {
       drawTail(g, tail, 40, 82, fur, isCat ? dark : light, -0.75, fi ? 0.12 : 0);
       g.save();
@@ -16888,7 +16952,7 @@ const drawCat = (g, pose, f) => {
     fL(g, C.fur, 7, [[80, 80], [88, 73], [93, 76]]); fE(g, 94, 76.5, 4.6, 3.6, C.light);
   }
 };
-const CATPOSES = [['walk', 4], ['sit', 1], ['blink', 1], ['sleep', 2], ['dig', 2], ['belly', 2]];
+const CATPOSES = [['walk', 4], ['sit', 1], ['sit_q', 2], ['blink', 1], ['sleep', 2], ['dig', 2], ['belly', 2]];
 const CATT = {}; CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) CATT[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); });
 const CATPAL = GETC.katzenfelle;
 const CATOLD = { mimi: 'willy', karlo: 'bo', paula: 'nala' };
@@ -17186,7 +17250,7 @@ const animCat = (t, dt) => {
     pose = 'belly' + (Math.floor((t - CAT.t0) / 380) % 2);
     if (t > CAT.heartT) { CAT.heartT = t + 650; popAt(CAT.x, CAT.y + 0.5, CAT.z, heartSm); }
     if (t - CAT.t0 > 3600) { CAT.st = 'sleep'; CAT.t0 = t; }
-  } else if (CAT.st === 'sit') { pose = (t % 4200) < 160 ? 'blink0' : 'sit0'; if (t - CAT.t0 > 7000) { CAT.st = 'sleep'; CAT.t0 = t; } }
+  } else if (CAT.st === 'sit') { const nah = chr.visible && Math.hypot(FIG.x - CAT.x, FIG.z - CAT.z) < 2.2; pose = (t % 4200) < 160 ? (nah ? 'sit_q1' : 'blink0') : (nah ? 'sit_q0' : 'sit0'); if (t - CAT.t0 > 7000) { CAT.st = 'sleep'; CAT.t0 = t; } }
   else if (CAT.st === 'sleep') pose = 'sleep' + (REDUCE ? 0 : Math.floor(t / 1300) % 2);
   if (!CAT.hop && CAT.st !== 'dig') CAT.y = 0;
   showFlat(CAT.m, CAT.x, (CAT.hop || CAT.st === 'dig' ? CAT.y : terraceY(CAT.x, CAT.z)) + 0.004, CAT.z, catTex(CAT.who || 'willy', pose));
@@ -17839,13 +17903,14 @@ const animDog = (t, dt) => {
   else if (DOG.st === 'bad') { const el = t - DOG.t0, xb = bachX(DOG.z); if (el < 60) DOG.ufer = DOG.x; const u = Math.min(1, el / 500) * Math.min(1, Math.max(0, 5600 - el) / 500); DOG.x = DOG.ufer + (xb - DOG.ufer) * u; tief = -0.1 * u; pose = u < 1 ? 'walk' + (Math.floor(t / 90) % 4) : (el % 1400 < 700 ? 'sit0' : 'bark0'); if (u === 1 && t > DOG.heartT) { DOG.heartT = t + 900; popAt(DOG.x, 0.2, DOG.z, drop); } if (el > 5600) { DOG.x = DOG.ufer; DOG.st = 'sit'; DOG.t0 = t; DOG.next = t + 2500; } }
   else if (DOG.st === 'pee') { pose = 'pee0'; if (t - DOG.t0 > 1800) { DOG.st = 'sit'; DOG.t0 = t; } }
   else if (DOG.st === 'beg') { // Pause der Figur: setzt sich daneben und bettelt (Bild)
-    pose = (t - DOG.t0) % 2600 < 500 ? 'bark0' : HUND.an ? 'beg0' : (t % 3800) < 160 ? 'sit1' : 'sit0'; if ((t - DOG.t0) % 2600 < 30 && !DOG.begP) { DOG.begP = 1; popAt(DOG.x, 0.45 * s, DOG.z, '<b class="wuff">Wuff!</b>'); } else if ((t - DOG.t0) % 2600 > 60) DOG.begP = 0;
+    pose = (t - DOG.t0) % 2600 < 500 ? 'bark0' : HUND.an ? 'beg0' : (t % 3800) < 160 ? 'sit_q1' : 'sit_q0'; if ((t - DOG.t0) % 2600 < 30 && !DOG.begP) { DOG.begP = 1; popAt(DOG.x, 0.45 * s, DOG.z, '<b class="wuff">Wuff!</b>'); } else if ((t - DOG.t0) % 2600 > 60) DOG.begP = 0;
     if (!RAST.on) { DOG.st = 'sit'; DOG.t0 = t; DOG.next = t + 2500; }
   }
   else if (DOG.st === 'bark') { pose = (t - DOG.t0) % 500 < 250 ? 'bark0' : 'sit0'; if (t - DOG.t0 > 1500) { DOG.st = 'sit'; DOG.t0 = t; } }
   else if (DOG.st === 'pet') { pose = 'belly0'; if (t > DOG.heartT) { DOG.heartT = t + 700; popAt(DOG.x, 0.3 * s, DOG.z, heartSm); } if (t - DOG.t0 > 3200) { DOG.st = 'lie'; DOG.t0 = t; } }
   else {
-    pose = DOG.st === 'lie' ? 'lie' + (REDUCE ? 0 : Math.floor(t / 1600) % 2) : (t % 3800) < 160 ? 'sit1' : 'sit0';
+    const nah = chr.visible && Math.hypot(FIG.x - DOG.x, FIG.z - DOG.z) < 2.1;
+    pose = DOG.st === 'lie' ? 'lie' + (REDUCE ? 0 : Math.floor(t / 1600) % 2) : (t % 3800) < 160 ? (nah ? 'sit_q1' : 'sit1') : (nah ? 'sit_q0' : 'sit0');
     const rp = rastPetAt('dog'); if (rp) { dogGo(rp[0], rp[1]); DOG.st = 'go'; DOG.act = 'beg'; DOG.next = t + 6000; } // Vesper: hingehen und betteln
     else if (t > DOG.next) {
       DOG.next = t + 5000 + Math.random() * 7000;
@@ -18279,6 +18344,21 @@ NBILD.schaf = {
   key: (o) => { const d = today(); return (schafDa(d) ? Math.round((SIM && SIM.nutz && SIM.nutz.schaf ? SIM.nutz.schaf.gras[dI(d)] : 1) * 5) : 9) + '|' + GARD.trees.map((t) => (t.rs ? 1 : 0)).join(''); },
   zeichne(g, f, pose, i, D) {
     const [c0, c1] = D.farben[f % D.farben.length], nackt = f >= D.farben.length || i >= 10, wo = nackt ? nHell(FT[c0], 0.35) : FT[c0], ge = FT[c1], ho = FT.dunkelholz, ruh = pose === 'ruh', y = ruh ? 18 : 0, frisst = pose === 'pick', fr = i % 10;
+    if (pose === 'sit_q') { // Phase 4: Dreiviertel-Ansicht von vorn
+      fE(g, 64, 72, 26, 20, wo);
+      if (!nackt) {
+        [[46, 62, 16], [82, 62, 16], [56, 52, 15], [72, 52, 15], [50, 78, 14], [78, 78, 14]].forEach(([a, b, r]) => fE(g, a, b, r, r * 0.9, wo));
+        [[56, 50, 9], [72, 49, 9]].forEach(([a, b, r]) => fE(g, a, b, r, r * 0.72, nHell(wo, 0.14)));
+      }
+      fE(g, 52, 89, 5.5, 4.5, ge); fE(g, 76, 89, 5.5, 4.5, ge);
+      fE(g, 45, 52, 7.5, 3.8, nDunkel(ge, 0.18), -0.45);
+      fE(g, 83, 52, 7.5, 3.8, ge, 0.45);
+      fE(g, 64, 54, 13.5, 13, ge);
+      if (!nackt) { fE(g, 64, 41, 11, 6.5, wo); fE(g, 62, 39, 6.5, 3.5, nHell(wo, 0.14)); }
+      if (D.horn) { g.strokeStyle = ho; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.arc(49, 49, 6.5, 1.4, 4.2); g.stroke(); g.beginPath(); g.arc(79, 49, 6.5, -1.0, 1.8); g.stroke(); }
+      [[59, 53], [69, 53]].forEach(([ex, ey]) => { fE(g, ex, ey, 2.3, 2.3, FT.papier); fE(g, ex + 0.4, ey, 1.25, 1.25, FT.tinte); fE(g, ex + 0.9, ey - 0.6, 0.5, 0.5, FT.papier); });
+      return;
+    }
     if (!ruh) nBeine(g, ge, pose === 'geh', fr, 36, 72, 76, 105, 6, FT.tinte);
     if (nackt) { g.fillStyle = wo; g.beginPath(); g.ellipse(56, 66 + y, 32, 17, 0, 0, 7); g.fill(); fE(g, 56, 74 + y, 24, 6, nDunkel(wo, 0.12)); }
     else {
@@ -18477,6 +18557,20 @@ NBILD.kaninchen = {
   key: () => (SIM && SIM.nutz && hasAct('ngruen', 'kaninchen', today()) ? 1 : 0),
   zeichne(g, f, pose, i, D) {
     const [c0, c1, c2] = D.farben[f] || D.farben[0], fell = FT[c0], hell = FT[c1], dk = nDunkel(fell, 0.16), rosa = FT.altrosa, auge = FT.tinte;
+    if (pose === 'sit_q') { // Phase 4: Dreiviertel-Ansicht von vorn
+      fE(g, 64, 79, 22, 18, fell); fE(g, 66, 82, 13, 12, hell);
+      fE(g, 52, 95, 7, 4.2, dk); fE(g, 76, 95, 7, 4.2, hell);
+      const haeng = D.ohr === 'haenge', kx = 65, ky = 56;
+      const ohrQ = (x, a, c) => { g.save(); g.translate(x, ky - 11); g.rotate(a); fE(g, 0, -14, 5.2, 16, c); fE(g, 0.4, -13, 2.3, 11, rosa); g.restore(); };
+      if (haeng) {
+        g.save(); g.translate(kx - 14, ky - 5); g.rotate(0.28); fE(g, 0, 11, 5.8, 15, dk); g.restore();
+        g.save(); g.translate(kx + 14, ky - 5); g.rotate(-0.22); fE(g, 0, 11, 5.8, 15, fell); g.restore();
+      } else { ohrQ(kx - 9, -0.28, dk); ohrQ(kx + 8, 0.22, fell); }
+      fE(g, kx, ky, 16, 13.5, fell); fE(g, kx + 1, ky + 4.5, 9.5, 6.5, hell);
+      fE(g, kx + 1, ky + 2.5, 2.5, 1.9, rosa); fE(g, kx + 1.6, ky + 2.0, 0.8, 0.6, FT.papier);
+      [[kx - 6, ky - 2.5], [kx + 7.5, ky - 2.5]].forEach(([ex, ey]) => { fE(g, ex, ey, 2.6, 3.0, D.auge ? FT[D.auge] : auge); fE(g, ex + 0.9, ey - 1.1, 0.9, 0.9, FT.papier); });
+      return;
+    }
     const ruh = pose === 'ruh', hop = pose === 'geh' ? [0, -9, -13, -5][i % 4] : pose === 'froh' ? [0, -20][i % 2] : 0, lang = pose === 'geh' && i % 4 ? 1 : 0, y = hop + (ruh ? 5 : 0);
     fE(g, 24, 82 + y, 9.5, 9.5, hell); fE(g, 22, 80 + y, 5, 5, FT.papier); // Blume mit Lichtpunkt
     if (lang) { fE(g, 26, 100 + y * 0.5, 13, 4.5, dk, 0.5); fE(g, 92, 99 + y * 0.6, 11, 4, dk, -0.5); } else if (!ruh) { fE(g, 48, 103 + hop, 16, 4.6, dk); fE(g, 84, 104 + hop, 9, 4, dk); }

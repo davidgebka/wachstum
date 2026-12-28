@@ -5,6 +5,20 @@ NBILD.kaninchen = {
   // farben im Paket: [Fell, Bauch und Blume, Fleck]; ohr: „haenge“ für Widder. Posen: steh, geh (hoppeln), pick (frisst), ruh (liegt), froh (Luftsprung)
   zeichne(g, f, pose, i, D) {
     const [c0, c1, c2] = D.farben[f] || D.farben[0], fell = FT[c0], hell = FT[c1], dk = nDunkel(fell, 0.16), rosa = FT.altrosa, auge = FT.tinte;
+    if (pose === 'sit_q') { // Phase 4: Dreiviertel-Ansicht von vorn
+      fE(g, 64, 79, 22, 18, fell); fE(g, 66, 82, 13, 12, hell);
+      fE(g, 52, 95, 7, 4.2, dk); fE(g, 76, 95, 7, 4.2, hell);
+      const haeng = D.ohr === 'haenge', kx = 65, ky = 56;
+      const ohrQ = (x, a, c) => { g.save(); g.translate(x, ky - 11); g.rotate(a); fE(g, 0, -14, 5.2, 16, c); fE(g, 0.4, -13, 2.3, 11, rosa); g.restore(); };
+      if (haeng) {
+        g.save(); g.translate(kx - 14, ky - 5); g.rotate(0.28); fE(g, 0, 11, 5.8, 15, dk); g.restore();
+        g.save(); g.translate(kx + 14, ky - 5); g.rotate(-0.22); fE(g, 0, 11, 5.8, 15, fell); g.restore();
+      } else { ohrQ(kx - 9, -0.28, dk); ohrQ(kx + 8, 0.22, fell); }
+      fE(g, kx, ky, 16, 13.5, fell); fE(g, kx + 1, ky + 4.5, 9.5, 6.5, hell);
+      fE(g, kx + 1, ky + 2.5, 2.5, 1.9, rosa); fE(g, kx + 1.6, ky + 2.0, 0.8, 0.6, FT.papier);
+      [[kx - 6, ky - 2.5], [kx + 7.5, ky - 2.5]].forEach(([ex, ey]) => { fE(g, ex, ey, 2.6, 3.0, D.auge ? FT[D.auge] : auge); fE(g, ex + 0.9, ey - 1.1, 0.9, 0.9, FT.papier); });
+      return;
+    }
     const ruh = pose === 'ruh', hop = pose === 'geh' ? [0, -9, -13, -5][i % 4] : pose === 'froh' ? [0, -20][i % 2] : 0, lang = pose === 'geh' && i % 4 ? 1 : 0, y = hop + (ruh ? 5 : 0);
     fE(g, 24, 82 + y, 9.5, 9.5, hell); fE(g, 22, 80 + y, 5, 5, FT.papier); // Blume mit Lichtpunkt
     if (lang) { fE(g, 26, 100 + y * 0.5, 13, 4.5, dk, 0.5); fE(g, 92, 99 + y * 0.6, 11, 4, dk, -0.5); } else if (!ruh) { fE(g, 48, 103 + hop, 16, 4.6, dk); fE(g, 84, 104 + hop, 9, 4, dk); }

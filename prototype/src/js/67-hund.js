@@ -121,13 +121,14 @@ const animDog = (t, dt) => {
   else if (DOG.st === 'bad') { const el = t - DOG.t0, xb = bachX(DOG.z); if (el < 60) DOG.ufer = DOG.x; const u = Math.min(1, el / 500) * Math.min(1, Math.max(0, 5600 - el) / 500); DOG.x = DOG.ufer + (xb - DOG.ufer) * u; tief = -0.1 * u; pose = u < 1 ? 'walk' + (Math.floor(t / 90) % 4) : (el % 1400 < 700 ? 'sit0' : 'bark0'); if (u === 1 && t > DOG.heartT) { DOG.heartT = t + 900; popAt(DOG.x, 0.2, DOG.z, drop); } if (el > 5600) { DOG.x = DOG.ufer; DOG.st = 'sit'; DOG.t0 = t; DOG.next = t + 2500; } }
   else if (DOG.st === 'pee') { pose = 'pee0'; if (t - DOG.t0 > 1800) { DOG.st = 'sit'; DOG.t0 = t; } }
   else if (DOG.st === 'beg') { // Pause der Figur: setzt sich daneben und bettelt (Bild)
-    pose = (t - DOG.t0) % 2600 < 500 ? 'bark0' : HUND.an ? 'beg0' : (t % 3800) < 160 ? 'sit1' : 'sit0'; if ((t - DOG.t0) % 2600 < 30 && !DOG.begP) { DOG.begP = 1; popAt(DOG.x, 0.45 * s, DOG.z, '<b class="wuff">Wuff!</b>'); } else if ((t - DOG.t0) % 2600 > 60) DOG.begP = 0;
+    pose = (t - DOG.t0) % 2600 < 500 ? 'bark0' : HUND.an ? 'beg0' : (t % 3800) < 160 ? 'sit_q1' : 'sit_q0'; if ((t - DOG.t0) % 2600 < 30 && !DOG.begP) { DOG.begP = 1; popAt(DOG.x, 0.45 * s, DOG.z, '<b class="wuff">Wuff!</b>'); } else if ((t - DOG.t0) % 2600 > 60) DOG.begP = 0;
     if (!RAST.on) { DOG.st = 'sit'; DOG.t0 = t; DOG.next = t + 2500; }
   }
   else if (DOG.st === 'bark') { pose = (t - DOG.t0) % 500 < 250 ? 'bark0' : 'sit0'; if (t - DOG.t0 > 1500) { DOG.st = 'sit'; DOG.t0 = t; } }
   else if (DOG.st === 'pet') { pose = 'belly0'; if (t > DOG.heartT) { DOG.heartT = t + 700; popAt(DOG.x, 0.3 * s, DOG.z, heartSm); } if (t - DOG.t0 > 3200) { DOG.st = 'lie'; DOG.t0 = t; } }
   else {
-    pose = DOG.st === 'lie' ? 'lie' + (REDUCE ? 0 : Math.floor(t / 1600) % 2) : (t % 3800) < 160 ? 'sit1' : 'sit0';
+    const nah = chr.visible && Math.hypot(FIG.x - DOG.x, FIG.z - DOG.z) < 2.1;
+    pose = DOG.st === 'lie' ? 'lie' + (REDUCE ? 0 : Math.floor(t / 1600) % 2) : (t % 3800) < 160 ? (nah ? 'sit_q1' : 'sit1') : (nah ? 'sit_q0' : 'sit0');
     const rp = rastPetAt('dog'); if (rp) { dogGo(rp[0], rp[1]); DOG.st = 'go'; DOG.act = 'beg'; DOG.next = t + 6000; } // Vesper: hingehen und betteln
     else if (t > DOG.next) {
       DOG.next = t + 5000 + Math.random() * 7000;

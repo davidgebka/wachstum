@@ -87,7 +87,7 @@ const NATIV_PUP = (() => {
     if (!PUP_FORMEN || !PUP_FORMEN.V[angle]) angle = back ? 'b' : 'f';
     // Umschauen: der ganze Kopf samt Körper dreht sich über die vorhandenen Ansichten
     if (pose === 'look' && (angle === 'q' || angle === 'f')) angle = ['q', 's', 'f', 'q'][f % 4]; else if (pose === 'look' && angle === 'b') angle = f % 2 ? 'qb' : 'b';
-    const expr = (ex && ex.expr) || (blink ? 'blink' : pose === 'basket' || pose === 'reach' ? 'happy' : pose === 'stretch' ? 'blink' : pose === 'dig' || pose === 'rake' || pose === 'water' ? 'focused' : 'neutral');
+    const expr = (ex && ex.expr) || (blink ? 'blink' : pose === 'stretch' || (pose === 'sit' && ex && ex.rast) ? 'sleepy' : pose === 'basket' && (f % 2) ? 'laugh' : pose === 'basket' || pose === 'reach' ? 'happy' : pose === 'look' && typeof wxNow !== 'undefined' && wxNow.rain > 0.7 ? 'surprised' : pose === 'dig' || pose === 'rake' || pose === 'water' ? 'focused' : 'neutral');
 
     const wk = pose === 'walk' ? [0.75, 0, -0.75, 0][f % 4] : 0;
     const bob = pose === 'walk' ? (f % 2 ? -2.2 : 0.8) : (pose === 'idle' && f % 2 ? -1.0 : 0);
@@ -396,7 +396,7 @@ const NATIV_PUP = (() => {
 
   // Augen für dunkle Hauttöne: Augenweiß und Linien sind aufgehellte Hautfarbe statt Cremeweiß, sonst stechen sie heraus
   const drawDarkSkinEyes = (g, c, F) => {
-    if (!F || luma(c.skin) >= 0.25 || c.expr === 'blink' || c.expr === 'happy') return;
+    if (!F || luma(c.skin) >= 0.25 || c.expr === 'blink' || c.expr === 'happy' || c.expr === 'sleepy' || c.expr === 'laugh') return;
     F.eyes.forEach(([ex, ey]) => {
       g.fillStyle = lt(c.skin, 0.5); g.beginPath(); g.ellipse(ex, ey, c.angle === 's' ? 2.1 : 3.1, 3.2, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = TOPF.tinte; g.beginPath(); g.arc(ex + (c.angle === 's' ? 0.8 : c.angle === 'q' ? 0.5 : 0), ey + 0.1, c.angle === 's' ? 1.5 : 2.1, 0, Math.PI * 2); g.fill();
@@ -1259,6 +1259,10 @@ const NATIV_PUP = (() => {
           g.beginPath(); g.ellipse(115.2, 84.5, 1.55, 3.75, 0, 0, Math.PI * 2); g.ellipse(115.2, 84.5, 0.75, 2.85, 0, 0, Math.PI * 2, true); g.fill('evenodd');
         } else {
           drawBezList(g, B.glasses, { K: P.ink }, { evenOdd: true });
+          if (F) {
+            g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 1.1; g.lineCap = 'round';
+            F.eyes.forEach(([ex, ey]) => { g.beginPath(); g.moveTo(ex - 3.6, ey - 2.6); g.lineTo(ex - 2.0, ey - 1.0); g.stroke(); });
+          }
         }
       } else if (c.glasses === 'eckig' && F) {
         g.strokeStyle = P.ink; g.lineWidth = 1.65;
@@ -1271,6 +1275,9 @@ const NATIV_PUP = (() => {
           rrect(g, x1 - w1 / 2 - (isQ ? 1 : 0), y1 - 5.4, w1, 10.6, 3); g.stroke();
           rrect(g, x2 - w2 / 2 - (isQ ? 0.5 : 0), y2 - 5.4, w2, 10.6, 3); g.stroke();
           g.beginPath(); g.moveTo(x1 + w1 / 2 - (isQ ? 1 : 0), y1 - 0.6); g.lineTo(x2 - w2 / 2 - (isQ ? 0.5 : 0), y2 - 0.6); g.stroke();
+          g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 1.1; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(x1 - 3.4 - (isQ ? 1 : 0), y1 - 3.2); g.lineTo(x1 - 1.8 - (isQ ? 1 : 0), y1 - 1.6);
+          g.moveTo(x2 - 2.8 - (isQ ? 0.5 : 0), y2 - 3.2); g.lineTo(x2 - 1.2 - (isQ ? 0.5 : 0), y2 - 1.6); g.stroke();
         }
       } else if (c.glasses === 'sonnenbrille' && F) {
         const lens = 'rgba(26,23,28,0.92)';
