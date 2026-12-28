@@ -19,7 +19,7 @@ const SHEDCOVER = {
   bitumen: { n: 'Bitumenschindeln', c: SHDC.dachBitumen, run: 0.9 },
   faser: { n: 'Faserzementplatten', c: SHDC.dachFaser, run: 0.9 },
   ziegel: { n: 'Mönch- und Nonnenziegel', c: SHDC.dachZiegel, run: 0.9 },
-  ardesia: { n: 'Schiefer (Ardesia)', c: '#5c6266', run: 0.92 },
+  ardesia: { n: 'Schiefer (Ardesia)', c: TOPF.schieferblau, run: 0.92 },
   stroh: { n: 'Stroh', c: STYLE.topf.stroh, run: 0.4 },
   kawara: { n: 'Kawara-Ziegel', c: SHDC.dachKawara, run: 0.9 }
 };

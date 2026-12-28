@@ -139,6 +139,7 @@ new MutationObserver(() => { if (kennQ || (st.tut == null && !document.querySele
 // Start: neues Spiel oder „Kurze Tour“ in Gärtnern. fresh: leere Beete Ende März, sonst der bepflanzte Garten wie er ist.
 const freshDay = () => (REG.jahrAb && REG.jahrAb !== 1 ? 10 : 80);
 const tutBegin = (fresh) => {
+  if (stufeOf() !== 'cozy') setStufe('cozy', true);
   if (fresh) { const fd = freshDay(); CMD.fresh(); st.day = fd; st.seen = fd; lastDay = fd; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = beetN(b); }); }
   st.tut = tutAt(0, fresh ? 'fresh' : undefined); st.t0 = [st.year, Math.floor(st.day)]; tutB = null; tutTxt = ''; czSkip = null; setSpeed(0);
   if (st.lvl !== 'garden') goGarden();

@@ -144,7 +144,7 @@ const renderTree = (t, d) => {
   const ev = TACTS.filter((e) => e.y === st.year && (e.tr === t.id || (e.tr === 'boerse' && sortArt(e.v) === t.art))).sort((a, b) => a.d - b.d);
   if (ev.length) h += '<h3>Eingriffe ' + jahrT(st.year) + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="omX" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">×</button></li>').join('') + '</ul>';
   h += '<h3>Sorte und Unterlage</h3><div class="note"><b>' + esc(v.n) + '</b>: ' + esc(v.note) + (v.lager ? ' Lager: ' + esc(v.lager) + '.' : '') + '<br><b>' + esc(ul.n) + '</b>: ' + esc(ul.note) + ' Erste Früchte nach etwa ' + ul.ff + ' Jahren.' + ok('Überlieferung') + '</div>';
-  h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn weg" data-act="tDel">' + (tDel ? 'Wirklich roden?' : 'Baum roden') + '</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn weg" data-act="tDel">' + (tDel ? 'Wirklich fällen?' : 'Baum fällen') + '</button></div>';
   return h;
 };
 const pollBox = (t, r) => {
@@ -202,6 +202,7 @@ ACT.tGraft = () => { const t = treeSel(); if (t && CMD.tact('graft', t.id, { g: 
 ACT.tReiser = (el) => { const t = treeSel(); if (t && CMD.tact('reiser', t.id, { v: el.dataset.v })) toast('Edelreiser liegen kühl im Keller'); };
 ACT.tBoerse = () => { const t = treeSel(); if (t && CMD.tact('reiser', 'boerse', { v: tBv })) toast('Reiser von der Börse: ' + sortOf(t.art, tBv).n); };
 ACT.tProj = () => { tShowProj = true; renderPanel(); };
+ACT.tRinde = () => { const t = treeSel(); if (!t || typeof CMD.rinde !== 'function') return; CMD.rinde(t.id, true); figDo(treeSpot(t), 'kneel', sayV('nt_bau'), heart, 'nrinde'); toast('Latten um den Stamm: Hier knabbert keiner mehr.'); renderPanel(); };
 ACT.tDel = () => { const t = treeSel(); if (!t) return; if (!tDel) { tDel = true; renderPanel(); return; } tDel = false; CMD.removeTree(t.id); goGarden(); };
 // Zeilen im Gartenpanel
 const treeRows = (d) => GARD.trees.map((t) => { const r = TSIM[t.id]; return '<button class="bedRow" data-act="tree" data-tr="' + t.id + '"><b>' + esc(treeName(t)) + '</b><span class="crops"><span><i style="background:' + OBST[t.art].col + '"></i>' + esc(treeStage(t, d)) + '</span></span><span class="yl">' + (r ? 'Ernte ' + jahrT(st.year) + ' ' + kg(r.kg) + ' kg' + (r.kg > 0.1 ? ', ab ' + fmt(Math.min(...r.grp.map((q) => q.hw[0]))) : '') : '') + '</span></button>'; }).join('');

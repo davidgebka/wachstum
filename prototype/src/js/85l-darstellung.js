@@ -7,10 +7,10 @@ const TOPFN = { waldgruen: 'Waldgrün', maigruen: 'Maigrün', blattgruen: 'Blatt
 const topfName = (n) => TOPFN[n] || n[0].toUpperCase() + n.slice(1);
 const darstSwatches = (n) => {
   if (n === 'region') return FARBEN.abstrakt.farben.filter((x) => x !== 'papier' && x !== 'tinte').map((x) => STYLE.topf[x]); // ihre auffälligsten Farben
-  if (n === 'standard') return ['#d98d96', '#f2e4c2', '#1c1716', '#3d862c'];
+  if (n === 'standard') return [TOPF.altrosa, TOPF.papier, TOPF.tinte, TOPF.waldgruen];
   const p = STYLE.labor && STYLE.labor[n];
   if (p && Array.isArray(p.farben) && p.farben.length) return p.farben.slice(0, 4).map((f) => f.farbe || f).filter(Boolean);
-  return ['#ede5d4', '#1c1716', '#3d862c', '#c84429'];
+  return [TOPF.papier, TOPF.tinte, TOPF.waldgruen, TOPF.terrakotta];
 };
 const darstLabel = (n) => (n === 'region' ? REG.n : n === 'standard' ? 'Standard' : n.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()));
 // Zeile „Technik“: zeigt, ob Bildtafel, Karten und Kantenglättung laufen, den ersten Fehler und die GPU

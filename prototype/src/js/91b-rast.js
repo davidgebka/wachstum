@@ -19,10 +19,15 @@ const TISCHE = ['metalltisch', 'kabelrolle'];
 const SITZBANK = ['holzbank', 'gelbebank'], SEATH = { get holzbank() { return bankArt().h; }, gelbebank: 0.48, stuhl: 0.46 }, SEATHIP = 0.42; // Oberkante der Sitzfläche; Gesäß über den Füßen im Bild „sit“
 const seatDir = (dk) => { const a = (dk.r || 0) * Math.PI / 2; return [Math.sin(a), Math.cos(a)]; };
 const seatOf = (dk) => {
-  const [fx, fz] = seatDir(dk), bk = SITZBANK.includes(dk.k), sh = bk ? SEATH[dk.k] : SEATH.stuhl, vor = dk.k === 'gelbebank' ? 0.05 : 0.16; // schmales Brett: weiter hinten sitzen
-  buildGrid(); const q = nearestFree(dk.x + fx * 0.7, dk.z + fz * 0.7); if (q < 0) return null;
-  const [ax, az] = gPos(q); if ((ax - dk.x) * fx + (az - dk.z) * fz < 0.15 || Math.hypot(ax - dk.x, az - dk.z) > 1.25) return null;
-  return { x: dk.x + fx * vor, z: dk.z + fz * vor, y: Math.max(0, sh - SEATHIP) + Math.max(0, (dk.y || 0) - terraceY(dk.x, dk.z)), h: sh, fx, fz, ax, az };
+  const [fx0, fz0] = seatDir(dk), bk = SITZBANK.includes(dk.k), sh = bk ? SEATH[dk.k] : SEATH.stuhl, vor = dk.k === 'gelbebank' ? 0.05 : 0.16; // schmales Brett: weiter hinten sitzen
+  const beide = dk.k === 'gelbebank' || (dk.k === 'holzbank' && (typeof bankArt === 'function' && (bankArt().form === 'stein' || bankArt().form === 'flach')));
+  buildGrid();
+  for (const sgn of beide ? [1, -1] : [1]) {
+    const fx = fx0 * sgn, fz = fz0 * sgn, q = nearestFree(dk.x + fx * 0.7, dk.z + fz * 0.7); if (q < 0) continue;
+    const [ax, az] = gPos(q); if ((ax - dk.x) * fx + (az - dk.z) * fz < 0.15 || Math.hypot(ax - dk.x, az - dk.z) > 1.25) continue;
+    return { x: dk.x + fx * vor, z: dk.z + fz * vor, y: Math.max(0, sh - SEATHIP) + Math.max(0, (dk.y || 0) - terraceY(dk.x, dk.z)), h: sh, fx, fz, ax, az };
+  }
+  return null;
 };
 const tableAt = (tables, dk) => { const t = tables.slice().sort((u, v) => Math.hypot(u.x - dk.x, u.z - dk.z) - Math.hypot(v.x - dk.x, v.z - dk.z))[0]; return t && Math.hypot(t.x - dk.x, t.z - dk.z) < 2.2 ? t : null; };
 // Tasse und Brotzeit: auf dem Tisch, sonst neben der Figur auf der Bank, beim Stuhl auf dem Boden daneben

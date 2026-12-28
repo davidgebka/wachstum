@@ -169,7 +169,7 @@ const renderGarden = (d) => {
     h += '<div style="display:flex;flex-direction:column;gap:8px">';
     h += treeRows(d);
     h += waldKarten(d);
-    if (GARD.trees.length < 6 && baumArten().length) h += '<button class="btn ghost" data-act="addTree">+ Obstbaum pflanzen' + (treePlantTime(d) ? ' (jetzt ist Pflanzzeit)' : '') + '</button>';
+    if (GARD.trees.length < (typeof baumMax === 'function' ? baumMax() : 6) && baumArten().length) h += '<button class="btn ghost" data-act="addTree">+ Obstbaum pflanzen' + (treePlantTime(d) ? ' (jetzt ist Pflanzzeit)' : '') + '</button>';
     BEDS.forEach((b) => {
       const cr = cropsIn(b.cells, d), lt = b.cells.reduce((s, c) => s + c.rl[dI(d)], 0) / b.cells.length;
       h += '<button class="bedRow" data-act="bed" data-bed="' + b.n + '"><b>' + beetN(b) + '</b><span class="crops">' + (cr.length ? cr.map(([n, col]) => '<span><i style="background:' + col + '"></i>' + n + '</span>').join('') : 'gerade leer') + '</span><span class="yl">' + (d === tod() ? 'Ernte bis heute ' : 'Ernte bis ' + fmt(d) + (isFut(d) ? ' (Prognose) ' : ' ')) + kg(bandAt(b.cells, d)[1]) + ' kg'

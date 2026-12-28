@@ -30,15 +30,16 @@ const haltTick = () => {
   if (neu) save();
 };
 const haltStand = (e) => { const s = haltDef(e.id), f = Math.max(0, Math.min(1, e.p / s.tage)); return haltT(s).stand[f < 0.35 ? 0 : f < 0.75 ? 1 : 2]; };
-const haltDialog = () => {
+const haltDialog = (focusK) => {
   if (!REG.haltbar) return;
   const H = REG.haltbar, d = Math.floor(st.day), an = st.darre || [];
+  const sachen = focusK ? H.sachen.slice().sort((a, b) => (b.k === focusK ? 1 : 0) - (a.k === focusK ? 1 : 0)) : H.sachen;
   modal('<div class="kicker">Vorrat</div><h2 id="dlgT">' + esc(H.n) + '</h2>' + (vorratAn() ? vorratKopf() : '') + '<div class="note">' + esc(H.t) + '</div>'
     + an.filter((e, i) => an.findIndex((q) => q.id === e.id) === i).map((e0) => { const s = haltDef(e0.id), L = an.filter((q) => q.id === e0.id).sort((a, b) => b.p - a.p), e = L[0]; return '<div class="act"><p><b>' + esc(s.n) + (L.length > 1 ? ', ' + L.length + ' Ladungen' : '') + '</b><br>' + (L.length > 1 ? 'Die älteste ' : '') + haltStand(e) + (e.s ? ', seit ' + e.s + (e.s === 1 ? ' Tag' : ' Tagen') : ', seit heute') + '. ' + haltT(s).dauer(s.tage).replace(/^./, (c) => c.toUpperCase()) + '.' + '</p></div>'; }).join('')
-    + '<div class="dekoGrid">' + H.sachen.map((s) => { const w = haltWarum(s, d), n = st.glas[s.id] || 0; return '<div class="dekoCard artCard' + '"><div><b>' + esc(s.n) + '</b><small>' + esc(s.t) + ' ' + (s.k ? kg(s.kg) + ' kg ' + nmK(s.k) + ', ' + haltT(s).dauer(s.tage) : haltT(s).dauer(s.tage).replace(/^./, (c) => c.toUpperCase())) + (s.mahl && vorratAn() ? ', reicht ' + s.mahl + ' Wintertage' : '') + '.' + (n ? ' Im Vorrat: ' + n + (n > 1 ? ' Portionen.' : ' Portion.') : '')+ '</small>' + (w ? '<div class="haltW">' + esc(w) + '</div>' : '') + '</div><button class="btn" data-halt="' + s.id + '"' + (w ? ' aria-disabled="true"' : '') + '>' + haltT(s).knopf + '</button></div>'; }).join('') + '</div>' + (vorratAn() ? platzTeil() : ''),
+    + '<div class="dekoGrid">' + sachen.map((s) => { const w = haltWarum(s, d), n = st.glas[s.id] || 0, hi = focusK && s.k === focusK; return '<div class="dekoCard artCard' + (hi ? ' sel' : '') + '"><div><b>' + esc(s.n) + '</b><small>' + esc(s.t) + ' ' + (s.k ? kg(s.kg) + ' kg ' + nmK(s.k) + ', ' + haltT(s).dauer(s.tage) : haltT(s).dauer(s.tage).replace(/^./, (c) => c.toUpperCase())) + (s.mahl && vorratAn() ? ', reicht ' + s.mahl + ' Wintertage' : '') + '.' + (n ? ' Im Vorrat: ' + n + (n > 1 ? ' Portionen.' : ' Portion.') : '')+ '</small>' + (w ? '<div class="haltW">' + esc(w) + '</div>' : '') + '</div><button class="btn" data-halt="' + s.id + '"' + (w ? ' aria-disabled="true"' : '') + '>' + haltT(s).knopf + '</button></div>'; }).join('') + '</div>' + (vorratAn() ? platzTeil() : ''),
     (el) => { if (vorratAn()) platzKnoepfe(el); el.querySelectorAll('[data-halt]').forEach((q) => { q.onclick = () => { const s = haltDef(q.dataset.halt), w = haltWarum(s, today());
       if (w) { const z = q.closest('.dekoCard').querySelector('.haltW'); z.classList.remove('hin'); void z.offsetWidth; z.classList.add('hin'); z.setAttribute('role', 'status'); return; } // Grund aufleuchten lassen
-      if (!CMD.trocknen(s.id)) return; haltDialog(); figDo(s.art === 'erde' && brotOrt() ? { x: brotOrt().x, z: brotOrt().z + 0.5 } : shedVorn(), s.art === 'erde' ? 'kneel' : 'basket', s.say, heart); toast(s.n + ': ' + haltT(s).jetzt); renderPanel(); }; }); });
+      if (!CMD.trocknen(s.id)) return; haltDialog(focusK); figDo(s.art === 'erde' && brotOrt() ? { x: brotOrt().x, z: brotOrt().z + 0.5 } : shedVorn(), s.art === 'erde' ? 'kneel' : 'basket', s.say, heart); toast(s.n + ': ' + haltT(s).jetzt); renderPanel(); }; }); });
 };
 const haltActs = () => (REG.haltbar ? [['trocknen', REG.haltbar.n, true]] : []);
 OBJRUN.trocknen = ACT.trocknen = () => haltDialog();

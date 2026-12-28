@@ -905,7 +905,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
 <main id="stage">
 <canvas id="gl" aria-label="Frei drehbare isometrische 3D-Ansicht des Gartens. Ziehen dreht, Mausrad zoomt, Beet antippen geht hinein, Doppelklick geht nah an eine Pflanze."></canvas>
 <div class="top">
-<button id="backG" hidden>‹ Garten</button>
+<button id="backG" hidden>‹ Zurück zum Garten</button>
 <h1 id="title">Unser Garten</h1>
 <div id="ortZ"><button id="weltBtn" aria-label="Vorrat, Name und Weltkarte" title="Vorrat, Name und Weltkarte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg><span id="ortN"></span><svg class="pf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="sub" id="dateLine"></div></div>
 <div id="wetterZ"><button id="tempoEin" aria-haspopup="true" aria-expanded="false"></button><div id="tempoBtn" role="group" aria-label="Tempo"></div><div id="modeSplit"><button id="modeCycle" aria-label="Nächster Modus"></button><button id="modeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Stufe"></button></div><button id="suchBtn" aria-label="Alles durchsuchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button></div>
@@ -3167,7 +3167,7 @@ const NATIV_PUP = (() => {
       g.beginPath(); g.moveTo(cx - cBot + 0.8 + sx, yb - 0.3); g.lineTo(cx - cBot + 2.4 + sx, yb - 7.4);
       g.lineTo(cx + cBot - 2.4 + sx, yb - 7.4); g.lineTo(cx + cBot - 0.8 + sx, yb - 0.3); g.closePath(); g.fill();
     } else if (hat === 'sonne') {
-      const col = lt(P.cream, 0.18), yb = hy - 14.5;
+      const col = lt(P.cream, 0.18), yb = hy - 10.5;
       const bw = isSide ? 41 : 46, cBot = isSide ? 21 : 23;
       g.fillStyle = dk(col, 0.14); g.beginPath(); g.ellipse(cx + sx, yb + 1.8, bw, isSide ? 5.5 : 6.8, isSide ? -0.06 : -0.03, 0, Math.PI * 2); g.fill();
       g.fillStyle = col; g.beginPath(); g.ellipse(cx + sx, yb, bw - 1, isSide ? 4.8 : 5.8, isSide ? -0.06 : -0.03, 0, Math.PI * 2); g.fill();
@@ -5502,9 +5502,11 @@ const erfMerk = () => { const E = PROFILE.erf[REGK] || (PROFILE.erf[REGK] = []);
 const erfN = () => Object.values(PROFILE.erf).reduce((s, L) => s + L.length, 0);
 const gstufe = () => {
   if (typeof st === 'undefined' || !st) return PROFILE.gs || 0;
-  erfMerk(); const n = erfN(); let s = Math.min(4, Math.max(0, gartenJahr() - 1 ? gartenJahr() : 0)); while (s < 4 && n >= GAB[s + 1]) s++;
+  erfMerk(); const n = erfN(), d = Math.floor(st.day || 0), saisonS = gartenJahr() >= 2 ? gartenJahr() : d >= 340 ? 2 : d >= 210 ? 1 : 0;
+  let s = Math.min(4, Math.max(0, saisonS)); while (s < 4 && n >= GAB[s + 1]) s++;
   return (PROFILE.gs = Math.max(PROFILE.gs || 0, s));
 };
+const stufenAllesFrei = () => { PROFILE.stufen = false; PROFILE.planFrei = true; save(); if (typeof refresh === 'function') refresh(true); if (typeof renderPanel === 'function') renderPanel(); };
 const stufenAn = () => !!PROFILE.stufen;
 const saisonUm = () => gartenJahr() >= 2 || st.day >= seas('jahrAbschlussVon');
 const darf = (id) => { const W = NEUES[id]; return !W || !stufenAn() || (id === 'planen' && !!PROFILE.planFrei) || (W.da && !W.da()) || (W.erst ? W.erst() : gstufe() >= W.s) || !!(W.eigen && W.eigen()) || !!(W.hab && W.hab()); };
@@ -9416,12 +9418,12 @@ const OBST = kat('OBST', {
   birne: { krone: 'kegel', n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: OBSTC.birne.col, unripe: OBSTC.birne.unripe, blos: OBSTC.birne.blos, bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95, bruch: 1 },
   kirsche: { krone: 'haenge', n: 'Sauerkirsche', baum: 'Sauerkirsche', pl: 'Sauerkirschen', k: 'Ki', col: OBSTC.kirsche.col, unripe: OBSTC.kirsche.unripe, blos: OBSTC.kirsche.blos, bloom: 114, chill: 900, ykg: 2.2, sizeK: 0.12, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.5, cut: 'ernte', kc: 0.9 },
   zwetschge: { krone: 'oval', n: 'Zwetschge', baum: 'Zwetschgenbaum', pl: 'Zwetschgen', k: 'Zw', col: OBSTC.zwetschge.col, unripe: OBSTC.zwetschge.unripe, blos: OBSTC.zwetschge.blos, bloom: 108, chill: 850, ykg: 3, sizeK: 0.22, scab: null, mon: 'frucht', wick: 'Pflaumenwickler', wf: 0.8, neigh: 0.4, cut: 'winter', kc: 0.9 },
-  olive: { krone: 'wolken', n: 'Olive', baum: 'Olivenbaum', pl: 'Oliven', k: 'Ol', col: OBSTC.olive.col, unripe: OBSTC.olive.unripe, blos: OBSTC.olive.blos, bloom: 148, chill: 200, chillMin: 120, frostMin: -6, evergreen: true, leafCol: '#7f9370', fruitS: 0.022, fruitSy: 1.25, ykg: 1.8, sizeK: 0.1, scab: null, mon: null, wick: 'Olivenfliege', wf: 0.6, neigh: 0.45, cut: 'winter', kc: 0.65 },
-  feige: { krone: 'schalen', n: 'Feige', baum: 'Feigenbaum', pl: 'Feigen', k: 'Fi', col: OBSTC.feige.col, unripe: OBSTC.feige.unripe, blos: OBSTC.feige.blos, bloom: 132, chill: 150, chillMin: 80, frostMin: -10, leafCol: '#698a4c', fruitS: 0.044, fruitSy: 1.18, ykg: 2.8, sizeK: 0.2, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'winter', kc: 0.8 },
-  zitrone: { krone: 'kugel', n: 'Zitrone', baum: 'Zitronenbaum', pl: 'Zitronen', k: 'Zi', col: OBSTC.zitrone.col, unripe: OBSTC.zitrone.unripe, blos: OBSTC.zitrone.blos, bloom: 118, chill: 0, triebAb: 90, frostMin: 0, evergreen: true, leafCol: '#4c7b45', fruitS: 0.048, fruitSy: 1.28, ykg: 2.4, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.7 },
-  kaki: { krone: 'schirm', n: 'Kaki', baum: 'Kakibaum', pl: 'Kakis', k: 'Ka', col: OBSTC.kaki.col, unripe: OBSTC.kaki.unripe, blos: OBSTC.kaki.blos, bloom: 150, chill: 350, chillMin: 200, frostMin: -12, leafCol: '#5d8444', fruitS: 0.048, fruitSy: 0.92, ykg: 3.1, sizeK: 0.25, scab: null, mon: null, wick: null, wf: 0, neigh: 0.85, cut: 'winter', kc: 0.85 },
-  yuzu: { krone: 'busch', n: 'Yuzu', baum: 'Yuzubaum', pl: 'Yuzus', k: 'Yz', col: OBSTC.yuzu.col, unripe: OBSTC.yuzu.unripe, blos: OBSTC.yuzu.blos, bloom: 138, chill: 150, frostMin: -7, evergreen: true, leafCol: '#3f6e3f', fruitS: 0.044, fruitSy: 0.95, ykg: 2.0, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.72 },
-  ume: { krone: 'etagen', n: 'Ume', baum: 'Umebaum', pl: 'Ume-Früchte', k: 'Um', col: OBSTC.ume.col, unripe: OBSTC.ume.unripe, blos: OBSTC.ume.blos, bloom: 78, chill: 500, frostMin: -15, leafCol: '#5a824a', fruitS: 0.032, fruitSy: 1.0, ykg: 2.5, sizeK: 0.2, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.65, cut: 'winter', kc: 0.85 }
+  olive: { krone: 'wolken', n: 'Olive', baum: 'Olivenbaum', pl: 'Oliven', k: 'Ol', col: OBSTC.olive.col, unripe: OBSTC.olive.unripe, blos: OBSTC.olive.blos, bloom: 148, chill: 200, chillMin: 120, frostMin: -6, evergreen: true, leafCol: TOPF.schiefer, fruitS: 0.022, fruitSy: 1.25, ykg: 1.8, sizeK: 0.1, scab: null, mon: null, wick: 'Olivenfliege', wf: 0.6, neigh: 0.45, cut: 'winter', kc: 0.65 },
+  feige: { krone: 'schalen', n: 'Feige', baum: 'Feigenbaum', pl: 'Feigen', k: 'Fi', col: OBSTC.feige.col, unripe: OBSTC.feige.unripe, blos: OBSTC.feige.blos, bloom: 132, chill: 150, chillMin: 80, frostMin: -10, leafCol: TOPF.oliv, fruitS: 0.044, fruitSy: 1.18, ykg: 2.8, sizeK: 0.2, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'winter', kc: 0.8 },
+  zitrone: { krone: 'kugel', n: 'Zitrone', baum: 'Zitronenbaum', pl: 'Zitronen', k: 'Zi', col: OBSTC.zitrone.col, unripe: OBSTC.zitrone.unripe, blos: OBSTC.zitrone.blos, bloom: 118, chill: 0, triebAb: 90, frostMin: 0, evergreen: true, leafCol: TOPF.waldgruen, fruitS: 0.048, fruitSy: 1.28, ykg: 2.4, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.7 },
+  kaki: { krone: 'schirm', n: 'Kaki', baum: 'Kakibaum', pl: 'Kakis', k: 'Ka', col: OBSTC.kaki.col, unripe: OBSTC.kaki.unripe, blos: OBSTC.kaki.blos, bloom: 150, chill: 350, chillMin: 200, frostMin: -12, leafCol: TOPF.waldgruen, fruitS: 0.048, fruitSy: 0.92, ykg: 3.1, sizeK: 0.25, scab: null, mon: null, wick: null, wf: 0, neigh: 0.85, cut: 'winter', kc: 0.85 },
+  yuzu: { krone: 'busch', n: 'Yuzu', baum: 'Yuzubaum', pl: 'Yuzus', k: 'Yz', col: OBSTC.yuzu.col, unripe: OBSTC.yuzu.unripe, blos: OBSTC.yuzu.blos, bloom: 138, chill: 150, frostMin: -7, evergreen: true, leafCol: TOPF.waldgruen, fruitS: 0.044, fruitSy: 0.95, ykg: 2.0, sizeK: 0.18, scab: null, mon: null, wick: null, wf: 0, neigh: 0.9, cut: 'ernte', kc: 0.72 },
+  ume: { krone: 'etagen', n: 'Ume', baum: 'Umebaum', pl: 'Ume-Früchte', k: 'Um', col: OBSTC.ume.col, unripe: OBSTC.ume.unripe, blos: OBSTC.ume.blos, bloom: 78, chill: 500, frostMin: -15, leafCol: TOPF.waldgruen, fruitS: 0.032, fruitSy: 1.0, ykg: 2.5, sizeK: 0.2, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.65, cut: 'winter', kc: 0.85 }
 });
 Object.keys(OBST).forEach((k) => { OBST[k] = Object.assign({}, OBSTC[k], OBST[k]); }); // Farben neuer Arten kommen aus dem Stil-Paket (farben: { obst: … })
 const OSORT = kat('OSORT', {
@@ -9635,7 +9637,7 @@ const SHEDCOVER = {
   bitumen: { n: 'Bitumenschindeln', c: SHDC.dachBitumen, run: 0.9 },
   faser: { n: 'Faserzementplatten', c: SHDC.dachFaser, run: 0.9 },
   ziegel: { n: 'Mönch- und Nonnenziegel', c: SHDC.dachZiegel, run: 0.9 },
-  ardesia: { n: 'Schiefer (Ardesia)', c: '#5c6266', run: 0.92 },
+  ardesia: { n: 'Schiefer (Ardesia)', c: TOPF.schieferblau, run: 0.92 },
   stroh: { n: 'Stroh', c: STYLE.topf.stroh, run: 0.4 },
   kawara: { n: 'Kawara-Ziegel', c: SHDC.dachKawara, run: 0.9 }
 };
@@ -20518,7 +20520,7 @@ const renderGarden = (d) => {
     h += '<div style="display:flex;flex-direction:column;gap:8px">';
     h += treeRows(d);
     h += waldKarten(d);
-    if (GARD.trees.length < 6 && baumArten().length) h += '<button class="btn ghost" data-act="addTree">+ Obstbaum pflanzen' + (treePlantTime(d) ? ' (jetzt ist Pflanzzeit)' : '') + '</button>';
+    if (GARD.trees.length < (typeof baumMax === 'function' ? baumMax() : 6) && baumArten().length) h += '<button class="btn ghost" data-act="addTree">+ Obstbaum pflanzen' + (treePlantTime(d) ? ' (jetzt ist Pflanzzeit)' : '') + '</button>';
     BEDS.forEach((b) => {
       const cr = cropsIn(b.cells, d), lt = b.cells.reduce((s, c) => s + c.rl[dI(d)], 0) / b.cells.length;
       h += '<button class="bedRow" data-act="bed" data-bed="' + b.n + '"><b>' + beetN(b) + '</b><span class="crops">' + (cr.length ? cr.map(([n, col]) => '<span><i style="background:' + col + '"></i>' + n + '</span>').join('') : 'gerade leer') + '</span><span class="yl">' + (d === tod() ? 'Ernte bis heute ' : 'Ernte bis ' + fmt(d) + (isFut(d) ? ' (Prognose) ' : ' ')) + kg(bandAt(b.cells, d)[1]) + ' kg'
@@ -20888,7 +20890,7 @@ const renderTree = (t, d) => {
   const ev = TACTS.filter((e) => e.y === st.year && (e.tr === t.id || (e.tr === 'boerse' && sortArt(e.v) === t.art))).sort((a, b) => a.d - b.d);
   if (ev.length) h += '<h3>Eingriffe ' + jahrT(st.year) + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="omX" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">×</button></li>').join('') + '</ul>';
   h += '<h3>Sorte und Unterlage</h3><div class="note"><b>' + esc(v.n) + '</b>: ' + esc(v.note) + (v.lager ? ' Lager: ' + esc(v.lager) + '.' : '') + '<br><b>' + esc(ul.n) + '</b>: ' + esc(ul.note) + ' Erste Früchte nach etwa ' + ul.ff + ' Jahren.' + ok('Überlieferung') + '</div>';
-  h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn weg" data-act="tDel">' + (tDel ? 'Wirklich roden?' : 'Baum roden') + '</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn weg" data-act="tDel">' + (tDel ? 'Wirklich fällen?' : 'Baum fällen') + '</button></div>';
   return h;
 };
 const pollBox = (t, r) => {
@@ -20945,6 +20947,7 @@ ACT.tGraft = () => { const t = treeSel(); if (t && CMD.tact('graft', t.id, { g: 
 ACT.tReiser = (el) => { const t = treeSel(); if (t && CMD.tact('reiser', t.id, { v: el.dataset.v })) toast('Edelreiser liegen kühl im Keller'); };
 ACT.tBoerse = () => { const t = treeSel(); if (t && CMD.tact('reiser', 'boerse', { v: tBv })) toast('Reiser von der Börse: ' + sortOf(t.art, tBv).n); };
 ACT.tProj = () => { tShowProj = true; renderPanel(); };
+ACT.tRinde = () => { const t = treeSel(); if (!t || typeof CMD.rinde !== 'function') return; CMD.rinde(t.id, true); figDo(treeSpot(t), 'kneel', sayV('nt_bau'), heart, 'nrinde'); toast('Latten um den Stamm: Hier knabbert keiner mehr.'); renderPanel(); };
 ACT.tDel = () => { const t = treeSel(); if (!t) return; if (!tDel) { tDel = true; renderPanel(); return; } tDel = false; CMD.removeTree(t.id); goGarden(); };
 const treeRows = (d) => GARD.trees.map((t) => { const r = TSIM[t.id]; return '<button class="bedRow" data-act="tree" data-tr="' + t.id + '"><b>' + esc(treeName(t)) + '</b><span class="crops"><span><i style="background:' + OBST[t.art].col + '"></i>' + esc(treeStage(t, d)) + '</span></span><span class="yl">' + (r ? 'Ernte ' + jahrT(st.year) + ' ' + kg(r.kg) + ' kg' + (r.kg > 0.1 ? ', ab ' + fmt(Math.min(...r.grp.map((q) => q.hw[0]))) : '') : '') + '</span></button>'; }).join('');
 let pArt = 'apfel', pV = '', pUl = '';
@@ -22351,8 +22354,9 @@ const tpBar = () => {
   placeText(p ? (p.shade.length ? 'Schatten auf ' + beetQs(p.shade) : 'Kein Schatten auf Beete') : nm + ': Platz antippen');
   $('#placeGo').hidden = !p;
 };
+const baumMax = () => Math.max(6, Math.min(18, Math.round((GARD.lawn.w * GARD.lawn.d) / 10)));
 const treePlaceStart = (art, v, ul) => {
-  if (GARD.trees.filter((t) => !t.alt).length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
+  if (GARD.trees.filter((t) => !t.alt).length >= baumMax()) { toast('Im Garten ist Platz für höchstens ' + baumMax() + ' Obstbäume.'); return; }
   treePlace = { art, v, ul: ul || ulOf(art).id, pick: null };
   if (!treeSpots(art, treePlace.ul).length) { treePlace = null; toast('Für diesen Baum ist kein Platz mehr frei.'); return; }
   if (st.lvl !== 'garden' || treeSel()) goGarden();
@@ -22377,7 +22381,7 @@ const treePlaceGo = () => {
 const czUl = (k) => OUL[k].slice().sort((a, b) => a.H - b.H).find((u) => u.H >= 3) || OUL[k][0];
 const treeChoose = () => {
   if (!baumArten().length) return;
-  if (GARD.trees.filter((t) => !t.alt).length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
+  if (GARD.trees.filter((t) => !t.alt).length >= baumMax()) { toast('Im Garten ist Platz für höchstens ' + baumMax() + ' Obstbäume.'); return; }
   const cz = isCozy();
   const draw = (focus) => {
     if (!baumArten().includes(pArt)) { pArt = baumArten()[0]; pV = pUl = ''; } // der Vorschlag muss es in dieser Region geben
@@ -22771,7 +22775,7 @@ const ernteWahl = (k, kg0) => {
   const hi = isErb ? 'samen' : hasCook ? 'koch' : 'korb';
   opts.push(['korb', 'Korb', () => {}]);
   if (hasCook) opts.push(['koch', 'Kochen', () => (typeof tischDialog === 'function' && tischAn() ? tischDialog() : typeof rcpDialog === 'function' ? rcpDialog(hasCook[0]) : naturBuch('rezepte'))]);
-  if (REG.haltbar && typeof haltDialog === 'function') opts.push(['halt', 'Haltbar', () => haltDialog()]);
+  if (REG.haltbar && typeof haltDialog === 'function' && (REG.haltbar.sachen || []).some((s) => s.k === k)) opts.push(['halt', 'Haltbar', () => haltDialog(k)]);
   if (typeof sortenAn === 'function' && sortenAn() && typeof samDialog === 'function') opts.push(['samen', 'Samen', () => samDialog()]);
   if (opts.length < 2) return;
   ewEl = document.createElement('div'); ewEl.id = 'ernteWahl'; ewEl.setAttribute('role', 'status');
@@ -23255,7 +23259,7 @@ OBJX.push({
   def: () => {
     const o = GARD.dog, d = today(), hole = SIM && SIM.dog ? SIM.dog.find((e) => e.d <= d && d - e.d < 10) : null, fresh = dogFresh(d), mk = SIM && SIM.mark ? SIM.mark.find((e) => d - e.d <= 1 && d >= e.d && !actsOf('water', e.b, st.year).some((w) => w.d >= e.d)) : null;
     return { t: o.n, i: (hole ? 'Hat in ' + beetQ(hole.b) + ' ein Loch gebuddelt. ' : '') + (fresh ? 'Im Rasen ist ein frischer Fleck: gleich nachgießen, dann wird er nicht gelb. ' : '') + (mk ? 'Hat in ' + beetQ(mk.b) + ' eine Pflanze markiert: abspülen, sonst werden die Spitzen braun. ' : '') + (GARD.dogCorner ? 'Gräbt in seiner Buddelecke.' : 'Ohne Buddelecke gräbt er ab und zu im Beet.'),
-      a: [['dpet', 'Streicheln', true], ['dcall', 'Rufen', true], pflegeKnopf('hund', 'dpfl'), ['dset', 'Einstellen', true], fresh ? ['drinse', 'Fleck nachgießen', true] : null, mk ? ['dwash', 'Pflanze abspülen', true] : null, !GARD.dogCorner ? ['dcorner', 'Buddelecke anlegen', true] : null].filter(Boolean) };
+      a: [['dpet', 'Streicheln', true], ['dcall', 'Rufen', true], pflegeKnopf('hund', 'dpfl'), ['dset', 'Name und Aussehen', true], fresh ? ['drinse', 'Fleck nachgießen', true] : null, mk ? ['dwash', 'Pflanze abspülen', true] : null, !GARD.dogCorner ? ['dcorner', 'Buddelecke anlegen', true] : null].filter(Boolean) };
   },
   run: (a) => {
     objClose();
@@ -23271,7 +23275,7 @@ OBJX.push({
 const schauTier = (m) => { if (m === DOG.m) popAt(DOG.x, 0.4, DOG.z, '<b class="wuff">Wuff!</b>'); const i = PCAT.findIndex((P) => P.m === m); if (i >= 0) popAt(m.position.x, 0.35, m.position.z, heart); };
 OBJX.push({
   k: 'tort', mesh: () => TORT.m,
-  def: () => { const o = ownTort(); return o && { t: o.n + ' · Landschildkröte', i: o.n + ' lässt sich Zeit. Sie mag Sonne, Löwenzahn und Salatblätter; im Winter schläft sie eingegraben.', a: [['tsalat', 'Salatblatt geben', true], ['tpet', 'Panzer kraulen', true], pflegeKnopf('schildkroete', 'tpfl'), ['tset', 'Einstellen', true]].filter(Boolean) }; },
+  def: () => { const o = ownTort(); return o && { t: o.n + ' · Landschildkröte', i: o.n + ' lässt sich Zeit. Sie mag Sonne, Löwenzahn und Salatblätter; im Winter schläft sie eingegraben.', a: [['tsalat', 'Salatblatt geben', true], ['tpet', 'Panzer kraulen', true], pflegeKnopf('schildkroete', 'tpfl'), ['tset', 'Name ändern', true]].filter(Boolean) }; },
   run: (a) => { objClose(); if (a === 'tset') tierDialog(ownTort().sp); else if (a === 'tpfl') pflegeTun('schildkroete'); else petTort(a === 'tsalat'); }
 });
 OBJX.push({
@@ -23283,7 +23287,7 @@ OBJX.push({
   k: 'pcat' + i, mesh: () => (PCAT[i] ? PCAT[i].m : null),
   def: () => {
     const p = ownCats()[i], d = today(), dug = SIM && SIM.cat ? SIM.cat.find((e) => e.own === i + 1 && e.d === d) : null; if (!p) return null;
-    return { t: p.n + ' · eigene Katze', i: p.n + ' wohnt hier, streift herum und sonnt sich. Nachbarskatzen kommen dadurch etwas seltener.' + (dug ? ' Heute hat sie in ' + beetQ(dug.b) + ' gescharrt.' : ''), a: [['ppet', 'Streicheln', true], ['pcall', 'Rufen', true], i ? null : pflegeKnopf('katze', 'ppfl'), ['pset', 'Einstellen', true]].filter(Boolean) };
+    return { t: p.n + ' · eigene Katze', i: p.n + ' wohnt hier, streift herum und sonnt sich. Nachbarskatzen kommen dadurch etwas seltener.' + (dug ? ' Heute hat sie in ' + beetQ(dug.b) + ' gescharrt.' : ''), a: [['ppet', 'Streicheln', true], ['pcall', 'Rufen', true], i ? null : pflegeKnopf('katze', 'ppfl'), ['pset', 'Name und Aussehen', true]].filter(Boolean) };
   },
   run: (a) => { objClose(); if (a === 'pset') tierDialog('katze', i); if (a === 'ppfl') pflegeTun('katze'); if (a === 'ppet') { petOwnCat(i); toast('Prrr.'); } if (a === 'pcall') { callOwnCat(i); toast(ownCats()[i].n + ' kommt angelaufen.'); } }
 }));
@@ -23328,7 +23332,7 @@ const flyTex = (f) => hiTex(48, 32, (g) => {
 });
 const PTEX = {}; const ptex = (k, mk) => PTEX[k] || (PTEX[k] = mk());
 POND3.forEach((T) => { T.frog = mkFlat(0.16, 0.12); T.flies = [mkFlat(0.14, 0.09), mkFlat(0.14, 0.09)]; });
-const pondRipple = (x, z, big, p) => { p = p || GARD.pond; const T = teichPlatz(teichId(p)); if (!T.G) return; const m = new THREE.Mesh(TPG.ring, T.rm); m.rotation.x = -Math.PI / 2; m.position.set(x - p.x, 0.017, z - p.z); m.userData.t0 = performance.now(); m.userData.big = big ? 1.6 : 1; m.renderOrder = 3; T.G.add(m); T.rip.push(m); };
+const pondRipple = (x, z, big, p) => { p = p || GARD.pond; const T = teichPlatz(teichId(p)); if (!T.G) return; const [w, dd] = pondWD(p), lx = x - p.x, lz = z - p.z, e = Math.hypot(lx / (w * 0.5 || 1), lz / (dd * 0.5 || 1)), maxR = Math.max(0.03, (1 - Math.min(0.95, e)) * Math.min(w, dd) * 0.45); const m = new THREE.Mesh(TPG.ring, T.rm); m.rotation.x = -Math.PI / 2; m.position.set(lx, 0.017, lz); m.userData.t0 = performance.now(); m.userData.big = big ? 1.6 : 1; m.userData.maxR = maxR; m.renderOrder = 3; T.G.add(m); T.rip.push(m); };
 const pondWarm = (d) => WX.tmax[d] > 12 && d > seas('teichWarmVon') && d < seas('teichWarmBis');
 const animPond = (t, dt) => {
   const ts = teiche();
@@ -23352,7 +23356,7 @@ const animTeich = (T, p, nr, t, dt) => {
     const dx = tx - m.position.x, dz = tz - m.position.z, L = Math.hypot(dx, dz) || 1, sp = (T.feedAt && t < T.feedT ? 0.18 : F.v) * dt * (REDUCE ? 0.3 : 1);
     if (L > 0.03) { m.position.x += dx / L * Math.min(sp, L); m.position.z += dz / L * Math.min(sp, L); m.rotation.z = -Math.atan2(dz, dx); }
     const ex = m.position.x / (w * 0.4), ez = m.position.z / (dd * 0.4), e = Math.hypot(ex, ez); if (e > 1) { m.position.x /= e; m.position.z /= e; F.a += Math.PI * 0.7; } });
-  T.rip = T.rip.filter((m) => { const k = (t - m.userData.t0) / 1400; if (k > 1) { T.G.remove(m); return false; } m.scale.setScalar(0.03 + 0.16 * k * m.userData.big); T.rm.opacity = 0.6 * (1 - k); return true; });
+  T.rip = T.rip.filter((m) => { const k = (t - m.userData.t0) / 1400; if (k > 1) { T.G.remove(m); return false; } const rMax = m.userData.maxR || Math.min(w, dd) * 0.35; m.scale.setScalar(Math.min(rMax, 0.03 + 0.16 * k * m.userData.big)); T.rm.opacity = 0.6 * (1 - k); return true; });
   if (!REDUCE && !ice && Math.random() < dt * (WX.rain[q] > 1 ? 2.5 : 0.25)) pondRipple(p.x + (Math.random() - 0.5) * w * 0.6, p.z + (Math.random() - 0.5) * dd * 0.6, false, p);
   const amph = pondAmph(d, p), pondFrog = T.frog, frog = amph > 0.2 && pondWarm(q) && isCozy();
   if (frog) { const a = 2.2 + 0.25 * Math.sin(d), fx = p.x + Math.cos(a) * (w / 2 + 0.04), fz = p.z + Math.sin(a) * (dd / 2 + 0.04), cyc = (t / 1000 + d * 7 + nr * 5) % 16;
@@ -23742,8 +23746,8 @@ if (REGEN_SCHLEIER) stageEl.insertBefore(rainWash, bgHills ? bgHills.nextSibling
 const eveSky = document.createElement('div'); eveSky.id = 'eveSky';
 if (ABEND_DEKO) {
   let s = 1337, r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, stars = '';
-  for (let i = 0; i < 42; i++) { const x = (20 + r() * 960).toFixed(1), y = (12 + r() * 210).toFixed(1), rr = (0.9 + r() * 1.6).toFixed(1), op = (0.4 + r() * 0.5).toFixed(2); stars += '<circle cx="' + x + '" cy="' + y + '" r="' + rr + '" fill="#f6ecd1" opacity="' + op + '"/>'; }
-  eveSky.innerHTML = '<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + stars + '<circle cx="650" cy="88" r="44" fill="#f6ecd1" opacity=".13"/><circle cx="650" cy="88" r="22" fill="#f6ecd1" opacity=".94"/></svg>';
+  for (let i = 0; i < 42; i++) { const x = (20 + r() * 960).toFixed(1), y = (12 + r() * 210).toFixed(1), rr = (0.9 + r() * 1.6).toFixed(1), op = (0.4 + r() * 0.5).toFixed(2); stars += '<circle cx="' + x + '" cy="' + y + '" r="' + rr + '" fill="' + TOPF.papier + '" opacity="' + op + '"/>'; }
+  eveSky.innerHTML = '<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + stars + '<circle cx="650" cy="88" r="44" fill="' + TOPF.papier + '" opacity=".13"/><circle cx="650" cy="88" r="22" fill="' + TOPF.papier + '" opacity=".94"/></svg>';
 }
 const polarG = (() => { const P = (REG.scene || {}).polarlicht, svg = eveSky.querySelector('svg'); if (!P || !svg) return null;
   const band = (y, h, w, f) => { let o = ''; for (let x = -10; x < 1010; x += 9) { const q = y + Math.sin(x / 120 + w) * 34 + Math.sin(x / 47 + w * 2) * 10, l = h * (0.7 + 0.3 * Math.sin(x / 38 + w * 3) + 0.14 * Math.sin(x / 9)); o += '<rect x="' + x + '" y="' + (q - l).toFixed(1) + '" width="12" height="' + l.toFixed(1) + '" fill="url(#' + f + ')" opacity="' + (0.5 + 0.35 * Math.sin(x / 83 + w * 5)).toFixed(2) + '"/>'; } return o; };
@@ -23772,7 +23776,7 @@ const glowTex = (() => { const c = document.createElement('canvas'); c.width = c
 const winGlowSp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: MOESC.lichtWarm, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
 winGlowSp.scale.setScalar(0.95); scene.add(winGlowSp);
 const fireflies = ABEND_DEKO ? Array.from({ length: 14 }, (_, i) => {
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: '#ffe57f', blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: TOPF.stroh, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 }));
   sp.scale.setScalar(0.11 + (i % 3) * 0.03);
   sp.userData = { u: (i * 0.618) % 1, v: (i * 0.381 + 0.17) % 1, h: 0.25 + (i % 5) * 0.18, ph: i * 1.7, sp: 0.7 + (i % 4) * 0.25 };
   sp.visible = false; scene.add(sp); return sp;
@@ -24275,6 +24279,7 @@ let kennQ = 0;
 new MutationObserver(() => { if (kennQ || (st.tut == null && !document.querySelector('.gesperrt,.kennZeig'))) return; kennQ = requestAnimationFrame(() => { kennQ = 0; kennApply(); }); }).observe(document.body, { childList: true, subtree: true });
 const freshDay = () => (REG.jahrAb && REG.jahrAb !== 1 ? 10 : 80);
 const tutBegin = (fresh) => {
+  if (stufeOf() !== 'cozy') setStufe('cozy', true);
   if (fresh) { const fd = freshDay(); CMD.fresh(); st.day = fd; st.seen = fd; lastDay = fd; lbls.forEach((el, n) => { const b = BEDS[n]; if (b) el.innerHTML = beetN(b); }); }
   st.tut = tutAt(0, fresh ? 'fresh' : undefined); st.t0 = [st.year, Math.floor(st.day)]; tutB = null; tutTxt = ''; czSkip = null; setSpeed(0);
   if (st.lvl !== 'garden') goGarden();
@@ -24312,15 +24317,15 @@ const bauenItems = () => {
       GIBT.speicher && darf('tonne2') && !tankMass().frei && [GARD.tank2 ? regLbl('tank2Del', 'Zweite Regentonne abbauen') : regLbl('tank2Add', 'Zweite Regentonne aufstellen'), 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Steht. Jetzt kommt doppelt so viel Regen zusammen.' : 'Abgebaut.'); })]
     ].filter(Boolean)],
     ['Bäume & Natur', [
-      darf('baeume') && GARD.trees.length < 6 && baumArten().length ? ['Obstbaum pflanzen', GARD.trees.length + ' von 6 Bäumen · ' + (treePlantTime(d) ? 'jetzt ist Pflanzzeit' : 'Standort frei wählen'), run(() => treeChoose())] : null,
+      darf('baeume') && GARD.trees.length < (typeof baumMax === 'function' ? baumMax() : 6) && baumArten().length ? ['Obstbaum pflanzen', GARD.trees.length + ' von ' + (typeof baumMax === 'function' ? baumMax() : 6) + ' Bäumen · ' + (treePlantTime(d) ? 'jetzt ist Pflanzzeit' : 'Standort frei wählen'), run(() => treeChoose())] : null,
       darf('baeume') && waldArten().length ? ['Baum ohne Obst pflanzen', waldListe().length ? waldListe().length + ' von ' + WALDMAX + ' Bäumen' : 'Schatten, Laub und Tiere: ' + waldArten().slice(0, 3).map(waldName).join(', '), run(() => waldDialog())] : null,
       darf('baeume') && GIBT.hecken && (GARD.hedges || []).length < 4 ? ['Hecke pflanzen', 'Windschutz, Lebensraum und Laub', run(() => hedgeDialog())] : null,
       teiche().length < TEICHMAX && GIBT.teich && darf('teich') ? [GARD.pond ? 'Weiteren Teich anlegen' : 'Teich anlegen', GARD.pond ? teiche().length + ' von ' + TEICHMAX + ' · Frösche und Goldfische vertragen sich nur in getrennten Teichen' : 'Frösche, Libellen und kühles Mikroklima', run(() => pondDialog())] : null,
       STR ? ['Samenbombe werfen', bombNein(d) || 'Blumen für den kahlen Streifen am Zaun, sie locken Bestäuber an', run(() => bombWerfen()), !!bombNein(d)] : null,
       !GARD.bath ? ['Wasserschale aufstellen', 'Tränke für Vögel und Insekten', run(() => bathPlaceStart())] : null,
-      GIBT.igel && darf('natur') && !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => CMD.pile())] : null,
-      !GARD.nest && GIBT.nest && darf('natur') ? ['Nistkasten aufhängen', 'Für ' + rolePl('laus') + ' gegen Raupen und Blattläuse', run(() => (GARD.ups && GARD.ups.bench && OBJRUN.craftNest && !GARD.build ? OBJRUN.craftNest() : CMD.nest()))] : null,
-      !GARD.feeder ? GIBT.futterhaus && darf('natur') && ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => CMD.feeder())] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => CMD.feed())] : null),
+      GIBT.igel && darf('natur') && !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => { CMD.pile(); toast('Laubhaufen im Garten angelegt.'); if (GARD.pile && isCozy()) figDo(GARD.pile, 'kneel', null, heart); })] : null,
+      !GARD.nest && GIBT.nest && darf('natur') ? ['Nistkasten aufhängen', 'Für ' + rolePl('laus') + ' gegen Raupen und Blattläuse', run(() => { if (GARD.ups && GARD.ups.bench && OBJRUN.craftNest && !GARD.build) { OBJRUN.craftNest(); return; } CMD.nest(); const t = typeof nestTree === 'function' ? nestTree() : null; toast(t ? 'Nistkasten am ' + OBST[t.art].baum + ' aufgehängt.' : 'Nistkasten aufgehängt.'); if (isCozy() && t) figDo(treeSpot(t), 'reach', null, heart); })] : null,
+      !GARD.feeder ? GIBT.futterhaus && darf('natur') && ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => { CMD.feeder(); toast('Futterhaus aufgehängt.'); if (GARD.feeder && isCozy()) figDo(GARD.feeder, 'reach', null, heart); })] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => { CMD.feed(); toast('Futterhaus nachgefüllt.'); if (GARD.feeder && isCozy()) figDo(GARD.feeder, 'reach', null, heart); })] : null),
       !GARD.scare && darf('natur') ? ['Vogelscheuche aufstellen', GIBT.nest ? 'Schützt reife Erdbeeren vor Vögeln' : 'Hält Vögel von der reifen Ernte fern', run(() => (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) && OBJRUN.craftScare && !GARD.build ? OBJRUN.craftScare() : scarePlaceStart()))] : null
     ].filter(Boolean)],
     nutzArten().length && darf('nutz') ? ['Nutztiere', nutzItems(run)] : null,
@@ -24343,7 +24348,7 @@ const bauenItems = () => {
       dekoList().length ? ['Aufgestelltes ansehen', dekoList().length + ' von ' + DEKO_MAX + ' Teilen stehen im Garten, hier auch abbauen', run(() => dekoDialog())] : null,
       hasLawn() && !FIG.mow ? [WTXT().tun, WTXT().info, run(() => { startMow(); })] : null
     ].filter(Boolean))],
-    fehltHier().length ? ['Gibt es hier nicht', fehltHier().map(([n, t]) => [n, 'Gesperrt: ' + t, () => {}, true])] : null
+    null
   ].filter(Boolean);
 };
 let bauFil0 = '', bauSuch0 = '', bauSecs = [];
@@ -24442,10 +24447,10 @@ const TOPFN = { waldgruen: 'Waldgrün', maigruen: 'Maigrün', blattgruen: 'Blatt
 const topfName = (n) => TOPFN[n] || n[0].toUpperCase() + n.slice(1);
 const darstSwatches = (n) => {
   if (n === 'region') return FARBEN.abstrakt.farben.filter((x) => x !== 'papier' && x !== 'tinte').map((x) => STYLE.topf[x]); // ihre auffälligsten Farben
-  if (n === 'standard') return ['#d98d96', '#f2e4c2', '#1c1716', '#3d862c'];
+  if (n === 'standard') return [TOPF.altrosa, TOPF.papier, TOPF.tinte, TOPF.waldgruen];
   const p = STYLE.labor && STYLE.labor[n];
   if (p && Array.isArray(p.farben) && p.farben.length) return p.farben.slice(0, 4).map((f) => f.farbe || f).filter(Boolean);
-  return ['#ede5d4', '#1c1716', '#3d862c', '#c84429'];
+  return [TOPF.papier, TOPF.tinte, TOPF.waldgruen, TOPF.terrakotta];
 };
 const darstLabel = (n) => (n === 'region' ? REG.n : n === 'standard' ? 'Standard' : n.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()));
 const darstTechnik = () => {
@@ -25548,15 +25553,16 @@ const haltTick = () => {
   if (neu) save();
 };
 const haltStand = (e) => { const s = haltDef(e.id), f = Math.max(0, Math.min(1, e.p / s.tage)); return haltT(s).stand[f < 0.35 ? 0 : f < 0.75 ? 1 : 2]; };
-const haltDialog = () => {
+const haltDialog = (focusK) => {
   if (!REG.haltbar) return;
   const H = REG.haltbar, d = Math.floor(st.day), an = st.darre || [];
+  const sachen = focusK ? H.sachen.slice().sort((a, b) => (b.k === focusK ? 1 : 0) - (a.k === focusK ? 1 : 0)) : H.sachen;
   modal('<div class="kicker">Vorrat</div><h2 id="dlgT">' + esc(H.n) + '</h2>' + (vorratAn() ? vorratKopf() : '') + '<div class="note">' + esc(H.t) + '</div>'
     + an.filter((e, i) => an.findIndex((q) => q.id === e.id) === i).map((e0) => { const s = haltDef(e0.id), L = an.filter((q) => q.id === e0.id).sort((a, b) => b.p - a.p), e = L[0]; return '<div class="act"><p><b>' + esc(s.n) + (L.length > 1 ? ', ' + L.length + ' Ladungen' : '') + '</b><br>' + (L.length > 1 ? 'Die älteste ' : '') + haltStand(e) + (e.s ? ', seit ' + e.s + (e.s === 1 ? ' Tag' : ' Tagen') : ', seit heute') + '. ' + haltT(s).dauer(s.tage).replace(/^./, (c) => c.toUpperCase()) + '.' + '</p></div>'; }).join('')
-    + '<div class="dekoGrid">' + H.sachen.map((s) => { const w = haltWarum(s, d), n = st.glas[s.id] || 0; return '<div class="dekoCard artCard' + '"><div><b>' + esc(s.n) + '</b><small>' + esc(s.t) + ' ' + (s.k ? kg(s.kg) + ' kg ' + nmK(s.k) + ', ' + haltT(s).dauer(s.tage) : haltT(s).dauer(s.tage).replace(/^./, (c) => c.toUpperCase())) + (s.mahl && vorratAn() ? ', reicht ' + s.mahl + ' Wintertage' : '') + '.' + (n ? ' Im Vorrat: ' + n + (n > 1 ? ' Portionen.' : ' Portion.') : '')+ '</small>' + (w ? '<div class="haltW">' + esc(w) + '</div>' : '') + '</div><button class="btn" data-halt="' + s.id + '"' + (w ? ' aria-disabled="true"' : '') + '>' + haltT(s).knopf + '</button></div>'; }).join('') + '</div>' + (vorratAn() ? platzTeil() : ''),
+    + '<div class="dekoGrid">' + sachen.map((s) => { const w = haltWarum(s, d), n = st.glas[s.id] || 0, hi = focusK && s.k === focusK; return '<div class="dekoCard artCard' + (hi ? ' sel' : '') + '"><div><b>' + esc(s.n) + '</b><small>' + esc(s.t) + ' ' + (s.k ? kg(s.kg) + ' kg ' + nmK(s.k) + ', ' + haltT(s).dauer(s.tage) : haltT(s).dauer(s.tage).replace(/^./, (c) => c.toUpperCase())) + (s.mahl && vorratAn() ? ', reicht ' + s.mahl + ' Wintertage' : '') + '.' + (n ? ' Im Vorrat: ' + n + (n > 1 ? ' Portionen.' : ' Portion.') : '')+ '</small>' + (w ? '<div class="haltW">' + esc(w) + '</div>' : '') + '</div><button class="btn" data-halt="' + s.id + '"' + (w ? ' aria-disabled="true"' : '') + '>' + haltT(s).knopf + '</button></div>'; }).join('') + '</div>' + (vorratAn() ? platzTeil() : ''),
     (el) => { if (vorratAn()) platzKnoepfe(el); el.querySelectorAll('[data-halt]').forEach((q) => { q.onclick = () => { const s = haltDef(q.dataset.halt), w = haltWarum(s, today());
       if (w) { const z = q.closest('.dekoCard').querySelector('.haltW'); z.classList.remove('hin'); void z.offsetWidth; z.classList.add('hin'); z.setAttribute('role', 'status'); return; } // Grund aufleuchten lassen
-      if (!CMD.trocknen(s.id)) return; haltDialog(); figDo(s.art === 'erde' && brotOrt() ? { x: brotOrt().x, z: brotOrt().z + 0.5 } : shedVorn(), s.art === 'erde' ? 'kneel' : 'basket', s.say, heart); toast(s.n + ': ' + haltT(s).jetzt); renderPanel(); }; }); });
+      if (!CMD.trocknen(s.id)) return; haltDialog(focusK); figDo(s.art === 'erde' && brotOrt() ? { x: brotOrt().x, z: brotOrt().z + 0.5 } : shedVorn(), s.art === 'erde' ? 'kneel' : 'basket', s.say, heart); toast(s.n + ': ' + haltT(s).jetzt); renderPanel(); }; }); });
 };
 const haltActs = () => (REG.haltbar ? [['trocknen', REG.haltbar.n, true]] : []);
 OBJRUN.trocknen = ACT.trocknen = () => haltDialog();
@@ -25825,7 +25831,8 @@ const nutzRundeZeigen = () => {
   const got = nutzRunde(); if (!got) return; const L = nutzGot(got);
   toast(L.length ? 'Stallrunde: ' + listK(L) + ' geholt, alle sind versorgt.' : 'Stallrunde: Alle haben frisches Futter und Wasser.');
   if (!isCozy()) return;
-  nutzRunden().filter((o) => !(NUTZ[o.k].ruht && NUTZ[o.k].ruht(o, today()))).forEach((o, i) => { const T = nTor(o), a = [{ x: T.x, z: T.z }, i ? 'kneel' : 'basket', i ? null : got.ei || got.putenei ? sayV('nt_ei') : sayV('nt_runde'), heart, 'nrunde']; if (figRec || !i) figDo(...a); else rgQ.push(a); });
+  const akt = nutzRunden().filter((o) => !(NUTZ[o.k].ruht && NUTZ[o.k].ruht(o, today()))), eiI = akt.findIndex((o) => (got.ei && (o.k === 'huhn' || o.k === 'ente')) || (got.putenei && o.k === 'pute'));
+  akt.forEach((o, i) => { const T = nTor(o), hatEi = i === eiI, line = hatEi ? sayV('nt_ei') : i === 0 && eiI < 0 ? sayV('nt_runde') : null, a = [{ x: T.x, z: T.z }, hatEi ? 'basket' : 'kneel', line, heart, 'nrunde']; if (figRec || !i) figDo(...a); else rgQ.push(a); });
 };
 const nutzFuell = (d0, d1) => { // eine Runde alle drei Tage von d0 bis d1, dazu die festen Termine der Arten
   let n = nutzAuto(d0, d1); const L = nutzRunden(); if (!L.length) return n; const an = Math.min(...L.map((o) => (o.y === st.year ? o.d : o.y < st.year ? 1 : 999))); let last = Math.max(an, ...nutzTage('nrunde', 'alle').filter((q) => q <= d0), 1);
@@ -28780,10 +28787,15 @@ const TISCHE = ['metalltisch', 'kabelrolle'];
 const SITZBANK = ['holzbank', 'gelbebank'], SEATH = { get holzbank() { return bankArt().h; }, gelbebank: 0.48, stuhl: 0.46 }, SEATHIP = 0.42; // Oberkante der Sitzfläche; Gesäß über den Füßen im Bild „sit“
 const seatDir = (dk) => { const a = (dk.r || 0) * Math.PI / 2; return [Math.sin(a), Math.cos(a)]; };
 const seatOf = (dk) => {
-  const [fx, fz] = seatDir(dk), bk = SITZBANK.includes(dk.k), sh = bk ? SEATH[dk.k] : SEATH.stuhl, vor = dk.k === 'gelbebank' ? 0.05 : 0.16; // schmales Brett: weiter hinten sitzen
-  buildGrid(); const q = nearestFree(dk.x + fx * 0.7, dk.z + fz * 0.7); if (q < 0) return null;
-  const [ax, az] = gPos(q); if ((ax - dk.x) * fx + (az - dk.z) * fz < 0.15 || Math.hypot(ax - dk.x, az - dk.z) > 1.25) return null;
-  return { x: dk.x + fx * vor, z: dk.z + fz * vor, y: Math.max(0, sh - SEATHIP) + Math.max(0, (dk.y || 0) - terraceY(dk.x, dk.z)), h: sh, fx, fz, ax, az };
+  const [fx0, fz0] = seatDir(dk), bk = SITZBANK.includes(dk.k), sh = bk ? SEATH[dk.k] : SEATH.stuhl, vor = dk.k === 'gelbebank' ? 0.05 : 0.16; // schmales Brett: weiter hinten sitzen
+  const beide = dk.k === 'gelbebank' || (dk.k === 'holzbank' && (typeof bankArt === 'function' && (bankArt().form === 'stein' || bankArt().form === 'flach')));
+  buildGrid();
+  for (const sgn of beide ? [1, -1] : [1]) {
+    const fx = fx0 * sgn, fz = fz0 * sgn, q = nearestFree(dk.x + fx * 0.7, dk.z + fz * 0.7); if (q < 0) continue;
+    const [ax, az] = gPos(q); if ((ax - dk.x) * fx + (az - dk.z) * fz < 0.15 || Math.hypot(ax - dk.x, az - dk.z) > 1.25) continue;
+    return { x: dk.x + fx * vor, z: dk.z + fz * vor, y: Math.max(0, sh - SEATHIP) + Math.max(0, (dk.y || 0) - terraceY(dk.x, dk.z)), h: sh, fx, fz, ax, az };
+  }
+  return null;
 };
 const tableAt = (tables, dk) => { const t = tables.slice().sort((u, v) => Math.hypot(u.x - dk.x, u.z - dk.z) - Math.hypot(v.x - dk.x, v.z - dk.z))[0]; return t && Math.hypot(t.x - dk.x, t.z - dk.z) < 2.2 ? t : null; };
 const seatSpot = (k, dk, s, t) => {
@@ -29163,9 +29175,10 @@ const WASSER = {
   bach: () => { if (!GEL.bach || (wxNow.cover > 0.1)) return null; const z = LAWN.z + LAWN.d / 2 - 1.1, zz = Math.abs(z - wegZ()) < 1 ? wegZ() - 1.3 : z, x = bachX(zz); return { x, z: zz, ax: x - BACHZ, az: zz, y: -0.2, pose: 'scrape', bade: true, ms: 8000, tropf: 'spritz' }; },
   tonne: () => { if (!GIBT.speicher || SIM.tank[dI(st.day)] < 20) return null; const p = tankVor(); return { ax: p.x, az: p.z, pose: 'kneel', ms: 3200, tropf: 'spritz', look: BARREL }; }
 };
+WASSER.teich = () => { const p = GARD.pond; if (!p || wxNow.cover > 0.1 || WX.tmax[dI(st.day)] < 0) return null; const [w, dd] = pondWD(p); return { x: p.x, z: p.z, ax: p.x, az: p.z + dd / 2 + 0.4, y: -0.22, pose: 'scrape', bade: true, ms: 8000, tropf: 'spritz', look: p }; };
 WASSER.kanal = () => { if (!KAN) return null; const K = kanalPlan(), S = K.stege, i = S.length > 2 ? 1 : 0, x = S.length > 1 ? (S[i].x + S[i + 1].x) / 2 : S[0].x - 1.2; return { x, z: K.u + 0.5, ax: x, az: K.u - 0.4, y: -0.62, pose: 'scrape', bade: true, ms: 9000, tropf: 'spritz' }; };
 WASSER.dampf = () => { const o = dampfOrt(); return o && kaltJetzt() ? { x: o.x, z: o.z, ax: o.ax, az: o.az, y: 0, pose: 'sit', weg: true, ms: 12000, tropf: '' } : null; };
-const WASSERSATZ = { kanal: 'baden', dampf: 'dampf', dusche: 'dusche', bach: 'baden', tonne: 'abkuehl' };
+const WASSERSATZ = { teich: 'baden', kanal: 'baden', dampf: 'dampf', dusche: 'dusche', bach: 'baden', tonne: 'abkuehl' };
 const TROPF = [], tropfG = new THREE.Group(); scene.add(tropfG);
 const tropfTick = (t, art, x, y, z) => {
   if (!TROPF.length) { if (!art) return; const g = new THREE.SphereGeometry(0.026, 6, 5), m = new THREE.MeshBasicMaterial({ color: STYLE.c('regen') }); for (let i = 0; i < 22; i++) { const q = new THREE.Mesh(g, m); tropfG.add(q); TROPF.push(q); } }
@@ -29188,7 +29201,7 @@ const insWasser = (k) => {
   if (k === 'topf') goal('gh_topf'); if (k === 'dampf') goal('dampfbad'); if (k === 'kanal') goal('kanalbad');
   SPASS.ort = o; SPASS.weiter = null; FIG.look = o.look || null; return true;
 };
-const spassMenue = () => [schneeDa() && !smDa() ? ['schneemann', 'Schneemann bauen', true] : null].concat(WASSER.topf && WASSER.topf() ? [['topf', 'Im heißen Topf baden', true]] : []).concat(WASSER.dampf() ? [['dampf', 'Ins Dampfbad gehen', true]] : []).concat(heissJetzt(20) ? [['kanal', 'Im Kanal baden'], ['dusche', 'Duschen'], ['bach', 'Im Bach baden'], ['tonne', 'Am Regenspeicher abkühlen'], ['hydrant', 'Unter dem Hydranten abkühlen']].filter(([k]) => WASSER[k] && WASSER[k]()).map((q) => q.concat(true)) : []).filter(Boolean);
+const spassMenue = () => [schneeDa() && !smDa() ? ['schneemann', 'Schneemann bauen', true] : null].concat(WASSER.topf && WASSER.topf() ? [['topf', 'Im heißen Topf baden', true]] : []).concat(WASSER.dampf() ? [['dampf', 'Ins Dampfbad gehen', true]] : []).concat([['teich', 'Im Teich baden'], ['kanal', 'Im Kanal baden'], ['dusche', 'Duschen'], ['bach', 'Im Bach baden'], ['tonne', 'Am Regenspeicher abkühlen'], ['hydrant', 'Unter dem Hydranten abkühlen']].filter(([k]) => WASSER[k] && WASSER[k]()).map((q) => q.concat(true))).filter(Boolean);
 CMD.spass = (k) => { if (st.speed >= 1) setSpeed(0.05); if (st.lvl !== 'garden') goGarden(); if (RAST.on) rastEnd(performance.now()); return k === 'schneemann' ? baueSchneemann() : insWasser(k); };
 const spassAuto = (t) => {
   const S = SPASS; if (S.k || t < S.next || !rastOk(t) || RAST.on || st.tut != null || FIG.carry || t - FIG.idle < 4500) return false; S.next = t + 6000;
@@ -29538,7 +29551,7 @@ const kurzGarten = () => {
   if (st.tut != null && !['ernten', 'kompost'].includes(tutS().k)) return ''; // im Tutorial nur, wenn es gerade darum geht
   const T = czTasks(Math.floor(st.day)), V = st.hilf && GARD.vorh && GARD.vorh.frage, n = T.length + (V ? 1 : 0); if (!n) return '';
   const t = T[0], knopf = V ? tunKnopf('Ansehen', 'data-act="kurzAuf"') : tunKnopf(t.btn, 'data-act="czDo" data-a="' + esc(t.act || '') + '" data-k="' + esc(t.key) + '"');
-  return '<div class="kzA"><button class="kzT" data-act="kurzAuf">' + moodSVG(V ? 'ok' : t.icon, 30) + '<span>' + esc(V ? figN() + ' schlägt vor: ' + vorhN(V) : t.line) + '</span></button>' + knopf + (n > 1 ? '<button class="kzN" data-act="kurzAuf" aria-label="Alle ' + n + ' Aufgaben zeigen">+' + (n - 1) + '</button>' : '') + '</div>';
+  return '<div class="kzA"><button class="kzT" data-act="kurzAuf">' + moodSVG(V ? 'ok' : t.icon, 30) + '<span>' + esc(V ? figN() + ' schlägt vor: ' + vorhN(V) : t.line) + '</span></button>' + (n > 1 ? '<button class="kzN" data-act="kurzAuf" aria-label="Alle ' + n + ' Aufgaben zeigen">+' + (n - 1) + '</button>' : '') + knopf + '</div>';
 };
 const kurzNah = () => {
   const tr = st.lvl === 'garden' ? treeSel() : null, c = cells[st.sel], d = st.day, p = !tr && phaseOf(c, d), m = !tr && moodOf(c, d);
@@ -29583,13 +29596,13 @@ const SUCHW = [
   ['fruehbeet gewaechshaus tunnel', 'Glashaus Treibhaus Folie Glas Frost Anzucht'], ['obstbaum', 'Apfel Birne Kirsche Pflaume Baum Obst'], ['baum ohne', 'Schatten Birke Wald'],
   ['zonen', 'Zaun'], ['hecke', 'Zaun Sichtschutz Busch Strauch Windschutz'], ['teich', 'Wasser Frosch Tümpel Pfütze See'], ['wasserschale', 'Vogelbad Tränke Vögel'], ['nistkasten', 'Vogelhaus Meise Vögel Brutkasten'],
   ['futterhaus', 'Vogelhaus Vogelfutter Körner Winter'], ['vogelscheuche', 'Strohmann Krähe'], ['laubhaufen', 'Igel Blätter'], ['regentonne speicher tank zisterne mehr wasser', 'Tonne Fass Regenwasser Zisterne Behälter gießen Wasser'],
-  ['jauche', 'Dünger Brennnessel düngen'], ['wurm', 'Dünger Würmer Wurmkiste Wurmhumus düngen'], ['kompost', 'Dünger Erde Haufen Mist'], ['strom solar', 'Licht Lampe Akku Batterie Sonne Energie Steckdose'], ['abend', 'Nacht Dämmerung dunkel Licht Lichterkette'],
+  ['jauche', 'Dünger Brennnessel düngen'], ['wurm', 'Dünger Würmer Wurmkiste Wurmhumus düngen'], ['kompost', 'Dünger Erde Haufen Mist'], ['strom solar', 'Licht Lichterkette Lampe Laterne Leuchte Akku Batterie Sonne Energie Steckdose'], ['abend', 'Nacht Dämmerung dunkel Licht Lichterkette'],
   ['figur', 'Aussehen Kleidung Haare Frisur Hut Gesicht Avatar Charakter Person Name Falten Wangen'], ['tiere und', 'Hund Katze Schildkröte Haustier'], ['ringelblume phacelia kapuzinerkresse sonnenblume tagetes', 'Blume Blumen Blüten Bienen'], ['roboter', 'Mähroboter Helfer Drohne Automat Rasenmäher'],
   ['nutztiere', 'Huhn Hühner Bienen Honig Enten Schafe Ziegen Stall Eier'], ['darstellung', 'Farbe Palette Grafik Design Aussehen Optik'], ['musik', 'Ton Klang Lied Lautstärke Sound stumm leise'], ['geraeusche', 'Ton Klang Sound Lautstärke stumm leise Vögel'],
   ['stufe', 'Level freischalten Fortschritt Erfahrung'], ['echtes wetter', 'Vorhersage Regen Temperatur online'], ['vogelbuch', 'Vogel Vögel Buch Arten Bestimmung Vogelkunde'], ['kalender', 'Datum Monat Termine Aussaatkalender'], ['tutorial tour', 'Hilfe Anleitung Einführung lernen erklären'],
   ['version', 'Neuigkeiten Update Info Über'], ['datenschutz', 'Impressum Rechtliches Lizenz Cookies Quellen'], ['neuen garten', 'löschen zurücksetzen Reset Neustart würfeln'], ['pause', 'anhalten Stopp Zeit stehen'], ['schnell', 'vorspulen Zeit Tempo beschleunigen'], ['spielen', 'Zeit weiter Tempo'],
   ['zuschauen', 'Modus automatisch Autopilot ansehen'], ['mithilfe', 'Modus helfen Vorschläge'], ['gaertnern', 'Modus selbst spielen'], ['planen', 'Modus Profi Zahlen Beetplan'], ['wurzeln', 'Ansicht unterirdisch Boden'], ['licht', 'Ansicht Sonne Schatten'], ['stickstoff', 'Ansicht Nährstoffe Dünger Boden'],
-  ['gesundheit', 'Ansicht krank Schädlinge'], ['weltkarte', 'Reise Region Ort Länder Welt wechseln anderer Garten'], ['vorratskorb', 'Ernte Lager Keller Korb Rezepte kochen'], ['haltbar', 'einmachen trocknen einlegen Marmelade Vorrat Glas'], ['tagebuch', 'Notizen eintragen Journal'], ['fruchtfolge', 'nächstes Jahr Rotation planen'],
+  ['gesundheit', 'Ansicht krank Schädlinge'], ['weltkarte', 'Reise Region Ort Länder Welt wechseln anderer Garten'], ['vorratskorb', 'Ernte Lager Keller Korb Rezepte Kochbuch kochen Küche'], ['haltbar', 'einmachen trocknen einlegen Marmelade Vorrat Glas'], ['tagebuch', 'Notizen eintragen Journal'], ['fruchtfolge', 'nächstes Jahr Rotation planen'],
   ['einkaufsliste', 'Saatgut Samen kaufen Shop'], ['export', 'drucken PDF CSV speichern Datei'], ['samensammlung', 'Ziele Erfolge Samentüten'], ['ziele', 'Erfolge Aufgaben Quests'], ['rasen maehen wiese', 'Gras Sense Mäher schneiden'], ['nachbarn', 'Leute schenken Freunde'], ['bank', 'sitzen Möbel Stuhl'], ['alles pflegen', 'erledigen Aufgaben automatisch Rundgang'],
   ['giessen', 'Wasser bewässern Kanne'], ['duengen', 'Kompost Dünger Nährstoffe'], ['wunsch', 'Lieblingsgemüse merken'], ['von oben', 'Draufsicht Karte Ansicht'], ['ganzer garten', 'Übersicht zurück Haus Ansicht'], ['drehen', 'Kamera Ansicht rotieren']
 ];
@@ -29630,6 +29643,7 @@ const sucheListe = () => {
     BEDS.forEach((b) => { const ks = inB(b); [['water', 'gießen'], ['comp', 'düngen']].forEach(([t, v]) => { if (toolGeht(t, b)) dazu('Handgriff', beetN(b) + ' ' + v, namen(ks), zu(() => toolUse(t, b)), alleN(ks)); }); });
   }
   bauenItems().forEach(([g, items]) => { if (g !== 'Gibt es hier nicht') items.forEach(([t, s, f, gesperrt]) => dazu(g, t, gesperrt ? '' : s, f, t === 'Weg anlegen' ? 'Pfad Gehweg Platten Pflaster Trittsteine' : '', gesperrt ? { zu: s.replace('Gesperrt: ', '') } : null)); });
+  if (regCan('power') && darf('solar')) dazu('Strom & Licht', 'Lichterkette aufhängen', 'Über Strom und Akku verwalten', () => powerDialog(), 'Licht Lampe Laterne Beleuchtung Leuchte Abend Nacht');
   Object.entries(NEUES).forEach(([id, W]) => { if (!darf(id)) dazu('Kommt noch', W.n, '', null, W.x, { zu: W.zu || 'Ab Stufe ' + GSTUFE[W.s] }); });
   smItems().forEach(([g, items]) => items.forEach(([k, t, s]) => dazu(g, t.replace(' · Neu!', ''), s, () => smLos(k))));
   dazu('Klang & Musik', st.music ? 'Musik ausschalten' : 'Musik einschalten', '', zu(() => { setMusic(!st.music); navBtns(); })); dazu('Klang & Musik', st.sound ? 'Geräusche ausschalten' : 'Geräusche einschalten', 'Vögel, Arbeit, Wetter', zu(() => { setAmb(!st.sound); navBtns(); }));

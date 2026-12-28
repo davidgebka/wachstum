@@ -231,7 +231,7 @@ const ernteWahl = (k, kg0) => {
   const hi = isErb ? 'samen' : hasCook ? 'koch' : 'korb';
   opts.push(['korb', 'Korb', () => {}]);
   if (hasCook) opts.push(['koch', 'Kochen', () => (typeof tischDialog === 'function' && tischAn() ? tischDialog() : typeof rcpDialog === 'function' ? rcpDialog(hasCook[0]) : naturBuch('rezepte'))]);
-  if (REG.haltbar && typeof haltDialog === 'function') opts.push(['halt', 'Haltbar', () => haltDialog()]);
+  if (REG.haltbar && typeof haltDialog === 'function' && (REG.haltbar.sachen || []).some((s) => s.k === k)) opts.push(['halt', 'Haltbar', () => haltDialog(k)]);
   if (typeof sortenAn === 'function' && sortenAn() && typeof samDialog === 'function') opts.push(['samen', 'Samen', () => samDialog()]);
   if (opts.length < 2) return;
   ewEl = document.createElement('div'); ewEl.id = 'ernteWahl'; ewEl.setAttribute('role', 'status');

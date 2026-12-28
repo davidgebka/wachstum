@@ -62,8 +62,9 @@ const tpBar = () => {
   placeText(p ? (p.shade.length ? 'Schatten auf ' + beetQs(p.shade) : 'Kein Schatten auf Beete') : nm + ': Platz antippen');
   $('#placeGo').hidden = !p;
 };
+const baumMax = () => Math.max(6, Math.min(18, Math.round((GARD.lawn.w * GARD.lawn.d) / 10)));
 const treePlaceStart = (art, v, ul) => {
-  if (GARD.trees.filter((t) => !t.alt).length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
+  if (GARD.trees.filter((t) => !t.alt).length >= baumMax()) { toast('Im Garten ist Platz für höchstens ' + baumMax() + ' Obstbäume.'); return; }
   treePlace = { art, v, ul: ul || ulOf(art).id, pick: null };
   if (!treeSpots(art, treePlace.ul).length) { treePlace = null; toast('Für diesen Baum ist kein Platz mehr frei.'); return; }
   if (st.lvl !== 'garden' || treeSel()) goGarden();
@@ -91,7 +92,7 @@ const treePlaceGo = () => {
 const czUl = (k) => OUL[k].slice().sort((a, b) => a.H - b.H).find((u) => u.H >= 3) || OUL[k][0];
 const treeChoose = () => {
   if (!baumArten().length) return;
-  if (GARD.trees.filter((t) => !t.alt).length >= 6) { toast('Mehr als sechs Bäume passen nicht in den Garten.'); return; }
+  if (GARD.trees.filter((t) => !t.alt).length >= baumMax()) { toast('Im Garten ist Platz für höchstens ' + baumMax() + ' Obstbäume.'); return; }
   const cz = isCozy();
   const draw = (focus) => {
     if (!baumArten().includes(pArt)) { pArt = baumArten()[0]; pV = pUl = ''; } // der Vorschlag muss es in dieser Region geben

@@ -12,7 +12,7 @@ const kurzGarten = () => {
   if (st.tut != null && !['ernten', 'kompost'].includes(tutS().k)) return ''; // im Tutorial nur, wenn es gerade darum geht
   const T = czTasks(Math.floor(st.day)), V = st.hilf && GARD.vorh && GARD.vorh.frage, n = T.length + (V ? 1 : 0); if (!n) return '';
   const t = T[0], knopf = V ? tunKnopf('Ansehen', 'data-act="kurzAuf"') : tunKnopf(t.btn, 'data-act="czDo" data-a="' + esc(t.act || '') + '" data-k="' + esc(t.key) + '"');
-  return '<div class="kzA"><button class="kzT" data-act="kurzAuf">' + moodSVG(V ? 'ok' : t.icon, 30) + '<span>' + esc(V ? figN() + ' schlägt vor: ' + vorhN(V) : t.line) + '</span></button>' + knopf + (n > 1 ? '<button class="kzN" data-act="kurzAuf" aria-label="Alle ' + n + ' Aufgaben zeigen">+' + (n - 1) + '</button>' : '') + '</div>';
+  return '<div class="kzA"><button class="kzT" data-act="kurzAuf">' + moodSVG(V ? 'ok' : t.icon, 30) + '<span>' + esc(V ? figN() + ' schlägt vor: ' + vorhN(V) : t.line) + '</span></button>' + (n > 1 ? '<button class="kzN" data-act="kurzAuf" aria-label="Alle ' + n + ' Aufgaben zeigen">+' + (n - 1) + '</button>' : '') + knopf + '</div>';
 };
 const kurzNah = () => {
   const tr = st.lvl === 'garden' ? treeSel() : null, c = cells[st.sel], d = st.day, p = !tr && phaseOf(c, d), m = !tr && moodOf(c, d);

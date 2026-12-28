@@ -108,11 +108,11 @@ test('Sonne nach Ortszeit: In Japan geht sie im Winter vor fünf unter, in Südd
 test('Nichts ist selbstverständlich: Was fehlt, bietet das Spiel nicht an und nennt den Grund (Y5)', async () => {
   const r = await rechner({ region: 'prleer' }).evaluate(() => window.__api.tx((o) => {
     const s = window.__st, E = window.__E; s.day = 200; o.neuRechnen(); o.refresh(true);
-    const bau = E('bauenItems()'), alle = bau.flatMap((g) => g[1].filter(Boolean)), hier = bau.find((g) => g[0] === 'Gibt es hier nicht');
-    return { gruende: hier[1].map((q) => q[1]), zu: hier[1].every((q) => q[3]), angebot: alle.filter((q) => !q[3]).map((q) => q[0]).join('|'), ziele: E('GOALS.filter(([k]) => ZIELBRAUCHT[k] && !GIBT[ZIELBRAUCHT[k]]).length'), tut: E("tutWeg('take').concat(tutWeg('fresh')).map((q) => q.k)"),
+    const bau = E('bauenItems()'), alle = bau.flatMap((g) => g[1].filter(Boolean)), fehlt = E('fehltHier()');
+    return { hatHierNicht: bau.some((g) => g[0] === 'Gibt es hier nicht'), gruende: fehlt.map((q) => q[1]), angebot: alle.filter((q) => !q[3]).map((q) => q[0]).join('|'), ziele: E('GOALS.filter(([k]) => ZIELBRAUCHT[k] && !GIBT[ZIELBRAUCHT[k]]).length'), tut: E("tutWeg('take').concat(tutWeg('fresh')).map((q) => q.k)"),
       aufgaben: Array.from({ length: 73 }, (_, i) => E('nTasks(' + (1 + 5 * i) + ')')).flat().map((t) => t.t).filter((t) => /Kompost|Tonne|Gießen|Katze|Obstbaum/.test(t)), voll: E('SIM.cat.length + SIM.tank.reduce((a, b) => a + b, 0) + heapLeft(200)'), kiste: E('SHN().n'), sperre: E('blockers().length') };
   }));
-  expect(r.gruende).toHaveLength(10); expect(r.gruende).toContain('Gesperrt: Kein Kompost.'); expect(r.zu).toBe(true);
+  expect(r.hatHierNicht).toBe(false); expect(r.gruende).toHaveLength(10); expect(r.gruende).toContain('Kein Kompost.');
   expect(r.angebot).not.toMatch(/Kompost|speicher|tonne|baum|Hecke|Schuppen|ausbauen/i); expect(r).toMatchObject({ ziele: 0, aufgaben: [], voll: 0, kiste: 'Werkzeugkiste' });
   expect(r.tut).not.toContain('kompost'); expect(r.tut).not.toContain('giessen'); expect(r.tut.length).toBeGreaterThan(3);
 });
