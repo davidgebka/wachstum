@@ -64,9 +64,9 @@ OBJRUN.land = () => landDialog();
 const LANDBILD = kat('LANDBILD', { brombeeren: { tupf: TOPF.tinte }, macchia: { tupf: TOPF.ocker }, bambusgras: { halm: 1 }, lavafeld: { lava: 1 }, insel: {} });
 // Ein neuer Streifen im See: Pfähle, Matte aus Rohr, Lagen von Schlamm. Das Ufer wächst ein Stück mit
 const inselBild = (n) => {
-  const L = GARD.lawn, K = kanalPlan(), T = bauTeile(landG), F = STYLE.topf, x0 = L.w / 2, m = landDef().m, a = x0 + KAN.rand, b = a + KAN.streifen, z0 = K.streifen[0].z0, z1 = K.streifen[0].z1, zv = -0.2 - L.d / 2, mx = x0 + m / 2, r = kroneRnd(31);
-  T.kasten(m, 0.3, L.d, F[REG.farben.ui.wasser], mx, -KANT - 0.15, -0.2); T.kasten(m, KANT, KAN.ufer, TOPF[REG.farben.abstrakt.rasen] || F.ocker, mx, -KANT / 2 - 0.004, zv + KAN.ufer / 2);
-  const pf = kf(KANF.pfahl), ru = KANF.ruten.map(kf), nx = 7, nz = Math.round((z1 - z0) / 0.55), P = []; for (let i = 0; i <= nx; i++) P.push([a + (b - a) * i / nx, z0], [a + (b - a) * i / nx, z1]); for (let i = 1; i < nz; i++) P.push([a, z0 + (z1 - z0) * i / nz], [b, z0 + (z1 - z0) * i / nz]);
+  const L = GARD.lawn, K = kanalPlan(), T = bauTeile(landG), F = STYLE.topf, x0 = L.w / 2, a = x0 + KAN.rand, b = a + KAN.streifen, z0 = K.streifen[0].z0, z1 = K.streifen[0].z1, r = kroneRnd(31);
+  const pf = kf(KANF.pfahl), ru = KANF.ruten.map(kf);
+  const nx = 7, nz = Math.round((z1 - z0) / 0.55), P = []; for (let i = 0; i <= nx; i++) P.push([a + (b - a) * i / nx, z0], [a + (b - a) * i / nx, z1]); for (let i = 1; i < nz; i++) P.push([a, z0 + (z1 - z0) * i / nz], [b, z0 + (z1 - z0) * i / nz]);
   P.forEach(([x, z], i) => { if (n || i % 3 === 0) { const h = 0.62 + r() * 0.12; T.rund(0.04, 0.05, h, 6, pf, x, h / 2 - KANT - 0.05, z); } });
   if (n) for (let k = 0; k < Math.min(4, 1 + n); k++) { [z0, z1].forEach((z) => T.kasten(b - a, 0.09, 0.05, ru[k % ru.length], (a + b) / 2, -KANT + 0.06 + k * 0.095, z)); [a, b].forEach((x) => T.kasten(0.05, 0.09, z1 - z0, ru[(k + 1) % ru.length], x, -KANT + 0.06 + k * 0.095, (z0 + z1) / 2)); }
   if (n > 1) for (let z = z0 + 0.1, i = 0; z < z1; z += 0.2, i++) T.kasten(b - a - 0.06, 0.06, 0.17, i % 2 ? F.stroh : F.oliv, (a + b) / 2, -KANT + 0.06 + (n > 2 ? 0 : 0.05), z); // Matte aus Rohr und Wasserpflanzen
