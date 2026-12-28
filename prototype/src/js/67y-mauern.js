@@ -7,7 +7,18 @@ const mauerBild = () => {
   let z = -0.2 - L.d / 2 - 0.4, y = y0; const fertig = zweckStufe(S, M.m).i;
   for (let i = t3 ? 1 : 0; i <= S.length; i++) {
     const streifen = i === 0 && da, tief = streifen ? landDef().m + 0.02 : i === S.length ? 0.9 : HANGT, frei = i < fertig || (i === 0 && fertig > 0);
-    if (!streifen) { T.kasten(w, y + 0.14, tief, frei ? F.lehm : F.oliv, 0, (y - 0.14) / 2, z - tief / 2);
+    if (!streifen) {
+      if (i === S.length && typeof rrectN === 'function') {
+        const rr = Math.min(1.05, tief - 0.05), sh = rrectN(w, tief, rr);
+        const geo = new THREE.ExtrudeGeometry(sh, { depth: y + 0.14, bevelEnabled: false, curveSegments: 10 });
+        const tm = new THREE.Mesh(geo, matFarbe(frei ? F.lehm : F.oliv));
+        tm.rotation.x = Math.PI / 2;
+        tm.position.set(0, y, z - tief / 2);
+        tm.castShadow = true; tm.receiveShadow = true;
+        mauerG.add(tm);
+      } else {
+        T.kasten(w, y + 0.14, tief, frei ? F.lehm : F.oliv, 0, (y - 0.14) / 2, z - tief / 2);
+      }
       if (frei) hangPflanzen(T, i, w, y, z - tief / 2, r); else for (let k = 0; k < w * (i === S.length ? 2.2 : 2.6); k++) { const h = 0.16 + r() * 0.3, g = new THREE.IcosahedronGeometry(h, 0); g.scale(1.25, 0.8, 1); T.geo(g, [F.waldgruen, F.oliv, F.waldgruen + '|1.15'][k % 3], (r() - 0.5) * (w - 0.5), y + h * 0.5, z - 0.3 - r() * (tief - 0.6), r(), r() * 3, 0); } }
     z -= tief; if (i === S.length) break;
     const von = i ? S[i - 1][0] : 0, teil = Math.max(0, Math.min(1, (M.m - von) / (S[i][0] - von))), bis = -w / 2 + w * teil, lagen = 4, lh = HANGH / lagen; // Mauer hinter dieser Terrasse: links neu, rechts eingefallen

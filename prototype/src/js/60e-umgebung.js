@@ -47,6 +47,39 @@ const umgPlatte = (G, x0, x1, z0, z1, r, h, yTop, topCol, sideCol) => {
   G.add(m);
   return m;
 };
+// Rechteck mit abgerundeten Nordecken und gerader Südkante (für Hangterrassen bündig auf dem runden Sockel)
+const rrectN = (w, d, r) => {
+  const hw = w / 2, hd = d / 2, rr = Math.min(r || 0.9, hw - 0.05, d - 0.05);
+  const sh = new THREE.Shape();
+  sh.moveTo(-hw, hd); sh.lineTo(hw, hd);
+  sh.lineTo(hw, -hd + rr); sh.quadraticCurveTo(hw, -hd, hw - rr, -hd);
+  sh.lineTo(-hw + rr, -hd); sh.quadraticCurveTo(-hw, -hd, -hw, -hd + rr);
+  sh.closePath();
+  return sh;
+};
+// Gemeinsames Außenmaß für Ligurien-Sockel, Steinfuß und Hangterrassen (keine Stufen, bündige senkrechte Kante mit Rundung bis oben)
+const ligMass = () => {
+  const L = LAWN, x0 = -L.w / 2 - 0.25, x1 = L.w / 2 + 0.25, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
+  const t3 = typeof t3Tiefe === 'function' ? t3Tiefe() : 0;
+  const da = typeof landG !== 'undefined' && landG.children.length > 0;
+  const hMauer = typeof mauernAn === 'function' && mauernAn() && REG.mauern && Array.isArray(REG.mauern.stufen);
+  let zNorth = zN;
+  if (hMauer) {
+    const S = REG.mauern.stufen;
+    let z = -0.2 - L.d / 2 - 0.4;
+    for (let i = t3 ? 1 : 0; i <= S.length; i++) {
+      const streifen = i === 0 && da;
+      const tief = streifen ? (typeof landDef === 'function' && landDef() ? landDef().m + 0.02 : 1.7) : i === S.length ? 0.9 : (typeof HANGT === 'number' ? HANGT : 1.7);
+      z -= tief;
+    }
+    zNorth = z;
+  } else {
+    const E = landAktiv(), nordBau = E && E.seite === 'N' ? E.m : 0;
+    zNorth = zN - nordBau - 0.4;
+  }
+  const hatKlippe = !!(GEL.mauer && GEL.mauer.S === 'klippe');
+  return { x0, x1, w: x1 - x0, zN, zS, zStart: zNorth, zEnd: zS + (hatKlippe ? 4.35 : 0.65), r: hMauer ? 0.85 : 1.05, hatKlippe, hMauer };
+};
 
 const umgBahnBuild = () => {
   const L = LAWN, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
@@ -369,20 +402,21 @@ const umgChinampaBuild = () => {
   }
 };
 
-// Sauberer abgerundeter Sockel für Ligurien (Steinterrasse/Klippe inkl. oberer Hangterrassen) und New York (Baulücke + Eckhaus + Straße)
+// Einheitlicher, bündiger Sockel für Ligurien (keine Stufen: senkrechte Außenwand rundum bis zu den oberen Hangterrassen)
 const umgLigBuild = () => {
-  const L = LAWN, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
-  const E = landAktiv(), nordBau = E && E.seite === 'N' ? E.m : 0, hatKlippe = !!(GEL.mauer && GEL.mauer.S === 'klippe');
-  const hMauer = typeof mauernAn === 'function' && mauernAn() && REG.mauern && Array.isArray(REG.mauern.stufen);
-  const hTiefe = hMauer ? (REG.mauern.stufen.length * (typeof HANGT === 'number' ? HANGT : 1.7) + 1.55) : 0;
-  const F = STYLE.topf, sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
-  const zStart = zN - nordBau - hTiefe - 0.65, zEnd = zS + (hatKlippe ? 4.35 : 1.0), yTop = hatKlippe ? -1.64 : -0.22;
-  umgPlatte(umgG, x0 - 0.8, x1 + 0.8, zStart, zEnd, 1.05, 0.32, yTop, sn ? F.schnee + '|0.9' : F.sand + '|0.86', F.holz + '|0.84');
-  if (hatKlippe) {
-    // Solider Steinsockel unter dem Hauptgarten und den oberen Hangterrassen, verbindet alle Ebenen ohne Spalt
-    const TG = bauTeile(umgG), dG = zS - (zStart + 0.2) + 0.1;
-    TG.kasten(L.w + 0.5, 1.62, dG, F.sand + '|0.82', 0, -0.83, (zStart + 0.2 + zS) / 2);
-    TG.fertig();
+  const M = ligMass(), F = STYLE.topf, sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
+  const yTop = M.hatKlippe ? -1.64 : -0.22;
+  umgPlatte(umgG, M.x0, M.x1, M.zStart, M.zEnd, M.r, 0.32, yTop, sn ? F.schnee + '|0.9' : F.sand + '|0.86', F.holz + '|0.84');
+  if (M.hatKlippe) {
+    // Solider Steinsockel mit identischem Außenmaß (rrectN für runde Nordecken, gerade Südkante unter der Klippe)
+    const dG = M.zS - M.zStart, sh = rrectN(M.w, dG, M.r);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 1.62, bevelEnabled: false, curveSegments: 10 });
+    const baseCol = matFarbe(F.sand + '|0.82');
+    const base = new THREE.Mesh(geo, [baseCol, baseCol]);
+    base.rotation.x = Math.PI / 2;
+    base.position.set((M.x0 + M.x1) / 2, -0.02, (M.zStart + M.zS) / 2);
+    base.castShadow = false; base.receiveShadow = true; base.userData.own = 1;
+    umgG.add(base);
   }
 };
 const umgNycBuild = () => {
