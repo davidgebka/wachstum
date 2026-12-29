@@ -115,7 +115,7 @@ const zeitListe = (pre, ks) => ks.filter((k) => gabEs(pre + k)); // Schlüssel e
 const zeitKat = (pre, K) => Object.fromEntries(Object.entries(K).filter(([k]) => gabEs(pre + k)));
 Object.entries(MAZEIT.kleid).forEach(([k, da]) => Object.keys(k === 'topArt' ? PUP_KAT.top.items : k === 'pants' ? PUP_KAT.bottom.items : k === 'bootArt' ? PUP_KAT.boots.items : PUP_KAT[k].items).forEach((v) => {
   const id = k + ':' + v, z = ZEIT[id], a = da.split(' ').includes(v) ? 0 : Math.max(1525, typeof z === 'number' ? z : (z && z.alle) || 0); ZEIT[id] = Object.assign({}, z && typeof z === 'object' ? z : { alle: z || 0 }, { mesoamerika: a }); }));
-const zeitKleid = (k, L) => L.filter((v) => gabEs(k + ':' + v)); // was es an Kleidung hier gab: für Auswahl, Würfel und erste Figur
+const zeitKleid = (k, L, R = REG) => L.filter((v) => gabEs(k + ':' + v, R)); // was es an Kleidung hier gab: für Auswahl, Würfel und erste Figur
 // Eine Figur mit Stücken, die es hier noch nicht gab (aus einem früheren Spielstand): Sie trägt stattdessen das Übliche der Region
 const kleidZeit = (c, def) => { let o = c; ['glasses', 'hat', 'topArt', 'pants', 'bootArt', 'over', 'pattern'].forEach((k) => { if (c[k] != null && !gabEs(k + ':' + c[k])) { if (o === c) o = Object.assign({}, c); o[k] = def[k] != null && gabEs(k + ':' + def[k]) ? def[k] : { glasses: 'keine', hat: 'keiner', over: 'keins', pattern: 'uni' }[k] || def[k]; } });
   if (c.extra && c.extra !== 'keins') { const L = extraListe(c.extra).filter((v) => gabEs('extra:' + v)), x = extraVon(L); if (JSON.stringify(x) !== JSON.stringify(c.extra)) { if (o === c) o = Object.assign({}, c); o.extra = x; } } return o; };

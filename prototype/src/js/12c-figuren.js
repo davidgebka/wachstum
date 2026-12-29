@@ -15,13 +15,14 @@ const sanFigs = (s) => {
 };
 // 155: Neuer Garten — örtliche Figur vorschlagen, eigene Figur bleibt immer im Freundschaftsbuch erhalten
 const regFigMerken = () => { if (typeof PROFILE !== 'undefined' && st.figId) { PROFILE.regFig = PROFILE.regFig || {}; PROFILE.regFig[REGK] = st.figId; } };
-const regFigOpts = () => {
+const regFigOpts = (targetK = REGK) => {
+  const R = REGIONS[targetK] || REG;
   const cur = Object.assign({}, chrNow()), opts = [cur];
   const curFig = Array.isArray(st.figs) ? st.figs.find((f) => f.id === st.figId) : null;
-  const isVisitor = !!(curFig && curFig.r && curFig.r !== REGK);
+  const isVisitor = !!(curFig && curFig.r && curFig.r !== targetK);
   for (let i = 0; i < 40 && opts.length < 3; i++) {
-    const n = chrNameNeu(cur.name);
-    if (i > 30 || !opts.some((f) => f.name === n)) opts.push(sanChr(chrRandom(n, true)));
+    const n = chrNameNeu(cur.name, R);
+    if (i > 30 || !opts.some((f) => f.name === n)) opts.push(sanChr(chrRandom(n, true, R), R));
   }
   return { opts, isVisitor };
 };
@@ -42,8 +43,8 @@ const regFigApply = (opts, i) => {
 };
 const regFigBind = (root, opts, onPick) => {
   root.querySelectorAll('[data-rf]').forEach((b) => {
-    const i = +b.dataset.rf;
-    if (opts[i] && typeof chrCrop === 'function') chrCrop(b.querySelector('canvas'), (g) => drawChr(g, opts[i], 'idle', 0, false), 48, 40, 104, 104);
+    const i = +b.dataset.rf, cv = b.querySelector('canvas');
+    if (cv && opts[i] && typeof chrCrop === 'function') chrCrop(cv, (g) => drawChr(g, opts[i], 'idle', 0, false), 48, 40, 104, 104);
     b.onclick = () => onPick(i);
   });
 };
@@ -59,17 +60,66 @@ const regFigDialog = () => {
     });
   });
 };
-const regFigWahlNoetig = () => {
+const regFigWahlNoetig = (targetK = REGK) => {
   if (typeof window === 'undefined' || typeof chrRandom !== 'function' || window.__testAlles || !isCozy() || st.tour !== 1 || tourI >= 0 || !st.figs || !st.figs.length) return false;
   PROFILE.regFig = PROFILE.regFig || {};
-  if (PROFILE.regFig[REGK]) return false;
+  if (PROFILE.regFig[targetK]) return false;
   const curFig = st.figs.find((f) => f.id === st.figId);
-  if (curFig && curFig.r === REGK) { PROFILE.regFig[REGK] = curFig.id; return false; }
+  if (curFig && curFig.r === targetK) { PROFILE.regFig[targetK] = curFig.id; return false; }
   return true;
+};
+// Vorschau für die Reisekarte bereits vor dem Neuladen erzeugen, damit „Wer gärtnert hier?“ ab Bild 0 steht
+const regFigVorbereiten = (destK) => {
+  if (typeof document === 'undefined' || typeof chrCrop !== 'function' || typeof drawChr !== 'function' || !regFigWahlNoetig(destK)) return null;
+  const destR = REGIONS[destK];
+  if (!destR) return null;
+  const { opts, isVisitor } = regFigOpts(destK);
+  const cv = document.createElement('canvas'); cv.width = 208; cv.height = 208;
+  const renderOne = (o) => { chrCrop(cv, (g) => drawChr(g, o, 'idle', 0, false), 48, 40, 104, 104); return cv.toDataURL('image/png'); };
+  const imgs = [renderOne(opts[0])];
+  const saved = { top: CHR.top, overC: CHR.overC, pantsC: CHR.pantsC, boots: CHR.boots };
+  try {
+    const kl = destR.farben && destR.farben.kleid, mapC = (arr, fb) => (Array.isArray(arr) && arr.length ? arr.map((n) => (typeof TOPF !== 'undefined' && TOPF[n]) ? TOPF[n] : fb[0]) : fb);
+    if (kl) {
+      CHR.top = mapC(kl.top, CHRC.top);
+      CHR.overC = CHR.top;
+      CHR.pantsC = mapC(kl.pantsC, CHRC.pantsC);
+      CHR.boots = mapC(kl.boots, CHRC.boots);
+    } else {
+      CHR.top = CHRC.top; CHR.overC = CHRC.top; CHR.pantsC = CHRC.pantsC; CHR.boots = CHRC.boots;
+    }
+    imgs.push(renderOne(opts[1]), renderOne(opts[2]));
+  } finally {
+    CHR.top = saved.top; CHR.overC = saved.overC; CHR.pantsC = saved.pantsC; CHR.boots = saved.boots;
+  }
+  return { opts, isVisitor, imgs, hemd: typeof chrIc !== 'undefined' ? chrIc.hemd : '' };
 };
 if (typeof window !== 'undefined') window.__reisePicker = (card, el, done) => {
   const slot = card && card.querySelector('#lsPick');
-  if (!slot || !regFigWahlNoetig()) return false;
+  const pre = window.__reisePickData;
+  if (!slot) return false;
+  if (pre && Array.isArray(pre.opts) && pre.opts.length >= 3) {
+    PROFILE.regFig = PROFILE.regFig || {};
+    PROFILE.regFig[REGK] = st.figId || 1;
+    const opts = pre.opts.map((o) => sanChr(o));
+    let picked = false;
+    const finish = (i) => {
+      if (picked) return; picked = true;
+      document.removeEventListener('keydown', onKey, true);
+      window.__reiseSofort = null;
+      const edit = regFigApply(opts, i);
+      done();
+      if (edit) setTimeout(() => chrEdit(false), navigator.webdriver ? 0 : 220);
+      else toast(st.chr.name + ' gärtnert jetzt in ' + REG.n + '.');
+    };
+    if (window.__reiseWahl != null) { finish(window.__reiseWahl); return true; }
+    const onKey = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); finish(0); } };
+    document.addEventListener('keydown', onKey, true);
+    window.__reiseSofort = finish;
+    regFigBind(slot, opts, finish);
+    return true;
+  }
+  if (!regFigWahlNoetig()) return false;
   PROFILE.regFig[REGK] = st.figId || 1;
   const { opts, isVisitor } = regFigOpts();
   slot.innerHTML = regFigHtml(opts, isVisitor, true);

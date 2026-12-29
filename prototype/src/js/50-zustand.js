@@ -34,22 +34,22 @@ const CHR0 = { name: 'Gärtnerin', skin: 1, hair: 3, hairC: 2, beard: 'keiner', 
 const badeArt = (ch) => (CHR.bade.includes(ch.bade) ? ch.bade : ch.topArt === 'badeanzug' ? 'badeanzug' : ch.topArt === 'ohne' || (ch.beard && ch.beard !== 'keiner') ? 'badehose' : 'badeanzug');
 const badeFarbe = (ch) => (Number.isInteger(ch.badeC) ? ch.badeC : ch.top);
 const badeKleid = (ch) => (!gabEs('topArt:badeanzug') ? Object.assign({}, ch, { badet: true, over: 'keins', hat: 'keiner', extra: 'keins', wear: '', feet: '' }) : Object.assign({}, ch, { topArt: badeArt(ch) === 'badehose' ? 'ohne' : badeArt(ch), top: badeFarbe(ch), badet: true, pants: 'bade', pattern: 'uni', over: 'keins', hat: 'keiner', extra: 'keins', wear: '', feet: 'sandale', bootArt: 'sandale' })); // ohne Badesachen: im leichten Unterzeug
-const chrHatsNow = () => {
-  const base = CHR.hat.concat(['woll', 'stirnband'].filter((h) => isFrei('hat:' + h))), rH = typeof REG !== 'undefined' && REG && REG.chr && Array.isArray(REG.chr.hats) ? REG.chr.hats : [];
+const chrHatsNow = (R = REG) => {
+  const base = CHR.hat.concat(['woll', 'stirnband'].filter((h) => isFrei('hat:' + h))), rH = R && R.chr && Array.isArray(R.chr.hats) ? R.chr.hats : [];
   rH.forEach((h) => { if (!base.includes(h)) base.push(h); });
-  return zeitKleid('hat', base);
+  return zeitKleid('hat', base, R);
 };
 // Überzieher zur Auswahl: alle allgemeinen und die freigeschalteten Stücke der Regionen
 const chrOverNow = () => CHR.over.filter((k) => { const u = PUP_KAT.over.get(k).unlock; return !u || isFrei(u); });
 // Überzieher und Oberteil in derselben Farbe sähe man nicht auseinander: dann eine andere Farbe
 const overKontrast = (c) => { if (c.over !== 'keins' && CHR.overC[c.overC] === CHR.top[c.top]) c.overC = (c.top + 2) % CHR.overC.length; return c; };
-const sanChr = (o) => {
+const sanChr = (o, R = REG) => {
   if (!o || typeof o !== 'object') return null;
   const r = {}, idx = (k, v) => Math.round(fin(v, 0, CHR[k].length - 1, CHR0[k]));
   r.name = typeof o.name === 'string' ? cleanTxt(o.name, 18).trim() || CHR0.name : CHR0.name;
   ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots'].forEach((k) => { r[k] = idx(k, o[k]); });
   ['pants', 'pattern', 'glasses', 'topArt', 'bootArt', 'over', 'face'].forEach((k) => { r[k] = CHR[k].includes(o[k]) ? o[k] : CHR0[k]; });
-  r.hat = (o.hat === 'woll' || chrHatsNow().includes(o.hat)) ? o.hat : CHR0.hat;
+  r.hat = (o.hat === 'woll' || chrHatsNow(R).includes(o.hat)) ? o.hat : CHR0.hat;
   r.beard = bartVon(bartTeile(o.beard)); r.extra = extraVon(extraListe(o.extra));
   if (o.freckles || o.extra === 'sommersprossen') r.freckles = true; if (typeof o.falten === 'boolean') r.falten = o.falten; if (o.wangen === false) r.wangen = false; if (o.extra === 'brille' && r.glasses === 'keine') r.glasses = 'rund'; // früher Accessoires
   if (CHR.bade.includes(o.bade)) r.bade = o.bade; if (Number.isInteger(o.badeC)) r.badeC = idx('badeC', o.badeC);
@@ -166,7 +166,7 @@ let neuBegonnen = false;
 if (REG.veraltet && GARD.beds && GARD.beds[0] && REG.veraltet(GARD)) { GARD = G0(); ACTS = []; TACTS = []; buildModel(); neuBegonnen = true; }
 // Region wechseln (R2): Garten und Profil speichern, neue Region ins Profil, Seite neu laden. Jeder Garten behält seinen Stand.
 let REGNEXT = null; // Region nach dem Neuladen: das Speichern beim Verlassen der Seite (pagehide) darf sie nicht zurücksetzen
-const switchRegion = (k) => { if (!REGIONS[k] || k === REGK || !store) return false; REGNEXT = k; save(); let p = {}; try { p = JSON.parse(store.getItem(PKEY) || '{}') || {}; } catch (e) { p = {}; } p.v = 1; p.reg = k; p.unlocks = PROFILE.unlocks; store.setItem(PKEY, JSON.stringify(p)); try { sessionStorage.setItem('wachstum_reise', JSON.stringify({ from: REGK, to: k })); } catch (e) {} location.reload(); return true; };
+const switchRegion = (k) => { if (!REGIONS[k] || k === REGK || !store) return false; REGNEXT = k; save(); let p = {}; try { p = JSON.parse(store.getItem(PKEY) || '{}') || {}; } catch (e) { p = {}; } p.v = 1; p.reg = k; p.unlocks = PROFILE.unlocks; store.setItem(PKEY, JSON.stringify(p)); const reise = { from: REGK, to: k }; try { if (typeof regFigVorbereiten === 'function') { const pk = regFigVorbereiten(k); if (pk) reise.pick = pk; } } catch (e) {} try { sessionStorage.setItem('wachstum_reise', JSON.stringify(reise)); } catch (e) { try { sessionStorage.setItem('wachstum_reise', JSON.stringify({ from: REGK, to: k })); } catch (e2) {} } location.reload(); return true; };
 LAT = locNow().lat * Math.PI / 180; WX = genWX(st.year, GARD.loc);
 const snapState = () => ({ st: Object.assign({}, st, { edit: false, gedit: false }), gard: packGarden(), acts: ACTS, tacts: TACTS, autoWater, carry: CARRY, hist: HIST, jour: JOUR, realwx: REALWX });
 let saveWarned = false;

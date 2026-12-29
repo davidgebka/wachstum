@@ -3,13 +3,13 @@
 const MOEBS = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
 
 // ---------- Figur: zufällig zum Start, anpassen später ----------
-const chrRandom = (name, keepDef) => {
+const chrRandom = (name, keepDef, R = REG) => {
   const pick = (a) => a[Math.floor(Math.random() * a.length)], rnd = (k) => Math.floor(Math.random() * CHR[k].length);
-  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), beard: (name || CHR0.name) === CHR0.name ? 'keiner' : pick(['keiner', 'keiner', 'keiner', ...CHR.beard]), glasses: pick(['keine', 'keine', 'keine', ...zeitKleid('glasses', CHR.glasses)]), top: rnd('top'), topArt: pick(zeitKleid('topArt', ['tee', 'hemd', 'pulli', 'jacke'])), over: pick(['keins', 'keins', ...zeitKleid('over', chrOverNow())]), overC: rnd('overC'), face: pick(CHR.face), pattern: pick(zeitKleid('pattern', ['uni', 'uni', 'streifen', 'karo'])), pants: pick(zeitKleid('pants', ['hose', 'latz', 'shorts', 'rock'])), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(zeitKleid('hat', CHR.hat).filter((x) => !hatLocked(x))), extra: pick(zeitKleid('extra', ['keins', 'keins', 'keins', 'halstuch', 'guertel'])), ...(Math.random() < 0.2 ? { freckles: true } : {}), ...(Math.random() < 0.3 ? { wangen: false } : {}) };
-  if (!gabEs('bootArt:stiefel')) o.bootArt = 'sandale';
+  const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), beard: (name || CHR0.name) === CHR0.name ? 'keiner' : pick(['keiner', 'keiner', 'keiner', ...CHR.beard]), glasses: pick(['keine', 'keine', 'keine', ...zeitKleid('glasses', CHR.glasses, R)]), top: rnd('top'), topArt: pick(zeitKleid('topArt', ['tee', 'hemd', 'pulli', 'jacke'], R)), over: pick(['keins', 'keins', ...zeitKleid('over', chrOverNow(), R)]), overC: rnd('overC'), face: pick(CHR.face), pattern: pick(zeitKleid('pattern', ['uni', 'uni', 'streifen', 'karo'], R)), pants: pick(zeitKleid('pants', ['hose', 'latz', 'shorts', 'rock'], R)), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(zeitKleid('hat', CHR.hat, R).filter((x) => !hatLocked(x))), extra: pick(zeitKleid('extra', ['keins', 'keins', 'keins', 'halstuch', 'guertel'], R)), ...(Math.random() < 0.2 ? { freckles: true } : {}), ...(Math.random() < 0.3 ? { wangen: false } : {}) };
+  if (!gabEs('bootArt:stiefel', R)) o.bootArt = 'sandale';
   overKontrast(o);
-  if (keepDef && typeof REG !== 'undefined' && REG && REG.chr) {
-    const P = REG.chr.pool;
+  if (keepDef && R && R.chr) {
+    const P = R.chr.pool;
     if (P) {
       const nm = name || CHR0.name;
       const isM = Array.isArray(P.m) && P.m.includes(nm);
@@ -25,23 +25,23 @@ const chrRandom = (name, keepDef) => {
       ['topArt', 'over', 'pattern', 'pants', 'bootArt', 'extra', 'beard', 'glasses'].forEach((k) => {
         const raw = isM && P['m' + k[0].toUpperCase() + k.slice(1)] || isNB && P['nb' + k[0].toUpperCase() + k.slice(1)] || P[k];
         if (!Array.isArray(raw) || !raw.length) return;
-        const allowed = k === 'beard' ? CHR.beard : k === 'glasses' ? zeitKleid('glasses', CHR.glasses) : zeitKleid(k, CHR[k]);
+        const allowed = k === 'beard' ? CHR.beard : k === 'glasses' ? zeitKleid('glasses', CHR.glasses, R) : zeitKleid(k, CHR[k], R);
         from(k, raw, (x) => allowed.includes(x) && (k !== 'over' || chrOverNow().includes(x)));
       });
       const hRaw = isM && P.mHat || isNB && P.nbHat || P.hat;
-      if (Array.isArray(hRaw) && hRaw.length) from('hat', hRaw, (x) => zeitKleid('hat', chrHatsNow()).includes(x) && !hatLocked(x));
+      if (Array.isArray(hRaw) && hRaw.length) from('hat', hRaw, (x) => zeitKleid('hat', chrHatsNow(R), R).includes(x) && !hatLocked(x));
       if (isM) {
         if (Array.isArray(P.mBeard)) from('beard', P.mBeard, (x) => CHR.beard.includes(x));
         else if (!Array.isArray(P.beard)) o.beard = pick(['keiner', 'keiner', 'keiner', ...CHR.beard]);
-        if (!Array.isArray(P.mPants) && o.pants === 'rock' && Array.isArray(P.pants) && P.pants.some((p) => p !== 'rock')) from('pants', P.pants, (x) => x !== 'rock' && zeitKleid('pants', CHR.pants).includes(x));
+        if (!Array.isArray(P.mPants) && o.pants === 'rock' && Array.isArray(P.pants) && P.pants.some((p) => p !== 'rock')) from('pants', P.pants, (x) => x !== 'rock' && zeitKleid('pants', CHR.pants, R).includes(x));
       } else if (isF) {
         o.beard = 'keiner';
       } else if (isNB) {
         o.beard = Array.isArray(P.nbBeard) ? pick(P.nbBeard.filter((x) => CHR.beard.includes(x))) || 'keiner' : 'keiner';
       }
       overKontrast(o);
-    } else if (REG.chr.def) {
-      Object.assign(o, { over: 'keins' }, REG.chr.def);
+    } else if (R.chr.def) {
+      Object.assign(o, { over: 'keins' }, R.chr.def);
     }
   }
   return o;

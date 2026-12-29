@@ -1,13 +1,21 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.118",
+  "version": "0.119",
   "datum": "2026-12-29",
   "neu": [
-    "„Wer gärtnert hier?“ ist beim ersten Besuch einer neuen Region jetzt direkt in die Reisekarte integriert – ohne zweites Fenster nach dem Laden",
-    "Die gewählte Figur je Region wird jetzt dauerhaft im Profil gemerkt",
-    "Auf dem ersten Ladebildschirm wächst der Keimling synchron mit dem roten Ladebalken und die Versionsnummer steht mittig unten"
+    "„Wer gärtnert hier?“ erscheint auf der Reisekarte jetzt sofort ab dem ersten Bild – samt fertigen Porträts in der Kleidung der Zielregion, noch während der Garten lädt",
+    "Auswahlen, die schon während des Ladens angetippt werden, werden direkt vorgemerkt und beim Ankommen sofort übernommen"
   ],
   "frueher": [
+    {
+      "version": "0.118",
+      "datum": "2026-12-29",
+      "neu": [
+        "„Wer gärtnert hier?“ ist beim ersten Besuch einer neuen Region jetzt direkt in die Reisekarte integriert – ohne zweites Fenster nach dem Laden",
+        "Die gewählte Figur je Region wird jetzt dauerhaft im Profil gemerkt",
+        "Auf dem ersten Ladebildschirm wächst der Keimling synchron mit dem roten Ladebalken und die Versionsnummer steht mittig unten"
+      ]
+    },
     {
       "version": "0.117",
       "datum": "2026-12-29",

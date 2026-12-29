@@ -926,13 +926,14 @@ html.laedt #app .top,html.laedt #czNav,html.laedt #czNav2,html.laedt .chips,html
 #ladeSchirm .ls-ver{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font-size:var(--s-klein);font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:light-dark(var(--ls-mute-t,var(--mute)),var(--mute));opacity:.78;white-space:nowrap}
 #ladeSchirm .ls-card{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--flaeche-fest);color:var(--ink);padding:28px 28px 22px;text-align:center;clip-path:var(--schnittG);cursor:pointer;transition:width .28s ease}
 #ladeSchirm .ls-card.has-pick{width:min(560px,100%);cursor:default}
-#ladeSchirm .ls-card.has-pick .ls-prog{opacity:0;height:0;margin-top:0;transition:opacity .25s ease,height .25s ease,margin-top .25s ease}
+#ladeSchirm .ls-card.has-pick:not(.pre-pick) .ls-prog,#ladeSchirm.fertig .ls-card.has-pick .ls-prog{opacity:0;height:0;margin-top:0;transition:opacity .25s ease,height .25s ease,margin-top .25s ease}
 #ladeSchirm .ls-pick{margin-top:18px;padding-top:16px;border-top:2px dashed var(--line);opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
 #ladeSchirm .ls-pick.open{opacity:1;transform:translateY(0)}
 #ladeSchirm .ls-pick[hidden]{display:none}
 #ladeSchirm .ls-pick-t{margin:0 0 6px;font-size:var(--s-titel);font-weight:800;letter-spacing:-.02em}
 #ladeSchirm .ls-pick-p{margin:0 auto 14px;max-width:440px;font-size:var(--s-neben);font-weight:600;line-height:1.45;color:var(--mute)}
 #ladeSchirm .ls-pick .tourF button{color:var(--ink)}
+#ladeSchirm .ls-pick .tourF img{height:70px;width:70px;object-fit:contain;display:block}
 #ladeSchirm .ls-pick .tourF [aria-pressed=true]{color:var(--on-wahl,var(--panel))}
 #ladeSchirm .ls-route{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px}
 #ladeSchirm .ls-route b{font-size:var(--s-titel);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
@@ -986,6 +987,7 @@ var ICO={
  boat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/><path d="M5 14l2-5h10l2 5"/><path d="M12 9V4l4 2-4 2"/></svg>',
  plane:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>'
 };
+function escH(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 try{
  var raw=sessionStorage.getItem('wachstum_reise');
  if(raw){
@@ -1001,10 +1003,31 @@ try{
    var lk='wachstum_tip_'+r.to,prev=-1;try{prev=parseInt(sessionStorage.getItem(lk)||'-1',10);}catch(e){}
    var idx=Math.floor(Math.random()*t.t.length);if(t.t.length>1&&idx===prev)idx=(idx+1)%t.t.length;
    try{sessionStorage.setItem(lk,String(idx));}catch(e){}
+   var pk=r.pick&&Array.isArray(r.pick.opts)&&Array.isArray(r.pick.imgs)&&r.pick.opts.length>=3&&r.pick.imgs.length>=3?r.pick:null;
+   var pickHtml='';
+   if(pk){
+    window.__reisePickData=pk;window.__reiseWahl=null;
+    pickHtml='<h2 class="ls-pick-t" id="lsPickT">Wer gärtnert hier?</h2><p class="ls-pick-p">Nimm deine Figur mit oder fang mit jemandem aus der Gegend an. Alle bleiben im Freundschaftsbuch.</p><div class="tourF">'
+     +pk.opts.slice(0,3).map(function(o,i){return '<button data-rf="'+i+'" aria-pressed="'+(i===0)+'"><img src="'+escH(pk.imgs[i])+'" alt="" width="70" height="70"><small>'+escH(o&&o.name)+(i===0&&pk.isVisitor?' (zu Besuch)':'')+'</small></button>';}).join('')
+     +'<button data-rf="9" aria-pressed="false"><i>'+(pk.hemd||'')+'</i><small>Selbst gestalten</small></button></div>';
+   }
    var box=document.getElementById('lsStart');
-   if(box)box.outerHTML='<div class="ls-card" id="lsCard" title="Tippen zum Überspringen"><div class="ls-route"><b>'+f.n+'</b><div class="ls-hop">'+ICO[mode]+'<div class="ls-dash"></div></div><b class="to">'+t.n+'</b></div><p class="ls-tip">'+t.t[idx]+'</p><div class="ls-prog"><i></i></div><div class="ls-pick" id="lsPick" hidden></div></div>';
+   if(box)box.outerHTML='<div class="ls-card'+(pk?' has-pick pre-pick':'')+'" id="lsCard"'+(pk?'':' title="Tippen zum Überspringen"')+'><div class="ls-route"><b>'+f.n+'</b><div class="ls-hop">'+ICO[mode]+'<div class="ls-dash"></div></div><b class="to">'+t.n+'</b></div><p class="ls-tip">'+t.t[idx]+'</p><div class="ls-prog"><i></i></div><div class="ls-pick'+(pk?' open':'')+'" id="lsPick"'+(pk?'':' hidden')+'>'+pickHtml+'</div></div>';
    var ver=document.getElementById('lsVer');if(ver)ver.hidden=true;
-   var card=document.getElementById('lsCard');if(card)card.onclick=function(){if(ready&&!card.classList.contains('has-pick'))hide();};
+   var card=document.getElementById('lsCard');
+   if(card){
+    if(pk){
+     el.setAttribute('role','dialog');el.setAttribute('aria-labelledby','lsPickT');
+     var btns=card.querySelectorAll('#lsPick [data-rf]');
+     for(var bi=0;bi<btns.length;bi++){(function(b){b.onclick=function(){
+      var i=+b.getAttribute('data-rf');window.__reiseWahl=i;
+      for(var j=0;j<btns.length;j++)btns[j].setAttribute('aria-pressed',btns[j]===b?'true':'false');
+      if(typeof window.__reiseSofort==='function')window.__reiseSofort(i);
+     };})(btns[bi]);}
+    }else{
+     card.onclick=function(){if(ready&&!card.classList.contains('has-pick'))hide();};
+    }
+   }
   }
  }
 }catch(e){}

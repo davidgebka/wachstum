@@ -327,6 +327,8 @@ test('Ladebildschirm und Reisekarte: Version mittig unten, Keimling wächst sync
   await page.addInitScript(() => { window.__testBild = 8; });
   await page.addInitScript(require('./ohne-grafik'));
   await page.addInitScript(() => {
+    if (sessionStorage.getItem('s1_seeded')) return;
+    sessionStorage.setItem('s1_seeded', '1');
     const fig = { id: 1, r: 'lig', y: 2026, c: { name: 'Gloria', skin: 2, hair: 5, hairC: 4, top: 2, topArt: 'pulli', over: 'keins', overC: 0, face: 'normal', pattern: 'uni', pants: 'hose', pantsC: 1, boots: 0, bootArt: 'stiefel', hat: 'sonne', extra: 'keins', glasses: 'rund', beard: 'keiner', wetter: true, own: true } };
     localStorage.setItem('wachstum-profil', JSON.stringify({
       v: 1, reg: 'sued', unlocks: { allFree: true, items: {} }, regFig: {},
@@ -348,18 +350,56 @@ test('Ladebildschirm und Reisekarte: Version mittig unten, Keimling wächst sync
   expect(regFig && regFig.sued).toBeGreaterThan(1);
 
   // Erster Ladebildschirm: Versionsanzeige unten mittig & synchron wachsende Pflanze
+  const holdThree = (route) => route.abort();
+  await page.route('**/lib/three.min.js', holdThree);
   await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
   const cssCheck = await page.evaluate(() => {
     const s = Array.from(document.querySelectorAll('style')).map((x) => x.textContent).join('\n');
+    const v = document.getElementById('lsVer');
     return {
       ver: /#ladeSchirm \.ls-ver\{[^}]*left:50%[^}]*transform:translateX\(-50%\)/.test(s),
       stem: /@keyframes lsStem/.test(s) && /\.ls-stem\{[^}]*animation:lsStem 2\.4s ease-out/.test(s),
       leafL: /@keyframes lsGrowL/.test(s) && /\.ls-leaf-l\{[^}]*animation:lsGrowL 2\.4s ease-out/.test(s),
       leafR: /@keyframes lsGrowR/.test(s) && /\.ls-leaf-r\{[^}]*animation:lsGrowR 2\.4s ease-out/.test(s),
       prog: /@keyframes lsProg/.test(s) && /\.ls-prog i\{[^}]*animation:lsProg 2\.4s ease-out/.test(s),
-      hasVer: document.body.innerHTML.includes('id="lsVer"')
+      hasVer: !!(v && /^v\d/.test(v.textContent.trim()))
     };
   });
   expect(cssCheck).toEqual({ ver: true, stem: true, leafL: true, leafR: true, prog: true, hasVer: true });
+  await page.unroute('**/lib/three.min.js', holdThree);
+
+  // Echter Wechsel über switchRegion: „Wer gärtnert hier?“ steht samt Portraits schon ab Bild 0 (vor three.min.js)
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('pre_seeded')) return;
+    sessionStorage.setItem('pre_seeded', '1');
+    const fig = { id: 1, r: 'lig', y: 2026, c: { name: 'Gloria', skin: 2, hair: 5, hairC: 4, top: 2, topArt: 'pulli', over: 'keins', overC: 0, face: 'normal', pattern: 'uni', pants: 'hose', pantsC: 1, boots: 0, bootArt: 'stiefel', hat: 'sonne', extra: 'keins', glasses: 'rund', beard: 'keiner', wetter: true, own: true } };
+    localStorage.setItem('wachstum-profil', JSON.stringify({
+      v: 1, reg: 'lig', unlocks: { allFree: true, items: {} }, regFig: { lig: 1 },
+      st: { mode: 'cozy', tour: 1, figs: [fig], figId: 1, chr: fig.c, tut: null }
+    }));
+  });
+  await page.goto('/index.html');
+  await page.waitForFunction(() => window.__api && window.__api.switchRegion);
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+    page.evaluate(() => window.__api.switchRegion('sued'))
+  ]);
+  const frame0 = await page.evaluate(() => {
+    const card = document.getElementById('lsCard');
+    const imgs = Array.from(document.querySelectorAll('#lsPick img'));
+    return {
+      prePick: !!(card && card.classList.contains('pre-pick') && card.classList.contains('has-pick')),
+      role: document.getElementById('ladeSchirm') && document.getElementById('ladeSchirm').getAttribute('role'),
+      imgs: imgs.length,
+      allPng: imgs.every((im) => im.src.startsWith('data:image/png;base64,')),
+      hasVisitor: (document.getElementById('lsPick') || {}).textContent.includes('Gloria (zu Besuch)'),
+      btns: document.querySelectorAll('#lsPick [data-rf]').length
+    };
+  });
+  expect(frame0).toEqual({ prePick: true, role: 'dialog', imgs: 3, allPng: true, hasVisitor: true, btns: 4 });
+  const chosenName = await page.locator('#lsPick [data-rf="2"] small').textContent();
+  await page.locator('#lsPick [data-rf="2"]').click();
+  await expect(page.locator('#ladeSchirm')).toHaveCount(0);
+  await expect(page.locator('#toast')).toContainText(chosenName + ' gärtnert jetzt in Süddeutschland.');
 });
 
