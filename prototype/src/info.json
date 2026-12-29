@@ -1,11 +1,18 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.110",
+  "version": "0.111",
   "datum": "2026-12-29",
   "neu": [
-    "Das Menü beim Gartennamen oben ist jetzt aufgeräumt in zwei Reiter geteilt: „Dieser Garten“ (Stufe, Vorrat, Tiere, Name & Größe) und „Welt & Gärten“ (alle Gärten und Weltkarte)"
+    "Der Reiter „Welt & Gärten“ öffnet sich jetzt zuerst, damit der Ortswechsel nur einen Tipp entfernt ist"
   ],
   "frueher": [
+    {
+      "version": "0.110",
+      "datum": "2026-12-29",
+      "neu": [
+        "Das Menü beim Gartennamen oben ist jetzt aufgeräumt in zwei Reiter geteilt: „Dieser Garten“ (Stufe, Vorrat, Tiere, Name & Größe) und „Welt & Gärten“ (alle Gärten und Weltkarte)"
+      ]
+    },
     {
       "version": "0.109",
       "datum": "2026-12-28",

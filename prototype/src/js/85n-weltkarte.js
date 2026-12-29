@@ -356,14 +356,14 @@ const bestand = () => {
     + '<h3>Geschafft</h3><div class="best">' + z(kg(pickedKg()) + ' kg', 'selbst geerntet') + z(ziele, ziele === 1 ? 'Ziel erreicht' : 'Ziele erreicht') + z(Object.keys(st.rcp).length + ' von ' + RCP.length, 'Rezepte') + '</div>'
     + '<button class="btn ghost" data-act="coll" data-swap>Vorratskorb und Rezepte</button>';
 };
-const gartenDialog = (tab = 'garten') => {
+const gartenDialog = (tab) => {
   const L = locNow(), R = WELT_REG.find((r) => r.k === REGK), n = gartenJahr();
   const weltOk = typeof darf !== 'function' || darf('welt');
-  const t = tab === 'welt' && weltOk ? 'welt' : 'garten';
+  const t = tab === 'garten' || !weltOk ? 'garten' : 'welt';
   const nav = weltOk
     ? '<div class="nbTabs" role="tablist" aria-label="Garten und Welt">'
-      + '<button role="tab" data-gt="garten" aria-selected="' + (t === 'garten') + '">Dieser Garten</button>'
       + '<button role="tab" data-gt="welt" aria-selected="' + (t === 'welt') + '">Welt &amp; Gärten</button>'
+      + '<button role="tab" data-gt="garten" aria-selected="' + (t === 'garten') + '">Dieser Garten</button>'
       + '</div>'
     : '';
   const body = t === 'welt'

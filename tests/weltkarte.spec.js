@@ -12,10 +12,10 @@ test('Karte (E31): jeder Garten heißt nach seiner Region, die Infokarte nennt d
 
 test('Der Gartenname führt zum eigenen Garten, umbenennen gilt sofort, von dort geht es zur Weltkarte', async ({ page }) => {
   const errors = await open(page, { stufe: 'cozy' });
-  await page.click('#weltBtn'); await expect(page.locator('#dlg #gdName')).toBeVisible();
+  await page.click('#weltBtn'); await page.click('#dlg [data-gt="garten"]'); await expect(page.locator('#dlg #gdName')).toBeVisible();
   await page.fill('#gdName', 'Hinterm Haus'); await page.press('#gdName', 'Enter');
   await expect(page.locator('#dlgT')).toHaveText('Hinterm Haus'); await expect(page.locator('#ortN')).toHaveText('Hinterm Haus');
-  await page.click('#dlg [data-x=close]'); await page.click('#weltBtn'); await page.click('#dlg [data-gt="welt"]'); await page.click('#gdWelt');
+  await page.click('#dlg [data-x=close]'); await page.click('#weltBtn'); await page.click('#gdWelt');
   await expect(page.locator('.wkMap')).toBeVisible();
   expect(errors).toEqual([]);
 });

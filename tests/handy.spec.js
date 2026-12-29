@@ -139,7 +139,7 @@ test('Zuschauen erklärt nur, das Haus führt zum Anfang, Bestand hinter dem Nam
   await page.evaluate(() => window.__api.objOpen('tonne')); await page.tap('#objMenu [data-o=water]'); await expect(page.locator('#placeBar')).toBeVisible(); await page.evaluate(() => window.__api.focus(0)); await page.tap('#czHome');
   await expect(page.locator('#placeBar')).toBeHidden(); await expect(page.locator('#secPlant')).toBeHidden(); expect(await page.evaluate(() => [window.__st.lvl, window.__st.sideTab])).toEqual(['garden', 'heute']);
   // Bestand
-  await page.evaluate(() => { window.__st.pick.push({ y: window.__st.year, d: 1, b: 'I', k: 'T', kg: 1.2 }); }); await page.tap('#weltBtn'); await expect(page.locator('#dlg .best').first()).toContainText('1,2 kg'); await page.keyboard.press('Escape');
+  await page.evaluate(() => { window.__st.pick.push({ y: window.__st.year, d: 1, b: 'I', k: 'T', kg: 1.2 }); }); await page.tap('#weltBtn'); await page.tap('#dlg [data-gt="garten"]'); await expect(page.locator('#dlg .best').first()).toContainText('1,2 kg'); await page.keyboard.press('Escape');
   // Figur: Titel, „×“ und „Fertig“ sind auch weiter unten zu sehen
   await page.evaluate(() => window.__api.tx((o) => o.ACT.chrEdit())); await page.evaluate(() => { document.querySelector('#dlgIn').scrollTop = 500; });
   await expect(page.locator('#dlg .dlgX')).toBeInViewport({ ratio: 0.9 }); await page.tap('#dlg .fertig .btn'); await expect(page.locator('#dlg')).toBeHidden();
