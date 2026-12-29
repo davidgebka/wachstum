@@ -184,13 +184,29 @@ wege: [
   // Woran Lichterketten hängen dürfen (85h-strom.js)
   anker: [{ k: 'dach' }, { k: 'pergola', max: 8 }, { k: 'mauer', max: 8 }, { k: 'baum', max: 7 }, { k: 'pfosten', max: 7 }],
   chr: {
-    hats: ['stroh', 'sonne', 'kappe', 'kapuze'],
+    hats: ['stroh', 'sonne', 'kappe', 'basken', 'kapuze', 'keiner'],
     regen: { farbe: 'oliv', schnitt: 'wachs', stiefel: 'waldgruen' }, // gewachste Jacke mit Kordkragen
     def: {
       top: 5, topArt: 'hemd', pattern: 'uni',
       pants: 'hose', pantsC: 0,
       boots: 2, bootArt: 'sandale',
       hat: 'stroh', extra: 'halstuch'
+    },
+    pool: {
+      skin: [0, 1, 2, 3],
+      hair: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14],
+      hairC: [0, 1, 2, 4, 5],
+      top: [0, 1, 2, 3, 4, 5],
+      topArt: ['hemd', 'tee', 'pulli', 'jacke'],
+      over: ['keins', 'keins', 'leinen', 'schuerze', 'weste', 'strick'],
+      overC: [0, 1, 2, 3, 4, 5],
+      pattern: ['uni', 'uni', 'streifen', 'karo'],
+      pants: ['hose', 'shorts', 'rock', 'latz'],
+      pantsC: [0, 1, 2, 3, 4],
+      boots: [0, 1, 2, 3, 5],
+      bootArt: ['sandale', 'stiefel'],
+      hat: ['stroh', 'sonne', 'kappe', 'basken', 'keiner', 'keiner'],
+      extra: ['keins', 'halstuch', 'halstuch', 'guertel']
     }
   },
   // Endliche Wasserknappheit: Zisterne (1200 l), 80 % Dachabfluss (Mönch-/Nonnenziegel), kein endloser Leitungswasser-Rückfall

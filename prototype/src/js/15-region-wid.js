@@ -141,9 +141,30 @@ REGDEF.wid = (S) => ({
   gefaess: { beet: 'weidenkorb', baum: 'sack' },
   werkzeug: 'terrakotta', well: 'oelschoepf', scheuche: 'sonnenhut',
   chr: {
-    hats: ['kopftuch'],
+    hats: ['kopftuch', 'stroh', 'kappe', 'fischer', 'keiner'],
     regen: { farbe: 'indigo', schnitt: 'matte', stiefel: 'dunkelholz' },
-    def: { skin: 4, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'keins', overC: 0, pants: 'rock', pantsC: 2, boots: 0, bootArt: 'sandale', hat: 'kopftuch', extra: 'keins' }
+    def: { skin: 4, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'keins', overC: 0, pants: 'rock', pantsC: 2, boots: 0, bootArt: 'sandale', hat: 'kopftuch', extra: 'keins' },
+    pool: {
+      skin: [3, 4, 5],
+      hair: [0, 1, 2, 3, 4, 10, 11, 12, 14],
+      hairC: [0, 1, 4],
+      top: [0, 1, 2, 3, 4, 5],
+      topArt: ['hemd', 'tee'],
+      over: ['keins', 'keins', 'schuerze', 'leinen'],
+      overC: [0, 1, 2, 3, 4, 5],
+      pattern: ['uni', 'uni', 'streifen', 'karo'],
+      pants: ['rock', 'rock', 'hose', 'shorts'],
+      pantsC: [0, 1, 2, 3, 5],
+      boots: [0, 2, 3, 5],
+      bootArt: ['sandale', 'stiefel'],
+      hat: ['kopftuch', 'kopftuch', 'stroh', 'fischer', 'kappe', 'keiner'],
+      extra: ['keins', 'keins', 'halstuch', 'guertel'],
+      m: ['Samba', 'Demba'],
+      mPants: ['hose', 'shorts'],
+      mHat: ['keiner', 'kappe', 'stroh', 'fischer'],
+      mOver: ['keins', 'keins', 'leinen'],
+      mBeard: ['keiner', 'keiner', 'stoppel', 'vollbart']
+    }
   },
   frei: { n: 'Ferlo', was: ['rank:pyramide', 'komp:miete'] },
   gesten: S.gesten.filter((g) => g.k !== 'phone'), // 2010 gab es in Widou noch keinen Handyempfang

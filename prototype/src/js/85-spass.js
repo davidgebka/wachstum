@@ -8,7 +8,32 @@ const chrRandom = (name, keepDef) => {
   const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), beard: (name || CHR0.name) === CHR0.name ? 'keiner' : pick(['keiner', 'keiner', 'keiner', ...CHR.beard]), glasses: pick(['keine', 'keine', 'keine', ...zeitKleid('glasses', CHR.glasses)]), top: rnd('top'), topArt: pick(zeitKleid('topArt', ['tee', 'hemd', 'pulli', 'jacke'])), over: pick(['keins', 'keins', ...zeitKleid('over', chrOverNow())]), overC: rnd('overC'), face: pick(CHR.face), pattern: pick(zeitKleid('pattern', ['uni', 'uni', 'streifen', 'karo'])), pants: pick(zeitKleid('pants', ['hose', 'latz', 'shorts', 'rock'])), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(zeitKleid('hat', CHR.hat).filter((x) => !hatLocked(x))), extra: pick(zeitKleid('extra', ['keins', 'keins', 'keins', 'halstuch', 'guertel'])), ...(Math.random() < 0.2 ? { freckles: true } : {}), ...(Math.random() < 0.3 ? { wangen: false } : {}) };
   if (!gabEs('bootArt:stiefel')) o.bootArt = 'sandale';
   overKontrast(o);
-  if (keepDef && typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def) Object.assign(o, { over: 'keins' }, REG.chr.def);
+  if (keepDef && typeof REG !== 'undefined' && REG && REG.chr) {
+    const P = REG.chr.pool;
+    if (P) {
+      const nm = name || CHR0.name, isM = Array.isArray(P.m) && P.m.includes(nm);
+      const from = (k, pool, ok) => {
+        if (!Array.isArray(pool) || !pool.length) return;
+        let L = ok ? pool.filter(ok) : pool;
+        if (!L.length) return;
+        o[k] = pick(L);
+      };
+      ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots'].forEach((k) => from(k, isM && P['m' + k[0].toUpperCase() + k.slice(1)] || P[k]));
+      ['topArt', 'over', 'pattern', 'pants', 'bootArt', 'extra', 'beard', 'glasses'].forEach((k) => {
+        const raw = isM && P['m' + k[0].toUpperCase() + k.slice(1)] || P[k];
+        if (!Array.isArray(raw) || !raw.length) return;
+        const allowed = k === 'beard' ? CHR.beard : k === 'glasses' ? zeitKleid('glasses', CHR.glasses) : zeitKleid(k, CHR[k]);
+        from(k, raw, (x) => allowed.includes(x) && (k !== 'over' || chrOverNow().includes(x)));
+      });
+      const hRaw = isM && P.mHat || P.hat;
+      if (Array.isArray(hRaw) && hRaw.length) from('hat', hRaw, (x) => zeitKleid('hat', chrHatsNow()).includes(x) && !hatLocked(x));
+      if (isM && Array.isArray(P.mBeard)) from('beard', P.mBeard, (x) => CHR.beard.includes(x));
+      if (!isM && Array.isArray(P.m)) o.beard = 'keiner';
+      overKontrast(o);
+    } else if (REG.chr.def) {
+      Object.assign(o, { over: 'keins' }, REG.chr.def);
+    }
+  }
   return o;
 };
 

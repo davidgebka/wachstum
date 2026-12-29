@@ -94,7 +94,31 @@ wege: [
     temazcal: { n: 'Dampfbad (temazcalli)', c: TOPF.papier, c2: TOPF.zinnober }, cuexcomatl: { n: 'Maisspeicher (cuezcomatl)', c: TOPF.ocker, c2: TOPF.stroh },
     comal: { n: 'Feuerstelle mit Comalli', c: TOPF.terrakotta, c2: TOPF.dunkelholz }, erntekorb: { n: 'Erntekorb (chiquihuitl)', c: TOPF.stroh, c2: TOPF.zinnober }
   },
-  chr: { hats: ['stirnband'], regen: { farbe: 'stroh', schnitt: 'matte', stiefel: 'dunkelholz' }, def: { skin: 3, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'huipil', overC: 0, pants: 'rock', pantsC: 3, boots: 0, bootArt: 'sandale', hat: 'keiner', extra: 'keins' } },
+  chr: {
+    hats: ['stirnband', 'kranz', 'kopftuch', 'keiner'],
+    regen: { farbe: 'stroh', schnitt: 'matte', stiefel: 'dunkelholz' },
+    def: { skin: 3, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'huipil', overC: 0, pants: 'rock', pantsC: 3, boots: 0, bootArt: 'sandale', hat: 'keiner', extra: 'keins' },
+    pool: {
+      skin: [2, 3, 4],
+      hair: [0, 1, 4, 6, 9, 12],
+      hairC: [0, 1],
+      top: [0, 1, 2, 3, 4, 5],
+      topArt: ['hemd', 'ohne'],
+      over: ['huipil', 'huipil', 'keins'],
+      overC: [0, 1, 2, 3, 4, 5],
+      pattern: ['uni', 'uni', 'streifen', 'karo'],
+      pants: ['rock'],
+      pantsC: [0, 1, 2, 3, 5],
+      boots: [0, 2, 3],
+      bootArt: ['sandale'],
+      hat: ['keiner', 'keiner', 'stirnband', 'kranz', 'kopftuch'],
+      extra: ['keins'],
+      m: ['Cuauhtli', 'Tochtli', 'Mazatl', 'Acatl', 'Quiyahuitl', 'Coatl', 'Ozomatli', 'Elotl'],
+      mOver: ['tilma', 'tilma', 'keins'],
+      mTopArt: ['ohne', 'hemd'],
+      mBeard: ['keiner', 'keiner', 'stoppel']
+    }
+  },
   frei: { n: 'Xochimilco', was: ['over:huipil', 'over:tilma', 'hat:stirnband', 'deko:temazcal', 'deko:cuexcomatl'] },
   ziel: 'Halt den Kanal lebendig und bring deine Ernte mit dem Boot zum Markt.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
   intro: [

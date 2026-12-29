@@ -35,7 +35,7 @@ const PUP_KAT = (() => {
       basken: { n: 'Baskenmütze', full: true, origin: 'Grundausstattung' },
       fischer: { n: 'Fischerhut', full: true, origin: 'Grundausstattung' },
       stirnband: { n: 'Stirnband', full: false, origin: 'New York', unlock: 'hat:stirnband' },
-      kopftuch: { n: 'Kopftuch', full: true, origin: 'New York' },
+      kopftuch: { n: 'Kopftuch', full: true, origin: 'Grundausstattung' },
       kapuze: { n: 'Kapuze', full: true, origin: 'Regenwetter' },
       sugegasa: { n: 'Sugegasa', full: true, origin: '東北 (Tōhoku)', unlock: 'hat:sugegasa' },
     }),

@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.114",
-    "generatedAt": "2026-12-29T11:55:05.134Z",
+    "generatedAt": "2026-12-29T12:04:08.606Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -449,7 +449,7 @@
           "katze": [
             "Minka",
             "Findus",
-            "Mohrle",
+            "Lotti",
             "Mimi",
             "Peterle",
             "Socke"
@@ -4421,7 +4421,9 @@
           "muetze",
           "woll",
           "kappe",
-          "kapuze"
+          "fischer",
+          "kapuze",
+          "keiner"
         ],
         "regen": {
           "farbe": "ocker",
@@ -4438,6 +4440,110 @@
           "bootArt": "gummi",
           "hat": "muetze",
           "extra": "keins"
+        },
+        "pool": {
+          "skin": [
+            0,
+            1,
+            2
+          ],
+          "hair": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            12,
+            13,
+            14
+          ],
+          "hairC": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "top": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "topArt": [
+            "pulli",
+            "jacke",
+            "hemd",
+            "tee"
+          ],
+          "over": [
+            "keins",
+            "keins",
+            "strick",
+            "weste",
+            "arbeit",
+            "mantel"
+          ],
+          "overC": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "pattern": [
+            "passe",
+            "uni",
+            "uni",
+            "streifen",
+            "karo"
+          ],
+          "pants": [
+            "hose",
+            "hose",
+            "latz"
+          ],
+          "pantsC": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "boots": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "bootArt": [
+            "gummi",
+            "stiefel"
+          ],
+          "hat": [
+            "muetze",
+            "woll",
+            "kappe",
+            "fischer",
+            "keiner",
+            "keiner"
+          ],
+          "extra": [
+            "keins",
+            "keins",
+            "halstuch",
+            "guertel"
+          ]
         }
       },
       "anker": [
@@ -8794,7 +8900,9 @@
           "sugegasa",
           "stroh",
           "kappe",
-          "kapuze"
+          "fischer",
+          "kapuze",
+          "keiner"
         ],
         "regen": {
           "farbe": "indigo",
@@ -8809,8 +8917,110 @@
           "pantsC": 2,
           "boots": 1,
           "bootArt": "stiefel",
-          "hat": "sugegasa",
+          "hat": "stroh",
           "extra": "halstuch"
+        },
+        "pool": {
+          "skin": [
+            0,
+            1,
+            2
+          ],
+          "hair": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            12,
+            13,
+            14
+          ],
+          "hairC": [
+            0,
+            1,
+            4
+          ],
+          "top": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "topArt": [
+            "hemd",
+            "tee",
+            "jacke",
+            "pulli"
+          ],
+          "over": [
+            "keins",
+            "keins",
+            "hanten",
+            "arbeit",
+            "schuerze",
+            "weste",
+            "strick"
+          ],
+          "overC": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "pattern": [
+            "uni",
+            "uni",
+            "streifen",
+            "karo"
+          ],
+          "pants": [
+            "hose",
+            "hose",
+            "latz",
+            "shorts"
+          ],
+          "pantsC": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "boots": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "bootArt": [
+            "stiefel",
+            "gummi",
+            "sandale"
+          ],
+          "hat": [
+            "stroh",
+            "kappe",
+            "fischer",
+            "sugegasa",
+            "keiner",
+            "keiner"
+          ],
+          "extra": [
+            "keins",
+            "halstuch",
+            "halstuch",
+            "guertel"
+          ]
         }
       },
       "anker": [
@@ -13055,7 +13265,9 @@
           "stroh",
           "sonne",
           "kappe",
-          "kapuze"
+          "basken",
+          "kapuze",
+          "keiner"
         ],
         "regen": {
           "farbe": "oliv",
@@ -13072,6 +13284,110 @@
           "bootArt": "sandale",
           "hat": "stroh",
           "extra": "halstuch"
+        },
+        "pool": {
+          "skin": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "hair": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            12,
+            13,
+            14
+          ],
+          "hairC": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "top": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "topArt": [
+            "hemd",
+            "tee",
+            "pulli",
+            "jacke"
+          ],
+          "over": [
+            "keins",
+            "keins",
+            "leinen",
+            "schuerze",
+            "weste",
+            "strick"
+          ],
+          "overC": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "pattern": [
+            "uni",
+            "uni",
+            "streifen",
+            "karo"
+          ],
+          "pants": [
+            "hose",
+            "shorts",
+            "rock",
+            "latz"
+          ],
+          "pantsC": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "boots": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "bootArt": [
+            "sandale",
+            "stiefel"
+          ],
+          "hat": [
+            "stroh",
+            "sonne",
+            "kappe",
+            "basken",
+            "keiner",
+            "keiner"
+          ],
+          "extra": [
+            "keins",
+            "halstuch",
+            "halstuch",
+            "guertel"
+          ]
         }
       },
       "anker": [
@@ -17236,7 +17552,10 @@
           "kappe",
           "basecap",
           "fischer",
-          "kopftuch"
+          "kopftuch",
+          "stirnband",
+          "muetze",
+          "keiner"
         ],
         "regen": {
           "farbe": "ocker",
@@ -17252,8 +17571,123 @@
           "boots": 0,
           "bootArt": "stiefel",
           "hat": "keiner",
-          "extra": "keins",
-          "hair": 10
+          "extra": "keins"
+        },
+        "pool": {
+          "skin": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "hair": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "hairC": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "top": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "topArt": [
+            "tee",
+            "hemd",
+            "jacke",
+            "pulli"
+          ],
+          "over": [
+            "keins",
+            "keins",
+            "arbeit",
+            "weste",
+            "hosentraeger",
+            "strick",
+            "schuerze",
+            "mantel"
+          ],
+          "overC": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "pattern": [
+            "uni",
+            "uni",
+            "streifen",
+            "karo"
+          ],
+          "pants": [
+            "hose",
+            "schlag",
+            "latz",
+            "shorts",
+            "rock"
+          ],
+          "pantsC": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "boots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "bootArt": [
+            "stiefel",
+            "sandale"
+          ],
+          "hat": [
+            "keiner",
+            "keiner",
+            "kappe",
+            "basecap",
+            "fischer",
+            "kopftuch",
+            "stirnband",
+            "muetze"
+          ],
+          "extra": [
+            "keins",
+            "keins",
+            "halstuch",
+            "guertel"
+          ]
         }
       },
       "anker": [
@@ -19469,7 +19903,7 @@
             "g",
             "n"
           ],
-          "t": "Mrs. Wong zieht auf dem Fensterbrett Frühlingszwiebeln in Konservendosen. Sie sagt wenig und sieht alles.",
+          "t": "Mrs. Wong zieht auf dem Fensterbrett Frühlingszwiebeln in Konservendosen und gibt jedem auf dem Block praktische Gartentipps.",
           "dank": [
             {
               "art": "samen",
@@ -19487,17 +19921,17 @@
           ],
           "say": {
             "gruss": [
-              "Good morning. Too close, those plants.",
-              "Water in the morning, not at noon.",
-              "Very nice. Very nice."
+              "Good morning! Those plants are a little too close together.",
+              "Water early in the morning, not at noon.",
+              "Your beds are looking really good this week."
             ],
             "wunsch": [
-              "Cucumber ready soon? I can wait.",
-              "My soup needs something green."
+              "Are those cucumbers almost ready? I could use one.",
+              "I would love some fresh greens for tonight’s soup."
             ],
             "danke": [
-              "Thank you. Very fresh. Very good.",
-              "Next time I bring you soup."
+              "Thank you, these are wonderfully fresh.",
+              "Next time I will bring down a pot of soup for you."
             ]
           },
           "chr": {
@@ -21382,7 +21816,11 @@
       },
       "chr": {
         "hats": [
-          "kopftuch"
+          "kopftuch",
+          "stroh",
+          "kappe",
+          "fischer",
+          "keiner"
         ],
         "regen": {
           "farbe": "indigo",
@@ -21403,6 +21841,123 @@
           "bootArt": "sandale",
           "hat": "kopftuch",
           "extra": "keins"
+        },
+        "pool": {
+          "skin": [
+            3,
+            4,
+            5
+          ],
+          "hair": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            10,
+            11,
+            12,
+            14
+          ],
+          "hairC": [
+            0,
+            1,
+            4
+          ],
+          "top": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "topArt": [
+            "hemd",
+            "tee"
+          ],
+          "over": [
+            "keins",
+            "keins",
+            "schuerze",
+            "leinen"
+          ],
+          "overC": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "pattern": [
+            "uni",
+            "uni",
+            "streifen",
+            "karo"
+          ],
+          "pants": [
+            "rock",
+            "rock",
+            "hose",
+            "shorts"
+          ],
+          "pantsC": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "boots": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "bootArt": [
+            "sandale",
+            "stiefel"
+          ],
+          "hat": [
+            "kopftuch",
+            "kopftuch",
+            "stroh",
+            "fischer",
+            "kappe",
+            "keiner"
+          ],
+          "extra": [
+            "keins",
+            "keins",
+            "halstuch",
+            "guertel"
+          ],
+          "m": [
+            "Samba",
+            "Demba"
+          ],
+          "mPants": [
+            "hose",
+            "shorts"
+          ],
+          "mHat": [
+            "keiner",
+            "kappe",
+            "stroh",
+            "fischer"
+          ],
+          "mOver": [
+            "keins",
+            "keins",
+            "leinen"
+          ],
+          "mBeard": [
+            "keiner",
+            "keiner",
+            "stoppel",
+            "vollbart"
+          ]
         }
       },
       "anker": [
@@ -24870,7 +25425,10 @@
       },
       "chr": {
         "hats": [
-          "stirnband"
+          "stirnband",
+          "kranz",
+          "kopftuch",
+          "keiner"
         ],
         "regen": {
           "farbe": "stroh",
@@ -24891,6 +25449,108 @@
           "bootArt": "sandale",
           "hat": "keiner",
           "extra": "keins"
+        },
+        "pool": {
+          "skin": [
+            2,
+            3,
+            4
+          ],
+          "hair": [
+            0,
+            1,
+            4,
+            6,
+            9,
+            12
+          ],
+          "hairC": [
+            0,
+            1
+          ],
+          "top": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "topArt": [
+            "hemd",
+            "ohne"
+          ],
+          "over": [
+            "huipil",
+            "huipil",
+            "keins"
+          ],
+          "overC": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "pattern": [
+            "uni",
+            "uni",
+            "streifen",
+            "karo"
+          ],
+          "pants": [
+            "rock"
+          ],
+          "pantsC": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "boots": [
+            0,
+            2,
+            3
+          ],
+          "bootArt": [
+            "sandale"
+          ],
+          "hat": [
+            "keiner",
+            "keiner",
+            "stirnband",
+            "kranz",
+            "kopftuch"
+          ],
+          "extra": [
+            "keins"
+          ],
+          "m": [
+            "Cuauhtli",
+            "Tochtli",
+            "Mazatl",
+            "Acatl",
+            "Quiyahuitl",
+            "Coatl",
+            "Ozomatli",
+            "Elotl"
+          ],
+          "mOver": [
+            "tilma",
+            "tilma",
+            "keins"
+          ],
+          "mTopArt": [
+            "ohne",
+            "hemd"
+          ],
+          "mBeard": [
+            "keiner",
+            "keiner",
+            "stoppel"
+          ]
         }
       },
       "anker": [
@@ -43139,7 +43799,7 @@
           "id": "chrDef",
           "label": "chr.def Outfit",
           "status": "ok",
-          "detail": "top, topArt, pattern, pants, pantsC, boots, bootArt, hat, extra, hair"
+          "detail": "top, topArt, pattern, pants, pantsC, boots, bootArt, hat, extra"
         },
         {
           "id": "recipes",

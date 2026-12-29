@@ -4,7 +4,7 @@ const CHRC = STYLE.g('figuren').chr; // Hauttöne, Haar-, Kleiderfarben im Stil-
 const CHR = {
   // neue Einträge nur hinten anhängen: gespeichert wird die Stelle in der Liste
   skin: CHRC.skin,
-  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang', 'scheitel', 'pony', 'pferdeschwanz', 'afro'],
+  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang', 'scheitel', 'pony', 'pferdeschwanz', 'afro', 'locs', 'seitenzopf', 'wellenbob', 'silberlocken'],
   hairC: CHRC.hairC,
   beard: ['keiner', 'stoppel', 'schnurrbart', 'spitzbart', 'vollbart'],
   glasses: ['keine', 'rund', 'eckig', 'sonnenbrille'],

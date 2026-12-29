@@ -254,13 +254,29 @@ wege: [
   // Woran Lichterketten hängen dürfen (85h-strom.js)
   anker: [{ k: 'dach' }, { k: 'baum', max: 7 }, { k: 'pfosten', max: 7 }],
   chr: {
-    hats: ['sugegasa', 'stroh', 'kappe', 'kapuze'],
+    hats: ['sugegasa', 'stroh', 'kappe', 'fischer', 'kapuze', 'keiner'],
     regen: { farbe: 'indigo', schnitt: 'anzug', stiefel: 'tinte' }, // zweiteiliger Regenanzug (合羽)
     def: {
       top: 0, topArt: 'hemd', pattern: 'uni',
       pants: 'hose', pantsC: 2,
       boots: 1, bootArt: 'stiefel',
-      hat: 'sugegasa', extra: 'halstuch'
+      hat: 'stroh', extra: 'halstuch'
+    },
+    pool: {
+      skin: [0, 1, 2],
+      hair: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14],
+      hairC: [0, 1, 4],
+      top: [0, 1, 2, 3, 4, 5],
+      topArt: ['hemd', 'tee', 'jacke', 'pulli'],
+      over: ['keins', 'keins', 'hanten', 'arbeit', 'schuerze', 'weste', 'strick'],
+      overC: [0, 1, 2, 3, 5],
+      pattern: ['uni', 'uni', 'streifen', 'karo'],
+      pants: ['hose', 'hose', 'latz', 'shorts'],
+      pantsC: [0, 1, 2, 3, 4],
+      boots: [0, 1, 2, 3, 5],
+      bootArt: ['stiefel', 'gummi', 'sandale'],
+      hat: ['stroh', 'kappe', 'fischer', 'sugegasa', 'keiner', 'keiner'],
+      extra: ['keins', 'halstuch', 'halstuch', 'guertel']
     }
   },
   ziel: 'Leg so viel Vorrat an, dass er durch vier Monate Schnee reicht.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)

@@ -3067,7 +3067,7 @@ const PUP_KAT = (() => {
       basken: { n: 'Baskenmütze', full: true, origin: 'Grundausstattung' },
       fischer: { n: 'Fischerhut', full: true, origin: 'Grundausstattung' },
       stirnband: { n: 'Stirnband', full: false, origin: 'New York', unlock: 'hat:stirnband' },
-      kopftuch: { n: 'Kopftuch', full: true, origin: 'New York' },
+      kopftuch: { n: 'Kopftuch', full: true, origin: 'Grundausstattung' },
       kapuze: { n: 'Kapuze', full: true, origin: 'Regenwetter' },
       sugegasa: { n: 'Sugegasa', full: true, origin: '東北 (Tōhoku)', unlock: 'hat:sugegasa' },
     }),
@@ -5507,7 +5507,7 @@ const unlockReg = (id, def) => {
   return UNLOCKS[id];
 };
 const heimatReg = (id, cat, label) => { unlockReg(id, { cat, label, defaultFree: false, year: 2, heimat: true }); Object.defineProperty(UNLOCKS[id], 'hint', { get: () => { const R = Object.values(REGIONS).find((r) => r.frei && r.frei.was.includes(id)); return (R ? R.frei.n + ' oder ab' : 'Ab') + ' Stufe Beetkenner'; } }); };
-[['hat:sugegasa', 'Sugegasa (Reishut)'], ['over:walk', 'Walkjacke'], ['over:leinen', 'Leinenhemd'], ['over:hanten', 'Hanten (Steppjacke)'], ['pattern:passe', 'Lopapeysa (Rundpasse)'], ['over:huipil', 'Huipil (weites Hemd mit Borte)'], ['over:tilma', 'Tilma (geknoteter Umhang)'], ['hat:stirnband', 'Stirnband']].forEach(([id, n]) => heimatReg(id, 'kleid', n));
+[['hat:sugegasa', 'Sugegasa (Binsenhut)'], ['over:walk', 'Walkjacke'], ['over:leinen', 'Leinenhemd'], ['over:hanten', 'Hanten (Steppjacke)'], ['pattern:passe', 'Lopapeysa (Rundpasse)'], ['over:huipil', 'Huipil (weites Hemd mit Borte)'], ['over:tilma', 'Tilma (geknoteter Umhang)'], ['hat:stirnband', 'Stirnband']].forEach(([id, n]) => heimatReg(id, 'kleid', n));
 heimatReg('pet:schildkroete', 'tier', 'Landschildkröte');
 unlockReg('deko:dusche', { cat: 'deko', label: 'Außendusche', hint: 'Ab Stufe Beetkenner oder nach „Zehn Kilo“', defaultFree: false, year: 2, goal: 'kg10' });
 unlockReg('deko:metalltisch', { cat: 'deko', label: 'Metalltisch', hint: 'Nach der ersten Ernte', defaultFree: false, goal: 'ernte1' });
@@ -5848,8 +5848,24 @@ wege: [
   },
   anker: [{ k: 'glas', max: 7 }, { k: 'pfosten', max: 7 }],
   chr: {
-    hats: ['muetze', 'woll', 'kappe', 'kapuze'], regen: { farbe: 'ocker', schnitt: 'knebel', stiefel: 'schieferblau' },
-    def: { top: 0, topArt: 'pulli', pattern: 'passe', pants: 'hose', pantsC: 0, boots: 0, bootArt: 'gummi', hat: 'muetze', extra: 'keins' }
+    hats: ['muetze', 'woll', 'kappe', 'fischer', 'kapuze', 'keiner'], regen: { farbe: 'ocker', schnitt: 'knebel', stiefel: 'schieferblau' },
+    def: { top: 0, topArt: 'pulli', pattern: 'passe', pants: 'hose', pantsC: 0, boots: 0, bootArt: 'gummi', hat: 'muetze', extra: 'keins' },
+    pool: {
+      skin: [0, 1, 2],
+      hair: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14],
+      hairC: [0, 1, 2, 3, 4, 5],
+      top: [0, 1, 2, 3, 4, 5],
+      topArt: ['pulli', 'jacke', 'hemd', 'tee'],
+      over: ['keins', 'keins', 'strick', 'weste', 'arbeit', 'mantel'],
+      overC: [0, 1, 2, 3, 4, 5],
+      pattern: ['passe', 'uni', 'uni', 'streifen', 'karo'],
+      pants: ['hose', 'hose', 'latz'],
+      pantsC: [0, 1, 2, 3, 4],
+      boots: [0, 1, 2, 3, 5],
+      bootArt: ['gummi', 'stiefel'],
+      hat: ['muetze', 'woll', 'kappe', 'fischer', 'keiner', 'keiner'],
+      extra: ['keins', 'keins', 'halstuch', 'guertel']
+    }
   },
   ziel: 'Bring frische Kräuter und Salat durch den dunklen Winter: zuerst ins Café im Schwimmbad, am Ende in den ganzen Ort.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
   intro: [
@@ -6409,13 +6425,29 @@ wege: [
   },
   anker: [{ k: 'dach' }, { k: 'baum', max: 7 }, { k: 'pfosten', max: 7 }],
   chr: {
-    hats: ['sugegasa', 'stroh', 'kappe', 'kapuze'],
+    hats: ['sugegasa', 'stroh', 'kappe', 'fischer', 'kapuze', 'keiner'],
     regen: { farbe: 'indigo', schnitt: 'anzug', stiefel: 'tinte' }, // zweiteiliger Regenanzug (合羽)
     def: {
       top: 0, topArt: 'hemd', pattern: 'uni',
       pants: 'hose', pantsC: 2,
       boots: 1, bootArt: 'stiefel',
-      hat: 'sugegasa', extra: 'halstuch'
+      hat: 'stroh', extra: 'halstuch'
+    },
+    pool: {
+      skin: [0, 1, 2],
+      hair: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14],
+      hairC: [0, 1, 4],
+      top: [0, 1, 2, 3, 4, 5],
+      topArt: ['hemd', 'tee', 'jacke', 'pulli'],
+      over: ['keins', 'keins', 'hanten', 'arbeit', 'schuerze', 'weste', 'strick'],
+      overC: [0, 1, 2, 3, 5],
+      pattern: ['uni', 'uni', 'streifen', 'karo'],
+      pants: ['hose', 'hose', 'latz', 'shorts'],
+      pantsC: [0, 1, 2, 3, 4],
+      boots: [0, 1, 2, 3, 5],
+      bootArt: ['stiefel', 'gummi', 'sandale'],
+      hat: ['stroh', 'kappe', 'fischer', 'sugegasa', 'keiner', 'keiner'],
+      extra: ['keins', 'halstuch', 'halstuch', 'guertel']
     }
   },
   ziel: 'Leg so viel Vorrat an, dass er durch vier Monate Schnee reicht.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
@@ -6946,13 +6978,29 @@ wege: [
   },
   anker: [{ k: 'dach' }, { k: 'pergola', max: 8 }, { k: 'mauer', max: 8 }, { k: 'baum', max: 7 }, { k: 'pfosten', max: 7 }],
   chr: {
-    hats: ['stroh', 'sonne', 'kappe', 'kapuze'],
+    hats: ['stroh', 'sonne', 'kappe', 'basken', 'kapuze', 'keiner'],
     regen: { farbe: 'oliv', schnitt: 'wachs', stiefel: 'waldgruen' }, // gewachste Jacke mit Kordkragen
     def: {
       top: 5, topArt: 'hemd', pattern: 'uni',
       pants: 'hose', pantsC: 0,
       boots: 2, bootArt: 'sandale',
       hat: 'stroh', extra: 'halstuch'
+    },
+    pool: {
+      skin: [0, 1, 2, 3],
+      hair: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14],
+      hairC: [0, 1, 2, 4, 5],
+      top: [0, 1, 2, 3, 4, 5],
+      topArt: ['hemd', 'tee', 'pulli', 'jacke'],
+      over: ['keins', 'keins', 'leinen', 'schuerze', 'weste', 'strick'],
+      overC: [0, 1, 2, 3, 4, 5],
+      pattern: ['uni', 'uni', 'streifen', 'karo'],
+      pants: ['hose', 'shorts', 'rock', 'latz'],
+      pantsC: [0, 1, 2, 3, 4],
+      boots: [0, 1, 2, 3, 5],
+      bootArt: ['sandale', 'stiefel'],
+      hat: ['stroh', 'sonne', 'kappe', 'basken', 'keiner', 'keiner'],
+      extra: ['keins', 'halstuch', 'halstuch', 'guertel']
     }
   },
   waterCap: 1200,
@@ -7532,9 +7580,9 @@ wege: [
       dank: [{ art: 'mat', z: 15, b: 3 }, { art: 'karren', n: 2 }, { art: 'mat', z: 25, b: 10 }],
       say: { gruss: ['Hey! Can I dig something?', 'Is that a real worm? Cool!', 'Mira, my bike has a new seat!'], wunsch: ['You got any of the red ones?', 'I am so hungry I could eat a vegetable.'], danke: ['Wow, thanks! It is still warm from the sun!', 'I found you some bricks!'] },
       chr: { skin: 3, hair: 0, hairC: 0, topArt: 'tee', top: 1, pattern: 'streifen', pants: 'shorts', pantsC: 0 } },
-    { id: 'wong', n: 'Mrs. Wong', wer: 'Näht in einer Werkstatt an der Canal Street', ab: 4, isst: ['wongsuppe', 'gurkensalat'], mag: ['U', 'g', 'n'], t: 'Mrs. Wong zieht auf dem Fensterbrett Frühlingszwiebeln in Konservendosen. Sie sagt wenig und sieht alles.',
+    { id: 'wong', n: 'Mrs. Wong', wer: 'Näht in einer Werkstatt an der Canal Street', ab: 4, isst: ['wongsuppe', 'gurkensalat'], mag: ['U', 'g', 'n'], t: 'Mrs. Wong zieht auf dem Fensterbrett Frühlingszwiebeln in Konservendosen und gibt jedem auf dem Block praktische Gartentipps.',
       dank: [{ art: 'samen', k: 'g' }, { art: 'mat', z: 20, b: 8 }, { art: 'karren', n: 4 }],
-      say: { gruss: ['Good morning. Too close, those plants.', 'Water in the morning, not at noon.', 'Very nice. Very nice.'], wunsch: ['Cucumber ready soon? I can wait.', 'My soup needs something green.'], danke: ['Thank you. Very fresh. Very good.', 'Next time I bring you soup.'] },
+      say: { gruss: ['Good morning! Those plants are a little too close together.', 'Water early in the morning, not at noon.', 'Your beds are looking really good this week.'], wunsch: ['Are those cucumbers almost ready? I could use one.', 'I would love some fresh greens for tonight’s soup.'], danke: ['Thank you, these are wonderfully fresh.', 'Next time I will bring down a pot of soup for you.'] },
       chr: { skin: 1, hair: 5, hairC: 0, topArt: 'hemd', top: 2, pants: 'hose', pantsC: 2 } }
   ],
   tisch: {
@@ -7610,8 +7658,24 @@ wege: [
     kuebel: { n: 'Schmalzeimer', c: TOPF.ocker, c2: TOPF.zinnober }
   },
   chr: {
-    hats: ['kappe', 'basecap', 'fischer', 'kopftuch'], regen: { farbe: 'ocker', schnitt: 'anzug', stiefel: 'zinnober' },
-    def: { top: 0, topArt: 'tee', pattern: 'streifen', pants: 'schlag', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins', hair: 10 }
+    hats: ['kappe', 'basecap', 'fischer', 'kopftuch', 'stirnband', 'muetze', 'keiner'], regen: { farbe: 'ocker', schnitt: 'anzug', stiefel: 'zinnober' },
+    def: { top: 0, topArt: 'tee', pattern: 'streifen', pants: 'schlag', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins' },
+    pool: {
+      skin: [0, 1, 2, 3, 4, 5],
+      hair: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      hairC: [0, 1, 2, 3, 4, 5],
+      top: [0, 1, 2, 3, 4, 5],
+      topArt: ['tee', 'hemd', 'jacke', 'pulli'],
+      over: ['keins', 'keins', 'arbeit', 'weste', 'hosentraeger', 'strick', 'schuerze', 'mantel'],
+      overC: [0, 1, 2, 3, 4, 5],
+      pattern: ['uni', 'uni', 'streifen', 'karo'],
+      pants: ['hose', 'schlag', 'latz', 'shorts', 'rock'],
+      pantsC: [0, 1, 2, 3, 4, 5],
+      boots: [0, 1, 2, 3, 4, 5],
+      bootArt: ['stiefel', 'sandale'],
+      hat: ['keiner', 'keiner', 'kappe', 'basecap', 'fischer', 'kopftuch', 'stirnband', 'muetze'],
+      extra: ['keins', 'keins', 'halstuch', 'guertel']
+    }
   },
   ziel: 'Deck am Zaun einen Tisch für den Block. Wer satt ist, packt im Garten mit an.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
   intro: [
@@ -7984,7 +8048,7 @@ REGIONS.sued = {
     arten: ['hund', 'katze'], rassen: ['dackel', 'spitz'],
     start: [{ sp: 'hund', n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }],
     def: { hund: { n: 'Wolle', fur: 'schwarzweiss', ears: 'schlapp' }, katze: { n: 'Minka', fur: 'weiss' }, schildkroete: { n: 'Schorsch', panzer: 'oliv' } },
-    names: { hund: ['Wolle', 'Fiete', 'Bello', 'Emma', 'Balu', 'Rudi'], katze: ['Minka', 'Findus', 'Mohrle', 'Mimi', 'Peterle', 'Socke'], schildkroete: ['Schorsch', 'Frieda', 'Gustl', 'Trudi', 'Anton'] }
+    names: { hund: ['Wolle', 'Fiete', 'Bello', 'Emma', 'Balu', 'Rudi'], katze: ['Minka', 'Findus', 'Lotti', 'Mimi', 'Peterle', 'Socke'], schildkroete: ['Schorsch', 'Frieda', 'Gustl', 'Trudi', 'Anton'] }
   },
   names: { figur: ['Gertrud', 'Hannelore', 'Rosi', 'Erika', 'Lena', 'Mira', 'Aylin', 'Paula', 'Karl', 'Eugen', 'Jonas', 'Emre', 'Matthis', 'Toni', 'Kim', 'Luca'] },
   gesten: [{ k: 'look', p: 1 }, { k: 'scrape', p: 0.6 }, { k: 'stretch', p: 0.4 }, { k: 'phone', p: 0.35 }, { k: 'werkzeug', p: 0.6 }, { k: 'notiz', p: 0.5, ort: 'beet' }, { k: 'ferne', p: 0.5, wetter: 'trocken' }],
@@ -8442,9 +8506,30 @@ REGDEF.wid = (S) => ({
   gefaess: { beet: 'weidenkorb', baum: 'sack' },
   werkzeug: 'terrakotta', well: 'oelschoepf', scheuche: 'sonnenhut',
   chr: {
-    hats: ['kopftuch'],
+    hats: ['kopftuch', 'stroh', 'kappe', 'fischer', 'keiner'],
     regen: { farbe: 'indigo', schnitt: 'matte', stiefel: 'dunkelholz' },
-    def: { skin: 4, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'keins', overC: 0, pants: 'rock', pantsC: 2, boots: 0, bootArt: 'sandale', hat: 'kopftuch', extra: 'keins' }
+    def: { skin: 4, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'keins', overC: 0, pants: 'rock', pantsC: 2, boots: 0, bootArt: 'sandale', hat: 'kopftuch', extra: 'keins' },
+    pool: {
+      skin: [3, 4, 5],
+      hair: [0, 1, 2, 3, 4, 10, 11, 12, 14],
+      hairC: [0, 1, 4],
+      top: [0, 1, 2, 3, 4, 5],
+      topArt: ['hemd', 'tee'],
+      over: ['keins', 'keins', 'schuerze', 'leinen'],
+      overC: [0, 1, 2, 3, 4, 5],
+      pattern: ['uni', 'uni', 'streifen', 'karo'],
+      pants: ['rock', 'rock', 'hose', 'shorts'],
+      pantsC: [0, 1, 2, 3, 5],
+      boots: [0, 2, 3, 5],
+      bootArt: ['sandale', 'stiefel'],
+      hat: ['kopftuch', 'kopftuch', 'stroh', 'fischer', 'kappe', 'keiner'],
+      extra: ['keins', 'keins', 'halstuch', 'guertel'],
+      m: ['Samba', 'Demba'],
+      mPants: ['hose', 'shorts'],
+      mHat: ['keiner', 'kappe', 'stroh', 'fischer'],
+      mOver: ['keins', 'keins', 'leinen'],
+      mBeard: ['keiner', 'keiner', 'stoppel', 'vollbart']
+    }
   },
   frei: { n: 'Ferlo', was: ['rank:pyramide', 'komp:miete'] },
   gesten: S.gesten.filter((g) => g.k !== 'phone'), // 2010 gab es in Widou noch keinen Handyempfang
@@ -8804,7 +8889,31 @@ wege: [
     temazcal: { n: 'Dampfbad (temazcalli)', c: TOPF.papier, c2: TOPF.zinnober }, cuexcomatl: { n: 'Maisspeicher (cuezcomatl)', c: TOPF.ocker, c2: TOPF.stroh },
     comal: { n: 'Feuerstelle mit Comalli', c: TOPF.terrakotta, c2: TOPF.dunkelholz }, erntekorb: { n: 'Erntekorb (chiquihuitl)', c: TOPF.stroh, c2: TOPF.zinnober }
   },
-  chr: { hats: ['stirnband'], regen: { farbe: 'stroh', schnitt: 'matte', stiefel: 'dunkelholz' }, def: { skin: 3, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'huipil', overC: 0, pants: 'rock', pantsC: 3, boots: 0, bootArt: 'sandale', hat: 'keiner', extra: 'keins' } },
+  chr: {
+    hats: ['stirnband', 'kranz', 'kopftuch', 'keiner'],
+    regen: { farbe: 'stroh', schnitt: 'matte', stiefel: 'dunkelholz' },
+    def: { skin: 3, hair: 1, hairC: 0, top: 0, topArt: 'hemd', over: 'huipil', overC: 0, pants: 'rock', pantsC: 3, boots: 0, bootArt: 'sandale', hat: 'keiner', extra: 'keins' },
+    pool: {
+      skin: [2, 3, 4],
+      hair: [0, 1, 4, 6, 9, 12],
+      hairC: [0, 1],
+      top: [0, 1, 2, 3, 4, 5],
+      topArt: ['hemd', 'ohne'],
+      over: ['huipil', 'huipil', 'keins'],
+      overC: [0, 1, 2, 3, 4, 5],
+      pattern: ['uni', 'uni', 'streifen', 'karo'],
+      pants: ['rock'],
+      pantsC: [0, 1, 2, 3, 5],
+      boots: [0, 2, 3],
+      bootArt: ['sandale'],
+      hat: ['keiner', 'keiner', 'stirnband', 'kranz', 'kopftuch'],
+      extra: ['keins'],
+      m: ['Cuauhtli', 'Tochtli', 'Mazatl', 'Acatl', 'Quiyahuitl', 'Coatl', 'Ozomatli', 'Elotl'],
+      mOver: ['tilma', 'tilma', 'keins'],
+      mTopArt: ['ohne', 'hemd'],
+      mBeard: ['keiner', 'keiner', 'stoppel']
+    }
+  },
   frei: { n: 'Xochimilco', was: ['over:huipil', 'over:tilma', 'hat:stirnband', 'deko:temazcal', 'deko:cuexcomatl'] },
   ziel: 'Halt den Kanal lebendig und bring deine Ernte mit dem Boot zum Markt.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
   intro: [
@@ -9339,7 +9448,7 @@ const PETSP = kat('PETSP', {
     get note() { return (GIBT.katzen ? 'Der Hund verjagt Katzen, dann scharren sie seltener in der Saat. Er gräbt aber auch mal' : 'Der Hund gräbt ab und zu') + ' ein Loch ins Beet (eine Buddelecke hilft)' + (GIBT.rasen ? ', und gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.' : '.'); }
   },
   katze: {
-    n: 'Katze', max: 1, lade: 2, id: 'cat', pre: 'c', def: CAT0, san: sanCat, names: ['Minka', 'Findus', 'Mohrle'],
+    n: 'Katze', max: 1, lade: 2, id: 'cat', pre: 'c', def: CAT0, san: sanCat, names: ['Minka', 'Findus', 'Lotti'],
     opts: [['fur', 'Fell', 'bild', Object.keys(CATFUR).map((k) => [k, FELLN[k] || k])]],
     note: 'Die eigene Katze hält ihr Revier: Nachbarskatzen kommen etwas seltener. Sie streift herum, sonnt sich und lässt sich streicheln; in frischer Saat scharrt sie nur selten. Minuspunkte gibt es keine.'
   },
@@ -12986,7 +13095,7 @@ const seasonAt = (d) => { const S = SEAS(); if (jahrlos()) return regenzeit(d) ?
 const CHRC = STYLE.g('figuren').chr; // Hauttöne, Haar-, Kleiderfarben im Stil-Paket (00c-stil-figuren.js)
 const CHR = {
   skin: CHRC.skin,
-  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang', 'scheitel', 'pony', 'pferdeschwanz', 'afro'],
+  hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang', 'scheitel', 'pony', 'pferdeschwanz', 'afro', 'locs', 'seitenzopf', 'wellenbob', 'silberlocken'],
   hairC: CHRC.hairC,
   beard: ['keiner', 'stoppel', 'schnurrbart', 'spitzbart', 'vollbart'],
   glasses: ['keine', 'rund', 'eckig', 'sonnenbrille'],
@@ -22834,7 +22943,32 @@ const chrRandom = (name, keepDef) => {
   const o = { name: name || CHR0.name, skin: rnd('skin'), hair: rnd('hair'), hairC: rnd('hairC'), beard: (name || CHR0.name) === CHR0.name ? 'keiner' : pick(['keiner', 'keiner', 'keiner', ...CHR.beard]), glasses: pick(['keine', 'keine', 'keine', ...zeitKleid('glasses', CHR.glasses)]), top: rnd('top'), topArt: pick(zeitKleid('topArt', ['tee', 'hemd', 'pulli', 'jacke'])), over: pick(['keins', 'keins', ...zeitKleid('over', chrOverNow())]), overC: rnd('overC'), face: pick(CHR.face), pattern: pick(zeitKleid('pattern', ['uni', 'uni', 'streifen', 'karo'])), pants: pick(zeitKleid('pants', ['hose', 'latz', 'shorts', 'rock'])), pantsC: rnd('pantsC'), boots: rnd('boots'), hat: pick(zeitKleid('hat', CHR.hat).filter((x) => !hatLocked(x))), extra: pick(zeitKleid('extra', ['keins', 'keins', 'keins', 'halstuch', 'guertel'])), ...(Math.random() < 0.2 ? { freckles: true } : {}), ...(Math.random() < 0.3 ? { wangen: false } : {}) };
   if (!gabEs('bootArt:stiefel')) o.bootArt = 'sandale';
   overKontrast(o);
-  if (keepDef && typeof REG !== 'undefined' && REG && REG.chr && REG.chr.def) Object.assign(o, { over: 'keins' }, REG.chr.def);
+  if (keepDef && typeof REG !== 'undefined' && REG && REG.chr) {
+    const P = REG.chr.pool;
+    if (P) {
+      const nm = name || CHR0.name, isM = Array.isArray(P.m) && P.m.includes(nm);
+      const from = (k, pool, ok) => {
+        if (!Array.isArray(pool) || !pool.length) return;
+        let L = ok ? pool.filter(ok) : pool;
+        if (!L.length) return;
+        o[k] = pick(L);
+      };
+      ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots'].forEach((k) => from(k, isM && P['m' + k[0].toUpperCase() + k.slice(1)] || P[k]));
+      ['topArt', 'over', 'pattern', 'pants', 'bootArt', 'extra', 'beard', 'glasses'].forEach((k) => {
+        const raw = isM && P['m' + k[0].toUpperCase() + k.slice(1)] || P[k];
+        if (!Array.isArray(raw) || !raw.length) return;
+        const allowed = k === 'beard' ? CHR.beard : k === 'glasses' ? zeitKleid('glasses', CHR.glasses) : zeitKleid(k, CHR[k]);
+        from(k, raw, (x) => allowed.includes(x) && (k !== 'over' || chrOverNow().includes(x)));
+      });
+      const hRaw = isM && P.mHat || P.hat;
+      if (Array.isArray(hRaw) && hRaw.length) from('hat', hRaw, (x) => zeitKleid('hat', chrHatsNow()).includes(x) && !hatLocked(x));
+      if (isM && Array.isArray(P.mBeard)) from('beard', P.mBeard, (x) => CHR.beard.includes(x));
+      if (!isM && Array.isArray(P.m)) o.beard = 'keiner';
+      overKontrast(o);
+    } else if (REG.chr.def) {
+      Object.assign(o, { over: 'keins' }, REG.chr.def);
+    }
+  }
   return o;
 };
 

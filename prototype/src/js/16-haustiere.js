@@ -48,7 +48,7 @@ const PETSP = kat('PETSP', {
     get note() { return (GIBT.katzen ? 'Der Hund verjagt Katzen, dann scharren sie seltener in der Saat. Er gräbt aber auch mal' : 'Der Hund gräbt ab und zu') + ' ein Loch ins Beet (eine Buddelecke hilft)' + (GIBT.rasen ? ', und gelbe Flecken im Rasen verschwinden, wenn man gleich nachgießt.' : '.'); }
   },
   katze: {
-    n: 'Katze', max: 1, lade: 2, id: 'cat', pre: 'c', def: CAT0, san: sanCat, names: ['Minka', 'Findus', 'Mohrle'],
+    n: 'Katze', max: 1, lade: 2, id: 'cat', pre: 'c', def: CAT0, san: sanCat, names: ['Minka', 'Findus', 'Lotti'],
     opts: [['fur', 'Fell', 'bild', Object.keys(CATFUR).map((k) => [k, FELLN[k] || k])]],
     note: 'Die eigene Katze hält ihr Revier: Nachbarskatzen kommen etwas seltener. Sie streift herum, sonnt sich und lässt sich streicheln; in frischer Saat scharrt sie nur selten. Minuspunkte gibt es keine.'
   },

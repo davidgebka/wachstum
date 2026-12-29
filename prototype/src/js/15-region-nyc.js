@@ -141,9 +141,9 @@ wege: [
       dank: [{ art: 'mat', z: 15, b: 3 }, { art: 'karren', n: 2 }, { art: 'mat', z: 25, b: 10 }],
       say: { gruss: ['Hey! Can I dig something?', 'Is that a real worm? Cool!', 'Mira, my bike has a new seat!'], wunsch: ['You got any of the red ones?', 'I am so hungry I could eat a vegetable.'], danke: ['Wow, thanks! It is still warm from the sun!', 'I found you some bricks!'] },
       chr: { skin: 3, hair: 0, hairC: 0, topArt: 'tee', top: 1, pattern: 'streifen', pants: 'shorts', pantsC: 0 } },
-    { id: 'wong', n: 'Mrs. Wong', wer: 'Näht in einer Werkstatt an der Canal Street', ab: 4, isst: ['wongsuppe', 'gurkensalat'], mag: ['U', 'g', 'n'], t: 'Mrs. Wong zieht auf dem Fensterbrett Frühlingszwiebeln in Konservendosen. Sie sagt wenig und sieht alles.',
+    { id: 'wong', n: 'Mrs. Wong', wer: 'Näht in einer Werkstatt an der Canal Street', ab: 4, isst: ['wongsuppe', 'gurkensalat'], mag: ['U', 'g', 'n'], t: 'Mrs. Wong zieht auf dem Fensterbrett Frühlingszwiebeln in Konservendosen und gibt jedem auf dem Block praktische Gartentipps.',
       dank: [{ art: 'samen', k: 'g' }, { art: 'mat', z: 20, b: 8 }, { art: 'karren', n: 4 }],
-      say: { gruss: ['Good morning. Too close, those plants.', 'Water in the morning, not at noon.', 'Very nice. Very nice.'], wunsch: ['Cucumber ready soon? I can wait.', 'My soup needs something green.'], danke: ['Thank you. Very fresh. Very good.', 'Next time I bring you soup.'] },
+      say: { gruss: ['Good morning! Those plants are a little too close together.', 'Water early in the morning, not at noon.', 'Your beds are looking really good this week.'], wunsch: ['Are those cucumbers almost ready? I could use one.', 'I would love some fresh greens for tonight’s soup.'], danke: ['Thank you, these are wonderfully fresh.', 'Next time I will bring down a pot of soup for you.'] },
       chr: { skin: 1, hair: 5, hairC: 0, topArt: 'hemd', top: 2, pants: 'hose', pantsC: 2 } }
   ],
   // Der Tisch am Zaun (28u-tisch.js): Zweck der Ernte. stufen: [Teller in einem Jahr, wen der Garten dann versorgt, ein Satz]
@@ -223,8 +223,24 @@ wege: [
     kuebel: { n: 'Schmalzeimer', c: TOPF.ocker, c2: TOPF.zinnober }
   },
   chr: {
-    hats: ['kappe', 'basecap', 'fischer', 'kopftuch'], regen: { farbe: 'ocker', schnitt: 'anzug', stiefel: 'zinnober' },
-    def: { top: 0, topArt: 'tee', pattern: 'streifen', pants: 'schlag', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins', hair: 10 }
+    hats: ['kappe', 'basecap', 'fischer', 'kopftuch', 'stirnband', 'muetze', 'keiner'], regen: { farbe: 'ocker', schnitt: 'anzug', stiefel: 'zinnober' },
+    def: { top: 0, topArt: 'tee', pattern: 'streifen', pants: 'schlag', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins' },
+    pool: {
+      skin: [0, 1, 2, 3, 4, 5],
+      hair: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      hairC: [0, 1, 2, 3, 4, 5],
+      top: [0, 1, 2, 3, 4, 5],
+      topArt: ['tee', 'hemd', 'jacke', 'pulli'],
+      over: ['keins', 'keins', 'arbeit', 'weste', 'hosentraeger', 'strick', 'schuerze', 'mantel'],
+      overC: [0, 1, 2, 3, 4, 5],
+      pattern: ['uni', 'uni', 'streifen', 'karo'],
+      pants: ['hose', 'schlag', 'latz', 'shorts', 'rock'],
+      pantsC: [0, 1, 2, 3, 4, 5],
+      boots: [0, 1, 2, 3, 4, 5],
+      bootArt: ['stiefel', 'sandale'],
+      hat: ['keiner', 'keiner', 'kappe', 'basecap', 'fischer', 'kopftuch', 'stirnband', 'muetze'],
+      extra: ['keins', 'keins', 'halstuch', 'guertel']
+    }
   },
   ziel: 'Deck am Zaun einen Tisch für den Block. Wer satt ist, packt im Garten mit an.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
   intro: [

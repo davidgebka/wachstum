@@ -189,8 +189,24 @@ wege: [
   },
   anker: [{ k: 'glas', max: 7 }, { k: 'pfosten', max: 7 }],
   chr: {
-    hats: ['muetze', 'woll', 'kappe', 'kapuze'], regen: { farbe: 'ocker', schnitt: 'knebel', stiefel: 'schieferblau' },
-    def: { top: 0, topArt: 'pulli', pattern: 'passe', pants: 'hose', pantsC: 0, boots: 0, bootArt: 'gummi', hat: 'muetze', extra: 'keins' }
+    hats: ['muetze', 'woll', 'kappe', 'fischer', 'kapuze', 'keiner'], regen: { farbe: 'ocker', schnitt: 'knebel', stiefel: 'schieferblau' },
+    def: { top: 0, topArt: 'pulli', pattern: 'passe', pants: 'hose', pantsC: 0, boots: 0, bootArt: 'gummi', hat: 'muetze', extra: 'keins' },
+    pool: {
+      skin: [0, 1, 2],
+      hair: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14],
+      hairC: [0, 1, 2, 3, 4, 5],
+      top: [0, 1, 2, 3, 4, 5],
+      topArt: ['pulli', 'jacke', 'hemd', 'tee'],
+      over: ['keins', 'keins', 'strick', 'weste', 'arbeit', 'mantel'],
+      overC: [0, 1, 2, 3, 4, 5],
+      pattern: ['passe', 'uni', 'uni', 'streifen', 'karo'],
+      pants: ['hose', 'hose', 'latz'],
+      pantsC: [0, 1, 2, 3, 4],
+      boots: [0, 1, 2, 3, 5],
+      bootArt: ['gummi', 'stiefel'],
+      hat: ['muetze', 'woll', 'kappe', 'fischer', 'keiner', 'keiner'],
+      extra: ['keins', 'keins', 'halstuch', 'guertel']
+    }
   },
   ziel: 'Bring frische Kräuter und Salat durch den dunklen Winter: zuerst ins Café im Schwimmbad, am Ende in den ganzen Ort.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
   intro: [
