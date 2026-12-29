@@ -11,24 +11,34 @@ const chrRandom = (name, keepDef) => {
   if (keepDef && typeof REG !== 'undefined' && REG && REG.chr) {
     const P = REG.chr.pool;
     if (P) {
-      const nm = name || CHR0.name, isM = Array.isArray(P.m) && P.m.includes(nm);
+      const nm = name || CHR0.name;
+      const isM = Array.isArray(P.m) && P.m.includes(nm);
+      const isNB = Array.isArray(P.nb) && P.nb.includes(nm);
+      const isF = (Array.isArray(P.f) && P.f.includes(nm)) || (Array.isArray(P.m) && !isM && !isNB);
       const from = (k, pool, ok) => {
         if (!Array.isArray(pool) || !pool.length) return;
         let L = ok ? pool.filter(ok) : pool;
         if (!L.length) return;
         o[k] = pick(L);
       };
-      ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots'].forEach((k) => from(k, isM && P['m' + k[0].toUpperCase() + k.slice(1)] || P[k]));
+      ['skin', 'hair', 'hairC', 'top', 'overC', 'pantsC', 'boots'].forEach((k) => from(k, isM && P['m' + k[0].toUpperCase() + k.slice(1)] || isNB && P['nb' + k[0].toUpperCase() + k.slice(1)] || P[k]));
       ['topArt', 'over', 'pattern', 'pants', 'bootArt', 'extra', 'beard', 'glasses'].forEach((k) => {
-        const raw = isM && P['m' + k[0].toUpperCase() + k.slice(1)] || P[k];
+        const raw = isM && P['m' + k[0].toUpperCase() + k.slice(1)] || isNB && P['nb' + k[0].toUpperCase() + k.slice(1)] || P[k];
         if (!Array.isArray(raw) || !raw.length) return;
         const allowed = k === 'beard' ? CHR.beard : k === 'glasses' ? zeitKleid('glasses', CHR.glasses) : zeitKleid(k, CHR[k]);
         from(k, raw, (x) => allowed.includes(x) && (k !== 'over' || chrOverNow().includes(x)));
       });
-      const hRaw = isM && P.mHat || P.hat;
+      const hRaw = isM && P.mHat || isNB && P.nbHat || P.hat;
       if (Array.isArray(hRaw) && hRaw.length) from('hat', hRaw, (x) => zeitKleid('hat', chrHatsNow()).includes(x) && !hatLocked(x));
-      if (isM && Array.isArray(P.mBeard)) from('beard', P.mBeard, (x) => CHR.beard.includes(x));
-      if (!isM && Array.isArray(P.m)) o.beard = 'keiner';
+      if (isM) {
+        if (Array.isArray(P.mBeard)) from('beard', P.mBeard, (x) => CHR.beard.includes(x));
+        else if (!Array.isArray(P.beard)) o.beard = pick(['keiner', 'keiner', 'keiner', ...CHR.beard]);
+        if (!Array.isArray(P.mPants) && o.pants === 'rock' && Array.isArray(P.pants) && P.pants.some((p) => p !== 'rock')) from('pants', P.pants, (x) => x !== 'rock' && zeitKleid('pants', CHR.pants).includes(x));
+      } else if (isF) {
+        o.beard = 'keiner';
+      } else if (isNB) {
+        o.beard = Array.isArray(P.nbBeard) ? pick(P.nbBeard.filter((x) => CHR.beard.includes(x))) || 'keiner' : 'keiner';
+      }
       overKontrast(o);
     } else if (REG.chr.def) {
       Object.assign(o, { over: 'keins' }, REG.chr.def);

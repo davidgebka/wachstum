@@ -276,7 +276,10 @@ wege: [
       boots: [0, 1, 2, 3, 5],
       bootArt: ['stiefel', 'gummi', 'sandale'],
       hat: ['stroh', 'kappe', 'fischer', 'sugegasa', 'keiner', 'keiner'],
-      extra: ['keins', 'halstuch', 'halstuch', 'guertel']
+      extra: ['keins', 'halstuch', 'halstuch', 'guertel'],
+      f: ['Hanako', 'Yoshiko', 'Kazuko', 'Fumi', 'Sachiko', 'Keiko', 'Naoko', 'Chie'],
+      m: ['Kenji', 'Shigeru', 'Takeshi', 'Isamu', 'Minoru', 'Satoshi'],
+      nb: ['Makoto', 'Haru']
     }
   },
   ziel: 'Leg so viel Vorrat an, dass er durch vier Monate Schnee reicht.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)

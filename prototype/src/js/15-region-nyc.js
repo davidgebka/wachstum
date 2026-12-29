@@ -239,7 +239,10 @@ wege: [
       boots: [0, 1, 2, 3, 4, 5],
       bootArt: ['stiefel', 'sandale'],
       hat: ['keiner', 'keiner', 'kappe', 'basecap', 'fischer', 'kopftuch', 'stirnband', 'muetze'],
-      extra: ['keins', 'keins', 'halstuch', 'guertel']
+      extra: ['keins', 'keins', 'halstuch', 'guertel'],
+      f: ['Carmen', 'Yvonne', 'Luz', 'Gloria', 'Debbie', 'Lorraine', 'Mei', 'Iris'],
+      m: ['Willie', 'Hector', 'Leroy', 'Tony', 'Sal', 'Ángel'],
+      nb: ['Jackie', 'Frankie']
     }
   },
   ziel: 'Deck am Zaun einen Tisch für den Block. Wer satt ist, packt im Garten mit an.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)

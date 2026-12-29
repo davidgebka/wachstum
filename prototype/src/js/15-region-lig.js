@@ -206,7 +206,10 @@ wege: [
       boots: [0, 1, 2, 3, 5],
       bootArt: ['sandale', 'stiefel'],
       hat: ['stroh', 'sonne', 'kappe', 'basken', 'keiner', 'keiner'],
-      extra: ['keins', 'halstuch', 'halstuch', 'guertel']
+      extra: ['keins', 'halstuch', 'halstuch', 'guertel'],
+      f: ['Rosa', 'Teresa', 'Caterina', 'Franca', 'Giulia', 'Chiara', 'Nives', 'Ines'],
+      m: ['Gianni', 'Bacci', 'Giobatta', 'Luigi', 'Matteo', 'Piero', 'Elio'],
+      nb: ['Andrea']
     }
   },
   // Endliche Wasserknappheit: Zisterne (1200 l), 80 % Dachabfluss (Mönch-/Nonnenziegel), kein endloser Leitungswasser-Rückfall

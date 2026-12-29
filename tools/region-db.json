@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.114",
-    "generatedAt": "2026-12-29T12:04:08.606Z",
+    "version": "0.115",
+    "generatedAt": "2026-12-29T12:11:24.477Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1115,6 +1115,36 @@
           "farbe": "ocker",
           "schnitt": "knebel",
           "stiefel": "ocker"
+        },
+        "pool": {
+          "f": [
+            "Gertrud",
+            "Hannelore",
+            "Rosi",
+            "Erika",
+            "Lena",
+            "Mira",
+            "Aylin",
+            "Paula"
+          ],
+          "m": [
+            "Karl",
+            "Eugen",
+            "Jonas",
+            "Emre",
+            "Matthis"
+          ],
+          "nb": [
+            "Toni",
+            "Kim",
+            "Luca"
+          ],
+          "pants": [
+            "hose",
+            "latz",
+            "shorts",
+            "rock"
+          ]
         }
       },
       "anker": [
@@ -4543,6 +4573,28 @@
             "keins",
             "halstuch",
             "guertel"
+          ],
+          "f": [
+            "Guðrún",
+            "Sigríður",
+            "Sólveig",
+            "Ásta",
+            "Hildur",
+            "Birna",
+            "Katrín",
+            "Þóra"
+          ],
+          "m": [
+            "Jón",
+            "Einar",
+            "Gunnar",
+            "Sigurjón",
+            "Ólafur",
+            "Halldór",
+            "Kári"
+          ],
+          "nb": [
+            "Blær"
           ]
         }
       },
@@ -9020,6 +9072,28 @@
             "halstuch",
             "halstuch",
             "guertel"
+          ],
+          "f": [
+            "Hanako",
+            "Yoshiko",
+            "Kazuko",
+            "Fumi",
+            "Sachiko",
+            "Keiko",
+            "Naoko",
+            "Chie"
+          ],
+          "m": [
+            "Kenji",
+            "Shigeru",
+            "Takeshi",
+            "Isamu",
+            "Minoru",
+            "Satoshi"
+          ],
+          "nb": [
+            "Makoto",
+            "Haru"
           ]
         }
       },
@@ -13387,6 +13461,28 @@
             "halstuch",
             "halstuch",
             "guertel"
+          ],
+          "f": [
+            "Rosa",
+            "Teresa",
+            "Caterina",
+            "Franca",
+            "Giulia",
+            "Chiara",
+            "Nives",
+            "Ines"
+          ],
+          "m": [
+            "Gianni",
+            "Bacci",
+            "Giobatta",
+            "Luigi",
+            "Matteo",
+            "Piero",
+            "Elio"
+          ],
+          "nb": [
+            "Andrea"
           ]
         }
       },
@@ -17687,6 +17783,28 @@
             "keins",
             "halstuch",
             "guertel"
+          ],
+          "f": [
+            "Carmen",
+            "Yvonne",
+            "Luz",
+            "Gloria",
+            "Debbie",
+            "Lorraine",
+            "Mei",
+            "Iris"
+          ],
+          "m": [
+            "Willie",
+            "Hector",
+            "Leroy",
+            "Tony",
+            "Sal",
+            "Ángel"
+          ],
+          "nb": [
+            "Jackie",
+            "Frankie"
           ]
         }
       },
@@ -21933,6 +22051,18 @@
             "halstuch",
             "guertel"
           ],
+          "f": [
+            "Kumba",
+            "Penda",
+            "Aissata",
+            "Fatou",
+            "Mariama",
+            "Binta",
+            "Hawa",
+            "Aminata",
+            "Oumou",
+            "Dieynaba"
+          ],
           "m": [
             "Samba",
             "Demba"
@@ -25526,6 +25656,16 @@
           ],
           "extra": [
             "keins"
+          ],
+          "f": [
+            "Xochitl",
+            "Papalotl",
+            "Teyacapan",
+            "Tlaco",
+            "Xoco",
+            "Papan",
+            "Centehua",
+            "Xilotl"
           ],
           "m": [
             "Cuauhtli",

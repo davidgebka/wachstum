@@ -113,6 +113,7 @@ wege: [
       bootArt: ['sandale'],
       hat: ['keiner', 'keiner', 'stirnband', 'kranz', 'kopftuch'],
       extra: ['keins'],
+      f: ['Xochitl', 'Papalotl', 'Teyacapan', 'Tlaco', 'Xoco', 'Papan', 'Centehua', 'Xilotl'],
       m: ['Cuauhtli', 'Tochtli', 'Mazatl', 'Acatl', 'Quiyahuitl', 'Coatl', 'Ozomatli', 'Elotl'],
       mOver: ['tilma', 'tilma', 'keins'],
       mTopArt: ['ohne', 'hemd'],

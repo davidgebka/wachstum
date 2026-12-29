@@ -159,7 +159,15 @@ wege: [
     regal: { n: 'Stahl-Holz-Regal', c: TOPF.schiefer, c2: TOPF.bronze },
     brunnen: { n: 'Schwengelpumpe', c: TOPF.dunkelholz, c2: TOPF.schiefer }
   },
-  chr: { hats: [], regen: { farbe: 'ocker', schnitt: 'knebel', stiefel: 'ocker' } }, // gelber Friesennerz
+  chr: {
+    hats: [], regen: { farbe: 'ocker', schnitt: 'knebel', stiefel: 'ocker' }, // gelber Friesennerz
+    pool: {
+      f: ['Gertrud', 'Hannelore', 'Rosi', 'Erika', 'Lena', 'Mira', 'Aylin', 'Paula'],
+      m: ['Karl', 'Eugen', 'Jonas', 'Emre', 'Matthis'],
+      nb: ['Toni', 'Kim', 'Luca'],
+      pants: ['hose', 'latz', 'shorts', 'rock']
+    }
+  },
   // Woran Lichterketten hängen dürfen (85h-strom.js)
   anker: [{ k: 'dach' }, { k: 'baum', max: 7 }, { k: 'pfosten', max: 7 }],
   // Umgebungsgeräusche (92-klang.js): ferne Dorfkirche und abends Grillen im Sommer

@@ -159,6 +159,7 @@ REGDEF.wid = (S) => ({
       bootArt: ['sandale', 'stiefel'],
       hat: ['kopftuch', 'kopftuch', 'stroh', 'fischer', 'kappe', 'keiner'],
       extra: ['keins', 'keins', 'halstuch', 'guertel'],
+      f: ['Kumba', 'Penda', 'Aissata', 'Fatou', 'Mariama', 'Binta', 'Hawa', 'Aminata', 'Oumou', 'Dieynaba'],
       m: ['Samba', 'Demba'],
       mPants: ['hose', 'shorts'],
       mHat: ['keiner', 'kappe', 'stroh', 'fischer'],

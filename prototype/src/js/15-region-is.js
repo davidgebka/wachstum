@@ -205,7 +205,10 @@ wege: [
       boots: [0, 1, 2, 3, 5],
       bootArt: ['gummi', 'stiefel'],
       hat: ['muetze', 'woll', 'kappe', 'fischer', 'keiner', 'keiner'],
-      extra: ['keins', 'keins', 'halstuch', 'guertel']
+      extra: ['keins', 'keins', 'halstuch', 'guertel'],
+      f: ['Guðrún', 'Sigríður', 'Sólveig', 'Ásta', 'Hildur', 'Birna', 'Katrín', 'Þóra'],
+      m: ['Jón', 'Einar', 'Gunnar', 'Sigurjón', 'Ólafur', 'Halldór', 'Kári'],
+      nb: ['Blær']
     }
   },
   ziel: 'Bring frische Kräuter und Salat durch den dunklen Winter: zuerst ins Café im Schwimmbad, am Ende in den ganzen Ort.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
