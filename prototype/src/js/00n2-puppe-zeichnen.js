@@ -704,7 +704,7 @@ const NATIV_PUP = (() => {
     g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
     zug([[hx, hy], [kx, ky], [ax, fy - 10]], 13, kurz ? haut : stoff);
     if (c.bade === 'slip') zug([[hx, hy], [kx, ky]], 16, haut); else if (kurz) zug([[hx, hy], [hx + (kx - hx) * 0.8, hy + (ky - hy) * 0.8]], 18, stoff); else zug([[hx, hy], [kx, ky + 1]], 17.5, stoff);
-    if (!kurz) { g.fillStyle = far ? dk(c.bottomCol, 0.14) : lt(c.bottomCol, 0.26); rrect(g, ax - 8, fy - 15, 16, 5.2, 2); g.fill(); }
+    if (!kurz && c.boots !== 'gummi') { g.fillStyle = far ? dk(c.bottomCol, 0.14) : lt(c.bottomCol, 0.26); rrect(g, ax - 8, fy - 15, 16, 5.2, 2); g.fill(); }
     g.restore(); drawFoot(g, ax, fy, dir || 1, far, c);
   };
 
@@ -930,7 +930,7 @@ const NATIV_PUP = (() => {
             const bo = c.bade === 'slip' ? by + 8 : syBot - 5; g.fillStyle = far ? skinD : c.skin; rrect(g, lx - 6.5 - (c.bade === 'slip' ? 1.5 : 0), bo, c.bade === 'slip' ? 16 : 13, Math.max(10, fy - bo), 5.5); g.fill();
           } else {
             g.fillStyle = far ? botD : c.bottomCol; if (c.bottom === 'schlag') schlagBein(g, lx, by + 8, fy, 8); else { rrect(g, lx - 8.5, by + 8, 17, Math.max(12, fy - by - 12), 5.5); g.fill(); }
-            if (c.bottom !== 'schlag') { g.fillStyle = far ? dk(c.bottomCol, 0.14) : botL; rrect(g, lx - 9, fy - 14, 18, 5.5, 2); g.fill(); }
+            if (c.bottom !== 'schlag' && c.boots !== 'gummi') { g.fillStyle = far ? dk(c.bottomCol, 0.14) : botL; rrect(g, lx - 9, fy - 14, 18, 5.5, 2); g.fill(); }
           }
           drawFoot(g, lx, fy + (far ? -1 : 1), 1, far, c);
         }
@@ -1081,12 +1081,13 @@ const NATIV_PUP = (() => {
           if (c.bottom === 'latz') {
             g.beginPath(); g.moveTo(lx - 11, by + 2); g.lineTo(lx + 11, by + 2); g.lineTo(lx + 11.5, by + 42);
             g.lineTo(lx + 8.5, fy - 14 + wLift + (far ? -3 : 0)); g.lineTo(lx - 8.5, fy - 14 + wLift + (far ? -3 : 0)); g.lineTo(lx - 11.5, by + 42); g.closePath(); g.fill();
-            g.fillStyle = far ? dk(c.bottomCol, 0.12) : botL; rrect(g, lx - 9, fy - 16 + wLift + (far ? -3 : 0), 18, 5.2, 2); g.fill();
+            if (c.boots !== 'gummi') { g.fillStyle = far ? dk(c.bottomCol, 0.12) : botL; rrect(g, lx - 9, fy - 16 + wLift + (far ? -3 : 0), 18, 5.2, 2); g.fill(); }
           } else if (c.bottom === 'schlag') schlagBein(g, lx, by + 6, fy + wLift, 9.5);
           else {
             rrect(g, lx - 10, by + 6, 20, Math.max(12, fy - by - 16 + wLift), 5); g.fill();
-            g.fillStyle = far ? dk(c.bottomCol, 0.14) : botL; rrect(g, lx - 10.5, fy - 15 + wLift, 21, 5.5, 2); g.fill();
+            if (c.boots !== 'gummi') { g.fillStyle = far ? dk(c.bottomCol, 0.14) : botL; rrect(g, lx - 10.5, fy - 15 + wLift, 21, 5.5, 2); g.fill(); }
           }
+          if (c.boots === 'gummi') { const [lox, dyFoot, fdir] = legPos[i]; drawFoot(g, cx + lox + (i ? c.scrape * 5 : 0) + (isQ ? 2 : isQb ? -2 : 0), fy + dyFoot + wLift, fdir, far, c); }
         });
         g.fillStyle = c.bottomCol; rrect(g, cx - 22, by - 2, 44, 22, 6); g.fill();
       }
@@ -1170,7 +1171,7 @@ const NATIV_PUP = (() => {
       g.restore();
 
       // Sauber sitzende Kurzärmel (schneiden nicht über den Körper; Muster folgt dem Armwinkel)
-      if (!isLong) {
+      if (!isLong && !(PUP_KAT.top.get(c.top) || {}).haut) {
         [-1, 1].forEach((sd, idx) => {
           const sx = armX[idx] + (sd < 0 ? -0.4 : 0.4), tilt = sd < 0 ? 0.2 : -0.2;
           g.save(); g.translate(sx, ty + 13.5); g.rotate(tilt);
