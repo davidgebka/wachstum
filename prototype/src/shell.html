@@ -898,32 +898,49 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
  body:not(.sheetMin) .sideTabs{left:calc((100vw - var(--bw) - 16px)/2)!important}#kurz{bottom:66px}#dlg .in{max-height:calc(100vh - 40px)}
 }
 html.laedt #app .top,html.laedt #czNav,html.laedt #czNav2,html.laedt .chips,html.laedt aside{visibility:hidden}
-#ladeSchirm{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:hidden;background:var(--ls-bg,var(--scene));color:var(--ls-ink,var(--ink));transition:opacity .4s ease,transform .4s ease}
+#ladeSchirm{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:hidden;background:light-dark(var(--ls-bg-t,var(--scene)),color-mix(in srgb,var(--ls-bg-t,var(--scene)) 18%,var(--scene)));color:light-dark(var(--ls-ink-t,var(--ink)),var(--ink));transition:opacity .4s ease,transform .4s ease}
 #ladeSchirm.weg{opacity:0;transform:scale(1.015);pointer-events:none}
 #ladeSchirm .ls-hills{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #ladeSchirm .ls-hill{position:absolute;left:-10%;right:-10%}
 #ladeSchirm .ls-h1{bottom:-4%;height:30%;background:var(--ls-akz,var(--haupt));opacity:.09;clip-path:polygon(0 45%,14% 28%,30% 42%,48% 18%,68% 36%,84% 22%,100% 40%,100% 100%,0 100%)}
-#ladeSchirm .ls-h2{bottom:-6%;height:20%;background:var(--ls-ink,var(--ink));opacity:.07;clip-path:polygon(0 38%,18% 52%,36% 26%,58% 46%,78% 20%,100% 42%,100% 100%,0 100%)}
+#ladeSchirm .ls-h2{bottom:-6%;height:20%;background:light-dark(var(--ls-ink-t,var(--ink)),var(--ink));opacity:.07;clip-path:polygon(0 38%,18% 52%,36% 26%,58% 46%,78% 20%,100% 42%,100% 100%,0 100%)}
 #ladeSchirm .ls-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
 #ladeSchirm .ls-sprout{width:64px;height:64px;overflow:visible;margin-bottom:14px}
-#ladeSchirm .ls-leaf-l{transform-origin:34px 44px;animation:lsSwayL 3.2s ease-in-out infinite}
-#ladeSchirm .ls-leaf-r{transform-origin:34px 38px;animation:lsSwayR 3.2s ease-in-out infinite}
-@keyframes lsSwayL{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
-@keyframes lsSwayR{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-3deg)}}
+#ladeSchirm .ls-soil{transform-origin:34px 56px;transition:transform .35s ease,opacity .35s ease;animation:lsSoil 2.4s ease-out forwards}
+#ladeSchirm .ls-stem{stroke-dasharray:24;stroke-dashoffset:22;transition:stroke-dashoffset .35s ease;animation:lsStem 2.4s ease-out forwards}
+#ladeSchirm .ls-leaf-l{transform-origin:34px 44px;transform:scale(0) rotate(-32deg);opacity:0;transition:transform .35s ease,opacity .25s ease;animation:lsGrowL 2.4s ease-out forwards}
+#ladeSchirm .ls-leaf-r{transform-origin:34px 38px;transform:scale(0) rotate(32deg);opacity:0;transition:transform .35s ease,opacity .25s ease;animation:lsGrowR 2.4s ease-out forwards}
+@keyframes lsSoil{0%{transform:scaleX(.55);opacity:.14}45%{transform:scaleX(.85);opacity:.2}100%{transform:scaleX(.96);opacity:.22}}
+@keyframes lsStem{0%{stroke-dashoffset:22}45%{stroke-dashoffset:10.5}100%{stroke-dashoffset:2.9}}
+@keyframes lsGrowL{0%,26%{transform:scale(0) rotate(-32deg);opacity:0}45%{transform:scale(.58) rotate(-12deg);opacity:1}100%{transform:scale(.92) rotate(-2deg);opacity:1}}
+@keyframes lsGrowR{0%,50%{transform:scale(0) rotate(32deg);opacity:0}75%{transform:scale(.64) rotate(10deg);opacity:1}100%{transform:scale(.9) rotate(2deg);opacity:1}}
+#ladeSchirm.fertig .ls-soil{animation:none;transform:scaleX(1);opacity:.22}
+#ladeSchirm.fertig .ls-stem{animation:none;stroke-dashoffset:0}
+#ladeSchirm.fertig .ls-leaf-l{animation:none;transform:scale(1) rotate(0deg);opacity:1}
+#ladeSchirm.fertig .ls-leaf-r{animation:none;transform:scale(1) rotate(0deg);opacity:1}
 #ladeSchirm .ls-wm{font-size:clamp(36px,6vw,44px);font-weight:800;letter-spacing:-.035em;margin:0;line-height:1.05}
 #ladeSchirm .ls-prog{width:180px;height:4px;margin-top:20px;background:rgba(28,23,22,.12);overflow:hidden;clip-path:var(--schnitt)}
 #ladeSchirm .ls-prog i{display:block;height:100%;width:12%;background:var(--ls-akz,var(--haupt));transition:width .35s ease;animation:lsProg 2.4s ease-out forwards}
 #ladeSchirm.fertig .ls-prog i{animation:none;width:100%!important}
 @keyframes lsProg{0%{width:8%}45%{width:56%}100%{width:88%}}
-#ladeSchirm .ls-ver{position:absolute;bottom:16px;right:20px;font-size:var(--s-klein);font-weight:600;color:var(--ls-mute,var(--mute));opacity:.6}
-#ladeSchirm .ls-card{position:relative;width:min(460px,100%);background:var(--flaeche-fest);color:var(--ink);padding:28px 28px 22px;text-align:center;clip-path:var(--schnittG);cursor:pointer}
+#ladeSchirm .ls-ver{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font-size:var(--s-klein);font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:light-dark(var(--ls-mute-t,var(--mute)),var(--mute));opacity:.78;white-space:nowrap}
+#ladeSchirm .ls-card{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--flaeche-fest);color:var(--ink);padding:28px 28px 22px;text-align:center;clip-path:var(--schnittG);cursor:pointer;transition:width .28s ease}
+#ladeSchirm .ls-card.has-pick{width:min(560px,100%);cursor:default}
+#ladeSchirm .ls-card.has-pick .ls-prog{opacity:0;height:0;margin-top:0;transition:opacity .25s ease,height .25s ease,margin-top .25s ease}
+#ladeSchirm .ls-pick{margin-top:18px;padding-top:16px;border-top:2px dashed var(--line);opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
+#ladeSchirm .ls-pick.open{opacity:1;transform:translateY(0)}
+#ladeSchirm .ls-pick[hidden]{display:none}
+#ladeSchirm .ls-pick-t{margin:0 0 6px;font-size:var(--s-titel);font-weight:800;letter-spacing:-.02em}
+#ladeSchirm .ls-pick-p{margin:0 auto 14px;max-width:440px;font-size:var(--s-neben);font-weight:600;line-height:1.45;color:var(--mute)}
+#ladeSchirm .ls-pick .tourF button{color:var(--ink)}
+#ladeSchirm .ls-pick .tourF [aria-pressed=true]{color:var(--on-wahl,var(--panel))}
 #ladeSchirm .ls-route{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px}
 #ladeSchirm .ls-route b{font-size:var(--s-titel);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 #ladeSchirm .ls-route b.to{color:var(--ls-akz,var(--haupt))}
 #ladeSchirm .ls-hop{display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;flex:none}
 #ladeSchirm .ls-hop svg{width:22px;height:22px;color:var(--ls-akz,var(--haupt));animation:lsBob 2.2s ease-in-out infinite}
 @keyframes lsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-#ladeSchirm .ls-hop .ls-dash{width:100%;border-top:2px dashed rgba(28,23,22,.24)}
+#ladeSchirm .ls-hop .ls-dash{width:100%;border-top:2px dashed var(--line)}
 #ladeSchirm .ls-tip{margin:0 auto;max-width:340px;font-size:var(--s-text);font-weight:600;line-height:1.5;color:var(--mute)}
 #ladeSchirm .ls-card .ls-prog{width:100%;margin-top:22px}
 @media (max-width:520px){
@@ -931,9 +948,14 @@ html.laedt #app .top,html.laedt #czNav,html.laedt #czNav2,html.laedt .chips,html
  #ladeSchirm .ls-route{gap:8px}
  #ladeSchirm .ls-route b{font-size:var(--s-gross)}
  #ladeSchirm .ls-hop{width:46px}
+ #ladeSchirm .ls-pick .tourF{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){
- #ladeSchirm .ls-leaf-l,#ladeSchirm .ls-leaf-r,#ladeSchirm .ls-hop svg,#ladeSchirm .ls-prog i{animation:none!important}
+ #ladeSchirm .ls-soil,#ladeSchirm .ls-stem,#ladeSchirm .ls-leaf-l,#ladeSchirm .ls-leaf-r,#ladeSchirm .ls-hop svg,#ladeSchirm .ls-prog i{animation:none!important}
+ #ladeSchirm .ls-soil{transform:scaleX(1);opacity:.22}
+ #ladeSchirm .ls-stem{stroke-dashoffset:0!important}
+ #ladeSchirm .ls-leaf-l,#ladeSchirm .ls-leaf-r{transform:none!important;opacity:1!important}
+ #ladeSchirm .ls-card,#ladeSchirm .ls-pick{transition:none!important}
 }
 </style>
 </head>
@@ -941,7 +963,7 @@ html.laedt #app .top,html.laedt #czNav,html.laedt #czNav2,html.laedt .chips,html
 <div id="ladeSchirm" role="status" aria-live="polite">
  <div class="ls-hills"><div class="ls-hill ls-h1"></div><div class="ls-hill ls-h2"></div></div>
  <div class="ls-box" id="lsStart">
-  <svg class="ls-sprout" viewBox="0 0 68 68" aria-hidden="true"><ellipse cx="34" cy="56" rx="16" ry="4.5" fill="#6f523a" opacity=".22"/><path d="M34 54V30" stroke="#3d6b47" stroke-width="4" stroke-linecap="round"/><path class="ls-leaf-l" d="M34 44C20 44 13 33 17 24c9 1 17 8 17 20z" fill="#5f9e6e"/><path class="ls-leaf-r" d="M34 38c14-1 21-12 17-21-9 1-17 8-17 21z" fill="#3d6b47"/></svg>
+  <svg class="ls-sprout" viewBox="0 0 68 68" aria-hidden="true"><ellipse class="ls-soil" cx="34" cy="56" rx="16" ry="4.5" fill="#6f523a" opacity=".22"/><path class="ls-stem" d="M34 54V30" stroke="#3d6b47" stroke-width="4" stroke-linecap="round"/><path class="ls-leaf-l" d="M34 44C20 44 13 33 17 24c9 1 17 8 17 20z" fill="#5f9e6e"/><path class="ls-leaf-r" d="M34 38c14-1 21-12 17-21-9 1-17 8-17 21z" fill="#3d6b47"/></svg>
   <h1 class="ls-wm">Wachstum</h1>
   <div class="ls-prog"><i></i></div>
  </div>
@@ -950,7 +972,7 @@ html.laedt #app .top,html.laedt #czNav,html.laedt #czNav2,html.laedt .chips,html
 <script>(function(){
 var el=document.getElementById('ladeSchirm');if(!el)return;
 document.documentElement.classList.add('laedt');
-var t0=Date.now(),ready=false,gone=false,isTravel=false,minMs=0;
+var t0=Date.now(),ready=false,gone=false,isTravel=false,minMs=0,autoHideTimer=null,safetyTimer=null;
 var REG={
  sued:{n:'Süddeutschland',bg:'#e7e1d1',akz:'#c84429',t:['Hinter dem Jägerzaun fährt ab und zu der Regionalzug vorbei.','Im Sommer lohnt sich ein zweiter Regenspeicher am Schuppen.','Bohnapfel und Berlepsch lagern bis ins Frühjahr.']},
  lig:{n:'Ligurien',bg:'#83b8b5',akz:'#c95c3a',t:['Die Zisterne fängt 80 % des Regens vom Ziegeldach.','Samstags richten Nachbarn gemeinsam die Trockenmauern am Hang.','Auf der dritten Terrasse stehen sieben alte Olivenbäume.']},
@@ -970,24 +992,26 @@ try{
   sessionStorage.removeItem('wachstum_reise');
   var r=JSON.parse(raw),f=r&&REG[r.from],t=r&&REG[r.to];
   if(f&&t&&r.from!==r.to){
-   isTravel=true;minMs=navigator.webdriver?0:1300;
-   el.style.setProperty('--ls-bg',t.bg);
+   isTravel=true;window.__ladeReise=true;minMs=navigator.webdriver?0:1300;
+   el.style.setProperty('--ls-bg-t',t.bg);
    el.style.setProperty('--ls-akz',t.akz);
-   el.style.setProperty('--ls-ink','#1c1716');
-   el.style.setProperty('--ls-mute','#5c524a');
+   el.style.setProperty('--ls-ink-t','#1c1716');
+   el.style.setProperty('--ls-mute-t','#5c524a');
    var mode=(r.from==='is'||r.to==='is')?'boat':((r.from==='sued'&&r.to==='lig')||(r.from==='lig'&&r.to==='sued')?'train':'plane');
    var lk='wachstum_tip_'+r.to,prev=-1;try{prev=parseInt(sessionStorage.getItem(lk)||'-1',10);}catch(e){}
    var idx=Math.floor(Math.random()*t.t.length);if(t.t.length>1&&idx===prev)idx=(idx+1)%t.t.length;
    try{sessionStorage.setItem(lk,String(idx));}catch(e){}
    var box=document.getElementById('lsStart');
-   if(box)box.outerHTML='<div class="ls-card" id="lsCard" title="Tippen zum Überspringen"><div class="ls-route"><b>'+f.n+'</b><div class="ls-hop">'+ICO[mode]+'<div class="ls-dash"></div></div><b class="to">'+t.n+'</b></div><p class="ls-tip">'+t.t[idx]+'</p><div class="ls-prog"><i></i></div></div>';
+   if(box)box.outerHTML='<div class="ls-card" id="lsCard" title="Tippen zum Überspringen"><div class="ls-route"><b>'+f.n+'</b><div class="ls-hop">'+ICO[mode]+'<div class="ls-dash"></div></div><b class="to">'+t.n+'</b></div><p class="ls-tip">'+t.t[idx]+'</p><div class="ls-prog"><i></i></div><div class="ls-pick" id="lsPick" hidden></div></div>';
    var ver=document.getElementById('lsVer');if(ver)ver.hidden=true;
-   var card=document.getElementById('lsCard');if(card)card.onclick=function(){if(ready)hide();};
+   var card=document.getElementById('lsCard');if(card)card.onclick=function(){if(ready&&!card.classList.contains('has-pick'))hide();};
   }
  }
 }catch(e){}
 function hide(){
  if(gone)return;gone=true;
+ if(autoHideTimer)clearTimeout(autoHideTimer);
+ if(safetyTimer)clearTimeout(safetyTimer);
  document.documentElement.classList.remove('laedt');
  if(navigator.webdriver){el.remove();return;}
  el.classList.add('weg');
@@ -996,11 +1020,15 @@ function hide(){
 window.__ladeFertig=function(){
  if(ready)return;ready=true;
  el.classList.add('fertig');
+ if(isTravel&&typeof window.__reisePicker==='function'){
+  var card=document.getElementById('lsCard');
+  if(window.__reisePicker(card,el,hide)){if(safetyTimer)clearTimeout(safetyTimer);return;}
+ }
  if(navigator.webdriver){hide();return;}
  var wait=Math.max(0,minMs-(Date.now()-t0));
- setTimeout(hide,isTravel?wait:Math.min(wait,180));
+ autoHideTimer=setTimeout(hide,isTravel?wait:Math.min(wait,180));
 };
-setTimeout(hide,7000);
+safetyTimer=setTimeout(hide,7000);
 })();</script>
 <div id="app">
 <main id="stage">

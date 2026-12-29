@@ -826,7 +826,7 @@ test('Papierschnitt: einheitliche Transparenz, keine Browser-Rahmen, kein auto-F
   await run('desktop-bauen', () => window.__api.open('bauen'));
   await run('desktop-suche', () => window.__api.open('suche'));
   await run('desktop-info', () => window.__api.open('info'));
-  await run('desktop-figWahl', () => window.__api.tx((o) => o.regFigWahl && o.regFigWahl()));
+  await run('desktop-figWahl', () => window.__api.open('regFig'));
   await run('desktop-objMenu', () => window.__api.objOpen('heap'));
 
   await page.setViewportSize({ width: 390, height: 780 });

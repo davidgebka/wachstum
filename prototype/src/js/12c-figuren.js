@@ -15,8 +15,7 @@ const sanFigs = (s) => {
 };
 // 155: Neuer Garten — örtliche Figur vorschlagen, eigene Figur bleibt immer im Freundschaftsbuch erhalten
 const regFigMerken = () => { if (typeof PROFILE !== 'undefined' && st.figId) { PROFILE.regFig = PROFILE.regFig || {}; PROFILE.regFig[REGK] = st.figId; } };
-const regFigDialog = () => {
-  if (typeof modal !== 'function' || typeof chrRandom !== 'function') return;
+const regFigOpts = () => {
   const cur = Object.assign({}, chrNow()), opts = [cur];
   const curFig = Array.isArray(st.figs) ? st.figs.find((f) => f.id === st.figId) : null;
   const isVisitor = !!(curFig && curFig.r && curFig.r !== REGK);
@@ -24,32 +23,78 @@ const regFigDialog = () => {
     const n = chrNameNeu(cur.name);
     if (i > 30 || !opts.some((f) => f.name === n)) opts.push(sanChr(chrRandom(n, true)));
   }
-  const h = '<h2 id="dlgT">Wer gärtnert hier?</h2>'
-    + '<p class="note">Du bist in <b>' + esc(REG.n) + '</b>. Nimm deine Figur mit oder fang mit jemandem aus der Gegend an. Alle bleiben im Freundschaftsbuch.</p>'
-    + '<div class="tourF">' + opts.map((f, i) => '<button data-rf="' + i + '" aria-pressed="' + (i === 0) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + (i === 0 && isVisitor ? ' (zu Besuch)' : '') + '</small></button>').join('')
-    + '<button data-rf="9"><i>' + (typeof chrIc !== 'undefined' ? chrIc.hemd : '') + '</i><small>Selbst gestalten</small></button></div>';
-  modal(h, (el) => {
-    el.querySelectorAll('[data-rf]').forEach((b) => {
-      const i = +b.dataset.rf;
-      if (opts[i] && typeof chrCrop === 'function') chrCrop(b.querySelector('canvas'), (g) => drawChr(g, opts[i], 'idle', 0, false), 48, 40, 104, 104);
-      b.onclick = () => {
-        if (i === 9) { if (typeof figNeu === 'function') figNeu(); regFigMerken(); zuDlg(); chrEdit(false); return; }
-        if (i > 0) {
-          if (typeof figSync === 'function') figSync();
-          st.chr = sanChr(opts[i]); st.chr.own = true; st.chrAuto = 0;
-          if (st.figs.length < FIGMAX) { const id = 1 + Math.max(0, ...st.figs.map((f) => f.id)); st.figs.push({ id, c: Object.assign({}, st.chr), r: REGK, y: st.year }); st.figId = id; }
-        }
-        regFigMerken(); save(); zuDlg(); toast(st.chr.name + ' gärtnert jetzt in ' + REG.n + '.');
-      };
+  return { opts, isVisitor };
+};
+const regFigHtml = (opts, isVisitor, inTravel) => (inTravel
+  ? '<h2 class="ls-pick-t" id="lsPickT">Wer gärtnert hier?</h2><p class="ls-pick-p">Nimm deine Figur mit oder fang mit jemandem aus der Gegend an. Alle bleiben im Freundschaftsbuch.</p>'
+  : '<h2 id="dlgT">Wer gärtnert hier?</h2><p class="note">Du bist in <b>' + esc(REG.n) + '</b>. Nimm deine Figur mit oder fang mit jemandem aus der Gegend an. Alle bleiben im Freundschaftsbuch.</p>')
+  + '<div class="tourF">' + opts.map((f, i) => '<button data-rf="' + i + '" aria-pressed="' + (i === 0) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + (i === 0 && isVisitor ? ' (zu Besuch)' : '') + '</small></button>').join('')
+  + '<button data-rf="9" aria-pressed="false"><i>' + (typeof chrIc !== 'undefined' ? chrIc.hemd : '') + '</i><small>Selbst gestalten</small></button></div>';
+const regFigApply = (opts, i) => {
+  if (i === 9) { if (typeof figNeu === 'function') figNeu(); regFigMerken(); save(); return true; }
+  if (i > 0) {
+    if (typeof figSync === 'function') figSync();
+    st.chr = sanChr(opts[i]); st.chr.own = true; st.chrAuto = 0;
+    if (st.figs.length < FIGMAX) { const id = 1 + Math.max(0, ...st.figs.map((f) => f.id)); st.figs.push({ id, c: Object.assign({}, st.chr), r: REGK, y: st.year }); st.figId = id; }
+  }
+  regFigMerken(); save();
+  return false;
+};
+const regFigBind = (root, opts, onPick) => {
+  root.querySelectorAll('[data-rf]').forEach((b) => {
+    const i = +b.dataset.rf;
+    if (opts[i] && typeof chrCrop === 'function') chrCrop(b.querySelector('canvas'), (g) => drawChr(g, opts[i], 'idle', 0, false), 48, 40, 104, 104);
+    b.onclick = () => onPick(i);
+  });
+};
+const regFigDialog = () => {
+  if (typeof modal !== 'function' || typeof chrRandom !== 'function') return;
+  const { opts, isVisitor } = regFigOpts();
+  modal(regFigHtml(opts, isVisitor, false), (el) => {
+    regFigBind(el, opts, (i) => {
+      const edit = regFigApply(opts, i);
+      zuDlg();
+      if (edit) chrEdit(false);
+      else toast(st.chr.name + ' gärtnert jetzt in ' + REG.n + '.');
     });
   });
 };
-const regFigMaybe = () => {
-  if (typeof window === 'undefined' || typeof dlg === 'undefined' || window.__testAlles || !isCozy() || st.tour !== 1 || tourI >= 0 || dlg.open || !st.figs || !st.figs.length) return;
+const regFigWahlNoetig = () => {
+  if (typeof window === 'undefined' || typeof chrRandom !== 'function' || window.__testAlles || !isCozy() || st.tour !== 1 || tourI >= 0 || !st.figs || !st.figs.length) return false;
   PROFILE.regFig = PROFILE.regFig || {};
-  if (PROFILE.regFig[REGK]) return;
+  if (PROFILE.regFig[REGK]) return false;
   const curFig = st.figs.find((f) => f.id === st.figId);
-  if (curFig && curFig.r === REGK) { PROFILE.regFig[REGK] = curFig.id; return; }
+  if (curFig && curFig.r === REGK) { PROFILE.regFig[REGK] = curFig.id; return false; }
+  return true;
+};
+if (typeof window !== 'undefined') window.__reisePicker = (card, el, done) => {
+  const slot = card && card.querySelector('#lsPick');
+  if (!slot || !regFigWahlNoetig()) return false;
+  PROFILE.regFig[REGK] = st.figId || 1;
+  const { opts, isVisitor } = regFigOpts();
+  slot.innerHTML = regFigHtml(opts, isVisitor, true);
+  slot.hidden = false;
+  card.classList.add('has-pick');
+  card.removeAttribute('title');
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-labelledby', 'lsPickT');
+  let picked = false;
+  const finish = (i) => {
+    if (picked) return; picked = true;
+    document.removeEventListener('keydown', onKey, true);
+    const edit = regFigApply(opts, i);
+    done();
+    if (edit) setTimeout(() => chrEdit(false), navigator.webdriver ? 0 : 220);
+    else toast(st.chr.name + ' gärtnert jetzt in ' + REG.n + '.');
+  };
+  const onKey = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); finish(0); } };
+  document.addEventListener('keydown', onKey, true);
+  regFigBind(slot, opts, finish);
+  requestAnimationFrame(() => requestAnimationFrame(() => slot.classList.add('open')));
+  return true;
+};
+const regFigMaybe = () => {
+  if (typeof window === 'undefined' || window.__ladeReise || typeof dlg === 'undefined' || dlg.open || !regFigWahlNoetig()) return;
   PROFILE.regFig[REGK] = st.figId || 1;
   setTimeout(() => { if (!dlg.open && tourI < 0) regFigDialog(); }, 1600);
 };

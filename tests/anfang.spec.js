@@ -322,3 +322,44 @@ test('Ziel und Weltkarte: Jede Region nennt ihr Ziel zum Schluss der Begrüßung
   const w = JSON.parse(rechner().jetzt((s) => window.__E(s), "(() => { PROFILE.stufen = true; PROFILE.erf = {}; const o = [darf('welt')]; PROFILE.saison = true; st.day = 200; o.push(darf('welt')); st.day = 300; o.push(darf('welt')); st.day = 60; PROFILE.erf.lig = ['x']; o.push(darf('welt')); return JSON.stringify(o); })()"));
   expect(w).toEqual([true, false, true, true]);
 });
+
+test('Ladebildschirm und Reisekarte: Version mittig unten, Keimling wächst synchron mit Balken, Figurenwechsel direkt in der Reisekarte und wird im Profil gemerkt', async ({ page }) => {
+  await page.addInitScript(() => { window.__testBild = 8; });
+  await page.addInitScript(require('./ohne-grafik'));
+  await page.addInitScript(() => {
+    const fig = { id: 1, r: 'lig', y: 2026, c: { name: 'Gloria', skin: 2, hair: 5, hairC: 4, top: 2, topArt: 'pulli', over: 'keins', overC: 0, face: 'normal', pattern: 'uni', pants: 'hose', pantsC: 1, boots: 0, bootArt: 'stiefel', hat: 'sonne', extra: 'keins', glasses: 'rund', beard: 'keiner', wetter: true, own: true } };
+    localStorage.setItem('wachstum-profil', JSON.stringify({
+      v: 1, reg: 'sued', unlocks: { allFree: true, items: {} }, regFig: {},
+      st: { mode: 'cozy', tour: 1, figs: [fig], figId: 1, chr: fig.c, tut: null }
+    }));
+    sessionStorage.setItem('wachstum_reise', JSON.stringify({ from: 'lig', to: 'sued' }));
+  });
+  await page.goto('/index.html');
+  const lade = page.locator('#ladeSchirm');
+  await expect(lade).toHaveAttribute('role', 'dialog');
+  await expect(page.locator('#lsCard')).toHaveClass(/has-pick/);
+  await expect(page.locator('#lsPick .tourF button')).toHaveCount(4);
+  await expect(page.locator('#lsPick')).toContainText('Gloria (zu Besuch)');
+  await expect(page.locator('#lsVer')).toBeHidden();
+  await page.locator('#lsPick [data-rf="1"]').click();
+  await expect(lade).toHaveCount(0);
+  await expect(page.locator('#toast')).toContainText('gärtnert jetzt in Süddeutschland.');
+  const regFig = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-profil') || '{}').regFig);
+  expect(regFig && regFig.sued).toBeGreaterThan(1);
+
+  // Erster Ladebildschirm: Versionsanzeige unten mittig & synchron wachsende Pflanze
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
+  const cssCheck = await page.evaluate(() => {
+    const s = Array.from(document.querySelectorAll('style')).map((x) => x.textContent).join('\n');
+    return {
+      ver: /#ladeSchirm \.ls-ver\{[^}]*left:50%[^}]*transform:translateX\(-50%\)/.test(s),
+      stem: /@keyframes lsStem/.test(s) && /\.ls-stem\{[^}]*animation:lsStem 2\.4s ease-out/.test(s),
+      leafL: /@keyframes lsGrowL/.test(s) && /\.ls-leaf-l\{[^}]*animation:lsGrowL 2\.4s ease-out/.test(s),
+      leafR: /@keyframes lsGrowR/.test(s) && /\.ls-leaf-r\{[^}]*animation:lsGrowR 2\.4s ease-out/.test(s),
+      prog: /@keyframes lsProg/.test(s) && /\.ls-prog i\{[^}]*animation:lsProg 2\.4s ease-out/.test(s),
+      hasVer: document.body.innerHTML.includes('id="lsVer"')
+    };
+  });
+  expect(cssCheck).toEqual({ ver: true, stem: true, leafL: true, leafR: true, prog: true, hasVer: true });
+});
+
