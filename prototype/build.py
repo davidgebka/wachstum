@@ -21,8 +21,8 @@ def schrift(quelle):
 datei = lambda k: 'lib/manrope-' + k + '.woff2'
 eigen = '<link rel="preload" href="lib/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>\n' + schrift(datei)
 fest = schrift(lambda k: 'data:font/woff2;base64,' + base64.b64encode(open(datei(k), 'rb').read()).decode())
-idx = page.replace('<!--SCHRIFT-->\n', eigen).replace('@@THREE@@', 'lib/three.min.js').replace('<!--PWA-->\n', pwa).replace('<!--SW-->\n', sw)
-art = page.replace('<!--SCHRIFT-->\n', fest).replace("linkA('lib/", "linkA('https://davidgebka.github.io/wachstum/prototype/lib/").replace('@@THREE@@', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').replace('<!--PWA-->\n', '').replace('<!--SW-->\n', '')
+idx = page.replace('<!--SCHRIFT-->\n', eigen).replace('@@THREE@@', 'lib/three.min.js').replace('@@VER@@', 'v' + info['version']).replace('<!--PWA-->\n', pwa).replace('<!--SW-->\n', sw)
+art = page.replace('<!--SCHRIFT-->\n', fest).replace("linkA('lib/", "linkA('https://davidgebka.github.io/wachstum/prototype/lib/").replace('@@THREE@@', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').replace('@@VER@@', 'v' + info['version']).replace('<!--PWA-->\n', '').replace('<!--SW-->\n', '')
 open('index.html', 'w', encoding='utf-8').write(idx)
 open('artifact.html', 'w', encoding='utf-8').write(art)
 ver = info['version'] + '-' + hashlib.sha256(idx.encode('utf-8')).hexdigest()[:10]

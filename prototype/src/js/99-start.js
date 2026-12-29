@@ -28,6 +28,7 @@ const loop = (now) => {
   if (LIC.schattenArt === 'karte') STYLE.karteTick(R, scene, sunL, sunL.position.y > 0.3);
   if (!window.__testBild || bildN++ % window.__testBild === 0) { pbTick(); R.render(scene, cam); renderCube(); } else { scene.updateMatrixWorld(); cam.updateMatrixWorld(); } // Tests ohne Grafikkarte zeichnen nur jedes n-te Bild (tests/helpers.js); alles andere läuft je Bild
   placeOverlay();
+  if (window.__ladeFertig) { const f = window.__ladeFertig; window.__ladeFertig = null; f(); }
   requestAnimationFrame(loop);
 };
 document.body.classList.toggle('cozy', isCozy()); updModeSeg();

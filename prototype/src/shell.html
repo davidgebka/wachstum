@@ -895,9 +895,111 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
  aside>.sideTabs,body.cozy.imBeet .sideTabs,body.imBeet:not(.cozy) .sideTabs,body.sheetMin .sideTabs,body.cozy.imBeet.sheetMin .sideTabs{bottom:8px;padding:4px 8px}.sideTabs button,#tBauen{height:44px}
  body:not(.sheetMin) .sideTabs{left:calc((100vw - var(--bw) - 16px)/2)!important}#kurz{bottom:66px}#dlg .in{max-height:calc(100vh - 40px)}
 }
+html.laedt #app .top,html.laedt #czNav,html.laedt #czNav2,html.laedt .chips,html.laedt aside{visibility:hidden}
+#ladeSchirm{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:hidden;background:var(--ls-bg,var(--scene));color:var(--ls-ink,var(--ink));transition:opacity .4s ease,transform .4s ease}
+#ladeSchirm.weg{opacity:0;transform:scale(1.015);pointer-events:none}
+#ladeSchirm .ls-hills{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#ladeSchirm .ls-hill{position:absolute;left:-10%;right:-10%}
+#ladeSchirm .ls-h1{bottom:-4%;height:30%;background:var(--ls-akz,var(--haupt));opacity:.09;clip-path:polygon(0 45%,14% 28%,30% 42%,48% 18%,68% 36%,84% 22%,100% 40%,100% 100%,0 100%)}
+#ladeSchirm .ls-h2{bottom:-6%;height:20%;background:var(--ls-ink,var(--ink));opacity:.07;clip-path:polygon(0 38%,18% 52%,36% 26%,58% 46%,78% 20%,100% 42%,100% 100%,0 100%)}
+#ladeSchirm .ls-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
+#ladeSchirm .ls-sprout{width:64px;height:64px;overflow:visible;margin-bottom:14px}
+#ladeSchirm .ls-leaf-l{transform-origin:34px 44px;animation:lsSwayL 3.2s ease-in-out infinite}
+#ladeSchirm .ls-leaf-r{transform-origin:34px 38px;animation:lsSwayR 3.2s ease-in-out infinite}
+@keyframes lsSwayL{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes lsSwayR{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-3deg)}}
+#ladeSchirm .ls-wm{font-size:clamp(36px,6vw,44px);font-weight:800;letter-spacing:-.035em;margin:0;line-height:1.05}
+#ladeSchirm .ls-prog{width:180px;height:4px;margin-top:20px;background:rgba(28,23,22,.12);overflow:hidden;clip-path:var(--schnitt)}
+#ladeSchirm .ls-prog i{display:block;height:100%;width:12%;background:var(--ls-akz,var(--haupt));transition:width .35s ease;animation:lsProg 2.4s ease-out forwards}
+#ladeSchirm.fertig .ls-prog i{animation:none;width:100%!important}
+@keyframes lsProg{0%{width:8%}45%{width:56%}100%{width:88%}}
+#ladeSchirm .ls-ver{position:absolute;bottom:16px;right:20px;font-size:var(--s-klein);font-weight:600;color:var(--ls-mute,var(--mute));opacity:.6}
+#ladeSchirm .ls-card{position:relative;width:min(460px,100%);background:var(--flaeche-fest);color:var(--ink);padding:28px 28px 22px;text-align:center;clip-path:var(--schnittG);cursor:pointer}
+#ladeSchirm .ls-route{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px}
+#ladeSchirm .ls-route b{font-size:var(--s-titel);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+#ladeSchirm .ls-route b.to{color:var(--ls-akz,var(--haupt))}
+#ladeSchirm .ls-hop{display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;flex:none}
+#ladeSchirm .ls-hop svg{width:22px;height:22px;color:var(--ls-akz,var(--haupt));animation:lsBob 2.2s ease-in-out infinite}
+@keyframes lsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+#ladeSchirm .ls-hop .ls-dash{width:100%;border-top:2px dashed rgba(28,23,22,.24)}
+#ladeSchirm .ls-tip{margin:0 auto;max-width:340px;font-size:var(--s-text);font-weight:600;line-height:1.5;color:var(--mute)}
+#ladeSchirm .ls-card .ls-prog{width:100%;margin-top:22px}
+@media (max-width:520px){
+ #ladeSchirm .ls-card{padding:24px 18px 20px}
+ #ladeSchirm .ls-route{gap:8px}
+ #ladeSchirm .ls-route b{font-size:var(--s-gross)}
+ #ladeSchirm .ls-hop{width:46px}
+}
+@media (prefers-reduced-motion:reduce){
+ #ladeSchirm .ls-leaf-l,#ladeSchirm .ls-leaf-r,#ladeSchirm .ls-hop svg,#ladeSchirm .ls-prog i{animation:none!important}
+}
 </style>
 </head>
 <body>
+<div id="ladeSchirm" role="status" aria-live="polite">
+ <div class="ls-hills"><div class="ls-hill ls-h1"></div><div class="ls-hill ls-h2"></div></div>
+ <div class="ls-box" id="lsStart">
+  <svg class="ls-sprout" viewBox="0 0 68 68" aria-hidden="true"><ellipse cx="34" cy="56" rx="16" ry="4.5" fill="#6f523a" opacity=".22"/><path d="M34 54V30" stroke="#3d6b47" stroke-width="4" stroke-linecap="round"/><path class="ls-leaf-l" d="M34 44C20 44 13 33 17 24c9 1 17 8 17 20z" fill="#5f9e6e"/><path class="ls-leaf-r" d="M34 38c14-1 21-12 17-21-9 1-17 8-17 21z" fill="#3d6b47"/></svg>
+  <h1 class="ls-wm">Wachstum</h1>
+  <div class="ls-prog"><i></i></div>
+ </div>
+ <span class="ls-ver" id="lsVer">@@VER@@</span>
+</div>
+<script>(function(){
+var el=document.getElementById('ladeSchirm');if(!el)return;
+document.documentElement.classList.add('laedt');
+var t0=Date.now(),ready=false,gone=false,isTravel=false,minMs=0;
+var REG={
+ sued:{n:'Süddeutschland',bg:'#e7e1d1',akz:'#c84429',t:['Hinter dem Jägerzaun fährt ab und zu der Regionalzug vorbei.','Im Sommer lohnt sich ein zweiter Regenspeicher am Schuppen.','Bohnapfel und Berlepsch lagern bis ins Frühjahr.']},
+ lig:{n:'Ligurien',bg:'#83b8b5',akz:'#c95c3a',t:['Die Zisterne fängt 80 % des Regens vom Ziegeldach.','Samstags richten Nachbarn gemeinsam die Trockenmauern am Hang.','Auf der dritten Terrasse stehen sieben alte Olivenbäume.']},
+ jp:{n:'Tōhoku',bg:'#dce3d5',akz:'#b84735',t:['Im Juni bringt die Tsuyu-Regenzeit warme Nässe.','Der Bach fließt vom Kiefernwald bis in die Reisfelder.','Im Herbst trocknen die Kaki als Hoshigaki in der Sonne.']},
+ is:{n:'Südisland',bg:'#d4e2ea',akz:'#c46f3b',t:['Erdwärme heizt das Gewächshaus das ganze Jahr über.','Bemooste Lavabrocken säumen die Schafweide.','Im Winter scheint eine Sturmlaterne durch die Dunkelheit.']},
+ nyc:{n:'New York',bg:'#d8dee2',akz:'#b85c3e',t:['Aus Ziegeln und Brettern der Baulücke entstehen neue Hochbeete.','Die Casita spendet Schatten und sammelt Regen vom Blechdach.','Beim Blockfest kommen alle Nachbarn zusammen.']},
+ xoc:{n:'Xochimilco',bg:'#cbe2df',akz:'#d47c2a',t:['Auf den Chinampas wächst alles auf fruchtbarem Seeschlamm.','Im klaren Kanal lebt ein Axolotl.','Im Temazcalli wärmen heiße Steine und Kräuterdampf.']}
+};
+var ICO={
+ train:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M9 17l-2 3M15 17l2 3"/></svg>',
+ boat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/><path d="M5 14l2-5h10l2 5"/><path d="M12 9V4l4 2-4 2"/></svg>',
+ plane:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>'
+};
+try{
+ var raw=sessionStorage.getItem('wachstum_reise');
+ if(raw){
+  sessionStorage.removeItem('wachstum_reise');
+  var r=JSON.parse(raw),f=r&&REG[r.from],t=r&&REG[r.to];
+  if(f&&t&&r.from!==r.to){
+   isTravel=true;minMs=navigator.webdriver?0:1300;
+   el.style.setProperty('--ls-bg',t.bg);
+   el.style.setProperty('--ls-akz',t.akz);
+   el.style.setProperty('--ls-ink','#1c1716');
+   el.style.setProperty('--ls-mute','#5c524a');
+   var mode=(r.from==='is'||r.to==='is')?'boat':((r.from==='sued'&&r.to==='lig')||(r.from==='lig'&&r.to==='sued')?'train':'plane');
+   var lk='wachstum_tip_'+r.to,prev=-1;try{prev=parseInt(sessionStorage.getItem(lk)||'-1',10);}catch(e){}
+   var idx=Math.floor(Math.random()*t.t.length);if(t.t.length>1&&idx===prev)idx=(idx+1)%t.t.length;
+   try{sessionStorage.setItem(lk,String(idx));}catch(e){}
+   var box=document.getElementById('lsStart');
+   if(box)box.outerHTML='<div class="ls-card" id="lsCard" title="Tippen zum Überspringen"><div class="ls-route"><b>'+f.n+'</b><div class="ls-hop">'+ICO[mode]+'<div class="ls-dash"></div></div><b class="to">'+t.n+'</b></div><p class="ls-tip">'+t.t[idx]+'</p><div class="ls-prog"><i></i></div></div>';
+   var ver=document.getElementById('lsVer');if(ver)ver.hidden=true;
+   var card=document.getElementById('lsCard');if(card)card.onclick=function(){if(ready)hide();};
+  }
+ }
+}catch(e){}
+function hide(){
+ if(gone)return;gone=true;
+ document.documentElement.classList.remove('laedt');
+ if(navigator.webdriver){el.remove();return;}
+ el.classList.add('weg');
+ setTimeout(function(){el.remove();},420);
+}
+window.__ladeFertig=function(){
+ if(ready)return;ready=true;
+ el.classList.add('fertig');
+ if(navigator.webdriver){hide();return;}
+ var wait=Math.max(0,minMs-(Date.now()-t0));
+ setTimeout(hide,isTravel?wait:Math.min(wait,180));
+};
+setTimeout(hide,7000);
+})();</script>
 <div id="app">
 <main id="stage">
 <canvas id="gl" aria-label="Frei drehbare isometrische 3D-Ansicht des Gartens. Ziehen dreht, Mausrad zoomt, Beet antippen geht hinein, Doppelklick geht nah an eine Pflanze."></canvas>
