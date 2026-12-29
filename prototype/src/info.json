@@ -1,12 +1,19 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.113",
+  "version": "0.114",
   "datum": "2026-12-29",
   "neu": [
-    "Minimalistischer Ladebildschirm beim Start, der automatisch in den Garten überblendet",
-    "Reisekarte beim Wechseln der Region mit Ziel, Verkehrsmittel und kurzem Hinweis zur neuen Umgebung"
+    "Bei ärmellosen Oberteilen („ohne“, Badeanzug, Zweiteiler) schließen die Schultern jetzt wieder nahtlos an die Arme an"
   ],
   "frueher": [
+    {
+      "version": "0.113",
+      "datum": "2026-12-29",
+      "neu": [
+        "Minimalistischer Ladebildschirm beim Start, der automatisch in den Garten überblendet",
+        "Reisekarte beim Wechseln der Region mit Ziel, Verkehrsmittel und kurzem Hinweis zur neuen Umgebung"
+      ]
+    },
     {
       "version": "0.112",
       "datum": "2026-12-29",

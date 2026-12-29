@@ -1171,18 +1171,22 @@ const NATIV_PUP = (() => {
       g.restore();
 
       // Sauber sitzende Kurzärmel (schneiden nicht über den Körper; Muster folgt dem Armwinkel)
-      if (!isLong && !(PUP_KAT.top.get(c.top) || {}).haut) {
+      if (!isLong) {
+        const bareTop = !!(PUP_KAT.top.get(c.top) || {}).haut;
         [-1, 1].forEach((sd, idx) => {
           const sx = armX[idx] + (sd < 0 ? -0.4 : 0.4), tilt = sd < 0 ? 0.2 : -0.2;
           g.save(); g.translate(sx, ty + 13.5); g.rotate(tilt);
           g.beginPath(); g.moveTo(-6.2, -9.2); g.quadraticCurveTo(0, -11.4, 6.4, -8.8);
           g.quadraticCurveTo(8.4, 0.5, 7.6, 8.8); g.quadraticCurveTo(0, 10.6, -7.6, 8.8);
           g.quadraticCurveTo(-8.4, 0.5, -6.2, -9.2); g.closePath();
-          g.fillStyle = c.top === 'badeanzug' ? c.skin : c.topCol; g.fill(); // Badeanzug: ohne Ärmel
-          g.save(); g.clip();
-          if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = -6.5; y < 10; y += 7.2) g.fillRect(-12, y, 24, 3.0); }
-          else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = -6.5; y < 10; y += 7.5) g.fillRect(-12, y, 24, 2.8); }
-          g.restore(); g.restore();
+          g.fillStyle = bareTop ? c.skin : c.topCol; g.fill();
+          if (!bareTop) {
+            g.save(); g.clip();
+            if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = -6.5; y < 10; y += 7.2) g.fillRect(-12, y, 24, 3.0); }
+            else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = -6.5; y < 10; y += 7.5) g.fillRect(-12, y, 24, 2.8); }
+            g.restore();
+          }
+          g.restore();
         });
       }
 
@@ -1427,13 +1431,17 @@ const NATIV_PUP = (() => {
         if (c.top === 'winter') { g.fillStyle = P.leather; rrect(g, -7.2, 29, 14.4, 7, 3); g.fill(); }
         g.fillStyle = c.top === 'winter' ? P.leather : c.skin; g.beginPath(); g.ellipse(1, 40.5, 5.2, 6, 0, 0, Math.PI * 2); g.fill();
       } else {
+        const bareTop = !!(PUP_KAT.top.get(c.top) || {}).haut;
         g.fillStyle = c.skin;
         g.beginPath(); g.moveTo(-4.5, 13); g.lineTo(4.5, 13); g.lineTo(5.5, 45); g.quadraticCurveTo(5.5, 53, 1, 54); g.quadraticCurveTo(-4, 53, -5.5, 46); g.quadraticCurveTo(-8.5, 43, -6, 40); g.lineTo(-4.5, 13); g.closePath(); g.fill();
         g.save();
         g.beginPath(); g.moveTo(-6.2, -2); g.quadraticCurveTo(0.5, -4.5, 7.2, -0.5); g.quadraticCurveTo(9.0, 7.5, 7.6, 15.5); g.quadraticCurveTo(0.5, 17.5, -6.6, 15.0); g.quadraticCurveTo(-8.2, 7.5, -6.2, -2); g.closePath();
-        g.fillStyle = c.top === 'badeanzug' ? c.skin : c.topCol; g.fill(); g.clip();
-        if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = 1; y < 16; y += 7.2) g.fillRect(-10, y, 20, 3.0); }
-        else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = 1; y < 16; y += 7.5) g.fillRect(-10, y, 20, 2.8); }
+        g.fillStyle = bareTop ? c.skin : c.topCol; g.fill();
+        if (!bareTop) {
+          g.clip();
+          if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = 1; y < 16; y += 7.2) g.fillRect(-10, y, 20, 3.0); }
+          else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = 1; y < 16; y += 7.5) g.fillRect(-10, y, 20, 2.8); }
+        }
         g.restore();
       }
       g.restore();
