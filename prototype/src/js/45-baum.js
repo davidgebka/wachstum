@@ -174,7 +174,8 @@ const treeYear = (t, o) => {
     if (d >= bMain && d <= bMain + 120) { wsF += wsd; wsFn++; }
     // Fruchtansatz nach der Blüte, Junifruchtfall, Ausdünnen
     if (d === bMain + 8) {
-      const fly = Math.min(1, (flyDays / Math.max(1, bloomDays)) * 1.6), pw = Math.min(1, 0.3 + 0.7 * fly + (GARD.hotel ? 0.08 : 0) + (bieneDa() ? BIENE.obst : 0));
+      const noBee = sp.polArt === 'wind' || sp.polArt === 'partheno';
+      const fly = Math.min(1, (flyDays / Math.max(1, bloomDays)) * 1.6), pw = noBee ? 1 : Math.min(1, 0.3 + 0.7 * fly + (GARD.hotel ? 0.08 : 0) + (bieneDa() ? BIENE.obst : 0));
       R.fly = flyDays; R.bloomDays = bloomDays; R.pw = pw;
       G.forEach((g, i) => { monD[i] = sp.mon === 'bluete' ? Math.min(0.7, mDays * 0.06 * sorts[i].sc * s0.mon) : 0; fp[i] = g.bud * surv[i] * 1.5 * pol[i] * pw * chillPen * (1 - monD[i]); F[i] = fp[i]; });
       R.pol = pol.map((p) => p * pw);

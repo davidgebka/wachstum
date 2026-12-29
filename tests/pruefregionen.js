@@ -21,7 +21,7 @@ const ORT = {
 const LAND = (seite, bild) => `erweiterung: { ...S.erweiterung, seite: '${seite}', bild: '${bild}' }, pergola: undefined, anker: [{ k: 'dach' }, { k: 'baum' }, { k: 'pfosten' }]`;
 const PAKET = {
   // Terrasse, darunter Veranda und Bach; Haus und Land wie sonst nirgends zusammen
-  prtropen: LAND('N', 'macchia') + ", house: { bild: 'einfach', seite: 'W', w: 4.8, d: 1.7 }, gelaende: { terrasse: { y: 0.5, d: 2.6 }, veranda: { y: 0.4, d: 2.2 }, bach: { ost: 4 } }, shedStyle: 'engawa', edge: { S: 'bambus', O: 'jaegerzaun' }, crops: ['ä', ...REGDEF.jp(S).crops], trees: ['pruefbaum', ...REGDEF.jp(S).trees], hedges: ['pruefhecke', 'tot'], birds: [{ ...REGDEF.jp(S).birds[0], k: 'pruefvogel', n: 'Prüfvogel' }, ...REGDEF.jp(S).birds], win: { ...REGDEF.jp(S).win, ä: [100, 160] }, cropNames: { ...REGDEF.jp(S).cropNames, ä: 'ä' }, treeSay: { ...REGDEF.jp(S).treeSay, pruefbaum: 'ä' }",
+  prtropen: LAND('N', 'macchia') + ", house: { bild: 'einfach', seite: 'W', w: 4.8, d: 1.7 }, gelaende: { terrasse: { y: 0.5, d: 2.6 }, veranda: { y: 0.4, d: 2.2 }, bach: { ost: 4 } }, shedStyle: 'engawa', edge: { S: 'bambus', O: 'jaegerzaun' }, crops: ['ő', ...REGDEF.jp(S).crops], trees: ['pruefbaum', ...REGDEF.jp(S).trees], hedges: ['pruefhecke', 'tot'], birds: [{ ...REGDEF.jp(S).birds[0], k: 'pruefvogel', n: 'Prüfvogel' }, ...REGDEF.jp(S).birds], win: { ...REGDEF.jp(S).win, ő: [100, 160] }, cropNames: { ...REGDEF.jp(S).cropNames, ő: 'ő' }, treeSay: { ...REGDEF.jp(S).treeSay, pruefbaum: 'ő' }",
   // Haus im Norden, Bach, Schuppen im Garten, Mauern an drei Seiten, Land im Süden
   prsued: LAND('S', 'bambusgras') + ", jahrAb: 7, jahr: 2026, house: { bild: 'bauernhaus', seite: 'N', w: 4, d: 1.5 }, gelaende: { bach: { ost: 3.5 }, mauer: { W: 'hang', O: 'klippe', S: 'hang' } }, shedStyle: 'naya', edge: {}",
   // alles unter Glas, Haus im Osten, Land im Westen
@@ -34,7 +34,7 @@ const PAKET = {
 };
 // Neues, das kein Katalog kennt, je als ein Eintrag (00-katalog.js); wächst in prtropen
 const NEUES = `
-NEU['ä'] = { PLAN: [{ n: 'Prüfknolle', a: 130, m: 200, e: 290, hw: [230, 290], s0: 0.4, s1: 1.2, root: [10, 40], bio: 'dikot' }], YLD: 0.9, FAM: 'Windengewächse', LD: 0.8, KC: 1, BT: 7, SLUG: 0.3, FROSTK: 1, WISHK: true, ORDALL: true,
+NEU['ő'] = { PLAN: [{ n: 'Prüfknolle', a: 130, m: 200, e: 290, hw: [230, 290], s0: 0.4, s1: 1.2, root: [10, 40], bio: 'dikot' }], YLD: 0.9, FAM: 'Windengewächse', LD: 0.8, KC: 1, BT: 7, SLUG: 0.3, FROSTK: 1, WISHK: true, ORDALL: true,
   farben: { 'pflanzen.kultur': '@Or' }, PFLBUCH: { l: 'Probatio', h: 'nirgends', t: 'Nur für den Test.' }, SHAPES: (o) => SHAPES.S(o), TOPV: (o) => TOPV.S(o) };
 NEU.pruefbaum = { OBST: { krone: 'rund', n: 'Prüfbaum', baum: 'Prüfbaum', pl: 'Prüfäpfel', k: 'Pb', bloom: 118, chill: 400, frostMin: -20, leafCol: '#5a824a', fruitS: 0.05, fruitSy: 1, ykg: 3, sizeK: 0.2, scab: null, mon: null, wick: null, wf: 0, neigh: 0.7, cut: 'winter', kc: 0.8 },
   OSORT: [{ id: 'eins', n: 'Eins', bl: 0, pl: 200, sf: 1, sc: 0.2, alt: 0.3, m: 0.1, h: 260, hl: 20, lager: 'kurz', note: 'Nur für den Test' }],

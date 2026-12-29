@@ -21,12 +21,13 @@ REGDEF.nyc = (S) => ({
   anker: [{ k: 'pfosten', max: 7 }, { k: 'baum', max: 7 }],
   gesten: [{ k: 'look', p: 1 }, { k: 'stretch', p: 0.7 }, { k: 'werkzeug', p: 0.7 }, { k: 'scrape', p: 0.4 }, { k: 'notiz', p: 0.4, ort: 'beet' }, { k: 'buch', p: 0.5, von: 15, bis: 20, wetter: 'trocken' }, { k: 'ferne', p: 0.5, wetter: 'trocken' }],
   // Kulturen: was in den Hochbeeten der Nachbarschaft wuchs. Fenster für die Lower East Side (letzter Frost Anfang bis Mitte April, erster Mitte November)
-  crops: ['T', 'I', 'é', 'ò', 'è', 'ì', 'ù', 'B', 'l', 'Q', 'U', 'Y', 'e', 'W', 'S', 'E', 'g', 'n', 'C', 'Z', 'L', 'P', 'V', 'A', 'H', 'D', 'N', 'R', 'q', 'b', 'J', 'o', 't', 's', 'm', 'ñ', 'ź', 'ĉ', 'M'],
+  crops: ['T', 'I', 'é', 'ò', 'è', 'ì', 'ù', 'B', 'l', 'Q', 'U', 'Y', 'e', 'W', 'S', 'E', 'g', 'n', 'C', 'Z', 'L', 'P', 'V', 'A', 'H', 'D', 'N', 'R', 'q', 'b', 'J', 'o', 't', 's', 'm', 'ñ', 'ź', 'ĉ', 'M', 'k', 'v', 'w', 'O', 'ä', 'í', 'š'],
   win: { ...S.win, T: [128, 175], I: [135, 168], é: [135, 168], ò: [85, 220], è: [138, 172], ì: [138, 165], ù: [132, 168], B: [118, 208], l: [115, 182], Q: [130, 168], U: [130, 185], Y: [125, 185], e: [135, 168], W: [135, 165], S: [72, 245], E: [170, 220],
     g: [75, 258], n: [75, 180], C: [82, 205], Z: [72, 115], L: [85, 170], P: [80, 128], V: [85, 208], A: [85, 212], H: [68, 115], D: [68, 262], N: [62, 112], q: [70, 110], b: [132, 185], J: [78, 195], o: [1, 1], t: [90, 255], s: [90, 255], m: [85, 262], ñ: [108, 180], ź: [118, 182], ĉ: [110, 182], M: [85, 168] },
   kultNamen: { n: 'Lauchzwiebel (scallion)', g: 'Senfspinat (mustard greens)' }, // wie man sie hier nennt, viele kommen aus Chinatown
   // Gäste aus anderen Gärten (28g-gaeste.js). Fenster geschätzt
   gaeste: {
+    x: 'Japanischer Herbstpilz, 1970 auf der Lower East Side nicht in Kultur', z: 'In Mexiko geschätzter Maispilz, im Stadtgarten von 1970 kaum bekannt',
     'à': 'Sahel-Kuhbohne, im Sommer von New York noch nicht üblich', 'â': 'Sahel-Wassermelone, hier zu feucht und zu kühle Nächte', 'ê': 'Westafrikanische Aubergine, 1970 im Viertel kaum zu finden', 'î': 'Braucht tropische Wärme', 'ô': 'Sahel-Sorte für die Trockenzeit', 'û': 'Braucht trockenen Sandboden im Sahel', 'ž': 'Braucht lange heiße Sandböden', mango: 'Erträgt den Winterfrost in New York nicht', orange: 'Erträgt den Winterfrost in New York nicht', jujube: 'Im kalten Winter der Ostküste nicht heimisch', limette: 'Erträgt den Winterfrost nicht',
     õ: [132, 170], ã: [125, 180], ï: 'Blüht erst im Herbst, dann kommt der Frost', ç: 'Trägt erst im Spätherbst, dann ist es zu kalt', ë: [115, 190], ŕ: [85, 200], đ: [110, 160], ć: [115, 185], avocado: 'Erfriert im Winter', capulin: 'Erfriert bei strengem Frost',
     F: [235, 275], G: [85, 240], K: [80, 215], X: [90, 205], c: [85, 262], h: 'Verträgt die heißen Sommer schlecht', j: 'Verträgt die heißen Sommer schlecht', u: [70, 118], f: [175, 212], r: 'Friert in kalten Wintern ab', a: 'Friert in kalten Wintern ab', p: 'Verträgt Winternässe und Dauerfrost nicht',
@@ -44,7 +45,7 @@ REGDEF.nyc = (S) => ({
     { n: 'Beifuß (mugwort)', form: 'kraut', c: 'oliv', von: 90, bis: 310, t: 'Kommt aus jedem Wurzelstück wieder. Auf New Yorker Brachen steht er mannshoch.' },
     { n: 'Portulak (purslane, verdolaga)', form: 'teppich', c: 'maigruen', von: 145, bis: 275, t: 'Liebt heiße, offene Erde. In Puerto Rico und Mexiko isst man ihn als Salat.' },
     { n: 'Sämling vom Götterbaum', form: 'kraut', c: 'waldgruen', von: 120, bis: 290, t: 'Jeder Baum streut Tausende geflügelte Samen. Klein lässt er sich noch leicht ziehen.' },
-    { n: 'Hühnerhirse (crabgrass)', form: 'gras', c: 'blattgruen', von: 135, bis: 285, t: 'Keimt, sobald der Boden warm ist, und wächst aus jeder Gehwegritze.' }
+    { n: 'Fingerhirse (crabgrass)', form: 'gras', c: 'blattgruen', von: 135, bis: 285, t: 'Keimt, sobald der Boden warm ist, und wächst aus jeder Gehwegritze.' }
   ] },
   // Bodega-Katzen: Sie halten die Mäuse aus dem Laden und liegen im Schaufenster zwischen den Konserven
   cats: [
@@ -59,6 +60,9 @@ REGDEF.nyc = (S) => ({
     names: { katze: ['Coco', 'Midnight', 'Peanut', 'Reina', 'Tiger', 'Miles'], hund: ['Ace', 'King', 'Lucky', 'Princesa', 'Shaft', 'Rocky'] }
   },
   names: { figur: ['Carmen', 'Yvonne', 'Luz', 'Gloria', 'Debbie', 'Lorraine', 'Mei', 'Iris', 'Willie', 'Hector', 'Leroy', 'Tony', 'Sal', 'Ángel', 'Jackie', 'Frankie'] },
+  pilze: ['riesenbovist', 'schopftintling'],
+  tiere: ['florfliege', 'ohrwurm', 'kreuzspinne', 'monarch'],
+  tierLat: { wild: 'Sciurus carolinensis' },
   fauna: {
     bestaeuber: { k: 'hummel', n: 'Hummel (bumblebee)', pl: 'Hummeln', a: 'Eine', d: 'Die', t: 'Eine Östliche Hummel. Sie findet jede Blüte zwischen den Häusern, auch im dritten Stock.' },
     laut: { k: 'cicala', n: 'Zikade (cicada)', pl: 'Zikaden', a: 'Eine', d: 'Die', t: 'Die Hundstagszikade sirrt im Hochsommer in den Straßenbäumen, lauter als der Verkehr.' }
@@ -79,7 +83,7 @@ REGDEF.nyc = (S) => ({
     { k: 'weisskehl', n: 'Weißkehlammer (white-throated sparrow)', p: regMon([10, 11, 12, 1, 2, 3, 4], 0.6, 0.02), wo: 'boden', fh: 1, pt: 1, wg: 1, t: 'Verbringt den Winter in der Stadt und scharrt im Laub.' },
     { k: 'junko', n: 'Junko (dark-eyed junco)', p: regMon([11, 12, 1, 2, 3], 0.5, 0.02), wo: 'boden', fh: 1, pt: 2, wg: 1, t: 'Heißt hier Schneevogel, weil er mit dem ersten Frost kommt.' },
     { k: 'dunensp', n: 'Dunenspecht (downy woodpecker)', p: regYr(0.4, 0.45), wo: 'sitz', fh: 1, pt: 2, t: 'Der kleinste Specht Nordamerikas klopft sogar an dicken Stängeln.' },
-    { k: 'indmeise', n: 'Indianermeise (tufted titmouse)', ro: ['laus'], pl: 'Meisen', p: regYr(0.3, 0.38), wo: 'sitz', fh: 1, pt: 2, t: 'Breitete sich erst im 20. Jahrhundert bis New York aus.' },
+    { k: 'indmeise', n: 'Schopfmeise (tufted titmouse)', ro: ['laus'], pl: 'Meisen', p: regYr(0.3, 0.38), wo: 'sitz', fh: 1, pt: 2, t: 'Breitete sich erst im 20. Jahrhundert bis New York aus.' },
     { k: 'trupial', n: 'Baltimoretrupial (Baltimore oriole)', p: regMon([5, 6, 7, 8], 0.3, 0), wo: 'sitz', pt: 2, t: 'Orange und schwarz. Webt einen hängenden Beutel als Nest und liebt reife Maulbeeren.' },
     { k: 'goldzeisig', n: 'Goldzeisig (American goldfinch)', p: [0.2, 0.2, 0.25, 0.35, 0.45, 0.45, 0.5, 0.55, 0.5, 0.35, 0.25, 0.2], wo: 'sitz', fh: 1, pt: 2, t: 'Turnt an Sonnenblumen und Schmuckkörbchen, sobald die Samen reif sind.' },
     { k: 'hausgimpel', n: 'Hausgimpel (house finch)', p: regYr(0.55, 0.55), wo: 'sitz', fh: 1, pt: 1, t: 'Kommt aus dem Westen. 1940 ließen Händler auf Long Island ihre Käfigvögel frei.' },

@@ -14,7 +14,7 @@ const loop = (now) => {
   if (now - lastSave > 5000) { lastSave = now; save(); }
   if (st.realCal && now - lastCal > 30000) { lastCal = now; syncCal(false); }
   // Figur und Sprechblase sind reine Darstellung: ein Fehler dort darf die Zeit nie anhalten
-  animCritters(now); animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; chrTool.visible = false; bubble.hidden = true; if (PUPPE.an) PUPPE.aus(); }
+  animCritters(now); try { animNeuTiere(now); } catch (e) {} animWeather(now, dt); try { figTick(now, dt); bubbleTick(now); } catch { chr.visible = false; chrTool.visible = false; bubble.hidden = true; if (PUPPE.an) PUPPE.aus(); }
   try { kurzTick(now); lifeTick(now, dt); } catch (e) { if (!lifeErr++) console.error(e); }
   try { animFauna(now, dt); } catch (e) { if (!faunaErr++) console.error(e); faunaG.visible = false; }
   try { fadeTick(now, dt); } catch (e) { if (!fadeErr++) console.error(e); }

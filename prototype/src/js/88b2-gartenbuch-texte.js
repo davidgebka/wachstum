@@ -34,7 +34,7 @@ const PFLBUCH = kat('PFLBUCH', {
   m: { l: 'Mentha × piperita', h: 'Kreuzung aus Bachminze und Grüner Minze', t: 'Wahrscheinlich zufällig entstanden. Sie bildet kaum Samen und breitet sich mit Ausläufern aus; im Topf bleibt sie, wo sie soll.' },
   h: { l: 'Rheum rhabarbarum', h: 'Himalaya und Ostasien', t: 'Botanisch ein Gemüse, in der Küche ein Obst. Gegessen werden nur die Stiele, die Blätter enthalten zu viel Oxalsäure.' },
   u: { l: 'Helianthus tuberosus', h: 'Nordamerika', t: 'Eine Sonnenblume mit essbaren Knollen. Angebaut haben sie schon die Menschen in Nordamerika, lange bevor sie im 17. Jahrhundert nach Europa kam.' },
-  j: { l: 'Ribes', h: 'Europa und Nordasien', t: 'Heißt nach dem Johannistag am 24. Juni, um den herum die ersten Beeren reif sind.' },
+  j: { l: 'Ribes rubrum', h: 'Europa und Nordasien', t: 'Heißt nach dem Johannistag am 24. Juni, um den herum die ersten Beeren reif sind.' },
   q: { l: 'Rubus idaeus', h: 'Europa und Nordasien', t: 'Keine Beere, sondern viele winzige Steinfrüchte an einem Zapfen. Eine Rute wächst im ersten Jahr, trägt im zweiten und stirbt dann ab.' },
   a: { l: 'Cynara cardunculus subsp. scolymus', h: 'Mittelmeerraum', t: 'Eine Distel, von der man die geschlossene Blütenknospe isst. Lässt man sie stehen, öffnet sie sich violett.' },
   f: { l: 'Foeniculum vulgare', h: 'Mittelmeerraum', t: 'Die Knolle besteht aus verdickten Blattscheiden. Vor der Sommersonnenwende gesät, schosst er leicht.' },
@@ -49,7 +49,7 @@ const PFLBUCH = kat('PFLBUCH', {
   g: { l: 'Brassica rapa var. perviridis', h: 'Japan', t: 'Benannt nach Komatsugawa, heute ein Teil von Tokio. Sehr kältefest, nach dem ersten Frost schmeckt es milder.' },
   apfel: { l: 'Malus domestica', h: 'Zentralasien', t: 'Stammt vor allem vom Wildapfel im Tian-Shan-Gebirge ab. Fast jede Sorte braucht eine andere, die gleichzeitig blüht.' },
   birne: { l: 'Pyrus communis', h: 'Vorderasien und Europa', t: 'Blüht vor dem Apfel, ist also stärker von Spätfrost bedroht. Viele Sorten pflückt man hart und lässt sie im Haus reifen.' },
-  kirsche: { l: 'Prunus avium', h: 'Europa und Westasien', t: 'Stammt von der Vogel-Kirsche ab, und Vögel mögen sie noch immer. Geschnitten wird sie am besten im Sommer nach der Ernte.' },
+  kirsche: { l: 'Prunus cerasus', h: 'Südosteuropa und Westasien', t: 'Entstand vermutlich als natürliche Kreuzung aus Vogel- und Steppenkirsche. Die meisten Sorten sind selbstfruchtbar und werden im Sommer nach der Ernte geschnitten.' },
   zwetschge: { l: 'Prunus domestica', h: 'Vorderasien', t: 'Eine Unterart der Pflaume. Viele Sorten befruchten sich selbst, ein einzelner Baum trägt dann auch allein.' },
   olive: { l: 'Olea europaea', h: 'Mittelmeerraum', t: 'Wird mehrere hundert Jahre alt. Der Wind trägt den Blütenstaub. Frisch vom Baum sind Oliven ungenießbar bitter.' },
   feige: { l: 'Ficus carica', h: 'Vorderasien und Mittelmeerraum', t: 'Die Blüten sitzen innen in der Frucht und sind von außen nicht zu sehen. Sorten für den Garten tragen ohne Bestäubung.' },
@@ -73,6 +73,7 @@ const REIF = kat('REIF', {
 });
 if (REG.reif) Object.assign(REIF, REG.reif);
 Object.entries(REG.pflText || {}).forEach(([k, o]) => { if (PFLBUCH[k]) PFLBUCH[k] = Object.assign({}, PFLBUCH[k], o); if (o.s) SEEDNOTE[k] = o.s; });
+if (typeof WALD_PFLBUCH === 'object') Object.entries(WALD_PFLBUCH).forEach(([k, v]) => { if (!PFLBUCH[k]) PFLBUCH[k] = v; });
 const TIERBUCH = [
   ['Regenwurm', 'Zieht Laub in den Boden und verwandelt es in Krümel, die Wasser und Nährstoffe halten. Seine Gänge lüften die Erde. Unter Mulch fühlt er sich am wohlsten.'],
   ['Marienkäfer', 'Käfer und Larven fressen Blattläuse. Die graublauen Larven sehen ganz anders aus als die Käfer: nicht absammeln.'],
@@ -82,4 +83,4 @@ const TIERBUCH = [
   ['Blattlaus', 'Saugt Pflanzensaft und vermehrt sich im Frühjahr ohne Männchen. Ameisen schützen sie, weil sie den süßen Honigtau ernten.'],
   ['Nacktschnecke', 'Frisst nachts und bei Regen, am liebsten junge Pflanzen. Abends gießen lockt sie an, morgens gießen weniger.'],
   ['Frosch', 'Frisst Schnecken, Fliegen und Würmer. Zum Laichen braucht er Wasser, danach lebt er meist im hohen Gras.']
-];
+].concat(typeof TIERBUCH_PLUS !== 'undefined' ? TIERBUCH_PLUS : []);

@@ -13,7 +13,7 @@ REGDEF.is = (S) => ({
   treibhaus: { leuchten: true, waerme: { einheiten: 6, start: [3, 1, 1] }, lampen: { stunden: 36, stufe: 2 }, licht: [1, 3, 8, 15, 21, 23, 21, 17, 10, 5, 1, 0],
     anbau: { T: [[-75, 0.7], 170], b: [[-25, 0.4], 100, 230], S: [[-30, 0.5], 60, 135, 215, 300], J: [[-60, 0.7], 160], D: [[-15, 0.4], 45, 100, 170, 240, 305], P: [[-40, 0.4], 150], ó: [[-70, 0.8], 130], á: [[-80, 0.8], 190], C: [[-50, 0.5], 140], é: [[-90, 0.7]] }, ausfall: true, rinne: true, arm: true, topf: true },
   trees: ['banane', 'feige', 'zitrone', 'apfel'],
-  crops: ['T', 'U', 'I', 'é', 'R', 'S', 'b', 'ó', 'á', 'P', 'C', 'ú', 'ö', 'D', 'N', 'F', 'K', 'E', 'A', 'V', 'Z', 'L', 'B', 'Y', 'W', 'e', 'X', 'J', 'c', 't', 'm', 'M', 'h', 'j', 'q'],
+  crops: ['T', 'U', 'I', 'é', 'R', 'S', 'b', 'ó', 'á', 'P', 'C', 'ú', 'ö', 'D', 'N', 'F', 'K', 'E', 'A', 'V', 'Z', 'L', 'B', 'Y', 'W', 'e', 'X', 'J', 'c', 't', 'm', 'M', 'h', 'j', 'q', 'v', 'w', 'ä', 'í'],
   tanks: ['ibc', 'tonne'], // Regenwasser vom Glasdach
   komposte: ['wurm', 'bokashi', 'thermo'], // Bauarten, die drinnen nicht stören
   huelle: { kasten: { n: 'Anzuchtkasten (sólreitur)', farbe: 'papier' }, tunnel: { farbe: 'schiefer' }, haus: { n: 'Glashaus (gróðurhús)', form: 'glas', farbe: 'papier', sockel: 'schiefer', t: 'Beheizt mit Wasser aus der Erde, im Winter mit Pflanzenlampen.' } },
@@ -39,9 +39,10 @@ REGDEF.is = (S) => ({
       { id: 'dk_is6', k: 'regal', x: 3.6, z: 1.9, r: 2 }, { id: 'dk_is7', k: 'gelbebank', x: 0.4, z: 1.9, r: 2 }]
   }),
   // Unter Glas geht fast das ganze Jahr alles; wie schnell es wächst, entscheiden Wärme und Licht (29t-treibhaus.js)
-  win: { ...Object.fromEntries('T U I é S b ó á P C D N F K E A V Z L B Y W e X J M'.split(' ').map((k) => [k, [1, 330]])), ...Object.fromEntries('R ú ö c t m h j q'.split(' ').map((k) => [k, [1, 330]])) },
+  win: { ...Object.fromEntries('T U I é S b ó á P C D N F K E A V Z L B Y W e X J M v w'.split(' ').map((k) => [k, [1, 330]])), ...Object.fromEntries('R ú ö c t m h j q ä í'.split(' ').map((k) => [k, [1, 330]])) },
   // Gäste aus anderen Gärten (28g-gaeste.js)
   gaeste: {
+    k: 'Im kalten Island ist Shiitake auf Eichenstämmen selten', x: 'Braucht feuchte Laubwälder wie in Tōhoku', z: 'Entsteht in Mexiko auf jungen Maiskolben', O: 'Wird draußen in Island kaum angebaut', 'š': 'In Nordamerika heimische Wirtspflanze des Monarchfalters',
     'à': 'Braucht viel mehr Sonne und Wärme als im Norden Islands', 'â': 'Reift draußen nicht; zu kurz und zu kühl', 'ê': 'Braucht langes Sahel-Sommerlicht', 'î': 'Braucht tropische Wärme', 'ô': 'Angepasste Sahel-Sorte, hier wachsen andere Kohlarten', 'û': 'Braucht heiße Trockenzeit des Sahel', 'ž': 'Reift im kühlen Norden nicht aus', mango: 'Braucht frostfreies Tropenklima', orange: 'Braucht mehr Winterwärme', jujube: 'Wächst im trockenen Sahel, nicht im Nordatlantik', limette: 'Hier zu kühl und zu dunkel',
     õ: [1, 300], ã: 'Wird höher als das Glashaus', ï: 'Blüht nur bei kurzen Tagen und wird zu hoch', ç: 'Wird für das Glashaus zu groß', ë: [1, 300], ŕ: [1, 300], đ: 'Wird für das Glashaus zu groß', ć: [1, 300], avocado: 1, capulin: 'Wird für das Glashaus zu groß',
     f: [1, 300], H: [1, 300], Q: [1, 200], G: [1, 300], d: [1, 300], y: [1, 200], i: [1, 300], n: [1, 300], g: [1, 320], r: [1, 300], s: [1, 300], o: [1, 300], a: 'Wird für das Glashaus zu groß', p: 'Wird für das Glashaus zu groß', u: 'Wird höher als das Glashaus', l: 'Wird für das Glashaus zu hoch',
@@ -83,6 +84,9 @@ REGDEF.is = (S) => ({
     { n: 'Einjähriges Rispengras (varpasveifgras)', form: 'gras', c: 'maigruen', von: 1, bis: 366, t: 'Keimt auch bei wenig Licht und blüht schon wenige Zentimeter hoch.' },
     { n: 'Sauerampfer (túnsúra)', form: 'kraut', c: 'oliv', von: 100, bis: 280, t: 'Kommt mit den Schuhen aus dem Hof herein. Kinder kauen die sauren Blätter.' }
   ] },
+  pilze: ['pfifferling', 'fliegenpilz', 'schopftintling'],
+  tiere: ['florfliege', 'ohrwurm', 'kreuzspinne'],
+  tierLat: { wild: 'Apodemus sylvaticus' },
   fauna: {
     bestaeuber: { k: 'hummel', n: 'Erdhummel (húshumla)', pl: 'Hummeln', a: 'Eine', d: 'Die', t: 'Eine Erdhummel aus dem Kasten. Sie rüttelt den Pollen aus den Tomatenblüten, das kann keine Honigbiene.' },
     nuetzling: { k: 'schlupfwespe', n: 'Schlupfwespe', pl: 'Schlupfwespen', a: 'Eine', d: 'Die', t: 'Kaum zwei Millimeter groß. Sie legt ihre Eier in Blattläuse und Weiße Fliegen.' }

@@ -53,7 +53,7 @@ REGDEF.wid = (S) => ({
     schritte: [['any', 3, 'Pfosten setzen'], ['any', 2, 'Draht spannen'], ['any', 3, 'Schlauch legen'], ['any', 3, 'Sand mit Mist mischen']]
   },
   trees: ['mango', 'orange', 'jujube', 'limette'],
-  wald: { gummiakazie: {}, wuestendattel: {}, schirmakazie: {} }, waldMax: 8,
+  wald: { gummiakazie: {}, wuestendattel: {}, schirmakazie: {}, baobab: {}, moringa: {} }, waldMax: 8,
   crops: ['T', 'Z', 'e', 'C', 'P', 'S', 'è', 'é', 'W', 'ì', 'Q', 'B', 'l', 'm', 'à', 'â', 'ê', 'î', 'ô', 'û', 'ž'],
   // Gartentage bei jahrAb: 7 (1. Jul = 1, 1. Okt = 93, 1. Nov = 124, 1. Dez = 154, 1. Jan = 185, 1. Mai = 305)
   win: {
@@ -68,7 +68,7 @@ REGDEF.wid = (S) => ({
     'è': 'gombo', 'é': 'piment', W: 'melon', 'ì': 'patate douce', Q: 'courge', B: 'haricot', l: 'maïs', m: 'menthe'
   },
   gaeste: {
-    ...WID_ALLE(['b', 'M', 'K', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'h', 'u', 'j', 'q', 'ó', 'á', 'ú', 'ö', 'd', 'y', 'i', 'n', 'g', 'ü', 'a', 'f', 'r', 'o', 'p', 'ò', 'ù', 'ñ', 'ź', 'ĉ', 'õ', 'ã', 'ï', 'ç', 'ë', 'ŕ', 'đ', 'ć'], 'Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken'),
+    ...WID_ALLE(['b', 'M', 'K', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'h', 'u', 'j', 'q', 'ó', 'á', 'ú', 'ö', 'd', 'y', 'i', 'n', 'g', 'ü', 'a', 'f', 'r', 'o', 'p', 'ò', 'ù', 'ñ', 'ź', 'ĉ', 'õ', 'ã', 'ï', 'ç', 'ë', 'ŕ', 'đ', 'ć', 'k', 'v', 'w', 'x', 'z', 'O', 'ä', 'í', 'š'], 'Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken'),
     ...WID_ALLE(['apfel', 'birne', 'kirsche', 'zwetschge', 'kaki', 'yuzu', 'ume', 'pfirsich', 'maulbeere', 'capulin', 'olive', 'feige'], 'Braucht kühle Winterruhe, im Ferlo fällt nie Frost'),
     zitrone: 'Hier wächst stattdessen die kleine Limette (citron vert).', banane: 'Braucht deutlich mehr Wasser, als das Becken hergibt', avocado: 'Verträgt die trockene Hitze des Sahel nicht'
   },
@@ -105,6 +105,8 @@ REGDEF.wid = (S) => ({
     names: { hund: ['Bilo', 'Diao', 'Mody', 'Sidi', 'Kader', 'Gata'] }
   },
   names: { figur: ['Kumba', 'Penda', 'Aissata', 'Fatou', 'Mariama', 'Binta', 'Hawa', 'Aminata', 'Oumou', 'Dieynaba', 'Samba', 'Demba'] },
+  pilze: ['termitomyces'],
+  tiere: [],
   fauna: {
     bestaeuber: { k: 'biene', n: 'Sahel-Biene', pl: 'Bienen', a: 'Eine', d: 'Die', t: 'Besucht Akazien-, Mango- und Melonenblüten schon am frühen Morgen.' },
     laut: { k: 'cicala', n: 'Grille', pl: 'Grillen', a: 'Eine', d: 'Die', t: 'Zirpt in den warmen Nächten zwischen den Beeten und dem Stroh.' }

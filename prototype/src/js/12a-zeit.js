@@ -82,6 +82,17 @@ const ZEIT = Object.assign({
   // Roboter: 1995 kam der erste Mähroboter in den Handel; der Helfer auf Rollen ist nahe Zukunft
   'robo:maeher': 1995, 'robo:helfer': 2028,
   'kult:ô': { westafrika: 1900, alle: HANDEL }, 'kult:ž': { westafrika: 1600, alle: HANDEL },
+  'kult:k': { ostasien: 0, alle: HANDEL },
+  'kult:v': { mitteleuropa: 0, mittelmeer: 0, ostasien: 0, nordamerika: 0, alle: HANDEL },
+  'kult:w': { mitteleuropa: 1700, nordeuropa: 1900, mittelmeer: 1700, ostasien: 1920, nordamerika: 1880, alle: HANDEL },
+  'kult:x': { ostasien: 0, nordamerika: 0, alle: HANDEL },
+  'kult:z': { mesoamerika: 0, nordamerika: 1850, alle: HANDEL },
+  'kult:O': { mitteleuropa: 0, nordeuropa: 1850, mittelmeer: 0, nordamerika: 1700, alle: HANDEL },
+  'kult:ä': { mitteleuropa: 0, nordeuropa: 0, mittelmeer: 0, ostasien: 0, nordamerika: 1700, alle: HANDEL },
+  'kult:í': { mitteleuropa: 0, nordeuropa: 0, mittelmeer: 0, ostasien: 0, nordamerika: 1625, alle: HANDEL },
+  'kult:š': { nordamerika: 0, mesoamerika: 0, alle: HANDEL },
+  'wald:baobab': { westafrika: 0, alle: NIE },
+  'wald:moringa': { westafrika: 1900, alle: HANDEL },
   'obst:mango': { westafrika: 1880, alle: HANDEL }, 'obst:orange': { westafrika: 1900, alle: HANDEL }, 'obst:limette': { westafrika: 1900, alle: HANDEL }
 }, zeitSpalten('kult:', PFLZEIT), zeitSpalten('obst:', OBSTZEIT), zeitSpalten('wald:', WALDZEIT));
 // Westafrika meint den Sahel (Senegal, Ferlo). Vor 2011 kein Handyempfang (Alsobrook 2015).

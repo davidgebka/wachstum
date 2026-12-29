@@ -15,7 +15,7 @@
 REGIONS.sued = {
   n: 'Süddeutschland', gardenName: 'Mein Stückle', loc0: 'biberach',
   trees: ['apfel', 'birne', 'kirsche', 'zwetschge'],
-  crops: ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'W', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm', 'h', 'u', 'j', 'q', 'l'],
+  crops: ['T', 'b', 'M', 'B', 'K', 'C', 'Z', 'S', 'P', 'Q', 'R', 'L', 'E', 'F', 'G', 'U', 'Y', 'W', 'D', 'N', 'J', 'X', 'A', 'H', 'V', 'I', 'c', 't', 's', 'm', 'h', 'u', 'j', 'q', 'l', 'k', 'v', 'w', 'O', 'ä', 'í'],
   tanks: ['tonne', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['latten', 'thermo', 'wurm'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
@@ -34,6 +34,7 @@ REGIONS.sued = {
   // Pflanz- bzw. Saatfenster (Tag im Jahr), Mittelwerte aus Aussaatkalendern
   // Gäste aus anderen Gärten (28g-gaeste.js): Saatfenster hier, 1 = Obstbaum passt, Text = warum nicht. Fenster geschätzt.
   gaeste: {
+    x: 'Wächst in den kühlen Bergwäldern Tōhokus, hier kaum in Kultur', z: 'Entsteht in Mexiko auf jungen Maiskolben; hier nicht üblich', 'š': 'In Nordamerika heimische Wirtspflanze des Monarchfalters',
     õ: [140, 160], ã: [125, 165], ï: 'Blüht erst im Herbst, dann kommt der Frost', ç: 'Trägt erst im Spätherbst, dann ist es zu kalt', ë: [125, 180], ŕ: [95, 180], đ: [125, 160], ć: [125, 170], avocado: 'Erfriert im Winter', capulin: 'Erfriert bei strengem Frost',
     e: [142, 165], f: [165, 200], o: [1, 1], a: 'Friert in kalten Wintern ab', r: 'Friert in kalten Wintern ab', p: 'Verträgt Winternässe und Dauerfrost nicht',
     d: [205, 232], y: [132, 165], i: [132, 175], n: [85, 150], g: [80, 255],
@@ -42,7 +43,7 @@ REGIONS.sued = {
     feige: 1, ume: 1, olive: 'Erfriert bei strengem Frost', zitrone: 'Erfriert schon bei leichtem Frost', kaki: 'Der Herbst ist zu kurz, die Früchte reifen nicht', yuzu: 'Erfriert bei strengem Frost',
     mango: 'Erfriert im Winter, braucht tropische Wärme', orange: 'Erfriert schon bei leichtem Frost', jujube: 'Der Sommer ist hier meist zu kühl und nass', limette: 'Erfriert schon bei leichtem Frost'
   },
-  win: { W: [140, 162], T: [130, 165], b: [135, 175], M: [90, 165], B: [125, 190], G: [90, 250], K: [85, 210], E: [160, 205], C: [80, 165], Z: [70, 110], S: [75, 235], F: [215, 270], P: [95, 135], Q: [130, 160], R: [1, 1], L: [110, 170], U: [135, 165], Y: [130, 165], D: [70, 245], N: [70, 110], J: [80, 190], X: [95, 200], A: [100, 175], H: [75, 130], V: [110, 170], I: [140, 165], c: [90, 260], t: [100, 250], s: [100, 250], m: [90, 260], h: [80, 115], u: [75, 120], j: [70, 115], q: [70, 120], l: [125, 162] },
+  win: { W: [140, 162], T: [130, 165], b: [135, 175], M: [90, 165], B: [125, 190], G: [90, 250], K: [85, 210], E: [160, 205], C: [80, 165], Z: [70, 110], S: [75, 235], F: [215, 270], P: [95, 135], Q: [130, 160], R: [1, 1], L: [110, 170], U: [135, 165], Y: [130, 165], D: [70, 245], N: [70, 110], J: [80, 190], X: [95, 200], A: [100, 175], H: [75, 130], V: [110, 170], I: [140, 165], c: [90, 260], t: [100, 250], s: [100, 250], m: [90, 260], h: [80, 115], u: [75, 120], j: [70, 115], q: [70, 120], l: [125, 162], k: [90, 180], v: [90, 195], w: [95, 195], O: [85, 160], 'ä': [75, 160], 'í': [75, 150], 'š': [115, 175] },
   // Katzen aus der Nachbarschaft: wer an einem Besuchstag kommt, hängt fest an Tag und Jahr. p = Gewicht in Prozent (Summe 100),
   // fell = Muster der Zeichnung, dig = wie gern sie scharrt, ch = Charakter (Verhalten in 66-getier.js und 85d-tiermenue.js)
   cats: [
@@ -69,11 +70,13 @@ REGIONS.sued = {
   // bestaeuber, nachtlicht (Glühwürmchen), mauer (Eidechse, Gecko), laut (Zikaden).
   // Unkraut in den Beeten (28c-unkraut.js)
   unkraut: { stark: 1, arten: [
-    { n: 'Vogelmiere', form: 'teppich', c: 'blattgruen', von: 1, bis: 170, t: 'Keimt schon bei Kälte und deckt den Boden schnell. Essbar, schmeckt nach jungem Mais.' },
+    { n: 'Vogelmiere', form: 'teppich', c: 'blattgruen', von: 1, bis: 366, t: 'Keimt im kühlen Frühjahr und erneut im Herbst, deckt den Boden schnell. Essbar, schmeckt nach jungem Mais.' },
     { n: 'Giersch', form: 'kraut', c: 'waldgruen', von: 95, bis: 300, t: 'Kommt aus kleinen Wurzelstücken wieder. Junge Blätter schmecken wie Petersilie.' },
-    { n: 'Franzosenkraut', form: 'kraut', c: 'blattgruen', von: 150, bis: 295, t: 'Mag lockeren, gut gedüngten Gemüseboden und stirbt beim ersten Frost.' },
-    { n: 'Vogelmiere', form: 'teppich', c: 'blattgruen', von: 296, bis: 366, t: 'Keimt im Herbst noch einmal.' }
+    { n: 'Franzosenkraut', form: 'kraut', c: 'blattgruen', von: 150, bis: 295, t: 'Mag lockeren, gut gedüngten Gemüseboden und stirbt beim ersten Frost.' }
   ] },
+  pilze: ['steinpilz', 'pfifferling', 'fliegenpilz', 'riesenbovist', 'schopftintling', 'knollenblaetter'],
+  tiere: ['florfliege', 'ohrwurm', 'kreuzspinne', 'maulwurf', 'gluehwuermchen', 'kroete'],
+  tierLat: { wild: 'Oryctolagus cuniculus' },
   fauna: {
     schnecke: { k: 'igel', n: 'Igel', pl: 'Igel', a: 'Ein', d: 'Der', t: 'Der Igel rollt sich ein. Nachts frisst er Schnecken; im Laubhaufen überwintert er.' }
   },

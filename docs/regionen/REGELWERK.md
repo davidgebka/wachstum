@@ -198,6 +198,17 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | `birds` | immer | Mindestens 15 Vogelarten mit Monatskurve und Rollen `wurm`, `laus`, `beere` |
 | `birdCalls` | ja, eigener Wert | Vogelstimmen aus `CALLK` |
 | `fauna` | ja, eigener Wert | Wildtiere nach Rolle (`schnecke`, `mauer`, `laut` …) |
+
+### Pflanzen
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `pilze` | freiwillig | Schlüssel der Wildpilze aus `PILZ_ARTEN` (`00-neu-pilze.js`), die hier wachsen |
+
+### Tiere
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `tiere` | freiwillig | Schlüssel der entdeckbaren Gartentiere aus `TIER_ARTEN` (`00-neu-tiere.js`), die hier leben |
+| `tierLat` | freiwillig | Regionale wissenschaftliche Namen für geteilte Vogel-, Tier- oder Wildgast-Schlüssel (`wild` = Wildgast) |
 | `wild` | freiwillig | Wilder Gast mit Hunger: `k` = cinghiale, kaninchen oder saru (`WILDART` in `41-schaeden.js`, Bild `67b-wildschwein.js`); fehlt das Feld, kommt keiner |
 
 ### Pflanzen

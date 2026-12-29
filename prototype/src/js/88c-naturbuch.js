@@ -2,41 +2,86 @@
 // Das eine Buch für alles, was man nachschlägt: Pflanzen, Tiere, Rezepte, Kalender, Karte, Freunde und Ziele.
 // Steckbriefe stehen in 88b2-gartenbuch-texte.js, Figuren in 28h-figuren.js. ACT.nbuch(Reiter) öffnet es.
 const nbTabs = [
-  ['pflanzen', 'Pflanzen'], ['voegel', 'Vögel'], ['tiere', 'Tiere'], ['rezepte', 'Rezepte'], ['kalender', 'Kalender'], ['karte', 'Karte'], ['freunde', 'Freunde'], ['ziele', 'Ziele']
+  ['pflanzen', 'Pflanzen'], ['pilze', 'Pilze'], ['voegel', 'Vögel'], ['tiere', 'Tiere'], ['rezepte', 'Rezepte'], ['kalender', 'Kalender'], ['karte', 'Karte'], ['freunde', 'Freunde'], ['ziele', 'Ziele']
 ];
 const NBALT = { samen: 'pflanzen' }; // frühere Namen der Reiter
-const nbName = (k) => (CROP[k] ? nmK(k) : OBST[k].baum);
+const nbName = (k) => (CROP[k] ? nmK(k) : OBST[k] ? OBST[k].baum : (typeof WALD !== 'undefined' && WALD[k]) ? WALD[k].n : k);
 const nbWasser = (k) => (KC[k] >= 1.05 ? 'viel' : KC[k] >= 0.85 ? 'mittel' : 'wenig');
 const nbLicht = (k) => (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten');
-const nbSteck = (k) => {
-  const b = PFLBUCH[k], baum = !CROP[k], w = WIN[k], da = !baum && st.seeds[k], z = [];
-  if (baum) { const steht = GARD.trees.filter((t) => t.art === k).length; z.push(['Im Garten', steht ? steht + (steht > 1 ? ' Bäume' : ' Baum') : 'noch keiner'], ['Sorten', OSORT[k].map((s) => s.n).join(', ')]); }
-  else {
+const nbSteck = (k, zurueckTab) => {
+  const b = PFLBUCH[k], istWald = !CROP[k] && !OBST[k] && typeof WALD !== 'undefined' && !!WALD[k], baum = !CROP[k] && !istWald, w = WIN[k], da = !baum && !istWald && st.seeds[k], z = [];
+  if (istWald) {
+    const wt = WALD[k], steht = (typeof waldListe === 'function' ? waldListe() : []).filter((t) => t.k === k).length;
+    z.push(['Art', 'Garten- / Landschaftsbaum'], ['Im Garten', steht ? steht + (steht > 1 ? ' Bäume' : ' Baum') : 'noch keiner'], ['Höhe', 'bis ' + String(wt.max).replace('.', ',') + ' m']);
+    if (wt.nfix) z.push(['Boden', 'bindet Stickstoff']);
+  } else if (baum) {
+    const steht = GARD.trees.filter((t) => t.art === k).length;
+    z.push(['Im Garten', steht ? steht + (steht > 1 ? ' Bäume' : ' Baum') : 'noch keiner'], ['Sorten', OSORT[k].map((s) => s.n).join(', ')]);
+  } else {
     const nb = COMPAT.filter((e) => e[0] !== e[1] && e.includes(k) && kultListe().includes(e[0] === k ? e[1] : e[0])), nn = (v) => nb.filter((e) => e[2] === v).map((e) => nmK(e[0] === k ? e[1] : e[0]) + (EVWORT[e[3]] ? ' (' + EVWORT[e[3]] + ')' : '')).join(', ');
     z.push(['Familie', FAM[k]], [isPerennial(k) ? 'Anbau' : SOWN[k] ? 'Aussaat' : 'Pflanzung', isPerennial(k) ? 'mehrjährig' : fmt(w[0]) + ' bis ' + fmt(w[1])], ['Licht', nbLicht(k)], ['Wasser', nbWasser(k)]);
     if (nn(1)) z.push(['Gute Nachbarn', nn(1)]); if (nn(-1)) z.push(['Schlechte Nachbarn', nn(-1)]); if (SEEDNOTE[k]) z.push(['Samen', SEEDNOTE[k]]); if (REIF[k]) z.push(['Reif', REIF[k]]); z.push(['Samensammlung', da ? 'dabei seit ' + da : 'kommt mit der ersten Ernte']);
   }
-  return '<button class="btn ghost" data-nbk="">‹ Alle Pflanzen</button><div class="nbKopf" style="--c:' + (baum ? OBST[k].col : COL[k] || UIC.kulturStandard) + '"><h3>' + esc(nbName(k)) + '</h3><i>' + esc(b.l) + '</i><span>Heimat: ' + esc(b.h) + '</span></div><p class="nbText">' + esc(b.t) + '</p><dl class="nbDl">' + z.map(([a, t]) => '<dt>' + a + '</dt><dd>' + esc(t) + '</dd>').join('') + '</dl>';
+  const back = zurueckTab === 'pilze' ? '<button class="btn ghost" data-nbt="pilze">‹ Alle Pilze</button>' : '<button class="btn ghost" data-nbk="">‹ Alle Pflanzen</button>';
+  const col = istWald ? UIC.kulturStandard : baum ? OBST[k].col : COL[k] || UIC.kulturStandard;
+  return back + '<div class="nbKopf" style="--c:' + col + '"><h3>' + esc(nbName(k)) + '</h3><i>' + esc(b.l) + '</i><span>Heimat: ' + esc(b.h) + '</span></div><p class="nbText">' + esc(b.t) + '</p><dl class="nbDl">' + z.map(([a, t]) => '<dt>' + a + '</dt><dd>' + esc(t) + '</dd>').join('') + '</dl>';
 };
-const nbKarten = (ks) => '<div class="seeds">' + ks.map((k) => { const da = CROP[k] ? st.seeds[k] : GARD.trees.some((t) => t.art === k); return '<button class="seed" data-nbk="' + k + '" style="--c:' + (CROP[k] ? COL[k] || UIC.kulturStandard : OBST[k].col) + '"><b>' + esc(nbName(k)) + '</b><span>' + (CROP[k] ? FAM[k] : 'Obstbaum') + '</span>' + (da ? '<em>' + (CROP[k] ? 'Samentüte seit ' + jahrZ(da) : 'steht im Garten') + '</em>' : '') + '</button>'; }).join('') + '</div>';
+const nbKarten = (ks, isPilz) => '<div class="seeds">' + ks.map((k) => { const da = CROP[k] ? st.seeds[k] : OBST[k] ? GARD.trees.some((t) => t.art === k) : (typeof waldListe === 'function' && waldListe().some((t) => t.k === k)); const lat = PFLBUCH[k] ? PFLBUCH[k].l : ''; const col = CROP[k] ? COL[k] || UIC.kulturStandard : OBST[k] ? OBST[k].col : UIC.kulturStandard; return '<button class="seed" ' + (isPilz ? 'data-nbp="' + k + '"' : 'data-nbk="' + k + '"') + ' style="--c:' + col + '"><b>' + esc(nbName(k)) + '</b><span>' + esc(lat || (CROP[k] ? FAM[k] : 'Baum')) + '</span>' + (da ? '<em>' + (CROP[k] ? 'Samentüte seit ' + jahrZ(da) : 'steht im Garten') + '</em>' : '') + '</button>'; }).join('') + '</div>';
 const nbPflanzen = (k) => {
-  if (k && PFLBUCH[k] && (CROP[k] || OBST[k])) return nbSteck(k);
-  const ks = ORDALL.filter((q) => CROP[q] && kultListe().includes(q)), got = ks.filter((q) => st.seeds[q]);
+  if (k && PFLBUCH[k] && (CROP[k] || OBST[k] || (typeof WALD !== 'undefined' && WALD[k]))) return nbSteck(k);
+  const ks = ORDALL.filter((q) => CROP[q] && kultListe().includes(q) && FAM[q] !== 'Pilze'), got = ks.filter((q) => st.seeds[q]);
+  const waldKs = typeof WALD !== 'undefined' ? Object.keys(REG.wald || WALD).filter((q) => WALD[q] && PFLBUCH[q]) : [];
   return '<div class="note"><b>' + got.length + ' von ' + ks.length + '</b> Kulturen in deiner Samensammlung. Tippe eine Pflanze an, um über sie zu lesen.</div>' + nbKarten(ks) + '<h3>Obstbäume</h3>' + nbKarten(baumArten())
-    + (REG.unkraut ? '<h3>Wildkräuter im Beet</h3><div class="nbListe">' + REG.unkraut.arten.map((a) => '<div><b>' + esc(a.n) + '</b><span>' + esc(a.t) + '</span></div>').join('') + '</div>' : '')
+    + (waldKs.length ? '<h3>Laub-, Nadel- und Hofbäume</h3>' + nbKarten(waldKs) : '')
+    + (REG.unkraut ? '<h3>Wildkräuter im Beet</h3><div class="nbListe">' + REG.unkraut.arten.map((a) => { const lat = typeof unkrautLat === 'function' ? unkrautLat(a.n) : ''; return '<div><b>' + esc(a.n) + (lat ? ' <small><i>' + esc(lat) + '</i></small>' : '') + '</b><span>' + esc(a.t) + '</span></div>'; }).join('') + '</div>' : '')
     + '<div class="btnrow"><button class="btn ghost" data-act="gaeste">Aus deinen anderen Gärten</button></div>' + reiserBank();
+};
+const nbPilze = (k) => {
+  if (k && CROP[k] && PFLBUCH[k]) return nbSteck(k, 'pilze');
+  const regP = typeof pilzFuerRegion === 'function' ? pilzFuerRegion() : [];
+  const otherP = typeof PILZ_ARTEN !== 'undefined' ? PILZ_ARTEN.filter((p) => !regP.includes(p)) : [];
+  const gotP = regP.filter((p) => st.pilze && st.pilze[p.id]).length;
+  const kultAll = ORDALL.filter((q) => CROP[q] && FAM[q] === 'Pilze');
+  const kultHier = kultAll.filter((q) => kultListe().includes(q)), kultSonst = kultAll.filter((q) => !kultListe().includes(q));
+  const row = (p) => {
+    const da = st.pilze && st.pilze[p.id];
+    const badge = pilzEssbarWort(p.e);
+    const baum = p.baum && typeof WALD !== 'undefined' && WALD[p.baum] ? ' · bei ' + WALD[p.baum].n : '';
+    return '<div><b>' + esc(p.n) + ' <small><i>' + esc(p.l) + '</i></small></b><span>' + esc(badge + baum + ' · ' + fmt(jt(p.von, 'a')) + '–' + fmt(jt(p.bis, 'a')) + (da ? ' · entdeckt am ' + fmt(da[1]) : ' · noch nicht entdeckt') + ' — ' + p.t) + '</span></div>';
+  };
+  return '<div class="note"><b>' + gotP + ' von ' + regP.length + '</b> Wildpilzen dieser Region entdeckt. Tippe Pilze im Garten an, um sie einzutragen.</div>'
+    + (kultHier.length ? '<h3>Zuchtpilze im Beet</h3>' + nbKarten(kultHier, true) : '')
+    + '<h3>Wildpilze in ' + esc(REG.n) + '</h3><div class="nbListe">' + regP.map(row).join('') + '</div>'
+    + (kultSonst.length ? '<h3>Zuchtpilze aus anderen Regionen</h3>' + nbKarten(kultSonst, true) : '')
+    + (otherP.length ? '<h3>Weitere Wildpilze weltweit</h3><div class="nbListe">' + otherP.map(row).join('') + '</div>' : '');
 };
 // Kurze Texte zu Ort und Zeit aus dem Paket (REG.buch), je Reiter: [Titel, Text]
 const nbWissen = (t) => { const L = REG.buch && REG.buch[t]; return L ? '<div class="nbListe">' + L.map(([n, x]) => '<div><b>' + esc(n) + '</b><span>' + esc(x) + '</span></div>').join('') + '</div>' : ''; };
 const nbVoegel = () => {
   const y = st.year, list = REG.birds, seen = vbYear(y);
   return '<div class="note"><b>' + seen.length + ' von ' + list.length + '</b> Arten in ' + jahrT(y) + ' · ' + vbPts(y) + (vbPts(y) === 1 ? ' Punkt' : ' Punkte') + '. Tippe Vögel im Garten an, um sie einzutragen.</div><div class="vbGrid">' + list.map((b) => {
-    const e = st.vb[b.k] || [], ey = e.find((q) => q[0] === y), ever = e.length > 0;
-    return '<div class="vb' + (ey ? ' yes' : '') + '"><canvas width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas><b>' + (ever ? b.n : '?') + '</b><small>' + (ey ? 'gesehen am ' + fmt(ey[1]) : ever ? 'zuletzt ' + e[e.length - 1][0] : birdMonths(b)) + ' · ' + b.pt + ' P.' + (b.wg ? ' · Wintergast' : '') + '</small>' + (ever && b.t ? '<p>' + esc(b.t) + '</p>' : '') + '</div>';
+    const e = st.vb[b.k] || [], ey = e.find((q) => q[0] === y), ever = e.length > 0, lat = typeof vogelLat === 'function' ? vogelLat(b.k) : '';
+    return '<div class="vb' + (ey ? ' yes' : '') + '"><canvas width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas><b>' + (ever ? b.n : '?') + '</b>' + (ever && lat ? '<small><i>' + esc(lat) + '</i></small>' : '') + '<small>' + (ey ? 'gesehen am ' + fmt(ey[1]) : ever ? 'zuletzt ' + e[e.length - 1][0] : birdMonths(b)) + ' · ' + b.pt + ' P.' + (b.wg ? ' · Wintergast' : '') + '</small>' + (ever && b.t ? '<p>' + esc(b.t) + '</p>' : '') + '</div>';
   }).join('') + '</div>' + (!GARD.feeder && GIBT.futterhaus && darf('natur') ? '<div class="btnrow"><button class="btn ghost" data-act="feeder">Futterhaus aufhängen</button></div>' : '');
 };
 const nbTiere = () => {
-  return (nutzArten().length ? '<h3>Nutztiere</h3><div class="nbListe">' + nutzArten().map((k) => '<div><b>' + esc(nutzDef(k).rasse || NUTZ[k].n) + (nutzVon(k) ? ' · im Garten' : '') + '</b><span>' + esc(nutzDef(k).t + ' ' + NUTZ[k].regeln.map((r) => r[1]).join(' ')) + '</span></div>').join('') + '</div><div class="btnrow"><button class="btn ghost" data-act="nutz">Nutztiere ansehen</button></div>' : '') + '<h3>Kleine Tiere</h3><div class="nbListe">' + (REG.wild ? [[REG.wild.n, REG.wild.t]] : []).concat(TIERBUCH).map(([n, t]) => '<div><b>' + esc(n) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div>';
+  const pa = typeof petArten === 'function' ? petArten() : [];
+  const tHere = typeof tierFuerRegion === 'function' ? tierFuerRegion() : [];
+  const tOther = typeof TIER_ARTEN !== 'undefined' ? TIER_ARTEN.filter((a) => !tHere.includes(a)) : [];
+  const tGot = tHere.filter((a) => st.tiere && st.tiere[a.id]).length;
+  const latTag = (l) => (l ? ' <small><i>' + esc(l) + '</i></small>' : '');
+  const tRow = (a) => {
+    const da = st.tiere && st.tiere[a.id];
+    const lat = typeof tierLat === 'function' ? tierLat(a) : a.l;
+    return '<div><b>' + esc(a.n) + latTag(lat) + (da ? ' · entdeckt' : '') + '</b><span>' + esc(a.t) + '</span></div>';
+  };
+  const wildRow = REG.wild ? [[REG.wild.n, REG.wild.t, (REG.tierLat && REG.tierLat.wild) || '']] : [];
+  const kleinRows = wildRow.concat(TIERBUCH.map(([n, t]) => [n, t, (typeof TIERBUCH_LAT === 'object' && TIERBUCH_LAT[n]) || '']));
+  return (nutzArten().length ? '<h3>Nutztiere</h3><div class="nbListe">' + nutzArten().map((k) => '<div><b>' + esc(nutzDef(k).rasse || NUTZ[k].n) + latTag(typeof NUTZLAT === 'object' && NUTZLAT[k]) + (nutzVon(k) ? ' · im Garten' : '') + '</b><span>' + esc(nutzDef(k).t + ' ' + NUTZ[k].regeln.map((r) => r[1]).join(' ')) + '</span></div>').join('') + '</div><div class="btnrow"><button class="btn ghost" data-act="nutz">Nutztiere ansehen</button></div>' : '')
+    + (pa.length ? '<h3>Haustiere</h3><div class="nbListe">' + pa.map((k) => '<div><b>' + esc(k === 'hund' ? 'Hund' : k === 'katze' ? 'Katze' : k === 'schildkroete' ? 'Landschildkröte' : k === 'kaefer' ? 'Japanischer Nashornkäfer' : k) + latTag(typeof PETLAT === 'object' && PETLAT[k]) + '</b><span>' + esc(k === 'hund' ? 'Begleitet dich durch den Garten.' : k === 'katze' ? 'Streift durch die Beete und hält Mäuse fern.' : k === 'schildkroete' ? 'Frisst im Sommer gern Löwenzahn und Klee.' : 'Kabutomushi — nachtaktiver Käfer an alten Eichen.') + '</span></div>').join('') + '</div>' : '')
+    + (tHere.length ? '<div class="note"><b>' + tGot + ' von ' + tHere.length + '</b> Gartentieren dieser Region entdeckt. Tippe Tiere im Garten an, um sie einzutragen.</div><h3>Entdeckbare Gartentiere in ' + esc(REG.n) + '</h3><div class="nbListe">' + tHere.map(tRow).join('') + '</div>' : '')
+    + '<h3>Kleine Tiere &amp; Wildgäste</h3><div class="nbListe">' + kleinRows.map(([n, t, l]) => '<div><b>' + esc(n) + latTag(l) + '</b><span>' + esc(t) + '</span></div>').join('') + '</div>'
+    + (tOther.length ? '<h3>Gartentiere anderer Regionen</h3><div class="nbListe">' + tOther.map(tRow).join('') + '</div>' : '');
 };
 // Kalender: je Beet eine Zeile mit allem, was gepflanzt oder geplant ist, darunter was in diesem Monat gesät werden kann
 const nbPlan = () => BEDS.map((b) => { const L = {}; b.cells.forEach((c) => c.plan.forEach((p) => { const q = L[p.k + p.a] || (L[p.k + p.a] = { k: p.k, a: p.a, e: endOf(p), hw: p.hw, n: 0 }); q.n++; q.e = Math.max(q.e, endOf(p)); })); return { b, L: Object.values(L).sort((x, y) => x.a - y.a || y.n - x.n) }; });
@@ -70,6 +115,7 @@ const figWeg = (id) => { const i = st.figs.findIndex((f) => f.id === id); if (i 
 CMD.figWechsel = figWechsel; CMD.figNeu = figNeu; CMD.figWeg = (id) => !!figWeg(id);
 const nbBody = (tab, x) => {
   if (tab === 'pflanzen') return nbPflanzen(x);
+  if (tab === 'pilze') return nbPilze(x);
   if (tab === 'voegel') return nbVoegel();
   if (tab === 'tiere') return nbTiere();
   if (tab === 'kalender') return nbKalender(x);
@@ -98,7 +144,9 @@ const nbBody = (tab, x) => {
 const naturBuch = (tab, x) => {
   benutzt('buch'); if (tab === 'voegel') benutzt('vogelbuch');
   const q = NBALT[tab] || tab, t = nbTabs.some(([k]) => k === q) ? q : 'pflanzen';
-  const nav = '<div class="nbTabs" role="tablist" aria-label="Gartenbuch">' + nbTabs.map(([k, lbl]) => '<button role="tab" id="nbt-' + k + '" data-nbt="' + k + '" aria-controls="nbPane" tabindex="' + (k === t ? '0' : '-1') + '" aria-selected="' + (k === t) + '">' + lbl + (k === 'voegel' ? ' <small>' + vbYear(st.year).length + '/' + REG.birds.length + '</small>' : '') + '</button>').join('') + '</div>';
+  const pReg = typeof pilzFuerRegion === 'function' ? pilzFuerRegion() : [];
+  const pGot = pReg.filter((p) => st.pilze && st.pilze[p.id]).length;
+  const nav = '<div class="nbTabs" role="tablist" aria-label="Gartenbuch">' + nbTabs.map(([k, lbl]) => '<button role="tab" id="nbt-' + k + '" data-nbt="' + k + '" aria-controls="nbPane" tabindex="' + (k === t ? '0' : '-1') + '" aria-selected="' + (k === t) + '">' + lbl + (k === 'voegel' ? ' <small>' + vbYear(st.year).length + '/' + REG.birds.length + '</small>' : k === 'pilze' && pReg.length ? ' <small>' + pGot + '/' + pReg.length + '</small>' : '') + '</button>').join('') + '</div>';
   const h = '<div class="kicker">' + esc(REG.n) + ' · Jahr ' + jahrT(st.year) + '</div><h2 id="dlgT">Gartenbuch</h2>' + nav + '<div class="nbPane" id="nbPane" role="tabpanel" aria-labelledby="nbt-' + t + '">' + nbBody(t, x) + '</div>' + (t === 'pflanzen' ? wissenK() : '');
   modal(h, (el) => {
     dlg.classList.add('wide'); const auf = (s, fn) => el.querySelectorAll('[' + s + ']').forEach((b) => { b.onclick = () => fn(b.getAttribute(s)); });
@@ -108,7 +156,7 @@ const naturBuch = (tab, x) => {
       let j = -1; if (e.key === 'ArrowRight') j = (i + 1) % B.length; else if (e.key === 'ArrowLeft') j = (i - 1 + B.length) % B.length; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = B.length - 1;
       if (j < 0) return; e.preventDefault(); const nk = B[j].dataset.nbt; naturBuch(nk); const nf = dlg.querySelector('#nbt-' + nk); if (nf) nf.focus();
     });
-    auf('data-nbk', (k) => naturBuch('pflanzen', k)); auf('data-nbz', (k) => naturBuch('pflanzen', k)); auf('data-nbm', (m) => naturBuch('kalender', +m));
+    auf('data-nbk', (k) => naturBuch('pflanzen', k)); auf('data-nbp', (k) => naturBuch('pilze', k)); auf('data-nbz', (k) => naturBuch('pflanzen', k)); auf('data-nbm', (m) => naturBuch('kalender', +m));
     el.querySelectorAll('.nbPane [data-act]').forEach((b) => { b.onclick = () => ACT[b.dataset.act](b); });
     if (t === 'kalender') festKalBind(el); if (t === 'karte') requestAnimationFrame(() => weltMitte(el, REGK));
     auf('data-nbw', (k) => weltDialog(k)); el.querySelectorAll('.nbWelt [data-wk]').forEach((b) => { b.onclick = () => weltDialog(b.dataset.wk); });

@@ -1,11 +1,22 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.115",
+  "version": "0.116",
   "datum": "2026-12-29",
   "neu": [
-    "Bei ärmellosen Oberteilen („ohne“, Badeanzug, Zweiteiler) schließen die Schultern jetzt wieder nahtlos an die Arme an"
+    "Neuer Reiter „Pilze“ im Gartenbuch mit 5 Zuchtpilzen (Shiitake, Austernseitling, Champignon, Maitake, Huitlacoche) und 8 Wildpilzen zum Entdecken im Garten",
+    "8 neue animierte Gartentiere zum Entdecken: Florfliege, Ohrwurm, Gartenkreuzspinne, Maulwurf, Glühwürmchen, Erdkröte (ersetzt in Japan den Igel), Monarchfalter und Acocil",
+    "Neue Wild- und Nützlingspflanzen (Beinwell, Brennnessel, Löwenzahn, Seidenpflanze) sowie Baobab und Moringa für den Sahel",
+    "Alle Pflanzen, Bäume, Wildkräuter, Vögel, Nutztiere, Haustiere, Wildgäste, Gartentiere und Pilze stehen jetzt mit wissenschaftlichem Namen im Gartenbuch",
+    "Wissenschaftliche Korrekturen in der Simulation (Bestäubung bei Olive, Feige und Banane, Stickstoffbindung, Wasserbedarf der Kaktusfeige, regionale Artenlisten)"
   ],
   "frueher": [
+    {
+      "version": "0.115",
+      "datum": "2026-12-29",
+      "neu": [
+        "Bei ärmellosen Oberteilen („ohne“, Badeanzug, Zweiteiler) schließen die Schultern jetzt wieder nahtlos an die Arme an"
+      ]
+    },
     {
       "version": "0.113",
       "datum": "2026-12-29",

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.115",
-    "generatedAt": "2026-12-29T12:11:24.477Z",
+    "version": "0.116",
+    "generatedAt": "2026-12-29T19:48:05.329Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -59,7 +59,13 @@
         "u",
         "j",
         "q",
-        "l"
+        "l",
+        "k",
+        "v",
+        "w",
+        "O",
+        "ä",
+        "í"
       ],
       "tanks": [
         "tonne",
@@ -102,6 +108,9 @@
         "tank2Del": "Zweite Tonne abbauen"
       },
       "gaeste": {
+        "x": "Wächst in den kühlen Bergwäldern Tōhokus, hier kaum in Kultur",
+        "z": "Entsteht in Mexiko auf jungen Maiskolben; hier nicht üblich",
+        "š": "In Nordamerika heimische Wirtspflanze des Monarchfalters",
         "õ": [
           140,
           160
@@ -365,6 +374,34 @@
         "l": [
           125,
           162
+        ],
+        "k": [
+          90,
+          180
+        ],
+        "v": [
+          90,
+          195
+        ],
+        "w": [
+          95,
+          195
+        ],
+        "O": [
+          85,
+          160
+        ],
+        "ä": [
+          75,
+          160
+        ],
+        "í": [
+          75,
+          150
+        ],
+        "š": [
+          115,
+          175
         ]
       },
       "cats": [
@@ -523,8 +560,8 @@
             "form": "teppich",
             "c": "blattgruen",
             "von": 1,
-            "bis": 170,
-            "t": "Keimt schon bei Kälte und deckt den Boden schnell. Essbar, schmeckt nach jungem Mais."
+            "bis": 366,
+            "t": "Keimt im kühlen Frühjahr und erneut im Herbst, deckt den Boden schnell. Essbar, schmeckt nach jungem Mais."
           },
           {
             "n": "Giersch",
@@ -541,16 +578,27 @@
             "von": 150,
             "bis": 295,
             "t": "Mag lockeren, gut gedüngten Gemüseboden und stirbt beim ersten Frost."
-          },
-          {
-            "n": "Vogelmiere",
-            "form": "teppich",
-            "c": "blattgruen",
-            "von": 296,
-            "bis": 366,
-            "t": "Keimt im Herbst noch einmal."
           }
         ]
+      },
+      "pilze": [
+        "steinpilz",
+        "pfifferling",
+        "fliegenpilz",
+        "riesenbovist",
+        "schopftintling",
+        "knollenblaetter"
+      ],
+      "tiere": [
+        "florfliege",
+        "ohrwurm",
+        "kreuzspinne",
+        "maulwurf",
+        "gluehwuermchen",
+        "kroete"
+      ],
+      "tierLat": {
+        "wild": "Oryctolagus cuniculus"
       },
       "fauna": {
         "schnecke": {
@@ -3468,7 +3516,11 @@
         "M",
         "h",
         "j",
-        "q"
+        "q",
+        "v",
+        "w",
+        "ä",
+        "í"
       ],
       "tanks": [
         "ibc",
@@ -3508,6 +3560,11 @@
         "tank2Del": "Zweiten Tank abbauen"
       },
       "gaeste": {
+        "k": "Im kalten Island ist Shiitake auf Eichenstämmen selten",
+        "x": "Braucht feuchte Laubwälder wie in Tōhoku",
+        "z": "Entsteht in Mexiko auf jungen Maiskolben",
+        "O": "Wird draußen in Island kaum angebaut",
+        "š": "In Nordamerika heimische Wirtspflanze des Monarchfalters",
         "à": "Braucht viel mehr Sonne und Wärme als im Norden Islands",
         "â": "Reift draußen nicht; zu kurz und zu kühl",
         "ê": "Braucht langes Sahel-Sommerlicht",
@@ -3737,6 +3794,14 @@
           1,
           330
         ],
+        "v": [
+          1,
+          330
+        ],
+        "w": [
+          1,
+          330
+        ],
         "R": [
           1,
           330
@@ -3770,6 +3835,14 @@
           330
         ],
         "q": [
+          1,
+          330
+        ],
+        "ä": [
+          1,
+          330
+        ],
+        "í": [
           1,
           330
         ]
@@ -3940,6 +4013,19 @@
             "t": "Kommt mit den Schuhen aus dem Hof herein. Kinder kauen die sauren Blätter."
           }
         ]
+      },
+      "pilze": [
+        "pfifferling",
+        "fliegenpilz",
+        "schopftintling"
+      ],
+      "tiere": [
+        "florfliege",
+        "ohrwurm",
+        "kreuzspinne"
+      ],
+      "tierLat": {
+        "wild": "Apodemus sylvaticus"
       },
       "fauna": {
         "bestaeuber": {
@@ -7875,7 +7961,9 @@
         "u",
         "j",
         "q",
-        "l"
+        "l",
+        "k",
+        "x"
       ],
       "tanks": [
         "fass",
@@ -7924,6 +8012,13 @@
         "tank2Del": "Zweites Fass abbauen"
       },
       "gaeste": {
+        "v": "In Tōhoku sind Shiitake und Maitake verbreiteter",
+        "w": "Braucht kühle Kompostkeller, in Japans Hausgärten selten",
+        "z": "Entsteht in Mexiko auf jungen Maiskolben",
+        "O": "Europäisches Jauchekraut, in Tōhoku kaum bekannt",
+        "ä": "Wird in Japan kaum gezielt im Beet angebaut",
+        "í": "Europäische Wiesenstaude, hier kein Kulturkraut",
+        "š": "Nordamerikanische Wirtspflanze des Monarchfalters",
         "à": "Braucht heiße Trockenzeit, in Tōhoku zu feucht und zu kalt",
         "â": "Die Sommer in Tōhoku sind zu kurz und zu feucht",
         "ê": "Bittere Aubergine aus Westafrika, hier zu kalt im Winter",
@@ -8209,6 +8304,34 @@
           130,
           170
         ],
+        "k": [
+          100,
+          185
+        ],
+        "v": [
+          90,
+          195
+        ],
+        "w": [
+          95,
+          195
+        ],
+        "O": [
+          85,
+          160
+        ],
+        "ä": [
+          75,
+          160
+        ],
+        "í": [
+          75,
+          150
+        ],
+        "š": [
+          115,
+          175
+        ],
         "d": [
           215,
           260
@@ -8232,6 +8355,10 @@
         "g": [
           88,
           265
+        ],
+        "x": [
+          105,
+          195
         ]
       },
       "cats": [
@@ -8429,14 +8556,37 @@
           }
         ]
       },
+      "pilze": [
+        "fliegenpilz",
+        "matsutake"
+      ],
+      "tiere": [
+        "kreuzspinne",
+        "gluehwuermchen",
+        "kroete"
+      ],
+      "tierLat": {
+        "wild": "Macaca fuscata",
+        "amsel": "Turdus eunomus",
+        "rotk": "Larvivora akahige",
+        "blaumeise": "Sittiparus varius",
+        "elster": "Cyanopica cyanus",
+        "taube": "Streptopelia orientalis",
+        "segler": "Apus pacificus",
+        "meise": "Parus minor",
+        "gruenfink": "Chloris sinica",
+        "gimpel": "Pyrrhula pyrrhula griseiventris",
+        "gluehwuermchen": "Luciola cruciata",
+        "kroete": "Bufo japonicus"
+      },
       "fauna": {
         "schnecke": {
-          "k": "igel",
-          "n": "Kröte & Igel (ガマガエル)",
-          "pl": "Gartenhelfer",
-          "a": "Ein",
-          "d": "Der",
-          "t": "In der feuchten Tsuyu-Zeit fressen Kröten und Igel nachts Schnecken zwischen den Beeten."
+          "k": "kroete",
+          "n": "Japanische Kröte (ガマガエル)",
+          "pl": "Kröten",
+          "a": "Eine",
+          "d": "Die",
+          "t": "In der feuchten Tsuyu-Zeit fressen Kröten (Bufo japonicus) nachts Schnecken zwischen den Beeten."
         },
         "laut": {
           "k": "semi",
@@ -11430,7 +11580,7 @@
         },
         {
           "k": "amsel",
-          "n": "Drossel (ツグミ)",
+          "n": "Rostdrossel (ツグミ)",
           "ro": [
             "wurm",
             "beere"
@@ -11439,20 +11589,20 @@
             0.78,
             0.78,
             0.78,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
-            0.45,
+            0.78,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.78,
             0.78,
             0.78
           ],
           "wo": "boden",
           "pt": 1,
           "wg": 1,
-          "t": "Im Spätherbst und Winter sucht sie auf freien Beeten nach Würmern."
+          "t": "Brütet in Sibirien und sucht von Oktober bis April auf freien Beeten nach Würmern."
         },
         {
           "k": "rotk",
@@ -11852,8 +12002,8 @@
         ],
         [
           "igel0",
-          "Gartenhelfer-Ecke",
-          "Laubhaufen für Kröten und Igel angelegt"
+          "Kröten-Ecke",
+          "Laubhaufen für Kröten angelegt"
         ],
         [
           "katze",
@@ -12246,7 +12396,12 @@
         "m",
         "u",
         "q",
-        "l"
+        "l",
+        "v",
+        "w",
+        "O",
+        "ä",
+        "í"
       ],
       "tanks": [
         "zisterne",
@@ -12290,6 +12445,10 @@
         "tank2Del": "Zweite Zisterne schließen"
       },
       "gaeste": {
+        "k": "In Ligurien wachsen wild Steinpilze, Shiitake ist hier unüblich",
+        "x": "Braucht die feucht-kühlen Bergwälder Tōhokus",
+        "z": "Entsteht in Mexiko auf jungen Maiskolben",
+        "š": "In Nordamerika heimische Wirtspflanze des Monarchfalters",
         "à": "Wächst im trockenen Sahel, hier im Norden Italiens kaum bekannt",
         "â": "Angepasste Sahel-Sorte; in Ligurien zu wenig Sandboden",
         "ê": "Westafrikanische Aubergine, hier selten im Anbau",
@@ -12589,6 +12748,34 @@
           100,
           175
         ],
+        "k": [
+          90,
+          180
+        ],
+        "v": [
+          90,
+          195
+        ],
+        "w": [
+          95,
+          195
+        ],
+        "O": [
+          85,
+          160
+        ],
+        "ä": [
+          75,
+          160
+        ],
+        "í": [
+          75,
+          150
+        ],
+        "š": [
+          115,
+          175
+        ],
         "a": [
           1,
           1
@@ -12801,6 +12988,21 @@
             "t": "Keimt mit dem Herbstregen."
           }
         ]
+      },
+      "pilze": [
+        "steinpilz",
+        "knollenblaetter"
+      ],
+      "tiere": [
+        "florfliege",
+        "ohrwurm",
+        "kreuzspinne",
+        "maulwurf",
+        "gluehwuermchen",
+        "kroete"
+      ],
+      "tierLat": {
+        "wild": "Sus scrofa"
       },
       "fauna": {
         "schnecke": {
@@ -16610,7 +16812,14 @@
         "ñ",
         "ź",
         "ĉ",
-        "M"
+        "M",
+        "k",
+        "v",
+        "w",
+        "O",
+        "ä",
+        "í",
+        "š"
       ],
       "tanks": [
         "oelfass"
@@ -16662,6 +16871,8 @@
         "tank2Del": "Zweites Fass abbauen"
       },
       "gaeste": {
+        "x": "Japanischer Herbstpilz, 1970 auf der Lower East Side nicht in Kultur",
+        "z": "In Mexiko geschätzter Maispilz, im Stadtgarten von 1970 kaum bekannt",
         "à": "Sahel-Kuhbohne, im Sommer von New York noch nicht üblich",
         "â": "Sahel-Wassermelone, hier zu feucht und zu kühle Nächte",
         "ê": "Westafrikanische Aubergine, 1970 im Viertel kaum zu finden",
@@ -16911,6 +17122,34 @@
           115,
           182
         ],
+        "k": [
+          90,
+          180
+        ],
+        "v": [
+          90,
+          195
+        ],
+        "w": [
+          95,
+          195
+        ],
+        "O": [
+          85,
+          160
+        ],
+        "ä": [
+          75,
+          160
+        ],
+        "í": [
+          75,
+          150
+        ],
+        "š": [
+          115,
+          175
+        ],
         "é": [
           135,
           168
@@ -17120,7 +17359,7 @@
             "t": "Jeder Baum streut Tausende geflügelte Samen. Klein lässt er sich noch leicht ziehen."
           },
           {
-            "n": "Hühnerhirse (crabgrass)",
+            "n": "Fingerhirse (crabgrass)",
             "form": "gras",
             "c": "blattgruen",
             "von": 135,
@@ -17128,6 +17367,19 @@
             "t": "Keimt, sobald der Boden warm ist, und wächst aus jeder Gehwegritze."
           }
         ]
+      },
+      "pilze": [
+        "riesenbovist",
+        "schopftintling"
+      ],
+      "tiere": [
+        "florfliege",
+        "ohrwurm",
+        "kreuzspinne",
+        "monarch"
+      ],
+      "tierLat": {
+        "wild": "Sciurus carolinensis"
       },
       "fauna": {
         "bestaeuber": {
@@ -20393,7 +20645,7 @@
         },
         {
           "k": "indmeise",
-          "n": "Indianermeise (tufted titmouse)",
+          "n": "Schopfmeise (tufted titmouse)",
           "ro": [
             "laus"
           ],
@@ -21275,7 +21527,9 @@
       "wald": {
         "gummiakazie": {},
         "wuestendattel": {},
-        "schirmakazie": {}
+        "schirmakazie": {},
+        "baobab": {},
+        "moringa": {}
       },
       "huelle": {
         "kasten": {
@@ -21364,6 +21618,15 @@
         "ŕ": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
         "đ": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
         "ć": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "k": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "v": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "w": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "x": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "z": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "O": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "ä": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "í": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
+        "š": "Wächst in einem kühleren oder feuchteren Klima, hier zu heiß und zu trocken",
         "apfel": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
         "birne": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
         "kirsche": "Braucht kühle Winterruhe, im Ferlo fällt nie Frost",
@@ -21563,6 +21826,13 @@
             "t": "Hält die Feuchtigkeit im Sand und taugt als Tierfutter."
           }
         ]
+      },
+      "pilze": [
+        "termitomyces"
+      ],
+      "tiere": [],
+      "tierLat": {
+        "wild": "Oryctolagus cuniculus"
       },
       "fauna": {
         "bestaeuber": {
@@ -24846,7 +25116,8 @@
         "ć",
         "ĉ",
         "ź",
-        "ñ"
+        "ñ",
+        "z"
       ],
       "tanks": [],
       "komposte": [],
@@ -24886,6 +25157,14 @@
         ]
       },
       "gaeste": {
+        "k": "Ostasien-Pilz, hier noch unbekannt",
+        "v": "Zucht auf Stroh kam erst viel später hierher",
+        "w": "Zucht in Kellern ist hier 1490 noch unbekannt",
+        "x": "Japanischer Waldpilz, hier unbekannt",
+        "O": "Kommt aus Europa und erst nach 1521 hierher",
+        "ä": "Kommt aus Europa und erst nach 1521 hierher",
+        "í": "Kommt aus Europa und erst nach 1521 hierher",
+        "š": "Wächst weiter nördlich in Nordamerika",
         "à": "Kommt aus Afrika und erst viel später über das Meer",
         "â": "Kommt aus Afrika und erst viel später über das Meer",
         "ê": "Kommt aus Afrika und erst viel später über das Meer",
@@ -25035,6 +25314,10 @@
         "ñ": [
           66,
           200
+        ],
+        "z": [
+          90,
+          185
         ]
       },
       "cats": [],
@@ -25137,6 +25420,14 @@
             "t": "Kriecht aus dem Kanal in die Beete. Getrocknet wird es zu Matten."
           }
         ]
+      },
+      "pilze": [],
+      "tiere": [
+        "monarch",
+        "acocil"
+      ],
+      "tierLat": {
+        "wild": "Procyon lotor"
       },
       "fauna": {
         "bestaeuber": {
@@ -29674,6 +29965,7 @@
         "neigh": 0.45,
         "cut": "winter",
         "kc": 0.65,
+        "polArt": "wind",
         "sorten": [
           {
             "id": "taggiasca",
@@ -29817,6 +30109,7 @@
         "neigh": 0.9,
         "cut": "winter",
         "kc": 0.8,
+        "polArt": "partheno",
         "sorten": [
           {
             "id": "dottato",
@@ -30313,6 +30606,7 @@
         "neigh": 1,
         "cut": "ernte",
         "kc": 1.1,
+        "polArt": "partheno",
         "sorten": [
           {
             "id": "cavendish",
@@ -33765,6 +34059,432 @@
           "xoc"
         ]
       },
+      "k": {
+        "k": "k",
+        "name": "Shiitake",
+        "family": "Pilze",
+        "yieldKg": 0.9,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Shiitake",
+            "a": 105,
+            "m": 250,
+            "e": 325,
+            "hw": [
+              235,
+              320
+            ],
+            "s0": 0.35,
+            "s1": 0.7,
+            "root": [
+              4,
+              18
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "wächst auf Laubholzstämmen im Schatten",
+            "belegt"
+          ],
+          [
+            "bei Trockenheit bildet er keine Fruchtkörper",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@B",
+          "paper": "#8c5530"
+        },
+        "regions": [
+          "sued",
+          "jp",
+          "nyc"
+        ]
+      },
+      "v": {
+        "k": "v",
+        "name": "Austernseitling",
+        "family": "Pilze",
+        "yieldKg": 1.2,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Austernseitling",
+            "a": 110,
+            "m": 245,
+            "e": 335,
+            "hw": [
+              225,
+              332
+            ],
+            "s0": 0.35,
+            "s1": 0.65,
+            "root": [
+              4,
+              15
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "ein Holzzersetzer, der auch im Spätherbst nach Kältereiz fruchtet",
+            "belegt"
+          ],
+          [
+            "wächst auf Stroh oder Laubholz im Halbschatten",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@Metall",
+          "paper": "#a9b4b4"
+        },
+        "regions": [
+          "sued",
+          "is",
+          "lig",
+          "nyc"
+        ]
+      },
+      "w": {
+        "k": "w",
+        "name": "Kulturchampignon",
+        "family": "Pilze",
+        "yieldKg": 1.5,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Kulturchampignon",
+            "a": 115,
+            "m": 215,
+            "e": 320,
+            "hw": [
+              200,
+              315
+            ],
+            "s0": 0.25,
+            "s1": 0.55,
+            "root": [
+              4,
+              15
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "braucht keinen Lichteinfall, aber kühle Luft und feuchten Kompost",
+            "belegt"
+          ],
+          [
+            "zersetzt reifen Pferdemist-Kompost",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@C",
+          "paper": "#f2e4c2"
+        },
+        "regions": [
+          "sued",
+          "is",
+          "lig",
+          "nyc"
+        ]
+      },
+      "x": {
+        "k": "x",
+        "name": "Maitake",
+        "family": "Pilze",
+        "yieldKg": 0.85,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Maitake",
+            "a": 120,
+            "m": 265,
+            "e": 325,
+            "hw": [
+              252,
+              322
+            ],
+            "s0": 0.3,
+            "s1": 0.65,
+            "root": [
+              6,
+              22
+            ],
+            "bio": "dikot"
+          }
+        ],
+        "rel": [
+          [
+            "erscheint im Herbst am Fuß alter Eichen und auf Laubholz",
+            "belegt"
+          ],
+          [
+            "die fächerigen Hüte sitzen dicht in einer Rosette",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@B.l",
+          "paper": "#a98064"
+        },
+        "regions": [
+          "jp"
+        ]
+      },
+      "z": {
+        "k": "z",
+        "name": "Huitlacoche",
+        "family": "Pilze",
+        "yieldKg": 0.5,
+        "perennial": false,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Huitlacoche",
+            "a": 140,
+            "m": 235,
+            "e": 295,
+            "hw": [
+              222,
+              290
+            ],
+            "s0": 0.35,
+            "s1": 1.4,
+            "root": [
+              12,
+              50
+            ],
+            "bio": "monokot"
+          }
+        ],
+        "rel": [
+          [
+            "ein Pilz auf jungen Maiskolben — in Mexiko seit Jahrhunderten eine Delikatesse",
+            "belegt"
+          ],
+          [
+            "braucht warme, feuchte Witterung zur Maisblüte",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@Metall.d",
+          "paper": "#848c8c"
+        },
+        "regions": [
+          "xoc"
+        ]
+      },
+      "O": {
+        "k": "O",
+        "name": "Beinwell",
+        "family": "Raublatt",
+        "yieldKg": 1.8,
+        "perennial": true,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Beinwell",
+            "a": 95,
+            "m": 170,
+            "e": 300,
+            "hw": [
+              150,
+              285
+            ],
+            "s0": 0.45,
+            "s1": 1.5,
+            "root": [
+              25,
+              110
+            ],
+            "bio": "stauden"
+          }
+        ],
+        "rel": [
+          [
+            "tiefe Pfahlwurzel holt Kalium und Nährstoffe aus dem Unterboden",
+            "belegt"
+          ],
+          [
+            "die Glockenblüten sind bei Hummeln sehr beliebt",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@Wein.l",
+          "paper": "#aa5774"
+        },
+        "regions": [
+          "sued",
+          "lig",
+          "nyc"
+        ]
+      },
+      "ä": {
+        "k": "ä",
+        "name": "Brennnessel",
+        "family": "Brennnesseln",
+        "yieldKg": 1.1,
+        "perennial": true,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Brennnessel",
+            "a": 85,
+            "m": 165,
+            "e": 300,
+            "hw": [
+              130,
+              275
+            ],
+            "s0": 0.4,
+            "s1": 1.5,
+            "root": [
+              10,
+              45
+            ],
+            "bio": "stauden"
+          }
+        ],
+        "rel": [
+          [
+            "Futterpflanze für Raupen von Tagpfauenauge und Kleinem Fuchs",
+            "belegt"
+          ],
+          [
+            "Zeiger für stickstoffreichen Boden und Grundstoff für Jauche",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@LaubD",
+          "paper": "#2e6b22"
+        },
+        "regions": [
+          "sued",
+          "is",
+          "lig",
+          "nyc"
+        ]
+      },
+      "í": {
+        "k": "í",
+        "name": "Löwenzahn",
+        "family": "Korbblütler",
+        "yieldKg": 0.35,
+        "perennial": true,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Löwenzahn",
+            "a": 75,
+            "m": 125,
+            "e": 295,
+            "hw": [
+              100,
+              275
+            ],
+            "s0": 0.3,
+            "s1": 0.85,
+            "root": [
+              15,
+              75
+            ],
+            "bio": "stauden"
+          }
+        ],
+        "rel": [
+          [
+            "eine der wichtigsten frühen Nektar- und Pollenquellen für Bienen",
+            "belegt"
+          ],
+          [
+            "die Blätter sind als leicht bitterer Salat essbar",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@Y",
+          "paper": "#e8ad2e"
+        },
+        "regions": [
+          "sued",
+          "is",
+          "lig",
+          "nyc"
+        ]
+      },
+      "š": {
+        "k": "š",
+        "name": "Seidenpflanze",
+        "family": "Hundsgiftgewächse",
+        "yieldKg": null,
+        "perennial": true,
+        "preDays": null,
+        "pik": false,
+        "harden": false,
+        "plan": [
+          {
+            "n": "Seidenpflanze",
+            "a": 120,
+            "m": 205,
+            "e": 295,
+            "s0": 0.4,
+            "s1": 1.6,
+            "root": [
+              15,
+              70
+            ],
+            "bio": "stauden"
+          }
+        ],
+        "rel": [
+          [
+            "einzige Futterpflanze der Raupen des Monarchfalters",
+            "belegt"
+          ],
+          [
+            "duftende Dolden ziehen Hummeln und Schmetterlinge an",
+            "belegt"
+          ]
+        ],
+        "colors": {
+          "classic": "@P",
+          "paper": "#d98d96"
+        },
+        "regions": [
+          "nyc"
+        ]
+      },
       "à": {
         "k": "à",
         "name": "Kuhbohne",
@@ -33906,7 +34626,7 @@
       "î": {
         "k": "î",
         "name": "Bissap",
-        "family": "Malve",
+        "family": "Malven",
         "yieldKg": 0.35,
         "perennial": false,
         "preDays": null,
@@ -33952,7 +34672,7 @@
       "ô": {
         "k": "ô",
         "name": "Kohlkopf",
-        "family": "Kreuzblütler",
+        "family": "Kohl",
         "yieldKg": 1.4,
         "perennial": false,
         "preDays": 30,
@@ -33998,7 +34718,7 @@
       "û": {
         "k": "û",
         "name": "Perlhirse",
-        "family": "Süßgras",
+        "family": "Süßgräser",
         "yieldKg": 0.25,
         "perennial": false,
         "preDays": null,
@@ -34578,13 +35298,13 @@
               0.78,
               0.78,
               0.78,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
-              0.45,
+              0.78,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.78,
               0.78,
               0.78
             ],
@@ -43379,7 +44099,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "35 Kulturen"
+          "detail": "41 Kulturen"
         },
         {
           "id": "birds",
@@ -43483,7 +44203,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "35 Kulturen"
+          "detail": "39 Kulturen"
         },
         {
           "id": "birds",
@@ -43611,7 +44331,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "33 Kulturen"
+          "detail": "35 Kulturen"
         },
         {
           "id": "birds",
@@ -43739,7 +44459,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "31 Kulturen"
+          "detail": "36 Kulturen"
         },
         {
           "id": "birds",
@@ -43867,7 +44587,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "39 Kulturen"
+          "detail": "46 Kulturen"
         },
         {
           "id": "birds",
@@ -44123,7 +44843,7 @@
           "id": "crops",
           "label": "crops + win",
           "status": "ok",
-          "detail": "18 Kulturen"
+          "detail": "19 Kulturen"
         },
         {
           "id": "birds",

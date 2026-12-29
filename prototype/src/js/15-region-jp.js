@@ -6,7 +6,7 @@
 REGDEF.jp = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Tōhoku', sorten: undefined, gardenName: '東北の畑', loc0: 'komori',
   trees: ['kaki', 'yuzu', 'ume', 'apfel'],
-  crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'ü', 'U', 'Y', 'W', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm', 'h', 'u', 'j', 'q', 'l'],
+  crops: ['T', 'b', 'd', 'y', 'i', 'n', 'g', 'ü', 'U', 'Y', 'W', 'I', 'Q', 'P', 'C', 'Z', 'S', 'B', 'K', 'R', 'M', 'A', 'H', 'D', 'N', 'J', 'c', 'm', 'h', 'u', 'j', 'q', 'l', 'k', 'x'],
   tanks: ['fass', 'amamizu'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['miete', 'bokashi', 'latten'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
@@ -63,6 +63,7 @@ REGDEF.jp = (S) => ({
   // Tōhoku-Saatfenster: späte Schneeschmelze im April, feuchter Juni (Tsuyu), Daikon/Negi für den Herbst/Winter
   // Gäste aus anderen Gärten (28g-gaeste.js): Saatfenster hier, 1 = Obstbaum passt, Text = warum nicht. Fenster geschätzt.
   gaeste: {
+    v: 'In Tōhoku sind Shiitake und Maitake verbreiteter', w: 'Braucht kühle Kompostkeller, in Japans Hausgärten selten', z: 'Entsteht in Mexiko auf jungen Maiskolben', O: 'Europäisches Jauchekraut, in Tōhoku kaum bekannt', 'ä': 'Wird in Japan kaum gezielt im Beet angebaut', 'í': 'Europäische Wiesenstaude, hier kein Kulturkraut', 'š': 'Nordamerikanische Wirtspflanze des Monarchfalters',
     'à': 'Braucht heiße Trockenzeit, in Tōhoku zu feucht und zu kalt', 'â': 'Die Sommer in Tōhoku sind zu kurz und zu feucht', 'ê': 'Bittere Aubergine aus Westafrika, hier zu kalt im Winter', 'î': 'Braucht tropische Wärme ohne Frost', 'ô': 'Sahel-Sorte für die Trockenzeit, hier wachsen heimische Kohlsorten', 'û': 'Sahel-Getreide, verträgt die Schneewinter nicht', 'ž': 'Braucht lange heiße Sandböden', mango: 'Erträgt den Schnee in Tōhoku nicht', orange: 'Erträgt den Schneewinter nicht; hier wachsen Yuzu und Kaki', jujube: 'Hier zu feucht im Sommer', limette: 'Erträgt den Frost nicht',
     õ: [142, 168], ã: [130, 175], ï: 'Blüht erst im Herbst, dann kommt der Frost', ç: 'Trägt erst im Spätherbst, dann ist es zu kalt', ë: [130, 185], ŕ: [100, 190], đ: [125, 165], ć: [130, 180], avocado: 'Erfriert im Bergwinter', capulin: 'Erfriert im Bergwinter',
     E: [195, 225], F: [235, 275], G: [100, 250], L: [105, 170], V: [115, 190], X: [110, 200], t: [105, 250], s: [105, 250],
@@ -78,7 +79,7 @@ REGDEF.jp = (S) => ({
     Y: [138, 172], D: [95, 250], N: [95, 255], J: [110, 210], A: [115, 210], H: [95, 145],
     I: [142, 170], c: [100, 260], m: [105, 260],
     d: [215, 260], ü: [195, 235], y: [130, 175], i: [125, 175], n: [110, 165], g: [88, 265],
-    h: [95, 125], u: [95, 135], j: [90, 125], q: [90, 130], l: [130, 170]
+    h: [95, 125], u: [95, 135], j: [90, 125], q: [90, 130], l: [130, 170], k: [100, 185], x: [105, 195]
   },
   // Nachbarschaftskatzen (docs/regionen/tohoku.txt Abschnitt 7.4/7.5)
   cats: [
@@ -122,8 +123,11 @@ REGDEF.jp = (S) => ({
     { n: 'Fingerhirse (Mehishiba)', form: 'gras', c: 'blattgruen', von: 145, bis: 290, t: 'Breitet sich in der Regenzeit schnell aus und wurzelt an jedem Knoten.' },
     { n: 'Portulak (Suberihiyu)', form: 'teppich', c: 'waldgruen', von: 160, bis: 280, t: 'Wächst auch auf heißem, trockenem Boden. In Tōhoku wird er getrocknet und gekocht.' }
   ] },
+  pilze: ['fliegenpilz', 'matsutake'],
+  tiere: ['kreuzspinne', 'gluehwuermchen', 'kroete'],
+  tierLat: { wild: 'Macaca fuscata', amsel: 'Turdus eunomus', rotk: 'Larvivora akahige', blaumeise: 'Sittiparus varius', elster: 'Cyanopica cyanus', taube: 'Streptopelia orientalis', segler: 'Apus pacificus', meise: 'Parus minor', gruenfink: 'Chloris sinica', gimpel: 'Pyrrhula pyrrhula griseiventris', gluehwuermchen: 'Luciola cruciata', kroete: 'Bufo japonicus' },
   fauna: {
-    schnecke: { k: 'igel', n: 'Kröte & Igel (ガマガエル)', pl: 'Gartenhelfer', a: 'Ein', d: 'Der', t: 'In der feuchten Tsuyu-Zeit fressen Kröten und Igel nachts Schnecken zwischen den Beeten.' },
+    schnecke: { k: 'kroete', n: 'Japanische Kröte (ガマガエル)', pl: 'Kröten', a: 'Eine', d: 'Die', t: 'In der feuchten Tsuyu-Zeit fressen Kröten (Bufo japonicus) nachts Schnecken zwischen den Beeten.' },
     laut: { k: 'semi', n: 'Zikade (蝉)', pl: 'Zikaden', a: 'Eine', d: 'Die', t: 'Im Hochsommer singen die Zikaden in den Zedern und Kakibäumen.' }
   },
   // 23 charakteristische Vogelarten aus Tōhoku (docs/regionen/tohoku.txt Abschnitt 7.1)
@@ -140,7 +144,7 @@ REGDEF.jp = (S) => ({
     { k: 'oruri', n: 'Blauschnäpper (オオルリ)', p: regMon([4, 5, 6, 7, 8, 9], 0.32, 0), wo: 'sitz', pt: 3, t: 'Leuchtend blauer Sommergast aus den kühlen Bergbachtälern.' },
     { k: 'kibitaki', n: 'Narzissenschnäpper (キビタキ)', p: regMon([4, 5, 6, 7, 8, 9], 0.38, 0), wo: 'sitz', pt: 3, t: 'Schwarz-goldener Insektenjäger im lichten Sommerwald.' },
     { k: 'kisekirei', n: 'Gebirgsstelze (キセキレイ)', ro: ['wurm'], p: regYr(0.62, 0.35), wo: 'boden', pt: 2, t: 'Trippelt mit gelbem Bauch und wippendem Schwanz entlang der Kieswege.' },
-    { k: 'amsel', n: 'Drossel (ツグミ)', ro: ['wurm', 'beere'], p: regYr(0.45, 0.78), wo: 'boden', pt: 1, wg: 1, t: 'Im Spätherbst und Winter sucht sie auf freien Beeten nach Würmern.' },
+    { k: 'amsel', n: 'Rostdrossel (ツグミ)', ro: ['wurm', 'beere'], p: regMon([10, 11, 12, 1, 2, 3, 4], 0.78, 0), wo: 'boden', pt: 1, wg: 1, t: 'Brütet in Sibirien und sucht von Oktober bis April auf freien Beeten nach Würmern.' },
     { k: 'rotk', n: 'Japannachtigall (コマドリ)', p: regMon([4, 5, 6, 7, 8], 0.3, 0), wo: 'boden', pt: 2, t: 'Singt am frühen Morgen aus feuchten Hecken und Farnen.' },
     { k: 'blaumeise', n: 'Buntmeise (ヤマガラ)', p: regYr(0.55, 0.68), wo: 'sitz', fh: 1, pt: 2, t: 'Neugieriger Besucher am Futterhaus in verschneiten Tōhoku-Wintern.' },
     { k: 'elster', n: 'Blauelster (オナガ)', p: regYr(0.42, 0.45), wo: 'boden', pt: 2, t: 'Kommt in kleinen Gruppen und liebt reife Kaki-Früchte.' },
@@ -423,7 +427,7 @@ wege: [
     ['tonne', 'Regenfass-Pflege', 'Das Beet mit Regenwasser versorgt'],
     ['tonne2', 'Zweites Fass', 'Ein zweites Regenfass aufgestellt'],
     ['bienen', 'Bergdorf-Blüte', 'Sechs Felder blühen gleichzeitig'],
-    ['igel0', 'Gartenhelfer-Ecke', 'Laubhaufen für Kröten und Igel angelegt'],
+    ['igel0', 'Kröten-Ecke', 'Laubhaufen für Kröten angelegt'],
     ['katze', 'Dorfschmuser', 'Eine Nachbarskatze gestreichelt'],
     ['fleiss', 'Fleißig', 'Vierzig Arbeiten im Garten erledigt'],
     ['rezept1', 'Tōhoku-Küche', 'Genug für ein regionales Rezept geerntet'],

@@ -4,11 +4,13 @@ const { open, openCozy } = require('./helpers');
 const { rechner } = require('./rechnen');
 const { REGIONEN } = require('./pruefregionen');
 
-test('Gartenbuch hat 7 Reiter und gliedert Ziele in Können / Garten / Region', async ({ page }) => {
+test('Gartenbuch hat 9 Reiter und gliedert Ziele in Können / Garten / Region', async ({ page }) => {
   await openCozy(page);
   await page.evaluate(() => window.__api.open('nbuch'));
   await expect(page.locator('#dlgT')).toContainText('Gartenbuch');
-  await expect(page.locator('.nbTabs [role="tab"]')).toHaveCount(8);
+  await expect(page.locator('.nbTabs [role="tab"]')).toHaveCount(9);
+  await page.locator('.nbTabs [data-nbt="pilze"]').click();
+  await expect(page.locator('.nbPane')).toContainText('Boletus edulis');
   await page.locator('.nbTabs [data-nbt="ziele"]').click();
   const headings = await page.locator('.nbPane h3').allTextContents();
   expect(headings.some((h) => h.startsWith('Können'))).toBe(true);

@@ -5,7 +5,7 @@
 REGDEF.lig = (S) => ({
   ...S, wip: false, ownLook: true, n: 'Ligurien', sorten: undefined, gardenName: 'Orto sulla fascia', loc0: 'castellaro', startTag: 20, // gesät wird ab Ende Januar, darum rechnet der Garten früher los
   trees: ['olive', 'feige', 'zitrone', 'birne'],
-  crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'W', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm', 'u', 'q', 'l'],
+  crops: ['T', 'b', 'a', 'f', 'e', 'r', 'o', 'p', 'Y', 'W', 'U', 'I', 'H', 'B', 'A', 'S', 'E', 'C', 'Z', 'L', 'D', 'N', 'J', 'M', 'R', 't', 's', 'm', 'u', 'q', 'l', 'v', 'w', 'O', 'ä', 'í'],
   tanks: ['zisterne', 'ring', 'ibc'], // Regenspeicher von Anfang an, der erste steht im Startgarten (TANKART)
   komposte: ['draht', 'latten'], // Kompost-Bauarten (KOMPART)
   // Unter Glas und Folie (HUELLE in 28h-huelle.js): Namen, Form und Farbe des Rahmens
@@ -59,6 +59,7 @@ REGDEF.lig = (S) => ({
   // Früheres, milderes Saatfenster am Mittelmeer: Herbst-/Wintergemüse & langer Frühling
   // Gäste aus anderen Gärten (28g-gaeste.js): Saatfenster hier, 1 = Obstbaum passt, Text = warum nicht. Fenster geschätzt.
   gaeste: {
+    k: 'In Ligurien wachsen wild Steinpilze, Shiitake ist hier unüblich', x: 'Braucht die feucht-kühlen Bergwälder Tōhokus', z: 'Entsteht in Mexiko auf jungen Maiskolben', 'š': 'In Nordamerika heimische Wirtspflanze des Monarchfalters',
     'à': 'Wächst im trockenen Sahel, hier im Norden Italiens kaum bekannt', 'â': 'Angepasste Sahel-Sorte; in Ligurien zu wenig Sandboden', 'ê': 'Westafrikanische Aubergine, hier selten im Anbau', 'î': 'Braucht tropische Wärme ohne kalte Winter', 'ô': 'Sahel-Sorte; in Ligurien wachsen heimische Kohlarten', 'û': 'Braucht heiße Regenzeit im Sahel', 'ž': 'Braucht lange heiße Trockenzeit', mango: 'Verträgt die kühlen Winternächte an der Riviera nicht', orange: 'Hier wächst eher Zitrone auf den Terrassen', jujube: 'Hier zu mild im Sommer und zu feucht im Herbst', limette: 'Erträgt die kühlen Nächte im Winter schlecht',
     õ: [100, 175], ã: [100, 180], ï: [110, 170], ç: [95, 135], ë: [90, 200], ŕ: [60, 230], đ: [90, 160], ć: [95, 185], avocado: 1, capulin: 1,
     F: [230, 310], G: [60, 280], K: [50, 230], P: [65, 130], Q: [105, 165], V: [75, 195], X: [65, 215], c: [60, 290],
@@ -265,6 +266,9 @@ wege: [
     ]
   },
   // Wildtiere der ligurischen Terrassen (Mauereidechse an der Trockenmauer, Riccio/Igel, Sommer-Zikaden)
+  pilze: ['steinpilz', 'knollenblaetter'],
+  tiere: ['florfliege', 'ohrwurm', 'kreuzspinne', 'maulwurf', 'gluehwuermchen', 'kroete'],
+  tierLat: { wild: 'Sus scrofa' },
   fauna: {
     schnecke: { k: 'igel', n: 'Riccio (Igel)', pl: 'Igel', a: 'Ein', d: 'Der', t: 'Der Igel (riccio) streift nachts unter der Trockenmauer und den Oliven herum und frisst Schnecken.' },
     mauer: { k: 'lucertola', n: 'Mauereidechse (Lucertola)', pl: 'Mauereidechsen', a: 'Eine', d: 'Die', t: 'Die Mauereidechse (Podarcis muralis) sonnt sich tagsüber auf den warmen Kalksteinen der Trockenmauer.' },

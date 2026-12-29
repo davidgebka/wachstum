@@ -94,7 +94,7 @@ const refresh = (force, quiet, keepPanel) => {
   BEDS.forEach((b) => drawSoil(b, big));
   if (solo) drawRoots(solo, d);
   BEDS.forEach((b) => { const vis = !solo || b === solo; b.box.visible = vis && !solo; b.top.visible = vis; if (b.rootBox) b.rootBox.visible = b === solo; b.formM.visible = vis && !solo; b.roofM.visible = b.roof && !solo; b.collarRing.visible = b.collar && !solo; });
-  updCritters(d); updFauna(d); updWeather(d); updStates(d, solo);
+  updCritters(d); updFauna(d); updPilze(d); updNeuTiere(d); updWeather(d); updStates(d, solo);
   groundG.visible = propsG.visible = !solo;
   const sc = cells[st.sel]; selRing.position.set(sc.x, sc.h + 0.006, sc.z); selRing.visible = !quiet && sc.show;
   { const p = phaseOf(sc, Math.floor(d)), pi = p ? sc.plan.indexOf(p) : -1, y = pi >= 0 && sc.ys && sc.ys[pi]; spaceRing.visible = !quiet && sc.show && st.lvl !== 'garden' && !!p && !!SPC[p.k];

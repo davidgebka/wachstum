@@ -763,6 +763,8 @@ const tapList = () => {
   SLUGM.forEach((m) => { if (m.visible) o.push([m, 0.02, 0.08, () => collectSlug(m.userData.cell)]); });
   WORMM.forEach((m) => { if (m.visible) o.push([m, 0.01, 0.06, () => 'Ein Regenwurm. Er zieht Laub und Kompost in die Erde und lockert den Boden.']); });
   poopM.forEach((m) => { if (m.visible) o.push([m, 0.03, 0.07, () => { const b = m.userData.cell.b; CMD.act('poop', b.id); if (isCozy()) { figDo(bedSpot(b), 'kneel', sayV('poop_clean') || 'Igitt. Weg damit, aber nicht auf den Kompost.', heartSm); return ''; } return 'Katzenhaufen weggeräumt.'; }]); });
+  if (typeof pilzTaps === 'function') o.push(...pilzTaps());
+  if (typeof neuTiereTaps === 'function') o.push(...neuTiereTaps());
   return o;
 };
 // Schnecken antippen: derselbe Eingriff wie „Schnecken sammeln“ im Beet
