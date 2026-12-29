@@ -11,7 +11,7 @@ const sperrZeile = (root) => {
 const dlgHead = (root) => {
   const h = root.querySelector('h2'), x = '<button class="dlgX" data-x="close" aria-label="Schließen">×</button>';
   if (!h) { root.insertAdjacentHTML('afterbegin', '<div class="dlgHead">' + x + '</div>'); return; }
-  if (h.closest('.wkTop')) { root.insertAdjacentHTML('afterbegin', '<button class="dlgX" data-x="close" aria-label="Schließen" style="position:sticky;top:-10px;align-self:flex-end;margin:-10px -10px -46px 0;z-index:5">×</button>'); return; }
+  if (h.closest('.wkTop')) { root.insertAdjacentHTML('afterbegin', '<button class="dlgX wkDlgX" data-x="close" aria-label="Schließen">×</button>'); return; }
   const w = document.createElement('div'); w.className = 'dlgHead'; h.before(w); w.append(h); w.insertAdjacentHTML('beforeend', x);
 };
 // Das Signal „close“ kommt erst nach dem Schließen an. Öffnet sich gleich das nächste Fenster, wird das alte hier fertig aufgeräumt,
@@ -38,7 +38,7 @@ const dlgGespeichert = (e) => {
 };
 ['click', 'change'].forEach((t) => $('#dlgIn').addEventListener(t, dlgGespeichert, true));
 // Geht es weiter unten weiter? Dann blendet der untere Rand aus und ein Pfeil zeigt hin (.mehr in shell.html)
-[[dlg, $('#dlgIn')], [$('#away'), $('#awayIn')], [$('#seedSheet'), $('#seedSheet')]].forEach(([wo, el]) => {
+[[dlg, $('#dlgIn')], [$('#away'), $('#awayIn')], [$('#seedSheet'), $('#seedSheet')], [$('#secPlant'), $('#secPlant')]].forEach(([wo, el]) => {
   let q = 0; const zeig = () => { q = 0; if (el.id === 'dlgIn') noteKurz(el); wo.classList.toggle('mehr', el.scrollHeight - el.scrollTop - el.clientHeight > 14); }, bald = () => { if (!q) q = requestAnimationFrame(zeig); };
   el.addEventListener('scroll', bald, { passive: true }); new ResizeObserver(bald).observe(el); new MutationObserver(bald).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
 });

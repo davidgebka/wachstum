@@ -78,7 +78,7 @@ test('Rangfolge: Menü deckt die Schublade ab, Meldung steht oben, feste Knöpfe
 test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo und Wetter; Tempo und Modus sind je ein Knopf, der nach unten aufklappt', async ({ page }) => {
   const errors = await open(page, { raffer: 4, stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox(), tempo = () => page.evaluate(() => window.__st.speed), ein = page.locator('#tempoEin'), feld = page.locator('#klapp'), wahl = async (i) => { await ein.tap(); await page.locator('#klapp [data-t="' + i + '"]').tap(); };
   const n = await r('#weltBtn'), h = await r('#czHome'), t = await r('#tempoEin'), w = await r('#dateLine');
-  expect(Math.abs(n.y + n.height / 2 - h.y - h.height / 2)).toBeLessThan(2); expect(n.x + n.width).toBeLessThan(h.x); expect(t.y).toBeGreaterThanOrEqual(n.y + n.height); expect(w.x).toBeGreaterThan(t.x + t.width);
+  expect(Math.abs(n.y + n.height / 2 - h.y - h.height / 2)).toBeLessThan(2); expect(n.x + n.width).toBeLessThan(h.x); expect(t.y).toBeGreaterThanOrEqual(n.y + n.height); expect(w.y >= h.y + h.height || w.x + w.width <= h.x).toBe(true); expect(t.y >= w.y + w.height || w.x > t.x + t.width).toBe(true);
   await expect(page.locator('#tempoBtn')).toBeHidden(); await expect(ein).toHaveClass(/steht/); const war = [];
   for (const q of [1, 2, 0]) { await wahl(q); war.push(await tempo()); await expect(ein).toHaveAttribute('data-n', String(q)); await expect(feld).toContainText(['Zeit angehalten', 'Zeit läuft', 'Zeit läuft schnell'][q]); } expect(war).toEqual([0.05, 1, 0]);
   // aufgeklappt: was gilt, ist markiert; ein Tipp daneben, noch einer auf den Knopf oder Esc schließt und ändert nichts

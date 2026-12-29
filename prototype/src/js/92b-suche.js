@@ -98,15 +98,18 @@ ACT.suche = (q0) => {
   benutzt('suche');
   if (typeof tipZu === 'function') tipZu();
   if (dlg.open) dlg.close(); if (treePlace) treePlaceEnd(); if (objAt) objClose(); const L = sucheListe(); let R = [], n = 0;
-  modal('<h2 id="dlgT" class="nurVor">Suche</h2><input type="search" id="suIn" role="combobox" aria-expanded="true" aria-controls="suL" aria-autocomplete="list" aria-label="Alles durchsuchen" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Was suchst du?"><div id="suL" role="listbox" aria-label="Treffer"></div>', (el) => {
-    const box = el.querySelector('#suL'), ein = el.querySelector('#suIn');
-    const wahl = (i) => { const B = [...box.querySelectorAll('.suR')]; n = B.length ? (i + B.length) % B.length : 0; B.forEach((b, j) => b.setAttribute('aria-selected', j === n)); if (B[n]) { ein.setAttribute('aria-activedescendant', B[n].id); B[n].scrollIntoView({ block: 'nearest' }); } };
+  modal('<h2 id="dlgT" class="nurVor">Suche</h2><input type="search" id="suIn" role="combobox" aria-expanded="true" aria-controls="suL" aria-autocomplete="list" aria-label="Alles durchsuchen" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Was suchst du?"><div id="suN" class="nurVor" role="status" aria-live="polite"></div><div id="suL" role="listbox" aria-label="Treffer"></div>', (el) => {
+    const box = el.querySelector('#suL'), ein = el.querySelector('#suIn'), cnt = el.querySelector('#suN');
+    const aktiv = () => [...box.querySelectorAll('.suR:not(:disabled)')];
+    const wahl = (i) => { const B = aktiv(); box.querySelectorAll('.suR').forEach((b) => b.setAttribute('aria-selected', 'false')); if (!B.length) { n = -1; ein.removeAttribute('aria-activedescendant'); return; } const p = (i + B.length) % B.length; n = +B[p].dataset.i; B[p].setAttribute('aria-selected', 'true'); ein.setAttribute('aria-activedescendant', B[p].id); B[p].scrollIntoView({ block: 'nearest' }); };
+    const schritt = (d) => { const B = aktiv(); if (!B.length) return; const cur = B.findIndex((b) => +b.dataset.i === n); wahl((cur < 0 ? 0 : cur) + d); };
     const los = (i) => { const e = R[i]; if (!e || e.zu || !e.f) return; st.suchZ = [e.t].concat((st.suchZ || []).filter((t) => t !== e.t)).slice(0, 4); save(); e.f(); };
     const zeig = () => { const G = suTreffer(L, ein.value); R = G.flatMap((g) => g[1]); let i = 0;
-      box.innerHTML = G.map(([t, E]) => (t ? '<div class="mehrGrp">' + t + '</div>' : '') + E.map((e) => '<button class="suR" role="option" tabindex="-1" id="su' + i + '" data-i="' + i++ + '"' + (e.zu ? ' disabled' : '') + '><span><b>' + esc(e.t) + '</b>' + (e.zu || e.s ? '<small>' + esc(e.zu || e.s) + '</small>' : '') + '</span><em>' + esc(e.g) + '</em></button>').join('')).join('');
-      box.querySelectorAll('.suR').forEach((b) => { b.onclick = () => los(+b.dataset.i); }); wahl(0); };
+      box.innerHTML = G.map(([t, E]) => (t ? '<div class="mehrGrp">' + t + '</div>' : '') + E.map((e) => '<button class="suR" role="option" tabindex="-1" id="su' + i + '" data-i="' + i++ + '"' + (e.zu ? ' disabled aria-disabled="true"' : '') + '><span><b>' + esc(e.t) + '</b>' + (e.zu || e.s ? '<small>' + esc(e.zu || e.s) + '</small>' : '') + '</span><em>' + esc(e.g) + '</em></button>').join('')).join('');
+      box.querySelectorAll('.suR').forEach((b) => { b.onclick = () => los(+b.dataset.i); }); wahl(0);
+      const a = aktiv().length; if (cnt) cnt.textContent = ein.value.trim() ? (a === 1 ? '1 Treffer' : a + ' Treffer') : ''; };
     ein.oninput = zeig; ein.value = typeof q0 === 'string' ? q0 : '';
-    ein.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'ArrowDown') wahl(n + 1); else if (e.key === 'ArrowUp') wahl(n - 1); else if (e.key === 'Enter') los(n); else return; e.preventDefault(); };
+    ein.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'ArrowDown') schritt(1); else if (e.key === 'ArrowUp') schritt(-1); else if (e.key === 'Enter') los(n); else return; e.preventDefault(); };
     zeig();
   });
   const o = suchBtn.getBoundingClientRect(); if (o.width) dlg.style.setProperty('--sx', o.left + 'px'); if (o.width) dlg.style.setProperty('--sy', o.top + 'px'); // breiter Bildschirm: klappt aus dem Feld auf

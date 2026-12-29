@@ -138,17 +138,41 @@ const updTabBadge = () => {
 };
 const tab = (t) => {
   const k = t === 'plant' ? 'heute' : t === 'time' ? 'zeit' : SIDE_TABS.includes(t) ? t : 'heute';
+  if (typeof tipZu === 'function') tipZu();
   st.sideTab = k;
   aside.dataset.tab = k;
-  document.querySelectorAll('.sideTabs [data-st]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.st === k)));
+  document.querySelectorAll('.sideTabs [data-st]').forEach((b) => {
+    const on = b.dataset.st === k;
+    b.setAttribute('aria-selected', String(on));
+    b.setAttribute('tabindex', on ? '0' : '-1');
+    b.setAttribute('aria-controls', b.dataset.st === 'zeit' ? 'secTime' : 'secPlant');
+  });
   if (k === 'zeit') { scheduleThumbs(60); if (typeof updWheel === 'function') updWheel(); }
   else if (typeof renderPanel === 'function') renderPanel();
   if (typeof updCzTime === 'function') updCzTime();
   updTabBadge();
 };
-document.querySelectorAll('.sideTabs [data-st]').forEach((b) => { b.onclick = () => navTipp(b.dataset.st); });
+document.querySelectorAll('.sideTabs [data-st]').forEach((b) => {
+  b.setAttribute('aria-controls', b.dataset.st === 'zeit' ? 'secTime' : 'secPlant');
+  b.onclick = () => navTipp(b.dataset.st);
+});
+if (reiterEl) reiterEl.addEventListener('keydown', (e) => {
+  const B = [...reiterEl.querySelectorAll('[role="tab"]')];
+  const i = B.indexOf(document.activeElement);
+  if (i < 0) return;
+  let j = -1;
+  if (e.key === 'ArrowRight') j = (i + 1) % B.length;
+  else if (e.key === 'ArrowLeft') j = (i - 1 + B.length) % B.length;
+  else if (e.key === 'Home') j = 0;
+  else if (e.key === 'End') j = B.length - 1;
+  if (j < 0) return;
+  e.preventDefault();
+  navTipp(B[j].dataset.st);
+  B[j].focus();
+});
 if (!SIDE_TABS.includes(st.sideTab)) st.sideTab = 'heute';
 aside.dataset.tab = st.sideTab;
+document.querySelectorAll('.sideTabs [data-st]').forEach((b) => b.setAttribute('tabindex', b.dataset.st === st.sideTab ? '0' : '-1'));
 // ---------- Overlays ----------
 const hots = [...document.querySelectorAll('.hot')];
 hots.forEach((b) => { b.onclick = () => CMD.cut(st.sel, +b.dataset.i); });

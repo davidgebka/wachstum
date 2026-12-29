@@ -4,7 +4,7 @@
 // Der Hinweis ist ein Popover, liegt also auch über offenen Fenstern. tipAuf(el, html, true) bleibt bis zum nächsten Tipp stehen („?“ an Aufgaben).
 const hinwEl = $('#tipp'), MAUS = matchMedia('(hover:hover) and (pointer:fine)');
 const TIPMS = 450, TIPLANG = 550;
-let tipT = 0, tipBei = null, tipFest = '', tipZuletzt = '', tipLangBis = 0;
+let tipT = 0, tipBei = null, tipFest = '', tipZuletzt = '', tipLangBis = 0, tipDruck = 0;
 const tipZu = () => { clearTimeout(tipT); tipBei = null; tipFest = ''; if (hinwEl.matches(':popover-open')) hinwEl.hidePopover(); };
 const tipAuf = (el, html, key) => {
   if (typeof dlg !== 'undefined' && dlg.open && el && el.nodeType === 1 && !dlg.contains(el)) return;
@@ -26,6 +26,7 @@ const tipPlan = (el, ms) => { clearTimeout(tipT); const t = tipText(el); if (t) 
 document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse' || tipFest) return; const el = tipZiel(e.target); if (el === tipBei && el) return; tipZu(); if (el && !e.buttons) tipPlan(el, TIPMS); });
 document.addEventListener('pointerout', (e) => { if (e.pointerType !== 'mouse' || tipFest) return; if (tipBei && e.target === tipBei && (!e.relatedTarget || !tipBei.contains(e.relatedTarget))) tipZu(); });
 document.addEventListener('pointerdown', (e) => {
+  tipDruck = performance.now();
   const w = e.target.closest && e.target.closest('.czWhy'); tipZuletzt = tipFest && w && w.dataset.k === tipFest ? tipFest : ''; tipZu();
   const el = e.pointerType !== 'mouse' && tipZiel(e.target); if (!el || !tipText(el)) return;
   const x = e.clientX, y = e.clientY, ab = () => { clearTimeout(tipT); ['pointerup', 'pointercancel', 'pointermove'].forEach((n) => document.removeEventListener(n, weg, true)); };
@@ -36,9 +37,9 @@ document.addEventListener('pointerdown', (e) => {
 // nach langem Drücken löst das Loslassen den Knopf nicht aus; der Hinweis bleibt noch kurz lesbar
 const tipLos = () => { if (tipLangBis !== Infinity) return; tipLangBis = performance.now() + 400; const el = tipBei; setTimeout(() => { if (tipBei === el && !tipFest) tipZu(); }, 2600); };
 document.addEventListener('pointerup', tipLos, true); document.addEventListener('pointercancel', tipLos, true);
-document.addEventListener('click', (e) => { if (performance.now() < tipLangBis) { tipLangBis = 0; e.preventDefault(); e.stopPropagation(); return; } if (tipBei && !tipFest) tipZu(); }, true);
+document.addEventListener('click', (e) => { if (performance.now() < tipLangBis) { tipLangBis = 0; e.preventDefault(); e.stopPropagation(); return; } if (!tipFest) tipZu(); }, true);
 document.addEventListener('contextmenu', (e) => { if (tipLangBis && tipZiel(e.target)) e.preventDefault(); });
-document.addEventListener('focusin', (e) => { const el = tipZiel(e.target); if (el && el.matches(':focus-visible') && !el.matches('input')) tipPlan(el, TIPMS); });
+document.addEventListener('focusin', (e) => { if (performance.now() - tipDruck < 250) return; const el = tipZiel(e.target); if (el && el.matches(':focus-visible') && !el.matches('input')) tipPlan(el, TIPMS); });
 document.addEventListener('focusout', () => { if (!tipFest) tipZu(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tipZu(); }, true);
 document.addEventListener('scroll', () => { if (tipBei) tipZu(); }, true);
