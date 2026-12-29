@@ -744,3 +744,103 @@ test('Kamera: feste Iso-Ansicht in 90-Grad-Schritten', async ({ page }) => {
   expect(Math.round(cam[0])).toBe(315); expect(Math.round(cam[1])).toBe(30);
   expect(errors).toEqual([]);
 });
+
+test('Papierschnitt: einheitliche Transparenz, keine Browser-Rahmen, kein auto-Fokus auf ×, keine verschachtelten Schnitte', async ({ page }) => {
+  test.setTimeout(120000);
+  const errors = await open(page, { region: 'is' });
+  const check = async (lbl) => page.evaluate((label) => {
+    const vis = (el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) return false;
+      const cs = getComputedStyle(el);
+      return cs.visibility !== 'hidden' && cs.display !== 'none' && parseFloat(cs.opacity) > 0;
+    };
+    const alpha = (bg) => {
+      const m = bg.match(/\/\s*([\d.]+)\s*\)/) || bg.match(/rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)/);
+      if (m) return parseFloat(m[1]);
+      return bg === 'transparent' ? 0 : 1;
+    };
+    const idOf = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
+    const issues = [];
+    // 1. Auto-Fokus auf × beim Öffnen eines Dialogs
+    const dOpen = document.querySelector('dialog#dlg[open]');
+    if (dOpen && document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('dlgX')) {
+      issues.push(label + ' autoFocusX');
+    }
+    // 2. Einheitliche Flächentransparenz in schwebenden Leisten oben
+    const hudPills = ['#weltBtn', '#dateLine', '#tempoBtn', '#modeSplit', '#suchBtn'].map((s) => document.querySelector(s)).filter((e) => e && vis(e));
+    if (hudPills.length > 1) {
+      const vals = hudPills.map((e) => idOf(e) + '=' + alpha(getComputedStyle(e).backgroundColor).toFixed(2) + (getComputedStyle(e).backdropFilter !== 'none' ? '+blur' : ''));
+      const keys = new Set(vals.map((v) => v.split('=')[1]));
+      if (keys.size > 1) issues.push(label + ' hudAlpha:' + vals.join(','));
+    }
+    // 3. Innere Knöpfe von Split-/Segmented-Controls dürfen keinen eigenen Schnitt/Hintergrund (außer aktiv) tragen
+    const split = document.querySelector('#modeSplit');
+    if (split && getComputedStyle(split).display !== 'contents') {
+      for (const inner of ['#modeCycle', '#modeBtn']) {
+        const el = document.querySelector(inner);
+        if (!el || !vis(el)) continue;
+        const cs = getComputedStyle(el);
+        if (cs.clipPath !== 'none') issues.push(label + ' innerClip:' + inner);
+        if (alpha(cs.backgroundColor) > 0) issues.push(label + ' innerBg:' + inner + '=' + alpha(cs.backgroundColor).toFixed(2));
+      }
+    }
+    // 4. Keine Browser-3D-Rahmen, keine ungeclippten gefüllten Knöpfe, keine verschachtelten Schnitte in Leisten, keine ungebetenen Schatten
+    const allowNoClip = (el) => el.matches('.btn.weg,.btn.leise,.sw,.tick,.bedLbl,.nMehr,.suR,.czGo,#modeCycle,#modeBtn,#tempoBtn button,.seg button,.cseg button,.sideTabs button,#tourBox button,.tourF button[aria-pressed=true],.tourPick button,.chrOpts .th[aria-pressed=true],.dsPalBtn[aria-pressed=true],.pondKinds button[aria-pressed=true],.wishB[aria-pressed=true],.nbFr.yes,.btnrow .btn,.kzT,.kzN,.kzM,.plC,.plK.wahl>button,.plan span button,.czPlan button,.czQ .zielB,.bedNm,#coachX,.ztK,#figZeig,.hot');
+    for (const el of document.querySelectorAll('button, [role=tab]')) {
+      if (!vis(el)) continue;
+      const cs = getComputedStyle(el);
+      if (cs.borderTopStyle === 'outset' || cs.borderTopStyle === 'inset') issues.push(label + ' outset:' + idOf(el));
+      if (alpha(cs.backgroundColor) > 0 && cs.clipPath === 'none' && !allowNoClip(el)) {
+        issues.push(label + ' noClip:' + idOf(el));
+      }
+      if (cs.clipPath !== 'none' && el.parentElement && el.parentElement.matches('#tempoBtn,#modeSplit,.sideTabs') && getComputedStyle(el.parentElement).display !== 'contents' && getComputedStyle(el.parentElement).clipPath !== 'none') {
+        issues.push(label + ' nestedClip:' + idOf(el.parentElement) + '>' + idOf(el));
+      }
+      if (cs.boxShadow && cs.boxShadow !== 'none' && !cs.boxShadow.includes('inset') && !el.matches('.kennZeig,.sw')) {
+        issues.push(label + ' shadow:' + idOf(el));
+      }
+    }
+    // 5. Schließknöpfe müssen immer clip-path tragen
+    for (const x of document.querySelectorAll('.dlgX,.omX,.ssX,.ztX,.wkPopX,#sheetTog')) {
+      if (!vis(x)) continue;
+      if (getComputedStyle(x).clipPath === 'none') issues.push(label + ' closeNoClip:' + idOf(x));
+    }
+    return issues;
+  }, lbl);
+
+  const all = [];
+  const run = async (lbl, fn) => {
+    if (fn) { await page.evaluate(fn); await page.waitForTimeout(80); }
+    all.push(...(await check(lbl)));
+    await page.evaluate(() => { const d = document.querySelector('dialog#dlg'); if (d && d.open) d.close(); const o = document.querySelector('#objMenu'); if (o) o.hidden = true; const s = document.querySelector('#seedSheet'); if (s) s.hidden = true; });
+  };
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await run('desktop-hud');
+  await run('desktop-nbuch', () => window.__api.open('nbuch'));
+  await run('desktop-nbuch-pilze', () => { window.__api.open('nbuch'); document.querySelector('[data-nbt=pilze]').click(); });
+  await run('desktop-chrEdit', () => window.__api.open('chrEdit'));
+  await run('desktop-welt', () => window.__api.open('welt'));
+  await run('desktop-darstellung', () => window.__api.open('darstellung'));
+  await run('desktop-bauen', () => window.__api.open('bauen'));
+  await run('desktop-suche', () => window.__api.open('suche'));
+  await run('desktop-info', () => window.__api.open('info'));
+  await run('desktop-figWahl', () => window.__api.tx((o) => o.regFigWahl && o.regFigWahl()));
+  await run('desktop-objMenu', () => window.__api.objOpen('heap'));
+
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.waitForTimeout(100);
+  await run('mobile-hud');
+  await run('mobile-nbuch', () => window.__api.open('nbuch'));
+  await run('mobile-chrEdit', () => window.__api.open('chrEdit'));
+
+  // Dunkelmodus
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+  await run('dark-hud');
+  await run('dark-welt', () => window.__api.open('welt'));
+
+  expect(all).toEqual([]);
+  expect(errors).toEqual([]);
+});
