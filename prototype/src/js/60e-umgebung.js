@@ -464,7 +464,7 @@ const umgTick = (t) => {
   if (art === 'bahn' && umgNbFig) {
     const h = typeof st.hour === 'number' ? st.hour : 12;
     const wet = wxNow && wxNow.rain > 0.35;
-    umgNbFig.visible = h >= 8 && h < 20 && !wet;
+    umgNbFig.visible = !nbListe().length && h >= 8 && h < 20 && !wet;
     if (umgNbFig.visible && !REDUCE) umgNbFig.rotation.z = Math.sin(t / 1400) * 0.04;
   } else if (art === 'lava' && umgDampf.length) {
     umgDampf.forEach((sp) => {
@@ -491,7 +491,7 @@ let umgWeideTag = -1, umgBootTag = -1;
 const umgNbHit = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.45, 0.9), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); scene.add(umgNbHit);
 if (typeof setTimeout === 'function') setTimeout(() => {
   if (typeof OBJX === 'undefined') return;
-  OBJX.push({ k: 'nachbarZaun', mesh: () => { if (GEL.umgebung !== 'bahn' || st.roots) return null; umgNbHit.position.set(-LAWN.w / 2 - 2.4, 0.22, LAWN.z - 1.4); umgNbHit.updateMatrixWorld(); return umgNbHit; },
+  OBJX.push({ k: 'nachbarZaun', mesh: () => { if (GEL.umgebung !== 'bahn' || st.roots || (typeof ZAUNGAST !== 'undefined' && ZAUNGAST.da && ZAUNGAST.m && ZAUNGAST.m.visible)) return null; umgNbHit.position.set(-LAWN.w / 2 - 2.4, 0.22, LAWN.z - 1.4); umgNbHit.updateMatrixWorld(); return umgNbHit; },
     def: () => {
       const d = today(), ok = umgNBTag !== tagNr(st.year, d);
       return { t: 'Nachbargarten', i: ok ? 'Über den Zaun tauscht du gern ein paar Samen oder einen guten Tipp.' : 'Heute habt ihr schon kurz geplaudert.', a: [['swap', ok ? 'Kurz rüberwinken' : 'Schon geplaudert', ok, '']] };

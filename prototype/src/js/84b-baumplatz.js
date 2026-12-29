@@ -99,7 +99,7 @@ const treeChoose = () => {
     const vs = OSORT[pArt], us = OUL[pArt]; if (!vs.some((x) => x.id === pV)) pV = vs[0].id;
     if (cz) pUl = czUl(pArt).id; else if (!us.some((x) => x.id === pUl)) pUl = us[Math.min(1, us.length - 1)].id;
     const u = ulOf(pArt, pUl), spot = freeTreeSpot();
-    modal('<div class="kicker">Obstbaum pflanzen</div><h2 id="dlgT">Welcher Baum soll es sein?</h2><div class="note">' + (treePlantTime(today()) ? 'Jetzt ist Pflanzzeit.' : mj('Am besten pflanzt man im Herbst (Oktober, November) oder im zeitigen Frühjahr, solange der Baum noch ruht.')) + ' Danach wählst du den Platz im Garten.</div>'
+    modal('<h2 id="dlgT">Welcher Obstbaum soll es sein?</h2><div class="note">' + (treePlantTime(today()) ? 'Jetzt ist Pflanzzeit.' : mj('Am besten pflanzt man im Herbst (Oktober, November) oder im zeitigen Frühjahr, solange der Baum noch ruht.')) + ' Danach wählst du den Platz im Garten.</div>'
       + '<div class="fld"><span>Obstart</span><div class="cseg" id="tcArt" role="group" aria-label="Obstart">' + baumArten().map((k) => '<button data-art="' + k + '" aria-pressed="' + (k === pArt) + '">' + esc(OBST[k].baum) + '</button>').join('') + '</div></div>'
       + '<label class="fld"><span>Sorte</span><select id="tcV">' + vs.map((x) => '<option value="' + x.id + '"' + (x.id === pV ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>'
       + (cz ? '' : '<label class="fld"><span>Unterlage</span><select id="tcUl">' + us.map((x) => '<option value="' + x.id + '"' + (x.id === pUl ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>')

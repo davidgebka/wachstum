@@ -29,7 +29,7 @@ const waldPlaceStart = (k, von) => {
 };
 const waldDialog = () => {
   const ks = waldArten(), voll = waldListe().length >= WALDMAX, bild = artBilder(ks, (G, k) => G.add(waldModell(k)));
-  modal('<div class="kicker">Bäume & Natur</div><h2 id="dlgT">Bäume ohne Obst</h2><div class="note">Sie geben Schatten, Laub und Platz für Tiere. Du pflanzt einen jungen Baum, groß wird er erst über viele Jahre.' + (treePlantTime(today()) ? ' Jetzt ist Pflanzzeit.' : mj(' Am besten pflanzt man von Oktober bis April.')) + '</div>' + (voll ? '<div class="note"><b>Mehr als ' + WALDMAX + ' passen nicht in den Garten.</b></div>' : '') + '<div class="dekoGrid">'
+  modal('<h2 id="dlgT">Bäume ohne Obst</h2><div class="note">Sie geben Schatten, Laub und Platz für Tiere. Du pflanzt einen jungen Baum, groß wird er erst über viele Jahre.' + (treePlantTime(today()) ? ' Jetzt ist Pflanzzeit.' : mj(' Am besten pflanzt man von Oktober bis April.')) + '</div>' + (voll ? '<div class="note"><b>Mehr als ' + WALDMAX + ' passen nicht in den Garten.</b></div>' : '') + '<div class="dekoGrid">'
     + ks.map((k) => '<div class="dekoCard artCard">' + (bild[k] ? '<img src="' + bild[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + esc(waldName(k)) + '</b><small>' + esc(((REG.wald || {})[k] || {}).t || WALD[k].t) + ' In 10 Jahren etwa ' + m1t(waldH(k, 10)) + ' m hoch.</small></div><button class="btn" data-wa="' + k + '"' + (voll ? ' disabled' : '') + '>Platz wählen</button></div>').join('') + '</div>',
   (el) => el.querySelectorAll('[data-wa]').forEach((q) => { q.onclick = () => { dlgClose = null; dlg.close(); waldPlaceStart(q.dataset.wa); }; }));
 };

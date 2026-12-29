@@ -229,7 +229,8 @@ const placeOverlay = () => {
   const B = !bubble.hidden ? [parseFloat(bubble.style.left) || 0, parseFloat(bubble.style.top) || 0, bubble._w || (bubble._w = bubble.offsetWidth), bubble._h || (bubble._h = bubble.offsetHeight), bubble.classList.contains('below')] : (bubble._w = 0, bubble._h = 0, null);
   const by = B && (B[4] ? B[1] : B[1] - B[3] - 10);
   const F = garden && chr.visible && isCozy() && st.watch ? proj(FIG.x, CHRH / 2, FIG.z) : null;
-  const stillOn = !toolArm && st.tut == null && (st.watch || isCozy()) && now - tippT > 6000;
+  const bedPref = PROFILE.bedLbls || 'auto';
+  const stillOn = bedPref === 'off' ? true : bedPref === 'on' ? false : !toolArm && st.tut == null && (st.watch || isCozy()) && now - tippT > 6000;
   // Pass 1: compute coordinates & read any uncached label sizes once
   const plans = lbls.map((el, n) => {
     const b = BEDS[n]; if (!garden || !b) return null;

@@ -89,7 +89,17 @@ const CONS = {
 };
 const PWR0 = () => ({ order: ['vork', 'drip', 'pump', 'robo', 'fountain', 'lights', 'lamp'], on: { vork: true, drip: false, pump: true, robo: true, fountain: true, lights: true, lamp: false }, lights: { a: 'dach:kl', b: 'dach:kr', col: 'warm', timer: true } });
 // Enden der Lichterkette: 'dach:kl', 'pergola:0', 'mauer:2', 'pfosten:1', 'baum:<id>' oder 'baum' (der nächste). Alte Stände kannten nur where = schuppen | baum.
-const lightEnds = (L) => { const ok = (x) => typeof x === 'string' && /^(dach|pergola|mauer|pfosten|baum)(:[\w-]{1,24})?$/.test(x); return ok(L.a) && ok(L.b) && L.a !== L.b ? { a: L.a, b: L.b } : L.where === 'baum' ? { a: 'dach:kb', b: 'baum' } : { a: 'dach:kl', b: 'dach:kr' }; };
+// Mehrere Punkte (A → B → C …) stehen in pts; a und b halten Anfang und Ende für ältere Prüfungen.
+const lightIdOk = (x) => typeof x === 'string' && /^(dach|pergola|mauer|pfosten|baum)(:[\w-]{1,24})?$/.test(x);
+const lightPts = (L) => {
+  if (Array.isArray(L.pts) && L.pts.length >= 2) {
+    const clean = [];
+    for (const x of L.pts.slice(0, 6)) { if (!lightIdOk(x)) break; if (clean[clean.length - 1] !== x) clean.push(x); }
+    if (clean.length >= 2) return clean;
+  }
+  return null;
+};
+const lightEnds = (L) => { const p = lightPts(L); if (p) return { a: p[0], b: p[p.length - 1], pts: p }; return lightIdOk(L.a) && lightIdOk(L.b) && L.a !== L.b ? { a: L.a, b: L.b } : L.where === 'baum' ? { a: 'dach:kb', b: 'baum' } : { a: 'dach:kl', b: 'dach:kr' }; };
 const sanPower = (o) => {
   const d = PWR0(); if (!o || typeof o !== 'object') return d;
   const ord = Array.isArray(o.order) ? o.order.filter((k, i, a) => CONS[k] && a.indexOf(k) === i) : []; Object.keys(CONS).forEach((k) => { if (!ord.includes(k)) ord.push(k); });

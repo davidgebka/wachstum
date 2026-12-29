@@ -71,7 +71,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
     const stp = box.querySelector('[data-b=stop]'); if (stp) stp.onclick = () => { CMD.buildStop(); kit = JSON.parse(JSON.stringify(kitOf())); redraw(); opts(el); };
   };
   const loop = (t) => { if (!R2) return; const a = amHaus() ? 0.5 * Math.sin(t / 4000) - 0.6 : t / 6000; /* die Veranda hat keine Rückseite */ cam2.position.set(0.2 + Math.sin(a + 0.6) * 4.8, 2.4, Math.cos(a + 0.6) * 4.8); cam2.lookAt(0.2, 0.7, 0); R2.render(sc, cam2); raf = requestAnimationFrame(loop); };
-  modal('<div class="kicker">' + SHN().n + '-Baukasten</div><h2 id="dlgT">' + SHN().n + ' gestalten</h2>'
+  modal('<h2 id="dlgT">' + SHN().n + ' gestalten</h2>'
     + '<div class="chrEd"><div class="chrStage"><canvas id="shedPrev" width="500" height="440" aria-label="Vorschau: ' + SHN().n + '"></canvas></div>'
     + '<div class="chrSet">' + seg('kitTabs', KT, tab) + '<div id="kitOpts"></div></div></div>'
     + '<div class="note" id="kitInfo"></div><div id="kitPlan"></div><div class="note">' + (GIBT.speicher ? 'Für die Tonne zählt die Grundfläche des Daches, nicht seine Neigung. Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf. ' : '') + 'Fundament und Mauern brauchen frostfreie Tage, Dach, ' + (gabEs('solar') ? 'Module ' : '') + 'und Farbe trockene; die Figur schafft einen Schritt-Tag am Tag, mit Werkzeugwand und Werkbank mehr.</div>',

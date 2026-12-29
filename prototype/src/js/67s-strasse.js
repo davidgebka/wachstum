@@ -151,8 +151,53 @@ const stoopTick = (t) => {
     STOOP.rufT = t + 18000 + Math.random() * 14000;
   }
 };
+// ---- Nachbarn am Zaun (ohne Straße/Kanal, z. B. Süddeutschland, Ligurien, Tōhoku, Südisland) ----
+const ZAUNGAST = { da: false, nb: null, tag: -1, wunsch: false, m: null, tex: {}, bas: null, ch: null, rufT: 0, x: 0, z: 0 };
+const zaunGastOrt = (atFence) => {
+  const L = typeof LAWN !== 'undefined' ? LAWN : { w: GARD.lawn.w, z: -0.2 }, x0 = -L.w / 2;
+  if (GEL.umgebung === 'bahn') return atFence ? { x: x0 - 0.58, z: L.z + 0.35 } : { x: x0 - 0.85, z: L.z - 0.1 };
+  return { x: x0 - 0.62, z: L.z + 0.25 };
+};
+const zaunGastWeg = () => {
+  ZAUNGAST.da = false; ZAUNGAST.nb = null; ZAUNGAST.wunsch = false;
+  if (ZAUNGAST.m) ZAUNGAST.m.visible = false;
+  Object.values(ZAUNGAST.tex || {}).forEach((x) => x.dispose());
+  ZAUNGAST.tex = {};
+};
+const zaunGastTick = (t) => {
+  if (STR || KAN || !nbListe().length || st.roots || eveL) { if (ZAUNGAST.da || (ZAUNGAST.m && ZAUNGAST.m.visible)) zaunGastWeg(); return; }
+  const wu = nbWunsch(), frei = nbListe().filter((q) => nbDa(q) || nbSt(q.id).w);
+  if (!frei.length) { if (ZAUNGAST.da) zaunGastWeg(); return; }
+  const std = typeof st.hour === 'number' ? st.hour : 12;
+  const tag = st.year * 400 + Math.floor(st.day);
+  const rain = !!(wxNow && wxNow.rain > 0.35);
+  // Wer einen Wunsch hat, steht tagsüber verlässlich am Zaun; sonst schaut abwechselnd jemand im Nachbargarten vorbei
+  const nb = wu && frei.includes(wu.q) ? wu.q : (std >= 8 && std < 20 && !rain ? frei[Math.floor(tag) % frei.length] : null);
+  const da = !!nb && (wu && nb === wu.q ? (std >= 7 && std < 21) : true);
+  if (!da) { if (ZAUNGAST.da) zaunGastWeg(); return; }
+  const isWunsch = !!(wu && wu.q === nb);
+  if (!ZAUNGAST.m) ZAUNGAST.m = mkFlat(1, 1);
+  if (ZAUNGAST.nb !== nb || ZAUNGAST.tag !== tag || ZAUNGAST.wunsch !== isWunsch) {
+    Object.values(ZAUNGAST.tex).forEach((x) => x.dispose());
+    ZAUNGAST.tex = {};
+    ZAUNGAST.nb = nb; ZAUNGAST.tag = tag; ZAUNGAST.wunsch = isWunsch;
+    ZAUNGAST.bas = nbChr(nb); ZAUNGAST.ch = passantKleid({ bas: ZAUNGAST.bas, nb });
+    if (isWunsch) ZAUNGAST.rufT = t + 2600;
+    else ZAUNGAST.rufT = t + 18000 + Math.random() * 14000;
+  }
+  ZAUNGAST.da = true;
+  const ort = zaunGastOrt(isWunsch); ZAUNGAST.x = ort.x; ZAUNGAST.z = ort.z;
+  const cd = camDir(st.az, st.el), flip = cd.z > 0 ? 1 : -1;
+  const f = Math.floor(t / 520) % 2, tex = passantTex(ZAUNGAST, 'idle', f, 'q'), h = CHRH * (nb.klein ? 0.76 : 0.98);
+  ZAUNGAST.m.userData.w = h * CW / CH; ZAUNGAST.m.userData.h = h; ZAUNGAST.m.userData.face = flip;
+  showFlat(ZAUNGAST.m, ort.x, 0, ort.z, tex);
+  if (t > ZAUNGAST.rufT && ZAUNGAST.m.visible) {
+    ruf(ZAUNGAST.m, wahl(isWunsch ? nb.say.wunsch : nbErinnert(nb) || nb.say.gruss), 4200);
+    ZAUNGAST.rufT = t + (isWunsch ? 22000 : 28000) + Math.random() * 14000;
+  }
+};
 const animStrasse = (t, dt) => {
-  schuttTick(); bombTick(); rufTick(t); hydTick(t); if (!STR) { if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick(); wandTick(); autoTick(); festTick(); haubeTick(t); nhTick(t, dt); stoopTick(t);
+  schuttTick(); bombTick(); rufTick(t); hydTick(t); if (!STR) { zaunGastTick(t); if (Object.keys(BRANDS).length) brandTick(); return; } strBau(); brandTick(); wandTick(); autoTick(); festTick(); haubeTick(t); nhTick(t, dt); stoopTick(t);
   const an = !st.roots && !eveL, fest = festVoll(), voll = wxNow && wxNow.rain > 0.6 ? 1 : fest ? PASSANT.fest : PASSANT.max;
   if (an && t > PASSANT.next) { if (PASSANT.L.filter((p) => p.da).length < voll) passantNeu(t); PASSANT.next = t + (fest ? 500 : 2500) + Math.random() * 6500; }
   const cd = camDir(st.az, st.el), rx = cd.z; // Bildrichtung rechts in Weltkoordinaten (x-Anteil)

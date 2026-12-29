@@ -41,8 +41,6 @@ const groundG = new THREE.Group(); scene.add(groundG);
 const LAWN = { x: 0, z: -0.2, w: GARD.lawn.w, d: GARD.lawn.d, r: 0.7 };
 const rrect = (w, d, r) => { const s = new THREE.Shape(), x = -w / 2, y = -d / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d); s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
 const pathMat = STYLE.mat('weg', { color: GRD.path || STYLE.c('weg') }), lawnMats = [lam(GRD.lawn.sum || STYLE.c('rasenSommer')), lam(GRD.lawn.side || STYLE.c('rasenRand'))];
-const letter = (txt) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = STYLE.c('kompassGrund'); g.beginPath(); g.arc(64, 64, 52, 0, 7); g.fill(); g.fillStyle = STYLE.c('kompassSchrift'); g.font = '800 68px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 68); return new THREE.CanvasTexture(c); };
-const letterT = {}; ['N', 'O', 'S', 'W'].forEach((t) => { letterT[t] = new THREE.MeshBasicMaterial({ map: letter(t), transparent: true }); });
 const clearG = (g) => { while (g.children.length) { const o = g.children.pop(); o.traverse((q) => { if (q.geometry) q.geometry.dispose(); }); } };
 const PATHR = []; // Wege in Weltkoordinaten (für die Wiese)
 const buildGround = () => {
@@ -103,11 +101,6 @@ const buildGround = () => {
   }
   TG.fertig();
   groundG.children.forEach((m) => { if (m.userData.own) m.receiveShadow = true; });
-  const x0 = LAWN.x - LAWN.w / 2, x1 = LAWN.x + LAWN.w / 2, z0 = LAWN.z - LAWN.d / 2, z1 = LAWN.z + LAWN.d / 2;
-  // Himmelsrichtungen am Rand, aber nicht unter Beeten, Kompost oder Schuppen: sonst die nächste freie Stelle
-  const hid = (x, z) => imWasser(x, z, 0.2) || BEDS.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.2 && Math.abs(z - b.z) < b.d / 2 + 0.2) || tankNah(x, z, 0.1) || [GARD.heap, GARD.heap2].some((h) => h && Math.abs(x - h.x) < 0.6 && Math.abs(z - h.z) < 0.6) || (amHaus() ? x < gRect().x0 || imBach(x, z, 0.15) : Math.abs(x - GARD.shed.x) < (GARD.shed.rot % 180 ? 0.7 : 1.5) && Math.abs(z - GARD.shed.z) < (GARD.shed.rot % 180 ? 1.5 : 0.7));
-  const spot = (x, z) => { if (!hid(x, z)) return [x, z]; let best = [x, z], bd = 1e9; for (let px = x0 + 0.35; px <= x1 - 0.35; px += 0.1) for (let pz = z0 + 0.35; pz <= z1 - 0.35; pz += 0.1) { const dd = Math.hypot(px - x, pz - z); if (dd < bd && !hid(px, pz)) { bd = dd; best = [px, pz]; } } return best; };
-  [['N', LAWN.x + 0.9, z0 + 0.3], ['O', x1 - 0.35, LAWN.z + 0.07], ['S', LAWN.x, z1 - 0.35], ['W', x0 + 0.35, LAWN.z - 1.7 * fz]].forEach(([t, x, z]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), letterT[t]); m.rotation.x = -Math.PI / 2; const [px, pz] = spot(x, z); m.position.set(px, 0.006, pz); groundG.add(m); });
 };
 // Holz (im flachen Siebdruck-Stil ohne verrauschte Maserung)
 const woodCv = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); [SZC.holzBrett1, SZC.holzBrett2, SZC.holzBrett3].forEach((col, q) => { g.fillStyle = col; g.fillRect(0, q * 43, 512, 43); g.fillStyle = SZC.holzFuge; g.fillRect(0, q * 43 + 41, 512, 2); }); g.strokeStyle = SZC.holzMaser; for (let q = 0; q < 14; q++) { g.beginPath(); const y = 6 + q * 9; g.moveTo(0, y); g.bezierCurveTo(140, y + 4, 300, y - 4, 512, y + 2); g.stroke(); } return c; })();

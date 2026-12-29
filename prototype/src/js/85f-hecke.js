@@ -106,7 +106,7 @@ const hedgeDialog = (side0) => {
     el.querySelectorAll('[data-hk]').forEach((b) => { b.onclick = () => { kind = b.dataset.hk; draw(el); }; });
     el.querySelectorAll('[data-hs]').forEach((b) => { b.onclick = () => { side = b.dataset.hs; draw(el); }; });
   };
-  modal('<div class="kicker">Hecke pflanzen</div><h2 id="dlgT">Welche Hecke, an welcher Seite?</h2><div id="hedgeOpts"></div><div class="btnrow"><button class="btn" data-x="hedgeGo">Pflanzen</button></div>',
+  modal('<h2 id="dlgT">Welche Hecke, an welcher Seite?</h2><div id="hedgeOpts"></div><div class="btnrow"><button class="btn" data-x="hedgeGo">Pflanzen</button></div>',
     (el) => { draw(el); el.querySelector('[data-x=hedgeGo]').onclick = () => { dlgClose = null; dlg.close(); CMD.hedge(side, kind); hedgeK = ''; toast(HEDGE[kind].n + ' im ' + HSIDE[side] + (kind === 'tot' ? ' aufgeschichtet.' : ' gepflanzt.') + (side !== 'N' ? ' ' + hedgeSideTxt(side, kind) : '')); const g = hedgeSeg(side); if (isCozy()) figDo({ x: Math.max(-GARD.lawn.w / 2 + 0.4, Math.min(GARD.lawn.w / 2 - 0.4, (g.ax + g.bx) / 2)), z: Math.max(-0.2 - GARD.lawn.d / 2 + 0.4, Math.min(-0.2 + GARD.lawn.d / 2 - 0.4, (g.az + g.bz) / 2)) }, 'dig', sayV('hedge_plant') || 'Eine Hecke für die Vögel.', heart, 'hedge'); }; });
 };
 ACT.hedgeNew = () => hedgeDialog();

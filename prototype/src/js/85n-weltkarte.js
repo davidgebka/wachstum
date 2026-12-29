@@ -373,7 +373,7 @@ const gartenDialog = (tab) => {
       + '<label class="fld"><span>Name des Gartens</span><input id="gdName" maxlength="40" enterkeyhint="done" value="' + esc(GARD.name || 'Unser Garten') + '"></label>'
       + '<div class="note gdOrt"><b>' + esc(L.n) + '</b>, ' + esc(R ? R.de + ', ' + R.land : REG.n) + '. ' + BEDS.length + (BEDS.length === 1 ? ' Beet' : ' Beete') + ', ' + AREA.toFixed(1).replace('.', ',') + ' m², ' + n + '. Gartenjahr. Der Ort bestimmt Wetter und Jahreszeiten und bleibt, wie er ist. Andere Orte sind eigene Gärten.</div>'
       + '<div class="btnrow"><button class="btn ghost" id="gdBau">Beete und Größe ändern</button></div>';
-  modal('<div class="kicker">' + (t === 'welt' ? 'Alle Gärten' : 'Dein Garten') + '</div><h2 id="dlgT">' + esc(t === 'welt' ? 'Welt & Gärten' : (GARD.name || 'Unser Garten')) + '</h2>' + nav + body, (el) => {
+  modal('<h2 id="dlgT">' + esc(t === 'welt' ? 'Welt & Gärten' : (GARD.name || 'Unser Garten')) + '</h2>' + nav + body, (el) => {
     el.querySelectorAll('[data-gt]').forEach((b) => { b.onclick = () => gartenDialog(b.dataset.gt); });
     if (t === 'welt') {
       gartenGeh(el); el.querySelectorAll('[data-wk]').forEach((b) => { b.onclick = () => weltDialog(b.dataset.wk); });

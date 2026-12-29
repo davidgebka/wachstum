@@ -77,9 +77,20 @@ const animMaeher = (o, t, dt, d, ruhe) => {
   if (RB.st !== 'maeht') { RB.st = 'maeht'; RB.path = []; } if (!RB.path.length) maehZiel(); rbFahr(dt, 0.42);
   if (MEAD.mesh && MEAD.cut) { const now = absDay(); mAround(RB.x, RB.z, 0.3, (q) => { if (MEAD.ok[q] && now - MEAD.cut[q] > 0.4 && !roboWild(MEAD.x0 + (q % MEAD.nx) * MEAD.s, MEAD.z0 + Math.floor(q / MEAD.nx) * MEAD.s)) { MEAD.cut[q] = now; MEAD.dirty = true; } }); }
 };
-const roboAnBeet = (b) => { pcatGo(RB, b.x + (Math.random() - 0.5) * b.w * 0.5, b.z + b.d / 2 + 0.35); };
+const roboAnBeet = (b) => {
+  if (!b) return false;
+  const spots = [
+    [b.x + (Math.random() - 0.5) * b.w * 0.5, b.z + b.d / 2 + 0.35],
+    [b.x, b.z - b.d / 2 - 0.35],
+    [b.x - b.w / 2 - 0.35, b.z],
+    [b.x + b.w / 2 + 0.35, b.z]
+  ];
+  for (const [tx, tz] of spots) { if (pcatGo(RB, tx, tz) && RB.path.length) return true; }
+  return false;
+};
 const animHelfer = (o, t, dt, d, ruhe) => {
   if (ruhe || !roboWach(d)) { RB.job = null; roboHeim(o); rbFahr(dt, 0.6); return; }
+  if (!RB.figT) RB.figT = t;
   if (RB.st === 'gruss') { RB.path = []; if (t > RB.heartT) { RB.heartT = t + 800; popAt(RB.x, 1 + RB.hoch * 0.6, RB.z, heartSm); } if (t - RB.t0 > 3600) RB.st = 'da'; return; }
   if (RB.job) { // zum Beet: gießen oder Bescheid sagen
     const b = BEDS.find((q) => q.id === RB.job.b); if (!b) { RB.job = null; return; }
@@ -87,17 +98,28 @@ const animHelfer = (o, t, dt, d, ruhe) => {
     if (!RB.t0) RB.t0 = t; RB.ry += (Math.atan2(b.x - RB.x, b.z - RB.z) - RB.ry) * Math.min(1, dt * 5); if (t > RB.popT) { RB.popT = t + 900; popAt(RB.x, 0.95 + RB.hoch * 0.6, RB.z, RB.job.ico); } if (t - RB.t0 > 6000) { RB.job = null; RB.st = 'da'; } return;
   }
   if (o.art === 'ruhig') { roboHeim(o); rbFahr(dt, 0.6); return; }
-  if (o.art === 'beete') { if (rbFahr(dt, 0.6)) return; if (t > RB.next) { RB.next = t + 14000 + Math.random() * 9000; const M = roboMeldung(d), L = M.durst.concat(M.reif), b = L.length && Math.random() < 0.7 ? L[Math.floor(Math.random() * L.length)] : BEDS[Math.floor(Math.random() * BEDS.length)]; RB.st = 'da'; roboAnBeet(b); } return; }
+  if (o.art === 'beete') { if (rbFahr(dt, 0.6)) return; if (t > RB.next) { RB.next = t + 10000 + Math.random() * 8000; const M = roboMeldung(d), L = M.durst.concat(M.reif), b = L.length && Math.random() < 0.7 ? L[Math.floor(Math.random() * L.length)] : BEDS[Math.floor(Math.random() * BEDS.length)]; RB.st = 'da'; roboAnBeet(b); } return; }
   if (FIG.path.length || FIG.act) RB.figT = t; const w = Math.hypot(FIG.x - RB.x, FIG.z - RB.z);
-  if (!chr.visible || t - RB.figT > 25000) { roboHeim(o); rbFahr(dt, 0.6); return; }
+  if (!chr.visible) { roboHeim(o); rbFahr(dt, 0.6); return; }
+  // Steht die Figur länger still, schaut der Helfer zwischendurch nach einem Beet statt an der Station stehen zu bleiben
+  if (t - RB.figT > 20000) {
+    if (rbFahr(dt, 0.6)) return;
+    if (t > RB.next) {
+      RB.next = t + 12000 + Math.random() * 9000;
+      const M = roboMeldung(d), L = M.durst.concat(M.reif);
+      const b = L.length && Math.random() < 0.7 ? L[Math.floor(Math.random() * L.length)] : BEDS[Math.floor(Math.random() * BEDS.length)];
+      RB.st = 'da'; roboAnBeet(b);
+    }
+    return;
+  }
   if (w > 1.5 && t > RB.next) { RB.next = t + 900; const L = w || 1; RB.st = 'da'; pcatGo(RB, FIG.x + (RB.x - FIG.x) / L * 0.9, FIG.z + (RB.z - FIG.z) / L * 0.9); }
   if (w < 0.8) RB.path = []; rbFahr(dt, w > 3 ? 1.1 : 0.75);
 };
 const animRobo = (t, dt) => {
   const o = GARD.robo, B = GARD.build && GARD.build.k === 'robo' ? GARD.build.robo : null, w = o || B, sig = w ? JSON.stringify([w.k, w.c, w.x, w.z, !o, w.f]) : '';
-  if (sig !== RB.sig) { RB.sig = sig; const alt = RB.G && o ? [RB.x, RB.z] : null; roboWeg(); if (w) { RB.S = roboStation(w.k, w.c, !o); RB.S.position.set(w.x, terraceY(w.x, w.z), w.z); scene.add(RB.S); } if (o) { RB.G = roboModell(o.k, o.c, o.f); scene.add(RB.G); [RB.x, RB.z] = alt || [o.x, o.z]; RB.path = []; RB.st = 'da'; } }
+  if (sig !== RB.sig) { RB.sig = sig; const alt = RB.G && o ? [RB.x, RB.z] : null; roboWeg(); if (w) { RB.S = roboStation(w.k, w.c, !o); RB.S.position.set(w.x, terraceY(w.x, w.z), w.z); scene.add(RB.S); } if (o) { RB.G = roboModell(o.k, o.c, o.f); scene.add(RB.G); [RB.x, RB.z] = alt || [o.x, o.z]; RB.path = []; RB.st = 'da'; RB.figT = t; } }
   if (RB.S) RB.S.visible = !st.roots; if (!RB.G) return; RB.G.visible = !st.roots; if (st.roots) return;
-  const d = Math.floor(st.day), wach = roboWach(d), schnell = !isCozy() || st.speed >= 0.9 || !!czSkip || REDUCE;
+  const d = Math.floor(st.day), wach = roboWach(d), schnell = !isCozy() || st.speed > 1.5 || !!czSkip || REDUCE;
   if (schnell) { RB.x = o.x; RB.z = o.z; RB.path = []; RB.st = 'heim'; RB.job = null; } else (o.k === 'maeher' ? animMaeher : animHelfer)(o, t, Math.min(0.1, dt), d, !!treePlace);
   if (RB.st === 'heim') { const q = Math.atan2(Math.sin(-RB.ry), Math.cos(-RB.ry)); RB.ry += q * Math.min(1, schnell ? 1 : dt * 3); }
   const T = RB.G.userData.T; RB.G.position.set(RB.x, terraceY(RB.x, RB.z) + (Math.hypot(RB.x - o.x, RB.z - o.z) < 0.3 ? 0.03 : 0), RB.z); RB.G.rotation.y = RB.ry; roboLeben(o, T, t, dt, wach);

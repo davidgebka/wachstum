@@ -49,7 +49,7 @@ const applyRot = (map) => {
 };
 ACT.rot = () => {
   const thisY = st.day < seas('fruchtfolgeBis') && BEDS.some((b) => b.cells.some((c) => (HIST[cellKey(c)] || []).some((e) => e[0] === st.year - 1))), R = rotPlan(!thisY);
-  let h = '<div class="kicker">Fruchtfolge · ' + (thisY ? 'Plan für ' + R.y : 'Vorschlag für ' + R.y) + '</div><h2 id="dlgT">Fruchtfolge-Assistent</h2>';
+  let h = '<div class="kicker">' + (thisY ? 'Plan für ' + R.y : 'Vorschlag für ' + R.y) + '</div><h2 id="dlgT">Fruchtfolge-Assistent</h2>';
   h += '<div class="note">Starkzehrer, dann Mittelzehrer, dann Schwachzehrer; danach Kompost und wieder von vorn. Dabei bleibt jede Familie so lange vom Feld weg, wie es Krankheiten im Boden verlangen (' + (gabEs('kult:K') ? 'Kohl 4 Jahre, ' : '') + 'Nachtschatten 3, …).' + ok('belegt') + '</div>';
   if (!R.rows.length) { modal(h + '<div class="note">Kein Beet zum Drehen: mehrjährige Beete bleiben stehen.</div>'); return; }
   h += '<div class="rotW" tabindex="0" role="region" aria-label="Fruchtfolge der nächsten vier Jahre"><table class="shop rot"><thead><tr><th>Beet</th>' + R.rows[0].yrs.map((e) => '<th>' + jahrT(e.y) + '</th>').join('') + '</tr></thead><tbody>';

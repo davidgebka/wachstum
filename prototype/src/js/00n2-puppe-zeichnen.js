@@ -1019,8 +1019,12 @@ const NATIV_PUP = (() => {
           }
           g.fillStyle = c.top === 'winter' ? P.leather : c.skin; g.beginPath(); g.ellipse(0, 40.5, 5.2, 6, 0, 0, Math.PI * 2); g.fill();
         } else {
+          const bareTop = !!(PUP_KAT.top.get(c.top) || {}).haut;
           g.fillStyle = c.skin;
-          g.beginPath(); g.moveTo(-5.2, 11); g.lineTo(5.2, 11); g.lineTo(4.8, 40);
+          g.beginPath();
+          if (bareTop) { g.arc(0, -1, 5.8, Math.PI, 0, false); g.lineTo(5.2, 11); }
+          else { g.moveTo(-5.2, 11); g.lineTo(5.2, 11); }
+          g.lineTo(4.8, 40);
           if (sd < 0) { g.quadraticCurveTo(7.8, 43, 6.2, 47); g.quadraticCurveTo(3.2, 47.5, 2.2, 44.5); g.quadraticCurveTo(0, 51, -4.5, 48.5); g.quadraticCurveTo(-7.5, 45, -5.2, 38); }
           else { g.quadraticCurveTo(7.5, 45, 4.5, 48.5); g.quadraticCurveTo(0, 51, -2.2, 44.5); g.quadraticCurveTo(-3.2, 47.5, -6.2, 47); g.quadraticCurveTo(-7.8, 43, -4.8, 40); }
           g.closePath(); g.fill();
@@ -1171,21 +1175,19 @@ const NATIV_PUP = (() => {
       g.restore();
 
       // Sauber sitzende Kurzärmel (schneiden nicht über den Körper; Muster folgt dem Armwinkel)
-      if (!isLong) {
-        const bareTop = !!(PUP_KAT.top.get(c.top) || {}).haut;
+      const bareTopSlv = !!(PUP_KAT.top.get(c.top) || {}).haut;
+      if (!isLong && !bareTopSlv) {
         [-1, 1].forEach((sd, idx) => {
           const sx = armX[idx] + (sd < 0 ? -0.4 : 0.4), tilt = sd < 0 ? 0.2 : -0.2;
           g.save(); g.translate(sx, ty + 13.5); g.rotate(tilt);
           g.beginPath(); g.moveTo(-6.2, -9.2); g.quadraticCurveTo(0, -11.4, 6.4, -8.8);
           g.quadraticCurveTo(8.4, 0.5, 7.6, 8.8); g.quadraticCurveTo(0, 10.6, -7.6, 8.8);
           g.quadraticCurveTo(-8.4, 0.5, -6.2, -9.2); g.closePath();
-          g.fillStyle = bareTop ? c.skin : c.topCol; g.fill();
-          if (!bareTop) {
-            g.save(); g.clip();
-            if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = -6.5; y < 10; y += 7.2) g.fillRect(-12, y, 24, 3.0); }
-            else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = -6.5; y < 10; y += 7.5) g.fillRect(-12, y, 24, 2.8); }
-            g.restore();
-          }
+          g.fillStyle = c.topCol; g.fill();
+          g.save(); g.clip();
+          if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = -6.5; y < 10; y += 7.2) g.fillRect(-12, y, 24, 3.0); }
+          else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = -6.5; y < 10; y += 7.5) g.fillRect(-12, y, 24, 2.8); }
+          g.restore();
           g.restore();
         });
       }
@@ -1433,16 +1435,22 @@ const NATIV_PUP = (() => {
       } else {
         const bareTop = !!(PUP_KAT.top.get(c.top) || {}).haut;
         g.fillStyle = c.skin;
-        g.beginPath(); g.moveTo(-4.5, 13); g.lineTo(4.5, 13); g.lineTo(5.5, 45); g.quadraticCurveTo(5.5, 53, 1, 54); g.quadraticCurveTo(-4, 53, -5.5, 46); g.quadraticCurveTo(-8.5, 43, -6, 40); g.lineTo(-4.5, 13); g.closePath(); g.fill();
-        g.save();
-        g.beginPath(); g.moveTo(-6.2, -2); g.quadraticCurveTo(0.5, -4.5, 7.2, -0.5); g.quadraticCurveTo(9.0, 7.5, 7.6, 15.5); g.quadraticCurveTo(0.5, 17.5, -6.6, 15.0); g.quadraticCurveTo(-8.2, 7.5, -6.2, -2); g.closePath();
-        g.fillStyle = bareTop ? c.skin : c.topCol; g.fill();
+        g.beginPath();
+        if (bareTop) { g.arc(0.2, 3, 5.4, Math.PI, 0, false); g.lineTo(4.5, 13); }
+        else { g.moveTo(-4.5, 13); g.lineTo(4.5, 13); }
+        g.lineTo(5.5, 45); g.quadraticCurveTo(5.5, 53, 1, 54); g.quadraticCurveTo(-4, 53, -5.5, 46); g.quadraticCurveTo(-8.5, 43, -6, 40);
+        if (bareTop) g.lineTo(-5.2, 3);
+        else g.lineTo(-4.5, 13);
+        g.closePath(); g.fill();
         if (!bareTop) {
+          g.save();
+          g.beginPath(); g.moveTo(-6.2, -2); g.quadraticCurveTo(0.5, -4.5, 7.2, -0.5); g.quadraticCurveTo(9.0, 7.5, 7.6, 15.5); g.quadraticCurveTo(0.5, 17.5, -6.6, 15.0); g.quadraticCurveTo(-8.2, 7.5, -6.2, -2); g.closePath();
+          g.fillStyle = c.topCol; g.fill();
           g.clip();
           if (c.pattern === 'streifen') { g.fillStyle = P.yellow; for (let y = 1; y < 16; y += 7.2) g.fillRect(-10, y, 20, 3.0); }
           else if (c.pattern === 'karo') { g.fillStyle = 'rgba(255,250,240,0.3)'; for (let y = 1; y < 16; y += 7.5) g.fillRect(-10, y, 20, 2.8); }
+          g.restore();
         }
-        g.restore();
       }
       g.restore();
     }

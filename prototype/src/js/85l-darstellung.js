@@ -57,6 +57,9 @@ const darstHtml = () => {
     return '<label class="dsEditSw" title="' + esc(tip) + '"><input type="color" data-i="' + i + '" value="' + esc(cur) + '"><span>' + esc(cur.toUpperCase()) + '</span></label>';
   }).join('');
   return '<h2 id="dlgT">Darstellung</h2><div class="dsMenu">'
+    + '<h3>Beetschilder</h3><div class="cseg" id="dsBedLbls" role="group" aria-label="Beetschilder">'
+    + [['auto', 'Automatisch'], ['on', 'Immer zeigen'], ['off', 'Aus']].map(([v, t]) => '<button type="button" data-v="' + v + '" aria-pressed="' + ((PROFILE.bedLbls || 'auto') === v) + '">' + t + '</button>').join('')
+    + '</div><p class="dsHint">Automatisch blendet die Namen beim Beobachten nach ein paar Sekunden aus; reife Beete zeigen weiter den Korb.</p>'
     + '<h3>Bild</h3><div class="cseg" id="dsBild" role="group" aria-label="Bild"><button type="button" data-v="" aria-pressed="' + !STYLE.abstrakt + '">Darstellend</button><button type="button" data-v="abstrakt" aria-pressed="' + STYLE.abstrakt + '">Abstrakt</button></div>'
     + '<p class="dsHint">Abstrakt zeigt den Garten in sechs Druckfarben, ohne Zwischentöne und mit farbigem Rasen.</p>'
     + '<h3>Farbpalette</h3><div class="dsPalGrid" id="dsPal" role="group" aria-label="Farbpalette wählen">' + cards + '</div>'
@@ -74,6 +77,9 @@ const applyA11y = () => {
   document.body.classList.toggle('ruhig', !!PROFILE.ruhig);
   document.body.classList.toggle('grossText', !!PROFILE.grossText);
   document.body.classList.toggle('cbPat', !!PROFILE.cbPat);
+  document.body.classList.toggle('bedLblAn', PROFILE.bedLbls === 'on');
+  document.body.classList.toggle('bedLblAus', PROFILE.bedLbls === 'off');
+  if (typeof THAUS !== 'undefined') document.body.classList.toggle('thEpaper', !!THAUS);
 };
 applyA11y();
 ACT.darst = () => modal(darstHtml(), (el) => {
@@ -81,6 +87,14 @@ ACT.darst = () => modal(darstHtml(), (el) => {
   let draftN = STYLE.paletteMaxN || 0;
   const gb = el.querySelector('#dsGoBequem'); if (gb) gb.onclick = () => { zuDlg(); ACT.bequem(); };
   bindBequem(el);
+  el.querySelectorAll('#dsBedLbls button').forEach((b) => {
+    b.onclick = () => {
+      PROFILE.bedLbls = b.dataset.v;
+      el.querySelectorAll('#dsBedLbls button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      applyA11y();
+      save();
+    };
+  });
   el.querySelectorAll('#dsBild button').forEach((b) => { b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') darstNeu(() => { if (b.dataset.v) localStorage.setItem('wachstum-bild', b.dataset.v); else localStorage.removeItem('wachstum-bild'); }); }; });
   el.querySelectorAll('#dsPal button').forEach((b) => {
     b.onclick = () => {

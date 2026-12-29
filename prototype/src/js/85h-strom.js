@@ -17,7 +17,7 @@ const consDa = (k) => (kabelDa() ? k === 'lights' : k === 'pump' ? !!(GARD.ups &
 const consTxt = (k) => (k === 'robo' && GARD.robo ? { n: ROBO[GARD.robo.k].n + ' ' + esc(GARD.robo.n), t: ROBO[GARD.robo.k].strom } : CONS[k]);
 const consSpaeter = () => { const l = [upFrei('pump') && !consDa('pump') && 'eine Pumpe an der Regentonne (Ausbau ' + SHN().am + ')', !consDa('fountain') && 'ein Springbrunnen, sobald es einen Teich gibt', upFrei('bench') && !consDa('lamp') && 'eine Lampe an der Werkbank (Ausbau ' + SHN().am + ')'].filter(Boolean); return l.length ? '<div class="note">Später möglich: ' + l.join(', ') + '.</div>' : ''; };
 // Zeilen, die Dach und Hausanschluss gemeinsam haben
-const lichtZeilen = (pw) => '<h3>Lichterkette</h3><div class="note">Eine Kette spannt sich zwischen zwei Punkten (z. B. Hütte, Baum oder Pfosten). Über „Umhängen“ wählst du Anfang und Ende neu.</div><div class="chrRow"><span>Ort</span><div class="chrOpts"><span style="align-self:center">' + (() => { const [a, b] = lightsAnker(pw.lights); return (a.n === b.n ? a.n : a.n + ' bis ' + b.n) + ', ' + a.p.distanceTo(b.p).toFixed(1).replace('.', ',') + ' m'; })() + '</span><button class="chipb" data-pw="ort">Umhängen</button></div></div>'
+const lichtZeilen = (pw) => '<h3>Lichterkette</h3><div class="note">Eine Kette lässt sich über zwei oder mehrere Punkte spannen (z. B. Hütte → Baum → Pfosten). Über „Umhängen“ wählst du bis zu 6 Punkte.</div><div class="chrRow"><span>Ort</span><div class="chrOpts"><span style="align-self:center">' + (() => { const list = lightsAnker(pw.lights); const len = list.slice(1).reduce((s, q, i) => s + list[i].p.distanceTo(q.p), 0); const nm = list.length === 2 ? (list[0].n === list[1].n ? list[0].n : list[0].n + ' bis ' + list[1].n) : list.map((q) => q.n).join(' → '); return nm + ', ' + len.toFixed(1).replace('.', ',') + ' m'; })() + '</span><button class="chipb" data-pw="ort">Umhängen</button></div></div>'
   + '<div class="chrRow"><span>Licht</span><div class="chrOpts">' + [['warm', 'warmweiß'], ['kalt', 'kaltweiß'], ['bunt', 'bunt']].map(([v, t]) => '<button class="chipb" data-lc="' + v + '" aria-pressed="' + (pw.lights.col === v) + '">' + t + '</button>').join('') + '</div></div>'
   + '<label class="chrRow chrWet"><input type="checkbox" id="pwrTimer"' + (pw.lights.timer ? ' checked' : '') + '><span>Zeitschaltuhr: aus um 22 Uhr. Ohne sie leuchtet die Kette ' + (netz() ? 'die ganze Nacht' : ', bis der Akku leer ist,') + ' und lockt Nachtfalter weg von den Blüten.</span></label>'
   + (() => { let s = 0; for (let d = 150; d <= 250; d++) s += mothLoss(d); const ml = s / 101; return '<div class="note">' + (pw.on.lights && ml > 0.01 ? 'Nachtfalter fliegen zum Licht statt zu den Blüten: Kürbis, Gurken und Erdbeeren werden im Sommer um etwa ' + Math.max(1, Math.round(NIGHTP * ml * 100)) + ' % schlechter bestäubt.' : 'Die Nachtfalter bleiben bei den Blüten.') + '</div>'; })()
@@ -115,7 +115,7 @@ const LCOL = { warm: [MOESC.lichtWarm], kalt: [MOESC.lichtKalt], bunt: [MOESC.li
 let lightsKey = '';
 // Ankerpunkte aus REG.anker (Etappe F4b, R2-4.6): Schuppendach, Bäume, Pergola, Mauer und Pfosten am Rasenrand. id wie in sanPower (28-schuppen.js).
 // Eine Kette ist 1,2 m bis LMAX lang, je Ort höchstens so lang wie im Paket; der Durchhang folgt der Länge und bleibt unter 45 cm.
-const LMAX = 9, LMIN = 1.2, PFOSTENH = 2.3;
+const LMAX = 14, LMIN = 1.2, PFOSTENH = 2.3, LCHAIN_MAX = 6;
 const ankerListe = () => {
   const out = [], add = (k, id, n, p, max) => out.push({ k, id: k + ':' + id, n, p, max: max || LMAX }), L = GARD.lawn, V = (x, y, z) => new THREE.Vector3(x, y, z);
   (REG.anker || [{ k: 'dach' }]).filter((a) => GIBT.huette || a.k !== 'dach').forEach(({ k, max }) => {
@@ -133,44 +133,94 @@ const ankerListe = () => {
   return out;
 };
 const ankerWeit = (a, b) => a.p.distanceTo(b.p), ankerOk = (a, b) => a.id !== b.id && ankerWeit(a, b) >= LMIN && ankerWeit(a, b) <= Math.min(a.max, b.max);
-// Enden der Kette; fehlt eins (Baum gefällt, Pfosten verbaut), hängt sie wieder vorn am Schuppendach
+// Enden der Kette (oder ganze Kette A → B → C …); fehlt eins (Baum gefällt, Pfosten verbaut), hängt sie wieder vorn am Schuppendach
 const lightsAnker = (L) => {
   const E = lightEnds(L), all = ankerListe(), kb = { k: 'dach', id: 'dach:kb', n: SHN().dach, p: shedPt('kb') }, find = (id) => (id === 'dach:kb' ? kb : all.find((x) => x.id === id));
+  if (Array.isArray(E.pts) && E.pts.length >= 2) {
+    const resolved = [];
+    for (const id of E.pts) {
+      const q = id === 'baum' && resolved.length ? all.filter((x) => x.k === 'baum').sort((p, r) => ankerWeit(resolved[resolved.length - 1], p) - ankerWeit(resolved[resolved.length - 1], r))[0] : find(id);
+      if (q && resolved[resolved.length - 1] !== q) resolved.push(q);
+    }
+    if (resolved.length >= 2) return resolved;
+  }
   let a = find(E.a), b = E.b === 'baum' && a ? all.filter((x) => x.k === 'baum').sort((p, q) => ankerWeit(a, p) - ankerWeit(a, q))[0] : find(E.b);
   if (!GIBT.huette && (!a || !b || a === b || a === kb || b === kb)) { a = null; for (const p of all) { b = all.find((q) => ankerOk(p, q)); if (b) { a = p; break; } } }
   if (!a || !b || a === b) { a = { k: 'dach', n: SHN().dach, p: shedPt('kl') }; b = { k: 'dach', n: SHN().dach, p: shedPt('kr') }; }
   return [a, b];
 };
 const lightsSag = (a, b) => Math.min(0.45, 0.04 + 0.05 * a.p.distanceTo(b.p));
-const lightsPath = (L) => { const [a, b] = lightsAnker(L); return [a.p, b.p, lightsSag(a, b)]; };
+const lightsPath = (L) => { const list = lightsAnker(L), a = list[0], b = list[list.length - 1]; return [a.p, b.p, lightsSag(a, b)]; };
 const lightsPts = (a, b, sag) => { const n = Math.max(8, Math.round(a.distanceTo(b) / 0.09)), pts = []; for (let i = 0; i <= n; i++) { const u = i / n, p = a.clone().lerp(b, u); p.y -= sag * 4 * u * (1 - u); pts.push(p); } return pts; };
 const lightPole = (p) => { const y = terraceY(p.x, p.z), h = p.y - y, m = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, h, 7), lam(STYLE.topf.holz)); m.position.set(p.x, y + h / 2, p.z); m.castShadow = true; return m; };
-// Aufhängen: beide Enden im Garten antippen, die Vorschau zeigt Verlauf und Länge, erst „Hier aufhängen“ übernimmt sie. Nutzt die Platzwahl aus 84b-baumplatz.js.
+// Aufhängen: zwei oder mehr Punkte (A → B → C …) im Garten antippen, die Vorschau zeigt Verlauf und Länge, erst „Hier aufhängen“ übernimmt sie.
 const ankM = { frei: new THREE.MeshBasicMaterial({ color: SZPC.platzOk, depthTest: false }), wahl: new THREE.MeshBasicMaterial({ color: SZPC.platzRot, depthTest: false }), rand: new THREE.MeshBasicMaterial({ color: SZPC.platzRand, depthTest: false }) };
 const ankG = new THREE.SphereGeometry(1, 14, 10);
 const lightsPlaceStart = () => {
-  const all = ankerListe(); let von = null; const jetzt = lightsAnker(pwrOf().lights).map((q) => all.find((x) => x.id === q.id));
-  // Vorschlag: wie sie zuletzt hing, sonst das erste passende Paar
-  let vor = jetzt[0] && jetzt[1] && ankerOk(jetzt[0], jetzt[1]) ? jetzt : null; if (!vor) for (const x of all) { const y = all.find((q) => ankerOk(x, q)); if (y) { vor = [x, y]; break; } }
+  const all = ankerListe(); const jetzt = lightsAnker(pwrOf().lights).map((q) => all.find((x) => x.id === q.id)).filter(Boolean);
+  let chain = [];
+  let vor = jetzt.length >= 2 && jetzt.slice(1).every((q, i) => ankerOk(jetzt[i], q)) ? jetzt : null;
+  if (!vor) for (const x of all) { const y = all.find((q) => ankerOk(x, q)); if (y) { vor = [x, y]; break; } }
+  let istVorschlag = !!vor;
+  if (vor) chain = vor.slice();
   goGarden(); animTo({ tx: 0, tz: LAWN.z, ty: 0.6, el: 38, ppm: fitGarden() * 0.9 }, 650); // ganzer Garten im Bild, damit alle Punkte zu sehen sind
-  const waehlbar = () => (von && !(treePlace && treePlace.pick) /* steht ein Paar, beginnt der nächste Tipp neu */ ? all.filter((x) => x === von || ankerOk(von, x)) : all.filter((x) => all.some((y) => ankerOk(x, y))));
-  if (vor) von = vor[0];
-  treePlace = { pick: vor ? { a: vor[0], b: vor[1] } : null, gen: {
+  const lastOf = () => (chain.length ? chain[chain.length - 1] : null);
+  const waehlbar = () => {
+    const von = lastOf();
+    if (!von || istVorschlag) return all.filter((x) => all.some((y) => ankerOk(x, y)));
+    if (chain.length >= LCHAIN_MAX) return [von];
+    return all.filter((x) => x === von || ankerOk(von, x));
+  };
+  const chainLen = (L) => L.slice(1).reduce((s, q, i) => s + ankerWeit(L[i], q), 0);
+  treePlace = { pick: vor ? { list: vor.slice() } : null, gen: {
     go: 'Hier aufhängen',
-    text: (p) => (p ? p.a.n + ' bis ' + p.b.n + ', ' + ankerWeit(p.a, p.b).toFixed(1).replace('.', ',') + ' m' : von ? 'Zweiten Punkt antippen' : 'Lichterkette: ersten Punkt antippen'),
+    text: (p) => {
+      if (p && p.list && p.list.length >= 2) {
+        const len = chainLen(p.list).toFixed(1).replace('.', ',');
+        return p.list.length === 2 ? p.list[0].n + ' bis ' + p.list[1].n + ', ' + len + ' m' : p.list.map((q) => q.n).join(' → ') + ', ' + len + ' m';
+      }
+      return chain.length === 1 ? 'Zweiten Punkt antippen' : 'Lichterkette: ersten Punkt antippen';
+    },
     tap: (x, y) => {
       const best = waehlbar().map((q) => { const s = proj(q.p.x, q.p.y, q.p.z); return { q, d: Math.hypot(s[0] - x, s[1] - y) }; }).sort((a, b) => a.d - b.d)[0];
-      if (!best || best.d > 36) { toast(von ? 'Tippe einen der grünen Punkte an. Weiter weg reicht die Kette nicht.' : 'Tippe einen der grünen Punkte an.'); return; }
-      if (!von || treePlace.pick) { von = best.q; treePlace.pick = null; } else if (best.q === von) von = null; else treePlace.pick = { a: von, b: best.q };
+      if (!best || best.d > 36) { toast(chain.length ? 'Tippe einen der grünen Punkte an. Weiter weg reicht die Kette nicht.' : 'Tippe einen der grünen Punkte an.'); return; }
+      if (istVorschlag) {
+        istVorschlag = false;
+        chain = [best.q];
+        treePlace.pick = null;
+      } else if (!chain.length) {
+        chain = [best.q];
+        treePlace.pick = null;
+      } else if (best.q === lastOf()) {
+        chain.pop();
+        treePlace.pick = chain.length >= 2 ? { list: chain.slice() } : null;
+      } else if (chain.length < LCHAIN_MAX) {
+        chain.push(best.q);
+        treePlace.pick = { list: chain.slice() };
+      }
       tpBuild(); tpBar();
     },
     draw: (g, p) => {
-      waehlbar().forEach((q) => { const an = q === von || (p && q === p.b); [[ankM.rand, 0.1, 5], [an ? ankM.wahl : ankM.frei, 0.07, 6]].forEach(([mt, r, o]) => { const m = new THREE.Mesh(ankG, mt); m.scale.setScalar(r * (an ? 1.3 : 1)); m.position.copy(q.p); m.renderOrder = o; g.add(m); }); if (q.k === 'pfosten') g.add(lightPole(q.p)); });
-      if (!p) return;
-      const pts = lightsPts(p.a.p, p.b.p, lightsSag(p.a, p.b)); g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: MOESC.draht })));
-      const cols = LCOL[pwrOf().lights.col]; pts.forEach((q, i) => { if (i % 2) return; const m = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: cols[(i / 2) % cols.length] })); m.scale.setScalar(0.028); m.position.copy(q); g.add(m); });
+      const active = p && p.list ? p.list : chain;
+      waehlbar().forEach((q) => { const an = active.includes(q); [[ankM.rand, 0.1, 5], [an ? ankM.wahl : ankM.frei, 0.07, 6]].forEach(([mt, r, o]) => { const m = new THREE.Mesh(ankG, mt); m.scale.setScalar(r * (an ? 1.3 : 1)); m.position.copy(q.p); m.renderOrder = o; g.add(m); }); if (q.k === 'pfosten') g.add(lightPole(q.p)); });
+      if (active.length < 2) return;
+      const cols = LCOL[pwrOf().lights.col];
+      let bi = 0;
+      for (let s = 0; s < active.length - 1; s++) {
+        const pts = lightsPts(active[s].p, active[s + 1].p, lightsSag(active[s], active[s + 1]));
+        g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: MOESC.draht })));
+        pts.forEach((q, i) => { if (i % 2) return; const m = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: cols[(bi++) % cols.length] })); m.scale.setScalar(0.028); m.position.copy(q); g.add(m); });
+      }
     },
-    done: (p) => { const o = JSON.parse(JSON.stringify(pwrOf())); Object.assign(o.lights, { a: p.a.id, b: p.b.id }); o.on.lights = true; CMD.power(o); toast('Die Lichterkette hängt: ' + p.a.n + ' bis ' + p.b.n + '.'); }
+    done: (p) => {
+      const L = p.list || []; if (L.length < 2) return;
+      const o = JSON.parse(JSON.stringify(pwrOf()));
+      const ids = L.map((q) => q.id);
+      Object.assign(o.lights, { a: ids[0], b: ids[ids.length - 1], pts: ids });
+      o.on.lights = true;
+      CMD.power(o);
+      toast('Die Lichterkette hängt: ' + (L.length === 2 ? L[0].n + ' bis ' + L[1].n : L.map((q) => q.n).join(' → ')) + '.');
+    }
   } };
   holdTime(); tpBuild(); tpBar();
 };
@@ -179,13 +229,20 @@ const buildLights = () => {
   lightsG.children.slice().forEach((o) => { lightsG.remove(o); if (o.geometry && o.geometry !== blosGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
   _lightGlows = []; _lightBulbs = [];
   if (!stromDa() || !pwrOf().on.lights) return;
-  const L = pwrOf().lights, [a, b, sag] = lightsPath(L), pts = lightsPts(a, b, sag);
-  lightsAnker(L).forEach((q) => { if (q.k === 'pfosten') lightsG.add(lightPole(q.p)); });
-  lightsG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: MOESC.draht })));
-  const cols = LCOL[L.col];
-  pts.forEach((p, i) => { if (i % 2) return; const col = cols[(i / 2) % cols.length];
-    const bulb = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: MOESC.lampeAus })); bulb.scale.setScalar(0.016); bulb.position.copy(p).add(new THREE.Vector3(0, -0.02, 0)); bulb.userData.col = col; lightsG.add(bulb); _lightBulbs.push(bulb);
-    const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); gl.scale.setScalar(0.22); gl.position.copy(bulb.position); gl.userData.glow = 1; lightsG.add(gl); _lightGlows.push(gl); });
+  const L = pwrOf().lights, list = lightsAnker(L), cols = LCOL[L.col];
+  const seenPole = new Set();
+  list.forEach((q) => { if (q.k === 'pfosten' && !seenPole.has(q.id)) { seenPole.add(q.id); lightsG.add(lightPole(q.p)); } });
+  let bi = 0;
+  for (let s = 0; s < list.length - 1; s++) {
+    const a = list[s], b = list[s + 1], pts = lightsPts(a.p, b.p, lightsSag(a, b));
+    lightsG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: MOESC.draht })));
+    pts.forEach((p, i) => {
+      if (i % 2) return;
+      const col = cols[(bi++) % cols.length];
+      const bulb = new THREE.Mesh(blosGeo, new THREE.MeshBasicMaterial({ color: MOESC.lampeAus })); bulb.scale.setScalar(0.016); bulb.position.copy(p).add(new THREE.Vector3(0, -0.02, 0)); bulb.userData.col = col; lightsG.add(bulb); _lightBulbs.push(bulb);
+      const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); gl.scale.setScalar(0.22); gl.position.copy(bulb.position); gl.userData.glow = 1; lightsG.add(gl); _lightGlows.push(gl);
+    });
+  }
 };
 const mothTex = (f) => hiTex(32, 24, (g) => { g.fillStyle = MOESC.mottenFluegel; const wy = f ? 8 : 12; g.beginPath(); g.ellipse(10, wy, 8, 5, -0.4, 0, 7); g.fill(); g.beginPath(); g.ellipse(22, wy, 8, 5, 0.4, 0, 7); g.fill(); fE(g, 16, 13, 2.5, 6, MOESC.mottenLeib); });
 const batTex = (f) => hiTex(64, 32, (g) => { g.fillStyle = MOESC.fledermaus; g.beginPath(); g.moveTo(32, 14); if (f) { g.quadraticCurveTo(18, 2, 2, 8); g.quadraticCurveTo(14, 14, 32, 20); g.quadraticCurveTo(50, 14, 62, 8); g.quadraticCurveTo(46, 2, 32, 14); } else { g.quadraticCurveTo(16, 18, 4, 26); g.quadraticCurveTo(16, 20, 32, 20); g.quadraticCurveTo(48, 20, 60, 26); g.quadraticCurveTo(48, 18, 32, 14); } g.fill(); fE(g, 32, 16, 4, 5, MOESC.fledermaus); });
@@ -201,7 +258,7 @@ const dunkelK = () => { const u = (REG.scene || {}).uhr; return u == null || st.
 const _lightsSig = () => {
   const pw = pwrOf(), L = pw.lights, tr = GARD.trees;
   let ts = ''; for (let i = 0; i < tr.length; i++) ts += tr[i].id + ':' + tr[i].x + ',' + tr[i].z + ';';
-  return (stromDa() ? 1 : 0) + '|' + (pw.on.lights ? 1 : 0) + '|' + (L.a || '') + '|' + (L.b || '') + '|' + (L.col || '') + '|' + SHED.x + ',' + SHED.z + ',' + SHED.w + ',' + SHED.h + ',' + SHED.d + ',' + (GARD.shed.rot || 0) + '|' + GARD.lawn.w + 'x' + GARD.lawn.d + '|' + BEDS.length + '|' + ts;
+  return (stromDa() ? 1 : 0) + '|' + (pw.on.lights ? 1 : 0) + '|' + (Array.isArray(L.pts) ? L.pts.join(',') : (L.a || '') + '|' + (L.b || '')) + '|' + (L.col || '') + '|' + SHED.x + ',' + SHED.z + ',' + SHED.w + ',' + SHED.h + ',' + SHED.d + ',' + (GARD.shed.rot || 0) + '|' + GARD.lawn.w + 'x' + GARD.lawn.d + '|' + BEDS.length + '|' + ts;
 };
 const eveTick = (t, dt) => {
   const dk = dunkelK(), sanft = Math.min(1, dt * 2.5); eveK += ((eveOn ? 1 : dk) - eveK) * sanft; eveL += ((eveOn ? (ABRUNDE.an ? 0.62 : 1) : dk * 0.34) - eveL) * sanft;

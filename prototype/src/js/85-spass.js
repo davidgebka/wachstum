@@ -417,7 +417,7 @@ ACT.winterAbend = () => {
   const w = wishOn(), wTxt = w && w.k.length ? listK(w.k.map(nmK)) : 'noch keine gewählt';
   const gN = st.glas ? Object.values(st.glas).reduce((s, v) => s + (v || 0), 0) : 0;
   const sN = Object.keys(st.seeds || {}).length;
-  let h = '<div class="kicker">Winterzeit · ' + jahrT(st.year) + '</div><h2 id="dlgT">Winterabend am Tisch</h2>';
+  let h = '<div class="kicker">' + jahrT(st.year) + '</div><h2 id="dlgT">Winterabend am Tisch</h2>';
   h += '<p class="note">Draußen ruht der Garten. Eine gute Zeit für Tee, ein Blick ins Vorratsregal und drei Wünsche für den nächsten Frühling.</p>';
   h += '<div class="act"><p><b>Wünsche fürs neue Jahr</b><br>' + esc(wTxt) + '</p><button class="btn ghost" id="waWish">Wünsche wählen</button></div>';
   if (REG.haltbar && typeof haltDialog === 'function') h += '<div class="act"><p><b>Vorräte & Eingemachtes</b><br>' + (gN ? gN + ' Gläser und Bündel im Regal' : 'Noch nichts eingemacht') + '</p><button class="btn ghost" id="waHalt">Ansehen</button></div>';

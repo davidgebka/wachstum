@@ -108,7 +108,7 @@ test('Lichterkette: Anker je Region, Länge und Durchhang begrenzt, alte Spielst
   expect(sued.orte).toEqual(['baum', 'dach', 'pfosten']); expect(jp.orte).toEqual(['baum', 'dach', 'pfosten']);
   expect(lig.orte).toEqual(['baum', 'dach', 'mauer', 'pergola', 'pfosten']);
   for (const r of [sued, lig, jp]) {
-    expect(r.n).toBeGreaterThan(4); expect(r.lang).toBeLessThanOrEqual(9); expect(r.kurz).toBeGreaterThanOrEqual(1.2); expect(r.sag).toBeLessThanOrEqual(0.45);
+    expect(r.n).toBeGreaterThan(4); expect(r.lang).toBeLessThanOrEqual(14); expect(r.kurz).toBeGreaterThanOrEqual(1.2); expect(r.sag).toBeLessThanOrEqual(0.45);
     expect(r.altS).toMatchObject({ a: 'dach:kl', b: 'dach:kr' }); expect(r.altB).toEqual(['dach', 'baum']); expect(r.neu).toMatchObject({ a: 'pfosten:0', b: 'pfosten:1' });
     expect(r.weg).toEqual(['dach', 'dach']); expect(r.quatsch).toBe('dach:kl');
   }

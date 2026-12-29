@@ -55,8 +55,9 @@ CMD.schenken = (id) => {
 const nbSchenken = (id) => {
   const r = CMD.schenken(id); if (!r) return false;
   const stp = typeof STOOP !== 'undefined' ? STOOP.L.find((x) => x.da && x.nb === r.q && x.m && x.m.visible) : null;
-  const T = torWeg(); if (isCozy()) figDo(stp ? { x: -GARD.lawn.w / 2 + 0.9, z: strZ() + 0.45 } : T ? { x: T[0][0], z: T[0][1] } : besuchPlatz(), 'basket', sayV('nb_dank'), heart, 'nb');
-  const p = stp || PASSANT.L.find((x) => x.da && x.nb === r.q) || (BESUCH.st && BESUCH.p.nb === r.q ? BESUCH.p : null); if (p) ruf(p.m, wahl(r.q.say.danke), 5000); toast(r.q.n + (r.g ? ' bedankt sich: ' + nbDankTxt(r.g) + '.' : ' freut sich.'), null, null, 7000); renderPanel(); return true;
+  const zg = typeof ZAUNGAST !== 'undefined' && ZAUNGAST.da && ZAUNGAST.nb === r.q && ZAUNGAST.m && ZAUNGAST.m.visible ? ZAUNGAST : null;
+  const T = torWeg(); if (isCozy()) figDo(zg ? { x: -GARD.lawn.w / 2 + 0.65, z: zg.z } : stp ? { x: -GARD.lawn.w / 2 + 0.9, z: strZ() + 0.45 } : T ? { x: T[0][0], z: T[0][1] } : besuchPlatz(), 'basket', sayV('nb_dank'), heart, 'nb');
+  const p = zg || stp || PASSANT.L.find((x) => x.da && x.nb === r.q) || (BESUCH.st && BESUCH.p.nb === r.q ? BESUCH.p : null); if (p) ruf(p.m, wahl(r.q.say.danke), 5000); toast(r.q.n + (r.g ? ' bedankt sich: ' + nbDankTxt(r.g) + '.' : ' freut sich.'), null, null, 7000); renderPanel(); return true;
 };
 // jeder gelebte Tag: Wünsche kommen und vergehen, gute Freunde packen mit an; beim Zuschauen verschenkt die Figur selbst
 const nbTag = (d) => {
@@ -81,6 +82,7 @@ const nbDialog = (nur) => modal('<div class="kicker">' + NBW.am + '</div><h2 id=
 const nbChr = (q) => Object.assign(sanChr(CHR0), { hat: 'keiner', extra: 'keins', over: 'keins', wetter: true, bootArt: 'stiefel' }, q.chr || {});
 ACT.nachbarn = () => nbDialog();
 OBJX.push({ k: 'besuch', mesh: () => (BESUCH.st && BESUCH.m && BESUCH.m.visible ? BESUCH.m : null), def: () => null, tipp: () => { nbDialog(BESUCH.p.nb.id); return true; } });
+OBJX.push({ k: 'zaungast', mesh: () => (typeof ZAUNGAST !== 'undefined' && ZAUNGAST.da && ZAUNGAST.m && ZAUNGAST.m.visible ? ZAUNGAST.m : null), def: () => null, tipp: () => { if (ZAUNGAST.nb) { nbDialog(ZAUNGAST.nb.id); return true; } return false; } });
 // ---- Hydrant ----
 const hydOrt = () => (STR && STR.hydrant != null ? { x: strX('hydrant') - 0.42, z: strZ() + STR.gehweg - 0.36, look: { x: strX('hydrant'), z: strZ() + STR.gehweg - 0.32 } } : null);
 CMD.hydrant = () => { const d = today(); if (!hydOk(d) || hasAct('hydrant', 'tonne', d)) return false; ACTS.push({ t: 'hydrant', b: 'tonne', d, y: st.year }); resim(); workGoal(); goal('hydrant'); return true; };

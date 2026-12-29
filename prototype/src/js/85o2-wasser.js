@@ -22,7 +22,7 @@ const wasserDialog = () => {
     ausbauKlick(el, () => draw(el));
     const t2 = el.querySelector('[data-t2]'), ta = el.querySelector('[data-ta]'); if (t2) t2.onclick = () => { CMD.tank2(); draw(el); renderPanel(); }; if (ta) ta.onclick = () => { zuDlg(); tankDialog(); };
   };
-  modal('<div class="kicker">Wasser</div><h2 id="dlgT">Mehr Wasser</h2><div id="waBox"></div>', (el) => draw(el));
+  modal('<h2 id="dlgT">Mehr Wasser</h2><div id="waBox"></div>', (el) => draw(el));
 };
 OBJRUN.wasserRat = () => wasserDialog(); ACT.wasserRat = () => wasserDialog();
 // Karte in Garten und Beet: nur wenn das Wasser knapp ist und es etwas zu bauen gibt
