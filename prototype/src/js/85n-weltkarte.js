@@ -356,19 +356,35 @@ const bestand = () => {
     + '<h3>Geschafft</h3><div class="best">' + z(kg(pickedKg()) + ' kg', 'selbst geerntet') + z(ziele, ziele === 1 ? 'Ziel erreicht' : 'Ziele erreicht') + z(Object.keys(st.rcp).length + ' von ' + RCP.length, 'Rezepte') + '</div>'
     + '<button class="btn ghost" data-act="coll" data-swap>Vorratskorb und Rezepte</button>';
 };
-const gartenDialog = () => {
+const gartenDialog = (tab = 'garten') => {
   const L = locNow(), R = WELT_REG.find((r) => r.k === REGK), n = gartenJahr();
-  modal('<div class="kicker">Dein Garten</div><h2 id="dlgT">' + esc(GARD.name || 'Unser Garten') + '</h2>'
-    + stufZeile() + bestand() + gartenListe()
-    + '<label class="fld"><span>Name des Gartens</span><input id="gdName" maxlength="40" enterkeyhint="done" value="' + esc(GARD.name || 'Unser Garten') + '"></label>'
-    + '<div class="note gdOrt"><b>' + esc(L.n) + '</b>, ' + esc(R ? R.de + ', ' + R.land : REG.n) + '. ' + BEDS.length + (BEDS.length === 1 ? ' Beet' : ' Beete') + ', ' + AREA.toFixed(1).replace('.', ',') + ' m², ' + n + '. Gartenjahr. Der Ort bestimmt Wetter und Jahreszeiten und bleibt, wie er ist. Andere Orte sind eigene Gärten.</div>'
-    + '<div class="btnrow"><button class="btn" id="gdWelt">Weltkarte</button><button class="btn ghost" id="gdBau">Beete und Größe ändern</button></div>', (el) => {
-    gartenGeh(el); el.querySelectorAll('[data-wk]').forEach((b) => { b.onclick = () => weltDialog(b.dataset.wk); });
-    const i = el.querySelector('#gdName'); i.onchange = () => { GARD.name = i.value.trim().slice(0, 40) || 'Unser Garten'; el.querySelector('#dlgT').textContent = GARD.name; updTitle(); renderPanel(); save(); };
-    i.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } };
-    el.querySelector('[data-act=stufen]').onclick = () => stufenDialog(); el.querySelector('[data-act=coll]').onclick = () => ACT.coll();
-    el.querySelector('#gdWelt').onclick = () => weltDialog();
-    el.querySelector('#gdBau').onclick = () => { dlgClose = null; dlg.close(); ACT.gedit(); renderPanel(); };
+  const weltOk = typeof darf !== 'function' || darf('welt');
+  const t = tab === 'welt' && weltOk ? 'welt' : 'garten';
+  const nav = weltOk
+    ? '<div class="nbTabs" role="tablist" aria-label="Garten und Welt">'
+      + '<button role="tab" data-gt="garten" aria-selected="' + (t === 'garten') + '">Dieser Garten</button>'
+      + '<button role="tab" data-gt="welt" aria-selected="' + (t === 'welt') + '">Welt &amp; Gärten</button>'
+      + '</div>'
+    : '';
+  const body = t === 'welt'
+    ? gartenListe()
+      + '<div class="btnrow"><button class="btn" id="gdWelt">Weltkarte öffnen</button></div>'
+    : stufZeile() + bestand()
+      + '<label class="fld"><span>Name des Gartens</span><input id="gdName" maxlength="40" enterkeyhint="done" value="' + esc(GARD.name || 'Unser Garten') + '"></label>'
+      + '<div class="note gdOrt"><b>' + esc(L.n) + '</b>, ' + esc(R ? R.de + ', ' + R.land : REG.n) + '. ' + BEDS.length + (BEDS.length === 1 ? ' Beet' : ' Beete') + ', ' + AREA.toFixed(1).replace('.', ',') + ' m², ' + n + '. Gartenjahr. Der Ort bestimmt Wetter und Jahreszeiten und bleibt, wie er ist. Andere Orte sind eigene Gärten.</div>'
+      + '<div class="btnrow"><button class="btn ghost" id="gdBau">Beete und Größe ändern</button></div>';
+  modal('<div class="kicker">' + (t === 'welt' ? 'Alle Gärten' : 'Dein Garten') + '</div><h2 id="dlgT">' + esc(t === 'welt' ? 'Welt & Gärten' : (GARD.name || 'Unser Garten')) + '</h2>' + nav + body, (el) => {
+    el.querySelectorAll('[data-gt]').forEach((b) => { b.onclick = () => gartenDialog(b.dataset.gt); });
+    if (t === 'welt') {
+      gartenGeh(el); el.querySelectorAll('[data-wk]').forEach((b) => { b.onclick = () => weltDialog(b.dataset.wk); });
+      const gw = el.querySelector('#gdWelt'); if (gw) gw.onclick = () => weltDialog();
+    } else {
+      const i = el.querySelector('#gdName'); i.onchange = () => { GARD.name = i.value.trim().slice(0, 40) || 'Unser Garten'; el.querySelector('#dlgT').textContent = GARD.name; updTitle(); renderPanel(); save(); };
+      i.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } };
+      const sb = el.querySelector('[data-act=stufen]'); if (sb) sb.onclick = () => stufenDialog();
+      const cb = el.querySelector('[data-act=coll]'); if (cb) cb.onclick = () => ACT.coll();
+      const gb = el.querySelector('#gdBau'); if (gb) gb.onclick = () => { dlgClose = null; dlg.close(); ACT.gedit(); renderPanel(); };
+    }
   });
 };
 { const wb = typeof $ === 'function' ? $('#weltBtn') : null; if (wb) { wb.onclick = () => gartenDialog(); } }
