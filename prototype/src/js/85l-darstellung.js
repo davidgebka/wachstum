@@ -79,7 +79,6 @@ const applyA11y = () => {
   document.body.classList.toggle('cbPat', !!PROFILE.cbPat);
   document.body.classList.toggle('bedLblAn', PROFILE.bedLbls === 'on');
   document.body.classList.toggle('bedLblAus', PROFILE.bedLbls === 'off');
-  if (typeof THAUS !== 'undefined') document.body.classList.toggle('thEpaper', !!THAUS);
 };
 applyA11y();
 ACT.darst = () => modal(darstHtml(), (el) => {
