@@ -1,11 +1,18 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.147",
+  "version": "0.148",
   "datum": "2026-12-30",
   "neu": [
-    "Direkt im Beet-Menü gibt es jetzt neben „Verschieben“ einen Knopf „Größe“ für Breite, Tiefe und (bei Hochbeeten) Höhe"
+    "Baufenster bleiben nach „Bauen“ / „Danach bauen“ jetzt offen (schließen mit „Fertig“ oder ×), zeigen live die nummerierte Bauliste zum Umsortieren und Streichen sowie „In der Bauliste, Platz N“ auf dem Knopf; bei nötiger Platzwahl kehrt das Fenster danach an dieselbe Stelle zurück"
   ],
   "frueher": [
+    {
+      "version": "0.147",
+      "datum": "2026-12-30",
+      "neu": [
+        "Direkt im Beet-Menü gibt es jetzt neben „Verschieben“ einen Knopf „Größe“ für Breite, Tiefe und (bei Hochbeeten) Höhe"
+      ]
+    },
     {
       "version": "0.146",
       "datum": "2026-12-30",

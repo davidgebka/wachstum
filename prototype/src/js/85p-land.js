@@ -41,23 +41,27 @@ const landPlatz = () => { if (KAN) return { x: GARD.lawn.w / 2 - 0.5, z: kanalPl
 // Aufgabe, solange die angefangene Erweiterung stillsteht (Schlamm fehlt oder angehalten)
 const landTasks = () => (landDef() && landOffen() && !landFertig() && landStand() > 0 && !GARD.build ? [{ key: 'land|' + landStand(), b: -1, act: 'land', icon: 'ok', btn: landSchlamm() ? 'Ansehen' : 'Weiter', w: 2.5, sig: 'land|' + landStand(), line: 'Grundstück erweitern: ' + landDef().schritte[landStand()][2] + ', Schritt ' + (landStand() + 1) + ' von ' + LANDZAHL + (landSchlamm() ? '. Es fehlen ' + landSchlamm() + ' l Schlamm' : '') }] : []);
 const landZeile = () => (landFertig() ? landDef() ? landDef().n + ' gehört dazu' : '' : !landOffen() ? landWarum() : GARD.build && GARD.build.k === 'land' ? bauZeit(bauStand()) + ' · ' + bauRest(bauStand()) : (landMal() > 1 ? 'Insel ' + (landDa() + 1) + ' von ' + landMal() + ', ' : '') + landStand() + ' von ' + LANDZAHL + ' Abschnitten geschafft');
-const landDialog = () => {
+const landDialog = (merke) => {
   const E = landDef(); if (!E) return;
   const n = landStand(), B = GARD.build, an = B && B.k === 'land', fertig = landFertig(), s = E.schritte[n], eta = !fertig && !B && landOffen() ? planEta({ k: 'land', steps: [s] }) : 0, ganz = eta ? landPlan()[LANDZAHL - 1] : 0;
   const liste = landListe(an ? landPlan() : []), o = an && bauStand();
-  const inQ = bqList().some((q) => q.k === 'land'), voll = B && bqList().length >= BQUEUE_MAX;
+  const qIdx = bqList().findIndex((q) => q.k === 'land'), inQ = qIdx >= 0, voll = B && bqList().length >= BQUEUE_MAX;
   modal('<div class="kicker">Grundstück erweitern</div><h2 id="dlgT">' + esc(E.n) + '</h2><p>' + esc(E.t) + '</p>' + (landMal() > 1 && !fertig ? '<p><b>Insel ' + (landDa() + 1) + ' von ' + landMal() + '</b></p>' : '') + liste
+    + (B && !an ? bauNotiz() : '')
     + (fertig ? '<div class="note">Alles geschafft: Das Land gehört zu deinem Garten.</div>' : !landOffen() ? '<div class="note bNow">' + landWarum() + '</div>'
-      : an ? '<div class="bauKopf">' + ringSvg(o.p, 52) + '<p><b>' + esc(bauZeit(o)) + '</b><br>' + bauWann(o) + '</p></div><div class="btnrow"><button class="btn ghost" data-l="stop">Anhalten</button></div>'
-      : inQ ? '<div class="note">Steht schon in der Bauliste. ' + esc(buildLine(B)) + '</div>'
-      : B && voll ? '<div class="note bNow">Erst muss die andere Baustelle fertig werden. ' + esc(buildLine(B)) + '</div>'
-      : landSchlamm() ? '<div class="note bNow">Dafür fehlen noch ' + landSchlamm() + ' l Schlamm. Schöpf ihn aus dem Kanal.</div><div class="btnrow"><button class="btn" data-act="kanal">Zum Kanal</button></div>'
-      : B ? '<div class="note"><b>Gerade wird gebaut: ' + esc(buildName(B)) + '.</b> ' + esc(buildLine(B)) + '</div><div class="btnrow"><button class="btn" data-l="los">' + esc(bauKnopf(s[2])) + '</button></div>'
-      : '<div class="note">' + (s[3] ? 'Dafür braucht es ' + s[3] + ' l Schlamm. ' : '') + (ganz ? 'Beginnst du heute, kannst du das Land etwa ab ' + fmt(Math.min(366, ganz + 1)) + ' bepflanzen.' : eta ? 'Fertig wäre der Abschnitt am ' + fmt(eta) + ', der Rest im neuen Jahr.' : 'Dieses Jahr wird der Abschnitt nicht mehr fertig.') + (n ? '' : ' Ein Abschnitt folgt von selbst auf den anderen.') + '</div><div class="btnrow"><button class="btn" data-l="los">' + esc(s[2]) + '</button></div>'),
+      : an ? '<div class="bauKopf">' + ringSvg(o.p, 52) + '<p><b>' + esc(bauZeit(o)) + '</b><br>' + bauWann(o) + '</p></div><div class="btnrow"><button class="btn ghost" data-l="stop">Anhalten</button><button class="btn" data-bau="ok">Fertig</button></div>'
+      : inQ ? '<div class="note">' + esc(merke || 'In der Bauliste, Platz ' + (qIdx + 1)) + '.</div><div class="btnrow"><button class="btn" data-bau="ok">Fertig</button></div>'
+      : B && voll ? '<div class="note bNow">Erst muss die andere Baustelle fertig werden. ' + esc(buildLine(B)) + '</div><div class="btnrow"><button class="btn" data-bau="ok">Fertig</button></div>'
+      : landSchlamm() ? '<div class="note bNow">Dafür fehlen noch ' + landSchlamm() + ' l Schlamm. Schöpf ihn aus dem Kanal.</div><div class="btnrow"><button class="btn" data-act="kanal">Zum Kanal</button><button class="btn ghost" data-bau="ok">Fertig</button></div>'
+      : B ? '<div class="btnrow"><button class="btn" data-l="los">' + esc(bauKnopf(s[2])) + '</button><button class="btn ghost" data-bau="ok">Fertig</button></div>'
+      : '<div class="note">' + (s[3] ? 'Dafür braucht es ' + s[3] + ' l Schlamm. ' : '') + (ganz ? 'Beginnst du heute, kannst du das Land etwa ab ' + fmt(Math.min(366, ganz + 1)) + ' bepflanzen.' : eta ? 'Fertig wäre der Abschnitt am ' + fmt(eta) + ', der Rest im neuen Jahr.' : 'Dieses Jahr wird der Abschnitt nicht mehr fertig.') + (n ? '' : ' Ein Abschnitt folgt von selbst auf den anderen.') + '</div><div class="btnrow"><button class="btn" data-l="los">' + esc(s[2]) + '</button><button class="btn ghost" data-bau="ok">Fertig</button></div>'),
   (el) => {
-    const zu = (f) => { dlgClose = null; dlg.close(); f(); refresh(true); }, a = el.querySelector('[data-l=los]'), b = el.querySelector('[data-l=stop]');
-    if (a) a.onclick = () => zu(() => { const was = !!GARD.build; if (CMD.land() && !was) toast(E.schritte[n][2] + ': Morgen geht es los.'); });
-    if (b) b.onclick = () => zu(() => { CMD.buildStop(); landTick(); });
+    bauDlgMerke(() => landDialog());
+    bauNotizBind(el);
+    const okB = el.querySelector('[data-bau=ok]'); if (okB) okB.onclick = () => zuDlg();
+    const a = el.querySelector('[data-l=los]'), b = el.querySelector('[data-l=stop]');
+    if (a) a.onclick = () => { const was = !!GARD.build; if (CMD.land()) { if (!was) toast(E.schritte[n][2] + ': Morgen geht es los.'); refresh(true); landDialog(was ? 'In der Bauliste, Platz ' + bqList().length : 'Gestartet'); } };
+    if (b) b.onclick = () => { CMD.buildStop(); landTick(); refresh(true); landDialog(); };
   });
 };
 ACT.land = () => landDialog();

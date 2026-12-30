@@ -44,31 +44,33 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
     if (tab === 'farbe') h = cols(amHaus() ? 'Holz' : 'Wand', 'wall') + cols('Dach', 'roof') + cols('Tür', 'door') + cols(amHaus() ? 'Pfosten' : 'Fensterrahmen', 'frame');
     if (tab === 'ausbau') h = upsHtml();
     box.innerHTML = h; el.querySelector('#kitInfo').textContent = info(); plan(el);
-    box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => { const k = b.dataset.up, on = !(GARD.ups || {})[k]; CMD.build({ k: 'up', up: k, on, steps: on ? UPS[k].steps : [['any', 1, 'Abbauen']] }); gebaut(); }; });
+    box.querySelectorAll('[data-up]').forEach((b) => { b.onclick = () => { const k = b.dataset.up, on = !(GARD.ups || {})[k]; CMD.build({ k: 'up', up: k, on, steps: on ? UPS[k].steps : [['any', 1, 'Abbauen']] }); opts(el); renderPanel(); }; });
     box.querySelectorAll('[data-hose]').forEach((b) => { b.onclick = () => { CMD.hose(b.dataset.hose); opts(el); }; });
     box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { const k = b.dataset.k; kit[k] = k === 'solar' ? +b.dataset.v : b.dataset.v; kit = sanKit(kit); apply(el); }; });
     box.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => { kit.col[b.dataset.c] = b.dataset.v || null; kit = sanKit(kit); apply(el); }; });
   };
   const apply = (el) => { redraw(); opts(el); };
   // Ausbau: je Stufe ein Knopf; es läuft immer nur eine Baustelle
-  const upsHtml = () => { const U = GARD.ups || {}, B = GARD.build;
-    return Object.entries(UPS).filter(([k]) => U[k] || upFrei(k)).map(([k, X]) => { const busy = B && B.k === 'up' && B.up === k, n = buildDays(X.steps);
-      return '<div class="upRow"><div><b>' + X.n + '</b>' + (U[k] ? ' <small>vorhanden</small>' : '') + '<span>' + X.t + '</span></div><button class="btn' + (U[k] && !busy ? ' weg' : '') + '" data-up="' + k + '"' + (B ? ' disabled' : '') + '>' + (busy ? 'im Bau' : B ? bauFrei() : U[k] ? 'Abbauen' : 'Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage')) + '</button></div>'
+  const upsHtml = () => { const U = GARD.ups || {}, B = GARD.build, L = bqList(), voll = B && L.length >= BQUEUE_MAX;
+    return Object.entries(UPS).filter(([k]) => U[k] || upFrei(k)).map(([k, X]) => { const busy = B && B.k === 'up' && B.up === k, qIdx = L.findIndex((q) => q.k === 'up' && q.up === k), n = buildDays(X.steps);
+      return '<div class="upRow"><div><b>' + X.n + '</b>' + (U[k] ? ' <small>vorhanden</small>' : '') + '<span>' + X.t + '</span></div><button class="btn' + (U[k] && !busy ? ' weg' : '') + '" data-up="' + k + '"' + (busy || qIdx >= 0 || voll ? ' disabled' : '') + '>' + (busy ? 'im Bau' : qIdx >= 0 ? 'In der Bauliste, Platz ' + (qIdx + 1) : B && voll ? bauFrei() : U[k] ? 'Abbauen' : bauKnopf('Bauen, ' + n + (n === 1 ? ' Tag' : ' Tage'))) + '</button></div>'
         + (k === 'hahn' && U.hahn ? '<div class="upRow"><div><b>Schlauch am Wasserhahn</b><span>' + (hoseTap() ? 'Gießen mit dem Schlauch nimmt Leitungswasser; die Tonne bleibt voll für trockene Wochen.' : 'Erst die Tonne leeren, dann Leitungswasser.') + '</span></div><button class="btn ghost" data-hose="' + (hoseTap() ? 'tonne' : 'hahn') + '">' + (hoseTap() ? 'Erst Tonne' : 'Nur Leitung') + '</button></div>' : ''); }).join(''); };
   // Plan und Baustelle: was zu tun ist, wann es fertig wäre
   const plan = (el) => {
-    const box = el.querySelector('#kitPlan'), B = GARD.build, steps = kitSteps(kitOf(), kit), same = B && B.k === 'kit' && JSON.stringify(B.kit) === JSON.stringify(kit);
+    const box = el.querySelector('#kitPlan'), B = GARD.build, L = bqList(), voll = B && L.length >= BQUEUE_MAX, steps = kitSteps(kitOf(), kit), same = B && B.k === 'kit' && JSON.stringify(B.kit) === JSON.stringify(kit);
     let h = '';
-    if (B) h += '<div class="note bNow">' + esc(buildLine(B)) + '</div>';
+    if (B) h += bauNotiz();
     if (tab !== 'ausbau') {
       if (!steps.length) h += '<div class="note">' + (amHaus() ? 'So sieht die Veranda' : 'So steht der Schuppen') + ' schon ' + (amHaus() ? 'aus' : 'da') + '.' + (B && B.k === 'kit' ? ' Mit „Abbrechen“ bleibt er so.' : '') + '</div>';
       else if (!same) { const eta = planEta({ k: 'kit', kit, steps });
         h += '<div class="note">Für diesen Plan: ' + buildDays(steps) + ' Arbeitstage. ' + (eta ? 'Fertig voraussichtlich am ' + fmt(eta) + '.' : 'Dieses Jahr wird es nicht mehr fertig.') + '</div>' + stepsHtml(steps); }
     }
-    h += '<div class="btnrow">' + (tab !== 'ausbau' && steps.length && !same ? '<button class="btn" data-b="go"' + (B && B.k !== 'kit' ? ' disabled title="Erst die laufende Baustelle fertig machen"' : '') + '>' + (B && B.k === 'kit' ? 'Plan ändern' : 'Bauen') + '</button>' : '') + (B ? '<button class="btn weg" data-b="stop">Baustelle abbrechen</button>' : '') + '</div>';
+    h += '<div class="btnrow">' + (tab !== 'ausbau' && steps.length && !same ? '<button class="btn" data-b="go"' + (B && B.k !== 'kit' && voll ? ' disabled' : '') + '>' + (B && B.k === 'kit' ? 'Plan ändern' : bauKnopf('Bauen')) + '</button>' : '') + (B ? '<button class="btn weg" data-b="stop">Baustelle abbrechen</button>' : '') + '<button class="btn ghost" data-bau="ok">Fertig</button></div>';
     box.innerHTML = h;
-    const go = box.querySelector('[data-b=go]'); if (go) go.onclick = () => { CMD.build({ k: 'kit', kit, steps }); gebaut(); };
-    const stp = box.querySelector('[data-b=stop]'); if (stp) stp.onclick = () => { CMD.buildStop(); kit = JSON.parse(JSON.stringify(kitOf())); redraw(); opts(el); };
+    bauNotizBind(box);
+    const okB = box.querySelector('[data-bau=ok]'); if (okB) okB.onclick = () => zuDlg();
+    const go = box.querySelector('[data-b=go]'); if (go) go.onclick = () => { CMD.build({ k: 'kit', kit, steps }); if (GARD.build) toast(buildLine(GARD.build)); opts(el); renderPanel(); };
+    const stp = box.querySelector('[data-b=stop]'); if (stp) stp.onclick = () => { CMD.buildStop(); kit = JSON.parse(JSON.stringify(kitOf())); redraw(); opts(el); renderPanel(); };
   };
   const loop = (t) => { if (!R2) return; const a = amHaus() ? 0.5 * Math.sin(t / 4000) - 0.6 : t / 6000; /* die Veranda hat keine Rückseite */ cam2.position.set(0.2 + Math.sin(a + 0.6) * 4.8, 2.4, Math.cos(a + 0.6) * 4.8); cam2.lookAt(0.2, 0.7, 0); R2.render(sc, cam2); raf = requestAnimationFrame(loop); };
   modal('<h2 id="dlgT">' + SHN().n + ' gestalten</h2>'
@@ -76,6 +78,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
     + '<div class="chrSet">' + seg('kitTabs', KT, tab) + '<div id="kitOpts"></div></div></div>'
     + '<div class="note" id="kitInfo"></div><div id="kitPlan"></div><div class="note">' + (GIBT.speicher ? 'Für die Tonne zählt die Grundfläche des Daches, nicht seine Neigung. Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf. ' : '') + 'Fundament und Mauern brauchen frostfreie Tage, Dach, ' + (gabEs('solar') ? 'Module ' : '') + 'und Farbe trockene; die Figur schafft einen Schritt-Tag am Tag, mit Werkzeugwand und Werkbank mehr.</div>',
     (el) => {
+      bauDlgMerke(() => opts(el));
       // Nimmt das Handy der Vorschau die Grafik weg (zu wenig Speicher), zeigt der Browser ein kaputtes Bild: ausblenden, neue Leinwand, neu zeichnen
       let neu = 0; const start = () => { const cv = el.querySelector('#shedPrev');
       cv.addEventListener('webglcontextlost', () => { if (!R2 || R2.domElement !== cv) return; cancelAnimationFrame(raf); cv.style.visibility = 'hidden'; const alt = R2; R2 = null; alt.dispose();

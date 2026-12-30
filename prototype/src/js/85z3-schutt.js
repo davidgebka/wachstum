@@ -32,10 +32,23 @@ const hochSetz = (id) => { packGarden(); const s = specOf(id); if (!s) return fa
 const hochBauOrt = (B) => { const b = hochBett(B.bed); return b ? { x: b.x, z: b.z + b.d / 2 + 0.4 } : shedSpot(); };
 const hochBauName = (B) => 'Hochbeet' + (hochBett(B.bed) ? ' für ' + beetQ(B.bed) : '');
 const hochFertig = (B) => { if (!hochSetz(B.bed)) return; goal('hochbeet'); toast('Das Hochbeet ist fertig. Hier kommt alles auf den Teller, auch Salat und Wurzeln.', null, null, 8000); if (isCozy()) say(sayV('build_done'), 3200); };
-const hochDialog = (b) => {
+const hochDialog = (b, merke) => {
   const P = hochPreis(b.nx, b.nz), nein = hochNein(b), B = GARD.build;
+  const inQ = bqList().findIndex((q) => q.k === 'hoch' && q.bed === b.id);
   modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">Hochbeet bauen</h2><div class="note">' + REG.altboden.t + ' Ein Hochbeet mit frischer Erde und Pferdemist löst beides.</div><div class="note"><b>Kosten:</b> ' + matTxt(P) + '. Vorrat: ' + matTxt(matVon()) + '.</div>'
-    + bauNotiz() + stepsHtml(HOCHSOCKEL) + (nein ? '<div class="note">' + nein + '</div>' : '') + '<div class="btnrow"><button class="btn" data-hb="1"' + (nein || (B && bqList().length >= BQUEUE_MAX) ? ' disabled' : '') + '>' + bauKnopf('Bauen') + '</button>' + (b && altBoden(b) && nein && schuttFrei() ? '<button class="btn" data-hs="1">Schutt räumen</button>' : '') + '</div>',
-  (el) => { const hs = el.querySelector('[data-hs]'); if (hs) hs.onclick = () => { zuDlg(); schuttTun(); renderPanel(); }; el.querySelector('[data-hb]').onclick = () => { zuDlg(); if (!CMD.hochBau(b.id)) return; const eta = buildEta(GARD.build); toast('Die Steine liegen bereit.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(hochBauOrt(GARD.build), 'kneel', sayV('build_go'), heart); renderPanel(); }; });
+    + bauNotiz() + stepsHtml(HOCHSOCKEL) + (nein ? '<div class="note">' + nein + '</div>' : '') + '<div class="btnrow"><button class="btn" data-hb="1"' + (nein || inQ >= 0 || (B && bqList().length >= BQUEUE_MAX) ? ' disabled' : '') + '>' + (merke ? esc(merke) : inQ >= 0 ? 'In der Bauliste, Platz ' + (inQ + 1) : bauKnopf('Bauen')) + '</button>' + (b && altBoden(b) && nein && schuttFrei() ? '<button class="btn" data-hs="1">Schutt räumen</button>' : '') + '<button class="btn ghost" data-bau="ok">Fertig</button></div>',
+  (el) => {
+    bauDlgMerke(() => hochDialog(b));
+    bauNotizBind(el);
+    const okB = el.querySelector('[data-bau=ok]'); if (okB) okB.onclick = () => zuDlg();
+    const hs = el.querySelector('[data-hs]'); if (hs) hs.onclick = () => { zuDlg(); schuttTun(); renderPanel(); };
+    el.querySelector('[data-hb]').onclick = () => {
+      const was = !!GARD.build; if (!CMD.hochBau(b.id)) return;
+      const eta = buildEta(GARD.build); toast('Die Steine liegen bereit.' + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : ''));
+      if (isCozy() && !was) figDo(hochBauOrt(GARD.build), 'kneel', sayV('build_go'), heart);
+      renderPanel();
+      hochDialog(b, was ? 'In der Bauliste, Platz ' + bqList().length : 'Gestartet');
+    };
+  });
 };
 ACT.hochbau = (el) => { const b = el.dataset.id ? hochBett(el.dataset.id) : cells[st.sel].b; if (b) hochDialog(b); };

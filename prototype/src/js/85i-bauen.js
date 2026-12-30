@@ -70,13 +70,46 @@ const buildTick = () => {
 const bauFrei = () => { const e = GARD.build ? bauStand().eta : 0; return e ? 'Frei ab ' + fmt(Math.min(366, e + 1)) : 'Frei im neuen Jahr'; };
 const bauKnopf = (wort) => (GARD.build ? (bqList().length < BQUEUE_MAX ? 'Danach bauen' : bauFrei()) : wort);
 const bauGrund = () => 'Erst wird die andere Baustelle fertig: ' + buildName(GARD.build) + '. ' + bauFrei() + '.';
+let bauDlgFn = null, bauRueck = null, bauDlgBound = false;
+const bauDlgMerke = (fn) => { bauDlgFn = fn || null; if (!bauDlgBound && typeof dlg !== 'undefined' && dlg && dlg.addEventListener) { bauDlgBound = true; dlg.addEventListener('close', () => { bauDlgFn = null; }); } };
+const bauKnopfOk = (btn, wasBau, platz) => {
+  if (!btn) return;
+  const txt = wasBau ? 'In der Bauliste, Platz ' + platz : 'Gestartet';
+  btn.textContent = txt; btn.disabled = true;
+  setTimeout(() => { if (btn.isConnected && btn.textContent === txt) btn.textContent = txt; }, 1600);
+};
+const bauPlatzStart = (reopenFn, startFn) => {
+  const y = dlg && dlg.open && typeof dlgIn !== 'undefined' && dlgIn ? dlgIn.scrollTop : 0;
+  bauRueck = reopenFn ? { fn: reopenFn, y } : null;
+  if (dlg && dlg.open) zuDlg();
+  startFn();
+};
+const bauPlatzZurueck = () => {
+  if (!bauRueck) return;
+  const r = bauRueck; bauRueck = null;
+  setTimeout(() => {
+    if ((dlg && dlg.open) || treePlace) return;
+    r.fn();
+    if (r.y && typeof dlgIn !== 'undefined' && dlgIn) dlgIn.scrollTop = r.y;
+  }, 60);
+};
 const bauNotiz = () => {
   if (!GARD.build) return '';
-  const L = bqList(), qh = L.length ? '<div class="note bauListe"><b>Bauliste (' + L.length + '):</b> ' + L.map((q, i) => '<span class="bauItem">' + esc(buildName(q)) + (i > 0 ? ' <button class="omX" data-act="bqUp" data-i="' + i + '" aria-label="Nach oben">↑</button>' : '') + ' <button class="omX" data-act="bqDel" data-i="' + i + '" aria-label="Aus der Bauliste streichen">×</button></span>').join(' · ') + '</div>' : '';
+  const L = bqList(), qh = L.length ? '<div class="note bauListe"><b>Bauliste (' + L.length + '):</b> ' + L.map((q, i) => '<span class="bauItem">' + (i + 1) + '. ' + esc(buildName(q)) + (i > 0 ? ' <button class="omX" data-act="bqUp" data-i="' + i + '" aria-label="Nach oben">↑</button>' : '') + ' <button class="omX" data-act="bqDel" data-i="' + i + '" aria-label="Aus der Bauliste streichen">×</button></span>').join(' · ') + '</div>' : '';
   return '<div class="bauNotiz"><div class="note"><b>Gerade wird gebaut.</b> ' + esc(buildLine(GARD.build)) + '</div>' + qh + '<button class="btn ghost" data-act="baustelle">Zur Baustelle</button></div>';
 };
-ACT.bqDel = (el) => { CMD.bqDel(+(el && el.dataset ? el.dataset.i : -1)); renderPanel(); };
-ACT.bqUp = (el) => { CMD.bqUp(+(el && el.dataset ? el.dataset.i : -1)); renderPanel(); };
+const bauNotizBind = (el) => {
+  if (!el) return;
+  el.querySelectorAll('.bauNotiz [data-act]').forEach((btn) => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const a = btn.dataset.act;
+      if (a === 'bqDel' || a === 'bqUp' || a === 'baustelle') ACT[a](btn);
+    };
+  });
+};
+ACT.bqDel = (el) => { CMD.bqDel(+(el && el.dataset ? el.dataset.i : -1)); renderPanel(); if (bauDlgFn && dlg && dlg.open) bauDlgFn(); };
+ACT.bqUp = (el) => { CMD.bqUp(+(el && el.dataset ? el.dataset.i : -1)); renderPanel(); if (bauDlgFn && dlg && dlg.open) bauDlgFn(); };
 const bauOrt = (B) => (B.k === 'steg' ? stegOrt(B.steg) : B.k === 'platz' ? shedVorn() : B.k === 'tisch' ? tischOrt() : B.k === 'deko' ? dekoBauOrt(B) : B.k === 'wand' ? wandOrt() : B.k === 'hoch' ? hochBauOrt(B) : B.k === 'robo' ? B.robo : B.k === 'arm' ? armBauOrt(B) : B.k === 'form' ? formBauOrt(B) : B.k === 'huelle' ? hBauOrt(B) : B.k === 'stall' ? B.nutz : B.k === 'land' ? landPlatz() : GARD.shed || shedVorn());
 ACT.baustelle = () => { const B = GARD.build; if (dlg.open) zuDlg(); if (!B) return; if (st.lvl !== 'garden') goGarden(); const o = bauOrt(B); folgePause(); animTo({ tx: o.x, tz: o.z, ppm: fitGarden() * 1.7 }, 700); toast(buildLine(B), null, null, 6000, true); };
 // Text für Menü und Baukasten

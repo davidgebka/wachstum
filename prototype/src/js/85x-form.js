@@ -36,12 +36,24 @@ const formTitel = () => (!formArten().length ? 'Drei Schwestern' : THAUS && THAU
 // Der Hügel braucht Zeit: Ist es für die Starkzehrer danach zu spät, steht das vor dem Bauen da, mit dem, was noch passt
 const huegelSpaet = (F) => { const e = planEta({ k: 'form', steps: F.schritte }), ks = ['Q', 'T', 'C'].filter((k) => CANDS.includes(k) && WIN[k]), weg = ks.filter((k) => WIN[k][1] < (e || 366)); if (!weg.length) return ''; const noch = e ? CANDS.filter((k) => k !== '.' && WIN[k] && !isPerennial(k) && WIN[k][1] >= e && YLD[k]).slice(0, 3) : [];
   return (e ? ' Fertig etwa am ' + fmt(e) + ', für ' : ' Für ') + listK(weg.map(nmK)) + ' ist es dann zu spät.' + (noch.length ? ' Dieses Jahr passen noch ' + listK(noch.map(nmK)) + '.' : ' Säen geht dort ab dem nächsten Jahr.'); };
-const formDialog = (b) => {
+const formDialog = (b, merke) => {
   if (b && b.form) { formInfo(b); return; } const ks = Object.keys(FORM).sort((x, y) => !!FORM[y].haus - !!FORM[x].haus).filter((k) => formFrei(k) && (!b || !FORM[k].haus || (b.huelle && b.huelle.raum))), B = GARD.build, d = today(), bild = artBilder(ks, (G, k) => G.add(formModell(k))), drei = b ? !!dreiPlan(b, d) && bedLeer(b, d) : BEDS.some((q) => dreiPlan(q, d) && bedLeer(q, d));
   modal('<div class="kicker">' + (b ? beetN(b) : 'Beete & Boden') + '</div><h2 id="dlgT">' + formTitel() + '</h2><div class="note">' + (b ? 'Auf diesem Beet bauen. Es muss leer sein und die richtige Größe haben.' : 'Du suchst einen freien Platz aus, gebaut wird in ein paar Tagen.') + '</div>' + bauNotiz() + '<div class="dekoGrid">'
-    + ks.map((k) => { const F = FORM[k], nein = b ? formNein(b, k) : ''; return '<div class="dekoCard artCard">' + (bild[k] ? '<img src="' + bild[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + F.n + '</b><small>' + F.t + ' ' + buildDays(F.schritte) + ' Arbeitstage.' + (nein ? ' ' + esc(nein) : k === 'huegel' && !b && !B ? huegelSpaet(F) : '') + '</small>' + ok(F.beleg) + '</div><button class="btn" data-fo="' + k + '"' + ((B && bqList().length >= BQUEUE_MAX) || nein ? ' disabled' : '') + '>' + bauKnopf(b ? 'Bauen' : 'Platz wählen') + '</button></div>'; }).join('')
-    + '<div class="dekoCard artCard"><div><b>Drei Schwestern</b><small>Mais, Stangenbohnen und Kürbis in einem Beet: Die Bohne klettert am Mais, der Kürbis deckt den Boden zu. Eine Pflanzung aus Mittelamerika.' + (drei ? '' : mj(' Geht auf einem leeren Beet ab 1,2 × 0,9 m, gesät wird im Mai.')) + '</small>' + ok('belegt') + '</div><button class="btn" data-fo="drei"' + (drei ? '' : ' disabled') + '>' + (b ? 'Einplanen' : 'Beet wählen') + '</button></div></div>',
-  (el) => el.querySelectorAll('[data-fo]').forEach((q) => { q.onclick = () => { const k = q.dataset.fo; zuDlg(); if (k === 'drei') { if (b) dreiLos(b); else dreiPlaceStart(); } else if (b) formLos(k, b); else formPlaceStart(k); }; }));
+    + ks.map((k) => { const F = FORM[k], nein = b ? formNein(b, k) : '', active = merke && merke.k === k; return '<div class="dekoCard artCard">' + (bild[k] ? '<img src="' + bild[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + F.n + '</b><small>' + F.t + ' ' + buildDays(F.schritte) + ' Arbeitstage.' + (nein ? ' ' + esc(nein) : k === 'huegel' && !b && !B ? huegelSpaet(F) : '') + '</small>' + ok(F.beleg) + '</div><button class="btn" data-fo="' + k + '"' + ((B && bqList().length >= BQUEUE_MAX) || nein ? ' disabled' : '') + '>' + (active ? esc(merke.txt) : bauKnopf(b ? 'Bauen' : 'Platz wählen')) + '</button></div>'; }).join('')
+    + '<div class="dekoCard artCard"><div><b>Drei Schwestern</b><small>Mais, Stangenbohnen und Kürbis in einem Beet: Die Bohne klettert am Mais, der Kürbis deckt den Boden zu. Eine Pflanzung aus Mittelamerika.' + (drei ? '' : mj(' Geht auf einem leeren Beet ab 1,2 × 0,9 m, gesät wird im Mai.')) + '</small>' + ok('belegt') + '</div><button class="btn" data-fo="drei"' + (drei ? '' : ' disabled') + '>' + (b ? 'Einplanen' : 'Beet wählen') + '</button></div></div><div class="btnrow"><button class="btn" data-bau="ok">Fertig</button></div>',
+  (el) => {
+    bauDlgMerke(() => formDialog(b));
+    bauNotizBind(el);
+    const okB = el.querySelector('[data-bau=ok]'); if (okB) okB.onclick = () => zuDlg();
+    el.querySelectorAll('[data-fo]').forEach((q) => { q.onclick = () => {
+      const k = q.dataset.fo;
+      if (k === 'drei') { if (b) { dreiLos(b); zuDlg(); } else bauPlatzStart(() => formDialog(null), () => dreiPlaceStart()); return; }
+      if (!b) { bauPlatzStart(() => formDialog(null), () => formPlaceStart(k)); return; }
+      const was = !!GARD.build; formLos(k, b);
+      const msg = was ? 'In der Bauliste, Platz ' + bqList().length : 'Gestartet';
+      formDialog(b, { k, txt: msg });
+    }; });
+  });
 };
 const formZeile = (b) => {
   const k = b.form.k, a = formAlter(b, st.year); if (k === 'rinne') return FORM[k].t + (naehrBis(b, today()) < today() ? ' <b>Die Nährlösung ist verbraucht.</b>' : ' Die Lösung reicht bis zum ' + fmt(Math.min(366, naehrBis(b, today()))) + '.'); if (k !== 'huegel') return FORM[k].t;

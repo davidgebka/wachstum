@@ -22,12 +22,23 @@ const hGrad = (v) => String(Math.round(v)).replace('-', '−') + ' °C';
 const hLage = (b, d) => { const K = hAn(b, d), q = dI(d); if (!K) return ''; const s = K.s[q]; return 'Heute drinnen bis ' + hGrad(K.tx[q]) + ', nachts ' + hGrad(K.tn[q]) + ' (draußen ' + hGrad(WX.tmax[q]) + ' und ' + hGrad(WX.tmin[q]) + '). ' + (s === 2 ? 'Die Fenster liegen daneben, es regnet hinein.' : s ? 'Es ist gelüftet.' : 'Es ist zu.'); };
 // ---- Dialoge ----
 const hVorher = (b, k) => { const p = b ? hPasst(b, k) : null; return p && p.nein ? p.nein : ''; };
-const hDialog = (b) => {
+const hDialog = (b, merke) => {
   if (b && b.huelle) { hInfo(b); return; }
   const B = GARD.build, ks = zeitListe('huelle:', Object.keys(HUELLE)), bild = artBilder(ks, (G, k) => G.add(huelleModell(k, { w: 1.8, d: k === 'kasten' ? 0.9 : 1.2, hb: 0.05, s: 0, tuer: k === 'haus' ? 2 : 0 })));
   modal('<div class="kicker">' + (b ? beetN(b) : 'Beete & Boden') + '</div><h2 id="dlgT">Unter Glas und Folie</h2><div class="note">Drinnen ist es wärmer: früher säen, länger ernten, und die Blätter bleiben trocken. Dafür kommt kein Regen hinein, und an warmen Tagen musst du lüften.</div>' + bauNotiz() + '<div class="dekoGrid">'
-    + ks.map((k) => { const nein = hVorher(b, k); return '<div class="dekoCard artCard">' + (bild[k] ? '<img src="' + bild[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + esc(hName(k)) + '</b><small>' + esc(hSatz(k)) + ' · ' + buildDays(hSchritte(k)) + ' Arbeitstage' + (nein ? ' · ' + esc(nein) : '') + '</small></div><button class="btn" data-hu="' + k + '"' + ((B && bqList().length >= BQUEUE_MAX) || nein ? ' disabled' : '') + '>' + bauKnopf(b ? 'Bauen' : 'Platz wählen') + '</button></div>'; }).join('') + '</div>',
-  (el) => el.querySelectorAll('[data-hu]').forEach((q) => { q.onclick = () => { dlgClose = null; dlg.close(); if (b) hBaut(b, q.dataset.hu); else hPlaceStart(q.dataset.hu); }; }));
+    + ks.map((k) => { const nein = hVorher(b, k), inQ = b && bqList().some((q) => q.k === 'huelle' && q.bed === b.id && q.art === k), qIdx = b ? bqList().findIndex((q) => q.k === 'huelle' && q.bed === b.id && q.art === k) : -1, active = merke && merke.k === k; return '<div class="dekoCard artCard">' + (bild[k] ? '<img src="' + bild[k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + esc(hName(k)) + '</b><small>' + esc(hSatz(k)) + ' · ' + buildDays(hSchritte(k)) + ' Arbeitstage' + (nein ? ' · ' + esc(nein) : '') + '</small></div><button class="btn" data-hu="' + k + '"' + ((B && bqList().length >= BQUEUE_MAX) || nein || inQ ? ' disabled' : '') + '>' + (active ? esc(merke.txt) : inQ ? 'In der Bauliste, Platz ' + (qIdx + 1) : bauKnopf(b ? 'Bauen' : 'Platz wählen')) + '</button></div>'; }).join('') + '</div><div class="btnrow"><button class="btn" data-bau="ok">Fertig</button></div>',
+  (el) => {
+    bauDlgMerke(() => hDialog(b));
+    bauNotizBind(el);
+    const ok = el.querySelector('[data-bau=ok]'); if (ok) ok.onclick = () => zuDlg();
+    el.querySelectorAll('[data-hu]').forEach((q) => { q.onclick = () => {
+      const k = q.dataset.hu;
+      if (!b) { bauPlatzStart(() => hDialog(null), () => hPlaceStart(k)); return; }
+      const was = !!GARD.build; hBaut(b, k);
+      const msg = was ? 'In der Bauliste, Platz ' + bqList().length : 'Gestartet';
+      hDialog(b, { k, txt: msg });
+    }; });
+  });
 };
 const hBaut = (b, k) => { const weg = !b.huelle && hPasst(b, k).weg; if (weg) pushUndo(); if (!CMD.huelleBau(b.n, k)) return; const eta = buildEta(GARD.build); toast('Die Baustelle ist abgesteckt.' + (weg ? ' ' + beetN(b) + ' ist dafür ' + Math.round(weg * 100) + ' cm gerückt.' : '') + (eta ? ' Fertig etwa am ' + fmt(eta) + '.' : '')); if (isCozy()) figDo(hBauOrt(GARD.build), 'kneel', sayV('huelle_bau'), heart); renderPanel(); };
 const hInfo = (b) => {
