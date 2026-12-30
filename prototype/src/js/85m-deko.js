@@ -411,6 +411,9 @@ const openDekoObj = (id) => {
         if (cur.k === 'radio') acts.push(['dradio', st.music ? 'Musik aus' : 'Musik an', true]);
         if (cur.k === 'samenkasten' || cur.k === 'saattresor') acts.push(['dsamen', 'Sorten ansehen', true]);
         if (cur.k === 'brunnen') acts.push(['dpump', 'Wasser schöpfen', true]);
+        if (cur.k === 'katzenschrein') acts.push(['dklatsch', 'Klatschen & wünschen', true]);
+        if (cur.k === 'kotoji') acts.push(['dlaterne', cur.an ? 'Laterne löschen' : 'Laterne anzünden', true]);
+        if (cur.k === 'steinpagode') acts.push(['dpagode', 'Kurz innehalten', true]);
         if (cur.k === 'kuebel') {
           const ts = baumArten();
           ts.forEach((tk) => { const sp = typeof OBST !== 'undefined' && OBST[tk]; if (sp) acts.push(['dtree:' + tk, (cur.tree === tk ? '✓ ' : '') + sp.n + ' setzen', true]); });
@@ -437,6 +440,25 @@ const openDekoObj = (id) => {
         if (a === 'dvorrat') { objClose(); haltDialog(); return; }
         if (a === 'dradio') { objClose(); setMusic(!st.music); navBtns(); if (isCozy() && st.music) say(sayV('deko'), 2600); return; }
         if (a === 'dsamen') { objClose(); samDialog(); return; }
+        if (a === 'dklatsch') {
+          objClose();
+          if (isCozy() && typeof figDo === 'function') figDo({ x: cur.x, z: cur.z + 0.62 }, 'wave', 'パン、パン！', heart);
+          toast('Zweimal geklatscht vor dem Katzenschrein — die Schutzkatze winkt dir zu.');
+          return;
+        }
+        if (a === 'dlaterne') {
+          cur.an = !cur.an;
+          dekoKey = ''; updDeko(); save(); objClose();
+          if (isCozy() && typeof figDo === 'function') figDo({ x: cur.x, z: cur.z + 0.55 }, 'reach', cur.an ? 'あかりがついたね。' : 'おやすみ。', null);
+          toast(cur.an ? 'Die Steinlaterne leuchtet warm.' : 'Die Steinlaterne wurde gelöscht.');
+          return;
+        }
+        if (a === 'dpagode') {
+          objClose();
+          if (isCozy() && typeof figDo === 'function') figDo({ x: cur.x, z: cur.z + 0.6 }, 'idle', '静かだね。', null);
+          toast('Einen ruhigen Augenblick an der bemoosten Steinpagode verbracht.');
+          return;
+        }
         if (a === 'dpump') {
           objClose();
           if (isCozy()) figDo({ x: cur.x, z: cur.z + 0.5 }, 'water', sayV('tool_kanne') || 'Frisches Wasser aus dem Brunnen!', drop);

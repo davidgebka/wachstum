@@ -1,14 +1,22 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.158",
+  "version": "0.159",
   "datum": "2026-12-30",
   "neu": [
-    "Japan (Tōhoku): neuer Katzenschrein (Neko-Hokora) als platzierbare Dekoration mit rotem Dach, kleinem Torii und Winkekatze",
-    "Südisland: zwei neue Gartentiere zum Entdecken — Kellerassel und Laufkäfer (inkl. Gartenbuch-Bild und Bewegung im Garten)",
-    "Xochimilco: zwei weitere Wildpilze (Pfifferling, Steinpilz), zwei Gartentiere (Kreuzspinne, Glühwürmchen) und zwei landwirtschaftliche Feste (Tozoztontli, Ochpaniztli)",
-    "Nachbarn: je zwei neue Nachbarn in Süddeutschland (Käthe, Mehmet), Südisland (Guðrún, Ólafur), Tōhoku (Fumiko-san, Kenta) und Ligurien (Zia Marta, Lorenzo)"
+    "Tōhoku — Katzenschrein verfeinert: bemooster Steinsockel, rote Eckpfeiler, dunkles Schiefer-/Kupferdach, größeres Torii mit dunkler Kappe und deutlichere Winkekatze — mit Interaktion „Klatschen & wünschen“",
+    "Tōhoku — neue Deko-Stücke: zweibeinige Steinlaterne (Kotoji-tōrō, anzündbar mit warmem Licht) und mehrstufige bemooste Steinpagode (Sekitō, „Kurz innehalten“)"
   ],
   "frueher": [
+    {
+      "version": "0.158",
+      "datum": "2026-12-30",
+      "neu": [
+        "Japan (Tōhoku): neuer Katzenschrein (Neko-Hokora) als platzierbare Dekoration mit rotem Dach, kleinem Torii und Winkekatze",
+        "Südisland: zwei neue Gartentiere zum Entdecken — Kellerassel und Laufkäfer (inkl. Gartenbuch-Bild und Bewegung im Garten)",
+        "Xochimilco: zwei weitere Wildpilze (Pfifferling, Steinpilz), zwei Gartentiere (Kreuzspinne, Glühwürmchen) und zwei landwirtschaftliche Feste (Tozoztontli, Ochpaniztli)",
+        "Nachbarn: je zwei neue Nachbarn in Süddeutschland (Käthe, Mehmet), Südisland (Guðrún, Ólafur), Tōhoku (Fumiko-san, Kenta) und Ligurien (Zia Marta, Lorenzo)"
+      ]
+    },
     {
       "version": "0.157",
       "datum": "2026-12-30",

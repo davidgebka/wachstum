@@ -210,7 +210,7 @@ const leerBeetVorschlag = () => {
   if (!frei.length) return null;
   const kands = Object.keys(WIN).filter((k) => { const w = WIN[k]; return Array.isArray(w) && w.length >= 2 && d >= w[0] && d <= w[1] && !(typeof REG !== 'undefined' && REG.aus && REG.aus.includes(k)); });
   if (!kands.length) return null;
-  const b = frei[0], k = kands[Math.abs(b.id * 7 + st.year) % kands.length];
+  const b = frei[0], h = typeof b.id === 'number' ? b.id : [...String(b.id || '')].reduce((s, c) => s + c.charCodeAt(0), 0), k = kands[Math.abs(h * 7 + st.year) % kands.length];
   return { b, k, alle: frei };
 };
 const vorhKarte = () => {
