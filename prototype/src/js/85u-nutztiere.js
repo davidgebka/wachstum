@@ -50,7 +50,24 @@ const nutzFuell = (d0, d1) => { // eine Runde alle drei Tage von d0 bis d1, dazu
 const nutzAuto = (d0, d1) => { let n = 0; for (let i = 0; i < 2; i++) n += nutzTermine(d0, d1); return n; }; // zweimal: Kokons gibt es erst, wenn Raupen geholt sind
 const nutzTermine = (d0, d1) => { let n = 0; nutzAlle().forEach((o) => { if (!NUTZ[o.k].kalender) return; NUTZ[o.k].kalender(o).forEach(([q, t, von, bis]) => { const d = Math.max(q, d0); if (d > Math.min(bis, d1) || !nutzDa(o, d) || nutzTage(t, o.k).some((x) => x >= von && x <= bis)) return; ACTS.push({ t, b: o.k, d, y: st.year, l: 1 }); n++; }); }); return n; };
 let nutzD = null;
+const nutzTorPruef = () => {
+  if (!nutzAlle().length || typeof blockers !== 'function' || typeof inLawn !== 'function' || typeof nTor !== 'function') return;
+  let chg = false;
+  GARD.nutz.forEach((o) => {
+    const bl = blockers().filter((w) => !(Math.abs(w[1] - o.x) < 1e-6 && Math.abs(w[2] - o.z) < 1e-6));
+    const zu = (px, pz) => !inLawn(px, pz, 0.1) || bl.some(([w, bx, bz, a, c]) => (w === 'r' ? Math.abs(px - bx) < a + 0.1 && Math.abs(pz - bz) < c + 0.1 : Math.hypot(px - bx, pz - bz) < a + 0.1));
+    const cur = nTor(o);
+    if (!zu(cur.x, cur.z)) return;
+    for (const [ex, ez] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      if (ex === o.ex && ez === o.ez) continue;
+      const cand = nTor(Object.assign({}, o, { ex, ez }));
+      if (!zu(cand.x, cand.z)) { o.ex = ex; o.ez = ez; chg = true; break; }
+    }
+  });
+  if (chg && typeof buildGrid === 'function') { buildGrid(); if (typeof save === 'function') save(); }
+};
 const nutzTag = (d, zog) => {
+  nutzTorPruef();
   const vor = nutzD; nutzD = [st.year, d]; if (!nutzAlle().length || !SIM) return;
   const auto = !isCozy() || st.speed >= 0.9 || !!czSkip || st.watch || st.hilf; let neu = 0;
   if (vor && vor[0] === st.year && d > vor[1] + 1 && !zog) neu = nutzFuell(vor[1] + 1, d - 1);

@@ -204,7 +204,7 @@ const vorhZeig = () => {
 const vorhNeu = (tage) => { const V = GARD.vorh, e = V && V.log[V.log.length - 1]; return e && tagNr(st.year, st.day) - tagNr(e.y, e.d) < tage ? e : null; };
 const leerSzKey = () => { const d = today(); return st.year + '|' + (d < seas('spring') ? 'w' : d < seas('summer') ? 's' : d < seas('autumn') ? 'm' : 'a'); };
 const leerBeetVorschlag = () => {
-  if (!isCozy() || st.watch || typeof BEDS === 'undefined' || typeof WIN === 'undefined') return null;
+  if (!isCozy() || st.watch || (typeof PROFILE !== 'undefined' && PROFILE.leerTipps === false) || typeof BEDS === 'undefined' || typeof WIN === 'undefined') return null;
   const d = today(), sz = leerSzKey(), nein = st.leerNein || {};
   const frei = BEDS.filter((b) => !nein[sz + '|' + b.id] && b.cells.length && b.cells.every((q) => czFree(q, d) && !q.plan.some((p) => p.a > d)));
   if (!frei.length) return null;

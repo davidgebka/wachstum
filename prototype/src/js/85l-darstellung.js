@@ -30,10 +30,12 @@ const bequemHtml = () => '<h2 id="dlgT">Bequem spielen</h2><div class="dsMenu">'
   + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkF"' + (skipStopPref().frost ? ' checked' : '') + '><span>Frostwarnung</span></label>'
   + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkS"' + (skipStopPref().sturm ? ' checked' : '') + '><span>Sturmwarnung</span></label>'
   + '<label class="chrRow chrWet"><input type="checkbox" id="dsSkV"' + (skipStopPref().vogel ? ' checked' : '') + '><span>Neuer Vogel</span></label>'
+  + '<label class="chrRow chrWet"><input type="checkbox" id="dsLeerT"' + (PROFILE.leerTipps === false ? '' : ' checked') + '><span>Vorschläge für leere Beete</span></label>'
   + '<label class="chrRow chrWet"><input type="checkbox" id="dsTft"' + (st.tagFuerTag ? ' checked' : '') + '><span>Tag für Tag (hält nach jedem Tag an)</span></label></div>';
 const bindBequem = (el) => {
   const sw = (id, key) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE[key] = c.checked; applyA11y(); save(); }; };
   sw('#dsRuhig', 'ruhig'); sw('#dsGross', 'grossText'); sw('#dsCb', 'cbPat');
+  const lt = el.querySelector('#dsLeerT'); if (lt) lt.onchange = () => { PROFILE.leerTipps = lt.checked; save(); if (typeof renderPanel === 'function') renderPanel(); };
   [['#dsSkE', 'ernte'], ['#dsSkF', 'frost'], ['#dsSkS', 'sturm'], ['#dsSkV', 'vogel']].forEach(([id, k]) => { const c = el.querySelector(id); if (c) c.onchange = () => { PROFILE.skipStop = Object.assign(skipStopPref(), { [k]: c.checked }); save(); }; });
   const tft = el.querySelector('#dsTft'); if (tft) tft.onchange = () => { st.tagFuerTag = tft.checked; save(); };
 };

@@ -144,7 +144,7 @@ const ctxZeig = (ox, oy) => {
     ['b_deko', 'Deko & Möbel', () => ACT.bauen('Möbel & Deko')],
     ['b_weg', 'Weg', () => (typeof wegDialog === 'function' ? wegDialog() : ACT.bauen('Beete & Boden'))]
   ];
-  menu.innerHTML = '<div class="omH"><b>Hier bauen</b><button type="button" class="omX" aria-label="Schließen">×</button></div>'
+  menu.innerHTML = '<div class="omH" style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-left:6px"><b>Hier bauen</b><button type="button" class="omX" aria-label="Schließen">×</button></div>'
     + rows.map(([id, lbl]) => '<button type="button" class="omB" data-ctx="' + id + '">' + esc(lbl) + '</button>').join('');
   menu.hidden = false;
   menu.querySelector('.omX').onclick = () => objClose();
@@ -172,10 +172,11 @@ let tippStart = null;
 document.addEventListener('pointerdown', (e) => { tippStart = e.target; }, true);
 document.addEventListener('click', (e) => { if (e.detail > 0 && tippStart === canvas && e.target !== canvas) { e.stopImmediatePropagation(); e.preventDefault(); } tippStart = null; }, true);
 // Mit der Maus gedrückt halten und ziehen verschiebt, was darunter steht (Spieletest 8, Punkt 133); Touch-Langdruck öffnet das Kontextmenü (216)
-let haltZug = 0, ctxTmr = 0; const haltAus = () => { clearTimeout(haltZug); haltZug = 0; clearTimeout(ctxTmr); ctxTmr = 0; };
+let haltZug = 0, ctxTmr = 0; const ctxRingEl = document.getElementById('ctxRing');
+const haltAus = () => { clearTimeout(haltZug); haltZug = 0; clearTimeout(ctxTmr); ctxTmr = 0; if (ctxRingEl) { ctxRingEl.classList.remove('run'); ctxRingEl.hidden = true; } };
 canvas.addEventListener('pointerdown', (e) => {
   haltAus(); if (e.pointerType === 'mouse' && e.button === 0 && !e.shiftKey && !treePlace && !st.brush && !st.gedit && !st.watch && !toolArm && st.lvl === 'garden' && !st.roots) { const { pointerId, offsetX, offsetY, clientX, clientY } = e; haltZug = setTimeout(() => { haltZug = 0; if (ptrs.has(pointerId) && moved < 6 && !treePlace) handGreif({ pointerId, offsetX, offsetY, clientX, clientY }); }, 380); }
-  if (e.pointerType === 'touch' && ptrs.size === 0 && !treePlace && !st.brush && !st.gedit && !st.watch && !toolArm && !st.roots) { const { pointerId, offsetX, offsetY } = e; ctxTmr = setTimeout(() => { ctxTmr = 0; if (ptrs.size === 1 && ptrs.has(pointerId) && moved < 8) { ptrs.delete(pointerId); try { navigator.vibrate && navigator.vibrate(18); } catch (_) {} ctxZeig(offsetX, offsetY); } }, 500); }
+  if (e.pointerType === 'touch' && ptrs.size === 0 && !treePlace && !st.brush && !st.gedit && !st.watch && !toolArm && !st.roots) { const { pointerId, offsetX, offsetY, clientX, clientY } = e; if (ctxRingEl) { ctxRingEl.style.left = clientX + 'px'; ctxRingEl.style.top = clientY + 'px'; ctxRingEl.hidden = false; void ctxRingEl.offsetWidth; ctxRingEl.classList.add('run'); } ctxTmr = setTimeout(() => { ctxTmr = 0; if (ctxRingEl) { ctxRingEl.classList.remove('run'); ctxRingEl.hidden = true; } if (ptrs.size === 1 && ptrs.has(pointerId) && moved < 8) { ptrs.delete(pointerId); try { navigator.vibrate && navigator.vibrate(18); } catch (_) {} ctxZeig(offsetX, offsetY); } }, 500); }
   if (st.brush && st.lvl !== 'garden' && ptrs.size === 0) { const c = pick(e.offsetX, e.offsetY); if (c && c.b.n === st.bed && (!isCozy() || czFree(c, Math.floor(st.day)))) { canvas.setPointerCapture(e.pointerId); paintS = { id: e.pointerId, done: new Set() }; paintCell(c, paintS); e.preventDefault(); return; } }
   if (zugAn(e)) { canvas.setPointerCapture(e.pointerId); return; } zugZwei();
   if (pzZug && pzZug.mal) pzZwei();
