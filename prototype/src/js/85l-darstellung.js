@@ -55,11 +55,11 @@ const darstPreviewCols = (pal, bild, nacht, sz) => {
   };
   const sw = darstSwatches(pal);
   const pick = (k, fb) => (pal === 'region' && STYLE.topf && STYLE.topf[k]) || fb;
-  let sky = nacht ? pick('indigo', TOPF.indigo) : pick('meer', fromPal(0, TOPF.meer));
-  let hill = nacht ? pick('tinte', TOPF.tinte) : (sw[1] || pick('waldgruen', TOPF.waldgruen));
-  let lawn = sz === 'winter' ? pick('schnee', TOPF.schnee) : sz === 'herbst' ? pick('ocker', TOPF.ocker) : abstr ? (sw[0] || pick('maigruen', TOPF.maigruen)) : pick('maigruen', fromPal(2, TOPF.maigruen));
-  let leaf = sz === 'winter' ? pick('sand', TOPF.sand) : sz === 'herbst' ? pick('terrakotta', TOPF.terrakotta) : sz === 'frueh' ? pick('kirschbluete', TOPF.kirschbluete) : pick('waldgruen', sw[2] || TOPF.waldgruen);
-  const wall = pick('creme', TOPF.creme), roof = pick('terrakotta', sw[0] || TOPF.terrakotta), soil = pick('dunkelholz', TOPF.dunkelholz);
+  let sky = nacht ? pick('indigo', TOPF.indigo) : (pal === 'standard' ? TOPF.meer : pick('meer', fromPal(0, TOPF.meer)));
+  let hill = nacht ? pick('tinte', TOPF.tinte) : (pal === 'standard' ? TOPF.waldgruen : (sw[1] || pick('waldgruen', TOPF.waldgruen)));
+  let lawn = sz === 'winter' ? pick('schnee', TOPF.schnee) : sz === 'herbst' ? pick('ocker', TOPF.ocker) : abstr ? (sw[0] || pick('maigruen', TOPF.maigruen)) : (pal === 'standard' ? TOPF.maigruen : pick('maigruen', fromPal(2, TOPF.maigruen)));
+  let leaf = sz === 'winter' ? pick('sand', TOPF.sand) : sz === 'herbst' ? pick('terrakotta', TOPF.terrakotta) : sz === 'frueh' ? pick('kirschbluete', TOPF.kirschbluete) : (pal === 'standard' ? TOPF.waldgruen : pick('waldgruen', sw[2] || TOPF.waldgruen));
+  const wall = pick('creme', TOPF.creme), roof = pick('terrakotta', pal === 'standard' ? TOPF.altrosa : (sw[0] || TOPF.terrakotta)), soil = pick('dunkelholz', TOPF.dunkelholz);
   const bed = pick('holz', TOPF.holz), water = nacht ? pick('indigo', TOPF.indigo) : pick('schieferblau', TOPF.schieferblau), fig = pick('altrosa', sw[3] || TOPF.altrosa);
   const crop = sz === 'winter' ? pick('sand', TOPF.sand) : pick('blattgruen', TOPF.blattgruen), ink = pick('tinte', TOPF.tinte), sun = nacht ? pick('creme', TOPF.creme) : pick('ocker', TOPF.ocker);
   if (nacht) { lawn = 'color-mix(in srgb,' + lawn + ' 55%,' + ink + ')'; leaf = 'color-mix(in srgb,' + leaf + ' 58%,' + ink + ')'; }
@@ -117,11 +117,11 @@ const darstHtml = () => {
   }).join('');
   return '<h2 id="dlgT">Darstellung</h2><div class="dsMenu">'
     + '<div id="dsPrev" style="overflow:hidden;background:var(--soft)">' + darstPreviewSvg(pal, STYLE.abstrakt ? 'abstrakt' : '', false, 'sommer') + '</div>'
-    + '<div class="btnrow" style="margin:6px 0 8px"><div class="cseg" id="dsPrevZeit" role="group" aria-label="Tageszeit">'
+    + '<div class="btnrow" style="margin:6px 0 8px;flex-wrap:wrap"><div class="cseg" id="dsPrevZeit" role="group" aria-label="Tageszeit">'
     + '<button type="button" data-z="tag" aria-pressed="true">Tag</button><button type="button" data-z="nacht" aria-pressed="false">Nacht</button>'
     + '</div><div class="cseg" id="dsPrevSz" role="group" aria-label="Jahreszeit">'
     + [['frueh', 'Frühling'], ['sommer', 'Sommer'], ['herbst', 'Herbst'], ['winter', 'Winter']].map(([k, t]) => '<button type="button" data-s="' + k + '" aria-pressed="' + (k === 'sommer') + '">' + t + '</button>').join('')
-    + '</div></div>'
+    + '</div><button type="button" class="mini" id="dsCmp" aria-pressed="false">Vergleichen</button></div>'
     + '<h3>Beetschilder</h3><div class="cseg" id="dsBedLbls" role="group" aria-label="Beetschilder">'
     + [['auto', 'Automatisch'], ['on', 'Immer zeigen'], ['off', 'Aus']].map(([v, t]) => '<button type="button" data-v="' + v + '" aria-pressed="' + ((PROFILE.bedLbls || 'auto') === v) + '">' + t + '</button>').join('')
     + '</div><p class="dsHint">Automatisch blendet die Namen beim Beobachten nach ein paar Sekunden aus; reife Beete zeigen weiter den Korb.</p>'
@@ -135,7 +135,7 @@ const darstHtml = () => {
     + (baseCols.length ? '<details class="tischD"><summary>Farbwerte bearbeiten (' + baseCols.length + ')</summary>'
       + '<h3>Farbanzahl (Reduktion)</h3><div class="cseg" id="dsCount" role="group" aria-label="Anzahl Farben">' + countBtns + '</div>'
       + '<div class="dsEditGrid" id="dsEdit">' + swEdit + '</div>'
-      + '<div class="dsActions"><button type="button" class="btn" id="dsApply">Übernehmen &amp; neu laden</button><button type="button" class="btn ghost" id="dsReset">Zurücksetzen</button><button type="button" class="btn ghost" id="dsCopy">JSON kopieren</button></div></details>' : '')
+      + '<div class="dsActions"><button type="button" class="btn ghost" id="dsReset">Zurücksetzen</button><button type="button" class="btn ghost" id="dsCopy">JSON kopieren</button></div></details>' : '')
     + '</div>';
 };
 const applyA11y = () => {
@@ -150,15 +150,22 @@ applyA11y();
 ACT.darst = () => modal(darstHtml(), (el) => {
   const origPal = STYLE.paletteName || 'standard';
   const origBild = STYLE.abstrakt ? 'abstrakt' : '';
-  let draftPal = origPal, draftBild = origBild, prevNacht = false, prevSz = 'sommer';
+  const origN = STYLE.paletteMaxN || 0;
+  const origCustomJson = JSON.stringify(STYLE.paletteCustom || {});
+  let draftPal = origPal, draftBild = origBild, prevNacht = false, prevSz = 'sommer', cmpOn = false;
   const draftCustom = Object.assign({}, STYLE.paletteCustom || {});
-  let draftN = STYLE.paletteMaxN || 0;
-  const saveBtn = el.querySelector('#dsSave'), prevEl = el.querySelector('#dsPrev');
+  let draftN = origN;
+  const saveBtn = el.querySelector('#dsSave'), prevEl = el.querySelector('#dsPrev'), cmpBtn = el.querySelector('#dsCmp');
   const updPrev = () => {
-    if (prevEl) prevEl.innerHTML = darstPreviewSvg(draftPal, draftBild, prevNacht, prevSz);
-    const dirty = draftPal !== origPal || draftBild !== origBild;
+    if (prevEl) {
+      prevEl.innerHTML = cmpOn
+        ? '<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px"><div><small style="display:block;padding:2px 4px;font-weight:700">Aktuell: ' + esc(darstLabel(origPal)) + '</small>' + darstPreviewSvg(origPal, origBild, prevNacht, prevSz) + '</div><div><small style="display:block;padding:2px 4px;font-weight:700">Vorschau: ' + esc(darstLabel(draftPal)) + '</small>' + darstPreviewSvg(draftPal, draftBild, prevNacht, prevSz) + '</div></div>'
+        : darstPreviewSvg(draftPal, draftBild, prevNacht, prevSz);
+    }
+    const dirty = draftPal !== origPal || draftBild !== origBild || draftN !== origN || JSON.stringify(draftCustom) !== origCustomJson;
     if (saveBtn) saveBtn.disabled = !dirty;
   };
+  if (cmpBtn) cmpBtn.onclick = () => { cmpOn = !cmpOn; cmpBtn.setAttribute('aria-pressed', String(cmpOn)); updPrev(); };
   el.querySelectorAll('#dsPrevZeit button').forEach((b) => { b.onclick = () => { prevNacht = b.dataset.z === 'nacht'; el.querySelectorAll('#dsPrevZeit button').forEach((x) => x.setAttribute('aria-pressed', x === b)); updPrev(); }; });
   el.querySelectorAll('#dsPrevSz button').forEach((b) => { b.onclick = () => { prevSz = b.dataset.s; el.querySelectorAll('#dsPrevSz button').forEach((x) => x.setAttribute('aria-pressed', x === b)); updPrev(); }; });
   const gb = el.querySelector('#dsGoBequem'); if (gb) gb.onclick = () => { zuDlg(); ACT.bequem(); };
@@ -179,6 +186,9 @@ ACT.darst = () => modal(darstHtml(), (el) => {
     if (draftPal !== origPal) {
       if (draftPal === 'region') localStorage.removeItem('wachstum-palette'); else localStorage.setItem('wachstum-palette', draftPal);
       localStorage.removeItem('wachstum-palette-custom'); localStorage.removeItem('wachstum-palette-n');
+    } else {
+      if (draftN > 0) localStorage.setItem(STYLE.paletteKeys.n, String(draftN)); else localStorage.removeItem(STYLE.paletteKeys.n);
+      if (Object.keys(draftCustom).length) localStorage.setItem(STYLE.paletteKeys.c, JSON.stringify(draftCustom)); else localStorage.removeItem(STYLE.paletteKeys.c);
     }
   });
   const markCount = () => { el.querySelectorAll('#dsEdit .dsEditSw').forEach((sw, i) => { const weg = draftN > 0 && i >= draftN; sw.style.opacity = weg ? '0.28' : '1'; sw.style.filter = weg ? 'grayscale(1)' : 'none'; }); };
@@ -188,22 +198,15 @@ ACT.darst = () => modal(darstHtml(), (el) => {
       draftN = parseInt(b.dataset.n, 10) || 0;
       el.querySelectorAll('#dsCount button').forEach((x) => x.setAttribute('aria-pressed', x === b));
       markCount();
+      updPrev();
     };
   });
   el.querySelectorAll('#dsEdit input[type=color]').forEach((inp) => {
     inp.oninput = () => {
       draftCustom[inp.dataset.i] = inp.value;
       const sp = inp.parentNode.querySelector('span'); if (sp) sp.textContent = inp.value.toUpperCase();
+      updPrev();
     };
-  });
-  const ap = el.querySelector('#dsApply');
-  if (ap) ap.onclick = () => darstNeu(() => {
-    if (draftBild) localStorage.setItem('wachstum-bild', draftBild); else localStorage.removeItem('wachstum-bild');
-    if (draftPal !== origPal) {
-      if (draftPal === 'region') localStorage.removeItem('wachstum-palette'); else localStorage.setItem('wachstum-palette', draftPal);
-    }
-    if (draftN > 0) localStorage.setItem(STYLE.paletteKeys.n, String(draftN)); else localStorage.removeItem(STYLE.paletteKeys.n);
-    if (Object.keys(draftCustom).length) localStorage.setItem(STYLE.paletteKeys.c, JSON.stringify(draftCustom)); else localStorage.removeItem(STYLE.paletteKeys.c);
   });
   const rs = el.querySelector('#dsReset');
   if (rs) rs.onclick = () => darstNeu(() => { localStorage.removeItem(STYLE.paletteKeys.c); localStorage.removeItem(STYLE.paletteKeys.n); });

@@ -97,3 +97,35 @@ test('Pause bei Schnee auf der Bank statt unter dem Baum; Beet ohne Namen heißt
     const b = BEDS[0]; b.title = 'Eigenes Beet'; const n = beetN(b), q = beetQ(b); b.title = 'Mein Beet'; return [GARD.trees.length > 0, wo.gelbebank, wo.holzbank, n, q, beetN(b)]; })()`));
   expect(r).toEqual([true, 'bank', 'bank', 'Basilikum & Tomate', 'Beet „Basilikum & Tomate“', 'Mein Beet']);
 });
+
+test('Vorhaben (220): ein Jahr lang über alle Regionen bleibt kein angenommenes Vorhaben ohne Fortschritt oder Wartegrund liegen', async () => {
+  const { REGIONEN } = require('./pruefregionen');
+  const probleme = [];
+  for (const reg of REGIONEN) {
+    const page = rechner({ region: reg });
+    const res = await page.evaluate(() => {
+      const V = window.__api.vorh(), st = window.__st, out = [];
+      st.hilf = true;
+      st.day = 150;
+      const fragOk = V.frag('schale');
+      if (fragOk && V.stand().now) out.push('Pflöcke vor Ja gesetzt');
+      if (fragOk) {
+        window.__api.cmd('vorhAntwort', 'ja');
+        let lastN = V.stand().now ? (V.stand().now.n || 0) : -1, still = 0;
+        for (let i = 0; i < 365 && V.stand().now; i++) {
+          st.day += 1;
+          if (st.day > 365) { st.year += 1; st.day = 1; }
+          V.tick();
+          const cur = V.stand().now;
+          if (!cur) break;
+          if ((cur.n || 0) > lastN) { lastN = cur.n || 0; still = 0; }
+          else if (!cur.wart) { still++; if (still > 2) { out.push('Hängt ohne v.wart an Tag ' + st.day); break; } }
+          else still = 0;
+        }
+      }
+      return out;
+    });
+    res.forEach((p) => probleme.push(reg + ': ' + p));
+  }
+  expect(probleme).toEqual([]);
+});
