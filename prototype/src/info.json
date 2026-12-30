@@ -1,11 +1,18 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.149",
+  "version": "0.150",
   "datum": "2026-12-30",
   "neu": [
-    "Gartenbuch: Alle 19 Obstbäume, alle 18 Laub-, Nadel- und Hofbäume (z. B. rosa Kirschblüte, rötlicher Fächerahorn, Kiefer, Birke mit weißem Stamm) und alle Wildkräuter im Beet haben jetzt eigene, klar erkennbare Papierschnitt-Bilder"
+    "Alle Schließen-Knöpfe (×) in Objekt-Popups (Seidenraupen, Hühner, Enten, Teich, Schuppen usw.), Saatgut-Blatt, Dialogen, Zettel, Weltkarte und Seitenblatt sind jetzt exakt gleich groß (44 × 44 px mit einheitlicher Symbolgröße)"
   ],
   "frueher": [
+    {
+      "version": "0.149",
+      "datum": "2026-12-30",
+      "neu": [
+        "Gartenbuch: Alle 19 Obstbäume, alle 18 Laub-, Nadel- und Hofbäume (z. B. rosa Kirschblüte, rötlicher Fächerahorn, Kiefer, Birke mit weißem Stamm) und alle Wildkräuter im Beet haben jetzt eigene, klar erkennbare Papierschnitt-Bilder"
+      ]
+    },
     {
       "version": "0.148",
       "datum": "2026-12-30",
