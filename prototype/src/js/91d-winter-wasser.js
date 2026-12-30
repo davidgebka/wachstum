@@ -41,9 +41,10 @@ const WASSER = {
 };
 // im Kanal baden (28zb-schlamm.js), zwischen dem zweiten und dritten Steg vor dem Ufer; Wärme im Dampfbad: Die Figur ist drinnen nicht zu sehen
 WASSER.teich = () => { const p = GARD.pond; if (!p || wxNow.cover > 0.1 || WX.tmax[dI(st.day)] < 0) return null; const [w, dd] = pondWD(p); return { x: p.x, z: p.z, ax: p.x, az: p.z + dd / 2 + 0.4, y: -0.22, pose: 'scrape', bade: true, ms: 8000, tropf: 'spritz', look: p }; };
+WASSER.ring = () => { if (!GIBT.speicher || tankArtK() !== 'ring' || SIM.tank[dI(st.day)] < 300 || wxNow.cover > 0.1 || WX.tmax[dI(st.day)] < 0) return null; const p = tankVor(); return { x: BARREL.x, z: BARREL.z, ax: p.x, az: p.z, y: -0.28, pose: 'stretch', bade: true, ms: 9000, tropf: 'spritz', look: BARREL }; };
 WASSER.kanal = () => { if (!KAN) return null; const K = kanalPlan(), S = K.stege, i = S.length > 2 ? 1 : 0, x = S.length > 1 ? (S[i].x + S[i + 1].x) / 2 : S[0].x - 1.2; return { x, z: K.u + 0.5, ax: x, az: K.u - 0.4, y: -0.62, pose: 'scrape', bade: true, ms: 9000, tropf: 'spritz' }; };
 WASSER.dampf = () => { const o = dampfOrt(); return o && kaltJetzt() ? { x: o.x, z: o.z, ax: o.ax, az: o.az, y: 0, pose: 'sit', weg: true, ms: 12000, tropf: '' } : null; };
-const WASSERSATZ = { teich: 'baden', kanal: 'baden', dampf: 'dampf', dusche: 'dusche', bach: 'baden', tonne: 'abkuehl' };
+const WASSERSATZ = { teich: 'baden', ring: 'baden', kanal: 'baden', dampf: 'dampf', dusche: 'dusche', bach: 'baden', tonne: 'abkuehl' };
 const TROPF = [], tropfG = new THREE.Group(); scene.add(tropfG);
 const tropfTick = (t, art, x, y, z) => {
   if (!TROPF.length) { if (!art) return; const g = new THREE.SphereGeometry(0.026, 6, 5), m = new THREE.MeshBasicMaterial({ color: STYLE.c('regen') }); for (let i = 0; i < 22; i++) { const q = new THREE.Mesh(g, m); tropfG.add(q); TROPF.push(q); } }
@@ -67,7 +68,7 @@ const insWasser = (k) => {
   if (k === 'topf') goal('gh_topf'); if (k === 'dampf') goal('dampfbad'); if (k === 'kanal') goal('kanalbad');
   SPASS.ort = o; SPASS.weiter = null; FIG.look = o.look || null; return true;
 };
-const spassMenue = () => [schneeDa() && !smDa() ? ['schneemann', 'Schneemann bauen', true] : null].concat(WASSER.topf && WASSER.topf() ? [['topf', 'Im heißen Topf baden', true]] : []).concat(WASSER.dampf() ? [['dampf', 'Ins Dampfbad gehen', true]] : []).concat([['teich', 'Im Teich baden'], ['kanal', 'Im Kanal baden'], ['dusche', 'Duschen'], ['bach', 'Im Bach baden'], ['tonne', 'Am Regenspeicher abkühlen'], ['hydrant', 'Unter dem Hydranten abkühlen']].filter(([k]) => WASSER[k] && WASSER[k]()).map((q) => q.concat(true))).filter(Boolean);
+const spassMenue = () => [schneeDa() && !smDa() ? ['schneemann', 'Schneemann bauen', true] : null].concat(WASSER.topf && WASSER.topf() ? [['topf', 'Im heißen Topf baden', true]] : []).concat(WASSER.dampf() ? [['dampf', 'Ins Dampfbad gehen', true]] : []).concat([['teich', 'Im Teich baden'], ['ring', 'In der Zisterne baden'], ['kanal', 'Im Kanal baden'], ['dusche', 'Duschen'], ['bach', 'Im Bach baden'], ['tonne', 'Am Regenspeicher abkühlen'], ['hydrant', 'Unter dem Hydranten abkühlen']].filter(([k]) => WASSER[k] && WASSER[k]()).map((q) => q.concat(true))).filter(Boolean);
 CMD.spass = (k) => { if (st.speed >= 1) setSpeed(0.05); if (st.lvl !== 'garden') goGarden(); if (RAST.on) rastEnd(performance.now()); return k === 'schneemann' ? baueSchneemann() : insWasser(k); };
 // Von selbst: jeder Einfall höchstens einmal am Spieltag; wer gerade dringend gießen müsste, spielt nicht
 const spassAuto = (t) => {
@@ -99,7 +100,11 @@ const animSpass = (t) => {
   if (o && S.act) tropfTick(t, o.tropf, o.x != null ? FIG.x : (FIG.x + BARREL.x) / 2, terraceY(FIG.x, FIG.z) + (o.tropf === 'fall' ? 0 : o.x != null ? 0 : 0.5), o.x != null ? FIG.z : (FIG.z + BARREL.z) / 2); else tropfTick(t, '');
 };
 OBJX.push({ k: 'schneemann', mesh: () => (smG.visible ? smG : null), def: () => ({ t: 'Schneemann', i: 'Er bleibt stehen, bis der Schnee taut.', a: [['smweg', 'Wegräumen', true]] }), run: () => { objClose(); st.sm = null; save(); } });
+OBJX.push({ k: 'bach', mesh: () => (typeof GEL !== 'undefined' && GEL.bach && typeof bachG !== 'undefined' && bachG.children.length ? bachG : null),
+  def: () => ({ t: 'Bach', i: WASSER.bach() ? 'Klares, kühles Wasser fließt durch den Garten.' : 'Bei Schnee ist das Wasser zu kalt zum Baden.', a: WASSER.bach() && isCozy() ? [['bbad', 'Im Bach baden', true]] : [] }),
+  run: (a) => { objClose(); if (a === 'bbad' && !CMD.spass('bach')) toast('Gerade kommt die Figur dort nicht hin.'); } });
 OBJRUN.kuehl = () => { CMD.spass('tonne'); };
+OBJRUN.rbad = () => { CMD.spass('ring'); };
 // Baden im heißen Topf geht das ganze Jahr, am schönsten bei Schnee
 WASSER.topf = () => { const T = topfOrt(); if (!T || topfGrad(today()) < 35) return null; return { x: T.x, z: T.z, ax: T.x + T.r + 0.35, az: T.z, y: -0.38, pose: 'stretch', bade: true, ms: 14000, tropf: 'spritz' }; };
 WASSERSATZ.topf = 'gh_topf';

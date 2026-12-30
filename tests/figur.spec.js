@@ -662,3 +662,34 @@ test('Rauchen: von Haus aus aus, nur was es dort gab, nie im Regen; Erntegefäß
   }
   expect(beet.size).toBe(REGIONEN.length);
 });
+
+test('Figureneditor: alle Vorschaukarten und Figur malen sichtbar, ohne rohe Schlüssel oder Fehler', async ({ page }) => {
+  const errors = await open(page, { grafik: true });
+  await page.evaluate(() => window.__api.open('chrEdit'));
+  await expect(page.locator('#chrPrev')).toBeVisible();
+  for (const tab of ['kopf', 'kleid']) {
+    await page.click('#chrTabs [data-v="' + tab + '"]');
+    await expect(page.locator('.chrOpts .th').first()).toBeVisible();
+    const res = await page.evaluate((t) => {
+      const bad = [];
+      const prev = document.getElementById('chrPrev');
+      if (prev) {
+        const ctx = prev.getContext('2d'), d = ctx.getImageData(0, 0, prev.width, prev.height).data;
+        let s = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 20) s++;
+        if (s < prev.width * prev.height * 0.03) bad.push(t + ':chrPrev-leer(' + s + ')');
+      }
+      document.querySelectorAll('.chrOpts .th').forEach((btn) => {
+        const lbl = (btn.textContent || '').trim();
+        if (!lbl || /undefined|NaN|\[object Object\]|^[a-z]+_[a-z]+$/.test(lbl)) bad.push(t + ':label:' + lbl);
+        const cv = btn.querySelector('canvas');
+        if (!cv) { bad.push(t + ':' + lbl + ':kein-canvas'); return; }
+        const ctx = cv.getContext('2d'), px = ctx.getImageData(0, 0, cv.width, cv.height).data;
+        let solid = 0; for (let i = 3; i < px.length; i += 4) if (px[i] > 20) solid++;
+        if (solid < cv.width * cv.height * 0.02) bad.push(t + ':' + lbl + ':kaum-Pixel(' + solid + ')');
+      });
+      return bad;
+    }, tab);
+    expect(res, 'Tab ' + tab).toEqual([]);
+  }
+  expect(errors).toEqual([]);
+});

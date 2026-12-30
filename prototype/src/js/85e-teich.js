@@ -143,10 +143,11 @@ TEICHIDS.forEach((id, nr) => OBJX.push({
   def: () => {
     const p = teichVon(id), d = today(), fed = hasAct('fishfeed', id, d); if (!p) return null;
     return { t: teichName(p), i: pondWord(d, p),
-      a: [p.kind === 'fisch' ? ['pfeed', fed ? 'Heute schon gefüttert' : 'Fische füttern', !fed] : null, ['pkind', p.kind === 'fisch' ? 'Fische umsiedeln (Naturteich)' : 'Fische einsetzen (Fischteich)', true], ['pgr', 'Größe ändern', true], ['pmove', 'Verschieben', true], ['pdel', 'Zuschütten', true]].filter(Boolean) };
+      a: [isCozy() && WASSER.teich() ? ['pbad', 'Im Teich baden', true] : null, p.kind === 'fisch' ? ['pfeed', fed ? 'Heute schon gefüttert' : 'Fische füttern', !fed] : null, ['pkind', p.kind === 'fisch' ? 'Fische umsiedeln (Naturteich)' : 'Fische einsetzen (Fischteich)', true], ['pgr', 'Größe ändern', true], ['pmove', 'Verschieben', true], ['pdel', 'Zuschütten', true]].filter(Boolean) };
   },
   run: (a) => {
     const p = teichVon(id), T = POND3[nr]; if (!p) return;
+    if (a === 'pbad') { objClose(); if (!CMD.spass('teich')) toast('Gerade kommt die Figur dort nicht hin.'); return; }
     if (a === 'pfeed') { CMD.act('fishfeed', id); const fx = p.x + 0.1, fz = p.z + pondWD(p)[1] * 0.25; T.feedAt = [fx - p.x, fz - p.z]; T.feedT = performance.now() + 6000; for (let k = 0; k < 3; k++) setTimeout(() => teichVon(id) && pondRipple(fx + (Math.random() - 0.5) * 0.15, fz + (Math.random() - 0.5) * 0.1, false, p), 300 * k); if (isCozy()) figDo({ x: fx, z: p.z + pondWD(p)[1] / 2 + 0.35 }, 'kneel', sayV('fish_feed') || 'Eine kleine Prise reicht.', heartSm); return; }
     if (a === 'pkind') { objClose(); const k = p.kind === 'fisch' ? 'natur' : 'fisch'; CMD.pondKind(k, id); toast(k === 'natur' ? 'Die Fische sind umgesiedelt. Im nächsten Frühjahr kommen Frösche und Molche.' : 'Fünf Goldfische sind eingesetzt. Frösche laichen hier jetzt kaum noch.'); return; }
     if (a === 'pmove') { objClose(); pondPlaceStart(p.size, p.kind, id); return; }
