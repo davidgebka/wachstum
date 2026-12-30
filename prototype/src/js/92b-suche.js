@@ -132,9 +132,11 @@ ACT.suche = (q0) => {
     ein.oninput = zeig; ein.value = typeof q0 === 'string' ? q0 : '';
     ein.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'ArrowDown') schritt(1); else if (e.key === 'ArrowUp') schritt(-1); else if (e.key === 'Enter') los(n); else return; e.preventDefault(); };
     zeig();
+    // Lage und Form vor showModal setzen (modal ruft bind davor auf), sonst steht das Fenster ein Bild lang oben links
+    const o = suchBtn.getBoundingClientRect(); if (o.width) { dlg.style.setProperty('--sx', o.left + 'px'); dlg.style.setProperty('--sy', o.top + 'px'); }
+    dlg.classList.add('suche');
   });
-  const o = suchBtn.getBoundingClientRect(); if (o.width) dlg.style.setProperty('--sx', o.left + 'px'); if (o.width) dlg.style.setProperty('--sy', o.top + 'px'); // breiter Bildschirm: klappt aus dem Feld auf
-  dlg.classList.add('suche'); $('#suIn').focus();
+  $('#suIn').focus();
 };
 suchBtn.onclick = () => ACT.suche(); suchBtn.dataset.taste = /Mac|iP/.test(navigator.platform || '') ? '⌘K' : 'Strg+K';
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') { e.preventDefault(); if (tourI >= 0 || !suchBtn.offsetWidth) return; if (dlg.classList.contains('suche') && dlg.open) dlg.close(); else ACT.suche(); } else if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') && typeof undo === 'function' && typeof UNDO !== 'undefined' && UNDO.length) { e.preventDefault(); undo(); renderPanel(); toast('Letzter Schritt rückgängig gemacht.'); } });

@@ -53,7 +53,10 @@ test('Suche: geschlossen eine kleine Lupe mit Tastenhinweis, offen ein Feld an d
     expect(X.x - (I.x + I.width), 'Abstand Feld–X').toBeGreaterThanOrEqual(6); expect(I.y - D.y, 'Luft über dem Feld').toBeGreaterThanOrEqual(4); return I; };
   await page.setViewportSize({ width: 1440, height: 900 }); await open(page, { blatt: false, stufe: 'cozy' }); const feld = page.locator('#suchBtn'), A = await feld.boundingBox();
   expect(A.width).toBe(44); await feld.hover(); await expect(page.locator('#tipp')).toContainText(/Strg\+K|⌘K/);
-  await feld.click(); const B = await reihe(); expect([B.x - 8, B.y].map(Math.round)).toEqual([A.x, A.y].map(Math.round));
+  // kein Zwischenbild oben links: beim showModal stehen Form und Lage schon fest
+  await page.evaluate(() => { const o = HTMLDialogElement.prototype.showModal; HTMLDialogElement.prototype.showModal = function () { window.__beiOeffnen = [this.className, this.style.getPropertyValue('--sx')]; return o.call(this); }; });
+  await feld.click(); expect(await page.evaluate(() => window.__beiOeffnen)).toEqual(['suche', Math.round(A.x) + 'px']);
+  const B = await reihe(); expect([B.x - 8, B.y].map(Math.round)).toEqual([A.x, A.y].map(Math.round));
   await page.keyboard.type('pause'); await expect(page.locator('.suR').first()).toContainText('Pause'); await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 390, height: 844 }); expect((await feld.boundingBox()).width).toBe(44);
   await page.evaluate(() => document.querySelector('#dlg').close()); await page.locator('#suchBtn').click(); await reihe(); await page.evaluate(() => document.querySelector('#dlg').close());
