@@ -168,7 +168,7 @@ const nbSteck = (k, zurueckTab) => {
     if (nn(1)) z.push(['Gute Nachbarn', nn(1)]); if (nn(-1)) z.push(['Schlechte Nachbarn', nn(-1)]); if (SEEDNOTE[k]) z.push(['Samen', SEEDNOTE[k]]); if (REIF[k]) z.push(['Reif', REIF[k]]); z.push(['Samensammlung', da ? 'dabei seit ' + da : 'kommt mit der ersten Ernte']);
   }
   const col = istWald ? nbCol('waldgruen') : baum ? OBST[k].col : COL[k] || nbCol('maigruen');
-  const pic = FAM[k] === 'Pilze' ? nbPilzSvg(col, nbCol('creme'), null, 0, true) : nbPflSvg(k, col, baum || istWald);
+  const pic = FAM[k] === 'Pilze' ? nbPilzSvg(k, '', '', 0, true) : nbPflSvg(k, col, baum || istWald);
   return nbDetailHtml(zurueckTab === 'pilze' ? 'data-nbt="pilze"' : 'data-nbk=""', zurueckTab === 'pilze' ? 'Alle Pilze' : 'Alle Pflanzen', pic, nbName(k), b.l, 'Heimat: ' + b.h, b.t, z);
 };
 const nbKarten = (ks, isPilz) => '<div class="nbGrid">' + ks.map((k) => {
@@ -176,7 +176,7 @@ const nbKarten = (ks, isPilz) => '<div class="nbGrid">' + ks.map((k) => {
   const da = CROP[k] ? st.seeds[k] : OBST[k] ? GARD.trees.some((t) => t.art === k) : (typeof waldListe === 'function' && waldListe().some((t) => t.k === k));
   const lat = PFLBUCH[k] ? PFLBUCH[k].l : '';
   const col = CROP[k] ? COL[k] || nbCol('maigruen') : OBST[k] ? OBST[k].col : nbCol('waldgruen');
-  const pic = isPilz ? nbPilzSvg(col, nbCol('creme'), null, 0, true) : nbPflSvg(k, col, isTree);
+  const pic = isPilz ? nbPilzSvg(k, '', '', 0, true) : nbPflSvg(k, col, isTree);
   return nbCardHtml({ attrs: isPilz ? 'data-nbp="' + k + '"' : 'data-nbk="' + k + '"', yes: !!da, pic, title: esc(nbName(k)), lat: lat || (CROP[k] ? FAM[k] : 'Baum'), badge: da ? (CROP[k] ? 'Samentüte ' + jahrZ(da) : 'im Garten') : '' });
 }).join('') + '</div>';
 const nbPflanzen = (k) => {
@@ -355,11 +355,11 @@ const naturBuch = (tab, x) => {
     el.querySelectorAll('canvas[data-pet]').forEach((cv) => {
       const g = cv.getContext('2d'), pk = cv.dataset.pet; g.clearRect(0, 0, cv.width, cv.height);
       try {
-        const tmp = document.createElement('canvas'); tmp.width = pk === 'schildkroete' ? 180 : 128; tmp.height = pk === 'schildkroete' ? 180 : 96;
+        const tmp = document.createElement('canvas'); tmp.width = pk === 'schildkroete' ? 140 : 128; tmp.height = pk === 'schildkroete' ? 110 : 96;
         const tg = tmp.getContext('2d');
-        if (pk === 'katze' && typeof drawCat === 'function') drawCat(tg, 'idle', 0);
-        else if (pk === 'hund' && typeof drawDog === 'function') drawDog(tg, GARD.dog || { coat: 0, fur: 'braun' }, 'idle', 0);
-        else if (pk === 'schildkroete' && typeof drawTort === 'function') { tg.setTransform(1, 0, 0, 1, 90, 96); drawTort(tg, GARD.tort || { panzer: 'oliv' }, 'idle', 0); }
+        if (pk === 'katze' && typeof drawCat === 'function') drawCat(tg, 'sit', 0);
+        else if (pk === 'hund' && typeof drawDog === 'function') drawDog(tg, GARD.dog || { coat: 0, fur: 'braun' }, 'sit', 0);
+        else if (pk === 'schildkroete' && typeof drawTort === 'function') drawTort(tg, GARD.tort || { panzer: 'oliv' }, 'idle', 0);
         const W = tmp.width, H = tmp.height, px = tg.getImageData(0, 0, W, H).data;
         let x0 = W, y0 = H, x1 = 0, y1 = 0;
         for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; }
@@ -367,8 +367,7 @@ const naturBuch = (tab, x) => {
           const bw = x1 - x0 + 1, bh = y1 - y0 + 1, s = Math.min((cv.width * 0.80) / bw, (cv.height * 0.80) / bh);
           const dx = (cv.width - bw * s) / 2, dy = (cv.height - bh * s) / 2;
           g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-          if (pk === 'katze' || pk === 'hund') { g.save(); g.translate(0, cv.height); g.scale(1, -1); g.drawImage(tmp, x0, y0, bw, bh, dx, cv.height - dy - bh * s, bw * s, bh * s); g.restore(); }
-          else g.drawImage(tmp, x0, y0, bw, bh, dx, dy, bw * s, bh * s);
+          g.drawImage(tmp, x0, y0, bw, bh, dx, dy, bw * s, bh * s);
         }
       } catch (e) { /* Rückfall leer */ }
     });
