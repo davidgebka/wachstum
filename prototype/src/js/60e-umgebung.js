@@ -275,11 +275,11 @@ const umgBahnBuild = () => {
   void zS;
 };
 
-const umgDampf = [];
+const umgDampf = [], umgSchafe = [];
 const umgLavaBuild = () => {
   const L = LAWN, M = 5, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
-  const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(503); umgDampf.length = 0;
+  const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(503); umgDampf.length = 0; umgSchafe.length = 0;
   const E = landAktiv(), ostBau = E && E.seite === 'O' ? E.m : 0;
   const px0 = x0 - 4.5, px1 = x1 + ostBau + 4.8, pz0 = zN - 5.0, pz1 = zS + 0.6;
   const topC = sn ? F.schnee + '|0.94' : F.oliv + '|0.86';
@@ -293,9 +293,11 @@ const umgLavaBuild = () => {
     T.geo(new THREE.DodecahedronGeometry(r, 0).scale(1.2, 0.55 + rnd() * 0.28, 1.0), (i % 2 ? F.kohle : F.schiefer) + '|0.9', px, r * 0.2, pz, 0, rnd() * 6, 0);
     T.geo(new THREE.DodecahedronGeometry(r * 0.85, 0).scale(1.05, 0.24, 0.95), topC, px, r * 0.44, pz, 0, rnd() * 6, 0);
   }
-  // Schafweide im Westen: Gras-Fläche auf dem gemeinsamen Sockel, Holzzaun, Tränke & 2 Schafe mit Beinen
+  // Schafweide im Westen: Gras-Fläche auf dem gemeinsamen Sockel, Holzzaun, Tränke & 2 echte Schafe (NBILD.schaf)
   const wx = x0 - 2.35, pw = 3.7, pd = L.d - 0.2, pzC = L.z;
-  T.kasten(pw, 0.03, pd, sn ? F.schnee + '|0.95' : F.maigruen + '|0.88', wx, -0.008, pzC);
+  const weideM = new THREE.Mesh(new THREE.BoxGeometry(pw, 0.03, pd), new THREE.MeshLambertMaterial({ color: sn ? F.schnee : (typeof lawnMats !== 'undefined' && lawnMats[0] ? lawnMats[0].color : F.maigruen) }));
+  weideM.position.set(wx, -0.008, pzC); weideM.receiveShadow = true; umgG.add(weideM);
+  if (!sn) umgGrasMat = weideM.material;
   const zP0 = pzC - pd / 2 + 0.45, zP1 = pzC + pd / 2 - 0.35;
   for (let i = 0; i <= 3; i++) {
     const pz = zP0 + i * (zP1 - zP0) / 3;
@@ -309,14 +311,17 @@ const umgLavaBuild = () => {
   });
   T.kasten(0.95, 0.28, 0.42, F.dunkelholz + '|0.88', wx - 0.85, 0.16, zP0 + 0.65);
   T.kasten(0.82, 0.06, 0.3, (sn ? F.schnee : F.schieferblau) + '|0.92', wx - 0.85, 0.29, zP0 + 0.65);
-  [[wx - 0.35, pzC - 0.35, 0.35], [wx + 0.55, pzC + 1.15, -0.55]].forEach(([sx, sz, ry]) => {
-    const cs = Math.cos(ry), snR = Math.sin(ry);
-    [[-0.18, -0.11], [0.18, -0.11], [-0.18, 0.11], [0.18, 0.11]].forEach(([lx, lz]) =>
-      T.kasten(0.06, 0.24, 0.06, F.kohle + '|0.9', sx + lx * cs - lz * snR, 0.14, sz + lx * snR + lz * cs)
-    );
-    T.geo(new THREE.DodecahedronGeometry(0.28, 0).scale(1.3, 0.85, 0.85), F.schnee + '|0.92', sx, 0.38, sz, 0, ry, 0);
-    T.kasten(0.15, 0.15, 0.15, F.kohle + '|0.9', sx + 0.34 * cs, 0.46, sz - 0.34 * snR);
-  });
+  if (typeof NBILD !== 'undefined' && NBILD.schaf && typeof nutzTex === 'function' && typeof flatGeo !== 'undefined') {
+    const B = NBILD.schaf;
+    [[wx - 0.35, pzC - 0.35, 0, 'steh', 1], [wx + 0.55, pzC + 1.15, 1, 'pick', -1]].forEach(([sx, sz, f, pose, dir]) => {
+      const m = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ map: nutzTex('schaf', f, pose, 0), transparent: true, alphaTest: 0.2, side: THREE.DoubleSide }));
+      m.scale.set(B.w * dir, B.h, 1);
+      m.position.set(sx, B.h * 0.48, sz);
+      m.userData.dir = dir;
+      umgDynG.add(m);
+      umgSchafe.push(m);
+    });
+  }
   T.fertig(); umgSchatten(umgG);
   if (typeof glowTex !== 'undefined') {
     [[x1 + ostBau + 2.2, zN + 2.4], [x1 + ostBau + 3.1, zS - 3.0], [x0 + 3.0, zN - 2.4]].forEach(([dx, dz], i) => {
@@ -429,14 +434,14 @@ const umgNycBuild = () => {
 const umgTick = (t) => {
   const art = GEL.umgebung || (GEL.strasse ? 'strasse' : GEL.terrasse && !GEL.bach ? 'terrasse' : '');
   if (!art || st.roots) {
-    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
+    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0; umgSchafe.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
     return;
   }
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const landS = typeof landStand === 'function' ? landStand() + (GARD.build && GARD.build.k === 'land' ? 'b' : '') : '';
   const key = [art, LAWN.w, LAWN.d, st.roots, REGK, landS, sn].join('|');
   if (key !== umgK) {
-    umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0;
+    umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0; umgSchafe.length = 0;
     if (art === 'bahn') umgBahnBuild();
     else if (art === 'lava') umgLavaBuild();
     else if (art === 'chinampa') umgChinampaBuild();
@@ -466,7 +471,8 @@ const umgTick = (t) => {
     const wet = wxNow && wxNow.rain > 0.35;
     umgNbFig.visible = !nbListe().length && h >= 8 && h < 20 && !wet;
     if (umgNbFig.visible && !REDUCE) umgNbFig.rotation.z = Math.sin(t / 1400) * 0.04;
-  } else if (art === 'lava' && umgDampf.length) {
+  } else if (art === 'lava') {
+    if (umgSchafe.length && typeof cam !== 'undefined') umgSchafe.forEach((m) => { m.lookAt(cam.position.x, m.position.y, cam.position.z); });
     umgDampf.forEach((sp) => {
       if (REDUCE) { sp.material.opacity = 0.22; return; }
       const v = (t / 7000 + sp.userData.ph) % 1;

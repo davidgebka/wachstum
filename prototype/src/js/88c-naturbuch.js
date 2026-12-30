@@ -273,7 +273,7 @@ const nbPilze = (k) => {
   if (wp) {
     const da = st.pilze && st.pilze[wp.id], baum = wp.baum && typeof WALD !== 'undefined' && WALD[wp.baum] ? WALD[wp.baum].n : '';
     const rows = [['Essbarkeit', pilzEssbarWort(wp.e)], ['Saison', fmt(jt(wp.von, 'a')) + ' bis ' + fmt(jt(wp.bis, 'a'))]];
-    if (baum) rows.push(['Partnerbaum', baum]); if (wp.h) rows.push(['Heimat', wp.h]); rows.push(['Status', da ? 'entdeckt am ' + fmt(da[1]) : 'noch nicht entdeckt']);
+    if (baum) rows.push(['Partnerbaum', baum]); if (wp.h) rows.push(['Heimat', wp.h]); if (wp.warn) rows.push(['Hinweis', wp.warn]); rows.push(['Status', da ? 'entdeckt am ' + fmt(da[1]) : 'noch nicht entdeckt']);
     return nbDetailHtml('data-nbt="pilze"', 'Alle Pilze', nbPilzSvg(wp.id, '', '', 0, !!da), wp.n, wp.l, pilzEssbarWort(wp.e), da ? wp.t : 'Tippe diesen Pilz im Garten an, um ihn ins Gartenbuch aufzunehmen.', rows);
   }
   const regP = typeof pilzFuerRegion === 'function' ? pilzFuerRegion() : [];
@@ -286,7 +286,7 @@ const nbPilze = (k) => {
     const baum = p.baum && typeof WALD !== 'undefined' && WALD[p.baum] ? 'bei ' + WALD[p.baum].n : '';
     return nbCardHtml({ attrs: 'data-nbp="' + p.id + '"', yes: da, lock: !da, pic: nbPilzSvg(p.id, '', '', 0, da), title: da ? esc(p.n) : '?', lat: da ? p.l : '', sub: fmt(jt(p.von, 'a')) + '–' + fmt(jt(p.bis, 'a')) + (baum ? ' · ' + baum : ''), badge: da ? pilzEssbarWort(p.e) : '' });
   };
-  return '<div class="note"><b>' + gotP + ' von ' + regP.length + '</b> Wildpilzen dieser Region entdeckt. Tippe Pilze im Garten an, um sie einzutragen.</div>'
+  return '<div class="note"><b>' + gotP + ' von ' + regP.length + '</b> Wildpilzen dieser Region entdeckt. Tippe Pilze im Garten an, um sie einzutragen.<br><b>Hinweis:</b> Dieses Buch ist keine Bestimmungshilfe zum Sammeln.</div>'
     + (kultHier.length ? '<h3>Zuchtpilze im Beet</h3>' + nbKarten(kultHier, true) : '')
     + '<h3>Wildpilze in ' + esc(REG.n) + '</h3><div class="nbGrid">' + regP.map(pCard).join('') + '</div>'
     + (kultSonst.length ? '<h3>Zuchtpilze aus anderen Regionen</h3>' + nbKarten(kultSonst, true) : '')

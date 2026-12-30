@@ -1,23 +1,31 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.151",
+  "version": "0.152",
   "datum": "2026-12-30",
   "neu": [
-    "Gartenbuch: Absturz bei Pflanzen aus anderen Regionen behoben (214); auch noch unentdeckte Pilze öffnen jetzt ihre Beschreibung mit Fundort-Hinweis (212)",
-    "Beet-Fokus: Ein Klick oder Tipp ins Leere außerhalb des Beets führt jetzt direkt zurück in den Garten (215)",
-    "Abgesteckte Vorhaben: Pflöcke erscheinen erst nach deinem „Ja“; während des Baus zeigen Karte und Schild den Status oder den Wartegrund (220)",
-    "Ställe & Gehege: lassen sich beim Bauen und Verschieben drehen, das Tor zeigt mit Vorschau-Fläche nach draußen und nicht mehr in Wände (226)",
-    "Suche: enthält jetzt auch Regendach, Rankhilfe, Zweige, Mulch, Beetgröße, Folie/Glashüllen, Nistkasten und Beetschilder samt Beet-Auswahl; Eingabefelder sind neutral statt rötlich, Beschreibungen brechen auf zwei Zeilen um (217, 225)",
-    "Umgebungsrasen übernimmt in allen Regionen die Grundfarbe der eigenen Wiese (209)",
-    "Ernte-Auswahl heißt ehrlich „Rezept ansehen“, solange kein echter Kochtisch im Garten steht (221)",
-    "Darstellung: neue 2D-Vorschau mit Tag/Nacht- und Jahreszeiten-Umschaltern; Änderungen werden erst bei „Übernehmen“ gespeichert und einmal neu geladen (210)",
-    "Kontextmenü: Rechtsklick oder langes Drücken am Handy auf freien Rasen öffnet „Hier bauen“ (Beet, Baum, Deko & Möbel, Weg) (216)",
-    "Leere Beete bekommen einen ruhigen Vorschlag mit „Ja, mach das“, „Etwas anderes“ oder „Leer lassen“ (219)",
-    "Teepause bei Regen bevorzugt jetzt überdachte Bänke und Stühle vor dem Boden (218)",
-    "Umbenennen-Fenster bietet „Automatisch benennen“ zum Zurücksetzen auf den inhaltsabhängigen Beetnamen (222)",
-    "Beet-Editor-Fußleiste ohne überstehenden hellen Kasten (223); Ladebild-Pflanze wächst direkt und geschmeidig auf (211)"
+    "Gartenbuch (Pilze): Alle 8 Wildpilze tragen jetzt einen klaren Verwechslungs- und Sammelhinweis; oben im Pilz-Reiter steht ausdrücklich, dass das Buch keine Bestimmungshilfe zum Sammeln ist (213)",
+    "Südisland (Umgebung): Auf der Nachbarweide stehen statt der einfachen Platzhalter jetzt echte Schaf-Zeichnungen aus dem Garten auf einer farblich angepassten Wiese (224)"
   ],
   "frueher": [
+    {
+      "version": "0.151",
+      "datum": "2026-12-30",
+      "neu": [
+        "Gartenbuch: Absturz bei Pflanzen aus anderen Regionen behoben (214); auch noch unentdeckte Pilze öffnen jetzt ihre Beschreibung mit Fundort-Hinweis (212)",
+        "Beet-Fokus: Ein Klick oder Tipp ins Leere außerhalb des Beets führt jetzt direkt zurück in den Garten (215)",
+        "Abgesteckte Vorhaben: Pflöcke erscheinen erst nach deinem „Ja“; während des Baus zeigen Karte und Schild den Status oder den Wartegrund (220)",
+        "Ställe & Gehege: lassen sich beim Bauen und Verschieben drehen, das Tor zeigt mit Vorschau-Fläche nach draußen und nicht mehr in Wände (226)",
+        "Suche: enthält jetzt auch Regendach, Rankhilfe, Zweige, Mulch, Beetgröße, Folie/Glashüllen, Nistkasten und Beetschilder samt Beet-Auswahl; Eingabefelder sind neutral statt rötlich, Beschreibungen brechen auf zwei Zeilen um (217, 225)",
+        "Umgebungsrasen übernimmt in allen Regionen die Grundfarbe der eigenen Wiese (209)",
+        "Ernte-Auswahl heißt ehrlich „Rezept ansehen“, solange kein echter Kochtisch im Garten steht (221)",
+        "Darstellung: neue 2D-Vorschau mit Tag/Nacht- und Jahreszeiten-Umschaltern; Änderungen werden erst bei „Übernehmen“ gespeichert und einmal neu geladen (210)",
+        "Kontextmenü: Rechtsklick oder langes Drücken am Handy auf freien Rasen öffnet „Hier bauen“ (Beet, Baum, Deko & Möbel, Weg) (216)",
+        "Leere Beete bekommen einen ruhigen Vorschlag mit „Ja, mach das“, „Etwas anderes“ oder „Leer lassen“ (219)",
+        "Teepause bei Regen bevorzugt jetzt überdachte Bänke und Stühle vor dem Boden (218)",
+        "Umbenennen-Fenster bietet „Automatisch benennen“ zum Zurücksetzen auf den inhaltsabhängigen Beetnamen (222)",
+        "Beet-Editor-Fußleiste ohne überstehenden hellen Kasten (223); Ladebild-Pflanze wächst direkt und geschmeidig auf (211)"
+      ]
+    },
     {
       "version": "0.150",
       "datum": "2026-12-30",
