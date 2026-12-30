@@ -1,11 +1,18 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.142",
+  "version": "0.143",
   "datum": "2026-12-30",
   "neu": [
-    "Flüssigere Darstellung: Bewegte Umgebungsobjekte (Zug, Boot, Nachbar) und schwingende Türen erzwingen nicht mehr bei jedem einzelnen Bild eine komplette Neuberechnung der Schattenkarte (rund 4× weniger Schatten-Neuaufbauten)"
+    "Dialogfenster (z. B. „Unter Glas und Folie“) färben sich beim Öffnen nicht mehr rötlich ein: Fokus-Färbung gilt nur noch für echte Bedienelemente, nicht mehr für den gesamten Inhaltsbereich"
   ],
   "frueher": [
+    {
+      "version": "0.142",
+      "datum": "2026-12-30",
+      "neu": [
+        "Flüssigere Darstellung: Bewegte Umgebungsobjekte (Zug, Boot, Nachbar) und schwingende Türen erzwingen nicht mehr bei jedem einzelnen Bild eine komplette Neuberechnung der Schattenkarte (rund 4× weniger Schatten-Neuaufbauten)"
+      ]
+    },
     {
       "version": "0.141",
       "datum": "2026-12-30",

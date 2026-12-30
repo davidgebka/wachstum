@@ -27,7 +27,7 @@ body.cbPat .meter i u,body.cbPat .tankbar i{background-image:repeating-linear-gr
 .vorsRibbon{padding:8px 12px;border-radius:var(--e-knopf);background:var(--tg);color:var(--ink);font-weight:800;margin:8px 0}
 #dlg .in{padding-bottom:28px}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-:is(button,a,input,select,textarea,summary,[tabindex],svg):focus-visible{outline:none;background-color:color-mix(in srgb,var(--fokus) 18%,transparent)}
+:is(button,a,input,select,textarea,summary,[tabindex="0"]:not([role="region"]),svg):focus-visible{outline:none;background-color:color-mix(in srgb,var(--fokus) 18%,transparent)}
 body{--pw:clamp(388px,29vw,436px)}#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) var(--pw)}
 #stage{position:relative;overflow:hidden;background:var(--scene);touch-action:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -864,7 +864,7 @@ dialog,dialog .in{outline:none}#stage.eve #dateLine{-webkit-backdrop-filter:none
 .tischD summary::after{content:'›';margin-left:8px;transition:transform .15s}.tischD[open] summary::after{transform:rotate(90deg)}.act .czGo{background:none;border:0;padding:0;height:44px}.samS{flex-wrap:wrap;margin-bottom:8px}.samS p{flex:1 1 100%}.samS small{display:block;font-size:var(--s-klein);color:var(--mute)}.samS details{flex:1}.samS details[open]{flex-basis:100%}.samS details summary{font-weight:400;font-size:var(--s-neben)}
 .stufB{display:block;flex:none;width:100%;height:6px;border-radius:var(--e-rund);background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}.stufB i{display:block;height:100%;border-radius:var(--e-rund);background:var(--haupt)}
 /* Tastaturrahmen auf geschnittenen Knöpfen: Papierschnitt bleibt erhalten, Fokus über klaren Rahmen sichtbar */
-:is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:none;background-color:color-mix(in srgb,var(--fokus) 26%,var(--panel))}
+:is(button,a,input,select,textarea,summary,[tabindex="0"]:not([role="region"])):focus-visible{outline:none;background-color:color-mix(in srgb,var(--fokus) 26%,var(--panel))}
 .dlgX:focus-visible,.omX:focus-visible,.ssX:focus-visible,.ztX:focus-visible,.wkPopX:focus-visible,#sheetTog:focus-visible,#weltBtn:focus-visible,#suchBtn:focus-visible,#modeBtn:focus-visible,#modeSplit:focus-within,.chip:focus-visible,.btn:not(.leise):focus-visible,.nbTabs button:focus-visible{outline:none;box-shadow:none;background-color:color-mix(in srgb,var(--fokus) 28%,var(--knopf))}
 #suIn:focus-visible,#bauSuch:focus-visible,.chrRow input:focus-visible,.bauSuch input:focus-visible{outline:none;box-shadow:none;background-color:color-mix(in srgb,var(--fokus) 18%,var(--panel))}
 .kennZeig,body .kennZeig,body #objMenu .kennZeig,body #app .kennZeig,body dialog .kennZeig{outline:none;background-color:color-mix(in srgb,var(--fokus) 32%,var(--panel));background-image:none}
