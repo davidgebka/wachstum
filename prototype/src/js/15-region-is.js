@@ -170,13 +170,13 @@ wege: [
   geschichte: {
     n: 'Ein warmes Haus im kalten Norden', ende: 'Mittsommer', fertig: 'Die grüne Kiste versorgt das Dorf', warte: 'Das Glashaus läuft rund. Zu Jónsmessa feiern wir im hellen Sommer.',
     kapitel: [
-      { auf: 'Draußen fegt der Wind, drinnen wärmt die Erde. Säe die ersten schnellen Kulturen und prüfe das heiße Wasser.', t: 'Das erste Grün', zu: 'Die ersten Kisten sind voll. Eine Holzbank wartet am Eingang für eine kurze Kaffeepause.', bau: ['holzbaenke'],
+      { auf: 'Draußen fegt der Wind, drinnen wärmt die Erde. Säe die ersten schnellen Kulturen und prüfe das heiße Wasser.', t: 'Das erste Grün', zu: 'Die ersten Kisten sind voll. Eine kurze Kaffeepause am Glashaus tut gut.', bau: [],
         sagt: [['nachbar', 'Fræin eru komin upp!'], ['nachbar', 'Kaffi úti í sól?']] },
-      { auf: 'Die Tage werden lang. Nutz das echte Sonnenlicht, spar bei den Lampen und ernte reichlich.', t: 'Licht ohne Nacht', zu: 'Warme Laternen hängen am Hof, auch wenn der Himmel gar nicht mehr dunkel wird.', bau: ['laternen'], farben: ['papier', 'ocker'],
+      { auf: 'Die Tage werden lang. Nutz das echte Sonnenlicht, spar bei den Lampen und ernte reichlich.', t: 'Licht ohne Nacht', zu: 'Der Himmel wird im Sommer kaum dunkel, und das Glashaus steht in voller Kraft.', bau: [],
         sagt: [['nachbar', 'Þetta er eins og sumar alla nótt.'], ['nachbar', 'Frábært grænmeti!']] },
-      { auf: 'Im Herbst werden die Tage kurz. Bereite die grüne Kiste und deine Winterbeleuchtung gut vor.', t: 'Grün im grauen Wind', zu: 'Vor dem Glashaus stehen geschützte Holzkisten. Im Ort spricht man von deinem Gemüse.', bau: ['holzkisten'], farben: ['schieferblau', 'schnee', 'ocker', 'altrosa'],
+      { auf: 'Im Herbst werden die Tage kurz. Bereite die grüne Kiste und deine Winterbeleuchtung gut vor.', t: 'Grün im grauen Wind', zu: 'Im Ort spricht man von deinem Gemüse und den warmen Beeten im kalten Wind.', bau: [],
         sagt: [['nachbar', 'Við erum svo þakklát fyrir kassann.'], ['nachbar', 'Bestu tómatar á Suðurlandi.']] },
-      { auf: 'Wenn das Jahr sich schließt, ist das Glashaus der warme Treffpunkt für das ganze Dorf.', t: 'Gróðurhúsið', zu: 'Zu Jónsmessa steht ein kleiner Holzbogen am Hof. Das Licht brennt das ganze Jahr weiter.', bau: ['holzbogen'], farben: ['schieferblau', 'holz', 'schiefer'],
+      { auf: 'Wenn das Jahr sich schließt, ist das Glashaus der warme Treffpunkt für das ganze Dorf.', t: 'Gróðurhúsið', zu: 'Das Licht im Glashaus brennt das ganze Jahr weiter und wärmt die Nachbarschaft.', bau: [],
         sagt: [['nachbar', 'Gleðilega Jónsmessu!'], ['nachbar', 'Sjáumst á næsta ári!']] }
     ]
   },

@@ -59,7 +59,7 @@ const festSchmuckTick = (t) => {
   const f = st.roots ? null : festHeute(), K = REG.geschichte && !st.roots ? REG.geschichte.kapitel.slice(0, st.gesch.k) : [], d = Math.floor(st.day), A = GARD.lawn, zeit = K.length > 2 ? Math.floor(d / 20) : 0, key = [A.w, A.d, st.roots, f && f.d, K.length, zeit, GARD.name, STR && tischDa() ? GARD.tisch.s : 0].join();
   if (key !== schmuckK) {
     schmuckK = key; teileWeg(schmuckG); schmuckG.children.slice().forEach((m) => { schmuckG.remove(m); if (m.geometry && !m.isSprite) m.geometry.dispose(); });
-    const L = K.flatMap((k) => k.bau.map((b) => [b, k])).concat(f && f.bau ? f.bau.map((b) => [b, f]) : []);
+    const L = K.flatMap((k) => (k.bau || []).map((b) => [b, k])).concat(f && f.bau ? f.bau.map((b) => [b, f]) : []);
     if (L.length) { const T = bauTeile(schmuckG), O = festOrte(); T.licht = (x, y, z, s) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: MOESC.lichtWarm, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); sp.position.set(x, y, z); sp.scale.setScalar(s); sp.visible = false; schmuckG.add(sp); };
       T.bild = (w, h, bg, txt, c, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), nySchrift(w, h, bg, txt, c)); m.position.set(x, y, z); schmuckG.add(m); }; L.forEach(([b, W]) => FESTBAU[b] && FESTBAU[b](T, O, W)); T.fertig(); }
   }
