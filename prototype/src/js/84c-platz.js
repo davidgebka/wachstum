@@ -42,8 +42,30 @@ const pzZeichne = (liste, rect) => {
 // Die Startfunktionen setzen treePlace.heim = { n: Name, o: das Stück }
 const heimPick = (tp) => { const { o } = tp.heim, A = pzArt(tp), am = tp.gen ? tp.gen.spotAt : A.frei; return (tp.gen && tp.gen.start && tp.gen.start(tp.liste)) || am(o.x, o.z) || Object.assign({ shade: [] }, o, { x: o.x, z: o.z }); };
 const daheim = () => { const tp = treePlace, h = tp && tp.heim, p = tp && tp.pick; return !!h && !tp.gedreht && !!p && Math.hypot(p.x - h.o.x, p.z - h.o.z) < 0.04 && (p.b == null || h.o.b == null || (p.b === h.o.b && p.t === h.o.t)); };
+let ctxOrt = null; // gemerkter Rechtsklick-/Langdruck-Ort für „Hier bauen“
+const ctxOrtNeu = (x, z) => { ctxOrt = x != null && z != null ? { x, z, bis: Date.now() + 120000 } : null; };
+const ctxOrtNimm = () => { const o = ctxOrt; ctxOrt = null; return o && Date.now() <= o.bis ? o : null; };
+const ctxPickFuer = (tp, A, ort) => {
+  if (!ort || !A) return null;
+  const am = tp.gen ? tp.gen.spotAt : A.frei;
+  const hit = am && am(ort.x, ort.z);
+  if (hit) return hit;
+  if (!tp.liste || !tp.liste.length) return null;
+  const best = tp.liste.reduce((a, b) => (Math.hypot(b.x - ort.x, b.z - ort.z) < Math.hypot(a.x - ort.x, a.z - ort.z) ? b : a));
+  return Math.hypot(best.x - ort.x, best.z - ort.z) <= 3.2 ? ((am && am(best.x, best.z)) || best) : null;
+};
 // Beginn der Platzwahl: einmal rechnen, dann bleibt die Schattierung stehen
-const pzStart = () => { const tp = treePlace, A = tp && pzArt(tp); tp.liste = A ? pzListe(A.frei) : null; if (A) pzZeichne(tp.liste, A.rect); if (tp.heim) tp.pick = heimPick(tp); else if (tp.gen && tp.gen.start) tp.pick = tp.gen.start(tp.liste); else if (!tp.pick && tp.liste) tp.pick = pzVorschlag(tp.liste, A); };
+const pzStart = () => {
+  const tp = treePlace, A = tp && pzArt(tp);
+  tp.liste = A ? pzListe(A.frei) : null;
+  if (A) pzZeichne(tp.liste, A.rect);
+  if (tp.heim) { tp.pick = heimPick(tp); return; }
+  const ort = !tp.pick ? ctxOrtNimm() : null;
+  if (ort && tp.gen && tp.gen.startCtx) { tp.pick = tp.gen.startCtx(ort); return; }
+  if (ort) { const p = ctxPickFuer(tp, A, ort); if (p) { tp.pick = p; return; } }
+  if (tp.gen && tp.gen.start) tp.pick = tp.gen.start(tp.liste);
+  else if (!tp.pick && tp.liste) tp.pick = pzVorschlag(tp.liste, A);
+};
 // Luft um das neue Stück: Abstand zu Beeten, Ställen, Bäumen und großer Deko, mehr als ein Meter zählt nicht. Sonst klebt alles in der Mitte aneinander.
 const pzDinge = () => BEDS.map((b) => [b.x, b.z, b.w / 2, b.d / 2]).concat(nutzAlle().map((o) => [o.x, o.z, (o.b || 1) / 2, (o.t || 1) / 2]), GARD.trees.map((t) => [t.x, t.z, 0.6, 0.6]), dekoList().filter((o) => DEKO_KAT[o.k] && DEKO_KAT[o.k].schritte).map((o) => [o.x, o.z, ...dekoHalb(o)]));
 const pzLuft = ([x0, x1, z0, z1], D) => D.reduce((m, [x, z, w, d]) => Math.min(m, Math.max(x0 - x - w, x - w - x1, z0 - z - d, z - d - z1)), 1);

@@ -105,8 +105,8 @@ const objPlace = () => {
   }
   objEl.style.left = clamp(left, 8, rechts - w - 8) + 'px'; objEl.style.top = clamp(tp, topMin, vp.h - h - 8) + 'px';
 };
-const objOpen = (k, o) => { if (k === 'shed') einmalMerken('shed'); objAt = { k, o }; objRender(); };
-const objClose = () => { objAt = null; objEl.hidden = true; document.body.classList.remove('menue'); toastLage(); };
+const objOpen = (k, o) => { if (typeof pieZu === 'function') pieZu(); if (k === 'shed') einmalMerken('shed'); objAt = { k, o }; objRender(); };
+const objClose = () => { if (typeof pieZu === 'function') pieZu(); objAt = null; objEl.hidden = true; document.body.classList.remove('menue'); toastLage(); };
 // Zuschauen: Antippen zeigt nur Name und Beschreibung, ohne Handgriffe (Punkt 12). Der Hund bellt, die eigene Katze lässt sich streicheln.
 const schauRender = () => {
   const df = objAt.t ? { t: objAt.t, i: objAt.i } : objDef(objAt.k); if (!df) { objClose(); return; }

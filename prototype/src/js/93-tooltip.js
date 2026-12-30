@@ -22,13 +22,13 @@ const tipText = (el) => {
   const t = el.dataset.tip || el.getAttribute('aria-label') || '', neu = t && (el.classList.contains('nurZ') || !tipNorm(el.innerText).includes(tipNorm(t))) ? t : '', k = el.dataset.taste;
   return k && MAUS.matches ? (neu || t || el.innerText.trim()).replace(/\.$/, '') + ' (Taste ' + k + ')' : neu;
 };
-const tipPlan = (el, ms) => { clearTimeout(tipT); const t = tipText(el); if (t) tipT = setTimeout(() => { if (el.isConnected && el.getClientRects().length) tipAuf(el, esc(tipText(el))); }, ms); };
+const tipPlan = (el, ms) => { if (el && el.closest && el.closest('#pieMenu')) return; clearTimeout(tipT); const t = tipText(el); if (t) tipT = setTimeout(() => { if (el.isConnected && el.getClientRects().length) tipAuf(el, esc(tipText(el))); }, ms); };
 document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse' || tipFest) return; const el = tipZiel(e.target); if (el === tipBei && el) return; tipZu(); if (el && !e.buttons) tipPlan(el, TIPMS); });
 document.addEventListener('pointerout', (e) => { if (e.pointerType !== 'mouse' || tipFest) return; if (tipBei && e.target === tipBei && (!e.relatedTarget || !tipBei.contains(e.relatedTarget))) tipZu(); });
 document.addEventListener('pointerdown', (e) => {
   tipDruck = performance.now();
   const w = e.target.closest && e.target.closest('.czWhy'); tipZuletzt = tipFest && w && w.dataset.k === tipFest ? tipFest : ''; tipZu();
-  const el = e.pointerType !== 'mouse' && tipZiel(e.target); if (!el || !tipText(el)) return;
+  const el = e.pointerType !== 'mouse' && tipZiel(e.target); if (!el || (el.closest && el.closest('#pieMenu')) || !tipText(el)) return;
   const x = e.clientX, y = e.clientY, ab = () => { clearTimeout(tipT); ['pointerup', 'pointercancel', 'pointermove'].forEach((n) => document.removeEventListener(n, weg, true)); };
   const weg = (q) => { if (q.type !== 'pointermove' || Math.hypot(q.clientX - x, q.clientY - y) > 9) ab(); };
   ['pointerup', 'pointercancel', 'pointermove'].forEach((n) => document.addEventListener(n, weg, true));

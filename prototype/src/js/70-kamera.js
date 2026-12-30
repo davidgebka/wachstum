@@ -128,6 +128,7 @@ const ctxZeig = (ox, oy) => {
   if (treePlace || st.gedit || st.watch || toolArm || st.roots) return;
   const h = hitAt(ox, oy);
   if (h) {
+    if (typeof pieZeig === 'function' && pieZeig(ox, oy, h, null)) return;
     if (h.k === 'obj' || h.k === 'figur') { objShow(h.ref); return; }
     if (h.k === 'deko') { openDekoObj(h.ref); return; }
     if (h.k === 'baum') { const w = waldById(h.ref); if (w) waldInfo(w); else selectTree(h.ref); return; }
@@ -136,25 +137,7 @@ const ctxZeig = (ox, oy) => {
   }
   if (st.lvl !== 'garden') return;
   const g = groundAt(ox, oy); if (!g || !inLawn(g.x, g.z, 0)) return;
-  const menu = typeof objEl !== 'undefined' && objEl; if (!menu) return;
-  objAt = { k: 'boden', o: null, p: [g.x, g.y || 0, g.z] };
-  const rows = [
-    ['b_beet', 'Beet', () => ACT.bauen('Beete & Boden')],
-    ['b_baum', 'Baum', () => ACT.bauen('Bäume & Natur')],
-    ['b_deko', 'Deko & Möbel', () => ACT.bauen('Möbel & Deko')],
-    ['b_weg', 'Weg', () => (typeof wegDialog === 'function' ? wegDialog() : ACT.bauen('Beete & Boden'))]
-  ];
-  menu.innerHTML = '<div class="omH" style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-left:6px"><b>Hier bauen</b><button type="button" class="omX" aria-label="Schließen">×</button></div>'
-    + rows.map(([id, lbl]) => '<button type="button" class="omB" data-ctx="' + id + '">' + esc(lbl) + '</button>').join('');
-  menu.hidden = false;
-  menu.querySelector('.omX').onclick = () => objClose();
-  menu.querySelectorAll('[data-ctx]').forEach((btn) => {
-    btn.onclick = () => { const r = rows.find((x) => x[0] === btn.dataset.ctx); objClose(); if (r) r[2](); };
-  });
-  if (typeof knopfZeichen === 'function') knopfZeichen();
-  const r = stageEl.getBoundingClientRect(), mw = menu.offsetWidth || 200, mh = menu.offsetHeight || 180;
-  menu.style.left = Math.max(8, Math.min(r.width - mw - 8, ox - mw / 2)) + 'px';
-  menu.style.top = Math.max(8, Math.min(r.height - mh - 8, oy - 24)) + 'px';
+  if (typeof pieZeig === 'function') pieZeig(ox, oy, null, g);
 };
 canvas.addEventListener('contextmenu', (e) => { e.preventDefault(); ctxZeig(e.offsetX, e.offsetY); });
 // Malen (Pflanz-Editor mit gewähltem Pinsel) und Verschieben (Garten bearbeiten)

@@ -6,6 +6,7 @@ const navTipp = (k) => {
   if (blattAuf() && st.sideTab === k && !nahDran() && !st.gedit) { setSheet(SH_MIN); return; }
   if (st.gedit) st.gedit = false;
   if (nahDran()) goGarden();
+  if (typeof ctxOrtNeu === 'function') ctxOrtNeu(null, null);
   tab(k); setSheet(SH_HALF); $('#secPlant').scrollTop = $('#secTime').scrollTop = 0;
 };
 const kurzGarten = () => {

@@ -393,9 +393,9 @@ const dekoPickAt = (sx, sy) => {
   });
   return best;
 };
-const openDekoObj = (id) => {
+const ensureDekoObj = (id) => {
   const o = dekoById(id), v = o && dekoVar(o.k), m = dekoMeshes.get(id);
-  if (!o || !v || !m) return false;
+  if (!o || !v || !m) return null;
   const key = 'deko:' + id;
   if (!OBJX.some((x) => x.k === key)) {
     OBJX.push({
@@ -480,7 +480,11 @@ const openDekoObj = (id) => {
       }
     });
   }
-  objOpen(key, m);
+  return { key, m };
+};
+const openDekoObj = (id) => {
+  const r = ensureDekoObj(id); if (!r) return false;
+  objOpen(r.key, r.m);
   return true;
 };
 

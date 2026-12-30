@@ -30,6 +30,7 @@ const wegStart = (k) => {
   const dazu = (L, i, j) => (ok(i, j) && L.length < frei && !L.some((w) => F.i(w[1]) === i && F.j(w[2]) === j) ? L.concat([[k, F.x(i), F.z(j)]]) : L);
   treePlace = { pick: null, gen: {
     spotAt: (x, z) => { const i = F.i(x), j = F.j(z); return ok(i, j) ? { x: F.x(i), z: F.z(j) } : null; }, rect: pzMitte(WEGC / 2), start: () => null,
+    startCtx: (o) => { const i = F.i(o.x), j = F.j(o.z); return ok(i, j) ? { x: F.x(i), z: F.z(j), L: [[k, F.x(i), F.z(j)]] } : null; },
     mal: (a, b) => { let L = da(), i = F.i(a.x), j = F.j(a.z); const i1 = F.i(b.x), j1 = F.j(b.z), vor = L; L = dazu(L, i, j); while (i !== i1 || j !== j1) { if (Math.abs(i1 - i) > Math.abs(j1 - j)) i += Math.sign(i1 - i); else j += Math.sign(j1 - j); L = dazu(L, i, j); } if (L !== vor) setz(L); },
     zurueck: (p) => { treePlace.pick = p; tpBuild(); tpBar(); },
     tap: (sx, sy) => { const g = groundAt(sx, sy); if (!g) return; const i = F.i(g.x), j = F.j(g.z), L = da(), ohne = L.filter((w) => F.i(w[1]) !== i || F.j(w[2]) !== j); if (ohne.length < L.length) { setz(ohne); return; } const neu = dazu(L, i, j); if (neu === L) toast(frei <= L.length ? 'Mehr Wege passen nicht in den Garten.' : treePlace.gen.no, null, null, undefined, true); else setz(neu); },
