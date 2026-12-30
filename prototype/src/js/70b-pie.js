@@ -110,7 +110,7 @@ const pieAktionen = (h, g) => {
       ]
     };
   }
-  // 2. Beet / Pflanze → Ernten / Aufgabe / Gießen / Säen / Mehr
+  // 2. Beet / Pflanze → Empfehlung (leeres Beet) / Ernten / Aufgabe / Gießen / Säen / Mehr
   if ((h.k === 'beet' || h.k === 'pflanze') && h.ref) {
     const c = h.ref, b = c.b, tasks = typeof czTasksAll === 'function' ? czTasksAll(d).filter((t) => t.b === b.n) : [];
     const ripe = ripeIn(b, d);
@@ -120,6 +120,13 @@ const pieAktionen = (h, g) => {
       if (isCozy()) czRun(t); else CMD.task(t.key, t.t || t.line, b.id, t.act);
       renderPanel();
     };
+    if (typeof beetFreiGanz === 'function' && beetFreiGanz(b, d) && st.tut == null && typeof empfDialog === 'function') {
+      items.push({ id: 'empf', icon: 'licht', lbl: 'Empfehlung', need: true, run: () => empfDialog(b) });
+      items.push({ id: 'saeen', icon: 'saeen', lbl: 'Säen', run: () => { focusBed(b.n, c.k); if (isCozy() && typeof ACT.czPick === 'function') ACT.czPick(); } });
+      if (GIBT.wasser) items.push({ id: 'giessen', icon: 'giessen', lbl: 'Gießen', run: () => { if (isCozy()) czRun({ key: 'w|' + b.id, b: b.n, act: 'water', line: beetN(b) + ' gießen' }); else CMD.task('w|' + b.id, 'Gießen', b.id, 'water'); renderPanel(); } });
+      items.push({ id: 'mehr', icon: 'mehr', lbl: 'Mehr', run: () => focusBed(b.n, c.k) });
+      return { titel: beetN(b), items: items.slice(0, 4) };
+    }
     if (ripe.length) {
       usedAct.add('harvest');
       const rt = tasks.find((t) => t.act === 'harvest');

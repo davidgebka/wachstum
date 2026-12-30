@@ -1,11 +1,18 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.162",
+  "version": "0.163",
   "datum": "2026-12-30",
   "neu": [
-    "Regionale Deko-Stücke (z. B. Katzenschrein, Kotoji-Laterne, Steinpagode und alle weiteren aus 85m2-deko198) bleiben beim Neuladen und beim Gartenwechsel jetzt dauerhaft erhalten; der Lichtzustand der Steinlaterne wird mitgespeichert"
+    "Pie-Menü auf leeren Beeten: „Empfehlung pflanzen“ liegt jetzt direkt als erste Schnellaktion im Pie-Menü"
   ],
   "frueher": [
+    {
+      "version": "0.162",
+      "datum": "2026-12-30",
+      "neu": [
+        "Regionale Deko-Stücke (z. B. Katzenschrein, Kotoji-Laterne, Steinpagode und alle weiteren aus 85m2-deko198) bleiben beim Neuladen und beim Gartenwechsel jetzt dauerhaft erhalten; der Lichtzustand der Steinlaterne wird mitgespeichert"
+      ]
+    },
     {
       "version": "0.161",
       "datum": "2026-12-30",
