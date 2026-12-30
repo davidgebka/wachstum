@@ -672,3 +672,4 @@ const DEKO_ICON = {
     }).join('')
   )
 };
+if (typeof GARD !== 'undefined' && GARD.deko != null) { const dk = sanDeko(GARD.deko); if (dk.length) GARD.deko = dk; else delete GARD.deko; }

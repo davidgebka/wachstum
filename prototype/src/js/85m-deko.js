@@ -81,10 +81,11 @@ const sanDeko = (arr) => {
       const r = { id: typeof o.id === 'string' && o.id ? o.id : 'dk' + (i + 1), k: o.k, x: Math.round(o.x * 20) / 20, z: Math.round(o.z * 20) / 20, r: Number.isFinite(o.r) ? ((Math.round(o.r) % 4) + 4) % 4 : 0 };
       if (Number.isFinite(o.y) && o.y > 0) r.y = Math.round(o.y * 100) / 100;
       if (typeof o.tree === 'string' && o.tree) r.tree = o.tree;
+      if (o.an) r.an = true;
       return r;
     });
 };
-if (typeof GARD !== 'undefined' && GARD.deko != null) { const dk = sanDeko(GARD.deko); if (dk.length) GARD.deko = dk; else delete GARD.deko; }
+// Erstbereinigung läuft erst in 85m2-deko198.js, nachdem alle regionalen DEKO_KAT-Einträge registriert sind.
 
 // Low-Poly Siebdruck 3D-Bauformen. DEKO_KAT.s streckt sie auf echte Maße (Sitzhöhe etwa 45 cm, Tisch 72 cm, Dusche 2,1 m);
 // DEKO_KAT.r ist der echte Radius am Boden.
