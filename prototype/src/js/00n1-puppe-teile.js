@@ -8,15 +8,15 @@ const PUP_KAT = (() => {
   const labels = {
     kurz: 'kurz', zopf: 'Zopf', locken: 'Locken', glatze: 'ohne', dutt: 'Dutt', bob: 'Bob', lang: 'lang', scheitel: 'Scheitel', pony: 'Pony', pferdeschwanz: 'Zopf hoch', afro: 'Afro', locs: 'Locs', seitenzopf: 'Seitenzopf', wellenbob: 'Wellenbob', silberlocken: 'Silberlocken',
     keiner: 'keiner', stoppel: 'Stoppel', schnurrbart: 'Schnurrbart', spitzbart: 'Spitzbart', vollbart: 'Vollbart',
-    keine: 'keine', rund: 'rund', eckig: 'eckig', sonnenbrille: 'Sonne',
-    stroh: 'Strohhut', muetze: 'Mütze', sonne: 'Sonnenhut', kranz: 'Kranz', kappe: 'Kappe', kapuze: 'Kapuze', sugegasa: 'Sugegasa', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut',
-    tee: 'Shirt', hemd: 'Hemd', pulli: 'Pullover', jacke: 'Hemdjacke', regen: 'Regenjacke', winter: 'Wintermantel',
-    weste: 'Weste', strick: 'Strickjacke', arbeit: 'Arbeitsjacke', mantel: 'Mantel', walk: 'Walkjacke', leinen: 'Leinenhemd', hanten: 'Hanten', huipil: 'Huipil', tilma: 'Umhang (Tilma)',
+    keine: 'keine', rund: 'rund', eckig: 'eckig', schildpatt: 'Schildpatt', sonnenbrille: 'Sonne',
+    stroh: 'Strohhut', muetze: 'Mütze', woll: 'Wollmütze', sonne: 'Sonnenhut', kranz: 'Kranz', kappe: 'Kappe', kapuze: 'Kapuze', stirnband: 'Stirnband', kopftuch: 'Kopftuch', sugegasa: 'Sugegasa', basecap: 'Basecap', basken: 'Baskenmütze', fischer: 'Fischerhut',
+    tee: 'Shirt', hemd: 'Hemd', hemd_hoch: 'Hemd gekrempelt', pulli: 'Pullover', zopfstrick: 'Zopfstrick', jacke: 'Hemdjacke', regen: 'Regenjacke', winter: 'Wintermantel',
+    weste: 'Weste', hosentraeger: 'Hosenträger', strick: 'Strickjacke', arbeit: 'Arbeitsjacke', mantel: 'Mantel', walk: 'Walkjacke', leinen: 'Leinenhemd', hanten: 'Hanten', schuerze: 'Gartenschürze', huipil: 'Huipil', tilma: 'Umhang (Tilma)',
     normal: 'schlicht', wach: 'wach', sanft: 'sanft', markant: 'markant', reif: 'freundlich', voll: 'voll',
     uni: 'uni', streifen: 'Streifen', karo: 'Karo', passe: 'Lopapeysa',
-    hose: 'Hose', latz: 'Latzhose', shorts: 'Shorts', rock: 'Rock',
+    hose: 'Hose', latz: 'Latzhose', shorts: 'Shorts', schlag: 'Schlaghose', rock: 'Rock',
     stiefel: 'Stiefel', sandale: 'Sandalen', gummi: 'Gummistiefel', halbschuh: 'Halbschuh', turnschuh: 'Turnschuh',
-    keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch', guertel: 'Gürtel', oberlippe: 'Oberlippe', kinn: 'Kinn', wangen: 'Wangen', ohne: 'ohne', badeanzug: 'Badeanzug', bade: 'Badehose', badehose: 'Badehose', zweiteiler: 'Zweiteiler',
+    keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch', seidentuch: 'Seidentuch', guertel: 'Gürtel', blume: 'Blume', oberlippe: 'Oberlippe', kinn: 'Kinn', wangen: 'Wangen', ohne: 'ohne', badeanzug: 'Badeanzug', bade: 'Badehose', badehose: 'Badehose', zweiteiler: 'Zweiteiler',
   };
   return {
     labels,

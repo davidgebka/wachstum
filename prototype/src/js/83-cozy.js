@@ -580,7 +580,7 @@ const hatFalten = (c) => (c.falten === undefined ? c.face === 'reif' : !!c.falte
 // Reihen „m“: mehrere Teile zugleich, jeder Knopf schaltet eins an oder ab
 const CHRM = {
   beard: { alle: () => BARTTEIL, hat: (c, v) => bartTeile(c.beard).includes(v), um: (c, v) => { const L = bartTeile(c.beard); c.beard = bartVon(L.includes(v) ? L.filter((x) => x !== v) : L.concat(v)); }, nur: (v) => ({ beard: bartVon([v]) }) },
-  extra: { alle: () => zeitKleid('extra', ['halstuch', 'seidentuch', 'guertel']).filter((v) => v !== 'seidentuch' || isFrei('extra:seidentuch')), hat: (c, v) => extraListe(c.extra).includes(v), um: (c, v) => { const L = extraListe(c.extra); c.extra = extraVon(L.includes(v) ? L.filter((x) => x !== v) : L.filter((x) => v === 'guertel' || x === 'guertel').concat(v)); }, nur: (v) => ({ extra: v }) },
+  extra: { alle: () => zeitKleid('extra', ['halstuch', 'seidentuch', 'guertel', 'blume']).filter((v) => v !== 'seidentuch' || isFrei('extra:seidentuch')), hat: (c, v) => extraListe(c.extra).includes(v), um: (c, v) => { const L = extraListe(c.extra), tuch = (x) => x === 'halstuch' || x === 'seidentuch'; c.extra = extraVon(L.includes(v) ? L.filter((x) => x !== v) : L.filter((x) => !tuch(v) || !tuch(x)).concat(v)); }, nur: (v) => ({ extra: v }) },
   freckles: { alle: () => ['sommersprossen', 'falten', 'wangen'], hat: (c, v) => (v === 'falten' ? hatFalten(c) : v === 'wangen' ? c.wangen !== false : !!c.freckles), nur: (v) => ({ freckles: v === 'sommersprossen', falten: v === 'falten', wangen: v === 'wangen' }),
     um: (c, v) => { if (v === 'falten') c.falten = !hatFalten(c); else if (v === 'wangen') { if (c.wangen === false) delete c.wangen; else c.wangen = false; } else if (c.freckles) delete c.freckles; else c.freckles = true; } }
 };

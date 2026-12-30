@@ -7,9 +7,9 @@ const CHR = {
   hair: ['kurz', 'zopf', 'locken', 'glatze', 'dutt', 'bob', 'lang', 'scheitel', 'pony', 'pferdeschwanz', 'afro', 'locs', 'seitenzopf', 'wellenbob', 'silberlocken'],
   hairC: CHRC.hairC,
   beard: ['keiner', 'stoppel', 'schnurrbart', 'spitzbart', 'vollbart'],
-  glasses: ['keine', 'rund', 'eckig', 'sonnenbrille'],
+  glasses: ['keine', 'rund', 'eckig', 'sonnenbrille', 'schildpatt'],
   top: kleidFarben('top', CHRC.top),
-  topArt: ['tee', 'hemd', 'pulli', 'jacke', 'ohne', 'badeanzug'],
+  topArt: ['tee', 'hemd', 'pulli', 'jacke', 'ohne', 'badeanzug', 'hemd_hoch', 'zopfstrick'],
   over: PUP_KAT.over.list(), overC: kleidFarben('top', CHRC.top), // zweite Schicht über dem Oberteil
   face: PUP_KAT.face.list(),
   pattern: PUP_KAT.pattern.list(),
@@ -18,14 +18,14 @@ const CHR = {
   bootArt: ['stiefel', 'sandale', 'gummi', 'halbschuh', 'turnschuh'],
   bade: ['badeanzug', 'zweiteiler', 'badehose'], badeC: kleidFarben('top', CHRC.top), // Badesachen, getrennt von der Alltagskleidung
   hat: ['keiner', 'stroh', 'muetze', 'sonne', 'kranz', 'kappe', 'basecap', 'basken', 'fischer', 'kopftuch'],
-  extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'seidentuch', 'guertel']
+  extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'seidentuch', 'guertel', 'blume']
 };
 // Bart aus Teilen, frei kombinierbar. Gespeichert unter den alten Namen, wo es einen gibt, damit bestehende Figuren gleich bleiben
 const BARTTEIL = ['stoppel', 'oberlippe', 'kinn', 'wangen'], BARTALT = { schnurrbart: 'oberlippe', spitzbart: 'oberlippe+kinn', vollbart: 'oberlippe+kinn+wangen' };
 const bartTeile = (b) => { const L = String(BARTALT[b] || b || '').split('+'); return BARTTEIL.filter((k) => L.includes(k)); };
 const bartVon = (L) => { const s = BARTTEIL.filter((k) => L.includes(k)).join('+'); return Object.keys(BARTALT).find((k) => BARTALT[k] === s) || s || 'keiner'; };
 // Accessoires: mehrere zugleich, nur ein Tuch am Hals. Eins allein steht wie früher als Wort da
-const extraListe = (x) => (Array.isArray(x) ? x : [x]).filter((k, i, a) => ['halstuch', 'seidentuch', 'guertel'].includes(k) && a.indexOf(k) === i);
+const extraListe = (x) => (Array.isArray(x) ? x : [x]).filter((k, i, a) => ['halstuch', 'seidentuch', 'guertel', 'blume'].includes(k) && a.indexOf(k) === i);
 const extraVon = (L) => (L.length > 1 ? L : L[0] || 'keins');
 // besondere Hüte: kommen mit erreichten Zielen, sonst ohne Wirkung
 const HATGOAL = { sonne: 'korbT', kranz: 'folge', kappe: 'fleiss' };

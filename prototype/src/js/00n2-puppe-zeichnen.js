@@ -95,7 +95,7 @@ const NATIV_PUP = (() => {
     const bob = pose === 'walk' ? 0.9 - Math.abs(Math.cos(wPh)) * 3.0 : (pose === 'idle' && f % 2 ? -1.0 : 0);
     const kneel = pose === 'kneel' ? 24 : (pose === 'sit' ? (ex && ex.boden ? 58 : 22) : 0);
     const scrape = pose === 'scrape' ? [0, 1, 0.3, -0.8][f % 4] : 0; // ein Fuß scharrt vor und zurück
-    return { muetzC: rgCol(ch.muetze, ''), P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, falten, wangen, belt, neckScarf, blume: ch.extra === 'blume', hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, badeCol, bottomCol, boots, bootCol, stride: wk, armSwing: armSw, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', leiter: !!(ex && ex.leiter), rast: (ex && ex.rast) || '' };
+    return { muetzC: rgCol(ch.muetze, ''), P, angle, scrape, expr, skin, hair, hairCol, beard, glasses, freckles, falten, wangen, belt, neckScarf, blume: xs.includes('blume'), hat, top, topCol, over, overCol, aLong, aCol, face: ch.face || 'normal', schnitt: rg.schnitt || 'knebel', pattern, bottom, bade, badeCol, bottomCol, boots, bootCol, stride: wk, armSwing: armSw, bob, kneel, pose, f, hold: (ex && ex.hold) || '', tool: (ex && ex.tool) || '', leiter: !!(ex && ex.leiter), rast: (ex && ex.rast) || '' };
   };
 
   const drawBezList = (g, list, roleMap, opts) => {

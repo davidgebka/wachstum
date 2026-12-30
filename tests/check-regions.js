@@ -310,6 +310,27 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   if (fail.length === n0) ok('Beetregel steht an einer Stelle');
 }
 
+// Figureneditor (00n1-puppe-teile.js ↔ 50-zustand.js ↔ 83-cozy.js): kein gezeichnetes PUP_KAT-Teil darf still aus CHR, labels oder CHRTAB fallen
+{
+  const n0 = fail.length;
+  const K = require(path.join(__dirname, '..', 'tools', 'kern.js'));
+  const labels = K.wert('PUP_KAT.labels');
+  const map = { hair: 'hair', beard: 'beard', glasses: 'glasses', hat: 'hat', top: 'topArt', over: 'over', face: 'face', pattern: 'pattern', bottom: 'pants', boots: 'bootArt', extra: 'extra' };
+  const ausserhalb = { hat: new Set(['woll', 'stirnband', 'sugegasa', 'kapuze']), top: new Set(['regen', 'winter', 'zweiteiler']) };
+  for (const [pk, ck] of Object.entries(map)) {
+    const pks = K.keys(`PUP_KAT.${pk}.items`), cks = K.wert(`CHR.${ck}`), skip = ausserhalb[pk] || new Set();
+    pks.filter((v) => !skip.has(v) && !cks.includes(v)).forEach((v) => bad(`Figureneditor: PUP_KAT.${pk}.${v} fehlt in CHR.${ck}`));
+    [...new Set([...pks, ...cks])].filter((v) => !labels[v]).forEach((v) => bad(`Figureneditor: Label fehlt in PUP_KAT.labels für ${pk}.${v}`));
+  }
+  const chrtab = K.wert('CHRTAB');
+  chrtab.forEach(([, , rows]) => rows.forEach(([k, , , order]) => {
+    if (!Array.isArray(order)) return;
+    const len = K.wert(`CHR.${k}`).length;
+    for (let i = 0; i < len; i++) if (!order.includes(i)) bad(`Figureneditor: CHRTAB-Reihenfolge für ${k} lässt Index ${i} weg`);
+  }));
+  if (fail.length === n0) ok('Figureneditor: alle PUP_KAT-Teile, Labels und CHRTAB-Indizes vollständig');
+}
+
 if (fail.length) {
   console.error(`\nFAILED (${fail.length} issue(s))`);
   process.exit(1);
