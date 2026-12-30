@@ -1,12 +1,19 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.159",
+  "version": "0.160",
   "datum": "2026-12-30",
   "neu": [
-    "Tōhoku — Katzenschrein verfeinert: bemooster Steinsockel, rote Eckpfeiler, dunkles Schiefer-/Kupferdach, größeres Torii mit dunkler Kappe und deutlichere Winkekatze — mit Interaktion „Klatschen & wünschen“",
-    "Tōhoku — neue Deko-Stücke: zweibeinige Steinlaterne (Kotoji-tōrō, anzündbar mit warmem Licht) und mehrstufige bemooste Steinpagode (Sekitō, „Kurz innehalten“)"
+    "„Hier bauen“-Menü: Absturz beim Öffnen auf freiem Rasen behoben (`updateWorldMatrix`)"
   ],
   "frueher": [
+    {
+      "version": "0.159",
+      "datum": "2026-12-30",
+      "neu": [
+        "Tōhoku — Katzenschrein verfeinert: bemooster Steinsockel, rote Eckpfeiler, dunkles Schiefer-/Kupferdach, größeres Torii mit dunkler Kappe und deutlichere Winkekatze — mit Interaktion „Klatschen & wünschen“",
+        "Tōhoku — neue Deko-Stücke: zweibeinige Steinlaterne (Kotoji-tōrō, anzündbar mit warmem Licht) und mehrstufige bemooste Steinpagode (Sekitō, „Kurz innehalten“)"
+      ]
+    },
     {
       "version": "0.158",
       "datum": "2026-12-30",

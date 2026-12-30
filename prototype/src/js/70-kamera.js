@@ -137,7 +137,7 @@ const ctxZeig = (ox, oy) => {
   if (st.lvl !== 'garden') return;
   const g = groundAt(ox, oy); if (!g || !inLawn(g.x, g.z, 0)) return;
   const menu = typeof objEl !== 'undefined' && objEl; if (!menu) return;
-  objAt = { k: 'boden', o: g };
+  objAt = { k: 'boden', o: null, p: [g.x, g.y || 0, g.z] };
   const rows = [
     ['b_beet', 'Beet', () => ACT.bauen('Beete & Boden')],
     ['b_baum', 'Baum', () => ACT.bauen('Bäume & Natur')],
