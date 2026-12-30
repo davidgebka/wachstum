@@ -1,11 +1,21 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.130",
+  "version": "0.131",
   "datum": "2026-12-30",
   "neu": [
-    "In „Empfehlung pflanzen“ und „Pflanzen vereinzeln“ zeigen die Beetfelder und die Legende jetzt die echten Pflanzenbilder statt nur Farbfelder – so lassen sich z. B. Edamame und Negi sofort unterscheiden"
+    "Gartenbuch rundum erneuert: alle 8 Wildpilze, alle 5 Zuchtpilze (inkl. Austernseitling-Büschel, Maitake-Rosette und Huitlacoche am Maiskolben), alle 9 Nutztiere, alle 8 Gartentiere, alle 16 Kleintiere und alle Wildgäste haben jetzt eigene, klar erkennbare Papierschnitt-Bilder statt gleicher Platzhalter",
+    "Katze, Hund und Schildkröte erscheinen im Gartenbuch doppelt so scharf und mit großzügigem Rand ohne abgeschnittene Ohren oder Schwänze",
+    "Keine mitten im Wort abgeschnittenen Beschreibungen mehr im Gartenbuch; der Zähler der frei lebenden Wild- & Nützlingstiere ist jetzt klar von Nutz- und Haustieren getrennt",
+    "Automatische Prüfung stellt jetzt sicher, dass jede neue Pilz- und Tierart ein eigenes Gartenbuch-Bild hat"
   ],
   "frueher": [
+    {
+      "version": "0.130",
+      "datum": "2026-12-30",
+      "neu": [
+        "In „Empfehlung pflanzen“ und „Pflanzen vereinzeln“ zeigen die Beetfelder und die Legende jetzt die echten Pflanzenbilder statt nur Farbfelder – so lassen sich z. B. Edamame und Negi sofort unterscheiden"
+      ]
+    },
     {
       "version": "0.129",
       "datum": "2026-12-30",
