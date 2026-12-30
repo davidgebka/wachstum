@@ -229,7 +229,7 @@ STYLE.karteTick = function (R, scene, sunL, hoch) {
   if (sunNeu) hart = true;
   K.bretter.forEach((e) => { const r = this._brettAbgleich(e); if (r === 2) hart = true; else if (r === 1) weich = true; });
   if (sunNeu || K.n - K.letzte <= 1 || K.n % 12 === 0) {
-    let h = 0, n = 0;
+    let h = 0, hs = 0, n = 0;
     scene.traverseVisible((o) => {
       if (!o.isMesh || o.userData.brettP) return;
       if (!o.userData.stilSchatten) {
@@ -238,11 +238,14 @@ STYLE.karteTick = function (R, scene, sunL, hoch) {
       }
       if (!o.castShadow) return;
       const e = o.matrixWorld.elements; n++;
-      h = Math.imul(h ^ Math.round(e[12] * 300), 16777619); h = Math.imul(h ^ Math.round(e[13] * 300), 16777619); h = Math.imul(h ^ Math.round(e[14] * 300), 16777619);
-      h = Math.imul(h ^ Math.round((e[0] + e[5] + e[10]) * 300), 16777619); h = Math.imul(h ^ Math.round((e[1] + e[2] + e[4] + e[6] + e[8] + e[9]) * 300), 16777619);
+      let q = Math.imul(Math.round(e[12] * 300), 16777619); q = Math.imul(q ^ Math.round(e[13] * 300), 16777619); q = Math.imul(q ^ Math.round(e[14] * 300), 16777619);
+      q = Math.imul(q ^ Math.round((e[0] + e[5] + e[10]) * 300), 16777619); q = Math.imul(q ^ Math.round((e[1] + e[2] + e[4] + e[6] + e[8] + e[9]) * 300), 16777619);
+      let soft = false; for (let p = o.parent; p; p = p.parent) if (p.userData && p.userData.tuer) { soft = true; break; }
+      if (soft) hs = Math.imul(hs ^ q, 16777619); else h = Math.imul(h ^ q, 16777619);
     });
     h = Math.imul(h ^ n, 16777619);
     if (h !== K.h) { K.h = h; hart = true; }
+    if (hs !== K.hs) { K.hs = hs; weich = true; }
   }
   const seit = K.n - K.letzte;
   if (hart || seit >= K.alle || ((weich || K.offen) && seit >= K.weich)) {

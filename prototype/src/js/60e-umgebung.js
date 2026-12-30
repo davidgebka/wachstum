@@ -12,7 +12,7 @@ const umgApplyClip = (G) => G.traverse((q) => {
   q.material = Array.isArray(q.material) ? nm : nm[0];
 });
 
-const umgSchatten = (G) => G.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; } });
+const umgSchatten = (G) => G.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; q.userData.stilSchatten = 1; } });
 const umgFadeTex = (() => {
   let tx = null;
   return () => {

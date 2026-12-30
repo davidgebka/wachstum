@@ -1,11 +1,18 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.141",
+  "version": "0.142",
   "datum": "2026-12-30",
   "neu": [
-    "Laufende Hunde beim Katzenjagen nutzen jetzt die Geh-Bewegung statt fälschlich auf dem Rücken zu rutschen – sofort von der neuen Posen-Prüfung in CI entdeckt"
+    "Flüssigere Darstellung: Bewegte Umgebungsobjekte (Zug, Boot, Nachbar) und schwingende Türen erzwingen nicht mehr bei jedem einzelnen Bild eine komplette Neuberechnung der Schattenkarte (rund 4× weniger Schatten-Neuaufbauten)"
   ],
   "frueher": [
+    {
+      "version": "0.141",
+      "datum": "2026-12-30",
+      "neu": [
+        "Laufende Hunde beim Katzenjagen nutzen jetzt die Geh-Bewegung statt fälschlich auf dem Rücken zu rutschen – sofort von der neuen Posen-Prüfung in CI entdeckt"
+      ]
+    },
     {
       "version": "0.140",
       "datum": "2026-12-30",
