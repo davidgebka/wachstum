@@ -648,9 +648,17 @@ wege: [
     { id: 'yui', n: 'Yui (結衣)', wer: 'Nachbarin vom Bach, liebt Edamame und Erdbeeren', ab: 3, mag: ['y', 'U', 'R'], t: 'Yui geht abends gern am Bach entlang und freut sich über ein paar frische Schoten oder Beeren aus dem Dorf.',
       dank: [{ art: 'samen', k: 'y' }, { art: 'samen', k: 'Q' }, { art: 'samen', k: 'M' }],
       say: { gruss: ['こんにちは！いつもきれいに育てていますね。', '川の方から涼しい風がきますね。', 'また見に寄ってもいいですか？'], wunsch: ['枝豆かきゅうりが採れたら、少し分けてほしいです。', '甘いいちごがあったらうれしいな。'], danke: ['わあ、ありがとう！とても新鮮ですね。', 'お礼に花の種を置いておきますね。'] },
-      chr: { skin: 1, hair: 8, hairC: 0, topArt: 'tee', top: 2, pants: 'rock', pantsC: 0 } }
+      chr: { skin: 1, hair: 8, hairC: 0, topArt: 'tee', top: 2, pants: 'rock', pantsC: 0 } },
+    { id: 'fumiko', n: 'Fumiko-san (文子さん)', wer: 'Betreibt einen kleinen Teeladen an der Kreuzung', ab: 4, mag: ['i', 'ü', 'm'], t: 'Fumiko-san mag ruhige Morgenstunden und trocknet gern Shiso und Kräuter vor ihrem Laden.',
+      dank: [{ art: 'samen', k: 'ü' }, { art: 'samen', k: 'S' }, { art: 'samen', k: 'B' }],
+      say: { gruss: ['おはようございます。今日も穏やかですね。', '紫蘇のいい香りがしますね。', 'お茶を飲みながら眺めたくなります。'], wunsch: ['紫蘇の葉か白菜を少し分けていただけますか？', 'ミントがあると夏のお茶がさわやかになります。'], danke: ['どうもありがとう！お店のみんなも喜びます。', '今度、おいしいお茶を持ってきますね。'] },
+      chr: { skin: 1, hair: 4, hairC: 4, falten: true, topArt: 'hemd', top: 0, pants: 'rock', pantsC: 2 } },
+    { id: 'kenta', n: 'Kenta (健太)', wer: 'Junger Zimmermann aus dem Dorf, baut gern Rankhilfen', ab: 5, mag: ['T', 'e', 'B'], t: 'Kenta schaut ab und zu vorbei und freut sich über frisches Sommergemüse für die Feierabendküche.',
+      dank: [{ art: 'samen', k: 'T' }, { art: 'samen', k: 'C' }, { art: 'samen', k: 'D' }],
+      say: { gruss: ['やあ、お疲れさまです！', 'この支柱、しっかりしていますね。', '今日もいい仕事ができそうです。'], wunsch: ['トマトかなすが余っていたら、少しもらえますか？', 'いんげんがあると食卓がにぎやかになります。'], danke: ['うわあ、助かります！ありがとうございます。', '棚がぐらついたら、いつでも呼んでください。'] },
+      chr: { skin: 1, hair: 1, hairC: 0, beard: 'stoppel', topArt: 'tee', top: 1, pants: 'hose', pantsC: 1 } }
   ],
-  erinnern: { satz: ['去年の{k}、今でも覚えていますよ。', 'あの{k}は本当においしかったですね。', 'また{k}が育つのを楽しみにしています。'], gericht: 'お料理', wort: { d: '大根', n: 'ねぎ', g: '小松菜', y: '枝豆', U: 'きゅうり', R: 'いちご' } },
+  erinnern: { satz: ['去年の{k}、今でも覚えていますよ。', 'あの{k}は本当においしかったですね。', 'また{k}が育つのを楽しみにしています。'], gericht: 'お料理', wort: { d: '大根', n: 'ねぎ', g: '小松菜', y: '枝豆', U: 'きゅうり', R: 'いちご', i: '紫蘇', ü: '白菜', m: 'ミント', T: 'トマト', e: 'なす', B: 'いんげん' } },
   treeSay: { avocado: 'アボカドの木、', capulin: 'カプリンの木、', pfirsich: '桃の木、', maulbeere: '桑の木、', banane: 'バナナの木、', birne: '梨の木、', kirsche: 'さくらんぼの木、', zwetschge: 'すももの木、', kaki: '柿の木、', yuzu: '柚子の木、', ume: '梅の木、', apfel: 'りんごの木、' }, beetDe: { '大根 & 小松菜': 'Rettich & Senfspinat', '枝豆 & 紫蘇': 'Edamame & Shiso' }, bedSay: '{x}の畑、', // Baum und Beet in Sprechblasen
   treeMoodLine: { dry: 'のどがかわいてる。', cold: '花が寒そう。', bloom: '花が咲いてるよ！', heavy: '実が多すぎて重そう。', sick: '黒星病みたい。', ripe: '実が食べごろだよ！', dense: '枝が混みすぎてるね。' },
   moodLine: { dry: 'お水がほしいみたい。', hungry: 'お腹がすいてるかも。', sick: '元気がなさそう。', aphid: 'アブラムシがいるよ。', cold: '寒そうにしてる。', hurt: 'ナメクジにかじられてる。', pee: 'わんちゃんのにおいがする。', ripe: '食べごろだよ！' },

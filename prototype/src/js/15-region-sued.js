@@ -403,9 +403,17 @@ wege: [
     { id: 'jonas', n: 'Jonas', wer: 'Junger Vater von gegenüber mit zwei neugierigen Kindern', ab: 3, mag: ['R', 'H', 'C'], t: 'Jonas und seine Kinder bleiben auf dem Weg zum Bäcker gern stehen und staunen über die Beete.',
       dank: [{ art: 'samen', k: 'D' }, { art: 'samen', k: 'H' }, { art: 'samen', k: 'M' }],
       say: { gruss: ['Hallo! Die Kinder schauen jeden Tag nach den Erdbeeren.', 'Richtig schön ruhig bei dir im Stückle.', 'Brauchst du mal Hilfe mit dem Kompost?'], wunsch: ['Gibt es schon reife Erdbeeren oder Zuckererbsen?', 'Ein paar knackige Möhren würden uns den Nachmittag retten.'], danke: ['Große Klasse, danke! Die sind bestimmt sofort weg.', 'Beim nächsten Spaziergang bring ich dir ein paar Blumensamen mit.'] },
-      chr: { skin: 1, hair: 3, hairC: 1, beard: 'vollbart', face: 'normal', falten: true, wangen: false, topArt: 'tee', top: 2, pants: 'hose', pantsC: 1, bootArt: 'stiefel', boots: 2, extra: 'blume' } }
+      chr: { skin: 1, hair: 3, hairC: 1, beard: 'vollbart', face: 'normal', falten: true, wangen: false, topArt: 'tee', top: 2, pants: 'hose', pantsC: 1, bootArt: 'stiefel', boots: 2, extra: 'blume' } },
+    { id: 'kaethe', n: 'Käthe', wer: 'Kräuterkundige vom oberen Weg, trocknet gern Tees', ab: 4, mag: ['Q', 'm', 's'], t: 'Käthe bindet im Sommer Sträuße aus Salbei und Minze und hängt sie unter ihren Dachvorsprung.',
+      dank: [{ art: 'samen', k: 'J' }, { art: 'samen', k: 'X' }, { art: 'samen', k: 'A' }],
+      say: { gruss: ['Guten Tag! Wie schön das hier duftet.', 'Der Salbei hat einen guten Platz erwischt.', 'Nach dem Regen wächst alles doppelt so schnell.'], wunsch: ['Hast du ein paar Zweige Minze oder Salbei für meinen Tee?', 'Ein kleiner Kürbis wäre schön für den Sonntagstopf.'], danke: ['Das ist lieb, vielen Dank! Ich trink heut Abend eine Tasse auf dich.', 'Ich bring dir mal ein paar frische Kräutersamen vorbei.'] },
+      chr: { skin: 1, hair: 6, hairC: 4, falten: true, topArt: 'hemd', top: 4, pants: 'rock', pantsC: 2 } },
+    { id: 'mehmet', n: 'Mehmet', wer: 'Nachbar vom Eckladen, backt samstags Fladenbrot', ab: 5, mag: ['U', 'Z', 'J'], t: 'Mehmet schaut auf dem Heimweg gern über den Zaun und tauscht frisches Brot gegen Gartenkräuter.',
+      dank: [{ art: 'samen', k: 'U' }, { art: 'samen', k: 'K' }, { art: 'samen', k: 'N' }],
+      say: { gruss: ['Servus! Na, was macht die Ernte?', 'Schöne Ordnung in den Beeten.', 'Bei der Sonne werden die Gurken knackig.'], wunsch: ['Ein paar Zwiebeln und Petersilie wären super für morgen.', 'Wenn eine Gurke übrig ist, nehm ich sie gern mit.'], danke: ['Vielen Dank! Das nächste Fladenbrot geht auf mich.', 'Bis bald am Zaun!'] },
+      chr: { skin: 2, hair: 1, hairC: 0, beard: 'stoppel', topArt: 'hemd', top: 0, pants: 'hose', pantsC: 0 } }
   ],
-  erinnern: { satz: ['Deine {k} vom letzten Jahr — davon schwärmen wir immer noch.', 'Die {k} aus deinem Garten waren ein Gedicht!', 'So gute {k} wie deine hatten wir lange nicht.'], gericht: 'Küche', wort: { B: 'Bohnen', T: 'Tomaten', S: 'Salate', R: 'Erdbeeren', H: 'Erbsen', C: 'Möhren' } },
+  erinnern: { satz: ['Deine {k} vom letzten Jahr — davon schwärmen wir immer noch.', 'Die {k} aus deinem Garten waren ein Gedicht!', 'So gute {k} wie deine hatten wir lange nicht.'], gericht: 'Küche', wort: { B: 'Bohnen', T: 'Tomaten', S: 'Salate', R: 'Erdbeeren', H: 'Erbsen', C: 'Möhren', Q: 'Kürbisse', m: 'Minze', s: 'Salbei', U: 'Gurken', Z: 'Zwiebeln', J: 'Petersilie' } },
   // Wilder Gast (41-schaeden.js): frisst an, was Kaninchen mögen (Wunsch David, 23.12.2026)
   wild: { k: 'kaninchen', n: 'Wildkaninchen', t: 'Kommt in der Dämmerung und frisst am liebsten Salat, Möhrengrün, Kohlrabi, Bohnen und Petersilie.' },
   birds: [

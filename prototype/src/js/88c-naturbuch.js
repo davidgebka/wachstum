@@ -130,6 +130,8 @@ const nbTierKey = (raw) => {
   if (/kröte|kroete/.test(s)) return 'kroete';
   if (/monarch/.test(s)) return 'monarch';
   if (/acocil|krebs/.test(s)) return 'acocil';
+  if (/kellerassel|assel/.test(s)) return 'kellerassel';
+  if (/laufkäfer|laufkaefer/.test(s)) return 'laufkaefer';
   if (/^huhn/.test(s)) return 'huhn';
   if (/^ente/.test(s)) return 'ente';
   if (/^schaf/.test(s)) return 'schaf';
@@ -204,6 +206,8 @@ const nbTierSvg = (kind, seen) => {
     makak: sh + '<ellipse cx="40" cy="43" rx="14" ry="12" fill="' + C('sand') + '"/><circle cx="48" cy="27" r="11" fill="' + C('sand') + '"/><ellipse cx="52" cy="29" rx="7" ry="6" fill="' + C('altrosa') + '"/>' + eye(50, 27, 1.5) + eye(55, 27, 1.5),
     wildschwein: sh + '<rect x="28" y="45" width="4" height="12" fill="' + K + '"/><rect x="49" y="45" width="4" height="12" fill="' + K + '"/><ellipse cx="41" cy="38" rx="19" ry="12" fill="' + C('dunkelholz') + '"/><rect x="57" y="34" width="10" height="9" rx="3" fill="' + C('bronze') + '"/><path d="M62 43l3-6 2 6Z" fill="' + C('schnee') + '"/>' + eye(55, 34, 1.5),
     waschbaer: sh + '<path d="M26 42l-16-4 4 10 14 0Z" fill="' + C('schiefer') + '"/><rect x="16" y="39" width="3" height="9" fill="' + K + '"/><rect x="22" y="40" width="3" height="9" fill="' + K + '"/><ellipse cx="42" cy="41" rx="16" ry="11" fill="' + C('schiefer') + '"/><circle cx="55" cy="31" r="9" fill="' + C('papier') + '"/><rect x="49" y="28" width="13" height="5" rx="2.5" fill="' + K + '"/>' + (seen ? '<circle cx="53" cy="30.5" r="1.4" fill="' + nbCol('schnee') + '"/><circle cx="59" cy="30.5" r="1.4" fill="' + nbCol('schnee') + '"/>' : ''),
+    kellerassel: sh + '<ellipse cx="42" cy="40" rx="20" ry="10" fill="' + C('schiefer') + '"/><rect x="26" y="32" width="3.2" height="15" rx="1.5" fill="' + C('schieferblau') + '"/><rect x="33" y="30" width="3.2" height="18" rx="1.5" fill="' + C('schieferblau') + '"/><rect x="40" y="30" width="3.2" height="18" rx="1.5" fill="' + C('schieferblau') + '"/><rect x="47" y="31" width="3.2" height="17" rx="1.5" fill="' + C('schieferblau') + '"/><rect x="54" y="33" width="3.2" height="13" rx="1.5" fill="' + C('schieferblau') + '"/><path d="M60 37l8-4-6 6ZM60 42l8 4-6-6Z" fill="' + K + '"/>' + eye(59, 38, 1.3),
+    laufkaefer: sh + '<g fill="' + K + '"><rect x="24" y="24" width="14" height="2.4" rx="1" transform="rotate(35 24 24)"/><rect x="36" y="24" width="14" height="2.4" rx="1" transform="rotate(15 36 24)"/><rect x="24" y="49" width="14" height="2.4" rx="1" transform="rotate(-35 24 49)"/><rect x="36" y="49" width="14" height="2.4" rx="1" transform="rotate(-15 36 49)"/></g><ellipse cx="36" cy="39" rx="16" ry="9" fill="' + C('bronze') + '"/><ellipse cx="52" cy="39" rx="7" ry="6.5" fill="' + C('dunkelholz') + '"/><circle cx="60" cy="39" r="5" fill="' + K + '"/><path d="M64 36l9-5M64 42l9 5" stroke="' + K + '" stroke-width="1.8" stroke-linecap="round"/>' + eye(61.5, 37.5, 1.2),
   };
   return nbWrap(M[k] || '', op);
 };

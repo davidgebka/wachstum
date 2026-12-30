@@ -56,8 +56,8 @@ wege: [
   ] },
   pets: { arten: ['hund'], start: [{ sp: 'hund', n: 'Nextic', fur: 'nackt', ears: 'steh', tail: 'rute' }], def: { hund: { n: 'Nextic', fur: 'nackt', ears: 'steh', tail: 'rute' } }, names: { hund: ['Nextic', 'Xolotl', 'Izquitl', 'Tlilli', 'Citlalin', 'Epazotl'] } },
   names: { figur: ['Xochitl', 'Papalotl', 'Teyacapan', 'Tlaco', 'Xoco', 'Papan', 'Centehua', 'Xilotl', 'Cuauhtli', 'Tochtli', 'Mazatl', 'Acatl', 'Quiyahuitl', 'Coatl', 'Ozomatli', 'Elotl', 'Atl', 'Tlalli'] },
-  pilze: ['riesenbovist', 'schopftintling'],
-  tiere: ['monarch', 'acocil', 'florfliege'],
+  pilze: ['riesenbovist', 'schopftintling', 'pfifferling', 'steinpilz'],
+  tiere: ['monarch', 'acocil', 'florfliege', 'kreuzspinne', 'gluehwuermchen'],
   tierLat: { wild: 'Procyon lotor' },
   fauna: {
     bestaeuber: { k: 'hummel', n: 'Hochlandhummel', pl: 'Hummeln', a: 'Eine', d: 'Die', t: 'Eine Hummel des Hochtals. Sie rüttelt Tomaten- und Chiliblüten, bis der Blütenstaub fällt. Honigbienen aus Europa gibt es hier noch nicht.' },
@@ -140,9 +140,11 @@ wege: [
     sprueche: ['Ma oc ninocehui.', 'Cenca huelic!', 'In tlacua paqui, in cochi paqui.', 'Nican nipaqui.', 'Cecec atl, cualli.', 'Zan nitlachia.']
   },
   feste: [
+    { d: 90, n: 'Tozoztontli, das Fest der ersten Saat', bau: ['wimpel'], farben: ['maigruen', 'ocker'], t: 'Die ersten Blumen des Frühlings werden an den Stegen aufgehängt, und man bittet die Wolken um guten Regen für die junge Saat.', say: 'Ma hualauh in quiahuitl!' },
     { d: 112, n: 'Huey Tozoztli', t: 'Junge Maispflanzen stehen geschmückt in jedem Haus, und das Saatgut für dieses Jahr wird gesegnet.', say: 'Ye huitz in centli!' },
     { d: 157, n: 'Etzalcualiztli, das Fest des Maisbreis', gross: true, bild: 'block', bau: ['tafel', 'wimpel'], farben: ['ocker', 'waldgruen', 'zinnober'], kleid: { n: 'Festhemd', an: { topArt: 'hemd', pattern: 'uni', extra: 'halstuch' } }, t: 'Der Regen ist da. In jedem Haus kocht Etzalli, ein Brei aus Mais und Bohnen, und man teilt ihn mit allen, die vorbeikommen.', say: 'Xihualhuian, titlacuazque!', dank: 'Tlazohcamati! Cenca huelic.' },
     { d: 205, n: 'Tlaxochimaco, das Blumenfest', gross: true, bau: ['wimpel', 'laternen'], farben: ['terrakotta', 'ocker', 'zinnober'], kleid: { n: 'Festhemd', an: { topArt: 'hemd', pattern: 'uni', extra: 'halstuch' } }, t: 'Alle sammeln Blumen von den Feldern und binden lange Girlanden.', say: 'Cenca miec in xochitl!', dank: 'Cualli in xochitl!' },
+    { d: 260, n: 'Ochpaniztli, das Erntefest', bau: ['laternen', 'tafel'], farben: ['ocker', 'terrakotta'], t: 'Die Wege und Stege werden sauber gefegt. Die volle Maisernte liegt in Körben bereit, und alle danken dem Kanal.', say: 'Cualli in pixquitl!' },
     { d: 296, n: 'Tepeilhuitl, das Fest der Berge', bau: ['kuerbisse'], gesicht: false, farben: ['terrakotta', 'ocker'], t: 'Aus Amaranthteig entstehen kleine Berge. Am Ende werden sie gemeinsam aufgegessen.', say: 'Huelic in huauhtli!' }
   ],
   geschichte: {

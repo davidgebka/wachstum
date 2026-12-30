@@ -116,6 +116,27 @@ const acocilT = nTT(128, 64, (g, F) => {
   g.fillStyle = F.tinte; g.beginPath(); g.arc(44, 15, 1.2, 0, 7); g.arc(44, 19, 1.2, 0, 7); g.fill();
 });
 
+// 9. Kellerassel (Porcellio scaber) — gepanzertes Landkrebstier in Schiefergrau
+const asselT = nTT(96, 48, (g, F) => {
+  g.scale(1.5, 1.5);
+  g.fillStyle = F.schiefer; g.beginPath(); g.ellipse(30, 17, 15, 7.5, 0, 0, 7); g.fill();
+  g.fillStyle = F.schieferblau;
+  [20, 25, 30, 35, 40].forEach((x) => { g.fillRect(x - 1.2, 10.5, 2.2, 12.5); });
+  g.strokeStyle = F.kohle; g.lineWidth = 1.4; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(44, 15); g.lineTo(52, 11); g.moveTo(44, 19); g.lineTo(52, 23); g.stroke();
+  g.fillStyle = F.tinte; g.beginPath(); g.arc(43, 15.5, 1.2, 0, 7); g.fill();
+});
+
+// 10. Laufkäfer (Nebria rufescens) — flinker kupferbrauner Räuber
+const laufT = nTT(96, 48, (g, F) => {
+  g.scale(1.5, 1.5);
+  g.strokeStyle = F.kohle; g.lineWidth = 1.5; g.lineCap = 'round';
+  [[20, 14, 14, 8], [28, 12, 26, 6], [36, 13, 38, 7], [20, 20, 14, 26], [28, 22, 26, 28], [36, 21, 38, 27], [46, 15, 55, 10], [46, 19, 55, 24]].forEach(([a, b, c, d]) => { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); });
+  g.fillStyle = F.bronze; g.beginPath(); g.ellipse(26, 17, 13, 6.5, 0, 0, 7); g.fill();
+  g.fillStyle = F.dunkelholz; g.beginPath(); g.ellipse(39, 17, 5.5, 5, 0, 0, 7); g.fill();
+  g.fillStyle = F.kohle; g.beginPath(); g.arc(46, 17, 3.8, 0, 7); g.fill();
+});
+
 // Maulwurfshügel (kleines 3D-Erdhäufchen auf dem Rasen)
 const maulHuegel = new THREE.Mesh(
   new THREE.SphereGeometry(0.14, 9, 6, 0, Math.PI * 2, 0, Math.PI * 0.55),
@@ -131,7 +152,9 @@ const NEUTIER = {
   glueh: [mkNTSprite(gluehT, 0.09, 0.09, 'gluehwuermchen', 0.09), mkNTSprite(gluehT, 0.08, 0.08, 'gluehwuermchen', 0.08), mkNTSprite(gluehT, 0.08, 0.08, 'gluehwuermchen', 0.08)],
   kroete: mkNTSprite(kroeteT, 0.26, 0.19, 'kroete', 0.16),
   monarch: [mkNTSprite(monarchT, 0.15, 0.11, 'monarch', 0.1), mkNTSprite(monarchT, 0.14, 0.1, 'monarch', 0.1)],
-  acocil: mkNTSprite(acocilT, 0.22, 0.11, 'acocil', 0.1)
+  acocil: mkNTSprite(acocilT, 0.22, 0.11, 'acocil', 0.1),
+  assel: mkNTSprite(asselT, 0.12, 0.06, 'kellerassel', 0.07),
+  lauf: mkNTSprite(laufT, 0.12, 0.06, 'laufkaefer', 0.07)
 };
 NEUTIER.kroete.center.set(0.5, 0.12);
 NEUTIER.maul.center.set(0.5, 0.1);
@@ -171,6 +194,10 @@ const updNeuTiere = (d) => {
   // Acocil (im Xochimilco-Kanal)
   const acoOn = !hide && ntAktiv('acocil', d) && typeof KAN === 'object' && !!KAN && typeof kanalPlan === 'function' && (typeof kanalZu !== 'function' || kanalZu(d) < 0.6);
   NEUTIER.acocil.visible = acoOn;
+  // Kellerassel (am feuchten Rand von Beeten, Steinen und Kompost)
+  NEUTIER.assel.visible = !hide && ntAktiv('kellerassel', d) && tmax >= 5;
+  // Laufkäfer (flink zwischen den Beeten, vor allem in der Dämmerung & bei feuchtem Boden)
+  NEUTIER.lauf.visible = !hide && ntAktiv('laufkaefer', d) && tmax >= 7;
 };
 
 const animNeuTiere = (t) => {
@@ -231,11 +258,25 @@ const animNeuTiere = (t) => {
     NEUTIER.acocil.position.set(q.x0 - KAN.kanal * 0.5 + Math.sin(t * 0.0012) * 0.12, -KANT + 0.05, q.z0 + (q.z1 - q.z0) * (0.55 + 0.28 * u));
     NEUTIER.acocil.scale.x = (Math.cos(t * 0.0004) >= 0 ? 1 : -1) * 0.22;
   }
+  // Kellerassel krabbelt ruhig am feuchten Beet-/Kompostrand
+  if (NEUTIER.assel.visible) {
+    const b0 = BEDS[0] || { x: L.x, z: L.z };
+    const a = t * 0.00042 + 1.1;
+    NEUTIER.assel.position.set(b0.x + Math.cos(a) * 0.62, 0.025, b0.z + 0.55 + Math.sin(a * 0.9) * 0.24);
+    NEUTIER.assel.scale.x = (Math.sin(a) <= 0 ? 1 : -1) * 0.12;
+  }
+  // Laufkäfer huscht flink am Weg-/Beetrand entlang
+  if (NEUTIER.lauf.visible) {
+    const b1 = BEDS[1] || BEDS[0] || { x: L.x, z: L.z };
+    const a = t * 0.00095 + 2.4;
+    NEUTIER.lauf.position.set(b1.x - 0.35 + Math.cos(a) * 0.72, 0.025, b1.z + 0.48 + Math.sin(a * 1.1) * 0.3);
+    NEUTIER.lauf.scale.x = (Math.sin(a) <= 0 ? 1 : -1) * 0.12;
+  }
 };
 
 const neuTiereTaps = () => {
   const out = [];
-  const all = [...NEUTIER.flor, NEUTIER.ohr, NEUTIER.spinne, NEUTIER.maul, ...NEUTIER.glueh, NEUTIER.kroete, ...NEUTIER.monarch, NEUTIER.acocil];
+  const all = [...NEUTIER.flor, NEUTIER.ohr, NEUTIER.spinne, NEUTIER.maul, ...NEUTIER.glueh, NEUTIER.kroete, ...NEUTIER.monarch, NEUTIER.acocil, NEUTIER.assel, NEUTIER.lauf];
   all.forEach((m) => { if (m.visible && m.userData.tierId) out.push([m, 0.04, m.userData.h || 0.12, () => tierEntdeckt(m.userData.tierId)]); });
   return out;
 };

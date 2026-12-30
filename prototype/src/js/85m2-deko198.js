@@ -216,6 +216,32 @@ _d198('chochin', 'Papierlaterne (Chōchin)', 'Warmes Abendlicht aus Holz und Pap
     T.rund(0.11, 0.11, 0.04, 10, c2, 0.12, 0.82, 0);
   }
 );
+_d198('katzenschrein', 'Katzenschrein (Neko-Hokora)', 'Kleiner Holzschrein für die Schutzkatze des Gartens, mit rotem Dach und Winkekatze.', [0.34, 0.34], 0.42, TOPF.zinnober, TOPF.holz, _Z_OA,
+  { defaultFree: true, hint: 'Von Anfang an in Tōhoku' },
+  (T, c, c2) => {
+    // Steinsockel und kleiner Pfahl
+    T.kasten(0.56, 0.12, 0.46, TOPF.schiefer, 0, 0.06, 0);
+    T.kasten(0.38, 0.38, 0.32, c2, 0, 0.31, -0.02);
+    // Innenraum-Nische (dunkel) + kleine weiße Katze mit rotem Halsband & Ohren
+    T.kasten(0.24, 0.25, 0.04, TOPF.kohle, 0, 0.29, 0.13);
+    T.rund(0.055, 0.07, 0.1, 8, TOPF.schnee, 0, 0.21, 0.155);
+    T.rund(0.052, 0.052, 0.06, 8, TOPF.schnee, 0, 0.29, 0.16);
+    T.rund(0.054, 0.054, 0.018, 8, c, 0, 0.26, 0.158);
+    T.geo(new THREE.ConeGeometry(0.022, 0.045, 4), TOPF.schnee, -0.032, 0.335, 0.16);
+    T.geo(new THREE.ConeGeometry(0.022, 0.045, 4), TOPF.schnee, 0.032, 0.335, 0.16);
+    // Geschwungenes Schrein-Dach in Zinnober mit Firstbalken
+    T.kasten(0.54, 0.06, 0.48, c, 0, 0.52, -0.01);
+    T.kasten(0.42, 0.06, 0.36, c, 0, 0.58, -0.01);
+    T.kasten(0.56, 0.045, 0.06, TOPF.dunkelholz, 0, 0.625, -0.01);
+    // Kleines Torii-Tor davor
+    T.kasten(0.035, 0.36, 0.035, c, -0.2, 0.18, 0.23);
+    T.kasten(0.035, 0.36, 0.035, c, 0.2, 0.18, 0.23);
+    T.kasten(0.5, 0.038, 0.048, c, 0, 0.36, 0.23);
+    T.kasten(0.42, 0.026, 0.032, c, 0, 0.29, 0.23);
+    // Kleines Schälchen als Opfergabe
+    T.rund(0.045, 0.035, 0.025, 8, TOPF.papier, 0, 0.135, 0.22);
+  }
+);
 _d198('iwakura', 'Moos-Steininsel', 'Ruhige Ecke aus Moos und Zierfelsen.', [0.48, 0.42], 0.46, TOPF.waldgruen, TOPF.schiefer, _Z_OA,
   { defaultFree: false, year: 2, hint: 'Ab Stufe Beetkenner' },
   (T, c, c2) => {
@@ -467,6 +493,16 @@ const DEKO_ICON = {
     '<path d="M10 31V7h14" fill="none" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="2.2" stroke-linecap="round"/>'
     + '<ellipse cx="22" cy="18" rx="6.2" ry="7.5" fill="' + esc(c) + '" stroke="' + esc(c2) + '" stroke-width="1.6"/>'
     + '<path d="M18 11h8M18 25h8" stroke="' + esc(c2) + '" stroke-width="2.4"/>'
+  ),
+  katzenschrein: (c, c2) => _dSvg(
+    '<rect x="7" y="27" width="22" height="4" rx="1" fill="' + esc(TOPF.schiefer) + '"/>'
+    + '<rect x="10" y="14" width="16" height="13" rx="1" fill="' + esc(c2) + '"/>'
+    + '<path d="M6 15L18 7l12 8z" fill="' + esc(c) + '" stroke="' + esc(TOPF.dunkelholz) + '" stroke-width="1.2" stroke-linejoin="round"/>'
+    + '<rect x="13" y="16" width="10" height="11" rx="1" fill="' + esc(TOPF.kohle) + '"/>'
+    + '<ellipse cx="18" cy="24" rx="3.2" ry="2.8" fill="' + esc(TOPF.schnee) + '"/>'
+    + '<circle cx="18" cy="20.2" r="2.6" fill="' + esc(TOPF.schnee) + '"/>'
+    + '<path d="M15.8 18.8l-.6-2.4 2.2 1.4zM20.2 18.8l.6-2.4-2.2 1.4z" fill="' + esc(TOPF.schnee) + '"/>'
+    + '<rect x="15.8" y="22.1" width="4.4" height="1.2" rx=".5" fill="' + esc(c) + '"/>'
   ),
   iwakura: (c, c2) => _dSvg(
     '<ellipse cx="18" cy="25" rx="13" ry="5" fill="' + esc(c) + '"/>'

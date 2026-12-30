@@ -85,7 +85,7 @@ REGDEF.is = (S) => ({
     { n: 'Sauerampfer (túnsúra)', form: 'kraut', c: 'oliv', von: 100, bis: 280, t: 'Kommt mit den Schuhen aus dem Hof herein. Kinder kauen die sauren Blätter.' }
   ] },
   pilze: ['pfifferling', 'fliegenpilz', 'schopftintling'],
-  tiere: ['florfliege', 'ohrwurm', 'kreuzspinne'],
+  tiere: ['florfliege', 'ohrwurm', 'kreuzspinne', 'kellerassel', 'laufkaefer'],
   tierLat: { wild: 'Apodemus sylvaticus' },
   fauna: {
     bestaeuber: { k: 'hummel', n: 'Erdhummel (húshumla)', pl: 'Hummeln', a: 'Eine', d: 'Die', t: 'Eine Erdhummel aus dem Kasten. Sie rüttelt den Pollen aus den Tomatenblüten, das kann keine Honigbiene.' },
@@ -532,9 +532,17 @@ wege: [
     { id: 'jon', n: 'Jón', wer: 'Bäcker aus dem Ort, mag knackiges Grünzeug aufs Brot', ab: 3, mag: ['S', 'D', 'U'], t: 'Jón bringt im Winter selten frisches Grün in seinen Laden und staunt gern über das warme Haus.',
       dank: [{ art: 'samen', k: 'ó' }, { art: 'samen', k: 'N' }, { art: 'samen', k: 'c' }],
       say: { gruss: ['Sæll! Það er gott að kíkja hingað inn.', 'Ljósið í húsinu sést langt að.', 'Flott uppskera á leiðinni.'], wunsch: ['Væri hægt að fá smá salat eða radísur á brauðið?', 'Ein fersk gúrka kæmi sér vel í dag.'], danke: ['Frábært, takk fyrir! Þetta verður ljúffengt.', 'Ég skildi eftir fræ handa þér við dyrnar.'] },
-      chr: { skin: 0, hair: 1, hairC: 2, beard: 'voll', topArt: 'tee', top: 3, pants: 'hose', pantsC: 0 } }
+      chr: { skin: 0, hair: 1, hairC: 2, beard: 'voll', topArt: 'tee', top: 3, pants: 'hose', pantsC: 0 } },
+    { id: 'gudrun', n: 'Guðrún', wer: 'Strickerin vom Hang oben, freut sich über Kräuter für Tee', ab: 4, mag: ['c', 't', 'h'], t: 'Guðrún sitzt bei Sturm gern am Fenster mit einer Kanne Kräutertee und Wolle aus dem Tal.',
+      dank: [{ art: 'samen', k: 'M' }, { art: 'samen', k: 'J' }, { art: 'samen', k: 'S' }],
+      say: { gruss: ['Góðan dag! Það er alltaf hlýtt hjá þér.', 'Flottur garður þrátt fyrir rokið.', 'Góður ilmur af jurtunum.'], wunsch: ['Áttu smá graslauk eða timían í súpu?', 'Rabarbari væri dásamlegur í köku um helgina.'], danke: ['Kærar þakkir! Þetta yljar alveg.', 'Ég prjóna kannski eitthvað smá næst.'] },
+      chr: { skin: 0, hair: 6, hairC: 4, falten: true, topArt: 'hemd', top: 4, pants: 'rock', pantsC: 3 } },
+    { id: 'olafur', n: 'Ólafur', wer: 'Techniker der Geothermie-Rohre im Dorf', ab: 5, mag: ['P', 'C', 'ó'], t: 'Ólafur schaut nach den Ventilen und nimmt auf dem Rückweg gern frische Rüben oder Kartoffeln mit.',
+      dank: [{ art: 'samen', k: 'D' }, { art: 'samen', k: 'V' }, { art: 'samen', k: 'H' }],
+      say: { gruss: ['Sæll! Rörið helst vel heitt í dag.', 'Það gufar vel upp í hlíðinni.', 'Allt lítur ljómandi vel út.'], wunsch: ['Ertu með nokkrar kartöflur eða gulrætur til að deila?', 'Rófa í pottinn væri góð eftir langan dag.'], danke: ['Takk fyrir mig! Þetta verður gott í kvöld.', 'Láttu vita ef ventillinn lætur illa.'] },
+      chr: { skin: 0, hair: 3, hairC: 1, beard: 'stoppel', topArt: 'hemd', top: 2, pants: 'hose', pantsC: 1 } }
   ],
-  erinnern: { satz: ['Ég man enn eftir {k} frá því í fyrra!', '{k} frá þér voru alveg ótrúlega góð.', 'Enginn ræktar {k} eins vel og þú.'], gericht: 'matnum', wort: { R: 'jarðarberjunum', T: 'tómötunum', b: 'basilíkunni', S: 'salatinu', D: 'radísunum', U: 'gúrkunum' } },
+  erinnern: { satz: ['Ég man enn eftir {k} frá því í fyrra!', '{k} frá þér voru alveg ótrúlega góð.', 'Enginn ræktar {k} eins vel og þú.'], gericht: 'matnum', wort: { R: 'jarðarberjunum', T: 'tómötunum', b: 'basilíkunni', S: 'salatinu', D: 'radísunum', U: 'gúrkunum', c: 'graslauknum', t: 'timíaninu', h: 'rabarbaranum', P: 'kartöflunum', C: 'gulrótunum', ó: 'rófunum' } },
   treeSay: { avocado: 'Avókadótréð ', capulin: 'Kapúlíntréð ', pfirsich: 'Ferskjutréð ', maulbeere: 'Mórberjatréð ', banane: 'Bananatréð ', feige: 'Fíkjutréð ', zitrone: 'Sítrónutréð ', apfel: 'Eplatréð ', birne: 'Perutréð ', kirsche: 'Kirsuberjatréð ', zwetschge: 'Plómutréð ', olive: 'Ólífutréð ', kaki: 'Kakítréð ', yuzu: 'Yuzutréð ', ume: 'Úmetréð ' },
   treeMoodLine: { dry: 'er þyrst.', cold: 'finnur fyrir kuldanum.', bloom: 'er í blóma!', heavy: 'ber of marga ávexti.', sick: 'er lasið.', ripe: 'er með þroskaða ávexti!', dense: 'er orðið of þétt.' },
   beetDe: { 'Tómatar & basilíka': 'Tomaten & Basilikum', 'Salat & kryddjurtir': 'Salat & Kräuter', 'Rófur & kartöflur': 'Rüben & Kartoffeln', 'Jarðarber & eldpipar': 'Erdbeeren & Chili' },
