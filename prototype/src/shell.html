@@ -240,7 +240,7 @@ body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
 .czAct.need{background:color-mix(in srgb,var(--c) 34%,var(--panel));animation:needP 1.6s ease-in-out infinite}
 .czAct:disabled{opacity:.5}
 .czActs.noetig{display:grid;grid-template-columns:1fr}.czActs.noetig .czAct{height:auto;min-height:52px;padding:8px 15px;align-items:flex-start;text-align:left;font-size:var(--s-text)}@media (min-width:821px){.czActs.noetig{grid-template-columns:1fr 1fr}}.czGut{margin:12px 0 4px;font-weight:600}.czMehr{margin-top:8px}
-.beetBild{margin:12px 0;pointer-events:none}.beetBild .czCell{background:color-mix(in srgb,var(--c) 70%,var(--panel))}.beetBild .czCell.weg{opacity:.25}.empfL{display:flex;align-items:center;gap:8px}.empfL i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.beetBild{margin:12px 0;pointer-events:none}.beetBild .czCell{background:color-mix(in srgb,var(--c) 35%,var(--panel));display:grid;place-items:center;padding:3px;border-radius:0;clip-path:var(--schnitt)}.beetBild .czCell.weg{opacity:.28}.empfSp{width:100%;height:100%;display:block;object-fit:contain}.empfL{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.empfL i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}.empfDot{flex:none;width:28px;height:28px;display:block;background:var(--soft);clip-path:var(--schnitt);padding:2px}
 @keyframes needP{50%{background:color-mix(in srgb,var(--c) 18%,var(--panel))}}
 @media (prefers-reduced-motion:reduce){.czAct.need{animation:none}}
 .czRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}

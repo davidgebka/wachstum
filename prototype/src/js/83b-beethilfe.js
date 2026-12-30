@@ -27,10 +27,29 @@ CMD.raeumen = (ks) => {
   const d = today(), L = ks.map((k) => cells[k]).map((c) => [c, c && phaseOf(c, d)]).filter((e) => e[1]); if (!L.length) return 0; const b = L[0][0].b, reif = ripeIn(b, d).map(([k]) => k).filter((k) => L.some((e) => e[1].k === k));
   reif.forEach((k) => CMD.harvest(b.id, k)); pushUndo(); L.forEach(([c, p]) => { c.plan[c.plan.indexOf(p)] = Object.assign({}, p, { stop: d }); c.ch = mainK(c); }); afterPlan(); updKorb(); return L.length;
 };
-const beetBild = (b, f) => '<div class="czGrid beetBild" aria-hidden="true" style="grid-template-columns:repeat(' + b.nx + ',minmax(0,1fr))">' + b.cells.map((c) => { const k = f(c); return '<i class="czCell' + (k && k[1] ? ' weg' : '') + '" style="--c:' + (k ? COL[k[0]] || UIC.kulturKurz : 'transparent') + '"></i>'; }).join('') + '</div>';
+const zeichnePflCanvas = (root) => {
+  if (typeof pflBild !== 'function') return;
+  root.querySelectorAll('canvas[data-pfl]').forEach((cv) => {
+    const k = cv.dataset.pfl, g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height);
+    try {
+      const src = pflBild({ key: 'nb:' + k, k, o: { h: 1, fl: 1, fr: 1, st: 1 }, p: { k } }, false, 4);
+      if (src && src.width && src.height) {
+        const pad = cv.width <= 36 ? 2 : 6, s = Math.min((cv.width - pad) / src.width, (cv.height - pad) / src.height);
+        const w = src.width * s, h = src.height * s;
+        g.drawImage(src, (cv.width - w) / 2, cv.height - h - (cv.width <= 36 ? 1 : 2), w, h);
+      }
+    } catch (_) {}
+  });
+};
+const beetBild = (b, f) => '<div class="czGrid beetBild" aria-hidden="true" style="grid-template-columns:repeat(' + b.nx + ',minmax(0,1fr))">' + b.cells.map((c) => {
+  const k = f(c);
+  if (!k) return '<i class="czCell" style="--c:transparent"></i>';
+  const sp = typeof CROP !== 'undefined' && CROP[k[0]] && typeof pflBild === 'function' ? '<canvas class="empfSp" width="64" height="64" data-pfl="' + esc(k[0]) + '"></canvas>' : '';
+  return '<i class="czCell' + (k[1] ? ' weg' : '') + (sp ? ' mitSp' : '') + '" style="--c:' + (COL[k[0]] || UIC.kulturKurz) + '" title="' + esc(nmK(k[0])) + '">' + sp + '</i>';
+}).join('') + '</div>';
 const duennDialog = (b) => {
   const d = today(), P = duennPlan(b, d), n = P.weg.length; if (!n) return; const W = new Set(P.weg);
-  modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">Pflanzen vereinzeln</h2><p>Die Pflanzen stehen zu eng. Mit mehr Platz tragen die übrigen besser: <b>' + (P.bleibt.length === 1 ? 'Eine bleibt' : P.bleibt.length + ' bleiben') + '</b> stehen (kräftig), <b>' + (n === 1 ? 'eine kommt' : n + ' kommen') + '</b> weg (blass).</p>' + beetBild(b, (c) => { const p = phaseOf(c, d); return p && [p.k, W.has(c)]; }) + '<div class="btnrow"><button class="btn" id="duennJa">' + (n === 1 ? '1 Pflanze herausnehmen' : n + ' Pflanzen herausnehmen') + '</button></div>', (el) => { el.querySelector('#duennJa').onclick = () => { zuDlg(); if (CMD.raeumen(P.weg.map((c) => c.k))) { figDo(bedSpot(b), 'kneel', LINE.clear, heart, 'clear'); undoToast(beetN(b) + ' ist vereinzelt'); } }; });
+  modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">Pflanzen vereinzeln</h2><p>Die Pflanzen stehen zu eng. Mit mehr Platz tragen die übrigen besser: <b>' + (P.bleibt.length === 1 ? 'Eine bleibt' : P.bleibt.length + ' bleiben') + '</b> stehen (kräftig), <b>' + (n === 1 ? 'eine kommt' : n + ' kommen') + '</b> weg (blass).</p>' + beetBild(b, (c) => { const p = phaseOf(c, d); return p && [p.k, W.has(c)]; }) + '<div class="btnrow"><button class="btn" id="duennJa">' + (n === 1 ? '1 Pflanze herausnehmen' : n + ' Pflanzen herausnehmen') + '</button></div>', (el) => { zeichnePflCanvas(el); el.querySelector('#duennJa').onclick = () => { zuDlg(); if (CMD.raeumen(P.weg.map((c) => c.k))) { figDo(bedSpot(b), 'kneel', LINE.clear, heart, 'clear'); undoToast(beetN(b) + ' ist vereinzelt'); } }; });
 };
 // ---- Abräumen: dieselbe Auswahl wie beim Säen, dazu alle Pflanzen einer Art. Mehrjähriges bleibt stehen, außer man wählt es selbst ----
 const raeumWahl = (c, d) => {
@@ -77,8 +96,8 @@ const empfDialog = (b) => {
   modal('<div class="kicker">' + beetN(b) + '</div><h2 id="dlgT">Empfehlung pflanzen</h2><div id="empfB"></div><label class="sysRow"><span>Für jedes freie Beet etwas vorschlagen</span><input type="checkbox" id="empfAn"' + (st.empf ? ' checked' : '') + '></label>', (el) => {
     const zeig = () => {
       const M = mischung(b, d, nr), n = Math.min(5, mischKand(b, d).length);
-      el.querySelector('#empfB').innerHTML = !M ? '<p>Gerade passt hier nichts Neues hinein.</p>' : beetBild(b, (c) => { const e = M.S.find((x) => x[0] === c); return e && [e[1]]; }) + '<p class="empfL">' + M.ks.map((x) => '<i style="--c:' + (COL[x] || UIC.kulturKurz) + '"></i>').join('') + '<span>' + mischSatz(M) + '</span></p><div class="btnrow"><button class="btn" id="empfJa">Pflanzen</button>' + (n > 1 ? '<button class="btn ghost" id="empfNeu">Andere Mischung</button>' : '') + '</div>';
-      if (M) { el.querySelector('#empfJa').onclick = () => { zuDlg(); czPick = false; if (CMD.mische(M)) { figDo(bedSpot(b), 'kneel', LINE.plant, FX.plant, 'plant'); undoToast(esc(listK(M.ks.map(nmK))) + (M.ks.length > 1 ? ' sind' : ' ist') + ' im Beet'); renderPanel(); } }; const a = el.querySelector('#empfNeu'); if (a) a.onclick = () => { nr++; zeig(); }; }
+      el.querySelector('#empfB').innerHTML = !M ? '<p>Gerade passt hier nichts Neues hinein.</p>' : beetBild(b, (c) => { const e = M.S.find((x) => x[0] === c); return e && [e[1]]; }) + '<p class="empfL">' + M.ks.map((x) => (typeof CROP !== 'undefined' && CROP[x] && typeof pflBild === 'function' ? '<canvas class="empfDot" width="32" height="32" data-pfl="' + esc(x) + '" aria-label="' + esc(nmK(x)) + '"></canvas>' : '<i style="--c:' + (COL[x] || UIC.kulturKurz) + '"></i>')).join('') + '<span>' + mischSatz(M) + '</span></p><div class="btnrow"><button class="btn" id="empfJa">Pflanzen</button>' + (n > 1 ? '<button class="btn ghost" id="empfNeu">Andere Mischung</button>' : '') + '</div>';
+      if (M) { zeichnePflCanvas(el); el.querySelector('#empfJa').onclick = () => { zuDlg(); czPick = false; if (CMD.mische(M)) { figDo(bedSpot(b), 'kneel', LINE.plant, FX.plant, 'plant'); undoToast(esc(listK(M.ks.map(nmK))) + (M.ks.length > 1 ? ' sind' : ' ist') + ' im Beet'); renderPanel(); } }; const a = el.querySelector('#empfNeu'); if (a) a.onclick = () => { nr++; zeig(); }; }
     };
     zeig(); el.querySelector('#empfAn').onchange = (e) => { st.empf = e.target.checked; save(); renderPanel(); };
   });

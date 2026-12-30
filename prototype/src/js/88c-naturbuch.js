@@ -246,17 +246,7 @@ const naturBuch = (tab, x) => {
     auf('data-nbx', (id) => { const zu = figWeg(+id); if (zu) { toast('Aus dem Freundschaftsbuch entfernt', () => { zu(); if (dlg.open) naturBuch('freunde'); }); naturBuch('freunde'); } });
     auf('data-nbneu', () => { if (figNeu()) chrEdit(false); });
     el.querySelectorAll('canvas[data-k]').forEach((cv) => drawVb(cv, cv.dataset.k, cv.dataset.s === '1'));
-    el.querySelectorAll('canvas[data-pfl]').forEach((cv) => {
-      const k = cv.dataset.pfl, g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height);
-      try {
-        const src = pflBild({ key: 'nb:' + k, k, o: { h: 1, fl: 1, fr: 1, st: 1 }, p: { k } }, false, 4);
-        if (src && src.width && src.height) {
-          const s = Math.min((cv.width - 8) / src.width, (cv.height - 6) / src.height);
-          const w = src.width * s, h = src.height * s;
-          g.drawImage(src, (cv.width - w) / 2, cv.height - h - 2, w, h);
-        }
-      } catch (e) { /* Rückfall leer */ }
-    });
+    zeichnePflCanvas(el);
     el.querySelectorAll('canvas[data-pet]').forEach((cv) => {
       const g = cv.getContext('2d'), pk = cv.dataset.pet; g.clearRect(0, 0, cv.width, cv.height);
       try {
