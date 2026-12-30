@@ -361,11 +361,14 @@ test('Ladebildschirm und Reisekarte: Version mittig unten, Keimling wächst sync
       stem: /@keyframes lsStem/.test(s) && /\.ls-stem\{[^}]*animation:lsStem 2\.4s ease-out/.test(s),
       leafL: /@keyframes lsGrowL/.test(s) && /\.ls-leaf-l\{[^}]*animation:lsGrowL 2\.4s ease-out/.test(s),
       leafR: /@keyframes lsGrowR/.test(s) && /\.ls-leaf-r\{[^}]*animation:lsGrowR 2\.4s ease-out/.test(s),
-      prog: /@keyframes lsProg/.test(s) && /\.ls-prog i\{[^}]*animation:lsProg 2\.4s ease-out/.test(s),
+      leafL2: /@keyframes lsGrowL2/.test(s) && /\.ls-leaf-l2\{[^}]*animation:lsGrowL2 2\.4s ease-out/.test(s),
+      leafR2: /@keyframes lsGrowR2/.test(s) && /\.ls-leaf-r2\{[^}]*animation:lsGrowR2 2\.4s ease-out/.test(s),
+      bloom: /@keyframes lsBloom/.test(s) && /\.ls-bloom\{[^}]*animation:lsBloom 2\.4s ease-out/.test(s),
+      noBar: !document.querySelector('#ladeSchirm .ls-prog'),
       hasVer: !!(v && /^v\d/.test(v.textContent.trim()))
     };
   });
-  expect(cssCheck).toEqual({ ver: true, stem: true, leafL: true, leafR: true, prog: true, hasVer: true });
+  expect(cssCheck).toEqual({ ver: true, stem: true, leafL: true, leafR: true, leafL2: true, leafR2: true, bloom: true, noBar: true, hasVer: true });
   await page.unroute('**/lib/three.min.js', holdThree);
 
   // Echter Wechsel über switchRegion: „Wer gärtnert hier?“ steht samt Portraits schon ab Bild 0 (vor three.min.js)

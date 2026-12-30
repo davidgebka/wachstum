@@ -932,28 +932,37 @@ html.laedt #app .top,html.laedt #czNav,html.laedt #czNav2,html.laedt .chips,html
 #ladeSchirm .ls-h1{bottom:-4%;height:30%;background:var(--ls-akz,var(--haupt));opacity:.09;clip-path:polygon(0 45%,14% 28%,30% 42%,48% 18%,68% 36%,84% 22%,100% 40%,100% 100%,0 100%)}
 #ladeSchirm .ls-h2{bottom:-6%;height:20%;background:light-dark(var(--ls-ink-t,var(--ink)),var(--ink));opacity:.07;clip-path:polygon(0 38%,18% 52%,36% 26%,58% 46%,78% 20%,100% 42%,100% 100%,0 100%)}
 #ladeSchirm .ls-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
-#ladeSchirm .ls-sprout{width:64px;height:64px;overflow:visible;margin-bottom:14px}
-#ladeSchirm .ls-soil{transform-origin:34px 56px;transition:transform .35s ease,opacity .35s ease;animation:lsSoil 2.4s ease-out forwards}
-#ladeSchirm .ls-stem{stroke-dasharray:24;stroke-dashoffset:22;transition:stroke-dashoffset .35s ease;animation:lsStem 2.4s ease-out forwards}
-#ladeSchirm .ls-leaf-l{transform-origin:34px 44px;transform:scale(0) rotate(-32deg);opacity:0;transition:transform .35s ease,opacity .25s ease;animation:lsGrowL 2.4s ease-out forwards}
-#ladeSchirm .ls-leaf-r{transform-origin:34px 38px;transform:scale(0) rotate(32deg);opacity:0;transition:transform .35s ease,opacity .25s ease;animation:lsGrowR 2.4s ease-out forwards}
-@keyframes lsSoil{0%{transform:scaleX(.55);opacity:.14}45%{transform:scaleX(.85);opacity:.2}100%{transform:scaleX(.96);opacity:.22}}
-@keyframes lsStem{0%{stroke-dashoffset:22}45%{stroke-dashoffset:10.5}100%{stroke-dashoffset:2.9}}
-@keyframes lsGrowL{0%,26%{transform:scale(0) rotate(-32deg);opacity:0}45%{transform:scale(.58) rotate(-12deg);opacity:1}100%{transform:scale(.92) rotate(-2deg);opacity:1}}
-@keyframes lsGrowR{0%,50%{transform:scale(0) rotate(32deg);opacity:0}75%{transform:scale(.64) rotate(10deg);opacity:1}100%{transform:scale(.9) rotate(2deg);opacity:1}}
+#ladeSchirm .ls-sprout{width:84px;height:84px;overflow:visible;margin-bottom:10px}
+#ladeSchirm .ls-plant{display:block;width:60px;height:60px;overflow:visible;margin:16px auto 0;transition:opacity .25s ease,height .25s ease,margin-top .25s ease}
+#ladeSchirm .ls-soil{transform-origin:40px 68px;transition:transform .35s ease,opacity .35s ease;animation:lsSoil 2.4s ease-out forwards}
+#ladeSchirm .ls-seed{transform-origin:40px 65.5px;transition:transform .35s ease,opacity .25s ease;animation:lsSeed 2.4s ease-out forwards}
+#ladeSchirm .ls-stem{stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .35s ease;animation:lsStem 2.4s ease-out forwards}
+#ladeSchirm .ls-leaf-l{transform-origin:40px 55px;transform:scale(0) rotate(-34deg);opacity:0;transition:transform .35s ease,opacity .25s ease;animation:lsGrowL 2.4s ease-out forwards}
+#ladeSchirm .ls-leaf-r{transform-origin:40px 49px;transform:scale(0) rotate(34deg);opacity:0;transition:transform .35s ease,opacity .25s ease;animation:lsGrowR 2.4s ease-out forwards}
+#ladeSchirm .ls-leaf-l2{transform-origin:40px 39px;transform:scale(0) rotate(-28deg);opacity:0;transition:transform .35s ease,opacity .25s ease;animation:lsGrowL2 2.4s ease-out forwards}
+#ladeSchirm .ls-leaf-r2{transform-origin:40px 34px;transform:scale(0) rotate(28deg);opacity:0;transition:transform .35s ease,opacity .25s ease;animation:lsGrowR2 2.4s ease-out forwards}
+#ladeSchirm .ls-bud{transform-origin:40px 23px;transform:scale(0);opacity:0;transition:transform .35s ease,opacity .25s ease;animation:lsBud 2.4s ease-out forwards}
+#ladeSchirm .ls-bloom{transform-origin:40px 21px;transform:scale(0) rotate(-18deg);opacity:0;transition:transform .4s ease,opacity .25s ease;animation:lsBloom 2.4s ease-out forwards}
+@keyframes lsSoil{0%{transform:scaleX(.45);opacity:.14}16%{transform:scaleX(.78);opacity:.2}100%{transform:scaleX(1);opacity:.22}}
+@keyframes lsSeed{0%{transform:scale(0);opacity:0}8%{transform:scale(1);opacity:1}24%{transform:scale(.9);opacity:1}36%,100%{transform:scale(.2);opacity:0}}
+@keyframes lsStem{0%,8%{stroke-dashoffset:40}24%{stroke-dashoffset:29}40%{stroke-dashoffset:20}56%{stroke-dashoffset:11}72%{stroke-dashoffset:4}88%,100%{stroke-dashoffset:0}}
+@keyframes lsGrowL{0%,18%{transform:scale(0) rotate(-34deg);opacity:0}30%{transform:scale(.55) rotate(-16deg);opacity:1}48%,100%{transform:scale(.96) rotate(0deg);opacity:1}}
+@keyframes lsGrowR{0%,30%{transform:scale(0) rotate(34deg);opacity:0}42%{transform:scale(.58) rotate(15deg);opacity:1}60%,100%{transform:scale(.96) rotate(0deg);opacity:1}}
+@keyframes lsGrowL2{0%,44%{transform:scale(0) rotate(-28deg);opacity:0}58%{transform:scale(.62) rotate(-12deg);opacity:1}74%,100%{transform:scale(.95) rotate(0deg);opacity:1}}
+@keyframes lsGrowR2{0%,56%{transform:scale(0) rotate(28deg);opacity:0}70%{transform:scale(.62) rotate(12deg);opacity:1}84%,100%{transform:scale(.95) rotate(0deg);opacity:1}}
+@keyframes lsBud{0%,70%{transform:scale(0);opacity:0}80%{transform:scale(1);opacity:1}88%,100%{transform:scale(.4);opacity:0}}
+@keyframes lsBloom{0%,80%{transform:scale(0) rotate(-18deg);opacity:0}92%{transform:scale(1.08) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:1}}
 #ladeSchirm.fertig .ls-soil{animation:none;transform:scaleX(1);opacity:.22}
+#ladeSchirm.fertig .ls-seed{animation:none;transform:scale(0);opacity:0}
 #ladeSchirm.fertig .ls-stem{animation:none;stroke-dashoffset:0}
-#ladeSchirm.fertig .ls-leaf-l{animation:none;transform:scale(1) rotate(0deg);opacity:1}
-#ladeSchirm.fertig .ls-leaf-r{animation:none;transform:scale(1) rotate(0deg);opacity:1}
+#ladeSchirm.fertig .ls-leaf-l,#ladeSchirm.fertig .ls-leaf-r,#ladeSchirm.fertig .ls-leaf-l2,#ladeSchirm.fertig .ls-leaf-r2{animation:none;transform:scale(1) rotate(0deg);opacity:1}
+#ladeSchirm.fertig .ls-bud{animation:none;transform:scale(0);opacity:0}
+#ladeSchirm.fertig .ls-bloom{animation:none;transform:scale(1) rotate(0deg);opacity:1}
 #ladeSchirm .ls-wm{font-size:clamp(36px,6vw,44px);font-weight:800;letter-spacing:-.035em;margin:0;line-height:1.05}
-#ladeSchirm .ls-prog{width:180px;height:4px;margin-top:20px;background:rgba(28,23,22,.12);overflow:hidden;clip-path:var(--schnitt)}
-#ladeSchirm .ls-prog i{display:block;height:100%;width:12%;background:var(--ls-akz,var(--haupt));transition:width .35s ease;animation:lsProg 2.4s ease-out forwards}
-#ladeSchirm.fertig .ls-prog i{animation:none;width:100%!important}
-@keyframes lsProg{0%{width:8%}45%{width:56%}100%{width:88%}}
 #ladeSchirm .ls-ver{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font-size:var(--s-klein);font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:light-dark(var(--ls-mute-t,var(--mute)),var(--mute));opacity:.78;white-space:nowrap}
 #ladeSchirm .ls-card{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--flaeche-fest);color:var(--ink);padding:28px 28px 22px;text-align:center;clip-path:var(--schnittG);cursor:pointer;transition:width .28s ease}
 #ladeSchirm .ls-card.has-pick{width:min(560px,100%);cursor:default}
-#ladeSchirm .ls-card.has-pick:not(.pre-pick) .ls-prog,#ladeSchirm.fertig .ls-card.has-pick .ls-prog{opacity:0;height:0;margin-top:0;transition:opacity .25s ease,height .25s ease,margin-top .25s ease}
+#ladeSchirm .ls-card.has-pick:not(.pre-pick) .ls-plant,#ladeSchirm.fertig .ls-card.has-pick .ls-plant{opacity:0;height:0;margin-top:0}
 #ladeSchirm .ls-pick{margin-top:18px;padding-top:16px;border-top:2px dashed var(--line);opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
 #ladeSchirm .ls-pick.open{opacity:1;transform:translateY(0)}
 #ladeSchirm .ls-pick[hidden]{display:none}
@@ -970,7 +979,6 @@ html.laedt #app .top,html.laedt #czNav,html.laedt #czNav2,html.laedt .chips,html
 @keyframes lsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 #ladeSchirm .ls-hop .ls-dash{width:100%;border-top:2px dashed var(--line)}
 #ladeSchirm .ls-tip{margin:0 auto;max-width:340px;font-size:var(--s-text);font-weight:600;line-height:1.5;color:var(--mute)}
-#ladeSchirm .ls-card .ls-prog{width:100%;margin-top:22px}
 @media (max-width:520px){
  #ladeSchirm .ls-card{padding:24px 18px 20px}
  #ladeSchirm .ls-route{gap:8px}
@@ -979,11 +987,12 @@ html.laedt #app .top,html.laedt #czNav,html.laedt #czNav2,html.laedt .chips,html
  #ladeSchirm .ls-pick .tourF{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){
- #ladeSchirm .ls-soil,#ladeSchirm .ls-stem,#ladeSchirm .ls-leaf-l,#ladeSchirm .ls-leaf-r,#ladeSchirm .ls-hop svg,#ladeSchirm .ls-prog i{animation:none!important}
+ #ladeSchirm .ls-soil,#ladeSchirm .ls-seed,#ladeSchirm .ls-stem,#ladeSchirm .ls-leaf-l,#ladeSchirm .ls-leaf-r,#ladeSchirm .ls-leaf-l2,#ladeSchirm .ls-leaf-r2,#ladeSchirm .ls-bud,#ladeSchirm .ls-bloom,#ladeSchirm .ls-hop svg{animation:none!important}
  #ladeSchirm .ls-soil{transform:scaleX(1);opacity:.22}
+ #ladeSchirm .ls-seed,#ladeSchirm .ls-bud{opacity:0!important}
  #ladeSchirm .ls-stem{stroke-dashoffset:0!important}
- #ladeSchirm .ls-leaf-l,#ladeSchirm .ls-leaf-r{transform:none!important;opacity:1!important}
- #ladeSchirm .ls-card,#ladeSchirm .ls-pick{transition:none!important}
+ #ladeSchirm .ls-leaf-l,#ladeSchirm .ls-leaf-r,#ladeSchirm .ls-leaf-l2,#ladeSchirm .ls-leaf-r2,#ladeSchirm .ls-bloom{transform:none!important;opacity:1!important}
+ #ladeSchirm .ls-card,#ladeSchirm .ls-pick,#ladeSchirm .ls-plant{transition:none!important}
 }
 </style>
 </head>
@@ -991,9 +1000,8 @@ html.laedt #app .top,html.laedt #czNav,html.laedt #czNav2,html.laedt .chips,html
 <div id="ladeSchirm" role="status" aria-live="polite">
  <div class="ls-hills"><div class="ls-hill ls-h1"></div><div class="ls-hill ls-h2"></div></div>
  <div class="ls-box" id="lsStart">
-  <svg class="ls-sprout" viewBox="0 0 68 68" aria-hidden="true"><ellipse class="ls-soil" cx="34" cy="56" rx="16" ry="4.5" fill="#6f523a" opacity=".22"/><path class="ls-stem" d="M34 54V30" stroke="#3d6b47" stroke-width="4" stroke-linecap="round"/><path class="ls-leaf-l" d="M34 44C20 44 13 33 17 24c9 1 17 8 17 20z" fill="#5f9e6e"/><path class="ls-leaf-r" d="M34 38c14-1 21-12 17-21-9 1-17 8-17 21z" fill="#3d6b47"/></svg>
+  <svg class="ls-sprout" viewBox="0 0 80 80" aria-hidden="true"><ellipse class="ls-soil" cx="40" cy="68" rx="18" ry="5" fill="#6f523a" opacity=".22"/><ellipse class="ls-seed" cx="40" cy="65.5" rx="3.8" ry="2.6" fill="#a87c4f"/><path class="ls-stem" d="M40 66V26" stroke="#3d6b47" stroke-width="4" stroke-linecap="round"/><path class="ls-leaf-l" d="M40 55C26 55 19 44 23 35c9 1 17 8 17 20z" fill="#5f9e6e"/><path class="ls-leaf-r" d="M40 49c14-1 21-12 17-21-9 1-17 8-17 21z" fill="#3d6b47"/><path class="ls-leaf-l2" d="M40 39C29 39 24 31 27 24c7 1 13 6 13 15z" fill="#74b381"/><path class="ls-leaf-r2" d="M40 34c11-1 16-9 13-16-7 1-13 6-13 16z" fill="#4b8157"/><circle class="ls-bud" cx="40" cy="23" r="4.5" fill="var(--ls-akz,var(--haupt))"/><g class="ls-bloom"><circle cx="40" cy="14" r="4.6" fill="var(--ls-akz,var(--haupt))"/><circle cx="46.6" cy="18.8" r="4.6" fill="var(--ls-akz,var(--haupt))"/><circle cx="44.1" cy="26.6" r="4.6" fill="var(--ls-akz,var(--haupt))"/><circle cx="35.9" cy="26.6" r="4.6" fill="var(--ls-akz,var(--haupt))"/><circle cx="33.4" cy="18.8" r="4.6" fill="var(--ls-akz,var(--haupt))"/><circle cx="40" cy="21" r="3.6" fill="#e9b949"/></g></svg>
   <h1 class="ls-wm">Wachstum</h1>
-  <div class="ls-prog"><i></i></div>
  </div>
  <span class="ls-ver" id="lsVer">@@VER@@</span>
 </div>
@@ -1039,7 +1047,8 @@ try{
      +'<button data-rf="9" aria-pressed="false"><i>'+(pk.hemd||'')+'</i><small>Selbst gestalten</small></button></div>';
    }
    var box=document.getElementById('lsStart');
-   if(box)box.outerHTML='<div class="ls-card'+(pk?' has-pick pre-pick':'')+'" id="lsCard"'+(pk?'':' title="Tippen zum Überspringen"')+'><div class="ls-route"><b>'+f.n+'</b><div class="ls-hop">'+ICO[mode]+'<div class="ls-dash"></div></div><b class="to">'+t.n+'</b></div><p class="ls-tip">'+t.t[idx]+'</p><div class="ls-prog"><i></i></div><div class="ls-pick'+(pk?' open':'')+'" id="lsPick"'+(pk?'':' hidden')+'>'+pickHtml+'</div></div>';
+   var plantEl=box&&box.querySelector('svg.ls-sprout'),plantHtml=plantEl?plantEl.outerHTML.replace('class="ls-sprout"','class="ls-plant"'):'';
+   if(box)box.outerHTML='<div class="ls-card'+(pk?' has-pick pre-pick':'')+'" id="lsCard"'+(pk?'':' title="Tippen zum Überspringen"')+'><div class="ls-route"><b>'+f.n+'</b><div class="ls-hop">'+ICO[mode]+'<div class="ls-dash"></div></div><b class="to">'+t.n+'</b></div><p class="ls-tip">'+t.t[idx]+'</p>'+plantHtml+'<div class="ls-pick'+(pk?' open':'')+'" id="lsPick"'+(pk?'':' hidden')+'>'+pickHtml+'</div></div>';
    var ver=document.getElementById('lsVer');if(ver)ver.hidden=true;
    var card=document.getElementById('lsCard');
    if(card){
