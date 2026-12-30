@@ -122,10 +122,12 @@ const tutBereich = (k) => { const t = { ernten: czTasks(Math.floor(st.day)).some
 const zielSicht = (L) => { for (const s of L) { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length); if (e) return e; } return null; };
 // Sperre und Zeiger auf die Elemente setzen, immer neu (das Panel wird laufend neu gezeichnet)
 const kennApply = () => {
-  document.querySelectorAll('.gesperrt,.kennZeig').forEach((e) => { e.classList.remove('gesperrt', 'kennZeig'); if (e.dataset.kennung) { delete e.dataset.kennung; e.removeAttribute('aria-disabled'); } });
+  const S = tutS(), z = st.tut != null && S && introI < 0 && !tutWart && !S.ende && ((S.ziel && zielSicht(S.ziel)) || (S.k === 'saeen' && st.lvl === 'garden' && tutFreiBeet()) || (S.k === 'giessen' && st.lvl === 'garden' && beetZiel(SAAT.b)) || kennZiel(S.k) || tutBereich(S.k)) || null;
+  document.querySelectorAll('.gesperrt').forEach((e) => { e.classList.remove('gesperrt'); if (e.dataset.kennung) { delete e.dataset.kennung; e.removeAttribute('aria-disabled'); } });
+  document.querySelectorAll('.kennZeig').forEach((e) => { if (e !== z) e.classList.remove('kennZeig'); });
   if (st.tut == null) return;
   KENN_KEYS.forEach((k) => { if (!frei(k)) kennEls(k).forEach((e) => { e.classList.add('gesperrt'); e.dataset.kennung = k; e.setAttribute('aria-disabled', 'true'); }); });
-  const S = tutS(), z = S && introI < 0 && !tutWart && !S.ende && ((S.ziel && zielSicht(S.ziel)) || (S.k === 'saeen' && st.lvl === 'garden' && tutFreiBeet()) || (S.k === 'giessen' && st.lvl === 'garden' && beetZiel(SAAT.b)) || kennZiel(S.k) || tutBereich(S.k)); if (z) z.classList.add('kennZeig');
+  if (z && !z.classList.contains('kennZeig')) z.classList.add('kennZeig');
 };
 // Gesperrtes antippen: nichts tun, kurzer Hinweis
 document.addEventListener('click', (e) => {
