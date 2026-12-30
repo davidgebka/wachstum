@@ -299,8 +299,9 @@ const NATIV_TIER = (() => {
     const spec = TIER_KAT.species.get(cfg.species) || TIER_KAT.species.get('dog');
     const isCat = !!cfg.isCat;
     const rawPose = cfg.pose || 'walk';
-    const angM = rawPose.match(/^(walk|sit)_(f|q|qb|b)$/);
-    const pose = angM ? angM[1] : rawPose;
+    const angM = rawPose.match(/^(walk|sit|run)_(f|q|qb|b)$/);
+    const poseBase = angM ? angM[1] : rawPose;
+    const pose = poseBase === 'run' ? 'walk' : poseBase;
     const ang = cfg.angle || (angM ? angM[2] : 's');
     const fi = frameIdx(cfg.f, pose === 'walk' ? 4 : 2);
     const fur = cfg.fur, dark = cfg.dark, light = cfg.light, ink = cfg.ink;
