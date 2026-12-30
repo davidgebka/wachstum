@@ -931,9 +931,9 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
  #modeBtn[aria-expanded=true] svg.mdPf{transform:rotate(180deg)}
  #modeBtn span{display:none}
  body.platzwahl #modeSplit,#stage.eve #modeSplit{display:none}
- #suchBtn{display:flex;order:1;width:230px;align-items:center;gap:10px;padding:0 14px;font-weight:400;cursor:text}#suchBtn::before{content:"Suchen";order:1}#suchBtn::after{content:attr(data-taste);order:2;margin-left:auto;font-size:var(--s-neben);opacity:.75}
+ #suchBtn{order:1}
  dialog#dlg.suche{position:fixed;inset:calc(var(--sy,66px) - 6px) auto auto var(--sx,16px);margin:0;width:420px;border-width:0;background:var(--panel)}dialog#dlg.suche::backdrop{background:transparent}
- #dlg.suche .in{padding:6px 8px 12px;gap:6px}#dlg.suche #suIn{height:44px;width:calc(100% - 52px);border:0;border-bottom:2px solid transparent;outline:0;background:transparent;padding:0 6px;font-size:var(--s-text)}#dlg.suche #suIn:focus-visible{border-bottom-color:transparent;background-color:var(--soft)}#dlg.suche .dlgHead{background:none;right:8px;top:6px;padding:0;margin:0}#dlg.suche .dlgX{margin:0}#dlg.suche .in::before{content:"";position:absolute;left:14px;right:14px;top:53px;border-top:1.5px solid var(--line)}
+ #dlg.suche .in{padding:6px 8px 12px;gap:6px}#dlg.suche #suIn{height:44px;width:calc(100% - 52px);border:0;border-bottom:2px solid transparent;outline:0;background:transparent;padding:0 6px;font-size:var(--s-text)}#dlg.suche #suIn:focus-visible{border-bottom-color:transparent;background-color:var(--soft)}#dlg.suche .dlgHead{background:none;right:8px;top:6px;padding:0;margin:0}#dlg.suche .dlgX{margin:0}
 }
 @media (max-height:500px) and (min-aspect-ratio:5/4){
  #sheetTog{top:78px}dialog#away[open]{top:108px}#away .in{max-height:calc(100dvh - 118px)}

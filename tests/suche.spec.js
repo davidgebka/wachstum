@@ -46,13 +46,14 @@ test('Suche: Strg+K, Pfeile, Enter, Esc und Zuletzt benutzt', async ({ page }) =
   // weitreichende Handlungen fragen weiter nach
   await ein.fill('neuen garten anfangen'); await page.keyboard.press('Enter'); await expect(page.locator('#dlg')).toBeVisible(); await expect(page.locator('#dlg .btnrow button').first()).toBeVisible();
 });
-test('Suche: am breiten Bildschirm ein Feld, das an derselben Stelle aufklappt, am Handy die Lupe', async ({ page }) => {
+test('Suche: geschlossen eine kleine Lupe mit Tastenhinweis, offen ein Feld an derselben Stelle', async ({ page }) => {
   // Feld und X stehen in einer Reihe: gleiche Höhe, gleiche Oberkante, nicht übereinander, mit Luft zum Fensterrand
   const reihe = async () => { const D = await page.locator('#dlg').boundingBox(), I = await page.locator('#suIn').boundingBox(), X = await page.locator('#dlg .dlgX').boundingBox();
     expect(Math.round(I.y), 'Feld und X oben bündig').toBe(Math.round(X.y)); expect(Math.round(I.height)).toBe(Math.round(X.height));
     expect(X.x - (I.x + I.width), 'Abstand Feld–X').toBeGreaterThanOrEqual(6); expect(I.y - D.y, 'Luft über dem Feld').toBeGreaterThanOrEqual(4); return I; };
   await page.setViewportSize({ width: 1440, height: 900 }); await open(page, { blatt: false, stufe: 'cozy' }); const feld = page.locator('#suchBtn'), A = await feld.boundingBox();
-  expect(A.width).toBeGreaterThan(200); await feld.click(); const B = await reihe(); expect([B.x - 8, B.y].map(Math.round)).toEqual([A.x, A.y].map(Math.round));
+  expect(A.width).toBe(44); await feld.hover(); await expect(page.locator('#tipp')).toContainText(/Strg\+K|⌘K/);
+  await feld.click(); const B = await reihe(); expect([B.x - 8, B.y].map(Math.round)).toEqual([A.x, A.y].map(Math.round));
   await page.keyboard.type('pause'); await expect(page.locator('.suR').first()).toContainText('Pause'); await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 390, height: 844 }); expect((await feld.boundingBox()).width).toBe(44);
   await page.evaluate(() => document.querySelector('#dlg').close()); await page.locator('#suchBtn').click(); await reihe(); await page.evaluate(() => document.querySelector('#dlg').close());
