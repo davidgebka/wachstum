@@ -1,15 +1,22 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.124",
+  "version": "0.125",
   "datum": "2026-12-30",
   "neu": [
-    "Neue Startseite mit Beschreibung, Quellenlink und kurzem Datenschutzhinweis (ohne Anschrift, hell/dunkel, eigene Schrift)",
-    "Im Seitenblatt rechts überlappt das × den Info-Knopf (i) nicht mehr und sitzt mittig zur Kopfzeile",
-    "Der Knopf „Entfernen“ und über 75 weitere Elemente tragen keinen dünnen Rahmen mehr, sondern einheitlichen Papierschnitt",
-    "Ausgleich bei Wildpilzen, Gartentieren und Umgebungsgeräuschen zwischen Tōhoku, Ligurien, Xochimilco, Ferlo und Süddeutschland – mit neuen Gartenbuch-Symbolen für alle 8 Gartentiere",
-    "Automatische Prüfung stellt jetzt sicher, dass jede neue Pilz- und Tierart vollständige Daten, Farben und eigene Symbole hat"
+    "Stilregeln der Oberfläche aufgeräumt: doppelte CSS-Blöcke und 18 unnötige Überschreibungen (!important) entfernt, damit Änderungen an Fenstern und Knöpfen zuverlässiger greifen"
   ],
   "frueher": [
+    {
+      "version": "0.124",
+      "datum": "2026-12-30",
+      "neu": [
+        "Neue Startseite mit Beschreibung, Quellenlink und kurzem Datenschutzhinweis (ohne Anschrift, hell/dunkel, eigene Schrift)",
+        "Im Seitenblatt rechts überlappt das × den Info-Knopf (i) nicht mehr und sitzt mittig zur Kopfzeile",
+        "Der Knopf „Entfernen“ und über 75 weitere Elemente tragen keinen dünnen Rahmen mehr, sondern einheitlichen Papierschnitt",
+        "Ausgleich bei Wildpilzen, Gartentieren und Umgebungsgeräuschen zwischen Tōhoku, Ligurien, Xochimilco, Ferlo und Süddeutschland – mit neuen Gartenbuch-Symbolen für alle 8 Gartentiere",
+        "Automatische Prüfung stellt jetzt sicher, dass jede neue Pilz- und Tierart vollständige Daten, Farben und eigene Symbole hat"
+      ]
+    },
     {
       "version": "0.123",
       "datum": "2026-12-30",
