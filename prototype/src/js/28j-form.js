@@ -16,14 +16,14 @@ const FORM = kat('FORM', {
     t: 'In der Mitte steht ein Korb für Küchenabfälle. Von dort sickern Wasser und Nährstoffe ins Beet. Hilfsorganisationen bauen solche Beete vor allem in Afrika, wo Wasser knapp ist.',
     schritte: [['any', 1, 'Korb flechten'], ['frost', 2, 'Steine setzen'], ['any', 1, 'Erde einfüllen']] },
   rinne: { n: 'Hydroponik', dat: 'Hydroponik', nx: 8, nz: 3, min: 2, max: 4, lang: 4, haus: 'rinne', beleg: 'plausibel',
-    ohne: ['water', 'comp', 'weed', 'slug', 'collar', 'twigs', 'jauche', 'wurm', 'cover', 'gmulch', 'nputz', 'nfuehr', 'nwolle'], statt: { water: 'naehr', comp: 'naehr' }, erde: false, art: 'Hydroponik', wc: 24, dh: 0.42,
+    ohne: ['water', 'comp', 'weed', 'slug', 'collar', 'twigs', 'jauche', 'wurm', 'cover', 'gmulch', 'nputz', 'nfuehr', 'nwolle', 'schutz'], statt: { water: 'naehr', comp: 'naehr' }, erde: false, art: 'Hydroponik', wc: 24, dh: 0.42,
     boden: 'Hier gibt es keine Erde: Die Wurzeln hängen in der Nährlösung.', tip: 'Nährlösung nachfüllen hilft.',
     t: 'Rinnen mit Nährlösung statt Erde, eine Pumpe hält sie in Bewegung. Salat, Kräuter und Erdbeeren wachsen schneller und brauchen wenig Wasser. Alle zwei Wochen muss Lösung nachgefüllt werden, und ohne Strom trocknen die Wurzeln schnell.',
     schritte: [['any', 1, 'Gestell aufbauen'], ['any', 1, 'Rinnen und Pumpe anschließen'], ['any', 1, 'Nährlösung ansetzen']] }
 });
 const formFrei = (k) => gabEs('form:' + k) && (!FORM[k].haus || !!(THAUS && THAUS[FORM[k].haus])); // haus: nur im beheizten Glashaus (29t-treibhaus.js)
 // Handgriffe, die ein Beet mit Erde voraussetzen; alles andere (ernten, Vlies, anbinden, Läuse abspritzen) geht überall
-const BEDTUN = { water: 'gießen', comp: 'Kompost geben', weed: 'jäten', slug: 'Schnecken', collar: 'Schneckenkragen', twigs: 'Zweige stecken', jauche: 'Jauche', wurm: 'Wurmhumus', cover: 'abdecken', gmulch: 'Grasmulch', nputz: 'Hühner', nfuehr: 'Laufenten', nwolle: 'Wollring' };
+const BEDTUN = { water: 'gießen', comp: 'Kompost geben', weed: 'jäten', slug: 'Schnecken', collar: 'Schneckenkragen', twigs: 'Zweige stecken', jauche: 'Jauche', wurm: 'Wurmhumus', cover: 'abdecken', gmulch: 'Grasmulch', nputz: 'Hühner', nfuehr: 'Laufenten', nwolle: 'Wollring', schutz: 'Beetzaun' };
 const bedFeld = (b, f) => { if (!b) return undefined; const F = b.form && FORM[b.form.k]; return F && F[f] !== undefined ? F[f] : (SOIL[b.type] || {})[f]; };
 const bedKann = (b, was) => !(bedFeld(b, 'ohne') || []).includes(was);
 const bedStatt = (b, was) => (bedKann(b, was) ? was : (bedFeld(b, 'statt') || {})[was]); // undefined: hier gibt es nichts zu tun

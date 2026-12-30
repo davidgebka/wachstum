@@ -1,7 +1,7 @@
 // ---------- Beheiztes Glashaus im Bild: Lampen, Rohre, Wandanzeige, Hummelkasten, Roboterarm, heißer Topf, Kerzen, 2030-Technik & Windrad (85t2-treibhaus.js) ----------
 const thG = new THREE.Group(); scene.add(thG);
 const THB = { key: '', lampen: [], arme: {}, dampf: [], kerzen: [], balken: [], anzeige: null, klimaSchirm: null, klimaTex: null, klimaK: '', kasten: null, topf: null, rohrM: null, warm: [],
-  turbine: null, turbineRot: null, turbineLed: null, wetterMast: null, anemo: null, fahne: null, sensoren: [], luefter: [], co2: null, nebel: [], krautTurm: null, krautLed: [], saatTresor: null, saatLed: null, akku: null, akkuLed: null };
+  turbine: null, turbineRot: null, turbineLed: null, wetterMast: null, anemo: null, fahne: null, sensoren: [], co2: null, nebel: [], akku: null, akkuLed: null };
 // Orte: Anzeige an der Wand, Klima-Bildschirm daneben, Hummelkasten an der Nordwand; vor: dort steht die Figur
 const thHausAb = () => (REG.house && REG.house.seite === 'O' ? 1 : -1);
 const anzeigeOrt = () => { const s = thHausAb(), x = s * (GARD.lawn.w / 2 - 0.1), z = -0.2 - GARD.lawn.d / 2 + 1.7; return { x, z, s, vor: { x: x - s * 0.6, z } }; };
@@ -47,7 +47,7 @@ const thWeg = () => {
   THB.klimaK = ''; THB.lampen = []; THB.arme = {}; THB.dampf = []; THB.kerzen = []; THB.balken = []; THB.warm = []; THB.warmM = THB.warmB = null;
   THB.topf = THB.kasten = THB.anzeige = THB.klimaSchirm = null;
   THB.turbine = THB.turbineRot = THB.turbineLed = THB.wetterMast = THB.anemo = THB.fahne = null;
-  THB.sensoren = []; THB.luefter = []; THB.co2 = null; THB.nebel = []; THB.krautTurm = null; THB.krautLed = []; THB.saatTresor = THB.saatLed = THB.akku = THB.akkuLed = null;
+  THB.sensoren = []; THB.co2 = null; THB.nebel = []; THB.akku = THB.akkuLed = null;
 };
 const thBaue = () => {
   thWeg(); const L = GARD.lawn, x0 = -L.w / 2, x1 = L.w / 2, z0 = -0.2 - L.d / 2, z1 = hofZ(), F = TOPF, s = thHausAb();
@@ -77,32 +77,6 @@ const thBaue = () => {
     const nadel = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.042, 0.01), new THREE.MeshBasicMaterial({ color: F.zinnober })); nadel.position.set(0.13, 0.072, 0.056); nadel.rotation.z = -0.5; G.add(nadel);
     const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.56, 6), lam(F.kohle)); tube.position.set(-0.08, -0.44, 0.05); G.add(tube);
     thG.add(G); THB.co2 = G; }
-  // Kompakter vertikaler LED-Kräuterturm an der Nordwand
-  { const G = new THREE.Group(); G.position.set(s * (L.w / 2 - 2.3), 0, z0 + 0.46);
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 0.24, 16), lam(F.schiefer)); base.position.y = 0.12; base.castShadow = true; G.add(base);
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 1.55, 12), lam(F.papier)); col.position.y = 1.0; col.castShadow = true; G.add(col);
-    [0.58, 0.98, 1.38].forEach((yy) => {
-      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.12, 12), lam(F.schnee)); pot.position.y = yy; pot.castShadow = true; G.add(pot);
-      for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, lf = new THREE.Mesh(new THREE.SphereGeometry(0.065, 7, 6), lam(i % 2 ? F.maigruen : F.blattgruen)); lf.scale.set(1.2, 0.75, 1); lf.position.set(Math.cos(a) * 0.18, yy + 0.08, Math.sin(a) * 0.18); G.add(lf); }
-      const lm = new THREE.MeshBasicMaterial({ color: F.kirschbluete }); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.012, 6, 18), lm); ring.rotation.x = Math.PI / 2; ring.position.y = yy + 0.24; G.add(ring); THB.krautLed.push(lm);
-    });
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.04, 16), lam(F.schiefer)); cap.position.y = 1.79; G.add(cap);
-    thG.add(G); THB.krautTurm = G; }
-  // Isolierter Saatgut-Tresor (kühle Metallbox mit Frost-LED)
-  { const G = new THREE.Group(); G.position.set(-s * (L.w / 2 - 1.2), 0, z0 + 0.48);
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.68, 0.38), lam(F.papier)); body.position.y = 0.34; body.castShadow = true; G.add(body);
-    const trim = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.06, 0.4), lam(F.schiefer)); trim.position.y = 0.7; G.add(trim);
-    const griff = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.03, 0.04), lam(F.kohle)); griff.position.set(0, 0.56, 0.2); G.add(griff);
-    const ledM = new THREE.MeshBasicMaterial({ color: F.meer }); const led = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), ledM); led.position.set(0.2, 0.56, 0.2); G.add(led);
-    thG.add(G); THB.saatTresor = G; THB.saatLed = ledM; }
-  // Automatisch kippbare First-Lüftungsklappen
-  { const n = Math.max(3, Math.round(L.w / 2.8)), zm = (z0 + z1) / 2;
-    for (let i = 0; i < n; i++) {
-      const piv = new THREE.Group(); piv.position.set(x0 + L.w * (i + 0.5) / n, RAUMH + 0.05, zm);
-      const fr = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.04, 0.52), lam(F.schiefer)); fr.position.set(0, 0, 0.26); piv.add(fr);
-      const gl = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.02, 0.44), new THREE.MeshBasicMaterial({ color: F.schnee, transparent: true, opacity: 0.48 })); gl.position.set(0, 0.015, 0.26); piv.add(gl);
-      thG.add(piv); THB.luefter.push(piv);
-    } }
   // Feine Sprühnebel-Schiene unterm First
   { const zm = (z0 + z1) / 2, rail = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, L.w - 0.8, 6), lam(F.schiefer)); rail.rotation.z = Math.PI / 2; rail.position.set(0, RAUMH - 0.16, zm); thG.add(rail);
     for (let i = 0; i < 6; i++) { const xx = x0 + 1.2 + (L.w - 2.4) * (i / 5), tip = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.008, 0.05, 6), lam(F.kohle)); tip.position.set(xx, RAUMH - 0.19, zm); thG.add(tip);
@@ -189,16 +163,11 @@ const thBildTick = (t) => {
   if (THB.turbineLed) THB.turbineLed.color.set(aus ? TOPF.zinnober : wind > 3 ? TOPF.maigruen : TOPF.ocker);
   if (THB.anemo && !REDUCE) THB.anemo.rotation.y = (t / 1000) * (1.2 + Math.min(5, wind * 0.25));
   if (THB.fahne) THB.fahne.rotation.y = Math.sin(t / 3200 + dd) * 0.28 + 0.4;
-  // First-Lüftungsklappen kippen bei Wärme auf und bei Frost/Sturm zu
-  const K0 = (thHaus().find((b) => !thKuehl(b)) || {})._hk, tin = K0 ? K0.tx[dd] : thLuft(WX, dd, w, false)[0];
-  const openA = aus || WX.tmin[dd] < 0 || wind > 14 ? 0 : tin > 20 ? -0.45 : tin > 16 ? -0.22 : 0;
-  THB.luefter.forEach((p) => { p.rotation.x += (openA - p.rotation.x) * 0.05; });
   // Sprühnebel nur an warmen, trockenen Momenten
+  const K0 = (thHaus().find((b) => !thKuehl(b)) || {})._hk, tin = K0 ? K0.tx[dd] : thLuft(WX, dd, w, false)[0];
   const nebelAn = !aus && tin > 19 && wind < 12;
   THB.nebel.forEach((sp) => { if (!nebelAn) { sp.visible = false; return; } sp.visible = true; const u = sp.userData, v = REDUCE ? 0.4 : (t / 2800 + u.p) % 1; sp.position.set(u.x + Math.sin(t / 900 + u.p * 6) * 0.05, u.y - v * 0.9, u.z); sp.scale.setScalar(0.18 + v * 0.55); sp.material.opacity = 0.28 * Math.sin(Math.PI * v); });
-  // LEDs: Kräuterturm, Saatgut-Tresor, Akku-Box, Beet-Sensoren
-  THB.krautLed.forEach((m) => m.color.set(aus ? TOPF.schiefer : F_KRAUT_ON()));
-  if (THB.saatLed) THB.saatLed.color.set(aus ? TOPF.zinnober : TOPF.meer);
+  // LEDs: Akku-Box & Beet-Sensoren
   if (THB.akkuLed) THB.akkuLed.color.set(aus ? TOPF.zinnober : wind > 6 ? TOPF.maigruen : TOPF.ocker);
   THB.sensoren.forEach(({ b, lm }) => { if (aus) { lm.color.set(TOPF.schiefer); return; } const dry = b.cells.some((c) => phaseOf(c, d) && wstressAt(c, d, 1) < 0.72); const cold = tin < 11; lm.color.set(cold ? TOPF.zinnober : dry ? TOPF.ocker : TOPF.maigruen); });
   THB.lampen.forEach((l) => { const an = !aus && L.std[l.b] && L.std[l.b][dd] > 0.3, k = an ? (0.45 + 0.55 * Math.min(1, L.std[l.b][dd] / 14)) * nacht : 0; l.M.color.set(TOPF.papier); if (an) l.M.color.copy(lilaF()).lerp(new THREE.Color(TOPF.schnee), 0.35); l.sm.opacity = 0.42 * k; l.km.opacity = 0.16 * k; l.G.visible = st.lvl === 'garden' || BEDS[st.bed].id === l.b; });
@@ -207,14 +176,12 @@ const thBildTick = (t) => {
   Object.entries(THB.arme).forEach(([id, G]) => { const U = G.userData, T = ARMTUT[id], an = T && t - T.t0 < 9000 && !aus, u = an ? (t - T.t0) / 9000 : 0, zx = an ? Math.sin(u * Math.PI * 3) * U.w * 0.4 : -U.w * 0.42, k = 0.06, tief = an ? 0.5 + 0.5 * Math.sin(u * Math.PI * 10) : 0;
     U.S.position.x += (zx - U.S.position.x) * k; const a = an ? 0.9 - 0.5 * tief : aus ? 0 : 1.1, b = an ? 0.1 + 0.5 * tief : aus ? 0 : -2.5; U.A.rotation.x += (a - U.A.rotation.x) * k; U.B.rotation.x += (b - U.B.rotation.x) * k; U.auge.material.color.set(aus ? TOPF.schiefer : an ? TOPF.ocker : TOPF.maigruen); });
 };
-const F_KRAUT_ON = () => lilaF().lerp(new THREE.Color(TOPF.schnee), 0.3);
 // ---- Antippen ----
 if (THAUS) {
   OBJX.push({ k: 'thanzeige', mesh: () => THB.anzeige, def: () => { const w = thWaermeAt(today()); return { t: 'Anzeige', i: thAus(today()) ? 'Kein Strom, der Bildschirm ist dunkel.' : 'Luft ' + w[0] + ', Boden ' + w[1] + (topfOrt() ? ', heißer Topf ' + w[2] : '') + ' von ' + thEinheiten() + ' Einheiten heißem Wasser.', a: [['thlicht', 'Wärme und Licht einteilen', true]] }; }, run: (a) => { objClose(); if (a === 'thlicht') thDialog(); } });
   OBJX.push({ k: 'thklima', mesh: () => THB.klimaSchirm, def: () => { const d = today(), dd = dI(d), aur = thPolarlicht(d); return { t: 'Klima & Polarlicht', i: thAus(d) ? 'Kein Strom – Sensor läuft über Pufferakku.' : 'Draußen ' + thGrad(WX.tmax[dd]) + ' · Wind ' + Math.round(thWindMs(d)) + ' m/s.' + (aur ? ' Gute Chancen auf Polarlicht heute Nacht.' : ' Heute kein Polarlicht erwartet.'), a: [['thlicht', 'Wärme und Licht einteilen', true]] }; }, run: () => { objClose(); thDialog(); } });
   OBJX.push({ k: 'thturbine', mesh: () => THB.turbine, def: () => { const d = today(), v = thWindMs(d), kw = (Math.min(4.2, v * v * 0.032)).toFixed(1).replace('.', ','); return { t: 'Windrad', i: thAus(d) ? 'Sturm-Abschaltung aktiv. Die Bremse hält den Rotor fest.' : 'Vertikale Helikalturbine · ' + Math.round(v) + ' m/s Wind · liefert rund ' + kw + ' kW für Lampen und Akku.', a: [] }; }, run: () => { objClose(); } });
   OBJX.push({ k: 'thwetter', mesh: () => THB.wetterMast, def: () => { const d = today(), dd = dI(d), aur = thPolarlicht(d); return { t: 'Wettermast', i: 'Außen ' + thGrad(WX.tmin[dd]) + ' bis ' + thGrad(WX.tmax[dd]) + ' · Wind ' + Math.round(thWindMs(d)) + ' m/s' + (WX.tmin[dd] < 0 ? ' · Frostgefahr' : '') + (aur ? ' · Polarlicht möglich' : '') + '.', a: [] }; }, run: () => { objClose(); } });
-  OBJX.push({ k: 'thsaat', mesh: () => THB.saatTresor, def: () => ({ t: 'Saatgut-Tresor', i: 'Kühl und trocken gelagert bei 4 °C. Deine gesammelten Samen und Sorten bleiben hier keimfähig.', a: [['sam', 'Sammlung öffnen', true]] }), run: () => { objClose(); if (typeof ACT.coll === 'function') ACT.coll(); else if (typeof samDialog === 'function') samDialog(); } });
   OBJX.push({ k: 'thkasten', mesh: () => THB.kasten, def: () => { const n = hummelBis(today()) - today(); return { t: 'Hummelkasten', i: n >= 0 ? 'Das Volk bestäubt noch etwa ' + Math.max(1, Math.round(n / 7)) + ' Wochen.' : 'Das Brett ist leer. Ohne Hummeln tragen Tomaten und Gurken wenig.', a: n >= 0 ? [] : [['neu', 'Neuen Kasten aufstellen', true]] }; }, run: () => { objClose(); hummelNeu(); } });
   OBJX.push({ k: 'thtopf', mesh: () => THB.topf, def: () => ({ t: 'Heißer Topf', i: 'Das Wasser hat ' + topfGrad(today()) + ' °C.' + (WASSER.topf() ? '' : ' Zum Baden braucht er eine Einheit heißes Wasser.'), a: [['bad', 'Baden', !!WASSER.topf() && isCozy()], ['thlicht', 'Wärme einteilen', true]] }), run: (a) => { objClose(); if (a === 'bad') CMD.spass('topf'); else thDialog(); } });
   if (REG.haltbar && REG.haltbar.sachen.some((s) => s.art === 'erde')) OBJX.push({ k: 'thbrot', mesh: () => THB.brot, def: () => ({ t: 'Heiße Erde', i: (st.darre || []).some((e) => haltArt(haltDef(e.id)) === 'erde') ? 'Unter dem Deckel backt etwas.' : 'Einen Spaten tief ist die Erde fast so heiß wie ein Ofen.', a: [['trocknen', 'Etwas eingraben', true]] }), run: (a) => { objClose(); haltDialog(); } });

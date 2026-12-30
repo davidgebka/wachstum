@@ -195,7 +195,7 @@ const lblText = (b) => { const d = Math.floor(st.day), de = beetDe(b.title), bal
 const lblReif = () => { const d = Math.floor(st.day), k = [d, simVer, planVer, st.pick.length, st.year, isCozy(), st.speed < 0.5].join('|'); if (k === reifK) return; reifK = k; lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; if (!b) return; const r = isCozy() && ripeIn(b, d).length > 0; el.innerHTML = lblText(b); el.classList.toggle('reif', r); if (r) el.setAttribute('aria-label', beetN(b) + ': reif zum Ernten'); else el.removeAttribute('aria-label'); el._w = 0; el._h = 0; }); };
 const buildLbls = () => { reifK = ''; lblVer = planVer + '|' + Math.floor(st.day);
   lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '"><span class="lbN">' + beetN(b) + '</span></button>').join(''); // Korb und Vorschau kommen mit lblReif im nächsten Bild: Hier ist der neue Garten noch nicht gerechnet
-  lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = () => { if (toolTap({ b: BEDS[+el.dataset.bed] })) return; if (blattAuf() && st.lvl === 'garden') setSheet(SH_MIN); focusBed(+el.dataset.bed); }; }); lblBox.appendChild(bauSchild);
+  lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = (e) => { const b = BEDS[+el.dataset.bed]; if (!b || toolTap({ b })) return; if (e && e.target && el.classList.contains('reif') && (e.target.closest('.lbK') || (el.classList.contains('still') && !document.body.classList.contains('bedLblAn')) || document.body.classList.contains('bedLblAus'))) { czHarvestBed(b); return; } if (blattAuf() && st.lvl === 'garden') setSheet(SH_MIN); focusBed(+el.dataset.bed); }; }); lblBox.appendChild(bauSchild);
 };
 buildLbls();
 const _projV = new THREE.Vector3();

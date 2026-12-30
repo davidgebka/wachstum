@@ -11,7 +11,8 @@ const sperrZeile = (root) => {
 const dlgHead = (root) => {
   const h = root.querySelector('h2'), x = '<button class="dlgX" data-x="close" aria-label="Schließen">×</button>';
   if (!h) { root.insertAdjacentHTML('afterbegin', '<div class="dlgHead">' + x + '</div>'); return; }
-  if (h.closest('.wkTop')) { root.insertAdjacentHTML('afterbegin', '<button class="dlgX wkDlgX" data-x="close" aria-label="Schließen">×</button>'); return; }
+  const wk = h.closest('.wkTop');
+  if (wk) { wk.insertAdjacentHTML('beforeend', x); return; }
   const w = document.createElement('div'); w.className = 'dlgHead'; h.before(w); w.append(h); w.insertAdjacentHTML('beforeend', x);
 };
 // Das Signal „close“ kommt erst nach dem Schließen an. Öffnet sich gleich das nächste Fenster, wird das alte hier fertig aufgeräumt,
@@ -26,14 +27,14 @@ const noteKurz = (root) => root.querySelectorAll('.note:not([data-k])').forEach(
   n.dataset.k = '1'; if (n.textContent.length < 190 || n.querySelector('button,input,select,a,details,svg,canvas') || /grid/.test(getComputedStyle(n.parentElement).display)) return;
   n.classList.add('kurz'); const b = document.createElement('button'); b.type = 'button'; b.className = 'nMehr'; b.textContent = 'Mehr dazu'; b.setAttribute('aria-expanded', 'false'); b.onclick = () => { const zu = n.classList.toggle('kurz'); b.textContent = zu ? 'Mehr dazu' : 'Weniger'; b.setAttribute('aria-expanded', String(!zu)); }; n.after(b);
 });
-// Fenster, in denen jede Änderung sofort gilt: oben ein Haken statt des ×, unten fest derselbe Haken; nach jeder Änderung leuchtet „Gespeichert“ auf
+// Fenster, in denen jede Änderung sofort gilt: oben ein Haken statt des ×; nach jeder Änderung leuchtet „Gespeichert“ dezent auf
 const HAKEN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
 const dlgFertig = () => {
   const el = $('#dlgIn'), x = el.querySelector('.dlgX'); if (x) { x.classList.add('ok'); x.innerHTML = HAKEN; x.setAttribute('aria-label', 'Fertig, alles ist gespeichert'); }
-  el.insertAdjacentHTML('beforeend', '<div class="btnrow fertig"><span aria-live="polite">Alles ist gespeichert</span><button class="btn" data-x="close" aria-label="Fertig, alles ist gespeichert">' + HAKEN + '</button></div>');
+  el.insertAdjacentHTML('beforeend', '<p class="savedHint" aria-live="polite"><span>Alles ist gespeichert</span></p>');
 };
 const dlgGespeichert = (e) => {
-  const s = $('#dlgIn .fertig span'); if (!s || (e.type === 'click' && !e.target.closest('button[aria-pressed],button[data-k],.thPm button,.pwrRow button,#chrDice,#chrNmDice,#chrUndo'))) return; if (e.target.closest && e.target.closest('.fertig,.dlgX,#chrTabs')) return;
+  const s = $('#dlgIn .savedHint span'); if (!s || (e.type === 'click' && !e.target.closest('button[aria-pressed],button[data-k],.thPm button,.pwrRow button,#chrDice,#chrNmDice,#chrUndo'))) return; if (e.target.closest && e.target.closest('.savedHint,.dlgX,#chrTabs')) return;
   s.textContent = 'Gespeichert'; s.classList.remove('blitz'); void s.offsetWidth; s.classList.add('blitz'); clearTimeout(dlgGespeichert.t); dlgGespeichert.t = setTimeout(() => { if (s.isConnected) { s.textContent = 'Alles ist gespeichert'; s.classList.remove('blitz'); } }, 1600);
 };
 ['click', 'change'].forEach((t) => $('#dlgIn').addEventListener(t, dlgGespeichert, true));

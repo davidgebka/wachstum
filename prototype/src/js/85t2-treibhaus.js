@@ -88,7 +88,7 @@ ACT.pinsel = () => { const b = cells[st.sel].b; CMD.act('pinsel', b.id); figDo(b
 ACT.naehr = () => { const b = cells[st.sel].b; CMD.act('naehr', b.id); figDo(bedSpot(b), POSE.naehr, LINE.naehr, FX.naehr, 'naehr'); renderPanel(); };
 // ---- Roboterarm ----
 const armWas = (b) => listK([bedStatt(b, 'water') === 'naehr' ? 'füllt die Nährlösung nach' : bedKann(b, 'water') ? 'gießt' : '', bedKann(b, 'weed') ? 'jätet' : '', 'erntet'].filter(Boolean));
-const armNein = (b) => (b.arm ? 'Hier arbeitet schon einer.' : !b.huelle || !b.huelle.raum ? 'Nur drinnen im Glashaus.' : '');
+const armNein = (b) => (b.arm ? 'Hier arbeitet schon einer.' : !(b.huelle && b.huelle.raum) && bedStatt(b, 'water') !== 'naehr' ? 'Nur drinnen im Glashaus oder bei Hydroponik.' : '');
 CMD.armBau = (id) => { const b = BEDS.find((q) => q.id === id); if (!THAUS || !THAUS.arm || !b || armNein(b) || (GARD.build && bqList().length >= BQUEUE_MAX) || (GARD.build && GARD.build.k === 'arm' && GARD.build.bed === id) || bqList().some((q) => q.k === 'arm' && q.bed === id)) return false; CMD.build({ k: 'arm', bed: id, steps: ARMBAU }); return true; };
 CMD.arm = (id, an) => { packGarden(); const s = specOf(id); if (!s) return false; if (an) s.arm = true; else delete s.arm; applyGarden(false); save(); return true; };
 const armBauOrt = (B) => { const b = BEDS.find((q) => q.id === B.bed); return b ? { x: b.x, z: b.z + b.d / 2 + 0.4 } : shedSpot(); };
@@ -117,17 +117,19 @@ if (THAUS) {
 }
 // Knöpfe im Beet: Lampe, Bestäuben, Nährlösung, Roboterarm
 const thKnoepfe = (b, d, need, btn) => {
-  if (!THAUS || !b.huelle || !b.huelle.raum) return ''; let h = btn('thlicht', 'Lampe: ' + THL.n[thLampeAt(b, d)], UIC.vlies, false, false, thHellW(thHelligkeit(b, d)));
-  if (thBlueht(b, d)) { const p = actsOf('pinsel', b.id, st.year).some((e) => e.d <= d && d - e.d < PINSELT); h += hummelBis(d) >= d ? btn('thsumm', 'Hummeln da', UIC.vlies, true, true, '') : btn('pinsel', p ? 'Bestäubt' : 'Bestäuben', UIC.vlies, p, false, p ? '' : 'mit dem Pinsel'); }
-  if (bedStatt(b, 'water') === 'naehr') h += btn('naehr', 'Nährlösung', UIC.wasser, hasAct('naehr', b.id, d), false, thAus(d) ? 'von Hand gießen' : naehrBis(b, d) < d ? 'ist leer' : 'reicht noch ' + (naehrBis(b, d) - d + 1) + ' Tage');
+  const drin = b.huelle && b.huelle.raum, rinne = bedStatt(b, 'water') === 'naehr';
+  if (!THAUS || (!drin && !rinne)) return ''; let h = drin ? btn('thlicht', 'Lampe: ' + THL.n[thLampeAt(b, d)], UIC.vlies, false, false, thHellW(thHelligkeit(b, d))) : '';
+  if (drin && thBlueht(b, d)) { const p = actsOf('pinsel', b.id, st.year).some((e) => e.d <= d && d - e.d < PINSELT); h += hummelBis(d) >= d ? btn('thsumm', 'Hummeln da', UIC.vlies, true, true, '') : btn('pinsel', p ? 'Bestäubt' : 'Bestäuben', UIC.vlies, p, false, p ? '' : 'mit dem Pinsel'); }
+  if (rinne) h += btn('naehr', 'Nährlösung', UIC.wasser, hasAct('naehr', b.id, d), false, thAus(d) ? 'von Hand gießen' : naehrBis(b, d) < d ? 'ist leer' : 'reicht noch ' + (naehrBis(b, d) - d + 1) + ' Tage');
   if (THAUS.arm) h += btn('armbau', 'Roboterarm', UIC.erde, false, false, b.arm ? (thAus(d) ? 'ohne Strom' : 'arbeitet') : 'bauen');
   return h;
 };
 // dasselbe in der Planung
 const thZeilen = (P, b, d) => {
-  if (!THAUS || !b.huelle || !b.huelle.raum) return ''; let h = massRow(P, 'Lampe: ' + THL.n[thLampeAt(b, d)], 'Das Beet hat heute ' + thMol(b._hk && b._hk.th ? b._hk.mol[dI(d)] : 0) + ' mol Licht je m², die Pflanzen brauchen ' + thMol(thBedarf(b, d)) + '. Drinnen sind es ' + thGrad(b._hk && b._hk.th ? b._hk.tx[dI(d)] : 0) + '.' + ok('plausibel'), 'thlicht', 'Einteilen', UIC.vlies);
-  if (thBlueht(b, d) && hummelBis(d) < d) h += massRow(P, 'Bestäuben', 'Ohne Hummeln fällt unter Glas viel Ernte aus. Der Pinsel hilft etwa ' + PINSELT + ' Tage.' + ok('belegt'), 'pinsel', 'Mit dem Pinsel', UIC.vlies);
-  if (bedStatt(b, 'water') === 'naehr') h += massRow(P, 'Nährlösung', 'Reicht zwei Wochen.', 'naehr', 'Nachfüllen', UIC.wasser);
+  const drin = b.huelle && b.huelle.raum, rinne = bedStatt(b, 'water') === 'naehr';
+  if (!THAUS || (!drin && !rinne)) return ''; let h = drin ? massRow(P, 'Lampe: ' + THL.n[thLampeAt(b, d)], 'Das Beet hat heute ' + thMol(b._hk && b._hk.th ? b._hk.mol[dI(d)] : 0) + ' mol Licht je m², die Pflanzen brauchen ' + thMol(thBedarf(b, d)) + '. Drinnen sind es ' + thGrad(b._hk && b._hk.th ? b._hk.tx[dI(d)] : 0) + '.' + ok('plausibel'), 'thlicht', 'Einteilen', UIC.vlies) : '';
+  if (drin && thBlueht(b, d) && hummelBis(d) < d) h += massRow(P, 'Bestäuben', 'Ohne Hummeln fällt unter Glas viel Ernte aus. Der Pinsel hilft etwa ' + PINSELT + ' Tage.' + ok('belegt'), 'pinsel', 'Mit dem Pinsel', UIC.vlies);
+  if (rinne) h += massRow(P, 'Nährlösung', 'Reicht zwei Wochen.', 'naehr', 'Nachfüllen', UIC.wasser);
   if (THAUS.arm) h += massRow(P, 'Roboterarm', 'Er ' + armWas(b) + ' dieses Beet.', 'armbau', b.arm ? 'Ansehen' : 'Bauen', UIC.erde);
   return h;
 };

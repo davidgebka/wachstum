@@ -1,11 +1,22 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.121",
-  "datum": "2026-12-29",
+  "version": "0.122",
+  "datum": "2026-12-30",
   "neu": [
-    "Beetschilder behalten in Südisland wieder ihren gewohnten Papierschnitt ohne Rahmen und abgerundete Ecken"
+    "Tippen auf den Erntekorb über einem reifen Beet erntet das Beet jetzt direkt",
+    "In Südisland wurden die grauen Dachlüfter entfernt; LED-Kräuterturm und Saatgut-Tresor lassen sich jetzt frei aufstellen, drehen und verschieben",
+    "Bei Hydroponik-Rinnen wird kein Beetzaun gegen Hühner oder Ziegen mehr angeboten, und ein Roboterarm lässt sich dort direkt bauen",
+    "Dialogköpfe kleben beim Scrollen bündig oben an, der doppelte Haken unten entfällt (nur noch oben rechts), der leere Platz beim Scrollen in „Tiere und Roboter“ ist weg",
+    "Die Weltkarte richtet Titel, „Meine Gärten“ und „×“ sauber auf einer Zeile aus und nutzt Papierschnitt-Formen für Infobox, Abzeichen und Karten"
   ],
   "frueher": [
+    {
+      "version": "0.121",
+      "datum": "2026-12-29",
+      "neu": [
+        "Beetschilder behalten in Südisland wieder ihren gewohnten Papierschnitt ohne Rahmen und abgerundete Ecken"
+      ]
+    },
     {
       "version": "0.120",
       "datum": "2026-12-29",

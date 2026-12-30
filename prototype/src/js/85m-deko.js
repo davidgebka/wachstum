@@ -54,6 +54,16 @@ const DEKO_KAT = kat('DEKO_KAT', {
     n: 'Terrakotta-Kübel', desc: 'Pflanzkübel: Setz ein kleines Obstbäumchen hinein.',
     unlock: '', r: 0.4, m: [0.31, 0.31], hoch: 1, s: 1.35,
     std: { n: 'Tonkübel', c: TOPF.bronze, c2: TOPF.holz }
+  },
+  krautturm: {
+    n: 'LED-Kräuterturm', desc: 'Vertikaler Kräuterturm mit Pflanzenlicht – frei aufstellbar und verschiebbar.',
+    unlock: '', r: 0.34, m: [0.28, 0.28], hoch: 1, s: 1.0,
+    std: { n: 'LED-Kräuterturm', c: TOPF.papier, c2: TOPF.schiefer }
+  },
+  saattresor: {
+    n: 'Saatgut-Tresor', desc: 'Isolierte Kühlbox bei 4 °C für deine gesammelten Samen und Sorten.',
+    unlock: '', r: 0.38, m: [0.32, 0.24], s: 1.0,
+    std: { n: 'Saatgut-Tresor', c: TOPF.papier, c2: TOPF.schiefer }
   }
 });
 const dekoVar = (k) => {
@@ -192,6 +202,25 @@ const buildDekoMesh = (o) => {
         fr.position.set(Math.cos(a) * 0.17, 0.74 + (i % 2) * 0.08, Math.sin(a) * 0.17); g.add(fr);
       }
     }
+  } else if (o.k === 'krautturm') {
+    dkCyl(g, 0.26, 0.3, 0.24, 16, m2, 0, 0.12, 0);
+    dkCyl(g, 0.09, 0.11, 1.55, 12, m1, 0, 1.0, 0);
+    [0.58, 0.98, 1.38].forEach((yy) => {
+      dkCyl(g, 0.22, 0.16, 0.12, 12, dkMat(TOPF.schnee), 0, yy, 0);
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3, lf = new THREE.Mesh(new THREE.SphereGeometry(0.065, 7, 6), dkMat(i % 2 ? TOPF.maigruen : TOPF.blattgruen));
+        lf.scale.set(1.2, 0.75, 1); lf.position.set(Math.cos(a) * 0.18, yy + 0.08, Math.sin(a) * 0.18); g.add(lf);
+      }
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.012, 6, 18), new THREE.MeshBasicMaterial({ color: TOPF.kirschbluete }));
+      ring.rotation.x = Math.PI / 2; ring.position.y = yy + 0.24; g.add(ring);
+    });
+    dkCyl(g, 0.24, 0.24, 0.04, 16, m2, 0, 1.79, 0);
+  } else if (o.k === 'saattresor') {
+    dkBox(g, 0.56, 0.68, 0.38, m1, 0, 0.34, 0);
+    dkBox(g, 0.58, 0.06, 0.4, m2, 0, 0.7, 0);
+    dkBox(g, 0.18, 0.03, 0.04, dkMat(TOPF.kohle), 0, 0.56, 0.2);
+    const led = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), new THREE.MeshBasicMaterial({ color: TOPF.meer }));
+    led.position.set(0.2, 0.56, 0.2); g.add(led);
   }
   const gy = typeof terraceY === 'function' ? terraceY(o.x, o.z) : 0;
   g.position.set(o.x, o.y != null && o.y > 0 ? Math.max(o.y, gy) : gy, o.z);
@@ -380,7 +409,7 @@ const openDekoObj = (id) => {
         if (isCozy() && cur.k === 'temazcal') acts.push(['ddampf', 'Ins Dampfbad gehen', kaltJetzt(), 'Erst, wenn es kalt ist.']);
         if (cur.k === 'cuexcomatl') acts.push(['dvorrat', 'Haltbar machen', true]);
         if (cur.k === 'radio') acts.push(['dradio', st.music ? 'Musik aus' : 'Musik an', true]);
-        if (cur.k === 'samenkasten') acts.push(['dsamen', 'Sorten ansehen', true]);
+        if (cur.k === 'samenkasten' || cur.k === 'saattresor') acts.push(['dsamen', 'Sorten ansehen', true]);
         if (cur.k === 'brunnen') acts.push(['dpump', 'Wasser schöpfen', true]);
         if (cur.k === 'kuebel') {
           const ts = baumArten();

@@ -30,7 +30,7 @@ NUTZ.huhn = {
     actsOf('nputz', null, st.year).forEach((e) => { (pu[e.b] = pu[e.b] || []).push(e.d); });
     W.schnecken((b, d) => (d >= an && frei[d] ? HUHN.schnecke[b.schutz ? 1 : 0] : 1) * ((pu[b.id] || []).some((q) => d >= q && d < q + HUHN.putz[1]) ? HUHN.putz[2] : 1));
     for (let d = 1; d <= 366; d++) BEDS.forEach((b) => {
-      const v = r(), w = r(); if (d < an || !frei[d] || b.schutz || weg.has(d) || WX.rain[d] >= 4 || WX.tmax[d] < 1 || v > HUHN.scharr) return;
+      const v = r(), w = r(); if (d < an || !frei[d] || b.schutz || !bedKann(b, 'schutz') || weg.has(d) || WX.rain[d] >= 4 || WX.tmax[d] < 1 || v > HUHN.scharr) return;
       const J = b.cells.filter((c) => { const p = phaseOf(c, d); return p && !isPerennial(p.k) && d - p.a < 30; }), A = J.length ? J : b.cells.filter((c) => { const p = phaseOf(c, d); return p && (SLUG[p.k] || 0) >= 0.6; }); if (!A.length) return;
       W.schaden(A[Math.floor(w * A.length)], d, J.length ? 0.3 : 0.12, 'huhn');
     });
