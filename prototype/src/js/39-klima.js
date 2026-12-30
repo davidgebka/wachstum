@@ -51,7 +51,7 @@ const KLIMA = {
 };
 // Tageswert aus Monatswerten: linear zwischen den Monatsmitten, über den Jahreswechsel geschlossen
 const monVal = (a, d) => { const x = (d - 15.2) / 30.44, m = Math.floor(x), f = x - m, i = ((m % 12) + 12) % 12; return a[i] * (1 - f) + a[(i + 1) % 12] * f; };
-const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const clamp01 = cl01;
 // Stützwerte so verschieben, dass das Mittel jedes Monats genau den Monatswert trifft (die Linie flacht sonst Spitzen ab)
 const monFit = (a, lo) => {
   let v = a.slice();

@@ -805,6 +805,8 @@ test('Papierschnitt: einheitliche Transparenz, keine Browser-Rahmen, kein auto-F
     for (const x of document.querySelectorAll('.dlgX,.omX,.ssX,.ztX,.wkPopX,#sheetTog')) {
       if (!vis(x)) continue;
       if (getComputedStyle(x).clipPath === 'none') issues.push(label + ' closeNoClip:' + idOf(x));
+      const r = x.getBoundingClientRect();
+      if (Math.round(r.width) !== 44 || Math.round(r.height) !== 44) issues.push(label + ' closeSize:' + idOf(x) + '=' + Math.round(r.width) + 'x' + Math.round(r.height));
     }
     // 6. Inhaltskästen, Blasen, Suchfelder & Karten: Papierschnitt statt runder gerader Rahmen
     for (const el of document.querySelectorAll('.blase,#suIn,#bauSuch,.bookCard,.nbCard,.pwrTop div,.wkPop,.wkCard,.chrStage,.dsPalBtn')) {
@@ -812,6 +814,13 @@ test('Papierschnitt: einheitliche Transparenz, keine Browser-Rahmen, kein auto-F
       const cs = getComputedStyle(el);
       if (cs.clipPath === 'none') issues.push(label + ' boxNoClip:' + idOf(el));
       if (parseFloat(cs.borderTopLeftRadius) > 0) issues.push(label + ' boxRadius:' + idOf(el) + '=' + cs.borderTopLeftRadius);
+    }
+    // 7. Hervorhebungen nur über Flächen, keine Rahmen/Outlines
+    for (const el of document.querySelectorAll('#coach,.kennZeig,.vb.yes,.nbCard.yes,.nbFr.yes,.wkCard.sel,.pwrRow.short')) {
+      if (!vis(el)) continue;
+      const cs = getComputedStyle(el);
+      if (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) issues.push(label + ' outlineHighlight:' + idOf(el));
+      if (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopColor !== 'rgba(0, 0, 0, 0)') issues.push(label + ' borderHighlight:' + idOf(el));
     }
     return issues;
   }, lbl);

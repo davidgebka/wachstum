@@ -19,7 +19,7 @@ const formRund = (G, L, farbe) => { // Äste und Stämme: [Anfang, Ende, Radius]
   L.forEach(([a, b, r], i) => { const A = new THREE.Vector3(...a), D = new THREE.Vector3(...b).sub(A), l = D.length(); m.setMatrixAt(i, M.compose(A.add(D.clone().multiplyScalar(0.5)), Q.setFromUnitVectors(Y, D.normalize()), new THREE.Vector3(r, l, r))); }); m.castShadow = true; m.frustumCulled = false; G.add(m);
 };
 const formStein = () => { const W = (REG.props && REG.props.wallStones) || [TOPF.sand, TOPF.lehm, TOPF.schiefer]; return W.slice(0, 3); };
-const formRng = (s) => () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+const formRng = kRng;
 // Steine, Hölzer und Korb um die Erde; Ursprung ist die Mitte des Beets auf dem Boden, hb = Höhe der Beetkante
 const formTeile = (b, hb) => {
   const G = new THREE.Group(), k = b.form.k, W = b.w / 2, D = b.d / 2, r = formRng(41 + b.nx * 7 + b.nz), F = formStein(), S = F.map(() => []), stein = (...q) => S[Math.floor(r() * F.length)].push(q), T = STYLE.topf;
