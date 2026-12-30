@@ -1,11 +1,18 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.138",
+  "version": "0.139",
   "datum": "2026-12-30",
   "neu": [
-    "Im Gartenbuch hat die Nacktschnecke jetzt ein eigenes Bild ohne Schneckenhaus"
+    "Interne Qualitätsprüfungen erweitert: Warnungen bei unbekannten Posen oder Pilz-IDs statt stiller Platzhalter, automatische Prüfung aller Gartenbuch-Bilder im Browser sowie feste Sichtkontrolle vor Änderungen an Grafik und Oberfläche"
   ],
   "frueher": [
+    {
+      "version": "0.138",
+      "datum": "2026-12-30",
+      "neu": [
+        "Im Gartenbuch hat die Nacktschnecke jetzt ein eigenes Bild ohne Schneckenhaus"
+      ]
+    },
     {
       "version": "0.137",
       "datum": "2026-12-30",

@@ -331,6 +331,39 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   if (fail.length === n0) ok('Figureneditor: alle PUP_KAT-Teile, Labels und CHRTAB-Indizes vollständig');
 }
 
+// Gartenbuch-Vollständigkeit & Rundung (88c-naturbuch.js / 85s-haltbar.js): jedes Bild liefert echte Formen, kleine Mengen werden exakt angezeigt
+{
+  const n0 = fail.length;
+  const K = require(path.join(__dirname, '..', 'tools', 'kern.js'));
+  const res = K.wert(`(() => {
+    const out = [], shape = /<(path|circle|ellipse|rect|polygon)\\b/;
+    const chk = (lbl, s) => { if (!s || !s.includes('<svg') || !shape.test(s)) out.push(lbl); };
+    PILZ_ARTEN.forEach((p) => chk('PILZ:' + p.id, nbPilzSvg(p.id, '', '', 0, true)));
+    Object.keys(CROP).filter((c) => FAM[c] === 'Pilze').forEach((k) => chk('CROP_PILZ:' + k, nbPilzSvg(k, '', '', 0, true)));
+    TIER_ARTEN.forEach((a) => chk('TIER:' + a.id, nbTierSvg(a.id, true)));
+    Object.keys(NUTZ).forEach((nk) => chk('NUTZ:' + nk, nbTierSvg(nk, true)));
+    TIERBUCH.forEach(([n]) => chk('TIERBUCH:' + n, nbTierSvg(n.toLowerCase(), true)));
+    Object.entries(REGIONS).forEach(([rk, r]) => {
+      if (r.wild) chk('WILD:' + rk + ':' + r.wild.n, nbTierSvg(r.wild.n.toLowerCase(), true));
+      if (r.haltbar && Array.isArray(r.haltbar.sachen)) {
+        r.haltbar.sachen.forEach((s) => {
+          if (s.k && s.kg >= 0.2) {
+            const shown = parseFloat(kg(s.kg).replace(',', '.'));
+            if (shown > s.kg + 0.001 && s.kg < 0.2) out.push('RUNDUNG:' + rk + ':' + s.id);
+          }
+          if (s.k && s.kg < 0.2 && typeof haltKg !== 'function') out.push('RUNDUNG:haltKg fehlt für ' + rk + ':' + s.id);
+        });
+      }
+    });
+    Object.keys(CROP).forEach((k) => { if (!PFLBUCH[k]) out.push('PFLBUCH:CROP:' + k); });
+    Object.keys(OBST).forEach((k) => { if (!PFLBUCH[k]) out.push('PFLBUCH:OBST:' + k); });
+    Object.keys(WALD).forEach((k) => { if (!PFLBUCH[k]) out.push('PFLBUCH:WALD:' + k); });
+    return out;
+  })()`);
+  res.forEach((m) => bad('Gartenbuch/Rundung: ' + m));
+  if (fail.length === n0) ok('Gartenbuch & Rundung: alle SVGs mit Formen, alle PFLBUCH-Einträge und haltKg vorhanden');
+}
+
 if (fail.length) {
   console.error(`\nFAILED (${fail.length} issue(s))`);
   process.exit(1);

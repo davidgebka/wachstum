@@ -37,7 +37,7 @@ const nbPilzSvg = (idOrHut, stiel, tupf, ring, seen) => {
   if (id === 'w') return nbWrap(nbS(22) + '<rect x="26" y="41" width="9" height="17" rx="4" fill="' + C('papier') + '"/><ellipse cx="30" cy="36" rx="13" ry="11" fill="' + C('schnee') + '"/><rect x="49" y="38" width="10" height="20" rx="4" fill="' + C('papier') + '"/><ellipse cx="54" cy="31" rx="15" ry="12" fill="' + C('schnee') + '"/>', op); // Champignons
   if (id === 'x') return nbWrap(nbS(25) + '<ellipse cx="42" cy="48" rx="22" ry="9" fill="' + C('holz') + '"/><ellipse cx="30" cy="40" rx="12" ry="7" fill="' + C('sand') + '"/><ellipse cx="54" cy="40" rx="12" ry="7" fill="' + C('schiefer') + '"/><ellipse cx="42" cy="33" rx="14" ry="8" fill="' + C('bronze') + '"/><ellipse cx="34" cy="26" rx="10" ry="6" fill="' + C('sand') + '"/><ellipse cx="50" cy="26" rx="10" ry="6" fill="' + C('sand') + '"/><ellipse cx="42" cy="21" rx="8" ry="5" fill="' + C('papier') + '"/>', op); // Maitake-Rosette
   if (id === 'z') return nbWrap(nbS(16) + '<rect x="33" y="14" width="18" height="44" rx="8" fill="' + C('ocker') + '"/><path d="M27 56c0-18 6-26 10-30 1 12-1 22-4 30Zm30 0c0-18-6-26-10-30-1 12 1 22 4 30Z" fill="' + C('maigruen') + '"/><circle cx="38" cy="26" r="6" fill="' + C('schiefer') + '"/><circle cx="46" cy="29" r="7" fill="' + C('kohle') + '"/><circle cx="39" cy="37" r="6.5" fill="' + C('kohle') + '"/><circle cx="48" cy="40" r="5.5" fill="' + C('schiefer') + '"/><circle cx="41" cy="46" r="5" fill="' + C('schiefer') + '"/>', op); // Huitlacoche am Maiskolben
-  // Rückfall nur wenn Farbname übergeben wurde
+  if (idOrHut && typeof console !== 'undefined') console.error('nbPilzSvg: unbekannte ID', idOrHut);
   return '';
 };
 const nbPflSvg = (k, col, isTree) => {

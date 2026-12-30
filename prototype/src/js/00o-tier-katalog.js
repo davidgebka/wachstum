@@ -625,6 +625,7 @@ const NATIV_TIER = (() => {
         ears, mood: 'closed', isCat, spots: cfg.spots, mask: pat === 'maske', rot: 0.18,
       });
     } else { // belly: auf dem Rücken, freut sich beim Streicheln
+      if (pose !== 'belly' && typeof console !== 'undefined') console.error('drawQuadruped: unbekannte Pose', pose);
       drawTail(g, tail, 36, 80, fur, isCat ? dark : light, -0.78, fi ? 0.18 : -0.08);
       drawLeg(g, 41, 78, -11 + fi * 2, 60, fern, pawDark, 7.2);
       g.save();
