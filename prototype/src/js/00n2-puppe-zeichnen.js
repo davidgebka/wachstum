@@ -347,6 +347,33 @@ const NATIV_PUP = (() => {
       g.fillStyle = bc; rrect(g, -7.5, -12, 15, 14, 4); g.fill();
       g.beginPath(); g.ellipse(4, 1, 11.5, 5.2, 0.06, 0, Math.PI * 2); g.fill();
       g.fillStyle = dk(bc, 0.28); g.beginPath(); g.ellipse(4, 4.2, 12, 2.5, 0.06, 0, Math.PI * 2); g.fill();
+    } else if (c.boots === 'turnschuh') {
+      const bc = isFar ? dk(c.bootCol, 0.16) : c.bootCol;
+      const sole = isFar ? dk(P.cream, 0.12) : P.cream;
+      // Flache Canvas-Schuhe mit weißer Gummisohle, Zehenkappe und Schnürsenkeln
+      g.fillStyle = bc;
+      rrect(g, -7.5, -6.5, 14.5, 8.5, 3.2); g.fill();
+      g.beginPath(); g.ellipse(4.5, 0.2, 11.2, 4.6, 0.04, 0, Math.PI * 2); g.fill();
+      g.fillStyle = sole;
+      g.beginPath(); g.ellipse(11.6, 0.6, 4.0, 3.4, 0.12, 0, Math.PI * 2); g.fill();
+      rrect(g, -8.5, 2.0, 24.2, 3.2, 1.5); g.fill();
+      g.fillStyle = dk(bc, 0.24); rrect(g, -8.2, 3.2, 23.6, 1.0, 0.5); g.fill();
+      if (!isFar) {
+        g.strokeStyle = sole; g.lineWidth = 1.3; g.lineCap = 'round';
+        for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(2 + i * 2.4, -3.5 + i * 0.6); g.lineTo(4.2 + i * 2.4, -1.6 + i * 0.6); g.stroke(); }
+      }
+    } else if (c.boots === 'halbschuh') {
+      const bc = isFar ? dk(c.bootCol, 0.16) : c.bootCol;
+      const sc = isFar ? skinD : c.skin;
+      // Schlichter niedriger Arbeitsschuh / Lederschuh mit Knöchelausschnitt und kleinem Absatz
+      g.fillStyle = sc; rrect(g, -6.2, -9.5, 10.5, 6.5, 2); g.fill();
+      g.fillStyle = bc;
+      g.beginPath(); g.moveTo(-7.8, -5.2); g.lineTo(3.5, -5.8); g.quadraticCurveTo(9.5, -3.2, 14.2, -0.5);
+      g.quadraticCurveTo(15.6, 1.0, 14.4, 3.0); g.lineTo(-8.2, 3.0); g.closePath(); g.fill();
+      g.fillStyle = dk(bc, 0.28);
+      rrect(g, -8.5, 2.4, 23.8, 2.6, 1.1); g.fill();
+      rrect(g, -8.5, 3.6, 7.2, 2.2, 0.8); g.fill();
+      if (!isFar) { g.fillStyle = lt(bc, 0.18); rrect(g, -2.5, -4.4, 6.0, 1.6, 0.8); g.fill(); }
     } else {
       // Sauber gezeichnete Riemensandalen mit Kork-Fußbett, Gummisohle & Messingschnalle
       const sc = isFar ? skinD : c.skin, strap = isFar ? dk(P.leather, 0.18) : P.leather;

@@ -163,7 +163,8 @@ wege: [
     brunnen: { n: 'Schwengelpumpe', c: TOPF.dunkelholz, c2: TOPF.schiefer }
   },
   chr: {
-    hats: [], regen: { farbe: 'ocker', schnitt: 'knebel', stiefel: 'ocker' }, // gelber Friesennerz
+    hats: ['stroh', 'sonne', 'kappe', 'basecap', 'fischer', 'muetze', 'kapuze', 'keiner'], regen: { farbe: 'ocker', schnitt: 'knebel', stiefel: 'ocker' }, // gelber Friesennerz
+    def: { top: 1, topArt: 'tee', pattern: 'uni', pants: 'latz', pantsC: 0, boots: 0, bootArt: 'stiefel', hat: 'keiner', extra: 'keins' },
     pool: {
       f: ['Gertrud', 'Hannelore', 'Rosi', 'Erika', 'Lena', 'Mira', 'Aylin', 'Paula'],
       m: ['Karl', 'Eugen', 'Jonas', 'Emre', 'Matthis'],

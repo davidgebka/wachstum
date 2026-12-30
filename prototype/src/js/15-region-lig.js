@@ -94,7 +94,7 @@ REGDEF.lig = (S) => ({
     names: { hund: ['Lucky', 'Luna', 'Argo', 'Leo', 'Kira', 'Jack'], katze: ['Nina', 'Coco', 'Oreste', 'Peppino', 'Tigra', 'Briciola'], schildkroete: ['Tartuca', 'Ugo', 'Pina', 'Gina', 'Achille'] }
   },
   // Namensliste der Figur: Ligurien der 1990er (Etappe F4)
-  names: { figur: ['Rosa', 'Teresa', 'Caterina', 'Franca', 'Giulia', 'Chiara', 'Nives', 'Ines', 'Gianni', 'Bacci', 'Giobatta', 'Luigi', 'Matteo', 'Andrea', 'Piero', 'Elio'] },
+  names: { figur: ['Rosa', 'Teresa', 'Caterina', 'Franca', 'Giulia', 'Chiara', 'Nives', 'Ines', 'Gianni', 'Bacci', 'Giobatta', 'Luigi', 'Matteo', 'Piero', 'Elio', 'Andrea', 'Fiore', 'Celeste'] },
   // Leerlauf-Gesten: kein Handy, dafür der Blick aufs Meer und das Buch im Schatten
   gesten: [{ k: 'ferne', p: 1, wetter: 'trocken' }, { k: 'look', p: 0.8 }, { k: 'stretch', p: 0.5 }, { k: 'scrape', p: 0.3 }, { k: 'buch', p: 0.8, wetter: 'heiss' }, { k: 'buch', p: 0.4, von: 16, bis: 24 }, { k: 'werkzeug', p: 0.6 }],
   // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#d45c2a), grüne Fensterläden
@@ -210,7 +210,7 @@ wege: [
       extra: ['keins', 'halstuch', 'halstuch', 'guertel'],
       f: ['Rosa', 'Teresa', 'Caterina', 'Franca', 'Giulia', 'Chiara', 'Nives', 'Ines'],
       m: ['Gianni', 'Bacci', 'Giobatta', 'Luigi', 'Matteo', 'Piero', 'Elio'],
-      nb: ['Andrea']
+      nb: ['Andrea', 'Fiore', 'Celeste']
     }
   },
   // Endliche Wasserknappheit: Zisterne (1200 l), 80 % Dachabfluss (Mönch-/Nonnenziegel), kein endloser Leitungswasser-Rückfall

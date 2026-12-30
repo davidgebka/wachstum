@@ -15,7 +15,7 @@ const CHR = {
   pattern: PUP_KAT.pattern.list(),
   pants: ['hose', 'latz', 'shorts', 'rock', 'bade', 'schlag'], pantsC: kleidFarben('pantsC', CHRC.pantsC),
   boots: kleidFarben('boots', CHRC.boots),
-  bootArt: ['stiefel', 'sandale', 'gummi'],
+  bootArt: ['stiefel', 'sandale', 'gummi', 'halbschuh', 'turnschuh'],
   bade: ['badeanzug', 'zweiteiler', 'badehose'], badeC: kleidFarben('top', CHRC.top), // Badesachen, getrennt von der Alltagskleidung
   hat: ['keiner', 'stroh', 'muetze', 'sonne', 'kranz', 'kappe', 'basecap', 'basken', 'fischer', 'kopftuch'],
   extra: ['keins', 'sommersprossen', 'brille', 'halstuch', 'seidentuch', 'guertel']

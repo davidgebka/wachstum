@@ -15,7 +15,7 @@ const PUP_KAT = (() => {
     normal: 'schlicht', wach: 'wach', sanft: 'sanft', markant: 'markant', reif: 'freundlich', voll: 'voll',
     uni: 'uni', streifen: 'Streifen', karo: 'Karo', passe: 'Lopapeysa',
     hose: 'Hose', latz: 'Latzhose', shorts: 'Shorts', rock: 'Rock',
-    stiefel: 'Stiefel', sandale: 'Sandalen', gummi: 'Gummistiefel',
+    stiefel: 'Stiefel', sandale: 'Sandalen', gummi: 'Gummistiefel', halbschuh: 'Halbschuh', turnschuh: 'Turnschuh',
     keins: 'keins', sommersprossen: 'Sprossen', brille: 'Brille', halstuch: 'Halstuch', guertel: 'Gürtel', oberlippe: 'Oberlippe', kinn: 'Kinn', wangen: 'Wangen', ohne: 'ohne', badeanzug: 'Badeanzug', bade: 'Badehose', badehose: 'Badehose', zweiteiler: 'Zweiteiler',
   };
   return {
@@ -51,7 +51,7 @@ const PUP_KAT = (() => {
     face: mk({ normal: { n: 'schlicht' }, wach: { n: 'wach' }, sanft: { n: 'sanft' }, markant: { n: 'markant' }, reif: { n: 'freundlich' }, voll: { n: 'voll' } }),
     pattern: mk({ uni: { n: 'uni' }, streifen: { n: 'Streifen' }, karo: { n: 'Karo' }, passe: { n: 'Lopapeysa', unlock: 'pattern:passe' } }),
     bottom: mk({ hose: { n: 'Hose' }, latz: { n: 'Latzhose' }, shorts: { n: 'Shorts', bare: true }, schlag: { n: 'Schlaghose' }, rock: { n: 'Rock', bare: true }, bade: { n: 'Badehose', bare: true } }),
-    boots: mk({ stiefel: { n: 'Stiefel' }, sandale: { n: 'Sandalen' }, gummi: { n: 'Gummistiefel' } }),
+    boots: mk({ stiefel: { n: 'Stiefel' }, sandale: { n: 'Sandalen' }, gummi: { n: 'Gummistiefel' }, halbschuh: { n: 'Halbschuh' }, turnschuh: { n: 'Turnschuh' } }),
     extra: mk({ keins: { n: 'keins' }, sommersprossen: { n: 'Sprossen' }, halstuch: { n: 'Halstuch' }, seidentuch: { n: 'Seidentuch', unlock: 'extra:seidentuch' }, guertel: { n: 'Gürtel' }, blume: { n: 'Blume' } }),
     label: (k) => labels[k] || k,
     // Aktive Optionen einer Kategorie für eine Region (offen erweiterbar über REG.chr[k])

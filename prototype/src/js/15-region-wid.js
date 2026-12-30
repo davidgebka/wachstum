@@ -104,7 +104,7 @@ REGDEF.wid = (S) => ({
     def: { hund: { n: 'Bilo', fur: 'braun', ears: 'steh', tail: 'ringel' } },
     names: { hund: ['Bilo', 'Diao', 'Mody', 'Sidi', 'Kader', 'Gata'] }
   },
-  names: { figur: ['Kumba', 'Penda', 'Aissata', 'Fatou', 'Mariama', 'Binta', 'Hawa', 'Aminata', 'Oumou', 'Dieynaba', 'Samba', 'Demba'] },
+  names: { figur: ['Kumba', 'Penda', 'Aissata', 'Fatou', 'Mariama', 'Binta', 'Hawa', 'Aminata', 'Oumou', 'Dieynaba', 'Samba', 'Demba', 'Amadou', 'Mamadou', 'Mame', 'Yacine'] },
   pilze: ['termitomyces'],
   tiere: ['florfliege'],
   fauna: {
@@ -162,11 +162,15 @@ REGDEF.wid = (S) => ({
       hat: ['kopftuch', 'kopftuch', 'stroh', 'fischer', 'kappe', 'keiner'],
       extra: ['keins', 'keins', 'halstuch', 'guertel'],
       f: ['Kumba', 'Penda', 'Aissata', 'Fatou', 'Mariama', 'Binta', 'Hawa', 'Aminata', 'Oumou', 'Dieynaba'],
-      m: ['Samba', 'Demba'],
+      m: ['Samba', 'Demba', 'Amadou', 'Mamadou'],
+      nb: ['Mame', 'Yacine'],
       mPants: ['hose', 'shorts'],
       mHat: ['keiner', 'kappe', 'stroh', 'fischer'],
       mOver: ['keins', 'keins', 'leinen'],
-      mBeard: ['keiner', 'keiner', 'stoppel', 'vollbart']
+      mBeard: ['keiner', 'keiner', 'stoppel', 'vollbart'],
+      nbPants: ['hose', 'rock', 'shorts'],
+      nbHat: ['keiner', 'kopftuch', 'stroh', 'fischer'],
+      nbOver: ['keins', 'keins', 'leinen']
     }
   },
   frei: { n: 'Ferlo', was: ['rank:pyramide', 'komp:miete'] },

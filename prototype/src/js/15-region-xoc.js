@@ -55,7 +55,7 @@ wege: [
     { n: 'Rohr vom Ufer', form: 'gras', c: 'oliv', von: 60, bis: 330, t: 'Kriecht aus dem Kanal in die Beete. Getrocknet wird es zu Matten.' }
   ] },
   pets: { arten: ['hund'], start: [{ sp: 'hund', n: 'Nextic', fur: 'nackt', ears: 'steh', tail: 'rute' }], def: { hund: { n: 'Nextic', fur: 'nackt', ears: 'steh', tail: 'rute' } }, names: { hund: ['Nextic', 'Xolotl', 'Izquitl', 'Tlilli', 'Citlalin', 'Epazotl'] } },
-  names: { figur: ['Xochitl', 'Papalotl', 'Teyacapan', 'Tlaco', 'Xoco', 'Papan', 'Centehua', 'Xilotl', 'Cuauhtli', 'Tochtli', 'Mazatl', 'Acatl', 'Quiyahuitl', 'Coatl', 'Ozomatli', 'Elotl'] },
+  names: { figur: ['Xochitl', 'Papalotl', 'Teyacapan', 'Tlaco', 'Xoco', 'Papan', 'Centehua', 'Xilotl', 'Cuauhtli', 'Tochtli', 'Mazatl', 'Acatl', 'Quiyahuitl', 'Coatl', 'Ozomatli', 'Elotl', 'Atl', 'Tlalli'] },
   pilze: ['riesenbovist', 'schopftintling'],
   tiere: ['monarch', 'acocil', 'florfliege'],
   tierLat: { wild: 'Procyon lotor' },
@@ -119,9 +119,12 @@ wege: [
       extra: ['keins'],
       f: ['Xochitl', 'Papalotl', 'Teyacapan', 'Tlaco', 'Xoco', 'Papan', 'Centehua', 'Xilotl'],
       m: ['Cuauhtli', 'Tochtli', 'Mazatl', 'Acatl', 'Quiyahuitl', 'Coatl', 'Ozomatli', 'Elotl'],
+      nb: ['Atl', 'Tlalli'],
       mOver: ['tilma', 'tilma', 'keins'],
       mTopArt: ['ohne', 'hemd'],
-      mBeard: ['keiner', 'keiner', 'stoppel']
+      mBeard: ['keiner', 'keiner', 'stoppel'],
+      nbOver: ['tilma', 'huipil', 'keins'],
+      nbTopArt: ['hemd', 'ohne']
     }
   },
   frei: { n: 'Xochimilco', was: ['over:huipil', 'over:tilma', 'hat:stirnband', 'deko:temazcal', 'deko:cuexcomatl'] },

@@ -61,7 +61,7 @@ REGDEF.is = (S) => ({
     def: { katze: { n: 'Keli', fur: 'grau' }, hund: { n: 'Snati', fur: 'braun', ears: 'steh', tail: 'ringel', rasse: 'islandhund' } },
     names: { katze: ['Keli', 'Písl', 'Loppa', 'Mosi', 'Gosi', 'Perla'], hund: ['Snati', 'Tryggur', 'Kátur', 'Perla', 'Skotta', 'Lappi'] }
   },
-  names: { figur: ['Guðrún', 'Sigríður', 'Sólveig', 'Ásta', 'Hildur', 'Birna', 'Katrín', 'Þóra', 'Jón', 'Einar', 'Gunnar', 'Sigurjón', 'Ólafur', 'Halldór', 'Blær', 'Kári'] },
+  names: { figur: ['Guðrún', 'Sigríður', 'Sólveig', 'Ásta', 'Hildur', 'Birna', 'Katrín', 'Þóra', 'Jón', 'Einar', 'Gunnar', 'Sigurjón', 'Ólafur', 'Halldór', 'Kári', 'Blær', 'Regn', 'Elri'] },
   schneemann: { kugeln: 2 },
   gesten: [{ k: 'look', p: 0.9 }, { k: 'notiz', p: 0.7, ort: 'beet' }, { k: 'werkzeug', p: 0.7 }, { k: 'stretch', p: 0.5 }, { k: 'phone', p: 0.4 }, { k: 'ferne', p: 0.7 }, { k: 'buch', p: 0.6, von: 15, bis: 24 }],
   // Jahreszeiten nach dem Licht: Frühling ab April (erster Sommertag, sumardagurinn fyrsti, am dritten oder vierten Donnerstag im April)
@@ -212,7 +212,7 @@ wege: [
       extra: ['keins', 'keins', 'halstuch', 'guertel'],
       f: ['Guðrún', 'Sigríður', 'Sólveig', 'Ásta', 'Hildur', 'Birna', 'Katrín', 'Þóra'],
       m: ['Jón', 'Einar', 'Gunnar', 'Sigurjón', 'Ólafur', 'Halldór', 'Kári'],
-      nb: ['Blær']
+      nb: ['Blær', 'Regn', 'Elri']
     }
   },
   ziel: 'Bring frische Kräuter und Salat durch den dunklen Winter: zuerst ins Café im Schwimmbad, am Ende in den ganzen Ort.', // worum es hier geht, ein Satz (Begrüßung, Aufgaben, Weltkarte)
