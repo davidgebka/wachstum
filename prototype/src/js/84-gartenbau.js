@@ -85,6 +85,19 @@ ACT.delBed = (el) => {
 };
 ACT.addBed = () => bedPlaceStart(); // erst der Platz, dann das Beet (84d-verschieben.js)
 ACT.bedMove = (el) => bedPlaceStart(el.dataset.id);
+ACT.bedSize = (el) => {
+  const id = el.dataset.id, b0 = bedById(id); if (!b0) return;
+  const draw = (d) => {
+    const b = bedById(id), box = d.querySelector('#bsBody'); if (!b || !box) { zuDlg(); return; }
+    const hu = b.spec && b.spec.huelle;
+    box.innerHTML = b.form ? '<div class="note">' + esc(formZeile(b)) + ' Diese Beetform hat eine feste Größe.</div>'
+      : hu ? '<div class="note">Über dem Beet steht ' + esc(HUELLE[hu.k].a.replace('den ', 'der ')) + '. Zum Ändern der Größe erst abbauen.</div>'
+      : stepper('Breite', 'bedW', m1(b.w), 'm', b.id) + stepper('Tiefe', 'bedD', m1(b.d), 'm', b.id) + (b.type === 'hoch' ? stepper('Höhe', 'bedH', Math.round(b.hh * 100), 'cm', b.id) : '')
+        + '<div class="note">' + b.nx + ' × ' + b.nz + ' Felder (' + m1(b.w) + ' × ' + m1(b.d) + ' m). Neue Felder bleiben frei, beim Verkleinern fallen die äußeren Reihen weg.</div>';
+    box.querySelectorAll('[data-act]').forEach((btn) => { btn.onclick = () => { if (ACT[btn.dataset.act]) ACT[btn.dataset.act](btn); draw(d); }; });
+  };
+  modal('<div class="kicker">' + esc(beetN(b0)) + '</div><h2 id="dlgT">Größe ändern</h2><div id="bsBody"></div><div class="btnrow"><button class="btn" id="bsOk">Fertig</button></div>', (d) => { d.querySelector('#bsOk').onclick = () => zuDlg(); draw(d); });
+};
 ACT.treeMove = (el) => treeMoveStart(el.dataset.id);
 // Echtes Wetter: Messwerte (Archiv) und, im laufenden Jahr, der 7-Tage-Wetterbericht. Gesendet wird nur die Lage des Standorts.
 const doyIso = (t) => { const m = +t.slice(5, 7) - 1, d = +t.slice(8, 10); return m === 1 && d === 29 ? 0 : tagInJahr(m, d); };
