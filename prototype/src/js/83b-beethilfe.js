@@ -105,3 +105,41 @@ const empfDialog = (b) => {
 ACT.empf = () => empfDialog(cells[st.sel].b);
 // Schalter an: Ein freies Beet steht mit einem Vorschlag in den Aufgaben
 const empfTasks = (d) => (!st.empf || st.watch || st.tut != null ? [] : BEDS.filter((b) => beetFreiGanz(b, d) && mischRoh(b, d).length).map((b) => ({ key: 'empf|' + b.id, b: b.n, act: 'empf', icon: 'free', btn: 'Ansehen', w: 5, sig: b.n + '|empf', line: beetN(b) + ' ist frei: Ich habe einen Vorschlag' })));
+// ---- Junge Pflanze in ein anderes Beet umsetzen (K3-Restpunkt) ----
+CMD.umpflanzen = (fromK, toK) => {
+  const d = today(), src = cells[fromK], dst = cells[toK];
+  if (!src || !dst || src === dst) return false;
+  const p = phaseOf(src, d);
+  if (!p || isPerennial(p.k) || !czFree(dst, d)) return false;
+  const pl = newPlanFor(dst, p.k, 'now', d);
+  if (!pl) return false;
+  pushUndo();
+  src.plan[src.plan.indexOf(p)] = Object.assign({}, p, { stop: d });
+  src.ch = mainK(src);
+  herkSetz(pl, dst.plan, d);
+  setPlan(dst, pl, p.k, 'now');
+  afterPlan();
+  return true;
+};
+ACT.czMove = () => {
+  const c = cells[st.sel], d = today(), p = c && phaseOf(c, d);
+  if (!p || isPerennial(p.k)) return;
+  const ziele = BEDS.filter((b) => b !== c.b).map((b) => [b, b.cells.find((q) => czFree(q, d))]).filter((x) => x[1]);
+  if (!ziele.length) { toast('In keinem anderen Beet ist gerade ein freies Feld.'); return; }
+  modal('<div class="kicker">' + esc(beetN(c.b)) + '</div><h2 id="dlgT">' + esc(nmK(p.k)) + ' umsetzen</h2><div class="tourPick">'
+    + ziele.map(([b, q], i) => '<button data-mv="' + i + '"><b>' + esc(beetN(b)) + '</b><span>Auf freies Feld umsetzen</span></button>').join('')
+    + '</div>', (el) => {
+    el.querySelectorAll('[data-mv]').forEach((btn) => {
+      btn.onclick = () => {
+        const [b, q] = ziele[+btn.dataset.mv];
+        zuDlg();
+        if (CMD.umpflanzen(c.k, q.k)) {
+          figDo(q, 'kneel', LINE.plant, FX.plant, 'plant');
+          undoToast(nmK(p.k) + ' in ' + beetN(b) + ' umgesetzt');
+          focusBed(b.n, q.k);
+          renderPanel();
+        }
+      };
+    });
+  });
+};

@@ -393,6 +393,41 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   if (fail.length === n0) ok('Enzyklopädie: PFLBUCH, PILZ_ARTEN (inkl. warn), TIER_ARTEN und alle regionalen Vogeltexte vollständig');
 }
 
+// 203-Guard: keine unerwünschten Text- oder Kasten-Umrisse (strokeRect, strokeText, text-stroke)
+{
+  const n0 = fail.length;
+  const shell = fs.readFileSync(path.join(ROOT, 'prototype', 'src', 'shell.html'), 'utf8');
+  const styles = [...shell.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+  if (/(?:-webkit-)?text-stroke\s*:/.test(styles)) bad('203-Guard: text-stroke in shell.html gefunden');
+  for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js') && x !== '85z5-wandbild.js')) { // Wandbild-Entwurf auf Leinwand, keine UI
+    const t = read(f);
+    if (/\bstrokeText\s*\(/.test(t)) bad(`203-Guard: strokeText in ${f}`);
+  }
+  if (fail.length === n0) ok('203-Guard: kein text-stroke / strokeText in UI');
+}
+
+// 204-Guard: keine doppelten Top-Level const/let in JS und !important-Obergrenze in shell.html
+{
+  const n0 = fail.length;
+  const decls = new Map();
+  for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js')).sort()) {
+    const t = read(f);
+    for (const m of t.matchAll(/^(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=/gm)) {
+      const k = m[1];
+      if (!decls.has(k)) decls.set(k, []);
+      decls.get(k).push(f);
+    }
+  }
+  for (const [k, files] of decls) {
+    if (files.length > 1) bad(`204-Guard: doppeltes Top-Level const/let "${k}" in ${files.join(', ')}`);
+  }
+  const shell = fs.readFileSync(path.join(ROOT, 'prototype', 'src', 'shell.html'), 'utf8');
+  const styles = [...shell.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+  const imp = (styles.match(/!important/g) || []).length;
+  if (imp > 36) bad(`204-Guard: !important in shell.html gestiegen (${imp} > 36)`);
+  if (fail.length === n0) ok(`204-Guard: 0 doppelte Top-Level const/let, !important=${imp}/36`);
+}
+
 if (fail.length) {
   console.error(`\nFAILED (${fail.length} issue(s))`);
   process.exit(1);

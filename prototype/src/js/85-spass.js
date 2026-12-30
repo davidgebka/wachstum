@@ -451,8 +451,19 @@ ACT.czWish = () => {
   const d = Math.floor(st.day), w = wishOn(), sel = new Set(w ? w.k : []);
   const list = WISHK.filter((k) => WIN[k] && (WIN[k][1] >= d || wPlanned(k)));
   const html = () => '<div class="kicker">Gartenjahr ' + jahrT(st.year) + '</div><h2 id="dlgT">Deine Wunschgemüse</h2><div class="note">Such dir bis zu drei aus. Pflanzen musst du jetzt noch nichts: Zur Säzeit erinnere ich dich, und die erste Ernte feiern wir.</div><div class="wishes">'
-    + list.map((k) => '<button class="wishB" data-w="' + k + '" aria-pressed="' + sel.has(k) + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><i></i><b>' + nmK(k) + '</b><small>' + (cells.some((c) => { const p = phaseOf(c, d); return p && p.k === k; }) ? 'wächst schon' : wPlanned(k) ? 'schon vorgemerkt' : (SOWN[k] ? 'säen' : 'pflanzen') + ' ' + fmt(Math.max(d, WIN[k][0])) + '–' + fmt(WIN[k][1])) + '</small></button>').join('') + '</div><div class="btnrow"><button class="btn" data-x="close">Fertig</button></div>';
-  const bind = (el) => el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { const k = b.dataset.w; if (sel.has(k)) sel.delete(k); else if (sel.size < 3) sel.add(k); else return; b.setAttribute('aria-pressed', sel.has(k)); }; });
+    + list.map((k) => '<button class="wishB" data-w="' + k + '" aria-pressed="' + sel.has(k) + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '"><i></i><b>' + nmK(k) + '</b><small>' + (cells.some((c) => { const p = phaseOf(c, d); return p && p.k === k; }) ? 'wächst schon' : wPlanned(k) ? 'schon vorgemerkt' : (SOWN[k] ? 'säen' : 'pflanzen') + ' ' + fmt(Math.max(d, WIN[k][0])) + '–' + fmt(WIN[k][1])) + '</small></button>').join('') + '</div><div class="btnrow"><button class="btn" data-x="close">Fertig</button><button class="btn ghost" id="wishPlanAll">Im Garten verteilen</button></div>';
+  const bind = (el) => {
+    el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { const k = b.dataset.w; if (sel.has(k)) sel.delete(k); else if (sel.size < 3) sel.add(k); else return; b.setAttribute('aria-pressed', sel.has(k)); }; });
+    const pa = el.querySelector('#wishPlanAll');
+    if (pa) pa.onclick = () => {
+      if (!sel.size) { toast('Wähle zuerst mindestens ein Wunschgemüse aus.'); return; }
+      st.wish = { y: st.year, k: [...sel], got: w ? w.got.filter((k) => sel.has(k)) : [] };
+      let n = 0;
+      [...sel].forEach((k) => { if (WIN[k] && d >= WIN[k][0] - 3 && d <= WIN[k][1] && !wPlanned(k)) { const q = rotFree(k, d); if (q && CMD.plant(q.k, k, 'now')) n++; } });
+      save(); zuDlg(); renderPanel();
+      toast(n ? n + ' Wunschgemüse auf freie Felder verteilt.' : 'Gerade war kein passendes freies Feld frei oder alles ist schon gepflanzt.');
+    };
+  };
   modal(html(), bind, () => { if (!sel.size) return; st.wish = { y: st.year, k: [...sel], got: w ? w.got.filter((k) => sel.has(k)) : [] }; save(); renderPanel(); });
 };
 // ein freies Feld ohne Fruchtfolge-Konflikt suchen, sonst irgendein freies

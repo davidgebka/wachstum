@@ -1,11 +1,22 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.156",
+  "version": "0.157",
   "datum": "2026-12-30",
   "neu": [
-    "Umgebung (224): Nachbar-Chinampas in Xochimilco nutzen echte Pflanzensprites (texFor) und eine mehrteilige Weidenkrone; Ligurien und New York erhalten ruhige Rand-Akzente (Trockenmauer-Steine mit Olivgrün bzw. Terrakotta-Pflanzkübel am Gehweg)"
+    "K3 abgeschlossen: Junge Pflanzen lassen sich in andere Beete umsetzen („Umsetzen“); Wunschgemüse können über „Im Garten verteilen“ sofort auf freie Felder gesetzt werden; Rezeptkarten mit fehlender Kulturzutat bieten direkt „Dafür anbauen“",
+    "Gartenbuch (213): neuer Abschnitt „Schädlinge & Krankheiten“ unter „Tiere“ mit wissenschaftlichen Namen und naturnahen Hinweisen",
+    "Leere Beete tragen ein ruhiges „+ frei“-Zeichen direkt am Beetschild (219); der Schalter „Vorschläge für leere Beete“ wird jetzt dauerhaft im Profil gespeichert",
+    "Kontextmenü (216): einmaliger Hinweis erklärt den Langdruck / Rechtsklick auf freien Rasen",
+    "Süddeutschland (224): Nachbar-Apfelbaum mit dichterer dreiteiliger, jahreszeitlicher Krone (Frühlingsblüte, Äpfel, Schnee)"
   ],
   "frueher": [
+    {
+      "version": "0.156",
+      "datum": "2026-12-30",
+      "neu": [
+        "Umgebung (224): Nachbar-Chinampas in Xochimilco nutzen echte Pflanzensprites (texFor) und eine mehrteilige Weidenkrone; Ligurien und New York erhalten ruhige Rand-Akzente (Trockenmauer-Steine mit Olivgrün bzw. Terrakotta-Pflanzkübel am Gehweg)"
+      ]
+    },
     {
       "version": "0.155",
       "datum": "2026-12-30",

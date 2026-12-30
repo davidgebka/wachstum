@@ -231,12 +231,13 @@ const umgBahnBuild = () => {
   [-0.36, 0.36].forEach((oz) => T.kasten(0.28, 0.3, 0.07, F.dunkelholz + '|0.88', nx - 1.38, 0.15, L.z + 0.8 + oz));
   T.rund(0.11, 0.08, 0.18, 7, F.terrakotta + '|0.88', nx - 1.38, 0.09, L.z + 1.48);
   T.geo(new THREE.DodecahedronGeometry(0.1, 0), (sn ? F.schnee : F.blattgruen) + '|0.9', nx - 1.38, 0.24, L.z + 1.48);
-  // Kleiner Apfelbaum in der Südwestecke (im Winter verschneite Krone)
-  const tx = nx - 1.28, tz = zS - 1.15;
+  // Kleiner Apfelbaum in der Südwestecke (jahreszeitlich: Blüte, Früchte, Schnee)
+  const tx = nx - 1.28, tz = zS - 1.15, springB = !sn && today() >= seas('spring') - 10 && today() <= seas('spring') + 35;
   T.rund(0.08, 0.12, 1.05, 7, F.holz + '|0.86', tx, 0.52, tz);
   T.geo(new THREE.DodecahedronGeometry(0.68, 0).scale(1.12, 0.88, 1.05), (sn ? F.schnee : F.waldgruen) + '|0.88', tx, 1.38, tz, 0, 0.7, 0);
-  T.geo(new THREE.DodecahedronGeometry(0.46, 0), (sn ? F.schnee : F.blattgruen) + '|0.9', tx + 0.26, 1.56, tz - 0.18, 0, 1.4, 0);
-  if (!sn) [[0.36, 1.42, 0.28], [-0.28, 1.52, 0.34], [0.06, 1.72, -0.22]].forEach(([ax, ay, az]) =>
+  T.geo(new THREE.DodecahedronGeometry(0.46, 0), (sn ? F.schnee : springB ? F.kirschbluete : F.blattgruen) + '|0.9', tx + 0.26, 1.56, tz - 0.18, 0, 1.4, 0);
+  T.geo(new THREE.DodecahedronGeometry(0.38, 0), (sn ? F.schnee : springB ? F.papier : F.maigruen) + '|0.88', tx - 0.28, 1.5, tz + 0.16, 0, 2.1, 0);
+  if (!sn && !springB) [[0.36, 1.42, 0.28], [-0.28, 1.52, 0.34], [0.06, 1.72, -0.22]].forEach(([ax, ay, az]) =>
     T.geo(new THREE.SphereGeometry(0.052, 6, 5), F.zinnober + '|0.88', tx + ax, ay, tz + az)
   );
   // Kompostkiste in der Nordostecke (neben der Laube)

@@ -98,8 +98,10 @@ ACT.tisch = () => tischDialog();
 // ---- Rezeptkarte (Vorratskorb und Gartenbuch) und das Rezept zum Nachkochen zu Hause ----
 const rcpKarte = (own, [id, nm, z]) => {
   const ok = !!st.rcp[id], K = ok && REG.kueche && REG.kueche[id], n = (GARD.koch || {})[id];
-  const miss = Object.entries(z).filter(([k, q]) => !zutatDa(own, k, q)).map(([k]) => nmK(k));
-  return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + (zutatDa(own, k, q) || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('') + '</span>' + (miss.length === 1 ? '<small class="eineFehlt">Nur 1 Zutat fehlt: ' + esc(miss[0]) + '</small>' : '') + (n ? '<small>' + n + '-mal gekocht</small>' : '') + (K ? '<button class="btn ghost" data-act="rezept" data-swap data-id="' + id + '">Nachkochen</button>' : '') + '</div>';
+  const missE = Object.entries(z).filter(([k, q]) => !zutatDa(own, k, q));
+  const miss = missE.map(([k]) => nmK(k));
+  const missCrop = missE.map(([k]) => k).find((k) => CROP[k] && WIN[k] && !isPerennial(k));
+  return '<div class="rcp' + (ok ? ' yes' : '') + '"><b>' + (ok ? nm : '???') + '</b><span>' + Object.entries(z).map(([k, q]) => '<em class="' + (zutatDa(own, k, q) || ok ? 'ok' : '') + '" style="--c:' + (COL[k] || UIC.kulturStandard) + '">' + nmK(k) + '</em>').join('') + '</span>' + (miss.length === 1 ? '<small class="eineFehlt">Nur 1 Zutat fehlt: ' + esc(miss[0]) + '</small>' : '') + (n ? '<small>' + n + '-mal gekocht</small>' : '') + (missCrop && isCozy() ? '<button class="btn ghost" data-act="rcpBau" data-ch="' + esc(missCrop) + '">Dafür anbauen</button>' : '') + (K ? '<button class="btn ghost" data-act="rezept" data-swap data-id="' + id + '">Nachkochen</button>' : '') + '</div>';
 };
 const rezeptDialog = (id) => {
   const K = REG.kueche && REG.kueche[id], R0 = rcpVon(id); if (!K) return;
@@ -109,4 +111,5 @@ const rezeptDialog = (id) => {
   });
 };
 ACT.rezept = (el) => rezeptDialog(el.dataset.id);
+ACT.rcpBau = (el) => { zuDlg(); ACT.czWishGo(el); };
 OBJX.push({ k: 'tisch', mesh: () => (tischDa() && !st.roots && tischB.children.length ? tischB : null), def: () => (tischDa() ? { t: REG.tisch.n, i: tischVoll() ? tellerTxt(tischVoll()) + ' stehen bereit.' : 'Gerade leer.', a: [['auf', 'Decken', true]] } : null), tipp: () => tischDialog() });

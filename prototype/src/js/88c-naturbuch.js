@@ -345,7 +345,23 @@ const nbTiere = (k) => {
     }).join('') + '</div>' : '')
     + (tHere.length ? '<h3>Entdeckbare Wild- &amp; Nützlingstiere (' + tGot + '/' + tHere.length + ')</h3><div class="note">Nutz- und Haustiere stehen oben. Hier zählst du nur die <b>' + tHere.length + ' frei lebenden Arten</b> in ' + esc(REG.n) + ': tippe sie im Garten an, um sie einzutragen.</div><div class="nbGrid">' + tHere.map(tCard).join('') + '</div>' : '')
     + '<h3>Kleine Tiere &amp; Wildgäste</h3><div class="nbGrid">' + kleinRows.map(([n, t, l]) => nbCardHtml({ pic: nbTierSvg(n.toLowerCase(), true), title: esc(n), lat: l, sub: nbKurz(t, 64) })).join('') + '</div>'
-    + (tOther.length ? '<h3>Weitere Wild- &amp; Nützlingstiere</h3><div class="nbGrid">' + tOther.map(tCard).join('') + '</div>' : '');
+    + (tOther.length ? '<h3>Weitere Wild- &amp; Nützlingstiere</h3><div class="nbGrid">' + tOther.map(tCard).join('') + '</div>' : '')
+    + '<h3>Schädlinge &amp; Krankheiten</h3><div class="nbGrid">'
+    + [
+      ['Blattläuse', 'Aphidoidea', 'Saugen an jungen Trieben; Marienkäfer, Florfliegenlarven und Meisen halten sie natürlich in Schach.',
+        nbS(18) + '<ellipse cx="42" cy="40" rx="22" ry="11" transform="rotate(-14 42 40)" fill="' + nbCol('blattgruen') + '"/><circle cx="33" cy="36" r="4" fill="' + nbCol('maigruen') + '"/><circle cx="42" cy="34" r="3.6" fill="' + nbCol('maigruen') + '"/><circle cx="51" cy="37" r="3.2" fill="' + nbCol('maigruen') + '"/><circle cx="34" cy="35" r="1" fill="' + nbCol('kohle') + '"/><circle cx="43" cy="33" r="1" fill="' + nbCol('kohle') + '"/>'],
+      ['Nacktschnecken', 'Arionidae', 'Fressen vor allem nachts zarte Jungpflanzen; morgens absammeln, Laufenten oder Igel helfen.',
+        nbS(18) + '<path d="M18 45c6-8 18-10 34-6 8 2 14 1 16 4-2 5-12 6-26 6-14 0-22-1-24-4Z" fill="' + nbCol('terrakotta') + '"/><ellipse cx="43" cy="40" rx="14" ry="5" fill="' + nbCol('bronze') + '"/><rect x="61" y="31" width="2.2" height="10" rx="1" transform="rotate(20 61 31)" fill="' + nbCol('dunkelholz') + '"/><rect x="65" y="33" width="2.2" height="9" rx="1" transform="rotate(32 65 33)" fill="' + nbCol('dunkelholz') + '"/>'],
+      ['Kraut- und Braunfäule', 'Phytophthora infestans', 'Pilzähnlicher Erreger an Tomaten und Kartoffeln bei feuchtwarmem Wetter; Blätter trocken halten und Regendach nutzen.',
+        nbS(18) + '<path d="M18 40c10-16 32-18 48-4-12 16-34 18-48 4Z" fill="' + nbCol('oliv') + '"/><ellipse cx="36" cy="38" rx="9" ry="6" fill="' + nbCol('dunkelholz') + '"/><circle cx="50" cy="41" r="6" fill="' + nbCol('bronze') + '"/><circle cx="29" cy="24" r="3" fill="' + nbCol('meer') + '"/><circle cx="38" cy="19" r="2.2" fill="' + nbCol('meer') + '"/>'],
+      ['Apfel- &amp; Birnenschorf', 'Venturia inaequalis / pirina', 'Olivgrüne Flecken auf Blättern und Früchten nach feuchtem Frühjahr; luftige Kronen und Falllaub entfernen beugen vor.',
+        nbS(18) + '<circle cx="42" cy="39" r="16" fill="' + nbCol('zinnober') + '"/><rect x="40" y="18" width="3.5" height="8" rx="1.5" fill="' + nbCol('dunkelholz') + '"/><ellipse cx="49" cy="21" rx="6" ry="3" transform="rotate(-22 49 21)" fill="' + nbCol('blattgruen') + '"/><circle cx="35" cy="36" r="4" fill="' + nbCol('oliv') + '"/><circle cx="47" cy="42" r="3.5" fill="' + nbCol('dunkelholz') + '"/><circle cx="41" cy="31" r="2.6" fill="' + nbCol('oliv') + '"/>'],
+      ['Monilia-Fruchtfäule', 'Monilinia spp.', 'Kreisförmige Fäule an Obst; betroffene Fruchtmumien konsequent entfernen.',
+        nbS(18) + '<circle cx="42" cy="39" r="16" fill="' + nbCol('holz') + '"/><rect x="40" y="18" width="3.5" height="8" rx="1.5" fill="' + nbCol('dunkelholz') + '"/><circle cx="46" cy="38" r="9" fill="' + nbCol('dunkelholz') + '"/><circle cx="46" cy="38" r="5" fill="' + nbCol('papier') + '" opacity=".85"/><circle cx="46" cy="38" r="2.2" fill="' + nbCol('bronze') + '"/>'],
+      ['Apfelwickler', 'Cydia pomonella', 'Die Raupen bohren sich in reifende Früchte; Fallobst aufsammeln und Nistkästen für Meisen aufhängen.',
+        nbS(18) + '<circle cx="39" cy="39" r="15" fill="' + nbCol('ocker') + '"/><rect x="37" y="19" width="3.5" height="8" rx="1.5" fill="' + nbCol('dunkelholz') + '"/><circle cx="48" cy="41" r="3.5" fill="' + nbCol('kohle') + '"/><ellipse cx="57" cy="39" rx="9" ry="4" fill="' + nbCol('altrosa') + '"/><circle cx="65" cy="39" r="2.5" fill="' + nbCol('dunkelholz') + '"/>']
+    ].map(([n, l, t, svg]) => nbCardHtml({ pic: nbWrap(svg, 1), title: n, lat: l, sub: esc(t) })).join('')
+    + '</div>';
 };
 // Kalender: je Beet eine Zeile mit allem, was gepflanzt oder geplant ist, darunter was in diesem Monat gesät werden kann
 const nbPlan = () => BEDS.map((b) => { const L = {}; b.cells.forEach((c) => c.plan.forEach((p) => { const q = L[p.k + p.a] || (L[p.k + p.a] = { k: p.k, a: p.a, e: endOf(p), hw: p.hw, n: 0 }); q.n++; q.e = Math.max(q.e, endOf(p)); })); return { b, L: Object.values(L).sort((x, y) => x.a - y.a || y.n - x.n) }; });
