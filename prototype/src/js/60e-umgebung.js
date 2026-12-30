@@ -401,14 +401,33 @@ const umgChinampaBuild = () => {
   randSeg(x1 - 0.05, px1 - 0.1);
   // Nachbar-Chinampas im offenen Wasser (sauber innerhalb des runden See-Sockels)
   const blume = [F.ocker + '|0.86', F.terrakotta + '|0.84', F.altrosa + '|0.88', F.zinnober + '|0.8'];
+  const useSpr = typeof texFor === 'function' && typeof flatGeo !== 'undefined';
+  const mkInselSpr = (k, px, pz, s) => {
+    try {
+      const tex = texFor({ k, key: 'umg:' + k, o: { fr: k === 'T' ? 1 : 0, fl: 0 } }, false);
+      if (!tex || !tex.t) return false;
+      const m = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ map: tex.t, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide }));
+      m.scale.set(s, s, 1); m.position.set(px, 0.06 + s * 0.45, pz);
+      umgG.add(m); umgPflSprites.push(m); return true;
+    } catch (_) { return false; }
+  };
   const insel = (cx, cz, w, d) => {
     T.kasten(w, K + 0.14, d, F.tinte + '|0.9', cx, -K / 2 - 0.05, cz);
     T.kasten(w - 0.18, 0.08, d - 0.18, (sn ? F.schnee : F.dunkelholz) + '|0.9', cx, 0.02, cz);
     const cols = Math.max(2, Math.floor((w - 0.4) / 0.85));
     for (let i = 0; i < cols; i++) {
-      T.kasten(0.55, 0.12, d - 0.7, sn ? F.schnee + '|0.94' : blume[(i + Math.abs(Math.round(cx))) % blume.length], cx - (w - 0.8) / 2 + i * (w - 0.8) / Math.max(1, cols - 1), 0.12, cz);
+      const ix = cx - (w - 0.8) / 2 + i * (w - 0.8) / Math.max(1, cols - 1);
+      T.kasten(0.55, 0.06, d - 0.7, sn ? F.schnee + '|0.94' : blume[(i + Math.abs(Math.round(cx))) % blume.length], ix, 0.09, cz);
+      if (!sn && useSpr) {
+        const ck = i % 2 === 0 ? 'S' : 'H';
+        for (let r = 0; r < 3; r++) mkInselSpr(ck, ix, cz - (d - 1.2) / 2 + r * (d - 1.2) / 2, 0.42);
+      }
     }
-    T.geo(new THREE.ConeGeometry(0.42, 1.4, 6), (sn ? F.schnee : F.waldgruen) + '|0.84', cx + w / 2 - 0.35, 0.75, cz - d / 2 + 0.4, 0, rnd() * 6, 0);
+    // Weide (Ahuejote): Stamm + mehrteilige Krone statt einfachem Kegel
+    const wx = cx + w / 2 - 0.35, wz = cz - d / 2 + 0.4;
+    T.rund(0.06, 0.09, 0.9, 6, F.dunkelholz + '|0.86', wx, 0.45, wz);
+    T.geo(new THREE.DodecahedronGeometry(0.42, 0).scale(0.92, 1.35, 0.92), (sn ? F.schnee : F.waldgruen) + '|0.86', wx, 1.15, wz, 0, rnd() * 6, 0);
+    T.geo(new THREE.DodecahedronGeometry(0.28, 0), (sn ? F.schnee : F.maigruen) + '|0.88', wx + 0.16, 1.38, wz - 0.1, 0, rnd() * 6, 0);
   };
   const zW = zN + ufer + 1.0, insD = Math.max(3.6, zS - zW), czW = zW + insD / 2;
   insel(x1 + ostBau + 2.4, czW, 2.2, insD);
@@ -442,12 +461,27 @@ const umgLigBuild = () => {
     base.castShadow = false; base.receiveShadow = true; base.userData.own = 1;
     umgG.add(base);
   }
+  const T = bauTeile(umgG), sy = M.hatKlippe ? 0.0 : -0.06;
+  // Ruhige Trockenmauer-Steine & Oliven-/Busch-Akzente am äußeren Rand
+  [[M.x0 + 1.1, M.zStart + 1.2], [M.x1 - 1.1, M.zStart + 1.2]].forEach(([ox, oz]) => {
+    T.kasten(0.9, 0.24, 0.42, F.sand + '|0.88', ox, sy + 0.12, oz);
+    T.geo(new THREE.DodecahedronGeometry(0.32, 0).scale(1.15, 0.72, 1.0), (sn ? F.schnee : F.oliv) + '|0.86', ox, sy + 0.32, oz + 0.04, 0, 0.6, 0);
+  });
+  T.fertig(); umgSchatten(umgG);
 };
 const umgNycBuild = () => {
   const L = LAWN, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
   const E = landAktiv(), ostBau = E && E.seite === 'O' ? E.m : 0;
-  const F = STYLE.topf, B = STR.gehweg, Fa = STR.fahrbahn;
+  const F = STYLE.topf, B = STR.gehweg, Fa = STR.fahrbahn, sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   umgPlatte(umgG, x0 - 3.6, x1 + ostBau + 2.0, zN - 2.0, zS + B + 0.16 + Fa + 1.25, 1.0, 0.26, -0.14, F.schiefer + '|0.9', F.kohle + '|0.92');
+  // Zwei ruhige Pflanzkübel am äußeren Gehwegrand (vorhandene Farbpalette)
+  const T = bauTeile(umgG);
+  [[x0 - 1.8, zS + 0.55], [x1 + ostBau + 1.1, zS + 0.55]].forEach(([px, pz]) => {
+    T.kasten(0.58, 0.34, 0.58, F.terrakotta + '|0.88', px, 0.17, pz);
+    T.kasten(0.48, 0.06, 0.48, F.dunkelholz + '|0.9', px, 0.32, pz);
+    T.geo(new THREE.DodecahedronGeometry(0.28, 0).scale(1.05, 0.9, 1.05), (sn ? F.schnee : F.waldgruen) + '|0.86', px, 0.52, pz, 0, 0.9, 0);
+  });
+  T.fertig(); umgSchatten(umgG);
 };
 
 const umgTick = (t) => {
@@ -474,7 +508,7 @@ const umgTick = (t) => {
     if (umgDammMat1) umgDammMat1.color.copy(lawnMats[0].color).multiplyScalar(0.86);
     if (umgDammMat2) umgDammMat2.color.copy(lawnMats[0].color).multiplyScalar(0.95);
   }
-  if (art === 'bahn' && umgPflSprites.length && typeof cam !== 'undefined') {
+  if (umgPflSprites.length && typeof cam !== 'undefined') {
     umgPflSprites.forEach((m) => { m.lookAt(cam.position.x, m.position.y, cam.position.z); });
   }
   if (art === 'bahn' && umgZug) {

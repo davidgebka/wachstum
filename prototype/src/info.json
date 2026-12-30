@@ -1,11 +1,18 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.155",
+  "version": "0.156",
   "datum": "2026-12-30",
   "neu": [
-    "Darstellung: neuer Knopf „Vergleichen“ zeigt die aktuelle Palette links und die Vorschau rechts direkt nebeneinander; auch Farbwert-Änderungen laufen jetzt über denselben „Übernehmen“-Knopf (210)"
+    "Umgebung (224): Nachbar-Chinampas in Xochimilco nutzen echte Pflanzensprites (texFor) und eine mehrteilige Weidenkrone; Ligurien und New York erhalten ruhige Rand-Akzente (Trockenmauer-Steine mit Olivgrün bzw. Terrakotta-Pflanzkübel am Gehweg)"
   ],
   "frueher": [
+    {
+      "version": "0.155",
+      "datum": "2026-12-30",
+      "neu": [
+        "Darstellung: neuer Knopf „Vergleichen“ zeigt die aktuelle Palette links und die Vorschau rechts direkt nebeneinander; auch Farbwert-Änderungen laufen jetzt über denselben „Übernehmen“-Knopf (210)"
+      ]
+    },
     {
       "version": "0.154",
       "datum": "2026-12-30",
