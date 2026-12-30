@@ -174,7 +174,7 @@ wege: [
   // Woran Lichterketten hängen dürfen (85h-strom.js)
   anker: [{ k: 'dach' }, { k: 'baum', max: 7 }, { k: 'pfosten', max: 7 }],
   // Umgebungsgeräusche (92-klang.js): ferne Dorfkirche und abends Grillen im Sommer
-  amb: [{ k: 'glocke', von: 1, bis: 366, p: 0.45 }, { k: 'grille', von: 155, bis: 260, p: 1.4 }],
+  amb: [{ k: 'glocke', von: 1, bis: 366, p: 0.45 }, { k: 'grille', von: 155, bis: 260, p: 1.4 }, { k: 'frosch', von: 130, bis: 230, p: 0.6 }],
   // Regionale Musik (92-klang.js): ruhiges Dur / Pentatonik, klassischer weicher Zupf- und Flächenklang
   music: { // Stubenmusik mit Hackbrett, Zither und Gitarre, Ländler im Dreiertakt
     voice: 'classic', takt: 6, zweit: -2,

@@ -123,8 +123,8 @@ REGDEF.jp = (S) => ({
     { n: 'Fingerhirse (Mehishiba)', form: 'gras', c: 'blattgruen', von: 145, bis: 290, t: 'Breitet sich in der Regenzeit schnell aus und wurzelt an jedem Knoten.' },
     { n: 'Portulak (Suberihiyu)', form: 'teppich', c: 'waldgruen', von: 160, bis: 280, t: 'Wächst auch auf heißem, trockenem Boden. In Tōhoku wird er getrocknet und gekocht.' }
   ] },
-  pilze: ['fliegenpilz', 'matsutake'],
-  tiere: ['kreuzspinne', 'gluehwuermchen', 'kroete'],
+  pilze: ['fliegenpilz', 'matsutake', 'steinpilz', 'pfifferling'],
+  tiere: ['kreuzspinne', 'gluehwuermchen', 'kroete', 'florfliege', 'ohrwurm'],
   tierLat: { wild: 'Macaca fuscata', amsel: 'Turdus eunomus', rotk: 'Larvivora akahige', blaumeise: 'Sittiparus varius', elster: 'Cyanopica cyanus', taube: 'Streptopelia orientalis', segler: 'Apus pacificus', meise: 'Parus minor', gruenfink: 'Chloris sinica', gimpel: 'Pyrrhula pyrrhula griseiventris', gluehwuermchen: 'Luciola cruciata', kroete: 'Bufo japonicus' },
   fauna: {
     schnecke: { k: 'kroete', n: 'Japanische Kröte (ガマガエル)', pl: 'Kröten', a: 'Eine', d: 'Die', t: 'In der feuchten Tsuyu-Zeit fressen Kröten (Bufo japonicus) nachts Schnecken zwischen den Beeten.' },
@@ -446,7 +446,7 @@ wege: [
     ['Winter', ['winter1', 'winter60', 'winter4', 'tonne2', 'vogel5', 'vogel12', 'samen', 'jahr2']]
   ],
   // Zikaden und Frösche im Sommer, ein Windspiel
-  amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }],
+  amb: [{ k: 'zikade', von: 180, bis: 250, p: 2 }, { k: 'frosch', von: 130, bis: 230, p: 1 }, { k: 'windspiel', von: 160, bis: 260, p: 1 }, { k: 'grille', von: 210, bis: 300, p: 1 }],
   // Regionale Musik: japanische Yo-Pentatonik, Quarten-/Quintenflächen, Koto-Zupf und Furin-Glocken
   music: { // Volkslied (Min'yō): fünf Töne ohne Halbtonschritte, Shamisen und Shakuhachi über einem liegenden Grundton
     voice: 'koto', takt: 8,

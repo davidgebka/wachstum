@@ -106,7 +106,7 @@ REGDEF.wid = (S) => ({
   },
   names: { figur: ['Kumba', 'Penda', 'Aissata', 'Fatou', 'Mariama', 'Binta', 'Hawa', 'Aminata', 'Oumou', 'Dieynaba', 'Samba', 'Demba'] },
   pilze: ['termitomyces'],
-  tiere: [],
+  tiere: ['florfliege'],
   fauna: {
     bestaeuber: { k: 'biene', n: 'Sahel-Biene', pl: 'Bienen', a: 'Eine', d: 'Die', t: 'Besucht Akazien-, Mango- und Melonenblüten schon am frühen Morgen.' },
     laut: { k: 'cicala', n: 'Grille', pl: 'Grillen', a: 'Eine', d: 'Die', t: 'Zirpt in den warmen Nächten zwischen den Beeten und dem Stroh.' }

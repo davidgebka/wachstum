@@ -241,6 +241,28 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   else ok(`WALDKRONE covers all ${keys('WALD').length} WALD trees`);
 }
 
+// Jeder Wildpilz (PILZ_ARTEN) und jedes Gartentier (TIER_ARTEN) braucht vollständige Daten, gültige Farben & ein eigenes Bild/Sprite
+{
+  const pilze = wert('PILZ_ARTEN'), tiere = wert('TIER_ARTEN'), topf = new Set(keys('TOPF'));
+  const tierBild = read('66c-getier-neu.js'), naturbuch = read('88c-naturbuch.js'), n0 = fail.length;
+  const pilzIds = new Set(pilze.map((p) => p.id)), tierIds = new Set(tiere.map((t) => t.id));
+  pilze.forEach((p) => {
+    if (!p.id || !p.n || !p.l || !p.t) bad(`PILZ_ARTEN '${p.id || '?'}' missing id/n/l/t`);
+    if (!topf.has(p.hut) || !topf.has(p.stiel)) bad(`PILZ_ARTEN '${p.id}' uses unknown TOPF colour (hut=${p.hut}, stiel=${p.stiel})`);
+    if (p.tupf && !topf.has(p.tupf)) bad(`PILZ_ARTEN '${p.id}' uses unknown TOPF tupf colour (${p.tupf})`);
+  });
+  tiere.forEach((t) => {
+    if (!t.id || !t.n || !t.l || !t.t) bad(`TIER_ARTEN '${t.id || '?'}' missing id/n/l/t`);
+    if (!tierBild.includes(`'${t.id}'`) && !tierBild.includes(`"${t.id}"`)) bad(`TIER_ARTEN '${t.id}' missing garden sprite in 66c-getier-neu.js`);
+    if (!naturbuch.includes(`${t.id}:`) && !naturbuch.includes(`'${t.id}'`)) bad(`TIER_ARTEN '${t.id}' missing Gartenbuch icon in 88c-naturbuch.js`);
+  });
+  for (const [rk, R] of Object.entries(REGIONS)) {
+    (R.pilze || []).forEach((id) => { if (!pilzIds.has(id)) bad(`${rk}: unknown REG.pilze id '${id}'`); });
+    (R.tiere || []).forEach((id) => { if (!tierIds.has(id)) bad(`${rk}: unknown REG.tiere id '${id}'`); });
+  }
+  if (fail.length === n0) ok(`PILZ_ARTEN (${pilze.length}) & TIER_ARTEN (${tiere.length}) have complete data and assets`);
+}
+
 // Kein Code außerhalb der Pakete kennt eine Region beim Namen (Etappe Y3): Was anders aussieht oder wirkt, steht als Feld im Paket oder als Form
 // in einem Katalog. Ausgenommen sind die Weltkarte, das Feld reg der Standorte und Süddeutschland als Grundlage, von der alle erben.
 {

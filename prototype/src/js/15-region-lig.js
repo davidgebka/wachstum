@@ -266,7 +266,7 @@ wege: [
     ]
   },
   // Wildtiere der ligurischen Terrassen (Mauereidechse an der Trockenmauer, Riccio/Igel, Sommer-Zikaden)
-  pilze: ['steinpilz', 'knollenblaetter'],
+  pilze: ['steinpilz', 'knollenblaetter', 'pfifferling', 'schopftintling'],
   tiere: ['florfliege', 'ohrwurm', 'kreuzspinne', 'maulwurf', 'gluehwuermchen', 'kroete'],
   tierLat: { wild: 'Sus scrofa' },
   fauna: {
@@ -451,7 +451,7 @@ wege: [
     ['Winter', ['tonne2', 'vogel5', 'vogel12', 'samen', 'jahr2', 'terr4']]
   ],
   // Möwen vom Meer, im Sommer Zikaden, Kirchenglocken
-  amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }],
+  amb: [{ k: 'moewe', von: 1, bis: 366, p: 1 }, { k: 'zikade', von: 150, bis: 260, p: 2 }, { k: 'glocke', von: 1, bis: 366, p: 0.3 }, { k: 'grille', von: 150, bis: 290, p: 0.8 }],
   // Regionale Musik: sonniges Mixolydisch, Mandolinen-/Nylonzupf, warme mediterrane Flächen
   music: { // Mandoline über wiegendem Sechsachtel; die zweite Stimme erinnert an den mehrstimmigen Trallalero aus Genua
     voice: 'med', takt: 6, zweit: -2,

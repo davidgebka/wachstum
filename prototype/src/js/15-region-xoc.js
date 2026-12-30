@@ -56,8 +56,8 @@ wege: [
   ] },
   pets: { arten: ['hund'], start: [{ sp: 'hund', n: 'Nextic', fur: 'nackt', ears: 'steh', tail: 'rute' }], def: { hund: { n: 'Nextic', fur: 'nackt', ears: 'steh', tail: 'rute' } }, names: { hund: ['Nextic', 'Xolotl', 'Izquitl', 'Tlilli', 'Citlalin', 'Epazotl'] } },
   names: { figur: ['Xochitl', 'Papalotl', 'Teyacapan', 'Tlaco', 'Xoco', 'Papan', 'Centehua', 'Xilotl', 'Cuauhtli', 'Tochtli', 'Mazatl', 'Acatl', 'Quiyahuitl', 'Coatl', 'Ozomatli', 'Elotl'] },
-  pilze: [],
-  tiere: ['monarch', 'acocil'],
+  pilze: ['riesenbovist', 'schopftintling'],
+  tiere: ['monarch', 'acocil', 'florfliege'],
   tierLat: { wild: 'Procyon lotor' },
   fauna: {
     bestaeuber: { k: 'hummel', n: 'Hochlandhummel', pl: 'Hummeln', a: 'Eine', d: 'Die', t: 'Eine Hummel des Hochtals. Sie rüttelt Tomaten- und Chiliblüten, bis der Blütenstaub fällt. Honigbienen aus Europa gibt es hier noch nicht.' },

@@ -1,7 +1,7 @@
 // ---------- Permakultur: Beetform wählen und bauen, drei Schwestern, Jauche, Zonen (Rechnung: 28j-form.js) ----------
 const zuDlg = () => { dlgClose = null; dlg.close(); };
 const formBauName = (B) => FORM[B.art].n + (BEDS.find((b) => b.id === B.bed) ? ', ' + beetQ(B.bed) : '');
-const formBauOrt = (B) => { const b = BEDS.find((q) => q.id === B.bed); return b ? { x: b.x, z: b.z + b.d / 2 + 0.4 } : shedSpot(); };
+const formBauOrt = armBauOrt;
 const formBauFertig = (B) => {
   const b = BEDS.find((q) => q.id === B.bed); if (!b) return; packGarden();
   if ((b.huelle && !b.huelle.raum) || !formPasst(b.nx, b.nz, B.art)) { toast(FORM[B.art].n + ' passt nicht mehr auf ' + beetQ(b) + '.'); return; }

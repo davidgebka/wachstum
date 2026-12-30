@@ -1,15 +1,26 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.123",
+  "version": "0.124",
   "datum": "2026-12-30",
   "neu": [
-    "Das Gartenbuch wurde neu gestaltet: Pflanzen, Pilze, Vögel und Tiere erscheinen als einheitliche Papierschnitt-Karten mit Bildern, wissenschaftlichem Namen und Steckbrief",
-    "Im Gartenbuch zeigen Pflanzen ihre echten Gartenbilder, Pilze ihre eigenen Symbole und Hund, Katze und Schildkröte echte Porträts; noch unentdeckte Arten stehen mit „?“ und Zähler dabei",
-    "Im Reiter „Bücher“ stehen Gartenbuch, Tagebuch, Nachbarn und Planer-Werkzeuge jetzt ganz oben vor dem Vorratskorb, und das × sitzt sauber in der Ecke",
-    "Einheitlicher Papierschnitt auch bei Sprechblasen, Suchfeldern, Bücher- und Gartenbuch-Karten, Energie- und Baukarten, Farbauswahl sowie der Figuren-Vorschau",
-    "Dialogköpfe behalten beim Scrollen auch mit kleiner Überschrift oben einen sauberen Abstand"
+    "Neue Startseite mit Beschreibung, Quellenlink und kurzem Datenschutzhinweis (ohne Anschrift, hell/dunkel, eigene Schrift)",
+    "Im Seitenblatt rechts überlappt das × den Info-Knopf (i) nicht mehr und sitzt mittig zur Kopfzeile",
+    "Der Knopf „Entfernen“ und über 75 weitere Elemente tragen keinen dünnen Rahmen mehr, sondern einheitlichen Papierschnitt",
+    "Ausgleich bei Wildpilzen, Gartentieren und Umgebungsgeräuschen zwischen Tōhoku, Ligurien, Xochimilco, Ferlo und Süddeutschland – mit neuen Gartenbuch-Symbolen für alle 8 Gartentiere",
+    "Automatische Prüfung stellt jetzt sicher, dass jede neue Pilz- und Tierart vollständige Daten, Farben und eigene Symbole hat"
   ],
   "frueher": [
+    {
+      "version": "0.123",
+      "datum": "2026-12-30",
+      "neu": [
+        "Das Gartenbuch wurde neu gestaltet: Pflanzen, Pilze, Vögel und Tiere erscheinen als einheitliche Papierschnitt-Karten mit Bildern, wissenschaftlichem Namen und Steckbrief",
+        "Im Gartenbuch zeigen Pflanzen ihre echten Gartenbilder, Pilze ihre eigenen Symbole und Hund, Katze und Schildkröte echte Porträts; noch unentdeckte Arten stehen mit „?“ und Zähler dabei",
+        "Im Reiter „Bücher“ stehen Gartenbuch, Tagebuch, Nachbarn und Planer-Werkzeuge jetzt ganz oben vor dem Vorratskorb, und das × sitzt sauber in der Ecke",
+        "Einheitlicher Papierschnitt auch bei Sprechblasen, Suchfeldern, Bücher- und Gartenbuch-Karten, Energie- und Baukarten, Farbauswahl sowie der Figuren-Vorschau",
+        "Dialogköpfe behalten beim Scrollen auch mit kleiner Überschrift oben einen sauberen Abstand"
+      ]
+    },
     {
       "version": "0.122",
       "datum": "2026-12-30",
