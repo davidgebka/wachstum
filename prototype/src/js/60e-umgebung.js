@@ -166,20 +166,39 @@ const umgBahnBuild = () => {
       T.kasten(0.08, 0.22, 0.08, F.dunkelholz + '|0.86', cx + sx * (w / 2 - 0.04), 0.11, cz + sz * (len / 2 - 0.04))
     );
     if (sn) return; // im Winter liegen die Beete unter Schnee
+    const useSpr = typeof texFor === 'function' && typeof flatGeo !== 'undefined';
+    const mkPfl = (k, px, py, pz, s) => {
+      try {
+        const tex = texFor({ k, key: 'umg:' + k, o: { fr: k === 'T' ? 1 : 0, fl: 0 } }, false);
+        if (!tex || !tex.t) return false;
+        const m = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ map: tex.t, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide }));
+        m.scale.set(s, s, 1);
+        m.position.set(px, py + s * 0.48, pz);
+        umgG.add(m);
+        umgPflSprites.push(m);
+        return true;
+      } catch (err) { console.error('umgPfl:', err); return false; }
+    };
     const cols = 3, rows = 4;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const px = cx - (w / 2 - 0.36) + c * (w - 0.72) / (cols - 1);
       const pz = cz - (len / 2 - 0.34) + r * (len - 0.68) / (rows - 1);
       if (art === 'salat') {
-        T.geo(new THREE.DodecahedronGeometry(0.11 + (r % 2) * 0.02, 0).scale(1.15, 0.65, 1.1), (c + r) % 2 ? F.blattgruen + '|0.9' : F.maigruen + '|0.9', px, 0.21, pz, 0, rnd() * 3, 0);
+        if (!(useSpr && mkPfl('S', px, 0.14, pz, 0.38))) {
+          T.geo(new THREE.DodecahedronGeometry(0.11 + (r % 2) * 0.02, 0).scale(1.15, 0.65, 1.1), (c + r) % 2 ? F.blattgruen + '|0.9' : F.maigruen + '|0.9', px, 0.21, pz, 0, rnd() * 3, 0);
+        }
       } else {
         if (r < 2) {
           T.rund(0.018, 0.022, 0.72, 5, F.holz + '|0.86', px, 0.48, pz);
-          T.geo(new THREE.DodecahedronGeometry(0.12, 0).scale(0.95, 1.3, 0.95), F.waldgruen + '|0.86', px, 0.44, pz, 0, rnd() * 3, 0);
-          if ((r + c) % 2 === 0) T.geo(new THREE.SphereGeometry(0.036, 6, 5), F.zinnober + '|0.88', px + 0.09, 0.46, pz + 0.06);
+          if (!(useSpr && mkPfl('T', px, 0.14, pz, 0.62))) {
+            T.geo(new THREE.DodecahedronGeometry(0.12, 0).scale(0.95, 1.3, 0.95), F.waldgruen + '|0.86', px, 0.44, pz, 0, rnd() * 3, 0);
+            if ((r + c) % 2 === 0) T.geo(new THREE.SphereGeometry(0.036, 6, 5), F.zinnober + '|0.88', px + 0.09, 0.46, pz + 0.06);
+          }
         } else {
-          T.geo(new THREE.DodecahedronGeometry(0.085, 0).scale(1.1, 0.7, 1.1), F.blattgruen + '|0.88', px, 0.2, pz, 0, rnd() * 3, 0);
-          if ((r + c) % 2) T.geo(new THREE.SphereGeometry(0.035, 6, 5), (c === 1 ? F.ocker : F.terrakotta) + '|0.9', px, 0.28, pz);
+          if (!(useSpr && mkPfl('H', px, 0.14, pz, 0.36))) {
+            T.geo(new THREE.DodecahedronGeometry(0.085, 0).scale(1.1, 0.7, 1.1), F.blattgruen + '|0.88', px, 0.2, pz, 0, rnd() * 3, 0);
+            if ((r + c) % 2) T.geo(new THREE.SphereGeometry(0.035, 6, 5), (c === 1 ? F.ocker : F.terrakotta) + '|0.9', px, 0.28, pz);
+          }
         }
       }
     }
@@ -275,7 +294,7 @@ const umgBahnBuild = () => {
   void zS;
 };
 
-const umgDampf = [], umgSchafe = [];
+const umgDampf = [], umgSchafe = [], umgPflSprites = [];
 const umgLavaBuild = () => {
   const L = LAWN, M = 5, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
@@ -434,14 +453,14 @@ const umgNycBuild = () => {
 const umgTick = (t) => {
   const art = GEL.umgebung || (GEL.strasse ? 'strasse' : GEL.terrasse && !GEL.bach ? 'terrasse' : '');
   if (!art || st.roots) {
-    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0; umgSchafe.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
+    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0; umgSchafe.length = 0; umgPflSprites.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
     return;
   }
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const landS = typeof landStand === 'function' ? landStand() + (GARD.build && GARD.build.k === 'land' ? 'b' : '') : '';
   const key = [art, LAWN.w, LAWN.d, st.roots, REGK, landS, sn].join('|');
   if (key !== umgK) {
-    umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0; umgSchafe.length = 0;
+    umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0; umgSchafe.length = 0; umgPflSprites.length = 0;
     if (art === 'bahn') umgBahnBuild();
     else if (art === 'lava') umgLavaBuild();
     else if (art === 'chinampa') umgChinampaBuild();
@@ -454,6 +473,9 @@ const umgTick = (t) => {
     if (umgSideMat && lawnMats[1]) umgSideMat.color.copy(lawnMats[1].color);
     if (umgDammMat1) umgDammMat1.color.copy(lawnMats[0].color).multiplyScalar(0.86);
     if (umgDammMat2) umgDammMat2.color.copy(lawnMats[0].color).multiplyScalar(0.95);
+  }
+  if (art === 'bahn' && umgPflSprites.length && typeof cam !== 'undefined') {
+    umgPflSprites.forEach((m) => { m.lookAt(cam.position.x, m.position.y, cam.position.z); });
   }
   if (art === 'bahn' && umgZug) {
     if (REDUCE) { umgZug.visible = false; }
