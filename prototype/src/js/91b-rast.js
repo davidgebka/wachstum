@@ -31,9 +31,16 @@ const seatOf = (dk) => {
 };
 const tableAt = (tables, dk) => { const t = tables.slice().sort((u, v) => Math.hypot(u.x - dk.x, u.z - dk.z) - Math.hypot(v.x - dk.x, v.z - dk.z))[0]; return t && Math.hypot(t.x - dk.x, t.z - dk.z) < 2.2 ? t : null; };
 // Tasse und Brotzeit: auf dem Tisch, sonst neben der Figur auf der Bank, beim Stuhl auf dem Boden daneben
+const unterDach = (x, z) => {
+  if ((typeof amHaus === 'function' && amHaus()) || (typeof GIBT !== 'undefined' && GIBT.huette)) {
+    const [cx, cz] = rastShed(0, SHED.d / 2 + 0.6);
+    if (Math.hypot(x - cx, z - cz) < Math.max(SHED.w * 0.65, 2.2)) return 1;
+  }
+  return (GARD.deko || []).some((q) => q.k === 'casita' && Math.hypot(x - q.x, z - q.z) < 2.2) ? 1 : 0;
+};
 const seatSpot = (k, dk, s, t) => {
   const bank = k === 'bank', side = bank ? 0.48 : 0.5, near = GARD.trees.some((T) => Math.hypot(T.x - dk.x, T.z - dk.z) < 1.8 && schattenBaum(T));
-  return { k, x: s.ax, z: s.az, seat: s, tx: t ? t.x : dk.x + s.fz * side, tz: t ? t.z : dk.z - s.fx * side, ty: t ? 0.74 : bank ? s.h : 0, roof: 0, shade: near ? 1 : 0, hasTable: !!t };
+  return { k, x: s.ax, z: s.az, seat: s, tx: t ? t.x : dk.x + s.fz * side, tz: t ? t.z : dk.z - s.fx * side, ty: t ? 0.74 : bank ? s.h : 0, roof: unterDach(dk.x, dk.z), shade: near ? 1 : 0, hasTable: !!t };
 };
 // Pausenplätze: x, z = wo die Figur sitzt; tx, tz, ty = wo Tasse und Brotzeit stehen; roof = unter dem Dach; shade = im Schatten
 const RASTSPOT = {
@@ -62,7 +69,7 @@ const rastListe = (d) => {
   const get = (list) => list.filter((k) => k !== 'bank' && k !== 'stuhl' && RASTSPOT[k]).map((k) => RASTSPOT[k]()).filter(Boolean), dach = (L) => L.filter((x) => x.roof);
   const sitz = sitze([...SITZBANK, 'plastikstuhl', 'monobloc'], sunny, hot), ort = get(P.ort), eigen = ort.filter((x) => x.k !== 'rasenrand' && (x.k !== 'schwelle' || x.roof)), boden = ort.filter((x) => !eigen.includes(x)), baum = GARD.trees.some(schattenBaum) ? RASTSPOT.baum() : null, B = baum ? [baum] : [];
   if (wxNow.snow > 0 || schneeDa()) return sitz.concat(dach(eigen), dach(get(['casita', 'werkbank', 'schwelle'])), ort);
-  if (nass) return dach(get(['casita'].concat(P.regen, ['werkbank', 'schwelle']))).concat(B, sitz, ort);
+  if (nass) return dach(sitz).concat(dach(get(['casita'].concat(P.regen, ['werkbank', 'schwelle']))), B, sitz, ort);
   if (hot) return sitz.filter((x) => x.shade).concat(get(P.heiss.filter((k) => k !== 'baum' || baum)).filter((x) => x.shade), B, sitz, eigen, boden);
   return sitz.concat(eigen, WX.tmax[q] >= 18 && sunny ? B : [], boden, B);
 };

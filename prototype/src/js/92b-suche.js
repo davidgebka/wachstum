@@ -60,6 +60,27 @@ const sucheListe = () => {
   }
   bauenItems().forEach(([g, items]) => { if (g !== 'Gibt es hier nicht') items.forEach(([t, s, f, gesperrt]) => dazu(g, t, gesperrt ? '' : s, f, t === 'Weg anlegen' ? 'Pfad Gehweg Platten Pflaster Trittsteine' : '', gesperrt ? { zu: s.replace('Gesperrt: ', '') } : null)); });
   if (regCan('power') && darf('solar')) dazu('Strom & Licht', 'Lichterkette aufhängen', 'Über Strom und Akku verwalten', () => powerDialog(), 'Licht Lampe Laterne Beleuchtung Leuchte Abend Nacht');
+  // 217: Beet-Aktionen (Regendach, Rankhilfe, Größe, Hüllen, Mulch, Zweige) und Nistkasten immer findbar; ohne offenes Beet fragt die Suche „Für welches Beet?“
+  const suBeetWahl = (titel, filter, fn) => {
+    const L2 = BEDS.filter(filter);
+    if (!L2.length) { toast('Gerade passt das für kein Beet.'); return; }
+    if (st.lvl !== 'garden' && BEDS[st.bed] && filter(BEDS[st.bed])) { fn(BEDS[st.bed]); return; }
+    if (L2.length === 1) { fn(L2[0]); return; }
+    modal('<div class="kicker">Schnellsuche</div><h2 id="dlgT">' + esc(titel) + '</h2><div class="note">Für welches Beet?</div><div class="btnrow">' + L2.map((b) => '<button class="btn ghost" data-sb="' + b.n + '">' + esc(beetN(b)) + '</button>').join('') + '</div>', (el) => {
+      el.querySelectorAll('[data-sb]').forEach((btn) => { btn.onclick = () => { zuDlg(); fn(BEDS[+btn.dataset.sb]); }; });
+    });
+  };
+  if (BEDS.length) {
+    dazu('Beete & Boden', 'Regendach anbringen', 'Schützt Tomaten & Co. vor Regen', () => suBeetWahl('Regendach anbringen', (b) => bedKann(b, 'roof'), (b) => { focusBed(b.n); if (typeof ACT.roof === 'function') ACT.roof(); }), 'Regen Dach Schutz Überdachung Folie Tomatendach Regenschutz');
+    dazu('Beete & Boden', 'Rankhilfe aufstellen', 'Für Bohnen, Erbsen und Tomaten', () => suBeetWahl('Rankhilfe aufstellen', (b) => bedKann(b, 'rank'), (b) => { focusBed(b.n); if (typeof ACT.rank === 'function') ACT.rank(); }), 'Ranke Stange Klettern Tomate Bohne Gerüst');
+    dazu('Beete & Boden', 'Zweige stecken', 'Schützt frisch Gesätes vor Katzen', () => suBeetWahl('Zweige stecken', (b) => bedKann(b, 'twigs'), (b) => { focusBed(b.n); if (typeof ACT.twigs === 'function') ACT.twigs(); }), 'Zweig Katze Schutz Reisig');
+    dazu('Beete & Boden', 'Mulch ausbringen', 'Hält den Boden feucht und schützt vor Unkraut', () => suBeetWahl('Mulch ausbringen', (b) => bedKann(b, 'mulch'), (b) => { focusBed(b.n); if (typeof ACT.mulch === 'function') ACT.mulch(); }), 'Mulch Stroh Boden Schutz Feuchtigkeit');
+    dazu('Beete & Boden', 'Beetgröße ändern', 'Breite, Tiefe und Höhe anpassen', () => suBeetWahl('Beetgröße ändern', (b) => !b.form, (b) => ACT.bedSize({ dataset: { id: b.id } })), 'Größe Breite Tiefe Höhe kleiner größer anpassen');
+    dazu('Beete & Boden', 'Unter Glas und Folie', 'Frühbeet, Folientunnel und Gewächshaus', () => hDialog(null), 'Frühbeet Folientunnel Gewächshaus Dach Schutz Glas Folie Regen Kasten');
+    Object.keys(HUELLE).forEach((hk) => { const hn = typeof hName === 'function' ? hName(hk) : HUELLE[hk].n; dazu('Beete & Boden', hn, 'Über ein Beet bauen', () => hDialog(null), 'Glas Folie Schutz Dach Regen Wärme ' + hk); });
+  }
+  if (typeof GIBT !== 'undefined' && GIBT.nest && !GARD.nest) dazu('Bäume & Natur', 'Nistkasten aufhängen', 'Hilft Meisen und Vögeln im Garten', () => { if (GARD.trees.length) { if (st.lvl !== 'garden') goGarden(); selectTree(GARD.trees[0].id); } else toast('Pflanz zuerst einen Obstbaum.'); }, 'Vogel Meise Nest Brut Haus Nistkasten');
+  if (typeof ACT.bedLbl === 'function') dazu('Ansicht', 'Beetschilder umschalten', 'Namen über den Beeten ein- oder ausblenden', zu(() => ACT.bedLbl()), 'Schild Name Etikett Beschriftung Schildchen');
   Object.entries(NEUES).forEach(([id, W]) => { if (!darf(id)) dazu('Kommt noch', W.n, '', null, W.x, { zu: W.zu || 'Ab Stufe ' + GSTUFE[W.s] }); });
   smItems().forEach(([g, items]) => items.forEach(([k, t, s]) => dazu(g, t.replace(' · Neu!', ''), s, () => smLos(k))));
   dazu('Klang & Musik', st.music ? 'Musik ausschalten' : 'Musik einschalten', '', zu(() => { setMusic(!st.music); navBtns(); })); dazu('Klang & Musik', st.sound ? 'Geräusche ausschalten' : 'Geräusche einschalten', 'Vögel, Arbeit, Wetter', zu(() => { setAmb(!st.sound); navBtns(); }));

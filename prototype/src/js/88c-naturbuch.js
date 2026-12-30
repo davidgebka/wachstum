@@ -225,23 +225,30 @@ const nbDetailHtml = (backAttr, backLbl, pic, title, lat, sub, text, rows) =>
   + (rows && rows.length ? '<dl class="nbDl">' + rows.map(([a, t]) => '<dt>' + esc(a) + '</dt><dd>' + esc(t) + '</dd>').join('') + '</dl>' : '');
 
 // ---------- Steckbriefe & Reiter ----------
+const nbWoReg = (k) => { const L = Object.values(REGIONS).filter((r) => !r.wip && ((r.crops && r.crops.includes(k)) || (r.kulturen && r.kulturen.includes(k)))).map((r) => r.n); return L.length ? 'wächst in ' + listK(L) : 'nicht in dieser Region'; };
 const nbSteck = (k, zurueckTab) => {
-  const b = PFLBUCH[k], istWald = !CROP[k] && !OBST[k] && typeof WALD !== 'undefined' && !!WALD[k], baum = !CROP[k] && !istWald, w = WIN[k], da = !baum && !istWald && st.seeds[k], z = [];
+  const b = PFLBUCH[k] || { l: '', h: '', t: 'Für diesen Eintrag liegt noch kein ausführlicher Text vor.' }, istWald = !CROP[k] && !OBST[k] && typeof WALD !== 'undefined' && !!WALD[k], baum = !CROP[k] && !istWald, w = WIN[k], da = !baum && !istWald && st.seeds[k], z = [];
   if (istWald) {
     const wt = WALD[k], steht = (typeof waldListe === 'function' ? waldListe() : []).filter((t) => t.k === k).length;
     z.push(['Art', 'Garten- / Landschaftsbaum'], ['Im Garten', steht ? steht + (steht > 1 ? ' Bäume' : ' Baum') : 'noch keiner'], ['Höhe', 'bis ' + String(wt.max).replace('.', ',') + ' m']);
     if (wt.nfix) z.push(['Boden', 'bindet Stickstoff']);
   } else if (baum) {
     const steht = GARD.trees.filter((t) => t.art === k).length;
-    z.push(['Im Garten', steht ? steht + (steht > 1 ? ' Bäume' : ' Baum') : 'noch keiner'], ['Sorten', OSORT[k].map((s) => s.n).join(', ')]);
+    z.push(['Im Garten', steht ? steht + (steht > 1 ? ' Bäume' : ' Baum') : 'noch keiner']);
+    if (OSORT[k] && OSORT[k].length) z.push(['Sorten', OSORT[k].map((s) => s.n).join(', ')]);
   } else {
     const nb = COMPAT.filter((e) => e[0] !== e[1] && e.includes(k) && kultListe().includes(e[0] === k ? e[1] : e[0])), nn = (v) => nb.filter((e) => e[2] === v).map((e) => nmK(e[0] === k ? e[1] : e[0]) + (EVWORT[e[3]] ? ' (' + EVWORT[e[3]] + ')' : '')).join(', ');
-    z.push(['Familie', FAM[k]], [isPerennial(k) ? 'Anbau' : SOWN[k] ? 'Aussaat' : 'Pflanzung', isPerennial(k) ? 'mehrjährig' : fmt(w[0]) + ' bis ' + fmt(w[1])], ['Licht', nbLicht(k)], ['Wasser', nbWasser(k)]);
-    if (nn(1)) z.push(['Gute Nachbarn', nn(1)]); if (nn(-1)) z.push(['Schlechte Nachbarn', nn(-1)]); if (SEEDNOTE[k]) z.push(['Samen', SEEDNOTE[k]]); if (REIF[k]) z.push(['Reif', REIF[k]]); z.push(['Samensammlung', da ? 'dabei seit ' + da : 'kommt mit der ersten Ernte']);
+    if (FAM[k]) z.push(['Familie', FAM[k]]);
+    const zeit = isPerennial(k) ? 'mehrjährig' : (w && w[0] != null && w[1] != null) ? fmt(w[0]) + ' bis ' + fmt(w[1]) : nbWoReg(k);
+    z.push([isPerennial(k) ? 'Anbau' : SOWN[k] ? 'Aussaat' : 'Pflanzung', zeit]);
+    if (LD[k] != null) z.push(['Licht', nbLicht(k)]);
+    if (KC[k] != null) z.push(['Wasser', nbWasser(k)]);
+    if (nn(1)) z.push(['Gute Nachbarn', nn(1)]); if (nn(-1)) z.push(['Schlechte Nachbarn', nn(-1)]); if (SEEDNOTE[k]) z.push(['Samen', SEEDNOTE[k]]); if (REIF[k]) z.push(['Reif', REIF[k]]);
+    z.push(['Samensammlung', da ? 'dabei seit ' + da : (w || isPerennial(k) ? 'kommt mit der ersten Ernte' : nbWoReg(k))]);
   }
-  const col = istWald ? nbCol('waldgruen') : baum ? OBST[k].col : COL[k] || nbCol('maigruen');
+  const col = istWald ? nbCol('waldgruen') : baum ? (OBST[k] ? OBST[k].col : nbCol('maigruen')) : COL[k] || nbCol('maigruen');
   const pic = FAM[k] === 'Pilze' ? nbPilzSvg(k, '', '', 0, true) : nbPflSvg(k, col, baum || istWald);
-  return nbDetailHtml(zurueckTab === 'pilze' ? 'data-nbt="pilze"' : 'data-nbk=""', zurueckTab === 'pilze' ? 'Alle Pilze' : 'Alle Pflanzen', pic, nbName(k), b.l, 'Heimat: ' + b.h, b.t, z);
+  return nbDetailHtml(zurueckTab === 'pilze' ? 'data-nbt="pilze"' : 'data-nbk=""', zurueckTab === 'pilze' ? 'Alle Pilze' : 'Alle Pflanzen', pic, nbName(k), b.l, b.h ? 'Heimat: ' + b.h : '', b.t, z);
 };
 const nbKarten = (ks, isPilz) => '<div class="nbGrid">' + ks.map((k) => {
   const isTree = !CROP[k];
@@ -277,7 +284,7 @@ const nbPilze = (k) => {
   const pCard = (p) => {
     const da = !!(st.pilze && st.pilze[p.id]);
     const baum = p.baum && typeof WALD !== 'undefined' && WALD[p.baum] ? 'bei ' + WALD[p.baum].n : '';
-    return nbCardHtml({ attrs: da ? 'data-nbp="' + p.id + '"' : '', yes: da, lock: !da, pic: nbPilzSvg(p.id, '', '', 0, da), title: da ? esc(p.n) : '?', lat: da ? p.l : '', sub: fmt(jt(p.von, 'a')) + '–' + fmt(jt(p.bis, 'a')) + (baum ? ' · ' + baum : ''), badge: da ? pilzEssbarWort(p.e) : '' });
+    return nbCardHtml({ attrs: 'data-nbp="' + p.id + '"', yes: da, lock: !da, pic: nbPilzSvg(p.id, '', '', 0, da), title: da ? esc(p.n) : '?', lat: da ? p.l : '', sub: fmt(jt(p.von, 'a')) + '–' + fmt(jt(p.bis, 'a')) + (baum ? ' · ' + baum : ''), badge: da ? pilzEssbarWort(p.e) : '' });
   };
   return '<div class="note"><b>' + gotP + ' von ' + regP.length + '</b> Wildpilzen dieser Region entdeckt. Tippe Pilze im Garten an, um sie einzutragen.</div>'
     + (kultHier.length ? '<h3>Zuchtpilze im Beet</h3>' + nbKarten(kultHier, true) : '')

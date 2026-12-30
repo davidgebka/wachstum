@@ -124,7 +124,39 @@ const hitAt = (x, y) => {
   out.sort((a, b) => a.dist - b.dist);
   return out[0] || null;
 };
-canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+const ctxZeig = (ox, oy) => {
+  if (treePlace || st.gedit || st.watch || toolArm || st.roots) return;
+  const h = hitAt(ox, oy);
+  if (h) {
+    if (h.k === 'obj' || h.k === 'figur') { objShow(h.ref); return; }
+    if (h.k === 'deko') { openDekoObj(h.ref); return; }
+    if (h.k === 'baum') { const w = waldById(h.ref); if (w) waldInfo(w); else selectTree(h.ref); return; }
+    if ((h.k === 'pflanze' || h.k === 'beet') && h.ref) { focusBed(h.ref.b.n, h.ref.k); return; }
+    return;
+  }
+  if (st.lvl !== 'garden') return;
+  const g = groundAt(ox, oy); if (!g || !inLawn(g.x, g.z, 0)) return;
+  const menu = typeof objEl !== 'undefined' && objEl; if (!menu) return;
+  objAt = { k: 'boden', o: g };
+  const rows = [
+    ['b_beet', 'Beet', () => ACT.bauen('Beete & Boden')],
+    ['b_baum', 'Baum', () => ACT.bauen('Bäume & Natur')],
+    ['b_deko', 'Deko & Möbel', () => ACT.bauen('Möbel & Deko')],
+    ['b_weg', 'Weg', () => (typeof wegDialog === 'function' ? wegDialog() : ACT.bauen('Beete & Boden'))]
+  ];
+  menu.innerHTML = '<div class="omH"><b>Hier bauen</b><button type="button" class="omX" aria-label="Schließen">×</button></div>'
+    + rows.map(([id, lbl]) => '<button type="button" class="omB" data-ctx="' + id + '">' + esc(lbl) + '</button>').join('');
+  menu.hidden = false;
+  menu.querySelector('.omX').onclick = () => objClose();
+  menu.querySelectorAll('[data-ctx]').forEach((btn) => {
+    btn.onclick = () => { const r = rows.find((x) => x[0] === btn.dataset.ctx); objClose(); if (r) r[2](); };
+  });
+  if (typeof knopfZeichen === 'function') knopfZeichen();
+  const r = stageEl.getBoundingClientRect(), mw = menu.offsetWidth || 200, mh = menu.offsetHeight || 180;
+  menu.style.left = Math.max(8, Math.min(r.width - mw - 8, ox - mw / 2)) + 'px';
+  menu.style.top = Math.max(8, Math.min(r.height - mh - 8, oy - 24)) + 'px';
+};
+canvas.addEventListener('contextmenu', (e) => { e.preventDefault(); ctxZeig(e.offsetX, e.offsetY); });
 // Malen (Pflanz-Editor mit gewähltem Pinsel) und Verschieben (Garten bearbeiten)
 let paintS = null, drag = null;
 const groundAt = (x, y) => { const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); const t = -rc.ray.origin.y / rc.ray.direction.y; return t > 0 || rc.ray.direction.y !== 0 ? rc.ray.origin.clone().add(rc.ray.direction.clone().multiplyScalar(t)) : null; };
@@ -139,10 +171,11 @@ const pickMovable = (x, y) => {
 let tippStart = null;
 document.addEventListener('pointerdown', (e) => { tippStart = e.target; }, true);
 document.addEventListener('click', (e) => { if (e.detail > 0 && tippStart === canvas && e.target !== canvas) { e.stopImmediatePropagation(); e.preventDefault(); } tippStart = null; }, true);
-// Mit der Maus gedrückt halten und ziehen verschiebt, was darunter steht (Spieletest 8, Punkt 133)
-let haltZug = 0; const haltAus = () => { clearTimeout(haltZug); haltZug = 0; };
+// Mit der Maus gedrückt halten und ziehen verschiebt, was darunter steht (Spieletest 8, Punkt 133); Touch-Langdruck öffnet das Kontextmenü (216)
+let haltZug = 0, ctxTmr = 0; const haltAus = () => { clearTimeout(haltZug); haltZug = 0; clearTimeout(ctxTmr); ctxTmr = 0; };
 canvas.addEventListener('pointerdown', (e) => {
   haltAus(); if (e.pointerType === 'mouse' && e.button === 0 && !e.shiftKey && !treePlace && !st.brush && !st.gedit && !st.watch && !toolArm && st.lvl === 'garden' && !st.roots) { const { pointerId, offsetX, offsetY, clientX, clientY } = e; haltZug = setTimeout(() => { haltZug = 0; if (ptrs.has(pointerId) && moved < 6 && !treePlace) handGreif({ pointerId, offsetX, offsetY, clientX, clientY }); }, 380); }
+  if (e.pointerType === 'touch' && ptrs.size === 0 && !treePlace && !st.brush && !st.gedit && !st.watch && !toolArm && !st.roots) { const { pointerId, offsetX, offsetY } = e; ctxTmr = setTimeout(() => { ctxTmr = 0; if (ptrs.size === 1 && ptrs.has(pointerId) && moved < 8) { ptrs.delete(pointerId); try { navigator.vibrate && navigator.vibrate(18); } catch (_) {} ctxZeig(offsetX, offsetY); } }, 500); }
   if (st.brush && st.lvl !== 'garden' && ptrs.size === 0) { const c = pick(e.offsetX, e.offsetY); if (c && c.b.n === st.bed && (!isCozy() || czFree(c, Math.floor(st.day)))) { canvas.setPointerCapture(e.pointerId); paintS = { id: e.pointerId, done: new Set() }; paintCell(c, paintS); e.preventDefault(); return; } }
   if (zugAn(e)) { canvas.setPointerCapture(e.pointerId); return; } zugZwei();
   if (pzZug && pzZug.mal) pzZwei();
@@ -176,8 +209,8 @@ const endPtr = (e) => { haltAus();
       if (isCozy() && toolTap(pick(e.offsetX, e.offsetY))) { lastTap = now; return; }
       // eine Regel: der vorderste genaue Treffer gewinnt (hitAt)
       const h = hitAt(e.offsetX, e.offsetY), c = h && (h.k === 'pflanze' || h.k === 'beet') ? h.ref : null;
-      // Handy: Ein Tipp neben das offene Blatt schließt es; trifft er etwas, geht es damit weiter
-      if (blattAuf() && !st.gedit && !st.brush && !czPick && (st.lvl === 'garden' || (isCozy() && !h))) { setSheet(SH_MIN); if (!h) { lastTap = now; return; } }
+      // Handy: Ein Tipp neben das offene Blatt schließt es; im Beet-Fokus führt er zurück in den Garten
+      if (blattAuf() && !st.gedit && !st.brush && !czPick && (st.lvl === 'garden' || (isCozy() && !h))) { setSheet(SH_MIN); if (!h) { if (st.lvl !== 'garden') goGarden(); lastTap = now; return; } }
       if (st.watch && h && h.k !== 'tier' && st.lvl === 'garden' && schauTipp(h)) { lastTap = now; return; }
       if (h && h.k === 'tier') { if (st.watch) schauTier(h.ref[0]); const txt = h.ref[3](); if (txt) showTip(h.ref[0], txt); lastTap = now; return; }
       // Cozy: reife Pflanze antippen erntet
@@ -187,6 +220,14 @@ const endPtr = (e) => { haltAus();
       if (h && (h.k === 'obj' || h.k === 'figur')) { objShow(h.ref); lastTap = now; return; }
       if (h && h.k === 'deko') { openDekoObj(h.ref); lastTap = now; return; }
       if (!h && objTap(e.offsetX, e.offsetY)) { lastTap = now; return; }
+      // 215: Klick nach draußen verlässt den Beet-Fokus (laufendes Säen/Auswählen wird zuerst beendet)
+      if (!h && st.lvl !== 'garden' && !st.gedit) {
+        if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); lastTap = now; return; }
+        if (czPick) { czPick = false; renderPanel(); lastTap = now; return; }
+        goGarden();
+        if (isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; folgeAn(); walkTo(g.x, g.z); } }
+        lastTap = now; return;
+      }
       if (!h && isCozy()) { const g = groundAt(e.offsetX, e.offsetY); if (g) { FIG.queue = null; folgeAn(); walkTo(g.x, g.z); } }
       if (c) {
         if (st.lvl === 'garden' || c.b.n !== st.bed) focusBed(c.b.n, c.k);

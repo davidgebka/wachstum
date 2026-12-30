@@ -74,21 +74,27 @@ const nutzFrei = (k, x, z, b, t, self) => {
   if (bl.some(([q, bx, bz, a, c]) => (q === 'r' ? Math.abs(x - bx) < hw + a + 0.08 && Math.abs(z - bz) < hd + c + 0.08 : Math.hypot(Math.max(0, Math.abs(x - bx) - hw), Math.max(0, Math.abs(z - bz) - hd)) < a + 0.1))) return false;
   return !NUTZ[k].platzOk || NUTZ[k].platzOk(x, z, b, t);
 };
-const nutzPlatz = (k, x, z, b, t, self) => { // dazu die Stallecke: hinten, damit die Tiere davor zu sehen sind, und das Tor muss erreichbar sein
+const NUTZ_ECKEN = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+const nutzPlatz = (k, x, z, b, t, self, wunsch) => { // dazu die Stallecke: hinten (oder Wunsch), und das Tor braucht freien Platz davor
   const r = (v) => Math.round(v * 20) / 20, q = { x: r(x), z: r(z), b: r(b), t: r(t) }; if (!nutzFrei(k, q.x, q.z, q.b, q.t, self)) return null;
-  const bl = blockers().filter((w) => !(self && Math.abs(w[1] - self.x) < 1e-6 && Math.abs(w[2] - self.z) < 1e-6)), zu = (px, pz) => !inLawn(px, pz, 0.1) || bl.some(([w, bx, bz, a, c]) => (w === 'r' ? Math.abs(px - bx) < a && Math.abs(pz - bz) < c : Math.hypot(px - bx, pz - bz) < a));
-  const fern = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([ex, ez]) => [ex, ez, proj(q.x + ex * q.b / 2, 0, q.z + ez * q.t / 2)[1]]).sort((a, c) => a[2] - c[2]); // von der Kamera aus hinten zuerst
-  for (const [ex, ez] of fern) { const T = nTor(Object.assign({ ex, ez }, q)); const S = nStallOrt(Object.assign({ k, ex, ez }, q)); if (!zu(T.x, T.z) && !(NUTZ[k].baumOk && GARD.trees.some((w) => Math.abs(w.x - S[0]) < 0.85 && Math.abs(w.z - S[1]) < 0.75))) return Object.assign(q, { ex, ez }); }
+  const bl = blockers().filter((w) => !(self && Math.abs(w[1] - self.x) < 1e-6 && Math.abs(w[2] - self.z) < 1e-6));
+  const zu = (px, pz, pad) => { const m = pad || 0; return !inLawn(px, pz, 0.1 + m) || bl.some(([w, bx, bz, a, c]) => (w === 'r' ? Math.abs(px - bx) < a + m && Math.abs(pz - bz) < c + m : Math.hypot(px - bx, pz - bz) < a + m)); };
+  const fern = NUTZ_ECKEN.map(([ex, ez]) => [ex, ez, proj(q.x + ex * q.b / 2, 0, q.z + ez * q.t / 2)[1]]).sort((a, c) => a[2] - c[2]); // von der Kamera aus hinten zuerst
+  const folge = wunsch ? [wunsch].concat(fern.filter(([a, c]) => a !== wunsch[0] || c !== wunsch[1])) : fern;
+  for (const [ex, ez] of folge) {
+    const T = nTor(Object.assign({ ex, ez }, q)), S = nStallOrt(Object.assign({ k, ex, ez }, q));
+    if (!zu(T.x, T.z, 0.15) && !(NUTZ[k].baumOk && GARD.trees.some((w) => Math.abs(w.x - S[0]) < 0.85 && Math.abs(w.z - S[1]) < 0.75))) return Object.assign(q, { ex, ez });
+  }
   return null;
 };
-const nutzNahe = (k, x, z, self, jetzt) => { // passt das Gehege am Tipp nicht genau, einen Platz ganz in der Nähe suchen, zur Not kleiner
+const nutzNahe = (k, x, z, self, jetzt, wunsch) => { // passt das Gehege am Tipp nicht genau, einen Platz ganz in der Nähe suchen, zur Not kleiner
   const S = NUTZ[k], G = jetzt ? [jetzt] : self ? [[self.b, self.t]] : [S.start, [S.start[0], S.mass[1]], [S.mass[0], S.start[1]], [S.mass[0], S.mass[1]]];
-  for (const [b, t] of G) { let best = null; for (let i = -9; i <= 9; i++) for (let j = -9; j <= 9; j++) { const e = Math.hypot(i, j) * 0.1; if (e > 0.95 || (best && e >= best.e)) continue; const q = nutzPlatz(k, x + i * 0.1, z + j * 0.1, b, t, self); if (q) best = { e, q }; } if (best) return best.q; }
+  for (const [b, t] of G) { let best = null; for (let i = -9; i <= 9; i++) for (let j = -9; j <= 9; j++) { const e = Math.hypot(i, j) * 0.1; if (e > 0.95 || (best && e >= best.e)) continue; const q = nutzPlatz(k, x + i * 0.1, z + j * 0.1, b, t, self, wunsch); if (q) best = { e, q }; } if (best) return best.q; }
   return null;
 };
-const nutzZieh = (k, p, x, z, self, ecke) => { // die Ecke (ohne Angabe die nächste) dorthin ziehen, so weit es geht; die Ecke gegenüber bleibt liegen
+const nutzZieh = (k, p, x, z, self, ecke, wunsch) => { // die Ecke (ohne Angabe die nächste) dorthin ziehen, so weit es geht; die Ecke gegenüber bleibt liegen
   const M = NUTZ[k].mass, sx = ecke ? ecke[0] : x >= p.x ? 1 : -1, sz = ecke ? ecke[1] : z >= p.z ? 1 : -1, fx = p.x - sx * p.b / 2, fz = p.z - sz * p.t / 2, B = Math.max(M[0], Math.min(M[2], sx * (x - fx))), T = Math.max(M[1], Math.min(M[3], sz * (z - fz)));
-  const geht = (b, t) => nutzPlatz(k, fx + sx * b / 2, fz + sz * t / 2, b, t, self), teil = (a, c, i) => a + (c - a) * i / 6;
+  const geht = (b, t) => nutzPlatz(k, fx + sx * b / 2, fz + sz * t / 2, b, t, self, wunsch), teil = (a, c, i) => a + (c - a) * i / 6;
   for (let f = 6; f >= 0; f--) { let q = geht(teil(p.b, B, f), teil(p.t, T, f)); if (!q) continue; if (f < 6) { let i = f, j = f, w; while (i < 6 && (w = geht(teil(p.b, B, i + 1), teil(p.t, T, j)))) { q = w; i++; } while (j < 6 && (w = geht(teil(p.b, B, i), teil(p.t, T, j + 1)))) { q = w; j++; } } return q; }
   return null;
 };
@@ -97,13 +103,17 @@ const nutzPlaceStart = (k) => {
   const S = NUTZ[k], self = nutzVon(k), dehn = S.mass[0] !== S.mass[2] || S.mass[1] !== S.mass[3];
   if (!self && !nutzFindet(k)) { toast('Dafür ist gerade nirgends Platz: ' + m1(S.mass[0]) + ' × ' + m1(S.mass[1]) + ' m freier Rasen fehlen. Unter „Beete & Gartengröße“ kannst du etwas umstellen oder den Garten vergrößern.', null, null, 7000); return; }
   if (st.lvl !== 'garden') goGarden(); objClose();
+  let cIdx = self ? Math.max(0, NUTZ_ECKEN.findIndex(([a, c]) => a === self.ex && c === self.ez)) : -1;
+  const wunsch = () => (cIdx >= 0 ? NUTZ_ECKEN[cIdx] : null);
   treePlace = { pick: null, heim: self ? { n: S.bau || 'Gehege', o: self } : null, gen: {
-    spotAt: (x, z, halt) => { const p = treePlace.pick; return (p && nutzNahe(k, x, z, self, [p.b, p.t])) || (halt ? null : nutzNahe(k, x, z, self)); },
-    frei: (x, z) => nutzPlatz(k, x, z, S.mass[0], S.mass[1], self), rect: (p) => [p.x - p.b / 2, p.x + p.b / 2, p.z - p.t / 2, p.z + p.t / 2], zieh: dehn ? (p, x, z, ecke) => nutzZieh(k, p, x, z, self, ecke) : null,
-    start: (L) => { if (self) return nutzPlatz(k, self.x, self.z, self.b, self.t, self); let best = null; const D = pzDinge(), w = new Map(L.map((p) => [p, Math.hypot(p.x, p.z) - 6 * pzLuft(pzMitte(S.start[0] / 2, S.start[1] / 2)(p), D)])); for (const m of L.slice().sort((a, b) => w.get(a) - w.get(b))) { const q = nutzPlatz(k, m.x, m.z, S.start[0], S.start[1]); if (q) return q; best = best || m; } return best; },
+    dreh: () => { cIdx = (cIdx + 1) % NUTZ_ECKEN.length; },
+    spotAt: (x, z, halt) => { const p = treePlace.pick; return (p && nutzNahe(k, x, z, self, [p.b, p.t], wunsch())) || (halt ? null : nutzNahe(k, x, z, self, null, wunsch())); },
+    frei: (x, z) => nutzPlatz(k, x, z, S.mass[0], S.mass[1], self, wunsch()), rect: (p) => [p.x - p.b / 2, p.x + p.b / 2, p.z - p.t / 2, p.z + p.t / 2], zieh: dehn ? (p, x, z, ecke) => nutzZieh(k, p, x, z, self, ecke, wunsch()) : null,
+    start: (L) => { if (self) return nutzPlatz(k, self.x, self.z, self.b, self.t, self, wunsch()); let best = null; const D = pzDinge(), w = new Map(L.map((p) => [p, Math.hypot(p.x, p.z) - 6 * pzLuft(pzMitte(S.start[0] / 2, S.start[1] / 2)(p), D)])); for (const m of L.slice().sort((a, b) => w.get(a) - w.get(b))) { const q = nutzPlatz(k, m.x, m.z, S.start[0], S.start[1], null, wunsch()); if (q) return q; best = best || m; } return best; },
     draw: (G, p) => { if (!p) return; const y = terraceY(p.x, p.z), f = new THREE.Mesh(TPG.plane, pondPrevM), set = (m, x, z, w, d, h) => { m.scale.set(w, d, 1); m.rotation.x = -Math.PI / 2; m.position.set(x, y + h, z); m.renderOrder = 3; G.add(m); }; set(f, p.x, p.z, p.b, p.t, 0.03);
       [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(([a, b]) => set(new THREE.Mesh(TPG.plane, tpRingM), p.x + a * p.b / 2, p.z + b * p.t / 2, a ? 0.05 : p.b, a ? p.t : 0.05, 0.034));
       if (S.stall) { const [sx, sz] = nStallOrt(Object.assign({ k }, p)); set(new THREE.Mesh(TPG.plane, tpRingM), sx, sz, S.stall[0], S.stall[1], 0.036); }
+      const T = nTor(p); set(new THREE.Mesh(TPG.plane, pzFreiM), T.x, T.z, 0.5, 0.3, 0.038);
       if (S.vorschau) S.vorschau(G, p, set); },
     text: (p) => (!p ? S.n + ': Platz im Rasen antippen' : (S.platzText ? S.platzText(p) : m1(p.b) + ' × ' + m1(p.t) + ' m, Platz für ' + S.platz(p) + ' ' + S.n) + (dehn ? '. Ziehen verschiebt, die Ecken ändern die Größe' : '')),
     go: self ? 'Hierher verschieben' : 'Hier bauen', no: S.platzNein || 'Dort ist zu wenig Platz: Das Gehege braucht freien Rasen, Abstand zu Beeten, Bäumen und Wegen und ein Tor, an das du herankommst.',

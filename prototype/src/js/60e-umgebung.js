@@ -443,8 +443,8 @@ const umgTick = (t) => {
     else if (art === 'terrasse') umgLigBuild();
     else if (art === 'strasse') umgNycBuild();
   }
-  // Punkt 167: Umgebungswiese und Bahndamm-Böschung bleiben saisonal Ton in Ton mit der Gartenwiese
-  if (art === 'bahn' && umgGrasMat && typeof lawnMats !== 'undefined' && lawnMats[0]) {
+  // Punkt 167 / 209: Umgebungswiese bleibt in allen Regionen und Modi Ton in Ton mit der Gartenwiese
+  if (umgGrasMat && typeof lawnMats !== 'undefined' && lawnMats[0]) {
     umgGrasMat.color.copy(lawnMats[0].color);
     if (umgSideMat && lawnMats[1]) umgSideMat.color.copy(lawnMats[1].color);
     if (umgDammMat1) umgDammMat1.color.copy(lawnMats[0].color).multiplyScalar(0.86);

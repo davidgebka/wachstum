@@ -169,15 +169,25 @@ const vorhTick = (d) => {
   const t = tagNr(st.year, d); if (vorhTag === t) return false; vorhTag = t; vorhSchild();
   const V = vorhV(); if (V.frage) { if (!VORH[V.frage.k].ok(V.frage)) { V.frage = null; vorhZeig(); } return false; }
   if (!V.now) { const v = vorhSuch(d); if (!v) return false; if (!st.watch) { vorhFrag(v); return false; } vorhStart(v); vorhHin(v, 'vorh'); return true; }
-  if (WX.rain[dI(d)] > 8 || WX.tmax[dI(d)] < 0) { say(sayV('build_wait'), 3000); return false; } // bei Dauerregen und Frost ruht die Arbeit
-  const v = V.now; v.n = (v.n || 0) + 1; if (v.n < VORH[v.k].tage) { save(); vorhHin(v, 'build_weiter'); return true; }
+  const q = dI(d), v = V.now;
+  if (WX.rain[q] > 8 || WX.tmax[q] < 0) { v.wart = WX.rain[q] > 8 ? 'Wartet: Dauerregen' : 'Wartet: Frost'; say(sayV('build_wait'), 3000); vorhSchild(); save(); return false; } // bei Dauerregen und Frost ruht die Arbeit
+  delete v.wart;
+  v.n = (v.n || 0) + 1; if (v.n < VORH[v.k].tage) { save(); vorhHin(v, 'build_weiter'); return true; }
   if (vorhFertig()) vorhHin(v, 'build_done'); return true;
 };
-// Mithilfe: vorschlagen statt anfangen. Der Platz ist schon abgesteckt, damit man sieht, worum es geht
-const vorhFrag = (v) => { vorhV().frage = v; vorhZeig(); save(); renderPanel(); vorhHin(v, 'vorh_frage'); toast(figN() + ' schlägt vor: ' + vorhN(v) + '.', () => { if (st.lvl !== 'garden') goGarden(); sheetOpen(); tab('heute'); }, 'Ansehen', 8000); };
+// 220: Abgesteckt wird erst nach dem „Ja“, und bei passendem Wetter legt die Figur sofort sichtbar los
+const vorhFrag = (v) => { vorhV().frage = v; vorhZeig(); save(); renderPanel(); toast(figN() + ' schlägt vor: ' + vorhN(v) + '.', () => { if (st.lvl !== 'garden') goGarden(); sheetOpen(); tab('heute'); }, 'Ansehen', 8000); };
 CMD.vorhAntwort = (a) => { // 'ja' | 'spaeter' | 'nein'
   const V = vorhV(), v = V.frage; if (!v) return false; V.frage = null; packGarden(); buildGrid();
-  if (a === 'ja') { if (!VORH[v.k].ok(v)) { vorhPause(3); vorhZeig(); save(); return false; } v.y = st.year; v.d = today(); vorhTag = tagNr(st.year, today()); vorhStart(v); if (isCozy()) vorhHin(v, 'vorh'); return true; }
+  if (a === 'ja') {
+    if (!VORH[v.k].ok(v)) { vorhPause(3); vorhZeig(); save(); return false; }
+    v.y = st.year; v.d = today(); vorhTag = tagNr(st.year, today());
+    const q = dI(today());
+    if (WX.rain[q] > 8 || WX.tmax[q] < 0) v.wart = WX.rain[q] > 8 ? 'Wartet: Dauerregen' : 'Wartet: Frost';
+    vorhStart(v);
+    if (!v.wart && isCozy()) vorhHin(v, 'vorh');
+    return true;
+  }
   if (a === 'nein') V.nein[v.k] = st.year; vorhPause(a === 'nein' ? 7 : 14); vorhZeig(); save(); return true;
 };
 const vorhHin = (v, spruch) => { if (st.lvl !== 'garden') { if (!st.watch) return; goGarden(); } /* in Mithilfe niemanden aus einem Beet holen */ vonSelbst(() => figDo({ x: v.x, z: v.z + vorhMass(v)[1] / 2 + 0.35 }, 'kneel', sayV(spruch), heart)); };
@@ -186,18 +196,31 @@ const vorhG = new THREE.Group(); scene.add(vorhG);
 const vorhMass = (v) => { const s = (v.k === 'beetUm' || v.k === 'glas' || v.k === 'hoch') && vorhSpec(v.id); return s ? [s.nx * CELL, s.nz * CELL] : v.k === 'beet' ? [1.8, 0.9] : v.k === 'teich' ? POND.klein : v.k === 'tier' ? NUTZ[v.id].start : v.k === 'schale' || v.k === 'nest' ? [0.6, 0.6] : v.k === 'hecke' ? [1.4, 0.5] : v.k === 'wasser' || v.k === 'tonne500' ? [0.8, 0.8] : [1.2, 1]; };
 const vorhZeig = () => {
   vorhSchild();
-  vorhG.children.slice().forEach((m) => { vorhG.remove(m); m.geometry.dispose(); m.material.dispose(); }); const v = GARD.vorh && (GARD.vorh.now || GARD.vorh.frage); if (!v || !(st.watch || st.hilf)) return;
+  vorhG.children.slice().forEach((m) => { vorhG.remove(m); m.geometry.dispose(); m.material.dispose(); }); const v = GARD.vorh && GARD.vorh.now; if (!v || !(st.watch || st.hilf)) return;
   const [w, t] = vorhMass(v), y = terraceY(v.x, v.z), box = (a, b, c, m, x, h, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(a, b, c), lam(m)); o.position.set(x, y + h, z); o.castShadow = true; vorhG.add(o); };
   [-1, 1].forEach((a) => { [-1, 1].forEach((b) => box(0.05, 0.34, 0.05, TOPF.holz, v.x + a * w / 2, 0.17, v.z + b * t / 2)); box(w, 0.022, 0.022, TOPF.creme, v.x, 0.27, v.z + a * t / 2); box(0.022, 0.022, t, TOPF.creme, v.x + a * w / 2, 0.27, v.z); });
 };
 // ---- Anzeige: beim Zuschauen ein Schild über dem Garten (die Leiste ist dann weg), sonst die letzte Änderung als Karte unter „Aufgaben“ ----
 const vorhNeu = (tage) => { const V = GARD.vorh, e = V && V.log[V.log.length - 1]; return e && tagNr(st.year, st.day) - tagNr(e.y, e.d) < tage ? e : null; };
+const leerSzKey = () => { const d = today(); return st.year + '|' + (d < seas('spring') ? 'w' : d < seas('summer') ? 's' : d < seas('autumn') ? 'm' : 'a'); };
+const leerBeetVorschlag = () => {
+  if (!isCozy() || st.watch || typeof BEDS === 'undefined' || typeof WIN === 'undefined') return null;
+  const d = today(), sz = leerSzKey(), nein = st.leerNein || {};
+  const frei = BEDS.filter((b) => !nein[sz + '|' + b.id] && b.cells.length && b.cells.every((q) => czFree(q, d) && !q.plan.some((p) => p.a > d)));
+  if (!frei.length) return null;
+  const kands = Object.keys(WIN).filter((k) => { const w = WIN[k]; return Array.isArray(w) && w.length >= 2 && d >= w[0] && d <= w[1] && !(typeof REG !== 'undefined' && REG.aus && REG.aus.includes(k)); });
+  if (!kands.length) return null;
+  const b = frei[0], k = kands[Math.abs(b.id * 7 + st.year) % kands.length];
+  return { b, k, alle: frei };
+};
 const vorhKarte = () => {
-  if (st.watch) return ''; const V = GARD.vorh || {}, q = st.hilf && V.frage, v = V.now, e = vorhNeu(60);
+  if (st.watch) return ''; const V = GARD.vorh || {}, q = st.hilf && V.frage, v = V.now, e = vorhNeu(60), lb = !q && !v ? leerBeetVorschlag() : null;
   const k = (t, g, b) => '<div class="czCard vorhK"><p>' + esc(t) + (g ? '<small>' + esc(g) + '</small>' : '') + '</p><div>' + b.map(([a, n, l]) => '<button class="vkB' + (l ? '' : ' ja') + '" data-act="' + a + '">' + n + '</button>').join('') + '</div></div>';
+  const vSub = v ? (st.hilf ? (v.wart ? v.wart + ' · ' : 'In Arbeit (Tag ' + ((v.n || 0) + 1) + ' von ' + VORH[v.k].tage + ') · ') + (v.g || '') : 'Pausiert — wechsle zu „Mithilfe“ oder „Zuschauen“, damit weitergebaut wird.') : '';
+  const lbHtml = lb ? k(beetN(lb.b) + ' ist leer. ' + nmK(lb.k) + ' säen?', lb.alle.length > 1 ? 'Außerdem frei: ' + (lb.alle.length - 1) + ' weitere Beete.' : 'Passt gerade zur Jahreszeit.', [['leerJa', 'Ja, mach das'], ['leerAnders', 'Etwas anderes', 1], ['leerNein', 'Leer lassen', 1]]) : '';
   const h = (q ? k(vorhN(q) + '?', q.g, [['vorhJa', 'Ja'], ['vorhSpaeter', 'Später', 1], ['vorhNein', 'Nein', 1]]) : '')
-    + (v ? k(vorhN(v), st.hilf ? v.g : 'Pausiert — wechsle zu „Mithilfe“ oder „Zuschauen“, damit weitergebaut wird.', [['vorhHalt', 'Anhalten', 1]]) : '') + (e ? k(vorhF(e), chrNow().name + ', ' + fmt(e.d), VORH[e.k].fest ? [] : [['vorhWeg', 'Zurück', 1]]) : '');
-  return h ? '<h3>' + (q ? 'Vorschlag' : 'Idee') + '</h3><div class="czCards">' + h + '</div>' : '';
+    + (v ? k(vorhN(v), vSub, [['vorhHalt', 'Anhalten', 1]]) : '') + lbHtml + (e ? k(vorhF(e), chrNow().name + ', ' + fmt(e.d), VORH[e.k].fest ? [] : [['vorhWeg', 'Zurück', 1]]) : '');
+  return h ? '<h3>' + (q || lb ? 'Vorschlag' : 'Idee') + '</h3><div class="czCards">' + h + '</div>' : '';
 };
 // Bericht, wenn man vom Zuschauen in eine andere Stufe wechselt
 const vorhBericht = () => {
@@ -208,7 +231,7 @@ const vorhBericht = () => {
 const vorhEl = $('#vorhPill'); let vorhBild = '';
 const vorhSchild = () => {
   const v = st.watch && isCozy() && GARD.vorh && GARD.vorh.now, e = !v && st.watch && isCozy() && vorhNeu(10), D = v ? VORH[v.k] : e && VORH[e.k];
-  const h = !D || introI >= 0 || introBald ? '' : '<p><b>' + esc(v ? vorhN(v) : vorhF(e)) + '</b>' + (v ? '<small>' + esc(v.g || '') + '</small>' : '') + '</p>' + (!v && D.fest ? '' : '<button data-act="' + (v ? 'vorhHalt">Anhalten' : 'vorhWeg">Zurück') + '</button>');
+  const h = !D || introI >= 0 || introBald ? '' : '<p><b>' + esc(v ? vorhN(v) : vorhF(e)) + '</b>' + (v ? '<small>' + esc((v.wart ? v.wart + ' · ' : '') + (v.g || '')) + '</small>' : '') + '</p>' + (!v && D.fest ? '' : '<button data-act="' + (v ? 'vorhHalt">Anhalten' : 'vorhWeg">Zurück') + '</button>');
   if (h === vorhBild) return; vorhBild = h; vorhEl.hidden = !h; vorhEl.innerHTML = h; const b = vorhEl.querySelector('button'); if (b) b.onclick = () => ACT[b.dataset.act]();
 };
 ACT.vorhHalt = () => { CMD.vorhHalt(); toast('Angehalten. Dieses Jahr fängt ' + figN(1) + ' damit nicht mehr an.'); renderPanel(); };
@@ -216,4 +239,7 @@ ACT.vorhJa = () => { if (!CMD.vorhAntwort('ja')) toast('Das geht gerade nicht me
 ACT.vorhSpaeter = () => { CMD.vorhAntwort('spaeter'); toast('Gut, ' + figN(1) + ' fragt später noch einmal.'); renderPanel(); };
 ACT.vorhNein = () => { CMD.vorhAntwort('nein'); toast('Gut, dieses Jahr nicht.'); renderPanel(); };
 ACT.vorhWeg = () => { const L = vorhV().log; if (L.length && vorhZurueck(L[L.length - 1])) toast('Zurückgenommen.'); vorhSchild(); renderPanel(); };
+ACT.leerJa = () => { const lb = leerBeetVorschlag(); if (!lb) return; let n = 0; lb.b.cells.forEach((q) => { if (CMD.plant(q.k, lb.k, 'now')) n++; }); toast(n ? nmK(lb.k) + ' in ' + beetN(lb.b) + ' gesät.' : 'Das hat gerade nicht geklappt.'); renderPanel(); };
+ACT.leerAnders = () => { const lb = leerBeetVorschlag(); if (lb) focusBed(lb.b.n); };
+ACT.leerNein = () => { const lb = leerBeetVorschlag(); if (!lb) return; st.leerNein = Object.assign({}, st.leerNein, { [leerSzKey() + '|' + lb.b.id]: 1 }); save(); toast('Gut, dieses Beet bleibt diese Jahreszeit leer.'); renderPanel(); };
 vorhZeig();
