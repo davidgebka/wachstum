@@ -1,15 +1,26 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.122",
+  "version": "0.123",
   "datum": "2026-12-30",
   "neu": [
-    "Tippen auf den Erntekorb über einem reifen Beet erntet das Beet jetzt direkt",
-    "In Südisland wurden die grauen Dachlüfter entfernt; LED-Kräuterturm und Saatgut-Tresor lassen sich jetzt frei aufstellen, drehen und verschieben",
-    "Bei Hydroponik-Rinnen wird kein Beetzaun gegen Hühner oder Ziegen mehr angeboten, und ein Roboterarm lässt sich dort direkt bauen",
-    "Dialogköpfe kleben beim Scrollen bündig oben an, der doppelte Haken unten entfällt (nur noch oben rechts), der leere Platz beim Scrollen in „Tiere und Roboter“ ist weg",
-    "Die Weltkarte richtet Titel, „Meine Gärten“ und „×“ sauber auf einer Zeile aus und nutzt Papierschnitt-Formen für Infobox, Abzeichen und Karten"
+    "Das Gartenbuch wurde neu gestaltet: Pflanzen, Pilze, Vögel und Tiere erscheinen als einheitliche Papierschnitt-Karten mit Bildern, wissenschaftlichem Namen und Steckbrief",
+    "Im Gartenbuch zeigen Pflanzen ihre echten Gartenbilder, Pilze ihre eigenen Symbole und Hund, Katze und Schildkröte echte Porträts; noch unentdeckte Arten stehen mit „?“ und Zähler dabei",
+    "Im Reiter „Bücher“ stehen Gartenbuch, Tagebuch, Nachbarn und Planer-Werkzeuge jetzt ganz oben vor dem Vorratskorb, und das × sitzt sauber in der Ecke",
+    "Einheitlicher Papierschnitt auch bei Sprechblasen, Suchfeldern, Bücher- und Gartenbuch-Karten, Energie- und Baukarten, Farbauswahl sowie der Figuren-Vorschau",
+    "Dialogköpfe behalten beim Scrollen auch mit kleiner Überschrift oben einen sauberen Abstand"
   ],
   "frueher": [
+    {
+      "version": "0.122",
+      "datum": "2026-12-30",
+      "neu": [
+        "Tippen auf den Erntekorb über einem reifen Beet erntet das Beet jetzt direkt",
+        "In Südisland wurden die grauen Dachlüfter entfernt; LED-Kräuterturm und Saatgut-Tresor lassen sich jetzt frei aufstellen, drehen und verschieben",
+        "Bei Hydroponik-Rinnen wird kein Beetzaun gegen Hühner oder Ziegen mehr angeboten, und ein Roboterarm lässt sich dort direkt bauen",
+        "Dialogköpfe kleben beim Scrollen bündig oben an, der doppelte Haken unten entfällt (nur noch oben rechts), der leere Platz beim Scrollen in „Tiere und Roboter“ ist weg",
+        "Die Weltkarte richtet Titel, „Meine Gärten“ und „×“ sauber auf einer Zeile aus und nutzt Papierschnitt-Formen für Infobox, Abzeichen und Karten"
+      ]
+    },
     {
       "version": "0.121",
       "datum": "2026-12-29",

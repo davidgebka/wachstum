@@ -115,12 +115,10 @@ const czGarden = (d) => {
   const tb = st.sideTab || 'heute';
   let h = czHead(d);
   if (tb === 'buecher') {
-    h += czPantry(d);
-    const vn = typeof vbYear === 'function' ? vbYear(st.year).length : 0, vt = REG.birds ? REG.birds.length : 0;
-    const sn = Object.keys(st.seeds || {}).length, gn = Object.keys(st.goals || {}).length, gt = typeof GOALS !== 'undefined' ? GOALS.length : 0;
-    const rn = Object.keys(st.rcp || {}).length, rt = typeof RCP !== 'undefined' ? RCP.length : 0;
+    const vn = typeof vbYear === 'function' ? vbYear(st.year).length : 0;
+    const sn = Object.keys(st.seeds || {}).length;
     const subG = (vn || sn) ? (vn ? vn + ' Vögel' : '') + (vn && sn ? ' · ' : '') + (sn ? sn + ' Samen' : '') : 'Pflanzen, Vögel & Rezepte';
-    h += '<h3>Bücher & Vorrat</h3><div class="bookGrid">'
+    h += '<h3>Bücher</h3><div class="bookGrid">'
       + '<button class="bookCard" data-act="nbuch"><b>Gartenbuch</b><span>' + subG + '</span><em>Entdeckungen &amp; Ziele</em></button>'
       + '<button class="bookCard" data-act="jour"><b>Tagebuch</b><span>Ernte & Arbeit eintragen</span></button>'
       + (nbListe().length ? '<button class="bookCard" data-act="nachbarn"><b>Nachbarn</b><span>' + nbListe().filter((q) => nbSt(q.id).f).length + ' von ' + nbListe().length + ' beschenkt</span></button>' : '')
@@ -129,6 +127,7 @@ const czGarden = (d) => {
       + '<button class="bookCard" data-act="shop"><b>' + LISTEN + '</b><span>Saatgut & Bedarf</span></button>'
       + '<button class="bookCard" data-act="export"><b>Exportieren</b><span>Druck, CSV & Kalender</span></button>'
       + '</div></details><div class="btnrow"><button class="btn ghost" data-act="collAll">Samensammlung und Ziele</button></div>';
+    h += czPantry(d);
     return h;
   }
   const bedsH = '<h3>Beete</h3><div class="czBeds">' + BEDS.map((b) => {

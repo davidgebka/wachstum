@@ -13,7 +13,10 @@ const dlgHead = (root) => {
   if (!h) { root.insertAdjacentHTML('afterbegin', '<div class="dlgHead">' + x + '</div>'); return; }
   const wk = h.closest('.wkTop');
   if (wk) { wk.insertAdjacentHTML('beforeend', x); return; }
-  const w = document.createElement('div'); w.className = 'dlgHead'; h.before(w); w.append(h); w.insertAdjacentHTML('beforeend', x);
+  const w = document.createElement('div'); w.className = 'dlgHead';
+  const prev = h.previousElementSibling, wrap = document.createElement('div'); wrap.className = 'dlgTit';
+  h.before(w); if (prev && prev.classList && prev.classList.contains('kicker')) wrap.append(prev);
+  wrap.append(h); w.append(wrap); w.insertAdjacentHTML('beforeend', x);
 };
 // Das Signal „close“ kommt erst nach dem Schließen an. Öffnet sich gleich das nächste Fenster, wird das alte hier fertig aufgeräumt,
 // und das verspätete Signal gilt nicht mehr (sonst hielt es zum Beispiel die Vorschau der Figur an).

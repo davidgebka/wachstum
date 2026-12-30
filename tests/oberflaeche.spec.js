@@ -806,6 +806,13 @@ test('Papierschnitt: einheitliche Transparenz, keine Browser-Rahmen, kein auto-F
       if (!vis(x)) continue;
       if (getComputedStyle(x).clipPath === 'none') issues.push(label + ' closeNoClip:' + idOf(x));
     }
+    // 6. Inhaltskästen, Blasen, Suchfelder & Karten: Papierschnitt statt runder gerader Rahmen
+    for (const el of document.querySelectorAll('.blase,#suIn,#bauSuch,.bookCard,.nbCard,.pwrTop div,.wkPop,.wkCard,.chrStage,.dsPalBtn')) {
+      if (!vis(el)) continue;
+      const cs = getComputedStyle(el);
+      if (cs.clipPath === 'none') issues.push(label + ' boxNoClip:' + idOf(el));
+      if (parseFloat(cs.borderTopLeftRadius) > 0) issues.push(label + ' boxRadius:' + idOf(el) + '=' + cs.borderTopLeftRadius);
+    }
     return issues;
   }, lbl);
 
