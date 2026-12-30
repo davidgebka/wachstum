@@ -403,7 +403,7 @@ wege: [
     { id: 'jonas', n: 'Jonas', wer: 'Junger Vater von gegenüber mit zwei neugierigen Kindern', ab: 3, mag: ['R', 'H', 'C'], t: 'Jonas und seine Kinder bleiben auf dem Weg zum Bäcker gern stehen und staunen über die Beete.',
       dank: [{ art: 'samen', k: 'D' }, { art: 'samen', k: 'H' }, { art: 'samen', k: 'M' }],
       say: { gruss: ['Hallo! Die Kinder schauen jeden Tag nach den Erdbeeren.', 'Richtig schön ruhig bei dir im Stückle.', 'Brauchst du mal Hilfe mit dem Kompost?'], wunsch: ['Gibt es schon reife Erdbeeren oder Zuckererbsen?', 'Ein paar knackige Möhren würden uns den Nachmittag retten.'], danke: ['Große Klasse, danke! Die sind bestimmt sofort weg.', 'Beim nächsten Spaziergang bring ich dir ein paar Blumensamen mit.'] },
-      chr: { skin: 1, hair: 1, hairC: 1, beard: 'stoppel', topArt: 'tee', top: 0, pants: 'hose', pantsC: 2 } }
+      chr: { skin: 1, hair: 3, hairC: 1, beard: 'vollbart', face: 'normal', falten: true, wangen: false, topArt: 'tee', top: 2, pants: 'hose', pantsC: 1, bootArt: 'stiefel', boots: 2, extra: 'blume' } }
   ],
   erinnern: { satz: ['Deine {k} vom letzten Jahr — davon schwärmen wir immer noch.', 'Die {k} aus deinem Garten waren ein Gedicht!', 'So gute {k} wie deine hatten wir lange nicht.'], gericht: 'Küche', wort: { B: 'Bohnen', T: 'Tomaten', S: 'Salate', R: 'Erdbeeren', H: 'Erbsen', C: 'Möhren' } },
   // Wilder Gast (41-schaeden.js): frisst an, was Kaninchen mögen (Wunsch David, 23.12.2026)
