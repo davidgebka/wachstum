@@ -573,7 +573,7 @@ const CHR_TOP = [58, 92, 84, 68], CHR_LEG = [45, 124, 110, 89], CHR_FEET = [66, 
 const CHR_HEAD = [55, 42, 90, 73], CHR_ACC = [26, 56, 148, 126];
 // Reiter: [Eigenschaft, Farbfelder oder Bilder, Ausschnitt, Reihenfolge]
 const CHRTAB = [
-  ['kopf', 'Kopf', [['skin', 'sw'], ['face', 'th', CHR_FACE], ['freckles', 'm', CHR_FACE], ['hair', 'th', CHR_HEAD, [3, 0, 7, 8, 9, 4, 5, 6, 1, 2]], ['hairC', 'sw'], ['beard', 'm', CHR_HEAD], ['glasses', 'th', CHR_HEAD], ['hat', 'th', CHR_HEAD]]],
+  ['kopf', 'Kopf', [['skin', 'sw'], ['face', 'th', CHR_FACE], ['freckles', 'm', CHR_FACE], ['hair', 'th', CHR_HEAD, [3, 0, 7, 8, 9, 4, 5, 6, 1, 2, 10, 11, 12, 13, 14]], ['hairC', 'sw'], ['beard', 'm', CHR_HEAD], ['glasses', 'th', CHR_HEAD], ['hat', 'th', CHR_HEAD]]],
   ['kleid', 'Kleidung', [['topArt', 'th', CHR_TOP], ['top', 'sw'], ['pattern', 'th', CHR_TOP], ['over', 'th', CHR_OVER], ['overC', 'sw'], ['pants', 'th', CHR_LEG], ['pantsC', 'sw'], ['bootArt', 'th', CHR_FEET], ['boots', 'sw'], ['extra', 'm', CHR_ACC], ['bade', 'th', CHR_BADE], ['badeC', 'sw']]]
 ];
 const hatFalten = (c) => (c.falten === undefined ? c.face === 'reif' : !!c.falten); // früher gehörten sie fest zum Gesicht „Lachfalten“
