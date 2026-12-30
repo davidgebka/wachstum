@@ -364,6 +364,35 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   if (fail.length === n0) ok('Gartenbuch & Rundung: alle SVGs mit Formen, alle PFLBUCH-Einträge und haltKg vorhanden');
 }
 
+// Enzyklopädie-Guard (213): Pflichtfelder (.l, .t, Mindestlänge), Wildpilz-Warnhinweise und Vogeltexte in allen Live-Regionen
+{
+  const n0 = fail.length;
+  const K = require(path.join(__dirname, '..', 'tools', 'kern.js'));
+  const res = K.wert(`(() => {
+    const out = [];
+    Object.entries(PFLBUCH).forEach(([k, v]) => {
+      if (!v || !String(v.l || '').trim()) out.push('PFLBUCH:' + k + ' ohne .l');
+      if (!v || String(v.t || '').trim().length < 40) out.push('PFLBUCH:' + k + ' Text < 40 Zeichen');
+    });
+    PILZ_ARTEN.forEach((p) => {
+      if (!p.n || !p.l || !p.t) out.push('PILZ_ARTEN:' + p.id + ' Pflichtfeld fehlt');
+      if (!p.warn || String(p.warn).trim().length < 20) out.push('PILZ_ARTEN:' + p.id + ' ohne warn');
+    });
+    TIER_ARTEN.forEach((a) => {
+      if (!a.n || !a.l || String(a.t || '').trim().length < 40) out.push('TIER_ARTEN:' + a.id + ' unvollständig');
+    });
+    Object.entries(REGIONS).forEach(([rk, r]) => {
+      if (r.wip || !Array.isArray(r.birds)) return;
+      r.birds.forEach((b) => {
+        if (!b.n || String(b.t || '').trim().length < 25) out.push('BIRD:' + rk + ':' + b.k + ' ohne Namen/Text');
+      });
+    });
+    return out;
+  })()`);
+  res.forEach((m) => bad('Enzyklopädie: ' + m));
+  if (fail.length === n0) ok('Enzyklopädie: PFLBUCH, PILZ_ARTEN (inkl. warn), TIER_ARTEN und alle regionalen Vogeltexte vollständig');
+}
+
 if (fail.length) {
   console.error(`\nFAILED (${fail.length} issue(s))`);
   process.exit(1);
