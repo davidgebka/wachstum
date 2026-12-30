@@ -12,10 +12,10 @@ const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = (v) => Mat
 const WERKZEUG = kat('WERKZEUG', {
   stahl: { holz: FIGC.holz, holzD: FIGC.holzD, stahl: FIGC.stahl, zinken: FIGC.stahl, kanne: FIGC.kanne, kanneRand: FIGC.kanneRand, kanneHenkel: FIGC.kanneHenkel, schlauch: FIGC.schlauch, duese: FIGC.duese, blatt: 30, zinke: 10,
     vlies: FIGC.kissen, vliesOben: FIGC.kissenOben, kasten: FIGC.kiste, kastenDach: FIGC.kisteDeckel, schirm: FIGC.decke, schirmHell: FIGC.deckeHell, maeher: FIGC.rucksack },
-  terrakotta: { holz: '#8c6a48', holzD: '#634930', stahl: '#6e706c', zinken: '#6e706c', kanne: '#b86c43', kanneRand: '#8c4e2e', kanneHenkel: '#8c4e2e', schlauch: '#4c6e52',
-    vlies: '#f2ece0', vliesOben: '#f2ece0', kasten: '#d8c29e', kastenDach: '#b55d3a', schirm: '#3f6b52', schirmHell: '#638f74', maeher: '#b86c43' },
-  bambus: { holz: '#9c8a54', holzD: '#6b5e36', stahl: '#4a5458', zinken: '#b09a58', kanne: '#4b7fa3', kanneRand: '#365f7a', kanneHenkel: '#365f7a', schlauch: '#4f7a8c', blatt: 26, zinke: 14,
-    vlies: '#dfe6df', vliesOben: '#dfe6df', kasten: '#5e4636', kastenDach: '#3b2f27', schirm: '#3f5a78', schirmHell: '#6a86a4', maeher: '#4c5e5a' }
+  terrakotta: { holz: TOPF.holz, holzD: TOPF.dunkelholz, stahl: TOPF.schiefer, zinken: TOPF.schiefer, kanne: TOPF.bronze, kanneRand: TOPF.terrakotta, kanneHenkel: TOPF.terrakotta, schlauch: TOPF.waldgruen,
+    vlies: TOPF.papier, vliesOben: TOPF.papier, kasten: TOPF.sand, kastenDach: TOPF.terrakotta, schirm: TOPF.waldgruen, schirmHell: TOPF.maigruen, maeher: TOPF.bronze },
+  bambus: { holz: TOPF.oliv, holzD: TOPF.dunkelholz, stahl: TOPF.indigo, zinken: TOPF.stroh, kanne: TOPF.schieferblau, kanneRand: TOPF.indigo, kanneHenkel: TOPF.indigo, schlauch: TOPF.meer, blatt: 26, zinke: 14,
+    vlies: TOPF.schnee, vliesOben: TOPF.schnee, kasten: TOPF.holz, kastenDach: TOPF.dunkelholz, schirm: TOPF.indigo, schirmHell: TOPF.schieferblau, maeher: TOPF.schiefer }
 });
 const TOOLC = Object.assign({}, WERKZEUG.stahl, WERKZEUG[regF('werkzeug')]);
 // Gießkanne: linke obere Ecke bei x, y; dieselbe Zeichnung beim Tragen und beim Gießen
@@ -78,10 +78,10 @@ const rastHand = (g, hx, hy2, kit, f, skin) => {
     else { rr(hx - 10, hy2 - 14, 22, 12, 5, FIGC.brot); rr(hx - 10, hy2 - 14, 22, 4, 3, FIGC.brotKruste); [[-4, -8], [3, -6], [7, -9]].forEach(([a, b]) => circ(hx + a, hy2 + b, 1, FIGC.brotKorn)); }
     circ(hx + 5, hy2 + 1, 5, skin);
   } else if (moka) {
-    rr(hx - 6, hy2 - 10, 12, 11, 3, '#f4f0e8'); rr(hx - 5, hy2 - 9, 10, 3, 1.5, '#4a2f1e');
-    g.strokeStyle = '#d6cfc2'; g.lineWidth = 2; g.beginPath(); g.arc(hx + 7, hy2 - 5, 3.6, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);
+    rr(hx - 6, hy2 - 10, 12, 11, 3, TOPF.papier); rr(hx - 5, hy2 - 9, 10, 3, 1.5, TOPF.dunkelholz);
+    g.strokeStyle = TOPF.sand; g.lineWidth = 2; g.beginPath(); g.arc(hx + 7, hy2 - 5, 3.6, -1.2, 1.2); g.stroke(); circ(hx - 6, hy2 + 1, 4.6, skin);
   } else if (ocha) {
-    rr(hx - 6, hy2 - 11, 13, 12, 3, '#6a5b4e'); rr(hx - 5, hy2 - 10, 11, 3, 1.5, '#8fa64a');
+    rr(hx - 6, hy2 - 11, 13, 12, 3, TOPF.holz); rr(hx - 5, hy2 - 10, 11, 3, 1.5, TOPF.oliv);
     circ(hx - 6, hy2 + 1, 4.6, skin);
   } else if (dr !== 'most' && !glass && RASTDRAW[dr]) { wieTisch(dr); circ(hx - 6, hy2 + 1, 4.6, skin);
   } else {

@@ -122,7 +122,7 @@ aside{background:var(--panel);border:0;display:flex;flex-direction:column;overfl
 .modeSeg button{flex:1 1 auto;height:34px;border:0;border-radius:var(--e-knopf);background:transparent;font-weight:800;font-size:var(--s-klein);color:var(--mute);padding:0 3px;white-space:nowrap}
 .modeSeg button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);box-shadow:none}
 /* Cozy: Erste Schritte, Werkzeuge, Korb, Rezepte */
-#coach{margin-top:6px;max-width:330px;background:color-mix(in srgb,var(--fokus) 12%,var(--panel));border:0;border-radius:0;padding:10px 12px;pointer-events:auto;text-shadow:none}
+#coach{margin-top:6px;max-width:330px;background:color-mix(in srgb,var(--fokus) 20%,var(--panel));border:0;border-radius:0;padding:10px 12px;pointer-events:auto;text-shadow:none}
 #coach[hidden]{display:none}
 #coach span{display:block;font-size:var(--s-klein);font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
 #coach b{display:block;font-size:var(--s-gross);margin-top:2px}
@@ -135,8 +135,8 @@ aside{background:var(--panel);border:0;display:flex;flex-direction:column;overfl
 #figZeig[hidden]{display:none}
 body:has(#figZeig:not([hidden])) .bedLbl{opacity:.25;pointer-events:none}
 #coach button{height:44px;padding:0 12px;border-radius:var(--e-knopf);border:0;background:var(--knopf);color:var(--ink);font-weight:800;font-size:var(--s-neben)}
-@keyframes coachP{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) saturate(1.15)}}
-.kennZeig{animation:coachP 1.4s ease-in-out infinite;outline:none;background-color:color-mix(in srgb,var(--fokus) 18%,var(--panel))}
+@keyframes coachP{0%,100%{background-color:color-mix(in srgb,var(--fokus) 22%,var(--panel))}50%{background-color:color-mix(in srgb,var(--fokus) 38%,var(--panel))}}
+.kennZeig{animation:coachP 1.8s ease-in-out infinite;outline:none;background-color:color-mix(in srgb,var(--fokus) 28%,var(--panel))}
 .gesperrt,.czCard:has(.czGo.gesperrt),body.guiding .czKopf:not(:has(~ .czCard .czGo:not(.gesperrt))){display:none!important}
 #czKorb,#czVogel{display:none}
 
@@ -866,10 +866,9 @@ dialog,dialog .in{outline:none}#stage.eve #dateLine{-webkit-backdrop-filter:none
 .tischD summary::after{content:'›';margin-left:8px;transition:transform .15s}.tischD[open] summary::after{transform:rotate(90deg)}.act .czGo{background:none;border:0;padding:0;height:44px}.samS{flex-wrap:wrap;margin-bottom:8px}.samS p{flex:1 1 100%}.samS small{display:block;font-size:var(--s-klein);color:var(--mute)}.samS details{flex:1}.samS details[open]{flex-basis:100%}.samS details summary{font-weight:400;font-size:var(--s-neben)}
 .stufB{display:block;flex:none;width:100%;height:6px;border-radius:var(--e-rund);background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}.stufB i{display:block;height:100%;border-radius:var(--e-rund);background:var(--haupt)}
 /* Tastaturrahmen auf geschnittenen Knöpfen: Papierschnitt bleibt erhalten, Fokus über klaren Rahmen sichtbar */
-:is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:none;background-color:color-mix(in srgb,var(--fokus) 18%,var(--panel))}
-.dlgX:focus-visible,.omX:focus-visible,.ssX:focus-visible,.ztX:focus-visible,.wkPopX:focus-visible,#sheetTog:focus-visible,#weltBtn:focus-visible,#suchBtn:focus-visible,#modeBtn:focus-visible,#modeSplit:focus-within,.chip:focus-visible,.btn:not(.leise):focus-visible,.nbTabs button:focus-visible{outline:none;box-shadow:none;background-color:color-mix(in srgb,var(--fokus) 20%,var(--knopf))}
-#suIn:focus-visible,#bauSuch:focus-visible,.chrRow input:focus-visible,.bauSuch input:focus-visible{outline:none;box-shadow:none;background-color:color-mix(in srgb,var(--fokus) 12%,var(--panel))}
-.kennZeig{clip-path:none!important}
+:is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:none;background-color:color-mix(in srgb,var(--fokus) 26%,var(--panel))}
+.dlgX:focus-visible,.omX:focus-visible,.ssX:focus-visible,.ztX:focus-visible,.wkPopX:focus-visible,#sheetTog:focus-visible,#weltBtn:focus-visible,#suchBtn:focus-visible,#modeBtn:focus-visible,#modeSplit:focus-within,.chip:focus-visible,.btn:not(.leise):focus-visible,.nbTabs button:focus-visible{outline:none;box-shadow:none;background-color:color-mix(in srgb,var(--fokus) 28%,var(--knopf))}
+#suIn:focus-visible,#bauSuch:focus-visible,.chrRow input:focus-visible,.bauSuch input:focus-visible{outline:none;box-shadow:none;background-color:color-mix(in srgb,var(--fokus) 18%,var(--panel))}
 @media (prefers-reduced-transparency:reduce){:root{--flaeche:var(--panel)}}
 body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));clip-path:var(--schnittG)}body.sheetMin .sideTabs,body.cozy.imBeet.sheetMin .sideTabs{padding:6px 8px}
  #czNav{gap:4px}#weltBtn{max-width:calc(100vw - 235px)}
