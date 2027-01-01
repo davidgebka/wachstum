@@ -573,6 +573,7 @@ body.watch #czKorb,body.watch #czVogel,body.watch #seedSheet{display:none!import
 .wkList{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
 .wkCard{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:0;border-radius:0;clip-path:var(--schnitt);background:var(--karte);color:var(--ink);text-align:left;cursor:pointer;min-height:48px}
 .wkCard b{display:block;font-size:var(--s-text)}.wkCard span{display:block;font-size:var(--s-klein);color:var(--mute)}.wkCard.is-act{background:color-mix(in srgb,var(--wp0,var(--panel)) 55%,var(--panel))}.wkCard.sel{outline:none;background:color-mix(in srgb,var(--wahl) 22%,var(--panel))}.wkCard.dim{opacity:.78}
+.sortD{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0 10px}.sortD dt{color:var(--mute)}.sortD dd{margin:0;font-weight:600}
 .dekoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0 16px}
   .nBild { display: block; flex: none; }
   .dekoCard .nBild { width: 76px; height: 66px; }
@@ -1382,11 +1383,11 @@ NEU['ĉ'] = { VBDAUER: [-26, -57, 52, 61], PLAN: [{ n: 'Schmuckkörbchen', a: 12
 NEU.vase = { KRONE: { art: 'huelle', profil: [[0, 0.34], [0.24, 0.66], [0.52, 0.94], [0.76, 1], [0.92, 0.72]], lappen: 5, tiefe: 0.1, breit: 1.05 } };
 NEU.kuppel = { KRONE: { art: 'huelle', profil: [[0, 0.86], [0.16, 1], [0.42, 0.97], [0.7, 0.78], [0.92, 0.46]], lappen: 7, tiefe: 0.06, breit: 1.1, tief: 0.1 } };
 NEU.pfirsich = { OBST: { krone: 'vase', n: 'Pfirsich', baum: 'Pfirsichbaum', pl: 'Pfirsiche', k: 'Pf', bloom: 122, chill: 700, frostMin: -23, leafCol: TOPF.blattgruen, fruitS: 0.05, fruitSy: 1, ykg: 3, sizeK: 0.25, scab: null, mon: 'bluete', wick: null, wf: 0, neigh: 0.7, cut: 'ernte', kc: 0.95 },
-  OSORT: [{ id: 'redhaven', n: 'Redhaven', bl: 0, pl: 2, sf: 1, sc: 0.3, alt: 0.6, m: 0.15, h: 108, hl: 12, lager: 'frisch oder eingekocht', note: 'Seit 1940 der Maßstab für gelbe Pfirsiche, selbstfruchtbar' }, { id: 'belle', n: 'Belle of Georgia', bl: 1, pl: 2, sf: 1, sc: 0.35, alt: 0.6, m: 0.16, h: 121, hl: 10, lager: 'frisch genießen', note: 'Weißes Fleisch, um 1870 in Georgia entstanden' }],
+  OSORT: [{ id: 'redhaven', n: 'Redhaven', bl: 0, pl: 2, sf: 1, sc: 0.3, alt: 0.6, m: 0.15, h: 108, hl: 12, lager: 'frisch oder eingekocht', note: 'Seit 1940 der Maßstab für gelbe Pfirsiche, selbstfruchtbar' }, { id: 'belle', n: 'Belle of Georgia', bl: 1, pl: 2, sf: 1, sc: 0.35, alt: 0.6, m: 0.16, h: 121, hl: 10, lager: 'frisch genießen', note: 'Weißes Fleisch, um 1870 in Georgia entstanden' }, { id: 'reliance', n: 'Reliance', bl: 0, pl: 2, sf: 1, sc: 0.35, alt: 0.6, m: 0.11, h: 100, hl: 12, lager: 'frisch genießen', note: 'Verträgt besonders harten Frost, reift vor Redhaven. Die Früchte bleiben klein' }, { id: 'contender', n: 'Contender', bl: 3, pl: 2, sf: 1, sc: 0.28, alt: 0.6, m: 0.15, h: 122, hl: 12, lager: 'frisch oder eingekocht', note: 'Blüht später und übersteht Kälte gut, reift etwa drei Wochen nach Reliance' }],
   OUL: [{ id: 'lovell', n: 'Lovell-Sämling', w: 'mittelstark', H: 4, R: 2, vig: 1, cap: 130, ff: 3, stem: 0.7, root: 0.9, form: 'Buschbaum', note: 'Übliche Unterlage in den USA, mag durchlässigen Boden' }],
   LAUSK: 0.8, farben: { obst: { col: '@FruchtOrange', unripe: '@FruchtGruen', blos: '@BlueteRosa' } }, PFLBUCH: { l: 'Prunus persica', h: 'China', t: 'Blüht rosa vor dem Laub. In New Yorker Gärten wächst mancher Baum aus einem Kern, den jemand über den Zaun geworfen hat.' } };
 NEU.maulbeere = { OBST: { wild: 1, krone: 'kuppel', n: 'Maulbeere', baum: 'Maulbeerbaum', pl: 'Maulbeeren', k: 'Mb', bloom: 148, chill: 400, frostMin: -28, leafCol: TOPF.maigruen, fruitS: 0.026, fruitSy: 1.5, ykg: 2.6, sizeK: 0.1, scab: null, mon: null, wick: null, wf: 0, neigh: 0.7, cut: 'winter', kc: 0.8 },
-  OSORT: [{ id: 'illinois', n: 'Illinois Everbearing', bl: 0, pl: 2, sf: 1, sc: 0.05, alt: 0.3, m: 0.003, h: 40, hl: 45, lager: 'sofort essen', note: '1947 gefunden, trägt sechs Wochen lang, sehr winterhart' }, { id: 'weiss', n: 'Weiße Maulbeere', bl: 0, pl: 2, sf: 1, sc: 0.05, alt: 0.3, m: 0.002, h: 36, hl: 25, lager: 'sofort essen', note: 'Mild und süß, die Vögel säen sie überall aus' }],
+  OSORT: [{ id: 'illinois', n: 'Illinois Everbearing', bl: 0, pl: 2, sf: 1, sc: 0.05, alt: 0.3, m: 0.003, h: 40, hl: 45, lager: 'sofort essen', note: '1947 gefunden, trägt sechs Wochen lang, sehr winterhart' }, { id: 'weiss', n: 'Weiße Maulbeere', bl: 0, pl: 2, sf: 1, sc: 0.05, alt: 0.3, m: 0.002, h: 36, hl: 25, lager: 'sofort essen', note: 'Mild und süß, die Vögel säen sie überall aus' }, { id: 'wellington', n: 'Wellington', bl: 2, pl: 2, sf: 1, sc: 0.05, alt: 0.3, m: 0.004, h: 46, hl: 28, lager: 'sofort essen', note: 'In Geneva im Staat New York geprüft und für gut befunden: lange schwarze Früchte' }, { id: 'geraldi', n: 'Geraldi Dwarf', bl: 1, pl: 2, sf: 1, sc: 0.05, alt: 0.3, m: 0.0045, h: 44, hl: 28, lager: 'sofort essen', note: 'Wächst gedrungen, große schwarze Früchte mit etwas Säure' }],
   OUL: [{ id: 'saemling', n: 'Sämling', w: 'stark', H: 5, R: 2.4, vig: 1.2, cap: 160, ff: 4, stem: 0.9, root: 1.3, form: 'Halbstamm', note: 'Robust, wächst auch in Schutt' }],
   LAUSK: 0.2, farben: { obst: { col: '@Wein.d', unripe: '@R.l', blos: '@LaubJung' } }, PFLBUCH: { l: 'Morus alba × rubra', h: 'Nordamerika und Asien', t: 'In New York wächst sie von selbst auf Brachen. Im Juni sind die Gehwege darunter violett und die Kinder auch.' } };
 NEU.goetterbaum = { WALD: { n: 'Götterbaum', rate: 0.8, max: 18, breit: 0.3, stamm: 0.38, dicht: 0.7, wurzel: 1.2, laub: [122, 292], streu: 0, farbe: 'waldgruen', herbst: 'ocker', t: 'Wächst aus jeder Mauerritze und braucht keine Pflege. Der Baum aus dem Roman „Ein Baum wächst in Brooklyn“.' } };
@@ -1954,11 +1955,11 @@ NEU['ć'] = { VBDAUER: [-26, -48, 52, 52], PLAN: [{ n: 'Studentenblume', a: 180,
   TOPV: (o) => { const m = mk(); for (let q = 0; q < 14; q++) { const e = pol(q * 26, 4); m.L(q % 2 ? 'leaf' : 'leaf2', e[0], e[1], q * 26, 9, 2.4); } if (o.fl) [[-6, -4], [5, -6], [6, 5], [-4, 6]].forEach(([x, y]) => { m.F('flower2', petals(x, y, 5.4, 12)); m.F('flower', petals(x, y, 3.4, 9)); }); return m.s; } };
 
 NEU.avocado = { OBST: { krone: 'glocke', n: 'Avocado', baum: 'Avocadobaum', pl: 'Avocados', k: 'Av', bloom: 60, chill: 0, triebAb: 40, frostMin: -4, evergreen: true, leafCol: TOPF.waldgruen, fruitS: 0.045, fruitSy: 1.35, ykg: 2.6, sizeK: 0.15, scab: null, mon: null, wick: null, wf: 0, neigh: 0.8, cut: 'ernte', kc: 0.85 },
-  OSORT: [{ id: 'criollo', n: 'Bergavocado', bl: 0, pl: 2, sf: 0.6, sc: 0.1, alt: 1.2, m: 0.12, h: 215, hl: 45, lager: 'ein paar Tage nachreifen lassen', note: 'Kleine schwarze Früchte aus dem Hochland, die dünne Schale isst man mit. Sie duftet nach Anis' }],
+  OSORT: [{ id: 'criollo', n: 'Bergavocado', bl: 0, pl: 2, sf: 0.6, sc: 0.1, alt: 1.2, m: 0.12, h: 215, hl: 45, lager: 'ein paar Tage nachreifen lassen', note: 'Kleine schwarze Früchte aus dem Hochland, die dünne Schale isst man mit. Sie duftet nach Anis' }, { id: 'tlacazol', n: 'Tlacazolahuacatl', bl: 2, pl: 2, sf: 0.6, sc: 0.1, alt: 1.3, m: 0.24, h: 228, hl: 40, lager: 'ein paar Tage nachreifen lassen', note: 'Im Florentiner Codex die Sorte mit den großen Früchten' }, { id: 'quil', n: 'Quilahuacatl', bl: -2, pl: 2, sf: 0.6, sc: 0.1, alt: 1.1, m: 0.09, h: 205, hl: 40, lager: 'ein paar Tage nachreifen lassen', note: 'Klein und grün. Im Florentiner Codex die Avocado der Vornehmen' }],
   OUL: [{ id: 'saemling', n: 'Sämling', w: 'stark', H: 5, R: 2.1, vig: 1, cap: 110, ff: 5, stem: 0.9, root: 0.8, form: 'Halbstamm', note: 'Aus dem Kern gezogen. Verträgt keine nassen Füße, darum ans Ufer und nicht auf die Streifen' }],
   LAUSK: 0.2, farben: { obst: { col: '@Wein.d', unripe: '@Laub', blos: '@LaubJung' } }, PFLBUCH: { l: 'Persea americana var. drymifolia', h: 'Mexiko', t: 'Auf Nahuatl ahuacatl. Die Bäume standen in den Bergdörfern rund um das Hochtal, die Früchte kamen auf den Markt. Ein Baum aus dem Kern braucht viele Jahre bis zur ersten Ernte.' } };
 NEU.capulin = { OBST: { krone: 'luftig', n: 'Kapulinkirsche', baum: 'Kapulinbaum', pl: 'Kapulinkirschen', k: 'Kp', bloom: 50, chill: 150, frostMin: -8, leafCol: TOPF.maigruen, fruitS: 0.024, fruitSy: 1, ykg: 1.6, sizeK: 0.1, scab: null, mon: null, wick: null, wf: 0, neigh: 0.8, cut: 'ernte', kc: 0.8 },
-  OSORT: [{ id: 'capulin', n: 'Capulín', bl: 0, pl: 2, sf: 0.7, sc: 0.1, alt: 0.6, m: 0.004, h: 100, hl: 40, lager: 'frisch oder getrocknet', note: 'Kleine, fast schwarze Kirschen, reif zu Beginn der Regenzeit' }],
+  OSORT: [{ id: 'capulin', n: 'Capulín', bl: 0, pl: 2, sf: 0.7, sc: 0.1, alt: 0.6, m: 0.004, h: 100, hl: 40, lager: 'frisch oder getrocknet', note: 'Kleine, fast schwarze Kirschen, reif zu Beginn der Regenzeit' }, { id: 'xitoma', n: 'Xitomacapolin', bl: 3, pl: 2, sf: 0.7, sc: 0.12, alt: 0.7, m: 0.006, h: 110, hl: 30, lager: 'frisch essen', note: 'Der Name meint eine Kirsche wie eine kleine Tomate. Mehr als der Name ist kaum überliefert' }, { id: 'elo', n: 'Elocapolin', bl: -4, pl: 2, sf: 0.7, sc: 0.1, alt: 0.6, m: 0.005, h: 94, hl: 34, lager: 'frisch oder getrocknet', note: 'Benannt nach dem frischen Maiskolben. Auch hier blieb vor allem der Name' }],
   OUL: [{ id: 'saemling', n: 'Sämling', w: 'mittelstark', H: 4.6, R: 1.9, vig: 1.1, cap: 110, ff: 4, stem: 0.9, root: 0.9, form: 'Halbstamm', note: 'Wächst leicht aus dem Kern und schnell' }],
   LAUSK: 0.6, farben: { obst: { col: '@Wein.d', unripe: '@R.l', blos: '@Weiss' } }, PFLBUCH: { l: 'Prunus serotina subsp. capuli', h: 'Mexiko', t: 'Auf Nahuatl capolin. Die Kirsche des Hochlands blüht weiß in langen Trauben. Man isst sie frisch oder trocknet sie und mischt sie in Tamales.' } };
 
@@ -10333,7 +10334,10 @@ const OSORT = kat('OSORT', {
     { id: 'berlepsch', n: 'Berlepsch', bl: 0, pl: 2, sf: 0, sc: 0.55, alt: 1.1, m: 0.14, h: 158, hl: 14, lager: mj('bis März'), note: 'aromatisch, viel Vitamin C, alte Sorte aus dem Rheinland' },
     { id: 'bohnapfel', n: 'Rheinischer Bohnapfel', bl: 1, pl: 3, sf: 0, sc: 0.25, alt: 1.2, m: 0.13, h: 170, hl: 18, lager: mj('bis Mai'), note: 'sehr robuster Streuobst-Klassiker, hält bis ins Frühjahr' },
     { id: 'fuji', n: 'Fuji', bl: 2, pl: 2, sf: 0, sc: 0.5, alt: 1.0, m: 0.2, h: 176, hl: 16, lager: mj('bis April'), note: 'sehr süß, knackig und lagerfähig (Japan)' },
-    { id: 'mcintosh', n: 'McIntosh', bl: -1, pl: 2, sf: 0, sc: 0.7, alt: 1.0, m: 0.16, h: 136, hl: 12, lager: mj('bis Januar'), note: 'klassische Sorte aus dem Nordosten Amerikas' }
+    { id: 'mcintosh', n: 'McIntosh', bl: -1, pl: 2, sf: 0, sc: 0.7, alt: 1.0, m: 0.16, h: 136, hl: 12, lager: mj('bis Januar'), note: 'klassische Sorte aus dem Nordosten Amerikas' },
+    { id: 'liberty', n: 'Liberty', bl: 0, pl: 2, sf: 0, sc: 0.05, alt: 1.0, m: 0.15, h: 142, hl: 14, lager: mj('bis Januar'), note: 'aus der Versuchsstation Geneva im Staat New York: bekam dort in 22 Jahren keinen Schorf' },
+    { id: 'newtown', n: 'Newtown Pippin', bl: 1, pl: 2, sf: 0, sc: 0.55, alt: 1.1, m: 0.17, h: 172, hl: 14, lager: mj('bis März'), note: 'seit dem frühen 18. Jahrhundert aus Newtown, heute Queens. Spät reif, wird im Lager erst richtig gut' },
+    { id: 'tsugaru', n: 'Tsugaru (つがる)', bl: 0, pl: 2, sf: 0, sc: 0.5, alt: 0.95, m: 0.19, h: 124, hl: 12, lager: mj('bis Oktober'), note: 'der frühe Apfel aus Aomori: süß und saftig, hält aber nur etwa einen Monat' }
   ],
   birne: [
     { id: 'williams', n: 'Williams Christ', bl: 0, pl: 2, sf: 0, sc: 0.5, alt: 1.0, m: 0.19, h: 118, hl: 10, lager: 'kaum lagerfähig', q: false, note: 'saftig und würzig. Auf Quitte nur mit Zwischenveredlung' },
@@ -10347,7 +10351,9 @@ const OSORT = kat('OSORT', {
     { id: 'morellenfeuer', n: 'Morellenfeuer', bl: 0, pl: 2, sf: 1, sc: 0.45, alt: 0.6, m: 0.006, h: 80, hl: 12, lager: 'frisch oder eingekocht', note: 'selbstfruchtbar, weniger anfällig für Monilia als die Schattenmorelle' },
     { id: 'schattenmorelle', n: 'Schattenmorelle', bl: 2, pl: 2, sf: 1, sc: 1.0, alt: 0.6, m: 0.005, h: 86, hl: 14, lager: 'frisch oder eingekocht', note: 'selbstfruchtbar, sehr anfällig für Monilia-Spitzendürre' },
     { id: 'koeroeser', n: 'Köröser Weichsel', bl: -1, pl: 2, sf: 0.2, sc: 0.5, alt: 0.7, m: 0.007, h: 78, hl: 12, lager: 'frisch oder als Saft', note: 'großfruchtig und sehr aromatisch, braucht Bestäuber' },
-    { id: 'achat', n: 'Achat', bl: -2, pl: 2, sf: 1, sc: 0.18, alt: 0.55, m: 0.0065, h: 72, hl: 12, lager: 'frisch oder eingekocht', note: 'sehr robust gegen Monilia, frühe Ernte' }
+    { id: 'achat', n: 'Achat', bl: -2, pl: 2, sf: 1, sc: 0.18, alt: 0.55, m: 0.0065, h: 72, hl: 12, lager: 'frisch oder eingekocht', note: 'sehr robust gegen Monilia, frühe Ernte' },
+    { id: 'safir', n: 'Safir', bl: 1, pl: 2, sf: 1, sc: 0.25, alt: 0.6, m: 0.006, h: 84, hl: 12, lager: 'frisch oder eingekocht', note: 'als Ersatz für die Schattenmorelle gezüchtet: reift fast so spät, bekommt viel seltener Monilia' },
+    { id: 'traubige', n: 'Ungarische Traubige', bl: 0, pl: 2, sf: 0.6, sc: 0.2, alt: 0.6, m: 0.006, h: 76, hl: 12, lager: 'frisch oder als Saft', note: 'reift früh, wenig Spitzendürre. Nur zum Teil selbstfruchtbar, eine zweite Sorte hilft' }
   ],
   zwetschge: [
     { id: 'hauszwetschge', n: 'Hauszwetschge', bl: 0, pl: 2, sf: 1, sc: 0.6, alt: 1.1, m: 0.03, h: 148, hl: 18, lager: 'zum Backen und Trocknen', note: 'selbstfruchtbar, die klassische Kuchenzwetschge' },
@@ -10366,25 +10372,33 @@ const OSORT = kat('OSORT', {
   feige: [
     { id: 'dottato', n: 'Dottato', bl: 0, pl: 2, sf: 1, sc: 0.15, alt: 0.7, m: 0.05, h: 112, hl: 30, lager: 'frisch oder getrocknet', note: 'honigsüß, hellgrüne Schale, verträgt Trockenheit auf der Terrasse' },
     { id: 'brogiotto', n: 'Brogiotto Nero', bl: 2, pl: 2, sf: 1, sc: 0.2, alt: 0.75, m: 0.055, h: 122, hl: 28, lager: 'frisch genießen', note: 'dunkelviolette, sehr aromatische Herbstfeige aus Ligurien' },
-    { id: 'brownturkey', n: 'Brown Turkey', bl: -1, pl: 2, sf: 1, sc: 0.15, alt: 0.7, m: 0.048, h: 108, hl: 28, lager: 'frisch genießen', note: 'kühltolerant, trägt auch in raueren Lagen zuverlässig' }
+    { id: 'brownturkey', n: 'Brown Turkey', bl: -1, pl: 2, sf: 1, sc: 0.15, alt: 0.7, m: 0.048, h: 108, hl: 28, lager: 'frisch genießen', note: 'kühltolerant, trägt auch in raueren Lagen zuverlässig' },
+    { id: 'gentile', n: 'Gentile Bianco', bl: -2, pl: 2, sf: 1, sc: 0.18, alt: 0.7, m: 0.06, h: 104, hl: 22, lager: 'frisch genießen', note: 'die helle Feige aus Genua, reift vor der Dottato' }
   ],
   zitrone: [
     { id: 'sfusato', n: 'Sfusato (Limone)', bl: 0, pl: 2, sf: 1, sc: 0.25, alt: 0.5, m: 0.14, h: 185, hl: 55, lager: 'lange am Baum', note: 'längliche, dicke, duftende Schale — frostempfindlich ab 0 °C' },
     { id: 'chinotto', n: 'Chinotto di Savona', bl: 3, pl: 2, sf: 1, sc: 0.2, alt: 0.5, m: 0.055, h: 195, hl: 60, lager: 'kandiert oder eingelegt', note: 'ligurische Spezialität: kleine herb-aromatische Bitterorange' },
-    { id: 'meyer', n: 'Meyer', bl: -2, pl: 2, sf: 1, sc: 0.18, alt: 0.45, m: 0.12, h: 170, hl: 50, lager: 'lange am Baum', note: 'kompakt, etwas milder und kältetoleranter' }
+    { id: 'meyer', n: 'Meyer', bl: -2, pl: 2, sf: 1, sc: 0.18, alt: 0.45, m: 0.12, h: 170, hl: 50, lager: 'lange am Baum', note: 'kompakt, etwas milder und kältetoleranter' },
+    { id: 'femminello', n: 'Femminello', bl: 0, pl: 2, sf: 1, sc: 0.45, alt: 0.35, m: 0.11, h: 165, hl: 95, lager: 'lange am Baum', note: 'blüht und trägt fast das ganze Jahr. Anfällig für die Welkekrankheit Mal secco' },
+    { id: 'monachello', n: 'Monachello', bl: -4, pl: 2, sf: 1, sc: 0.05, alt: 0.7, m: 0.1, h: 158, hl: 45, lager: 'lange am Baum', note: 'widersteht der Welkekrankheit Mal secco, trägt dafür weniger' }
   ],
   kaki: [
     { id: 'hiratanenashi', n: 'Hiratanenashi (渋柿)', bl: 0, pl: 2, sf: 1, sc: 0.15, alt: 0.85, m: 0.16, h: 162, hl: 28, lager: 'getrocknet als Hoshigaki', note: 'klassische herbe Kaki für Hoshigaki unterm Dachüberstand' },
     { id: 'fuyu', n: 'Fuyū (富有柿)', bl: 2, pl: 2, sf: 0.8, sc: 0.15, alt: 0.8, m: 0.21, h: 168, hl: 26, lager: 'frisch oder kühl gelagert', note: 'süße, knackige Kaki zum Direktessen' },
-    { id: 'aizu', n: 'Aizu Mishirazu (会津身不知)', bl: 1, pl: 2, sf: 1, sc: 0.15, alt: 0.8, m: 0.18, h: 165, hl: 28, lager: 'nachgereift oder getrocknet', note: 'traditionelle Tōhoku-Sorte aus Aizu' }
+    { id: 'aizu', n: 'Aizu Mishirazu (会津身不知)', bl: 1, pl: 2, sf: 1, sc: 0.15, alt: 0.8, m: 0.18, h: 165, hl: 28, lager: 'nachgereift oder getrocknet', note: 'traditionelle Tōhoku-Sorte aus Aizu' },
+    { id: 'jiro', n: 'Jirō (次郎)', bl: 0, pl: 2, sf: 0.9, sc: 0.18, alt: 0.8, m: 0.22, h: 158, hl: 24, lager: 'frisch essen', note: 'eckige, süße Kaki, knackig wie ein Apfel, etwas vor der Fuyū reif' },
+    { id: 'saijo', n: 'Saijō (西条)', bl: 1, pl: 2, sf: 1, sc: 0.15, alt: 0.9, m: 0.13, h: 160, hl: 24, lager: 'getrocknet oder entherbt', note: 'schmal und spitz. Ganz herb, bis man sie trocknet oder entherbt, danach besonders süß' }
   ],
   yuzu: [
     { id: 'kitou', n: 'Kitō-Yuzu (木頭柚子)', bl: 0, pl: 2, sf: 1, sc: 0.15, alt: 0.65, m: 0.11, h: 180, hl: 48, lager: 'lange am Baum', note: 'aromatische, kältetolerante japanische Zitrusfrucht' },
-    { id: 'hanayu', n: 'Hanayu (花柚子)', bl: -2, pl: 2, sf: 1, sc: 0.12, alt: 0.55, m: 0.055, h: 160, hl: 42, lager: 'Schale und Saft', note: 'kompakter Busch, trägt früh und reichlich' }
+    { id: 'hanayu', n: 'Hanayu (花柚子)', bl: -2, pl: 2, sf: 1, sc: 0.12, alt: 0.55, m: 0.055, h: 160, hl: 42, lager: 'Schale und Saft', note: 'kompakter Busch, trägt früh und reichlich' },
+    { id: 'tadanishiki', n: 'Tadanishiki (多田錦)', bl: 1, pl: 2, sf: 1, sc: 0.15, alt: 0.6, m: 0.09, h: 172, hl: 42, lager: 'Saft und Schale', note: 'fast ohne Kerne, aus Tokushima. Kleiner als die Kitō-Yuzu' }
   ],
   ume: [
     { id: 'nanko', n: 'Nankō-Ume (南高梅)', bl: 0, pl: 2, sf: 0.5, sc: 0.25, alt: 0.8, m: 0.032, h: 98, hl: 22, lager: 'eingelegt als Umeboshi', note: 'weiche, fruchtige Ume für klassische Umeboshi' },
-    { id: 'shirokaga', n: 'Shirokaga (白加賀)', bl: -4, pl: 2, sf: 0.6, sc: 0.2, alt: 0.75, m: 0.03, h: 94, hl: 20, lager: 'Umeboshi oder Sirup', note: 'robuste Sorte aus Ostjapan, duftende weiße Vorfrühlingsblüte' }
+    { id: 'shirokaga', n: 'Shirokaga (白加賀)', bl: -4, pl: 2, sf: 0.6, sc: 0.2, alt: 0.75, m: 0.03, h: 94, hl: 20, lager: 'Umeboshi oder Sirup', note: 'robuste Sorte aus Ostjapan, duftende weiße Vorfrühlingsblüte' },
+    { id: 'bungo', n: 'Bungo (豊後)', bl: 7, pl: 2, sf: 0.08, sc: 0.3, alt: 0.85, m: 0.05, h: 108, hl: 18, lager: 'Umeboshi, Sirup oder Wein', note: 'Kreuzung mit der Aprikose: große Früchte, verträgt Kälte und blüht spät. Braucht eine zweite Sorte' },
+    { id: 'koume', n: 'Ryūkyō-Koume (竜峡小梅)', bl: -3, pl: 2, sf: 0.6, sc: 0.2, alt: 0.7, m: 0.005, h: 80, hl: 16, lager: 'knackig eingelegt', note: 'winzige Früchte, sehr früh reif' }
   ]
 });
 const OUL = kat('OUL', {
@@ -24390,6 +24404,13 @@ const treePlaceGo = () => {
   if (id) { const t = treeById(id); toast('Gepflanzt: ' + treeName(t)); if (isCozy()) figDo(treeSpot(t), 'kneel', null, null, 'plant'); }
 };
 const czUl = (k) => OUL[k].slice().sort((a, b) => a.H - b.H).find((u) => u.H >= 3) || OUL[k][0];
+const sorteReif = (() => { const M = {}; return (art, v) => { const k = art + v + st.year + GARD.loc; if (k in M) return M[k]; try { const s = newTreeState(v); s.age = 12; s.G.forEach((g) => { g.L = 1.5; g.bud = 1; g.v = v; }); const r = treeYear({ id: 'O999', art, v, ul: OUL[art][0].id, x: 0, z: 0, py: st.year - 12, s }, { y: st.year, wx: WX, wxp: wxYear(st.year - 1, GARD.loc), ev: [], donors: [] }); M[k] = Math.round(r.grp[1].hw[0]); } catch (e) { M[k] = null; } return M[k]; }; })();
+const sorteZeilen = (art, id) => {
+  const v = sortOf(art, id), sp = OBST[art], krank = sp.scab ? 'Schorf' : sp.mon ? 'Monilia' : '', r = sorteReif(art, id), L = [];
+  if (r) L.push(['Reif', 'etwa ab ' + fmt(r)]); if (v.lager) L.push(['Hält', v.lager]);
+  if (krank) L.push([krank, v.sc < 0.2 ? 'fast nie' : v.sc < 0.4 ? 'selten' : v.sc < 0.7 ? 'manchmal' : 'oft']);
+  L.push(['Befruchter', v.pl === 3 && sp.polArt !== 'partheno' ? 'braucht zwei andere Sorten' : sp.polArt === 'partheno' || v.sf >= 0.8 ? 'trägt allein' : v.sf >= 0.4 ? 'eine zweite Sorte hilft' : 'braucht eine zweite Sorte']); return L;
+};
 const treeChoose = () => {
   if (!baumArten().length) return;
   const cz = isCozy();
@@ -24402,6 +24423,7 @@ const treeChoose = () => {
       + '<div class="fld"><span>Obstart</span><div class="cseg" id="tcArt" role="group" aria-label="Obstart">' + baumArten().map((k) => '<button data-art="' + k + '" aria-pressed="' + (k === pArt) + '">' + esc(OBST[k].baum) + '</button>').join('') + '</div></div>'
       + '<label class="fld"><span>Sorte</span><select id="tcV">' + vs.map((x) => '<option value="' + x.id + '"' + (x.id === pV ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>'
       + (cz ? '' : '<label class="fld"><span>Unterlage</span><select id="tcUl">' + us.map((x) => '<option value="' + x.id + '"' + (x.id === pUl ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>')
+      + '<dl class="sortD">' + sorteZeilen(pArt, pV).map(([k, x]) => '<dt>' + k + '</dt><dd>' + esc(x) + '</dd>').join('') + '</dl>'
       + '<div class="note">' + esc([sortOf(pArt, pV).note, cz ? '' : u.note].filter(Boolean).map((x) => x.charAt(0).toUpperCase() + x.slice(1).replace(/[.\s]*$/, '.')).join(' ')) + ' Wird etwa ' + m1t(u.H) + ' m hoch und ' + m1t(2 * u.R) + ' m breit.</div>'
       + '<button class="btn" id="treeGo"' + (spot ? '' : ' disabled') + '>' + (spot ? 'Platz wählen' : 'Kein Platz mehr frei') + '</button>' + (spot ? '' : '<div class="note">' + esc(baumVoll(pArt, pUl)) + '</div>'),
     (el) => {

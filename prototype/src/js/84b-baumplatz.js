@@ -102,6 +102,14 @@ const treePlaceGo = () => {
 // Ein Auswahldialog für alle Wege (C6): Schuppenmenü, Gartenkarte (Gärtnern), Panelknopf (Planen) und Garten bearbeiten.
 // Obstart und Sorte; in Planen zusätzlich die Unterlage. Gärtnern nimmt die Unterlage nach der Regel czUl (schwächste ab 3 m). Danach die Platzwahl.
 const czUl = (k) => OUL[k].slice().sort((a, b) => a.H - b.H).find((u) => u.H >= 3) || OUL[k][0];
+// Worin sich die Sorten unterscheiden (L5): wann reif, wie lange haltbar, wie krank, braucht sie eine zweite. Reife: ein gedachter erwachsener Baum in diesem Jahr
+const sorteReif = (() => { const M = {}; return (art, v) => { const k = art + v + st.year + GARD.loc; if (k in M) return M[k]; try { const s = newTreeState(v); s.age = 12; s.G.forEach((g) => { g.L = 1.5; g.bud = 1; g.v = v; }); const r = treeYear({ id: 'O999', art, v, ul: OUL[art][0].id, x: 0, z: 0, py: st.year - 12, s }, { y: st.year, wx: WX, wxp: wxYear(st.year - 1, GARD.loc), ev: [], donors: [] }); M[k] = Math.round(r.grp[1].hw[0]); } catch (e) { M[k] = null; } return M[k]; }; })();
+const sorteZeilen = (art, id) => {
+  const v = sortOf(art, id), sp = OBST[art], krank = sp.scab ? 'Schorf' : sp.mon ? 'Monilia' : '', r = sorteReif(art, id), L = [];
+  if (r) L.push(['Reif', 'etwa ab ' + fmt(r)]); if (v.lager) L.push(['Hält', v.lager]);
+  if (krank) L.push([krank, v.sc < 0.2 ? 'fast nie' : v.sc < 0.4 ? 'selten' : v.sc < 0.7 ? 'manchmal' : 'oft']);
+  L.push(['Befruchter', v.pl === 3 && sp.polArt !== 'partheno' ? 'braucht zwei andere Sorten' : sp.polArt === 'partheno' || v.sf >= 0.8 ? 'trägt allein' : v.sf >= 0.4 ? 'eine zweite Sorte hilft' : 'braucht eine zweite Sorte']); return L;
+};
 const treeChoose = () => {
   if (!baumArten().length) return;
   const cz = isCozy();
@@ -114,6 +122,7 @@ const treeChoose = () => {
       + '<div class="fld"><span>Obstart</span><div class="cseg" id="tcArt" role="group" aria-label="Obstart">' + baumArten().map((k) => '<button data-art="' + k + '" aria-pressed="' + (k === pArt) + '">' + esc(OBST[k].baum) + '</button>').join('') + '</div></div>'
       + '<label class="fld"><span>Sorte</span><select id="tcV">' + vs.map((x) => '<option value="' + x.id + '"' + (x.id === pV ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>'
       + (cz ? '' : '<label class="fld"><span>Unterlage</span><select id="tcUl">' + us.map((x) => '<option value="' + x.id + '"' + (x.id === pUl ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>')
+      + '<dl class="sortD">' + sorteZeilen(pArt, pV).map(([k, x]) => '<dt>' + k + '</dt><dd>' + esc(x) + '</dd>').join('') + '</dl>'
       + '<div class="note">' + esc([sortOf(pArt, pV).note, cz ? '' : u.note].filter(Boolean).map((x) => x.charAt(0).toUpperCase() + x.slice(1).replace(/[.\s]*$/, '.')).join(' ')) + ' Wird etwa ' + m1t(u.H) + ' m hoch und ' + m1t(2 * u.R) + ' m breit.</div>'
       + '<button class="btn" id="treeGo"' + (spot ? '' : ' disabled') + '>' + (spot ? 'Platz wählen' : 'Kein Platz mehr frei') + '</button>' + (spot ? '' : '<div class="note">' + esc(baumVoll(pArt, pUl)) + '</div>'),
     (el) => {

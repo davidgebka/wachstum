@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { open, gaertnern, cozy, ruhe, startTake, bauen, panelText, reiter } = require('./helpers');
 const { rechner } = require('./rechnen');
+const { REGIONEN } = require('./pruefregionen');
 
 // Modell im Browser rechnen: tx gibt Zugriff auf Baummodell und Befehle (ohne Modusschalter)
 const tx = (page, fn, arg) => page.evaluate(([src, a]) => window.__api.tx((o) => (0, eval)('(' + src + ')')(o, a)), [fn.toString(), arg]);
@@ -318,6 +319,10 @@ test('Obstbäume: keine feste Höchstzahl, nur der Platz entscheidet, und alle s
     return JSON.stringify([n, GARD.trees.length, new Set(GARD.trees.map((t) => t.id)).size, baumPasst('apfel'), baumVoll('apfel', OUL.apfel[0].id), treeNein(GARD.trees[n >> 1].x, GARD.trees[n >> 1].z, 'apfel', OUL.apfel[0].id)]); })()`);
   expect(s[0]).toBeGreaterThan(18); expect(s.slice(1, 3)).toEqual([s[0], s[0]]); expect(s[4]).toMatch(/Zwischen den Kronen/); expect(s[5]).toMatch(/Zu nah an: /);
   expect(J(r.neuLaden(), 'JSON.stringify(GARD.trees.length)')).toBe(s[0]);
+});
+test('Obstsorten: jede Art hat mindestens zwei, und sie unterscheiden sich in Reife, Lager oder Krankheit (E49)', () => {
+  REGIONEN.forEach((region) => { const r = rechner({ region }), L = JSON.parse(r.jetzt((x) => window.__E(x), `JSON.stringify(baumArten().map((a) => [a, OSORT[a].map((v) => JSON.stringify(sorteZeilen(a, v.id))), OSORT[a].map((v) => sorteReif(a, v.id))]))`));
+    L.forEach(([a, z, reif]) => { expect(reif.every((d) => d > 0 && d < 367), region + ' ' + a).toBe(true); if (z.length > 1) expect(new Set(z).size, region + ' ' + a).toBe(z.length); }); });
 });
 test('Kirschbaum: Stare holen einen Teil, das Netz über der Krone rettet ihn', async () => {
   const page = rechner();

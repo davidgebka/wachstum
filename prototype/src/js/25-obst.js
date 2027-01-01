@@ -33,7 +33,10 @@ const OSORT = kat('OSORT', {
     { id: 'berlepsch', n: 'Berlepsch', bl: 0, pl: 2, sf: 0, sc: 0.55, alt: 1.1, m: 0.14, h: 158, hl: 14, lager: mj('bis März'), note: 'aromatisch, viel Vitamin C, alte Sorte aus dem Rheinland' },
     { id: 'bohnapfel', n: 'Rheinischer Bohnapfel', bl: 1, pl: 3, sf: 0, sc: 0.25, alt: 1.2, m: 0.13, h: 170, hl: 18, lager: mj('bis Mai'), note: 'sehr robuster Streuobst-Klassiker, hält bis ins Frühjahr' },
     { id: 'fuji', n: 'Fuji', bl: 2, pl: 2, sf: 0, sc: 0.5, alt: 1.0, m: 0.2, h: 176, hl: 16, lager: mj('bis April'), note: 'sehr süß, knackig und lagerfähig (Japan)' },
-    { id: 'mcintosh', n: 'McIntosh', bl: -1, pl: 2, sf: 0, sc: 0.7, alt: 1.0, m: 0.16, h: 136, hl: 12, lager: mj('bis Januar'), note: 'klassische Sorte aus dem Nordosten Amerikas' }
+    { id: 'mcintosh', n: 'McIntosh', bl: -1, pl: 2, sf: 0, sc: 0.7, alt: 1.0, m: 0.16, h: 136, hl: 12, lager: mj('bis Januar'), note: 'klassische Sorte aus dem Nordosten Amerikas' },
+    { id: 'liberty', n: 'Liberty', bl: 0, pl: 2, sf: 0, sc: 0.05, alt: 1.0, m: 0.15, h: 142, hl: 14, lager: mj('bis Januar'), note: 'aus der Versuchsstation Geneva im Staat New York: bekam dort in 22 Jahren keinen Schorf' },
+    { id: 'newtown', n: 'Newtown Pippin', bl: 1, pl: 2, sf: 0, sc: 0.55, alt: 1.1, m: 0.17, h: 172, hl: 14, lager: mj('bis März'), note: 'seit dem frühen 18. Jahrhundert aus Newtown, heute Queens. Spät reif, wird im Lager erst richtig gut' },
+    { id: 'tsugaru', n: 'Tsugaru (つがる)', bl: 0, pl: 2, sf: 0, sc: 0.5, alt: 0.95, m: 0.19, h: 124, hl: 12, lager: mj('bis Oktober'), note: 'der frühe Apfel aus Aomori: süß und saftig, hält aber nur etwa einen Monat' }
   ],
   birne: [
     { id: 'williams', n: 'Williams Christ', bl: 0, pl: 2, sf: 0, sc: 0.5, alt: 1.0, m: 0.19, h: 118, hl: 10, lager: 'kaum lagerfähig', q: false, note: 'saftig und würzig. Auf Quitte nur mit Zwischenveredlung' },
@@ -47,7 +50,9 @@ const OSORT = kat('OSORT', {
     { id: 'morellenfeuer', n: 'Morellenfeuer', bl: 0, pl: 2, sf: 1, sc: 0.45, alt: 0.6, m: 0.006, h: 80, hl: 12, lager: 'frisch oder eingekocht', note: 'selbstfruchtbar, weniger anfällig für Monilia als die Schattenmorelle' },
     { id: 'schattenmorelle', n: 'Schattenmorelle', bl: 2, pl: 2, sf: 1, sc: 1.0, alt: 0.6, m: 0.005, h: 86, hl: 14, lager: 'frisch oder eingekocht', note: 'selbstfruchtbar, sehr anfällig für Monilia-Spitzendürre' },
     { id: 'koeroeser', n: 'Köröser Weichsel', bl: -1, pl: 2, sf: 0.2, sc: 0.5, alt: 0.7, m: 0.007, h: 78, hl: 12, lager: 'frisch oder als Saft', note: 'großfruchtig und sehr aromatisch, braucht Bestäuber' },
-    { id: 'achat', n: 'Achat', bl: -2, pl: 2, sf: 1, sc: 0.18, alt: 0.55, m: 0.0065, h: 72, hl: 12, lager: 'frisch oder eingekocht', note: 'sehr robust gegen Monilia, frühe Ernte' }
+    { id: 'achat', n: 'Achat', bl: -2, pl: 2, sf: 1, sc: 0.18, alt: 0.55, m: 0.0065, h: 72, hl: 12, lager: 'frisch oder eingekocht', note: 'sehr robust gegen Monilia, frühe Ernte' },
+    { id: 'safir', n: 'Safir', bl: 1, pl: 2, sf: 1, sc: 0.25, alt: 0.6, m: 0.006, h: 84, hl: 12, lager: 'frisch oder eingekocht', note: 'als Ersatz für die Schattenmorelle gezüchtet: reift fast so spät, bekommt viel seltener Monilia' },
+    { id: 'traubige', n: 'Ungarische Traubige', bl: 0, pl: 2, sf: 0.6, sc: 0.2, alt: 0.6, m: 0.006, h: 76, hl: 12, lager: 'frisch oder als Saft', note: 'reift früh, wenig Spitzendürre. Nur zum Teil selbstfruchtbar, eine zweite Sorte hilft' }
   ],
   zwetschge: [
     { id: 'hauszwetschge', n: 'Hauszwetschge', bl: 0, pl: 2, sf: 1, sc: 0.6, alt: 1.1, m: 0.03, h: 148, hl: 18, lager: 'zum Backen und Trocknen', note: 'selbstfruchtbar, die klassische Kuchenzwetschge' },
@@ -66,25 +71,33 @@ const OSORT = kat('OSORT', {
   feige: [
     { id: 'dottato', n: 'Dottato', bl: 0, pl: 2, sf: 1, sc: 0.15, alt: 0.7, m: 0.05, h: 112, hl: 30, lager: 'frisch oder getrocknet', note: 'honigsüß, hellgrüne Schale, verträgt Trockenheit auf der Terrasse' },
     { id: 'brogiotto', n: 'Brogiotto Nero', bl: 2, pl: 2, sf: 1, sc: 0.2, alt: 0.75, m: 0.055, h: 122, hl: 28, lager: 'frisch genießen', note: 'dunkelviolette, sehr aromatische Herbstfeige aus Ligurien' },
-    { id: 'brownturkey', n: 'Brown Turkey', bl: -1, pl: 2, sf: 1, sc: 0.15, alt: 0.7, m: 0.048, h: 108, hl: 28, lager: 'frisch genießen', note: 'kühltolerant, trägt auch in raueren Lagen zuverlässig' }
+    { id: 'brownturkey', n: 'Brown Turkey', bl: -1, pl: 2, sf: 1, sc: 0.15, alt: 0.7, m: 0.048, h: 108, hl: 28, lager: 'frisch genießen', note: 'kühltolerant, trägt auch in raueren Lagen zuverlässig' },
+    { id: 'gentile', n: 'Gentile Bianco', bl: -2, pl: 2, sf: 1, sc: 0.18, alt: 0.7, m: 0.06, h: 104, hl: 22, lager: 'frisch genießen', note: 'die helle Feige aus Genua, reift vor der Dottato' }
   ],
   zitrone: [
     { id: 'sfusato', n: 'Sfusato (Limone)', bl: 0, pl: 2, sf: 1, sc: 0.25, alt: 0.5, m: 0.14, h: 185, hl: 55, lager: 'lange am Baum', note: 'längliche, dicke, duftende Schale — frostempfindlich ab 0 °C' },
     { id: 'chinotto', n: 'Chinotto di Savona', bl: 3, pl: 2, sf: 1, sc: 0.2, alt: 0.5, m: 0.055, h: 195, hl: 60, lager: 'kandiert oder eingelegt', note: 'ligurische Spezialität: kleine herb-aromatische Bitterorange' },
-    { id: 'meyer', n: 'Meyer', bl: -2, pl: 2, sf: 1, sc: 0.18, alt: 0.45, m: 0.12, h: 170, hl: 50, lager: 'lange am Baum', note: 'kompakt, etwas milder und kältetoleranter' }
+    { id: 'meyer', n: 'Meyer', bl: -2, pl: 2, sf: 1, sc: 0.18, alt: 0.45, m: 0.12, h: 170, hl: 50, lager: 'lange am Baum', note: 'kompakt, etwas milder und kältetoleranter' },
+    { id: 'femminello', n: 'Femminello', bl: 0, pl: 2, sf: 1, sc: 0.45, alt: 0.35, m: 0.11, h: 165, hl: 95, lager: 'lange am Baum', note: 'blüht und trägt fast das ganze Jahr. Anfällig für die Welkekrankheit Mal secco' },
+    { id: 'monachello', n: 'Monachello', bl: -4, pl: 2, sf: 1, sc: 0.05, alt: 0.7, m: 0.1, h: 158, hl: 45, lager: 'lange am Baum', note: 'widersteht der Welkekrankheit Mal secco, trägt dafür weniger' }
   ],
   kaki: [
     { id: 'hiratanenashi', n: 'Hiratanenashi (渋柿)', bl: 0, pl: 2, sf: 1, sc: 0.15, alt: 0.85, m: 0.16, h: 162, hl: 28, lager: 'getrocknet als Hoshigaki', note: 'klassische herbe Kaki für Hoshigaki unterm Dachüberstand' },
     { id: 'fuyu', n: 'Fuyū (富有柿)', bl: 2, pl: 2, sf: 0.8, sc: 0.15, alt: 0.8, m: 0.21, h: 168, hl: 26, lager: 'frisch oder kühl gelagert', note: 'süße, knackige Kaki zum Direktessen' },
-    { id: 'aizu', n: 'Aizu Mishirazu (会津身不知)', bl: 1, pl: 2, sf: 1, sc: 0.15, alt: 0.8, m: 0.18, h: 165, hl: 28, lager: 'nachgereift oder getrocknet', note: 'traditionelle Tōhoku-Sorte aus Aizu' }
+    { id: 'aizu', n: 'Aizu Mishirazu (会津身不知)', bl: 1, pl: 2, sf: 1, sc: 0.15, alt: 0.8, m: 0.18, h: 165, hl: 28, lager: 'nachgereift oder getrocknet', note: 'traditionelle Tōhoku-Sorte aus Aizu' },
+    { id: 'jiro', n: 'Jirō (次郎)', bl: 0, pl: 2, sf: 0.9, sc: 0.18, alt: 0.8, m: 0.22, h: 158, hl: 24, lager: 'frisch essen', note: 'eckige, süße Kaki, knackig wie ein Apfel, etwas vor der Fuyū reif' },
+    { id: 'saijo', n: 'Saijō (西条)', bl: 1, pl: 2, sf: 1, sc: 0.15, alt: 0.9, m: 0.13, h: 160, hl: 24, lager: 'getrocknet oder entherbt', note: 'schmal und spitz. Ganz herb, bis man sie trocknet oder entherbt, danach besonders süß' }
   ],
   yuzu: [
     { id: 'kitou', n: 'Kitō-Yuzu (木頭柚子)', bl: 0, pl: 2, sf: 1, sc: 0.15, alt: 0.65, m: 0.11, h: 180, hl: 48, lager: 'lange am Baum', note: 'aromatische, kältetolerante japanische Zitrusfrucht' },
-    { id: 'hanayu', n: 'Hanayu (花柚子)', bl: -2, pl: 2, sf: 1, sc: 0.12, alt: 0.55, m: 0.055, h: 160, hl: 42, lager: 'Schale und Saft', note: 'kompakter Busch, trägt früh und reichlich' }
+    { id: 'hanayu', n: 'Hanayu (花柚子)', bl: -2, pl: 2, sf: 1, sc: 0.12, alt: 0.55, m: 0.055, h: 160, hl: 42, lager: 'Schale und Saft', note: 'kompakter Busch, trägt früh und reichlich' },
+    { id: 'tadanishiki', n: 'Tadanishiki (多田錦)', bl: 1, pl: 2, sf: 1, sc: 0.15, alt: 0.6, m: 0.09, h: 172, hl: 42, lager: 'Saft und Schale', note: 'fast ohne Kerne, aus Tokushima. Kleiner als die Kitō-Yuzu' }
   ],
   ume: [
     { id: 'nanko', n: 'Nankō-Ume (南高梅)', bl: 0, pl: 2, sf: 0.5, sc: 0.25, alt: 0.8, m: 0.032, h: 98, hl: 22, lager: 'eingelegt als Umeboshi', note: 'weiche, fruchtige Ume für klassische Umeboshi' },
-    { id: 'shirokaga', n: 'Shirokaga (白加賀)', bl: -4, pl: 2, sf: 0.6, sc: 0.2, alt: 0.75, m: 0.03, h: 94, hl: 20, lager: 'Umeboshi oder Sirup', note: 'robuste Sorte aus Ostjapan, duftende weiße Vorfrühlingsblüte' }
+    { id: 'shirokaga', n: 'Shirokaga (白加賀)', bl: -4, pl: 2, sf: 0.6, sc: 0.2, alt: 0.75, m: 0.03, h: 94, hl: 20, lager: 'Umeboshi oder Sirup', note: 'robuste Sorte aus Ostjapan, duftende weiße Vorfrühlingsblüte' },
+    { id: 'bungo', n: 'Bungo (豊後)', bl: 7, pl: 2, sf: 0.08, sc: 0.3, alt: 0.85, m: 0.05, h: 108, hl: 18, lager: 'Umeboshi, Sirup oder Wein', note: 'Kreuzung mit der Aprikose: große Früchte, verträgt Kälte und blüht spät. Braucht eine zweite Sorte' },
+    { id: 'koume', n: 'Ryūkyō-Koume (竜峡小梅)', bl: -3, pl: 2, sf: 0.6, sc: 0.2, alt: 0.7, m: 0.005, h: 80, hl: 16, lager: 'knackig eingelegt', note: 'winzige Früchte, sehr früh reif' }
   ]
 });
 // Unterlagen: H Endhöhe, R Kronenradius ausgewachsen (m), vig Wuchskraft, cap Wasserspeicher im Wurzelraum (mm),
