@@ -1,11 +1,20 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.172.1",
+  "version": "0.172.2",
   "datum": "2027-01-01",
   "neu": [
-    "Am Zaun ist es ruhiger: Nachbarn schauen nicht mehr jeden Tag vorbei, sondern etwa dreimal die Woche, mal hier und mal da"
+    "Am Handy stehen die Knöpfe oben in zwei Zeilen statt drei: Suche und Menü neben dem Namen, darunter Tempo und Datum, Modus, Drehen und Ansicht",
+    "„Ganzer Garten“ findest du am Handy jetzt hinter dem Auge",
+    "Zwei neue Papierformen für die Knöpfe; nebeneinander passen sie immer zusammen"
   ],
   "frueher": [
+    {
+      "version": "0.172.1",
+      "datum": "2027-01-01",
+      "neu": [
+        "Am Zaun ist es ruhiger: Nachbarn schauen nicht mehr jeden Tag vorbei, sondern etwa dreimal die Woche, mal hier und mal da"
+      ]
+    },
     {
       "version": "0.172",
       "datum": "2027-01-01",

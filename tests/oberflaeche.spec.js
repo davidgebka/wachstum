@@ -149,10 +149,10 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
       expect(schneidet(c, await rect(page, '#czNav'))).toBe(false);
       expect(c.x).toBeGreaterThanOrEqual(0); expect(c.r).toBeLessThanOrEqual(w);
       // seit Etappe X (X11) macht die Kamera am Handy dem Tutorial Platz; ist es beendet, sind ihre Knöpfe wieder da
-      for (const k of ['#czHome', '#czR', '#czViewTog']) await expect(page.locator(k)).toBeHidden();
+      for (const k of ['#modeCycle', '#czR', '#czViewTog']) await expect(page.locator(k)).toBeHidden();
       // nur das Menü bleibt (v0.68), über oder neben der Tutorialbox
       { const m = await page.locator('#infoBtn').boundingBox(), k = await page.locator('#coach').boundingBox(); expect(m.y + m.height <= k.y || m.x >= k.x + k.width || m.y >= k.y + k.height).toBe(true); }
-      await page.click('#coachX'); await expect(page.locator('#czHome')).toBeVisible();
+      await page.click('#coachX'); await expect(page.locator('#czR')).toBeVisible();
       // Beschriftung genau unter den Knopf legen: der Knopf gewinnt
       await ansicht(page);
       const oben = await page.evaluate(() => {
@@ -745,6 +745,19 @@ test('Kamera: feste Iso-Ansicht in 90-Grad-Schritten', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('Papierformen: nebeneinander wechseln sich oben breit und unten breit ab, am Handy und am Rechner', async ({ page }) => {
+  await open(page, { startgarten: true, stufe: 'cozy' });
+  const gleich = () => page.evaluate(() => {
+    const B = [...document.querySelectorAll('button,#dateLine')].map((e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return r.width && s.visibility !== 'hidden' && /^polygon/.test(s.clipPath) ? { n: e.id || e.textContent.trim(), p: e.parentNode, r, f: s.clipPath, oben: parseFloat(s.clipPath.slice(8)) === 0 } : null; }).filter(Boolean);
+    const paar = B.flatMap((u) => { const v = B.filter((w) => w.p === u.p && w.r.x >= u.r.right - 1 && w.r.x - u.r.right < 16 && Math.abs(w.r.y - u.r.y) < 9).sort((a, b) => a.r.x - b.r.x)[0]; return v ? [[u, v]] : []; });
+    return { paare: paar.length, formen: new Set(B.map((q) => q.f)).size, falsch: paar.filter(([u, v]) => u.oben === v.oben).map(([u, v]) => u.n + ' | ' + v.n) };
+  });
+  for (const [w, h] of [[375, 700], [1280, 800]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await expect(page.locator(w < 800 ? '#wetterZ #czR' : '#czNav #czR')).toBeVisible(); const o = await gleich(); expect(o.falsch, w + ' Garten').toEqual([]); expect(o.paare).toBeGreaterThan(2); expect(o.formen).toBeGreaterThanOrEqual(5);
+    for (const a of ['nbuch', 'chrEdit']) { if (a === 'nbuch') await page.evaluate(() => window.__api.open('nbuch')); else await menue(page, a); await expect(page.locator('#dlg')).toBeVisible(); const d = await gleich(); expect(d.falsch, w + ' ' + a).toEqual([]); expect(d.paare).toBeGreaterThan(3); await page.keyboard.press('Escape'); await expect(page.locator('#dlg')).toBeHidden(); }
+  }
+});
 test('Papierschnitt: einheitliche Transparenz, keine Browser-Rahmen, kein auto-Fokus auf ×, keine verschachtelten Schnitte', async ({ page }) => {
   test.setTimeout(120000);
   const errors = await open(page, { region: 'is' });

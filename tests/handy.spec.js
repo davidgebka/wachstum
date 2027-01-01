@@ -75,10 +75,14 @@ test('Rangfolge: Menü deckt die Schublade ab, Meldung steht oben, feste Knöpfe
   await expect.poll(async () => { const t = await r('#toast'); return t.y > n.y + n.height && t.y + t.height < m.y; }).toBe(true);
   await page.tap('#objMenu .omX[data-o=x]'); await expect(page.locator('.sideTabs')).toBeVisible(); await expect(page.locator('#away')).toBeVisible(); expect(errors).toEqual([]);
 });
-test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo und Wetter; Tempo und Modus sind je ein Knopf, der nach unten aufklappt', async ({ page }) => {
+test('Oben am Handy: zwei Zeilen, Name mit Suche und Menü, darunter Tempo am Datum, Modus, Drehen und Ansicht; Tempo und Modus klappen nach unten auf', async ({ page }) => {
   const errors = await open(page, { raffer: 4, stufe: 'cozy' }), r = (s) => page.locator(s).boundingBox(), tempo = () => page.evaluate(() => window.__st.speed), ein = page.locator('#tempoEin'), feld = page.locator('#klapp'), wahl = async (i) => { await ein.tap(); await page.locator('#klapp [data-t="' + i + '"]').tap(); };
-  const n = await r('#weltBtn'), h = await r('#czHome'), t = await r('#tempoEin'), w = await r('#dateLine');
-  expect(Math.abs(n.y + n.height / 2 - h.y - h.height / 2)).toBeLessThan(2); expect(n.x + n.width).toBeLessThan(h.x); expect(t.y).toBeGreaterThanOrEqual(n.y + n.height); expect(w.y >= h.y + h.height || w.x + w.width <= h.x).toBe(true); expect(t.y >= w.y + w.height || w.x > t.x + t.width).toBe(true);
+  const Z = [['#weltBtn', '#suchBtn', '#infoBtn'], ['#tempoEin', '#dateLine', '#modeBtn', '#czR', '#czViewTog']];
+  const reihen = async (w, h) => { await page.setViewportSize({ width: w, height: h }); const B = []; for (const q of Z) B.push(await Promise.all(q.map(r)));
+    for (const q of B) q.forEach((b, i) => { expect(Math.abs(b.y + b.height / 2 - q[0].y - q[0].height / 2), w + ' ' + i).toBeLessThan(3); expect(b.x + b.width).toBeLessThanOrEqual(w); if (i) expect(b.x, w + ' ' + i).toBeGreaterThanOrEqual(q[i - 1].x + q[i - 1].width); });
+    expect(B[1][0].y).toBeGreaterThanOrEqual(B[0][0].y + B[0][0].height); expect(Math.abs(B[0][2].x - B[1][4].x)).toBeLessThan(2); expect(B[1][1].width).toBeLessThan(190); // das Datumsfeld ist so breit wie sein Text
+    expect(await page.evaluate(() => [...document.querySelectorAll('#dateLine .dZ')].filter((e) => e.scrollWidth > e.clientWidth).length), w + ': Datum passt ganz hinein').toBe(0); };
+  await reihen(360, 640); await reihen(393, 727); const t = await r('#tempoEin'); await expect(page.locator('#czHome')).toBeHidden();
   await expect(page.locator('#tempoBtn')).toBeHidden(); await expect(ein).toHaveClass(/steht/); const war = [];
   for (const q of [1, 2, 0]) { await wahl(q); war.push(await tempo()); await expect(ein).toHaveAttribute('data-n', String(q)); await expect(feld).toContainText(['Zeit angehalten', 'Zeit läuft', 'Zeit läuft schnell'][q]); } expect(war).toEqual([0.05, 1, 0]);
   // aufgeklappt: was gilt, ist markiert; ein Tipp daneben, noch einer auf den Knopf oder Esc schließt und ändert nichts
@@ -86,7 +90,7 @@ test('Oben am Handy: Name in einer Reihe mit den runden Knöpfen, darunter Tempo
   await page.tap('#modeBtn'); await expect(feld.locator('.mdB')).toHaveCount(4); await expect(page.locator('#dlg')).toBeHidden(); await page.keyboard.press('Escape'); await expect(feld).toBeHidden(); expect(await page.evaluate(() => [window.__api.stufe(), window.__st.lvl, window.__st.speed])).toEqual(['cozy', 'garden', 0]);
   // auch beim Zuschauen bleibt die Zeit stehen, wenn man sie anhält
   await stufe(page, 'watch'); await expect.poll(tempo).toBe(0.05); await wahl(0); await page.waitForTimeout(4000); expect(await tempo()).toBe(0);
-  await page.click('#czViewTog'); const az = () => page.evaluate(() => window.__st.az), a = await az(); await page.tap('#vLinks'); await expect.poll(az).not.toBe(a); expect(errors).toEqual([]);
+  await page.click('#czViewTog'); const az = () => page.evaluate(() => window.__st.az), a = await az(); await page.tap('#vLinks'); await expect.poll(az).not.toBe(a); await expect(page.locator('#vHaus')).toBeVisible(); expect(errors).toEqual([]);
 });
 
 // Spieletest 2 (v0.68)
@@ -136,7 +140,7 @@ test('Zuschauen erklärt nur, das Haus führt zum Anfang, Bestand hinter dem Nam
   }
   expect(await pick()).toBe(n0); await page.tap('#objMenu .omX'); await stufe(page, 'cozy');
   // Haus: Werkzeug, Beet und Blatt sind danach weg
-  await page.evaluate(() => window.__api.objOpen('tonne')); await page.tap('#objMenu [data-o=water]'); await expect(page.locator('#placeBar')).toBeVisible(); await page.evaluate(() => window.__api.focus(0)); await page.tap('#czHome');
+  await page.evaluate(() => window.__api.objOpen('tonne')); await page.tap('#objMenu [data-o=water]'); await expect(page.locator('#placeBar')).toBeVisible(); await page.evaluate(() => window.__api.focus(0)); await page.tap('#czViewTog'); await page.tap('#vHaus');
   await expect(page.locator('#placeBar')).toBeHidden(); await expect(page.locator('#secPlant')).toBeHidden(); expect(await page.evaluate(() => [window.__st.lvl, window.__st.sideTab])).toEqual(['garden', 'heute']);
   // Bestand
   await page.evaluate(() => { window.__st.pick.push({ y: window.__st.year, d: 1, b: 'I', k: 'T', kg: 1.2 }); }); await page.tap('#weltBtn'); await page.tap('#dlg [data-gt="garten"]'); await expect(page.locator('#dlg .best').first()).toContainText('1,2 kg'); await page.keyboard.press('Escape');

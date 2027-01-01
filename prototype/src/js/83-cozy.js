@@ -528,7 +528,7 @@ const cozyEnter = () => {
 const cozyLeave = () => { layoutBars(); cubeSize(); scheduleThumbs(120); toastLage(); };
 $('#czL').onclick = $('#vLinks').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
 // Haus: zurück zum Anfang, egal wo man sich verlaufen hat (Punkt 32)
-$('#czHome').onclick = () => {
+$('#czHome').onclick = $('#vHaus').onclick = () => {
   if (toolArm) toolSetz(null); if (treePlace) treePlaceEnd(); if (objAt) objClose(); czPick = false; if (st.brush) { st.brush = null; updBrushBar(); }
   ACT.geditEnde(); ['roots', 'sun', 'soil', 'water', 'health'].forEach((k) => { if (st[k]) setMode(k, false); });
   if (st.tut == null) tab('heute'); goGarden(true);

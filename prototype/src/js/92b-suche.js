@@ -1,5 +1,5 @@
 // ---------- Schnellsuche: jede Funktion mit ein paar Buchstaben finden und gleich ausführen (Spieletest 4, Punkt 81) ----------
-// Offen mit der Lupe oben links oder Strg+K; auf breiten Bildschirmen steht sie als Feld da. Bauen und Menü kommen aus denselben Listen wie ihre Fenster (bauenItems, smItems), damit nichts veraltet;
+// Offen mit der Lupe oder Strg+K; auf breiten Bildschirmen steht sie als Feld da. Bauen und Menü kommen aus denselben Listen wie ihre Fenster (bauenItems, smItems), damit nichts veraltet;
 // geprüft in tests/suche.spec.js. Ein Eintrag: { t Name, s Zeile darunter, g Bereich, w weitere Suchwörter, f was er tut, zu Grund, wenn er noch gesperrt ist }
 // Verwandte Wörter: Steckt links ein Wortteil im Namen des Eintrags, findet man ihn auch mit den Wörtern rechts
 const SUCHW = [
@@ -88,7 +88,7 @@ const sucheListe = () => {
   STUFEN.forEach(([k, n], i) => { if (k !== stufeOf() && frei(i < 2 ? 'zuschauen' : i === 3 ? 'planen' : '') | i === 2) dazu('Modus', n, $('#modeSeg [data-m=' + k + ']').dataset.tip, zu(() => setStufe(k))); });
   [['0', 'Pause', 'Die Zeit anhalten'], ['1', 'Spielen', 'Die Zeit läuft gemütlich'], ['2', 'Schnell', 'Die Zeit läuft schnell']].forEach(([t0, t, x]) => { const b = document.querySelector('#tempoBtn [data-t="' + t0 + '"]'); if (b) dazu('Zeit', t, x, klick(b)); });
   document.querySelectorAll('.chips .chip').forEach((b) => dazu('Ansicht', b.textContent.trim(), b.getAttribute('aria-pressed') === 'true' ? 'Ansicht ausschalten' : 'Ansicht einschalten', klick(b)));
-  document.querySelectorAll('#czNav button,#czNav2 button').forEach((b) => { if (['vLinks', 'infoBtn', 'czSnd', 'czEve', 'czViewTog'].includes(b.id) || b.classList.contains(isCozy() ? 'nurPlan' : 'nurSpiel')) return; const t = b.getAttribute('aria-label') || b.textContent.trim(); dazu('Ansicht', t, '', klick(b)); });
+  document.querySelectorAll('#czNav button,#czR,#czNav2 button').forEach((b) => { if (['vLinks', 'vHaus', 'suchBtn', 'infoBtn', 'czSnd', 'czEve', 'czViewTog'].includes(b.id) || b.classList.contains(isCozy() ? 'nurPlan' : 'nurSpiel')) return; const t = b.getAttribute('aria-label') || b.textContent.trim(); dazu('Ansicht', t, '', klick(b)); });
   BEDS.forEach((b) => { const ks = inB(b); dazu('Beet', beetN(b), ks.length ? namen(ks) : 'noch leer', zu(() => focusBed(b.n)), b.title + ' ' + beetDe(b.title) + ' ' + alleN(ks)); dazu('Beete & Boden', beetN(b) + ' verschieben', 'Neuen Platz im Garten wählen', zu(() => bedPlaceStart(b.id)), 'Beet ' + b.title); });
   GARD.trees.forEach((t) => dazu('Baum', treeName(t), 'Zum Baum', zu(() => { if (st.lvl !== 'garden') goGarden(); selectTree(t.id); }), OBST[t.art].baum + ' ' + OBST[t.art].n));
   GARD.trees.forEach((t) => dazu('Bäume & Natur', treeName(t) + ' verschieben', 'Neuen Platz im Garten wählen', zu(() => treeMoveStart(t.id)), OBST[t.art].baum + ' Baum'));

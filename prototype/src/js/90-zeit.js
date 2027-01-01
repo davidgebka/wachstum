@@ -121,10 +121,17 @@ const layoutBars = () => {
   $('#brushBar').style.bottom = $('#sunBar').style.bottom = $('#legBar').style.bottom = 'calc(var(--blatt) + 12px)';
   const chipsBot = !isCozy() && window.innerWidth <= 600;
   // Der Text oben schwebt nur über dem Garten: fester Rand statt gemessener Texthöhe, sonst rutscht der Garten mit Wetter und Datum
-  vp.t = !mq.matches ? 110 : document.body.classList.contains('guiding') ? 134 : 124; vp.zb = blattB + (chipsBot ? 56 : 12); if (window.__testBild || vp.b === 0) { vp.b = vp.zb; vp.s = vp.zs; } // sonst gleitet es hinterher (kurzTick)
+  vp.t = !mq.matches ? 110 : document.body.classList.contains('guiding') ? 134 : 104; vp.zb = blattB + (chipsBot ? 56 : 12); if (window.__testBild || vp.b === 0) { vp.b = vp.zb; vp.s = vp.zs; } // sonst gleitet es hinterher (kurzTick)
   applyCam();
 };
-const placeStrip = () => { $('#czNav').appendChild(infoBtn); $('#secTime').insertBefore(strip, $('.tempo')); layoutBars(); scheduleThumbs(120); };
+// Kopf: Am Handy zwei Zeilen, Name | Suche, Menü und darunter Tempo, Datum | Modus, Drehen, Ansicht. Auf breiten Bildschirmen stehen dieselben Knöpfe in zwei Gruppen
+const kopfSatz = () => {
+  const nav = $('#czNav'), ort = $('#ortZ'), zeile = $('#wetterZ'), such = $('#suchBtn'), R = $('#czR'), auge = $('#czViewTog'), datum = $('#dateLine');
+  if (schmal.matches) { nav.insertBefore(such, infoBtn); zeile.insertBefore(datum, $('#modeSplit')); zeile.append(R, auge); }
+  else { ort.append(datum); zeile.append(such); nav.insertBefore(R, infoBtn); nav.insertBefore(auge, infoBtn); }
+};
+schmal.addEventListener('change', kopfSatz);
+const placeStrip = () => { $('#czNav').appendChild(infoBtn); kopfSatz(); $('#secTime').insertBefore(strip, $('.tempo')); layoutBars(); scheduleThumbs(120); };
 $('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribute('aria-pressed', st.strip); layoutBars(); if (st.strip) scheduleThumbs(50); };
 // 4-Tab-Seitenleiste (Desktop & Handy): Heute · Garten · Bücher · Zeit
 const aside = document.querySelector('aside');
