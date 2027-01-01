@@ -39,7 +39,7 @@ const heapPlaceStart = (k) => {
   umRest();
 };
 const treeMoveStart = (id) => {
-  const t = treeById(id); if (!t) return; if (st.lvl !== 'garden' || treeSel()) goGarden(); objClose();
+  const t = treeById(id); if (!t) return; if (handZug && treeSel()) { st.tsel = null; refresh(true); } if (st.lvl !== 'garden' || treeSel()) goGarden(); objClose();
   const ohne = (f) => { const alt = GARD.trees; GARD.trees = alt.filter((o) => o !== t); try { return f(); } finally { GARD.trees = alt; } };
   treePlace = { pick: null, heim: { n: treeName(t), o: t }, gen: {
     spotAt: (x, z) => ohne(() => treeSpotAt(x, z, t.art, t.ul)), rect: pzMitte(0.3), wert: (p) => (Math.hypot(p.x - t.x, p.z - t.z) < 0.6 ? 100 : 0),

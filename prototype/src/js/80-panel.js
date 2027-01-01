@@ -45,7 +45,7 @@ const updTitle = () => {
 };
 $('#backG').onclick = () => (st.lvl === 'plant' ? focusBed(st.bed) : goGarden());
 // Esc: erst Samentüten oder Samentüte weglegen, dann zurück zum Garten
-addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (objAt) objClose(); else if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); else if (blattAuf()) setSheet(SH_MIN); });
+addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI >= 0 || /INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName)) return; if (pzZug && pzZug.hand) handZurueck(); else if (objAt) objClose(); else if (treePlace) treePlaceEnd(); else if (czPick) { czPick = false; renderPanel(); } else if (st.brush) { st.brush = null; updBrushBar(); renderPanel(); } else if (st.lvl !== 'garden' || treeSel()) goGarden(); else if (blattAuf()) setSheet(SH_MIN); });
 const fmtDeg = (v) => String(Math.round(v)).replace('-', '−');
 const wxWord = (r, tx) => (tx < 2 ? 'Schnee' : 'Regen');
 const updDate = () => {

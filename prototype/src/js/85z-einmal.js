@@ -46,7 +46,7 @@ const EINMAL = [
   { id: 'tiere', nie: () => stufenAn() || nutzAlle().length > 0 || !!nutzBau(), wann: () => nutzArten().some((k) => !nutzWarum(k)) && ownPicks().length > 0 && gartenJahr() >= 2,
     k: 'Stall und Weide', t: 'Platz für Tiere', x: () => 'Dein Garten ist jetzt eingespielt. Wenn du magst, ziehen ' + listK(nutzArten().slice(0, 3).map((k) => NUTZ[k].n)) + ' ein.', b: 'Nutztiere ansehen', f: () => ACT.bauen('Nutztiere') },
   { id: 'kontext', nie: () => !!st.gloss.x_kontext, wann: (d) => seitNeu(d) >= 3 && st.lvl === 'garden',
-    k: 'Kurz erklärt', t: 'Schnell an einer Stelle bauen', x: 'Halte auf freiem Rasen kurz gedrückt (oder Rechtsklick am Rechner), dann öffnet sich dort „Hier bauen“.', b: 'Verstanden', f: () => {} }
+    k: 'Kurz erklärt', t: 'Schnell an einer Stelle bauen', x: 'Halte auf freiem Rasen kurz gedrückt (oder Rechtsklick am Rechner), dann öffnet sich dort „Hier bauen“. Auf einem Beet oder Möbel gehalten und dann gezogen, verschiebst du es.', b: 'Verstanden', f: () => {} }
 ];
 // Was offensichtlich noch unbekannt ist. nie: schon benutzt · wann: der Anlass passt
 const HINWEIS = [

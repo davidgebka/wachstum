@@ -60,4 +60,10 @@ Hinweise zu Knöpfen (`93-tooltip.js`): Maus kurz ruhen lassen, mit der Tastatur
 - In der Beetansicht sind Katze und Hund nicht antippbar.
 - `tests/treffer.spec.js` verlangt mindestens 90 % richtige Treffer.
 
+**Ziehen ist überall gleich.** Was „Verschieben“ kann, lässt sich auch ziehen: gedrückt halten (Finger und Maus, 0,4 s), dann bewegen. Ist ein Ding schon ausgewählt, zieht die Maus sofort. `schiebFuer(h)` (`93b-ziehen.js`) ist die einzige Liste dafür.
+
+- Beim Ziehen hebt sich das Ding ein Stück, erlaubte Plätze sind hell. Loslassen auf einem verbotenen Platz legt es zurück und nennt den Grund.
+- Festes wackelt kurz und sagt, warum es bleibt (`festGrund`). Lebendiges tut nichts.
+- Halten ohne Bewegen öffnet das Menü. Ein zweiter Finger bricht ab und zoomt. Kurz wischen dreht immer die Ansicht.
+
 Für jeden Handgriff gilt: eine Stelle, höchstens drei Wege dorthin, überall dieselben Wörter. „Umsetzen“ gibt es nur beim Kompost (wenden), sonst heißt es überall „Verschieben“.

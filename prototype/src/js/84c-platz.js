@@ -91,21 +91,30 @@ const pzNahe = (x, z, halt) => { // halt: beim Verschieben bleibt die Größe, n
 let pzZug = null;
 const pzRect = () => (treePlace && treePlace.pick && pzArt(treePlace) ? pzArt(treePlace).rect(treePlace.pick) : null);
 const pzPunkt = (e) => { const r = stageEl.getBoundingClientRect(); return groundAt(e.clientX - r.left, e.clientY - r.top); };
-// Mit dem Finger oder der Maus malen (gen.mal, für Wege): jeder Strich beginnt, wo man drückt; ein zweiter Finger heißt Garten verschieben
-const pzZwei = () => { if (!pzZug || !pzZug.mal) return; const z = pzZug; pzZug = null; treePlace.gen.zurueck(z.vor); ptrs.set(z.id, { x: z.ox, y: z.oy }); };
+// Mit dem Finger oder der Maus malen (gen.mal, für Wege): jeder Strich beginnt, wo man drückt. Ein zweiter Finger heißt immer: den Garten bewegen
+const pzZwei = () => { if (!pzZug || pzZug.ecke) return; const z = pzZug; if (z.hand) handZurueck(); else { pzZug = null; if (z.mal && treePlace) treePlace.gen.zurueck(z.vor); } ptrs.set(z.id, { x: z.ox, y: z.oy }); };
 const pzGreif = (e) => { // Finger auf der Vorschau: sie wandert mit, sonst bewegt sich wie immer der Garten
   if (treePlace.gen && treePlace.gen.mal) { const g = pzPunkt(e); if (!g || e.button === 2 || e.shiftKey) return false; pzZug = { id: e.pointerId, mal: g, vor: treePlace.pick, weit: 0, x: e.clientX, y: e.clientY, ox: e.offsetX, oy: e.offsetY }; return true; }
   const R = pzRect(), g = R && pzPunkt(e); if (!g) return false; const m = 14 / curPPM(); if (g.x < R[0] - m || g.x > R[1] + m || g.z < R[2] - m || g.z > R[3] + m) return false;
-  const p = treePlace.pick; pzZug = { id: e.pointerId, dx: p.x - g.x, dz: p.z - g.z, weit: 0, x: e.clientX, y: e.clientY }; return true;
+  const p = treePlace.pick; pzZug = { id: e.pointerId, p0: p, dx: p.x - g.x, dz: p.z - g.z, weit: 0, x: e.clientX, y: e.clientY, ox: e.offsetX, oy: e.offsetY }; return true;
 };
 const pzZieh = (e) => {
   if (!pzZug || e.pointerId !== pzZug.id) return false; if (!treePlace) { pzZug = null; return true; }
   pzZug.weit = Math.max(pzZug.weit, Math.hypot(e.clientX - pzZug.x, e.clientY - pzZug.y)); if (pzZug.weit < 6) return true;
   if (pzZug.mal) { const g = pzPunkt(e); pzZug.ox = e.offsetX; pzZug.oy = e.offsetY; if (g) { treePlace.gen.mal(pzZug.mal, g); pzZug.mal = g; } return true; }
-  const g = pzPunkt(e), q = g && (pzZug.ecke ? treePlace.gen.zieh(pzZug.p0, g.x + pzZug.dx, g.z + pzZug.dz, pzZug.ecke) : pzNahe(g.x + pzZug.dx, g.z + pzZug.dz, true)); if (q) { treePlace.pick = q; tpBuild(); tpBar(); } return true;
+  const g = pzPunkt(e), z = pzZug; if (!g) return true; if (!z.ecke) { z.ox = e.offsetX; z.oy = e.offsetY; } const q = z.ecke ? treePlace.gen.zieh(z.p0, g.x + z.dx, g.z + z.dz, z.ecke) : pzNahe(g.x + z.dx, g.z + z.dz, true); if (q) { treePlace.pick = q; tpBuild(); tpBar(); }
+  // Weit weg vom letzten erlaubten Platz: Dort passt es nicht. Loslassen legt es dann zurück, statt es irgendwo fallen zu lassen
+  const p = treePlace.pick; z.nein = !z.ecke && !!treePlace.heim && !!p && Math.hypot(g.x + z.dx - p.x, g.z + z.dz - p.z) > 0.9; canvas.classList.toggle('nein', z.nein); return true;
 };
 // ein Tipp auf den Vorschlag selbst (ohne Ziehen) rückt ihn dorthin, wie ein Tipp daneben
-const pzEnde = (e) => { if (!pzZug || e.pointerId !== pzZug.id) return false; const z = pzZug; pzZug = null; if (treePlace && treePlace.heim && !z.ecke && (z.hand || (z.weit >= 6 && !(treePlace.gen && treePlace.gen.zieh)))) { handZug = !!z.hand; if (e.type === 'pointerup' && z.weit >= 6 && !daheim()) treePlaceGo(); else if (z.hand) treePlaceEnd(); handZug = false; return true; } if (e.type === 'pointerup' && z.weit < 6 && !z.ecke && treePlace && treePlace.gen && !treePlace.gen.zieh) tpTap(e.offsetX, e.offsetY); return true; };
+const pzNein = () => toast((treePlace.gen && treePlace.gen.no) || (treePlace.scare ? 'Dort geht es nicht: Die Vogelscheuche steht im Rasen, nicht auf dem Weg oder am Schuppen.' : 'Dort ist kein Platz: Abstand zu Beeten, Bäumen und Schuppen fehlt.'));
+const pzEnde = (e) => {
+  if (!pzZug || e.pointerId !== pzZug.id) return false; const z = pzZug, los = e.type === 'pointerup'; canvas.classList.remove('nein');
+  if (treePlace && z.nein) { if (los) pzNein(); if (z.hand) handZurueck(); else { pzZug = null; treePlace.pick = z.p0; tpBuild(); tpBar(); } return true; }
+  if (z.hand && treePlace && !(los && z.weit >= 6 && !daheim())) { handZurueck(); return true; } pzZug = null;
+  if (treePlace && treePlace.heim && !z.ecke && (z.hand || (z.weit >= 6 && !(treePlace.gen && treePlace.gen.zieh)))) { handZug = !!z.hand; if (los && !daheim()) treePlaceGo(); handZug = false; return true; }
+  if (los && z.weit < 6 && !z.ecke && treePlace && treePlace.gen && !treePlace.gen.zieh) tpTap(e.offsetX, e.offsetY); return true;
+};
 // ---- Griffe an den Ecken ----
 const grBox = $('#griffe'), GRECK = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 grBox.innerHTML = GRECK.map((q, i) => '<button class="griff" data-g="' + i + '" aria-label="Ecke ziehen: Größe ändern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M9 7.5l-4.5 4.5L9 16.5M15 7.5l4.5 4.5-4.5 4.5"/></svg></button>').join('');

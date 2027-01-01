@@ -36,7 +36,7 @@ const kronenBild = (G, p) => {
 };
 const tpBuild = () => {
   tpG.children.slice().forEach((m) => tpG.remove(m));
-  if (!treePlace) { tpG.visible = false; pzWeg(); return; }
+  if (!treePlace) { tpG.visible = false; tpG.position.y = 0; canvas.classList.remove('zieht', 'nein'); pzWeg(); return; }
   if (!('liste' in treePlace)) pzStart();
   if (treePlace.gen) { treePlace.gen.draw(tpG, treePlace.pick); tpG.visible = true; return; }
   if (treePlace.scare) { const p = treePlace.pick; if (p) { const r = new THREE.Mesh(TPG.ring, tpRingM), f = new THREE.Mesh(TPG.circ, tpCrownM); [f, r].forEach((m, i) => { m.scale.set(SCARER, SCARER, 1); m.rotation.x = -Math.PI / 2; m.position.set(p.x, 0.025 + i * 0.003, p.z); tpG.add(m); }); const dt = new THREE.Mesh(TPG.dot, tpOkM); dt.rotation.x = -Math.PI / 2; dt.position.set(p.x, 0.03, p.z); dt.renderOrder = 4; tpG.add(dt); } tpG.visible = true; return; }
@@ -44,7 +44,7 @@ const tpBuild = () => {
   if (p) kronenBild(tpG, p);
   tpG.visible = true;
 };
-let platzVor = false, handZug = false; // handZug: direkt mit der Maus gezogen, die Kamera bleibt stehen
+let platzVor = false, handZug = false; // handZug: direkt im Garten gezogen, die Kamera bleibt stehen
 // Erster Satz groß, der Rest als kleiner Hinweis darunter
 const placeText = (s) => { const i = s.indexOf('. '); $('#placeT').innerHTML = i < 0 ? esc(s) : esc(s.slice(0, i)) + ' <small>' + esc(s.slice(i + 2)) + '</small>'; };
 const tpBar = () => {

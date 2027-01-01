@@ -104,7 +104,7 @@ const hitAt = (x, y) => {
   const pc = pickAt(x, y); if (pc) out.push({ k: pc.plant ? 'pflanze' : 'beet', ref: pc.c, dist: pc.d });
   if (st.lvl === 'garden') { const h = huelleTreffer(rc); if (h && !(pc && pc.c.b.n === h.b)) out.push({ k: 'beet', ref: BEDS[h.b].cells[0], dist: h.d + 3 }); } // Dach und Wände führen zum Beet darunter
   if (!st.brush) { const t = pickTree(x, y); if (t) out.push({ k: 'baum', ref: t.id, dist: t.d }); }
-  if (st.lvl === 'garden' && !st.brush && !st.gedit) { const o = objPick(x, y, true); if (o) out.push({ k: o.k === 'fig' ? 'figur' : 'obj', ref: o, dist: o.d }); const dk = dekoPickAt(x, y); if (dk) out.push({ k: 'deko', ref: dk.k.slice(5), dist: dk.d }); }
+  if (st.lvl === 'garden' && !st.brush && !st.gedit) { const o = objPick(x, y, true); if (o && !o.k.startsWith('deko:')) out.push({ k: o.k === 'fig' ? 'figur' : 'obj', ref: o, dist: o.d }); /* Deko kommt immer als „deko“, auch nach dem ersten Antippen (ensureDekoObj) */ const dk = dekoPickAt(x, y); if (dk) out.push({ k: 'deko', ref: dk.k.slice(5), dist: dk.d }); }
   // Die Figur lässt sich in Gärtnern auch in der Beetansicht antippen (dort bleibt man nach dem Gießen oft stehen)
   else if (isCozy() && !st.brush && !st.gedit) { const o = objPick(x, y, true); if (o && o.k === 'fig') out.push({ k: 'figur', ref: o, dist: o.d }); }
   const tl = faunaG.visible && !st.roots ? tapList() : [];
@@ -124,9 +124,9 @@ const hitAt = (x, y) => {
   out.sort((a, b) => a.dist - b.dist);
   return out[0] || null;
 };
-const ctxZeig = (ox, oy) => {
+const ctxZeig = (ox, oy, da) => { // da: schon beim Halten getroffen
   if (treePlace || st.gedit || st.watch || toolArm || st.roots) return;
-  const h = hitAt(ox, oy);
+  const h = da || hitAt(ox, oy);
   if (h) {
     if (typeof pieZeig === 'function' && pieZeig(ox, oy, h, null)) return;
     if (h.k === 'obj' || h.k === 'figur') { objShow(h.ref); return; }
@@ -139,7 +139,7 @@ const ctxZeig = (ox, oy) => {
   const g = groundAt(ox, oy); if (!g || !inLawn(g.x, g.z, 0)) return;
   if (typeof pieZeig === 'function') pieZeig(ox, oy, null, g);
 };
-canvas.addEventListener('contextmenu', (e) => { e.preventDefault(); ctxZeig(e.offsetX, e.offsetY); });
+canvas.addEventListener('contextmenu', (e) => { e.preventDefault(); if (!fingerDa) ctxZeig(e.offsetX, e.offsetY); }); // beim Finger öffnet das Loslassen das Menü
 // Malen (Pflanz-Editor mit gewähltem Pinsel) und Verschieben (Garten bearbeiten)
 let paintS = null, drag = null;
 const groundAt = (x, y) => { const ndc = new THREE.Vector2(x / vp.w * 2 - 1, -(y / vp.h) * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, cam); const t = -rc.ray.origin.y / rc.ray.direction.y; return t > 0 || rc.ray.direction.y !== 0 ? rc.ray.origin.clone().add(rc.ray.direction.clone().multiplyScalar(t)) : null; };
@@ -154,32 +154,29 @@ const pickMovable = (x, y) => {
 let tippStart = null;
 document.addEventListener('pointerdown', (e) => { tippStart = e.target; }, true);
 document.addEventListener('click', (e) => { if (e.detail > 0 && tippStart === canvas && e.target !== canvas) { e.stopImmediatePropagation(); e.preventDefault(); } tippStart = null; }, true);
-// Mit der Maus gedrückt halten und ziehen verschiebt, was darunter steht (Spieletest 8, Punkt 133); Touch-Langdruck öffnet das Kontextmenü (216)
-let haltZug = 0, ctxTmr = 0; const ctxRingEl = document.getElementById('ctxRing');
-const haltAus = () => { clearTimeout(haltZug); haltZug = 0; clearTimeout(ctxTmr); ctxTmr = 0; if (ctxRingEl) { ctxRingEl.classList.remove('run'); ctxRingEl.hidden = true; } };
+// Halten, Ziehen, Loslassen gilt für Maus und Finger gleich (Spieletest 17, Punkt 231): 93b-ziehen.js
 canvas.addEventListener('pointerdown', (e) => {
-  haltAus(); if (e.pointerType === 'mouse' && e.button === 0 && !e.shiftKey && !treePlace && !st.brush && !st.gedit && !st.watch && !toolArm && st.lvl === 'garden' && !st.roots) { const { pointerId, offsetX, offsetY, clientX, clientY } = e; haltZug = setTimeout(() => { haltZug = 0; if (ptrs.has(pointerId) && moved < 6 && !treePlace) handGreif({ pointerId, offsetX, offsetY, clientX, clientY }); }, 380); }
-  if (e.pointerType === 'touch' && ptrs.size === 0 && !treePlace && !st.brush && !st.gedit && !st.watch && !toolArm && !st.roots) { const { pointerId, offsetX, offsetY, clientX, clientY } = e; if (ctxRingEl) { ctxRingEl.style.left = clientX + 'px'; ctxRingEl.style.top = clientY + 'px'; ctxRingEl.hidden = false; void ctxRingEl.offsetWidth; ctxRingEl.classList.add('run'); } ctxTmr = setTimeout(() => { ctxTmr = 0; if (ctxRingEl) { ctxRingEl.classList.remove('run'); ctxRingEl.hidden = true; } if (ptrs.size === 1 && ptrs.has(pointerId) && moved < 8) { ptrs.delete(pointerId); try { navigator.vibrate && navigator.vibrate(18); } catch (_) {} ctxZeig(offsetX, offsetY); } }, 500); }
+  haltAn(e);
   if (st.brush && st.lvl !== 'garden' && ptrs.size === 0) { const c = pick(e.offsetX, e.offsetY); if (c && c.b.n === st.bed && (!isCozy() || czFree(c, Math.floor(st.day)))) { canvas.setPointerCapture(e.pointerId); paintS = { id: e.pointerId, done: new Set() }; paintCell(c, paintS); e.preventDefault(); return; } }
   if (zugAn(e)) { canvas.setPointerCapture(e.pointerId); return; } zugZwei();
-  if (pzZug && pzZug.mal) pzZwei();
+  if (pzZug) pzZwei();
   if (treePlace && ptrs.size === 0 && pzGreif(e)) { canvas.setPointerCapture(e.pointerId); return; }
   if (st.gedit && !treePlace && st.lvl === 'garden' && ptrs.size === 0) { const w = pickMovable(e.offsetX, e.offsetY), g = groundAt(e.offsetX, e.offsetY); if (w && g) { canvas.setPointerCapture(e.pointerId); const o = typeof w === 'string' ? GARD[w] : w.spec; drag = { id: e.pointerId, w, o, x0: o.x, z0: o.z, gx: g.x, gz: g.z, A: pzFuer(w) }; gselect(w); return; } }
  ptrs.set(e.pointerId, { x: e.offsetX, y: e.offsetY }); moved = 0; anim = null; camBack = null; gest = ptrs.size === 1 ? (e.button === 2 || e.shiftKey || isCozy() ? 'pan' : 'rot') : 'two'; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; gest = { d: Math.hypot(a.x - b.x, a.y - b.y), ang: Math.atan2(b.y - a.y, b.x - a.x), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; } });
 const panBy = (dx, dy) => { const p = curPPM(); const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1); const m = right.multiplyScalar(-dx / p).add(up.multiplyScalar(dy / p)); st.tx = Math.max(-5, Math.min(5, st.tx + m.x)); st.ty = Math.max(-0.6, Math.min(3, st.ty + m.y)); st.tz = Math.max(-4, Math.min(4, st.tz + m.z)); };
 canvas.addEventListener('pointermove', (e) => {
   if (paintS && e.pointerId === paintS.id) { const c = pick(e.offsetX, e.offsetY); if (c && c.b.n === st.bed) paintCell(c, paintS); return; }
-  if (pzZieh(e) || zugWeiter(e)) return;
+  if (haltZieh(e) || pzZieh(e) || zugWeiter(e)) return;
   if (drag && e.pointerId === drag.id) { const g = groundAt(e.offsetX, e.offsetY); if (g) { if (drag.A && !drag.zeigt) { drag.zeigt = 1; pzZeichne(pzListe(drag.A.frei), drag.A.rect); } moveThing(drag, drag.x0 + g.x - drag.gx, drag.z0 + g.z - drag.gz); } return; }
   const p = ptrs.get(e.pointerId); if (!p) return;
   const dx = e.offsetX - p.x, dy = e.offsetY - p.y; p.x = e.offsetX; p.y = e.offsetY; moved += Math.abs(dx) + Math.abs(dy);
   // Planung: Ziehen nach rechts dreht den Garten mit nach rechts
   if (ptrs.size === 1) { if (gest === 'rot') { st.az += dx * 0.4; st.el = Math.max(0, Math.min(90, st.el + dy * 0.35)); } else panBy(dx, dy); }
   else if (ptrs.size === 2 && typeof gest === 'object') { const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2; st.ppm = zoomClamp(curPPM() * d / gest.d); if (!isCozy()) st.az -= (ang - gest.ang) * 180 / Math.PI; panBy(mx - gest.mx, my - gest.my); gest = { d, ang, mx, my }; }
-  if (moved >= 6) { haltAus(); folgePause(); }
+  if (moved >= 6) folgePause();
   applyCam();
 });
-const endPtr = (e) => { haltAus();
+const endPtr = (e) => { if (haltEnde(e)) return;
   if (paintS && e.pointerId === paintS.id) { const p = paintS; paintS = null; paintDone(p); return; }
   if (drag && e.pointerId === drag.id) { const d = drag; drag = null; pzWeg(); moveDone(d); return; }
   if (pzEnde(e) || zugEnde(e)) return;

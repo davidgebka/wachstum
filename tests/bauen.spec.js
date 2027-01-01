@@ -471,7 +471,7 @@ test('Verschieben: gedrückt halten und ziehen, im Menü dann ziehen und loslass
   const frei = await page.evaluate(() => window.__api.tx((o) => { const b = o.GARD.heap, A = o.pzFuer('heap'); for (let r = 0.6; r < 3; r += 0.2) for (let i = 0; i < 16; i++) { const x = b.x + r * Math.cos(i * 0.39), z = b.z + r * Math.sin(i * 0.39); if (A.frei(x, z)) return [x, z]; } return null; }));
   await ruhe(page); expect(frei).not.toBeNull(); const a = await bank(), p = await xy(...a), q = await xy(...frei);
   // kurz drücken und ziehen schwenkt nur den Garten; gehalten wandert der Kompost mit und liegt beim Loslassen
-  await page.mouse.move(p.x, p.y); await page.mouse.down(); await expect.poll(() => page.evaluate(() => window.__api.tx((o) => !!o.treePlace()))).toBe(true);
+  await page.mouse.move(p.x, p.y); await page.mouse.down(); await expect(page.locator('#gl')).toHaveClass(/greif/);
   await page.mouse.move((p.x + q.x) / 2, (p.y + q.y) / 2, { steps: 3 }); await page.mouse.move(q.x, q.y, { steps: 3 }); await page.mouse.up();
   await expect(page.locator('#placeBar')).toBeHidden(); const b = await bank(); expect(Math.hypot(b[0] - frei[0], b[1] - frei[1])).toBeLessThan(0.35); await expect(page.locator('#toast')).toContainText('verschoben');
   await page.locator('#toast button').click(); await expect.poll(bank).toEqual(a);
@@ -481,6 +481,60 @@ test('Verschieben: gedrückt halten und ziehen, im Menü dann ziehen und loslass
   const s0 = await xy(...s), s1 = await xy(s[0] - 0.8, s[1] - 0.2); await page.mouse.move(s0.x, s0.y); await page.mouse.down(); await page.mouse.move(s1.x, s1.y, { steps: 4 }); await page.mouse.up(); await expect(page.locator('#placeBar')).toBeHidden();
   expect(await page.evaluate(() => window.__api.tx((o) => o.GARD.scare.x))).toBeLessThan(s[0] - 0.4);
   await page.evaluate(() => window.__api.objOpen('tonne')); await expect(page.locator('#objMenu')).toContainText('kommt der Behälter mit'); expect(errors).toEqual([]);
+});
+
+// Spieletest 17, Punkt 231: eine Liste für alles Verschiebbare. Wer „Verschieben“ im Menü hat, lässt sich auch ziehen; was fest steht, nennt den Grund
+test('Ziehen kennt alles, was ein „Verschieben“ im Menü hat, in jeder Region; Festes nennt den Grund', () => {
+  for (const region of REGIONEN) {
+    const r = JSON.parse(rechner({ region }).jetzt((s) => window.__E(s), `(() => {
+      dekoList().forEach((q) => ensureDekoObj(q.id)); GARD.scare = GARD.scare || { x: 0, z: 0 }; const k = wegArten()[0].k; GARD.wege = GARD.wege || [[k, 0, 0]]; tippPkt = { x: GARD.wege[0][1], z: GARD.wege[0][2] };
+      const L = OBJX.map((x) => x.k).concat(['heap', 'tonne', 'shed']), mit = [], fehlt = [], stumm = [];
+      L.forEach((k) => { let d = null; try { d = objDef(k); } catch (e) { return; } if (!d) return; const h = k.startsWith('deko:') ? { k: 'deko', ref: k.slice(5) } : { k: 'obj', ref: { k } }, um = (d.a || []).some((a) => /erschieben$/.test(a[1]) && a[2] !== false); if (um) { mit.push(k); if (!schiebFuer(h)) fehlt.push(k); } else if (!schiebFuer(h) && !festGrund(h) && !/^(cat|dog|pcat|fig|schwarm|axolotl|boot|trajinera)/.test(k)) stumm.push(k); });
+      dekoList().forEach((q) => { if (!schiebFuer({ k: 'deko', ref: q.id })) fehlt.push(q.id); });
+      const alt = { id: 'W9', k: Object.keys(WALD)[0], x: 0, z: 0, y: st.year - 9, d: 1 }; GARD.wald = [alt]; const gross = [!!schiebFuer({ k: 'baum', ref: 'W9' }), festGrund({ k: 'baum', ref: 'W9' })]; alt.y = st.year; gross.push(!!schiebFuer({ k: 'baum', ref: 'W9' }));
+      return JSON.stringify({ n: mit.length, fehlt, stumm, gross }); })()`));
+    expect([region, r.fehlt, r.stumm]).toEqual([region, [], []]); expect(r.n).toBeGreaterThan(1); expect(r.gross).toEqual([false, 'Zum Verschieben ist der Baum zu groß.', true]);
+  }
+});
+
+const zugHelfer = async (page) => {
+  await page.evaluate(() => { window.__st.speed = 0; window.__st.follow = false; });
+  const E = (f, a) => page.evaluate(({ f, a }) => window.__api.tx((o) => eval('(' + f + ')')(o, a)), { f: f.toString(), a });
+  // ein Kübel, der schon einmal angetippt wurde (danach meldet er sich als Objekt „deko:id“), frei im Garten
+  const id = await E((o) => { const L = o.GARD.lawn; for (let z = L.d / 2 - 1.2; z > -2; z -= 0.3) for (let x = -L.w / 2 + 2; x < L.w / 2 - 2; x += 0.3) if (o.dekoSpotAt(x, z, 'kuebel', 0) && o.dekoSpotAt(x + 1.2, z, 'kuebel', 0) && o.dekoSpotAt(x + 2, z, 'kuebel', 0)) { const i = o.CMD.dekoAdd('kuebel', x, z, 0); o.openDekoObj(i); document.querySelector("#objMenu [data-o=x]").click(); return i; } return null; });
+  expect(id).not.toBeNull(); await ruhe(page);
+  const wo = () => E((o, i) => { const q = o.GARD.deko.find((d) => d.id === i); return [q.x, q.z]; }, id), xy = (x, z, y) => page.evaluate(([x, z, y]) => window.__api.xyOf(x, z, y), [x, z, y || 0]), ansicht = () => page.evaluate(() => [window.__st.tx, window.__st.tz].map((v) => Math.round(v * 100) / 100));
+  return { E, id, wo, xy, ansicht, greif: () => expect(page.locator('#gl')).toHaveClass(/greif/) };
+};
+
+test('Ziehen mit der Maus: sofort schwenkt, gehalten verschiebt, ausgewählt verschiebt sofort; Escape und kein Platz legen zurück', async ({ page }) => {
+  const errors = await openCozy(page), { E, id, wo, xy, ansicht, greif } = await zugHelfer(page), a = await wo();
+  let p = await xy(a[0], a[1], 0.25), q = await xy(a[0] + 1.2, a[1], 0.25); const m = page.mouse;
+  const v0 = await ansicht(); await m.move(p.x, p.y); await m.down(); await m.move(q.x, q.y, { steps: 4 }); await m.up(); expect(await wo()).toEqual(a); expect(await ansicht()).not.toEqual(v0);
+  await ruhe(page); p = await xy(a[0], a[1], 0.25); q = await xy(a[0] + 1.2, a[1], 0.25); const v1 = await ansicht();
+  await m.move(p.x, p.y); await m.down(); await greif(); await m.move(q.x, q.y, { steps: 4 }); await page.keyboard.press('Escape'); await m.up(); await expect(page.locator('#placeBar')).toBeHidden(); expect(await wo()).toEqual(a);
+  await m.move(p.x, p.y); await m.down(); await greif(); await m.move(q.x, q.y, { steps: 4 }); await m.up(); await expect.poll(async () => Math.round(((await wo())[0] - a[0]) * 10) / 10).toBe(1.2); expect(await ansicht()).toEqual(v1);
+  // ausgewählt (Menü offen): ohne Warten
+  await E((o, i) => o.openDekoObj(i), id); await expect(page.locator('#objMenu')).toBeVisible(); await m.move(q.x, q.y); await m.down(); await m.move(p.x, p.y, { steps: 4 }); await m.up(); await expect.poll(async () => Math.abs((await wo())[0] - a[0]) < 0.15).toBe(true);
+  // weit hinaus: kein Platz, zurück mit Grund
+  const b = await wo(), r = await xy(b[0], await E((o) => o.GARD.lawn.d / 2 + 2.3)); p = await xy(b[0], b[1], 0.25); await m.move(p.x, p.y); await m.down(); await greif(); await m.move(r.x, r.y, { steps: 6 }); await expect(page.locator('#gl')).toHaveClass(/nein/); await m.up();
+  await expect(page.locator('#toast')).toContainText('geht es nicht'); expect(await wo()).toEqual(b); await expect(page.locator('#gl')).not.toHaveClass(/zieht|nein|greif/); expect(await E((o) => !!o.treePlace())).toBe(false); expect(errors).toEqual([]);
+});
+
+test.describe('Ziehen mit dem Finger', () => {
+  test.use({ viewport: { width: 393, height: 727 }, hasTouch: true, isMobile: true });
+  test('Halten und loslassen öffnet das Menü, halten und ziehen verschiebt, sofort ziehen schwenkt, zwei Finger zoomen', async ({ page }) => {
+    const errors = await openCozy(page), { wo, xy, ansicht, greif } = await zugHelfer(page), a = await wo(), c = await page.context().newCDPSession(page), pie = page.locator('#pieMenu .pieX');
+    const t = (type, ...P) => c.send('Input.dispatchTouchEvent', { type, touchPoints: P.map((p, i) => ({ x: p.x, y: p.y, id: i })) }), zu = async (p, q) => { for (let i = 1; i <= 4; i++) await t('touchMove', { x: p.x + (q.x - p.x) * i / 4, y: p.y + (q.y - p.y) * i / 4 }); };
+    let p = await xy(a[0], a[1], 0.25), q = await xy(a[0] + 1.2, a[1], 0.25);
+    await t('touchStart', p); await greif(); await expect(pie).toBeHidden(); await t('touchEnd'); await expect(pie).toBeVisible(); await expect(page.locator('#pieMenu')).toContainText('Schieben'); await pie.tap(); await expect(pie).toBeHidden(); expect(await wo()).toEqual(a);
+    await t('touchStart', p); await greif(); await zu(p, q); await t('touchEnd'); await expect.poll(async () => Math.abs((await wo())[0] - a[0] - 1.2) < 0.15).toBe(true); await expect(pie).toBeHidden();
+    // sofort ziehen: die Ansicht, nicht das Ding
+    await ruhe(page); const b = await wo(), v = await ansicht(); p = await xy(b[0], b[1], 0.25); await t('touchStart', p); await zu(p, { x: p.x - 60, y: p.y }); await t('touchEnd'); expect(await wo()).toEqual(b); expect(await ansicht()).not.toEqual(v);
+    // ein zweiter Finger während des Ziehens: Es steht wieder, wo es war, und der Garten zoomt
+    await ruhe(page); p = await xy(b[0], b[1], 0.25); const z0 = await page.evaluate(() => window.__st.ppm); await t('touchStart', p); await greif(); await zu(p, { x: p.x - 40, y: p.y }); const f1 = { x: p.x - 40, y: p.y }, f2 = { x: p.x + 20, y: p.y - 120 };
+    await t('touchStart', f1, f2); await t('touchMove', f1, { x: f2.x + 40, y: f2.y - 90 }); await t('touchMove', f1, { x: f2.x + 60, y: f2.y - 120 }); await t('touchEnd'); expect(await wo()).toEqual(b); expect(await page.evaluate(() => window.__st.ppm)).not.toBe(z0); await expect(page.locator('#placeBar')).toBeHidden(); expect(errors).toEqual([]);
+  });
 });
 
 test('Eigene Wege: jede Region hat ihre Beläge, sie sperren Beete und Gras, wandern mit neuem Land mit und überstehen das Speichern; die Figur geht darauf', () => {
