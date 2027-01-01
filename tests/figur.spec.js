@@ -157,7 +157,7 @@ test('Werkzeuge behalten beim Tragen und Arbeiten ihre Farbe, in jeder Region', 
   const errors = await open(page), farben = {}; for (const region of REGIONEN) farben[region] = await rechner({ region }).evaluate(() => window.__api.tx((o) => Object.assign({}, o.TOOLC)));
   const R = await page.evaluate(async (farben) => {
     // feste Figur: die ausgewürfelte könnte eine Jacke in der Farbe des Werkzeugs tragen, die der Arm dann verdeckt
-    Object.assign(window.__st.chr, { top: 0, topArt: 'hemd', over: 'keins', overC: 0, pants: 'lang', pantsC: 0, boots: 0, hat: 'stroh', hairC: 1, glasses: 'keine', extra: 'keins', pattern: 'uni' });
+    Object.assign(window.__st.chr, { top: 0, topArt: 'hemd', over: 'keins', overC: 0, pants: 'lang', pantsC: 0, boots: 0, hat: 'stroh', hairC: 1, glasses: 'keine', extra: 'keins', pattern: 'uni', own: true }); // own: sonst gilt die Kleidung der Region, und das Hemd wechselt unten nicht
     const A = window.__api, T = A.tx((o) => o.TOOLC), alle = {}, hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
     const zahl = async (url, col) => { const i = new Image(); i.src = url; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const D = g.getImageData(0, 0, c.width, c.height).data, q = hex(col); let n = 0; for (let k = 0; k < D.length; k += 4) if (D[k + 3] > 200 && Math.abs(D[k] - q[0]) + Math.abs(D[k + 1] - q[1]) + Math.abs(D[k + 2] - q[2]) < 10) n++; return n; };
     for (const [region, F] of Object.entries(farben)) {
@@ -603,7 +603,7 @@ test('Hüte schneiden das Haar ab: nichts ragt über die Hutkante', async ({ pag
 test('Editor: Reiter, gesperrte Hüte nur anprobieren, alter Spielstand bleibt gültig', async ({ page }) => {
   const errors = await open(page);
   // Spielstand von vorher: ohne Muster und Extra und noch ohne Profil (wird vor dem Laden einmal untergeschoben)
-  await page.addInitScript(() => { if (sessionStorage.getItem('alt')) return; sessionStorage.setItem('alt', '1'); localStorage.removeItem('wachstum-profil'); const sv = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); sv.st.chr = { name: 'Alt', skin: 4, hair: 4, hairC: 1, top: 2, pants: 'hose', pantsC: 1, boots: 2, hat: 'muetze' }; localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(sv)); });
+  await page.addInitScript(() => { if (sessionStorage.getItem('alt')) return; sessionStorage.setItem('alt', '1'); localStorage.removeItem('wachstum-profil'); const sv = JSON.parse(localStorage.getItem('wachstum-prototyp-v1')); sv.st.chr = { name: 'Alt', skin: 4, hair: 4, hairC: 1, top: 2, pants: 'hose', pantsC: 1, boots: 2, hat: 'muetze' }; sv.st.chrAuto = 0; localStorage.setItem('wachstum-prototyp-v1', JSON.stringify(sv)); });
   await page.reload(); await page.waitForFunction(() => window.__api && window.__st); await page.waitForTimeout(1100);
   await page.evaluate(() => { window.__st.speed = 0; window.__api.uiMode('cozy'); });
   expect(await page.evaluate(() => window.__st.chr)).toMatchObject({ name: 'Alt', hair: 4, pattern: 'uni', extra: 'keins' });

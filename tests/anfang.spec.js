@@ -358,12 +358,12 @@ test('Ladebildschirm und Reisekarte: Version mittig unten, Keimling wächst sync
     const v = document.getElementById('lsVer');
     return {
       ver: /#ladeSchirm \.ls-ver\{[^}]*left:50%[^}]*transform:translateX\(-50%\)/.test(s),
-      stem: /@keyframes lsStem/.test(s) && /\.ls-stem\{[^}]*animation:lsStem 2\.4s ease-out/.test(s),
-      leafL: /@keyframes lsGrowL/.test(s) && /\.ls-leaf-l\{[^}]*animation:lsGrowL 2\.4s ease-out/.test(s),
-      leafR: /@keyframes lsGrowR/.test(s) && /\.ls-leaf-r\{[^}]*animation:lsGrowR 2\.4s ease-out/.test(s),
-      leafL2: /@keyframes lsGrowL2/.test(s) && /\.ls-leaf-l2\{[^}]*animation:lsGrowL2 2\.4s ease-out/.test(s),
-      leafR2: /@keyframes lsGrowR2/.test(s) && /\.ls-leaf-r2\{[^}]*animation:lsGrowR2 2\.4s ease-out/.test(s),
-      bloom: /@keyframes lsBloom/.test(s) && /\.ls-bloom\{[^}]*animation:lsBloom 2\.4s ease-out/.test(s),
+      stem: /@keyframes lsStem/.test(s) && /\.ls-stem\{[^}]*animation:lsStem 1\.2s [^}]*forwards/.test(s),
+      leafL: /@keyframes lsGrowL/.test(s) && /\.ls-leaf-l\{[^}]*animation:lsGrowL 1\.2s [^}]*forwards/.test(s),
+      leafR: /@keyframes lsGrowR/.test(s) && /\.ls-leaf-r\{[^}]*animation:lsGrowR 1\.2s [^}]*forwards/.test(s),
+      leafL2: /@keyframes lsGrowL2/.test(s) && /\.ls-leaf-l2\{[^}]*animation:lsGrowL2 1\.2s [^}]*forwards/.test(s),
+      leafR2: /@keyframes lsGrowR2/.test(s) && /\.ls-leaf-r2\{[^}]*animation:lsGrowR2 1\.2s [^}]*forwards/.test(s),
+      bloom: /@keyframes lsBloom/.test(s) && /\.ls-bloom\{[^}]*animation:lsBloom 1\.2s [^}]*forwards/.test(s),
       noBar: !document.querySelector('#ladeSchirm .ls-prog'),
       hasVer: !!(v && /^v\d/.test(v.textContent.trim()))
     };

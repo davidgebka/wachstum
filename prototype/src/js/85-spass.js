@@ -456,12 +456,12 @@ ACT.czWish = () => {
     el.querySelectorAll('[data-w]').forEach((b) => { b.onclick = () => { const k = b.dataset.w; if (sel.has(k)) sel.delete(k); else if (sel.size < 3) sel.add(k); else return; b.setAttribute('aria-pressed', sel.has(k)); }; });
     const pa = el.querySelector('#wishPlanAll');
     if (pa) pa.onclick = () => {
-      if (!sel.size) { toast('Wähle zuerst mindestens ein Wunschgemüse aus.'); return; }
+      if (!sel.size) { toast('Wähle zuerst mindestens ein Wunschgemüse aus.', null, null, undefined, true); return; }
       st.wish = { y: st.year, k: [...sel], got: w ? w.got.filter((k) => sel.has(k)) : [] };
       let n = 0;
       [...sel].forEach((k) => { if (WIN[k] && d >= WIN[k][0] - 3 && d <= WIN[k][1] && !wPlanned(k)) { const q = rotFree(k, d); if (q && CMD.plant(q.k, k, 'now')) n++; } });
       save(); zuDlg(); renderPanel();
-      toast(n ? n + ' Wunschgemüse auf freie Felder verteilt.' : 'Gerade war kein passendes freies Feld frei oder alles ist schon gepflanzt.');
+      toast(n ? n + ' Wunschgemüse auf freie Felder verteilt.' : 'Gerade war kein passendes freies Feld frei oder alles ist schon gepflanzt.', null, null, undefined, true);
     };
   };
   modal(html(), bind, () => { if (!sel.size) return; st.wish = { y: st.year, k: [...sel], got: w ? w.got.filter((k) => sel.has(k)) : [] }; save(); renderPanel(); });

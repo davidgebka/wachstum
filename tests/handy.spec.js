@@ -101,7 +101,7 @@ test('Beet wählen, Zoomen, Pfeil zur Figur, Bank am Beet, Name aus der Bepflanz
   await page.evaluate(() => { const s = window.__st, f = window.__api.life().fig; s.follow = false; s.tx = f[0] + (f[0] > 0 ? -4 : 4); window.__api.render(); });
   await expect(page.locator('#figPfeil')).toBeVisible(); await page.tap('#figPfeil'); await expect(page.locator('#figPfeil')).toBeHidden(); expect(await page.evaluate(() => window.__st.follow)).toBe(false);
   // eine Bank dicht vor dem Beet gewinnt den Tipp, wo sie davor steht
-  const bank = await page.evaluate(() => window.__api.tx((o) => { const G = o.GARD, b = G.beds[0]; for (let r = 0; r < 4; r++) for (let x = b.x - 1.5; x <= b.x + 1.5; x += 0.25) for (let z = b.z + 0.6; z <= b.z + 2; z += 0.1) if (window.__api.cmd('dekoAdd', 'holzbank', x, z, r)) return G.deko[G.deko.length - 1]; return null; }));
+  const bank = await page.evaluate(() => window.__api.tx((o) => { const G = o.GARD, b = G.beds[0]; for (let r = 0; r < 4; r++) for (let x = b.x + 1.5; x >= b.x - 1.5; x -= 0.25) /* von rechts: links steht manchmal der Nachbar am Zaun davor */ for (let z = b.z + 0.6; z <= b.z + 2; z += 0.1) if (window.__api.cmd('dekoAdd', 'holzbank', x, z, r)) return G.deko[G.deko.length - 1]; return null; }));
   const treffer = () => page.evaluate((d) => window.__api.tx((o) => { const [px, py] = o.proj(d.x, 0.42, d.z), h = o.hitAt(px, py); return h && [h.k, h.ref === d.id]; }), bank);
   await expect.poll(treffer).toEqual(['deko', true]);
   expect(errors).toEqual([]);
@@ -126,7 +126,7 @@ test('Unten fünf Zeichen: ein Tipp öffnet das Blatt, derselbe oder ein Tipp in
 });
 
 // Rest der Oberfläche (v0.70)
-test('Zuschauen erklärt nur, das Haus führt zum Anfang, Bestand hinter dem Namen, „Fertig“ im Figureneditor, Verpasstes unter „Aufgaben“', async ({ page }) => {
+test('Zuschauen erklärt nur, das Haus führt zum Anfang, Bestand hinter dem Namen, Haken im Figureneditor, Verpasstes unter „Aufgaben“', async ({ page }) => {
   const errors = await open(page, { raffer: 4 }), menue = page.locator('#objMenu'); await stufe(page, 'watch');
   const pick = () => page.evaluate(() => window.__st.pick.length), n0 = await pick();
   for (const h of ['beet', 'baum', 'obj']) {
@@ -140,9 +140,9 @@ test('Zuschauen erklärt nur, das Haus führt zum Anfang, Bestand hinter dem Nam
   await expect(page.locator('#placeBar')).toBeHidden(); await expect(page.locator('#secPlant')).toBeHidden(); expect(await page.evaluate(() => [window.__st.lvl, window.__st.sideTab])).toEqual(['garden', 'heute']);
   // Bestand
   await page.evaluate(() => { window.__st.pick.push({ y: window.__st.year, d: 1, b: 'I', k: 'T', kg: 1.2 }); }); await page.tap('#weltBtn'); await page.tap('#dlg [data-gt="garten"]'); await expect(page.locator('#dlg .best').first()).toContainText('1,2 kg'); await page.keyboard.press('Escape');
-  // Figur: Titel, „×“ und „Fertig“ sind auch weiter unten zu sehen
+  // Figur: Titel, der Haken ist auch weiter unten zu sehen
   await page.evaluate(() => window.__api.tx((o) => o.ACT.chrEdit())); await page.evaluate(() => { document.querySelector('#dlgIn').scrollTop = 500; });
-  await expect(page.locator('#dlg .dlgX')).toBeInViewport({ ratio: 0.9 }); await page.tap('#dlg .fertig .btn'); await expect(page.locator('#dlg')).toBeHidden();
+  await expect(page.locator('#dlg .dlgX')).toBeInViewport({ ratio: 0.9 }); await page.tap('#dlg .dlgX.ok'); await expect(page.locator('#dlg')).toBeHidden();
   await page.evaluate(() => window.__api.tx((o) => o.toast('Testmeldung'))); await page.tap('#tHeute'); await page.evaluate(() => window.__api.tx((o) => o.zettel({ i: 'dank', k: 'Dein Ziel', t: 'Danke', x: 'Ein Zettel', b: 'Ansehen' }))); await expect(page.locator('#zettel')).toBeVisible(); await page.tap('#zettel .ztX');
   await page.locator('[data-act=post].neu').tap(); await expect(page.locator('#dlg [data-brief]')).toContainText('Ein Zettel'); await expect(page.locator('.gem')).toContainText('Testmeldung');
   expect(errors).toEqual([]);

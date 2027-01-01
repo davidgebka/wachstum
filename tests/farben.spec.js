@@ -71,7 +71,7 @@ test('Überdruck: jede Jahreszeit hat ihre Farbe, tiefe Sonne wärmt', async () 
 
 test('Menü „Darstellung“ schaltet den abstrakten Modus und zurück; die Seite trägt die Regionsfarben', async ({ page }) => {
   const errors = await open(page), neu = async () => { await page.waitForLoadState('load'); await page.waitForFunction(() => window.__api && window.__st); await ruhe(page); };
-  const bild = async (v) => { await page.evaluate(() => { window.__api.uiMode('cozy'); window.__api.open('darst'); }); await Promise.all([page.waitForNavigation(), page.click('#dsBild [data-v="' + v + '"]')]); await neu(); };
+  const bild = async (v) => { await page.evaluate(() => { window.__api.uiMode('cozy'); window.__api.open('darst'); }); await Promise.all([page.waitForNavigation(), (async () => { await page.click('#dsBild [data-v="' + v + '"]'); await page.click('#dsSave'); })()]); await neu(); };
   const lage = () => page.evaluate(() => window.__api.tx((o) => ({ abs: o.STYLE.abstrakt, n: o.STYLE.paletteActiveColors.length, ok: getComputedStyle(document.documentElement).getPropertyValue('--ok').includes(o.UIVARS.hell.ok) })));
   expect(await lage()).toMatchObject({ abs: false, ok: true });
   await bild('abstrakt'); expect((await lage()).abs).toBe(true); expect((await lage()).n).toBeLessThanOrEqual(6);
@@ -99,14 +99,14 @@ test('Menü öffnet über „⋯“ und schließt; Palette wählen hält die Pal
   await page.click('#dlg [data-x=close]');
   await expect(page.locator('#dlg')).not.toHaveAttribute('open', '');
   await darst(page);
-  await Promise.all([page.waitForNavigation(), page.click('#dsPal [data-v=acht]')]);
+  await Promise.all([page.waitForNavigation(), (async () => { await page.click('#dsPal [data-v=acht]'); await page.click('#dsSave'); })()]);
   await neu(page);
   expect(await page.evaluate(() => window.__api.palette())).toBe('acht');
   await page.reload(); await neu(page);
   expect(await page.evaluate(() => window.__api.palette())).toBe('acht');
   await page.evaluate(() => window.__api.uiMode('cozy')); await darst(page);
   await expect(page.locator('#dsPal [data-v=acht]')).toHaveAttribute('aria-pressed', 'true');
-  await Promise.all([page.waitForNavigation(), page.click('#dsPal [data-v=standard]')]);
+  await Promise.all([page.waitForNavigation(), (async () => { await page.click('#dsPal [data-v=standard]'); await page.click('#dsSave'); })()]);
   await neu(page);
   expect(await page.evaluate(() => window.__api.palette())).toBe('standard');
   expect(errors).toEqual([]);

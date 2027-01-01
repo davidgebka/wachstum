@@ -274,7 +274,7 @@ test('Das Paket Süddeutschland hat die Bildfelder; Jägerzaun nur an der Nordse
   expect(p.edge).toEqual({ N: 'jaegerzaun' });
   expect(p.ground).toEqual(['soil', 'path', 'lawn']);
   expect(p.scene).toEqual(expect.arrayContaining(['sky', 'hemi', 'sun']));
-  expect(p.amb).toEqual(['glocke', 'grille']); expect(p.say).toEqual([]);
+  expect(p.amb).toEqual(['glocke', 'grille', 'frosch']); expect(p.say).toEqual([]);
   expect(p.kit).toMatchObject({ wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein' });
   expect(p.sum).toBe('#d9ccb0'); expect(p.soil).toEqual(['#8c5432', '#8c5432']); expect(p.path).toBe('fae0c8'); expect(p.bg).toBe('light-dark(#e8ecee, #2b2422)');
   const e = await page.evaluate(() => window.__api.edge());
@@ -359,8 +359,8 @@ test('Japan streicht die Eisheiligen und spricht Tōhoku-Dialekt, Umgebungsgerä
   const errors = await open(page);
   const l = await page.evaluate(() => window.__api.sayList('th_spr'));
   expect(l).not.toContain('Nach den Eisheiligen dürfen die Tomaten raus.'); expect(l.length).toBeGreaterThanOrEqual(3); for (const x of l) expect(x).toMatch(/[\u3040-\u30ff\u4e00-\u9fff]/); // Sprechblasen ganz auf Japanisch (E7)
-  expect((await page.evaluate(() => window.__api.pkg())).amb).toEqual(['zikade', 'frosch', 'windspiel']);
-  for (const k of ['glocke', 'moewe', 'zikade', 'frosch', 'windspiel']) expect(await page.evaluate((x) => window.__api.ambPlay(x), k), k).toBe(true);
+  expect((await page.evaluate(() => window.__api.pkg())).amb).toEqual(['zikade', 'frosch', 'windspiel', 'grille']);
+  for (const k of ['glocke', 'moewe', 'zikade', 'frosch', 'windspiel', 'grille']) expect(await page.evaluate((x) => window.__api.ambPlay(x), k), k).toBe(true);
   expect(errors).toEqual([]);
 });
 

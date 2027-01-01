@@ -243,7 +243,7 @@ test('Futterhaus: aufhängen, füllen, mehr Gäste im Winter; Vogelbuch zählt A
   await page.click('#secPlant [data-act=nbuch]'); await page.click('#dlg [data-nbt=voegel]');
   await expect(page.locator('#dlg .note').first()).toContainText('5 von 25 Arten');
   await expect(page.locator('#dlg .note').first()).toContainText('8 Punkte');
-  await expect(page.locator('#dlg .vb.yes')).toHaveCount(5);
+  await expect(page.locator('#dlg .nbCard.yes')).toHaveCount(5);
   // gespeichert und nach dem Laden noch da
   await page.evaluate(() => window.__api.save());
   await page.reload(); await page.waitForFunction(() => window.__api && window.__st);

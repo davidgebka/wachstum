@@ -639,7 +639,7 @@ test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen',
   await expect(page.locator('#objMenu')).toContainText('Schuppen');
   await page.click('#objMenu [data-o=bauen]');
   await page.locator('#secPlant .tourPick button', { hasText: 'Obstbaum pflanzen' }).click();
-  await expect(page.locator('#dlg')).toContainText('Welcher Baum');
+  await expect(page.locator('#dlg')).toContainText('Welcher Obstbaum');
   await page.click('#dlg [data-x=close]');
   await ruhe(page);
   // nach dem Umsetzen steht die Figur am Haufen: am Rand antippen
@@ -711,12 +711,12 @@ test('Vorratskorb: Die Körbe stehen in geraden Spalten, am Handy drei', async (
   expect(x.length).toBeGreaterThan(5); expect(new Set(x).size).toBe(3); expect(errors).toEqual([]);
 });
 
-test('Fenster, die sofort speichern, haben oben und unten einen Haken und melden jede Änderung', async ({ page }) => {
+test('Fenster, die sofort speichern, haben oben einen Haken, unten steht „Alles ist gespeichert“, und melden jede Änderung', async ({ page }) => {
   const errors = await open(page, { stufe: 'cozy' });
   for (const w of ['tiere', 'chrEdit', 'power']) {
-    await page.evaluate((k) => window.__api.tx((o) => o.ACT[k]()), w); await expect(page.locator('#dlg .dlgX.ok svg'), w).toHaveCount(1); await expect(page.locator('#dlg .fertig .btn svg'), w).toHaveCount(1);
-    if (w === 'chrEdit') { await page.click('#dlg [data-k=freckles][data-v=falten]'); await expect(page.locator('#dlg .fertig span')).toHaveText('Gespeichert'); await expect(page.locator('#dlg .fertig span')).toHaveText('Alles ist gespeichert'); }
-    await page.click('#dlg .fertig .btn'); await expect(page.locator('#dlg')).toBeHidden();
+    await page.evaluate((k) => window.__api.tx((o) => o.ACT[k]()), w); await expect(page.locator('#dlg .dlgX.ok svg'), w).toHaveCount(1); await expect(page.locator('#dlg .savedHint'), w).toHaveText('Alles ist gespeichert');
+    if (w === 'chrEdit') { await page.click('#dlg [data-k=freckles][data-v=falten]'); await expect(page.locator('#dlg .savedHint span')).toHaveText('Gespeichert'); await expect(page.locator('#dlg .savedHint span')).toHaveText('Alles ist gespeichert'); }
+    await page.click('#dlg .dlgX.ok'); await expect(page.locator('#dlg')).toBeHidden();
   }
   expect(errors).toEqual([]);
 });

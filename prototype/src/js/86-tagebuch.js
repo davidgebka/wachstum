@@ -17,7 +17,7 @@ const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).
 const jForm = (type, bid, k) => {
   const d = Math.floor(st.day), crops = jCrops(bid);
   let h = '<div class="jform" data-type="' + type + '"><div class="seg" role="group" aria-label="Art des Eintrags">' + Object.entries(JT).map(([t, n]) => '<button data-jt="' + t + '" aria-pressed="' + (t === type) + '">' + n + '</button>').join('') + '</div>';
-  h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1" aria-label="Einen Tag früher">−</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + jahrZ(jahrVon(st.year, dm(d)[1])) + '</b><button class="mini" data-jd="1" aria-label="Einen Tag später">+</button></div>';
+  h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1"' + (d <= 1 ? ' disabled' : '') + ' aria-label="Einen Tag früher">−</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + jahrZ(jahrVon(st.year, dm(d)[1])) + '</b><button class="mini" data-jd="1"' + (d >= 365 ? ' disabled' : '') + ' aria-label="Einen Tag später">+</button></div>';
   h += '<label class="fld"><span>Beet</span><select id="jBed"><option value="">ganzer Garten</option>' + BEDS.map((b) => '<option value="' + b.id + '"' + (b.id === bid ? ' selected' : '') + '>' + beetN(b) + '</option>').join('') + '</select></label>';
   h += '<div class="jh"' + (type === 'harvest' ? '' : ' hidden') + '><label class="fld"><span>Kultur</span><select id="jK">' + crops.map((x) => '<option value="' + x + '"' + (x === k ? ' selected' : '') + '>' + nmK(x) + '</option>').join('') + '</select></label><label class="fld"><span>Menge in kg</span><input id="jKg" type="number" inputmode="decimal" min="0" max="500" step="0.05" value="0.5"></label></div>';
   h += '<label class="fld"><span>Notiz (freiwillig)</span><input id="jTxt" maxlength="140" placeholder="z. B. erste reife Tomate, Hagel, gemulcht"></label>';
@@ -27,7 +27,7 @@ const bindJForm = (el, after) => {
   const f = el.querySelector('.jform'); if (!f) return;
   f.querySelectorAll('[data-jt]').forEach((b) => { b.onclick = () => { f.dataset.type = b.dataset.jt; f.querySelectorAll('[data-jt]').forEach((x) => x.setAttribute('aria-pressed', x === b)); f.querySelector('.jh').hidden = b.dataset.jt !== 'harvest'; }; });
   const jb = f.querySelector('#jBed'), jk = f.querySelector('#jK'); if (jb && jk) jb.onchange = () => { const v = jk.value; jk.innerHTML = jCrops(jb.value).map((x) => '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + nmK(x) + '</option>').join(''); };
-  f.querySelectorAll('[data-jd]').forEach((b) => { b.onclick = () => { const e = $('#jDay'), d = Math.max(1, Math.min(365, +e.dataset.d + +b.dataset.jd)); e.dataset.d = d; e.textContent = fmt(d) + ' ' + jahrZ(jahrVon(st.year, dm(d)[1])); }; });
+  f.querySelectorAll('[data-jd]').forEach((b) => { b.onclick = () => { const e = $('#jDay'), d = Math.max(1, Math.min(365, +e.dataset.d + +b.dataset.jd)); e.dataset.d = d; e.textContent = fmt(d) + ' ' + jahrZ(jahrVon(st.year, dm(d)[1])); f.querySelectorAll('[data-jd]').forEach((q) => { q.disabled = d <= 1 ? q.dataset.jd < 0 : d >= 365 && q.dataset.jd > 0; }); }; });
   f.querySelector('[data-x="jsave"]').onclick = () => {
     const t = f.dataset.type, e = { t, y: st.year, d: +$('#jDay').dataset.d, b: $('#jBed').value || null, txt: $('#jTxt').value.trim().slice(0, 140) };
     const say = (m) => { f.querySelector('[data-x="jmsg"]').textContent = m; };
@@ -53,7 +53,9 @@ const jourHTML = () => {
   h += '<h3>Einträge</h3>' + (all.length ? '<ul class="jlist">' + all.map((e) => '<li><em>' + fmt(e.d) + '</em><div>' + e.html + '</div>' + (e.i != null ? '<button class="omX" data-jdel="' + e.i + '" aria-label="Eintrag löschen">×</button>' : '') + '</li>').join('') + '</ul>' : '<div class="note">Noch keine Einträge.</div>');
   return h;
 };
-const postkarteExport = () => {
+const postkarteExport = (kn) => {
+  const wort = kn && kn.textContent, fertig = () => { if (kn) { kn.disabled = false; kn.textContent = wort; } };
+  if (kn) { kn.disabled = true; kn.textContent = 'Wird gezeichnet …'; } // am Handy dauert das Bild einen Moment
   try {
     const src = gartenBild(0, 0, Math.max(GARD.lawn.w, GARD.lawn.d) * 1.25), im = new Image();
     im.onload = () => {
@@ -62,16 +64,16 @@ const postkarteExport = () => {
       g.drawImage(im, 24, 24, 592, 358);
       g.fillStyle = TOPF.tinte; g.font = 'bold 20px Manrope, sans-serif'; g.fillText((GARD.name || REG.n) + ' · ' + jahrT(st.year), 24, 414);
       g.font = '14px Manrope, sans-serif'; g.fillStyle = TOPF.schiefer; g.fillText(fmt(Math.floor(st.day)) + ' · ' + REG.n, 440, 413);
-      c.toBlob((b) => { if (b) download('wachstum-postkarte.png', b, 'image/png'); toast('Postkarte gespeichert.'); });
+      c.toBlob((b) => { fertig(); if (b) download('wachstum-postkarte.png', b, 'image/png'); toast('Postkarte gespeichert.', null, null, undefined, true); });
     };
     im.src = src;
-  } catch (e) { toast('Postkarte konnte gerade nicht erstellt werden.'); }
+  } catch (e) { fertig(); toast('Postkarte konnte gerade nicht erstellt werden.', null, null, undefined, true); }
 };
 const openJour = () => modal(jourHTML(), (el) => {
   bindJForm(el, openJour);
   el.querySelectorAll('[data-jdel]').forEach((b) => { b.onclick = () => { JOUR.splice(+b.dataset.jdel, 1); save(); refresh(true); openJour(); }; });
   el.querySelectorAll('[data-vors]').forEach((b) => { b.onclick = () => { st.vorsatz = b.dataset.vors || null; save(); openJour(); }; });
-  const pk = el.querySelector('[data-postkarte]'); if (pk) pk.onclick = () => postkarteExport();
+  const pk = el.querySelector('[data-postkarte]'); if (pk) pk.onclick = () => postkarteExport(pk);
 });
 ACT.jour = openJour;
 // ---------- Export ----------

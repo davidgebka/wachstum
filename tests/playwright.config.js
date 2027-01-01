@@ -1,6 +1,7 @@
 // Startet einen kleinen Webserver für prototype/ und testet die gebaute index.html.
 // Vorher bauen: python3 prototype/build.py
 const { defineConfig, devices } = require('@playwright/test');
+if (!process.env.LC_ALL && !/utf-?8/i.test(process.env.LANG || '')) process.env.LC_ALL = 'C.UTF-8'; // sonst heißt eine Datei mit Umlaut beim Herunterladen nur „download“
 const PORT = process.env.PW_PORT || 4173; // Parallelbetrieb: eigener Port je Arbeitskopie
 const NODE_FILES = /(modell|nachbarn|probespiel|roboter|schutt|zweck)\.spec\.js/;
 const ONLY_NODE = process.env.PW_NODE === '1';

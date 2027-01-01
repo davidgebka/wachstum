@@ -1,14 +1,22 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.171",
+  "version": "0.171.1",
   "datum": "2027-01-01",
   "neu": [
-    "Jeder neue Garten beginnt wieder bei der ersten Stufe, und Neues kommt mit seinen Zielen dazu",
-    "Fundstücke: Etwa einmal in der Woche taucht beim Gärtnern etwas auf, zum Beispiel Deko, ein Kleidungsstück, ein Rest Farbe oder eine alte Sorte",
-    "Nichts kommt doppelt, nichts verfällt, und was du findest, gilt in allen Gärten. Wie viel noch fehlt, steht bei deiner Gärtner-Stufe",
-    "Angefangene Gärten behalten alles. Wer nicht warten mag, tippt bei der Stufe auf „Alles freischalten“"
+    "Wunschgemüse: „Im Garten verteilen“ antwortet jetzt sofort",
+    "Tagebuch: „Postkarte speichern“ zeigt, dass gezeichnet wird, und die Tagesknöpfe sind am Jahresanfang und Jahresende gesperrt"
   ],
   "frueher": [
+    {
+      "version": "0.171",
+      "datum": "2027-01-01",
+      "neu": [
+        "Jeder neue Garten beginnt wieder bei der ersten Stufe, und Neues kommt mit seinen Zielen dazu",
+        "Fundstücke: Etwa einmal in der Woche taucht beim Gärtnern etwas auf, zum Beispiel Deko, ein Kleidungsstück, ein Rest Farbe oder eine alte Sorte",
+        "Nichts kommt doppelt, nichts verfällt, und was du findest, gilt in allen Gärten. Wie viel noch fehlt, steht bei deiner Gärtner-Stufe",
+        "Angefangene Gärten behalten alles. Wer nicht warten mag, tippt bei der Stufe auf „Alles freischalten“"
+      ]
+    },
     {
       "version": "0.170",
       "datum": "2027-01-01",

@@ -32,6 +32,7 @@
 | **G** | [Feste und Geschichte](#etappe-g--feste-und-geschichte) (137, 138) in vier Teilen | ✅ 26.12. (G1–G4, alle sechs Regionen; inkl. Kirschblüte in Tōhoku) |
 | **H** | [Aus dem elften Spieletest](#etappe-h--aus-dem-elften-spieletest) (139–147) | ✅ 26.12. (H1–H3) |
 | **J** | [Schneller und schlanker](#etappe-j--schneller-und-schlanker) aus dem Code-Audit | ✅ 26.12. (J1–J4) |
+| **L** | [Mehr Leben im Garten](#etappe-l--mehr-leben-im-garten): Bäume ohne feste Grenze, Nebel, Spuren im Schnee, Besuch, den man sieht, Obstsorten, Alter und Kreislauf | offen, von David am 1.1.2027 ausgewählt (E49) |
 | **10–18** | Widou 2010, Levante, Havanna 2000, Kerala 1960, Kenia 2070, Anden, Aotearoa, Amazonas 1952, Kuala Lumpur 2040 ([Reihenfolge und Begründung](#neue-regionen)) | ⏸ **ruht** seit 27.12. (E44); Widou ist gebaut, aber ausgeblendet |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
@@ -263,6 +264,21 @@ Grundlage ist das externe [Code-Audit](code-audit.md) vom 26.12. (Stand `v0.99`)
 
 **J4, Feinschliff (P3):** Hintergrundfarbe nur bei Änderung setzen, `structuredClone()` wo es passt, Weltkarte und Tierdaten erst bei Bedarf auswerten, seltener zeichnen in der Pause.
 
+## Etappe L – Mehr Leben im Garten
+Von David am 1.1.2027 aus 30 Vorschlägen ausgewählt (E49), die Reihenfolge ist ein Vorschlag. Alle sechs Gärten sind gemeint, außer wo es etwas dort nicht gibt.
+
+| Nr. | Was | Befund im Code | Umfang |
+|---|---|---|---|
+| **L1** | **Obstbäume ohne feste Grenze:** Es zählt nur, ob ein Platz frei ist (Abstand, Schatten, Ufer). Passt keiner mehr, steht der Grund dabei (Punkt 194) | Drei Grenzen, die sich widersprechen: 6 in „Garten bearbeiten“ (`81-baum-panel.js`), 6 bis 18 je nach Größe beim Pflanzen (`baumMax`), und beim Laden bleiben nur 12 (`25-obst.js`), **der Rest geht verloren**. Vorher messen, wie viele Bäume ein Handy flüssig zeigt | klein |
+| **L2** | **Nebel am Morgen:** an kühlen, klaren Herbsttagen, löst sich auf | gibt es nicht | klein |
+| **L3** | **Spuren im Schnee:** Figur, Hund, Katze und wilde Gäste; am Morgen sieht man, wer nachts da war. Neuer Schnee deckt sie zu | gibt es nicht | klein |
+| **L4** | **Ereignisse, die man sieht:** Der Wanderhändler steht am Zugang und tauscht, Besuch kommt herein, Zugvögel ziehen über den Garten | nur Textmeldungen (`88e-ereignisse.js`) | mittel |
+| **L5** | **Mehr Obstsorten,** mit echten Unterschieden bei Reife, Lagerung und Krankheiten, belegt je Region (Punkt 187) | Apfel 11, Birne 6, Zwetschge und Olive 5, Kirsche 4, alle anderen 1 bis 3 | mittel |
+| **L6** | **Lebendiger Kreislauf:** Hecke, Teich, Totholz und wilde Ecken locken sichtbar Tiere an, die Läuse und Schnecken fressen. Man sieht, wer wem hilft | Die Wirkung wird zum Teil schon gerechnet, im Bild sieht man davon wenig | groß |
+| **L7** | **Langes Gedächtnis:** Nach fünf oder zehn Jahren sieht man dem Garten sein Alter an: große Bäume, Moos auf den Mauern, gewachsener Boden, ausgetretene Wege | Bäume werden älter, im Bild ändert sich sonst wenig (noch nicht im Einzelnen geprüft) | groß |
+
+L6 und L7 gehören zusammen: Wer alte Ecken stehen lässt, bekommt mehr Tiere. Vor dem Bau kommt ein Plan an David.
+
 ## Später oder nur bei Bedarf
 Von David am 23.12. so eingeordnet, noch ohne Termin.
 
@@ -404,6 +420,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | **E46** | Startgärten und Zugänge (1.1.2027, Spieletest 17, Punkte 230 und 234) | Neue Gärten starten mit **höchstens 3 Beeten, 8 Kulturen und 3 Aufgaben am ersten Tag, ohne Deko**. Ausnahme nur, was den Ort ausmacht (Schutt in New York, Dampfbad und Maisspeicher in Xochimilco). **Jeder Garten hat einen Zugang von der Bildkante** nach dem Vorbild von Island (`29x-zugang.js`). |
 | **E47** | Nach und nach freischalten (1.1.2027, Punkte 202 und 232) | **Jeder neue Garten beginnt wieder bei der ersten Stufe**, gezählt werden nur seine Ziele. Was man zum Gärtnern braucht, kommt fest mit den Stufen. Deko, Kleidung, Farben und alte Sorten tauchen **überraschend beim Gärtnern auf, etwa einmal je Gartenwoche** (`12e-funde.js`): nie doppelt, nichts verfällt, spätestens drei Tage nach Fälligkeit von selbst. **Gefundenes gilt in allen Gärten.** „Alles freischalten“ bleibt. Gärten von vor `v0.171` behalten alles; wer „Planen“ einmal kennt, behält es. |
 | **E48** | Dachgarten 2040 (1.1.2027, Punkt 227) | Die Stadt ist **Kuala Lumpur**, auf dem Dach eines Wohnblocks. Der Ort ist eingeplant, die Pause für neue Regionen (E44) gilt weiter. Gebaut wird erst auf Davids Startzeichen. |
+| **E49** | Mehr Leben im Garten (1.1.2027) | Aus 30 Vorschlägen gewählt: 1, 3, 4, 11, 17 und 26 mit 28 zusammen, allgemein **mehr Leben**. Obstbäume haben **keine feste Obergrenze**, der Platz entscheidet. Einzelheiten in [Etappe L](#etappe-l--mehr-leben-im-garten). |
 
 ## Was fertig ist
 

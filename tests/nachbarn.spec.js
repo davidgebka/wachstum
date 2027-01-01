@@ -21,7 +21,7 @@ test('Hydrant füllt die Fässer, Samenbomben locken Bestäuber, und beides gibt
     E('st.day = 120; st.seeds = {}'); o.ohne = E('CMD.bombe()'); E("st.seeds = { T: st.year }"); o.b = E('!!CMD.bombe()'); o.zwei = E('CMD.bombe()'); o.bonus = E('[bombBonus(130), bombBonus(200)]');
     E("GARD.bomben.push({ x: 'a' }); sanGard()"); o.san = E('GARD.bomben.length'); return o; });
   expect(r.ok).toEqual([true, false]); expect(r.nach).toBe(true); expect([r.ohne, r.b, r.zwei]).toEqual([null, true, null]); expect(r.bonus).toEqual([1, 1.02]); expect(r.san).toBe(1);
-  const s = await rechner({ region: 'sued' }).evaluate(() => { const E = window.__E; E('nbTag(200)'); return [E('nbListe().length <= 2 && REG.nbPause === 27'), E('CMD.hydrant()'), E('CMD.bombe()'), E('strTasks(200).length'), E('torWeg()'), E('rasenBluete(200)')]; });
+  const s = await rechner({ region: 'sued' }).evaluate(() => { const E = window.__E; E('nbTag(200)'); return [E('nbListe().length <= 4 && REG.nbPause === 27'), E('CMD.hydrant()'), E('CMD.bombe()'), E('strTasks(200).length'), E('torWeg()'), E('rasenBluete(200)')]; });
   expect(s).toEqual([true, false, null, 0, null, 1]);
 });
 
