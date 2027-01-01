@@ -208,21 +208,11 @@ ACT.tDel = () => { const t = treeSel(); if (!t) return; if (!tDel) { tDel = true
 const treeRows = (d) => GARD.trees.map((t) => { const r = TSIM[t.id]; return '<button class="bedRow" data-act="tree" data-tr="' + t.id + '"><b>' + esc(treeName(t)) + '</b><span class="crops"><span><i style="background:' + OBST[t.art].col + '"></i>' + esc(treeStage(t, d)) + '</span></span><span class="yl">' + (r ? 'Ernte ' + jahrT(st.year) + ' ' + kg(r.kg) + ' kg' + (r.kg > 0.1 ? ', ab ' + fmt(Math.min(...r.grp.map((q) => q.hw[0]))) : '') : '') + '</span></button>'; }).join('');
 // ---------- Garten bearbeiten: Bäume pflanzen und roden ----------
 let pArt = 'apfel', pV = '', pUl = '';
-const freeTreeSpot = () => {
-  const L = GARD.lawn; let best = null, bs = -1;
-  for (let x = -L.w / 2 + 0.8; x <= L.w / 2 - 0.8; x += 0.25) for (let z = -0.2 - L.d / 2 + 0.8; z <= -0.2 + L.d / 2 - 0.8; z += 0.25) {
-    if (GARD.beds.some((b) => Math.abs(b.x - x) < b.nx * CELL / 2 + 0.5 && Math.abs(b.z - z) < b.nz * CELL / 2 + 0.5)) continue;
-    if ((nearShed(x, z, 0.9) || tankNah(x, z, 0.5)) || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) continue;
-    const dt = Math.min(4, ...GARD.trees.map((t) => Math.hypot(x - t.x, z - t.z))), sc = dt - 0.15 * Math.abs(z + (LAT < 0 ? -1 : 1) * L.d / 2); // lieber auf der Seite ohne Sonne (Norden, auf der Südhalbkugel Süden), dann beschattet er weniger
-    if (dt >= 1.2 && sc > bs) { bs = sc; best = { x: Math.round(x * 20) / 20, z: Math.round(z * 20) / 20 }; }
-  }
-  return best;
-};
 const treeEditor = () => {
   let h = '<h3>Obstbäume</h3>';
   h += GARD.trees.length ? GARD.trees.map((t) => '<div class="stp"><span>' + esc(treeName(t)) + ' · ' + esc(ulOf(t.art, t.ul).n) + '</span><button class="omX" data-act="delTree" data-id="' + t.id + '" aria-label="' + esc(treeName(t)) + ' roden">×</button></div>').join('') : '<div class="note">Noch kein Obstbaum.</div>';
-  const spot = freeTreeSpot();
-  h += '<div class="btnrow"><button class="btn ghost" data-act="addTree"' + (GARD.trees.length >= 6 || !spot ? ' disabled' : '') + '>' + (spot ? 'Baum pflanzen' : 'Kein Platz mehr frei') + '</button></div>';
+  const spot = baumArten().some(baumPasst);
+  h += '<div class="btnrow"><button class="btn ghost" data-act="addTree"' + (spot ? '' : ' disabled') + '>' + (spot ? 'Baum pflanzen' : 'Kein Platz mehr frei') + '</button></div>';
   return h;
 };
 ACT.delTree = (el) => CMD.removeTree(el.dataset.id);

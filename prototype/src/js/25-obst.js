@@ -228,12 +228,12 @@ const feigeis0 = () => ({
     { az: 150, a: 14, L: 0, d: 0, ws: 0, fw: 0, v: 'dottato', bud: 0 }
   ] }
 });
-// geladene Bäume prüfen: bekannte Art, Sorte und Unterlage, Zahlen begrenzt, höchstens 6 Bäume
+// geladene Bäume prüfen: bekannte Art, Sorte und Unterlage, Zahlen begrenzt, die Obergrenze schützt nur vor kaputten Dateien, so viele passen in keinen Garten
 const sanTrees = (g) => {
   if (!Array.isArray(g.trees)) g.trees = g.tree ? (g.tree.on === false ? [] : [Object.assign(tree0(), { x: g.tree.x, z: g.tree.z })]) : [tree0()];
   delete g.tree;
   const seen = {};
-  g.trees = g.trees.slice(0, 12).filter((t) => t && typeof t === 'object' && OBST[t.art]).map((t, n) => {
+  g.trees = g.trees.slice(0, 200).filter((t) => t && typeof t === 'object' && OBST[t.art]).map((t, n) => {
     let id = typeof t.id === 'string' && /^O[0-9]{1,3}$/.test(t.id) ? t.id : 'O' + (n + 1);
     while (seen[id]) id = 'O' + (+id.slice(1) + 1); seen[id] = 1;
     const art = t.art, v = sortOf(art, t.v).id, ul = ulOf(art, t.ul).id, s = t.s && typeof t.s === 'object' ? t.s : newTreeState(v);

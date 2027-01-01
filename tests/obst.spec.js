@@ -311,6 +311,14 @@ test('Baum pflanzen: Obstart wählen, freie Plätze sehen, Platz antippen, Schat
   expect(errors).toEqual([]);
 });
 
+test('Obstbäume: keine feste Höchstzahl, nur der Platz entscheidet, und alle sind nach dem Laden noch da (E49)', () => {
+  const r = rechner({ region: 'sued' }), J = (q, s) => JSON.parse(q.jetzt((x) => window.__E(x), s));
+  const s = J(r, `(() => { GARD.beds = GARD.beds.slice(0, 1); GARD.lawn = Object.assign({}, GARD.lawn, { w: 24, d: 18 }); GARD.trees = []; applyGarden(false); let n = 0;
+    for (;;) { const L = treeSpots('apfel', OUL.apfel[0].id); if (!L.length || n > 150) break; if (!CMD.plantTree('apfel', 'topaz', OUL.apfel[0].id, L[0].x, L[0].z)) break; n++; } save();
+    return JSON.stringify([n, GARD.trees.length, new Set(GARD.trees.map((t) => t.id)).size, baumPasst('apfel'), baumVoll('apfel', OUL.apfel[0].id), treeNein(GARD.trees[n >> 1].x, GARD.trees[n >> 1].z, 'apfel', OUL.apfel[0].id)]); })()`);
+  expect(s[0]).toBeGreaterThan(18); expect(s.slice(1, 3)).toEqual([s[0], s[0]]); expect(s[4]).toMatch(/Zwischen den Kronen/); expect(s[5]).toMatch(/Zu nah an: /);
+  expect(J(r.neuLaden(), 'JSON.stringify(GARD.trees.length)')).toBe(s[0]);
+});
 test('Kirschbaum: Stare holen einen Teil, das Netz über der Krone rettet ihn', async () => {
   const page = rechner();
   const r = await page.evaluate(() => {

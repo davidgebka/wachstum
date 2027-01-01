@@ -13,16 +13,23 @@ const TPG = { dot: new THREE.CircleGeometry(0.1, 20), edge: new THREE.CircleGeom
 const tpRingM = new THREE.MeshBasicMaterial({ color: SZPC.platzRing, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
 const tpCrownM = new THREE.MeshBasicMaterial({ color: SZPC.platzKrone, transparent: true, opacity: 0.22, depthWrite: false });
 const tpShadeM = new THREE.MeshBasicMaterial({ color: SZPC.platzSchatten, transparent: true, opacity: 0.16, depthWrite: false });
-const treeSpotAt = (x, z, art, ul) => {
+// Warum hier kein Baum passt ('' = es geht): Eine feste Höchstzahl gibt es nicht, nur der Platz entscheidet (E49)
+const treeNein = (x, z, art, ul) => {
   const L = GARD.lawn;
-  if (Math.abs(x) > L.w / 2 - 0.8 || Math.abs(z + 0.2) > L.d / 2 - 0.8 || !nurUnten(x, z, 0.5)) return null;
-  if (KAN && !(landStueck(x, z, 0) || {}).ufer) return null; // auf den Beetinseln stehen nur die Weiden am Rand (85w-wald.js), Obstbäume wachsen am Ufer
-  if (GARD.beds.some((b) => { const nx = b.nx || b.rows[0].length, nz = b.nz || b.rows.length; return Math.abs(b.x - x) < nx * CELL / 2 + 0.5 && Math.abs(b.z - z) < nz * CELL / 2 + 0.5; })) return null;
-  if ((nearShed(x, z, 0.9) || tankNah(x, z, 0.5)) || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) return null;
+  if (Math.abs(x) > L.w / 2 - 0.8 || Math.abs(z + 0.2) > L.d / 2 - 0.8 || !nurUnten(x, z, 0.5)) return 'Hier ist der Rand zu nah.';
+  if (KAN && !(landStueck(x, z, 0) || {}).ufer) return 'Obstbäume wachsen hier nur am Ufer. Auf den Inseln halten die Weiden den Rand fest.'; // die Weiden: 85w-wald.js
+  if (GARD.beds.some((b) => { const nx = b.nx || b.rows[0].length, nz = b.nz || b.rows.length; return Math.abs(b.x - x) < nx * CELL / 2 + 0.5 && Math.abs(b.z - z) < nz * CELL / 2 + 0.5; })) return 'Zu nah am Beet, die Wurzeln brauchen Abstand.';
+  if (nearShed(x, z, 0.9) || tankNah(x, z, 0.5)) return GIBT.huette ? 'Zu nah an der Hütte oder am Wasser.' : 'Hier steht schon etwas.';
+  if ([GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) return 'Zu nah am Kompost.';
   // Pflanzabstand: die ausgewachsenen Kronen dürfen sich nur wenig überlappen
   const u = ulOf(art, ul);
-  if (GARD.trees.some((t) => Math.hypot(x - t.x, z - t.z) < Math.max(1.2, 0.8 * (ulOf(t.art, t.ul).R + u.R)))) return null;
-  if (extraBlocked(x, z, 0.9) || wegIn(x, z, 0.3, 0.3)) return null;
+  const nah = GARD.trees.find((t) => Math.hypot(x - t.x, z - t.z) < Math.max(1.2, 0.8 * (ulOf(t.art, t.ul).R + u.R)));
+  if (nah) return 'Zu nah an: ' + treeName(nah) + '. Die Kronen würden sich später drücken.';
+  if (extraBlocked(x, z, 0.9)) return 'Hier steht schon etwas.';
+  return wegIn(x, z, 0.3, 0.3) ? 'Hier geht ein Weg lang.' : '';
+};
+const treeSpotAt = (x, z, art, ul) => {
+  if (treeNein(x, z, art, ul)) return null; const u = ulOf(art, ul);
   // Schatten grob: Mittagssonne April bis August (Sonnenhöhe 50–64°) wirft ihn 0,5–0,85 × Höhe nach Norden (−z), auf der Südhalbkugel nach Süden, dazu die Krone
   const reach = 0.7 * u.H + 0.3 * u.R;
   const shade = BEDS.filter((b) => { const v = LAT < 0 ? -1 : 1, zs = v * b.z + b.d / 2; return zs < v * z + 0.3 && v * z - zs < reach && Math.abs(b.x - x) < b.w / 2 + 0.7 * u.R; }).map((b) => b.id);
@@ -63,11 +70,15 @@ const tpBar = () => {
   placeText(p ? (p.shade.length ? 'Schatten auf ' + beetQs(p.shade) : 'Kein Schatten auf Beete') : nm + ': Platz antippen');
   $('#placeGo').hidden = !p;
 };
-const baumMax = () => Math.max(6, Math.min(18, Math.round((GARD.lawn.w * GARD.lawn.d) / 10)));
+// Ist für die Art auf irgendeiner Unterlage noch Platz? und warum nicht: woran es am häufigsten scheitert
+const baumPasst = (art) => OUL[art].some((u) => treeSpots(art, u.id).length > 0);
+const baumVoll = (art, ul) => {
+  const L = GARD.lawn, n = {}; for (let x = -L.w / 2 + 0.8; x <= L.w / 2 - 0.8; x += 0.5) for (let z = -L.d / 2 + 0.6; z <= L.d / 2 - 1; z += 0.5) { const w = treeNein(x, z, art, ul), k = w.startsWith('Zu nah an:') ? 'kronen' : w.startsWith('Zu nah am Beet') ? 'beete' : 'rest'; n[k] = (n[k] || 0) + 1; }
+  return 'Dafür ist kein Platz mehr frei: ' + ((n.kronen || 0) >= (n.beete || 0) && n.kronen ? 'Zwischen den Kronen fehlt der Abstand.' : n.beete ? 'Zu den Beeten fehlt der Abstand.' : 'Es steht schon zu viel im Weg.') + (landDef() && darf('land') ? ' Mehr Land schafft Platz.' : ' Eine kleinere Art kann noch passen.');
+};
 const treePlaceStart = (art, v, ul) => {
-  if (GARD.trees.filter((t) => !t.alt).length >= baumMax()) { toast('Im Garten ist Platz für höchstens ' + baumMax() + ' Obstbäume.'); return; }
   treePlace = { art, v, ul: ul || ulOf(art).id, pick: null };
-  if (!treeSpots(art, treePlace.ul).length) { treePlace = null; toast('Für diesen Baum ist kein Platz mehr frei.'); return; }
+  if (!treeSpots(art, treePlace.ul).length) { const w = baumVoll(art, treePlace.ul); treePlace = null; toast(w); return; }
   if (st.lvl !== 'garden' || treeSel()) goGarden();
   holdTime(); tpBuild(); tpBar();
 };
@@ -78,7 +89,7 @@ const tpTap = (x, y) => {
   if (treePlace.gen) { const s = pzNahe(g.x, g.z); if (!s) { toast(treePlace.gen.no); return true; } treePlace.pick = s; tpBuild(); tpBar(); return true; }
   if (treePlace.scare) { const s = pzNahe(g.x, g.z); if (!s) { toast('Dort geht es nicht: Die Vogelscheuche steht im Rasen, nicht auf dem Weg oder am Schuppen.'); return true; } treePlace.pick = s; tpBuild(); tpBar(); return true; }
   const s = pzNahe(g.x, g.z);
-  if (!s) { toast(KAN && !(landStueck(g.x, g.z, 0) || {}).ufer ? 'Obstbäume wachsen hier nur am Ufer. Auf den Inseln halten die Weiden den Rand fest.' : 'Dort ist kein Platz: Abstand zu Beeten, Bäumen und Schuppen fehlt.'); return true; }
+  if (!s) { toast(treeNein(g.x, g.z, treePlace.art, treePlace.ul) || 'Dort ist kein Platz.'); return true; }
   treePlace.pick = s; tpBuild(); tpBar(); return true;
 };
 const treePlaceGo = () => {
@@ -93,19 +104,18 @@ const treePlaceGo = () => {
 const czUl = (k) => OUL[k].slice().sort((a, b) => a.H - b.H).find((u) => u.H >= 3) || OUL[k][0];
 const treeChoose = () => {
   if (!baumArten().length) return;
-  if (GARD.trees.filter((t) => !t.alt).length >= baumMax()) { toast('Im Garten ist Platz für höchstens ' + baumMax() + ' Obstbäume.'); return; }
   const cz = isCozy();
   const draw = (focus) => {
     if (!baumArten().includes(pArt)) { pArt = baumArten()[0]; pV = pUl = ''; } // der Vorschlag muss es in dieser Region geben
     const vs = OSORT[pArt], us = OUL[pArt]; if (!vs.some((x) => x.id === pV)) pV = vs[0].id;
     if (cz) pUl = czUl(pArt).id; else if (!us.some((x) => x.id === pUl)) pUl = us[Math.min(1, us.length - 1)].id;
-    const u = ulOf(pArt, pUl), spot = freeTreeSpot();
+    const u = ulOf(pArt, pUl), spot = treeSpots(pArt, pUl).length > 0;
     modal('<h2 id="dlgT">Welcher Obstbaum soll es sein?</h2><div class="note">' + (treePlantTime(today()) ? 'Jetzt ist Pflanzzeit.' : mj('Am besten pflanzt man im Herbst (Oktober, November) oder im zeitigen Frühjahr, solange der Baum noch ruht.')) + ' Danach wählst du den Platz im Garten.</div>'
       + '<div class="fld"><span>Obstart</span><div class="cseg" id="tcArt" role="group" aria-label="Obstart">' + baumArten().map((k) => '<button data-art="' + k + '" aria-pressed="' + (k === pArt) + '">' + esc(OBST[k].baum) + '</button>').join('') + '</div></div>'
       + '<label class="fld"><span>Sorte</span><select id="tcV">' + vs.map((x) => '<option value="' + x.id + '"' + (x.id === pV ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>'
       + (cz ? '' : '<label class="fld"><span>Unterlage</span><select id="tcUl">' + us.map((x) => '<option value="' + x.id + '"' + (x.id === pUl ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '</select></label>')
       + '<div class="note">' + esc([sortOf(pArt, pV).note, cz ? '' : u.note].filter(Boolean).map((x) => x.charAt(0).toUpperCase() + x.slice(1).replace(/[.\s]*$/, '.')).join(' ')) + ' Wird etwa ' + m1t(u.H) + ' m hoch und ' + m1t(2 * u.R) + ' m breit.</div>'
-      + '<button class="btn" id="treeGo"' + (spot ? '' : ' disabled') + '>' + (spot ? 'Platz wählen' : 'Kein Platz mehr frei') + '</button>',
+      + '<button class="btn" id="treeGo"' + (spot ? '' : ' disabled') + '>' + (spot ? 'Platz wählen' : 'Kein Platz mehr frei') + '</button>' + (spot ? '' : '<div class="note">' + esc(baumVoll(pArt, pUl)) + '</div>'),
     (el) => {
       el.querySelectorAll('[data-art]').forEach((b) => { b.onclick = () => { pArt = b.dataset.art; pV = ''; pUl = ''; draw('[data-art=' + pArt + ']'); }; });
       el.querySelector('#tcV').onchange = (e) => { pV = e.target.value; draw('#tcV'); };
@@ -120,6 +130,6 @@ const treeChoose = () => {
 const treePlantTime = (d) => (d >= seas('pflanzHerbstVon') && d <= seas('pflanzHerbstBis')) || (d >= seas('pflanzFruehVon') && d <= seas('pflanzFruehBis'));
 ACT.czTreeShop = () => treeChoose();
 ACT.addTree = () => treeChoose();
-const czTreePlantCard = (d) => (GARD.trees.filter((t) => !t.alt).length >= baumMax() || !baumArten().length ? '' : treePlantTime(d)
+const czTreePlantCard = (d) => (!baumArten().length ? '' : treePlantTime(d)
   ? '<div class="czCard"><span class="czIco"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="11" y="12" width="2.4" height="9" rx="1" fill="' + UIC.iconStamm + '"/><circle cx="12" cy="9" r="6.5" fill="' + UIC.iconLaub + '"/><circle cx="9.5" cy="8" r="1.2" fill="' + UIC.iconApfel + '"/><circle cx="14.5" cy="10.5" r="1.2" fill="' + UIC.iconApfel + '"/></svg></span><p>Pflanzzeit für Obstbäume<small>Einen Baum aussuchen und den Platz im Garten wählen</small></p>' + tunKnopf('Baum pflanzen', 'data-act="czTreeShop"') + '</div>'
   : '<button class="btn ghost czTreeAdd" data-act="czTreeShop">Obstbaum pflanzen</button>');
