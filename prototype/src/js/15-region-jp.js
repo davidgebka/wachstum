@@ -640,6 +640,8 @@ wege: [
     fish_feed: ['ごはんは少しだけでいいよ。']
   },
   nbPause: 27,
+  haendler: { n: 'Die Frau mit der Rückentrage', bild: 'kiepe', t: 'Sie trägt ihre Ware auf dem Rücken von Dorf zu Dorf (行商, gyōshō) und nimmt gern frisches Gemüse dafür.', say: ['こんにちは。何か取り替えませんか？', 'どうぞ、見るだけでもいいですよ。', 'いい種が入っていますよ。'], chr: { skin: 1, hair: 4, hairC: 4, topArt: 'hemd', top: 1, pants: 'hose', pantsC: 2, hat: 'sugegasa' } },
+  zug: { n: 'Singschwäne (白鳥)', t: 'Sie überwintern auf den Flüssen und Teichen von Tōhoku und fliegen im Frühling zurück in den Norden.', w: [[66, 84, 1], [288, 308]], farben: ['papier', 'papier', 'papier'], hals: 15, g: 0.95 },
   nachbarn: [
     { id: 'sato', n: 'Sato-san (佐藤さん)', wer: 'Älterer Nachbar vom Ende des Wegs, teilt gern Saatgut', ab: 2, mag: ['d', 'n', 'g'], t: 'Sato-san legt viel Wert auf gepflegten Boden und kommt nur gelegentlich für ein kurzes Gespräch am Zaun vorbei.',
       dank: [{ art: 'samen', k: 'd' }, { art: 'samen', k: 'i' }, { art: 'samen', k: 'g' }],

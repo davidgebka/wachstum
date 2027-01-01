@@ -415,6 +415,15 @@ Alles wird im Browser erzeugt. Die Weisen sind für das Spiel geschrieben und zi
 - Beerenobst: Sachsen, https://www.gartenbau.sachsen.de/download/Beerenobst_fuer_den_Garten.pdf; Schnitt der Johannisbeere: LWG Bayern, https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/schnitt_johannisbeere_infoschrift_3165.pdf
 - Topinambur: https://www.gartenjournal.net/topinambur, https://utopia.de/ratgeber/topinambur-einmal-pflanzen-jahrelang-ernten_128815/
 
+**Zugvögel (E49)**
+
+Nur ein Bild, ohne Wirkung. Zeitfenster in `REG.zug`; wo unten nur der Winteraufenthalt belegt ist, sind die Tage geschätzt (Singschwäne in Tōhoku, Kanadagänse im Frühling, Nashornpelikane: nach den Wintermonaten im Vogelbuch).
+
+- Kraniche, Süddeutschland: [NABU](https://www.nabu.de/natur-und-artenwissen/voegel/vogelwissen-und-verhalten/der-kranichzug-2025-zum-nachlesen), [Schwäbische Zeitung](https://www.schwaebische.de/regional/bodensee/ein-gaensehauterlebnis-seltenes-naturschauspiel-ueber-dem-bodensee-2058877); Ligurien: [mentelocale](https://www.mentelocale.it/genova/72073-migrazione-delle-gru-su-genova-tra-i-19-500-e-i-22-mila-uccelli-in-volo-giornata-record.htm)
+- Kurzschnabelgänse, Island: Abzug Ende September [Morgunblaðið](https://www.mbl.is/greinasafn/grein/819771/), Winter auf den Britischen Inseln, Ankunft im April [RSPB](https://community.rspb.org.uk/placestovisit/marshside/b/ribble-estuary-blog/posts/postcard-from-iceland)
+- Singschwäne überwintern am Kitakami: [Umweltministerium](https://www.env.go.jp/nature/dobutsu/bird_flu/migratory/migration_route.html); Atlantikzugstraße über New York: [NYC Parks](https://prd2.nycgovparks.org/learn/wildlife-in-new-york-city/spring-and-fall-migration), [NYS DEC](https://dec.ny.gov/sites/default/files/2025-04/geeseproblem.pdf)
+- Atotolin: [Nahuatl Dictionary](https://nahuatl.wired-humanities.org/node/210527)
+
 **Obstsorten (E49)**
 
 - Liberty: Cornell, [FLS 73](https://ecommons.cornell.edu/bitstream/handle/1813/5079/FLS-073.pdf;sequence=1); Newtown Pippin: [Hudson Valley Apples](https://projects.eh.bard.edu/hvapples/cultivars/newtown-pippin); Reifefolge und Lagerdauer japanischer Äpfel: [Weathernews](https://weathernews.jp/news/202511/170166/)

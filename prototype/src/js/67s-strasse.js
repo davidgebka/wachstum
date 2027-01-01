@@ -68,7 +68,7 @@ const autoTick = () => {
 
 // ---- Passanten ----
 const PASSANT = { max: 3, fest: 8, L: [], next: 0 };
-const passantTex = (p, pose, f, ang) => { const k = pose + f + ang; if (p.tex[k]) return p.tex[k]; const t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, p.ch, pose, f, false, false, { angle: ang, hold: p.ch.hold, tool: p.tool }); if (p.kost) kostuem(g, p.kost, ang); if (p.ch.hold) drawTool(g, p.ch.hold, '', TOPF[p.ch.mantel]); }); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return (p.tex[k] = t); };
+const passantTex = (p, pose, f, ang, back) => { const k = pose + f + ang; if (p.tex[k]) return p.tex[k]; const t = spriteTex(CW * 2, CH * 2, (g) => { g.scale(2, 2); drawChr(g, p.ch, pose, f, !!back, false, { angle: ang, hold: p.ch.hold, tool: p.tool }); if (p.kost) kostuem(g, p.kost, ang); if (p.ch.hold) drawTool(g, p.ch.hold, '', TOPF[p.ch.mantel]); }); t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; return (p.tex[k] = t); };
 // Bei Regen und Kälte zieht jeder etwas Eigenes an: Mantel und Stiefel in anderen Farben als die eigene Figur, bei Regen spannt etwa jeder Dritte nur einen Schirm auf
 const MANTEL = ['schieferblau', 'zinnober', 'meer', 'waldgruen', 'terrakotta', 'schiefer', 'ocker'], STIEFEL = ['tinte', 'holz', 'schieferblau', 'waldgruen', 'zinnober'];
 const passantKleid = (p) => {
@@ -168,7 +168,7 @@ const zaunGastWeg = () => {
 };
 const zaunGastTick = (t) => {
   if (STR || KAN || !nbListe().length || st.roots || eveL) { if (ZAUNGAST.da || (ZAUNGAST.m && ZAUNGAST.m.visible)) zaunGastWeg(); return; }
-  const wu = nbWunsch(), frei = nbListe().filter((q) => nbDa(q) || nbSt(q.id).w);
+  const wu = nbWunsch(), frei = nbListe().filter((q) => (nbDa(q) || nbSt(q.id).w) && !(GARTENGAST.st && GARTENGAST.p.nb === q) && (!haendlerDa() || nbSt(q.id).w)); // wer gerade im Garten ist, steht nicht am Zaun
   if (!frei.length) { if (ZAUNGAST.da) zaunGastWeg(); return; }
   const std = typeof st.hour === 'number' ? st.hour : 12;
   const tag = st.year * 400 + Math.floor(st.day);

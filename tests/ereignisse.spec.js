@@ -1,0 +1,40 @@
+// Ereignisse im Garten: Nebel, Spuren im Schnee, Händler, Besuch, Zugvögel (E49, L2 bis L4)
+const fs = require('fs'), path = require('path');
+const { test, expect } = require('@playwright/test');
+const { inRegion, openCozy } = require('./helpers');
+const { rechner } = require('./rechnen');
+const { REGIONEN } = require('./pruefregionen');
+const E = (r, x) => JSON.parse(r.jetzt((s) => window.__E(s), 'JSON.stringify((() => { ' + x + ' })())'));
+
+// Seite mit Zugriff auf alle Namen des Spiels (window.__E)
+const mitE = (page) => page.route(/index\.html|\/$/, (r) => r.fulfill({ contentType: 'text/html', body: fs.readFileSync(path.join(__dirname, '..', 'prototype', 'index.html'), 'utf8').replace('window.__api = {', () => 'window.__E = (s) => eval(s);\nwindow.__api = {') }));
+
+test('Nebel: nur an wenigen Tagen, im Glashausgarten nie', () => {
+  REGIONEN.forEach((region) => { const o = E(rechner({ region }), 'let n = 0; for (let d = 1; d <= 365; d++) n += nebelTag(d) ? 1 : 0; return { n, innen: !!GEL.innen }'); if (o.innen) expect(o.n, region).toBe(0); else { expect(o.n, region).toBeGreaterThan(0); expect(o.n, region).toBeLessThan(60); } });
+});
+test('Händler: Ware gegen eigene Ernte, nichts doppelt, ohne Ernte kein Tausch, bleibt nach dem Neuladen', () => {
+  REGIONEN.forEach((region) => {
+    const r = rechner({ region, startgarten: true }), vor = E(r, `st.pick = []; st.verbr = null; const e = ereigNeu('haendler', Math.floor(st.day)); return { n: e.a.length, doppelt: new Set(e.a.map((o) => o.t + o.k)).size, nein: CMD.tausch(0), namen: e.a.map(wareName) }`);
+    expect(vor.n, region).toBeGreaterThan(0); expect(vor.doppelt, region).toBe(vor.n); expect(vor.nein, region).toBe(null); vor.namen.forEach((n) => expect(n, region).not.toMatch(/undefined|null/));
+    const nach = E(r, `const k = REG.crops.find((q) => YLD[q]); st.pick = [{ k, kg: 5, y: st.year, d: Math.floor(st.day), b: GARD.beds[0].id }]; const a = haltDa(k), i = st.ereig.a.findIndex((o) => o.t === 'samen'), x = CMD.tausch(i), zwei = CMD.tausch(i); save(); return { i, ab: a - haltDa(k), soll: nbMenge(k), samen: !!st.seeds[st.ereig.a[i].k], ok: !!x, zwei }`);
+    expect(nach, region).toMatchObject({ ok: true, zwei: null, samen: true }); expect(nach.ab, region).toBeCloseTo(nach.soll, 2);
+    const neu = E(r.neuLaden(), 'return st.ereig'); expect(neu.a.filter((o) => o.w).length, region).toBe(1);
+  });
+});
+test('Zugvögel: jedes Jahr je Fenster ein Zug, innerhalb der Zugzeit', () => {
+  REGIONEN.forEach((region) => { const o = E(rechner({ region }), 'return [2030, 2031, 2037].map((y) => REG.zug.w.map(([a, b], i) => { const T = []; for (let d = 1; d <= 365; d++) { const z = zugHeute(y, d); if (z && z.i === i) T.push(d); } return [T.length, T[0] >= a && T[0] <= b]; }))'); o.flat().forEach((q) => expect(q, region).toEqual([4, true])); });
+});
+test('Besuch kommt durch den Zugang herein, grüßt am Beet und geht wieder', async ({ page }) => {
+  await mitE(page);
+  for (const region of REGIONEN) {
+    await inRegion(page, region); await openCozy(page, { startgarten: true, blatt: false });
+    const los = await page.evaluate(() => window.__E("(() => { st.speed = 0; st.ereig = null; let e = null; if (nbListe().filter(nbDa).length) e = ereigNeu('besuch', Math.floor(st.day)); if (!e) return 'keiner'; buildGrid(); const ok = ggStart(e, performance.now()); const P = GARTENGAST.P, halt = P.filter((p) => p[2]).length, bad = P.slice(3, -3).filter((p) => BEDS.some((b) => Math.abs(p[0] - b.x) < b.w / 2 - 0.05 && Math.abs(p[1] - b.z) < b.d / 2 - 0.05)).length; for (let i = 0; i < 4000 && GARTENGAST.st; i++) ggTick(1e7 + i * 100, 0.1); return { ok, halt, bad, weg: GARTENGAST.st === '', fertig: st.ereig.f }; })()"));
+    if (los === 'keiner') continue; expect(los, region).toMatchObject({ ok: true, bad: 0, weg: true, fertig: 1 }); expect(los.halt, region).toBeGreaterThan(0);
+  }
+});
+test('Spuren im Schnee: liegen nur bei Schnee, neuer Schnee deckt zu', async ({ page }) => {
+  await mitE(page);
+  await inRegion(page, 'sued'); await openCozy(page, { startgarten: true, blatt: false });
+  const o = await page.evaluate(() => window.__E("(() => { st.speed = 0; const W = wxNow, c = W.cover, s = W.snow, n = () => Object.values(SPUR.A).reduce((a, m) => a + m.count, 0); W.cover = 0.5; W.snow = false; SPUR.tag = -1; spurTick(); spurZug('katze', [[0, 0], [2, 0]]); const a = n(); st.day += 1; W.snow = true; spurTick(); const b = n(); W.snow = false; W.cover = 0; spurTick(); const v = spurG.visible; st.day -= 1; W.cover = c; W.snow = s; return { a, b, v }; })()"));
+  expect(o.a).toBeGreaterThan(10); expect(o.b).toBe(0); expect(o.v).toBe(false);
+});

@@ -109,6 +109,16 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `nachbarn` | freiwillig | Feste Nachbarn (`28t-nachbarn.js`): wer sie sind, ab wie vielen Beeten sie kommen, was sie sich wünschen, was sie nach 1, 3 und 6 Geschenken mitbringen, was sie in der Landessprache sagen |
+| `haendler` | ja, eigener Wert | Wer hier mit Tauschware vorbeikommt (`88e-ereignisse.js`): Name, ein, zwei Sätze, Gepäck (`bild`), Rufe in der Landessprache, Aussehen wie bei Nachbarn |
+
+### Tiere
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `zug` | ja, eigener Wert | Zugvögel, die im Keil über den Garten ziehen: Mehrzahl, ein Satz, Zeitfenster in Kalendertagen, Farben [Körper, Flügel, Spitzen], Halslänge; `vogel` = Art im Vogelbuch, die ein Tipp einträgt |
+
+### Figur
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
 | `nbPause` | freiwillig | Ruhezeit in Tagen zwischen zwei Nachbarwünschen (Standard: `NBPAUSE` = 9 Tage; ruhige Regionen nutzen 27) |
 
 ### Pflanzen

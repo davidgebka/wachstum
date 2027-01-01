@@ -522,6 +522,8 @@ wege: [
     craft_nest: ['Passleg stærð fyrir lítinn fugl.'], fish_feed: ['Bara smávegis, takk.']
   },
   nbPause: 27,
+  haendler: { n: 'Die Händlerin vom Flohmarkt', bild: 'karren', t: 'Was auf dem Flohmarkt übrig blieb, bringt sie mit dem Karren vorbei. Am liebsten nimmt sie dafür etwas Frisches aus dem Glashaus.', say: ['Góðan daginn! Viltu skipta?', 'Kíktu bara í vagninn.', 'Ég tek gjarnan grænmeti.'], chr: { skin: 0, hair: 2, hairC: 1, topArt: 'hemd', top: 2, pants: 'hose', pantsC: 1 } },
+  zug: { n: 'Kurzschnabelgänse (heiðagæsir)', t: 'Sie brüten im Hochland und verbringen den Winter auf den Britischen Inseln.', w: [[94, 114, 1], [265, 280]], farben: ['schiefer', 'bronze', 'kohle'], kopf: 'dunkelholz', hals: 7, schnabel: 2.4, g: 0.72 },
   nachbarn: [
     { id: 'sigridur', n: 'Sigríður', wer: 'Nachbarin vom nächsten Hof, liebt warme Tomaten aus dem Glashaus', ab: 2, mag: ['R', 'T', 'b'], t: 'Sigríður kommt manchmal auf eine Tasse Kaffee vorbei, wenn es draußen stürmt und im Glashaus warm duftet.',
       dank: [{ art: 'samen', k: 'F' }, { art: 'samen', k: 'á' }, { art: 'samen', k: 'ö' }],
