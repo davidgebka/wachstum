@@ -245,8 +245,8 @@ test('Grundstück erweitern: Nach jedem Schritt geht es von selbst weiter, bis d
 
 test('Baustelle: Restzeit am Schild, bei den Aufgaben und im Fenster; das neue Land zeigt den ganzen Weg, gesperrtes Land sagt, worauf man wartet', async ({ page }) => {
   for (const region of REGIONEN) {
-    const r = JSON.parse(rechner({ region }).jetzt((s) => window.__E(s), `(() => { const o = {}; st.mode = 'cozy'; st.tut = null; if (!landDef()) return 'null';
-      PROFILE.stufen = true; PROFILE.gs = 0; PROFILE.erf = {}; st.goals = {}; o.zu = landWarum(); PROFILE.stufen = false;
+    const r = JSON.parse(rechner({ region, stufen: true }).jetzt((s) => window.__E(s), `(() => { const o = {}; st.mode = 'cozy'; st.tut = null; if (!landDef()) return 'null';
+      PROFILE.stufen = true; PROFILE.gs = 0; PROFILE.erf = {}; st.goals = {}; o.zu = landWarum(); PROFILE.stufen = false; PROFILE.allesFrei = true;
       st.day = 141; resim(); if (schlammAn()) GARD.kanal = { y: st.year, v: 0, m: REG.schlamm.max }; resim(); o.los = CMD.land(); const P = landPlan(); o.plan = P.every((d, i) => d > (i ? P[i - 1] : 141));
       // Tag für Tag durchspielen: Das Land ist genau an dem Tag fertig, den der Plan am Anfang nennt
       let d = 141; for (; d < 366 && !landFertig() && landDa() < 1; d++) { st.day = d; resim(); buildTick(); if (!GARD.build && !landFertig() && landDa() < 1) { ACTS.push({ t: 'schoepf', b: 'ufer', d, y: st.year }, { t: 'schoepf', b: 'ufer', d, y: st.year }); resim(); CMD.land(); } } o.ab = [d - 1 - P[3]]; return JSON.stringify(o); })()`));

@@ -309,11 +309,11 @@ test('Bank antippen: „Hier hinsetzen“; Editor: Namen würfeln und Rückgäng
 });
 
 test('Figur: Regionsstück frei, andere erst später; alte Figuren ohne neue Felder laden', async () => {
-  const lies = (region) => rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: region, st: {}, stufen: true, unlocks: { allFree: false, items: {} } }) } }).evaluate(() => window.__api.tx((o) => ({ over: o.chrOverNow(), spaeter: (() => { const y = window.__st.year; window.__st.year = y + 1; const l = o.chrOverNow(); window.__st.year = y; return l; })(), alt: o.sanChr({ name: 'Alt', topArt: 'hemd', top: 3 }), falsch: o.sanChr({ over: 'toga', face: 'x', overC: 99 }) })));
+  const lies = (region) => rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: region, st: {}, stufen: true, unlocks: { allFree: false, items: {} } }) } }).evaluate(() => window.__api.tx((o) => ({ over: o.chrOverNow(), spaeter: (() => { for (let i = 0; i < 400 && o.fundGib('harvest'); i++); return o.chrOverNow(); })(), alt: o.sanChr({ name: 'Alt', topArt: 'hemd', top: 3 }), falsch: o.sanChr({ over: 'toga', face: 'x', overC: 99 }) })));
   const [sued, jp] = await Promise.all([lies('sued'), lies('jp')]);
   expect(sued.over).toContain('walk'); expect(sued.over).not.toContain('hanten');
   expect(jp.over).toContain('hanten'); expect(jp.over).not.toContain('leinen');
-  expect(sued.spaeter).toEqual(expect.arrayContaining(['walk', 'leinen', 'hanten'])); // ab dem zweiten Gartenjahr
+  expect(sued.spaeter).toEqual(expect.arrayContaining(['walk', 'leinen', 'hanten'])); // als Fundstücke (E47)
   expect(sued.alt).toMatchObject({ name: 'Alt', topArt: 'hemd', top: 3, over: 'keins', face: 'normal' });
   expect(sued.falsch.overC).toBeLessThan(6);
   expect(sued.falsch).toMatchObject({ over: 'keins', face: 'normal' });

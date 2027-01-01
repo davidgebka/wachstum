@@ -319,7 +319,7 @@ test('Ziel und Weltkarte: Jede Region nennt ihr Ziel zum Schluss der Begrüßung
     const r = JSON.parse(rechner({ region }).jetzt((s) => window.__E(s), "(() => { st.mode = 'cozy'; st.tut = null; const I = introL(), T = (st.sideTab = 'heute', czGarden(Math.floor(st.day))); return JSON.stringify([!!REG.ziel, !I.length || I[I.length - 1][1] === REG.ziel, REG.intro.length <= 2, T.includes('Dein Ziel hier') && T.indexOf('Dein Ziel hier') < (T + 'czKopf').indexOf('czKopf')]); })()"));
     expect([region, ...r]).toEqual([region, true, true, true, true]);
   }
-  const w = JSON.parse(rechner().jetzt((s) => window.__E(s), "(() => { PROFILE.stufen = true; PROFILE.erf = {}; const o = [darf('welt')]; PROFILE.saison = true; st.day = 200; o.push(darf('welt')); st.day = 300; o.push(darf('welt')); st.day = 60; PROFILE.erf.lig = ['x']; o.push(darf('welt')); return JSON.stringify(o); })()"));
+  const w = JSON.parse(rechner({ stufen: true }).jetzt((s) => window.__E(s), "(() => { PROFILE.stufen = true; PROFILE.erf = {}; const o = [darf('welt')]; PROFILE.saison = true; st.day = 200; o.push(darf('welt')); st.day = 300; o.push(darf('welt')); st.day = 60; PROFILE.erf.lig = ['x']; o.push(darf('welt')); return JSON.stringify(o); })()"));
   expect(w).toEqual([true, false, true, true]);
 });
 
