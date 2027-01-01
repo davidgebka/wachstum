@@ -77,6 +77,7 @@ const rechner = (opt = {}) => {
     Image: function () { return knoten(); }, Path2D: function () { return attrappe(); }, ResizeObserver: function () { return { observe() {}, disconnect() {} }; }, MutationObserver: function () { return { observe() {}, disconnect() {} }; }, IntersectionObserver: function () { return { observe() {}, disconnect() {} }; }
   };
   const zeit = opt.uhr ? uhr() : null; if (zeit) Object.assign(w, zeit.w, { __testBild: 8 });
+  if (!opt.stufen && !/"stufen":true/.test((opt.speicher || {})['wachstum-profil'] || '')) w.__testAlles = true; // wie helpers.open: alles frei, außer der Test will Stufen
   w.window = w; w.self = w; w.globalThis = w;
   if (!opt.startgarten) w.__testGarten = JSON.parse(JSON.stringify(TESTGARTEN));
   vm.createContext(w);
@@ -92,7 +93,7 @@ const rechner = (opt = {}) => {
   const neuLaden = (aendern) => {
     const sp = w.localStorage.alle(), P = 'wachstum-profil', reg = JSON.parse(sp[P] || '{}').reg, eigen = 'wachstum-garten-' + reg, G = sp[eigen] ? eigen : 'wachstum-prototyp-v1', g = JSON.parse(sp[G]), p = JSON.parse(sp[P] || 'null');
     const r = aendern && aendern(g, p); sp[G] = JSON.stringify(g); if (r === false) delete sp[P]; else if (p) sp[P] = JSON.stringify(p);
-    return rechner({ speicher: sp, pruef, felder: opt.felder, uhr: opt.uhr, heute: opt.heute, startgarten: opt.startgarten });
+    return rechner({ speicher: sp, pruef, felder: opt.felder, uhr: opt.uhr, heute: opt.heute, startgarten: opt.startgarten, stufen: opt.stufen });
   };
   const los = (f, arg) => { w.__arg = arg === undefined ? undefined : kopie(arg); return vm.runInContext('(' + f.toString() + ')(window.__arg)', w); };
   return { neuLaden, evaluate: async (f, arg) => kopie(await los(f, arg)), jetzt: (f, arg) => kopie(los(f, arg)), bild: zeit && zeit.bild }; // jetzt: dasselbe ohne Warten

@@ -30,7 +30,7 @@ bauSchild.onclick = () => bauDialog();
 const bauSchildZeig = () => { const o = bauStand(), k = o ? bauRest(o) + '|' + r1(o.p * 100) : ''; if (k === bauSK) return !!o; bauSK = k; if (o) { bauSchild.innerHTML = '<span class="lbN">' + ringSvg(o.p, 18) + bauRest(o) + '</span>'; bauSchild.setAttribute('aria-label', buildName(GARD.build) + ': ' + bauRest(o)); bauSchild.dataset.tip = buildName(GARD.build); } return !!o; };
 // ---- Das Grundstück nebenan ist abgesteckt: zwei Pflöcke mit Schnur. Antippen sagt, was dort geht und worauf man wartet ----
 const landWarum = () => {
-  if (landOffen()) return ''; const s = NEUES.land.s, z = Math.max(1, GAB[s] - erfN()), j = s - gartenJahr();
+  if (landOffen()) return ''; const s = NEUES.land.s, z = Math.max(1, GAB[s] - stufZiele()), j = s - gartenJahr();
   return 'Frei ab Stufe ' + GSTUFE[s] + ': noch ' + zielZ(z) + ', spätestens im ' + (j <= 1 ? 'nächsten' : s + '.') + ' Gartenjahr.';
 };
 const steckG = new THREE.Group(); scene.add(steckG); let steckK = '';

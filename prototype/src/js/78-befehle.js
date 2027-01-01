@@ -9,7 +9,7 @@ const SAAT = { n: 0, b: 0, ab: 0 };
 const beetGeht = (id, t) => { const b = BEDS.find((q) => q.id === id); return !b || bedKann(b, t); };
 const CMD = {
   // Eingriff an einem Beet: comp, water, leaf, slug, fleece, spray, poop (Katzenhaufen wegräumen)
-  act(t, bedId, extra) { const d = today(); if (!beetGeht(bedId, t)) return false; if (!hasAct(t, bedId, d)) ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}, extra || {})); resim(); workGoal(); },
+  act(t, bedId, extra) { const d = today(); if (!beetGeht(bedId, t)) return false; if (!hasAct(t, bedId, d)) ACTS.push(Object.assign({ t, b: bedId, d, y: st.year }, t === 'water' ? { mm: 10 } : {}, extra || {})); resim(); workGoal(t); },
   unact(t, bedId, d) { ACTS = ACTS.filter((e) => !(e.b === bedId && e.t === t && e.d === d && (e.y || Y0) === st.year)); resim(); },
   turnHeap() { CMD.heapAct('turn'); },
   heapAct(t) { if (HEAPACT.includes(t) && heapNeu(t, today())) ACTS.push({ t, b: 'heap', d: today(), y: st.year }); resim(); }, // 28d-kompost.js
@@ -165,14 +165,14 @@ const ripeTree = (t, d) => {
 const ripeOf = (x, d) => (x.cells ? ripeIn(x, d) : ripeTree(x, d));
 // Arbeiten zählen: Eingriffe, Ernten und abgehakte Aufgaben dieses Jahres
 const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year && !(e.t === 'nrunde' && e.l)).length + new Set(ownPicks().filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).filter((k) => k.slice(0, 5) === st.year + '|').length;
-const workGoal = () => { if (workCount() >= 40) goal('fleiss'); };
+const workGoal = (art) => { fundBei(art); if (workCount() >= 40) goal('fleiss'); };
 // day und nb: Ernte der Nachbarin an einem vergangenen Tag, während niemand da war
 CMD.harvest = (bedId, k, day, nb) => {
   const b = BEDS.find((x) => x.id === bedId) || treeById(bedId), d = day || today(); if (!b) return 0;
   let tot = 0;
   ripeOf(b, d).forEach(([x, kg]) => { if (k && x !== k) return; st.pick.push(Object.assign({ y: st.year, d, b: bedId, k: x, kg: +kg.toFixed(3) }, nb ? { nb: 1 } : {})); tot += kg; });
   if (!tot) return 0;
-  if (!nb) { goal('korb'); if (ownPicks().some((p) => p.y === st.year && p.k === 'T')) goal('korbT'); if (pickedKg(0, true) >= 10) goal('vorrat'); workGoal(); rcpCheck(); }
+  if (!nb) { goal('korb'); if (ownPicks().some((p) => p.y === st.year && p.k === 'T')) goal('korbT'); if (pickedKg(0, true) >= 10) goal('vorrat'); workGoal('harvest'); rcpCheck(); }
   if (!day) { refresh(true); save(); } return tot;
 };
 // Eigener Garten von vorn: alle einjährigen Pflanzungen streichen, mehrjährige bleiben (Erdbeeren)

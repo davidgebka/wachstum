@@ -296,7 +296,7 @@ const czFrame = () => {
   const cz = isCozy(); if (cz !== crateCoz) { crateCoz = cz; crate.visible = cz; tutShow(); }
   if (!cz) return;
   const [kx, kz] = amHaus() ? shedW(-SHED.w / 2 + 1.15, -SHED.d / 2 + 0.4) : rastShed(0.36 * SHED.w, SHED.d / 2 + 0.36); crate.position.set(kx, bodenY(), kz); crate.rotation.y = shedAngle(); // wandert mit dem Schuppen
-  updKorb(); rgTick(); tutTick(); einmalTick(performance.now()); zeitAnst(); zeitFest();
+  updKorb(); rgTick(); tutTick(); fundTick(performance.now()); einmalTick(performance.now()); zeitAnst(); zeitFest();
 };
 
 // ---------- Rezepte: Geerntetes schaltet Rezeptkarten frei ----------

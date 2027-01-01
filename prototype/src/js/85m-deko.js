@@ -320,7 +320,7 @@ const dekoSpotAt = (x, z, k, r) => {
   }
   return { x, z };
 };
-const dekoFree = (v) => gabEs('deko:' + v.k) && (!v.unlock || isFrei(v.unlock));
+const dekoFree = (v) => gabEs('deko:' + v.k) && fundOk('deko:' + v.k) && (!v.unlock || isFrei(v.unlock));
 const dekoIcon = (k, c, c2) => {
   if (typeof DEKO_ICON === 'object' && DEKO_ICON[k]) return DEKO_ICON[k](c, c2 || c);
   const s = 'fill="' + esc(c) + '" stroke="' + esc(c2 || c) + '" stroke-width="1.6" stroke-linejoin="round"';
@@ -344,7 +344,7 @@ const dekoIcon = (k, c, c2) => {
 const dekoPlaceEnd = () => dekoMeshes.forEach((m) => { m.visible = true; });
 const dekoPlaceStart = (k, moveId) => {
   const v = dekoVar(k); if (!v) return;
-  if (!moveId && !dekoFree(v)) { toast(v.n + ' ist noch gesperrt: ' + unlockHint(v.unlock), null, '', undefined, true); return; }
+  if (!moveId && !dekoFree(v)) { toast(v.n + (fundOk('deko:' + k) ? ' ist noch gesperrt: ' + unlockHint(v.unlock) : ' hast du noch nicht gefunden.'), null, '', undefined, true); return; }
   if (!moveId && dekoList().length >= DEKO_MAX) { toast('Es stehen schon ' + DEKO_MAX + ' Stücke im Garten.', null, '', undefined, true); return; }
   if (!moveId && dekoBauNein(k)) { toast(dekoBauNein(k), null, '', undefined, true); return; }
   if (st.lvl !== 'garden') goGarden();

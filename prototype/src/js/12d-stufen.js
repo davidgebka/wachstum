@@ -1,7 +1,8 @@
 // ---------- Gärtner-Stufen: das Spiel beginnt klein, geschaffte Ziele bringen Neues dazu (Roadmap S3) ----------
-// Die Stufe gehört der Person (PROFILE), sie gilt also in jedem Garten. Gezählt wird jedes Ziel einmal je Garten, auch nach einem Neuanfang nur einmal.
+// Jeder Garten beginnt wieder bei der ersten Stufe (E47): st.stuf gehört dem Garten, gezählt werden nur seine Ziele. Überraschendes kommt dazu (12e-funde.js).
+// Gärten von vor v0.171 haben kein st.stuf: Dort gilt weiter die Stufe der Person (PROFILE.gs) mit den Zielen aus allen Gärten, es wird also nichts wieder gesperrt.
 // Jedes neue Gartenjahr hebt sie mindestens eine Stufe an: Wer nur zuschaut, bekommt trotzdem alles.
-// PROFILE.stufen fehlt (alter Spielstand, „Alles gleich freischalten“): Es ist nichts gesperrt, die Stufe ist dann nur ein Titel.
+// „Alles freischalten“ (PROFILE.allesFrei) oder alter Spielstand ohne PROFILE.stufen: Es ist nichts gesperrt, die Stufe ist dann nur ein Titel.
 // Was noch nicht frei ist, wird nicht gezeigt. Dafür gibt es genau diese Tabelle: s Stufe, n Name, x ein Satz, da: gibt es das hier überhaupt,
 // eigen: macht diesen Ort aus und ist dort nie gesperrt, el: Knöpfe, akt: Aufgaben, ziel: Ziele, vorh: Vorschläge der Figur, f: dorthin springen
 const GSTUFE = ['Neugierig', 'Hobbygärtner', 'Beetkenner', 'Selbstversorger', 'Gartenmeister'], GAB = [0, 4, 9, 15, 22];
@@ -30,21 +31,25 @@ if (!PROFILE.erf) PROFILE.erf = {};
 const erfLies = () => { if (!store) return; Object.keys(REGIONS).forEach((r) => { if (r === REGK || PROFILE.erf[r]) return; try { const g = JSON.parse(store.getItem(gardKey(r)) || 'null'); if (g && g.st && g.st.goals) PROFILE.erf[r] = Object.keys(g.st.goals); } catch (e) { /* unlesbarer Garten zählt nicht */ } }); };
 const erfMerk = () => { const E = PROFILE.erf[REGK] || (PROFILE.erf[REGK] = []); Object.keys(st.goals || {}).forEach((id) => { if (!E.includes(id)) E.push(id); }); };
 const erfN = () => Object.values(PROFILE.erf).reduce((s, L) => s + L.length, 0);
+const stufNeu = () => ({ s: 0, g: 0, n: null, p: PROFILE.planFrei || PROFILE.gs >= 2 ? 1 : 0 });
+// Ziele, die hier für die Stufe zählen
+const stufZiele = () => (st.stuf ? Object.keys(st.goals || {}).length : erfN());
 // Stufe 0 bis 4; einmal erreicht, bleibt sie
 const gstufe = () => {
   if (typeof st === 'undefined' || !st) return PROFILE.gs || 0;
-  erfMerk(); const n = erfN(), d = Math.floor(st.day || 0), saisonS = gartenJahr() >= 2 ? gartenJahr() : d >= 340 ? 2 : d >= 210 ? 1 : 0;
+  erfMerk(); const n = stufZiele(), d = Math.floor(st.day || 0), saisonS = gartenJahr() >= 2 ? gartenJahr() : d >= 340 ? 2 : d >= 210 ? 1 : 0;
   let s = Math.min(4, Math.max(0, saisonS)); while (s < 4 && n >= GAB[s + 1]) s++;
+  if (st.stuf) { s = st.stuf.s = Math.max(st.stuf.s, s); PROFILE.gs = Math.max(PROFILE.gs || 0, s); return s; }
   return (PROFILE.gs = Math.max(PROFILE.gs || 0, s));
 };
-const stufenAllesFrei = () => { PROFILE.stufen = false; PROFILE.planFrei = true; save(); if (typeof refresh === 'function') refresh(true); if (typeof renderPanel === 'function') renderPanel(); };
-const stufenAn = () => !!PROFILE.stufen;
+const stufenAllesFrei = () => { PROFILE.stufen = false; PROFILE.allesFrei = true; PROFILE.planFrei = true; save(); if (typeof refresh === 'function') refresh(true); if (typeof renderPanel === 'function') renderPanel(); };
+const stufenAn = () => (st.stuf ? !PROFILE.allesFrei && !window.__testAlles : !!PROFILE.stufen);
 // Die erste Saison bleibt man an einem Ort (Spieletest 7, Punkt 106); Spielstände von vorher (ohne PROFILE.saison) behalten ihre Karte
 const saisonUm = () => gartenJahr() >= 2 || st.day >= seas('jahrAbschlussVon');
-const darf = (id) => { const W = NEUES[id]; return !W || !stufenAn() || (id === 'planen' && !!PROFILE.planFrei) || (W.da && !W.da()) || (W.erst ? W.erst() : gstufe() >= W.s) || !!(W.eigen && W.eigen()) || !!(W.hab && W.hab()); };
+const darf = (id) => { const W = NEUES[id]; return !W || !stufenAn() || (id === 'planen' && (!!PROFILE.planFrei || PROFILE.gs >= 2)) /* wer „Planen“ einmal kennt, behält es */ || (W.da && !W.da()) || (W.erst ? W.erst() : gstufe() >= W.s) || !!(W.eigen && W.eigen()) || !!(W.hab && W.hab()); };
 const abStufe = (s) => !stufenAn() || gstufe() >= s, stufWort = (s) => 'Ab Stufe ' + GSTUFE[s];
 const nach = (feld) => { const o = {}; Object.keys(NEUES).forEach((k) => (NEUES[k][feld] || []).forEach((x) => { o[x] = k; })); return o; };
 const AKTVON = nach('akt'), ZIELVON = nach('ziel'), VORHVON = nach('vorh');
 const zielDa = (id) => !!st.goals[id] || darf(ZIELVON[id]) || (ZIELVON[id] === 'baeume' && !['baum', 'hecke'].includes(id) && GARD.trees.length > 0); // wer schon einen Baum hat, darf ihn auch pflegen
 // Neues einer Stufe, soweit es das in diesem Garten gibt
-const neuesVon = (s) => Object.keys(NEUES).filter((k) => NEUES[k].s === s && (!NEUES[k].da || NEUES[k].da()) && !NEUES[k].erst && !(NEUES[k].eigen && NEUES[k].eigen()));
+const neuesVon = (s) => Object.keys(NEUES).filter((k) => NEUES[k].s === s && !(k === 'planen' && st.stuf && st.stuf.p) && (!NEUES[k].da || NEUES[k].da()) && !NEUES[k].erst && !(NEUES[k].eigen && NEUES[k].eigen()));

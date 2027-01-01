@@ -41,12 +41,13 @@ const bauenItems = () => {
       ['Abend ansehen', stromDa() ? 'Licht ' + SHN().am + ' bei Dämmerung zeigen' : 'Den Garten in der Dämmerung zeigen', run(() => eveSet(true))]
     ].filter(Boolean)],
     roboArten().length && darf('robo') ? ['Roboter', roboItems(run)] : null,
-    ['Möbel & Deko', zeitListe('deko:', Object.keys(DEKO_KAT)).map((k) => {
+    ['Möbel & Deko', zeitListe('deko:', Object.keys(DEKO_KAT)).filter((k) => fundOk('deko:' + k)).map((k) => {
       const v = dekoVar(k), ok = dekoFree(v), n = dekoList().filter((o) => o.k === k).length;
       return [v.n, ok ? v.desc + (n ? ' · ' + n + ' im Garten' : '') : 'Gesperrt: ' + unlockHint(v.unlock), run(() => dekoPlaceStart(k)), !ok, dekoIcon(k, v.c, v.c2)];
     }).concat([
       ...zwecke().map((z) => z.karte(run)),
       wandDa() ? [GARD.wandbild ? 'Wandbild ändern' : 'Wandbild malen', wandZeile(), run(() => wandDialog()), !!wandNein()] : null,
+      fundAn() && fundRest().length ? fundZeile() : null,
       dekoList().length ? ['Aufgestelltes ansehen', dekoList().length + ' von ' + DEKO_MAX + ' Teilen stehen im Garten, hier auch abbauen', run(() => dekoDialog())] : null,
       hasLawn() && !FIG.mow ? [WTXT().tun, WTXT().info, run(() => { startMow(); })] : null
     ].filter(Boolean))],

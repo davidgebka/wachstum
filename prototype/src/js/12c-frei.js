@@ -28,6 +28,7 @@ unlockReg('deko:plastikstuhl', { cat: 'deko', label: 'Plastikstuhl', hint: 'Stan
 const gartenJahr = () => st.year - (Array.isArray(st.t0) ? st.t0[0] : Y0) + 1;
 const unlockMet = (rule, echt) => { // echt: nur, was wirklich erreicht ist, ohne „alles frei“
   if (!rule || rule.defaultFree) return true;
+  if (!echt && FUNDKLEID.includes(rule.id) && fundAn()) return fundHat(rule.id) || !!(REG.frei && REG.frei.was.includes(rule.id)); // in neuen Gärten ein Fundstück (12e-funde.js)
   if (PROFILE && PROFILE.unlocks && PROFILE.unlocks.allFree) return true;
   if (PROFILE && PROFILE.unlocks && PROFILE.unlocks.items && PROFILE.unlocks.items[rule.id]) return true;
   const g = typeof st !== 'undefined' && st && st.goals ? st.goals : {};
