@@ -12853,7 +12853,7 @@ const simDayCells = (S, d, etTag, wet, sp, polA, NW) => {
   const hasUk = d >= uV;
   const kfOn = d >= SE.krautfaeuleVon;
   const frOn = d < frostLim;
-  const pondSl = pondSlug(d), mothL = mothLoss(d), hogProt = st.hedgehog ? 0.3 : 0;
+  const pondSl = pondSlug(d), mothL = mothLoss(d), hogProt = st.hedgehog ? 0.3 : 0, wk = wildKraft(st.year, d);
   const windOn = !!WX.wind;
   for (let q = 0; q < n; q++) {
     const c = list[q], b = c.b, cap = wcArr[q], pi = phaseAt[q][d];
@@ -12912,7 +12912,7 @@ const simDayCells = (S, d, etTag, wet, sp, polA, NW) => {
     }
     if (age >= 0 && age < 28 && M.slugK > 0 && hasSlugBed[bixArr[q]]) {
       const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, hogProt);
-      dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * (b._hd ? 0.4 : 1) * M.slugMul * (1 - prot) * (1 - pondSl) * (gmUntil[b.id] >= d ? 1.3 : 1) * (NW ? NW.slug(b, d) : 1));
+      dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * (b._hd ? 0.4 : 1) * M.slugMul * (1 - prot) * (1 - pondSl) * (1 - WILDK.schnecke * wk) * (gmUntil[b.id] >= d ? 1.3 : 1) * (NW ? NW.slug(b, d) : 1));
     }
     if (dugD && M.isSown && age < CATSEED && dugD.has(ckArr[q])) dmg[q] = Math.min(1, dmg[q] + 0.3);
     if (ddugD && ddugD.has(ckArr[q])) dmg[q] = Math.min(1, dmg[q] + 0.4);
@@ -13069,7 +13069,7 @@ const rechneJahr = (o) => {
   };
   const S = { list, n, dry, W, N, pool, sev, dmg, vs, vw, wcArr, ckArr, NB, ltArr, bixArr, warmArr, hasSlugBed, phaseAt, pMeta, pa, ukGeh, uV, ns, nst, ws, wst, ls, hs, sd, vig, SE, frostLim, hasClim, gmUntil, fleeceOn, tieOn, slugOff, apN, wat, dugDay, ddugDay, bdugDay, dmarkDay, nwDmgDay, heute };
   for (let d = NSTART; d <= 366; d++) {
-    if (d < SE.insektVon || d > SE.insektBis) polA = 0.6 * flyDay(d) * (NW && NW.po ? NW.po(d) : 1) * rasenBluete(d);
+    if (d < SE.insektVon || d > SE.insektBis) polA = 0.6 * flyDay(d) * (NW && NW.po ? NW.po(d) : 1) * rasenBluete(d) * (1 + WILDK.biene * wildKraft(y, d));
     const tf = Math.max(0, Math.sin(2 * Math.PI * (d - 100) / 365)), rain = WX.rain[d], et0 = WX.et0[d], etTag = et0, tx = WX.tmax[d];
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
     kp = kp * 0.5 + (hutton && d >= SE.huttonVon ? 1 : 0); sp = sp * 0.85 + (rain >= 2 && tx < 27 && d >= SE.schneckenNassVon && d <= SE.schneckenNassBis ? 1 : 0);
@@ -13118,7 +13118,7 @@ const rechneJahr = (o) => {
       } else {
         for (let i = 0; i < cells.length; i++) { const p = phaseOf(cells[i], d); if (p && insectary(p, d)) fl++; }
       }
-      polA = (0.6 + 0.4 * Math.min(1, fl / 3)) * flyDay(d) * (NW && NW.po ? NW.po(d) : 1) * rasenBluete(d); fl = Math.min(1, fl / 6);
+      polA = (0.6 + 0.4 * Math.min(1, fl / 3)) * flyDay(d) * (NW && NW.po ? NW.po(d) : 1) * rasenBluete(d) * (1 + WILDK.biene * wildKraft(y, d)); fl = Math.min(1, fl / 6 + WILDK.nuetz * wildKraft(y, d)); // Nützlinge aus der wilden Ecke (29y-wildnis.js)
       const tit = tits && d >= SE.brutVon && d <= SE.brutBis ? 0.07 : 0;
       const rApF = d < SE.laeuseWachsVon || d > SE.laeuseWachsBis ? -0.06 : rain >= 8 ? -0.3 : tx >= 17 && tx <= 29 && rain < 2 ? 0.17 : tx < 13 ? -0.05 : 0.05;
       for (let bi = 0; bi < beds.length; bi++) {
@@ -13599,7 +13599,7 @@ const treeYear = (t, o) => {
     if (laus > 0 && d > bb + 10 && d <= SE.baumLausBis) {
       const ant = tm > 10 && !leimOnEv(ev, o.prevEv, d); if (ant) antDays++;
       const gr = (tm > 11 ? Math.min(0.13, 0.016 * (tm - 11)) : 0) * (ant ? 1.6 : 1) * (d > SE.baumLausHart ? 0.3 : 1);
-      const pr = (0.012 + (titsOn() ? 0.012 : 0) + (GARD.hotel ? 0.006 : 0) + (d >= SE.baumLausRaeuber ? 0.025 : 0.004) + (d >= SE.baumLausWeg ? 0.04 : 0)) * (ant ? 0.45 : 1);
+      const pr = (0.012 + (titsOn() ? 0.012 : 0) + (GARD.hotel ? 0.006 : 0) + WILDK.baum * wildKraft(y, d) + (d >= SE.baumLausRaeuber ? 0.025 : 0.004) + (d >= SE.baumLausWeg ? 0.04 : 0)) * (ant ? 0.45 : 1);
       laus = Math.max(0.002, Math.min(1, laus + laus * gr * (1 - laus) - pr * laus)); R.laus[d] = laus; lausS += laus; lausN++; lausMax = Math.max(lausMax, laus);
     }
     if (d > bb && d <= SE.baumTriebBis) {
@@ -13657,7 +13657,7 @@ const donorsOf = (y, wx, wxp) => {
   return out;
 };
 const treesRun = (force) => {
-  const y = st.year, key = JSON.stringify([GARD.trees, TACTS.filter((e) => e.y >= y - 1), y, GARD.loc, GARD.hotel, GARD.nest, WX.real, WX.realTo, WX.fcTo, bieneDa(), GARD.trees.map(rindeOffen), wildArt() && wildArt().obst ? [GARD.zaun, dogOn(), wildAb()] : 0, waldSig(), thBaumSig()]);
+  const y = st.year, key = JSON.stringify([GARD.trees, TACTS.filter((e) => e.y >= y - 1), y, GARD.loc, GARD.hotel, GARD.nest, WX.real, WX.realTo, WX.fcTo, bieneDa(), GARD.trees.map(rindeOffen), wildArt() && wildArt().obst ? [GARD.zaun, dogOn(), wildAb()] : 0, waldSig(), thBaumSig(), wildSig()]);
   if (!force && key === tKey) return TSIM; tKey = key;
   const wxp = wxYear(y - 1, GARD.loc), donors = donorsOf(y, WX, wxp);
   TSIM = {}; GARD.trees.forEach((t) => { TSIM[t.id] = treeYear(t, { y, wx: thBaumWx(t, WX, y), wxp: thBaumWx(t, wxp, y - 1), ev: tactsOf(t.id, y), prevEv: tactsOf(t.id, y - 1), donors }); });
@@ -30987,10 +30987,10 @@ const wildG = new THREE.Group(); scene.add(wildG); let wildBK = '';
 const wildnisBild = () => {
   wildG.visible = !st.roots; const L = GARD.wildnis, d = Math.floor(st.day); if (!L) { if (wildBK) { wildBK = ''; teileWeg(wildG); } return; }
   const key = [wildSig(), REG.wildnis.p.map((p) => (p.bl && d >= p.bl[0] && d <= p.bl[1] ? 1 : 0)).join(''), wildDuerr(d), Math.floor(wildAlter(st.year, d) * 5), BEDS.map((b) => [b.x, b.z, b.w, b.d].join()).join(';'), (GARD.wege || []).length, gelKey()].join('|'); if (key === wildBK) return; wildBK = key;
-  const ok = L.filter(([x, z]) => !wegAn(x, z) && inLawn(x, z, 0) && !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.1 && Math.abs(b.z - z) < b.d / 2 + 0.1)); if (ok.length < L.length) { if (ok.length) GARD.wildnis = ok; else delete GARD.wildnis; wildBK = ''; refresh(true); return; }
+  const ok = L.filter(([x, z]) => !wegAn(x, z) && inLawn(x, z, 0) && !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.1 && Math.abs(b.z - z) < b.d / 2 + 0.1)); if (ok.length < L.length) { if (ok.length) GARD.wildnis = ok; else delete GARD.wildnis; wildBK = ''; resim(); return; }
   teileWeg(wildG); wildMale(wildG, L, st.year, d);
 };
-CMD.wildSetz = (L) => { pushUndo(); if (L.length) GARD.wildnis = L.slice(0, WILDMAX); else delete GARD.wildnis; refresh(true); save(); return true; };
+CMD.wildSetz = (L) => { pushUndo(); if (L.length) GARD.wildnis = L.slice(0, WILDMAX); else delete GARD.wildnis; resim(); return true; };
 CMD.wild = (P) => { buildGrid(); const F = wildFeld(), da = new Set(F.M.keys()), neu = [], t = tagNr(st.year, today()); P.forEach(([x, z]) => { const i = F.i(x), j = F.j(z), s = i + ',' + j; if (da.has(s) || !wildGeht(F.x(i), F.z(j))) return; da.add(s); neu.push([F.x(i), F.z(j), t]); }); return neu.length ? CMD.wildSetz((GARD.wildnis || []).concat(neu)) : false; };
 const wildStart = () => {
   const W = REG.wildnis; if (!W) return; if (st.lvl !== 'garden') goGarden(); objClose(); buildGrid(); const F = wildFeld(), frei = WILDMAX - F.n, M = new Map(), ok = (i, j) => { const s = i + ',' + j; if (!M.has(s)) M.set(s, !F.M.has(s) && wildGeht(F.x(i), F.z(j))); return M.get(s); };
@@ -31017,8 +31017,8 @@ const wildBlumen = () => (GARD.wildnis && wildKraft(st.year, st.day) > 0 ? GARD.
 const beuteM = mkFlat(0.1, 0.04); let beuteT = 0;
 const beuteTick = (t) => {
   const J = hog.visible ? hog : NEUTIER.kroete.visible && fauna('schnecke').k === 'kroete' ? NEUTIER.kroete : null, u = hog.visible ? ((t - hogOff) % 46000) / 46000 : (t % 26000) / 26000;
-  if (!J || st.lvl !== 'garden' || u < 0.86 || u > 0.97 || !slugT) { beuteM.visible = false; return; } const k = u < 0.92 ? 1 : Math.max(0.05, 1 - (u - 0.92) / 0.05), s = J.scale.x > 0 ? 1 : -1; beuteM.userData.w = 0.1 * k; beuteM.userData.h = 0.04 * k;
-  const cd = camDir(st.az, st.el), w = 0.2 + 0.05 * k; showFlat(beuteM, J.position.x + cd.z * s * w, J.position.y, J.position.z - cd.x * s * w, slugT[0]); if (u > 0.965 && t > beuteT) { beuteT = t + 5000; popFx(J.position.x, J.position.z, heartSm); }
+  if (!J || st.lvl !== 'garden' || u < 0.86 || u > 0.97 || !slugT) { beuteM.visible = false; return; } const k = u < 0.92 ? 1 : Math.max(0.05, 1 - (u - 0.92) / 0.05); beuteM.userData.w = 0.1 * k; beuteM.userData.h = 0.04 * k;
+  const w = J.scale.x > 0 ? J.scale.x * 0.5 + 0.05 * k : J.scale.x * 0.5 - 0.05 * k; showFlat(beuteM, J.position.x + camRight.x * w, J.position.y + 0.005, J.position.z + camRight.z * w, slugT[0]); if (u > 0.965 && t > beuteT) { beuteT = t + 5000; popFx(J.position.x, J.position.z, heartSm); }
 };
 const wildTick = (t) => { wildnisBild(); beuteTick(t); };
 

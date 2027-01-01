@@ -291,7 +291,7 @@ const simDayCells = (S, d, etTag, wet, sp, polA, NW) => {
   const hasUk = d >= uV;
   const kfOn = d >= SE.krautfaeuleVon;
   const frOn = d < frostLim;
-  const pondSl = pondSlug(d), mothL = mothLoss(d), hogProt = st.hedgehog ? 0.3 : 0;
+  const pondSl = pondSlug(d), mothL = mothLoss(d), hogProt = st.hedgehog ? 0.3 : 0, wk = wildKraft(st.year, d);
   const windOn = !!WX.wind;
   for (let q = 0; q < n; q++) {
     const c = list[q], b = c.b, cap = wcArr[q], pi = phaseAt[q][d];
@@ -350,7 +350,7 @@ const simDayCells = (S, d, etTag, wet, sp, polA, NW) => {
     }
     if (age >= 0 && age < 28 && M.slugK > 0 && hasSlugBed[bixArr[q]]) {
       const prot = Math.max(b.collar ? 0.8 : 0, slugOff[b.id] != null && d - slugOff[b.id] < 6 ? 0.65 : 0, hogProt);
-      dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * (b._hd ? 0.4 : 1) * M.slugMul * (1 - prot) * (1 - pondSl) * (gmUntil[b.id] >= d ? 1.3 : 1) * (NW ? NW.slug(b, d) : 1));
+      dmg[q] = Math.min(1, dmg[q] + 0.012 * sp * (b._hd ? 0.4 : 1) * M.slugMul * (1 - prot) * (1 - pondSl) * (1 - WILDK.schnecke * wk) * (gmUntil[b.id] >= d ? 1.3 : 1) * (NW ? NW.slug(b, d) : 1));
     }
     if (dugD && M.isSown && age < CATSEED && dugD.has(ckArr[q])) dmg[q] = Math.min(1, dmg[q] + 0.3);
     if (ddugD && ddugD.has(ckArr[q])) dmg[q] = Math.min(1, dmg[q] + 0.4);
@@ -513,7 +513,7 @@ const rechneJahr = (o) => {
   };
   const S = { list, n, dry, W, N, pool, sev, dmg, vs, vw, wcArr, ckArr, NB, ltArr, bixArr, warmArr, hasSlugBed, phaseAt, pMeta, pa, ukGeh, uV, ns, nst, ws, wst, ls, hs, sd, vig, SE, frostLim, hasClim, gmUntil, fleeceOn, tieOn, slugOff, apN, wat, dugDay, ddugDay, bdugDay, dmarkDay, nwDmgDay, heute };
   for (let d = NSTART; d <= 366; d++) {
-    if (d < SE.insektVon || d > SE.insektBis) polA = 0.6 * flyDay(d) * (NW && NW.po ? NW.po(d) : 1) * rasenBluete(d);
+    if (d < SE.insektVon || d > SE.insektBis) polA = 0.6 * flyDay(d) * (NW && NW.po ? NW.po(d) : 1) * rasenBluete(d) * (1 + WILDK.biene * wildKraft(y, d));
     const tf = Math.max(0, Math.sin(2 * Math.PI * (d - 100) / 365)), rain = WX.rain[d], et0 = WX.et0[d], etTag = et0, tx = WX.tmax[d];
     // Krautfäule nach Hutton: Nacht ≥ 10 °C und ≥ 6 Stunden mit rF ≥ 90 %; zwei solche Tage hintereinander = Infektionsgefahr
     const tn = WX.tmin[d], hutton = tn >= 10 && WX.hum[d] >= 6, wet = WX.hum[d] >= 6 && tn >= 8 && tx <= 30;
@@ -570,7 +570,7 @@ const rechneJahr = (o) => {
       } else {
         for (let i = 0; i < cells.length; i++) { const p = phaseOf(cells[i], d); if (p && insectary(p, d)) fl++; }
       }
-      polA = (0.6 + 0.4 * Math.min(1, fl / 3)) * flyDay(d) * (NW && NW.po ? NW.po(d) : 1) * rasenBluete(d); fl = Math.min(1, fl / 6);
+      polA = (0.6 + 0.4 * Math.min(1, fl / 3)) * flyDay(d) * (NW && NW.po ? NW.po(d) : 1) * rasenBluete(d) * (1 + WILDK.biene * wildKraft(y, d)); fl = Math.min(1, fl / 6 + WILDK.nuetz * wildKraft(y, d)); // Nützlinge aus der wilden Ecke (29y-wildnis.js)
       const tit = tits && d >= SE.brutVon && d <= SE.brutBis ? 0.07 : 0;
       const rApF = d < SE.laeuseWachsVon || d > SE.laeuseWachsBis ? -0.06 : rain >= 8 ? -0.3 : tx >= 17 && tx <= 29 && rain < 2 ? 0.17 : tx < 13 ? -0.05 : 0.05;
       for (let bi = 0; bi < beds.length; bi++) {

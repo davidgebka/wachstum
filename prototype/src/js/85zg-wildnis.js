@@ -31,10 +31,10 @@ const wildnisBild = () => {
   wildG.visible = !st.roots; const L = GARD.wildnis, d = Math.floor(st.day); if (!L) { if (wildBK) { wildBK = ''; teileWeg(wildG); } return; }
   const key = [wildSig(), REG.wildnis.p.map((p) => (p.bl && d >= p.bl[0] && d <= p.bl[1] ? 1 : 0)).join(''), wildDuerr(d), Math.floor(wildAlter(st.year, d) * 5), BEDS.map((b) => [b.x, b.z, b.w, b.d].join()).join(';'), (GARD.wege || []).length, gelKey()].join('|'); if (key === wildBK) return; wildBK = key;
   // Was inzwischen Beet oder Weg geworden ist, gehört nicht mehr dazu
-  const ok = L.filter(([x, z]) => !wegAn(x, z) && inLawn(x, z, 0) && !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.1 && Math.abs(b.z - z) < b.d / 2 + 0.1)); if (ok.length < L.length) { if (ok.length) GARD.wildnis = ok; else delete GARD.wildnis; wildBK = ''; refresh(true); return; }
+  const ok = L.filter(([x, z]) => !wegAn(x, z) && inLawn(x, z, 0) && !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.1 && Math.abs(b.z - z) < b.d / 2 + 0.1)); if (ok.length < L.length) { if (ok.length) GARD.wildnis = ok; else delete GARD.wildnis; wildBK = ''; resim(); return; }
   teileWeg(wildG); wildMale(wildG, L, st.year, d);
 };
-CMD.wildSetz = (L) => { pushUndo(); if (L.length) GARD.wildnis = L.slice(0, WILDMAX); else delete GARD.wildnis; refresh(true); save(); return true; };
+CMD.wildSetz = (L) => { pushUndo(); if (L.length) GARD.wildnis = L.slice(0, WILDMAX); else delete GARD.wildnis; resim(); return true; };
 CMD.wild = (P) => { buildGrid(); const F = wildFeld(), da = new Set(F.M.keys()), neu = [], t = tagNr(st.year, today()); P.forEach(([x, z]) => { const i = F.i(x), j = F.j(z), s = i + ',' + j; if (da.has(s) || !wildGeht(F.x(i), F.z(j))) return; da.add(s); neu.push([F.x(i), F.z(j), t]); }); return neu.length ? CMD.wildSetz((GARD.wildnis || []).concat(neu)) : false; };
 // ---- Aufziehen: Der Finger malt breit, ein Tipp setzt oder nimmt ein Feld ----
 const wildStart = () => {
@@ -64,8 +64,8 @@ const wildBlumen = () => (GARD.wildnis && wildKraft(st.year, st.day) > 0 ? GARD.
 const beuteM = mkFlat(0.1, 0.04); let beuteT = 0;
 const beuteTick = (t) => {
   const J = hog.visible ? hog : NEUTIER.kroete.visible && fauna('schnecke').k === 'kroete' ? NEUTIER.kroete : null, u = hog.visible ? ((t - hogOff) % 46000) / 46000 : (t % 26000) / 26000;
-  if (!J || st.lvl !== 'garden' || u < 0.86 || u > 0.97 || !slugT) { beuteM.visible = false; return; } const k = u < 0.92 ? 1 : Math.max(0.05, 1 - (u - 0.92) / 0.05), s = J.scale.x > 0 ? 1 : -1; beuteM.userData.w = 0.1 * k; beuteM.userData.h = 0.04 * k;
-  const cd = camDir(st.az, st.el), w = 0.2 + 0.05 * k; showFlat(beuteM, J.position.x + cd.z * s * w, J.position.y, J.position.z - cd.x * s * w, slugT[0]); if (u > 0.965 && t > beuteT) { beuteT = t + 5000; popFx(J.position.x, J.position.z, heartSm); }
+  if (!J || st.lvl !== 'garden' || u < 0.86 || u > 0.97 || !slugT) { beuteM.visible = false; return; } const k = u < 0.92 ? 1 : Math.max(0.05, 1 - (u - 0.92) / 0.05); beuteM.userData.w = 0.1 * k; beuteM.userData.h = 0.04 * k;
+  const w = J.scale.x > 0 ? J.scale.x * 0.5 + 0.05 * k : J.scale.x * 0.5 - 0.05 * k; showFlat(beuteM, J.position.x + camRight.x * w, J.position.y + 0.005, J.position.z + camRight.z * w, slugT[0]); if (u > 0.965 && t > beuteT) { beuteT = t + 5000; popFx(J.position.x, J.position.z, heartSm); }
 };
 const wildTick = (t) => { wildnisBild(); beuteTick(t); };
 

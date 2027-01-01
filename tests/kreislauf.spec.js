@@ -33,3 +33,9 @@ for (const region of REGIONEN) {
     await page.evaluate(() => window.__E("GARD.wildnis = GARD.wildnis.map((w) => [w[0], w[1], w[2] - 300]); naturBuch('tiere')")); await expect(page.getByRole('heading', { name: 'Wer wohnt hier?' })).toBeVisible(); await expect(page.locator('#dlg')).toContainText(/Plätzen (ist|sind) bewohnt/);
   });
 }
+test('Wirkung der wilden Ecke: klein und nur zum Guten, ohne sie rechnet der Garten genau wie vorher', () => {
+  REGIONEN.forEach((region) => {
+    const r = rechner({ region, startgarten: true }), o = E(r, `const ern = () => { runSim(); return { beet: cells.reduce((a, c) => a + (c.ys || []).reduce((q, y) => q + (y ? ['a', 'po', 's', 'h', 'n', 'w', 'bi', 'l'].reduce((f, k) => f * (y[k] == null ? 1 : y[k]), 1) : 0), 0), 0), obst: GARD.trees.reduce((a, t) => a + TSIM[t.id].kg, 0) }; }, a = ern(); ${ANLEGEN(40, 3)} const b = ern(); CMD.wildSetz([]); return { a, b, c: ern(), kraft: WILDK }`);
+    expect(o.c, region).toEqual(o.a); ['beet', 'obst'].forEach((k) => { expect(o.b[k], region + ' ' + k).toBeGreaterThanOrEqual(o.a[k]); expect(o.b[k] / o.a[k], region + ' ' + k).toBeLessThan(1.08); });
+  });
+});

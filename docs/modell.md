@@ -105,6 +105,12 @@ Ein Beet kann eine Form haben (`form` im Beet). Daraus bekommt jedes Feld Höhe,
 - **Totholzhecke:** steht sofort 1,10 m hoch und sackt 14 cm im Jahr (geschätzt). Äste nachlegen geht von Oktober bis Februar. Igel, Vögel und Marienkäfer nutzen sie sofort.
 - **Zonen:** Der Plan zeigt den Abstand zur Tür (bis 4 m, bis 8 m, weiter). Er rät nur und ändert keinen Ertrag (Überlieferung).
 
+### Wilde Ecke und Bewohner (`29y-wildnis.js`, `43b-bewohner.js`)
+Ein aufgezogenes Stück Garten, das niemand mäht. Seine Kraft geht von 0 bis 1: voll ab 4 m² und nach zwei Jahren. Sie wirkt an vier Stellen, immer zum Guten: Bestäuber bis +5 %, Nützlinge gegen Läuse wie bei ein paar Blühpflanzen mehr (+0,3), Schneckenfraß bis −8 %, Läuse am Obstbaum etwas weniger (+0,008 am Tag).
+Gemessen mit dem Startgarten jeder Region, 17,6 m² nach drei Jahren: Beete +0,4 bis +4,6 %, Obst +0,3 bis +1,5 %. Ohne wilde Ecke ist jede Zahl genau wie vorher (Test „Wirkung der wilden Ecke“).
+Vorbild: Blühstreifen stärken die Schädlingsbekämpfung auf dem Feld daneben im Mittel um 16 %, beim Ertrag schwanken die Studien stark ([Albrecht u. a. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7540530)). Die Größen oben sind daraus vorsichtig geschätzt. Was in eine wilde Ecke gehört: [NABU](https://www.nabu.de/aktiv-werden/naturnah-gaertnern/tiere-im-garten/insektenfreundlicher-garten).
+Die Liste der Bewohner (wer zieht wo ein) rechnet nichts. Was Nistkasten, Igel und Teich bewirken, steht bei ihnen. Auch eine Meise in Hecke oder Baumhöhle ist nur zu sehen.
+
 ### Samen, Jungpflanze oder veredelt (`28k-herkunft.js`)
 Kulturen mit Vorkultur merken sich, woher die Pflanze kommt (`hk`). Ohne Angabe, also in alten Spielständen, rechnen sie wie früher. Geld gibt es im Spiel nicht; der Preis steht nur im Vergleich.
 

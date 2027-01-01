@@ -203,7 +203,7 @@ const treeYear = (t, o) => {
     if (laus > 0 && d > bb + 10 && d <= SE.baumLausBis) {
       const ant = tm > 10 && !leimOnEv(ev, o.prevEv, d); if (ant) antDays++;
       const gr = (tm > 11 ? Math.min(0.13, 0.016 * (tm - 11)) : 0) * (ant ? 1.6 : 1) * (d > SE.baumLausHart ? 0.3 : 1);
-      const pr = (0.012 + (titsOn() ? 0.012 : 0) + (GARD.hotel ? 0.006 : 0) + (d >= SE.baumLausRaeuber ? 0.025 : 0.004) + (d >= SE.baumLausWeg ? 0.04 : 0)) * (ant ? 0.45 : 1);
+      const pr = (0.012 + (titsOn() ? 0.012 : 0) + (GARD.hotel ? 0.006 : 0) + WILDK.baum * wildKraft(y, d) + (d >= SE.baumLausRaeuber ? 0.025 : 0.004) + (d >= SE.baumLausWeg ? 0.04 : 0)) * (ant ? 0.45 : 1);
       laus = Math.max(0.002, Math.min(1, laus + laus * gr * (1 - laus) - pr * laus)); R.laus[d] = laus; lausS += laus; lausN++; lausMax = Math.max(lausMax, laus);
     }
     // Triebwachstum vom Austrieb bis Ende Juli
@@ -267,7 +267,7 @@ const donorsOf = (y, wx, wxp) => {
   return out;
 };
 const treesRun = (force) => {
-  const y = st.year, key = JSON.stringify([GARD.trees, TACTS.filter((e) => e.y >= y - 1), y, GARD.loc, GARD.hotel, GARD.nest, WX.real, WX.realTo, WX.fcTo, bieneDa(), GARD.trees.map(rindeOffen), wildArt() && wildArt().obst ? [GARD.zaun, dogOn(), wildAb()] : 0, waldSig(), thBaumSig()]);
+  const y = st.year, key = JSON.stringify([GARD.trees, TACTS.filter((e) => e.y >= y - 1), y, GARD.loc, GARD.hotel, GARD.nest, WX.real, WX.realTo, WX.fcTo, bieneDa(), GARD.trees.map(rindeOffen), wildArt() && wildArt().obst ? [GARD.zaun, dogOn(), wildAb()] : 0, waldSig(), thBaumSig(), wildSig()]);
   if (!force && key === tKey) return TSIM; tKey = key;
   const wxp = wxYear(y - 1, GARD.loc), donors = donorsOf(y, WX, wxp);
   TSIM = {}; GARD.trees.forEach((t) => { TSIM[t.id] = treeYear(t, { y, wx: thBaumWx(t, WX, y), wxp: thBaumWx(t, wxp, y - 1), ev: tactsOf(t.id, y), prevEv: tactsOf(t.id, y - 1), donors }); });
