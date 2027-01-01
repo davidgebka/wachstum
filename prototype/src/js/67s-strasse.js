@@ -166,6 +166,9 @@ const zaunGastWeg = () => {
   Object.values(ZAUNGAST.tex || {}).forEach((x) => x.dispose());
   ZAUNGAST.tex = {};
 };
+// An welchen Tagen jemand vorbeischaut: je Woche zwei bis vier ausgeloste Tage, im Schnitt drei, für denselben Tag immer gleich. Nur an dem Tag, an dem ein Wunsch aufkommt, steht der Nachbar sicher da
+const zaunLos = (n) => { const r = zufall((n * 48271 + 977) % 2147483646 + 1); r(); r(); r(); return r; };
+const zaunTag = (y, d) => { const n = tagNr(y, d), w = Math.floor(n / 7), r = zaunLos(w), T = [0, 1, 2, 3, 4, 5, 6], k = 2 + Math.floor(r() * 3); for (let i = 6; i > 0; i--) { const q = Math.floor(r() * (i + 1)); [T[i], T[q]] = [T[q], T[i]]; } return T.indexOf(n - w * 7) < k; };
 const zaunGastTick = (t) => {
   if (STR || KAN || !nbListe().length || st.roots || eveL) { if (ZAUNGAST.da || (ZAUNGAST.m && ZAUNGAST.m.visible)) zaunGastWeg(); return; }
   const wu = nbWunsch(), frei = nbListe().filter((q) => (nbDa(q) || nbSt(q.id).w) && !(GARTENGAST.st && GARTENGAST.p.nb === q) && (!haendlerDa() || nbSt(q.id).w)); // wer gerade im Garten ist, steht nicht am Zaun
@@ -173,8 +176,9 @@ const zaunGastTick = (t) => {
   const std = typeof st.hour === 'number' ? st.hour : 12;
   const tag = st.year * 400 + Math.floor(st.day);
   const rain = !!(wxNow && wxNow.rain > 0.35);
-  // Wer einen Wunsch hat, steht tagsüber verlässlich am Zaun; sonst schaut abwechselnd jemand im Nachbargarten vorbei
-  const nb = wu && frei.includes(wu.q) ? wu.q : (std >= 8 && std < 20 && !rain ? frei[Math.floor(tag) % frei.length] : null);
+  const d = Math.floor(st.day), neuW = wu && wu.y === st.year && wu.d === d; if (!neuW && !zaunTag(st.year, d)) { if (ZAUNGAST.da) zaunGastWeg(); return; }
+  // Wer einen Wunsch hat, kommt vor allen anderen; sonst schaut abwechselnd jemand vorbei
+  const nb = wu && frei.includes(wu.q) ? wu.q : (std >= 8 && std < 20 && !rain ? frei[Math.floor(zaunLos(tag)() * frei.length)] : null);
   const da = !!nb && (wu && nb === wu.q ? (std >= 7 && std < 21) : true);
   if (!da) { if (ZAUNGAST.da) zaunGastWeg(); return; }
   const isWunsch = !!(wu && wu.q === nb);

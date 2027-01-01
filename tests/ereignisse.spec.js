@@ -43,3 +43,15 @@ test('Der Händler in Tōhoku fährt mit dem Kleinlaster vor und wieder weg', as
   const o = await page.evaluate(() => window.__E("(() => { st.speed = 0; st.ereig = null; let t = 1e7; const S = () => { for (let i = 0; i < 400; i++) { t += 50; haendlerTick(t); W.push([HDF.st, HDF.x, HAENDLER.m ? HAENDLER.m.visible : false]); } }, W = []; haendlerTick(t); eveL = 0; ereigNeu('haendler', Math.floor(st.day)); S(); const da = W[W.length - 1], halt = haendlerOrt()[2], kam = W.some((q) => q[0] === 'kommt' && !q[2]); st.ereig = null; S(); return { kam, da, halt, weg: hdG.visible, ging: W.some((q) => q[0] === 'geht'), rand: bachRandX(), max: Math.max(...W.map((q) => q[1])) }; })()"));
   expect(o.kam).toBe(true); expect(o.da[0]).toBe('da'); expect(o.da[2]).toBe(true); expect(Math.abs(o.da[1] - o.halt)).toBeLessThan(0.1); expect(o.ging).toBe(true); expect(o.weg).toBe(false); expect(o.max).toBeLessThan(o.rand[1]);
 });
+test('Nachbarn am Zaun: im Schnitt dreimal die Woche, an zufälligen Tagen, und jeder kommt mal dran', () => {
+  REGIONEN.forEach((region) => {
+    const r = rechner({ region, startgarten: true }), o = JSON.parse(r.jetzt((s) => window.__E(s), `JSON.stringify((() => { let n = 0, pause = 0, max = 0, reihe = 0, rmax = 0; for (let y = 0; y < 20; y++) for (let d = 1; d <= 364; d++) { if (zaunTag(st.year + y, d)) { n++; reihe++; pause = 0; } else { pause++; reihe = 0; } max = Math.max(max, pause); rmax = Math.max(rmax, reihe); } const Z = [0, 0, 0]; for (let t = 1; t < 3000; t++) Z[Math.floor(zaunLos(t)() * 3)]++; return { woche: n / (20 * 52), max, rmax, wer: Math.min(...Z) / 3000 }; })())`));
+    expect(o.woche, region).toBeGreaterThan(2.7); expect(o.woche, region).toBeLessThan(3.3); expect(o.max, region).toBeLessThanOrEqual(10); expect(o.rmax, region).toBeLessThanOrEqual(8); expect(o.wer, region).toBeGreaterThan(0.2);
+  });
+});
+test('Nachbarn am Zaun: an freien Tagen steht niemand da, an Besuchstagen schon', async ({ page }) => {
+  await mitE(page); await inRegion(page, 'sued'); await openCozy(page, { startgarten: true, blatt: false }); const z = (x) => page.evaluate((q) => window.__E(q), x);
+  await z("st.speed = 0; st.hour = 12; st.nb = {}; st.ereig = null; 0");
+  const tag = (an) => z(`(() => { for (let d = 130; d < 250; d++) if (zaunTag(st.year, d) === ${an} && WX.rain[d] < 1 && WX.rain[d + 1] < 1) { st.day = d; st.nb = {}; refresh(true); return d; } return 0; })()`);
+  for (const an of [true, false, true]) { expect(await tag(an)).toBeGreaterThan(0); await expect.poll(() => z(`st.nb = {}; zaunGastTick(performance.now()); ZAUNGAST.da`)).toBe(an); }
+});
