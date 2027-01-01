@@ -155,7 +155,8 @@ const stoopTick = (t) => {
 const ZAUNGAST = { da: false, nb: null, tag: -1, wunsch: false, m: null, tex: {}, bas: null, ch: null, rufT: 0, x: 0, z: 0 };
 const zaunGastOrt = (atFence) => {
   const L = typeof LAWN !== 'undefined' ? LAWN : { w: GARD.lawn.w, z: -0.2 }, x0 = -L.w / 2;
-  if (GEL.umgebung === 'bahn') return atFence ? { x: x0 - 0.58, z: L.z + 0.35 } : { x: x0 - 0.85, z: L.z - 0.1 };
+  if (GEL.umgebung === 'bahn') { if (!atFence || !zugang()) return { x: x0 - 0.85, z: L.z - 0.1 }; } // ohne Wunsch bleibt der Nachbar in seinem Garten
+  if (zugang()) return zugOrt(Math.min(0.5, ZUG.aus - 0.1)); // Besuch steht vor dem Tor
   const w = hofWeg(); if (w) return { x: w.x + 0.1, z: w.z1 - 0.5 }; // Besuch kommt den Weg zur Tür herauf
   return { x: x0 - 0.62, z: L.z + 0.25 };
 };

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.169",
-    "generatedAt": "2027-01-01T20:48:16.764Z",
+    "version": "0.170",
+    "generatedAt": "2027-01-01T21:14:20.081Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -629,7 +629,24 @@
         ],
         "abstand": 0.6,
         "weg": 0.7,
-        "suedfrei": true
+        "suedfrei": true,
+        "pflanzen": {
+          "I": {
+            "rows": [
+              "SS.CC",
+              "SS.CC",
+              "TT.bb"
+            ]
+          },
+          "II": {
+            "name": "Erdbeeren & Bohnen",
+            "rows": [
+              "RR.RR",
+              "RR.RR",
+              "BB.BB"
+            ]
+          }
+        }
       },
       "momente": [
         [
@@ -967,7 +984,12 @@
         "N": "jaegerzaun"
       },
       "gelaende": {
-        "umgebung": "bahn"
+        "umgebung": "bahn",
+        "zugang": {
+          "s": "S",
+          "aus": 1.5,
+          "tor": "latten"
+        }
       },
       "style": "papier",
       "farben": {
@@ -4201,7 +4223,7 @@
         ],
         "beete": [
           3,
-          4
+          3
         ],
         "baeume": [
           1,
@@ -4209,7 +4231,26 @@
         ],
         "abstand": 0.6,
         "weg": 0.7,
-        "suedfrei": true
+        "suedfrei": true,
+        "pflanzen": {
+          "II": {
+            "rows": [
+              "SS.SS.cc",
+              "SS.SS.cc",
+              "JJ.DD...",
+              "JJ.DD..."
+            ]
+          },
+          "III": {
+            "name": "Gulrætur & kartöflur",
+            "rows": [
+              "P.P.CC..",
+              "....CC..",
+              "P.P.CC..",
+              "....CC.."
+            ]
+          }
+        }
       },
       "momente": [
         [
@@ -7851,6 +7892,7 @@
         "Tómatar & basilíka": "Tomaten & Basilikum",
         "Salat & kryddjurtir": "Salat & Kräuter",
         "Rófur & kartöflur": "Rüben & Kartoffeln",
+        "Gulrætur & kartöflur": "Möhren & Kartoffeln",
         "Jarðarber & eldpipar": "Erdbeeren & Chili"
       },
       "bedSay": "Beðið „{x}“ ",
@@ -8804,7 +8846,23 @@
         ],
         "abstand": 0.6,
         "weg": 0.7,
-        "suedfrei": true
+        "suedfrei": true,
+        "pflanzen": {
+          "I": {
+            "rows": [
+              "ddddd",
+              "gg.gg",
+              "DD.DD"
+            ]
+          },
+          "II": {
+            "rows": [
+              "yy.yy",
+              "ii.TT",
+              "nn.TT"
+            ]
+          }
+        }
       },
       "momente": [
         [
@@ -9089,6 +9147,11 @@
         },
         "bach": {
           "ost": 1.1
+        },
+        "zugang": {
+          "s": "S",
+          "aus": 0.44,
+          "bei": 1.6
         }
       },
       "style": "papier",
@@ -13337,7 +13400,23 @@
         ],
         "abstand": 0.6,
         "weg": 0.7,
-        "suedfrei": true
+        "suedfrei": true,
+        "pflanzen": {
+          "II": {
+            "rows": [
+              "a.Y.YY",
+              "....rr",
+              "...rrr"
+            ]
+          },
+          "III": {
+            "rows": [
+              "a..r....",
+              "........",
+              "a..r.too"
+            ]
+          }
+        }
       },
       "momente": [
         [
@@ -13634,6 +13713,11 @@
       },
       "edge": {},
       "gelaende": {
+        "zugang": {
+          "s": "W",
+          "aus": 1.3,
+          "tor": "pfeiler"
+        },
         "terrasse": {
           "y": 0.34,
           "d": 3.4,
@@ -18064,6 +18148,10 @@
           "fahrbahn": 1.7,
           "hydrant": 9.4,
           "tor": 3.1
+        },
+        "zugang": {
+          "s": "S",
+          "aus": 0.5
         }
       },
       "style": "papier",
@@ -25885,7 +25973,8 @@
         ],
         "abstand": 0.6,
         "weg": 0.7,
-        "suedfrei": true
+        "suedfrei": true,
+        "deko": true
       },
       "momente": [
         [
@@ -26060,6 +26149,10 @@
       "edge": {},
       "gelaende": {
         "umgebung": "chinampa",
+        "zugang": {
+          "s": "N",
+          "aus": 0.8
+        },
         "kanal": {
           "ufer": 5,
           "streifen": 3.4,

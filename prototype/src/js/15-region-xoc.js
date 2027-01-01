@@ -529,8 +529,8 @@ wege: [
   }),
   shedStyle: 'xacalli',
   shed: { wall: ['rohr'], roof: ['sattel'], cover: ['stroh'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.meer, TOPF.papier, TOPF.terrakotta], roof: [TOPF.papier, TOPF.stroh, TOPF.altrosa], door: [TOPF.indigo, TOPF.papier], frame: [TOPF.tinte, TOPF.dunkelholz] }, kit: { size: 'mittel', wall: 'rohr', roof: 'sattel', cover: 'stroh', door: 'einfach', win: 'kein', col: { wall: TOPF.meer, roof: TOPF.papier, door: TOPF.indigo, frame: TOPF.tinte } } },
-  start: { w: [14.5, 14.5], d: [13.5, 13.5], beete: [3, 3], baeume: [1, 1], abstand: 0.6, weg: 0.7, suedfrei: true }, view: { az: 135 }, edge: {}, house: undefined,
-  gelaende: { umgebung: 'chinampa', kanal: { ufer: 5, streifen: 3.4, kanal: 1.4, rand: 0.7, farben: { land: 'tinte', pfahl: 'tinte', ruten: ['zinnober', 'ocker', 'terrakotta'], muster: true, steg: ['zinnober', 'terrakotta'], glanz: 'meer', boot: 'zinnober', innen: 'tinte', bug: 'ocker', dach: 'zinnober' } } },
+  start: { w: [14.5, 14.5], d: [13.5, 13.5], beete: [3, 3], baeume: [1, 1], abstand: 0.6, weg: 0.7, suedfrei: true, deko: true }, view: { az: 135 }, edge: {}, house: undefined,
+  gelaende: { umgebung: 'chinampa', zugang: { s: 'N', aus: 0.8 }, kanal: { ufer: 5, streifen: 3.4, kanal: 1.4, rand: 0.7, farben: { land: 'tinte', pfahl: 'tinte', ruten: ['zinnober', 'ocker', 'terrakotta'], muster: true, steg: ['zinnober', 'terrakotta'], glanz: 'meer', boot: 'zinnober', innen: 'tinte', bug: 'ocker', dach: 'zinnober' } } },
   farben: {
     liste: ['papier', 'tinte', 'altrosa', 'indigo', 'meer', 'zinnober', 'ocker', 'dunkelholz', 'terrakotta', 'waldgruen', 'maigruen', 'stroh'],
     horizont: 'altrosa',

@@ -1,13 +1,15 @@
 // ---------- Bild: der Hang über dem Garten mit vier Terrassen und ihren Mauern, samstags mit Helfern (28w-mauern.js) ----------
-const mauerG = new THREE.Group(); scene.add(mauerG); let mauerK = '';
+const mauerG = new THREE.Group(), mauerF = new THREE.Group(); scene.add(mauerG); scene.add(mauerF); let mauerK = '', mauerY = 0; // mauerF: Erde unter dem Hang, wenn er sich duckt; mauerY: Oberkante der Gartenmauer
 const HANGT = 1.7, HANGH = 0.85; // Tiefe und Höhe einer Terrasse am Hang
 const mauerBild = () => {
-  const M = mauerV(), S = REG.mauern.stufen, L = GARD.lawn, w = L.w + 0.5, F = TOPF, ty = GEL.terrasse ? GEL.terrasse.y : 0, t3 = t3Tiefe(), da = landG.children.length > 0, steine = (REG.props && REG.props.wallStones) || [F.sand, F.lehm];
+  const M = mauerV(), S = REG.mauern.stufen, L = GARD.lawn, w = L.w + 0.5 + blockWest(), F = TOPF, ty = GEL.terrasse ? GEL.terrasse.y : 0, t3 = t3Tiefe(), da = landG.children.length > 0, steine = (REG.props && REG.props.wallStones) || [F.sand, F.lehm];
   const y0 = (t3 ? ty + T3H : ty) + 1.25, T = bauTeile(mauerG); let q = 211; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+  mauerG.position.x = mauerF.position.x = -blockWest() / 2; mauerY = y0; let zA = null;
   let z = -0.2 - L.d / 2 - 0.4, y = y0; const fertig = zweckStufe(S, M.m).i;
   for (let i = t3 ? 1 : 0; i <= S.length; i++) {
     const streifen = i === 0 && da, tief = streifen ? landDef().m + 0.02 : i === S.length ? 0.9 : HANGT, frei = i < fertig || (i === 0 && fertig > 0);
     if (!streifen) {
+      if (zA == null) zA = z;
       if (i === S.length && typeof rrectN === 'function') {
         const rr = Math.min(1.05, tief - 0.05), sh = rrectN(w, tief, rr);
         const geo = new THREE.ExtrudeGeometry(sh, { depth: y + 0.14, bevelEnabled: false, curveSegments: 10 });
@@ -22,12 +24,13 @@ const mauerBild = () => {
       if (frei) hangPflanzen(T, i, w, y, z - tief / 2, r); else for (let k = 0; k < w * (i === S.length ? 2.2 : 2.6); k++) { const h = 0.16 + r() * 0.3, g = new THREE.IcosahedronGeometry(h, 0); g.scale(1.25, 0.8, 1); T.geo(g, [F.waldgruen, F.oliv, F.waldgruen + '|1.15'][k % 3], (r() - 0.5) * (w - 0.5), y + h * 0.5, z - 0.3 - r() * (tief - 0.6), r(), r() * 3, 0); } }
     z -= tief; if (i === S.length) break;
     const von = i ? S[i - 1][0] : 0, teil = Math.max(0, Math.min(1, (M.m - von) / (S[i][0] - von))), bis = -w / 2 + w * teil, lagen = 4, lh = HANGH / lagen; // Mauer hinter dieser Terrasse: links neu, rechts eingefallen
-    T.kasten(w, HANGH, 0.3, F.holz, 0, y + HANGH / 2 - 0.03, z - 0.2);
+    T.kasten(w - 0.08, HANGH, 0.3, F.holz, 0, y + HANGH / 2 - 0.03, z - 0.2);
     for (let k = 0; k < lagen; k++) for (let x = -w / 2; x < w / 2;) { const b = Math.min(0.34 + r() * 0.36, w / 2 - x), steht = x + b / 2 < bis || r() < 0.5 - k * 0.28; if (steht) T.kasten(b - 0.015, lh * 0.94, 0.26, steine[Math.floor(r() * steine.length)], x + b / 2, y + lh * (k + 0.5), z + 0.04 + (r() - 0.5) * 0.03); x += b; }
     if (teil > 0) T.kasten(bis + w / 2, 0.05, 0.34, F.sand, (bis - w / 2) / 2, y + HANGH + 0.015, z + 0.02);
     for (let x = bis + 0.2; x < w / 2 - 0.1; x += 0.24) { const g = new THREE.DodecahedronGeometry(0.09 + r() * 0.09, 0); T.geo(g, steine[Math.floor(r() * steine.length)], x, y + 0.06 + r() * 0.12, z + 0.26 + r() * 0.24, r() * 3, r() * 3, 0); }
     y += HANGH;
   }
+  { const zE = z, geo = new THREE.ExtrudeGeometry(rrectN(w, zA - zE, 0.85), { depth: y0 + 0.14, bevelEnabled: false, curveSegments: 10 }), m = new THREE.Mesh(geo, matFarbe('wiese')); m.rotation.x = Math.PI / 2; m.position.set(0, y0 - 0.02, (zA + zE) / 2); m.receiveShadow = true; mauerF.add(m); }
   T.fertig(); // Steinhaufen für den nächsten Samstag, am Fuß der Hangmauer
 };
 // Was auf einer geretteten Terrasse wächst: 1 Oliven, 2 Wein, 3 Zitronen; die unterste gehört dem Garten
@@ -49,7 +52,8 @@ const helferTick = (t) => {
 };
 const mauerTick = (t) => {
   const an = mauernAn() && !st.roots, S = an && REG.mauern.stufen, key = an ? [Math.floor(mauerV().m * 2), GARD.lawn.w, GARD.lawn.d, t3Tiefe(), landG.children.length > 0, REGK, S.length].join('|') : '';
-  if (key !== mauerK) { mauerK = key; teileWeg(mauerG); if (an) mauerBild(); }
-  if (an) { const c = camDir(st.az, st.el), y = -c.z > 0.05 ? 0.04 : 1; if (mauerG.scale.y !== y) mauerG.scale.y = y; } // von hinten gesehen macht der Hang Platz
+  if (key !== mauerK) { mauerK = key; teileWeg(mauerG); teileWeg(mauerF); if (an) mauerBild(); }
+  // Von hinten gesehen duckt sich der Hang bis knapp über die Gartenmauer: Er bleibt oberhalb der Mauer, verdeckt aber den Garten nicht
+  if (an) { const c = camDir(st.az, st.el), s = -c.z > 0.05 ? 0.22 : 1; if (mauerG.scale.y !== s) { mauerG.scale.y = s; mauerG.position.y = mauerY * (1 - s); } mauerF.visible = s < 1; }
   helferTick(t);
 };

@@ -60,7 +60,8 @@ const rrectN = (w, d, r) => {
 };
 // Gemeinsames Außenmaß für Ligurien-Sockel, Steinfuß und Hangterrassen (keine Stufen, bündige senkrechte Kante mit Rundung bis oben)
 const ligMass = () => {
-  const L = LAWN, x0 = -L.w / 2 - 0.25, x1 = L.w / 2 + 0.25, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
+  const L = LAWN, x0 = -L.w / 2 - (ZUG && ZUG.s === 'W' ? ZUG.aus : 0.25), x1 = L.w / 2 + 0.25, // im Westen ist Platz für den Saumpfad
+    zN = L.z - L.d / 2, zS = L.z + L.d / 2;
   const t3 = typeof t3Tiefe === 'function' ? t3Tiefe() : 0;
   const da = typeof landG !== 'undefined' && landG.children.length > 0;
   const hMauer = typeof mauernAn === 'function' && mauernAn() && REG.mauern && Array.isArray(REG.mauern.stufen);
@@ -91,7 +92,7 @@ const umgBahnBuild = () => {
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(411);
   // Ein sauberer, abgerundeter Gesamtsockel rund um Garten, Nachbargarten, Erweiterung und Bahndamm
   // pz0 weit genug nördlich (-5.15), damit die abgerundeten Ecken (r=1.1) hinter dem Schotter (zN - 4.025) enden
-  const px0 = x0 - 4.9, px1 = x1 + ostBau + 1.0, pz0 = zN - 5.15, pz1 = zS + 0.6;
+  const px0 = x0 - 4.9, px1 = x1 + ostBau + 1.0, pz0 = zN - 5.15, pz1 = zS + (ZUG ? ZUG.aus : 0.6);
   const bl = px1 - px0 + 0.8, bcx = (px0 + px1) / 2;
   if (typeof R !== 'undefined' && R) R.localClippingEnabled = true;
   umgClip[0].constant = -px0;

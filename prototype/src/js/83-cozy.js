@@ -97,7 +97,9 @@ const czTasksAll = (d) => {
   out.push(...nutzTasks(d), ...pflegeTasks(d), ...schuttTasks(d), ...strTasks(d), ...zweckTasks(d), ...landTasks(), ...empfTasks(d));
   return out.filter((t) => darf(AKTVON[t.act])).sort((a, b) => b.w - a.w);
 };
-const czTasks = (d) => czTasksAll(d).slice(0, czLimit());
+// Am allerersten Tag höchstens drei Aufgaben, es rückt nichts nach (Punkt 230); ab morgen kommt der Rest
+let czErst = null; const czErster = (d) => !!st.t0 && st.t0[0] === st.year && st.t0[1] === Math.floor(d);
+const czTasks = (d) => { const L = czTasksAll(d); if (!czErster(d)) return L.slice(0, czLimit()); const k = REGK + st.t0; if (!czErst || czErst.k !== k) czErst = { k, s: new Set(L.slice(0, 3).map((t) => t.sig)) }; return L.filter((t) => czErst.s.has(t.sig)).slice(0, czLimit()); };
 // am Anfang weniger auf einmal: während der Anleitung zwei, in den ersten zwei Wochen drei Aufgaben
 const czLimit = () => (st.tut != null ? 2 : st.t0 && st.t0[0] === st.year && st.day - st.t0[1] < 14 && st.day >= st.t0[1] ? 3 : 5);
 const czHead = (d) => {
@@ -155,7 +157,7 @@ const czGarden = (d) => {
   const karten = (L) => '<div class="czCards">' + L.map((t) => { const why = st.lupe ? '' : czWhy(t), gn = gl ? '' : glossNew(t.line + ' ' + (t.t || '')); if (gn) gl = true;
     return '<div class="czCard"><span class="czIco">' + moodSVG(t.icon, 34) + '</span><p>' + (zweckAkt(t.act) ? '<span class="zielT" title="Dient deinem Ziel">' + ZIELIC + '</span>' : '') + esc(t.line) + (st.lupe && t.t ? '<small>' + esc(t.t) + '</small>' : '') + gn + '</p>'
       + (why ? '<button class="czWhy" data-act="czWhy" data-k="' + esc(t.key) + '" aria-label="Warum?">?</button>' : '') + tunKnopf(t.btn, 'data-act="czDo" data-a="' + esc(t.act || '') + '" data-k="' + esc(t.key) + '"', /^harvest/.test(t.act) ? 'pickb' : '') + '</div>'; }).join('') + '</div>';
-  const mehr = st.tut != null ? 0 : czTasksAll(d).length - ts.length;
+  const mehr = st.tut != null || czErster(d) ? 0 : czTasksAll(d).length - ts.length;
   h += ts.length ? (zwei ? karten(tP) + '<h3>Das machst du selbst</h3>' + karten(tS) : karten(ts)) + (mehr > 0 ? '<p class="czUnd">und ' + (mehr === 1 ? 'eine weitere, sie rückt' : mehr + ' weitere, sie rücken') + ' nach</p>' : '')
     : '<div class="czCalm">' + moodSVG('ok', 34) + '<p>Alles in Ordnung. Genieß den Tag im Garten.</p></div>';
   h += bauKarte() + winterCard(d);

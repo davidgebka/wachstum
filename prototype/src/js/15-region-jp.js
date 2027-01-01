@@ -160,7 +160,7 @@ REGDEF.jp = (S) => ({
   ],
   // Hütte: warmes Zedernholz, weißer Shikkui-Putz & schiefergraue Kawara-Ziegel
   // Seit Etappe F5 gibt es keinen freistehenden Schuppen: die Veranda am Haus übernimmt seine Aufgaben (wall: Holz der Dielen, frame: Pfosten, win: Geländer)
-  start: { w: [17, 20], d: [9, 10], beete: [2, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true }, // Startgarten würfeln (29c-wuerfeln.js)
+  start: { w: [17, 20], d: [9, 10], beete: [2, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true, pflanzen: { I: { rows: ['ddddd', 'gg.gg', 'DD.DD'] }, II: { rows: ['yy.yy', 'ii.TT', 'nn.TT'] } } }, // Startgarten würfeln (29c-wuerfeln.js)
   momente: [[110, 'Kirschblüte'], [142, 'Pflanzzeit'], [166, 'Die Regenzeit beginnt'], [226, 'Obon'], [297, 'Buntes Laub'], [326, 'Erster Schnee']], // Anlässe im Zeitstreifen
   // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
   nutz: {
@@ -192,7 +192,7 @@ wege: [
   view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   edge: {},
   house: { bild: 'bauernhaus', seite: 'W', w: 4.8, d: 1.7 }, // w, d in Bastelgröße (HOUSEM)
-  gelaende: { veranda: { y: 0.32, d: 2.2 }, bach: { ost: 1.1 } }, // Meter
+  gelaende: { veranda: { y: 0.32, d: 2.2 }, bach: { ost: 1.1 }, zugang: { s: 'S', aus: 0.44, bei: 1.6 } }, // Meter
   style: 'papier',
   // Farben (Etappe F3): Indigo, Kirschblüte, Zinnober und Holz
   farben: {

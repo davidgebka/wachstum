@@ -268,3 +268,34 @@ test('Obstbäume stehen im Kanalgarten nur am Ufer, die Weiden dürfen auf die B
 test('Lose Lavasteine liegen ohne dunklen Erdsockel im Gras', () => {
   const r = rechner({ region: 'is', startgarten: true }).jetzt(() => window.__E("(() => { edgeK = ''; edgeTick(); return [!!EDGE3.S, EDGESOIL.children.length]; })()")); expect(r).toEqual([true, 0]);
 });
+
+// Punkt 234: In jeden Garten führt ein Weg von draußen, er ist frei und bleibt es
+for (const region of REGIONEN) test(`Zugang ${region}: Weg von draußen ist frei, wandert beim Erweitern mit, alte Gärten behalten ihren Platz`, () => {
+  const r = rechner({ region, startgarten: true }).jetzt(() => window.__E(`(() => { const out = []; if (GEL.hof) return hofWeg() ? out : ['kein Weg'];
+    const frei = (was) => { const q = zugang(); if (!q) { out.push(was + ': kein Zugang'); return; } const b = q.innen, hit = (x, z, m) => x + m > b.x0 && x - m < b.x1 && z + m > b.z0 && z - m < b.z1;
+      BEDS.forEach((o) => { if (o.x + o.w / 2 > b.x0 && o.x - o.w / 2 < b.x1 && o.z + o.d / 2 > b.z0 && o.z - o.d / 2 < b.z1) out.push(was + ': Beet ' + o.id); });
+      GARD.trees.concat(GARD.deko || [], GARD.schutt || [], [GARD.heap]).forEach((o) => { if (hit(o.x, o.z, 0.2)) out.push(was + ': Ding im Weg ' + (o.art || o.k || '')); }); };
+    for (let i = 0; i < 12; i++) { const g = wuerfeln(i * 17 + 3); if (!g) continue; GARD = JSON.parse(JSON.stringify(g)); buildModel(); frei('Garten ' + i); const q = zugang(), L = q.s === 'W' ? q.innen.x1 - q.innen.x0 : q.innen.z1 - q.innen.z0; if (L < 0.5) out.push('Garten ' + i + ': Weg nur ' + L); }
+    const q = zugang(), m = zugOrt(-0.2); if (!onPath(m.x, m.z) || !hofWegIn(m.x, m.z, 0.1, 0.1)) out.push('Weg wird nicht erkannt'); if (dekoSpotAt(m.x, m.z, 'holzbank', 0)) out.push('Bank auf dem Weg erlaubt');
+    const b0 = BEDS[0], rel = [q.a - (q.s === 'W' ? b0.z : b0.x), q.i]; landDazu(); buildModel(); const n = zugang(), b1 = BEDS[0]; if (Math.abs(n.a - (n.s === 'W' ? b1.z : b1.x) - rel[0]) > 0.02) out.push('Zugang wandert beim Erweitern nicht mit');
+    if (!STR && !KAN) { const B = GARD.beds[0]; if (n.s === 'S') { B.x = n.a; B.z = (n.innen.z0 + n.innen.z1) / 2; } const vor = JSON.stringify(GARD.beds.map((b) => [b.x, b.z])); delete GARD.zug; buildModel(); if (JSON.stringify(GARD.beds.map((b) => [b.x, b.z])) !== vor) out.push('Beete verrückt'); frei('alter Garten'); }
+    return out; })()`));
+  expect(r).toEqual([]);
+});
+
+// Punkt 230: ruhiger Anfang in jeder Region
+for (const region of REGIONEN) test(`Startgarten ${region}: höchstens 3 Beete, 8 Kulturen, 3 Aufgaben am ersten Tag, Deko nur, wo sie den Ort ausmacht`, () => {
+  const r = rechner({ region, startgarten: true }).jetzt(() => window.__E(`(() => { const k = new Set(); cells.forEach((c) => c.plan.forEach((p) => k.add(p.k))); st.t0 = [st.year, Math.floor(st.day)]; st.tut = null;
+    const d = today(), erst = czTasks(d), t = erst.find((q) => q.b >= 0 && ['comp', 'harvest', 'slug'].includes(q.act)), sig = new Set(erst.map((q) => q.sig)); if (t) CMD.task(t.key, t.t || t.line, t.b); const nach = czTasks(d).filter((q) => !sig.has(q.sig)).length; st.day += 1; const morgen = czLimit();
+    return { beete: BEDS.length, kulturen: k.size, deko: dekoList().length, erlaubt: !!REG.start.deko, aufgaben: erst.length, nach, morgen }; })()`));
+  expect(r.beete).toBeLessThanOrEqual(3); expect(r.kulturen).toBeLessThanOrEqual(8); expect(r.aufgaben).toBeLessThanOrEqual(3); expect(r.nach).toBe(0); if (!r.erlaubt) expect(r.deko).toBe(0);
+});
+
+test('Ligurien: Der Hang liegt von jeder Seite oberhalb der Gartenmauer und ist so breit wie der Sockel', () => {
+  const r = rechner({ region: 'lig', startgarten: true }).jetzt(() => window.__E(`(() => { const M = ligMass(), out = [], um = (g) => new THREE.Box3().setFromObject(g); st.lvl = 'garden';
+    for (const az of [45, 180, 315]) { st.az = az; mauerTick(0); mauerG.updateMatrixWorld(true); mauerF.updateMatrixWorld(true); const b = um(mauerG), f = um(mauerF);
+      if (b.max.y <= mauerY) out.push(az + ': Hang liegt unter der Mauer'); if (mauerG.scale.y < 1 && !(mauerF.visible && f.max.y > mauerY - 0.1)) out.push(az + ': unter dem Hang fehlt die Erde');
+      if (Math.abs(b.min.x - M.x0) > 0.25 || Math.abs(b.max.x - M.x1) > 0.25) out.push(az + ': Hang ' + [b.min.x, b.max.x] + ', Sockel ' + [M.x0, M.x1]); }
+    return out; })()`));
+  expect(r).toEqual([]);
+});

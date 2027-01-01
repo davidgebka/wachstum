@@ -10,7 +10,8 @@ const wuerfeln = (zahl) => {
 const wurf = (S, zahl) => {
   let q = (zahl * 7919 + 13) % 2147483646 + 1; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }; for (let i = 0; i < 4; i++) r();
   const zw = (a, b) => a + (b - a) * r(), ganz = (a) => Math.round(zw(a[0] - 0.49, a[1] + 0.49)), r2 = (n) => Math.round(n * 20) / 20;
-  const g = JSON.parse(JSON.stringify(REG.g0 ? REG.g0(G00) : G00())), W0 = g.lawn.w, D0 = g.lawn.d, W = Math.round(zw(S.w[0], S.w[1]) * 2) / 2, D = Math.round(zw(S.d[0], S.d[1]) * 2) / 2;
+  const g = JSON.parse(JSON.stringify(REG.g0 ? REG.g0(G00) : G00())), W0 = g.lawn.w, D0 = g.lawn.d; if (S.pflanzen) g.beds.forEach((b) => Object.assign(b, S.pflanzen[b.id])); if (!S.deko) g.deko = []; // ruhiger Anfang (Punkt 230): höchstens 8 Kulturen, keine Deko
+  const W = Math.round(zw(S.w[0], S.w[1]) * 2) / 2, D = Math.round(zw(S.d[0], S.d[1]) * 2) / 2;
   // Im See stehen Größe, Ufer und Stege fest: Hier wechseln nur die Beete die Streifen, die Pflanzungen und ihre Lage
   if (KAN) { const nb = ganz(S.beete), P = g.beds.map((b) => b.x).sort((a, b) => a - b), L = g.beds.sort(() => r() - 0.5).slice(0, nb); if (r() < 0.5) P.reverse();
     L.forEach((b, i) => { if (r() < 0.5) b.rows = b.rows.map((z) => z.split('').reverse().join('')); if (r() < 0.5) b.rows.reverse(); b.id = ROMAN[i]; b.x = P[i]; b.z = r2(b.z + zw(-0.4, 0.4)); }); g.beds = L; return Object.assign(g, { mass: MASS }); }
@@ -34,6 +35,8 @@ const wurf = (S, zahl) => {
   const sg = g.schutt ? r2(xe - W0 / 2 + Math.min(...g.schutt.map((o) => o.x)) - 0.9) : xe; if (g.schutt) { g.schutt.forEach((o) => { o.x = r2(o.x + (W - W0) / 2); o.z = r2(-0.2 + (o.z + 0.2) * D / D0); }); fest.push([sg, xe, n, s]); }
   const we = bach ? xe - 0.3 : Math.min(sg + 0.2, xe - zw(0.6, 1.6)), wa = v ? -W / 2 + v.d : -W / 2 + zw(0.6, 1.6); // über die Brücke bis ans andere Ufer
   g.paths = [[r2((wa + we) / 2), wegz, r2(we - wa), wb]]; fest.push([wa, we, wegz - wb / 2, wegz + wb / 2]);
+  // Zugang von draußen (29x-zugang.js): eine Spur vom Hauptweg bis zum Rand bleibt frei
+  if (ZUG) { const a = r2(ZUG.s === 'W' ? wegz : STR ? STR.tor - W / 2 : wa + (ZUG.bei || 0.4)), i = ZUG.s === 'W' ? wa : r2(wegz + wb / 2); g.zug = { a, i }; fest.push(ZUG.s === 'W' ? [-W / 2, wa, a - ZUGB, a + ZUGB] : [a - ZUGB, a + ZUGB, i, s + 0.1]); }
   if (T) { const z0 = kante + TERR.tief - 0.05, l = wegz - wb / 2 - z0; g.paths.push([-0.15, r2(z0 + l / 2), 0.95, r2(l)]); fest.push([-0.15 - TERR.st / 2 - 0.15, -0.15 + TERR.st / 2 + 0.15, kante - 0.6, wegz]); }
   // Beete: nah am Hauptweg, die Pflanzungen aus dem Startgarten (manchmal gespiegelt), was darüber hinausgeht, ist ein leeres Beet
   const nb = ganz(S.beete), vor = g.beds, beete = [];

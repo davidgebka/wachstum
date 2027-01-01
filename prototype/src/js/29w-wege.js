@@ -17,7 +17,7 @@ const wegIn = (x, z, hw, hd) => hofWegIn(x, z, hw, hd) || !!GARD.wege && GARD.we
 // Hier darf eine Platte dieser Art liegen: wo die Figur gehen kann, nicht auf Treppe, Kante und altem Weg
 const wegGeht = (x, z, k) => {
   const A = wegArt(k); if (!A || !inLawn(x, z, 0.14) || imBach(x, z, 0.1) || aufTreppe(x, z)) return false; if (A.wo && drinnen(x, z) !== (A.wo === 'innen')) return false;
-  const q = gIdx(x, z); if (q < 0 || !GRID.free[q]) return false; const y = terraceY(x, z), h = WEGC / 2 - 0.02;
+  if (hofWegIn(x, z, 0.12, 0.12)) return false; const q = gIdx(x, z); if (q < 0 || !GRID.free[q]) return false; const y = terraceY(x, z), h = WEGC / 2 - 0.02;
   for (const [a, b] of [[-h, -h], [h, -h], [-h, h], [h, h]]) if (terraceY(x + a, z + b) !== y || !inLawn(x + a, z + b, 0.02)) return false;
   return !PATHR.some((p) => { if (p.a) return Math.hypot(p.x - x, p.z - z) < Math.min(p.w, p.d) / 2; return Math.abs(p.x - x) < p.w / 2 + 0.08 && Math.abs(p.z - z) < p.d / 2 + 0.08; }) && !BEDS.some((b) => Math.abs(b.x - x) < b.w / 2 + h && Math.abs(b.z - z) < b.d / 2 + h) && !gardenThings().some((o) => Math.hypot(o.x - x, o.z - z) < o.r);
 };

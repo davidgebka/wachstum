@@ -403,7 +403,8 @@ const buildGelaende = () => {
     [-4.1, -1.9, 1.5, 3.9].forEach((tx, i) => addTuft(TG, tx * kx, by - 0.05, z0 + 0.15, TOPF.waldgruen, 0.8 + (i % 2) * 0.3));
   }
   };
-  if (W.N === 'hang') hang(TG, lw, by, zN - 0.18, ebene3); else ebene3();
+  const bw = blockWest(), seit = (bau) => { const G = new THREE.Group(); G.position.x = -bw / 2; gelG.add(G); const T = bauTeile(G); bau(T); T.fertig(); };
+  if (W.N === 'hang') seit((T) => hang(T, lw + bw, by, zN - 0.18, ebene3)); else ebene3();
   if (h) {
   // 5. Eingebaute steinerne Vasca (Wasserbecken an der Nordmauer westlich der Treppe)
   if (h.becken) {
@@ -424,10 +425,10 @@ const buildGelaende = () => {
   }
   }
   if (W.S === 'klippe') {
-    klippe(TG, lw, z1 + 0.04);
+    seit((T) => klippe(T, lw + bw, z1 + 0.04));
     // Sichtbare tiefere Terrasse (Fascia) unterhalb der Südkante — ruhig & gedämpft, ohne Schattenwurf auf den Garten
-    const LG = new THREE.Group(); LG.userData.ruhig = 1; gelG.add(LG);
-    const TL = bauTeile(LG), lW = lw, lD = 3.8, lTop = -0.92, lZ = z1 + lD / 2;
+    const LG = new THREE.Group(); LG.userData.ruhig = 1; LG.position.x = -bw / 2; gelG.add(LG);
+    const TL = bauTeile(LG), lW = lw + bw, lD = 3.8, lTop = -0.92, lZ = z1 + lD / 2;
     addBox(TL, lW, 0.72, lD, 'wiese', 0, lTop - 0.36, lZ);
     // Seitliche Trockenmauer-Kanten an West & Ost schließen sauber an die obere Klippe an
     for (let r = 0; r < 3; r++) addStoneRow(TL, -lW / 2, lW / 2, z1 + lD, lTop - 0.72 + r * 0.24, 0.24, 0.26);

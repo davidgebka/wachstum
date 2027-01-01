@@ -20,7 +20,7 @@ const hofZ = () => -0.2 + GARD.lawn.d / 2 - (GEL.hof ? GEL.hof.d : 0), hofTuer =
 const HOFALT = 3.2, HOFTOPF = 1.6; // so tief war der Hof bis v0.168 (Punkt 233); so weit steht der heiße Topf vor dem Glas
 // Der Weg von draußen: gerade von der Tür zum Südrand, durch die Lücke im Rand und bis an die Bildkante. Er bleibt frei, darauf lässt sich nichts bauen
 const hofWeg = () => (GEL.hof && GEL.hof.weg ? { x: hofTuer(), hw: 0.45, z0: hofZ() + 0.1, z1: -0.2 + GARD.lawn.d / 2 } : null);
-const hofWegIn = (x, z, hw, hd) => { const w = hofWeg(); return !!w && Math.abs(x - w.x) < w.hw + hw && z + hd > w.z0 && z - hd < w.z1; };
+const hofWegIn = (x, z, hw, hd) => { const w = hofWeg(); return zugIn(x, z, hw, hd) || !!w && Math.abs(x - w.x) < w.hw + hw && z + hd > w.z0 && z - hd < w.z1; }; // zugIn: 29x-zugang.js
 // Alte Gärten bekommen den tieferen Hof einmal dazu: Der Streifen kommt außen an, alles Vorhandene behält seinen Platz
 const hofBreiter = () => {
   const plus = GEL.hof && GARD.hofTief !== GEL.hof.d ? GEL.hof.d - (GARD.hofTief || HOFALT) : 0; if (GEL.hof) GARD.hofTief = GEL.hof.d; else delete GARD.hofTief; if (!(plus > 0)) return;

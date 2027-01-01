@@ -167,7 +167,7 @@ wege: [
   tanks: ['oelfass'], komposte: ['latten'],
   start: { w: [12, 13], d: [9.5, 10.5], beete: [2, 2], baeume: [1, 1], abstand: 0.6, weg: 0.7, suedfrei: true },
   view: { az: 135 }, edge: { S: 'maschendraht' },
-  gelaende: { mauer: { N: 'rueck', W: 'brand' }, strasse: { gehweg: 2.3, fahrbahn: 1.7, hydrant: 9.4, tor: 3.1 } },
+  gelaende: { mauer: { N: 'rueck', W: 'brand' }, strasse: { gehweg: 2.3, fahrbahn: 1.7, hydrant: 9.4, tor: 3.1 }, zugang: { s: 'S', aus: 0.5 } },
   farben: {
     liste: ['papier', 'tinte', 'schiefer', 'terrakotta', 'holz', 'lehm', 'ocker', 'zinnober', 'meer', 'waldgruen', 'maigruen', 'schieferblau'],
     horizont: 'ocker',

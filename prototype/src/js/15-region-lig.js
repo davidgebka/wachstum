@@ -98,7 +98,7 @@ REGDEF.lig = (S) => ({
   // Leerlauf-Gesten: kein Handy, dafür der Blick aufs Meer und das Buch im Schatten
   gesten: [{ k: 'ferne', p: 1, wetter: 'trocken' }, { k: 'look', p: 0.8 }, { k: 'stretch', p: 0.5 }, { k: 'scrape', p: 0.3 }, { k: 'buch', p: 0.8, wetter: 'heiss' }, { k: 'buch', p: 0.4, von: 16, bis: 24 }, { k: 'werkzeug', p: 0.6 }],
   // Hütte: warmer Kalkputz / Ocker-Bruchstein, echtes Terrakotta-Dach (#d45c2a), grüne Fensterläden
-  start: { w: [13.5, 16], d: [9, 10], beete: [2, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true }, // Startgarten würfeln (29c-wuerfeln.js)
+  start: { w: [13.5, 16], d: [9, 10], beete: [2, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true, pflanzen: { II: { rows: ['a.Y.YY', '....rr', '...rrr'] }, III: { rows: ['a..r....', '........', 'a..r.too'] } } }, // Startgarten würfeln (29c-wuerfeln.js)
   momente: [[105, 'Artischockenernte'], [175, 'San Giovanni'], [196, 'Trockene Wochen'], [227, 'Ferragosto'], [263, 'Weinlese'], [330, 'Olivenernte']], // Anlässe im Zeitstreifen
   // Neues Land (29b-land.js): Regel, Arbeitstage und Name je Abschnitt
   nutz: {
@@ -129,7 +129,7 @@ wege: [
   view: { az: 135 }, // Startkamera: Blickrichtung mit freier Sicht auf die Beete
   edge: {},
   // Zwei Ebenen, dahinter der Hang, vorn die Kante zum Meer; die obere ist tief genug für Beete (Etappe F5)
-  gelaende: { terrasse: { y: 0.34, d: 3.4, becken: true, toepfe: true }, mauer: { N: 'hang', S: 'klippe' } },
+  gelaende: { zugang: { s: 'W', aus: 1.3, tor: 'pfeiler' }, terrasse: { y: 0.34, d: 3.4, becken: true, toepfe: true }, mauer: { N: 'hang', S: 'klippe' } },
   style: 'papier',
   // Kein Rasen in Ligurien: trockene Mittelmeer-Erde mit Kalkstein-Schotter und flachen Naturstein-Trittplatten
   // Farben (Etappe F3): Kalk, Terrakotta, Olive und Meer

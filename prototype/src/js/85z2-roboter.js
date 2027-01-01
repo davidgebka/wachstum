@@ -5,6 +5,7 @@ const rbHalb = 0.36;
 const roboSpotAt = (x, z) => {
   x = Math.round(x * 20) / 20; z = Math.round(z * 20) / 20; const alt = GARD.robo; delete GARD.robo;
   try {
+    if (hofWegIn(x, z, 0.4, 0.4)) return null;
     if (GEL.innen && !drinnen(x, z)) return null; // im Glashaus steht sie trocken
     for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) { const px = x + a * rbHalb, pz = z + b * rbHalb; if (!inLawn(px, pz, 0.02) || gelSperre(px, pz, gelKey()) || imBach(px, pz, 0.1) || aufBruecke(px, pz) || onPath(px, pz) || terraceY(px, pz) !== terraceY(x, z)) return null; }
     if (extraBlocked(x, z, rbHalb) || nearShed(x, z, 0.1) || blockers().some(([t, bx, bz, a, b]) => (t === 'r' ? Math.abs(bx - x) < rbHalb + a - 0.12 && Math.abs(bz - z) < rbHalb + b - 0.12 : Math.hypot(bx - x, bz - z) < rbHalb + a - 0.08))) return null;

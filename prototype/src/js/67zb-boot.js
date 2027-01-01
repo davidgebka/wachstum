@@ -33,7 +33,7 @@ const schlammTick = () => {
 };
 // ---- Besuch: Nachbarn kommen mit dem eigenen Boot in den zweiten Kanal, bleiben eine Weile, grüßen und fahren wieder ----
 const BESUCH = { st: '', next: 15000, t0: 0, p: null, tex: {}, G: null, m: null };
-const besuchX = () => { const S = kanalPlan().streifen; return S.length > 2 ? (S[1].x1 + S[2].x0) / 2 : null; };
+const besuchX = anlegerX; // am Anleger (29x-zugang.js)
 const besuchPlatz = () => { const x = KAN && BESUCH.st ? besuchX() : null; return x == null ? null : { x, z: kanalPlan().u - 0.4, look: { x, z: kanalPlan().u + 0.6 } }; }; // hier reicht man etwas ins Boot
 const besuchWeg = () => { const B = BESUCH; B.st = ''; if (B.G) B.G.visible = false; if (B.m) B.m.visible = false; Object.values(B.tex).forEach((t) => t.dispose()); B.tex = {}; B.next = performance.now() + 30000 + Math.random() * 50000; };
 const besuchTick = (t) => {
@@ -43,7 +43,7 @@ const besuchTick = (t) => {
     const L = nbListe().filter(nbDa), w = nbWunsch(), q = w && L.includes(w.q) ? w.q : L[Math.floor(Math.random() * L.length)]; if (!q) { B.next = t + 20000; return; }
     if (!B.G) { B.G = new THREE.Group(); scene.add(B.G); kanuBau(B.G, 1); B.m = mkFlat(1, 1); } B.p = { nb: q, m: B.m, tex: B.tex, ch: Object.assign({}, nbChr(q)), tool: 'stake' }; B.st = 'da'; B.t0 = t; B.gruss = false; B.ms = w && w.q === q ? 42000 : 26000;
   }
-  const e = t - B.t0, S = kanalPlan().streifen[1], z1 = S.z1 + 0.6, z0 = S.z0 + 2.3, hin = 7000, w = (v) => { const k = Math.max(0, Math.min(1, v)); return k * k * (3 - 2 * k); }, k = e < hin ? w(e / hin) : e < B.ms - hin ? 1 : w((B.ms - e) / hin);
+  const e = t - B.t0, S = kanalPlan().streifen[1], z1 = S.z1 + 0.6, z0 = S.z0 + 1, hin = 7000, w = (v) => { const k = Math.max(0, Math.min(1, v)); return k * k * (3 - 2 * k); }, k = e < hin ? w(e / hin) : e < B.ms - hin ? 1 : w((B.ms - e) / hin);
   if (e > B.ms || st.roots) { besuchWeg(); return; } const z = z1 + (z0 - z1) * k, g = Math.min(1, k * 8 + 0.02), y = -KANT - 0.06 + 0.012 * Math.sin(t / 870); B.G.visible = true; B.G.position.set(x, y, z); B.G.rotation.y = Math.PI / 2; B.G.scale.setScalar(g);
   const faehrt = k < 1, tx = passantTex(B.p, faehrt ? 'rake' : 'idle', Math.floor(t / (faehrt ? 420 : 520)) % (faehrt ? 4 : 2), 'q'), h = CHRH * (B.p.nb.klein ? 0.78 : 0.98) * g; B.m.userData.w = h * CW / CH; B.m.userData.h = h; B.m.userData.face = 1; showFlat(B.m, x, y + 0.13, z + 0.25, tx); B.m.visible = g > 0.5;
   if (!faehrt && !B.gruss) { B.gruss = true; const u = nbWunsch(); ruf(B.m, wahl(u && u.q === B.p.nb ? B.p.nb.say.wunsch : B.p.nb.say.gruss)); }

@@ -68,8 +68,7 @@ const buildGround = () => {
   const own = !!GARD.paths, fx = own ? 1 : LAWN.w / 7.8, fz = own ? 1 : LAWN.d / 5.6;
   PATHR.length = 0;
   const TG = bauTeile(groundG);
-  (GARD.paths || [[0.4, -0.13, 6.4, 0.55], [0, 1.15, 0.55, 2.55]]).forEach(([x, z, w, d, a]) => {
-    const px = x * fx, pz = LAWN.z + (z - LAWN.z) * fz, pw = w * (w > d ? fx : 1), pd = d * (d > w ? fz : 1);
+  const malen = (px, pz, pw, pd, a, y) => {
     PATHR.push({ x: px, z: pz, w: pw, d: pd, a: a || 0 });
     if (!regCan('lawn')) {
       // Rustikale flache Naturstein-Trittplatten mit Zwischenraum auf karger Erde
@@ -84,9 +83,14 @@ const buildGround = () => {
         TG.kasten(sw, 0.022, sd, stones[Math.floor(rr() * stones.length)], sx, 0.011, sz, 0, (rr() - 0.5) * 0.16, 0);
       }
     } else {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), pathMat); m.rotation.x = -Math.PI / 2; if (a) m.rotation.z = -a * Math.PI / 180; m.position.set(px, 0.003, pz); groundG.add(m);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), pathMat); m.rotation.x = -Math.PI / 2; if (a) m.rotation.z = -a * Math.PI / 180; m.position.set(px, y || 0.003, pz); groundG.add(m);
     }
+  };
+  (GARD.paths || [[0.4, -0.13, 6.4, 0.55], [0, 1.15, 0.55, 2.55]]).forEach(([x, z, w, d, a]) => {
+    const px = x * fx, pz = LAWN.z + (z - LAWN.z) * fz, pw = w * (w > d ? fx : 1), pd = d * (d > w ? fz : 1);
+    malen(px, pz, pw, pd, a);
   });
+  { const q = zugang(), b = q && q.bild; if (b) malen((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2, b.x1 - b.x0, b.z1 - b.z0, 0, 0.014); zugBau(TG); } // Zugang von draußen (29x-zugang.js)
   if (!regCan('lawn') && !KAN) {
     // Flache Steine & Geröll locker auf der kargen Terrasse verteilt
     const rocks = [TOPF.schiefer, TOPF.schiefer, TOPF.sand, TOPF.schiefer];

@@ -116,7 +116,7 @@ REGDEF.is = (S) => ({
     { k: 'bergfink', n: 'Bergfink (fjallafinka)', p: regMon([10, 11, 12, 1, 2, 3], 0.18, 0), wo: 'boden', fh: 1, pt: 3, wg: 1, t: 'Seltener Gast, den Herbststürme von Skandinavien herübertragen.' },
     { k: 'taube', n: 'Ringeltaube (hringdúfa)', p: regYr(0.14, 0.08), wo: 'boden', pt: 3, t: 'Brütet nur vereinzelt in alten Gärten im Süden.' }
   ],
-  start: { w: [12, 13.5], d: [14, 14.5], beete: [3, 4], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true },
+  start: { w: [12, 13.5], d: [14, 14.5], beete: [3, 3], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true, pflanzen: { II: { rows: ['SS.SS.cc', 'SS.SS.cc', 'JJ.DD...', 'JJ.DD...'] }, III: { name: 'Gulrætur & kartöflur', rows: ['P.P.CC..', '....CC..', 'P.P.CC..', '....CC..'] } } },
   robo: { helfer: { names: ['Hjálpi', 'Skrölti', 'Bolti', 'Rúlla', 'Vélmundur', 'Pípa'] } }, // 28r-roboter.js
   nutz: {
     huhn: { rasse: 'Isländische Landhühner (landnámshænur)', t: 'Kamen im 9. Jahrhundert mit den Siedlern und blieben fast unverändert. Bunt, klug und auch im Winter gern draußen.', farben: [['bronze', 'ocker', 'schnee', 'tinte'], ['schnee', 'schiefer', 'sand'], ['kohle', 'bronze', 'tinte']], ei: 'schnee', stall: 'holz', zaun: 'draht', feind: 'ein Nerz', namen: ['Gulla', 'Rúna', 'Skella', 'Lóa', 'Fjóla', 'Dúlla', 'Krumma', 'Sóley'], leg: 0.95 },
@@ -543,7 +543,7 @@ wege: [
   erinnern: { satz: ['Ég man enn eftir {k} frá því í fyrra!', '{k} frá þér voru alveg ótrúlega góð.', 'Enginn ræktar {k} eins vel og þú.'], gericht: 'matnum', wort: { R: 'jarðarberjunum', T: 'tómötunum', b: 'basilíkunni', S: 'salatinu', D: 'radísunum', U: 'gúrkunum', c: 'graslauknum', t: 'timíaninu', h: 'rabarbaranum', P: 'kartöflunum', C: 'gulrótunum', ó: 'rófunum' } },
   treeSay: { avocado: 'Avókadótréð ', capulin: 'Kapúlíntréð ', pfirsich: 'Ferskjutréð ', maulbeere: 'Mórberjatréð ', banane: 'Bananatréð ', feige: 'Fíkjutréð ', zitrone: 'Sítrónutréð ', apfel: 'Eplatréð ', birne: 'Perutréð ', kirsche: 'Kirsuberjatréð ', zwetschge: 'Plómutréð ', olive: 'Ólífutréð ', kaki: 'Kakítréð ', yuzu: 'Yuzutréð ', ume: 'Úmetréð ' },
   treeMoodLine: { dry: 'er þyrst.', cold: 'finnur fyrir kuldanum.', bloom: 'er í blóma!', heavy: 'ber of marga ávexti.', sick: 'er lasið.', ripe: 'er með þroskaða ávexti!', dense: 'er orðið of þétt.' },
-  beetDe: { 'Tómatar & basilíka': 'Tomaten & Basilikum', 'Salat & kryddjurtir': 'Salat & Kräuter', 'Rófur & kartöflur': 'Rüben & Kartoffeln', 'Jarðarber & eldpipar': 'Erdbeeren & Chili' },
+  beetDe: { 'Tómatar & basilíka': 'Tomaten & Basilikum', 'Salat & kryddjurtir': 'Salat & Kräuter', 'Rófur & kartöflur': 'Rüben & Kartoffeln', 'Gulrætur & kartöflur': 'Möhren & Kartoffeln', 'Jarðarber & eldpipar': 'Erdbeeren & Chili' },
   bedSay: 'Beðið „{x}“ ',
   moodLine: { dry: 'er þyrst.', hungry: 'vantar næringu.', sick: 'er lasið.', aphid: 'er með blaðlús.', cold: 'skelfur af kulda.', hurt: 'hefur verið nartað í.', pee: 'lyktar af hundi.', ripe: 'er tilbúið til uppskeru!' },
   listSep: ' og ',

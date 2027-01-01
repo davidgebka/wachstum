@@ -56,7 +56,7 @@ const nbSchenken = (id) => {
   const r = CMD.schenken(id); if (!r) return false;
   const stp = typeof STOOP !== 'undefined' ? STOOP.L.find((x) => x.da && x.nb === r.q && x.m && x.m.visible) : null;
   const zg = typeof ZAUNGAST !== 'undefined' && ZAUNGAST.da && ZAUNGAST.nb === r.q && ZAUNGAST.m && ZAUNGAST.m.visible ? ZAUNGAST : null;
-  const T = torWeg(); if (isCozy()) figDo(zg ? { x: -GARD.lawn.w / 2 + 0.65, z: zg.z } : stp ? { x: -GARD.lawn.w / 2 + 0.9, z: strZ() + 0.45 } : T ? { x: T[0][0], z: T[0][1] } : besuchPlatz(), 'basket', sayV('nb_dank'), heart, 'nb');
+  const T = torWeg(); if (isCozy()) figDo(zg ? (zugang() && zg.wunsch ? zugOrt(-0.45) : { x: -GARD.lawn.w / 2 + 0.65, z: zg.z }) : stp ? { x: -GARD.lawn.w / 2 + 0.9, z: strZ() + 0.45 } : T ? { x: T[0][0], z: T[0][1] } : besuchPlatz(), 'basket', sayV('nb_dank'), heart, 'nb');
   const p = zg || stp || PASSANT.L.find((x) => x.da && x.nb === r.q) || (BESUCH.st && BESUCH.p.nb === r.q ? BESUCH.p : null); if (p) ruf(p.m, wahl(r.q.say.danke), 5000); toast(r.q.n + (r.g ? ' bedankt sich: ' + nbDankTxt(r.g) + '.' : ' freut sich.'), null, null, 7000); renderPanel(); return true;
 };
 // jeder gelebte Tag: Wünsche kommen und vergehen, gute Freunde packen mit an; beim Zuschauen verschenkt die Figur selbst
