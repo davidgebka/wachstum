@@ -109,6 +109,15 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `nachbarn` | freiwillig | Feste Nachbarn (`28t-nachbarn.js`): wer sie sind, ab wie vielen Beeten sie kommen, was sie sich wünschen, was sie nach 1, 3 und 6 Geschenken mitbringen, was sie in der Landessprache sagen |
+
+### Pflanzen
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `wildnis` | ja, eigener Wert | Die wilde Ecke (`29y-wildnis.js`): Name, ein, zwei Sätze, Ort für den Satz „Wohnt …“ (`wo`) und was dort von selbst wächst: Bauart `b` aus `WILDMAL`, Farben [Kraut, Blüte, Mitte], Höhe in Metern, Anzahl je m², `ab` erst nach so vielen Jahren, `bl` Blüte in Kalendertagen |
+
+### Figur
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
 | `haendler` | ja, eigener Wert | Wer hier mit Tauschware vorbeikommt (`88e-ereignisse.js`): Name, ein, zwei Sätze, Gepäck (`bild`), Rufe in der Landessprache, Aussehen wie bei Nachbarn |
 
 ### Tiere

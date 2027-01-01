@@ -170,6 +170,10 @@ REGDEF.jp = (S) => ({
     seide: { rasse: 'Seidenraupen (お蚕さま)', t: 'O-kaiko-sama, „ehrwürdige Raupen“: Auf vielen Höfen in Tōhoku lebten sie bis in die 80er unter dem Dach. Nachts hört man sie fressen, es klingt wie Regen.' },
     huhn: { rasse: 'Hinai-Hühner (比内鶏)', t: 'Das Hinai-Huhn stammt aus Akita im Norden von Tōhoku: rotbraun mit schwarzem Schwanz und robust im Winter. Es legt etwas weniger als andere Rassen.', farben: [['bronze', 'terrakotta', 'ocker', 'tinte']], ei: 'lehm', stall: 'brett', zaun: 'bambus', feind: 'ein Marderhund', namen: ['Hana', 'Kiku', 'Ume', 'Fuku', 'Momo', 'Haru', 'Koto', 'Suzu'], leg: 0.85 }
   },
+  wildnis: { n: 'Waldrand (里山)', t: 'Hier darf der Wald ein Stück herüberkommen: Farn und Moos, im Herbst Chinaschilf und rote Spinnenlilien.', wo: 'am wilden Waldrand', p: [
+    { b: 'matte', c: ['blattgruen', 'maigruen'], h: 0.06, n: 5 }, { b: 'farn', c: ['waldgruen', 'blattgruen'], h: 0.34, n: 3.2 }, { b: 'gras', c: ['blattgruen', 'papier'], h: 0.75, n: 3.4, bl: [245, 320] }, { b: 'stern', c: ['waldgruen', 'zinnober'], h: 0.4, n: 2.2, bl: [258, 280] },
+    { b: 'stein', c: ['schiefer', 'schiefer'], h: 0.12, n: 1 }, { b: 'busch', c: ['blattgruen', 'altrosa'], h: 0.95, n: 0.3, ab: 4, bl: [225, 275] }
+  ] },
 wege: [
     { k: 'tritt', n: 'Trittsteine (飛石)', t: 'Einzelne Steine mit Abstand, dazwischen bleibt es grün.', bild: 'tritt', f: [TOPF.schiefer, TOPF.sand] },
     { k: 'kies', n: 'Kies', t: 'Heller Kies, der Schuhe sauber hält.', bild: 'kies', f: [TOPF.schiefer, TOPF.papier, TOPF.sand] }
@@ -640,7 +644,7 @@ wege: [
     fish_feed: ['ごはんは少しだけでいいよ。']
   },
   nbPause: 27,
-  haendler: { n: 'Die Frau mit der Rückentrage', bild: 'kiepe', t: 'Sie trägt ihre Ware auf dem Rücken von Dorf zu Dorf (行商, gyōshō) und nimmt gern frisches Gemüse dafür.', say: ['こんにちは。何か取り替えませんか？', 'どうぞ、見るだけでもいいですよ。', 'いい種が入っていますよ。'], chr: { skin: 1, hair: 4, hairC: 4, topArt: 'hemd', top: 1, pants: 'hose', pantsC: 2, hat: 'sugegasa' } },
+  haendler: { n: 'Der Händler mit dem kleinen Laster', bild: 'laster', t: 'Mit seinem Kleinlaster (軽トラ, kei-tora) fährt er über die Feldwege von Dorf zu Dorf. Hinten liegt, was er unterwegs eingetauscht hat, und frisches Gemüse nimmt er immer gern.', say: ['こんにちは。何か取り替えませんか？', 'どうぞ、荷台を見ていってください。', 'いい種が入っていますよ。'], chr: { skin: 1, hair: 0, hairC: 4, topArt: 'hemd', top: 1, pants: 'hose', pantsC: 2, hat: 'kappe' } },
   zug: { n: 'Singschwäne (白鳥)', t: 'Sie überwintern auf den Flüssen und Teichen von Tōhoku und fliegen im Frühling zurück in den Norden.', w: [[66, 84, 1], [288, 308]], farben: ['papier', 'papier', 'papier'], hals: 15, g: 0.95 },
   nachbarn: [
     { id: 'sato', n: 'Sato-san (佐藤さん)', wer: 'Älterer Nachbar vom Ende des Wegs, teilt gern Saatgut', ab: 2, mag: ['d', 'n', 'g'], t: 'Sato-san legt viel Wert auf gepflegten Boden und kommt nur gelegentlich für ein kurzes Gespräch am Zaun vorbei.',

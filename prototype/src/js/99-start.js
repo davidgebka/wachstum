@@ -8,7 +8,7 @@ const loop = (now) => {
   const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; // das erste Bild kann einen Zeitstempel von vor dem Start tragen: nie rückwärts, sonst springt der Tag
   if (anim) { const t = Math.min(1, (now - anim.t0) / anim.dur), e = 1 - Math.pow(1 - t, 3); ['az', 'el', 'ppm', 'tx', 'ty', 'tz'].forEach((k) => { st[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }); if (t >= 1) anim = null; applyCam(); }
   if (st.speed > 0 && !wDrag && tourI < 0) { const mit = isCozy() || amHeute(); st.day += st.speed * dt * festTakt(); if (st.day >= 366) { st.day = 1; holdTime(); newYear(); } else if (mit) heutSetz(); }
-  if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; const vorTag = lastDay; lastDay = Math.floor(st.day); updWheel(); if (tourI < 0) nutzTag(lastDay, first || vorTag > lastDay); if (st.speed > 0 && !first && tourI < 0) { ukNeuerTag(lastDay); hNeuerTag(lastDay); thTag(lastDay); roboTag(lastDay); nbTag(lastDay); fundTag(); zweckTag(lastDay); haltTick(); checkDaily(lastDay); festTag(lastDay); geschTag(lastDay); ereigTag(lastDay); if (isCozy()) czDay(lastDay); else if (czSkip) czSkipDay(lastDay); raffTag(lastDay); if (st.tagFuerTag && !czSkip && st.speed > 0 && st.speed < 1) setSpeed(0); } }
+  if (Math.floor(st.day) !== lastDay && !wDrag) { const first = lastDay < 0; const vorTag = lastDay; lastDay = Math.floor(st.day); updWheel(); if (tourI < 0) nutzTag(lastDay, first || vorTag > lastDay); if (st.speed > 0 && !first && tourI < 0) { ukNeuerTag(lastDay); hNeuerTag(lastDay); thTag(lastDay); roboTag(lastDay); nbTag(lastDay); fundTag(); zweckTag(lastDay); haltTick(); checkDaily(lastDay); festTag(lastDay); geschTag(lastDay); ereigTag(lastDay); wohnTag(lastDay); if (isCozy()) czDay(lastDay); else if (czSkip) czSkipDay(lastDay); raffTag(lastDay); if (st.tagFuerTag && !czSkip && st.speed > 0 && st.speed < 1) setSpeed(0); } }
   if (holdSp != null) holdCheck(); tempoZeig(); updScare(); updGriffe(); if (typeof updDeko === 'function') updDeko(); if (objAt) { if ((st.lvl !== 'garden' && !(objAt.k === 'fig' && isCozy())) || st.gedit) objClose(); else objPlace(); }
   refresh(); try { czFrame(); } catch (e) { if (!czErr++) console.error(e); }
   if (now - lastSave > 5000) { lastSave = now; save(); }
@@ -21,7 +21,7 @@ const loop = (now) => {
   try { animPond(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
   try { if (eveOn && st.speed > 0) eveSet(false); eveTick(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
   try { shedTick(); festSchmuckTick(now); rundeTick(now); visTick(); thBildTick(now); tuerTick(dt); buildTick(); samTick(); mauerTick(now); kistenTick(); sprTick(now); } catch (e) { if (!pondErr++) console.error(e); }
-  try { nebelTick(now, dt); spurTick(); ereigBildTick(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
+  try { nebelTick(now, dt); spurTick(); ereigBildTick(now, dt); wildTick(now); } catch (e) { if (!pondErr++) console.error(e); }
   try { edgeTick(); } catch (e) { if (!pondErr++) console.error(e); }
   try { animHedgeBath(now); } catch (e) { if (!pondErr++) console.error(e); }
   sndTick(now); { const kf = STYLE.c('klarFarbe'), ka = STYLE.c('klarAlpha'); if (kf !== lastKf || ka !== lastKa) { lastKf = kf; lastKa = ka; R.setClearColor(kf, ka); } }

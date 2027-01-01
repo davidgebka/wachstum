@@ -24,17 +24,22 @@ test('Händler: Ware gegen eigene Ernte, nichts doppelt, ohne Ernte kein Tausch,
 test('Zugvögel: jedes Jahr je Fenster ein Zug, innerhalb der Zugzeit', () => {
   REGIONEN.forEach((region) => { const o = E(rechner({ region }), 'return [2030, 2031, 2037].map((y) => REG.zug.w.map(([a, b], i) => { const T = []; for (let d = 1; d <= 365; d++) { const z = zugHeute(y, d); if (z && z.i === i) T.push(d); } return [T.length, T[0] >= a && T[0] <= b]; }))'); o.flat().forEach((q) => expect(q, region).toEqual([4, true])); });
 });
-test('Besuch kommt durch den Zugang herein, grüßt am Beet und geht wieder', async ({ page }) => {
-  await mitE(page);
-  for (const region of REGIONEN) {
+for (const region of REGIONEN) {
+  test('Besuch kommt durch den Zugang herein, grüßt am Beet und geht wieder (' + region + ')', async ({ page }) => {
+    await mitE(page);
     await inRegion(page, region); await openCozy(page, { startgarten: true, blatt: false });
     const los = await page.evaluate(() => window.__E("(() => { st.speed = 0; st.ereig = null; let e = null; if (nbListe().filter(nbDa).length) e = ereigNeu('besuch', Math.floor(st.day)); if (!e) return 'keiner'; buildGrid(); const ok = ggStart(e, performance.now()); const P = GARTENGAST.P, halt = P.filter((p) => p[2]).length, bad = P.slice(3, -3).filter((p) => BEDS.some((b) => Math.abs(p[0] - b.x) < b.w / 2 - 0.05 && Math.abs(p[1] - b.z) < b.d / 2 - 0.05)).length; for (let i = 0; i < 4000 && GARTENGAST.st; i++) ggTick(1e7 + i * 100, 0.1); return { ok, halt, bad, weg: GARTENGAST.st === '', fertig: st.ereig.f }; })()"));
-    if (los === 'keiner') continue; expect(los, region).toMatchObject({ ok: true, bad: 0, weg: true, fertig: 1 }); expect(los.halt, region).toBeGreaterThan(0);
-  }
-});
+    expect(await page.evaluate(() => window.__E('REGK'))).toBe(region); if (los === 'keiner') return; expect(los, region).toMatchObject({ ok: true, bad: 0, weg: true, fertig: 1 }); expect(los.halt, region).toBeGreaterThan(0);
+  });
+}
 test('Spuren im Schnee: liegen nur bei Schnee, neuer Schnee deckt zu', async ({ page }) => {
   await mitE(page);
   await inRegion(page, 'sued'); await openCozy(page, { startgarten: true, blatt: false });
   const o = await page.evaluate(() => window.__E("(() => { st.speed = 0; const W = wxNow, c = W.cover, s = W.snow, n = () => Object.values(SPUR.A).reduce((a, m) => a + m.count, 0); W.cover = 0.5; W.snow = false; SPUR.tag = -1; spurTick(); spurZug('katze', [[0, 0], [2, 0]]); const a = n(); st.day += 1; W.snow = true; spurTick(); const b = n(); W.snow = false; W.cover = 0; spurTick(); const v = spurG.visible; st.day -= 1; W.cover = c; W.snow = s; return { a, b, v }; })()"));
   expect(o.a).toBeGreaterThan(10); expect(o.b).toBe(0); expect(o.v).toBe(false);
+});
+test('Der Händler in Tōhoku fährt mit dem Kleinlaster vor und wieder weg', async ({ page }) => {
+  await mitE(page); await inRegion(page, 'jp'); await openCozy(page, { startgarten: true, blatt: false });
+  const o = await page.evaluate(() => window.__E("(() => { st.speed = 0; st.ereig = null; let t = 1e7; const S = () => { for (let i = 0; i < 400; i++) { t += 50; haendlerTick(t); W.push([HDF.st, HDF.x, HAENDLER.m ? HAENDLER.m.visible : false]); } }, W = []; haendlerTick(t); eveL = 0; ereigNeu('haendler', Math.floor(st.day)); S(); const da = W[W.length - 1], halt = haendlerOrt()[2], kam = W.some((q) => q[0] === 'kommt' && !q[2]); st.ereig = null; S(); return { kam, da, halt, weg: hdG.visible, ging: W.some((q) => q[0] === 'geht'), rand: bachRandX(), max: Math.max(...W.map((q) => q[1])) }; })()"));
+  expect(o.kam).toBe(true); expect(o.da[0]).toBe('da'); expect(o.da[2]).toBe(true); expect(Math.abs(o.da[1] - o.halt)).toBeLessThan(0.1); expect(o.ging).toBe(true); expect(o.weg).toBe(false); expect(o.max).toBeLessThan(o.rand[1]);
 });

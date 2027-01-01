@@ -24,6 +24,7 @@ const sanLand = (g, d) => {
 const schieben = (dx, dz, wege) => {
   GARD.beds.concat(GARD.trees, GARD.schutt || [], GARD.bomben || [], GARD.wald || [], GARD.deko || [], GARD.nutz || [], GARD.ponds || [], [GARD.build && GARD.build.nutz, GARD.build && GARD.build.deko, GARD.robo, GARD.build && GARD.build.robo, GARD.heap, GARD.heap2, GARD.pond, GARD.bath, GARD.dogCorner, GARD.scare, GARD.tankAt, amHaus() ? null : GARD.shed]).filter(Boolean).forEach((o) => { o.x += dx; o.z += dz; }); vorhSchieb(dx, dz);
   if (GARD.wege) GARD.wege = GARD.wege.map((w) => [w[0], r2w(w[1] + dx), r2w(w[2] + dz)]);
+  if (GARD.wildnis) GARD.wildnis = GARD.wildnis.map((w) => [r2w(w[0] + dx), r2w(w[1] + dz), w[2]]);
   if (ZUG && GARD.zug) { const W = ZUG.s === 'W'; GARD.zug = { a: r2w(GARD.zug.a + (W ? dz : dx)), i: r2w(GARD.zug.i + (W ? dx : dz)) }; }
   if (GARD.paths) GARD.paths = GARD.paths.map(wege || ((p) => [p[0] + dx, p[1] + dz].concat(p.slice(2))));
 };

@@ -123,6 +123,10 @@ REGDEF.is = (S) => ({
     schaf: { rasse: 'Isländische Schafe', t: 'Seit der Besiedlung nicht eingekreuzt. Die Wolle hat zwei Schichten: außen Regen abweisend, innen weich. Daraus wird der Lopapeysa.', horn: 1, zaun: 'weide', farben: [['schnee', 'sand'], ['schiefer', 'kohle'], ['dunkelholz', 'tinte']], namen: ['Frosti', 'Birta', 'Grána', 'Móra', 'Hvítur', 'Flekka'] },
     ziege: { rasse: 'Isländische Ziegen (geitur)', t: 'Eine der seltensten Rassen Europas, um 1960 gab es weniger als hundert. Unter dem langen Haar wächst feine Kaschmirwolle.', zaun: 'draht', milch: 0.8, farben: [['schnee', 'schiefer'], ['bronze', 'tinte'], ['kohle', 'schnee']], namen: ['Ronja', 'Aska', 'Stjarna', 'Blóma', 'Huppa', 'Casanova'] }
   },
+  wildnis: { n: 'Moosbuckel (þúfur)', t: 'Ein Stück Hof, auf dem keine Schafe weiden. Moos, Thymian und Wollgras kommen zuerst, dann Engelwurz und eine krumme Birke.', wo: 'zwischen den Moosbuckeln', p: [
+    { b: 'matte', c: ['maigruen', 'maigruen'], h: 0.17, n: 5 }, { b: 'matte', c: ['oliv', 'altrosa'], h: 0.1, n: 3.4, bl: [165, 215] }, { b: 'stein', c: ['kohle', 'schiefer'], h: 0.14, n: 1.3 }, { b: 'korb', c: ['oliv', 'schnee', 'schnee'], h: 0.3, n: 2, bl: [165, 220] },
+    { b: 'dolde', c: ['blattgruen', 'papier'], h: 0.95, n: 0.8, ab: 2, bl: [175, 225] }, { b: 'busch', c: ['blattgruen', 'maigruen'], h: 1, n: 0.24, ab: 4 }
+  ] },
 wege: [
     { k: 'bohlen', n: 'Holzbohlen', t: 'Trockene Füße unter Glas.', bild: 'bohlen', wo: 'innen', f: [TOPF.holz, TOPF.sand] },
     { k: 'lava', n: 'Lavakies', t: 'Rote Schlacke aus dem Vulkan, draußen vor dem Glashaus.', bild: 'kies', wo: 'aussen', f: [TOPF.terrakotta, TOPF.zinnober, TOPF.kohle] }

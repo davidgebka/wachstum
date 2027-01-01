@@ -13,6 +13,7 @@ const NEUES = {
   umbau: { s: 1, n: 'Garten umbauen', x: 'Beete umformen, Garten vergrößern', el: ['#gdBau'], ziel: ['bauen', 'wetter'], f: () => ACT.bauen('Beete & Boden') },
   stege: { s: 1, n: 'Brücken', x: 'Ein kurzer Weg von Beet zu Beet, quer über den Kanal', da: () => !!KAN, hab: () => !!GARD.stege, f: () => ACT.bauen('Beete & Boden') },
   wege: { s: 1, n: 'Eigene Wege', x: 'Mit dem Finger ziehen, wo der Weg langgehen soll', da: () => wegArten().length > 0, hab: () => !!GARD.wege, f: () => wegDialog() },
+  wildnis: { s: 1, n: 'Eine wilde Ecke', x: 'Ein Stück Garten, das wachsen darf, wie es will. Tiere ziehen ein', da: () => !!REG.wildnis, hab: () => !!GARD.wildnis, f: () => ACT.bauen('Bäume & Natur') },
   tonne2: { s: 1, n: 'Mehr Regenwasser', x: 'Ein zweiter Behälter fängt doppelt so viel auf', da: () => GIBT.speicher, el: ['[data-o=tank2]', '[data-act=tank2]', '[data-t2]'], ziel: ['tonne2'], vorh: ['wasser'], hab: () => !!GARD.tank2, f: () => ACT.bauen('Beete & Boden') },
   planen: { s: 2, n: 'Der Modus „Planen“', x: 'Beetplan, erwartete Ernte und alle Zahlen', el: ['[data-kenn=planen]'], ziel: ['pinsel', 'tagebuch', 'abhaken'], f: () => setStufe('plan') },
   glas: { s: 2, n: 'Frühbeet und Gewächshaus', x: 'Früher säen, länger ernten', da: () => !THAUS, vorh: ['glas'], f: () => ACT.bauen('Beete & Boden') },

@@ -112,6 +112,7 @@ const sanGard = () => {
   sanSchutt(g); // 28s-schutt.js
   { const w = sanWand(g.wandbild); if (w) g.wandbild = w; else delete g.wandbild; } // 85z5-wandbild.js
   sanWege(g); // selbst angelegte Wege: 29w-wege.js
+  sanWildnis(g); // wilde Ecke: 29y-wildnis.js
   sanZweck(g); // Zweck der Ernte: 28ta-zweck.js
   if (g.pacht) g.pacht = true; else delete g.pacht;
   sanBomben(g); if (g.kabel) g.kabel = true; else delete g.kabel; // 28t-nachbarn.js

@@ -584,7 +584,7 @@ const animBird = (B, t, dt, d, dd) => {
     else if (u >= 1) { const f = B.fl.then; B.fl = null; B.st = 'ground'; B.t0 = t; B.next = t + 400; if (f) f(t); }
   } else if (B.k === KL && titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) {
     // Brutzeit: Nistkasten → Pflanze → Nistkasten, im Kasten kurz verschwinden
-    if (B.st === 'inbox') { B.m.visible = false; if (t > B.next) { [B.x, B.y, B.z] = [NEST.x, NEST.y, NEST.z]; const gc = cells.filter((c) => c.show && c.look && heightOf(c.look) > 0.1); const c = gc.length ? gc[Math.floor(frnd() * gc.length)] : null; if (c) flyTo(B, t, c.x + (frnd() - 0.5) * 0.1, c.h + heightOf(c.look) * 0.85, c.z + (frnd() - 0.5) * 0.1, (tt) => { B.st = 'forage'; B.t0 = tt; B.next = tt + 1800 + frnd() * 1800; }); } return; }
+    if (B.st === 'inbox') { B.m.visible = false; if (t > B.next) { [B.x, B.y, B.z] = [NEST.x, NEST.y, NEST.z]; const gc0 = cells.filter((c) => c.show && c.look && heightOf(c.look) > 0.1), gcL = gc0.filter((c) => c.b._ap && c.b._ap[dd] > 0.08), gc = gcL.length ? gcL : gc0; /* am liebsten dort, wo Läuse sitzen */ const c = gc.length ? gc[Math.floor(frnd() * gc.length)] : null; if (c) flyTo(B, t, c.x + (frnd() - 0.5) * 0.1, c.h + heightOf(c.look) * 0.85, c.z + (frnd() - 0.5) * 0.1, (tt) => { B.st = 'forage'; B.t0 = tt; B.next = tt + 1800 + frnd() * 1800; }); } return; }
     if (B.st === 'forage') { tex = 'peck' + (Math.floor(t / 260) % 2); if (t > B.next || catNear(B.x, B.z, 0.7)) flyTo(B, t, NEST.x, NEST.y, NEST.z, (tt) => { B.st = 'inbox'; B.next = tt + 1200 + frnd() * 1500; }); }
     else if (B.st !== 'fly') { B.st = 'inbox'; B.next = t + frnd() * 2500; }
   } else if (B.st === 'perch') {
@@ -654,12 +654,12 @@ const animInsects = (t, d, dd) => {
   });
   const fly = ok && WX.tmax[dd] > 14 && WX.rain[dd] < 1 && d > seas('falterVon') && d < seas('falterBis');
   if (fly) { const kohl = cells.some((c) => { const p = phaseOf(c, d); return p && p.k === 'K'; }); bflyKinds = []; const fm = seas('falterMitte'); if (d <= fm) bflyKinds.push('zitron'); if (d > fm) bflyKinds.push('pfau'); if (kohl && d > seas('kohlfalterVon') && d < seas('kohlfalterBis')) bflyKinds.push('kohl'); if (d > fm && d < seas('falterSpaetBis') && !kohl) bflyKinds.push('zitron'); }
-  const nb = fly && bflyKinds.length ? Math.min(bflyKinds.length + (flowers.length > 6 ? 1 : 0), 4) : 0, spots = flowers.length ? flowers : cells.filter((c) => c.show && c.look);
+  const nb = fly && bflyKinds.length ? Math.min(bflyKinds.length + (flowers.length > 6 ? 1 : 0) + (GARD.wildnis ? 1 : 0), 4) : 0, spots = wildBlumen().concat(flowers.length ? flowers : cells.filter((c) => c.show && c.look)), hoch = (f) => (f.wy != null ? f.wy : f.b.h + Math.max(0.1, heightOf(f.look) * 0.9));
   BFL.forEach((m, i) => {
     if (i >= nb || !spots.length) { m.visible = false; return; }
     const kind = bflyKinds[i % bflyKinds.length], per = 9000 + i * 1700, k = Math.floor(t / per + i * 0.31), u = (t / per + i * 0.31) % 1;
     const f0 = spots[(k * 3 + i * 7) % spots.length], f1 = spots[((k + 1) * 3 + i * 7) % spots.length], sit = u < 0.35, e = sit ? 0 : SS(0.35, 1, u);
-    const y0 = f0.b.h + Math.max(0.1, heightOf(f0.look) * 0.9), y1 = f1.b.h + Math.max(0.1, heightOf(f1.look) * 0.9);
+    const y0 = hoch(f0), y1 = hoch(f1);
     const x = f0.x + (f1.x - f0.x) * e + (sit ? 0 : Math.sin(t * 0.004 + i) * 0.12), z = f0.z + (f1.z - f0.z) * e + (sit ? 0 : Math.cos(t * 0.003 + i) * 0.1);
     faceTo(m, f1.x - f0.x, f1.z - f0.z); m.userData.kind = kind; m.userData.sit = sit;
     const wing = sit ? (Math.floor(t / 900 + i) % 3 === 0 ? 1 : 0) : Math.floor(t / 120 + i) % 2;
@@ -752,14 +752,14 @@ const tapList = () => {
   if (EHOERN.m.visible) o.push([EHOERN.m, 0.1, 0.2, () => 'Ein Eichhörnchen. Im Herbst versteckt es Vorräte im Boden. Was es nicht wiederfindet, keimt im Frühjahr.']);
   if (gl) o.push(...sturmTaps());
   if (BOAR.m.visible) [BOAR].concat(BOAR.trupp).forEach((q) => o.push([q.m, 0.1, 0.25, () => REG.wild.n + ': ' + REG.wild.t]));
-  if (hog.visible) o.push([hog, 0.08, 0.22, () => { hogBall = performance.now() + 3500; return fauna('schnecke').t; }]);
-  BIRDS.forEach((B) => { if (B.m.visible) o.push([B.m, 0.06, Math.max(0.12, BIRD[B.k].w * 0.6), () => sawBird(B.k, birdLine(B))]); });
+  if (hog.visible) o.push([hog, 0.08, 0.22, () => { hogBall = performance.now() + 3500; return fauna('schnecke').t + wohnSatz('schnecke'); }]);
+  BIRDS.forEach((B) => { if (B.m.visible) o.push([B.m, 0.06, Math.max(0.12, BIRD[B.k].w * 0.6), () => sawBird(B.k, birdLine(B) + (B.k === KL ? wohnSatz('meise') : ''))]); });
   SWAL.forEach((S) => { if (S.m.visible) o.push([S.m, 0.05, 0.14, () => sawBird(S.k, S.k !== 'rauchschw' ? birdOf(S.k).t : swalLow(dd) ? 'Schwalben fliegen tief: Morgen regnet es. Die Insekten, die sie jagen, fliegen vor Regen niedrig.' : 'Schwalben jagen hoch oben Mücken. Das Wetter bleibt schön.')]); });
   if (feeder.visible) o.push([feeder, 0.05, 0.25, () => feederTap(d)]);
   HUM.forEach((m) => { if (m.visible) o.push([m, 0.03, 0.06, () => (REG.fauna && REG.fauna.bestaeuber ? REG.fauna.bestaeuber.t : 'Eine Hummel. Sie fliegt schon ab etwa 8 °C und bestäubt Kürbis, Tomaten und Erdbeeren.')]); });
   BEES.forEach((m) => { if (m.visible) o.push([m, 0.0, 0.06, () => 'Eine Honigbiene. Sie fliegt ab gut 12 °C und bestäubt, was blüht.']); });
-  BFL.forEach((m) => { if (m.visible) o.push([m, 0.04, 0.08, () => (m.userData.kind === 'kohl' ? 'Ein Kohlweißling. Er legt seine Eier an Kohl und Kohlrabi; Meisen fressen die Raupen.' : m.userData.kind === 'pfau' ? 'Ein Tagpfauenauge. Seine Raupen leben an Brennnesseln, die Falter trinken Nektar.' : 'Ein Zitronenfalter, einer der ersten Schmetterlinge im Jahr.')]); });
-  LADY.forEach((m) => { if (m.visible) o.push([m, 0.0, 0.05, () => 'Ein Marienkäfer. Er und seine Larven fressen Blattläuse, Dutzende am Tag.']); });
+  BFL.forEach((m) => { if (m.visible) o.push([m, 0.04, 0.08, () => (m.userData.kind === 'kohl' ? 'Ein Kohlweißling. Er legt seine Eier an Kohl und Kohlrabi; Meisen fressen die Raupen.' : m.userData.kind === 'pfau' ? 'Ein Tagpfauenauge. Seine Raupen leben an Brennnesseln, die Falter trinken Nektar.' : 'Ein Zitronenfalter, einer der ersten Schmetterlinge im Jahr.') + (gibtTier('monarch') ? '' : wohnSatz('falter'))]); });
+  LADY.forEach((m) => { if (m.visible) o.push([m, 0.0, 0.05, () => 'Ein Marienkäfer. Er und seine Larven fressen Blattläuse, Dutzende am Tag.' + wohnSatz('marien')]); });
   SLUGM.forEach((m) => { if (m.visible) o.push([m, 0.02, 0.08, () => collectSlug(m.userData.cell)]); });
   WORMM.forEach((m) => { if (m.visible) o.push([m, 0.01, 0.06, () => 'Ein Regenwurm. Er zieht Laub und Kompost in die Erde und lockert den Boden.']); });
   poopM.forEach((m) => { if (m.visible) o.push([m, 0.03, 0.07, () => { const b = m.userData.cell.b; CMD.act('poop', b.id); if (isCozy()) { figDo(bedSpot(b), 'kneel', sayV('poop_clean') || 'Igitt. Weg damit, aber nicht auf den Kompost.', heartSm); return ''; } return 'Katzenhaufen weggeräumt.'; }]); });

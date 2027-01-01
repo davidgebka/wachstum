@@ -168,12 +168,12 @@ const updNeuTiere = (d) => {
   neuTierCells.fl = cells.filter((c) => c.show && c.look && blooms(c, d));
   neuTierCells.mw = cells.filter((c) => c.show && c.look && (mainK(c) === 'š' || mainK(c) === 'ñ'));
   // Florfliege (ab 10 °C, bevorzugt Beete mit Blattläusen oder Blüten)
-  const florOn = !hide && ntAktiv('florfliege', d) && tmax >= 10 && rain < 6 && (neuTierCells.ap.length > 0 || neuTierCells.fl.length > 0 || BEDS.length > 0);
+  const florOn = !hide && ntAktiv('florfliege', d) && tmax >= 10 && rain < 6 && wohntOderGast('florfliege', d) && (neuTierCells.ap.length > 0 || neuTierCells.fl.length > 0 || BEDS.length > 0);
   NEUTIER.flor.forEach((s, i) => { s.visible = florOn && (i === 0 || neuTierCells.ap.length > 2); });
   // Ohrwurm (am Kompost-/Beetrand, mag feuchte Verstecke)
-  NEUTIER.ohr.visible = !hide && ntAktiv('ohrwurm', d) && tmax >= 9;
+  NEUTIER.ohr.visible = !hide && ntAktiv('ohrwurm', d) && tmax >= 9 && wohntOderGast('ohrwurm', d);
   // Gartenkreuzspinne (ab Spätsommer im Radnetz am Zaun/Heckenrand)
-  NEUTIER.spinne.visible = !hide && ntAktiv('kreuzspinne', d) && rain < 8;
+  NEUTIER.spinne.visible = !hide && ntAktiv('kreuzspinne', d) && rain < 8 && wohntOderGast('kreuzspinne', d);
   // Maulwurf (auf dem Rasen, wenn ein Rasenbereich existiert)
   const maulOn = !hide && ntAktiv('maulwurf', d) && typeof LAWN !== 'undefined' && LAWN && !KAN;
   NEUTIER.maul.visible = maulOn;
@@ -183,13 +183,13 @@ const updNeuTiere = (d) => {
     maulHuegel.position.set(mx, 0, mz);
   }
   // Glühwürmchen (in warmen Sommernächten & Dämmerung ab 17:30 Uhr)
-  const gluehOn = !hide && ntAktiv('gluehwuermchen', d) && tmax >= 14 && (st.hour >= 17.5 || st.hour <= 6 || (typeof eveOn !== 'undefined' && eveOn));
+  const gluehOn = !hide && ntAktiv('gluehwuermchen', d) && tmax >= 14 && wohntOderGast('gluehwuermchen', d) && (st.hour >= 17.5 || st.hour <= 6 || (typeof eveOn !== 'undefined' && eveOn));
   NEUTIER.glueh.forEach((s) => { s.visible = gluehOn; });
   // Kröte (in jp ersetzt sie den Igel bei st.hedgehog; in sued/lig erscheint sie nach Regen oder mit Laubhaufen)
   const istKroete = typeof fauna === 'function' && fauna('schnecke').k === 'kroete';
-  NEUTIER.kroete.visible = !hide && ntAktiv('kroete', d) && (istKroete ? st.hedgehog : (GARD.pile || rain >= 1 || (WX.hum[dd] || 0) >= 3));
+  NEUTIER.kroete.visible = !hide && ntAktiv('kroete', d) && (istKroete ? st.hedgehog : (!!wohnHeim('kroete') || GARD.pile || rain >= 1 || (WX.hum[dd] || 0) >= 3));
   // Monarchfalter (Seidenpflanze š / Sonnenblume ñ bevorzugt)
-  const monOn = !hide && ntAktiv('monarch', d) && tmax >= 14 && rain < 5;
+  const monOn = !hide && ntAktiv('monarch', d) && tmax >= 14 && rain < 5 && (neuTierCells.mw.length > 0 || wohntOderGast('falter', d));
   NEUTIER.monarch.forEach((s, i) => { s.visible = monOn && (i === 0 || neuTierCells.mw.length > 0); });
   // Acocil (im Xochimilco-Kanal)
   const acoOn = !hide && ntAktiv('acocil', d) && typeof KAN === 'object' && !!KAN && typeof kanalPlan === 'function' && (typeof kanalZu !== 'function' || kanalZu(d) < 0.6);
@@ -197,7 +197,7 @@ const updNeuTiere = (d) => {
   // Kellerassel (am feuchten Rand von Beeten, Steinen und Kompost)
   NEUTIER.assel.visible = !hide && ntAktiv('kellerassel', d) && tmax >= 5;
   // Laufkäfer (flink zwischen den Beeten, vor allem in der Dämmerung & bei feuchtem Boden)
-  NEUTIER.lauf.visible = !hide && ntAktiv('laufkaefer', d) && tmax >= 7;
+  NEUTIER.lauf.visible = !hide && ntAktiv('laufkaefer', d) && tmax >= 7 && wohntOderGast('laufkaefer', d);
 };
 
 const animNeuTiere = (t) => {
@@ -212,14 +212,14 @@ const animNeuTiere = (t) => {
   });
   // Ohrwurm krabbelt nahe Kompost/Beeten
   if (NEUTIER.ohr.visible) {
-    const hx = (GARD.heap ? GARD.heap.x : L.x) - 0.5, hz = (GARD.heap ? GARD.heap.z : L.z) + 0.35;
+    const hw = wohnHeim('ohrwurm'), hx = hw ? hw.x : (GARD.heap ? GARD.heap.x : L.x) - 0.5, hz = hw ? hw.z : (GARD.heap ? GARD.heap.z : L.z) + 0.35;
     const a = t * 0.00055;
     NEUTIER.ohr.position.set(hx + Math.cos(a) * 0.35, 0.03, hz + Math.sin(a * 0.8) * 0.25);
     NEUTIER.ohr.scale.x = (Math.sin(a) <= 0 ? 1 : -1) * 0.1;
   }
   // Kreuzspinne wippt leicht im Netz am Gartenrand
   if (NEUTIER.spinne.visible) {
-    const sx = L.x + Math.min(2.8, L.w * 0.38), sz = L.z - Math.min(2.1, L.d * 0.34);
+    const hs = wohnHeim('kreuzspinne'), sx = hs ? hs.x : L.x + Math.min(2.8, L.w * 0.38), sz = hs ? hs.z : L.z - Math.min(2.1, L.d * 0.34);
     NEUTIER.spinne.position.set(sx, 0.56 + Math.sin(t * 0.0015) * 0.02, sz);
   }
   // Maulwurf lugt periodisch aus dem Erdhügel
@@ -230,13 +230,13 @@ const animNeuTiere = (t) => {
   // Glühwürmchen pulsieren sanft über der feuchten Gartenecke
   NEUTIER.glueh.forEach((s, i) => {
     if (!s.visible) return;
-    const bx = L.x - L.w * 0.22 + i * 0.9, bz = L.z + L.d * 0.2 - i * 0.35;
+    const hg = wohnHeim('gluehwuermchen'), bx = hg ? hg.x + (i - 1) * 0.5 : L.x - L.w * 0.22 + i * 0.9, bz = hg ? hg.z : L.z + L.d * 0.2 - i * 0.35;
     s.position.set(bx + Math.sin(t * 0.0007 + i * 2.1) * 0.45, 0.34 + Math.sin(t * 0.0013 + i) * 0.14, bz + Math.cos(t * 0.0006 + i * 1.7) * 0.38);
     s.material.opacity = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * 0.004 + i * 2.4), 2);
   });
   // Kröte hüpft ruhig um den Laubhaufen / die feuchte Ecke
   if (NEUTIER.kroete.visible) {
-    const hh = typeof hogHome === 'function' && hogHome() ? hogHome() : { x: L.x + 0.9, z: L.z + 0.6 };
+    const hh = wohnHeim('kroete') || hogHome() ? wohnHeim('kroete') || hogHome() : { x: L.x + 0.9, z: L.z + 0.6 };
     const per = 38000, u = (t % per) / per, a = u * Math.PI * 2, rx = Math.min(1.25, L.w * 0.18), rz = Math.min(0.85, L.d * 0.16);
     const hop = Math.abs(Math.sin(t * 0.0045)) > 0.72 ? (Math.abs(Math.sin(t * 0.0045)) - 0.72) * 0.28 : 0;
     NEUTIER.kroete.position.set(hh.x - rx * 0.5 + Math.cos(a) * rx, 0.02 + hop, hh.z + Math.sin(a) * rz);
@@ -245,8 +245,8 @@ const animNeuTiere = (t) => {
   // Monarchfalter segeln bevorzugt über Seidenpflanzen (š) / Sonnenblumen (ñ)
   NEUTIER.monarch.forEach((s, i) => {
     if (!s.visible) return;
-    const pool = neuTierCells.mw.length ? neuTierCells.mw : neuTierCells.fl;
-    const base = pool.length ? pool[(i * 3) % pool.length] : { x: L.x + (i - 0.5) * 1.4, z: L.z, h: 0.2 };
+    const pool = neuTierCells.mw.length ? neuTierCells.mw : wildBlumen().length ? wildBlumen() : neuTierCells.fl;
+    const base = pool.length ? Object.assign({ h: 0.2 }, pool[(i * 3) % pool.length]) : { x: L.x + (i - 0.5) * 1.4, z: L.z, h: 0.2 };
     const ph = t * 0.0009 + i * 3.1;
     s.position.set(base.x + Math.sin(ph) * 0.7, base.h + 0.52 + Math.sin(ph * 2.2) * 0.16, base.z + Math.cos(ph * 0.8) * 0.6);
     s.scale.x = (0.7 + 0.3 * Math.sin(t * 0.011 + i)) * 0.15;
@@ -267,7 +267,7 @@ const animNeuTiere = (t) => {
   }
   // Laufkäfer huscht flink am Weg-/Beetrand entlang
   if (NEUTIER.lauf.visible) {
-    const b1 = BEDS[1] || BEDS[0] || { x: L.x, z: L.z };
+    const b1 = wohnHeim('laufkaefer') || BEDS[1] || BEDS[0] || { x: L.x, z: L.z };
     const a = t * 0.00095 + 2.4;
     NEUTIER.lauf.position.set(b1.x - 0.35 + Math.cos(a) * 0.72, 0.025, b1.z + 0.48 + Math.sin(a * 1.1) * 0.3);
     NEUTIER.lauf.scale.x = (Math.sin(a) <= 0 ? 1 : -1) * 0.12;
@@ -277,6 +277,6 @@ const animNeuTiere = (t) => {
 const neuTiereTaps = () => {
   const out = [];
   const all = [...NEUTIER.flor, NEUTIER.ohr, NEUTIER.spinne, NEUTIER.maul, ...NEUTIER.glueh, NEUTIER.kroete, ...NEUTIER.monarch, NEUTIER.acocil, NEUTIER.assel, NEUTIER.lauf];
-  all.forEach((m) => { if (m.visible && m.userData.tierId) out.push([m, 0.04, m.userData.h || 0.12, () => tierEntdeckt(m.userData.tierId)]); });
+  all.forEach((m) => { if (m.visible && m.userData.tierId) out.push([m, 0.04, m.userData.h || 0.12, () => tierEntdeckt(m.userData.tierId) + wohnSatz(m.userData.tierId === 'monarch' ? 'falter' : m.userData.tierId)]); });
   return out;
 };
