@@ -21,7 +21,7 @@ const loop = (now) => {
   try { animPond(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
   try { if (eveOn && st.speed > 0) eveSet(false); eveTick(now, dt); } catch (e) { if (!pondErr++) console.error(e); }
   try { shedTick(); festSchmuckTick(now); rundeTick(now); visTick(); thBildTick(now); tuerTick(dt); buildTick(); samTick(); mauerTick(now); kistenTick(); sprTick(now); } catch (e) { if (!pondErr++) console.error(e); }
-  try { nebelTick(now, dt); spurTick(); ereigBildTick(now, dt); wildTick(now); } catch (e) { if (!pondErr++) console.error(e); }
+  try { nebelTick(now, dt); spurTick(); ereigBildTick(now, dt); wildTick(now); alterTick(now); } catch (e) { if (!pondErr++) console.error(e); }
   try { edgeTick(); } catch (e) { if (!pondErr++) console.error(e); }
   try { animHedgeBath(now); } catch (e) { if (!pondErr++) console.error(e); }
   sndTick(now); { const kf = STYLE.c('klarFarbe'), ka = STYLE.c('klarAlpha'); if (kf !== lastKf || ka !== lastKa) { lastKf = kf; lastKa = ka; R.setClearColor(kf, ka); } }

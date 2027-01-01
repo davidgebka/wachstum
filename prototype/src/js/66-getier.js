@@ -327,14 +327,16 @@ const pfahlOrt = (n) => {
   return PFAHL.p[n];
 };
 const nestTree = () => GARD.trees.find((q) => OBST[q.art].wick) || GARD.trees[0];
+const meiseDa = () => titsOn() || (!GARD.nest && !!hoehleBaum()); // im Kasten oder in der Höhle eines alten Obstbaums (nur zu sehen)
 const NEST = { x: 0, y: 0, z: 0, nx: 0, nz: 1 }; // Einflugloch und Blickrichtung
 const placeNest = () => {
   nestBox.visible = !!GARD.nest;
   const t = nestTree(); nestPole.visible = !t && (!GIBT.huette || amHaus());
-  if (t) { const a = Math.atan2(1, -1), r = Math.min(0.16, 0.035 + 0.009 * t.s.age) + 0.05, y = Math.max(0.6, ulOf(t.art, t.ul).stem * 0.8); nestBox.position.set(t.x + Math.sin(a) * r, y, t.z + Math.cos(a) * r); nestBox.rotation.set(0, a, 0); }
+  if (t) { const a = Math.atan2(1, -1), r = trunkR0(t) + 0.05, y = Math.max(0.6, ulOf(t.art, t.ul).stem * 0.8); nestBox.position.set(t.x + Math.sin(a) * r, y, t.z + Math.cos(a) * r); nestBox.rotation.set(0, a, 0); }
   else if (nestPole.visible) { const [x, z] = pfahlOrt(0); nestBox.position.set(x, 1.65, z); nestBox.rotation.set(0, Math.atan2(LAWN.x - x, LAWN.z - z), 0); }
   else { const [nx, nz] = shedW(0.26 * SHED.w, SHED.d / 2 + 0.12); nestBox.position.set(nx, 1.65, nz); nestBox.rotation.set(0, shedAngle(), 0); }
   const r = nestBox.rotation.y; NEST.nx = Math.sin(r); NEST.nz = Math.cos(r); NEST.x = nestBox.position.x + NEST.nx * 0.09; NEST.y = nestBox.position.y + 0.12; NEST.z = nestBox.position.z + NEST.nz * 0.09;
+  if (!GARD.nest) { const h = hoehleBaum(); if (h) { const p = hoehleLoch(h); Object.assign(NEST, { x: p.x + p.nx * 0.05, y: p.y, z: p.z + p.nz * 0.05, nx: p.nx, nz: p.nz }); } } // ohne Kasten brüten sie im alten Baum
 };
 // ---------- Futterhaus ----------
 // Hängt an einem Ast (am zweiten Baum, sonst gegenüber dem Nistkasten), ohne Baum steht es auf einem Pfahl in der Nähe des Schuppens.
@@ -564,7 +566,7 @@ const birdActive = (B, d, dd) => {
     if (k !== B.k) { B.k = k; B.m.userData.w = BIRD[k].w; B.m.userData.h = BIRD[k].w * 40 / 48; B.st = 'off'; B.fl = null; B.hop = null; }
     return true;
   }
-  if (B.k === KL) { const i = BIRDS.indexOf(B) - 3; return titsOn() ? true : (d < seas('meiseVon') || d > seas('meiseBis')) && i === 0; }
+  if (B.k === KL) { const i = BIRDS.indexOf(B) - 3; return meiseDa() ? true : (d < seas('meiseVon') || d > seas('meiseBis')) && i === 0; }
   if (B.k === KW) return BIRDS.indexOf(B) === 0 || (d > seas('amselVon') && d < seas('amselBis'));
   return true;
 };
@@ -582,7 +584,7 @@ const animBird = (B, t, dt, d, dd) => {
     // Katze unter dem Landeplatz: abdrehen und woanders hinsetzen
     if (u > 0.3 && u < 0.9 && B.fl.y1 < 0.7 && !B.fl.weg && catNear(B.fl.x1, B.fl.z1, 0.7)) { perchGo(B, t, () => 4000 + frnd() * 6000); B.fl.weg = true; }
     else if (u >= 1) { const f = B.fl.then; B.fl = null; B.st = 'ground'; B.t0 = t; B.next = t + 400; if (f) f(t); }
-  } else if (B.k === KL && titsOn() && d >= seas('brutVon') && d <= seas('brutBis')) {
+  } else if (B.k === KL && meiseDa() && d >= seas('brutVon') && d <= seas('brutBis')) {
     // Brutzeit: Nistkasten → Pflanze → Nistkasten, im Kasten kurz verschwinden
     if (B.st === 'inbox') { B.m.visible = false; if (t > B.next) { [B.x, B.y, B.z] = [NEST.x, NEST.y, NEST.z]; const gc0 = cells.filter((c) => c.show && c.look && heightOf(c.look) > 0.1), gcL = gc0.filter((c) => c.b._ap && c.b._ap[dd] > 0.08), gc = gcL.length ? gcL : gc0; /* am liebsten dort, wo Läuse sitzen */ const c = gc.length ? gc[Math.floor(frnd() * gc.length)] : null; if (c) flyTo(B, t, c.x + (frnd() - 0.5) * 0.1, c.h + heightOf(c.look) * 0.85, c.z + (frnd() - 0.5) * 0.1, (tt) => { B.st = 'forage'; B.t0 = tt; B.next = tt + 1800 + frnd() * 1800; }); } return; }
     if (B.st === 'forage') { tex = 'peck' + (Math.floor(t / 260) % 2); if (t > B.next || catNear(B.x, B.z, 0.7)) flyTo(B, t, NEST.x, NEST.y, NEST.z, (tt) => { B.st = 'inbox'; B.next = tt + 1200 + frnd() * 1500; }); }
@@ -741,7 +743,7 @@ const updTip = (t) => {
 };
 const birdLine = (B) => (!REGULAR.includes(B.k) ? (birdOf(B.k) || {}).t || '' : B.k === KW ? (wormAt.length ? 'Eine ' + roleName('wurm') + '. Nach Regen kommen die Regenwürmer hoch, da lohnt sich das Suchen.' : 'Eine ' + roleName('wurm') + ' sucht im Rasen nach Würmern und Larven.')
   : B.k === 'rotk' ? 'Ein Rotkehlchen. Es kommt gern, wenn jemand gräbt: Dann springen Würmer und Käfer heraus.'
-  : titsOn() && st.day >= seas('brutVon') && st.day <= seas('brutBis') ? 'Eine ' + roleName('laus') + ' füttert ihre Jungen im Nistkasten, viele hundert Mal am Tag, auch mit Blattläusen und Raupen.' : 'Eine ' + roleName('laus') + '. Mit einem Nistkasten bleibt sie zum Brüten.');
+  : meiseDa() && st.day >= seas('brutVon') && st.day <= seas('brutBis') ? 'Eine ' + roleName('laus') + ' füttert ihre Jungen ' + (titsOn() ? 'im Nistkasten' : 'in der Baumhöhle') + ', viele hundert Mal am Tag, auch mit Blattläusen und Raupen.' : 'Eine ' + roleName('laus') + '. Mit einem Nistkasten bleibt sie zum Brüten.');
 const tapList = () => {
   const o = [], d = Math.floor(st.day), dd = dI(d);
   const gl = st.lvl === 'garden'; // Tiermenüs nur in der Gartenansicht (sonst schließt sie das nächste Bild wieder)

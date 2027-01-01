@@ -94,6 +94,7 @@ REGIONS.sued = {
     schaf: { rasse: 'Ouessant-Schafe', t: 'Die kleinste Schafrasse Europas, kaum kniehoch und leicht genug für einen Garten. Zwei Tiere halten die Wiese kurz.', horn: 1, zaun: 'weide', farben: [['dunkelholz', 'tinte'], ['sand', 'bronze'], ['kohle', 'tinte']], namen: ['Liesel', 'Flöckle', 'Bruno', 'Rosa', 'Moritz', 'Wolke'] },
     huhn: { rasse: 'Sundheimer Hühner', t: 'Eine alte Rasse aus Baden: weiß mit schwarzem Hals und Schwanz, ruhig und zutraulich. Die Eier sind hellbraun.', farben: [['schnee', 'tinte', 'altrosa']], ei: 'sand', stall: 'holz', zaun: 'draht', feind: 'ein Marder', namen: ['Berta', 'Frieda', 'Hilde', 'Lotte', 'Elfriede', 'Gerda', 'Trude', 'Paula'] }
   },
+  patina: { moos: 0.8, flechte: 0.5 }, // Moos und Flechten mit den Jahren (29z-alter.js)
   wildnis: { n: 'Wilde Ecke', t: 'Ein Stück Wiese, das niemand mäht. Erst kommen Margeriten und Brennnesseln, später ein Holunder.', wo: 'in der wilden Ecke', p: [
     { b: 'gras', c: ['blattgruen', 'stroh'], h: 0.34, n: 13, bl: [150, 260] }, { b: 'korb', c: ['waldgruen', 'papier', 'ocker'], h: 0.36, n: 2.2, bl: [140, 215] }, { b: 'korb', c: ['blattgruen', 'altrosa', 'zinnober'], h: 0.42, n: 1.4, bl: [165, 265] },
     { b: 'dolde', c: ['blattgruen', 'papier'], h: 0.62, n: 1.5, bl: [165, 255] }, { b: 'kerze', c: ['waldgruen', 'oliv'], h: 0.6, n: 2.4, ab: 1, bl: [180, 280] }, { b: 'holz', c: ['dunkelholz', 'lehm'], h: 0.06, n: 0.16 }, { b: 'busch', c: ['waldgruen', 'papier'], h: 1.3, n: 0.22, ab: 4, bl: [145, 175] }

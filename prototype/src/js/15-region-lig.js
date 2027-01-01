@@ -107,6 +107,7 @@ REGDEF.lig = (S) => ({
     ziege: { rasse: 'Capra ligure', t: 'Klettert auf jede Mauer und frisst, was sonst keiner will. Früher standen auf fast jeder Terrasse ein paar Ziegen.', zaun: 'rohr', milch: 1, farben: [['bronze', 'papier'], ['schnee', 'sand'], ['dunkelholz', 'lehm']], namen: ['Bianca', 'Stella', 'Nocciola', 'Gina', 'Perla', 'Luna'] },
     huhn: { rasse: 'Livorneser Hühner', t: 'Die Livornese kommt aus der Toskana gleich nebenan: leicht, flink und fleißig. Sie legt weiße Eier und fliegt gern einmal über den Zaun.', farben: [['schnee', 'schnee', 'ocker'], ['bronze', 'ocker', 'ocker', 'tinte']], ei: 'schnee', stall: 'stein', zaun: 'rohr', feind: 'ein Fuchs', namen: ['Gina', 'Carlotta', 'Pina', 'Bianca', 'Rosetta', 'Nella', 'Lella', 'Teresa'] }
   },
+  patina: { moos: 0.3, flechte: 1 }, // Moos und Flechten mit den Jahren (29z-alter.js)
   wildnis: { n: 'Mauerfugen', t: 'Ein Haufen loser Mauersteine. Zwischen ihnen siedeln Spornblume und Fenchel, später eine Zistrose.', wo: 'zwischen den Steinen', p: [
     { b: 'stein', c: ['sand', 'schiefer'], h: 0.13, n: 9 }, { b: 'stein', c: ['schiefer', 'sand'], h: 0.24, n: 1.2 }, { b: 'gras', c: ['oliv', 'stroh'], h: 0.28, n: 5, bl: [110, 200] }, { b: 'kerze', c: ['maigruen', 'zinnober'], h: 0.42, n: 3, bl: [105, 260] },
     { b: 'matte', c: ['oliv', 'altrosa'], h: 0.09, n: 2.5, bl: [110, 165] }, { b: 'dolde', c: ['oliv', 'ocker'], h: 0.95, n: 0.9, ab: 1, bl: [190, 265] }, { b: 'busch', c: ['oliv', 'kirschbluete'], h: 0.8, n: 0.3, ab: 4, bl: [105, 155] }

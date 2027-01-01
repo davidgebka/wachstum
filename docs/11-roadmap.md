@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 26. Dezember 2026, `v0.100`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 1. Januar 2027, `v0.172`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -32,7 +32,7 @@
 | **G** | [Feste und Geschichte](#etappe-g--feste-und-geschichte) (137, 138) in vier Teilen | ✅ 26.12. (G1–G4, alle sechs Regionen; inkl. Kirschblüte in Tōhoku) |
 | **H** | [Aus dem elften Spieletest](#etappe-h--aus-dem-elften-spieletest) (139–147) | ✅ 26.12. (H1–H3) |
 | **J** | [Schneller und schlanker](#etappe-j--schneller-und-schlanker) aus dem Code-Audit | ✅ 26.12. (J1–J4) |
-| **L** | [Mehr Leben im Garten](#etappe-l--mehr-leben-im-garten): Bäume ohne feste Grenze, Nebel, Spuren im Schnee, Besuch, den man sieht, Obstsorten, Alter und Kreislauf | offen, von David am 1.1.2027 ausgewählt (E49) |
+| **L** | [Mehr Leben im Garten](#etappe-l--mehr-leben-im-garten): Bäume ohne feste Grenze, Nebel, Spuren im Schnee, Besuch, den man sieht, Obstsorten, Alter und Kreislauf | ✅ 1.1.2027 (`v0.172`) |
 | **10–18** | Widou 2010, Levante, Havanna 2000, Kerala 1960, Kenia 2070, Anden, Aotearoa, Amazonas 1952, Kuala Lumpur 2040 ([Reihenfolge und Begründung](#neue-regionen)) | ⏸ **ruht** seit 27.12. (E44); Widou ist gebaut, aber ausgeblendet |
 
 **Unmittelbar vor Etappe 7** kommt [Etappe Y: Offen für jede Region](#etappe-y--offen-für-jede-region), von David am 23.12. freigegeben und am selben Tag fertig geworden (`v0.57`). Jetzt entsteht jede Region nach dem [Ablauf](regionen/ABLAUF.md).
@@ -277,7 +277,9 @@ Von David am 1.1.2027 aus 30 Vorschlägen ausgewählt (E49), die Reihenfolge ist
 | **L6** | **Lebendiger Kreislauf:** Hecke, Teich, Totholz und wilde Ecken locken sichtbar Tiere an, die Läuse und Schnecken fressen. Man sieht, wer wem hilft | Die Wirkung wird zum Teil schon gerechnet, im Bild sieht man davon wenig | groß |
 | **L7** | **Langes Gedächtnis:** Nach fünf oder zehn Jahren sieht man dem Garten sein Alter an: große Bäume, Moos auf den Mauern, gewachsener Boden, ausgetretene Wege | Bäume werden älter, im Bild ändert sich sonst wenig (noch nicht im Einzelnen geprüft) | groß |
 
-L6 und L7 gehören zusammen: Wer alte Ecken stehen lässt, bekommt mehr Tiere. Vor dem Bau kommt ein Plan an David.
+✅ Alle sieben Punkte fertig (`v0.172`). Davids Entscheidungen zu L6 und L7: Tiere ändern die Ernte nur leicht und nur zum Guten, ohne wilde Ecke bleibt jede Zahl gleich. Alter ist nur schön, nichts geht kaputt, Moos und Holz lassen sich auffrischen. Erste Spuren im 2. Gartenjahr, deutlich ab dem 5., voll ab dem 10.; angefangene Gärten bekommen ihr Alter gleich. Dunkler Boden ist nur zu sehen.
+
+Bewusst so gelassen: kein Nebel und keine Schneespuren unter Glas; Bäume ohne Obst behalten ihre Höchstzahl (`WALDMAX`); für die Banane kam keine neue Sorte dazu, weil keine belegt war. Nicht gemessen: Tempo auf echten Handys.
 
 ## Später oder nur bei Bedarf
 Von David am 23.12. so eingeordnet, noch ohne Termin.

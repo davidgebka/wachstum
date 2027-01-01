@@ -35,7 +35,7 @@ const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiObe
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
 if (LIC.schattenArt === 'karte') STYLE.karteAn(R, sunL, LIC, scene);
 let eveK = 0, eveL = 0; // Abendstimmung 0–1: Himmel und Lichter, Licht auf dem Garten (85h-strom.js)
-const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: typeof c === 'string' && c.startsWith('#') && typeof palSnap === 'function' ? palSnap(c) : c }, o || {}));
+const lam = (c, o) => { const m = new THREE.MeshLambertMaterial(Object.assign({ color: typeof c === 'string' && c.startsWith('#') && typeof palSnap === 'function' ? palSnap(c) : c }, o || {})); if (o && o.transparent) m.userData.glas = 1; return m; }; // glas: von sich aus durchsichtig, nicht nur gerade ausgeblendet
 // Rasen, Wege, Kompass
 const groundG = new THREE.Group(); scene.add(groundG);
 const LAWN = { x: 0, z: -0.2, w: GARD.lawn.w, d: GARD.lawn.d, r: 0.7 };
@@ -69,21 +69,22 @@ const buildGround = () => {
   PATHR.length = 0;
   const TG = bauTeile(groundG);
   const malen = (px, pz, pw, pd, a, y) => {
-    PATHR.push({ x: px, z: pz, w: pw, d: pd, a: a || 0 });
+    PATHR.push({ x: px, z: pz, w: pw, d: pd, a: a || 0 }); const tr = a ? 0 : Math.round(trittWeg(PATHR[PATHR.length - 1]) * 4) / 4, hell = tr ? '|' + (1 + 0.16 * tr) : ''; // viel begangen: heller
     if (!regCan('lawn')) {
       // Rustikale flache Naturstein-Trittplatten mit Zwischenraum auf karger Erde
       const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || [TOPF.schiefer, TOPF.schiefer, TOPF.schiefer, TOPF.schiefer];
       let q = Math.round(Math.abs(px * 97 + pz * 53)) + 17; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
       const dielen = REG.props && REG.props.dielen; // Bohlenweg quer zur Laufrichtung (Glashaus)
-      if (dielen) { const quer = pw >= pd, l = quer ? pw : pd, nd = Math.max(2, Math.round(l / 0.2)); for (let i = 0; i < nd; i++) { const p = ((i + 0.5) / nd - 0.5) * l, b = l / nd - 0.018; TG.kasten(quer ? b : pw, 0.03, quer ? pd : b, dielen[Math.floor(rr() * dielen.length)], px + (quer ? p : 0), 0.015, pz + (quer ? 0 : p)); } return; }
+      if (dielen) { const quer = pw >= pd, l = quer ? pw : pd, nd = Math.max(2, Math.round(l / 0.2)); for (let i = 0; i < nd; i++) { const p = ((i + 0.5) / nd - 0.5) * l, b = l / nd - 0.018; TG.kasten(quer ? b : pw, 0.03, quer ? pd : b, dielen[Math.floor(rr() * dielen.length)] + hell, px + (quer ? p : 0), 0.015, pz + (quer ? 0 : p)); } return; }
       const horiz = pw >= pd, step = horiz ? 0.56 : 0.44, n = Math.max(2, Math.floor((horiz ? pw : pd) / step));
       for (let i = 0; i < n; i++) {
         const t = (i + 0.5) / n - 0.5, sw = horiz ? step * (0.72 + rr() * 0.14) : pw * (0.68 + rr() * 0.18), sd = horiz ? pd * (0.68 + rr() * 0.18) : step * (0.72 + rr() * 0.14);
         const sx = px + (horiz ? t * pw : (rr() - 0.5) * 0.08), sz = pz + (horiz ? (rr() - 0.5) * 0.08 : t * pd);
-        TG.kasten(sw, 0.022, sd, stones[Math.floor(rr() * stones.length)], sx, 0.011, sz, 0, (rr() - 0.5) * 0.16, 0);
+        TG.kasten(sw, 0.022, sd, stones[Math.floor(rr() * stones.length)] + hell, sx, 0.011, sz, 0, (rr() - 0.5) * 0.16, 0);
       }
     } else {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), pathMat); m.rotation.x = -Math.PI / 2; if (a) m.rotation.z = -a * Math.PI / 180; m.position.set(px, y || 0.003, pz); groundG.add(m);
+      if (tr) { const q = new THREE.Mesh(new THREE.PlaneGeometry(pw * (pw > pd ? 0.97 : 0.5), pd * (pw > pd ? 0.5 : 0.97)), trittM(tr)); q.rotation.x = -Math.PI / 2; q.position.set(px, (y || 0.003) + 0.0012, pz); groundG.add(q); }
     }
   };
   (GARD.paths || [[0.4, -0.13, 6.4, 0.55], [0, 1.15, 0.55, 2.55]]).forEach(([x, z, w, d, a]) => {
@@ -147,7 +148,7 @@ const kroneBauen = (T, t, G, stem) => {
 // Blüten an die Ballen setzen (nur in der Blütezeit, die Ballen wachsen mit dem Laub)
 const placeBlos = (T) => { let n = 0; T.balls.forEach((b) => { if (!b.visible) return; const s = b.scale.x; b.userData.blos.forEach(([x, y, z, r]) => { bP.set(b.position.x + x * s, b.position.y + y * s, b.position.z + z * s); bS.setScalar(r * s); bQ.identity(); T.blosI.setMatrixAt(n++, bM.compose(bP, bQ, bS)); }); }); T.blosI.count = n; T.blosI.instanceMatrix.needsUpdate = true; };
 // Stammradius unten (wächst mit dem Alter) und in Höhe y über dem Boden: der Stamm läuft nach oben auf 55 % zu (unitCyl); die Leiter (64-figur.js) lehnt sich an diese Fläche
-const trunkR0 = (t) => Math.min(0.16, 0.035 + 0.009 * t.s.age);
+const trunkR0 = (t) => Math.min(0.16, 0.035 + 0.009 * t.s.age) + Math.max(0, Math.min(0.09, 0.004 * (t.s.age - 14))); // alte Bäume legen am Stamm weiter zu
 const trunkR = (t, y) => trunkR0(t) * (1 - 0.45 * Math.max(0, Math.min(1, y / (ulOf(t.art, t.ul).stem + 0.12))));
 const OBSTK = STYLE.g('obst'); // Farben des Baums im Stil-Paket (00a-stil-pflanzen.js)
 const baumTraeger = (t) => { const T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.wasserschoss), crownM: lam(OBSTK.laub), lightM: lam(OBSTK.kroneHell), blosM: lam(OBSTK.blueteStart), fruitM: lam(OBSTK.fruchtStart), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SZC.schattenBaum, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; return T; };
@@ -157,9 +158,9 @@ const buildTree3 = (t, G) => {
   const ul = ulOf(t.art, t.ul), stem = ul.stem, tag = Math.floor(st.day), W = schnittstellen(t, G, tag), key = JSON.stringify([G.map((g) => [Math.round(g.L * 20), Math.round(g.a / 3), Math.round(g.d * 10), Math.round(g.ws), g.az, altZahl(g)]), stem, t.s.age, ul.pfahl, W.map((q) => q.k + q.g + (q.d === tag ? 'h' : ''))]);
   T.g.position.set(t.x, 0, t.z); T.t = t;
   if (key === T.key) return T; T.key = key;
-  while (T.g.children.length) T.g.remove(T.g.children[0]);
+  while (T.g.children.length) { const c = T.g.children[0]; T.g.remove(c); if (c.isInstancedMesh && c.geometry === moosGeo) { c.material.dispose(); c.dispose(); } }
   const age = t.s.age, rT = trunkR0(t), base = new THREE.Vector3(0, stem, 0);
-  T.g.add(stick(T.barkM, new THREE.Vector3(0, 0, 0), UP, stem + 0.12, rT));
+  T.g.add(stick(T.barkM, new THREE.Vector3(0, 0, 0), UP, stem + 0.12, rT)); if (!OBST[t.art].staude) stammAlter(T, t, stem, rT);
   if (T.geos) T.geos.forEach((g) => g.dispose()); if (T.blosI) T.blosI.dispose(); if (T.fruitI) T.fruitI.dispose();
   T.balls = []; T.fruits = []; T.ws = []; T.geos = []; T.segs = [[0, 0, 0, 0, stem + 0.12, 0, rT, rT * 0.55, 'b']]; // Segmente für die Papierkarten (54c): Anfang, Ende, Radien, Art
   seed = 97 + (+t.id.slice(1)) * 13;
@@ -245,7 +246,7 @@ const bedObjs = [];
 const buildBedMeshes = () => {
   bedObjs.forEach((o) => { scene.remove(o); o.traverse((m) => { if (m.geometry) m.geometry.dispose(); }); }); bedObjs.length = 0;
   BEDS.forEach((b) => {
-    const isStein = b.border === 'stein';
+    const isStein = b.border === 'stein'; b.randG = null; b.altB = 0;
     const stoneTop = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones && REG.props.wallStones[0]) || TOPF.sand;
     b.fadeMats = isStein ? [lam(TOPF.schiefer), lam(stoneTop)] : [lam(SZC.ohneTon, { map: woodT }), lam(b.type === 'hoch' ? SZC.hochbeetHolz : SZC.wandHolz)]; b.fade = 1;
     b.box = new THREE.Mesh(new THREE.BoxGeometry(b.w + 0.08, b.hh, b.d + 0.08), [0, 0, 1, 0, 0, 0].map((q) => b.fadeMats[q]));
@@ -273,10 +274,10 @@ const buildBedMeshes = () => {
         putRow(b.x - b.w / 2 - 0.04, b.z - b.d / 2, b.x - b.w / 2 - 0.04, b.z + b.d / 2, y0, rH);
         putRow(b.x + b.w / 2 + 0.04, b.z - b.d / 2, b.x + b.w / 2 + 0.04, b.z + b.d / 2, y0, rH);
       }
-      TR.fertig();
+      TR.fertig(); b.randG = rimG;
       scene.add(rimG); bedObjs.push(rimG);
     }
-    if (!b.form && (b.border === 'ziegel' || b.border === 'bretter')) { const R = beetRand(b); scene.add(R); bedObjs.push(R); }
+    if (!b.form && (b.border === 'ziegel' || b.border === 'bretter')) { const R = beetRand(b); b.randG = R; scene.add(R); bedObjs.push(R); }
     b.soilCv = document.createElement('canvas'); b.soilCv.width = b.nx * 128; b.soilCv.height = b.nz * 128;
     b.soilT = new THREE.CanvasTexture(b.soilCv); b.soilT.anisotropy = 4;
     b.top = new THREE.Mesh(b.form ? formErdeGeo(b) : new THREE.PlaneGeometry(b.w, b.d), bedFeld(b, 'erde') === false ? lam(STYLE.topf.papier) : lam(SZC.ohneTon, { map: b.soilT })); b.fadeMats.push(b.top.material);
@@ -313,6 +314,8 @@ const drawSoil = (b, big) => {
     if (winterCover(c, st.day) && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { seed = 7 + c.k; for (let q = 0; q < 26; q++) { const px = x + rnd() * w, py = y + rnd() * w; g.fillStyle = BEETK.laubdecke[q % 4]; g.beginPath(); g.ellipse(px, py, 11, 6, rnd() * Math.PI, 0, 7); g.fill(); } }
     // nasser Boden dunkler, trockener heller und rissig, frischer Kompost als dunkle Krümel (nur in der normalen Ansicht)
     if (!c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health && cells.length && c.ws) { const sm = soilMood(c, st.day); if (sm.wet) { g.fillStyle = 'rgba(' + BEETK.nass + ',' + (0.28 * sm.wet).toFixed(2) + ')'; g.fillRect(x, y, w, w); } if (sm.dry) { g.fillStyle = 'rgba(' + BEETK.trocken + ',' + (0.3 * sm.dry).toFixed(2) + ')'; g.fillRect(x, y, w, w); if (sm.dry > 0.5) { g.strokeStyle = BEETK.riss; g.lineWidth = 2; seed = 11 + c.k; for (let q = 0; q < 4; q++) { let px = x + rnd() * w, py = y + rnd() * w; g.beginPath(); g.moveTo(px, py); for (let s2 = 0; s2 < 3; s2++) { px += (rnd() - 0.5) * 40; py += (rnd() - 0.5) * 40; g.lineTo(px, py); } g.stroke(); } } } if (sm.comp) { seed = 19 + c.k; g.fillStyle = BEETK.kompost; for (let q = 0; q < 30; q++) { g.beginPath(); g.arc(x + rnd() * w, y + rnd() * w, 2 + rnd() * 3, 0, 6.3); g.fill(); } } }
+    if (!(st.sun && sunHours) && !st.soil && !st.water && !st.health) { const hu = humusK(c.b); if (hu > 0) { // Humus: jedes Jahr Kompost oder Decke macht die Erde dunkler und krümeliger
+      g.fillStyle = c.mulch ? TOPF.dunkelholz : TOPF.tinte; g.globalAlpha = (c.mulch ? 0.62 : 0.5) * hu; g.fillRect(x, y, w, w); seed = 211 + c.k * 7; for (let q = 0, n = Math.round(46 * hu); q < n; q++) { const px = x + 6 + rnd() * (w - 12), py = y + 6 + rnd() * (w - 12), s = 2.5 + rnd() * 4; g.globalAlpha = 0.75; g.fillStyle = q % 3 ? (c.mulch ? TOPF.kohle : TOPF.dunkelholz) : TOPF.holz; g.beginPath(); g.ellipse(px, py, s, s * 0.75, rnd() * 3, 0, 7); g.fill(); } g.globalAlpha = 1; } }
     if (c.mulch && !(st.sun && sunHours) && !st.soil && !st.water && !st.health) { g.strokeStyle = BEETK.mulchStrich; g.lineWidth = 3; seed = 3 + c.k; for (let q = 0; q < 14; q++) { const px = x + rnd() * w, py = y + rnd() * w, a = rnd() * Math.PI; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * 22, py + Math.sin(a) * 22); g.stroke(); } }
     if (st.sun && shadeNow && shadeNow[c.k]) { g.fillStyle = BEETK.schattenZelle; g.fillRect(x, y, w, w); }
     g.strokeStyle = BEETK.zellRand; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, w - 3, w - 3);

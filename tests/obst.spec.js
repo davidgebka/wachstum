@@ -322,7 +322,7 @@ test('Obstbäume: keine feste Höchstzahl, nur der Platz entscheidet, und alle s
 });
 test('Obstsorten: jede Art hat mindestens zwei, und sie unterscheiden sich in Reife, Lager oder Krankheit (E49)', () => {
   REGIONEN.forEach((region) => { const r = rechner({ region }), L = JSON.parse(r.jetzt((x) => window.__E(x), `JSON.stringify(baumArten().map((a) => [a, OSORT[a].map((v) => JSON.stringify(sorteZeilen(a, v.id))), OSORT[a].map((v) => sorteReif(a, v.id))]))`));
-    L.forEach(([a, z, reif]) => { expect(reif.every((d) => d > 0 && d < 367), region + ' ' + a).toBe(true); if (z.length > 1) expect(new Set(z).size, region + ' ' + a).toBe(z.length); }); });
+    L.forEach(([a, z, reif]) => { expect(reif.every((d) => d > 0 && d < 367), region + ' ' + a).toBe(true); expect(z.length, region + ' ' + a).toBeGreaterThanOrEqual(2); expect(new Set(z).size, region + ' ' + a).toBe(z.length); }); });
 });
 test('Kirschbaum: Stare holen einen Teil, das Netz über der Krone rettet ihn', async () => {
   const page = rechner();

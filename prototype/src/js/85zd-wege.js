@@ -15,7 +15,7 @@ const WEGMALER = {
 };
 const wegMale = (G, L) => {
   const T = bauTeile(G), F = wegFeld(), S = new Map(L.map((w) => [F.i(w[1]) + ',' + F.j(w[2]), w[0]])), an = (i, j, k) => S.get(i + ',' + j) === k;
-  L.forEach(([k, x, z]) => { const A = wegArt(k); if (!A) return; const i = F.i(x), j = F.j(z); let s = Math.abs(i * 7919 + j * 104729) % 2147483646 + 1; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; r(); WEGMALER[A.bild](T, { x, y: terraceY(x, z) + 0.002, z, i: i & 1, j: j & 1, quer: an(i - 1, j, k) || an(i + 1, j, k) }, A.f, r); });
+  L.forEach(([k, x, z]) => { const A = wegArt(k); if (!A) return; const tr = Math.round(trittAt(x, z) * 3) / 3, AF = tr ? A.f.map((c) => c + '|' + (1 + 0.15 * tr)) : A.f, i = F.i(x), j = F.j(z); let s = Math.abs(i * 7919 + j * 104729) % 2147483646 + 1; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; r(); WEGMALER[A.bild](T, { x, y: terraceY(x, z) + 0.002, z, i: i & 1, j: j & 1, quer: an(i - 1, j, k) || an(i + 1, j, k) }, AF, r); });
   T.fertig(); G.children.forEach((m) => { m.receiveShadow = true; });
 };
 const wegG = new THREE.Group(); scene.add(wegG); let wegVon = null, wegBK = '', wegAus = null; // wegAus: Stück, das gerade verschoben wird

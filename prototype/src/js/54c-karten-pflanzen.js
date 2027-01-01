@@ -98,7 +98,7 @@ const wieseBauen = (gr, KW) => {
   const rImg = [kImgBuschel(0), kImgBuschel(1), kImgBuschel(2)], rb = kImgBluete(), cc = new THREE.Color(), J = MEAD.jit, cd = kCamPush(0.02);
   for (let q = 0; q < MEAD.ok.length; q++) {
     if (!MEAD.ok[q]) continue;
-    const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s, w = MEAD.wear[q], H = grassH(q, now), h = (0.014 + (kr ? 0.2 : 0.12) * H) * (1 - 0.8 * w) * (snow ? 0.4 : 1), y0 = MEAD.y[q];
+    const i = q % MEAD.nx, j = (q - i) / MEAD.nx, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s, w = trittW(q), H = grassH(q, now), h = (0.014 + (kr ? 0.2 : 0.12) * H) * (1 - 0.8 * w) * (snow ? 0.4 : 1), y0 = MEAD.y[q];
     if (S === 0 && H < 0.38) continue; // fern: nur hohes Gras
     const nT = S === 2 ? 2 : 1;
     for (let t = 0; t < nT; t++) {

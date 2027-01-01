@@ -28,13 +28,14 @@ const zugSetz = () => {
 // Anleger im See: hier macht das Boot der Nachbarn fest (67zb-boot.js)
 const anlegerX = () => { const S = KAN ? kanalPlan().streifen : []; return S.length > 2 ? (S[1].x1 + S[2].x0) / 2 : null; };
 // Bild: Tor am Weg und Anleger. T: Teileliste des Bodens (buildGround, 60-szene.js)
+const ZAUNH = TOPF.holz + '|1', ZAUND = TOPF.dunkelholz + '|1', zaunTeil = (m) => m.userData.c === ZAUNH || m.userData.c === ZAUND; // Holz von Tor und Zaun für sich, damit es mitaltert (85zh-alter.js)
 const zugBau = (T) => {
   const q = zugang(); if (!q) return; const put = (w, h, t, c, u, v, y, rot) => { const o = zugOrt(v); if (q.s === 'W') T.kasten(t, h, w, c, o.x, y, q.a + u, 0, rot || 0, 0); else T.kasten(w, h, t, c, q.a + u, y, o.z, 0, rot || 0, 0); };
   if (ZUG.tor === 'latten') {
     const h = 0.8, v = 0.14, b = ZUGB + 0.1; [-1, 1].forEach((s) => {
-      put(0.11, h + 0.12, 0.11, TOPF.holz, s * b, v, h / 2 + 0.05); put(0.15, 0.04, 0.15, TOPF.dunkelholz, s * b, v, h + 0.12);
-      put(0.07, h * 0.86, 0.07, TOPF.holz, s * (b + 1.05), v, h * 0.43); [0.2, 0.52].forEach((y) => put(1.05, 0.05, 0.035, TOPF.holz, s * (b + 0.52), v, y)); for (let k = 0; k < 6; k++) put(0.075, 0.66, 0.025, TOPF.holz, s * (b + 0.14 + k * 0.16), v + 0.03, 0.36); });
-    const fl = 2 * b - 0.14, o = [-b + 0.07, v - 0.06]; for (let k = 0; k < 5; k++) put(0.025, 0.62, 0.085, TOPF.holz, o[0], o[1] - 0.08 - k * (fl - 0.1) / 4, 0.37); [0.2, 0.52].forEach((y) => put(0.035, 0.05, fl, TOPF.dunkelholz, o[0] + 0.02, o[1] - fl / 2, y)); // Flügel steht offen, nach innen
+      put(0.11, h + 0.12, 0.11, ZAUNH, s * b, v, h / 2 + 0.05); put(0.15, 0.04, 0.15, ZAUND, s * b, v, h + 0.12);
+      put(0.07, h * 0.86, 0.07, ZAUNH, s * (b + 1.05), v, h * 0.43); [0.2, 0.52].forEach((y) => put(1.05, 0.05, 0.035, ZAUNH, s * (b + 0.52), v, y)); for (let k = 0; k < 6; k++) put(0.075, 0.66, 0.025, ZAUNH, s * (b + 0.14 + k * 0.16), v + 0.03, 0.36); });
+    const fl = 2 * b - 0.14, o = [-b + 0.07, v - 0.06]; for (let k = 0; k < 5; k++) put(0.025, 0.62, 0.085, ZAUNH, o[0], o[1] - 0.08 - k * (fl - 0.1) / 4, 0.37); [0.2, 0.52].forEach((y) => put(0.035, 0.05, fl, ZAUND, o[0] + 0.02, o[1] - fl / 2, y)); // Flügel steht offen, nach innen
   }
   if (ZUG.tor === 'pfeiler') {
     [-1, 1].forEach((s) => { for (let k = 0; k < 4; k++) put(0.36 - k * 0.01, 0.19, 0.36 - k * 0.01, k % 2 ? TOPF.schiefer : TOPF.sand, s * (ZUGB + 0.26), 0.2, 0.1 + k * 0.195); put(0.46, 0.07, 0.46, TOPF.sand, s * (ZUGB + 0.26), 0.2, 0.82); });

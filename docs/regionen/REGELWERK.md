@@ -110,6 +110,11 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 |---|---|---|
 | `nachbarn` | freiwillig | Feste Nachbarn (`28t-nachbarn.js`): wer sie sind, ab wie vielen Beeten sie kommen, was sie sich wünschen, was sie nach 1, 3 und 6 Geschenken mitbringen, was sie in der Landessprache sagen |
 
+### Garten
+| Feld | Pflicht | Bedeutung |
+|---|---|---|
+| `patina` | freiwillig | Wie gern Moos und Flechten mit den Jahren auf Steinen, Dächern und Stämmen wachsen (`29z-alter.js`); ohne Eintrag 0.7 und 0.5 |
+
 ### Pflanzen
 | Feld | Pflicht | Bedeutung |
 |---|---|---|

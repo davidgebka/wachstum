@@ -189,6 +189,7 @@ REGDEF.wid = (S) => ({
   },
   ground: { soil: [TOPF.lehm, TOPF.holz], path: TOPF.sand, lawn: { spr: TOPF.lehm, sum: TOPF.maigruen, aut: TOPF.ocker, win: TOPF.lehm } },
   scene: { sky: [TOPF.creme, TOPF.sand], hemi: [TOPF.creme, TOPF.lehm], sun: TOPF.ocker },
+  patina: { moos: 0.5, flechte: 0.1 }, // Moos und Flechten mit den Jahren (29z-alter.js)
   props: { dielen: [TOPF.holz, TOPF.lehm, TOPF.dunkelholz], wallStones: [TOPF.lehm, TOPF.sand, TOPF.holz], barrel: TOPF.indigo, scareCoats: [TOPF.indigo, TOPF.zinnober], scareHats: [TOPF.stroh, TOPF.ocker] },
   deko: {
     holzbank: { form: 'matte', n: 'Sitzmatte', c: TOPF.stroh, c2: TOPF.indigo },

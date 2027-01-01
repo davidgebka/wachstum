@@ -92,6 +92,8 @@ const sanDeko = (arr) => {
 const dekoG = new THREE.Group(); scene.add(dekoG);
 const dekoMeshes = new Map();
 let dekoKey = '';
+// Steinernes setzt mit den Jahren Moos an (85zh-alter.js); neue Möbel tragen moos: 1 selbst
+['brunnen', 'vogeltraenke', 'kraeuterschnecke', 'amphore', 'trittsteine', 'tsukubai', 'kotoji', 'steinpagode', 'varda', 'lavafindling', 'alfhol', 'katzenschrein', 'oellampe', 'metate', 'fliesenbank', 'stumpf', 'holzstapel', 'treibholz', 'kuebel', 'orci', 'temazcal', 'gartenzwerg'].forEach((k) => { if (DEKO_KAT[k]) DEKO_KAT[k].moos = 1; });
 const dkMat = (col) => new THREE.MeshLambertMaterial({ color: typeof col === 'string' && col.startsWith('#') ? palSnap(col) : col });
 const dkBox = (g, w, h, d, m, x, y, z, rz) => {
   const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);

@@ -3,7 +3,7 @@
 // Farbe: Hex aus dem Farbtopf, wahlweise mit Helligkeit dahinter („#8c5432|0.8“), für Fugen und Schattenkanten.
 const FT = STYLE.topf;
 // 'wiese': kein fester Ton, sondern das Material der Gartenwiese selbst (im Glashaus das des Hofs). So stimmen Umland und Garten an jedem Tag überein
-const matFarbe = (c) => { if (c === 'wiese') return GEL.hof ? hofBodenM : lawnMats[0]; if (c === 'wieseRand') return lawnMats[1]; const [hex, f] = String(c).split('|'), m = lam(/^#/.test(hex) ? hex : +hex); if (f) m.color.multiplyScalar(+f); return m; };
+const matFarbe = (c) => { if (c === 'wiese') return GEL.hof ? hofBodenM : lawnMats[0]; if (c === 'wieseRand') return lawnMats[1]; const [hex, ...f] = String(c).split('|'), m = lam(/^#/.test(hex) ? hex : +hex); m.userData.ton = m.color.getHex(); f.forEach((q) => m.color.multiplyScalar(+q)); return m; };
 const bauTeile = (G, vor) => {
   const by = new Map(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S1 = new THREE.Vector3(1, 1, 1), UPV = new THREE.Vector3(0, 1, 0);
   const T = {
@@ -17,7 +17,7 @@ const bauTeile = (G, vor) => {
         const pos = [], nor = [];
         parts.forEach(([geo, M]) => { const g = geo.index ? geo.toNonIndexed() : geo; g.applyMatrix4(M); const p = g.attributes.position.array, n = g.attributes.normal.array; for (let i = 0; i < p.length; i++) { pos.push(p[i]); nor.push(n[i]); } g.dispose(); if (g !== geo) geo.dispose(); });
         const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-        const m = new THREE.Mesh(out, matFarbe(c)); m.userData.own = 1; G.add(m);
+        const m = new THREE.Mesh(out, matFarbe(c)); m.userData.own = 1; m.userData.c = c; G.add(m);
       });
       by.clear(); return G;
     }

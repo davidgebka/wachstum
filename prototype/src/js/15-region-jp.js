@@ -170,6 +170,7 @@ REGDEF.jp = (S) => ({
     seide: { rasse: 'Seidenraupen (お蚕さま)', t: 'O-kaiko-sama, „ehrwürdige Raupen“: Auf vielen Höfen in Tōhoku lebten sie bis in die 80er unter dem Dach. Nachts hört man sie fressen, es klingt wie Regen.' },
     huhn: { rasse: 'Hinai-Hühner (比内鶏)', t: 'Das Hinai-Huhn stammt aus Akita im Norden von Tōhoku: rotbraun mit schwarzem Schwanz und robust im Winter. Es legt etwas weniger als andere Rassen.', farben: [['bronze', 'terrakotta', 'ocker', 'tinte']], ei: 'lehm', stall: 'brett', zaun: 'bambus', feind: 'ein Marderhund', namen: ['Hana', 'Kiku', 'Ume', 'Fuku', 'Momo', 'Haru', 'Koto', 'Suzu'], leg: 0.85 }
   },
+  patina: { moos: 1.1, flechte: 0.45 }, // Moos und Flechten mit den Jahren (29z-alter.js)
   wildnis: { n: 'Waldrand (里山)', t: 'Hier darf der Wald ein Stück herüberkommen: Farn und Moos, im Herbst Chinaschilf und rote Spinnenlilien.', wo: 'am wilden Waldrand', p: [
     { b: 'matte', c: ['blattgruen', 'maigruen'], h: 0.06, n: 5 }, { b: 'farn', c: ['waldgruen', 'blattgruen'], h: 0.34, n: 3.2 }, { b: 'gras', c: ['blattgruen', 'papier'], h: 0.75, n: 3.4, bl: [245, 320] }, { b: 'stern', c: ['waldgruen', 'zinnober'], h: 0.4, n: 2.2, bl: [258, 280] },
     { b: 'stein', c: ['schiefer', 'schiefer'], h: 0.12, n: 1 }, { b: 'busch', c: ['blattgruen', 'altrosa'], h: 0.95, n: 0.3, ab: 4, bl: [225, 275] }

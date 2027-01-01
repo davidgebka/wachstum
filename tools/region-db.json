@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.171.1",
-    "generatedAt": "2027-01-01T21:52:52.936Z",
+    "version": "0.172",
+    "generatedAt": "2027-01-01T22:52:15.359Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -848,6 +848,108 @@
             "Paula"
           ]
         }
+      },
+      "patina": {
+        "moos": 0.8,
+        "flechte": 0.5
+      },
+      "wildnis": {
+        "n": "Wilde Ecke",
+        "t": "Ein Stück Wiese, das niemand mäht. Erst kommen Margeriten und Brennnesseln, später ein Holunder.",
+        "wo": "in der wilden Ecke",
+        "p": [
+          {
+            "b": "gras",
+            "c": [
+              "blattgruen",
+              "stroh"
+            ],
+            "h": 0.34,
+            "n": 13,
+            "bl": [
+              150,
+              260
+            ]
+          },
+          {
+            "b": "korb",
+            "c": [
+              "waldgruen",
+              "papier",
+              "ocker"
+            ],
+            "h": 0.36,
+            "n": 2.2,
+            "bl": [
+              140,
+              215
+            ]
+          },
+          {
+            "b": "korb",
+            "c": [
+              "blattgruen",
+              "altrosa",
+              "zinnober"
+            ],
+            "h": 0.42,
+            "n": 1.4,
+            "bl": [
+              165,
+              265
+            ]
+          },
+          {
+            "b": "dolde",
+            "c": [
+              "blattgruen",
+              "papier"
+            ],
+            "h": 0.62,
+            "n": 1.5,
+            "bl": [
+              165,
+              255
+            ]
+          },
+          {
+            "b": "kerze",
+            "c": [
+              "waldgruen",
+              "oliv"
+            ],
+            "h": 0.6,
+            "n": 2.4,
+            "ab": 1,
+            "bl": [
+              180,
+              280
+            ]
+          },
+          {
+            "b": "holz",
+            "c": [
+              "dunkelholz",
+              "lehm"
+            ],
+            "h": 0.06,
+            "n": 0.16
+          },
+          {
+            "b": "busch",
+            "c": [
+              "waldgruen",
+              "papier"
+            ],
+            "h": 1.3,
+            "n": 0.22,
+            "ab": 4,
+            "bl": [
+              145,
+              175
+            ]
+          }
+        ]
       },
       "wege": [
         {
@@ -2828,6 +2930,49 @@
         ]
       },
       "nbPause": 27,
+      "haendler": {
+        "n": "Resi mit dem Lastenrad",
+        "bild": "rad",
+        "t": "Resi fährt mit dem Lastenrad von Garten zu Garten und tauscht, was die einen übrig haben und die anderen suchen.",
+        "say": [
+          "Grüß Gott! Magst was tauschen?",
+          "Schau ruhig nei in mei Kischt.",
+          "Heut han i was Bsonders dabei."
+        ],
+        "chr": {
+          "skin": 1,
+          "hair": 2,
+          "hairC": 2,
+          "topArt": "hemd",
+          "top": 3,
+          "pants": "hose",
+          "pantsC": 1
+        }
+      },
+      "zug": {
+        "n": "Kraniche",
+        "t": "Viele fliegen inzwischen über Oberschwaben und Bayern. Man hört ihr Trompeten, lange bevor man sie sieht.",
+        "w": [
+          [
+            44,
+            62,
+            1
+          ],
+          [
+            290,
+            314
+          ]
+        ],
+        "farben": [
+          "schiefer",
+          "sand",
+          "tinte"
+        ],
+        "kopf": "zinnober",
+        "hals": 12,
+        "beine": true,
+        "g": 0.9
+      },
       "nachbarn": [
         {
           "id": "helga",
@@ -4384,6 +4529,86 @@
             "Casanova"
           ]
         }
+      },
+      "patina": {
+        "moos": 1.2,
+        "flechte": 0.9
+      },
+      "wildnis": {
+        "n": "Moosbuckel (þúfur)",
+        "t": "Ein Stück Hof, auf dem keine Schafe weiden. Moos, Thymian und Wollgras kommen zuerst, dann Engelwurz und eine krumme Birke.",
+        "wo": "zwischen den Moosbuckeln",
+        "p": [
+          {
+            "b": "matte",
+            "c": [
+              "maigruen",
+              "maigruen"
+            ],
+            "h": 0.17,
+            "n": 5
+          },
+          {
+            "b": "matte",
+            "c": [
+              "oliv",
+              "altrosa"
+            ],
+            "h": 0.1,
+            "n": 3.4,
+            "bl": [
+              165,
+              215
+            ]
+          },
+          {
+            "b": "stein",
+            "c": [
+              "kohle",
+              "schiefer"
+            ],
+            "h": 0.14,
+            "n": 1.3
+          },
+          {
+            "b": "korb",
+            "c": [
+              "oliv",
+              "schnee",
+              "schnee"
+            ],
+            "h": 0.3,
+            "n": 2,
+            "bl": [
+              165,
+              220
+            ]
+          },
+          {
+            "b": "dolde",
+            "c": [
+              "blattgruen",
+              "papier"
+            ],
+            "h": 0.95,
+            "n": 0.8,
+            "ab": 2,
+            "bl": [
+              175,
+              225
+            ]
+          },
+          {
+            "b": "busch",
+            "c": [
+              "blattgruen",
+              "maigruen"
+            ],
+            "h": 1,
+            "n": 0.24,
+            "ab": 4
+          }
+        ]
       },
       "wege": [
         {
@@ -6763,6 +6988,49 @@
         ]
       },
       "nbPause": 27,
+      "haendler": {
+        "n": "Die Händlerin vom Flohmarkt",
+        "bild": "karren",
+        "t": "Was auf dem Flohmarkt übrig blieb, bringt sie mit dem Karren vorbei. Am liebsten nimmt sie dafür etwas Frisches aus dem Glashaus.",
+        "say": [
+          "Góðan daginn! Viltu skipta?",
+          "Kíktu bara í vagninn.",
+          "Ég tek gjarnan grænmeti."
+        ],
+        "chr": {
+          "skin": 0,
+          "hair": 2,
+          "hairC": 1,
+          "topArt": "hemd",
+          "top": 2,
+          "pants": "hose",
+          "pantsC": 1
+        }
+      },
+      "zug": {
+        "n": "Kurzschnabelgänse (heiðagæsir)",
+        "t": "Sie brüten im Hochland und verbringen den Winter auf den Britischen Inseln.",
+        "w": [
+          [
+            94,
+            114,
+            1
+          ],
+          [
+            265,
+            280
+          ]
+        ],
+        "farben": [
+          "schiefer",
+          "bronze",
+          "kohle"
+        ],
+        "kopf": "dunkelholz",
+        "hals": 7,
+        "schnabel": 2.4,
+        "g": 0.72
+      },
       "nachbarn": [
         {
           "id": "sigridur",
@@ -9018,6 +9286,84 @@
           ],
           "leg": 0.85
         }
+      },
+      "patina": {
+        "moos": 1.1,
+        "flechte": 0.45
+      },
+      "wildnis": {
+        "n": "Waldrand (里山)",
+        "t": "Hier darf der Wald ein Stück herüberkommen: Farn und Moos, im Herbst Chinaschilf und rote Spinnenlilien.",
+        "wo": "am wilden Waldrand",
+        "p": [
+          {
+            "b": "matte",
+            "c": [
+              "blattgruen",
+              "maigruen"
+            ],
+            "h": 0.06,
+            "n": 5
+          },
+          {
+            "b": "farn",
+            "c": [
+              "waldgruen",
+              "blattgruen"
+            ],
+            "h": 0.34,
+            "n": 3.2
+          },
+          {
+            "b": "gras",
+            "c": [
+              "blattgruen",
+              "papier"
+            ],
+            "h": 0.75,
+            "n": 3.4,
+            "bl": [
+              245,
+              320
+            ]
+          },
+          {
+            "b": "stern",
+            "c": [
+              "waldgruen",
+              "zinnober"
+            ],
+            "h": 0.4,
+            "n": 2.2,
+            "bl": [
+              258,
+              280
+            ]
+          },
+          {
+            "b": "stein",
+            "c": [
+              "schiefer",
+              "schiefer"
+            ],
+            "h": 0.12,
+            "n": 1
+          },
+          {
+            "b": "busch",
+            "c": [
+              "blattgruen",
+              "altrosa"
+            ],
+            "h": 0.95,
+            "n": 0.3,
+            "ab": 4,
+            "bl": [
+              225,
+              275
+            ]
+          }
+        ]
       },
       "wege": [
         {
@@ -11458,6 +11804,48 @@
         ]
       },
       "nbPause": 27,
+      "haendler": {
+        "n": "Der Händler mit dem kleinen Laster",
+        "bild": "laster",
+        "t": "Mit seinem Kleinlaster (軽トラ, kei-tora) fährt er über die Feldwege von Dorf zu Dorf. Hinten liegt, was er unterwegs eingetauscht hat, und frisches Gemüse nimmt er immer gern.",
+        "say": [
+          "こんにちは。何か取り替えませんか？",
+          "どうぞ、荷台を見ていってください。",
+          "いい種が入っていますよ。"
+        ],
+        "chr": {
+          "skin": 1,
+          "hair": 0,
+          "hairC": 4,
+          "topArt": "hemd",
+          "top": 1,
+          "pants": "hose",
+          "pantsC": 2,
+          "hat": "kappe"
+        }
+      },
+      "zug": {
+        "n": "Singschwäne (白鳥)",
+        "t": "Sie überwintern auf den Flüssen und Teichen von Tōhoku und fliegen im Frühling zurück in den Norden.",
+        "w": [
+          [
+            66,
+            84,
+            1
+          ],
+          [
+            288,
+            308
+          ]
+        ],
+        "farben": [
+          "papier",
+          "papier",
+          "papier"
+        ],
+        "hals": 15,
+        "g": 0.95
+      },
       "nachbarn": [
         {
           "id": "sato",
@@ -13588,6 +13976,102 @@
             "Teresa"
           ]
         }
+      },
+      "patina": {
+        "moos": 0.3,
+        "flechte": 1
+      },
+      "wildnis": {
+        "n": "Mauerfugen",
+        "t": "Ein Haufen loser Mauersteine. Zwischen ihnen siedeln Spornblume und Fenchel, später eine Zistrose.",
+        "wo": "zwischen den Steinen",
+        "p": [
+          {
+            "b": "stein",
+            "c": [
+              "sand",
+              "schiefer"
+            ],
+            "h": 0.13,
+            "n": 9
+          },
+          {
+            "b": "stein",
+            "c": [
+              "schiefer",
+              "sand"
+            ],
+            "h": 0.24,
+            "n": 1.2
+          },
+          {
+            "b": "gras",
+            "c": [
+              "oliv",
+              "stroh"
+            ],
+            "h": 0.28,
+            "n": 5,
+            "bl": [
+              110,
+              200
+            ]
+          },
+          {
+            "b": "kerze",
+            "c": [
+              "maigruen",
+              "zinnober"
+            ],
+            "h": 0.42,
+            "n": 3,
+            "bl": [
+              105,
+              260
+            ]
+          },
+          {
+            "b": "matte",
+            "c": [
+              "oliv",
+              "altrosa"
+            ],
+            "h": 0.09,
+            "n": 2.5,
+            "bl": [
+              110,
+              165
+            ]
+          },
+          {
+            "b": "dolde",
+            "c": [
+              "oliv",
+              "ocker"
+            ],
+            "h": 0.95,
+            "n": 0.9,
+            "ab": 1,
+            "bl": [
+              190,
+              265
+            ]
+          },
+          {
+            "b": "busch",
+            "c": [
+              "oliv",
+              "kirschbluete"
+            ],
+            "h": 0.8,
+            "n": 0.3,
+            "ab": 4,
+            "bl": [
+              105,
+              155
+            ]
+          }
+        ]
       },
       "wege": [
         {
@@ -15960,6 +16444,50 @@
         ]
       },
       "nbPause": 27,
+      "haendler": {
+        "n": "Der Ambulante",
+        "bild": "karren",
+        "t": "Seine Ape steht unten an der Straße, das letzte Stück schiebt er den Karren. Er tauscht Samen und Hausrat gegen Gemüse.",
+        "say": [
+          "Buongiorno! Facciamo uno scambio?",
+          "Guardi pure, guardare non costa niente.",
+          "Semi buoni, roba di casa!"
+        ],
+        "chr": {
+          "skin": 2,
+          "hair": 0,
+          "hairC": 4,
+          "topArt": "hemd",
+          "top": 2,
+          "pants": "hose",
+          "pantsC": 2,
+          "hat": "basken"
+        }
+      },
+      "zug": {
+        "n": "Kraniche (gru)",
+        "t": "Sie kommen übers Meer oder ziehen darauf zu. An guten Tagen zählt man hier Tausende.",
+        "w": [
+          [
+            56,
+            74,
+            1
+          ],
+          [
+            298,
+            322
+          ]
+        ],
+        "farben": [
+          "schiefer",
+          "sand",
+          "tinte"
+        ],
+        "kopf": "zinnober",
+        "hals": 12,
+        "beine": true,
+        "g": 0.9
+      },
       "nachbarn": [
         {
           "id": "lina",
@@ -18030,6 +18558,107 @@
             "Queenie"
           ]
         }
+      },
+      "patina": {
+        "moos": 0.55,
+        "flechte": 0.5
+      },
+      "wildnis": {
+        "n": "Ein Stück Brache",
+        "t": "Wie die leeren Grundstücke nebenan: Wegwarte und Seidenpflanze zwischen alten Ziegeln, im Herbst Goldrute und Astern.",
+        "wo": "auf der Brache",
+        "p": [
+          {
+            "b": "stein",
+            "c": [
+              "terrakotta",
+              "schiefer"
+            ],
+            "h": 0.1,
+            "n": 2.6
+          },
+          {
+            "b": "gras",
+            "c": [
+              "oliv",
+              "stroh"
+            ],
+            "h": 0.34,
+            "n": 8,
+            "bl": [
+              160,
+              280
+            ]
+          },
+          {
+            "b": "korb",
+            "c": [
+              "oliv",
+              "schieferblau",
+              "papier"
+            ],
+            "h": 0.5,
+            "n": 1.8,
+            "bl": [
+              180,
+              275
+            ]
+          },
+          {
+            "b": "dolde",
+            "c": [
+              "blattgruen",
+              "altrosa"
+            ],
+            "h": 0.66,
+            "n": 1.3,
+            "bl": [
+              165,
+              220
+            ]
+          },
+          {
+            "b": "kerze",
+            "c": [
+              "waldgruen",
+              "ocker"
+            ],
+            "h": 0.72,
+            "n": 2.2,
+            "bl": [
+              225,
+              290
+            ]
+          },
+          {
+            "b": "korb",
+            "c": [
+              "waldgruen",
+              "altrosa",
+              "ocker"
+            ],
+            "h": 0.45,
+            "n": 1.4,
+            "bl": [
+              245,
+              300
+            ]
+          },
+          {
+            "b": "busch",
+            "c": [
+              "waldgruen",
+              "zinnober"
+            ],
+            "h": 1.2,
+            "n": 0.22,
+            "ab": 4,
+            "bl": [
+              200,
+              300
+            ]
+          }
+        ]
       },
       "wege": [
         {
@@ -20492,6 +21121,50 @@
         ]
       },
       "nbPause": 9,
+      "haendler": {
+        "n": "Der Mann mit dem Pushcart",
+        "bild": "karren",
+        "t": "Er schiebt seinen Karren durch die Blocks und hat immer etwas dabei, das jemand nicht mehr brauchte.",
+        "say": [
+          "Hey, wanna trade?",
+          "Take a look, looking is free.",
+          "Got some good seeds today!"
+        ],
+        "chr": {
+          "skin": 3,
+          "hair": 0,
+          "hairC": 0,
+          "topArt": "hemd",
+          "top": 3,
+          "pants": "hose",
+          "pantsC": 2,
+          "hat": "basecap"
+        }
+      },
+      "zug": {
+        "n": "Kanadagänse",
+        "t": "New York liegt an der großen Zugstraße entlang der Atlantikküste. Ihr Rufen hört man sogar über dem Verkehr.",
+        "w": [
+          [
+            66,
+            84,
+            1
+          ],
+          [
+            280,
+            310
+          ]
+        ],
+        "farben": [
+          "bronze",
+          "holz",
+          "dunkelholz"
+        ],
+        "kopf": "tinte",
+        "hals": 10,
+        "schnabel": 2.4,
+        "g": 0.78
+      },
       "nachbarn": [
         {
           "id": "rosa",
@@ -22426,6 +23099,108 @@
           ],
           "leg": 0.45
         }
+      },
+      "patina": {
+        "moos": 0.5,
+        "flechte": 0.1
+      },
+      "wildnis": {
+        "n": "Wilde Ecke",
+        "t": "Ein Stück Wiese, das niemand mäht. Erst kommen Margeriten und Brennnesseln, später ein Holunder.",
+        "wo": "in der wilden Ecke",
+        "p": [
+          {
+            "b": "gras",
+            "c": [
+              "blattgruen",
+              "stroh"
+            ],
+            "h": 0.34,
+            "n": 13,
+            "bl": [
+              150,
+              260
+            ]
+          },
+          {
+            "b": "korb",
+            "c": [
+              "waldgruen",
+              "papier",
+              "ocker"
+            ],
+            "h": 0.36,
+            "n": 2.2,
+            "bl": [
+              140,
+              215
+            ]
+          },
+          {
+            "b": "korb",
+            "c": [
+              "blattgruen",
+              "altrosa",
+              "zinnober"
+            ],
+            "h": 0.42,
+            "n": 1.4,
+            "bl": [
+              165,
+              265
+            ]
+          },
+          {
+            "b": "dolde",
+            "c": [
+              "blattgruen",
+              "papier"
+            ],
+            "h": 0.62,
+            "n": 1.5,
+            "bl": [
+              165,
+              255
+            ]
+          },
+          {
+            "b": "kerze",
+            "c": [
+              "waldgruen",
+              "oliv"
+            ],
+            "h": 0.6,
+            "n": 2.4,
+            "ab": 1,
+            "bl": [
+              180,
+              280
+            ]
+          },
+          {
+            "b": "holz",
+            "c": [
+              "dunkelholz",
+              "lehm"
+            ],
+            "h": 0.06,
+            "n": 0.16
+          },
+          {
+            "b": "busch",
+            "c": [
+              "waldgruen",
+              "papier"
+            ],
+            "h": 1.3,
+            "n": 0.22,
+            "ab": 4,
+            "bl": [
+              145,
+              175
+            ]
+          }
+        ]
       },
       "wege": [
         {
@@ -26032,6 +26807,85 @@
           ]
         }
       },
+      "patina": {
+        "moos": 0.7,
+        "flechte": 0.5
+      },
+      "wildnis": {
+        "n": "Uferstreifen",
+        "t": "Ein Streifen, der dem See gehört: Rohr und Gräser, in der Regenzeit wilde Cosmeen und rote Dahlien.",
+        "wo": "im Uferstreifen",
+        "p": [
+          {
+            "b": "rohr",
+            "c": [
+              "waldgruen",
+              "holz"
+            ],
+            "h": 0.95,
+            "n": 3.2,
+            "bl": [
+              150,
+              330
+            ]
+          },
+          {
+            "b": "gras",
+            "c": [
+              "blattgruen",
+              "stroh"
+            ],
+            "h": 0.36,
+            "n": 8,
+            "bl": [
+              200,
+              320
+            ]
+          },
+          {
+            "b": "korb",
+            "c": [
+              "maigruen",
+              "altrosa",
+              "ocker"
+            ],
+            "h": 0.55,
+            "n": 2.2,
+            "bl": [
+              205,
+              310
+            ]
+          },
+          {
+            "b": "korb",
+            "c": [
+              "waldgruen",
+              "zinnober",
+              "ocker"
+            ],
+            "h": 0.48,
+            "n": 1.3,
+            "bl": [
+              190,
+              300
+            ]
+          },
+          {
+            "b": "busch",
+            "c": [
+              "oliv",
+              "ocker"
+            ],
+            "h": 1.1,
+            "n": 0.24,
+            "ab": 3,
+            "bl": [
+              270,
+              345
+            ]
+          }
+        ]
+      },
       "wege": [
         {
           "k": "erde",
@@ -28387,6 +29241,51 @@
         ]
       },
       "nbPause": 9,
+      "haendler": {
+        "n": "Ein Fernhändler (pochtecatl)",
+        "bild": "kiepe",
+        "t": "Er trägt seine Ware auf einem Gestell auf dem Rücken über die Berge und tauscht auf dem Weg zum Markt.",
+        "say": [
+          "Ximopanolti!",
+          "Tianquizco niauh.",
+          "Cualli xinachtli!"
+        ],
+        "chr": {
+          "skin": 3,
+          "hair": 0,
+          "hairC": 0,
+          "topArt": "hemd",
+          "top": 0,
+          "over": "tilma",
+          "overC": 1,
+          "pants": "hose",
+          "pantsC": 0
+        }
+      },
+      "zug": {
+        "n": "Nashornpelikane (atotolin)",
+        "t": "Atotolin galt als Anführer aller Wasservögel auf dem See.",
+        "w": [
+          [
+            62,
+            80,
+            1
+          ],
+          [
+            305,
+            325
+          ]
+        ],
+        "farben": [
+          "papier",
+          "papier",
+          "tinte"
+        ],
+        "hals": 6,
+        "schnabel": 9,
+        "g": 1,
+        "vogel": "nashornpel"
+      },
       "nachbarn": [
         {
           "id": "teyacapan",
@@ -29962,6 +30861,48 @@
             "hl": 12,
             "lager": "bis Januar",
             "note": "klassische Sorte aus dem Nordosten Amerikas"
+          },
+          {
+            "id": "liberty",
+            "n": "Liberty",
+            "bl": 0,
+            "pl": 2,
+            "sf": 0,
+            "sc": 0.05,
+            "alt": 1,
+            "m": 0.15,
+            "h": 142,
+            "hl": 14,
+            "lager": "bis Januar",
+            "note": "aus der Versuchsstation Geneva im Staat New York: bekam dort in 22 Jahren keinen Schorf"
+          },
+          {
+            "id": "newtown",
+            "n": "Newtown Pippin",
+            "bl": 1,
+            "pl": 2,
+            "sf": 0,
+            "sc": 0.55,
+            "alt": 1.1,
+            "m": 0.17,
+            "h": 172,
+            "hl": 14,
+            "lager": "bis März",
+            "note": "seit dem frühen 18. Jahrhundert aus Newtown, heute Queens. Spät reif, wird im Lager erst richtig gut"
+          },
+          {
+            "id": "tsugaru",
+            "n": "Tsugaru (つがる)",
+            "bl": 0,
+            "pl": 2,
+            "sf": 0,
+            "sc": 0.5,
+            "alt": 0.95,
+            "m": 0.19,
+            "h": 124,
+            "hl": 12,
+            "lager": "bis Oktober",
+            "note": "der frühe Apfel aus Aomori: süß und saftig, hält aber nur etwa einen Monat"
           }
         ],
         "unterlagen": [
@@ -30280,6 +31221,34 @@
             "hl": 12,
             "lager": "frisch oder eingekocht",
             "note": "sehr robust gegen Monilia, frühe Ernte"
+          },
+          {
+            "id": "safir",
+            "n": "Safir",
+            "bl": 1,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.25,
+            "alt": 0.6,
+            "m": 0.006,
+            "h": 84,
+            "hl": 12,
+            "lager": "frisch oder eingekocht",
+            "note": "als Ersatz für die Schattenmorelle gezüchtet: reift fast so spät, bekommt viel seltener Monilia"
+          },
+          {
+            "id": "traubige",
+            "n": "Ungarische Traubige",
+            "bl": 0,
+            "pl": 2,
+            "sf": 0.6,
+            "sc": 0.2,
+            "alt": 0.6,
+            "m": 0.006,
+            "h": 76,
+            "hl": 12,
+            "lager": "frisch oder als Saft",
+            "note": "reift früh, wenig Spitzendürre. Nur zum Teil selbstfruchtbar, eine zweite Sorte hilft"
           }
         ],
         "unterlagen": [
@@ -30681,6 +31650,20 @@
             "hl": 28,
             "lager": "frisch genießen",
             "note": "kühltolerant, trägt auch in raueren Lagen zuverlässig"
+          },
+          {
+            "id": "gentile",
+            "n": "Gentile Bianco",
+            "bl": -2,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.18,
+            "alt": 0.7,
+            "m": 0.06,
+            "h": 104,
+            "hl": 22,
+            "lager": "frisch genießen",
+            "note": "die helle Feige aus Genua, reift vor der Dottato"
           }
         ],
         "unterlagen": [
@@ -30785,6 +31768,34 @@
             "hl": 50,
             "lager": "lange am Baum",
             "note": "kompakt, etwas milder und kältetoleranter"
+          },
+          {
+            "id": "femminello",
+            "n": "Femminello",
+            "bl": 0,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.45,
+            "alt": 0.35,
+            "m": 0.11,
+            "h": 165,
+            "hl": 95,
+            "lager": "lange am Baum",
+            "note": "blüht und trägt fast das ganze Jahr. Anfällig für die Welkekrankheit Mal secco"
+          },
+          {
+            "id": "monachello",
+            "n": "Monachello",
+            "bl": -4,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.05,
+            "alt": 0.7,
+            "m": 0.1,
+            "h": 158,
+            "hl": 45,
+            "lager": "lange am Baum",
+            "note": "widersteht der Welkekrankheit Mal secco, trägt dafür weniger"
           }
         ],
         "unterlagen": [
@@ -30901,6 +31912,34 @@
             "hl": 28,
             "lager": "nachgereift oder getrocknet",
             "note": "traditionelle Tōhoku-Sorte aus Aizu"
+          },
+          {
+            "id": "jiro",
+            "n": "Jirō (次郎)",
+            "bl": 0,
+            "pl": 2,
+            "sf": 0.9,
+            "sc": 0.18,
+            "alt": 0.8,
+            "m": 0.22,
+            "h": 158,
+            "hl": 24,
+            "lager": "frisch essen",
+            "note": "eckige, süße Kaki, knackig wie ein Apfel, etwas vor der Fuyū reif"
+          },
+          {
+            "id": "saijo",
+            "n": "Saijō (西条)",
+            "bl": 1,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.15,
+            "alt": 0.9,
+            "m": 0.13,
+            "h": 160,
+            "hl": 24,
+            "lager": "getrocknet oder entherbt",
+            "note": "schmal und spitz. Ganz herb, bis man sie trocknet oder entherbt, danach besonders süß"
           }
         ],
         "unterlagen": [
@@ -30988,6 +32027,20 @@
             "hl": 42,
             "lager": "Schale und Saft",
             "note": "kompakter Busch, trägt früh und reichlich"
+          },
+          {
+            "id": "tadanishiki",
+            "n": "Tadanishiki (多田錦)",
+            "bl": 1,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.15,
+            "alt": 0.6,
+            "m": 0.09,
+            "h": 172,
+            "hl": 42,
+            "lager": "Saft und Schale",
+            "note": "fast ohne Kerne, aus Tokushima. Kleiner als die Kitō-Yuzu"
           }
         ],
         "unterlagen": [
@@ -31074,6 +32127,34 @@
             "hl": 20,
             "lager": "Umeboshi oder Sirup",
             "note": "robuste Sorte aus Ostjapan, duftende weiße Vorfrühlingsblüte"
+          },
+          {
+            "id": "bungo",
+            "n": "Bungo (豊後)",
+            "bl": 7,
+            "pl": 2,
+            "sf": 0.08,
+            "sc": 0.3,
+            "alt": 0.85,
+            "m": 0.05,
+            "h": 108,
+            "hl": 18,
+            "lager": "Umeboshi, Sirup oder Wein",
+            "note": "Kreuzung mit der Aprikose: große Früchte, verträgt Kälte und blüht spät. Braucht eine zweite Sorte"
+          },
+          {
+            "id": "koume",
+            "n": "Ryūkyō-Koume (竜峡小梅)",
+            "bl": -3,
+            "pl": 2,
+            "sf": 0.6,
+            "sc": 0.2,
+            "alt": 0.7,
+            "m": 0.005,
+            "h": 80,
+            "hl": 16,
+            "lager": "knackig eingelegt",
+            "note": "winzige Früchte, sehr früh reif"
           }
         ],
         "unterlagen": [
@@ -31250,6 +32331,34 @@
             "hl": 10,
             "lager": "frisch genießen",
             "note": "Weißes Fleisch, um 1870 in Georgia entstanden"
+          },
+          {
+            "id": "reliance",
+            "n": "Reliance",
+            "bl": 0,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.35,
+            "alt": 0.6,
+            "m": 0.11,
+            "h": 100,
+            "hl": 12,
+            "lager": "frisch genießen",
+            "note": "Verträgt besonders harten Frost, reift vor Redhaven. Die Früchte bleiben klein"
+          },
+          {
+            "id": "contender",
+            "n": "Contender",
+            "bl": 3,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.28,
+            "alt": 0.6,
+            "m": 0.15,
+            "h": 122,
+            "hl": 12,
+            "lager": "frisch oder eingekocht",
+            "note": "Blüht später und übersteht Kälte gut, reift etwa drei Wochen nach Reliance"
           }
         ],
         "unterlagen": [
@@ -31337,6 +32446,34 @@
             "hl": 25,
             "lager": "sofort essen",
             "note": "Mild und süß, die Vögel säen sie überall aus"
+          },
+          {
+            "id": "wellington",
+            "n": "Wellington",
+            "bl": 2,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.05,
+            "alt": 0.3,
+            "m": 0.004,
+            "h": 46,
+            "hl": 28,
+            "lager": "sofort essen",
+            "note": "In Geneva im Staat New York geprüft und für gut befunden: lange schwarze Früchte"
+          },
+          {
+            "id": "geraldi",
+            "n": "Geraldi Dwarf",
+            "bl": 1,
+            "pl": 2,
+            "sf": 1,
+            "sc": 0.05,
+            "alt": 0.3,
+            "m": 0.0045,
+            "h": 44,
+            "hl": 28,
+            "lager": "sofort essen",
+            "note": "Wächst gedrungen, große schwarze Früchte mit etwas Säure"
           }
         ],
         "unterlagen": [
@@ -31706,6 +32843,34 @@
             "hl": 45,
             "lager": "ein paar Tage nachreifen lassen",
             "note": "Kleine schwarze Früchte aus dem Hochland, die dünne Schale isst man mit. Sie duftet nach Anis"
+          },
+          {
+            "id": "tlacazol",
+            "n": "Tlacazolahuacatl",
+            "bl": 2,
+            "pl": 2,
+            "sf": 0.6,
+            "sc": 0.1,
+            "alt": 1.3,
+            "m": 0.24,
+            "h": 228,
+            "hl": 40,
+            "lager": "ein paar Tage nachreifen lassen",
+            "note": "Im Florentiner Codex die Sorte mit den großen Früchten"
+          },
+          {
+            "id": "quil",
+            "n": "Quilahuacatl",
+            "bl": -2,
+            "pl": 2,
+            "sf": 0.6,
+            "sc": 0.1,
+            "alt": 1.1,
+            "m": 0.09,
+            "h": 205,
+            "hl": 40,
+            "lager": "ein paar Tage nachreifen lassen",
+            "note": "Klein und grün. Im Florentiner Codex die Avocado der Vornehmen"
           }
         ],
         "unterlagen": [
@@ -31778,6 +32943,34 @@
             "hl": 40,
             "lager": "frisch oder getrocknet",
             "note": "Kleine, fast schwarze Kirschen, reif zu Beginn der Regenzeit"
+          },
+          {
+            "id": "xitoma",
+            "n": "Xitomacapolin",
+            "bl": 3,
+            "pl": 2,
+            "sf": 0.7,
+            "sc": 0.12,
+            "alt": 0.7,
+            "m": 0.006,
+            "h": 110,
+            "hl": 30,
+            "lager": "frisch essen",
+            "note": "Der Name meint eine Kirsche wie eine kleine Tomate. Mehr als der Name ist kaum überliefert"
+          },
+          {
+            "id": "elo",
+            "n": "Elocapolin",
+            "bl": -4,
+            "pl": 2,
+            "sf": 0.7,
+            "sc": 0.1,
+            "alt": 0.6,
+            "m": 0.005,
+            "h": 94,
+            "hl": 34,
+            "lager": "frisch oder getrocknet",
+            "note": "Benannt nach dem frischen Maiskolben. Auch hier blieb vor allem der Name"
           }
         ],
         "unterlagen": [
@@ -45220,7 +46413,7 @@
           "id": "schema",
           "label": "Schema (REGELWERK.md)",
           "status": "ok",
-          "detail": "vollständig"
+          "detail": "offen: wildnis: von Süddeutschland geerbt, braucht einen eigenen Wert, haendler: fehlt, zug: fehlt"
         },
         {
           "id": "ownLook",

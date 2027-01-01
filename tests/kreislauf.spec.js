@@ -39,3 +39,35 @@ test('Wirkung der wilden Ecke: klein und nur zum Guten, ohne sie rechnet der Gar
     expect(o.c, region).toEqual(o.a); ['beet', 'obst'].forEach((k) => { expect(o.b[k], region + ' ' + k).toBeGreaterThanOrEqual(o.a[k]); expect(o.b[k] / o.a[k], region + ' ' + k).toBeLessThan(1.08); });
   });
 });
+// so tun, als hätte der Garten schon Jahre hinter sich
+const ALT = (jahre) => `st.t0 = [st.year - ${jahre}, Math.floor(st.day)]; st.pflege = null;`;
+test('Langes Gedächtnis: erste Spuren im zweiten Jahr, voll ab dem zehnten, neue Dinge fangen neu an und gepflegte wieder von vorn', () => {
+  REGIONEN.forEach((region) => {
+    const r = rechner({ region, startgarten: true }), o = E(r, `const k = (j) => { st.t0 = [st.year - j, Math.floor(st.day)]; st.pflege = null; pflegeMerk(); return altK('wege', 'moos'); }, K = [0, 1, 4, 9, 20].map(k); ${ALT(12)} pflegeMerk(); const z = 'beet:' + BEDS[0].id, alt = altK(z, 'holz'); CMD.dekoAdd('holzbank', 0, 0); const neu = 'deko:' + GARD.deko[GARD.deko.length - 1].id; pflegeMerk(); const frisch = altK(neu, 'holz'); st.pflege[z] = [st.pflege[z][0], jetztNr()]; const moos = altK(z, 'moos'), holz = altK(z, 'holz'); save(); return { K, alt, frisch, moos, holz, n: Object.keys(st.pflege).length }`);
+    expect(o.K[0], region).toBe(0); expect(o.K[1], region).toBeGreaterThan(0); expect(o.K[1], region).toBeLessThan(0.3); expect(o.K[2], region).toBeGreaterThan(0.5); expect(o.K.slice(3), region).toEqual([1, 1]);
+    expect(o, region).toMatchObject({ alt: 1, frisch: 0, moos: 0, holz: 1 });
+    expect(E(r.neuLaden(), "return { n: Object.keys(st.pflege).length, moos: altK('beet:' + BEDS[0].id, 'moos'), holz: altK('beet:' + BEDS[0].id, 'holz') }"), region).toEqual({ n: o.n, moos: 0, holz: 1 });
+  });
+});
+test('Langes Gedächtnis: Alter und dunkler Boden ändern keine Zahl, Kompostjahre zählen einzeln', () => {
+  REGIONEN.forEach((region) => {
+    const r = rechner({ region, startgarten: true }), o = E(r, `const ern = () => { runSim(); return JSON.stringify([cells.map((c) => c.ys), GARD.trees.map((t) => TSIM[t.id].kg), Array.from(SIM.tank)]); }, a = ern(); ${ALT(15)} pflegeMerk(); const b = ern(), B = BEDS[0], H = [humusK(B)]; [1, 2, 3, 3].forEach((j) => { ACTS.push({ t: 'comp', b: B.id, d: 90, y: st.year - j }); H.push(humusJahre(B)); }); return { gleich: a === b, H }`);
+    expect(o.gleich, region).toBe(true); expect(o.H[4], region).toBe(o.H[3]); expect(o.H[3], region).toBe(o.H[1] + 2);
+  });
+});
+for (const region of REGIONEN) {
+  test('Langes Gedächtnis: ein alter Garten zeigt Moos, silbernes Holz und ausgetretene Wege, und beides lässt sich auffrischen (' + region + ')', async ({ page }) => {
+    await mitE(page); await inRegion(page, region); const log = await openCozy(page, { startgarten: true, blatt: false }); const z = (x) => page.evaluate((q) => window.__E(q), x);
+    await z(`st.speed = 0; ${ALT(12)} st.meadow = null; MEAD.key = ''; MEAD.altS = 0; alterTag = null; GARD.trees.forEach((t) => { t.s.age = 30; }); meadowBuild(); refresh(true)`);
+    const LES = `(() => { const Z = alterZiele(), moos = Z.reduce((a, [, GG]) => a + GG.reduce((q, G) => q + G.children.filter((c) => c.userData.alt).reduce((s, c) => s + c.count, 0), 0), 0), W = { h: 0, m: 0 }; new Set(Z.map((q) => q[0])).forEach((k) => { const w = pflegeWas(k); W.h += w.holz ? 1 : 0; W.m += w.moos ? 1 : 0; }); return { moos, W, pfad: MEAD.alt ? Array.from(MEAD.alt).filter((v) => v > 0.3).length : -1 }; })()`;
+    await expect.poll(async () => (await z(LES)).moos).toBeGreaterThan(20); const o = await z(LES); expect(o.W.h).toBeGreaterThan(0); expect(o.W.m).toBeGreaterThan(0); if (o.pfad >= 0) expect(o.pfad).toBeGreaterThan(10);
+    await expect.poll(() => z("GARD.trees.every((t) => OBST[t.art].staude || t.s.age < HOEHLE || !TREES3[t.id] || TREES3[t.id].g.children.some((c) => c.isInstancedMesh && c.geometry === moosGeo))")).toBe(true);
+    // ein Stück mit beidem über die Knöpfe im Menü auffrischen
+    const k = await z("['shed', 'tonne', 'heap', 'mauern', 'alterHaus', 'alterRandN', 'alterRandS'].find((k) => pflegeActs(k).length)"); expect(k).toBeTruthy();
+    for (let i = 0; i < 2; i++) { const a = await z(`(pflegeActs('${k}')[0] || [])[0] || ''`); if (!a) break; await z(`objOpen('${k}', { shed: shedG, tonne: barrel, heap, mauern: mauerG, alterHaus: houseG }['${k}'] || EDGE3['${k}'.slice(-1)])`); await page.locator('#objMenu [data-o="' + a + '"]').click(); await expect.poll(() => z(`pflegeActs('${k}').some((q) => q[0] === '${a}')`)).toBe(false); }
+    expect(await z('pondErr + lifeErr')).toBe(0); expect(log).toEqual([]);
+  });
+}
+test('Alter Baum ohne Nistkasten: Meisen brüten in der Höhle', () => {
+  const r = rechner({ region: 'sued', startgarten: true }), o = E(r, "delete GARD.nest; const t = GARD.trees[0]; t.s.age = 12; const jung = meiseDa(); t.s.age = 30; return { jung, alt: meiseDa(), rechnet: titsOn() }"); expect(o).toEqual({ jung: false, alt: true, rechnet: false });
+});

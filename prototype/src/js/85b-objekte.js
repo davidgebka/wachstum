@@ -73,6 +73,7 @@ const objRender = () => {
   if (!objAt) { objClose(); return; }
   if (st.watch) { schauRender(); return; }
   const df = objDef(objAt.k); if (!df) { objClose(); return; }
+  df.a = (df.a || []).concat(pflegeActs(objAt.k)); // Moos abbürsten, Holz neu streichen (85zh-alter.js)
   const d = Math.floor(st.day), ts = objTasks(objAt.k, d);
   const HEAD_LBL = ['Drehen', 'Verschieben', 'Station verschieben'];
   const headActs = df.a.filter((r) => r[0] !== '_h' && HEAD_LBL.includes(r[1]) && r[2] !== false);

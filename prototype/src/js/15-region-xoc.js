@@ -13,6 +13,7 @@ REGDEF.xoc = (S) => ({
       kakao: { n: 'Kakao', preis: 12, t: 'Bohnen von weit im Süden. Schaumig geschlagen ein Getränk für besondere Tage, und Kleingeld auf dem Markt.', frei: [] }
     },
     stufen: [[10, 'Das erste volle Boot', 'Am Kanal spricht sich herum, was hier wächst.'], [40, 'Ein fester Platz auf dem Markt', 'Wer Chili will, fragt jetzt nach dir.'], [100, 'Körbe für das ganze Viertel', 'Aus deinem Garten essen viele Familien.'], [220, 'Der Garten, den alle kennen', 'Wenn dein Boot kommt, machen die anderen Platz.']] },
+  patina: { moos: 0.7, flechte: 0.5 }, // Moos und Flechten mit den Jahren (29z-alter.js)
   wildnis: { n: 'Uferstreifen', t: 'Ein Streifen, der dem See gehört: Rohr und Gräser, in der Regenzeit wilde Cosmeen und rote Dahlien.', wo: 'im Uferstreifen', p: [
     { b: 'rohr', c: ['waldgruen', 'holz'], h: 0.95, n: 3.2, bl: [150, 330] }, { b: 'gras', c: ['blattgruen', 'stroh'], h: 0.36, n: 8, bl: [200, 320] }, { b: 'korb', c: ['maigruen', 'altrosa', 'ocker'], h: 0.55, n: 2.2, bl: [205, 310] }, { b: 'korb', c: ['waldgruen', 'zinnober', 'ocker'], h: 0.48, n: 1.3, bl: [190, 300] },
     { b: 'busch', c: ['oliv', 'ocker'], h: 1.1, n: 0.24, ab: 3, bl: [270, 345] }

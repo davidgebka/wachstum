@@ -244,16 +244,16 @@ const umgBahnBuild = () => {
     const h = 0.72, nP = Math.max(2, Math.round(len / 1.6));
     for (let i = 0; i <= nP; i++) {
       const u = len * i / nP, px = ax + ux * u, pz = az + uz * u;
-      T.kasten(0.075, h + 0.08, 0.075, F.holz, px, h / 2 + 0.04, pz, 0, ang, 0);
-      T.kasten(0.095, 0.03, 0.095, F.holz, px, h + 0.095, pz, 0, ang, 0);
+      T.kasten(0.075, h + 0.08, 0.075, ZAUNH, px, h / 2 + 0.04, pz, 0, ang, 0);
+      T.kasten(0.095, 0.03, 0.095, ZAUNH, px, h + 0.095, pz, 0, ang, 0);
     }
-    [0.2, 0.56].forEach((y) => T.kasten(len, 0.05, 0.035, F.holz, (ax + bx) / 2, y, (az + bz) / 2, 0, ang, 0));
+    [0.2, 0.56].forEach((y) => T.kasten(len, 0.05, 0.035, ZAUNH, (ax + bx) / 2, y, (az + bz) / 2, 0, ang, 0));
     const pSp = 0.24, nS = Math.floor(len / pSp);
     for (let i = 0; i <= nS; i++) {
       const u = i * pSp + (len - nS * pSp) / 2;
       if (u <= 0.08 || u >= len - 0.08) continue;
       [0.48, -0.48].forEach((azR) =>
-        T.kasten(0.042, h * 1.06, 0.02, F.holz, ax + ux * u, h * 0.5, az + uz * u, 0, ang, azR)
+        T.kasten(0.042, h * 1.06, 0.02, ZAUNH, ax + ux * u, h * 0.5, az + uz * u, 0, ang, azR)
       );
     }
   };

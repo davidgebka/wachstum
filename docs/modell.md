@@ -111,6 +111,9 @@ Gemessen mit dem Startgarten jeder Region, 17,6 m² nach drei Jahren: Beete +0,4
 Vorbild: Blühstreifen stärken die Schädlingsbekämpfung auf dem Feld daneben im Mittel um 16 %, beim Ertrag schwanken die Studien stark ([Albrecht u. a. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7540530)). Die Größen oben sind daraus vorsichtig geschätzt. Was in eine wilde Ecke gehört: [NABU](https://www.nabu.de/aktiv-werden/naturnah-gaertnern/tiere-im-garten/insektenfreundlicher-garten).
 Die Liste der Bewohner (wer zieht wo ein) rechnet nichts. Was Nistkasten, Igel und Teich bewirken, steht bei ihnen. Auch eine Meise in Hecke oder Baumhöhle ist nur zu sehen.
 
+### Langes Gedächtnis (`29z-alter.js`, `59e-alter-bild.js`, `85zh-alter.js`)
+Nur Bild, keine Rechnung: Moos, silbernes Holz, ausgetretene Wege, dunkler Boden, dicke Stämme. Die Stärke folgt dem Alter seit Gartenbeginn oder seit der letzten Pflege: 0 bis zu einem halben Jahr, 12 % nach einem, 60 % nach vier, 100 % nach neun Jahren. Wie gern Moos und Flechten wachsen, steht im Paket (`patina`), geschätzt nach dem Klima. Boden zählt die Jahre, in denen ein Beet Kompost oder eine Decke bekam. Alte Spielstände wissen nicht, wo jemand ging: Sie bekommen Pfade von der Hütte zu den Beeten angerechnet.
+
 ### Samen, Jungpflanze oder veredelt (`28k-herkunft.js`)
 Kulturen mit Vorkultur merken sich, woher die Pflanze kommt (`hk`). Ohne Angabe, also in alten Spielständen, rechnen sie wie früher. Geld gibt es im Spiel nicht; der Preis steht nur im Vergleich.
 
