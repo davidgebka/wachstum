@@ -11,13 +11,13 @@ const mauerBild = () => {
       if (i === S.length && typeof rrectN === 'function') {
         const rr = Math.min(1.05, tief - 0.05), sh = rrectN(w, tief, rr);
         const geo = new THREE.ExtrudeGeometry(sh, { depth: y + 0.14, bevelEnabled: false, curveSegments: 10 });
-        const tm = new THREE.Mesh(geo, matFarbe(frei ? F.lehm : F.oliv));
+        const tm = new THREE.Mesh(geo, matFarbe('wiese'));
         tm.rotation.x = Math.PI / 2;
         tm.position.set(0, y, z - tief / 2);
         tm.castShadow = true; tm.receiveShadow = true;
         mauerG.add(tm);
       } else {
-        T.kasten(w, y + 0.14, tief, frei ? F.lehm : F.oliv, 0, (y - 0.14) / 2, z - tief / 2);
+        T.kasten(w, y + 0.14, tief, 'wiese', 0, (y - 0.14) / 2, z - tief / 2);
       }
       if (frei) hangPflanzen(T, i, w, y, z - tief / 2, r); else for (let k = 0; k < w * (i === S.length ? 2.2 : 2.6); k++) { const h = 0.16 + r() * 0.3, g = new THREE.IcosahedronGeometry(h, 0); g.scale(1.25, 0.8, 1); T.geo(g, [F.waldgruen, F.oliv, F.waldgruen + '|1.15'][k % 3], (r() - 0.5) * (w - 0.5), y + h * 0.5, z - 0.3 - r() * (tief - 0.6), r(), r() * 3, 0); } }
     z -= tief; if (i === S.length) break;

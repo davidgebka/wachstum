@@ -23,20 +23,18 @@ REGDEF.is = (S) => ({
   labels: { tank: 'Regentank', tankPl: 'Regentanks', tankCrack: ' Der Tank hat einen Riss.', tank2Add: 'Zweiten Tank aufstellen', tank2Del: 'Zweiten Tank abbauen' },
   // Startgarten: Mittelgang von West nach Ost, vier Beete, Banane und Feige am Ostende, südlich die Tür zum Hof
   g0: () => ({
-    name: 'Gróðurhúsið', loc: 'hveragerdi', lawn: { w: 14, d: 11.2 },
-    trees: [Object.assign(banane0(), { x: 5.3, z: -4.1 }), Object.assign(feigeis0(), { x: 5.4, z: 0.4 })],
-    shed: { x: -6.1, z: -4.9, kit: { size: 'klein', wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.schnee, roof: TOPF.zinnober, door: TOPF.schieferblau, frame: TOPF.schnee }, solar: 0 } },
-    heap: { x: -6.2, z: 1 }, tankAt: { x: -6.2, z: 0.1 },
-    paths: [[0, -1.8, 13.6, 0.8], [-4.8, 0.4, 0.7, 3.6]],
+    name: 'Gróðurhúsið', loc: 'hveragerdi', lawn: { w: 14, d: 14.4 }, hofTief: 6.4,
+    trees: [Object.assign(banane0(), { x: 5.3, z: -5.7 }), Object.assign(feigeis0(), { x: 5.4, z: -1.2 })],
+    shed: { x: -6.1, z: -6.5, kit: { size: 'klein', wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.schnee, roof: TOPF.zinnober, door: TOPF.schieferblau, frame: TOPF.schnee }, solar: 0 } },
+    heap: { x: -6.2, z: -0.6 }, tankAt: { x: -6.2, z: -1.5 },
+    paths: [[0, -3.4, 13.6, 0.8], [-4.8, -1.2, 0.7, 3.6]],
     beds: [
-      { id: 'I', name: 'Tómatar & basilíka', x: -2.5, z: -3.6, type: 'boden', border: 'holz', h: 0.2, wc: 58, n0: 9, minr: 0.08, rows: ['T.b.T.b.', '..b...b.', 'b.T.b.T.', '..b...b.'] },
-      { id: 'II', name: 'Salat & kryddjurtir', x: 1.5, z: -3.6, type: 'boden', border: 'holz', h: 0.2, wc: 56, n0: 8, minr: 0.08, rows: ['SS.SS.cc', 'SS.SS.cc', 'JJ.DD.mm', 'JJ.DD.mm'] },
-      { id: 'III', name: 'Rófur & kartöflur', x: -2.5, z: 0.1, type: 'boden', border: 'holz', h: 0.2, wc: 60, n0: 9, minr: 0.08, rows: ['P.P.óó.á', '....óó..', 'P.P.CC.á', '....CC..'] },
-      { id: 'IV', name: 'Jarðarber & eldpipar', x: 1.5, z: 0.1, type: 'boden', border: 'holz', h: 0.2, wc: 56, n0: 9, minr: 0.08, rows: ['RR.RR.é.', 'RR.RR...', '......é.', 'ú.ú.....'] }
+      { id: 'I', name: 'Tómatar & basilíka', x: -2.5, z: -5.2, type: 'boden', border: 'holz', h: 0.2, wc: 58, n0: 9, minr: 0.08, rows: ['T.b.T.b.', '..b...b.', 'b.T.b.T.', '..b...b.'] },
+      { id: 'II', name: 'Salat & kryddjurtir', x: 1.5, z: -5.2, type: 'boden', border: 'holz', h: 0.2, wc: 56, n0: 8, minr: 0.08, rows: ['SS.SS.cc', 'SS.SS.cc', 'JJ.DD.mm', 'JJ.DD.mm'] },
+      { id: 'III', name: 'Rófur & kartöflur', x: -2.5, z: -1.5, type: 'boden', border: 'holz', h: 0.2, wc: 60, n0: 9, minr: 0.08, rows: ['P.P.óó.á', '....óó..', 'P.P.CC.á', '....CC..'] },
+      { id: 'IV', name: 'Jarðarber & eldpipar', x: 1.5, z: -1.5, type: 'boden', border: 'holz', h: 0.2, wc: 56, n0: 9, minr: 0.08, rows: ['RR.RR.é.', 'RR.RR...', '......é.', 'ú.ú.....'] }
     ],
-    deko: [{ id: 'dk_is1', k: 'holzbank', x: -6.2, z: -3.3, r: 1 }, { id: 'dk_is2', k: 'metalltisch', x: -5.4, z: -3.3, r: 0 },
-      { id: 'dk_is3', k: 'kuebel', x: 4.1, z: -4.6, r: 0 }, { id: 'dk_is4', k: 'kuebel', x: 6.2, z: -1, r: 0 }, { id: 'dk_is5', k: 'kuebel', x: -3.6, z: 2, r: 0 },
-      { id: 'dk_is6', k: 'regal', x: 3.6, z: 1.9, r: 2 }, { id: 'dk_is7', k: 'gelbebank', x: 0.4, z: 1.9, r: 2 }]
+    deko: [] // bewusst leer: eingerichtet wird das Glashaus von Hand
   }),
   // Unter Glas geht fast das ganze Jahr alles; wie schnell es wächst, entscheiden Wärme und Licht (29t-treibhaus.js)
   win: { ...Object.fromEntries('T U I é S b ó á P C D N F K E A V Z L B Y W e X J M v w'.split(' ').map((k) => [k, [1, 330]])), ...Object.fromEntries('R ú ö c t m h j q ä í'.split(' ').map((k) => [k, [1, 330]])) },
@@ -85,7 +83,7 @@ REGDEF.is = (S) => ({
     { n: 'Sauerampfer (túnsúra)', form: 'kraut', c: 'oliv', von: 100, bis: 280, t: 'Kommt mit den Schuhen aus dem Hof herein. Kinder kauen die sauren Blätter.' }
   ] },
   pilze: ['pfifferling', 'fliegenpilz', 'schopftintling'],
-  tiere: ['florfliege', 'ohrwurm', 'kreuzspinne', 'kellerassel', 'laufkaefer'],
+  tiere: ['florfliege', 'ohrwurm', 'kreuzspinne', 'kellerassel', 'laufkaefer', 'islandpferd'],
   tierLat: { wild: 'Apodemus sylvaticus' },
   fauna: {
     bestaeuber: { k: 'hummel', n: 'Erdhummel (húshumla)', pl: 'Hummeln', a: 'Eine', d: 'Die', t: 'Eine Erdhummel aus dem Kasten. Sie rüttelt den Pollen aus den Tomatenblüten, das kann keine Honigbiene.' },
@@ -118,7 +116,7 @@ REGDEF.is = (S) => ({
     { k: 'bergfink', n: 'Bergfink (fjallafinka)', p: regMon([10, 11, 12, 1, 2, 3], 0.18, 0), wo: 'boden', fh: 1, pt: 3, wg: 1, t: 'Seltener Gast, den Herbststürme von Skandinavien herübertragen.' },
     { k: 'taube', n: 'Ringeltaube (hringdúfa)', p: regYr(0.14, 0.08), wo: 'boden', pt: 3, t: 'Brütet nur vereinzelt in alten Gärten im Süden.' }
   ],
-  start: { w: [12, 13.5], d: [10.5, 11], beete: [3, 4], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true },
+  start: { w: [12, 13.5], d: [14, 14.5], beete: [3, 4], baeume: [1, 2], abstand: 0.6, weg: 0.7, suedfrei: true },
   robo: { helfer: { names: ['Hjálpi', 'Skrölti', 'Bolti', 'Rúlla', 'Vélmundur', 'Pípa'] } }, // 28r-roboter.js
   nutz: {
     huhn: { rasse: 'Isländische Landhühner (landnámshænur)', t: 'Kamen im 9. Jahrhundert mit den Siedlern und blieben fast unverändert. Bunt, klug und auch im Winter gern draußen.', farben: [['bronze', 'ocker', 'schnee', 'tinte'], ['schnee', 'schiefer', 'sand'], ['kohle', 'bronze', 'tinte']], ei: 'schnee', stall: 'holz', zaun: 'draht', feind: 'ein Nerz', namen: ['Gulla', 'Rúna', 'Skella', 'Lóa', 'Fjóla', 'Dúlla', 'Krumma', 'Sóley'], leg: 0.95 },
@@ -137,7 +135,7 @@ wege: [
   shed: { wall: ['holz'], roof: ['pult'], cover: ['holz'], door: ['einfach'], win: ['kein'], col: { wall: [TOPF.schnee], roof: [TOPF.zinnober], door: [TOPF.schieferblau], frame: [TOPF.schnee] }, kit: { wall: 'holz', roof: 'pult', cover: 'holz', door: 'einfach', win: 'kein', col: { wall: TOPF.schnee, roof: TOPF.zinnober, door: TOPF.schieferblau, frame: TOPF.schnee } } },
   view: { az: 135 },
   edge: { S: 'lavawall' },
-  gelaende: { innen: 'haus', rahmen: 'schnee', gruen: true, umgebung: 'lava', hof: { d: 3.2, tuer: 2.2, topf: 4.7, boden: 'maigruen', bluete: { c: 'schieferblau', von: 158, bis: 205 } } },
+  gelaende: { innen: 'haus', rahmen: 'schnee', gruen: true, umgebung: 'lava', hof: { d: 6.4, weg: 'schiefer', tuer: 2.2, topf: 4.7, boden: 'maigruen', bluete: { c: 'schieferblau', von: 158, bis: 205 } } },
   style: 'papier',
   // Farben: Basalt, Schnee, Moos, das rote Blechdach und das rosa Licht der Pflanzenlampen
   farben: {

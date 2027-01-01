@@ -307,6 +307,7 @@ const dekoSpotAt = (x, z, k, r) => {
   // Bank und Stuhl dürfen direkt an die Hauswand; der Weg der Figur hält dort weiter Abstand
   const wand = SITZE.includes(k) || k === 'holzbank', V = wand && veranda(), anWand = (a, b) => !!V && a >= V.x0 + 0.02 && a < V.x0 + 0.45 && b > V.z0 + 0.12 && b < V.z1 - 0.12;
   if (rund.some(([a, b]) => !inLawn(a, b, 0.02) || (gelSperre(a, b, gelKey()) && !(wand && anWand(a, b))) || imBach(a, b, 0.1) || aufBruecke(a, b) || hSperrt(a, b, 0.05) || (b - z && terraceY(a, b) !== terraceY(x, z)))) return null;
+  if (hofWegIn(x, z, w - 0.05, d - 0.05)) return null; // der Weg zur Tür bleibt frei
   const deko = dekoList(); if (deko.some((o) => { const [ow, od] = dekoHalb(o); return Math.abs(o.x - x) < w + ow + 0.03 && Math.abs(o.z - z) < d + od + 0.03; })) return null;
   // Beete, Bäume, Schuppen, Tonne, Kompost, Teich: dieselbe Liste wie für die Wege der Figur, die dort noch 0,15 m Luft hat
   const alt = GARD.deko; let bl; GARD.deko = []; try { bl = blockers(); } finally { GARD.deko = alt; }

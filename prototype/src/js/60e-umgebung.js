@@ -3,11 +3,12 @@
 // Kamera-Rahmen (homeView / fitGarden) bleibt streng am Garten verankert.
 const umgG = new THREE.Group(); umgG.userData.ruhig = 1; scene.add(umgG);
 const umgDynG = new THREE.Group(); umgDynG.userData.ruhig = 1; scene.add(umgDynG);
-let umgK = '', umgZug = null, umgNbFig = null, umgGrasMat = null, umgSideMat = null, umgDammMat1 = null, umgDammMat2 = null, umgNBTag = -1;
+let umgK = '', umgZug = null, umgNbFig = null, umgDammMat = null, umgNBTag = -1;
 const umgClip = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 100), new THREE.Plane(new THREE.Vector3(-1, 0, 0), 100)];
 const umgApplyClip = (G) => G.traverse((q) => {
   if (!q.isMesh || !q.material) return;
   const ms = Array.isArray(q.material) ? q.material : [q.material];
+  if (ms.includes(umgDammMat)) return; // hat den Zuschnitt schon und folgt der Wiesenfarbe; eine Kopie bliebe stehen
   const nm = ms.map((m) => { const c = m.clone(); c.clippingPlanes = umgClip; return c; });
   q.material = Array.isArray(q.material) ? nm : nm[0];
 });
@@ -81,12 +82,13 @@ const ligMass = () => {
   return { x0, x1, w: x1 - x0, zN, zS, zStart: zNorth, zEnd: zS + (hatKlippe ? 4.35 : 0.65), r: hMauer ? 0.85 : 1.05, hatKlippe, hMauer };
 };
 
+// Flache Böschung: wie die ebene Wiese beleuchtet, sonst wirkt sie allein durch ihre Neigung anders gefärbt
+const umgFlach = (m) => { const n = m.geometry.attributes.normal, v = new THREE.Vector3(0, 1, 0).applyAxisAngle(new THREE.Vector3(1, 0, 0), -m.rotation.x); for (let i = 0; i < n.count; i++) n.setXYZ(i, v.x, v.y, v.z); };
 const umgBahnBuild = () => {
   const L = LAWN, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
   const E = landAktiv(), ostBau = E && E.seite === 'O' ? E.m : 0;
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(411);
-  const grasC = sn ? F.schnee + '|0.95' : F.maigruen + '|0.88';
   // Ein sauberer, abgerundeter Gesamtsockel rund um Garten, Nachbargarten, Erweiterung und Bahndamm
   // pz0 weit genug nördlich (-5.15), damit die abgerundeten Ecken (r=1.1) hinter dem Schotter (zN - 4.025) enden
   const px0 = x0 - 4.9, px1 = x1 + ostBau + 1.0, pz0 = zN - 5.15, pz1 = zS + 0.6;
@@ -94,32 +96,24 @@ const umgBahnBuild = () => {
   if (typeof R !== 'undefined' && R) R.localClippingEnabled = true;
   umgClip[0].constant = -px0;
   umgClip[1].constant = px1;
-  const plM = umgPlatte(umgG, px0, px1, pz0, pz1, 1.1, 0.24, -0.025, grasC, sn ? F.schiefer + '|0.9' : F.holz + '|0.82');
-  // Punkt 167: Umgebungswiese erbt die saisonale Farbe der Gartenwiese
-  if (typeof lawnMats !== 'undefined' && lawnMats[0] && plM && Array.isArray(plM.material)) {
-    umgGrasMat = plM.material[0];
-    umgSideMat = plM.material[1];
-    umgGrasMat.color.copy(lawnMats[0].color);
-    umgSideMat.color.copy(lawnMats[1].color);
-  }
-  // Ton-in-Ton Böschungsmaterialien (passen sich laufend der Gartenwiese an)
-  umgDammMat1 = new THREE.MeshLambertMaterial({ color: lawnMats[0] ? lawnMats[0].color.clone().multiplyScalar(0.86) : F.waldgruen, clippingPlanes: umgClip });
-  umgDammMat2 = new THREE.MeshLambertMaterial({ color: lawnMats[0] ? lawnMats[0].color.clone().multiplyScalar(0.95) : F.maigruen, clippingPlanes: umgClip });
+  umgPlatte(umgG, px0, px1, pz0, pz1, 1.1, 0.24, -0.025, 'wiese', 'wieseRand');
+  // Die Böschung hat genau den Ton der Gartenwiese, auch im Licht (umgFlach)
+  umgDammMat = new THREE.MeshLambertMaterial({ color: lawnMats[0].color, clippingPlanes: umgClip });
   // Punkt 181: dichter Gras-Übergangsstreifen unter dem nördlichen Gartenrand, damit kein schwarzer Spalt entsteht
-  const skirt = new THREE.Mesh(new THREE.BoxGeometry(px1 - px0 - 0.1, 0.08, 1.25), umgGrasMat || matFarbe(grasC));
+  const skirt = new THREE.Mesh(new THREE.BoxGeometry(px1 - px0 - 0.1, 0.08, 1.25), matFarbe('wiese'));
   skirt.position.set(bcx, -0.052, zN - 0.45);
   skirt.castShadow = false; skirt.receiveShadow = true;
   umgG.add(skirt);
   // Bahndamm im Norden (hinter dem Jägerzaun), bis über den Rand gebaut und sauber am geraden Sockelrand abgeschnitten (Punkt 199)
   const bahnG = new THREE.Group(), TB = bauTeile(bahnG);
   const bz = zN - 2.85;
-  const slope1 = new THREE.Mesh(new THREE.BoxGeometry(bl, 0.24, 1.85), umgDammMat1);
-  slope1.position.set(bcx, -0.015, zN - 0.72); slope1.rotation.x = 0.14; slope1.receiveShadow = true; bahnG.add(slope1);
-  const slope2 = new THREE.Mesh(new THREE.BoxGeometry(bl, 0.24, 1.35), umgDammMat2);
-  slope2.position.set(bcx, 0.06, zN - 1.55); slope2.rotation.x = 0.22; slope2.receiveShadow = true; bahnG.add(slope2);
+  const slope1 = new THREE.Mesh(new THREE.BoxGeometry(bl, 0.24, 1.85), umgDammMat);
+  slope1.position.set(bcx, -0.015, zN - 0.72); slope1.rotation.x = 0.14; umgFlach(slope1); slope1.receiveShadow = true; bahnG.add(slope1);
+  const slope2 = new THREE.Mesh(new THREE.BoxGeometry(bl, 0.24, 1.35), umgDammMat);
+  slope2.position.set(bcx, 0.06, zN - 1.55); slope2.rotation.x = 0.22; umgFlach(slope2); slope2.receiveShadow = true; bahnG.add(slope2);
   if (!sn) for (let i = 0; i < 12; i++) {
     const gx = px0 + 0.6 + i * (px1 - px0 - 1.2) / 11 + (rnd() - 0.5) * 0.3;
-    const tuft = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16 + rnd() * 0.06, 0).scale(1.3, 0.7, 1.0), i % 2 ? umgDammMat1 : umgDammMat2);
+    const tuft = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16 + rnd() * 0.06, 0).scale(1.3, 0.7, 1.0), umgDammMat);
     tuft.position.set(gx, 0.12, zN - 1.15 - rnd() * 0.45); tuft.rotation.y = rnd() * 6; tuft.receiveShadow = true; bahnG.add(tuft);
   }
   TB.kasten(bl, 0.28, 2.35, sn ? F.schnee + '|0.88' : F.schiefer + '|0.94', bcx, 0.02, bz);
@@ -295,16 +289,16 @@ const umgBahnBuild = () => {
   void zS;
 };
 
-const umgDampf = [], umgSchafe = [], umgPflSprites = [];
+const umgDampf = [], umgPflSprites = [];
 const umgLavaBuild = () => {
   const L = LAWN, M = 5, x0 = -L.w / 2, x1 = L.w / 2, zN = L.z - L.d / 2, zS = L.z + L.d / 2;
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
-  const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(503); umgDampf.length = 0; umgSchafe.length = 0;
+  const T = bauTeile(umgG), F = STYLE.topf, rnd = kroneRnd(503); umgDampf.length = 0;
   const E = landAktiv(), ostBau = E && E.seite === 'O' ? E.m : 0;
-  const px0 = x0 - 4.5, px1 = x1 + ostBau + 4.8, pz0 = zN - 5.0, pz1 = zS + 0.6;
+  const px0 = pferdWeide().x0 - 0.5, px1 = x1 + ostBau + 4.8, pz0 = zN - 5.0, pz1 = zS + HOFAUS;
   const topC = sn ? F.schnee + '|0.94' : F.oliv + '|0.86';
-  // Ein einziger abgerundeter Basalt-Sockel unter Schafweide, Garten, Erweiterung und Lavafeld (keine Gräben mehr)
-  umgPlatte(umgG, px0, px1, pz0, pz1, 1.1, 0.24, -0.025, topC, F.schiefer + '|0.9');
+  // Ein einziger abgerundeter Basalt-Sockel unter Pferdeweide, Garten, Erweiterung und Lavafeld (keine Gräben mehr)
+  umgPlatte(umgG, px0, px1, pz0, pz1, 1.1, 0.24, -0.025, 'wiese', F.schiefer + '|0.9');
   // Bemooste Lavabrocken fest auf dem Sockel (Osten und Norden)
   for (let i = 0; i < 20; i++) {
     const east = i < 12, px = east ? x1 + ostBau + 0.9 + rnd() * 3.1 : px0 + 0.8 + rnd() * (px1 - px0 - 1.6);
@@ -313,35 +307,14 @@ const umgLavaBuild = () => {
     T.geo(new THREE.DodecahedronGeometry(r, 0).scale(1.2, 0.55 + rnd() * 0.28, 1.0), (i % 2 ? F.kohle : F.schiefer) + '|0.9', px, r * 0.2, pz, 0, rnd() * 6, 0);
     T.geo(new THREE.DodecahedronGeometry(r * 0.85, 0).scale(1.05, 0.24, 0.95), topC, px, r * 0.44, pz, 0, rnd() * 6, 0);
   }
-  // Schafweide im Westen: Gras-Fläche auf dem gemeinsamen Sockel, Holzzaun, Tränke & 2 echte Schafe (NBILD.schaf)
-  const wx = x0 - 2.35, pw = 3.7, pd = L.d - 0.2, pzC = L.z;
-  const weideM = new THREE.Mesh(new THREE.BoxGeometry(pw, 0.03, pd), new THREE.MeshLambertMaterial({ color: sn ? F.schnee : (typeof lawnMats !== 'undefined' && lawnMats[0] ? lawnMats[0].color : F.maigruen) }));
-  weideM.position.set(wx, -0.008, pzC); weideM.receiveShadow = true; umgG.add(weideM);
-  if (!sn) umgGrasMat = weideM.material;
-  const zP0 = pzC - pd / 2 + 0.45, zP1 = pzC + pd / 2 - 0.35;
-  for (let i = 0; i <= 3; i++) {
-    const pz = zP0 + i * (zP1 - zP0) / 3;
-    T.kasten(0.08, 0.68, 0.08, F.holz + '|0.86', wx + pw / 2 - 0.12, 0.34, pz);
-    T.kasten(0.08, 0.68, 0.08, F.holz + '|0.86', wx - pw / 2 + 0.12, 0.34, pz);
-  }
-  [0.24, 0.5].forEach((oy) => {
-    T.kasten(0.04, 0.05, zP1 - zP0, F.holz + '|0.86', wx + pw / 2 - 0.12, oy, pzC);
-    T.kasten(0.04, 0.05, zP1 - zP0, F.holz + '|0.86', wx - pw / 2 + 0.12, oy, pzC);
-    T.kasten(pw - 0.24, 0.05, 0.04, F.holz + '|0.86', wx, oy, zP0);
-  });
-  T.kasten(0.95, 0.28, 0.42, F.dunkelholz + '|0.88', wx - 0.85, 0.16, zP0 + 0.65);
-  T.kasten(0.82, 0.06, 0.3, (sn ? F.schnee : F.schieferblau) + '|0.92', wx - 0.85, 0.29, zP0 + 0.65);
-  if (typeof NBILD !== 'undefined' && NBILD.schaf && typeof nutzTex === 'function' && typeof flatGeo !== 'undefined') {
-    const B = NBILD.schaf;
-    [[wx - 0.35, pzC - 0.35, 0, 'steh', 1], [wx + 0.55, pzC + 1.15, 1, 'pick', -1]].forEach(([sx, sz, f, pose, dir]) => {
-      const m = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ map: nutzTex('schaf', f, pose, 0), transparent: true, alphaTest: 0.2, side: THREE.DoubleSide }));
-      m.scale.set(B.w * dir, B.h, 1);
-      m.position.set(sx, B.h * 0.48, sz);
-      m.userData.dir = dir;
-      umgDynG.add(m);
-      umgSchafe.push(m);
-    });
-  }
+  // Pferdeweide des Nachbarhofs im Westen, Zaun an Zaun mit dem Hof; die Tiere leben in 67g-pferde.js
+  const W = pferdWeide(), wx = (W.x0 + W.x1) / 2, pw = W.x1 - W.x0, pd = W.z1 - W.z0, pzC = (W.z0 + W.z1) / 2, tr = pferdTrog();
+  const weideM = new THREE.Mesh(new THREE.BoxGeometry(pw, 0.03, pd), matFarbe('wiese'));
+  weideM.position.set(wx, -0.004, pzC); weideM.receiveShadow = true; umgG.add(weideM);
+  const zaun = (ax, az, bx, bz) => { const l = Math.hypot(bx - ax, bz - az), n = Math.max(2, Math.round(l / 2.1)), q = Math.abs(bx - ax) > Math.abs(bz - az); for (let i = 0; i <= n; i++) T.kasten(0.09, 0.92, 0.09, F.holz + '|0.86', ax + (bx - ax) * i / n, 0.46, az + (bz - az) * i / n); [0.34, 0.6, 0.84].forEach((y) => T.kasten(q ? l : 0.04, 0.06, q ? 0.04 : l, F.holz + '|0.86', (ax + bx) / 2, y, (az + bz) / 2)); };
+  zaun(W.x0, W.z0, W.x0, W.z1); zaun(W.x1, W.z0, W.x1, W.z1); zaun(W.x0, W.z0, W.x1, W.z0); zaun(W.x0, W.z1, W.x1, W.z1);
+  for (let i = 0; i < 70; i++) { const px = W.x0 + 0.25 + rnd() * (pw - 0.5), pz = W.z0 + 0.25 + rnd() * (pd - 0.5); if (!sn) T.rund(0, 0.05, 0.1 + rnd() * 0.08, 3, i % 3 ? F.oliv : F.blattgruen, px, 0.06, pz, 0, rnd() * 6); }
+  T.kasten(0.95, 0.34, 0.5, F.dunkelholz + '|0.88', tr.x, 0.18, tr.z); T.kasten(0.82, 0.06, 0.38, (sn ? F.schnee : F.schieferblau) + '|0.92', tr.x, 0.34, tr.z); // Tränke
   T.fertig(); umgSchatten(umgG);
   if (typeof glowTex !== 'undefined') {
     [[x1 + ostBau + 2.2, zN + 2.4], [x1 + ostBau + 3.1, zS - 3.0], [x0 + 3.0, zN - 2.4]].forEach(([dx, dz], i) => {
@@ -488,14 +461,14 @@ const umgNycBuild = () => {
 const umgTick = (t) => {
   const art = GEL.umgebung || (GEL.strasse ? 'strasse' : GEL.terrasse && !GEL.bach ? 'terrasse' : '');
   if (!art || st.roots) {
-    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0; umgSchafe.length = 0; umgPflSprites.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
+    if (umgK) { teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgDammMat = null; umgBoot = null; umgDampf.length = 0; umgPflSprites.length = 0; umgK = ''; if (!GEL.bach || GEL.terrasse) UMG_BOX.on = false; }
     return;
   }
   const sn = typeof wxNow === 'object' && wxNow && wxNow.cover > 0.15 ? 1 : 0;
   const landS = typeof landStand === 'function' ? landStand() + (GARD.build && GARD.build.k === 'land' ? 'b' : '') : '';
   const key = [art, LAWN.w, LAWN.d, st.roots, REGK, landS, sn].join('|');
   if (key !== umgK) {
-    umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgGrasMat = null; umgSideMat = null; umgDammMat1 = null; umgDammMat2 = null; umgBoot = null; umgDampf.length = 0; umgSchafe.length = 0; umgPflSprites.length = 0;
+    umgK = key; teileWeg(umgG); teileWeg(umgDynG); umgZug = null; umgNbFig = null; umgDammMat = null; umgBoot = null; umgDampf.length = 0; umgPflSprites.length = 0;
     if (art === 'bahn') umgBahnBuild();
     else if (art === 'lava') umgLavaBuild();
     else if (art === 'chinampa') umgChinampaBuild();
@@ -503,12 +476,7 @@ const umgTick = (t) => {
     else if (art === 'strasse') umgNycBuild();
   }
   // Punkt 167 / 209: Umgebungswiese bleibt in allen Regionen und Modi Ton in Ton mit der Gartenwiese
-  if (umgGrasMat && typeof lawnMats !== 'undefined' && lawnMats[0]) {
-    umgGrasMat.color.copy(lawnMats[0].color);
-    if (umgSideMat && lawnMats[1]) umgSideMat.color.copy(lawnMats[1].color);
-    if (umgDammMat1) umgDammMat1.color.copy(lawnMats[0].color).multiplyScalar(0.86);
-    if (umgDammMat2) umgDammMat2.color.copy(lawnMats[0].color).multiplyScalar(0.95);
-  }
+  if (umgDammMat) umgDammMat.color.copy(lawnMats[0].color);
   if (umgPflSprites.length && typeof cam !== 'undefined') {
     umgPflSprites.forEach((m) => { m.lookAt(cam.position.x, m.position.y, cam.position.z); });
   }
@@ -529,7 +497,6 @@ const umgTick = (t) => {
     umgNbFig.visible = !nbListe().length && h >= 8 && h < 20 && !wet;
     if (umgNbFig.visible && !REDUCE) umgNbFig.rotation.z = Math.sin(t / 1400) * 0.04;
   } else if (art === 'lava') {
-    if (umgSchafe.length && typeof cam !== 'undefined') umgSchafe.forEach((m) => { m.lookAt(cam.position.x, m.position.y, cam.position.z); });
     umgDampf.forEach((sp) => {
       if (REDUCE) { sp.material.opacity = 0.22; return; }
       const v = (t / 7000 + sp.userData.ph) % 1;
@@ -550,7 +517,7 @@ const umgTick = (t) => {
 };
 
 // Leichte Alltags-Begegnungen am Rand (keine neue Währung, kein Eingriff in vergleich-sued.json)
-let umgWeideTag = -1, umgBootTag = -1;
+let umgBootTag = -1;
 const umgNbHit = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.45, 0.9), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); scene.add(umgNbHit);
 if (typeof setTimeout === 'function') setTimeout(() => {
   if (typeof OBJX === 'undefined') return;
@@ -560,12 +527,6 @@ if (typeof setTimeout === 'function') setTimeout(() => {
       return { t: 'Nachbargarten', i: ok ? 'Über den Zaun tauscht du gern ein paar Samen oder einen guten Tipp.' : 'Heute habt ihr schon kurz geplaudert.', a: [['swap', ok ? 'Kurz rüberwinken' : 'Schon geplaudert', ok, '']] };
     },
     run: () => { objClose(); umgNBTag = tagNr(st.year, today()); JOUR.push({ t: 'note', y: st.year, d: today(), txt: 'Über den Zaun mit dem Nachbargarten geplaudert.' }); toast('Schönen Tag noch aus dem Nachbargarten!'); } });
-  OBJX.push({ k: 'nachbarWeide', mesh: () => { if (GEL.umgebung !== 'lava' || st.roots) return null; umgNbHit.position.set(-LAWN.w / 2 - 2.4, 0.22, LAWN.z + 1.0); umgNbHit.updateMatrixWorld(); return umgNbHit; },
-    def: () => {
-      const d = today(), ok = umgWeideTag !== tagNr(st.year, d);
-      return { t: 'Schafweide nebenan', i: ok ? 'Der Nachbarhof teilt gern etwas Wolle oder Mist zum Mulchen.' : 'Heute hast du schon vorbeigeschaut.', a: [['swap', ok ? 'Wolle & Mist holen' : 'Heute schon geholt', ok, '']] };
-    },
-    run: () => { objClose(); umgWeideTag = tagNr(st.year, today()); JOUR.push({ t: 'note', y: st.year, d: today(), txt: 'Vom Nachbarhof etwas Schafwolle und Mist zum Mulchen geholt.' }); toast('Etwas Schafwolle und Mist vom Nachbarhof.'); } });
   OBJX.push({ k: 'trajinera', mesh: () => (GEL.umgebung === 'chinampa' && umgBoot && umgBoot.visible && Math.abs(umgBoot.position.x) < LAWN.w / 2 ? umgBoot : null),
     def: () => {
       const d = today(), ok = umgBootTag !== tagNr(st.year, d);

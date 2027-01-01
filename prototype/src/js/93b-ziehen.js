@@ -20,7 +20,7 @@ const festGrund = (h) => {
   if (!h) return ''; if (h.k === 'baum') return 'Zum Verschieben ist der Baum zu groß.'; if (h.k !== 'obj') return '';
   const k = h.ref.k, x = OBJX.find((o) => o.k === k); if (k === 'tonne') return tankFest();
   if (k === 'shed') return GARD.build ? 'Hier wird gerade gebaut. Danach lässt es sich wieder verschieben.' : 'Die Veranda gehört zum Haus und bleibt hier.';
-  const d = x && !/^(cat|dog|pcat|fig|schwarm|axolotl|boot|trajinera)/.test(k) && x.def(); return d ? d.t + ': steht fest und lässt sich nicht verschieben.' : '';
+  const d = x && !x.lebt && !/^(cat|dog|pcat|fig|schwarm|axolotl|boot|trajinera)/.test(k) && x.def(); return d ? d.t + ': steht fest und lässt sich nicht verschieben.' : '';
 };
 // Die Körper, die sich beim Halten anheben oder wackeln
 const hebTeile = (h) => (h.k === 'beet' || h.k === 'pflanze' ? [h.ref.b.box, h.ref.b.top].concat(h.ref.b.cells.map((c) => c.spr)) : h.k === 'deko' ? [dekoMeshes.get(h.ref)] : h.k === 'baum' ? [TREES3[h.ref] && TREES3[h.ref].g] : h.k === 'obj' ? [h.ref.o] : []).filter((o) => o && o.position);

@@ -288,6 +288,11 @@ Die folgenden 30 kurzen Sätze (höchstens 10 Wörter) sind Gamedesign-Dialogent
 28 | Nú er ég bara orðin svöng. | Jetzt bin ich einfach hungrig geworden. | Vor der Mittagspause
 29 | Þetta verður góð tómatsúpa í kvöld. | Das gibt heute Abend eine gute Tomatensuppe. | Blick in den Erntekorb
 30 | Takk fyrir daginn, gróðurhúsið mitt. | Danke für den Tag, mein Gewächshaus. | Beim Lichtausmachen am Abend
+14b. ISLANDPFERDE AUF DER NACHBARWEIDE (v0.169, Spieletest 17, Punkt 228)
+Bild und Begegnung, kein eigenes Vieh: vier Pferde des Nachbarhofs, tippbar, mit Eintrag im Gartenbuch. Namen Skjóni (Schecke), Hrafn (Rappe), Blesi (Fuchs mit Blesse), Ljúfa (isabellfarben).
+Stockmaß etwa 127 bis 147 cm, trotzdem heißt es Pferd und nicht Pony. Fünf Gangarten: Schritt, Trab, Galopp, Tölt (Viertakt) und Rennpass. Pferde dürfen nicht nach Island eingeführt werden, ausgeführte kommen nicht zurück. Im Isländischen gibt es über 100 Namen für Farben und Zeichnungen. Dichtes Winterfell.
+Quellen (Sekundärquellen): https://en.wikipedia.org/wiki/Icelandic_horse, https://www.feif.org/the-icelandic-horse/, https://breeds.okstate.edu/horses/icelandic-horses
+Hof seit v0.169: 6,4 m tief, Weg (slóði) vom Rand bis zur Tür, Besuch kommt dort herauf. Neue Gärten starten ohne Deko (229).
 15. OFFENE PUNKTE
 Für eine vollständige, primärquellen-gestützte Spiel-Datenbank fehlen in den bisher gesichteten Unterlagen noch folgende Daten:
 Klimadaten Hveragerði & Akureyri (1991–2020): Vollständige Monatswerte für Hveragerði (bzw. Eyrarbakki) fehlen ebenso wie zehn fehlende Monate für Akureyri. Für Reykjavík fehlen exakte Angaben zu Frosttagen, Sturmtagen (≥20 m/s) und konkreten Sonnenauf-/-untergangszeiten.

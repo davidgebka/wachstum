@@ -153,7 +153,7 @@ const sanGard = () => {
   });
   if (!g.beds.length) { g.beds = d.beds; if (d.mass) g.mass = d.mass; }
   if (!(g.mass >= 2)) growGard(g); if (!(g.mass >= 3)) umbauF5(g); g.mass = MASS; sanLand(g, d);
-  GARD = g; if (amHaus()) schuppenAnsHaus();
+  GARD = g; hofBreiter(); if (amHaus()) schuppenAnsHaus();
 };
 const buildModel = () => {
   sanGard();

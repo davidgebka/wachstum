@@ -120,3 +120,32 @@ test('Stromausfall mit Hydroponik: der gespeicherte Garten öffnet sich wieder',
   expect(a[1]).toBeGreaterThan(0); expect(a[2]).toBe('rinne');
   expect(r.neuLaden().jetzt(() => window.__E('[st.year, thAusfaelle().filter((v) => v).length, BEDS[0].form && BEDS[0].form.k]'))).toEqual(a);
 });
+
+// Spieletest 17, Punkte 228, 229 und 233
+test('Hof in Island: neue Gärten starten ohne Deko, der Weg zur Tür ist offen und bleibt frei', async () => {
+  const r = await rechner({ region: 'is', startgarten: true }).evaluate(() => { const E = window.__E, w = E('hofWeg()'), o = { deko: E('dekoList().length'), tief: E('GEL.hof.d'), frei: [], auf: [], beet: [] };
+    E("globalThis.w0 = hofWeg(); 0");
+    for (let z = w.z0 + 0.2; z < w.z1; z += 0.3) { o.frei.push(E(`hofWegIn(w0.x, ${z}, 0.05, 0.05)`)); o.auf.push(E(`onPath(w0.x, ${z})`)); }
+    o.deko0 = [0, 2].map((dx) => E(`!!dekoSpotAt(w0.x + ${dx}, w0.z1 - 1.5, 'kuebel', 0)`)); o.rand = E('[w0.z1, GARD.lawn.d / 2 - 0.2]');
+    o.beete = E('GARD.beds.some((b) => hofWegIn(b.x, b.z, b.w / 2, b.d / 2))'); return o; });
+  expect(r.deko).toBe(0); expect(r.tief).toBe(6.4); expect(r.frei.length).toBeGreaterThan(10); expect(r.frei.every(Boolean)).toBe(true); expect(r.auf.every(Boolean)).toBe(true);
+  expect(r.deko0).toEqual([false, true]); expect(r.beete).toBe(false); expect(r.rand[0]).toBeCloseTo(r.rand[1], 5);
+});
+
+test('Hof in Island: ein alter Garten bekommt den tieferen Hof einmal dazu, alles behält seinen Platz zum Glas', () => {
+  const p = rechner({ region: 'is', startgarten: true }), lage = () => { const E = window.__E; return E("(() => { const h = hofZ(), r = (v) => Math.round(v * 100) / 100, L = (a) => (a || []).map((o) => [o.id, r(o.x), r(o.z - h)]); return { d: GARD.lawn.d, tief: GARD.hofTief, beete: L(GARD.beds), baeume: L(GARD.trees), deko: L(GARD.deko), fest: L([GARD.shed, GARD.heap, GARD.tankAt].filter(Boolean)) }; })()"); };
+  p.jetzt(() => { window.__E('st.seen = 1; save(); 0'); });
+  let tief = 0; // wie vor v0.169 gespeichert: 3,2 m weniger Hof, ohne hofTief, mit Deko
+  const alt = p.neuLaden((g) => { const G = g.gard; delete G.hofTief; const d = Math.round((G.lawn.d - 3.2) * 10) / 10; G.lawn.d = d; tief = d; const zieh = (o) => { if (o && typeof o.z === 'number') o.z += 1.6; }; [G.beds, G.trees, G.deko, G.nutz].forEach((a) => (a || []).forEach(zieh)); [G.shed, G.heap, G.tankAt].forEach(zieh); (G.paths || []).forEach((w) => { if (Array.isArray(w)) w[1] += 1.6; }); G.deko = [{ id: 'dx', k: 'kuebel', x: 3, z: d / 2 - 1, r: 0 }]; });
+  const a = alt.jetzt(lage), neu = p.jetzt(lage); expect(a.d).toBeCloseTo(neu.d, 2); expect(a.tief).toBe(6.4); expect(a.beete).toEqual(neu.beete); expect(a.baeume).toEqual(neu.baeume); expect(a.fest).toEqual(neu.fest); expect(a.deko.length).toBe(1);
+  expect(a.deko[0][2]).toBeCloseTo(tief / 2 - 1 - (-0.2 + tief / 2 - 3.2), 2);
+  expect(alt.neuLaden(() => {}).jetzt(lage)).toEqual(a); // kein zweites Mal
+});
+
+test('Islandpferde auf der Nachbarweide: bleiben im Zaun, lassen sich antippen und stehen danach im Gartenbuch', () => {
+  const r = rechner({ region: 'is' }).jetzt(() => { const E = window.__E, o = { raus: 0, tut: {} }; let t = 1000; E('st.speed = 0.1; st.sound = false; 0');
+    for (let i = 0; i < 6000; i++) { t += 100; E(`pferdTick(${t}, 0.1); 0`); if (i % 10 === 0) { const q = E('(() => { const W = pferdWeide(); return pferdL.map((P) => [P.tut, P.x > W.x0 && P.x < W.x1 && P.z > W.z0 && P.z < W.z1]); })()'); q.forEach(([k, da]) => { o.tut[k] = 1; if (!da) o.raus++; }); } }
+    o.n = E('pferdL.length'); E("OBJX.find((x) => x.k === 'pferd0').auf(); 0"); o.nachher = E('!!(st.tiere && st.tiere.islandpferd)');
+    o.knoepfe = E("OBJX.find((x) => x.k === 'pferd0').def().a.map((a) => a[0])"); o.schafe = E("!!OBJX.find((x) => x.k === 'nachbarWeide')"); o.nutz = E("'islandpferd' in NUTZ"); return o; });
+  expect(r.n).toBe(4); expect(r.raus).toBe(0); expect(Object.keys(r.tut).length).toBeGreaterThan(2); expect(r.nachher).toBe(true); expect(r.knoepfe).toContain('kraul'); expect(r.schafe).toBe(false); expect(r.nutz).toBe(false);
+});

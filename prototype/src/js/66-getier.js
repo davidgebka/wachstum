@@ -719,7 +719,7 @@ const animFauna = (t, dt) => {
   faunaG.visible = !st.roots;
   const d = Math.floor(st.day), dd = dI(d);
   if (isCozy() && FIG.act && FIG.act.pose === 'kneel') robinT = t + 7000; // das Rotkehlchen kommt, wenn jemand in der Erde arbeitet
-  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animKaef(t); animRobo(t, dt); animEich(t, dt); animBoar(t, dt); animStrasse(t, dt); bachTick(t); if (typeof umgTick === 'function') umgTick(t); kanalTick(t); kanuTick(t); axoTick(t); animRast(t, dt); animSpass(t); animNutz(t, dt);
+  animCat(t, dt); animDog(t, dt); animPetCats(t, dt); animTort(t, dt); animKaef(t); animRobo(t, dt); animEich(t, dt); animBoar(t, dt); animStrasse(t, dt); bachTick(t); if (typeof umgTick === 'function') umgTick(t); pferdTick(t, dt); kanalTick(t); kanuTick(t); axoTick(t); animRast(t, dt); animSpass(t); animNutz(t, dt);
   BIRDS.forEach((B) => animBird(B, t, dt, d, dd));
   animSwal(t, d, dd); animInsects(t, d, dd); animGround(t);
   // Katzenhaufen: der von heute erst, wenn die Katze fertig gescharrt hat

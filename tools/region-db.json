@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.117",
-    "generatedAt": "2026-12-29T20:15:19.348Z",
+    "version": "0.169",
+    "generatedAt": "2027-01-01T20:48:16.764Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1158,11 +1158,31 @@
         }
       },
       "chr": {
-        "hats": [],
+        "hats": [
+          "stroh",
+          "sonne",
+          "kappe",
+          "basecap",
+          "fischer",
+          "muetze",
+          "kapuze",
+          "keiner"
+        ],
         "regen": {
           "farbe": "ocker",
           "schnitt": "knebel",
           "stiefel": "ocker"
+        },
+        "def": {
+          "top": 1,
+          "topArt": "tee",
+          "pattern": "uni",
+          "pants": "latz",
+          "pantsC": 0,
+          "boots": 0,
+          "bootArt": "stiefel",
+          "hat": "keiner",
+          "extra": "keins"
         },
         "pool": {
           "f": [
@@ -1220,6 +1240,12 @@
           "von": 155,
           "bis": 260,
           "p": 1.4
+        },
+        {
+          "k": "frosch",
+          "von": 130,
+          "bis": 230,
+          "p": 0.6
         }
       ],
       "music": {
@@ -2874,13 +2900,121 @@
           },
           "chr": {
             "skin": 1,
-            "hair": 1,
+            "hair": 3,
             "hairC": 1,
-            "beard": "stoppel",
+            "beard": "vollbart",
+            "face": "normal",
+            "falten": true,
+            "wangen": false,
             "topArt": "tee",
+            "top": 2,
+            "pants": "hose",
+            "pantsC": 1,
+            "bootArt": "stiefel",
+            "boots": 2,
+            "extra": "blume"
+          }
+        },
+        {
+          "id": "kaethe",
+          "n": "Käthe",
+          "wer": "Kräuterkundige vom oberen Weg, trocknet gern Tees",
+          "ab": 4,
+          "mag": [
+            "Q",
+            "m",
+            "s"
+          ],
+          "t": "Käthe bindet im Sommer Sträuße aus Salbei und Minze und hängt sie unter ihren Dachvorsprung.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "J"
+            },
+            {
+              "art": "samen",
+              "k": "X"
+            },
+            {
+              "art": "samen",
+              "k": "A"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Guten Tag! Wie schön das hier duftet.",
+              "Der Salbei hat einen guten Platz erwischt.",
+              "Nach dem Regen wächst alles doppelt so schnell."
+            ],
+            "wunsch": [
+              "Hast du ein paar Zweige Minze oder Salbei für meinen Tee?",
+              "Ein kleiner Kürbis wäre schön für den Sonntagstopf."
+            ],
+            "danke": [
+              "Das ist lieb, vielen Dank! Ich trink heut Abend eine Tasse auf dich.",
+              "Ich bring dir mal ein paar frische Kräutersamen vorbei."
+            ]
+          },
+          "chr": {
+            "skin": 1,
+            "hair": 6,
+            "hairC": 4,
+            "falten": true,
+            "topArt": "hemd",
+            "top": 4,
+            "pants": "rock",
+            "pantsC": 2
+          }
+        },
+        {
+          "id": "mehmet",
+          "n": "Mehmet",
+          "wer": "Nachbar vom Eckladen, backt samstags Fladenbrot",
+          "ab": 5,
+          "mag": [
+            "U",
+            "Z",
+            "J"
+          ],
+          "t": "Mehmet schaut auf dem Heimweg gern über den Zaun und tauscht frisches Brot gegen Gartenkräuter.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "U"
+            },
+            {
+              "art": "samen",
+              "k": "K"
+            },
+            {
+              "art": "samen",
+              "k": "N"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Servus! Na, was macht die Ernte?",
+              "Schöne Ordnung in den Beeten.",
+              "Bei der Sonne werden die Gurken knackig."
+            ],
+            "wunsch": [
+              "Ein paar Zwiebeln und Petersilie wären super für morgen.",
+              "Wenn eine Gurke übrig ist, nehm ich sie gern mit."
+            ],
+            "danke": [
+              "Vielen Dank! Das nächste Fladenbrot geht auf mich.",
+              "Bis bald am Zaun!"
+            ]
+          },
+          "chr": {
+            "skin": 2,
+            "hair": 1,
+            "hairC": 0,
+            "beard": "stoppel",
+            "topArt": "hemd",
             "top": 0,
             "pants": "hose",
-            "pantsC": 2
+            "pantsC": 0
           }
         }
       ],
@@ -2897,7 +3031,13 @@
           "S": "Salate",
           "R": "Erdbeeren",
           "H": "Erbsen",
-          "C": "Möhren"
+          "C": "Möhren",
+          "Q": "Kürbisse",
+          "m": "Minze",
+          "s": "Salbei",
+          "U": "Gurken",
+          "Z": "Zwiebeln",
+          "J": "Petersilie"
         }
       },
       "wild": {
@@ -3948,8 +4088,10 @@
           "Sigurjón",
           "Ólafur",
           "Halldór",
+          "Kári",
           "Blær",
-          "Kári"
+          "Regn",
+          "Elri"
         ]
       },
       "gesten": [
@@ -4022,7 +4164,10 @@
       "tiere": [
         "florfliege",
         "ohrwurm",
-        "kreuzspinne"
+        "kreuzspinne",
+        "kellerassel",
+        "laufkaefer",
+        "islandpferd"
       ],
       "tierLat": {
         "wild": "Apodemus sylvaticus"
@@ -4051,8 +4196,8 @@
           13.5
         ],
         "d": [
-          10.5,
-          11
+          14,
+          14.5
         ],
         "beete": [
           3,
@@ -4315,7 +4460,8 @@
         "gruen": true,
         "umgebung": "lava",
         "hof": {
-          "d": 3.2,
+          "d": 6.4,
+          "weg": "schiefer",
           "tuer": 2.2,
           "topf": 4.7,
           "boden": "maigruen",
@@ -4680,7 +4826,9 @@
             "Kári"
           ],
           "nb": [
-            "Blær"
+            "Blær",
+            "Regn",
+            "Elri"
           ]
         }
       },
@@ -5841,10 +5989,8 @@
           {
             "auf": "Draußen fegt der Wind, drinnen wärmt die Erde. Säe die ersten schnellen Kulturen und prüfe das heiße Wasser.",
             "t": "Das erste Grün",
-            "zu": "Die ersten Kisten sind voll. Eine Holzbank wartet am Eingang für eine kurze Kaffeepause.",
-            "bau": [
-              "holzbaenke"
-            ],
+            "zu": "Die ersten Kisten sind voll. Eine kurze Kaffeepause am Glashaus tut gut.",
+            "bau": [],
             "sagt": [
               [
                 "nachbar",
@@ -5859,14 +6005,8 @@
           {
             "auf": "Die Tage werden lang. Nutz das echte Sonnenlicht, spar bei den Lampen und ernte reichlich.",
             "t": "Licht ohne Nacht",
-            "zu": "Warme Laternen hängen am Hof, auch wenn der Himmel gar nicht mehr dunkel wird.",
-            "bau": [
-              "laternen"
-            ],
-            "farben": [
-              "papier",
-              "ocker"
-            ],
+            "zu": "Der Himmel wird im Sommer kaum dunkel, und das Glashaus steht in voller Kraft.",
+            "bau": [],
             "sagt": [
               [
                 "nachbar",
@@ -5881,16 +6021,8 @@
           {
             "auf": "Im Herbst werden die Tage kurz. Bereite die grüne Kiste und deine Winterbeleuchtung gut vor.",
             "t": "Grün im grauen Wind",
-            "zu": "Vor dem Glashaus stehen geschützte Holzkisten. Im Ort spricht man von deinem Gemüse.",
-            "bau": [
-              "holzkisten"
-            ],
-            "farben": [
-              "schieferblau",
-              "schnee",
-              "ocker",
-              "altrosa"
-            ],
+            "zu": "Im Ort spricht man von deinem Gemüse und den warmen Beeten im kalten Wind.",
+            "bau": [],
             "sagt": [
               [
                 "nachbar",
@@ -5905,15 +6037,8 @@
           {
             "auf": "Wenn das Jahr sich schließt, ist das Glashaus der warme Treffpunkt für das ganze Dorf.",
             "t": "Gróðurhúsið",
-            "zu": "Zu Jónsmessa steht ein kleiner Holzbogen am Hof. Das Licht brennt das ganze Jahr weiter.",
-            "bau": [
-              "holzbogen"
-            ],
-            "farben": [
-              "schieferblau",
-              "holz",
-              "schiefer"
-            ],
+            "zu": "Das Licht im Glashaus brennt das ganze Jahr weiter und wärmt die Nachbarschaft.",
+            "bau": [],
             "sagt": [
               [
                 "nachbar",
@@ -6699,6 +6824,108 @@
             "pants": "hose",
             "pantsC": 0
           }
+        },
+        {
+          "id": "gudrun",
+          "n": "Guðrún",
+          "wer": "Strickerin vom Hang oben, freut sich über Kräuter für Tee",
+          "ab": 4,
+          "mag": [
+            "c",
+            "t",
+            "h"
+          ],
+          "t": "Guðrún sitzt bei Sturm gern am Fenster mit einer Kanne Kräutertee und Wolle aus dem Tal.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "M"
+            },
+            {
+              "art": "samen",
+              "k": "J"
+            },
+            {
+              "art": "samen",
+              "k": "S"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Góðan dag! Það er alltaf hlýtt hjá þér.",
+              "Flottur garður þrátt fyrir rokið.",
+              "Góður ilmur af jurtunum."
+            ],
+            "wunsch": [
+              "Áttu smá graslauk eða timían í súpu?",
+              "Rabarbari væri dásamlegur í köku um helgina."
+            ],
+            "danke": [
+              "Kærar þakkir! Þetta yljar alveg.",
+              "Ég prjóna kannski eitthvað smá næst."
+            ]
+          },
+          "chr": {
+            "skin": 0,
+            "hair": 6,
+            "hairC": 4,
+            "falten": true,
+            "topArt": "hemd",
+            "top": 4,
+            "pants": "rock",
+            "pantsC": 3
+          }
+        },
+        {
+          "id": "olafur",
+          "n": "Ólafur",
+          "wer": "Techniker der Geothermie-Rohre im Dorf",
+          "ab": 5,
+          "mag": [
+            "P",
+            "C",
+            "ó"
+          ],
+          "t": "Ólafur schaut nach den Ventilen und nimmt auf dem Rückweg gern frische Rüben oder Kartoffeln mit.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "D"
+            },
+            {
+              "art": "samen",
+              "k": "V"
+            },
+            {
+              "art": "samen",
+              "k": "H"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Sæll! Rörið helst vel heitt í dag.",
+              "Það gufar vel upp í hlíðinni.",
+              "Allt lítur ljómandi vel út."
+            ],
+            "wunsch": [
+              "Ertu með nokkrar kartöflur eða gulrætur til að deila?",
+              "Rófa í pottinn væri góð eftir langan dag."
+            ],
+            "danke": [
+              "Takk fyrir mig! Þetta verður gott í kvöld.",
+              "Láttu vita ef ventillinn lætur illa."
+            ]
+          },
+          "chr": {
+            "skin": 0,
+            "hair": 3,
+            "hairC": 1,
+            "beard": "stoppel",
+            "topArt": "hemd",
+            "top": 2,
+            "pants": "hose",
+            "pantsC": 1
+          }
         }
       ],
       "erinnern": {
@@ -6714,7 +6941,13 @@
           "b": "basilíkunni",
           "S": "salatinu",
           "D": "radísunum",
-          "U": "gúrkunum"
+          "U": "gúrkunum",
+          "c": "graslauknum",
+          "t": "timíaninu",
+          "h": "rabarbaranum",
+          "P": "kartöflunum",
+          "C": "gulrótunum",
+          "ó": "rófunum"
         }
       },
       "wild": {
@@ -7721,8 +7954,9 @@
         "loc": "hveragerdi",
         "lawn": {
           "w": 14,
-          "d": 11.2
+          "d": 14.4
         },
+        "hofTief": 6.4,
         "trees": [
           {
             "id": "O1",
@@ -7734,7 +7968,7 @@
               "G": []
             },
             "x": 5.3,
-            "z": -4.1
+            "z": -5.7
           },
           {
             "id": "O2",
@@ -7746,12 +7980,12 @@
               "G": []
             },
             "x": 5.4,
-            "z": 0.4
+            "z": -1.2
           }
         ],
         "shed": {
           "x": -6.1,
-          "z": -4.9,
+          "z": -6.5,
           "kit": {
             "size": "klein",
             "wall": "holz",
@@ -7770,22 +8004,22 @@
         },
         "heap": {
           "x": -6.2,
-          "z": 1
+          "z": -0.6
         },
         "tankAt": {
           "x": -6.2,
-          "z": 0.1
+          "z": -1.5
         },
         "paths": [
           [
             0,
-            -1.8,
+            -3.4,
             13.6,
             0.8
           ],
           [
             -4.8,
-            0.4,
+            -1.2,
             0.7,
             3.6
           ]
@@ -7795,7 +8029,7 @@
             "id": "I",
             "name": "Tómatar & basilíka",
             "x": -2.5,
-            "z": -3.6,
+            "z": -5.2,
             "type": "boden",
             "border": "holz",
             "h": 0.2,
@@ -7813,7 +8047,7 @@
             "id": "II",
             "name": "Salat & kryddjurtir",
             "x": 1.5,
-            "z": -3.6,
+            "z": -5.2,
             "type": "boden",
             "border": "holz",
             "h": 0.2,
@@ -7831,7 +8065,7 @@
             "id": "III",
             "name": "Rófur & kartöflur",
             "x": -2.5,
-            "z": 0.1,
+            "z": -1.5,
             "type": "boden",
             "border": "holz",
             "h": 0.2,
@@ -7849,7 +8083,7 @@
             "id": "IV",
             "name": "Jarðarber & eldpipar",
             "x": 1.5,
-            "z": 0.1,
+            "z": -1.5,
             "type": "boden",
             "border": "holz",
             "h": 0.2,
@@ -7864,57 +8098,7 @@
             ]
           }
         ],
-        "deko": [
-          {
-            "id": "dk_is1",
-            "k": "holzbank",
-            "x": -6.2,
-            "z": -3.3,
-            "r": 1
-          },
-          {
-            "id": "dk_is2",
-            "k": "metalltisch",
-            "x": -5.4,
-            "z": -3.3,
-            "r": 0
-          },
-          {
-            "id": "dk_is3",
-            "k": "kuebel",
-            "x": 4.1,
-            "z": -4.6,
-            "r": 0
-          },
-          {
-            "id": "dk_is4",
-            "k": "kuebel",
-            "x": 6.2,
-            "z": -1,
-            "r": 0
-          },
-          {
-            "id": "dk_is5",
-            "k": "kuebel",
-            "x": -3.6,
-            "z": 2,
-            "r": 0
-          },
-          {
-            "id": "dk_is6",
-            "k": "regal",
-            "x": 3.6,
-            "z": 1.9,
-            "r": 2
-          },
-          {
-            "id": "dk_is7",
-            "k": "gelbebank",
-            "x": 0.4,
-            "z": 1.9,
-            "r": 2
-          }
-        ]
+        "deko": []
       },
       "_file": "prototype/src/js/15-region-is.js"
     },
@@ -8558,12 +8742,16 @@
       },
       "pilze": [
         "fliegenpilz",
-        "matsutake"
+        "matsutake",
+        "steinpilz",
+        "pfifferling"
       ],
       "tiere": [
         "kreuzspinne",
         "gluehwuermchen",
-        "kroete"
+        "kroete",
+        "florfliege",
+        "ohrwurm"
       ],
       "tierLat": {
         "wild": "Macaca fuscata",
@@ -9277,6 +9465,12 @@
           "k": "windspiel",
           "von": 160,
           "bis": 260,
+          "p": 1
+        },
+        {
+          "k": "grille",
+          "von": 210,
+          "bis": 300,
           "p": 1
         }
       ],
@@ -10412,10 +10606,8 @@
           {
             "auf": "Kaum ist der Schnee weg, beginnt die kurze Saison. Säe früh und richte die ersten Beete her.",
             "t": "Nach dem Schnee",
-            "zu": "Das erste Grün ist da. Eine niedrige Zedernbank steht vor der Veranda.",
-            "bau": [
-              "holzbaenke"
-            ],
+            "zu": "Das erste Grün ist da. Du kannst nun in der Gartenausstattung passende Stücke rund um die Veranda aufstellen.",
+            "bau": [],
             "sagt": [
               [
                 "nachbar",
@@ -10430,14 +10622,8 @@
           {
             "auf": "Der Sommer ist kurz und warm. Ernte und trockne, was die Sonne hergibt.",
             "t": "Lichter am Bach",
-            "zu": "Abends schimmern warme Papierlaternen entlang des Weges, während die Frösche singen.",
-            "bau": [
-              "laternen"
-            ],
-            "farben": [
-              "papier",
-              "zinnober"
-            ],
+            "zu": "Der Garten füllt sich mit Duft und Leben, während abends die Frösche am Bach singen.",
+            "bau": [],
             "sagt": [
               [
                 "nachbar",
@@ -10451,17 +10637,9 @@
           },
           {
             "auf": "Der Herbst ist die wichtigste Zeit: einlegen, trocknen, lagern für die langen Schneetage.",
-            "t": "Kisten vor dem Haus",
-            "zu": "Vor der Engawa stehen nun Zedernkisten mit Kräutern und Blumen.",
-            "bau": [
-              "holzkisten"
-            ],
-            "farben": [
-              "kirschbluete",
-              "schnee",
-              "ocker",
-              "indigo"
-            ],
+            "t": "Vorräte vor dem Haus",
+            "zu": "Fässer und Vorräte füllen sich für den Winter im Schnee-Tal.",
+            "bau": [],
             "sagt": [
               [
                 "nachbar",
@@ -10476,10 +10654,8 @@
           {
             "auf": "Mit vollen Fässern und ruhigem Gewissen darf der erste Schnee fallen.",
             "t": "Unser Tal im Winter",
-            "zu": "Zum Obon-Fest steht ein kleiner Holzbogen am Weg. Das Jahr hat sich gerundet.",
-            "bau": [
-              "holzbogen"
-            ],
+            "zu": "Das Jahr hat sich gerundet. Im Garten wartet ein ruhiger Platz an Kotoji-Laterne, Steinpagode oder Katzenschrein.",
+            "bau": [],
             "sagt": [
               [
                 "nachbar",
@@ -11320,6 +11496,108 @@
             "pants": "rock",
             "pantsC": 0
           }
+        },
+        {
+          "id": "fumiko",
+          "n": "Fumiko-san (文子さん)",
+          "wer": "Betreibt einen kleinen Teeladen an der Kreuzung",
+          "ab": 4,
+          "mag": [
+            "i",
+            "ü",
+            "m"
+          ],
+          "t": "Fumiko-san mag ruhige Morgenstunden und trocknet gern Shiso und Kräuter vor ihrem Laden.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "ü"
+            },
+            {
+              "art": "samen",
+              "k": "S"
+            },
+            {
+              "art": "samen",
+              "k": "B"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "おはようございます。今日も穏やかですね。",
+              "紫蘇のいい香りがしますね。",
+              "お茶を飲みながら眺めたくなります。"
+            ],
+            "wunsch": [
+              "紫蘇の葉か白菜を少し分けていただけますか？",
+              "ミントがあると夏のお茶がさわやかになります。"
+            ],
+            "danke": [
+              "どうもありがとう！お店のみんなも喜びます。",
+              "今度、おいしいお茶を持ってきますね。"
+            ]
+          },
+          "chr": {
+            "skin": 1,
+            "hair": 4,
+            "hairC": 4,
+            "falten": true,
+            "topArt": "hemd",
+            "top": 0,
+            "pants": "rock",
+            "pantsC": 2
+          }
+        },
+        {
+          "id": "kenta",
+          "n": "Kenta (健太)",
+          "wer": "Junger Zimmermann aus dem Dorf, baut gern Rankhilfen",
+          "ab": 5,
+          "mag": [
+            "T",
+            "e",
+            "B"
+          ],
+          "t": "Kenta schaut ab und zu vorbei und freut sich über frisches Sommergemüse für die Feierabendküche.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "T"
+            },
+            {
+              "art": "samen",
+              "k": "C"
+            },
+            {
+              "art": "samen",
+              "k": "D"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "やあ、お疲れさまです！",
+              "この支柱、しっかりしていますね。",
+              "今日もいい仕事ができそうです。"
+            ],
+            "wunsch": [
+              "トマトかなすが余っていたら、少しもらえますか？",
+              "いんげんがあると食卓がにぎやかになります。"
+            ],
+            "danke": [
+              "うわあ、助かります！ありがとうございます。",
+              "棚がぐらついたら、いつでも呼んでください。"
+            ]
+          },
+          "chr": {
+            "skin": 1,
+            "hair": 1,
+            "hairC": 0,
+            "beard": "stoppel",
+            "topArt": "tee",
+            "top": 1,
+            "pants": "hose",
+            "pantsC": 1
+          }
         }
       ],
       "erinnern": {
@@ -11335,7 +11613,13 @@
           "g": "小松菜",
           "y": "枝豆",
           "U": "きゅうり",
-          "R": "いちご"
+          "R": "いちご",
+          "i": "紫蘇",
+          "ü": "白菜",
+          "m": "ミント",
+          "T": "トマト",
+          "e": "なす",
+          "B": "いんげん"
         }
       },
       "wild": {
@@ -12913,9 +13197,11 @@
           "Giobatta",
           "Luigi",
           "Matteo",
-          "Andrea",
           "Piero",
-          "Elio"
+          "Elio",
+          "Andrea",
+          "Fiore",
+          "Celeste"
         ]
       },
       "gesten": [
@@ -12991,7 +13277,9 @@
       },
       "pilze": [
         "steinpilz",
-        "knollenblaetter"
+        "knollenblaetter",
+        "pfifferling",
+        "schopftintling"
       ],
       "tiere": [
         "florfliege",
@@ -13684,7 +13972,9 @@
             "Elio"
           ],
           "nb": [
-            "Andrea"
+            "Andrea",
+            "Fiore",
+            "Celeste"
           ]
         }
       },
@@ -13727,6 +14017,12 @@
           "von": 1,
           "bis": 366,
           "p": 0.3
+        },
+        {
+          "k": "grille",
+          "von": 150,
+          "bis": 290,
+          "p": 0.8
         }
       ],
       "music": {
@@ -14840,10 +15136,8 @@
           {
             "auf": "Die unterste Trockenmauer bröckelt. Setz die ersten Steine zurück und gieß deine ersten Pflanzen aus der Zisterne.",
             "t": "Die ersten Steine",
-            "zu": "Das erste Stück Mauer hält. Eine Holzbank steht jetzt im Schatten der Olive.",
-            "bau": [
-              "holzbaenke"
-            ],
+            "zu": "Das erste Stück Mauer hält und trägt die Erde am Hang.",
+            "bau": [],
             "sagt": [
               [
                 "vecchio",
@@ -14858,14 +15152,8 @@
           {
             "auf": "Im Sommer brennt die Sonne. Mulche die Beete, ernte Tomaten und koch für die Helfer ein gutes Vesper.",
             "t": "Sommerabend am Hang",
-            "zu": "Abends leuchten warme Laternen am Weg. Man hört das Meer bis hier herauf.",
-            "bau": [
-              "laternen"
-            ],
-            "farben": [
-              "ocker",
-              "terrakotta"
-            ],
+            "zu": "Im Schatten der Olive wird es abends kühl, und man hört das Meer bis hier herauf.",
+            "bau": [],
             "sagt": [
               [
                 "vecchio",
@@ -14880,16 +15168,8 @@
           {
             "auf": "Im Herbst kommen die großen Arbeiten. Sammle Samen, häng den Igelhaufen an und repariere weitere Meter.",
             "t": "Kräuter in allen Fugen",
-            "zu": "Neben den Mauern stehen jetzt Holzkisten voller Kräuter und Blumen. Die Terrassen blühen wieder.",
-            "bau": [
-              "holzkisten"
-            ],
-            "farben": [
-              "terrakotta",
-              "ocker",
-              "schnee",
-              "schieferblau"
-            ],
+            "zu": "Kräuter und Blumen füllen wieder jede Fuge der Terrassen.",
+            "bau": [],
             "sagt": [
               [
                 "vecchio",
@@ -14904,15 +15184,8 @@
           {
             "auf": "Wenn das Jahr sich rundet, sind die Terrassen wieder ein stolzer Orto über dem Meer.",
             "t": "Orto sulla fascia",
-            "zu": "Zum Fest von San Giovanni steht ein kleiner Holzbogen am Eingang. Alle kennen den Weg hierher.",
-            "bau": [
-              "holzbogen"
-            ],
-            "farben": [
-              "dunkelholz",
-              "holz",
-              "sand"
-            ],
+            "zu": "Die Mauern stehen fest, und alle im Dorf kennen den Weg zu deinem Orto.",
+            "bau": [],
             "sagt": [
               [
                 "vecchio",
@@ -15704,6 +15977,108 @@
             "pants": "shorts",
             "pantsC": 0
           }
+        },
+        {
+          "id": "marta",
+          "n": "Zia Marta",
+          "wer": "Olivenbäuerin aus dem Tal unterhalb der Trockenmauer",
+          "ab": 4,
+          "mag": [
+            "f",
+            "r",
+            "o"
+          ],
+          "t": "Zia Marta kennt jeden alten Olivenbaum am Hang und tauscht im Herbst gern Kräuter gegen frisches Öl.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "r"
+            },
+            {
+              "art": "samen",
+              "k": "t"
+            },
+            {
+              "art": "samen",
+              "k": "S"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Buongiorno! Che bella luce sulle fasce.",
+              "Il rosmarino qui viene fortissimo.",
+              "Un buon orto è la metà della casa."
+            ],
+            "wunsch": [
+              "Avresti un finocchio o un rametto di rosmarino?",
+              "Un po’ di origano profumerebbe tutta la cucina."
+            ],
+            "danke": [
+              "Grazie cara, sei sempre così gentile!",
+              "A ottobre ti porto un po’ di olio nuovo."
+            ]
+          },
+          "chr": {
+            "skin": 2,
+            "hair": 6,
+            "hairC": 4,
+            "falten": true,
+            "topArt": "hemd",
+            "top": 3,
+            "pants": "rock",
+            "pantsC": 1
+          }
+        },
+        {
+          "id": "lorenzo",
+          "n": "Lorenzo",
+          "wer": "Fischer aus dem kleinen Hafen, kocht gern mit frischen Bohnen",
+          "ab": 5,
+          "mag": [
+            "B",
+            "Z",
+            "J"
+          ],
+          "t": "Lorenzo bringt manchmal Salzluft und eine gute Geschichte von der Mole mit nach oben.",
+          "dank": [
+            {
+              "art": "samen",
+              "k": "B"
+            },
+            {
+              "art": "samen",
+              "k": "D"
+            },
+            {
+              "art": "samen",
+              "k": "C"
+            }
+          ],
+          "say": {
+            "gruss": [
+              "Ciao! Oggi il mare è uno specchio.",
+              "Che profumo di terra buona.",
+              "Stasera faccio una zuppa semplice."
+            ],
+            "wunsch": [
+              "Hai qualche fagiolino o cipolla per il brodo?",
+              "Un mazzetto di prezzemolo andrebbe proprio bene."
+            ],
+            "danke": [
+              "Perfetto, grazie mille! Ci si vede sul sentiero.",
+              "Alla prossima marea buona!"
+            ]
+          },
+          "chr": {
+            "skin": 2,
+            "hair": 3,
+            "hairC": 1,
+            "beard": "stoppel",
+            "topArt": "tee",
+            "top": 2,
+            "pants": "hose",
+            "pantsC": 0
+          }
         }
       ],
       "erinnern": {
@@ -15719,7 +16094,13 @@
           "a": "carciofi",
           "Y": "zucchine",
           "U": "cetrioli",
-          "e": "melanzane"
+          "e": "melanzane",
+          "f": "finocchi",
+          "r": "rosmarino",
+          "o": "origano",
+          "B": "fagiolini",
+          "Z": "cipolle",
+          "J": "prezzemolo"
         }
       },
       "wild": {
@@ -21775,7 +22156,11 @@
           "Oumou",
           "Dieynaba",
           "Samba",
-          "Demba"
+          "Demba",
+          "Amadou",
+          "Mamadou",
+          "Mame",
+          "Yacine"
         ]
       },
       "gesten": [
@@ -21830,7 +22215,9 @@
       "pilze": [
         "termitomyces"
       ],
-      "tiere": [],
+      "tiere": [
+        "florfliege"
+      ],
       "tierLat": {
         "wild": "Oryctolagus cuniculus"
       },
@@ -22335,7 +22722,13 @@
           ],
           "m": [
             "Samba",
-            "Demba"
+            "Demba",
+            "Amadou",
+            "Mamadou"
+          ],
+          "nb": [
+            "Mame",
+            "Yacine"
           ],
           "mPants": [
             "hose",
@@ -22357,6 +22750,22 @@
             "keiner",
             "stoppel",
             "vollbart"
+          ],
+          "nbPants": [
+            "hose",
+            "rock",
+            "shorts"
+          ],
+          "nbHat": [
+            "keiner",
+            "kopftuch",
+            "stroh",
+            "fischer"
+          ],
+          "nbOver": [
+            "keins",
+            "keins",
+            "leinen"
           ]
         }
       },
@@ -25370,7 +25779,9 @@
           "Quiyahuitl",
           "Coatl",
           "Ozomatli",
-          "Elotl"
+          "Elotl",
+          "Atl",
+          "Tlalli"
         ]
       },
       "gesten": [
@@ -25421,10 +25832,18 @@
           }
         ]
       },
-      "pilze": [],
+      "pilze": [
+        "riesenbovist",
+        "schopftintling",
+        "pfifferling",
+        "steinpilz"
+      ],
       "tiere": [
         "monarch",
-        "acocil"
+        "acocil",
+        "florfliege",
+        "kreuzspinne",
+        "gluehwuermchen"
       ],
       "tierLat": {
         "wild": "Procyon lotor"
@@ -25968,6 +26387,10 @@
             "Ozomatli",
             "Elotl"
           ],
+          "nb": [
+            "Atl",
+            "Tlalli"
+          ],
           "mOver": [
             "tilma",
             "tilma",
@@ -25981,6 +26404,15 @@
             "keiner",
             "keiner",
             "stoppel"
+          ],
+          "nbOver": [
+            "tilma",
+            "huipil",
+            "keins"
+          ],
+          "nbTopArt": [
+            "hemd",
+            "ohne"
           ]
         }
       },
@@ -26998,6 +27430,19 @@
       },
       "feste": [
         {
+          "d": 90,
+          "n": "Tozoztontli, das Fest der ersten Saat",
+          "bau": [
+            "wimpel"
+          ],
+          "farben": [
+            "maigruen",
+            "ocker"
+          ],
+          "t": "Die ersten Blumen des Frühlings werden an den Stegen aufgehängt, und man bittet die Wolken um guten Regen für die junge Saat.",
+          "say": "Ma hualauh in quiahuitl!"
+        },
+        {
           "d": 112,
           "n": "Huey Tozoztli",
           "t": "Junge Maispflanzen stehen geschmückt in jedem Haus, und das Saatgut für dieses Jahr wird gesegnet.",
@@ -27055,6 +27500,20 @@
           "dank": "Cualli in xochitl!"
         },
         {
+          "d": 260,
+          "n": "Ochpaniztli, das Erntefest",
+          "bau": [
+            "laternen",
+            "tafel"
+          ],
+          "farben": [
+            "ocker",
+            "terrakotta"
+          ],
+          "t": "Die Wege und Stege werden sauber gefegt. Die volle Maisernte liegt in Körben bereit, und alle danken dem Kanal.",
+          "say": "Cualli in pixquitl!"
+        },
+        {
           "d": 296,
           "n": "Tepeilhuitl, das Fest der Berge",
           "bau": [
@@ -27078,10 +27537,8 @@
           {
             "auf": "Die Kanäle glänzen, der Boden wartet auf frischen Schlamm. Pflanz die ersten drei Schwestern.",
             "t": "Frischer Schlamm, neues Leben",
-            "zu": "Das erste Grün wächst kräftig. Am Ufer steht nun eine Holzbank im Schatten.",
-            "bau": [
-              "holzbaenke"
-            ],
+            "zu": "Das erste Grün wächst kräftig im frischen Schlamm der Chinampa.",
+            "bau": [],
             "sagt": [
               [
                 "nachbar",
@@ -27096,14 +27553,8 @@
           {
             "auf": "Wenn der Regen kommt, wächst alles zugleich. Ernte Bohnen, Chili und Squash und teile sie.",
             "t": "Lichter am Kanal",
-            "zu": "Abends spiegeln sich warme Laternen im ruhigen Wasser der Chinampa.",
-            "bau": [
-              "laternen"
-            ],
-            "farben": [
-              "ocker",
-              "terrakotta"
-            ],
+            "zu": "Am ruhigen Wasser der Chinampa teilen die Nachbarn Bohnen, Chili und Kürbis.",
+            "bau": [],
             "sagt": [
               [
                 "nachbar",
@@ -27118,16 +27569,8 @@
           {
             "auf": "Sammle Blumen für das Fest und trockne Mais und Chilis in der warmen Sonne des Hochtals.",
             "t": "Blumen am Ufer",
-            "zu": "Entlang des Streifens stehen nun Holzkisten voller Studentenblumen.",
-            "bau": [
-              "holzkisten"
-            ],
-            "farben": [
-              "ocker",
-              "terrakotta",
-              "zinnober",
-              "altrosa"
-            ],
+            "zu": "Studentenblumen leuchten am Rand des Streifens, während Mais und Chilis trocknen.",
+            "bau": [],
             "sagt": [
               [
                 "nachbar",
@@ -27142,15 +27585,8 @@
           {
             "auf": "Die Vorräte sind voll, die Kanäle klar. Die Chinampa trägt wie seit jeher.",
             "t": "Nochinan",
-            "zu": "Zu Etzalcualiztli steht ein Holzbogen am Steg. Das Wasser und die Erde arbeiten zusammen.",
-            "bau": [
-              "holzbogen"
-            ],
-            "farben": [
-              "holz",
-              "dunkelholz",
-              "terrakotta"
-            ],
+            "zu": "Wasser und Erde arbeiten zusammen wie seit jeher.",
+            "bau": [],
             "sagt": [
               [
                 "nachbar",
@@ -44129,7 +44565,7 @@
           "id": "amb",
           "label": "amb (AMBK)",
           "status": "ok",
-          "detail": "glocke, grille"
+          "detail": "glocke, grille, frosch"
         },
         {
           "id": "music",
@@ -44269,7 +44705,7 @@
           "id": "g0",
           "label": "g0() Startgarten",
           "status": "ok",
-          "detail": "2 Bäume, 4 Beete, 7 Deko"
+          "detail": "2 Bäume, 4 Beete, 0 Deko"
         },
         {
           "id": "chrDef",
@@ -44361,7 +44797,7 @@
           "id": "amb",
           "label": "amb (AMBK)",
           "status": "ok",
-          "detail": "zikade, frosch, windspiel"
+          "detail": "zikade, frosch, windspiel, grille"
         },
         {
           "id": "music",
@@ -44489,7 +44925,7 @@
           "id": "amb",
           "label": "amb (AMBK)",
           "status": "ok",
-          "detail": "moewe, zikade, glocke"
+          "detail": "moewe, zikade, glocke, grille"
         },
         {
           "id": "music",

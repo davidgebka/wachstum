@@ -13,7 +13,7 @@ const wegFeld = (() => { let von = null, F = null; return () => { // Nachschlage
 }; })();
 const wegAn = (x, z) => { if (!GARD.wege) return null; const F = wegFeld(); return F.M.get(F.i(x) + ',' + F.j(z)) || null; };
 // liegt eine Platte im Rechteck? Berühren am Rand ist erlaubt
-const wegIn = (x, z, hw, hd) => !!GARD.wege && GARD.wege.some((w) => Math.abs(w[1] - x) < hw + WEGC / 2 - 0.06 && Math.abs(w[2] - z) < hd + WEGC / 2 - 0.06);
+const wegIn = (x, z, hw, hd) => hofWegIn(x, z, hw, hd) || !!GARD.wege && GARD.wege.some((w) => Math.abs(w[1] - x) < hw + WEGC / 2 - 0.06 && Math.abs(w[2] - z) < hd + WEGC / 2 - 0.06);
 // Hier darf eine Platte dieser Art liegen: wo die Figur gehen kann, nicht auf Treppe, Kante und altem Weg
 const wegGeht = (x, z, k) => {
   const A = wegArt(k); if (!A || !inLawn(x, z, 0.14) || imBach(x, z, 0.1) || aufTreppe(x, z)) return false; if (A.wo && drinnen(x, z) !== (A.wo === 'innen')) return false;

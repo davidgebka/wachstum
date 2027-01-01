@@ -17,7 +17,16 @@ const THL = { max: [0, 6, 12, 18], n: ['aus', 'wenig', 'mittel', 'viel'], mol: 0
 const HUMMELT = 70, PINSELT = 5, NAEHRT = 14; // Tage, die ein Hummelkasten, ein Durchgang mit dem Pinsel und eine Füllung Nährlösung reichen
 // Hof im Freien vor dem Glas: gelaende.hof = { d: Tiefe in m am Südrand, tuer, topf: Abstand von Tür und heißem Topf zum Westrand, boden: Farbe }
 const hofZ = () => -0.2 + GARD.lawn.d / 2 - (GEL.hof ? GEL.hof.d : 0), hofTuer = () => GEL.hof.tuer - GARD.lawn.w / 2;
-const topfOrt = () => (GEL.hof && THAUS && THAUS.topf ? { x: GEL.hof.topf - GARD.lawn.w / 2, z: hofZ() + GEL.hof.d / 2, r: 0.8 } : null);
+const HOFALT = 3.2, HOFTOPF = 1.6; // so tief war der Hof bis v0.168 (Punkt 233); so weit steht der heiße Topf vor dem Glas
+// Der Weg von draußen: gerade von der Tür zum Südrand, durch die Lücke im Rand und bis an die Bildkante. Er bleibt frei, darauf lässt sich nichts bauen
+const hofWeg = () => (GEL.hof && GEL.hof.weg ? { x: hofTuer(), hw: 0.45, z0: hofZ() + 0.1, z1: -0.2 + GARD.lawn.d / 2 } : null);
+const hofWegIn = (x, z, hw, hd) => { const w = hofWeg(); return !!w && Math.abs(x - w.x) < w.hw + hw && z + hd > w.z0 && z - hd < w.z1; };
+// Alte Gärten bekommen den tieferen Hof einmal dazu: Der Streifen kommt außen an, alles Vorhandene behält seinen Platz
+const hofBreiter = () => {
+  const plus = GEL.hof && GARD.hofTief !== GEL.hof.d ? GEL.hof.d - (GARD.hofTief || HOFALT) : 0; if (GEL.hof) GARD.hofTief = GEL.hof.d; else delete GARD.hofTief; if (!(plus > 0)) return;
+  GARD.lawn.d = Math.round((GARD.lawn.d + plus) * 10) / 10; if (GARD.land) GARD.land.d = Math.max(GARD.land.d, GARD.lawn.d); schieben(0, -plus / 2);
+};
+const topfOrt = () => (GEL.hof && THAUS && THAUS.topf ? { x: GEL.hof.topf - GARD.lawn.w / 2, z: hofZ() + HOFTOPF, r: 0.8 } : null);
 const topfGrad = (d) => (thAus(d) ? 34 : [8, 37, 40][thWaermeAt(d)[2]]);
 // Brotplatz in der heißen Erde neben dem Topf
 const brotOrt = () => { const T = topfOrt(); return T ? { x: T.x + 1.75, z: T.z + 0.35 } : null; };

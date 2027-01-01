@@ -95,6 +95,9 @@ const nutzStreicheln = (k, i) => {
 };
 // kurze Laute, mit den Umgebungsgeräuschen an- und ausgeschaltet
 const nutzLaut = (k) => {
-  if (!st.sound || !AC || !AMB) return; const L = NBILD[k].laut; if (!L) return; let t = AC.currentTime + 0.02;
+  if (!st.sound || !AC || !AMB) return; const L = NBILD[k].laut; if (L) tonFolge(L);
+};
+const tonFolge = (L) => {
+  let t = AC.currentTime + 0.02;
   L.forEach(([f0, f1, len, typ, v]) => { const os = AC.createOscillator(), g = AC.createGain(), bp = AC.createBiquadFilter(); os.type = typ || 'sawtooth'; os.frequency.setValueAtTime(f0, t); os.frequency.exponentialRampToValueAtTime(f1, t + len); bp.type = 'bandpass'; bp.frequency.value = Math.max(f0, f1) * 1.6; bp.Q.value = 1.2; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.16 * (v || 1), t + len * 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + len); os.connect(bp); bp.connect(g); g.connect(AMB); os.start(t); os.stop(t + len + 0.02); t += len + 0.05; });
 };

@@ -135,6 +135,7 @@ const nbTierKey = (raw) => {
   if (/^huhn/.test(s)) return 'huhn';
   if (/^ente/.test(s)) return 'ente';
   if (/^schaf/.test(s)) return 'schaf';
+  if (/islandpferd/.test(s)) return 'islandpferd';
   if (/^ziege/.test(s)) return 'ziege';
   if (/^seide/.test(s)) return 'seide';
   if (/^taube/.test(s)) return 'taube';
@@ -180,6 +181,7 @@ const nbTierSvg = (kind, seen) => {
     huhn: sh + '<rect x="35" y="47" width="3" height="10" fill="' + C('ocker') + '"/><rect x="45" y="47" width="3" height="10" fill="' + C('ocker') + '"/><ellipse cx="40" cy="39" rx="16" ry="12" fill="' + C('terrakotta') + '"/><path d="M26 36L16 24l6 17Z" fill="' + C('holz') + '"/><circle cx="52" cy="25" r="8" fill="' + C('terrakotta') + '"/><circle cx="50" cy="17" r="3.4" fill="' + C('zinnober') + '"/><circle cx="54" cy="18" r="2.8" fill="' + C('zinnober') + '"/><path d="M59 24l8 3-8 3Z" fill="' + C('ocker') + '"/>' + eye(54, 24, 1.6),
     ente: sh + '<ellipse cx="42" cy="46" rx="22" ry="6" fill="' + C('meer') + '" opacity=".45"/><ellipse cx="38" cy="40" rx="17" ry="10" fill="' + C('schnee') + '"/><path d="M24 38l-9-8 4 12Z" fill="' + C('sand') + '"/><rect x="48" y="21" width="9" height="16" rx="4.5" fill="' + C('waldgruen') + '"/><circle cx="53" cy="21" r="7.5" fill="' + C('waldgruen') + '"/><path d="M59 20h11c2 0 2 5 0 5H59Z" fill="' + C('ocker') + '"/>' + eye(55, 19.5, 1.6),
     schaf: sh + '<rect x="29" y="44" width="4" height="14" rx="1.5" fill="' + K + '"/><rect x="49" y="44" width="4" height="14" rx="1.5" fill="' + K + '"/><circle cx="31" cy="34" r="10" fill="' + C('papier') + '"/><circle cx="42" cy="31" r="12" fill="' + C('schnee') + '"/><circle cx="52" cy="35" r="10" fill="' + C('papier') + '"/><circle cx="40" cy="40" r="11" fill="' + C('papier') + '"/><ellipse cx="60" cy="31" rx="8" ry="6.5" fill="' + K + '"/>' + (seen ? '<circle cx="63" cy="30" r="1.6" fill="' + nbCol('schnee') + '"/>' : ''),
+    islandpferd: sh + '<path d="M17 31c-7 6-7 16-4 25 5-3 7-12 8-20Z" fill="' + C('dunkelholz') + '"/><path d="M22 42h6v17h-6Zm25 0h6v17h-6Z" fill="' + C('holz') + '"/><path d="M17 31c5-6 22-3 33-5l10-14c3-3 7-1 10 3l6 8c1 3-3 5-6 4l-6-2c-3 4-5 10-6 14-3 10-34 12-40 5-3-4-3-9-1-13Z" fill="' + C('bronze') + '"/><path d="M29 42h6v17h-6Zm25 0h6v17h-6Z" fill="' + C('bronze') + '"/><path d="M62 10c-9 3-15 11-18 19 5 3 10 2 14-3l6-9c2 2 4 2 5 0-1-5-4-8-7-7Z" fill="' + C('dunkelholz') + '"/>' + eye(66.5, 18.5, 1.5),
     ziege: sh + '<rect x="28" y="44" width="3.5" height="14" fill="' + C('holz') + '"/><rect x="49" y="44" width="3.5" height="14" fill="' + C('holz') + '"/><ellipse cx="40" cy="38" rx="16" ry="10" fill="' + C('creme') + '"/><rect x="49" y="21" width="8" height="16" rx="4" fill="' + C('creme') + '"/><ellipse cx="58" cy="23" rx="8" ry="6" fill="' + C('creme') + '"/><path d="M53 18c-4-9-11-9-9-2 2-3 5-2 7 3Z" fill="' + C('bronze') + '"/><path d="M60 28l-2 8-3-7Z" fill="' + C('sand') + '"/>' + eye(60, 21.5, 1.5),
     seide: sh + '<ellipse cx="42" cy="48" rx="26" ry="7" fill="' + C('maigruen') + '"/><circle cx="24" cy="37" r="7" fill="' + C('creme') + '"/><circle cx="33" cy="34" r="7.5" fill="' + C('schnee') + '"/><circle cx="43" cy="34" r="7.5" fill="' + C('creme') + '"/><circle cx="53" cy="36" r="7" fill="' + C('schnee') + '"/>' + eye(56, 35, 1.5),
     taube: sh + '<rect x="36" y="47" width="3" height="10" fill="' + C('terrakotta') + '"/><rect x="44" y="47" width="3" height="10" fill="' + C('terrakotta') + '"/><path d="M29 41l-14 8 16 1Z" fill="' + C('schiefer') + '"/><ellipse cx="41" cy="38" rx="14" ry="11" fill="' + C('schieferblau') + '"/><circle cx="51" cy="24" r="7.5" fill="' + C('schiefer') + '"/><path d="M58 23l6 2.5-6 2Z" fill="' + C('ocker') + '"/>' + eye(53, 23, 1.5),
@@ -315,8 +317,8 @@ const nbVoegel = (k) => {
 };
 const nbTiere = (k) => {
   const pa = typeof petArten === 'function' ? petArten() : [];
-  const tHere = typeof tierFuerRegion === 'function' ? tierFuerRegion() : [];
-  const tOther = typeof TIER_ARTEN !== 'undefined' ? TIER_ARTEN.filter((a) => !tHere.includes(a)) : [];
+  const tAlle = typeof tierFuerRegion === 'function' ? tierFuerRegion() : [], tNach = tAlle.filter((a) => a.rolle === 'nachbar'), tHere = tAlle.filter((a) => a.rolle !== 'nachbar'); // nachbar: lebt auf dem Hof nebenan
+  const tOther = typeof TIER_ARTEN !== 'undefined' ? TIER_ARTEN.filter((a) => !tAlle.includes(a)) : [];
   const tGot = tHere.filter((a) => st.tiere && st.tiere[a.id]).length;
   if (k) {
     if (k.startsWith('nutz:')) {
@@ -326,7 +328,7 @@ const nbTiere = (k) => {
     if (k.startsWith('tier:')) {
       const tid = k.slice(5), a = typeof TIER_ARTEN !== 'undefined' ? TIER_ARTEN.find((x) => x.id === tid) : null;
       if (a) { const da = !!(st.tiere && st.tiere[a.id]), lat = typeof tierLat === 'function' ? tierLat(a) : a.l;
-        return nbDetailHtml('data-nbt="tiere"', 'Alle Tiere', nbTierSvg(a.id, da), da ? a.n : '?', da ? lat : '', da ? 'entdeckt' : 'noch nicht entdeckt', da ? a.t : 'Tippe dieses Tier im Garten an, um es einzutragen.', [['Status', da ? 'entdeckt' : 'noch nicht entdeckt']]); }
+        return nbDetailHtml('data-nbt="tiere"', 'Alle Tiere', da && a.id === 'islandpferd' ? '<canvas class="nbImg" width="168" height="136" data-pet="islandpferd" aria-hidden="true"></canvas>' : nbTierSvg(a.id, da), da ? a.n : '?', da ? lat : '', da ? 'entdeckt' : 'noch nicht entdeckt', da ? a.t : 'Tippe dieses Tier im Garten an, um es einzutragen.', [['Status', da ? 'entdeckt' : 'noch nicht entdeckt']].concat((da && a.merk) || [])); }
     }
     if (k.startsWith('pet:')) {
       const pk = k.slice(4), nm = pk === 'hund' ? 'Hund' : pk === 'katze' ? 'Katze' : pk === 'schildkroete' ? 'Landschildkröte' : pk === 'kaefer' ? 'Japanischer Nashornkäfer' : pk;
@@ -347,6 +349,7 @@ const nbTiere = (k) => {
       const pic = pk === 'katze' || pk === 'hund' || pk === 'schildkroete' ? '<canvas class="nbImg" width="168" height="136" data-pet="' + pk + '" aria-hidden="true"></canvas>' : nbTierSvg(pk, true);
       return nbCardHtml({ attrs: 'data-nbti="pet:' + pk + '"', pic, title: esc(nm), lat: typeof PETLAT === 'object' ? PETLAT[pk] : '' });
     }).join('') + '</div>' : '')
+    + (tNach.length ? '<h3>Auf dem Nachbarhof</h3><div class="nbGrid">' + tNach.map(tCard).join('') + '</div>' : '')
     + (tHere.length ? '<h3>Entdeckbare Wild- &amp; Nützlingstiere (' + tGot + '/' + tHere.length + ')</h3><div class="note">Nutz- und Haustiere stehen oben. Hier zählst du nur die <b>' + tHere.length + ' frei lebenden Arten</b> in ' + esc(REG.n) + ': tippe sie im Garten an, um sie einzutragen.</div><div class="nbGrid">' + tHere.map(tCard).join('') + '</div>' : '')
     + '<h3>Kleine Tiere &amp; Wildgäste</h3><div class="nbGrid">' + kleinRows.map(([n, t, l]) => nbCardHtml({ pic: nbTierSvg(n.toLowerCase(), true), title: esc(n), lat: l, sub: nbKurz(t, 64) })).join('') + '</div>'
     + (tOther.length ? '<h3>Weitere Wild- &amp; Nützlingstiere</h3><div class="nbGrid">' + tOther.map(tCard).join('') + '</div>' : '')
@@ -454,9 +457,10 @@ const naturBuch = (tab, x) => {
     el.querySelectorAll('canvas[data-pet]').forEach((cv) => {
       const g = cv.getContext('2d'), pk = cv.dataset.pet; g.clearRect(0, 0, cv.width, cv.height);
       try {
-        const tmp = document.createElement('canvas'); tmp.width = pk === 'schildkroete' ? 140 : 128; tmp.height = pk === 'schildkroete' ? 110 : 96;
+        const tmp = document.createElement('canvas'); tmp.width = pk === 'schildkroete' ? 140 : pk === 'islandpferd' ? 320 : 128; tmp.height = pk === 'schildkroete' ? 110 : pk === 'islandpferd' ? 256 : 96;
         const tg = tmp.getContext('2d');
-        if (pk === 'katze' && typeof drawCat === 'function') drawCat(tg, 'sit', 0);
+        if (pk === 'islandpferd') { tg.scale(2, 2); drawPferd(tg, PFERDE[0], 'toelt', 1, 's', false); }
+        else if (pk === 'katze' && typeof drawCat === 'function') drawCat(tg, 'sit', 0);
         else if (pk === 'hund' && typeof drawDog === 'function') drawDog(tg, GARD.dog || { coat: 0, fur: 'braun' }, 'sit', 0);
         else if (pk === 'schildkroete' && typeof drawTort === 'function') drawTort(tg, GARD.tort || { panzer: 'oliv' }, 'idle', 0);
         const W = tmp.width, H = tmp.height, px = tg.getImageData(0, 0, W, H).data;

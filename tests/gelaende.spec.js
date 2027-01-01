@@ -258,3 +258,13 @@ test('Baustelle: Restzeit am Schild, bei den Aufgaben und im Fenster; das neue L
   await schild.click(); await expect(page.locator('#dlg')).toContainText('Fertig etwa am'); await page.click('#dlg [data-bs]'); await expect(schild).toBeHidden();
   await page.evaluate(() => window.__api.tx((o) => o.landDialog())); await expect(page.locator('#dlg .bSteps li')).toHaveCount(4); expect(errors).toEqual([]);
 });
+
+test('Obstbäume stehen im Kanalgarten nur am Ufer, die Weiden dürfen auf die Beetinseln', () => {
+  const r = rechner({ region: 'xoc', startgarten: true }).jetzt(() => window.__E(`(() => { const ins = (p) => !(landStueck(p.x, p.z, 0) || {}).ufer, L = REG.trees.flatMap((a) => treeSpots(a, ulOf(a).id));
+    return { platz: L.length, insel: L.filter(ins).length, weiden: GARD.wald.filter(ins).length }; })()`));
+  expect(r.platz).toBeGreaterThan(0); expect(r.insel).toBe(0); expect(r.weiden).toBeGreaterThan(3);
+});
+
+test('Lose Lavasteine liegen ohne dunklen Erdsockel im Gras', () => {
+  const r = rechner({ region: 'is', startgarten: true }).jetzt(() => window.__E("(() => { edgeK = ''; edgeTick(); return [!!EDGE3.S, EDGESOIL.children.length]; })()")); expect(r).toEqual([true, 0]);
+});

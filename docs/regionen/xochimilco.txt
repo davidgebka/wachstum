@@ -353,3 +353,6 @@ Alle 20 folgenden kurzen Sätze sind **frei formuliert** und vor einem produktiv
 - Información Estadística Climatológica, [https://smn.conagua.gob.mx/es/climatologia/informacion-climatologica/informacion-estadistica-climatologica](https://smn.conagua.gob.mx/es/climatologia/informacion-climatologica/informacion-estadistica-climatologica)
 - (PDF) The conservation of the axolotl (Ambystoma mexicanum) in, [https://www.researchgate.net/publication/283712016\_The\_conservation\_of\_the\_axolotl\_Ambystoma\_mexicanum\_in\_Xochimilco\_Mexico\_City\_a\_specieshabitat\_action\_plan](https://www.researchgate.net/publication/283712016_The_conservation_of_the_axolotl_Ambystoma_mexicanum_in_Xochimilco_Mexico_City_a_specieshabitat_action_plan)
 
+NACHTRAG v0.169: BÄUME AUF DEN INSELN
+Belegt sind Weiden (ahuejote) am Rand der Chinampas, sie halten das Ufer: https://www.mexicodesconocido.com.mx/ahuejote.html, https://en.wikipedia.org/wiki/Salix_bonplandiana. Für Kapulin und Avocado auf den Beetinseln fand sich kein Beleg. Ein Aufsatz nennt nur allgemein "algunos árboles frutales" im Gebiet: https://decires.cepe.unam.mx/index.php/decires/article/download/127/108/219
+Im Spiel deshalb: Obstbäume nur am Ufer, Weiden auch auf den Inseln. Schon gepflanzte Obstbäume bleiben stehen.

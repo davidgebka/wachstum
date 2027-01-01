@@ -54,9 +54,10 @@ const EINFASSUNG = kat('EINFASSUNG', {
     for (let u = 0; u < L;) { const l0 = 0.36 + 0.28 * r(), l = Math.min(l0, L - u), h = 0.055; if (l > 0.08) put(edgeBox, Math.floor(r() * mats.length), u + l / 2, (r() - 0.5) * 0.015, y0 + h / 2 - 0.004, l - 0.006, h, EDGEW * 1.04, (r() - 0.5) * 0.03); u += l0; }
     return mats;
   } },
-  lavawall: { n: 'Lavasteine mit Moos', tief: 1, bau: ({ L, r, put }) => { // lose Reihe aus Lavabrocken, oben Moos
+  lavawall: { n: 'Lavasteine mit Moos', tief: 1, lose: 1, bau: ({ g, L, r, put }) => { // lose Reihe aus Lavabrocken, oben Moos
     const brocken = new THREE.DodecahedronGeometry(0.5, 0), mats = [lam(TOPF.kohle), lam(TOPF.schiefer), lam(TOPF.oliv)];
-    for (let u = 0.1; u < L - 0.1;) { const l = 0.34 + 0.3 * r(), h = 0.26 + 0.2 * r(); put(brocken, r() < 0.62 ? 0 : 1, u + l / 2, (r() - 0.5) * 0.1, h * 0.36, l * 1.15, h, EDGEW * (0.8 + 0.25 * r()), r() * 0.8, r() * 0.5); if (r() < 0.45) put(brocken, 2, u + l / 2, 0, h * 0.72, l * 0.8, h * 0.4, EDGEW * 0.62, r() * 3); u += l * 0.92; }
+    const weg = g.dir === 'x' && hofWeg(), luecke = (u, l) => weg && Math.abs(g.ax + u + l / 2 - weg.x) < weg.hw + 0.12 + l / 2; // am Weg zur Tür bleibt die Reihe offen
+    for (let u = 0.1; u < L - 0.1;) { const l = 0.34 + 0.3 * r(), q = Math.min(1, 0.3 + (L - u) / 3.2), h = (0.26 + 0.2 * r()) * q; if (luecke(u, l) || r() > q + 0.25) { u += luecke(u, l) ? 0.1 : l; continue; } /* zum freien Ende hin kleiner und lockerer */ put(brocken, r() < 0.62 ? 0 : 1, u + l / 2, (r() - 0.5) * 0.1, h * 0.36, l * 1.15 * q, h, EDGEW * (0.8 + 0.25 * r()) * q, r() * 0.8, r() * 0.5); if (r() < 0.45) put(brocken, 2, u + l / 2, 0, h * 0.72, l * 0.8 * q, h * 0.4, EDGEW * 0.62 * q, r() * 3); u += l * 0.92; }
     return mats;
   } },
   maschendraht: { n: 'Maschendrahtzaun mit Tor', bau: ({ g, L, ux, uz, nx, nz, ang, items, M, Q, E, P, S, put }) => { // Rohrpfosten, gekreuzter Draht; vor einer Straße bleibt das Tor offen
@@ -121,6 +122,7 @@ const edgeTick = () => {
     const soilM = lam(baseCol);
     sides.forEach((s) => {
       const G = edgeSide(REG.edge[s], s); scene.add(G); EDGE3[s] = G;
+      if (EINFASSUNG[REG.edge[s]].lose) return; // lose Steine liegen im Gras, ohne Erdsockel
       // Erd-/Steinstreifen unter der Einfassung (knapp unter dem Rasen), damit sie sauber aufsitzt
       const g = edgeSeg(s), w = g.dir === 'x' ? Math.abs(g.bx - g.ax) : EDGEW + 0.3, d = g.dir === 'x' ? EDGEW + 0.3 : Math.abs(g.bz - g.az);
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, d), soilM); m.position.set((g.ax + g.bx) / 2, -0.09, (g.az + g.bz) / 2); EDGESOIL.add(m);
@@ -129,7 +131,7 @@ const edgeTick = () => {
     if (sides.length) {
       const e = GARD.lawn, cx = e.w / 2, cz = e.d / 2;
       [[-1, -1, 'N', 'W'], [1, -1, 'N', 'O'], [-1, 1, 'S', 'W'], [1, 1, 'S', 'O']].forEach(([sx, sz, s1, s2]) => {
-        if (!sides.includes(s1) && !sides.includes(s2)) return;
+        if (![s1, s2].some((s) => sides.includes(s) && !EINFASSUNG[REG.edge[s]].lose)) return;
         const m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.14, 0.8), soilM); m.position.set(sx * (cx - 0.3), -0.09, -0.2 + sz * (cz - 0.3)); EDGESOIL.add(m);
       });
     }
@@ -426,7 +428,7 @@ const buildGelaende = () => {
     // Sichtbare tiefere Terrasse (Fascia) unterhalb der Südkante — ruhig & gedämpft, ohne Schattenwurf auf den Garten
     const LG = new THREE.Group(); LG.userData.ruhig = 1; gelG.add(LG);
     const TL = bauTeile(LG), lW = lw, lD = 3.8, lTop = -0.92, lZ = z1 + lD / 2;
-    addBox(TL, lW, 0.72, lD, TOPF.lehm + '|0.9', 0, lTop - 0.36, lZ);
+    addBox(TL, lW, 0.72, lD, 'wiese', 0, lTop - 0.36, lZ);
     // Seitliche Trockenmauer-Kanten an West & Ost schließen sauber an die obere Klippe an
     for (let r = 0; r < 3; r++) addStoneRow(TL, -lW / 2, lW / 2, z1 + lD, lTop - 0.72 + r * 0.24, 0.24, 0.26);
     addBox(TL, lW + 0.06, 0.08, 0.24, TOPF.sand + '|0.88', 0, lTop + 0.04, z1 + lD);
@@ -491,13 +493,15 @@ const ranken = (n, x, z0, z1, H) => {
   });
 };
 // Was im Hof wächst und liegt: Trittsteine von der Tür zum heißen Topf und zum Brotplatz, Grasbüschel, Lavabrocken mit Moos, Blütenkerzen. Unter Gehegen wächst nichts
+const HOFAUS = 1.5; // so weit läuft der Weg über den Gartenrand hinaus, bis zum Ende der Bodenplatte (60e-umgebung.js)
 const hofW = { G: null, gras: [], blueten: null, key: '' };
 const hofWuchs = (L, H, z1, tx) => {
   const r = zufall(41), G = new THREE.Group(), w = L.w / 2, z2 = z1 + H.d, P = topfOrt(), o = brotOrt(), T = bauTeile(G), weg = [], B = [[], []], K = [[], []];
   const linie = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), q = Math.max(1, Math.round(l / 0.55)); for (let i = 1; i <= q; i++) weg.push([a[0] + (b[0] - a[0]) * i / q + (r() - 0.5) * 0.1, a[1] + (b[1] - a[1]) * i / q + (r() - 0.5) * 0.1]); };
-  if (P) { linie([tx, z1 + 0.55], [tx + 0.1, z1 + H.d * 0.5]); linie([tx + 0.1, z1 + H.d * 0.5], [P.x - P.r - 0.3, P.z]); linie([P.x + 0.3, P.z + P.r + 0.35], [o.x + 0.2, o.z + 0.7]); }
+  const vw = hofWeg(); if (P) { if (!vw) linie([tx, z1 + 0.55], [tx + 0.1, P.z]); linie([tx + (vw ? vw.hw : 0.1), P.z], [P.x - P.r - 0.3, P.z]); linie([P.x + 0.3, P.z + P.r + 0.35], [o.x + 0.2, o.z + 0.7]); }
+  if (vw) { const e = z2 + HOFAUS, zl = e - z1 - 0.7; T.kasten(vw.hw * 2, 0.05, zl, TOPF[H.weg], tx, 0.004, e - zl / 2); [-1, 1].forEach((s) => T.kasten(0.07, 0.07, zl, TOPF.schiefer, tx + s * vw.hw, 0.006, e - zl / 2)); for (let b = z1 + 1.1, i = 0; b < e - 0.3; b += 0.56, i++) T.rund(0.21, 0.23, 0.05, 7, i % 3 ? TOPF.schiefer : TOPF.sand, tx + (i % 2 ? 0.09 : -0.09), 0.03, b, 0, r() * 3, 0); } // Weg von der Tür bis genau an die Bildkante
   weg.forEach(([a, b], i) => T.rund(0.23, 0.25, 0.05, 7, i % 3 ? TOPF.schiefer : TOPF.sand, a, 0.03, b, 0, r() * 3, 0));
-  const frei = (a, b, m) => Math.abs(a) < w - 0.12 && b > z1 + 0.28 && b < z2 - 0.3 && !(P && Math.hypot(a - P.x, b - P.z) < P.r + 0.22 + m) && !(o && Math.hypot(a - o.x, b - o.z) < 0.42 + m) && !(Math.abs(a - tx) < 0.65 && b < z1 + 0.95) && weg.every(([c, d]) => Math.hypot(a - c, b - d) > 0.27 + m) && !(GARD.nutz || []).some((q) => q.x != null && Math.abs(a - q.x) < q.b / 2 + 0.1 + m && Math.abs(b - q.z) < q.t / 2 + 0.1 + m);
+  const frei = (a, b, m) => Math.abs(a) < w - 0.12 && b > z1 + 0.28 && b < z2 - 0.3 && !(P && Math.hypot(a - P.x, b - P.z) < P.r + 0.22 + m) && !(o && Math.hypot(a - o.x, b - o.z) < 0.42 + m) && !(Math.abs(a - tx) < 0.65 && (b < z1 + 0.95 || (vw && Math.abs(a - tx) < vw.hw + 0.1 + m))) && weg.every(([c, d]) => Math.hypot(a - c, b - d) > 0.27 + m) && !(GARD.nutz || []).some((q) => q.x != null && Math.abs(a - q.x) < q.b / 2 + 0.1 + m && Math.abs(b - q.z) < q.t / 2 + 0.1 + m);
   const horst = (a, b, g, Z, q) => { for (let i = 0; i < q; i++) { const y = r() * 6.3; Z[i % 2].push([a + Math.cos(y) * 0.05 * g, 0.075 * g, b + Math.sin(y) * 0.05 * g, (0.17 + 0.08 * r()) * g, y, (r() - 0.5) * 0.7]); } };
   for (let i = 0; i < Math.round(L.w * H.d * 3.4); i++) { const a = -w + r() * 2 * w, b = z1 + r() * H.d; if (frei(a, b, 0)) horst(a, b, 0.55 + r() * 0.55, B, 4); }
   const stein = new THREE.DodecahedronGeometry(0.5, 0), wurf = (a, b, g) => { [[TOPF.kohle, 1, 0], [TOPF.oliv, 0.66, 0.34]].forEach(([f, k, y]) => { const m = new THREE.Mesh(stein, lam(f)); m.scale.set(g * k * 1.2, g * 0.62 * (y ? 0.5 : 1), g * k); m.position.set(a, g * (0.2 + y * 0.7), b); m.rotation.y = r() * 6; m.castShadow = !y; m.receiveShadow = true; m.userData.own = 1; G.add(m); }); };
@@ -534,7 +538,7 @@ const raumBau = () => {
     { const g = new THREE.Group(), Q = bauTeile(g), b = -0.94; g.position.set(tx + 0.47, 0, z1); g.userData.tuer = { dreh: 1.6 }; [0.05, 1.05, 2.05].forEach((y) => Q.stab([0, y, 0], [b, y, 0], y === 1.05 ? 0.018 : 0.024, c)); [0, b].forEach((q) => Q.stab([q, 0.05, 0], [q, 2.05, 0], 0.026, c)); Q.kasten(-b - 0.04, 0.34, 0.02, TOPF.schiefer, b / 2, 0.23, 0); Q.kasten(0.03, 0.14, 0.07, TOPF.zinnober, b + 0.07, 1.05, 0);
       Q.fertig(); const m = new THREE.Mesh(new THREE.PlaneGeometry(-b - 0.05, 1.62), new THREE.MeshBasicMaterial({ color: TOPF.schnee, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide })); m.userData.own = 1; m.position.set(b / 2, 1.23, 0); g.add(m); gelG.add(g); hofT.g = g; tuerSetz([g], TUERST.hof); }
     T.kasten(1.1, 0.05, 0.6, TOPF.schiefer, tx, 0.025, z1 + 0.42);
-    hofBodenC = new THREE.Color(TOPF[H.boden || 'oliv']); hofBodenM.color.copy(hofBodenC); const m = new THREE.Mesh(new THREE.PlaneGeometry(L.w, H.d - 0.1), hofBodenM); m.rotation.x = -Math.PI / 2; m.position.set(0, 0.012, z1 + H.d / 2); m.receiveShadow = true; gelG.add(m);
+    hofBodenC = new THREE.Color(TOPF[H.boden || 'oliv']); hofBodenM.color.copy(hofBodenC); const m = new THREE.Mesh(new THREE.PlaneGeometry(L.w + 0.04, H.d + 0.02), hofBodenM); m.rotation.x = -Math.PI / 2; m.position.set(0, 0.012, z1 + H.d / 2); m.receiveShadow = true; gelG.add(m);
   }
   if (THAUS && landDef() && landFertig() && landDef().seite === 'O') { const a = L.w / 2 - landDef().m, dz = 0.7; [[z0, zm - dz], [zm + dz, z1]].forEach(([p, q]) => { T.kasten(0.1, 0.2, q - p, TOPF.schiefer, a, 0.1, (p + q) / 2); T.stab([a, 0, p === z0 ? q : p], [a, RAUMH, p === z0 ? q : p], 0.03, c); }); T.stab([a, RAUMH, z0], [a, RAUMH, z1], 0.03, c); } // Wand zum kühlen Haus
   T.kasten(2 * x, 0.04, tief, TOPF.schiefer, 0, -0.024, zm); // Bodenplatte bis in die Ecken

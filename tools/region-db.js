@@ -241,7 +241,7 @@ function extractDatabase() {
     add('edge', 'edge / pergola', R.edge ? 'ok' : 'warn', `${edgeText(R)}${R.pergola ? ' + pergola' : ''}`);
     if (k !== 'sued') {
       add('intro', 'intro', R.intro ? 'ok' : (R.wip ? 'warn' : 'err'), R.intro ? 'vorhanden' : 'fehlt');
-      add('g0', 'g0() Startgarten', R._g0 && R._g0.deko && R._g0.deko.length ? 'ok' : (R.wip ? 'warn' : 'err'),
+      add('g0', 'g0() Startgarten', R._g0 && Array.isArray(R._g0.deko) ? 'ok' : (R.wip ? 'warn' : 'err'),
         R._g0 ? `${R._g0.trees.length} Bäume, ${R._g0.beds.length} Beete, ${(R._g0.deko || []).length} Deko` : 'nutzt sued-Default');
       add('chrDef', 'chr.def Outfit', R.chr && R.chr.def ? 'ok' : (R.wip ? 'warn' : 'err'), R.chr && R.chr.def ? Object.keys(R.chr.def).join(', ') : 'fehlt');
       add('recipes', 'recipes (≥22)', Array.isArray(R.recipes) && R.recipes.length >= 22 ? 'ok' : (R.wip ? 'warn' : 'err'), `${(R.recipes || []).length} Rezepte`);

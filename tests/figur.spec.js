@@ -270,7 +270,7 @@ test('Pause: Steht eine Bank oder ein Stuhl bereit, sitzt bei mildem Wetter niem
   for (const region of REGIONEN) {
     const r = await rechner({ region }).evaluate(() => window.__E(`(() => {
       const d = Math.floor(st.day), q = dI(d), arten = [...SITZBANK, 'plastikstuhl', 'monobloc'], ort = (tmax, regen) => { WX.tmax[q] = tmax; WX.rain[q] = regen; wxNow.rain = regen; wxNow.snow = 0; const s = rastSpot(d); return s && s.k; };
-      const x = [], frei = GARD.deko.filter((b) => !arten.includes(b.k)); let platz = null; GARD.deko = frei;
+      const x = [], frei = dekoList().filter((b) => !arten.includes(b.k)); let platz = null; GARD.deko = frei;
       for (let i = -30; i <= 30 && !platz; i++) for (let j = -30; j <= 30 && !platz; j++) { GARD.deko = frei.concat({ id: 'pr', k: 'gelbebank', x: i / 5, z: j / 5, r: 0 }); if (dekoSitz(GARD.deko[frei.length])) platz = [i, j]; }
       const mild = ort(17, 0), warm = ort(22, 0); GARD.deko = frei; const ohne = ort(12, 0); GARD.trees.forEach((t) => { t.s.age = 1; });
       return { platz: !!platz, mild, warm, ohne, hatBaumplatz: ohne === 'baum' }; })()`));

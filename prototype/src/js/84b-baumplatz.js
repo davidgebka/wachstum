@@ -16,6 +16,7 @@ const tpShadeM = new THREE.MeshBasicMaterial({ color: SZPC.platzSchatten, transp
 const treeSpotAt = (x, z, art, ul) => {
   const L = GARD.lawn;
   if (Math.abs(x) > L.w / 2 - 0.8 || Math.abs(z + 0.2) > L.d / 2 - 0.8 || !nurUnten(x, z, 0.5)) return null;
+  if (KAN && !(landStueck(x, z, 0) || {}).ufer) return null; // auf den Beetinseln stehen nur die Weiden am Rand (85w-wald.js), Obstbäume wachsen am Ufer
   if (GARD.beds.some((b) => { const nx = b.nx || b.rows[0].length, nz = b.nz || b.rows.length; return Math.abs(b.x - x) < nx * CELL / 2 + 0.5 && Math.abs(b.z - z) < nz * CELL / 2 + 0.5; })) return null;
   if ((nearShed(x, z, 0.9) || tankNah(x, z, 0.5)) || [GARD.heap, GARD.heap2].some((h) => h && Math.hypot(x - h.x, z - h.z) < 1)) return null;
   // Pflanzabstand: die ausgewachsenen Kronen dürfen sich nur wenig überlappen
@@ -77,7 +78,7 @@ const tpTap = (x, y) => {
   if (treePlace.gen) { const s = pzNahe(g.x, g.z); if (!s) { toast(treePlace.gen.no); return true; } treePlace.pick = s; tpBuild(); tpBar(); return true; }
   if (treePlace.scare) { const s = pzNahe(g.x, g.z); if (!s) { toast('Dort geht es nicht: Die Vogelscheuche steht im Rasen, nicht auf dem Weg oder am Schuppen.'); return true; } treePlace.pick = s; tpBuild(); tpBar(); return true; }
   const s = pzNahe(g.x, g.z);
-  if (!s) { toast('Dort ist kein Platz: Abstand zu Beeten, Bäumen und Schuppen fehlt.'); return true; }
+  if (!s) { toast(KAN && !(landStueck(g.x, g.z, 0) || {}).ufer ? 'Obstbäume wachsen hier nur am Ufer. Auf den Inseln halten die Weiden den Rand fest.' : 'Dort ist kein Platz: Abstand zu Beeten, Bäumen und Schuppen fehlt.'); return true; }
   treePlace.pick = s; tpBuild(); tpBar(); return true;
 };
 const treePlaceGo = () => {

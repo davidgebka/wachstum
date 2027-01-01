@@ -159,7 +159,7 @@ for (const [k, R] of Object.entries(REGIONS)) {
       if (!g0.heap || !Number.isFinite(g0.heap.x) || !Number.isFinite(g0.heap.z)) bad(`${k}: g0() missing valid heap { x, z }`);
       if (!g0.loc || !g0.name) bad(`${k}: g0() missing loc or name`);
       if (!Array.isArray(g0.paths) || g0.paths.some((p) => !Array.isArray(p) || p.length !== 4 || !p.every(Number.isFinite))) bad(`${k}: g0().paths must be [x, z, w, d] tuples`);
-      if (!g0.deko || !g0.deko.length) bad(`${k}: g0() has no starting deko`);
+      if (!Array.isArray(g0.deko)) bad(`${k}: g0() has no deko list (an empty one is a decision, a missing one is a gap)`);
       g0.trees.forEach((t) => { if (!obstKeys.has(t.art)) bad(`${k}: g0 tree unknown art '${t.art}'`); });
       g0.beds.forEach((b) => {
         if (!b.name || !b.type) bad(`${k}: g0 bed '${b.id}' missing name or type`);
@@ -245,7 +245,7 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
 {
   const pilze = wert('PILZ_ARTEN'), tiere = wert('TIER_ARTEN'), topf = new Set(keys('TOPF'));
   const pilzCrops = wert("Object.keys(FAM).filter(k => FAM[k] === 'Pilze')"), nutzKeys = keys('NUTZ');
-  const tierBild = read('66c-getier-neu.js'), naturbuch = read('88c-naturbuch.js'), n0 = fail.length;
+  const tierBild = read('66c-getier-neu.js') + read('67g-pferde.js') + read('85u9-pferde.js'), naturbuch = read('88c-naturbuch.js'), n0 = fail.length;
   const pilzIds = new Set(pilze.map((p) => p.id)), tierIds = new Set(tiere.map((t) => t.id));
   pilze.forEach((p) => {
     if (!p.id || !p.n || !p.l || !p.t) bad(`PILZ_ARTEN '${p.id || '?'}' missing id/n/l/t`);

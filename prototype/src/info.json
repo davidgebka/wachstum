@@ -1,13 +1,25 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.168",
+  "version": "0.169",
   "datum": "2027-01-01",
   "neu": [
-    "Verschieben geht jetzt bei allem gleich: gedrückt halten und ziehen, mit Finger und Maus. Was schon ausgewählt ist, zieht die Maus sofort",
-    "Beim Ziehen sind erlaubte Plätze hell; passt ein Platz nicht, geht das Ding zurück und sagt, warum. Festes wackelt nur kurz und nennt den Grund",
-    "Behoben: Möbel und Dekoration ließen sich nach dem ersten Antippen nicht mehr ziehen"
+    "Island: Der Hof ist doppelt so tief, und ein Weg führt von draußen zur Tür des Glashauses",
+    "Auf der Nachbarweide stehen Islandpferde. Sie grasen, tölten und kommen an den Zaun, wenn du sie antippst",
+    "Neue Gärten in Island starten ohne Möbel und Deko im Glashaus",
+    "Die Umgebung hat in jeder Region genau den Farbton der Gartenwiese, auch der Bahndamm",
+    "Die Lavasteine in Island laufen im Gras aus, der dunkle Streifen ist weg",
+    "In Xochimilco wachsen neue Obstbäume nur noch am Ufer. Auf den Inseln stehen die Weiden, die den Rand halten"
   ],
   "frueher": [
+    {
+      "version": "0.168",
+      "datum": "2027-01-01",
+      "neu": [
+        "Verschieben geht jetzt bei allem gleich: gedrückt halten und ziehen, mit Finger und Maus. Was schon ausgewählt ist, zieht die Maus sofort",
+        "Beim Ziehen sind erlaubte Plätze hell; passt ein Platz nicht, geht das Ding zurück und sagt, warum. Festes wackelt nur kurz und nennt den Grund",
+        "Behoben: Möbel und Dekoration ließen sich nach dem ersten Antippen nicht mehr ziehen"
+      ]
+    },
     {
       "version": "0.167",
       "datum": "2026-12-30",

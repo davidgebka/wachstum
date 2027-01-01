@@ -126,7 +126,7 @@ const schauTipp = (h) => {
   objRender(); return true;
 };
 // Tipp in den Garten: ein Objekt getroffen?
-const objShow = (hit) => { const x = OBJX.find((q) => q.k === hit.k); if (x && x.tipp) { objClose(); x.tipp(); return; } objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o); };
+const objShow = (hit) => { const x = OBJX.find((q) => q.k === hit.k); if (x && x.tipp) { objClose(); x.tipp(); return; } if (x && x.auf) x.auf(); /* auf: was beim Antippen geschieht, etwa kommt ein Tier her */ objOpen(hit.k, hit.k === 'tonne' ? barrel : hit.o === heap2 ? heap2 : hit.o); };
 const objTap = (sx, sy) => { if (st.lvl !== 'garden' || st.brush || st.gedit) return false; const hit = objPick(sx, sy); if (hit) { objShow(hit); return true; } const dh = typeof dekoPickAt === 'function' ? dekoPickAt(sx, sy) : null; if (dh) { openDekoObj(dh.k.slice(5)); return true; } if (objAt) { objClose(); return true; } return false; };
 objEl.addEventListener('click', (e) => {
   const b = e.target.closest('[data-o]'); if (!b || b.disabled || !objAt) return; const a = b.dataset.o, k = objAt.k, d = Math.floor(st.day);

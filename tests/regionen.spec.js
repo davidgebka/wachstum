@@ -462,3 +462,13 @@ test('Wind in Ligurien: kühl, klar und trocken im Winterhalbjahr, die Monatsmit
   expect(r.offen).toBe(1); expect(r.hecke).toBeLessThan(0.85); expect(r.falsch).toBe(1); expect(r.mauer).toBeLessThan(0.9); expect(r.bald).toBe(true);
   expect(await rechner({}).jetzt((q) => window.__E(q), 'windAm(20) || windBald(20) || !!WX.wind')).toBe(false);
 });
+
+test('Umland und Garten haben an jedem Tag denselben Wiesenton', () => {
+  for (const region of REGIONEN) {
+    const r = rechner({ region }).jetzt(() => { const E = window.__E, o = [];
+      for (const d of [20, 110, 190, 250, 300, 355]) { E(`st.day = ${d}; updWeather(${d}); typeof hofTick === 'function' && GEL.hof && hofTick(${d}, wxNow.cover); bachRandBuild(); umgTick(2000, 0.02); 0`);
+        o.push(E("(() => { const W = matFarbe('wiese'), c = W.color.getHexString(), G = [umgG, bachRandG, mauerG, gelG], f = []; let n = 0; G.forEach((g) => g.traverse((m) => { if (!m.isMesh) return; (Array.isArray(m.material) ? m.material : [m.material]).forEach((q) => { if (q === W) n++; else if (q === umgDammMat) { n++; if (q.color.getHexString() !== c) f.push(c); } }); })); return { n, f, umland: !!(GEL.umgebung || GEL.bach || GEL.terrasse || GEL.mauer), stadt: !!(GEL.strasse || KAN) }; })()")); }
+      return o; });
+    for (const q of r) { expect(q.f, region).toEqual([]); if (q.umland && !q.stadt) expect(q.n, region).toBeGreaterThan(0); }
+  }
+});

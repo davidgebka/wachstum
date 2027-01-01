@@ -2,7 +2,8 @@
 // Alle Maße in echten Metern. Teile gleicher Farbe werden zu einem Mesh zusammengefasst: viele Latten, wenige Zeichenaufrufe.
 // Farbe: Hex aus dem Farbtopf, wahlweise mit Helligkeit dahinter („#8c5432|0.8“), für Fugen und Schattenkanten.
 const FT = STYLE.topf;
-const matFarbe = (c) => { const [hex, f] = String(c).split('|'), m = lam(/^#/.test(hex) ? hex : +hex); if (f) m.color.multiplyScalar(+f); return m; };
+// 'wiese': kein fester Ton, sondern das Material der Gartenwiese selbst (im Glashaus das des Hofs). So stimmen Umland und Garten an jedem Tag überein
+const matFarbe = (c) => { if (c === 'wiese') return GEL.hof ? hofBodenM : lawnMats[0]; if (c === 'wieseRand') return lawnMats[1]; const [hex, f] = String(c).split('|'), m = lam(/^#/.test(hex) ? hex : +hex); if (f) m.color.multiplyScalar(+f); return m; };
 const bauTeile = (G, vor) => {
   const by = new Map(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S1 = new THREE.Vector3(1, 1, 1), UPV = new THREE.Vector3(0, 1, 0);
   const T = {

@@ -37,9 +37,8 @@ const bachRandBuild = () => {
   const px0 = x0 - W, px1 = x1 + ostBau + 0.5, pz0 = z0 - M, pz1 = z1 + M;
   const xMin = px0 + 0.4, xMax = px1 - 0.4, spanW = xMax - xMin, cxAll = (xMin + xMax) / 2;
   const T = bauTeile(bachRandG), rnd = kroneRnd(319);
-  const waldC = (sn ? F.schnee : F.waldgruen) + '|0.86';
   // Ein einziger abgerundeter Gesamtsockel rund um Bauernhaus, Garten, Erweiterung, Nordwald und Reisfelder
-  if (typeof umgPlatte === 'function') umgPlatte(bachRandG, px0, px1, pz0, pz1, 1.1, 0.24, -0.025, waldC, sn ? F.schiefer + '|0.9' : F.holz + '|0.82');
+  if (typeof umgPlatte === 'function') umgPlatte(bachRandG, px0, px1, pz0, pz1, 1.1, 0.24, -0.025, 'wiese', sn ? F.schiefer + '|0.9' : F.holz + '|0.82');
   // Fester Steinplatz unter dem Bauernhaus (Westseite) bündig innerhalb des Sockels
   if (GEL.veranda) {
     T.kasten(W - 0.5, 0.03, L.d - 0.2, (sn ? F.schnee : F.schiefer) + '|0.84', x0 - W / 2 + 0.15, -0.012, L.z);
@@ -71,7 +70,7 @@ const bachRandBuild = () => {
   const paddyC = pSt === 'spr' ? F.schieferblau + '|1.05' : pSt === 'sum' ? F.maigruen + '|0.9' : pSt === 'aut' ? F.ocker + '|0.88' : pSt === 'dry' ? F.dunkelholz + '|0.84' : sn ? F.schnee + '|0.96' : F.schiefer + '|0.92';
   const bundC = sn ? F.schnee + '|0.9' : F.holz + '|0.84';
   const waterC = (sn ? F.schnee : F.schieferblau) + '|0.96';
-  const grasS = sn ? F.schnee + '|0.94' : F.maigruen + '|0.86';
+  const grasS = 'wiese';
   const wegS = sn ? F.schnee + '|0.96' : F.sand + '|0.86';
   const bx = bachX(z1);
   // Grünstreifen (0,85 m) mit schmalem Pfad zwischen Grundstücksgrenze/Zaun und Rinne (bündig im runden Sockel)
