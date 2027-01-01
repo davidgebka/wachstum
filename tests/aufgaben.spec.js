@@ -383,6 +383,11 @@ test('Vorspulen hält an, sobald etwas Neues zu tun ist', async ({ page }) => {
   const r = await page.evaluate(() => ({ day: window.__st.day, bubble: ['#bubble', '#toast.on', '#away'].map((q) => (document.querySelector(q) || {}).innerText || '').join('') })); // Blase, Meldung oder Karte sagt, warum
   expect(r.day).toBeGreaterThan(d0 + 0.5);
   expect(r.bubble.length).toBeGreaterThan(5);
+  // in „Planen“ hält es genauso an
+  await page.evaluate(() => { window.__api.uiMode('plan'); window.__st.day = 60; }); await ruhe(page);
+  await tempo(page, '[data-skip="1"]'); await expect.poll(() => page.evaluate(() => window.__st.speed)).toBeGreaterThan(0);
+  await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 90000 });
+  expect(await page.evaluate(() => window.__st.day)).toBeGreaterThan(61);
   expect(errors).toEqual([]);
 });
 

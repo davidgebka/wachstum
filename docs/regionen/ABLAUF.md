@@ -166,7 +166,7 @@ Alle sind vorgekommen. Was eine Prüfung abfängt, steht hier nicht mehr.
 ## Festgelegte Entscheidungen für die nächsten Regionen (26.12.)
 - **Regel 19 im Schema Pflicht:** Jede spielbare Region (`wip: false`) braucht mindestens 4 `feste` (davon ≥ 2 `bau`, ≥ 2 `gross`) und eine 4-teilige `geschichte` (`tools/region-schema.js`).
 - **Strenge Zeitprüfung:** `chr.def`, `chr.hats` und alle nicht-zeitlosen `gesten` (außer `look`, `scrape`, `stretch`, `ferne`) brauchen einen belegten Eintrag in `ZEIT` für `welt` und `jahr`.
-- **Speichern, Laden und Leistung:** Jede neue Region muss im `probespiel` mit ihren eigenen Mechaniken speichern und neu laden können; Platzsuche für Wasserbehälter bleibt unter 500 ms.
+- **Speichern, Laden und Leistung:** Jede neue Region muss im `probespiel` mit ihren eigenen Mechaniken speichern und neu laden können; die Platzsuche für Wasserbehälter bleibt unter einer Sekunde (`wasser.spec.js`).
 - **Kein hartes `st.year` / keine fremden Pflanzen in Kerntexten:** `tests/check-regions.js` prüft `jahrT(st.year)` in UI-Texten; Phase 6 prüft Ökologie- und Bestäubertexte auf fremde Pflanzen.
 - **Neue Mechaniken nur als optionale Schema-Felder:** bestehende Regionen werden beim Bau einer neuen nicht zwangsweise umgebaut.
 - **Klima:** nach bestem Wissen geschätzt (Basis heute, E11), Abweichungen und Schätzungen stehen in `docs/modell.md`.

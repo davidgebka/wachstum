@@ -439,15 +439,8 @@ test('Kleidung nach Wetter: Regenjacke, Winterjacke, Sommersachen; abschaltbar',
   expect(errors).toEqual([]);
 });
 
-test('Werkzeuge: Spaten mit dem Fuß, Rechen, Gießkanne mit Strahl, alle Bilder gezeichnet', async ({ page }) => {
+test('Werkzeuge: Kompost mit dem Spaten, abdecken mit dem Rechen', async ({ page }) => {
   const errors = await startTake(page);
-  // jedes Arbeitsbild enthält etwas, auch Grabgabel und Leiterposen
-  const empty = await page.evaluate(() => window.__api.tx((o) => {
-    const out = []; [['dig', { tool: 'spaten' }], ['dig', { tool: 'gabel' }], ['rake', {}], ['water', {}], ['climb', {}], ['reach', {}], ['reach', { tool: 'pick' }]].forEach(([p, ex]) => { for (let f = 0; f < 4; f++) {
-      const c = document.createElement('canvas'); c.width = 200; c.height = 240; const g = c.getContext('2d'); o.drawChr(g, o.chrWorn(), p, f, p === 'climb' || p === 'reach', false, ex);
-      const a = g.getImageData(0, 0, 200, 240).data; let n = 0; for (let i = 3; i < a.length; i += 4) if (a[i] > 40) n++; if (n < 2000) out.push(p + f); } });
-    return out; }));
-  expect(empty).toEqual([]);
   await page.evaluate(() => window.__api.tx((o) => o.figDo(o.bedSpot(o.BEDS[0]), 'kneel', 'Kompost', null, 'comp')));
   await actIs(page, 'dig');
   expect(await page.evaluate(() => window.__api.tx((o) => o.FIG.carry))).toBe('spaten');
@@ -549,6 +542,7 @@ test('PUP_KAT: jede Katalog-Option und jede Ansicht rendert sauber', async ({ pa
       ['sit', {}],
       ['basket', {}],
       ['climb', {}],
+      ['reach', {}],
       ['reach', { tool: 'pick' }],
     ];
     let waterUrl = null, hoseUrl = null;

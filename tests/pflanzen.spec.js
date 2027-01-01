@@ -345,49 +345,7 @@ test('Vlies, Baumscheibe und Gürtel sind im Bild; die Baumscheibe hilft jungen 
   expect(errors).toEqual([]);
 });
 
-test('Neue Kulturen: Gurke, Zucchini, Radieschen, Spinat, Petersilie und Dill wachsen, blühen und bringen Ernte', async ({ page }) => {
-  const errors = await startTake(page);
-  const NEW = ['U', 'Y', 'D', 'N', 'J', 'X'];
-  const r = await page.evaluate((NEW) => window.__api.tx((o) => {
-    const b = o.BEDS[0], out = {};
-    // jede Kultur bekommt eine Spalte im Beet, gesät bzw. gepflanzt zum Beginn ihres Fensters
-    b.cells.forEach((c) => { const k = NEW[c.i % NEW.length]; c.plan = [o.mkPhase(k, o.WIN[k][0])]; c.ch = k; c.mulch = false; });
-    o.resim();
-    const hk = o.harvestByK(b.cells, 1, 366);
-    NEW.forEach((k) => { const c = b.cells.find((x) => x.plan[0].k === k); if (!c) return; const p = c.plan[0];
-      // Bild über die Saison: jede Stufe hat eine Textur
-      const keys = new Set(); for (let d = p.a; d < p.e; d += 7) { const lk = o.lookOf(c, d); if (lk) keys.add(lk.key); }
-      out[k] = { kg: hk[k] || 0, keys: [...keys], m: p.m, e: p.e, a: p.a }; });
-    return out;
-  }), NEW);
-  // das erste Beet hat vier Spalten: Gurke, Zucchini, Radieschen, Spinat
-  for (const k of ['U', 'Y', 'D', 'N']) {
-    expect(r[k], k).toBeTruthy();
-    expect(r[k].kg, k + ' trägt').toBeGreaterThan(0.05);
-    expect(r[k].m).toBeGreaterThan(r[k].a);
-  }
-  // Gurke und Zucchini blühen und setzen Früchte an (eigene Bilder)
-  expect(r.U.keys.some((k) => /f/.test(k))).toBe(true); expect(r.U.keys.some((k) => /1$/.test(k))).toBe(true);
-  expect(r.Y.keys.some((k) => /1$/.test(k))).toBe(true);
-  // in der Saatliste und im Sammelalbum
-  const c = await page.evaluate((NEW) => window.__api.tx((o) => NEW.map((k) => !!o.CROP[k] && !!o.WIN[k])), NEW);
-  expect(c.every(Boolean)).toBe(true);
-  // Petersilie und Dill in einem zweiten Beet
-  const r2 = await page.evaluate(() => window.__api.tx((o) => { const b = o.BEDS[1]; b.cells.forEach((c) => { const k = c.i % 2 ? 'J' : 'X'; c.plan = [o.mkPhase(k, 110)]; c.ch = k; c.mulch = false; }); o.resim(); const hk = o.harvestByK(b.cells, 1, 366); const dill = b.cells.find((c) => c.plan[0].k === 'X'); return { J: hk.J || 0, X: hk.X || 0, bloom: [...new Set(Array.from({ length: 30 }, (_, i) => o.lookOf(dill, 180 + i * 2)).filter(Boolean).map((l) => l.key))] }; }));
-  expect(r2.J).toBeGreaterThan(0.05); expect(r2.X).toBeGreaterThan(0.02);
-  expect(r2.bloom.some((k) => /f/.test(k))).toBe(true);
-  // die Samentüten im Garten zeigen die neuen Kulturen an (Frühsommer: Gurke und Zucchini passen noch)
-  const f = await page.evaluate(() => window.__api.tx((o) => { const c = o.BEDS[2].cells[0]; c.plan = []; c.ch = '.'; o.resim(); return { b: 2, k: c.k }; }));
-  await page.evaluate((f) => window.__api.focus(f.b, f.k), f);
-  await ruhe(page);
-  await page.click('[data-act=czPick]:visible');
-  await page.click('#seedSheet [data-act=czAll]');
-  await expect(page.locator('#seedSheet .pk[data-ch=U]')).toBeVisible();
-  await expect(page.locator('#seedSheet .pk[data-ch=D]')).toBeVisible();
-  expect(errors).toEqual([]);
-});
-
-test('Neue Kulturen: wachsen, blühen, tragen; Minze wuchert, Erbse bringt Stickstoff', async () => {
+test('Kulturen: wachsen, blühen, tragen; Minze wuchert, Erbse bringt Stickstoff', async () => {
   const page = rechner();
   const r = await page.evaluate(() => window.__api.tx((o) => {
     const b0 = o.BEDS[0], b1 = o.BEDS[1], A = ['A', 'H', 'V', 'I'], B = ['c', 't', 's', 'm'];
@@ -404,6 +362,13 @@ test('Neue Kulturen: wachsen, blühen, tragen; Minze wuchert, Erbse bringt Stick
   expect(r.ks.I).toMatch(/Ir/); // Paprika wird rot
   ['c', 't', 's', 'm'].forEach((k) => expect(r.ks[k], k).toMatch(new RegExp(k + 'f'))); // Kräuter blühen
   expect(r.legum && r.peren).toBe(true);
+  // Gurke, Zucchini und Dill haben eigene Bilder für Blüte und Frucht (dass jede Kultur trägt, prüft probespiel.spec.js)
+  const bilder = await page.evaluate(() => window.__api.tx((o) => {
+    const b = o.BEDS[0], L = ['U', 'Y', 'X']; b.cells.forEach((c, i) => { const k = L[i % 3]; c.plan = [o.mkPhase(k, k === 'X' ? 110 : o.WIN[k][0])]; c.ch = k; c.mulch = false; }); o.resim();
+    return Object.fromEntries(L.map((k) => { const c = b.cells.find((x) => x.plan[0].k === k), s = new Set(); for (let d = 100; d <= 300; d += 2) { const lk = o.lookOf(c, d); if (lk) s.add(lk.key); } return [k, [...s]]; }));
+  }));
+  for (const k of ['U', 'X']) expect(bilder[k].some((x) => /f/.test(x)), k + ' blüht').toBe(true);
+  for (const k of ['U', 'Y']) expect(bilder[k].some((x) => /1$/.test(x)), k + ' trägt').toBe(true);
   // Minze erobert im neuen Jahr ein freies Nachbarfeld im selben Beet
   const sp = await page.evaluate(() => window.__api.tx((o) => {
     const b = o.BEDS[2]; b.cells.forEach((c) => { c.plan = []; }); const c0 = b.cells[0]; c0.plan = [o.mkPhase('m', 1)]; o.resim();

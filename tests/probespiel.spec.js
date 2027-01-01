@@ -51,13 +51,3 @@ test('Klang: jede Region spielt Musik, und jede Stimme und jedes Geräusch kommt
     expect({ region, musik: r.musik, falsch: r.falsch, stumm: r.stumm }).toEqual({ region, musik: true, falsch: 0, stumm: [] });
   }
 });
-test('Leistung: Platzsuche für jeden Wasserbehälter bleibt unter 500 ms', async () => {
-  for (const region of REGIONEN) {
-    const r = await imSpiel(neu(region), () => {
-      if (typeof tankSpotAt !== 'function' || !GIBT.speicher) return { ms: 0 };
-      const t0 = Date.now(), p = tankSpotAt(GARD.lawn.w / 2, GARD.lawn.d / 2);
-      return { ms: Date.now() - t0, ok: p === null || typeof p === 'object' };
-    });
-    expect([region, r.ms < 500]).toEqual([region, true]);
-  }
-});

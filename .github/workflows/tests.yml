@@ -3,6 +3,8 @@ name: Tests
 on:
   push:
     branches: [claude/vigilant-curie-2dicyl]
+    # reine Doku-Änderungen brauchen keine Testreihe; die Feldtabelle im Regelwerk prüft check-regions.js
+    paths: ['**', '!docs/**', 'docs/regionen/REGELWERK.md']
   pull_request:
 jobs:
   node:

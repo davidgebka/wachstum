@@ -11,13 +11,19 @@ const ALLE = ['saeen', 'wetter', 'giessen', 'rast', 'ernten', 'kompost', 'wuensc
 // ein Punkt mitten auf der Figur (der Rand bewegt sich beim Atmen)
 const figPunkt = (page) => page.evaluate(() => window.__api.tx((o) => { const r = document.querySelector('#gl').getBoundingClientRect(), P = []; for (let y = r.top + 40; y < r.bottom - 40; y += 6) for (let x = r.left + 20; x < r.right - 20; x += 6) { if (document.elementFromPoint(x, y) !== document.querySelector('#gl')) continue; const h = o.hitAt(x, y); if (h && h.k === 'figur') P.push([x, y]); } if (!P.length) return null; const my = P[P.length >> 1][1], Z = P.filter((p) => p[1] === my); return Z[Z.length >> 1]; }));
 
-test('Begrüßung nennt Ziel und Jahr, die Uhr steht bei den Fragen, das Tutorial endet in „Gärtnern“', async ({ page }) => {
+test('Begrüßung nennt Ziel und Jahr, dahinter steht der Garten und die Uhr; „Garten übernehmen“ startet das Tutorial, es endet in „Gärtnern“', async ({ page }) => {
   const errors = await open(page, { keepTour: true, startgarten: true });
   await expect(page.locator('#tour')).toBeVisible(); await expect(page.locator('#tourBox')).toContainText('Verlieren kannst du nicht');
+  expect(await page.evaluate(() => document.body.classList.contains('cozy'))).toBe(true); await expect(page.locator('#cubeBox')).toBeHidden(); // hinter der Frage steht schon der ruhige Garten, nicht die Planung
   await page.evaluate(() => { window.__st.speed = 1; }); const d0 = await page.evaluate(() => window.__st.day);
   await page.waitForTimeout(1200); expect(await page.evaluate(() => window.__st.day)).toBe(d0);
   await page.click('.tourPick [data-m=cozy]'); await expect(page.locator('#tourX')).toContainText('nur Mehrjähriges bleibt stehen');
   await page.click('[data-g=take]');
+  await expect(page.locator('#tour')).toBeHidden(); await expect(page.locator('#coach')).toContainText('Ein Feld bepflanzen');
+  // kein Editor und keine Gießfrage vorab: die Figur ist zufällig, Anpassen kommt später
+  expect(await page.locator('#dlg[open]').count()).toBe(0); expect(await page.evaluate(() => window.__fig().vis)).toBeTruthy();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).st);
+  expect(saved).toMatchObject({ mode: 'cozy', chrAuto: 1, tut: { i: 0 } }); expect(saved.chr).toBeTruthy(); expect(saved.guide).toBeUndefined();
   await page.evaluate(() => { window.__st.tut = { i: 4, fr: ['saeen'] }; });
   await expect(page.locator('#coach')).toContainText('der Garten gehört dir'); await expect(page.locator('#coachX')).toHaveCount(0);
   await page.click('#coachOk');
@@ -176,24 +182,6 @@ test('Zuschauen kommt nach dem Tutorial; auch die Taste 1 beendet es nicht ungew
 });
 
 // in den Cozy-Modus; die Figur kommt zufällig, ein offener Dialog wird geschlossen
-test('Start fragt über dem Cozy-Garten nach dem Modus, dann wie es losgeht', async ({ page }) => {
-  const errors = await open(page, { keepTour: true });
-  await page.waitForSelector('.tourPick [data-m=cozy]');
-  // hinter der Frage steht schon der ruhige Cozy-Garten, nicht die Planung
-  expect(await page.evaluate(() => document.body.classList.contains('cozy'))).toBeTruthy();
-  await expect(page.locator('#cubeBox')).toBeHidden();
-  await page.click('.tourPick [data-m=cozy]');
-  await page.click('.tourPick [data-g=take]');
-  await expect(page.locator('#tour')).toBeHidden();
-  await expect(page.locator('#coach')).toContainText('Ein Feld bepflanzen'); // Garten übernehmen startet das Tutorial (B4)
-  // kein Editor und keine Gießfrage vorab: die Figur ist zufällig, Anpassen kommt später
-  expect(await page.locator('#dlg[open]').count()).toBe(0);
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('wachstum-prototyp-v1')).st);
-  expect(saved.mode).toBe('cozy'); expect(saved.chr).toBeTruthy(); expect(saved.chrAuto).toBe(1); expect(saved.tut.i).toBe(0); expect(saved.guide).toBeUndefined();
-  expect(await page.evaluate(() => window.__fig().vis)).toBeTruthy();
-  expect(errors).toEqual([]);
-});
-
 test('Start: Verbietet der Browser das Speichern, sagt es das Spiel und gibt den Link mit', async ({ page }) => {
   const errors = await open(page, { keepTour: true, before: (p) => p.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('gesperrt'); } })) });
   await expect(page.locator('#tourX')).toContainText('Hier kann nichts gespeichert werden'); await expect(page.locator('#tourX')).not.toContainText('von selbst');

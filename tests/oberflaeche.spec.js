@@ -209,14 +209,6 @@ test.describe('Teil 3a B1 Zeitbedienung', () => {
     }
     expect(errors).toEqual([]);
   });
-  test('Planen: Vorspulen hält an, sobald etwas Wichtiges ansteht, und meldet es', async ({ page }) => {
-    await open(page);
-    await wechsel(page, 'plan');
-    await page.evaluate(() => { window.__st.day = 60; });
-    await tempo(page, '[data-skip="1"]');
-    await page.waitForFunction(() => window.__st.speed === 0, null, { timeout: 90000 });
-    expect(await page.evaluate(() => window.__st.day)).toBeGreaterThan(61);
-  });
   test('Alte Spielstände: ein altes Tempo wird zu Spielen oder Schnell, das alte Feld „guide“ stört nicht', async () => {
     for (const [alt, neu] of [[0.0166667, 0.05], [7, 1]]) {
       const page = rechner(); await page.evaluate(() => window.__api.save());
@@ -473,16 +465,6 @@ test.describe('Teil 3b', () => {
 
 
 
-  test('Das Schuppenmenü hat „Ausbauen“ und öffnet den Reiter „Ausbau“', async ({ page }) => {
-    const errors = await openCozy(page);
-    await page.evaluate(() => window.__api.objOpen('shed'));
-    await expect(page.locator('#objMenu')).toContainText('Ausbauen');
-    await page.evaluate(() => [...document.querySelectorAll('#objMenu button')].find((b) => /Ausbauen/.test(b.textContent)).click());
-    await expect(page.locator('#dlg')).toBeVisible();
-    await expect(page.locator('#dlg [aria-selected=true], #dlg .on, #dlg [aria-pressed=true]').first()).toContainText('Ausbau');
-    expect(errors).toEqual([]);
-  });
-
   test('Die Baumwahl ist auf allen Wegen derselbe Dialog, nur Planen hat die Unterlage', async ({ page }) => {
     const errors = await open(page);
     const feld = async () => { await expect(page.locator('#dlg #tcArt')).toBeVisible(); const r = await page.evaluate(() => ({ h: document.querySelector('#dlg h2').textContent, art: document.querySelectorAll('#tcArt [data-art]').length, v: !!document.querySelector('#tcV'), ul: !!document.querySelector('#tcUl') })); await page.keyboard.press('Escape'); return r; };
@@ -637,6 +619,8 @@ test('Komposthaufen, Regentonne und Schuppen öffnen ein Menü mit Handgriffen',
   // Schuppen: „Alle Bau-Optionen“ führt zum Bauen-Menü und von dort zur Baumwahl
   await tapFor(page, g.shed.x, g.shed.z, 1.5, 'Schuppen');
   await expect(page.locator('#objMenu')).toContainText('Schuppen');
+  await page.locator('#objMenu button', { hasText: 'Ausbauen' }).click(); await expect(page.locator('#kitTabs [aria-pressed=true]')).toHaveText('Ausbau'); await page.click('#dlg [data-x=close]');
+  await page.evaluate(() => window.__api.objOpen('shed'));
   await page.click('#objMenu [data-o=bauen]');
   await page.locator('#secPlant .tourPick button', { hasText: 'Obstbaum pflanzen' }).click();
   await expect(page.locator('#dlg')).toContainText('Welcher Obstbaum');

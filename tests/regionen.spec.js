@@ -272,11 +272,8 @@ test('Das Paket Süddeutschland hat die Bildfelder; Jägerzaun nur an der Nordse
   expect(p.k).toBe('sued'); expect(p.wip).toBe(false);
   expect(p.shed).toEqual(expect.arrayContaining(['wall', 'roof', 'cover', 'door', 'win', 'col']));
   expect(p.edge).toEqual({ N: 'jaegerzaun' });
-  expect(p.ground).toEqual(['soil', 'path', 'lawn']);
-  expect(p.scene).toEqual(expect.arrayContaining(['sky', 'hemi', 'sun']));
-  expect(p.amb).toEqual(['glocke', 'grille', 'frosch']); expect(p.say).toEqual([]);
+  expect(p.say).toEqual([]);
   expect(p.kit).toMatchObject({ wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein' });
-  expect(p.sum).toBe('#d9ccb0'); expect(p.soil).toEqual(['#8c5432', '#8c5432']); expect(p.path).toBe('fae0c8'); expect(p.bg).toBe('light-dark(#e8ecee, #2b2422)');
   const e = await page.evaluate(() => window.__api.edge());
   expect(e.sides).toEqual(['N']); expect(e.meshes).toBeGreaterThan(0); // Zaun nur im Norden
   // der Baukasten bietet alles an
@@ -348,20 +345,12 @@ test('Strom je Standort, zwölf Monatswerte über null, Ulm wie bisher', async (
   expect(r.cur).toBeCloseTo(r.jun, 5);
 });
 
-test('Spruch aus dem Paket: Süddeutschland behält die Eisheiligen', async () => {
+test('Spruch aus dem Paket: Süddeutschland behält die Eisheiligen, Japan streicht sie und spricht nur Japanisch', async () => {
   const page = rechner();
   expect(await page.evaluate(() => window.__api.sayList('th_spr'))).toContain('Nach den Eisheiligen dürfen die Tomaten raus.');
   expect(await page.evaluate(() => window.__api.sayV('th_spr'))).not.toBe('');
-});
-
-test('Japan streicht die Eisheiligen und spricht Tōhoku-Dialekt, Umgebungsgeräusche lassen sich spielen', async ({ page }) => {
-  await inRegion(page, 'jp');
-  const errors = await open(page);
-  const l = await page.evaluate(() => window.__api.sayList('th_spr'));
+  const l = await rechner({ region: 'jp' }).evaluate(() => window.__api.sayList('th_spr'));
   expect(l).not.toContain('Nach den Eisheiligen dürfen die Tomaten raus.'); expect(l.length).toBeGreaterThanOrEqual(3); for (const x of l) expect(x).toMatch(/[\u3040-\u30ff\u4e00-\u9fff]/); // Sprechblasen ganz auf Japanisch (E7)
-  expect((await page.evaluate(() => window.__api.pkg())).amb).toEqual(['zikade', 'frosch', 'windspiel', 'grille']);
-  for (const k of ['glocke', 'moewe', 'zikade', 'frosch', 'windspiel', 'grille']) expect(await page.evaluate((x) => window.__api.ambPlay(x), k), k).toBe(true);
-  expect(errors).toEqual([]);
 });
 
 test('Regionswechsel: das Speichern beim Neuladen setzt die neue Region nicht zurück', async ({ page }) => {

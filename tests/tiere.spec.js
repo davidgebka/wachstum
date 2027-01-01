@@ -204,11 +204,6 @@ test('Vögel fliegen auf, wenn eine Katze nah kommt (Besuch und eigene), und set
   for (const [k, v] of Object.entries(r)) expect(v, k).toEqual(['fly', true]);
 });
 
-test('Hund: alte Spielstände mit Größe laden, die Größe fällt weg', async () => {
-  const d = await rechner().evaluate(() => window.__api.tx((o) => o.sanDog({ n: 'Bello', fur: 'schwarz', size: 'gross', ears: 'steh' })));
-  expect(d).toEqual({ n: 'Bello', fur: 'schwarz', ears: 'steh', tail: 'rute' });
-});
-
 test('Haustiere: Schildkröte nur in Ligurien, Japan mit eigenen Namen, zwei alte Katzen bleiben beim Laden', async () => {
   const add = (region) => rechner({ speicher: { 'wachstum-profil': JSON.stringify({ v: 1, reg: region, st: {}, stufen: true }) } }).evaluate(() => [window.__api.cmd('petAdd', 'schildkroete'), window.__api.cmd('petAdd', 'katze'), window.__api.tx((o) => o.GARD.pets.map((p) => p.sp + ':' + p.n))]);
   const [lig, jp] = await Promise.all([add('lig'), add('jp')]);

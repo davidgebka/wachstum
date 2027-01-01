@@ -2,20 +2,6 @@
 const { test, expect } = require('@playwright/test');
 const { open, reiter, menue, stufe, ruhe } = require('./helpers');
 
-test('Handy-Ansicht: Tabs und Zeit-Bereich', async ({ page }) => {
-  const errors = await open(page);
-  await expect(page.locator('.sideTabs')).toBeVisible();
-  const tops = await page.evaluate(() => [...document.querySelectorAll('.chip')].filter((c) => c.offsetParent).map((c) => Math.round(c.getBoundingClientRect().top)));
-  expect(new Set(tops).size).toBe(1);
-  await page.locator('#tTime').click();
-  await expect(page.locator('#wheel')).toBeVisible();
-  await reiter(page, 'heute');
-  await page.evaluate(() => { window.__st.day = 110; window.__api.open('sill'); });
-  const box = await page.locator('#dlg').boundingBox();
-  expect(box.width).toBeLessThanOrEqual(page.viewportSize().width);
-  expect(errors).toEqual([]);
-});
-
 test('Handy im Cozy-Modus: Panel, Jahreszeiten, Figuren-Editor passen', async ({ page }) => {
   const errors = await open(page);
   await stufe(page, 'cozy');
@@ -104,5 +90,10 @@ test('Handy (X11): die erste Aufgabe ist ganz zu sehen, die Zeichen stehen in ei
   await reiter(page, 'zeit'); await expect(page.locator('#zeitAnst')).toBeVisible();
   const tempo = await page.locator('.tempo').boundingBox(), leiste = await page.locator('#secTime').boundingBox(); expect(tempo.y + tempo.height).toBeLessThanOrEqual(leiste.y + leiste.height);
   await page.click('#zeitAnst'); await expect(page.locator('.sideTabs [data-st=heute]')).toHaveAttribute('aria-selected', 'true');
+  // in „Planen“: Anzeigen oben in einer Reihe, das Jahresrad unter „Zeit“, Fenster nicht breiter als der Schirm
+  await stufe(page, 'plan'); await ruhe(page);
+  expect(new Set(await page.evaluate(() => [...document.querySelectorAll('.chip')].filter((c) => c.offsetParent).map((c) => Math.round(c.getBoundingClientRect().top)))).size).toBe(1);
+  await reiter(page, 'zeit'); await expect(page.locator('#wheel')).toBeVisible();
+  await page.evaluate(() => { window.__st.day = 110; window.__api.open('sill'); }); expect((await page.locator('#dlg').boundingBox()).width).toBeLessThanOrEqual(page.viewportSize().width);
   expect(errors).toEqual([]);
 });
