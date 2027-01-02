@@ -4,7 +4,6 @@
 // (lt) Stufe je Material, abwärtskompatible Signaturen für drawDog(g, o, pose, f) & drawCat(g, pose, f).
 // Neue regionale Tiere (z. B. Fuchs, Kaninchen, Dackel, Shiba) entstehen als Preset in TIER_KAT.
 
-const NATIV_TIER_AN = true;
 // Gemeinsame 5-Winkel-Richtungswahl (f, q, s, qb, b + Spiegelung = 8 Richtungen) wie bei der Figur
 const tierWinkel = (dx, dz) => {
   const a = Math.atan2(dx, dz), abs = Math.abs(a), flip = dx < 0;
@@ -73,7 +72,7 @@ const NATIV_TIER = (() => {
   const dk = (c, t = 0.2) => mix(c, '#1e1914', t);
   const lt = (c, t = 0.22) => mix(c, '#fff6e4', t);
   const roleCol = (r, fb) => {
-    try { const pal = STYLE.paletten && STYLE.paletten[STYLE.akt]; return (pal && pal.stufen && pal.stufen[r]) || fb; } catch (e) { return fb; }
+    try { const pal = STYLE.paletten.papier; return (pal && pal.stufen && pal.stufen[r]) || fb; } catch (e) { return fb; }
   };
   const frameIdx = (f, n = 4) => Math.floor(Math.abs(+f || 0)) % n;
 

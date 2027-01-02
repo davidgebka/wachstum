@@ -26,7 +26,7 @@ const stufeSetz = (s, still) => { // still: gerade in der Auswahl gelesen
   if (!isCozy()) setUiMode('cozy');
   st.hilf = s === 'hilf';
   if (st.watch !== (s === 'watch')) watchSet(s === 'watch');
-  updModeSeg(); save();
+  updMode(); save();
 };
 // ---------- Modus: Planung oder Cozy ----------
 // Der Modus ist reine Ansicht. Er ändert nur Kamera, Panel und Figur, nie Modelldaten.
@@ -36,6 +36,6 @@ const setUiMode = (m) => {
   if (!isCozy() && typeof tutEnd === 'function') tutEnd(); // wer Planen wählt, bekommt alles frei
   if (!isCozy() && typeof eveOn !== 'undefined' && eveOn && typeof eveSet === 'function') eveSet(false);
   document.body.classList.toggle('cozy', isCozy());
-  updModeSeg(); if (isCozy()) cozyEnter(); else cozyLeave();
+  updMode(); if (isCozy()) cozyEnter(); else cozyLeave();
   refresh(true); save(); $('#secPlant').scrollTop = 0;
 };

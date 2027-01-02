@@ -8,8 +8,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const { open, ruhe, startCozy } = require('./helpers');
 
-// F9: Probe läuft in der aktiven Hybrid-Szene (papier/siebdruck; klassisch ist seit E15 archiviert).
-const papier = async (page) => { const e = await startCozy(page, 'take', { grafik: true, path: 'index.html?stil=papier' }); await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); }); return e; };
+const papier = async (page) => { const e = await startCozy(page, 'take', { grafik: true }); await page.evaluate(() => { window.__st.wAsk = 1; if (document.querySelector('#coachX')) document.querySelector('#coachX').click(); }); return e; };
 
 // fester Spielstand: ein dritter Baum, große Kronen, feste Kamera
 const setup = async (page) => {

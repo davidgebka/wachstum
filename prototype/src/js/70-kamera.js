@@ -1,5 +1,5 @@
 // ---------- Kamera ----------
-const SZKC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
+const SZKC = STYLE.g('szene'); // Farben der Szene im Stil (00i-papier-gruppen.js)
 const vp = { w: 1, h: 1, t: 0, b: 0, s: 0, zs: 0 }; // t, b, s: oben, unten und rechts verdeckt (zb, zs: wohin es gleitet)
 const wFrei = () => Math.max(200, vp.w - vp.zs);
 const hEff = () => Math.max(120, vp.h - 0.6 * (vp.t + (vp.zb == null ? vp.b : vp.zb)));
@@ -115,7 +115,7 @@ const hitAt = (x, y) => {
   });
   // Mindestfläche: ein kleines Tier (Schnecke) geht einer Pflanze an der Stelle vor, einem Beet nicht
   out.forEach((q) => { if (q.klein) out.forEach((o) => { if (o.k === 'pflanze' && o.dist - 0.002 < q.dist) q.dist = o.dist - 0.002; }); });
-  // Die Trefferfläche der Gärtnerin ist ein Sprite (in papier das Bild einer Pose, größer als die Puppe): trifft nur sie, zählt ein Tier im Radius trotzdem vorn (Katze neben ihr streicheln)
+  // Die Trefferfläche der Gärtnerin ist ein Sprite (das Bild einer Pose, größer als die Puppe): trifft nur sie, zählt ein Tier im Radius trotzdem vorn (Katze neben ihr streicheln)
   if (!out.length || (out.every((q) => q.k === 'figur'))) {
     let best = null, bd = 1e9;
     tl.forEach((e) => { const [m, cy, size] = e, p = m.position, [px, py] = proj(p.x, p.y + cy + (m.userData.h || 0) * 0.35, p.z), r = Math.max(16, size * ppm * 0.6), dist = Math.hypot(px - x, py - y); if (dist < r && dist < bd) { bd = dist; best = e; } });
@@ -225,7 +225,7 @@ const radZoom = (e) => { e.preventDefault(); anim = null; camBack = null; folgeP
 // ---------- Ansichtswürfel ----------
 const cubeC = $('#cube'), CR = new THREE.WebGLRenderer({ canvas: cubeC, antialias: LIC.antialias, alpha: true }); CR.setPixelRatio(Math.min(window.devicePixelRatio || 1, LIC.pixelMax));
 const cScene = new THREE.Scene(), cCam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, -10, 10);
-const faceTex = (t, bg) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const north = t === 'N', ink = SZKC.wuerfelRand || SZKC.wuerfelSchrift, acc = STYLE.c('akzent') || TOPF.terrakotta, paper = bg || SZKC.wuerfelSeite; g.fillStyle = north ? acc : paper; g.fillRect(0, 0, 128, 128); g.strokeStyle = ink; g.lineWidth = 8; g.strokeRect(4, 4, 120, 120); g.strokeStyle = north ? 'rgba(247,242,231,0.55)' : 'rgba(28,23,22,0.18)'; g.lineWidth = 2; g.strokeRect(14, 14, 100, 100); if (t === 'Oben') { g.strokeStyle = ink; g.lineWidth = 2.5; g.beginPath(); g.arc(64, 64, 34, 0, Math.PI * 2); g.stroke(); g.fillStyle = acc; g.beginPath(); g.moveTo(64, 22); g.lineTo(72, 36); g.lineTo(56, 36); g.closePath(); g.fill(); } g.fillStyle = north ? (SZKC.wuerfelSeite || TOPF.papier) : (SZKC.wuerfelSchrift || ink); g.font = '800 ' + (t.length > 4 ? 26 : t.length > 2 ? 32 : 48) + 'px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 64, 67); return new THREE.CanvasTexture(c); };
+const faceTex = (t, bg) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const north = t === 'N', ink = SZKC.wuerfelRand || SZKC.wuerfelSchrift, acc = STYLE.c('akzent') || TOPF.terrakotta, paper = bg || SZKC.wuerfelSeite; g.fillStyle = north ? acc : paper; g.fillRect(0, 0, 128, 128); g.strokeStyle = ink; g.lineWidth = 8; g.strokeRect(4, 4, 120, 120); g.strokeStyle = north ? STYLE.aufl('@C/0.55') : STYLE.aufl('@K/0.18'); g.lineWidth = 2; g.strokeRect(14, 14, 100, 100); if (t === 'Oben') { g.strokeStyle = ink; g.lineWidth = 2.5; g.beginPath(); g.arc(64, 64, 34, 0, Math.PI * 2); g.stroke(); g.fillStyle = acc; g.beginPath(); g.moveTo(64, 22); g.lineTo(72, 36); g.lineTo(56, 36); g.closePath(); g.fill(); } g.fillStyle = north ? (SZKC.wuerfelSeite || TOPF.papier) : (SZKC.wuerfelSchrift || ink); g.font = '800 ' + (t.length > 4 ? 26 : t.length > 2 ? 32 : 48) + 'px Manrope, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 64, 67); return new THREE.CanvasTexture(c); };
 const cube = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), [['O', SZKC.wuerfelSeite], ['W', SZKC.wuerfelSeite], ['Oben', SZKC.wuerfelOben], ['Unten', SZKC.wuerfelUnten], ['S', SZKC.wuerfelSeite], ['N', SZKC.wuerfelSeite]].map(([t, b]) => new THREE.MeshBasicMaterial({ map: faceTex(t, b) })));
 cube.material[2].map.center.set(0.5, 0.5); cube.material[2].map.rotation = Math.PI; cScene.add(cube);
 const ringM = new THREE.Mesh(new THREE.RingGeometry(1.74, 1.92, 64), new THREE.MeshBasicMaterial({ color: SZKC.kompassRing || SZKC.wuerfelRand, side: THREE.DoubleSide })); ringM.rotation.x = -Math.PI / 2; ringM.position.y = -1.05; cScene.add(ringM);

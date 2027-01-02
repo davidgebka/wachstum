@@ -125,7 +125,7 @@ NBILD.ziege = {
 };
 // Gemeinsames Verhalten: grasen, gehen, ruhen; Ziegen klettern auf den Felsen, eine reißt manchmal aus
 const nVieh = (k, o, H, t, dt, schnell, da) => {
-  const d = Math.floor(st.day), q = dI(d), kalt = inSnow(), nacht = eveOn, schaf = k === 'schaf', E = SIM.nutz[k], nackt = schaf && E.schur && d >= E.schur && d < E.schur + 110, flucht = !schaf && ziegeWeg(d), ev = flucht && SIM.nutzEv && SIM.nutzEv.find((e) => e.wer === 'ziege' && e.d === d), ziel = ev ? cells[ev.k] : null, fels = [o.x - o.ex * (o.b / 2 - 0.65), o.z + o.ez * (o.t / 2 - 0.62)], wo = (da ? 1 : 0) + '|' + (flucht ? d : 0) + '|' + o.x + '|' + o.z;
+  const d = Math.floor(st.day), kalt = inSnow(), nacht = eveOn, schaf = k === 'schaf', E = SIM.nutz[k], nackt = schaf && E.schur && d >= E.schur && d < E.schur + 110, flucht = !schaf && ziegeWeg(d), ev = flucht && SIM.nutzEv && SIM.nutzEv.find((e) => e.wer === 'ziege' && e.d === d), ziel = ev ? cells[ev.k] : null, fels = [o.x - o.ex * (o.b / 2 - 0.65), o.z + o.ez * (o.t / 2 - 0.62)], wo = (da ? 1 : 0) + '|' + (flucht ? d : 0) + '|' + o.x + '|' + o.z;
   if (H.wo !== wo) { if (H.wo) H.t.forEach((P, i) => { if (da && P.m.visible && Math.hypot(P.x - o.x, P.z - o.z) < 9 && !schnell && !st.roots) { const [x, z] = i === 0 && ziel ? [ziel.x, ziel.b.z + ziel.b.d / 2 + 0.25] : nHofPunkt(o); if (i === 0 || inGehege(o, P.x, P.z, 0.3)) nGeh(o, P, x, z); else P.path = [[x, z]]; } }); H.wo = wo; }
   H.t.forEach((P, i) => {
     if (i >= o.tiere.length) return; if (!da || ((nacht || kalt) && !(i === 0 && flucht))) { P.m.visible = false; if (!da) P.neu = true; return; }

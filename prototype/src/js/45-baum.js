@@ -104,7 +104,7 @@ const treeYear = (t, o) => {
   const mum = ev.some((e) => e.t === 'mumien' && e.d < 200) || (o.prevEv || []).some((e) => e.t === 'mumien' && e.d >= seas('baumWinterVon'));
   let flyDays = 0, bloomDays = 0, mDays = 0, monCut = false, thinned = null;
   const fp = G.map(() => 0), F = G.map(() => 0), Leff = G.map(() => 0), gStim = G.map(() => 0);
-  let wsF = 0, wsFn = 0, wsG = 0, wsGn = 0, lightJJ = 0, lightJJn = 0, gAcc = 0, gAccN = 0;
+  let wsF = 0, wsFn = 0, lightJJ = 0, lightJJn = 0, gAcc = 0, gAccN = 0;
   const pol = G.map((g, i) => { const v = sorts[i]; if (v.sf >= 1) return 1; const donor = (o.donors || []).some((q) => q.art === t.art && q.v !== v.id && q.pl === 2 && Math.abs(q.b - B[i]) <= 6 && q.alive); return v.sf + (1 - v.sf) * (donor ? 1 : sp.neigh); });
   R.donor = G.map((g, i) => (o.donors || []).filter((q) => q.art === t.art && q.v !== sorts[i].id && q.pl === 2 && Math.abs(q.b - B[i]) <= 6 && q.alive).map((q) => q.v));
   const thr = GARD.hotel ? 11 : 13, lk = LAUSK[t.art] || 0;
@@ -262,7 +262,7 @@ const treeYear = (t, o) => {
 let TSIM = {}, tKey = '', treeVer = 0;
 const donorsOf = (y, wx, wxp) => {
   const out = [];
-  GARD.trees.forEach((t) => { const sp = OBST[t.art], ul = ulOf(t.art, t.ul); if (t.s.age + 1 < ul.ff - 0.5) return; const r = treeYear(t, { y, wx: thBaumWx(t, wx, y), wxp: thBaumWx(t, wxp, y - 1), ev: [], donors: [] });
+  GARD.trees.forEach((t) => { const ul = ulOf(t.art, t.ul); if (t.s.age + 1 < ul.ff - 0.5) return; const r = treeYear(t, { y, wx: thBaumWx(t, wx, y), wxp: thBaumWx(t, wxp, y - 1), ev: [], donors: [] });
     t.s.G.forEach((g, i) => { if (g.L <= 0.3 || g.bud <= 0.05) return; const v = sortOf(t.art, g.v); out.push({ art: t.art, v: v.id, pl: v.pl, b: r.B[i], alive: r.grp[i].surv > 0.15, tr: t.id }); }); });
   return out;
 };

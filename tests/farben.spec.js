@@ -39,7 +39,7 @@ test('Oberfläche: jede Schrift hat auf jeder Fläche mindestens 4,5 : 1, hell u
       for (const m of ['hell', 'dunkel']) {
         const V = o.UIVARS[m], pruef = (a, b) => { const k = o.kontrast(V[a] || a, V[b]); if (k < 4.5) out.push(m + ' ' + a + ' auf ' + b + ': ' + k.toFixed(2)); };
         for (const s of ['ink', 'mute', 'acc-ink', 'ok', 'warn', 'wa']) for (const g of ['bg', 'panel', 'soft', 'tg', 'tw', 'ta']) pruef(s, g);
-        pruef('on-ok', 'ok'); pruef('on-wa', 'wa'); pruef('on-gold', 'gold'); pruef('#ffffff', 'acc');
+        pruef('on-ok', 'ok'); pruef('on-gold', 'gold'); pruef('#ffffff', 'acc');
       }
       return out;
     }));

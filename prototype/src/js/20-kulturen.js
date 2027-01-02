@@ -55,7 +55,7 @@ const PLAN = kat('PLAN', {
   '.': []
 });
 const NM2 = kat('NM2', Object.assign({}, NM, { P: 'Kartoffel', Q: 'Kürbis', R: 'Erdbeere', L: 'Lauch', U: 'Gurke', Y: 'Zucchini', W: 'Melone', D: 'Radieschen', N: 'Spinat', J: 'Petersilie', X: 'Dill', A: 'Mangold', H: 'Erbse', V: 'Rote Bete', I: 'Paprika', c: 'Schnittlauch', t: 'Thymian', s: 'Salbei', m: 'Pfefferminze', a: 'Artischocke', f: 'Fenchel', e: 'Aubergine', r: 'Rosmarin', o: 'Oregano', p: 'Feigenkaktus', d: 'Daikon', y: 'Edamame', i: 'Shiso', n: 'Negi', g: 'Komatsuna', h: 'Rhabarber', u: 'Topinambur', j: 'Johannisbeere', q: 'Himbeere', l: 'Mais', '.': 'Strohmulch' }));
-const COL = kat('COL', Object.assign({}, STYLE.g('pflanzen').kultur)); // Farben je Kultur im Stil-Paket; Obstarten kommen in 25-obst.js dazu
+const COL = kat('COL', Object.assign({}, STYLE.g('pflanzen').kultur)); // Farben je Kultur im Stil; Obstarten kommen in 25-obst.js dazu
 // Ernte in kg je Pflanze und Saison (Beispielwerte für Hausgärten)
 const YLD = kat('YLD', { T: 4, W: 2.4, b: 0.15, B: 0.25, K: 0.35, E: 0.4, C: 0.12, Z: 0.1, S: 0.35, F: 0.06, P: 0.65, Q: 3.5, R: 0.35, L: 0.3, U: 2.5, Y: 4, D: 0.12, N: 0.25, J: 0.15, X: 0.08, A: 0.9, H: 0.12, V: 0.25, I: 0.6, c: 0.3, t: 0.08, s: 0.15, m: 0.3, a: 0.6, f: 0.45, e: 1.6, r: 0.18, o: 0.12, p: 0.9, d: 1.2, y: 0.35, i: 0.2, n: 0.35, g: 0.28, h: 3.5, u: 1.4, j: 2.8, q: 0.6, l: 0.25 });
 const REL = kat('REL', {

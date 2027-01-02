@@ -67,7 +67,7 @@ const drawPferd = (g, C, pose, f, ang, winter) => {
 const PFTAFELN = 90, pfTafeln = new Map();
 const pferdTex = (i, pose, f, ang, winter) => {
   const key = [i, pose, f, ang, winter ? 1 : 0].join('|'); let t = pfTafeln.get(key); if (t) { pfTafeln.delete(key); pfTafeln.set(key, t); return t; }
-  t = hiTex(160, 128, (g) => { drawPferd(g, PFERDE[i], pose, f, ang, winter); if (TIER_AN) PSC.tafel(g.canvas, g.getTransform().a); }); pfTafeln.set(key, t);
+  t = hiTex(160, 128, (g) => { drawPferd(g, PFERDE[i], pose, f, ang, winter); PSC.tafel(g.canvas, g.getTransform().a); }); pfTafeln.set(key, t);
   if (pfTafeln.size > PFTAFELN) { const [k, a] = pfTafeln.entries().next().value; a.dispose(); pfTafeln.delete(k); } return t;
 };
 // Wo sie laufen dürfen: innerhalb des Zauns und nicht durch Windrad, Wettermast und Tränke

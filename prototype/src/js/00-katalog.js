@@ -4,7 +4,7 @@
 //   NEU['ä'] = { PLAN: [{ n: 'Süßkartoffel', … }], YLD: 0.9, FAM: 'Windengewächse', SHAPES: (o) => …, farben: { 'pflanzen.kultur': '@Or' } };
 // Schlüssel einer Kultur: genau ein Buchstabe, auch mit Akzent, griechisch oder kyrillisch. Beete und Spielstände speichern ein Zeichen je
 // Feld; a–z und A–Z sind fast vergeben. Bäume, Hecken, Tiere und Möbel haben ein kurzes Wort.
-// farben: Rolle im Stil-Paket ('gruppe' oder 'gruppe.untergruppe') -> Farbe als Verweis auf die Palette ('@Rolle'), nie als Hexwert.
+// farben: Rolle im Stil ('gruppe' oder 'gruppe.untergruppe') -> Farbe als Verweis auf die Palette ('@Rolle'), nie als Hexwert.
 // In einer Liste (CANDS, WISHK …) heißt true: anhängen. Der Eintrag darf in Funktionen alles benutzen, was später geladen wird.
 const NEU = {};
 const KULTKEY = /^\p{L}$/u;

@@ -7,7 +7,7 @@
 // GARD.dog bleibt als Spiegel des ersten Hundes (oder false), damit ältere Stände und Versionen ihn weiter lesen.
 // Kaninchen wohnen in einem Gehege und stehen deshalb bei den Tieren mit Stall (28n9-kaninchen.js). Pflege der Haustiere: 67e-tierpflege.js.
 const PETMAX = 3;
-const HAUSC = STYLE.g('haustiere'); // Fellfarben im Stil-Paket (00b-stil-tiere.js)
+const HAUSC = STYLE.g('haustiere'); // Fellfarben im Stil (00i-papier-gruppen.js)
 const DOGFUR = HAUSC.hundFell;
 const DOGM = 1.55; // eine Größe für alle Hunde (Etappe F2); das Feld „size“ alter Spielstände fällt beim Laden weg
 const DOG0 = { n: 'Fiete', fur: 'braun', ears: 'schlapp', tail: 'rute' };

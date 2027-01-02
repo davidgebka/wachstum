@@ -8,6 +8,8 @@ const TOPF = {
   maigruen: '#9ec466', blattgruen: '#6bb340', waldgruen: '#3d862c', schieferblau: '#3d6597', schnee: '#e8ecee',
   oliv: '#8b9440', meer: '#6fb0b5', indigo: '#2a4468', kirschbluete: '#f0c9c6',
 };
+// Womit gemischt wird, nie selbst eine Fläche: Schattenstufe (.d), Lichtstufe (.l), Nacht, Weiß und Schwarz zum Aufhellen und Abdunkeln, Licht am Abend
+const MISCH = { schatten: '#4a2f52', licht: '#fff6e0', nacht: '#14121a', weiss: '#ffffff', schwarz: '#000000', abendHimmel: '#5c5b8c', abendSonne: '#f2a679' };
 // Hauttöne hell bis dunkel: eigene Werte, damit eine neue Holz- oder Sandfarbe niemandem die Haut ändert
 const HAUT = ['#fae0c8', '#f0c49b', '#dba074', '#b8784e', '#8c5432', '#543222'];
 // Frühere Werte -> Name. Spielstände speichern gewählte Farben als Wert; beim Laden wird daraus der heutige Wert (topfHeute).

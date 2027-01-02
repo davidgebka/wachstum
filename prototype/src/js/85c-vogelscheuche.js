@@ -2,7 +2,7 @@
 // Gegenmaßnahme zu Amseln an Erdbeeren und Staren an Kirschen (Modell in 41-schaeden.js): Schutzkreis 3 m, die Wirkung
 // sinkt mit der Gewöhnung der Vögel (nach etwa zwei Wochen halb so stark). Verschieben frischt sie auf. Kleidung ist nur
 // zum Ansehen. Aufstellen geht über die Platzwahl der Bäume (84b-baumplatz.js) mit treePlace.scare.
-const MOEBC = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
+const MOEBC = STYLE.g('moebel'); // Farben im Stil (00i-papier-gruppen.js)
 const scareG = new THREE.Group(); scene.add(scareG);
 const SCOAT = MOEBC.mantel, SHAT = MOEBC.hut;
 const scareRingM = new THREE.MeshBasicMaterial({ color: MOEBC.scheuchRing, transparent: true, opacity: 0.75, depthWrite: false, side: THREE.DoubleSide });

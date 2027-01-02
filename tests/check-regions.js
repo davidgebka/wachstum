@@ -36,19 +36,18 @@ const sayKeys = keys('SAYS').filter((k) => k !== 'rast');
 const ambKeys = menge('AMBK'), musvKeys = menge('MUSV'), callkKeys = menge('CALLK'), rastKeys = menge('RASTDRAW'), birdDrawKeys = menge('BIRDX'), obstKeys = menge('OBST'), cropKeys = menge('CROP');
 const obstK = new Set(wert('Object.keys(OBST).map((k) => OBST[k].k)')); // Kurzzeichen des Obsts im Erntekorb
 const airKeys = new Set(['rauchschw', 'mehlschw', 'segler']);
-// Farben je Stil; neue Einträge bringen ihre Farbe für beide mit (NEU, 00-katalog.js)
-const farbe = (stil, ort) => new Set([...keys(`STYLE.stile.${stil}.${ort}`), ...keys('NEU').filter((k) => wert('NEU')[k].farben && wert('NEU')[k].farben[ort])]);
-const voegelClassic = farbe('klassisch', 'getier.voegel'), voegelPaper = farbe('papier', 'getier.voegel'), catClassic = farbe('klassisch', 'getier.katzenfelle'), catPaper = farbe('papier', 'getier.katzenfelle');
-catClassic.add('willy'); catPaper.add('willy');
+// Farben des Stils; neue Einträge bringen ihre Farbe selbst mit (NEU, 00-katalog.js)
+const farbe = (ort) => new Set([...keys(`STYLE.stil.${ort}`), ...keys('NEU').filter((k) => wert('NEU')[k].farben && wert('NEU')[k].farben[ort])]);
+const voegelF = farbe('getier.voegel'), katzenF = farbe('getier.katzenfelle').add('willy');
 for (const k of cropKeys) if (!wert(`KULTKEY.test(${JSON.stringify(k)}) && ${JSON.stringify(k)}.length === 1`)) bad(`crop '${k}': Schlüssel ist nicht genau ein Buchstabe`);
 
 // Unbekannte Farbrollen (@Name) malt der Stil in grellem Pink: in keiner Farbtabelle darf eine stehen
-for (const p of wert(`(() => { const o = [], S = new Set(), f = (x, p) => { if (typeof x === 'string') { if (x.toLowerCase() === '#ff00ff') o.push(p); } else if (x && typeof x === 'object' && !S.has(x)) { S.add(x); Object.keys(x).forEach((k) => f(x[k], p + '.' + k)); } }; Object.keys(STYLE.stile.papier).forEach((k) => { if (typeof STYLE.stile.papier[k] === 'object') f(STYLE.g(k), k); }); return o; })()`)) bad(`unknown colour role: ${p}`);
+for (const p of wert(`(() => { const o = [], S = new Set(), f = (x, p) => { if (typeof x === 'string') { if (x.toLowerCase() === '#ff00ff') o.push(p); } else if (x && typeof x === 'object' && !S.has(x)) { S.add(x); Object.keys(x).forEach((k) => f(x[k], p + '.' + k)); } }; Object.keys(STYLE.stil).forEach((k) => { if (typeof STYLE.stil[k] === 'object') f(STYLE.g(k), k); }); return o; })()`)) bad(`unknown colour role: ${p}`);
 
 // Pflanzenbilder: jede Kultur braucht Seitenansicht und Draufsicht, und nur Farbrollen, die es in der Palette gibt.
 // (Fehlt die Draufsicht, stürzt das Spiel beim ersten Bild ab: Feigenkaktus, 21.12.)
 const pflBild = read('55-pflanzenbild.js') + read('28i-dauer.js') + read('28j-form.js') + fs.readdirSync(JS_DIR).filter((f) => /^00-neu-/.test(f)).map(read).join('\n');
-const pflRollen = new Set([...read('00a-stil-pflanzen.js').matchAll(/pal2?: \{([^\n]*)\}/g)].flatMap((m) => [...m[1].matchAll(/(\w+): '/g)].map((x) => x[1])));
+const pflRollen = menge('STYLE.stil.pflanzen.pal', 'STYLE.stil.pflanzen.pal2');
 const seiteKeys = menge('SHAPES'), obenKeys = menge('TOPV');
 for (const c of cropKeys) {
   for (const t of ['LD', 'FAM', 'COL', 'PFLBUCH']) if (!menge(t).has(c)) bad(`crop '${c}' missing in ${t}`);
@@ -96,8 +95,7 @@ for (const [k, R] of Object.entries(REGIONS)) {
     R.birds.forEach((b) => {
       if (!airKeys.has(b.k)) {
         if (!birdDrawKeys.has(b.k)) bad(`${k}: bird '${b.k}' missing in BIRDX`);
-        if (!voegelClassic.has(b.k)) bad(`${k}: bird '${b.k}' missing in classic voegel`);
-        if (!voegelPaper.has(b.k)) bad(`${k}: bird '${b.k}' missing in paper voegel`);
+        if (!voegelF.has(b.k)) bad(`${k}: bird '${b.k}' has no colours (getier.voegel)`);
       }
     });
     if (!R.birds.some((b) => (b.ro || []).includes('laus'))) bad(`${k}: no bird with role 'laus'`);
@@ -107,10 +105,9 @@ for (const [k, R] of Object.entries(REGIONS)) {
 
   if (!R.fauna || !(R.fauna.schnecke || (R.grund || {}).igel)) bad(`${k}: missing fauna.schnecke`); // ohne Schneckenfresser sagt grund.igel, warum
   (R.cats || []).forEach((c) => {
-    if (!catClassic.has(c.id)) bad(`${k}: cat '${c.id}' missing classic coat`);
-    if (!catPaper.has(c.id)) bad(`${k}: cat '${c.id}' missing paper coat`);
+    if (!katzenF.has(c.id)) bad(`${k}: cat '${c.id}' has no coat (getier.katzenfelle)`);
   });
-  ok(`${k}: ${(R.cats || []).length} cats with classic & paper coats`);
+  ok(`${k}: ${(R.cats || []).length} cats with coats`);
 
   // Pause & RASTDRAW
   if (!R.pause || !R.pause.essen || !R.pause.trinken) bad(`${k}: incomplete pause config`);
@@ -424,17 +421,18 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   const shell = fs.readFileSync(path.join(ROOT, 'prototype', 'src', 'shell.html'), 'utf8');
   const styles = [...shell.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
   const imp = (styles.match(/!important/g) || []).length;
-  if (imp > 36) bad(`204-Guard: !important in shell.html gestiegen (${imp} > 36)`);
-  if (fail.length === n0) ok(`204-Guard: 0 doppelte Top-Level const/let, !important=${imp}/36`);
+  if (imp > 34) bad(`204-Guard: !important in shell.html gestiegen (${imp} > 34)`);
+  if (fail.length === n0) ok(`204-Guard: 0 doppelte Top-Level const/let, !important=${imp}/34`);
 }
 
-// 7. Jeder Name, den das Programm benutzt, muss es auch geben. Ein „typeof X !== 'undefined'“ verdeckt Tippfehler sonst für immer
+// 7. Jeder Name, den das Programm benutzt, muss es auch geben (ein „typeof X !== 'undefined'“ verdeckt Tippfehler sonst für immer), und jeder Name,
+// den es gibt, muss benutzt werden. NURTEST: lesen nur Tests und Werkzeuge (tools/kern.js, tests/rechnen.js)
 {
-  const { Linter } = require('eslint'), globals = require('globals'), zeilen = [], woher = [];
+  const { Linter } = require('eslint'), globals = require('globals'), zeilen = [], woher = [], NURTEST = ['KULTKEY', 'WELTGEGEND', 'BEDTUN', 'fehltHier'];
   for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js')).sort()) read(f).split('\n').forEach((l, i) => { zeilen.push(l); woher.push(`${f}:${i + 1}`); });
-  const funde = new Linter().verify(`(() => { const $ = null, INFO = null;${zeilen.join('\n')}\n})();`, { languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, THREE: 'readonly' } }, rules: { 'no-undef': ['error', { typeof: true }] } });
+  const funde = new Linter().verify(`(() => { const $ = null, INFO = null;${zeilen.join('\n')}\n})();`, { languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, THREE: 'readonly' } }, rules: { 'no-undef': ['error', { typeof: true }], 'no-unused-vars': ['error', { args: 'none', caughtErrors: 'none', varsIgnorePattern: `^(\\$|INFO|_.*|${NURTEST.join('|')})$` }], 'no-dupe-keys': 'error' } });
   funde.forEach((m) => bad(`${woher[m.line - 1]}: ${m.message}`));
-  if (!funde.length) ok('Namen: alles, was das Programm benutzt, gibt es auch');
+  if (!funde.length) ok('Namen: alles, was das Programm benutzt, gibt es auch, und alles wird benutzt');
 }
 
 if (fail.length) {

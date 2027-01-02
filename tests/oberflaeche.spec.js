@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path');
 
 const rect = (page, sel) => page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x, y: r.y, r: r.right, b: r.bottom, w: r.width, h: r.height }; }, sel);
 const schneidet = (a, b) => a.x < b.r && b.x < a.r && a.y < b.b && b.y < a.b;
-const wechsel = async (page, m) => { await page.evaluate((x) => document.querySelector('#modeSeg [data-m=' + x + ']').click(), m); await ruhe(page); };
+const wechsel = async (page, m) => { await page.evaluate((x) => { window.__api.stufe(x); }, m); await ruhe(page); };
 const HANDY = { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true };
 
 test('Einmalige Hinweise, immer nur einer, und nie ein zweites Mal', async ({ page }) => {
@@ -229,7 +229,7 @@ test.describe('Teil 3a B5 Dialoge', () => {
   const OPEN = {
     info: (p) => p.evaluate(() => document.querySelector('#infoBtn').click()),
     naturbuch: (p) => p.evaluate(() => window.__api.open('nbuch')),
-    korb: (p) => p.evaluate(() => document.querySelector('#czKorb').click()),
+    korb: (p) => p.evaluate(() => window.__api.open('coll')),
     ziele: (p) => p.evaluate(() => window.__api.open('collAll')),
     tagebuch: (p) => p.evaluate(() => window.__api.open('jour')),
     export: (p) => p.evaluate(() => window.__api.open('export')),
@@ -396,7 +396,7 @@ for (const [w, h] of [[390, 664], [360, 640]]) {
         await page.evaluate(() => window.__api.goGarden());
       }
       // Dialoge in Gärtnern und Planen
-      const dl = { korb: () => document.querySelector('#czKorb').click(), ziele: () => window.__api.open('collAll'), tagebuch: () => window.__api.open('jour'), export: () => window.__api.open('export'), einkauf: () => window.__api.open('shop'), fensterbank: () => window.__api.open('sill'), fruchtfolge: () => window.__api.open('rot'), vogel: () => window.__api.open('vbook'), wuensche: () => window.__api.open('czWish'), teich: () => window.__api.open('pondNew'), figur: () => window.__api.open('chrEdit'), strom: () => window.__api.tx((o) => o.powerDialog()), schuppen: () => window.__api.tx((o) => o.shedKitDialog()), hecke: () => window.__api.tx((o) => o.hedgeDialog()), weg: () => { window.__st.day = 160; window.__st.seen = 100; document.querySelector('#doAway').click(); } };
+      const dl = { korb: () => window.__api.open('coll'), ziele: () => window.__api.open('collAll'), tagebuch: () => window.__api.open('jour'), export: () => window.__api.open('export'), einkauf: () => window.__api.open('shop'), fensterbank: () => window.__api.open('sill'), fruchtfolge: () => window.__api.open('rot'), vogel: () => window.__api.open('vbook'), wuensche: () => window.__api.open('czWish'), teich: () => window.__api.open('pondNew'), figur: () => window.__api.open('chrEdit'), strom: () => window.__api.tx((o) => o.powerDialog()), schuppen: () => window.__api.tx((o) => o.shedKitDialog()), hecke: () => window.__api.tx((o) => o.hedgeDialog()), weg: () => { window.__st.day = 160; window.__st.seen = 100; document.querySelector('#doAway').click(); } };
       for (const m of ['cozy', 'plan']) {
         await wechsel(page, m);
         for (const [k, f] of Object.entries(dl)) { await page.evaluate(f); await kurz(); await messen(m + ' Dialog ' + k); await page.keyboard.press('Escape'); await kurz(); }

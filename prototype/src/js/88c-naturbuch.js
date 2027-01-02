@@ -10,7 +10,7 @@ const nbWasser = (k) => (KC[k] >= 1.05 ? 'viel' : KC[k] >= 0.85 ? 'mittel' : 'we
 const nbLicht = (k) => (LD[k] >= 0.8 ? 'volle Sonne' : LD[k] >= 0.5 ? 'sonnig bis halbschattig' : 'verträgt Halbschatten');
 // ---------- Illustrationen für das Gartenbuch (einheitliche Kartenbilder) ----------
 const nbCol = (n, fb) => (typeof TOPF !== 'undefined' && TOPF[n]) || fb || (typeof UIC !== 'undefined' ? UIC.kulturStandard : 'currentColor');
-const nbSil = () => (typeof UIC !== 'undefined' ? UIC.mute : 'currentColor');
+const nbSil = () => 'currentColor';
 const nbKurz = (t, max) => {
   const s = String(t || '').trim();
   if (s.length <= max) return s;
@@ -378,7 +378,7 @@ const nbKalender = (mon) => {
   const d = Math.floor(st.day), X = (q) => 84 + (q - 1) / 365 * 536, B = nbPlan(); let y = 22, g = '';
   const v = Array.from({ length: 12 }, (_, i) => fromM(i)).concat(366); // Monatsanfänge im Gartenjahr
   B.forEach(({ b, L }) => {
-    const y0 = y; g += '<text x="6" y="' + (y + 13) + '" class="nbBeet">' + beetN(b).replace(/&/g, '&amp;') + (L.length ? '' : ' · noch leer') + '</text>'; y += 19;
+ g += '<text x="6" y="' + (y + 13) + '" class="nbBeet">' + beetN(b).replace(/&/g, '&amp;') + (L.length ? '' : ' · noch leer') + '</text>'; y += 19;
     L.forEach((q) => { const x = X(q.a), w = Math.max(3, X(Math.min(366, q.e)) - x), c = COL[q.k] || UIC.kulturStandard; g += '<g><title>' + esc(nmK(q.k)) + ': ' + fmt(q.a) + ' bis ' + fmt(Math.min(366, q.e)) + '</title><rect x="' + x.toFixed(1) + '" y="' + (y + 2) + '" width="' + w.toFixed(1) + '" height="15" rx="4" fill="' + c + '" opacity=".45"/>' + (q.hw ? '<rect x="' + X(Math.max(q.a, q.hw[0])).toFixed(1) + '" y="' + (y + 2) + '" width="' + Math.max(0, X(Math.min(q.e, q.hw[1])) - X(Math.max(q.a, q.hw[0]))).toFixed(1) + '" height="15" rx="4" fill="' + c + '"/>' : '') + '<text x="' + (x > 480 ? x - 4 : x + 5).toFixed(1) + '" y="' + (y + 13) + '"' + (x > 480 ? ' text-anchor="end"' : '') + ' class="nbKult">' + esc(nmK(q.k)) + '</text></g>'; y += 19; });
     const M = ACTS.filter((e) => e.b === b.id && (e.y || Y0) === st.year && PLMASS[e.t]); // Maßnahmen als Punkte unter dem Beet
     if (M.length) { M.forEach((e) => { g += '<circle cx="' + X(e.d).toFixed(1) + '" cy="' + (y + 5) + '" r="3.2" fill="' + (e.t === 'water' ? UIC.wasser : UIC.erde) + '"' + (e.d > d ? ' opacity=".55"' : '') + '><title>' + PLMASS[e.t].n + ': ' + fmt(e.d) + '</title></circle>'; }); y += 11; }

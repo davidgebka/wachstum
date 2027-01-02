@@ -1,4 +1,4 @@
-// ---------- Karten in Papierschnitt (C3-5b, nur Stil papier): Grundlagen ----------
+// ---------- Karten in Papierschnitt (C3-5b): Grundlagen ----------
 // Bäume, Hecke, Wiese, Laubhaufen, Nistkasten und Futterhaus werden aus flachen Papierkarten gezeichnet; Igel und Kot sind gemalte Tafeln.
 // Alle Karten liegen in der gemeinsamen Bildtafel der Pflanzen (54-pflanzen-papier.js, ein Netz je Tafelseite und Gruppe).
 //  - Neutrale Masken: Laub, Äste, Früchte, Blüten, Gras sind graue Masken (Mitte `maske`, Falte dunkler, heller Aufsatz), die Farbe kommt je Karte
@@ -8,10 +8,9 @@
 //  - Gruppen: ein Satz Vierecke (zum Beispiel alle Karten eines Baums), nur bei Änderung neu geschrieben, mit eigener Gesamt-Deckkraft (Überblenden).
 //  - Rückfall: bei Fehlern `kartenAus()` – die alten Körper (Baumkronen, Hecke, Wiese, Laubhaufen, …) werden wieder gezeichnet. Die alten Körper bleiben
 //    sonst als unsichtbare Träger (Ebene 1: nur die Schattenkarte zeichnet sie) für Treffer, Schatten und Lage.
-// In „klassisch“ ist PPAP.karten leer: nichts davon läuft.
-const KPAR = PPAP && PPAP.karten || null;
-const K = { fall: false, G: {}, R: {}, M0: KPAR ? KPAR.maske : 0.84, stat: { gruppen: 0, quads: 0 }, fehler: 0 };
-const kAn = () => !!(KPAR && PB.an && !K.fall);
+const KPAR = PPAP.karten;
+const K = { fall: false, G: {}, R: {}, M0: KPAR.maske, stat: { gruppen: 0, quads: 0 }, fehler: 0 };
+const kAn = () => PB.an && !K.fall;
 // ----- Bildspeicher: ein Bild je Schlüssel in der Tafel; ist die Seite geleert worden, wird neu gemalt -----
 const kRect = (key, malen) => { const r = K.R[key]; if (r && r.s.id === r.sid) return r; return (K.R[key] = pflLegen(malen())); };
 const kCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -34,50 +33,13 @@ const kTint = (col, f) => { kTintC.set(col); f = (f || 1) / K.M0; return [kTintC
 
 // ---------- Maler der Masken ----------
 // Laubkarte: gewellte Kontur (Lappen), darunter Falte, oben aufgesetztes helles Blatt (Lichtstufe)
-const kLappen = (rnd, cx, cy, R, n) => { // Kontur aus n Lappen: Täler auf 0,82 bis 0,92 R, Wölbungen darüber
-  const P = new Path2D(), v = []; for (let i = 0; i < n; i++) v.push(R * (0.82 + 0.1 * rnd()));
-  const A = (i) => i / n * Math.PI * 2; P.moveTo(cx + Math.cos(0) * v[0], cy);
-  for (let i = 0; i < n; i++) { const j = (i + 1) % n, am = A(i) + Math.PI / n, r1 = R * (1.2 + 0.18 * rnd()); P.quadraticCurveTo(cx + Math.cos(am) * r1, cy + Math.sin(am) * r1, cx + Math.cos(A(j)) * v[j], cy + Math.sin(A(j)) * v[j]); }
-  P.closePath(); return P;
-};
-const kLaub = (v, px) => kMal(px, 1, (g) => {
-  const rnd = kRng(11 + v * 37), n = 7 + (v % 3);
-  kForm(g, kLappen(rnd, 0.47, 0.47, 0.37, n), K_BODY(), { fold: K_FOLD(), fd: [0.05, 0.065], kw: 0.014 });
-  const hv = kLappen(rnd, 0.41, 0.4, 0.2, 6); kForm(g, hv, K_HELL(), { sa: 0.7, kw: 0.01 });
-});
-const kScheibe = (px) => kMal(px, 1, (g) => {
-  const P = new Path2D(); P.arc(0.46, 0.46, 0.4, 0, 6.2832); kForm(g, P, K_BODY(), { fold: K_FOLD(), fd: [0.07, 0.09], kw: 0.03 });
-  const h = new Path2D(); h.arc(0.34, 0.33, 0.1, 0, 6.2832); g.fillStyle = K_HELL(); g.fill(h);
-});
-const kBluete = (px) => kMal(px, 1, (g) => {
-  const P = new Path2D(); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.2832 - 1.57; P.moveTo(0.46 + Math.cos(a) * 0.2 + 0.2, 0.46 + Math.sin(a) * 0.2); P.arc(0.46 + Math.cos(a) * 0.2, 0.46 + Math.sin(a) * 0.2, 0.2, 0, 6.2832); }
-  kForm(g, P, K_HELL(), { fold: K_FOLD(), fd: [0.04, 0.05], kw: 0.025, sa: 0.8 }); const m = new Path2D(); m.arc(0.46, 0.46, 0.085, 0, 6.2832); g.fillStyle = kGrau(0.55); g.fill(m);
-});
 const kBand = (px) => kMal(px, 0.5, (g) => { g.fillStyle = K_BODY(); g.fillRect(0, 0, 1, 0.5); g.fillStyle = K_FOLD(); g.fillRect(0.55, 0, 0.45, 0.5); g.fillStyle = K_HELL(); g.fillRect(0, 0, 0.12, 0.5); g.fillRect(0.9, 0, 0.1, 0.5); });
 // Heckenkarte: schnitt = flache Oberkante, wild = unruhig; kappe = hellere Oberkarte
-const kHeckePfad = (art, kappe, v) => {
-  const rnd = kRng(5 + v * 19), P = new Path2D();
-  if (kappe) return kLappen(rnd, 0.5, 0.5, 0.34, 6);
-  if (art === 'wild') return kLappen(rnd, 0.5, 0.52, 0.4, 8 + (v % 2)); // Lappen rundum: Karte aus Laubklumpen
-  const x0 = 0.06, x1 = 0.94, y0 = 0.08, y1 = 0.94, r = 0.16; // Formhecke: abgerundetes Rechteck mit leicht gewellter Oberkante
-  P.moveTo(x0, y1 - r); P.lineTo(x0, y0 + r); P.quadraticCurveTo(x0, y0, x0 + r, y0); P.quadraticCurveTo(0.35, y0 - 0.025, 0.5, y0 + 0.01); P.quadraticCurveTo(0.68, y0 - 0.025, x1 - r, y0);
-  P.quadraticCurveTo(x1, y0, x1, y0 + r); P.lineTo(x1, y1 - r); P.quadraticCurveTo(x1, y1, x1 - r, y1); P.lineTo(x0 + r, y1); P.quadraticCurveTo(x0, y1, x0, y1 - r); P.closePath(); return P;
-};
-const kHecke = (art, kappe, v, px) => kMal(px, 1, (g) => kForm(g, kHeckePfad(art, kappe, v), kappe ? K_HELL() : K_BODY(), { fold: kappe ? null : K_FOLD(), fd: [0.04, 0.05], kw: 0.012, sa: kappe ? 0.7 : 1 }));
 // Grasbüschel: fünf spitze Blätter, rechte Hälfte gefaltet
-const kBuschel = (v, px) => kMal(px, 1, (g) => {
-  const rnd = kRng(3 + v * 23); const cols = [0.5, 0.36, 0.64, 0.24, 0.76];
-  cols.forEach((tx, i) => { const bx = 0.5 + (tx - 0.5) * 0.35, tipx = tx + (rnd() - 0.5) * 0.08, tipy = 0.08 + 0.2 * rnd() + (i === 0 ? 0 : 0.12), P = new Path2D(); P.moveTo(bx - 0.07, 0.96); P.quadraticCurveTo(bx - 0.03 + (tipx - bx) * 0.4, 0.55, tipx, tipy); P.quadraticCurveTo(bx + 0.05 + (tipx - bx) * 0.4, 0.55, bx + 0.07, 0.96); P.closePath(); kForm(g, P, i % 2 ? K_BODY() : K_HELL(), { fold: K_FOLD(), fd: [0.025, 0.02], kw: 0.01, sa: 0.5 }); });
-});
 
 // ---------- Bilder je Art (Schlüssel -> Rechteck in der Tafel) ----------
-const kPx = KPAR ? KPAR.px : { laub: 160, scheibe: 64, bluete: 64, band: 24, hecke: 160, buschel: 96 };
-const kImgLaub = (v) => kRect('laub' + v, () => kLaub(v, kPx.laub));
-const kImgScheibe = () => kRect('scheibe', () => kScheibe(kPx.scheibe));
-const kImgBluete = () => kRect('bluete', () => kBluete(kPx.bluete));
+const kPx = KPAR.px;
 const kImgBand = () => kRect('band', () => kBand(kPx.band));
-const kImgHecke = (art, kappe, v) => kRect('hecke' + art + (kappe ? 'k' : '') + v, () => kHecke(art, kappe, v, kPx.hecke));
-const kImgBuschel = (v) => kRect('buschel' + v, () => kBuschel(v, kPx.buschel));
 
 // ---------- Gruppen: Sätze von Vierecken in eigenen Netzen ----------
 // Eintrag: { r: Rechteck, p: [x, y, z] Fußpunkt, b: [x0, y0, x1, y1] (Kamera-Rechts/Oben, wie pbSchreiben), tint: [r, g, b], op, lit (0 ohne Schatten), top (1 liegt am Boden) }
@@ -110,29 +72,26 @@ const kSetze = (gr, list) => {
   gr.rs = Array.from(rs); gr.n = n; return n;
 };
 const kStale = (gr) => gr.rs.some((r) => r.s.id !== r.sid);
-const kDeck = (gr, op) => { if (gr.op === op) return; gr.op = op; gr.nets.forEach((nm) => { nm.U.uGOp.value = op; nm.mesh.visible = op > 0.01; }); };
 const kSicht = (gr, v) => gr.nets.forEach((nm) => { nm.mesh.visible = v; });
 
 // ---------- Tick: je Bild vor dem Zeichnen ----------
-const kPr = () => R.getPixelRatio();
-const kPxM = () => curPPM() * kPr(); // Gerätepixel je Meter
 const kCamPush = (m) => { const cd = camDir(st.az, st.el); return [cd.x * m, cd.y * m, cd.z * m]; }; // Verschiebung zur Kamera hin (Ortho: keine Bildwirkung, nur Tiefe)
 const kartenVor = () => {
-  if (!KPAR || K.fall) return;
+  if (K.fall) return;
   try {
     K.stat.quads = 0; K.n = 0;
-    baumKarten(); heckeKarten(); wieseKarten(); resteKarten();
+    resteKarten();
     Object.keys(K.G).forEach((k) => { K.stat.quads += K.G[k].n; K.n++; });
     K.stat.gruppen = K.n;
   } catch (e) { kartenAus(e); }
 };
 // pbInit baut die Netzgruppe neu: alle Gruppen und ihre Zeichen verwerfen, Besitzer schreiben beim nächsten Bild neu
-const kReset = () => { K.G = {}; try { Object.values(TREES3).forEach((T) => { T.kSig = ''; }); hedgeK = ''; MEAD.kDirty = true; MEAD.kSig = ''; } catch (e) { /* Module noch nicht geladen: nichts zu tun */ } };
+const kReset = () => { K.G = {}; };
 const kartenAus = (e) => {
   if (e && !K.fehler++) { console.error('Karten-Papierschnitt aus:', e); K.msg = String((e && e.message) || e).slice(0, 400); }
   if (K.fall) return; K.fall = true;
   Object.keys(K.G).forEach((k) => { K.G[k].nets.forEach((nm) => { nm.mesh.visible = false; }); });
-  try { baumAus(); heckeAus(); wieseAus(); resteAus(); } catch (x) { console.error(x); }
+  try { resteAus(); } catch (x) { console.error(x); }
 };
 
 // ---------- Reste: Igel, Kot, Laubhaufen, Nistkasten, Futterhaus ----------

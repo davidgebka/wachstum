@@ -1,7 +1,7 @@
 // ---------- Kennungen: jede Funktion, die das Tutorial einführt, hat eine Kennung (docs/archiv/roadmap-bis-v0.45.md, D4) ----------
 // Das Tutorial zeigt nie auf feste Knöpfe, sondern auf Kennungen. Dieses Verzeichnis ordnet jeder Kennung ihre Bedienelemente zu.
 // Wird ein Knopf verlegt (Interface-Review), ändert sich nur der Selektor hier; Tutorial und Sperre folgen von allein.
-// Selektoren hängen nie an einem Elternelement (nur an data-act, data-t, data-o oder data-kenn), damit ein verlegter Knopf gefunden bleibt.
+// Selektoren hängen nie an einem Elternelement (nur an data-act, data-t oder data-o), damit ein verlegter Knopf gefunden bleibt.
 // el: alle Bedienelemente, die gesperrt werden, solange die Kennung fehlt. ziel: worauf das Tutorial zeigt (sonst el).
 // Freigeschaltete Kennungen stehen im Profil (st.tut = { i, fr }). st.tut === null heißt: alles frei (alter Spielstand, Überspringen, Stufe Planen).
 const KENN = {
@@ -12,10 +12,10 @@ const KENN = {
   ernten: { n: 'Ernten', el: ['[data-act=czHarvest]', '.czGo[data-a^=harvest]'], ziel: ['[data-act=czHarvest]', '.czGo[data-a^=harvest]'] },
   kompost: { n: 'Kompost', el: ['.czAct[data-t=comp]', '.czGo[data-a=comp]', '.czGo[data-a=turn]', '[data-o=comp]', '[data-o=turn]'], ziel: ['.czAct[data-t=comp]', '.czGo[data-a=comp]', '.czGo[data-a=turn]', '.czBed'] },
   wuenschen: { n: 'Wünschen', el: ['[data-act=czWish]', '[data-act=czWishGo]'], ziel: ['[data-act=czWish]'] },
-  planen: { n: 'Planen', el: ['[data-kenn=planen]'], ziel: ['[data-kenn=planen]', '#modeBtn'] },
+  planen: { n: 'Planen', el: [], ziel: ['#modeBtn'] }, // die Auswahl sperrt selbst (modeZu in 83-cozy.js)
   // Spätere Freischaltungen ohne eigenen Schritt: frei, sobald das Tutorial zu Ende ist
   baeume: { n: 'Bäume', el: ['[data-act=czTreeShop]', '[data-act=addTree]', '[data-o=tree]', '.czGo[data-a^="T:"]:not([data-a="T:hotel"])', '.czGo[data-a=cut]'], ziel: ['[data-act=czTreeShop]'] },
-  zuschauen: { n: 'Zuschauen', el: ['[data-kenn=zuschauen]'], ziel: ['[data-kenn=zuschauen]', '#modeBtn'] },
+  zuschauen: { n: 'Zuschauen', el: [], ziel: ['#modeBtn'] },
   nisthilfe: { n: 'Nisthilfe', el: ['.czGo[data-a="T:hotel"]', '[data-act=tStruct][data-k=hotel]'], ziel: ['.czGo[data-a="T:hotel"]'] },
   rundgang: { n: 'Alles pflegen', el: ['[data-act=czRund]'], ziel: ['[data-act=czRund]'] },
   jahr: { n: 'Jahr abschließen', el: ['[data-act=czYear]'], ziel: ['[data-act=czYear]'] },

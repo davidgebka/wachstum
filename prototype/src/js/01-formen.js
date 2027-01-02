@@ -12,8 +12,6 @@
     const ell = (x, y, rx, ry) => 'M' + P(x - rx, y) + 'a' + r1(rx) + ' ' + r1(ry) + ' 0 1 0 ' + r1(2 * rx) + ' 0a' + r1(rx) + ' ' + r1(ry) + ' 0 1 0 ' + r1(-2 * rx) + ' 0Z';
     const circ = (x, y, r) => ell(x, y, r, r);
     const petals = (x, y, r, n) => { let d = ''; for (let i = 0; i < n; i++) d += leafD(x, y, i * 360 / n, r, r * 0.45); return d; };
-    const pts = (arr) => arr.map((p) => P(p[0], p[1])).join(' ');
-    const mkIso = (W, ox, oy) => (gx, gy) => [ox + (gx - gy) * W / 2, oy + (gx + gy) * W / 4];
     const mk = () => {
       const s = [];
       return { s, L: (r, x, y, a, l, w) => s.push({ r, d: leafD(x, y, a, l, w), h: halfD(x, y, a, l, w) }), F: (r, d) => s.push({ r, d }), S: (r, d, w) => s.push({ r, d, sw: w }) };
@@ -133,38 +131,8 @@
       });
       return res;
     };
-    const bedGeom = (iso, cols, rows, D, rim) => {
-      const A = iso(-rim, -rim), Bc = iso(cols + rim, -rim), C = iso(cols + rim, rows + rim), Dd = iso(-rim, rows + rim);
-      const dn = (p, d) => [p[0], p[1] + d];
-      return { top: pts([A, Bc, C, Dd]), left: pts([Dd, C, dn(C, D), dn(Dd, D)]), right: pts([C, Bc, dn(Bc, D), dn(C, D)]), A, B: Bc, C, D: Dd, dn };
-    };
-    const tilesOf = (rows, iso, ins, colorFn) => {
-      const out = [];
-      rows.forEach((r, y) => r.split('').forEach((ch, x) => {
-        const q = [iso(x + ins, y + ins), iso(x + 1 - ins, y + ins), iso(x + 1 - ins, y + 1 - ins), iso(x + ins, y + 1 - ins)];
-        const c = iso(x + 0.5, y + 0.5);
-        out.push({ p: pts(q), f: colorFn(ch, x, y), x, y, ch, cx: r1(c[0]), cy: r1(c[1]) });
-      }));
-      return out;
-    };
-    const SZ = { T: 1, b: 1.4, M: 1.2, B: 1.35, B2: 1.2, K: 1.2, C: 1.35, Z: 1.25, S: 1.4, P: 1.25, G: 1.2 };
-    const plantsOf = (rows, iso, k, shapeFn, shadow) => {
-      const out = [], cache = {};
-      rows.forEach((r, y) => r.split('').forEach((ch, x) => {
-        if (ch === '.') return;
-        const res = shapeFn(ch, x, y); if (!res) return;
-        let s = cache[res.key];
-        if (!s) { s = res.s; if (shadow) s = [{ d: ell(shadow.dx, shadow.dy || 0, shadow.rx, shadow.ry), f: shadow.c, st: 'none', sw: 0, tr: '' }].concat(s); cache[res.key] = s; }
-        const c = iso(x + 0.5, y + 0.5), sc = (res.scale || 1) * k * (SZ[res.sz || ch] || 1);
-        out.push({ o: x + y + x * 0.001, t: 'translate(' + r1(c[0]) + ' ' + r1(c[1]) + ') scale(' + r1(sc * 100) / 100 + ')', s });
-      }));
-      out.sort((a, b) => a.o - b.o);
-      return out;
-    };
     const lerpC = (a, b, t) => { const h = (s) => [1, 3, 5].map((i) => parseInt(s.substr(i, 2), 16)); const A = h(a), Bq = h(b); return '#' + A.map((v, i) => Math.round(v + (Bq[i] - v) * Math.max(0, Math.min(1, t))).toString(16).padStart(2, '0')).join(''); };
-    const ROWS = ['TbTbTbTM', 'BBBBKKKK', 'CZCZCZCZ', 'SSMSSMSS'];
-    const PAL = STYLE.g('pflanzen').pal; // Farbrollen im Stil-Paket (00a-stil-pflanzen.js)
-    const sunShade = (x, y) => { if (y < 1) return 0; let s = 0; [0, 2, 4, 6].forEach((tx) => { s += Math.max(0, 1 - Math.abs(x - tx) / 2.2) * Math.max(0, 1 - (y - 1) / 2.2) * 1.4; }); return s; };
+    const PAL = STYLE.g('pflanzen').pal; // Farbrollen im Stil (00i-papier-gruppen.js)
     const NM = { T: 'Tomate', b: 'Basilikum', M: 'Ringelblume', B: 'Bohne', K: 'Kohlrabi', C: 'Möhre', Z: 'Zwiebel', S: 'Salat' };
 
 let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };

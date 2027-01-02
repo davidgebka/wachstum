@@ -1,7 +1,7 @@
 // ---------- Beheiztes Glashaus im Bild: Lampen, Rohre, Wandanzeige, Hummelkasten, Roboterarm, heißer Topf, Kerzen, 2030-Technik & Windrad (85t2-treibhaus.js) ----------
 const thG = new THREE.Group(); scene.add(thG);
 const THB = { key: '', lampen: [], arme: {}, dampf: [], kerzen: [], balken: [], anzeige: null, klimaSchirm: null, klimaTex: null, klimaK: '', kasten: null, topf: null, rohrM: null, warm: [],
-  turbine: null, turbineRot: null, turbineLed: null, wetterMast: null, anemo: null, fahne: null, sensoren: [], co2: null, nebel: [], akku: null, akkuLed: null };
+  turbine: null, turbineRot: null, turbineLed: null, wetterMast: null, anemo: null, fahne: null, sensoren: [], nebel: [], akkuLed: null };
 // Orte: Anzeige an der Wand, Klima-Bildschirm daneben, Hummelkasten an der Nordwand; vor: dort steht die Figur
 const thHausAb = () => (REG.house && REG.house.seite === 'O' ? 1 : -1);
 const anzeigeOrt = () => { const s = thHausAb(), x = s * (GARD.lawn.w / 2 - 0.1), z = -0.2 - GARD.lawn.d / 2 + 1.7; return { x, z, s, vor: { x: x - s * 0.6, z } }; };
@@ -47,7 +47,7 @@ const thWeg = () => {
   THB.klimaK = ''; THB.lampen = []; THB.arme = {}; THB.dampf = []; THB.kerzen = []; THB.balken = []; THB.warm = []; THB.warmM = THB.warmB = null;
   THB.topf = THB.kasten = THB.anzeige = THB.klimaSchirm = null;
   THB.turbine = THB.turbineRot = THB.turbineLed = THB.wetterMast = THB.anemo = THB.fahne = null;
-  THB.sensoren = []; THB.co2 = null; THB.nebel = []; THB.akku = THB.akkuLed = null;
+  THB.sensoren = []; THB.nebel = []; THB.akkuLed = null;
 };
 const thBaue = () => {
   thWeg(); const L = GARD.lawn, x0 = -L.w / 2, x1 = L.w / 2, z0 = -0.2 - L.d / 2, z1 = hofZ(), F = TOPF, s = thHausAb();
@@ -76,7 +76,7 @@ const thBaue = () => {
     const gauge = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.025, 16), lam(F.creme)); gauge.rotation.x = Math.PI / 2; gauge.position.set(0.13, 0.06, 0.04); G.add(gauge);
     const nadel = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.042, 0.01), new THREE.MeshBasicMaterial({ color: F.zinnober })); nadel.position.set(0.13, 0.072, 0.056); nadel.rotation.z = -0.5; G.add(nadel);
     const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.56, 6), lam(F.kohle)); tube.position.set(-0.08, -0.44, 0.05); G.add(tube);
-    thG.add(G); THB.co2 = G; }
+    thG.add(G); }
   // Feine Sprühnebel-Schiene unterm First
   { const zm = (z0 + z1) / 2, rail = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, L.w - 0.8, 6), lam(F.schiefer)); rail.rotation.z = Math.PI / 2; rail.position.set(0, RAUMH - 0.16, zm); thG.add(rail);
     for (let i = 0; i < 6; i++) { const xx = x0 + 1.2 + (L.w - 2.4) * (i / 5), tip = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.008, 0.05, 6), lam(F.kohle)); tip.position.set(xx, RAUMH - 0.19, zm); thG.add(tip);
@@ -88,7 +88,7 @@ const thBaue = () => {
     const box = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.42, 0.14), lam(F.papier)); box.position.y = 0.66; box.castShadow = true; G.add(box);
     const glass = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, 0.02), new THREE.MeshBasicMaterial({ color: F.indigo })); glass.position.set(0, 0.7, 0.075); G.add(glass);
     const ledM = new THREE.MeshBasicMaterial({ color: F.maigruen }); const led = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), ledM); led.position.set(0, 0.54, 0.078); G.add(led);
-    thG.add(G); THB.akku = G; THB.akkuLed = ledM; }
+    thG.add(G); THB.akkuLed = ledM; }
   // Vertikale helikale Windturbine (3 geschwungene Flügel, wie im Foto)
   { const o = turbineOrt(), G = new THREE.Group(); G.position.set(o.x, 0, o.z);
     const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.4, 0.2, 18), lam(F.schiefer)); plinth.position.y = 0.1; plinth.castShadow = true; plinth.receiveShadow = true; G.add(plinth);

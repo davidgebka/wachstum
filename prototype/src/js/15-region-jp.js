@@ -198,7 +198,6 @@ wege: [
   edge: {},
   house: { bild: 'bauernhaus', seite: 'W', w: 4.8, d: 1.7 }, // w, d in Bastelgröße (HOUSEM)
   gelaende: { veranda: { y: 0.32, d: 2.2 }, bach: { ost: 1.1 }, zugang: { s: 'S', aus: 0.44, bei: 1.6 } }, // Meter
-  style: 'papier',
   // Farben (Etappe F3): Indigo, Kirschblüte, Zinnober und Holz
   farben: {
     liste: ['papier', 'tinte', 'schiefer', 'holz', 'indigo', 'kirschbluete', 'zinnober', 'terrakotta', 'waldgruen', 'maigruen', 'ocker'],
@@ -212,14 +211,7 @@ wege: [
     },
   },
   ground: { soil: [TOPF.dunkelholz, TOPF.dunkelholz], path: TOPF.schiefer, lawn: { win: TOPF.schiefer, spr: TOPF.maigruen, sum: TOPF.blattgruen, dry: TOPF.maigruen, aut: TOPF.schiefer, side: TOPF.waldgruen } },
-  scene: {
-    sky: [TOPF.schnee, TOPF.kohle], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.waldgruen, TOPF.kohle], haze: TOPF.schnee, sakura: [95, 118],
-    hills: [
-      { d: 'M0 174 Q140 128 290 150 Q450 112 610 142 Q790 98 1000 138 L1000 300 L0 300 Z', fill: TOPF.maigruen, eve: TOPF.kohle, win: TOPF.sand, rain: TOPF.schiefer },
-      { d: 'M0 202 Q180 156 370 182 Q570 138 760 170 Q890 148 1000 168 L1000 300 L0 300 Z', fill: TOPF.schiefer, eve: TOPF.kohle, win: TOPF.sand, rain: TOPF.schiefer },
-      { d: 'M0 232 Q210 198 440 218 Q680 188 1000 214 L1000 300 L0 300 Z', fill: TOPF.waldgruen, eve: TOPF.tinte, win: TOPF.schiefer, rain: TOPF.schieferblau },
-    ],
-  },
+  scene: { hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, berg: TOPF.waldgruen, sakura: [95, 118] },
   props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.kohle, TOPF.schieferblau, TOPF.bronze], scareHats: [TOPF.stroh, TOPF.schieferblau] },
   feste: [
     { d: 1, n: 'Shōgatsu (Neujahr)', bau: ['kadomatsu', 'laternen'], farben: ['zinnober', 'schnee'], t: 'Stilles Neujahr im Schnee. Die Vorräte aus dem Herbst liegen sicher im Haus.', vor: 'もうすぐお正月。', say: 'あけましておめでとう！' },

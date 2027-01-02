@@ -1,13 +1,12 @@
 // ---------- Katzen, Vögel und Schwalben in Papierschnitt (C3-4 Teil B) ----------
-// Nur in Stilen mit `tierAn` (papier). Eigene Zeichenfunktionen, die dieselbe Pose-Schnittstelle bedienen wie drawCat, drawBird und drawAir in 66-getier.js
-// (Pose und Bildnummer, gleiche Tafelgröße, Boden unten, Blick nach rechts); die bestehende Canvas-Zeichnung bleibt für klassisch unverändert. Regeln (Regelwerk 3):
+// Eigene Zeichenfunktionen, die dieselbe Pose-Schnittstelle bedienen wie drawBird und drawAir in 66-getier.js
+// (Pose und Bildnummer, gleiche Tafelgröße, Boden unten, Blick nach rechts). Regeln (Regelwerk 3):
 // flache Flächen, keine Umrisslinien, Linien nur als gefüllte Flächen (Bänder, Sicheln), Fell als zwei bis drei Flächen (Grundton, Bauch hell, Abzeichen dunkel),
 // ferne Teile in der dunklen Stufe, großer Kopf, runde Augen mit Glanzpunkt. Farben kommen aus den Gruppen `getier` und `haustiere` (Rollen der Palette), die Stufen
-// d und l werden wie in der Palette gemischt (dunkel 32 % zu #4a2f52, hell 30 % zu #fff6e0).
-const TIER_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].tierAn);
+// d und l werden wie in der Palette gemischt (dunkel 32 % zu MISCH.schatten, hell 30 % zu MISCH.licht).
 const PZ = (() => {
   const TAU = Math.PI * 2, cm = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
-  const dk = (c) => cm(c, '#4a2f52', 0.32), lt = (c) => cm(c, '#fff6e0', 0.3);
+  const dk = (c) => cm(c, MISCH.schatten, 0.32), lt = (c) => cm(c, MISCH.licht, 0.3);
   const ell = (g, x, y, a, b, col, r) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, a, b, r || 0, 0, TAU); g.fill(); };
   const poly = (g, col, pts) => { g.fillStyle = col; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
   // geschlossene weiche Fläche durch Punkte (Catmull-Rom als Bézier)
@@ -23,63 +22,10 @@ const PZ = (() => {
 })();
 
 // ---------- Katze (128 × 96) ----------
-const drawCatP = (g, C, G, pose, f) => {
-  const { ell, poly, blob, band, curve, sichel, dk } = PZ, far = C.dark || dk(C.fur), PI = Math.PI, TAU = PI * 2;
-  const kopf = (x, y, mood) => {
-    poly(g, C.fur, [[x - 15, y - 2], [x - 12, y - 25], [x - 1, y - 12]]); poly(g, C.pink, [[x - 12, y - 7], [x - 10.6, y - 18], [x - 4, y - 11]]);
-    poly(g, C.fur, [[x + 1, y - 12], [x + 12, y - 25], [x + 15, y - 2]]); poly(g, C.pink, [[x + 4, y - 11], [x + 10.6, y - 19], [x + 12, y - 7]]);
-    ell(g, x, y, 16, 14, C.fur);
-    if (C.stripe !== false && !C.patch) [[-4, -13.5, -3, -7.5], [1.5, -14, 2, -8], [-15, 1, -9, 1.6]].forEach(([a, b, c, d]) => band(g, far, [[x + a, y + b], [x + c, y + d]], 2.8, 2));
-    ell(g, x + 8.5, y + 5.5, 9, 7, C.light);                       // Schnauze und Wange hell
-    if (mood === 'open') { [[0.5, 3.2, 3.9], [10.2, 2.9, 3.7]].forEach(([dx, rx, ry]) => { ell(g, x + dx, y - 1.5, rx, ry, C.eye); ell(g, x + dx + 0.2, y - 1.2, 1.1, 2.6, C.ink); ell(g, x + dx + 0.9, y - 2.8, 0.95, 0.95, G.katzeGlanz); }); }
-    else if (mood === 'happy') { [0.5, 10.2].forEach((dx) => sichel(g, C.ink, x + dx, y + 1.2, 3.2, PI * 1.12, PI * 1.88, 1.7)); ell(g, x - 3.5, y + 5, 3.4, 2.4, G.katzeWange); }
-    else [0.5, 10.2].forEach((dx) => sichel(g, C.ink, x + dx, y - 3, 3.2, PI * 0.12, PI * 0.88, 1.7));
-    poly(g, C.pink, [[x + 12, y + 1.5], [x + 17.4, y + 1.5], [x + 14.7, y + 5]]);
-    sichel(g, C.ink, x + 12.6, y + 6.2, 2.4, PI * 0.1, PI * 0.95, 1.1);
-    poly(g, G.katzeBart, [[x + 16, y + 5.6], [x + 28, y + 3.2], [x + 16, y + 6.8]]); poly(g, G.katzeBart, [[x + 16, y + 7.4], [x + 28, y + 9], [x + 16, y + 8.4]]);
-  };
-  const schwanz = (x0, y0, cx, cy, x1, y1) => { const p = curve(x0, y0, cx, cy, x1, y1, 12); band(g, C.fur, p, 8, 6); band(g, far, p.slice(9), 6.4, 5.6); };
-  const bein = (x, y0, dx, col) => { band(g, col, [[x, y0], [x + dx * 0.5, y0 + 12], [x + dx, 88]], 8, 6.4); ell(g, x + dx + 2, 90, 5.6, 3.1, C.light); };
-  const streifen = (xs, y, len, tilt) => xs.forEach((x, i) => (C.patch ? ell(g, x + 1, y + len * 0.55, 6.5, len * 0.55 + 2, C.patch[i % 2], (tilt || 0) * 0.08) : C.stripe === false ? 0 : band(g, far, curve(x, y, x + 2 + (tilt || 0), y + len * 0.5, x - 1, y + len, 4), 3.4, 2)));
-  if (pose === 'walk') {
-    const ph = f / 4 * TAU, s = Math.sin(ph), by = 58 - Math.abs(Math.cos(ph)) * 1.5;
-    schwanz(33, by - 4, 12, by - 8 + s * 2, 15, by - 34);
-    bein(41, by + 6, -s * 8, far); bein(78, by + 6, s * 8, far);
-    ell(g, 59, by, 31, 15, C.fur); ell(g, 61, by + 9, 22, 5.6, C.light); streifen([44, 54, 64], by - 14, 10);
-    bein(47, by + 6, s * 8, C.fur); bein(84, by + 6, -s * 8, C.fur);
-    kopf(95, by - 16, 'open');
-  } else if (pose === 'sit' || pose === 'blink') {
-    ell(g, 50, 77, 20, 16, C.fur); streifen([40, 48], 66, 12);
-    schwanz(36, 86, 50, 95, 92, 89);
-    ell(g, 63, 62, 18, 26, C.fur, -0.12); streifen([52], 46, 14); ell(g, 71.5, 64, 9.5, 17, C.light, -0.12);
-    band(g, C.fur, [[67, 70], [67, 89]], 8, 7); band(g, C.fur, [[76, 70], [77, 89]], 8, 7); ell(g, 69, 90.5, 5.6, 3.1, C.light); ell(g, 79, 90.5, 5.6, 3.1, C.light);
-    kopf(70, 33, pose === 'blink' ? 'closed' : 'open');
-  } else if (pose === 'sleep') {
-    schwanz(28, 76, 30, 94, 70, 88);
-    ell(g, 60, 73, 37, 17 + f * 0.8, C.fur); streifen([40, 51, 62], 58, 11); ell(g, 66, 83.5, 25, 4.6, C.light);
-    g.save(); g.translate(92, 72); g.scale(0.86, 0.86); kopf(0, 0, 'closed'); g.restore();
-    if (f) { g.fillStyle = G.katzeSchlaf; g.font = '800 13px sans-serif'; g.fillText('z', 106, 46); g.font = '800 9px sans-serif'; g.fillText('z', 116, 36); }
-  } else if (pose === 'dig') {
-    schwanz(34, 58, 20, 44, 26, 20);
-    ell(g, 42, 79, 16, 12.5, C.fur); streifen([36, 44], 68, 10); ell(g, 48, 90.5, 6.4, 3.2, C.light);
-    ell(g, 62, 66, 26, 14, C.fur, 0.35); streifen([56, 64], 54, 10, 3);
-    bein(74, 72, f ? -10 : 4, far); band(g, C.fur, [[82, 74], [86 + (f ? 6 : -2), f ? 80 : 86]], 8, 6.4); ell(g, 88 + (f ? 6 : -2), f ? 82 : 88, 5.6, 3.2, C.light);
-    kopf(92, 62, 'closed');
-    if (f) [[18, 74], [24, 66], [14, 82], [28, 80], [20, 58]].forEach(([x, y], i) => ell(g, x, y, 2.4 - i * 0.2, 2.1 - i * 0.2, G.katzeKruemel));
-  } else { // belly: auf dem Rücken, gestreichelt
-    schwanz(28, 82, 8, 86 + f * 4, 8, 66 - f * 5);
-    band(g, far, [[40, 78], [32, 68], [27 + f * 2, 60]], 7.6, 6.4); ell(g, 27 + f * 2, 58.5, 5.2, 3.9, C.light);
-    ell(g, 58, 79, 32, 14, C.fur, -0.06); streifen([44, 54, 64], 66, 8); ell(g, 60, 83.5, 24, 7, C.light, -0.06);
-    band(g, C.fur, [[48, 78], [46, 66], [42, 59 - f]], 7.6, 6.4); ell(g, 42, 57.5 - f, 5.2, 3.9, C.light);
-    band(g, C.fur, [[72, 76], [78, 66], [85, 64 - f * 2]], 7.6, 6.4); ell(g, 86, 63 - f * 2, 5, 3.9, C.light);
-    g.save(); g.translate(97, 79); g.rotate(0.35); kopf(0, 0, 'happy'); g.restore();
-    band(g, C.fur, [[80, 80], [88, 73], [93, 76]], 7.6, 6.4); ell(g, 94, 76.5, 5, 3.9, C.light);
-  }
-};
 
 // ---------- Vogel (48 × 40) ----------
 const drawBirdP = (g, C, G, pose, f) => {
-  const { ell, poly, blob, band, curve, dk, lt } = PZ, rnd = C.round ? 1.15 : 1, sl = C.slim ? 0.8 : 1, kr = C.slim ? 0.84 : 1, tl = C.tl || 1, long = tl > 1.3, leg = C.leg || G.vogelBein;
+  const { ell, poly, blob, band, dk } = PZ, rnd = C.round ? 1.15 : 1, sl = C.slim ? 0.8 : 1, kr = C.slim ? 0.84 : 1, tl = C.tl || 1, long = tl > 1.3, leg = C.leg || G.vogelBein;
   const tailP = (pts) => pts.map(([x, y], i) => (i === 1 || i === 2 ? [pts[0][0] + (x - pts[0][0]) * tl, pts[0][1] + (y - pts[0][1]) * tl] : [x, y]));
   const beak = (hx, hy, peck) => { const b = peck ? (C.bk === 'lang' ? [[hx + 4, hy + 1], [hx + 10, hy + 10], [hx + 2, hy + 4]] : [[hx + 4, hy + 1], [hx + 8, hy + 7], [hx + 2, hy + 4]])
       : C.bk === 'dick' ? [[hx + 4.5, hy - 2.8], [hx + 10, hy + 0.4], [hx + 4.5, hy + 3]] : C.bk === 'lang' ? [[hx + 5, hy - 1.4], [hx + 14, hy + 0.6], [hx + 5, hy + 1.8]] : [[hx + 5, hy - 1.5], [hx + 11, hy + 0.5], [hx + 5, hy + 1.8]]; poly(g, C.beak, b); };
@@ -94,7 +40,7 @@ const drawBirdP = (g, C, G, pose, f) => {
     if (C.eye) band(g, C.eye, [[hx - 4.5, hy - 1.6], [hx + 5.5, hy - 1.4]], 1.6, 1.4);
     if (C.neck) ell(g, hx - 2.5, hy + 5.5, 2.6, 1.7, C.neck);
   };
-  const auge = (x, y) => { if (C.ring) ell(g, x, y, 2.3, 2.3, C.ring); ell(g, x, y, 1.5, 1.5, G.vogelAuge); ell(g, x + 0.5, y - 0.5, 0.5, 0.5, G.luftGlanz || '#fff'); };
+  const auge = (x, y) => { if (C.ring) ell(g, x, y, 2.3, 2.3, C.ring); ell(g, x, y, 1.5, 1.5, G.vogelAuge); ell(g, x + 0.5, y - 0.5, 0.5, 0.5, G.luftGlanz || MISCH.weiss); };
   const bar = (col, p, w) => band(g, col, p, w, w * 0.8);
   g.save(); if (long) { g.translate(7, 5.5); g.scale(0.85, 0.85); }
   if (pose === 'fly') {

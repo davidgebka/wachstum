@@ -1,7 +1,7 @@
 // ---------- Zustände sichtbar machen: was das Modell rechnet, soll man auch im Bild sehen ----------
 // Vlies über Beeten (5 Tage ab dem Auflegen), Vlies über der Baumkrone in der Blüte, Raupen- und Leimring am Stamm,
 // frischer Kompost auf dem Beet. Nasser und trockener Boden färbt drawSoil (60-szene.js) über soilMood.
-const SZZC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
+const SZZC = STYLE.g('szene'); // Farben der Szene im Stil (00i-papier-gruppen.js)
 const stG = new THREE.Group(); scene.add(stG);
 const fleeceM = new THREE.MeshLambertMaterial({ color: SZZC.vliesTon, emissive: SZZC.vliesGlut, transparent: true, opacity: 0.5, side: THREE.DoubleSide, depthWrite: false });
 const bandM = new THREE.MeshLambertMaterial({ color: SZZC.band });

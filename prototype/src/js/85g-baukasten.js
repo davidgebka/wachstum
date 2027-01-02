@@ -2,7 +2,7 @@
 // Aufgebaut wie das Charaktermenü: links eine drehende 3D-Vorschau, rechts Bereiche mit Wahlknöpfen.
 // Gewählt wird ein Plan, zu sehen in der Vorschau; gebaut wird er erst mit „Bauen“, Schritt für Schritt (Phase 6.4).
 // Die Größe muss zum Platz passen (Beete, Bäume, Teich, Weg daneben).
-const BKC = STYLE.g('bauten'); // Farben der Vorschau im Stil-Paket (00d-stil-bauten.js)
+const BKC = STYLE.g('bauten'); // Farben der Vorschau im Stil (00i-papier-gruppen.js)
 const shedFits = (size) => {
   if (amHaus()) return ENGAWA[size].w <= GARD.lawn.d - oberes() - 1.6;
   const S = SHEDSIZE[size], { x0, x1, z0, z1 } = shedRect(-S.w / 2 - 0.15, S.w / 2 + tankRaum(), -S.d / 2 - 0.15, S.d / 2 + 0.15, GARD.shed.x, GARD.shed.z);
@@ -19,12 +19,11 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
   if (!GIBT.huette) return;
   const B0 = GARD.build; let kit = JSON.parse(JSON.stringify(B0 && B0.k === 'kit' ? B0.kit : kitOf())), tab = KITTAB.some((q) => q[0] === tab0) ? tab0 : 'form', R2 = null, raf = 0;
   const G = new THREE.Group(), sc = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(30, 250 / 220, 0.1, 30);
-  const scn = regF('scene') || {}, prp = regF('props') || {}, grdNow = regF('ground') || GRD;
+  const scn = regF('scene') || {}, grdNow = regF('ground') || GRD;
   const hO = (scn.hemi && scn.hemi[0]) || STYLE.c('hemiOben'), hU = (scn.hemi && scn.hemi[1]) || STYLE.c('hemiUnten'), sL = scn.sun || STYLE.c('sonneLicht');
   sc.add(new THREE.HemisphereLight(hO, hU, LIC.vorschauHemi)); const dl = new THREE.DirectionalLight(sL, LIC.vorschauSonne); dl.position.set(...LIC.vorschauSonnePos); sc.add(dl); sc.add(G);
   const ground = new THREE.Mesh(new THREE.CircleGeometry(1.6, 32), lam((grdNow.lawn && grdNow.lawn.sum) || GRD.lawn.sum)); ground.rotation.x = -Math.PI / 2; sc.add(ground);
   const tank = new THREE.Group(); if (!tankMass().frei) { tankModell(tank, tankArtK()); tank.scale.setScalar(1 / 3); sc.add(tank); }
-  const gebaut = () => { dlg.close(); if (GARD.build) toast(buildLine(GARD.build)); }; // Auftrag erteilt: Fenster zu, der Stand steht in der Meldung
   const redraw = () => { const r = shedBuild(G, kit, 1 / 3); tank.position.set((r.W / 2 + tankMass().off) / 3, 0, 0.1); };
   const KT = KITTAB.map(([k, t]) => [k, k === 'tuer' && amHaus() ? 'Tür und Geländer' : t]), seg = (id, items, cur) => '<div class="cseg" id="' + id + '" role="group">' + items.map(([v, t]) => '<button data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
   const row = (lab, k, items) => '<div class="chrRow"><span>' + lab + '</span><div class="chrOpts">' + items.map(([v, t, off]) => '<button class="chipb" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + ((k === 'stil' ? stilOf(kit) : kit[k]) === v) + '"' + (off ? ' disabled' : '') + '>' + t + '</button>').join('') + '</div>' + [...new Set(items.map((q) => q[2]).filter(Boolean))].map((w) => '<p class="sperr">' + esc(items.filter((q) => q[2] === w).map((q) => q[1].split(' · ')[0]).join(', ')) + ': ' + esc(w) + '</p>').join('') + '</div>';
@@ -83,7 +82,7 @@ const shedKitDialog = (tab0) => { // tab0: Reiter zum Öffnen, z. B. 'ausbau' (S
       let neu = 0; const start = () => { const cv = el.querySelector('#shedPrev');
       cv.addEventListener('webglcontextlost', () => { if (!R2 || R2.domElement !== cv) return; cancelAnimationFrame(raf); cv.style.visibility = 'hidden'; const alt = R2; R2 = null; alt.dispose();
         if (neu++ < 5) setTimeout(() => { if (!cv.isConnected) return; const n = cv.cloneNode(); n.style.visibility = ''; cv.replaceWith(n); start(); redraw(); raf = requestAnimationFrame(loop); }, 250 * neu); });
-      try { R2 = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); R2.setPixelRatio(1); R2.setSize(250, 220, false); if (LIC.toneMapping) R2.toneMapping = LIC.toneMapping; if (LIC.ausgabe !== 3000) R2.outputEncoding = LIC.ausgabe; } catch (e) { R2 = null; cv.style.visibility = 'hidden'; } };
+      try { R2 = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); R2.setPixelRatio(1); R2.setSize(250, 220, false); } catch (e) { R2 = null; cv.style.visibility = 'hidden'; } };
       start();
       redraw(); opts(el); raf = requestAnimationFrame(loop);
       el.querySelectorAll('#kitTabs [data-v]').forEach((b) => { b.onclick = () => { tab = b.dataset.v; el.querySelectorAll('#kitTabs [data-v]').forEach((q) => q.setAttribute('aria-pressed', q === b)); opts(el); }; });

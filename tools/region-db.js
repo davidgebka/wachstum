@@ -26,7 +26,7 @@ function extractDatabase() {
     version = info.version || info.v || version;
   } catch (_) {}
 
-  // 2. Load real STYLE engine (classic + paper palettes & color resolver)
+  // 2. Load real STYLE engine (palettes & color resolver)
   const styleCtx = {
     console, Math, Object, Array, Number, String, Boolean, JSON, RegExp, Set, Map,
     localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
@@ -37,8 +37,6 @@ function extractDatabase() {
   styleCtx.globalThis = styleCtx;
   vm.runInNewContext(
     read('00-farbtopf.js') + '\n' + read('00-stil.js') + '\n' +
-    read('00a-stil-pflanzen.js') + '\n' +
-    read('00b-stil-tiere.js') + '\n' +
     read('00h-stil-papier.js') + '\n' +
     read('00i-papier-gruppen.js') + '\n' +
     'this.__STYLE = STYLE;',
@@ -87,8 +85,8 @@ function extractDatabase() {
 
   // 3.–5. Kataloge aus dem gebauten Spiel (tools/kern.js)
   const { wert, keys } = require('./kern');
-  // Neue Einträge (NEU, 00-katalog.js) bringen ihre Farben für beide Stile mit
-  for (const k of Object.keys(wert('NEU'))) for (const [ort, v] of Object.entries(wert('NEU')[k].farben || {})) for (const stil of ['klassisch', 'papier']) { let Z = STYLE.stile[stil]; for (const t of ort.split('.')) Z = Z[t] = Z[t] || {}; if (Z[k] === undefined) Z[k] = v; }
+  // Neue Einträge (NEU, 00-katalog.js) bringen ihre Farben mit
+  for (const k of Object.keys(wert('NEU'))) for (const [ort, v] of Object.entries(wert('NEU')[k].farben || {})) { let Z = STYLE.stil; for (const t of ort.split('.')) Z = Z[t] = Z[t] || {}; if (Z[k] === undefined) Z[k] = v; }
   const OBST = wert('OBST'), OSORT = wert('OSORT'), OUL = wert('OUL'), BIRDX = wert('BIRDX');
   const C = wert('({ PLAN, NM2, YLD, REL, FAM, PEREN, PRE, PIK, HARDEN, CROP })');
   const airMeta = {
@@ -128,10 +126,7 @@ function extractDatabase() {
       ...v,
       sorten: OSORT[k] || [],
       unterlagen: OUL[k] || [],
-      colors: {
-        classic: STYLE.stile.klassisch.obst[k] || null,
-        paper: resolveObj(STYLE.stile.papier.obst[k] || null)
-      },
+      colors: resolveObj(STYLE.stil.obst[k] || null),
       regions: Object.keys(regions).filter((rk) => (regions[rk].trees || []).includes(k))
     };
   }
@@ -150,10 +145,7 @@ function extractDatabase() {
       harden: !!C.HARDEN[k],
       plan: C.PLAN[k] || [],
       rel: C.REL[k] || [],
-      colors: {
-        classic: STYLE.stile.klassisch.pflanzen.kultur[k] || null,
-        paper: resolveVal((STYLE.stile.papier.pflanzen.kultur || {})[k] || null)
-      },
+      colors: resolveVal((STYLE.stil.pflanzen.kultur || {})[k] || null),
       regions: Object.keys(regions).filter((rk) => (regions[rk].crops || []).includes(k))
     };
   }
@@ -177,29 +169,21 @@ function extractDatabase() {
       wo: meta.wo || null,
       air: !!airMeta[k],
       hasBirdX: !!BIRDX[k],
-      colors: {
-        classic: STYLE.stile.klassisch.getier.voegel[k] || null,
-        paper: resolveObj(STYLE.stile.papier.getier.voegel[k] || null)
-      },
+      colors: resolveObj(STYLE.stil.getier.voegel[k] || null),
       inRegions: regData
     };
   }
 
   const cats = {};
-  const catClassic = { willy: STYLE.stile.klassisch.getier.katze, ...STYLE.stile.klassisch.getier.katzenfelle };
-  const catPaper = { willy: STYLE.stile.papier.getier.katze, ...STYLE.stile.papier.getier.katzenfelle };
+  const catFarben = { willy: STYLE.stil.getier.katze, ...STYLE.stil.getier.katzenfelle };
   const allCatKeys = new Set([
-    ...Object.keys(catClassic),
-    ...Object.keys(catPaper),
+    ...Object.keys(catFarben),
     ...Object.values(regions).flatMap((r) => (r.cats || []).map((c) => c.id))
   ]);
   for (const k of [...allCatKeys].sort()) {
     cats[k] = {
       id: k,
-      colors: {
-        classic: catClassic[k] || null,
-        paper: resolveObj(catPaper[k] || null)
-      },
+      colors: resolveObj(catFarben[k] || null),
       regions: Object.keys(regions).filter((rk) => (regions[rk].cats || []).some((c) => c.id === k))
     };
   }
@@ -217,13 +201,13 @@ function extractDatabase() {
     const missingWin = (R.crops || []).filter((c) => !R.win || !R.win[c]);
     add('crops', 'crops + win', (R.crops || []).length >= 10 && !missingWin.length ? 'ok' : 'err',
       `${(R.crops || []).length} Kulturen` + (missingWin.length ? ` (win fehlt: ${missingWin.join(',')})` : ''));
-    const badBirds = (R.birds || []).filter((b) => !airMeta[b.k] && (!BIRDX[b.k] || !STYLE.stile.klassisch.getier.voegel[b.k] || !STYLE.stile.papier.getier.voegel[b.k]));
+    const badBirds = (R.birds || []).filter((b) => !airMeta[b.k] && (!BIRDX[b.k] || !STYLE.stil.getier.voegel[b.k]));
     const hasLaus = (R.birds || []).some((b) => (b.ro || []).includes('laus'));
     const hasWurm = (R.birds || []).some((b) => (b.ro || []).includes('wurm'));
     add('birds', 'birds (≥15 + Sprites + Rollen)', (R.birds || []).length >= 15 && !badBirds.length && hasLaus && hasWurm ? 'ok' : 'err',
       `${(R.birds || []).length} Arten` + (badBirds.length ? ` (fehlerhaft: ${badBirds.map((b) => b.k).join(',')})` : '') + (!hasLaus ? ' [keine laus]' : '') + (!hasWurm ? ' [keine wurm]' : ''));
-    const badCats = (R.cats || []).filter((c) => !catClassic[c.id] || !catPaper[c.id]);
-    add('cats', 'cats (classic + paper)', !badCats.length && R.cats ? 'ok' : 'err',
+    const badCats = (R.cats || []).filter((c) => !catFarben[c.id]);
+    add('cats', 'cats (Fellfarben)', !badCats.length && R.cats ? 'ok' : 'err',
       `${(R.cats || []).length} Katzen` + (badCats.length ? ` (fehlt: ${badCats.map((c) => c.id).join(',')})` : ''));
     add('fauna', 'fauna.schnecke', R.fauna && (R.fauna.schnecke || (R.grund || {}).igel) ? 'ok' : 'err', Object.keys(R.fauna || {}).join(', ') || 'fehlt');
     const pIcons = [...((R.pause && R.pause.essen) || []), ...((R.pause && R.pause.trinken) || [])];

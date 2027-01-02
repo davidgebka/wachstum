@@ -294,9 +294,8 @@ test('Reife Pflanze antippen: Früchte fliegen in den Korb, die Rechnung bleibt 
   const xy = await page.evaluate((k) => window.__api.cellXY(k), k);
   await page.mouse.click(xy.x, xy.y);
   await expect(page.locator('.fly').first()).toBeAttached();
-  const after = await page.evaluate(() => ({ hash: window.__api.simHash(), n: window.__st.pick.length, kg: document.querySelector('#czKorbN').textContent }));
+  const after = await page.evaluate(() => ({ hash: window.__api.simHash(), n: window.__st.pick.length }));
   expect(after.n).toBeGreaterThan(before.n);
   expect(after.hash).toBe(before.hash);
-  expect(after.kg).not.toBe('0,0 kg');
   expect(errors).toEqual([]);
 });

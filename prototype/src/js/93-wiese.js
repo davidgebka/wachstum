@@ -1,7 +1,7 @@
 // ---------- Wiese: Gras wächst über die Saison, die Figur mäht und tritt Trampelpfade ----------
 // Reine Darstellung im Cozy-Modus: die Simulation der Beete kennt die Wiese nicht.
 // Raster 0,2 m. Je Zelle: Tag des letzten Mähens (fortlaufend über die Jahre) und Abnutzung 0..1.
-const SZWC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
+const SZWC = STYLE.g('szene'); // Farben der Szene im Stil (00i-papier-gruppen.js)
 const MEAD = { s: 0.2, nx: 0, nz: 0, x0: 0, z0: 0, ok: null, cut: null, wear: null, key: '', n: 0, mesh: null, fl: null, ov: null, ovC: null, ovT: null, dirty: true, ovDirty: true, lastD: -1, chk: 0, jit: null };
 // Wachstum je Tag: im Winter nichts, im Mai und Juni am meisten
 const GROWC = {}; // je Standort und Kalender gemerkt
@@ -82,7 +82,7 @@ const trittW = (q) => Math.max(MEAD.wear[q], 0.78 * Math.min(MEAD.alt[q], MEAD.d
 const meadowDraw = () => {
   MEAD.deckel = trittDeckel();
   const now = absDay(), dd = Math.floor(st.day), s = MEAD.s, base = lawnMats[0].color, bloom = wBluete(dd), snow = wxNow.cover > 0.3, kr = kraut();
-  const ruhig = !kr && !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].wieseRuhig);
+  const ruhig = !kr;
   let k = 0, f = 0;
   for (let q = 0; q < MEAD.ok.length; q++) {
     if (!MEAD.ok[q]) continue;
@@ -106,7 +106,7 @@ const meadowDraw = () => {
     mObj.position.set(x + (J[q * 4] - 0.5) * s * 0.9, y0 + h * 0.95, z + (J[q * 4 + 1] - 0.5) * s * 0.9); mObj.rotation.set(0, 0, 0); mObj.scale.setScalar(on ? 0.8 + 0.5 * J[q * 4 + 1] : 0.0001); mObj.updateMatrix(); MEAD.fl.setMatrixAt(f++, mObj.matrix);
   }
   MEAD.mesh.instanceMatrix.needsUpdate = true; if (MEAD.mesh.instanceColor) MEAD.mesh.instanceColor.needsUpdate = true; MEAD.fl.instanceMatrix.needsUpdate = true; if (MEAD.fl.instanceColor) MEAD.fl.instanceColor.needsUpdate = true;
-  MEAD.dirty = false; MEAD.kDirty = true;
+  MEAD.dirty = false;
 };
 const meadowOverlay = () => {
   MEAD.deckel = trittDeckel();
@@ -134,7 +134,6 @@ const roboTagMaehen = (von, bis) => {
   for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q] && MEAD.cut[q] < letzt && !roboWild(MEAD.x0 + (q % MEAD.nx) * MEAD.s, MEAD.z0 + Math.floor(q / MEAD.nx) * MEAD.s)) MEAD.cut[q] = letzt + 0.5; MEAD.dirty = true;
 };
 const meadowAvg = () => { if (!MEAD.mesh || !MEAD.n) return 0; const now = absDay(); let s = 0; for (let q = 0; q < MEAD.ok.length; q++) if (MEAD.ok[q]) s += grassH(q, now); return s / MEAD.n; };
-const meadowWear = () => { if (!MEAD.mesh) return 0; let n = 0; for (let q = 0; q < MEAD.wear.length; q++) if (MEAD.ok[q] && MEAD.wear[q] > 0.3) n++; return n; };
 const meadowPack = () => { const N = MEAD.cut.length; let a = Infinity; for (let q = 0; q < N; q++) a = Math.min(a, MEAD.cut[q]); a = Math.floor(a); const c = new Array(N), w = new Array(N); for (let q = 0; q < N; q++) { c[q] = Math.max(0, Math.round((MEAD.cut[q] - a) * 10)).toString(36); w[q] = Math.round(MEAD.wear[q] * 35).toString(36); } st.meadow = { n: N, a, c: c.join('.'), w: w.join(''), o: MEAD.altO, l: Array.from(MEAD.alt, (v) => Math.round(v * 35).toString(36)).join('') }; MEAD.altS = st.meadow; };
 const meadowTick = (t) => {
   const on = isCozy(); if (!on) { if (MEAD.mesh) { MEAD.mesh.visible = MEAD.fl.visible = MEAD.ov.visible = false; } return; }

@@ -1,6 +1,6 @@
 // Einheitlicher Bauen-Hub (Phase 2): alles, was man im Garten baut, pflanzt oder aufstellt, an einem Ort
 const bauenItems = () => {
-  const cz = isCozy(), d = Math.floor(st.day);
+  const d = Math.floor(st.day);
   const run = (fn) => () => { dlgClose = null; dlg.close(); fn(); renderPanel(); };
   return [
     thItems(run),

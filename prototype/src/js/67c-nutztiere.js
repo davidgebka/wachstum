@@ -33,7 +33,7 @@ const nutzBaue = () => {
   while (nutzG.children.length) { const c = nutzG.children[0]; nutzG.remove(c); c.children.forEach((q) => { if (q.userData.hit) q.geometry.dispose(); }); teileWeg(c); }
   const st0 = st.roots; nutzG.visible = !st0; if (st0) return;
   const eins = (o, bau) => {
-    const S = NUTZ[o.k], B = NBILD[o.k], D = nutzDef(o.k), G = new THREE.Group(); G.position.set(o.x, terraceY(o.x, o.z), o.z); G.userData.nutz = o.k; nutzG.add(G);
+    const B = NBILD[o.k], D = nutzDef(o.k), G = new THREE.Group(); G.position.set(o.x, terraceY(o.x, o.z), o.z); G.userData.nutz = o.k; nutzG.add(G);
     const T = bauTeile(G), kante = -o.ez; // Seite mit dem Tor
     if (bau) { // Baustelle: Pfosten und Bretterstapel
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => T.rund(0.03, 0.03, 0.7, 6, FT.holz, a * o.b / 2, 0.35, b * o.t / 2));
@@ -53,7 +53,7 @@ const nutzKey = () => JSON.stringify([GARD.nutz ? GARD.nutz.map((o) => [o.k, o.x
 
 // ---- Tiere ----
 const NTEX = {};
-const nutzTex = (k, f, pose, i) => { const key = k + f + pose + i; return NTEX[key] || (NTEX[key] = hiTex(128, 112, (g) => { NBILD[k].zeichne(g, f, pose, i, nutzDef(k)); if (TIER_AN) PSC.tafel(g.canvas, g.getTransform().a); })); };
+const nutzTex = (k, f, pose, i) => { const key = k + f + pose + i; return NTEX[key] || (NTEX[key] = hiTex(128, 112, (g) => { NBILD[k].zeichne(g, f, pose, i, nutzDef(k)); PSC.tafel(g.canvas, g.getTransform().a); })); };
 const nHell = (c, t) => STYLE.mische(c, FT.papier, t), nDunkel = (c, t) => STYLE.mische(c, FT.tinte, t);
 const nutzHerde = (o) => {
   const B = NBILD[o.k], H = NHERDE[o.k] || (NHERDE[o.k] = { t: [], wo: '' });

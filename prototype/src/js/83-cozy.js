@@ -199,32 +199,31 @@ const czBed = (c, d) => {
   const A = [], btn = (act, t, col, on, dis, sub) => { A.push({ act, t, col, on, dis, sub }); return ''; };
   const grow = b.cells.some((q) => phaseOf(q, d)), hasT = b.cells.some((q) => phaseOf(q, d) && phaseOf(q, d).k === 'T'), sick = b.cells.some((q) => q.hs[dd] > 0.02 && phaseOf(q, d));
   const watered = hasAct('water', b.id, fd), comp = hasAct('comp', b.id, fd), hl = heapLeft(d), cn = compNeed(b);
-  let acts = '';
-  if (grow && GIBT.wasser && bedKann(b, 'water')) acts += btn('water', watered ? 'Gegossen' : 'Gießen', UIC.wasser, watered, false, watered ? '' : SIM.tank[dd] > 10 && !hoseTap() ? regLbl('tankAus', 'aus der Regentonne') : kanalQ() ? 'aus dem Kanal' : regCan('tap') ? bachQ() && !hoseTap() ? 'aus dem Bach' : 'Leitungswasser' : hydDa() ? 'Fässer sind leer' : 'Speicher ist leer');
-  if (DUENGER && bedKann(b, 'comp')) acts += btn('comp', comp ? DW.liegt : 'Düngen', UIC.erde, comp, !comp && hl < cn, comp ? '' : hl < cn ? DW.leer : Math.floor(hl / cn) >= 6 ? DW.aus : 'reicht noch für ' + Math.floor(hl / cn) + '×');
-  if (grow && bedKann(b, 'jauche') && jaucheIn(fd) === 0 && !ACTS.some((e) => e.t === 'jauche' && e.b === b.id && (e.y || Y0) === st.year && fd - e.d < 14)) acts += btn('jauche', 'Jauche gießen', UIC.erde, false, false, 'für ' + (GARD.jauche.rest === 1 ? 'ein Beet' : GARD.jauche.rest + ' Beete'));
-  if (grow && bedKann(b, 'wurm') && wurmIn(fd) === 0 && !ACTS.some((e) => e.t === 'wurm' && e.b === b.id && (e.y || Y0) === st.year && fd - e.d < 14)) acts += btn('wurm', 'Wurmhumus', UIC.erde, false, false, 'für ' + (GARD.wurm.rest === 1 ? 'ein Beet' : GARD.wurm.rest + ' Beete'));
-  { const u = ukBeet(b, d), w = hasAct('weed', b.id, fd); if (u > 0.12 || w) { if (ukTask(b, d)) need.add('weed'); acts += btn('weed', w ? 'Gejätet' : 'Jäten', UIC.kulturKurz, w, false, w ? '' : 'Bewuchs ' + pct(u)); } }
-  if (ruteTask(b, fd)) { need.add('rute'); acts += btn('rute', 'Beeren schneiden', UIC.erde, false, false, 'alte Triebe raus'); }
-  if (b.form) acts += btn('form', FORM[b.form.k].n, UIC.erde, false, false, 'ansehen');
-  if (b.huelle && !b.huelle.raum) { const K = hAn(b, fd), zu = hRegel(b, fd) === 'zu'; if (need.has('hauf') || need.has('hzu')) { need.add('hluft'); acts += btn('hluft', zu ? 'Lüften' : 'Zumachen', UIC.vlies, false, false, zu ? 'ist zu' : 'wird gelüftet'); } else acts += btn('huelle', hKurz(b.huelle.k), UIC.dach, false, false, K ? (K.s[dd] ? 'offen, ' : 'zu, ') + hGrad(K.tx[dd]) : ''); }
-  acts += thKnoepfe(b, fd, need, btn);
-  if (altBoden(b)) acts += btn('hochbau', 'Hochbeet', UIC.erde, false, false, GARD.build && GARD.build.bed === b.id ? 'im Bau' : 'bauen');
-  if (stormAhead(b, d) || tieOnAt(b, d)) acts += btn('tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', UIC.vlies, tieOnAt(b, d));
-  if (frostAhead(b, d) || fleeceOnAt(b, d)) acts += btn('fleece', fleeceOnAt(b, d) ? VLIES + ' liegt' : VLIES + ' auflegen', UIC.vlies, fleeceOnAt(b, d));
-  if (sick) acts += btn('leaf', 'Blätter abzupfen', UIC.erde);
-  if (b._ap && b._ap[dd] > 0.2) acts += btn('spray', 'Läuse abspritzen', UIC.wasser);
-  if (catPoops(fd).some((e) => e.b === b.id)) acts += btn('poop', 'Haufen wegräumen', UIC.erde);
+  if (grow && GIBT.wasser && bedKann(b, 'water')) btn('water', watered ? 'Gegossen' : 'Gießen', UIC.wasser, watered, false, watered ? '' : SIM.tank[dd] > 10 && !hoseTap() ? regLbl('tankAus', 'aus der Regentonne') : kanalQ() ? 'aus dem Kanal' : regCan('tap') ? bachQ() && !hoseTap() ? 'aus dem Bach' : 'Leitungswasser' : hydDa() ? 'Fässer sind leer' : 'Speicher ist leer');
+  if (DUENGER && bedKann(b, 'comp')) btn('comp', comp ? DW.liegt : 'Düngen', UIC.erde, comp, !comp && hl < cn, comp ? '' : hl < cn ? DW.leer : Math.floor(hl / cn) >= 6 ? DW.aus : 'reicht noch für ' + Math.floor(hl / cn) + '×');
+  if (grow && bedKann(b, 'jauche') && jaucheIn(fd) === 0 && !ACTS.some((e) => e.t === 'jauche' && e.b === b.id && (e.y || Y0) === st.year && fd - e.d < 14)) btn('jauche', 'Jauche gießen', UIC.erde, false, false, 'für ' + (GARD.jauche.rest === 1 ? 'ein Beet' : GARD.jauche.rest + ' Beete'));
+  if (grow && bedKann(b, 'wurm') && wurmIn(fd) === 0 && !ACTS.some((e) => e.t === 'wurm' && e.b === b.id && (e.y || Y0) === st.year && fd - e.d < 14)) btn('wurm', 'Wurmhumus', UIC.erde, false, false, 'für ' + (GARD.wurm.rest === 1 ? 'ein Beet' : GARD.wurm.rest + ' Beete'));
+  { const u = ukBeet(b, d), w = hasAct('weed', b.id, fd); if (u > 0.12 || w) { if (ukTask(b, d)) need.add('weed'); btn('weed', w ? 'Gejätet' : 'Jäten', UIC.kulturKurz, w, false, w ? '' : 'Bewuchs ' + pct(u)); } }
+  if (ruteTask(b, fd)) { need.add('rute'); btn('rute', 'Beeren schneiden', UIC.erde, false, false, 'alte Triebe raus'); }
+  if (b.form) btn('form', FORM[b.form.k].n, UIC.erde, false, false, 'ansehen');
+  if (b.huelle && !b.huelle.raum) { const K = hAn(b, fd), zu = hRegel(b, fd) === 'zu'; if (need.has('hauf') || need.has('hzu')) { need.add('hluft'); btn('hluft', zu ? 'Lüften' : 'Zumachen', UIC.vlies, false, false, zu ? 'ist zu' : 'wird gelüftet'); } else btn('huelle', hKurz(b.huelle.k), UIC.dach, false, false, K ? (K.s[dd] ? 'offen, ' : 'zu, ') + hGrad(K.tx[dd]) : ''); }
+  thKnoepfe(b, fd, need, btn);
+  if (altBoden(b)) btn('hochbau', 'Hochbeet', UIC.erde, false, false, GARD.build && GARD.build.bed === b.id ? 'im Bau' : 'bauen');
+  if (stormAhead(b, d) || tieOnAt(b, d)) btn('tie', tieOnAt(b, d) ? 'Angebunden' : 'Anbinden', UIC.vlies, tieOnAt(b, d));
+  if (frostAhead(b, d) || fleeceOnAt(b, d)) btn('fleece', fleeceOnAt(b, d) ? VLIES + ' liegt' : VLIES + ' auflegen', UIC.vlies, fleeceOnAt(b, d));
+  if (sick) btn('leaf', 'Blätter abzupfen', UIC.erde);
+  if (b._ap && b._ap[dd] > 0.2) btn('spray', 'Läuse abspritzen', UIC.wasser);
+  if (catPoops(fd).some((e) => e.b === b.id)) btn('poop', 'Haufen wegräumen', UIC.erde);
   { const catHere = SIM.cat && SIM.cat.some((e) => e.b === b.id && e.d <= fd && fd - e.d < 30), seed = b.cells.some((q) => { const pp = phaseOf(q, d); return pp && SOWN[pp.k] && fd - pp.a < CATSEED; });
-    if (b.twigs || (!hDicht(b, d) && bedKann(b, 'twigs') && (catHere || seed))) { if (catHere && !b.twigs) need.add('twigs'); acts += btn('twigs', 'Zweige stecken', UIC.zweige, b.twigs, false, b.twigs ? '' : 'gegen die Katze'); } }
-  if (nutzVon('huhn') || nutzVon('ziege') || (wildArt() && wildArt().beet && !GARD.zaun && (b.schutz || (boarDays().some((e) => e.d - fd <= BOARWARN && fd - e.d <= 30) && b.cells.some((q) => { const pp = phaseOf(q, d); return pp && wildArt().mag.includes(pp.k); }))))) acts += btn('schutz', b.schutz ? 'Beetzaun steht' : 'Beetzaun', UIC.netz, b.schutz, false, b.schutz ? '' : 'gegen ' + (nutzVon('huhn') ? 'Hühner' : nutzVon('ziege') ? 'Ziegen' : 'Kaninchen'));
-  if (b.net || !hDicht(b, d) && b.cells.some((q) => q.plan.some((pp) => BIRDL[pp.k] && fd >= pp.m - 30 && fd <= endOf(pp)))) acts += btn('net', b.net ? 'Netz liegt' : 'Vogelnetz', UIC.netz, b.net, false, b.net ? '' : 'gegen Amseln');
-  if (rankPasst(b, d) && !(b.huelle && b.huelle.k === 'kasten')) { if (rankFehlt(b, d)) need.add('rank'); acts += btn('rank', b.rank ? 'Rankhilfe steht' : 'Rankhilfe', UIC.erde, false, false, b.rank ? rankStand(b) : 'mehr Ertrag'); }
-  { const P = duennPlan(b, d), n = P.weg.length; if (n && n >= 2 * P.bleibt.length) need.add('duenn'); else need.delete('duenn'); if (n) { acts += btn('duenn', 'Ausdünnen', UIC.stimmungEng, false, false, n === 1 ? 'eine Pflanze zu viel' : n + ' Pflanzen zu viel'); } }
-  if (SIM.sp[dd] > 1.2 && bedKann(b, 'slug')) acts += btn('slug', 'Schnecken sammeln', UIC.schnecke);
-  if (hasT && (b.roof || !b.huelle)) acts += btn('roof', b.roof ? 'Dach steht' : 'Regendach', UIC.dach, b.roof);
-  if (p && geizOffen(c)) acts += btn('cut', GEIZ[p.k].n, UIC.ertragMit);
-  acts += samKnopf(b, c, fd, need, btn);
+    if (b.twigs || (!hDicht(b, d) && bedKann(b, 'twigs') && (catHere || seed))) { if (catHere && !b.twigs) need.add('twigs'); btn('twigs', 'Zweige stecken', UIC.zweige, b.twigs, false, b.twigs ? '' : 'gegen die Katze'); } }
+  if (nutzVon('huhn') || nutzVon('ziege') || (wildArt() && wildArt().beet && !GARD.zaun && (b.schutz || (boarDays().some((e) => e.d - fd <= BOARWARN && fd - e.d <= 30) && b.cells.some((q) => { const pp = phaseOf(q, d); return pp && wildArt().mag.includes(pp.k); }))))) btn('schutz', b.schutz ? 'Beetzaun steht' : 'Beetzaun', UIC.netz, b.schutz, false, b.schutz ? '' : 'gegen ' + (nutzVon('huhn') ? 'Hühner' : nutzVon('ziege') ? 'Ziegen' : 'Kaninchen'));
+  if (b.net || !hDicht(b, d) && b.cells.some((q) => q.plan.some((pp) => BIRDL[pp.k] && fd >= pp.m - 30 && fd <= endOf(pp)))) btn('net', b.net ? 'Netz liegt' : 'Vogelnetz', UIC.netz, b.net, false, b.net ? '' : 'gegen Amseln');
+  if (rankPasst(b, d) && !(b.huelle && b.huelle.k === 'kasten')) { if (rankFehlt(b, d)) need.add('rank'); btn('rank', b.rank ? 'Rankhilfe steht' : 'Rankhilfe', UIC.erde, false, false, b.rank ? rankStand(b) : 'mehr Ertrag'); }
+  { const P = duennPlan(b, d), n = P.weg.length; if (n && n >= 2 * P.bleibt.length) need.add('duenn'); else need.delete('duenn'); if (n) { btn('duenn', 'Ausdünnen', UIC.stimmungEng, false, false, n === 1 ? 'eine Pflanze zu viel' : n + ' Pflanzen zu viel'); } }
+  if (SIM.sp[dd] > 1.2 && bedKann(b, 'slug')) btn('slug', 'Schnecken sammeln', UIC.schnecke);
+  if (hasT && (b.roof || !b.huelle)) btn('roof', b.roof ? 'Dach steht' : 'Regendach', UIC.dach, b.roof);
+  if (p && geizOffen(c)) btn('cut', GEIZ[p.k].n, UIC.ertragMit);
+  samKnopf(b, c, fd, need, btn);
   // Säen und Pflanzen: Samentüten mit Sternen, Folgekulturen inklusive; auf einem freien Feld ist das der erste Knopf
   const pflege = pflegeStufen(b, d, A, need, grow, ripe.length) + (need.has('water') ? wasserKarte(d) : ''), saat = czSeeds(c, d); h += p ? pflege + saat : saat + pflege;
   // alle Felder des Beets mit Stimmung
@@ -526,14 +525,13 @@ const cozyEnter = () => {
   if (!st.chr) { st.chr = sanChr(chrRandom(null, true)); st.chrAuto = 1; save(); }
 };
 const cozyLeave = () => { layoutBars(); cubeSize(); scheduleThumbs(120); toastLage(); };
-$('#czL').onclick = $('#vLinks').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
+$('#vLinks').onclick = () => cozyRot(-1); $('#czR').onclick = () => cozyRot(1);
 // Haus: zurück zum Anfang, egal wo man sich verlaufen hat (Punkt 32)
 $('#czHome').onclick = $('#vHaus').onclick = () => {
   if (toolArm) toolSetz(null); if (treePlace) treePlaceEnd(); if (objAt) objClose(); czPick = false; if (st.brush) { st.brush = null; updBrushBar(); }
   ACT.geditEnde(); ['roots', 'sun', 'soil', 'water', 'health'].forEach((k) => { if (st[k]) setMode(k, false); });
   if (st.tut == null) tab('heute'); goGarden(true);
 };
-document.querySelectorAll('#modeSeg button').forEach((b) => { b.onclick = () => setStufe(b.dataset.m); });
 // Ein Knopf für den Modus (Spieletest 2, Punkt 13); er öffnet die Auswahl mit allen vieren und je einem Satz, wer was macht (Spieletest 7, Punkt 103)
 const STUFEN = [['watch', 'Zuschauen', '<circle cx="6.500" cy="16" r="4"/><circle cx="17.500" cy="16" r="4"/><path d="M2.800 14.500L5.500 5.500h3.500l1.500 9.500M21.200 14.500l-2.700-9H15l-1.500 9.500M9.500 9.500h5"/>'], ['hilf', 'Mithilfe', '<circle cx="8.500" cy="8" r="3"/><circle cx="16.500" cy="9" r="2.400"/><path d="M3 19.500c0-4 2.400-6 5.500-6s5.500 2 5.500 6M16.500 14c2.700 0 4.500 1.700 4.500 5"/>'], ['cozy', 'Gärtnern', '<path d="M7 10.500h9V20H7zM16 15.500l5-6M19 7.500l3 3M7 12.500c-4 0-4 5.500 0 5.500M8.500 10.500c0-5 6-5 6 0"/>'], ['plan', 'Planen', '<path d="M4 4h16v16H4zM4 10h9M13 4v16M13 15h7"/>']];
 const modeZeig = () => {
@@ -564,7 +562,7 @@ if (modeCycleBtn) modeCycleBtn.onclick = () => {
   setStufe(nxt[0], true); modeZeig();
   klappSatz(modeAnchor(), nxt[1] + ' · ' + MODUSSATZ[nxt[0]]());
 };
-const updModeSeg = () => { modeZeig(); const sf = stufeOf(); document.body.classList.toggle('watch', sf === 'watch'); document.querySelectorAll('#modeSeg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === sf)); };
+const updMode = () => { modeZeig(); document.body.classList.toggle('watch', stufeOf() === 'watch'); };
 // ---------- Charakter-Editor ----------
 // Aussehen und Name: gespeichert, ohne jede Wirkung auf die Simulation; Kategorien & Stücke offen aus PUP_KAT / REG.chr (E18)
 const CHRL = { skin: 'Haut', hair: 'Frisur', hairC: 'Haarfarbe', beard: 'Bart', glasses: 'Brille', top: 'Farbe', topArt: 'Oberteil', over: 'Darüber', overC: 'Farbe darüber', face: 'Gesicht', pattern: 'Muster', pants: 'Beinkleid', pantsC: 'Farbe', boots: 'Schuhfarbe', bootArt: 'Schuhe', hat: 'Hut', extra: 'Accessoires', freckles: 'Haut', bade: 'Zum Baden', badeC: 'Farbe zum Baden' };

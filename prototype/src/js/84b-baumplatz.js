@@ -1,7 +1,7 @@
 // ---------- Baum pflanzen: freie Plätze im Garten zeigen, den Platz selbst wählen ----------
 // Schattierung und Ziehen für alle Dinge: 84c-platz.js. Bäume: Grün wirft keinen Schatten auf Beete, Orange beschattet grob ein Beet (der Schatten fällt nach Norden, also zu −z).
 // Erst antippen zeigt Kronengröße und Schatten, „Hier pflanzen“ setzt den Baum. Beide Modi gehen über CMD.plantTree.
-const SZPC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
+const SZPC = STYLE.g('szene'); // Farben der Szene im Stil (00i-papier-gruppen.js)
 let treePlace = null; // { art, v, ul, pick: {x, z, shade} }
 // weitere Dinge im Garten, die Platz brauchen (Vogelscheuche …): Liste von { x, z, r }
 const gardenThings = () => (GARD.scare ? [{ x: GARD.scare.x, z: GARD.scare.z, r: 0.3 }] : []).concat(teiche().map((p) => ({ x: p.x, z: p.z, r: Math.max(...pondWD(p)) / 2 }))).concat(GARD.robo ? [{ x: GARD.robo.x, z: GARD.robo.z, r: 0.45 }] : []).concat(KAN ? querStege().flatMap((s) => [{ x: s.x0, z: s.z, r: 0.4 }, { x: s.x1, z: s.z, r: 0.4 }]) : []); // vor einer Brücke bleibt der Weg frei

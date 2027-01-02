@@ -1,37 +1,32 @@
-// ---------- Stil „klassisch“: Licht und Nachbearbeitung (C2c) ----------
-// Zwei Gruppen im Stil-Paket (STYLE.g): `licht` (Renderer, Lichtaufbau, Schattenart) und `nach` (Nachbearbeitung im Material:
-// Papierkorn, Flächenstufen nach Sonnenrichtung). Die Stärken und Farben von Himmels- und Sonnenlicht stehen weiter als Rollen
-// in 00-stil.js (hemiStaerke, sonneStaerke, hemiAbend, …). In „klassisch“ ist alles Neue AUS: Der Look bleibt pixelgleich.
-Object.assign(STYLE.stile.klassisch, {
+// ---------- Licht und Nachbearbeitung (C2c) ----------
+// Zwei Gruppen im Stil (STYLE.g): `licht` (Renderer, Lichtaufbau, Schattenkarte) und `nach` (Nachbearbeitung im Material: Papierkorn, Tönung nach
+// Sonnenrichtung). Die Stärken und Farben von Himmels- und Sonnenlicht stehen als Rollen in 00h-stil-papier.js (hemiStaerke, sonneStaerke, hemiAbend, …).
+Object.assign(STYLE.stil, {
   licht: {
-    // Renderer: Tonwert (0 = keiner), Ausgabekodierung (3000 = linear), größte Pixeldichte, Kantenglättung (nur beim Anlegen wirksam)
-    toneMapping: 0, ausgabe: 3000, pixelMax: 2, antialias: true,
-    // Handy (Zeigegerät „grob“, C3-6): eigene Grenzen für Pixeldichte und Schattenkarte; 0 = keine eigene Grenze (klassisch bleibt unverändert)
-    pixelMaxHandy: 0, karteGroesseHandy: 0, karteRadiusHandy: 0,
+    // Renderer: größte Pixeldichte, Kantenglättung (nur beim Anlegen wirksam); Handy (Zeigegerät „grob“, C3-6): eigene Grenzen für Pixeldichte und Schattenkarte
+    pixelMax: 2, antialias: true, pixelMaxHandy: 1.5, karteGroesseHandy: 1024, karteRadiusHandy: 1.0,
     // Sonnenlicht sitzt so weit vom Mittelpunkt weg; Vorschaulicht des Baukastens (Stärken und Lage)
     sonneAbstand: 8, vorschauHemi: 0.62, vorschauSonne: 0.5, vorschauSonnePos: [2, 4, 3],
-    // Schatten: 'blob' = gemalte Flecken (heutiger Look), 'karte' = echte, weiche Schattenkarte der Sonne (mit r128-Korrektur).
-    // Karte: Größe in Pixeln, Weichheit (PCF-Radius), Bias, Normalbias, halbe Kantenlänge des Bereichs in m, nah/fern, Neuzeichnen jedes n-te Bild
-    schattenArt: 'blob', karteGroesse: 2048, karteRadius: 1.25, karteBias: -0.00025, karteNormalBias: 0.04, karteFeld: 11, karteNah: 1, karteFern: 40, karteAlle: 1,
-    // Karte nur bei Änderung neu zeichnen (C3-2): Sonne um mehr als karteSonne (Bogenmaß) bewegt, Körper bewegt, Bildtafeln geändert; sonst höchstens alle karteAlle Bilder.
-    // Bewegte Tafeln (Figur, Tiere) lösen höchstens alle karteWeich Bilder aus. karteAlle = 1 zeichnet jedes Bild (heutiges Verhalten).
-    karteSonne: 0.003, karteWeich: 4,
+    // Weiche Schattenkarte der Sonne (mit r128-Korrektur): Größe in Pixeln, Weichheit (PCF-Radius), Bias, Normalbias, halbe Kantenlänge des Bereichs in m, nah/fern
+    karteGroesse: 2048, karteRadius: 1.2, karteBias: -0.00025, karteNormalBias: 0.045, karteFeld: 11, karteNah: 1, karteFern: 40,
+    // Neu gezeichnet wird die Karte nur bei Änderung (C3-2): Sonne um mehr als karteSonne (Bogenmaß) bewegt, Körper bewegt, Bildtafeln geändert; sonst höchstens alle
+    // karteAlle Bilder. Bewegte Tafeln (Figur, Tiere) lösen höchstens alle karteWeich Bilder aus.
+    karteAlle: 90, karteSonne: 0.003, karteWeich: 4,
   },
   nach: {
-    // an: Material-Nachbearbeitung (onBeforeCompile) an. korn: Stärke des Papierkorns im Bildschirmraum (0 = keins), kornPx: Körnung in Pixeln.
-    // kornArt: 'rauschen' (digitales h12) oder 'papier' (organische Baumwollpapier-Textur, kachelbar).
+    // korn: Stärke des Papierkorns im Bildschirmraum (0 = keins), kornPx: Körnung in Pixeln, kornArt: 'papier' (Baumwollpapier-Textur) oder 'rauschen' (digitales h12).
     // stufen: Flächenton nach Sonnenrichtung in n Stufen (0 = stufenlos), stufenTief: Faktor der dunkelsten Stufe (1 = keine Abdunklung),
     // schattenTon: Faktor der Farbe im Schatten, lichtTon: Faktor im Licht. sonnenFlaeche: Fläche nach Sonnenrichtung tönen (statt Lambert).
-    // ueberdruck: Variante 13 – eine einzige kühle Überdruck-Schattenfarbe (z. B. #4a2f52) multipliziert alle Schatten- und abgewandten Flächen.
-    an: false, korn: 0.035, kornPx: 1.5, kornArt: 'rauschen', stufen: 3, stufenTief: 0.82, schattenTon: [0.64, 0.56, 0.7], lichtTon: [1, 1, 1], sonnenFlaeche: true,
-    ueberdruck: false, ueberdruckFarbe: [0.29, 0.184, 0.322], ueberdruckStaerke: 0.55, ueberdruckSchwelle: 0.24,
-    // Bildtafeln (Pflanzen, Tiere, Figur) im Licht (C3-2, nur mit an): brett = Tafeln bekommen Licht, Flächenstufen und Schatten; brettStufen und brettSchatten = Anteil
+    // ueberdruck: Variante 13 – eine einzige kühle Überdruck-Schattenfarbe (@SchattenTinte) multipliziert alle Schatten- und abgewandten Flächen.
+    korn: 0.028, kornPx: 1.5, kornArt: 'papier', stufen: 0, stufenTief: 1, schattenTon: [0.64, 0.56, 0.7], lichtTon: [1, 1, 1], sonnenFlaeche: true,
+    ueberdruck: true, ueberdruckFarbe: [0.29, 0.184, 0.322], ueberdruckStaerke: 0.55, ueberdruckSchwelle: 0.24,
+    // Bildtafeln (Pflanzen, Tiere, Figur) im Licht (C3-2): brett = Tafeln bekommen Licht, Flächenstufen und Schatten; brettStufen und brettSchatten = Anteil
     // der Stufen und des Schattentons (1 = wie Flächen), brettBoden = Mindesthelle bei Nacht und Abend (Anteil Weiß).
-    brett: false, brettStufen: 0.7, brettSchatten: 0.6, brettBoden: 0.2,
+    brett: true, brettStufen: 0, brettSchatten: 0.45, brettBoden: 0.14,
   },
 });
 
-// ---------- Nachbearbeitung im Material (nur aktiv, wenn der Stil `nach.an` setzt) ----------
+// ---------- Nachbearbeitung im Material ----------
 // Gemeinsame Uniforms; sie werden je Bild von STYLE.nachTick gesetzt.
 STYLE.nachU = null;
 STYLE.handy = (() => { try { return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (e) { return false; } })(); // Handy und Tablet: Zeigegerät „grob“
@@ -179,7 +174,6 @@ STYLE.karteAn = function (R, sunL, lc, scene) {
 // Bildtafel (Sprite oder senkrechte Fläche mit gemaltem Bild) ins Licht stellen (nur mit nach.brett): Licht und Schattenempfang im Material,
 // optional ein Schattenwerfer. o.schatten: wirft Schatten; o.art: 'sprite' (Mittelpunkt nach center) oder 'flach' (Fuß unten, Bild senkrecht);
 // o.alt: zweites Objekt derselben Tafel (Draufsicht), o.fest: bewegt sich nicht (sonst „weich“, Karte höchstens alle karteWeich Bilder neu).
-// In „klassisch“ tut die Funktion nichts.
 STYLE.brett = function (obj, o) {
   if (!this.brettAn || !this.karte) return obj;
   o = o || {}; obj.material.userData.brett = true; obj.material.customProgramCacheKey = () => 'brett'; obj.material.needsUpdate = true;
@@ -192,7 +186,7 @@ STYLE.brett = function (obj, o) {
   this.karte.bretter.push({ q: obj, alt: o.alt || null, art: o.art || 'flach', fest: !!o.fest, p, dm, k: [0, 0, 0, 0, 0, 0, 0] });
   return obj;
 };
-// Material einer Gelenkfigur (Puppe) als Tafel ins Licht stellen: wie brett, nur mit gemeinsamem Fußpunkt `fuss` ({ value: Vector3 }). Ohne Tafel-Licht (klassisch) tut es nichts.
+// Material einer Gelenkfigur (Puppe) als Tafel ins Licht stellen: wie brett, nur mit gemeinsamem Fußpunkt `fuss` ({ value: Vector3 }).
 STYLE.brettMat = function (m, fuss) {
   if (!this.brettAn || !this.karte) return m;
   m.userData.brett = true; m.userData.fuss = fuss; m.customProgramCacheKey = () => 'brettF'; m.needsUpdate = true; return m;

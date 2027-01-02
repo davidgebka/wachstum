@@ -21,7 +21,7 @@ const stufenDialog = () => {
   });
 };
 ACT.stufen = () => stufenDialog();
-const stufenSetz = (an) => { PROFILE.stufen = !!an; PROFILE.allesFrei = !an; stufGez(gstufe()); if (!darf('planen') && !isCozy()) setStufe('cozy'); stufenCss(); updModeSeg(); refresh(true); renderPanel(); save(); };
+const stufenSetz = (an) => { PROFILE.stufen = !!an; PROFILE.allesFrei = !an; stufGez(gstufe()); if (!darf('planen') && !isCozy()) setStufe('cozy'); stufenCss(); updMode(); refresh(true); renderPanel(); save(); };
 // Knöpfe, die noch nicht dran sind, verschwinden über eine einzige Stilregel: Das gilt auch für alles, was später gezeichnet wird
 const stufSt = document.head.appendChild(document.createElement('style')); let stufKey = null;
 const stufenCss = () => { const zu = Object.keys(NEUES).filter((k) => NEUES[k].el && !darf(k)), key = zu.join(); if (key === stufKey) return; stufKey = key; stufSt.textContent = zu.length ? zu.flatMap((k) => NEUES[k].el).join(',') + '{display:none!important}' : ''; };

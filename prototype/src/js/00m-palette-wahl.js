@@ -21,11 +21,11 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
   } catch (e) {}
   const explicitStd = q === 'standard' || (!q && s === 'standard');
   name = explicitStd ? null : (q || s);
-  const a = STYLE.stile[STYLE.akt];
+  const std = STYLE.stil.defaultPalette;
   // Ohne Wahl gelten die Farben der Region (15b-regionspalette.js). Wer früher basis20 von Hand geändert hat, behält basis20 mit seinen Farben.
   if (!name && !explicitStd && (Object.keys(custom).length || maxN)) name = 'basis20';
-  const useDefault = !name && !explicitStd && a && a.defaultPalette && Object.prototype.hasOwnProperty.call(STYLE.paletten, a.defaultPalette);
-  if (useDefault) name = a.defaultPalette;
+  const useDefault = !name && !explicitStd;
+  if (useDefault) name = std;
   if (name && !Object.prototype.hasOwnProperty.call(STYLE.paletten, name)) { console.warn('Palette „' + name + '“ ist unbekannt, es gilt der Standard. Bekannt: ' + Object.keys(STYLE.paletten).join(', ')); if (name === s) try { localStorage.removeItem(KEY); } catch (e) {} name = null; }
   else if (name && q && !useDefault) try { localStorage.setItem(KEY, name); } catch (e) {}
 
@@ -65,7 +65,7 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
   const editedCols = presetCols.map((c, i) => (custom[i] && hexToRgb(custom[i])) ? normHex(custom[i]) : (custom[c] && hexToRgb(custom[c])) ? normHex(custom[c]) : c);
   const activeColors = editedCols.length ? reducePool(editedCols, maxN) : [];
 
-  if (name && a && a.palette) { // nur Stile mit Palette (papier); klassisch bleibt bei Literalen
+  if (name) {
     // Benutzer-Änderungen & Farbanzahl-Limit in die aktive Palette einspielen
     if (editedCols.length && STYLE.paletten[name]) {
       const t = Object.assign({}, STYLE.paletten[name]);
@@ -79,10 +79,10 @@ STYLE.effekte = STYLE.effekte || {}; // Effektwerte je Palette (siehe 00l)
       Object.keys(t).forEach((k) => { if (activeColors.length && hexToRgb(t[k])) t[k] = pickNearest(t[k], activeColors); });
       STYLE.paletten[name] = t;
     }
-    a.palette = [].concat(a.palette, name);
+    STYLE.stil.palette = [].concat(STYLE.stil.palette, name);
     const e = STYLE.effekte[name] || {};
     if (e.flach) STYLE.palette.flach = true;
-    ['nach', 'papierschnitt', 'beet'].forEach((k) => { if (e[k]) a[k] = Object.assign({}, a[k], e[k]); });
+    ['nach', 'papierschnitt', 'beet'].forEach((k) => { if (e[k]) STYLE.stil[k] = Object.assign({}, STYLE.stil[k], e[k]); });
     STYLE._leeren();
   } else name = null;
 

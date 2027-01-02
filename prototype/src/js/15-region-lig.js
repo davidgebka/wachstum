@@ -135,7 +135,6 @@ wege: [
   edge: {},
   // Zwei Ebenen, dahinter der Hang, vorn die Kante zum Meer; die obere ist tief genug für Beete (Etappe F5)
   gelaende: { zugang: { s: 'W', aus: 1.3, tor: 'pfeiler' }, terrasse: { y: 0.34, d: 3.4, becken: true, toepfe: true }, mauer: { N: 'hang', S: 'klippe' } },
-  style: 'papier',
   // Kein Rasen in Ligurien: trockene Mittelmeer-Erde mit Kalkstein-Schotter und flachen Naturstein-Trittplatten
   // Farben (Etappe F3): Kalk, Terrakotta, Olive und Meer
   farben: {
@@ -152,9 +151,7 @@ wege: [
   },
   ground: { soil: [TOPF.holz, TOPF.holz], path: TOPF.schiefer, lawn: { win: TOPF.schiefer, spr: TOPF.lehm, sum: TOPF.lehm, dry: TOPF.sand, aut: TOPF.lehm, side: TOPF.schiefer } },
   // Minimaler flacher Zwei-Farben-Horizont (Himmel & Erde)
-  scene: {
-    sky: [TOPF.schnee, TOPF.kohle], hemi: [TOPF.papier, TOPF.schiefer], sun: TOPF.papier
-  },
+  scene: { hemi: [TOPF.papier, TOPF.schiefer], sun: TOPF.papier },
   // Harmonische ligurische Kalkstein-/Terrakotta-/Olivfarben (keine schwarzen Zebra-Blöcke!)
   props: {
     wallStones: [TOPF.sand, TOPF.sand, TOPF.sand, TOPF.lehm, TOPF.sand, TOPF.lehm],

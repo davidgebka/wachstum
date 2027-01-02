@@ -1,7 +1,7 @@
 // ---------- Hecke und Wasserschale (Roadmap Phase 6.1): Bild, Anlegen, Menüs ----------
 // Die Hecke steht auf einem Pflanzstreifen außen am Rasen: viele kleine eckige Laubklumpen wie die Baumkronen,
 // im Frühjahr mit Blüten, im Herbst mit Beeren. Die Wasserschale ist eine flache Tonschale auf einem kurzen Fuß.
-const MOEHC = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
+const MOEHC = STYLE.g('moebel'); // Farben im Stil (00i-papier-gruppen.js)
 const hedgeMs = {
   soil: lam(MOEHC.erde),
   leaf: new THREE.MeshPhongMaterial({ color: MOEHC.laub, flatShading: true, shininess: 0, specular: 0 }),
@@ -42,8 +42,6 @@ const buildHedge = (H, d) => {
     for (let q = 0; q < nD; q++) { const u = r(), sd = r() < 0.5 ? -1 : 1; E.set(r() * 3, r() * 3, 0); Q.setFromEuler(E); const sc = bloom ? 0.032 : 0.026; M.compose(new THREE.Vector3(g.ax + (g.bx - g.ax) * u + uz * sd * wide * (0.3 + r() * 0.12), h * (0.3 + r() * 0.62), g.az + (g.bz - g.az) * u - ux * sd * wide * (0.3 + r() * 0.12)), Q, new THREE.Vector3(sc, sc, sc)); im.setMatrixAt(q, M); }
     G.add(im);
   }
-  const hecke3d = STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].hecke3d;
-  if (kAn() && !hecke3d) { body.layers.set(1); G.children.forEach((o) => { if (o.isInstancedMesh) o.layers.set(1); }); heckeKarte(H, d, G, lk, h, wide, g, L, K, bloom, berry); }
   G.userData.mats = [leafM, topM].concat(G.children.filter((o) => o.isInstancedMesh).map((o) => o.material));
   return G;
 };
@@ -51,7 +49,7 @@ const hedgeKey = (d) => JSON.stringify(GARD.hedges || []) + st.roots + (GARD.hed
 let hedgeK = '';
 const hedgeTick = () => {
   const d = Math.floor(st.day), key = hedgeKey(d); if (key === hedgeK) return; hedgeK = key;
-  Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s]; if (!G) return; if (G.userData.gr) kGrWeg('hecke:' + s); scene.remove(G); G.traverse((o) => { if (o.geometry && o.geometry !== blosGeo && o.geometry !== lowBall) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); HEDGE3[s] = null; });
+  Object.keys(HEDGE3).forEach((s) => { const G = HEDGE3[s]; if (!G) return; scene.remove(G); G.traverse((o) => { if (o.geometry && o.geometry !== blosGeo && o.geometry !== lowBall) o.geometry.dispose(); }); (G.userData.mats || []).forEach((m) => m.dispose()); HEDGE3[s] = null; });
   if (st.roots) return;
   (GARD.hedges || []).forEach((H) => { const G = buildHedge(H, d); scene.add(G); HEDGE3[H.s] = G; });
 };

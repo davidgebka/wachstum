@@ -3,7 +3,7 @@
 const artBilder = (arten, bau) => {
   const out = {}; let R3 = null;
   try {
-    R3 = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R3.setPixelRatio(1); R3.setSize(168, 132, false); if (LIC.toneMapping) R3.toneMapping = LIC.toneMapping; if (LIC.ausgabe !== 3000) R3.outputEncoding = LIC.ausgabe;
+    R3 = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R3.setPixelRatio(1); R3.setSize(168, 132, false);
     const sc = new THREE.Scene(), cam2 = new THREE.PerspectiveCamera(26, 168 / 132, 0.1, 30), dl = new THREE.DirectionalLight(STYLE.c('sonneLicht'), LIC.vorschauSonne); dl.position.set(...LIC.vorschauSonnePos); sc.add(dl); sc.add(new THREE.HemisphereLight(STYLE.c('hemiOben'), STYLE.c('hemiUnten'), LIC.vorschauHemi));
     arten.forEach((k) => { const G = new THREE.Group(); bau(G, k); sc.add(G); const b = new THREE.Box3().setFromObject(G), s = b.getBoundingSphere(new THREE.Sphere()); cam2.position.set(s.center.x + s.radius * 2.6, s.center.y + s.radius * 2.1, s.center.z + s.radius * 3.6); cam2.lookAt(s.center); R3.render(sc, cam2); out[k] = R3.domElement.toDataURL(); sc.remove(G); teileWeg(G); });
   } catch (e) { /* ohne Bilder geht es auch */ }

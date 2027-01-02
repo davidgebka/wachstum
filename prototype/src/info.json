@@ -1,14 +1,23 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.172.3",
+  "version": "0.173",
   "datum": "2027-01-02",
   "neu": [
-    "In Xochimilco zeigt sich bei klarem Kanal endlich der Axolotl, und die anderen Tiere verschwinden an diesen Tagen nicht mehr",
-    "Am Rechner nimmt Strg+Z den letzten Schritt zurück",
-    "„Rezept ansehen“ nach der Ernte öffnet das passende Rezept",
-    "Brichst du die Platzwahl ab, steht das Baufenster wieder an derselben Stelle"
+    "Aufgeräumt: Das Spiel lädt etwas schneller, weil alte, unsichtbare Teile weg sind",
+    "Alle Farben kommen jetzt aus der Palette deiner Region, auch Balken, Bildchen und der Ladebildschirm",
+    "Die Leiste des Browsers hat die Farbe von Papier statt Grün"
   ],
   "frueher": [
+    {
+      "version": "0.172.3",
+      "datum": "2027-01-02",
+      "neu": [
+        "In Xochimilco zeigt sich bei klarem Kanal endlich der Axolotl, und die anderen Tiere verschwinden an diesen Tagen nicht mehr",
+        "Am Rechner nimmt Strg+Z den letzten Schritt zurück",
+        "„Rezept ansehen“ nach der Ernte öffnet das passende Rezept",
+        "Brichst du die Platzwahl ab, steht das Baufenster wieder an derselben Stelle"
+      ]
+    },
     {
       "version": "0.172.2",
       "datum": "2027-01-01",

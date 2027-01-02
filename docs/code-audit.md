@@ -4,6 +4,8 @@
 **Scope:** Read-only audit of `prototype/src/` (252 JS modules, `shell.html`, `sw.js`), `prototype/build.py`, static assets (`prototype/icons/`, `prototype/lib/`), and built artifacts (`prototype/index.html`, `prototype/artifact.html`).  
 **Baseline:** `node tests/check-regions.js` and `node tools/region-schema.js` both pass.
 
+**Nachtrag v0.173:** Abschnitt 1 (toter Code) ist erledigt. `tests/check-regions.js` meldet seitdem jeden unbenutzten und jeden doppelten Namen.
+
 ---
 
 ## Executive Summary

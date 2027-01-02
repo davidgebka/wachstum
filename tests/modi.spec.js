@@ -55,19 +55,19 @@ test('Gleiche Befehle in beiden Modi ergeben dieselben Daten und dieselbe Simula
 
 test('Drei Stufen: Umschalter, Abbildung auf Modus und Zuschauen, Modelldaten bleiben gleich', async ({ page }) => {
   const errors = await open(page);
-  await expect(page.locator('#modeSeg button')).toHaveText(['Zuschauen', 'Mithilfe', 'Gärtnern', 'Planen']);
+  await page.click('#modeBtn'); await expect(page.locator('.mdB b')).toHaveText(['Zuschauen', 'Mithilfe', 'Gärtnern', 'Planen']); await page.keyboard.press('Escape');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('plan');
   const d0 = await page.evaluate(() => [window.__api.modelData(), window.__api.simHash()]);
-  const pressed = () => page.evaluate(() => [...document.querySelectorAll('#modeSeg button')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.m));
-  expect(await pressed()).toEqual(['plan']);
+  const gezeigt = () => page.evaluate(() => document.querySelector('#modeBtn').dataset.k);
+  expect(await gezeigt()).toBe('plan');
   await stufe(page, 'cozy');
   expect(await page.evaluate(() => [window.__st.mode, window.__st.watch, window.__api.stufe()])).toEqual(['cozy', false, 'cozy']);
-  expect(await pressed()).toEqual(['cozy']);
+  expect(await gezeigt()).toBe('cozy');
   // In Zuschauen arbeitet die Figur von selbst und ändert so den Garten. Hier geht es nur um das Umschalten:
   // hin und zurück ohne ein Bild dazwischen, damit sie nichts anfängt. Der Schalter bleibt auch in Zuschauen stehen.
-  const hinUndZurueck = (ziel) => page.evaluate((z) => { document.querySelector('#modeSeg [data-m=watch]').click(); const r = [window.__st.mode, window.__st.watch, window.__api.stufe(), ...[...document.querySelectorAll('#modeSeg button')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.m)]; document.querySelector('#modeSeg [data-m=' + z + ']').click(); return r; }, ziel);
+  const hinUndZurueck = (ziel) => page.evaluate((z) => { window.__api.stufe('watch'); const r = [window.__st.mode, window.__st.watch, window.__api.stufe(), document.querySelector('#modeBtn').dataset.k]; window.__api.stufe(z); return r; }, ziel);
   expect(await hinUndZurueck('cozy')).toEqual(['cozy', true, 'watch', 'watch']);
-  expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy'); expect(await pressed()).toEqual(['cozy']);
+  expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy'); expect(await gezeigt()).toBe('cozy');
   await hinUndZurueck('plan');
   expect(await page.evaluate(() => [window.__st.mode, window.__st.watch, window.__api.stufe()])).toEqual(['plan', false, 'plan']);
   // nur Ansicht: Modelldaten und Simulation sind nach allen Wechseln dieselben
@@ -93,7 +93,7 @@ test('Drei Stufen: die Stufe gilt im Profil, also auch in einer zweiten Region',
   await ruhe(page);
   expect(await page.evaluate(() => window.__api.pkg().k)).toBe('lig');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('watch');
-  await expect(page.locator('#modeSeg [data-m=watch]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#modeBtn')).toHaveAttribute('data-k', 'watch');
   await expect(page.locator('#coach')).toContainText('1 von 3'); await page.click('#coachX'); // Begrüßung beim ersten Besuch der Region
   // und umgekehrt: in der zweiten Region gewählt, gilt es auch im Süden
   await stufe(page, 'plan');
@@ -125,7 +125,7 @@ test('Kamera folgt der Figur; Zuschauen: sie arbeitet allein', async ({ page }) 
   let l; await expect.poll(async () => { l = await life(page); return Math.hypot(l.cam[0] - l.fig[0], l.cam[1] - l.fig[1]); }, { timeout: 10000 }).toBeLessThan(0.6);
   const w0 = await page.evaluate(() => Object.keys(window.__st.done).length + window.__st.pick.length);
   await stufe(page, 'watch');
-  await expect(page.locator('#modeSeg [data-m=watch]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#modeBtn')).toHaveAttribute('data-k', 'watch');
   const did = await until(page, (w0) => Object.keys(window.__st.done).length + window.__st.pick.length > w0, 90000, w0);
   expect(did).toBeTruthy();
   expect(await page.evaluate(() => window.__st.speed)).toBeGreaterThan(0);

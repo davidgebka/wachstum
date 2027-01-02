@@ -100,7 +100,7 @@ const randBild = (art) => {
   const T = new THREE.CanvasTexture(c); T.wrapS = T.wrapT = THREE.RepeatWrapping; T.anisotropy = 4; return (RANDT[art] = T);
 };
 const beetRand = (b) => {
-  const G = new THREE.Group(), w = b.w + 0.2, d = b.d + 0.2, h = b.hh + 0.03, D = 0.11;
+  const G = new THREE.Group(), w = b.w + 0.2, h = b.hh + 0.03, D = 0.11;
   const wand = (l, x, z, quer) => {
     const t = randBild(b.border).clone(); t.needsUpdate = true; t.repeat.set(Math.max(1, Math.round(l * 2) / 2), 1); t.offset.x = Math.abs(x * 3 + z * 7) % 1; const m = lam(SZC.ohneTon, { map: t }), k = lam(TOPF.holz); b.fadeMats.push(m, k);
     const q = new THREE.Mesh(new THREE.BoxGeometry(quer ? D : l, h, quer ? l : D), quer ? [m, m, k, k, k, k] : [k, k, k, k, m, m]); q.position.set(b.x + x, b.y0 + h / 2, b.z + z); q.userData.bed = b; G.add(q);

@@ -9,7 +9,6 @@ const birdMonths = (b) => {
   const a = on.findIndex((v, m) => v && !on[(m + 11) % 12]), e = on.findIndex((v, m) => v && !on[(m + 1) % 12]);
   return a < 0 ? '' : monG(MON, a) + '–' + monG(MON, e);
 };
-const updVogel = () => { const n = $('#czVogelN'); if (n) n.textContent = vbYear(st.year).length; };
 const sawBird = (k, txt) => {
   const b = birdOf(k); if (!b) return txt;
   const e = st.vb[k] || (st.vb[k] = []); if (e.some((q) => q[0] === st.year)) return txt;
@@ -17,7 +16,7 @@ const sawBird = (k, txt) => {
   const n = vbYear(st.year).length;
   const neu = (first ? 'Neu im Vogelbuch: ' : 'Dieses Jahr zum ersten Mal: ') + b.n + ' · +' + b.pt + (b.pt > 1 ? ' Punkte' : ' Punkt'); if (toastUndo) toast(neu); else { toast(neu, () => birdBook(), 'Ansehen', 6000); const cv = document.createElement('canvas'); cv.width = 96; cv.height = 80; cv.className = 'toastV'; $('#toast').prepend(cv); drawVb(cv, k, true); }
   if (n >= 5) goal('vogel5'); if (n >= 12) goal('vogel12'); if (b.wg) goal('wintergast'); if (vbPts(st.year) >= 25) goal('vogel25');
-  updVogel(); save();
+  save();
   return txt;
 };
 // Futterhaus antippen: im Winter nachfüllen (die Figur geht hin), sonst erklären
@@ -40,5 +39,3 @@ const birdBook = () => naturBuch('voegel');
 ACT.vbook = () => birdBook();
 ACT.feeder = () => CMD.feeder();
 ACT.feed = () => CMD.feed();
-$('#czVogel').onclick = () => birdBook();
-updVogel();

@@ -364,21 +364,18 @@ test('Bauen braucht Zeit und Wetter: kein Fundament bei Frost, Werkzeugwand und 
   expect(errors).toEqual([]);
 });
 
-test('Schatten von Hecke und Schuppen: im Lichtmodell und als Fläche in der Sonnenansicht', async ({ page }) => {
-  const errors = await open(page, { grafik: true, path: 'index.html?stil=klassisch' });
-  // C3-6: die gemalte Schattenfläche (wallShadow) gibt es nur in klassisch; papier zeichnet die Schattenkarte
+test('Schatten von Hecke und Schuppen: im Lichtmodell und in der Schattenkarte', async ({ page }) => {
+  const errors = await open(page, { grafik: true });
   const r = await page.evaluate(() => window.__api.tx((o) => {
     const b = o.BEDS[0], near = o.shedShadeEst(b.x, b.z + b.d / 2 + 0.7).length, far = o.shedShadeEst(b.x, b.z + b.d / 2 + 6).length;
     return { near, far, walls: o.shedWalls().length, sh: o.shadeAt(o.st.year, 172).length };
   }));
   expect(r.near).toBeGreaterThan(0); expect(r.far).toBe(0); expect(r.walls).toBe(4); expect(r.sh).toBeGreaterThanOrEqual(4);
-  // Sonnenansicht am Abend mit Westhecke: die Schattenfläche ist zu sehen
+  // Westhecke in der Sonnenansicht am Abend: mehr Wände im Lichtmodell, und die Schattenkarte wird neu gezeichnet
+  const karte = () => page.evaluate(() => window.__api.stilInfo().karteZeichnungen), vorher = await karte();
   await page.evaluate(() => { window.__api.cmd('hedge', 'W', 'wild'); window.__api.tx((o) => { o.GARD.hedges.forEach((H) => { H.y = o.st.year - 6; }); o.resim(); }); const s = window.__st; s.day = 172; s.sun = true; s.hour = 18; });
-  await ruhe(page);
-  const vis = await page.evaluate(() => window.__api.tx((o) => [o.wallShadow.visible, o.wallShadow.geometry.attributes.position ? o.wallShadow.geometry.attributes.position.count : 0]));
-  expect(vis[0]).toBe(true); expect(vis[1]).toBeGreaterThan(6);
-  await page.evaluate(() => { window.__st.sun = false; }); await ruhe(page);
-  expect(await page.evaluate(() => window.__api.tx((o) => o.wallShadow.visible))).toBe(false);
+  await expect.poll(karte).toBeGreaterThan(vorher);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.shadeAt(o.st.year, 172).length))).toBeGreaterThan(r.sh);
   expect(errors).toEqual([]);
 });
 

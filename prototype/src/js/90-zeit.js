@@ -131,8 +131,7 @@ const kopfSatz = () => {
   else { ort.append(datum); zeile.append(such); nav.insertBefore(R, infoBtn); nav.insertBefore(auge, infoBtn); }
 };
 schmal.addEventListener('change', kopfSatz);
-const placeStrip = () => { $('#czNav').appendChild(infoBtn); kopfSatz(); $('#secTime').insertBefore(strip, $('.tempo')); layoutBars(); scheduleThumbs(120); };
-$('#mStrip').onclick = (e) => { st.strip = !st.strip; e.currentTarget.setAttribute('aria-pressed', st.strip); layoutBars(); if (st.strip) scheduleThumbs(50); };
+const placeStrip = () => { kopfSatz(); $('#secTime').insertBefore(strip, $('.tempo')); layoutBars(); scheduleThumbs(120); };
 // 4-Tab-Seitenleiste (Desktop & Handy): Heute · Garten · Bücher · Zeit
 const aside = document.querySelector('aside');
 const reiterEl = document.querySelector('.sideTabs');
@@ -195,12 +194,11 @@ addEventListener('pointermove', (e) => {
 ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => { lblZug = null; }));
 // Beschriftungen neu, sobald sich die Beete ändern (Löschen, Hinzufügen, Umbenennen)
 let lbls = [];
-let lblVer = ''; // Namen folgen der Bepflanzung
 // Beetschild: Name, dazu ein Korb, sobald etwas reif ist, sonst auf breiten Bildschirmen, was in den nächsten Tagen kommt (Spieletest 7, Punkt 97)
 let reifK = '';
 const lblText = (b) => { const d = Math.floor(st.day), de = beetDe(b.title), bald = isCozy() && st.speed < 0.5 && baldReif(b, d), leer = isCozy() && b.cells.length > 0 && b.cells.every((q) => !phaseOf(q, d) && !q.plan.some((p) => p.a > d)); return '<span class="lbN">' + (de ? esc(b.title) + '<small>' + de + '</small>' : beetN(b)) + (leer ? '<small class="lbB">+ frei</small>' : bald && !ripeIn(b, d).length ? '<small class="lbB">' + esc(nmK(bald[0]) + (bald[1] === 1 ? ' morgen' : ' in etwa ' + bald[1] + ' Tagen')) + '</small>' : '') + '</span>' + '<i class="lbK">' + basketSVG(UIC.akzent) + '</i>'; };
 const lblReif = () => { const d = Math.floor(st.day), k = [d, simVer, planVer, st.pick.length, st.year, isCozy(), st.speed < 0.5].join('|'); if (k === reifK) return; reifK = k; lbls.forEach((el) => { const b = BEDS[+el.dataset.bed]; if (!b) return; const r = isCozy() && ripeIn(b, d).length > 0; el.innerHTML = lblText(b); el.classList.toggle('reif', r); if (r) el.setAttribute('aria-label', beetN(b) + ': reif zum Ernten'); else el.removeAttribute('aria-label'); el._w = 0; el._h = 0; }); };
-const buildLbls = () => { reifK = ''; lblVer = planVer + '|' + Math.floor(st.day);
+const buildLbls = () => { reifK = '';
   lblBox.innerHTML = BEDS.map((b) => '<button class="bedLbl" data-bed="' + b.n + '"><span class="lbN">' + beetN(b) + '</span></button>').join(''); // Korb und Vorschau kommen mit lblReif im nächsten Bild: Hier ist der neue Garten noch nicht gerechnet
   lbls = [...lblBox.children]; lbls.forEach((el) => { el.onclick = (e) => { const b = BEDS[+el.dataset.bed]; if (!b || toolTap({ b })) return; if (e && e.target && el.classList.contains('reif') && (e.target.closest('.lbK') || (el.classList.contains('still') && !document.body.classList.contains('bedLblAn')) || document.body.classList.contains('bedLblAus'))) { czHarvestBed(b); return; } if (blattAuf() && st.lvl === 'garden') setSheet(SH_MIN); focusBed(+el.dataset.bed); }; }); lblBox.appendChild(bauSchild);
 };

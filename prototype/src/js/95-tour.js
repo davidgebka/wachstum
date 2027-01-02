@@ -5,7 +5,7 @@ const TOUR = [
   ['#czR', 'Kamera', 'Mit dem Pfeil drehst du den Garten. Hinter dem Auge findest du „Von oben“ und weitere Ansichten.'],
   ['#secTime', 'Zeit', 'Das Jahresrad stellt das Datum. Die Zeit läuft im gewählten Tempo weiter, auch wenn du weg bist.', 'time'],
   ['#secPlant', 'Was zu tun ist', 'Hier stehen die Aufgaben der Woche, die Beete und die Ernte. In einem Beet planst du in drei Schritten: Fläche, Was, Wann.', 'plant'],
-  ['#modeSeg', 'Vier Modi, ein Garten', 'Zuschauen, Mithilfe, Gärtnern und Planen zeigen denselben Garten, nur mit mehr oder weniger Handarbeit. Die Rechnung dahinter ist genau dieselbe. Der Modus gilt für alle deine Gärten.', 'plant']
+  ['#modeBtn', 'Vier Modi, ein Garten', 'Zuschauen, Mithilfe, Gärtnern und Planen zeigen denselben Garten, nur mit mehr oder weniger Handarbeit. Die Rechnung dahinter ist genau dieselbe. Der Modus gilt für alle deine Gärten.', 'plant']
 ];
 // „Selbst anlegen“ räumt nur Einjähriges ab: Was stehen bleibt, sagt der Text
 const leerText = () => { const L = [...new Set(cells.flatMap((c) => c.plan.filter((p) => isPerennial(p.k)).map((p) => nmK(p.k))))]; return L.length ? 'Die Beete sind leer, nur Mehrjähriges bleibt stehen (' + esc(listK(L)) + ').' : 'Die Beete sind leer.'; };
@@ -31,12 +31,12 @@ const tourShow = () => {
         if (b.dataset.kopie) { linkKopie(b); return; }
         if (b.dataset.recht) { ACT.recht(); return; }
         if (b.dataset.m === 'cozy') { tourAsk = 'start'; tourShow(); return; }
-        if (b.dataset.m === 'plan') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; tourPrev = null; einmalMerken('neu'); PROFILE.saison = true; PROFILE.planFrei = true; stufenSetz(!window.__testAlles); setStufe('plan', true); save(); return; } }; });
+        if (b.dataset.m === 'plan') { tourAsk = false; tourI = -1; $('#tourNext').hidden = false; ov.hidden = true; st.tour = 1; einmalMerken('neu'); PROFILE.saison = true; PROFILE.planFrei = true; stufenSetz(!window.__testAlles); setStufe('plan', true); save(); return; } }; });
     }
     const bx = $('#tourBox'), bw = Math.min(innerHeight < 500 ? 640 : 380, innerWidth - 24); bx.style.width = bw + 'px'; bx.style.left = (innerWidth - bw) / 2 + 'px'; bx.style.top = Math.max(12, innerHeight / 2 - bx.offsetHeight / 2) + 'px'; $('#tourX button').focus(); return;
   }
-  $('#tourSkip').textContent = 'Überspringen'; const [sel, t, txt, tb] = TL[tourI]; if (tb) tab(tb); setSheet(tb && sel !== '#modeSeg' ? SH_HALF : SH_MIN);
-  const el = sel === '#modeSeg' ? $('#modeBtn') : $(sel) && $(sel).offsetHeight ? $(sel) : $('#czViewTog'), r = el ? el.getBoundingClientRect() : { left: 20, top: 20, width: 100, height: 60 };
+  $('#tourSkip').textContent = 'Überspringen'; const [sel, t, txt, tb] = TL[tourI]; if (tb) tab(tb); setSheet(tb && sel !== '#modeBtn' ? SH_HALF : SH_MIN);
+  const el = $(sel) && $(sel).offsetHeight ? $(sel) : $('#czViewTog'), r = el ? el.getBoundingClientRect() : { left: 20, top: 20, width: 100, height: 60 };
   ov.hidden = false; const hole = $('#tourHole'); hole.style.left = (r.left - 6) + 'px'; hole.style.top = (r.top - 6) + 'px'; hole.style.width = (r.width + 12) + 'px'; hole.style.height = (r.height + 12) + 'px';
   $('#tourT').textContent = t; $('#tourX').textContent = txt; $('#tourN').textContent = (tourI + 1) + ' von ' + TL.length; $('#tourNext').textContent = tourI === TL.length - 1 ? 'Los geht’s' : 'Weiter';
   const bx = $('#tourBox'), bw = Math.min(340, innerWidth - 24); bx.style.width = bw + 'px';
@@ -45,16 +45,15 @@ const tourShow = () => {
   bx.style.left = x + 'px'; bx.style.top = y + 'px'; $('#tourNext').focus();
 };
 // Beim ersten Start steht hinter der Frage schon der ruhige Cozy-Garten; „Überspringen“ lässt alles wie vorher
-let tourPrev = null;
 const tourStart = (ask) => {
   tourAsk = ask === true; tourI = 0;
-  if (tourAsk) { tourPrev = { m: st.mode, cam: { az: st.az, el: st.el, ppm: st.ppm, tx: st.tx, ty: st.ty, tz: st.tz } }; if (!isCozy()) setUiMode('cozy'); }
+  if (tourAsk) { if (!isCozy()) setUiMode('cozy'); }
   tourShow();
 };
 const tourEnd = () => {
   const asked = tourAsk; tourI = -1; tourAsk = false; $('#tourNext').hidden = false; tourShow(); st.tour = 1;
   // wer die Frage überspringt, landet in „Gärtnern“: Das steht schon dahinter und ist der einfachste Anfang; Stufen bleiben an
-  if (asked) { einmalMerken('neu'); PROFILE.saison = true; stufenSetz(!window.__testAlles); } tourPrev = null; save(); tab('plant'); setSheet(SH_MIN);
+  if (asked) { einmalMerken('neu'); PROFILE.saison = true; stufenSetz(!window.__testAlles); } save(); tab('plant'); setSheet(SH_MIN);
 };
 $('#tourNext').onclick = () => { tourI++; if (tourI >= tourList().length) tourEnd(); else tourShow(); };
 $('#tourSkip').onclick = tourEnd;

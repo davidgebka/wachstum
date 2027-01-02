@@ -5,8 +5,8 @@
 // Ablauf: Platz suchen (rastSpot) → hingehen (FIG.queue mit rast) → sitzen (FIG.act, Haltung sit in 64-figur.js) → aufstehen.
 // Beendet wird sie sofort durch einen Befehl (jeder neue Weg, jede Arbeit, Mähen), Gewitter oder neuen dringenden Gießbedarf (rastGuard).
 // Auf dem Platz bleiben Tasse und Krümel bis zum nächsten Tag; Hund, eigene Katze und Spatzen kommen dazu (nur Bild).
-const SZRC = STYLE.g('szene'); // Farben im Stil-Paket (00d-stil-bauten.js)
-const RAST = { on: false, phase: '', q: null, spot: null, t0: 0, until: 0, kit: '', chk: 0, chk2: 0, next: 0, p: 0.4, ign: null, said: 0, trace: null, birdsUntil: 0, n: 0 };
+const SZRC = STYLE.g('szene'); // Farben im Stil (00i-papier-gruppen.js)
+const RAST = { on: false, phase: '', q: null, spot: null, t0: 0, until: 0, kit: '', chk: 0, chk2: 0, next: 0, p: 0.4, ign: null, trace: null, birdsUntil: 0, n: 0 };
 // Zeit-Pause ist etwas anderes: hier gilt nur, ob die Figur gerade nichts Wichtiges tut
 const rastOk = (t) => isCozy() && chr.visible && tourI < 0 && !dlg.open && st.speed < 1 && st.lvl === 'garden' && !FIG.mow && !document.hidden;
 const rastUrgent = () => czTasks(Math.floor(st.day)).filter(czUrgent).map((x) => x.key);
@@ -98,7 +98,7 @@ const rastStart = (t, manual, wahl) => {
   FIG.ia = null; FIG.mow = null; FIG.carry = null; FIG.slow = false;
   for (const q of L) { rastFit(q); if (walkTo(q.x, q.z)) { sp = q; break; } } if (!sp) return false; // der erste Platz, zu dem ein Weg führt
   FIG.look = { x: sp.tx, z: sp.tz };
-  RAST.n++; RAST.on = true; RAST.phase = 'go'; RAST.spot = sp; RAST.t0 = t; RAST.kit = rastKitOf(d); RAST.ign = new Set(manual ? rastUrgent() : []); RAST.said = 0; RAST.said2 = 0; RAST.chk2 = t + 1500;
+  RAST.n++; RAST.on = true; RAST.phase = 'go'; RAST.spot = sp; RAST.t0 = t; RAST.kit = rastKitOf(d); RAST.ign = new Set(manual ? rastUrgent() : []); RAST.said2 = 0; RAST.chk2 = t + 1500;
   RAST.q = FIG.queue = { pose: 'sit', ms: rastMs(d, sp), rast: true };
   RAST.until = 0;
   return true;
@@ -109,7 +109,7 @@ const rastSat = (t) => {
   if (sp.seat) { const s = sp.seat; FIG.seat = s; FIG.x = s.x; FIG.z = s.z; FIG.look = { x: s.x + s.fx, z: s.z + s.fz }; } // auf das Möbel, Blick nach vorn
   RAST.t0 = t; RAST.until = FIG.act.until;
   RAST.trace = { y: st.year, d: Math.floor(st.day), x: sp.tx, z: sp.tz, h: sp.ty, kit: RAST.kit };
-  say(rastSpruch(), 3400); RAST.said = 1; RAST.birdsUntil = t + (RAST.until - t) + 14000;
+  say(rastSpruch(), 3400); RAST.birdsUntil = t + (RAST.until - t) + 14000;
 };
 // Wer ein Möbel bewegt, auf dem die Figur sitzt (oder zu dem sie geht), lässt sie vorher aufstehen
 const sitzFrei = (o) => { const s = o && RAST.on && RAST.spot && RAST.spot.seat; if (s && Math.hypot(s.x - o.x, s.z - o.z) < 1) rastEnd(performance.now()); };

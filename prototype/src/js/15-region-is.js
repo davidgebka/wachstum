@@ -141,7 +141,6 @@ wege: [
   view: { az: 135 },
   edge: { S: 'lavawall' },
   gelaende: { innen: 'haus', rahmen: 'schnee', gruen: true, umgebung: 'lava', hof: { d: 6.4, weg: 'schiefer', tuer: 2.2, topf: 4.7, boden: 'maigruen', bluete: { c: 'schieferblau', von: 158, bis: 205 } } },
-  style: 'papier',
   // Farben: Basalt, Schnee, Moos, das rote Blechdach und das rosa Licht der Pflanzenlampen
   farben: {
     liste: ['papier', 'tinte', 'schiefer', 'schieferblau', 'schnee', 'kirschbluete', 'zinnober', 'ocker', 'oliv', 'maigruen', 'holz', 'meer'],
@@ -151,14 +150,7 @@ wege: [
     kleid: { top: ['schieferblau', 'schnee', 'schiefer', 'zinnober', 'oliv', 'holz'], pantsC: ['tinte', 'schieferblau', 'schiefer', 'holz', 'oliv', 'papier'], boots: ['schieferblau', 'tinte', 'ocker', 'zinnober', 'oliv', 'holz'] }
   },
   ground: { soil: [TOPF.dunkelholz, TOPF.dunkelholz], path: TOPF.sand, lawn: { win: TOPF.kohle, spr: TOPF.kohle, sum: TOPF.kohle, dry: TOPF.kohle, aut: TOPF.kohle, side: TOPF.maigruen } },
-  scene: {
-    sky: [TOPF.schnee, TOPF.schieferblau], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.schieferblau, TOPF.kohle], haze: TOPF.schnee, polarlicht: [255, 100], uhr: 18, nacht: [TOPF.tinte, TOPF.indigo, TOPF.schieferblau, TOPF.meer],
-    hills: [
-      { d: 'M0 176 L120 128 L180 142 L300 92 L390 134 L500 108 L640 150 L760 96 L860 138 L1000 110 L1000 300 L0 300 Z', fill: TOPF.schieferblau, eve: TOPF.kohle, win: TOPF.schnee, rain: TOPF.schiefer },
-      { d: 'M0 206 Q160 170 330 190 L430 176 L560 196 Q760 164 1000 186 L1000 300 L0 300 Z', fill: TOPF.oliv, eve: TOPF.kohle, win: TOPF.schnee, rain: TOPF.schiefer },
-      { d: 'M0 236 L90 226 L170 234 L280 220 L400 232 L540 222 L700 234 L840 220 L1000 230 L1000 300 L0 300 Z', fill: TOPF.kohle, eve: TOPF.tinte, win: TOPF.schiefer, rain: TOPF.kohle }
-    ]
-  },
+  scene: { hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, berg: TOPF.schieferblau, polarlicht: [255, 100], uhr: 18, nacht: [TOPF.tinte, TOPF.indigo, TOPF.schieferblau, TOPF.meer] },
   props: { dielen: [TOPF.holz, TOPF.sand, TOPF.holz], wallStones: [TOPF.sand, TOPF.sand, TOPF.schnee], barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.zinnober, TOPF.schiefer], scareHats: [TOPF.ocker, TOPF.schiefer] },
   jahr: 2030, welt: 'nordeuropa', well: 'heisswasser', werkzeug: 'leicht', scheuche: 'peysa',
   momente: [[40, 'Das Licht kommt zurück'], [113, 'Erster Sommertag'], [172, 'Mittsommer'], [225, 'Haupternte'], [283, 'Die Lampen gehen an'], [355, 'Kürzester Tag']],

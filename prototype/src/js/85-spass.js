@@ -1,6 +1,6 @@
 // ---------- Cozy: Einstieg, Werkzeuge im Garten, Ernte, Rezepte, Kapitel-Ziele ----------
 // Alles hier ist Darstellung. Was im Modell wirkt, läuft über CMD, genau wie in der Planung.
-const MOEBS = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
+const MOEBS = STYLE.g('moebel'); // Farben im Stil (00i-papier-gruppen.js)
 
 // ---------- Figur: zufällig zum Start, anpassen später ----------
 const chrRandom = (name, keepDef, R = REG) => {
@@ -187,13 +187,11 @@ const toolTap = (c) => { if (!toolArm) return false; const bs = []; if (c && too
 ACT.ernteWisch = () => toolSetz('harvest');
 
 // ---------- Ernte: Früchte fliegen in den Korb, Rekorde, Kiste am Schuppen ----------
-const korbEl = $('#czKorb');
-korbEl.onclick = () => ACT.coll();
 let korbKey = '';
-const updKorb = () => { const k = st.pick.length + '|' + st.year; if (k === korbKey) return; korbKey = k; $('#czKorbN').textContent = kg(pickedKg()) + ' kg'; updCrate(); };
+const updKorb = () => { const k = st.pick.length + '|' + st.year; if (k === korbKey) return; korbKey = k; updCrate(); };
 const flyFruit = (x, y, z, cols, n) => {
-  const [sx, sy] = proj(x, y, z), ziel = [korbEl, $('#tBuecher')].find((e) => e && e.offsetWidth), kr = (ziel || korbEl).getBoundingClientRect(), sr = stageEl.getBoundingClientRect(), tx = kr.left - sr.left + kr.width / 2, ty = kr.top - sr.top + kr.height / 2;
-  if (!ziel || REDUCE || !isCozy() || sx < -40 || sx > vp.w + 40 || sy < -40 || sy > vp.h + 40) { korbEl.classList.remove('bump'); void korbEl.offsetWidth; korbEl.classList.add('bump'); return; }
+  const [sx, sy] = proj(x, y, z), ziel = $('#tBuecher'), kr = ziel.getBoundingClientRect(), sr = stageEl.getBoundingClientRect(), tx = kr.left - sr.left + kr.width / 2, ty = kr.top - sr.top + kr.height / 2;
+  if (!kr.width || REDUCE || !isCozy() || sx < -40 || sx > vp.w + 40 || sy < -40 || sy > vp.h + 40) return;
   for (let i = 0; i < n; i++) {
     const el = document.createElement('i'); el.className = 'fly'; el.style.background = cols[i % cols.length]; el.style.left = (sx + (Math.random() - 0.5) * 30) + 'px'; el.style.top = (sy + (Math.random() - 0.5) * 16) + 'px';
     stageEl.appendChild(el);

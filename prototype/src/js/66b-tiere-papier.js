@@ -1,13 +1,10 @@
-// ---------- Tiere in Papierschnitt (C3-4): Kleintiere und Hund ----------
-// Nur in Stilen mit `tierAn` (papier). In klassisch bleibt alles beim Alten (KT.an = HUND.an = false, die Sprites aus 62-tiere.js und 66-getier.js unverändert).
-// Daten: 00k-tier-daten.js (erzeugt aus dem Mockup, tools/figuren/tier-export.py): KLEIN_SPEC (Variante 26) und TIER_DACKEL (Variante 25), Farben als Rollen (Gruppe `tierpapier`).
+// ---------- Tiere in Papierschnitt (C3-4): Kleintiere ----------
+// Daten: 00k-tier-daten.js (erzeugt aus dem Mockup, tools/figuren/tier-export.py): KLEIN_SPEC (Variante 26), Farben als Rollen (Gruppe `tierpapier`).
 // KT = Kleintiere (Falter, Hummel, Biene, Marienkäfer, Schnecke, Wurm) als Flächen-Gelenkfiguren nach dem Mockup (`KLEIN` in varianten.html), je Tier ein „Zwilling“ neben dem
 //   bestehenden Sprite/Tafel-Objekt: das Spiel bewegt weiter sein Objekt (Ort, Sichtbarkeit, Antippen), dessen Material wird unsichtbar, der Zwilling wird jedes Bild an dessen Platz gestellt.
 //   Detailstufen nach Gerätepixeln: voll > PX_EINFACH, einfach > PX_PUNKT, sonst einfarbiger Punkt (mindestens PX_MIN, Hysterese HYS).
-// HUND = Dackel-Daumenkino: die Bilder (Pfade der Vektorisierung) werden mit Fellfarben aus dem Charaktermenü auf eine Tafel gemalt; dieselbe Tafel (DOG.m) wie vorher,
-//   darum gelten Licht, Schatten und Antippen unverändert. Pose des Spiels -> Bild: POSE2BILD.
 const KT = (() => {
-  if (!TIER_AN || !R || typeof KLEIN_SPEC === 'undefined') return { an: false, add() {}, tick() {}, info: () => null };
+  if (!R) return { an: false, add() {}, tick() {}, info: () => null };
   const TAU = Math.PI * 2, D = Math.PI / 180, ZS = 0.012;
   // Körperlänge im Spiel (Weltmaß). Die Mockup-Maße (echte Größe mal 1,5) wären hier winzig: die Spielfigur ist 0,6 hoch für 1,6 m, der höchste Zoom (2400 Pixel je Meter)
   // machte einen Marienkäfer nur 11 Pixel lang. Darum bleiben es die bisherigen Spielgrößen der Sprites (nicht größer als vorher), Verhältnisse wie im Mockup.
@@ -85,9 +82,8 @@ const KT = (() => {
 
   const dotMake = (sp, top, k) => { const P = build(sp, top ? 'oben' : 'seite', false, true); P.root.updateMatrixWorld(true); const bx = new THREE.Box3().setFromObject(P.root), w = bx.max.x - bx.min.x, h = bx.max.y - bx.min.y;
     const m = new THREE.Mesh(ge(ell(0, 0, 0.5, 0.5, 24), top), RM(sp.punkt)); m.userData = { cx: (bx.max.x + bx.min.x) / 2, cy: (bx.max.y + bx.min.y) / 2, w: Math.min(1, w), h: Math.max(0.2, Math.min(h, 0.6)) }; m.position.z = 2; return m; };
-  const dotSet = (m, k, fl) => { const u = m.userData; m.position.set(u.cx, u.cy, 2); m.scale.set(u.w * k, u.h * k * fl, 1); };
 
-  const es = (x) => x * x * (3 - 2 * x), flap = (t, hz) => (Math.floor(t * hz * 2) & 1);
+  const flap = (t, hz) => (Math.floor(t * hz * 2) & 1);
   const pxProWelt = (p) => R.domElement.height * cam.zoom / (cam.top - cam.bottom);
   const stufeVon = (px, alt) => { let l = alt; if (l == null) return px < PX_PUNKT ? 0 : px < PX_EINFACH ? 1 : 2; const T = [PX_PUNKT, PX_EINFACH]; while (l < 2 && px > T[l] * HYS) l++; while (l > 0 && px < T[l - 1] / HYS) l--; return l; };
   const ZU = { zitron: 'zitronenfalter', pfau: 'pfau', kohl: 'kohl' }; // Spielname -> Vorlage
@@ -100,7 +96,6 @@ const KT = (() => {
     if (kind === 'biene' || kind === 'hummel') return { ofen: 1, s: Math.floor(t / 45 + i) % 2, hang: 1, wiggle: 1 };
     return o.sit ? { ofen: Math.floor(t / 900 + i) % 3 === 0 ? 1 : 0, s: 0.4, wiggle: 1 } : { ofen: 1, s: Math.floor(t / 120 + i) % 2 };
   };
-  const faltS = { zitron: 1, pfau: 1, kohl: 1 };
   const E = []; // Zwillinge: { src, ins: { Vorlage: Zustand }, i, ... }
   const kg = new THREE.Group(); faunaG.add(kg); let KT0 = null;
   const mkInst = (kind) => { const sp = SPEC[kind], g = new THREE.Group(), fuss = { value: new THREE.Vector3() }, mats = {};
@@ -111,7 +106,7 @@ const KT = (() => {
     n.g.add(o.root); n.st[lv] = o; return o; };
   // src: Spielobjekt (Mesh der Tafel oder Sprite); kindOf(src) liefert den Namen der Vorlage; flat = Tafel mit Fußpunkt unten (sonst Mitte), flieg = Körpermitte statt Fuß
   const add = (src, kindOf, o) => { const e = { src, kindOf, ins: {}, o: o || {}, i: E.length, lx: 0, lz: 0, sg: 1, vis: false }; E.push(e); return e; };
-  const camR = new THREE.Vector3(); let nPunkt = 0;
+  const camR = new THREE.Vector3();
   const tick = (t) => {
     camR.setFromMatrixColumn(cam.matrixWorld, 0); const el = st.el, kk = 1 / Math.max(0.5, Math.cos(el * D)), yaw = Math.atan2(-camR.z, camR.x);
     E.forEach((e) => { const s = e.src, kind = e.kindOf(s); let n = e.ins[kind]; const was = e.cur;
@@ -140,38 +135,10 @@ const KT = (() => {
   return KT0;
 })();
 
-const HUND = (() => {
-  if (!TIER_AN || typeof TIER_DACKEL === 'undefined') return { an: false };
-  const T = TIER_DACKEL, PC = STYLE.g('tierpapier'), W0 = 800, H0 = 560, SK = 0.83; // Tafel 800 × 560, Maßstab SK gegen die Bilder des Daumenkinos (die Bilder sind verschieden groß, Boden = unterer Rand, Anker in der Mitte)
-  // Pose des Spiels (Name ohne Zahl) -> Bilder des Daumenkinos (je Bildnummer eines). Kein eigenes Bild gibt es für graben, pinkeln, Bauch kraulen, Blinzeln:
-  // graben = Schnuppern mit kleinem Wippen, pinkeln = Schnuppern, kraulen = Wedeln, Blinzeln = Sitzen, Atmen beim Liegen = leichtes Dehnen.
-  const POSE2BILD = { walk: ['gehen1', 'gehen2', 'gehen3', 'gehen4'], run: ['traben1', 'traben2', 'traben3', 'traben4'], pee: ['schnuppern'], sit: ['sitzen', 'sitzen'], bark: ['bellen'],
-    lie: ['liegen', 'liegen'], belly: ['wedeln'], dig: ['schnuppern', 'schnuppern'], beg: ['betteln'], sleep: ['schlafen'] };
-  const PD = {}, pathsOf = (name) => PD[name] || (PD[name] = T.frames[name].paths.map(([r, d]) => [r, new Path2D(d)]));
-  const lum = (c) => { const q = new THREE.Color(c); return 0.3 * q.r + 0.59 * q.g + 0.11 * q.b; };
-  const mixC = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
-  // Farbrollen des Dackels: B Fell, Bd dunkel (Ohr, ferne Beine), Bh hell (Schnauze, Pfoten); der Rest (C K P R Y) aus der Palette
-  const farben = (o) => { const F = (HAUSC.hundFell[o.fur] || HAUSC.hundFell.braun).slice(0, 3); let dk = F[1];
-    if (new THREE.Color(dk).getHex() === new THREE.Color(F[0]).getHex()) dk = lum(F[0]) < 0.3 ? mixC(F[0], '#ffffff', 0.16) : mixC(F[0], '#000000', 0.2); // gleiche Töne: fernes Bein und Ohr sollen sich abheben
-    return { B: F[0], Bd: dk, Bh: F[2] }; };
-  const tex = (pose, o) => {
-    try {
-      const base = pose.replace(/\d+$/, ''), n = +(pose.match(/\d+$/) || [0])[0], L = POSE2BILD[base]; if (!L) return null;
-      const name = L[n % L.length], fr = T.frames[name], c = document.createElement('canvas'); c.width = W0; c.height = H0; const g = c.getContext('2d'), col = farben(o);
-      g.save(); if (base === 'dig' && n) { g.translate(W0 / 2, H0); g.rotate(-0.05); g.translate(-W0 / 2, -H0 + 4); }
-      if (base === 'lie' && n) { g.translate(W0 / 2, H0); g.scale(1, 1.02); g.translate(-W0 / 2, -H0); }
-      g.translate(W0 / 2 - fr.ax * SK, H0 - fr.h * SK); g.scale(SK, SK);
-      pathsOf(name).forEach(([r, p]) => { g.fillStyle = col[r] || PC[r] || '#ff00ff'; g.fill(p); });
-      g.restore(); PSC.tafel(c, 5); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
-    } catch (e) { console.error(e); return null; }
-  };
-  // Vorschau im Charaktermenü (Reiter Haustiere): das Bild „sitzen“ in die 128 × 96 große Fläche
-  const vorschau = (g, o) => { const c = tex('sit0', o); if (!c) return false; g.drawImage(c.image, 4, 2, 120, 84); return true; };
-  return { an: true, tex, vorschau, POSE2BILD, W: 0.54, ASP: H0 / W0 };
-})();
+const HUND = { W: 0.54, ASP: 0.7 }; // Tafel des Hundes: Breite im Spiel, Höhe zu Breite (Bilder: 67-hund.js)
 
 // Kleintiere an die Spielobjekte hängen (Falter, Hummeln, Bienen, Marienkäfer, Schnecken, Würmer)
-if (KT.an) {
+{
   BFL.forEach((m) => KT.add(m, (q) => KT.ZU[q.userData.kind], { flieg: 1 }));
   HUM.forEach((m) => KT.add(m, () => 'hummel', { flieg: 1 }));
   BEES.forEach((m) => KT.add(m, () => 'biene', { flieg: 1 }));
@@ -180,4 +147,4 @@ if (KT.an) {
   WORMM.forEach((m) => KT.add(m, () => 'wurm'));
 }
 let ktErr = 0;
-const ktStep = (t) => { if (!KT.an) return; try { KT.tick(t); } catch (e) { if (!ktErr++) console.error(e); KT.aus(); } };
+const ktStep = (t) => { try { KT.tick(t); } catch (e) { if (!ktErr++) console.error(e); KT.aus(); } };

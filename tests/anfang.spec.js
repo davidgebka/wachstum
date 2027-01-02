@@ -46,11 +46,10 @@ test('Tutorial: zu Beginn nur „säen“ frei, jeder Schritt schaltet eine Kenn
   let s = await tut(page);
   expect(s.tut).toEqual({ i: 0, fr: ['saeen'], v: 'fresh' }); expect(s.frei).toEqual(['saeen']);
   await expect(page.locator('#coach')).toContainText('Tutorial · 1 von 5');
-  // gesperrt: gießen, Planen und Zuschauen; der Modus-Knopf schaltet noch nicht dorthin
+  // gesperrt: gießen; Planen und Zuschauen stehen in der Auswahl, lassen sich aber noch nicht wählen
   await reiter(page, 'garten'); await page.locator('.czBed:not(:has(em))').first().click();
   await expect(page.locator('.czAct[data-t=water].gesperrt').first()).toBeHidden();
-  for (const m of ['plan', 'watch']) await expect(page.locator('#modeSeg [data-m=' + m + ']')).toHaveClass(/gesperrt/);
-  await page.click('#modeBtn'); await expect(page.locator('.mdB[data-md=plan]')).toBeDisabled(); await expect(page.locator('.mdB[data-md=plan]')).toContainText('Tutorial'); await page.keyboard.press('Escape');
+  await page.click('#modeBtn'); await expect(page.locator('.mdB[data-md=plan]')).toBeDisabled(); await expect(page.locator('.mdB[data-md=watch]')).toBeDisabled(); await expect(page.locator('.mdB[data-md=plan]')).toContainText('Tutorial'); await page.keyboard.press('Escape');
   expect(await page.evaluate(() => window.__api.stufe())).toBe('cozy');
   // 1 säen, wie ein Mensch
   await page.locator('.czCell[aria-label^="frei"]').first().click();
@@ -118,16 +117,16 @@ test('Tutorial: findet ein Element über seine Kennung, auch wenn es im DOM vers
   await stufe(page, 'cozy');
   expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ parent: 'modeSplit' });
   // der Knopf zieht um: in ein ganz anderes Element
-  await page.evaluate(() => { const d = document.createElement('div'); d.id = 'umzug'; document.body.appendChild(d); d.appendChild(document.querySelector('#modeSeg [data-m=plan]')); });
-  expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ m: 'plan', parent: 'umzug' });
+  await page.evaluate(() => { const d = document.createElement('div'); d.id = 'umzug'; document.body.appendChild(d); d.innerHTML = '<button data-act="czYear" data-m="jahr">Jahr</button>'; });
+  expect(await page.evaluate(() => window.__api.kennZiel('jahr'))).toMatchObject({ m: 'jahr', parent: 'umzug' });
   // im letzten Schritt ist er frei, auch am neuen Ort (gezeigt wird dort seit Etappe X auf nichts mehr)
-  await page.evaluate(() => { window.__st.tut = { i: 4, fr: ['saeen', 'giessen', 'wetter', 'rast', 'baeume', 'planen'] }; window.__api.tutNext && 0; document.body.appendChild(document.createElement('i')); });
-  await expect(page.locator('#coach')).toContainText('5 von 5'); await expect(page.locator('#umzug [data-m=plan]')).not.toHaveClass(/gesperrt/);
+  await page.evaluate(() => { window.__st.tut = { i: 4, fr: ['saeen', 'giessen', 'wetter', 'rast', 'baeume', 'jahr'] }; window.__api.tutNext && 0; document.body.appendChild(document.createElement('i')); });
+  await expect(page.locator('#coach')).toContainText('5 von 5'); await expect(page.locator('#umzug [data-m=jahr]')).not.toHaveClass(/gesperrt/);
   // und ein Knopf, dessen Kennung fehlt, ist dort gesperrt
   await page.evaluate(() => { window.__st.tut = { i: 0, fr: ['saeen'] }; document.body.appendChild(document.createElement('i')); });
-  await expect(page.locator('#umzug [data-m=plan]')).toHaveClass(/gesperrt/);
+  await expect(page.locator('#umzug [data-m=jahr]')).toHaveClass(/gesperrt/);
   await page.evaluate(() => window.__api.tutEnd());
-  await expect(page.locator('#umzug [data-m=plan]')).not.toHaveClass(/gesperrt/);
+  await expect(page.locator('#umzug [data-m=jahr]')).not.toHaveClass(/gesperrt/);
   expect(errors).toEqual([]);
 });
 
@@ -167,11 +166,10 @@ test('Zuschauen kommt nach dem Tutorial; auch die Taste 1 beendet es nicht ungew
   await ruhe(page);
   await page.evaluate(() => { window.__st.wAsk = 1; });
   await expect(page.locator('#coach')).toBeVisible();
-  await expect(page.locator('#modeSeg [data-m=watch]')).toHaveClass(/gesperrt/);
-  await page.keyboard.press('1');
+  await page.keyboard.press('1'); await expect(page.locator('#toast')).toContainText('Tutorial');
   expect(await page.evaluate(() => [window.__st.tut != null, window.__st.watch])).toEqual([true, false]);
   await expect(page.locator('#coach')).toBeVisible();
-  await page.click('#coachX'); await expect(page.locator('#modeSeg [data-m=watch]')).not.toHaveClass(/gesperrt/); await expect(page.locator('#modeBtn')).toBeVisible();
+  await page.click('#coachX'); await expect(page.locator('#modeBtn')).toBeVisible(); await page.keyboard.press('1'); expect(await page.evaluate(() => window.__st.watch)).toBe(true);
   expect(errors).toEqual([]);
 });
 
@@ -207,7 +205,7 @@ test('Überspringen bei der ersten Frage führt zu „Gärtnern“, ohne Tutoria
   await page.click('#tourSkip');
   await ruhe(page);
   expect(await page.evaluate(() => [window.__st.mode, window.__st.tour, window.__st.tut])).toEqual(['cozy', 1, null]);
-  await expect(page.locator('#modeSeg [data-m=cozy]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#modeBtn')).toHaveAttribute('data-k', 'cozy');
   expect(errors).toEqual([]);
 });
 

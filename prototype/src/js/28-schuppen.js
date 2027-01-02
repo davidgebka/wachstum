@@ -4,7 +4,7 @@
 // mit Dachüberstand fängt sein Dach 9 m² Regen auf, wie das Modell schon immer rechnete.
 // Für die Regentonne zählt die Grundfläche des Daches; die Dachform ändert sie nicht, nur wohin das Wasser läuft.
 // Der Abflussbeiwert hängt von der Eindeckung ab: Blech lässt fast alles ablaufen, Holzschindeln saugen etwas auf.
-const SHDC = STYLE.g('bauten'); // Farben der Schuppen im Stil-Paket (00d-stil-bauten.js)
+const SHDC = STYLE.g('bauten'); // Farben der Schuppen im Stil (00i-papier-gruppen.js)
 const SHEDSIZE = {
   klein: { n: 'klein', w: 2.4, d: 1.95, h: 1.9, real: '2,4 × 1,9 m', area: 6 },
   mittel: { n: 'mittel', w: 3.0, d: 2.4, h: 2.07, real: '3 × 2,4 m', area: 9 },
@@ -180,7 +180,7 @@ const buildAt = (B, d) => {
   let i = 0, part = 0;
   for (let dd = B.d + 1; dd <= Math.min(366, d); dd++) { // angefangen wird am Tag nach dem Plan
     if (i >= B.steps.length) break;
-    const [rule, days] = B.steps[i];
+    const [rule] = B.steps[i];
     if (!buildOk(rule, dd)) { if (dd === d) out.wait = B.k === 'tisch' ? 'Regen: Das Holz muss trocken bleiben.' : B.k === 'wand' ? 'Regen: Die Farbe würde verlaufen.' : B.k === 'deko' || B.k === 'land' || B.k === 'huelle' || B.k === 'form' || B.k === 'hoch' ? (rule === 'frost' ? 'Frost: Der Boden ist zu hart.' : B.k === 'huelle' ? 'Regen: Glas und Folie müssen warten.' : 'Regen: Der Boden ist zu nass.') : rule === 'frost' ? 'Frost: Fundament und Mauern müssen warten.' : 'Regen: Dach, Module und Farbe müssen warten.'; continue; }
     part += 1 * (ups.tools ? 1.25 : 1) + (ups.bench && werkLicht(dd) ? 0.5 : 0) + (B.k === 'land' && nutzVon('ziege') && nutzDa(nutzVon('ziege'), dd) ? ZIEGE.land : 0);
     while (i < B.steps.length && part >= B.steps[i][1] - 1e-6) { part -= B.steps[i][1]; i++; if (i >= B.steps.length) { out.done = true; out.doneDay = dd; break; } }

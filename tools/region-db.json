@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "0.172.1",
-    "generatedAt": "2027-01-01T23:18:30.146Z",
+    "version": "0.173",
+    "generatedAt": "2027-01-02T08:58:37.288Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -1093,7 +1093,6 @@
           "tor": "latten"
         }
       },
-      "style": "papier",
       "farben": {
         "liste": [
           "papier",
@@ -1174,43 +1173,12 @@
         }
       },
       "scene": {
-        "sky": [
-          "#e8ecee",
-          "#2b2422"
-        ],
         "hemi": [
           "#e8ecee",
           "#9a9690"
         ],
         "sun": "#f5ebd2",
-        "hill": [
-          "#9a9690",
-          "#2b2422"
-        ],
-        "haze": "#e8ecee",
-        "hills": [
-          {
-            "d": "M0 172 Q170 120 350 148 T720 126 Q875 106 1000 142 L1000 300 L0 300 Z",
-            "fill": "#d9ccb0",
-            "eve": "#2b2422",
-            "win": "#e8ecee",
-            "rain": "#d9ccb0"
-          },
-          {
-            "d": "M0 206 Q220 158 430 188 T830 164 Q920 154 1000 176 L1000 300 L0 300 Z",
-            "fill": "#9ec466",
-            "eve": "#2b2422",
-            "win": "#d9ccb0",
-            "rain": "#9a9690"
-          },
-          {
-            "d": "M0 238 Q190 210 400 228 T770 216 Q915 208 1000 226 L1000 300 L0 300 Z",
-            "fill": "#9a9690",
-            "eve": "#2b2422",
-            "win": "#9a9690",
-            "rain": "#9a9690"
-          }
-        ]
+        "berg": "#9a9690"
       },
       "props": {
         "barrel": "#3d6597",
@@ -4738,7 +4706,6 @@
           }
         }
       },
-      "style": "papier",
       "farben": {
         "liste": [
           "papier",
@@ -4817,20 +4784,12 @@
         }
       },
       "scene": {
-        "sky": [
-          "#e8ecee",
-          "#3d6597"
-        ],
         "hemi": [
           "#e8ecee",
           "#9a9690"
         ],
         "sun": "#f5ebd2",
-        "hill": [
-          "#3d6597",
-          "#2b2422"
-        ],
-        "haze": "#e8ecee",
+        "berg": "#3d6597",
         "polarlicht": [
           255,
           100
@@ -4841,29 +4800,6 @@
           "#2a4468",
           "#3d6597",
           "#6fb0b5"
-        ],
-        "hills": [
-          {
-            "d": "M0 176 L120 128 L180 142 L300 92 L390 134 L500 108 L640 150 L760 96 L860 138 L1000 110 L1000 300 L0 300 Z",
-            "fill": "#3d6597",
-            "eve": "#2b2422",
-            "win": "#e8ecee",
-            "rain": "#9a9690"
-          },
-          {
-            "d": "M0 206 Q160 170 330 190 L430 176 L560 196 Q760 164 1000 186 L1000 300 L0 300 Z",
-            "fill": "#8b9440",
-            "eve": "#2b2422",
-            "win": "#e8ecee",
-            "rain": "#9a9690"
-          },
-          {
-            "d": "M0 236 L90 226 L170 234 L280 220 L400 232 L540 222 L700 234 L840 220 L1000 230 L1000 300 L0 300 Z",
-            "fill": "#2b2422",
-            "eve": "#1c1716",
-            "win": "#9a9690",
-            "rain": "#2b2422"
-          }
         ]
       },
       "props": {
@@ -9500,7 +9436,6 @@
           "bei": 1.6
         }
       },
-      "style": "papier",
       "farben": {
         "liste": [
           "papier",
@@ -9578,46 +9513,15 @@
         }
       },
       "scene": {
-        "sky": [
-          "#e8ecee",
-          "#2b2422"
-        ],
         "hemi": [
           "#e8ecee",
           "#9a9690"
         ],
         "sun": "#f5ebd2",
-        "hill": [
-          "#3d862c",
-          "#2b2422"
-        ],
-        "haze": "#e8ecee",
+        "berg": "#3d862c",
         "sakura": [
           95,
           118
-        ],
-        "hills": [
-          {
-            "d": "M0 174 Q140 128 290 150 Q450 112 610 142 Q790 98 1000 138 L1000 300 L0 300 Z",
-            "fill": "#9ec466",
-            "eve": "#2b2422",
-            "win": "#d9ccb0",
-            "rain": "#9a9690"
-          },
-          {
-            "d": "M0 202 Q180 156 370 182 Q570 138 760 170 Q890 148 1000 168 L1000 300 L0 300 Z",
-            "fill": "#9a9690",
-            "eve": "#2b2422",
-            "win": "#d9ccb0",
-            "rain": "#9a9690"
-          },
-          {
-            "d": "M0 232 Q210 198 440 218 Q680 188 1000 214 L1000 300 L0 300 Z",
-            "fill": "#3d862c",
-            "eve": "#1c1716",
-            "win": "#9a9690",
-            "rain": "#3d6597"
-          }
         ]
       },
       "props": {
@@ -14213,7 +14117,6 @@
           "S": "klippe"
         }
       },
-      "style": "papier",
       "farben": {
         "liste": [
           "papier",
@@ -14295,10 +14198,6 @@
         }
       },
       "scene": {
-        "sky": [
-          "#e8ecee",
-          "#2b2422"
-        ],
         "hemi": [
           "#f5ebd2",
           "#9a9690"
@@ -18783,7 +18682,6 @@
           "aus": 0.5
         }
       },
-      "style": "papier",
       "farben": {
         "liste": [
           "papier",
@@ -18862,43 +18760,12 @@
         }
       },
       "scene": {
-        "sky": [
-          "#f5ebd2",
-          "#3d6597"
-        ],
         "hemi": [
           "#f5ebd2",
           "#9a9690"
         ],
         "sun": "#f5ebd2",
-        "hill": [
-          "#d45c2a",
-          "#2b2422"
-        ],
-        "haze": "#f5ebd2",
-        "hills": [
-          {
-            "d": "M0 300 L0 150 L0 113 L46 113 L46 97 L62 97 L63 88 L60 88 L60 74 L70 66 L80 74 L80 88 L77 88 L78 97 L113 97 L113 84 L169 84 L169 83 L269 83 L269 86 L332 86 L332 149 L348 149 L349 140 L346 140 L346 126 L356 118 L366 126 L366 140 L363 140 L364 149 L417 149 L417 139 L433 139 L434 130 L431 130 L431 116 L441 108 L451 116 L451 130 L448 130 L449 139 L508 139 L508 81 L570 81 L570 136 L619 136 L619 144 L635 144 L636 135 L633 135 L633 121 L643 113 L653 121 L653 135 L650 135 L651 144 L706 144 L706 119 L797 119 L797 128 L813 128 L814 119 L811 119 L811 105 L821 97 L831 105 L831 119 L828 119 L829 128 L862 128 L862 83 L967 83 L967 149 L1000 149 L1000 300 Z",
-            "fill": "#6fb0b5",
-            "eve": "#3d6597",
-            "win": "#9a9690",
-            "rain": "#9a9690"
-          },
-          {
-            "d": "M0 300 L0 190 L0 158 L46 158 L46 176 L139 176 L139 179 L191 179 L191 171 L261 171 L261 161 L277 161 L278 152 L275 152 L275 138 L285 130 L295 138 L295 152 L292 152 L293 161 L362 161 L362 177 L418 177 L418 173 L434 173 L435 164 L432 164 L432 150 L442 142 L452 150 L452 164 L449 164 L450 173 L503 173 L503 174 L519 174 L520 165 L517 165 L517 151 L527 143 L537 151 L537 165 L534 165 L535 174 L604 174 L604 145 L676 145 L676 160 L736 160 L736 177 L752 177 L753 168 L750 168 L750 154 L760 146 L770 154 L770 168 L767 168 L768 177 L810 177 L810 164 L886 164 L886 179 L951 179 L951 182 L1000 182 L1000 300 Z",
-            "fill": "#d45c2a",
-            "eve": "#8c5432",
-            "win": "#8c5432",
-            "rain": "#8c5432"
-          },
-          {
-            "d": "M0 300 L0 230 L0 218 L46 218 L46 206 L151 206 L151 202 L256 202 L256 220 L353 220 L353 228 L369 228 L370 219 L367 219 L367 205 L377 197 L387 205 L387 219 L384 219 L385 228 L417 228 L417 208 L475 208 L475 221 L552 221 L552 226 L568 226 L569 217 L566 217 L566 203 L576 195 L586 203 L586 217 L583 217 L584 226 L642 226 L642 226 L697 226 L697 212 L785 212 L785 228 L880 228 L880 222 L945 222 L945 225 L1000 225 L1000 300 Z",
-            "fill": "#8c5432",
-            "eve": "#1c1716",
-            "win": "#1c1716",
-            "rain": "#1c1716"
-          }
-        ]
+        "berg": "#d45c2a"
       },
       "props": {
         "dielen": [
@@ -23309,7 +23176,6 @@
       },
       "edge": {},
       "gelaende": {},
-      "style": "papier",
       "farben": {
         "liste": [
           "creme",
@@ -23384,10 +23250,6 @@
         }
       },
       "scene": {
-        "sky": [
-          "#fae0c8",
-          "#d9ccb0"
-        ],
         "hemi": [
           "#fae0c8",
           "#dba074"
@@ -27033,7 +26895,6 @@
           }
         }
       },
-      "style": "papier",
       "farben": {
         "liste": [
           "papier",
@@ -27112,21 +26973,12 @@
         }
       },
       "scene": {
-        "sky": [
-          "#d98d96",
-          "#2a4468"
-        ],
         "hemi": [
           "#f5ebd2",
           "#543222"
         ],
         "sun": "#f5ebd2",
-        "hill": [
-          "#d98d96",
-          "#2a4468"
-        ],
-        "haze": "#f5ebd2",
-        "hills": []
+        "berg": "#d98d96"
       },
       "props": {
         "dielen": [
@@ -30966,16 +30818,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "#c8452f",
-            "unripe": "#9cbc4a",
-            "blos": "#f7dfe8"
-          },
-          "paper": {
-            "col": "#c91c1c",
-            "unripe": "#8fc255",
-            "blos": "#e8a6b0"
-          }
+          "col": "#c91c1c",
+          "unripe": "#8fc255",
+          "blos": "#e8a6b0"
         },
         "regions": [
           "sued",
@@ -31128,16 +30973,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "#c9b84a",
-            "unripe": "#a8c25a",
-            "blos": "#ffffff"
-          },
-          "paper": {
-            "col": "#e8ad2e",
-            "unripe": "#8fc255",
-            "blos": "#ffffff"
-          }
+          "col": "#e8ad2e",
+          "unripe": "#8fc255",
+          "blos": "#ffffff"
         },
         "regions": [
           "sued",
@@ -31282,16 +31120,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "#9e1f2c",
-            "unripe": "#b8c46a",
-            "blos": "#ffffff"
-          },
-          "paper": {
-            "col": "#9d1616",
-            "unripe": "#8fc255",
-            "blos": "#ffffff"
-          }
+          "col": "#9d1616",
+          "unripe": "#8fc255",
+          "blos": "#ffffff"
         },
         "regions": [
           "sued",
@@ -31421,16 +31252,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "#4f3a78",
-            "unripe": "#9ab25a",
-            "blos": "#ffffff"
-          },
-          "paper": {
-            "col": "#6a3f7a",
-            "unripe": "#8fc255",
-            "blos": "#ffffff"
-          }
+          "col": "#6a3f7a",
+          "unripe": "#8fc255",
+          "blos": "#ffffff"
         },
         "regions": [
           "sued",
@@ -31567,16 +31391,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "#3d3448",
-            "unripe": "#8b9960",
-            "blos": "#eef0dc"
-          },
-          "paper": {
-            "col": "#555150",
-            "unripe": "#8a9a40",
-            "blos": "#ffffff"
-          }
+          "col": "#555150",
+          "unripe": "#8a9a40",
+          "blos": "#ffffff"
         },
         "regions": [
           "lig"
@@ -31683,16 +31500,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "#5a3958",
-            "unripe": "#7ea252",
-            "blos": "#dce4c8"
-          },
-          "paper": {
-            "col": "#8e1f45",
-            "unripe": "#3d7f2e",
-            "blos": "#f5ebd1"
-          }
+          "col": "#8e1f45",
+          "unripe": "#3d7f2e",
+          "blos": "#f5ebd1"
         },
         "regions": [
           "is",
@@ -31829,16 +31639,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "#e8c436",
-            "unripe": "#6ea246",
-            "blos": "#ffffff"
-          },
-          "paper": {
-            "col": "#e8ad2e",
-            "unripe": "#3d7f2e",
-            "blos": "#ffffff"
-          }
+          "col": "#e8ad2e",
+          "unripe": "#3d7f2e",
+          "blos": "#ffffff"
         },
         "regions": [
           "is",
@@ -31959,16 +31762,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "#e06e28",
-            "unripe": "#8fb24c",
-            "blos": "#f6f2dc"
-          },
-          "paper": {
-            "col": "#e8802c",
-            "unripe": "#a7b370",
-            "blos": "#f5ebd1"
-          }
+          "col": "#e8802c",
+          "unripe": "#a7b370",
+          "blos": "#f5ebd1"
         },
         "regions": [
           "jp"
@@ -32060,16 +31856,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "#e8b92e",
-            "unripe": "#5c8f42",
-            "blos": "#ffffff"
-          },
-          "paper": {
-            "col": "#e8ad2e",
-            "unripe": "#629059",
-            "blos": "#ffffff"
-          }
+          "col": "#e8ad2e",
+          "unripe": "#629059",
+          "blos": "#ffffff"
         },
         "regions": [
           "jp"
@@ -32174,16 +31963,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "#d47c8e",
-            "unripe": "#7ca856",
-            "blos": "#f9d8e2"
-          },
-          "paper": {
-            "col": "#d98d96",
-            "unripe": "#6aa443",
-            "blos": "#e8a6b0"
-          }
+          "col": "#d98d96",
+          "unripe": "#6aa443",
+          "blos": "#e8a6b0"
         },
         "regions": [
           "jp"
@@ -32264,16 +32046,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "@FruchtGelb",
-            "unripe": "@FruchtGruen",
-            "blos": "@Wein"
-          },
-          "paper": {
-            "col": "#e8ad2e",
-            "unripe": "#8fc255",
-            "blos": "#8e1f45"
-          }
+          "col": "#e8ad2e",
+          "unripe": "#8fc255",
+          "blos": "#8e1f45"
         },
         "regions": [
           "is"
@@ -32378,16 +32153,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "@FruchtOrange",
-            "unripe": "@FruchtGruen",
-            "blos": "@BlueteRosa"
-          },
-          "paper": {
-            "col": "#e8802c",
-            "unripe": "#8fc255",
-            "blos": "#e8a6b0"
-          }
+          "col": "#e8802c",
+          "unripe": "#8fc255",
+          "blos": "#e8a6b0"
         },
         "regions": [
           "nyc"
@@ -32493,16 +32261,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "@Wein.d",
-            "unripe": "@R.l",
-            "blos": "@LaubJung"
-          },
-          "paper": {
-            "col": "#6f1836",
-            "unripe": "#ea5c55",
-            "blos": "#8fc255"
-          }
+          "col": "#6f1836",
+          "unripe": "#ea5c55",
+          "blos": "#8fc255"
         },
         "regions": [
           "nyc"
@@ -32567,16 +32328,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "@Or",
-            "unripe": "@Laub",
-            "blos": "@R.l"
-          },
-          "paper": {
-            "col": "#e8802c",
-            "unripe": "#3d7f2e",
-            "blos": "#ea5c55"
-          }
+          "col": "#e8802c",
+          "unripe": "#3d7f2e",
+          "blos": "#ea5c55"
         },
         "regions": [
           "wid"
@@ -32641,16 +32395,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "@Or",
-            "unripe": "@LaubJung",
-            "blos": "@Weiss"
-          },
-          "paper": {
-            "col": "#e8802c",
-            "unripe": "#8fc255",
-            "blos": "#ffffff"
-          }
+          "col": "#e8802c",
+          "unripe": "#8fc255",
+          "blos": "#ffffff"
         },
         "regions": [
           "wid"
@@ -32714,16 +32461,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "@Or.d",
-            "unripe": "@LaubJung",
-            "blos": "@Y"
-          },
-          "paper": {
-            "col": "#b56422",
-            "unripe": "#8fc255",
-            "blos": "#e8ad2e"
-          }
+          "col": "#b56422",
+          "unripe": "#8fc255",
+          "blos": "#e8ad2e"
         },
         "regions": [
           "wid"
@@ -32788,16 +32528,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "@LaubJung",
-            "unripe": "@Laub",
-            "blos": "@Weiss"
-          },
-          "paper": {
-            "col": "#8fc255",
-            "unripe": "#3d7f2e",
-            "blos": "#ffffff"
-          }
+          "col": "#8fc255",
+          "unripe": "#3d7f2e",
+          "blos": "#ffffff"
         },
         "regions": [
           "wid"
@@ -32890,16 +32623,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "@Wein.d",
-            "unripe": "@Laub",
-            "blos": "@LaubJung"
-          },
-          "paper": {
-            "col": "#6f1836",
-            "unripe": "#3d7f2e",
-            "blos": "#8fc255"
-          }
+          "col": "#6f1836",
+          "unripe": "#3d7f2e",
+          "blos": "#8fc255"
         },
         "regions": [
           "xoc"
@@ -32990,16 +32716,9 @@
           }
         ],
         "colors": {
-          "classic": {
-            "col": "@Wein.d",
-            "unripe": "@R.l",
-            "blos": "@Weiss"
-          },
-          "paper": {
-            "col": "#6f1836",
-            "unripe": "#ea5c55",
-            "blos": "#ffffff"
-          }
+          "col": "#6f1836",
+          "unripe": "#ea5c55",
+          "blos": "#ffffff"
         },
         "regions": [
           "xoc"
@@ -33049,10 +32768,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#e0603f",
-          "paper": "#ea5c55"
-        },
+        "colors": "#ea5c55",
         "regions": [
           "sued",
           "is",
@@ -33097,10 +32813,7 @@
             "Modell"
           ]
         ],
-        "colors": {
-          "classic": "#2f7d57",
-          "paper": "#24531b"
-        },
+        "colors": "#24531b",
         "regions": [
           "sued",
           "is",
@@ -33139,10 +32852,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "#e8902c",
-          "paper": "#e8ad2e"
-        },
+        "colors": "#e8ad2e",
         "regions": [
           "sued",
           "is",
@@ -33199,10 +32909,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#4f9a6a",
-          "paper": "#629059"
-        },
+        "colors": "#629059",
         "regions": [
           "sued",
           "is",
@@ -33224,10 +32931,7 @@
         "harden": false,
         "plan": [],
         "rel": [],
-        "colors": {
-          "classic": "#8b74c1",
-          "paper": "#8e6bb5"
-        },
+        "colors": "#8e6bb5",
         "regions": [
           "sued"
         ]
@@ -33280,10 +32984,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#8b74c1",
-          "paper": "#8e6bb5"
-        },
+        "colors": "#8e6bb5",
         "regions": [
           "sued",
           "is",
@@ -33301,10 +33002,7 @@
         "harden": false,
         "plan": [],
         "rel": [],
-        "colors": {
-          "classic": "#7cb342",
-          "paper": "#8fc255"
-        },
+        "colors": "#8fc255",
         "regions": [
           "sued",
           "is",
@@ -33346,10 +33044,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "#ec7f2f",
-          "paper": "#e8802c"
-        },
+        "colors": "#e8802c",
         "regions": [
           "sued",
           "is",
@@ -33389,10 +33084,7 @@
             "schwach"
           ]
         ],
-        "colors": {
-          "classic": "#d4a23e",
-          "paper": "#e0a030"
-        },
+        "colors": "#e0a030",
         "regions": [
           "sued",
           "is",
@@ -33459,10 +33151,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "#86b84e",
-          "paper": "#8fc255"
-        },
+        "colors": "#8fc255",
         "regions": [
           "sued",
           "is",
@@ -33483,10 +33172,7 @@
         "harden": false,
         "plan": [],
         "rel": [],
-        "colors": {
-          "classic": "#2f9e6e",
-          "paper": "#6e9f62"
-        },
+        "colors": "#6e9f62",
         "regions": [
           "sued",
           "is"
@@ -33548,10 +33234,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#a8875a",
-          "paper": "#a98064"
-        },
+        "colors": "#a98064",
         "regions": [
           "sued",
           "is",
@@ -33598,10 +33281,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "#d9761f",
-          "paper": "#b56422"
-        },
+        "colors": "#b56422",
         "regions": [
           "sued",
           "jp",
@@ -33652,10 +33332,7 @@
             "Modell"
           ]
         ],
-        "colors": {
-          "classic": "#d8434f",
-          "paper": "#b11e16"
-        },
+        "colors": "#b11e16",
         "regions": [
           "sued",
           "is",
@@ -33702,10 +33379,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#4f9c8e",
-          "paper": "#4a8f87"
-        },
+        "colors": "#4a8f87",
         "regions": [
           "sued",
           "is",
@@ -33755,10 +33429,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#6fa83a",
-          "paper": "#6aa443"
-        },
+        "colors": "#6aa443",
         "regions": [
           "sued",
           "is",
@@ -33809,10 +33480,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#3f8a4a",
-          "paper": "#3d7f2e"
-        },
+        "colors": "#3d7f2e",
         "regions": [
           "sued",
           "is",
@@ -33863,10 +33531,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "#d4a23e",
-          "paper": "#eec262"
-        },
+        "colors": "#eec262",
         "regions": [
           "sued",
           "is",
@@ -33914,10 +33579,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "#d8456a",
-          "paper": "#aa5774"
-        },
+        "colors": "#aa5774",
         "regions": [
           "sued",
           "is",
@@ -33960,10 +33622,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#2f6b3a",
-          "paper": "#306324"
-        },
+        "colors": "#306324",
         "regions": [
           "sued",
           "is",
@@ -34006,10 +33665,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#4f9a3e",
-          "paper": "#2e6b22"
-        },
+        "colors": "#2e6b22",
         "regions": [
           "sued",
           "is",
@@ -34052,10 +33708,7 @@
             "Überlieferung"
           ]
         ],
-        "colors": {
-          "classic": "#b8c43a",
-          "paper": "#8a9a40"
-        },
+        "colors": "#8a9a40",
         "regions": [
           "sued",
           "is"
@@ -34103,10 +33756,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#c9503c",
-          "paper": "#c0562a"
-        },
+        "colors": "#c0562a",
         "regions": [
           "sued",
           "is",
@@ -34157,10 +33807,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#7cb342",
-          "paper": "#8fc255"
-        },
+        "colors": "#8fc255",
         "regions": [
           "sued",
           "jp",
@@ -34206,10 +33853,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "#8e1f45",
-          "paper": "#8e1f45"
-        },
+        "colors": "#8e1f45",
         "regions": [
           "sued",
           "is",
@@ -34254,10 +33898,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#d63c2a",
-          "paper": "#e3261c"
-        },
+        "colors": "#e3261c",
         "regions": [
           "sued",
           "is",
@@ -34308,10 +33949,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "#9b6fc4",
-          "paper": "#6f538d"
-        },
+        "colors": "#6f538d",
         "regions": [
           "sued",
           "is",
@@ -34360,10 +33998,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#8f86a8",
-          "paper": "#aa90c8"
-        },
+        "colors": "#aa90c8",
         "regions": [
           "sued",
           "is",
@@ -34409,10 +34044,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#7f9e8a",
-          "paper": "#77aba5"
-        },
+        "colors": "#77aba5",
         "regions": [
           "sued",
           "lig",
@@ -34461,10 +34093,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "#2f9e6e",
-          "paper": "#6e9f62"
-        },
+        "colors": "#6e9f62",
         "regions": [
           "sued",
           "is",
@@ -34516,10 +34145,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#b8474a",
-          "paper": "#ea5c55"
-        },
+        "colors": "#ea5c55",
         "regions": [
           "sued",
           "is",
@@ -34568,10 +34194,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#d9b23a",
-          "paper": "#e8ad2e"
-        },
+        "colors": "#e8ad2e",
         "regions": [
           "sued",
           "jp",
@@ -34616,10 +34239,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#c2273a",
-          "paper": "#b11e16"
-        },
+        "colors": "#b11e16",
         "regions": [
           "sued",
           "is",
@@ -34664,10 +34284,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#c9486a",
-          "paper": "#aa5774"
-        },
+        "colors": "#aa5774",
         "regions": [
           "sued",
           "is",
@@ -34718,10 +34335,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#e3b53c",
-          "paper": "#eec262"
-        },
+        "colors": "#eec262",
         "regions": [
           "sued",
           "jp",
@@ -34769,10 +34383,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#7b8c6b",
-          "paper": "#77aba5"
-        },
+        "colors": "#77aba5",
         "regions": [
           "lig"
         ]
@@ -34815,10 +34426,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#9ec488",
-          "paper": "#8fc255"
-        },
+        "colors": "#8fc255",
         "regions": [
           "lig"
         ]
@@ -34861,10 +34469,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#5e3568",
-          "paper": "#8e1f45"
-        },
+        "colors": "#8e1f45",
         "regions": [
           "is",
           "lig",
@@ -34910,10 +34515,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#5b7a6b",
-          "paper": "#4a8f87"
-        },
+        "colors": "#4a8f87",
         "regions": [
           "lig"
         ]
@@ -34956,10 +34558,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "#8a9a5b",
-          "paper": "#8a9a40"
-        },
+        "colors": "#8a9a40",
         "regions": [
           "lig",
           "nyc"
@@ -34994,10 +34593,7 @@
           }
         ],
         "rel": [],
-        "colors": {
-          "classic": "#6f9458",
-          "paper": "#629059"
-        },
+        "colors": "#629059",
         "regions": [
           "lig",
           "xoc"
@@ -35032,10 +34628,7 @@
           }
         ],
         "rel": [],
-        "colors": {
-          "classic": "#e2dfd6",
-          "paper": "#dbd4c7"
-        },
+        "colors": "#dbd4c7",
         "regions": [
           "jp"
         ]
@@ -35069,10 +34662,7 @@
           }
         ],
         "rel": [],
-        "colors": {
-          "classic": "#7ca84a",
-          "paper": "#6aa443"
-        },
+        "colors": "#6aa443",
         "regions": [
           "jp"
         ]
@@ -35106,10 +34696,7 @@
           }
         ],
         "rel": [],
-        "colors": {
-          "classic": "#8e4570",
-          "paper": "#8e1f45"
-        },
+        "colors": "#8e1f45",
         "regions": [
           "jp"
         ]
@@ -35143,10 +34730,7 @@
           }
         ],
         "rel": [],
-        "colors": {
-          "classic": "#5e9670",
-          "paper": "#4a8f87"
-        },
+        "colors": "#4a8f87",
         "regions": [
           "jp",
           "nyc"
@@ -35181,10 +34765,7 @@
           }
         ],
         "rel": [],
-        "colors": {
-          "classic": "#3d7c3f",
-          "paper": "#2e6b22"
-        },
+        "colors": "#2e6b22",
         "regions": [
           "jp",
           "nyc"
@@ -35228,10 +34809,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "@R",
-          "paper": "#e3261c"
-        },
+        "colors": "#e3261c",
         "regions": [
           "is",
           "nyc",
@@ -35273,10 +34851,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Wein.l",
-          "paper": "#aa5774"
-        },
+        "colors": "#aa5774",
         "regions": [
           "is"
         ]
@@ -35319,10 +34894,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Teal",
-          "paper": "#4a8f87"
-        },
+        "colors": "#4a8f87",
         "regions": [
           "is"
         ]
@@ -35365,10 +34937,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "@LaubL",
-          "paper": "#6aa443"
-        },
+        "colors": "#6aa443",
         "regions": [
           "is"
         ]
@@ -35411,10 +34980,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@BlueteRosa",
-          "paper": "#e8a6b0"
-        },
+        "colors": "#e8a6b0",
         "regions": [
           "is"
         ]
@@ -35453,10 +35019,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@LaubL",
-          "paper": "#6aa443"
-        },
+        "colors": "#6aa443",
         "regions": [
           "jp"
         ]
@@ -35499,10 +35062,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Laub",
-          "paper": "#3d7f2e"
-        },
+        "colors": "#3d7f2e",
         "regions": [
           "nyc"
         ]
@@ -35545,10 +35105,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@LaubL",
-          "paper": "#6aa443"
-        },
+        "colors": "#6aa443",
         "regions": [
           "nyc",
           "wid"
@@ -35592,10 +35149,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Or",
-          "paper": "#e8802c"
-        },
+        "colors": "#e8802c",
         "regions": [
           "nyc",
           "wid",
@@ -35640,10 +35194,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@BlueteGelb",
-          "paper": "#f0c33c"
-        },
+        "colors": "#f0c33c",
         "regions": [
           "nyc",
           "xoc"
@@ -35687,10 +35238,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "@LaubJung",
-          "paper": "#8fc255"
-        },
+        "colors": "#8fc255",
         "regions": [
           "nyc"
         ]
@@ -35729,10 +35277,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Or",
-          "paper": "#e8802c"
-        },
+        "colors": "#e8802c",
         "regions": [
           "nyc",
           "xoc"
@@ -35772,10 +35317,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@P",
-          "paper": "#d98d96"
-        },
+        "colors": "#d98d96",
         "regions": [
           "nyc",
           "xoc"
@@ -35819,10 +35361,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@B",
-          "paper": "#8c5530"
-        },
+        "colors": "#8c5530",
         "regions": [
           "sued",
           "jp",
@@ -35867,10 +35406,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Metall",
-          "paper": "#a9b4b4"
-        },
+        "colors": "#a9b4b4",
         "regions": [
           "sued",
           "is",
@@ -35916,10 +35452,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@C",
-          "paper": "#f2e4c2"
-        },
+        "colors": "#f2e4c2",
         "regions": [
           "sued",
           "is",
@@ -35965,10 +35498,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@B.l",
-          "paper": "#a98064"
-        },
+        "colors": "#a98064",
         "regions": [
           "jp"
         ]
@@ -36011,10 +35541,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Metall.d",
-          "paper": "#848c8c"
-        },
+        "colors": "#848c8c",
         "regions": [
           "xoc"
         ]
@@ -36057,10 +35584,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Wein.l",
-          "paper": "#aa5774"
-        },
+        "colors": "#aa5774",
         "regions": [
           "sued",
           "lig",
@@ -36105,10 +35629,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@LaubD",
-          "paper": "#2e6b22"
-        },
+        "colors": "#2e6b22",
         "regions": [
           "sued",
           "is",
@@ -36154,10 +35675,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Y",
-          "paper": "#e8ad2e"
-        },
+        "colors": "#e8ad2e",
         "regions": [
           "sued",
           "is",
@@ -36199,10 +35717,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@P",
-          "paper": "#d98d96"
-        },
+        "colors": "#d98d96",
         "regions": [
           "nyc"
         ]
@@ -36245,10 +35760,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Laub",
-          "paper": "#3d7f2e"
-        },
+        "colors": "#3d7f2e",
         "regions": [
           "wid"
         ]
@@ -36291,10 +35803,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@LaubD",
-          "paper": "#2e6b22"
-        },
+        "colors": "#2e6b22",
         "regions": [
           "wid"
         ]
@@ -36337,10 +35846,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Or",
-          "paper": "#e8802c"
-        },
+        "colors": "#e8802c",
         "regions": [
           "wid"
         ]
@@ -36383,10 +35889,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@R.d",
-          "paper": "#b11e16"
-        },
+        "colors": "#b11e16",
         "regions": [
           "wid"
         ]
@@ -36429,10 +35932,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@LaubL",
-          "paper": "#6aa443"
-        },
+        "colors": "#6aa443",
         "regions": [
           "wid"
         ]
@@ -36475,10 +35975,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Y.d",
-          "paper": "#b58724"
-        },
+        "colors": "#b58724",
         "regions": [
           "wid"
         ]
@@ -36521,10 +36018,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@LaubJung",
-          "paper": "#8fc255"
-        },
+        "colors": "#8fc255",
         "regions": [
           "wid"
         ]
@@ -36567,10 +36061,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@LaubL",
-          "paper": "#6aa443"
-        },
+        "colors": "#6aa443",
         "regions": [
           "xoc"
         ]
@@ -36613,10 +36104,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@R.d",
-          "paper": "#b11e16"
-        },
+        "colors": "#b11e16",
         "regions": [
           "xoc"
         ]
@@ -36659,10 +36147,7 @@
             "plausibel"
           ]
         ],
-        "colors": {
-          "classic": "@Bu.l",
-          "paper": "#6e8cb1"
-        },
+        "colors": "#6e8cb1",
         "regions": [
           "xoc"
         ]
@@ -36705,10 +36190,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@LaubJung",
-          "paper": "#8fc255"
-        },
+        "colors": "#8fc255",
         "regions": [
           "xoc"
         ]
@@ -36751,10 +36233,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Laub",
-          "paper": "#3d7f2e"
-        },
+        "colors": "#3d7f2e",
         "regions": [
           "xoc"
         ]
@@ -36797,10 +36276,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@LaubJung",
-          "paper": "#8fc255"
-        },
+        "colors": "#8fc255",
         "regions": [
           "xoc"
         ]
@@ -36839,10 +36315,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@R",
-          "paper": "#e3261c"
-        },
+        "colors": "#e3261c",
         "regions": [
           "xoc"
         ]
@@ -36881,10 +36354,7 @@
             "belegt"
           ]
         ],
-        "colors": {
-          "classic": "@Or",
-          "paper": "#e8802c"
-        },
+        "colors": "#e8802c",
         "regions": [
           "xoc"
         ]
@@ -36898,26 +36368,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@K",
-            "back": "@K",
-            "belly": "@K",
-            "head": "@K",
-            "beak": "@Weiss",
-            "wing": "@K",
-            "bar": "@Weiss",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#1c1716",
-            "back": "#1c1716",
-            "belly": "#1c1716",
-            "head": "#1c1716",
-            "beak": "#ffffff",
-            "wing": "#1c1716",
-            "bar": "#ffffff",
-            "tail": "#1c1716"
-          }
+          "body": "#1c1716",
+          "back": "#1c1716",
+          "belly": "#1c1716",
+          "head": "#1c1716",
+          "beak": "#ffffff",
+          "wing": "#1c1716",
+          "bar": "#ffffff",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "wid": {
@@ -36950,24 +36408,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#2c2926",
-            "back": "#252220",
-            "belly": "#36312d",
-            "head": "#2c2926",
-            "beak": "#efa21b",
-            "ring": "#efa21b",
-            "tail": "#1f1d1b"
-          },
-          "paper": {
-            "body": "#1c1716",
-            "back": "#1c1716",
-            "belly": "#1c1716",
-            "head": "#1c1716",
-            "beak": "#e8ad2e",
-            "ring": "#e8ad2e",
-            "tail": "#1c1716"
-          }
+          "body": "#1c1716",
+          "back": "#1c1716",
+          "belly": "#1c1716",
+          "head": "#1c1716",
+          "beak": "#e8ad2e",
+          "ring": "#e8ad2e",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "sued": {
@@ -37072,28 +36519,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@K",
-            "back": "@K",
-            "belly": "@Weiss",
-            "head": "@K",
-            "beak": "@Or",
-            "leg": "@P",
-            "wing": "@K",
-            "bar": "@Weiss",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#1c1716",
-            "back": "#1c1716",
-            "belly": "#ffffff",
-            "head": "#1c1716",
-            "beak": "#e8802c",
-            "leg": "#d98d96",
-            "wing": "#1c1716",
-            "bar": "#ffffff",
-            "tail": "#1c1716"
-          }
+          "body": "#1c1716",
+          "back": "#1c1716",
+          "belly": "#ffffff",
+          "head": "#1c1716",
+          "beak": "#e8802c",
+          "leg": "#d98d96",
+          "wing": "#1c1716",
+          "bar": "#ffffff",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "is": {
@@ -37126,26 +36560,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Metall",
-            "back": "@Metall",
-            "belly": "@Weiss",
-            "head": "@Weiss",
-            "cap": "@K",
-            "neck": "@K",
-            "beak": "@K",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#a9b4b4",
-            "back": "#a9b4b4",
-            "belly": "#ffffff",
-            "head": "#ffffff",
-            "cap": "#1c1716",
-            "neck": "#1c1716",
-            "beak": "#1c1716",
-            "tail": "#1c1716"
-          }
+          "body": "#a9b4b4",
+          "back": "#a9b4b4",
+          "belly": "#ffffff",
+          "head": "#ffffff",
+          "cap": "#1c1716",
+          "neck": "#1c1716",
+          "beak": "#1c1716",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "is": {
@@ -37178,26 +36600,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@B",
-            "back": "@B.d",
-            "belly": "@C.l",
-            "head": "@B",
-            "cap": "@K.l",
-            "eye": "@Y.l",
-            "beak": "@HolzL",
-            "tail": "@Or.d"
-          },
-          "paper": {
-            "body": "#8c5530",
-            "back": "#6d4225",
-            "belly": "#f5ebd1",
-            "head": "#8c5530",
-            "cap": "#555150",
-            "eye": "#eec262",
-            "beak": "#e3bd8a",
-            "tail": "#b56422"
-          }
+          "body": "#8c5530",
+          "back": "#6d4225",
+          "belly": "#f5ebd1",
+          "head": "#8c5530",
+          "cap": "#555150",
+          "eye": "#eec262",
+          "beak": "#e3bd8a",
+          "tail": "#b56422"
         },
         "inRegions": {
           "is": {
@@ -37230,26 +36640,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#e89a4a",
-            "back": "#3a3028",
-            "belly": "#f3ece0",
-            "head": "#2a2420",
-            "beak": "#e8c46a",
-            "wing": "#2a2420",
-            "bar": "#e89a4a",
-            "tail": "#2a2420"
-          },
-          "paper": {
-            "body": "#eea061",
-            "back": "#1c1716",
-            "belly": "#dbd4c7",
-            "head": "#1c1716",
-            "beak": "#eec262",
-            "wing": "#1c1716",
-            "bar": "#eea061",
-            "tail": "#1c1716"
-          }
+          "body": "#eea061",
+          "back": "#1c1716",
+          "belly": "#dbd4c7",
+          "head": "#1c1716",
+          "beak": "#eec262",
+          "wing": "#1c1716",
+          "bar": "#eea061",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "sued": {
@@ -37324,26 +36722,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@LaubL",
-            "back": "@LaubL",
-            "belly": "@Or.d",
-            "breast": "@LaubL",
-            "head": "@LaubL",
-            "beak": "@K",
-            "wing": "@Or.d",
-            "tail": "@Or.d"
-          },
-          "paper": {
-            "body": "#6aa443",
-            "back": "#6aa443",
-            "belly": "#b56422",
-            "breast": "#6aa443",
-            "head": "#6aa443",
-            "beak": "#1c1716",
-            "wing": "#b56422",
-            "tail": "#b56422"
-          }
+          "body": "#6aa443",
+          "back": "#6aa443",
+          "belly": "#b56422",
+          "breast": "#6aa443",
+          "head": "#6aa443",
+          "beak": "#1c1716",
+          "wing": "#b56422",
+          "tail": "#b56422"
         },
         "inRegions": {
           "xoc": {
@@ -37376,24 +36762,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@B",
-            "back": "@B.d",
-            "belly": "@C",
-            "head": "@B",
-            "beak": "@Metall.l",
-            "leg": "@MetallD",
-            "tail": "@B.d"
-          },
-          "paper": {
-            "body": "#8c5530",
-            "back": "#6d4225",
-            "belly": "#f2e4c2",
-            "head": "#8c5530",
-            "beak": "#bfc7c7",
-            "leg": "#6f7a7c",
-            "tail": "#6d4225"
-          }
+          "body": "#8c5530",
+          "back": "#6d4225",
+          "belly": "#f2e4c2",
+          "head": "#8c5530",
+          "beak": "#bfc7c7",
+          "leg": "#6f7a7c",
+          "tail": "#6d4225"
         },
         "inRegions": {
           "xoc": {
@@ -37426,26 +36801,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@B.l",
-            "back": "@B",
-            "belly": "@C.l",
-            "breast": "@R.l",
-            "head": "@B.l",
-            "cap": "@R",
-            "beak": "@Y",
-            "tail": "@B.d"
-          },
-          "paper": {
-            "body": "#a98064",
-            "back": "#8c5530",
-            "belly": "#f5ebd1",
-            "breast": "#ea5c55",
-            "head": "#a98064",
-            "cap": "#e3261c",
-            "beak": "#e8ad2e",
-            "tail": "#6d4225"
-          }
+          "body": "#a98064",
+          "back": "#8c5530",
+          "belly": "#f5ebd1",
+          "breast": "#ea5c55",
+          "head": "#a98064",
+          "cap": "#e3261c",
+          "beak": "#e8ad2e",
+          "tail": "#6d4225"
         },
         "inRegions": {
           "is": {
@@ -37478,24 +36841,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@MetallD",
-            "back": "@MetallD",
-            "belly": "@K.l",
-            "head": "@K",
-            "beak": "@Weiss",
-            "leg": "@LaubL",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#6f7a7c",
-            "back": "#6f7a7c",
-            "belly": "#555150",
-            "head": "#1c1716",
-            "beak": "#ffffff",
-            "leg": "#6aa443",
-            "tail": "#1c1716"
-          }
+          "body": "#6f7a7c",
+          "back": "#6f7a7c",
+          "belly": "#555150",
+          "head": "#1c1716",
+          "beak": "#ffffff",
+          "leg": "#6aa443",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "xoc": {
@@ -37528,28 +36880,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Bu",
-            "back": "@Bu",
-            "belly": "@Weiss",
-            "head": "@Bu",
-            "neck": "@K",
-            "beak": "@K",
-            "wing": "@Bu.d",
-            "bar": "@Weiss",
-            "tail": "@Bu.d"
-          },
-          "paper": {
-            "body": "#3d6597",
-            "back": "#3d6597",
-            "belly": "#ffffff",
-            "head": "#3d6597",
-            "neck": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#304f76",
-            "bar": "#ffffff",
-            "tail": "#304f76"
-          }
+          "body": "#3d6597",
+          "back": "#3d6597",
+          "belly": "#ffffff",
+          "head": "#3d6597",
+          "neck": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#304f76",
+          "bar": "#ffffff",
+          "tail": "#304f76"
         },
         "inRegions": {
           "nyc": {
@@ -37582,30 +36921,16 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#9ab56a",
-            "back": "#8aa860",
-            "belly": "#f1d33a",
-            "head": "#f6f6f0",
-            "cap": "#3b7fd0",
-            "eye": "#1f3355",
-            "beak": "#2a2622",
-            "wing": "#4f86c8",
-            "bar": "#f6f6f0",
-            "tail": "#4f86c8"
-          },
-          "paper": {
-            "body": "#a7b370",
-            "back": "#6e9f62",
-            "belly": "#e8ad2e",
-            "head": "#ffffff",
-            "cap": "#3d6597",
-            "eye": "#304f76",
-            "beak": "#1c1716",
-            "wing": "#3d6597",
-            "bar": "#ffffff",
-            "tail": "#3d6597"
-          }
+          "body": "#a7b370",
+          "back": "#6e9f62",
+          "belly": "#e8ad2e",
+          "head": "#ffffff",
+          "cap": "#3d6597",
+          "eye": "#304f76",
+          "beak": "#1c1716",
+          "wing": "#3d6597",
+          "bar": "#ffffff",
+          "tail": "#3d6597"
         },
         "inRegions": {
           "sued": {
@@ -37680,26 +37005,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Wein.d",
-            "back": "@Teal.d",
-            "belly": "@Wein.d",
-            "head": "@Wein.d",
-            "beak": "@MetallD",
-            "wing": "@Teal.d",
-            "leg": "@MetallD",
-            "tail": "@Teal.d"
-          },
-          "paper": {
-            "body": "#6f1836",
-            "back": "#3a7069",
-            "belly": "#6f1836",
-            "head": "#6f1836",
-            "beak": "#6f7a7c",
-            "wing": "#3a7069",
-            "leg": "#6f7a7c",
-            "tail": "#3a7069"
-          }
+          "body": "#6f1836",
+          "back": "#3a7069",
+          "belly": "#6f1836",
+          "head": "#6f1836",
+          "beak": "#6f7a7c",
+          "wing": "#3a7069",
+          "leg": "#6f7a7c",
+          "tail": "#3a7069"
         },
         "inRegions": {
           "xoc": {
@@ -37732,30 +37045,16 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#c78a72",
-            "back": "#7a6a52",
-            "belly": "#ddb09a",
-            "head": "#c78a72",
-            "cap": "#6f86a3",
-            "beak": "#9aa4a8",
-            "wing": "#3a3a36",
-            "bar": "#f3f1ea",
-            "bar2": "#f3f1ea",
-            "tail": "#3a3a36"
-          },
-          "paper": {
-            "body": "#dc9670",
-            "back": "#555150",
-            "belly": "#d7b088",
-            "head": "#dc9670",
-            "cap": "#6e8cb1",
-            "beak": "#a9b4b4",
-            "wing": "#555150",
-            "bar": "#dbd4c7",
-            "bar2": "#dbd4c7",
-            "tail": "#555150"
-          }
+          "body": "#dc9670",
+          "back": "#555150",
+          "belly": "#d7b088",
+          "head": "#dc9670",
+          "cap": "#6e8cb1",
+          "beak": "#a9b4b4",
+          "wing": "#555150",
+          "bar": "#dbd4c7",
+          "bar2": "#dbd4c7",
+          "tail": "#555150"
         },
         "inRegions": {
           "sued": {
@@ -37788,28 +37087,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Or.d",
-            "back": "@Or.d",
-            "belly": "@C",
-            "head": "@Bu",
-            "cap": "@Or.d",
-            "beak": "@K",
-            "wing": "@Bu.d",
-            "leg": "@Y",
-            "tail": "@Or.d"
-          },
-          "paper": {
-            "body": "#b56422",
-            "back": "#b56422",
-            "belly": "#f2e4c2",
-            "head": "#3d6597",
-            "cap": "#b56422",
-            "beak": "#1c1716",
-            "wing": "#304f76",
-            "leg": "#e8ad2e",
-            "tail": "#b56422"
-          }
+          "body": "#b56422",
+          "back": "#b56422",
+          "belly": "#f2e4c2",
+          "head": "#3d6597",
+          "cap": "#b56422",
+          "beak": "#1c1716",
+          "wing": "#304f76",
+          "leg": "#e8ad2e",
+          "tail": "#b56422"
         },
         "inRegions": {
           "nyc": {
@@ -37863,24 +37149,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Or.d",
-            "back": "@B",
-            "belly": "@HolzL",
-            "head": "@B",
-            "face": "@Weiss",
-            "beak": "@MetallD",
-            "tail": "@B"
-          },
-          "paper": {
-            "body": "#b56422",
-            "back": "#8c5530",
-            "belly": "#e3bd8a",
-            "head": "#8c5530",
-            "face": "#ffffff",
-            "beak": "#6f7a7c",
-            "tail": "#8c5530"
-          }
+          "body": "#b56422",
+          "back": "#8c5530",
+          "belly": "#e3bd8a",
+          "head": "#8c5530",
+          "face": "#ffffff",
+          "beak": "#6f7a7c",
+          "tail": "#8c5530"
         },
         "inRegions": {
           "nyc": {
@@ -37913,26 +37188,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Metall",
-            "back": "@LaubL.d",
-            "belly": "@Y",
-            "breast": "@Metall",
-            "head": "@Metall",
-            "beak": "@K",
-            "wing": "@B",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#a9b4b4",
-            "back": "#538034",
-            "belly": "#e8ad2e",
-            "breast": "#a9b4b4",
-            "head": "#a9b4b4",
-            "beak": "#1c1716",
-            "wing": "#8c5530",
-            "tail": "#1c1716"
-          }
+          "body": "#a9b4b4",
+          "back": "#538034",
+          "belly": "#e8ad2e",
+          "breast": "#a9b4b4",
+          "head": "#a9b4b4",
+          "beak": "#1c1716",
+          "wing": "#8c5530",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "xoc": {
@@ -37965,24 +37228,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@K",
-            "back": "@K.l",
-            "belly": "@K",
-            "head": "@Bu.d",
-            "eye": "@Y",
-            "beak": "@K",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#1c1716",
-            "back": "#555150",
-            "belly": "#1c1716",
-            "head": "#304f76",
-            "eye": "#e8ad2e",
-            "beak": "#1c1716",
-            "tail": "#1c1716"
-          }
+          "body": "#1c1716",
+          "back": "#555150",
+          "belly": "#1c1716",
+          "head": "#304f76",
+          "eye": "#e8ad2e",
+          "beak": "#1c1716",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "xoc": {
@@ -38018,26 +37270,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Y",
-            "back": "@LaubL",
-            "belly": "@Y",
-            "head": "@Y",
-            "mask": "@K",
-            "eye": "@R",
-            "beak": "@K",
-            "tail": "@LaubL"
-          },
-          "paper": {
-            "body": "#e8ad2e",
-            "back": "#6aa443",
-            "belly": "#e8ad2e",
-            "head": "#e8ad2e",
-            "mask": "#1c1716",
-            "eye": "#e3261c",
-            "beak": "#1c1716",
-            "tail": "#6aa443"
-          }
+          "body": "#e8ad2e",
+          "back": "#6aa443",
+          "belly": "#e8ad2e",
+          "head": "#e8ad2e",
+          "mask": "#1c1716",
+          "eye": "#e3261c",
+          "beak": "#1c1716",
+          "tail": "#6aa443"
         },
         "inRegions": {
           "wid": {
@@ -38072,30 +37312,16 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Weiss",
-            "back": "@K",
-            "belly": "@Weiss",
-            "head": "@K",
-            "cap": "@R",
-            "face": "@Weiss",
-            "beak": "@K",
-            "wing": "@K",
-            "bar": "@Weiss",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#ffffff",
-            "back": "#1c1716",
-            "belly": "#ffffff",
-            "head": "#1c1716",
-            "cap": "#e3261c",
-            "face": "#ffffff",
-            "beak": "#1c1716",
-            "wing": "#1c1716",
-            "bar": "#ffffff",
-            "tail": "#1c1716"
-          }
+          "body": "#ffffff",
+          "back": "#1c1716",
+          "belly": "#ffffff",
+          "head": "#1c1716",
+          "cap": "#e3261c",
+          "face": "#ffffff",
+          "beak": "#1c1716",
+          "wing": "#1c1716",
+          "bar": "#ffffff",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "nyc": {
@@ -38128,26 +37354,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#16181c",
-            "back": "#16181c",
-            "belly": "#f5f5f2",
-            "head": "#16181c",
-            "beak": "#16181c",
-            "wing": "#22303f",
-            "bar": "#f5f5f2",
-            "tail": "#1d2a3a"
-          },
-          "paper": {
-            "body": "#1c1716",
-            "back": "#1c1716",
-            "belly": "#ffffff",
-            "head": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#161211",
-            "bar": "#ffffff",
-            "tail": "#161211"
-          }
+          "body": "#1c1716",
+          "back": "#1c1716",
+          "belly": "#ffffff",
+          "head": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#161211",
+          "bar": "#ffffff",
+          "tail": "#161211"
         },
         "inRegions": {
           "sued": {
@@ -38222,34 +37436,18 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#8a6a4a",
-            "back": "#7a5a3c",
-            "belly": "#d8d0c0",
-            "head": "#8a4a2a",
-            "cap": "#8a4a2a",
-            "cheek": "#f1ede4",
-            "dot": "#1d1b19",
-            "bib": "#232120",
-            "beak": "#2e2a26",
-            "wing": "#7b5636",
-            "bar": "#efe9dc",
-            "tail": "#6a4e34"
-          },
-          "paper": {
-            "body": "#9d744b",
-            "back": "#6d4225",
-            "belly": "#dbd4c7",
-            "head": "#8c5530",
-            "cap": "#8c5530",
-            "cheek": "#dbd4c7",
-            "dot": "#1c1716",
-            "bib": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#8c5530",
-            "bar": "#dbd4c7",
-            "tail": "#6d4225"
-          }
+          "body": "#9d744b",
+          "back": "#6d4225",
+          "belly": "#dbd4c7",
+          "head": "#8c5530",
+          "cap": "#8c5530",
+          "cheek": "#dbd4c7",
+          "dot": "#1c1716",
+          "bib": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#8c5530",
+          "bar": "#dbd4c7",
+          "tail": "#6d4225"
         },
         "inRegions": {
           "sued": {
@@ -38303,28 +37501,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#f2f2ee",
-            "back": "#b4bcc2",
-            "belly": "#ffffff",
-            "head": "#f5f5f2",
-            "beak": "#e8c436",
-            "wing": "#a8b2ba",
-            "bar": "#2b2e33",
-            "tail": "#f2f2ee",
-            "leg": "#d9b54a"
-          },
-          "paper": {
-            "body": "#ffffff",
-            "back": "#9a9690",
-            "belly": "#ffffff",
-            "head": "#ffffff",
-            "beak": "#e8ad2e",
-            "wing": "#848c8c",
-            "bar": "#1c1716",
-            "tail": "#ffffff",
-            "leg": "#b58724"
-          }
+          "body": "#ffffff",
+          "back": "#9a9690",
+          "belly": "#ffffff",
+          "head": "#ffffff",
+          "beak": "#e8ad2e",
+          "wing": "#848c8c",
+          "bar": "#1c1716",
+          "tail": "#ffffff",
+          "leg": "#b58724"
         },
         "inRegions": {
           "lig": {
@@ -38357,28 +37542,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#d8706e",
-            "back": "#8a8f98",
-            "belly": "#e07a6e",
-            "head": "#d8706e",
-            "cap": "#151515",
-            "beak": "#151515",
-            "wing": "#1c1c1c",
-            "bar": "#d8d8d8",
-            "tail": "#1c1c1c"
-          },
-          "paper": {
-            "body": "#d98d96",
-            "back": "#848c8c",
-            "belly": "#ea5c55",
-            "head": "#d98d96",
-            "cap": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#1c1716",
-            "bar": "#bfc7c7",
-            "tail": "#1c1716"
-          }
+          "body": "#d98d96",
+          "back": "#848c8c",
+          "belly": "#ea5c55",
+          "head": "#d98d96",
+          "cap": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#1c1716",
+          "bar": "#bfc7c7",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "sued": {
@@ -38436,24 +37608,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Teal.d",
-            "back": "@Teal.d",
-            "belly": "@Or.d",
-            "head": "@Teal.d",
-            "beak": "@K",
-            "wing": "@Bu.d",
-            "tail": "@Teal.d"
-          },
-          "paper": {
-            "body": "#3a7069",
-            "back": "#3a7069",
-            "belly": "#b56422",
-            "head": "#3a7069",
-            "beak": "#1c1716",
-            "wing": "#304f76",
-            "tail": "#3a7069"
-          }
+          "body": "#3a7069",
+          "back": "#3a7069",
+          "belly": "#b56422",
+          "head": "#3a7069",
+          "beak": "#1c1716",
+          "wing": "#304f76",
+          "tail": "#3a7069"
         },
         "inRegions": {
           "wid": {
@@ -38489,26 +37650,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Oliv.l",
-            "back": "@Oliv",
-            "belly": "@C",
-            "head": "@Oliv.l",
-            "cap": "@Y",
-            "beak": "@K",
-            "bar": "@C.l",
-            "tail": "@Oliv.d"
-          },
-          "paper": {
-            "body": "#a7b370",
-            "back": "#8a9a40",
-            "belly": "#f2e4c2",
-            "head": "#a7b370",
-            "cap": "#e8ad2e",
-            "beak": "#1c1716",
-            "bar": "#f5ebd1",
-            "tail": "#6c7832"
-          }
+          "body": "#a7b370",
+          "back": "#8a9a40",
+          "belly": "#f2e4c2",
+          "head": "#a7b370",
+          "cap": "#e8ad2e",
+          "beak": "#1c1716",
+          "bar": "#f5ebd1",
+          "tail": "#6c7832"
         },
         "inRegions": {
           "is": {
@@ -38541,28 +37690,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@K.l",
-            "back": "@Y.d",
-            "belly": "@K.l",
-            "head": "@Y.d",
-            "face": "@K.l",
-            "eye": "@Weiss",
-            "beak": "@K",
-            "leg": "@K",
-            "tail": "@HolzL"
-          },
-          "paper": {
-            "body": "#555150",
-            "back": "#b58724",
-            "belly": "#555150",
-            "head": "#b58724",
-            "face": "#555150",
-            "eye": "#ffffff",
-            "beak": "#1c1716",
-            "leg": "#1c1716",
-            "tail": "#e3bd8a"
-          }
+          "body": "#555150",
+          "back": "#b58724",
+          "belly": "#555150",
+          "head": "#b58724",
+          "face": "#555150",
+          "eye": "#ffffff",
+          "beak": "#1c1716",
+          "leg": "#1c1716",
+          "tail": "#e3bd8a"
         },
         "inRegions": {
           "is": {
@@ -38595,28 +37731,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@HolzL",
-            "back": "@B",
-            "belly": "@C",
-            "head": "@HolzL",
-            "cap": "@Metall",
-            "neck": "@R",
-            "beak": "@K",
-            "wing": "@Y.d",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#e3bd8a",
-            "back": "#8c5530",
-            "belly": "#f2e4c2",
-            "head": "#e3bd8a",
-            "cap": "#a9b4b4",
-            "neck": "#e3261c",
-            "beak": "#1c1716",
-            "wing": "#b58724",
-            "tail": "#1c1716"
-          }
+          "body": "#e3bd8a",
+          "back": "#8c5530",
+          "belly": "#f2e4c2",
+          "head": "#e3bd8a",
+          "cap": "#a9b4b4",
+          "neck": "#e3261c",
+          "beak": "#1c1716",
+          "wing": "#b58724",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "nyc": {
@@ -38649,24 +37772,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Y",
-            "back": "@B.d",
-            "belly": "@Y",
-            "head": "@Y",
-            "beak": "@K",
-            "wing": "@B.d",
-            "tail": "@B.d"
-          },
-          "paper": {
-            "body": "#e8ad2e",
-            "back": "#6d4225",
-            "belly": "#e8ad2e",
-            "head": "#e8ad2e",
-            "beak": "#1c1716",
-            "wing": "#6d4225",
-            "tail": "#6d4225"
-          }
+          "body": "#e8ad2e",
+          "back": "#6d4225",
+          "belly": "#e8ad2e",
+          "head": "#e8ad2e",
+          "beak": "#1c1716",
+          "wing": "#6d4225",
+          "tail": "#6d4225"
         },
         "inRegions": {
           "wid": {
@@ -38699,28 +37811,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Y",
-            "back": "@Y",
-            "belly": "@Y.l",
-            "head": "@Y",
-            "cap": "@K",
-            "beak": "@Or",
-            "wing": "@K",
-            "bar": "@Weiss",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#e8ad2e",
-            "back": "#e8ad2e",
-            "belly": "#eec262",
-            "head": "#e8ad2e",
-            "cap": "#1c1716",
-            "beak": "#e8802c",
-            "wing": "#1c1716",
-            "bar": "#ffffff",
-            "tail": "#1c1716"
-          }
+          "body": "#e8ad2e",
+          "back": "#e8ad2e",
+          "belly": "#eec262",
+          "head": "#e8ad2e",
+          "cap": "#1c1716",
+          "beak": "#e8802c",
+          "wing": "#1c1716",
+          "bar": "#ffffff",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "nyc": {
@@ -38753,24 +37852,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@K",
-            "back": "@K.l",
-            "belly": "@K",
-            "head": "@Teal.d",
-            "eye": "@Y",
-            "beak": "@K",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#1c1716",
-            "back": "#555150",
-            "belly": "#1c1716",
-            "head": "#3a7069",
-            "eye": "#e8ad2e",
-            "beak": "#1c1716",
-            "tail": "#1c1716"
-          }
+          "body": "#1c1716",
+          "back": "#555150",
+          "belly": "#1c1716",
+          "head": "#3a7069",
+          "eye": "#e8ad2e",
+          "beak": "#1c1716",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "nyc": {
@@ -38803,24 +37891,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@SteinD",
-            "back": "@SteinD",
-            "belly": "@Stein.l",
-            "head": "@SteinD",
-            "beak": "@Or",
-            "leg": "@P",
-            "tail": "@Weiss"
-          },
-          "paper": {
-            "body": "#a39d90",
-            "back": "#a39d90",
-            "belly": "#dbd4c7",
-            "head": "#a39d90",
-            "beak": "#e8802c",
-            "leg": "#d98d96",
-            "tail": "#ffffff"
-          }
+          "body": "#a39d90",
+          "back": "#a39d90",
+          "belly": "#dbd4c7",
+          "head": "#a39d90",
+          "beak": "#e8802c",
+          "leg": "#d98d96",
+          "tail": "#ffffff"
         },
         "inRegions": {
           "is": {
@@ -38853,30 +37930,16 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#3c9aa0",
-            "back": "#c96f32",
-            "belly": "#56b5b0",
-            "head": "#9e4e2a",
-            "cap": "#c9a632",
-            "cheek": "#f2d34a",
-            "eye": "#18181a",
-            "beak": "#1c1c20",
-            "wing": "#3f8a78",
-            "tail": "#337a6c"
-          },
-          "paper": {
-            "body": "#4a8f87",
-            "back": "#b56422",
-            "belly": "#77aba5",
-            "head": "#8c5530",
-            "cap": "#e8ad2e",
-            "cheek": "#eec262",
-            "eye": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#4a8f87",
-            "tail": "#3a7069"
-          }
+          "body": "#4a8f87",
+          "back": "#b56422",
+          "belly": "#77aba5",
+          "head": "#8c5530",
+          "cap": "#e8ad2e",
+          "cheek": "#eec262",
+          "eye": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#4a8f87",
+          "tail": "#3a7069"
         },
         "inRegions": {
           "lig": {
@@ -38909,26 +37972,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#8aa040",
-            "back": "#7a8f3a",
-            "belly": "#b5c25a",
-            "head": "#8aa040",
-            "beak": "#d8b8a0",
-            "wing": "#6a7a3a",
-            "bar": "#f0d630",
-            "tail": "#5a6a34"
-          },
-          "paper": {
-            "body": "#8a9a40",
-            "back": "#8a9a40",
-            "belly": "#8fc255",
-            "head": "#8a9a40",
-            "beak": "#cfc6b4",
-            "wing": "#6c7832",
-            "bar": "#e8ad2e",
-            "tail": "#6c7832"
-          }
+          "body": "#8a9a40",
+          "back": "#8a9a40",
+          "belly": "#8fc255",
+          "head": "#8a9a40",
+          "beak": "#cfc6b4",
+          "wing": "#6c7832",
+          "bar": "#e8ad2e",
+          "tail": "#6c7832"
         },
         "inRegions": {
           "sued": {
@@ -39003,28 +38054,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Wein.l",
-            "back": "@Teal.d",
-            "belly": "@C",
-            "head": "@Wein.l",
-            "cap": "@Teal.d",
-            "beak": "@K",
-            "wing": "@Teal.d",
-            "leg": "@Y",
-            "tail": "@Teal.d"
-          },
-          "paper": {
-            "body": "#aa5774",
-            "back": "#3a7069",
-            "belly": "#f2e4c2",
-            "head": "#aa5774",
-            "cap": "#3a7069",
-            "beak": "#1c1716",
-            "wing": "#3a7069",
-            "leg": "#e8ad2e",
-            "tail": "#3a7069"
-          }
+          "body": "#aa5774",
+          "back": "#3a7069",
+          "belly": "#f2e4c2",
+          "head": "#aa5774",
+          "cap": "#3a7069",
+          "beak": "#1c1716",
+          "wing": "#3a7069",
+          "leg": "#e8ad2e",
+          "tail": "#3a7069"
         },
         "inRegions": {
           "xoc": {
@@ -39057,34 +38095,18 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#dba074",
-            "back": "#b8784e",
-            "belly": "#f0c49b",
-            "head": "#dba074",
-            "bib": "#1c1716",
-            "beak": "#2b2422",
-            "wing": "#1c1716",
-            "bar": "#3d6597",
-            "bar2": "#e8ecee",
-            "tail": "#1c1716",
-            "vent": "#e8ecee",
-            "leg": "#b8784e"
-          },
-          "paper": {
-            "body": "#dc9670",
-            "back": "#dc9670",
-            "belly": "#d7b088",
-            "head": "#dc9670",
-            "bib": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#1c1716",
-            "bar": "#3d6597",
-            "bar2": "#ffffff",
-            "tail": "#1c1716",
-            "vent": "#ffffff",
-            "leg": "#9d744b"
-          }
+          "body": "#dc9670",
+          "back": "#dc9670",
+          "belly": "#d7b088",
+          "head": "#dc9670",
+          "bib": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#1c1716",
+          "bar": "#3d6597",
+          "bar2": "#ffffff",
+          "tail": "#1c1716",
+          "vent": "#ffffff",
+          "leg": "#9d744b"
         },
         "inRegions": {
           "sued": {
@@ -39117,26 +38139,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#1a1a1e",
-            "back": "#151518",
-            "belly": "#202026",
-            "head": "#18181c",
-            "beak": "#0f0f12",
-            "wing": "#22222a",
-            "tail": "#141418",
-            "leg": "#17171a"
-          },
-          "paper": {
-            "body": "#1c1716",
-            "back": "#1c1716",
-            "belly": "#161211",
-            "head": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#161211",
-            "tail": "#1c1716",
-            "leg": "#1c1716"
-          }
+          "body": "#1c1716",
+          "back": "#1c1716",
+          "belly": "#161211",
+          "head": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#161211",
+          "tail": "#1c1716",
+          "leg": "#1c1716"
         },
         "inRegions": {
           "jp": {
@@ -39169,24 +38179,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@B.l",
-            "back": "@B",
-            "belly": "@C",
-            "breast": "@R.l",
-            "head": "@R",
-            "beak": "@HolzL",
-            "tail": "@B"
-          },
-          "paper": {
-            "body": "#a98064",
-            "back": "#8c5530",
-            "belly": "#f2e4c2",
-            "breast": "#ea5c55",
-            "head": "#e3261c",
-            "beak": "#e3bd8a",
-            "tail": "#8c5530"
-          }
+          "body": "#a98064",
+          "back": "#8c5530",
+          "belly": "#f2e4c2",
+          "breast": "#ea5c55",
+          "head": "#e3261c",
+          "beak": "#e3bd8a",
+          "tail": "#8c5530"
         },
         "inRegions": {
           "nyc": {
@@ -39240,28 +38239,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#7f848c",
-            "back": "#6f747c",
-            "belly": "#b9bcc2",
-            "head": "#8e929a",
-            "cheek": "#9c5c42",
-            "eye": "#1d1c1a",
-            "beak": "#262422",
-            "wing": "#656970",
-            "tail": "#585c62"
-          },
-          "paper": {
-            "body": "#9a9690",
-            "back": "#6f7a7c",
-            "belly": "#bfc7c7",
-            "head": "#b3b0ac",
-            "cheek": "#8c5530",
-            "eye": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#6f7a7c",
-            "tail": "#6f7a7c"
-          }
+          "body": "#9a9690",
+          "back": "#6f7a7c",
+          "belly": "#bfc7c7",
+          "head": "#b3b0ac",
+          "cheek": "#8c5530",
+          "eye": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#6f7a7c",
+          "tail": "#6f7a7c"
         },
         "inRegions": {
           "jp": {
@@ -39296,24 +38282,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Metall",
-            "back": "@Metall",
-            "belly": "@Weiss",
-            "breast": "@Weiss",
-            "head": "@Metall",
-            "beak": "@K",
-            "tail": "@Metall.d"
-          },
-          "paper": {
-            "body": "#a9b4b4",
-            "back": "#a9b4b4",
-            "belly": "#ffffff",
-            "breast": "#ffffff",
-            "head": "#a9b4b4",
-            "beak": "#1c1716",
-            "tail": "#848c8c"
-          }
+          "body": "#a9b4b4",
+          "back": "#a9b4b4",
+          "belly": "#ffffff",
+          "breast": "#ffffff",
+          "head": "#a9b4b4",
+          "beak": "#1c1716",
+          "tail": "#848c8c"
         },
         "inRegions": {
           "nyc": {
@@ -39348,32 +38323,17 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#8f6e4e",
-            "back": "#7d5c3e",
-            "belly": "#d8d2c6",
-            "head": "#823f2a",
-            "cap": "#823f2a",
-            "cheek": "#f4f1ea",
-            "bib": "#22201e",
-            "beak": "#332f2b",
-            "wing": "#7a5636",
-            "bar": "#efe9dc",
-            "tail": "#6a4e34"
-          },
-          "paper": {
-            "body": "#9d744b",
-            "back": "#6d4225",
-            "belly": "#dbd4c7",
-            "head": "#8c5530",
-            "cap": "#8c5530",
-            "cheek": "#ffffff",
-            "bib": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#8c5530",
-            "bar": "#dbd4c7",
-            "tail": "#6d4225"
-          }
+          "body": "#9d744b",
+          "back": "#6d4225",
+          "belly": "#dbd4c7",
+          "head": "#8c5530",
+          "cap": "#8c5530",
+          "cheek": "#ffffff",
+          "bib": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#8c5530",
+          "bar": "#dbd4c7",
+          "tail": "#6d4225"
         },
         "inRegions": {
           "lig": {
@@ -39406,22 +38366,12 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@MetallD",
-            "back": "@MetallD",
-            "belly": "@Weiss",
-            "head": "@MetallD",
-            "beak": "@P.l",
-            "tail": "@K.l"
-          },
-          "paper": {
-            "body": "#6f7a7c",
-            "back": "#6f7a7c",
-            "belly": "#ffffff",
-            "head": "#6f7a7c",
-            "beak": "#e3aab0",
-            "tail": "#555150"
-          }
+          "body": "#6f7a7c",
+          "back": "#6f7a7c",
+          "belly": "#ffffff",
+          "head": "#6f7a7c",
+          "beak": "#e3aab0",
+          "tail": "#555150"
         },
         "inRegions": {
           "nyc": {
@@ -39454,28 +38404,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Metall",
-            "back": "@Metall.d",
-            "belly": "@Metall.l",
-            "head": "@Weiss",
-            "cap": "@K",
-            "beak": "@Y",
-            "wing": "@Metall.d",
-            "leg": "@MetallD",
-            "tail": "@Metall.d"
-          },
-          "paper": {
-            "body": "#a9b4b4",
-            "back": "#848c8c",
-            "belly": "#bfc7c7",
-            "head": "#ffffff",
-            "cap": "#1c1716",
-            "beak": "#e8ad2e",
-            "wing": "#848c8c",
-            "leg": "#6f7a7c",
-            "tail": "#848c8c"
-          }
+          "body": "#a9b4b4",
+          "back": "#848c8c",
+          "belly": "#bfc7c7",
+          "head": "#ffffff",
+          "cap": "#1c1716",
+          "beak": "#e8ad2e",
+          "wing": "#848c8c",
+          "leg": "#6f7a7c",
+          "tail": "#848c8c"
         },
         "inRegions": {
           "xoc": {
@@ -39508,24 +38445,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@C",
-            "back": "@B",
-            "belly": "@Weiss",
-            "head": "@B",
-            "mask": "@K",
-            "beak": "@Or",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#f2e4c2",
-            "back": "#8c5530",
-            "belly": "#ffffff",
-            "head": "#8c5530",
-            "mask": "#1c1716",
-            "beak": "#e8802c",
-            "tail": "#1c1716"
-          }
+          "body": "#f2e4c2",
+          "back": "#8c5530",
+          "belly": "#ffffff",
+          "head": "#8c5530",
+          "mask": "#1c1716",
+          "beak": "#e8802c",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "wid": {
@@ -39558,26 +38484,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@R",
-            "back": "@R.d",
-            "belly": "@R",
-            "head": "@R",
-            "face": "@K",
-            "beak": "@Or",
-            "wing": "@R.d",
-            "tail": "@R.d"
-          },
-          "paper": {
-            "body": "#e3261c",
-            "back": "#b11e16",
-            "belly": "#e3261c",
-            "head": "#e3261c",
-            "face": "#1c1716",
-            "beak": "#e8802c",
-            "wing": "#b11e16",
-            "tail": "#b11e16"
-          }
+          "body": "#e3261c",
+          "back": "#b11e16",
+          "belly": "#e3261c",
+          "head": "#e3261c",
+          "face": "#1c1716",
+          "beak": "#e8802c",
+          "wing": "#b11e16",
+          "tail": "#b11e16"
         },
         "inRegions": {
           "nyc": {
@@ -39610,24 +38524,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@MetallD",
-            "back": "@MetallD",
-            "belly": "@Metall",
-            "head": "@MetallD",
-            "cap": "@K",
-            "beak": "@K",
-            "tail": "@K.l"
-          },
-          "paper": {
-            "body": "#6f7a7c",
-            "back": "#6f7a7c",
-            "belly": "#a9b4b4",
-            "head": "#6f7a7c",
-            "cap": "#1c1716",
-            "beak": "#1c1716",
-            "tail": "#555150"
-          }
+          "body": "#6f7a7c",
+          "back": "#6f7a7c",
+          "belly": "#a9b4b4",
+          "head": "#6f7a7c",
+          "cap": "#1c1716",
+          "beak": "#1c1716",
+          "tail": "#555150"
         },
         "inRegions": {
           "nyc": {
@@ -39660,30 +38563,16 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#232428",
-            "back": "#1d1e22",
-            "belly": "#f0b832",
-            "head": "#202124",
-            "breast": "#eb9624",
-            "bar": "#f5f2e6",
-            "eye": "#111",
-            "beak": "#1a1a1d",
-            "wing": "#1e1f22",
-            "tail": "#1a1a1d"
-          },
-          "paper": {
-            "body": "#1c1716",
-            "back": "#1c1716",
-            "belly": "#e8ad2e",
-            "head": "#1c1716",
-            "breast": "#e8802c",
-            "bar": "#ffffff",
-            "eye": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#1c1716",
-            "tail": "#1c1716"
-          }
+          "body": "#1c1716",
+          "back": "#1c1716",
+          "belly": "#e8ad2e",
+          "head": "#1c1716",
+          "breast": "#e8802c",
+          "bar": "#ffffff",
+          "eye": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#1c1716",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "jp": {
@@ -39716,28 +38605,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#7a848e",
-            "back": "#6e7882",
-            "belly": "#f0c832",
-            "head": "#7a848e",
-            "cheek": "#f2f0e8",
-            "beak": "#232426",
-            "wing": "#44464c",
-            "bar": "#f4f4f0",
-            "tail": "#282a2e"
-          },
-          "paper": {
-            "body": "#9a9690",
-            "back": "#6f7a7c",
-            "belly": "#e8ad2e",
-            "head": "#9a9690",
-            "cheek": "#ffffff",
-            "beak": "#1c1716",
-            "wing": "#555150",
-            "bar": "#ffffff",
-            "tail": "#1c1716"
-          }
+          "body": "#9a9690",
+          "back": "#6f7a7c",
+          "belly": "#e8ad2e",
+          "head": "#9a9690",
+          "cheek": "#ffffff",
+          "beak": "#1c1716",
+          "wing": "#555150",
+          "bar": "#ffffff",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "jp": {
@@ -39772,28 +38648,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#7d93a8",
-            "back": "#7590a8",
-            "belly": "#e3a36a",
-            "head": "#7d93a8",
-            "cheek": "#f3efe6",
-            "eye": "#151515",
-            "beak": "#2b2b2b",
-            "wing": "#7590a8",
-            "tail": "#6a8095"
-          },
-          "paper": {
-            "body": "#6e8cb1",
-            "back": "#6e8cb1",
-            "belly": "#d39761",
-            "head": "#6e8cb1",
-            "cheek": "#dbd4c7",
-            "eye": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#6e8cb1",
-            "tail": "#6e8cb1"
-          }
+          "body": "#6e8cb1",
+          "back": "#6e8cb1",
+          "belly": "#d39761",
+          "head": "#6e8cb1",
+          "cheek": "#dbd4c7",
+          "eye": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#6e8cb1",
+          "tail": "#6e8cb1"
         },
         "inRegions": {
           "sued": {
@@ -39868,26 +38731,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Laub",
-            "back": "@Laub",
-            "belly": "@Weiss",
-            "breast": "@R",
-            "head": "@Laub",
-            "beak": "@K",
-            "wing": "@MetallD",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#3d7f2e",
-            "back": "#3d7f2e",
-            "belly": "#ffffff",
-            "breast": "#e3261c",
-            "head": "#3d7f2e",
-            "beak": "#1c1716",
-            "wing": "#6f7a7c",
-            "tail": "#1c1716"
-          }
+          "body": "#3d7f2e",
+          "back": "#3d7f2e",
+          "belly": "#ffffff",
+          "breast": "#e3261c",
+          "head": "#3d7f2e",
+          "beak": "#1c1716",
+          "wing": "#6f7a7c",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "nyc": {
@@ -39920,24 +38771,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@K",
-            "back": "@K",
-            "belly": "@K",
-            "head": "@K",
-            "beak": "@K.d",
-            "wing": "@K.d",
-            "tail": "@K.d"
-          },
-          "paper": {
-            "body": "#1c1716",
-            "back": "#1c1716",
-            "belly": "#1c1716",
-            "head": "#1c1716",
-            "beak": "#161211",
-            "wing": "#161211",
-            "tail": "#161211"
-          }
+          "body": "#1c1716",
+          "back": "#1c1716",
+          "belly": "#1c1716",
+          "head": "#1c1716",
+          "beak": "#161211",
+          "wing": "#161211",
+          "tail": "#161211"
         },
         "inRegions": {
           "is": {
@@ -39970,26 +38810,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#1d1d21",
-            "back": "#19191c",
-            "belly": "#232328",
-            "head": "#1d1d21",
-            "beak": "#111113",
-            "wing": "#26262c",
-            "tail": "#151518",
-            "leg": "#1a1a1a"
-          },
-          "paper": {
-            "body": "#1c1716",
-            "back": "#1c1716",
-            "belly": "#161211",
-            "head": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#161211",
-            "tail": "#1c1716",
-            "leg": "#1c1716"
-          }
+          "body": "#1c1716",
+          "back": "#1c1716",
+          "belly": "#161211",
+          "head": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#161211",
+          "tail": "#1c1716",
+          "leg": "#1c1716"
         },
         "inRegions": {
           "sued": {
@@ -40022,28 +38850,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Metall",
-            "back": "@Metall",
-            "belly": "@Weiss",
-            "head": "@Weiss",
-            "cap": "@K",
-            "beak": "@R",
-            "wing": "@Metall",
-            "leg": "@R",
-            "tail": "@Weiss"
-          },
-          "paper": {
-            "body": "#a9b4b4",
-            "back": "#a9b4b4",
-            "belly": "#ffffff",
-            "head": "#ffffff",
-            "cap": "#1c1716",
-            "beak": "#e3261c",
-            "wing": "#a9b4b4",
-            "leg": "#e3261c",
-            "tail": "#ffffff"
-          }
+          "body": "#a9b4b4",
+          "back": "#a9b4b4",
+          "belly": "#ffffff",
+          "head": "#ffffff",
+          "cap": "#1c1716",
+          "beak": "#e3261c",
+          "wing": "#a9b4b4",
+          "leg": "#e3261c",
+          "tail": "#ffffff"
         },
         "inRegions": {
           "is": {
@@ -40076,26 +38891,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Weiss",
-            "back": "@Weiss",
-            "belly": "@Weiss",
-            "head": "@Weiss",
-            "cap": "@Or.l",
-            "beak": "@Y",
-            "leg": "@K",
-            "tail": "@Weiss"
-          },
-          "paper": {
-            "body": "#ffffff",
-            "back": "#ffffff",
-            "belly": "#ffffff",
-            "head": "#ffffff",
-            "cap": "#eea061",
-            "beak": "#e8ad2e",
-            "leg": "#1c1716",
-            "tail": "#ffffff"
-          }
+          "body": "#ffffff",
+          "back": "#ffffff",
+          "belly": "#ffffff",
+          "head": "#ffffff",
+          "cap": "#eea061",
+          "beak": "#e8ad2e",
+          "leg": "#1c1716",
+          "tail": "#ffffff"
         },
         "inRegions": {
           "wid": {
@@ -40130,26 +38933,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Weiss",
-            "back": "@Metall",
-            "belly": "@Weiss",
-            "head": "@B.d",
-            "beak": "@R.d",
-            "wing": "@Metall",
-            "leg": "@R.d",
-            "tail": "@Weiss"
-          },
-          "paper": {
-            "body": "#ffffff",
-            "back": "#a9b4b4",
-            "belly": "#ffffff",
-            "head": "#6d4225",
-            "beak": "#b11e16",
-            "wing": "#a9b4b4",
-            "leg": "#b11e16",
-            "tail": "#ffffff"
-          }
+          "body": "#ffffff",
+          "back": "#a9b4b4",
+          "belly": "#ffffff",
+          "head": "#6d4225",
+          "beak": "#b11e16",
+          "wing": "#a9b4b4",
+          "leg": "#b11e16",
+          "tail": "#ffffff"
         },
         "inRegions": {
           "is": {
@@ -40182,28 +38973,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Or.d",
-            "back": "@B.d",
-            "belly": "@Weiss",
-            "breast": "@Weiss",
-            "head": "@Teal.d",
-            "beak": "@K",
-            "bar": "@Bu.l",
-            "leg": "@Or",
-            "tail": "@Weiss"
-          },
-          "paper": {
-            "body": "#b56422",
-            "back": "#6d4225",
-            "belly": "#ffffff",
-            "breast": "#ffffff",
-            "head": "#3a7069",
-            "beak": "#1c1716",
-            "bar": "#6e8cb1",
-            "leg": "#e8802c",
-            "tail": "#ffffff"
-          }
+          "body": "#b56422",
+          "back": "#6d4225",
+          "belly": "#ffffff",
+          "breast": "#ffffff",
+          "head": "#3a7069",
+          "beak": "#1c1716",
+          "bar": "#6e8cb1",
+          "leg": "#e8802c",
+          "tail": "#ffffff"
         },
         "inRegions": {
           "xoc": {
@@ -40235,10 +39013,7 @@
         "wo": "luft",
         "air": true,
         "hasBirdX": false,
-        "colors": {
-          "classic": null,
-          "paper": null
-        },
+        "colors": null,
         "inRegions": {
           "sued": {
             "p": [
@@ -40291,28 +39066,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#8aa35a",
-            "back": "#7d9a4f",
-            "belly": "#f1d33a",
-            "head": "#22211f",
-            "cheek": "#fbfbf6",
-            "beak": "#2a2622",
-            "tail": "#5f7590",
-            "wing": "#6f86a3",
-            "stripe": "#22211f"
-          },
-          "paper": {
-            "body": "#6e9f62",
-            "back": "#6e9f62",
-            "belly": "#e8ad2e",
-            "head": "#1c1716",
-            "cheek": "#ffffff",
-            "beak": "#1c1716",
-            "tail": "#6e8cb1",
-            "wing": "#6e8cb1",
-            "stripe": "#1c1716"
-          }
+          "body": "#6e9f62",
+          "back": "#6e9f62",
+          "belly": "#e8ad2e",
+          "head": "#1c1716",
+          "cheek": "#ffffff",
+          "beak": "#1c1716",
+          "tail": "#6e8cb1",
+          "wing": "#6e8cb1",
+          "stripe": "#1c1716"
         },
         "inRegions": {
           "sued": {
@@ -40393,30 +39155,16 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#7ea446",
-            "back": "#6e943a",
-            "belly": "#e8e4cc",
-            "head": "#7ea446",
-            "ring": "#f8f8f4",
-            "breast": "#e8e080",
-            "eye": "#1a1a16",
-            "beak": "#2d2d28",
-            "wing": "#5f8034",
-            "tail": "#5a7a30"
-          },
-          "paper": {
-            "body": "#8fc255",
-            "back": "#3d7f2e",
-            "belly": "#f5ebd1",
-            "head": "#8fc255",
-            "ring": "#ffffff",
-            "breast": "#eec262",
-            "eye": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#306324",
-            "tail": "#306324"
-          }
+          "body": "#8fc255",
+          "back": "#3d7f2e",
+          "belly": "#f5ebd1",
+          "head": "#8fc255",
+          "ring": "#ffffff",
+          "breast": "#eec262",
+          "eye": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#306324",
+          "tail": "#306324"
         },
         "inRegions": {
           "jp": {
@@ -40451,26 +39199,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Metall.d",
-            "back": "@Metall.d",
-            "belly": "@HolzL",
-            "breast": "@Or.d",
-            "head": "@Metall.d",
-            "beak": "@K",
-            "leg": "@Y",
-            "tail": "@Metall.d"
-          },
-          "paper": {
-            "body": "#848c8c",
-            "back": "#848c8c",
-            "belly": "#e3bd8a",
-            "breast": "#b56422",
-            "head": "#848c8c",
-            "beak": "#1c1716",
-            "leg": "#e8ad2e",
-            "tail": "#848c8c"
-          }
+          "body": "#848c8c",
+          "back": "#848c8c",
+          "belly": "#e3bd8a",
+          "breast": "#b56422",
+          "head": "#848c8c",
+          "beak": "#1c1716",
+          "leg": "#e8ad2e",
+          "tail": "#848c8c"
         },
         "inRegions": {
           "is": {
@@ -40524,28 +39260,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@B",
-            "back": "@B.d",
-            "belly": "@B.l",
-            "head": "@HolzL",
-            "eye": "@B.d",
-            "beak": "@Y",
-            "bar": "@Bu",
-            "leg": "@Or",
-            "tail": "@B.d"
-          },
-          "paper": {
-            "body": "#8c5530",
-            "back": "#6d4225",
-            "belly": "#a98064",
-            "head": "#e3bd8a",
-            "eye": "#6d4225",
-            "beak": "#e8ad2e",
-            "bar": "#3d6597",
-            "leg": "#e8802c",
-            "tail": "#6d4225"
-          }
+          "body": "#8c5530",
+          "back": "#6d4225",
+          "belly": "#a98064",
+          "head": "#e3bd8a",
+          "eye": "#6d4225",
+          "beak": "#e8ad2e",
+          "bar": "#3d6597",
+          "leg": "#e8802c",
+          "tail": "#6d4225"
         },
         "inRegions": {
           "xoc": {
@@ -40578,26 +39301,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#8f8d86",
-            "back": "#8a877c",
-            "belly": "#cfcdc4",
-            "head": "#8f8d86",
-            "cap": "#1a1a1a",
-            "beak": "#2a2a2a",
-            "wing": "#7c7a70",
-            "tail": "#77756c"
-          },
-          "paper": {
-            "body": "#9a9690",
-            "back": "#9a9690",
-            "belly": "#bfc7c7",
-            "head": "#9a9690",
-            "cap": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#6f7a7c",
-            "tail": "#6f7a7c"
-          }
+          "body": "#9a9690",
+          "back": "#9a9690",
+          "belly": "#bfc7c7",
+          "head": "#9a9690",
+          "cap": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#6f7a7c",
+          "tail": "#6f7a7c"
         },
         "inRegions": {
           "sued": {
@@ -40655,30 +39366,16 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#5a5a5e",
-            "back": "#4d4d52",
-            "belly": "#c4c2ba",
-            "head": "#2d2c2e",
-            "cheek": "#efeee6",
-            "beak": "#e38832",
-            "leg": "#e38832",
-            "wing": "#4a4a4e",
-            "bar": "#f2f0e8",
-            "tail": "#3d3d42"
-          },
-          "paper": {
-            "body": "#6f7a7c",
-            "back": "#6f7a7c",
-            "belly": "#cfc6b4",
-            "head": "#1c1716",
-            "cheek": "#ffffff",
-            "beak": "#e8802c",
-            "leg": "#e8802c",
-            "wing": "#6f7a7c",
-            "bar": "#ffffff",
-            "tail": "#1c1716"
-          }
+          "body": "#6f7a7c",
+          "back": "#6f7a7c",
+          "belly": "#cfc6b4",
+          "head": "#1c1716",
+          "cheek": "#ffffff",
+          "beak": "#e8802c",
+          "leg": "#e8802c",
+          "wing": "#6f7a7c",
+          "bar": "#ffffff",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "jp": {
@@ -40713,28 +39410,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Metall.l",
-            "back": "@Bu.d",
-            "belly": "@Weiss",
-            "head": "@Weiss",
-            "cap": "@K",
-            "beak": "@K",
-            "wing": "@Metall",
-            "leg": "@Y",
-            "tail": "@Metall"
-          },
-          "paper": {
-            "body": "#bfc7c7",
-            "back": "#304f76",
-            "belly": "#ffffff",
-            "head": "#ffffff",
-            "cap": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#a9b4b4",
-            "leg": "#e8ad2e",
-            "tail": "#a9b4b4"
-          }
+          "body": "#bfc7c7",
+          "back": "#304f76",
+          "belly": "#ffffff",
+          "head": "#ffffff",
+          "cap": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#a9b4b4",
+          "leg": "#e8ad2e",
+          "tail": "#a9b4b4"
         },
         "inRegions": {
           "xoc": {
@@ -40767,28 +39451,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Weiss",
-            "back": "@Weiss",
-            "belly": "@Weiss",
-            "head": "@Weiss",
-            "beak": "@Or",
-            "wing": "@Weiss",
-            "bar": "@K",
-            "leg": "@Or",
-            "tail": "@Weiss"
-          },
-          "paper": {
-            "body": "#ffffff",
-            "back": "#ffffff",
-            "belly": "#ffffff",
-            "head": "#ffffff",
-            "beak": "#e8802c",
-            "wing": "#ffffff",
-            "bar": "#1c1716",
-            "leg": "#e8802c",
-            "tail": "#ffffff"
-          }
+          "body": "#ffffff",
+          "back": "#ffffff",
+          "belly": "#ffffff",
+          "head": "#ffffff",
+          "beak": "#e8802c",
+          "wing": "#ffffff",
+          "bar": "#1c1716",
+          "leg": "#e8802c",
+          "tail": "#ffffff"
         },
         "inRegions": {
           "xoc": {
@@ -40821,26 +39492,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#9a9fa4",
-            "back": "#92979c",
-            "belly": "#a8adb2",
-            "head": "#1d1d21",
-            "beak": "#141418",
-            "wing": "#1e1f24",
-            "tail": "#191a1e",
-            "leg": "#1a1a1d"
-          },
-          "paper": {
-            "body": "#9a9690",
-            "back": "#848c8c",
-            "belly": "#b3b0ac",
-            "head": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#1c1716",
-            "tail": "#1c1716",
-            "leg": "#1c1716"
-          }
+          "body": "#9a9690",
+          "back": "#848c8c",
+          "belly": "#b3b0ac",
+          "head": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#1c1716",
+          "tail": "#1c1716",
+          "leg": "#1c1716"
         },
         "inRegions": {
           "lig": {
@@ -40873,28 +39532,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#6e7378",
-            "back": "#5f6469",
-            "belly": "#e5e3dc",
-            "head": "#1c1c20",
-            "cheek": "#f2f2ee",
-            "ring": "#d63e2e",
-            "beak": "#26262a",
-            "wing": "#585d63",
-            "tail": "#242528"
-          },
-          "paper": {
-            "body": "#9a9690",
-            "back": "#6f7a7c",
-            "belly": "#dbd4c7",
-            "head": "#1c1716",
-            "cheek": "#ffffff",
-            "ring": "#e3261c",
-            "beak": "#1c1716",
-            "wing": "#6f7a7c",
-            "tail": "#1c1716"
-          }
+          "body": "#9a9690",
+          "back": "#6f7a7c",
+          "belly": "#dbd4c7",
+          "head": "#1c1716",
+          "cheek": "#ffffff",
+          "ring": "#e3261c",
+          "beak": "#1c1716",
+          "wing": "#6f7a7c",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "lig": {
@@ -40929,26 +39575,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#2f65b5",
-            "back": "#245299",
-            "belly": "#f4f4f0",
-            "head": "#285ca8",
-            "face": "#1a1c22",
-            "beak": "#1c1d20",
-            "wing": "#245096",
-            "tail": "#1f4682"
-          },
-          "paper": {
-            "body": "#3d6597",
-            "back": "#304f76",
-            "belly": "#ffffff",
-            "head": "#3d6597",
-            "face": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#304f76",
-            "tail": "#304f76"
-          }
+          "body": "#3d6597",
+          "back": "#304f76",
+          "belly": "#ffffff",
+          "head": "#3d6597",
+          "face": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#304f76",
+          "tail": "#304f76"
         },
         "inRegions": {
           "jp": {
@@ -40981,24 +39615,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Wein.l",
-            "back": "@B",
-            "belly": "@C",
-            "head": "@Wein.l",
-            "beak": "@K",
-            "wing": "@Bu.l",
-            "tail": "@B.d"
-          },
-          "paper": {
-            "body": "#aa5774",
-            "back": "#8c5530",
-            "belly": "#f2e4c2",
-            "head": "#aa5774",
-            "beak": "#1c1716",
-            "wing": "#6e8cb1",
-            "tail": "#6d4225"
-          }
+          "body": "#aa5774",
+          "back": "#8c5530",
+          "belly": "#f2e4c2",
+          "head": "#aa5774",
+          "beak": "#1c1716",
+          "wing": "#6e8cb1",
+          "tail": "#6d4225"
         },
         "inRegions": {
           "wid": {
@@ -41030,10 +39653,7 @@
         "wo": "luft",
         "air": true,
         "hasBirdX": false,
-        "colors": {
-          "classic": null,
-          "paper": null
-        },
+        "colors": null,
         "inRegions": {
           "sued": {
             "p": [
@@ -41107,28 +39727,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@B.l",
-            "back": "@B",
-            "belly": "@C",
-            "head": "@B.l",
-            "cap": "@B.d",
-            "eye": "@C.l",
-            "beak": "@K",
-            "leg": "@Metall.d",
-            "tail": "@B"
-          },
-          "paper": {
-            "body": "#a98064",
-            "back": "#8c5530",
-            "belly": "#f2e4c2",
-            "head": "#a98064",
-            "cap": "#6d4225",
-            "eye": "#f5ebd1",
-            "beak": "#1c1716",
-            "leg": "#848c8c",
-            "tail": "#8c5530"
-          }
+          "body": "#a98064",
+          "back": "#8c5530",
+          "belly": "#f2e4c2",
+          "head": "#a98064",
+          "cap": "#6d4225",
+          "eye": "#f5ebd1",
+          "beak": "#1c1716",
+          "leg": "#848c8c",
+          "tail": "#8c5530"
         },
         "inRegions": {
           "is": {
@@ -41161,26 +39768,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Weiss",
-            "back": "@Metall",
-            "belly": "@Weiss",
-            "head": "@Weiss",
-            "beak": "@Y",
-            "wing": "@Metall",
-            "leg": "@Y",
-            "tail": "@Weiss"
-          },
-          "paper": {
-            "body": "#ffffff",
-            "back": "#a9b4b4",
-            "belly": "#ffffff",
-            "head": "#ffffff",
-            "beak": "#e8ad2e",
-            "wing": "#a9b4b4",
-            "leg": "#e8ad2e",
-            "tail": "#ffffff"
-          }
+          "body": "#ffffff",
+          "back": "#a9b4b4",
+          "belly": "#ffffff",
+          "head": "#ffffff",
+          "beak": "#e8ad2e",
+          "wing": "#a9b4b4",
+          "leg": "#e8ad2e",
+          "tail": "#ffffff"
         },
         "inRegions": {
           "nyc": {
@@ -41213,24 +39808,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@B",
-            "back": "@B.d",
-            "belly": "@Or.d",
-            "head": "@C",
-            "beak": "@K",
-            "wing": "@B.d",
-            "tail": "@Metall"
-          },
-          "paper": {
-            "body": "#8c5530",
-            "back": "#6d4225",
-            "belly": "#b56422",
-            "head": "#f2e4c2",
-            "beak": "#1c1716",
-            "wing": "#6d4225",
-            "tail": "#a9b4b4"
-          }
+          "body": "#8c5530",
+          "back": "#6d4225",
+          "belly": "#b56422",
+          "head": "#f2e4c2",
+          "beak": "#1c1716",
+          "wing": "#6d4225",
+          "tail": "#a9b4b4"
         },
         "inRegions": {
           "wid": {
@@ -41263,26 +39847,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@B",
-            "back": "@B",
-            "belly": "@C.l",
-            "breast": "@Or.d",
-            "head": "@B",
-            "beak": "@Y.d",
-            "eye": "@C.l",
-            "tail": "@B.d"
-          },
-          "paper": {
-            "body": "#8c5530",
-            "back": "#8c5530",
-            "belly": "#f5ebd1",
-            "breast": "#b56422",
-            "head": "#8c5530",
-            "beak": "#b58724",
-            "eye": "#f5ebd1",
-            "tail": "#6d4225"
-          }
+          "body": "#8c5530",
+          "back": "#8c5530",
+          "belly": "#f5ebd1",
+          "breast": "#b56422",
+          "head": "#8c5530",
+          "beak": "#b58724",
+          "eye": "#f5ebd1",
+          "tail": "#6d4225"
         },
         "inRegions": {
           "is": {
@@ -41318,26 +39890,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#8a7556",
-            "back": "#7c6a4c",
-            "belly": "#efe7d8",
-            "head": "#8a7556",
-            "face": "#e8743a",
-            "breast": "#e8743a",
-            "beak": "#3a2e24",
-            "tail": "#6f5d44"
-          },
-          "paper": {
-            "body": "#9d744b",
-            "back": "#9d744b",
-            "belly": "#dbd4c7",
-            "head": "#9d744b",
-            "face": "#e8802c",
-            "breast": "#e8802c",
-            "beak": "#1c1716",
-            "tail": "#555150"
-          }
+          "body": "#9d744b",
+          "back": "#9d744b",
+          "belly": "#dbd4c7",
+          "head": "#9d744b",
+          "face": "#e8802c",
+          "breast": "#e8802c",
+          "beak": "#1c1716",
+          "tail": "#555150"
         },
         "inRegions": {
           "sued": {
@@ -41412,26 +39972,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Weiss",
-            "back": "@K",
-            "belly": "@Weiss",
-            "head": "@Or.d",
-            "mask": "@K",
-            "beak": "@K",
-            "bar": "@Weiss",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#ffffff",
-            "back": "#1c1716",
-            "belly": "#ffffff",
-            "head": "#b56422",
-            "mask": "#1c1716",
-            "beak": "#1c1716",
-            "bar": "#ffffff",
-            "tail": "#1c1716"
-          }
+          "body": "#ffffff",
+          "back": "#1c1716",
+          "belly": "#ffffff",
+          "head": "#b56422",
+          "mask": "#1c1716",
+          "beak": "#1c1716",
+          "bar": "#ffffff",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "wid": {
@@ -41466,24 +40014,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@B",
-            "back": "@B",
-            "belly": "@C.l",
-            "head": "@B",
-            "beak": "@R",
-            "leg": "@R",
-            "tail": "@Weiss"
-          },
-          "paper": {
-            "body": "#8c5530",
-            "back": "#8c5530",
-            "belly": "#f5ebd1",
-            "head": "#8c5530",
-            "beak": "#e3261c",
-            "leg": "#e3261c",
-            "tail": "#ffffff"
-          }
+          "body": "#8c5530",
+          "back": "#8c5530",
+          "belly": "#f5ebd1",
+          "head": "#8c5530",
+          "beak": "#e3261c",
+          "leg": "#e3261c",
+          "tail": "#ffffff"
         },
         "inRegions": {
           "is": {
@@ -41516,28 +40053,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@K",
-            "back": "@K",
-            "belly": "@K",
-            "head": "@K",
-            "beak": "@K",
-            "wing": "@K",
-            "bar": "@R",
-            "bar2": "@Y",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#1c1716",
-            "back": "#1c1716",
-            "belly": "#1c1716",
-            "head": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#1c1716",
-            "bar": "#e3261c",
-            "bar2": "#e8ad2e",
-            "tail": "#1c1716"
-          }
+          "body": "#1c1716",
+          "back": "#1c1716",
+          "belly": "#1c1716",
+          "head": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#1c1716",
+          "bar": "#e3261c",
+          "bar2": "#e8ad2e",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "xoc": {
@@ -41570,30 +40094,16 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#3a3a3e",
-            "back": "#4a4a50",
-            "belly": "#5a5a62",
-            "head": "#3a3a3e",
-            "face": "#18181a",
-            "beak": "#111",
-            "wing": "#3a3a40",
-            "bar": "#e8e8e4",
-            "tail": "#d8542e",
-            "vent": "#d8542e"
-          },
-          "paper": {
-            "body": "#161211",
-            "back": "#555150",
-            "belly": "#555150",
-            "head": "#161211",
-            "face": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#161211",
-            "bar": "#dbd4c7",
-            "tail": "#c0562a",
-            "vent": "#c0562a"
-          }
+          "body": "#161211",
+          "back": "#555150",
+          "belly": "#555150",
+          "head": "#161211",
+          "face": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#161211",
+          "bar": "#dbd4c7",
+          "tail": "#c0562a",
+          "vent": "#c0562a"
         },
         "inRegions": {
           "sued": {
@@ -41647,26 +40157,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@R",
-            "back": "@B.d",
-            "belly": "@R",
-            "head": "@R",
-            "eye": "@B.d",
-            "beak": "@K",
-            "wing": "@B.d",
-            "tail": "@B.d"
-          },
-          "paper": {
-            "body": "#e3261c",
-            "back": "#6d4225",
-            "belly": "#e3261c",
-            "head": "#e3261c",
-            "eye": "#6d4225",
-            "beak": "#1c1716",
-            "wing": "#6d4225",
-            "tail": "#6d4225"
-          }
+          "body": "#e3261c",
+          "back": "#6d4225",
+          "belly": "#e3261c",
+          "head": "#e3261c",
+          "eye": "#6d4225",
+          "beak": "#1c1716",
+          "wing": "#6d4225",
+          "tail": "#6d4225"
         },
         "inRegions": {
           "xoc": {
@@ -41701,26 +40199,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Or.d",
-            "back": "@Or.d",
-            "belly": "@C",
-            "head": "@K",
-            "cheek": "@Weiss",
-            "beak": "@Bu.l",
-            "leg": "@MetallD",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#b56422",
-            "back": "#b56422",
-            "belly": "#f2e4c2",
-            "head": "#1c1716",
-            "cheek": "#ffffff",
-            "beak": "#6e8cb1",
-            "leg": "#6f7a7c",
-            "tail": "#1c1716"
-          }
+          "body": "#b56422",
+          "back": "#b56422",
+          "belly": "#f2e4c2",
+          "head": "#1c1716",
+          "cheek": "#ffffff",
+          "beak": "#6e8cb1",
+          "leg": "#6f7a7c",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "xoc": {
@@ -41753,22 +40239,12 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@K.l",
-            "back": "@B.d",
-            "belly": "@C",
-            "head": "@K.l",
-            "beak": "@K",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#555150",
-            "back": "#6d4225",
-            "belly": "#f2e4c2",
-            "head": "#555150",
-            "beak": "#1c1716",
-            "tail": "#1c1716"
-          }
+          "body": "#555150",
+          "back": "#6d4225",
+          "belly": "#f2e4c2",
+          "head": "#555150",
+          "beak": "#1c1716",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "wid": {
@@ -41803,24 +40279,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Weiss",
-            "back": "@Weiss",
-            "belly": "@Weiss",
-            "head": "@Weiss",
-            "beak": "@K",
-            "leg": "@K",
-            "tail": "@Weiss"
-          },
-          "paper": {
-            "body": "#ffffff",
-            "back": "#ffffff",
-            "belly": "#ffffff",
-            "head": "#ffffff",
-            "beak": "#1c1716",
-            "leg": "#1c1716",
-            "tail": "#ffffff"
-          }
+          "body": "#ffffff",
+          "back": "#ffffff",
+          "belly": "#ffffff",
+          "head": "#ffffff",
+          "beak": "#1c1716",
+          "leg": "#1c1716",
+          "tail": "#ffffff"
         },
         "inRegions": {
           "xoc": {
@@ -41853,28 +40318,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Weiss",
-            "back": "@B.l",
-            "belly": "@Weiss",
-            "head": "@C.l",
-            "cap": "@HolzL",
-            "beak": "@Y.d",
-            "wing": "@K.l",
-            "bar": "@Weiss",
-            "tail": "@K.l"
-          },
-          "paper": {
-            "body": "#ffffff",
-            "back": "#a98064",
-            "belly": "#ffffff",
-            "head": "#f5ebd1",
-            "cap": "#e3bd8a",
-            "beak": "#b58724",
-            "wing": "#555150",
-            "bar": "#ffffff",
-            "tail": "#555150"
-          }
+          "body": "#ffffff",
+          "back": "#a98064",
+          "belly": "#ffffff",
+          "head": "#f5ebd1",
+          "cap": "#e3bd8a",
+          "beak": "#b58724",
+          "wing": "#555150",
+          "bar": "#ffffff",
+          "tail": "#555150"
         },
         "inRegions": {
           "is": {
@@ -41907,22 +40359,12 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@K.l",
-            "back": "@K.l",
-            "belly": "@MetallD",
-            "head": "@K.l",
-            "beak": "@K",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#555150",
-            "back": "#555150",
-            "belly": "#6f7a7c",
-            "head": "#555150",
-            "beak": "#1c1716",
-            "tail": "#1c1716"
-          }
+          "body": "#555150",
+          "back": "#555150",
+          "belly": "#6f7a7c",
+          "head": "#555150",
+          "beak": "#1c1716",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "nyc": {
@@ -41955,30 +40397,16 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#9c6844",
-            "back": "#8a5836",
-            "belly": "#c9ab88",
-            "head": "#966240",
-            "cheek": "#d8bf9e",
-            "eye": "#4a3020",
-            "beak": "#5c422c",
-            "wing": "#825232",
-            "bar": "#5c3c24",
-            "tail": "#7f4f30"
-          },
-          "paper": {
-            "body": "#a98064",
-            "back": "#8c5530",
-            "belly": "#d7b088",
-            "head": "#a98064",
-            "cheek": "#cfc6b4",
-            "eye": "#6d4225",
-            "beak": "#6d4225",
-            "wing": "#8c5530",
-            "bar": "#6d4225",
-            "tail": "#8c5530"
-          }
+          "body": "#a98064",
+          "back": "#8c5530",
+          "belly": "#d7b088",
+          "head": "#a98064",
+          "cheek": "#cfc6b4",
+          "eye": "#6d4225",
+          "beak": "#6d4225",
+          "wing": "#8c5530",
+          "bar": "#6d4225",
+          "tail": "#8c5530"
         },
         "inRegions": {
           "is": {
@@ -42052,10 +40480,7 @@
         "wo": "luft",
         "air": true,
         "hasBirdX": false,
-        "colors": {
-          "classic": null,
-          "paper": null
-        },
+        "colors": null,
         "inRegions": {
           "sued": {
             "p": [
@@ -42129,24 +40554,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Bu.l",
-            "back": "@B",
-            "belly": "@Bu.l",
-            "head": "@Bu.l",
-            "beak": "@K",
-            "wing": "@Bu.d",
-            "tail": "@Bu.l"
-          },
-          "paper": {
-            "body": "#6e8cb1",
-            "back": "#8c5530",
-            "belly": "#6e8cb1",
-            "head": "#6e8cb1",
-            "beak": "#1c1716",
-            "wing": "#304f76",
-            "tail": "#6e8cb1"
-          }
+          "body": "#6e8cb1",
+          "back": "#8c5530",
+          "belly": "#6e8cb1",
+          "head": "#6e8cb1",
+          "beak": "#1c1716",
+          "wing": "#304f76",
+          "tail": "#6e8cb1"
         },
         "inRegions": {
           "wid": {
@@ -42181,24 +40595,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Weiss",
-            "back": "@Weiss",
-            "belly": "@Weiss",
-            "head": "@Weiss",
-            "beak": "@Y",
-            "leg": "@K",
-            "tail": "@Weiss"
-          },
-          "paper": {
-            "body": "#ffffff",
-            "back": "#ffffff",
-            "belly": "#ffffff",
-            "head": "#ffffff",
-            "beak": "#e8ad2e",
-            "leg": "#1c1716",
-            "tail": "#ffffff"
-          }
+          "body": "#ffffff",
+          "back": "#ffffff",
+          "belly": "#ffffff",
+          "head": "#ffffff",
+          "beak": "#e8ad2e",
+          "leg": "#1c1716",
+          "tail": "#ffffff"
         },
         "inRegions": {
           "xoc": {
@@ -42231,22 +40634,12 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@HolzL",
-            "back": "@B",
-            "belly": "@C",
-            "head": "@HolzL",
-            "beak": "@Metall.l",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#e3bd8a",
-            "back": "#8c5530",
-            "belly": "#f2e4c2",
-            "head": "#e3bd8a",
-            "beak": "#bfc7c7",
-            "tail": "#1c1716"
-          }
+          "body": "#e3bd8a",
+          "back": "#8c5530",
+          "belly": "#f2e4c2",
+          "head": "#e3bd8a",
+          "beak": "#bfc7c7",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "wid": {
@@ -42279,28 +40672,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@B",
-            "back": "@B.d",
-            "belly": "@C",
-            "breast": "@C",
-            "spots": "@B.d",
-            "head": "@B",
-            "eye": "@C",
-            "beak": "@MetallD",
-            "tail": "@B.d"
-          },
-          "paper": {
-            "body": "#8c5530",
-            "back": "#6d4225",
-            "belly": "#f2e4c2",
-            "breast": "#f2e4c2",
-            "spots": "#6d4225",
-            "head": "#8c5530",
-            "eye": "#f2e4c2",
-            "beak": "#6f7a7c",
-            "tail": "#6d4225"
-          }
+          "body": "#8c5530",
+          "back": "#6d4225",
+          "belly": "#f2e4c2",
+          "breast": "#f2e4c2",
+          "spots": "#6d4225",
+          "head": "#8c5530",
+          "eye": "#f2e4c2",
+          "beak": "#6f7a7c",
+          "tail": "#6d4225"
         },
         "inRegions": {
           "xoc": {
@@ -42335,24 +40715,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Weiss",
-            "back": "@Weiss",
-            "belly": "@Weiss",
-            "head": "@Weiss",
-            "beak": "@Y",
-            "leg": "@K",
-            "tail": "@Weiss"
-          },
-          "paper": {
-            "body": "#ffffff",
-            "back": "#ffffff",
-            "belly": "#ffffff",
-            "head": "#ffffff",
-            "beak": "#e8ad2e",
-            "leg": "#1c1716",
-            "tail": "#ffffff"
-          }
+          "body": "#ffffff",
+          "back": "#ffffff",
+          "belly": "#ffffff",
+          "head": "#ffffff",
+          "beak": "#e8ad2e",
+          "leg": "#1c1716",
+          "tail": "#ffffff"
         },
         "inRegions": {
           "is": {
@@ -42385,32 +40754,17 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#8a6a4a",
-            "back": "#7a5a3c",
-            "belly": "#c9c3b6",
-            "head": "#9c6a44",
-            "cap": "#8c8f93",
-            "cheek": "#e6e2d8",
-            "bib": "#232120",
-            "beak": "#3a3530",
-            "wing": "#7b5636",
-            "bar": "#efe9dc",
-            "tail": "#6a4e34"
-          },
-          "paper": {
-            "body": "#9d744b",
-            "back": "#6d4225",
-            "belly": "#cfc6b4",
-            "head": "#8c5530",
-            "cap": "#848c8c",
-            "cheek": "#dbd4c7",
-            "bib": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#8c5530",
-            "bar": "#dbd4c7",
-            "tail": "#6d4225"
-          }
+          "body": "#9d744b",
+          "back": "#6d4225",
+          "belly": "#cfc6b4",
+          "head": "#8c5530",
+          "cap": "#848c8c",
+          "cheek": "#dbd4c7",
+          "bib": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#8c5530",
+          "bar": "#dbd4c7",
+          "tail": "#6d4225"
         },
         "inRegions": {
           "sued": {
@@ -42464,34 +40818,18 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#1a1a1a",
-            "back": "#1a1a1a",
-            "belly": "#efece6",
-            "head": "#f1eee8",
-            "cap": "#1a1a1a",
-            "nape": "#d42e2a",
-            "eye": "#1a1a1a",
-            "beak": "#2a2a2a",
-            "wing": "#1a1a1a",
-            "bar": "#f5f5f2",
-            "tail": "#1a1a1a",
-            "vent": "#d42e2a"
-          },
-          "paper": {
-            "body": "#1c1716",
-            "back": "#1c1716",
-            "belly": "#dbd4c7",
-            "head": "#dbd4c7",
-            "cap": "#1c1716",
-            "nape": "#e3261c",
-            "eye": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#1c1716",
-            "bar": "#ffffff",
-            "tail": "#1c1716",
-            "vent": "#e3261c"
-          }
+          "body": "#1c1716",
+          "back": "#1c1716",
+          "belly": "#dbd4c7",
+          "head": "#dbd4c7",
+          "cap": "#1c1716",
+          "nape": "#e3261c",
+          "eye": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#1c1716",
+          "bar": "#ffffff",
+          "tail": "#1c1716",
+          "vent": "#e3261c"
         },
         "inRegions": {
           "sued": {
@@ -42566,26 +40904,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Metall",
-            "back": "@Metall.d",
-            "belly": "@Weiss",
-            "head": "@Metall",
-            "beak": "@K",
-            "wing": "@MetallD",
-            "bar": "@Weiss",
-            "tail": "@K.l"
-          },
-          "paper": {
-            "body": "#a9b4b4",
-            "back": "#848c8c",
-            "belly": "#ffffff",
-            "head": "#a9b4b4",
-            "beak": "#1c1716",
-            "wing": "#6f7a7c",
-            "bar": "#ffffff",
-            "tail": "#555150"
-          }
+          "body": "#a9b4b4",
+          "back": "#848c8c",
+          "belly": "#ffffff",
+          "head": "#a9b4b4",
+          "beak": "#1c1716",
+          "wing": "#6f7a7c",
+          "bar": "#ffffff",
+          "tail": "#555150"
         },
         "inRegions": {
           "nyc": {
@@ -42618,26 +40944,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#2a2a33",
-            "back": "#26262e",
-            "belly": "#30303a",
-            "head": "#2a2c33",
-            "beak": "#e3c23a",
-            "wing": "#3c3a48",
-            "tail": "#22222a",
-            "spots": "#e9e3c6"
-          },
-          "paper": {
-            "body": "#161211",
-            "back": "#161211",
-            "belly": "#161211",
-            "head": "#161211",
-            "beak": "#e8ad2e",
-            "wing": "#161211",
-            "tail": "#161211",
-            "spots": "#f5ebd1"
-          }
+          "body": "#161211",
+          "back": "#161211",
+          "belly": "#161211",
+          "head": "#161211",
+          "beak": "#e8ad2e",
+          "wing": "#161211",
+          "tail": "#161211",
+          "spots": "#f5ebd1"
         },
         "inRegions": {
           "sued": {
@@ -42742,28 +41056,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Metall.d",
-            "back": "@Metall.d",
-            "belly": "@C.l",
-            "breast": "@HolzL",
-            "head": "@Metall.d",
-            "mask": "@K",
-            "beak": "@K",
-            "wing": "@K.l",
-            "tail": "@Weiss"
-          },
-          "paper": {
-            "body": "#848c8c",
-            "back": "#848c8c",
-            "belly": "#f5ebd1",
-            "breast": "#e3bd8a",
-            "head": "#848c8c",
-            "mask": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#555150",
-            "tail": "#ffffff"
-          }
+          "body": "#848c8c",
+          "back": "#848c8c",
+          "belly": "#f5ebd1",
+          "breast": "#e3bd8a",
+          "head": "#848c8c",
+          "mask": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#555150",
+          "tail": "#ffffff"
         },
         "inRegions": {
           "is": {
@@ -42796,30 +41097,16 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#c9a07a",
-            "back": "#b48e68",
-            "belly": "#efe7da",
-            "head": "#f4f2ee",
-            "cap": "#151515",
-            "mask": "#d6322e",
-            "beak": "#e8d6c0",
-            "wing": "#1c1c1c",
-            "bar": "#f2d32c",
-            "tail": "#1c1c1c"
-          },
-          "paper": {
-            "body": "#d7b088",
-            "back": "#a98064",
-            "belly": "#dbd4c7",
-            "head": "#dbd4c7",
-            "cap": "#1c1716",
-            "mask": "#e3261c",
-            "beak": "#dbd4c7",
-            "wing": "#1c1716",
-            "bar": "#e8ad2e",
-            "tail": "#1c1716"
-          }
+          "body": "#d7b088",
+          "back": "#a98064",
+          "belly": "#dbd4c7",
+          "head": "#dbd4c7",
+          "cap": "#1c1716",
+          "mask": "#e3261c",
+          "beak": "#dbd4c7",
+          "wing": "#1c1716",
+          "bar": "#e8ad2e",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "sued": {
@@ -42873,30 +41160,16 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Metall",
-            "back": "@Metall",
-            "belly": "@Metall.l",
-            "breast": "@Metall.d",
-            "head": "@MetallD",
-            "neck": "@Teal",
-            "beak": "@K",
-            "leg": "@R",
-            "bar": "@K",
-            "tail": "@Metall.d"
-          },
-          "paper": {
-            "body": "#a9b4b4",
-            "back": "#a9b4b4",
-            "belly": "#bfc7c7",
-            "breast": "#848c8c",
-            "head": "#6f7a7c",
-            "neck": "#4a8f87",
-            "beak": "#1c1716",
-            "leg": "#e3261c",
-            "bar": "#1c1716",
-            "tail": "#848c8c"
-          }
+          "body": "#a9b4b4",
+          "back": "#a9b4b4",
+          "belly": "#bfc7c7",
+          "breast": "#848c8c",
+          "head": "#6f7a7c",
+          "neck": "#4a8f87",
+          "beak": "#1c1716",
+          "leg": "#e3261c",
+          "bar": "#1c1716",
+          "tail": "#848c8c"
         },
         "inRegions": {
           "nyc": {
@@ -42929,30 +41202,16 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#8d96a3",
-            "back": "#86909c",
-            "belly": "#b9a2a8",
-            "head": "#8d96a3",
-            "neck": "#f4f4f4",
-            "beak": "#e6c1a2",
-            "wing": "#7f8996",
-            "bar": "#eef0f2",
-            "tail": "#6d7682",
-            "leg": "#c97a7a"
-          },
-          "paper": {
-            "body": "#848c8c",
-            "back": "#848c8c",
-            "belly": "#a19a8c",
-            "head": "#848c8c",
-            "neck": "#ffffff",
-            "beak": "#d7b088",
-            "wing": "#848c8c",
-            "bar": "#dbd4c7",
-            "tail": "#6f7a7c",
-            "leg": "#d98d96"
-          }
+          "body": "#848c8c",
+          "back": "#848c8c",
+          "belly": "#a19a8c",
+          "head": "#848c8c",
+          "neck": "#ffffff",
+          "beak": "#d7b088",
+          "wing": "#848c8c",
+          "bar": "#dbd4c7",
+          "tail": "#6f7a7c",
+          "leg": "#d98d96"
         },
         "inRegions": {
           "sued": {
@@ -43048,28 +41307,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@K.l",
-            "back": "@B.d",
-            "belly": "@K.l",
-            "head": "@K",
-            "mask": "@R",
-            "beak": "@R",
-            "bar": "@Weiss",
-            "leg": "@Y",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#555150",
-            "back": "#6d4225",
-            "belly": "#555150",
-            "head": "#1c1716",
-            "mask": "#e3261c",
-            "beak": "#e3261c",
-            "bar": "#ffffff",
-            "leg": "#e8ad2e",
-            "tail": "#1c1716"
-          }
+          "body": "#555150",
+          "back": "#6d4225",
+          "belly": "#555150",
+          "head": "#1c1716",
+          "mask": "#e3261c",
+          "beak": "#e3261c",
+          "bar": "#ffffff",
+          "leg": "#e8ad2e",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "xoc": {
@@ -43102,26 +41348,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Weiss",
-            "back": "@B.d",
-            "belly": "@Weiss",
-            "head": "@Weiss",
-            "beak": "@R",
-            "wing": "@K",
-            "bar": "@Weiss",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#ffffff",
-            "back": "#6d4225",
-            "belly": "#ffffff",
-            "head": "#ffffff",
-            "beak": "#e3261c",
-            "wing": "#1c1716",
-            "bar": "#ffffff",
-            "tail": "#1c1716"
-          }
+          "body": "#ffffff",
+          "back": "#6d4225",
+          "belly": "#ffffff",
+          "head": "#ffffff",
+          "beak": "#e3261c",
+          "wing": "#1c1716",
+          "bar": "#ffffff",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "wid": {
@@ -43156,26 +41390,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@HolzL",
-            "back": "@B.l",
-            "belly": "@C",
-            "breast": "@P.l",
-            "head": "@HolzL",
-            "beak": "@K",
-            "leg": "@R",
-            "tail": "@B.l"
-          },
-          "paper": {
-            "body": "#e3bd8a",
-            "back": "#a98064",
-            "belly": "#f2e4c2",
-            "breast": "#e3aab0",
-            "head": "#e3bd8a",
-            "beak": "#1c1716",
-            "leg": "#e3261c",
-            "tail": "#a98064"
-          }
+          "body": "#e3bd8a",
+          "back": "#a98064",
+          "belly": "#f2e4c2",
+          "breast": "#e3aab0",
+          "head": "#e3bd8a",
+          "beak": "#1c1716",
+          "leg": "#e3261c",
+          "tail": "#a98064"
         },
         "inRegions": {
           "nyc": {
@@ -43229,26 +41451,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Or",
-            "back": "@K",
-            "belly": "@Or",
-            "head": "@K",
-            "beak": "@Metall.d",
-            "wing": "@K",
-            "bar": "@Weiss",
-            "tail": "@Or.d"
-          },
-          "paper": {
-            "body": "#e8802c",
-            "back": "#1c1716",
-            "belly": "#e8802c",
-            "head": "#1c1716",
-            "beak": "#848c8c",
-            "wing": "#1c1716",
-            "bar": "#ffffff",
-            "tail": "#b56422"
-          }
+          "body": "#e8802c",
+          "back": "#1c1716",
+          "belly": "#e8802c",
+          "head": "#1c1716",
+          "beak": "#848c8c",
+          "wing": "#1c1716",
+          "bar": "#ffffff",
+          "tail": "#b56422"
         },
         "inRegions": {
           "nyc": {
@@ -43281,28 +41491,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#d9ccb0",
-            "back": "#d9ccb0",
-            "belly": "#fae0c8",
-            "head": "#d9ccb0",
-            "neck": "#1c1716",
-            "beak": "#2b2422",
-            "wing": "#dba074",
-            "tail": "#9a9690",
-            "leg": "#d98d96"
-          },
-          "paper": {
-            "body": "#a19a8c",
-            "back": "#a19a8c",
-            "belly": "#dbd4c7",
-            "head": "#a19a8c",
-            "neck": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#9a9690",
-            "tail": "#848c8c",
-            "leg": "#d98d96"
-          }
+          "body": "#a19a8c",
+          "back": "#a19a8c",
+          "belly": "#dbd4c7",
+          "head": "#a19a8c",
+          "neck": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#9a9690",
+          "tail": "#848c8c",
+          "leg": "#d98d96"
         },
         "inRegions": {
           "sued": {
@@ -43335,28 +41532,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#8e8a5c",
-            "back": "#7c784c",
-            "belly": "#d9d4b4",
-            "head": "#8e8a5c",
-            "cheek": "#c8c3a0",
-            "eye": "#1e1c18",
-            "beak": "#463d2c",
-            "wing": "#767248",
-            "tail": "#6e6a42"
-          },
-          "paper": {
-            "body": "#8a9a40",
-            "back": "#6c7832",
-            "belly": "#f2e4c2",
-            "head": "#8a9a40",
-            "cheek": "#bdb297",
-            "eye": "#1c1716",
-            "beak": "#6d4225",
-            "wing": "#6c7832",
-            "tail": "#6c7832"
-          }
+          "body": "#8a9a40",
+          "back": "#6c7832",
+          "belly": "#f2e4c2",
+          "head": "#8a9a40",
+          "cheek": "#bdb297",
+          "eye": "#1c1716",
+          "beak": "#6d4225",
+          "wing": "#6c7832",
+          "tail": "#6c7832"
         },
         "inRegions": {
           "jp": {
@@ -43391,32 +41575,17 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#d48d56",
-            "back": "#c9804c",
-            "belly": "#efd7bc",
-            "head": "#d48d56",
-            "crest": "#df7b32",
-            "beak": "#362c26",
-            "wing": "#262321",
-            "bar": "#f5f2ea",
-            "bar2": "#f5f2ea",
-            "tail": "#262321",
-            "leg": "#826f60"
-          },
-          "paper": {
-            "body": "#eea061",
-            "back": "#e8802c",
-            "belly": "#f5ebd1",
-            "head": "#eea061",
-            "crest": "#e8802c",
-            "beak": "#1c1716",
-            "wing": "#1c1716",
-            "bar": "#ffffff",
-            "bar2": "#ffffff",
-            "tail": "#1c1716",
-            "leg": "#6d4225"
-          }
+          "body": "#eea061",
+          "back": "#e8802c",
+          "belly": "#f5ebd1",
+          "head": "#eea061",
+          "crest": "#e8802c",
+          "beak": "#1c1716",
+          "wing": "#1c1716",
+          "bar": "#ffffff",
+          "bar2": "#ffffff",
+          "tail": "#1c1716",
+          "leg": "#6d4225"
         },
         "inRegions": {
           "lig": {
@@ -43472,26 +41641,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@K.l",
-            "back": "@K.l",
-            "belly": "@Or.d",
-            "breast": "@Or.d",
-            "head": "@K",
-            "beak": "@Y",
-            "eye": "@Weiss",
-            "tail": "@K"
-          },
-          "paper": {
-            "body": "#555150",
-            "back": "#555150",
-            "belly": "#b56422",
-            "breast": "#b56422",
-            "head": "#1c1716",
-            "beak": "#e8ad2e",
-            "eye": "#ffffff",
-            "tail": "#1c1716"
-          }
+          "body": "#555150",
+          "back": "#555150",
+          "belly": "#b56422",
+          "breast": "#b56422",
+          "head": "#1c1716",
+          "beak": "#e8ad2e",
+          "eye": "#ffffff",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "nyc": {
@@ -43527,26 +41684,14 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@B",
-            "back": "@B.d",
-            "belly": "@Metall.l",
-            "head": "@B",
-            "cap": "@K",
-            "face": "@Weiss",
-            "beak": "@MetallD",
-            "tail": "@B.d"
-          },
-          "paper": {
-            "body": "#8c5530",
-            "back": "#6d4225",
-            "belly": "#bfc7c7",
-            "head": "#8c5530",
-            "cap": "#1c1716",
-            "face": "#ffffff",
-            "beak": "#6f7a7c",
-            "tail": "#6d4225"
-          }
+          "body": "#8c5530",
+          "back": "#6d4225",
+          "belly": "#bfc7c7",
+          "head": "#8c5530",
+          "cap": "#1c1716",
+          "face": "#ffffff",
+          "beak": "#6f7a7c",
+          "tail": "#6d4225"
         },
         "inRegions": {
           "nyc": {
@@ -43579,28 +41724,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@LaubL",
-            "back": "@LaubL",
-            "belly": "@LaubJung",
-            "head": "@Weiss",
-            "cap": "@K",
-            "mask": "@K",
-            "beak": "@K",
-            "wing": "@Or.l",
-            "tail": "@LaubL"
-          },
-          "paper": {
-            "body": "#6aa443",
-            "back": "#6aa443",
-            "belly": "#8fc255",
-            "head": "#ffffff",
-            "cap": "#1c1716",
-            "mask": "#1c1716",
-            "beak": "#1c1716",
-            "wing": "#eea061",
-            "tail": "#6aa443"
-          }
+          "body": "#6aa443",
+          "back": "#6aa443",
+          "belly": "#8fc255",
+          "head": "#ffffff",
+          "cap": "#1c1716",
+          "mask": "#1c1716",
+          "beak": "#1c1716",
+          "wing": "#eea061",
+          "tail": "#6aa443"
         },
         "inRegions": {
           "wid": {
@@ -43635,24 +41767,13 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "@Oliv",
-            "back": "@Oliv.d",
-            "belly": "@C.l",
-            "head": "@Oliv",
-            "beak": "@HolzL",
-            "leg": "@P",
-            "tail": "@Oliv.d"
-          },
-          "paper": {
-            "body": "#8a9a40",
-            "back": "#6c7832",
-            "belly": "#f5ebd1",
-            "head": "#8a9a40",
-            "beak": "#e3bd8a",
-            "leg": "#d98d96",
-            "tail": "#6c7832"
-          }
+          "body": "#8a9a40",
+          "back": "#6c7832",
+          "belly": "#f5ebd1",
+          "head": "#8a9a40",
+          "beak": "#e3bd8a",
+          "leg": "#d98d96",
+          "tail": "#6c7832"
         },
         "inRegions": {
           "is": {
@@ -43685,28 +41806,15 @@
         "air": false,
         "hasBirdX": true,
         "colors": {
-          "classic": {
-            "body": "#b7c43a",
-            "back": "#8c9a3a",
-            "belly": "#e9eab8",
-            "head": "#b7c43a",
-            "cap": "#151515",
-            "beak": "#c9b48a",
-            "wing": "#2a2f1e",
-            "bar": "#f0dd30",
-            "tail": "#2a2f1e"
-          },
-          "paper": {
-            "body": "#8fc255",
-            "back": "#8a9a40",
-            "belly": "#f2e4c2",
-            "head": "#8fc255",
-            "cap": "#1c1716",
-            "beak": "#d7b088",
-            "wing": "#1c1716",
-            "bar": "#e8ad2e",
-            "tail": "#1c1716"
-          }
+          "body": "#8fc255",
+          "back": "#8a9a40",
+          "belly": "#f2e4c2",
+          "head": "#8fc255",
+          "cap": "#1c1716",
+          "beak": "#d7b088",
+          "wing": "#1c1716",
+          "bar": "#e8ad2e",
+          "tail": "#1c1716"
         },
         "inRegions": {
           "sued": {
@@ -43737,24 +41845,13 @@
       "bo": {
         "id": "bo",
         "colors": {
-          "classic": {
-            "fur": "#3b3735",
-            "dark": "#2a2624",
-            "light": "#56504c",
-            "pink": "#9c6e6a",
-            "eye": "#d8bd3a",
-            "ink": "#111111",
-            "stripe": false
-          },
-          "paper": {
-            "fur": "#161211",
-            "dark": "#1c1716",
-            "light": "#555150",
-            "pink": "#9d744b",
-            "eye": "#e8ad2e",
-            "ink": "#1c1716",
-            "stripe": false
-          }
+          "fur": "#161211",
+          "dark": "#1c1716",
+          "light": "#555150",
+          "pink": "#9d744b",
+          "eye": "#e8ad2e",
+          "ink": "#1c1716",
+          "stripe": false
         },
         "regions": [
           "sued"
@@ -43763,22 +41860,12 @@
       "brandur": {
         "id": "brandur",
         "colors": {
-          "classic": {
-            "fur": "@Or",
-            "dark": "@Or.d",
-            "light": "@C.l",
-            "pink": "@P.l",
-            "eye": "@LaubL",
-            "ink": "@B.d"
-          },
-          "paper": {
-            "fur": "#e8802c",
-            "dark": "#b56422",
-            "light": "#f5ebd1",
-            "pink": "#e3aab0",
-            "eye": "#6aa443",
-            "ink": "#6d4225"
-          }
+          "fur": "#e8802c",
+          "dark": "#b56422",
+          "light": "#f5ebd1",
+          "pink": "#e3aab0",
+          "eye": "#6aa443",
+          "ink": "#6d4225"
         },
         "regions": [
           "is"
@@ -43787,22 +41874,12 @@
       "chachamaru": {
         "id": "chachamaru",
         "colors": {
-          "classic": {
-            "fur": "#cf7d3e",
-            "dark": "#9e5422",
-            "light": "#f6e4cb",
-            "pink": "#ec9a92",
-            "eye": "#6a8238",
-            "ink": "#4e2c14"
-          },
-          "paper": {
-            "fur": "#e8802c",
-            "dark": "#8c5530",
-            "light": "#f2e4c2",
-            "pink": "#d98d96",
-            "eye": "#8a9a40",
-            "ink": "#6d4225"
-          }
+          "fur": "#e8802c",
+          "dark": "#8c5530",
+          "light": "#f2e4c2",
+          "pink": "#d98d96",
+          "eye": "#8a9a40",
+          "ink": "#6d4225"
         },
         "regions": [
           "jp"
@@ -43811,22 +41888,12 @@
       "doppa": {
         "id": "doppa",
         "colors": {
-          "classic": {
-            "fur": "@Grau",
-            "dark": "@MetallD",
-            "light": "@Grau.l",
-            "pink": "@P.l",
-            "eye": "@LaubL",
-            "ink": "@K"
-          },
-          "paper": {
-            "fur": "#9a9690",
-            "dark": "#6f7a7c",
-            "light": "#b3b0ac",
-            "pink": "#e3aab0",
-            "eye": "#6aa443",
-            "ink": "#1c1716"
-          }
+          "fur": "#9a9690",
+          "dark": "#6f7a7c",
+          "light": "#b3b0ac",
+          "pink": "#e3aab0",
+          "eye": "#6aa443",
+          "ink": "#1c1716"
         },
         "regions": [
           "is"
@@ -43835,24 +41902,13 @@
       "duke": {
         "id": "duke",
         "colors": {
-          "classic": {
-            "fur": "@K.l",
-            "dark": "@K",
-            "light": "@Weiss",
-            "pink": "@P",
-            "eye": "@Y",
-            "ink": "@K",
-            "stripe": false
-          },
-          "paper": {
-            "fur": "#555150",
-            "dark": "#1c1716",
-            "light": "#ffffff",
-            "pink": "#d98d96",
-            "eye": "#e8ad2e",
-            "ink": "#1c1716",
-            "stripe": false
-          }
+          "fur": "#555150",
+          "dark": "#1c1716",
+          "light": "#ffffff",
+          "pink": "#d98d96",
+          "eye": "#e8ad2e",
+          "ink": "#1c1716",
+          "stripe": false
         },
         "regions": [
           "nyc"
@@ -43861,22 +41917,12 @@
       "kinako": {
         "id": "kinako",
         "colors": {
-          "classic": {
-            "fur": "#dfbe8f",
-            "dark": "#ba9462",
-            "light": "#faf1df",
-            "pink": "#e8a29c",
-            "eye": "#6f7e3c",
-            "ink": "#5a4326"
-          },
-          "paper": {
-            "fur": "#e3bd8a",
-            "dark": "#c99560",
-            "light": "#f5ebd1",
-            "pink": "#d98d96",
-            "eye": "#8a9a40",
-            "ink": "#6d4225"
-          }
+          "fur": "#e3bd8a",
+          "dark": "#c99560",
+          "light": "#f5ebd1",
+          "pink": "#d98d96",
+          "eye": "#8a9a40",
+          "ink": "#6d4225"
         },
         "regions": [
           "jp"
@@ -43885,24 +41931,13 @@
       "kuro": {
         "id": "kuro",
         "colors": {
-          "classic": {
-            "fur": "#2e2d2c",
-            "dark": "#1e1d1c",
-            "light": "#4e4b48",
-            "pink": "#8e6460",
-            "eye": "#dfc242",
-            "ink": "#121110",
-            "stripe": false
-          },
-          "paper": {
-            "fur": "#161211",
-            "dark": "#1c1716",
-            "light": "#555150",
-            "pink": "#9d744b",
-            "eye": "#e8ad2e",
-            "ink": "#1c1716",
-            "stripe": false
-          }
+          "fur": "#161211",
+          "dark": "#1c1716",
+          "light": "#555150",
+          "pink": "#9d744b",
+          "eye": "#e8ad2e",
+          "ink": "#1c1716",
+          "stripe": false
         },
         "regions": [
           "jp"
@@ -43911,30 +41946,16 @@
       "lola": {
         "id": "lola",
         "colors": {
-          "classic": {
-            "fur": "@Weiss",
-            "dark": "@C.d",
-            "light": "@Weiss",
-            "pink": "@P",
-            "eye": "@LaubL",
-            "ink": "@B.d",
-            "patch": [
-              "@Or",
-              "@K.l"
-            ]
-          },
-          "paper": {
-            "fur": "#ffffff",
-            "dark": "#bdb297",
-            "light": "#ffffff",
-            "pink": "#d98d96",
-            "eye": "#6aa443",
-            "ink": "#6d4225",
-            "patch": [
-              "#e8802c",
-              "#555150"
-            ]
-          }
+          "fur": "#ffffff",
+          "dark": "#bdb297",
+          "light": "#ffffff",
+          "pink": "#d98d96",
+          "eye": "#6aa443",
+          "ink": "#6d4225",
+          "patch": [
+            "#e8802c",
+            "#555150"
+          ]
         },
         "regions": [
           "nyc"
@@ -43943,22 +41964,12 @@
       "luna": {
         "id": "luna",
         "colors": {
-          "classic": {
-            "fur": "#9a9fa6",
-            "dark": "#72777e",
-            "light": "#e2e4e6",
-            "pink": "#e0a2a0",
-            "eye": "#7aa04a",
-            "ink": "#3a3e44"
-          },
-          "paper": {
-            "fur": "#9a9690",
-            "dark": "#6f7a7c",
-            "light": "#b3b0ac",
-            "pink": "#e3aab0",
-            "eye": "#6aa443",
-            "ink": "#1c1716"
-          }
+          "fur": "#9a9690",
+          "dark": "#6f7a7c",
+          "light": "#b3b0ac",
+          "pink": "#e3aab0",
+          "eye": "#6aa443",
+          "ink": "#1c1716"
         },
         "regions": [
           "sued"
@@ -43967,30 +41978,16 @@
       "moka": {
         "id": "moka",
         "colors": {
-          "classic": {
-            "fur": "#f3ede2",
-            "dark": "#c9bea9",
-            "light": "#ffffff",
-            "pink": "#ec9a92",
-            "eye": "#5d7c38",
-            "ink": "#4a311c",
-            "patch": [
-              "#b86434",
-              "#332e2a"
-            ]
-          },
-          "paper": {
-            "fur": "#f5ebd1",
-            "dark": "#bdb297",
-            "light": "#ffffff",
-            "pink": "#d98d96",
-            "eye": "#306324",
-            "ink": "#6d4225",
-            "patch": [
-              "#b56422",
-              "#161211"
-            ]
-          }
+          "fur": "#f5ebd1",
+          "dark": "#bdb297",
+          "light": "#ffffff",
+          "pink": "#d98d96",
+          "eye": "#306324",
+          "ink": "#6d4225",
+          "patch": [
+            "#b56422",
+            "#161211"
+          ]
         },
         "regions": [
           "lig"
@@ -43999,30 +41996,16 @@
       "momo": {
         "id": "momo",
         "colors": {
-          "classic": {
-            "fur": "#f6efe4",
-            "dark": "#d6c8b4",
-            "light": "#ffffff",
-            "pink": "#ec9a92",
-            "eye": "#6a853a",
-            "ink": "#543822",
-            "patch": [
-              "#cf7d3e",
-              "#2e2b29"
-            ]
-          },
-          "paper": {
-            "fur": "#f5ebd1",
-            "dark": "#bdb297",
-            "light": "#ffffff",
-            "pink": "#d98d96",
-            "eye": "#8a9a40",
-            "ink": "#6d4225",
-            "patch": [
-              "#e8802c",
-              "#161211"
-            ]
-          }
+          "fur": "#f5ebd1",
+          "dark": "#bdb297",
+          "light": "#ffffff",
+          "pink": "#d98d96",
+          "eye": "#8a9a40",
+          "ink": "#6d4225",
+          "patch": [
+            "#e8802c",
+            "#161211"
+          ]
         },
         "regions": [
           "jp"
@@ -44031,30 +42014,16 @@
       "nala": {
         "id": "nala",
         "colors": {
-          "classic": {
-            "fur": "#f5f0e7",
-            "dark": "#d8d0c2",
-            "light": "#ffffff",
-            "pink": "#ec9a92",
-            "eye": "#6b8a3a",
-            "ink": "#5a3418",
-            "patch": [
-              "#e3913f",
-              "#3b3735"
-            ]
-          },
-          "paper": {
-            "fur": "#f5ebd1",
-            "dark": "#bdb297",
-            "light": "#ffffff",
-            "pink": "#d98d96",
-            "eye": "#8a9a40",
-            "ink": "#6d4225",
-            "patch": [
-              "#e8802c",
-              "#161211"
-            ]
-          }
+          "fur": "#f5ebd1",
+          "dark": "#bdb297",
+          "light": "#ffffff",
+          "pink": "#d98d96",
+          "eye": "#8a9a40",
+          "ink": "#6d4225",
+          "patch": [
+            "#e8802c",
+            "#161211"
+          ]
         },
         "regions": [
           "sued"
@@ -44063,24 +42032,13 @@
       "oliva": {
         "id": "oliva",
         "colors": {
-          "classic": {
-            "fur": "#33312e",
-            "dark": "#22201d",
-            "light": "#545049",
-            "pink": "#9c6e6a",
-            "eye": "#d6be42",
-            "ink": "#141210",
-            "stripe": false
-          },
-          "paper": {
-            "fur": "#161211",
-            "dark": "#1c1716",
-            "light": "#555150",
-            "pink": "#9d744b",
-            "eye": "#e8ad2e",
-            "ink": "#1c1716",
-            "stripe": false
-          }
+          "fur": "#161211",
+          "dark": "#1c1716",
+          "light": "#555150",
+          "pink": "#9d744b",
+          "eye": "#e8ad2e",
+          "ink": "#1c1716",
+          "stripe": false
         },
         "regions": [
           "lig"
@@ -44089,22 +42047,12 @@
       "papito": {
         "id": "papito",
         "colors": {
-          "classic": {
-            "fur": "@Or.l",
-            "dark": "@Or",
-            "light": "@Weiss",
-            "pink": "@P.l",
-            "eye": "@LaubL",
-            "ink": "@B.d"
-          },
-          "paper": {
-            "fur": "#eea061",
-            "dark": "#e8802c",
-            "light": "#ffffff",
-            "pink": "#e3aab0",
-            "eye": "#6aa443",
-            "ink": "#6d4225"
-          }
+          "fur": "#eea061",
+          "dark": "#e8802c",
+          "light": "#ffffff",
+          "pink": "#e3aab0",
+          "eye": "#6aa443",
+          "ink": "#6d4225"
         },
         "regions": [
           "nyc"
@@ -44113,22 +42061,12 @@
       "pesto": {
         "id": "pesto",
         "colors": {
-          "classic": {
-            "fur": "#c9884a",
-            "dark": "#9e602c",
-            "light": "#f4e4c8",
-            "pink": "#e89a90",
-            "eye": "#6e8c3a",
-            "ink": "#4e2f18"
-          },
-          "paper": {
-            "fur": "#e8802c",
-            "dark": "#8c5530",
-            "light": "#f2e4c2",
-            "pink": "#d98d96",
-            "eye": "#8a9a40",
-            "ink": "#6d4225"
-          }
+          "fur": "#e8802c",
+          "dark": "#8c5530",
+          "light": "#f2e4c2",
+          "pink": "#d98d96",
+          "eye": "#8a9a40",
+          "ink": "#6d4225"
         },
         "regions": [
           "lig"
@@ -44137,22 +42075,12 @@
       "romeo": {
         "id": "romeo",
         "colors": {
-          "classic": {
-            "fur": "#979ca2",
-            "dark": "#70757b",
-            "light": "#e5e7e9",
-            "pink": "#dca2a0",
-            "eye": "#78964e",
-            "ink": "#393d42"
-          },
-          "paper": {
-            "fur": "#9a9690",
-            "dark": "#6f7a7c",
-            "light": "#b3b0ac",
-            "pink": "#e3aab0",
-            "eye": "#8a9a40",
-            "ink": "#1c1716"
-          }
+          "fur": "#9a9690",
+          "dark": "#6f7a7c",
+          "light": "#b3b0ac",
+          "pink": "#e3aab0",
+          "eye": "#8a9a40",
+          "ink": "#1c1716"
         },
         "regions": [
           "lig"
@@ -44161,24 +42089,13 @@
       "skuggi": {
         "id": "skuggi",
         "colors": {
-          "classic": {
-            "fur": "@K.l",
-            "dark": "@K",
-            "light": "@K.l",
-            "pink": "@Holz.d",
-            "eye": "@Y",
-            "ink": "@K",
-            "stripe": false
-          },
-          "paper": {
-            "fur": "#555150",
-            "dark": "#1c1716",
-            "light": "#555150",
-            "pink": "#9d744b",
-            "eye": "#e8ad2e",
-            "ink": "#1c1716",
-            "stripe": false
-          }
+          "fur": "#555150",
+          "dark": "#1c1716",
+          "light": "#555150",
+          "pink": "#9d744b",
+          "eye": "#e8ad2e",
+          "ink": "#1c1716",
+          "stripe": false
         },
         "regions": [
           "is"
@@ -44187,22 +42104,12 @@
       "smokey": {
         "id": "smokey",
         "colors": {
-          "classic": {
-            "fur": "@Grau",
-            "dark": "@MetallD",
-            "light": "@Grau.l",
-            "pink": "@P.l",
-            "eye": "@Y",
-            "ink": "@K"
-          },
-          "paper": {
-            "fur": "#9a9690",
-            "dark": "#6f7a7c",
-            "light": "#b3b0ac",
-            "pink": "#e3aab0",
-            "eye": "#e8ad2e",
-            "ink": "#1c1716"
-          }
+          "fur": "#9a9690",
+          "dark": "#6f7a7c",
+          "light": "#b3b0ac",
+          "pink": "#e3aab0",
+          "eye": "#e8ad2e",
+          "ink": "#1c1716"
         },
         "regions": [
           "nyc"
@@ -44211,30 +42118,16 @@
       "snaelda": {
         "id": "snaelda",
         "colors": {
-          "classic": {
-            "fur": "@Weiss",
-            "dark": "@C.d",
-            "light": "@Weiss",
-            "pink": "@P",
-            "eye": "@Oliv",
-            "ink": "@B.d",
-            "patch": [
-              "@Or",
-              "@K.l"
-            ]
-          },
-          "paper": {
-            "fur": "#ffffff",
-            "dark": "#bdb297",
-            "light": "#ffffff",
-            "pink": "#d98d96",
-            "eye": "#8a9a40",
-            "ink": "#6d4225",
-            "patch": [
-              "#e8802c",
-              "#555150"
-            ]
-          }
+          "fur": "#ffffff",
+          "dark": "#bdb297",
+          "light": "#ffffff",
+          "pink": "#d98d96",
+          "eye": "#8a9a40",
+          "ink": "#6d4225",
+          "patch": [
+            "#e8802c",
+            "#555150"
+          ]
         },
         "regions": [
           "is"
@@ -44243,22 +42136,12 @@
       "willy": {
         "id": "willy",
         "colors": {
-          "classic": {
-            "fur": "#e3913f",
-            "dark": "#c2692a",
-            "light": "#f8e3c2",
-            "pink": "#ec9a92",
-            "eye": "#4b5d24",
-            "ink": "#5a3418"
-          },
-          "paper": {
-            "fur": "#e8802c",
-            "dark": "#8c5530",
-            "light": "#f2e4c2",
-            "pink": "#d98d96",
-            "eye": "#306324",
-            "ink": "#6d4225"
-          }
+          "fur": "#e8802c",
+          "dark": "#8c5530",
+          "light": "#f2e4c2",
+          "pink": "#d98d96",
+          "eye": "#306324",
+          "ink": "#6d4225"
         },
         "regions": [
           "sued"
@@ -45831,7 +43714,7 @@
         },
         {
           "id": "cats",
-          "label": "cats (classic + paper)",
+          "label": "cats (Fellfarben)",
           "status": "ok",
           "detail": "4 Katzen"
         },
@@ -45935,7 +43818,7 @@
         },
         {
           "id": "cats",
-          "label": "cats (classic + paper)",
+          "label": "cats (Fellfarben)",
           "status": "ok",
           "detail": "4 Katzen"
         },
@@ -46063,7 +43946,7 @@
         },
         {
           "id": "cats",
-          "label": "cats (classic + paper)",
+          "label": "cats (Fellfarben)",
           "status": "ok",
           "detail": "4 Katzen"
         },
@@ -46191,7 +44074,7 @@
         },
         {
           "id": "cats",
-          "label": "cats (classic + paper)",
+          "label": "cats (Fellfarben)",
           "status": "ok",
           "detail": "4 Katzen"
         },
@@ -46319,7 +44202,7 @@
         },
         {
           "id": "cats",
-          "label": "cats (classic + paper)",
+          "label": "cats (Fellfarben)",
           "status": "ok",
           "detail": "4 Katzen"
         },
@@ -46447,7 +44330,7 @@
         },
         {
           "id": "cats",
-          "label": "cats (classic + paper)",
+          "label": "cats (Fellfarben)",
           "status": "ok",
           "detail": "0 Katzen"
         },
@@ -46575,7 +44458,7 @@
         },
         {
           "id": "cats",
-          "label": "cats (classic + paper)",
+          "label": "cats (Fellfarben)",
           "status": "ok",
           "detail": "0 Katzen"
         },

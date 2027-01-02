@@ -546,5 +546,5 @@ wege: [
     kleid: { top: ['papier', 'stroh', 'altrosa', 'zinnober', 'indigo', 'ocker'], pantsC: ['papier', 'stroh', 'meer', 'indigo', 'zinnober', 'maigruen'], boots: ['dunkelholz', 'terrakotta', 'stroh', 'ocker', 'zinnober', 'tinte'] }
   },
   ground: { soil: [TOPF.dunkelholz, TOPF.tinte], path: TOPF.terrakotta, lawn: { win: TOPF.ocker, spr: TOPF.ocker, sum: TOPF.ocker, dry: TOPF.ocker, aut: TOPF.ocker, side: TOPF.zinnober } },
-  scene: { sky: [TOPF.altrosa, TOPF.indigo], hemi: [TOPF.papier, TOPF.dunkelholz], sun: TOPF.papier, hill: [TOPF.altrosa, TOPF.indigo], haze: TOPF.papier, hills: [] }
+  scene: { hemi: [TOPF.papier, TOPF.dunkelholz], sun: TOPF.papier, berg: TOPF.altrosa }
 });

@@ -33,7 +33,7 @@ const weltPalette = (k) => {
   const rd = typeof REGIONS !== 'undefined' && REGIONS[k] ? REGIONS[k] : null;
   if (rd && rd.ground && rd.scene) {
     const sea = (rd.scene.sky && rd.scene.sky[0]) || TOPF.schnee;
-    const mid = (rd.scene.hill && rd.scene.hill[0]) || (rd.ground.lawn && rd.ground.lawn.side) || TOPF.oliv;
+    const mid = rd.scene.berg || (rd.ground.lawn && rd.ground.lawn.side) || TOPF.oliv;
     const land = rd.ground.path || TOPF.sand;
     const ink = (rd.ground.soil && rd.ground.soil[0]) || TOPF.holz;
     const acc = k === 'lig'
@@ -147,7 +147,6 @@ const WELT_BERGE = [
   // Himalaya
   { n: 'Himalaya', pts: [[34, 75, 1.05], [30, 82, 1.2], [28.5, 89, 1.25], [29, 96, 1.1], [32, 100, 0.95]] }
 ];
-const weltPoly = (pts) => pts.map(([la, ln], i) => { const [x, y] = weltXY(la, ln); return (i ? 'L' : 'M') + x + ',' + y; }).join('') + 'Z';
 const weltBergSVG = (b, cInk, cMid, cLand) => b.pts.map(([la, ln, sc]) => {
   const [x, y] = weltXY(la, ln), w = 13 * sc, h = 11 * sc;
   return '<g transform="translate(' + x + ',' + y + ')">'

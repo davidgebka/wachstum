@@ -4,7 +4,7 @@
 const FARBEN = REG.farben || REGIONS.sued.farben;
 STYLE.abstrakt = (() => { try { const q = new URLSearchParams(location.search).get('bild'); if (q === 'abstrakt') localStorage.setItem('wachstum-bild', q); else if (q) localStorage.removeItem('wachstum-bild'); return localStorage.getItem('wachstum-bild') === 'abstrakt'; } catch (e) { return false; } })();
 (() => {
-  const a = STYLE.stile[STYLE.akt], T = STYLE.topf; if (!a || !a.palette) return; // klassisch bleibt bei Literalen
+  const a = STYLE.stil, T = STYLE.topf;
   const abs = STYLE.abstrakt, lies = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const hexOk = (h) => typeof h === 'string' && /^#[0-9a-f]{6}$/i.test(h);
   if (STYLE.paletteRegion) {
@@ -41,9 +41,9 @@ STYLE.abstrakt = (() => { try { const q = new URLSearchParams(location.search).g
 // Hintergrund (#2): eine ruhige Farbe aus der Region
 const horizontFarbe = () => { const n = STYLE.abstrakt ? FARBEN.abstrakt.horizont : FARBEN.horizont; return STYLE.paletteRegion ? palSnap(STYLE.topf[n]) : palHex('Himmel', STYLE.topf[n]); };
 // Kleidung: sechs Farben je Kategorie aus der Regionspalette (die Stelle in der Liste wird gespeichert)
-const kleidFarben = (k, alt) => { const a = STYLE.stile[STYLE.akt]; return a && a.palette && FARBEN.kleid[k] ? FARBEN.kleid[k].map((n) => palSnap(STYLE.topf[n])) : alt; };
+const kleidFarben = (k, alt) => { return FARBEN.kleid[k] ? FARBEN.kleid[k].map((n) => palSnap(STYLE.topf[n])) : alt; };
 // ---------- Kontrast (WCAG) ----------
 const kLum = (h) => { const n = parseInt(h.slice(1), 16), f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f((n >> 16) & 255) + 0.7152 * f((n >> 8) & 255) + 0.0722 * f(n & 255); };
 const kontrast = (a, b) => { const x = kLum(a), y = kLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 // Farbe so weit abdunkeln oder aufhellen, bis sie auf allen Gründen lesbar ist
-const lesbar = (h, gruende, ziel) => { const zu = kLum(gruende[0]) > 0.3 ? '#000000' : '#ffffff'; let c = h; for (let i = 0; i <= 20; i++) { c = i ? STYLE.mische(h, zu, i / 20) : h; if (gruende.every((g) => kontrast(c, g) >= ziel)) break; } return c; };
+const lesbar = (h, gruende, ziel) => { const zu = kLum(gruende[0]) > 0.3 ? MISCH.schwarz : MISCH.weiss; let c = h; for (let i = 0; i <= 20; i++) { c = i ? STYLE.mische(h, zu, i / 20) : h; if (gruende.every((g) => kontrast(c, g) >= ziel)) break; } return c; };

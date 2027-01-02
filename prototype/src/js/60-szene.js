@@ -1,20 +1,17 @@
 // ---------- three.js ----------
-const SZC = STYLE.g('szene'); // Farben der Szene im Stil-Paket (00d-stil-bauten.js)
+const SZC = STYLE.g('szene'); // Farben der Szene im Stil (00i-papier-gruppen.js)
 const LIC = STYLE.g('licht'), NAC = STYLE.g('nach'); // Renderer, Licht und Nachbearbeitung (00g-stil-licht.js)
 const canvas = $('#gl'), stageEl = $('#stage');
 let R;
 try { R = new THREE.WebGLRenderer({ canvas, antialias: LIC.antialias, alpha: true }); } catch (e) { R = null; }
 if (!R) { $('#nogl').style.display = 'flex'; return; }
 R.setPixelRatio(Math.min(window.devicePixelRatio || 1, STYLE.handy && LIC.pixelMaxHandy ? Math.min(LIC.pixelMax, LIC.pixelMaxHandy) : LIC.pixelMax));
-if (LIC.toneMapping) R.toneMapping = LIC.toneMapping;
-if (LIC.ausgabe !== 3000) R.outputEncoding = LIC.ausgabe;
-if (NAC.an) STYLE.nachAn(R, NAC);
+STYLE.nachAn(R, NAC);
 const scene = new THREE.Scene();
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -60, 60);
 const SCN = regF('scene'), GRD = regF('ground');
 // Horizont (#2): eine Fläche in einer Farbe der Regionspalette, mit dem Überdruck der Jahreszeit (jahrTick). In der dunklen Oberfläche dieselbe Farbe, stark abgedunkelt.
-const skyAlt = !STYLE.stile[STYLE.akt].palette && SCN.sky; // klassisch (archiviert) behält den Himmel des Pakets
-const skyBase = skyAlt ? skyAlt[0] : horizontFarbe(), skyN = skyAlt ? skyAlt[1] : STYLE.mische(skyBase, '#14121a', 0.82);
+const skyBase = horizontFarbe(), skyN = STYLE.mische(skyBase, MISCH.nacht, 0.82);
 const himmelSetzen = (c) => stageEl.style.setProperty('--scene', 'light-dark(' + c + ', ' + skyN + ')');
 himmelSetzen(skyBase);
 // Überdruck: Jahreszeit als deckende Schicht (Farbe, Deckkraft), Tageszeit additiv; beides liest der Shader (00g, 54)
@@ -32,7 +29,7 @@ const jahrTick = (d, hoch) => {
 };
 const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
-if (LIC.schattenArt === 'karte') STYLE.karteAn(R, sunL, LIC, scene);
+STYLE.karteAn(R, sunL, LIC, scene);
 let eveK = 0, eveL = 0; // Abendstimmung 0–1: Himmel und Lichter, Licht auf dem Garten (85h-strom.js)
 const lam = (c, o) => { const m = new THREE.MeshLambertMaterial(Object.assign({ color: typeof c === 'string' && c.startsWith('#') && typeof palSnap === 'function' ? palSnap(c) : c }, o || {})); if (o && o.transparent) m.userData.glas = 1; return m; }; // glas: von sich aus durchsichtig, nicht nur gerade ausgeblendet
 // Rasen, Wege, Kompass
@@ -44,24 +41,20 @@ const clearG = (g) => { while (g.children.length) { const o = g.children.pop(); 
 const PATHR = []; // Wege in Weltkoordinaten (für die Wiese)
 const buildGround = () => {
   clearG(groundG); LAWN.w = GARD.lawn.w; LAWN.d = GARD.lawn.d; LAWN.z = -0.2;
-  const schicht = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].bodenSchichten);
   const sh = rrect(LAWN.w, LAWN.d, LAWN.r);
   const hatSockel = !KAN && !!(GEL.umgebung || GEL.strasse || (GEL.bach && !GEL.terrasse) || (GEL.terrasse && !GEL.bach));
   if (KAN) kanalBoden(groundG);
   else if (hatSockel) {
     const lawn = new THREE.Mesh(new THREE.PlaneGeometry(LAWN.w, LAWN.d), lawnMats[0]);
     lawn.rotation.x = -Math.PI / 2; lawn.position.set(LAWN.x, 0, LAWN.z); lawn.receiveShadow = true; groundG.add(lawn);
-  } else if (schicht) {
+  } else {
     const cap = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: false, curveSegments: 10 }), lawnMats);
     cap.rotation.x = -Math.PI / 2; cap.position.set(LAWN.x, -0.06, LAWN.z); groundG.add(cap);
     const mid = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelEnabled: false, curveSegments: 10 }), lawnMats[1]);
     mid.rotation.x = -Math.PI / 2; mid.position.set(LAWN.x, -0.22, LAWN.z); groundG.add(mid);
     const deepC = (typeof REG !== 'undefined' && REG && REG.props && REG.props.slabBot) || STYLE.palette.rolle('K');
-    const bot = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.24, bevelEnabled: false, curveSegments: 10 }), lam(deepC && deepC !== '#ff00ff' ? deepC : 0x1c1716));
+    const bot = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.24, bevelEnabled: false, curveSegments: 10 }), lam(deepC && deepC !== '#ff00ff' ? deepC : TOPF.tinte));
     bot.rotation.x = -Math.PI / 2; bot.position.set(LAWN.x, -0.46, LAWN.z); groundG.add(bot);
-  } else {
-    const lawn = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.14, bevelEnabled: false, curveSegments: 10 }), lawnMats);
-    lawn.rotation.x = -Math.PI / 2; lawn.position.set(LAWN.x, -0.14, LAWN.z); groundG.add(lawn);
   }
   // eigene Wege stehen in Metern im Datensatz; die alten Standardwege wachsen mit dem Rasen mit
   const own = !!GARD.paths, fx = own ? 1 : LAWN.w / 7.8, fz = own ? 1 : LAWN.d / 5.6;
@@ -149,8 +142,8 @@ const placeBlos = (T) => { let n = 0; T.balls.forEach((b) => { if (!b.visible) r
 // Stammradius unten (wächst mit dem Alter) und in Höhe y über dem Boden: der Stamm läuft nach oben auf 55 % zu (unitCyl); die Leiter (64-figur.js) lehnt sich an diese Fläche
 const trunkR0 = (t) => Math.min(0.16, 0.035 + 0.009 * t.s.age) + Math.max(0, Math.min(0.09, 0.004 * (t.s.age - 14))); // alte Bäume legen am Stamm weiter zu
 const trunkR = (t, y) => trunkR0(t) * (1 - 0.45 * Math.max(0, Math.min(1, y / (ulOf(t.art, t.ul).stem + 0.12))));
-const OBSTK = STYLE.g('obst'); // Farben des Baums im Stil-Paket (00a-stil-pflanzen.js)
-const baumTraeger = (t) => { const T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.wasserschoss), crownM: lam(OBSTK.laub), lightM: lam(OBSTK.kroneHell), blosM: lam(OBSTK.blueteStart), fruitM: lam(OBSTK.fruchtStart), shadow: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SZC.schattenBaum, transparent: true, opacity: 0.22, depthWrite: false })), key: '' }; T.shadow.rotation.x = -Math.PI / 2; T.shadow.position.y = 0.005; T.shadow.visible = false; scene.add(T.shadow); T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; return T; };
+const OBSTK = STYLE.g('obst'); // Farben des Baums im Stil (00i-papier-gruppen.js)
+const baumTraeger = (t) => { const T = TREES3[t.id] = { g: new THREE.Group(), barkM: lam(OBSTK.rinde), wsM: lam(OBSTK.wasserschoss), crownM: lam(OBSTK.laub), lightM: lam(OBSTK.kroneHell), blosM: lam(OBSTK.blueteStart), fruitM: lam(OBSTK.fruchtStart), key: '' }; T.g.userData.tree = t.id; treesG.add(T.g); T.fade = 1; return T; };
 const buildTree3 = (t, G) => {
   let T = TREES3[t.id];
   if (!T) T = baumTraeger(t);
@@ -161,7 +154,7 @@ const buildTree3 = (t, G) => {
   const age = t.s.age, rT = trunkR0(t), base = new THREE.Vector3(0, stem, 0);
   T.g.add(stick(T.barkM, new THREE.Vector3(0, 0, 0), UP, stem + 0.12, rT)); if (!OBST[t.art].staude) stammAlter(T, t, stem, rT);
   if (T.geos) T.geos.forEach((g) => g.dispose()); if (T.blosI) T.blosI.dispose(); if (T.fruitI) T.fruitI.dispose();
-  T.balls = []; T.fruits = []; T.ws = []; T.geos = []; T.segs = [[0, 0, 0, 0, stem + 0.12, 0, rT, rT * 0.55, 'b']]; // Segmente für die Papierkarten (54c): Anfang, Ende, Radien, Art
+  T.balls = []; T.fruits = []; T.ws = []; T.geos = []; T.segs = [[0, 0, 0, 0, stem + 0.12, 0, rT, rT * 0.55, 'b']]; // Segmente für die Papierkarten (54b): Anfang, Ende, Radien, Art
   seed = 97 + (+t.id.slice(1)) * 13;
   const staude = OBST[t.art].staude; T.barkM.color.set(staude ? TOPF.oliv : OBSTK.rinde);
   G.forEach((g, i) => {
@@ -185,7 +178,7 @@ const buildTree3 = (t, G) => {
   T.sp = sp;
   return T;
 };
-const dropTrees3 = () => { Object.keys(TREES3).forEach((id) => { if (!GARD.trees.some((t) => t.id === id) && !waldById(id)) { treesG.remove(TREES3[id].g); scene.remove(TREES3[id].shadow); delete TREES3[id]; } }); };
+const dropTrees3 = () => { Object.keys(TREES3).forEach((id) => { if (!GARD.trees.some((t) => t.id === id) && !waldById(id)) { treesG.remove(TREES3[id].g); delete TREES3[id]; } }); };
 // Aussehen am Tag: kahl, Austrieb, Blüte, Laub, Schorf, Herbstfarben, Früchte vom Ansatz bis zur Ernte
 const fruitMode = (T) => { const tr = T.fruitM.transparent; T.fruitI.visible = !tr; T.fruits.forEach((f, i) => { f.m.visible = tr && i < T.fruitN; }); };
 const treeLook3 = (t, d) => {
@@ -297,7 +290,7 @@ const buildBedMeshes = () => {
 let sunHours = null, shadeNow = null;
 // Laubdecke: ab dem Abdecken bis Jahresende, und im neuen Jahr bis Anfang April, solange das Feld noch leer ist
 const winterCover = (c, d) => !phaseOf(c, d) && (actsOf('cover', c.b.id, st.year).some((e) => e.d <= d) || (d < seas('laubdeckeBis') && !!(CARRY[cellKey(c)] || [])[2] && CARRY[cellKey(c)][0] === st.year - 1));
-const BEETK = STYLE.g('beet'); // Farben der Beetfläche, Auswahl und Wurzelansicht (00a-stil-pflanzen.js)
+const BEETK = STYLE.g('beet'); // Farben der Beetfläche, Auswahl und Wurzelansicht (00i-papier-gruppen.js)
 const KRANK = 0.15, krankAt = (c) => Math.max(c.hs[dI(st.day)], c.sd[dI(st.day)] * 0.9);
 const drawSoil = (b, big) => {
   const g = b.soilCv.getContext('2d'), w = 128;
@@ -412,8 +405,6 @@ const buildCellMeshes = () => {
     c.blob = new THREE.Mesh(unitPlane, new THREE.MeshBasicMaterial({ map: blobT, transparent: true, depthWrite: false }));
     c.blob.rotation.x = -Math.PI / 2; c.blob.position.set(c.x + 0.02, y + 0.002, c.z + 0.02); plantG.add(c.blob);
     c.stake = new THREE.Mesh(stakeGeo, stakeM); c.stake.position.set(c.x - 0.06, y + 0.75, c.z + 0.04); c.stake.visible = false; plantG.add(c.stake); if (THAUS && c.b.huelle && c.b.huelle.raum) { c.stake.scale.set(0.35, 1.15, 0.35); c.stake.position.y = y + 0.86; } // Schnur statt Stab
-    c.shadow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: SZC.schattenZelle, transparent: true, opacity: 0.2, depthWrite: false }));
-    c.shadow.visible = false; plantG.add(c.shadow);
   });
   // C3-5 (nur papier): Pflanzen und Fußschatten zeichnet das gemeinsame Netz (54-pflanzen-papier.js); die Einzeltafeln bleiben als unsichtbare Träger für Größe, Lage, Treffer und Schattenwerfer
   if (pbInit()) cells.forEach((c) => { [c.spr, c.topm, c.blob].forEach((o) => { o.material.visible = false; }); });
@@ -432,16 +423,7 @@ const arcLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMa
 const sunDisc = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.strokeStyle = STYLE.c('sonneStrahl'); g.lineWidth = 7; for (let q = 0; q < 12; q++) { const a = q * Math.PI / 6; g.beginPath(); g.moveTo(64 + Math.cos(a) * 40, 64 + Math.sin(a) * 40); g.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58); g.stroke(); } g.fillStyle = STYLE.c('sonneScheibe'); g.beginPath(); g.arc(64, 64, 30, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })(), depthTest: false }));
 sunG.add(sunDisc);
 let treeNow = []; // Kronen heute: Mitte, Radius mit Laub
-// Schatten von Hecken und Schuppen auf dem Rasen (nur in der Sonnenansicht)
-const wallShadow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: STYLE.c('schatten'), transparent: true, opacity: 0.22, depthWrite: false })); wallShadow.rotation.x = -Math.PI / 2; wallShadow.position.y = 0.004; wallShadow.visible = false; scene.add(wallShadow);
 // Polygon auf das Rasenrechteck zuschneiden (Sutherland-Hodgman), Punkte als (x, -z)
-const clipLawn = (pts) => {
-  const x0 = LAWN.x - LAWN.w / 2 + 0.05, x1 = LAWN.x + LAWN.w / 2 - 0.05, y0 = -(LAWN.z + LAWN.d / 2 - 0.05), y1 = -(LAWN.z - LAWN.d / 2 + 0.05);
-  const edges = [[(p) => p.x >= x0, (a, b) => new THREE.Vector2(x0, a.y + (b.y - a.y) * (x0 - a.x) / (b.x - a.x))], [(p) => p.x <= x1, (a, b) => new THREE.Vector2(x1, a.y + (b.y - a.y) * (x1 - a.x) / (b.x - a.x))], [(p) => p.y >= y0, (a, b) => new THREE.Vector2(a.x + (b.x - a.x) * (y0 - a.y) / (b.y - a.y), y0)], [(p) => p.y <= y1, (a, b) => new THREE.Vector2(a.x + (b.x - a.x) * (y1 - a.y) / (b.y - a.y), y1)]];
-  let out = pts;
-  edges.forEach(([inside, cut]) => { const inp = out; out = []; inp.forEach((cur, i) => { const prev = inp[(i + inp.length - 1) % inp.length]; if (inside(cur)) { if (!inside(prev)) out.push(cut(prev, cur)); out.push(cur); } else if (inside(prev)) out.push(cut(prev, cur)); }); });
-  return out;
-};
 const treeBlocks = (px, py, pz, ex, ey, ez) => treeNow.some((tr) => { if (tr.r <= 0) return false; const cx = tr.x - px, cy = tr.cy - py, cz = tr.z - pz, t = cx * ex + cy * ey + cz * ez; return t > 0 && cx * cx + cy * cy + cz * cz - t * t < tr.r * tr.r; });
 // Ausblenden, was in Beet- und Pflanzenansicht vor dem Beet steht
 const fadeMats = (obj) => { const out = []; obj.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (!out.includes(m)) out.push(m); }); }); return out; };

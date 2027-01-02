@@ -1,12 +1,5 @@
 // ---------- Regionen-Paket New York (Lower East Side, 1970; Steckbrief und Quellen: docs/regionen/newyork.txt) ----------
 // Eine Baulücke zwischen Brandmauern: Schutt räumen, Hochbeete aus Fundstücken bauen, Hydrant statt Wasserhahn, Leute am Zaun.
-const HAUSZEILE = (y, tief, z) => { // Dächer von Mietshäusern mit Wassertürmen als Silhouette, von links nach rechts
-  let q = z, x = 0, d = 'M0 300 L0 ' + y; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
-  while (x < 1000) { const w = 46 + Math.round(r() * 60), h = Math.round(y - r() * tief), e = Math.min(1000, x + w); d += ` L${x} ${h} L${e} ${h}`;
-    if (w > 62 && r() < 0.55 && e < 990) { const m = x + 24; d = d.replace(new RegExp(` L${e} ${h}$`), ` L${m - 8} ${h} L${m - 7} ${h - 9} L${m - 10} ${h - 9} L${m - 10} ${h - 23} L${m} ${h - 31} L${m + 10} ${h - 23} L${m + 10} ${h - 9} L${m + 7} ${h - 9} L${m + 8} ${h} L${e} ${h}`); }
-    x = e; }
-  return d + ' L1000 300 Z';
-};
 REGDEF.nyc = (S) => ({
   ...S, wip: false, ownLook: true, n: 'New York', sorten: undefined, gardenName: 'The Lot', loc0: 'lowereast', jahr: 1970, welt: 'nordamerika', robo: {},
   can: { lawn: false, power: false, tap: false },
@@ -183,14 +176,7 @@ wege: [
     kleid: { top: ['ocker', 'zinnober', 'meer', 'papier', 'terrakotta', 'waldgruen'], pantsC: ['schieferblau', 'holz', 'tinte', 'terrakotta', 'lehm', 'waldgruen'], boots: ['holz', 'tinte', 'zinnober', 'papier', 'ocker', 'schieferblau'] }
   },
   ground: { soil: [TOPF.holz, TOPF.holz], path: TOPF.sand, lawn: { win: TOPF.lehm, spr: TOPF.lehm, sum: TOPF.lehm, dry: TOPF.lehm, aut: TOPF.lehm, side: TOPF.holz } },
-  scene: {
-    sky: [TOPF.papier, TOPF.schieferblau], hemi: [TOPF.papier, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.terrakotta, TOPF.kohle], haze: TOPF.papier,
-    hills: [
-      { d: HAUSZEILE(150, 74, 19), fill: TOPF.meer, eve: TOPF.schieferblau, win: TOPF.schiefer, rain: TOPF.schiefer },
-      { d: HAUSZEILE(190, 48, 5), fill: TOPF.terrakotta, eve: TOPF.holz, win: TOPF.holz, rain: TOPF.holz },
-      { d: HAUSZEILE(230, 30, 41), fill: TOPF.holz, eve: TOPF.tinte, win: TOPF.tinte, rain: TOPF.tinte }
-    ]
-  },
+  scene: { hemi: [TOPF.papier, TOPF.schiefer], sun: TOPF.papier, berg: TOPF.terrakotta },
   props: { dielen: [TOPF.lehm, TOPF.holz, TOPF.sand], wallStones: [TOPF.terrakotta, TOPF.holz, TOPF.schiefer], barrel: TOPF.schieferblau, scareCoats: [TOPF.meer, TOPF.zinnober, TOPF.ocker], scareHats: [TOPF.ocker, TOPF.zinnober] },
   well: 'oelschoepf', werkzeug: 'gebraucht', scheuche: 'disco', schneemann: { kugeln: 3 },
   momente: [[80, 'Aufräumtag im Frühling'], [105, 'Letzter Frost'], [185, 'Unabhängigkeitstag'], [230, 'Blockfest'], [304, 'Halloween'], [320, 'Erster Frost']],

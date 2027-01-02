@@ -38,7 +38,7 @@ const menue = async (page, k) => { await page.click('#infoBtn'); await page.clic
 const bauen = async (page, titel) => { await reiter(page, 'garten'); await page.click('#secPlant [data-act=bauen]'); await page.locator('#secPlant .tourPick button', { has: page.locator('b', { hasText: titel }) }).first().click(); };
 const ansicht = async (page) => { if (!(await page.locator('#czNav2').isVisible())) await page.click('#czViewTog'); }; // Folgen, Klang, Abend
 // Stufe wechseln: Auf dem Schirm steht der eine Modus-Knopf (Durchschalten geprüft in handy.spec.js); hier direkt zur gewünschten Stufe
-const stufe = async (page, m) => { const b = page.locator('#modeSeg [data-m=' + m + ']'); if (await b.isVisible()) await b.click(); else await b.evaluate((e) => e.click()); };
+const stufe = (page, m) => page.evaluate((k) => { window.__api.stufe(k); }, m);
 // „Rückgängig“ in der Meldung: direkt auslösen, weil die Meldung auf langsamen Rechnern schon ausgeblendet ist, bis der Klick ankommt
 const rueckgaengig = (page) => page.evaluate(() => document.querySelector('#toast button').click());
 // Wege abkürzen: die Figur steht einen halben Meter vor dem Ziel und geht nur den Rest; bis fn etwas liefert

@@ -1,13 +1,13 @@
 // ---------- Papierschnitt-Regler (C3-6): ein Block für helle Schnittkante und versetzten Papierschatten ----------
 // Werte stehen im Stil (Gruppe `papierschnitt` in 00h-stil-papier.js): `an`, `staerke` (Faktor 0 bis 2) und die Grundwerte für Tiere und Puppe; die Grundwerte
 // der Pflanzen und Karten stehen weiter in `pflanzen.papier` (00i-papier-gruppen.js). Alle Maler lesen hier: `an: false` oder `staerke: 0` schaltet Kante und
-// Papierschatten überall ab, `staerke: 2` verdoppelt Schattendeckkraft und Kantenbreite. In klassisch gibt es die Gruppe nicht: f() ist 0, nichts läuft.
+// Papierschatten überall ab, `staerke: 2` verdoppelt Schattendeckkraft und Kantenbreite.
 // Zur Laufzeit: __api.papierschnitt({ an, staerke }) wirkt sofort auf Pflanzen, Karten und Puppe; die gemalten Tiertafeln (Katzen, Vögel, Schwalben, Hund)
 // tragen den Wert, der beim Laden galt (`?schnitt=<Faktor>` in der Adresse überstimmt `staerke` nur für diesen Aufruf, zum Prüfen).
-const PSG = STYLE.g('papierschnitt') || null;
+const PSG = STYLE.g('papierschnitt');
 const PSC = {
-  g: PSG, an: !!(PSG && PSG.an), staerke: PSG ? PSG.staerke : 0, hooks: [],
-  f() { return PSG && this.an ? Math.max(0, Math.min(2, this.staerke)) : 0; }, // wirksamer Faktor 0..2
+  g: PSG, an: PSG.an, staerke: PSG.staerke, hooks: [],
+  f() { return this.an ? Math.max(0, Math.min(2, this.staerke)) : 0; }, // wirksamer Faktor 0..2
   sA(a) { return Math.min(1, a * this.f()); }, // Schattendeckkraft
   kw(w) { return w * this.f(); }, // Kantenbreite
   // Gemalte Tiertafel (Leinwand mit fertigem Bild, Einheiten der Tafel: k Pixel je Einheit): Schatten versetzt darunter, helle Kante innen am Rand.

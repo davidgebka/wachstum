@@ -14,20 +14,6 @@ const umgApplyClip = (G) => G.traverse((q) => {
 });
 
 const umgSchatten = (G) => G.traverse((q) => { if (q.isMesh) { q.castShadow = false; q.receiveShadow = true; q.userData.stilSchatten = 1; } });
-const umgFadeTex = (() => {
-  let tx = null;
-  return () => {
-    if (tx) return tx;
-    const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
-    const gr = g.createRadialGradient(128, 128, 62, 128, 128, 128);
-    gr.addColorStop(0, 'rgba(255,255,255,0.42)');
-    gr.addColorStop(0.7, 'rgba(255,255,255,0.28)');
-    gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
-    tx = new THREE.CanvasTexture(c);
-    return tx;
-  };
-})();
 
 // Einheitlicher, abgerundeter Sockel für die gesamte sichtbare Landschaft einer Region (wie LAWN mit rrect + ExtrudeGeometry)
 const landAktiv = () => {

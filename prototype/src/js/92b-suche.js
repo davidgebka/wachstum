@@ -85,7 +85,7 @@ const sucheListe = () => {
   smItems().forEach(([g, items]) => items.forEach(([k, t, s]) => dazu(g, t.replace(' · Neu!', ''), s, () => smLos(k))));
   dazu('Klang & Musik', st.music ? 'Musik ausschalten' : 'Musik einschalten', '', zu(() => { setMusic(!st.music); navBtns(); })); dazu('Klang & Musik', st.sound ? 'Geräusche ausschalten' : 'Geräusche einschalten', 'Vögel, Arbeit, Wetter', zu(() => { setAmb(!st.sound); navBtns(); }));
   dazu('Einstellungen', 'Menü & Einstellungen', 'Klang, Figur, Hilfe', () => ACT.sysMenu());
-  STUFEN.forEach(([k, n], i) => { if (k !== stufeOf() && frei(i < 2 ? 'zuschauen' : i === 3 ? 'planen' : '') | i === 2) dazu('Modus', n, $('#modeSeg [data-m=' + k + ']').dataset.tip, zu(() => setStufe(k))); });
+  STUFEN.forEach(([k, n], i) => { if (k !== stufeOf() && frei(i < 2 ? 'zuschauen' : i === 3 ? 'planen' : '') | i === 2) dazu('Modus', n, MODUSSATZ[k](), zu(() => setStufe(k))); });
   [['0', 'Pause', 'Die Zeit anhalten'], ['1', 'Spielen', 'Die Zeit läuft gemütlich'], ['2', 'Schnell', 'Die Zeit läuft schnell']].forEach(([t0, t, x]) => { const b = document.querySelector('#tempoBtn [data-t="' + t0 + '"]'); if (b) dazu('Zeit', t, x, klick(b)); });
   document.querySelectorAll('.chips .chip').forEach((b) => dazu('Ansicht', b.textContent.trim(), b.getAttribute('aria-pressed') === 'true' ? 'Ansicht ausschalten' : 'Ansicht einschalten', klick(b)));
   document.querySelectorAll('#czNav button,#czR,#czNav2 button').forEach((b) => { if (['vLinks', 'vHaus', 'suchBtn', 'infoBtn', 'czSnd', 'czEve', 'czViewTog'].includes(b.id) || b.classList.contains(isCozy() ? 'nurPlan' : 'nurSpiel')) return; const t = b.getAttribute('aria-label') || b.textContent.trim(); dazu('Ansicht', t, '', klick(b)); });

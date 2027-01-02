@@ -1,4 +1,4 @@
-// ---------- Pflanzen in Papierschnitt (C3-5, nur Stil papier) ----------
+// ---------- Pflanzen in Papierschnitt (C3-5) ----------
 // Die Formen der Pflanzen (SHAPES, TOPV in 55-pflanzenbild.js) bleiben die Vorlage; hier werden sie anders gemalt und anders gezeichnet:
 //  1. Maler „Papierschnitt“: flache Flächen ohne Tinte, Blatt mit Falte (Halbschatten der Form), heller Schnittrand, Papierschatten (die ganze
 //     Pflanze als versetzte Silhouette darunter). Farben nur über Rollen (PFLC = Gruppe pflanzen, PFLC.papier = Stilwerte).
@@ -8,22 +8,20 @@
 //  3. Gemeinsame Bildtafeln (Atlas): alle Pflanzenbilder liegen auf wenigen 2048er-Seiten; alle Pflanzen (Seitenansicht und Draufsicht) und alle
 //     Fußschatten sind je Seite ein einziges Netz. Licht, Abendton und Schatten am Fußpunkt wie bei den Einzeltafeln (00g-stil-licht.js).
 //  4. Rückfall: bei jedem Fehler `pbAus()` – die alte Zeichnung (Einzeltafeln je Zelle) übernimmt, ohne Neustart.
-// In „klassisch“ ist PFLC.papier leer: nichts davon läuft, die Bilder bleiben pixelgleich.
-const PFLC0 = STYLE.g('pflanzen'), PPAP = PFLC0.papier || null;
+const PFLC0 = STYLE.g('pflanzen'), PPAP = PFLC0.papier;
 const PB = { an: false, fall: false, seiten: [], netze: [], blob: null, S: 2048, G: 2, MAXS: 3, bilder: 0, neu: 0, stat: { quads: 0, stufen: [0, 0, 0, 0], seiten: 0, tauschen: 0 }, fehler: 0 };
 // Rollen der Blüten und Früchte (werden in den Stufen „einfach“ und „punkt“ verdickt)
 const PFL_AKZENT = /^(flower|fruit|berry|pepper|pod$|peaPod|bite|rib|bulb|root|radish|beet$|cuke|melone|zucc|dillF|chiveF|thymeF|sageF|mintF|leekW)/;
-const MOELLARD_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].moellardStil);
 // Liste der Formen für eine Stufe (art: 'voll' | 'einfach' | 'punkt'): Farben aus den Rollen (PAL2, Überzüge `ov` des Zustands)
 const pflListe = (raw, ov, art) => {
   const over = Object.assign({ stake: 'none' }, ov || {}), out = [], voll = art === 'voll', pk = art === 'punkt';
-  const folCol = MOELLARD_AN ? 'rgba(28,23,22,0.22)' : PFLC0.formSchatten;
+  const folCol = STYLE.aufl('@K/0.22');
   raw.forEach((sh) => {
     const col = over[sh.r] || PAL2[sh.r] || PAL2.leaf, acc = PFL_AKZENT.test(sh.r);
     if (col === 'none') return;
-    if (sh.sw) { out.push({ d: sh.d, f: 'none', st: col, sw: voll ? sh.sw : Math.max(sh.sw, pk ? (MOELLARD_AN ? 3.2 : 2.4) : (MOELLARD_AN ? 2.1 : 1.5)), acc }); return; }
-    const accSw = MOELLARD_AN ? (pk ? 4.4 : voll ? 1.15 : 2.2) : (pk ? 3.2 : 1.5);
-    out.push({ d: sh.d, f: col, st: (voll && !(MOELLARD_AN && acc)) ? 'none' : col, sw: (voll && !(MOELLARD_AN && acc)) ? 0 : acc ? accSw : (pk ? 2.2 : 0), acc, kante: voll });
+    if (sh.sw) { out.push({ d: sh.d, f: 'none', st: col, sw: voll ? sh.sw : Math.max(sh.sw, pk ? (3.2) : (2.1)), acc }); return; }
+    const accSw = pk ? 4.4 : voll ? 1.15 : 2.2;
+    out.push({ d: sh.d, f: col, st: (voll && !(acc)) ? 'none' : col, sw: (voll && !(acc)) ? 0 : acc ? accSw : (pk ? 2.2 : 0), acc, kante: voll });
     if (!pk && sh.h) out.push({ d: sh.h, f: folCol, st: 'none', sw: 0, falte: true });
   });
   return pk ? out.filter((e) => !e.acc).concat(out.filter((e) => e.acc)) : out;
@@ -80,7 +78,7 @@ const pflLegen = (cv) => {
 // Rechteck der Stufe i eines Eintrags (bei Bedarf malen und in die Tafel legen)
 const pflRect = (e, i) => {
   const r = e.r[i]; if (r && r.s.id === r.sid) return r;
-  const T = PPAP.stufen[i], px = MOELLARD_AN && T.art !== 'punkt' ? Math.min(6, T.px * 1.25) : T.px;
+  const T = PPAP.stufen[i], px = T.art !== 'punkt' ? Math.min(6, T.px * 1.25) : T.px;
   const cv = pflMalen(pflListe(e.raw, e.ov, T.art), e.vb, px, T.art);
   PB.bilder++; return (e.r[i] = pflLegen(cv));
 };
@@ -154,7 +152,7 @@ const pbNetz = (s, blob, capQ) => {
 };
 // Alpha-to-Coverage ist seit Etappe 3b generell aus (behebt auch das PowerVR-Problem auf Davids Handy: unsichtbare Bäume durch Treiberfehler).
 const pbInit = () => {
-  PB.an = false; if (!PPAP || PB.fall || !STYLE.nachU || !R || !STYLE.brettAn) return false;
+  PB.an = false; if (PB.fall || !STYLE.nachU || !R || !STYLE.brettAn) return false;
   PB.a2c = false; PB.cap = Math.max(64, cells.length * 8); PB.uR = { value: new THREE.Vector3(1, 0, 0) }; PB.uU = { value: new THREE.Vector3(0, 1, 0) };
   if (PB.gruppe) { scene.remove(PB.gruppe); PB.gruppe.children.forEach((m) => m.geometry.dispose()); }
   kReset(); PB.gruppe = new THREE.Group(); scene.add(PB.gruppe); PB.netze = []; PB.blob = pbNetz(null, true); PB.an = true; return true;
@@ -191,7 +189,7 @@ const pbTick = () => {
   try {
     pbShaderOk();
     cam.updateMatrixWorld(); const E = cam.matrixWorld.elements; PB.uR.value.set(E[0], E[1], E[2]); PB.uU.value.set(E[4], E[5], E[6]);
-    kartenVor(); // Bäume, Hecke, Wiese und Reste (54c-karten-papier.js, C3-5b): Karten in die gemeinsame Tafel schreiben
+    kartenVor(); // Bäume, Hecke, Wiese und Reste (54b-karten-papier.js): Karten in die gemeinsame Tafel schreiben
     const pr = R.getPixelRatio(), pp = curPPM() * pr;
     let sig = pflId + '|' + Math.round(pp) + '|' + cells.length;
     for (let ci = 0; ci < cells.length; ci++) {

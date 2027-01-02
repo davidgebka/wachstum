@@ -266,17 +266,16 @@ test('Haustiere: Das Fenster „Tiere und Roboter“ fügt eine Katze hinzu, das
 // R7: Bild und Klang je Region. Süddeutschland bleibt gleich (der Vergleich oben), Ligurien und Japan sind Gerüste (wip)
 
 test('Das Paket Süddeutschland hat die Bildfelder; Jägerzaun nur an der Nordseite', async ({ page }) => {
-  const errors = await open(page, { path: 'index.html?stil=klassisch' });
-  // C3-6: Standard ist papier (eigener Boden und Weg im Stil); das Paket der Region wird in klassisch geprüft
+  const errors = await open(page);
   const p = await page.evaluate(() => window.__api.pkg());
   expect(p.k).toBe('sued'); expect(p.wip).toBe(false);
   expect(p.shed).toEqual(expect.arrayContaining(['wall', 'roof', 'cover', 'door', 'win', 'col']));
   expect(p.edge).toEqual({ N: 'jaegerzaun' });
   expect(p.ground).toEqual(['soil', 'path', 'lawn']);
-  expect(p.scene).toEqual(expect.arrayContaining(['sky', 'hemi', 'sun']));
+  expect(p.scene).toEqual(expect.arrayContaining(['hemi', 'sun', 'berg']));
   expect(p.amb).toEqual(['glocke', 'grille', 'frosch']); expect(p.say).toEqual([]);
   expect(p.kit).toMatchObject({ wall: 'holz', roof: 'sattel', cover: 'bitumen', door: 'einfach', win: 'klein' });
-  expect(p.sum).toBe('#d9ccb0'); expect(p.soil).toEqual(['#8c5432', '#8c5432']); expect(p.path).toBe('fae0c8'); expect(p.bg).toBe('light-dark(#e8ecee, #2b2422)');
+  expect(p.sum).toBe('#d9ccb0'); expect(p.soil).toEqual(['#8c5432', '#8c5432']); expect(p.path).toBe('f5ebd2'); expect(p.bg).toMatch(/^light-dark\(#[0-9a-f]{6}, #[0-9a-f]{6}\)$/);
   const e = await page.evaluate(() => window.__api.edge());
   expect(e.sides).toEqual(['N']); expect(e.meshes).toBeGreaterThan(0); // Zaun nur im Norden
   // der Baukasten bietet alles an
@@ -288,8 +287,7 @@ test('Das Paket Süddeutschland hat die Bildfelder; Jägerzaun nur an der Nordse
 
 test('In Ligurien steht eine Trockenmauer, der Baukasten zeigt nur erlaubte Teile, ein anderer Schuppen fällt auf den Standard zurück', async ({ page }) => {
   await inRegion(page, 'lig');
-  const errors = await open(page, { path: 'index.html?stil=klassisch' });
-  // C3-6: Paketfarben der Region gelten in klassisch (papier hat eigenen Weg und Boden)
+  const errors = await open(page);
   const p = await page.evaluate(() => window.__api.pkg());
   expect(p.k).toBe('lig'); expect(p.wip).toBe(false); // seit Etappe 5 spielbar
   expect(p.kit).toMatchObject({ wall: 'stein', cover: 'ziegel', win: 'gross' });

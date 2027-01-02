@@ -280,10 +280,9 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
 | `ownLook` | freiwillig | Eigene Farben; außer in Süddeutschland immer `true` |
-| `style` | ja, darf erben | Stil des Pakets |
 | `farben` | ja, eigener Wert | Regionspalette: 8 bis 12 Namen aus dem Farbtopf (`STYLE.topf`), Rollen, Hintergrund, Oberfläche, abstrakter Modus und je 6 Kleiderfarben |
 | `ground` | ja, eigener Wert | Erde, Wege, Bodenfarbe je Jahreszeit |
-| `scene` | ja, eigener Wert | Himmel, Licht, Horizont; `polarlicht` = [von, bis] (Gartentage): Polarlicht am klaren Abendhimmel; `sakura` = [von, bis] (Gartentage): fallende Kirschblütenblätter bei trockenem Wetter; `uhr` = feste Uhrzeit des Bildes (Himmel folgt übers Jahr dem Sonnenstand zu dieser Stunde, sonst immer Tag); `nacht` = Nachthimmel von oben nach unten |
+| `scene` | ja, eigener Wert | Licht (`hemi` Himmel und Boden, `sun` Sonne); `berg` = Hügel auf der Weltkarte; `polarlicht` = [von, bis] (Gartentage): Polarlicht am klaren Abendhimmel; `sakura` = [von, bis] (Gartentage): fallende Kirschblütenblätter bei trockenem Wetter; `uhr` = feste Uhrzeit des Bildes (Himmel folgt übers Jahr dem Sonnenstand zu dieser Stunde, sonst immer Tag); `nacht` = Nachthimmel von oben nach unten |
 | `props` | ja, eigener Wert | Farben fester Gegenstände |
 
 ### Klang

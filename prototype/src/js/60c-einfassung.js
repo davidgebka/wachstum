@@ -18,7 +18,7 @@ const edgeMesh = (items, mats) => {
   items.forEach(([geo, M, c]) => { const g = geo.index ? geo.toNonIndexed() : geo.clone(); g.applyMatrix4(M); const o = by[c] || (by[c] = { pos: [], nor: [] }); o.pos.push(...g.attributes.position.array); o.nor.push(...g.attributes.normal.array); g.dispose(); });
   return Object.keys(by).map((c) => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(by[c].pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(by[c].nor, 3)); const m = new THREE.Mesh(geo, mats[c]); return m; });
 };
-const EINC = STYLE.g('bauten'); // Farben der Einfassungen im Stil-Paket (00d-stil-bauten.js)
+const EINC = STYLE.g('bauten'); // Farben der Einfassungen im Stil (00i-papier-gruppen.js)
 const EDGESTONE = EINC.kantenStein, EDGEBAMBOO = EINC.kantenBambus;
 const edgeBox = new THREE.BoxGeometry(1, 1, 1), edgeCyl = new THREE.CylinderGeometry(1, 1, 1, 6);
 // Seiten mit dieser Bauart
@@ -26,7 +26,7 @@ const edgeSeiten = (kind) => Object.keys(REG.edge || {}).filter((s) => REG.edge[
 const edgeSide = (kind, s) => {
   const g = edgeSeg(s), L = Math.hypot(g.bx - g.ax, g.bz - g.az), ux = (g.bx - g.ax) / L, uz = (g.bz - g.az) / L, nx = uz, nz = -ux, ang = Math.atan2(-uz, ux);
   let q = 311 + s.charCodeAt(0) * 17; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
-  const items = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
+  const items = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3();
   // Stück setzen: u entlang der Strecke, v quer dazu (nach außen), Mitte in der Höhe y, Maße l (längs), h (hoch), t (quer), Drehung um die Hochachse
   const put = (geo, c, u, v, y, l, h, t, rot, tilt) => { P.set(g.ax + ux * u + nx * v, y, g.az + uz * u + nz * v); Q.setFromEuler(E.set(tilt || 0, ang + (rot || 0), 0, 'YXZ')); S.set(l, h, t); items.push([geo, M.clone().compose(P, Q, S), c]); };
   const mats = EINFASSUNG[kind].bau({ g, L, ux, uz, nx, nz, ang, r, items, M, Q, E, P, S, put });
@@ -225,7 +225,7 @@ const hausEinfach = (h) => {
 };
 const hausBauernhaus = (h) => {
   const hx = 0;
-  const w = h.w || 4.6, d = h.d || 1.55, pD = 0.6, pY = 0.18;
+  const w = h.w || 4.6, d = h.d || 1.55, pD = 0.6;
   const zWall = -0.03; // Fassade direkt am Rand des Gartens
   const zBody = zWall - d / 2;
   const addBox = (parent, bw, bh, bd, col, x, y, z, rx, rz, ry, extra) => {

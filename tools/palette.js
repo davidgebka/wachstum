@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const JS = path.join(__dirname, '..', 'prototype', 'src', 'js'), DATEI = path.join(JS, '00-farbtopf.js');
 const lade = () => vm.runInNewContext(fs.readFileSync(DATEI, 'utf8') + '\n({ TOPF, HAUT, TOPF_FRUEHER, TOPF_ERSATZ, UEBERDRUCK })');
-// Diese Dateien tragen eigene, abgeschlossene Farbtabellen (Stil „klassisch“, Paletten zum Ausprobieren, Tierbilder) und dürfen Werte enthalten
+// Diese Dateien tragen eigene, abgeschlossene Farbtabellen (Rollen des Stils, Paletten zum Ausprobieren, Tierbilder) und dürfen Werte enthalten
 const EIGEN = /^(00-farbtopf|00-stil|00[a-l]-|00o-|85l-)/;
 const HEX = /#[0-9a-fA-F]{6}\b/g;
 const lab = (h) => { // CIELAB, für Abstände, wie das Auge sie sieht

@@ -17,12 +17,11 @@ const lookOf = (c, d) => {
 };
 // E19: vereinfachte, aber biologisch stimmige Keim- & Jugendstadien (Monokotyle, Dikotyle, Knolle, Jungpflanze, Staude; offen überschreibbar je Kultur via p.bio / CROP[k].bio, E18)
 const PFL_BIO = kat('PFL_BIO', { Z: 'monokot', L: 'monokot', n: 'monokot', c: 'stauden', P: 'knolle', R: 'stauden', t: 'stauden', s: 'stauden', m: 'stauden', a: 'stauden', r: 'stauden', o: 'stauden', p: 'stauden', T: 'jungpflanze', I: 'jungpflanze', U: 'jungpflanze', W: 'jungpflanze', Y: 'jungpflanze', b: 'jungpflanze', e: 'jungpflanze', h: 'stauden', u: 'stauden', j: 'stauden', q: 'stauden', l: 'monokot' });
-const BIO_AN = !!(STYLE.stile[STYLE.akt] && STYLE.stile[STYLE.akt].moellardStil);
 const lookOf0 = (c, d) => {
   const p = phaseOf(c, d); if (!p) return null;
   const k = p.k, g = SS(p.a, p.m, d), sc = p.s0 + (p.s1 - p.s0) * g;
   const d0 = d; d = devDay(p, d); // Stadien nach Entwicklung (Wärmesumme), nicht nach Kalender
-  if (BIO_AN && !(typeof PERBL !== 'undefined' && PERBL[k])) {
+  if (!(typeof PERBL !== 'undefined' && PERBL[k])) {
     const bio = p.bio || (CROP[k] && CROP[k].bio) || PFL_BIO[k] || 'dikot';
     if (bio !== 'stauden' && g < 0.14) {
       const sk = bio === 'monokot' ? 'keimM' : bio === 'knolle' ? 'jungK' : bio === 'jungpflanze' ? 'jungD' : 'keimD';
@@ -38,9 +37,9 @@ const lookOf0 = (c, d) => {
     return { key: 'T' + fruit + mask.join(''), k, p, sc, wx: 1 + (sc - 1) * 0.5, o: { fruit, mask, big: false }, mask };
   }
   if (ranktHoch(c.b, p) && k !== 'H') { const w = BLOOMW[k], fl = w ? d >= w[0] && d < w[1] : d >= 158 && d < 200, fr = d >= CROP[k].m - 8 ? 1 : 0; return { key: k + 'k' + (fl ? 'f' : '') + fr, k: k + 'k', p, sc, wx: 1 + (sc - 1) * 0.5, o: { fl, fr } }; }
-  if (k === 'B') { const v = d < 160 ? 'B' : d < 186 ? 'B2' : 'B2p', sen = BIO_AN && d0 >= p.m + 24; return { key: v + (sen ? 's' : ''), k: v, p, sc, wx: sc, ov: sen ? OVER.Py : null }; }
-  if (BIO_AN && k === 'S' && d0 >= p.m + 12) return { key: 'Sb', k: 'Sb', p, sc, wx: sc };
-  if (BIO_AN && k === 'D' && d0 >= p.m + 8) return { key: 'Db', k: 'Db', p, sc, wx: sc };
+  if (k === 'B') { const v = d < 160 ? 'B' : d < 186 ? 'B2' : 'B2p', sen = d0 >= p.m + 24; return { key: v + (sen ? 's' : ''), k: v, p, sc, wx: sc, ov: sen ? OVER.Py : null }; }
+  if (k === 'S' && d0 >= p.m + 12) return { key: 'Sb', k: 'Sb', p, sc, wx: sc };
+  if (k === 'D' && d0 >= p.m + 8) return { key: 'Db', k: 'Db', p, sc, wx: sc };
   if (k === 'P') { const late = d > 198, fl = d >= 165 && d < 194; return { key: 'P' + (late ? 'y' : '') + (fl ? 'f' : ''), k, p, sc, wx: sc, o: { fl }, ov: late ? OVER.Py : null }; }
   if (k === 'Q') { const fl = d >= 185 && d < 238, fr = d < 212 ? '' : d < 242 ? 'g' : 'o'; return { key: 'Q' + (fl ? 'f' : '') + fr, k, p, sc, wx: sc, o: { fl, fr } }; }
   if (k === 'U' || k === 'Y' || k === 'W') { const w = BLOOMW[k], fl = d >= w[0] && d < w[1], fr = d >= CROP[k].m - 8 ? 1 : 0; return { key: k + (fl ? 'f' : '') + fr, k, p, sc, wx: k === 'U' ? 1 + (sc - 1) * 0.5 : sc, o: { fl, fr } }; }

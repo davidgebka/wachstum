@@ -2,7 +2,7 @@
 // Jede Region hat ihre eigene Bauart (REG.shedStyle, Katalog SHEDSTIL in 28-schuppen.js): Gartenhaus, Rustico, Naya. Größe, Wand, Dachform, Eindeckung,
 // Tür, Fenster und Farben aus GARD.shed.kit gelten in jeder Bauart. Dieselbe Funktion baut die Vorschau im Baukasten.
 // Alle Maße in echten Metern. Die Tür zeigt nach +z (Süden), der Regenspeicher steht im Osten (+x).
-const SHBC = STYLE.g('bauten'); // Farben der Schuppen im Stil-Paket (00d-stil-bauten.js)
+const SHBC = STYLE.g('bauten'); // Farben der Schuppen im Stil (00i-papier-gruppen.js)
 const solarTex = (() => { const c = document.createElement('canvas'); c.width = 96; c.height = 64; const g = c.getContext('2d'); g.fillStyle = SHBC.texSolarGrund; g.fillRect(0, 0, 96, 64); g.strokeStyle = SHBC.texSolarGitter; g.lineWidth = 1.2; for (let x = 0; x <= 96; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 64); g.stroke(); } for (let y = 0; y <= 64; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(96, y); g.stroke(); } return new THREE.CanvasTexture(c); })();
 // Dachfläche: x läuft vom First (0) zur Traufe (L), y zeigt nach außen, z quer (Breite B). Die Eindeckung bestimmt das Relief.
 const dachDecke = (T, M, L, B, cover, c) => {
@@ -94,7 +94,7 @@ const tuerTick = (dt) => {
 const shedBuild = (G, kit, fein) => {
   teileWeg(G); G.scale.setScalar(fein || 1); if (stilOf(kit) === 'engawa') return engawaBuild(G, kit, shedDim(kit)); if (stilOf(kit) === 'kiste') return kisteBuild(G); if (stilOf(kit) === 'xacalli') return xacalliBuild(G, kit, shedDim(kit));
   const S = shedDim(kit), W = S.w, D = S.d, H = S.h, stil = stilOf(kit), T = bauTeile(G), solar = [], fz = D / 2;
-  const rust = stil === 'rustico', naya = stil === 'naya', holzTon = FT.bronze;
+  const rust = stil === 'rustico', naya = stil === 'naya';
   const hx = (c) => (typeof c === 'number' ? '#' + c.toString(16).padStart(6, '0') : c), wand = kit.col.wall || hx({ holz: SHBC.wandHolz, blech: SHBC.wandBlech, stein: SHBC.wandPutz }[kit.wall]), dach = kit.col.roof || SHEDCOVER[kit.cover].c, rahmen = kit.col.frame, tuer = kit.col.door;
   const y0 = naya ? 0.14 : 0, stein = FT.schiefer, balken = naya ? FT.dunkelholz : FT.creme;
   const glas = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matFarbe(hx(SHBC.glas))); m.position.set(x, y, z); m.userData.own = 1; m.userData.winGlow = 1; G.add(m); };

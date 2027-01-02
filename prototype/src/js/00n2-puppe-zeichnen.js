@@ -167,7 +167,7 @@ const NATIV_PUP = (() => {
   const hutClip = (g, cx, c) => { const y0 = 83 - 14.5 + hutTief(c), u = y0 + 120; g.beginPath(); g.moveTo(cx - 52, u); g.lineTo(cx - 52, y0 + 26); g.quadraticCurveTo(cx - 42, y0 + 2, cx - 24, y0); g.lineTo(cx + 24, y0); g.quadraticCurveTo(cx + 42, y0 + 2, cx + 52, y0 + 26); g.lineTo(cx + 52, u); g.closePath(); g.clip(); };
   const drawHat = (g, cx, hy, c) => {
     const hat = c.hat; if (!hat || hat === 'keiner') return;
-    const kahl = c.hair === 'glatze', eng = hat === 'kappe' || hat === 'basecap' || hat === 'muetze' || hat === 'woll' || hat === 'basken' || hat === 'kopftuch', a = c.angle;
+    const kahl = c.hair === 'glatze', eng = hat === 'kappe' || hat === 'basecap' || hat === 'muetze' || hat === 'woll' || hat === 'basken' || hat === 'kopftuch';
     // Sitz: von hinten verdeckt ein Hut mehr vom Kopf als von vorn; ohne Haare darunter sitzt er enger. Kapuze und Kranz haben ihre eigene Lage.
     if (hat === 'kapuze' || hat === 'kranz' || hat === 'stirnband') { hatForm(g, cx, hy, c); return; }
     const tief = hutTief(c);

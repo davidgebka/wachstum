@@ -41,7 +41,7 @@ const hKlima = (b) => {
   const heute = h.auto ? 0 : Math.floor(st.day), key = [h.k, h.y, h.d, h.auto, st.year, heute, h.auto ? '' : ACTS.filter((e) => e.b === b.id && HACTS.includes(e.t)).map((e) => e.t + e.d + '/' + e.y).join()].join('|');
   if (b._hk && b._hkey === key && b._hwx === WX) return b._hk;
   const H = HUELLE[h.k], von = h.y < st.year ? 1 : h.d, s = new Uint8Array(368), tx = new Float32Array(368), tn = new Float32Array(368), gm = new Float32Array(368);
-  let r = 'zu', dd = -1; if (!h.auto) { r = hRegel(b, von); dd = von; } const E = h.auto ? [] : ACTS.filter((e) => e.b === b.id && HACTS.includes(e.t) && (e.y || Y0) === st.year && e.d > von).sort((p, q) => p.d - q.d);
+  let r = 'zu'; if (!h.auto) r = hRegel(b, von); const E = h.auto ? [] : ACTS.filter((e) => e.b === b.id && HACTS.includes(e.t) && (e.y || Y0) === st.year && e.d > von).sort((p, q) => p.d - q.d);
   for (let d = 1; d <= 366; d++) {
     while (E.length && E[0].d <= d) r = E.shift().t === 'hauf' ? 'auf' : 'zu';
     const gut = hGut(h.k, d); s[d] = h.auto || d > heute ? gut : r === 'zu' ? 0 : Math.max(1, gut);

@@ -4,7 +4,7 @@
 // ykg: Ertrag in kg je m² Kronenfläche bei gutem Behang, sizeK: wie stark die Fruchtgröße auf den Behang reagiert,
 // triebAb: frühester Tag, ab dem Wärme zählt (Zitrone: ohne Kältebedarf, im milden Winter blühte sie sonst im Januar; am Mittelmeer ist die Hauptblüte im April und Mai),
 // neigh: Pollen aus der Nachbarschaft (Bäume in Nachbargärten), cut: Hauptschnittzeit, bruch: Äste brechen unter schwerem Behang.
-const OBSTC = STYLE.g('obst'); // Fruchtfarben je Art im Stil-Paket
+const OBSTC = STYLE.g('obst'); // Fruchtfarben je Art im Stil
 const OBST = kat('OBST', {
   apfel: { krone: 'rund', n: 'Apfel', baum: 'Apfelbaum', pl: 'Äpfel', k: 'Ap', col: OBSTC.apfel.col, unripe: OBSTC.apfel.unripe, blos: OBSTC.apfel.blos, bloom: 120, chill: 1000, ykg: 4, sizeK: 0.35, scab: 'Apfelschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 1, neigh: 0.5, cut: 'winter', kc: 0.95, bruch: 1 },
   birne: { krone: 'kegel', n: 'Birne', baum: 'Birnbaum', pl: 'Birnen', k: 'Bi', col: OBSTC.birne.col, unripe: OBSTC.birne.unripe, blos: OBSTC.birne.blos, bloom: 112, chill: 900, ykg: 3.5, sizeK: 0.3, scab: 'Birnenschorf', mon: 'frucht', wick: 'Apfelwickler', wf: 0.5, neigh: 0.35, cut: 'winter', kc: 0.95, bruch: 1 },
@@ -20,7 +20,7 @@ const OBST = kat('OBST', {
 // Sorten: bl Blüte in Tagen gegenüber der Art, pl Chromosomensatz (triploide Sorten geben keinen brauchbaren Pollen),
 // sf Selbstfruchtbarkeit, sc Anfälligkeit (Schorf bei Kernobst, Monilia bei Steinobst), alt Neigung zur Alternanz,
 // m Fruchtgewicht in kg, h Tage von der Vollblüte bis zur Pflückreife, hl Länge der Ernte, q verträgt Quitte als Unterlage
-Object.keys(OBST).forEach((k) => { OBST[k] = Object.assign({}, OBSTC[k], OBST[k]); }); // Farben neuer Arten kommen aus dem Stil-Paket (farben: { obst: … })
+Object.keys(OBST).forEach((k) => { OBST[k] = Object.assign({}, OBSTC[k], OBST[k]); }); // Farben neuer Arten kommen aus dem Stil (farben: { obst: … })
 const OSORT = kat('OSORT', {
   apfel: [
     { id: 'boskoop', n: 'Boskoop', bl: -2, pl: 3, sf: 0, sc: 0.55, alt: 1.35, m: 0.21, h: 150, hl: 14, lager: mj('bis März'), note: 'säuerlich, der Backapfel. Triploid: braucht zwei Befruchter und gibt selbst keinen Pollen ab' },

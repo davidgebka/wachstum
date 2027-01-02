@@ -3,92 +3,20 @@
 // Meisen fressen Läuse, Bienen und Hummeln bestäuben), rechnet die Simulation; hier wird es nur gezeigt.
 // Antippen erklärt ein Tier, streichelt die Katze oder sammelt Schnecken ab (derselbe Befehl wie der Knopf im Beet).
 const faunaG = new THREE.Group(); scene.add(faunaG);
-const HIF = TIER_AN ? 3 : 2; // Auflösung der gemalten Tafeln: in papier 3-fach (Papierschnitt-Formen sind scharf)
+const HIF = 3; // Auflösung der gemalten Tafeln: 3-fach (Papierschnitt-Formen sind scharf)
 const hiTex = (w, h, draw) => spriteTex(w * HIF, h * HIF, (g) => { g.scale(HIF, HIF); g.lineCap = 'round'; g.lineJoin = 'round'; draw(g); });
 const flatGeo = new THREE.PlaneGeometry(1, 1); flatGeo.translate(0, 0.5, 0);
-const mkFlat = (w, h) => { const m = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: TIER_AN ? 0.04 : 0.3, side: THREE.DoubleSide })); m.userData.w = w; m.userData.h = h; m.visible = false; faunaG.add(m); return STYLE.brett(m, { schatten: w >= 0.3 }); };
+const mkFlat = (w, h) => { const m = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.04, side: THREE.DoubleSide })); m.userData.w = w; m.userData.h = h; m.visible = false; faunaG.add(m); return STYLE.brett(m, { schatten: w >= 0.3 }); };
 // Zeichenhilfen
 const fE = (g, x, y, a, b, col, r) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, a, b, r || 0, 0, Math.PI * 2); g.fill(); };
 const fP = (g, col, pts) => { g.fillStyle = col; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
 const fL = (g, col, w, pts) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
-const fQ = (g, col, w, x0, y0, cx, cy, x1, y1) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1); g.stroke(); };
 
 // ---------- Katze (128 × 96, Boden unten, Blick nach rechts) ----------
-const GETC = STYLE.g('getier'); // Farben der Tiere im Stil-Paket (00b-stil-tiere.js)
+const GETC = STYLE.g('getier'); // Farben der Tiere im Stil (00i-papier-gruppen.js)
 const CATC = Object.assign({}, GETC.katze); // wird für andere Felle kurz getauscht
-const catHead = (g, x, y, mood) => {
-  const C = CATC;
-  // Far ear shaded slightly darker for depth
-  fP(g, C.dark, [[x + 1, y - 12], [x + 11, y - 24], [x + 14, y - 3]]); fP(g, C.pink, [[x + 4, y - 11], [x + 10, y - 19], [x + 11.5, y - 7]]);
-  fP(g, C.fur, [[x - 14, y - 3], [x - 11, y - 23], [x - 1, y - 12]]); fP(g, C.pink, [[x - 11.5, y - 7], [x - 10, y - 17], [x - 4, y - 11]]);
-  // Ear tufts
-  fP(g, C.light, [[x - 11, y - 19], [x - 12.5, y - 25], [x - 8, y - 19]]);
-  // Cheek tufts for softer paper-cut silhouette
-  fP(g, C.fur, [[x - 12, y - 1], [x - 18.5, y + 3.5], [x - 11, y + 7.5]]);
-  fP(g, C.fur, [[x - 11, y + 5], [x - 16.5, y + 9.5], [x - 7, y + 11]]);
-  fE(g, x, y, 15.2, 13.5, C.fur);
-  fL(g, C.dark, 2.3, [[x - 4, y - 13], [x - 3, y - 7]]); fL(g, C.dark, 2.3, [[x + 1.5, y - 13.5], [x + 2, y - 7.5]]); fL(g, C.dark, 2.3, [[x - 14, y + 1], [x - 9, y + 1]]);
-  fE(g, x + 8, y + 5, 8.8, 6.8, C.light);
-  g.strokeStyle = C.ink; g.lineWidth = 1.8;
-  if (mood === 'open') { fE(g, x + 0.5, y - 1.5, 2.7, 3.6, C.eye); fE(g, x + 10, y - 1.5, 2.4, 3.4, C.eye); fE(g, x + 1.4, y - 2.9, 1.0, 1.0, GETC.katzeGlanz); fE(g, x + 10.8, y - 2.9, 0.95, 0.95, GETC.katzeGlanz); }
-  else if (mood === 'happy') { [x + 0.5, x + 10].forEach((ex) => { g.beginPath(); g.arc(ex, y + 0.5, 3, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }); fE(g, x - 4, y + 5, 3.2, 2.2, GETC.katzeWange); }
-  else { [x + 0.5, x + 10].forEach((ex) => { g.beginPath(); g.arc(ex, y - 2.5, 3, Math.PI * 0.15, Math.PI * 0.85); g.stroke(); }); }
-  fP(g, C.pink, [[x + 12, y + 1.5], [x + 16.5, y + 1.5], [x + 14.3, y + 4.5]]);
-  g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + 14.3, y + 4.5); g.lineTo(x + 14.3, y + 6.5); g.quadraticCurveTo(x + 12, y + 8.5, x + 10.5, y + 7); g.stroke();
-  fL(g, GETC.katzeBart, 0.9, [[x + 15, y + 6], [x + 27, y + 3.5]]); fL(g, GETC.katzeBart, 0.9, [[x + 15, y + 7.5], [x + 27, y + 8.5]]);
-};
-const catTail = (g, x0, y0, cx, cy, x1, y1) => {
-  fQ(g, CATC.fur, 8.2, x0, y0, cx, cy, x1, y1);
-  const t = 0.72, px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
-  fQ(g, CATC.dark, 7.6, px, py, (px + x1) / 2, (py + y1) / 2, x1, y1);
-  fE(g, x1, y1, 3.8, 3.8, CATC.light);
-};
-const catLeg = (g, x, y0, dx, col) => { fL(g, col, 7.5, [[x, y0], [x + dx * 0.5, y0 + 12], [x + dx, 89]]); fE(g, x + dx + 2, 90.5, 5.2, 3, CATC.light); };
-const catStripes = (g, xs, y, len, tilt) => xs.forEach((x, i) => (CATC.patch ? fE(g, x + 1, y + len * 0.55, 6.5, len * 0.55 + 2, CATC.patch[i % 2], (tilt || 0) * 0.08) : CATC.stripe === false ? null : fQ(g, CATC.dark, 3, x, y, x + 2 + (tilt || 0), y + len * 0.5, x - 1, y + len)));
 const drawCat = (g, pose, f) => {
-  if (typeof NATIV_TIER_AN !== 'undefined' && NATIV_TIER_AN) { NATIV_TIER.drawCat(g, CATC, GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a); }
-  if (TIER_AN) { drawCatP(g, CATC, GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a); }
-  const C = CATC;
-  if (pose === 'walk') {
-    const ph = f / 4 * Math.PI * 2, s = Math.sin(ph), by = 58 - Math.abs(Math.cos(ph)) * 1.5;
-    catTail(g, 33, by - 4, 12, by - 8 + s * 2, 15, by - 34);
-    catLeg(g, 41, by + 6, -s * 8, C.dark); catLeg(g, 78, by + 6, s * 8, C.dark);
-    fE(g, 59, by, 30, 14, C.fur); fE(g, 61, by + 8, 21, 5, C.light); catStripes(g, [44, 54, 64], by - 13, 9);
-    catLeg(g, 47, by + 6, s * 8, C.fur); catLeg(g, 84, by + 6, -s * 8, C.fur);
-    catHead(g, 95, by - 16, 'open');
-  } else if (pose === 'sit' || pose === 'blink') {
-    fE(g, 50, 77, 19, 15, C.fur); catStripes(g, [40, 48], 66, 12);
-    fE(g, 63, 62, 17, 25, C.fur, -0.12); catStripes(g, [52], 46, 14); fE(g, 71, 64, 9, 16, C.light, -0.12);
-    fL(g, C.fur, 7.5, [[67, 70], [67, 89]]); fL(g, C.fur, 7.5, [[76, 70], [77, 89]]); fE(g, 69, 90.5, 5.2, 3, C.light); fE(g, 79, 90.5, 5.2, 3, C.light);
-    catTail(g, 36, 86, 50, 94, 92, 89);
-    catHead(g, 70, 33, pose === 'blink' ? 'closed' : 'open');
-  } else if (pose === 'sleep') {
-    catTail(g, 28, 76, 30, 93, 70, 88);
-    fE(g, 60, 73, 36, 16 + f * 0.8, C.fur); catStripes(g, [40, 51, 62], 58, 10); fE(g, 66, 83, 24, 4, C.light);
-    g.save(); g.translate(92, 72); g.scale(0.86, 0.86); catHead(g, 0, 0, 'closed'); g.restore();
-    if (f) { g.fillStyle = GETC.katzeSchlaf; g.font = '800 13px sans-serif'; g.fillText('z', 106, 46); g.font = '800 9px sans-serif'; g.fillText('z', 116, 36); }
-  } else if (pose === 'dig') {
-    catTail(g, 34, 58, 20, 44, 26, 20);
-    fE(g, 42, 79, 15, 12, C.fur); catStripes(g, [36, 44], 68, 10); fE(g, 48, 90.5, 6, 3, C.light);
-    fE(g, 62, 66, 25, 13, C.fur, 0.35); catStripes(g, [56, 64], 54, 10, 3);
-    catLeg(g, 74, 72, f ? -10 : 4, C.dark); fL(g, C.fur, 7.5, [[82, 74], [86 + (f ? 6 : -2), f ? 80 : 86]]); fE(g, 88 + (f ? 6 : -2), f ? 82 : 88, 5, 3, C.light);
-    catHead(g, 92, 62, 'closed');
-    if (f) [[18, 74], [24, 66], [14, 82], [28, 80], [20, 58]].forEach(([x, y], i) => fE(g, x, y, 2.2 - i * 0.2, 2 - i * 0.2, GETC.katzeKruemel));
-  } else if (pose === 'stretch') {
-    catTail(g, 30, 50, 18, 30 + f * 3, 24, 14);
-    fL(g, C.dark, 7, [[34, 52], [38, 86]]); fL(g, C.fur, 7, [[42, 52], [44, 86]]);
-    g.save(); g.translate(58, 66); g.rotate(0.45); fE(g, 0, 0, 26, 11, C.fur); fE(g, 0, 6, 18, 5, C.light); g.restore();
-    fL(g, C.fur, 7, [[72, 78], [96, 87]]); fE(g, 98, 87.5, 4.5, 3, C.light);
-    g.save(); g.translate(88, 67); g.rotate(0.18); g.scale(0.92, 0.92); catHead(g, 0, 0, 'closed'); g.restore();
-  } else { // belly: auf dem Rücken, gestreichelt
-    catTail(g, 28, 82, 8, 86 + f * 4, 8, 66 - f * 5);
-    fL(g, C.dark, 7, [[40, 78], [32, 68], [27 + f * 2, 60]]); fE(g, 27 + f * 2, 58.5, 4.8, 3.6, C.light);
-    fE(g, 58, 79, 31, 13, C.fur, -0.06); catStripes(g, [44, 54, 64], 66, 7); fE(g, 60, 83, 23, 6.5, C.light, -0.06);
-    fL(g, C.fur, 7, [[48, 78], [46, 66], [42, 59 - f]]); fE(g, 42, 57.5 - f, 4.8, 3.6, C.light);
-    fL(g, C.fur, 7, [[72, 76], [78, 66], [85, 64 - f * 2]]); fE(g, 86, 63 - f * 2, 4.6, 3.6, C.light);
-    g.save(); g.translate(97, 79); g.rotate(0.35); catHead(g, 0, 0, 'happy'); g.restore();
-    fL(g, C.fur, 7, [[80, 80], [88, 73], [93, 76]]); fE(g, 94, 76.5, 4.6, 3.6, C.light);
-  }
+  NATIV_TIER.drawCat(g, CATC, GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a);
 };
 const CATPOSES = [['walk', 4], ['sit', 1], ['sit_q', 2], ['blink', 1], ['sleep', 2], ['dig', 2], ['belly', 2], ['stretch', 2]];
 const CATT = {}; CATPOSES.forEach(([p, n]) => { for (let f = 0; f < n; f++) CATT[p + f] = hiTex(128, 96, (g) => drawCat(g, p, f)); });
@@ -110,12 +38,7 @@ const catTex = (who0, pose) => {
   return CATTS[who][pose];
 };
 // eingerollter Igel: Stachelkugel, nur die Nasenspitze schaut heraus
-const ballT = KPAR ? kTex(80, 60, (g) => kIgelBall(g, TIERC)) : hiTex(80, 60, (g) => {
-  fE(g, 40, 56, 22, 3.5, TIERC.igelSchatten);
-  for (let q = 0; q < 40; q++) { const a = Math.PI * 0.8 + q / 39 * Math.PI * 1.4, x = 40 + Math.cos(a) * 17, y = 36 + Math.sin(a) * 16; fL(g, TIERC.igelStachel, 2.6, [[x, y], [x + Math.cos(a) * 8, y + Math.sin(a) * 8]]); }
-  fE(g, 40, 37, 19, 18, TIERC.igelFell); for (let q = 0; q < 18; q++) { const a = Math.PI * 0.9 + q / 17 * Math.PI * 1.2; fL(g, TIERC.igelStachel, 2, [[40 + Math.cos(a) * 8, 37 + Math.sin(a) * 8], [40 + Math.cos(a) * 15, 37 + Math.sin(a) * 14]]); }
-  fE(g, 52, 48, 6, 4.5, TIERC.igelSchnauze, -0.4); fE(g, 56.5, 46.5, 1.8, 1.8, TIERC.igelAuge);
-});
+const ballT = kTex(80, 60, (g) => kIgelBall(g, TIERC));
 
 // ---------- Vögel (48 × 40, Boden unten, Blick nach rechts) ----------
 // Aussehen je Art (wo und wann sie vorkommt, steht im Regionen-Paket). w: Breite in Metern.
@@ -161,7 +84,7 @@ const BIRDX = kat('BIRDX', {
   haeher: { bk: 'dick', tl: 1.15, w: 0.34 },
   tuerkent: { w: 0.3, tl: 1.25, slim: 1 }
 });
-// Farben je Art aus dem Stil-Paket, dazu Name, Größe und Formmerkmale
+// Farben je Art aus dem Stil, dazu Name, Größe und Formmerkmale
 const BIRD = Object.fromEntries(Object.keys(BIRDX).map((k) => [k, Object.assign({}, GETC.voegel[k], BIRDX[k])]));
 const beakPts = (C, hx, hy, peck) => {
   if (peck) return C.bk === 'lang' ? [[hx + 4, hy + 1], [hx + 10, hy + 10], [hx + 2, hy + 4]] : [[hx + 4, hy + 1], [hx + 8, hy + 7], [hx + 2, hy + 4]];
@@ -183,7 +106,7 @@ const birdHead = (g, C, hx, hy, r) => {
 };
 const drawBird = (g, k, pose0, f) => {
   const am = pose0.match(/^([a-z]+)_(f|q|qb|b)$/), pose = am ? am[1] : pose0, ang = am ? am[2] : 's';
-  if (TIER_AN && ang === 's') { drawBirdP(g, BIRD[k], GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a); }
+  if (ang === 's') { drawBirdP(g, BIRD[k], GETC, pose, f); return PSC.tafel(g.canvas, g.getTransform().a); }
   const C = BIRD[k], rnd = C.round ? 1.15 : 1, tl = C.tl || 1;
   if (ang !== 's') {
     const cx = 24, ox = ang === 'q' || ang === 'qb' ? 3 : 0, leg = C.leg || GETC.vogelBein, front = ang === 'f' || ang === 'q', peck = pose === 'peck';
@@ -253,25 +176,11 @@ const drawBird = (g, k, pose0, f) => {
   g.restore();
 };
 const BIRDT = {}; Object.keys(BIRD).forEach((k) => { [['stand', 2], ['peck', 2], ['fly', 2]].forEach(([p, n]) => { for (let f = 0; f < n; f++) BIRDT[k + p + f] = hiTex(48, 40, (g) => drawBird(g, k, p, f)); }); });
-const birdTex = (k, tex) => {
-  const key = k + tex;
-  if (!BIRDT[key]) {
-    const p = tex.replace(/\d+$/, ''), f = +(tex.match(/\d+$/) || [0])[0];
-    BIRDT[key] = hiTex(48, 40, (g) => drawBird(g, k, p, f));
-  }
-  return BIRDT[key];
-};
 // Schwalben und Segler im Flug (56 × 28): Rauchschwalbe mit roter Kehle und Schwanzspießen, Mehlschwalbe mit weißem Bürzel,
 // Mauersegler ganz dunkel mit Sichelflügeln
 const AIR = { rauchschw: Object.assign({ fork: 1 }, GETC.luft.rauchschw), mehlschw: Object.assign({}, GETC.luft.mehlschw), segler: Object.assign({ sickle: 1 }, GETC.luft.segler) };
 const drawAir = (g, A, f) => {
-  if (TIER_AN) { drawAirP(g, A, GETC, f); return PSC.tafel(g.canvas, g.getTransform().a); }
-  fP(g, A.back, A.fork ? [[18, 13], [2, 8], [12, 14], [2, 20], [18, 16]] : [[18, 13], [7, 10], [11, 14.5], [7, 19], [18, 16]]);
-  const wing = (up) => (A.sickle ? (up ? [[22, 12], [3, 3], [10, 2], [33, 11]] : [[22, 15], [3, 26], [10, 27], [33, 16]]) : (up ? [[22, 12], [10, 1], [16, 1], [33, 11]] : [[22, 15], [12, 27], [18, 27], [33, 16]]));
-  if (!f) fP(g, A.wing, wing(true));
-  fE(g, 28, 14, 12, 4.5, A.back); fE(g, 30, 16.5, 8, 2.4, A.belly); if (A.rump) fE(g, 19, 14, 3.5, 2.6, A.rump); if (A.throat) fE(g, 39, 15, 3, 2.6, A.throat); fE(g, 40, 13, 4.6, 4.2, A.back);
-  fP(g, GETC.luftSchnabel, [[44, 12], [47.5, 13.5], [44, 14.5]]); fE(g, 41.5, 12, 0.9, 0.9, GETC.luftGlanz);
-  if (f) fP(g, A.wing, wing(false));
+  drawAirP(g, A, GETC, f); return PSC.tafel(g.canvas, g.getTransform().a);
 };
 // Alle anderen Arten, die ein Paket in die Luft schickt (Möwe, Bienenfresser): Farben aus dem Vogelbild, Größe g gegen eine Schwalbe; BIRDX sichel = Sichelflügel
 const AIRF = Object.assign({}, AIR); REG.birds.filter((b) => b.wo === 'luft' && !AIR[b.k]).forEach((b) => { const F = GETC.voegel[b.k], X = BIRDX[b.k]; AIRF[b.k] = { back: F.back, wing: F.wing || F.back, belly: F.belly, throat: F.breast || F.head, sickle: X.sichel, g: Math.max(1, Math.min(2.4, X.w / 0.15)) }; });
@@ -304,11 +213,7 @@ const wormT = [0, 1].map((f) => hiTex(44, 16, (g) => {
   for (let x = 8; x <= 38; x += 2) { const y = 11 - Math.sin((x - 8) / 30 * Math.PI) * (f ? 6 : 3) + Math.sin(x * 0.35 + f * 2) * 1.6; x === 8 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke();
   fE(g, 18, f ? 7.5 : 9, 2.4, 2.1, GETC.wurmGurt);
 }));
-const poopT = KPAR ? kTex(36, 30, (g) => kKot(g, GETC)) : hiTex(36, 30, (g) => {
-  fE(g, 18, 26, 16, 3.6, GETC.haufenSchatten); [[8, 25], [27, 24], [12, 27.5], [25, 27.5]].forEach(([x, y]) => fE(g, x, y, 2, 1.4, GETC.haufenBrocken));
-  fE(g, 18, 23, 9, 4, GETC.haufen1); fE(g, 18, 19.5, 6.6, 3.4, GETC.haufen2); fE(g, 18.5, 16.4, 4.2, 2.6, GETC.haufen3); fE(g, 19, 14, 2, 1.6, GETC.haufen3); fE(g, 15.5, 18.5, 1.8, 0.9, GETC.haufenGlanz);
-  [12, 18, 24].forEach((x, i) => { g.strokeStyle = GETC.haufenHalm; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, 11 - i % 2); g.bezierCurveTo(x - 2.5, 8, x + 2.5, 6, x, 2 + i % 2); g.stroke(); });
-});
+const poopT = kTex(36, 30, (g) => kKot(g, GETC));
 
 // ---------- Nistkasten und Zweige (echte Körper, vom Modell gesteuert) ----------
 const nestBox = new THREE.Group(); propsG.add(nestBox); nestBox.visible = false;

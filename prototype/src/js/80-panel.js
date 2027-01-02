@@ -49,7 +49,7 @@ addEventListener('keydown', (e) => { if (e.key !== 'Escape' || dlg.open || tourI
 const fmtDeg = (v) => String(Math.round(v)).replace('-', '−');
 const wxWord = (r, tx) => (tx < 2 ? 'Schnee' : 'Regen');
 const updDate = () => {
-  const d = Math.floor(st.day), [dd, m] = dm(d), b = BEDS[st.bed];
+  const d = Math.floor(st.day), [dd, m] = dm(d);
   const r = WX.rain[dI(d)], tx = WX.tmax[dI(d)], tn = WX.tmin[dI(d)], wx = fmtDeg(tx) + ' °C' + (tn < 0.5 ? '<span class="grDat"> / Nacht ' + fmtDeg(tn) + ' °C</span>' : '') + ', ' + (r >= 0.5 ? wxWord(r, tx) + ' ' + r.toFixed(0) + ' mm' : windAm(d) ? REG.wind.n : 'trocken') + (THAUS ? '<span class="grDat"> · drinnen ' + fmtDeg(thDrinnen(dI(d))[0]) + ' °C</span>' : '');
   // genau zwei Zeilen (Tag, Wetter), damit nichts springt, wenn sich das Wetter ändert
   $('#dateLine').innerHTML = '<span class="dZ"><span class="dW">' + wdOf(st.year, d) + ' </span>' + dd + '. ' + (MONL[m].length > 6 ? MONL[m].slice(0, 3) + '.' : MONL[m]) + ' ' + jahrZ(jahrVon(st.year, m)) + '</span><span class="dZ">' + wx + '</span>';
@@ -77,9 +77,9 @@ const harvestSVG = (list) => {
   let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Kumulierte Ernte über die Saison, bis heute gemessen, danach Prognose mit Unsicherheitsband' + (J.length ? ', Punkte: eingetragene Ernte aus dem Tagebuch' : '') + '. Tippen setzt das Datum.">';
   s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + ys(0) + '" y2="' + ys(0) + '" stroke="currentColor" stroke-opacity="0.25"/>';
   [91, 121, 152, 182, 213, 244, 274, 305].forEach((m, q) => { s += '<text x="' + r1(xs(m + 15)) + '" y="' + (H - 4) + '" font-size="9" font-weight="700" text-anchor="middle" fill="currentColor" opacity="0.6">' + 'AMJJASON'[q] + '</text>'; });
-  if (mid.length > 1) s += '<path d="' + band + '" fill="var(--harv)" opacity="0.18"/>';
-  if (mid.length > 1) s += '<path d="M' + mid.map((p) => r1(p[0]) + ' ' + r1(p[1])).join('L') + '" fill="none" stroke="var(--harv)" stroke-width="2" stroke-dasharray="4 3"/>';
-  if (t0 > D0) s += '<path d="' + area + '" fill="var(--harv)" opacity="0.28"/><path d="' + act + '" fill="none" stroke="var(--harv)" stroke-width="2"/>';
+  if (mid.length > 1) s += '<path d="' + band + '" fill="var(--ok)" opacity="0.18"/>';
+  if (mid.length > 1) s += '<path d="M' + mid.map((p) => r1(p[0]) + ' ' + r1(p[1])).join('L') + '" fill="none" stroke="var(--ok)" stroke-width="2" stroke-dasharray="4 3"/>';
+  if (t0 > D0) s += '<path d="' + area + '" fill="var(--ok)" opacity="0.28"/><path d="' + act + '" fill="none" stroke="var(--ok)" stroke-width="2"/>';
   if (t > D0 && t <= D1) s += '<line x1="' + r1(xs(t)) + '" x2="' + r1(xs(t)) + '" y1="' + T + '" y2="' + ys(0) + '" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="2 2"/>';
   if (J.length) { let cum = 0, pth = 'M' + xs(D0) + ' ' + ys(0); J.forEach((j) => { const x = xs(Math.max(D0, Math.min(D1, j.d))); pth += 'L' + r1(x) + ' ' + r1(ys(cum)); cum += +j.kg || 0; pth += 'L' + r1(x) + ' ' + r1(ys(cum)); }); s += '<path d="' + pth + '" fill="none" stroke="var(--ink)" stroke-width="1.5"/>'; cum = 0; J.forEach((j) => { cum += +j.kg || 0; s += '<circle cx="' + r1(xs(Math.max(D0, Math.min(D1, j.d)))) + '" cy="' + r1(ys(cum)) + '" r="2.6" fill="var(--ink)"/>'; }); }
   s += '<line x1="' + r1(cx) + '" x2="' + r1(cx) + '" y1="' + (T - 4) + '" y2="' + ys(0) + '" stroke="' + UIC.akzent + '" stroke-width="2"/><circle cx="' + r1(cx) + '" cy="' + r1(ys(bv[1])) + '" r="4.5" fill="' + UIC.akzent + '" stroke="var(--soft)" stroke-width="2"/>';

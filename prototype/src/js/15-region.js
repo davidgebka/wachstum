@@ -12,8 +12,6 @@ const regCan = (k) => !REG.can || REG.can[k] !== false || (k === 'power' && kabe
 const regF = (k) => { const v = REG[k] != null ? REG[k] : REGIONS.sued[k], pk = STYLE.paket(); if (k === 'ground' && STYLE.abstrakt && pk && pk[k]) return Object.assign({}, v, pk[k]); const keepReg = REG.ownLook && (k === 'ground' || k === 'scene') && REG[k] && !STYLE.paletteUser; return pk && pk[k] && !keepReg ? Object.assign({}, v, pk[k]) : v; };
 // Regionale Kurztexte für UI-Objekte (REG.labels), sonst Süddeutschland-Standard
 const regLbl = (k, fb) => (REG && REG.labels && REG.labels[k]) || fb;
-// Stil der Region (C2b); fehlt er oder ist er unbekannt, gilt „klassisch“
-STYLE.akt = STYLE.stile[STYLE.wahl] ? STYLE.wahl : STYLE.stile[REG.style] ? REG.style : 'klassisch'; // Wahl von außen (00-stil.js) vor dem Paket
 const birdOf = (k) => REG.birds.find((b) => b.k === k);
 // Monat (0–11) des Gartenjahrs zu einem Tag, für Zwölferlisten (sie sind schon auf das Gartenjahr gedreht)
 const monthOf = (d) => Math.min(11, Math.floor((Math.max(1, d) - 1) / 30.5));

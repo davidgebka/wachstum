@@ -125,7 +125,6 @@ wege: [
   edge: { N: 'jaegerzaun' },
   gelaende: { umgebung: 'bahn', zugang: { s: 'S', aus: 1.5, tor: 'latten' } },
   // Boden, Wege, Rasen: Erde der Beete (zwei Töne im Wechsel), Wegbelag, Rasen je Jahreszeit (win, spr, sum, dry, aut) und seitlicher Rand
-  style: 'papier',
   // Farben (Etappe F3): Auswahl aus dem Farbtopf (STYLE.topf), Hintergrund, abstrakter Modus und Kleidung
   farben: {
     liste: ['papier', 'tinte', 'schiefer', 'holz', 'altrosa', 'waldgruen', 'maigruen', 'zinnober', 'terrakotta', 'ocker', 'schieferblau'],
@@ -141,14 +140,7 @@ wege: [
   },
   ground: { soil: [TOPF.holz, TOPF.holz], path: TOPF.creme, lawn: { win: TOPF.maigruen, spr: TOPF.maigruen, sum: TOPF.sand, dry: TOPF.sand, aut: TOPF.maigruen, side: TOPF.schiefer } },
   // Hintergrund und Licht: weiche Alb-/Voralpen-Hügel in Grüntönen mit sanftem Horizontdunst
-  scene: {
-    sky: [TOPF.schnee, TOPF.kohle], hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, hill: [TOPF.schiefer, TOPF.kohle], haze: TOPF.schnee,
-    hills: [
-      { d: 'M0 172 Q170 120 350 148 T720 126 Q875 106 1000 142 L1000 300 L0 300 Z', fill: TOPF.sand, eve: TOPF.kohle, win: TOPF.schnee, rain: TOPF.sand },
-      { d: 'M0 206 Q220 158 430 188 T830 164 Q920 154 1000 176 L1000 300 L0 300 Z', fill: TOPF.maigruen, eve: TOPF.kohle, win: TOPF.sand, rain: TOPF.schiefer },
-      { d: 'M0 238 Q190 210 400 228 T770 216 Q915 208 1000 226 L1000 300 L0 300 Z', fill: TOPF.schiefer, eve: TOPF.kohle, win: TOPF.schiefer, rain: TOPF.schiefer },
-    ],
-  },
+  scene: { hemi: [TOPF.schnee, TOPF.schiefer], sun: TOPF.papier, berg: TOPF.schiefer },
   // Regionale Requisitenfarben (A1, E18): jede Region wählt ihre Regentonnen-/Zisternenfarben selbst
   props: { barrel: TOPF.schieferblau, scareCoats: [TOPF.schieferblau, TOPF.waldgruen, TOPF.terrakotta, TOPF.holz], scareHats: [TOPF.creme, TOPF.dunkelholz, TOPF.waldgruen] },
   jahr: 2020, welt: 'mitteleuropa',

@@ -43,5 +43,4 @@ Neue Tests kommen in die Datei ihres Themas, nie in eine Datei je Etappe oder Sp
 ## Hinweise
 
 - Zwei Läufe zugleich nur mit eigenem Port (`PW_PORT=4331`) und eigener Kopie des Projekts.
-- Tests, die den alten Stil brauchen, öffnen `index.html?stil=klassisch` und sind mit „C3-6“ gekennzeichnet.
 - Keinen Test löschen oder überspringen, um grün zu werden.

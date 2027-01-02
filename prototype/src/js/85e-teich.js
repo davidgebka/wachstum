@@ -1,7 +1,7 @@
 // ---------- Gartenteich (Roadmap Phase 6.2): Bild, Leben, Anlegen, Menü ----------
 // Das Modell steht in 42-teich.js. Hier: Wasser mit Ufer und Steinen, Schilf, Seerosen (Naturteich), Goldfische (Fischteich),
 // Frösche am Ufer, Libellen über dem Wasser, Ringe auf dem Wasser. Algen färben das Wasser grün, im Frost friert es zu.
-const MOETC = STYLE.g('moebel'); // Farben im Stil-Paket (00e-stil-moebel.js)
+const MOETC = STYLE.g('moebel'); // Farben im Stil (00i-papier-gruppen.js)
 const pondMs = {
   water: new THREE.MeshPhongMaterial({ color: MOETC.wasser, transparent: true, opacity: 0.84, shininess: 30, specular: MOETC.wasserGlanz, depthWrite: false }),
   bank: lam(MOETC.ufer), rim: lam(MOETC.rand), stone: new THREE.MeshPhongMaterial({ color: MOETC.stein, flatShading: true, shininess: 0, specular: 0 }),

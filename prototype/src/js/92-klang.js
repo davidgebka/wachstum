@@ -150,7 +150,7 @@ const weiseTon = (z, i) => { if (z[i] === '.' || z[i] === '-') return null; let 
 const musHoehe = (M, sc, k) => M.root + sc[((k % 7) + 7) % 7] + 12 * Math.floor(k / 7);
 const musStep = (t) => {
   const rm = regMusic(), V = MUSV[rm.voice] || MUSV.classic, sc = rm.scale, pn = rm.penta, E = musEnv(), L = rm.takt, A = L * 2, ganz = L * 8;
-  const M = musMood(), s = MUS.step, acht = 30 / Math.max(36, M.bpm * E.bpmK), beat = acht * 2, q = s % ganz;
+  const M = musMood(), s = MUS.step, acht = 30 / Math.max(36, M.bpm * E.bpmK), q = s % ganz;
   if (q === 0) { // alle acht Takte: Weise, ihre Wiederholung oder Ruhe
     if (MUS.weise && MUS.wdh < 1) MUS.wdh++;
     else if (MUS.weise || !rm.weisen.length || (s && Math.random() > 0.45 + 0.55 * E.densK)) MUS.weise = null;

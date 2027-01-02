@@ -40,7 +40,7 @@ const WASSER = {
   tonne: () => { if (!GIBT.speicher || SIM.tank[dI(st.day)] < 20) return null; const p = tankVor(); return { ax: p.x, az: p.z, pose: 'kneel', ms: 3200, tropf: 'spritz', look: BARREL }; }
 };
 // im Kanal baden (28zb-schlamm.js), zwischen dem zweiten und dritten Steg vor dem Ufer; Wärme im Dampfbad: Die Figur ist drinnen nicht zu sehen
-WASSER.teich = () => { const p = GARD.pond; if (!p || wxNow.cover > 0.1 || WX.tmax[dI(st.day)] < 0) return null; const [w, dd] = pondWD(p); return { x: p.x, z: p.z, ax: p.x, az: p.z + dd / 2 + 0.4, y: -0.22, pose: 'scrape', bade: true, ms: 8000, tropf: 'spritz', look: p }; };
+WASSER.teich = () => { const p = GARD.pond; if (!p || wxNow.cover > 0.1 || WX.tmax[dI(st.day)] < 0) return null; const [, dd] = pondWD(p); return { x: p.x, z: p.z, ax: p.x, az: p.z + dd / 2 + 0.4, y: -0.22, pose: 'scrape', bade: true, ms: 8000, tropf: 'spritz', look: p }; };
 WASSER.ring = () => { if (!GIBT.speicher || tankArtK() !== 'ring' || SIM.tank[dI(st.day)] < 300 || wxNow.cover > 0.1 || WX.tmax[dI(st.day)] < 0) return null; const p = tankVor(); return { x: BARREL.x, z: BARREL.z, ax: p.x, az: p.z, y: -0.28, pose: 'stretch', bade: true, ms: 9000, tropf: 'spritz', look: BARREL }; };
 WASSER.kanal = () => { if (!KAN) return null; const K = kanalPlan(), S = K.stege, i = S.length > 2 ? 1 : 0, x = S.length > 1 ? (S[i].x + S[i + 1].x) / 2 : S[0].x - 1.2; return { x, z: K.u + 0.5, ax: x, az: K.u - 0.4, y: -0.62, pose: 'scrape', bade: true, ms: 9000, tropf: 'spritz' }; };
 WASSER.dampf = () => { const o = dampfOrt(); return o && kaltJetzt() ? { x: o.x, z: o.z, ax: o.ax, az: o.az, y: 0, pose: 'sit', weg: true, ms: 12000, tropf: '' } : null; };

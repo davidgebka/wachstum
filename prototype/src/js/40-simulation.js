@@ -19,8 +19,7 @@ const KC = kat('KC', { W: 1.0, T: 1.15, b: 0.9, M: 0.9, B: 1.05, K: 1.05, E: 1.0
 const SLUG = kat('SLUG', { W: 0.7, S: 1, K: 0.9, E: 0.9, b: 0.8, B: 0.7, Q: 0.7, F: 0.6, C: 0.3, T: 0.2, M: 0.3, U: 0.8, Y: 0.6, D: 0.4, N: 0.6, J: 0.5, X: 0.3, A: 0.5, H: 0.3, V: 0.3, I: 0.4, c: 0.1, t: 0, s: 0.1, m: 0.2, a: 0.3, f: 0.4, e: 0.2, r: 0, o: 0, p: 0.05, d: 0.4, y: 0.5, i: 0.4, n: 0.15, g: 0.75, h: 0.3, u: 0.3, j: 0, q: 0.1, l: 0.5 });
 // Arbeiten für den Winter, die nur Regentonne und Übergang ins nächste Jahr betreffen (siehe unten)
 const WINTER_ACTS = ['cover', 'empty', 'mend'];
-const NSTART = REG.startTag || 75, // unter Glas mit Heizung und Lampen beginnt die Rechnung im Januar
-  CELLA = CELL * CELL, TANK1 = 300, ROOF = 9, Y0 = 2026;
+const NSTART = REG.startTag || 75, CELLA = CELL * CELL, TANK1 = 300, Y0 = 2026;
 // Sprenkler nässt die Blätter: Krautfäule-Druck (Schwelle 1,7) an Sprenklertagen um 0,45 höher, Ausbreitung 0,012 statt 0,004 am Tag (Größenordnung, noch zu prüfen)
 const SPRKP = 0.45, SPRSEV = 0.012;
 // Fassungsvermögen: eine Tonne, mit dem Ausbau zwei verbundene (GARD.tank2); wird bei jeder Rechnung neu gesetzt
@@ -285,7 +284,7 @@ const RES = kat('RES', { W: 4, T: 8, Q: 10, P: 2, B: 2, K: 1.5, E: 1, S: 0.8, C:
 // Sickerwasser der oberen Terrasse, je Zielbeet gesammelt (Millimeter mal Feld), am Ende des Tages verteilt
 const sickB = new Map(); let sickN = 0; const sickern = (zu, ex) => { const s = ex * SICKER / zu.length; zu.forEach((b) => sickB.set(b, (sickB.get(b) || 0) + s)); sickN++; };
 const simDayCells = (S, d, etTag, wet, sp, polA, NW) => {
-  const { list, n, dry, W, N, sev, dmg, vs, vw, wcArr, ckArr, NB, ltArr, bixArr, warmArr, hasSlugBed, phaseAt, pMeta, pa, ukGeh, uV, ns, nst, ws, wst, ls, hs, sd, vig, SE, frostLim, hasClim, gmUntil, fleeceOn, tieOn, slugOff, apN, wat, dugDay, ddugDay, bdugDay, dmarkDay, nwDmgDay, heute } = S;
+  const { list, n, dry, W, N, sev, dmg, vs, vw, wcArr, ckArr, NB, ltArr, bixArr, warmArr, hasSlugBed, phaseAt, pMeta, pa, ukGeh, uV, nst, wst, ls, hs, sd, vig, SE, frostLim, hasClim, gmUntil, fleeceOn, tieOn, slugOff, apN, wat, dugDay, ddugDay, bdugDay, dmarkDay, nwDmgDay, heute } = S;
   const dugD = dugDay[d], ddugD = ddugDay[d], bdugD = bdugDay[d], dmarkD = dmarkDay[d], nwDmgD = nwDmgDay[d];
   const hasStorm = !!(WX.storm && WX.storm[d] && !WX.storm[d - 1]);
   const hasUk = d >= uV;
@@ -649,7 +648,7 @@ const avgOf = (arr, d, w) => { let s = 0, k = 0; for (let q = Math.floor(d) - (w
 const stressAt = (c, d, w) => avgOf(c.nst, d, w);
 const wstressAt = (c, d, w) => avgOf(c.wst, d, w);
 const lstressAt = (c, d) => c.ls[dI(d)];
-const PFLC = STYLE.g('pflanzen'); // Farbrollen der Pflanzenbilder und Beetkarten (00a-stil-pflanzen.js)
+const PFLC = STYLE.g('pflanzen'); // Farbrollen der Pflanzenbilder und Beetkarten (00i-papier-gruppen.js)
 const nCol = (v) => (v < 7 ? lerpC(PFLC.nA, PFLC.nB, v / 7) : lerpC(PFLC.nB, PFLC.nC, (v - 7) / 8));
 const wCol = (f) => (f < 0.5 ? lerpC(PFLC.wA, PFLC.wB, f / 0.5) : lerpC(PFLC.wB, PFLC.wC, (f - 0.5) / 0.5));
 const hCol = (v) => (v < 0.02 ? PFLC.hLeer : v < 0.3 ? lerpC(PFLC.hA, PFLC.hB, v / 0.3) : lerpC(PFLC.hB, PFLC.hC, (v - 0.3) / 0.6));

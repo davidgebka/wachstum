@@ -32,11 +32,11 @@ document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' &&
   if (e.key === ' ') {
     if (perTab && t.closest && t.closest('button,summary,a,[role=button],[tabindex]')) return; // mit Tab angesteuert: die Leertaste drückt den Knopf
     if (st.speed > 0) { tempoVor = st.speed === 1 ? '2' : '1'; druck('#tempoBtn [data-t="0"]'); } else druck('#tempoBtn [data-t="' + tempoVor + '"]');
-  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (t.closest && t.closest('[role=tab]')) return; druck(e.key === 'ArrowLeft' ? '#czL' : '#czR'); }
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (t.closest && t.closest('[role=tab]')) return; druck(e.key === 'ArrowLeft' ? '#vLinks' : '#czR'); }
   else if (e.key === '+' || e.key === '=') tastZoom(1.25);
   else if (e.key === '-') tastZoom(0.8);
-  else if (/^[1-4]$/.test(e.key)) document.querySelectorAll('#modeSeg button')[+e.key - 1].click();
+  else if (/^[1-4]$/.test(e.key)) { const k = STUFEN[+e.key - 1][0], zu = modeZu(k); if (zu) toast(zu + '.'); else setStufe(k); }
   else return;
   e.preventDefault();
 });
-[['#czL', '←'], ['#czR', '→'], ['#tempoBtn [data-t="0"]', 'Leertaste'], ...[1, 2, 3, 4].map((n) => ['#modeSeg button:nth-child(' + n + ')', n])].forEach(([s, k]) => { $(s).dataset.taste = k; });
+[['#vLinks', '←'], ['#czR', '→'], ['#tempoBtn [data-t="0"]', 'Leertaste']].forEach(([s, k]) => { $(s).dataset.taste = k; });

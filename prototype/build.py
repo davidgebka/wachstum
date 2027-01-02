@@ -1,15 +1,19 @@
 # Baut die Seite aus src/shell.html und den Modulen in src/js (alphabetisch, ein gemeinsamer Gültigkeitsbereich).
 # index.html: für GitHub Pages, mit three.js aus lib/, als App installierbar und offline nutzbar (sw.js).
 # artifact.html: dieselbe Seite mit three.js vom CDN und ohne Service Worker, für die Claude-Ansicht.
-import base64, glob, hashlib, json, os
+import base64, glob, hashlib, json, os, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 shell = open('src/shell.html', encoding='utf-8').read()
 js = ''.join(l for f in sorted(glob.glob('src/js/*.js')) for l in open(f, encoding='utf-8') if not l.lstrip().startswith('//'))
 # Version, Neuerungen und Plan für den Info-Knopf (src/info.json), als Konstante INFO vor allen Modulen
 info = json.load(open('src/info.json', encoding='utf-8')); info.pop('_hinweis', None)
 js = 'const INFO = ' + json.dumps(info, ensure_ascii=False) + ';\n' + js
-page = shell.replace('/*JS*/\n', js)
-pwa = ('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#3f8a52">\n'
+# Farben im CSS und im Ladebild: TOPF.name und MISCH.name stehen für die Werte aus dem Farbtopf
+topf = open('src/js/00-farbtopf.js', encoding='utf-8').read()
+WERTE = {g + '.' + n: w for g in ('TOPF', 'MISCH') for n, w in re.findall(r"(\w+): '(#[0-9a-f]{6})'", re.search(r'const ' + g + r' = \{(.*?)\};', topf, re.S).group(1))}
+farben = lambda s: re.sub(r'\b(?:TOPF|MISCH)\.\w+', lambda m: WERTE[m.group(0)], s) # unbekannter Name: Abbruch
+page = farben(shell).replace('/*JS*/\n', js)
+pwa = farben('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="TOPF.papier" media="(prefers-color-scheme:light)">\n<meta name="theme-color" content="TOPF.tinte" media="(prefers-color-scheme:dark)">\n'
        '<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n')
 sw = ("<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) "
       "window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}));</script>\n")

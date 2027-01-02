@@ -15,7 +15,7 @@ const NEUES = {
   wege: { s: 1, n: 'Eigene Wege', x: 'Mit dem Finger ziehen, wo der Weg langgehen soll', da: () => wegArten().length > 0, hab: () => !!GARD.wege, f: () => wegDialog() },
   wildnis: { s: 1, n: 'Eine wilde Ecke', x: 'Ein Stück Garten, das wachsen darf, wie es will. Tiere ziehen ein', da: () => !!REG.wildnis, hab: () => !!GARD.wildnis, f: () => ACT.bauen('Bäume & Natur') },
   tonne2: { s: 1, n: 'Mehr Regenwasser', x: 'Ein zweiter Behälter fängt doppelt so viel auf', da: () => GIBT.speicher, el: ['[data-o=tank2]', '[data-act=tank2]', '[data-t2]'], ziel: ['tonne2'], vorh: ['wasser'], hab: () => !!GARD.tank2, f: () => ACT.bauen('Beete & Boden') },
-  planen: { s: 2, n: 'Der Modus „Planen“', x: 'Beetplan, erwartete Ernte und alle Zahlen', el: ['[data-kenn=planen]'], ziel: ['pinsel', 'tagebuch', 'abhaken'], f: () => setStufe('plan') },
+  planen: { s: 2, n: 'Der Modus „Planen“', x: 'Beetplan, erwartete Ernte und alle Zahlen', ziel: ['pinsel', 'tagebuch', 'abhaken'], f: () => setStufe('plan') },
   glas: { s: 2, n: 'Frühbeet und Gewächshaus', x: 'Früher säen, länger ernten', da: () => !THAUS, vorh: ['glas'], f: () => ACT.bauen('Beete & Boden') },
   halt: { s: 2, n: 'Haltbar machen', x: 'Aus der Ernte wird ein Wintervorrat', da: () => !!REG.haltbar, eigen: () => !!THAUS || !!REG.vorrat, el: ['[data-act=trocknen]', '[data-o=trocknen]'], f: () => haltDialog() },
   teich: { s: 2, n: 'Ein Teich', x: 'Für Frösche und Libellen', vorh: ['teich'], f: () => ACT.bauen('Bäume & Natur') },
@@ -43,7 +43,6 @@ const gstufe = () => {
   if (st.stuf) { s = st.stuf.s = Math.max(st.stuf.s, s); PROFILE.gs = Math.max(PROFILE.gs || 0, s); return s; }
   return (PROFILE.gs = Math.max(PROFILE.gs || 0, s));
 };
-const stufenAllesFrei = () => { PROFILE.stufen = false; PROFILE.allesFrei = true; PROFILE.planFrei = true; save(); if (typeof refresh === 'function') refresh(true); if (typeof renderPanel === 'function') renderPanel(); };
 const stufenAn = () => (st.stuf ? !PROFILE.allesFrei && !window.__testAlles : !!PROFILE.stufen);
 // Die erste Saison bleibt man an einem Ort (Spieletest 7, Punkt 106); Spielstände von vorher (ohne PROFILE.saison) behalten ihre Karte
 const saisonUm = () => gartenJahr() >= 2 || st.day >= seas('jahrAbschlussVon');

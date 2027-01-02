@@ -5,7 +5,7 @@ test.use({ viewport: { width: 393, height: 727 }, hasTouch: true, isMobile: true
 
 test('Handy: der Modus-Knopf öffnet die Auswahl der vier Modi und bleibt überall an derselben Stelle; quer bleibt Platz für den Inhalt', async ({ page }) => {
   const errors = await open(page, { raffer: 4 }), ort = async () => { const b = await page.locator('#modeBtn').boundingBox(); return [Math.round(b.x), Math.round(b.y)]; };
-  await expect(page.locator('#modeSeg')).toBeHidden(); const jetzt = () => page.evaluate(() => window.__api.stufe());
+  const jetzt = () => page.evaluate(() => window.__api.stufe());
   const start = await ort();
   for (const zu of [0, 1]) for (const m of ['watch', 'hilf', 'cozy', 'plan']) {
     await modus(page, m); await expect.poll(jetzt).toBe(m);

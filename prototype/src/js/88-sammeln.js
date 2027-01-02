@@ -70,7 +70,7 @@ dlg.addEventListener('close', () => { if (!dlg.open) dlgZu(); });
 // kleine Meldung: am Handy oben, sonst unten
 // Meldungen ohne Knopf warten kurz, wenn gerade eine andere zu lesen ist.
 // Eine Meldung mit Knopf („Rückgängig“ …) wird nicht überschrieben: was währenddessen kommt, wartet dahinter
-let toastT = 0, toastUndo = false, toastAt = 0, toastHold = 0, toastQT = 0; const toastQ = [];
+let toastT = 0, toastUndo = false, toastHold = 0, toastQT = 0; const toastQ = [];
 const toastEnd = () => { clearTimeout(toastT); $('#toast').classList.remove('on'); toastUndo = false; toastHold = 0; if (toastQ.length) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, 250); } };
 const toastWeg = () => { toastQ.length = 0; toastEnd(); }; // die Platzwahl beginnt frei: Was noch stand, ist gelesen
 const toastLage = () => {
@@ -91,7 +91,7 @@ const toast = (t, fn, label, ms, vorn) => { // ms 0: nicht unter „Zuletzt geme
   const el = $('#toast'), now = performance.now(), wo = dlg.open ? dlg : document.body; if (el.parentNode !== wo) wo.appendChild(el);
   if (!fn && ms !== 0) { const i = toastLog.indexOf(t); if (i >= 0) toastLog.splice(i, 1); toastLog.unshift(t); toastLog.length = Math.min(toastLog.length, 12); } // gleich vermerkt, auch wenn sie noch auf ihren Platz wartet
   if (!fn && !vorn && (toastUndo || (el.classList.contains('on') && now < toastHold))) { if (toastQ.length < 8) toastQ.push(t); if (!toastUndo) { clearTimeout(toastQT); toastQT = setTimeout(toastNext, Math.max(100, toastHold - now + 100)); } return; }
-  el.textContent = t; el.classList.toggle('act', !!fn); toastAt = now; toastUndo = !!fn;
+  el.textContent = t; el.classList.toggle('act', !!fn); toastUndo = !!fn;
   toastHold = now + (vorn && ms ? Math.min(ms, 3600) : 2600); // genug Zeit zum Lesen, auch wenn schon die nächste wartet
   if (fn) { const b = document.createElement('button'); b.textContent = label || 'Rückgängig'; b.onclick = () => { toastEnd(); fn(); }; el.appendChild(b); }
   toastLage(); setTimeout(toastLage, 380); // noch einmal, wenn das Handy-Blatt fertig gefahren ist

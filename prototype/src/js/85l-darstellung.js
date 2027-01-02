@@ -1,7 +1,6 @@
 // ---------- Menü „Darstellung“ (C3-8, überarbeitet Welle 2 / P0-2): Palette als Farbkarten-Raster + Technik-Zeile ----------
 // Palette wechselt durch Neuladen (vorher save()), gespeichert in localStorage 'wachstum-palette'.
-// Der archivierte Stil `klassisch` (E15) und weiße Schnittkanten (E16) sind nicht mehr im Spielermenü; ?stil=klassisch bleibt rein intern als Rückfallpfad erreichbar.
-const darstNeu = (fn) => { try { save(); fn(); } catch (e) { console.error(e); } try { const u = new URL(location.href); ['stil', 'palette', 'bild'].forEach((k) => u.searchParams.delete(k)); location.replace(u.href); } catch (e) { location.reload(); } };
+const darstNeu = (fn) => { try { save(); fn(); } catch (e) { console.error(e); } try { const u = new URL(location.href); ['palette', 'bild'].forEach((k) => u.searchParams.delete(k)); location.replace(u.href); } catch (e) { location.reload(); } };
 const darstPaletten = () => ['region', 'standard'].concat(Object.keys(STYLE.labor || {}));
 const TOPFN = { waldgruen: 'Waldgrün', maigruen: 'Maigrün', blattgruen: 'Blattgrün', kirschbluete: 'Kirschblüte' };
 const topfName = (n) => TOPFN[n] || n[0].toUpperCase() + n.slice(1);

@@ -1,6 +1,6 @@
 // ---------- Bauen braucht Zeit und Wetter, Ausbaustufen (Roadmap Phase 6.4) ----------
 // Der Baukasten plant nur; gebaut wird Schritt für Schritt an Tagen, deren Wetter passt. Fertig gilt das Neue.
-const BAUC = STYLE.g('bauten'); // Farben der Bauteile im Stil-Paket (00d-stil-bauten.js)
+const BAUC = STYLE.g('bauten'); // Farben der Bauteile im Stil (00i-papier-gruppen.js)
 const BQUEUE_MAX = 4;
 const bqList = () => (Array.isArray(GARD.bqueue) ? GARD.bqueue : []);
 CMD.build = (o) => {
@@ -72,12 +72,6 @@ const bauKnopf = (wort) => (GARD.build ? (bqList().length < BQUEUE_MAX ? 'Danach
 const bauGrund = () => 'Erst wird die andere Baustelle fertig: ' + buildName(GARD.build) + '. ' + bauFrei() + '.';
 let bauDlgFn = null, bauRueck = null, bauDlgBound = false;
 const bauDlgMerke = (fn) => { bauDlgFn = fn || null; if (!bauDlgBound && typeof dlg !== 'undefined' && dlg && dlg.addEventListener) { bauDlgBound = true; dlg.addEventListener('close', () => { bauDlgFn = null; }); } };
-const bauKnopfOk = (btn, wasBau, platz) => {
-  if (!btn) return;
-  const txt = wasBau ? 'In der Bauliste, Platz ' + platz : 'Gestartet';
-  btn.textContent = txt; btn.disabled = true;
-  setTimeout(() => { if (btn.isConnected && btn.textContent === txt) btn.textContent = txt; }, 1600);
-};
 const bauPlatzStart = (reopenFn, startFn) => {
   const y = dlg.open ? $('#dlgIn').scrollTop || dlg.scrollTop : 0;
   bauRueck = reopenFn ? { fn: reopenFn, y } : null;
