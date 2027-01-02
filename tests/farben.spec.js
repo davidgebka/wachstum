@@ -47,6 +47,16 @@ test('Oberfläche: jede Schrift hat auf jeder Fläche mindestens 4,5 : 1, hell u
   }
 });
 
+test('Bildchen der Oberfläche: jede Farbe kommt aus dem Topf und hebt sich in jeder Region von der Karte ab', async () => {
+  for (const region of REGIONEN) {
+    const r = rechner({ region }).jetzt(() => {
+      const [roh, da, topf, karte, kontrast] = window.__E('[STYLE.stil.ui, UIC, TOPF, UIVARS.hell.panel, kontrast]'), T = Object.values(topf), namen = Object.keys(roh).filter((k) => k !== 'weiss');
+      return { fremd: namen.filter((k) => !T.includes(roh[k])), blass: namen.filter((k) => kontrast(roh[k], topf.papier) >= 1.3 && kontrast(da[k], karte) < 1.3) };
+    });
+    expect(r, region).toEqual({ fremd: [], blass: [] });
+  }
+});
+
 test('Abstrakter Modus: höchstens sechs Farben, ein Rasen für alle Jahreszeiten, keine Zwischentöne', async () => {
   for (const region of REGIONEN) {
     const r = await rechner({ region, speicher: { 'wachstum-bild': 'abstrakt' } }).evaluate(() => window.__api.tx((o) => {

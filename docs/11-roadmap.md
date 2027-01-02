@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 2. Januar 2027, `v0.175`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 2. Januar 2027, `v0.178`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -9,7 +9,7 @@
 | **P** | Projekt aufräumen | ✅ 23.12. |
 | **U** | UI-Prüfung und Verbesserungen, dazu I6 und I7 | ✅ 23.12. |
 | **V** | [Kleine Ergänzungen](#etappe-v--kleine-ergänzungen-) (I1–I5), dazu das Kaninchen | ✅ 23.12. |
-| **F7.8** | Farben der Oberfläche abnehmen | wartet auf die neue Palette, die David getrennt entwirft |
+| **F7.8** | Farben der Oberfläche abnehmen | wartet auf die neue Palette, die David getrennt entwirft. Die Oberfläche hängt fest am Farbtopf und zieht dann von selbst mit (`v0.173`, `v0.178`) |
 | **W** | [Garten erweitern](#etappe-w--garten-erweitern) (I9–I13) | ✅ 23.12. (`v0.48` bis `v0.52`) |
 | **X** | [Erste Stunde](#etappe-x--erste-stunde-) (X1–X11): Einstieg für neue Spieler | ✅ 23.12. (`v0.53` bis `v0.56`) |
 | **Y** | [Offen für jede Region](#etappe-y--offen-für-jede-region) | ✅ 23.12. (`v0.57`) |
@@ -423,7 +423,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | **E47** | Nach und nach freischalten (1.1.2027, Punkte 202 und 232) | **Jeder neue Garten beginnt wieder bei der ersten Stufe**, gezählt werden nur seine Ziele. Was man zum Gärtnern braucht, kommt fest mit den Stufen. Deko, Kleidung, Farben und alte Sorten tauchen **überraschend beim Gärtnern auf, etwa einmal je Gartenwoche** (`12e-funde.js`): nie doppelt, nichts verfällt, spätestens drei Tage nach Fälligkeit von selbst. **Gefundenes gilt in allen Gärten.** „Alles freischalten“ bleibt. Gärten von vor `v0.171` behalten alles; wer „Planen“ einmal kennt, behält es. |
 | **E48** | Dachgarten 2040 (1.1.2027, Punkt 227) | Die Stadt ist **Kuala Lumpur**, auf dem Dach eines Wohnblocks. Der Ort ist eingeplant, die Pause für neue Regionen (E44) gilt weiter. Gebaut wird erst auf Davids Startzeichen. |
 | **E49** | Mehr Leben im Garten (1.1.2027) | Aus 30 Vorschlägen gewählt: 1, 3, 4, 11, 17 und 26 mit 28 zusammen, allgemein **mehr Leben**. Obstbäume haben **keine feste Obergrenze**, der Platz entscheidet. Einzelheiten in [Etappe L](#etappe-l--mehr-leben-im-garten). |
-| **E50** | Aufräumen und Zeichen (2.1.2027) | **Im Zweifel lieber ein Zeichen als ein Wort**, das Wort bleibt bei langem Drücken, mit der Maus und für Vorleseprogramme. Regeln und Liste in [oberflaeche.md](stil/oberflaeche.md). Der alte Stil „klassisch“ ist weg (liegt in Git vor `v0.173`). Fertig mit `v0.172.3` bis `v0.175`. |
+| **E50** | Aufräumen und Zeichen (2.1.2027) | **Im Zweifel lieber ein Zeichen als ein Wort**, das Wort bleibt bei langem Drücken, mit der Maus und für Vorleseprogramme. Regeln und Liste in [oberflaeche.md](stil/oberflaeche.md). Der alte Stil „klassisch“ ist weg (liegt in Git vor `v0.173`). Fertig mit `v0.172.3` bis `v0.175`. Danach: Styling je Bauteil an einer Stelle (`v0.176`), doppelter Code zusammengelegt (`v0.177`), blasse Zeichen wieder sichtbar (`v0.178`). |
 
 ## Was fertig ist
 

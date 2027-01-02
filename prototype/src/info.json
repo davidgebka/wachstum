@@ -1,11 +1,18 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.177",
+  "version": "0.178",
   "datum": "2027-01-02",
   "neu": [
-    "Aufgeräumt unter der Haube: Was im Programm an mehreren Stellen gleich stand, steht jetzt einmal da. Dein Garten sieht aus wie vorher"
+    "Kleine Zeichen sind in jeder Region gut zu sehen: die Wolke und die grauen Gesichter in Xochimilco, die Blüte in Japan und Island, der Winter im Jahresband"
   ],
   "frueher": [
+    {
+      "version": "0.177",
+      "datum": "2027-01-02",
+      "neu": [
+        "Aufgeräumt unter der Haube: Was im Programm an mehreren Stellen gleich stand, steht jetzt einmal da. Dein Garten sieht aus wie vorher"
+      ]
+    },
     {
       "version": "0.176",
       "datum": "2027-01-02",

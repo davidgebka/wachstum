@@ -24,6 +24,7 @@ const UIVARS = (() => {
   for (const k in H) el.style.setProperty('--' + k, H[k] === D[k] ? H[k] : 'light-dark(' + H[k] + ',' + D[k] + ')');
   document.querySelectorAll('meta[name=theme-color]').forEach((m) => { m.content = (/dark/.test(m.media) ? D : H).bg; }); // Leiste des Browsers
   // Bildchen und Balken der Oberfläche: auf die Palettenfarbe gezogen; dunkle Töne dienen auch als Schrift und bleiben auf den Karten lesbar
-  for (const k in UIC) { if (k === 'weiss') continue; const alt = kontrast(UIC[k], T.papier), neu = palSnap(UIC[k]); UIC[k] = alt >= 3 ? lesbar(neu, [H.panel], Math.min(4.5, alt)) : neu; }
+  // Mittlere Töne (Grau, Rosa, Sand) heben sich von der Karte ab, auch wenn die Region sie durch Papier ersetzt; was von sich aus fast Papier ist (Schnee, Creme), bleibt es
+  for (const k in UIC) { if (k === 'weiss') continue; const alt = kontrast(UIC[k], T.papier), neu = palSnap(UIC[k]); UIC[k] = alt < 1.3 ? neu : lesbar(neu, [H.panel], alt >= 3 ? Math.min(4.5, alt) : Math.max(1.3, alt * 0.75)); }
   return { hell: H, dunkel: D };
 })();
