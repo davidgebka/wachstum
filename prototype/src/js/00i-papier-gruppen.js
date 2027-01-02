@@ -177,8 +177,8 @@ Object.assign(STYLE.stil, {
     sand: '@HolzL#',
     loch: '@ErdeNass.d#',
     vorschauGras: '@Rasen',
-    schildPanzer: { oliv: ['@Oliv', '@G.d', '@Y'], braun: ['@B', '@B.d', '@Y'], dunkel: ['@K.l', '@K', '@Y.d'] },
-    schildHaut: '@Stein.d',
+    schildPanzer: { oliv: ['@Oliv', '@Oliv.d', '@Sd'], braun: ['@B', '@B.d', '@Y'], dunkel: ['@K.l', '@K', '@Y.d'] },
+    schildHaut: '@Oliv.l',
     schildHautDunkel: '@B.d',
   },
   figuren: {

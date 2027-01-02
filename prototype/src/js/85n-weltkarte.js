@@ -32,7 +32,7 @@ const weltPalette = (k) => {
   const r = WELT_REG.find((x) => x.k === k);
   const rd = typeof REGIONS !== 'undefined' && REGIONS[k] ? REGIONS[k] : null;
   if (rd && rd.ground && rd.scene) {
-    const sea = (rd.scene.sky && rd.scene.sky[0]) || TOPF.schnee;
+    const sea = TOPF.schnee;
     const mid = rd.scene.berg || (rd.ground.lawn && rd.ground.lawn.side) || TOPF.oliv;
     const land = rd.ground.path || TOPF.sand;
     const ink = (rd.ground.soil && rd.ground.soil[0]) || TOPF.holz;
