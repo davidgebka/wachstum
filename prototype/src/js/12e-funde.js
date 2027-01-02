@@ -57,5 +57,5 @@ const fundTick = (t) => {
   const b = fundBald; fundBald = null; fundGib(b);
 };
 const FUNDREGEL = 'Etwa einmal in der Woche taucht beim Gärtnern etwas auf. Nichts kommt doppelt, und was du findest, gilt in allen Gärten.';
-const fundZeile = () => { const n = fundRest().length; return [n === 1 ? 'Noch ein Fundstück' : 'Noch ' + n + ' Fundstücke', FUNDREGEL, () => {}, true]; };
+const fundZeile = () => { const n = fundRest().length; return [n === 1 ? 'Noch ein Fundstück' : 'Noch ' + n + ' Fundstücke', FUNDREGEL, () => {}, true, bauBild('fund')]; };
 const fundHtml = () => { if (!fundAn()) return ''; const A = fundAlle(), L = A.filter(fundDa); return A.length ? '<h3>Fundstücke: ' + L.length + ' von ' + A.length + '</h3><div class="note">' + FUNDREGEL + '</div>' + (L.length ? '<p class="fundL">' + esc(L.map(fundName).join(', ')) + '</p>' : '') : ''; };

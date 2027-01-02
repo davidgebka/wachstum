@@ -5,72 +5,73 @@ const bauenItems = () => {
   return [
     thItems(run),
     ['Beete & Boden', [
-      REG.altboden && GARD.beds.length < MAXBEDS && ['Hochbeet bauen', 'Aus Ziegeln und Brettern vom Schutt: Platz wählen, dann mauern', run(() => bedPlaceStart(null, true))],
-      GARD.beds.length < MAXBEDS && ['Neues Beet anlegen', REG.altboden ? 'Im alten Boden: gut für Tomaten und Bohnen' : 'Platz und Größe wählen, danach die Bodenart', run(() => bedPlaceStart())],
-      darf('umbau') && ['Beete & Gartengröße bearbeiten', 'Beete anlegen, Größe, Bodenart, Gartenmaß', run(() => ACT.gedit())],
-      !THAUS && zeitListe('huelle:', Object.keys(HUELLE)).length && darf('glas') && ['Frühbeet, Folientunnel, Gewächshaus', 'Früher säen, trockene Blätter, länger ernten', run(() => hDialog())],
-      darf('perma') && [formTitel(), !formArten().length ? 'Mais, Bohnen und Kürbis in einem Beet' : (THAUS && THAUS.rinne ? 'Rinne mit Nährlösung, ' : '') + formArten().map((k) => FORM[k].n).join(', ') + ', drei Schwestern', run(() => formDialog())],
-      darf('perma') && GIBT.jauche && ['Jauche', GARD.jauche ? jaucheZeile(d) : 'Flüssiger Dünger aus Brennnesseln oder Beinwell', run(() => jaucheDialog())],
-      darf('perma') && wurmGibt() && ['Wurmfarm', GARD.wurm ? wurmZeile(d) : 'Der stärkste Dünger, aus Küchenresten', run(() => wurmDialog())],
-      darf('perma') && gabEs('garten:zonen') && ['Zonen im Garten', 'Was nah ' + anTuer() + ' liegen sollte und was weiter weg', run(() => zonenDialog())],
-      wegArten().length && darf('wege') ? ['Weg anlegen', wegArten().map((w) => w.n).join(', '), run(() => wegDialog())] : null,
-      KAN && darf('stege') ? ['Brücke bauen', stegNein() || 'Quer über den Kanal, von Beet zu Beet', run(() => stegPlatz()), !!stegNein()] : null,
-      landDef() ? ['Grundstück erweitern', landDef().n + ': ' + landZeile(), run(() => landDialog())] : null,
-      GIBT.speicher && darf('tonne2') && !tankMass().frei && [GARD.tank2 ? regLbl('tank2Del', 'Zweite Regentonne abbauen') : regLbl('tank2Add', 'Zweite Regentonne aufstellen'), 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Steht. Jetzt kommt doppelt so viel Regen zusammen.' : 'Abgebaut.'); })]
+      REG.altboden && GARD.beds.length < MAXBEDS && ['Hochbeet bauen', 'Aus Ziegeln und Brettern vom Schutt: Platz wählen, dann mauern', run(() => bedPlaceStart(null, true)), false, bauBild('hochbeet')],
+      GARD.beds.length < MAXBEDS && ['Neues Beet anlegen', REG.altboden ? 'Im alten Boden: gut für Tomaten und Bohnen' : 'Platz und Größe wählen, danach die Bodenart', run(() => bedPlaceStart()), false, bauBild('beet')],
+      darf('umbau') && ['Beete & Gartengröße bearbeiten', 'Beete anlegen, Größe, Bodenart, Gartenmaß', run(() => ACT.gedit()), false, bauBild('umbau')],
+      !THAUS && zeitListe('huelle:', Object.keys(HUELLE)).length && darf('glas') && ['Frühbeet, Folientunnel, Gewächshaus', 'Früher säen, trockene Blätter, länger ernten', run(() => hDialog()), false, bauBild('glas')],
+      darf('perma') && [formTitel(), !formArten().length ? 'Mais, Bohnen und Kürbis in einem Beet' : (THAUS && THAUS.rinne ? 'Rinne mit Nährlösung, ' : '') + formArten().map((k) => FORM[k].n).join(', ') + ', drei Schwestern', run(() => formDialog()), false, bauBild(!formArten().length ? 'schwestern' : 'form')],
+      darf('perma') && GIBT.jauche && ['Jauche', GARD.jauche ? jaucheZeile(d) : 'Flüssiger Dünger aus Brennnesseln oder Beinwell', run(() => jaucheDialog()), false, bauBild('jauche')],
+      darf('perma') && wurmGibt() && ['Wurmfarm', GARD.wurm ? wurmZeile(d) : 'Der stärkste Dünger, aus Küchenresten', run(() => wurmDialog()), false, bauBild('wurm')],
+      darf('perma') && gabEs('garten:zonen') && ['Zonen im Garten', 'Was nah ' + anTuer() + ' liegen sollte und was weiter weg', run(() => zonenDialog()), false, bauBild('zonen')],
+      wegArten().length && darf('wege') ? ['Weg anlegen', wegArten().map((w) => w.n).join(', '), run(() => wegDialog()), false, bauBild('weg')] : null,
+      KAN && darf('stege') ? ['Brücke bauen', stegNein() || 'Quer über den Kanal, von Beet zu Beet', run(() => stegPlatz()), !!stegNein(), bauBild('bruecke')] : null,
+      landDef() ? ['Grundstück erweitern', landDef().n + ': ' + landZeile(), run(() => landDialog()), false, bauBild('land')] : null,
+      GIBT.speicher && darf('tonne2') && !tankMass().frei && [GARD.tank2 ? regLbl('tank2Del', 'Zweite Regentonne abbauen') : regLbl('tank2Add', 'Zweite Regentonne aufstellen'), 'Fängt doppelt so viel Regenwasser auf', run(() => { CMD.tank2(); toast(GARD.tank2 ? 'Steht. Jetzt kommt doppelt so viel Regen zusammen.' : 'Abgebaut.'); }), false, bauBild('speicher')]
     ].filter(Boolean)],
     ['Bäume & Natur', [
-      darf('baeume') && baumArten().length ? ['Obstbaum pflanzen', (GARD.trees.length ? GARD.trees.length + (GARD.trees.length === 1 ? ' Baum' : ' Bäume') + ' · ' : '') + (treePlantTime(d) ? 'jetzt ist Pflanzzeit' : 'Standort frei wählen'), run(() => treeChoose())] : null,
-      darf('baeume') && waldArten().length ? ['Baum ohne Obst pflanzen', waldListe().length ? waldListe().length + ' von ' + WALDMAX + ' Bäumen' : 'Schatten, Laub und Tiere: ' + waldArten().slice(0, 3).map(waldName).join(', '), run(() => waldDialog())] : null,
-      darf('baeume') && GIBT.hecken && (GARD.hedges || []).length < 4 ? ['Hecke pflanzen', 'Windschutz, Lebensraum und Laub', run(() => hedgeDialog())] : null,
-      teiche().length < TEICHMAX && GIBT.teich && darf('teich') ? [GARD.pond ? 'Weiteren Teich anlegen' : 'Teich anlegen', GARD.pond ? teiche().length + ' von ' + TEICHMAX + ' · Frösche und Goldfische vertragen sich nur in getrennten Teichen' : 'Frösche, Libellen und kühles Mikroklima', run(() => pondDialog())] : null,
-      STR ? ['Samenbombe werfen', bombNein(d) || 'Blumen für den kahlen Streifen am Zaun, sie locken Bestäuber an', run(() => bombWerfen()), !!bombNein(d)] : null,
-      REG.wildnis && darf('wildnis') && (GARD.wildnis || []).length < WILDMAX ? [GARD.wildnis ? REG.wildnis.n + ' vergrößern' : REG.wildnis.n + ' anlegen', REG.wildnis.t, run(() => wildStart())] : null,
-      !GARD.bath ? ['Wasserschale aufstellen', 'Tränke für Vögel und Insekten', run(() => bathPlaceStart())] : null,
-      GIBT.igel && darf('natur') && !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => { CMD.pile(); toast('Laubhaufen im Garten angelegt.'); if (GARD.pile && isCozy()) figDo(GARD.pile, 'kneel', null, heart); })] : null,
-      !GARD.nest && GIBT.nest && darf('natur') ? ['Nistkasten aufhängen', 'Für ' + rolePl('laus') + ' gegen Raupen und Blattläuse', run(() => { if (GARD.ups && GARD.ups.bench && OBJRUN.craftNest && !GARD.build) { OBJRUN.craftNest(); return; } CMD.nest(); const t = typeof nestTree === 'function' ? nestTree() : null; toast(t ? 'Nistkasten am ' + OBST[t.art].baum + ' aufgehängt.' : 'Nistkasten aufgehängt.'); if (isCozy() && t) figDo(treeSpot(t), 'reach', null, heart); })] : null,
-      !GARD.feeder ? GIBT.futterhaus && darf('natur') && ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => { CMD.feeder(); toast('Futterhaus aufgehängt.'); if (GARD.feeder && isCozy()) figDo(GARD.feeder, 'reach', null, heart); })] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => { CMD.feed(); toast('Futterhaus nachgefüllt.'); if (GARD.feeder && isCozy()) figDo(GARD.feeder, 'reach', null, heart); })] : null),
-      !GARD.scare && darf('natur') ? ['Vogelscheuche aufstellen', GIBT.nest ? 'Schützt reife Erdbeeren vor Vögeln' : 'Hält Vögel von der reifen Ernte fern', run(() => (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) && OBJRUN.craftScare && !GARD.build ? OBJRUN.craftScare() : scarePlaceStart()))] : null
+      darf('baeume') && baumArten().length ? ['Obstbaum pflanzen', (GARD.trees.length ? GARD.trees.length + (GARD.trees.length === 1 ? ' Baum' : ' Bäume') + ' · ' : '') + (treePlantTime(d) ? 'jetzt ist Pflanzzeit' : 'Standort frei wählen'), run(() => treeChoose()), false, bauBild('obst')] : null,
+      darf('baeume') && waldArten().length ? ['Baum ohne Obst pflanzen', waldListe().length ? waldListe().length + ' von ' + WALDMAX + ' Bäumen' : 'Schatten, Laub und Tiere: ' + waldArten().slice(0, 3).map(waldName).join(', '), run(() => waldDialog()), false, bauBild('wald')] : null,
+      darf('baeume') && GIBT.hecken && (GARD.hedges || []).length < 4 ? ['Hecke pflanzen', 'Windschutz, Lebensraum und Laub', run(() => hedgeDialog()), false, bauBild('hecke')] : null,
+      teiche().length < TEICHMAX && GIBT.teich && darf('teich') ? [GARD.pond ? 'Weiteren Teich anlegen' : 'Teich anlegen', GARD.pond ? teiche().length + ' von ' + TEICHMAX + ' · Frösche und Goldfische vertragen sich nur in getrennten Teichen' : 'Frösche, Libellen und kühles Mikroklima', run(() => pondDialog()), false, bauBild('teich')] : null,
+      STR ? ['Samenbombe werfen', bombNein(d) || 'Blumen für den kahlen Streifen am Zaun, sie locken Bestäuber an', run(() => bombWerfen()), !!bombNein(d), bauBild('bombe')] : null,
+      REG.wildnis && darf('wildnis') && (GARD.wildnis || []).length < WILDMAX ? [GARD.wildnis ? REG.wildnis.n + ' vergrößern' : REG.wildnis.n + ' anlegen', REG.wildnis.t, run(() => wildStart()), false, bauBild('wildnis')] : null,
+      !GARD.bath ? ['Wasserschale aufstellen', 'Tränke für Vögel und Insekten', run(() => bathPlaceStart()), false, bauBild('schale')] : null,
+      GIBT.igel && darf('natur') && !GARD.pile ? ['Laubhaufen anlegen', 'Winterquartier für den Igel gegen Schnecken', run(() => { CMD.pile(); toast('Laubhaufen im Garten angelegt.'); if (GARD.pile && isCozy()) figDo(GARD.pile, 'kneel', null, heart); }), false, bauBild('laub')] : null,
+      !GARD.nest && GIBT.nest && darf('natur') ? ['Nistkasten aufhängen', 'Für ' + rolePl('laus') + ' gegen Raupen und Blattläuse', run(() => { if (GARD.ups && GARD.ups.bench && OBJRUN.craftNest && !GARD.build) { OBJRUN.craftNest(); return; } CMD.nest(); const t = typeof nestTree === 'function' ? nestTree() : null; toast(t ? 'Nistkasten am ' + OBST[t.art].baum + ' aufgehängt.' : 'Nistkasten aufgehängt.'); if (isCozy() && t) figDo(treeSpot(t), 'reach', null, heart); }), false, bauBild('nistkasten')] : null,
+      !GARD.feeder ? GIBT.futterhaus && darf('natur') && ['Futterhaus aufhängen', 'Lockt im Winter mehr Vogelarten an', run(() => { CMD.feeder(); toast('Futterhaus aufgehängt.'); if (GARD.feeder && isCozy()) figDo(GARD.feeder, 'reach', null, heart); }), false, bauBild('futterhaus')] : (feedSeason(d) && !feedFull(d) ? ['Futterhaus nachfüllen', 'Wintervögel freuen sich über Futter', run(() => { CMD.feed(); toast('Futterhaus nachgefüllt.'); if (GARD.feeder && isCozy()) figDo(GARD.feeder, 'reach', null, heart); }), false, bauBild('futterhaus')] : null),
+      !GARD.scare && darf('natur') ? ['Vogelscheuche aufstellen', GIBT.nest ? 'Schützt reife Erdbeeren vor Vögeln' : 'Hält Vögel von der reifen Ernte fern', run(() => (GARD.ups && GARD.ups.bench && !(GARD.made && GARD.made.scare) && OBJRUN.craftScare && !GARD.build ? OBJRUN.craftScare() : scarePlaceStart())), false, bauBild('scheuche')] : null
     ].filter(Boolean)],
     nutzArten().length && darf('nutz') ? ['Nutztiere', nutzItems(run)] : null,
     [SHN().n + (regCan('power') ? ' & Strom' : ''), [
-      GARD.build ? ['Baustelle ansehen', buildName(GARD.build) + ': ' + bauRest(bauStand()), run(() => bauDialog())] : null,
-      GIBT.huette && !GARD.build && [SHN().n + ' gestalten', 'Dach, Farbe, Fenster und Stil anpassen', run(() => shedKitDialog())],
-      GIBT.huette && darf('ausbau') && [SHN().n + ' ausbauen', GIBT.speicher ? 'Werkbank, Dachrinne und Erweiterungen' : 'Werkbank und Werkzeugwand', run(() => shedKitDialog('ausbau'))],
-      !GIBT.huette && GIBT.wasser && wasserAlle().length && ['Mehr Wasser', 'Ausbauten zum Gießen und Speichern', run(() => wasserDialog())],
-      !GARD.build && !amHaus() ? [SHN().n + ' verschieben', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart())] : null,
-      regCan('power') && darf('solar') && [netz() ? (THAUS || kabelDa() ? 'Strom' : 'Hausstrom') : solarN() ? 'Strom und Akku' : 'Strom vom Dach', netz() ? 'Verbraucher ein- und ausschalten' : 'Solarmodule und Speicher verwalten', run(() => powerDialog())],
-      ['Abend ansehen', stromDa() ? 'Licht ' + SHN().am + ' bei Dämmerung zeigen' : 'Den Garten in der Dämmerung zeigen', run(() => eveSet(true))]
+      GARD.build ? ['Baustelle ansehen', buildName(GARD.build) + ': ' + bauRest(bauStand()), run(() => bauDialog()), false, bauBild('baustelle')] : null,
+      GIBT.huette && !GARD.build && [SHN().n + ' gestalten', 'Dach, Farbe, Fenster und Stil anpassen', run(() => shedKitDialog()), false, bauBild('huette')],
+      GIBT.huette && darf('ausbau') && [SHN().n + ' ausbauen', GIBT.speicher ? 'Werkbank, Dachrinne und Erweiterungen' : 'Werkbank und Werkzeugwand', run(() => shedKitDialog('ausbau')), false, bauBild('ausbau')],
+      !GIBT.huette && GIBT.wasser && wasserAlle().length && ['Mehr Wasser', 'Ausbauten zum Gießen und Speichern', run(() => wasserDialog()), false, bauBild('hahn')],
+      !GARD.build && !amHaus() ? [SHN().n + ' verschieben', 'Einen neuen Platz im Garten wählen', run(() => shedPlaceStart()), false, bauBild(GIBT.huette ? 'schieben' : 'kiste')] : null,
+      regCan('power') && darf('solar') && [netz() ? (THAUS || kabelDa() ? 'Strom' : 'Hausstrom') : solarN() ? 'Strom und Akku' : 'Strom vom Dach', netz() ? 'Verbraucher ein- und ausschalten' : 'Solarmodule und Speicher verwalten', run(() => powerDialog()), false, bauBild(netz() ? 'strom' : 'solar')],
+      ['Abend ansehen', stromDa() ? 'Licht ' + SHN().am + ' bei Dämmerung zeigen' : 'Den Garten in der Dämmerung zeigen', run(() => eveSet(true)), false, bauBild('abend')]
     ].filter(Boolean)],
     roboArten().length && darf('robo') ? ['Roboter', roboItems(run)] : null,
     ['Möbel & Deko', zeitListe('deko:', Object.keys(DEKO_KAT)).filter((k) => fundOk('deko:' + k)).map((k) => {
       const v = dekoVar(k), ok = dekoFree(v), n = dekoList().filter((o) => o.k === k).length;
       return [v.n, ok ? v.desc + (n ? ' · ' + n + ' im Garten' : '') : 'Gesperrt: ' + unlockHint(v.unlock), run(() => dekoPlaceStart(k)), !ok, dekoIcon(k, v.c, v.c2)];
     }).concat([
-      ...zwecke().map((z) => z.karte(run)),
-      wandDa() ? [GARD.wandbild ? 'Wandbild ändern' : 'Wandbild malen', wandZeile(), run(() => wandDialog()), !!wandNein()] : null,
+      ...zweckKarten(run),
+      wandDa() ? [GARD.wandbild ? 'Wandbild ändern' : 'Wandbild malen', wandZeile(), run(() => wandDialog()), !!wandNein(), bauBild('wandbild')] : null,
       fundAn() && fundRest().length ? fundZeile() : null,
-      dekoList().length ? ['Aufgestelltes ansehen', dekoList().length + ' von ' + DEKO_MAX + ' Teilen stehen im Garten, hier auch abbauen', run(() => dekoDialog())] : null,
-      hasLawn() && !FIG.mow ? [WTXT().tun, WTXT().info, run(() => { startMow(); })] : null
+      dekoList().length ? ['Aufgestelltes ansehen', dekoList().length + ' von ' + DEKO_MAX + ' Teilen stehen im Garten, hier auch abbauen', run(() => dekoDialog()), false, bauBild('steht')] : null,
+      hasLawn() && !FIG.mow ? [WTXT().tun, WTXT().info, run(() => { startMow(); }), false, bauBild('rasen')] : null
     ].filter(Boolean))],
     null
   ].filter(Boolean);
 };
 // Ein flacher Katalog (R2-4.5): im selben Blatt rechts (bzw. unten am Handy) wie Aufgaben, Garten, Bücher und Zeit
 let bauFil0 = '', bauSuch0 = '', bauSecs = [];
+const BAUGRP = { Glashaus: 'haube', 'Beete & Boden': 'beet', 'Bäume & Natur': 'baum', Nutztiere: 'pfote', Roboter: 'roboter', 'Möbel & Deko': 'deko' }; // Zeichen der Gruppen; sonst ist es die Gruppe ums Haus
 const bauenHtml = () => {
   bauSecs = bauenItems();
   const G = bauSecs.map((x) => x[0]);
   if (bauFil0 && !G.includes(bauFil0)) bauFil0 = '';
   return '<div class="bauDrawer"><h3>Bauen & Gestalten</h3>'
     + '<input type="text" enterkeyhint="search" id="bauSuch" value="' + esc(bauSuch0) + '" placeholder="Suchen, zum Beispiel Bank" aria-label="Im Katalog suchen">'
-    + '<div class="bauFil" role="group" aria-label="Filter">' + [''].concat(G).map((g) => '<button class="chipb" data-bf="' + esc(g) + '">' + (g ? esc(g) : 'Alles') + '</button>').join('') + '</div>'
+    + '<div class="bauFil" role="group" aria-label="Filter">' + [''].concat(G).map((g) => '<button class="chipb" data-bf="' + esc(g) + '">' + (g ? zeichen(BAUGRP[g] || 'haus', { g: 18 }) + esc(g) : 'Alles') + '</button>').join('') + '</div>'
     + bauSecs.map(([g, items], gi) => '<section data-g="' + esc(g) + '"><div class="mehrGrp">' + esc(g) + '</div><div class="tourPick">'
       + items.map(([t, s, , zu, ico], ii) => '<button data-bg="' + gi + '" data-bi="' + ii + '"' + (zu ? ' disabled data-sperr="' + esc(s.replace('Gesperrt: ', '')) + '"' : '') + (ico ? ' class="mitIco"' : '') + '>' + (ico ? '<i>' + ico + '</i>' : '') + '<b>' + esc(t) + '</b><span>' + esc(s) + '</span></button>').join('') + '</div></section>').join('')
     + '<div class="note" id="bauLeer" hidden>Nichts gefunden.</div></div>';
 };
 const bauenBind = (el) => {
   const root = el.querySelector('.bauDrawer'); if (!root) return;
-  const secs = bauSecs, E = secs.map(([g, items]) => items.map(([t, x]) => ({ t, s: x, g })));
+  nutzMale(root); const secs = bauSecs, E = secs.map(([g, items]) => items.map(([t, x]) => ({ t, s: x, g })));
   const zeig = () => {
     let n = 0;
     root.querySelectorAll('section').forEach((s) => {

@@ -2,7 +2,7 @@
 // Das eine Buch für alles, was man nachschlägt: Pflanzen, Tiere, Rezepte, Kalender, Karte, Freunde und Ziele.
 // Steckbriefe stehen in 88b2-gartenbuch-texte.js, Figuren in 28h-figuren.js. ACT.nbuch(Reiter) öffnet es.
 const nbTabs = [
-  ['pflanzen', 'Pflanzen'], ['pilze', 'Pilze'], ['voegel', 'Vögel'], ['tiere', 'Tiere'], ['rezepte', 'Rezepte'], ['kalender', 'Kalender'], ['karte', 'Karte'], ['freunde', 'Freunde'], ['ziele', 'Ziele']
+  ['pflanzen', 'Pflanzen', 'spross'], ['pilze', 'Pilze', 'pilz'], ['voegel', 'Vögel', 'vogel'], ['tiere', 'Tiere', 'pfote'], ['rezepte', 'Rezepte', 'topf'], ['kalender', 'Kalender', 'kalender'], ['karte', 'Karte', 'globus'], ['freunde', 'Freunde', 'vorn'], ['ziele', 'Ziele', 'fahne']
 ];
 const NBALT = { samen: 'pflanzen' }; // frühere Namen der Reiter
 const nbName = (k) => (CROP[k] ? nmK(k) : OBST[k] ? OBST[k].baum : (typeof WALD !== 'undefined' && WALD[k]) ? WALD[k].n : k);
@@ -437,7 +437,8 @@ const naturBuch = (tab, x) => {
   const pGot = pReg.filter((p) => st.pilze && st.pilze[p.id]).length;
   const tReg = typeof tierFuerRegion === 'function' ? tierFuerRegion() : [];
   const tGot = tReg.filter((a) => st.tiere && st.tiere[a.id]).length;
-  const nav = '<div class="nbTabs" role="tablist" aria-label="Gartenbuch">' + nbTabs.map(([k, lbl]) => '<button role="tab" id="nbt-' + k + '" data-nbt="' + k + '" aria-controls="nbPane" tabindex="' + (k === t ? '0' : '-1') + '" aria-selected="' + (k === t) + '">' + lbl + (k === 'voegel' ? ' <small>' + vbYear(st.year).length + '/' + REG.birds.length + '</small>' : k === 'pilze' && pReg.length ? ' <small>' + pGot + '/' + pReg.length + '</small>' : k === 'tiere' && tReg.length ? ' <small>' + tGot + '/' + tReg.length + '</small>' : '') + '</button>').join('') + '</div>';
+  const zahl = { voegel: [vbYear(st.year).length, REG.birds.length], pilze: [pGot, pReg.length], tiere: [tGot, tReg.length] };
+  const nav = '<div class="nbTabs nbZ" role="tablist" aria-label="Gartenbuch">' + nbTabs.map(([k, lbl, z]) => '<button role="tab" id="nbt-' + k + '" data-nbt="' + k + '" aria-controls="nbPane" tabindex="' + (k === t ? '0' : '-1') + '" aria-selected="' + (k === t) + '"' + (k === t ? '' : ' aria-label="' + lbl + '" data-tip="' + lbl + '"') + '>' + zeichen(z, { g: 22 }) + (k === t ? '<span>' + lbl + (zahl[k] && zahl[k][1] ? ' <small>' + zahl[k].join('/') + '</small>' : '') + '</span>' : '') + '</button>').join('') + '</div>';
   const h = '<div class="kicker">' + esc(REG.n) + ' · Jahr ' + jahrT(st.year) + '</div><h2 id="dlgT">Gartenbuch</h2>' + nav + '<div class="nbPane" id="nbPane" role="tabpanel" aria-labelledby="nbt-' + t + '">' + nbBody(t, x) + '</div>' + (t === 'pflanzen' ? wissenK() : '');
   modal(h, (el) => {
     dlg.classList.add('wide'); const auf = (s, fn) => el.querySelectorAll('[' + s + ']').forEach((b) => { b.onclick = () => fn(b.getAttribute(s)); });

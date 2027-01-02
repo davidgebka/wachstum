@@ -3,6 +3,16 @@ const { open } = require('./helpers');
 const { rechner } = require('./rechnen');
 const { REGIONEN } = require('./pruefregionen');
 
+// Die Liste „Bauen“ (85k-mehr.js, 85j2-baubild.js): in jeder Region und auf jeder Stufe hat jeder Eintrag ein eigenes Bild, jede Gruppe ein Zeichen
+test('Bauen: jeder Eintrag hat in jeder Region ein Bild, kein Dekoteil nur den allgemeinen Topf', () => {
+  for (const region of REGIONEN) for (const stufen of [false, true]) {
+    const r = rechner({ region, stufen }).jetzt((s) => window.__E(s), `(() => { const topf = dekoIcon('?', '#111111', '#222222');
+      return { ohne: bauenItems().flatMap(([g, L]) => L.filter((q) => !/<svg|<canvas/.test(q[4] || '')).map((q) => g + ': ' + q[0])), leer: Object.keys(BAUBILD).filter((k) => bauBild(k).length < 90 || /undefined|NaN/.test(bauBild(k))),
+        topf: Object.keys(DEKO_KAT).filter((k) => k !== 'kuebel' && dekoIcon(k, '#111111', '#222222') === topf) }; })()`);
+    expect(r, region).toEqual({ ohne: [], leer: [], topf: [] });
+  }
+});
+
 // Spieletest 4, Punkt 81: Schnellsuche für alles
 test('Suche: jeder Eintrag aus Bauen und Menü ist in jeder Region zu finden', () => {
   for (const region of REGIONEN) {

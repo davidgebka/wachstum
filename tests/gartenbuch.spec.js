@@ -11,6 +11,9 @@ test('Gartenbuch hat 9 Reiter und gliedert Ziele in Können / Garten / Region', 
   await expect(page.locator('.nbTabs [role="tab"]')).toHaveCount(9);
   await page.locator('.nbTabs [data-nbt="pilze"]').click();
   await expect(page.locator('.nbPane')).toContainText('Lentinula edodes');
+  // jeder Reiter hat sein Zeichen und einen Namen zum Vorlesen; nur der offene zeigt das Wort, mit dem Zähler
+  for (const t of await page.locator('.nbTabs [role="tab"]').all()) await expect(t.locator('svg')).toHaveCount(1);
+  await expect(page.locator('.nbTabs [aria-selected=true]')).toHaveText(/^Pilze \d+\/\d+$/); await expect(page.locator('.nbTabs [role="tab"] span')).toHaveCount(1); await expect(page.getByRole('tab', { name: 'Vögel' })).toBeVisible();
   await page.locator('.nbTabs [data-nbt="ziele"]').click();
   const headings = await page.locator('.nbPane h3').allTextContents();
   expect(headings.some((h) => h.startsWith('Können'))).toBe(true);

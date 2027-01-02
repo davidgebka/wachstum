@@ -81,7 +81,7 @@ const roboDialog = (k) => {
   });
 };
 ACT.tiere = () => tierDialog();
-const roboItems = (run) => roboArten().map((k) => { const o = roboVon(k); return [o ? ROBO[k].n + ' ' + o.n : ROBO[k].n, o ? 'Einstellen, verschieben oder abbauen' : GARD.build && GARD.build.k === 'robo' ? buildLine(GARD.build) : ROBO[k].kurz, run(() => roboDialog(k))]; });
+const roboItems = (run) => roboArten().map((k) => { const o = roboVon(k); return [o ? ROBO[k].n + ' ' + o.n : ROBO[k].n, o ? 'Einstellen, verschieben oder abbauen' : GARD.build && GARD.build.k === 'robo' ? buildLine(GARD.build) : ROBO[k].kurz, run(() => roboDialog(k)), false, bauBild(k)]; });
 // Bei den Haustieren steht nur der Helfer
 const roboKasten = () => {
   const o = GARD.robo; if (!o) return darf('robo') ? roboArten().map((k) => '<div class="chrRow"><span>' + ROBO[k].n + '</span><div class="chrOpts"><button class="chipb" data-rdlg="' + k + '">Bauen</button></div></div>').join('') : '';

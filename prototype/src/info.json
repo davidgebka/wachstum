@@ -1,14 +1,23 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.174",
+  "version": "0.175",
   "datum": "2027-01-02",
   "neu": [
-    "Mehr Zeichen, weniger Wörter: Platz wählen, Säen, Bauen, Größe, Zurück und Abbrechen sind jetzt Zeichen. Halte einen Knopf länger gedrückt, dann steht das Wort da",
-    "Tippst du etwas im Garten an, hat jede Handlung im Menü ihr Zeichen, dasselbe wie bei den Aufgaben",
-    "Löschen ist überall die Tonne, das × schließt nur noch. Gelöschte Beete, Bäume und Tagebucheinträge holst du mit dem Pfeil zurück",
-    "Alle Zeichen sind gleich dick gezeichnet"
+    "Die Bauliste hat Bilder: Jedes Beet, jeder Baum, jedes Tier und jedes Möbelstück ist gezeichnet",
+    "Die neun Reiter im Gartenbuch sind Zeichen, nur der offene zeigt sein Wort und deinen Stand",
+    "Tag und Nacht, die Jahreszeiten und die Himmelsrichtung für die Hecke wählst du mit Zeichen"
   ],
   "frueher": [
+    {
+      "version": "0.174",
+      "datum": "2027-01-02",
+      "neu": [
+        "Mehr Zeichen, weniger Wörter: Platz wählen, Säen, Bauen, Größe, Zurück und Abbrechen sind jetzt Zeichen. Halte einen Knopf länger gedrückt, dann steht das Wort da",
+        "Tippst du etwas im Garten an, hat jede Handlung im Menü ihr Zeichen, dasselbe wie bei den Aufgaben",
+        "Löschen ist überall die Tonne, das × schließt nur noch. Gelöschte Beete, Bäume und Tagebucheinträge holst du mit dem Pfeil zurück",
+        "Alle Zeichen sind gleich dick gezeichnet"
+      ]
+    },
     {
       "version": "0.173",
       "datum": "2027-01-02",

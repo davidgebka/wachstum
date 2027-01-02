@@ -101,6 +101,10 @@ Der Code schreibt das Wort in den Knopf. `NURZ` macht daraus ein Zeichen, `WORTZ
 | Tonne | abbauen, löschen, abgeben, abbrechen einer Baustelle. In engen Listen nur die Tonne, dann mit „Rückgängig“ in der Meldung |
 | alle Einträge im Menü eines Dings | `DINGZ` ordnet die Kennung zu, `DINGW` das Wort; dieselben Zeichen im Kreismenü und in den Aufgaben (`TUNZ`, `aufgabeZ`). Fehlt eins, meldet `dingZ` einen Fehler |
 
+**Auswahlreihen:** Reiter im Gartenbuch sind Zeichen, nur der offene zeigt Wort und Zähler. Tageszeit: Sonne und Mond. Jahreszeiten: Blüte, Sonne, Blatt, Flocke. Himmelsrichtung: eine Windrose mit N, W, O, S an ihrer Stelle. Gruppen in „Bauen“ haben Zeichen und Wort.
+
+**Bilder in „Bauen“:** jeder Eintrag hat links ein kleines Bild (Feld 36 × 36, Flächen in Topffarben, Linien nur für dünne Teile). Neue Einträge zeichnet `BAUBILD` (`85j2-baubild.js`), neue Deko `DEKO_ICON` (`85m2-deko198.js`). `suche.spec.js` prüft, dass keins fehlt.
+
 Nur ein Wort bleibt, wo es kein Zeichen gibt, das man ohne Erklärung versteht, und bei seltenen Handlungen („Zurücksetzen“, „Fruchtfolge“).
 
 **Schnellsuche (`92b-suche.js`):** Neues in „Bauen“ kommt in `bauenItems`, Neues im Menü in `smItems`, dann ist es auch in der Suche. Fenster, die man sonst nur an einem Ding im Garten öffnet, in `sucheListe` eintragen; verwandte Wörter in `SUCHW`.

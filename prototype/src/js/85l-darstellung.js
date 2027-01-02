@@ -117,9 +117,9 @@ const darstHtml = () => {
   return '<h2 id="dlgT">Darstellung</h2><div class="dsMenu">'
     + '<div id="dsPrev" style="overflow:hidden;background:var(--soft)">' + darstPreviewSvg(pal, STYLE.abstrakt ? 'abstrakt' : '', false, 'sommer') + '</div>'
     + '<div class="btnrow" style="margin:6px 0 8px;flex-wrap:wrap"><div class="cseg" id="dsPrevZeit" role="group" aria-label="Tageszeit">'
-    + '<button type="button" data-z="tag" aria-pressed="true">Tag</button><button type="button" data-z="nacht" aria-pressed="false">Nacht</button>'
+    + [['tag', 'Tag', 'sonne'], ['nacht', 'Nacht', 'mond']].map(([k, t, z]) => '<button type="button" data-z="' + k + '" aria-pressed="' + (k === 'tag') + '" aria-label="' + t + '" data-tip="' + t + '">' + zeichen(z, { g: 22 }) + '</button>').join('')
     + '</div><div class="cseg" id="dsPrevSz" role="group" aria-label="Jahreszeit">'
-    + [['frueh', 'Frühling'], ['sommer', 'Sommer'], ['herbst', 'Herbst'], ['winter', 'Winter']].map(([k, t]) => '<button type="button" data-s="' + k + '" aria-pressed="' + (k === 'sommer') + '">' + t + '</button>').join('')
+    + [['frueh', 'Frühling', 'bluete'], ['sommer', 'Sommer', 'sonne'], ['herbst', 'Herbst', 'blatt'], ['winter', 'Winter', 'flocke']].map(([k, t, z]) => '<button type="button" data-s="' + k + '" aria-pressed="' + (k === 'sommer') + '" aria-label="' + t + '" data-tip="' + t + '">' + zeichen(z, { g: 22 }) + '</button>').join('')
     + '</div><button type="button" class="mini" id="dsCmp" aria-pressed="false">Vergleichen</button></div>'
     + '<h3>Beetschilder</h3><div class="cseg" id="dsBedLbls" role="group" aria-label="Beetschilder">'
     + [['auto', 'Automatisch'], ['on', 'Immer zeigen'], ['off', 'Aus']].map(([v, t]) => '<button type="button" data-v="' + v + '" aria-pressed="' + ((PROFILE.bedLbls || 'auto') === v) + '">' + t + '</button>').join('')

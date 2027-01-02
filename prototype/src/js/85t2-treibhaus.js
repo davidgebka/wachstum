@@ -104,10 +104,10 @@ const armDialog = (nur) => {
 ACT.armbau = () => armDialog(cells[st.sel].b);
 // ---- Menüs ----
 const thItems = (run) => (!THAUS ? null : ['Glashaus', [
-  ['Wärme und Licht', 'Heißes Wasser und Pflanzenlampen einteilen', run(() => thDialog())],
-  THAUS.arm ? ['Roboterarm', 'Gießt, jätet und erntet ein Beet', run(() => armDialog())] : null,
-  THAUS.rinne ? ['Hydroponik', 'Salat und Kräuter in Rinnen mit Nährlösung', run(() => formDialog())] : null,
-  hummelBis(today()) < today() ? ['Hummelkasten', 'Bestäubt etwa zehn Wochen lang alles, was blüht', run(() => hummelNeu())] : null
+  ['Wärme und Licht', 'Heißes Wasser und Pflanzenlampen einteilen', run(() => thDialog()), false, bauBild('waerme')],
+  THAUS.arm ? ['Roboterarm', 'Gießt, jätet und erntet ein Beet', run(() => armDialog()), false, bauBild('arm')] : null,
+  THAUS.rinne ? ['Hydroponik', 'Salat und Kräuter in Rinnen mit Nährlösung', run(() => formDialog()), false, bauBild('hydro')] : null,
+  hummelBis(today()) < today() ? ['Hummelkasten', 'Bestäubt etwa zehn Wochen lang alles, was blüht', run(() => hummelNeu()), false, bauBild('hummel')] : null
 ].filter(Boolean)]);
 // ---- Anschluss an Aufgaben und Handgriffe (83-cozy.js) ----
 if (THAUS) {

@@ -4,7 +4,7 @@
 //   an() gibt es ihn in dieser Region · san(g) Spielstand prüfen · akt: Kennungen seiner Aufgaben · zeile() Maß unter „Aufgaben“ · tasks(d) Aufgaben
 //   tun(t) Aufgabe ausführen (selbst = beim Zuschauen) · tag(d) jeder gelebte Tag · jahr(y) vor dem Jahreswechsel · karte(run) Eintrag unter „Bauen“
 const ZWECK = {};
-const zwecke = () => Object.values(ZWECK).filter((z) => z.an()), zweckAkt = (act) => Object.values(ZWECK).some((z) => z.akt.includes(act));
+const zwecke = () => Object.values(ZWECK).filter((z) => z.an()), zweckKarten = (run) => Object.keys(ZWECK).filter((k) => ZWECK[k].an()).map((k) => ZWECK[k].karte(run).concat(false, bauBild(k))), zweckAkt = (act) => Object.values(ZWECK).some((z) => z.akt.includes(act));
 const sanZweck = (g) => Object.values(ZWECK).forEach((z) => z.san(g)), zweckZeile = () => zwecke().map((z) => z.zeile()).join(''), zweckTasks = (d) => zwecke().flatMap((z) => z.tasks(d));
 const zweckTun = (t) => { const z = zwecke().find((q) => q.akt.includes(t.act)); if (z) z.tun(t); return !!z; };
 const zweckTag = (d) => zwecke().forEach((z) => z.tag(d)), zweckJahr = (y) => zwecke().forEach((z) => z.jahr && z.jahr(y));

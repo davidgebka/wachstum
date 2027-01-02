@@ -193,4 +193,4 @@ Object.keys(NUTZ).forEach((k) => {
     run: (a) => { objClose(); if (a === 'nstr') nutzStreicheln(k, i); else nutzHerdeDialog(k); } });
 });
 // Bauen-Katalog
-const nutzItems = (run) => nutzArten().map((k) => { const o = nutzVon(k), w = nutzWarum(k); return [NUTZ[k].n, o ? 'Im Garten · ' + NMENU[k].lage(o, today()) : /^Ab Stufe/.test(w) ? 'Gesperrt: ' + w : NUTZ[k].kurz + (w ? ' · ' + w : ''), run(() => (o ? nutzHerdeDialog(k) : nutzInfo(k))), !o && /^Ab Stufe/.test(w)]; });
+const nutzItems = (run) => nutzArten().map((k) => { const o = nutzVon(k), w = nutzWarum(k); return [NUTZ[k].n, o ? 'Im Garten · ' + NMENU[k].lage(o, today()) : /^Ab Stufe/.test(w) ? 'Gesperrt: ' + w : NUTZ[k].kurz + (w ? ' · ' + w : ''), run(() => (o ? nutzHerdeDialog(k) : nutzInfo(k))), !o && /^Ab Stufe/.test(w), nutzBild(k)]; });
