@@ -117,16 +117,16 @@ test('Tutorial: findet ein Element über seine Kennung, auch wenn es im DOM vers
   await stufe(page, 'cozy');
   expect(await page.evaluate(() => window.__api.kennZiel('planen'))).toMatchObject({ parent: 'modeSplit' });
   // der Knopf zieht um: in ein ganz anderes Element
-  await page.evaluate(() => { const d = document.createElement('div'); d.id = 'umzug'; document.body.appendChild(d); d.innerHTML = '<button data-act="czYear" data-m="jahr">Jahr</button>'; });
-  expect(await page.evaluate(() => window.__api.kennZiel('jahr'))).toMatchObject({ m: 'jahr', parent: 'umzug' });
+  await page.evaluate(() => { const d = document.createElement('div'); d.id = 'umzug'; document.body.appendChild(d); d.innerHTML = '<button class="czAct" data-t="water" data-m="umzug">Gießen</button>'; });
+  expect(await page.evaluate(() => window.__api.kennZiel('giessen'))).toMatchObject({ m: 'umzug', parent: 'umzug' });
   // im letzten Schritt ist er frei, auch am neuen Ort (gezeigt wird dort seit Etappe X auf nichts mehr)
-  await page.evaluate(() => { window.__st.tut = { i: 4, fr: ['saeen', 'giessen', 'wetter', 'rast', 'baeume', 'jahr'] }; window.__api.tutNext && 0; document.body.appendChild(document.createElement('i')); });
-  await expect(page.locator('#coach')).toContainText('5 von 5'); await expect(page.locator('#umzug [data-m=jahr]')).not.toHaveClass(/gesperrt/);
+  await page.evaluate(() => { window.__st.tut = { i: 4, fr: ['saeen', 'giessen', 'wetter', 'rast', 'baeume', 'planen'] }; window.__api.tutNext && 0; document.body.appendChild(document.createElement('i')); });
+  await expect(page.locator('#coach')).toContainText('5 von 5'); await expect(page.locator('#umzug [data-m=umzug]')).not.toHaveClass(/gesperrt/);
   // und ein Knopf, dessen Kennung fehlt, ist dort gesperrt
   await page.evaluate(() => { window.__st.tut = { i: 0, fr: ['saeen'] }; document.body.appendChild(document.createElement('i')); });
-  await expect(page.locator('#umzug [data-m=jahr]')).toHaveClass(/gesperrt/);
+  await expect(page.locator('#umzug [data-m=umzug]')).toHaveClass(/gesperrt/);
   await page.evaluate(() => window.__api.tutEnd());
-  await expect(page.locator('#umzug [data-m=jahr]')).not.toHaveClass(/gesperrt/);
+  await expect(page.locator('#umzug [data-m=umzug]')).not.toHaveClass(/gesperrt/);
   expect(errors).toEqual([]);
 });
 

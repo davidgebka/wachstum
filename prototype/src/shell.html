@@ -504,7 +504,7 @@ body.watch #seedSheet{display:none!important}
  #secTime>*{flex-shrink:0}
  aside[data-tab=zeit] #secTime .tempo{order:-1}
  /* ein Beet planen: Reiter weg, schmaler Griff, mehr Höhe, damit der Beetplan ganz zu sehen ist */
- body.imBeet:not(.cozy) #sheetTog{margin-bottom:-20px}body.imBeet:not(.cozy) #sheetTog .grip{margin-top:-20px}body.imBeet:not(.cozy) #secPlant{position:relative;z-index:1}
+ body.imBeet:not(.cozy) #sheetTog{margin-bottom:-20px}body.imBeet:not(.cozy) #sheetTog .grip{margin-top:-20px}:where(body.imBeet:not(.cozy)) #secPlant{position:relative;z-index:1}
  .sec{padding:10px 14px 16px}.plF{bottom:-16px;padding:8px 0 12px;margin-bottom:-16px}.plF.zwei{flex-direction:row}.plF.zwei .btn{flex:1;width:auto;font-size:var(--s-neben);line-height:1.15}
  .top h1{font-size:var(--s-titel)}.top .sub{font-size:var(--s-neben)}
  #wheel{width:168px;height:168px}
@@ -894,6 +894,7 @@ body.sheetMin aside{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-
  .sideTabs button,#tBauen{width:50px;flex:none}
  body:not(.imGarten) .sideTabs button[aria-selected=true]{background:transparent;color:var(--ink)}body.imGarten:not(.sheetMin) .sideTabs button[aria-selected=true]{background:var(--wahl);color:var(--on-wahl)}
  aside>:is(#secPlant,#secTime){position:fixed;z-index:11;right:16px;top:76px;bottom:auto;width:var(--bw);max-height:calc(100dvh - 92px);overflow:auto;border:0;background:var(--flaeche);-webkit-backdrop-filter:var(--weichG);backdrop-filter:var(--weichG);clip-path:var(--schnittG);padding:18px 20px 24px}
+ #secPlant>.plS{padding-right:50px}
  body.sheetMin aside>:is(#secPlant,#secTime),body:is(.watch,.platzwahl,.beetwahl,:has(#stage.eve)) aside>:is(#secPlant,#secTime,#sheetTog,.sideTabs){display:none!important}
  .top,body.cozy .top,body.watch .top{left:16px;top:12px;right:auto;max-width:calc(100vw - 280px)}#weltBtn{max-width:320px}#wetterZ{max-width:none}
  #czNav,body.watch #czNav{right:16px;top:12px;gap:8px}#czNav2.open,body.watch #czNav2.open{right:68px;z-index:13}

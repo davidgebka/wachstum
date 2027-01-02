@@ -133,3 +133,11 @@ test('Kamera folgt der Figur; Zuschauen: sie arbeitet allein', async ({ page }) 
   l = await life(page); expect(l.watch).toBe(false);
   expect(errors).toEqual([]);
 });
+
+test('Planen am Rechner: ein offenes Beet lässt das Blatt rechts stehen, das × verdeckt keinen Schritt', async ({ page }) => {
+  const errors = await open(page); await stufe(page, 'plan');
+  await page.evaluate(() => window.__api.focus(0)); await ruhe(page);
+  const r = await page.evaluate(() => { const b = (s) => document.querySelector(s).getBoundingClientRect(); return { blatt: b('#secPlant').left, oben: b('#secPlant').top, wann: b('#secPlant .plS button:last-child').right, x: b('#sheetTog').left }; });
+  expect(r.blatt).toBeGreaterThan(640); expect(r.oben).toBeLessThan(120); expect(r.wann).toBeLessThanOrEqual(r.x + 1);
+  expect(errors).toEqual([]);
+});

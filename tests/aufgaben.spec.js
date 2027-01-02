@@ -201,8 +201,7 @@ test('Wiese wächst, Mähen kürzt sie, Laufen tritt Pfade, die Rechnung bleibt 
   const done = await until(page, () => window.__api.life().mow === null, 110000);
   expect(done).toBe(true);
   expect(await page.evaluate(() => window.__api.meadowTall(0.4).length)).toBe(0);
-  const l = await life(page);
-  expect(l.wear).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.__api.tx((o) => o.MEAD.wear.some((w) => w > 0)))).toBe(true);
   expect(await page.evaluate(() => window.__api.simHash())).toBe(h0);
   expect(errors).toEqual([]);
 });
