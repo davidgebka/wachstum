@@ -56,7 +56,7 @@ const abstRow = (c, i, all) => { const p = c.plan[i]; if (!p || SPC[p.k]) return
 const afterPlan = (quick) => { planVer++; runSim(); drawWheel(); updWheel(); refresh(true); scheduleThumbs(); save(); };
 const setPlan = (c, plan, x, mode) => { c.plan = plan; c.cut = [null, null, null]; if (x === '.') c.mulch = true; else if ((mode || edMode()) === 'season') c.mulch = x === 'R'; c.ch = mainK(c); };
 ACT.shift = (el) => CMD.shift(st.sel, +el.dataset.i, +el.dataset.dl);
-ACT.unplant = (el) => CMD.unplant(st.sel, +el.dataset.i);
+ACT.unplant = (el) => { const p = cells[st.sel].plan[+el.dataset.i], run = p && p.a <= Math.floor(st.day); if (!p) return; CMD.unplant(st.sel, +el.dataset.i); undoToast(nmK(p.k) + (run ? ' abgeräumt' : ' gestrichen')); };
 ACT.abstand = (el) => CMD.abstand(st.sel, +el.dataset.i, el.dataset.v, !!el.dataset.all);
 ACT.variety = (el) => CMD.variety(st.sel, +el.dataset.i, el.value || undefined);
 ACT.undo = () => undo();

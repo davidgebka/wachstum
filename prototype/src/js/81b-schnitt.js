@@ -38,7 +38,7 @@ const snCut = (el, t) => {
 };
 const schnittDialog = (t) => {
   if (!t) return; SN = { id: t.id, az: SN && SN.id === t.id ? SN.az : 0, n: null, liste: [] };
-  modal('<div class="kicker">' + esc(treeShort(t)) + '</div><h2 id="dlgT">Baum schneiden</h2><div class="snI" aria-live="polite"></div><div class="snB"></div><div class="btnrow snDreh"><button class="btn ghost" data-snd="-45" aria-label="Baum nach links drehen">‹ Drehen</button><button class="btn ghost" data-snd="45" aria-label="Baum nach rechts drehen">Drehen ›</button><button class="btn ghost" data-snr hidden>Letzten Schnitt zurück</button></div>',
+  modal('<div class="kicker">' + esc(treeShort(t)) + '</div><h2 id="dlgT">Baum schneiden</h2><div class="snI" aria-live="polite"></div><div class="snB"></div><div class="btnrow snDreh"><button class="btn ghost" data-snd="-45" aria-label="Baum nach links drehen">Nach links drehen</button><button class="btn ghost" data-snd="45" aria-label="Baum nach rechts drehen">Drehen</button><button class="btn ghost" data-snr hidden>Letzten Schnitt zurück</button></div>',
     (el) => {
       const B = el.querySelector('.snB'), wahl = (e) => { // der nächste Trieb unter dem Zeiger; liegen mehrere übereinander, gewinnt der dünnere
         const svg = B.querySelector('svg'), M = svg.getScreenCTM(); if (!M) return null; const px = (e.clientX - M.e) / M.a, py = (e.clientY - M.f) / M.d; let best = null, bv = 9;

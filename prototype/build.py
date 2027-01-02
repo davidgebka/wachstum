@@ -12,7 +12,10 @@ js = 'const INFO = ' + json.dumps(info, ensure_ascii=False) + ';\n' + js
 topf = open('src/js/00-farbtopf.js', encoding='utf-8').read()
 WERTE = {g + '.' + n: w for g in ('TOPF', 'MISCH') for n, w in re.findall(r"(\w+): '(#[0-9a-f]{6})'", re.search(r'const ' + g + r' = \{(.*?)\};', topf, re.S).group(1))}
 farben = lambda s: re.sub(r'\b(?:TOPF|MISCH)\.\w+', lambda m: WERTE[m.group(0)], s) # unbekannter Name: Abbruch
-page = farben(shell).replace('/*JS*/\n', js)
+# Zeichen in Knöpfen: ZEICHEN(name) steht für das SVG aus 12e-zeichen.js, ZEICHEN(name klasse) gibt ihm eine Klasse
+ZEICHEN = dict(re.findall(r"^  (\w+): '(.*?)'(?:,|$)", re.search(r'const ZEICHEN = \{(.*?)\n\};', open('src/js/12e-zeichen.js', encoding='utf-8').read(), re.S).group(1), re.M))
+zeichen = lambda s: re.sub(r'\bZEICHEN\((\w+)(?: ([\w-]+))?\)', lambda m: '<svg' + (' class="' + m.group(2) + '"' if m.group(2) else '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ZEICHEN[m.group(1)] + '</svg>', s)
+page = zeichen(farben(shell)).replace('/*JS*/\n', js)
 pwa = farben('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="TOPF.papier" media="(prefers-color-scheme:light)">\n<meta name="theme-color" content="TOPF.tinte" media="(prefers-color-scheme:dark)">\n'
        '<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n')
 sw = ("<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) "

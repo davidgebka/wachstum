@@ -9,7 +9,7 @@ const sperrZeile = (root) => {
   G.forEach((L, k) => Object.keys(L).reverse().forEach((h) => { const p = document.createElement('p'); p.className = 'sperr'; const satz = /[.!?]$/.test(h), n = L[h].join(', '); p.innerHTML = '<b>' + esc(satz ? n : h) + ':</b> ' + esc(satz ? h : n); k.after(p); }));
 };
 const dlgHead = (root) => {
-  const h = root.querySelector('h2'), x = '<button class="dlgX" data-x="close" aria-label="Schließen">×</button>';
+  const h = root.querySelector('h2'), x = '<button class="dlgX" data-x="close" aria-label="Schließen">' + zeichen('x', { g: 20 }) + '</button>';
   if (!h) { root.insertAdjacentHTML('afterbegin', '<div class="dlgHead">' + x + '</div>'); return; }
   const wk = h.closest('.wkTop');
   if (wk) { wk.insertAdjacentHTML('beforeend', x); return; }
@@ -31,7 +31,7 @@ const noteKurz = (root) => root.querySelectorAll('.note:not([data-k])').forEach(
   n.classList.add('kurz'); const b = document.createElement('button'); b.type = 'button'; b.className = 'nMehr'; b.textContent = 'Mehr dazu'; b.setAttribute('aria-expanded', 'false'); b.onclick = () => { const zu = n.classList.toggle('kurz'); b.textContent = zu ? 'Mehr dazu' : 'Weniger'; b.setAttribute('aria-expanded', String(!zu)); }; n.after(b);
 });
 // Fenster, in denen jede Änderung sofort gilt: oben ein Haken statt des ×; nach jeder Änderung leuchtet „Gespeichert“ dezent auf
-const HAKEN = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
+const HAKEN = zeichen('haken', { g: 22 });
 const dlgFertig = () => {
   const el = $('#dlgIn'), x = el.querySelector('.dlgX'); if (x) { x.classList.add('ok'); x.innerHTML = HAKEN; x.setAttribute('aria-label', 'Fertig, alles ist gespeichert'); }
   el.insertAdjacentHTML('beforeend', '<p class="savedHint" aria-live="polite"><span>Alles ist gespeichert</span></p>');

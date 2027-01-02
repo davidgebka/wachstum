@@ -1,7 +1,7 @@
 // ---------- Garten bearbeiten: Grundstück, Standort, Beete, Baum, Schuppen ----------
 const MAXBEDS = 12; // so viele Beete behält auch die Prüfung beim Laden (sanGard)
 const m1 = (v) => v.toFixed(1).replace('.', ',');
-const stepper = (lbl, act, val, unit, id) => '<div class="stp"><span>' + lbl + '</span><button class="mini" data-act="' + act + '" data-id="' + id + '" data-dl="-1" aria-label="' + lbl + ' kleiner">−</button><b>' + val + (unit ? ' ' + unit : '') + '</b><button class="mini" data-act="' + act + '" data-id="' + id + '" data-dl="1" aria-label="' + lbl + ' größer">+</button></div>';
+const stepper = (lbl, act, val, unit, id) => '<div class="stp"><span>' + lbl + '</span><button class="mini" data-act="' + act + '" data-id="' + id + '" data-dl="-1" aria-label="' + lbl + ' kleiner">' + zeichen('minus', { g: 18 }) + '</button><b>' + val + (unit ? ' ' + unit : '') + '</b><button class="mini" data-act="' + act + '" data-id="' + id + '" data-dl="1" aria-label="' + lbl + ' größer">' + zeichen('plus', { g: 18 }) + '</button></div>';
 const gardenEditor = () => {
   const L = GARD.lawn, gs = st.gsel;
   let h = '<div class="note">' + listK(['Beete', GIBT.baeume && 'Baum', !amHaus() && SHN().n, GIBT.kompost && 'Kompost'].filter(Boolean)) + ' lassen sich im Bild mit dem Finger oder der Maus verschieben.</div>';
@@ -15,7 +15,7 @@ const gardenEditor = () => {
   { const hs = GARD.hedges || []; h += '<h3>Hecke und Wasserschale</h3><div class="note">' + (hs.length ? hs.map((H) => HEDGE[H.k].n + ' im ' + HSIDE[H.s] + ', ' + m1(hedgeH(H, st.year, Math.floor(st.day))) + ' m').join('; ') + '. ' : 'Eine Hecke am Rand gibt Vögeln Nistplätze und Beeren. Im Westen oder Osten nimmt sie den Beeten etwas Sonne. ') + (GARD.bath ? 'Die Wasserschale steht.' : 'Eine Wasserschale lockt im Sommer badende Vögel an.') + '</div><div class="btnrow">' + (hs.length < 4 ? '<button class="btn ghost" data-act="hedgeNew">Hecke pflanzen</button>' : '') + '<button class="btn ghost" data-act="bathNew">' + (GARD.bath ? 'Wasserschale verschieben' : 'Wasserschale aufstellen') + '</button></div>'; }
   h += zaunHtml() + '<h3>Beete</h3>';
   BEDS.forEach((b) => {
-    h += '<div class="bedEd' + (gs === b.id ? ' sel' : '') + '"><div class="bh"><b>' + b.id + '</b><input data-bid="' + b.id + '" class="bName" maxlength="30" value="' + esc(b.title) + '" aria-label="Name von ' + beetQ(b.id) + '"><button class="omX" data-act="delBed" data-id="' + b.id + '" aria-label="' + beetQ(b.id) + ' entfernen">×</button></div>';
+    h += '<div class="bedEd' + (gs === b.id ? ' sel' : '') + '"><div class="bh"><b>' + b.id + '</b><input data-bid="' + b.id + '" class="bName" maxlength="30" value="' + esc(b.title) + '" aria-label="Name von ' + beetQ(b.id) + '"><button class="omX" data-act="delBed" data-id="' + b.id + '" aria-label="' + beetQ(b.id) + ' entfernen">' + zeichen('tonne', { g: 20 }) + '</button></div>';
     if (b.form) { h += '<div class="note" style="margin:0">' + formZeile(b) + '</div><div class="btnrow"><button class="btn ghost" data-act="formInfo" data-id="' + b.id + '">Ansehen</button><button class="btn ghost" data-act="bedMove" data-id="' + b.id + '">Verschieben</button></div></div>'; return; }
     if (REG.altboden) h += altBoden(b) ? '<div class="btnrow"><button class="btn ghost" data-act="hochbau" data-id="' + b.id + '">Hochbeet bauen</button></div>' : ''; else h += '<div class="seg" role="group" aria-label="Art"><button data-act="bedType" data-id="' + b.id + '" data-v="hoch" aria-pressed="' + (b.type === 'hoch') + '">Hochbeet</button><button data-act="bedType" data-id="' + b.id + '" data-v="boden" aria-pressed="' + (b.type === 'boden') + '">Bodenbeet</button></div>';
     h += stepper('Breite', 'bedW', m1(b.w), 'm', b.id) + stepper('Tiefe', 'bedD', m1(b.d), 'm', b.id) + (b.type === 'hoch' ? stepper('Höhe', 'bedH', Math.round(b.hh * 100), 'cm', b.id) : '');
@@ -80,8 +80,9 @@ ACT.bedH = (el) => gchange(() => { const s = specOf(el.dataset.id); s.h = Math.m
 ACT.bedType = (el) => gchange(() => { const s = specOf(el.dataset.id); s.type = el.dataset.v; delete s.wc; delete s.n0; delete s.minr; s.h = SOIL[s.type].h; });
 ACT.delBed = (el) => {
   if (GARD.beds.length <= 1) return;
-  if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = 'sicher?'; el.style.width = 'auto'; return; }
+  const n = beetQ(el.dataset.id);
   gchange(() => { packGarden(); GARD.beds = GARD.beds.filter((s) => s.id !== el.dataset.id); st.bed = 0; st.sel = 0; });
+  undoToast(n + ' entfernt');
 };
 ACT.addBed = () => bedPlaceStart(); // erst der Platz, dann das Beet (84d-verschieben.js)
 ACT.bedMove = (el) => bedPlaceStart(el.dataset.id);

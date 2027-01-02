@@ -142,9 +142,9 @@ const renderTree = (t, d) => {
   h += '<h3>Die nächsten zehn Jahre</h3>' + (tShowProj ? projBox(t) : '<div class="btnrow"><button class="btn ghost" data-act="tProj">Wachstum und Ertrag vorausrechnen</button></div>');
   // Eingriffe dieses Jahr
   const ev = TACTS.filter((e) => e.y === st.year && (e.tr === t.id || (e.tr === 'boerse' && sortArt(e.v) === t.art))).sort((a, b) => a.d - b.d);
-  if (ev.length) h += '<h3>Eingriffe ' + jahrT(st.year) + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="omX" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">×</button></li>').join('') + '</ul>';
+  if (ev.length) h += '<h3>Eingriffe ' + jahrT(st.year) + '</h3><ul class="tasks">' + ev.map((e) => '<li><span style="flex:1">' + fmt(e.d) + ': ' + esc(tactLine(e, t)) + '</span><button class="omX" data-act="tUn" data-t="' + e.t + '" data-tr="' + e.tr + '" data-d="' + e.d + '" data-g="' + (e.g == null ? '' : e.g) + '" data-k="' + (e.k || '') + '" data-v="' + (e.v || '') + '" aria-label="Zurücknehmen">' + zeichen('rueck', { g: 20 }) + '</button></li>').join('') + '</ul>';
   h += '<h3>Sorte und Unterlage</h3><div class="note"><b>' + esc(v.n) + '</b>: ' + esc(v.note) + (v.lager ? ' Lager: ' + esc(v.lager) + '.' : '') + '<br><b>' + esc(ul.n) + '</b>: ' + esc(ul.note) + ' Erste Früchte nach etwa ' + ul.ff + ' Jahren.' + ok('Überlieferung') + '</div>';
-  h += '<div class="btnrow"><button class="btn ghost" data-act="garden">‹ Garten</button><button class="btn weg" data-act="tDel">' + (tDel ? 'Wirklich fällen?' : 'Baum fällen') + '</button></div>';
+  h += '<div class="btnrow"><button class="btn ghost" data-act="garden">Zurück zum Garten</button><button class="btn weg" data-act="tDel">' + (tDel ? 'Wirklich fällen?' : 'Baum fällen') + '</button></div>';
   return h;
 };
 const pollBox = (t, r) => {
@@ -209,12 +209,12 @@ const treeRows = (d) => GARD.trees.map((t) => { const r = TSIM[t.id]; return '<b
 let pArt = 'apfel', pV = '', pUl = '';
 const treeEditor = () => {
   let h = '<h3>Obstbäume</h3>';
-  h += GARD.trees.length ? GARD.trees.map((t) => '<div class="stp"><span>' + esc(treeName(t)) + ' · ' + esc(ulOf(t.art, t.ul).n) + '</span><button class="omX" data-act="delTree" data-id="' + t.id + '" aria-label="' + esc(treeName(t)) + ' roden">×</button></div>').join('') : '<div class="note">Noch kein Obstbaum.</div>';
+  h += GARD.trees.length ? GARD.trees.map((t) => '<div class="stp"><span>' + esc(treeName(t)) + ' · ' + esc(ulOf(t.art, t.ul).n) + '</span><button class="omX" data-act="delTree" data-id="' + t.id + '" aria-label="' + esc(treeName(t)) + ' roden">' + zeichen('tonne', { g: 20 }) + '</button></div>').join('') : '<div class="note">Noch kein Obstbaum.</div>';
   const spot = baumArten().some(baumPasst);
   h += '<div class="btnrow"><button class="btn ghost" data-act="addTree"' + (spot ? '' : ' disabled') + '>' + (spot ? 'Baum pflanzen' : 'Kein Platz mehr frei') + '</button></div>';
   return h;
 };
-ACT.delTree = (el) => CMD.removeTree(el.dataset.id);
+ACT.delTree = (el) => { const t = treeById(el.dataset.id); if (!t) return; const n = treeName(t); CMD.removeTree(t.id); undoToast(n + ' gerodet'); };
 // ---------- Cozy-Modus ----------
 const TLINE = lineSet('T', ['cut', 'thin', 'waterT', 'fleeceT', 'band', 'fall', 'rake', 'mumien', 'monilia', 'graft', 'reiser', 'disc', 'mulchT', 'netT', 'leim', 'stuetz', 'sturmobst']);
 const treeMood = (t, d) => {
@@ -243,7 +243,7 @@ const scabNote = (t, d, geht) => {
 ACT.czResist = (el) => { pArt = el.dataset.art; pV = el.dataset.v; pUl = ''; treeChoose(); };
 const czTree = (t, d) => {
   const r = TSIM[t.id], m = treeMood(t, d), q = Math.floor(d), sp = OBST[t.art];
-  let h = czHead(d) + '<div class="czBack"><button class="btn ghost" data-act="garden">‹ Garten</button><b>' + esc(treeName(t)) + '</b><button class="btn ghost" data-act="treeMove" data-id="' + t.id + '">Verschieben</button></div>';
+  let h = czHead(d) + '<div class="czBack"><button class="btn ghost" data-act="garden">Zurück zum Garten</button><b>' + esc(treeName(t)) + '</b><button class="btn ghost" data-act="treeMove" data-id="' + t.id + '">Verschieben</button></div>';
   const stars = r ? starsN(r.capKg > 0 ? Math.min(1, r.kg / (0.7 * r.capKg)) : 0) : -1;
   h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + esc(treeShort(t)) + '</b><span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' + (t.s.age + 1 >= ulOf(t.art, t.ul).ff ? starSVG(stars) : '') + '<span class="czSt">' + esc(treeStage(t, d)) + '</span>' + (st.lupe ? '<small>' + esc(m.why) + (r ? ' · Ernte ' + kg(r.kg) + ' kg' : '') + '</small>' : '') + '</div></div>';
   // Pflege: dieselben Prüfungen wie im Planungsmodus, nur was heute geht

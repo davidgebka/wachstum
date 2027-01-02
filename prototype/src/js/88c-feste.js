@@ -27,7 +27,7 @@ const festTag = (d) => {
 // War das Spiel zu, liegt die Post von unterwegs im Briefkasten
 const festWeg = (d0, d1) => { for (let d = Math.floor(d0) + 1; d < d1; d++) { const f = FESTE.find((q) => festD(q) === d); if (f) festBrief(f); } };
 // ---- Zeile im Reiter „Zeit“ ----
-const FAHNIC = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 5c6 4 13 4 19 0M5 6.500l1.500 6 3-4.700M10.300 8l1.700 6 1.700-6M14.500 7.800l3 4.700 1.500-6"/></svg>';
+const FAHNIC = zeichen('wimpel', { g: 26 });
 let zeitFK = '';
 const zeitFest = () => {
   const el = $('#zeitFest'), v = st.sideTab === 'zeit' && st.tut == null ? festNaechst() : null, k = v ? v.f.d + '|' + v.n : ''; if (k === zeitFK) return; zeitFK = k; el.hidden = !v; if (!v) return;

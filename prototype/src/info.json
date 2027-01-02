@@ -1,14 +1,24 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.173",
+  "version": "0.174",
   "datum": "2027-01-02",
   "neu": [
-    "Aufgeräumt: Das Spiel lädt etwas schneller, weil alte, unsichtbare Teile weg sind",
-    "Alle Farben kommen jetzt aus der Palette deiner Region, auch Balken, Bildchen und der Ladebildschirm",
-    "Die Leiste des Browsers hat die Farbe von Papier statt Grün",
-    "Repariert: Am Rechner steht das Beet beim Planen wieder ordentlich rechts im Blatt"
+    "Mehr Zeichen, weniger Wörter: Platz wählen, Säen, Bauen, Größe, Zurück und Abbrechen sind jetzt Zeichen. Halte einen Knopf länger gedrückt, dann steht das Wort da",
+    "Tippst du etwas im Garten an, hat jede Handlung im Menü ihr Zeichen, dasselbe wie bei den Aufgaben",
+    "Löschen ist überall die Tonne, das × schließt nur noch. Gelöschte Beete, Bäume und Tagebucheinträge holst du mit dem Pfeil zurück",
+    "Alle Zeichen sind gleich dick gezeichnet"
   ],
   "frueher": [
+    {
+      "version": "0.173",
+      "datum": "2027-01-02",
+      "neu": [
+        "Aufgeräumt: Das Spiel lädt etwas schneller, weil alte, unsichtbare Teile weg sind",
+        "Alle Farben kommen jetzt aus der Palette deiner Region, auch Balken, Bildchen und der Ladebildschirm",
+        "Die Leiste des Browsers hat die Farbe von Papier statt Grün",
+        "Repariert: Am Rechner steht das Beet beim Planen wieder ordentlich rechts im Blatt"
+      ]
+    },
     {
       "version": "0.172.3",
       "datum": "2027-01-02",

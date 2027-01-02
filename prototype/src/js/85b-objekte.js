@@ -81,9 +81,9 @@ const objRender = () => {
   const acts = rest.filter((r, i) => r[0] !== '_h' || (rest[i + 1] && rest[i + 1][0] !== '_h'));
   objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><div class="omActs">'
     + headActs.map((r) => '<button class="omX" data-o="' + esc(r[0]) + '" aria-label="' + esc(r[1]) + '">' + esc(r[1]) + '</button>').join('')
-    + '<button class="omX" data-o="x" aria-label="Schließen">×</button></div></div><p>' + esc(df.i) + '</p>'
-    + ts.map((t) => '<button class="omB need" data-o="task" data-k="' + esc(t.key) + '">' + esc(t.line) + '</button>').join('')
-    + acts.map(([a, txt, on, warum]) => /* warum: Grund einer Sperre, steht sichtbar im Knopf */ a === '_h' ? '<div class="omSec">' + esc(txt) + '</div>' : '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(txt) + (!on && warum ? '<small>' + esc(warum) + '</small>' : '') + '</button>').join('');
+    + '<button class="omX" data-o="x" aria-label="Schließen">' + zeichen('x', { g: 20 }) + '</button></div></div><p>' + esc(df.i) + '</p>'
+    + ts.map((t) => '<button class="omB need" data-o="task" data-k="' + esc(t.key) + '">' + zeichen(aufgabeZ(t.act), { kl: 'kz' }) + '<span>' + esc(t.line) + '</span></button>').join('')
+    + acts.map(([a, txt, on, warum]) => /* warum: Grund einer Sperre, steht sichtbar im Knopf */ a === '_h' ? '<div class="omSec">' + esc(txt) + '</div>' : '<button class="omB" data-o="' + a + '"' + (on ? '' : ' disabled') + '>' + zeichen(dingZ(a, txt), { kl: 'kz' }) + '<span>' + esc(txt) + (!on && warum ? '<small>' + esc(warum) + '</small>' : '') + '</span></button>').join('');
   objEl.hidden = false; document.body.classList.add('menue'); objPlace(); toastLage(); /* am Handy wartet eine offene Karte, bis das Menü zu ist */
 };
 // Handy: Das Menü ist ein Blatt am unteren Rand und liegt genau über der Schublade, damit immer nur eins vorn ist
@@ -111,7 +111,7 @@ const objClose = () => { if (typeof pieZu === 'function') pieZu(); objAt = null;
 // Zuschauen: Antippen zeigt nur Name und Beschreibung, ohne Handgriffe (Punkt 12). Der Hund bellt, die eigene Katze lässt sich streicheln.
 const schauRender = () => {
   const df = objAt.t ? { t: objAt.t, i: objAt.i } : objDef(objAt.k); if (!df) { objClose(); return; }
-  objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><button class="omX" data-o="x" aria-label="Schließen">×</button></div>' + (df.i ? '<p>' + esc(df.i) + '</p>' : '');
+  objEl.innerHTML = '<div class="omHead"><b>' + esc(df.t) + '</b><button class="omX" data-o="x" aria-label="Schließen">' + zeichen('x', { g: 20 }) + '</button></div>' + (df.i ? '<p>' + esc(df.i) + '</p>' : '');
   objEl.hidden = false; document.body.classList.add('menue'); objPlace(); toastLage();
 };
 const schauTipp = (h) => {

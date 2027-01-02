@@ -117,7 +117,7 @@ const pzEnde = (e) => {
 };
 // ---- Griffe an den Ecken ----
 const grBox = $('#griffe'), GRECK = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
-grBox.innerHTML = GRECK.map((q, i) => '<button class="griff" data-g="' + i + '" aria-label="Ecke ziehen: Größe ändern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M9 7.5l-4.5 4.5L9 16.5M15 7.5l4.5 4.5-4.5 4.5"/></svg></button>').join('');
+grBox.innerHTML = GRECK.map((q, i) => '<button class="griff" data-g="' + i + '" aria-label="Ecke ziehen: Größe ändern">' + zeichen('doppelt') + '</button>').join('');
 grBox.querySelectorAll('.griff').forEach((b, i) => {
   b.onpointerdown = (e) => { const p = treePlace && treePlace.pick, g = p && pzPunkt(e); if (!g) return; e.preventDefault(); b.setPointerCapture(e.pointerId); const [a, c] = GRECK[i]; pzZug = { id: e.pointerId, ecke: GRECK[i], p0: p, dx: p.x + a * p.b / 2 - g.x, dz: p.z + c * p.t / 2 - g.z, weit: 0, x: e.clientX, y: e.clientY }; };
   b.onpointermove = pzZieh; b.onpointerup = b.onpointercancel = pzEnde;

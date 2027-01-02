@@ -9,7 +9,7 @@ const briefe = () => PROFILE.brief.filter((e) => e.r === REGK);
 const zetF = (id) => { const e = EINMAL.concat(HINWEIS).find((q) => q.id === id); return e ? e.f : { stufe: () => stufenDialog(), dank: () => zweckAuf(), fest: () => festDialog(), runde: () => (st.gesch.k > 3 && festHeute() === geschFest() ? festDialog() : rundeStart()), kapitel: () => geschDialog() }[id] || null; };
 const zetZeig = (e) => {
   zetAn = e; e.o = 1; const f = zetF(e.i), hin = HINWEIS.some((q) => q.id === e.i);
-  zetEl.innerHTML = '<button class="ztX" aria-label="Schließen">×</button><span>' + esc(e.k) + '</span><b>' + esc(e.t) + '</b><p>' + esc(e.x) + '</p>' + (f ? '<div class="coachB"><button data-einmal="' + e.i + '">' + esc(e.b) + '</button>' + (hin ? '<button class="ztK">Kenne ich schon</button>' : '') + '</div>' : '');
+  zetEl.innerHTML = '<button class="ztX" aria-label="Schließen">' + zeichen('x', { g: 20 }) + '</button><span>' + esc(e.k) + '</span><b>' + esc(e.t) + '</b><p>' + esc(e.x) + '</p>' + (f ? '<div class="coachB"><button data-einmal="' + e.i + '">' + esc(e.b) + '</button>' + (hin ? '<button class="ztK">Kenne ich schon</button>' : '') + '</div>' : '');
   zetEl.hidden = false; document.body.classList.add('zettelAn'); toastLage();
   zetEl.querySelector('.ztX').onclick = () => zetZu(); const b = zetEl.querySelector('[data-einmal]'), k = zetEl.querySelector('.ztK');
   if (b) b.onclick = () => { zetZu(true); f(); }; if (k) k.onclick = () => { hinwKennt(e.i); zetZu(true); };
@@ -23,7 +23,7 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && zetAn && !dlg.ope
   const los = (e) => { if (x0 == null) return; const w = Math.abs(e.clientX - x0); x0 = null; if (w > 80 && e.type === 'pointerup') zetZu(); else zetEl.style.transform = ''; }; ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => zetEl.addEventListener(t, los)); }
 // ---- Briefkasten ----
 const briefNeu = () => briefe().filter((e) => e.n && !e.o).length;
-const briefKnopf = () => { const n = briefNeu(); return briefe().length || toastLog.length ? '<button class="czLupe czPost' + (n ? ' neu' : '') + '" data-act="post" aria-label="Briefkasten' + (n ? ', ' + n + ' ungelesen' : '') + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 6h17v12.500h-17zM4 6.500l8 6.500 8-6.500"/></svg>' + (n ? '<i>' + n + '</i>' : '') + '</button>' : ''; };
+const briefKnopf = () => { const n = briefNeu(); return briefe().length || toastLog.length ? '<button class="czLupe czPost' + (n ? ' neu' : '') + '" data-act="post" aria-label="Briefkasten' + (n ? ', ' + n + ' ungelesen' : '') + '">' + zeichen('brief', { g: 20 }) + '' + (n ? '<i>' + n + '</i>' : '') + '</button>' : ''; };
 ACT.post = () => {
   const L = briefe();
   modal('<h2 id="dlgT">Briefkasten</h2>' + (L.length ? '<div class="tourPick">' + L.slice(0, BRIEFMAX).map((e, i) => '<button data-brief="' + i + '"' + (zetF(e.i) ? '' : ' disabled') + '><b>' + esc(e.t) + (e.n ? ' <em class="neu">neu</em>' : '') + '</b><span>' + esc(e.x) + '</span><small>' + fmt(e.d) + '</small></button>').join('') + '</div>' : '')

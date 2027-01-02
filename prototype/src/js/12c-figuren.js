@@ -30,7 +30,7 @@ const regFigHtml = (opts, isVisitor, inTravel) => (inTravel
   ? '<h2 class="ls-pick-t" id="lsPickT">Wer gärtnert hier?</h2><p class="ls-pick-p">Nimm deine Figur mit oder fang mit jemandem aus der Gegend an. Alle bleiben im Freundschaftsbuch.</p>'
   : '<h2 id="dlgT">Wer gärtnert hier?</h2><p class="note">Du bist in <b>' + esc(REG.n) + '</b>. Nimm deine Figur mit oder fang mit jemandem aus der Gegend an. Alle bleiben im Freundschaftsbuch.</p>')
   + '<div class="tourF">' + opts.map((f, i) => '<button data-rf="' + i + '" aria-pressed="' + (i === 0) + '"><canvas width="208" height="208" aria-hidden="true"></canvas><small>' + esc(f.name) + (i === 0 && isVisitor ? ' (zu Besuch)' : '') + '</small></button>').join('')
-  + '<button data-rf="9" aria-pressed="false"><i>' + (typeof chrIc !== 'undefined' ? chrIc.hemd : '') + '</i><small>Selbst gestalten</small></button></div>';
+  + '<button data-rf="9" aria-pressed="false"><i>' + zeichen('hemdW', { g: 22 }) + '</i><small>Selbst gestalten</small></button></div>';
 const regFigApply = (opts, i) => {
   if (i === 9) { if (typeof figNeu === 'function') figNeu(); regFigMerken(); save(); return true; }
   if (i > 0) {
@@ -92,7 +92,7 @@ const regFigVorbereiten = (destK) => {
   } finally {
     CHR.top = saved.top; CHR.overC = saved.overC; CHR.pantsC = saved.pantsC; CHR.boots = saved.boots;
   }
-  return { opts, isVisitor, imgs, hemd: typeof chrIc !== 'undefined' ? chrIc.hemd : '' };
+  return { opts, isVisitor, imgs, hemd: zeichen('hemdW', { g: 22 }) };
 };
 if (typeof window !== 'undefined') window.__reisePicker = (card, el, done) => {
   const slot = card && card.querySelector('#lsPick');

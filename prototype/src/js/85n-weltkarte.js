@@ -313,7 +313,7 @@ const weltDialog = (selK, showMine, showInfo) => {
   h += '<div class="wkStage">' + weltMapSVG(sel.k, pal, mq.matches);
   if (infoOn && !showMine) {
     h += '<div class="wkPop wkInfoPop" role="region" aria-label="Regionsdetails">'
-      + '<button class="wkPopX" id="wkInfoX" aria-label="Details schließen">×</button>'
+      + '<button class="wkPopX" id="wkInfoX" aria-label="Details schließen">' + zeichen('x', { g: 20 }) + '</button>'
       + '<div class="wkPopHead"><b>' + esc(sel.local) + '</b><span class="wkBadge ' + sel.status + '">' + badge + '</span></div>'
       + '<div class="wkEra">' + esc(weltDe(sel)) + ' · ' + weltJahr(sel) + ' ' + swatches + '</div>'
       + (sel.klimaText ? '<p class="wkKlima">' + esc(sel.klimaText) + '</p>' : '')

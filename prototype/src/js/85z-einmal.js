@@ -16,7 +16,7 @@ const kapStart = (id) => {
   if (id === 'start') { tutBegin(false); return; } if (stufeOf() !== 'cozy') setStufe('cozy', true);
   st.tut = tutAt(0, id); tutB = null; tutTxt = ''; tutWart = 0; czSkip = null; if (st.lvl !== 'garden') goGarden(); tab('plant'); if (mq.matches) setSheet(SH_MIN); refresh(true); tutShow(); save();
 };
-const kapDialog = () => modal('<h2 id="dlgT">Was du schon kannst</h2><div class="tourPick kapL">' + KAPITEL.map(([id, n, x]) => '<button data-kap="' + id + '"><b>' + (kapDa(id) ? '<i aria-label="geschafft">✓</i> ' : '') + n + '</b><span>' + x + '</span></button>').join('')
+const kapDialog = () => modal('<h2 id="dlgT">Was du schon kannst</h2><div class="tourPick kapL">' + KAPITEL.map(([id, n, x]) => '<button data-kap="' + id + '"><b>' + (kapDa(id) ? '<i role="img" aria-label="geschafft">' + zeichen('haken', { g: 16 }) + '</i> ' : '') + n + '</b><span>' + x + '</span></button>').join('')
   + (darf('welt') ? '' : '<button disabled data-sperr="' + esc(NEUES.welt.zu) + '"><b>Die Weltkarte</b></button>') + '</div><div class="note">Tippe ein Kapitel an, dann zeige ich es dir im Garten.</div>', (el) => { el.querySelectorAll('[data-kap]').forEach((b) => { b.onclick = () => { zuDlg(); kapStart(b.dataset.kap); }; }); });
 const saisonTxt = () => { const n = new Set(ownPicks().map((p) => p.k)).size, z = Object.keys(st.goals).length; return (n ? 'Du hast ' + (n === 1 ? 'eine Pflanze' : n + ' verschiedene Pflanzen') + ' geerntet' + (z ? ' und ' + zielZ(z) + ' geschafft' : '') + '. ' : '') + 'Jetzt öffnet sich die Weltkarte: Dort warten Gärten an anderen Orten. Dieser hier bleibt, wie er ist.'; };
 const EINMAL = [

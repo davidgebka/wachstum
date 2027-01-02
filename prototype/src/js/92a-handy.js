@@ -21,11 +21,11 @@ const kurzNah = () => {
   const pflege = da('.czAct').sort((a, b) => b.classList.contains('need') - a.classList.contains('need')).slice(0, 3);
   const text = tr ? '' : p ? nmK(p.k) + ': ' + MOODS[m.k][0] : 'freies Feld';
   const kopie = (b) => { const c = b.cloneNode(true); c.removeAttribute('id'); return c.outerHTML; };
-  return '<div class="kzH">' + (tr ? '' : moodSVG(m.k, 34)) + '<p><b>' + esc(tr ? treeName(tr) : beetN(c.b)) + '</b>' + (text ? '<small>' + esc(text) + '</small>' : '') + '</p><button class="kzM" data-act="kurzAuf" aria-label="' + (tr ? 'Alles zum Baum' : 'Alles zum Beet') + '">Mehr ›</button></div>'
+  return '<div class="kzH">' + (tr ? '' : moodSVG(m.k, 34)) + '<p><b>' + esc(tr ? treeName(tr) : beetN(c.b)) + '</b>' + (text ? '<small>' + esc(text) + '</small>' : '') + '</p><button class="kzM" data-act="kurzAuf" aria-label="' + (tr ? 'Alles zum Baum' : 'Alles zum Beet') + '">Mehr' + zeichen('winkelR', { g: 16 }) + '</button></div>'
     + [...ernte.slice(0, 1), ...saat.slice(0, 1)].map(kopie).join('') + (pflege.length ? '<div class="kzR">' + pflege.map(kopie).join('') + '</div>' : '');
 };
 let kurzWar = '';
-const kurzBau = '<div class="kzH"><p><b>Garten bearbeiten</b><small>Ziehe ein Beet an seinen neuen Platz</small></p><button class="kzM" data-act="kurzAuf" aria-label="Größe und mehr">Mehr ›</button><button class="kzM" data-act="geditEnde">Fertig</button></div>';
+const kurzBau = '<div class="kzH"><p><b>Garten bearbeiten</b><small>Ziehe ein Beet an seinen neuen Platz</small></p><button class="kzM" data-act="kurzAuf" aria-label="Größe und mehr">Mehr' + zeichen('winkelR', { g: 16 }) + '</button><button class="kzM" data-act="geditEnde">Fertig</button></div>';
 const kurzZeig = () => {
   const an = isCozy() && !st.watch && st.sheetMin === SH_MIN && !czPick && !toolArm && !treePlace && !objAt && !eveOn && tourI < 0 && introI < 0;
   const h = !an ? '' : st.gedit ? kurzBau : nahDran() ? kurzNah() : kurzGarten();

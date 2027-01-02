@@ -38,7 +38,7 @@ Knöpfe, Reiter und kurze Felder sind gefüllt mit `--wahl`. Karten mit Bild ode
 |---|---|---|
 | Hauptknopf | `.btn` | höchstens einer je Ansicht; im Fenster unten und beim Blättern sichtbar |
 | Nebenknopf | `.btn.ghost` | alles andere; Fläche `--knopf` |
-| Löschen | `.btn.weg` | entfernt etwas |
+| Löschen | `.btn.weg` | entfernt etwas; die Tonne kommt von selbst |
 | Leise | `.btn.leise` | Text zum Antippen |
 | Rund | | nur ein Zeichen, mit deutschem `aria-label` |
 | Aufgabe | `.czGo` (`tunKnopf`) | in Leiste und Schublade gleich: nur ein Zeichen aus `TUNZ` (`12e-zeichen.js`), das Wort als `aria-label` und bei langem Drücken; neue Verben dort eintragen |
@@ -77,26 +77,31 @@ Schriftstärken: 400, 600, 800. Ausnahmen sind nur der Druck, Schrift in gezeich
   - **breit** (Rechner, Tablet, Handy quer): Die Zeichen stehen in einer kurzen Leiste unten in der Mitte, das Blatt schwebt rechts und schließt mit ×, Esc oder einem zweiten Klick. Der Garten rückt zur Seite (`vp.s`), Meldungen und die Figur sprechen oben in der Mitte.
 - Neue Regeln für das Handy gelten ohne Media-Query auch am Rechner. In die beiden Blöcke am Ende von `shell.html` gehört nur, was wirklich anders liegt.
 
-## Zeichen (seit `v0.86`)
+## Zeichen (seit `v0.174`)
 
-Jedes Zeichen bedeutet überall dasselbe. Der Code schreibt das Wort in den Knopf; steht es in `KNOPFZ` (`12e-zeichen.js`), zeigt der Knopf das Zeichen. Das Wort kommt mit der Maus, bei langem Drücken und in Vorleseprogrammen.
+Jedes Zeichen steht genau einmal in `ZEICHEN` (`12e-zeichen.js`), alle mit derselben Strichdicke (2,2 auf 24), und bedeutet überall dasselbe. Im Code `zeichen('name', { g: 20 })`, in `shell.html` `ZEICHEN(name)`. × ‹ › + − in Knöpfen sind gezeichnet, nie Schrift. `check-regions.js` (Abschnitt 8) prüft das.
 
-| Zeichen | bedeutet |
+Der Code schreibt das Wort in den Knopf. `NURZ` macht daraus ein Zeichen, `WORTZ` stellt das Zeichen davor; das Wort kommt weiter mit der Maus, bei langem Drücken und in Vorleseprogrammen. Neue Wörter zuerst dort eintragen.
+
+| Nur Zeichen | bedeutet |
 |---|---|
-| Haken | Fertig, erledigt. Grün: alles ist schon gespeichert |
-| × | Schließen, ohne dass etwas offen ist |
-| Vier Pfeile | an einen anderen Platz verschieben |
-| Kreispfeil | drehen (rechts herum, gespiegelt links herum) |
-| Pfeil zurück | letzten Schritt rückgängig |
-| Würfel | neu würfeln |
-| Blitz | Stromkarte |
-| Pinsel | Aussehen, Malen |
-| Auge | ansehen |
-| Napf | Futter nachfüllen |
-| Tonne, immer mit Wort | abbauen, entfernen, löschen |
-| Lupe | Schnellsuche (ab 1100 px Breite ein Feld mit „Suchen“) |
+| Haken | Fertig, Übernehmen, Eintragen, hier aufstellen. Grün: alles ist schon gespeichert |
+| × | schließen oder abbrechen, **nie löschen** |
+| Ortsnadel | Platz oder Beet wählen |
+| Pfeil nach links | zurück |
+| Spross, Hammer | säen und pflanzen; bauen, aufstellen, anlegen (die Bauzeit steht daneben) |
+| Vier Pfeile, Kreispfeil, Rahmen mit Ecken | verschieben, drehen, Größe |
+| Pfeil zurück | rückgängig, auch in Meldungen |
+| Würfel, Blitz, Pinsel, Auge, Napf | würfeln, Stromkarte, Aussehen, ansehen, Futter nachfüllen |
+| Pfeil in den Kasten, zwei Blätter, drei Punkte | als Bild speichern, kopieren, teilen |
+| Lupe | Schnellsuche |
 
-Dazu kommen die Zeichen der Aufgaben (`TUNZ`, gleiche Datei). Ein Wort bleibt, wo etwas verloren geht, wo die Handlung selten ist oder wo sie nur an dieser Stelle vorkommt. Neue Zeichen erst hier und in `KNOPFZ` eintragen.
+| Zeichen und Wort | wo |
+|---|---|
+| Tonne | abbauen, löschen, abgeben, abbrechen einer Baustelle. In engen Listen nur die Tonne, dann mit „Rückgängig“ in der Meldung |
+| alle Einträge im Menü eines Dings | `DINGZ` ordnet die Kennung zu, `DINGW` das Wort; dieselben Zeichen im Kreismenü und in den Aufgaben (`TUNZ`, `aufgabeZ`). Fehlt eins, meldet `dingZ` einen Fehler |
+
+Nur ein Wort bleibt, wo es kein Zeichen gibt, das man ohne Erklärung versteht, und bei seltenen Handlungen („Zurücksetzen“, „Fruchtfolge“).
 
 **Schnellsuche (`92b-suche.js`):** Neues in „Bauen“ kommt in `bauenItems`, Neues im Menü in `smItems`, dann ist es auch in der Suche. Fenster, die man sonst nur an einem Ding im Garten öffnet, in `sucheListe` eintragen; verwandte Wörter in `SUCHW`.
 

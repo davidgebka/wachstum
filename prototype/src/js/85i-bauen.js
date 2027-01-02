@@ -17,7 +17,7 @@ CMD.build = (o) => {
 // an der Werkbank bauen: mit Werkbank; läuft eine Baustelle, wird es eingereiht
 CMD.craft = (item) => { if (!CRAFT[item] || !(GARD.ups && GARD.ups.bench)) return; CMD.build({ k: 'craft', item, steps: CRAFT[item].steps }); };
 CMD.buildStop = () => { if (GARD.build && GARD.build.mat) matMinus(GARD.build.mat, -1); /* das Material kommt zurück */ delete GARD.build; buildKey = ''; bqStartNext(); resim(); };
-CMD.bqDel = (i) => { const L = bqList(); if (i < 0 || i >= L.length) return; const [rem] = L.splice(i, 1); if (rem && rem.mat) matMinus(rem.mat, -1); if (!L.length) delete GARD.bqueue; toast('Aus der Bauliste gestrichen: ' + buildName(rem)); resim(); };
+CMD.bqDel = (i) => { const L = bqList(); if (i < 0 || i >= L.length) return; const [rem] = L.splice(i, 1); if (rem && rem.mat) matMinus(rem.mat, -1); if (!L.length) delete GARD.bqueue; resim(); toast('Aus der Bauliste gestrichen: ' + buildName(rem), () => { if (rem.mat) matMinus(rem.mat, 1); GARD.bqueue = bqList().slice(); GARD.bqueue.splice(i, 0, rem); resim(); renderPanel(); if (bauDlgFn && dlg.open) bauDlgFn(); }); };
 CMD.bqUp = (i) => { const L = bqList(); if (i <= 0 || i >= L.length) return; const [it] = L.splice(i, 1); L.unshift(it); resim(); };
 // Ausbau sofort (Editor, Tests): ohne Baustelle
 CMD.ups = (u) => { const o = sanUps(u); if (Object.keys(o).length) GARD.ups = o; else delete GARD.ups; placeProps(); resim(); };
@@ -89,7 +89,7 @@ const bauPlatzZurueck = () => {
 };
 const bauNotiz = () => {
   if (!GARD.build) return '';
-  const L = bqList(), qh = L.length ? '<div class="note bauListe"><b>Bauliste (' + L.length + '):</b> ' + L.map((q, i) => '<span class="bauItem">' + (i + 1) + '. ' + esc(buildName(q)) + (i > 0 ? ' <button class="omX" data-act="bqUp" data-i="' + i + '" aria-label="Nach oben">↑</button>' : '') + ' <button class="omX" data-act="bqDel" data-i="' + i + '" aria-label="Aus der Bauliste streichen">×</button></span>').join(' · ') + '</div>' : '';
+  const L = bqList(), qh = L.length ? '<div class="note bauListe"><b>Bauliste (' + L.length + '):</b> ' + L.map((q, i) => '<span class="bauItem">' + (i + 1) + '. ' + esc(buildName(q)) + (i > 0 ? ' <button class="omX" data-act="bqUp" data-i="' + i + '" aria-label="Nach oben">' + zeichen('hoch', { g: 20 }) + '</button>' : '') + ' <button class="omX" data-act="bqDel" data-i="' + i + '" aria-label="Aus der Bauliste streichen">' + zeichen('tonne', { g: 20 }) + '</button></span>').join(' · ') + '</div>' : '';
   return '<div class="bauNotiz"><div class="note"><b>Gerade wird gebaut.</b> ' + esc(buildLine(GARD.build)) + '</div>' + qh + '<button class="btn ghost" data-act="baustelle">Zur Baustelle</button></div>';
 };
 const bauNotizBind = (el) => {

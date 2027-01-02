@@ -37,7 +37,7 @@ const wissenK = () => '<button class="wissenK" data-act="wissen">Woher wissen wi
 const updTitle = () => {
   const b = BEDS[st.bed], tr = st.lvl === 'garden' ? treeSel() : null;
   // deutlicher Weg zurück: in jeder herangezoomten Ansicht und bei einem gewählten Baum
-  $('#backG').hidden = st.lvl === 'garden' && !tr; $('#backG').textContent = st.lvl === 'plant' ? '‹ Beet' : '‹ Garten';
+  $('#backG').hidden = st.lvl === 'garden' && !tr; { const t = st.lvl === 'plant' ? 'Zurück zum Beet' : 'Zurück zum Garten'; $('#backG').setAttribute('aria-label', t); $('#backG').dataset.tip = t; }
   $('#title').textContent = tr ? treeName(tr) : st.lvl === 'garden' ? (GARD.name || 'Unser Garten') : beetN(b);
   // im Garten ist der Name selbst der Knopf zur Weltkarte
   const gn = GARD.name || 'Unser Garten'; $('#ortN').textContent = gn; $('#weltBtn').setAttribute('aria-label', gn + ': Vorrat, Name und Weltkarte'); document.body.classList.toggle('imGarten', st.lvl === 'garden' && !tr);
@@ -165,7 +165,7 @@ const renderGarden = (d) => {
   if (st.gedit) return h + '<h2>' + esc(GARD.name || 'Unser Garten') + '</h2>' + gardenEditor();
   if (tb === 'buecher') return h + planBooksHtml(d);
   if (tb === 'garten') {
-    h += '<button class="bauBtn" data-act="bauen"><span>+ Bauen & Gestalten<small>Beete, Bäume, Teich, ' + (GIBT.hecken ? 'Hecke, ' : '') + SHN().n + ' & Deko</small></span><span>›</span></button>';
+    h += '<button class="bauBtn" data-act="bauen"><span>Bauen & Gestalten<small>Beete, Bäume, Teich, ' + (GIBT.hecken ? 'Hecke, ' : '') + SHN().n + ' & Deko</small></span>' + zeichen('winkelR', { g: 20 }) + '</button>';
     h += '<div style="display:flex;flex-direction:column;gap:8px">';
     h += treeRows(d);
     h += waldKarten(d);
@@ -309,7 +309,7 @@ const actionsBox = (b, d, P) => {
   if (bedKann(b, 'slug') && (SIM.sp[dI(d)] > 1.2 || (d > jt(60, 's') && d < jt(305, 'a')))) h += massRow(P, 'Schnecken absammeln', (SIM.sp[dI(d)] > 1.2 ? '' : 'Gerade sind kaum welche unterwegs. ') + 'Abends nach Regen, wirkt ein paar Tage.', 'slug', 'Sammeln', UIC.schnecke);
   const mean = b.cells.reduce((s2, c) => s2 + nAt(c, d), 0) / b.cells.length;
   if (d >= seas('auswaschVon') && mean > 6) h += '<div class="note">Im Beet stecken noch ' + Math.round(mean * 10) + ' kg N/ha. Über den Winter wäscht Regen auf nacktem Boden einen großen Teil aus. Gründüngung oder Wintergemüse hält ihn fest.' + ok('belegt') + '</div>';
-  if (lst.length) h += '<div class="plan">Eingetragen: ' + lst.map((e) => '<span>' + nm[e.t] + ' ' + fmt(e.d) + '<button data-act="unact" data-t="' + e.t + '" data-d="' + e.d + '" aria-label="' + nm[e.t] + ' am ' + fmt(e.d) + ' entfernen">×</button></span>').join('') + '</div>';
+  if (lst.length) h += '<div class="plan">Eingetragen: ' + lst.map((e) => '<span>' + nm[e.t] + ' ' + fmt(e.d) + '<button data-act="unact" data-t="' + e.t + '" data-d="' + e.d + '" aria-label="' + nm[e.t] + ' am ' + fmt(e.d) + ' entfernen">' + zeichen('tonne', { g: 20 }) + '</button></span>').join('') + '</div>';
   return h;
 };
 // Stickstoff jetzt und in den nächsten vier Wochen: dieselbe Regel für die Aufgabe und das Gesicht im Cozy-Modus

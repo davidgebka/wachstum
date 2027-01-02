@@ -94,7 +94,7 @@ test.describe('A2 gleiche Regel auf allen Wegen', () => {
 });
 
 // Eine geladene Seite für alle Wortprüfungen
-test('Wörter: Nisthilfe, Verschieben, Vesper machen, Verben auf den Karten, Samentüten und Ziele, Nahansicht, ‹ Garten', async ({ page }) => {
+test('Wörter: Nisthilfe, Verschieben, Vesper machen, Verben auf den Karten, Samentüten und Ziele, Nahansicht, Pfeil zurück zum Garten', async ({ page }) => {
   test.setTimeout(90000);
   const errors = await open(page);
   // Planen: Nisthilfe am Baum, Bücher, Nahansicht
@@ -107,7 +107,7 @@ test('Wörter: Nisthilfe, Verschieben, Vesper machen, Verben auf den Karten, Sam
   await page.evaluate(() => window.__api.focus(0));
   await ruhe(page);
   await expect(page.locator('#secPlant [data-act=close]')).toHaveText('Nahansicht');
-  await expect(page.locator('#backG')).toHaveText('‹ Garten');
+  await expect(page.locator('#backG')).toHaveAttribute('aria-label', 'Zurück zum Garten'); await expect(page.locator('#backG svg')).toBeVisible();
   // Gärtnern: Bücher, Nisthilfe
   await page.evaluate(() => window.__api.uiMode('cozy'));
   await page.evaluate(() => window.__api.focus(0)); await page.evaluate(() => document.querySelector('#backG').click());
@@ -728,6 +728,30 @@ test('Zeichen statt Text: das Wort bleibt für Vorleser und langes Drücken, Ent
   await expect(weg.locator('svg')).toBeVisible(); expect((await weg.boundingBox()).width).toBeGreaterThan(100); await expect(weg).toHaveText(/löschen/);
   await neu.hover(); await expect(page.locator('#tipp')).toContainText('Neu würfeln');
   await neu.click(); await expect(page.getByRole('button', { name: 'Neu würfeln' })).toHaveClass(/nurZ/); // auch nach dem Neuzeichnen
+});
+
+test('Zeichen: Ding-Menü, Bauzeit neben dem Hammer, Tonne statt ×, Gelöschtes kommt mit dem Pfeil zurück', async ({ page }) => {
+  const errors = await open(page); await cozy(page);
+  const tx = (f) => page.evaluate((s) => window.__api.tx(new Function('o', 'return ' + s)), f);
+  // jeder Eintrag im Menü hat ein Zeichen und sein Wort; das × schließt
+  await page.evaluate(() => window.__api.objOpen('heap'));
+  for (const b of await page.locator('#objMenu .omB').all()) { await expect(b.locator('svg')).toHaveCount(1); expect((await b.textContent()).trim().length).toBeGreaterThan(3); }
+  await page.locator('#objMenu [data-o=x]').click(); await expect(page.locator('#objMenu')).toBeHidden();
+  // ein Knopf, der sein Wort wechselt, wechselt Zeichen und Namen mit; die Bauzeit bleibt lesbar
+  const k = await page.evaluate(async () => {
+    const b = document.createElement('button'), warte = () => new Promise((r) => requestAnimationFrame(r)), z = () => [b.className, b.getAttribute('aria-label'), b.innerText.trim(), b.querySelectorAll('svg').length]; b.className = 'btn'; document.body.appendChild(b);
+    const aus = []; for (const t of ['Platz wählen', 'Bauen, 3 Tage', 'Hecke abbauen', 'Einplanen']) { b.textContent = t; await warte(); aus.push(z()); } b.remove(); return aus;
+  });
+  expect(k[0][0]).toContain('nurZ'); expect(k[0][1]).toBe('Platz wählen'); expect(k[1][1]).toBe('Bauen, 3 Tage'); expect(k[1][2]).toMatch(/3 Tage$/);
+  expect(k[2]).toEqual(['btn kzW', null, 'Hecke abbauen', 1]); expect(k[3]).toEqual(['btn', null, 'Einplanen', 0]);
+  // Beet, Baum und Tagebucheintrag löschen und zurückholen
+  const n = () => page.evaluate(() => window.__api.tx((o) => [o.BEDS.length, o.GARD.trees.length, o.JOUR.length]));
+  await tx("o.JOUR.push({ t: 'note', d: 140, txt: 'Hagel', y: window.__st.year })"); const vor = await n(), pfeil = page.getByRole('button', { name: 'Rückgängig' }).last();
+  for (const [f, i] of [["o.ACT.delBed({ dataset: { id: o.BEDS[0].id } })", 0], ["o.ACT.delTree({ dataset: { id: o.GARD.trees[0].id } })", 1]]) {
+    await tx(f); expect((await n())[i]).toBe(vor[i] - 1); await page.locator('#toast button').click(); await expect.poll(async () => (await n())[i]).toBe(vor[i]);
+  }
+  await tx('o.ACT.jour()'); await page.locator('#dlg [data-jdel]').first().click(); expect((await n())[2]).toBe(vor[2] - 1); await pfeil.click(); expect(await n()).toEqual(vor);
+  expect(errors).toEqual([]);
 });
 
 test('Kamera: feste Iso-Ansicht in 90-Grad-Schritten', async ({ page }) => {

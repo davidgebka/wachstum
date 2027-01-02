@@ -435,6 +435,32 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   if (!funde.length) ok('Namen: alles, was das Programm benutzt, gibt es auch, und alles wird benutzt');
 }
 
+// 8. Zeichen: jedes genau einmal in 12e-zeichen.js, × ‹ › + − in Knöpfen gezeichnet, und jede Handlung im Menü eines Dings hat ihr Zeichen
+{
+  const n0 = fail.length, { Linter } = require('eslint'), shell = fs.readFileSync(path.join(ROOT, 'prototype', 'src', 'shell.html'), 'utf8');
+  const Z = wert("({ zeichen: Object.keys(ZEICHEN), ding: Object.keys(DINGZ).concat(DINGW.map((w) => w[0]), NURZ.map((w) => w[0]), WORTZ.map((w) => w[0]), Object.keys(TUNZ)), ids: Object.values(DINGZ).join(' ').split(' '), wort: DINGW.map((w) => w[1].source + '/' + w[1].flags) })");
+  Z.ding.filter((n) => !Z.zeichen.includes(n)).forEach((n) => bad(`Zeichen: „${n}“ gibt es nicht in ZEICHEN`));
+  Z.ids.filter((n, i) => Z.ids.indexOf(n) !== i).forEach((n) => bad(`Zeichen: Kennung „${n}“ steht doppelt in DINGZ`));
+  const wort = Z.wort.map((w) => new RegExp(w.slice(0, w.lastIndexOf('/')), w.slice(w.lastIndexOf('/') + 1)));
+  const quellen = fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js')).map((f) => [f, read(f)]).concat([['shell.html', shell]]);
+  for (const [f, t] of quellen) {
+    if (f !== '12e-zeichen.js' && /<svg[^>]*viewBox="0 0 24 24"[^>]*stroke="currentColor"/.test(t)) bad(`Zeichen: ${f} zeichnet eins selbst statt zeichen('name')`);
+    for (const m of t.matchAll(/<button[^<]*>\s*([×‹›+−↑↩✓])\s*</g)) bad(`Zeichen: ${f} schreibt „${m[1]}“ in einen Knopf statt zeichen('name')`);
+    for (const m of t.matchAll(/(?<![\w.])zeichen\('(\w+)'/g)) if (!Z.zeichen.includes(m[1])) bad(`Zeichen: „${m[1]}“ in ${f} gibt es nicht`);
+    if (!/OBJX|const objDef|Menue = /.test(t)) continue;
+    // Menüeinträge [Kennung, Wort, an, Grund] in def(), objDef und …Acts: ohne Kennung in DINGZ muss jedes Wort auf DINGW passen (Wörter aus Paketen prüft knoepfe.spec.js: dingZ meldet Unbekanntes als Fehler)
+    const regel = { create: (c) => ({ ArrayExpression(n) {
+      const [a, b] = n.elements; if (n.elements.length < 2 || n.elements.length > 4 || !a || !b || a.type !== 'Literal' || typeof a.value !== 'string' || !/^\w+$/.test(a.value)) return;
+      const drin = c.sourceCode.getAncestors(n).some((p) => (p.type === 'Property' && ['a', 'def'].includes(p.key.name)) || (p.type === 'VariableDeclarator' && /^(objDef|\w+Acts|\w+Menue)$/.test(p.id.name || '')));
+      if (!drin || Z.ids.includes(a.value)) return;
+      const q = c.sourceCode.getText(b), woerter = [...q.matchAll(/'((?:[^'\\]|\\.)*[a-zäöü]{3}(?:[^'\\]|\\.)*)'/g)].map((m) => m[1]).filter((w) => /^[A-ZÄÖÜ]| /.test(w));
+      if (woerter.some((w) => !wort.some((re) => re.test(w)))) c.report({ node: n, message: `kein Zeichen für „${a.value}“: ${q.slice(0, 80)}` });
+    } }) };
+    new Linter().verify(t, { plugins: { z: { rules: { r: regel } } }, rules: { 'z/r': 'error' }, languageOptions: { ecmaVersion: 2023, sourceType: 'script' } }).filter((m) => m.ruleId === 'z/r').forEach((m) => bad(`Zeichen: ${f}:${m.line} ${m.message}`));
+  }
+  if (fail.length === n0) ok(`Zeichen: ${Z.zeichen.length}, jedes einmal im Code, und jede Handlung im Menü hat eins`);
+}
+
 if (fail.length) {
   console.error(`\nFAILED (${fail.length} issue(s))`);
   process.exit(1);

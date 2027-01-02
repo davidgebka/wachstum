@@ -227,7 +227,7 @@ const nbCardHtml = (opts) => {
     + '</' + close + '>';
 };
 const nbDetailHtml = (backAttr, backLbl, pic, title, lat, sub, text, rows) =>
-  '<button class="btn ghost" ' + backAttr + '>‹ ' + esc(backLbl) + '</button>'
+  '<button class="btn ghost" ' + backAttr + '>Zurück: ' + esc(backLbl) + '</button>'
   + '<div class="nbKopf nbDet"><span class="nbPic nbDetPic">' + pic + '</span><div><h3>' + esc(title) + '</h3>' + (lat ? '<i>' + esc(lat) + '</i>' : '') + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div></div>'
   + (text ? '<p class="nbText">' + esc(text) + '</p>' : '')
   + (rows && rows.length ? '<dl class="nbDl">' + rows.map(([a, t]) => '<dt>' + esc(a) + '</dt><dd>' + esc(t) + '</dd>').join('') + '</dl>' : '');
@@ -387,7 +387,7 @@ const nbKalender = (mon) => {
   const kopf = MONL.map((_, i) => monG(MONL, i)).map((m, i) => '<text x="' + ((X(v[i]) + X(v[i + 1])) / 2).toFixed(1) + '" y="13" text-anchor="middle" class="nbMon">' + m.slice(0, 3) + '</text><line x1="' + X(v[i]).toFixed(1) + '" x2="' + X(v[i]).toFixed(1) + '" y1="18" y2="' + (y - 2) + '" class="nbLin"/>').join('');
   const m = mon == null ? v.findIndex((q, i) => d >= q && d < (v[i + 1] || 999)) : mon, a = v[m], e = v[m + 1] - 1, saat = kultListe().filter((k) => !isPerennial(k) && WIN[k] && WIN[k][0] <= e && WIN[k][1] >= a), ernte = [...new Set(B.flatMap(({ L }) => L.filter((q) => q.hw && q.hw[0] <= e && Math.min(q.e, q.hw[1]) >= a).map((q) => q.k)))], nam = (K) => K.map((k) => '<button class="mini" data-nbz="' + k + '">' + esc(nmK(k)) + '</button>').join('') || '<span>nichts</span>';
   return '<div class="nbKal"><svg viewBox="0 0 620 ' + y + '" role="img" aria-label="Jahresplan der Beete">' + kopf + g + festMark(X) + '<line x1="' + X(d).toFixed(1) + '" x2="' + X(d).toFixed(1) + '" y1="18" y2="' + (y - 2) + '" class="nbHeute"/></svg></div><small class="nbSub">Hell: wächst. Kräftig: Erntezeit. Punkte: Maßnahmen. Rote Linie: heute. Was du planst, steht sofort hier.</small>'
-    + '<div class="nbMonW"><button class="btn ghost" data-nbm="' + ((m + 11) % 12) + '" aria-label="Monat zurück">‹</button><h3>' + monG(MONL, m) + '</h3><button class="btn ghost" data-nbm="' + ((m + 1) % 12) + '" aria-label="Monat vor">›</button></div><dl class="nbDl"><dt>Säen und pflanzen</dt><dd class="nbChips">' + nam(saat) + '</dd><dt>Ernten</dt><dd class="nbChips">' + nam(ernte) + '</dd></dl>'
+    + '<div class="nbMonW"><button class="btn ghost" data-nbm="' + ((m + 11) % 12) + '" aria-label="Monat zurück">' + zeichen('winkelL', { g: 20 }) + '</button><h3>' + monG(MONL, m) + '</h3><button class="btn ghost" data-nbm="' + ((m + 1) % 12) + '" aria-label="Monat vor">' + zeichen('winkelR', { g: 20 }) + '</button></div><dl class="nbDl"><dt>Säen und pflanzen</dt><dd class="nbChips">' + nam(saat) + '</dd><dt>Ernten</dt><dd class="nbChips">' + nam(ernte) + '</dd></dl>'
     + festKal() + '<div class="btnrow"><button class="btn ghost" data-act="jour">Tagebuch</button><button class="btn ghost" data-act="rot">Fruchtfolge</button><button class="btn ghost" data-act="shop">' + LISTEN + '</button></div>';
 };
 const nbKarte = () => {

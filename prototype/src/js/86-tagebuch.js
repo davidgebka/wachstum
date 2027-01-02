@@ -17,7 +17,7 @@ const jCrops = (bid) => [...new Set(cells.filter((c) => !bid || c.b.id === bid).
 const jForm = (type, bid, k) => {
   const d = Math.floor(st.day), crops = jCrops(bid);
   let h = '<div class="jform" data-type="' + type + '"><div class="seg" role="group" aria-label="Art des Eintrags">' + Object.entries(JT).map(([t, n]) => '<button data-jt="' + t + '" aria-pressed="' + (t === type) + '">' + n + '</button>').join('') + '</div>';
-  h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1"' + (d <= 1 ? ' disabled' : '') + ' aria-label="Einen Tag früher">−</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + jahrZ(jahrVon(st.year, dm(d)[1])) + '</b><button class="mini" data-jd="1"' + (d >= 365 ? ' disabled' : '') + ' aria-label="Einen Tag später">+</button></div>';
+  h += '<div class="stp"><span>Tag</span><button class="mini" data-jd="-1"' + (d <= 1 ? ' disabled' : '') + ' aria-label="Einen Tag früher">' + zeichen('minus', { g: 18 }) + '</button><b id="jDay" data-d="' + d + '">' + fmt(d) + ' ' + jahrZ(jahrVon(st.year, dm(d)[1])) + '</b><button class="mini" data-jd="1"' + (d >= 365 ? ' disabled' : '') + ' aria-label="Einen Tag später">' + zeichen('plus', { g: 18 }) + '</button></div>';
   h += '<label class="fld"><span>Beet</span><select id="jBed"><option value="">ganzer Garten</option>' + BEDS.map((b) => '<option value="' + b.id + '"' + (b.id === bid ? ' selected' : '') + '>' + beetN(b) + '</option>').join('') + '</select></label>';
   h += '<div class="jh"' + (type === 'harvest' ? '' : ' hidden') + '><label class="fld"><span>Kultur</span><select id="jK">' + crops.map((x) => '<option value="' + x + '"' + (x === k ? ' selected' : '') + '>' + nmK(x) + '</option>').join('') + '</select></label><label class="fld"><span>Menge in kg</span><input id="jKg" type="number" inputmode="decimal" min="0" max="500" step="0.05" value="0.5"></label></div>';
   h += '<label class="fld"><span>Notiz (freiwillig)</span><input id="jTxt" maxlength="140" placeholder="z. B. erste reife Tomate, Hagel, gemulcht"></label>';
@@ -50,7 +50,7 @@ const jourHTML = () => {
   h += '<div class="btnrow"><button class="btn ghost" data-postkarte="1">Postkarte speichern (PNG)</button></div>';
   const VORS = [['', 'Kein Vorsatz'], ['wasser', 'Wasserspar-Sommer'], ['voegel', '10+ Vögel entdecken'], ['sorten', 'Sortenretter']];
   h += '<h3>Jahresvorsatz (freiwillig)</h3><div class="seg" role="group" aria-label="Jahresvorsatz">' + VORS.map(([k, n]) => '<button data-vors="' + k + '" aria-pressed="' + ((st.vorsatz || '') === k) + '">' + n + '</button>').join('') + '</div>';
-  h += '<h3>Einträge</h3>' + (all.length ? '<ul class="jlist">' + all.map((e) => '<li><em>' + fmt(e.d) + '</em><div>' + e.html + '</div>' + (e.i != null ? '<button class="omX" data-jdel="' + e.i + '" aria-label="Eintrag löschen">×</button>' : '') + '</li>').join('') + '</ul>' : '<div class="note">Noch keine Einträge.</div>');
+  h += '<h3>Einträge</h3>' + (all.length ? '<ul class="jlist">' + all.map((e) => '<li><em>' + fmt(e.d) + '</em><div>' + e.html + '</div>' + (e.i != null ? '<button class="omX" data-jdel="' + e.i + '" aria-label="Eintrag löschen">' + zeichen('tonne', { g: 20 }) + '</button>' : '') + '</li>').join('') + '</ul>' : '<div class="note">Noch keine Einträge.</div>');
   return h;
 };
 const postkarteExport = (kn) => {
@@ -71,7 +71,7 @@ const postkarteExport = (kn) => {
 };
 const openJour = () => modal(jourHTML(), (el) => {
   bindJForm(el, openJour);
-  el.querySelectorAll('[data-jdel]').forEach((b) => { b.onclick = () => { JOUR.splice(+b.dataset.jdel, 1); save(); refresh(true); openJour(); }; });
+  el.querySelectorAll('[data-jdel]').forEach((b) => { b.onclick = () => { const i = +b.dataset.jdel, [e] = JOUR.splice(i, 1), neu = () => { save(); refresh(true); if (dlg.open) openJour(); }; neu(); toast('Eintrag gelöscht', () => { JOUR.splice(i, 0, e); neu(); }); }; });
   el.querySelectorAll('[data-vors]').forEach((b) => { b.onclick = () => { st.vorsatz = b.dataset.vors || null; save(); openJour(); }; });
   const pk = el.querySelector('[data-postkarte]'); if (pk) pk.onclick = () => postkarteExport(pk);
 });
