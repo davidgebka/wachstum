@@ -1,5 +1,5 @@
 // ---------- Sprüche der Figur: zu jeder Handlung zehn Varianten, dazu Gedanken nach Wetter, Jahreszeit und Tieren ----------
-// Reine Darstellung. sayV wählt zufällig und nie zweimal hintereinander denselben Satz.
+// Reine Darstellung. sayV wählt zufällig, aber nie, was gerade erst zu hören war.
 const SAYS = {
   // Arbeit im Beet
   cover: ['Eine warme Decke aus Laub für den Winter.', 'Unter dem Laub schlafen die Regenwürmer gut.', 'So bleibt der Stickstoff im Beet.', 'Zugedeckt bis zum Frühling.'],
@@ -141,7 +141,12 @@ const SAYS = {
   nt_schwarm_weg: ['Halt, wo wollt ihr hin?', 'He, wartet doch!'],
   th_watch: ['Gut, dann mach ich mal.', 'Ich kümmere mich um alles.', 'Schau ruhig zu.', 'Heute hab ich im Garten das Sagen.', 'Na dann, ans Werk!'],
 };
-const sayLast = {};
+// Welcher Satz zuletzt wann fiel, egal bei wem: satz() nimmt immer einen aus der Hälfte, die am längsten nicht zu hören war
+const GESAGT = new Map(); let gesagtN = 0;
+const satz = (L) => {
+  if (!L || !L.length) return ''; const A = L.map((x) => [GESAGT.get(x) || 0, Math.random(), x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, Math.ceil(L.length / 2));
+  const x = A[Math.floor(Math.random() * A.length)][2]; GESAGT.set(x, ++gesagtN); return x;
+};
 // Das Paket der Region (REG.say, R7) kann Sprüche ersetzen (Liste), entfernen (null) oder ergänzen und streichen ({ add, del })
 const sayList = (k) => {
   if (k === 'rast' && REG.pause && REG.pause.sprueche) return REG.pause.sprueche; // Pause: Sätze aus dem Paketfeld pause
@@ -150,9 +155,7 @@ const sayList = (k) => {
   return (a || []).filter((t) => !(o.del || []).includes(t)).concat(o.add || []);
 };
 const sayV = (k, x) => {
-  const a = sayList(k); if (!a || !a.length) return ''; let i = Math.floor(Math.random() * a.length);
-  if (a.length > 1 && i === sayLast[k]) i = (i + 1 + Math.floor(Math.random() * (a.length - 1))) % a.length;
-  sayLast[k] = i; return x == null ? a[i] : a[i].replace('{x}', x);
+  const s = satz(sayList(k)); return x == null ? s : s.replace('{x}', x);
 };
 // Tabelle, deren Einträge bei jedem Lesen eine neue Variante liefern: LINE.slug, TLINE.cut usw.
 const lineSet = (pre, keys) => { const o = {}; keys.forEach((k) => Object.defineProperty(o, k, { enumerable: true, get: () => sayV(pre + k) })); return o; };

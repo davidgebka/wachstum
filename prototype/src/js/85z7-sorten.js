@@ -17,7 +17,7 @@ CMD.samGeben = (gid, id) => {
   JOUR.push({ t: 'note', y: st.year, d: today(), txt: q.n + ': ' + sorteDef(id).n + ' weitergegeben.' + (neu ? ' Dafür kam ' + sorteDef(neu).n + ' in den Samenkasten.' : '') }); save(); return { neu, stufe: T.i > vor ? T.da : null, sicher: sorteIn(id) === SICHER };
 };
 CMD.samBoerse = (id) => { if (!sortenAn() || !boerseOffen(today()) || !boerseListe().some((s) => s.id === id)) return false; const S = sortenV(); S.p[id] = 1; S.m = st.year; save(); return true; };
-const samGeste = (was) => { if (!isCozy()) return; const o = dekoList().find((q) => q.k === 'samenkasten'), ort = was && was.x != null ? was : o ? { x: o.x, z: o.z + 0.5 } : shedSpot(); figDo(ort, was && was.x != null ? 'kneel' : 'basket', wahl(REG.sorten.say), heart); };
+const samGeste = (was) => { if (!isCozy()) return; const o = dekoList().find((q) => q.k === 'samenkasten'), ort = was && was.x != null ? was : o ? { x: o.x, z: o.z + 0.5 } : shedSpot(); figDo(ort, was && was.x != null ? 'kneel' : 'basket', satz(REG.sorten.say), heart); };
 const samErnteTxt = (r) => Object.entries(r.n).map(([id, n]) => sorteK(id) + ': ' + tueTxt(n) + ' mehr.').concat(r.keller.length ? [listK([...new Set(r.keller)].map(sorteK)) + ' überwintert im Keller. Samen gibt es im nächsten Sommer.'] : [], r.misch.length ? ['Ein Teil hat sich gemischt: ' + r.misch[0][1].n + ' stand zu nah.'] : []).join(' ');
 const samErnten = (leise) => { const e = samBereit(today())[0], r = CMD.samErnten(); if (!r) return false; samGeste(e && e.c); if (!leise) toast(samErnteTxt(r), () => samDialog(), 'Zum Kasten', 9000); renderPanel(); return true; };
 const samGeben = (gid, id, leise) => {
@@ -37,7 +37,7 @@ const samTun = (t) => {
   if (t.act === 'samtrag') { const v = samVorschlag(Math.floor(st.day)); if (v) samLass(v.c, v.i, selbst); return; }
   const g = dorfNaechste(); if (g) samGeben(g.id, dorfKann(g)[0], false);
 };
-const samLass = (c, i, leise) => { const id = c.plan[i].v; if (!CMD.samTrag(c.k, i)) return false; if (isCozy()) figDo(c, 'kneel', wahl(REG.sorten.say), heart); if (!leise) undoToast(samLassTxt(c, i, id)); renderPanel(); return true; };
+const samLass = (c, i, leise) => { const id = c.plan[i].v; if (!CMD.samTrag(c.k, i)) return false; if (isCozy()) figDo(c, 'kneel', satz(REG.sorten.say), heart); if (!leise) undoToast(samLassTxt(c, i, id)); renderPanel(); return true; };
 const samLassTxt = (c, i, id) => { const p = c.plan[i], m = samMisch(c, p); return SAMREIF[p.k] ? 'Samen von ' + sorteK(id) + ' reift bis etwa ' + fmt(samReif(p)) + '.' + (m ? ' ' + m.n + ' steht zu nah, die Hälfte mischt sich.' : '') : sorteK(id) + ' bleibt für den Keller stehen und blüht im nächsten Sommer.'; };
 // ---- Jeder gelebte Tag: Am Samenkasten holen sich die Leute ihre Tütchen selbst; beim Zuschauen sät die Figur alte Sorten ----
 const samTag = (d) => {

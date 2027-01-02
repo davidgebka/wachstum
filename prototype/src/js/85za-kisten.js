@@ -15,7 +15,7 @@ const kistenTag = (d) => {
   const t = 'So viele Kisten mit so wenig Strom: Das Kraftwerk gibt dem Glashaus ' + mehr + ' Lampenstunden am Tag dazu.'; JOUR.push({ t: 'note', y: st.year, d, txt: t }); toast(t, () => kistenDialog(), 'Ansehen', 9000); resim();
 };
 const kistenTasks = (d) => { const n = dunkel(st.year, d) != null ? kistenFrei(d) : 0; return n ? [{ key: 'kiste|' + st.year + '|' + d, b: -1, act: 'kiste', icon: 'ripe', btn: 'Packen', w: 1.4, sig: 'kiste', line: 'Frisch geerntet: ' + (n === 1 ? 'eine Kiste' : n + ' Kisten') + ' für ' + REG.kisten.ort + ' packen' }] : []; };
-const kistenTun = () => { const n = CMD.kisten(); if (!n) return; if (isCozy()) figDo(kistenOrt(), 'basket', wahl(REG.kisten.say), heart); if (!selbst) toast(n + (n === 1 ? ' Kiste steht' : ' Kisten stehen') + ' an der Tür.', () => kistenDialog(), 'Ansehen'); renderPanel(); };
+const kistenTun = () => { const n = CMD.kisten(); if (!n) return; if (isCozy()) figDo(kistenOrt(), 'basket', satz(REG.kisten.say), heart); if (!selbst) toast(n + (n === 1 ? ' Kiste steht' : ' Kisten stehen') + ' an der Tür.', () => kistenDialog(), 'Ansehen'); renderPanel(); };
 // ---- Maß und Fenster ----
 const kZahl = (v) => String(Math.round(v * 10) / 10).replace('.', ',');
 const kistenMass = () => {
@@ -31,7 +31,7 @@ const kistenDialog = () => {
     + '<div class="note">' + (E ? 'Schaffst du bis zum ' + fmt(R.bis) + ' ' + kZahl(E) + ' Kisten je 100 kWh, gibt es ' + SPARPLUS + ' Lampenstunden am Tag dazu. ' : 'Sparsamer geht es kaum, du hast alle Lampenstunden, die es gibt. ') + 'Salat und Spinat füllen Kisten mit dem wenigsten Strom, auch Kräuter und Radieschen sind sparsam, Tomaten und Paprika brauchen viel.</div>'
     + B.filter((e) => e[1] > 0.005).map(([b, e]) => '<div class="act"><p><b>' + esc(beetN(b)) + '</b><br>' + kZahl(e) + ' kWh heute, ' + esc([...new Set(b.cells.map((c) => phaseOf(c, d)).filter(Boolean).map((p) => nmK(p.k)))].slice(0, 3).join(', ')) + '</p></div>').join('')
     + '<div class="btnrow"><button class="btn" data-ki="2">Lampen einteilen</button></div>',
-    (el) => el.querySelectorAll('[data-ki]').forEach((b) => { b.onclick = () => { if (b.dataset.ki === '2') { zuDlg(); thDialog(); return; } if (!CMD.kisten()) return; if (isCozy()) figDo(kistenOrt(), 'basket', wahl(R.say), heart); kistenDialog(); renderPanel(); }; }));
+    (el) => el.querySelectorAll('[data-ki]').forEach((b) => { b.onclick = () => { if (b.dataset.ki === '2') { zuDlg(); thDialog(); return; } if (!CMD.kisten()) return; if (isCozy()) figDo(kistenOrt(), 'basket', satz(R.say), heart); kistenDialog(); renderPanel(); }; }));
 };
 OBJRUN.kisten = ACT.kisten = () => kistenDialog();
 Object.assign(ZWECK.kisten, { zeile: () => zweckMass(kistenMass(), 'kisten'), tasks: kistenTasks, tun: kistenTun, tag: kistenTag, karte: (run) => [REG.kisten.n, 'Frische Kisten für ' + REG.kisten.ort + ', möglichst viele je Kilowattstunde', run(() => kistenDialog())] });

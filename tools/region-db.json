@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "0.179",
-    "generatedAt": "2027-01-02T11:12:49.962Z",
+    "generatedAt": "2027-01-02T11:24:54.705Z",
     "sourceDir": "prototype/src/js",
     "regionKeys": [
       "sued",
@@ -19233,7 +19233,12 @@
         "water": [
           "Nice and slow.",
           "Drink up, it is a scorcher.",
-          "All the way down to the roots."
+          "All the way down to the roots.",
+          "One can at a time.",
+          "That hits the spot, huh?",
+          "Morning shower for everybody.",
+          "Low and slow, right at the roots.",
+          "Nobody goes thirsty on my block."
         ],
         "spray": [
           "Get lost, aphids!",
@@ -19243,12 +19248,19 @@
         "comp": [
           "Black gold.",
           "Thank the worms.",
-          "Lunch is served, plants."
+          "Lunch is served, plants.",
+          "Dinner from last year’s leaves.",
+          "Smells like a forest. On Houston Street!",
+          "A little goes a long way.",
+          "Banana peels, all grown up."
         ],
         "leaf": [
           "That leaf can go.",
           "Let the air through.",
-          "Much better."
+          "Much better.",
+          "Snip, and done.",
+          "You did your job, leaf.",
+          "Gets some light in there."
         ],
         "braun": [
           "A little dry stuff in here.",
@@ -19263,17 +19275,29 @@
         "weed": [
           "You again?",
           "Roots and all.",
-          "Mugwort never quits. Neither do I."
+          "Mugwort never quits. Neither do I.",
+          "Nothing personal.",
+          "Out, out, out.",
+          "Sorry, you got no lease here.",
+          "There. Now the others can breathe.",
+          "Tough little thing. I respect that."
         ],
         "slug": [
           "Gotcha!",
           "Out you go, pal.",
-          "Not my lettuce."
+          "Not my lettuce.",
+          "Nice try, buddy.",
+          "You take the bus across town.",
+          "Caught you at the salad bar.",
+          "Slow, but sneaky."
         ],
         "tie": [
           "A little support.",
           "Stand up straight, honey.",
-          "Not too tight."
+          "Not too tight.",
+          "Lean on me.",
+          "Old stockings work best for this.",
+          "There, now you can climb."
         ],
         "fleece": [
           "Covers for the night.",
@@ -19283,7 +19307,10 @@
         "turn": [
           "Mix it up!",
           "Whew, that is a workout.",
-          "Give it some air."
+          "Give it some air.",
+          "Top to bottom, bottom to top.",
+          "Hot in the middle. Perfect!",
+          "My arms will hear about this tomorrow."
         ],
         "roof": [
           "Roof is on.",
@@ -19293,17 +19320,28 @@
         "cut": [
           "Just a trim.",
           "Let the light in.",
-          "Sharp and clean."
+          "Sharp and clean.",
+          "A little off the top.",
+          "Like a good barber.",
+          "Clean cut, quick healing."
         ],
         "plant": [
           "Little seeds, big plans.",
           "Grow, baby, grow.",
-          "Welcome to the neighborhood."
+          "Welcome to the neighborhood.",
+          "In you go.",
+          "See you when you come up.",
+          "Cover them like a baby.",
+          "One finger deep, no more.",
+          "Somebody’s dinner, right there."
         ],
         "clear": [
           "Thanks for everything.",
           "Room for something new.",
-          "That is a wrap."
+          "That is a wrap.",
+          "On to the next one.",
+          "You had a good run.",
+          "Roots stay, top goes."
         ],
         "pile": [
           "A leaf pile for the little guys.",
@@ -19313,7 +19351,12 @@
         "done": [
           "That is that.",
           "Nice work!",
-          "I earned a cold drink."
+          "I earned a cold drink.",
+          "Not bad at all.",
+          "Next!",
+          "One thing less to worry about.",
+          "There we go.",
+          "Looks like somebody cares."
         ],
         "pre": [
           "Egg cartons and a windowsill.",
@@ -19436,7 +19479,13 @@
         "pick": [
           "Look at that beauty!",
           "Straight to the kitchen.",
-          "Grown right here on the block."
+          "Grown right here on the block.",
+          "Would you look at that!",
+          "Beats the supermarket.",
+          "One for the basket, one for me.",
+          "Still warm from the sun.",
+          "I grew this. Me!",
+          "That goes straight on the table."
         ],
         "pet_own": [
           "{x}, my sweetheart.",
@@ -19536,7 +19585,12 @@
         "schutt": [
           "One less load.",
           "Hey, this brick is still good.",
-          "There is dirt under here!"
+          "There is dirt under here!",
+          "Somebody’s kitchen wall, once.",
+          "Heavy! Who built this place?",
+          "Brick by brick.",
+          "Look, a doorknob!",
+          "Stack the good ones over there."
         ],
         "schutt_weg": [
           "No more rubble!",
@@ -19585,12 +19639,24 @@
         "nb_gruss": [
           "Hey there! Come on in.",
           "How you doing today?",
-          "Take a look around."
+          "Take a look around.",
+          "Hola! Good to see you.",
+          "Hey, neighbor!",
+          "Stop by any time.",
+          "Come see what is coming up!",
+          "Hi there! Mind the hose.",
+          "Good to see a friendly face.",
+          "You want to smell something good? Come here."
         ],
         "nb_dank": [
           "For you, right from the bed.",
           "Enjoy it!",
-          "Come back soon."
+          "Come back soon.",
+          "There is plenty, take it.",
+          "Tell me how it tastes!",
+          "Buen provecho!",
+          "Picked it just for you.",
+          "Share it with the family."
         ],
         "bombe": [
           "Fly, little seed bomb!",
@@ -19635,72 +19701,118 @@
         "th_gen": [
           "Not a bad spot, this.",
           "One day at a time.",
-          "I like it here."
+          "I like it here.",
+          "Somebody is frying onions.",
+          "Who needs a country house?",
+          "Hear that? Salsa from the third floor.",
+          "A year ago this was nothing.",
+          "There is always one more thing to do.",
+          "I know every brick in here by now.",
+          "My hands smell like tomato leaves."
         ],
         "th_rain": [
           "Free water!",
           "Smells like wet sidewalk.",
-          "The plants needed that."
+          "The plants needed that.",
+          "Listen to it on the barrel.",
+          "Let it pour. I got boots.",
+          "The whole street smells clean."
         ],
         "th_hot": [
           "It is a real scorcher.",
           "You could fry an egg on that sidewalk.",
-          "Where is that hydrant wrench?"
+          "Where is that hydrant wrench?",
+          "Even the pigeons are in the shade.",
+          "Ice. I need ice.",
+          "Everybody is sleeping on the fire escape tonight."
         ],
         "th_cold": [
           "That wind comes right off the river.",
           "Brr. Where is my scarf?",
-          "Too cold to stand around."
+          "Too cold to stand around.",
+          "Two pairs of socks today.",
+          "Soup weather.",
+          "My breath is fogging up."
         ],
         "th_spr": [
           "Spring is here, can you feel it?",
           "Everything wants to grow.",
-          "Time to get my hands dirty."
+          "Time to get my hands dirty.",
+          "First green after all that gray.",
+          "Windows are open again!",
+          "Smell that? That is dirt waking up."
         ],
         "th_sum": [
           "Everybody is out on the stoop.",
           "Listen, the ice cream truck!",
-          "Summer in the city."
+          "Summer in the city.",
+          "Stickball down the block again.",
+          "The evenings go on forever.",
+          "Somebody is playing congas."
         ],
         "th_aut": [
           "Look at those colors.",
           "Sweater weather.",
-          "Pumpkins on every stoop."
+          "Pumpkins on every stoop.",
+          "The light turns gold early now.",
+          "Time to fill the pantry.",
+          "Leaves! Free mulch!"
         ],
         "th_win": [
           "The city gets quiet when it snows.",
           "Steam from every manhole.",
-          "Spring will come."
+          "Spring will come.",
+          "The radiators are clanking again.",
+          "Under the snow, they are only sleeping.",
+          "Good time to plan."
         ],
         "th_cat": [
           "Hey Papito, off duty?",
           "That cat runs this block.",
-          "You after the mice?"
+          "You after the mice?",
+          "Papito, you own the place or what?",
+          "Look who finally showed up.",
+          "Nap time again, huh?"
         ],
         "th_bee": [
           "Busy bees.",
           "How do you find us in here?",
-          "Thanks for the help, little one."
+          "Thanks for the help, little one.",
+          "All the way up here, for one flower!",
+          "Help yourself, hon.",
+          "Best workers in the city."
         ],
         "th_bird": [
           "Morning, robin!",
           "Who is singing up there?",
-          "Pigeons, circling the roof."
+          "Pigeons, circling the roof.",
+          "Sing it, pal.",
+          "Who needs a radio?",
+          "Long trip from the park?"
         ],
         "th_mor": [
           "Good morning, New York.",
           "Coffee, then the garden.",
-          "The city never sleeps, but I did."
+          "The city never sleeps, but I did.",
+          "First one up, for once.",
+          "The milk truck just went by.",
+          "Dew on everything. Nice."
         ],
         "th_eve": [
           "Thanks for the day.",
           "Lights are coming on.",
-          "Nice evening for the fire escape."
+          "Nice evening for the fire escape.",
+          "Sun is going behind the water towers.",
+          "One more round through the beds.",
+          "Somebody is calling the kids in."
         ],
         "th_tall": [
           "Look how tall you got!",
           "Next stop, second floor.",
-          "Up, up, up."
+          "Up, up, up.",
+          "You will be paying rent soon.",
+          "Higher than me already!",
+          "Slow down, skyscraper."
         ],
         "th_wet": [
           "Soaked!",
@@ -19720,7 +19832,10 @@
         "th_watch": [
           "Just looking for a minute.",
           "Best show in town.",
-          "It all grows by itself."
+          "It all grows by itself.",
+          "No hurry.",
+          "Every day a little different.",
+          "I could look at this for hours."
         ],
         "rast_ende": [
           "All right, back to it!",
@@ -20061,7 +20176,13 @@
           "Nothing beats a cold lemonade.",
           "Somebody turn that radio up.",
           "Coffee, light and sweet.",
-          "Listen to this city hum."
+          "Listen to this city hum.",
+          "Shoes off, feet in the dirt.",
+          "Who needs the Hamptons?",
+          "I could hear a pin drop. Well, almost.",
+          "One more sip, then back to it.",
+          "That fire escape is casting a nice shade.",
+          "Right here, right now. That is enough."
         ]
       },
       "feste": [
@@ -21009,7 +21130,31 @@
           "I will take this corner.",
           "This dirt is looking better every week!",
           "My kids want to plant something too.",
-          "Many hands, baby!"
+          "Many hands, baby!",
+          "Mira, look at this worm!",
+          "Con permiso, coming through!",
+          "Pass me that bucket, will you?",
+          "Who has the gloves?",
+          "I only came to look. Now look at me.",
+          "Oy, my back. But it is a good oy.",
+          "Is this a weed? Somebody tell me quick.",
+          "Ándale, one more load!",
+          "My landlord will never believe this.",
+          "I have not touched dirt since I was a kid.",
+          "You dig, I will talk.",
+          "Careful, there is glass in this corner.",
+          "A mechaye, a little fresh air!",
+          "We did this in the old country, too.",
+          "Otra vez with the bricks! Where do they all come from?",
+          "Slow and steady, folks.",
+          "Let me show you how my uncle did it.",
+          "Ten minutes, I said. That was two hours ago.",
+          "Poco a poco, it is turning into something.",
+          "Save the good bricks, we can use those!",
+          "Anybody thirsty? I got a thermos.",
+          "Smells like rain and tomatoes.",
+          "I told my whole building to come.",
+          "Hey, something is coming up here!"
         ]
       },
       "haendler": {
@@ -21019,7 +21164,13 @@
         "say": [
           "Hey, wanna trade?",
           "Take a look, looking is free.",
-          "Got some good seeds today!"
+          "Got some good seeds today!",
+          "No junk here, only treasures.",
+          "For you, neighbor, a good price.",
+          "Barato, barato! Come see!",
+          "Straight off the truck. Do not ask which truck.",
+          "You got beans? I got hoses.",
+          "My feet are killing me. Buy something!"
         ],
         "chr": {
           "skin": 3,
@@ -21093,15 +21244,29 @@
             "gruss": [
               "Hola, mi amor! Looking good down there.",
               "My mother had a garden like this in Ponce.",
-              "Eat something, you are too thin!"
+              "Eat something, you are too thin!",
+              "Ay, qué lindo! Look at all that green.",
+              "Buenos días, mi cielo. Did you eat?",
+              "You need coffee? I got coffee.",
+              "Slow down, the plants are not running away!",
+              "In Ponce we had a mango tree right by the door.",
+              "Talk to them. Mine on the fire escape listen to everything.",
+              "Who taught you that? Muy bien!",
+              "Wear a hat, mi amor. That sun does not play.",
+              "Con calma. A garden is like rice, do not rush it."
             ],
             "wunsch": [
               "Ay, what I would give for a good sofrito tonight.",
-              "You got something fresh for my pot, mi amor?"
+              "You got something fresh for my pot, mi amor?",
+              "Smell that? That is my pot, waiting for your garden.",
+              "Mira, just a handful. For the beans."
             ],
             "danke": [
               "Ay, bendito! Now that is a pepper!",
-              "You come up later, I save you a plate."
+              "You come up later, I save you a plate.",
+              "Dios te bendiga, mi amor!",
+              "Now that is going to smell up the whole building!",
+              "Qué rico! You made an old lady very happy."
             ]
           },
           "chr": {
@@ -21152,15 +21317,29 @@
             "gruss": [
               "Afternoon. That soil needs more manure.",
               "Back home we planted by the moon.",
-              "You keep at it now, hear?"
+              "You keep at it now, hear?",
+              "Morning. Ground feels about right today.",
+              "That is honest work you are doing there.",
+              "My daddy could tell rain by his knee. So can I.",
+              "Do not fight the weeds. Just outlast them.",
+              "Well now, look what the good Lord is growing.",
+              "I plowed behind a mule, you know. Named Bessie.",
+              "City dirt. But dirt is dirt, if you treat it right.",
+              "Keep your hoe sharp and your temper cool.",
+              "You got time? I got a story about a bean."
             ],
             "wunsch": [
               "Been a long time since I had greens from a garden.",
-              "A mess of beans would do me fine."
+              "A mess of beans would do me fine.",
+              "Nothing in that store tastes like anything.",
+              "If you got a little extra, you know where I sit."
             ],
             "danke": [
               "Well, I will be. Tastes like home.",
-              "Much obliged. I will bring my shovel."
+              "Much obliged. I will bring my shovel.",
+              "Lord have mercy, that is good.",
+              "Now you are feeding people. That is the whole point.",
+              "My mama would have liked you."
             ]
           },
           "chr": {
@@ -21211,15 +21390,29 @@
             "gruss": [
               "Right on! This block needed some green.",
               "I am telling everybody about this place.",
-              "You know this whole lot was a dump last year?"
+              "You know this whole lot was a dump last year?",
+              "Hey, neighbor! I mean it, this is beautiful.",
+              "I have class at seven, but I had to stop by.",
+              "Did you hear? They want to start one on Avenue C.",
+              "I found you a book on compost. It is overdue, too.",
+              "Power to the peas!",
+              "My professor does not believe me. I will bring him.",
+              "That sign needs another coat of paint. I am on it.",
+              "If the city calls, you send them to me.",
+              "Outta sight! You did that since last week?"
             ],
             "wunsch": [
               "Save me something for a salad, will you?",
-              "I got a lunch box and nothing to put in it."
+              "I got a lunch box and nothing to put in it.",
+              "Two hours of sociology on an empty stomach. Help!",
+              "What is ripe? I am not picky, I am a student."
             ],
             "danke": [
               "Far out! Fresh from Houston Street.",
-              "You are beautiful. See you Saturday!"
+              "You are beautiful. See you Saturday!",
+              "Dig it! Dinner and a show.",
+              "I am going to write a paper about this.",
+              "Solid. I owe you one."
             ]
           },
           "chr": {
@@ -21270,15 +21463,29 @@
             "gruss": [
               "Hey! Can I dig something?",
               "Is that a real worm? Cool!",
-              "Mira, my bike has a new seat!"
+              "Mira, my bike has a new seat!",
+              "Oye! Watch this, no hands!",
+              "I saw a rat this big! For real!",
+              "Can I name that one? Please?",
+              "My mom says hi. And do I have to go home yet?",
+              "Is that a weed or a plant? How do you know?",
+              "I know a lot with a whole bathtub in it. You want it?",
+              "Betcha I can carry more bricks than you.",
+              "What happens if you plant a penny?",
+              "Do worms got a front and a back?"
             ],
             "wunsch": [
               "You got any of the red ones?",
-              "I am so hungry I could eat a vegetable."
+              "I am so hungry I could eat a vegetable.",
+              "What is that? Can you eat it? Can I?",
+              "I did all my homework. Almost. You got a snack?"
             ],
             "danke": [
               "Wow, thanks! It is still warm from the sun!",
-              "I found you some bricks!"
+              "I found you some bricks!",
+              "Mira, mami! I got it from the garden!",
+              "Cool! I am not sharing with my sister.",
+              "That is better than candy. Do not tell nobody I said that."
             ]
           },
           "chr": {
@@ -21326,15 +21533,29 @@
             "gruss": [
               "Good morning! Those plants are a little too close together.",
               "Water early in the morning, not at noon.",
-              "Your beds are looking really good this week."
+              "Your beds are looking really good this week.",
+              "Jou san! Good morning!",
+              "Ho leng! Very pretty today.",
+              "You have eaten yet? Good, good.",
+              "Turn the pots. The sun only comes from one side here.",
+              "Save your eggshells for me, please.",
+              "I had a long day at the shop. It is nice to look at green.",
+              "Scallions grow again if you leave the root. Free food!",
+              "Small garden, many hands. That is good luck.",
+              "Too much water. The leaves are telling you."
             ],
             "wunsch": [
               "Are those cucumbers almost ready? I could use one.",
-              "I would love some fresh greens for tonight’s soup."
+              "I would love some fresh greens for tonight’s soup.",
+              "I have the ginger and the broth already. Only the green is missing.",
+              "If you thin out the small ones, do not throw them away!"
             ],
             "danke": [
               "Thank you, these are wonderfully fresh.",
-              "Next time I will bring down a pot of soup for you."
+              "Next time I will bring down a pot of soup for you.",
+              "M goi! Thank you very much.",
+              "My son ate two bowls. He never eats two bowls.",
+              "Ho sik! Delicious."
             ]
           },
           "chr": {
@@ -21978,14 +22199,32 @@
           "I will bring the dish back tomorrow.",
           "You need a hand with that garden?",
           "Better than the diner, I swear.",
-          "Can I take one for my neighbor?"
+          "Can I take one for my neighbor?",
+          "Gracias, neighbor! God bless.",
+          "Mmm. What is in this?",
+          "Smacznego, everybody!",
+          "A plate for me, a plate for my mother upstairs.",
+          "Es geshmak! That is Yiddish for more, please.",
+          "I walked ten blocks for this.",
+          "Qué rico! Who do I thank?",
+          "My kid ate a vegetable. My kid!",
+          "Same time tomorrow?",
+          "You should charge for this. No, do not charge for this.",
+          "I brought my own fork.",
+          "Ho sik! Very good."
         ],
         "decken": [
           "Come and get it!",
           "Dinner is on the garden.",
           "Take a plate, there is plenty.",
           "Fresh from the lot!",
-          "Eat while it is hot, folks."
+          "Eat while it is hot, folks.",
+          "A comer, everybody!",
+          "Table is full, come and help me out!",
+          "Ess, ess! There is more where that came from.",
+          "No money, no line, just eat.",
+          "Bring your own bowl, neighbors!",
+          "Picked this morning, cooked this minute."
         ]
       },
       "passanten": [
@@ -21998,7 +22237,39 @@
         "Some weather, huh?",
         "Can you dig it?",
         "My grandmother grew those.",
-        "Keep on keeping on!"
+        "Keep on keeping on!",
+        "Qué bonito, just like the campo!",
+        "Is this a park now?",
+        "Mazel tov on the garden!",
+        "Buenas! What is that one called?",
+        "Excuse me, is this the way to Houston?",
+        "You do this for free? No kidding.",
+        "There was a building here. I remember it.",
+        "Dzień dobry! Very nice, very nice.",
+        "I am late, but this I have to see.",
+        "Oye, you need a hand some time?",
+        "My window looks right at you. Thank you.",
+        "Somebody finally did something.",
+        "Hey, green thumb!",
+        "Nu, so when do we eat?",
+        "That sure beats the rubble.",
+        "Do the pigeons leave you alone?",
+        "Shalom, neighbor!",
+        "Far out, man. Far out.",
+        "You got a permit for that? Just kidding.",
+        "Smells better than the subway.",
+        "My cousin in Jersey has a garden. Yours is nicer.",
+        "Ay, those colors!",
+        "What do you do with it all?",
+        "Good for you. I mean it.",
+        "Dobryi den! We had one just like it back home.",
+        "Two sugars, no milk. Sorry, talking to my friend.",
+        "I walk home this way now, just to look.",
+        "Groovy!",
+        "Nice fence. Nicer behind it.",
+        "Careful, or I will move in!",
+        "Hola, hola! Beautiful day.",
+        "Can you grow bagels, too?"
       ],
       "altboden": {
         "ertrag": 0.7,

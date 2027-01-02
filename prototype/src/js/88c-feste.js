@@ -18,7 +18,7 @@ const festTag = (d) => {
   if (st.tut != null || !FESTE.length) return; const f = FESTE.find((q) => festD(q) === d);
   if (festVorher && d !== festVorher.d) { if (st.speed === 0.05 && !eveOn && !dlg.open) setSpeed(festVorher.sp); festVorher = null; }
   const schnell = st.speed >= 0.5, v = festNaechst(d);
-  if (!f) { if (v.n === FESTVOR && !schnell) { toast('In vier Tagen: ' + festN(v.f) + '.', () => naturBuch('kalender'), 'Kalender', 7000); if (isCozy()) say(v.f.vor || wahl(REG.say && REG.say.festVor) || v.f.say, 3600); } return; }
+  if (!f) { if (v.n === FESTVOR && !schnell) { toast('In vier Tagen: ' + festN(v.f) + '.', () => naturBuch('kalender'), 'Kalender', 7000); if (isCozy()) say(v.f.vor || satz(REG.say && REG.say.festVor) || v.f.say, 3600); } return; }
   if (schnell && !(f.gross && st.festRuh !== false)) { festBrief(f); return; }
   if (schnell) { const sp = czSkip ? czSkip.sp0 : st.speed; if (czSkip) czSkipStop(); else if (sp >= 0.5) festVorher = { d, sp }; setSpeed(0.05); }
   if (isCozy()) say(f.say, 3600);

@@ -59,7 +59,7 @@ const tafelFuell = (ziel) => {
 };
 const tischSelbst = () => {
   const neu = tafelFuell(2 * tischLeute(today())), G = TISCHG[GARD.tisch.s + 1]; if (GARD.tisch.h > (G ? G.h : 0)) CMD.hand(HAND.karren[2]() ? 'karren' : HAND.beete[2]() ? 'beete' : 'mat'); if (neu) tischGeste(); };
-const tischGeste = () => { if (isCozy()) figDo(tischOrt(), 'basket', wahl(REG.tisch.decken), heart); };
+const tischGeste = () => { if (isCozy()) figDo(tischOrt(), 'basket', satz(REG.tisch.decken), heart); };
 const tischTun = () => { if (selbst) tischSelbst(); else tischDialog(); };
 // ---- Fenster ----
 const TISCHT = () => { const n = blockStufe(), S = REG.tisch.stufen, E = S[Math.min(S.length - 1, S.findIndex((e) => tellerJahr() < e[0]) < 0 ? S.length - 1 : S.findIndex((e) => tellerJahr() < e[0]))], von = S[S.indexOf(E) - 1] ? S[S.indexOf(E) - 1][0] : 0, j = tellerJahr(), voll = j >= S[S.length - 1][0];

@@ -147,7 +147,7 @@ const stoopTick = (t) => {
   }
   if (t > STOOP.rufT && STOOP.L.some((s) => s.da && s.m.visible)) {
     const da = STOOP.L.filter((s) => s.da && s.m.visible), s = da[Math.floor(Math.random() * da.length)];
-    if (s) { const w = nbWunsch(); ruf(s.m, wahl(w && w.q === s.nb ? s.nb.say.wunsch : nbErinnert(s.nb) || s.nb.say.gruss), 4200); }
+    if (s) { const w = nbWunsch(); ruf(s.m, satz(w && w.q === s.nb ? s.nb.say.wunsch : nbErinnert(s.nb) || s.nb.say.gruss), 4200); }
     STOOP.rufT = t + 18000 + Math.random() * 14000;
   }
 };
@@ -199,7 +199,7 @@ const zaunGastTick = (t) => {
   ZAUNGAST.m.userData.w = h * CW / CH; ZAUNGAST.m.userData.h = h; ZAUNGAST.m.userData.face = flip;
   showFlat(ZAUNGAST.m, ort.x, 0, ort.z, tex);
   if (t > ZAUNGAST.rufT && ZAUNGAST.m.visible) {
-    ruf(ZAUNGAST.m, wahl(isWunsch ? nb.say.wunsch : nbErinnert(nb) || nb.say.gruss), 4200);
+    ruf(ZAUNGAST.m, satz(isWunsch ? nb.say.wunsch : nbErinnert(nb) || nb.say.gruss), 4200);
     ZAUNGAST.rufT = t + (isWunsch ? 22000 : 28000) + Math.random() * 14000;
   }
 };

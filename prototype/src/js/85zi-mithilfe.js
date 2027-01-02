@@ -32,7 +32,7 @@ const mithNeu = (t) => {
   H.p = { tex: {}, nb, bas: nb ? nbChr(nb) : passantChr(Math.random), tag: -1 }; H.gr = nb ? (nb.klein ? 0.76 : 0.98) : Math.random() < 0.2 ? 0.74 : 0.94 + Math.random() * 0.1;
   buildGrid(); const q = gPos(nearestFree(...A[A.length - 1])); Object.assign(H, { x: q[0], z: q[1], walk: 0, dir: 0, n: 3 + Math.floor(Math.random() * 3), war: '', ruf: t + 4000 + Math.random() * 20000 }); mithWeiter(H); H.P.unshift(...A); [H.x, H.z] = A[0];
 };
-const mithRuf = (H) => ruf(H.m, wahl(H.p.nb ? H.p.nb.say.gruss : REG.besuch.say), 4200);
+const mithRuf = (H) => ruf(H.m, satz(H.p.nb ? H.p.nb.say.gruss : REG.besuch.say), 4200);
 const mithTick = (t, dt) => {
   if (!REG.besuch.helfer) return; const an = !st.roots && eveL < 0.1 && isCozy() && st.tut == null && st.lvl === 'garden' && !REDUCE && !festHeute() && !festTafel(); if (!an) { MITHELFER.forEach((H) => H.st && mithWeg(H)); return; }
   const d = Math.floor(st.day), soll = BEDS.length && !(wxNow && wxNow.rain > 0.6) ? mithSoll(d) : 0, da = MITHELFER.filter((H) => H.st);

@@ -62,7 +62,7 @@ const haendlerTick = (t) => {
   if (!H.m) { H.m = mkFlat(1, 1); const T = bauTeile(hdG); HDBILD[REG.haendler.bild](T, hdG); T.fertig(); H.rufT = t + 2500; H.p = { tex: {}, bas: nbChr(REG.haendler) }; }
   const tag = tagNr(st.year, st.day); if (H.tag !== tag) { H.tag = tag; Object.values(H.p.tex).forEach((x) => x.dispose()); H.p.tex = {}; H.p.ch = passantKleid(Object.assign(H.p, { bas: H.p.bas })); }
   const [x, z, gx, gz] = haendlerOrt(); H.x = x; H.z = z; if (!W) hdG.position.set(gx, terraceY(gx, gz), gz); else if (!hdFahr(t, da)) { H.m.visible = false; H.rufT = t + 1200; return; } const cd = camDir(st.az, st.el), h = CHRH * 0.98; H.m.userData.w = h * CW / CH; H.m.userData.h = h; H.m.userData.face = (LAWN.x - x) * cd.z - (LAWN.z - z) * cd.x > 0 ? 1 : -1;
-  showFlat(H.m, x, terraceY(x, z), z, passantTex(H.p, 'idle', Math.floor(t / 520) % 2, 'q')); if (t > H.rufT) { ruf(H.m, wahl(REG.haendler.say), 4200); H.rufT = t + 16000 + Math.random() * 12000; }
+  showFlat(H.m, x, terraceY(x, z), z, passantTex(H.p, 'idle', Math.floor(t / 520) % 2, 'q')); if (t > H.rufT) { ruf(H.m, satz(REG.haendler.say), 4200); H.rufT = t + 16000 + Math.random() * 12000; }
 };
 const haendlerZu = () => { const [x, z] = haendlerOrt(), T = torWeg(), a = nearestFree(x, z); return T ? { x: T[0][0], z: T[0][1], look: { x, z } } : a < 0 ? null : { x: gPos(a)[0], z: gPos(a)[1], look: { x, z } }; };
 const haendlerDialog = () => {
@@ -99,7 +99,7 @@ const ggTick = (t, dt) => {
   const G = GARTENGAST; if (!G.st) { const e = ereigAn('besuch'); if (!e || t < G.next || st.roots || eveL > 0.1 || !isCozy() || st.lvl !== 'garden' || REDUCE || (wxNow && wxNow.rain > 0.6)) return; if (!ggStart(e, t)) { G.next = t + 8000; } return; }
   if (st.roots || eveL > 0.1 || !nbVon(G.p.nb.id)) { ggWeg(); return; } let geht = G.st === 'geh';
   if (!geht && t > G.halt) { G.st = 'geh'; geht = true; }
-  if (geht && st.speed < 1) { const q = gastGeh(G, 0.75 * dt); if (q) { G.st = 'schau'; G.halt = t + 6500; G.dir = Math.atan2(q.x - G.x, q.z - G.z); ruf(G.m, wahl(nbErinnert(G.p.nb) ? [nbErinnert(G.p.nb)] : G.p.nb.say.gruss), 4600); } }
+  if (geht && st.speed < 1) { const q = gastGeh(G, 0.75 * dt); if (q) { G.st = 'schau'; G.halt = t + 6500; G.dir = Math.atan2(q.x - G.x, q.z - G.z); ruf(G.m, satz(nbErinnert(G.p.nb) || G.p.nb.say.gruss), 4600); } }
   if (!G.P.length && G.st === 'geh') { if (st.ereig && st.ereig.id === 'besuch') st.ereig.f = 1; ggWeg(); save(); return; }
   gastBild(G, t, geht ? 'walk' : 'idle', G.p.nb.klein ? 0.76 : 0.98);
 };

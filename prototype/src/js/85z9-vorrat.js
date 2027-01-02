@@ -18,7 +18,7 @@ const vorratTasks = (d) => {
 };
 const vorratTun = (t) => {
   const d = today(); if (t.act === 'platz') { const p = platzWunsch(d); if (p && CMD.platz(p)) { figDo(shedVorn(), 'kneel', sayV('build_go'), heart); if (!selbst) toast(REG.vorrat.platz[p][0] + ': Morgen geht es los.'); renderPanel(); } return; }
-  if (!selbst) { haltDialog(); return; } const s = vorratKann(d)[0]; if (s && CMD.trocknen(s.id)) { figDo(shedVorn(), 'basket', wahl(REG.vorrat.say), heart); renderPanel(); }
+  if (!selbst) { haltDialog(); return; } const s = vorratKann(d)[0]; if (s && CMD.trocknen(s.id)) { figDo(shedVorn(), 'basket', satz(REG.vorrat.say), heart); renderPanel(); }
 };
 // ---- Maß und Fensterteile ----
 const vorratMass = () => {

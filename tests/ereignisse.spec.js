@@ -59,6 +59,12 @@ test('Gemeinschaftsgarten: Leute kommen durchs Tor, arbeiten an freien Stellen u
   expect(o.tag).toBeGreaterThan(0); expect(o.max).toBe(o.soll); expect(o.start).toBeLessThan(0.3); expect(o.arbeit).toBeGreaterThan(1); expect(o.blockiert).toBe(0); expect(o.doppelt).toBe(0); expect(o.regen).toBe(0);
   REGIONEN.filter((k) => k !== 'nyc').forEach((region) => expect(E(rechner({ region }), 'return mithSoll(200)'), region).toBe(0));
 });
+test('Sprüche: kein Satz kommt wieder, bevor die halbe Liste dran war, und jeder kommt dran; New York hat reichlich', () => {
+  const o = E(rechner({ region: 'nyc' }), `const P = (L) => { const z = {}; let eng = 1e9; for (let i = 0; i < 40 * L.length; i++) { const s = satz(L); if (s in z) eng = Math.min(eng, i - z[s]); z[s] = i; } return [L.length, eng, Object.keys(z).length, new Set(L).size]; };
+    return { L: [REG.passanten, REG.besuch.say, REG.tisch.say, REG.say.water, ...REG.nachbarn.flatMap((q) => Object.values(q.say))].map(P), gruss: Math.min(...REG.nachbarn.map((q) => q.say.gruss.length)), leute: REG.passanten.length, hilfe: REG.besuch.say.length, leer: satz([]), name: sayV('pet_own', 'Papito') };`);
+  o.L.forEach(([n, eng, kam, versch]) => { expect(eng).toBeGreaterThanOrEqual(Math.floor(n / 2)); expect(kam).toBe(n); expect(versch).toBe(n); });
+  expect(o.gruss).toBeGreaterThanOrEqual(12); expect(o.leute).toBeGreaterThanOrEqual(40); expect(o.hilfe).toBeGreaterThanOrEqual(30); expect(o.leer).toBe(''); expect(o.name).toContain('Papito');
+});
 test('Nachbarn am Zaun: an freien Tagen steht niemand da, an Besuchstagen schon', async ({ page }) => {
   await mitE(page); await inRegion(page, 'sued'); await openCozy(page, { startgarten: true, blatt: false }); const z = (x) => page.evaluate((q) => window.__E(q), x);
   await z("st.speed = 0; st.hour = 12; st.nb = {}; st.ereig = null; 0");

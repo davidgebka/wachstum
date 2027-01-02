@@ -2,7 +2,7 @@
 const mTxt = (m) => (Math.round(m * 10) / 10).toString().replace('.', ',') + ' m';
 CMD.steine = (d = today()) => { if (!mauernAn() || steinNein(d)) return false; const M = mauerV(); M.s = +Math.min(STEINVOLL, M.s + STEINFUHRE).toFixed(1); M.c = tagNr(st.year, d); save(); return true; };
 const mauerOrt = () => ({ x: 1.2, z: -0.2 - GARD.lawn.d / 2 + 0.7, look: { x: 1.2, z: -0.2 - GARD.lawn.d / 2 } });
-const mauerGeste = (pose, L) => { if (isCozy()) figDo(mauerOrt(), pose, wahl(L), heart); };
+const mauerGeste = (pose, L) => { if (isCozy()) figDo(mauerOrt(), pose, satz(L), heart); };
 // ---- Arbeitstag ----
 const mauerTag = (d) => {
   const M = mauerV(); if (!samstag(d) && !M.auf) return; if (WX.rain[dI(d)] > MAUERREGEN) { M.auf = 1; return; } M.auf = 0;

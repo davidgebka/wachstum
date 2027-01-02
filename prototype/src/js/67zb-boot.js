@@ -46,5 +46,5 @@ const besuchTick = (t) => {
   const e = t - B.t0, S = kanalPlan().streifen[1], z1 = S.z1 + 0.6, z0 = S.z0 + 1, hin = 7000, w = (v) => { const k = Math.max(0, Math.min(1, v)); return k * k * (3 - 2 * k); }, k = e < hin ? w(e / hin) : e < B.ms - hin ? 1 : w((B.ms - e) / hin);
   if (e > B.ms || st.roots) { besuchWeg(); return; } const z = z1 + (z0 - z1) * k, g = Math.min(1, k * 8 + 0.02), y = -KANT - 0.06 + 0.012 * Math.sin(t / 870); B.G.visible = true; B.G.position.set(x, y, z); B.G.rotation.y = Math.PI / 2; B.G.scale.setScalar(g);
   const faehrt = k < 1, tx = passantTex(B.p, faehrt ? 'rake' : 'idle', Math.floor(t / (faehrt ? 420 : 520)) % (faehrt ? 4 : 2), 'q'), h = CHRH * (B.p.nb.klein ? 0.78 : 0.98) * g; B.m.userData.w = h * CW / CH; B.m.userData.h = h; B.m.userData.face = 1; showFlat(B.m, x, y + 0.13, z + 0.25, tx); B.m.visible = g > 0.5;
-  if (!faehrt && !B.gruss) { B.gruss = true; const u = nbWunsch(); ruf(B.m, wahl(u && u.q === B.p.nb ? B.p.nb.say.wunsch : B.p.nb.say.gruss)); }
+  if (!faehrt && !B.gruss) { B.gruss = true; const u = nbWunsch(); ruf(B.m, satz(u && u.q === B.p.nb ? B.p.nb.say.wunsch : B.p.nb.say.gruss)); }
 };
