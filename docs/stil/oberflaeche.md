@@ -1,6 +1,16 @@
 # Oberfläche: Rollen und Maße
 
-Regeln in `prototype/src/shell.html` nennen **Aufgaben und Namen**, nie Farbwerte oder eigene Größen. Die Farbe einer Aufgabe kommt aus der Palette der Region: Rot ist nicht überall Rot. `tests/check-regions.js` meldet feste Farbwerte, unbekannte Variablen, eigene Größen, Ecken und Schriftstärken.
+Regeln in `prototype/src/css/` nennen **Aufgaben und Namen**, nie Farbwerte oder eigene Größen. Die Farbe einer Aufgabe kommt aus der Palette der Region: Rot ist nicht überall Rot. `tests/check-regions.js` meldet feste Farbwerte, unbekannte Variablen, eigene Größen, Ecken und Schriftstärken.
+
+## Wo eine Regel steht (seit `v0.176`)
+
+`prototype/src/css/` hat eine Datei je Bereich und darin einen Abschnitt je Bauteil (`/* Beetschild: … */`). `build.py` fügt die Dateien nach Namen zusammen.
+
+- Alles zu einem Bauteil steht in seinem Abschnitt: zuerst, was immer gilt, dahinter jede Bedingung (`@media`) genau einmal. Eine Regel je Zeile, kein Selektor zweimal.
+- Später gewinnt: `00`–`21` gelten für alle, `30`–`55` sind die Bauteile, `60-zustand.css` liegt über allem (Maus, Finger, Tastatur, Hervorhebung, und Listen, was in welchem Modus verschwindet).
+- Bedingungen kommen aus der Liste in `check-regions.js`. Die beiden üblichen: **schmal** `(max-width:820px) and (max-aspect-ratio:5/4)`, **breit** `(min-width:821px),(min-aspect-ratio:5/4)`.
+
+`check-regions.js` (Styling) prüft das alles.
 
 ## Rollen
 
@@ -75,7 +85,7 @@ Schriftstärken: 400, 600, 800. Ausnahmen sind nur der Druck, Schrift in gezeich
 - Handy und Rechner haben dieselbe Oberfläche (seit `v0.81`): fünf Zeichen unten, darüber eine kurze Karte (`#kurz`), alles Weitere im Blatt. Neues wird einmal gebaut und nur anders gelegt:
   - **schmal** (`max-width:820px` und hochkant, `schmal`/`mq` im Code): Das Blatt kommt von unten und hat einen Griff.
   - **breit** (Rechner, Tablet, Handy quer): Die Zeichen stehen in einer kurzen Leiste unten in der Mitte, das Blatt schwebt rechts und schließt mit ×, Esc oder einem zweiten Klick. Der Garten rückt zur Seite (`vp.s`), Meldungen und die Figur sprechen oben in der Mitte.
-- Neue Regeln für das Handy gelten ohne Media-Query auch am Rechner. In die beiden Blöcke am Ende von `shell.html` gehört nur, was wirklich anders liegt.
+- Neue Regeln für das Handy gelten ohne Media-Query auch am Rechner. Unter eine Bedingung gehört nur, was wirklich anders liegt.
 
 ## Zeichen (seit `v0.174`)
 

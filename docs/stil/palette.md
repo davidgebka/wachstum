@@ -15,7 +15,7 @@
 
 ## Regeln
 - Code und Pakete schreiben `TOPF.holz`, nie den Wert. `tests/check-regions.js` nennt Datei und Zeile, wenn doch einer drinsteht.
-- Auch das CSS und das Ladebild in `shell.html` schreiben `TOPF.holz`; `build.py` setzt den Wert ein. Durchsichtig: `color-mix(in srgb,TOPF.tinte 45%,transparent)`. Im Programm: `STYLE.aufl('@K/0.45')`.
+- Auch das CSS (`src/css/`) und das Ladebild in `shell.html` schreiben `TOPF.holz`; `build.py` setzt den Wert ein. Durchsichtig: `color-mix(in srgb,TOPF.tinte 45%,transparent)`. Im Programm: `STYLE.aufl('@K/0.45')`.
 - Farben in Bildchen und Balken der Oberfläche stehen beim Zweck in `00j-stil-ui.js` (`UIC.sonneIcon`).
 - Eigene Tabellen dürfen Werte haben: die Grundpalette `00i`, die Paletten zum Ausprobieren `00l` und die Tierbilder `00o`. Sie laufen im Spiel über `palSnap`.
 - Neue Farbe: in `TOPF` eintragen, in `TOPF_ERSATZ` eine Reihe dafür angeben, dann in `farben.liste` der Region nennen.

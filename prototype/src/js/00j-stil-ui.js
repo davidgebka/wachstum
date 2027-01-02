@@ -1,6 +1,6 @@
 // ---------- Oberfläche: Farben, die in JS-Zeichenketten stehen ----------
 // Bildchen, Balken und Gesichter der Oberfläche nennen ihre Farbe beim Zweck; hier steht, welcher Farbtopf-Name dahinter liegt. 15c-oberflaeche.js zieht sie
-// auf die Palette der Region und hält Dunkles auf den Karten lesbar. Das CSS der Seite steht in shell.html.
+// auf die Palette der Region und hält Dunkles auf den Karten lesbar. Das CSS der Seite steht in src/css.
 STYLE.stil.ui = {
   weiss: '@Weiss', // Schrift und Zeichen auf farbigem Grund
   // Bildchen: Gras, Blüte, Baum

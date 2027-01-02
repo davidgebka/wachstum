@@ -25,6 +25,6 @@ Es gibt sechs Gärten: Süddeutschland, Ligurien, Tōhoku, Südisland, New York 
 
 | Ordner | Inhalt |
 |---|---|
-| `prototype/src/` | Das Spiel: `shell.html` (Seite und Stile), `js/` (Module, nach Namen sortiert zusammengefügt). `python3 prototype/build.py` baut daraus `index.html`, `artifact.html` und `sw.js` |
+| `prototype/src/` | Das Spiel: `shell.html` (Seite), `css/` (Stile, ein Abschnitt je Bauteil), `js/` (Module, nach Namen sortiert zusammengefügt). `python3 prototype/build.py` baut daraus `index.html`, `artifact.html` und `sw.js` |
 | `tests/` | [Tests](tests/README.md) und Prüfung der Regionen |
 | `tools/` | Regionen-Datenbank mit [Inspektor](tools/region-inspector.html), Schema, Palette; `figuren/` setzt Bildentwürfe in Figuren und Tiere um |

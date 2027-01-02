@@ -1,0 +1,58 @@
+/* Was über allen Bauteilen steht: Maus, Finger, Tastatur, Hervorhebung, Verstecktes */
+
+/* Maus: Knöpfe antworten beim Darüberfahren */
+@media (hover:hover){
+ button:not(:disabled):not(.gesperrt):not(.czGo):not(.bedLbl):hover,.chip:hover,.bookCard:hover,.bedRow:hover{background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent) 0 0)}
+}
+
+/* Finger: Tippziele mindestens 44 px, auch quer und am Tablet */
+@media (pointer:coarse){
+ .sideTabs button,.tempo button,.seg button,.chip,.czGo,.czBig,.czBack .btn,.btn,.mini,.omB,.chipb,#backG,#objMenu button,#coach button,#placeBar button,#brushBar button{min-height:44px}
+ #infoBtn,.czWhy,.ssX,.dlgX,.omX{width:44px;height:44px}
+ aside,#kurz,#klapp>div{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--flaeche-fest)}
+}
+
+/* Tastatur: der Papierschnitt bleibt, die Fläche wechselt die Farbe */
+svg:focus-visible{outline:none;background-color:color-mix(in srgb,var(--fokus) 18%,transparent)}
+:is(button,a,input,select,textarea,summary,[tabindex="0"]:not([role="region"])):focus-visible{outline:none;background-color:color-mix(in srgb,var(--fokus) 26%,var(--panel))}
+.dlgX:focus-visible,.omX:focus-visible,.ssX:focus-visible,.ztX:focus-visible,.wkPopX:focus-visible,#sheetTog:focus-visible,#weltBtn:focus-visible,#suchBtn:focus-visible,#modeBtn:focus-visible,#modeSplit:focus-within,.chip:focus-visible,.btn:not(.leise):focus-visible,.nbTabs button:focus-visible{outline:none;box-shadow:none;background-color:color-mix(in srgb,var(--fokus) 28%,var(--knopf))}
+#suIn:focus-visible,#bauSuch:focus-visible,.chrRow input:focus-visible,.bauSuch input:focus-visible{outline:none;box-shadow:none;background-color:var(--soft)}
+
+/* Gewählt */
+:where(.dsPalBtn,.chrOpts .th,.tourF button,.pondKinds button)[aria-pressed=true]{outline:none;background:color-mix(in srgb,var(--wahl) 24%,var(--panel));border:0!important;border-radius:0!important}
+
+/* Hervorhebung: der Knopf, auf den Tutorial und Aufgaben zeigen */
+.kennZeig,body .kennZeig,body #objMenu .kennZeig,body #app .kennZeig,body dialog .kennZeig{outline:none;background-color:color-mix(in srgb,var(--fokus) 32%,var(--panel));background-image:none}
+
+/* Gesperrt */
+.gesperrt,.czCard:has(.czGo.gesperrt),body.guiding .czKopf:not(:has(~ .czCard .czGo:not(.gesperrt))){display:none!important}
+[data-halt][aria-disabled=true]{opacity:.5}
+
+/* Was wann verschwindet: nur Listen über mehrere Bauteile. menue: Menü am Ding offen, platzwahl: ein Platz wird gesucht, beetwahl: ein Beet, guiding: Tutorial, watch: Zuschauen, .eve: Abendstunde, laedt: Reisekarte */
+body.cozy .chips,body.cozy #badge,body.cozy #cubeBox,body.cozy #strip,body.cozy #legBar,body.cozy #sunBar,body.cozy .wheelRow,body.cozy .timeFoot,body.cozy .hot{display:none!important}
+body.cozy.guiding #czNav>:not(#infoBtn,#suchBtn),body.guiding:not(.gwetter) #dateLine,body.guiding #title{display:none}
+aside[data-tab=plant] #secTime,aside[data-tab=time] #secPlant{display:none}
+body.sheetOn #zentr,body.sheetOn #schnell{display:none!important}
+:is(#dlg,#secPlant) .tourPick button[hidden],:is(#dlg,#secPlant) section[hidden]{display:none!important}
+body:not(.cozy) aside:not([data-tab=zeit]) .wheelRow,body:not(.cozy) aside:not([data-tab=zeit]) .timeFoot{display:none!important}
+body.cozy.imBeet:not(.guiding) .czBack [data-act=garden],body.cozy.imBeet .top #title{display:none}
+body.platzwahl aside,body.platzwahl #coach,body.platzwahl .blase,body.platzwahl .bedLbl{display:none!important}
+body.menue #zentr,body.menue .blase,body.menue #away,body.platzwahl #zentr{display:none!important}
+body.beetwahl :is(#coach,#zentr,#figPfeil),body.beetwahl .blase{display:none!important}
+html.laedt #app .top,html.laedt #czNav,html.laedt #czNav2,html.laedt .chips,html.laedt aside{visibility:hidden}
+@media (max-width:380px){
+ #weltBtn .pf,.dW{display:none}
+}
+@media print{
+ body.printing #app,body.printing dialog,body.printing #toast,body.printing #tour{display:none!important}
+}
+
+/* Wenig Durchsicht, wenig Bewegung */
+body.ruhig *,body.ruhig *::before,body.ruhig *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+body.cbPat .meter i u,body.cbPat .tankbar i{background-image:repeating-linear-gradient(45deg,transparent,transparent 4px,color-mix(in srgb,TOPF.papier 35%,transparent) 4px,color-mix(in srgb,TOPF.papier 35%,transparent) 7px)}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media (prefers-reduced-transparency:reduce){
+ :root{--flaeche:var(--panel)}
+}

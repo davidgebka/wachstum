@@ -1,0 +1,16 @@
+/* Druck */
+
+/* Druck */
+#print{display:none}
+@media print{
+ body.printing #print{display:block;font:11pt/1.4 Manrope,system-ui,sans-serif}
+ #print h1{font-size:18pt;margin:0 0 4pt}
+ #print h2{font-size:13pt;margin:14pt 0 4pt;break-after:avoid}
+ #print h3{font-size:11pt;margin:8pt 0 2pt}
+ #print small{font-weight:400;color:TOPF.kohle}
+ #print table{border-collapse:collapse;margin:4pt 0;break-inside:avoid}
+ #print table.pg td{width:15mm;height:11mm;border:1px solid TOPF.schiefer;font-size:6.5pt;text-align:center;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #print table.pl{width:100%}
+ #print table.pl th,#print table.pl td{border-bottom:1px solid TOPF.sand;padding:2pt 5pt;text-align:left;font-size:9.5pt}
+ #print ul{margin:0;padding-left:16pt}
+}

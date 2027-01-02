@@ -10,6 +10,7 @@ const schema = require('../tools/region-schema');
 const ROOT = path.resolve(__dirname, '..');
 const JS_DIR = path.join(ROOT, 'prototype', 'src', 'js');
 const read = (f) => fs.readFileSync(path.join(JS_DIR, f), 'utf8');
+const CSS_DIR = path.join(ROOT, 'prototype', 'src', 'css'), cssDateien = fs.readdirSync(CSS_DIR).filter((x) => x.endsWith('.css')).sort().map((f) => [f, fs.readFileSync(path.join(CSS_DIR, f), 'utf8')]), cssAlles = cssDateien.map((x) => x[1]).join('\n');
 
 const fail = [];
 const ok = (msg) => console.log('  OK ', msg);
@@ -284,9 +285,9 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
 
 // Oberfläche (docs/stil/oberflaeche.md): Regeln nennen Rollen und Maße beim Namen, keine Farbwerte und keine eigenen Größen
 {
-  const html = fs.readFileSync(path.join(JS_DIR, '..', 'shell.html'), 'utf8'), roh = html.slice(html.indexOf('<style>') + 7, html.indexOf('</style>')), js = fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js')).map(read).join('\n');
+  const html = fs.readFileSync(path.join(JS_DIR, '..', 'shell.html'), 'utf8'), roh = cssAlles, js = fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js')).map(read).join('\n');
   const druck = roh.replace(/@media print\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/, ''), css = druck.replace(/\/\*[\s\S]*?\*\//g, '').replace(/:root[^{]*\{[^}]*\}/g, '').replace(/url\("[^"]*"\)/g, '');
-  let n = 0; const mangel = (r, was) => { n++; bad(`shell.html: ${was}: ${r.trim().slice(0, 130)}`); };
+  let n = 0; const mangel = (r, was) => { n++; bad(`src/css: ${was}: ${r.trim().slice(0, 130)}`); };
   for (const [r, sel, b] of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
     if (!/#eveSky|stage\.eve/.test(sel) && /#[0-9a-f]{3,8}\b/i.test(b.replace(/mask-image:[^;]*/g, ''))) mangel(r, 'fester Farbwert statt Rolle');
     for (const [, px] of b.matchAll(/font-size:\s*([\d.]+)px/g)) if (+px > 0 && +px < 27) mangel(r, 'Schriftgröße statt --s-…');
@@ -298,6 +299,23 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   const da = new Set([...(roh + js).matchAll(/(--[a-z][\w-]*)['"]?\s*[:,]/g)].map((m) => m[1]).concat([...html.matchAll(/style="(--[\w-]+)/g)].map((m) => m[1])));
   for (const v of new Set([...css.matchAll(/var\((--[\w-]+)\)/g)].map((m) => m[1]))) if (!da.has(v)) mangel(v, 'Variable gibt es nicht');
   if (!n) ok('Oberfläche: Rollen und Maße beim Namen');
+}
+
+// Styling je Bauteil (prototype/src/css): ein Abschnitt „/* Name */“ je Bauteil, erst was immer gilt, dann jede Bedingung höchstens einmal; kein Selektor zweimal unter derselben Bedingung
+{
+  const n0 = fail.length, MEDIEN = ['(hover:hover)', '(pointer:coarse)', '(max-width:820px) and (max-aspect-ratio:5/4)', '(min-width:821px),(min-aspect-ratio:5/4)', '(min-width:821px)', '(min-width:900px)', '(min-width:900px) and (min-height:560px)', '(min-width:1100px) and (min-height:501px)', '(max-height:500px) and (min-aspect-ratio:5/4)', '(max-height:499px) and (min-width:560px)', '(max-width:900px)', 'not all and (max-width:820px) and (max-aspect-ratio:5/4)', '(max-width:700px)', '(max-width:600px)', '(max-width:520px)', '(max-width:380px)', '(prefers-reduced-motion:reduce)', '(prefers-reduced-transparency:reduce)', 'print'], wo = new Map(), namen = new Map();
+  for (const [f, t] of cssDateien) t.split(/^(?=\/\* )/m).slice(1).forEach((teil) => {
+    const name = f + ', ' + teil.slice(3, 60).split(/[:*]/)[0].trim(), da = new Set(); let media = '';
+    if (namen.has(name)) bad(`Styling: „${name}“ gibt es zweimal`); namen.set(name, 1);
+    for (const z of teil.split('\n')) {
+      const m = z.match(/^@media (.*)\{$/); if (m) { media = m[1]; if (!MEDIEN.includes(media)) bad(`Styling: ${name}: neue Bedingung „${media}“; eine vorhandene nehmen (docs/stil/oberflaeche.md)`); if (da.has(media)) bad(`Styling: ${name}: „${media}“ steht zweimal`); da.add(media); continue; }
+      if (z === '}') { media = ''; continue; }
+      const r = z.match(/^ ?([^@/{][^{]*)\{/); if (!r) { if (z.trim() && !/^(\/\*|@keyframes)/.test(z)) bad(`Styling: ${name}: eine Regel je Zeile: ${z.slice(0, 80)}`); continue; }
+      if (!media && da.size) bad(`Styling: ${name}: „${r[1].slice(0, 60)}“ steht hinter einer Bedingung, gehört davor`);
+      const k = media + '|' + r[1]; if (wo.has(k)) bad(`Styling: „${r[1].slice(0, 80)}“ zweimal: ${wo.get(k)} und ${name}`); wo.set(k, name);
+    }
+  });
+  if (fail.length === n0) ok(`Styling: ${namen.size} Bauteile, jedes an einer Stelle`);
 }
 
 // Beetregel (28j-form.js): Was auf einem Beet nicht geht, steht nur in FORM[…].ohne. Einzelabfragen einer Form gehören zu ihrem Bild und ihrer Rechnung.
@@ -393,9 +411,8 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
 // 203-Guard: keine unerwünschten Text- oder Kasten-Umrisse (strokeRect, strokeText, text-stroke)
 {
   const n0 = fail.length;
-  const shell = fs.readFileSync(path.join(ROOT, 'prototype', 'src', 'shell.html'), 'utf8');
-  const styles = [...shell.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
-  if (/(?:-webkit-)?text-stroke\s*:/.test(styles)) bad('203-Guard: text-stroke in shell.html gefunden');
+  const styles = cssAlles;
+  if (/(?:-webkit-)?text-stroke\s*:/.test(styles)) bad('203-Guard: text-stroke in src/css gefunden');
   for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js') && x !== '85z5-wandbild.js')) { // Wandbild-Entwurf auf Leinwand, keine UI
     const t = read(f);
     if (/\bstrokeText\s*\(/.test(t)) bad(`203-Guard: strokeText in ${f}`);
@@ -403,7 +420,7 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   if (fail.length === n0) ok('203-Guard: kein text-stroke / strokeText in UI');
 }
 
-// 204-Guard: keine doppelten Top-Level const/let in JS und !important-Obergrenze in shell.html
+// 204-Guard: keine doppelten Top-Level const/let in JS und !important-Obergrenze in src/css
 {
   const n0 = fail.length;
   const decls = new Map();
@@ -418,10 +435,9 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   for (const [k, files] of decls) {
     if (files.length > 1) bad(`204-Guard: doppeltes Top-Level const/let "${k}" in ${files.join(', ')}`);
   }
-  const shell = fs.readFileSync(path.join(ROOT, 'prototype', 'src', 'shell.html'), 'utf8');
-  const styles = [...shell.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+  const styles = cssAlles;
   const imp = (styles.match(/!important/g) || []).length;
-  if (imp > 34) bad(`204-Guard: !important in shell.html gestiegen (${imp} > 34)`);
+  if (imp > 34) bad(`204-Guard: !important in src/css gestiegen (${imp} > 34)`);
   if (fail.length === n0) ok(`204-Guard: 0 doppelte Top-Level const/let, !important=${imp}/34`);
 }
 

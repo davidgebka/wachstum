@@ -41,7 +41,7 @@ const dlgGespeichert = (e) => {
   s.textContent = 'Gespeichert'; s.classList.remove('blitz'); void s.offsetWidth; s.classList.add('blitz'); clearTimeout(dlgGespeichert.t); dlgGespeichert.t = setTimeout(() => { if (s.isConnected) { s.textContent = 'Alles ist gespeichert'; s.classList.remove('blitz'); } }, 1600);
 };
 ['click', 'change'].forEach((t) => $('#dlgIn').addEventListener(t, dlgGespeichert, true));
-// Geht es weiter unten weiter? Dann blendet der untere Rand aus und ein Pfeil zeigt hin (.mehr in shell.html)
+// Geht es weiter unten weiter? Dann blendet der untere Rand aus und ein Pfeil zeigt hin (.mehr in src/css)
 [[dlg, $('#dlgIn')], [$('#away'), $('#awayIn')], [$('#seedSheet'), $('#seedSheet')], [$('#secPlant'), $('#secPlant')]].forEach(([wo, el]) => {
   let q = 0; const zeig = () => { q = 0; if (el.id === 'dlgIn') noteKurz(el); wo.classList.toggle('mehr', el.scrollHeight - el.scrollTop - el.clientHeight > 14); }, bald = () => { if (!q) q = requestAnimationFrame(zeig); };
   el.addEventListener('scroll', bald, { passive: true }); new ResizeObserver(bald).observe(el); new MutationObserver(bald).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });

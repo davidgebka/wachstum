@@ -1,7 +1,7 @@
 // ---------- Halten, Ziehen, Loslassen: eine Regel für Maus und Finger (Spieletest 8, Punkt 133; Spieletest 17, Punkt 231) ----------
 // Tippen: auswählen oder hingehen. Sofort ziehen: Ansicht bewegen, nur Ausgewähltes wandert gleich mit. Kurz halten, dann ziehen: verschieben.
 // Halten und loslassen: Kontextmenü (70b-pie.js). Verschoben wird auf denselben Wegen wie mit „Verschieben“ im Menü am Ding.
-const HALT = 400; // ms, bis etwas in der Hand liegt; so lange füllt sich der Ring (#ctxRing in shell.html)
+const HALT = 400; // ms, bis etwas in der Hand liegt; so lange füllt sich der Ring (#ctxRing in src/css)
 const schiebFuer = (h) => { // die eine Liste für alles Verschiebbare: Startfunktion, oder null, wenn es fest steht
   if (!h) return null;
   if (h.k === 'beet' || h.k === 'pflanze') return () => bedPlaceStart(h.ref.b.id);

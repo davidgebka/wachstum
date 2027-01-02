@@ -1,0 +1,72 @@
+/* Ladebild und Reisekarte */
+
+/* Ladebild */
+#ladeSchirm{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:hidden;background:light-dark(var(--ls-bg-t,var(--scene)),color-mix(in srgb,var(--ls-bg-t,var(--scene)) 18%,var(--scene)));color:light-dark(var(--ls-ink-t,var(--ink)),var(--ink));transition:opacity .4s ease,transform .4s ease}
+#ladeSchirm.weg{opacity:0;transform:scale(1.015);pointer-events:none}
+#ladeSchirm .ls-hills{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#ladeSchirm .ls-hill{position:absolute;left:-10%;right:-10%}
+#ladeSchirm .ls-h1{bottom:-4%;height:30%;background:var(--ls-akz,var(--haupt));opacity:.09;clip-path:polygon(0 45%,14% 28%,30% 42%,48% 18%,68% 36%,84% 22%,100% 40%,100% 100%,0 100%)}
+#ladeSchirm .ls-h2{bottom:-6%;height:20%;background:light-dark(var(--ls-ink-t,var(--ink)),var(--ink));opacity:.07;clip-path:polygon(0 38%,18% 52%,36% 26%,58% 46%,78% 20%,100% 42%,100% 100%,0 100%)}
+#ladeSchirm .ls-box{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
+#ladeSchirm .ls-sprout{width:84px;height:84px;overflow:visible;margin-bottom:10px}
+#ladeSchirm .ls-plant{display:block;width:60px;height:60px;overflow:visible;margin:16px auto 0;transition:opacity .25s ease,height .25s ease,margin-top .25s ease}
+#ladeSchirm .ls-soil{transform-origin:40px 68px;transform:scaleX(.72);opacity:.2;transition:transform .4s ease,opacity .35s ease;animation:lsSoil 1.2s cubic-bezier(.22,.9,.32,1) forwards}
+#ladeSchirm .ls-seed{transform-origin:40px 65.5px;transform:scale(1);opacity:1;transition:transform .3s ease,opacity .25s ease;animation:lsSeed 1.2s ease-out forwards}
+#ladeSchirm .ls-stem{stroke-dasharray:40;stroke-dashoffset:36;transition:stroke-dashoffset .4s ease-out;animation:lsStem 1.2s cubic-bezier(.22,.9,.32,1) forwards}
+#ladeSchirm .ls-leaf-l{transform-origin:40px 55px;transform:scale(0) rotate(-34deg);opacity:0;transition:transform .35s cubic-bezier(.22,1.2,.36,1),opacity .25s ease;animation:lsGrowL 1.2s ease-out forwards}
+#ladeSchirm .ls-leaf-r{transform-origin:40px 49px;transform:scale(0) rotate(34deg);opacity:0;transition:transform .35s cubic-bezier(.22,1.2,.36,1),opacity .25s ease;animation:lsGrowR 1.2s ease-out forwards}
+#ladeSchirm .ls-leaf-l2{transform-origin:40px 39px;transform:scale(0) rotate(-28deg);opacity:0;transition:transform .35s cubic-bezier(.22,1.2,.36,1),opacity .25s ease;animation:lsGrowL2 1.2s ease-out forwards}
+#ladeSchirm .ls-leaf-r2{transform-origin:40px 34px;transform:scale(0) rotate(28deg);opacity:0;transition:transform .35s cubic-bezier(.22,1.2,.36,1),opacity .25s ease;animation:lsGrowR2 1.2s ease-out forwards}
+#ladeSchirm .ls-bud{transform-origin:40px 23px;transform:scale(0);opacity:0;transition:transform .3s ease,opacity .25s ease;animation:lsBud 1.2s ease-out forwards}
+#ladeSchirm .ls-bloom{transform-origin:40px 21px;transform:scale(0) rotate(-18deg);opacity:0;transition:transform .42s cubic-bezier(.22,1.25,.36,1),opacity .28s ease;animation:lsBloom 1.2s ease-out forwards}
+#ladeSchirm.fertig .ls-soil{transform:scaleX(1);opacity:.24}
+#ladeSchirm.fertig .ls-seed{transform:scale(0);opacity:0}
+#ladeSchirm.fertig .ls-stem{stroke-dashoffset:0}
+#ladeSchirm.fertig .ls-leaf-l,#ladeSchirm.fertig .ls-leaf-r,#ladeSchirm.fertig .ls-leaf-l2,#ladeSchirm.fertig .ls-leaf-r2{transform:scale(1) rotate(0deg);opacity:1}
+#ladeSchirm.fertig .ls-bud{transform:scale(0);opacity:0}
+#ladeSchirm.fertig .ls-bloom{transform:scale(1) rotate(0deg);opacity:1}
+#ladeSchirm .ls-wm{font-size:clamp(36px,6vw,44px);font-weight:800;letter-spacing:-.035em;margin:0;line-height:1.05}
+#ladeSchirm .ls-ver{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font-size:var(--s-klein);font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:light-dark(var(--ls-mute-t,var(--mute)),var(--mute));opacity:.78;white-space:nowrap}
+#ladeSchirm .ls-card{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--flaeche-fest);color:var(--ink);padding:28px 28px 22px;text-align:center;clip-path:var(--schnittG);cursor:pointer;transition:width .28s ease}
+#ladeSchirm .ls-card.has-pick{width:min(560px,100%);cursor:default}
+#ladeSchirm .ls-card.has-pick:not(.pre-pick) .ls-plant,#ladeSchirm.fertig .ls-card.has-pick .ls-plant{opacity:0;height:0;margin-top:0}
+#ladeSchirm .ls-pick{margin-top:18px;padding-top:16px;border-top:2px dashed var(--line);opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
+#ladeSchirm .ls-pick.open{opacity:1;transform:translateY(0)}
+#ladeSchirm .ls-pick[hidden]{display:none}
+#ladeSchirm .ls-pick-t{margin:0 0 6px;font-size:var(--s-titel);font-weight:800;letter-spacing:-.02em}
+#ladeSchirm .ls-pick-p{margin:0 auto 14px;max-width:440px;font-size:var(--s-neben);font-weight:600;line-height:1.45;color:var(--mute)}
+#ladeSchirm .ls-pick .tourF button{color:var(--ink)}
+#ladeSchirm .ls-pick .tourF img{height:70px;width:70px;object-fit:contain;display:block}
+#ladeSchirm .ls-pick .tourF [aria-pressed=true]{color:var(--on-wahl,var(--panel))}
+#ladeSchirm .ls-route{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px}
+#ladeSchirm .ls-route b{font-size:var(--s-titel);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+#ladeSchirm .ls-route b.to{color:var(--ls-akz,var(--haupt))}
+#ladeSchirm .ls-hop{display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;flex:none}
+#ladeSchirm .ls-hop svg{width:22px;height:22px;color:var(--ls-akz,var(--haupt));animation:lsBob 2.2s ease-in-out infinite}
+#ladeSchirm .ls-hop .ls-dash{width:100%;border-top:2px dashed var(--line)}
+#ladeSchirm .ls-tip{margin:0 auto;max-width:340px;font-size:var(--s-text);font-weight:600;line-height:1.5;color:var(--mute)}
+@media (max-width:520px){
+ #ladeSchirm .ls-card{padding:24px 18px 20px}
+ #ladeSchirm .ls-route{gap:8px}
+ #ladeSchirm .ls-route b{font-size:var(--s-gross)}
+ #ladeSchirm .ls-hop{width:46px}
+ #ladeSchirm .ls-pick .tourF{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+ #ladeSchirm .ls-soil,#ladeSchirm .ls-seed,#ladeSchirm .ls-stem,#ladeSchirm .ls-leaf-l,#ladeSchirm .ls-leaf-r,#ladeSchirm .ls-leaf-l2,#ladeSchirm .ls-leaf-r2,#ladeSchirm .ls-bud,#ladeSchirm .ls-bloom,#ladeSchirm .ls-hop svg{animation:none!important}
+ #ladeSchirm .ls-soil{transform:scaleX(1);opacity:.22}
+ #ladeSchirm .ls-seed,#ladeSchirm .ls-bud{opacity:0!important}
+ #ladeSchirm .ls-stem{stroke-dashoffset:0!important}
+ #ladeSchirm .ls-leaf-l,#ladeSchirm .ls-leaf-r,#ladeSchirm .ls-leaf-l2,#ladeSchirm .ls-leaf-r2,#ladeSchirm .ls-bloom{transform:none!important;opacity:1!important}
+ #ladeSchirm .ls-card,#ladeSchirm .ls-pick,#ladeSchirm .ls-plant{transition:none!important}
+}
+@keyframes lsSoil{0%{transform:scaleX(.72);opacity:.2}100%{transform:scaleX(1);opacity:.24}}
+@keyframes lsSeed{0%{transform:scale(1);opacity:1}28%{transform:scale(.85);opacity:1}48%,100%{transform:scale(.2);opacity:0}}
+@keyframes lsStem{0%{stroke-dashoffset:36}30%{stroke-dashoffset:24}60%{stroke-dashoffset:10}88%,100%{stroke-dashoffset:0}}
+@keyframes lsGrowL{0%,12%{transform:scale(0) rotate(-34deg);opacity:0}30%{transform:scale(.62) rotate(-14deg);opacity:1}52%,100%{transform:scale(1) rotate(0deg);opacity:1}}
+@keyframes lsGrowR{0%,22%{transform:scale(0) rotate(34deg);opacity:0}42%{transform:scale(.65) rotate(13deg);opacity:1}64%,100%{transform:scale(1) rotate(0deg);opacity:1}}
+@keyframes lsGrowL2{0%,36%{transform:scale(0) rotate(-28deg);opacity:0}54%{transform:scale(.68) rotate(-11deg);opacity:1}74%,100%{transform:scale(1) rotate(0deg);opacity:1}}
+@keyframes lsGrowR2{0%,48%{transform:scale(0) rotate(28deg);opacity:0}66%{transform:scale(.68) rotate(11deg);opacity:1}84%,100%{transform:scale(1) rotate(0deg);opacity:1}}
+@keyframes lsBud{0%,62%{transform:scale(0);opacity:0}76%{transform:scale(1);opacity:1}88%,100%{transform:scale(.4);opacity:0}}
+@keyframes lsBloom{0%,74%{transform:scale(0) rotate(-18deg);opacity:0}90%{transform:scale(1.08) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:1}}
+@keyframes lsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}

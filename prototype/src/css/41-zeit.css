@@ -1,0 +1,68 @@
+/* Zeit und Wetter */
+
+/* Bereich Zeit */
+#secTime{position:relative;border-top:0;overflow:auto;flex:1;min-height:0}
+#czTime{display:none}
+body.cozy #czTime{display:flex;flex-direction:column;gap:8px}
+#secTime>*{flex-shrink:0}
+aside[data-tab=zeit] #secTime .tempo{order:-1}
+body:not(.cozy) aside:not([data-tab=zeit]) #czTime{display:flex;flex-direction:column;gap:6px}
+body:not(.cozy) aside:not([data-tab=zeit]) #secTime{padding:10px 14px 12px}
+body:not(.cozy) aside[data-tab=zeit] #secTime{flex:1;overflow:auto;border-top:0;padding-top:12px}
+body.cozy aside[data-tab=zeit] #secTime{flex:1;overflow:auto;border-top:0}
+body.cozy #secTime{padding:10px 14px 12px}
+aside:not([data-tab=zeit]) #secTime{display:none!important}
+aside[data-tab=zeit] #secTime{display:flex;flex:1;overflow:auto}
+body:not(.cozy) aside[data-tab=zeit] #czTime{display:none}
+@media (min-width:821px),(min-aspect-ratio:5/4){
+ #secTime>:first-child{padding-right:54px}
+ aside>:is(#secPlant,#secTime){position:fixed;z-index:11;right:16px;top:76px;bottom:auto;width:var(--bw);max-height:calc(100dvh - 92px);overflow:auto;border:0;background:var(--flaeche);-webkit-backdrop-filter:var(--weichG);backdrop-filter:var(--weichG);clip-path:var(--schnittG);padding:18px 20px 24px}
+ body.sheetMin aside>:is(#secPlant,#secTime),body:is(.watch,.platzwahl,.beetwahl,:has(#stage.eve)) aside>:is(#secPlant,#secTime,#sheetTog,.sideTabs){display:none!important}
+}
+@media (max-height:500px) and (min-aspect-ratio:5/4){
+ aside>:is(#secPlant,#secTime){top:66px;max-height:calc(100dvh - 76px);padding:12px 14px 16px}
+}
+
+/* Jahresrad */
+.wheelRow{display:flex;gap:14px;align-items:center}
+#wheel{flex:none;touch-action:none;cursor:grab;width:168px;height:168px}
+.legend{display:flex;flex-direction:column;gap:4px;font-size:var(--s-neben);font-weight:600;padding-right:28px}
+.legend>div{white-space:nowrap}
+.legend.many{gap:1px;font-size:var(--s-klein)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:var(--e-klein);margin-right:6px;vertical-align:-1px}
+body:not(.cozy) aside[data-tab=zeit] .wheelRow{gap:12px;display:flex;flex-direction:row;align-items:center}
+body:not(.cozy) aside[data-tab=zeit] .legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;width:100%;display:flex;flex-direction:column;padding-right:0}
+body:not(.cozy) aside[data-tab=zeit] #wheel{width:154px;height:154px}
+@media (min-width:821px),(min-aspect-ratio:5/4){
+ body:not(.cozy) aside[data-tab=zeit] .wheelRow{flex-direction:column}
+ body:not(.cozy) aside[data-tab=zeit] #wheel{width:min(280px,100%);height:auto;aspect-ratio:1}
+}
+
+/* Tempo im Blatt */
+.tempo{display:grid;grid-template-columns:1fr;gap:4px;background:var(--soft);border:0;border-radius:var(--e-karte);padding:3px}
+.tempo button{border-radius:var(--e-knopf);border:none;background:transparent;font-size:var(--s-neben);font-weight:600;white-space:nowrap;padding:0 4px;display:flex;align-items:center;justify-content:center;height:44px}
+.tempo button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);box-shadow:none;font-weight:800}
+
+/* Streifen der Aufnahmen */
+#strip{left:12px;right:12px;bottom:12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;position:static;padding:0;background:none;border:0;border-radius:0}
+#strip .lbl{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:var(--s-klein);font-weight:800;color:var(--mute);text-align:center;letter-spacing:.3px;display:none}
+.snapB{max-width:170px;border:2px solid transparent;border-radius:var(--e-knopf);background:var(--soft);padding:4px 4px 5px;display:flex;flex-direction:column;gap:2px;text-align:left;flex:0 0 112px}
+.snapB canvas{width:100%;aspect-ratio:248/150;border-radius:var(--e-knopf);display:block}
+.snapB b{font-size:var(--s-klein);font-weight:800;padding:0 3px;font-variant-numeric:tabular-nums}
+.snapB span{font-size:var(--s-klein);color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
+.snapB[aria-current=true]{border-color:var(--wahl);background:var(--panel)}
+
+/* Wetter */
+.czWx svg{width:38px;height:38px;display:block}
+.fc{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:4px 0 10px}
+.fc div{background:var(--soft);border-radius:var(--e-knopf);padding:5px 2px;text-align:center;font-size:var(--s-klein);line-height:1.3}
+.fc b{display:block;font-size:var(--s-klein);color:var(--mute)}
+.fc svg{display:block;margin:2px auto}
+.fc .fr{color:var(--wa);font-weight:800}
+.fc .rn{color:var(--mute)}
+
+/* Wasser */
+.water{background:var(--soft);border-radius:var(--e-karte);padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:var(--s-text)}
+.tankbar{height:10px;border-radius:var(--e-rund);background:var(--line);overflow:hidden}
+.tankbar i{display:block;height:100%;background:var(--wa);border-radius:var(--e-klein)}
+#waBox{display:grid;gap:8px}

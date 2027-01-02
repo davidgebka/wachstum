@@ -1,13 +1,21 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.175",
+  "version": "0.176",
   "datum": "2027-01-02",
   "neu": [
-    "Die Bauliste hat Bilder: Jedes Beet, jeder Baum, jedes Tier und jedes Möbelstück ist gezeichnet",
-    "Die neun Reiter im Gartenbuch sind Zeichen, nur der offene zeigt sein Wort und deinen Stand",
-    "Tag und Nacht, die Jahreszeiten und die Himmelsrichtung für die Hecke wählst du mit Zeichen"
+    "Aufgeräumt unter der Haube: Das Aussehen jedes Knopfs und jedes Fensters steht jetzt an einer einzigen Stelle. Das Spiel sieht aus wie vorher",
+    "Der Vorschlag, ein Gemüse lieber in ein anderes Beet zu säen, ist am Handy jetzt ganz zu lesen"
   ],
   "frueher": [
+    {
+      "version": "0.175",
+      "datum": "2027-01-02",
+      "neu": [
+        "Die Bauliste hat Bilder: Jedes Beet, jeder Baum, jedes Tier und jedes Möbelstück ist gezeichnet",
+        "Die neun Reiter im Gartenbuch sind Zeichen, nur der offene zeigt sein Wort und deinen Stand",
+        "Tag und Nacht, die Jahreszeiten und die Himmelsrichtung für die Hecke wählst du mit Zeichen"
+      ]
+    },
     {
       "version": "0.174",
       "datum": "2027-01-02",

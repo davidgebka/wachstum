@@ -1,9 +1,10 @@
-# Baut die Seite aus src/shell.html und den Modulen in src/js (alphabetisch, ein gemeinsamer Gültigkeitsbereich).
+# Baut die Seite aus src/shell.html, den Stilen in src/css und den Modulen in src/js (beide alphabetisch; die Module teilen einen Gültigkeitsbereich).
 # index.html: für GitHub Pages, mit three.js aus lib/, als App installierbar und offline nutzbar (sw.js).
 # artifact.html: dieselbe Seite mit three.js vom CDN und ohne Service Worker, für die Claude-Ansicht.
 import base64, glob, hashlib, json, os, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-shell = open('src/shell.html', encoding='utf-8').read()
+css = re.sub(r'/\*.*?\*/\n?|^\n', '', '\n'.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob('src/css/*.css'))), flags=re.S | re.M)
+shell = open('src/shell.html', encoding='utf-8').read().replace('/*CSS*/\n', css)
 js = ''.join(l for f in sorted(glob.glob('src/js/*.js')) for l in open(f, encoding='utf-8') if not l.lstrip().startswith('//'))
 # Version, Neuerungen und Plan für den Info-Knopf (src/info.json), als Konstante INFO vor allen Modulen
 info = json.load(open('src/info.json', encoding='utf-8')); info.pop('_hinweis', None)

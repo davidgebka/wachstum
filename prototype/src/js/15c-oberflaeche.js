@@ -1,5 +1,5 @@
 // ---------- Oberfläche erbt die Palette (Etappe F3, #33, E17) ----------
-// Setzt die CSS-Farben der Seite (Rückfallwerte in shell.html) aus der Regionspalette, hell und dunkel. Jede Schriftfarbe wird so lange verschoben, bis sie
+// Setzt die CSS-Farben der Seite (Rückfallwerte in src/css/00-rollen.css) aus der Regionspalette, hell und dunkel. Jede Schriftfarbe wird so lange verschoben, bis sie
 // auf allen Flächen den Kontrast 4,5 : 1 hat (WCAG AA); geprüft in tests/farben.spec.js über UIVARS.
 const UIVARS = (() => {
   const reg = STYLE.paletteRegion, T = STYLE.topf, U = FARBEN.ui, mi = STYLE.mische, f = (n, rolle) => (reg ? palSnap(T[n]) : palHex(rolle, T[n]));
@@ -14,7 +14,7 @@ const UIVARS = (() => {
     o.mute = lesbar(mi(o.ink, g0, 0.34), A, 4.5); o['acc-ink'] = lesbar(akz, A, 4.5); o.ok = lesbar(gut, A, 4.5); o.warn = lesbar(mi(gold, akz, 0.2), A, 4.5); o.wa = lesbar(was, A, 4.5);
     o.acc = lesbar(akz, [weiss], 4.5); o['on-ok'] = kontrast(o.ok, weiss) >= 4.5 ? weiss : ink;
     o.gold = gold; o['on-gold'] = kontrast(gold, ink) >= 4.5 ? ink : weiss;
-    // Rollen, die eine Region umlegen will (farben.ui.haupt, weg, eilt, wahl, fokus); ohne Angabe gelten die Rückfallwerte in shell.html
+    // Rollen, die eine Region umlegen will (farben.ui.haupt, weg, eilt, wahl, fokus); ohne Angabe gelten die Rückfallwerte in src/css/00-rollen.css
     if (U.haupt) o.haupt = lesbar(f(U.haupt, 'R'), [weiss], 4.5);
     ['weg', 'eilt', 'fokus'].forEach((r) => { if (U[r]) o[r] = lesbar(f(U[r], 'R'), A, r === 'fokus' ? 3 : 4.5); });
     if (U.wahl) { o.wahl = lesbar(f(U.wahl, 'K'), A, 4.5); o['on-wahl'] = kontrast(o.wahl, pap) >= 4.5 ? pap : ink; }

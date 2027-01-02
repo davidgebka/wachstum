@@ -1,0 +1,63 @@
+/* Was überall gilt: Seite, Schrift, Text, Zustände */
+
+/* Seite */
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:var(--s-text)/1.45 Manrope,system-ui,sans-serif;overflow:hidden;--pw:clamp(388px,29vw,436px)}
+body.grossText{--s-klein:15px;--s-neben:16px;--s-text:16px;--s-gross:18px;--s-titel:22px;--s-kopf:26px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input[type=range]{accent-color:var(--ok)}
+dialog,dialog .in{outline:none}
+@media (min-width:821px),(min-aspect-ratio:5/4){
+ body{--bw:min(384px,46vw)}
+}
+@media print{
+ body.printing{overflow:visible;height:auto;background:MISCH.weiss;color:MISCH.schwarz}
+}
+
+/* Überschriften und Text */
+.eineFehlt{display:block;color:var(--haupt);font-weight:800;font-size:var(--s-klein);margin-top:2px}
+.vorsRibbon{padding:8px 12px;border-radius:var(--e-knopf);background:var(--tg);color:var(--ink);font-weight:800;margin:8px 0}
+.tourFrage{display:block;margin:12px 0 6px;color:var(--ink);font-size:var(--s-gross)}
+.gem{font-size:var(--s-neben)}
+.gem p{margin:0 0 8px}
+.note.kurz{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.nMehr{align-self:flex-start;min-height:44px;margin:-14px 0 -8px;padding:0;border:0;background:none;color:var(--ink);font-weight:800;font-size:var(--s-neben);text-decoration:underline;text-underline-offset:3px}
+.best{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.best>div{background:var(--soft);border-radius:var(--e-karte);padding:8px 10px}
+.best b{display:block;font-size:var(--s-gross)}
+.best small{display:block;font-size:var(--s-klein);color:var(--mute);overflow-wrap:anywhere}
+.kicker{font-size:var(--s-neben);font-weight:600;color:var(--mute)}
+h2{margin:0;font-size:var(--s-kopf);line-height:1.15;font-weight:800}
+h3{margin:4px 0 0;font-size:var(--s-text);font-weight:800}
+.note{font-size:var(--s-neben);color:var(--mute)}
+:is(#dlg,#away) .in>.kicker{line-height:1.25;margin-bottom:0}
+h4{margin:2px 0 -2px;font-size:var(--s-text);font-weight:800}
+.savedHint{margin:4px 0 0;font-weight:600;font-size:var(--s-neben);color:var(--mute)}
+.savedHint span.blitz{color:var(--ink);font-weight:800}
+
+/* Aufklappen */
+.warumC{display:inline-block;margin:2px 0}
+.warumC summary{cursor:pointer;color:var(--ink);font-weight:600;list-style:none}
+.warumC summary::-webkit-details-marker{display:none}
+.warumC summary::before,.plD>summary::before{content:"";flex:none;display:inline-block;width:7px;height:7px;margin-right:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .15s}
+.warumC summary::before{color:var(--haupt);vertical-align:2px}
+.warumC[open] summary::before,.plD[open]>summary::before{transform:rotate(135deg)}
+.warumC>div{margin:4px 0 6px;padding:6px 10px;border-radius:var(--e-klein);background:var(--karte)}
+
+/* Zeichen mit verstecktem Wort */
+.kz{width:22px;height:22px;flex:none;vertical-align:-5px}
+.kzW .kz{width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+.nurZ>span,.kzS{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nurZ .kz{vertical-align:middle}
+#objMenu .nurZ,#placeBar .nurZ{text-align:center;padding:0 12px}
+
+/* Tabellen */
+table.cmp{border-collapse:collapse;width:100%;font-size:var(--s-text)}
+table.cmp caption{text-align:left;font-weight:800;margin-bottom:4px}
+table.cmp th,table.cmp td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
+table.cmp td+td,table.cmp th+th{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Kleine Meldungsmarke */
+.critTip{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 8px));width:max-content;max-width:260px;background:var(--tg);color:var(--ink);border-radius:var(--e-knopf);padding:7px 11px;font-weight:600;font-size:var(--s-neben);line-height:1.35;z-index:4;pointer-events:none;border:0}
+.critTip[hidden],body.menue .critTip{display:none}

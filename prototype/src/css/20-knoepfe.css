@@ -1,0 +1,109 @@
+/* Knöpfe und Eingaben */
+
+/* Hauptknopf und Nebenknopf: Hauptknopf .btn (höchstens einer je Ansicht), Nebenknopf .ghost, Löschen .weg (mit Wort), leiser Textknopf .leise */
+.btn{height:44px;padding:0 16px;border-radius:var(--e-knopf);border:none;background:var(--haupt);color:var(--on-haupt);font-weight:800;font-size:var(--s-text);white-space:nowrap}
+.btn.ghost{background:var(--knopf);color:var(--ink);border:0}
+.btn:disabled{opacity:.45;cursor:default}
+#dlg .in>.btn,#away .in>.btn{align-self:flex-end}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.btnrow .btn{flex:1 1 auto}
+.btn[data-swap]{white-space:normal;height:auto;min-height:44px;padding-block:8px}
+.btn.tog[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);border-color:var(--ink)}
+.btn.sm{height:44px}
+.btn.nurZ{min-width:48px;padding:0 12px}
+.btnrow .btn.ghost.nurZ{flex:0 0 auto}
+.dekoCard .btn,.upRow .btn,.act .btn,.nbFr .btn{background:var(--knopf);color:var(--ink);border:0}
+.btn.weg{clip-path:var(--schnitt);background:color-mix(in srgb,var(--weg) 14%,var(--panel));color:var(--weg);border:0;border-radius:0}
+.btn.weg:hover{background:color-mix(in srgb,var(--weg) 22%,var(--panel))}
+.btn.leise,.sperr{background:none;border:0;padding:0;color:var(--mute);font-weight:600;text-align:left;white-space:normal}
+.sperr{margin:2px 0 0;font-size:var(--s-neben)}
+.sperr b{color:var(--ink)}
+#dlg .in>.btnrow:last-child:has(.btn:not(.ghost,.weg)),#dlg .in>.btn:last-child:not(.ghost){position:sticky;bottom:0;z-index:2}
+#dlg .in>.btnrow:last-child:has(.btn:not(.ghost,.weg)){bottom:-20px;margin-bottom:-20px;padding:10px 0 16px;background:var(--panel)}
+.geditF{position:sticky;bottom:0;padding:10px 0;background:var(--panel);z-index:2}
+.geditF .btn{flex:1}
+
+/* Kleine Knöpfe */
+.mini{padding:0 10px;border-radius:0;border:0;background:var(--panel);font-weight:800;font-size:var(--s-neben);flex:none}
+.mini:disabled{opacity:.4;cursor:default}
+.stp{display:flex;align-items:center;gap:6px;font-size:var(--s-text)}
+.stp span{flex:1;font-weight:600}
+.stp b{min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+.ssX{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:var(--e-knopf);border:0;background:var(--knopf);color:var(--ink);font-size:var(--s-kopf);line-height:1;font-weight:600;flex:none}
+.mini,.tcuts .mini,.tsug .mini{min-height:44px;height:44px;min-width:44px}
+
+/* Chips */
+.chips{display:flex;gap:6px;pointer-events:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-self:stretch;margin-right:0;padding:0 22px 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.chip{border-radius:var(--e-knopf);border:0;background:var(--flaeche-fest);font-weight:600;display:inline-flex;align-items:center;padding:0 11px;font-size:var(--s-neben);gap:5px;flex:none;height:44px}
+.chip[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);border-color:var(--ink);box-shadow:none}
+.chip svg{width:15px;height:15px}
+.chipb{display:flex;align-items:center;gap:6px;border-radius:var(--e-karte);border:0;background:var(--knopf);font-weight:600;font-size:var(--s-neben);padding:0 8px;text-align:left;min-height:44px;min-width:44px}
+.chipb i{width:10px;height:10px;border-radius:var(--e-klein);flex:none}
+.chipb[aria-pressed=true]{border-color:var(--wahl);background:var(--wahl);color:var(--on-wahl)}
+.chips::-webkit-scrollbar{display:none}
+@media (min-width:821px){
+ .chips{gap:4px}
+}
+@media (max-width:600px){
+ body:not(.cozy) .chips{position:absolute;left:-4px;right:0;top:auto;bottom:0;width:auto;max-width:none;margin:0;padding:0 26px 2px 0;z-index:2}
+}
+
+/* Auswahlreihen */
+.cseg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--soft);border:0;border-radius:var(--e-karte);padding:3px;align-self:flex-start}
+.cseg button{border:0;background:none;padding:0 12px;border-radius:var(--e-knopf);font:inherit;font-size:var(--s-text);font-weight:800;color:var(--mute);height:44px;min-width:44px}
+.cseg button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);box-shadow:none}
+.dsMenu h3{margin:14px 0 6px;font-size:var(--s-text)}
+.seg{display:flex;background:var(--soft);border:0;border-radius:var(--e-karte);padding:3px;gap:3px}
+.seg button{flex:1;border:0;border-radius:var(--e-knopf);background:none;font-weight:600;font-size:var(--s-neben);padding:0 6px;min-height:44px;min-width:44px}
+.seg button[aria-pressed=true]{background:var(--wahl);color:var(--on-wahl);box-shadow:none;font-weight:800}
+.nbTabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;border-bottom:0;padding-bottom:6px}
+.nbTabs button{min-height:44px;padding:0 14px;border-radius:var(--e-knopf);border:0;background:var(--knopf);color:var(--ink);font-weight:600;font-size:var(--s-neben);cursor:pointer}
+.nbZ button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;padding:0 11px}
+.rose{display:grid;grid-template-columns:repeat(3,48px);gap:4px;place-items:center}
+.rose svg{grid-area:2/2;color:var(--mute)}
+.rose .chipb{width:48px;justify-content:center;padding:0}
+.rose [data-hs=N]{grid-area:1/2}
+.rose [data-hs=W]{grid-area:2/1}
+.rose [data-hs=O]{grid-area:2/3}
+.rose [data-hs=S]{grid-area:3/2}
+.nbTabs button[aria-selected=true]{background:var(--wahl);color:var(--on-wahl);border-color:transparent}
+
+/* Schalter */
+.switch{margin:4px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:none;padding:0;font-weight:600;text-align:left;min-height:44px}
+.switch i{width:44px;height:26px;border-radius:var(--e-rund);background:var(--line);position:relative;flex:none;transition:background .2s}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:var(--e-rund);background:var(--panel);transition:left .2s;box-shadow:0 1px 3px color-mix(in srgb,TOPF.tinte 22%,transparent)}
+.switch[aria-pressed=true] i{background:var(--ok)}
+.switch[aria-pressed=true] i::after{left:21px}
+
+/* Haken */
+.tick{flex:none;position:relative;width:22px;height:22px;border-radius:var(--e-klein);border:2px solid var(--line);background:var(--panel);padding:0}
+.tick::before{content:"";position:absolute;inset:-11px}
+.tick[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.tick[aria-pressed=true]::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--on-ok);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+@media (pointer:coarse){
+ .tick{width:44px;height:44px;margin:-11px;border:0;background:none}
+ .tick::before{inset:11px;border:2px solid var(--line);border-radius:var(--e-klein);background:var(--panel)}
+ .tick[aria-pressed=true]::before{background:var(--ok);border-color:var(--ok)}
+ .tick[aria-pressed=true]::after{left:19px;top:14px}
+}
+
+/* Eingabefelder */
+.fld{display:flex;flex-direction:column;gap:4px;font-size:var(--s-neben);font-weight:600;color:var(--mute)}
+.fld input,.fld select,.fld textarea,.bName{font:inherit;font-size:var(--s-text);color:var(--ink);background:var(--panel);border:0;border-radius:0;clip-path:var(--schnitt);padding:0 10px;min-height:44px}
+.fld textarea{padding:8px 10px;resize:vertical}
+.bedEd{border:1.5px solid var(--line);border-radius:var(--e-karte);padding:10px;display:flex;flex-direction:column;gap:8px}
+.bedEd.sel{border-color:var(--wahl)}
+.bh{display:flex;align-items:center;gap:8px}
+.bh b{white-space:nowrap}
+.bName{flex:1}
+.jform{display:flex;flex-direction:column;gap:8px;background:var(--soft);border-radius:var(--e-karte);padding:10px}
+.jform .fld input,.jform .fld select{background:var(--panel)}
+.sortD{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0 10px}
+.sortD dt{color:var(--mute)}
+.sortD dd{margin:0;font-weight:600}
+.bh>.bName{clip-path:var(--schnitt4)}
+
+/* Regler */
+.sysRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;min-height:44px;border-radius:var(--e-karte);background:var(--soft);font-size:var(--s-text);font-weight:600}
+.sysRow input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok)}
+.sysSliders{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:4px}
