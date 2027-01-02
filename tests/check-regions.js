@@ -447,11 +447,11 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
     if (f !== '12e-zeichen.js' && /<svg[^>]*viewBox="0 0 24 24"[^>]*stroke="currentColor"/.test(t)) bad(`Zeichen: ${f} zeichnet eins selbst statt zeichen('name')`);
     for (const m of t.matchAll(/<button[^<]*>\s*([×‹›+−↑↩✓])\s*</g)) bad(`Zeichen: ${f} schreibt „${m[1]}“ in einen Knopf statt zeichen('name')`);
     for (const m of t.matchAll(/(?<![\w.])zeichen\('(\w+)'/g)) if (!Z.zeichen.includes(m[1])) bad(`Zeichen: „${m[1]}“ in ${f} gibt es nicht`);
-    if (!/OBJX|const objDef|Menue = /.test(t)) continue;
+    if (!/OBJX|const objDef|Menue = |knoepfe: \(/.test(t)) continue;
     // Menüeinträge [Kennung, Wort, an, Grund] in def(), objDef und …Acts: ohne Kennung in DINGZ muss jedes Wort auf DINGW passen (Wörter aus Paketen prüft knoepfe.spec.js: dingZ meldet Unbekanntes als Fehler)
     const regel = { create: (c) => ({ ArrayExpression(n) {
       const [a, b] = n.elements; if (n.elements.length < 2 || n.elements.length > 4 || !a || !b || a.type !== 'Literal' || typeof a.value !== 'string' || !/^\w+$/.test(a.value)) return;
-      const drin = c.sourceCode.getAncestors(n).some((p) => (p.type === 'Property' && ['a', 'def'].includes(p.key.name)) || (p.type === 'VariableDeclarator' && /^(objDef|\w+Acts|\w+Menue)$/.test(p.id.name || '')));
+      const drin = c.sourceCode.getAncestors(n).some((p) => (p.type === 'Property' && ['a', 'def', 'knoepfe'].includes(p.key.name)) || (p.type === 'VariableDeclarator' && /^(objDef|\w+Acts|\w+Menue)$/.test(p.id.name || '')));
       if (!drin || Z.ids.includes(a.value)) return;
       const q = c.sourceCode.getText(b), woerter = [...q.matchAll(/'((?:[^'\\]|\\.)*[a-zäöü]{3}(?:[^'\\]|\\.)*)'/g)].map((m) => m[1]).filter((w) => /^[A-ZÄÖÜ]| /.test(w));
       if (woerter.some((w) => !wort.some((re) => re.test(w)))) c.report({ node: n, message: `kein Zeichen für „${a.value}“: ${q.slice(0, 80)}` });

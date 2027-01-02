@@ -5993,20 +5993,25 @@ const knopfZeichen = () => document.querySelectorAll(KNOPFE).forEach((b) => {
 });
 new MutationObserver(knopfZeichen).observe(document.body, { childList: true, subtree: true }); // läuft vor dem nächsten Bild, das Wort blitzt also nicht auf
 const DINGZ = {
-  korb: 'pick markt',
+  korb: 'pick markt nhonig nkokon nlaub',
   tropfen: 'water wasserRat dpump drinse dwash dspass hyd hydk kuehl bfill kwasser dusche tonne hydrant',
   baden: 'bad bbad kbad pbad rbad ddampf teich ring kanal bach dampf topf',
-  schaufel: 'comp schoepf raeum turn braun dcorner',
-  hammer: 'bauen shedUps tankArt dcat',
-  schieben: 'bmove dmove heapWeg nmove pmove rum shedMove smove tankWeg wegUm',
+  schaufel: 'comp schoepf raeum turn braun dcorner nputz',
+  hammer: 'bauen shedUps tankArt dcat nraum',
+  schere: 'nschur',
+  laufen: 'nfrei nfuehr',
+  schild: 'nrinde',
+  topf: 'nkaese',
+  hoch: 'nflug',
+  schieben: 'bmove dmove heapWeg nmove pmove rum shedMove smove tankWeg wegUm nweide',
   drehen: 'drot',
   tonne: 'bdel buildStop ddel hdel pdel sdown smweg weg wegAb',
   groesse: 'pgr wegMehr wildMehr',
-  hand: 'cpet cshoo dpet fang kraul moosAb moosWeg nstr ppet tpet',
-  rufen: 'ccall dcall pcall rhallo swap',
-  napf: 'moehre nrunde pfeed rast tsalat',
+  hand: 'cpet cshoo dpet fang kraul moosAb moosWeg nstr ppet tpet nmilben nraupe nschwarm nwolle',
+  rufen: 'ccall dcall pcall rhallo swap nlock',
+  napf: 'moehre nfutter ngruen nrunde pfeed rast tsalat',
   pinsel: 'dset holzNeu pset',
-  hemd: 'chr sdress',
+  hemd: 'chr sdress nschal nstrick',
   stift: 'note tset',
   regler: 'grassPref kset rset thlicht',
   deko: 'dcasita dsit dtisch',
@@ -6014,7 +6019,7 @@ const DINGZ = {
   glas: 'dvorrat trocknen',
   tuete: 'dsamen',
   musik: 'dradio',
-  laterne: 'dlaterne',
+  laterne: 'dlaterne nlampe',
   klatschen: 'dklatsch',
   mond: 'dpagode',
   fisch: 'pkind',
@@ -6025,12 +6030,13 @@ const DINGZ = {
   flocke: 'schneemann'
 };
 const DINGW = [['auge', /ansehen/i], ['tonne', /abbauen$|entfernen$/], ['pinsel', /gestalten$|^Wandbild/], ['napf', /^Decken/], ['hammer', /aufstellen$|ansetzen$|nach(ge)?leg/i], ['schere', /schnitt|schneid|lichten/i], ['spross', / setzen$/]];
+const dingVon = (i) => Object.keys(DINGZ).find((q) => DINGZ[q].split(' ').includes(i));
 const dingZ = (id, wort) => {
-  const i = id.split(':')[0], n = Object.keys(DINGZ).find((q) => DINGZ[q].split(' ').includes(i)) || (DINGW.find(([, re]) => re.test(wort)) || [])[0];
+  const n = dingVon(id.split(':')[0]) || (DINGW.find(([, re]) => re.test(wort)) || [])[0];
   if (!n) console.error('dingZ: kein Zeichen für', id, wort);
   return n || 'hand';
 };
-const aufgabeZ = (act) => (!act ? 'hand' : act === 'harvest' || act === 'harvestT' || /fall|sturmobst/.test(act) ? 'korb' : /water|kwasser|empty/.test(act) ? 'tropfen' : /cut|thin|rute|monilia/.test(act) ? 'schere' : /comp|braun|turn|mulch|disc|rake/.test(act) ? 'schaufel' : /weed|leaf|slug|spray|poop|mumien|band|zaun/.test(act) ? 'hand' : 'hammer');
+const aufgabeZ = (act) => (!act ? 'hand' : act === 'harvest' || act === 'harvestT' || /fall|sturmobst/.test(act) ? 'korb' : /water|kwasser|empty/.test(act) ? 'tropfen' : /cut|thin|rute|monilia/.test(act) ? 'schere' : /comp|braun|turn|mulch|disc|rake/.test(act) ? 'schaufel' : /weed|leaf|slug|spray|poop|mumien|band|zaun/.test(act) ? 'hand' : dingVon(act) || 'hammer');
 const regMon = (on, v, off) => Array.from({ length: 12 }, (_, m) => (on.includes(m + 1) ? v : off || 0));
 const regYr = (s, w) => regMon([1, 2, 3, 11, 12], w, s); // Sommerwert s, Winterwert w (November bis März)
 const REGIONS = {}, REGDEF = {}; globalThis.__regionen = REGIONS; // das Fehlerfenster in shell.html nennt die Gärten beim Namen, auch wenn das Spiel nicht startet

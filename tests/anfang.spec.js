@@ -294,7 +294,7 @@ test('Kapitel nach dem Ankommen: Der Zettel bleibt stehen, bis man ihn schließt
   await zettel.locator('[data-einmal=pflegen]').click(); await expect(zettel).toBeHidden(); await expect(page.locator('#coach')).toContainText('Pflegen · 1 von 3');
   expect((await tut(page)).gesperrt).toEqual([]); // in einem späteren Kapitel ist nichts gesperrt
   await page.evaluate(() => window.__api.focus(0)); await expect(page.locator('#coach')).toContainText('2 von 3'); await page.click('#coachOk'); await page.click('#coachOk'); await expect(page.locator('#coach')).toBeHidden();
-  await page.evaluate(() => window.__api.open('tour')); await expect(page.locator('#dlg [data-kap=pflegen]')).toContainText('✓'); await page.click('#dlg [data-kap=entdecken]'); await expect(page.locator('#coach')).toContainText('Entdecken · 1 von 3');
+  await page.evaluate(() => window.__api.open('tour')); await expect(page.locator('#dlg [data-kap=pflegen]').getByLabel('geschafft')).toBeVisible(); await page.click('#dlg [data-kap=entdecken]'); await expect(page.locator('#coach')).toContainText('Entdecken · 1 von 3');
   await page.click('#coachOk'); await page.click('#coachOk'); await page.click('#suchBtn'); await page.keyboard.press('Escape'); await expect(page.locator('#coach')).toBeHidden({ timeout: 10000 });
   expect(errors).toEqual([]);
 });
