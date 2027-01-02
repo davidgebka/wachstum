@@ -234,7 +234,7 @@ const pheno = (c) => {
 const APH = kat('APH', { W: 0.4, B: 1, K: 0.8, S: 0.7, E: 0.5, Q: 0.4, P: 0.4, T: 0.3, b: 0.3, F: 0.2, U: 0.4, Y: 0.3, N: 0.5, D: 0.2, J: 0.4, X: 0.3, A: 0.4, H: 0.6, V: 0.3, I: 0.5, c: 0.05, t: 0, s: 0.05, m: 0.2, l: 0.3 });
 // Blüten für Nützlinge (Schwebfliegen, Marienkäfer, Florfliegen): Ringelblume, Phacelia, blühendes Basilikum
 const BLUMEN = kat('BLUMEN', { X: 1 }); // blühen im Fenster BLOOMW und locken Nützlinge und Bestäuber an
-const insectary = (p, d) => (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (BLUMEN[p.k] && bloomX(p, d)) || (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'b' && d > p.m - 5);
+const insectary = (p, d) => bluBlueht(p, d) || (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (BLUMEN[p.k] && bloomX(p, d)) || (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (p.k === 'b' && d > p.m - 5);
 // ---------- Tiere mit Wirkung ----------
 // Nachbarskatze: Besuche aus einem eigenen Zufallsstrom je Jahr und Ort (wie das Wetter, unabhängig von Spiel und Ansicht),
 // an trockenen Tagen, im Sommerhalbjahr öfter. Offene, lockere Erde lädt zum Scharren ein: frisch gesäte Felder
@@ -275,7 +275,7 @@ const POLL = kat('POLL', { W: 0.35, Q: 0.4, R: 0.2, U: 0.25, Y: 0.35, j: 0.3, q:
 const BLOOMW = kat('BLOOMW', { Q: [185, 238], W: [180, 225], U: [172, 250], Y: [168, 262], X: [185, 225], j: [102, 122], q: [138, 162] });
 const bloomX = (p, d) => { const w = BLOOMW[p.k]; if (!w) return false; const x = devDay(p, d); return x >= w[0] && x < w[1]; };
 const pollWin = (p, d) => (BLOOMW[p.k] && p.k !== 'X' ? bloomX(p, d) : p.k === 'R' ? d >= seas('erdbBlueteVon') && d < seas('erdbBlueteBis') : false);
-const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (BLOOMW[p.k] && bloomX(p, d)) || (p.k === 'R' && x >= seas('erdbBlueteVon') && x < seas('erdbBlueteBis')) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194) || (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'H' && x > 150 && x < 172) || (p.k === 'I' && x > 185 && x < 250); };
+const blooms = (c, d) => { const p = phaseOf(c, d); if (!p) return false; const x = devDay(p, d); return bluBlueht(p, d) || (p.k === 'M' && d > p.a + 40) || (p.k === 'G' && d > p.m - 12) || (BLOOMW[p.k] && bloomX(p, d)) || (p.k === 'R' && x >= seas('erdbBlueteVon') && x < seas('erdbBlueteBis')) || (p.k === 'b' && d > p.m - 5) || (p.k === 'T' && x > 150 && x < 245) || (p.k === 'B' && x > 165 && x < 200) || (p.k === 'P' && x >= 165 && x < 194) || (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][1]) || (p.k === 'H' && x > 150 && x < 172) || (p.k === 'I' && x > 185 && x < 250); };
 const flyDay = (d) => (WX.rain[d] >= 4 ? 0.15 : cl01((WX.tmax[d] - 8) / 8));
 // ---------- Komposthaufen ----------
 // Liter Erntereste je Pflanze, Küchenabfälle (~220 l im Jahr), Herbstlaub vom Apfelbaum. Rotte je nach Temperatur (Q10 = 2),
@@ -374,7 +374,7 @@ const simDayCells = (S, d, etTag, wet, sp, polA, NW) => {
     if (KT && pollAnteil(b, k)) { if (pollGlasWin(p, d)) { A.pw = (A.pw || 0) + 1; A.po = (A.po || 0) + thPoll(b, d, heute); } }
     else if (M.poll && pollWin(p, d)) { A.pw = (A.pw || 0) + 1; A.po = (A.po || 0) + (1 - Math.exp(-3 * polA * (b._hd ? (b._hs ? 0.8 : 0.15) : 1))) * (1 - NIGHTP * mothL); }
     if (d >= M.h0 && d <= M.h1) { A.h += 1 - (M.isP ? 0.45 : 0.85) * sev[q]; A.hw++; }
-    A.est = 1 - 0.9 * dmg[q];
+    if (!p.blu || d <= M.h1) A.est = 1 - 0.9 * dmg[q]; // blühender Salat: Was im Korb ist, frisst keine Schnecke mehr
     if (!dry) vig[q][d] = vw[q] > 0 ? (vs[q] / vw[q]) * (1 - 0.6 * dmg[q]) : 1;
   }
 };

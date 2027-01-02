@@ -166,6 +166,25 @@ const ripeOf = (x, d) => (x.cells ? ripeIn(x, d) : ripeTree(x, d));
 // Arbeiten zählen: Eingriffe, Ernten und abgehakte Aufgaben dieses Jahres
 const workCount = () => ACTS.filter((e) => (e.y || Y0) === st.year && !(e.t === 'nrunde' && e.l)).length + new Set(ownPicks().filter((p) => p.y === st.year).map((p) => p.d + p.b)).size + Object.keys(st.done).filter((k) => k.slice(0, 5) === st.year + '|').length;
 const workGoal = (art) => { fundBei(art); if (workCount() >= 40) goal('fleiss'); };
+// Ein Feld Salat blühen lassen: Was davon noch nicht im Korb ist, bleibt stehen, das Feld ernährt ab der Blüte Bienen und Schwebfliegen (insectary, 40-simulation.js)
+const bluNein = (c, d) => {
+  const i = phaseIdx(c, d), p = c.plan[i]; if (!p || !BLUEHT[p.k] || p.blu || p.m > d) return 'Hier steht kein reifer Salat.'; if (c.b._hk && c.b._hk.th) return 'Im beheizten Glashaus kommen keine Bienen an die Blüten.'; const ab = Math.max(p.m + BLUEHT[p.k][0], d), nx = c.plan[i + 1];
+  if (ab > seas('insektBis') - 7) return 'So spät im Jahr fliegen kaum noch Bienen.'; if (nx && nx.a < ab + 7) return 'Ab ' + fmt(nx.a) + ' soll hier ' + nmK(nx.k) + ' wachsen, bis dahin blüht er nicht.'; return '';
+};
+const bluFeld = (b, d) => [cells[st.sel]].concat(b.cells).find((c) => c && c.b === b && !bluNein(c, d)) || null;
+CMD.bluehen = (k) => {
+  const d = today(), c = cells[k]; if (!c || bluNein(c, d)) return null; const i = phaseIdx(c, d), p = c.plan[i], nx = c.plan[i + 1];
+  // Anteil am Ungeernteten: gepflückt wird je Beet, also nach dem, was jedes Feld beigetragen hat
+  const Y = (q) => { const j = phaseIdx(q, d), x = q.plan[j]; return x && x.k === p.k && !x.blu ? q.yf[j] * harvFrac(x, d) : 0; }, offen = (ripeIn(c.b, d).find(([x]) => x === p.k) || [0, 0])[1] / YLD[p.k], alle = c.b.cells.reduce((s, q) => s + Y(q), 0);
+  const im = alle > 0 && c.yf[i] > 0 ? Math.floor(cl01((1 - Math.min(1, offen / alle)) * Y(c) / c.yf[i]) * 1000) / 1000 : 0, sa = istErb(p.k, p.v) && !samNein(c, i, d) ? d : p.sa;
+  pushUndo(); c.plan[i] = mkPhase(p.k, p.a, Object.assign({ n: p.n, v: p.v, blu: [d, im] }, p.ab ? { ab: p.ab } : {}, p.hk ? { hk: p.hk } : {}, sa != null ? { sa } : {}, p.stop != null && nx ? { stop: p.stop } : {})); fixOverlap(c.plan); afterPlan();
+  const q = c.plan[i]; return { ab: Math.max(Math.round(q.m) + BLUEHT[q.k][0], d), reif: bluReif(q), erb: q.sa != null };
+};
+// Ist der Samen reif, gehört die Kultur zur Samensammlung; Tütchen alter Sorten kommen über den Samenkasten (28x-sorten.js)
+let bluBis = 0; // bis hierher nachgesehen: Im Schnellgang fallen Tage aus
+const bluTag = (d) => { const von = bluBis && bluBis < d ? bluBis : d - 1; bluBis = d; cells.forEach((c) => c.plan.forEach((p) => {
+  const r = p.blu ? bluReif(p) : null; if (r == null || r <= von || r > d) return; if (!st.seeds[p.k]) st.seeds[p.k] = st.year; JOUR.push({ t: 'note', y: st.year, d, txt: nmK(p.k) + ' hat geblüht und Samen getragen: ' + beetN(c.b) + '.' }); if (p.sa == null) toast('Samen gesammelt: ' + nmK(p.k));
+})); };
 // day und nb: Ernte der Nachbarin an einem vergangenen Tag, während niemand da war
 CMD.harvest = (bedId, k, day, nb) => {
   const b = BEDS.find((x) => x.id === bedId) || treeById(bedId), d = day || today(); if (!b) return 0;

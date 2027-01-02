@@ -131,3 +131,33 @@ test('Nachbarn erinnern sich an die Ernte vom Vorjahr', async () => {
   const r = await rechner({ region: 'nyc' }).evaluate(() => { const E = window.__E; E("Math.random = () => 0.2; st.nb = { rosa: { f: 2, l: 0, w: null, g: { k: 'T', y: st.year - 1 } } }"); const s = E("nbErinnert(nbListe().find((q) => q.id === 'rosa'))"); E('st.nb.rosa.g.y = st.year'); return [s, E("nbErinnert(nbListe().find((q) => q.id === 'rosa'))")]; });
   expect([].concat(r[0]).join(' ')).toMatch(/tomato/i); expect(r[1]).toBeFalsy();
 });
+test('Salat blühen lassen: kostet die Ernte dieses Felds, lockt Insekten an, bringt Samen, übersteht Speichern und Rückgängig', async () => {
+  for (const region of REGIONEN.filter((r) => rechner({ region: r }).jetzt(() => window.__E("REG.crops.includes('S')")))) {
+    const p = rechner({ region }), J = (x) => p.jetzt((s) => JSON.parse(window.__E('JSON.stringify(' + s + ') ?? "null"')), x), E = (x) => p.jetzt((s) => { window.__E(s); }, x);
+    E("window.B0 = BEDS.find((b) => !(b._hk && b._hk.th)) || BEDS[0]; st.tut = null; autoWater = true; BEDS.forEach((b) => b.cells.forEach((c) => { c.plan = []; c.ch = '.'; })); [0, 1].forEach((i) => { window.B0.cells[i].plan = [mkPhase('S', WIN.S[0])]; }); afterPlan(); st.day = Math.ceil(window.B0.cells[0].plan[0].m) + 8");
+    const d = J('st.day'), k = J('window.B0.cells[0].k'), reif = J(`ripeIn(window.B0, ${d})[0][1]`), jahr = J('harvestByK(cells, 1, 366).S'), feld = J(`cells[${k}].yf[0] * YLD.S`);
+    if (J('!!window.B0._hk && !!window.B0._hk.th')) { expect(J(`bluNein(cells[${k}], ${d})`), region).toContain('Glashaus'); expect(J(`CMD.bluehen(${k})`), region).toBe(null); continue; } // beheizt: dort fliegt nichts
+    expect(J(`insectary(cells[${k}].plan[0], ${d + 20})`), region).toBe(false); // nur stehen lassen genügt nicht
+    const r = J(`CMD.bluehen(${k})`); expect(r.ab, region).toBeGreaterThan(d); expect(r.reif, region).toBeGreaterThan(r.ab);
+    // ein Feld steht still, das andere bleibt für die Küche
+    const rest = J(`ripeIn(window.B0, ${d})[0][1]`); expect(rest, region).toBeLessThan(reif * 0.9); expect(rest, region).toBeGreaterThan(reif * 0.1); expect(J('harvestByK(cells, 1, 366).S'), region).toBeCloseTo(jahr - feld, 2);
+    expect(J(`[insectary(cells[${k}].plan[0], ${d}), insectary(cells[${k}].plan[0], ${r.ab}), blooms(cells[${k}], ${r.ab}), lookOf0(cells[${k}], ${r.ab - 2}).k, lookOf0(cells[${k}], ${r.ab}).k]`), region).toEqual([false, true, true, 'Ss', 'Sb']);
+    expect(J(`CMD.bluehen(${k})`), region).toBe(null); // zweimal geht nicht
+    E('undo()'); expect(J(`[cells[${k}].plan[0].blu || 0, harvestByK(cells, 1, 366).S]`)[0], region).toBe(0); expect(J('harvestByK(cells, 1, 366).S'), region).toBeCloseTo(jahr, 4); E(`CMD.bluehen(${k})`);
+    E('packGarden(); sanGard(); applyGarden(false)'); expect(J(`cells[${k}].plan[0].blu`), region).toEqual([d, 0]);
+    E('delete st.seeds.S'); E(`bluTag(${r.reif - 1})`); expect(J('!!st.seeds.S'), region).toBe(false); E(`bluTag(${r.reif + 2})`); expect(J('st.seeds.S === st.year'), region).toBe(true); // auch wenn der Tag selbst übersprungen wird
+    E('newYear(true)'); expect(J("cells.some((c) => c.plan.some((q) => q.blu && q.a > 0))"), region).toBe(false);
+  }
+});
+test('Salat blühen lassen: Was schon im Korb ist, bleibt; die nächste Kultur und der späte Herbst gehen vor', async () => {
+  const p = rechner({ region: 'sued' }), J = (x) => p.jetzt((s) => JSON.parse(window.__E('JSON.stringify(' + s + ') ?? "null"')), x), E = (x) => p.jetzt((s) => { window.__E(s); }, x);
+  const neu = (plan, tag) => E(`st.tut = null; autoWater = true; st.pick = []; BEDS.forEach((b) => b.cells.forEach((c) => { c.plan = []; c.ch = '.'; })); cells[0].plan = ${plan}; afterPlan(); st.day = Math.ceil(cells[0].plan[0].m) + ${tag}`);
+  neu("[mkPhase('S', 75)]", 10); const voll = J('ripeIn(BEDS[0], st.day)[0][1]'); E("st.pick.push({ y: st.year, b: BEDS[0].id, k: 'S', d: st.day, kg: " + voll / 2 + " })");
+  E('CMD.bluehen(0)'); expect(J('harvestByK(cells, 1, 366).S')).toBeCloseTo(voll / 2, 2); expect(J('ripeIn(BEDS[0], st.day).length')).toBe(0);
+  // Folgekultur zu nah: Grund nennen und nichts ändern; mit etwas Abstand blüht er bis dahin
+  neu("[mkPhase('S', 75), mkPhase('F', 140)]", 5); expect(J('bluNein(cells[0], st.day)')).toContain('Feldsalat'); expect(J('[CMD.bluehen(0), !!cells[0].plan[0].blu, bluFeld(BEDS[0], st.day)]')).toEqual([null, false, null]);
+  neu("[mkPhase('S', 75), mkPhase('F', 158)]", 5); expect(J('CMD.bluehen(0)')).toMatchObject({ reif: null, erb: false }); expect(J('[cells[0].plan.length, cells[0].plan[1].a]')).toEqual([2, 158]);
+  neu("[mkPhase('S', 240)]", 5); expect(J('bluNein(cells[0], st.day)')).toContain('kaum noch Bienen');
+  // eine alte Sorte trägt dabei auch Samen für den Samenkasten
+  neu("[mkPhase('S', 75, { v: 'winter' })]", 5); expect(J('CMD.bluehen(0).erb')).toBe(true); expect(J('cells[0].plan[0].sa')).toBe(J('st.day'));
+});

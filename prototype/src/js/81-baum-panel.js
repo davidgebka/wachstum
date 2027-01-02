@@ -245,7 +245,7 @@ const czTree = (t, d) => {
   const r = TSIM[t.id], m = treeMood(t, d), q = Math.floor(d), sp = OBST[t.art];
   let h = czHead(d) + '<div class="czBack"><button class="btn ghost" data-act="garden">Zurück zum Garten</button><b>' + esc(treeName(t)) + '</b><button class="btn ghost" data-act="treeMove" data-id="' + t.id + '">Verschieben</button></div>';
   const stars = r ? starsN(r.capKg > 0 ? Math.min(1, r.kg / (0.7 * r.capKg)) : 0) : -1;
-  h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + esc(treeShort(t)) + '</b><span class="czMood" style="color:' + MOODS[m.k][1] + '">' + MOODS[m.k][0] + '</span>' + (t.s.age + 1 >= ulOf(t.art, t.ul).ff ? starSVG(stars) : '') + '<span class="czSt">' + esc(treeStage(t, d)) + '</span>' + (st.lupe ? '<small>' + esc(m.why) + (r ? ' · Ernte ' + kg(r.kg) + ' kg' : '') + '</small>' : '') + '</div></div>';
+  h += '<div class="czPlant">' + moodSVG(m.k, 54) + '<div><b>' + esc(treeShort(t)) + '</b><span class="czMood">' + MOODS[m.k][0] + '</span>' + (t.s.age + 1 >= ulOf(t.art, t.ul).ff ? starSVG(stars) : '') + '<span class="czSt">' + esc(treeStage(t, d)) + '</span>' + (st.lupe ? '<small>' + esc(m.why) + (r ? ' · Ernte ' + kg(r.kg) + ' kg' : '') + '</small>' : '') + '</div></div>';
   // Pflege: dieselben Prüfungen wie im Planungsmodus, nur was heute geht
   const btn = (act, txt, col, on, data) => '<button class="czAct" data-act="' + act + '"' + (data || '') + (on ? ' aria-pressed="true"' : '') + ' style="--c:' + col + '">' + txt + '</button>';
   let acts = pruneSuggest(t, q).some(([k, g]) => k !== 'bind' && !treeCan('cut', t.id, { k, g }, q)) ? btn('schnitt', 'Selbst schneiden', UIC.ertragMit, false) : '';

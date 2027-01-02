@@ -387,10 +387,15 @@ const rgTick = () => {
 const FORKS = {
   thin: ['Früchte ausdünnen', 'Weniger, aber größere Früchte — oder viele kleinere?', 'Ausdünnen', 'Weniger Stück, größer & süßer', 'Dranlassen', 'Mehr Gewicht, kleinere Früchte'],
   cut: ['Ausgeizen', 'Seitentriebe brechen für frühere Ernte — oder dichteres Laub?', 'Ausgeizen', 'Früher reif, mehr Luft', 'Wachsen lassen', 'Mehr Schatten & Blattwerk'],
-  bolt: ['Salat ernten oder blühen lassen', 'Heute zarte Blätter — oder Blüten für Bienen & eigene Saat?', 'Ernten', 'Heute frischer Salat im Korb', 'Blühen lassen', 'Nektar für Bienen, später Saat'],
+  bolt: ['Salat ernten oder blühen lassen', 'Heute zarte Blätter oder bald Blüten? Blühen kann ein Feld, der Rest bleibt für die Küche.', 'Ernten', 'Heute frischer Salat im Korb', 'Ein Feld blühen lassen', 'Keine Ernte mehr auf diesem Feld, dafür Nahrung für Bienen und, wenn die Zeit reicht, eigene Samen'],
   fleece: ['Nachtfrost im Blick', 'Mit Vlies schützen für längere Saison — oder heute schon ernten?', 'Abdecken', 'Bleibt geschützt im Beet', 'Jetzt ernten', 'Sofort in den Korb'],
   mow: ['Wiese mähen', 'Kurz für Mulch und Wege — oder Wildblumen stehen lassen?', 'Mähen', 'Schnittgut & ordentliche Wege', 'Stehen lassen', 'Blüten & Insekten profitieren'],
   sam: ['Saatgut oder Ernte', 'Eine Pflanze für eigene Saat stehen lassen — oder alles essen?', 'Samen ziehen', 'Eigene Sorte für nächstes Jahr', 'Alles ernten', 'Volle Schüssel heute']
+};
+const bluLassen = (b) => {
+  const d = today(), c = bluFeld(b, d); if (!c) { const q = b.cells.find((x) => { const p = phaseOf(x, d); return p && BLUEHT[p.k] && !p.blu; }); toast(q ? bluNein(q, d) : 'Hier steht kein reifer Salat.'); return; }
+  const r = CMD.bluehen(c.k); if (!r) return; st.sel = c.k; /* das Feld zeigt, was jetzt geschieht */ figDo(c, 'kneel', '', heart);
+  undoToast('Der Salat blüht ab etwa ' + fmt(r.ab) + ' und lockt Bienen und Schwebfliegen an.' + (r.reif ? ' Samen reift bis ' + fmt(r.reif) + '.' : '')); renderPanel();
 };
 const forkDialog = (kind, onA, onB) => {
   const F = FORKS[kind]; if (!F) return;
@@ -404,7 +409,7 @@ ACT.fork = (el) => {
   const k = el && el.dataset ? el.dataset.k : '';
   const b = BEDS[st.bed];
   if (k === 'mow') forkDialog('mow', () => startMow(), () => toast('Die Wiese bleibt wild und blüht weiter.'));
-  else if (k === 'bolt' && b) forkDialog('bolt', () => czPickShow(b, 'S'), () => { toast('Der Salat darf für Bienen blühen.'); });
+  else if (k === 'bolt' && b) forkDialog('bolt', () => czPickShow(b, 'S'), () => bluLassen(b));
   else if (FORKS[k]) forkDialog(k);
 };
 // E45 #8 / D14: Ruhiger Winterabend am Tisch mit Abendlicht, Vorräten, Saatgut, Rückblick und Wünschen

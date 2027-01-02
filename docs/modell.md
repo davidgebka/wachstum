@@ -40,6 +40,7 @@ Der Ertrag ist das Produkt aus Wasser und Stickstoff, Licht, Gesundheit zur Ernt
 - **Krautfäule** nach dem Hutton-Kriterium: Nächte ab 10 °C mit mindestens 6 Stunden über 90 % Luftfeuchte erhöhen den Druck, er halbiert sich täglich. Kranke Nachbarn stecken an, ein Regendach schützt.
 - **Schnecken** folgen Regentagen von April bis September und fressen junge Pflanzen. **Blattläuse** vermehren sich bei 17 bis 29 °C ohne Regen; Nützlinge folgen mit Verzug.
 - **Bestäubung** (Kürbis, Erdbeere, Obst): Bienen fliegen ab etwa 8 °C, voll ab 16 °C, kaum bei Regen.
+- **Blühender Salat** (`blu`, `20-kulturen.js`): Ab der Entscheidung wird das Feld nicht mehr geerntet. Blüten etwa 30 Tage nach der ersten Ernte, reifer Samen nach 55 Tagen; ab der Blüte zählt das Feld wie Ringelblume und Dill als Nahrung für Bestäuber und Nützlinge. Im beheizten Glashaus, kurz vor der nächsten Kultur und im Spätherbst geht es nicht. Zeiten plausibel, nicht belegt.
 - **Unkraut, Kompost, Teich, Hecke, Strom, Nutztiere:** Annahmen und Quellen stehen am Kopf der Dateien `28c`, `28d`, `42`, `43`, `46`, `28n` bis `28n6`.
 
 **Kompost:** Die Rotte verdoppelt ihr Tempo je 10 °C und hängt am Verhältnis Grün zu Braun, an Feuchte und Luft. Aus Frischmaterial wird etwa das halbe Volumen.

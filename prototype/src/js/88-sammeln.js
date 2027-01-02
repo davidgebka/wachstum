@@ -145,7 +145,7 @@ const mintSpread = (y) => {
   return add.length;
 };
 const checkDaily = (d) => {
-  if (!SIM) return;
+  if (!SIM) return; bluTag(d);
   const hk = harvestByK(cells, NSTART, d), tot = Object.values(hk).reduce((s, v) => s + v, 0);
   const ownHk = {}, ownL = typeof ownPicks === 'function' ? ownPicks().filter((p) => (p.y || Y0) === st.year) : [];
   ownL.forEach((p) => { ownHk[p.k] = (ownHk[p.k] || 0) + p.kg; });

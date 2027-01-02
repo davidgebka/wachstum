@@ -20,7 +20,7 @@ Regeln in `prototype/src/css/` nennen **Aufgaben und Namen**, nie Farbwerte oder
 | `--weg` | löschen, abbauen, abbrechen einer Baustelle; umrandeter Knopf, immer mit Wort | Akzent als Schrift |
 | `--eilt` | dringend, Warnung, passt nicht; immer mit Wort oder Zeichen | Akzent als Schrift |
 | `--wahl`, `--on-wahl` | ausgewählt oder eingeschaltet | Tinte und Papier der Region |
-| `--fokus` | Tastaturrahmen, Zeiger des Tutorials | Akzent |
+| `--fokus` | Tastaturrahmen, getönte Karte, auf die das Tutorial zeigt | Akzent |
 | `--ok`, `--tg` / `--warn`, `--tw` / `--wa`, `--gold` | gut / Aufmerksamkeit / Wasser, Sterne | aus `farben.ui` |
 
 Eine Region legt eine Rolle um, indem sie in `farben.ui` einen Namen aus ihrer Palette einträgt, zum Beispiel `weg: 'terrakotta'` (Felder `haupt`, `weg`, `eilt`, `wahl`, `fokus`). `15c-oberflaeche.js` macht daraus für helles und dunkles Papier lesbare Farben.
@@ -35,6 +35,8 @@ Knöpfe und Fenster sehen aus wie ausgeschnittenes Papier: **kein Rand, kein Sch
 | `--panel` | Fenster und Menüs, in denen gelesen und entschieden wird: deckend |
 | `--karte` | Karten zum Antippen in einem Fenster |
 | `--knopf` | Nebenknöpfe |
+
+**Zeiger des Tutorials (`.kennZeig`):** Es kommt nie etwas um ein Ding herum dazu, das Ding selbst wechselt die Farbe. Knopf, Beetschild und Aufgabe tragen `--haupt` mit `--on-haupt`, Karten (Tüte, Beet, Feld, Tag) einen hellen Ton aus `--fokus` mit `--ink`. Ist die Tippfläche größer als das Bild, färbt sich nur das Bild. `tests/farben.spec.js` misst die Schrift dabei in jeder Region.
 
 Ein Rand bleibt nur an Eingabefeldern (`--line`), an ausgewählten Karten (`--wahl`), am Hinweis des Tutorials (`--fokus`) und an „Löschen“ (`--weg`). Eine Karte, die ausgewählt sein kann, bekommt keinen schiefen Schnitt, sonst fehlt ihr ein Stück Rand. Pflegeknöpfe am Beet tragen ihre Farbe als Streifen unten.
 

@@ -109,6 +109,7 @@ const stageText = (c, d) => {
   if (k === 'I') return x < 185 ? 'wächst, braucht Wärme' : x < 215 ? 'Blüte, grüne Früchte' : 'Früchte färben sich rot';
   if (k === 'X') return x < 185 ? 'Laub wächst · Spitzen ernten' : x < 225 ? 'Dolden blühen, Schwebfliegen kommen' : 'Samen reifen';
   if (k === 'Q') return x < 185 ? 'Ranken wachsen' : x < 238 ? 'Blüte, Früchte setzen an' : x < 255 ? 'Früchte färben sich' : 'erntereif, wenn der Stiel verkorkt';
+  if (p.blu) return bluBlueht(p, d) ? 'blüht, Bienen und Schwebfliegen kommen' : 'schießt hoch, blüht ab etwa ' + fmt(Math.max(p.m + BLUEHT[k][0], p.blu[0]));
   return d < p.m - 8 ? 'wächst · ' + Math.round(SS(p.a, p.m, d) * 100) + ' %' : d < p.m ? 'fast erntereif' : 'erntereif bis ' + fmt(endOf(p));
 };
 const gdd = (a, d) => { let s = 0; for (let q = a; q < d; q++) s += Math.max(0, WX.tmax[q] - 7 - 3); return Math.round(s); };

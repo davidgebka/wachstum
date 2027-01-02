@@ -38,7 +38,7 @@ const lookOf0 = (c, d) => {
   }
   if (ranktHoch(c.b, p) && k !== 'H') { const w = BLOOMW[k], fl = w ? d >= w[0] && d < w[1] : d >= 158 && d < 200, fr = d >= CROP[k].m - 8 ? 1 : 0; return { key: k + 'k' + (fl ? 'f' : '') + fr, k: k + 'k', p, sc, wx: 1 + (sc - 1) * 0.5, o: { fl, fr } }; }
   if (k === 'B') { const v = d < 160 ? 'B' : d < 186 ? 'B2' : 'B2p', sen = d0 >= p.m + 24; return { key: v + (sen ? 's' : ''), k: v, p, sc, wx: sc, ov: sen ? OVER.Py : null }; }
-  if (k === 'S' && d0 >= p.m + 12) return { key: 'Sb', k: 'Sb', p, sc, wx: sc };
+  if (k === 'S' && d0 >= p.m + 12) { const bl = bluBlueht(p, d0) ? 'Sb' : 'Ss'; return { key: bl, k: bl, p, sc, wx: sc }; } // schießt erst hoch, Blüten nur, wo er blühen darf
   if (k === 'D' && d0 >= p.m + 8) return { key: 'Db', k: 'Db', p, sc, wx: sc };
   if (k === 'P') { const late = d > 198, fl = d >= 165 && d < 194; return { key: 'P' + (late ? 'y' : '') + (fl ? 'f' : ''), k, p, sc, wx: sc, o: { fl }, ov: late ? OVER.Py : null }; }
   if (k === 'Q') { const fl = d >= 185 && d < 238, fr = d < 212 ? '' : d < 242 ? 'g' : 'o'; return { key: 'Q' + (fl ? 'f' : '') + fr, k, p, sc, wx: sc, o: { fl, fr } }; }
@@ -170,6 +170,7 @@ Object.assign(SHAPES, SH3, SHDAUER, SHMAIS, {
   jungK: () => { const m = mk(); m.S('stem', 'M0 0C-1 -7 -1 -13 0 -19', 2.8); m.L('leaf2', 0, -10, -145, 9, 5); m.L('leaf', 0, -12, -35, 9, 5); m.L('shoot', 0, -19, -115, 8.5, 4.6); m.L('leaf3', 0, -19, -65, 8.5, 4.6); return m.s; },
   // E19: Schossen / Samenstände (Salat, Radieschen)
   Sb: () => { const s = B.S().slice(); const m = mk(); m.S('stem', 'M0 -6C-1 -16 1 -24 0 -34', 1.6); m.L('leaf2', 0, -18, -145, 6.5, 2.8); m.L('leaf', 0, -22, -35, 6.5, 2.8); [[-3, -33], [3, -31], [0, -36]].forEach(([x, y]) => m.F('flower', petals(x, y, 2.2, 5))); return s.concat(m.s); },
+  Ss: () => { const s = B.S().slice(); const m = mk(); m.S('stem', 'M0 -6C-1 -16 1 -24 0 -34', 1.6); m.L('leaf2', 0, -18, -145, 6.5, 2.8); m.L('leaf', 0, -22, -35, 6.5, 2.8); [[-3, -33], [3, -31], [0, -36]].forEach(([x, y]) => m.F('leaf3', circ(x, y, 1.3))); return s.concat(m.s); },
   Db: () => { const s = SH3.D().slice(); const m = mk(); m.S('stem', 'M0 -4C-2 -14 2 -24 0 -34', 1.2); m.S('stem', 'M0 -18l-6 -9M0 -22l6 -8', 0.8); [[-6, -27], [6, -30], [0, -35], [-2, -30]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.0, 4))); return s.concat(m.s); },
   a: (o) => { const m = mk(); [[-135, 19, 6.5], [-108, 22, 6], [-72, 22, 6], [-45, 19, 6.5]].forEach(([a, l, w], i) => m.L(i % 2 ? 'sage' : 'sage2', 0, -2, a, l, w)); m.S('stem', 'M0 -2L0 -24', 3); m.F('sage', ell(0, -27, 6.5, 7.5)); if (o && o.fl) m.F('flowerL', petals(0, -32, 4.2, 6)); else m.F('leaf4', ell(0, -26, 4.2, 5.2)); return m.s; },
   f: () => { const m = mk(); m.F('leekW', ell(0, -5, 8.5, 6.5)); [[-18, -10], [-10, -20], [0, -24], [10, -20], [18, -10]].forEach(([x, y], i) => { m.S(i % 2 ? 'dill' : 'leaf', 'M' + P(x * 0.25, -9) + 'Q' + P(x * 0.7, y * 0.8) + ' ' + P(x, y), 1.4); m.S('leaf3', 'M' + P(x * 0.8, y * 0.8) + 'l-3 -3M' + P(x * 0.8, y * 0.8) + 'l3 -3', 1); }); return m.s; },
@@ -209,6 +210,7 @@ const TOPV = kat('TOPV', {
 });
 Object.assign(TOPV, TOP3, TOP4, TOPDAUER, TOPMAIS);
 TOPV.E = TOPV.S; TOPV.F = TOPV.S; TOPV.B2p = () => TOPV.B2({ pods: true });
+TOPV.Ss = () => TOPV.S();
 TOPV.Sb = () => { const s = TOPV.S().slice(); const m = mk(); [[-3, -2], [3, -1], [0, 3]].forEach(([x, y]) => m.F('flower', petals(x, y, 2.6, 5))); return s.concat(m.s); };
 TOPV.Db = () => { const s = TOP3.D().slice(); const m = mk(); [[-3, -3], [4, -1], [0, 4]].forEach(([x, y]) => m.F('flowerW', petals(x, y, 2.2, 4))); return s.concat(m.s); };
 TOPV.a = (o) => { const m = mk(); for (let q = 0; q < 7; q++) m.L(q % 2 ? 'sage' : 'sage2', 0, 0, q * 51, 16, 5.5); m.F(o && o.fl ? 'flowerL' : 'leaf4', circ(0, 0, 6.2)); return m.s; };

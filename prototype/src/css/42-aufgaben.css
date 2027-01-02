@@ -1,7 +1,7 @@
 /* Aufgaben und Ziele */
 
 /* Karten */
-.czWhy{flex:none;border:0;background:var(--knopf);font-weight:800;font-size:var(--s-gross);color:var(--mute);padding:0;width:44px;height:44px;border-radius:var(--e-knopf)}
+.czWhy{flex:none;border:0;background:var(--knopf);font-weight:800;font-size:var(--s-gross);color:var(--ink);padding:0;width:44px;height:44px;border-radius:var(--e-knopf)}
 .czWhy[aria-expanded=true]{background:var(--wahl);color:var(--on-wahl);border-color:var(--ink)}
 .czCard small.czNew{color:var(--mute);font-size:var(--s-klein);line-height:1.3}
 .czNew b{color:var(--mute)}
@@ -34,7 +34,7 @@
 .czCard:has(.czGo:not(.gesperrt)):hover{background:var(--soft)}
 .czCard button:not(.czGo){position:relative;z-index:1}
 .czCard.vorhK{flex-wrap:wrap}
-body .czGo.kennZeig>i{background-color:color-mix(in srgb,var(--fokus) 38%,var(--wahl))}
+body .czGo.kennZeig>i{background-color:var(--haupt);color:var(--on-haupt)}
 @media (max-width:820px) and (max-aspect-ratio:5/4){
  body:not(.sheetFull) .czCard .czNew{display:none}
 }

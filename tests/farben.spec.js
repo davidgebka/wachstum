@@ -1,6 +1,6 @@
 // Farben: Palette je Region, Kontrast, abstrakter Modus, Menü „Darstellung“
 const { test, expect } = require('@playwright/test');
-const { open, ruhe, openCozy, menue } = require('./helpers');
+const { open, ruhe, openCozy, menue, inRegion } = require('./helpers');
 const { rechner } = require('./rechnen');
 const { REGIONEN } = require('./pruefregionen');
 
@@ -141,3 +141,33 @@ test('Figur antippen öffnet das Objektmenü, „Aussehen ändern“ den Editor;
   await expect(page.locator('#dlg')).toHaveClass(/wide/);
   expect(errors).toEqual([]);
 });
+
+// Jede Schrift gegen den Grund, der wirklich darunter liegt: Startfragen und Tutorial färben Dinge um, die es schon gibt
+const BLASS = () => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1; const g = cv.getContext('2d', { willReadFrequently: true });
+  const rgba = (c) => { g.clearRect(0, 0, 1, 1); g.fillStyle = c; g.fillRect(0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const hell = (c) => { const [r, h, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * h + 0.0722 * b; }, auf = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3]));
+  const out = [];
+  for (const e of document.querySelectorAll('#dlg[open] *,#tour *,#tourBox *,#coach *,#seedSheet *,#secPlant *,.kennZeig,.kennZeig *')) {
+    const t = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(' ').trim();
+    if (!t || !e.checkVisibility({ checkVisibilityCSS: true }) || e.closest('[disabled],svg')) continue;
+    const L = []; for (let p = e; p; p = p.parentElement) { const b = rgba(getComputedStyle(p).backgroundColor); if (p.matches('.bedLbl')) L.push(rgba(getComputedStyle(p, '::before').backgroundColor)); if (b[3]) L.push(b); if (b[3] > 0.99) break; }
+    const bg = L.reverse().reduce((u, x) => auf(x, u), [245, 238, 225]), a = hell(auf(rgba(getComputedStyle(e).color), bg)), b = hell(bg), k = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    if (k < 4.5) out.push(t.slice(0, 30) + ': ' + k.toFixed(2));
+  }
+  return out;
+};
+for (const region of REGIONEN) {
+  test('Startfragen und Tutorial sind in ' + region + ' überall lesbar, der Zeiger färbt das Ding selbst', async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 839 }); await inRegion(page, region);
+    await open(page, { keepTour: true }); await page.locator('.tourPick [data-m=cozy]').click(); await expect(page.locator('#tourBox .tourF [aria-pressed=true]')).toBeVisible();
+    expect(await page.evaluate(BLASS), 'Startfragen').toEqual([]);
+    await page.locator('.tourPick [data-g=take]').click(); await ruhe(page);
+    const schild = page.locator('.bedLbl.kennZeig'); await expect(schild).toBeVisible();
+    // kein Kasten um das Schild: Die Tippfläche bleibt leer, das Papier darunter trägt die Farbe
+    const f = await schild.evaluate((e) => [getComputedStyle(e).backgroundColor, getComputedStyle(e, '::before').backgroundColor, getComputedStyle(document.querySelector('.bedLbl:not(.kennZeig)') || document.body, '::before').backgroundColor]);
+    expect(f[0]).toBe('rgba(0, 0, 0, 0)'); expect(f[1]).not.toBe(f[2]); expect(await page.evaluate(BLASS), 'Schild').toEqual([]);
+    await schild.evaluate((e) => e.click()); await expect(page.locator('[data-act=czPick].kennZeig:visible')).toBeVisible(); expect(await page.evaluate(BLASS), 'Beet').toEqual([]);
+    await page.locator('[data-act=czPick].kennZeig:visible').click(); await expect(page.locator('.pk.kennZeig')).toBeVisible(); expect(await page.evaluate(BLASS), 'Tüten').toEqual([]);
+  });
+}

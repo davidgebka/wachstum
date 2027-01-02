@@ -21,8 +21,14 @@ svg:focus-visible{outline:none;background-color:color-mix(in srgb,var(--fokus) 1
 /* Gewählt */
 :where(.dsPalBtn,.chrOpts .th,.tourF button,.pondKinds button)[aria-pressed=true]{outline:none;background:color-mix(in srgb,var(--wahl) 24%,var(--panel));border:0!important;border-radius:0!important}
 
-/* Hervorhebung: der Knopf, auf den Tutorial und Aufgaben zeigen */
-.kennZeig,body .kennZeig,body #objMenu .kennZeig,body #app .kennZeig,body dialog .kennZeig{outline:none;background-color:color-mix(in srgb,var(--fokus) 32%,var(--panel));background-image:none}
+/* Hervorhebung: Worauf das Tutorial zeigt, wechselt selbst die Farbe, es kommt nie ein Kasten dazu. Knöpfe werden zum Hauptknopf, Karten hell getönt */
+.kennZeig,body .kennZeig,body #objMenu .kennZeig,body #app .kennZeig,body dialog .kennZeig{outline:none;background-color:var(--haupt);color:var(--on-haupt);background-image:none;animation:none}
+.kennZeig small{color:inherit;opacity:1}
+body #app :is(.pk,.czBed,.czCell,.czDay).kennZeig,body :is(.pk,.czBed,.czCell,.czDay).kennZeig{background-color:color-mix(in srgb,var(--fokus) 32%,var(--panel));color:var(--ink)}
+:is(.pk,.czBed,.czDay).kennZeig :is(small,.pkGrund){color:var(--ink)}
+/* Beetschild und Aufgabe: Die Tippfläche ist größer als das Bild, gefärbt wird nur das Bild */
+body #app :is(.bedLbl,.czGo).kennZeig,body :is(.bedLbl,.czGo).kennZeig{background:none}
+.bedLbl.kennZeig::before{background:var(--haupt)}
 
 /* Gesperrt */
 .gesperrt,.czCard:has(.czGo.gesperrt),body.guiding .czKopf:not(:has(~ .czCard .czGo:not(.gesperrt))){display:none!important}
