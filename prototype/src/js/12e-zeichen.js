@@ -192,7 +192,7 @@ const DINGZ = {
   drehen: 'drot',
   tonne: 'bdel buildStop ddel hdel pdel sdown smweg weg wegAb',
   groesse: 'pgr wegMehr wildMehr',
-  hand: 'cpet cshoo dpet fang kraul moosAb moosWeg nstr ppet tpet nmilben nraupe nschwarm nwolle',
+  hand: 'cpet cshoo dpet fang kraul moosAb moosWeg nstr ppet tpet cpfl dpfl ppfl nmilben nraupe nschwarm nwolle',
   rufen: 'ccall dcall pcall rhallo swap nlock',
   napf: 'moehre nfutter ngruen nrunde pfeed rast tsalat',
   pinsel: 'dset holzNeu pset',
