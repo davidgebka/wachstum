@@ -271,6 +271,7 @@ wege: [
       ['Sirup mit dem Salz bei mittlerer Hitze etwa acht Minuten einkochen, bis ein Tropfen im kalten Wasser fest wird. Vorsicht, er ist sehr heiß.', 'Vom Herd nehmen und Amaranth und Kerne unterrühren.', 'In eine mit Backpapier ausgelegte Form fest andrücken.', 'Noch lauwarm in Riegel schneiden und auskühlen lassen.'], 'directoalpaladar.com, mexconnect.com']
   },
   nbPause: 9,
+  besuch: { zaun: 2 }, // Besuch kommt mit dem Boot
   haendler: { n: 'Ein Fernhändler (pochtecatl)', bild: 'kiepe', t: 'Er trägt seine Ware auf einem Gestell auf dem Rücken über die Berge und tauscht auf dem Weg zum Markt.', say: ['Ximopanolti!', 'Tianquizco niauh.', 'Cualli xinachtli!'], chr: { skin: 3, hair: 0, hairC: 0, topArt: 'hemd', top: 0, over: 'tilma', overC: 1, pants: 'hose', pantsC: 0 } },
   zug: { n: 'Nashornpelikane (atotolin)', t: 'Atotolin galt als Anführer aller Wasservögel auf dem See.', w: [[62, 80, 1], [305, 325]], farben: ['papier', 'papier', 'tinte'], hals: 6, schnabel: 9, g: 1, vogel: 'nashornpel' },
   nachbarn: [

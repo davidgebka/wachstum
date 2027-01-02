@@ -133,6 +133,7 @@ Verbindlich für alle, die eine Region anlegen oder ändern. Wie man dabei vorge
 ### Figur
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
+| `besuch` | ja, eigener Wert | Wie belebt der Garten ist, passend zum Ort: `zaun` = an so vielen Tagen in vier Wochen steht jemand am Zaun (Gärten an Straße und Kanal haben eigene Passanten und Boote), `helfer` = so viele Leute packen höchstens gleichzeitig mit an (`85zi-mithilfe.js`), `say` = ihre Rufe in der Landessprache |
 | `nbPause` | freiwillig | Ruhezeit in Tagen zwischen zwei Nachbarwünschen (Standard: `NBPAUSE` = 9 Tage; ruhige Regionen nutzen 27) |
 
 ### Pflanzen

@@ -43,11 +43,21 @@ test('Der Händler in Tōhoku fährt mit dem Kleinlaster vor und wieder weg', as
   const o = await page.evaluate(() => window.__E("(() => { st.speed = 0; st.ereig = null; let t = 1e7; const S = () => { for (let i = 0; i < 400; i++) { t += 50; haendlerTick(t); W.push([HDF.st, HDF.x, HAENDLER.m ? HAENDLER.m.visible : false]); } }, W = []; haendlerTick(t); eveL = 0; ereigNeu('haendler', Math.floor(st.day)); S(); const da = W[W.length - 1], halt = haendlerOrt()[2], kam = W.some((q) => q[0] === 'kommt' && !q[2]); st.ereig = null; S(); return { kam, da, halt, weg: hdG.visible, ging: W.some((q) => q[0] === 'geht'), rand: bachRandX(), max: Math.max(...W.map((q) => q[1])) }; })()"));
   expect(o.kam).toBe(true); expect(o.da[0]).toBe('da'); expect(o.da[2]).toBe(true); expect(Math.abs(o.da[1] - o.halt)).toBeLessThan(0.1); expect(o.ging).toBe(true); expect(o.weg).toBe(false); expect(o.max).toBeLessThan(o.rand[1]);
 });
-test('Nachbarn am Zaun: im Schnitt dreimal die Woche, an zufälligen Tagen, und jeder kommt mal dran', () => {
+test('Nachbarn am Zaun: so oft, wie das Paket sagt, an zufälligen Tagen, in stillen Gärten selten, und jeder kommt mal dran', () => {
   REGIONEN.forEach((region) => {
-    const r = rechner({ region, startgarten: true }), o = JSON.parse(r.jetzt((s) => window.__E(s), `JSON.stringify((() => { let n = 0, pause = 0, max = 0, reihe = 0, rmax = 0; for (let y = 0; y < 20; y++) for (let d = 1; d <= 364; d++) { if (zaunTag(st.year + y, d)) { n++; reihe++; pause = 0; } else { pause++; reihe = 0; } max = Math.max(max, pause); rmax = Math.max(rmax, reihe); } const Z = [0, 0, 0]; for (let t = 1; t < 3000; t++) Z[Math.floor(zaunLos(t)() * 3)]++; return { woche: n / (20 * 52), max, rmax, wer: Math.min(...Z) / 3000 }; })())`));
-    expect(o.woche, region).toBeGreaterThan(2.7); expect(o.woche, region).toBeLessThan(3.3); expect(o.max, region).toBeLessThanOrEqual(10); expect(o.rmax, region).toBeLessThanOrEqual(8); expect(o.wer, region).toBeGreaterThan(0.2);
+    const o = E(rechner({ region, startgarten: true }), 'let n = 0; for (let y = 0; y < 40; y++) for (let d = 1; d <= 364; d++) n += zaunTag(st.year + y, d) ? 1 : 0; const Z = [0, 0, 0]; for (let t = 1; t < 3000; t++) Z[Math.floor(zaunLos(t)() * 3)]++; return { n: n / (40 * 13), soll: REG.besuch.zaun, wer: Math.min(...Z) / 3000 }');
+    expect(Math.abs(o.n - o.soll), region).toBeLessThan(0.3); expect(o.wer, region).toBeGreaterThan(0.2); if (['sued', 'lig', 'jp', 'is'].includes(region)) expect(o.soll, region).toBeLessThanOrEqual(3);
   });
+});
+test('Gemeinschaftsgarten: Leute kommen durchs Tor, arbeiten an freien Stellen und gehen wieder; bei Regen und anderswo niemand', async ({ page }) => {
+  await mitE(page); await inRegion(page, 'nyc'); await openCozy(page, { startgarten: true, blatt: false });
+  const o = await page.evaluate(() => window.__E(`(() => {
+    st.speed = 0; st.tut = null; st.ereig = null; st.day = [...Array(200)].map((_, i) => i + 130).find((d) => mithSoll(d) >= 2 && !festHeute()) || 0; const W = wxNow; W.rain = 0; buildGrid(); const A = ggAussen()[0], o = { tag: st.day, max: 0, soll: mithSoll(st.day), start: null, arbeit: new Set(), blockiert: 0, doppelt: 0 };
+    let t = performance.now() + 1e6; for (let i = 0; i < 6000; i++) { t += 50; mithTick(t, 0.05); const L = MITHELFER.filter((H) => H.st); o.max = Math.max(o.max, L.length); if (L.length && !o.start) o.start = Math.hypot(L[0].x - A[0], L[0].z - A[1]);
+      L.forEach((H) => { if (H.st === 'tut') { o.arbeit.add(H.pose); const q = gIdx(H.x, H.z); if (q < 0 || !GRID.free[q]) o.blockiert++; } }); const T = L.filter((H) => H.ort).map((H) => H.ort.id); if (new Set(T).size < T.length) o.doppelt++; }
+    W.rain = 2; for (let i = 0; i < 3000; i++) { t += 50; mithTick(t, 0.05); } o.regen = MITHELFER.filter((H) => H.st).length; W.rain = 0; o.arbeit = o.arbeit.size; return o; })()`));
+  expect(o.tag).toBeGreaterThan(0); expect(o.max).toBe(o.soll); expect(o.start).toBeLessThan(0.3); expect(o.arbeit).toBeGreaterThan(1); expect(o.blockiert).toBe(0); expect(o.doppelt).toBe(0); expect(o.regen).toBe(0);
+  REGIONEN.filter((k) => k !== 'nyc').forEach((region) => expect(E(rechner({ region }), 'return mithSoll(200)'), region).toBe(0));
 });
 test('Nachbarn am Zaun: an freien Tagen steht niemand da, an Besuchstagen schon', async ({ page }) => {
   await mitE(page); await inRegion(page, 'sued'); await openCozy(page, { startgarten: true, blatt: false }); const z = (x) => page.evaluate((q) => window.__E(q), x);

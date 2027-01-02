@@ -242,6 +242,7 @@ REGDEF.wid = (S) => ({
     { d: 215, n: 'Großer Teiltag', bau: ['wimpel', 'melonen'], farben: ['ocker', 'maigruen'], t: 'Zwiebeln, Kohl und Tomaten sind reif: Jede Frau nimmt ihren gleichen Korb mit.', say: 'Un panier pour chacune.' }
   ],
   nbPause: 9,
+  besuch: { zaun: 12 }, // Alle holen hier Wasser, da schaut ständig jemand vorbei
   haendler: undefined, zug: undefined,
   nachbarn: [
     { id: 'kumba', n: 'Kumba', wer: 'Vorsitzende der Montagsgruppe, zählt die Körbe', ab: 0, mag: ['à', 'Z', 'T', 'ô'], t: 'Sie hält die Gruppe zusammen und achtet darauf, dass jeder Korb gleich voll ist.',

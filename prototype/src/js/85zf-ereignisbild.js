@@ -81,6 +81,13 @@ OBJX.push({ k: 'haendlerG', mesh: () => (haendlerDa() && hdG.children.length ? h
 // ---- Besuch im Garten: durch den Zugang herein, an zwei Beeten stehen bleiben, wieder hinaus ----
 const GARTENGAST = { st: '', m: null, p: null, P: [], x: 0, z: 0, walk: 0, t0: 0, halt: 0, next: 0, dir: 0 };
 const ggAussen = () => { const ax = anlegerX(), w = hofWeg(); return ax != null ? [[ax, kanalPlan().u - 0.2]] : STR ? [torWeg()[1], torWeg()[0]] : w ? [[w.x, w.z1 - 0.3], [w.x, w.z0]] : zugang() ? [[zugOrt(0.5).x, zugOrt(0.5).z], [zugOrt(-0.3).x, zugOrt(-0.3).z]] : null; };
+// Wer im Garten unterwegs ist (G: x, z, dir, walk, Weg P aus [x, z, Ziel?], Figur p, Bild m): s Meter weitergehen, liefert das Ziel, an dem er ankommt; und das Bild dazu
+const gastGeh = (G, s) => { while (s > 0 && G.P.length) { const q = G.P[0], dx = q[0] - G.x, dz = q[1] - G.z, l = Math.hypot(dx, dz); if (l > 0.001) G.dir = Math.atan2(dx, dz); if (l > s) { G.x += dx / l * s; G.z += dz / l * s; G.walk += s; return null; } G.x = q[0]; G.z = q[1]; G.walk += l; s -= l; G.P.shift(); if (q[2]) return q[2]; } return null; };
+const gastBild = (G, t, pose, gr) => {
+  const cd = camDir(st.az, st.el), dx = Math.sin(G.dir), dz = Math.cos(G.dir), re = dx * cd.z - dz * cd.x, vor = dx * cd.x + dz * cd.z, geht = pose === 'walk', back = vor < -0.25, f = geht ? Math.floor(G.walk / 0.17) % 4 : pose === 'idle' ? Math.floor(t / 520) % 2 : Math.floor(t / (WORKF[pose] || 420)) % (WORKF[pose] ? 4 : 2), h = CHRH * gr;
+  G.m.userData.w = h * CW / CH; G.m.userData.h = h; G.m.userData.face = re > 0 ? 1 : -1;
+  showFlat(G.m, G.x, terraceY(G.x, G.z), G.z, geht || pose === 'idle' ? passantTex(G.p, pose, f, back ? 'qb' : Math.abs(vor) < 0.62 && geht ? 's' : 'q', back) : passantTex(G.p, pose, f, 's'));
+};
 const ggWeg = () => { const G = GARTENGAST; G.st = ''; if (G.m) G.m.visible = false; if (G.p) Object.values(G.p.tex).forEach((x) => x.dispose()); G.p = null; };
 const ggStart = (e, t) => {
   const A = ggAussen(), nb = nbVon(e.q); if (!A || !nb || !BEDS.length) return false; buildGrid(); const i0 = nearestFree(...A[A.length - 1]); let v = i0; const P = A.slice();
@@ -92,10 +99,9 @@ const ggTick = (t, dt) => {
   const G = GARTENGAST; if (!G.st) { const e = ereigAn('besuch'); if (!e || t < G.next || st.roots || eveL > 0.1 || !isCozy() || st.lvl !== 'garden' || REDUCE || (wxNow && wxNow.rain > 0.6)) return; if (!ggStart(e, t)) { G.next = t + 8000; } return; }
   if (st.roots || eveL > 0.1 || !nbVon(G.p.nb.id)) { ggWeg(); return; } let geht = G.st === 'geh';
   if (!geht && t > G.halt) { G.st = 'geh'; geht = true; }
-  if (geht && st.speed < 1) { let s = 0.75 * dt; while (s > 0 && G.P.length) { const q = G.P[0], dx = q[0] - G.x, dz = q[1] - G.z, l = Math.hypot(dx, dz); if (l > 0.001) G.dir = Math.atan2(dx, dz); if (l > s) { G.x += dx / l * s; G.z += dz / l * s; G.walk += s; s = 0; } else { G.x = q[0]; G.z = q[1]; G.walk += l; s -= l; G.P.shift(); if (q[2]) { G.st = 'schau'; G.halt = t + 6500; G.dir = Math.atan2(q[2].x - G.x, q[2].z - G.z); ruf(G.m, wahl(nbErinnert(G.p.nb) ? [nbErinnert(G.p.nb)] : G.p.nb.say.gruss), 4600); break; } } } }
+  if (geht && st.speed < 1) { const q = gastGeh(G, 0.75 * dt); if (q) { G.st = 'schau'; G.halt = t + 6500; G.dir = Math.atan2(q.x - G.x, q.z - G.z); ruf(G.m, wahl(nbErinnert(G.p.nb) ? [nbErinnert(G.p.nb)] : G.p.nb.say.gruss), 4600); } }
   if (!G.P.length && G.st === 'geh') { if (st.ereig && st.ereig.id === 'besuch') st.ereig.f = 1; ggWeg(); save(); return; }
-  const cd = camDir(st.az, st.el), dx = Math.sin(G.dir), dz = Math.cos(G.dir), re = dx * cd.z - dz * cd.x, vor = dx * cd.x + dz * cd.z, back = vor < -0.25, f = geht ? Math.floor(G.walk / 0.17) % 4 : Math.floor(t / 520) % 2, h = CHRH * (G.p.nb.klein ? 0.76 : 0.98);
-  G.m.userData.w = h * CW / CH; G.m.userData.h = h; G.m.userData.face = re > 0 ? 1 : -1; showFlat(G.m, G.x, terraceY(G.x, G.z), G.z, passantTex(G.p, geht ? 'walk' : 'idle', f, back ? 'qb' : Math.abs(vor) < 0.62 && geht ? 's' : 'q', back));
+  gastBild(G, t, geht ? 'walk' : 'idle', G.p.nb.klein ? 0.76 : 0.98);
 };
 OBJX.push({ k: 'gartengast', mesh: () => (GARTENGAST.st && GARTENGAST.m && GARTENGAST.m.visible ? GARTENGAST.m : null), def: () => null, tipp: () => { nbDialog(GARTENGAST.p.nb.id); return true; } });
 
@@ -124,4 +130,4 @@ const zugvTick = (t) => {
   Z.V.forEach((v, i) => { const b = u - v.r * 0.56, c = Z.off + v.q * v.r * 0.6, x = LAWN.x + Z.dx * b - Z.dz * c, zz = LAWN.z + Z.dz * b + Z.dx * c, y = ZUGH + 0.05 * Math.sin(t / 700 + i * 1.9), g = REG.zug.g || 0.8; v.m.position.set(x, y, zz); v.m.rotation.set(0, ry, 0); v.m.scale.set(face * g, g * 1.1, 1); v.m.material = Z.M[Math.floor(t / 330 + i * 0.37) % 2]; v.s.position.set(x, 0.05, zz); v.s.scale.set(g * 0.5, 1, g * 0.22); v.s.visible = Math.abs(x - LAWN.x) < LAWN.w / 2 && Math.abs(zz - LAWN.z) < LAWN.d / 2; });
 };
 OBJX.push({ k: 'zugvogel', mesh: () => (zugG.visible && ZUGV.V.length ? ZUGV.V[0].m : null), def: () => null, tipp: () => { const z = ZUGV.s, t = z && zugText(z); if (!t) return false; toast(REG.zug.vogel ? sawBird(REG.zug.vogel, t) : t); return true; } });
-const ereigBildTick = (t, dt) => { haendlerTick(t); ggTick(t, dt); zugvTick(t); };
+const ereigBildTick = (t, dt) => { haendlerTick(t); ggTick(t, dt); mithTick(t, dt); zugvTick(t); };

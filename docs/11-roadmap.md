@@ -1,6 +1,6 @@
 # Roadmap
 
-**Stand: 2. Januar 2027, `v0.178`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
+**Stand: 2. Januar 2027, `v0.179`.** Spielbar sind Süddeutschland, Ligurien, Tōhoku, Südisland, New York und Xochimilco. Dies ist die einzige gültige Roadmap; was fertig ist, steht ausführlich im [Archiv](archiv/roadmap-bis-v0.45.md).
 
 ## Reihenfolge
 
@@ -424,6 +424,7 @@ Idee von David am 24.12., vor New York eingeplant (E32). Ein gemeinsames System,
 | **E48** | Dachgarten 2040 (1.1.2027, Punkt 227) | Die Stadt ist **Kuala Lumpur**, auf dem Dach eines Wohnblocks. Der Ort ist eingeplant, die Pause für neue Regionen (E44) gilt weiter. Gebaut wird erst auf Davids Startzeichen. |
 | **E49** | Mehr Leben im Garten (1.1.2027) | Aus 30 Vorschlägen gewählt: 1, 3, 4, 11, 17 und 26 mit 28 zusammen, allgemein **mehr Leben**. Obstbäume haben **keine feste Obergrenze**, der Platz entscheidet. Einzelheiten in [Etappe L](#etappe-l--mehr-leben-im-garten). |
 | **E50** | Aufräumen und Zeichen (2.1.2027) | **Im Zweifel lieber ein Zeichen als ein Wort**, das Wort bleibt bei langem Drücken, mit der Maus und für Vorleseprogramme. Regeln und Liste in [oberflaeche.md](stil/oberflaeche.md). Der alte Stil „klassisch“ ist weg (liegt in Git vor `v0.173`). Fertig mit `v0.172.3` bis `v0.175`. Danach: Styling je Bauteil an einer Stelle (`v0.176`), doppelter Code zusammengelegt (`v0.177`), blasse Zeichen wieder sichtbar (`v0.178`). |
+| **E51** | Besuch passt zum Ort (2.1.2027) | **Cozy heißt: Nachbarn kommen selten**, vor allem in Süddeutschland, Ligurien und Japan. Wie belebt ein Garten ist, steht im Regionspaket (`besuch`). New York ist Gemeinschaftsgarten, dort helfen Leute aus dem Viertel mit (`v0.179`). Verworfen: Besuch öfter, Nachbarn an den Tisch einladen, Jonas im Nachbargarten. |
 
 ## Was fertig ist
 

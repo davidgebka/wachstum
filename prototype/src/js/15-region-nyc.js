@@ -126,6 +126,8 @@ wege: [
   pacht: { kurz: 'ein Dollar im Monat.', t: 'Die Stadt New York verpachtet das Grundstück an die Gärtnerinnen und Gärtner vom Block, für einen Dollar im Monat. Alle Nachbarn haben unterschrieben. Einen solchen Vertrag hat es in dieser Stadt noch nie gegeben.' },
   schutt: { karre: [20, 2], tag: 3 },
   nbPause: 9,
+  // Gemeinschaftsgarten: Hier packen Leute aus dem Viertel mit an. Die Straße davor hat ohnehin Passanten
+  besuch: { zaun: 2, helfer: 4, say: ['Where do you want me?', 'Got another shovel?', 'I will take this corner.', 'This dirt is looking better every week!', 'My kids want to plant something too.', 'Many hands, baby!'] },
   haendler: { n: 'Der Mann mit dem Pushcart', bild: 'karren', t: 'Er schiebt seinen Karren durch die Blocks und hat immer etwas dabei, das jemand nicht mehr brauchte.', say: ['Hey, wanna trade?', 'Take a look, looking is free.', 'Got some good seeds today!'], chr: { skin: 3, hair: 0, hairC: 0, topArt: 'hemd', top: 3, pants: 'hose', pantsC: 2, hat: 'basecap' } },
   zug: { n: 'Kanadagänse', t: 'New York liegt an der großen Zugstraße entlang der Atlantikküste. Ihr Rufen hört man sogar über dem Verkehr.', w: [[66, 84, 1], [280, 310]], farben: ['bronze', 'holz', 'dunkelholz'], kopf: 'tinte', hals: 10, schnabel: 2.4, g: 0.78 },
   nachbarn: [

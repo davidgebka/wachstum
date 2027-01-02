@@ -392,6 +392,7 @@ wege: [
   ] },
   // Ruhige Nachbarn am Zaun (E45 #13): seltener als in New York, keine Aufgabenflut
   nbPause: 27,
+  besuch: { zaun: 2 }, // Man kennt sich, aber jeder hat seinen eigenen Garten
   haendler: { n: 'Resi mit dem Lastenrad', bild: 'rad', t: 'Resi fährt mit dem Lastenrad von Garten zu Garten und tauscht, was die einen übrig haben und die anderen suchen.', say: ['Grüß Gott! Magst was tauschen?', 'Schau ruhig nei in mei Kischt.', 'Heut han i was Bsonders dabei.'], chr: { skin: 1, hair: 2, hairC: 2, topArt: 'hemd', top: 3, pants: 'hose', pantsC: 1 } },
   zug: { n: 'Kraniche', t: 'Viele fliegen inzwischen über Oberschwaben und Bayern. Man hört ihr Trompeten, lange bevor man sie sieht.', w: [[44, 62, 1], [290, 314]], farben: ['schiefer', 'sand', 'tinte'], kopf: 'zinnober', hals: 12, beine: true, g: 0.9 },
   nachbarn: [

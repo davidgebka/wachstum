@@ -652,6 +652,7 @@ wege: [
     fish_feed: ['Basta un pizzico.']
   },
   nbPause: 27,
+  besuch: { zaun: 2 }, // Oben am Hang kommt selten jemand vorbei
   haendler: { n: 'Der Ambulante', bild: 'karren', t: 'Seine Ape steht unten an der Straße, das letzte Stück schiebt er den Karren. Er tauscht Samen und Hausrat gegen Gemüse.', say: ['Buongiorno! Facciamo uno scambio?', 'Guardi pure, guardare non costa niente.', 'Semi buoni, roba di casa!'], chr: { skin: 2, hair: 0, hairC: 4, topArt: 'hemd', top: 2, pants: 'hose', pantsC: 2, hat: 'basken' } },
   zug: { n: 'Kraniche (gru)', t: 'Sie kommen übers Meer oder ziehen darauf zu. An guten Tagen zählt man hier Tausende.', w: [[56, 74, 1], [298, 322]], farben: ['schiefer', 'sand', 'tinte'], kopf: 'zinnober', hals: 12, beine: true, g: 0.9 },
   nachbarn: [

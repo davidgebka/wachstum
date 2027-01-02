@@ -1,11 +1,19 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.178",
+  "version": "0.179",
   "datum": "2027-01-02",
   "neu": [
-    "Kleine Zeichen sind in jeder Region gut zu sehen: die Wolke und die grauen Gesichter in Xochimilco, die Blüte in Japan und Island, der Winter im Jahresband"
+    "Jeder Garten ist so belebt, wie es zu seinem Ort passt: In Süddeutschland, Ligurien, Japan und Island kommt nur noch selten jemand an den Zaun",
+    "In New York packen Leute aus dem Viertel mit an: Sie kommen durchs Tor, arbeiten in den Beeten und am Schutt und gehen wieder. Tipp sie an, dann reden sie mit dir"
   ],
   "frueher": [
+    {
+      "version": "0.178",
+      "datum": "2027-01-02",
+      "neu": [
+        "Kleine Zeichen sind in jeder Region gut zu sehen: die Wolke und die grauen Gesichter in Xochimilco, die Blüte in Japan und Island, der Winter im Jahresband"
+      ]
+    },
     {
       "version": "0.177",
       "datum": "2027-01-02",

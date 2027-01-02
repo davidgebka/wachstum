@@ -637,6 +637,7 @@ wege: [
     fish_feed: ['ごはんは少しだけでいいよ。']
   },
   nbPause: 27,
+  besuch: { zaun: 2 }, // Der nächste Hof liegt ein Stück weg
   haendler: { n: 'Der Händler mit dem kleinen Laster', bild: 'laster', t: 'Mit seinem Kleinlaster (軽トラ, kei-tora) fährt er über die Feldwege von Dorf zu Dorf. Hinten liegt, was er unterwegs eingetauscht hat, und frisches Gemüse nimmt er immer gern.', say: ['こんにちは。何か取り替えませんか？', 'どうぞ、荷台を見ていってください。', 'いい種が入っていますよ。'], chr: { skin: 1, hair: 0, hairC: 4, topArt: 'hemd', top: 1, pants: 'hose', pantsC: 2, hat: 'kappe' } },
   zug: { n: 'Singschwäne (白鳥)', t: 'Sie überwintern auf den Flüssen und Teichen von Tōhoku und fliegen im Frühling zurück in den Norden.', w: [[66, 84, 1], [288, 308]], farben: ['papier', 'papier', 'papier'], hals: 15, g: 0.95 },
   nachbarn: [

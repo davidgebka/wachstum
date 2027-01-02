@@ -519,6 +519,7 @@ wege: [
     craft_nest: ['Passleg stærð fyrir lítinn fugl.'], fish_feed: ['Bara smávegis, takk.']
   },
   nbPause: 27,
+  besuch: { zaun: 1 }, // Der nächste Hof ist weit
   haendler: { n: 'Die Händlerin vom Flohmarkt', bild: 'karren', t: 'Was auf dem Flohmarkt übrig blieb, bringt sie mit dem Karren vorbei. Am liebsten nimmt sie dafür etwas Frisches aus dem Glashaus.', say: ['Góðan daginn! Viltu skipta?', 'Kíktu bara í vagninn.', 'Ég tek gjarnan grænmeti.'], chr: { skin: 0, hair: 2, hairC: 1, topArt: 'hemd', top: 2, pants: 'hose', pantsC: 1 } },
   zug: { n: 'Kurzschnabelgänse (heiðagæsir)', t: 'Sie brüten im Hochland und verbringen den Winter auf den Britischen Inseln.', w: [[94, 114, 1], [265, 280]], farben: ['schiefer', 'bronze', 'kohle'], kopf: 'dunkelholz', hals: 7, schnabel: 2.4, g: 0.72 },
   nachbarn: [

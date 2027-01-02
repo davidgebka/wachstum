@@ -83,7 +83,7 @@ const passantChr = (r) => {
 };
 const passantNeu = (t) => {
   let p = PASSANT.L.find((q) => !q.da); if (!p) { if (PASSANT.L.length >= (festVoll() ? PASSANT.fest : PASSANT.max)) return null; p = { m: mkFlat(1, 1), tex: {} }; PASSANT.L.push(p); }
-  const r = Math.random, kost = festKostuem(), kind = r() < (kost ? 0.75 : 0.22), s = r() < 0.5 ? 1 : -1, W = GARD.lawn.w / 2 + 0.4; const wu = nbWunsch(), frei = nbListe().filter((q) => nbDa(q) && !PASSANT.L.some((x) => x.da && x.nb === q)); p.nb = wu && frei.includes(wu.q) ? wu.q : frei.length && r() < 0.15 ? frei[Math.floor(r() * frei.length)] : null; p.bas = p.nb ? nbChr(p.nb) : passantChr(r); p.tag = -1; p.warte = 0;
+  const r = Math.random, kost = festKostuem(), kind = r() < (kost ? 0.75 : 0.22), s = r() < 0.5 ? 1 : -1, W = GARD.lawn.w / 2 + 0.4; const wu = nbWunsch(), frei = nbListe().filter((q) => nbDa(q) && !hilftGerade(q) && !PASSANT.L.some((x) => x.da && x.nb === q)); p.nb = wu && frei.includes(wu.q) ? wu.q : frei.length && r() < 0.15 ? frei[Math.floor(r() * frei.length)] : null; p.bas = p.nb ? nbChr(p.nb) : passantChr(r); p.tag = -1; p.warte = 0;
   const brett = kind && !p.nb && !kost && !(wxNow && wxNow.rain > 0.6) && r() < 0.5; Object.assign(p, { kost: kost && kind && !p.nb ? 1 + Math.floor(r() * 3) : 0, isst: false, brett, da: true, s, x: -s * W, z: strZ() + 0.45 + r() * (STR.gehweg - 1.15), v: (0.7 + 0.5 * r()) * (kind ? 1.15 : 1), h: kind ? 0.68 + 0.1 * r() : 0.94 + 0.12 * r(), walk: 0, st: 'geh', halt: r() < 0.35 ? (r() - 0.5) * W * 1.3 : null, t0: t }); if (p.nb) { p.h = p.nb.klein ? 0.76 : 0.98; p.halt = strX('tor') + 0.35; p.z = strZ() + 0.4; p.warte = wu && wu.q === p.nb ? 26000 : 8000; }
   if (brett) { p.v = 2 + 0.5 * r(); p.halt = null; if (!p.b) { p.b = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.025, 0.15), lam(TOPF.zinnober)); scene.add(p.b); } }
   else if (festTafel() && !p.nb) { const F = festTafel(); p.z = F.z + (blockfest() && r() < 0.5 ? -0.62 : 0.66); p.halt = F.x + (r() - 0.5) * F.l * 0.9; p.warte = 20000 + 30000 * r(); } // sucht sich einen Platz am Tisch
@@ -121,7 +121,7 @@ const stoopTick = (t) => {
   const L = GARD.lawn, bz = -0.2 + L.d / 2 + 0.4, doorX = -L.w / 2 - 1.98;
   STOOP.L.forEach((s, i) => {
     if (!s.da || !s.nb || i >= soll) { if (s.m) s.m.visible = false; return; }
-    if (PASSANT.L.some((p) => p.da && p.nb === s.nb)) { s.m.visible = false; return; }
+    if (hilftGerade(s.nb) || PASSANT.L.some((p) => p.da && p.nb === s.nb)) { s.m.visible = false; return; }
     const f = Math.floor(t / 1200 + i) % 2, tex = passantTex(s, 'sit', f, 'q'), h = CHRH * (s.nb.klein ? 0.76 : 0.96);
     s.m.userData.w = h * CW / CH; s.m.userData.h = h; s.m.userData.face = 1;
     // Zwei Plätze sauber auf den Stufen der außen liegenden Haustreppe
@@ -130,7 +130,7 @@ const stoopTick = (t) => {
   });
   // Gelegentlich nutzt jemand die Haustür (kommt heraus oder geht hinein)
   if (!STOOP.door && t > STOOP.doorT && Math.random() < 0.02) {
-    const out = Math.random() < 0.5, nb = nbListe().find((q) => nbDa(q));
+    const out = Math.random() < 0.5, nb = nbListe().find((q) => nbDa(q) && !hilftGerade(q));
     const bas = nb ? nbChr(nb) : passantChr(Math.random);
     STOOP.door = { m: mkFlat(1, 1), tex: {}, bas, ch: passantKleid({ bas }), out, t0: t, dur: 4200, h: 0.94 };
     STOOP.doorT = t + 24000 + Math.random() * 20000;
@@ -166,9 +166,10 @@ const zaunGastWeg = () => {
   Object.values(ZAUNGAST.tex || {}).forEach((x) => x.dispose());
   ZAUNGAST.tex = {};
 };
-// An welchen Tagen jemand vorbeischaut: je Woche zwei bis vier ausgeloste Tage, im Schnitt drei, für denselben Tag immer gleich. Nur an dem Tag, an dem ein Wunsch aufkommt, steht der Nachbar sicher da
-const zaunLos = (n) => { const r = zufall((n * 48271 + 977) % 2147483646 + 1); r(); r(); r(); return r; };
-const zaunTag = (y, d) => { const n = tagNr(y, d), w = Math.floor(n / 7), r = zaunLos(w), T = [0, 1, 2, 3, 4, 5, 6], k = 2 + Math.floor(r() * 3); for (let i = 6; i > 0; i--) { const q = Math.floor(r() * (i + 1)); [T[i], T[q]] = [T[q], T[i]]; } return T.indexOf(n - w * 7) < k; };
+// An welchen Tagen jemand vorbeischaut: REG.besuch.zaun sagt, wie oft in vier Wochen. Ausgelost je vier Wochen, einer mehr oder weniger, für denselben Tag immer gleich.
+// Dazu kommt der Tag, an dem ein Wunsch aufkommt: Da steht der Nachbar sicher da
+const BLOCK = 28, zaunLos = (n) => { const r = zufall((n * 48271 + 977) % 2147483646 + 1); r(); r(); r(); return r; };
+const zaunTag = (y, d) => { const n = tagNr(y, d), w = Math.floor(n / BLOCK), r = zaunLos(w), T = Array.from({ length: BLOCK }, (_, i) => i), k = REG.besuch.zaun - 1 + Math.floor(r() * 3); for (let i = BLOCK - 1; i > 0; i--) { const q = Math.floor(r() * (i + 1)); [T[i], T[q]] = [T[q], T[i]]; } return T.indexOf(n - w * BLOCK) < k; };
 const zaunGastTick = (t) => {
   if (STR || KAN || !nbListe().length || st.roots || eveL) { if (ZAUNGAST.da || (ZAUNGAST.m && ZAUNGAST.m.visible)) zaunGastWeg(); return; }
   const wu = nbWunsch(), frei = nbListe().filter((q) => (nbDa(q) || nbSt(q.id).w) && !(GARTENGAST.st && GARTENGAST.p.nb === q) && (!haendlerDa() || nbSt(q.id).w)); // wer gerade im Garten ist, steht nicht am Zaun
