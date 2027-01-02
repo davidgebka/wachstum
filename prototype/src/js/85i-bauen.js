@@ -79,7 +79,7 @@ const bauKnopfOk = (btn, wasBau, platz) => {
   setTimeout(() => { if (btn.isConnected && btn.textContent === txt) btn.textContent = txt; }, 1600);
 };
 const bauPlatzStart = (reopenFn, startFn) => {
-  const y = dlg && dlg.open && typeof dlgIn !== 'undefined' && dlgIn ? dlgIn.scrollTop : 0;
+  const y = dlg.open ? $('#dlgIn').scrollTop || dlg.scrollTop : 0;
   bauRueck = reopenFn ? { fn: reopenFn, y } : null;
   if (dlg && dlg.open) zuDlg();
   startFn();
@@ -90,7 +90,7 @@ const bauPlatzZurueck = () => {
   setTimeout(() => {
     if ((dlg && dlg.open) || treePlace) return;
     r.fn();
-    if (r.y && typeof dlgIn !== 'undefined' && dlgIn) dlgIn.scrollTop = r.y;
+    if (r.y) { $('#dlgIn').scrollTop = r.y; dlg.scrollTop = r.y; } // je nach Breite scrollt das Fenster oder sein Inhalt
   }, 60);
 };
 const bauNotiz = () => {

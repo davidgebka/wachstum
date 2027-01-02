@@ -428,6 +428,15 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   if (fail.length === n0) ok(`204-Guard: 0 doppelte Top-Level const/let, !important=${imp}/36`);
 }
 
+// 7. Jeder Name, den das Programm benutzt, muss es auch geben. Ein „typeof X !== 'undefined'“ verdeckt Tippfehler sonst für immer
+{
+  const { Linter } = require('eslint'), globals = require('globals'), zeilen = [], woher = [];
+  for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js')).sort()) read(f).split('\n').forEach((l, i) => { zeilen.push(l); woher.push(`${f}:${i + 1}`); });
+  const funde = new Linter().verify(`(() => { const $ = null, INFO = null;${zeilen.join('\n')}\n})();`, { languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, THREE: 'readonly' } }, rules: { 'no-undef': ['error', { typeof: true }] } });
+  funde.forEach((m) => bad(`${woher[m.line - 1]}: ${m.message}`));
+  if (!funde.length) ok('Namen: alles, was das Programm benutzt, gibt es auch');
+}
+
 if (fail.length) {
   console.error(`\nFAILED (${fail.length} issue(s))`);
   process.exit(1);

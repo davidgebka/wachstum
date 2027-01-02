@@ -30,7 +30,6 @@ const jahrTick = (d, hoch) => {
   const w = Math.max(0, 1 - Math.max(0, hoch) / 0.45) * (1 - eveL); // tiefe Sonne wärmt, der Abend kühlt
   U.uTag.value.set(L.tief[0] * w + L.abend[0] * eveL, L.tief[1] * w + L.abend[1] * eveL, L.tief[2] * w + L.abend[2] * eveL);
 };
-let bgHills = null, bgHillPaths = [];
 const hemi = new THREE.HemisphereLight(SCN.hemi ? SCN.hemi[0] : STYLE.c('hemiOben'), SCN.hemi ? SCN.hemi[1] : STYLE.c('hemiUnten'), STYLE.c('hemiStaerke')); scene.add(hemi);
 const sunL = new THREE.DirectionalLight(SCN.sun || STYLE.c('sonneLicht'), STYLE.c('sonneStaerke')); scene.add(sunL); scene.add(sunL.target);
 if (LIC.schattenArt === 'karte') STYLE.karteAn(R, sunL, LIC, scene);

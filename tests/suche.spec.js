@@ -35,6 +35,13 @@ test('Suche: Gesperrtes nennt die Stufe, die es freischaltet', () => {
   expect(zu.length).toBeGreaterThan(5); expect(zu.some((t) => /^Ab Stufe \S/.test(t))).toBe(true);
 });
 
+test('Strg+Z nimmt den letzten Schritt zurück, in einem offenen Fenster nicht', async ({ page }) => {
+  await open(page); const beete = () => page.evaluate(() => window.__api.tx((o) => o.BEDS.length)), vor = await beete();
+  await page.evaluate(() => window.__api.tx((o) => o.ACT.delBed({ dataset: { id: o.BEDS[0].id, sure: '1' } }))); expect(await beete()).toBe(vor - 1);
+  await page.keyboard.press('Control+k'); await page.evaluate(() => document.activeElement.blur()); await page.keyboard.press('Control+z'); expect(await beete()).toBe(vor - 1);
+  await page.keyboard.press('Escape'); await page.keyboard.press('Control+z'); await expect.poll(beete).toBe(vor);
+});
+
 test('Suche: Strg+K, Pfeile, Enter, Esc und Zuletzt benutzt', async ({ page }) => {
   await open(page); const ein = page.locator('#suIn');
   await page.keyboard.press('Control+k'); await expect(ein).toBeFocused();

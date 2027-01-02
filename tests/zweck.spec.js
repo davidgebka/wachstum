@@ -84,6 +84,8 @@ test('Kanal: Schöpfen macht ihn klar, im klaren Wasser zeigt sich der Gast, ver
   E("st.tut = null; autoWater = false; st.day = 130; runSim(); window.__naß = wAt(cells[0], 130)"); const zu = J('kanalZu(130)'); expect(zu).toBeGreaterThan(0.5); expect(J('[axoTag(130), CMD.axolotl()]')).toEqual([false, false]);
   E("for (let d = 10; d < 130; d += 10) ACTS.push({ t: 'schoepf', b: 'kanal', d, y: st.year }); resim()"); expect(J('kanalZu(130)')).toBeLessThan(0.1); expect(J('wAt(cells[0], 130) > window.__naß')).toBe(true);
   expect(J('[CMD.schoepfen(), CMD.schoepfen()]')).toEqual([true, false]); expect(J('Array.from({ length: 12 }, (_, i) => axoTag(120 + i)).some(Boolean)')).toBe(true); // eine Fahrt am Tag
+  // der Gast lässt sich auch hinstellen: ein Fehler beim Bauen blendet sonst alle Tiere aus (v0.172.3)
+  expect(J('(() => { const G = axoBau(); return [G.parent === faunaG, G.children.length > 0]; })()')).toEqual([true, true]);
 });
 test('Markt ohne Geld: Körbe werden zu Ware; Saatwürfel ohne Pikieren, veredelt gibt es 1490 nicht', async () => {
   const p = rechner({ region: 'xoc' }), J = (x) => p.jetzt((s) => JSON.parse(window.__E('JSON.stringify(' + s + ') || "null"')), x), E = (x) => p.jetzt((s) => { window.__E(s); }, x);

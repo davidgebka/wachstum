@@ -7,7 +7,7 @@ const axoBau = () => {
   const G = new THREE.Group(), T = bauTeile(G), c = TOPF.bronze, k = TOPF.zinnober; // die wilden sind braun, rosa sind nur die in Aquarien
   T.geo(new THREE.SphereGeometry(0.1, 10, 7), c, 0.26, 0, 0, 0, 0, 0); T.rund(0.075, 0.05, 0.34, 9, c, 0.07, 0, 0, 0, 0, -Math.PI / 2); T.geo(new THREE.ConeGeometry(0.05, 0.36, 8), c, -0.26, 0, 0, 0, 0, Math.PI / 2); T.kasten(0.3, 0.012, 0.03, k, -0.2, 0.04, 0);
   [-1, 1].forEach((s) => { [0.17, 0.2, 0.23].forEach((x, i) => T.stab([x, 0.02, s * 0.07], [x - 0.1 + i * 0.03, 0.03, s * (0.2 - i * 0.015)], 0.014, k, 5)); [0.14, -0.05].forEach((x) => T.stab([x, -0.01, s * 0.05], [x + 0.04, -0.01, s * 0.15], 0.014, c, 5)); T.geo(new THREE.SphereGeometry(0.016, 6, 5), TOPF.tinte, 0.31, 0.06, s * 0.055); });
-  T.fertig(); G.scale.setScalar(1.25); G.visible = false; world.add(G); return G;
+  T.fertig(); G.scale.setScalar(0.85); G.visible = false; faunaG.add(G); return G;
 };
 // Bahn: im Kanal vor dem letzten Streifen, u von 0 bis 1 nach Süden
 const axoOrt = (u) => { const S = kanalPlan().streifen, q = S[S.length - 1]; return { x: q.x0 - KAN.kanal / 2, z: q.z0 + (q.z1 - q.z0) * (0.12 + 0.3 * u) }; };

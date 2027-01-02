@@ -5,7 +5,6 @@ STYLE.stile.papier = {
   palette: 'papier',
   defaultPalette: 'basis20', // kanonische 20-Farben-Basispalette (00l-paletten-labor.js); frei überschreibbar in Menü Darstellung
   tierAn: true, // Tiere in Papierschnitt: Kleintiere und Hund (65b-tiere-papier.js, Daten 00k-tier-daten.js, C3-4)
-  puppeAn: false, // alte vtracer-Gliederpuppe (64b-puppe.js) abgelöst durch native Bezier-Figur
   puppeNativ: true, // P1 (20.12.): offener Katalog (00n-puppe-katalog.js) + scharfe native 2D-Vektorfigur im Garten & Editor
   baum3d: true, // E14 (20.12.): Bäume wieder als klares mattes Low-Poly-3D statt flacher Karten
   hecke3d: true, // E14/F4 (20.12.): Hecken wieder als klares mattes Low-Poly-3D statt gestreckter Karten

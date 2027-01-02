@@ -1,13 +1,23 @@
 {
   "_hinweis": "Version, Neuerungen und Plan für den Info-Knopf. build.py liest diese Datei ein. Bei jeder Veröffentlichung: die alte Version mit ihren Neuerungen nach „frueher“ schieben, neue Nummer und neue Liste eintragen, „geplant“ aus docs/11-roadmap.md nachziehen. Texte in Spielsprache, nicht in Entwicklersprache.",
-  "version": "0.172.2",
-  "datum": "2027-01-01",
+  "version": "0.172.3",
+  "datum": "2027-01-02",
   "neu": [
-    "Am Handy stehen die Knöpfe oben in zwei Zeilen statt drei: Suche und Menü neben dem Namen, darunter Tempo und Datum, Modus, Drehen und Ansicht",
-    "„Ganzer Garten“ findest du am Handy jetzt hinter dem Auge",
-    "Zwei neue Papierformen für die Knöpfe; nebeneinander passen sie immer zusammen"
+    "In Xochimilco zeigt sich bei klarem Kanal endlich der Axolotl, und die anderen Tiere verschwinden an diesen Tagen nicht mehr",
+    "Am Rechner nimmt Strg+Z den letzten Schritt zurück",
+    "„Rezept ansehen“ nach der Ernte öffnet das passende Rezept",
+    "Brichst du die Platzwahl ab, steht das Baufenster wieder an derselben Stelle"
   ],
   "frueher": [
+    {
+      "version": "0.172.2",
+      "datum": "2027-01-01",
+      "neu": [
+        "Am Handy stehen die Knöpfe oben in zwei Zeilen statt drei: Suche und Menü neben dem Namen, darunter Tempo und Datum, Modus, Drehen und Ansicht",
+        "„Ganzer Garten“ findest du am Handy jetzt hinter dem Auge",
+        "Zwei neue Papierformen für die Knöpfe; nebeneinander passen sie immer zusammen"
+      ]
+    },
     {
       "version": "0.172.1",
       "datum": "2027-01-01",
