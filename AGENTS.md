@@ -25,6 +25,8 @@ Use this to inspect, compare, and edit regions **losslessly** without manually g
 
 - **`tools/kern.js`** — `wert('EXPR')` / `keys('TABLE')` ask the built game itself (no browser) for its catalogues; the tools above use it instead of parsing source text. Build first. New crops, trees, hedges, birds and furniture are one entry in `NEU` (`prototype/src/js/00-katalog.js`).
 
+- **`prototype/src/js/00-werkzeug.js`** — shared helpers, look here before writing one: seeded random `zufall(start)`, canvas shapes `fE fP fL fR rundWeg`, arrow keys in tab rows `reiterTasten`. The random sequences shape existing gardens, never change them.
+
 - **`node tools/region-schema.js`** — checks every package against the schema (required fields, types, inheritance) and lists open fields. New package fields must be added there first; then `--doc` rewrites the field table in `docs/regionen/REGELWERK.md`.
 
 - **`node tools/region-stand.js <k>`** — state of one region: wiring outside the package, open fields, depth compared with Liguria and Japan, and every place in the code that knows other regions by name but not this one.

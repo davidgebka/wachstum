@@ -6,7 +6,7 @@
 const WIND = { et: 1.4, tx: 3.5, tn: 3, tage: [2, 4], mauer: 0.7, hecke: 0.7, weit: 10 };
 // Beispielwetter mit Windtagen: eigener Zufall, damit Regen und Temperaturen der übrigen Rechnung gleich bleiben
 const windWetter = (w, je, saat) => {
-  let s = saat % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; }, V = w.wind = new Uint8Array(368), mo = (d) => Math.min(11, Math.floor((d - 1) / 30.5)); for (let k = 0; k < 4; k++) r();
+  const r = zufall(saat % 2147483646 + 1, 48271), V = w.wind = new Uint8Array(368), mo = (d) => Math.min(11, Math.floor((d - 1) / 30.5)); for (let k = 0; k < 4; k++) r();
   je.forEach((n, m) => { for (let k = Math.floor(n + r()); k > 0; k--) { const a = Math.floor(m * 30.5 + 1 + r() * 28), L = WIND.tage[0] + Math.floor(r() * (WIND.tage[1] - WIND.tage[0] + 1)); for (let d = a; d < a + L && d <= 366; d++) { if (w.rain[d] >= 0.5) break; V[d] = 1; } } });
   for (let m = 0; m < 12; m++) {
     const T = []; for (let d = 1; d <= 366; d++) if (mo(d) === m) T.push(d); const wi = T.filter((d) => V[d]), st0 = T.filter((d) => !V[d]); if (!wi.length || !st0.length) continue;

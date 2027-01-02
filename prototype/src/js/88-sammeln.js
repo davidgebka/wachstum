@@ -253,6 +253,7 @@ const swapPairs = () => { const out = []; BEDS.forEach((a, i) => BEDS.forEach((b
 const rotConflicts = () => { const out = []; BEDS.forEach((b) => { const f = new Set(); b.cells.forEach((c) => c.plan.forEach((p) => { const r = rotOf(c, p.k, st.year); if (r[1]) f.add(nmK(p.k)); })); if (f.size) out.push([b, [...f]]); }); return out; };
 // zwei Beete tauschen (aus dem Jahresrückblick)
 const swapBeds = (a, b) => { pushUndo(); packGarden(); const A = specOf(a), B = specOf(b), t = A.cells; A.cells = B.cells; B.cells = t; applyGarden(false); dlg.close(); toast('Beet ' + a + ' und ' + b + ' getauscht'); };
+const tauschBind = (el) => el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); swapBeds(a, b); }; });
 const EFFN = { water: 'das Gießen', comp: 'der Kompost', slug: 'das Schneckensammeln', leaf: 'das Blätterabzupfen', spray: 'das Läuseabspritzen', fleece: 'das ' + VLIES, tie: 'das Anbinden', turn: 'das Kompostumsetzen', braun: 'das Braune im Kompost', kwasser: 'das Wasser im Kompost', weed: 'das Jäten', jauche: 'die Jauche', wurm: 'der Wurmhumus', thl: 'das Pflanzenlicht', thw: 'die Wärme', hummel: 'der Hummelkasten', pinsel: 'das Bestäuben', naehr: 'die Nährlösung', T: 'die Baumpflege' };
 // Wirkung der eigenen Arbeit: Vergleich mit derselben Rechnung ohne die Eingriffe des Jahres
 const effLine = (r, plain) => {
@@ -288,7 +289,7 @@ const czYearDlg = (y) => {
   if (!conf.length) { h += '<div class="note">Alle Pflanzen stehen gut: Jede kommt auf einen Platz, an dem ihre Familie lange genug Pause hatte.</div>'; goal('folgefrei'); }
   else h += '<div class="note">Ein paar Pflanzen möchten umziehen, weil ihre Familie letztes Jahr schon dort stand: ' + conf.map(([b, f]) => beetQ(b.id) + ' (' + f.join(', ') + ')').join('; ') + '.</div>' + (sp ? '<div class="btnrow"><button class="btn ghost" data-swap="' + sp[0].id + '|' + sp[1].id + '">' + beetN(sp[0]) + ' und ' + beetN(sp[1]) + ' tauschen</button></div>' : '<div class="note">Im Beet über „Säen und pflanzen“ kannst du einzelne Felder neu belegen.</div>');
   h += '<div class="btnrow jahrW"><button class="btn" data-weiter>Weiter ins neue Jahr</button></div>';
-  modal(h, (el) => { el.querySelector('[data-weiter]').onclick = () => dlg.close(); el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); swapBeds(a, b); }; }); });
+  modal(h, (el) => { el.querySelector('[data-weiter]').onclick = () => dlg.close(); tauschBind(el); });
 };
 const nutzJahrText = (r) => Object.keys(r.nutz || {}).filter((id) => NWARE[id]).map((id) => esc(NWARE[id].z(+r.nutz[id] || 0))).join(', ');
 const showYear = (y) => {
@@ -307,5 +308,5 @@ const showYear = (y) => {
     const sp = swapPairs(); if (sp.length) h += '<div class="btnrow">' + sp.map(([a, b, n0, n1]) => '<button class="btn ghost" data-swap="' + a.id + '|' + b.id + '">' + beetN(a) + ' und ' + beetN(b) + ' tauschen (' + n0 + ' → ' + n1 + ' Konflikte)</button>').join('') + '</div>';
     h += '<div class="btnrow"><button class="btn" data-x="rotA">Fruchtfolge-Assistent</button></div><div class="note">Oder in einem Beet einzelne Felder neu belegen.</div>';
   }
-  modal(h, (el) => { const ra = el.querySelector('[data-x=rotA]'); if (ra) ra.onclick = () => ACT.rot(); el.querySelectorAll('[data-swap]').forEach((bt) => { bt.onclick = () => { const [a, b] = bt.dataset.swap.split('|'); swapBeds(a, b); }; }); });
+  modal(h, (el) => { const ra = el.querySelector('[data-x=rotA]'); if (ra) ra.onclick = () => ACT.rot(); tauschBind(el); });
 };

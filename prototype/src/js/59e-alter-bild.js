@@ -31,7 +31,7 @@ const altern = (G, o) => {
   if (!F.length) return; const pa = patina(), N = { m: Math.min(o.max || 420, Math.round(sum * (o.je || 34) * pa.moos * o.moos)), f: Math.min((o.max || 420) / 2, Math.round(sum * (o.je || 34) * 0.55 * pa.flechte * o.moos)) };
   const Q = new THREE.Quaternion(), D = new THREE.Quaternion(), U = new THREE.Vector3(0, 1, 0), S = new THREE.Vector3(), P = new THREE.Vector3(), nv = new THREE.Vector3();
   [['m', moosGeo, [TOPF.oliv, TOPF.waldgruen]], ['f', flechtGeo, [TOPF.sand, TOPF.stroh]]].forEach(([art, geo, C], ai) => {
-    if (!N[art]) return; let s = (o.seed || 7) * 31 + ai * 977 + 11; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; r();
+    if (!N[art]) return; const r = zufall((o.seed || 7) * 31 + ai * 977 + 11); r();
     const I = new THREE.InstancedMesh(geo, lam(0xffffff), N[art]), col = C.map((c) => new THREE.Color(c)); let k = 0, mitte = null;
     for (let i = 0; i < N[art]; i++) {
       // Polster stehen in Gruppen: jedes dritte sucht sich eine neue Stelle, die anderen rücken daneben
@@ -48,7 +48,7 @@ const trittM = (k) => new THREE.MeshLambertMaterial({ color: TOPF.papier, transp
 const woodAlt = (() => { const L = {}; return (k) => { const q = Math.round(k * 5); if (!q) return woodT; if (L[q]) return L[q]; const c = document.createElement('canvas'); c.width = woodCv.width; c.height = woodCv.height; const g = c.getContext('2d'); g.drawImage(woodCv, 0, 0); g.globalAlpha = 0.72 * q / 5; g.fillStyle = TOPF.schiefer; g.fillRect(0, 0, c.width, c.height); g.globalAlpha = 0.5; g.strokeStyle = SZC.holzFuge; g.lineWidth = 2; [42, 85].forEach((y) => { g.beginPath(); g.moveTo(0, y); g.lineTo(c.width, y); g.stroke(); }); const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; return (L[q] = t); }; })();
 // Alter Stamm: Flechten und Moos auf der Wetterseite, ab HOEHLE Jahren ein Astloch, in das Meisen einziehen (T: Modell aus buildTree3)
 const stammAlter = (T, t, stem, rT) => {
-  const a = t.s.age, k = Math.max(0, Math.min(1, (a - 6) / 20)); if (k > 0) { let s = 41 + (+t.id.slice(1) || 1) * 53; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, pa = patina(), n = Math.round(26 * k); r();
+  const a = t.s.age, k = Math.max(0, Math.min(1, (a - 6) / 20)); if (k > 0) { const r = zufall(41 + (+t.id.slice(1) || 1) * 53), pa = patina(), n = Math.round(26 * k); r();
     const mk = (ton, teil, dick) => { const m = Math.round(n * teil); if (!m) return; const I = new THREE.InstancedMesh(moosGeo, lam(ton), m), X = new THREE.Matrix4(), Q = new THREE.Quaternion(), U = new THREE.Vector3(0, 1, 0); for (let i = 0; i < m; i++) { const u = Math.pow(r(), 1.5), w = Math.PI + (r() - 0.5) * 2.6 + 0.4, R = rT * (1 - 0.45 * u) * 0.97, nx = Math.sin(w), nz = Math.cos(w), g = (0.018 + 0.03 * r()) * (0.7 + 2.2 * rT); X.compose(new THREE.Vector3(nx * R, 0.02 + u * stem, nz * R), Q.setFromUnitVectors(U, new THREE.Vector3(nx, 0, nz)), new THREE.Vector3(g, g * dick, g * 1.5)); I.setMatrixAt(i, X); } I.frustumCulled = false; T.g.add(I); };
     mk(TOPF.oliv, pa.moos, 0.9); mk(TOPF.sand, pa.flechte, 0.45); }
   if (a < HOEHLE || rT < 0.1) return; const p = hoehleLoch(t), m = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), lam(TOPF.dunkelholz)), l = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), lam(TOPF.tinte)); // Wulst und Loch

@@ -46,10 +46,10 @@ NBILD.truthahn = {
   },
   anim(o, H, t, dt, schnell) {
     const d = Math.floor(st.day), raus = !inSnow() && WX.rain[dI(d)] < 6 && !eveOn && puteFrei(d), wo = eveOn ? 'stall' : raus ? 'frei' : 'hof';
-    if (H.wo !== wo) { H.wo = wo; H.t.forEach((P, i) => { P.next = t + i * 350; if (P.st === 'ruh') P.st = 'steh'; if (eveOn && !P.neu && !schnell && P.m.visible) nGeh(o, P, ...nStallOrt(o)); }); }
+    nOrt(o, H, wo, t, eveOn, schnell);
     H.t.forEach((P, i) => {
       if (i >= o.tiere.length) return; const a = o.tiere[i];
-      if (P.neu) { P.neu = false; [P.x, P.z] = nHofPunkt(o); P.path = []; P.st = 'steh'; P.next = t + 600 + i * 500; P.m.userData.face = i % 2 ? 1 : -1; }
+      if (P.neu) nNeu(o, P, i, t + 600 + i * 500);
       let pose = 'steh', f = 0;
       if (eveOn && (schnell || !P.path.length)) { [P.x, P.z] = nStallOrt(o); P.x += (i - 1) * 0.24; pose = 'ruh'; f = 1; }
       else if (schnell) { P.path = []; pose = i % 3 === 1 ? 'pick' : i % 3 === 2 ? 'ruh' : 'steh'; }

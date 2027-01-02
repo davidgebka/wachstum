@@ -16,7 +16,7 @@ const DOGCAT = 0.4; // Anteil der Katzen-Scharrtage, die mit Hund bleiben (GrÃ¶Ã
 const dogDays = () => {
   if (!dogOn()) return { dig: [], pee: [], mark: [] };
   if (WX._dog && WX._dog.k === (GARD.dogCorner ? 1 : 0)) return WX._dog;
-  let s = (st.year * 53 + 17) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
+  const r = zufall((st.year * 53 + 17) % 2147483646 + 1, 48271);
   const dig = [], pee = [];
   for (let d = seas('hundGrabVon') + Math.floor(r() * 14); d <= seas('hundGrabBis'); d += 16 + Math.floor(r() * 12)) dig.push({ d, pick: r() });
   for (let d = seas('hundMarkVon') + Math.floor(r() * 6); d <= seas('hundMarkBis'); d += 5 + Math.floor(r() * 6)) pee.push({ d, x: r(), z: r(), s: (0.7 + 0.6 * r()) });
@@ -48,7 +48,7 @@ const PETCATREV = 0.8, PETCATDIG = 0.0125;
 const ownCats = () => (GARD.pets || []).filter((p) => p.sp === 'katze');
 const ownCatDigs = () => {
   const n = ownCats().length, out = []; if (!n) return out;
-  let s = (st.year * 67 + 11) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
+  const r = zufall((st.year * 67 + 11) % 2147483646 + 1, 48271);
   for (let i = 0; i < n; i++) for (let d = seas('katzeGrabVon'); d <= seas('katzeBis'); d++) {
     const a = r(), b = r(); if (a >= PETCATDIG || WX.tmax[d] < 6) continue;
     const cand = cells.filter((c) => catSpot(c, d) === 3); if (!cand.length) continue;
@@ -86,7 +86,7 @@ const wildAb = () => {
 };
 const boarDays = () => {
   if (!REG.wild) return []; const ab = wildAb();
-  if (!WX._boar) { let s = (st.year * 53 + Object.keys(LOCS).indexOf(GARD.loc) * 19 + 5) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; }; r();
+  if (!WX._boar) { const r = zufall((st.year * 53 + Object.keys(LOCS).indexOf(GARD.loc) * 19 + 5) % 2147483646 + 1, 48271); r();
     WX._boar = wildArt().zeit.map(([a, b, p]) => ({ on: r() < p, d: a + Math.floor(r() * (b - a)), pick: r(), hund: r() })).filter((e) => e.on); }
   return ab ? WX._boar.filter((e) => st.year > ab.y || (st.year === ab.y && e.d >= ab.d + WILDRUHE)) : WX._boar;
 };

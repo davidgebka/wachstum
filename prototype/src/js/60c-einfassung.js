@@ -25,7 +25,7 @@ const edgeBox = new THREE.BoxGeometry(1, 1, 1), edgeCyl = new THREE.CylinderGeom
 const edgeSeiten = (kind) => Object.keys(REG.edge || {}).filter((s) => REG.edge[s] === kind);
 const edgeSide = (kind, s) => {
   const g = edgeSeg(s), L = Math.hypot(g.bx - g.ax, g.bz - g.az), ux = (g.bx - g.ax) / L, uz = (g.bz - g.az) / L, nx = uz, nz = -ux, ang = Math.atan2(-uz, ux);
-  let q = 311 + s.charCodeAt(0) * 17; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+  const r = zufall(311 + s.charCodeAt(0) * 17);
   const items = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3();
   // Stück setzen: u entlang der Strecke, v quer dazu (nach außen), Mitte in der Höhe y, Maße l (längs), h (hoch), t (quer), Drehung um die Hochachse
   const put = (geo, c, u, v, y, l, h, t, rot, tilt) => { P.set(g.ax + ux * u + nx * v, y, g.az + uz * u + nz * v); Q.setFromEuler(E.set(tilt || 0, ang + (rot || 0), 0, 'YXZ')); S.set(l, h, t); items.push([geo, M.clone().compose(P, Q, S), c]); };
@@ -318,7 +318,7 @@ const buildGelaende = () => {
   const TG = bauTeile(gelG);
   const addBox = (T, bw, bh, bd, col, x, y, z, rx, rz, ry) => T.kasten(bw, bh, bd, col, x, y, z, rx, ry, rz);
   const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || [TOPF.sand, TOPF.sand, TOPF.sand, TOPF.lehm, TOPF.sand, TOPF.lehm];
-  let q = 421; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+  const rr = zufall(421);
   const addStoneRow = (T, xA, xB, zFace, yBot, rowH, depth) => {
     for (let x = xA; x < xB;) {
       const bw = Math.min(0.42 + rr() * 0.42, xB - x);
@@ -456,7 +456,7 @@ const RAUMH = 3.4;
 // Wetter auf dem Glas (nur Bild): Regen perlt und läuft in Bahnen herab, Schnee liegt an Traufe und Sprossen und lässt in der Mitte frei
 const GLASW = { regen: null, schnee: null }, glasNass = [], glasWeiss = [], glasSch = []; // glasSch: Scheiben, abends warm von innen (85t3)
 const glasBild = (art) => {
-  if (GLASW[art]) return GLASW[art]; const c = document.createElement('canvas'), N = 256; c.width = c.height = N; const g = c.getContext('2d'); let z = art === 'regen' ? 11 : 23; const R = () => { z = (z * 16807) % 2147483647; return z / 2147483647; };
+  if (GLASW[art]) return GLASW[art]; const c = document.createElement('canvas'), N = 256; c.width = c.height = N; const g = c.getContext('2d'); const R = zufall(art === 'regen' ? 11 : 23);
   g.fillStyle = TOPF.schnee;
   if (art === 'regen') for (let i = 0; i < 46; i++) { const x = R() * N, y = R() * N, l = 8 + R() * 46, b = 0.9 + R() * 1.3; [0, -N].forEach((o) => { g.globalAlpha = 0.3; g.fillRect(x, y + o, b, l); g.globalAlpha = 0.7; g.beginPath(); g.arc(x + b / 2, y + o + l, b * 1.35, 0, 7); g.fill(); }); }
   else for (let i = 0; i < 420; i++) { const x = R() * N, tief = R() * R(), y = N - tief * N * 0.42, r = 4 + 13 * (1 - tief) * R(); g.globalAlpha = 0.5 * (1 - tief * 0.8); [0, -N, N].forEach((o) => { g.beginPath(); g.arc(x + o, y, r, 0, 7); g.fill(); }); }
@@ -481,7 +481,6 @@ const hofBodenM = lam(TOPF.oliv); let hofBodenC = null; // Boden im Hof, Schnee 
 // Laub als flache Blätter: L = [x, y, z, Größe, Drehung, Neigung]
 const BLATTG = (() => { const s = new THREE.Shape(); s.moveTo(0, -0.5); s.quadraticCurveTo(0.42, -0.1, 0, 0.5); s.quadraticCurveTo(-0.42, -0.1, 0, -0.5); return new THREE.ShapeGeometry(s, 5); })();
 const laub = (G, L, farbe) => { if (!L.length) return; const M = lam(farbe); M.side = THREE.DoubleSide; const m = new THREE.InstancedMesh(BLATTG, M, L.length), A = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(); L.forEach(([x, y, z, g, ry, rz, rx], i) => m.setMatrixAt(i, A.compose(new THREE.Vector3(x, y, z), Q.setFromEuler(E.set(rx || 0, ry, rz, 'YXZ')), new THREE.Vector3(g * 0.8, g, g)))); m.frustumCulled = false; m.userData.own = 1; G.add(m); return m; };
-const zufall = (z) => () => { z = (z * 16807) % 2147483647; return z / 2147483647; };
 // Ranken an den Wänden: je Feld eine Pflanze, die vom Sockel zur Traufe klettert, dazu Töpfe am Fuß
 const ranken = (n, x, z0, z1, H) => {
   const r = zufall(77), farben = [TOPF.waldgruen, TOPF.blattgruen, TOPF.oliv];

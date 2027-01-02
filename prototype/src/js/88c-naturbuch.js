@@ -302,19 +302,23 @@ const nbPilze = (k) => {
 };
 // Kurze Texte zu Ort und Zeit aus dem Paket (REG.buch), je Reiter: [Titel, Text]
 const nbWissen = (t) => { const L = REG.buch && REG.buch[t]; return L ? '<div class="nbListe">' + L.map(([n, x]) => '<div><b>' + esc(n) + '</b><span>' + esc(x) + '</span></div>').join('') + '</div>' : ''; };
+// Stand eines Vogels: Einträge e, der aus diesem Jahr ey, je gesehen ever, lateinischer Name, Bild
+const vogelStand = (b, y) => { const e = st.vb[b.k] || [], ever = e.length > 0; return { e, ever, ey: e.find((q) => q[0] === y), lat: typeof vogelLat === 'function' ? vogelLat(b.k) : '', pic: '<canvas class="nbImg" width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas>' }; };
+const petName = (pk) => ({ hund: 'Hund', katze: 'Katze', schildkroete: 'Landschildkröte', kaefer: 'Japanischer Nashornkäfer' }[pk] || pk);
+const petBild = (pk) => (pk === 'katze' || pk === 'hund' || pk === 'schildkroete' ? '<canvas class="nbImg" width="168" height="136" data-pet="' + pk + '" aria-hidden="true"></canvas>' : nbTierSvg(pk, true));
 const nbVoegel = (k) => {
   const y = st.year, list = REG.birds, seen = vbYear(y);
   if (k) {
     const b = list.find((q) => q.k === k);
     if (b) {
-      const e = st.vb[b.k] || [], ey = e.find((q) => q[0] === y), ever = e.length > 0, lat = typeof vogelLat === 'function' ? vogelLat(b.k) : '';
+      const { ey, ever, lat, pic } = vogelStand(b, y);
       const rows = [['Zeit', birdMonths(b)], ['Punkte', b.pt + ' P.']]; if (b.wg) rows.push(['Status', 'Wintergast']); if (ey) rows.push(['Beobachtet', 'am ' + fmt(ey[1])]);
-      return nbDetailHtml('data-nbt="voegel"', 'Alle Vögel', '<canvas class="nbImg" width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas>', ever ? b.n : '?', ever ? lat : '', b.wg ? 'Wintergast' : '', ever && b.t ? b.t : 'Tippe diesen Vogel im Garten an, um ihn einzutragen.', rows);
+      return nbDetailHtml('data-nbt="voegel"', 'Alle Vögel', pic, ever ? b.n : '?', ever ? lat : '', b.wg ? 'Wintergast' : '', ever && b.t ? b.t : 'Tippe diesen Vogel im Garten an, um ihn einzutragen.', rows);
     }
   }
   return '<div class="note"><b>' + seen.length + ' von ' + list.length + '</b> Arten in ' + jahrT(y) + ' · ' + vbPts(y) + (vbPts(y) === 1 ? ' Punkt' : ' Punkte') + '. Tippe Vögel im Garten an, um sie einzutragen.</div><div class="nbGrid">' + list.map((b) => {
-    const e = st.vb[b.k] || [], ey = e.find((q) => q[0] === y), ever = e.length > 0, lat = typeof vogelLat === 'function' ? vogelLat(b.k) : '';
-    return nbCardHtml({ attrs: ever ? 'data-nbv="' + b.k + '"' : '', yes: !!ey, lock: !ever, pic: '<canvas class="nbImg" width="96" height="80" data-k="' + b.k + '" data-s="' + (ever ? 1 : 0) + '" aria-hidden="true"></canvas>', title: ever ? esc(b.n) : '?', lat: ever ? lat : '', sub: (ey ? 'gesehen ' + fmt(ey[1]) : ever ? 'zuletzt ' + e[e.length - 1][0] : birdMonths(b)) + ' · ' + b.pt + ' P.', badge: b.wg ? 'Wintergast' : '' });
+    const { e, ey, ever, lat, pic } = vogelStand(b, y);
+    return nbCardHtml({ attrs: ever ? 'data-nbv="' + b.k + '"' : '', yes: !!ey, lock: !ever, pic, title: ever ? esc(b.n) : '?', lat: ever ? lat : '', sub: (ey ? 'gesehen ' + fmt(ey[1]) : ever ? 'zuletzt ' + e[e.length - 1][0] : birdMonths(b)) + ' · ' + b.pt + ' P.', badge: b.wg ? 'Wintergast' : '' });
   }).join('') + '</div>' + (!GARD.feeder && GIBT.futterhaus && darf('natur') ? '<div class="btnrow"><button class="btn ghost" data-act="feeder">Futterhaus aufhängen</button></div>' : '');
 };
 const nbTiere = (k) => {
@@ -333,9 +337,9 @@ const nbTiere = (k) => {
         return nbDetailHtml('data-nbt="tiere"', 'Alle Tiere', da && a.id === 'islandpferd' ? '<canvas class="nbImg" width="168" height="136" data-pet="islandpferd" aria-hidden="true"></canvas>' : nbTierSvg(a.id, da), da ? a.n : '?', da ? lat : '', da ? 'entdeckt' : 'noch nicht entdeckt', da ? a.t : 'Tippe dieses Tier im Garten an, um es einzutragen.', [['Status', da ? 'entdeckt' : 'noch nicht entdeckt']].concat((da && a.merk) || [])); }
     }
     if (k.startsWith('pet:')) {
-      const pk = k.slice(4), nm = pk === 'hund' ? 'Hund' : pk === 'katze' ? 'Katze' : pk === 'schildkroete' ? 'Landschildkröte' : pk === 'kaefer' ? 'Japanischer Nashornkäfer' : pk;
+      const pk = k.slice(4), nm = petName(pk);
       const txt = pk === 'hund' ? 'Begleitet dich durch den Garten.' : pk === 'katze' ? 'Streift durch die Beete und hält Mäuse fern.' : pk === 'schildkroete' ? 'Frisst im Sommer gern Löwenzahn und Klee.' : 'Kabutomushi — nachtaktiver Käfer an alten Eichen.';
-      const pic = pk === 'katze' || pk === 'hund' || pk === 'schildkroete' ? '<canvas class="nbImg" width="168" height="136" data-pet="' + pk + '" aria-hidden="true"></canvas>' : nbTierSvg(pk, true);
+      const pic = petBild(pk);
       return nbDetailHtml('data-nbt="tiere"', 'Alle Tiere', pic, nm, typeof PETLAT === 'object' ? PETLAT[pk] : '', 'Haustier', txt, []);
     }
   }
@@ -347,8 +351,8 @@ const nbTiere = (k) => {
   const kleinRows = wildRow.concat(TIERBUCH.map(([n, t]) => [n, t, (typeof TIERBUCH_LAT === 'object' && TIERBUCH_LAT[n]) || '']));
   return wohnHtml() + (nutzArten().length ? '<h3>Nutztiere</h3><div class="nbGrid">' + nutzArten().map((nk) => nbCardHtml({ attrs: 'data-nbti="nutz:' + nk + '"', yes: !!nutzVon(nk), pic: nbTierSvg(nk, true), title: esc(nutzDef(nk).rasse || NUTZ[nk].n), lat: typeof NUTZLAT === 'object' ? NUTZLAT[nk] : '', badge: nutzVon(nk) ? 'im Garten' : '' })).join('') + '</div><div class="btnrow"><button class="btn ghost" data-act="nutz">Nutztiere ansehen</button></div>' : '')
     + (pa.length ? '<h3>Haustiere</h3><div class="nbGrid">' + pa.map((pk) => {
-      const nm = pk === 'hund' ? 'Hund' : pk === 'katze' ? 'Katze' : pk === 'schildkroete' ? 'Landschildkröte' : pk === 'kaefer' ? 'Japanischer Nashornkäfer' : pk;
-      const pic = pk === 'katze' || pk === 'hund' || pk === 'schildkroete' ? '<canvas class="nbImg" width="168" height="136" data-pet="' + pk + '" aria-hidden="true"></canvas>' : nbTierSvg(pk, true);
+      const nm = petName(pk);
+      const pic = petBild(pk);
       return nbCardHtml({ attrs: 'data-nbti="pet:' + pk + '"', pic, title: esc(nm), lat: typeof PETLAT === 'object' ? PETLAT[pk] : '' });
     }).join('') + '</div>' : '')
     + (tNach.length ? '<h3>Auf dem Nachbarhof</h3><div class="nbGrid">' + tNach.map(tCard).join('') + '</div>' : '')
@@ -443,11 +447,7 @@ const naturBuch = (tab, x) => {
   modal(h, (el) => {
     dlg.classList.add('wide'); const auf = (s, fn) => el.querySelectorAll('[' + s + ']').forEach((b) => { b.onclick = () => fn(b.getAttribute(s)); });
     auf('data-nbt', (k) => naturBuch(k));
-    const ntl = el.querySelector('.nbTabs'); if (ntl) ntl.addEventListener('keydown', (e) => {
-      const B = [...ntl.querySelectorAll('[role="tab"]')], i = B.indexOf(document.activeElement); if (i < 0) return;
-      let j = -1; if (e.key === 'ArrowRight') j = (i + 1) % B.length; else if (e.key === 'ArrowLeft') j = (i - 1 + B.length) % B.length; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = B.length - 1;
-      if (j < 0) return; e.preventDefault(); const nk = B[j].dataset.nbt; naturBuch(nk); const nf = dlg.querySelector('#nbt-' + nk); if (nf) nf.focus();
-    });
+    reiterTasten(el.querySelector('.nbTabs'), (b) => { const nk = b.dataset.nbt; naturBuch(nk); const nf = dlg.querySelector('#nbt-' + nk); if (nf) nf.focus(); });
     auf('data-nbk', (k) => naturBuch('pflanzen', k)); auf('data-nbp', (k) => naturBuch('pilze', k)); auf('data-nbv', (k) => naturBuch('voegel', k)); auf('data-nbti', (k) => naturBuch('tiere', k)); auf('data-nbz', (k) => naturBuch('pflanzen', k)); auf('data-nbm', (m) => naturBuch('kalender', +m));
     el.querySelectorAll('.nbPane [data-act]').forEach((b) => { b.onclick = () => ACT[b.dataset.act](b); });
     if (t === 'kalender') festKalBind(el); if (t === 'karte') requestAnimationFrame(() => weltMitte(el, REGK));

@@ -39,7 +39,7 @@ const meadowBuild = () => {
   buildGrid(); const bl = blockers(), bd = bareDiscs(Math.floor(st.day)), key = JSON.stringify([LAWN.w, LAWN.d, LAWN.z, bl, PATHR, GARD.wege, GARD.wildnis, bd, gelKey()]); if (key === MEAD.key && MEAD.mesh) return; MEAD.key = key;
   const s = MEAD.s; MEAD.x0 = LAWN.x - LAWN.w / 2 + s / 2; MEAD.z0 = LAWN.z - LAWN.d / 2 + s / 2; MEAD.nx = Math.max(1, Math.floor(LAWN.w / s)); MEAD.nz = Math.max(1, Math.floor(LAWN.d / s));
   const N = MEAD.nx * MEAD.nz; MEAD.ok = new Uint8Array(N); MEAD.cut = new Float64Array(N); MEAD.wear = new Float32Array(N); const altV = MEAD.alt && MEAD.altO && st.meadow && st.meadow === MEAD.altS ? [MEAD.alt, ...MEAD.altO] : null; MEAD.alt = new Float32Array(N); MEAD.altO = [MEAD.x0, MEAD.z0, MEAD.nx, MEAD.nz]; MEAD.jit = new Float32Array(N * 4); MEAD.y = new Float32Array(N);
-  let r = 11; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+  const rnd = zufall(11);
   for (let j = 0; j < MEAD.nz; j++) for (let i = 0; i < MEAD.nx; i++) {
     const q = j * MEAD.nx + i, x = MEAD.x0 + i * s, z = MEAD.z0 + j * s; for (let k = 0; k < 4; k++) MEAD.jit[q * 4 + k] = rnd();
     MEAD.y[q] = terraceY(x, z);

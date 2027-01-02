@@ -19,9 +19,8 @@ const KT = (() => {
   const quad = (l, w0, w1) => [[0, -w0 / 2], [l, -w1 / 2], [l, w1 / 2], [0, w0 / 2]];
   const leaf = (l, w, a, b, n = 20) => { const f = (s) => s ** a * (1 - s) ** b, m = f(a / (a + b)), u = [], d = []; for (let k = 0; k <= n; k++) { const s = k / n, y = w / 2 * f(s) / m; u.push([s * l, y]); d.unshift([s * l, -y]); } return u.concat(d); };
   const ell = (cx, cy, rx, ry, n = 20) => { const o = []; for (let k = 0; k < n; k++) o.push([cx + Math.cos(k / n * TAU) * rx, cy + Math.sin(k / n * TAU) * ry]); return o; };
-  const rng = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
   // Tupfenlage (u, v) auf der Fläche: n und seed, sym = gespiegelte Paare (ungerade Zahl: einer vorn auf der Naht), oder feste Liste pos
-  const tupfen = (m) => { if (m.pos) return m.pos; const R = rng((m.seed || 1) * 7919), o = [], np = Math.floor(m.n / 2); if (m.n % 2) o.push([0.55, 0]);
+  const tupfen = (m) => { if (m.pos) return m.pos; const R = zufall((m.seed || 1) * 7919), o = [], np = Math.floor(m.n / 2); if (m.n % 2) o.push([0.55, 0]);
     if (m.sym) for (let k = 0; k < np; k++) { const u = 0.2 - k * 0.95 / Math.max(1, np - 1) * 0.95, v = (k % 2 ? 0.62 : 0.4) + (R() - 0.5) * 0.14; o.push([u, v], [u, -v]); }
     else while (o.length < m.n) { const u = R() * 1.6 - 0.8, v = R() * 1.6 - 0.8; if (u * u + v * v < 0.7 && o.every((p) => Math.hypot(p[0] - u, p[1] - v) > m.gr * 3)) o.push([u, v]); } return o; };
   // ---- Aufbau einer Ansicht ('seite' oder 'oben'); schatten = unsichtbares Material, wirft nur Schatten

@@ -16,7 +16,7 @@ const WERKZEUG = kat('WERKZEUG', {
 const TOOLC = Object.assign({}, WERKZEUG.stahl, WERKZEUG[regF('werkzeug')]);
 // Gießkanne: linke obere Ecke bei x, y; dieselbe Zeichnung beim Tragen und beim Gießen
 const drawKanne = (g, x, y) => {
-  const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
+  const rr = (...a) => fR(g, ...a);
   if (TOOLC.schale) { g.fillStyle = TOOLC.kanne; g.beginPath(); g.moveTo(x + 2, y + 4); g.quadraticCurveTo(x + 4, y + 22, x + 19, y + 22); g.quadraticCurveTo(x + 34, y + 20, x + 40, y); g.closePath(); g.fill(); rr(x + 2, y, 38, 5, 2.5, TOOLC.kanneRand); return; } // Schale zum Schöpfen
   g.lineCap = 'round'; g.strokeStyle = TOOLC.kanneHenkel; g.lineWidth = 3.5; g.beginPath(); g.arc(x + 15, y + 2, 10, Math.PI, 0); g.stroke();
   g.strokeStyle = TOOLC.kanne; g.lineWidth = 5; g.beginPath(); g.moveTo(x + 26, y + 12); g.lineTo(x + 42, y - 2); g.stroke();
@@ -33,8 +33,8 @@ const drawKanne = (g, x, y) => {
 // Eine Quelle für beide Figuren (Pixel hier, Papierpuppe in 00n2-puppe-zeichnen.js). hx, hy2: Handfläche; f: Bild 0–3
 const rastHand = (g, hx, hy2, kit, f, skin) => {
   const circ = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
-  const ell = (x, y, rx, ry, col) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
-  const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
+  const ell = (...a) => fE(g, ...a);
+  const rr = (...a) => fR(g, ...a);
   const [dr, fo] = (kit || '|').split('|'), glass = dr === 'apfelsaft', moka = dr === 'moka', ocha = dr === 'ocha';
   const wieTisch = (k) => { g.save(); g.translate(hx - 1, hy2 - 3); g.scale(1.55, 1.55); RASTDRAW[k](g, 0, 0); g.restore(); }; // alles ohne eigene Zeichnung sieht in der Hand aus wie auf dem Tablett (91b-rast.js)
   if (f === 3 || f === 2 && fo === 'radi') {
@@ -108,8 +108,8 @@ const BIGT = { schutt: 'karre', pond: 'spaten', cover: 'rechen', comp: 'spaten',
 const toolSpot = (k) => (GIBT.speicher && (k === 'kanne' || k === 'schlauch') ? tankVor() : shedVorn());
 const drawTool = (g, k, m, farbe) => {
   g.save(); g.translate((CW - 160) / 2, 0); const cx = 80, lean = m === 'lean';
-  const line = (x0, y0, x1, y1, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
-  const rr = (x, y, w, h, r, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
+  const line = (x0, y0, x1, y1, w, col) => { g.lineCap = 'round'; fL(g, col, w, [[x0, y0], [x1, y1]]); };
+  const rr = (...a) => fR(g, ...a);
   const wood = TOOLC.holz, woodD = TOOLC.holzD, steel = TOOLC.stahl;
   if (k === 'leiter') {
     const [a, b] = lean ? [[cx + 50, 40], [cx + 54, 230]] : [[cx - 64, 62], [cx + 60, 150]], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L * 14, ny = dx / L * 14;

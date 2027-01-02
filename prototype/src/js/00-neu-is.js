@@ -37,25 +37,24 @@ NEU.banane = { OBST: { krone: 'banane', n: 'Banane', baum: 'Bananenstaude', pl: 
   OUL: [{ id: 'kindel', n: 'eigener Wurzelstock', w: 'schwach', H: 2.3, R: 1.0, vig: 0.7, cap: 110, ff: 2, stem: 1.0, root: 0.8, form: 'Staude', note: 'Nach der Ernte stirbt der Trieb ab, ein Kindel aus dem Wurzelstock übernimmt' }],
   KRONE: { art: 'blatt', n: 9 }, LAUSK: 0.2, farben: { obst: { col: '@FruchtGelb', unripe: '@FruchtGruen', blos: '@Wein' } }, PFLBUCH: { l: 'Musa acuminata', h: 'Südostasien', t: 'Seit den 1940er Jahren wachsen in Island Bananen im geheizten Glashaus. Botanisch ist sie eine Staude: Der Stamm besteht nur aus eingerollten Blättern.' } };
 // Vögel, die es noch nicht gab. Größe w = Bildbreite in m, Farben als Rollen der Palette
-const isVogel = (x, f) => ({ BIRDX: x, farben: { 'getier.voegel': f } });
-NEU.rotdrossel = isVogel({ n: 'Rotdrossel', w: 0.21 }, { body: '@B', back: '@B', belly: '@C.l', breast: '@Or.d', head: '@B', beak: '@Y.d', eye: '@C.l', tail: '@B.d' });
-NEU.birkenzeisig = isVogel({ n: 'Birkenzeisig', bk: 'dick', w: 0.13 }, { body: '@B.l', back: '@B', belly: '@C.l', breast: '@R.l', head: '@B.l', cap: '@R', beak: '@Y', tail: '@B.d' });
-NEU.schneeammer = isVogel({ n: 'Schneeammer', bk: 'dick', w: 0.17, round: 1 }, { body: '@Weiss', back: '@B.l', belly: '@Weiss', head: '@C.l', cap: '@HolzL', beak: '@Y.d', wing: '@K.l', bar: '@Weiss', tail: '@K.l' });
-NEU.kolkrabe = isVogel({ n: 'Kolkrabe', bk: 'lang', w: 0.56, tl: 1.2 }, { body: '@K', back: '@K', belly: '@K', head: '@K', beak: '@K.d', wing: '@K.d', tail: '@K.d' });
-NEU.goldregen = isVogel({ n: 'Goldregenpfeifer', w: 0.27, round: 1 }, { body: '@K.l', back: '@Y.d', belly: '@K.l', head: '@Y.d', face: '@K.l', eye: '@Weiss', beak: '@K', leg: '@K', tail: '@HolzL' });
-NEU.regenbrach = isVogel({ n: 'Regenbrachvogel', bk: 'lang', w: 0.4, slim: 1 }, { body: '@B.l', back: '@B', belly: '@C', head: '@B.l', cap: '@B.d', eye: '@C.l', beak: '@K', leg: '@Metall.d', tail: '@B' });
-NEU.bekassine = isVogel({ n: 'Bekassine', bk: 'lang', w: 0.27, round: 1 }, { body: '@B', back: '@B.d', belly: '@C.l', head: '@B', cap: '@K.l', eye: '@Y.l', beak: '@HolzL', tail: '@Or.d' });
-NEU.austernfischer = isVogel({ n: 'Austernfischer', bk: 'lang', w: 0.42 }, { body: '@K', back: '@K', belly: '@Weiss', head: '@K', beak: '@Or', leg: '@P', wing: '@K', bar: '@Weiss', tail: '@K' });
-NEU.kuestensee = isVogel({ n: 'Küstenseeschwalbe', bk: 'lang', tl: 1.6, w: 0.36, slim: 1 }, { body: '@Metall', back: '@Metall', belly: '@Weiss', head: '@Weiss', cap: '@K', beak: '@R', wing: '@Metall', leg: '@R', tail: '@Weiss' });
-NEU.lachmoewe = isVogel({ n: 'Lachmöwe', bk: 'lang', w: 0.38, slim: 1 }, { body: '@Weiss', back: '@Metall', belly: '@Weiss', head: '@B.d', beak: '@R.d', wing: '@Metall', leg: '@R.d', tail: '@Weiss' });
-NEU.bachstelze = isVogel({ n: 'Bachstelze', w: 0.18, tl: 1.4 }, { body: '@Metall', back: '@Metall', belly: '@Weiss', head: '@Weiss', cap: '@K', neck: '@K', beak: '@K', tail: '@K' });
-NEU.steinschm = isVogel({ n: 'Steinschmätzer', w: 0.16 }, { body: '@Metall.d', back: '@Metall.d', belly: '@C.l', breast: '@HolzL', head: '@Metall.d', mask: '@K', beak: '@K', wing: '@K.l', tail: '@Weiss' });
-NEU.wiesenpieper = isVogel({ n: 'Wiesenpieper', w: 0.15 }, { body: '@Oliv', back: '@Oliv.d', belly: '@C.l', head: '@Oliv', beak: '@HolzL', leg: '@P', tail: '@Oliv.d' });
-NEU.goldhaehn = isVogel({ n: 'Wintergoldhähnchen', w: 0.1, round: 1, tl: 0.8 }, { body: '@Oliv.l', back: '@Oliv', belly: '@C', head: '@Oliv.l', cap: '@Y', beak: '@K', bar: '@C.l', tail: '@Oliv.d' });
-NEU.graugans = isVogel({ n: 'Graugans', bk: 'dick', w: 0.75 }, { body: '@SteinD', back: '@SteinD', belly: '@Stein.l', head: '@SteinD', beak: '@Or', leg: '@P', tail: '@Weiss' });
-NEU.singschwan = isVogel({ n: 'Singschwan', bk: 'lang', w: 1.0 }, { body: '@Weiss', back: '@Weiss', belly: '@Weiss', head: '@Weiss', beak: '@Y', leg: '@K', tail: '@Weiss' });
-NEU.merlin = isVogel({ n: 'Merlin', w: 0.28, tl: 1.2 }, { body: '@Metall.d', back: '@Metall.d', belly: '@HolzL', breast: '@Or.d', head: '@Metall.d', beak: '@K', leg: '@Y', tail: '@Metall.d' });
-NEU.rotschenkel = isVogel({ n: 'Rotschenkel', bk: 'lang', w: 0.27 }, { body: '@B', back: '@B', belly: '@C.l', head: '@B', beak: '@R', leg: '@R', tail: '@Weiss' });
+NEU.rotdrossel = neuVogel({ n: 'Rotdrossel', w: 0.21 }, { body: '@B', back: '@B', belly: '@C.l', breast: '@Or.d', head: '@B', beak: '@Y.d', eye: '@C.l', tail: '@B.d' });
+NEU.birkenzeisig = neuVogel({ n: 'Birkenzeisig', bk: 'dick', w: 0.13 }, { body: '@B.l', back: '@B', belly: '@C.l', breast: '@R.l', head: '@B.l', cap: '@R', beak: '@Y', tail: '@B.d' });
+NEU.schneeammer = neuVogel({ n: 'Schneeammer', bk: 'dick', w: 0.17, round: 1 }, { body: '@Weiss', back: '@B.l', belly: '@Weiss', head: '@C.l', cap: '@HolzL', beak: '@Y.d', wing: '@K.l', bar: '@Weiss', tail: '@K.l' });
+NEU.kolkrabe = neuVogel({ n: 'Kolkrabe', bk: 'lang', w: 0.56, tl: 1.2 }, { body: '@K', back: '@K', belly: '@K', head: '@K', beak: '@K.d', wing: '@K.d', tail: '@K.d' });
+NEU.goldregen = neuVogel({ n: 'Goldregenpfeifer', w: 0.27, round: 1 }, { body: '@K.l', back: '@Y.d', belly: '@K.l', head: '@Y.d', face: '@K.l', eye: '@Weiss', beak: '@K', leg: '@K', tail: '@HolzL' });
+NEU.regenbrach = neuVogel({ n: 'Regenbrachvogel', bk: 'lang', w: 0.4, slim: 1 }, { body: '@B.l', back: '@B', belly: '@C', head: '@B.l', cap: '@B.d', eye: '@C.l', beak: '@K', leg: '@Metall.d', tail: '@B' });
+NEU.bekassine = neuVogel({ n: 'Bekassine', bk: 'lang', w: 0.27, round: 1 }, { body: '@B', back: '@B.d', belly: '@C.l', head: '@B', cap: '@K.l', eye: '@Y.l', beak: '@HolzL', tail: '@Or.d' });
+NEU.austernfischer = neuVogel({ n: 'Austernfischer', bk: 'lang', w: 0.42 }, { body: '@K', back: '@K', belly: '@Weiss', head: '@K', beak: '@Or', leg: '@P', wing: '@K', bar: '@Weiss', tail: '@K' });
+NEU.kuestensee = neuVogel({ n: 'Küstenseeschwalbe', bk: 'lang', tl: 1.6, w: 0.36, slim: 1 }, { body: '@Metall', back: '@Metall', belly: '@Weiss', head: '@Weiss', cap: '@K', beak: '@R', wing: '@Metall', leg: '@R', tail: '@Weiss' });
+NEU.lachmoewe = neuVogel({ n: 'Lachmöwe', bk: 'lang', w: 0.38, slim: 1 }, { body: '@Weiss', back: '@Metall', belly: '@Weiss', head: '@B.d', beak: '@R.d', wing: '@Metall', leg: '@R.d', tail: '@Weiss' });
+NEU.bachstelze = neuVogel({ n: 'Bachstelze', w: 0.18, tl: 1.4 }, { body: '@Metall', back: '@Metall', belly: '@Weiss', head: '@Weiss', cap: '@K', neck: '@K', beak: '@K', tail: '@K' });
+NEU.steinschm = neuVogel({ n: 'Steinschmätzer', w: 0.16 }, { body: '@Metall.d', back: '@Metall.d', belly: '@C.l', breast: '@HolzL', head: '@Metall.d', mask: '@K', beak: '@K', wing: '@K.l', tail: '@Weiss' });
+NEU.wiesenpieper = neuVogel({ n: 'Wiesenpieper', w: 0.15 }, { body: '@Oliv', back: '@Oliv.d', belly: '@C.l', head: '@Oliv', beak: '@HolzL', leg: '@P', tail: '@Oliv.d' });
+NEU.goldhaehn = neuVogel({ n: 'Wintergoldhähnchen', w: 0.1, round: 1, tl: 0.8 }, { body: '@Oliv.l', back: '@Oliv', belly: '@C', head: '@Oliv.l', cap: '@Y', beak: '@K', bar: '@C.l', tail: '@Oliv.d' });
+NEU.graugans = neuVogel({ n: 'Graugans', bk: 'dick', w: 0.75 }, { body: '@SteinD', back: '@SteinD', belly: '@Stein.l', head: '@SteinD', beak: '@Or', leg: '@P', tail: '@Weiss' });
+NEU.singschwan = neuVogel({ n: 'Singschwan', bk: 'lang', w: 1.0 }, { body: '@Weiss', back: '@Weiss', belly: '@Weiss', head: '@Weiss', beak: '@Y', leg: '@K', tail: '@Weiss' });
+NEU.merlin = neuVogel({ n: 'Merlin', w: 0.28, tl: 1.2 }, { body: '@Metall.d', back: '@Metall.d', belly: '@HolzL', breast: '@Or.d', head: '@Metall.d', beak: '@K', leg: '@Y', tail: '@Metall.d' });
+NEU.rotschenkel = neuVogel({ n: 'Rotschenkel', bk: 'lang', w: 0.27 }, { body: '@B', back: '@B', belly: '@C.l', head: '@B', beak: '@R', leg: '@R', tail: '@Weiss' });
 // Stimmen
 NEU.rotdrossel.CALLK = (t) => { const f = 3300 + Math.random() * 300; for (let q = 0; q < 5; q++) tone(t + q * 0.14, f - q * 260, f - q * 300, 0.12, 0.022); for (let q = 0; q < 8; q++) tone(t + 0.85 + q * 0.045, 4200 + Math.random() * 1500, 4600, 0.035, 0.009); };
 NEU.goldregen.CALLK = (t) => { tone(t, 2150, 2050, 0.34, 0.024, 'sine', 0.05); tone(t + 0.42, 1850, 1780, 0.5, 0.02, 'sine', 0.06); };

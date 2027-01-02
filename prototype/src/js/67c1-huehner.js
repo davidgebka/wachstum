@@ -65,10 +65,10 @@ NBILD.huhn = {
   },
   anim(o, H, t, dt, schnell) {
     const d = Math.floor(st.day), q = dI(d), kalt = inSnow(), putz = putzJetzt(d), ev = SIM.nutzEv && SIM.nutzEv.find((e) => e.wer === 'huhn' && e.d === d), raus = !kalt && WX.rain[q] < 4 && !eveOn && (putz || huhnFrei(d)), nacht = eveOn;
-    const wo = nacht || kalt ? 'stall' : putz ? 'putz' + putz.id : raus ? 'frei' : 'hof'; if (H.wo !== wo) { H.wo = wo; H.t.forEach((P, i) => { P.next = t + i * 350; if (P.st === 'ruh') P.st = 'steh'; if (nacht && !P.neu && !schnell && P.m.visible) nGeh(o, P, ...nStallOrt(o)); }); }
+    const wo = nacht || kalt ? 'stall' : putz ? 'putz' + putz.id : raus ? 'frei' : 'hof'; nOrt(o, H, wo, t, nacht, schnell);
     H.t.forEach((P, i) => {
       if (i >= o.tiere.length) return; const a = o.tiere[i];
-      if (P.neu) { P.neu = false; [P.x, P.z] = nHofPunkt(o); if (putz) { P.x = putz.x + (frnd() - 0.5) * putz.w * 0.7; P.z = putz.z + (frnd() - 0.5) * putz.d * 0.7; } P.path = []; P.st = 'steh'; P.next = t + 600 + i * 500; P.m.userData.face = i % 2 ? 1 : -1; }
+      if (P.neu) { nNeu(o, P, i, t + 600 + i * 500); if (putz) { P.x = putz.x + (frnd() - 0.5) * putz.w * 0.7; P.z = putz.z + (frnd() - 0.5) * putz.d * 0.7; } }
       if ((nacht && (schnell || !P.path.length)) || (kalt && i % 2)) { P.m.visible = false; return; } // im Stall
       let pose = 'steh', f = 0;
       if (schnell) { P.path = []; pose = i % 3 === 1 ? 'pick' : i % 3 === 2 ? 'ruh' : 'steh'; }

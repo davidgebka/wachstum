@@ -103,10 +103,10 @@ OBJX.push({ k: 'gartengast', mesh: () => (GARTENGAST.st && GARTENGAST.m && GARTE
 const ZUGN = 9, zugG = new THREE.Group(); zugG.visible = false; scene.add(zugG);
 const ZUGV = { V: [], M: [], t0: -1, next: 0, dx: 0, dz: 0, s: null };
 const zugMalt = (g, f) => { // Blick von schräg oben, Schnabel rechts: langer Hals, Schlagflügel
-  const Z = REG.zug, [k, w, s] = Z.farben.map((n) => TOPF[n]), lang = Z.hals, ell = (x, y, a, b, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); }, poly = (c, P) => { g.fillStyle = c; g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
+  const Z = REG.zug, [k, w, s] = Z.farben.map((n) => TOPF[n]), lang = Z.hals, poly = (c, P) => { g.fillStyle = c; g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
   const fl = (u, c) => { const d = f ? -1 : 1; poly(c, [[26, 16], [38, 16], [31 - 4 * u, 16 - d * 9], [20 - 3 * u, 16 - d * 15], [17, 16 - d * 13], [22, 16 - d * 6]]); poly(s, [[24 - 3 * u, 16 - d * 12.4], [20 - 3 * u, 16 - d * 15], [17, 16 - d * 13], [19.4, 16 - d * 9.6]]); };
   fl(1, w); if (Z.beine) { g.strokeStyle = s; g.lineWidth = 1.4; g.beginPath(); g.moveTo(20, 17); g.lineTo(7, 18); g.stroke(); } else poly(w, [[21, 16], [12, 13.5], [12, 18.5]]);
-  ell(30, 16.5, 10, 3.6, k); poly(k, [[37, 14.2], [37 + lang, 14.6], [37 + lang, 17], [37, 18.4]]); ell(38 + lang, 15.6, 2.3, 1.9, Z.kopf ? TOPF[Z.kopf] : k); poly(TOPF.ocker, [[39.6 + lang, 14.6], [(Z.schnabel || 3.4) + 40 + lang, 15.9], [39.6 + lang, 16.7]]); fl(0, w);
+  fE(g, 30, 16.5, 10, 3.6, k); poly(k, [[37, 14.2], [37 + lang, 14.6], [37 + lang, 17], [37, 18.4]]); fE(g, 38 + lang, 15.6, 2.3, 1.9, Z.kopf ? TOPF[Z.kopf] : k); poly(TOPF.ocker, [[39.6 + lang, 14.6], [(Z.schnabel || 3.4) + 40 + lang, 15.9], [39.6 + lang, 16.7]]); fl(0, w);
 };
 const zugBauV = () => {
   const geo = new THREE.PlaneGeometry(1, 0.5); ZUGV.M = [0, 1].map((f) => { const x = hiTex(64, 32, (g) => zugMalt(g, f)); return new THREE.MeshBasicMaterial({ map: x, transparent: true, side: THREE.DoubleSide, depthWrite: false }); });

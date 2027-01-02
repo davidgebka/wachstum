@@ -60,7 +60,7 @@ NBILD.schaf = {
     T.kasten(0.28, 0.4, 0.02, F.kohle, -0.18, y0 + 0.23, L / 2); T.kasten(0.03, 0.42, 0.03, F.papier, -0.34, y0 + 0.23, L / 2 + 0.005); T.kasten(0.03, 0.42, 0.03, F.papier, -0.02, y0 + 0.23, L / 2 + 0.005); T.kasten(0.2, 0.18, 0.02, F.papier, 0.25, y0 + 0.3, L / 2); T.kasten(0.15, 0.13, 0.025, F.kohle, 0.25, y0 + 0.3, L / 2 + 0.002); T.kasten(0.28, 0.025, 0.34, F.bronze, -0.18, 0.13, L / 2 + 0.17, 0.55);
   },
   extra(G, o, D) { // Gras je nach Stand der Weide, Tränke, Rindenschutz an Bäumen
-    const T = bauTeile(G), g = schafDa(today()) ? +NBILD.schaf.key(o).split('|')[0] / 5 : 1, n = Math.round(g * o.b * o.t * 7); let q = 9; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+    const T = bauTeile(G), g = schafDa(today()) ? +NBILD.schaf.key(o).split('|')[0] / 5 : 1, n = Math.round(g * o.b * o.t * 7); const r = zufall(9);
     if (g < 0.35) T.kasten(o.b * 0.6, 0.004, o.t * 0.55, FT.lehm, -o.ex * 0.2, 0.006, -o.ez * 0.15); for (let i = 0; i < n; i++) { const x = (r() - 0.5) * (o.b - 0.2), z = (r() - 0.5) * (o.t - 0.2), h = 0.05 + 0.1 * g * r(); T.rund(0, 0.02, h, 3, i % 3 ? FT.blattgruen : FT.maigruen, x, h / 2, z, 0, r() * 6); }
     T.kasten(0.5, 0.16, 0.24, FT.schiefer, -o.ex * (o.b / 2 - 0.4), 0.08, o.ez * (o.t / 2 - 0.35)); T.kasten(0.42, 0.02, 0.17, FT.meer, -o.ex * (o.b / 2 - 0.4), 0.155, o.ez * (o.t / 2 - 0.35));
     GARD.trees.forEach((t) => { if (!t.rs || !inGehege(o, t.x, t.z, 0.15)) return; for (let i = 0; i < 9; i++) { const a = i * 0.7; T.kasten(0.03, 0.75, 0.012, FT.holz, t.x - o.x + Math.cos(a) * 0.15, 0.38, t.z - o.z + Math.sin(a) * 0.15, 0, -a + Math.PI / 2); } T.rund(0.158, 0.158, 0.02, 9, FT.schiefer, t.x - o.x, 0.6, t.z - o.z); }); T.fertig();
@@ -114,7 +114,7 @@ NBILD.ziege = {
     else { fE(g, kx + 3, ky - 2, 2.2, 2.3, FT.tinte); fE(g, kx + 3.7, ky - 2.8, 0.75, 0.75, FT.papier); }
   },
   stall(T, o, D) { // Unterstand aus Trockenmauer, vorn offen, mit Pultdach aus Ziegeln
-    const F = FT, W = 1.1, L = 0.8, h = 0.85; T.kasten(W, h, 0.14, F.sand, 0, h / 2, -L / 2 + 0.07); [-1, 1].forEach((s) => T.kasten(0.14, h - 0.06, L, F.sand + '|0.95', s * (W / 2 - 0.07), h / 2 - 0.03, 0)); let q = 4; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+    const F = FT, W = 1.1, L = 0.8, h = 0.85; T.kasten(W, h, 0.14, F.sand, 0, h / 2, -L / 2 + 0.07); [-1, 1].forEach((s) => T.kasten(0.14, h - 0.06, L, F.sand + '|0.95', s * (W / 2 - 0.07), h / 2 - 0.03, 0)); const r = zufall(4);
     for (let i = 0; i < 16; i++) { const s = i % 2 ? 1 : -1; T.kasten(0.012, 0.09 + 0.05 * r(), 0.14 + 0.1 * r(), i % 3 ? F.schiefer : F.sand + '|0.85', s * (W / 2 + 0.002), 0.1 + 0.62 * r(), (r() - 0.5) * 0.52); }
     for (let i = 0; i < 8; i++) T.rund(0.08, 0.08, L + 0.22, 6, i % 2 ? F.terrakotta : F.terrakotta + '|0.86', -W / 2 + i * W / 7, h + 0.08, 0.02, Math.PI / 2 + 0.12); T.kasten(W, 0.06, 0.07, F.dunkelholz, 0, h - 0.02, L / 2 - 0.02); T.kasten(W - 0.3, 0.05, L - 0.2, F.stroh, 0, 0.025, 0); T.kasten(0.55, 0.22, 0.16, F.holz, 0, 0.3, -L / 2 + 0.22); T.kasten(0.5, 0.1, 0.12, F.ocker, 0, 0.42, -L / 2 + 0.22);
   },

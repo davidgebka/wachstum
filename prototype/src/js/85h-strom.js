@@ -68,7 +68,7 @@ const rainWash = document.createElement('div'); rainWash.id = 'rainWash';
 stageEl.insertBefore(rainWash, stageEl.firstChild);
 const eveSky = document.createElement('div'); eveSky.id = 'eveSky';
 {
-  let s = 1337, r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, stars = '';
+  const r = zufall(1337); let stars = '';
   for (let i = 0; i < 42; i++) { const x = (20 + r() * 960).toFixed(1), y = (12 + r() * 210).toFixed(1), rr = (0.9 + r() * 1.6).toFixed(1), op = (0.4 + r() * 0.5).toFixed(2); stars += '<circle cx="' + x + '" cy="' + y + '" r="' + rr + '" fill="' + TOPF.papier + '" opacity="' + op + '"/>'; }
   eveSky.innerHTML = '<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + stars + '<circle cx="650" cy="88" r="44" fill="' + TOPF.papier + '" opacity=".13"/><circle cx="650" cy="88" r="22" fill="' + TOPF.papier + '" opacity=".94"/></svg>';
 }

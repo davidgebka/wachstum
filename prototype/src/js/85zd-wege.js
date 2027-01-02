@@ -15,26 +15,35 @@ const WEGMALER = {
 };
 const wegMale = (G, L) => {
   const T = bauTeile(G), F = wegFeld(), S = new Map(L.map((w) => [F.i(w[1]) + ',' + F.j(w[2]), w[0]])), an = (i, j, k) => S.get(i + ',' + j) === k;
-  L.forEach(([k, x, z]) => { const A = wegArt(k); if (!A) return; const tr = Math.round(trittAt(x, z) * 3) / 3, AF = tr ? A.f.map((c) => c + '|' + (1 + 0.15 * tr)) : A.f, i = F.i(x), j = F.j(z); let s = Math.abs(i * 7919 + j * 104729) % 2147483646 + 1; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; r(); WEGMALER[A.bild](T, { x, y: terraceY(x, z) + 0.002, z, i: i & 1, j: j & 1, quer: an(i - 1, j, k) || an(i + 1, j, k) }, AF, r); });
+  L.forEach(([k, x, z]) => { const A = wegArt(k); if (!A) return; const tr = Math.round(trittAt(x, z) * 3) / 3, AF = tr ? A.f.map((c) => c + '|' + (1 + 0.15 * tr)) : A.f, i = F.i(x), j = F.j(z); const r = zufall(Math.abs(i * 7919 + j * 104729) % 2147483646 + 1); r(); WEGMALER[A.bild](T, { x, y: terraceY(x, z) + 0.002, z, i: i & 1, j: j & 1, quer: an(i - 1, j, k) || an(i + 1, j, k) }, AF, r); });
   T.fertig(); G.children.forEach((m) => { m.receiveShadow = true; });
 };
 const wegG = new THREE.Group(); scene.add(wegG); let wegVon = null, wegBK = '', wegAus = null; // wegAus: Stück, das gerade verschoben wird
 const wegBild = () => { wegG.visible = !st.roots; const L = GARD.wege || null, k = REGK + gelKey(); if (L === wegVon && k === wegBK + '') return; wegVon = L; wegBK = k; teileWeg(wegG); if (L) wegMale(wegG, wegAus ? L.filter((w) => !wegAus.includes(w)) : L); };
 CMD.wegSetz = (L) => { pushUndo(); if (L.length) GARD.wege = L.slice(0, WEGMAX); else delete GARD.wege; buildGrid(); refresh(true); save(); return true; };
 CMD.weg = (k, P) => { buildGrid(); const F = wegFeld(), da = new Set(F.M.keys()), neu = []; P.forEach(([x, z]) => { const i = F.i(x), j = F.j(z), s = i + ',' + j; if (da.has(s) || !wegGeht(F.x(i), F.z(j), k)) return; da.add(s); neu.push([k, F.x(i), F.z(j)]); }); return neu.length ? CMD.wegSetz((GARD.wege || []).concat(neu)) : false; };
-// ---- Malen: ziehen legt Platten, ein Tipp legt oder nimmt eine ----
-const wegStart = (k) => {
-  const A = wegArt(k); if (!A) return; if (st.lvl !== 'garden') goGarden(); objClose(); buildGrid(); const F = wegFeld(), frei = (WEGMAX - (GARD.wege || []).length);
-  const ok = (() => { const M = new Map(); return (i, j) => { const s = i + ',' + j; if (!M.has(s)) M.set(s, !F.M.has(s) && wegGeht(F.x(i), F.z(j), k)); return M.get(s); }; })();
-  const setz = (L) => { const l = L[L.length - 1]; treePlace.pick = l ? { x: l[1], z: l[2], L } : null; tpBuild(); tpBar(); }, da = () => (treePlace.pick ? treePlace.pick.L : []);
-  const dazu = (L, i, j) => (ok(i, j) && L.length < frei && !L.some((w) => F.i(w[1]) === i && F.j(w[2]) === j) ? L.concat([[k, F.x(i), F.z(j)]]) : L);
-  treePlace = { pick: null, gen: {
+// ---- Malen auf dem Raster der Wege (Wege hier, Wildnis in 85zg): ziehen legt Felder, ein Tipp legt oder nimmt eines ----
+// F Raster, geht(x, z) erlaubt, max Felder, zelle(x, z) Eintrag, wo(Eintrag) → [x, z], pinsel Felder je Tupfer, fein: dicht tupfen statt Feld für Feld, voll Satz bei max, bild(G, L)
+const malGitter = ({ F, geht, max, zelle, wo, pinsel = [[0, 0]], fein, voll, bild }) => {
+  const M = new Map(), ok = (i, j) => { const s = i + ',' + j; if (!M.has(s)) M.set(s, !F.M.has(s) && geht(F.x(i), F.z(j))); return M.get(s); }, ist = (w, i, j) => { const [x, z] = wo(w); return F.i(x) === i && F.j(z) === j; };
+  const pick = (L) => { const l = L.length ? wo(L[L.length - 1]) : null; return l && { x: l[0], z: l[1], L }; }, da = () => (treePlace.pick ? treePlace.pick.L : []), zurueck = (p) => { treePlace.pick = p; tpBuild(); tpBar(); };
+  const dazu = (L, i, j) => pinsel.reduce((q, [a, b]) => (ok(i + a, j + b) && q.length < max && !q.some((w) => ist(w, i + a, j + b)) ? q.concat([zelle(F.x(i + a), F.z(j + b))]) : q), L);
+  const spur = (a, b) => {
+    if (fein) { const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / (WEGC * 0.6))); return Array.from({ length: n + 1 }, (_, q) => [F.i(a.x + (b.x - a.x) * q / n), F.j(a.z + (b.z - a.z) * q / n)]); }
+    let i = F.i(a.x), j = F.j(a.z); const i1 = F.i(b.x), j1 = F.j(b.z), S = [[i, j]]; while (i !== i1 || j !== j1) { if (Math.abs(i1 - i) > Math.abs(j1 - j)) i += Math.sign(i1 - i); else j += Math.sign(j1 - j); S.push([i, j]); } return S;
+  };
+  return {
     spotAt: (x, z) => { const i = F.i(x), j = F.j(z); return ok(i, j) ? { x: F.x(i), z: F.z(j) } : null; }, rect: pzMitte(WEGC / 2), start: () => null,
-    startCtx: (o) => { const i = F.i(o.x), j = F.j(o.z); return ok(i, j) ? { x: F.x(i), z: F.z(j), L: [[k, F.x(i), F.z(j)]] } : null; },
-    mal: (a, b) => { let L = da(), i = F.i(a.x), j = F.j(a.z); const i1 = F.i(b.x), j1 = F.j(b.z), vor = L; L = dazu(L, i, j); while (i !== i1 || j !== j1) { if (Math.abs(i1 - i) > Math.abs(j1 - j)) i += Math.sign(i1 - i); else j += Math.sign(j1 - j); L = dazu(L, i, j); } if (L !== vor) setz(L); },
-    zurueck: (p) => { treePlace.pick = p; tpBuild(); tpBar(); },
-    tap: (sx, sy) => { const g = groundAt(sx, sy); if (!g) return; const i = F.i(g.x), j = F.j(g.z), L = da(), ohne = L.filter((w) => F.i(w[1]) !== i || F.j(w[2]) !== j); if (ohne.length < L.length) { setz(ohne); return; } const neu = dazu(L, i, j); if (neu === L) toast(frei <= L.length ? 'Mehr Wege passen nicht in den Garten.' : treePlace.gen.no, null, null, undefined, true); else setz(neu); },
-    draw: (G, p) => { if (p) wegMale(G, p.L); },
+    startCtx: (o) => { const p = pick(dazu([], F.i(o.x), F.j(o.z))); if (p) [p.x, p.z] = wo(p.L[0]); return p; },
+    mal: (a, b) => { const vor = da(), L = spur(a, b).reduce((q, [i, j]) => dazu(q, i, j), vor); if (L !== vor) zurueck(pick(L)); }, zurueck,
+    tap: (sx, sy) => { const g = groundAt(sx, sy); if (!g) return; const i = F.i(g.x), j = F.j(g.z), L = da(), ohne = L.filter((w) => !ist(w, i, j)); if (ohne.length < L.length) { zurueck(pick(ohne)); return; } const neu = dazu(L, i, j); if (neu === L) toast(max <= L.length ? voll : treePlace.gen.no, null, null, undefined, true); else zurueck(pick(neu)); },
+    draw: (G, p) => { if (p) bild(G, p.L); }
+  };
+};
+const wegStart = (k) => {
+  const A = wegArt(k); if (!A) return; if (st.lvl !== 'garden') goGarden(); objClose(); buildGrid();
+  const gitter = malGitter({ F: wegFeld(), geht: (x, z) => wegGeht(x, z, k), max: WEGMAX - (GARD.wege || []).length, zelle: (x, z) => [k, x, z], wo: (w) => [w[1], w[2]], voll: 'Mehr Wege passen nicht in den Garten.', bild: wegMale });
+  treePlace = { pick: null, gen: { ...gitter,
     text: (p) => A.n + (p ? ': ' + (p.L.length === 1 ? 'eine Platte' : m1t(p.L.length * WEGC) + ' m') + '. Weiter ziehen, antippen nimmt ein Stück weg' : '. Über den Boden ziehen, wo der Weg langgehen soll'), go: 'Weg legen',
     no: 'Dort geht kein Weg' + (A.wo === 'innen' ? ': Diese gehören unter Glas.' : A.wo === 'aussen' ? ': Dieser gehört nach draußen.' : ': Es fehlt der Platz neben Beeten, Bäumen und Mauern.'),
     done: (p) => { if (!CMD.weg(k, p.L.map((w) => [w[1], w[2]]))) return; undoToast('Weg angelegt: ' + A.n); const l = p.L[p.L.length - 1]; if (isCozy()) figDo({ x: l[1], z: l[2] }, 'kneel', sayV('deko'), heart); renderPanel(); }
@@ -43,7 +52,7 @@ const wegStart = (k) => {
 };
 const wegDialog = () => {
   const D = wegArten(); if (D.length === 1) { wegStart(D[0].k); return; }
-  const bild = artBilder(D.map((w) => w.k), (G, k) => { const T = bauTeile(G); for (let i = -1; i < 2; i++) { let s = 77 + i * 31; WEGMALER[wegArt(k).bild](T, { x: i * WEGC, y: 0, z: 0, i: i & 1, j: 0, quer: true }, wegArt(k).f, () => { s = (s * 16807) % 2147483647; return s / 2147483647; }); } T.fertig(); });
+  const bild = artBilder(D.map((w) => w.k), (G, k) => { const T = bauTeile(G); for (let i = -1; i < 2; i++) { WEGMALER[wegArt(k).bild](T, { x: i * WEGC, y: 0, z: 0, i: i & 1, j: 0, quer: true }, wegArt(k).f, zufall(77 + i * 31)); } T.fertig(); });
   modal('<div class="kicker">Beete & Boden</div><h2 id="dlgT">Weg anlegen</h2><div class="dekoGrid">' + D.map((w) => '<div class="dekoCard artCard">' + (bild[w.k] ? '<img src="' + bild[w.k] + '" width="84" height="66" alt="">' : '') + '<div><b>' + esc(w.n) + '</b><small>' + esc(w.t) + '</small></div><button class="btn" data-wg="' + w.k + '">Anlegen</button></div>').join('') + '</div>',
     (el) => el.querySelectorAll('[data-wg]').forEach((b) => { b.onclick = () => { zuDlg(); wegStart(b.dataset.wg); }; }));
 };

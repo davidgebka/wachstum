@@ -3,7 +3,7 @@ const mauerG = new THREE.Group(), mauerF = new THREE.Group(); scene.add(mauerG);
 const HANGT = 1.7, HANGH = 0.85; // Tiefe und Höhe einer Terrasse am Hang
 const mauerBild = () => {
   const M = mauerV(), S = REG.mauern.stufen, L = GARD.lawn, w = L.w + 0.5 + blockWest(), F = TOPF, ty = GEL.terrasse ? GEL.terrasse.y : 0, t3 = t3Tiefe(), da = landG.children.length > 0, steine = (REG.props && REG.props.wallStones) || [F.sand, F.lehm];
-  const y0 = (t3 ? ty + T3H : ty) + 1.25, T = bauTeile(mauerG); let q = 211; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+  const y0 = (t3 ? ty + T3H : ty) + 1.25, T = bauTeile(mauerG); const r = zufall(211);
   mauerG.position.x = mauerF.position.x = -blockWest() / 2; mauerY = y0; let zA = null;
   let z = -0.2 - L.d / 2 - 0.4, y = y0; const fertig = zweckStufe(S, M.m).i;
   for (let i = t3 ? 1 : 0; i <= S.length; i++) {

@@ -477,6 +477,16 @@ for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
   if (fail.length === n0) ok(`Zeichen: ${Z.zeichen.length}, jedes einmal im Code, und jede Handlung im Menü hat eins`);
 }
 
+// 9. Werkzeug: Zufall kommt aus zufall() in 00-werkzeug.js, runde Ecken aus rundWeg/fR. Ausnahmen: rnd (Stand wird von außen gesetzt) und kroneRnd (teilt anders, alte Kronen bleiben gleich)
+{
+  const n0 = fail.length, DARF = { '00-werkzeug.js': 1, '01-formen.js': 1 };
+  for (const f of fs.readdirSync(JS_DIR).filter((x) => x.endsWith('.js'))) {
+    const t = read(f); if ((t.match(/\/ 2147483647/g) || []).length > (DARF[f] || 0)) bad(`Werkzeug: ${f} baut einen eigenen Zufall statt zufall(Startwert)`);
+    if (f !== '00-werkzeug.js' && /arcTo\(x \+ w, y, x \+ w, y \+ h, r\)/.test(t)) bad(`Werkzeug: ${f} zeichnet ein Rechteck mit runden Ecken selbst statt rundWeg oder fR`);
+  }
+  if (fail.length === n0) ok('Werkzeug: Zufall und runde Ecken kommen aus 00-werkzeug.js');
+}
+
 if (fail.length) {
   console.error(`\nFAILED (${fail.length} issue(s))`);
   process.exit(1);

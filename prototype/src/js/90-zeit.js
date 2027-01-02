@@ -34,7 +34,7 @@ const wheelSet = (e) => {
 wheel.addEventListener('pointerdown', (e) => { wDrag = true; wheel.setPointerCapture(e.pointerId); wheelSet(e); });
 wheel.addEventListener('pointermove', (e) => { if (wDrag) wheelSet(e); });
 wheel.addEventListener('pointerup', () => { wDrag = false; });
-wheel.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
+wheel.addEventListener('keydown', tagTasten);
 $('#toToday').onclick = () => { if (!tod()) return; st.day = tod(); updWheel(); refresh(); };
 // ---------- Während du weg warst ----------
 const harvestByK = (list, d0, d1) => { const o = {}; list.forEach((c) => c.plan.forEach((p, pi) => { const y = YLD[p.k] || 0; if (!y) return; const g = y * c.yf[pi] * (harvFrac(p, d1) - harvFrac(p, d0)); if (g > 0.005) o[p.k] = (o[p.k] || 0) + g; })); if (list === cells) Object.entries(fruitByK(d0, d1)).forEach(([k, v]) => { o[k] = (o[k] || 0) + v; }); return o; };
@@ -162,20 +162,7 @@ document.querySelectorAll('.sideTabs [data-st]').forEach((b) => {
   b.setAttribute('aria-controls', b.dataset.st === 'zeit' ? 'secTime' : 'secPlant');
   b.onclick = () => navTipp(b.dataset.st);
 });
-if (reiterEl) reiterEl.addEventListener('keydown', (e) => {
-  const B = [...reiterEl.querySelectorAll('[role="tab"]')];
-  const i = B.indexOf(document.activeElement);
-  if (i < 0) return;
-  let j = -1;
-  if (e.key === 'ArrowRight') j = (i + 1) % B.length;
-  else if (e.key === 'ArrowLeft') j = (i - 1 + B.length) % B.length;
-  else if (e.key === 'Home') j = 0;
-  else if (e.key === 'End') j = B.length - 1;
-  if (j < 0) return;
-  e.preventDefault();
-  navTipp(B[j].dataset.st);
-  B[j].focus();
-});
+if (reiterEl) reiterTasten(reiterEl, (b) => { navTipp(b.dataset.st); b.focus(); });
 if (!SIDE_TABS.includes(st.sideTab)) st.sideTab = 'heute';
 aside.dataset.tab = st.sideTab;
 document.querySelectorAll('.sideTabs [data-st]').forEach((b) => b.setAttribute('tabindex', b.dataset.st === st.sideTab ? '0' : '-1'));

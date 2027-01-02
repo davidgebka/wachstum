@@ -86,7 +86,7 @@ const landTick = () => {
   const E = landDef(), n = landStand(), da = E && !landFertig() && !st.roots && (n > 0 || (GARD.build && GARD.build.k === 'land')), key = da ? [n, GARD.lawn.w, GARD.lawn.d, REGK].join('|') : '';
   if (key === landK) return; landK = key; teileWeg(landG); if (!da) return;
   if (KAN) { inselBild(n); return; }
-  const L = GARD.lawn, o = E.seite === 'O' || E.seite === 'W', vz = E.seite === 'W' || E.seite === 'N' ? -1 : 1, hang = E.seite === 'N' && (GEL.mauer || {}).N === 'hang', B = LANDBILD[E.bild] || {}, F = STYLE.topf, T = bauTeile(landG); let q = 97; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+  const L = GARD.lawn, o = E.seite === 'O' || E.seite === 'W', vz = E.seite === 'W' || E.seite === 'N' ? -1 : 1, hang = E.seite === 'N' && (GEL.mauer || {}).N === 'hang', B = LANDBILD[E.bild] || {}, F = STYLE.topf, T = bauTeile(landG); const r = zufall(97);
   const spalt = hang ? 0.42 : 0.12, w = o ? E.m : hang ? L.w + 0.5 + blockWest() : L.w, d = o ? L.d - 0.3 : E.m, cx = o ? vz * (L.w / 2 + spalt + w / 2) : hang ? -blockWest() / 2 : 0, cz = o ? -0.2 : -0.2 + vz * (L.d / 2 + spalt + d / 2), y = E.seite === 'N' ? (GEL.terrasse ? GEL.terrasse.y : 0) + (hang ? 1.25 : 0) : 0; // hinter der Hangmauer liegt das Land oben
   T.kasten(w, y + 0.14, d, B.stein ? (n < 2 ? F.lehm : F.holz) : B.lava && n === 1 ? F.schiefer : n < 2 ? 'wiese' : F.lehm, cx, (y - 0.14) / 2 - 0.004, cz);
   const wo = () => [cx + (r() - 0.5) * (w - 0.7), cz + (r() - 0.5) * (d - 0.7)], viel = Math.round(w * d / 48 * 70);

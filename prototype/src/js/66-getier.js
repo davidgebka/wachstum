@@ -7,10 +7,6 @@ const HIF = 3; // Auflösung der gemalten Tafeln: 3-fach (Papierschnitt-Formen s
 const hiTex = (w, h, draw) => spriteTex(w * HIF, h * HIF, (g) => { g.scale(HIF, HIF); g.lineCap = 'round'; g.lineJoin = 'round'; draw(g); });
 const flatGeo = new THREE.PlaneGeometry(1, 1); flatGeo.translate(0, 0.5, 0);
 const mkFlat = (w, h) => { const m = new THREE.Mesh(flatGeo, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.04, side: THREE.DoubleSide })); m.userData.w = w; m.userData.h = h; m.visible = false; faunaG.add(m); return STYLE.brett(m, { schatten: w >= 0.3 }); };
-// Zeichenhilfen
-const fE = (g, x, y, a, b, col, r) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, a, b, r || 0, 0, Math.PI * 2); g.fill(); };
-const fP = (g, col, pts) => { g.fillStyle = col; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
-const fL = (g, col, w, pts) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
 
 // ---------- Katze (128 × 96, Boden unten, Blick nach rechts) ----------
 const GETC = STYLE.g('getier'); // Farben der Tiere im Stil (00i-papier-gruppen.js)
@@ -274,7 +270,7 @@ const twigM = lam(GETC.reisig), twigGeo = new THREE.CylinderGeometry(0.005, 0.00
 const placeTwigs = () => {
   const key = BEDS.map((b) => (b.twigs ? b.id + b.x + ',' + b.z + ',' + b.nx + ',' + b.nz : '')).join('|'); if (key === twigKey) return; twigKey = key;
   while (twigG.children.length) twigG.remove(twigG.children[0]);
-  let s = 11; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const r = zufall(11);
   BEDS.forEach((b) => { if (!b.twigs) return; b.cells.forEach((c) => { for (let q = 0; q < 2; q++) { const m = new THREE.Mesh(twigGeo, twigM), hgt = 0.16 + r() * 0.1; m.scale.set(1, hgt, 1); m.position.set(c.x + (r() - 0.5) * 0.22, b.h, c.z + (r() - 0.5) * 0.22); m.rotation.set((r() - 0.5) * 0.5, 0, (r() - 0.5) * 0.5); twigG.add(m); } }); });
 };
 const poopM = []; for (let q = 0; q < 6; q++) { const m = mkFlat(0.1, 0.083); m.material.map = poopT; poopM.push(m); }
@@ -289,7 +285,7 @@ const showFlat = (m, x, y, z, tex) => {
   const cd = camDir(st.az, st.el), k = 1 / Math.max(0.5, Math.cos(st.el * Math.PI / 180));
   m.position.set(x, y, z); m.rotation.set(0, Math.atan2(cd.x, cd.z), 0); m.scale.set((m.userData.face || 1) * m.userData.w, m.userData.h * k, 1); m.visible = true;
 };
-let fSeed = 7; const frnd = () => { fSeed = (fSeed * 16807) % 2147483647; return fSeed / 2147483647; };
+const frnd = zufall(7);
 const freeSpot = (avoid, minD, near, geht) => {
   buildGrid(); let best = null;
   for (let q = 0; q < 40; q++) {
@@ -419,7 +415,7 @@ const BIRDS = [mkBird(KW), mkBird(KW), mkBird('rotk'), mkBird(KL), mkBird(KL)].c
 let guestKey = '', guestList = [];
 const guestsOf = (d) => {
   const full = feedFull(d), bath = bathSeason(d) && bathFull(d), hk = (GARD.hedges || []).map((H) => H.s + H.k + (hedgeH(H, st.year, d) >= 1 ? 1 : 0) + (hedgeBerry(H, d) ? 'b' : '')).join(''), key = st.year + ':' + d + ':' + full + bath + hk + waldListe().length; if (key === guestKey) return guestList;
-  let sd = (st.year * 977 + d * 131) % 2147483646 + 1; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  const r = zufall((st.year * 977 + d * 131) % 2147483646 + 1);
   const m = monthOf(d), out = [];
   REG.birds.forEach((b) => { if (b.wo === 'luft' || REGULAR.includes(b.k) || !BIRD[b.k]) return; let p = b.p[m]; if (full && b.fh) p = Math.min(1, p * 2.2 + 0.08); if (hk) p = Math.min(1, p * hedgeBirds(b.k, d)); if (bath) p = Math.min(1, p * 1.3 + 0.03); p = Math.min(1, p * waldVogel(b.k, d)); const u = r(); if (u < p * 0.6) out.push([b.k, r() * p]); });
   guestKey = key; guestList = out.sort((a, b) => b[1] - a[1]).slice(0, (full ? 5 : 3) + (bath ? 1 : 0) + (/b/.test(hk) ? 1 : 0)).map(([k]) => k);

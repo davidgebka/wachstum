@@ -68,10 +68,10 @@ NBILD.kaninchen = {
   },
   anim(o, H, t, dt, schnell) {
     const wo = eveOn ? 'stall' : 'hof', nass = WX.rain[dI(Math.floor(st.day))] > 6 && wxNow.rain > 0, zahm = !!st.goals.nt_zahm && chr.visible && !schnell && Math.hypot(FIG.x - o.x, FIG.z - o.z) < Math.max(o.b, o.t) / 2 + 1.1;
-    if (H.wo !== wo) { H.wo = wo; H.t.forEach((P, i) => { P.next = t + i * 300; if (P.st === 'ruh') P.st = 'steh'; if (eveOn && !P.neu && !schnell && P.m.visible) nGeh(o, P, ...nStallOrt(o)); }); }
+    nOrt(o, H, wo, t, eveOn, schnell, 300);
     H.t.forEach((P, i) => {
       if (i >= o.tiere.length) return; const a = o.tiere[i];
-      if (P.neu) { P.neu = false; [P.x, P.z] = nHofPunkt(o); P.path = []; P.st = 'steh'; P.next = t + 500 + i * 700; P.m.userData.face = i % 2 ? 1 : -1; }
+      if (P.neu) nNeu(o, P, i, t + 500 + i * 700);
       let pose = 'steh', f = 0;
       if (eveOn && (schnell || !P.path.length)) { P.m.visible = false; return; } // nachts in der Schlafkammer
       if (schnell) { P.path = []; pose = i % 2 ? 'ruh' : 'pick'; }

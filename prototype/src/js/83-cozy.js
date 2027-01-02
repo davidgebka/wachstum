@@ -1,5 +1,6 @@
 // ---------- Cozy-Modus: Panel, Stimmungen, Aufgaben, Ernten, Samentüten ----------
 // Alles hier ist Darstellung. Wirkungen auf das Modell laufen über CMD, genau wie im Planungsmodus.
+const bauZeile = () => '<button class="bauBtn" data-act="bauen"><span>Bauen & Gestalten<small>Beete, Bäume, Teich, ' + (GIBT.hecken ? 'Hecke, ' : '') + SHN().n + ' & Deko</small></span>' + zeichen('winkelR', { g: 20 }) + '</button>';
 const MOODS = {
   ok: ['zufrieden', UIC.stimmungOk], dry: ['durstig', UIC.wasser], hungry: ['hungrig', UIC.stimmungHunger], sick: ['krank', UIC.erde],
   tight: ['zu eng', UIC.stimmungEng], aphid: ['Läuse', UIC.stimmungLaus], ripe: ['erntereif', UIC.stimmungReif], young: ['wächst an', UIC.stimmungJung], hurt: ['Schnecken', UIC.stimmungSchnecke], pee: ['markiert', UIC.stimmungMarkiert],
@@ -138,7 +139,7 @@ const czGarden = (d) => {
     return '<button class="czBed' + (ks.some((k) => SADM.includes(k)) ? ' sad' : '') + '" data-act="bed" data-bed="' + b.n + '"><b>' + beetN(b) + '</b><i>' + (ks.length ? ks.map((k) => moodSVG(k, 22)).join('') : '<em>noch leer</em>') + '</i></button>';
   }).join('') + '</div>';
   if (tb === 'garten') {
-    h += '<button class="bauBtn" data-act="bauen"><span>Bauen & Gestalten<small>Beete, Bäume, Teich, ' + (GIBT.hecken ? 'Hecke, ' : '') + SHN().n + ' & Deko</small></span>' + zeichen('winkelR', { g: 20 }) + '</button>';
+    h += bauZeile();
     h += bedsH + czStores(d);
     h += wasserKarte(d);
     h += czTreeCards(d) + czTreePlantCard(d) + waldKarten(d);
@@ -506,7 +507,9 @@ let czDrag = false;
 $('#czBar').addEventListener('pointerdown', (e) => { czDrag = wDrag = true; $('#czBar').setPointerCapture(e.pointerId); czSet(e); });
 $('#czBar').addEventListener('pointermove', (e) => { if (czDrag) czSet(e); });
 $('#czBar').addEventListener('pointerup', () => { czDrag = wDrag = false; });
-$('#czBar').addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } });
+// Pfeiltasten in beiden Zeitleisten (Jahresrad: 90-zeit.js): ein Tag, mit Bild auf und ab eine Woche
+const tagTasten = (e) => { const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 7, PageDown: -7 }[e.key]; if (k) { e.preventDefault(); st.day = Math.max(1, Math.min(365, Math.floor(st.day) + k)); updWheel(); refresh(); } };
+$('#czBar').addEventListener('keydown', tagTasten);
 // eine Zeitbedienung für alle Stufen; Vorspulen mit Umschalt: eine Woche
 document.querySelectorAll('.tempo button').forEach((b) => { b.onclick = (e) => { if (b.dataset.skip) { const wk = e.shiftKey; if (czSkip && (!wk || !!czSkip.until)) czSkipStop(); else czSkipStart(wk); return; } czSkip = null; holdSp = null; setSpeed(+b.dataset.s); }; });
 // ---------- Kamera und Umschalten ----------

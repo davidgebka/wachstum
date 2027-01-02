@@ -75,6 +75,9 @@ const nGeh = (o, P, x, z) => {
   buildGrid(); const weg = (x0, z0, x1, z1) => { const p = astar(nearestFree(x0, z0), nearestFree(x1, z1)); return p ? p.slice(1) : []; };
   P.path = a ? [innen, [T.x, T.z]].concat(weg(T.x, T.z, x, z)) : b ? weg(P.x, P.z, T.x, T.z).concat([innen, [x, z]]) : weg(P.x, P.z, x, z);
 };
+// Hühner, Puten und Kaninchen: Wechselt der Ort (Hof, frei, Stall), sehen sich alle um; in den Stall gehen sie selbst
+const nOrt = (o, H, wo, t, heim, schnell, takt = 350) => { if (H.wo === wo) return; H.wo = wo; H.t.forEach((P, i) => { P.next = t + i * takt; if (P.st === 'ruh') P.st = 'steh'; if (heim && !P.neu && !schnell && P.m.visible) nGeh(o, P, ...nStallOrt(o)); }); };
+const nNeu = (o, P, i, next) => { P.neu = false; [P.x, P.z] = nHofPunkt(o); P.path = []; P.st = 'steh'; P.next = next; P.m.userData.face = i % 2 ? 1 : -1; };
 const animNutz = (t, dt) => {
   const key = nutzKey(); if (key !== nutzGK) { nutzGK = key; nutzBaue(); Object.values(NHERDE).forEach((H) => H.t.forEach((P) => { P.neu = true; })); }
   Object.keys(NHERDE).forEach((k) => { if (!nutzVon(k) || st.roots) NHERDE[k].t.forEach((P) => { P.m.visible = false; }); });

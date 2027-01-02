@@ -20,7 +20,7 @@ const buildHedge = (H, d) => {
   const g = hedgeSeg(H.s), G = new THREE.Group(), L = Math.hypot(g.bx - g.ax, g.bz - g.az), h = Math.max(0.15, hedgeH(H, st.year, d)), K = HEDGE[H.k];
   const lk = hedgeLook(H, d), wide = 0.32 + 0.12 * h + (h > K.cut + 0.1 ? 0.12 * (h - K.cut) : 0), ux = (g.bx - g.ax) / L, uz = (g.bz - g.az) / L;
   const soil = new THREE.Mesh(new THREE.BoxGeometry(g.dir === 'x' ? L + 0.5 : 0.6, 0.14, g.dir === 'x' ? 0.6 : L + 0.5), hedgeMs.soil); soil.position.set((g.ax + g.bx) / 2, -0.07, (g.az + g.bz) / 2); G.add(soil);
-  let s = 77 + H.s.charCodeAt(0); const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const r = zufall(77 + H.s.charCodeAt(0));
   if (K.tot) { const T = totModell(L, h); T.position.set((g.ax + g.bx) / 2, 0, (g.az + g.bz) / 2); if (g.dir !== 'x') T.rotation.y = Math.PI / 2; const f = new THREE.Mesh(new THREE.BoxGeometry(L, h + 0.1, 0.5), new THREE.MeshBasicMaterial()); f.material.visible = false; f.position.y = h / 2; f.userData.hedge = H.s; T.add(f); G.add(T); G.userData.mats = T.children.map((o) => o.material); return G; }
   const parts = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), n = Math.max(3, Math.ceil(L / 0.3)), shaggy = h > K.cut + 0.1 || H.k === 'wild';
   for (let i = 0; i <= n; i++) {

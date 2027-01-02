@@ -20,7 +20,7 @@ const wildMale = (G, L, y, d, probe) => {
   const T = bauTeile(G), A = REG.wildnis.p, duerr = !probe && wildDuerr(d);
   const M = L.length > 8 ? L.reduce((a, w) => [a[0] + w[0] / L.length, a[1] + w[1] / L.length], [0, 0]) : null, mitte = M && L.slice().sort((a, b) => Math.hypot(a[0] - M[0], a[1] - M[1]) - Math.hypot(b[0] - M[0], b[1] - M[1]))[0]; // dort wächst der erste Strauch
   L.forEach(([x, z, t]) => {
-    let s = Math.abs(Math.round(x * 100) * 7919 + Math.round(z * 100) * 104729) % 2147483646 + 1; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; r(); r(); const a = probe || Math.max(0, (tagNr(y, d) - t) / 365), by = terraceY(x, z), rand = wildRand(x, z, L);
+    const r = zufall(Math.abs(Math.round(x * 100) * 7919 + Math.round(z * 100) * 104729) % 2147483646 + 1); r(); r(); const a = probe || Math.max(0, (tagNr(y, d) - t) / 365), by = terraceY(x, z), rand = wildRand(x, z, L);
     A.forEach((p) => { let n = p.n * WEGC * WEGC; n = Math.floor(n) + (r() < n % 1 ? 1 : 0); if (p.ab > 2 && mitte && mitte[0] === x && mitte[1] === z) n = 1; for (let i = 0; i < n; i++) { const px = x + (r() - 0.5) * 0.42, pz = z + (r() - 0.5) * 0.42, q = r(); const k = WILDIMMER[p.b] ? 1 : Math.min(1, (a - (p.ab || 0)) / (p.ab ? 3 : 0.2) + (p.ab ? 0.25 : 0.15)) * (rand && !WILDIMMER[p.b] ? 0.72 : 1); if (a < (p.ab || 0) || (rand && p.ab)) continue; const bl = !duerr && p.bl && d >= p.bl[0] && d <= p.bl[1] && a > 0.1 && q < 0.8; WILDMAL[p.b](T, px, by, pz, duerr && !WILDIMMER[p.b] && p.b !== 'matte' ? { ...p, c: ['lehm', 'bronze', 'bronze'], h: p.h * 0.8 } : p, k, bl, r); } });
   });
   T.fertig(); G.children.forEach((m) => { m.castShadow = true; m.receiveShadow = true; });
@@ -38,16 +38,9 @@ CMD.wildSetz = (L) => { pushUndo(); if (L.length) GARD.wildnis = L.slice(0, WILD
 CMD.wild = (P) => { buildGrid(); const F = wildFeld(), da = new Set(F.M.keys()), neu = [], t = tagNr(st.year, today()); P.forEach(([x, z]) => { const i = F.i(x), j = F.j(z), s = i + ',' + j; if (da.has(s) || !wildGeht(F.x(i), F.z(j))) return; da.add(s); neu.push([F.x(i), F.z(j), t]); }); return neu.length ? CMD.wildSetz((GARD.wildnis || []).concat(neu)) : false; };
 // ---- Aufziehen: Der Finger malt breit, ein Tipp setzt oder nimmt ein Feld ----
 const wildStart = () => {
-  const W = REG.wildnis; if (!W) return; if (st.lvl !== 'garden') goGarden(); objClose(); buildGrid(); const F = wildFeld(), frei = WILDMAX - F.n, M = new Map(), ok = (i, j) => { const s = i + ',' + j; if (!M.has(s)) M.set(s, !F.M.has(s) && wildGeht(F.x(i), F.z(j))); return M.get(s); };
-  const da = () => (treePlace.pick ? treePlace.pick.L : []), setz = (L) => { const l = L[L.length - 1]; treePlace.pick = l ? { x: l[0], z: l[1], L } : null; tpBuild(); tpBar(); };
-  const eins = (L, i, j) => (ok(i, j) && L.length < frei && !L.some((w) => F.i(w[0]) === i && F.j(w[1]) === j) ? L.concat([[F.x(i), F.z(j), 0]]) : L), breit = (L, i, j) => [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].reduce((q, [a, b]) => eins(q, i + a, j + b), L);
-  treePlace = { pick: null, gen: {
-    spotAt: (x, z) => { const i = F.i(x), j = F.j(z); return ok(i, j) ? { x: F.x(i), z: F.z(j) } : null; }, rect: pzMitte(WEGC / 2), start: () => null,
-    startCtx: (o) => { const L = breit([], F.i(o.x), F.j(o.z)); return L.length ? { x: L[0][0], z: L[0][1], L } : null; },
-    mal: (a, b) => { const vor = da(), n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / (WEGC * 0.6))); let L = vor; for (let q = 0; q <= n; q++) L = breit(L, F.i(a.x + (b.x - a.x) * q / n), F.j(a.z + (b.z - a.z) * q / n)); if (L !== vor) setz(L); },
-    zurueck: (p) => { treePlace.pick = p; tpBuild(); tpBar(); },
-    tap: (sx, sy) => { const g = groundAt(sx, sy); if (!g) return; const i = F.i(g.x), j = F.j(g.z), L = da(), ohne = L.filter((w) => F.i(w[0]) !== i || F.j(w[1]) !== j); if (ohne.length < L.length) { setz(ohne); return; } const neu = breit(L, i, j); if (neu === L) toast(frei <= L.length ? 'Größer wird sie nicht: Der Rest bleibt Garten.' : treePlace.gen.no, null, null, undefined, true); else setz(neu); },
-    draw: (G, p) => { if (p) wildMale(G, p.L, st.year, Math.floor(st.day), 0.6); },
+  const W = REG.wildnis; if (!W) return; if (st.lvl !== 'garden') goGarden(); objClose(); buildGrid(); const F = wildFeld();
+  const gitter = malGitter({ F, geht: wildGeht, max: WILDMAX - F.n, zelle: (x, z) => [x, z, 0], wo: (w) => w, pinsel: [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]], fein: true, voll: 'Größer wird sie nicht: Der Rest bleibt Garten.', bild: (G, L) => wildMale(G, L, st.year, Math.floor(st.day), 0.6) });
+  treePlace = { pick: null, gen: { ...gitter,
     text: (p) => W.n + (p ? ': ' + m1t(p.L.length * WEGC * WEGC) + ' m². Weiter ziehen, antippen nimmt ein Stück weg' : '. Über den Boden ziehen, wo es wachsen darf, wie es will'), go: 'Wachsen lassen',
     no: 'Hier geht es nicht: Es fehlt der Platz neben Beeten, Wegen und Mauern.',
     done: (p) => { if (!CMD.wild(p.L)) return; undoToast(W.n + ' angelegt'); const l = wildMitte(); if (isCozy() && l) figDo({ x: l.x, z: l.z }, 'kneel', sayV('deko'), heart); renderPanel(); }

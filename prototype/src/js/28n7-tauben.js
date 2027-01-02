@@ -12,4 +12,4 @@ NUTZ.taube = {
 };
 const taubeNein = (d) => (hasAct('nflug', 'taube', d) ? 'Heute sind sie schon geflogen.' : WX.rain[dI(d)] > TAUBE.regen ? 'Bei Regen bleiben sie im Schlag.' : WX.tmax[dI(d)] < TAUBE.kalt || inSnow() ? 'Es ist zu kalt.' : '');
 // Folgt heute eine fremde Taube? Fest aus Jahr und Tag, damit Zurücknehmen nichts neu würfelt
-const taubeFremd = (o, d) => { let s = (st.year * 379 + d * 7919 + 13) % 2147483646 + 1; for (let i = 0; i < 3; i++) s = (s * 48271) % 2147483647; return o.tiere.length < TAUBE.max && s / 2147483647 < TAUBE.fremd; };
+const taubeFremd = (o, d) => { const r = zufall((st.year * 379 + d * 7919 + 13) % 2147483646 + 1, 48271); r(); r(); return o.tiere.length < TAUBE.max && r() < TAUBE.fremd; };

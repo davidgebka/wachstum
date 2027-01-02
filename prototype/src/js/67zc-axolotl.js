@@ -2,7 +2,7 @@
 // Er schwebt unter den Seerosen zwischen den hinteren Streifen und schwimmt ab und zu ein Stück. Je klarer der Kanal, desto öfter ist er da.
 const AXO = { klar: 0.34, u: 0, u1: 0, t0: 0, tag: -1, an: false, g: null };
 const axoGast = () => (schlammAn() && REG.schlamm.gast) || null;
-const axoTag = (d) => { const v = kanalZu(d); if (!axoGast() || v >= AXO.klar) return false; let q = (tagNr(st.year, d) * 48271 + 11) % 2147483647; q = (q * 16807) % 2147483647; return q / 2147483647 < 0.9 - v; };
+const axoTag = (d) => { const v = kanalZu(d); if (!axoGast() || v >= AXO.klar) return false; return zufall((tagNr(st.year, d) * 48271 + 11) % 2147483647)() < 0.9 - v; };
 const axoBau = () => {
   const G = new THREE.Group(), T = bauTeile(G), c = TOPF.bronze, k = TOPF.zinnober; // die wilden sind braun, rosa sind nur die in Aquarien
   T.geo(new THREE.SphereGeometry(0.1, 10, 7), c, 0.26, 0, 0, 0, 0, 0); T.rund(0.075, 0.05, 0.34, 9, c, 0.07, 0, 0, 0, 0, -Math.PI / 2); T.geo(new THREE.ConeGeometry(0.05, 0.36, 8), c, -0.26, 0, 0, 0, 0, Math.PI / 2); T.kasten(0.3, 0.012, 0.03, k, -0.2, 0.04, 0);

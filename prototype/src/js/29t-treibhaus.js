@@ -46,7 +46,7 @@ const thEinheiten = () => THAUS.waerme.einheiten + (GARD.ups && GARD.ups.schirm 
 const thStunden = () => THAUS.lampen.stunden + (GARD.ups && GARD.ups.stromkreis ? 24 : 0) + kistenPlus();
 // Stromausfall: einzelne Sturmtage im Winterhalbjahr, je Jahr und Ort fest; angesagt zwei Tage vorher (thWarnung)
 const thAusfaelle = () => {
-  if (WX._aus) return WX._aus; const v = new Uint8Array(370); let s = (st.year * 53 + Object.keys(LOCS).indexOf(GARD.loc) * 11 + 5) % 2147483646 + 1, letzt = -40; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
+  if (WX._aus) return WX._aus; const v = new Uint8Array(370); let letzt = -40; const r = zufall((st.year * 53 + Object.keys(LOCS).indexOf(GARD.loc) * 11 + 5) % 2147483646 + 1, 48271);
   if (THAUS && THAUS.ausfall) for (let d = 1; d <= 366; d++) { const a = r(), b = r(); const w = Math.cos(2 * Math.PI * (d - 15) / 365) * (LAT < 0 ? -1 : 1); if (w > 0.1 && WX.rain[d] >= 7 && a < 0.14 && d - letzt > 25) { v[d] = 1; if (b < 0.35) v[d + 1] = 1; letzt = d; } }
   return (WX._aus = v);
 };

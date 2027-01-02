@@ -34,7 +34,7 @@ STYLE.handy = (() => { try { return !!(window.matchMedia && window.matchMedia('(
 STYLE.papierTex = () => {
   const S = 192, c = document.createElement('canvas'); c.width = c.height = S;
   const g = c.getContext('2d'), img = g.createImageData(S, S);
-  let seed = 31; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const rnd = zufall(31);
   for (let i = 0; i < img.data.length; i += 4) { const n = 128 + (rnd() - 0.5) * 62; img.data[i] = img.data[i + 1] = img.data[i + 2] = n; img.data[i + 3] = 255; }
   g.putImageData(img, 0, 0);
   // sehr zarte Papierfasern (gekrümmt, kaum sichtbar auf dunklen Flächen)

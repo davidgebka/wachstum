@@ -90,7 +90,7 @@ const genWX = (year, loc) => {
     et0[d] = (0.5 + 3.7 * Math.pow(Math.max(0, Math.sin(2 * Math.PI * (d - 85) / 365)), 1.3)) * (dry ? 1.3 : 1) * (rain[d] > 2 ? 0.7 : 1) * (1 + L.t * 0.04);
   }
   // Nachttemperatur und feuchte Stunden (rF ≥ 90 %) aus einem eigenen Zufallsstrom, damit Regen und Tageshöchstwerte gleich bleiben
-  let s2 = (year * 13 + Object.keys(LOCS).indexOf(loc) * 17 + 5) % 2147483646 + 1; const r2 = () => { s2 = (s2 * 48271) % 2147483647; return s2 / 2147483647; };
+  const r2 = zufall((year * 13 + Object.keys(LOCS).indexOf(loc) * 17 + 5) % 2147483646 + 1, 48271);
   const tmin = new Float32Array(368), hum = new Float32Array(368);
   for (let d = 1; d <= 366; d++) {
     const a = r2(), b2 = r2(), c2 = r2(), cloudy = rain[d] >= 1 || rain[d - 1] >= 2;
@@ -242,7 +242,7 @@ const insectary = (p, d) => (PERBL[p.k] && d >= PERBL[p.k][0] && d < PERBL[p.k][
 const catDays = () => {
   const rev = ownCats().length ? PETCATREV : 1; // eigene Katze: Revier (41-schaeden.js)
   if (WX._cat && WX._cat.rev === rev) return WX._cat;
-  let s = (st.year * 31 + Object.keys(LOCS).indexOf(GARD.loc) * 7 + 3) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; };
+  const r = zufall((st.year * 31 + Object.keys(LOCS).indexOf(GARD.loc) * 7 + 3) % 2147483646 + 1, 48271);
   const v = new Uint8Array(368), dig = new Float32Array(368), pick = new Float32Array(368), S = SEAS();
   for (let d = 1; d <= 366; d++) { const a = r(), b = r(), c = r(); v[d] = GIBT.katzen && WX.rain[d] < 1 && a < (d > S.katzeVon && d < S.katzeBis ? 0.3 : 0.12) * rev ? 1 : 0; dig[d] = b; pick[d] = c; }
   return (WX._cat = { v, dig, pick, rev });

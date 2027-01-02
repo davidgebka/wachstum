@@ -16,7 +16,6 @@ const kRect = (key, malen) => { const r = K.R[key]; if (r && r.s.id === r.sid) r
 const kCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 // Zeichenfläche mit Einheit „Breite = 1“ (y nach unten, Höhe = h/w)
 const kMal = (px, ar, fn) => { const c = kCanvas(px, Math.max(2, Math.round(px * ar))), g = c.getContext('2d'); g.scale(px, px); g.lineCap = g.lineJoin = 'round'; fn(g); return c; };
-const kRng = (s) => () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
 const kGrau = (v) => { const h = Math.round(255 * v); return 'rgb(' + h + ',' + h + ',' + h + ')'; };
 // Papierform: Schatten, Fläche, Falte (dunkel unten rechts), heller Schnittrand
 const kForm = (g, P, fill, o) => {
@@ -129,7 +128,7 @@ const kKot = (g, T) => { // 36 × 30, Boden bei y = 26
 };
 // Karten der Reste (feste Rollenfarben, Breite 1 = Kartenbreite)
 const kLaubhaufen = (px, T, GT) => kMal(px, 0.5, (g) => {
-  const rnd = kRng(71), cols = T.laubhaufen;
+  const rnd = zufall(71), cols = T.laubhaufen;
   [[0.5, 0.44, 0.44, 0.4, 0], [0.7, 0.46, 0.28, 0.3, 1], [0.3, 0.45, 0.28, 0.28, 2], [0.52, 0.34, 0.25, 0.25, 3]].forEach(([cx, cy, rx, ry, c]) => {
     const P = new Path2D(), n = 9; for (let i = 0; i <= n; i++) { const a = Math.PI + Math.PI * i / n, k = 1 + 0.07 * (i % 2 ? 1 : -1) * (0.6 + rnd()); const x = cx + Math.cos(a) * rx * k, y = cy + Math.sin(a) * ry * k * 1.1 + ry * 0.12; if (i) P.lineTo(x, y); else P.moveTo(x, y); }
     P.lineTo(cx + rx, cy + ry * 0.45); P.lineTo(cx - rx, cy + ry * 0.45); P.closePath(); kForm(g, P, '#' + ('000000' + cols[c].toString(16)).slice(-6), { fold: PPAP.schatten, fd: [0.02, 0.025], kw: 0.008, sa: 0.8 });

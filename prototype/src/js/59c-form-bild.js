@@ -19,10 +19,9 @@ const formRund = (G, L, farbe) => { // Äste und Stämme: [Anfang, Ende, Radius]
   L.forEach(([a, b, r], i) => { const A = new THREE.Vector3(...a), D = new THREE.Vector3(...b).sub(A), l = D.length(); m.setMatrixAt(i, M.compose(A.add(D.clone().multiplyScalar(0.5)), Q.setFromUnitVectors(Y, D.normalize()), new THREE.Vector3(r, l, r))); }); m.castShadow = true; m.frustumCulled = false; G.add(m);
 };
 const formStein = () => { const W = (REG.props && REG.props.wallStones) || [TOPF.sand, TOPF.lehm, TOPF.schiefer]; return W.slice(0, 3); };
-const formRng = kRng;
 // Steine, Hölzer und Korb um die Erde; Ursprung ist die Mitte des Beets auf dem Boden, hb = Höhe der Beetkante
 const formTeile = (b, hb) => {
-  const G = new THREE.Group(), k = b.form.k, W = b.w / 2, D = b.d / 2, r = formRng(41 + b.nx * 7 + b.nz), F = formStein(), S = F.map(() => []), stein = (...q) => S[Math.floor(r() * F.length)].push(q), T = STYLE.topf;
+  const G = new THREE.Group(), k = b.form.k, W = b.w / 2, D = b.d / 2, r = zufall(41 + b.nx * 7 + b.nz), F = formStein(), S = F.map(() => []), stein = (...q) => S[Math.floor(r() * F.length)].push(q), T = STYLE.topf;
   const mauer = (x0, z0, x1, z1, y0, y1, dick) => { const laengs = Math.abs(x1 - x0) > Math.abs(z1 - z0), len = Math.max(Math.abs(x1 - x0), Math.abs(z1 - z0)), rows = Math.max(1, Math.round((y1 - y0) / 0.13)), rh = (y1 - y0) / rows; for (let q = 0; q < rows; q++) { const n = Math.max(1, Math.round(len / 0.2)); for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, l = len / n * (0.88 + 0.1 * r()); stein(x0 + (x1 - x0) * t, y0 + rh * (q + 0.5), z0 + (z1 - z0) * t, laengs ? l : dick * (0.9 + 0.2 * r()), rh * (0.86 + 0.12 * r()), laengs ? dick * (0.9 + 0.2 * r()) : l, (r() - 0.5) * 0.12); } } };
   if (k === 'rinne') { // Gestell mit Rinnen, Schläuchen, Tank und Pumpe
     const y = hb + RINNEH, P = [], R = [], Rl = []; for (let j = 0; j < b.nz; j++) { const z = D - (j + 0.5) * CELL, g = CELL * 0.29; [-1, 1].forEach((s) => P.push([0, y - 0.025, z + s * g, b.w - 0.02, 0.09, 0.018])); [-1, 1].forEach((s) => P.push([s * (W - 0.02), y - 0.025, z, 0.018, 0.09, 2 * g])); P.push([0, y - 0.065, z, b.w - 0.02, 0.012, 2 * g]); Rl.push([[-W - 0.05, y - 0.02, z], [-W + 0.03, y - 0.02, z], 0.012], [[W - 0.03, y - 0.04, z], [W + 0.05, y - 0.04, z], 0.012]); }
@@ -54,18 +53,18 @@ const formTeile = (b, hb) => {
 // Baustelle: Schnur an vier Pflöcken und daneben das Material
 const formBaustelle = (b, art, stufe) => {
   const G = new THREE.Group(), W = b.w / 2 + 0.08, D = b.d / 2 + 0.08, L = [], T = STYLE.topf; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([x, z], i, R) => { const n = R[(i + 1) % 4]; L.push([[x * W, 0, z * D], [x * W, 0.36, z * D], 0.02], [[x * W, 0.3, z * D], [n[0] * W, 0.3, n[1] * D], 0.007]); }); formRund(G, L, T.holz);
-  const r = formRng(9), M = []; if (art === 'huegel') { for (let i = 0; i < 5 + 4 * stufe; i++) { const x = (r() - 0.5) * b.w * 0.7, z = (r() - 0.5) * b.d * 0.5, y = b.hh + 0.05 + 0.03 * Math.floor(i / 4), a = r() * 0.6 - 0.3, l = 0.3 + 0.2 * r(); M.push([[x - l, y, z - a * l], [x + l, y, z + a * l], 0.03 + 0.02 * r()]); } formRund(G, M, T.dunkelholz); } else { for (let i = 0; i < 8 + 6 * stufe; i++) M.push([(r() - 0.5) * b.w * 0.8, b.hh + 0.06, (r() - 0.5) * b.d * 0.8, 0.16, 0.1, 0.11, r() * 3]); formQuader(G, M, formStein()[0]); }
+  const r = zufall(9), M = []; if (art === 'huegel') { for (let i = 0; i < 5 + 4 * stufe; i++) { const x = (r() - 0.5) * b.w * 0.7, z = (r() - 0.5) * b.d * 0.5, y = b.hh + 0.05 + 0.03 * Math.floor(i / 4), a = r() * 0.6 - 0.3, l = 0.3 + 0.2 * r(); M.push([[x - l, y, z - a * l], [x + l, y, z + a * l], 0.03 + 0.02 * r()]); } formRund(G, M, T.dunkelholz); } else { for (let i = 0; i < 8 + 6 * stufe; i++) M.push([(r() - 0.5) * b.w * 0.8, b.hh + 0.06, (r() - 0.5) * b.d * 0.8, 0.16, 0.1, 0.11, r() * 3]); formQuader(G, M, formStein()[0]); }
   return G;
 };
 // Kleines Modell fürs Auswahlfenster
 const formModell = (k, q9) => {
   const F = FORM[k], b = { nx: k === 'huegel' ? 7 : F.nx, nz: F.nz, form: { k, y: st.year, r: q9 } }; b.w = b.nx * CELL; b.d = b.nz * CELL; const hb = 0.1, G = formTeile(b, hb), e = new THREE.Mesh(formErdeGeo(b), lam(SZC.wurzelSeite)); e.rotation.x = -Math.PI / 2; e.position.y = hb; G.add(e);
-  const gr = [], r = formRng(5); for (let q = 0; q < (k === 'spirale' ? 16 : 18); q++) { const i = Math.floor(r() * b.nx), j = Math.floor(r() * b.nz), x = (i + 0.5) * CELL - b.w / 2, z = b.d / 2 - (j + 0.5) * CELL, y = hb + (k === 'rinne' ? RINNEH : k === 'spirale' ? 0.6 * spiralRang(b.nx, b.nz, b.form.r)[j * b.nx + i] : formDh(b, x, z, 0)); if (k === 'keyhole' && Math.hypot(x, z) < 0.3) continue; gr.push([x, y + 0.06, z, 0.13, 0.13, 0.13, r() * 3, 0.5]); }
+  const gr = [], r = zufall(5); for (let q = 0; q < (k === 'spirale' ? 16 : 18); q++) { const i = Math.floor(r() * b.nx), j = Math.floor(r() * b.nz), x = (i + 0.5) * CELL - b.w / 2, z = b.d / 2 - (j + 0.5) * CELL, y = hb + (k === 'rinne' ? RINNEH : k === 'spirale' ? 0.6 * spiralRang(b.nx, b.nz, b.form.r)[j * b.nx + i] : formDh(b, x, z, 0)); if (k === 'keyhole' && Math.hypot(x, z) < 0.3) continue; gr.push([x, y + 0.06, z, 0.13, 0.13, 0.13, r() * 3, 0.5]); }
   formQuader(G, gr, STYLE.topf.blattgruen); return G;
 };
 // Totholzhecke: zwei Reihen Pfähle, dazwischen Äste, nach oben dünner; Länge entlang x
 const totModell = (L, h) => {
-  const G = new THREE.Group(), r = formRng(Math.round(L * 100) + 7), P = [], A = [], B = [], T = STYLE.topf, n = Math.max(2, Math.round(L / 1.1)); for (let i = 0; i <= n; i++) [-0.24, 0.24].forEach((z) => P.push([[-L / 2 + L * i / n, -0.1, z], [-L / 2 + L * i / n + 0.03 * (r() - 0.5), h + 0.16, z], 0.032]));
+  const G = new THREE.Group(), r = zufall(Math.round(L * 100) + 7), P = [], A = [], B = [], T = STYLE.topf, n = Math.max(2, Math.round(L / 1.1)); for (let i = 0; i <= n; i++) [-0.24, 0.24].forEach((z) => P.push([[-L / 2 + L * i / n, -0.1, z], [-L / 2 + L * i / n + 0.03 * (r() - 0.5), h + 0.16, z], 0.032]));
   const m = Math.min(260, Math.round(L * h * 17)); for (let i = 0; i < m; i++) { const y = 0.04 + (h - 0.04) * (i / m), x = (r() - 0.5) * L * 0.96, l = 0.35 + 0.45 * r(), z = (r() - 0.5) * 0.34; (i % 3 ? A : B).push([[Math.max(-L / 2 - 0.1, x - l), y + (r() - 0.5) * 0.1, z + (r() - 0.5) * 0.12], [Math.min(L / 2 + 0.1, x + l), y + (r() - 0.5) * 0.12, z + (r() - 0.5) * 0.12], 0.034 - 0.02 * (i / m) + 0.008 * r()]); }
   formRund(G, P, T.holz); formRund(G, A, T.dunkelholz); formRund(G, B, T.bronze); return G;
 };
@@ -92,7 +91,7 @@ const formTick = () => { jaucheBild(); wurmBild(); if (BEDS.some((b) => formSigB
 // ---- Beetrand aus dem Schutt: „ziegel“ gemauert mit Brettern obendrauf, „bretter“ aus gestrichenen Brettern vom Sperrmüll ----
 const RANDT = {};
 const randBild = (art) => {
-  if (RANDT[art]) return RANDT[art]; const c = document.createElement('canvas'), W = 512, H = 256, g = (c.width = W, c.height = H, c.getContext('2d')), r = ((z) => () => { z = (z * 16807) % 2147483647; return z / 2147483647; })(art === 'ziegel' ? 23 : 41);
+  if (RANDT[art]) return RANDT[art]; const c = document.createElement('canvas'), W = 512, H = 256, g = (c.width = W, c.height = H, c.getContext('2d')), r = zufall(art === 'ziegel' ? 23 : 41);
   if (art === 'ziegel') { // vier Lagen im Läuferverband, helle Fugen; das Bild ist 1 m breit
     g.fillStyle = TOPF.lehm; g.fillRect(0, 0, W, H); const F = [TOPF.terrakotta, TOPF.terrakotta, TOPF.terrakotta, TOPF.bronze, TOPF.holz, TOPF.sand];
     for (let y = 0; y < 4; y++) for (let x = -1; x < 5; x++) { g.fillStyle = F[Math.floor(r() * F.length)]; g.fillRect(x * 128 + (y % 2 ? 64 : 0) + 4, y * 64 + 4, 120, 56); }

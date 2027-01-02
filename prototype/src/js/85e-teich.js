@@ -21,7 +21,7 @@ const buildPond = (T, p) => {
   if (T.G) scene.remove(T.G); T.geo.forEach((g) => g.dispose()); T.geo = []; T.fish = []; T.rip = []; T.water = null; T.G = null;
   if (!p || st.roots) return;
   const [w, d] = pondWD(p), pondG = T.G = new THREE.Group(); scene.add(pondG); pondG.position.set(p.x, 0, p.z);
-  let s = 31 + Math.round(p.x * 7 + p.z * 13); const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  const r = zufall(31 + Math.round(p.x * 7 + p.z * 13));
   pondG.add(pondFlat(T, w, d, 0.16, pondMs.rim, 0.006), pondFlat(T, w, d, 0.05, pondMs.bank, 0.008));
   T.water = pondFlat(T, w, d, -0.02, T.wm, 0.013); T.water.renderOrder = 2; pondG.add(T.water);
   // Steine am Ufer

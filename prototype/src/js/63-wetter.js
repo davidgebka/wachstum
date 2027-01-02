@@ -13,7 +13,7 @@ const NSAK = 130, sakGeo = new THREE.BufferGeometry(); sakGeo.setAttribute('posi
 const sakBild = spriteTex(24, 24, (g) => { g.fillStyle = TOPF.kirschbluete; g.translate(12, 12); g.rotate(0.4); g.beginPath(); g.ellipse(0, 0, 8, 4.5, 0, 0, Math.PI * 2); g.fill(); });
 const sakuraP = new THREE.Points(sakGeo, new THREE.PointsMaterial({ map: sakBild, size: 6, sizeAttenuation: false, transparent: true, opacity: 0.9, depthWrite: false })); sakuraP.frustumCulled = false; sakuraP.visible = false; scene.add(sakuraP);
 const sakAn = (d) => { const s = REG.scene && REG.scene.sakura; return !!s && d >= s[0] && d <= s[1]; };
-const DROPS = []; { let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let q = 0; q < NDROP; q++) DROPS.push({ u: r(), v: r(), y: r() * 3, p: r() }); }
+const DROPS = []; { const r = zufall(7); for (let q = 0; q < NDROP; q++) DROPS.push({ u: r(), v: r(), y: r() * 3, p: r() }); }
 // rain, snow, cover gelten im Garten; aus: dasselbe draußen. Beides ist nur in einem Garten unter Glas verschieden (GEL.innen):
 // Dort fällt nichts herein, Licht, Hügel, Klang und Scheiben (glasTick) richten sich trotzdem nach draußen.
 const wxNow = { rain: 0, snow: 0, cover: 0, n: 0, aus: { rain: 0, snow: 0, cover: 0 } };

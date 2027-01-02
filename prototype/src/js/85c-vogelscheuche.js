@@ -21,7 +21,7 @@ const drawScare2D = (g, coatCol, hatCol) => {
   const rp = (typeof REG !== 'undefined' && REG && REG.props) || {};
   const pal = (r, fb) => (rp[r] != null ? hexCss(rp[r]) : (typeof STYLE !== 'undefined' && STYLE.palette && STYLE.aufl && STYLE.palette.rollen && STYLE.palette.rollen[r] ? STYLE.aufl('@' + r) : fb));
   const dk = (hex, a = 0.2) => { const s = String(hex).replace('#', ''), n = parseInt(s.length === 3 ? s.replace(/(.)/g, '$1$1') : s, 16), f = (v) => Math.max(0, Math.min(255, Math.round(v * (1 - a)))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
-  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const rr = (...a) => rundWeg(g, ...a);
   const poleC = art.pfahl || pal('Holz', TOPF.holz), poleD = dk(poleC, 0.24), strawC = pal('Y', TOPF.ocker), patchC = pal('C', TOPF.stroh);
   const scarfC = art.schal || pal('R', TOPF.zinnober), scarfD = dk(scarfC, 0.2), headC = art.kopf || pal('C', TOPF.stroh), cheekC = pal('P', TOPF.altrosa), inkC = pal('K', TOPF.tinte);
   const cx = 100;

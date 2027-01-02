@@ -8,7 +8,7 @@ const wuerfeln = (zahl) => {
   return null;
 };
 const wurf = (S, zahl) => {
-  let q = (zahl * 7919 + 13) % 2147483646 + 1; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }; for (let i = 0; i < 4; i++) r();
+  const r = zufall((zahl * 7919 + 13) % 2147483646 + 1); for (let i = 0; i < 4; i++) r();
   const zw = (a, b) => a + (b - a) * r(), ganz = (a) => Math.round(zw(a[0] - 0.49, a[1] + 0.49)), r2 = (n) => Math.round(n * 20) / 20;
   const g = JSON.parse(JSON.stringify(REG.g0 ? REG.g0(G00) : G00())), W0 = g.lawn.w, D0 = g.lawn.d; if (S.pflanzen) g.beds.forEach((b) => Object.assign(b, S.pflanzen[b.id])); if (!S.deko) g.deko = []; // ruhiger Anfang (Punkt 230): höchstens 8 Kulturen, keine Deko
   const W = Math.round(zw(S.w[0], S.w[1]) * 2) / 2, D = Math.round(zw(S.d[0], S.d[1]) * 2) / 2;

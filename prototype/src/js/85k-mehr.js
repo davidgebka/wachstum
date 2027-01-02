@@ -142,11 +142,7 @@ ACT.sysMenu = () => {
     + grp(EI) + '<div class="note">' + wetterQ() + '</div>'
     + grp(HI, '<div class="note">Was macht dieser Knopf? Mit der Maus kurz darauf bleiben, auf dem Handy lange drücken.</div>');
   modal(h, (el) => {
-    const smMus = el.querySelector('#smMus'), smAmb = el.querySelector('#smAmb'), vm = el.querySelector('#smVolM'), vs = el.querySelector('#smVolS');
-    if (smMus) smMus.onchange = (e) => { setMusic(e.target.checked); navBtns(); };
-    if (smAmb) smAmb.onchange = (e) => { setAmb(e.target.checked); navBtns(); };
-    if (vm) vm.oninput = (e) => { st.vol.m = +e.target.value; if (!st.music && st.vol.m > 0) setMusic(true); klVol(); navBtns(); };
-    if (vs) vs.oninput = (e) => { st.vol.s = +e.target.value; if (!st.sound && st.vol.s > 0) setAmb(true); klVol(); navBtns(); };
+    tonRegler(...['#smMus', '#smAmb', '#smVolM', '#smVolS'].map((s) => el.querySelector(s)));
     el.querySelectorAll('[data-sm]').forEach((b) => { b.onclick = () => smLos(b.dataset.sm); });
   });
 };

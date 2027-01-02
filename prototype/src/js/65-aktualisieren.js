@@ -3,6 +3,11 @@ const SZAC = STYLE.g('szene'); // Farben der Szene im Stil (00i-papier-gruppen.j
 const setVis = (c) => { const elOn = st.el > 60 ? Math.min(1, (st.el - 60) / 15) : 0, fd = c.b.fade; const on = !!c.look && c.show; c.spr.material.opacity = (1 - elOn) * fd; c.topm.material.opacity = elOn * fd; if (c.stake) { c.stake.material.transparent = fd < 1; c.stake.material.opacity = fd; } c.topm.visible = elOn > 0.01 && on; c.spr.visible = elOn < 0.99 && on; c.blob.material.opacity = 1 - elOn * 0.6; };
 let lastDay = -1, lastKey = '', lastSelKey = '';
 const domeOf = () => (st.lvl === 'garden' ? { c: new THREE.Vector3(0, 0, LAWN.z), r: Math.max(LAWN.w, LAWN.d) * 0.55, s: 0.62 } : { c: new THREE.Vector3(BEDS[st.bed].x, BEDS[st.bed].h, BEDS[st.bed].z), r: 2.4, s: 0.34 });
+// Ring um die gewählte Pflanze: so viel Platz braucht sie; gestrichelt, wo es eng wird
+const platzRing = (sc, d, quiet) => {
+  const p = phaseOf(sc, Math.floor(d)), pi = p ? sc.plan.indexOf(p) : -1, y = pi >= 0 && sc.ys && sc.ys[pi]; spaceRing.visible = !quiet && sc.show && st.lvl !== 'garden' && !!p && !!SPC[p.k];
+  if (spaceRing.visible) { const r = Math.sqrt(SPC[p.k] * CELL * CELL / Math.PI); spaceRing.scale.set(r, r, 1); spaceRing.position.set(sc.x, sc.h + 0.008, sc.z); const a = y && y.room != null ? platzArt(sc, p, y.room) : ''; spaceRing.geometry = a === 'eng' ? ringStrich : ringGanz; spaceRing.material.color.set(a === 'eng' ? SZAC.ringEng : a ? SZAC.ringRand : SZAC.ringGut); }
+};
 // keepPanel: Bild wiederherstellen, Panel stehen lassen (es zeigt schon den richtigen Stand)
 const refresh = (force, quiet, keepPanel) => {
   const d = st.day, big = st.lvl !== 'garden' && curPPM() > 280;
@@ -12,8 +17,7 @@ const refresh = (force, quiet, keepPanel) => {
     if (selKey === lastSelKey) return;
     lastSelKey = selKey;
     const sc = cells[st.sel]; selRing.position.set(sc.x, sc.h + 0.006, sc.z); selRing.visible = !quiet && sc.show;
-    { const p = phaseOf(sc, Math.floor(d)), pi = p ? sc.plan.indexOf(p) : -1, y = pi >= 0 && sc.ys && sc.ys[pi]; spaceRing.visible = !quiet && sc.show && st.lvl !== 'garden' && !!p && !!SPC[p.k];
-      if (spaceRing.visible) { const r = Math.sqrt(SPC[p.k] * CELL * CELL / Math.PI); spaceRing.scale.set(r, r, 1); spaceRing.position.set(sc.x, sc.h + 0.008, sc.z); const a = y && y.room != null ? platzArt(sc, p, y.room) : ''; spaceRing.geometry = a === 'eng' ? ringStrich : ringGanz; spaceRing.material.color.set(a === 'eng' ? SZAC.ringEng : a ? SZAC.ringRand : SZAC.ringGut); } }
+    platzRing(sc, d, quiet);
     if (!quiet && !keepPanel) { renderPanel(); updTitle(); }
     return;
   }
@@ -66,7 +70,6 @@ const refresh = (force, quiet, keepPanel) => {
   updCritters(d); updFauna(d); updPilze(d); updNeuTiere(d); updWeather(d); updStates(d, solo);
   groundG.visible = propsG.visible = !solo;
   const sc = cells[st.sel]; selRing.position.set(sc.x, sc.h + 0.006, sc.z); selRing.visible = !quiet && sc.show;
-  { const p = phaseOf(sc, Math.floor(d)), pi = p ? sc.plan.indexOf(p) : -1, y = pi >= 0 && sc.ys && sc.ys[pi]; spaceRing.visible = !quiet && sc.show && st.lvl !== 'garden' && !!p && !!SPC[p.k];
-    if (spaceRing.visible) { const r = Math.sqrt(SPC[p.k] * CELL * CELL / Math.PI); spaceRing.scale.set(r, r, 1); spaceRing.position.set(sc.x, sc.h + 0.008, sc.z); const a = y && y.room != null ? platzArt(sc, p, y.room) : ''; spaceRing.geometry = a === 'eng' ? ringStrich : ringGanz; spaceRing.material.color.set(a === 'eng' ? SZAC.ringEng : a ? SZAC.ringRand : SZAC.ringGut); } }
+  platzRing(sc, d, quiet);
   if (!quiet && !keepPanel) { renderPanel(); updTitle(); }
 };

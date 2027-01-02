@@ -65,7 +65,7 @@ const buildGround = () => {
     if (!regCan('lawn')) {
       // Rustikale flache Naturstein-Trittplatten mit Zwischenraum auf karger Erde
       const stones = (typeof REG !== 'undefined' && REG && REG.props && REG.props.wallStones) || [TOPF.schiefer, TOPF.schiefer, TOPF.schiefer, TOPF.schiefer];
-      let q = Math.round(Math.abs(px * 97 + pz * 53)) + 17; const rr = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+      const rr = zufall(Math.round(Math.abs(px * 97 + pz * 53)) + 17);
       const dielen = REG.props && REG.props.dielen; // Bohlenweg quer zur Laufrichtung (Glashaus)
       if (dielen) { const quer = pw >= pd, l = quer ? pw : pd, nd = Math.max(2, Math.round(l / 0.2)); for (let i = 0; i < nd; i++) { const p = ((i + 0.5) / nd - 0.5) * l, b = l / nd - 0.018; TG.kasten(quer ? b : pw, 0.03, quer ? pd : b, dielen[Math.floor(rr() * dielen.length)] + hell, px + (quer ? p : 0), 0.015, pz + (quer ? 0 : p)); } return; }
       const horiz = pw >= pd, step = horiz ? 0.56 : 0.44, n = Math.max(2, Math.floor((horiz ? pw : pd) / step));
@@ -87,7 +87,7 @@ const buildGround = () => {
   if (!regCan('lawn') && !KAN) {
     // Flache Steine & Geröll locker auf der kargen Terrasse verteilt
     const rocks = [TOPF.schiefer, TOPF.schiefer, TOPF.sand, TOPF.schiefer];
-    let qr = 313; const rrn = () => { qr = (qr * 16807) % 2147483647; return qr / 2147483647; };
+    const rrn = zufall(313);
     for (let i = 0; i < 18; i++) {
       const rx = LAWN.x + (rrn() - 0.5) * (LAWN.w - 0.8), rz = LAWN.z + (rrn() - 0.35) * (LAWN.d - 0.8);
       if (BEDS.some((b) => Math.abs(rx - b.x) < b.w / 2 + 0.25 && Math.abs(rz - b.z) < b.d / 2 + 0.25)) continue;
@@ -248,8 +248,7 @@ const buildBedMeshes = () => {
       const rimG = new THREE.Group(), TR = bauTeile(rimG);
       const rh = b.type === 'hoch' ? b.hh : Math.max(0.075, b.hh + 0.02);
       const rows = b.type === 'hoch' ? Math.max(2, Math.round(b.hh / 0.14)) : 1;
-      let qb = Math.round(Math.abs(b.x * 131 + b.z * 71)) + 9;
-      const rrb = () => { qb = (qb * 16807) % 2147483647; return qb / 2147483647; };
+      const rrb = zufall(Math.round(Math.abs(b.x * 131 + b.z * 71)) + 9);
       const putRow = (x0, z0, x1, z1, y0, rH) => {
         const horiz = Math.abs(x1 - x0) > Math.abs(z1 - z0), len = horiz ? Math.abs(x1 - x0) : Math.abs(z1 - z0);
         const cnt = Math.max(2, Math.round(len / 0.28));

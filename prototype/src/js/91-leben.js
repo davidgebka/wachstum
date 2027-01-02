@@ -180,11 +180,14 @@ const watchSet = (on) => {
   if (st.watch) { if (st.lvl !== 'garden') goGarden(); followZoom(); if (st.speed === 0) setSpeed(0.05); say(sayV('th_watch'), 2600); watchT = performance.now() + 2600; }
 };
 $('#czSnd').onclick = (e) => { e.stopPropagation(); const p = $('#czSndPop'), open = p.hidden; p.hidden = !open; $('#czSnd').setAttribute('aria-expanded', open); navBtns(); };
-$('#sndMusic').onchange = (e) => { setMusic(e.target.checked); navBtns(); };
-$('#sndAmb').onchange = (e) => { setAmb(e.target.checked); navBtns(); };
-$('#volM').oninput = (e) => { st.vol.m = +e.target.value; if (!st.music && st.vol.m > 0) setMusic(true); klVol(); navBtns(); };
-$('#volS').oninput = (e) => { st.vol.s = +e.target.value; if (!st.sound && st.vol.s > 0) setAmb(true); klVol(); navBtns(); };
-$('#volM').onchange = $('#volS').onchange = () => save();
+// Schalter und Regler für Musik und Geräusche (Lautsprecher oben, Mehr-Menü): ein Regler über 0 schaltet den Ton ein
+const tonRegler = (mus, ger, vm, vs) => {
+  mus.onchange = (e) => { setMusic(e.target.checked); navBtns(); }; ger.onchange = (e) => { setAmb(e.target.checked); navBtns(); };
+  vm.oninput = (e) => { st.vol.m = +e.target.value; if (!st.music && st.vol.m > 0) setMusic(true); klVol(); navBtns(); };
+  vs.oninput = (e) => { st.vol.s = +e.target.value; if (!st.sound && st.vol.s > 0) setAmb(true); klVol(); navBtns(); };
+  vm.onchange = vs.onchange = () => save();
+};
+tonRegler($('#sndMusic'), $('#sndAmb'), $('#volM'), $('#volS'));
 document.addEventListener('pointerdown', (e) => { const p = $('#czSndPop'); if (!p.hidden && !e.target.closest('#czSndPop,#czSnd')) { p.hidden = true; $('#czSnd').setAttribute('aria-expanded', 'false'); } });
 document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const p = $('#czSndPop'); if (p && !p.hidden) { p.hidden = true; const b = $('#czSnd'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
 navBtns();

@@ -33,7 +33,7 @@ const sanNutzEins = (o) => {
 const sanNutz = (g) => { const da = {}; g.nutz = (Array.isArray(g.nutz) ? g.nutz : []).map(sanNutzEins).filter((o) => o && !da[o.k] && (da[o.k] = 1)).slice(0, 3); if (!g.nutz.length) delete g.nutz; };
 
 // ---- Rechnen: was das Jahr bringt. Zufall fest aus Jahr, Ort und Art, damit derselbe Garten immer dasselbe ergibt ----
-const nutzRnd = (salz) => { let s = (st.year * 131 + Object.keys(LOCS).indexOf(GARD.loc) * 17 + salz * 1009) % 2147483646 + 1; const r = () => { s = (s * 48271) % 2147483647; return s / 2147483647; }; r(); r(); return r; };
+const nutzRnd = (salz) => { const r = zufall((st.year * 131 + Object.keys(LOCS).indexOf(GARD.loc) * 17 + salz * 1009) % 2147483646 + 1, 48271); r(); r(); return r; };
 const taglicht = (d) => { const dec = 0.4091 * Math.sin(2 * Math.PI * (284 + d) / 365), c = -Math.tan(LAT) * Math.tan(dec); return 24 / Math.PI * Math.acos(Math.max(-1, Math.min(1, c))); }; // Stunden vom Auf- bis zum Untergang
 const nutzTage = (t, b) => actsOf(t, b, st.year).map((e) => e.d);
 // letzter Schalterstand (mm: 1 = an, 2 = aus) je Tag des Jahres
